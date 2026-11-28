@@ -1,4 +1,4 @@
-# skillkit — Agent Skills from git, inside auxilia
+# skillkit — Agent Skills from git, inside harnesst
 
 **Status:** implemented 2026-09-17 in `backend/skillkit/` (v0: `LocalSource`,
 `ArchiveSource`, `GitHubSource`, `GitLabSource`; the `dulwich` `GitSource`
@@ -57,7 +57,7 @@ backend/
 │   ├── digest.py                # per-skill content digest
 │   ├── lock.py                  # Lockfile, read/write/equality
 │   ├── diff.py                  # SourceDiff, SkillDiff, categories
-│   ├── requirements.py          # `auxilia-requires` grammar + EnvironmentManifest + check
+│   ├── requirements.py          # `harnesst-requires` grammar + EnvironmentManifest + check
 │   ├── sources/
 │   │   ├── base.py              # SkillSource protocol, CredentialsProvider
 │   │   ├── local.py
@@ -201,7 +201,7 @@ category.
 | `W004` | warning | `description` shorter than 40 chars, or lacking a "when to use" cue | retrieval quality |
 | `W005` | warning | Bundle over the caller's size / file-count limits (errors at the archive layer, warning here for local sources) | app limits |
 | `W006` | warning | `compatibility` > 500 chars | spec (deepagents truncates) |
-| `W007` | warning | `auxilia-requires` present but unparseable (§8) | this library |
+| `W007` | warning | `harnesst-requires` present but unparseable (§8) | this library |
 
 Implementation note: `skills-ref` exposes `validate(Path)`. If its `parser` /
 `validator` modules accept content strings, call them for `E002`–`E004`, `E007`,
@@ -228,7 +228,7 @@ name: report-builder
 description: Builds the weekly revenue report from HubSpot exports. Use when …
 compatibility: Requires Python 3.11+ and pandas   # human text, spec field
 metadata:
-  auxilia-requires: "python>=3.11; pandas>=2.1, openpyxl; egress=none"
+  harnesst-requires: "python>=3.11; pandas>=2.1, openpyxl; egress=none"
 ---
 ```
 
@@ -307,7 +307,7 @@ categories:
 | `description_changed` | the retrieval trigger changed | the skill may now fire on different requests; invisible in a text diff |
 | `instructions_changed` | `SKILL.md` body changed | behaviour |
 | `scripts_changed` | anything under `scripts/` changed | behaviour **and trust** |
-| `requirements_changed` | `auxilia-requires` or `compatibility` changed | may become incompatible |
+| `requirements_changed` | `harnesst-requires` or `compatibility` changed | may become incompatible |
 | `references_changed` / `assets_changed` | usually benign | display |
 | `path_changed` | moved within the repo | informational |
 
@@ -379,7 +379,7 @@ types because the app must not tell them apart by matching strings.
 `validate --strict` and `check` are the intended CI gate for the company skills
 repository; they exit non-zero on errors (and on warnings with `--strict`).
 
-## 17. How auxilia consumes it
+## 17. How harnesst consumes it
 
 ### One repository for all company skills — yes
 
@@ -467,7 +467,7 @@ or bind per member is the open question below.
 2. **`skills-ref` as a dependency.** Its README says "for demonstration"; it is
    0.1.1. Depend on it for the rules if its parser takes strings; otherwise
    vendor with attribution and track it.
-3. **Upstream a structured requirements field.** Until then `auxilia-requires`
+3. **Upstream a structured requirements field.** Until then `harnesst-requires`
    is a string in `metadata`, which is spec-legal but ours.
 4. **Local bundle cache by digest.** Useful, deferred until two call sites
    reimplement it identically.

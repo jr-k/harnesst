@@ -601,7 +601,7 @@ class Toolset:
                     original_description = tool.description.strip()
                     tool.metadata = {
                         **(tool.metadata if isinstance(tool.metadata, dict) else {}),
-                        "auxilia_mcp_server": server_name,
+                        "harnesst_mcp_server": server_name,
                     }
                     tool.description = f"MCP server: {server_name}."
                     if original_description:

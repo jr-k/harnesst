@@ -17,7 +17,7 @@ from app.auth.configuration import GoogleOAuthConfig
 
 DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file"
 SLIDES_MIME = "application/vnd.google-apps.presentation"
-PROPERTY = "auxilia_artifact"
+PROPERTY = "harnesst_artifact"
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 

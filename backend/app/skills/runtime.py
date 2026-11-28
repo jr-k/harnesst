@@ -42,7 +42,7 @@ from skillkit.digest import bundle_digest
 
 
 # Written next to the skills in a sandbox; holds the digest of what is there.
-DIGEST_MARKER = ".auxilia-digest"
+DIGEST_MARKER = ".harnesst-digest"
 __all__ = [
     "READ_ONLY",
     "SkillsBackend",

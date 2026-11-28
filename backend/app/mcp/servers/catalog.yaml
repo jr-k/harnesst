@@ -1,5 +1,5 @@
 
-# auxilia official MCP server catalog
+# harnesst official MCP server catalog
 #
 # The curated list of remote MCP servers offered in the "add server" dialog.
 # This file is the bundled snapshot; the canonical copy lives behind the CDN
@@ -155,14 +155,14 @@ servers:
       Creates, previews, edits, and deploys full-stack web applications through
       Aurora's hosted builder.
 
-  - name: "Auxilia"
-    url: "https://your-auxilia.example.com/mcp"
+  - name: "Harnesst"
+    url: "https://your-harnesst.example.com/mcp"
     auth_type: oauth2
     supports_dcr: true
     requires_url_configuration: true
     description: >-
       Creates and manages scheduled or webhook triggers, agents, skills,
-      conversations, and other Auxilia workspace settings after OAuth sign-in
+      conversations, and other Harnesst workspace settings after OAuth sign-in
       and workspace selection.
 
   - name: "AWS MCP"

@@ -37,10 +37,10 @@ import {
  * (npm run demo:web → next start on :3100) seeded with `npm run demo:seed`.
  *
  * Run: npm run demo:video
- * Output: web/demo-output/auxilia-demo.webm
+ * Output: web/demo-output/harnesst-demo.webm
  */
 
-const OUTPUT = path.join(process.cwd(), "demo-output", "auxilia-demo.webm");
+const OUTPUT = path.join(process.cwd(), "demo-output", "harnesst-demo.webm");
 
 const TAGLINE = "The open-source MCP client for teams";
 
@@ -523,8 +523,8 @@ test("demo walkthrough", async ({ page, baseURL }) => {
 		const question = "What is LangGraph? One sentence, based on the docs.";
 		await apiScene(page, {
 			command: [
-				"curl -sS -X POST $AUXILIA_URL/threads/$THREAD_ID/runs/invoke \\",
-				'  -H "Authorization: Bearer $AUXILIA_PAT" \\',
+				"curl -sS -X POST $HARNESST_URL/threads/$THREAD_ID/runs/invoke \\",
+				'  -H "Authorization: Bearer $HARNESST_PAT" \\',
 				`  -d '{"input": {"messages": [{"type": "human",`,
 				`       "content": "${question}"}]}}'`,
 			],
@@ -570,7 +570,7 @@ test("demo walkthrough", async ({ page, baseURL }) => {
 	await test.step("close card", async () => {
 		await brandCard(page, {
 			tagline: TAGLINE,
-			footer: "github.com/keurcien/auxilia",
+			footer: "github.com/jr-k/harnesst",
 			holdMs: 2800,
 			leaveUp: true,
 		});
@@ -585,7 +585,7 @@ test("demo walkthrough", async ({ page, baseURL }) => {
 			console.log(`\nDemo video saved to ${OUTPUT}`);
 			// -ss 0.3 trims the pre-first-paint blank so the file's first frame
 			// (the poster on GitHub) is the logo cover, not a white screen.
-			console.log("Convert to mp4 with: ffmpeg -ss 0.3 -i demo-output/auxilia-demo.webm -c:v libx264 -pix_fmt yuv420p demo-output/auxilia-demo.mp4");
+			console.log("Convert to mp4 with: ffmpeg -ss 0.3 -i demo-output/harnesst-demo.webm -c:v libx264 -pix_fmt yuv420p demo-output/harnesst-demo.mp4");
 		}
 	});
 });

@@ -109,7 +109,7 @@ class ModelProviderCatalogEntryDB(BaseDBModel, table=True):
         foreign_key="workspaces.id", ondelete="CASCADE", index=True
     )
     provider: str = Field(nullable=False, index=True)
-    # Auxilia-facing, globally unique id persisted on agents/threads/triggers.
+    # Harnesst-facing, globally unique id persisted on agents/threads/triggers.
     model_id: str = Field(nullable=False)
     # Provider-native id sent over the wire (for example ``qwen3:8b``).
     runtime_model_id: str = Field(nullable=False)

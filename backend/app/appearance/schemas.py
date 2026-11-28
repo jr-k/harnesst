@@ -10,4 +10,7 @@ class InstanceAppearanceResponse(BaseModel):
 
 
 class InstanceAppearancePatch(BaseModel):
-    app_name: str = Field(min_length=1, max_length=50)
+    app_name: str = Field(
+        max_length=50,
+        description="Leave empty to restore the default application name.",
+    )

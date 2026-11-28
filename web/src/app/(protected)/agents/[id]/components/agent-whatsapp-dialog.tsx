@@ -185,7 +185,7 @@ function AgentWhatsAppSetupGuide({
 				<div className="space-y-3">
 					<p>
 						Open <strong>App settings / Basic</strong>, reveal the{" "}
-						<strong>App secret</strong>, and copy it. Auxilia uses it to verify
+						<strong>App secret</strong>, and copy it. Harnesst uses it to verify
 						that webhook requests came from Meta.
 					</p>
 					<p>
@@ -317,8 +317,8 @@ export default function AgentWhatsAppDialog({
 	const [showToolCallouts, setShowToolCallouts] = useState(
 		settings.showToolCallouts,
 	);
-	const [showAuxiliaLink, setShowAuxiliaLink] = useState(
-		settings.showAuxiliaLink,
+	const [showHarnesstLink, setShowHarnesstLink] = useState(
+		settings.showHarnesstLink,
 	);
 	const [toolDiscoveryMode, setToolDiscoveryMode] =
 		useState<WhatsAppToolDiscoveryMode>(settings.toolDiscoveryMode);
@@ -340,7 +340,7 @@ export default function AgentWhatsAppDialog({
 			enabled,
 			showTypingIndicator,
 			showToolCallouts,
-			showAuxiliaLink,
+			showHarnesstLink,
 			toolDiscoveryMode,
 			businessAccountId: businessAccountId.trim(),
 			phoneNumberId: phoneNumberId.trim(),
@@ -579,10 +579,10 @@ export default function AgentWhatsAppDialog({
 										onChange: setShowToolCallouts,
 									},
 									{
-										label: "Show Auxilia link",
-										description: "Include “View in Auxilia” with successful responses.",
-										checked: showAuxiliaLink,
-										onChange: setShowAuxiliaLink,
+										label: "Show Harnesst link",
+										description: "Include “View in Harnesst” with successful responses.",
+										checked: showHarnesstLink,
+										onChange: setShowHarnesstLink,
 									},
 								].map((option) => (
 									<div

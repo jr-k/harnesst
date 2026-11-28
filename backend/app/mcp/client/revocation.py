@@ -53,7 +53,7 @@ async def revoke_oauth_tokens(
         async with httpx2.AsyncClient(
             follow_redirects=False,
             timeout=_REVOCATION_TIMEOUT_SECONDS,
-            headers={"User-Agent": "auxilia"},
+            headers={"User-Agent": "harnesst"},
         ) as client:
             for token, hint in token_values:
                 data = {"token": token, "token_type_hint": hint}

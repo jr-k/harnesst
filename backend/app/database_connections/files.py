@@ -122,7 +122,7 @@ def _create_download_snapshot(stored_name: str) -> Path:
     if not source_path.is_file():
         raise FileNotFoundError(source_path)
     descriptor, temporary_name = tempfile.mkstemp(
-        prefix="auxilia-sqlite-", suffix=".sqlite3"
+        prefix="harnesst-sqlite-", suffix=".sqlite3"
     )
     os.close(descriptor)
     snapshot_path = Path(temporary_name)

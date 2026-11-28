@@ -88,7 +88,7 @@ function AuthorizationContent() {
 	return (
 		<SupervisionPageFrame>
 			<AuthShell
-				title="Connect to Auxilia"
+				title="Connect to Harnesst"
 				description={
 					authorization
 						? `${clientName} is requesting access to one of your workspaces.`

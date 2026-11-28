@@ -33,7 +33,7 @@ const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3.4375rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
-const SIDEBAR_WIDTH_STORAGE_KEY = "auxilia:sidebar-width";
+const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:sidebar-width";
 const SIDEBAR_MIN_WIDTH_REM = 16;
 
 const getSidebarBounds = () => {

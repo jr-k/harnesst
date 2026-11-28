@@ -1,6 +1,6 @@
-# auxilia Backend
+# harnesst Backend
 
-FastAPI backend for the auxilia project with MCP (Model Context Protocol) server integration and OAuth authentication.
+FastAPI backend for the harnesst project with MCP (Model Context Protocol) server integration and OAuth authentication.
 
 ## Features
 

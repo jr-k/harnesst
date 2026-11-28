@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="docs/public/logo.svg#gh-light-mode-only" alt="auxilia" width="112" />
-  <img src="docs/public/logo-dark.svg#gh-dark-mode-only" alt="auxilia" width="112" />
+  <img src="docs/public/logo.svg#gh-light-mode-only" alt="harnesst" width="112" />
+  <img src="docs/public/logo-dark.svg#gh-dark-mode-only" alt="harnesst" width="112" />
 
-  <h1>auxilia</h1>
+  <h1>harnesst</h1>
   <p><strong>A self-hosted home for team AI agents.</strong></p>
   <p>
     Build once, then use your agents from the browser, an installable mobile app,
@@ -10,11 +10,11 @@
   </p>
 
   <p>
-    <a href="https://github.com/jr-k/auxilia/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/auxilia?display_name=tag&sort=semver"></a>
-    <a href="https://github.com/jr-k/auxilia/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/jr-k/auxilia"></a>
-    <a href="https://github.com/jr-k/auxilia/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/auxilia?style=flat"></a>
-    <a href="https://github.com/jr-k/auxilia/pkgs/container/auxilia-web"><img alt="Container images" src="https://img.shields.io/badge/images-GHCR-181717?logo=github"></a>
-    <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/auxilia"></a>
+    <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver"></a>
+    <a href="https://github.com/jr-k/harnesst/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/jr-k/harnesst"></a>
+    <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat"></a>
+    <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Container images" src="https://img.shields.io/badge/images-GHCR-181717?logo=github"></a>
+    <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/harnesst"></a>
   </p>
 
   <p>
@@ -23,14 +23,12 @@
     <a href="#what-this-fork-adds"><strong>Fork additions</strong></a>
     &nbsp;/&nbsp;
     <a href="#the-agent-platform-underneath"><strong>Platform</strong></a>
-    &nbsp;/&nbsp;
-    <a href="https://auxilia-docs.vercel.app/"><strong>Documentation</strong></a>
   </p>
 </div>
 
 ---
 
-auxilia gives a team one place to create, run, share, and govern AI agents. Connect
+harnesst gives a team one place to create, run, share, and govern AI agents. Connect
 remote MCP servers, choose an LLM, add skills and context, then let people use the
 result without asking everyone to configure their own stack.
 
@@ -52,9 +50,9 @@ shipped in small increments, then hardened as usage grows.
 
 The highlights below focus on capabilities added by this fork.
 
-### Use auxilia anywhere
+### Use harnesst anywhere
 
-- **Installable PWA**: add auxilia to iOS, Android, or desktop with instance
+- **Installable PWA**: add harnesst to iOS, Android, or desktop with instance
   branding, app icons, and a standalone experience.
 - **Web Push notifications**: receive agent completion alerts outside the app,
   open the right conversation directly, and customize the Android monochrome
@@ -114,7 +112,7 @@ The highlights below focus on capabilities added by this fork.
 - **Expanded MCP management**: a large remote-server catalog, richer connection
   diagnostics, manual OAuth flows, shared service identities, custom
   credentials, provider quirks, and per-tool controls.
-- **auxilia as an MCP server**: expose authenticated workspace operations to
+- **harnesst as an MCP server**: expose authenticated workspace operations to
   other MCP clients through OAuth.
 - **More model choice**: configure Anthropic, OpenAI, Google, DeepSeek,
   OpenRouter, Ollama, Xiaomi, and Meta models from the administration UI.
@@ -124,7 +122,7 @@ The highlights below focus on capabilities added by this fork.
 
 ## The agent platform underneath
 
-The original auxilia foundations remain at the center of the product:
+The original harnesst foundations remain at the center of the product:
 
 - reusable agents with instructions, models, and individually governed tools
 - remote MCP servers with API key, OAuth, and service authentication
@@ -139,8 +137,8 @@ The original auxilia foundations remain at the center of the product:
 You need Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/jr-k/auxilia.git
-cd auxilia
+git clone https://github.com/jr-k/harnesst.git
+cd harnesst
 cp .env.example .env
 make build
 make up
@@ -173,8 +171,8 @@ Optional features use their own settings:
 - artifact storage variables for S3-compatible storage or Google Cloud Storage
 - side-channel credentials for Slack, Telegram, and WhatsApp
 
-See the [deployment documentation](https://auxilia-docs.vercel.app/deploy) for
-the complete configuration.
+See the deployment documentation in [`docs/`](./docs) for the complete
+configuration.
 
 ## Development
 
@@ -198,14 +196,13 @@ Architecture and contribution conventions live in
 
 ## Documentation and help
 
-- [Documentation](https://auxilia-docs.vercel.app/)
-- [Releases](https://github.com/jr-k/auxilia/releases)
-- [Issues](https://github.com/jr-k/auxilia/issues)
+- [Releases](https://github.com/jr-k/harnesst/releases)
+- [Issues](https://github.com/jr-k/harnesst/issues)
 - [Original project](https://github.com/keurcien/auxilia)
 
 ## License
 
-auxilia is available under the [AGPL-3.0 license](./LICENSE).
+harnesst is available under the [AGPL-3.0 license](./LICENSE).
 
 <div align="center">
   <sub>

@@ -1,0 +1,34 @@
+:root {
+  --harnesst-ocre: #E8A755;
+  --harnesst-miel: #F3D97B;
+  --harnesst-abricot: #E38F57;
+  --harnesst-corail: #DC6C5A;
+  --harnesst-grenadine: #D65768;
+  --harnesst-framboise: #CA4F71;
+  --harnesst-prune: #9A3459;
+  --harnesst-encre: #14130E;
+  --harnesst-charbon: #221F19;
+  --harnesst-grege: #8F877B;
+  --harnesst-taupe: #645D53;
+  --harnesst-sable: #E9E0D2;
+  --harnesst-lin: #FAF6EE;
+
+  /* Rôles */
+  --harnesst-bg-dark: var(--harnesst-encre);
+  --harnesst-surface-dark: var(--harnesst-charbon);
+  --harnesst-bg-light: var(--harnesst-lin);
+  --harnesst-text-on-dark: var(--harnesst-lin);
+  --harnesst-text-muted-on-dark: var(--harnesst-grege);
+  --harnesst-text-on-light: var(--harnesst-encre);
+  --harnesst-text-muted-on-light: var(--harnesst-taupe);
+  --harnesst-border-light: var(--harnesst-sable);
+  --harnesst-primary: var(--harnesst-ocre);
+  --harnesst-on-primary: var(--harnesst-encre);
+  --harnesst-link-on-dark: var(--harnesst-ocre);
+  --harnesst-link-on-light: var(--harnesst-prune);
+
+  /* Typographie */
+  --harnesst-font-display: "Inter Tight", system-ui, sans-serif;
+  --harnesst-font-body: "Inter", system-ui, sans-serif;
+  --harnesst-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

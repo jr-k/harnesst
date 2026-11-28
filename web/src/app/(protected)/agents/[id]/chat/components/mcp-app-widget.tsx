@@ -17,7 +17,7 @@ import { useAppearanceStore } from "@/stores/appearance-store";
 
 export type { McpAppToolInfo };
 
-/** MCP Apps display modes auxilia presents: `fullscreen` is the side panel. */
+/** MCP Apps display modes harnesst presents: `fullscreen` is the side panel. */
 export type AppDisplayMode = Extract<McpUiDisplayMode, "inline" | "fullscreen">;
 const AVAILABLE_DISPLAY_MODES: McpUiDisplayMode[] = ["inline", "fullscreen"];
 

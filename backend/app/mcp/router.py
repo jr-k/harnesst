@@ -1,4 +1,4 @@
-"""auxilia's authenticated management MCP server."""
+"""harnesst's authenticated management MCP server."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from app.agents.schemas import AgentConfig
 from app.exceptions import DomainValidationError, NotFoundError
 from app.mcp.context import to_json, tool_session
 from app.mcp.management import register_management_tools
-from app.mcp.oauth.provider import auxilia_oauth_provider
+from app.mcp.oauth.provider import harnesst_oauth_provider
 from app.mcp.oauth.service import issuer_url, resource_url
 from app.mcp.schemas import SkillDocumentCreate
 from app.mcp.servers.service import MCPServerService
@@ -55,45 +55,45 @@ def transport_security_settings() -> TransportSecuritySettings:
     )
 
 
-auxilia_mcp = MCPServer(
-    "Auxilia",
+harnesst_mcp = MCPServer(
+    "Harnesst",
     description=(
         "Create and manage scheduled or webhook triggers and administer an "
-        "Auxilia workspace: agents, conversations, projects, skills and sources, "
+        "Harnesst workspace: agents, conversations, projects, skills and sources, "
         "MCP servers, models, sandboxes, teams, users, invites, authentication, "
         "observability, appearance, and integrations."
     ),
-    auth_server_provider=auxilia_oauth_provider,
+    auth_server_provider=harnesst_oauth_provider,
     auth=AuthSettings(
         issuer_url=issuer_url(),
         resource_server_url=resource_url(),
         validate_token_resource=True,
-        required_scopes=["auxilia"],
+        required_scopes=["harnesst"],
         client_registration_options=ClientRegistrationOptions(
             enabled=True,
-            valid_scopes=["auxilia"],
-            default_scopes=["auxilia"],
+            valid_scopes=["harnesst"],
+            default_scopes=["harnesst"],
         ),
         revocation_options=RevocationOptions(enabled=True),
     ),
 )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def list_skills(ctx: Context) -> list[dict[str, Any]]:
     """List skills visible in the selected workspace."""
     async with tool_session(ctx) as (db, user, workspace_id):
         return to_json(await SkillService(db, workspace_id).list_summaries(user))
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def get_skill(skill_id: UUID, ctx: Context) -> dict[str, Any]:
     """Read one skill, including its SKILL.md content and metadata."""
     async with tool_session(ctx) as (db, user, workspace_id):
         return to_json(await SkillService(db, workspace_id).get(skill_id, user))
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def create_skill(data: SkillDocumentCreate, ctx: Context) -> dict[str, Any]:
     """Create a single-file skill from a complete valid SKILL.md document.
 
@@ -109,7 +109,7 @@ async def create_skill(data: SkillDocumentCreate, ctx: Context) -> dict[str, Any
         return to_json(await SkillService(db, workspace_id).create(payload, user))
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def update_skill(skill_id: UUID, data: SkillSave, ctx: Context) -> dict[str, Any]:
     """Replace a skill using its current revision for optimistic concurrency."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -118,7 +118,7 @@ async def update_skill(skill_id: UUID, data: SkillSave, ctx: Context) -> dict[st
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def delete_skill(
     skill_id: UUID, ctx: Context, detach_agents: bool = False
 ) -> dict[str, bool]:
@@ -130,7 +130,7 @@ async def delete_skill(
         return {"deleted": True}
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def search_conversations(
     ctx: Context,
     query: str | None = None,
@@ -158,7 +158,7 @@ async def search_conversations(
         return to_json(page)
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def get_conversation(thread_id: str, ctx: Context) -> dict[str, Any]:
     """Read one owned conversation and its current message snapshot."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -171,7 +171,7 @@ async def get_conversation(thread_id: str, ctx: Context) -> dict[str, Any]:
         return {"thread": to_json(metadata), "state": state}
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def list_agents(ctx: Context, archived: bool = False) -> list[dict[str, Any]]:
     """List agents visible to the caller."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -186,7 +186,7 @@ async def list_agents(ctx: Context, archived: bool = False) -> list[dict[str, An
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def get_agent(agent_id: UUID, ctx: Context) -> dict[str, Any]:
     """Read an agent's complete configuration."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -200,7 +200,7 @@ async def get_agent(agent_id: UUID, ctx: Context) -> dict[str, Any]:
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def get_agent_resources(agent_id: UUID, ctx: Context) -> dict[str, Any]:
     """List resources a trigger may activate for an agent graph.
 
@@ -222,7 +222,7 @@ async def get_agent_resources(agent_id: UUID, ctx: Context) -> dict[str, Any]:
         return to_json(await service.get_resources(agent_id))
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def create_agent(config: AgentConfig, ctx: Context) -> dict[str, Any]:
     """Create an agent with its complete skills, MCP, sandbox, and subagent config."""
     async with tool_session(ctx, minimum_role=WorkspaceRole.editor) as (
@@ -240,7 +240,7 @@ async def create_agent(config: AgentConfig, ctx: Context) -> dict[str, Any]:
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def update_agent(
     agent_id: UUID, config: AgentConfig, ctx: Context
 ) -> dict[str, Any]:
@@ -257,7 +257,7 @@ async def update_agent(
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def archive_agent(agent_id: UUID, ctx: Context) -> dict[str, bool]:
     """Archive an agent."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -267,7 +267,7 @@ async def archive_agent(agent_id: UUID, ctx: Context) -> dict[str, bool]:
         return {"archived": True}
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def restore_agent(agent_id: UUID, ctx: Context) -> dict[str, Any]:
     """Restore an archived agent."""
     async with tool_session(ctx) as (db, user, workspace_id):
@@ -281,14 +281,14 @@ async def restore_agent(agent_id: UUID, ctx: Context) -> dict[str, Any]:
         )
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def list_mcp_servers(ctx: Context) -> list[dict[str, Any]]:
     """List MCP servers available for agent configuration."""
     async with tool_session(ctx) as (db, user, workspace_id):
         return to_json(await MCPServerService(db, workspace_id).list_responses(user))
 
 
-@auxilia_mcp.tool()
+@harnesst_mcp.tool()
 async def list_models(ctx: Context) -> list[dict[str, Any]]:
     """List models available for agent defaults, triggers and conversations.
 
@@ -306,4 +306,4 @@ async def list_models(ctx: Context) -> list[dict[str, Any]]:
         ]
 
 
-register_management_tools(auxilia_mcp)
+register_management_tools(harnesst_mcp)

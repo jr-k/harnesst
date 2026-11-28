@@ -1,10 +1,10 @@
-# Handoff: Auxilia — Petrol Mono redesign
+# Handoff: Harnesst — Petrol Mono redesign
 
 ## Overview
-A full visual redesign of Auxilia (open-source MCP client for teams, keurcien/auxilia) called **Petrol Mono**: geometric sans + mono accents, white canvas, petrol teal (#16606E) as the single accent. Covers the docs landing page and app screens: Agents list, Agent editor (two-panel config, testing happens in real chat), Chat (chain-of-thought tool calls, subagent calls), Triggers, MCP servers (list + detail + add flow), Users, Workspace settings (tokens + models), and Login.
+A full visual redesign of Harnesst (open-source MCP client for teams, jr-k/harnesst) called **Petrol Mono**: geometric sans + mono accents, white canvas, petrol teal (#16606E) as the single accent. Covers the docs landing page and app screens: Agents list, Agent editor (two-panel config, testing happens in real chat), Chat (chain-of-thought tool calls, subagent calls), Triggers, MCP servers (list + detail + add flow), Users, Workspace settings (tokens + models), and Login.
 
 ## About the Design Files
-The files in this bundle are **design references created in HTML** — prototypes showing intended look and behavior, not production code to copy. The task is to **recreate these designs inside the existing Auxilia codebase** (Next.js App Router + Tailwind + shadcn/radix, `web/src`), replacing the current sage-green system, using the repo's established patterns (e.g. keep `components/ai-elements`, `app-sidebar`, class-variance patterns).
+The files in this bundle are **design references created in HTML** — prototypes showing intended look and behavior, not production code to copy. The task is to **recreate these designs inside the existing Harnesst codebase** (Next.js App Router + Tailwind + shadcn/radix, `web/src`), replacing the current sage-green system, using the repo's established patterns (e.g. keep `components/ai-elements`, `app-sidebar`, class-variance patterns).
 
 ## Fidelity
 **High-fidelity.** Colors, typography, spacing and states are final; recreate pixel-perfectly with Tailwind utilities / CSS vars.

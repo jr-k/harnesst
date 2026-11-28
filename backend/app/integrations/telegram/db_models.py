@@ -108,7 +108,7 @@ class AgentTelegramBotDB(BaseDBModel, table=True):
         default=True,
         sa_column=Column(Boolean, nullable=False, server_default="true"),
     )
-    show_auxilia_link: bool = Field(
+    show_harnesst_link: bool = Field(
         default=True,
         sa_column=Column(Boolean, nullable=False, server_default="true"),
     )

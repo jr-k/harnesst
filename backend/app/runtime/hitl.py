@@ -91,7 +91,7 @@ class InterruptScope(NamedTuple):
 
 
 #: How many `task` levels `load_interrupt_scope` follows — a subagent's
-#: subagent's subagent is already deeper than any agent graph auxilia builds.
+#: subagent's subagent is already deeper than any agent graph harnesst builds.
 MAX_SUBAGENT_DEPTH = 4
 
 #: langgraph's checkpoint-namespace separator (`langgraph.constants.NS_SEP`).

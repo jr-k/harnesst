@@ -35,7 +35,7 @@ Whichever provider you pick, the agent sees the exact same toolset — the provi
 
 ```
 ┌─────────────────────┐   reconnect / create    ┌────────────────────┐
-│  auxilia run        │ ───────────────────────▶│  Sandbox provider  │
+│  harnesst run        │ ───────────────────────▶│  Sandbox provider  │
 │  (before the model) │ ◀──── sandbox id ────── │  (OpenSandbox,     │
 └─────────────────────┘                         │   Daytona, Cloud   │
          │                                      │   Run gateway)     │
@@ -48,11 +48,11 @@ Whichever provider you pick, the agent sees the exact same toolset — the provi
                                                  └──────────────────────┘
 ```
 
-The sandbox is **eager**: at the start of every run of a sandbox-bound agent, **auxilia** reconnects the thread's sandbox (renewing or waking it), or creates one and pip-installs the **Default packages**. The model never creates, connects or names a sandbox. A sandbox that is gone is replaced and the model is told; a provider that does not answer blocks the run *before* the model is involved (`409 sandbox_unavailable`), and the chat shows a notice instead of the composer.
+The sandbox is **eager**: at the start of every run of a sandbox-bound agent, **harnesst** reconnects the thread's sandbox (renewing or waking it), or creates one and pip-installs the **Default packages**. The model never creates, connects or names a sandbox. A sandbox that is gone is replaced and the model is told; a provider that does not answer blocks the run *before* the model is involved (`409 sandbox_unavailable`), and the chat shows a notice instead of the composer.
 
 ## What you need to run it
 
-The sandbox runtime runs **outside** the **auxilia** backend. **auxilia** is a client of it — the backend never executes shell commands itself.
+The sandbox runtime runs **outside** the **harnesst** backend. **harnesst** is a client of it — the backend never executes shell commands itself.
 
 - **Self-host OpenSandbox** — run the controller next to the backend and register its domain and API key. The [Setup](/deploy/sandbox/setup) page walks through it, including how to ship your own image.
 - **Use Daytona** — create an API key on Daytona, optionally build a snapshot with your libraries, register it. Also on the [Setup](/deploy/sandbox/setup) page.

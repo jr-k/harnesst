@@ -1,4 +1,4 @@
-"""The auxilia model whitelist — the curated list of models we can offer.
+"""The harnesst model whitelist — the curated list of models we can offer.
 
 The canonical file is external (a hand-editable YAML behind a CDN,
 ``MODEL_WHITELIST_URL``) so adding a model doesn't require a release. Caching,

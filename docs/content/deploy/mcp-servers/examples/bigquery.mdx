@@ -1,6 +1,6 @@
 # BigQuery MCP Server
 
-This guide walks through connecting the BigQuery MCP server to **auxilia**. BigQuery uses **Google OAuth 2.0** with static credentials.
+This guide walks through connecting the BigQuery MCP server to **harnesst**. BigQuery uses **Google OAuth 2.0** with static credentials.
 
 ## 1. Create a Google Cloud OAuth client
 
@@ -10,11 +10,11 @@ This guide walks through connecting the BigQuery MCP server to **auxilia**. BigQ
 4. **Create Credentials** → **OAuth client ID**
 5. If prompted, configure the OAuth consent screen first:
    - **User Type**: External (or Internal for Google Workspace)
-   - **App name**: auxilia MCP
+   - **App name**: harnesst MCP
    - **Scopes**: add `https://www.googleapis.com/auth/bigquery`
 6. Back in **Create OAuth client ID**:
    - **Application type**: Web application
-   - **Name**: auxilia MCP
+   - **Name**: harnesst MCP
    - **Authorized redirect URIs**:
      ```
      <FRONTEND_URL>/api/backend/mcp-servers/oauth/callback
@@ -35,7 +35,7 @@ gcloud services enable bigquery.googleapis.com \
 
 ## 3. Install the BigQuery MCP server
 
-In **auxilia**:
+In **harnesst**:
 
 1. Go to **MCP Servers** → **Add MCP server** and find **BigQuery** in the catalog
 2. Click **Add**
@@ -47,7 +47,7 @@ In **auxilia**:
 2. Pick your Google account on the consent screen
 3. Grant BigQuery access
 
-**auxilia** requests the `https://www.googleapis.com/auth/bigquery` scope automatically.
+**harnesst** requests the `https://www.googleapis.com/auth/bigquery` scope automatically.
 
 ## 5. Add to an agent
 

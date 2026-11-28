@@ -46,7 +46,7 @@ def _link_prompt_text() -> str:
         "/settings?tab=profile&section=connected-accounts"
     )
     return (
-        "Link your Auxilia account first. Generate a code in "
+        "Link your Harnesst account first. Generate a code in "
         f"Profile > Connected accounts:\n{settings_url}\n"
         "Then send /link CODE here."
     )

@@ -78,7 +78,7 @@ export const decodeArtifactText = (bytes: ArrayBuffer) =>
 
 /**
  * Runs inside the frame, before the page's own scripts. A srcdoc page resolves
- * relative links against the auxilia page around it, so `joueurs.html` (or
+ * relative links against the harnesst page around it, so `joueurs.html` (or
  * even `#`) would load the app itself in the frame. In-page anchors scroll;
  * every other link does nothing, `javascript:` URLs included: a single file
  * has no neighbour to open. The page's own click handlers still run. Capture
@@ -111,7 +111,7 @@ export function guardLinks(doc: Document): void {
 
 export function isolatedHtml(html: string, sources: string[]): string {
   // Placed before all authored content. The frame has an opaque origin: no
-  // cookies, auxilia API, forms, nested frames, fetch or host bridge. Scripts
+  // cookies, harnesst API, forms, nested frames, fetch or host bridge. Scripts
   // run, and may load libraries, styles, fonts and images from the workspace's
   // allowed sources (ARTIFACT_HTML_SOURCES, validated by the backend).
   const remote = sources.map((source) => ` ${source}`).join("");

@@ -3,11 +3,10 @@ from uuid import uuid4
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.appearance.models import InstanceAppearanceDB
+from app.appearance.models import DEFAULT_APP_NAME, InstanceAppearanceDB
 from app.appearance.repository import InstanceAppearanceRepository
 from app.appearance.schemas import InstanceAppearanceResponse
 from app.database import get_db
-from app.exceptions import DomainValidationError
 from app.service import BaseService
 from app.utils.images import ProcessedImage
 
@@ -23,7 +22,7 @@ class InstanceAppearanceService(
         row: InstanceAppearanceDB | None,
     ) -> InstanceAppearanceResponse:
         if row is None:
-            return InstanceAppearanceResponse(app_name="auxilia")
+            return InstanceAppearanceResponse(app_name=DEFAULT_APP_NAME)
         return InstanceAppearanceResponse(
             app_name=row.app_name,
             logo_revision=row.logo_revision,
@@ -34,11 +33,8 @@ class InstanceAppearanceService(
         return self.to_response(await self.repository.get_settings())
 
     async def update_name(self, app_name: str) -> InstanceAppearanceResponse:
-        app_name = app_name.strip()
-        if not app_name:
-            raise DomainValidationError("Application name cannot be empty")
         row = await self.repository.get_or_create()
-        row.app_name = app_name
+        row.app_name = app_name.strip() or DEFAULT_APP_NAME
         self.db.add(row)
         await self.db.flush()
         await self.db.refresh(row)

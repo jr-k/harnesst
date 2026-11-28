@@ -28,7 +28,7 @@ from app.users.models import UserDB
 from app.workspaces.dependencies import get_active_workspace_id
 
 
-STATUS_META_KEY = "io.auxilia/tool_status"
+STATUS_META_KEY = "io.harnesst/tool_status"
 MAX_CONFIG_DEPTH = 50
 
 
@@ -127,7 +127,9 @@ def _validate_config_urls(config: dict) -> None:
 
 
 def _public_config(config: dict) -> dict:
-    return {key: value for key, value in config.items() if key != prompts.AUTHOR_KEY}
+    return {
+        key: value for key, value in config.items() if key not in prompts.AUTHOR_KEYS
+    }
 
 
 def _parse_config(text: str) -> dict:
@@ -238,7 +240,7 @@ class LangfusePromptService:
                 text=agent.instructions,
                 label=data.label,
                 tags=[agent.name],
-                commit_message=f"{message} - Synced from auxilia",
+                commit_message=f"{message} - Synced from harnesst",
                 config={
                     **public_config,
                     prompts.AUTHOR_KEY: published_by,

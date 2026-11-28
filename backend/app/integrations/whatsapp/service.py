@@ -55,7 +55,7 @@ class WhatsAppRuntimeConfig:
     enabled: bool
     show_typing_indicator: bool
     show_tool_callouts: bool
-    show_auxilia_link: bool
+    show_harnesst_link: bool
     tool_discovery_mode: WhatsAppToolDiscoveryMode
     business_account_id: str
     phone_number_id: str
@@ -135,7 +135,7 @@ class WhatsAppConnectionService:
             enabled=row.enabled if row else True,
             show_typing_indicator=row.show_typing_indicator if row else True,
             show_tool_callouts=row.show_tool_callouts if row else True,
-            show_auxilia_link=row.show_auxilia_link if row else True,
+            show_harnesst_link=row.show_harnesst_link if row else True,
             tool_discovery_mode=(
                 row.tool_discovery_mode if row else WhatsAppToolDiscoveryMode.lazy
             ),
@@ -183,7 +183,7 @@ class WhatsAppConnectionService:
             enabled=row.enabled,
             show_typing_indicator=row.show_typing_indicator,
             show_tool_callouts=row.show_tool_callouts,
-            show_auxilia_link=row.show_auxilia_link,
+            show_harnesst_link=row.show_harnesst_link,
             tool_discovery_mode=row.tool_discovery_mode,
             business_account_id=row.business_account_id,
             phone_number_id=row.phone_number_id,
@@ -219,7 +219,7 @@ class WhatsAppConnectionService:
             enabled=data.enabled,
             show_typing_indicator=data.show_typing_indicator,
             show_tool_callouts=data.show_tool_callouts,
-            show_auxilia_link=data.show_auxilia_link,
+            show_harnesst_link=data.show_harnesst_link,
             tool_discovery_mode=data.tool_discovery_mode,
             business_account_id=business_account_id,
             phone_number_id=phone_number_id,
@@ -277,7 +277,7 @@ class WhatsAppConnectionService:
         row.enabled = data.enabled
         row.show_typing_indicator = data.show_typing_indicator
         row.show_tool_callouts = data.show_tool_callouts
-        row.show_auxilia_link = data.show_auxilia_link
+        row.show_harnesst_link = data.show_harnesst_link
         row.tool_discovery_mode = data.tool_discovery_mode
         row.business_account_id = business_account_id
         row.phone_number_id = phone_number_id

@@ -1032,7 +1032,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 failed=[
                     MCPConnectionDisconnectFailure(
                         **reference.model_dump(),
-                        detail="Auxilia could not lock the local connection for removal.",
+                        detail="Harnesst could not lock the local connection for removal.",
                     )
                 ]
             )
@@ -1058,7 +1058,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 failed=[
                     MCPConnectionDisconnectFailure(
                         **reference.model_dump(),
-                        detail="Auxilia could not remove the local connection.",
+                        detail="Harnesst could not remove the local connection.",
                     )
                 ]
             )
@@ -1284,10 +1284,10 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                         user.id,
                         server_id,
                     )
-            is_auxilia = matches_current_client or (
+            is_harnesst = matches_current_client or (
                 row is not None and row.url.rstrip("/") == resource_url().rstrip("/")
             )
-            candidates.append((server_id, name, is_auxilia))
+            candidates.append((server_id, name, is_harnesst))
 
         async def disconnect(
             candidate: tuple[UUID, str, bool],
@@ -1301,11 +1301,11 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             )
 
         regular = [candidate for candidate in candidates if not candidate[2]]
-        auxilia = [candidate for candidate in candidates if candidate[2]]
+        harnesst = [candidate for candidate in candidates if candidate[2]]
         results = list(await asyncio.gather(*(disconnect(item) for item in regular)))
         # The MCP connection carrying this tool call is revoked only after every
         # other provider has completed, so the operation can return a full report.
-        for candidate in auxilia:
+        for candidate in harnesst:
             results.append(await disconnect(candidate))
 
         for result in results:

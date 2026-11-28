@@ -471,7 +471,7 @@ export default function AgentMCPServer({
 				status: "error",
 				code: "request_failed",
 				title: "Tools could not be loaded",
-				detail: "Auxilia could not complete the tools request.",
+				detail: "Harnesst could not complete the tools request.",
 				action: "Check the server status and try again.",
 				retryable: true,
 			});

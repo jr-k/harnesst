@@ -5,7 +5,7 @@ dev-stack:
 	docker compose -f docker-compose.dev.yml up -d --remove-orphans
 
 dev-backend: dev-stack
-	until docker exec auxilia-postgres pg_isready -q; do sleep 0.5; done
+	until docker exec harnesst-postgres pg_isready -q; do sleep 0.5; done
 	cd backend && uv run alembic upgrade head
 # --timeout-graceful-shutdown: a reload must not wait forever on the chat
 # page's long-lived protocol SSE session (POST /threads/{id}/stream/events);

@@ -85,7 +85,7 @@ export function MCPCatalog() {
 			<div className="pm-catalog-empty">
 				The official catalog is unavailable right now — see the{" "}
 				<a
-					href="https://github.com/keurcien/auxilia/blob/main/backend/app/mcp/servers/catalog.yaml"
+					href="https://github.com/jr-k/harnesst/blob/main/backend/app/mcp/servers/catalog.yaml"
 					target="_blank"
 					rel="noreferrer"
 				>

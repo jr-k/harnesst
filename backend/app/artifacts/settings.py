@@ -29,9 +29,9 @@ class ArtifactSettings(BaseSettings):
     s3_secret_access_key: SecretStr | None = None
     s3_session_token: SecretStr | None = None
     s3_addressing_style: Literal["auto", "path", "virtual"] = "auto"
-    prefix: str = "auxilia/artifacts"
+    prefix: str = "harnesst/artifacts"
     max_bytes: int = Field(default=20 * 1024 * 1024, ge=1024, le=100 * 1024 * 1024)
-    # Paths inside the execution sandbox, never the Auxilia host.
+    # Paths inside the execution sandbox, never the Harnesst host.
     allowed_roots: list[str] = Field(default_factory=lambda: ["/tmp"])  # nosec B108
     # Where an HTML artifact's scripts, styles, fonts and images may load from,
     # e.g. ["https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com"].

@@ -72,7 +72,7 @@ def classify_mcp_failure(exc: BaseException) -> MCPConnectionFailure:
                 code="oauth_redirect_not_allowed",
                 title="OAuth callback address is not allowed",
                 detail=(
-                    f"The provider rejected Auxilia's OAuth callback address{address}."
+                    f"The provider rejected Harnesst's OAuth callback address{address}."
                 ),
                 action=(
                     "Ask the provider to add this exact address to its OAuth "
@@ -84,18 +84,18 @@ def classify_mcp_failure(exc: BaseException) -> MCPConnectionFailure:
                 code="oauth_registration_denied",
                 title="OAuth registration is restricted",
                 detail=(
-                    "The provider refused to register Auxilia as an OAuth client. "
+                    "The provider refused to register Harnesst as an OAuth client. "
                     "It may only accept approved MCP clients."
                 ),
                 action=(
-                    "Ask the provider to approve Auxilia or supply OAuth client "
-                    "credentials issued for Auxilia."
+                    "Ask the provider to approve Harnesst or supply OAuth client "
+                    "credentials issued for Harnesst."
                 ),
             )
         return MCPConnectionFailure(
             code="oauth_registration_failed",
             title="OAuth registration failed",
-            detail="The provider could not register Auxilia as an OAuth client.",
+            detail="The provider could not register Harnesst as an OAuth client.",
             action=(
                 "Check the provider's OAuth requirements and configured client "
                 "credentials, then try again."
@@ -138,7 +138,7 @@ def classify_mcp_failure(exc: BaseException) -> MCPConnectionFailure:
         return MCPConnectionFailure(
             code="connection_timeout",
             title="The MCP server took too long to respond",
-            detail="Auxilia could not complete the connection within the time limit.",
+            detail="Harnesst could not complete the connection within the time limit.",
             action="Check the server status and try again.",
             retryable=True,
         )
@@ -148,9 +148,9 @@ def classify_mcp_failure(exc: BaseException) -> MCPConnectionFailure:
         or _first(errors, ConnectionError) is not None
     ):
         detail = (
-            "Auxilia could not establish a secure connection to the MCP server."
+            "Harnesst could not establish a secure connection to the MCP server."
             if any(term in lowered for term in ("ssl", "tls", "certificate"))
-            else "Auxilia could not establish a connection to the MCP server."
+            else "Harnesst could not establish a connection to the MCP server."
         )
         return MCPConnectionFailure(
             code="server_unreachable",

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.mcp_servers.service import AgentMCPServerService
 from app.database import get_db
 from app.database_connections.client import list_dbhub_source_ids
+from app.database_connections.config import BOOTSTRAP_SOURCE_ID
 from app.database_connections.files import (
     create_download_snapshot,
     delete_stored_file,
@@ -245,7 +246,7 @@ class DatabaseConnectionService(
                 # A write-enabled logical connection has a second DBHub source
                 # so its read and write tools can be configured independently.
                 source_count = sum(
-                    source_id != "_auxilia_bootstrap"
+                    source_id != BOOTSTRAP_SOURCE_ID
                     and not source_id.endswith(DBHUB_WRITE_SOURCE_SUFFIX)
                     for source_id in source_ids
                 )

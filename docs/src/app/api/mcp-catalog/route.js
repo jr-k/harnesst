@@ -1,6 +1,6 @@
 import { parse } from "yaml";
 
-// The canonical catalog file — the same one every auxilia deployment reads
+// The canonical catalog file — the same one every harnesst deployment reads
 // (backend/app/mcp/servers/settings.py). Fetched server-side because the CDN
 // bucket sends no CORS headers, and revalidated hourly.
 const CATALOG_URL =

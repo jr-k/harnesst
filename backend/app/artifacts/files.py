@@ -1,6 +1,6 @@
 """Bounded binary extraction, performed inside the execution sandbox.
 
-Never read a model-provided path from the Auxilia host filesystem. Walk with
+Never read a model-provided path from the Harnesst host filesystem. Walk with
 openat/O_NOFOLLOW so symlink swaps cannot escape the allowed output roots.
 """
 

@@ -25,7 +25,7 @@ describe("DisconnectSummaryDialog", () => {
 						{
 							serverId: "server-3",
 							serverName: "CRM",
-							detail: "Auxilia could not remove the local connection.",
+							detail: "Harnesst could not remove the local connection.",
 						},
 					],
 					unaffectedShared: [

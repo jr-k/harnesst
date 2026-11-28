@@ -19,7 +19,9 @@ from uuid import UUID
 from redis.asyncio import Redis
 from slack_sdk.web.async_client import AsyncWebClient
 
+from app.appearance.models import DEFAULT_APP_NAME
 from app.appearance.service import InstanceAppearanceService
+from app.artifacts.keys import artifact_descriptors
 from app.artifacts.service import ArtifactService
 from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
@@ -165,9 +167,7 @@ class SlackProtocolAdapter:
             return
         output = data.get("output")
         artifact = output.get("artifact") if isinstance(output, dict) else None
-        items = (
-            artifact.get("auxilia_artifacts") if isinstance(artifact, dict) else None
-        )
+        items = artifact_descriptors(artifact)
         if not isinstance(items, list):
             return
         for item in items:
@@ -219,10 +219,10 @@ class SlackRunConsumer(DeliveryConsumer):
         self.delivery = cast(SlackDelivery, record.delivery or {})
         self.redis = redis
         self.client = client
-        self.app_name = "auxilia"
+        self.app_name = DEFAULT_APP_NAME
         self.show_tool_callouts = True
         self.show_thinking_message = True
-        self.show_auxilia_link = True
+        self.show_harnesst_link = True
         self.artifact_ids: list[UUID] = []
 
     @property
@@ -254,7 +254,7 @@ class SlackRunConsumer(DeliveryConsumer):
                     return None
                 self.show_tool_callouts = config.show_tool_callouts
                 self.show_thinking_message = config.show_thinking_message
-                self.show_auxilia_link = config.show_auxilia_link
+                self.show_harnesst_link = config.show_harnesst_link
                 return AsyncWebClient(token=config.bot_token)
             except Exception:
                 if attempt == 2:
@@ -273,7 +273,7 @@ class SlackRunConsumer(DeliveryConsumer):
             logger.warning(
                 "Could not load the configured application name", exc_info=True
             )
-            return "auxilia"
+            return DEFAULT_APP_NAME
 
     async def run(self) -> None:
         client = await self._resolve_client()
@@ -606,7 +606,7 @@ class SlackRunConsumer(DeliveryConsumer):
 
     async def _instance_link_blocks(self) -> list[dict[str, Any]] | None:
         """Build the footer rendered inside the finalized streaming message."""
-        if not self.show_auxilia_link:
+        if not self.show_harnesst_link:
             return None
         async with AsyncSessionLocal() as db:
             thread = await ThreadRepository(db, self.record.workspace_id).get(

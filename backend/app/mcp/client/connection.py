@@ -3,9 +3,9 @@
 Every path that talks to a remote MCP server — the agent runtime
 (``app/runtime/toolset.py``), the handshake probes (``connectivity.py``) and the
 MCP-app endpoints — gets its client from :func:`build_client`, so the things
-auxilia needs on top of the framework defaults are decided once:
+harnesst needs on top of the framework defaults are decided once:
 
-* **Client identity.** The client names itself ``auxilia`` (with the backend
+* **Client identity.** The client names itself ``harnesst`` (with the backend
   version) instead of the SDK's anonymous ``mcp`` default: in ``initialize``
   on legacy servers, in every request's ``io.modelcontextprotocol/clientInfo``
   on 2026-07-28 ones, where the spec says clients SHOULD send it. Servers use
@@ -71,7 +71,7 @@ _fastmcp_logger.propagate = True
 UI_EXTENSION = "io.modelcontextprotocol/ui"
 UI_CAPABILITY = {"mimeTypes": ["text/html;profile=mcp-app"]}
 
-CLIENT_INFO = Implementation(name="auxilia", version=BACKEND_VERSION)
+CLIENT_INFO = Implementation(name="harnesst", version=BACKEND_VERSION)
 
 
 @dataclass(frozen=True)
@@ -273,7 +273,7 @@ class SessionKeepingTransport(StreamableHttpTransport):
 
 
 def build_client(spec: ConnectionSpec, *, terminate_on_close: bool = True) -> Client:
-    """A disconnected FastMCP ``Client`` for ``spec``, configured for auxilia.
+    """A disconnected FastMCP ``Client`` for ``spec``, configured for harnesst.
 
     Connect it with ``async with client:`` — reentrant, so a tool bound to it
     can enter it again while a longer-lived context already holds the session.

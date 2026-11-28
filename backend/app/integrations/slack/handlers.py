@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
+from app.appearance.models import DEFAULT_APP_NAME
 from app.appearance.service import InstanceAppearanceService
 from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
@@ -72,7 +73,7 @@ async def _instance_app_name() -> str:
             return (await InstanceAppearanceService(db).get_settings()).app_name
     except Exception:  # noqa: BLE001 — branding lookup must not break Slack delivery
         logger.warning("Could not load the configured application name", exc_info=True)
-        return "auxilia"
+        return DEFAULT_APP_NAME
 
 
 async def _client_for_bot(
@@ -863,7 +864,7 @@ async def handle_agent_message(
             await _post_agent_denial(
                 client,
                 event,
-                "Your Slack account is now linked to Auxilia.",
+                "Your Slack account is now linked to Harnesst.",
             )
         except (AlreadyExistsError, DomainValidationError, NotFoundError) as exc:
             await _post_agent_denial(client, event, str(exc))

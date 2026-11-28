@@ -58,7 +58,7 @@ def _link_prompt_text() -> str:
         "/settings?tab=profile&section=connected-accounts"
     )
     return (
-        "Link your Auxilia account first. Generate a code in "
+        "Link your Harnesst account first. Generate a code in "
         f"Profile > Connected accounts:\n{settings_url}\n"
         "Then send /link CODE here."
     )
@@ -488,7 +488,7 @@ async def _handle_callback(
         config.workspace_id, telegram_user_id
     )
     if identity is None:
-        await client.answer_callback(callback_id, "Link your Auxilia account first")
+        await client.answer_callback(callback_id, "Link your Harnesst account first")
         return
     try:
         if data.startswith("th:"):

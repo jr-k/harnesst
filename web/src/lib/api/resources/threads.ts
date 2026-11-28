@@ -301,7 +301,7 @@ export async function getPublicConversation(
 	token: string,
 ): Promise<PublicConversation> {
 	const response = await fetch(`/api/backend/public/conversations/${shareId}`, {
-		headers: { "X-Auxilia-Share-Token": token },
+		headers: { "X-Harnesst-Share-Token": token },
 		credentials: "omit",
 		cache: "no-store",
 	});
@@ -317,7 +317,7 @@ export async function getPublicArtifact(
 	const response = await fetch(
 		`/api/backend/public/conversations/${shareId}/artifacts/${artifactId}/content`,
 		{
-			headers: { "X-Auxilia-Share-Token": token },
+			headers: { "X-Harnesst-Share-Token": token },
 			credentials: "omit",
 			cache: "no-store",
 		},

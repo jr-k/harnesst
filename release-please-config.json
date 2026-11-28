@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "bump-minor-pre-major": true,
-  "bump-patch-for-minor-pre-major": true,
+  "bootstrap-sha": "8305a8f37556b9bcd42a7455f718c22dce4bf24e",
+  "versioning": "always-bump-patch",
   "changelog-sections": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },
@@ -19,13 +19,15 @@
   "packages": {
     "backend": {
       "release-type": "python",
-      "package-name": "auxilia-backend",
-      "component": "backend"
+      "package-name": "harnesst-backend",
+      "component": "backend",
+      "release-as": "2026.11.1"
     },
     "web": {
       "release-type": "node",
-      "package-name": "auxilia-web",
-      "component": "web"
+      "package-name": "harnesst-web",
+      "component": "web",
+      "release-as": "2026.11.1"
     }
   }
 }

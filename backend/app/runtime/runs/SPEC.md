@@ -53,7 +53,7 @@ does not replace it.
 ## Lifecycle (`RunStatus`)
 
 State names match the LangGraph Server v1 wire shape (the JS SDK already speaks
-them), plus `cancelled` for auxilia's explicit Stop:
+them), plus `cancelled` for harnesst's explicit Stop:
 
 | Status        | Meaning                                                        | Terminal |
 | ------------- | -------------------------------------------------------------- | -------- |
@@ -248,7 +248,7 @@ to the channel.
   `chat.startStream`/`appendStream`/`stopStream`, and once the log ends reads
   the terminal status off the durable record (the protocol terminal folds
   `cancelled` into `completed`; the record tells them apart) to post approval
-  blocks (interrupted) or the auxilia link (success).
+  blocks (interrupted) or the harnesst link (success).
 
 ## Multitask strategy (per thread)
 

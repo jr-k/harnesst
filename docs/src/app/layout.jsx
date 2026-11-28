@@ -6,12 +6,12 @@ import "./globals.css";
 
 export const metadata = {
 	title: {
-		template: "%s – auxilia",
-		default: "auxilia – Open-Source Web MCP Client",
+		template: "%s – harnesst",
+		default: "harnesst – Open-Source Web MCP Client",
 	},
 	description:
 		"Host and share MCP-powered AI assistants for your team. Open-source, self-hosted.",
-	applicationName: "auxilia",
+	applicationName: "harnesst",
 	icons: {
 		icon: "/logo.svg",
 	},
@@ -37,26 +37,26 @@ export default async function RootLayout({ children }) {
 						fontWeight: 700,
 						fontSize: "1.1rem",
 						letterSpacing: "-0.02em",
-						color: "var(--auxilia-fg)",
+						color: "var(--harnesst-fg)",
 					}}
 				>
 					<img
 						src="/logo.svg"
-						alt="auxilia"
+						alt="harnesst"
 						className="logo-light"
 						style={{ height: "1.5rem" }}
 					/>
 					<img
 						src="/logo-dark.svg"
-						alt="auxilia"
+						alt="harnesst"
 						className="logo-dark"
 						style={{ height: "1.5rem" }}
 					/>
-					auxilia
+					harnesst
 					<span className="pm-version-chip">v1.x</span>
 				</span>
 			}
-			projectLink="https://github.com/keurcien/auxilia"
+			projectLink="https://github.com/jr-k/harnesst"
 		>
 			<ThemeSwitch lite />
 		</Navbar>
@@ -82,8 +82,8 @@ export default async function RootLayout({ children }) {
 						<Footer
 							style={{
 								backgroundColor: "transparent",
-								borderTop: "1px solid var(--auxilia-sidebar-border)",
-								color: "var(--auxilia-muted)",
+								borderTop: "1px solid var(--harnesst-sidebar-border)",
+								color: "var(--harnesst-muted)",
 								fontFamily: "'IBM Plex Mono', monospace",
 								fontSize: "13px",
 								display: "flex",
@@ -93,14 +93,14 @@ export default async function RootLayout({ children }) {
 							}}
 						>
 							<span>
-								AGPL-3.0 {new Date().getFullYear()} © auxilia · built with
+								AGPL-3.0 {new Date().getFullYear()} © harnesst · built with
 								LangGraph + MCP
 							</span>
-							<span>github.com/keurcien/auxilia</span>
+							<span>github.com/jr-k/harnesst</span>
 						</Footer>
 					}
 					editLink="Edit this page on GitHub"
-					docsRepositoryBase="https://github.com/keurcien/auxilia/tree/main/docs"
+					docsRepositoryBase="https://github.com/jr-k/harnesst/tree/main/docs"
 					sidebar={{ defaultMenuCollapseLevel: 1, toggleButton: false }}
 					pageMap={pageMap}
 				>

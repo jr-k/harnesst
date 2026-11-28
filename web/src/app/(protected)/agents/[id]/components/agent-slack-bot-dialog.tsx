@@ -319,7 +319,7 @@ function AgentSlackSetupGuide({
 						<strong>Bot Token Scopes</strong>:
 					</p>
 					<p className="mt-2">
-						Do not add them under <strong>User Token Scopes</strong>. Auxilia
+						Do not add them under <strong>User Token Scopes</strong>. Harnesst
 						uses the <code className={badgeClass}>xoxb-</code> bot token, not
 						an <code className={badgeClass}>xoxp-</code> user token.
 					</p>
@@ -559,8 +559,8 @@ export default function AgentSlackBotDialog({
 	const [showThinkingMessage, setShowThinkingMessage] = useState(
 		settings.showThinkingMessage,
 	);
-	const [showAuxiliaLink, setShowAuxiliaLink] = useState(
-		settings.showAuxiliaLink,
+	const [showHarnesstLink, setShowHarnesstLink] = useState(
+		settings.showHarnesstLink,
 	);
 	const [toolDiscoveryMode, setToolDiscoveryMode] =
 		useState<SlackToolDiscoveryMode>(settings.toolDiscoveryMode);
@@ -585,7 +585,7 @@ export default function AgentSlackBotDialog({
 			requireMentionInThreads,
 			showToolCallouts,
 			showThinkingMessage,
-			showAuxiliaLink,
+			showHarnesstLink,
 			toolDiscoveryMode,
 			...(credentialsComplete
 				? {
@@ -830,15 +830,15 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show Auxilia link
+											Show Harnesst link
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Include “View in Auxilia” with successful responses.
+											Include “View in Harnesst” with successful responses.
 										</p>
 									</div>
 									<Switch
-										checked={showAuxiliaLink}
-										onCheckedChange={setShowAuxiliaLink}
+										checked={showHarnesstLink}
+										onCheckedChange={setShowHarnesstLink}
 										className="cursor-pointer data-[state=checked]:bg-petrol"
 									/>
 								</div>

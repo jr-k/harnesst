@@ -12,7 +12,7 @@ class ModelProviderSettings(BaseSettings):
     openrouter_api_key: str | None = None
     metaai_api_key: str | None = None
     # The project's canonical model catalog (see whitelist.py). Defaults to
-    # auxilia's hosted file so every installation picks up new models without
+    # harnesst's hosted file so every installation picks up new models without
     # upgrading — the LiteLLM cost-map pattern. Opt out by setting
     # MODEL_WHITELIST_URL= (empty) to use only the bundled snapshot, or point
     # it at your own file. Fetch failures always fall back to the bundled

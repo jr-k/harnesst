@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-auxilia is an open-source web MCP client, designed for users and companies to host and configure their MCP-powered AI assistants. auxilia only supports remote MCP servers. The key idea is that all context is provided to LLMs through MCP (skills, semantic search, web search, etc.), keeping auxilia as simple as possible.
+harnesst is an open-source web MCP client, designed for users and companies to host and configure their MCP-powered AI assistants. harnesst only supports remote MCP servers. The key idea is that all context is provided to LLMs through MCP (skills, semantic search, web search, etc.), keeping harnesst as simple as possible.
 
 Core features are MCP and agent management:
 
@@ -134,7 +134,7 @@ async def create_user(
 ## Repository Structure
 
 ```
-auxilia/
+harnesst/
 ├── backend/                           # FastAPI Python application
 │   ├── app/
 │   │   ├── agents/                    # Agent configuration domain — router → service → repository → model
@@ -160,7 +160,7 @@ auxilia/
 │   │   │   ├── client/                # connection.py — FastMCP Client construction (UI extension, lenient validation); auth.py — serverless OAuth provider; storage.py — Redis tokens; connectivity.py — auth dispatch + probes
 │   │   │   ├── servers/               # MCP server CRUD, API-key/OAuth credentials encryption
 │   │   │   │                          # catalog.py — official servers from a CDN YAML (see app/utils/remote_catalog.py)
-│   │   │   └── router.py              # auxilia_mcp (MCPServer) endpoint — advertises no tools yet
+│   │   │   └── router.py              # harnesst_mcp (MCPServer) endpoint — advertises no tools yet
 │   │   ├── model_providers/           # LLM provider configuration & catalog
 │   │   ├── runtime/                   # Execution pipeline — nothing under app/agents imports from here
 │   │   │   ├── agent.py               # Agent.build / .stream (astream_events v3 → protocol events), ResolvedAgent, build_runnable
@@ -285,7 +285,7 @@ Releases are automated by the **release-please** GitHub Action (`.github/workflo
 
 - Format: `<type>(<optional scope>): <description>`. Common types: `feat`, `fix`, `perf`, `refactor`, `deps`, `revert` (all appear in the changelog); `docs`, `chore`, `test`, `style`, `build`, `ci` (hidden, no bump).
 - Monorepo manifest mode (`release-please-config.json`): two packages, `backend` (python) and `web` (node), versioned independently. Which package bumps is decided by the **file paths** the commit touches, not the scope — the scope is changelog cosmetics.
-- Pre-1.0 bump rules are active (`bump-minor-pre-major` + `bump-patch-for-minor-pre-major`): `feat`/`fix` bump the **patch**, breaking changes (`feat!:` or a `BREAKING CHANGE:` footer) bump the **minor**.
+- Versions are calendar-based, `YYYY.MM.N`, starting at `2026.11.1` (`versioning: always-bump-patch`): every release, `feat`, `fix` or breaking, bumps `N`. Start a new month with a `Release-As: YYYY.MM.1` commit footer. The per-package `release-as` in `release-please-config.json` only pins the first release and must be removed once `2026.11.1` is tagged.
 - On merge, release-please maintains a release PR (`chore: release main`); merging that PR tags the release and triggers the Docker image publish for whichever package was bumped.
 
 ## Technology Stack
@@ -338,7 +338,7 @@ See **Backend conventions** above for the full layered architecture, naming rule
 - **Zustand stores** for client state (agents, threads, MCP servers, user)
 - **Axios interceptors** handle camelCase ↔ snake_case conversion automatically; the `tools` JSONB field is preserved as-is
 - **shadcn/ui** components in `components/ui/`; feature-specific components live next to their page
-- **Make frontend changes visible before handoff**: determine how the frontend is running after editing `web/`. If the `auxilia-web` Docker container is running without a source bind mount, rebuild and recreate it with `docker compose up -d --build web`, wait until it is healthy, and verify that it serves successfully. If the Next.js dev server is running, verify hot reload and restart it when needed. Never assume source edits are visible in a production Docker image.
+- **Make frontend changes visible before handoff**: determine how the frontend is running after editing `web/`. If the `harnesst-web` Docker container is running without a source bind mount, rebuild and recreate it with `docker compose up -d --build web`, wait until it is healthy, and verify that it serves successfully. If the Next.js dev server is running, verify hot reload and restart it when needed. Never assume source edits are visible in a production Docker image.
 - **Never pass an async/Promise-returning function directly to a void event handler** (`onClick`, `onChange`, `onSubmit`, etc.) — ESLint's `@typescript-eslint/no-misused-promises` flags it. Wrap the call so the handler returns void:
 
   ```tsx

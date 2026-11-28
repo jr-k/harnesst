@@ -1,0 +1,75 @@
+{
+  "color": {
+    "ocre": {
+      "value": "#E8A755",
+      "name": "Ocre",
+      "role": "Signature unie : CTA, symbole monochrome couleur"
+    },
+    "miel": {
+      "value": "#F3D97B",
+      "name": "Miel",
+      "role": "Facette lumière, badges, surbrillances"
+    },
+    "abricot": {
+      "value": "#E38F57",
+      "name": "Abricot",
+      "role": "Facette de transition, pictos"
+    },
+    "corail": {
+      "value": "#DC6C5A",
+      "name": "Corail",
+      "role": "Le t du logotype, accents éditoriaux"
+    },
+    "grenadine": {
+      "value": "#D65768",
+      "name": "Grenadine",
+      "role": "Facette, illustrations, données"
+    },
+    "framboise": {
+      "value": "#CA4F71",
+      "name": "Framboise",
+      "role": "Facette ombre, états actifs"
+    },
+    "prune": {
+      "value": "#9A3459",
+      "name": "Prune",
+      "role": "Liens et texte accent sur fond clair"
+    },
+    "encre": {
+      "value": "#14130E",
+      "name": "Encre",
+      "role": "Fond sombre principal, texte sur fond clair"
+    },
+    "charbon": {
+      "value": "#221F19",
+      "name": "Charbon",
+      "role": "Surfaces et cartes sur fond sombre"
+    },
+    "grege": {
+      "value": "#8F877B",
+      "name": "Grège",
+      "role": "Texte secondaire sur fond sombre"
+    },
+    "taupe": {
+      "value": "#645D53",
+      "name": "Taupe",
+      "role": "Texte secondaire sur fond clair"
+    },
+    "sable": {
+      "value": "#E9E0D2",
+      "name": "Sable",
+      "role": "Bordures, séparateurs sur fond clair"
+    },
+    "lin": {
+      "value": "#FAF6EE",
+      "name": "Lin",
+      "role": "Fond clair principal, texte sur fond sombre"
+    }
+  },
+  "font": {
+    "display": "Inter Tight",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "wordmark": "Inter Tight Italic 700 (vectorisé)"
+  }
+}

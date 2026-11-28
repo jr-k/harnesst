@@ -67,7 +67,7 @@ def _bound_telegram_tools(
         publish, share, or forward content on Telegram, including requests made
         from web chat and scheduled runs. Use it directly instead of a browser,
         computer-control tool, or external Telegram MCP. The destination is
-        fixed from the user's linked Auxilia profile.
+        fixed from the user's linked Harnesst profile.
         """
         cleaned_text = text.strip()
         if not cleaned_text:

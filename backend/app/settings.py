@@ -32,9 +32,9 @@ def settings_config(**overrides: Unpack[SettingsConfigDict]) -> SettingsConfigDi
 class AppSettings(BaseSettings):
     db_host: str = "localhost"
     db_port: int = 5432
-    db_user: str = "auxilia"
-    db_password: str = "auxilia"
-    db_name: str = "auxilia"
+    db_user: str = "harnesst"
+    db_password: str = "harnesst"
+    db_name: str = "harnesst"
     # Runs use the checkpoint pool concurrently with state hydration, HITL
     # reads and history reconstruction. Keep headroom above worker concurrency.
     checkpointer_pool_max_size: int = Field(default=20, ge=2)

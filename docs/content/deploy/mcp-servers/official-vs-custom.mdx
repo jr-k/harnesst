@@ -1,10 +1,10 @@
 # Official vs Custom MCP Servers
 
-**auxilia** distinguishes two categories of MCP servers: **official** (pre-configured in the catalog) and **custom** (user-registered by URL).
+**harnesst** distinguishes two categories of MCP servers: **official** (pre-configured in the catalog) and **custom** (user-registered by URL).
 
 ## Official MCP servers
 
-Official servers come from a catalog **auxilia** hosts as a single file, listing each server's URL, icon, and authentication type. Click **Add MCP server** to search the catalog and pick one — it prefills the form for you. Servers your workspace already runs are left out of the list.
+Official servers come from a catalog **harnesst** hosts as a single file, listing each server's URL, icon, and authentication type. Click **Add MCP server** to search the catalog and pick one — it prefills the form for you. Servers your workspace already runs are left out of the list.
 
 | Server    | Auth      | OAuth style        |
 | --------- | --------- | ------------------ |
@@ -35,17 +35,17 @@ Installing an official server creates a workspace MCP server entry pointing at t
 
 ### Keeping the catalog current
 
-Because the catalog is a hosted file rather than part of the release, new servers become available without upgrading **auxilia** — but the file is cached, so an admin decides when to pull changes in: **Sync catalog** on the MCP Servers page fetches it immediately and reports what changed. A malformed or unreachable file changes nothing; the last known-good catalog keeps being served.
+Because the catalog is a hosted file rather than part of the release, new servers become available without upgrading **harnesst** — but the file is cached, so an admin decides when to pull changes in: **Sync catalog** on the MCP Servers page fetches it immediately and reports what changed. A malformed or unreachable file changes nothing; the last known-good catalog keeps being served.
 
 Self-hosted deployments can point `MCP_CATALOG_URL` at their own file to publish an internal list of approved servers instead, or set it empty to pin the catalog bundled with the release.
 
 ### DCR servers
 
-Servers that support [Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591) handle OAuth automatically. When a user clicks **Connect**, **auxilia** registers itself as an OAuth client on the fly — no client ID or secret needed.
+Servers that support [Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591) handle OAuth automatically. When a user clicks **Connect**, **harnesst** registers itself as an OAuth client on the fly — no client ID or secret needed.
 
 ### Static-credential servers
 
-Some providers (GitHub, HubSpot, BigQuery, …) require you to register an OAuth application yourself in their dashboard and supply the client ID and secret to **auxilia** at install time.
+Some providers (GitHub, HubSpot, BigQuery, …) require you to register an OAuth application yourself in their dashboard and supply the client ID and secret to **harnesst** at install time.
 
 See the step-by-step guides:
 

@@ -128,7 +128,7 @@ def test_upload_writes_everything_once_then_reuses_by_digest():
 def test_upload_recreates_the_root_when_a_skill_changed():
     sandbox = StubSandbox()
     upload_skills(sandbox, skill_files([REPORT]))
-    sandbox.files["/tmp/auxilia-skills/report/scratch.txt"] = b"model wrote this"
+    sandbox.files["/tmp/harnesst-skills/report/scratch.txt"] = b"model wrote this"
 
     changed = parse_skill(skill_markdown("report", "Write a report"))  # files removed
     assert upload_skills(sandbox, skill_files([changed])) is True

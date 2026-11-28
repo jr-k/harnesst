@@ -194,7 +194,7 @@ async def discover_ollama_models(base_url: str) -> list[DiscoveredOllamaModel]:
                     chef=chef,
                     chef_slug=chef_slug,
                     multimodal="vision" in capabilities,
-                    # Auxilia's fallback structured-output path is a forced tool
+                    # Harnesst's fallback structured-output path is a forced tool
                     # call, so it is available only when Ollama confirms tools.
                     supports_structured_output=supports_tools,
                     supports_tools=supports_tools,

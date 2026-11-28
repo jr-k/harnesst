@@ -27,9 +27,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "auxilia",
+	title: "Harnesst",
 	description: "Platform for building AI-powered assistants",
-	applicationName: "auxilia",
+	applicationName: "Harnesst",
 	icons: {
 		apple: [
 			{
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 	},
 	appleWebApp: {
 		capable: true,
-		title: "auxilia",
+		title: "Harnesst",
 		statusBarStyle: "default",
 	},
 	formatDetection: {

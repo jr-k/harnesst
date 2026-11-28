@@ -27,8 +27,8 @@ services:
     build:
       context: ./web
       dockerfile: Dockerfile
-    image: ${DOCKERHUB_USERNAME:-auxilia}/auxilia-web:${VERSION:-latest}
-    container_name: auxilia-web
+    image: ${DOCKERHUB_USERNAME:-harnesst}/harnesst-web:${VERSION:-latest}
+    container_name: harnesst-web
     ports:
       - "3000:3000"
     environment:
@@ -53,23 +53,23 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: ${DOCKERHUB_USERNAME:-auxilia}/auxilia-backend:${VERSION:-latest}
-    container_name: auxilia-backend
+    image: ${DOCKERHUB_USERNAME:-harnesst}/harnesst-backend:${VERSION:-latest}
+    container_name: harnesst-backend
     ports:
       - "8000:8000"
     environment:
       # Database
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_USER: ${DB_USER:-auxilia}
-      DB_PASSWORD: ${DB_PASSWORD:-auxilia}
-      DB_NAME: ${DB_NAME:-auxilia}
+      DB_USER: ${DB_USER:-harnesst}
+      DB_PASSWORD: ${DB_PASSWORD:-harnesst}
+      DB_NAME: ${DB_NAME:-harnesst}
       CHECKPOINTER_POOL_MAX_SIZE: ${CHECKPOINTER_POOL_MAX_SIZE:-20}
       # Redis
       REDIS_HOST: redis
@@ -88,7 +88,7 @@ services:
       SMTP_USERNAME: ${SMTP_USERNAME:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
-      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-auxilia}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-harnesst}
       SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
       SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
       SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
@@ -112,14 +112,14 @@ services:
       OPEN_SANDBOX_TTL_MINUTES: ${OPEN_SANDBOX_TTL_MINUTES:-30}
       AGENT_RECURSION_LIMIT: ${AGENT_RECURSION_LIMIT:-100}
       ARTIFACT_BUCKET: ${ARTIFACT_BUCKET:-}
-      ARTIFACT_LOCAL_PATH: /var/lib/auxilia/artifacts
+      ARTIFACT_LOCAL_PATH: /var/lib/harnesst/artifacts
       ARTIFACT_S3_ENDPOINT_URL: ${ARTIFACT_S3_ENDPOINT_URL:-}
       ARTIFACT_S3_REGION: ${ARTIFACT_S3_REGION:-us-east-1}
       ARTIFACT_S3_ACCESS_KEY_ID: ${ARTIFACT_S3_ACCESS_KEY_ID:-}
       ARTIFACT_S3_SECRET_ACCESS_KEY: ${ARTIFACT_S3_SECRET_ACCESS_KEY:-}
       ARTIFACT_S3_SESSION_TOKEN: ${ARTIFACT_S3_SESSION_TOKEN:-}
       ARTIFACT_S3_ADDRESSING_STYLE: ${ARTIFACT_S3_ADDRESSING_STYLE:-auto}
-      ARTIFACT_PREFIX: ${ARTIFACT_PREFIX:-auxilia/artifacts}
+      ARTIFACT_PREFIX: ${ARTIFACT_PREFIX:-harnesst/artifacts}
       ARTIFACT_MAX_BYTES: ${ARTIFACT_MAX_BYTES:-20971520}
       ARTIFACT_HTML_SOURCES: ${ARTIFACT_HTML_SOURCES:-[]}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
@@ -127,11 +127,11 @@ services:
       # DBHub is an internal MCP data plane. The backend owns and reconciles
       # its generated config through the shared volume below.
       DBHUB_ENABLED: ${DBHUB_ENABLED:-true}
-      DBHUB_URL: ${DBHUB_URL:-http://auxilia-dbhub:8080}
+      DBHUB_URL: ${DBHUB_URL:-http://harnesst-dbhub:8080}
       DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:?Set DBHUB_AUTH_TOKEN}
-      DBHUB_CONFIG_PATH: /var/lib/auxilia/dbhub/dbhub.toml
-      DATABASE_FILES_STORAGE_PATH: /var/lib/auxilia/databases
-      DATABASE_FILES_RUNTIME_PATH: /var/lib/auxilia/databases
+      DBHUB_CONFIG_PATH: /var/lib/harnesst/dbhub/dbhub.toml
+      DATABASE_FILES_STORAGE_PATH: /var/lib/harnesst/databases
+      DATABASE_FILES_RUNTIME_PATH: /var/lib/harnesst/databases
       DATABASE_FILES_MAX_UPLOAD_BYTES: ${DATABASE_FILES_MAX_UPLOAD_BYTES:-1073741824}
     depends_on:
       postgres:
@@ -143,9 +143,9 @@ services:
       # on Linux; Docker Desktop already resolves the same hostname.
       - "host.docker.internal:host-gateway"
     volumes:
-      - dbhub-config:/var/lib/auxilia/dbhub
-      - database-files:/var/lib/auxilia/databases
-      - artifact-files:/var/lib/auxilia/artifacts
+      - dbhub-config:/var/lib/harnesst/dbhub
+      - database-files:/var/lib/harnesst/databases
+      - artifact-files:/var/lib/harnesst/artifacts
     restart: unless-stopped
     healthcheck:
       test:
@@ -160,12 +160,12 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   opensandbox:
     profiles: ["local-sandbox"]
     image: opensandbox/server:release-1.1.0
-    container_name: auxilia-opensandbox
+    container_name: harnesst-opensandbox
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
@@ -180,17 +180,17 @@ services:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
     networks:
-      - auxilia-network
+      - harnesst-network
 
   dbhub:
     image: bytebase/dbhub:1.5.0
-    container_name: auxilia-dbhub
+    container_name: harnesst-dbhub
     init: true
     user: "1000:1000"
     environment:
       DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:?Set DBHUB_AUTH_TOKEN}
-      DBHUB_ALLOWED_HOSTS: dbhub,dbhub:8080,auxilia-dbhub,auxilia-dbhub:8080,localhost,127.0.0.1
-    entrypoint: ["node", "/opt/auxilia/dbhub-reloader.mjs"]
+      DBHUB_ALLOWED_HOSTS: dbhub,dbhub:8080,harnesst-dbhub,harnesst-dbhub:8080,localhost,127.0.0.1
+    entrypoint: ["node", "/opt/harnesst/dbhub-reloader.mjs"]
     command:
       [
         "--transport",
@@ -204,8 +204,8 @@ services:
       ]
     volumes:
       - dbhub-config:/input:ro
-      - database-files:/var/lib/auxilia/databases
-      - ./docker/dbhub-reloader.mjs:/opt/auxilia/dbhub-reloader.mjs:ro
+      - database-files:/var/lib/harnesst/databases
+      - ./docker/dbhub-reloader.mjs:/opt/harnesst/dbhub-reloader.mjs:ro
     depends_on:
       backend:
         condition: service_healthy
@@ -225,11 +225,11 @@ services:
       retries: 6
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   redis:
     image: redis:7-alpine
-    container_name: auxilia-redis
+    container_name: harnesst-redis
     ports:
       - "6389:6379"
     volumes:
@@ -247,16 +247,16 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   postgres:
     image: postgres:17
-    container_name: auxilia-postgres
+    container_name: harnesst-postgres
     restart: always
     environment:
-      POSTGRES_USER: ${DB_USER:-auxilia}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-auxilia}
-      POSTGRES_DB: ${DB_NAME:-auxilia}
+      POSTGRES_USER: ${DB_USER:-harnesst}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-harnesst}
+      POSTGRES_DB: ${DB_NAME:-harnesst}
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
@@ -267,15 +267,15 @@ services:
       retries: 5
       timeout: 3s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@auxilia.ai
-      PGADMIN_DEFAULT_PASSWORD: auxilia
+      PGADMIN_DEFAULT_EMAIL: admin@harnesst.ai
+      PGADMIN_DEFAULT_PASSWORD: harnesst
     ports:
       - "5050:80"
     depends_on:
@@ -283,10 +283,10 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     networks:
-      - auxilia-network
+      - harnesst-network
 
 networks:
-  auxilia-network:
+  harnesst-network:
     driver: bridge
 
 volumes:

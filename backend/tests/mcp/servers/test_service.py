@@ -840,9 +840,9 @@ async def test_disconnect_shared_credential_is_unaffected(service, monkeypatch):
     factory.assert_not_called()
 
 
-async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeypatch):
+async def test_disconnect_all_processes_harnesst_last(service, mock_repo, monkeypatch):
     user = SimpleNamespace(id=uuid4())
-    regular_id, auxilia_id, shared_id = uuid4(), uuid4(), uuid4()
+    regular_id, harnesst_id, shared_id = uuid4(), uuid4(), uuid4()
     visible = [
         SimpleNamespace(
             id=regular_id,
@@ -851,8 +851,8 @@ async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeyp
             credential_scope=MCPCredentialScope.personal,
         ),
         SimpleNamespace(
-            id=auxilia_id,
-            name="Auxilia",
+            id=harnesst_id,
+            name="Harnesst",
             auth_type=MCPAuthType.oauth2,
             credential_scope=MCPCredentialScope.personal,
         ),
@@ -868,14 +868,14 @@ async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeyp
         id=regular_id, name="Regular", url="https://regular.example.com/mcp"
     )
     regular.auth_type = MCPAuthType.oauth2
-    auxilia = make_mcp_server(
-        id=auxilia_id, name="Auxilia", url="https://proxy.example.com/internal-mcp"
+    harnesst = make_mcp_server(
+        id=harnesst_id, name="Harnesst", url="https://proxy.example.com/internal-mcp"
     )
-    auxilia.auth_type = MCPAuthType.oauth2
-    mock_repo.list_by_ids = AsyncMock(return_value=[regular, auxilia])
+    harnesst.auth_type = MCPAuthType.oauth2
+    mock_repo.list_by_ids = AsyncMock(return_value=[regular, harnesst])
     factory = MagicMock()
     factory.list_connected_server_ids = AsyncMock(
-        return_value=[str(regular_id), str(auxilia_id)]
+        return_value=[str(regular_id), str(harnesst_id)]
     )
 
     def storage_for(_workspace_id, _user_id, server_id):
@@ -883,8 +883,8 @@ async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeyp
         storage.get_client_info = AsyncMock(
             return_value=SimpleNamespace(
                 client_id=(
-                    "current-auxilia-client"
-                    if server_id == str(auxilia_id)
+                    "current-harnesst-client"
+                    if server_id == str(harnesst_id)
                     else "other-client"
                 )
             )
@@ -894,7 +894,7 @@ async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeyp
     factory.get_storage.side_effect = storage_for
     monkeypatch.setattr(service_module, "TokenStorageFactory", lambda: factory)
     monkeypatch.setattr(
-        service_module, "resource_url", lambda: "https://auxilia.example.com/mcp"
+        service_module, "resource_url", lambda: "https://harnesst.example.com/mcp"
     )
     calls: list[UUID] = []
 
@@ -913,13 +913,13 @@ async def test_disconnect_all_processes_auxilia_last(service, mock_repo, monkeyp
     service._disconnect_personal_connection = AsyncMock(side_effect=disconnect)
 
     result = await service.disconnect_all_my_connections(
-        user, current_client_id="current-auxilia-client"
+        user, current_client_id="current-harnesst-client"
     )
 
-    assert calls[-1] == auxilia_id
+    assert calls[-1] == harnesst_id
     assert {item.server_id for item in result.disconnected} == {
         regular_id,
-        auxilia_id,
+        harnesst_id,
     }
     assert [item.server_id for item in result.unaffected_shared] == [shared_id]
 

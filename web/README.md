@@ -1,6 +1,6 @@
-# auxilia Web
+# harnesst Web
 
-Next.js 16 (App Router) frontend for auxilia — the chat UI, agent and MCP-server
+Next.js 16 (App Router) frontend for harnesst — the chat UI, agent and MCP-server
 management, and authentication.
 
 ## Stack

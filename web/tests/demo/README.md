@@ -42,7 +42,7 @@ to run against a non-local `BACKEND_URL` unless `DEMO_RESET_REMOTE=1`.
 
 `demo:seed` is reconciling (its own named resources are deleted and
 recreated, so spec changes always converge) and leaves everything else alone.
-Both create the first admin (`demo@auxilia.dev` / `auxilia-demo-123` —
+Both create the first admin (`demo@harnesst.dev` / `harnesst-demo-123` —
 override with `DEMO_EMAIL` / `DEMO_PASSWORD`) on a fresh workspace, then:
 
 | | Seeded |
@@ -115,11 +115,11 @@ real pointer is invisible in recordings. The overlay components live in
 `tests/utils/demo.ts` (`titleCard` / `brandCard` / `cursorClick` /
 `apiScene`); copy and timings are set at the call sites in the spec.
 
-Output: `web/demo-output/auxilia-demo.webm` (1440×900). Convert for sharing:
+Output: `web/demo-output/harnesst-demo.webm` (1440×900). Convert for sharing:
 
 ```sh
 # -ss 0.3 trims the pre-first-paint blank: the mp4's poster frame is the logo
-ffmpeg -ss 0.3 -i demo-output/auxilia-demo.webm -c:v libx264 -pix_fmt yuv420p demo-output/auxilia-demo.mp4
+ffmpeg -ss 0.3 -i demo-output/harnesst-demo.webm -c:v libx264 -pix_fmt yuv420p demo-output/harnesst-demo.mp4
 ```
 
 By default the demo/docs projects target `http://localhost:3100` (the

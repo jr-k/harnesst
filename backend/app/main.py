@@ -45,7 +45,7 @@ from app.invites.router import router as invites_router
 from app.logging_config import configure_logging
 from app.mcp.apps.router import router as mcp_apps_router
 from app.mcp.oauth.router import router as mcp_oauth_router
-from app.mcp.router import auxilia_mcp, transport_security_settings
+from app.mcp.router import harnesst_mcp, transport_security_settings
 from app.mcp.servers.router import router as mcp_servers_router
 from app.memories.router import router as memories_router
 from app.model_providers.router import router as model_providers_router
@@ -176,7 +176,7 @@ async def lifespan(app: FastAPI):
     for task in background:
         task.add_done_callback(_log_background_crash)
 
-    async with auxilia_mcp.session_manager.run():
+    async with harnesst_mcp.session_manager.run():
         try:
             yield
         finally:
@@ -382,7 +382,7 @@ app.include_router(whatsapp_router)
 
 app.mount(
     "/",
-    auxilia_mcp.streamable_http_app(
+    harnesst_mcp.streamable_http_app(
         stateless_http=True,
         json_response=True,
         transport_security=transport_security_settings(),

@@ -113,7 +113,7 @@ const SOURCE_OPTIONS: SearchSelectOption[] = [
 	{
 		value: "web",
 		label: "Web",
-		description: "Conversations started in auxilia",
+		description: "Conversations started in harnesst",
 		icon: <Globe2 />,
 	},
 	{

@@ -1,21 +1,21 @@
 # Embed an agent in a custom UI
 
-Sometimes the right place to talk to an agent isn't the **auxilia** chat app — it's *inside* the tool where the work is already happening. A customer-support agent in your Zendesk console. A data assistant in a Google Sheet. A back-office helper in your admin dashboard.
+Sometimes the right place to talk to an agent isn't the **harnesst** chat app — it's *inside* the tool where the work is already happening. A customer-support agent in your Zendesk console. A data assistant in a Google Sheet. A back-office helper in your admin dashboard.
 
 This tutorial walks through the patterns for doing that. The specifics vary by host system, but the overall shape is the same every time.
 
 ## The basic idea
 
-**auxilia** exposes one HTTP endpoint that starts a turn and streams the agent's response as it is generated. Your custom UI:
+**harnesst** exposes one HTTP endpoint that starts a turn and streams the agent's response as it is generated. Your custom UI:
 
 1. Captures what the user typed
-2. Sends it to **your own backend**, which forwards it to **auxilia** with a personal access token
+2. Sends it to **your own backend**, which forwards it to **harnesst** with a personal access token
 3. Reads the streamed events as they arrive and renders them
 
-The agent itself — its instructions, its tools, its MCP server bindings — lives in **auxilia**. Your custom UI is just a thin chat surface on top.
+The agent itself — its instructions, its tools, its MCP server bindings — lives in **harnesst**. Your custom UI is just a thin chat surface on top.
 
 ```
-Browser ──fetch──▶ Your backend (adds the PAT) ──▶ auxilia /api/backend/threads/{id}/runs/stream
+Browser ──fetch──▶ Your backend (adds the PAT) ──▶ harnesst /api/backend/threads/{id}/runs/stream
    ◀──── SSE ────────────── piped through ◀──────────────── SSE ────
 ```
 
@@ -29,20 +29,20 @@ Browser ──fetch──▶ Your backend (adds the PAT) ──▶ auxilia /api/
 
 ## What you'll need
 
-- An **auxilia** deployment reachable from your backend (see [Deploy & Configure](/deploy))
+- An **harnesst** deployment reachable from your backend (see [Deploy & Configure](/deploy))
 - A **personal access token** (see [Trigger agents over HTTP](/tutorials/http-invoke#step-1--mint-a-personal-access-token))
 - The agent's ID and a model ID (see [Step 2 of the same tutorial](/tutorials/http-invoke#step-2--find-the-agent-id-and-a-model-id))
 - A small backend of your own — any language that can make an HTTP request and stream the response
 
-All paths below go through the **auxilia** web app's proxy, so they start with `/api/backend`. If you address the backend service directly, drop that prefix.
+All paths below go through the **harnesst** web app's proxy, so they start with `/api/backend`. If you address the backend service directly, drop that prefix.
 
 ## Why you need a proxy
 
-Your browser code must not call **auxilia** directly, for three reasons:
+Your browser code must not call **harnesst** directly, for three reasons:
 
 - **The token is a secret.** A PAT acts as the user who owns it — their role, their agents, their connected MCP accounts. Anything shipped to a browser can be read from devtools.
-- **auxilia doesn't know your users.** Every request made with the PAT is that one **auxilia** user. Your backend is the only place that knows *which of your users* is asking, so it is the one that must decide whether they may use a given thread.
-- **Browsers would block it anyway.** **auxilia** only accepts cross-origin browser requests from its own web app.
+- **harnesst doesn't know your users.** Every request made with the PAT is that one **harnesst** user. Your backend is the only place that knows *which of your users* is asking, so it is the one that must decide whether they may use a given thread.
+- **Browsers would block it anyway.** **harnesst** only accepts cross-origin browser requests from its own web app.
 
 So the proxy has exactly three jobs:
 
@@ -56,8 +56,8 @@ Here is a complete proxy as a Next.js route handler. The same thirty lines trans
 
 ```ts
 // app/api/chat/[threadId]/route.ts
-const AUXILIA = process.env.AUXILIA_URL;   // https://your-auxilia-host/api/backend
-const PAT = process.env.AUXILIA_PAT;       // server-side only
+const HARNESST = process.env.HARNESST_URL;   // https://your-harnesst-host/api/backend
+const PAT = process.env.HARNESST_PAT;       // server-side only
 
 export async function POST(
   request: Request,
@@ -75,7 +75,7 @@ export async function POST(
   // 3: forward with the PAT. Only pass through the fields you intend to
   // expose — here, the user's text and nothing else.
   const { text } = await request.json();
-  const upstream = await fetch(`${AUXILIA}/threads/${threadId}/runs/stream`, {
+  const upstream = await fetch(`${HARNESST}/threads/${threadId}/runs/stream`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${PAT}`,
@@ -84,7 +84,7 @@ export async function POST(
     body: JSON.stringify({
       input: { messages: [{ type: "human", content: text }] },
     }),
-    // If the browser goes away, stop reading from auxilia too.
+    // If the browser goes away, stop reading from harnesst too.
     signal: request.signal,
   });
 
@@ -112,14 +112,14 @@ export async function POST(request: Request) {
   const user = await getSessionUser(request);
   if (!user) return new Response(null, { status: 401 });
 
-  const response = await fetch(`${AUXILIA}/threads`, {
+  const response = await fetch(`${HARNESST}/threads`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${PAT}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      agent_id: process.env.AUXILIA_AGENT_ID,
+      agent_id: process.env.HARNESST_AGENT_ID,
       model_id: "claude-haiku-4-5",
     }),
   });
@@ -146,7 +146,7 @@ POST /api/backend/threads/{thread_id}/runs/stream
 It takes the same body as [`runs/invoke`](/tutorials/http-invoke#step-4--send-a-message-and-wait-for-the-answer), starts the same kind of run, and answers with **Server-Sent Events** until the run ends, then closes the connection. One request per turn; context lives in the thread, so a follow-up message is simply another call on the same thread id.
 
 ```bash
-curl -N -X POST https://your-auxilia-host/api/backend/threads/0b1c6f9e-…/runs/stream \
+curl -N -X POST https://your-harnesst-host/api/backend/threads/0b1c6f9e-…/runs/stream \
   -H "Authorization: Bearer YOUR_PAT" \
   -H "Content-Type: application/json" \
   -d '{ "input": { "messages": [{ "type": "human", "content": "What did this customer last ask us about?" }] } }'
@@ -165,7 +165,7 @@ The response carries the run's id in the `X-Run-Id` header.
 
 ### What comes back
 
-Each frame is one `data:` line holding a JSON object. Frames with `"type": "event"` are [Agent Streaming Protocol](https://github.com/langchain-ai/agent-protocol/tree/main/streaming) events — the same ones the **auxilia** chat app renders from:
+Each frame is one `data:` line holding a JSON object. Frames with `"type": "event"` are [Agent Streaming Protocol](https://github.com/langchain-ai/agent-protocol/tree/main/streaming) events — the same ones the **harnesst** chat app renders from:
 
 ```
 data: {"type":"event","method":"lifecycle","params":{"namespace":[],"data":{"event":"running"}}}
@@ -213,13 +213,13 @@ Because the HTTP status is sent before the run starts, **a run that fails midway
 | Status | Body | Meaning |
 | --- | --- | --- |
 | `400` | `{"detail": "This thread already has an active run."}` | The previous turn is still running — wait, or send `multitask_strategy` |
-| `401` | `{"error": "oauth_required", "auth_url": "…"}` | An OAuth MCP server bound to the agent isn't connected for the token's user. Open `auth_url` once, signed in to **auxilia** as that user |
-| `403` / `404` | `{"detail": "…"}` | The thread belongs to another **auxilia** user, or doesn't exist |
+| `401` | `{"error": "oauth_required", "auth_url": "…"}` | An OAuth MCP server bound to the agent isn't connected for the token's user. Open `auth_url` once, signed in to **harnesst** as that user |
+| `403` / `404` | `{"detail": "…"}` | The thread belongs to another **harnesst** user, or doesn't exist |
 | `409` | `{"error": "model_unavailable", …}` / `{"error": "sandbox_unavailable", …}` | The thread's model or the agent's sandbox can't be used right now |
 
 ## Reading the stream in the browser
 
-`EventSource` can't send a `POST`, so read the response body with `fetch`. This is the whole client — it talks to the proxy above, never to **auxilia**:
+`EventSource` can't send a `POST`, so read the response body with `fetch`. This is the whole client — it talks to the proxy above, never to **harnesst**:
 
 ```ts
 type Handlers = {
@@ -295,7 +295,7 @@ When it returns, branch on `result.status`: `success` (you can replace the strea
 
 ## Reloads, dropped connections, and Stop
 
-A run belongs to **auxilia**, not to the HTTP request that started it. **Closing the connection does not stop the agent** — it keeps working and saves its answer to the thread. That gives you three building blocks, each one more route on your proxy:
+A run belongs to **harnesst**, not to the HTTP request that started it. **Closing the connection does not stop the agent** — it keeps working and saves its answer to the thread. That gives you three building blocks, each one more route on your proxy:
 
 - **Show a conversation again** (page reload, returning user, a stream that dropped): `GET /api/backend/threads/{thread_id}/state` returns the saved conversation as `values.messages` — a list of `{ "type": "human" | "ai" | "tool", "content": … }`. An AI message's `content` is either a string or a list of blocks; render the blocks whose `type` is `"text"`. If `next` is non-empty the thread is still running or waiting for an approval.
 - **A Stop button**: `POST /api/backend/threads/{thread_id}/runs/{run_id}/cancel`, with the run id from the `X-Run-Id` response header. Aborting the browser's `fetch` alone only stops *watching*.
@@ -334,7 +334,7 @@ Use `{ "type": "reject", "message": "Not this recipient" }` to refuse; the agent
 You have three ways to deal with this, in increasing order of effort:
 
 - **Only expose agents whose tools are on `always allow`** — no approvals possible, simplest UX. Review the agent's [tool settings](/agents/tools).
-- **Route approvals back to the auxilia web app** — the thread shows up there with the pending approval; your UI just says "waiting for approval".
+- **Route approvals back to the harnesst web app** — the thread shows up there with the pending approval; your UI just says "waiting for approval".
 - **Build approval UI into your custom app** — render the `action_requests`, send the decision through your proxy.
 
 ## A typical integration plan
@@ -348,7 +348,7 @@ You have three ways to deal with this, in increasing order of effort:
 
 ## Using the LangChain SDK instead
 
-**auxilia** also serves the full Agent Streaming Protocol session the `@langchain/react` / `@langchain/langgraph-sdk` clients consume — `POST /threads/{thread_id}/commands` to start and resume runs, and `POST /threads/{thread_id}/stream/events`, a long-lived SSE session that follows every run of the thread and re-attaches to a run in progress. It is what the **auxilia** chat app itself uses. Reach for it if you are building a full chat client in React and want `useStream` to manage state, optimistic updates and reconnection for you; point its `apiUrl` at your proxy, which then has to forward those paths (plus `/state` and `/history`). For everything else, `runs/stream` is the simpler contract.
+**harnesst** also serves the full Agent Streaming Protocol session the `@langchain/react` / `@langchain/langgraph-sdk` clients consume — `POST /threads/{thread_id}/commands` to start and resume runs, and `POST /threads/{thread_id}/stream/events`, a long-lived SSE session that follows every run of the thread and re-attaches to a run in progress. It is what the **harnesst** chat app itself uses. Reach for it if you are building a full chat client in React and want `useStream` to manage state, optimistic updates and reconnection for you; point its `apiUrl` at your proxy, which then has to forward those paths (plus `/state` and `/history`). For everything else, `runs/stream` is the simpler contract.
 
 For one-shot, non-streaming calls (useful for slower-moving surfaces like spreadsheet cells), use `POST /api/backend/threads/{thread_id}/runs/invoke`, which blocks and returns the final answer — see **[Trigger agents over HTTP](/tutorials/http-invoke)**.
 
@@ -356,8 +356,8 @@ For one-shot, non-streaming calls (useful for slower-moving surfaces like spread
 
 Rather than prescribe code, here's the shape of a few concrete integrations teams have built:
 
-- **Google Sheets add-on** — an Apps Script sidebar with a text input. User selects a range, types a question, the add-on serializes the range as CSV, calls **auxilia** via Apps Script's URL fetch, streams the answer into the sidebar. Good for ad-hoc analysis.
-- **Zendesk side panel** — a Zendesk app that, for the currently open ticket, posts the ticket context + the rep's question to the **auxilia** agent and displays the streamed response. The agent has HubSpot and product-docs MCP servers so it can speak to the customer in context.
+- **Google Sheets add-on** — an Apps Script sidebar with a text input. User selects a range, types a question, the add-on serializes the range as CSV, calls **harnesst** via Apps Script's URL fetch, streams the answer into the sidebar. Good for ad-hoc analysis.
+- **Zendesk side panel** — a Zendesk app that, for the currently open ticket, posts the ticket context + the rep's question to the **harnesst** agent and displays the streamed response. The agent has HubSpot and product-docs MCP servers so it can speak to the customer in context.
 - **Internal React dashboard** — a floating chat widget that talks to a "data assistant" agent with BigQuery access. The widget remembers the thread ID in `localStorage` so the user can keep a single conversation across sessions.
 
 When you build one of these, consider sharing it in **[Case Studies](/case-studies)** — it helps other teams figure out the right shape for their own integration.

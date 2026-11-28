@@ -1,6 +1,6 @@
 {
 	"name": "web",
-	"version": "0.12.176",
+	"version": "2026.11.1",
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
@@ -16,7 +16,7 @@
 		"demo:web": "NEXT_DIST_DIR=.next-demo next build && NEXT_DIST_DIR=.next-demo next start -p \"${DEMO_PORT:-3100}\"",
 		"demo:video": "PLAYWRIGHT_BASE_URL=\"${PLAYWRIGHT_BASE_URL:-http://localhost:${DEMO_PORT:-3100}}\" playwright test --project=demo",
 		"docs:screenshots": "PLAYWRIGHT_BASE_URL=\"${PLAYWRIGHT_BASE_URL:-http://localhost:${DEMO_PORT:-3100}}\" playwright test --project=docs",
-		"test:visual:update": "docker run --rm -v \"$PWD\":/work -v auxilia-web-node-modules:/work/node_modules -w /work -e HOME=/root mcr.microsoft.com/playwright:v1.61.1-noble sh -lc \"npm ci && npx playwright test --project=visual --update-snapshots\""
+		"test:visual:update": "docker run --rm -v \"$PWD\":/work -v harnesst-web-node-modules:/work/node_modules -w /work -e HOME=/root mcr.microsoft.com/playwright:v1.61.1-noble sh -lc \"npm ci && npx playwright test --project=visual --update-snapshots\""
 	},
 	"dependencies": {
 		"@langchain/core": "^1.4.1",

@@ -79,7 +79,7 @@ class AgentSlackBotDB(BaseDBModel, table=True):
         default=True,
         sa_column=Column(Boolean, nullable=False, server_default="true"),
     )
-    show_auxilia_link: bool = Field(
+    show_harnesst_link: bool = Field(
         default=True,
         sa_column=Column(Boolean, nullable=False, server_default="true"),
     )
@@ -136,7 +136,7 @@ class SlackIdentityDB(BaseDBModel, table=True):
 
 
 class SlackThreadBindingDB(BaseDBModel, table=True):
-    """Maps Slack's external thread coordinates to an internal Auxilia thread."""
+    """Maps Slack's external thread coordinates to an internal Harnesst thread."""
 
     __tablename__ = "slack_thread_bindings"
     __table_args__ = (

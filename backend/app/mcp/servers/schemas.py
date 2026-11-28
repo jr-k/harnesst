@@ -307,7 +307,7 @@ class MCPDisconnectedConnection(MCPConnectionReference):
 
 
 class MCPConnectionDisconnectFailure(MCPConnectionReference):
-    """A personal connection Auxilia could not remove locally."""
+    """A personal connection Harnesst could not remove locally."""
 
     detail: str
 

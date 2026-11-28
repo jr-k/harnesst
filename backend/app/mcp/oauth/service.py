@@ -40,7 +40,7 @@ from app.utils.encryption import decrypt_value, encrypt_value
 from app.workspaces.service import WorkspaceService
 
 
-SCOPE = "auxilia"
+SCOPE = "harnesst"
 AUTHORIZATION_REQUEST_TTL = timedelta(minutes=10)
 AUTHORIZATION_CODE_TTL = timedelta(minutes=5)
 ACCESS_TOKEN_TTL = timedelta(hours=1)
@@ -63,19 +63,19 @@ def resource_url() -> str:
     return f"{issuer_url()}/mcp"
 
 
-class AuxiliaAuthorizationCode(AuthorizationCode):
+class HarnesstAuthorizationCode(AuthorizationCode):
     request_id: UUID
     user_id: UUID
     workspace_id: UUID
 
 
-class AuxiliaRefreshToken(RefreshToken):
+class HarnesstRefreshToken(RefreshToken):
     grant_id: UUID
     user_id: UUID
     workspace_id: UUID
 
 
-class AuxiliaAccessToken(AccessToken):
+class HarnesstAccessToken(AccessToken):
     grant_id: UUID
     user_id: UUID
     workspace_id: UUID
@@ -156,7 +156,9 @@ class MCPOAuthService:
             raise AuthorizeError("invalid_target", "Unknown MCP resource")
         scopes = params.scopes or [SCOPE]
         if set(scopes) != {SCOPE}:
-            raise AuthorizeError("invalid_scope", "Only the auxilia scope is supported")
+            raise AuthorizeError(
+                "invalid_scope", "Only the harnesst scope is supported"
+            )
 
         handle = _opaque_token()
         await self.repository.create_authorization_request(
@@ -253,7 +255,7 @@ class MCPOAuthService:
 
     async def load_authorization_code(
         self, client: OAuthClientInformationFull, raw_code: str
-    ) -> AuxiliaAuthorizationCode | None:
+    ) -> HarnesstAuthorizationCode | None:
         row = await self.repository.get_authorization_code(_digest(raw_code))
         if (
             row is None
@@ -263,7 +265,7 @@ class MCPOAuthService:
             or row.workspace_id is None
         ):
             return None
-        return AuxiliaAuthorizationCode(
+        return HarnesstAuthorizationCode(
             code=raw_code,
             scopes=row.scopes,
             expires_at=(row.expires_at.timestamp()),
@@ -281,7 +283,7 @@ class MCPOAuthService:
     async def exchange_authorization_code(
         self,
         client: OAuthClientInformationFull,
-        code: AuxiliaAuthorizationCode,
+        code: HarnesstAuthorizationCode,
     ) -> OAuthToken:
         row = await self.repository.get_authorization_code(
             _digest(code.code), for_update=True
@@ -318,12 +320,12 @@ class MCPOAuthService:
         await self.db.flush()
         return self._token_response(access, refresh, grant.scopes)
 
-    async def load_access_token(self, raw_token: str) -> AuxiliaAccessToken | None:
+    async def load_access_token(self, raw_token: str) -> HarnesstAccessToken | None:
         grant = await self.repository.get_access_grant(_digest(raw_token))
         if not await self._grant_is_valid(grant, access=True):
             return None
         assert grant is not None
-        return AuxiliaAccessToken(
+        return HarnesstAccessToken(
             token=raw_token,
             client_id=grant.client_id,
             scopes=grant.scopes,
@@ -341,7 +343,7 @@ class MCPOAuthService:
 
     async def load_refresh_token(
         self, client: OAuthClientInformationFull, raw_token: str
-    ) -> AuxiliaRefreshToken | None:
+    ) -> HarnesstRefreshToken | None:
         grant = await self.repository.get_refresh_grant(_digest(raw_token))
         if (
             not await self._grant_is_valid(grant, access=False)
@@ -349,7 +351,7 @@ class MCPOAuthService:
             or grant.client_id != client.client_id
         ):
             return None
-        return AuxiliaRefreshToken(
+        return HarnesstRefreshToken(
             token=raw_token,
             client_id=grant.client_id,
             scopes=grant.scopes,
@@ -364,7 +366,7 @@ class MCPOAuthService:
     async def exchange_refresh_token(
         self,
         client: OAuthClientInformationFull,
-        token: AuxiliaRefreshToken,
+        token: HarnesstRefreshToken,
         scopes: list[str],
     ) -> OAuthToken:
         grant = await self.repository.get_grant_for_update(token.grant_id)

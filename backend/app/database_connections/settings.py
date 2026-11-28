@@ -21,7 +21,7 @@ class DBHubSettings(BaseSettings):
 
 class DatabaseFileSettings(BaseSettings):
     storage_path: Path = BACKEND_DIR.parent / ".runtime" / "databases"
-    runtime_path: Path = Path("/var/lib/auxilia/databases")
+    runtime_path: Path = Path("/var/lib/harnesst/databases")
     max_upload_bytes: int = 1024 * 1024 * 1024
 
     model_config = settings_config(env_prefix="database_files_")

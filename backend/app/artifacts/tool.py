@@ -7,6 +7,7 @@ from uuid import UUID
 from deepagents.backends.sandbox import BaseSandbox
 from langchain_core.tools import InjectedToolCallId, tool
 
+from app.artifacts.keys import ARTIFACTS_KEY
 from app.artifacts.schemas import PresentFile
 from app.artifacts.service import ArtifactService
 from app.database import AsyncSessionLocal
@@ -66,6 +67,6 @@ def present_files_tool(
             for x in items
         ]
         # Tool-result content must be a string for every provider adapter.
-        return json.dumps({"files": summary}), {"auxilia_artifacts": items}
+        return json.dumps({"files": summary}), {ARTIFACTS_KEY: items}
 
     return present_files

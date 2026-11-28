@@ -25,7 +25,7 @@ configs:
 services:
   opensandbox:
     image: opensandbox/server:release-1.1.0
-    container_name: auxilia-opensandbox
+    container_name: harnesst-opensandbox
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
@@ -40,17 +40,17 @@ services:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
     networks:
-      - auxilia-network
+      - harnesst-network
 
   dbhub:
     image: bytebase/dbhub:1.5.0
-    container_name: auxilia-dbhub
+    container_name: harnesst-dbhub
     init: true
     user: "1000:1000"
     environment:
       DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:-change-me-in-development}
       DBHUB_ALLOWED_HOSTS: dbhub,dbhub:8080,localhost,localhost:8080,127.0.0.1,127.0.0.1:8080
-    entrypoint: ["node", "/opt/auxilia/dbhub-reloader.mjs"]
+    entrypoint: ["node", "/opt/harnesst/dbhub-reloader.mjs"]
     command:
       [
         "--transport",
@@ -66,8 +66,8 @@ services:
       - "127.0.0.1:8080:8080"
     volumes:
       - ./.runtime/dbhub:/input:ro
-      - ./.runtime/databases:/var/lib/auxilia/databases
-      - ./docker/dbhub-reloader.mjs:/opt/auxilia/dbhub-reloader.mjs:ro
+      - ./.runtime/databases:/var/lib/harnesst/databases
+      - ./docker/dbhub-reloader.mjs:/opt/harnesst/dbhub-reloader.mjs:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -84,11 +84,11 @@ services:
       retries: 6
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   redis:
     image: redis:7-alpine
-    container_name: auxilia-redis
+    container_name: harnesst-redis
     ports:
       - "6379:6379"
     volumes:
@@ -103,18 +103,18 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   postgres:
     image: postgres:17
-    container_name: auxilia-postgres
+    container_name: harnesst-postgres
     restart: always
     # POSTGRES_* only initialize an empty volume. If DB_* changes later,
     # update the existing role/database explicitly or recreate the dev volume.
     environment:
-      POSTGRES_USER: ${DB_USER:-auxilia}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-auxilia}
-      POSTGRES_DB: ${DB_NAME:-auxilia}
+      POSTGRES_USER: ${DB_USER:-harnesst}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-harnesst}
+      POSTGRES_DB: ${DB_NAME:-harnesst}
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
@@ -125,15 +125,15 @@ services:
       retries: 5
       timeout: 3s
     networks:
-      - auxilia-network
+      - harnesst-network
 
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@auxilia.ai
-      PGADMIN_DEFAULT_PASSWORD: auxilia
+      PGADMIN_DEFAULT_EMAIL: admin@harnesst.ai
+      PGADMIN_DEFAULT_PASSWORD: harnesst
     ports:
       - "5050:80"
     depends_on:
@@ -141,10 +141,10 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     networks:
-      - auxilia-network
+      - harnesst-network
 
 networks:
-  auxilia-network:
+  harnesst-network:
     driver: bridge
 
 volumes:

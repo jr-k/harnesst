@@ -16,7 +16,10 @@ from app.integrations.langfuse.schemas import LangfusePromptVersion
 
 PRODUCTION = "production"
 MAX_VERSIONS = 20
-AUTHOR_KEY = "auxilia_published_by"
+AUTHOR_KEY = "harnesst_published_by"
+# Prompts published before the rename to harnesst carry this key.
+LEGACY_AUTHOR_KEY = "auxilia_published_by"
+AUTHOR_KEYS = (AUTHOR_KEY, LEGACY_AUTHOR_KEY)
 
 
 def _to_version(prompt: object) -> LangfusePromptVersion:
@@ -32,10 +35,12 @@ def _to_version(prompt: object) -> LangfusePromptVersion:
         labels=prompt.labels,
         commit_message=prompt.commit_message,
         text=prompt.prompt,
-        author=config.get(AUTHOR_KEY) or (created_by if created_by != "API" else None),
+        author=config.get(AUTHOR_KEY)
+        or config.get(LEGACY_AUTHOR_KEY)
+        or (created_by if created_by != "API" else None),
         created_at=extra.get("createdAt"),
         public_config={
-            key: value for key, value in config.items() if key != AUTHOR_KEY
+            key: value for key, value in config.items() if key not in AUTHOR_KEYS
         },
     )
 

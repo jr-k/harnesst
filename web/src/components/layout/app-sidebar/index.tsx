@@ -25,7 +25,6 @@ import {
 	Pencil,
 	Trash2,
 	LogOut,
-	BookOpen,
 	Settings,
 	Users,
 	Undo2,
@@ -366,9 +365,9 @@ const THREAD_PROJECT_FILTER_ICON: Record<ThreadProjectFilter, LucideIcon> = {
 	noProject: FolderX,
 };
 
-const THREAD_COMPLETION_FILTER_KEY = "auxilia:recent-threads-completion-filter";
-const THREAD_SOURCE_FILTER_KEY = "auxilia:recent-threads-source-filter";
-const THREAD_PROJECT_FILTER_KEY = "auxilia:recent-threads-project-filter";
+const THREAD_COMPLETION_FILTER_KEY = "harnesst:recent-threads-completion-filter";
+const THREAD_SOURCE_FILTER_KEY = "harnesst:recent-threads-source-filter";
+const THREAD_PROJECT_FILTER_KEY = "harnesst:recent-threads-project-filter";
 
 function parseThreadCompletionFilter(
 	value: string | null,
@@ -480,7 +479,7 @@ export function AppSidebar() {
 	}, [isMobile, pathname, setOpenMobile]);
 
 	useEffect(() => {
-		const saved = window.localStorage.getItem("auxilia:sidebar-mode");
+		const saved = window.localStorage.getItem("harnesst:sidebar-mode");
 		if (saved !== "projects") return;
 		queueMicrotask(() => {
 			setSidebarMode("projects");
@@ -547,7 +546,7 @@ export function AppSidebar() {
 	const changeSidebarMode = (mode: "threads" | "projects") => {
 		if (mode === "projects") selection.clear();
 		setSidebarMode(mode);
-		window.localStorage.setItem("auxilia:sidebar-mode", mode);
+		window.localStorage.setItem("harnesst:sidebar-mode", mode);
 	};
 
 	const cycleThreadCompletionFilter = () => {
@@ -1294,12 +1293,6 @@ export function AppSidebar() {
 										onClick: () => {
 											navigateTo("/settings");
 										},
-									},
-									{
-										label: "Documentation",
-										icon: <BookOpen />,
-										onClick: () =>
-											window.open("https://auxilia-docs.vercel.app/", "_blank"),
 									},
 									{
 										label: THEME_LABELS[themeMode],

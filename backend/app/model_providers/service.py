@@ -226,7 +226,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             )
         if not entry.supports_tools:
             raise ModelUnavailableError(
-                model_id, "it does not advertise the tool support Auxilia requires"
+                model_id, "it does not advertise the tool support Harnesst requires"
             )
         api_key, base_url = await self._provider_connection(entry.provider)
         if not api_key and not base_url:
@@ -382,7 +382,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                 )
             if entry is not None and not entry.supports_tools:
                 raise DomainValidationError(
-                    "This model does not advertise tool support, which Auxilia requires."
+                    "This model does not advertise tool support, which Harnesst requires."
                 )
             api_key, base_url = await self._provider_connection(provider)
             if not api_key and not base_url:

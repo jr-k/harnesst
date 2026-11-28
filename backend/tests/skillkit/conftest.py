@@ -35,7 +35,7 @@ def repo_tree() -> dict[str, bytes]:
             "margin-audit",
             "Recompute margins from raw exports. Use when margins look off.",
             body="# Steps\n\nRun `python scripts/clean.py` then `scripts/pivot.py`.\n",
-            extra='metadata:\n  auxilia-requires: "python>=3.11; pandas>=2.1; egress=none"\n',
+            extra='metadata:\n  harnesst-requires: "python>=3.11; pandas>=2.1; egress=none"\n',
         ),
         "skills/margin-audit/scripts/clean.py": b"import sys\nprint(sys.argv)\n",
         "skills/margin-audit/scripts/pivot.py": b"import pandas\n",

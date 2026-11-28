@@ -129,7 +129,7 @@ function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
 					</p>
 					<p>
 						Keep this token private. Anyone who has it can control the bot.
-						Auxilia stores it encrypted.
+						Harnesst stores it encrypted.
 					</p>
 				</div>
 			),
@@ -264,8 +264,8 @@ export default function AgentTelegramBotDialog({
 	const [showToolCallouts, setShowToolCallouts] = useState(
 		settings.showToolCallouts,
 	);
-	const [showAuxiliaLink, setShowAuxiliaLink] = useState(
-		settings.showAuxiliaLink,
+	const [showHarnesstLink, setShowHarnesstLink] = useState(
+		settings.showHarnesstLink,
 	);
 	const [toolDiscoveryMode, setToolDiscoveryMode] =
 		useState<TelegramToolDiscoveryMode>(settings.toolDiscoveryMode);
@@ -275,7 +275,7 @@ export default function AgentTelegramBotDialog({
 			enabled,
 			requireMentionInGroups: requireMention,
 			showToolCallouts,
-			showAuxiliaLink,
+			showHarnesstLink,
 			toolDiscoveryMode,
 			...(token.trim() ? { botToken: token.trim() } : {}),
 		});
@@ -497,15 +497,15 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show Auxilia link
+											Show Harnesst link
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Include “View in Auxilia” with successful responses.
+											Include “View in Harnesst” with successful responses.
 										</p>
 									</div>
 									<Switch
-										checked={showAuxiliaLink}
-										onCheckedChange={setShowAuxiliaLink}
+										checked={showHarnesstLink}
+										onCheckedChange={setShowHarnesstLink}
 										className="cursor-pointer data-[state=checked]:bg-petrol"
 									/>
 								</div>

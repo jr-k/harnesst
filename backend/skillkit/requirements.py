@@ -5,7 +5,7 @@ Declared in frontmatter as **one string** under ``metadata`` — the spec makes
 keys, and deepagents coerces nested values with ``str()``. So::
 
     metadata:
-      auxilia-requires: "python>=3.11; pandas>=2.1, openpyxl; egress=none"
+      harnesst-requires: "python>=3.11; pandas>=2.1, openpyxl; egress=none"
 
 Grammar: ``;``-separated clauses. A clause is ``python<spec>``,
 ``image<spec>``, ``egress=none|allowlist|open``, or a ``,``-separated list of
@@ -30,7 +30,9 @@ from packaging.version import InvalidVersion, Version
 from skillkit.model import Frontmatter
 
 
-REQUIRES_KEY = "auxilia-requires"
+REQUIRES_KEY = "harnesst-requires"
+# Skills written before the rename to harnesst use this key.
+LEGACY_REQUIRES_KEY = "auxilia-requires"
 EGRESS_VALUES = ("none", "allowlist", "open")
 _SPEC_CLAUSE = re.compile(r"^(python|image)\s*(.*)$")
 
@@ -103,7 +105,9 @@ class Verdict:
 def requirements_text(frontmatter: Frontmatter | None) -> str | None:
     if frontmatter is None:
         return None
-    value = frontmatter.metadata.get(REQUIRES_KEY)
+    value = frontmatter.metadata.get(REQUIRES_KEY) or frontmatter.metadata.get(
+        LEGACY_REQUIRES_KEY
+    )
     return value.strip() if value and value.strip() else None
 
 

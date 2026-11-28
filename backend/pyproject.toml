@@ -1,7 +1,7 @@
 [project]
 name = "backend"
-version = "0.11.133"
-description = "auxilia backend — FastAPI service for hosting MCP-powered AI assistants"
+version = "2026.11.1"
+description = "harnesst backend — FastAPI service for hosting MCP-powered AI assistants"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.14"

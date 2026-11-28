@@ -11,8 +11,8 @@ export const BACKEND_URL = (process.env.BACKEND_URL ?? "http://localhost:8000").
 	/\/$/,
 	"",
 );
-export const DEMO_EMAIL = process.env.DEMO_EMAIL ?? "demo@auxilia.dev";
-export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "auxilia-demo-123";
+export const DEMO_EMAIL = process.env.DEMO_EMAIL ?? "demo@harnesst.dev";
+export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "harnesst-demo-123";
 
 /**
  * Pacing factor for the recorded UI walkthrough: 2 = beats, typing and
@@ -302,7 +302,7 @@ export async function brandCard(page: Page, opts: BrandCardOpts): Promise<void> 
 			     On the instant intro it renders statically — the pre-card cover
 			     already shows it at this exact spot (video poster frame). -->
 			<img src="/logo.svg" alt="" width="72" height="72" ${opts.instant ? "" : 'class="dc-word"'} style="animation-delay:80ms;position:relative;bottom:-11px;" />
-			<span ${opts.instant ? "" : 'class="dc-word"'} style="animation-delay:160ms;font-family:var(--font-space-grotesk),sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-0.03em;color:#101820;">auxilia</span>
+			<span ${opts.instant ? "" : 'class="dc-word"'} style="animation-delay:160ms;font-family:var(--font-space-grotesk),sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-0.03em;color:#101820;">harnesst</span>
 		</div>
 		<div class="dc-bar" style="--dc-bar-w:236px;height:3px;background:#16606e;border-radius:2px;margin-top:12px;"></div>
 		<p class="dc-fade" style="margin:22px 0 0;font-family:var(--font-hanken-grotesk),sans-serif;font-size:20px;color:#56646a;">${opts.tagline}</p>

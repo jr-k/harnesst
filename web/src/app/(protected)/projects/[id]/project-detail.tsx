@@ -110,10 +110,10 @@ type FolderDialogState = {
 } | null;
 
 const viewStorageKey = (workspaceId: string, projectId: string) =>
-	`auxilia:project-view:${workspaceId}:${projectId}`;
+	`harnesst:project-view:${workspaceId}:${projectId}`;
 
 const LARGE_VIEWPORT = "(min-width: 1024px)";
-const INFO_PANEL_WIDTH_STORAGE_KEY = "auxilia:project-info-panel-width";
+const INFO_PANEL_WIDTH_STORAGE_KEY = "harnesst:project-info-panel-width";
 const INFO_PANEL_MIN_WIDTH = 340;
 const INFO_PANEL_DEFAULT_WIDTH = 470;
 

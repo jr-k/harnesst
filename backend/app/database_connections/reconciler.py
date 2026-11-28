@@ -19,6 +19,7 @@ from app.database_connections.client import (
 from app.database_connections.config import (
     BOOTSTRAP_SOURCE_ID,
     GENERATED_CONFIG_HEADER,
+    LEGACY_GENERATED_CONFIG_HEADER,
     build_dbhub_config,
     source_description,
 )
@@ -139,7 +140,9 @@ class DBHubReconciler:
             return
         await self._cleanup_orphaned_files(force=True)
         current = await asyncio.to_thread(_read_if_exists, dbhub_settings.config_path)
-        if current is None or not current.startswith(GENERATED_CONFIG_HEADER):
+        if current is None or not current.startswith(
+            (GENERATED_CONFIG_HEADER, LEGACY_GENERATED_CONFIG_HEADER)
+        ):
             # A missing/older generator version may still expose the former
             # unrestricted execute_sql tool. Commit the safety boundary before
             # hydration or filesystem work, both of which can fail.

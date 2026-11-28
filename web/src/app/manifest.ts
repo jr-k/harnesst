@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const DEFAULT_APP_NAME = "auxilia";
+const DEFAULT_APP_NAME = "Harnesst";
 const DEFAULT_ICONS: MetadataRoute.Manifest["icons"] = [
 	{
 		src: "/pwa-icon-192.png",

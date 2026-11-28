@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const CLONE_COMMAND = "git clone https://github.com/keurcien/auxilia && cd auxilia && make up";
+const CLONE_COMMAND = "git clone https://github.com/jr-k/harnesst && cd harnesst && make up";
 
 function CloneChip() {
 	const [copied, setCopied] = useState(false);

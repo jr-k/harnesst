@@ -71,7 +71,7 @@ class WhatsAppRunConsumer(DeliveryConsumer):
         self.record = record
         self.delivery = cast(WhatsAppDelivery, record.delivery or {})
         self.redis = redis
-        self.show_auxilia_link = True
+        self.show_harnesst_link = True
 
     async def _config(self):
         async with AsyncSessionLocal() as db:
@@ -79,7 +79,7 @@ class WhatsAppRunConsumer(DeliveryConsumer):
                 UUID(self.delivery["whatsapp_connection_id"])
             )
         if config is not None:
-            self.show_auxilia_link = config.show_auxilia_link
+            self.show_harnesst_link = config.show_harnesst_link
         return config
 
     async def run(self) -> None:
@@ -116,14 +116,14 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             if record.status is RunStatus.interrupted:
                 await self._post_approvals(config)
             elif record.status is RunStatus.success:
-                await self._post_auxilia_link(config)
+                await self._post_harnesst_link(config)
             elif record.status in {
                 RunStatus.error,
                 RunStatus.timeout,
             } and is_mcp_reauth_error(record.error):
                 await self._send_text(
                     config,
-                    "Reconnect this agent's MCP servers in Auxilia, then try again.",
+                    "Reconnect this agent's MCP servers in Harnesst, then try again.",
                 )
             cursor.completed = True
             await self._save_cursor(cursor)
@@ -137,7 +137,7 @@ class WhatsAppRunConsumer(DeliveryConsumer):
                 await self._send_text(
                     config,
                     "Sorry, I could not deliver the complete response. "
-                    "Open the conversation in Auxilia to continue.",
+                    "Open the conversation in Harnesst to continue.",
                 )
             except Exception:
                 logger.exception(
@@ -234,7 +234,7 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             await self._send_text(
                 config,
                 "A generated file could not be attached here. "
-                "Open the conversation in Auxilia to download it.",
+                "Open the conversation in Harnesst to download it.",
             )
 
     async def _post_approvals(self, config) -> None:
@@ -249,9 +249,9 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             tool_name = scope.interrupt.value.get("tool_name") or "An MCP tool"
             await self._send_text(
                 config,
-                f"{tool_name} needs more information. Answer in Auxilia.",
+                f"{tool_name} needs more information. Answer in Harnesst.",
             )
-            await self._post_auxilia_link(config, elicitation=True)
+            await self._post_harnesst_link(config, elicitation=True)
             return
         if scope.interrupt.id is None:
             return
@@ -302,19 +302,19 @@ class WhatsAppRunConsumer(DeliveryConsumer):
                         row.token,
                     )
                 else:
-                    await self._post_auxilia_link(config, approval=True)
+                    await self._post_harnesst_link(config, approval=True)
                     row.message_id = "web"
                 db.add(row)
                 await db.commit()
 
-    async def _post_auxilia_link(
+    async def _post_harnesst_link(
         self,
         config,
         *,
         approval: bool = False,
         elicitation: bool = False,
     ) -> None:
-        if not self.show_auxilia_link and not approval and not elicitation:
+        if not self.show_harnesst_link and not approval and not elicitation:
             return
         async with AsyncSessionLocal() as db:
             thread = await ThreadRepository(db, self.record.workspace_id).get(
@@ -323,11 +323,11 @@ class WhatsAppRunConsumer(DeliveryConsumer):
         if thread is None:
             return
         prefix = (
-            "Approve in Auxilia"
+            "Approve in Harnesst"
             if approval
-            else "Answer in Auxilia"
+            else "Answer in Harnesst"
             if elicitation
-            else "View in Auxilia"
+            else "View in Harnesst"
         )
         await self._send_text(
             config,

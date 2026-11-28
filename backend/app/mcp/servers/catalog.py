@@ -34,7 +34,7 @@ from app.utils.remote_catalog import RemoteCatalog
 # fallback and uploaded as-is to the CDN (`MCP_CATALOG_URL`).
 _BUNDLED_PATH = Path(__file__).parent / "catalog.yaml"
 _HTTP_HEADER_NAME = re.compile(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$")
-_AUXILIA_TEMPLATE_URL = "https://your-auxilia.example.com/mcp"
+_HARNESST_TEMPLATE_URL = "https://your-harnesst.example.com/mcp"
 
 
 def _validate_http_url(value: str, field: str = "url") -> None:
@@ -248,7 +248,7 @@ async def get_catalog() -> list[OfficialServer]:
                 "requires_url_configuration": False,
             }
         )
-        if entry.url == _AUXILIA_TEMPLATE_URL
+        if entry.url == _HARNESST_TEMPLATE_URL
         else entry
         for entry in catalog
     ]

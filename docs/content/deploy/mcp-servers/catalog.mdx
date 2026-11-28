@@ -8,7 +8,7 @@ import { MCPCatalog } from "../../../src/components/mcp-catalog";
 
 The official catalog is the curated list of remote MCP servers offered in the **Add an MCP server** dialog. Entries are templates: installing one copies its endpoint, auth type, and description into your workspace — nothing links back to the catalog afterwards.
 
-The list below is live — it's the same CDN-hosted file every **auxilia** deployment reads.
+The list below is live — it's the same CDN-hosted file every **harnesst** deployment reads.
 
 <MCPCatalog />
 
@@ -19,7 +19,7 @@ The canonical catalog is a hand-editable YAML file behind a CDN, so new servers 
 Deployments control it with one variable:
 
 ```env
-# Default: auxilia's hosted catalog (the list above)
+# Default: harnesst's hosted catalog (the list above)
 # MCP_CATALOG_URL=https://pub-fee562950db945e0af49322d187f2a02.r2.dev/mcp/catalog.yaml
 
 # Point it at your own file to publish an internal list of approved servers

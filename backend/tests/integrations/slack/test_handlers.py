@@ -557,7 +557,7 @@ async def test_legacy_click_on_identifiable_interrupt_points_to_the_web_ui(
     assert resumed == []
     assert updates == []  # buttons stay — the card is never marked
     assert len(posts) == 1
-    assert "auxilia" in posts[0]["text"]
+    assert "Harnesst" in posts[0]["text"]
 
 
 async def test_id_tagged_click_never_falls_back_to_the_emoji_scan():

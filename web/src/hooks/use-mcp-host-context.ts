@@ -7,10 +7,10 @@ import type { McpUiHostContext, McpUiStyles } from "@modelcontextprotocol/ext-ap
  * hardcoded defaults (usually light theme), ignoring the host's theme.
  */
 
-type AuxiliaToken = string;
+type HarnesstToken = string;
 type McpVariable = keyof McpUiStyles;
 
-const TOKEN_MAP: [McpVariable, AuxiliaToken][] = [
+const TOKEN_MAP: [McpVariable, HarnesstToken][] = [
 	["--color-background-primary", "--background"],
 	["--color-background-secondary", "--card"],
 	["--color-background-tertiary", "--accent"],
@@ -113,8 +113,8 @@ function resolveStyleVariables(): Partial<McpUiStyles> {
 	const computed = getComputedStyle(document.documentElement);
 	const variables: Partial<McpUiStyles> = {};
 
-	for (const [mcpKey, auxiliaToken] of TOKEN_MAP) {
-		const value = computed.getPropertyValue(auxiliaToken).trim();
+	for (const [mcpKey, harnesstToken] of TOKEN_MAP) {
+		const value = computed.getPropertyValue(harnesstToken).trim();
 		if (value) {
 			variables[mcpKey] = mcpKey.startsWith("--color-")
 				? normalizeColor(value)

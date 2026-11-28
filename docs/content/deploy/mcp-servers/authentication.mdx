@@ -1,6 +1,6 @@
 # MCP Server Authentication
 
-**auxilia** supports three authentication methods for remote MCP servers.
+**harnesst** supports three authentication methods for remote MCP servers.
 
 ## None
 
@@ -13,7 +13,7 @@ For servers that accept a static API key or token:
 1. Select **API Key** as the auth type
 2. Paste the key
 
-**auxilia** encrypts the key before writing it to the database (the encryption key is derived from `BACKEND_ENCRYPTION_SALT`). On every request the key is sent as:
+**harnesst** encrypts the key before writing it to the database (the encryption key is derived from `BACKEND_ENCRYPTION_SALT`). On every request the key is sent as:
 
 ```
 Authorization: Bearer <your-api-key>
@@ -23,16 +23,16 @@ The key is shared across all users of the workspace.
 
 ## OAuth 2.0
 
-For servers that use OAuth, **auxilia** supports two credential-management styles:
+For servers that use OAuth, **harnesst** supports two credential-management styles:
 
 ### Dynamic Client Registration (DCR)
 
-With DCR, **auxilia** registers itself as an OAuth client with the MCP server on the fly — you don't need to create anything in the provider's dashboard.
+With DCR, **harnesst** registers itself as an OAuth client with the MCP server on the fly — you don't need to create anything in the provider's dashboard.
 
 Flow:
 
 1. User clicks **Connect** on the server card
-2. **auxilia** fetches the server's OAuth metadata
+2. **harnesst** fetches the server's OAuth metadata
 3. If DCR is supported, a client is registered automatically
 4. User is redirected to the provider's consent screen
 5. On callback, tokens are stored in Redis, scoped to that user
@@ -41,14 +41,14 @@ DCR is used by most official servers (Notion, Linear, Sentry, Stripe, Supabase, 
 
 ### Static OAuth credentials
 
-Some providers require you to create an OAuth application yourself and give **auxilia** the client ID and secret.
+Some providers require you to create an OAuth application yourself and give **harnesst** the client ID and secret.
 
 Flow:
 
 1. Admin creates an OAuth app in the provider's dashboard
-2. Admin enters **Client ID** + **Client Secret** when installing the server in **auxilia**
+2. Admin enters **Client ID** + **Client Secret** when installing the server in **harnesst**
 3. User clicks **Connect**
-4. **auxilia** uses the pre-registered credentials with a PKCE challenge
+4. **harnesst** uses the pre-registered credentials with a PKCE challenge
 5. User is redirected to the provider's consent screen
 6. On callback, tokens are stored in Redis, scoped to that user
 
@@ -77,4 +77,4 @@ Each user has their own token set for every MCP server they've connected. Tokens
 - **Reconnect** opens the normal authorization flow again and stores a new personal token set.
 - **Reset all connections** is a separate admin operation that wipes stored OAuth state for every user of one server. Use it only after changing shared OAuth configuration or rotating an OAuth application.
 
-When an authorization server advertises an OAuth revocation endpoint, **auxilia** also asks the provider to revoke the token. This remote step is best effort. Local credentials are still removed when the provider is unavailable or rejects the revocation request, and the disconnect report shows that warning.
+When an authorization server advertises an OAuth revocation endpoint, **harnesst** also asks the provider to revoke the token. This remote step is best effort. Local credentials are still removed when the provider is unavailable or rejects the revocation request, and the disconnect report shows that warning.

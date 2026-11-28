@@ -18,7 +18,7 @@ MultitaskStrategy = Literal["reject", "enqueue"]
 
 class RunStatus(str, Enum):
     """Run lifecycle. Names match the LangGraph Server v1 wire shape; `cancelled`
-    is auxilia's explicit Stop."""
+    is harnesst's explicit Stop."""
 
     pending = "pending"
     running = "running"

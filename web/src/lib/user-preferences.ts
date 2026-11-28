@@ -2,9 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 
-const RESPONSE_SOUND_KEY = "auxilia:play-response-sound";
-const SHOW_SHORTCUTS_IN_MENU_KEY = "auxilia:show-shortcuts-in-menu";
-const CONFIRM_EXTERNAL_LINKS_KEY = "auxilia:confirm-external-links";
+const RESPONSE_SOUND_KEY = "harnesst:play-response-sound";
+const SHOW_SHORTCUTS_IN_MENU_KEY = "harnesst:show-shortcuts-in-menu";
+const CONFIRM_EXTERNAL_LINKS_KEY = "harnesst:confirm-external-links";
 const responseSoundListeners = new Set<() => void>();
 const shortcutsMenuListeners = new Set<() => void>();
 const externalLinksListeners = new Set<() => void>();

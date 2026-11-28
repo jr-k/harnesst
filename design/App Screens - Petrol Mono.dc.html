@@ -31,7 +31,7 @@ a:hover { opacity: 0.85; }
       <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 12px; box-shadow: 0 2px 16px rgba(10,25,30,0.06); padding: 18px;" data-screen-label="24a settings entry">
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; color: #8A9AA0;">SETTINGS → SKILL SOURCES — NOT CONNECTED (NOTHING IS "MISSING")</div>
         <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin-top: 12px;">Skill sources</div>
-        <p style="font-size: 12.5px; color: #56646A; line-height: 1.55; margin: 6px 0 0;">If your developers keep skills in a code repository, connect it here. Auxilia reads skills from it — always from a version you choose, never from moving code.</p>
+        <p style="font-size: 12.5px; color: #56646A; line-height: 1.55; margin: 6px 0 0;">If your developers keep skills in a code repository, connect it here. Harnesst reads skills from it — always from a version you choose, never from moving code.</p>
         <button style="margin-top: 14px; padding: 8px 14px; border: 1px solid #DCE4E4; border-radius: 7px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer;">Connect a repository</button>
         <p style="font-size: 11px; color: #8A9AA0; margin: 10px 0 0;">Quiet, secondary button, admin settings only. The Skills library itself shows no trace of this until a source exists — no empty tab, no upsell.</p>
       </div>
@@ -40,7 +40,7 @@ a:hover { opacity: 0.85; }
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
           <div style="display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid #16606E; border-radius: 10px; background: #F6F9F9; padding: 12px 14px; cursor: pointer;">
             <span style="width: 14px; height: 14px; flex: none; margin-top: 2px; border-radius: 999px; border: 4.5px solid #16606E; box-sizing: border-box; background: #FFFFFF;"></span>
-            <span><span style="display: block; font-size: 13.5px; font-weight: 700;">GitHub</span><span style="display: block; font-size: 12px; color: #56646A; line-height: 1.5; margin-top: 2px;">Install the Auxilia app on your GitHub organization and pick a repository. <span style="font-weight: 600; color: #101820;">The connection belongs to the workspace, not to you</span> — nobody else will ever need a GitHub account.</span></span>
+            <span><span style="display: block; font-size: 13.5px; font-weight: 700;">GitHub</span><span style="display: block; font-size: 12px; color: #56646A; line-height: 1.5; margin-top: 2px;">Install the Harnesst app on your GitHub organization and pick a repository. <span style="font-weight: 600; color: #101820;">The connection belongs to the workspace, not to you</span> — nobody else will ever need a GitHub account.</span></span>
           </div>
           <div style="display: flex; gap: 12px; align-items: flex-start; border: 1px solid #DCE4E4; border-radius: 10px; padding: 12px 14px; cursor: pointer;" style-hover="background: #F6F9F9;">
             <span style="width: 14px; height: 14px; flex: none; margin-top: 2px; border-radius: 999px; border: 1.5px solid #C4CED0; box-sizing: border-box; background: #FFFFFF;"></span>
@@ -55,7 +55,7 @@ a:hover { opacity: 0.85; }
       <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 14px; box-shadow: 0 8px 32px rgba(10,25,30,0.12); padding: 20px;" data-screen-label="24a pick version">
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; color: #8A9AA0;">CONNECT — STEP 3 OF 3 · PIN A VERSION</div>
         <div style="font-size: 14.5px; font-weight: 700; margin-top: 10px;">Which version should your agents use?</div>
-        <p style="font-size: 12.5px; color: #56646A; line-height: 1.55; margin: 6px 0 0;">Auxilia uses exactly this version until you choose a newer one. Work in the repository never changes your agents by surprise.</p>
+        <p style="font-size: 12.5px; color: #56646A; line-height: 1.55; margin: 6px 0 0;">Harnesst uses exactly this version until you choose a newer one. Work in the repository never changes your agents by surprise.</p>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
           <div style="display: flex; align-items: center; gap: 10px; border: 1.5px solid #16606E; border-radius: 9px; background: #F6F9F9; padding: 10px 13px;">
             <span style="width: 13px; height: 13px; flex: none; border-radius: 999px; border: 4px solid #16606E; box-sizing: border-box; background: #FFFFFF;"></span>
@@ -188,12 +188,12 @@ a:hover { opacity: 0.85; }
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
         <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 10px; padding: 14px 16px;" data-screen-label="24c sync failing">
           <div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 12.5px; font-weight: 700; flex: 1;">Sync failing (network, rate limit)</span><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; color: #7A5C1E; background: #FBF3E2; border-radius: 4px; padding: 2px 7px;">TEMPORARY</span></div>
-          <div style="display: flex; align-items: center; gap: 9px; border: 1px solid #F0DCC2; border-radius: 8px; background: #FDF9F0; padding: 9px 12px; margin-top: 10px;"><span style="font-size: 11.5px; color: #7A5C1E; flex: 1;">Can't reach ops-toolkits since 09:14. Your skills keep working from v2.4.1, which is stored in Auxilia.</span><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #7A5C1E; text-decoration: underline; cursor: pointer;">retry</span></div>
+          <div style="display: flex; align-items: center; gap: 9px; border: 1px solid #F0DCC2; border-radius: 8px; background: #FDF9F0; padding: 9px 12px; margin-top: 10px;"><span style="font-size: 11.5px; color: #7A5C1E; flex: 1;">Can't reach ops-toolkits since 09:14. Your skills keep working from v2.4.1, which is stored in Harnesst.</span><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #7A5C1E; text-decoration: underline; cursor: pointer;">retry</span></div>
           <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6E7C80; background: #F6F9F9; border-radius: 6px; padding: 7px 10px; margin-top: 8px;">banner on the source page only; the library stays calm — nothing is degraded for users</div>
         </div>
         <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 10px; padding: 14px 16px;" data-screen-label="24c access lost">
           <div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 12.5px; font-weight: 700; flex: 1;">App uninstalled / access revoked</span><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; color: #B04A3A; background: #FBEFED; border-radius: 4px; padding: 2px 7px;">NEEDS A DECISION</span></div>
-          <p style="font-size: 12px; color: #56646A; line-height: 1.5; margin: 8px 0 0;"><em>"Auxilia no longer has access to ops-toolkits. Skills keep working from v2.4.1, but updates stopped and won't resume on their own."</em> → <span style="font-weight: 600; color: #101820;">Reconnect</span> or <span style="font-weight: 600; color: #101820;">Remove source</span>.</p>
+          <p style="font-size: 12px; color: #56646A; line-height: 1.5; margin: 8px 0 0;"><em>"Harnesst no longer has access to ops-toolkits. Skills keep working from v2.4.1, but updates stopped and won't resume on their own."</em> → <span style="font-weight: 600; color: #101820;">Reconnect</span> or <span style="font-weight: 600; color: #101820;">Remove source</span>.</p>
           <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6E7C80; background: #F6F9F9; border-radius: 6px; padding: 7px 10px; margin-top: 8px;">same state for uninstall + revoke — the user-facing fact is identical: access is gone</div>
         </div>
         <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 10px; padding: 14px 16px;" data-screen-label="24c ref gone">
@@ -253,7 +253,7 @@ a:hover { opacity: 0.85; }
       </div>
       <div style="background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 12px; box-shadow: 0 2px 16px rgba(10,25,30,0.06); padding: 16px 18px;">
         <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; color: #8A9AA0;">SHOW EVERYTHING, OR ADMIN-CURATED?</div>
-        <p style="font-size: 12.5px; color: #56646A; line-height: 1.6; margin: 8px 0 0;"><span style="font-weight: 700; color: #101820;">Show everything.</span> The repo IS the curation — a developer merged each skill deliberately, and a second curation layer in Auxilia means two places for "why can't I see it?" Visibility ≠ enablement: nothing runs until someone attaches it to an agent.<br><span style="font-weight: 700; color: #101820;">The concession:</span> for a monorepo, the source can point at a subfolder (set at connect time) — a path filter, not a curation UI.</p>
+        <p style="font-size: 12.5px; color: #56646A; line-height: 1.6; margin: 8px 0 0;"><span style="font-weight: 700; color: #101820;">Show everything.</span> The repo IS the curation — a developer merged each skill deliberately, and a second curation layer in Harnesst means two places for "why can't I see it?" Visibility ≠ enablement: nothing runs until someone attaches it to an agent.<br><span style="font-weight: 700; color: #101820;">The concession:</span> for a monorepo, the source can point at a subfolder (set at connect time) — a path filter, not a curation UI.</p>
       </div>
     </div>
   </div>
@@ -672,9 +672,9 @@ a:hover { opacity: 0.85; }
     </div>
     <div style="width: 340px; background: #FFFFFF; border: 1px solid #E9EEEE; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Sheets sidebar">
       <div style="display: flex; align-items: center; gap: 9px; padding: 14px 16px; border-bottom: 1px solid #E9EEEE;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 20px; height: 20px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 20px; height: 20px;">
         <span style="min-width: 0;">
-          <span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia <span style="color: #8A9AA0; font-weight: 600;">· sheets</span></span>
+          <span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst <span style="color: #8A9AA0; font-weight: 600;">· sheets</span></span>
           <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; margin-top: 1px;">// analyse de campagnes</span>
         </span>
         <span style="margin-left: auto; color: #8A9AA0; font-size: 15px; cursor: pointer;" style-hover="color: #101820;">✕</span>
@@ -746,8 +746,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Usage analytics">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1018,8 +1018,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Settings — tokens and models">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1192,7 +1192,7 @@ a:hover { opacity: 0.85; }
     </div>
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Trigger editor — Weekly GMV recap">
       <div style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 0 14px; gap: 12px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
         <span style="width: 28px; height: 1px; background: #E9EEEE;"></span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; color: #8A9AA0;" title="Agents">🤖</span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: #EDF3F3; box-shadow: inset 0 0 0 1px #DCE4E4; font-size: 14px;" title="Triggers">⏱</span>
@@ -1320,8 +1320,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Add MCP server — catalog">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1389,8 +1389,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Add MCP server — custom form">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1474,7 +1474,7 @@ a:hover { opacity: 0.85; }
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #6E7C80;">
                   <span style="font-weight: 600; color: #46545A;">Callback URL</span>
-                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #101820;">https://auxilia.choose.app/oauth/callback</span>
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #101820;">https://harnesst.example.com/oauth/callback</span>
                   <span style="display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; border: 1px solid #E9EEEE; font-size: 11px; font-weight: 600; color: #56646A; cursor: pointer;" style-hover="background: #F1F5F5;">Copy</span>
                 </div>
               </div>
@@ -1502,8 +1502,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="MCP server detail — Notion">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1730,8 +1730,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Triggers list">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1801,8 +1801,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="MCP servers page">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -1870,8 +1870,8 @@ a:hover { opacity: 0.85; }
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Users page">
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -2002,7 +2002,7 @@ a:hover { opacity: 0.85; }
     </div>
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Agent editor v4 — two panels, config + overview">
       <div style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 0 14px; gap: 12px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
         <span style="width: 28px; height: 1px; background: #E9EEEE;"></span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: #EDF3F3; box-shadow: inset 0 0 0 1px #DCE4E4; font-size: 14px;" title="Agents">🤖</span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; color: #8A9AA0;" title="Triggers">⏱</span>
@@ -2186,7 +2186,7 @@ Rules:
     </div>
     <div style="width: 1560px; height: 980px; display: flex; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 24px rgba(10,25,30,0.10); font-family: 'Hanken Grotesk', sans-serif; color: #101820;" data-screen-label="Agent editor v3 — one-page spec, no playground">
       <div style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 0 14px; gap: 12px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
         <span style="width: 28px; height: 1px; background: #E9EEEE;"></span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: #EDF3F3; box-shadow: inset 0 0 0 1px #DCE4E4; font-size: 14px;" title="Agents">🤖</span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; color: #8A9AA0;" title="Triggers">⏱</span>
@@ -2363,7 +2363,7 @@ Rules:
 
       <!-- Sidebar (rail) -->
       <div style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 0 14px; gap: 12px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
         <span style="width: 28px; height: 1px; background: #E9EEEE;"></span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: #EDF3F3; box-shadow: inset 0 0 0 1px #DCE4E4; font-size: 14px;" title="Agents">🤖</span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; color: #8A9AA0;" title="Triggers">⏱</span>
@@ -2775,8 +2775,8 @@ Rules:
       <!-- Left: form -->
       <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 40px 0;">
         <div style="display: flex; align-items: center; gap: 10px; padding: 0 56px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 25px; height: 25px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 25px; height: 25px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #16606E; background: #E3EEEE; border-radius: 4px; padding: 3px 7px; margin-left: 4px;">v1.x</span>
         </div>
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 420px; width: 100%; margin: 0 auto; padding: 0 56px; box-sizing: content-box;">
@@ -2806,7 +2806,7 @@ Rules:
           <p style="font-size: 13.5px; color: #6E7C80; margin: 28px 0 0;">No account? <a href="#9a" style="color: #16606E; font-weight: 600;">Ask your admin for an invite</a></p>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8A9AA0;">
-          <span>self-hosted @ choose.app</span>
+          <span>self-hosted</span>
           <span>AGPL-3.0</span>
         </div>
       </div>
@@ -2831,8 +2831,8 @@ Rules:
       <!-- Sidebar -->
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -2997,8 +2997,8 @@ Rules:
       <!-- Sidebar -->
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -3115,8 +3115,8 @@ Rules:
       <!-- Sidebar -->
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -3212,8 +3212,8 @@ Rules:
       <!-- Sidebar -->
       <div style="width: 248px; flex: none; display: flex; flex-direction: column; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 12px 14px;">
         <div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 18px;">
-          <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">auxilia</span>
+          <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;">harnesst</span>
           <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A9AA0; border: 1px solid #E9EEEE; border-radius: 4px; padding: 2px 6px;">choose</span>
         </div>
         <button style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 12px; border: 1px solid #DCE4E4; border-radius: 8px; background: #FFFFFF; color: #101820; font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(10,25,30,0.04);" style-hover="border-color: #B9CDD0;">New thread <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A9AA0;">⌘N</span></button>
@@ -3299,7 +3299,7 @@ Rules:
 
       <!-- Sidebar (rail) -->
       <div style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center; background: #FBFCFC; border-right: 1px solid #E9EEEE; padding: 18px 0 14px; gap: 12px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 22px; height: 22px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 22px; height: 22px;">
         <span style="width: 28px; height: 1px; background: #E9EEEE;"></span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: #EDF3F3; box-shadow: inset 0 0 0 1px #DCE4E4; font-size: 14px;" title="Agents">🤖</span>
         <span style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; color: #8A9AA0;" title="Triggers">⏱</span>
@@ -3424,7 +3424,7 @@ Rules:
 
       <!-- Sidebar (collapsed) -->
       <div style="width: 64px; flex: none; display: flex; flex-direction: column; align-items: center; background: #F6F8F8; border-right: 1px solid #E2E8E8; padding: 16px 0 14px; gap: 14px;">
-        <img src="docs/public/logo.svg" alt="auxilia" style="width: 24px; height: 24px;">
+        <img src="docs/public/logo.svg" alt="harnesst" style="width: 24px; height: 24px;">
         <span style="display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 8px; background: #101820; color: #FFFFFF; font-size: 14px;">✎</span>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
           <span style="display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 999px; background: #D0F5EA; font-size: 16px;">📊</span>

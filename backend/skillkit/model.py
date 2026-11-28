@@ -58,7 +58,7 @@ class Report:
 
 @dataclass(frozen=True)
 class Limits:
-    """Caller-set bounds. Defaults match the ecosystem CLI; auxilia passes
+    """Caller-set bounds. Defaults match the ecosystem CLI; harnesst passes
     its own (10 MB / 100 files per skill)."""
 
     max_download_bytes: int = 10 * 1024 * 1024

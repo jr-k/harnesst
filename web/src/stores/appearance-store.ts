@@ -10,8 +10,10 @@ interface AppearanceState {
 	setAppearance: (appearance: InstanceAppearance) => void;
 }
 
+export const DEFAULT_APP_NAME = "Harnesst";
+
 const DEFAULT_APPEARANCE: InstanceAppearance = {
-	appName: "auxilia",
+	appName: DEFAULT_APP_NAME,
 	logoRevision: null,
 	notificationBadgeRevision: null,
 };

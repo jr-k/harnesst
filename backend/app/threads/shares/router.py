@@ -62,7 +62,7 @@ def _public_headers(response: Response) -> None:
 async def public_conversation(
     share_id: UUID,
     response: Response,
-    token: str = Header(default="", alias="X-Auxilia-Share-Token"),
+    token: str = Header(default="", alias="X-Harnesst-Share-Token"),
     service: ConversationShareService = Depends(get_conversation_share_service),
 ) -> PublicConversationResponse:
     _public_headers(response)
@@ -77,7 +77,7 @@ async def public_conversation(
 async def public_artifact_content(
     share_id: UUID,
     artifact_id: UUID,
-    token: str = Header(default="", alias="X-Auxilia-Share-Token"),
+    token: str = Header(default="", alias="X-Harnesst-Share-Token"),
     service: ConversationShareService = Depends(get_conversation_share_service),
 ) -> Response:
     row, data = await service.public_artifact(share_id, artifact_id, token)

@@ -10,13 +10,15 @@ from app.database_connections.tools import (
 )
 
 
-BOOTSTRAP_SOURCE_ID = "_auxilia_bootstrap"
-GENERATED_CONFIG_HEADER = "# auxilia-generated-config-version = 2\n"
+BOOTSTRAP_SOURCE_ID = "_harnesst_bootstrap"
+GENERATED_CONFIG_HEADER = "# harnesst-generated-config-version = 2\n"
+# Same generator version, written before the rename to harnesst.
+LEGACY_GENERATED_CONFIG_HEADER = "# auxilia-generated-config-version = 2\n"
 
 
 def source_description(connection: DatabaseConnectionDB) -> str:
     return (
-        f"Auxilia managed source {connection.id}; "
+        f"Harnesst managed source {connection.id}; "
         f"revision {connection.desired_revision}"
     )
 
@@ -65,7 +67,7 @@ def build_dbhub_config(
     sources: list[dict[str, object]] = [
         {
             "id": BOOTSTRAP_SOURCE_ID,
-            "description": "Auxilia control-plane bootstrap source",
+            "description": "Harnesst control-plane bootstrap source",
             "dsn": "sqlite:///:memory:",
             "lazy": True,
         }

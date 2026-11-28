@@ -91,7 +91,7 @@ export function MCPServerToolsPanel({
 				title: "Tools could not be loaded",
 				detail: getApiErrorMessage(
 					loadError,
-					"Auxilia could not reach the MCP server.",
+					"Harnesst could not reach the MCP server.",
 				),
 				action: "Check your connection and try again.",
 				retryable: true,

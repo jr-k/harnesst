@@ -1,4 +1,4 @@
-"""Additional management tools exposed by auxilia's own MCP server."""
+"""Additional management tools exposed by harnesst's own MCP server."""
 
 from __future__ import annotations
 
@@ -896,7 +896,7 @@ def register_management_tools(mcp: MCPServer) -> None:
         """Disconnect all of your personal MCP accounts in this workspace.
 
         Other users and all shared workspace credentials remain connected. The
-        Auxilia MCP connection carrying this action is processed last.
+        Harnesst MCP connection carrying this action is processed last.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             result = await MCPServerService(
@@ -1485,7 +1485,7 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def set_instance_appearance(
         data: InstanceAppearancePatch, ctx: Context
     ) -> dict[str, Any]:
-        """Change the application display name."""
+        """Change the application display name. An empty name restores the default."""
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,

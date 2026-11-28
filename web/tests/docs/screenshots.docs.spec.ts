@@ -373,7 +373,7 @@ test.describe("docs screenshots", () => {
 			await dialog.locator("#sandbox-secret").fill("osb_live_2f9c…");
 			await dialog.locator("#sandbox-packages").fill("pandas, gspread, google-auth");
 			await dialog.locator("#sandbox-image").fill("ghcr.io/acme/agent-runtime:1.4.0");
-			await dialog.locator("#sandbox-volumes").fill("/srv/auxilia/secrets:/secrets:ro");
+			await dialog.locator("#sandbox-volumes").fill("/srv/harnesst/secrets:/secrets:ro");
 			await docShot(page, "sandbox-dialog-opensandbox");
 		});
 

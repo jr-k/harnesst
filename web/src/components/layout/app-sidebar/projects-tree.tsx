@@ -63,7 +63,7 @@ import {
 } from "./trigger-placement-dialog";
 
 const expandedStorageKey = (workspaceId: string) =>
-	`auxilia:projects-expanded:${workspaceId}`;
+	`harnesst:projects-expanded:${workspaceId}`;
 
 export type ThreadCompletionFilter = "mixed" | "uncompleted" | "completed";
 

@@ -367,7 +367,7 @@ class LazyToolDiscoveryMiddleware(HiddenSchemaMiddleware):
                 [SystemMessage(prompt), HumanMessage(query[:LAZY_QUERY_LIMIT])],
                 config={
                     "metadata": {
-                        "lc_source": "auxilia_lazy_mcp_router",
+                        "lc_source": "harnesst_lazy_mcp_router",
                         **internal_call_metadata(),
                     }
                 },
@@ -598,7 +598,7 @@ class LocalToolDiscoveryMiddleware(HiddenSchemaMiddleware):
                 ],
                 config={
                     "metadata": {
-                        "lc_source": "auxilia_tool_server_router",
+                        "lc_source": "harnesst_tool_server_router",
                         **internal_call_metadata(),
                     }
                 },
@@ -680,7 +680,7 @@ class LocalToolDiscoveryMiddleware(HiddenSchemaMiddleware):
                 ],
                 config={
                     "metadata": {
-                        "lc_source": "auxilia_tool_router",
+                        "lc_source": "harnesst_tool_router",
                         **internal_call_metadata(),
                     }
                 },

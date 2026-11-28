@@ -17,7 +17,7 @@ class WhatsAppConnectionUpdate(BaseModel):
     enabled: bool = True
     show_typing_indicator: bool = True
     show_tool_callouts: bool = True
-    show_auxilia_link: bool = True
+    show_harnesst_link: bool = True
     tool_discovery_mode: WhatsAppToolDiscoveryMode = WhatsAppToolDiscoveryMode.lazy
     business_account_id: str | None = Field(default=None, max_length=64)
     phone_number_id: str | None = Field(default=None, max_length=64)
@@ -32,7 +32,7 @@ class WhatsAppConnectionResponse(BaseModel):
     enabled: bool
     show_typing_indicator: bool
     show_tool_callouts: bool
-    show_auxilia_link: bool
+    show_harnesst_link: bool
     tool_discovery_mode: WhatsAppToolDiscoveryMode
     is_configured: bool
     access_token_last4: str | None = None

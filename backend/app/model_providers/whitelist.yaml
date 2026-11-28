@@ -1,7 +1,7 @@
-# auxilia model whitelist
+# harnesst model whitelist
 #
-# Source of truth for the models auxilia can offer. Every entry MUST be:
-#   1. tool-calling capable (all auxilia agents bind tools), and
+# Source of truth for the models harnesst can offer. Every entry MUST be:
+#   1. tool-calling capable (all harnesst agents bind tools), and
 #   2. drivable by ChatModelFactory (backend/app/model_providers/catalog.py):
 #      `provider` must match a factory branch. Openrouter model_ids are the
 #      OpenRouter slugs, passed to the gateway verbatim.

@@ -14,7 +14,7 @@ class MCPServerSettings(BaseSettings):
     )
     # Deprecated compatibility key.
     mcp_api_key_encryption_salt: SecretStr | None = None
-    # The official MCP server catalog (see catalog.py). Defaults to auxilia's
+    # The official MCP server catalog (see catalog.py). Defaults to harnesst's
     # hosted file so every installation picks up new servers without upgrading.
     # Opt out by setting MCP_CATALOG_URL= (empty) to use only the bundled
     # snapshot, or point it at your own file to publish an internal list of

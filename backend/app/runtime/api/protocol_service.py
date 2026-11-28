@@ -146,7 +146,7 @@ class ProtocolService:
         """Map `input.respond` onto a resume run.
 
         The single-response form carries `{interrupt_id, response}`; the
-        batched form carries `responses: [...]` — auxilia threads pause on at
+        batched form carries `responses: [...]` — harnesst threads pause on at
         most one interrupt, so the batch must have exactly one entry. The
         `response` payload is the HITL decisions object the web client already
         builds (`{"decisions": [...]}`), or MCP elicitation answers

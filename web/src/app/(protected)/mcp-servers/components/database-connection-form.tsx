@@ -1064,7 +1064,7 @@ export function DatabaseConnectionForm({
 														className={MONO_INPUT_CLASS}
 													/>
 													<span className="text-[11px] leading-5 text-meta dark:text-panel-dim">
-														Must be reachable from the Auxilia deployment.
+														Must be reachable from the Harnesst deployment.
 													</span>
 												</div>
 												<div className="flex flex-col gap-[7px]">

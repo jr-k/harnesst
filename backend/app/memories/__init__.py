@@ -1,1 +1,1 @@
-"""Personal memories owned by an Auxilia user."""
+"""Personal memories owned by an Harnesst user."""

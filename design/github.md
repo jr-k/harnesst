@@ -1,4 +1,4 @@
-repo: keurcien/auxilia
+repo: jr-k/harnesst
 branch: main
 
 ## Last sync

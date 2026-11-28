@@ -13,9 +13,9 @@ from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 
 from app.database import AsyncSessionLocal
 from app.mcp.oauth.service import (
-    AuxiliaAccessToken,
-    AuxiliaAuthorizationCode,
-    AuxiliaRefreshToken,
+    HarnesstAccessToken,
+    HarnesstAuthorizationCode,
+    HarnesstRefreshToken,
     MCPOAuthService,
 )
 
@@ -32,7 +32,7 @@ async def _service():
             await db.commit()
 
 
-class AuxiliaOAuthProvider:
+class HarnesstOAuthProvider:
     async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:
         async with _service() as service:
             return await service.get_client(client_id)
@@ -49,34 +49,34 @@ class AuxiliaOAuthProvider:
 
     async def load_authorization_code(
         self, client: OAuthClientInformationFull, authorization_code: str
-    ) -> AuxiliaAuthorizationCode | None:
+    ) -> HarnesstAuthorizationCode | None:
         async with _service() as service:
             return await service.load_authorization_code(client, authorization_code)
 
     async def exchange_authorization_code(
         self,
         client: OAuthClientInformationFull,
-        authorization_code: AuxiliaAuthorizationCode,
+        authorization_code: HarnesstAuthorizationCode,
     ) -> OAuthToken:
         async with _service() as service:
             return await service.exchange_authorization_code(client, authorization_code)
 
     async def load_refresh_token(
         self, client: OAuthClientInformationFull, refresh_token: str
-    ) -> AuxiliaRefreshToken | None:
+    ) -> HarnesstRefreshToken | None:
         async with _service() as service:
             return await service.load_refresh_token(client, refresh_token)
 
     async def exchange_refresh_token(
         self,
         client: OAuthClientInformationFull,
-        refresh_token: AuxiliaRefreshToken,
+        refresh_token: HarnesstRefreshToken,
         scopes: list[str],
     ) -> OAuthToken:
         async with _service() as service:
             return await service.exchange_refresh_token(client, refresh_token, scopes)
 
-    async def load_access_token(self, token: str) -> AuxiliaAccessToken | None:
+    async def load_access_token(self, token: str) -> HarnesstAccessToken | None:
         async with _service() as service:
             return await service.load_access_token(token)
 
@@ -96,4 +96,4 @@ class AuxiliaOAuthProvider:
         )
 
 
-auxilia_oauth_provider = AuxiliaOAuthProvider()
+harnesst_oauth_provider = HarnesstOAuthProvider()

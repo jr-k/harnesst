@@ -22,7 +22,7 @@ A recurring ask for any assistant is *"turn this into a few slides"*. Models are
 You'll end up with:
 
 - a Docker image that has `python-pptx` (and `matplotlib` for charts) preinstalled, used as the sandbox's default image;
-- a `deck-builder` skill living in a GitHub repository, synced into the **auxilia** Skills library and pinned to a revision;
+- a `deck-builder` skill living in a GitHub repository, synced into the **harnesst** Skills library and pinned to a revision;
 - an agent that reads the skill, runs its script, and hands the finished deck back through a channel you control.
 
 ## How the pieces fit
@@ -32,11 +32,11 @@ GitHub repo ─── skills/deck-builder/SKILL.md ──┐   Skills → Source
                skills/deck-builder/scripts/build_deck.py
                skills/deck-builder/assets/template.pptx
                                                 ▼
-                                  auxilia Skills library ── enabled on the agent
+                                  harnesst Skills library ── enabled on the agent
                                                 │
 Docker image (python-pptx, matplotlib) ── Settings → Sandboxes → Default image
                                                 │
-                              run: /tmp/auxilia-skills/deck-builder/scripts/build_deck.py
+                              run: /tmp/harnesst-skills/deck-builder/scripts/build_deck.py
                                                 │
                                         /tmp/deck.pptx  ──▶  storage bucket / Drive (signed link)
 ```
@@ -48,7 +48,7 @@ Two facts shape the design:
 
 ## Before you start
 
-- A workspace **admin** account in **auxilia** (sandboxes and skill sources are admin features)
+- A workspace **admin** account in **harnesst** (sandboxes and skill sources are admin features)
 - A sandbox provider you can point at a custom image: **OpenSandbox** (used here — see [Sandbox — Setup](/deploy/sandbox/setup)), or the equivalents noted in [Step 1](#step-1--build-the-sandbox-image) for Daytona and Cloud Run
 - A container registry your sandbox host can pull from (GitHub Container Registry, Artifact Registry, Docker Hub…)
 - A GitHub repository for the skills (private is fine — you'll paste a token)
@@ -148,7 +148,7 @@ The user wants a presentation. Not for one-off charts or documents.
 
 3. Run the builder by its absolute path — do not copy or modify it:
 
-   `python /tmp/auxilia-skills/deck-builder/scripts/build_deck.py /tmp/outline.json /tmp/deck.pptx`
+   `python /tmp/harnesst-skills/deck-builder/scripts/build_deck.py /tmp/outline.json /tmp/deck.pptx`
 
    It prints a single line `DECK_URL=https://…` when the upload succeeds.
 4. Reply with the outline (one line per slide) and the link. Say the link
@@ -241,7 +241,7 @@ Commit and push:
 git add skills/deck-builder && git commit -m "feat(skills): deck-builder" && git push
 ```
 
-## Step 3 — Connect the repository in auxilia
+## Step 3 — Connect the repository in harnesst
 
 Open **Skills** → **Sources** → **Connect repository** (the form and its preview are the cover image above):
 
@@ -253,7 +253,7 @@ Open **Skills** → **Sources** → **Connect repository** (the form and its pre
 | **Folder** | `skills/` — where the skill folders live; leave empty if they sit at the repository root |
 | **Access token** | a fine-grained personal access token with read access, for a private repository |
 
-Click **Preview** first: **auxilia** reads the repository without saving anything and lists what it found — `deck-builder`, its files, and any validation warnings (a bad `name`, a missing description, a folder without `SKILL.md`). Then **Connect**: the source is saved and the first sync runs.
+Click **Preview** first: **harnesst** reads the repository without saving anything and lists what it found — `deck-builder`, its files, and any validation warnings (a bad `name`, a missing description, a folder without `SKILL.md`). Then **Connect**: the source is saved and the first sync runs.
 
 ![Sources tab](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skills-sources.png)
 
@@ -277,7 +277,7 @@ pipeline by rep (chart), top 3 wins, top 3 risks, next quarter's focus, asks.
 Numbers: plan 1.2M, landed 1.31M; pipeline by rep A 12, B 9, C 15 deals.
 ```
 
-In the chain of thought you'll see the agent read `/tmp/auxilia-skills/deck-builder/SKILL.md`, write `/tmp/outline.json`, run the builder, and answer with the outline and the `DECK_URL` link.
+In the chain of thought you'll see the agent read `/tmp/harnesst-skills/deck-builder/SKILL.md`, write `/tmp/outline.json`, run the builder, and answer with the outline and the `DECK_URL` link.
 
 ![Tool calls in chat](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/chat-tool-call.png)
 

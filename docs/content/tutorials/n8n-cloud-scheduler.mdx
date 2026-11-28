@@ -1,12 +1,12 @@
-# Use auxilia from n8n & Cloud Scheduler
+# Use harnesst from n8n & Cloud Scheduler
 
-Agents are most useful when they don't wait for someone to open a chat window. This tutorial shows the ways to put them into motion automatically: the built-in **Triggers** for schedules, automation platforms (n8n, Zapier, Make) for event-driven runs, and an external scheduler (Google Cloud Scheduler, cron) when the schedule has to live outside **auxilia**.
+Agents are most useful when they don't wait for someone to open a chat window. This tutorial shows the ways to put them into motion automatically: the built-in **Triggers** for schedules, automation platforms (n8n, Zapier, Make) for event-driven runs, and an external scheduler (Google Cloud Scheduler, cron) when the schedule has to live outside **harnesst**.
 
 The last two use the same underlying mechanism — two HTTP requests — so if you haven't already, skim **[Trigger agents over HTTP](/tutorials/http-invoke)** first to understand the shape of the call.
 
 ## Pattern 0 — Built-in Triggers (start here for schedules)
 
-If your need is *recurring* — a daily digest, a weekly report, a monthly audit — you don't need any external tool. **Triggers** run an agent on a cron schedule from inside **auxilia**:
+If your need is *recurring* — a daily digest, a weekly report, a monthly audit — you don't need any external tool. **Triggers** run an agent on a cron schedule from inside **harnesst**:
 
 1. Open **Triggers** in the sidebar and click **New trigger**
 2. Give it a name, pick the **agent** and the **model**, and write the **instructions** — the message sent to the agent on every run
@@ -34,14 +34,14 @@ Automation tools are ideal for event-driven agents: *when something happens in s
 **The workflow nodes:**
 
 1. **Trigger** — HubSpot "New form submission"
-2. **Action: HTTP Request** — create a thread: `POST https://your-auxilia-host/api/backend/threads/`
+2. **Action: HTTP Request** — create a thread: `POST https://your-harnesst-host/api/backend/threads/`
    - Header: `Authorization: Bearer <your PAT>`
    - Body:
      ```json
      { "agent_id": "your-crm-agent-id", "model_id": "claude-haiku-4-5" }
      ```
    - Keep `{{ $json.id }}` from the response — that's the thread id
-3. **Action: HTTP Request** — run the agent: `POST https://your-auxilia-host/api/backend/threads/{{ $json.id }}/runs/invoke`
+3. **Action: HTTP Request** — run the agent: `POST https://your-harnesst-host/api/backend/threads/{{ $json.id }}/runs/invoke`
    - Same header
    - Body:
      ```json
@@ -76,7 +76,7 @@ The whole thing runs in a few seconds and scales however your automation tool sc
 
 ## Pattern 2 — External schedulers (Cloud Scheduler, cron)
 
-When the schedule has to live outside **auxilia**, any scheduler that can send HTTP requests works. Because a run needs a thread first, put a tiny script in the middle — Cloud Scheduler can't chain two requests on its own.
+When the schedule has to live outside **harnesst**, any scheduler that can send HTTP requests works. Because a run needs a thread first, put a tiny script in the middle — Cloud Scheduler can't chain two requests on its own.
 
 ### Example: daily pipeline report in Slack
 
@@ -87,8 +87,8 @@ When the schedule has to live outside **auxilia**, any scheduler that can send H
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-HOST=https://your-auxilia-host/api/backend
-AUTH="Authorization: Bearer $AUXILIA_PAT"
+HOST=https://your-harnesst-host/api/backend
+AUTH="Authorization: Bearer $HARNESST_PAT"
 
 THREAD_ID=$(curl -sS --fail -X POST "$HOST/threads/" -H "$AUTH" -H "Content-Type: application/json" \
   -d '{"agent_id": "your-crm-agent-id", "model_id": "claude-haiku-4-5"}' | jq -r .id)
@@ -98,7 +98,7 @@ curl -sS --fail -X POST "$HOST/threads/$THREAD_ID/runs/invoke" -H "$AUTH" -H "Co
   | jq -r .content
 ```
 
-**Using Google Cloud Scheduler:** create a job with schedule `0 8 * * 1-5`, timezone `Europe/Paris`, and target the script (an HTTP target on your Cloud Run job or function). Keep the PAT in Secret Manager and inject it as `AUXILIA_PAT`.
+**Using Google Cloud Scheduler:** create a job with schedule `0 8 * * 1-5`, timezone `Europe/Paris`, and target the script (an HTTP target on your Cloud Run job or function). Keep the PAT in Secret Manager and inject it as `HARNESST_PAT`.
 
 If the agent has the Slack MCP server bound and the right tools on **Always allow**, the posting happens inside the agent — you don't need a second step.
 
@@ -125,4 +125,4 @@ Nothing stops you from mixing them. A common one:
 2. The **agent** finds the list and calls a **webhook** into your **n8n workflow** (through an [n8n MCP server](/deploy/mcp-servers/examples/n8n) bound to the agent)
 3. The **workflow** does the fan-out: one Slack message per overdue invoice in the right channel, one email per finance contact
 
-This way the agent's "intelligence" lives in **auxilia** (prompt, tools, model choice, schedule) and the "plumbing" lives in n8n — each tool doing what it's best at.
+This way the agent's "intelligence" lives in **harnesst** (prompt, tools, model choice, schedule) and the "plumbing" lives in n8n — each tool doing what it's best at.

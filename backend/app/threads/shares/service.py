@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.repository import AgentRepository
 from app.agents.models import AgentMCPServerDB, ToolDiscoveryMode, ToolStatus
+from app.artifacts.keys import artifact_descriptors
 from app.artifacts.models import ArtifactDB
 from app.artifacts.repository import ArtifactRepository
 from app.artifacts.service import ArtifactGoneError, ArtifactService
@@ -130,9 +131,7 @@ def _referenced_artifact_ids(messages: list[Any]) -> list[UUID]:
                     continue
 
         artifact = getattr(message, "artifact", None)
-        descriptors = (
-            artifact.get("auxilia_artifacts") if isinstance(artifact, dict) else None
-        )
+        descriptors = artifact_descriptors(artifact)
         if isinstance(descriptors, list):
             for descriptor in descriptors:
                 value = descriptor.get("id") if isinstance(descriptor, dict) else None

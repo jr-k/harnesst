@@ -2,7 +2,7 @@
  * RFC 4122 v4 UUID that also works outside secure contexts.
  *
  * `crypto.randomUUID()` is only exposed on secure origins (HTTPS or
- * localhost); a self-hosted auxilia served over plain HTTP on a LAN
+ * localhost); a self-hosted harnesst served over plain HTTP on a LAN
  * address doesn't have it, and thread creation must not depend on it.
  * `crypto.getRandomValues` is available everywhere.
  */

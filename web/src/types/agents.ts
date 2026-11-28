@@ -56,7 +56,7 @@ export interface AgentSlackBotSettings {
 	requireMentionInThreads: boolean;
 	showToolCallouts: boolean;
 	showThinkingMessage: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: SlackToolDiscoveryMode;
 	isConfigured: boolean;
 	botTokenLast4: string | null;
@@ -75,7 +75,7 @@ export interface AgentSlackBotSettingsUpdate {
 	requireMentionInThreads: boolean;
 	showToolCallouts: boolean;
 	showThinkingMessage: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: SlackToolDiscoveryMode;
 	botToken?: string;
 	signingSecret?: string;
@@ -90,7 +90,7 @@ export interface AgentTelegramBotSettings {
 	enabled: boolean;
 	requireMentionInGroups: boolean;
 	showToolCallouts: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: TelegramToolDiscoveryMode;
 	isConfigured: boolean;
 	botTokenLast4: string | null;
@@ -105,7 +105,7 @@ export interface AgentTelegramBotSettingsUpdate {
 	enabled: boolean;
 	requireMentionInGroups: boolean;
 	showToolCallouts: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: TelegramToolDiscoveryMode;
 	botToken?: string;
 }
@@ -120,7 +120,7 @@ export interface AgentWhatsAppSettings {
 	enabled: boolean;
 	showTypingIndicator: boolean;
 	showToolCallouts: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: WhatsAppToolDiscoveryMode;
 	isConfigured: boolean;
 	accessTokenLast4: string | null;
@@ -138,7 +138,7 @@ export interface AgentWhatsAppSettingsUpdate {
 	enabled: boolean;
 	showTypingIndicator: boolean;
 	showToolCallouts: boolean;
-	showAuxiliaLink: boolean;
+	showHarnesstLink: boolean;
 	toolDiscoveryMode: WhatsAppToolDiscoveryMode;
 	accessToken?: string;
 	appSecret?: string;

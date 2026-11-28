@@ -12,30 +12,21 @@ import {
 
 <LandingHero />
 
-<div className="pm-demo">
-	<video
-		controls
-		playsInline
-		preload="metadata"
-		src="https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/auxilia-demo.mp4"
-	/>
-</div>
-
 <FeatureStrip />
 
 <AgentChips />
 
 <div className="pm-landing-prose">
 
-## Why auxilia
+## Why harnesst
 
-**auxilia** is more than a chat app. It's a place for your team to design AI assistants, see what they can actually do with your company's knowledge and tools, and put them to work wherever they're needed.
+**harnesst** is more than a chat app. It's a place for your team to design AI assistants, see what they can actually do with your company's knowledge and tools, and put them to work wherever they're needed.
 
 - **A sandbox for building better assistants** — refine an assistant's instructions, connect it to the right tools and documents (Notion pages, data models, internal guides), and quickly see what it can handle before rolling it out
 - **One source of truth for your team** — when an assistant works well, share it with colleagues so everyone follows the same process instead of each person crafting their own prompts
 - **Works beyond the chat window** — the same assistants can be plugged into automation tools, scheduled jobs, or embedded directly inside your existing products — customer support consoles, internal dashboards, spreadsheets, and more
 - **Freedom to choose the right AI model** — pick the model that fits each assistant's job and budget, and switch providers as the market evolves, without re-doing any of the setup
-- **Your data stays yours** — auxilia runs on your own infrastructure, so conversations, credentials, and business context never leave your control
+- **Your data stays yours** — harnesst runs on your own infrastructure, so conversations, credentials, and business context never leave your control
 
 ## What you can build
 
@@ -46,7 +37,7 @@ import {
 
 ## Architecture
 
-**auxilia** is composed of three services plus an optional sandbox provider:
+**harnesst** is composed of three services plus an optional sandbox provider:
 
 | Service      | Technology                                   | Purpose                                       |
 | ------------ | -------------------------------------------- | --------------------------------------------- |
@@ -77,7 +68,7 @@ An **agent** is defined by a system prompt, an avatar (emoji + color), its **too
 
 ### MCP servers
 
-**auxilia** connects to **remote** MCP servers over HTTP (Streamable HTTP transport). Servers are registered at the **workspace level** by admins and can be bound to any agent.
+**harnesst** connects to **remote** MCP servers over HTTP (Streamable HTTP transport). Servers are registered at the **workspace level** by admins and can be bound to any agent.
 
 ### Tools
 
@@ -124,11 +115,11 @@ Configure one or more providers via environment variables. At least one is requi
 
 Pick the path that matches what you're here for.
 
-- **[Get Started](/get-started)** — developers running **auxilia** locally with Docker Compose
-- **[Deploy & Configure](/deploy)** — DevOps / IT / AI engineers setting up **auxilia** for a team (Cloud Run, VM, environment, user management, MCP, sandbox, Langfuse, Slack)
+- **[Get Started](/get-started)** — developers running **harnesst** locally with Docker Compose
+- **[Deploy & Configure](/deploy)** — DevOps / IT / AI engineers setting up **harnesst** for a team (Cloud Run, VM, environment, user management, MCP, sandbox, Langfuse, Slack)
 - **[Build Agents](/agents)** — agent authors configuring instructions, tools, subagents, and permissions
 - **[Tutorials](/tutorials)** — business-friendly how-tos (HTTP triggers, Slack, custom UIs, schedulers)
-- **[Case Studies](/case-studies)** — real-world stories from teams using **auxilia**
+- **[Case Studies](/case-studies)** — real-world stories from teams using **harnesst**
 
 </div>
 

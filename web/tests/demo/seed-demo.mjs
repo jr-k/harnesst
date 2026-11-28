@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Seed demo data into a running auxilia backend.
+ * Seed demo data into a running harnesst backend.
  *
  * Reconciles (delete-and-recreate for its own named resources, so spec
  * changes always converge):
@@ -31,15 +31,15 @@
  *
  * Env:
  *   BACKEND_URL        backend base URL       (default http://localhost:8000)
- *   DEMO_EMAIL         demo admin email       (default demo@auxilia.dev)
- *   DEMO_PASSWORD      demo admin password    (default auxilia-demo-123)
+ *   DEMO_EMAIL         demo admin email       (default demo@harnesst.dev)
+ *   DEMO_PASSWORD      demo admin password    (default harnesst-demo-123)
  *   DEMO_SANDBOX_NAME  sandbox to bind the Python Developer to (default: first)
  */
 
 const BACKEND = (process.env.BACKEND_URL ?? "http://localhost:8000").replace(/\/$/, "");
 const ADMIN = {
-	email: process.env.DEMO_EMAIL ?? "demo@auxilia.dev",
-	password: process.env.DEMO_PASSWORD ?? "auxilia-demo-123",
+	email: process.env.DEMO_EMAIL ?? "demo@harnesst.dev",
+	password: process.env.DEMO_PASSWORD ?? "harnesst-demo-123",
 	name: "Demo Admin",
 };
 
@@ -183,9 +183,9 @@ const TEAMS = [
 ];
 
 const TEAMMATES = [
-	{ name: "Alice", email: "alice@auxilia.dev", team: "Data" },
-	{ name: "Bob", email: "bob@auxilia.dev", team: "Engineering" },
-	{ name: "John Doe", email: "john.doe@auxilia.dev", team: "Marketing" },
+	{ name: "Alice", email: "alice@harnesst.dev", team: "Data" },
+	{ name: "Bob", email: "bob@harnesst.dev", team: "Engineering" },
+	{ name: "John Doe", email: "john.doe@harnesst.dev", team: "Marketing" },
 ];
 
 let token = null;

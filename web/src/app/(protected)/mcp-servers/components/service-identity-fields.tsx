@@ -362,7 +362,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-						Leave access keys empty to use Auxilia&apos;s ambient AWS credential
+						Leave access keys empty to use Harnesst&apos;s ambient AWS credential
 						chain, including an attached IAM role.
 					</span>
 				</>
@@ -388,7 +388,7 @@ export function ServiceIdentityFields({
 					/>
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
 						Leave the client ID empty to use the system-assigned identity
-						attached to the Auxilia deployment.
+						attached to the Harnesst deployment.
 					</span>
 				</>
 			)}

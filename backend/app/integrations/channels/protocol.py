@@ -2,6 +2,8 @@ from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
+from app.artifacts.keys import artifact_descriptors
+
 
 class ChannelProtocolAdapter:
     """Project root-agent protocol events into side-channel text and artifacts."""
@@ -57,9 +59,7 @@ class ChannelProtocolAdapter:
             return
         output = data.get("output")
         artifact = output.get("artifact") if isinstance(output, dict) else None
-        items = (
-            artifact.get("auxilia_artifacts") if isinstance(artifact, dict) else None
-        )
+        items = artifact_descriptors(artifact)
         if not isinstance(items, list):
             return
         for item in items:

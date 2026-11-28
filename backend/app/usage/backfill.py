@@ -48,7 +48,7 @@ THREAD_BATCH = 200
 INSERT_BATCH = 500
 # Yield between threads so the import never starves live requests.
 THREAD_PAUSE_SECONDS = 0.02
-LOCK_SQL = "hashtext('auxilia.llm_usage_backfill')"
+LOCK_SQL = "hashtext('harnesst.llm_usage_backfill')"
 
 
 def _message_key(message: AIMessage) -> str:

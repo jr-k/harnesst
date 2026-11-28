@@ -70,8 +70,8 @@ class ArtifactGoneError(NotFoundError):
         return {"error": "artifact_gone", "detail": str(self)}
 
 
-# Inside the execution sandbox (not the Auxilia host).
-SNAPSHOT_ROOT = "/tmp/.auxilia-artifacts"  # nosec B108
+# Inside the execution sandbox (not the Harnesst host).
+SNAPSHOT_ROOT = "/tmp/.harnesst-artifacts"  # nosec B108
 # Persistent thread files are restored here inside the execution sandbox.
 ATTACHMENTS_ROOT = "/workspace/files"
 
@@ -213,7 +213,7 @@ class ArtifactService(BaseService[ArtifactDB, ArtifactRepository]):
             row = ArtifactDB(
                 # Stable across tool replay.
                 id=uuid5(
-                    NAMESPACE_URL, f"auxilia:{thread_id}:{tool_call_id}:{file.path}"
+                    NAMESPACE_URL, f"harnesst:{thread_id}:{tool_call_id}:{file.path}"
                 ),
                 workspace_id=self.workspace_id,
                 thread_id=thread_id,
@@ -255,7 +255,7 @@ class ArtifactService(BaseService[ArtifactDB, ArtifactRepository]):
         if len(data) > artifact_settings.max_bytes:
             raise DomainValidationError("Image exceeds the size limit")
         artifact_id = uuid5(
-            NAMESPACE_URL, f"auxilia:{thread_id}:{tool_call_id}:gallery:{position}"
+            NAMESPACE_URL, f"harnesst:{thread_id}:{tool_call_id}:gallery:{position}"
         )
         row = await self.repository.in_thread(thread_id, artifact_id)
         if row is not None:

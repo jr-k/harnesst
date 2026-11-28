@@ -3,45 +3,45 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 /* ---------------------------------------------------------------- *
- * Auxilia design tokens — Petrol Mono, kept in sync with
+ * Harnesst design tokens — Petrol Mono, kept in sync with
  * web/src/app/globals.css (design/README.md is the spec)
  * ---------------------------------------------------------------- */
 :root {
   /* Petrol teal — the single accent */
-  --auxilia-primary: #16606e;
-  --auxilia-primary-hover: #124f5b;
-  --auxilia-tint: #edf3f3; /* active / selected tint */
-  --auxilia-chip: #e3eeee; /* teal-tinted chips */
+  --harnesst-primary: #16606e;
+  --harnesst-primary-hover: #124f5b;
+  --harnesst-tint: #edf3f3; /* active / selected tint */
+  --harnesst-chip: #e3eeee; /* teal-tinted chips */
 
-  --auxilia-fg: #101820; /* ink */
-  --auxilia-body: #46545a; /* body text */
-  --auxilia-muted: #6e7c80; /* secondary text */
-  --auxilia-meta: #8a9aa0; /* placeholders, meta */
-  --auxilia-faint: #c4ced0; /* chevrons, disabled */
+  --harnesst-fg: #101820; /* ink */
+  --harnesst-body: #46545a; /* body text */
+  --harnesst-muted: #6e7c80; /* secondary text */
+  --harnesst-meta: #8a9aa0; /* placeholders, meta */
+  --harnesst-faint: #c4ced0; /* chevrons, disabled */
 
-  --auxilia-surface: #f6f8f8; /* marketing canvas */
-  --auxilia-sidebar: #fbfcfc;
-  --auxilia-sidebar-accent: #edf3f3;
-  --auxilia-sidebar-border: #e9eeee;
-  --auxilia-sidebar-hover: #f1f5f5;
+  --harnesst-surface: #f6f8f8; /* marketing canvas */
+  --harnesst-sidebar: #fbfcfc;
+  --harnesst-sidebar-accent: #edf3f3;
+  --harnesst-sidebar-border: #e9eeee;
+  --harnesst-sidebar-hover: #f1f5f5;
 
-  --auxilia-border: #e2e8e8; /* rails */
-  --auxilia-input: #dce4e4; /* inputs/buttons */
-  --auxilia-border-strong: #c4ced0;
-  --auxilia-card: #ffffff;
-  --auxilia-inner-card: #fbfcfc;
-  --auxilia-code-bg: #f1f5f5;
+  --harnesst-border: #e2e8e8; /* rails */
+  --harnesst-input: #dce4e4; /* inputs/buttons */
+  --harnesst-border-strong: #c4ced0;
+  --harnesst-card: #ffffff;
+  --harnesst-inner-card: #fbfcfc;
+  --harnesst-code-bg: #f1f5f5;
 
   /* Dark panel (terminal chip on the landing) */
-  --auxilia-panel: #101820;
-  --auxilia-terminal: #9fd6cb;
-  --auxilia-terminal-dim: #5a6e74;
+  --harnesst-panel: #101820;
+  --harnesst-terminal: #9fd6cb;
+  --harnesst-terminal-dim: #5a6e74;
 
   /* Radii — 8px inputs/buttons · 12px containers · 16px large */
-  --auxilia-radius: 0.5rem;
-  --auxilia-radius-lg: 0.75rem;
-  --auxilia-radius-xl: 1rem;
-  --auxilia-radius-full: 9999px;
+  --harnesst-radius: 0.5rem;
+  --harnesst-radius-lg: 0.75rem;
+  --harnesst-radius-xl: 1rem;
+  --harnesst-radius-full: 9999px;
 
   /* Nextra primary colour wheel → petrol (#16606E ≈ hsl(190 67% 26%)) */
   --nextra-primary-hue: 190deg;
@@ -54,29 +54,29 @@
 
 .dark {
   /* Links/accents on dark = the panel terminal teal */
-  --auxilia-primary: #9fd6cb;
-  --auxilia-primary-hover: #7bc7a9;
-  --auxilia-tint: #1c2830;
-  --auxilia-chip: #1c2830;
+  --harnesst-primary: #9fd6cb;
+  --harnesst-primary-hover: #7bc7a9;
+  --harnesst-tint: #1c2830;
+  --harnesst-chip: #1c2830;
 
-  --auxilia-fg: #e6edee;
-  --auxilia-body: #c9d4d6;
-  --auxilia-muted: #8a9aa0;
-  --auxilia-meta: #5a6e74;
-  --auxilia-faint: #46545a;
+  --harnesst-fg: #e6edee;
+  --harnesst-body: #c9d4d6;
+  --harnesst-muted: #8a9aa0;
+  --harnesst-meta: #5a6e74;
+  --harnesst-faint: #46545a;
 
-  --auxilia-surface: #0c1318;
-  --auxilia-sidebar: #0c1318;
-  --auxilia-sidebar-accent: #1c2830;
-  --auxilia-sidebar-border: rgba(255, 255, 255, 0.08);
-  --auxilia-sidebar-hover: #141e26;
+  --harnesst-surface: #0c1318;
+  --harnesst-sidebar: #0c1318;
+  --harnesst-sidebar-accent: #1c2830;
+  --harnesst-sidebar-border: rgba(255, 255, 255, 0.08);
+  --harnesst-sidebar-hover: #141e26;
 
-  --auxilia-border: rgba(255, 255, 255, 0.1);
-  --auxilia-input: rgba(255, 255, 255, 0.1);
-  --auxilia-border-strong: rgba(255, 255, 255, 0.16);
-  --auxilia-card: #16222b;
-  --auxilia-inner-card: #141e26;
-  --auxilia-code-bg: #141e26;
+  --harnesst-border: rgba(255, 255, 255, 0.1);
+  --harnesst-input: rgba(255, 255, 255, 0.1);
+  --harnesst-border-strong: rgba(255, 255, 255, 0.16);
+  --harnesst-card: #16222b;
+  --harnesst-inner-card: #141e26;
+  --harnesst-code-bg: #141e26;
 
   /* #9FD6CB ≈ hsl(168 40% 73%) */
   --nextra-primary-hue: 168deg;
@@ -101,7 +101,7 @@ html {
     "Helvetica Neue",
     Arial,
     sans-serif;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -131,7 +131,7 @@ h5,
 h6 {
   font-family: "Hanken Grotesk", sans-serif;
   letter-spacing: -0.015em;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 
 /* Space Grotesk is display-only: page H1s, the wordmark, landing titles. */
@@ -144,7 +144,7 @@ h1 {
 h2 {
   font-weight: 700;
   letter-spacing: -0.025em;
-  border-bottom: 1px solid var(--auxilia-sidebar-border);
+  border-bottom: 1px solid var(--harnesst-sidebar-border);
   padding-bottom: 0.4em;
 }
 
@@ -159,7 +159,7 @@ h3 {
 .dark h4,
 .dark h5,
 .dark h6 {
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 
 /* ---------------------------------------------------------------- *
@@ -183,20 +183,20 @@ html.dark .logo-dark {
 .nextra-navbar-blur {
   background-color: rgb(255 255 255 / 0.72) !important;
   backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--auxilia-sidebar-border) !important;
+  border-bottom: 1px solid var(--harnesst-sidebar-border) !important;
 }
 
 .dark .nextra-navbar-blur {
   background-color: rgb(16 24 32 / 0.8) !important;
-  border-bottom-color: var(--auxilia-sidebar-border) !important;
+  border-bottom-color: var(--harnesst-sidebar-border) !important;
 }
 
 /* Version chip next to the wordmark */
 .pm-version-chip {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  color: var(--auxilia-primary);
-  background: var(--auxilia-chip);
+  color: var(--harnesst-primary);
+  background: var(--harnesst-chip);
   border-radius: 4px;
   padding: 3px 7px;
   margin-left: 4px;
@@ -207,18 +207,18 @@ html.dark .logo-dark {
  * ---------------------------------------------------------------- */
 .nextra-navbar nav > :last-child [title="Change theme"] {
   background: transparent !important;
-  border: 1px solid var(--auxilia-sidebar-border) !important;
-  color: var(--auxilia-muted) !important;
-  border-radius: var(--auxilia-radius) !important;
+  border: 1px solid var(--harnesst-sidebar-border) !important;
+  color: var(--harnesst-muted) !important;
+  border-radius: var(--harnesst-radius) !important;
   padding: 0.375rem 0.5rem !important;
   transition: background-color 0.15s ease, color 0.15s ease,
     border-color 0.15s ease;
 }
 
 .nextra-navbar nav > :last-child [title="Change theme"]:hover {
-  background-color: var(--auxilia-sidebar-hover) !important;
-  color: var(--auxilia-primary) !important;
-  border-color: var(--auxilia-input) !important;
+  background-color: var(--harnesst-sidebar-hover) !important;
+  color: var(--harnesst-primary) !important;
+  border-color: var(--harnesst-input) !important;
 }
 
 /* ---------------------------------------------------------------- *
@@ -237,27 +237,27 @@ html.dark .logo-dark {
 
 .nextra-sidebar a:hover:not([aria-current="page"]),
 .nextra-sidebar button:hover {
-  background-color: var(--auxilia-sidebar-hover) !important;
-  color: var(--auxilia-fg) !important;
+  background-color: var(--harnesst-sidebar-hover) !important;
+  color: var(--harnesst-fg) !important;
 }
 
 /* Nextra 4 marks the active sidebar item with bg-primary-100 utilities
  * (no aria-current) — repaint the derived shades to the petrol active
  * tint: #EDF3F3 bg + ink text (design: active = tint + w600, no hue). */
 .x\:bg-primary-100 {
-  background-color: var(--auxilia-tint) !important;
+  background-color: var(--harnesst-tint) !important;
 }
 
 .x\:text-primary-800 {
-  color: var(--auxilia-fg) !important;
+  color: var(--harnesst-fg) !important;
 }
 
 .dark .x\:dark\:bg-primary-400\/10 {
-  background-color: var(--auxilia-sidebar-accent) !important;
+  background-color: var(--harnesst-sidebar-accent) !important;
 }
 
 .dark .x\:dark\:text-primary-600 {
-  color: var(--auxilia-fg) !important;
+  color: var(--harnesst-fg) !important;
 }
 
 /* Hide the sidebar footer — the theme switch lives in the navbar now. */
@@ -267,48 +267,48 @@ html.dark .logo-dark {
 
 /* The vertical active-section rail Nextra paints — re-tint it. */
 .nextra-sidebar [class*="border-l"] {
-  border-color: var(--auxilia-sidebar-border) !important;
+  border-color: var(--harnesst-sidebar-border) !important;
 }
 
 /* ---------------------------------------------------------------- *
  * TOC
  * ---------------------------------------------------------------- */
 .nextra-toc a {
-  border-radius: var(--auxilia-radius);
+  border-radius: var(--harnesst-radius);
   transition: color 0.15s ease;
 }
 
 .nextra-toc a:hover {
-  color: var(--auxilia-primary) !important;
+  color: var(--harnesst-primary) !important;
 }
 
 /* ---------------------------------------------------------------- *
  * Links in prose
  * ---------------------------------------------------------------- */
 article a:not(.nextra-copy-icon, .nextra-focus) {
-  color: var(--auxilia-primary);
-  text-decoration-color: color-mix(in srgb, var(--auxilia-primary) 35%, transparent);
+  color: var(--harnesst-primary);
+  text-decoration-color: color-mix(in srgb, var(--harnesst-primary) 35%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 article a:not(.nextra-copy-icon, .nextra-focus):hover {
-  color: var(--auxilia-primary-hover);
-  text-decoration-color: var(--auxilia-primary);
+  color: var(--harnesst-primary-hover);
+  text-decoration-color: var(--harnesst-primary);
 }
 
 .dark article a:not(.nextra-copy-icon, .nextra-focus):hover {
-  color: var(--auxilia-primary-hover);
+  color: var(--harnesst-primary-hover);
 }
 
 /* ---------------------------------------------------------------- *
  * Inline code — #F1F5F5 chip, no tint
  * ---------------------------------------------------------------- */
 article :not(pre) > code {
-  background-color: var(--auxilia-code-bg) !important;
-  border: 1px solid var(--auxilia-sidebar-border) !important;
-  color: var(--auxilia-fg) !important;
+  background-color: var(--harnesst-code-bg) !important;
+  border: 1px solid var(--harnesst-sidebar-border) !important;
+  color: var(--harnesst-fg) !important;
   border-radius: 6px !important;
   padding: 0.12em 0.38em !important;
   font-size: 0.875em;
@@ -319,9 +319,9 @@ article :not(pre) > code {
  * ---------------------------------------------------------------- */
 article pre.nextra-code,
 .nextra-code pre {
-  border-radius: var(--auxilia-radius-lg) !important;
-  border: 1px solid var(--auxilia-border) !important;
-  background-color: var(--auxilia-inner-card) !important;
+  border-radius: var(--harnesst-radius-lg) !important;
+  border: 1px solid var(--harnesst-border) !important;
+  background-color: var(--harnesst-inner-card) !important;
 }
 
 .nextra-code > pre {
@@ -331,10 +331,10 @@ article pre.nextra-code,
 /* Filename tag above code blocks */
 .nextra-code [data-filename],
 .nextra-code [data-language] {
-  border-top-left-radius: var(--auxilia-radius-lg) !important;
-  border-top-right-radius: var(--auxilia-radius-lg) !important;
-  background-color: var(--auxilia-sidebar) !important;
-  border-color: var(--auxilia-border) !important;
+  border-top-left-radius: var(--harnesst-radius-lg) !important;
+  border-top-right-radius: var(--harnesst-radius-lg) !important;
+  background-color: var(--harnesst-sidebar) !important;
+  border-color: var(--harnesst-border) !important;
   font-family: "IBM Plex Mono", monospace;
 }
 
@@ -343,15 +343,15 @@ article pre.nextra-code,
 }
 
 .nextra-copy-icon:hover {
-  background-color: var(--auxilia-sidebar-hover) !important;
-  color: var(--auxilia-primary) !important;
+  background-color: var(--harnesst-sidebar-hover) !important;
+  color: var(--harnesst-primary) !important;
 }
 
 /* ---------------------------------------------------------------- *
  * Callouts
  * ---------------------------------------------------------------- */
 .nextra-callout {
-  border-radius: var(--auxilia-radius-lg) !important;
+  border-radius: var(--harnesst-radius-lg) !important;
   border-width: 1px !important;
 }
 
@@ -366,8 +366,8 @@ article table {
   width: 100% !important;
   border-collapse: separate !important;
   border-spacing: 0;
-  border: 1px solid var(--auxilia-border);
-  border-radius: var(--auxilia-radius-lg);
+  border: 1px solid var(--harnesst-border);
+  border-radius: var(--harnesst-radius-lg);
   overflow: hidden;
   margin: 1.25em 0;
 }
@@ -380,37 +380,37 @@ article table td {
 }
 
 article table th {
-  background-color: var(--auxilia-sidebar) !important;
-  color: var(--auxilia-muted) !important;
+  background-color: var(--harnesst-sidebar) !important;
+  color: var(--harnesst-muted) !important;
   font-weight: 600 !important;
   text-align: left;
-  border-bottom: 1px solid var(--auxilia-border) !important;
+  border-bottom: 1px solid var(--harnesst-border) !important;
 }
 
 /* Every body row: plain card background, no zebra striping. */
 article table tr {
-  background-color: var(--auxilia-card) !important;
+  background-color: var(--harnesst-card) !important;
 }
 
 /* Row separators — everything except the last row. */
 article table tbody tr:not(:last-child) td {
-  border-bottom: 1px solid var(--auxilia-sidebar-border) !important;
+  border-bottom: 1px solid var(--harnesst-sidebar-border) !important;
 }
 
 .dark article table tr {
-  background-color: var(--auxilia-card) !important;
+  background-color: var(--harnesst-card) !important;
 }
 
 /* ---------------------------------------------------------------- *
  * Blockquotes
  * ---------------------------------------------------------------- */
 article blockquote {
-  border-left: 3px solid var(--auxilia-primary) !important;
-  background: color-mix(in srgb, var(--auxilia-primary) 6%, transparent);
-  border-top-right-radius: var(--auxilia-radius);
-  border-bottom-right-radius: var(--auxilia-radius);
+  border-left: 3px solid var(--harnesst-primary) !important;
+  background: color-mix(in srgb, var(--harnesst-primary) 6%, transparent);
+  border-top-right-radius: var(--harnesst-radius);
+  border-bottom-right-radius: var(--harnesst-radius);
   padding: 0.25rem 1rem;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
   font-style: normal;
 }
 
@@ -419,7 +419,7 @@ article blockquote {
  * ---------------------------------------------------------------- */
 article hr,
 .nextra-border {
-  border-color: var(--auxilia-sidebar-border) !important;
+  border-color: var(--harnesst-sidebar-border) !important;
 }
 
 /* ---------------------------------------------------------------- *
@@ -427,7 +427,7 @@ article hr,
  * ---------------------------------------------------------------- */
 body {
   background-color: rgb(var(--nextra-bg));
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 
 /* ---------------------------------------------------------------- *
@@ -437,7 +437,7 @@ body {
 :focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px rgb(var(--nextra-bg)),
-    0 0 0 4px var(--auxilia-primary);
+    0 0 0 4px var(--harnesst-primary);
   border-radius: 6px;
 }
 
@@ -446,7 +446,7 @@ body {
  * ---------------------------------------------------------------- */
 .nextra-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: var(--auxilia-border-strong) transparent;
+  scrollbar-color: var(--harnesst-border-strong) transparent;
 }
 
 .nextra-scrollbar::-webkit-scrollbar {
@@ -455,7 +455,7 @@ body {
 }
 
 .nextra-scrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--auxilia-border-strong);
+  background-color: var(--harnesst-border-strong);
   border-radius: 9999px;
 }
 
@@ -464,15 +464,15 @@ body {
  * ---------------------------------------------------------------- */
 .nextra-steps h3::before,
 .nextra-steps h4::before {
-  background-color: var(--auxilia-sidebar-accent) !important;
-  border-color: var(--auxilia-border) !important;
-  color: var(--auxilia-primary) !important;
+  background-color: var(--harnesst-sidebar-accent) !important;
+  border-color: var(--harnesst-border) !important;
+  color: var(--harnesst-primary) !important;
   font-family: "IBM Plex Mono", monospace;
 }
 
 .dark .nextra-steps h3::before,
 .dark .nextra-steps h4::before {
-  color: var(--auxilia-primary) !important;
+  color: var(--harnesst-primary) !important;
 }
 
 /* ================================================================ *
@@ -491,7 +491,7 @@ body {
   font-family: "IBM Plex Mono", monospace;
   font-size: 13px;
   font-weight: 500;
-  color: var(--auxilia-primary);
+  color: var(--harnesst-primary);
   letter-spacing: 0.06em;
 }
 
@@ -501,7 +501,7 @@ body {
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.035em;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
   margin: 22px 0 0;
   max-width: 920px;
   text-wrap: balance;
@@ -510,7 +510,7 @@ body {
 .pm-hero-sub {
   font-size: 18px;
   line-height: 1.65;
-  color: var(--auxilia-body);
+  color: var(--harnesst-body);
   margin: 24px 0 0;
   max-width: 600px;
   text-wrap: pretty;
@@ -527,10 +527,10 @@ body {
 .pm-btn-ink {
   display: inline-flex;
   align-items: center;
-  background: var(--auxilia-panel);
+  background: var(--harnesst-panel);
   color: #ffffff !important;
   padding: 14px 28px;
-  border-radius: var(--auxilia-radius);
+  border-radius: var(--harnesst-radius);
   font-weight: 600;
   font-size: 15px;
   text-decoration: none !important;
@@ -553,9 +553,9 @@ body {
   gap: 12px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 13.5px;
-  background: var(--auxilia-panel);
-  color: var(--auxilia-terminal);
-  border-radius: var(--auxilia-radius);
+  background: var(--harnesst-panel);
+  color: var(--harnesst-terminal);
+  border-radius: var(--harnesst-radius);
   padding: 14px 20px;
   white-space: nowrap;
   max-width: 100%;
@@ -567,7 +567,7 @@ body {
 }
 
 .pm-clone-chip .pm-dollar {
-  color: var(--auxilia-terminal-dim);
+  color: var(--harnesst-terminal-dim);
 }
 
 .pm-clone-copy {
@@ -575,7 +575,7 @@ body {
   background: none;
   border: none;
   font: inherit;
-  color: var(--auxilia-terminal-dim);
+  color: var(--harnesst-terminal-dim);
   border-left: 1px solid #2a3840;
   padding: 0 0 0 12px;
   cursor: pointer;
@@ -583,19 +583,7 @@ body {
 }
 
 .pm-clone-copy:hover {
-  color: var(--auxilia-terminal);
-}
-
-.pm-demo {
-  margin-top: 56px;
-}
-
-.pm-demo video {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--auxilia-border);
-  border-radius: var(--auxilia-radius-lg);
-  background: var(--auxilia-inner-card);
+  color: var(--harnesst-terminal);
 }
 
 /* 4-column numbered feature strip in a single bordered container.
@@ -604,9 +592,9 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
-  background: var(--auxilia-border);
-  border: 1px solid var(--auxilia-border);
-  border-radius: var(--auxilia-radius-lg);
+  background: var(--harnesst-border);
+  border: 1px solid var(--harnesst-border);
+  border-radius: var(--harnesst-radius-lg);
   overflow: hidden;
   margin-top: 56px;
 }
@@ -624,14 +612,14 @@ body {
 }
 
 .pm-feature-cell {
-  background: var(--auxilia-card);
+  background: var(--harnesst-card);
   padding: 28px;
 }
 
 .pm-feature-num {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  color: var(--auxilia-primary);
+  color: var(--harnesst-primary);
   letter-spacing: 0.08em;
 }
 
@@ -640,14 +628,14 @@ body {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
   margin-top: 10px;
 }
 
 .pm-feature-text {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--auxilia-body);
+  color: var(--harnesst-body);
   margin: 8px 0 0;
 }
 
@@ -662,20 +650,20 @@ body {
 .pm-agent-chips-label {
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
 }
 
 .pm-agent-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--auxilia-card);
-  border: 1px solid var(--auxilia-border);
-  border-radius: var(--auxilia-radius);
+  background: var(--harnesst-card);
+  border: 1px solid var(--harnesst-border);
+  border-radius: var(--harnesst-radius);
   padding: 6px 12px 6px 7px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 
 .pm-agent-chip-emoji {
@@ -713,28 +701,28 @@ body {
   max-width: 420px;
   font: inherit;
   font-size: 14px;
-  color: var(--auxilia-fg);
-  background: var(--auxilia-card);
-  border: 1px solid var(--auxilia-input);
-  border-radius: var(--auxilia-radius);
+  color: var(--harnesst-fg);
+  background: var(--harnesst-card);
+  border: 1px solid var(--harnesst-input);
+  border-radius: var(--harnesst-radius);
   padding: 9px 14px;
   transition: border-color 0.15s ease;
 }
 
 .pm-catalog-search::placeholder {
-  color: var(--auxilia-meta);
+  color: var(--harnesst-meta);
 }
 
 .pm-catalog-search:focus {
   outline: none;
-  border-color: var(--auxilia-primary);
+  border-color: var(--harnesst-primary);
   box-shadow: none;
 }
 
 .pm-catalog-count {
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
   white-space: nowrap;
 }
 
@@ -755,15 +743,15 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--auxilia-card);
-  border: 1px solid var(--auxilia-border);
+  background: var(--harnesst-card);
+  border: 1px solid var(--harnesst-border);
   border-radius: 14px;
   padding: 17px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .pm-catalog-card:hover {
-  border-color: var(--auxilia-input);
+  border-color: var(--harnesst-input);
   box-shadow: 0 6px 18px -4px rgba(10, 25, 30, 0.08);
 }
 
@@ -814,7 +802,7 @@ body {
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 
 .pm-catalog-badge {
@@ -840,13 +828,13 @@ body {
 }
 
 .pm-badge-neutral {
-  background: var(--auxilia-code-bg);
-  color: var(--auxilia-muted);
+  background: var(--harnesst-code-bg);
+  color: var(--harnesst-muted);
 }
 
 .dark .pm-badge-neutral {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--auxilia-body);
+  color: var(--harnesst-body);
 }
 
 .pm-catalog-url {
@@ -856,14 +844,14 @@ body {
   white-space: nowrap;
   font-family: "IBM Plex Mono", monospace;
   font-size: 10px;
-  color: var(--auxilia-meta);
+  color: var(--harnesst-meta);
 }
 
 .pm-catalog-desc {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--auxilia-body);
+  color: var(--harnesst-body);
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
@@ -872,9 +860,9 @@ body {
 
 .pm-catalog-skeleton {
   height: 150px;
-  border: 1px solid var(--auxilia-border);
+  border: 1px solid var(--harnesst-border);
   border-radius: 14px;
-  background: var(--auxilia-sidebar-hover);
+  background: var(--harnesst-sidebar-hover);
   animation: pm-pulse 1.6s ease-in-out infinite;
 }
 
@@ -890,13 +878,13 @@ body {
 
 .pm-catalog-empty {
   margin-top: 20px;
-  border: 1px dashed var(--auxilia-input);
+  border: 1px dashed var(--harnesst-input);
   border-radius: 14px;
   padding: 40px 20px;
   text-align: center;
   font-size: 14px;
   font-weight: 500;
-  color: var(--auxilia-meta);
+  color: var(--harnesst-meta);
 }
 
 /* ------------------------------------------------------------------ */
@@ -917,7 +905,7 @@ article:has(.pm-article-header) {
 
 .pm-cs-hero {
   padding: 48px 0 28px;
-  border-bottom: 1px solid var(--auxilia-border, rgba(16, 24, 32, 0.08));
+  border-bottom: 1px solid var(--harnesst-border, rgba(16, 24, 32, 0.08));
   margin-bottom: 36px;
 }
 .pm-cs-hero-title {
@@ -927,12 +915,12 @@ article:has(.pm-article-header) {
   letter-spacing: -0.03em;
   line-height: 1.05;
   margin: 12px 0 14px;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 .pm-cs-hero-sub {
   font-size: 18px;
   line-height: 1.55;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
   max-width: 640px;
   margin: 0;
 }
@@ -946,9 +934,9 @@ article:has(.pm-article-header) {
 .pm-cs-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--auxilia-border, rgba(16, 24, 32, 0.1));
+  border: 1px solid var(--harnesst-border, rgba(16, 24, 32, 0.1));
   border-radius: 14px;
-  background: var(--auxilia-card, #fff);
+  background: var(--harnesst-card, #fff);
   overflow: hidden;
   text-decoration: none !important;
   color: inherit;
@@ -959,13 +947,13 @@ article:has(.pm-article-header) {
 }
 .pm-cs-card:hover {
   transform: translateY(-2px);
-  border-color: var(--auxilia-border-strong, rgba(16, 24, 32, 0.18));
+  border-color: var(--harnesst-border-strong, rgba(16, 24, 32, 0.18));
   box-shadow: 0 18px 40px -22px rgba(10, 25, 30, 0.35);
 }
 .pm-cs-cover {
   aspect-ratio: 16 / 9;
-  background: var(--auxilia-tint, #e8f1f2);
-  border-bottom: 1px solid var(--auxilia-border, rgba(16, 24, 32, 0.08));
+  background: var(--harnesst-tint, #e8f1f2);
+  border-bottom: 1px solid var(--harnesst-border, rgba(16, 24, 32, 0.08));
   overflow: hidden;
 }
 .pm-cs-cover img {
@@ -994,8 +982,8 @@ article:has(.pm-article-header) {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--auxilia-primary, #16606e);
-  background: var(--auxilia-tint, #e8f1f2);
+  color: var(--harnesst-primary, #16606e);
+  background: var(--harnesst-tint, #e8f1f2);
   border-radius: 4px;
   padding: 2px 7px;
 }
@@ -1006,12 +994,12 @@ article:has(.pm-article-header) {
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 2px 0 0;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 .pm-cs-card-desc {
   font-size: 15px;
   line-height: 1.55;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1032,7 +1020,7 @@ article:has(.pm-article-header) {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--auxilia-primary, #16606e);
+  background: var(--harnesst-primary, #16606e);
   color: #fff;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
@@ -1052,16 +1040,16 @@ article:has(.pm-article-header) {
 .pm-cs-author {
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 .pm-cs-author-role {
   font-weight: 400;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
 }
 .pm-cs-meta {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11.5px;
-  color: var(--auxilia-meta, #6b7c82);
+  color: var(--harnesst-meta, #6b7c82);
 }
 .pm-cs-byline-lg .pm-cs-author {
   font-size: 15px;
@@ -1070,11 +1058,11 @@ article:has(.pm-article-header) {
   font-size: 12.5px;
 }
 .pm-cs-empty {
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
 }
 .pm-cs-outro {
   max-width: 740px;
-  border-top: 1px solid var(--auxilia-border, rgba(16, 24, 32, 0.08));
+  border-top: 1px solid var(--harnesst-border, rgba(16, 24, 32, 0.08));
   padding-top: 8px;
 }
 
@@ -1086,12 +1074,12 @@ article:has(.pm-article-header) {
   display: inline-block;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12.5px;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
   text-decoration: none;
   margin-bottom: 26px;
 }
 .pm-cs-back:hover {
-  color: var(--auxilia-primary, #16606e);
+  color: var(--harnesst-primary, #16606e);
 }
 .pm-article-title {
   font-family: "Space Grotesk", sans-serif;
@@ -1100,12 +1088,12 @@ article:has(.pm-article-header) {
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin: 14px 0 16px;
-  color: var(--auxilia-fg);
+  color: var(--harnesst-fg);
 }
 .pm-article-sub {
   font-size: 20px;
   line-height: 1.5;
-  color: var(--auxilia-muted);
+  color: var(--harnesst-muted);
   margin: 0 0 24px;
 }
 .pm-article-cover {
@@ -1114,13 +1102,13 @@ article:has(.pm-article-header) {
 .pm-article-cover img {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid var(--auxilia-border, rgba(16, 24, 32, 0.1));
+  border: 1px solid var(--harnesst-border, rgba(16, 24, 32, 0.1));
   display: block;
 }
 .pm-article-cover figcaption {
   text-align: center;
   font-size: 13px;
-  color: var(--auxilia-meta, #6b7c82);
+  color: var(--harnesst-meta, #6b7c82);
   margin-top: 10px;
 }
 

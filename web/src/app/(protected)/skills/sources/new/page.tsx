@@ -31,7 +31,7 @@ const INPUT_CLASS =
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
 // GitHub and GitLab are not two vendors to choose between — they are the two
-// APIs auxilia can read, and the whole list of them. Either can be reached at
+// APIs harnesst can read, and the whole list of them. Either can be reached at
 // any hostname (GitHub Enterprise, a self-hosted GitLab), which is why the
 // choice exists at all: `git.acme.com` does not say which API it serves.
 const HOSTS: { value: SkillSourceKind; label: string; description: string }[] = [
@@ -71,7 +71,7 @@ const UNSUPPORTED = new Map<string, string>(Object.entries({
 	"sourceforge.net": "SourceForge",
 }));
 
-/** The name of a host auxilia certainly cannot read, if this is one. */
+/** The name of a host harnesst certainly cannot read, if this is one. */
 function unsupportedHost(url: string): string | null {
 	try {
 		const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");

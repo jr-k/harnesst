@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { HeaderButton } from "@/components/layout/subpage-header";
 import * as appearanceApi from "@/lib/api/resources/appearance";
 import { isApiError } from "@/lib/api/errors";
-import { useAppearanceStore } from "@/stores/appearance-store";
+import { DEFAULT_APP_NAME, useAppearanceStore } from "@/stores/appearance-store";
 import type { InstanceAppearance } from "@/types/appearance";
 
 interface InstanceAppearanceProps {
@@ -39,21 +39,20 @@ function AppearanceForm({
 				appearance.notificationBadgeRevision,
 			)
 		: null;
+	const nextAppName = appName.trim() || DEFAULT_APP_NAME;
 	const canSave =
-		appName.trim().length > 0 &&
-		(appName.trim() !== appearance.appName ||
-			logoFile !== null ||
-			(logoRemoved && appearance.logoRevision !== null) ||
-			notificationBadgeFile !== null ||
-			(notificationBadgeRemoved &&
-				appearance.notificationBadgeRevision !== null));
+		nextAppName !== appearance.appName ||
+		logoFile !== null ||
+		(logoRemoved && appearance.logoRevision !== null) ||
+		notificationBadgeFile !== null ||
+		(notificationBadgeRemoved && appearance.notificationBadgeRevision !== null);
 
 	const handleSave = async () => {
 		setIsSaving(true);
 		setStatus(null);
 		try {
 			let updated = appearance;
-			if (appName.trim() !== appearance.appName) {
+			if (nextAppName !== appearance.appName) {
 				updated = await appearanceApi.updateAppearance(appName.trim());
 				setAppearance(updated);
 			}
@@ -135,7 +134,7 @@ function AppearanceForm({
 							)}
 						</div>
 						<span className="truncate font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
-							{appName.trim() || "Application name"}
+							{nextAppName}
 						</span>
 					</div>
 				</div>
@@ -152,11 +151,12 @@ function AppearanceForm({
 							onChange={(event) => {
 								setAppName(event.target.value);
 							}}
-							placeholder="Application name"
+							placeholder={DEFAULT_APP_NAME}
 							className="max-w-[420px]"
 						/>
 						<span className="mt-1.5 block text-[11.5px] text-meta dark:text-panel-dim">
-							Used for the page title and the brand in the sidebar.
+							Used for the page title and the brand in the sidebar. Leave empty
+							to use {DEFAULT_APP_NAME}.
 						</span>
 					</label>
 

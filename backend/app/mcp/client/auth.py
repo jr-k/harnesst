@@ -1,4 +1,4 @@
-"""auxilia's OAuth client provider for MCP servers.
+"""harnesst's OAuth client provider for MCP servers.
 
 ``WebOAuthClientProvider`` adapts the MCP SDK's ``OAuthClientProvider`` (an
 ``httpx2.Auth``) to a *serverless* web backend. The SDK assumes a client that
@@ -109,7 +109,7 @@ _sdk_get_client_metadata_scopes = sdk_oauth2.get_client_metadata_scopes
 AUTH_METHOD_POST = "client_secret_post"
 AUTH_METHOD_BASIC = "client_secret_basic"
 AUTH_METHOD_NONE = "none"
-OAUTH_USER_AGENT = "auxilia"
+OAUTH_USER_AGENT = "harnesst"
 
 
 _scope_quirks: ContextVar[tuple[MCPCompatibilityQuirk, ...] | None] = ContextVar(
@@ -298,7 +298,7 @@ def oauth_callback_url() -> str:
 
 
 def oauth_client_metadata_document_url(*, legacy: bool = False) -> str:
-    """Public URL serving auxilia's Client ID Metadata Document.
+    """Public URL serving harnesst's Client ID Metadata Document.
 
     The versioned path prevents authorization servers from reusing the invalid
     pre-v2 document, which omitted its required ``client_id`` property.
@@ -324,7 +324,7 @@ def oauth_client_metadata_url() -> str | None:
 def build_oauth_client_metadata(
     strategy: OAuthRedirectStrategy | None = None,
 ) -> OAuthClientMetadata:
-    """Static OAuth client-registration metadata for auxilia.
+    """Static OAuth client-registration metadata for harnesst.
 
     Scopes are intentionally omitted: they are discovered per-server from the
     Protected Resource Metadata (RFC 9728 ``scopes_supported``) during
@@ -335,13 +335,13 @@ def build_oauth_client_metadata(
     requests strict servers (e.g. Notion) then reject (see
     :func:`strip_client_id_for_basic_auth`).
 
-    ``application_type`` is ``web``: auxilia is a hosted client with a real
+    ``application_type`` is ``web``: harnesst is a hosted client with a real
     HTTPS redirect URI, not a native app on a loopback redirect (the SDK's
     SEP-837 default).
     """
     resolved = strategy or hosted_oauth_redirect_strategy()
     return OAuthClientMetadata(
-        client_name="auxilia",
+        client_name="harnesst",
         redirect_uris=[AnyUrl(resolved.redirect_uri)],
         grant_types=["authorization_code", "refresh_token"],
         response_types=["code"],

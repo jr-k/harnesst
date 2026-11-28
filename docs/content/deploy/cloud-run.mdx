@@ -1,6 +1,6 @@
 # Deploy on Google Cloud Run
 
-This guide walks through deploying **auxilia** on Google Cloud Run with Cloud SQL (PostgreSQL) and Memorystore (Redis).
+This guide walks through deploying **harnesst** on Google Cloud Run with Cloud SQL (PostgreSQL) and Memorystore (Redis).
 
 ## Prerequisites
 
@@ -11,23 +11,23 @@ This guide walks through deploying **auxilia** on Google Cloud Run with Cloud SQ
 ## 1. Set up Cloud SQL
 
 ```bash
-gcloud sql instances create auxilia-db \
+gcloud sql instances create harnesst-db \
   --database-version=POSTGRES_17 \
   --tier=db-f1-micro \
   --region=us-central1
 
-gcloud sql databases create auxilia \
-  --instance=auxilia-db
+gcloud sql databases create harnesst \
+  --instance=harnesst-db
 
 gcloud sql users set-password postgres \
-  --instance=auxilia-db \
+  --instance=harnesst-db \
   --password=YOUR_DB_PASSWORD
 ```
 
 ## 2. Set up Memorystore (Redis)
 
 ```bash
-gcloud redis instances create auxilia-redis \
+gcloud redis instances create harnesst-redis \
   --size=1 \
   --region=us-central1 \
   --redis-version=redis_7_0
@@ -42,10 +42,10 @@ export PROJECT_ID=your-project-id
 export REGION=us-central1
 
 gcloud builds submit backend/ \
-  --tag ${REGION}-docker.pkg.dev/${PROJECT_ID}/auxilia/backend
+  --tag ${REGION}-docker.pkg.dev/${PROJECT_ID}/harnesst/backend
 
 gcloud builds submit web/ \
-  --tag ${REGION}-docker.pkg.dev/${PROJECT_ID}/auxilia/web
+  --tag ${REGION}-docker.pkg.dev/${PROJECT_ID}/harnesst/web
 ```
 
 ## 4. Deploy the backend
@@ -55,21 +55,21 @@ If this is an upgrade, set `BACKEND_ENCRYPTION_SALT` to the exact existing
 credentials and TOTP secrets already encrypted in PostgreSQL unreadable.
 
 ```bash
-gcloud run deploy auxilia-backend \
-  --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/auxilia/backend \
+gcloud run deploy harnesst-backend \
+  --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/harnesst/backend \
   --region ${REGION} \
   --platform managed \
   --allow-unauthenticated \
-  --set-env-vars "^@^DB_HOST=/cloudsql/${PROJECT_ID}:${REGION}:auxilia-db@DB_PORT=5432@DB_USER=postgres@DB_PASSWORD=YOUR_DB_PASSWORD@DB_NAME=auxilia" \
+  --set-env-vars "^@^DB_HOST=/cloudsql/${PROJECT_ID}:${REGION}:harnesst-db@DB_PORT=5432@DB_USER=postgres@DB_PASSWORD=YOUR_DB_PASSWORD@DB_NAME=harnesst" \
   --set-env-vars "REDIS_HOST=REDIS_IP" \
   --set-env-vars "REDIS_PORT=6379" \
   --set-env-vars "BACKEND_JWT_SECRET_KEY=your-jwt-secret" \
   --set-env-vars "BACKEND_ENCRYPTION_SALT=your-encryption-salt" \
   --set-env-vars "BACKEND_COOKIE_SECURE=true" \
-  --set-env-vars "FRONTEND_URL=https://auxilia-web-HASH.run.app" \
+  --set-env-vars "FRONTEND_URL=https://harnesst-web-HASH.run.app" \
   --set-env-vars "ANTHROPIC_API_KEY=sk-ant-..." \
-  --add-cloudsql-instances ${PROJECT_ID}:${REGION}:auxilia-db \
-  --vpc-connector auxilia-connector
+  --add-cloudsql-instances ${PROJECT_ID}:${REGION}:harnesst-db \
+  --vpc-connector harnesst-connector
 ```
 
 Migrations (`alembic upgrade head`) run automatically when the container starts.
@@ -79,12 +79,12 @@ Migrations (`alembic upgrade head`) run automatically when the container starts.
 ## 5. Deploy the web
 
 ```bash
-gcloud run deploy auxilia-web \
-  --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/auxilia/web \
+gcloud run deploy harnesst-web \
+  --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/harnesst/web \
   --region ${REGION} \
   --platform managed \
   --allow-unauthenticated \
-  --set-env-vars "BACKEND_URL=https://auxilia-backend-HASH.run.app"
+  --set-env-vars "BACKEND_URL=https://harnesst-backend-HASH.run.app"
 ```
 
 ## 6. VPC connector
@@ -92,12 +92,12 @@ gcloud run deploy auxilia-web \
 Both services need network access to Memorystore through a VPC connector:
 
 ```bash
-gcloud compute networks vpc-access connectors create auxilia-connector \
+gcloud compute networks vpc-access connectors create harnesst-connector \
   --region ${REGION} \
   --range 10.8.0.0/28
 ```
 
-Attach `--vpc-connector auxilia-connector` to both services.
+Attach `--vpc-connector harnesst-connector` to both services.
 
 ## 7. Custom domain
 
@@ -105,8 +105,8 @@ Map a custom domain to the web service:
 
 ```bash
 gcloud run domain-mappings create \
-  --service auxilia-web \
-  --domain auxilia.example.com \
+  --service harnesst-web \
+  --domain harnesst.example.com \
   --region ${REGION}
 ```
 

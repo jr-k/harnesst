@@ -69,7 +69,7 @@ class TelegramRunConsumer(DeliveryConsumer):
         self.record = record
         self.delivery = cast(TelegramDelivery, record.delivery or {})
         self.redis = redis
-        self.show_auxilia_link = True
+        self.show_harnesst_link = True
 
     async def _client(self) -> TelegramClient | None:
         async with AsyncSessionLocal() as db:
@@ -77,7 +77,7 @@ class TelegramRunConsumer(DeliveryConsumer):
                 UUID(self.delivery["telegram_bot_id"])
             )
         if config is not None:
-            self.show_auxilia_link = config.show_auxilia_link
+            self.show_harnesst_link = config.show_harnesst_link
         return TelegramClient(config.bot_token) if config else None
 
     async def run(self) -> None:
@@ -132,14 +132,14 @@ class TelegramRunConsumer(DeliveryConsumer):
             if record.status is RunStatus.interrupted:
                 await self._post_approvals(client)
             elif record.status is RunStatus.success:
-                await self._post_auxilia_link(client)
+                await self._post_harnesst_link(client)
             elif record.status in {
                 RunStatus.error,
                 RunStatus.timeout,
             } and is_mcp_reauth_error(record.error):
                 await client.send_message(
                     chat_id,
-                    "Reconnect this agent's MCP servers in Auxilia, then try again.",
+                    "Reconnect this agent's MCP servers in Harnesst, then try again.",
                     message_thread_id=topic,
                 )
             cursor.completed = True
@@ -150,7 +150,7 @@ class TelegramRunConsumer(DeliveryConsumer):
                 await client.send_message(
                     chat_id,
                     "Sorry, I could not deliver the complete response. "
-                    "Open the conversation in Auxilia to continue.",
+                    "Open the conversation in Harnesst to continue.",
                     message_thread_id=topic,
                 )
             except Exception:
@@ -232,7 +232,7 @@ class TelegramRunConsumer(DeliveryConsumer):
             await client.send_message(
                 self.delivery["chat_id"],
                 "A generated file could not be attached here. "
-                "Open the conversation in Auxilia to download it.",
+                "Open the conversation in Harnesst to download it.",
                 message_thread_id=self.delivery["message_thread_id"],
             )
 
@@ -275,10 +275,10 @@ class TelegramRunConsumer(DeliveryConsumer):
             tool_name = scope.interrupt.value.get("tool_name") or "An MCP tool"
             await client.send_message(
                 self.delivery["chat_id"],
-                f"{tool_name} needs more information. Answer in Auxilia.",
+                f"{tool_name} needs more information. Answer in Harnesst.",
                 message_thread_id=self.delivery["message_thread_id"],
             )
-            await self._post_auxilia_link(client, force=True)
+            await self._post_harnesst_link(client, force=True)
             return
         requests = pending_approval_requests(
             scope.root, scope.state, interrupt_id=scope.interrupt.id
@@ -325,10 +325,10 @@ class TelegramRunConsumer(DeliveryConsumer):
                 db.add(row)
                 await db.commit()
 
-    async def _post_auxilia_link(
+    async def _post_harnesst_link(
         self, client: TelegramClient, *, force: bool = False
     ) -> None:
-        if not self.show_auxilia_link and not force:
+        if not self.show_harnesst_link and not force:
             return
         async with AsyncSessionLocal() as db:
             thread = await ThreadRepository(db, self.record.workspace_id).get(
@@ -338,7 +338,7 @@ class TelegramRunConsumer(DeliveryConsumer):
             return
         await client.send_message(
             self.delivery["chat_id"],
-            f"View in Auxilia: {auth_settings.FRONTEND_URL}/agents/"
+            f"View in Harnesst: {auth_settings.FRONTEND_URL}/agents/"
             f"{thread.agent_id}/chat/{thread.id}",
             message_thread_id=self.delivery["message_thread_id"],
         )

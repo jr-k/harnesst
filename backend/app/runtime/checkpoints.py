@@ -43,7 +43,7 @@ from langgraph.graph import START, StateGraph
 #: `Agent.stream`). Deliberately not `run_id`: langgraph reads that key itself
 #: and treats a value matching the latest checkpoint's as re-entry into an
 #: ongoing run, ignoring the new input (`PregelLoop._first`).
-RUN_METADATA_KEY = "auxilia_run_id"
+RUN_METADATA_KEY = "harnesst_run_id"
 
 
 class _ReaderState(DeepAgentState):

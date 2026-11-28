@@ -1,6 +1,6 @@
 """Remote reference catalogs — a curated list that lives in a CDN file.
 
-auxilia keeps two of these: the model whitelist (which models we can offer) and
+harnesst keeps two of these: the model whitelist (which models we can offer) and
 the official MCP server catalog (which servers appear in the "add server"
 dialog). Both are hand-editable YAML behind a CDN so extending them needs no
 migration and no release, and both are read through the same five layers,

@@ -44,7 +44,7 @@ FETCH_TIMEOUT_SECONDS = 30
 MAX_REDIRECTS = 3
 CONCURRENT_FETCHES = 4
 # Some image hosts (e.g. Wikimedia) refuse anonymous library user agents.
-USER_AGENT = f"Auxilia/{BACKEND_VERSION} (image gallery)"
+USER_AGENT = f"Harnesst/{BACKEND_VERSION} (image gallery)"
 # Pillow decoders limited to common photo formats.
 DECODABLE_FORMATS = ("JPEG", "PNG", "WEBP", "GIF", "BMP", "TIFF")
 # Side channels relay plain messages and files, not a browsable gallery.

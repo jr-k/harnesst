@@ -16,8 +16,8 @@ from app.workspaces.repository import WorkspaceRepository
 from skillkit.digest import bundle_digest
 
 
-PROJECT_CONTEXT_ROOT = "/tmp/auxilia-project-context"
-PROJECT_CONTEXT_DIGEST = ".auxilia-digest"
+PROJECT_CONTEXT_ROOT = "/tmp/harnesst-project-context"
+PROJECT_CONTEXT_DIGEST = ".harnesst-digest"
 
 
 def context_file_description(content: str) -> str | None:

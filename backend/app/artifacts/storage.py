@@ -1,7 +1,7 @@
 """Private object storage: native GCS (keyless, ADC) or S3's common PUT/GET surface.
 
 The S3 subset works with AWS, MinIO and GCS XML/HMAC. Bytes are proxied through
-Auxilia so the bucket need not be browser-accessible or configured for CORS.
+Harnesst so the bucket need not be browser-accessible or configured for CORS.
 """
 
 from functools import lru_cache

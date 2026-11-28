@@ -28,9 +28,9 @@ function isPathWithin(pathname: string, root: string): boolean {
 function oauthReturnTo(value: string | null): string | null {
 	if (!value || !value.startsWith("/") || value.startsWith("//")) return null;
 	try {
-		const target = new URL(value, "http://auxilia.local");
+		const target = new URL(value, "http://harnesst.local");
 		if (
-			target.origin !== "http://auxilia.local" ||
+			target.origin !== "http://harnesst.local" ||
 			target.pathname !== "/mcp/authorize"
 		) {
 			return null;

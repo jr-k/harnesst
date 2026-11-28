@@ -14,6 +14,7 @@ from uuid import UUID
 from langchain_core.messages import BaseMessage
 from langgraph.types import Overwrite
 
+from app.artifacts.keys import artifact_descriptors
 from app.memories.constants import MEMORY_TOOL_NAMES
 
 
@@ -91,7 +92,7 @@ def serialize_message_preview(
         not isinstance(artifact, dict)
         or not (
             artifact.get(_APP_ARTIFACT_KEY)
-            or artifact.get("auxilia_artifacts")
+            or artifact_descriptors(artifact)
             or artifact.get(_GALLERY_ARTIFACT_KEY)
         )
     ):

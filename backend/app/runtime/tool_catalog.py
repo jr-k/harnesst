@@ -119,7 +119,7 @@ def _schema_terms(schema: dict[str, Any]) -> tuple[tuple[str, ...], str]:
 def tool_server_name(tool: BaseTool) -> str:
     """The MCP server a bound tool came from (`Toolset.open` stamps it)."""
     metadata = tool.metadata if isinstance(tool.metadata, dict) else {}
-    server = metadata.get("auxilia_mcp_server")
+    server = metadata.get("harnesst_mcp_server")
     if isinstance(server, str) and server:
         return server
     match = _SERVER_PREFIX.match(" ".join((tool.description or "").split()))

@@ -1,12 +1,12 @@
 # Cloud Run Sandboxes
 
-Instead of self-hosting OpenSandbox, you can run agent code on [Google Cloud Run sandboxes](https://docs.cloud.google.com/run/docs/code-execution) (public preview). In **auxilia** this is the **Cloud Run** sandbox provider, registered like any other under **Settings → Sandboxes**.
+Instead of self-hosting OpenSandbox, you can run agent code on [Google Cloud Run sandboxes](https://docs.cloud.google.com/run/docs/code-execution) (public preview). In **harnesst** this is the **Cloud Run** sandbox provider, registered like any other under **Settings → Sandboxes**.
 
 The backend never talks to Cloud Run directly. All sandbox traffic goes through a small dedicated Cloud Run service — the **sandbox gateway** — which is the only deployment that runs Google's `sandbox` CLI. Your backend and worker can run anywhere (another cloud, a VM, even a laptop) and need no special launcher.
 
 ```
 ┌──────────────────┐   HTTPS + bearer secret   ┌────────────────────────┐
-│ auxilia backend  │ ────────────────────────▶ │  sandbox-gateway       │
+│ harnesst backend  │ ────────────────────────▶ │  sandbox-gateway       │
 │ (anywhere)       │                           │  (Cloud Run,           │
 └────────┬─────────┘                           │   --sandbox-launcher)  │
          │                                     └───────────┬────────────┘
@@ -43,7 +43,7 @@ Notes:
 
 Sandboxed code sees the gateway container's filesystem **read-only**, with a private writable overlay on top. Whatever is installed in the gateway's `Dockerfile` is what agent code can import — edit its second `pip install` block (ships with `numpy`, `pandas`, `matplotlib`, `openpyxl`, `requests`) to change the runtime, then redeploy.
 
-## 2. Register it in auxilia
+## 2. Register it in harnesst
 
 In **Settings → Sandboxes**, click **Add sandbox** and pick **Cloud Run**:
 

@@ -58,7 +58,7 @@ def _bound_whatsapp_tools(
         publish, share, or forward content on WhatsApp, including requests made
         from web chat and scheduled runs. Use it directly instead of a browser,
         computer-control tool, or external WhatsApp MCP. The destination is
-        fixed by the user's linked Auxilia profile. WhatsApp permits this only
+        fixed by the user's linked Harnesst profile. WhatsApp permits this only
         during the 24-hour service window.
         """
         cleaned_text = text.strip()

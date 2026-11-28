@@ -39,7 +39,7 @@ test("auth page matches the sign-in visual baseline", async ({ page }) => {
 
 	await page.goto("/auth");
 
-	await expect(page.getByText("auxilia", { exact: true })).toBeVisible();
+	await expect(page.getByText("Harnesst", { exact: true })).toBeVisible();
 	await expect(page.getByLabel("Email")).toBeVisible();
 	await expect(page.getByLabel("Password")).toBeVisible();
 	await expect(page.getByRole("button", { name: "Sign In" })).toBeVisible();
