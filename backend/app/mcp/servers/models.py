@@ -93,6 +93,9 @@ class MCPServerDB(MCPServerBase, BaseDBModel, table=True):
         sa_column=Column(JSONB, nullable=False, server_default=sa.text("'[]'")),
     )
     image_revision: UUID | None = Field(default=None, nullable=True)
+    # Replaces the workspace callback URL for this server's hosted OAuth flow,
+    # e.g. to reach the instance through a hostname other than FRONTEND_URL.
+    oauth_redirect_uri: str | None = Field(default=None, max_length=2048, nullable=True)
     owner_id: UUID = Field(
         foreign_key="users.id", ondelete="CASCADE", nullable=False, index=True
     )

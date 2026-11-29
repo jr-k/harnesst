@@ -34,6 +34,7 @@ from app.mcp.client.auth import (
     AUTH_METHOD_POST,
     WebOAuthClientProvider,
     build_oauth_client_metadata,
+    oauth_callback_url,
     oauth_client_metadata_url,
     resolve_oauth_redirect_strategy,
 )
@@ -149,6 +150,7 @@ def provider_with_credentials(
     strategy = redirect_strategy or resolve_oauth_redirect_strategy(
         server_url=mcp_server.url,
         quirks=quirks,
+        redirect_uri=getattr(mcp_server, "oauth_redirect_uri", None),
     )
     client_metadata = build_oauth_client_metadata(strategy)
     client_id = client_secret = None
@@ -165,9 +167,12 @@ def provider_with_credentials(
         storage=storage,
         client_id=client_id,
         client_secret=client_secret,
+        # The metadata document only lists the workspace callback URL, so a
+        # server-specific redirect URI has to register through DCR instead.
         client_metadata_url=(
             oauth_client_metadata_url()
             if strategy.mode is OAuthRedirectMode.hosted_callback
+            and strategy.redirect_uri == oauth_callback_url()
             else None
         ),
         redirect_strategy=strategy,

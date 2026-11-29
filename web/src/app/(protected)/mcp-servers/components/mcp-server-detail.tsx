@@ -92,6 +92,7 @@ interface EditFormValues {
 	apiKey: string;
 	oauthClientId: string;
 	oauthClientSecret: string;
+	oauthRedirectUri: string;
 	serviceCredentialProvider: ServiceCredentialProvider;
 	serviceCredentialsJson: string;
 	serviceCredentialScopes: string;
@@ -114,6 +115,7 @@ function formFromServer(server: MCPServer): EditFormValues {
 		// secret is write-only and stays blank ("leave blank to keep").
 		oauthClientId: server.oauthClientId ?? "",
 		oauthClientSecret: "",
+		oauthRedirectUri: server.oauthRedirectUri ?? "",
 		serviceCredentialProvider:
 			server.serviceCredentialProvider ?? "google_service_account",
 		serviceCredentialsJson: "",
@@ -425,6 +427,21 @@ export default function MCPServerDetail({
 					"Client ID is required when providing a client secret.";
 			}
 		}
+		if (server.authType === "oauth2" && form.oauthRedirectUri.trim()) {
+			let valid = false;
+			try {
+				const parsed = new URL(form.oauthRedirectUri.trim());
+				valid =
+					(parsed.protocol === "http:" || parsed.protocol === "https:") &&
+					!parsed.hash;
+			} catch {
+				valid = false;
+			}
+			if (!valid) {
+				errors.oauthRedirectUri =
+					"Enter an absolute http or https URL, without a fragment.";
+			}
+		}
 		if (server.authType === "service_identity") {
 			const providerChanged =
 				form.serviceCredentialProvider !== server.serviceCredentialProvider;
@@ -510,6 +527,10 @@ export default function MCPServerDetail({
 						: server.authType === "oauth2" && form.oauthClientSecret
 							? form.oauthClientSecret
 							: undefined,
+				oauthRedirectUri:
+					server.authType === "oauth2"
+						? form.oauthRedirectUri.trim() || null
+						: undefined,
 				serviceCredentialProvider: usesSharedServiceCredential
 					? server.authType === "custom_http"
 						? "custom_http_headers"
@@ -946,7 +967,10 @@ export default function MCPServerDetail({
 							{isOauth && (
 								<>
 									<ConfigRow label="Callback URL">
-										<OAuthCallbackUrl showLabel={false} />
+										<OAuthCallbackUrl
+											showLabel={false}
+											customUrl={server.oauthRedirectUri}
+										/>
 									</ConfigRow>
 									<ConfigRow label="Client ID">
 										{server.oauthClientId ? (
@@ -1216,7 +1240,13 @@ export default function MCPServerDetail({
 											? "Client ID and secret are configured. Edit the Client ID as needed; leave the secret blank to keep it, or enter a new one to replace it."
 											: "This server uses Dynamic Client Registration. Fill both fields to switch it to static credentials."}
 									</div>
-									<OAuthCallbackUrl />
+									<OAuthCallbackUrl
+										override={form.oauthRedirectUri}
+										onOverrideChange={(value) => {
+											handleFormChange("oauthRedirectUri", value);
+										}}
+										error={fieldErrors.oauthRedirectUri}
+									/>
 									<div className="flex flex-col gap-[7px]">
 										<label htmlFor="mcp-edit-client-id" className={LABEL_CLASS}>
 											Client ID

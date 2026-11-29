@@ -184,10 +184,12 @@ def quirk_scope(
     return None
 
 
-def hosted_oauth_redirect_strategy() -> OAuthRedirectStrategy:
+def hosted_oauth_redirect_strategy(
+    redirect_uri: str | None = None,
+) -> OAuthRedirectStrategy:
     return OAuthRedirectStrategy(
         mode=OAuthRedirectMode.hosted_callback,
-        redirect_uri=oauth_callback_url(),
+        redirect_uri=redirect_uri or oauth_callback_url(),
         application_type="web",
         token_endpoint_auth_method=AUTH_METHOD_POST,
         manual_completion_required=False,
@@ -199,12 +201,17 @@ def resolve_oauth_redirect_strategy(
     server_url: str | AnyUrl | None = None,
     issuer: str | AnyHttpUrl | None = None,
     quirks: Sequence[MCPCompatibilityQuirk] | None = None,
+    redirect_uri: str | None = None,
 ) -> OAuthRedirectStrategy:
-    """Resolve the callback strategy, defaulting every server to hosted OAuth."""
+    """Resolve the callback strategy, defaulting every server to hosted OAuth.
+
+    A provider policy wins over ``redirect_uri`` (the server's own override):
+    it encodes what the provider accepts, e.g. a fixed loopback address.
+    """
     for quirk in resolve_quirks(server_url=server_url, issuer=issuer, quirks=quirks):
         if quirk.oauth and quirk.oauth.redirect_strategy:
             return quirk.oauth.redirect_strategy
-    return hosted_oauth_redirect_strategy()
+    return hosted_oauth_redirect_strategy(redirect_uri)
 
 
 def _select_oauth_scopes(

@@ -37,6 +37,8 @@ export interface MCPServer {
 	updatedAt: string;
 	// Static OAuth client_id when configured (not a secret); absent for DCR.
 	oauthClientId?: string | null;
+	// Replaces the workspace OAuth callback URL for this server; null = default.
+	oauthRedirectUri?: string | null;
 	serviceCredentialProvider?: ServiceCredentialProvider | null;
 	serviceCredentialPrincipal?: string | null;
 	serviceCredentialScopes?: string[];
@@ -100,6 +102,8 @@ export interface MCPServerUpdate {
 	apiKey?: string;
 	oauthClientId?: string | null;
 	oauthClientSecret?: string | null;
+	// null returns the server to the workspace callback URL.
+	oauthRedirectUri?: string | null;
 	serviceCredentialProvider?: ServiceCredentialProvider;
 	serviceCredentialsJson?: string;
 	serviceCredentialScopes?: string[];

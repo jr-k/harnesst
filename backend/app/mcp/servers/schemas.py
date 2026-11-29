@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from pydantic import field_serializer, field_validator
@@ -21,6 +22,29 @@ def _normalize_group(value: str | None) -> str | None:
     if len(normalized) > 255:
         raise ValueError("group must be at most 255 characters")
     return normalized or None
+
+
+def _normalize_oauth_redirect_uri(value: str | None) -> str | None:
+    if value is None or not value.strip():
+        return None
+    normalized = value.strip()
+    parsed = urlsplit(normalized)
+    try:
+        hostname = parsed.hostname
+        _ = parsed.port
+    except ValueError:
+        hostname = None
+    if (
+        len(normalized) > 2048
+        or any(character.isspace() for character in normalized)
+        or parsed.scheme not in ("http", "https")
+        or not hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.fragment
+    ):
+        raise ValueError("The callback URL must be an absolute http(s) URL")
+    return normalized
 
 
 class HTTPHeaderValue(SQLModel):
@@ -96,11 +120,18 @@ class MCPServerPatch(SQLModel):
     # user's stored values, so the service applies it rather than the dump.
     personal_header_names: list[str] | None = Field(default=None, exclude=True)
     disabled_tools: list[str] = Field(default_factory=list)
+    # Blank or null returns the server to the workspace callback URL.
+    oauth_redirect_uri: str | None = None
 
     @field_validator("group")
     @classmethod
     def normalize_group(cls, value: str | None) -> str | None:
         return _normalize_group(value)
+
+    @field_validator("oauth_redirect_uri")
+    @classmethod
+    def normalize_oauth_redirect_uri(cls, value: str | None) -> str | None:
+        return _normalize_oauth_redirect_uri(value)
 
     @property
     def clears_oauth_credentials(self) -> bool:
@@ -141,6 +172,7 @@ class MCPServerResponse(SQLModel):
     # Static OAuth client_id when configured (public identifier, not a secret);
     # None for DCR servers. The client secret is never returned.
     oauth_client_id: str | None = None
+    oauth_redirect_uri: str | None = None
     service_credential_provider: ServiceCredentialProvider | None = None
     service_credential_principal: str | None = None
     service_credential_scopes: list[str] = Field(default_factory=list)
