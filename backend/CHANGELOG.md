@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.6](https://github.com/jr-k/harnesst/compare/backend-v2026.11.5...backend-v2026.11.6) (2026-11-29)
+
+
+### Features
+
+* **runtime:** summarize long threads and delegate large tasks to a general-purpose subagent ([8531c35](https://github.com/jr-k/harnesst/commit/8531c357eff59837bf878d98400e5c7ca0c9439e))
+
 ## [2026.11.5](https://github.com/jr-k/harnesst/compare/backend-v2026.11.4...backend-v2026.11.5) (2026-11-29)
 
 
