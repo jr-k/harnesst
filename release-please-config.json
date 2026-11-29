@@ -62,8 +62,7 @@
     "backend": {
       "release-type": "python",
       "package-name": "harnesst-backend",
-      "component": "backend",
-      "release-as": "2026.11.4"
+      "component": "backend"
     },
     "web": {
       "release-type": "node",
