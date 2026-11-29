@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.7](https://github.com/jr-k/harnesst/compare/web-v2026.11.6...web-v2026.11.7) (2026-11-29)
+
+
+### Features
+
+* **web:** listen on port 9000 inside the container ([11b42c5](https://github.com/jr-k/harnesst/commit/11b42c5467fc414f1400a0620ad20fa13a5a1047))
+
 ## [2026.11.6](https://github.com/jr-k/harnesst/compare/web-v2026.11.5...web-v2026.11.6) (2026-11-29)
 
 
