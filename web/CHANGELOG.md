@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.8](https://github.com/jr-k/harnesst/compare/web-v2026.11.7...web-v2026.11.8) (2026-11-29)
+
+
+### Features
+
+* **runtime:** summarize long threads and delegate large tasks to a general-purpose subagent ([8531c35](https://github.com/jr-k/harnesst/commit/8531c357eff59837bf878d98400e5c7ca0c9439e))
+
 ## [2026.11.7](https://github.com/jr-k/harnesst/compare/web-v2026.11.6...web-v2026.11.7) (2026-11-29)
 
 
