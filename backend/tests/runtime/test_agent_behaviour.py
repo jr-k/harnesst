@@ -499,13 +499,13 @@ async def test_replaced_sandbox_tells_the_model_once(in_memory_runtime):
 @pytest.mark.asyncio
 async def test_plain_agent_is_offered_only_its_own_tools(in_memory_runtime):
     """The counterpart to the harness test: without a sandbox the agent gets
-    no filesystem, no todos and no `task` tool, and its instructions are the
-    whole system prompt."""
+    no filesystem and no todos, only a `task` tool to delegate to a copy of
+    itself, and its instructions lead the system prompt."""
     agent, model = build_agent(script=["done"], tools=[add])
 
     await collect(agent, "hello")
 
-    assert {t.name for t in model.bound_tools} == {"add", "show_images"}
+    assert {t.name for t in model.bound_tools} == {"add", "show_images", "task"}
     system = system_text(model)
     assert system.startswith("You are a test agent")
     assert "write_todos" not in system

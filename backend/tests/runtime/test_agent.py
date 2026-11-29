@@ -43,7 +43,7 @@ def _build_agent(
     agent = Agent(
         thread=MagicMock(),
         agent=resolved,
-        model=model if model is not None else MagicMock(),
+        model=model if model is not None else ScriptedChatModel(script=[]),
         middleware=middleware if middleware is not None else [],
         subagents=[],
         provider=provider,

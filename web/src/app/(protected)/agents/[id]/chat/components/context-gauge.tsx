@@ -247,8 +247,8 @@ export const ContextUsagePanel = ({
 
 			{usage.percent !== null && usage.percent >= WARNING_PERCENT && (
 				<p className="mt-3 rounded-[8px] bg-warning-bg px-3 py-2 text-[11.5px] leading-[1.5] text-warning">
-					This conversation is close to the model&apos;s limit. Start a new
-					conversation or switch to a model with a larger context window.
+					This conversation is close to the model&apos;s limit. Older messages
+					will be summarized automatically to make room.
 				</p>
 			)}
 

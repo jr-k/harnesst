@@ -12,7 +12,12 @@ from deepagents.backends.sandbox import BaseSandbox
 from deepagents.graph import DeepAgentState
 from deepagents.middleware._prompt_caching import append_prompt_caching_middleware
 from deepagents.middleware.patch_tool_calls import PatchToolCallsMiddleware
-from deepagents.middleware.subagents import CompiledSubAgent, SubAgentMiddleware
+from deepagents.middleware.subagents import (
+    GENERAL_PURPOSE_SUBAGENT,
+    CompiledSubAgent,
+    SubAgentMiddleware,
+)
+from deepagents.middleware.summarization import create_summarization_middleware
 from langchain.agents import create_agent
 from langchain.agents.middleware import (
     HumanInTheLoopMiddleware,
@@ -148,6 +153,32 @@ ATTACHMENTS_PROMPT = (
     f"Files the user attaches to messages are placed in {ATTACHMENTS_ROOT}/ "
     "on the sandbox disk."
 )
+
+
+GENERAL_PURPOSE_DESCRIPTION = (
+    "A copy of you with the same instructions and tools, starting from an empty "
+    "context. Use it for one batch of a large or repetitive task, or for any "
+    "work that needs many tool calls; launch several in parallel."
+)
+
+BATCH_DELEGATION_PROMPT = """## Large tasks
+
+When a request covers many independent items (for example "do this for 150 \
+records") or needs a long series of tool calls, don't do all of it yourself: \
+your context window would fill up and the run would stall. Split the work \
+into batches of about 10 to 20 items and give each batch to the \
+`general-purpose` subagent with the `task` tool. Put everything a batch needs \
+in the task description (the items, what to do, what to report back), launch \
+up to 5 batches in a single message so they run in parallel, then continue \
+with the next ones and combine the reports for the user. Do small requests \
+yourself."""
+
+DELEGATED_TASK_PROMPT = """## Delegated task
+
+You are running a task delegated by the main agent, not talking to the user. \
+Do exactly that task, then reply with a concise report: what was done, the \
+results you were asked for, and every item that failed with the reason. If \
+something is ambiguous, make a reasonable choice and state it in the report."""
 
 
 def with_attachments_prompt(instructions: str, sandboxed: bool) -> str:
@@ -319,7 +350,10 @@ def build_runnable(
     the ``task`` tool, summarization and the tool-call patcher) and appends the
     harness prompt to the agent's instructions; ``app/runtime/harness.py``
     assembles that bundle and ``tests/runtime/test_harness_parity.py`` pins it
-    to what ``create_deep_agent`` builds. Nothing else forks on the sandbox.
+    to what ``create_deep_agent`` builds. Without a sandbox the same
+    summarization runs over the in-state filesystem, so a long thread is
+    compacted instead of overflowing the model's window. Nothing else forks on
+    the sandbox.
 
     ``sandbox_backend`` has the sandbox interface but opens its provider only
     on the first filesystem or execution call. ``skills`` is the run's
@@ -432,10 +466,12 @@ def build_runnable(
         base_middleware = [
             m for m in base_middleware if not isinstance(m, PatchToolCallsMiddleware)
         ]
-    elif skills is not None and skills_enabled:
-        harness += skills_read_middleware(skills)
-    elif skills is not None:
-        harness.append(read_only_files_middleware(skills))
+    else:
+        harness.append(create_summarization_middleware(model, StateBackend()))
+        if skills is not None and skills_enabled:
+            harness += skills_read_middleware(skills)
+        elif skills is not None:
+            harness.append(read_only_files_middleware(skills))
 
     discovery = discovery_for(model)
     # Discovery wraps the harness so hidden schemas are removed before
@@ -678,8 +714,13 @@ class ResolvedAgent:
         web_search_tool: dict | None = None,
         router_model=None,
         artifact_context: tuple[UUID, str, UUID] | None = None,
+        general_purpose: bool = False,
     ) -> CompiledSubAgent:
         """Compile into a CompiledSubAgent runnable (for subagent use).
+
+        ``general_purpose`` compiles the agent as its own ``general-purpose``
+        subagent: the parent's instructions, tools and approvals, told it runs
+        a delegated task. It gets no subagents, so it cannot delegate further.
 
         ``created_at`` is the thread's creation date, stamped onto the
         subagent's system prompt by ``CurrentDateMiddleware``.
@@ -697,6 +738,14 @@ class ResolvedAgent:
         checkpoint and the web client / Slack approve it like a parent's
         (issue #301).
         """
+        instructions = with_attachments_prompt(
+            self.config.instructions or "",
+            sandbox_backend is not None and self.sandbox is not None,
+        )
+        if general_purpose:
+            instructions = _append_system_prompt_context(
+                instructions, DELEGATED_TASK_PROMPT
+            )
         # A subagent bound to a sandbox shares the run's one live sandbox, so
         # the parent's turn-end persist covers what it wrote (issue #302).
         runnable = build_runnable(
@@ -705,10 +754,7 @@ class ResolvedAgent:
                 *self.live.all,
                 *([web_search_tool] if web_search_tool is not None else []),
             ],
-            system_prompt=with_attachments_prompt(
-                self.config.instructions or "",
-                sandbox_backend is not None and self.sandbox is not None,
-            ),
+            system_prompt=instructions,
             mcp_context=self.prepared.mcp_context_prompt,
             sandbox_backend=sandbox_backend if self.sandbox else None,
             skills=skills,
@@ -727,6 +773,12 @@ class ResolvedAgent:
             general_purpose_interrupt_on=self.prepared.interrupt_on,
             artifact_context=artifact_context,
         )
+        if general_purpose:
+            return CompiledSubAgent(
+                name=GENERAL_PURPOSE_SUBAGENT["name"],
+                description=GENERAL_PURPOSE_DESCRIPTION,
+                runnable=runnable,
+            )
         return CompiledSubAgent(
             name=sanitize_tool_name(self.config.name),
             description=f"{self.config.name}: {self.config.description or self.config.name}",
@@ -1169,30 +1221,57 @@ class Agent:
             if self._sandbox_backend is not None and source_id is not None
             else None
         )
-        compiled = (
-            [
-                s.compile(
-                    self.model,
-                    self.thread.created_at,
-                    sandbox_backend=self._sandbox_for(s),
-                    skills=skills,
-                    skills_enabled=bool(self.skills),
-                    shared_context=shared_context,
-                    web_search_tool=self._web_search_tool(s),
-                    router_model=self.router_model,
-                    artifact_context=artifact_context,
-                )
-                for s in self.subagents
-            ]
-            if self.subagents
-            else None
-        )
+        compiled = [
+            s.compile(
+                self.model,
+                self.thread.created_at,
+                sandbox_backend=self._sandbox_for(s),
+                skills=skills,
+                skills_enabled=bool(self.skills),
+                shared_context=shared_context,
+                web_search_tool=self._web_search_tool(s),
+                router_model=self.router_model,
+                artifact_context=artifact_context,
+            )
+            for s in self.subagents
+        ]
         sandbox_backend = self._sandbox_for(self.agent)
         web_search_tool = self._web_search_tool(self.agent)
         general_purpose_tools = [
             *self.agent.live.all,
             *([web_search_tool] if web_search_tool is not None else []),
         ]
+        # The sandbox harness brings deepagents' own `general-purpose`
+        # subagent; without one the agent delegates to a copy of itself. A
+        # configured subagent that already owns the name keeps it.
+        if (
+            sandbox_backend is None
+            and general_purpose_tools
+            and all(c["name"] != GENERAL_PURPOSE_SUBAGENT["name"] for c in compiled)
+        ):
+            compiled.insert(
+                0,
+                self.agent.compile(
+                    self.model,
+                    self.thread.created_at,
+                    skills=skills,
+                    skills_enabled=bool(self.skills),
+                    shared_context=shared_context,
+                    web_search_tool=web_search_tool,
+                    router_model=self.router_model,
+                    general_purpose=True,
+                ),
+            )
+        can_delegate = sandbox_backend is not None or any(
+            c["name"] == GENERAL_PURPOSE_SUBAGENT["name"] for c in compiled
+        )
+        system_prompt = with_attachments_prompt(
+            self.agent.config.instructions or "", sandbox_backend is not None
+        )
+        if can_delegate:
+            system_prompt = _append_system_prompt_context(
+                system_prompt, BATCH_DELEGATION_PROMPT
+            )
         # The gallery shows what other tools found, so an agent without any
         # (or a no-tools thread, which strips them) is not offered it.
         gallery_tools = (
@@ -1214,16 +1293,14 @@ class Agent:
                 *gallery_tools,
                 *general_purpose_tools,
             ],
-            system_prompt=with_attachments_prompt(
-                self.agent.config.instructions or "", sandbox_backend is not None
-            ),
+            system_prompt=system_prompt,
             mcp_context=self.agent.prepared.mcp_context_prompt,
             sandbox_backend=sandbox_backend,
             skills=skills,
             skills_enabled=bool(self.skills),
             shared_context=shared_context,
             base_middleware=self.middleware,
-            subagents=compiled,
+            subagents=compiled or None,
             checkpointer=checkpointer,
             output_schema=output_schema,
             format_mode=PROVIDER_FORMAT_MODES.get(self.provider, FORMAT_TOOL),

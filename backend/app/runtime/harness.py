@@ -38,10 +38,9 @@ visible at the call site:
   (and the harness profile does not disable it), so `SubAgentMiddleware` is
   always present on this path — with its own filesystem / summarization stack
   and a copy of the parent's tools.
-- **Summarization is on**, for sandbox agents only; plain agents do not
-  summarize. That fork is inherited, not chosen; making it explicit here is
-  the point. Anthropic prompt caching is added to plain agents directly by
-  ``build_runnable``.
+- **Summarization is part of the bundle.** Plain agents get the same
+  middleware from ``build_runnable``, over the in-state filesystem, as well
+  as Anthropic prompt caching.
 """
 
 from typing import Any
