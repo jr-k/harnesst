@@ -21,7 +21,7 @@ Every question can be answered ahead of time, for unattended installs:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `HARNESST_URL` | `http://localhost:<port>` | Public URL. An `https://` URL turns secure cookies on. |
-| `HARNESST_PORT` | `3000` | Host port of the web app |
+| `HARNESST_PORT` | `9000` | Host port of the web app |
 | `HARNESST_VERSION` | `latest` | Image tag, e.g. `2026.11.1` |
 | `HARNESST_INSTALL_DIR` | `./harnesst` | Where the files go |
 | `HARNESST_START` | ask, else `1` | Start the stack right away |
@@ -78,7 +78,7 @@ OPENROUTER_API_KEY=...
 XIAOMI_API_KEY=...
 METAAI_API_KEY=...
 
-FRONTEND_URL=http://localhost:3000
+FRONTEND_URL=http://localhost:9000
 
 BACKEND_JWT_SECRET_KEY=change-me-in-production
 BACKEND_COOKIE_SECURE=false
@@ -126,7 +126,7 @@ make up              # docker compose up -d
 
 ## 4. Create the first admin account
 
-Open [http://localhost:3000](http://localhost:3000). The first account you create becomes the workspace **admin**. After that, new accounts require an invite from an admin.
+Open [http://localhost:9000](http://localhost:9000). The first account you create becomes the workspace **admin**. After that, new accounts require an invite from an admin.
 
 Optional workspace integrations are now available under **Settings →
 Authentication**, **Notifications**, and **Observability**.

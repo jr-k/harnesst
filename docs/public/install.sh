@@ -6,7 +6,7 @@
 # Every question can be answered ahead of time, for unattended installs:
 #   HARNESST_INSTALL_DIR  where the files go           (default: ./harnesst)
 #   HARNESST_URL          public URL of the web app    (default: http://localhost:<port>)
-#   HARNESST_PORT         host port of the web app     (default: 3000)
+#   HARNESST_PORT         host port of the web app     (default: 9000)
 #   HARNESST_VERSION      image tag                    (default: latest)
 #   HARNESST_START        start now: 1 or 0            (default: ask, else 1)
 #   HARNESST_RESET        wipe existing data: 1 or 0   (default: ask, else 0)
@@ -156,7 +156,7 @@ create_environment() {
         return
     fi
 
-    local port="${HARNESST_PORT:-3000}"
+    local port="${HARNESST_PORT:-9000}"
     local url="${HARNESST_URL:-}"
     if [ -z "$url" ]; then
         url="$(ask 'Public URL of Harnesst' "http://localhost:${port}" "http://localhost:${port}")"

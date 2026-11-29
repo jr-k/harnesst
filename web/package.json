@@ -4,9 +4,9 @@
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
-		"dev": "dotenv -e ../.env -- next dev --turbopack",
+		"dev": "dotenv -e ../.env -- next dev --turbopack -p 9000",
 		"build": "next build",
-		"start": "next start",
+		"start": "next start -p 9000",
 		"lint": "eslint",
 		"test": "vitest run",
 		"test:watch": "vitest",

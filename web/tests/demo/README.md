@@ -5,7 +5,7 @@ screenshots for the Nextra docs. Everything runs against a **live stack**
 — nothing is mocked, so the video shows real MCP tool calls. The frontend
 is a **production build** (no dev-tools overlay, instant page loads); it
 builds into its own dist dir (`.next-demo`) and serves on **:3100**, so a
-`next dev` running on :3000 is unaffected.
+`next dev` running on :9000 is unaffected.
 
 ## Prerequisites
 

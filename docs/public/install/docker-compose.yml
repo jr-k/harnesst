@@ -9,10 +9,10 @@ services:
   web:
     image: ghcr.io/jr-k/harnesst-web:${HARNESST_VERSION:-latest}
     ports:
-      - "${HARNESST_PORT:-3000}:3000"
+      - "${HARNESST_PORT:-9000}:3000"
     environment:
       BACKEND_URL: http://backend:8000
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:9000}
     depends_on:
       backend:
         condition: service_healthy

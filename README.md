@@ -105,7 +105,7 @@ The installer sets up Docker when it is missing (Linux), downloads the
 production stack into `./harnesst`, generates its secrets in `.env` and starts
 the published images. Run it again to update: `.env` and your data are kept.
 
-Open the URL it prints ([localhost:3000](http://localhost:3000) by default).
+Open the URL it prints ([localhost:9000](http://localhost:9000) by default).
 The first account becomes the admin: add an LLM provider, create an agent,
 start chatting.
 

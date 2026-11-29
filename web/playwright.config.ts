@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = process.env.PORT ?? "3000";
+const port = process.env.PORT ?? "9000";
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
 // The demo/docs projects target a production build (`npm run demo:web` →
 // next build + next start on :${DEMO_PORT:-3100}) so recordings have no

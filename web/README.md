@@ -34,7 +34,7 @@ Chat streaming is wired to the backend's durable agent runtime via
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:9000
 npm run build      # production build
 npm run lint       # ESLint
 ```

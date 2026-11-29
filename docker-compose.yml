@@ -30,10 +30,10 @@ services:
     image: ${DOCKERHUB_USERNAME:-harnesst}/harnesst-web:${VERSION:-latest}
     container_name: harnesst-web
     ports:
-      - "3000:3000"
+      - "9000:3000"
     environment:
       BACKEND_URL: http://backend:8000
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:9000}
     depends_on:
       backend:
         condition: service_healthy
@@ -75,7 +75,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
       MCP_CATALOG_URL: ${MCP_CATALOG_URL-https://pub-fee562950db945e0af49322d187f2a02.r2.dev/mcp/catalog.yaml}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:9000}
       BACKEND_URL: ${BACKEND_URL:-http://localhost:8000}
       BACKEND_JWT_SECRET_KEY: ${BACKEND_JWT_SECRET_KEY:-change-me-in-production}
       BACKEND_COOKIE_SECURE: ${BACKEND_COOKIE_SECURE:-false}

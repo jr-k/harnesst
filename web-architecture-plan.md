@@ -51,7 +51,7 @@ from the plan as written:
 | Resource modules | — | agents, auth, invites, mcp-apps, mcp-servers, models, runs, sandboxes, teams, threads, triggers, users |
 
 Not done here: the manual QA checklist in §3 (needs a browser on `PORT=3100`) and a production
-`next build` (the dev server on `:3000` owns `.next`). Per-stage patches for splitting the branch
+`next build` (the dev server on `:9000` owns `.next`). Per-stage patches for splitting the branch
 into the PRs of §6 are in the session scratchpad (`stages/stage-1.patch` … `stage-6.patch`; stage 6
 is the three resource slices plus the allowlist removal).
 
@@ -313,7 +313,7 @@ Mitigation, in order:
 Either way the six invariants are tested at the pure layer; the spike only decides how much of the
 wiring is covered.
 
-### Manual QA checklist (run on `PORT=3100`, never the dev server on `:3000`)
+### Manual QA checklist (run on `PORT=3100`, never the dev server on `:9000`)
 
 send · stop mid-stream · regenerate · root HITL approve/reject · subagent HITL approve in place ·
 stale interrupt (approve the same request from Slack first) → reload · model disabled by admin →

@@ -37,7 +37,7 @@ class AuthSettings(BaseSettings):
     COOKIE_DOMAIN: str | None = None
 
     # Frontend URL for OAuth redirects
-    FRONTEND_URL: str = "http://localhost:3000"
+    FRONTEND_URL: str = "http://localhost:9000"
 
     # Password reset and SMTP
     PASSWORD_RESET_TOKEN_EXPIRE_MINUTES: int = Field(default=60, ge=5, le=1440)
