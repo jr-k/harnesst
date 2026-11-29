@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.2](https://github.com/jr-k/harnesst/compare/backend-v2026.11.1...backend-v2026.11.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* **agents:** delete an agent's triggers before the agent on permanent delete ([da5dc7e](https://github.com/jr-k/harnesst/commit/da5dc7e5a928c1c6325d6f485eb9848720a9a0b1))
+* **workspaces:** prevent deleting your last workspace ([e9ca1ba](https://github.com/jr-k/harnesst/commit/e9ca1babfa8d380291874e77fc6a1a46a473bd06))
+
 ## [2026.11.1](https://github.com/jr-k/harnesst/compare/backend-v2026.11.1...backend-v2026.11.1) (2026-11-29)
 
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.11.2](https://github.com/jr-k/harnesst/compare/web-v2026.11.1...web-v2026.11.2) (2026-11-29)
+
+
+### Features
+
+* **chat:** guide users to model setup when no model is enabled ([7e8823f](https://github.com/jr-k/harnesst/commit/7e8823fa610accd129c79d84bf5e1504f841e76b))
+* **settings:** per-provider model search and on-demand API key editor ([5e9c9f7](https://github.com/jr-k/harnesst/commit/5e9c9f7f43ad3ffdd70dcd31a285cf4d9eadc980))
+
+
+### Bug Fixes
+
+* **web:** show a workspace picker when the user has no active workspace ([3bb3f5c](https://github.com/jr-k/harnesst/commit/3bb3f5c72430c3ac8c4c5c2240832bb615a206e6))
+* **workspaces:** prevent deleting your last workspace ([e9ca1ba](https://github.com/jr-k/harnesst/commit/e9ca1babfa8d380291874e77fc6a1a46a473bd06))
+
 ## [2026.11.1](https://github.com/jr-k/harnesst/compare/web-v2026.11.1...web-v2026.11.1) (2026-11-29)
 
 
