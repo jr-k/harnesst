@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.5](https://github.com/jr-k/harnesst/compare/backend-v2026.11.4...backend-v2026.11.5) (2026-11-29)
+
+
+### Features
+
+* serve the web app on port 9000 by default ([175a8bf](https://github.com/jr-k/harnesst/commit/175a8bf6740ac1cc94ab7fc065f13f8c64c3e9d0))
+
 ## [2026.11.4](https://github.com/jr-k/harnesst/compare/backend-v2026.11.3...backend-v2026.11.4) (2026-11-29)
 
 
