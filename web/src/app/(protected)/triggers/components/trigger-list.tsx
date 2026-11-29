@@ -35,6 +35,11 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { RowActionLink } from "@/components/ui/row-action-link";
 import { GroupedCardTree } from "@/components/ui/grouped-card-tree";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { ViewMode } from "@/components/ui/view-toggle";
 import { useRunTrigger } from "@/hooks/use-run-trigger";
 import {
@@ -158,23 +163,34 @@ function triggerOptions(trigger: Trigger): [string, LucideIcon, boolean][] {
 function TriggerOptionIcons({ trigger }: { trigger: Trigger }) {
 	return (
 		<div className="flex items-center gap-2.5">
-			{triggerOptions(trigger).map(([label, Icon, enabled]) => {
-				const description = `${label}: ${enabled ? "on" : "off"}`;
-				return (
-					<Icon
-						key={label}
-						role="img"
-						aria-label={description}
-						className={`size-3.5 shrink-0 ${
-							enabled
-								? "text-brand dark:text-panel-terminal"
-								: "text-ghost opacity-60 dark:text-white/25"
-						}`}
+			{triggerOptions(trigger).map(([label, Icon, enabled]) => (
+				<Tooltip key={label} delayDuration={250}>
+					<TooltipTrigger asChild>
+						<span
+							role="img"
+							aria-label={`${label}: ${enabled ? "on" : "off"}`}
+							className="flex shrink-0"
+						>
+							<Icon
+								aria-hidden="true"
+								className={`size-3.5 ${
+									enabled
+										? "text-brand dark:text-panel-terminal"
+										: "text-ghost opacity-60 dark:text-white/25"
+								}`}
+							/>
+						</span>
+					</TooltipTrigger>
+					<TooltipContent
+						side="top"
+						sideOffset={6}
+						className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 					>
-						<title>{description}</title>
-					</Icon>
-				);
-			})}
+						{label}
+						<span className="ml-1.5 opacity-60">{enabled ? "On" : "Off"}</span>
+					</TooltipContent>
+				</Tooltip>
+			))}
 		</div>
 	);
 }

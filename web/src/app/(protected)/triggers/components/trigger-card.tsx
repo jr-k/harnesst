@@ -27,6 +27,32 @@ import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import { UsageBadge } from "@/components/usage/usage-badge";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+function BadgeHint({
+	hint,
+	children,
+}: {
+	hint: string;
+	children: React.ReactElement;
+}) {
+	return (
+		<Tooltip delayDuration={250}>
+			<TooltipTrigger asChild>{children}</TooltipTrigger>
+			<TooltipContent
+				side="top"
+				sideOffset={6}
+				className="max-w-64 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
+			>
+				{hint}
+			</TooltipContent>
+		</Tooltip>
+	);
+}
 
 interface TriggerCardProps {
 	trigger: Trigger;
@@ -218,41 +244,40 @@ export default function TriggerCard({
 					</span>
 				</div>
 				{trigger.runOnce && (
-					<div
-						className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5"
-						title="This trigger pauses itself as soon as it fires."
-					>
-						<Repeat1 className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
-						<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
-							Run once
-						</span>
-					</div>
+					<BadgeHint hint="This trigger pauses itself as soon as it fires.">
+						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
+							<Repeat1 className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
+							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
+								Run once
+							</span>
+						</div>
+					</BadgeHint>
 				)}
 				{trigger.autoComplete && (
-					<div
-						className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5"
-						title="Each run's conversation is marked as completed once it succeeds."
-					>
-						<CircleCheck className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
-						<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
-							Completes automatically
-						</span>
-					</div>
+					<BadgeHint hint="Each run's conversation is marked as completed once it succeeds.">
+						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
+							<CircleCheck className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
+							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
+								Completes automatically
+							</span>
+						</div>
+					</BadgeHint>
 				)}
 				{!trigger.modelAvailable && (
-					<div
-						className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-[#F0E4D3] bg-[#FDF6EC] px-3 dark:border-amber-400/20 dark:bg-amber-950/30"
-						title={
+					<BadgeHint
+						hint={
 							trigger.modelId
 								? `The model used by this trigger (${trigger.modelDisplayName ?? trigger.modelId}) is no longer available, so it cannot run.`
 								: "No model is available in this workspace, so this trigger cannot run."
 						}
 					>
-						<TriangleAlert className="size-[13px] shrink-0 text-[#B4643C] dark:text-amber-400" />
-						<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-[#B4643C] dark:text-amber-400">
-							Model unavailable
-						</span>
-					</div>
+						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-[#F0E4D3] bg-[#FDF6EC] px-3 dark:border-amber-400/20 dark:bg-amber-950/30">
+							<TriangleAlert className="size-[13px] shrink-0 text-[#B4643C] dark:text-amber-400" />
+							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-[#B4643C] dark:text-amber-400">
+								Model unavailable
+							</span>
+						</div>
+					</BadgeHint>
 				)}
 				<UsageBadge
 					dimension="trigger"
