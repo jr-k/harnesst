@@ -25,7 +25,11 @@ export function AuthShell({
 	const appearance = useAppearanceStore((state) => state.appearance);
 
 	return (
-		<div className={`flex ${wide ? "h-svh overflow-hidden" : "min-h-full"}`}>
+		<div
+			className={`flex bg-marketing dark:bg-background ${
+				wide ? "h-svh overflow-hidden" : "min-h-full"
+			}`}
+		>
 			{/* Left: form */}
 			<div
 				className={`flex min-w-0 flex-1 flex-col py-10 ${
