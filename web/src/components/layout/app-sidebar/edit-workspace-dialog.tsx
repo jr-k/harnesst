@@ -35,6 +35,9 @@ export function EditWorkspaceDialog({
 	onOpenChange,
 }: EditWorkspaceDialogProps) {
 	const updateWorkspace = useWorkspacesStore((state) => state.updateWorkspace);
+	const isLastWorkspace = useWorkspacesStore(
+		(state) => state.workspaces.length <= 1,
+	);
 	const setWorkspaceImageRevision = useWorkspacesStore(
 		(state) => state.setWorkspaceImageRevision,
 	);
@@ -282,7 +285,12 @@ export function EditWorkspaceDialog({
 					<DialogFooter>
 						<DialogButton
 							variant="destructive"
-							disabled={saving || deleting}
+							disabled={saving || deleting || isLastWorkspace}
+							title={
+								isLastWorkspace
+									? "You cannot delete your last workspace"
+									: undefined
+							}
 							className="mr-auto"
 							onClick={() => {
 								setDeleteConfirmation("");

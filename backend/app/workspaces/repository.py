@@ -130,6 +130,14 @@ class WorkspaceRepository(BaseRepository[WorkspaceDB]):
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
+    async def lock_memberships_for_user(self, user_id: UUID) -> None:
+        stmt = (
+            select(WorkspaceMembershipDB.id)
+            .where(WorkspaceMembershipDB.user_id == user_id)
+            .with_for_update()
+        )
+        await self.db.execute(stmt)
+
     async def get_first_membership_except(
         self, user_id: UUID, workspace_id: UUID
     ) -> WorkspaceMembershipDB | None:

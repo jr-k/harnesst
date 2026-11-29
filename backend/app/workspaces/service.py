@@ -117,14 +117,17 @@ class WorkspaceService(BaseService[WorkspaceDB, WorkspaceRepository]):
         if confirmation.name != workspace.name:
             raise DomainValidationError("Workspace name confirmation does not match")
 
+        # Serializes concurrent deletions so the user can't end up with none.
+        await self.repository.lock_memberships_for_user(user_id)
+        next_membership = await self.repository.get_first_membership_except(
+            user_id, workspace_id
+        )
+        if next_membership is None:
+            raise DomainValidationError("You cannot delete your last workspace")
+
         next_workspace_id = active_workspace_id
         if active_workspace_id == workspace_id:
-            next_membership = await self.repository.get_first_membership_except(
-                user_id, workspace_id
-            )
-            next_workspace_id = (
-                next_membership.workspace_id if next_membership is not None else None
-            )
+            next_workspace_id = next_membership.workspace_id
 
         database_connections = DatabaseConnectionRepository(self.db)
         if await database_connections.exists_in_workspace(workspace_id):
