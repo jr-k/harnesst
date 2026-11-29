@@ -285,7 +285,7 @@ Releases are automated by the **release-please** GitHub Action (`.github/workflo
 
 - Format: `<type>(<optional scope>): <description>`. Common types: `feat`, `fix`, `perf`, `refactor`, `deps`, `revert` (all appear in the changelog); `docs`, `chore`, `test`, `style`, `build`, `ci` (hidden, no bump).
 - Monorepo manifest mode (`release-please-config.json`): two packages, `backend` (python) and `web` (node), versioned independently. Which package bumps is decided by the **file paths** the commit touches, not the scope — the scope is changelog cosmetics.
-- Versions are calendar-based, `YYYY.MM.N`, starting at `2026.11.1` (`versioning: always-bump-patch`): every release, `feat`, `fix` or breaking, bumps `N`. Start a new month with a `Release-As: YYYY.MM.1` commit footer. The per-package `release-as` in `release-please-config.json` only pins the first release and must be removed once `2026.11.1` is tagged.
+- Versions are calendar-based, `YEAR.MONTH.N` (e.g. `2026.11.1`, `2027.1.3`: the month is not zero-padded, semver forbids leading zeros), with `versioning: always-bump-patch`: every release, `feat`, `fix` or breaking, bumps `N`. The month rollover is automatic: before each release-please run, `.github/calendar-release-as.py` pins each package's `release-as` in `release-please-config.json` to `YEAR.MONTH.1` when its last release is from an earlier month, keeps it until that version is tagged, then removes it (and commits the change to `main`). Don't edit `release-as` by hand.
 - On merge, release-please maintains a release PR (`chore: release main`); merging that PR tags the release and triggers the Docker image publish for whichever package was bumped.
 
 ## Technology Stack
