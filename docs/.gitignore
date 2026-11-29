@@ -5,4 +5,3 @@ _pagefind/
 public/_pagefind/
 .vercel
 .env*.local
-public/install/dbhub-reloader.mjs

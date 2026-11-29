@@ -87,6 +87,19 @@ jobs:
       registry: ghcr
       version: ${{ needs.release-please.outputs.backend_version }}
 
+  publish-dbhub-github:
+    needs: release-please
+    if: needs.release-please.outputs.backend_released == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-publish.yml
+    secrets: inherit
+    with:
+      component: dbhub
+      registry: ghcr
+      version: ${{ needs.release-please.outputs.backend_version }}
+
   publish-web-github:
     needs: release-please
     if: needs.release-please.outputs.web_released == 'true'

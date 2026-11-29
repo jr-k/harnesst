@@ -1,12 +1,20 @@
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 
-const sourceConfigPath = "/input/dbhub.toml";
+// DBHub hot-reloads only through fs.watch on its config file, and inotify
+// events do not reliably cross container boundaries on a shared volume. The
+// backend's generated config is polled here and copied to a container-local
+// file, whose writes DBHub does observe.
+const sourceConfigPath =
+	process.env.DBHUB_SOURCE_CONFIG ?? "/var/lib/harnesst/dbhub/dbhub.toml";
 const liveConfigPath = "/tmp/dbhub.toml";
+const pollIntervalMs = 500;
 
 async function readSourceConfig() {
 	for (;;) {
 		try {
+			// The backend rewrites the file in place: retry until a read is not
+			// torn by a concurrent write.
 			const before = await stat(sourceConfigPath, { bigint: true });
 			const content = await readFile(sourceConfigPath);
 			const after = await stat(sourceConfigPath, { bigint: true });
@@ -30,7 +38,7 @@ await writeFile(liveConfigPath, initialConfig.content, { mode: 0o600 });
 
 const child = spawn(
 	process.execPath,
-	["/app/dist/index.js", ...process.argv.slice(2)],
+	["/app/dist/index.js", ...process.argv.slice(2), "--config", liveConfigPath],
 	{
 		stdio: "inherit",
 	},
@@ -57,7 +65,7 @@ async function relayConfigChange() {
 
 const interval = setInterval(() => {
 	void relayConfigChange();
-}, 500);
+}, pollIntervalMs);
 interval.unref();
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

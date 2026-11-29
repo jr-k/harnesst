@@ -183,47 +183,23 @@ services:
       - harnesst-network
 
   dbhub:
-    image: bytebase/dbhub:1.5.0
+    build:
+      context: ./backend/dbhub
+      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-harnesst}/harnesst-dbhub:${VERSION:-latest}
     container_name: harnesst-dbhub
-    init: true
-    user: "1000:1000"
     environment:
       DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:?Set DBHUB_AUTH_TOKEN}
       DBHUB_ALLOWED_HOSTS: dbhub,dbhub:8080,harnesst-dbhub,harnesst-dbhub:8080,localhost,127.0.0.1
-    entrypoint: ["node", "/opt/harnesst/dbhub-reloader.mjs"]
-    command:
-      [
-        "--transport",
-        "http",
-        "--host",
-        "0.0.0.0",
-        "--port",
-        "8080",
-        "--config",
-        "/tmp/dbhub.toml",
-      ]
     volumes:
-      - dbhub-config:/input:ro
+      - dbhub-config:/var/lib/harnesst/dbhub:ro
       - database-files:/var/lib/harnesst/databases
-      - ./docker/dbhub-reloader.mjs:/opt/harnesst/dbhub-reloader.mjs:ro
     depends_on:
       backend:
         condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
-        ]
-      interval: 10s
-      timeout: 3s
-      retries: 6
-      start_period: 10s
     networks:
       - harnesst-network
 

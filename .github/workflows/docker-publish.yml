@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       component:
-        description: "backend or web"
+        description: "backend, web or dbhub"
         required: true
         type: string
       registry:
@@ -18,10 +18,10 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: "backend or web"
+        description: "backend, web or dbhub"
         required: true
         type: choice
-        options: [backend, web]
+        options: [backend, web, dbhub]
       registry:
         description: "Container registry"
         required: true
@@ -86,7 +86,9 @@ jobs:
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
-          context: ${{ inputs.component }}
+          # The DBHub image is versioned with the backend, so it lives inside
+          # the backend package path that release-please watches.
+          context: ${{ inputs.component == 'dbhub' && 'backend/dbhub' || inputs.component }}
           platforms: ${{ matrix.platform }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ inputs.registry }}-${{ inputs.component }}-${{ env.PLATFORM_PAIR }}

@@ -236,10 +236,12 @@ main() {
     configure_docker_command
 
     section "Preparing ${INSTALL_DIR}"
-    mkdir -p "${INSTALL_DIR}/docker"
+    mkdir -p "$INSTALL_DIR"
     cd "$INSTALL_DIR"
     download_file "${DOWNLOAD_BASE_URL}/install/docker-compose.yml" docker-compose.yml
-    download_file "${DOWNLOAD_BASE_URL}/install/dbhub-reloader.mjs" docker/dbhub-reloader.mjs
+    # Installs before the harnesst-dbhub image mounted a relay script from here.
+    rm -f docker/dbhub-reloader.mjs
+    rmdir docker 2>/dev/null || true
     success "Downloaded the production configuration."
     create_environment
 
