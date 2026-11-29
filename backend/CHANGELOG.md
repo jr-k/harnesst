@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.3](https://github.com/jr-k/harnesst/compare/backend-v2026.11.2...backend-v2026.11.3) (2026-11-29)
+
+
+### Features
+
+* **mcp:** per-server OAuth callback URL override ([fa4ad82](https://github.com/jr-k/harnesst/commit/fa4ad82c10880416c9a32a357488d617b4196e50))
+
 ## [2026.11.2](https://github.com/jr-k/harnesst/compare/backend-v2026.11.1...backend-v2026.11.2) (2026-11-29)
 
 

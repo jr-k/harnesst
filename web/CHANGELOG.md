@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.3](https://github.com/jr-k/harnesst/compare/web-v2026.11.2...web-v2026.11.3) (2026-11-29)
+
+
+### Features
+
+* **chat:** prompt map overflow fade and mobile scrubber ([ebc7c2e](https://github.com/jr-k/harnesst/commit/ebc7c2e298f1e4b39edcfea9261bc5a420bb6373))
+* **mcp:** per-server OAuth callback URL override ([fa4ad82](https://github.com/jr-k/harnesst/commit/fa4ad82c10880416c9a32a357488d617b4196e50))
+
 ## [2026.11.2](https://github.com/jr-k/harnesst/compare/web-v2026.11.1...web-v2026.11.2) (2026-11-29)
 
 
