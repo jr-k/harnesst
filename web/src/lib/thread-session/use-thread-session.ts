@@ -133,6 +133,8 @@ export type ThreadSession = {
     isStopping: boolean;
     /** The local submit started, but the server stream has not taken over yet. */
     isStarting: boolean;
+    /** A run is executing, so a pending approval or input must wait for it. */
+    resumeInFlight: boolean;
     /** The stream stack's last error (command rejection or run failure). */
     error: unknown;
     /** Kept separately: the body renders the two differently. */
@@ -1103,15 +1105,22 @@ export function useThreadSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threadId, openAttempt]);
 
+  const runIsLoading =
+    stream.isLoading ||
+    durableRunActive ||
+    durableRunChecking ||
+    submissionPending ||
+    isStopping;
   const runStatus: ThreadSession["run"]["status"] = isInterrupted
     ? "interrupted"
-    : stream.isLoading ||
-        durableRunActive ||
-        durableRunChecking ||
-        submissionPending ||
-        isStopping
+    : runIsLoading
       ? "streaming"
       : "idle";
+  // While an interrupt pends, nothing executes until a resume is sent, and
+  // that resume drives the live stream. The durable activity then only counts
+  // prompts queued behind the pause, which must not hold the approval.
+  const resumeInFlight =
+    held.list.length > 0 ? stream.isLoading || isStopping : runIsLoading;
   const visibleStreamError =
     dismissedStreamError?.threadId === threadId &&
     Object.is(dismissedStreamError.error, stream.error)
@@ -1123,14 +1132,10 @@ export function useThreadSession({
     openError: state.openError,
     run: {
       status: runStatus,
-      isLoading:
-        stream.isLoading ||
-        durableRunActive ||
-        durableRunChecking ||
-        submissionPending ||
-        isStopping,
+      isLoading: runIsLoading,
       isStopping,
       isStarting: submissionStarting,
+      resumeInFlight,
       error: visibleStreamError,
       rehydratedError: state.rehydratedError,
       canRetryInitial:

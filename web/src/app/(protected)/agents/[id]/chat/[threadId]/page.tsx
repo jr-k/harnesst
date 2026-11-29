@@ -1012,6 +1012,7 @@ const ChatPage = () => {
                 isLoading={run.isLoading}
                 isStarting={run.isStarting}
                 isInterrupted={run.status === "interrupted"}
+                resumeInFlight={run.resumeInFlight}
                 hitlToolNames={hitl.hitlToolNames}
                 decisions={hitl.decisions}
                 recordDecision={hitl.recordDecision}

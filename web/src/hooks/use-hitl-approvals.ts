@@ -29,9 +29,19 @@ type UseHitlApprovalsArgs<TPending extends { id: string }> = {
   enabled?: boolean;
 };
 
+type Recorded = {
+  batchKey: string | null;
+  decisions: Record<string, HitlDecision>;
+};
+
 /**
  * Collects one approve/reject decision per pending tool call and, once the
  * batch is complete, resumes the interrupted run exactly once.
+ *
+ * Decisions belong to one pause: they are dropped as soon as the interrupt
+ * stops pending. A resume that fails leaves the same interrupt in the
+ * checkpoint, and it must come back undecided rather than locked on the
+ * choice that never took effect.
  */
 export function useHitlApprovals<TPending extends { id: string }>({
   interruptId,
@@ -39,15 +49,28 @@ export function useHitlApprovals<TPending extends { id: string }>({
   respond,
   enabled = true,
 }: UseHitlApprovalsArgs<TPending>) {
-  const [decisions, setDecisions] = useState<Record<string, HitlDecision>>({});
+  const batchKey =
+    pendingToolCalls.length === 0
+      ? null
+      : (interruptId ?? pendingToolCalls.map((tc) => tc.id).join("|"));
+  const [recorded, setRecorded] = useState<Recorded>({
+    batchKey,
+    decisions: {},
+  });
+  if (recorded.batchKey !== batchKey) {
+    setRecorded({ batchKey, decisions: {} });
+  }
+  const decisions =
+    recorded.batchKey === batchKey ? recorded.decisions : EMPTY_DECISIONS;
   const submittedBatch = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!enabled || pendingToolCalls.length === 0) return;
-    if (!pendingToolCalls.every((tc) => decisions[tc.id])) return;
+    submittedBatch.current = null;
+  }, [batchKey]);
 
-    const batchKey =
-      interruptId ?? pendingToolCalls.map((tc) => tc.id).join("|");
+  useEffect(() => {
+    if (!enabled || batchKey == null) return;
+    if (!pendingToolCalls.every((tc) => decisions[tc.id])) return;
     if (submittedBatch.current === batchKey) return;
     submittedBatch.current = batchKey;
 
@@ -63,16 +86,23 @@ export function useHitlApprovals<TPending extends { id: string }>({
     ).catch(() => {
       if (submittedBatch.current !== batchKey) return;
       submittedBatch.current = null;
-      setDecisions({});
+      setRecorded((current) =>
+        current.batchKey === batchKey ? { batchKey, decisions: {} } : current,
+      );
     });
-  }, [enabled, interruptId, pendingToolCalls, decisions, respond]);
+  }, [batchKey, enabled, interruptId, pendingToolCalls, decisions, respond]);
 
   const recordDecision = useCallback(
     (toolCallId: string, type: HitlDecision) => {
-      setDecisions((prev) => ({ ...prev, [toolCallId]: type }));
+      setRecorded((current) => ({
+        ...current,
+        decisions: { ...current.decisions, [toolCallId]: type },
+      }));
     },
     [],
   );
 
   return { decisions, recordDecision };
 }
+
+const EMPTY_DECISIONS: Record<string, HitlDecision> = {};

@@ -132,6 +132,8 @@ export type ConversationBodyProps = {
   /** Local submit sent, before the server stream reports the active run. */
   isStarting: boolean;
   isInterrupted: boolean;
+  /** A run is executing: approvals and inputs wait for it to settle. */
+  resumeInFlight: boolean;
   hitlToolNames: Set<string> | null;
   decisions: Partial<Record<string, HitlDecision>>;
   recordDecision: (toolCallId: string, decision: HitlDecision) => void;
@@ -189,6 +191,7 @@ export const ConversationBody = memo(function ConversationBody({
   isLoading,
   isStarting,
   isInterrupted,
+  resumeInFlight,
   hitlToolNames,
   decisions,
   recordDecision,
@@ -368,7 +371,7 @@ export const ConversationBody = memo(function ConversationBody({
                 elicitation={elicitation}
                 elicitedCallId={elicitedCallId}
                 respond={respond}
-                resumeInFlight={isLoading}
+                resumeInFlight={resumeInFlight}
                 modelUnavailable={modelUnavailable}
                 readOnly={readOnly}
                 coordinatorStreaming={assistantStreaming && isLast}
