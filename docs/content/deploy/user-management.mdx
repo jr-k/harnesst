@@ -13,7 +13,7 @@ To create the first admin:
 3. Sign up with email and password
 4. You're the admin
 
-![Sign-in page](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/auth.png)
+![Sign-in page](/screenshots/auth.png)
 
 ## Workspace roles
 
@@ -31,7 +31,7 @@ These are the global workspace permissions. Per-agent permissions layer on top �
 
 **Users** in the sidebar is where admins manage people and teams.
 
-![Users page](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/users.png)
+![Users page](/screenshots/users.png)
 
 ### Inviting users
 
@@ -81,9 +81,9 @@ Once enabled, 2FA is required after both password and Google OAuth sign-in.
 
 ## Personal access tokens (PATs)
 
-For headless usage — scripts, CI, n8n, Cloud Scheduler — workspace admins can mint **personal access tokens** from **Settings → Personal access tokens**.
+For headless usage — scripts, CI, n8n, Cloud Scheduler — workspace admins can mint **personal access tokens** from **Profile → Access tokens**.
 
-![Settings — Personal access tokens](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/settings-tokens.png)
+![Profile, access tokens](/screenshots/settings-tokens.png)
 
 - PATs authenticate API calls **as the creating admin** (with that user's role and agent permissions)
 - They are **hashed at rest** in the database

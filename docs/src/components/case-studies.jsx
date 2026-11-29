@@ -62,7 +62,6 @@ function Tags({ tags }) {
 export function CaseStudiesHero() {
 	return (
 		<header className="hn-cs-hero">
-			<div className="hn-eyebrow">{"// CASE STUDIES"}</div>
 			<h1 className="hn-cs-hero-title">Built on Harnesst</h1>
 			<p className="hn-cs-hero-sub">
 				Real builds, written up end to end: what the agent looked like, which
@@ -71,6 +70,11 @@ export function CaseStudiesHero() {
 		</header>
 	);
 }
+
+// Local covers live in public/; a plain <img> does not get the base path
+// the site is served under (GitHub Pages: /harnesst).
+const assetUrl = (src) =>
+	src?.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}` : src;
 
 /** One card per article under /case-studies, newest first. */
 export async function CaseStudyCards() {
@@ -88,7 +92,7 @@ export async function CaseStudyCards() {
 			{articles.map(({ route, frontMatter: fm }) => (
 				<Link key={route} href={route} className="hn-cs-card">
 					<div className="hn-cs-cover">
-						{fm.image && <img src={fm.image} alt={fm.imageAlt ?? ""} loading="lazy" />}
+						{fm.image && <img src={assetUrl(fm.image)} alt={fm.imageAlt ?? ""} loading="lazy" />}
 					</div>
 					<div className="hn-cs-card-body">
 						<Tags tags={fm.tags} />
@@ -130,7 +134,7 @@ export function ArticleHeader({
 			<Byline author={author} authorRole={authorRole} date={date} readingTime={readingTime} size="lg" />
 			{image && (
 				<figure className="hn-article-cover">
-					<img src={image} alt={imageAlt ?? ""} />
+					<img src={assetUrl(image)} alt={imageAlt ?? ""} />
 					{imageAlt && <figcaption>{imageAlt}</figcaption>}
 				</figure>
 			)}

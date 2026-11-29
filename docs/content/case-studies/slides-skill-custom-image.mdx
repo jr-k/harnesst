@@ -8,7 +8,7 @@ tags:
   - Skills
   - Sandbox
   - GitHub
-image: https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skill-source-new.png
+image: /screenshots/skill-source-new.png
 imageAlt: Connecting a skills repository — the preview lists the skills it would import
 ---
 
@@ -84,7 +84,7 @@ docker push $IMAGE
 
 Then make it the sandbox's image in **Settings → Sandboxes** → your OpenSandbox sandbox → **Edit sandbox** → **Default image** = `ghcr.io/acme/agent-sandbox:2026.09`. The OpenSandbox host pulls it on first use; a private registry needs the Docker daemon on that host to be logged in.
 
-![Settings → Sandboxes](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/settings-sandboxes.png)
+![Settings → Sandboxes](/screenshots/settings-sandboxes.png)
 
 The same idea maps to the other providers:
 
@@ -94,7 +94,7 @@ The same idea maps to the other providers:
 | **Daytona** | Create a Daytona *snapshot* from your image, then put its name in the sandbox's **Snapshot (optional)** field |
 | **Cloud Run** | The gateway's own container image *is* the sandbox environment — add the `pip install` to the gateway `Dockerfile` and redeploy it (see [Cloud Run Sandboxes](/deploy/sandbox/cloud-run)) |
 
-![Sandbox dialog — Daytona](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/sandbox-dialog-daytona.png)
+![Sandbox dialog — Daytona](/screenshots/sandbox-dialog-daytona.png)
 
 <Callout type="info">
 Existing threads keep their sandbox until it expires; a new image only applies to sandboxes created afterwards. Start a fresh thread to test.
@@ -255,11 +255,11 @@ Open **Skills** → **Sources** → **Connect repository** (the form and its pre
 
 Click **Preview** first: **Harnesst** reads the repository without saving anything and lists what it found — `deck-builder`, its files, and any validation warnings (a bad `name`, a missing description, a folder without `SKILL.md`). Then **Connect**: the source is saved and the first sync runs.
 
-![Sources tab](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skills-sources.png)
+![Sources tab](/screenshots/skills-sources.png)
 
 Back in the **Library**, `deck-builder` is now a skill with a **CODE EXECUTION** badge (it has a script). Open it: the definition is read-only (it's edited in the repository, not here), and the right panel shows its files.
 
-![Sourced skill in the library](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skill-detail.png)
+![Sourced skill in the library](/screenshots/skill-detail.png)
 
 Skill names are unique per workspace; a repository skill whose name is already taken is reported as skipped in the sync report until one of them is renamed.
 
@@ -279,7 +279,7 @@ Numbers: plan 1.2M, landed 1.31M; pipeline by rep A 12, B 9, C 15 deals.
 
 In the chain of thought you'll see the agent read `/tmp/harnesst-skills/deck-builder/SKILL.md`, write `/tmp/outline.json`, run the builder, and answer with the outline and the `DECK_URL` link.
 
-![Tool calls in chat](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/chat-tool-call.png)
+![Tool calls in chat](/screenshots/chat-tool-call.png)
 
 Skills are uploaded into the sandbox at the start of the run (skipped when the digest hasn't changed), so the first run on a new sandbox is a little slower than the next ones.
 

@@ -8,7 +8,7 @@ Agents are the core of **Harnesst**. An agent is an AI assistant defined by:
 - **Skills** — reusable procedures from the workspace library, listed in its system prompt
 - Optional **subagents** — specialized agents this agent can dispatch work to
 
-![Agents list](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agents.png)
+![Agents list](/screenshots/agents.png)
 
 ## How agents run
 
@@ -29,7 +29,7 @@ When a user sends a message to an agent, **Harnesst**:
 4. Click **Add tool** to bind MCP servers (and a sandbox), **Add skill** to enable skills
 5. Click **Create agent**
 
-![Agent editor](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent-editor.png)
+![Agent editor](/screenshots/agent-editor.png)
 
 Only users with the **editor** or **admin** role can create agents. The creator becomes the **owner** of the agent. Once created, the agent page opens in read mode: **Edit** switches to the editor, **Save changes** applies the whole draft at once, and **Test in chat** opens a thread.
 
@@ -61,7 +61,7 @@ You can pick a different LLM per thread. A model appears in the selector when it
 
 The canonical list lives in the hosted model whitelist (`backend/app/model_providers/whitelist.yaml`, served from the CDN), which also declares each model's selectable **reasoning effort** levels and default.
 
-![Settings — Models](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/settings-models.png)
+![Settings — Models](/screenshots/settings-models.png)
 
 ### Workspace default model
 

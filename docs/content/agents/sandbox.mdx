@@ -13,7 +13,7 @@ If your workspace has no sandbox yet, a workspace admin needs to add one under *
 
 An agent binds **one** sandbox. From the next message on, every run of the agent has a live sandbox: **Harnesst** opens it before the model sees the conversation — there is nothing for the LLM to create or connect.
 
-![Add tool dialog with a sandbox](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent-add-tool-dialog.png)
+![Add tool dialog with a sandbox](/screenshots/agent-add-tool-dialog.png)
 
 ## What the agent gains
 
@@ -61,7 +61,7 @@ A data-analysis agent's turn looks like:
 
 Because the sandbox lives for the length of the thread, later turns can just `execute` or `read_file` without rebuilding state. The [tool call](/agents/tools#tool-calls-in-chat) for each step shows up in the chat's **Worked** timeline.
 
-![Sandbox tool calls in chat](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/chat-tool-call.png)
+![Sandbox tool calls in chat](/screenshots/chat-tool-call.png)
 
 ## Related
 

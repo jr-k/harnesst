@@ -505,13 +505,6 @@ body {
   padding: clamp(40px, 8vh, 88px) 0 0;
 }
 
-.hn-eyebrow {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--harnesst-primary);
-}
-
 .hn-hero-title {
   font-family: "Inter Tight", sans-serif;
   font-size: clamp(40px, 5.5vw, 68px);
@@ -519,7 +512,7 @@ body {
   line-height: 1.03;
   letter-spacing: -0.035em;
   color: var(--harnesst-fg);
-  margin: 22px 0 0;
+  margin: 0;
   max-width: 920px;
   text-wrap: balance;
 }
@@ -629,19 +622,12 @@ body {
   padding: 28px;
 }
 
-.hn-feature-num {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: var(--harnesst-primary);
-}
-
 .hn-feature-title {
   font-family: "Inter Tight", sans-serif;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--harnesst-fg);
-  margin-top: 10px;
 }
 
 .hn-feature-text {
@@ -925,7 +911,7 @@ article:has(.hn-article-header) {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  margin: 12px 0 14px;
+  margin: 0 0 14px;
   color: var(--harnesst-fg);
 }
 .hn-cs-hero-sub {

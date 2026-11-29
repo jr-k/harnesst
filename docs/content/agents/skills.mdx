@@ -2,7 +2,7 @@
 
 A **skill** is a reusable procedure an agent follows: a `SKILL.md` — YAML frontmatter with a `name` and a `description`, then the steps — plus optional supporting files, in the open [Agent Skills](https://agentskills.io) layout. Skills live in a workspace **library** and are enabled per agent, so one procedure can be shared by every agent that needs it instead of being pasted into each one's instructions.
 
-![Skills library](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skills-library.png)
+![Skills library](/screenshots/skills-library.png)
 
 ## Anatomy of a skill
 
@@ -54,7 +54,7 @@ There are two kinds of skill, told apart by where they come from:
 
 Click **New skill**. The editor mirrors the agent editor: name, description and the instructions on the left (they make up the `SKILL.md`), the agents using the skill on the right. **Create skill** saves it; later, **Edit** and **Save changes**. Saves carry a revision token, so two people editing the same skill can't silently overwrite each other.
 
-![New skill editor](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skill-new.png)
+![New skill editor](/screenshots/skill-new.png)
 
 A skill written here is a single `SKILL.md` — files and scripts come from a connected repository, where they are versioned. A skill cannot be renamed or deleted while it is enabled on an agent; disable it there first.
 
@@ -69,11 +69,11 @@ The **Sources** tab lists the GitHub and GitLab repositories the workspace syncs
 
 **Harnesst** looks for `skills/<name>/SKILL.md`, a category folder one level deeper, or a `SKILL.md` at the repository root. **Preview before connecting** shows what would be imported and any validation problems; connecting runs a first sync.
 
-![Connect a repository](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skill-source-new.png)
+![Connect a repository](/screenshots/skill-source-new.png)
 
 Each **sync** brings the library up to date with the repository: a new skill becomes a library row pinned to the synced content, and a valid skill that changed upstream is updated in place — agents pick it up on their next run. A skill that disappeared upstream is marked **GONE UPSTREAM** but keeps working at its pinned revision. A skill whose name collides with one already in the library, or whose contents fail validation, is skipped and reported.
 
-![Skill sources](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skills-sources.png)
+![Skill sources](/screenshots/skills-sources.png)
 
 Sourced skills are read-only in the app (the repository owns their content). **Disconnect** removes the source but keeps its skills, detached and still pinned, so no agent loses a skill; connecting the same repository again re-pins them instead of importing duplicates.
 
@@ -83,7 +83,7 @@ Sourced skills are read-only in the app (the repository owns their content). **D
 2. In the **Skills** section, click **Add skill** and pick from the library
 3. **Save changes**
 
-![Skills on an agent](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent-skills.png)
+![Skills on an agent](/screenshots/agent-skills.png)
 
 The selection is part of the agent's config: enabling a skill needs **editor** access to the agent, not to the skill. A skill with scripts can be attached to an agent without a sandbox — its instructions still apply, the row says the scripts won't run there and offers **Turn on code execution**.
 

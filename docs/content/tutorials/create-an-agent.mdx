@@ -23,7 +23,7 @@ By the end you'll understand the four things that define every agent: **identity
 
 Navigate to **Agents** in the sidebar and click **New agent**. The editor opens with everything on one page: the identity at the top, the instructions on the left, the tools on the right.
 
-![Create agent dialog](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent_create.png)
+![Create agent dialog](/screenshots/agent-new.png)
 
 Fill in the identity fields:
 
@@ -40,12 +40,12 @@ Steps 2–4 all happen in this same editor; **Create agent** at the top saves ev
 
 Tools are what turn a chatbot into an agent. They come from **MCP servers** bound to the agent.
 
-In the tools panel, click **Add tool**. The dialog lists the workspace's MCP servers (and, below them, any sandbox the workspace has configured — see [Using the sandbox](/agents/sandbox)). Add a server with its **+** button; for our example, add two:
+In the tools panel, click **Add server**. The dialog lists the workspace's MCP servers (and, below them, any sandbox the workspace has configured — see [Using the sandbox](/agents/sandbox)). Add a server with its **+** button; for our example, add two:
 
 - **HubSpot** — for CRM lookups
 - A **web-search** server — for company research
 
-![Add MCP server to agent](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent_add_mcp_server.png)
+![Add MCP server to agent](/screenshots/agent-add-tool-dialog.png)
 
 When you add a server, its card fetches the tool list from the MCP server and shows a **CONNECTED** badge once the tools are in — wait for it before saving, so the agent isn't created with an empty tool map.
 
@@ -60,7 +60,7 @@ If you see a **Connect** prompt on the server card:
 3. Approve the requested permissions
 4. You're redirected back to **Harnesst**, and the card shows as connected
 
-![Connect an OAuth MCP server](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent_connect_oauth.png)
+![Connect an OAuth MCP server](/screenshots/agent-connect-oauth.png)
 
 Your tokens are stored privately and scoped to you — a teammate using the same agent connects with their own account. API-key servers (and bearer-token servers like [n8n](/deploy/mcp-servers/examples/n8n)) skip this step because they share one workspace credential. See [MCP Server Authentication](/deploy/mcp-servers/authentication) for the full picture.
 
@@ -76,7 +76,7 @@ Click **Expand** on a bound server card to see its tools. Each tool row carries 
 | **Needs approval** | ✋ | Pauses and asks a human before running | Writes and anything with side effects |
 | **Disabled** | ✗ | Hidden from the agent entirely | Off-topic or risky tools |
 
-![Tool settings on an agent](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent_tool_settings.png)
+![Tool settings on an agent](/screenshots/agent-tool-settings.png)
 
 For the Sales Research Assistant, a sensible setup:
 
@@ -139,7 +139,7 @@ Click **Test in chat** on the agent's page (or pick the agent from the **Agents*
 Research Maria Gomez at Northwind Logistics and draft a follow-up email.
 ```
 
-![Chatting with the agent](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent_chat.png)
+![Chatting with the agent](/screenshots/chat-tool-call.png)
 
 Watch what happens:
 

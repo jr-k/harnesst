@@ -16,7 +16,7 @@ Tools are the actions an agent can perform. Most tools come from the MCP servers
 
 Each tool on an agent-server binding has one of three statuses. This is how you give an agent tight, read-only access to one server and full write access to another — without having to juggle separate agents.
 
-![Tool settings on an agent](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent-tool-settings.png)
+![Tool settings on an agent](/screenshots/agent-tool-settings.png)
 
 ### Always allow
 
@@ -31,7 +31,7 @@ When the LLM calls the tool, the run pauses with a [human-in-the-loop interrupt]
 - **Approve** — the call proceeds and the agent resumes
 - **Reject** — the tool returns a rejection message to the LLM, which decides what to do next
 
-![Approval card in chat](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/chat-approval.png)
+![Approval card in chat](/screenshots/chat-approval.png)
 
 In Slack, approvals are posted as Block Kit messages with **Approve** and **Reject** buttons. A [trigger](/agents/triggers) run that hits an approval pauses the same way, until someone approves it from the thread.
 
@@ -77,6 +77,6 @@ Every tool call appears in the thread inside a collapsible **Worked** timeline s
 - The **result** the server returned (or the error, if it failed)
 - Whether the call was **auto-approved** or **user-approved**
 
-![Tool call in chat](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/chat-tool-call.png)
+![Tool call in chat](/screenshots/chat-tool-call.png)
 
 Errors are surfaced inline. The LLM sees the error string as the tool result and decides whether to retry, call a different tool, or explain the problem to the user.
