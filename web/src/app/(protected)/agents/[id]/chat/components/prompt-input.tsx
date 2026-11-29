@@ -36,6 +36,7 @@ import {
 	PaperclipIcon,
 	PlugIcon,
 	PlusIcon,
+	TriangleAlertIcon,
 	XIcon,
 } from "lucide-react";
 import {
@@ -45,10 +46,13 @@ import {
 	useRef,
 	useState,
 } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { useModelsStore } from "@/stores/models-store";
+import { useUserStore } from "@/stores/user-store";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
 import { Model } from "@/types/models";
 import { MCPServer } from "@/types/mcp-servers";
@@ -119,6 +123,7 @@ const composerMenuClass =
 	"max-h-[min(420px,calc(100dvh-2rem))] w-[360px] max-w-[calc(100vw-2rem)] overflow-y-auto";
 
 const STATS_LOADER_MIN_MS = 400;
+const MODEL_SETTINGS_HREF = "/settings?tab=models";
 const THREAD_TOOL_MODE_LABELS: Record<ThreadToolMode, string> = {
 	no_tools: "No tools",
 	eager: "Eager",
@@ -239,6 +244,10 @@ const ChatPromptInput = ({
 	const [mobileOptionsOpen, setMobileOptionsOpen] = useState(false);
 	const models = useModelsStore((state) => state.models);
 	const fetchModels = useModelsStore((state) => state.fetchModels);
+	const modelsInitialized = useModelsStore((state) => state.isInitialized);
+	const isAdmin = useUserStore((state) => state.user?.role === "admin");
+	const router = useRouter();
+	const noModelAvailable = modelsInitialized && models.length === 0;
 	const agentName = useChatHeaderStore((state) => state.agentName);
 	const [model, setModel] = useState<string | undefined>(undefined);
 	const [modelSelectorOpen, setModelSelectorOpen] = useState(false);
@@ -790,6 +799,26 @@ const ChatPromptInput = ({
 			toast.error("File support is still being checked. Try again in a moment.");
 			throw new Error("File support is still being checked");
 		}
+		if (!currentModel && models.length === 0) {
+			if (!modelsInitialized) {
+				toast.error("Models are still loading. Try again in a moment.");
+				throw new Error("Models are still loading");
+			}
+			toast.error("No model is set up for this workspace", {
+				description: isAdmin
+					? "Enable a model provider in Settings to start chatting."
+					: "Ask a workspace admin to enable a model provider.",
+				action: isAdmin
+					? {
+							label: "Set up models",
+							onClick: () => {
+								router.push(MODEL_SETTINGS_HREF);
+							},
+						}
+					: undefined,
+			});
+			throw new Error("No model is set up for this workspace");
+		}
 
 		const submission = submitMessage(message);
 		setPreparingSubmission(true);
@@ -957,6 +986,30 @@ const ChatPromptInput = ({
 					onRemove={removeQueued}
 					onReorder={reorderQueued}
 				/>
+				{noModelAvailable && !readOnlyModel && (
+					<div
+						role="alert"
+						className="mb-2 flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-500/[0.08] px-3 py-2 text-[12px] font-medium text-amber-800 dark:text-amber-200"
+					>
+						<TriangleAlertIcon className="size-3.5 shrink-0" />
+						<span className="min-w-0 flex-1">
+							No model is set up for this workspace.{" "}
+							<span className="text-amber-800/70 dark:text-amber-200/70">
+								{isAdmin
+									? "Enable a model provider to start chatting."
+									: "Ask a workspace admin to enable a model provider."}
+							</span>
+						</span>
+						{isAdmin && (
+							<Link
+								href={MODEL_SETTINGS_HREF}
+								className="shrink-0 whitespace-nowrap rounded-md px-2 py-1 font-semibold transition-colors hover:bg-amber-500/15"
+							>
+								Set up models
+							</Link>
+						)}
+					</div>
+				)}
 				{effectiveEditingId && (
 					<div className="mb-2 flex items-center gap-2 rounded-lg border border-sky-400/35 bg-sky-500/[0.07] px-3 py-2 text-[12px] font-medium text-sky-700 dark:text-sky-300">
 						<span className="size-1.5 rounded-full bg-sky-500" />
@@ -1434,7 +1487,28 @@ const ChatPromptInput = ({
 										role="listbox"
 										className="max-h-[min(55vh,420px)] overflow-auto px-3 pb-4 [scrollbar-width:none] sm:px-4 sm:pb-5 [&::-webkit-scrollbar]:hidden"
 									>
-										{!hasModelResults ? (
+										{noModelAvailable ? (
+											<div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
+												<p>
+													No model is set up for this workspace.
+													<br />
+													{isAdmin
+														? "Enable a model provider to start chatting."
+														: "Ask a workspace admin to enable a model provider."}
+												</p>
+												{isAdmin && (
+													<Link
+														href={MODEL_SETTINGS_HREF}
+														onClick={() => {
+															handleModelSelectorOpenChange(false);
+														}}
+														className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+													>
+														Set up models
+													</Link>
+												)}
+											</div>
+										) : !hasModelResults ? (
 											<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
 												No models found.
 											</div>
