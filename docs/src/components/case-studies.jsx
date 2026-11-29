@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPageMap } from "nextra/page-map";
 
 /**
@@ -85,7 +86,7 @@ export async function CaseStudyCards() {
 	return (
 		<div className="hn-cs-grid">
 			{articles.map(({ route, frontMatter: fm }) => (
-				<a key={route} href={route} className="hn-cs-card">
+				<Link key={route} href={route} className="hn-cs-card">
 					<div className="hn-cs-cover">
 						{fm.image && <img src={fm.image} alt={fm.imageAlt ?? ""} loading="lazy" />}
 					</div>
@@ -100,7 +101,7 @@ export async function CaseStudyCards() {
 							readingTime={fm.readingTime}
 						/>
 					</div>
-				</a>
+				</Link>
 			))}
 		</div>
 	);
@@ -120,9 +121,9 @@ export function ArticleHeader({
 }) {
 	return (
 		<header className="hn-article-header">
-			<a href="/case-studies" className="hn-cs-back">
+			<Link href="/case-studies" className="hn-cs-back">
 				← Case studies
-			</a>
+			</Link>
 			<Tags tags={tags} />
 			<h1 className="hn-article-title">{title}</h1>
 			{description && <p className="hn-article-sub">{description}</p>}

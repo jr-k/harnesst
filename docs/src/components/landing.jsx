@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const CLONE_COMMAND = "git clone https://github.com/jr-k/harnesst && cd harnesst && make up";
@@ -41,9 +42,9 @@ export function LandingHero() {
 				control.
 			</p>
 			<div className="hn-cta-row">
-				<a href="/get-started" className="hn-btn-cta">
+				<Link href="/get-started" className="hn-btn-cta">
 					Get started →
-				</a>
+				</Link>
 				<CloneChip />
 			</div>
 		</div>

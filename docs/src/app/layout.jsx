@@ -3,8 +3,10 @@ import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import "./globals.css";
+import { withBasePath } from "../lib/base-path";
 
 export const metadata = {
+	metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
 	title: {
 		template: "%s – Harnesst",
 		default: "Harnesst – Open-Source Web MCP Client",
@@ -14,15 +16,15 @@ export const metadata = {
 	applicationName: "Harnesst",
 	icons: {
 		icon: [
-			{ url: "/favicon.ico", sizes: "48x48" },
-			{ url: "/favicon.svg", type: "image/svg+xml" },
+			{ url: withBasePath("/favicon.ico"), sizes: "48x48" },
+			{ url: withBasePath("/favicon.svg"), type: "image/svg+xml" },
 		],
-		apple: "/apple-touch-icon.png",
+		apple: withBasePath("/apple-touch-icon.png"),
 	},
 	openGraph: {
 		images: [
 			{
-				url: "/og-image.png",
+				url: withBasePath("/og-image.png"),
 				width: 1200,
 				height: 630,
 				alt: "Harnesst",
@@ -31,7 +33,7 @@ export const metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		images: ["/og-image.png"],
+		images: [withBasePath("/og-image.png")],
 	},
 };
 
@@ -47,13 +49,13 @@ export default async function RootLayout({ children }) {
 					}}
 				>
 					<img
-						src="/logo-horizontal.svg"
+						src={withBasePath("/logo-horizontal.svg")}
 						alt="Harnesst"
 						className="logo-light"
 						style={{ height: "1.375rem" }}
 					/>
 					<img
-						src="/logo-horizontal-dark.svg"
+						src={withBasePath("/logo-horizontal-dark.svg")}
 						alt="Harnesst"
 						className="logo-dark"
 						style={{ height: "1.375rem" }}

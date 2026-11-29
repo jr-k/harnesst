@@ -13,6 +13,7 @@
 
   <p>
     <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver&color=E8A755"></a>
+    <a href="https://jr-k.github.io/harnesst/"><img alt="Documentation" src="https://img.shields.io/badge/docs-jr--k.github.io%2Fharnesst-111111"></a>
     <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Docker images" src="https://img.shields.io/badge/docker-GHCR-111111?logo=docker&logoColor=white"></a>
     <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/harnesst?color=111111"></a>
     <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat&color=E8A755"></a>
@@ -23,7 +24,7 @@
     &nbsp;/&nbsp;
     <a href="#features"><strong>Features</strong></a>
     &nbsp;/&nbsp;
-    <a href="./docs/content"><strong>Docs</strong></a>
+    <a href="https://jr-k.github.io/harnesst/"><strong>Documentation</strong></a>
   </p>
 </div>
 
@@ -87,13 +88,17 @@ BACKEND_COOKIE_SECURE=true
 ```
 
 Push notifications, email, object storage and side channels are optional and
-documented in [`docs/`](./docs/content/deploy).
+documented in the [deployment guide](https://jr-k.github.io/harnesst/deploy/).
 
 ## Development
 
 ```bash
 make dev   # Postgres, Redis, backend and frontend with hot reload
 ```
+
+The [documentation](https://jr-k.github.io/harnesst/) lives in `docs/` (Nextra);
+`cd docs && npm run dev` previews it, and every push to `main` that touches it
+rebuilds and publishes it to GitHub Pages.
 
 Next.js 16 and React 19 on the front, FastAPI, PostgreSQL and Redis on the
 back, LangGraph and deepagents for the runtime. Conventions live in

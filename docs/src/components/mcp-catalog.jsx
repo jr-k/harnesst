@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { withBasePath } from "../lib/base-path";
 
 const DEFAULT_ICON =
 	"https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/mcp.png";
@@ -54,12 +55,13 @@ export function MCPCatalog() {
 		const controller = new AbortController();
 		void (async () => {
 			try {
-				const res = await fetch("/api/mcp-catalog", {
+				const res = await fetch(withBasePath("/api/mcp-catalog.json"), {
 					signal: controller.signal,
 				});
 				if (!res.ok) throw new Error("unavailable");
 				const data = await res.json();
-				setServers(data.servers ?? []);
+				if (!data.servers) throw new Error("unavailable");
+				setServers(data.servers);
 			} catch {
 				if (!controller.signal.aborted) setFailed(true);
 			}
