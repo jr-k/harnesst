@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.4](https://github.com/jr-k/harnesst/compare/backend-v2026.11.3...backend-v2026.11.4) (2026-11-29)
+
+
+### Features
+
+* **dbhub:** ship a harnesst-dbhub image with the config relay built in ([392f96d](https://github.com/jr-k/harnesst/commit/392f96db1e9394283667fd6498b52a216b2c8390))
+
 ## [2026.11.3](https://github.com/jr-k/harnesst/compare/backend-v2026.11.2...backend-v2026.11.3) (2026-11-29)
 
 
