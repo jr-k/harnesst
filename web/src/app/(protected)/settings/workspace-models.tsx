@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Loader2, RefreshCw, Search, Star, Trash2, Zap } from "lucide-react";
+import { KeyRound, Loader2, RefreshCw, Star, Trash2, Zap } from "lucide-react";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { HeaderButton } from "@/components/layout/subpage-header";
 import { Input } from "@/components/ui/input";
+import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import * as modelsApi from "@/lib/api/resources/models";
@@ -177,6 +178,9 @@ export default function WorkspaceModels({
 	const [keyDrafts, setKeyDrafts] = useState<
 		Partial<Record<string, string>>
 	>({});
+	const [keyEditorProvider, setKeyEditorProvider] = useState<string | null>(
+		null,
+	);
 	const [ollamaUrlDraft, setOllamaUrlDraft] = useState("");
 	const [pendingProviders, setPendingProviders] = useState<ReadonlySet<string>>(
 		new Set(),
@@ -308,28 +312,22 @@ export default function WorkspaceModels({
 
 	// The order is frozen from the last load: toggling a row updates it in place
 	// instead of making it jump between the enabled and disabled sections.
-	const providerGroups = useMemo(() => {
-		const query = searchQuery.trim().toLocaleLowerCase();
-		return providers
-			.map((provider) => {
-				const allProviderModels = models.filter(
+	const providerGroups = useMemo(
+		() =>
+			providers.map((provider) => {
+				const providerModels = models.filter(
 					(model) => model.provider === provider.name,
-				);
-				const providerModels = allProviderModels.filter(
-					(model) =>
-						!query ||
-						model.displayName.toLocaleLowerCase().includes(query) ||
-						model.modelId.toLocaleLowerCase().includes(query),
 				);
 				return {
 					provider,
 					models: providerModels,
-					enabledCount: allProviderModels.filter((model) => model.isEnabled)
+					enabledCount: providerModels.filter((model) => model.isEnabled)
 						.length,
-					totalCount: allProviderModels.length,
+					totalCount: providerModels.length,
 				};
-			});
-	}, [models, providers, searchQuery]);
+			}),
+		[models, providers],
+	);
 
 	const selectedGroup =
 		providerGroups.find(
@@ -337,6 +335,23 @@ export default function WorkspaceModels({
 		) ??
 		providerGroups.find(({ provider }) => provider.isConfigured) ??
 		providerGroups[0];
+
+	const visibleModels = useMemo(() => {
+		const query = searchQuery.trim().toLocaleLowerCase();
+		if (!selectedGroup || !query) return selectedGroup?.models ?? [];
+		return selectedGroup.models.filter(
+			(model) =>
+				model.displayName.toLocaleLowerCase().includes(query) ||
+				model.modelId.toLocaleLowerCase().includes(query),
+		);
+	}, [selectedGroup, searchQuery]);
+
+	const closeKeyEditor = () => {
+		if (keyEditorProvider) {
+			setKeyDrafts((current) => ({ ...current, [keyEditorProvider]: "" }));
+		}
+		setKeyEditorProvider(null);
+	};
 
 	const updateProvider = (updated: ModelProviderConfig) => {
 		setProviders((current) =>
@@ -356,6 +371,7 @@ export default function WorkspaceModels({
 				await modelsApi.setProviderApiKey(provider.name, apiKey),
 			);
 			setKeyDrafts((current) => ({ ...current, [provider.name]: "" }));
+			setKeyEditorProvider(null);
 			setStatus({
 				kind: "info",
 				text: `${providerLabel(provider.name)} API key saved.`,
@@ -397,6 +413,7 @@ export default function WorkspaceModels({
 				);
 			}
 			setKeyDrafts((current) => ({ ...current, [provider.name]: "" }));
+			setKeyEditorProvider(null);
 			setStatus({
 				kind: "info",
 				text:
@@ -790,20 +807,6 @@ export default function WorkspaceModels({
 					emptyText="Conversation model at minimal effort"
 				/>
 			</div>
-			<div className="relative mb-3">
-				<Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
-				<Input
-					type="search"
-					value={searchQuery}
-					onChange={(event) => {
-						setSearchQuery(event.target.value);
-					}}
-					placeholder="Search models by name"
-					aria-label="Search models by name"
-					className="h-10 pl-9"
-				/>
-			</div>
-
 			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
 				{isLoading ? (
 					<div className="flex items-center justify-center gap-2 px-4 py-12 text-[14px] font-medium text-faint dark:text-muted-foreground">
@@ -844,6 +847,10 @@ export default function WorkspaceModels({
 											type="button"
 											aria-current={isSelected ? "page" : undefined}
 											onClick={() => {
+												if (!isSelected) {
+													setSearchQuery("");
+													closeKeyEditor();
+												}
 												setSelectedProvider(provider.name);
 											}}
 											className={`group flex min-w-[165px] cursor-pointer items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-left transition-colors md:min-w-0 ${
@@ -890,7 +897,7 @@ export default function WorkspaceModels({
 						{selectedGroup && (
 							<div className="min-w-0">
 								<div className="border-b border-hairline px-4 py-4 dark:border-white/5 sm:px-5">
-									<div className="mb-3 flex items-start justify-between gap-4">
+									<div className="flex items-start justify-between gap-4">
 										<div className="min-w-0">
 											<div className="flex items-center gap-2">
 												<h2 className="text-[15px] font-semibold text-foreground">
@@ -923,16 +930,54 @@ export default function WorkspaceModels({
 																: "API key not configured"}
 											</p>
 										</div>
-										<span className="shrink-0 pt-0.5 text-[10.5px] text-meta dark:text-panel-dim">
-											<span className="font-mono">
-												{selectedGroup.enabledCount}/{selectedGroup.totalCount}
-											</span>{" "}
-											enabled
-										</span>
+										<div className="flex shrink-0 items-center gap-2">
+											<span className="text-[10.5px] text-meta dark:text-panel-dim">
+												<span className="font-mono">
+													{selectedGroup.enabledCount}/
+													{selectedGroup.totalCount}
+												</span>{" "}
+												enabled
+											</span>
+											{selectedGroup.provider.configurationType !==
+												"base_url" && (
+												<button
+													type="button"
+													aria-expanded={
+														keyEditorProvider === selectedGroup.provider.name
+													}
+													aria-label={`${
+														selectedGroup.provider.isConfigured
+															? "Replace"
+															: "Add"
+													} ${providerLabel(selectedGroup.provider.name)} API key`}
+													title={
+														selectedGroup.provider.isConfigured
+															? "Replace API key"
+															: "Add API key"
+													}
+													onClick={() => {
+														if (
+															keyEditorProvider === selectedGroup.provider.name
+														) {
+															closeKeyEditor();
+														} else {
+															setKeyEditorProvider(selectedGroup.provider.name);
+														}
+													}}
+													className={`flex size-8 cursor-pointer items-center justify-center rounded-[7px] transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/10 ${
+														keyEditorProvider === selectedGroup.provider.name
+															? "bg-hover text-foreground dark:bg-white/10"
+															: "text-faint"
+													}`}
+												>
+													<KeyRound className="size-[15px]" />
+												</button>
+											)}
+										</div>
 									</div>
 									{selectedGroup.provider.configurationType ===
 									"base_url" ? (
-										<div>
+										<div className="mt-3">
 											<form
 												className="flex flex-col gap-2 sm:flex-row sm:items-center"
 												onSubmit={(event) => {
@@ -1005,17 +1050,24 @@ export default function WorkspaceModels({
 												any remote URL reachable by the backend.
 											</p>
 										</div>
-									) : (
+									) : keyEditorProvider === selectedGroup.provider.name ? (
 										<form
-											className="flex flex-col gap-2 sm:flex-row sm:items-center"
+											className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center"
 											onSubmit={(event) => {
 												event.preventDefault();
 												void handleProviderKeySave(selectedGroup.provider);
+											}}
+											onKeyDown={(event) => {
+												if (event.key === "Escape") {
+													event.preventDefault();
+													closeKeyEditor();
+												}
 											}}
 										>
 											<Input
 												type="password"
 												autoComplete="new-password"
+												autoFocus
 												value={keyDrafts[selectedGroup.provider.name] ?? ""}
 												onChange={(event) => {
 													setKeyDrafts((current) => ({
@@ -1076,17 +1128,29 @@ export default function WorkspaceModels({
 												)}
 											</div>
 										</form>
-									)}
+									) : null}
 								</div>
 
-								{selectedGroup.models.length === 0 ? (
+								{selectedGroup.totalCount > 0 && (
+									<div className="border-b border-hairline px-4 py-3 dark:border-white/5 sm:px-5">
+										<SearchBar
+											value={searchQuery}
+											onChange={setSearchQuery}
+											placeholder={`Search ${providerLabel(selectedGroup.provider.name)} models`}
+											hint="⌘K"
+											focusOnModK
+										/>
+									</div>
+								)}
+
+								{visibleModels.length === 0 ? (
 									<div className="px-4 py-12 text-center text-[13px] text-faint">
 										{searchQuery.trim()
 											? "No models match your search for this provider."
 											: "No models available for this provider."}
 									</div>
 								) : (
-									selectedGroup.models.map((model) => {
+									visibleModels.map((model) => {
 										const key = `${model.provider}/${model.modelId}`;
 										return (
 											<div
