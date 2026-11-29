@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { NoWorkspaceScreen } from "@/components/layout/no-workspace-screen";
 import { WorkspaceEventsProvider } from "@/components/providers/workspace-events-provider";
 import { useRecentThreadsPoll } from "@/hooks/use-recent-threads-poll";
 import { useWorkspaceResourcesSync } from "@/hooks/use-workspace-resources-sync";
@@ -18,7 +19,8 @@ let bootstrap: Promise<void> | null = null;
 
 async function bootstrapProtectedApp(hydrate: () => Promise<void>): Promise<void> {
 	await hydrate();
-	if (!useWorkspacesStore.getState().isInitialized) return;
+	const { isInitialized, activeWorkspaceId } = useWorkspacesStore.getState();
+	if (!isInitialized || activeWorkspaceId === null) return;
 
 	await Promise.allSettled([
 		useAgentsStore.getState().fetchAgents(),
@@ -51,8 +53,11 @@ export function FullPageLoader() {
 
 export function WorkspacesProvider({ children }: { children: React.ReactNode }) {
 	const hydrate = useWorkspacesStore((state) => state.hydrate);
+	const hasNoWorkspace = useWorkspacesStore(
+		(state) => state.isInitialized && state.activeWorkspaceId === null,
+	);
 	const [isReady, setIsReady] = useState(false);
-	useRecentThreadsPoll(isReady);
+	useRecentThreadsPoll(isReady && !hasNoWorkspace);
 	useWorkspaceResourcesSync();
 
 	useEffect(() => {
@@ -71,5 +76,6 @@ export function WorkspacesProvider({ children }: { children: React.ReactNode }) 
 	}, [hydrate]);
 
 	if (!isReady) return <FullPageLoader />;
+	if (hasNoWorkspace) return <NoWorkspaceScreen />;
 	return <WorkspaceEventsProvider>{children}</WorkspaceEventsProvider>;
 }
