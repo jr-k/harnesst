@@ -12,11 +12,11 @@
   </p>
 
   <p>
-    <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver&color=E8A755"></a>
+    <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver&color=E38F57"></a>
     <a href="https://jr-k.github.io/harnesst/"><img alt="Documentation" src="https://img.shields.io/badge/docs-jr--k.github.io%2Fharnesst-111111"></a>
     <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Docker images" src="https://img.shields.io/badge/docker-GHCR-111111?logo=docker&logoColor=white"></a>
     <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/harnesst?color=111111"></a>
-    <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat&color=E8A755"></a>
+    <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat&color=E38F57"></a>
   </p>
 
   <p>
@@ -26,6 +26,11 @@
     &nbsp;/&nbsp;
     <a href="https://jr-k.github.io/harnesst/"><strong>Documentation</strong></a>
   </p>
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/chat-dark.png" />
+    <img src="docs/public/screenshots/chat-light.png" alt="A conversation with the Docs Researcher agent, its MCP tool calls and the workspace's recent threads" />
+  </picture>
 </div>
 
 ---
@@ -65,6 +70,25 @@ rest and full white-label branding.
 **MCP without the friction.** A large catalog of remote servers, API key, OAuth
 and shared service identities, connection diagnostics, and Harnesst itself
 exposed as an MCP server.
+
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/project-dark.png" />
+        <img src="docs/public/screenshots/project-light.png" alt="A project grouping conversations and a weekly trigger" />
+      </picture>
+      <p align="center"><sub>Projects group conversations and scheduled triggers.</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/users-dark.png" />
+        <img src="docs/public/screenshots/users-light.png" alt="Users, teams and the workspace switcher" />
+      </picture>
+      <p align="center"><sub>Workspaces, users, roles and teams.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ## Quick start
 

@@ -28,6 +28,9 @@
  *                                  run against a non-local backend unless
  *                                  DEMO_RESET_REMOTE=1. Skills, sandboxes,
  *                                  users, teams and models are kept.
+ *   node seed-demo.mjs --showcase  also create workspaces, projects, real
+ *                                  conversations and a fired trigger, for
+ *                                  README and docs screenshots (needs an LLM key)
  *
  * Env:
  *   BACKEND_URL        backend base URL       (default http://localhost:8000)
@@ -186,16 +189,96 @@ const TEAMMATES = [
 	{ name: "Alice", email: "alice@harnesst.dev", team: "Data" },
 	{ name: "Bob", email: "bob@harnesst.dev", team: "Engineering" },
 	{ name: "John Doe", email: "john.doe@harnesst.dev", team: "Marketing" },
+	{ name: "Chloé Martin", email: "chloe.martin@harnesst.dev", team: "Finance" },
+	{ name: "Diego Alvarez", email: "diego.alvarez@harnesst.dev", team: "Data" },
+	{ name: "Emma Wilson", email: "emma.wilson@harnesst.dev", team: "Engineering" },
 ];
 
-let token = null;
+// `--showcase`: a lived-in workspace for README and docs screenshots. The
+// conversations run for real (an LLM key is required), on the two agents
+// whose servers need no sign-in.
+const SHOWCASE_WORKSPACE = { name: "Acme", emoji: "🏢", color: "#E17055" };
+const SHOWCASE_EXTRA_WORKSPACES = [
+	{ name: "Acme Labs", emoji: "🧪", color: "#6C5CE7" },
+	{ name: "Personal", emoji: "🏡", color: "#00B894" },
+];
 
-async function api(method, path, body, { expect = [200, 201, 204], optional = false } = {}) {
+const SHOWCASE_PROJECTS = [
+	{
+		name: "Q4 product launch",
+		emoji: "🚀",
+		description: "Positioning, launch checklist and docs for the November release.",
+	},
+	{
+		name: "Engineering onboarding",
+		emoji: "🧑‍💻",
+		description: "Answers and snippets for new engineers joining the platform team.",
+	},
+	{
+		name: "Market research",
+		emoji: "📈",
+		description: "Open models and datasets worth evaluating for the roadmap.",
+	},
+];
+
+const SHOWCASE_THREADS = [
+	{
+		agent: "Docs Researcher",
+		project: "Engineering onboarding",
+		message: "How do I stream a response from a FastAPI endpoint? Keep it short, with an example.",
+	},
+	{
+		agent: "Model Scout",
+		project: "Market research",
+		message: "Find three small open-source models for sentiment analysis in French.",
+	},
+	{
+		agent: "Docs Researcher",
+		project: "Q4 product launch",
+		message: "In Next.js, how do I set Open Graph images for social cards on every page?",
+	},
+	{
+		agent: "Model Scout",
+		project: null,
+		message: "Which text-to-speech models are trending on the Hub right now?",
+	},
+	{
+		agent: "Docs Researcher",
+		project: null,
+		message: "What's the difference between useEffect and useLayoutEffect in React 19?",
+	},
+];
+
+const SHOWCASE_TRIGGER = {
+	name: "Weekly model digest",
+	agent: "Model Scout",
+	project: "Market research",
+	instructions:
+		"List the five most notable new open models on the Hugging Face Hub this week, grouped by task, with one line each.",
+	cron_expression: "0 9 * * 1",
+	timezone: "Europe/Paris",
+};
+
+let token = null;
+let workspaceId = null;
+
+async function api(
+	method,
+	path,
+	body,
+	{ expect = [200, 201, 204], optional = false, asBrowser = false } = {},
+) {
 	const res = await fetch(`${BACKEND}${path}`, {
 		method,
 		headers: {
 			"content-type": "application/json",
-			...(token ? { authorization: `Bearer ${token}` } : {}),
+			// The cookie makes the backend record what it creates as coming from
+			// the web app (threads with source=web show in the sidebar).
+			...(token && asBrowser
+				? { cookie: `access_token=${token}; active_workspace_id=${workspaceId}` }
+				: {}),
+			...(token && !asBrowser ? { authorization: `Bearer ${token}` } : {}),
+			...(workspaceId && !asBrowser ? { "x-workspace-id": workspaceId } : {}),
 		},
 		body: body === undefined ? undefined : JSON.stringify(body),
 	});
@@ -463,9 +546,95 @@ async function seedDefaultModel() {
 	console.log(`✔ set default model ${preferred.provider}/${preferred.model_id}`);
 }
 
+const TERMINAL_RUN_STATUSES = new Set(["success", "error", "cancelled", "interrupted", "timeout"]);
+
+async function waitForRun(threadId, runId) {
+	for (let attempt = 0; attempt < 120; attempt += 1) {
+		const run = await api("GET", `/threads/${threadId}/runs/${runId}`);
+		if (TERMINAL_RUN_STATUSES.has(run.status)) return run;
+		await new Promise((resolve) => setTimeout(resolve, 2000));
+	}
+	throw new Error(`run ${runId} did not finish in time`);
+}
+
+/** Workspaces, projects, real conversations and a fired trigger for screenshots. */
+async function seedShowcase() {
+	const workspaces = await api("GET", "/workspaces/");
+	await api("PATCH", `/workspaces/${workspaceId}`, SHOWCASE_WORKSPACE);
+	console.log(`✔ named the workspace "${SHOWCASE_WORKSPACE.name}"`);
+	const workspaceNames = new Set(workspaces.map((w) => w.name));
+	for (const spec of SHOWCASE_EXTRA_WORKSPACES) {
+		if (workspaceNames.has(spec.name)) continue;
+		await api("POST", "/workspaces/", spec, { expect: [201] });
+		console.log(`✔ created workspace "${spec.name}"`);
+	}
+
+	const existingProjects = await api("GET", "/projects/");
+	for (const project of existingProjects) {
+		if (SHOWCASE_PROJECTS.some((spec) => spec.name === project.name)) {
+			await api("DELETE", `/projects/${project.id}`);
+		}
+	}
+	const projects = {};
+	for (const spec of SHOWCASE_PROJECTS) {
+		projects[spec.name] = await api("POST", "/projects/", spec, { expect: [201] });
+		console.log(`✔ created project "${spec.name}"`);
+	}
+
+	const agents = new Map((await api("GET", "/agents/")).map((agent) => [agent.name, agent]));
+	for (const spec of SHOWCASE_THREADS) {
+		const agent = agents.get(spec.agent);
+		if (!agent) throw new Error(`showcase agent "${spec.agent}" was not seeded`);
+		const thread = await api(
+			"POST",
+			"/threads/",
+			{
+				agent_id: agent.id,
+				project_id: spec.project ? projects[spec.project].id : null,
+				first_message_content: spec.message,
+			},
+			{ asBrowser: true },
+		);
+		const result = await api(
+			"POST",
+			`/threads/${thread.id}/runs/invoke`,
+			{ input: { messages: [{ type: "human", content: spec.message }] } },
+			{ optional: true },
+		);
+		console.log(
+			`${result ? "✔" : "⚠"} ${spec.agent}: "${spec.message.slice(0, 48)}…"${result ? "" : " (run failed)"}`,
+		);
+	}
+
+	const triggerAgent = agents.get(SHOWCASE_TRIGGER.agent);
+	for (const trigger of await api("GET", "/triggers/")) {
+		if (trigger.name === SHOWCASE_TRIGGER.name) await api("DELETE", `/triggers/${trigger.id}`);
+	}
+	const trigger = await api(
+		"POST",
+		"/triggers/",
+		{
+			name: SHOWCASE_TRIGGER.name,
+			agent_id: triggerAgent.id,
+			project_id: projects[SHOWCASE_TRIGGER.project].id,
+			instructions: SHOWCASE_TRIGGER.instructions,
+			cron_expression: SHOWCASE_TRIGGER.cron_expression,
+			timezone: SHOWCASE_TRIGGER.timezone,
+		},
+		{ expect: [201] },
+	);
+	const fired = await api("POST", `/triggers/${trigger.id}/run`, undefined, { expect: [201] });
+	const run = await waitForRun(fired.thread_id, fired.run_id);
+	console.log(`✔ created trigger "${SHOWCASE_TRIGGER.name}" and ran it (${run.status})`);
+}
+
 const clean = process.argv.includes("--clean");
+const showcase = process.argv.includes("--showcase");
 console.log(`${clean ? "Resetting and seeding" : "Seeding"} demo data into ${BACKEND}\n`);
 await authenticate();
+// Requests act in the user's first workspace; the seed never follows the
+// browser's active-workspace cookie.
+workspaceId = (await api("GET", "/workspaces/"))[0].id;
 const catalog = await loadCatalog();
 if (clean) await wipeWorkspace();
 else await removeStaleResources(catalog);
@@ -476,6 +645,7 @@ const servers = await seedMcpServers(catalog);
 await seedAgents(servers, sandbox);
 await seedTeamsAndUsers();
 await seedDefaultModel();
+if (showcase) await seedShowcase();
 console.log("\nDone. Demo credentials:");
 console.log(`  email:    ${ADMIN.email}`);
 console.log(`  password: ${ADMIN.password}`);

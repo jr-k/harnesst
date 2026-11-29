@@ -55,6 +55,13 @@ override with `DEMO_EMAIL` / `DEMO_PASSWORD`) on a fresh workspace, then:
 It also uninstalls DeepWiki so the walkthrough can install it from the
 catalog on camera. Targets `BACKEND_URL` (default `http://localhost:8000`).
 
+For README screenshots, add `--showcase` (`node tests/demo/seed-demo.mjs
+--clean --showcase`): it names the workspace **Acme**, adds the **Acme Labs**
+and **Personal** workspaces, three projects (Q4 product launch, Engineering
+onboarding, Market research), five real conversations with Docs Researcher
+and Model Scout, and a **Weekly model digest** trigger that it fires once. The
+conversations run for real, so an LLM key is required.
+
 The demo admin can only be created on a **fresh workspace** (first account).
 If your workspace already has users, seed with your own admin account
 instead — the same variables also drive the on-camera sign-in of the video:
