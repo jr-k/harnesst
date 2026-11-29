@@ -45,7 +45,6 @@ import {
 	MailOpen,
 	type LucideIcon,
 } from "lucide-react";
-import type { ComponentType, CSSProperties } from "react";
 import {
 	Sidebar,
 	SidebarContent,
@@ -119,38 +118,10 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-const TRIGGER_BADGE_CUTOUT =
-	"radial-gradient(circle at calc(100% + 0.5px) calc(100% + 0.5px), transparent 6px, #000 6.5px)";
-const TRIGGER_BADGE_MASK: CSSProperties = {
-	maskImage: TRIGGER_BADGE_CUTOUT,
-	WebkitMaskImage: TRIGGER_BADGE_CUTOUT,
-};
-
-function TriggersNavIcon({
-	className,
-	size = 16,
-}: {
-	className?: string;
-	size?: number;
-}) {
-	return (
-		<span
-			className={cn("relative inline-flex shrink-0", className)}
-			style={{ width: size, height: size }}
-		>
-			<Bot size={size} style={TRIGGER_BADGE_MASK} />
-			<AlarmClock
-				className="absolute -right-1 -bottom-1 size-2.5"
-				strokeWidth={2.5}
-			/>
-		</span>
-	);
-}
-
 const navItems: {
 	title: string;
 	href: string;
-	icon: LucideIcon | ComponentType<{ className?: string; size?: number }>;
+	icon: LucideIcon;
 	match?: "prefix";
 }[] = [
 	{
@@ -161,7 +132,7 @@ const navItems: {
 	{
 		title: "Triggers",
 		href: "/triggers",
-		icon: TriggersNavIcon,
+		icon: AlarmClock,
 		match: "prefix",
 	},
 	{
@@ -602,7 +573,9 @@ export function AppSidebar() {
 
 	const navCounts: Record<string, number | undefined> = {
 		"/agents": agentsReady ? agents.length : undefined,
-		"/triggers": triggersReady ? triggers.length : undefined,
+		"/triggers": triggersReady
+			? triggers.filter((trigger) => trigger.isActive).length
+			: undefined,
 		"/mcp-servers": mcpServersReady ? mcpServers.length : undefined,
 		"/skills": skillsReady ? skills.length : undefined,
 	};
