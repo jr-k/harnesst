@@ -40,9 +40,248 @@ function scrollContainerFor(element: HTMLElement): HTMLElement | null {
 	return null;
 }
 
-export const ThreadMap = memo(function ThreadMap({
-	messages,
-}: ThreadMapProps) {
+const smoothScrollBehavior = (): ScrollBehavior =>
+	window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		? "auto"
+		: "smooth";
+
+function jumpToPrompt(anchorId: string, behavior: ScrollBehavior) {
+	const target = document.getElementById(anchorId);
+	if (!target) return;
+	const scrollContainer = scrollContainerFor(target);
+	if (!scrollContainer) {
+		target.scrollIntoView({ behavior, block: "center" });
+		return;
+	}
+	const containerRect = scrollContainer.getBoundingClientRect();
+	const targetTop =
+		target.getBoundingClientRect().top -
+		containerRect.top +
+		scrollContainer.scrollTop;
+	const activationOffset = Math.min(180, scrollContainer.clientHeight * 0.3);
+	scrollContainer.scrollTo({
+		top: Math.max(0, targetTop - activationOffset + 1),
+		behavior,
+	});
+}
+
+const DRAG_THRESHOLD_PX = 6;
+
+type PromptScrubberProps = {
+	prompts: PromptMarker[];
+	activeAnchorId: string | null;
+};
+
+/** Touch counterpart of the marker list: a discreet edge knob that opens the
+ *  whole map, fitted to the available height so a finger can scrub through
+ *  every prompt without scrolling the map itself. */
+function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
+	const [open, setOpen] = useState(false);
+	const [scrubIndex, setScrubIndex] = useState<number | null>(null);
+	const rootRef = useRef<HTMLDivElement | null>(null);
+	const trackRef = useRef<HTMLDivElement | null>(null);
+	const gestureRef = useRef<{
+		startY: number;
+		dragged: boolean;
+		wasOpen: boolean;
+	} | null>(null);
+	const lastJumpRef = useRef<number | null>(null);
+
+	useEffect(() => {
+		if (!open) return;
+		const closeOnOutsidePointer = (event: PointerEvent) => {
+			if (rootRef.current?.contains(event.target as Node)) return;
+			setOpen(false);
+		};
+		document.addEventListener("pointerdown", closeOnOutsidePointer);
+		return () => {
+			document.removeEventListener("pointerdown", closeOnOutsidePointer);
+		};
+	}, [open]);
+
+	const activeIndex = Math.max(
+		0,
+		prompts.findIndex((prompt) => prompt.anchorId === activeAnchorId),
+	);
+	const highlightedIndex = scrubIndex ?? activeIndex;
+	const scrubbed = scrubIndex === null ? null : prompts[scrubIndex];
+
+	const close = () => {
+		setOpen(false);
+		setScrubIndex(null);
+		gestureRef.current = null;
+	};
+
+	const scrubTo = (clientY: number) => {
+		const track = trackRef.current;
+		if (!track) return;
+		const rect = track.getBoundingClientRect();
+		if (rect.height === 0) return;
+		const index = Math.min(
+			prompts.length - 1,
+			Math.max(
+				0,
+				Math.floor(((clientY - rect.top) / rect.height) * prompts.length),
+			),
+		);
+		setScrubIndex(index);
+		if (lastJumpRef.current === index) return;
+		lastJumpRef.current = index;
+		jumpToPrompt(prompts[index].anchorId, "auto");
+	};
+
+	return (
+		<div
+			ref={rootRef}
+			className="pointer-events-none absolute inset-y-0 right-0 z-20 lg:hidden"
+			onPointerDown={(event) => {
+				const pointerId = event.pointerId;
+				const gesture = {
+					startY: event.clientY,
+					dragged: false,
+					wasOpen: open,
+				};
+				gestureRef.current = gesture;
+				lastJumpRef.current = null;
+				if (open) scrubTo(event.clientY);
+				else setOpen(true);
+
+				const handleMove = (moveEvent: PointerEvent) => {
+					if (moveEvent.pointerId !== pointerId) return;
+					if (
+						!gesture.dragged &&
+						Math.abs(moveEvent.clientY - gesture.startY) < DRAG_THRESHOLD_PX
+					) {
+						return;
+					}
+					gesture.dragged = true;
+					scrubTo(moveEvent.clientY);
+				};
+				const handleEnd = (endEvent: PointerEvent) => {
+					if (endEvent.pointerId !== pointerId) return;
+					window.removeEventListener("pointermove", handleMove);
+					window.removeEventListener("pointerup", handleEnd);
+					window.removeEventListener("pointercancel", handleEnd);
+					if (gestureRef.current !== gesture) return;
+					gestureRef.current = null;
+					if (
+						endEvent.type === "pointercancel" ||
+						gesture.dragged ||
+						gesture.wasOpen
+					) {
+						close();
+					}
+				};
+				window.addEventListener("pointermove", handleMove);
+				window.addEventListener("pointerup", handleEnd);
+				window.addEventListener("pointercancel", handleEnd);
+			}}
+		>
+			<button
+				type="button"
+				aria-label="Show prompt map"
+				aria-expanded={open}
+				onClick={(event) => {
+					// Pointer gestures are handled above; only keyboard clicks land here.
+					if (event.detail === 0) setOpen((value) => !value);
+				}}
+				className={cn(
+					"absolute right-0 top-1/2 flex h-20 w-7 -translate-y-1/2 touch-none items-center justify-end pr-1 outline-none transition-opacity duration-150",
+					open ? "pointer-events-none opacity-0" : "pointer-events-auto",
+				)}
+			>
+				<span
+					aria-hidden="true"
+					className="block h-10 w-1 rounded-full bg-meta/35"
+				/>
+			</button>
+			<nav
+				aria-label="Conversation prompt map"
+				aria-hidden={!open}
+				className={cn(
+					"absolute right-2 top-1/2 -translate-y-1/2 rounded-lg border border-hairline bg-card/95 px-1.5 py-3 shadow-raised backdrop-blur-md transition-[opacity,translate] duration-150 ease-out",
+					open
+						? "pointer-events-auto opacity-100"
+						: "pointer-events-none translate-x-2 opacity-0",
+				)}
+				style={{
+					height: `min(${prompts.length * 18 + 24}px, calc(100% - 3rem))`,
+				}}
+			>
+				<div
+					ref={trackRef}
+					className="relative flex h-full w-12 touch-none flex-col"
+				>
+					<div
+						aria-hidden="true"
+						className="absolute bottom-0 right-4 top-0 w-px bg-gradient-to-b from-transparent via-border to-transparent"
+					/>
+					{prompts.map((prompt, promptIndex) => {
+						const isHighlighted = promptIndex === highlightedIndex;
+						const isEdge =
+							promptIndex === 0 || promptIndex === prompts.length - 1;
+						return (
+							<button
+								key={`${prompt.anchorId}-${prompt.index}`}
+								type="button"
+								tabIndex={open ? 0 : -1}
+								aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
+								aria-current={
+									promptIndex === activeIndex ? "location" : undefined
+								}
+								onClick={(event) => {
+									if (event.detail !== 0) return;
+									jumpToPrompt(prompt.anchorId, smoothScrollBehavior());
+									close();
+								}}
+								className="relative z-10 flex min-h-0 flex-1 items-center justify-end pr-4 outline-none"
+							>
+								<span
+									aria-hidden="true"
+									className={cn(
+										"block origin-right rounded-full transition-[width,height,background-color] duration-75 ease-out",
+										isHighlighted
+											? "h-0.5 w-6 bg-primary"
+											: cn("h-px bg-meta/55", isEdge ? "w-3.5" : "w-2"),
+									)}
+								/>
+								{isEdge && (
+									<span
+										aria-hidden="true"
+										className={cn(
+											"absolute right-0 w-3 text-right font-mono text-[9px] font-medium tabular-nums",
+											isHighlighted ? "text-brand" : "text-meta/65",
+										)}
+									>
+										{promptIndex + 1}
+									</span>
+								)}
+							</button>
+						);
+					})}
+					{scrubbed && scrubIndex !== null && (
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute right-full mr-4 w-56 max-w-[calc(100vw-6rem)] -translate-y-1/2 rounded-md border border-hairline bg-card/95 p-2.5 shadow-raised backdrop-blur-md"
+							style={{
+								top: `${((scrubIndex + 0.5) / prompts.length) * 100}%`,
+							}}
+						>
+							<p className="font-mono text-[10px] font-medium tabular-nums text-meta">
+								{scrubIndex + 1} / {prompts.length}
+							</p>
+							<p className="mt-0.5 line-clamp-3 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.5] text-foreground">
+								{scrubbed.text}
+							</p>
+						</div>
+					)}
+				</div>
+			</nav>
+		</div>
+	);
+}
+
+export const ThreadMap = memo(function ThreadMap({ messages }: ThreadMapProps) {
 	const [activeAnchorId, setActiveAnchorId] = useState<string | null>(null);
 	const activeAnchorIdRef = useRef<string | null>(null);
 	const markerListRef = useRef<HTMLDivElement | null>(null);
@@ -65,6 +304,29 @@ export const ThreadMap = memo(function ThreadMap({
 		[messages],
 	);
 	const promptSignature = prompts.map((prompt) => prompt.anchorId).join("\0");
+	const [canScrollUp, setCanScrollUp] = useState(false);
+	const [canScrollDown, setCanScrollDown] = useState(false);
+	const hasMarkerList = prompts.length >= 2;
+
+	useEffect(() => {
+		const markerList = markerListRef.current;
+		if (!hasMarkerList || !markerList) return;
+		const updateOverflow = () => {
+			const { scrollTop, scrollHeight, clientHeight } = markerList;
+			setCanScrollUp(scrollTop > 1);
+			setCanScrollDown(scrollTop + clientHeight < scrollHeight - 1);
+		};
+		updateOverflow();
+		markerList.addEventListener("scroll", updateOverflow, { passive: true });
+		const resizeObserver = new ResizeObserver(updateOverflow);
+		resizeObserver.observe(markerList);
+		const content = markerList.firstElementChild;
+		if (content instanceof HTMLElement) resizeObserver.observe(content);
+		return () => {
+			markerList.removeEventListener("scroll", updateOverflow);
+			resizeObserver.disconnect();
+		};
+	}, [hasMarkerList]);
 
 	useEffect(() => {
 		if (prompts.length === 0) return;
@@ -188,116 +450,95 @@ export const ThreadMap = memo(function ThreadMap({
 
 	if (prompts.length < 2) return null;
 
-	const jumpTo = (anchorId: string) => {
-		const target = document.getElementById(anchorId);
-		if (!target) return;
-		const scrollContainer = scrollContainerFor(target);
-		if (!scrollContainer) {
-			target.scrollIntoView({
-				behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-					? "auto"
-					: "smooth",
-				block: "center",
-			});
-			return;
-		}
-		const containerRect = scrollContainer.getBoundingClientRect();
-		const targetTop =
-			target.getBoundingClientRect().top -
-			containerRect.top +
-			scrollContainer.scrollTop;
-		const activationOffset = Math.min(
-			180,
-			scrollContainer.clientHeight * 0.3,
-		);
-		scrollContainer.scrollTo({
-			top: Math.max(0, targetTop - activationOffset + 1),
-			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-				? "auto"
-				: "smooth",
-		});
-	};
+	const fadeStart = canScrollUp ? "transparent 0, #000 36px" : "#000 0";
+	const fadeEnd = canScrollDown
+		? "#000 calc(100% - 36px), transparent 100%"
+		: "#000 100%";
+	const overflowMask = `linear-gradient(to bottom, ${fadeStart}, ${fadeEnd})`;
 
 	return (
-		<nav
-			aria-label="Conversation prompt map"
-			className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 lg:block xl:right-5"
-		>
-			<div
-				ref={markerListRef}
-				className="pointer-events-auto max-h-[56vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+		<>
+			<PromptScrubber prompts={prompts} activeAnchorId={activeAnchorId} />
+			<nav
+				aria-label="Conversation prompt map"
+				className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 lg:block xl:right-5"
 			>
-				<div className="relative flex min-h-10 w-16 flex-col items-end py-1">
-					<div
-						aria-hidden="true"
-						className="absolute bottom-0 right-5 top-0 w-px bg-gradient-to-b from-transparent via-border to-transparent"
-					/>
-					{prompts.map((prompt, promptIndex) => {
-						const isActive =
-							prompt.anchorId ===
-							(activeAnchorId ?? prompts[0]?.anchorId);
-						const rank = promptIndex + 1;
-						const showRank = rank === 1 || rank % 5 === 0;
-						const isMajor =
-							promptIndex === 0 ||
-							promptIndex === prompts.length - 1 ||
-							rank % 5 === 0;
+				<div
+					ref={markerListRef}
+					className="pointer-events-auto max-h-[56vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+					style={{ maskImage: overflowMask, WebkitMaskImage: overflowMask }}
+				>
+					<div className="relative flex min-h-10 w-16 flex-col items-end py-1">
+						<div
+							aria-hidden="true"
+							className="absolute bottom-0 right-5 top-0 w-px bg-gradient-to-b from-transparent via-border to-transparent"
+						/>
+						{prompts.map((prompt, promptIndex) => {
+							const isActive =
+								prompt.anchorId === (activeAnchorId ?? prompts[0]?.anchorId);
+							const rank = promptIndex + 1;
+							const showRank = rank === 1 || rank % 5 === 0;
+							const isMajor =
+								promptIndex === 0 ||
+								promptIndex === prompts.length - 1 ||
+								rank % 5 === 0;
 
-						return (
-							<HoverCard
-								key={`${prompt.anchorId}-${prompt.index}`}
-								openDelay={100}
-								closeDelay={60}
-							>
-								<HoverCardTrigger asChild>
-									<button
-										type="button"
-										data-prompt-anchor={prompt.anchorId}
-										data-active={isActive ? "true" : "false"}
-										aria-current={isActive ? "location" : undefined}
-										aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
-										onClick={() => {
-											jumpTo(prompt.anchorId);
-										}}
-										className="group relative z-10 flex h-[18px] w-16 cursor-pointer items-center justify-end pr-5 outline-none"
-									>
-										<span
-											aria-hidden="true"
-											className={cn(
-												"block h-px origin-right rounded-full bg-meta/55 transition-[width,height,background-color] duration-75 ease-out group-data-[active=true]:h-0.5 group-data-[active=true]:w-8 group-data-[active=true]:bg-primary group-data-[active=true]:shadow-[0_0_8px_rgba(0,0,0,0.35)]",
-												isMajor ? "w-4" : "w-2.5",
-												"group-hover:h-0.5 group-hover:w-7 group-hover:bg-primary",
-												"group-focus-visible:h-0.5 group-focus-visible:w-7 group-focus-visible:bg-primary",
-											)}
-										/>
-										{showRank && (
+							return (
+								<HoverCard
+									key={`${prompt.anchorId}-${prompt.index}`}
+									openDelay={100}
+									closeDelay={60}
+								>
+									<HoverCardTrigger asChild>
+										<button
+											type="button"
+											data-prompt-anchor={prompt.anchorId}
+											data-active={isActive ? "true" : "false"}
+											aria-current={isActive ? "location" : undefined}
+											aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
+											onClick={() => {
+												jumpToPrompt(prompt.anchorId, smoothScrollBehavior());
+											}}
+											className="group relative z-10 flex h-[18px] w-16 cursor-pointer items-center justify-end pr-5 outline-none"
+										>
 											<span
 												aria-hidden="true"
 												className={cn(
-													"absolute right-0 w-4 text-right font-mono text-[9px] font-medium tabular-nums text-meta/65 transition-colors duration-75 group-data-[active=true]:font-semibold group-data-[active=true]:text-brand",
-													"group-hover:text-brand group-focus-visible:text-brand",
+													"block h-px origin-right rounded-full bg-meta/55 transition-[width,height,background-color] duration-75 ease-out group-data-[active=true]:h-0.5 group-data-[active=true]:w-8 group-data-[active=true]:bg-primary",
+													isMajor ? "w-4" : "w-2.5",
+													"group-hover:h-0.5 group-hover:w-7 group-hover:bg-primary",
+													"group-focus-visible:h-0.5 group-focus-visible:w-7 group-focus-visible:bg-primary",
 												)}
-											>
-												{rank}
-											</span>
-										)}
-									</button>
-								</HoverCardTrigger>
-								<HoverCardContent
-									side="left"
-									align="center"
-									sideOffset={12}
-									className="pointer-events-none w-72 rounded-md border-hairline bg-card/95 p-3 shadow-raised backdrop-blur-md"
-								>
-									<p className="line-clamp-6 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.55] text-foreground">
-										{prompt.text}
-									</p>
-								</HoverCardContent>
-							</HoverCard>
-						);
-					})}
+											/>
+											{showRank && (
+												<span
+													aria-hidden="true"
+													className={cn(
+														"absolute right-0 w-4 text-right font-mono text-[9px] font-medium tabular-nums text-meta/65 transition-colors duration-75 group-data-[active=true]:font-semibold group-data-[active=true]:text-brand",
+														"group-hover:text-brand group-focus-visible:text-brand",
+													)}
+												>
+													{rank}
+												</span>
+											)}
+										</button>
+									</HoverCardTrigger>
+									<HoverCardContent
+										side="left"
+										align="center"
+										sideOffset={12}
+										className="pointer-events-none w-72 rounded-md border-hairline bg-card/95 p-3 shadow-raised backdrop-blur-md"
+									>
+										<p className="line-clamp-6 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.55] text-foreground">
+											{prompt.text}
+										</p>
+									</HoverCardContent>
+								</HoverCard>
+							);
+						})}
+					</div>
 				</div>
-			</div>
-		</nav>
+			</nav>
+		</>
 	);
 });
