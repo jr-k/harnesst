@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.10](https://github.com/jr-k/harnesst/compare/web-v2026.11.9...web-v2026.11.10) (2026-11-29)
+
+
+### Bug Fixes
+
+* **web:** give the auth pages room to breathe on mobile ([da7f1a6](https://github.com/jr-k/harnesst/commit/da7f1a6318e11238463b2cd77baa48e93cb223a5))
+
 ## [2026.11.9](https://github.com/jr-k/harnesst/compare/web-v2026.11.8...web-v2026.11.9) (2026-11-29)
 
 
