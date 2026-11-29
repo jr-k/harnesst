@@ -32,11 +32,11 @@ export function AuthShell({
 		>
 			{/* Left: form */}
 			<div
-				className={`flex min-w-0 flex-1 flex-col py-10 ${
+				className={`flex min-w-0 flex-1 flex-col py-8 sm:py-10 ${
 					wide ? "h-svh overflow-y-auto" : ""
 				}`}
 			>
-				<div className="flex items-center gap-2.5 px-8 lg:px-14">
+				<div className="flex items-center gap-2.5 px-6 sm:px-8 lg:px-14">
 					{usesDefaultBranding(appearance) ? (
 						<BrandLogo className="h-[26px]" />
 					) : (
@@ -59,22 +59,22 @@ export function AuthShell({
 					)}
 				</div>
 				<div
-					className={`mx-auto flex w-full flex-1 flex-col px-8 ${
+					className={`mx-auto flex w-full flex-1 flex-col px-6 sm:px-8 ${
 						wide ? "max-w-[760px]" : "max-w-[420px]"
-					} ${wide ? "justify-start py-10" : "justify-center"}`}
+					} ${wide ? "justify-start py-10" : "justify-center py-12 sm:py-10"}`}
 				>
-					<h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.025em]">
+					<h1 className="font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[40px] sm:leading-[1.05] sm:tracking-[-0.025em]">
 						{title}
 					</h1>
-					<p className="mt-3.5 text-[15px] leading-[1.6] text-body">
+					<p className="mt-3 text-[14.5px] leading-[1.6] text-body sm:mt-3.5 sm:text-[15px]">
 						{description}
 					</p>
 
-					<div className="mt-9 flex flex-col gap-4">{children}</div>
+					<div className="mt-8 flex flex-col gap-4 sm:mt-9">{children}</div>
 
 					{footer && <p className="mt-7 text-[13.5px] text-label">{footer}</p>}
 				</div>
-				<div className="flex items-center justify-end px-8 text-[11px] text-meta lg:px-14">
+				<div className="flex items-center justify-end px-6 text-[11px] text-meta sm:px-8 lg:px-14">
 					<span>AGPL-3.0</span>
 				</div>
 			</div>
