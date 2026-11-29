@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.4](https://github.com/jr-k/harnesst/compare/web-v2026.11.3...web-v2026.11.4) (2026-11-29)
+
+
+### Bug Fixes
+
+* **chat:** keep tool approvals clickable after a failed resume or behind queued prompts ([4f6f81f](https://github.com/jr-k/harnesst/commit/4f6f81f3945af785175360dfb6d7583db344d75e))
+
 ## [2026.11.3](https://github.com/jr-k/harnesst/compare/web-v2026.11.2...web-v2026.11.3) (2026-11-29)
 
 
