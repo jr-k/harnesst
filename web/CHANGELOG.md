@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.9](https://github.com/jr-k/harnesst/compare/web-v2026.11.8...web-v2026.11.9) (2026-11-29)
+
+
+### Bug Fixes
+
+* **web:** follow the dark theme on the setup page ([e071ab9](https://github.com/jr-k/harnesst/commit/e071ab90df6a219967b2aa677fa439d6ce842cb2))
+
 ## [2026.11.8](https://github.com/jr-k/harnesst/compare/web-v2026.11.7...web-v2026.11.8) (2026-11-29)
 
 
