@@ -48,6 +48,7 @@ export const WALKTHROUGH = {
 };
 
 let cachedToken: string | undefined;
+let cachedWorkspaceId: string | undefined;
 
 /** Sign in against the backend directly and return a bearer JWT. */
 export async function apiToken(): Promise<string> {
@@ -70,6 +71,19 @@ export async function apiToken(): Promise<string> {
 	return cachedToken;
 }
 
+/** The user's first workspace: every request and browser session acts in it. */
+export async function workspaceId(): Promise<string> {
+	if (cachedWorkspaceId) return cachedWorkspaceId;
+	const res = await fetch(`${BACKEND_URL}/workspaces/`, {
+		headers: { authorization: `Bearer ${await apiToken()}` },
+	});
+	if (!res.ok) throw new Error(`GET /workspaces/ → ${res.status} ${await res.text()}`);
+	const [first] = (await res.json()) as { id: string }[];
+	if (!first) throw new Error("the demo user belongs to no workspace");
+	cachedWorkspaceId = first.id;
+	return cachedWorkspaceId;
+}
+
 export async function api<T = unknown>(
 	method: string,
 	path: string,
@@ -81,6 +95,7 @@ export async function api<T = unknown>(
 		headers: {
 			"content-type": "application/json",
 			authorization: `Bearer ${token}`,
+			"x-workspace-id": await workspaceId(),
 		},
 		body: body === undefined ? undefined : JSON.stringify(body),
 	});
@@ -92,9 +107,11 @@ export async function api<T = unknown>(
 /** Authenticate a browser context by injecting the JWT cookie (no UI signin). */
 export async function authenticate(context: BrowserContext, baseURL: string): Promise<void> {
 	const token = await apiToken();
+	const workspace = await workspaceId();
 	const { hostname } = new URL(baseURL);
 	await context.addCookies([
 		{ name: "access_token", value: token, domain: hostname, path: "/" },
+		{ name: "active_workspace_id", value: workspace, domain: hostname, path: "/" },
 		// Keep the sidebar expanded for consistent framing.
 		{ name: "sidebar_state", value: "true", domain: hostname, path: "/" },
 	]);

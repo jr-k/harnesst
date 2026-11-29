@@ -249,6 +249,51 @@ const SHOWCASE_THREADS = [
 	},
 ];
 
+// What the walkthrough builds on camera, seeded so the docs screenshots
+// (npm run docs:screenshots) run without recording the video first. The
+// walkthrough deletes them before it re-creates them live.
+const SHOWCASE_WALKTHROUGH_SERVER = {
+	name: "Cloudflare Docs",
+	url: "https://docs.mcp.cloudflare.com/mcp",
+	auth_type: "none",
+	description: "Search the Cloudflare developer documentation.",
+	icon_url: "https://developers.cloudflare.com/favicon.png",
+};
+
+const SHOWCASE_WALKTHROUGH_SKILL = [
+	"---",
+	"name: docs-brief",
+	"description: Turns a documentation lookup into a short brief with a summary, key points and links. Use when asked for a brief on a product or API.",
+	"---",
+	"",
+	"# Steps",
+	"1. Search the docs for the topic and read the most relevant page.",
+	"2. Write a two-sentence summary.",
+	"3. List three key points, one line each.",
+	"4. End with the links you used.",
+].join("\n");
+
+const SHOWCASE_WALKTHROUGH_AGENT = {
+	name: "Research Assistant",
+	emoji: "🔎",
+	color: "#0984E3",
+	description: "Researches developer docs and writes short briefs.",
+	instructions: [
+		"You are a research assistant for the platform team.",
+		"",
+		"Search the Cloudflare documentation before answering, cite the pages you used, and keep answers short. When asked for a brief, follow the docs-brief skill.",
+	].join("\n"),
+};
+
+const SHOWCASE_WALKTHROUGH_TRIGGER = {
+	name: "Daily model digest",
+	agent: "Model Scout",
+	instructions:
+		"Summarize the most downloaded new text-generation models on the Hugging Face Hub since yesterday, in under ten lines.",
+	cron_expression: "0 8 * * 1-5",
+	timezone: "Europe/Paris",
+};
+
 const SHOWCASE_TRIGGER = {
 	name: "Weekly model digest",
 	agent: "Model Scout",
@@ -266,8 +311,29 @@ async function api(
 	method,
 	path,
 	body,
-	{ expect = [200, 201, 204], optional = false, asBrowser = false } = {},
+	{
+		expect = [200, 201, 204],
+		optional = false,
+		asBrowser = false,
+		retryNotFound = false,
+	} = {},
 ) {
+	// The backend commits a request's transaction after it responds, so a
+	// call right after a create can briefly miss the new row.
+	if (retryNotFound) {
+		for (let attempt = 0; attempt < 10; attempt += 1) {
+			try {
+				return await api(method, path, body, { expect, asBrowser });
+			} catch (err) {
+				if (!String(err?.message).includes("→ 404")) {
+					if (!optional) throw err;
+					console.warn(`  ⚠ ${String(err.message).slice(0, 200)}`);
+					return null;
+				}
+				await new Promise((resolve) => setTimeout(resolve, 300));
+			}
+		}
+	}
 	const res = await fetch(`${BACKEND}${path}`, {
 		method,
 		headers: {
@@ -332,7 +398,7 @@ async function removeStaleResources(catalog) {
 	const seedAgentNames = new Set(AGENTS.map((a) => a.name));
 	for (const agent of agents) {
 		if (seedAgentNames.has(agent.name)) {
-			await api("DELETE", `/agents/${agent.id}/permanent`);
+			await api("DELETE", `/agents/${agent.id}/permanent`, undefined, { expect: [204, 404] });
 		}
 	}
 	const servers = await api("GET", "/mcp-servers/");
@@ -343,7 +409,9 @@ async function removeStaleResources(catalog) {
 	]);
 	for (const server of servers) {
 		if (seedUrls.has(server.url)) {
-			await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`);
+			await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`, undefined, {
+				expect: [204, 404],
+			});
 		}
 	}
 }
@@ -363,7 +431,9 @@ async function wipeWorkspace() {
 		process.exit(1);
 	}
 	const triggers = await api("GET", "/triggers/");
-	for (const trigger of triggers) await api("DELETE", `/triggers/${trigger.id}`);
+	for (const trigger of triggers) {
+		await api("DELETE", `/triggers/${trigger.id}`, undefined, { expect: [204, 404] });
+	}
 	const agents = [
 		...(await api("GET", "/agents/")),
 		...(await api("GET", "/agents/?archived=true")),
@@ -377,11 +447,13 @@ async function wipeWorkspace() {
 			optional: true,
 		});
 		threads += page?.total ?? 0;
-		await api("DELETE", `/agents/${agent.id}/permanent`);
+		await api("DELETE", `/agents/${agent.id}/permanent`, undefined, { expect: [204, 404] });
 	}
 	const servers = await api("GET", "/mcp-servers/");
 	for (const server of servers) {
-		await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`);
+		await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`, undefined, {
+			expect: [204, 404],
+		});
 	}
 	console.log(
 		`✔ wiped ${triggers.length} triggers, ${seen.size} agents (${threads} threads), ${servers.length} MCP servers\n`,
@@ -557,6 +629,70 @@ async function waitForRun(threadId, runId) {
 	throw new Error(`run ${runId} did not finish in time`);
 }
 
+/** The Research Assistant (skill + one tool on approval), its server and skill, and the daily trigger. */
+async function seedWalkthroughResources(agents) {
+	for (const trigger of await api("GET", "/triggers/")) {
+		if (trigger.name === SHOWCASE_WALKTHROUGH_TRIGGER.name) {
+			await api("DELETE", `/triggers/${trigger.id}`, undefined, { expect: [204, 404] });
+		}
+	}
+	const existing = agents.get(SHOWCASE_WALKTHROUGH_AGENT.name);
+	if (existing) {
+		await api("DELETE", `/agents/${existing.id}/permanent`, undefined, { expect: [204, 404] });
+	}
+	for (const server of await api("GET", "/mcp-servers/")) {
+		if (server.url === SHOWCASE_WALKTHROUGH_SERVER.url) {
+			await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`, undefined, {
+				expect: [204, 404],
+			});
+		}
+	}
+	for (const skill of await api("GET", "/skills/")) {
+		if (skill.name === "docs-brief") {
+			await api("DELETE", `/skills/${skill.id}`, undefined, { expect: [204, 404] });
+		}
+	}
+
+	const server = await api("POST", "/mcp-servers/", SHOWCASE_WALKTHROUGH_SERVER, { expect: [201] });
+	const skill = await api("POST", "/skills/", { content: SHOWCASE_WALKTHROUGH_SKILL }, { expect: [201] });
+	const agent = await api(
+		"POST",
+		"/agents/",
+		{ ...SHOWCASE_WALKTHROUGH_AGENT, mcp_servers: [{ mcp_server_id: server.id, tools: null }] },
+		{ expect: [201] },
+	);
+	const synced = await api("POST", `/agents/${agent.id}/mcp-servers/${server.id}/sync-tools`);
+	const tools = { ...(synced?.tools ?? {}) };
+	// The docs screenshots ask a question that searches the docs: gate the
+	// search tool so that run pauses on the approval card.
+	const names = Object.keys(tools);
+	const gated = names.find((name) => /search/i.test(name)) ?? names[0];
+	if (!gated) throw new Error(`"${server.name}" returned no tools — is ${server.url} reachable?`);
+	tools[gated] = "needs_approval";
+	await api("PUT", `/agents/${agent.id}/config`, {
+		...SHOWCASE_WALKTHROUGH_AGENT,
+		mcp_servers: [{ mcp_server_id: server.id, tools }],
+		skill_ids: [skill.id],
+	});
+	console.log(
+		`✔ created agent "${agent.name}" (${server.name}, skill docs-brief, "${gated}" needs approval)`,
+	);
+
+	await api(
+		"POST",
+		"/triggers/",
+		{
+			name: SHOWCASE_WALKTHROUGH_TRIGGER.name,
+			agent_id: agents.get(SHOWCASE_WALKTHROUGH_TRIGGER.agent).id,
+			instructions: SHOWCASE_WALKTHROUGH_TRIGGER.instructions,
+			cron_expression: SHOWCASE_WALKTHROUGH_TRIGGER.cron_expression,
+			timezone: SHOWCASE_WALKTHROUGH_TRIGGER.timezone,
+		},
+		{ expect: [201] },
+	);
+	console.log(`✔ created trigger "${SHOWCASE_WALKTHROUGH_TRIGGER.name}"`);
+}
+
 /** Workspaces, projects, real conversations and a fired trigger for screenshots. */
 async function seedShowcase() {
 	const workspaces = await api("GET", "/workspaces/");
@@ -572,7 +708,7 @@ async function seedShowcase() {
 	const existingProjects = await api("GET", "/projects/");
 	for (const project of existingProjects) {
 		if (SHOWCASE_PROJECTS.some((spec) => spec.name === project.name)) {
-			await api("DELETE", `/projects/${project.id}`);
+			await api("DELETE", `/projects/${project.id}`, undefined, { expect: [204, 404] });
 		}
 	}
 	const projects = {};
@@ -599,16 +735,20 @@ async function seedShowcase() {
 			"POST",
 			`/threads/${thread.id}/runs/invoke`,
 			{ input: { messages: [{ type: "human", content: spec.message }] } },
-			{ optional: true },
+			{ optional: true, retryNotFound: true },
 		);
 		console.log(
 			`${result ? "✔" : "⚠"} ${spec.agent}: "${spec.message.slice(0, 48)}…"${result ? "" : " (run failed)"}`,
 		);
 	}
 
+	await seedWalkthroughResources(agents);
+
 	const triggerAgent = agents.get(SHOWCASE_TRIGGER.agent);
 	for (const trigger of await api("GET", "/triggers/")) {
-		if (trigger.name === SHOWCASE_TRIGGER.name) await api("DELETE", `/triggers/${trigger.id}`);
+		if (trigger.name === SHOWCASE_TRIGGER.name) {
+			await api("DELETE", `/triggers/${trigger.id}`, undefined, { expect: [204, 404] });
+		}
 	}
 	const trigger = await api(
 		"POST",
@@ -623,7 +763,10 @@ async function seedShowcase() {
 		},
 		{ expect: [201] },
 	);
-	const fired = await api("POST", `/triggers/${trigger.id}/run`, undefined, { expect: [201] });
+	const fired = await api("POST", `/triggers/${trigger.id}/run`, undefined, {
+		expect: [201],
+		retryNotFound: true,
+	});
 	const run = await waitForRun(fired.thread_id, fired.run_id);
 	console.log(`✔ created trigger "${SHOWCASE_TRIGGER.name}" and ran it (${run.status})`);
 }

@@ -87,8 +87,8 @@ async function agentWithApprovalTool(): Promise<Row> {
 
 async function openEditor(page: Page, agentId: string): Promise<void> {
 	await page.goto(`/agents/${agentId}`);
-	await page.getByRole("button", { name: "Edit", exact: true }).click();
-	await expect(page.getByRole("button", { name: "Add tool" })).toBeVisible();
+	await page.getByRole("link", { name: "Edit", exact: true }).click();
+	await expect(page.getByRole("button", { name: "Add server" })).toBeVisible();
 }
 
 /**
@@ -130,14 +130,29 @@ test.describe("docs screenshots", () => {
 
 		test("agents list", async ({ page }) => {
 			await page.goto("/agents");
-			await expect(page.getByRole("button", { name: "New agent" })).toBeVisible();
+			await expect(page.getByRole("link", { name: "New agent" })).toBeVisible();
 			await docShot(page, "agents");
+		});
+
+		test("agent editor (new)", async ({ page }) => {
+			await page.goto("/agents/new");
+			await expect(page.getByRole("button", { name: "Add server" })).toBeVisible();
+			await docShot(page, "agent-new");
+		});
+
+		test("agent with an OAuth server to connect", async ({ page }) => {
+			// The HR Assistant's Notion server is OAuth: until the user connects
+			// their account, its card shows the Connect prompt.
+			const agent = await firstNamed("/agents/", "HR Assistant", "agent", { fallback: false });
+			await page.goto(`/agents/${agent.id}`);
+			await expect(page.getByRole("link", { name: "Test in chat" })).toBeVisible();
+			await docShot(page, "agent-connect-oauth");
 		});
 
 		test("agent detail", async ({ page }) => {
 			const agent = await walkthroughAgent();
 			await page.goto(`/agents/${agent.id}`);
-			await expect(page.getByRole("button", { name: "Test in chat" })).toBeVisible();
+			await expect(page.getByRole("link", { name: "Test in chat" })).toBeVisible();
 			await docShot(page, "agent-detail");
 		});
 
@@ -159,7 +174,7 @@ test.describe("docs screenshots", () => {
 		test("agent add-tool dialog", async ({ page }) => {
 			const agent = await walkthroughAgent();
 			await openEditor(page, agent.id);
-			await page.getByRole("button", { name: "Add tool" }).click();
+			await page.getByRole("button", { name: "Add server" }).click();
 			await expect(page.getByRole("dialog")).toBeVisible();
 			await docShot(page, "agent-add-tool-dialog");
 		});
@@ -167,6 +182,7 @@ test.describe("docs screenshots", () => {
 		test("agent add-skill dialog", async ({ page }) => {
 			const agent = await walkthroughAgent();
 			await openEditor(page, agent.id);
+			await page.getByRole("tab", { name: /^Skills/ }).click();
 			await page.getByRole("button", { name: "Add skill" }).click();
 			await expect(page.getByRole("dialog")).toBeVisible();
 			await docShot(page, "agent-skills");
@@ -175,8 +191,9 @@ test.describe("docs screenshots", () => {
 		test("agent permissions", async ({ page }) => {
 			const agent = await walkthroughAgent();
 			await page.goto(`/agents/${agent.id}`);
-			await page.getByRole("button", { name: "Permissions", exact: true }).click();
-			await expect(page.getByRole("button", { name: "Teams", exact: true })).toBeVisible();
+			const permissions = page.getByRole("tab", { name: "Permissions", exact: true });
+			await permissions.click();
+			await expect(permissions).toHaveAttribute("aria-selected", "true");
 			await docShot(page, "agent-permissions");
 		});
 
@@ -224,7 +241,7 @@ test.describe("docs screenshots", () => {
 
 		test("mcp servers list", async ({ page }) => {
 			await page.goto("/mcp-servers");
-			await expect(page.getByRole("button", { name: "Add MCP server" })).toBeVisible();
+			await expect(page.getByRole("link", { name: "Add MCP server" })).toBeVisible();
 			await docShot(page, "mcp-servers");
 		});
 
@@ -245,14 +262,14 @@ test.describe("docs screenshots", () => {
 
 		test("skills library", async ({ page }) => {
 			await page.goto("/skills");
-			await expect(page.getByRole("button", { name: "New skill" })).toBeVisible();
+			await expect(page.getByRole("link", { name: "New skill" })).toBeVisible();
 			await docShot(page, "skills-library");
 		});
 
 		test("skill detail", async ({ page }) => {
 			const skill = await walkthroughSkill();
 			await page.goto(`/skills/${skill.id}`);
-			await expect(page.getByText("INSTRUCTIONS", { exact: true })).toBeVisible();
+			await expect(page.getByRole("heading", { name: skill.name })).toBeVisible();
 			await docShot(page, "skill-detail");
 		});
 
@@ -260,7 +277,7 @@ test.describe("docs screenshots", () => {
 			await page.goto("/skills/new");
 			await page.locator('input[placeholder="skill-name"]').fill("release-notes");
 			await page
-				.locator('input[placeholder^="What the skill does"]')
+				.locator('textarea[placeholder^="What the skill does"]')
 				.fill("Turns a list of merged pull requests into customer-facing release notes. Use when asked for release notes or a changelog.");
 			await page.getByPlaceholder(/The procedure the agent follows/).fill(
 				[
@@ -279,7 +296,7 @@ test.describe("docs screenshots", () => {
 
 		test("skill sources", async ({ page }) => {
 			await page.goto("/skills?view=sources");
-			await expect(page.getByRole("button", { name: "Connect repository" })).toBeVisible();
+			await expect(page.getByRole("link", { name: "Connect repository" }).first()).toBeVisible();
 			await docShot(page, "skills-sources");
 		});
 
@@ -311,7 +328,7 @@ test.describe("docs screenshots", () => {
 
 		test("triggers list", async ({ page }) => {
 			await page.goto("/triggers");
-			await expect(page.getByRole("button", { name: "New trigger" }).first()).toBeVisible();
+			await expect(page.getByRole("link", { name: "New trigger" }).first()).toBeVisible();
 			await docShot(page, "triggers");
 		});
 
@@ -343,8 +360,8 @@ test.describe("docs screenshots", () => {
 		/* ---------------------------- settings -------------------------- */
 
 		test("settings — access tokens", async ({ page }) => {
-			await page.goto("/settings");
-			await page.getByRole("button", { name: "Access tokens" }).click();
+			await page.goto("/settings?tab=tokens");
+			await expect(page.getByText("Personal access tokens", { exact: true })).toBeVisible();
 			await docShot(page, "settings-tokens");
 		});
 
@@ -395,7 +412,7 @@ test.describe("docs screenshots", () => {
 
 		test("users and teams", async ({ page }) => {
 			await page.goto("/users");
-			await page.waitForLoadState("networkidle").catch(() => {});
+			await expect(page.getByRole("heading", { name: "Users" })).toBeVisible();
 			await docShot(page, "users");
 		});
 	});
