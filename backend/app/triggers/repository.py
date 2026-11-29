@@ -104,6 +104,13 @@ class TriggerRepository(BaseRepository[TriggerDB]):
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
 
+    async def delete_for_agent(self, agent_id: UUID) -> int:
+        stmt = delete(TriggerDB).where(TriggerDB.agent_id == agent_id)
+        if self.workspace_id is not None:
+            stmt = stmt.where(TriggerDB.workspace_id == self.workspace_id)
+        result = await self.db.execute(stmt)
+        return result.rowcount
+
     async def list_for_agent_for_update(self, agent_id: UUID) -> list[TriggerDB]:
         stmt = self._scope(
             select(TriggerDB).where(TriggerDB.agent_id == agent_id)

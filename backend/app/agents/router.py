@@ -38,6 +38,7 @@ from app.pagination import Page, PageParams
 from app.threads.models import ThreadToolMode
 from app.threads.schemas import AgentThreadResponse
 from app.threads.service import ThreadService, get_thread_service
+from app.triggers.service import TriggerService, get_trigger_service
 from app.users.models import UserDB
 from app.utils.images import image_response, process_uploaded_image
 
@@ -262,6 +263,7 @@ async def delete_agent_permanently(
     agent_id: UUID,
     service: AgentService = Depends(get_agent_service),
     thread_service: ThreadService = Depends(get_thread_service),
+    trigger_service: TriggerService = Depends(get_trigger_service),
     db: AsyncSession = Depends(get_db),  # dependency-cached: the services' session
 ) -> None:
     # The gate is on the route rather than in `delete_permanently` because the
@@ -269,6 +271,7 @@ async def delete_agent_permanently(
     # the thread module's to delete — so the check must precede a call the
     # agent service never sees. Both services share the request session.
     thread_ids = await thread_service.delete_rows_for_agent(agent_id)
+    await trigger_service.delete_rows_for_agent(agent_id)
     await service.delete_permanently(agent_id)
     # Commit the DB deletes BEFORE purging checkpoints — the third transaction
     # regime, for the reason `purge_checkpoints` documents. Checkpoints live on

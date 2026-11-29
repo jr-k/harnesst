@@ -772,6 +772,24 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
                 kind=WorkspaceEventKind.projects,
             )
 
+    async def delete_rows_for_agent(self, agent_id: UUID) -> None:
+        """Delete an agent's triggers ahead of the agent row.
+
+        The FK cascade would delete them too, but inside the agent's DELETE:
+        Postgres then re-checks `llm_usage.trigger_id` (a row already touched
+        by the thread delete) before its SET NULL has run, and refuses the
+        statement. Deleting them in their own statement settles that first.
+        """
+        if not await self.repository.delete_for_agent(agent_id):
+            return
+        await self.db.flush()
+        if self.workspace_id is not None:
+            await stage_workspace_event(
+                self.db,
+                workspace_id=self.workspace_id,
+                kind=WorkspaceEventKind.triggers,
+            )
+
     async def run_now(self, trigger_id: UUID, user: UserDB) -> TriggerRunResponse:
         """Fire one occurrence immediately — the test path behind a "Run now"
         button. Works on paused triggers and leaves the schedule untouched
