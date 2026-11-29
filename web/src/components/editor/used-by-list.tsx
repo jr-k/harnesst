@@ -56,7 +56,7 @@ export function UsedByList({
 							className="flex items-center gap-3 border-b border-hairline px-4 py-2.5 transition-colors last:border-b-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5"
 						>
 							{item.leading}
-							<span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-petrol">
+							<span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-foreground">
 								{item.name}
 							</span>
 							{item.meta && (

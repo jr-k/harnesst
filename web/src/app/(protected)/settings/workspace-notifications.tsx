@@ -104,7 +104,7 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 							onCheckedChange={(checked) => {
 								void toggleEnabled(checked);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-petrol"
+							className="cursor-pointer data-[state=checked]:bg-foreground"
 						/>
 					</div>
 				) : loadError ? (

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CalendarClock, Webhook } from "lucide-react";
+import { CalendarClock, Webhook } from "lucide-react";
 import TriggerEditor from "@/app/(protected)/triggers/components/trigger-editor";
 import { SubpageHeader } from "@/components/layout/subpage-header";
 import { useUserStore } from "@/stores/user-store";
@@ -44,7 +44,7 @@ export default function NewTriggerPage() {
 				"Run an agent automatically on a recurring calendar schedule.",
 			icon: CalendarClock,
 			accent:
-				"bg-petrol-tint text-petrol dark:bg-petrol/20 dark:text-panel-terminal",
+				"bg-hover text-foreground dark:bg-white/[0.06] dark:text-foreground",
 		},
 		{
 			type: "webhook" as const,
@@ -53,7 +53,7 @@ export default function NewTriggerPage() {
 				"Expose a unique URL and run an agent whenever it receives a POST.",
 			icon: Webhook,
 			accent:
-				"bg-petrol-tint text-petrol dark:bg-petrol/20 dark:text-panel-terminal",
+				"bg-hover text-foreground dark:bg-white/[0.06] dark:text-foreground",
 		},
 	];
 
@@ -87,7 +87,7 @@ export default function NewTriggerPage() {
 									onClick={() => {
 										setTriggerType(choice.type);
 									}}
-									className="group relative flex min-h-[132px] cursor-pointer items-start gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol/35 hover:shadow-[0_18px_45px_-28px_rgba(16,73,82,0.45)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-petrol/15"
+									className="group relative flex min-h-[132px] cursor-pointer items-start gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-[0_18px_45px_-28px_rgba(227,143,87,0.45)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/15"
 								>
 									<div
 										className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${choice.accent}`}
@@ -101,11 +101,6 @@ export default function NewTriggerPage() {
 										<p className="mt-2 text-[13px] leading-5 text-meta dark:text-panel-dim">
 											{choice.description}
 										</p>
-									</div>
-									<div className="flex self-center">
-										<span className="flex size-7 items-center justify-center rounded-full bg-sidebar text-meta transition-all group-hover:bg-petrol group-hover:text-white dark:bg-white/5">
-											<ArrowRight className="size-3.5" />
-										</span>
 									</div>
 								</button>
 							);

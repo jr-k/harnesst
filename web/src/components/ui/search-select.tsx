@@ -86,9 +86,9 @@ export function SearchSelect({
 					type="button"
 					aria-label={ariaLabel}
 					className={cn(
-						"flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] border bg-card px-2.5 text-left outline-none transition-[border-color,box-shadow,background-color] hover:border-border-hover focus-visible:border-petrol/60 focus-visible:shadow-[0_0_0_3px_rgba(38,103,81,0.08)] dark:bg-card",
+						"flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] border bg-card px-2.5 text-left outline-none transition-[border-color,box-shadow,background-color] hover:border-border-hover focus-visible:border-brand/60 focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.08)] dark:bg-card",
 						active
-							? "border-petrol/30 bg-petrol-tint/70 dark:border-panel-terminal/25 dark:bg-white/[0.06]"
+							? "border-border bg-hover dark:border-white/10 dark:bg-white/[0.06]"
 							: "border-border dark:border-white/10",
 						className,
 					)}
@@ -115,10 +115,10 @@ export function SearchSelect({
 					align="start"
 					sideOffset={5}
 					collisionPadding={16}
-					className="z-[70] w-[min(280px,calc(100vw-2rem))] overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(10,25,30,0.16)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10"
+					className="z-[70] w-[min(280px,calc(100vw-2rem))] overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.16)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10"
 				>
 					<div className="border-b border-border p-2 dark:border-white/10">
-						<div className="flex h-9 items-center gap-2 rounded-[7px] border border-input bg-background px-2.5 transition-colors focus-within:border-petrol/60">
+						<div className="flex h-9 items-center gap-2 rounded-[7px] border border-input bg-background px-2.5 transition-colors focus-within:border-brand/60">
 							<Search className="size-3.5 shrink-0 text-meta" />
 							<input
 								ref={inputRef}
@@ -152,7 +152,7 @@ export function SearchSelect({
 								className={cn(
 									"flex cursor-pointer select-none items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-foreground outline-none transition-colors focus:bg-sidebar dark:focus:bg-white/5",
 									option.value === value &&
-										"bg-petrol-tint/70 dark:bg-white/[0.06]",
+										"bg-hover dark:bg-white/[0.06]",
 								)}
 							>
 								{option.icon && (
@@ -172,7 +172,7 @@ export function SearchSelect({
 								</span>
 								{option.value === value && (
 									<Check
-										className="size-3.5 shrink-0 text-petrol dark:text-panel-terminal"
+										className="size-3.5 shrink-0 text-brand dark:text-panel-terminal"
 										strokeWidth={3}
 									/>
 								)}

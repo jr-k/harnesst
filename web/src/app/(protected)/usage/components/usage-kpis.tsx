@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { UsageBudget, UsageTotals } from "@/types/usage";
 
 const CARD =
-	"flex min-w-0 flex-col rounded-2xl border border-[#E9EEEB] bg-white p-5 dark:border-white/10 dark:bg-card";
+	"flex min-w-0 flex-col rounded-2xl border border-hairline bg-white p-5 dark:border-white/10 dark:bg-card";
 
 function Kpi({
 	label,
@@ -26,7 +26,7 @@ function Kpi({
 		<div className={CARD}>
 			<div className="text-[12.5px] font-medium text-meta dark:text-panel-dim">{label}</div>
 			<div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-				<span className="font-display text-[28px] leading-none font-bold tabular-nums text-foreground">
+				<span className="font-display text-[28px] leading-none font-semibold tabular-nums text-foreground">
 					{value}
 				</span>
 				{current !== undefined && previous !== undefined && (
@@ -117,7 +117,7 @@ export function UsageKpis({
 					{canManage ? (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1.5 font-semibold text-petrol hover:underline dark:text-panel-terminal"
+							className="flex cursor-pointer items-center gap-1.5 font-semibold text-brand hover:underline dark:text-panel-terminal"
 							onClick={onSetBudget}
 						>
 							<Gauge className="size-3.5" />
@@ -139,7 +139,7 @@ function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: strin
 	const barClass = {
 		over: "bg-[#B04A3A]",
 		risk: "bg-[#C27A3A]",
-		ok: "bg-petrol",
+		ok: "bg-primary",
 	}[tone];
 
 	return (
@@ -158,7 +158,7 @@ function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: strin
 				</span>
 			</div>
 			<div className="mt-1.5 flex items-baseline gap-1.5">
-				<span className="font-display text-[28px] leading-none font-bold tabular-nums text-foreground">
+				<span className="font-display text-[28px] leading-none font-semibold tabular-nums text-foreground">
 					{formatMoney(budget.monthToDate, currency)}
 				</span>
 				<span className="text-[13px] tabular-nums text-meta">

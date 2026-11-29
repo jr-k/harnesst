@@ -565,7 +565,7 @@ const WebSearchSources = ({ sources }: { sources: WebSearchSource[] }) => (
         href={source.url}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex max-w-52 items-center gap-1 truncate rounded-md border border-border/70 bg-card px-2 py-1 text-[10.5px] font-medium text-body transition-colors hover:border-border-hover hover:text-petrol dark:bg-panel dark:text-panel-body dark:hover:text-panel-terminal"
+        className="inline-flex max-w-52 items-center gap-1 truncate rounded-md border border-border/70 bg-card px-2 py-1 text-[10.5px] font-medium text-body transition-colors hover:border-border-hover hover:text-brand dark:bg-panel dark:text-panel-body dark:hover:text-panel-terminal"
         title={source.title}
       >
         <span className="truncate">{source.title}</span>
@@ -902,7 +902,7 @@ const UserTurn = ({
                       </div>
                       {attachment.type === "file" && attachment.url && (
                         <a
-                          className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-petrol hover:underline"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-brand hover:underline"
                           download={attachment.filename}
                           href={attachment.url}
                         >
@@ -1037,7 +1037,7 @@ const SideChannelContextDetails = ({
         ) : source === "whatsapp" ? (
           <WhatsAppLogo className="size-4" />
         ) : (
-          <MessagesSquareIcon className="size-3.5 text-petrol dark:text-panel-terminal" />
+          <MessagesSquareIcon className="size-3.5 text-brand dark:text-panel-terminal" />
         )}
         <span className="font-semibold text-body dark:text-panel-body">
           {source === "slack"

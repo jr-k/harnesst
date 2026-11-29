@@ -13,7 +13,7 @@ There are two ways to invoke the agent:
 1. **Mention its bot in a channel.** Add the bot to the channel, then mention it with a request.
 2. **Send the bot a direct message.** The message starts a private conversation with that agent.
 
-Every Slack thread maps to a dedicated **harnesst** thread, so the agent remembers the conversation context.
+Every Slack thread maps to a dedicated **Harnesst** thread, so the agent remembers the conversation context.
 
 ### Having the conversation
 
@@ -32,7 +32,7 @@ This is the same approval flow as in the web UI, just surfaced where the team al
 
 ## Who can use it
 
-**Every Slack user needs an harnesst account with the same email address as their Slack profile.** When someone sends a message, **harnesst** looks up their Slack email and matches it to the workspace user directory. If there's no match, the bot replies with a gentle message telling them to sign up in **harnesst** first.
+**Every Slack user needs a Harnesst account with the same email address as their Slack profile.** When someone sends a message, **Harnesst** looks up their Slack email and matches it to the workspace user directory. If there's no match, the bot replies with a gentle message telling them to sign up in **Harnesst** first.
 
 The bot accepts requests only from users who have permission to use its agent.
 
@@ -52,6 +52,6 @@ Each Slack thread has its own memory. Start a new message or direct-message thre
 
 **"I mentioned the bot but nothing happened"**: the agent bot must be invited to the channel. Type `/invite @bot-name` or add it from the channel settings.
 
-**"The bot said it doesn't recognize me"**: your Slack email doesn't match an account in **harnesst**. Sign up in the web app with the same email you use in Slack, then try again.
+**"The bot said it doesn't recognize me"**: your Slack email doesn't match an account in **Harnesst**. Sign up in the web app with the same email you use in Slack, then try again.
 
 **"I don't have permission to use this agent"**: ask an agent administrator to grant you access on the agent's permissions page.

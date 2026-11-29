@@ -44,14 +44,14 @@ function luminance(hex: string): number {
 	);
 }
 
-export function readableAvatarText(background: string): "#172027" | "#FFFFFF" {
+export function readableAvatarText(background: string): "#14130E" | "#FFFFFF" {
 	const backgroundLuminance = luminance(background);
-	const darkLuminance = luminance("#172027");
+	const darkLuminance = luminance("#14130E");
 	const lightLuminance = 1;
 	const darkContrast =
 		(backgroundLuminance + 0.05) / (darkLuminance + 0.05);
 	const lightContrast = (lightLuminance + 0.05) / (backgroundLuminance + 0.05);
-	return darkContrast >= lightContrast ? "#172027" : "#FFFFFF";
+	return darkContrast >= lightContrast ? "#14130E" : "#FFFFFF";
 }
 
 export function colorFromSeed(seed: string): string {
@@ -71,10 +71,11 @@ export function avatarColorStyle(
 		normalized && /^#[0-9A-F]{6}$/.test(normalized)
 			? normalized
 			: colorFromSeed(seed);
-	const background = PASTELS.get(base)?.pill ?? base;
+	const pill = PASTELS.get(base)?.pill ?? base;
+	// light-dark() resolves against the color-scheme next-themes sets on <html>.
 	return {
-		background,
-		color: readableAvatarText(background),
-		border: `1px solid ${base}2E`,
+		background: `light-dark(${pill}, ${base})`,
+		color: `light-dark(${readableAvatarText(pill)}, ${readableAvatarText(base)})`,
+		border: `1px solid light-dark(${base}2E, #FFFFFF1F)`,
 	};
 }

@@ -1,6 +1,6 @@
 # Agents
 
-Agents are the core of **harnesst**. An agent is an AI assistant defined by:
+Agents are the core of **Harnesst**. An agent is an AI assistant defined by:
 
 - A **name**, **emoji**, and **color** (the avatar shown in the sidebar and chat)
 - **Instructions** — the system prompt sent on every message
@@ -12,7 +12,7 @@ Agents are the core of **harnesst**. An agent is an AI assistant defined by:
 
 ## How agents run
 
-When a user sends a message to an agent, **harnesst**:
+When a user sends a message to an agent, **Harnesst**:
 
 1. Loads the agent configuration (and its subagents') from Postgres
 2. Checks the agent is **ready**: every bound sandbox answers a probe, every MCP binding has a synced tool map, and every OAuth server is connected for this user — otherwise the composer is blocked and the run refused
@@ -43,7 +43,7 @@ Conversations with an agent are organized into **threads**. Each thread:
 - Remembers its sandbox, so files written in one turn are there in the next
 - Is independent from other threads — each one has its own memory
 
-You can regenerate the last assistant message in a thread; **harnesst** rewinds the LangGraph checkpoint and re-streams. Threads can also be started by a [trigger](/agents/triggers) or over the [HTTP API](/tutorials/http-invoke).
+You can regenerate the last assistant message in a thread; **Harnesst** rewinds the LangGraph checkpoint and re-streams. Threads can also be started by a [trigger](/agents/triggers) or over the [HTTP API](/tutorials/http-invoke).
 
 ## Available models
 
@@ -70,7 +70,7 @@ Workspace admins can flag one model as the **workspace default** by clicking the
 - Is preselected in every model picker (users can still switch per thread)
 - Is used for threads started from **Slack**, which has no model picker
 
-Clicking the star on the current default unsets it. Without an explicit default — or if the flagged model becomes unavailable — **harnesst** falls back to the first available model. Disabling the default model automatically clears its flag. Programmatically, the default is managed via `PUT /model-providers/models/default` and `DELETE /model-providers/models/default` (admin only).
+Clicking the star on the current default unsets it. Without an explicit default — or if the flagged model becomes unavailable — **Harnesst** falls back to the first available model. Disabling the default model automatically clears its flag. Programmatically, the default is managed via `PUT /model-providers/models/default` and `DELETE /model-providers/models/default` (admin only).
 
 ## Where to go next
 

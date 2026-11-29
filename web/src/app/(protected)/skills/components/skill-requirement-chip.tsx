@@ -29,7 +29,7 @@ export function SkillRequirementChip({
 				scriptCount === 1 ? "" : "s"
 			}, its instructions apply on any agent, but the scripts only run on one with code execution.`}
 			className={cn(
-				"shrink-0 whitespace-nowrap rounded-[4px] bg-petrol-tint px-1.5 py-px text-[9px] font-semibold text-petrol dark:bg-white/10",
+				"shrink-0 whitespace-nowrap rounded-[4px] bg-hover px-1.5 py-px text-[9px] font-semibold text-foreground dark:bg-white/10",
 				className,
 			)}
 		>

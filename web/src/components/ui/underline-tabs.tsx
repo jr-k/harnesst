@@ -18,8 +18,8 @@ interface UnderlineTabsProps<K extends string> {
 }
 
 /**
- * Petrol Mono underline tabs: active = ink w600 + 2px petrol underline,
- * counts in mono (petrol when active). Used for page sections and view
+ * Harnesst underline tabs: active = ink w600 + 2px brand underline,
+ * counts in mono (brand when active). Used for page sections and view
  * filters in workspace page headers.
  */
 export function UnderlineTabs<K extends string>({
@@ -84,7 +84,7 @@ export function UnderlineTabs<K extends string>({
 						className={cn(
 							"shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2 text-[13px] transition-colors",
 							active
-								? "border-petrol font-semibold text-foreground"
+								? "border-foreground font-semibold text-foreground"
 								: "border-transparent font-medium text-muted-foreground hover:text-foreground",
 						)}
 					>
@@ -102,7 +102,7 @@ export function UnderlineTabs<K extends string>({
 								className={cn(
 									"ml-1.5 font-mono text-[10.5px]",
 									active
-										? "text-petrol dark:text-panel-terminal"
+										? "text-foreground dark:text-foreground"
 										: "text-meta dark:text-panel-dim",
 								)}
 							>

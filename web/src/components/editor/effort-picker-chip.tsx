@@ -44,7 +44,7 @@ export function EffortPickerChip({
 			className={cn(
 				"inline-flex h-9 items-center gap-1.5 rounded-full bg-hover px-3 text-[13px] font-medium text-foreground transition-colors dark:bg-white/5",
 				!disabled &&
-					"cursor-pointer hover:bg-petrol-tint dark:hover:bg-white/10",
+					"cursor-pointer hover:bg-hover dark:hover:bg-white/10",
 			)}
 		>
 			<Brain className="size-3.5 shrink-0 text-meta dark:text-panel-dim" />

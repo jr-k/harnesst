@@ -77,7 +77,7 @@ function ModelBadge({
 }) {
 	const toneClass =
 		tone === "accent"
-			? "bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal"
+			? "bg-hover text-foreground dark:bg-white/10 dark:text-foreground"
 			: tone === "destructive"
 				? "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/10"
 				: "bg-hover text-subtle dark:bg-white/10 dark:text-panel-body";
@@ -91,13 +91,11 @@ function ModelBadge({
 }
 
 function ModelRoleCard({
-	icon,
 	title,
 	description,
 	model,
 	emptyText,
 }: {
-	icon: React.ReactNode;
 	title: string;
 	description: string;
 	model?: ManagedModel;
@@ -106,9 +104,6 @@ function ModelRoleCard({
 	return (
 		<div className="min-w-0 overflow-hidden rounded-[10px] border border-hairline bg-card dark:border-white/10">
 			<div className="flex items-center gap-2.5 border-b border-hairline bg-sidebar px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.025]">
-				<span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] bg-hover text-ink dark:bg-white/10 dark:text-white">
-					{icon}
-				</span>
 				<div className="min-w-0">
 					<p className="text-[11.5px] font-semibold text-foreground">{title}</p>
 					<p className="text-[10.5px] text-meta dark:text-panel-dim">
@@ -783,24 +778,12 @@ export default function WorkspaceModels({
 			)}
 			<div className="mb-3 grid gap-3 sm:grid-cols-2">
 				<ModelRoleCard
-					icon={
-						<Star
-							className="size-[14px] fill-current"
-							aria-hidden="true"
-						/>
-					}
 					title="Default model"
 					description="New chats and Slack"
 					model={defaultModel}
 					emptyText="Automatic (first available model)"
 				/>
 				<ModelRoleCard
-					icon={
-						<Zap
-							className="size-[14px] fill-current"
-							aria-hidden="true"
-						/>
-					}
 					title="Quick model"
 					description="Fast intermediate actions"
 					model={quickModel}
@@ -1249,7 +1232,7 @@ export default function WorkspaceModels({
 													onCheckedChange={(checked) => {
 														void handleToggle(model, checked);
 													}}
-													className="cursor-pointer data-[state=checked]:bg-petrol"
+													className="cursor-pointer data-[state=checked]:bg-foreground"
 												/>
 											</div>
 										);

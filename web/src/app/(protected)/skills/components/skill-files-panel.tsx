@@ -11,7 +11,7 @@ import {
 	type SkillFile,
 } from "@/types/skills";
 import { CodeBlock } from "@/components/ai-elements/code-block";
-import { PETROL_MONO_THEME } from "@/lib/shiki-petrol-mono";
+import { HARNESST_CODE_THEME } from "@/lib/shiki-harnesst";
 import { cn } from "@/lib/utils";
 import { formatBytes, skillFileSize } from "../lib/skill-form";
 import { FileTypeIcon, skillFileLanguage } from "./file-type-icon";
@@ -79,7 +79,7 @@ export default function SkillFilesPanel({ files, skill }: SkillFilesPanelProps) 
 								{current.path}
 							</span>
 							{isScriptPath(current.path) && (
-								<span className="shrink-0 rounded-[4px] bg-petrol-tint px-1.5 py-px text-[9px] font-semibold text-petrol dark:bg-white/10">
+								<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-px text-[9px] font-semibold text-foreground dark:bg-white/10">
 									Script
 								</span>
 							)}
@@ -99,7 +99,7 @@ export default function SkillFilesPanel({ files, skill }: SkillFilesPanelProps) 
 								<CodeBlock
 									code={current.content}
 									language={skillFileLanguage(current.path)}
-									theme={PETROL_MONO_THEME}
+									theme={HARNESST_CODE_THEME}
 									className="rounded-none"
 								/>
 							</div>
@@ -121,7 +121,7 @@ function Heading({ count, skill }: { count: number; skill?: Skill }) {
 			</span>
 			{skill && isSourced(skill) && (
 				<span className="truncate text-[10.5px] text-meta dark:text-panel-dim">
-					<Link href="/skills?view=sources" className="font-semibold text-petrol hover:underline dark:text-panel-terminal">
+					<Link href="/skills?view=sources" className="font-semibold text-brand hover:underline dark:text-panel-terminal">
 						{skill.sourceName ?? (isDetached(skill) ? "disconnected" : "repository")}
 					</Link>
 					{skill.sourceRevision ? (

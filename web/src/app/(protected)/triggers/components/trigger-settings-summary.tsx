@@ -86,7 +86,7 @@ export default function TriggerSettingsSummary({
 								? `/projects/${trigger.projectId}?folder=${trigger.folderId}`
 								: `/projects/${trigger.projectId}`
 						}
-						className="text-petrol underline-offset-2 hover:underline dark:text-panel-terminal"
+						className="text-brand underline-offset-2 hover:underline dark:text-panel-terminal"
 					>
 						{projectLabel}
 					</Link>

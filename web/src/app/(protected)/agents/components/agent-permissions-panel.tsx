@@ -142,7 +142,7 @@ export default function AgentPermissionsPanel({
 						onClick={() => {
 							void handleSave();
 						}}
-						className="shrink-0 cursor-pointer rounded-[7px] bg-petrol px-4 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+						className="shrink-0 cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
 					>
 						{isSaving ? "Saving…" : "Save permissions"}
 					</button>
@@ -180,7 +180,7 @@ export default function AgentPermissionsPanel({
 										role="option"
 										aria-selected={false}
 										data-keyboard-option="true"
-										className="flex w-full cursor-pointer items-center gap-3 border-b border-hover px-4 py-2.5 text-left outline-none transition-colors last:border-b-0 hover:bg-sidebar focus-visible:bg-sidebar focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-petrol/35 dark:border-white/5"
+										className="flex w-full cursor-pointer items-center gap-3 border-b border-hover px-4 py-2.5 text-left outline-none transition-colors last:border-b-0 hover:bg-sidebar focus-visible:bg-sidebar focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/35 dark:border-white/5"
 										onClick={() => { addUser(user.id); }}
 									>
 										<UserAvatar

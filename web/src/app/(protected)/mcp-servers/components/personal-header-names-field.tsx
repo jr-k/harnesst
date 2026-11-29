@@ -30,7 +30,7 @@ export function PersonalHeaderNamesField({
 					onClick={() => {
 						onChange([...names, ""]);
 					}}
-					className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+					className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 				>
 					<Plus className="size-3.5" />
 					Add header

@@ -87,7 +87,7 @@ export function UsageRangePicker({
 								type="button"
 								className={cn(
 									"flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-2.5 py-1.5 text-left text-[13px] font-medium text-ink transition-colors hover:bg-hover dark:text-panel-button dark:hover:bg-white/5",
-									active && "bg-petrol-tint dark:bg-white/10",
+									active && "bg-hover dark:bg-white/10",
 								)}
 								onClick={() => {
 									apply({ preset: option.key });
@@ -96,7 +96,7 @@ export function UsageRangePicker({
 								<span className="flex-1">{option.label}</span>
 								{active && (
 									<Check
-										className="hidden size-3.5 text-petrol md:block dark:text-panel-terminal"
+										className="hidden size-3.5 text-brand md:block dark:text-panel-terminal"
 										strokeWidth={3}
 									/>
 								)}
@@ -131,7 +131,7 @@ export function UsageRangePicker({
 							<button
 								type="button"
 								disabled={!draft.start || !draft.end}
-								className="cursor-pointer rounded-[7px] bg-petrol px-3 py-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40 dark:bg-panel-terminal dark:text-card"
+								className="cursor-pointer rounded-[7px] bg-foreground px-3 py-1.5 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40 "
 								onClick={() => {
 									if (draft.start && draft.end) {
 										apply({ preset: "custom", start: draft.start, end: draft.end });

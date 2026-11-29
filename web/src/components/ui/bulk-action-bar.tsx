@@ -60,7 +60,7 @@ export function BulkActionBar({
 				<button
 					type="button"
 					onClick={onToggleAll}
-					className="cursor-pointer text-[11.5px] font-medium text-meta transition-colors hover:text-petrol dark:text-panel-dim dark:hover:text-panel-terminal"
+					className="cursor-pointer text-[11.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
 				>
 					Select all
 				</button>
@@ -78,7 +78,7 @@ export function BulkActionBar({
 	return (
 		<div
 			className={cn(
-				"mb-3 flex min-h-11 animate-in flex-wrap items-center gap-2 rounded-[11px] border border-border bg-sidebar px-3 py-2 fade-in slide-in-from-top-1 dark:border-white/10 dark:bg-[#182125]",
+				"mb-3 flex min-h-11 animate-in flex-wrap items-center gap-2 rounded-[11px] border border-border bg-sidebar px-3 py-2 fade-in slide-in-from-top-1 dark:border-white/10 dark:bg-card",
 				className,
 			)}
 		>
@@ -87,7 +87,7 @@ export function BulkActionBar({
 				aria-label={allSelected ? "Unselect all" : "Select all"}
 				onCheckedChange={onToggleAll}
 			/>
-			<span className="text-[11.5px] font-semibold text-petrol dark:text-panel-terminal">
+			<span className="text-[11.5px] font-semibold text-foreground dark:text-foreground">
 				{selectedCount} selected
 			</span>
 			<button

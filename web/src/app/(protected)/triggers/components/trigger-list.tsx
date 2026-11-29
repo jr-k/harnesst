@@ -130,11 +130,11 @@ function TriggerProjectCell({
 			onClick={(event) => {
 				event.stopPropagation();
 			}}
-			className="group flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40"
+			className="group flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
 		>
-			<FolderClosed className="size-3.5 shrink-0 text-meta group-hover:text-petrol dark:group-hover:text-panel-terminal" />
+			<FolderClosed className="size-3.5 shrink-0 text-meta group-hover:text-brand dark:group-hover:text-panel-terminal" />
 			<span className="min-w-0">
-				<span className="block truncate text-[12px] font-medium text-subtle group-hover:text-petrol group-hover:underline dark:text-muted-foreground dark:group-hover:text-panel-terminal">
+				<span className="block truncate text-[12px] font-medium text-subtle group-hover:text-brand group-hover:underline dark:text-muted-foreground dark:group-hover:text-panel-terminal">
 					{placement.project}
 				</span>
 				{placement.folder && (
@@ -167,7 +167,7 @@ function TriggerOptionIcons({ trigger }: { trigger: Trigger }) {
 						aria-label={description}
 						className={`size-3.5 shrink-0 ${
 							enabled
-								? "text-petrol dark:text-panel-terminal"
+								? "text-brand dark:text-panel-terminal"
 								: "text-ghost opacity-60 dark:text-white/25"
 						}`}
 					>
@@ -331,7 +331,7 @@ export default function TriggerList({
 					<button
 						type="button"
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand"
 					>
 						Select all
 					</button>
@@ -590,22 +590,22 @@ export default function TriggerList({
 
 	if (triggers.length === 0) {
 		return (
-			<div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[#D7E0DB] dark:border-white/10 py-20">
-				<div className="flex items-center justify-center size-12 rounded-2xl bg-[#EDF4F0] dark:bg-emerald-950/40">
-					<AlarmClock className="size-6 text-[#3D8B63] dark:text-emerald-400" />
+			<div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-hairline dark:border-white/10 py-20">
+				<div className="flex items-center justify-center size-12 rounded-2xl bg-hover dark:bg-emerald-950/40">
+					<AlarmClock className="size-6 text-success dark:text-emerald-400" />
 				</div>
 				<div className="text-center">
-					<p className="font-[family-name:var(--font-jakarta-sans)] text-[16px] font-bold text-[#1E2D28] dark:text-foreground">
+					<p className="font-[family-name:var(--font-jakarta-sans)] text-[16px] font-bold text-ink dark:text-foreground">
 						No triggers yet
 					</p>
-					<p className="mt-1 font-[family-name:var(--font-dm-sans)] text-[13.5px] text-[#6B7F76] dark:text-muted-foreground">
+					<p className="mt-1 font-[family-name:var(--font-dm-sans)] text-[13.5px] text-label dark:text-muted-foreground">
 						Run an agent from a schedule or an external webhook.
 					</p>
 				</div>
 				{canCreate && (
 					<Link
 						href="/triggers/new"
-						className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-primary px-3.5 py-[7px] text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+						className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 					>
 						<Plus className="size-4" />
 						New trigger
@@ -617,14 +617,14 @@ export default function TriggerList({
 
 	if (visibleTriggers.length === 0) {
 		return (
-			<div className="py-16 text-center font-[family-name:var(--font-dm-sans)] text-[13.5px] text-[#A3B5AD] dark:text-muted-foreground">
+			<div className="py-16 text-center font-[family-name:var(--font-dm-sans)] text-[13.5px] text-meta dark:text-muted-foreground">
 				{query ? (
 					<>
 						No trigger matches “{search}”.{" "}
 						<button
 							type="button"
 							onClick={onClearSearch}
-							className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+							className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 						>
 							Clear search
 						</button>

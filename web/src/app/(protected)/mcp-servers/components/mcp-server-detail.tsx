@@ -35,7 +35,6 @@ import {
 import { AuthTypeBadge } from "./auth-type-badge";
 import type { ResourceVisibility } from "@/types/visibility";
 import { ConnectedUsersPanel } from "./connected-users-panel";
-import { ImagePreviewsPanel } from "./image-previews-panel";
 import { ConnectionTestDialog } from "./connection-test-dialog";
 import { MCPServerToolsPanel } from "./mcp-server-tools-panel";
 import { MCPServerUsedBy } from "./mcp-server-used-by";
@@ -79,7 +78,7 @@ const AUTH_TYPE_LABELS: Record<MCPServer["authType"], string> = {
 
 const LABEL_CLASS = "text-[13px] font-semibold text-foreground";
 const INPUT_CLASS =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
 interface EditFormValues {
@@ -181,9 +180,9 @@ export default function MCPServerDetail({
 	const [disabledTools, setDisabledTools] = useState(
 		initialServer.disabledTools ?? [],
 	);
-	const [rightPanel, setRightPanel] = useState<
-		"tools" | "connections" | "images"
-	>("tools");
+	const [rightPanel, setRightPanel] = useState<"tools" | "connections">(
+		"tools",
+	);
 	const [mobileTab, setMobileTab] = useState<"configuration" | "more">(
 		"configuration",
 	);
@@ -680,10 +679,7 @@ export default function MCPServerDetail({
 	) : (
 		<div className="flex min-h-0 flex-1 flex-col">
 			<div className="mb-5 flex w-fit shrink-0 rounded-[8px] bg-hover p-1 dark:bg-white/5">
-				{(isAdmin
-					? (["tools", "connections", "images"] as const)
-					: (["tools", "connections"] as const)
-				).map((panel) => (
+				{(["tools", "connections"] as const).map((panel) => (
 					<button
 						key={panel}
 						type="button"
@@ -708,8 +704,6 @@ export default function MCPServerDetail({
 					disabledTools={server.disabledTools ?? []}
 					readOnly
 				/>
-			) : rightPanel === "images" && isAdmin ? (
-				<ImagePreviewsPanel key={server.id} serverId={server.id} />
 			) : (
 				<ConnectedUsersPanel
 					serverId={server.id}
@@ -821,7 +815,7 @@ export default function MCPServerDetail({
 						/>
 						<div className="min-w-0 flex-1">
 							<div className="flex flex-wrap items-center gap-2.5">
-								<h1 className="font-display text-[26px] font-bold tracking-[-0.03em] text-foreground">
+								<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
 									{server.name}
 								</h1>
 								<AuthTypeBadge
@@ -1423,7 +1417,7 @@ export default function MCPServerDetail({
 															],
 														}));
 													}}
-													className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+													className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 												>
 													<Plus className="size-3.5" />
 													Add header

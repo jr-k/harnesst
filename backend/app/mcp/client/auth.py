@@ -341,7 +341,7 @@ def build_oauth_client_metadata(
     """
     resolved = strategy or hosted_oauth_redirect_strategy()
     return OAuthClientMetadata(
-        client_name="harnesst",
+        client_name="Harnesst",
         redirect_uris=[AnyUrl(resolved.redirect_uri)],
         grant_types=["authorization_code", "refresh_token"],
         response_types=["code"],

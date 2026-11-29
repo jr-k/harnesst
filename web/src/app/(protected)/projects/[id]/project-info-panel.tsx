@@ -26,7 +26,7 @@ type InfoTab = "prompt" | "context";
 type DirtyHandler = (dirty: boolean) => void;
 
 const fieldClass =
-	"w-full rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-not-allowed disabled:opacity-60";
+	"w-full rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-not-allowed disabled:opacity-60";
 
 function PanelActions({
 	dirty,
@@ -55,7 +55,7 @@ function PanelActions({
 				type="button"
 				disabled={disabled || !dirty || saving}
 				onClick={onSave}
-				className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-petrol px-3 py-1.5 text-[12px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+				className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
 			>
 				{saving && <Loader2 className="size-3.5 animate-spin" />}
 				{saving ? "Saving…" : "Save"}
@@ -493,7 +493,7 @@ function ContextPanel({
 							onClick={() => {
 								void startNew();
 							}}
-							className="mb-1 flex h-8 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-2 text-left text-[11.5px] font-semibold text-petrol transition-colors hover:bg-petrol-tint dark:text-panel-terminal dark:hover:bg-white/5"
+							className="mb-1 flex h-8 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-2 text-left text-[11.5px] font-semibold text-foreground transition-colors hover:bg-hover dark:text-foreground dark:hover:bg-white/5"
 						>
 							<FilePlus2 className="size-3.5" />
 							New file
@@ -508,10 +508,10 @@ function ContextPanel({
 							}}
 							className={cn(
 								"my-px flex w-full cursor-pointer items-start gap-2 rounded-[6px] px-2 py-2 text-left transition-colors hover:bg-hover",
-								selectedId === file.id && "bg-petrol-tint dark:bg-white/10",
+								selectedId === file.id && "bg-hover dark:bg-white/10",
 							)}
 						>
-							<FileText className="mt-0.5 size-3.5 shrink-0 text-petrol dark:text-panel-terminal" />
+							<FileText className="mt-0.5 size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
 							<span className="min-w-0">
 								<span className="block truncate text-[11.5px] font-medium text-foreground">
 									{file.path}

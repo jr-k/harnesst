@@ -1,12 +1,12 @@
-# Use harnesst from n8n & Cloud Scheduler
+# Use Harnesst from n8n & Cloud Scheduler
 
-Agents are most useful when they don't wait for someone to open a chat window. This tutorial shows the ways to put them into motion automatically: the built-in **Triggers** for schedules, automation platforms (n8n, Zapier, Make) for event-driven runs, and an external scheduler (Google Cloud Scheduler, cron) when the schedule has to live outside **harnesst**.
+Agents are most useful when they don't wait for someone to open a chat window. This tutorial shows the ways to put them into motion automatically: the built-in **Triggers** for schedules, automation platforms (n8n, Zapier, Make) for event-driven runs, and an external scheduler (Google Cloud Scheduler, cron) when the schedule has to live outside **Harnesst**.
 
 The last two use the same underlying mechanism — two HTTP requests — so if you haven't already, skim **[Trigger agents over HTTP](/tutorials/http-invoke)** first to understand the shape of the call.
 
 ## Pattern 0 — Built-in Triggers (start here for schedules)
 
-If your need is *recurring* — a daily digest, a weekly report, a monthly audit — you don't need any external tool. **Triggers** run an agent on a cron schedule from inside **harnesst**:
+If your need is *recurring* — a daily digest, a weekly report, a monthly audit — you don't need any external tool. **Triggers** run an agent on a cron schedule from inside **Harnesst**:
 
 1. Open **Triggers** in the sidebar and click **New trigger**
 2. Give it a name, pick the **agent** and the **model**, and write the **instructions** — the message sent to the agent on every run
@@ -76,7 +76,7 @@ The whole thing runs in a few seconds and scales however your automation tool sc
 
 ## Pattern 2 — External schedulers (Cloud Scheduler, cron)
 
-When the schedule has to live outside **harnesst**, any scheduler that can send HTTP requests works. Because a run needs a thread first, put a tiny script in the middle — Cloud Scheduler can't chain two requests on its own.
+When the schedule has to live outside **Harnesst**, any scheduler that can send HTTP requests works. Because a run needs a thread first, put a tiny script in the middle — Cloud Scheduler can't chain two requests on its own.
 
 ### Example: daily pipeline report in Slack
 
@@ -125,4 +125,4 @@ Nothing stops you from mixing them. A common one:
 2. The **agent** finds the list and calls a **webhook** into your **n8n workflow** (through an [n8n MCP server](/deploy/mcp-servers/examples/n8n) bound to the agent)
 3. The **workflow** does the fan-out: one Slack message per overdue invoice in the right channel, one email per finance contact
 
-This way the agent's "intelligence" lives in **harnesst** (prompt, tools, model choice, schedule) and the "plumbing" lives in n8n — each tool doing what it's best at.
+This way the agent's "intelligence" lives in **Harnesst** (prompt, tools, model choice, schedule) and the "plumbing" lives in n8n — each tool doing what it's best at.

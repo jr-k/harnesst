@@ -273,7 +273,7 @@ export default function ScheduleBuilder({
 							onChange={(e) => {
 								handleIntervalChange(Number(e.target.value));
 							}}
-							className="w-16 h-[42px] px-3 rounded-lg border border-input dark:border-white/10 bg-card dark:bg-transparent text-[14px] font-semibold text-foreground outline-none focus:border-petrol transition-colors"
+							className="w-16 h-[42px] px-3 rounded-lg border border-input dark:border-white/10 bg-card dark:bg-transparent text-[14px] font-semibold text-foreground outline-none focus:border-brand transition-colors"
 						/>
 						<DropdownMenu
 							align="start"
@@ -339,7 +339,7 @@ export default function ScheduleBuilder({
 						onClick={() => {
 							onChange(withKind(value, "custom"));
 						}}
-						className="shrink-0 text-[13px] font-semibold text-petrol dark:text-panel-terminal cursor-pointer hover:underline"
+						className="shrink-0 text-[13px] font-semibold text-brand dark:text-panel-terminal cursor-pointer hover:underline"
 					>
 						Edit as custom
 					</button>
@@ -356,7 +356,7 @@ export default function ScheduleBuilder({
 			{/* Summary line — only when the schedule needs spelling out */}
 			{value.kind === "custom" && (
 				<div className="flex items-center gap-2.5 rounded-lg bg-hover dark:bg-white/5 px-3.5 py-3">
-					<Repeat className="size-[15px] shrink-0 text-petrol dark:text-panel-terminal" />
+					<Repeat className="size-[15px] shrink-0 text-brand dark:text-panel-terminal" />
 					<span className="text-[12px] text-body dark:text-white/70">
 						{describeSchedule(value)}, <span className="font-mono">{timezone}</span>
 					</span>

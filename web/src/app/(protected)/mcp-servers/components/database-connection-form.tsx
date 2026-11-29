@@ -7,7 +7,6 @@ import {
 	Download,
 	Loader2,
 	RefreshCw,
-	ShieldCheck,
 	Trash2,
 	Upload,
 } from "lucide-react";
@@ -100,7 +99,7 @@ const ENGINE_OPTIONS: Array<{
 const LABEL_CLASS =
 	"text-[11px] font-semibold text-label dark:text-muted-foreground";
 const INPUT_CLASS =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-not-allowed disabled:opacity-60";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-not-allowed disabled:opacity-60";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
 function formatFileSize(size: number): string {
@@ -677,7 +676,7 @@ export function DatabaseConnectionForm({
 							size={52}
 						/>
 						<div className="min-w-0 flex-1">
-							<h1 className="font-display text-[26px] font-bold tracking-[-0.03em] text-foreground">
+							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
 								{isEditing ? connection.name : "Connect a database"}
 							</h1>
 							<p className="mt-1.5 max-w-2xl text-[13.5px] leading-[1.6] text-body dark:text-panel-body">
@@ -704,7 +703,7 @@ export function DatabaseConnectionForm({
 											updateField("name", event.target.value);
 										}}
 										placeholder="Production analytics"
-										className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+										className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 									/>
 								</EditorSection>
 
@@ -780,9 +779,6 @@ export function DatabaseConnectionForm({
 									<div className="overflow-hidden rounded-[10px] border border-border bg-card">
 										<div className="flex items-center justify-between gap-4 p-5">
 											<div className="flex min-w-0 gap-3">
-												<div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal">
-													<ShieldCheck className="size-[18px]" />
-												</div>
 												<div>
 													<label
 														htmlFor="database-readonly"
@@ -948,9 +944,9 @@ export function DatabaseConnectionForm({
 														event.preventDefault();
 														selectSQLiteFile(event.dataTransfer.files[0]);
 													}}
-													className="group flex cursor-pointer items-center gap-4 rounded-[10px] border border-dashed border-input bg-sidebar/60 p-4 transition-[border-color,background-color,box-shadow] hover:border-petrol hover:bg-petrol-tint/40 focus-within:border-petrol focus-within:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] dark:bg-white/3 dark:hover:bg-white/5"
+													className="group flex cursor-pointer items-center gap-4 rounded-[10px] border border-dashed border-input bg-sidebar/60 p-4 transition-[border-color,background-color,box-shadow] hover:border-brand hover:bg-hover focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:bg-white/3 dark:hover:bg-white/5"
 												>
-													<div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-card text-petrol shadow-sm dark:border-white/5 dark:text-panel-terminal">
+													<div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-card text-foreground shadow-sm dark:border-white/5 dark:text-foreground">
 														{sqliteFileName ? (
 															<Database className="size-[18px]" />
 														) : (
@@ -968,7 +964,7 @@ export function DatabaseConnectionForm({
 																: ".db, .sqlite, or .sqlite3"}
 														</p>
 													</div>
-													<span className="rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors group-hover:border-petrol/40 group-hover:text-petrol dark:text-panel-body">
+													<span className="rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors group-hover:border-border group-hover:text-brand dark:text-panel-body">
 														{sqliteFileName ? "Replace" : "Choose file"}
 													</span>
 													<input
@@ -991,7 +987,7 @@ export function DatabaseConnectionForm({
 														<a
 															href={sqliteFileDownloadUrl(connection.id)}
 															download
-															className="inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors hover:border-petrol/40 hover:text-petrol dark:text-panel-body"
+															className="inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors hover:border-border hover:text-brand dark:text-panel-body"
 														>
 															<Download className="size-3.5" aria-hidden="true" />
 															Download saved file

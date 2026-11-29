@@ -194,7 +194,7 @@ export default function SkillsPage() {
 						{isAdmin ? (
 							<Link
 								href="/skills/sources/new"
-								className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-primary px-3.5 py-[7px] text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+								className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 							>
 								<Plus className="size-3.5" />
 								Connect repository
@@ -232,7 +232,7 @@ export default function SkillsPage() {
 						{isEditor && (
 							<Link
 								href="/skills/new"
-								className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-primary px-3.5 py-[7px] text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+								className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 							>
 								<Plus className="size-3.5" />
 								Write a skill

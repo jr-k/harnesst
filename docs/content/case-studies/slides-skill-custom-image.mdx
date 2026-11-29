@@ -22,7 +22,7 @@ A recurring ask for any assistant is *"turn this into a few slides"*. Models are
 You'll end up with:
 
 - a Docker image that has `python-pptx` (and `matplotlib` for charts) preinstalled, used as the sandbox's default image;
-- a `deck-builder` skill living in a GitHub repository, synced into the **harnesst** Skills library and pinned to a revision;
+- a `deck-builder` skill living in a GitHub repository, synced into the **Harnesst** Skills library and pinned to a revision;
 - an agent that reads the skill, runs its script, and hands the finished deck back through a channel you control.
 
 ## How the pieces fit
@@ -48,7 +48,7 @@ Two facts shape the design:
 
 ## Before you start
 
-- A workspace **admin** account in **harnesst** (sandboxes and skill sources are admin features)
+- A workspace **admin** account in **Harnesst** (sandboxes and skill sources are admin features)
 - A sandbox provider you can point at a custom image: **OpenSandbox** (used here — see [Sandbox — Setup](/deploy/sandbox/setup)), or the equivalents noted in [Step 1](#step-1--build-the-sandbox-image) for Daytona and Cloud Run
 - A container registry your sandbox host can pull from (GitHub Container Registry, Artifact Registry, Docker Hub…)
 - A GitHub repository for the skills (private is fine — you'll paste a token)
@@ -241,7 +241,7 @@ Commit and push:
 git add skills/deck-builder && git commit -m "feat(skills): deck-builder" && git push
 ```
 
-## Step 3 — Connect the repository in harnesst
+## Step 3 — Connect the repository in Harnesst
 
 Open **Skills** → **Sources** → **Connect repository** (the form and its preview are the cover image above):
 
@@ -253,7 +253,7 @@ Open **Skills** → **Sources** → **Connect repository** (the form and its pre
 | **Folder** | `skills/` — where the skill folders live; leave empty if they sit at the repository root |
 | **Access token** | a fine-grained personal access token with read access, for a private repository |
 
-Click **Preview** first: **harnesst** reads the repository without saving anything and lists what it found — `deck-builder`, its files, and any validation warnings (a bad `name`, a missing description, a folder without `SKILL.md`). Then **Connect**: the source is saved and the first sync runs.
+Click **Preview** first: **Harnesst** reads the repository without saving anything and lists what it found — `deck-builder`, its files, and any validation warnings (a bad `name`, a missing description, a folder without `SKILL.md`). Then **Connect**: the source is saved and the first sync runs.
 
 ![Sources tab](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/skills-sources.png)
 

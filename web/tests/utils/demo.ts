@@ -168,8 +168,8 @@ export async function ensureWalkthroughAgentTools(agentUrl: string): Promise<voi
 
 /* ------------------------------------------------------------------ */
 /* Title cards — full-screen interstitials injected into the recording  */
-/* (Petrol Mono: Space Grotesk display, IBM Plex Mono eyebrows, petrol  */
-/* #16606E accent on white — see design/README.md).                     */
+/* (Harnesst: Inter Tight display, JetBrains Mono eyebrows, Ocre      */
+/* accent on white — see harnesst-brand-kit/).                          */
 /* ------------------------------------------------------------------ */
 
 const CARD_CSS = `
@@ -257,7 +257,7 @@ export type TitleCardOpts = {
 	sub: string;
 };
 
-/** Chapter card: `// EYEBROW  01 / 03`, staggered title, petrol bar, sub. */
+/** Chapter card: `// EYEBROW  01 / 03`, staggered title, brand bar, sub. */
 export async function titleCard(page: Page, opts: TitleCardOpts): Promise<void> {
 	const words = opts.title
 		.split(" ")
@@ -267,13 +267,13 @@ export async function titleCard(page: Page, opts: TitleCardOpts): Promise<void> 
 		)
 		.join(" ");
 	const html = `
-		<div class="dc-fade" style="animation-delay:80ms;display:flex;align-items:baseline;gap:16px;margin-bottom:28px;font-family:var(--font-ibm-plex-mono),ui-monospace,monospace;font-size:13px;font-weight:600;letter-spacing:0.16em;">
-			<span style="color:#16606e;">${opts.eyebrow}</span>
-			<span style="color:#8a9aa0;font-weight:500;">${pad2(opts.index)} / ${pad2(opts.total)}</span>
+		<div class="dc-fade" style="animation-delay:80ms;display:flex;align-items:baseline;gap:16px;margin-bottom:28px;font-family:var(--font-jetbrains-mono),ui-monospace,monospace;font-size:13px;font-weight:600;letter-spacing:0.16em;">
+			<span style="color:#a3651e;">${opts.eyebrow}</span>
+			<span style="color:#8f877b;font-weight:500;">${pad2(opts.index)} / ${pad2(opts.total)}</span>
 		</div>
-		<h1 style="margin:0;font-family:var(--font-space-grotesk),sans-serif;font-weight:700;font-size:64px;line-height:1.06;letter-spacing:-0.03em;color:#101820;">${words}</h1>
-		<div class="dc-bar" style="height:3px;background:#16606e;border-radius:2px;margin-top:28px;"></div>
-		<p class="dc-fade" style="margin:26px 0 0;font-family:var(--font-hanken-grotesk),sans-serif;font-size:20px;line-height:1.5;color:#56646a;">${opts.sub}</p>
+		<h1 style="margin:0;font-family:var(--font-inter-tight),sans-serif;font-weight:700;font-size:64px;line-height:1.06;letter-spacing:-0.03em;color:#14130e;">${words}</h1>
+		<div class="dc-bar" style="height:3px;background:#a3651e;border-radius:2px;margin-top:28px;"></div>
+		<p class="dc-fade" style="margin:26px 0 0;font-family:var(--font-inter),sans-serif;font-size:20px;line-height:1.5;color:#524c43;">${opts.sub}</p>
 	`;
 	await playCard(page, { css: CARD_CSS, html, holdMs: 2600, leaveUp: false });
 }
@@ -289,23 +289,15 @@ export type BrandCardOpts = {
 	instant?: boolean;
 };
 
-/** Intro / close card: logo + wordmark + petrol bar + tagline. */
+/** Intro / close card: logo + wordmark + brand bar + tagline. */
 export async function brandCard(page: Page, opts: BrandCardOpts): Promise<void> {
 	const footer = opts.footer
-		? `<div class="dc-fade" style="animation-delay:760ms;margin-top:30px;font-family:var(--font-ibm-plex-mono),ui-monospace,monospace;font-size:14px;font-weight:500;letter-spacing:0.04em;color:#16606e;">${opts.footer}</div>`
+		? `<div class="dc-fade" style="animation-delay:760ms;margin-top:30px;font-family:var(--font-jetbrains-mono),ui-monospace,monospace;font-size:14px;font-weight:500;letter-spacing:0.04em;color:#a3651e;">${opts.footer}</div>`
 		: "";
 	const html = `
-		<div style="display:flex;align-items:baseline;gap:18px;">
-			<!-- The logo's ink fills only ~69% of its viewBox (15% padding below),
-			     so at 72px the visible mark is ~50px (the wordmark's ascender
-			     height) and needs an 11px drop to sit its ink on the baseline.
-			     On the instant intro it renders statically — the pre-card cover
-			     already shows it at this exact spot (video poster frame). -->
-			<img src="/logo.svg" alt="" width="72" height="72" ${opts.instant ? "" : 'class="dc-word"'} style="animation-delay:80ms;position:relative;bottom:-11px;" />
-			<span ${opts.instant ? "" : 'class="dc-word"'} style="animation-delay:160ms;font-family:var(--font-space-grotesk),sans-serif;font-weight:700;font-size:72px;line-height:1;letter-spacing:-0.03em;color:#101820;">harnesst</span>
-		</div>
-		<div class="dc-bar" style="--dc-bar-w:236px;height:3px;background:#16606e;border-radius:2px;margin-top:12px;"></div>
-		<p class="dc-fade" style="margin:22px 0 0;font-family:var(--font-hanken-grotesk),sans-serif;font-size:20px;color:#56646a;">${opts.tagline}</p>
+		<img src="/logo-horizontal.svg" alt="Harnesst" height="72" ${opts.instant ? "" : 'class="dc-word"'} style="display:block;height:72px;width:auto;animation-delay:80ms;" />
+		<div class="dc-bar" style="--dc-bar-w:442px;height:3px;background:#a3651e;border-radius:2px;margin-top:12px;"></div>
+		<p class="dc-fade" style="margin:22px 0 0;font-family:var(--font-inter),sans-serif;font-size:20px;color:#524c43;">${opts.tagline}</p>
 		${footer}
 	`;
 	await playCard(page, {
@@ -320,7 +312,7 @@ export async function brandCard(page: Page, opts: BrandCardOpts): Promise<void> 
 /* ------------------------------------------------------------------ */
 /* Fake cursor — Playwright's real pointer is invisible in recordings,  */
 /* so clicks are led by an injected cursor that glides to the target    */
-/* and pulses a petrol ring on press (like the Remotion promo).         */
+/* and pulses a brand ring on press (like the Remotion promo).         */
 /* ------------------------------------------------------------------ */
 
 const CURSOR_ID = "__demo_cursor";
@@ -339,11 +331,11 @@ async function ensureCursor(page: Page): Promise<void> {
 			el.style.cssText =
 				"position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;" +
 				`transform:translate(${x}px,${y}px);will-change:transform;` +
-				"filter:drop-shadow(0 2px 4px rgba(10,25,30,0.35));";
+				"filter:drop-shadow(0 2px 4px rgba(20,19,14,0.35));";
 			el.innerHTML =
-				'<div data-ring style="position:absolute;left:-6px;top:-6px;width:32px;height:32px;border-radius:50%;border:2px solid #16606E;opacity:0;"></div>' +
+				'<div data-ring style="position:absolute;left:-6px;top:-6px;width:32px;height:32px;border-radius:50%;border:2px solid #a3651e;opacity:0;"></div>' +
 				'<svg data-arrow width="22" height="22" viewBox="0 0 24 24" style="position:relative;">' +
-				'<path d="M5 3l15 7.5-6.2 1.8L11 19 5 3z" fill="#ffffff" stroke="#101820" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+				'<path d="M5 3l15 7.5-6.2 1.8L11 19 5 3z" fill="#ffffff" stroke="#14130e" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 			document.body.appendChild(el);
 		},
 		{ id: CURSOR_ID, x: cursorPos.x - CURSOR_HOTSPOT.x, y: cursorPos.y - CURSOR_HOTSPOT.y },
@@ -411,7 +403,7 @@ export async function cursorClick(
 }
 
 /* ------------------------------------------------------------------ */
-/* API scene — a Petrol Mono dark terminal that types the curl command  */
+/* API scene — a Harnesst dark terminal that types the curl command  */
 /* and prints the agent's REAL reply (the request runs concurrently).   */
 /* ------------------------------------------------------------------ */
 
@@ -433,13 +425,13 @@ function colorizeCommandLine(line: string): TermSeg[] {
 	const re = /\$[A-Z_]+|"[^"]*"|\bcurl\b/g;
 	let last = 0;
 	for (const m of line.matchAll(re)) {
-		if (m.index > last) segs.push({ t: line.slice(last, m.index), c: "#c9d4d6" });
+		if (m.index > last) segs.push({ t: line.slice(last, m.index), c: "#d9d1c4" });
 		const t = m[0];
-		const c = t.startsWith("$") ? "#e8a085" : t.startsWith('"') ? "#7bc7a9" : "#9fd6cb";
+		const c = t.startsWith("$") ? "#e38f57" : t.startsWith('"') ? "#f3d97b" : "#e8a755";
 		segs.push({ t, c });
 		last = m.index + t.length;
 	}
-	if (last < line.length) segs.push({ t: line.slice(last), c: "#c9d4d6" });
+	if (last < line.length) segs.push({ t: line.slice(last), c: "#d9d1c4" });
 	return segs;
 }
 
@@ -465,24 +457,24 @@ export async function apiScene(page: Page, opts: ApiSceneOpts): Promise<void> {
 			const host = document.createElement("div");
 			host.id = "__demo_api_scene";
 			host.style.cssText =
-				"position:fixed;inset:0;z-index:2147483200;background:#f6f8f8;" +
+				"position:fixed;inset:0;z-index:2147483200;background:#ffffff;" +
 				"display:flex;align-items:center;justify-content:center;" +
 				"opacity:0;transition:opacity 280ms ease;";
-			// The terminal mirrors the login page's dark panel: #101820, a 40px
+			// The terminal mirrors the login page's dark panel: #111111, a 40px
 			// teal grid overlay, and the same text palette.
 			const grid =
-				"background-image:linear-gradient(rgba(159,214,203,0.05) 1px,transparent 1px)," +
-				"linear-gradient(90deg,rgba(159,214,203,0.05) 1px,transparent 1px);" +
+				"background-image:linear-gradient(rgba(232,167,85,0.05) 1px,transparent 1px)," +
+				"linear-gradient(90deg,rgba(232,167,85,0.05) 1px,transparent 1px);" +
 				"background-size:40px 40px;";
 			host.innerHTML = `
-				<div style="width:960px;border-radius:14px;background:#101820;border:1px solid rgba(255,255,255,0.08);box-shadow:0 40px 90px -30px rgba(10,25,30,0.5);overflow:hidden;${grid}">
+				<div style="width:960px;border-radius:14px;background:#111111;border:1px solid rgba(255,255,255,0.08);box-shadow:0 40px 90px -30px rgba(20,19,14,0.5);overflow:hidden;${grid}">
 					<div style="height:42px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.08);">
 						<span style="width:11px;height:11px;border-radius:50%;background:#FF5F57;"></span>
 						<span style="width:11px;height:11px;border-radius:50%;background:#FEBC2E;"></span>
 						<span style="width:11px;height:11px;border-radius:50%;background:#28C840;"></span>
-						<span style="margin-left:10px;font-family:var(--font-ibm-plex-mono),ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;color:#5a6e74;">// CALL YOUR AGENT OVER HTTP</span>
+						<span style="margin-left:10px;font-family:var(--font-jetbrains-mono),ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;color:#7d766b;">// CALL YOUR AGENT OVER HTTP</span>
 					</div>
-					<pre data-term style="margin:0;padding:22px 24px 26px;min-height:340px;font-family:var(--font-ibm-plex-mono),ui-monospace,monospace;font-size:13.5px;line-height:23px;color:#c9d4d6;white-space:pre-wrap;word-break:break-all;"></pre>
+					<pre data-term style="margin:0;padding:22px 24px 26px;min-height:340px;font-family:var(--font-jetbrains-mono),ui-monospace,monospace;font-size:13.5px;line-height:23px;color:#d9d1c4;white-space:pre-wrap;word-break:break-all;"></pre>
 				</div>`;
 			document.body.appendChild(host);
 			await document.fonts.ready;
@@ -492,13 +484,13 @@ export async function apiScene(page: Page, opts: ApiSceneOpts): Promise<void> {
 
 			const term = host.querySelector("[data-term]") as HTMLElement;
 			const prompt = document.createElement("span");
-			prompt.style.color = "#9fd6cb";
+			prompt.style.color = "#e8a755";
 			prompt.textContent = "$ ";
 			term.appendChild(prompt);
 			const cmd = document.createElement("span");
 			term.appendChild(cmd);
 			const caret = document.createElement("span");
-			caret.style.color = "#9fd6cb";
+			caret.style.color = "#e8a755";
 			caret.textContent = "▋";
 			let caretOn = true;
 			const blink = setInterval(() => {
@@ -529,7 +521,7 @@ export async function apiScene(page: Page, opts: ApiSceneOpts): Promise<void> {
 
 			const running = document.createElement("div");
 			running.setAttribute("data-running", "");
-			running.style.cssText = "margin-top:14px;color:#5a6e74;";
+			running.style.cssText = "margin-top:14px;color:#7d766b;";
 			running.textContent = "→ run accepted — the agent is calling its MCP tools…";
 			term.appendChild(running);
 		},
@@ -558,12 +550,12 @@ export async function apiScene(page: Page, opts: ApiSceneOpts): Promise<void> {
 				return el;
 			};
 			block.append(
-				span("#7bc7a9", "HTTP/2 200 OK\n"),
-				span("#c9d4d6", "{\n"),
-				span("#9fd6cb", '  "content"'),
-				span("#c9d4d6", ": "),
+				span("#f3d97b", "HTTP/2 200 OK\n"),
+				span("#d9d1c4", "{\n"),
+				span("#e8a755", '  "content"'),
+				span("#d9d1c4", ": "),
 				span("#ffffff", JSON.stringify(text), true),
-				span("#c9d4d6", "\n}"),
+				span("#d9d1c4", "\n}"),
 			);
 			term.appendChild(block);
 			await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

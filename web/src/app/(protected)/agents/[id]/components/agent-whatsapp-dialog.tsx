@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
 	ArrowLeft,
-	ArrowRight,
 	ArrowUpRight,
 	Check,
 	Copy,
@@ -72,7 +71,7 @@ function CopyValue({ label, value }: { label: string; value: string }) {
 				<button
 					type="button"
 					onClick={copy}
-					className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 py-1 text-[12px] font-semibold text-petrol transition-colors hover:bg-petrol/10"
+					className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-hover"
 				>
 					{copied ? <Check className="size-3" /> : <Copy className="size-3" />}
 					{copied ? "Copied" : "Copy"}
@@ -106,7 +105,7 @@ function AgentWhatsAppSetupGuide({
 							href="https://developers.facebook.com/apps/"
 							target="_blank"
 							rel="noreferrer"
-							className="inline-flex items-center gap-1 font-semibold text-petrol hover:underline"
+							className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
 						>
 							Meta for Developers
 							<ArrowUpRight className="size-3" />
@@ -235,13 +234,13 @@ function AgentWhatsAppSetupGuide({
 									setActiveStep(index);
 								}}
 								className={`group flex w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left transition-colors sm:px-4 ${
-									activeStep === index ? "bg-petrol/[0.07]" : "hover:bg-hover"
+									activeStep === index ? "bg-hover" : "hover:bg-hover"
 								}`}
 							>
 								<span
 									className={`flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] font-semibold ${
 										activeStep === index
-											? "border-petrol bg-petrol text-white"
+											? "border-primary bg-primary text-primary-foreground"
 											: "border-border bg-card text-meta dark:border-white/10"
 									}`}
 								>
@@ -284,7 +283,6 @@ function AgentWhatsAppSetupGuide({
 						}}
 					>
 						{isLastStep ? "Done" : "Next"}
-						{!isLastStep && <ArrowRight className="size-3.5" />}
 					</DialogButton>
 				</div>
 			</section>
@@ -417,7 +415,7 @@ export default function AgentWhatsAppDialog({
 								onClick={() => {
 									setView("guide");
 								}}
-								className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-petrol/30 bg-petrol/[0.07] p-4 text-left transition-all hover:border-petrol/45 hover:bg-petrol/[0.11] dark:border-petrol/60 dark:bg-petrol/25 dark:hover:bg-petrol/35"
+								className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-border bg-hover p-4 text-left transition-all hover:border-border hover:bg-hover dark:border-white/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.06]"
 							>
 								<span className="min-w-0 flex-1">
 									<span className="flex items-center gap-2">
@@ -427,7 +425,7 @@ export default function AgentWhatsAppDialog({
 												: "Set up the Meta Cloud API"}
 										</span>
 										{!settings.isConfigured && (
-											<span className="rounded-full bg-petrol/10 px-1.5 py-0.5 text-[9px] font-bold text-petrol dark:bg-panel-terminal/15 dark:text-panel-terminal">
+											<span className="rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
 												Required
 											</span>
 										)}
@@ -436,7 +434,7 @@ export default function AgentWhatsAppDialog({
 										Create the app, connect a number, and configure its webhook.
 									</span>
 								</span>
-								<PackageOpen className="size-4 shrink-0 text-petrol dark:text-panel-terminal" />
+								<PackageOpen className="size-4 shrink-0 text-brand dark:text-panel-terminal" />
 							</button>
 
 							<div className="space-y-3">
@@ -549,7 +547,7 @@ export default function AgentWhatsAppDialog({
 										trigger={
 											<button
 												type="button"
-												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-petrol-tint dark:bg-white/5 dark:hover:bg-white/10"
+												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
 												{discoveryOptions.find(
 													(option) => option.value === toolDiscoveryMode,
@@ -601,7 +599,7 @@ export default function AgentWhatsAppDialog({
 											checked={option.checked}
 											onCheckedChange={option.onChange}
 											disabled={option.disabled}
-											className="cursor-pointer data-[state=checked]:bg-petrol"
+											className="cursor-pointer data-[state=checked]:bg-foreground"
 										/>
 									</div>
 								))}

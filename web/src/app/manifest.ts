@@ -3,19 +3,19 @@ import type { MetadataRoute } from "next";
 const DEFAULT_APP_NAME = "Harnesst";
 const DEFAULT_ICONS: MetadataRoute.Manifest["icons"] = [
 	{
-		src: "/pwa-icon-192.png",
+		src: "/pwa-icon-192.png?v=2",
 		sizes: "192x192",
 		type: "image/png",
 		purpose: "any",
 	},
 	{
-		src: "/pwa-icon-512.png",
+		src: "/pwa-icon-512.png?v=2",
 		sizes: "512x512",
 		type: "image/png",
 		purpose: "any",
 	},
 	{
-		src: "/pwa-icon-512.png",
+		src: "/pwa-icon-maskable-512.png?v=2",
 		sizes: "512x512",
 		type: "image/png",
 		purpose: "maskable",
@@ -72,8 +72,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
 		start_url: "/",
 		scope: "/",
 		display: "standalone",
-		background_color: "#ffffff",
-		theme_color: "#16606e",
+		background_color: "#111111",
+		theme_color: "#111111",
 		orientation: "any",
 		categories: ["productivity", "utilities"],
 		icons,

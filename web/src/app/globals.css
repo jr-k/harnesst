@@ -18,136 +18,177 @@
 }
 
 /* ============================================================
- * Petrol Mono design system — tokens
- * Source of truth: design/README.md + design/Petrol Mono Design System.dc.html
+ * Harnesst design system — tokens
+ * Source of truth: harnesst-brand-kit/ (05-couleurs, 06-typographie).
  *
  * Two layers:
- *   1. Raw palette (--pm-*): the design-system values, defined once.
+ *   1. Raw palette (--hn-*): the brand values, defined once.
  *   2. Semantic tokens (shadcn/ui contract + app-specific): mapped onto
  *      the raw palette so components keep using the usual utilities
  *      (bg-background, text-muted-foreground, border-border, …).
  *
  * Tailwind utilities for design-specific roles are exposed via @theme
- * below (e.g. text-ink, text-petrol, bg-hover, border-hairline).
+ * below (e.g. text-ink, text-brand, bg-hover, border-hairline), plus the
+ * brand palette itself (bg-ocre, text-prune, …) for brand graphics.
+ *
+ * Brand rules: surfaces and text are neutral greys; filled CTAs are Ocre
+ * with Encre text (bg-primary); the accent (text-brand, border-brand, bg-brand-tint)
+ * is Ocre in both themes, its text darkened on light for contrast. The
+ * other spectrum tones are for graphics and data, never for text.
  * ============================================================ */
 
 :root {
+	/* --- Brand palette --- */
+	--hn-ocre: #e8a755;
+	--hn-miel: #f3d97b;
+	--hn-abricot: #e38f57;
+	--hn-accent: var(--hn-abricot); /* product accent, picked from the logo spectrum */
+	--hn-corail: #dc6c5a;
+	--hn-grenadine: #d65768;
+	--hn-framboise: #ca4f71;
+	--hn-prune: #9a3459;
+	--hn-encre: #14130e;
+	--hn-charbon: #221f19;
+	--hn-grege: #8f877b;
+	--hn-taupe: #645d53;
+	--hn-sable: #e9e0d2;
+	--hn-lin: #faf6ee;
+
 	/* --- Text ramp --- */
-	--pm-ink: #101820; /* text, primary buttons, dark panel bg */
-	--pm-body: #46545a; /* body / intro text */
-	--pm-subtle: #56646a; /* secondary text */
-	--pm-label: #6e7c80; /* labels, descriptions */
-	--pm-meta: #8a9aa0; /* placeholders, metadata */
-	--pm-faint: #a8b4b8; /* timestamps */
-	--pm-ghost: #c4ced0; /* chevrons, disabled */
+	--hn-ink: #0a0a0a; /* text */
+	--hn-body: #404040; /* body / intro text */
+	--hn-subtle: #525252; /* secondary text */
+	--hn-label: #737373; /* labels, descriptions */
+	--hn-meta: #8a8a8a; /* placeholders, metadata */
+	--hn-faint: #a3a3a3; /* timestamps */
+	--hn-ghost: #d4d4d4; /* chevrons, disabled */
 
 	/* --- Accent --- */
-	--pm-petrol: #16606e; /* the single accent: agent names, save/confirm, links */
-	--pm-petrol-chip: #e3eeee; /* teal-tinted chips */
-	--pm-petrol-tint: #edf3f3; /* active / selected tint */
-	--pm-petrol-ring: rgba(22, 96, 110, 0.1); /* focus ring fill */
+	--hn-brand: var(--hn-accent); /* selection, borders, focus, fills */
+	--hn-brand-text: #b05c28; /* accent darkened to stay readable as text on white */
+	--hn-brand-foreground: #ffffff;
+	--hn-brand-chip: #fbe3d3; /* accent-tinted chips */
+	--hn-brand-tint: #fdf1e9; /* active / selected tint */
+	--hn-brand-ring: rgba(227, 143, 87, 0.2); /* focus ring fill */
 
 	/* --- Surfaces --- */
-	--pm-canvas: #ffffff; /* app canvas */
-	--pm-marketing: #f6f8f8; /* marketing / login canvas */
-	--pm-sidebar: #fbfcfc;
-	--pm-hover: #f1f5f5; /* row hover, user bubble, code bg */
-	--pm-neutral-bg: #edf1f1; /* neutral badge bg */
+	--hn-canvas: #ffffff; /* app canvas */
+	--hn-card: #ffffff; /* cards, popovers, inputs */
+	--hn-marketing: #fafafa; /* marketing / login canvas */
+	--hn-sidebar: #fafafa;
+	--hn-hover: #f5f5f5; /* row hover, user bubble, code bg */
+	--hn-neutral-bg: #f0f0f0; /* neutral badge bg */
 
 	/* --- Borders --- */
-	--pm-hairline: #e9eeee; /* hairline dividers */
-	--pm-border-input: #dce4e4; /* inputs / buttons */
-	--pm-rail: #e2e8e8; /* rails (chain-of-thought, layout) */
-	--pm-border-hover: #b9cdd0; /* button border darken on hover */
+	--hn-hairline: #ebebeb; /* hairline dividers */
+	--hn-border-input: #e5e5e5; /* inputs / buttons */
+	--hn-rail: #e5e5e5; /* rails (chain-of-thought, layout) */
+	--hn-border-hover: #d4d4d4; /* button border darken on hover */
 
 	/* --- Data --- */
-	--pm-sparkline: #b9d6db;
+	--hn-sparkline: #f0c98f;
 
 	/* --- Status --- */
-	--pm-success: #1e7a56;
-	--pm-success-bg: #e1f3ec;
-	--pm-warning: #b07a2a;
-	--pm-warning-bg: #fbf3e2;
+	--hn-success: #2f7a4f;
+	--hn-success-bg: #e6f1e4;
+	--hn-warning: #a8662c;
+	--hn-warning-bg: #fbefd9;
 
 	/* --- Dark panel (landing terminal, editor test console, login showcase) --- */
-	--pm-panel: #101820;
-	--pm-panel-card: rgba(255, 255, 255, 0.04);
-	--pm-panel-border: rgba(255, 255, 255, 0.08);
-	--pm-panel-border-strong: rgba(255, 255, 255, 0.1);
-	--pm-panel-terminal: #9fd6cb; /* terminal text */
-	--pm-panel-dim: #5a6e74; /* dim terminal text */
-	--pm-panel-success: #7bc7a9;
-	--pm-panel-attention: #e8a085; /* approval cards on dark */
-	--pm-panel-body: #c9d4d6; /* body text on dark */
-	--pm-panel-button: #e6edee; /* primary button fill on dark */
-	--pm-panel-grid: rgba(159, 214, 203, 0.05); /* 40px grid overlay lines */
+	--hn-panel: #111111;
+	--hn-panel-card: rgba(255, 255, 255, 0.04);
+	--hn-panel-border: rgba(255, 255, 255, 0.08);
+	--hn-panel-border-strong: rgba(255, 255, 255, 0.12);
+	--hn-panel-terminal: var(--hn-accent); /* accent text on dark */
+	--hn-panel-dim: #8a8a8a; /* dim text on dark */
+	--hn-panel-success: #9cc994;
+	--hn-panel-attention: var(--hn-abricot); /* approval cards on dark */
+	--hn-panel-body: #d4d4d4; /* body text on dark */
+	--hn-panel-button: #fafafa; /* light fill on dark */
+	--hn-panel-grid: rgba(255, 255, 255, 0.04); /* 40px grid overlay lines */
 
 	/* --- Agent pastels (avatar tiles ONLY) --- */
-	--pm-pastel-mint: #d0f5ea;
-	--pm-pastel-lilac: #e4dfff;
-	--pm-pastel-peach: #ffe0d9;
-	--pm-pastel-lemon: #fff5cc;
-	--pm-pastel-sky: #d6eaff;
-	--pm-pastel-rose: #fbe3ee;
+	--hn-pastel-mint: #d0f5ea;
+	--hn-pastel-lilac: #e4dfff;
+	--hn-pastel-peach: #ffe0d9;
+	--hn-pastel-lemon: #fff5cc;
+	--hn-pastel-sky: #d6eaff;
+	--hn-pastel-rose: #fbe3ee;
 }
 
 @theme inline {
 	/* --- Fonts --- */
-	--font-display: var(--font-space-grotesk), sans-serif;
-	--font-sans: var(--font-hanken-grotesk), -apple-system, BlinkMacSystemFont,
+	--font-display: var(--font-inter-tight), system-ui, sans-serif;
+	--font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
 		"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	--font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo,
+	--font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
 		monospace;
 	/* Legacy aliases (pre-redesign `font-primary` etc. utilities). Runtime
 	   var() aliases for components live on body below — `@theme inline`
 	   inlines values into generated utilities and emits NO custom
 	   properties, so raw `var(--font-…)` references can't resolve from here. */
-	--font-primary: var(--font-hanken-grotesk), -apple-system, BlinkMacSystemFont,
-		"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	--font-secondary: var(--font-hanken-grotesk), -apple-system,
+	--font-primary: var(--font-inter), system-ui, -apple-system,
 		BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	--font-noto: var(--font-hanken-grotesk), -apple-system, BlinkMacSystemFont,
+	--font-secondary: var(--font-inter), system-ui, -apple-system,
+		BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--font-noto: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
 		"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-	/* --- Petrol Mono utilities (text-ink, bg-hover, border-hairline, …) --- */
-	--color-ink: var(--pm-ink);
-	--color-body: var(--pm-body);
-	--color-subtle: var(--pm-subtle);
-	--color-label: var(--pm-label);
-	--color-meta: var(--pm-meta);
-	--color-faint: var(--pm-faint);
-	--color-ghost: var(--pm-ghost);
-	--color-petrol: var(--pm-petrol);
-	--color-petrol-chip: var(--pm-petrol-chip);
-	--color-petrol-tint: var(--pm-petrol-tint);
-	--color-canvas: var(--pm-canvas);
-	--color-marketing: var(--pm-marketing);
-	--color-hover: var(--pm-hover);
-	--color-neutral-bg: var(--pm-neutral-bg);
-	--color-hairline: var(--pm-hairline);
-	--color-rail: var(--pm-rail);
-	--color-border-hover: var(--pm-border-hover);
-	--color-sparkline: var(--pm-sparkline);
-	--color-success: var(--pm-success);
-	--color-success-bg: var(--pm-success-bg);
-	--color-warning: var(--pm-warning);
-	--color-warning-bg: var(--pm-warning-bg);
-	--color-panel: var(--pm-panel);
-	--color-panel-card: var(--pm-panel-card);
-	--color-panel-border: var(--pm-panel-border);
-	--color-panel-border-strong: var(--pm-panel-border-strong);
-	--color-panel-terminal: var(--pm-panel-terminal);
-	--color-panel-dim: var(--pm-panel-dim);
-	--color-panel-success: var(--pm-panel-success);
-	--color-panel-attention: var(--pm-panel-attention);
-	--color-panel-body: var(--pm-panel-body);
-	--color-panel-button: var(--pm-panel-button);
-	--color-pastel-mint: var(--pm-pastel-mint);
-	--color-pastel-lilac: var(--pm-pastel-lilac);
-	--color-pastel-peach: var(--pm-pastel-peach);
-	--color-pastel-lemon: var(--pm-pastel-lemon);
-	--color-pastel-sky: var(--pm-pastel-sky);
-	--color-pastel-rose: var(--pm-pastel-rose);
+	/* --- Brand palette utilities (bg-ocre, text-prune, …) --- */
+	--color-ocre: var(--hn-ocre);
+	--color-miel: var(--hn-miel);
+	--color-abricot: var(--hn-abricot);
+	--color-corail: var(--hn-corail);
+	--color-grenadine: var(--hn-grenadine);
+	--color-framboise: var(--hn-framboise);
+	--color-prune: var(--hn-prune);
+	--color-encre: var(--hn-encre);
+	--color-charbon: var(--hn-charbon);
+	--color-grege: var(--hn-grege);
+	--color-taupe: var(--hn-taupe);
+	--color-sable: var(--hn-sable);
+	--color-lin: var(--hn-lin);
+
+	/* --- Role utilities (text-ink, bg-hover, border-hairline, …) --- */
+	--color-ink: var(--hn-ink);
+	--color-body: var(--hn-body);
+	--color-subtle: var(--hn-subtle);
+	--color-label: var(--hn-label);
+	--color-meta: var(--hn-meta);
+	--color-faint: var(--hn-faint);
+	--color-ghost: var(--hn-ghost);
+	--color-brand: var(--hn-brand);
+	--color-brand-foreground: var(--hn-brand-foreground);
+	--color-brand-chip: var(--hn-brand-chip);
+	--color-brand-tint: var(--hn-brand-tint);
+	--color-canvas: var(--hn-canvas);
+	--color-marketing: var(--hn-marketing);
+	--color-hover: var(--hn-hover);
+	--color-neutral-bg: var(--hn-neutral-bg);
+	--color-hairline: var(--hn-hairline);
+	--color-rail: var(--hn-rail);
+	--color-border-hover: var(--hn-border-hover);
+	--color-sparkline: var(--hn-sparkline);
+	--color-success: var(--hn-success);
+	--color-success-bg: var(--hn-success-bg);
+	--color-warning: var(--hn-warning);
+	--color-warning-bg: var(--hn-warning-bg);
+	--color-panel: var(--hn-panel);
+	--color-panel-card: var(--hn-panel-card);
+	--color-panel-border: var(--hn-panel-border);
+	--color-panel-border-strong: var(--hn-panel-border-strong);
+	--color-panel-terminal: var(--hn-panel-terminal);
+	--color-panel-dim: var(--hn-panel-dim);
+	--color-panel-success: var(--hn-panel-success);
+	--color-panel-attention: var(--hn-panel-attention);
+	--color-panel-body: var(--hn-panel-body);
+	--color-panel-button: var(--hn-panel-button);
+	--color-pastel-mint: var(--hn-pastel-mint);
+	--color-pastel-lilac: var(--hn-pastel-lilac);
+	--color-pastel-peach: var(--hn-pastel-peach);
+	--color-pastel-lemon: var(--hn-pastel-lemon);
+	--color-pastel-sky: var(--hn-pastel-sky);
+	--color-pastel-rose: var(--hn-pastel-rose);
 
 	/* --- shadcn/ui contract --- */
 	--color-background: var(--background);
@@ -195,9 +236,9 @@
 	--radius-xl: calc(var(--radius) + 6px);
 
 	/* --- Shadows (depth comes from borders — almost none) --- */
-	--shadow-raised: 0 1px 2px rgba(10, 25, 30, 0.04);
-	--shadow-composer: 0 8px 24px -12px rgba(10, 25, 30, 0.08);
-	--shadow-submit: 0 4px 12px -4px rgba(22, 96, 110, 0.4);
+	--shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-composer: 0 8px 24px -12px rgba(0, 0, 0, 0.1);
+	--shadow-submit: 0 4px 12px -4px rgba(227, 143, 87, 0.55);
 
 	--animate-collapsible-down: collapsible-down 0.3s ease-out;
 	--animate-collapsible-up: collapsible-up 0.3s ease-in;
@@ -206,100 +247,113 @@
 
 :root {
 	--radius: 0.625rem; /* lg 10px containers · md 8px inputs · sm 6px chips */
-	--background: var(--pm-canvas);
-	--foreground: var(--pm-ink);
-	--surface: var(--pm-marketing);
-	--card: var(--pm-canvas);
-	--card-foreground: var(--pm-ink);
-	--popover: var(--pm-canvas);
-	--popover-foreground: var(--pm-ink);
-	--primary: var(--pm-ink);
+	--background: var(--hn-canvas);
+	--foreground: var(--hn-ink);
+	--surface: var(--hn-marketing);
+	--card: var(--hn-card);
+	--card-foreground: var(--hn-ink);
+	--popover: var(--hn-card);
+	--popover-foreground: var(--hn-ink);
+	--primary: var(--hn-accent);
 	--primary-foreground: #ffffff;
-	--secondary: var(--pm-hover);
-	--secondary-foreground: var(--pm-ink);
-	--muted: var(--pm-hover);
-	--muted-foreground: var(--pm-label);
-	--accent: var(--pm-hover);
-	--accent-foreground: var(--pm-ink);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: var(--pm-hairline);
-	--input: var(--pm-border-input);
-	--ring: var(--pm-petrol);
-	--chart-1: var(--pm-petrol);
-	--chart-2: var(--pm-sparkline);
-	--chart-3: var(--pm-success);
-	--chart-4: var(--pm-warning);
-	--chart-5: var(--pm-meta);
-	--sidebar: var(--pm-sidebar);
-	--sidebar-foreground: var(--pm-ink);
-	--sidebar-primary: var(--pm-petrol);
-	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: var(--pm-petrol-tint);
-	--sidebar-accent-foreground: var(--pm-ink);
-	--sidebar-border: var(--pm-hairline);
-	--sidebar-ring: var(--pm-petrol);
-	--sidebar-muted: var(--pm-label);
-	--sidebar-muted-highlight: var(--pm-meta);
-	--sidebar-hover: var(--pm-hover);
-	--sidebar-active-icon: var(--pm-petrol);
-	--sidebar-section-label: var(--pm-faint);
+	--secondary: var(--hn-hover);
+	--secondary-foreground: var(--hn-ink);
+	--muted: var(--hn-hover);
+	--muted-foreground: var(--hn-label);
+	--accent: var(--hn-hover);
+	--accent-foreground: var(--hn-ink);
+	--destructive: #b83a3a;
+	--border: var(--hn-hairline);
+	--input: var(--hn-border-input);
+	--ring: var(--hn-brand);
+	--chart-1: var(--hn-accent);
+	--chart-2: var(--hn-corail);
+	--chart-3: var(--hn-framboise);
+	--chart-4: var(--hn-miel);
+	--chart-5: var(--hn-prune);
+	--sidebar: var(--hn-sidebar);
+	--sidebar-foreground: var(--hn-ink);
+	--sidebar-primary: var(--hn-brand);
+	--sidebar-primary-foreground: var(--hn-brand-foreground);
+	--sidebar-accent: #efefef;
+	--sidebar-accent-foreground: var(--hn-ink);
+	--sidebar-border: var(--hn-hairline);
+	--sidebar-ring: var(--hn-brand);
+	--sidebar-muted: #525252;
+	--sidebar-muted-highlight: var(--hn-meta);
+	--sidebar-hover: #f2f2f2;
+	--sidebar-active-icon: var(--hn-ink);
+	--sidebar-section-label: var(--hn-meta);
 }
 
-/* Petrol Mono is light-first; this dark theme is a provisional mapping
- * derived from the design's dark panel until a full dark spec exists. */
+/* Dark theme: pure black page, neutral grey surfaces, Ocre accents. */
 .dark {
-	/* Raw border utilities must follow the dark surface palette too. */
-	--pm-hairline: var(--pm-panel-border);
-	--pm-border-input: var(--pm-panel-border-strong);
-	--pm-rail: rgba(255, 255, 255, 0.08);
-	--pm-border-hover: rgba(255, 255, 255, 0.2);
-	--pm-hover: rgba(255, 255, 255, 0.05);
-	--pm-warning: #e9b96e;
-	--pm-warning-bg: rgba(233, 185, 110, 0.12);
-	--background: var(--pm-panel);
-	--foreground: var(--pm-panel-button);
-	--surface: #0c1318;
-	--card: #16222b;
-	--card-foreground: var(--pm-panel-button);
-	--popover: #16222b;
-	--popover-foreground: var(--pm-panel-button);
-	--primary: var(--pm-panel-button);
-	--primary-foreground: var(--pm-ink);
-	--secondary: #1c2830;
-	--secondary-foreground: var(--pm-panel-button);
-	--muted: #1c2830;
-	--muted-foreground: var(--pm-meta);
-	--accent: #1c2830;
-	--accent-foreground: var(--pm-panel-button);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: var(--pm-panel-border);
-	--input: var(--pm-panel-border-strong);
-	--ring: var(--pm-panel-terminal);
-	--chart-1: var(--pm-panel-terminal);
-	--chart-2: var(--pm-sparkline);
-	--chart-3: var(--pm-panel-success);
-	--chart-4: var(--pm-panel-attention);
-	--chart-5: var(--pm-panel-dim);
-	--sidebar: #0c1318;
-	--sidebar-foreground: var(--pm-panel-body);
-	--sidebar-primary: var(--pm-panel-terminal);
-	--sidebar-primary-foreground: var(--pm-ink);
-	--sidebar-accent: #1c2830;
-	--sidebar-accent-foreground: var(--pm-panel-button);
-	--sidebar-border: var(--pm-panel-border);
-	--sidebar-ring: var(--pm-panel-terminal);
-	--sidebar-muted: var(--pm-panel-dim);
-	--sidebar-muted-highlight: var(--pm-meta);
-	--sidebar-hover: #141e26;
-	--sidebar-active-icon: var(--pm-panel-terminal);
-	--sidebar-section-label: var(--pm-panel-dim);
+	/* Raw tokens that utilities read directly must follow the dark palette. */
+	--hn-brand: var(--hn-accent);
+	--hn-brand-foreground: var(--hn-encre);
+	--hn-brand-chip: rgba(227, 143, 87, 0.16);
+	--hn-brand-tint: rgba(227, 143, 87, 0.1);
+	--hn-brand-ring: rgba(227, 143, 87, 0.16);
+	--hn-body: var(--hn-panel-body);
+	--hn-subtle: #b5b5b5;
+	--hn-label: #a1a1a1;
+	--hn-meta: #8a8a8a;
+	--hn-faint: #6b6b6b;
+	--hn-ghost: #4d4d4d;
+	--hn-hairline: var(--hn-panel-border);
+	--hn-border-input: var(--hn-panel-border-strong);
+	--hn-rail: rgba(255, 255, 255, 0.08);
+	--hn-border-hover: rgba(255, 255, 255, 0.2);
+	--hn-hover: rgba(255, 255, 255, 0.05);
+	--hn-success: #9cc994;
+	--hn-success-bg: rgba(156, 201, 148, 0.12);
+	--hn-warning: #f0c27a;
+	--hn-warning-bg: rgba(240, 194, 122, 0.12);
+	--background: #000000;
+	--foreground: #fafafa;
+	--surface: #000000;
+	--card: #111111;
+	--card-foreground: #fafafa;
+	--popover: #141414;
+	--popover-foreground: #fafafa;
+	--primary: var(--hn-accent);
+	--primary-foreground: var(--hn-encre);
+	--secondary: #1a1a1a;
+	--secondary-foreground: #fafafa;
+	--muted: #1a1a1a;
+	--muted-foreground: #8a8a8a;
+	--accent: #1a1a1a;
+	--accent-foreground: #fafafa;
+	--destructive: #e0796b;
+	--border: var(--hn-panel-border);
+	--input: var(--hn-panel-border-strong);
+	--ring: var(--hn-accent);
+	--chart-1: var(--hn-accent);
+	--chart-2: var(--hn-corail);
+	--chart-3: var(--hn-framboise);
+	--chart-4: var(--hn-miel);
+	--chart-5: var(--hn-grenadine);
+	--sidebar: #000000;
+	--sidebar-foreground: #fafafa;
+	--sidebar-primary: var(--hn-accent);
+	--sidebar-primary-foreground: var(--hn-encre);
+	--sidebar-accent: #1a1a1a;
+	--sidebar-accent-foreground: #fafafa;
+	--sidebar-border: var(--hn-panel-border);
+	--sidebar-ring: var(--hn-accent);
+	--sidebar-muted: #a1a1a1;
+	--sidebar-muted-highlight: #8a8a8a;
+	--sidebar-hover: #111111;
+	--sidebar-active-icon: #fafafa;
+	--sidebar-section-label: #8a8a8a;
 }
 
-/* Keep accent text and link-like hover states readable on dark surfaces.
- * Explicit dark text utilities remain authoritative for intentional exceptions. */
-.dark .text-petrol:not([class*="dark:text-"]),
-.dark [class~="hover:text-petrol"]:hover:not([class*="dark:hover:text-"]) {
-	color: var(--pm-panel-terminal);
+/* Ocre is too light for text on white: accent text uses its darkened
+ * shade in light mode. Fills, borders and tints keep the true Ocre. */
+:root:not(.dark) [class~="text-brand"],
+:root:not(.dark) [class~="hover:text-brand"]:hover,
+:root:not(.dark) .group:hover [class~="group-hover:text-brand"] {
+	color: var(--hn-brand-text);
 }
 
 @keyframes collapsible-down {
@@ -371,6 +425,23 @@
 	}
 }
 
+/* Shifts a wave group by exactly one period (the auth-art viewBox width), so the loop is seamless. */
+@keyframes auth-wave {
+	to {
+		transform: translateX(-1200px);
+	}
+}
+
+.auth-wave {
+	animation: auth-wave var(--auth-wave-duration, 48s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.auth-wave {
+		animation: none;
+	}
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
@@ -384,9 +455,9 @@
 		   :root / @theme inline) because the next/font variables they chain
 		   to are class-scoped to <body>, and `@theme inline` emits no custom
 		   properties at all. */
-		--font-dm-sans: var(--font-hanken-grotesk), -apple-system,
+		--font-dm-sans: var(--font-inter), system-ui, -apple-system,
 			BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-		--font-jakarta-sans: var(--font-hanken-grotesk), -apple-system,
+		--font-jakarta-sans: var(--font-inter-tight), system-ui, -apple-system,
 			BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	}
 }

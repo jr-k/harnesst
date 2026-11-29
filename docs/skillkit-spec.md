@@ -1,4 +1,4 @@
-# skillkit — Agent Skills from git, inside harnesst
+# skillkit — Agent Skills from git, inside Harnesst
 
 **Status:** implemented 2026-09-17 in `backend/skillkit/` (v0: `LocalSource`,
 `ArchiveSource`, `GitHubSource`, `GitLabSource`; the `dulwich` `GitSource`
@@ -379,7 +379,7 @@ types because the app must not tell them apart by matching strings.
 `validate --strict` and `check` are the intended CI gate for the company skills
 repository; they exit non-zero on errors (and on warnings with `--strict`).
 
-## 17. How harnesst consumes it
+## 17. How Harnesst consumes it
 
 ### One repository for all company skills — yes
 

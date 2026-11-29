@@ -37,7 +37,7 @@ function DialogOverlay({
 		<DialogPrimitive.Overlay
 			data-slot="dialog-overlay"
 			className={cn(
-				"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-[rgba(10,25,30,0.45)]",
+				"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/40 dark:bg-black/60",
 				className
 			)}
 			{...props}
@@ -59,7 +59,7 @@ function DialogContent({
 			<DialogPrimitive.Content
 				data-slot="dialog-content"
 				className={cn(
-					"bg-canvas dark:bg-card data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2 fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-5 overflow-x-hidden! overflow-y-auto! overscroll-contain rounded-[14px] border border-hairline p-6 shadow-[0_24px_64px_-16px_rgba(10,25,30,0.28)] duration-200 sm:max-w-[480px] [&>*]:min-w-0",
+					"bg-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2 fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-5 overflow-x-hidden! overflow-y-auto! overscroll-contain rounded-xl border border-border p-6 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.25)] duration-200 sm:max-w-[480px] [&>*]:min-w-0",
 					className
 				)}
 				{...props}
@@ -110,7 +110,7 @@ function DialogTitle({
 		<DialogPrimitive.Title
 			data-slot="dialog-title"
 			className={cn(
-				"text-[16px] leading-snug font-bold text-ink dark:text-panel-button",
+				"text-[15px] leading-snug font-semibold text-ink dark:text-panel-button",
 				className
 			)}
 			{...props}
@@ -135,16 +135,16 @@ function DialogDescription({
 }
 
 const dialogButtonVariants = cva(
-	"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[7px] px-[18px] py-2 text-[13px] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+	"inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[13px] font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50",
 	{
 		variants: {
 			variant: {
 				primary:
-					"bg-petrol text-white transition-opacity hover:opacity-90",
+					"bg-foreground text-background hover:bg-foreground/90",
 				outline:
-					"border border-input text-ink transition-colors hover:border-border-hover dark:text-panel-button dark:hover:border-white/30",
+					"border border-input bg-card text-ink shadow-raised hover:bg-hover dark:bg-white/[0.03] dark:text-panel-button dark:hover:bg-white/[0.06]",
 				destructive:
-					"bg-[#B04A3A] text-white transition-opacity hover:opacity-90",
+					"bg-[#B04A3A] text-white hover:bg-[#B04A3A]/90",
 			},
 		},
 		defaultVariants: {
@@ -153,7 +153,7 @@ const dialogButtonVariants = cva(
 	},
 );
 
-/** Footer action for dialogs: outline Cancel + petrol primary; destructive
+/** Footer action for dialogs: outline Cancel + brand primary; destructive
  * confirms are a #B04A3A fill (spec: never a bare red text button). */
 function DialogButton({
 	className,

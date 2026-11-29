@@ -84,7 +84,7 @@ export default function TimezonePicker({
 				<DropdownMenuPrimitive.Content
 					align="start"
 					sideOffset={6}
-					className="z-50 w-[var(--radix-dropdown-menu-trigger-width)] min-w-[280px] overflow-hidden rounded-[10px] border border-hairline bg-canvas shadow-[0_12px_32px_-12px_rgba(10,25,30,0.18)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
+					className="z-50 w-[var(--radix-dropdown-menu-trigger-width)] min-w-[280px] overflow-hidden rounded-[10px] border border-hairline bg-canvas shadow-[0_12px_32px_-12px_rgba(0,0,0,0.18)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
 				>
 					<div className="border-b border-hairline p-2 dark:border-white/10">
 						<div className="flex h-9 items-center gap-2 rounded-md bg-sidebar px-2.5 dark:bg-white/5">
@@ -126,7 +126,7 @@ export default function TimezonePicker({
 								<span className="truncate">{timezone}</span>
 								{timezone === value && (
 									<Check
-										className="ml-auto size-3.5 shrink-0 text-petrol dark:text-panel-terminal"
+										className="ml-auto size-3.5 shrink-0 text-brand dark:text-panel-terminal"
 										strokeWidth={3}
 									/>
 								)}

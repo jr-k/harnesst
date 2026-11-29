@@ -12,7 +12,6 @@ import {
 	Pencil,
 	Plus,
 	Search,
-	Sparkles,
 	Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -42,7 +41,7 @@ import type {
 } from "@/types/memories";
 
 const inputClass =
-	"w-full rounded-[8px] border border-input bg-card px-3 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-petrol";
+	"w-full rounded-[8px] border border-input bg-card px-3 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-foreground/40";
 const iconButtonClass =
 	"flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-default disabled:opacity-35 dark:hover:bg-white/5";
 
@@ -432,10 +431,7 @@ export default function ProfileMemories() {
 			</div>
 
 			<section className="overflow-hidden rounded-[12px] border border-border bg-card">
-				<div className="flex items-start gap-3 border-b border-border bg-[linear-gradient(135deg,rgba(22,95,104,0.08),transparent_65%)] p-5 dark:bg-[linear-gradient(135deg,rgba(102,192,199,0.09),transparent_65%)]">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-petrol/20 bg-white/80 text-petrol dark:bg-white/5 dark:text-panel-terminal">
-						<Sparkles className="size-4" />
-					</span>
+				<div className="flex items-start gap-3 border-b border-border bg-[linear-gradient(135deg,rgba(0,0,0,0.025),transparent_65%)] p-5 dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_65%)]">
 					<div className="min-w-0 flex-1">
 						<p className="text-[13px] font-semibold text-foreground">
 							Automatic capture
@@ -457,7 +453,7 @@ export default function ProfileMemories() {
 					/>
 				</div>
 				<div className="flex items-center gap-2 px-5 py-3 text-[11px] text-meta">
-					<Brain className="size-3.5 text-petrol dark:text-panel-terminal" />
+					<Brain className="size-3.5 text-meta dark:text-panel-dim" />
 					Memories are account-wide and can always be edited here.
 				</div>
 			</section>
@@ -520,7 +516,7 @@ export default function ProfileMemories() {
 								content: "",
 							});
 						}}
-						className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-primary px-3.5 py-2.5 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
+						className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-2.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
 					>
 						<Plus className="size-3.5" />
 						Memory
@@ -585,7 +581,7 @@ export default function ProfileMemories() {
 											<ChevronDown
 												className={`size-3.5 shrink-0 text-meta transition-transform ${open ? "" : "-rotate-90"}`}
 											/>
-											<FolderOpen className="size-3.5 shrink-0 text-petrol dark:text-panel-terminal" />
+											<FolderOpen className="size-3.5 shrink-0 text-meta dark:text-panel-dim" />
 											<span className="truncate text-[13px] font-semibold text-foreground">
 												{category.name}
 											</span>
@@ -679,7 +675,7 @@ export default function ProfileMemories() {
 																<span
 																	className={`rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${
 																		memory.source === "assistant"
-																			? "bg-petrol/10 text-petrol dark:text-panel-terminal"
+																			? "bg-hover text-foreground dark:text-foreground"
 																			: "bg-hover text-meta dark:bg-white/5"
 																	}`}
 																>

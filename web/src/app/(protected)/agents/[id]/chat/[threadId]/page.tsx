@@ -836,7 +836,7 @@ const ChatPage = () => {
                   onClick={() => {
                     void updateCompletion(!completed);
                   }}
-                  className="flex size-10 shrink-0 touch-manipulation cursor-pointer items-center justify-center rounded-[8px] bg-petrol text-white shadow-raised transition-[background-color,transform] hover:bg-petrol/90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-white dark:text-ink dark:hover:bg-white/90"
+                  className="flex size-10 shrink-0 touch-manipulation cursor-pointer items-center justify-center rounded-[8px] bg-foreground text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {completionSaving ? (
                     <LoaderCircle className="size-4 animate-spin" />
@@ -860,7 +860,7 @@ const ChatPage = () => {
                       }}
                       className={`flex h-11 touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-[7px] text-[14px] font-semibold transition-[background-color,color,box-shadow,transform] active:scale-[0.98] disabled:cursor-wait disabled:opacity-45 ${
                         !isUnread
-                          ? "bg-petrol text-white shadow-raised dark:bg-white dark:text-ink"
+                          ? "bg-foreground text-background shadow-raised"
                           : "text-sidebar-muted hover:bg-card/70 hover:text-sidebar-foreground"
                       }`}
                     >
@@ -880,7 +880,7 @@ const ChatPage = () => {
                       }}
                       className={`flex h-11 touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-[7px] text-[14px] font-semibold transition-[background-color,color,box-shadow,transform] active:scale-[0.98] disabled:cursor-wait disabled:opacity-45 ${
                         isUnread
-                          ? "bg-petrol text-white shadow-raised dark:bg-white dark:text-ink"
+                          ? "bg-foreground text-background shadow-raised"
                           : "text-sidebar-muted hover:bg-card/70 hover:text-sidebar-foreground"
                       }`}
                     >

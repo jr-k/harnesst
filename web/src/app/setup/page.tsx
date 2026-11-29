@@ -63,7 +63,7 @@ export default function SetupPage() {
 			footer={
 				<>
 					You&apos;ll be able to{" "}
-					<span className="font-semibold text-petrol">invite your team</span>{" "}
+					<span className="font-semibold text-foreground">invite your team</span>{" "}
 					once you&apos;re in
 				</>
 			}
@@ -124,7 +124,7 @@ export default function SetupPage() {
 				</AuthField>
 
 				<AuthSubmitButton disabled={isLoading}>
-					{isLoading ? "Creating account…" : "Create admin account →"}
+					{isLoading ? "Creating account…" : "Create admin account"}
 				</AuthSubmitButton>
 			</form>
 		</AuthShell>

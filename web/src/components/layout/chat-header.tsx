@@ -64,11 +64,11 @@ import { useEdgeSwipe } from "@/hooks/use-edge-swipe";
 import { Switch } from "@/components/ui/switch";
 import type { WebPushState } from "@/types/web-push";
 
-/** Round, icon-only header action; `active` tints it petrol. */
+/** Round, icon-only header action; `active` tints it brand. */
 export function headerIconButtonClass(active = false): string {
 	return `relative flex size-[30px] shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
 		active
-			? "border-petrol/25 bg-petrol/8 text-petrol hover:bg-petrol/12 dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal"
+			? "border-border bg-hover text-foreground hover:bg-hover dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground"
 			: "border-border bg-card text-meta hover:bg-hover hover:text-foreground dark:bg-white/5"
 	}`;
 }
@@ -92,7 +92,7 @@ export function HeaderTip({
 			<TooltipContent
 				side="bottom"
 				sideOffset={8}
-				className="max-w-[260px] rounded-[9px] px-3 py-2 text-left shadow-[0_10px_30px_rgba(12,20,17,0.22)]"
+				className="max-w-[260px] rounded-[9px] px-3 py-2 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
 			>
 				<span className="block text-[12px] font-semibold leading-4">{label}</span>
 				{hint && (
@@ -212,7 +212,7 @@ function ModelCostPill() {
 		<span
 			tabIndex={0}
 			aria-label={showCost ? `Model ${name}, cost ${costLabel}` : `Model ${name}`}
-			className={`hidden h-[30px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border bg-white text-[13px] font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 md:flex dark:bg-white/5 ${
+			className={`hidden h-[30px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border bg-white text-[13px] font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40 md:flex dark:bg-white/5 ${
 				showCost ? "pl-2 pr-3" : "w-[30px] justify-center"
 			}`}
 		>
@@ -331,7 +331,7 @@ function ProjectGlyph({
 			{emoji}
 		</span>
 	) : (
-		<Folder className={`shrink-0 text-petrol dark:text-panel-terminal ${className ?? ""}`} />
+		<Folder className={`shrink-0 text-foreground dark:text-foreground ${className ?? ""}`} />
 	);
 }
 
@@ -358,7 +358,7 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					<Link
 						href={project.href}
 						aria-label={`Open project ${label}`}
-						className="flex min-w-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:border-petrol/30 hover:text-petrol focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal"
+						className="flex min-w-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:border-border hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal"
 					>
 						<ProjectGlyph emoji={project.emoji} className="size-3.5" />
 						<span className="truncate">{project.name}</span>
@@ -444,7 +444,7 @@ export function ChatMobileTitleRow({
 						close();
 						onRename();
 					}}
-					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-petrol px-3.5 text-[14px] font-semibold text-white shadow-raised transition-[background-color,transform] hover:bg-petrol/90 active:scale-[0.98] dark:bg-white dark:text-ink dark:hover:bg-white/90"
+					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
 				>
 					Rename
 				</button>
@@ -492,7 +492,7 @@ export function ChatMobileProjectRow({ onMove }: { onMove: () => void }) {
 						close();
 						onMove();
 					}}
-					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-petrol px-3.5 text-[14px] font-semibold text-white shadow-raised transition-[background-color,transform] hover:bg-petrol/90 active:scale-[0.98] dark:bg-white dark:text-ink dark:hover:bg-white/90"
+					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
 				>
 					Move
 				</button>
@@ -616,7 +616,7 @@ export function ChatMemoryToggle({
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
 				enabled
-					? "border-petrol/25 bg-petrol/8 text-petrol dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal"
+					? "border-primary bg-primary text-primary-foreground dark:border-foreground dark:bg-foreground dark:text-background"
 					: "border-border bg-card text-meta dark:bg-white/5"
 			}`}
 		>
@@ -636,7 +636,7 @@ export function ChatMemoryToggle({
 					onClick={() => {
 						onChange(!enabled);
 					}}
-					className="flex h-full w-[30px] cursor-pointer items-center justify-center transition-colors hover:bg-black/5 hover:text-foreground disabled:cursor-default disabled:opacity-45 dark:hover:bg-white/5"
+					className={`flex h-full w-[30px] cursor-pointer items-center justify-center transition-colors hover:bg-current/10 disabled:cursor-default disabled:opacity-45 ${enabled ? "" : "hover:text-foreground"}`}
 				>
 					{saving ? (
 						<LoaderCircle className="size-3.5 animate-spin" />
@@ -649,7 +649,7 @@ export function ChatMemoryToggle({
 				<Link
 					href="/settings?tab=profile&section=memories"
 					aria-label="Open memory settings"
-					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none dark:hover:bg-white/5"
+					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-current/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
 				>
 					<Settings2 className="size-3" />
 				</Link>
@@ -720,7 +720,7 @@ export function ChatNotificationsToggle({
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
 				enabled
-					? "border-petrol/25 bg-petrol/8 text-petrol dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal"
+					? "border-primary bg-primary text-primary-foreground dark:border-foreground dark:bg-foreground dark:text-background"
 					: "border-border bg-card text-meta dark:bg-white/5"
 			}`}
 		>
@@ -734,7 +734,7 @@ export function ChatNotificationsToggle({
 					onClick={() => {
 						void setEnabled(!enabled);
 					}}
-					className="flex h-full w-[30px] cursor-pointer items-center justify-center transition-colors hover:bg-black/5 hover:text-foreground disabled:cursor-wait disabled:opacity-45 dark:hover:bg-white/5"
+					className={`flex h-full w-[30px] cursor-pointer items-center justify-center transition-colors hover:bg-current/10 disabled:cursor-wait disabled:opacity-45 ${enabled ? "" : "hover:text-foreground"}`}
 				>
 					{saving ? (
 						<LoaderCircle className="size-3.5 animate-spin" />
@@ -749,7 +749,7 @@ export function ChatNotificationsToggle({
 				<Link
 					href="/settings?tab=profile&section=preferences"
 					aria-label="Default for new conversations"
-					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none dark:hover:bg-white/5"
+					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-current/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
 				>
 					<Settings2 className="size-3" />
 				</Link>
@@ -800,7 +800,7 @@ function HeaderBar({
 }
 
 /**
- * Petrol Mono chat header (design 8a): 56px, centered round avatar +
+ * Harnesst chat header (design 8a): 56px, centered round avatar +
  * agent name, hairline bottom border like the other page top bars. The agent
  * name leads to the agent's page, gated on `editor` there (the gate opens a
  * "No access" dialog when the viewer is too weak).
@@ -823,13 +823,32 @@ export function ChatHeader() {
 		return (
 			<HeaderBar className="text-[14px]">
 				<ProjectCrumb />
-				<div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-petrol-tint dark:bg-white/10">
-					<AlarmClock className="size-3.5 text-petrol dark:text-panel-terminal" />
-				</div>
+				{agentName ? (
+					<span
+						title={`${agentName} / Started by a trigger`}
+						className="relative flex shrink-0"
+					>
+						<AgentAvatar
+							agentId={agentId}
+							name={agentName}
+							imageRevision={agentImageRevision}
+							color={agentColor}
+							emoji={agentEmoji}
+							size="xs"
+						/>
+						<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-foreground ring-2 ring-background">
+							<AlarmClock className="size-[9px]" strokeWidth={2.75} />
+						</span>
+					</span>
+				) : (
+					<div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-hover dark:bg-white/10">
+						<AlarmClock className="size-3.5 text-foreground" />
+					</div>
+				)}
 				{triggerId ? (
 					<Link
 						href={`/triggers/${triggerId}`}
-						className="min-w-0 cursor-pointer truncate rounded-sm font-semibold leading-none text-foreground transition-colors hover:text-petrol focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 dark:hover:text-panel-terminal"
+						className="min-w-0 cursor-pointer truncate rounded-sm font-semibold leading-none text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
 					>
 						{triggerName}
 					</Link>
@@ -878,7 +897,7 @@ export function ChatHeader() {
 					onClick={() => {
 						void openAgentEditor(agentId);
 					}}
-					className="min-w-0 cursor-pointer truncate rounded-sm text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-petrol focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 dark:hover:text-panel-terminal"
+					className="min-w-0 cursor-pointer truncate rounded-sm text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
 				>
 					{agentName}
 				</button>

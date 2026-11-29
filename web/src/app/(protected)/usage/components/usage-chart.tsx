@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CHANNEL_META, CHANNEL_ORDER, formatBucket, formatCount, formatMoney, formatTokens } from "@/lib/usage/format";
+import { CHANNEL_META, CHANNEL_ORDER, CHART_PALETTE, formatBucket, formatCount, formatMoney, formatTokens } from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import type { UsageChannel, UsageGranularity, UsageSeriesPoint } from "@/types/usage";
 
@@ -126,7 +126,7 @@ export function UsageChart({
 									<div
 										className={cn(
 											"absolute inset-x-[-1px] inset-y-0 rounded-[3px] transition-colors",
-											hovered === index && "bg-petrol/[0.06] dark:bg-white/[0.05]",
+											hovered === index && "bg-hover dark:bg-white/[0.05]",
 										)}
 									/>
 									<div
@@ -153,7 +153,7 @@ export function UsageChart({
 												);
 											})
 										) : (
-											<span className="block h-full w-full bg-petrol" />
+											<span className="block h-full w-full" style={{ backgroundColor: CHART_PALETTE[1] }} />
 										)}
 									</div>
 									{spike && (
@@ -230,7 +230,7 @@ function ChartTooltip({
 	return (
 		<div
 			className={cn(
-				"pointer-events-none absolute top-1 z-10 w-60 rounded-[10px] border border-hairline bg-canvas p-3 text-[12px] shadow-[0_12px_32px_-12px_rgba(10,25,30,0.3)] dark:border-white/10 dark:bg-card",
+				"pointer-events-none absolute top-1 z-10 w-60 rounded-[10px] border border-hairline bg-canvas p-3 text-[12px] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.3)] dark:border-white/10 dark:bg-card",
 				!right && "-translate-x-full",
 			)}
 			style={{ left: `calc(${position * 100}% ${right ? "+" : "-"} 14px)` }}
@@ -242,7 +242,7 @@ function ChartTooltip({
 				{partial && <span className="text-[10.5px] text-meta">In progress</span>}
 			</div>
 			<div className="mt-1.5 flex items-baseline gap-2">
-				<span className="font-display text-[20px] font-bold tabular-nums text-foreground">
+				<span className="font-display text-[20px] font-semibold tabular-nums text-foreground">
 					{formatMoney(point.cost, currency)}
 				</span>
 				{ratio !== null && value > 0 && (

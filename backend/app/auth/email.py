@@ -43,14 +43,15 @@ class PasswordResetMailer:
         escaped_url = html.escape(reset_url, quote=True)
         message.add_alternative(
             "<!doctype html>"
-            '<html><body style="font-family:Arial,sans-serif;color:#172126;'
-            'line-height:1.6;margin:0;padding:32px">'
+            '<html><body style="font-family:Inter,Arial,sans-serif;color:#14130E;'
+            'background:#FFFFFF;line-height:1.6;margin:0;padding:32px">'
             '<div style="max-width:560px;margin:0 auto">'
             '<h1 style="font-size:24px;margin:0 0 16px">Reset your password</h1>'
             "<p>We received a request to reset your password.</p>"
             f'<p style="margin:28px 0"><a href="{escaped_url}" '
-            'style="background:#172126;color:#fff;text-decoration:none;'
-            'padding:12px 18px;border-radius:6px;display:inline-block">'
+            'style="background:#E8A755;color:#14130E;font-weight:600;'
+            "text-decoration:none;padding:12px 18px;border-radius:6px;"
+            'display:inline-block">'
             "Reset password</a></p>"
             f"<p>This link expires in "
             f"{auth_settings.PASSWORD_RESET_TOKEN_EXPIRE_MINUTES} minutes.</p>"

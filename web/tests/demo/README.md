@@ -107,10 +107,10 @@ Re-runs clean up all on-camera resources first (the trigger, the
 agent, both MCP servers and the skill — server URLs and skill names are
 unique).
 
-The chapters are framed by **Petrol Mono title cards** (intro/close brand
+The chapters are framed by **Harnesst title cards** (intro/close brand
 cards and `// EYEBROW`-style interstitials, like a Remotion edit) injected
 as full-screen overlays during the recording — no post-editing needed. A
-fake **cursor** (petrol press ring) leads every click, since Playwright's
+fake **cursor** (Ocre press ring) leads every click, since Playwright's
 real pointer is invisible in recordings. The overlay components live in
 `tests/utils/demo.ts` (`titleCard` / `brandCard` / `cursorClick` /
 `apiScene`); copy and timings are set at the call sites in the spec.

@@ -177,7 +177,7 @@ export function ShareConversation({
 						onClick={() => {
 							setOpen(true);
 						}}
-						className="flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-petrol-chip text-petrol transition-colors hover:bg-petrol-tint disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:text-panel-terminal dark:hover:bg-white/15"
+						className="flex size-[30px] cursor-pointer items-center justify-center rounded-full bg-hover text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white/10 dark:text-foreground dark:hover:bg-white/15"
 					>
 						<Share2 className="size-3.5" />
 					</button>
@@ -208,7 +208,7 @@ export function ShareConversation({
 					) : share === null ? (
 						<div className="rounded-[10px] border border-input p-4">
 							<div className="flex items-start gap-3">
-								<span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-petrol-tint text-petrol">
+								<span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-hover text-foreground">
 									<Globe2 className="size-4" />
 								</span>
 								<div>
@@ -236,7 +236,7 @@ export function ShareConversation({
 									onClick={() => {
 										void copy();
 									}}
-									className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-petrol px-3 text-[12px] font-semibold text-white"
+									className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background"
 								>
 									{copied ? (
 										<Check className="size-3.5" />

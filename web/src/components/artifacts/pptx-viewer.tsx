@@ -457,7 +457,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
             <img
               alt={`Slide ${selected + 1}`}
               src={target?.url ?? slides.at(selected)}
-              className="h-full w-full rounded bg-white object-contain shadow-[0_1px_2px_rgba(10,25,30,0.08),0_10px_30px_rgba(10,25,30,0.12)]"
+              className="h-full w-full rounded bg-white object-contain shadow-[0_1px_2px_rgba(0,0,0,0.08),0_10px_30px_rgba(0,0,0,0.12)]"
             />
             {boxes.map((box, index) => {
               const style = {
@@ -502,7 +502,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                   onBlur={(event) => {
                     if (!event.currentTarget.dataset.cancelled) applyEdit();
                   }}
-                  className="absolute z-10 resize-none overflow-hidden rounded-sm bg-transparent outline-2 outline-petrol [field-sizing:content]"
+                  className="absolute z-10 resize-none overflow-hidden rounded-sm bg-transparent outline-2 outline-brand [field-sizing:content]"
                 />
               ) : (
                 <button
@@ -523,7 +523,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                     });
                   }}
                   style={{ ...style, height: style.minHeight }}
-                  className="absolute cursor-text rounded-sm outline-1 outline-dashed outline-petrol/50 hover:bg-petrol/10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-petrol"
+                  className="absolute cursor-text rounded-sm outline-1 outline-dashed outline-brand/50 hover:bg-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-brand"
                 />
               );
             })}
@@ -534,7 +534,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
             {saveError}
           </p>
         )}
-        <div className="flex flex-none items-center gap-1 rounded-full border border-border bg-white p-[3px] shadow-[0_2px_8px_rgba(10,25,30,0.06)]">
+        <div className="flex flex-none items-center gap-1 rounded-full border border-border bg-white p-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
           <button
             type="button"
             aria-label="Previous slide"
@@ -569,7 +569,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
               aria-pressed={editing}
               className={cn(
                 navButton,
-                editing ? "bg-petrol-tint text-petrol" : "text-subtle",
+                editing ? "bg-hover text-foreground" : "text-subtle",
               )}
               onClick={() => {
                 setEditing((x) => !x);
@@ -586,7 +586,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
               onClick={() => {
                 void save();
               }}
-              className="flex h-7 items-center gap-1 rounded-full bg-petrol px-2.5 text-[11.5px] font-semibold text-white hover:bg-petrol/90 disabled:opacity-60"
+              className="flex h-7 items-center gap-1 rounded-full bg-foreground px-2.5 text-[11.5px] font-semibold text-background hover:bg-foreground/90 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="size-3 animate-spin" />
@@ -632,7 +632,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                 className={cn(
                   "h-[58px] w-[104px] rounded bg-white object-contain",
                   index === selected
-                    ? "outline-2 outline-offset-2 outline-petrol"
+                    ? "outline-2 outline-offset-2 outline-brand"
                     : "border border-border",
                 )}
               />
@@ -640,7 +640,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                 className={cn(
                   "font-mono text-[10px]",
                   index === selected
-                    ? "font-semibold text-petrol"
+                    ? "font-semibold text-foreground"
                     : "text-meta",
                 )}
               >
@@ -654,7 +654,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
               aria-label={`Rendering slide ${count + 1} of ${total}`}
               className="flex h-[58px] w-[104px] flex-none items-center justify-center rounded border border-dashed border-border text-meta"
             >
-              <Loader2 className="size-4 animate-spin text-petrol" />
+              <Loader2 className="size-4 animate-spin text-brand" />
             </div>
           )}
         </div>

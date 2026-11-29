@@ -30,16 +30,16 @@ const initials = (name = "") =>
 function Byline({ author, authorRole, date, readingTime, size = "sm" }) {
 	const meta = [formatDate(date), readingTime].filter(Boolean).join(" · ");
 	return (
-		<div className={`pm-cs-byline pm-cs-byline-${size}`}>
-			<span className="pm-cs-avatar" aria-hidden="true">
+		<div className={`hn-cs-byline hn-cs-byline-${size}`}>
+			<span className="hn-cs-avatar" aria-hidden="true">
 				{initials(author) || "·"}
 			</span>
-			<span className="pm-cs-byline-text">
-				<span className="pm-cs-author">
+			<span className="hn-cs-byline-text">
+				<span className="hn-cs-author">
 					{author}
-					{authorRole && <span className="pm-cs-author-role"> · {authorRole}</span>}
+					{authorRole && <span className="hn-cs-author-role"> · {authorRole}</span>}
 				</span>
-				{meta && <span className="pm-cs-meta">{meta}</span>}
+				{meta && <span className="hn-cs-meta">{meta}</span>}
 			</span>
 		</div>
 	);
@@ -48,9 +48,9 @@ function Byline({ author, authorRole, date, readingTime, size = "sm" }) {
 function Tags({ tags }) {
 	if (!tags?.length) return null;
 	return (
-		<div className="pm-cs-tags">
+		<div className="hn-cs-tags">
 			{tags.map((tag) => (
-				<span key={tag} className="pm-cs-tag">
+				<span key={tag} className="hn-cs-tag">
 					{tag}
 				</span>
 			))}
@@ -60,10 +60,10 @@ function Tags({ tags }) {
 
 export function CaseStudiesHero() {
 	return (
-		<header className="pm-cs-hero">
-			<div className="pm-eyebrow">{"// CASE STUDIES"}</div>
-			<h1 className="pm-cs-hero-title">Built on harnesst</h1>
-			<p className="pm-cs-hero-sub">
+		<header className="hn-cs-hero">
+			<div className="hn-eyebrow">{"// CASE STUDIES"}</div>
+			<h1 className="hn-cs-hero-title">Built on Harnesst</h1>
+			<p className="hn-cs-hero-sub">
 				Real builds, written up end to end: what the agent looked like, which
 				tools and skills it used, and what it took to make it useful.
 			</p>
@@ -79,20 +79,20 @@ export async function CaseStudyCards() {
 		.sort((a, b) => String(b.frontMatter.date ?? "").localeCompare(String(a.frontMatter.date ?? "")));
 
 	if (articles.length === 0) {
-		return <p className="pm-cs-empty">No case study yet — be the first to write one below.</p>;
+		return <p className="hn-cs-empty">No case study yet — be the first to write one below.</p>;
 	}
 
 	return (
-		<div className="pm-cs-grid">
+		<div className="hn-cs-grid">
 			{articles.map(({ route, frontMatter: fm }) => (
-				<a key={route} href={route} className="pm-cs-card">
-					<div className="pm-cs-cover">
+				<a key={route} href={route} className="hn-cs-card">
+					<div className="hn-cs-cover">
 						{fm.image && <img src={fm.image} alt={fm.imageAlt ?? ""} loading="lazy" />}
 					</div>
-					<div className="pm-cs-card-body">
+					<div className="hn-cs-card-body">
 						<Tags tags={fm.tags} />
-						<h2 className="pm-cs-card-title">{fm.title}</h2>
-						{fm.description && <p className="pm-cs-card-desc">{fm.description}</p>}
+						<h2 className="hn-cs-card-title">{fm.title}</h2>
+						{fm.description && <p className="hn-cs-card-desc">{fm.description}</p>}
 						<Byline
 							author={fm.author}
 							authorRole={fm.authorRole}
@@ -119,16 +119,16 @@ export function ArticleHeader({
 	imageAlt,
 }) {
 	return (
-		<header className="pm-article-header">
-			<a href="/case-studies" className="pm-cs-back">
+		<header className="hn-article-header">
+			<a href="/case-studies" className="hn-cs-back">
 				← Case studies
 			</a>
 			<Tags tags={tags} />
-			<h1 className="pm-article-title">{title}</h1>
-			{description && <p className="pm-article-sub">{description}</p>}
+			<h1 className="hn-article-title">{title}</h1>
+			{description && <p className="hn-article-sub">{description}</p>}
 			<Byline author={author} authorRole={authorRole} date={date} readingTime={readingTime} size="lg" />
 			{image && (
-				<figure className="pm-article-cover">
+				<figure className="hn-article-cover">
 					<img src={image} alt={imageAlt ?? ""} />
 					{imageAlt && <figcaption>{imageAlt}</figcaption>}
 				</figure>

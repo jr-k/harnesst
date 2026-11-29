@@ -27,11 +27,11 @@ export default function AgentDialogShell({
 
 	return createPortal(
 		<div
-			className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,25,30,0.45)] animate-in fade-in duration-200"
+			className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.45)] animate-in fade-in duration-200"
 			onClick={close}
 		>
 			<div
-				className="w-[480px] max-w-[90vw] rounded-[14px] border border-hairline bg-canvas p-6 shadow-[0_24px_64px_-16px_rgba(10,25,30,0.28)] animate-in fade-in slide-in-from-bottom-2 duration-200 dark:bg-card"
+				className="w-[480px] max-w-[90vw] rounded-[14px] border border-hairline bg-canvas p-6 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.28)] animate-in fade-in slide-in-from-bottom-2 duration-200 dark:bg-card"
 				onClick={(e) => {
 					e.stopPropagation();
 				}}

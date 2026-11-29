@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronRight, Plus, X, Info, ArrowUpRight } from "lucide-react";
+import { ChevronRight, Plus, X, Info } from "lucide-react";
 import { SubagentInfo } from "@/types/agents";
 import { useAgentsStore } from "@/stores/agents-store";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -122,7 +122,7 @@ export default function AgentSubagentList({
 				</span>
 				{!readOnly && (
 					<button
-						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						onClick={() => { setDialogOpen(true); }}
 					>
 						<Plus className="size-3" />
@@ -148,7 +148,7 @@ export default function AgentSubagentList({
 								type="button"
 								aria-expanded={isExpanded}
 								aria-label={isExpanded ? "Collapse" : "Expand"}
-								className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40"
+								className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
 								onClick={() => {
 									setExpandedIds((current) => {
 										const next = new Set(current);
@@ -168,7 +168,7 @@ export default function AgentSubagentList({
 									className="text-base"
 								/>
 								<span className="min-w-0 flex-1">
-									<span className="block truncate text-[12.5px] font-semibold text-petrol">
+									<span className="block truncate text-[12.5px] font-semibold text-foreground">
 										{sub.name}
 									</span>
 									<span className="mt-0.5 block truncate text-xs text-muted-foreground">
@@ -188,7 +188,7 @@ export default function AgentSubagentList({
 							</button>
 							{isExpanded && (
 								<div className="border-t border-hover dark:border-white/5">
-									<div className="flex items-center gap-3 bg-petrol-tint/55 px-4 py-3 dark:bg-white/5">
+									<div className="flex items-center gap-3 bg-hover px-4 py-3 dark:bg-white/5">
 										<div className="min-w-0 flex-1">
 											<p className="text-[12.5px] font-semibold text-foreground">
 												{mode === "trigger"
@@ -220,13 +220,12 @@ export default function AgentSubagentList({
 									<div className="flex items-center justify-between border-t border-hover px-4 py-2 dark:border-white/5">
 										<button
 											type="button"
-											className="flex cursor-pointer items-center gap-1 rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+											className="flex cursor-pointer items-center gap-1 rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 											onClick={() => {
 												handleOpen(sub.id);
 											}}
 										>
 											Open subagent
-											<ArrowUpRight className="size-3.5" />
 										</button>
 										{!readOnly && (
 											<button

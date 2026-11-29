@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Bot, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import type { Agent } from "@/types/agents";
 import { canConfigureAgent } from "@/types/agents";
 import * as agentsApi from "@/lib/api/resources/agents";
@@ -169,9 +169,6 @@ export default function TriggerResources({
 	if (!agentId) {
 		return (
 			<div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-input/80 px-6 text-center">
-				<span className="flex size-10 items-center justify-center rounded-xl bg-card text-meta shadow-sm dark:bg-white/5 dark:text-panel-dim">
-					<Bot className="size-5" />
-				</span>
 				<p className="mt-3 text-[13px] font-semibold text-foreground">
 					Select an agent first
 				</p>

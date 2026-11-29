@@ -28,10 +28,10 @@ export default function TriggerSummaryBanner({
 			: `When this webhook receives a POST, ${agentName} starts a fresh thread using these defaults and any supplied overrides.`;
 
 	return (
-		<div className="flex flex-col rounded-xl bg-petrol-tint px-6 py-5 dark:bg-white/5">
+		<div className="flex flex-col rounded-xl bg-hover px-6 py-5 dark:bg-white/5">
 			<div className="mb-3 flex items-center gap-2">
-				<Sparkles className="size-3 text-petrol dark:text-panel-terminal" />
-				<span className="text-[10.5px] font-semibold text-petrol dark:text-panel-terminal">
+				<Sparkles className="size-3 text-brand dark:text-panel-terminal" />
+				<span className="text-[10.5px] font-semibold text-foreground dark:text-foreground">
 					What this trigger does
 				</span>
 			</div>

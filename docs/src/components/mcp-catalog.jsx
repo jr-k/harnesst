@@ -6,9 +6,9 @@ const DEFAULT_ICON =
 	"https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/mcp.png";
 
 const BADGES = {
-	oauth2: { label: "OAUTH 2.0", className: "pm-badge-oauth" },
-	api_key: { label: "API KEY", className: "pm-badge-neutral" },
-	none: { label: "OPEN", className: "pm-badge-neutral" },
+	oauth2: { label: "OAUTH 2.0", className: "hn-badge-oauth" },
+	api_key: { label: "API KEY", className: "hn-badge-neutral" },
+	none: { label: "OPEN", className: "hn-badge-neutral" },
 };
 
 function AuthBadge({ authType }) {
@@ -16,29 +16,29 @@ function AuthBadge({ authType }) {
 	// honestly rather than presenting the server as openly accessible.
 	const badge = BADGES[authType] ?? {
 		label: "UNKNOWN",
-		className: "pm-badge-neutral",
+		className: "hn-badge-neutral",
 	};
 	return (
-		<span className={`pm-catalog-badge ${badge.className}`}>{badge.label}</span>
+		<span className={`hn-catalog-badge ${badge.className}`}>{badge.label}</span>
 	);
 }
 
 function CatalogCard({ server }) {
 	return (
-		<div className="pm-catalog-card">
-			<div className="pm-catalog-card-head">
-				<span className="pm-catalog-icon">
+		<div className="hn-catalog-card">
+			<div className="hn-catalog-card-head">
+				<span className="hn-catalog-icon">
 					<img src={server.iconUrl ?? DEFAULT_ICON} alt="" loading="lazy" />
 				</span>
-				<div className="pm-catalog-id">
-					<div className="pm-catalog-name-row">
-						<span className="pm-catalog-name">{server.name}</span>
+				<div className="hn-catalog-id">
+					<div className="hn-catalog-name-row">
+						<span className="hn-catalog-name">{server.name}</span>
 						<AuthBadge authType={server.authType} />
 					</div>
-					<div className="pm-catalog-url">{server.url}</div>
+					<div className="hn-catalog-url">{server.url}</div>
 				</div>
 			</div>
-			<p className="pm-catalog-desc">
+			<p className="hn-catalog-desc">
 				{server.description || "No description provided."}
 			</p>
 		</div>
@@ -82,7 +82,7 @@ export function MCPCatalog() {
 
 	if (failed) {
 		return (
-			<div className="pm-catalog-empty">
+			<div className="hn-catalog-empty">
 				The official catalog is unavailable right now — see the{" "}
 				<a
 					href="https://github.com/jr-k/harnesst/blob/main/backend/app/mcp/servers/catalog.yaml"
@@ -97,11 +97,11 @@ export function MCPCatalog() {
 	}
 
 	return (
-		<div className="pm-catalog">
-			<div className="pm-catalog-toolbar">
+		<div className="hn-catalog">
+			<div className="hn-catalog-toolbar">
 				<input
 					type="search"
-					className="pm-catalog-search"
+					className="hn-catalog-search"
 					placeholder="Search the catalog…"
 					value={query}
 					onChange={(event) => {
@@ -109,7 +109,7 @@ export function MCPCatalog() {
 					}}
 				/>
 				{servers && (
-					<span className="pm-catalog-count">
+					<span className="hn-catalog-count">
 						{query.trim()
 							? `${filtered.length} of ${servers.length} servers`
 							: `${servers.length} server${servers.length === 1 ? "" : "s"}`}
@@ -117,19 +117,19 @@ export function MCPCatalog() {
 				)}
 			</div>
 			{servers === null ? (
-				<div className="pm-catalog-grid">
+				<div className="hn-catalog-grid">
 					{Array.from({ length: 6 }, (_, i) => (
-						<div key={i} className="pm-catalog-skeleton" />
+						<div key={i} className="hn-catalog-skeleton" />
 					))}
 				</div>
 			) : filtered.length > 0 ? (
-				<div className="pm-catalog-grid">
+				<div className="hn-catalog-grid">
 					{filtered.map((server) => (
 						<CatalogCard key={server.url} server={server} />
 					))}
 				</div>
 			) : (
-				<div className="pm-catalog-empty">
+				<div className="hn-catalog-empty">
 					No catalog servers match your search.
 				</div>
 			)}

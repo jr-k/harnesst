@@ -205,7 +205,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 							onCheckedChange={(checked) => {
 								void toggleTwoFactorEnforcement(checked);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-petrol"
+							className="cursor-pointer data-[state=checked]:bg-foreground"
 						/>
 					</div>
 					<div className="border-t border-hairline" />
@@ -227,7 +227,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 							onCheckedChange={(checked) => {
 								void toggleEnabled(checked);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-petrol"
+							className="cursor-pointer data-[state=checked]:bg-foreground"
 						/>
 					</div>
 					{enabled && (
@@ -282,7 +282,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 									aria-label="Require Google-only authentication"
 									checked={exclusive}
 									onCheckedChange={setExclusive}
-									className="cursor-pointer data-[state=checked]:bg-petrol"
+									className="cursor-pointer data-[state=checked]:bg-foreground"
 								/>
 							</div>
 						</>

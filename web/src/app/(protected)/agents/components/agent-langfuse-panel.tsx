@@ -29,8 +29,8 @@ function LabelPill({ label }: { label: string }) {
 			className={cn(
 				"rounded-full px-1.5 py-px text-[11px] font-semibold",
 				label === "production"
-					? "bg-petrol text-white"
-					: "bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-body",
+					? "bg-foreground text-background"
+					: "bg-hover text-foreground dark:bg-white/10 dark:text-panel-body",
 			)}
 		>
 			{label}
@@ -130,7 +130,7 @@ export default function AgentLangfusePanel({
 	);
 
 	const noticeBox = publishNotice && (
-		<div className="rounded-md bg-petrol-tint px-4 py-2.5 text-[13px] text-petrol dark:bg-white/10 dark:text-panel-body">
+		<div className="rounded-md bg-hover px-4 py-2.5 text-[13px] text-foreground dark:bg-white/10 dark:text-panel-body">
 			{publishNotice}
 		</div>
 	);
@@ -144,7 +144,7 @@ export default function AgentLangfusePanel({
 						setPublishNotice(null);
 						setPublishOpen(true);
 					}}
-					className="shrink-0 cursor-pointer self-start whitespace-nowrap rounded-[7px] bg-petrol px-4 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+					className="shrink-0 cursor-pointer self-start whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
 				>
 					Publish to Langfuse
 				</button>
@@ -201,7 +201,7 @@ export default function AgentLangfusePanel({
 							trigger={
 								<button
 									type="button"
-									className="flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border border-input bg-card px-3 py-2.5 text-left text-[13px] transition-colors hover:border-border-hover data-[state=open]:border-petrol data-[state=open]:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+									className="flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border border-input bg-card px-3 py-2.5 text-left text-[13px] transition-colors hover:border-border-hover data-[state=open]:border-brand data-[state=open]:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 								>
 									{current ? (
 										<>
@@ -246,8 +246,8 @@ export default function AgentLangfusePanel({
 							}))}
 						/>
 						{pickedVersion !== null && (
-							<div className="mt-1 flex items-start gap-2.5 rounded-[10px] bg-petrol-tint px-4 py-3 text-[13px] text-foreground dark:bg-white/5">
-								<Info className="mt-0.5 size-4 shrink-0 text-petrol" />
+							<div className="mt-1 flex items-start gap-2.5 rounded-[10px] bg-hover px-4 py-3 text-[13px] text-foreground dark:bg-white/5">
+								<Info className="mt-0.5 size-4 shrink-0 text-brand" />
 								<span>
 									{isWorkspaceAdmin ? (
 										<>

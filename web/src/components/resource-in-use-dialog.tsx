@@ -100,7 +100,7 @@ export default function ResourceInUseDialog({
 								emoji={agent.emoji}
 								size="xs"
 							/>
-							<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-petrol">
+							<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-foreground">
 								{agent.name}
 							</span>
 							<ChevronRight className="size-3.5 shrink-0 text-faint dark:text-panel-dim" />

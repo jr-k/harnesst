@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, Check, Trash2 } from "lucide-react";
+import { AlertTriangle, Check } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Dialog,
@@ -94,10 +94,7 @@ export function BulkConfirmDialog({
 	return (
 		<Dialog open={open} onOpenChange={isBusy ? undefined : handleOpenChange}>
 			<DialogContent className="overflow-hidden p-0 sm:max-w-[520px]">
-				<div className="border-b border-border bg-gradient-to-b from-[#F8FBF9] to-card px-6 pb-5 pt-6 dark:border-white/10 dark:from-white/[0.04] dark:to-card">
-					<div className="mb-4 flex size-10 items-center justify-center rounded-[11px] bg-[#FBEFED] text-[#B04A3A] shadow-[inset_0_0_0_1px_rgba(176,74,58,0.08)] dark:bg-[#B04A3A]/15">
-						<Trash2 className="size-[18px]" />
-					</div>
+				<div className="border-b border-border bg-gradient-to-b from-hover to-card px-6 pb-5 pt-6 dark:border-white/10 dark:from-white/[0.04] dark:to-card">
 					<DialogHeader>
 						<DialogTitle>{title}</DialogTitle>
 						<DialogDescription>{description}</DialogDescription>

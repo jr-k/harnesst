@@ -24,7 +24,7 @@ export default function ModelOnboardingPage() {
 				footer={
 					<>
 						You can add or replace keys later in{" "}
-						<span className="font-semibold text-petrol">Settings → Models</span>
+						<span className="font-semibold text-foreground">Settings → Models</span>
 					</>
 				}
 			>
@@ -48,12 +48,12 @@ export default function ModelOnboardingPage() {
 					disabled={isContinuing}
 					aria-busy={isContinuing}
 					onClick={continueToAgents}
-					className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-md bg-ink p-3.5 text-center text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
+					className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-md bg-foreground p-3.5 text-center text-[15px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
 				>
 					{isContinuing && (
 						<Loader2 className="size-4 animate-spin" aria-hidden="true" />
 					)}
-					{isContinuing ? "Opening agents…" : "Continue to agents →"}
+					{isContinuing ? "Opening agents…" : "Continue to agents"}
 				</button>
 			</AuthShell>
 		</SupervisionPageFrame>

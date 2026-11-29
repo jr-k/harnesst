@@ -55,15 +55,20 @@ export function isPartial(totals: UsageTotals): boolean {
 	return totals.unpricedCalls > 0 && totals.unpricedCalls < totals.calls;
 }
 
+/** Hues alternate so adjacent stacked series stay distinguishable on light and dark. */
+export const CHART_PALETTE = ["#EBC635", "#3B9AE8", "#4CBF6B", "#F0605D", "#A35BD9", "#5B5FD9", "#F59E3B"];
+
+export const CHART_MUTED = "#A3A3A3";
+
 export const CHANNEL_META: Record<UsageChannel, { label: string; color: string }> = {
-	web: { label: "Web chat", color: "#16606E" },
-	schedule: { label: "Scheduled triggers", color: "#3D8B63" },
-	webhook: { label: "Webhook triggers", color: "#7B6CC4" },
-	slack: { label: "Slack", color: "#C27A3A" },
-	api: { label: "API", color: "#5B8DB8" },
-	telegram: { label: "Telegram", color: "#45A6C9" },
-	whatsapp: { label: "WhatsApp", color: "#B5A23A" },
-	trigger: { label: "Deleted triggers", color: "#A3ADA8" },
+	web: { label: "Web chat", color: CHART_PALETTE[0] },
+	schedule: { label: "Scheduled triggers", color: CHART_PALETTE[1] },
+	webhook: { label: "Webhook triggers", color: CHART_PALETTE[2] },
+	slack: { label: "Slack", color: CHART_PALETTE[3] },
+	api: { label: "API", color: CHART_PALETTE[4] },
+	telegram: { label: "Telegram", color: CHART_PALETTE[5] },
+	whatsapp: { label: "WhatsApp", color: CHART_PALETTE[6] },
+	trigger: { label: "Deleted triggers", color: CHART_MUTED },
 };
 
 export const CHANNEL_ORDER: UsageChannel[] = [

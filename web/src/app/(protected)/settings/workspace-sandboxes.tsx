@@ -180,7 +180,7 @@ export default function WorkspaceSandboxes({
 						setEditing(null);
 						setDialogOpen(true);
 					}}
-					className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+					className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 				>
 					<Plus className="size-3.5" />
 					Add sandbox

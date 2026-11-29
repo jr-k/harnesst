@@ -29,7 +29,7 @@ export function SubpageHeader({
 }) {
 	return (
 		<header className="flex h-[52px] shrink-0 items-center gap-3 border-b border-border pl-14 pr-4 md:px-7">
-			<nav className="flex min-w-0 items-center overflow-hidden whitespace-nowrap text-[11.5px] text-meta dark:text-panel-dim">
+			<nav className="flex min-w-0 items-center overflow-hidden whitespace-nowrap text-[13px] text-label dark:text-panel-dim">
 				{trail.map((segment, i) => {
 					const isLast = i === trail.length - 1;
 					const href = segment.href ?? (i === 0 ? "/" : undefined);
@@ -41,7 +41,7 @@ export function SubpageHeader({
 					return (
 						<Fragment key={`${segment.label}-${i}`}>
 							{i > 0 && (
-								<span className="mx-1 shrink-0 text-ghost dark:text-panel-dim">
+								<span className="mx-1.5 shrink-0 text-ghost dark:text-panel-dim">
 									/
 								</span>
 							)}
@@ -50,7 +50,7 @@ export function SubpageHeader({
 									href={href}
 									className={cn(
 										segmentClass,
-										"rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/35",
+										"rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35",
 									)}
 								>
 									{segment.label}
@@ -73,7 +73,7 @@ export function SubpageHeader({
 /** Amber UNSAVED chip for explicit-save editors (matches the agent editor). */
 export function UnsavedBadge() {
 	return (
-		<span className="rounded-[4px] bg-warning-bg px-2 py-0.5 text-[10px] font-semibold text-warning">
+		<span className="rounded-md bg-warning-bg px-2 py-0.5 text-[11.5px] font-medium text-warning">
 			Unsaved
 		</span>
 	);
@@ -88,7 +88,7 @@ export function HeaderReadOnly({ title }: { title?: string }) {
 	return (
 		<span
 			title={title}
-			className="flex cursor-default items-center gap-1.5 rounded-[7px] border border-input bg-card px-3.5 py-2 text-[13px] font-semibold text-meta dark:text-panel-dim"
+			className="flex h-8 cursor-default items-center gap-1.5 rounded-md border border-input bg-card px-3 text-[13px] font-medium text-meta dark:bg-white/[0.03] dark:text-panel-dim"
 		>
 			<Lock className="size-3.5" />
 			Read-only
@@ -106,9 +106,9 @@ export function HeaderButton({
 	return (
 		<ActionButton
 			className={cn(
-				"flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20",
+				"flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-input bg-card px-3 text-[13px] font-medium shadow-raised transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]",
 				accent
-					? "text-petrol dark:text-panel-terminal"
+					? "text-foreground dark:text-foreground"
 					: "text-foreground",
 				className,
 			)}
@@ -119,7 +119,7 @@ export function HeaderButton({
 	);
 }
 
-/** Filled petrol primary header button (Save changes, Add server…). */
+/** Filled brand primary header button (Save changes, Add server…). */
 export function HeaderPrimaryButton({
 	className,
 	children,
@@ -128,7 +128,7 @@ export function HeaderPrimaryButton({
 	return (
 		<ActionButton
 			className={cn(
-				"cursor-pointer whitespace-nowrap rounded-[7px] bg-petrol px-[18px] py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
+				"inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-foreground px-3.5 text-[13px] font-medium text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50",
 				className,
 			)}
 			{...props}

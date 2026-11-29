@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
 	ArrowLeft,
-	ArrowRight,
 	ArrowUpRight,
 	PackageOpen,
 	Unplug,
@@ -72,7 +71,7 @@ function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
 							href="https://t.me/BotFather"
 							target="_blank"
 							rel="noreferrer"
-							className="inline-flex items-center gap-1 font-semibold text-petrol hover:underline"
+							className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
 						>
 							@BotFather in Telegram
 							<ArrowUpRight className="size-3" />
@@ -188,13 +187,13 @@ function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
 									setActiveStep(index);
 								}}
 								className={`group flex w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left transition-colors sm:px-4 ${
-									activeStep === index ? "bg-petrol/[0.07]" : "hover:bg-hover"
+									activeStep === index ? "bg-hover" : "hover:bg-hover"
 								}`}
 							>
 								<span
 									className={`flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] font-semibold transition-colors ${
 										activeStep === index
-											? "border-petrol bg-petrol text-white"
+											? "border-primary bg-primary text-primary-foreground"
 											: "border-border bg-card text-meta group-hover:text-foreground dark:border-white/10"
 									}`}
 								>
@@ -238,7 +237,6 @@ function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
 						}}
 					>
 						{isLastStep ? "Done" : "Next"}
-						{!isLastStep && <ArrowRight className="size-3.5" />}
 					</DialogButton>
 				</div>
 			</section>
@@ -348,7 +346,7 @@ export default function AgentTelegramBotDialog({
 								onClick={() => {
 									setView("guide");
 								}}
-								className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-petrol/30 bg-petrol/[0.07] p-4 text-left transition-all hover:border-petrol/45 hover:bg-petrol/[0.11] dark:border-petrol/60 dark:bg-petrol/25 dark:hover:bg-petrol/35"
+								className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-border bg-hover p-4 text-left transition-all hover:border-border hover:bg-hover dark:border-white/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.06]"
 							>
 								<span className="min-w-0 flex-1">
 									<span className="flex items-center gap-2">
@@ -358,7 +356,7 @@ export default function AgentTelegramBotDialog({
 												: "Set up with BotFather"}
 										</span>
 										{!settings.isConfigured && (
-											<span className="rounded-full bg-petrol/10 px-1.5 py-0.5 text-[9px] font-bold text-petrol dark:bg-panel-terminal/15 dark:text-panel-terminal">
+											<span className="rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
 												Required
 											</span>
 										)}
@@ -367,7 +365,7 @@ export default function AgentTelegramBotDialog({
 										Create the bot, choose its username, and copy its token.
 									</span>
 								</span>
-								<PackageOpen className="size-4 shrink-0 text-petrol dark:text-panel-terminal" />
+								<PackageOpen className="size-4 shrink-0 text-brand dark:text-panel-terminal" />
 							</button>
 
 							<div className="space-y-3">
@@ -385,7 +383,7 @@ export default function AgentTelegramBotDialog({
 											href={settings.deepLinkUrl}
 											target="_blank"
 											rel="noreferrer"
-											className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-petrol hover:underline"
+											className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand hover:underline"
 										>
 											Open bot
 											<ArrowUpRight className="size-3" />
@@ -439,7 +437,7 @@ export default function AgentTelegramBotDialog({
 										trigger={
 											<button
 												type="button"
-												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-petrol-tint dark:bg-white/5 dark:hover:bg-white/10"
+												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
 												{telegramToolDiscoveryLabel(toolDiscoveryMode)}
 											</button>
@@ -459,7 +457,7 @@ export default function AgentTelegramBotDialog({
 										checked={enabled}
 										onCheckedChange={setEnabled}
 										disabled={!settings.workspaceEnabled}
-										className="cursor-pointer data-[state=checked]:bg-petrol"
+										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								</div>
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
@@ -475,7 +473,7 @@ export default function AgentTelegramBotDialog({
 									<Switch
 										checked={requireMention}
 										onCheckedChange={setRequireMention}
-										className="cursor-pointer data-[state=checked]:bg-petrol"
+										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								</div>
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
@@ -491,7 +489,7 @@ export default function AgentTelegramBotDialog({
 									<Switch
 										checked={showToolCallouts}
 										onCheckedChange={setShowToolCallouts}
-										className="cursor-pointer data-[state=checked]:bg-petrol"
+										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								</div>
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
@@ -506,7 +504,7 @@ export default function AgentTelegramBotDialog({
 									<Switch
 										checked={showHarnesstLink}
 										onCheckedChange={setShowHarnesstLink}
-										className="cursor-pointer data-[state=checked]:bg-petrol"
+										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								</div>
 							</div>

@@ -73,9 +73,9 @@ export function AgentMultiPicker({
 					type="button"
 					aria-label={placeholder}
 					className={cn(
-						"flex min-h-[46px] w-full cursor-pointer items-center gap-2 rounded-[10px] border border-input bg-card px-3 py-2 text-left outline-none transition-[border-color,box-shadow] hover:border-border-hover focus-visible:border-petrol focus-visible:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-default disabled:opacity-60",
+						"flex min-h-[46px] w-full cursor-pointer items-center gap-2 rounded-[10px] border border-input bg-card px-3 py-2 text-left outline-none transition-[border-color,box-shadow] hover:border-border-hover focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-default disabled:opacity-60",
 						open &&
-							"border-petrol shadow-[0_0_0_3px_rgba(22,96,110,0.10)]",
+							"border-brand shadow-[0_0_0_3px_rgba(227,143,87,0.10)]",
 					)}
 				>
 					{selected.length === 0 ? (
@@ -104,7 +104,7 @@ export function AgentMultiPicker({
 								</span>
 							))}
 							{selected.length > MAX_CHIPS && (
-								<span className="rounded-full bg-petrol-tint px-2 py-0.5 text-[11px] font-semibold text-petrol dark:bg-white/10 dark:text-panel-terminal">
+								<span className="rounded-full bg-hover px-2 py-0.5 text-[11px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground">
 									+{selected.length - MAX_CHIPS}
 								</span>
 							)}
@@ -138,7 +138,7 @@ export function AgentMultiPicker({
 							}}
 							placeholder="Search agents"
 							aria-label="Search agents"
-							className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12.5px] font-medium text-foreground outline-none transition-colors placeholder:text-meta focus:border-petrol dark:placeholder:text-panel-dim"
+							className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12.5px] font-medium text-foreground outline-none transition-colors placeholder:text-meta focus:border-brand dark:placeholder:text-panel-dim"
 						/>
 					</div>
 				</div>
@@ -162,7 +162,7 @@ export function AgentMultiPicker({
 								className={cn(
 									"group flex w-full cursor-pointer items-center gap-3 rounded-[9px] px-2.5 py-[9px] text-left outline-none transition-colors focus-visible:bg-hover dark:focus-visible:bg-white/5",
 									checked
-										? "bg-petrol-tint/60 dark:bg-white/5"
+										? "bg-hover dark:bg-white/5"
 										: "hover:bg-hover dark:hover:bg-white/5",
 								)}
 							>
@@ -190,7 +190,7 @@ export function AgentMultiPicker({
 									className={cn(
 										"flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors",
 										checked
-											? "border-petrol bg-petrol text-white"
+											? "border-primary bg-primary text-primary-foreground"
 											: "border-input bg-card group-hover:border-border-hover",
 									)}
 								>
@@ -213,7 +213,7 @@ export function AgentMultiPicker({
 						<button
 							type="button"
 							onClick={toggleVisible}
-							className="cursor-pointer whitespace-nowrap text-[11.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+							className="cursor-pointer whitespace-nowrap text-[11.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						>
 							{allVisibleSelected
 								? "Clear"

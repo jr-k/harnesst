@@ -108,7 +108,7 @@ export function RangeCalendar({
 										key={index}
 										className={cn(
 											"flex h-8 items-center justify-center",
-											inRange && "bg-petrol-tint dark:bg-white/10",
+											inRange && "bg-hover dark:bg-white/10",
 											inRange &&
 												(day === low || column === 0 || dayOfMonth === 1) &&
 												"rounded-l-[8px]",
@@ -129,9 +129,9 @@ export function RangeCalendar({
 											className={cn(
 												"size-8 cursor-pointer rounded-[8px] text-[12.5px] tabular-nums transition-colors",
 												endpoint
-													? "bg-petrol font-semibold text-white dark:bg-panel-terminal dark:text-card"
+													? "bg-foreground font-semibold text-background "
 													: inRange
-														? "text-petrol hover:bg-petrol/10 dark:text-panel-terminal"
+														? "text-foreground hover:bg-hover dark:text-foreground"
 														: "text-foreground hover:bg-hover dark:hover:bg-white/10",
 												day === today && !endpoint && "font-bold underline underline-offset-4",
 												disabled &&

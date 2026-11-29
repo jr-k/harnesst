@@ -11,7 +11,7 @@ import {
 
 const LABEL_CLASS = "text-[13px] font-semibold text-foreground";
 const INPUT_CLASS =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
 interface ServiceIdentityFieldsProps {
@@ -149,11 +149,11 @@ export function ServiceIdentityFields({
 							onClick={() => {
 								googleCredentialsInputRef.current?.click();
 							}}
-							className={`flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed px-4 py-3 text-left transition-colors hover:border-petrol hover:bg-card ${
+							className={`flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed px-4 py-3 text-left transition-colors hover:border-brand hover:bg-card ${
 								error ? "border-destructive" : "border-input"
 							}`}
 						>
-							<span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-card text-petrol">
+							<span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-card text-foreground">
 								<Upload className="size-4" />
 							</span>
 							<span className="min-w-0 flex-1">
@@ -287,9 +287,9 @@ export function ServiceIdentityFields({
 							onClick={() => {
 								githubPrivateKeyInputRef.current?.click();
 							}}
-							className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-input px-4 py-3 text-left transition-colors hover:border-petrol hover:bg-card"
+							className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-input px-4 py-3 text-left transition-colors hover:border-brand hover:bg-card"
 						>
-							<Upload className="size-4 text-petrol" />
+							<Upload className="size-4 text-brand" />
 							<span className="truncate text-[13px] font-semibold text-foreground">
 								{fields.githubPrivateKey
 									? "Private key ready to encrypt"
@@ -400,7 +400,7 @@ export function ServiceIdentityFields({
 						onClick={() => {
 							setShowSecrets((current) => !current);
 						}}
-						className="inline-flex w-fit cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+						className="inline-flex w-fit cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 					>
 						{showSecrets ? (
 							<EyeOff className="size-3.5" />

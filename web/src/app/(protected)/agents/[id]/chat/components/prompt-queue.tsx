@@ -10,7 +10,6 @@ import {
 import {
 	ChevronDownIcon,
 	GripVerticalIcon,
-	ListOrderedIcon,
 	PaperclipIcon,
 	PencilIcon,
 	Trash2Icon,
@@ -123,7 +122,7 @@ export function PromptQueue({
 		<Collapsible
 			open={open}
 			onOpenChange={setOpen}
-			className="mb-2 overflow-hidden rounded-xl border border-petrol/20 bg-petrol/[0.035] shadow-[0_8px_28px_-24px_var(--petrol)] dark:bg-white/[0.035]"
+			className="mb-2 overflow-hidden rounded-xl border border-border bg-hover shadow-[0_8px_28px_-24px_var(--brand)] dark:bg-white/[0.035]"
 		>
 			<span
 				key={announcement.revision}
@@ -136,11 +135,8 @@ export function PromptQueue({
 			<CollapsibleTrigger asChild>
 				<button
 					type="button"
-					className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-petrol/[0.055] dark:hover:bg-white/[0.045]"
+					className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.045]"
 				>
-					<span className="flex size-7 items-center justify-center rounded-lg bg-petrol/10 text-petrol">
-						<ListOrderedIcon className="size-3.5" />
-					</span>
 					<span className="flex-1 text-[12px] font-semibold tracking-[0.01em] text-foreground">
 						{items.length} prompt{items.length > 1 ? "s" : ""} queued
 					</span>
@@ -155,7 +151,7 @@ export function PromptQueue({
 					/>
 				</button>
 			</CollapsibleTrigger>
-			<CollapsibleContent className="border-t border-petrol/10">
+			<CollapsibleContent className="border-t border-brand/10">
 				<div
 					ref={listRef}
 					className="max-h-48 space-y-1 overflow-y-auto p-2"
@@ -190,8 +186,8 @@ export function PromptQueue({
 									"group flex items-center gap-1.5 rounded-lg border px-2 py-1.5 transition-all",
 									isEditing
 										? "border-sky-400/50 bg-sky-500/[0.08]"
-										: "border-transparent bg-card/70 hover:border-petrol/15 hover:bg-card",
-									overId === item.id && "translate-y-0.5 border-petrol/40",
+										: "border-transparent bg-card/70 hover:border-brand/15 hover:bg-card",
+									overId === item.id && "translate-y-0.5 border-brand/40",
 									draggedId === item.id && "opacity-45",
 								)}
 							>
@@ -203,7 +199,7 @@ export function PromptQueue({
 									onKeyDown={(event) => {
 										handleGripKeyDown(event, item.id);
 									}}
-									className="flex size-7 shrink-0 cursor-grab items-center justify-center rounded-md text-ghost transition-colors hover:bg-hover hover:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 active:cursor-grabbing disabled:cursor-wait disabled:opacity-40"
+									className="flex size-7 shrink-0 cursor-grab items-center justify-center rounded-md text-ghost transition-colors hover:bg-hover hover:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 active:cursor-grabbing disabled:cursor-wait disabled:opacity-40"
 								>
 									<GripVerticalIcon className="size-4" />
 								</button>
@@ -238,7 +234,7 @@ export function PromptQueue({
 										void onSendNow(item.id);
 									}}
 									aria-label="Send queued prompt now"
-									className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold text-petrol opacity-80 transition-all hover:bg-petrol/10 disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+									className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold text-foreground opacity-80 transition-all hover:bg-hover disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
 								>
 									Send now
 								</button>

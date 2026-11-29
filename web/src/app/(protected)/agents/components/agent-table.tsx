@@ -138,7 +138,7 @@ export default function AgentTable({
 						type="button"
 						disabled={!hasSelectableAgents}
 						onClick={onToggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol disabled:cursor-not-allowed disabled:opacity-50"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
 					>
 						Select all
 					</button>
@@ -171,7 +171,7 @@ export default function AgentTable({
 							/>
 						</SelectableLeading>
 						<span className="min-w-0">
-							<span className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold tracking-[-0.01em] text-petrol">
+							<span className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold tracking-[-0.01em] text-foreground">
 								<span className="truncate">{agent.name}</span>
 								{agent.isDefault && (
 									<Star
@@ -207,7 +207,7 @@ export default function AgentTable({
 										onClick={(event) => {
 											event.stopPropagation();
 										}}
-										className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-border bg-card transition-[border-color,transform] hover:-translate-y-0.5 hover:border-petrol/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
+										className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-border bg-card transition-[border-color,transform] hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 									>
 										{/* eslint-disable-next-line @next/next/no-img-element */}
 										<img
@@ -227,7 +227,7 @@ export default function AgentTable({
 								<TooltipContent
 									side="top"
 									sideOffset={6}
-									className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+									className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 								>
 									{server.name}
 								</TooltipContent>
@@ -243,7 +243,7 @@ export default function AgentTable({
 								<TooltipContent
 									side="top"
 									sideOffset={6}
-									className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+									className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 								>
 									{servers
 										.slice(MAX_INLINE_AVATARS)
@@ -278,7 +278,7 @@ export default function AgentTable({
 												? { background: agentColorBackground(sub.color) }
 												: undefined
 										}
-										className="flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[rgba(16,24,32,0.06)] bg-hover text-[11px] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-petrol/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
+										className="flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[rgba(0,0,0,0.06)] bg-hover text-[11px] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 									>
 										{sub.emoji || "🤖"}
 									</Link>
@@ -286,7 +286,7 @@ export default function AgentTable({
 								<TooltipContent
 									side="top"
 									sideOffset={6}
-									className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+									className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 								>
 									{sub.name}
 								</TooltipContent>
@@ -295,14 +295,14 @@ export default function AgentTable({
 						{subagents.length > MAX_INLINE_AVATARS && (
 							<Tooltip delayDuration={250}>
 								<TooltipTrigger asChild>
-									<span className="flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[rgba(16,24,32,0.06)] bg-hover font-mono text-[9px] font-semibold text-meta">
+									<span className="flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[rgba(0,0,0,0.06)] bg-hover font-mono text-[9px] font-semibold text-meta">
 										+{subagents.length - MAX_INLINE_AVATARS}
 									</span>
 								</TooltipTrigger>
 								<TooltipContent
 									side="top"
 									sideOffset={6}
-									className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+									className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 								>
 									{subagents
 										.slice(MAX_INLINE_AVATARS)

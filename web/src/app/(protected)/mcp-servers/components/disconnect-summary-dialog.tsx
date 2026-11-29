@@ -69,7 +69,7 @@ export function DisconnectSummaryDialog({
 							</div>
 							<Link
 								href={`/mcp-servers/${item.serverId}`}
-								className="shrink-0 text-[12px] font-semibold text-petrol hover:underline"
+								className="shrink-0 text-[12px] font-semibold text-brand hover:underline"
 							>
 								Reconnect
 							</Link>
@@ -105,7 +105,7 @@ export function DisconnectSummaryDialog({
 					)}
 
 					{summary.unaffectedShared.length > 0 && (
-						<div className="rounded-[9px] bg-petrol-tint px-3.5 py-3 text-[12px] leading-[1.5] text-petrol dark:bg-petrol/15 dark:text-panel-terminal">
+						<div className="rounded-[9px] bg-hover px-3.5 py-3 text-[12px] leading-[1.5] text-foreground dark:bg-white/[0.06] dark:text-foreground">
 							{summary.unaffectedShared.length} shared integration
 							{summary.unaffectedShared.length === 1 ? " was" : "s were"} preserved.
 						</div>

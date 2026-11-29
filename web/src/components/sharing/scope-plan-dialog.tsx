@@ -10,7 +10,6 @@ import {
 	Info,
 	ScrollText,
 	Server,
-	Share2,
 	type LucideIcon,
 } from "lucide-react";
 import {
@@ -51,7 +50,7 @@ const KIND_META: Record<ScopeResourceKind, { label: string; Icon: LucideIcon }> 
 const ROLE_META: Record<ScopeChangeRole, { label: string; className: string }> = {
 	target: {
 		label: "Requested",
-		className: "bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal",
+		className: "bg-hover text-foreground dark:bg-white/10 dark:text-foreground",
 	},
 	required: {
 		label: "Required",
@@ -163,10 +162,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 			}}
 		>
 			<DialogContent className="overflow-hidden p-0 sm:max-w-[600px]">
-				<div className="border-b border-border bg-gradient-to-b from-[#F4F9F9] to-card px-6 pb-5 pt-6 dark:border-white/10 dark:from-white/[0.04] dark:to-card">
-					<div className="mb-4 flex size-10 items-center justify-center rounded-[11px] bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal">
-						<Share2 className="size-[18px]" />
-					</div>
+				<div className="border-b border-border bg-gradient-to-b from-hover to-card px-6 pb-5 pt-6 dark:border-white/10 dark:from-white/[0.04] dark:to-card">
 					<DialogHeader>
 						<DialogTitle>Review access changes</DialogTitle>
 						<DialogDescription>
@@ -185,7 +181,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 
 				<div className="space-y-3 px-6 py-4">
 					{plan.note && (
-						<div className="flex items-start gap-2 rounded-[9px] bg-petrol-tint px-3.5 py-2.5 text-[12px] leading-[1.45] text-petrol dark:bg-white/5 dark:text-panel-dim">
+						<div className="flex items-start gap-2 rounded-[9px] bg-hover px-3.5 py-2.5 text-[12px] leading-[1.45] text-foreground dark:bg-white/5 dark:text-panel-dim">
 							<Info className="mt-0.5 size-3.5 shrink-0" />
 							{plan.note}
 						</div>

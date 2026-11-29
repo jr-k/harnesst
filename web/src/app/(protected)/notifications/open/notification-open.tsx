@@ -74,7 +74,7 @@ export default function NotificationOpen({
 				) : (
 					<>
 						<Loader2
-							className="size-6 animate-spin text-petrol"
+							className="size-6 animate-spin text-brand"
 							aria-hidden="true"
 						/>
 						<p className="mt-3 text-[12.5px] font-medium text-subtle">

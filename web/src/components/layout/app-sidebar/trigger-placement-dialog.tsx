@@ -85,7 +85,7 @@ export function TriggerPlacementDialog({
 								setProjectId(event.target.value || null);
 								setFolderId(null);
 							}}
-							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-petrol"
+							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-brand"
 						>
 							<option value="">No project</option>
 							{projects.map((project) => (
@@ -106,7 +106,7 @@ export function TriggerPlacementDialog({
 							onChange={(event) => {
 								setFolderId(event.target.value || null);
 							}}
-							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-petrol disabled:cursor-not-allowed disabled:opacity-50"
+							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-brand disabled:cursor-not-allowed disabled:opacity-50"
 						>
 							<option value="">Project root</option>
 							{folders.map((folder) => (

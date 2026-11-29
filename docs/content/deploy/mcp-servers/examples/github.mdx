@@ -1,13 +1,13 @@
 # GitHub MCP Server
 
-This guide walks through connecting the GitHub MCP server to **harnesst**. GitHub uses **static OAuth credentials**, so you need to create a GitHub OAuth App first.
+This guide walks through connecting the GitHub MCP server to **Harnesst**. GitHub uses **static OAuth credentials**, so you need to create a GitHub OAuth App first.
 
 ## 1. Create a GitHub OAuth app
 
 1. Go to [GitHub Developer Settings](https://github.com/settings/developers)
 2. **OAuth Apps** → **New OAuth App**
 3. Fill in:
-   - **Application name**: harnesst MCP
+   - **Application name**: Harnesst MCP
    - **Homepage URL**: your deployment URL, e.g. `https://harnesst.example.com`
    - **Authorization callback URL**:
      ```
@@ -23,7 +23,7 @@ This guide walks through connecting the GitHub MCP server to **harnesst**. GitHu
 
 ## 2. Install the GitHub MCP server
 
-In **harnesst**, navigate to **MCP Servers**:
+In **Harnesst**, navigate to **MCP Servers**:
 
 1. Click **Add MCP server** and find **GitHub** in the catalog
 2. Click **Add**
@@ -33,7 +33,7 @@ In **harnesst**, navigate to **MCP Servers**:
 
 1. Click **Connect** on the GitHub server card
 2. Review the permissions on GitHub's authorization page and click **Authorize**
-3. You're redirected back to **harnesst**
+3. You're redirected back to **Harnesst**
 
 ## 4. Add to an agent
 
@@ -48,6 +48,6 @@ If you'd rather skip OAuth, connect with a GitHub PAT instead:
 1. Go to [GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens](https://github.com/settings/tokens?type=beta)
 2. **Generate new token** → pick the repositories and permissions the agent needs
 3. Copy the token
-4. In **harnesst**, **Add MCP server** → **Add a custom server**, auth type **API key**, URL `https://api.githubcopilot.com/mcp`, token pasted into the **API key** field
+4. In **Harnesst**, **Add MCP server** → **Add a custom server**, auth type **API key**, URL `https://api.githubcopilot.com/mcp`, token pasted into the **API key** field
 
 The PAT is tied to a single GitHub account and has a fixed expiration, but it's simpler than OAuth for personal or single-user workspaces.

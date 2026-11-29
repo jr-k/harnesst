@@ -113,7 +113,7 @@ const SOURCE_OPTIONS: SearchSelectOption[] = [
 	{
 		value: "web",
 		label: "Web",
-		description: "Conversations started in harnesst",
+		description: "Conversations started in Harnesst",
 		icon: <Globe2 />,
 	},
 	{
@@ -371,13 +371,13 @@ export default function ProfileThreads() {
 					<button
 						type="button"
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:underline"
 					>
 						Select all
 					</button>
 				</span>
 			),
-			width: "minmax(280px, 1fr)",
+			width: "minmax(240px, 1fr)",
 			cell: (thread) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
@@ -472,9 +472,9 @@ export default function ProfileThreads() {
 							event.stopPropagation();
 							void toggleReadState(thread);
 						}}
-						className={`ml-auto flex size-7 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 disabled:cursor-wait disabled:opacity-50 ${
+						className={`ml-auto flex size-7 cursor-pointer items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25 disabled:cursor-wait disabled:opacity-50 ${
 							thread.isUnread
-								? "border-petrol/25 bg-petrol/8 text-petrol hover:bg-petrol/12 dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal"
+								? "border-border bg-hover text-foreground hover:bg-hover dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground"
 								: "border-border bg-card text-meta hover:bg-hover hover:text-foreground dark:bg-white/5"
 						}`}
 					>
@@ -537,7 +537,7 @@ export default function ProfileThreads() {
 								setSearch(event.target.value);
 								resetOffset();
 							}}
-							className="h-8 w-full rounded-[8px] border border-border bg-card pl-9 pr-9 text-[12px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-ghost focus:border-petrol/55 focus:shadow-[0_0_0_3px_rgba(38,103,81,0.08)] dark:border-white/10"
+							className="h-8 w-full rounded-[8px] border border-border bg-card pl-9 pr-9 text-[12px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-ghost focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:border-white/10"
 						/>
 						{search && (
 							<button
@@ -694,7 +694,7 @@ export default function ProfileThreads() {
 				onRowSelectionClick={(thread, shiftKey) => {
 					selection.toggle(thread.id, shiftKey);
 				}}
-				minTableWidth="700px"
+				minTableWidth="790px"
 				onRowClick={(thread) => {
 					router.push(`/agents/${thread.agentId}/chat/${thread.id}`);
 				}}

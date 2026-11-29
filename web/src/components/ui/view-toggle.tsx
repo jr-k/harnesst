@@ -11,7 +11,7 @@ interface ViewToggleProps {
 	className?: string;
 }
 
-/** Petrol Mono ☰/▦ view toggle: bordered 6px segments, active on the tint. */
+/** Harnesst ☰/▦ view toggle: bordered 6px segments, active on the tint. */
 export function ViewToggle({ value, onChange, className }: ViewToggleProps) {
 	const segments: { mode: ViewMode; icon: React.ReactNode; label: string }[] = [
 		{ mode: "table", icon: <List className="size-[13px]" />, label: "Table view" },
@@ -38,7 +38,7 @@ export function ViewToggle({ value, onChange, className }: ViewToggleProps) {
 					className={cn(
 						"flex cursor-pointer items-center justify-center px-2.5 py-[7px] transition-colors",
 						value === mode
-							? "bg-petrol-tint text-foreground dark:bg-white/10"
+							? "bg-hover text-foreground dark:bg-white/10"
 							: "text-meta hover:text-foreground dark:text-panel-dim",
 					)}
 				>

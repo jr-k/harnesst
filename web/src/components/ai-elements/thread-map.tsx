@@ -264,18 +264,18 @@ export const ThreadMap = memo(function ThreadMap({
 										<span
 											aria-hidden="true"
 											className={cn(
-												"block h-px origin-right rounded-full bg-meta/55 transition-[width,height,background-color] duration-75 ease-out group-data-[active=true]:h-0.5 group-data-[active=true]:w-8 group-data-[active=true]:bg-petrol group-data-[active=true]:shadow-[0_0_8px_rgba(20,64,70,0.35)]",
+												"block h-px origin-right rounded-full bg-meta/55 transition-[width,height,background-color] duration-75 ease-out group-data-[active=true]:h-0.5 group-data-[active=true]:w-8 group-data-[active=true]:bg-primary group-data-[active=true]:shadow-[0_0_8px_rgba(0,0,0,0.35)]",
 												isMajor ? "w-4" : "w-2.5",
-												"group-hover:h-0.5 group-hover:w-7 group-hover:bg-petrol",
-												"group-focus-visible:h-0.5 group-focus-visible:w-7 group-focus-visible:bg-petrol",
+												"group-hover:h-0.5 group-hover:w-7 group-hover:bg-primary",
+												"group-focus-visible:h-0.5 group-focus-visible:w-7 group-focus-visible:bg-primary",
 											)}
 										/>
 										{showRank && (
 											<span
 												aria-hidden="true"
 												className={cn(
-													"absolute right-0 w-4 text-right font-mono text-[9px] font-medium tabular-nums text-meta/65 transition-colors duration-75 group-data-[active=true]:font-semibold group-data-[active=true]:text-petrol",
-													"group-hover:text-petrol group-focus-visible:text-petrol",
+													"absolute right-0 w-4 text-right font-mono text-[9px] font-medium tabular-nums text-meta/65 transition-colors duration-75 group-data-[active=true]:font-semibold group-data-[active=true]:text-brand",
+													"group-hover:text-brand group-focus-visible:text-brand",
 												)}
 											>
 												{rank}

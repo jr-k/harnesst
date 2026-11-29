@@ -193,7 +193,7 @@ function MessageLink({
 		<>
 			<a
 				className={cn(
-					"wrap-anywhere font-medium text-primary underline",
+					"wrap-anywhere font-medium text-brand underline",
 					className,
 				)}
 				{...linkProps}

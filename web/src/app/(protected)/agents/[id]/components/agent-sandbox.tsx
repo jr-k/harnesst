@@ -82,7 +82,7 @@ export default function AgentSandbox({
 
 			{isExpanded && (
 				<div className="border-t border-hover dark:border-white/5">
-					<div className="flex items-center gap-3 border-b border-hover bg-petrol-tint/55 px-4 py-3 dark:border-white/5 dark:bg-white/5">
+					<div className="flex items-center gap-3 border-b border-hover bg-hover px-4 py-3 dark:border-white/5 dark:bg-white/5">
 						<div className="min-w-0 flex-1">
 							<p className="text-[12.5px] font-semibold text-foreground">
 								{mode === "trigger" ? "This trigger" : "New conversations"}

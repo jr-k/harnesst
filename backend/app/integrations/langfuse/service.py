@@ -240,7 +240,7 @@ class LangfusePromptService:
                 text=agent.instructions,
                 label=data.label,
                 tags=[agent.name],
-                commit_message=f"{message} - Synced from harnesst",
+                commit_message=f"{message} - Synced from Harnesst",
                 config={
                     **public_config,
                     prompts.AUTHOR_KEY: published_by,

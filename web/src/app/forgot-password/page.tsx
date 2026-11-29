@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
 			footer={
 				<Link
 					href="/auth"
-					className="whitespace-nowrap font-semibold text-petrol hover:text-foreground"
+					className="whitespace-nowrap font-semibold text-brand hover:text-foreground"
 				>
 					Back to sign in
 				</Link>
@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
 			{isSent ? (
 				<div
 					role="status"
-					className="rounded-md border border-petrol/20 bg-petrol/5 p-4 text-sm leading-6 text-ink"
+					className="rounded-md border border-border bg-hover p-4 text-sm leading-6 text-ink"
 				>
 					If an account exists for <strong>{email}</strong>, a reset link is
 					on its way. Check your inbox and spam folder.

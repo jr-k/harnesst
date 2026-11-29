@@ -481,7 +481,7 @@ export default function AgentEditor({
 	};
 
 	const fieldInputClass =
-		"w-full rounded-lg border border-input bg-card px-3 py-[7px] outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-default";
+		"w-full rounded-lg border border-input bg-card px-3 py-[7px] outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-default";
 
 	const capabilityTabs: {
 		key: CapabilityTab;
@@ -759,7 +759,7 @@ export default function AgentEditor({
 						<Link
 							href={`/agents/${agent.id}/chat`}
 							title="Opens the real chat with the last saved configuration"
-							className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-petrol transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-panel-terminal dark:hover:border-white/20"
+							className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
 						>
 							<Play className="size-3" fill="currentColor" />
 							Test in chat
@@ -769,7 +769,7 @@ export default function AgentEditor({
 						<Link
 							href={`/agents/${agent.id}?edit=1`}
 							onClick={onPlainClick(onEdit)}
-							className="cursor-pointer rounded-[7px] bg-petrol px-[18px] py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+							className="cursor-pointer rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
 						>
 							Edit
 						</Link>
@@ -792,7 +792,7 @@ export default function AgentEditor({
 								onClick={() => {
 									void handleSave();
 								}}
-								className="cursor-pointer rounded-[7px] bg-petrol px-[18px] py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+								className="cursor-pointer rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
 							>
 								{isSaving
 									? "Saving…"
@@ -953,7 +953,7 @@ export default function AgentEditor({
 							// Most viewers never edit — the identity reads as plain text,
 							// no input chrome.
 							<div className="min-w-0 flex-1">
-								<h1 className="w-full truncate py-[2px] text-[19px] font-semibold tracking-[-0.01em] text-petrol">
+								<h1 className="w-full truncate py-[2px] text-[19px] font-semibold tracking-[-0.01em] text-foreground">
 									{form.name}
 								</h1>
 								{/* Always rendered so the name keeps the same vertical
@@ -983,7 +983,7 @@ export default function AgentEditor({
 										placeholder="Agent name"
 										className={cn(
 											fieldInputClass,
-											"text-[15px] font-semibold tracking-[-0.01em] text-petrol dark:text-panel-terminal",
+											"text-[15px] font-semibold tracking-[-0.01em] text-foreground dark:text-foreground",
 										)}
 									/>
 								</label>
@@ -1060,7 +1060,7 @@ export default function AgentEditor({
 										setField("instructions", e.target.value);
 									}}
 									placeholder="Enter instructions for your agent…"
-									className="min-h-[300px] w-full flex-1 resize-none rounded-lg border border-input bg-sidebar p-4 text-[12.5px] leading-[1.7] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] [scrollbar-width:thin]"
+									className="min-h-[300px] w-full flex-1 resize-none rounded-lg border border-input bg-sidebar p-4 text-[12.5px] leading-[1.7] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] [scrollbar-width:thin]"
 								/>
 							))}
 						{activeTab === "instructions" && showLangfuseHint && (
@@ -1073,7 +1073,7 @@ export default function AgentEditor({
 										setTab("versions");
 										onTabChange?.("versions");
 									}}
-									className="cursor-pointer font-semibold text-petrol hover:underline"
+									className="cursor-pointer font-semibold text-brand hover:underline"
 								>
 									Versions
 								</button>{" "}
@@ -1228,7 +1228,7 @@ export default function AgentEditor({
 													defaultReasoningEffort: null,
 												}));
 											}}
-											className="cursor-pointer px-1 text-[10.5px] font-medium text-meta transition-colors hover:text-petrol dark:text-panel-dim dark:hover:text-panel-terminal"
+											className="cursor-pointer px-1 text-[10.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
 										>
 											Use workspace default
 										</button>
@@ -1273,7 +1273,7 @@ export default function AgentEditor({
 										trigger={
 											<button
 												type="button"
-												className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-petrol-tint dark:bg-white/5 dark:hover:bg-white/10"
+												className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
 												{defaultEffortLabel}
 											</button>
@@ -1353,7 +1353,7 @@ export default function AgentEditor({
 									<button
 										type="button"
 										disabled={readOnly || !canEditAgent}
-										className="inline-flex h-8 cursor-pointer items-center rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-petrol-tint disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white/5 dark:hover:bg-white/10"
+										className="inline-flex h-8 cursor-pointer items-center rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white/5 dark:hover:bg-white/10"
 									>
 										{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
 									</button>

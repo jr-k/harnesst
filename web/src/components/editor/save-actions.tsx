@@ -13,7 +13,7 @@ interface SaveActionsProps {
 	saveLabel?: string;
 }
 
-/** Explicit-save button pair: optional Cancel + primary petrol Save. */
+/** Explicit-save button pair: optional Cancel + primary brand Save. */
 export function SaveActions({
 	isDirty,
 	isSaving,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ExternalLink, Github } from "lucide-react";
 
 import {
@@ -11,6 +10,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { BrandSymbol } from "@/components/brand-logo";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { getBackendVersion } from "@/lib/api/resources/system";
 import { useAppearanceStore } from "@/stores/appearance-store";
@@ -61,22 +61,7 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
 								className="size-[34px] rounded-[7px] object-cover"
 							/>
 						) : (
-							<>
-								<Image
-									src="/logo.svg"
-									alt={appearance.appName}
-									width={34}
-									height={34}
-									className="size-[34px] dark:hidden"
-								/>
-								<Image
-									src="/logo-dark.svg"
-									alt={appearance.appName}
-									width={34}
-									height={34}
-									className="hidden size-[34px] dark:block"
-								/>
-							</>
+							<BrandSymbol className="size-[34px]" />
 						)}
 					</div>
 					<DialogHeader className="items-center text-center">
@@ -88,10 +73,10 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
 							MCP-powered AI assistants.
 						</DialogDescription>
 						<div className="flex gap-2 pt-2">
-							<span className="rounded-[5px] border border-petrol/15 bg-petrol/8 px-2.5 py-1 font-mono text-[10px] font-semibold text-petrol dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
+							<span className="rounded-[5px] border border-border bg-hover px-2.5 py-1 font-mono text-[10px] font-semibold text-foreground dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
 								Frontend v{packageJson.version}
 							</span>
-							<span className="rounded-[5px] border border-petrol/15 bg-petrol/8 px-2.5 py-1 font-mono text-[10px] font-semibold text-petrol dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
+							<span className="rounded-[5px] border border-border bg-hover px-2.5 py-1 font-mono text-[10px] font-semibold text-foreground dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
 								Backend{" "}
 								{backendVersion === undefined
 									? "…"

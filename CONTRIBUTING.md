@@ -1,6 +1,6 @@
-# Contributing to harnesst
+# Contributing to Harnesst
 
-harnesst is an open-source web MCP client: users and companies host and configure
+Harnesst is an open-source web MCP client: users and companies host and configure
 their own MCP-powered AI assistants. Everything an agent knows comes through MCP
 (skills, semantic search, web search), which is what keeps the codebase small
 enough to contribute to.

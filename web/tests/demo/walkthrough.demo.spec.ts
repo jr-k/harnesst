@@ -30,7 +30,7 @@ import {
  * → schedule a trigger → call an agent over HTTP (real invoke, rendered in
  * a terminal scene) → close card.
  *
- * The title cards, fake cursor and terminal scene are Petrol Mono overlays
+ * The title cards, fake cursor and terminal scene are Harnesst overlays
  * injected during recording (tests/utils/demo.ts) — no post-editing.
  *
  * Prerequisites: a running backend, a production frontend

@@ -19,7 +19,6 @@ import {
 	Loader2,
 	Server,
 	ScrollText,
-	SquarePen,
 	MoreHorizontal,
 	MoreVertical,
 	Pencil,
@@ -35,6 +34,7 @@ import {
 	UserRound,
 	Info,
 	FolderKanban,
+	MessageCirclePlus,
 	MessageSquare,
 	MessagesSquare,
 	FolderClosed,
@@ -45,6 +45,7 @@ import {
 	MailOpen,
 	type LucideIcon,
 } from "lucide-react";
+import type { ComponentType, CSSProperties } from "react";
 import {
 	Sidebar,
 	SidebarContent,
@@ -61,6 +62,7 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { BrandLogo, BrandSymbol, usesDefaultBranding } from "@/components/brand-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { useThreadsStore } from "@/stores/threads-store";
@@ -117,10 +119,38 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+const TRIGGER_BADGE_CUTOUT =
+	"radial-gradient(circle at calc(100% + 0.5px) calc(100% + 0.5px), transparent 6px, #000 6.5px)";
+const TRIGGER_BADGE_MASK: CSSProperties = {
+	maskImage: TRIGGER_BADGE_CUTOUT,
+	WebkitMaskImage: TRIGGER_BADGE_CUTOUT,
+};
+
+function TriggersNavIcon({
+	className,
+	size = 16,
+}: {
+	className?: string;
+	size?: number;
+}) {
+	return (
+		<span
+			className={cn("relative inline-flex shrink-0", className)}
+			style={{ width: size, height: size }}
+		>
+			<Bot size={size} style={TRIGGER_BADGE_MASK} />
+			<AlarmClock
+				className="absolute -right-1 -bottom-1 size-2.5"
+				strokeWidth={2.5}
+			/>
+		</span>
+	);
+}
+
 const navItems: {
 	title: string;
 	href: string;
-	icon: LucideIcon;
+	icon: LucideIcon | ComponentType<{ className?: string; size?: number }>;
 	match?: "prefix";
 }[] = [
 	{
@@ -131,7 +161,7 @@ const navItems: {
 	{
 		title: "Triggers",
 		href: "/triggers",
-		icon: AlarmClock,
+		icon: TriggersNavIcon,
 		match: "prefix",
 	},
 	{
@@ -638,81 +668,79 @@ export function AppSidebar() {
 				)}
 				<SidebarHeader>
 					<div className="flex h-9 items-center gap-2 pl-2 pr-1">
-						<Link
-							href="/"
-							title="Home"
-							aria-label="Home"
-							className="group/brand relative size-[22px] shrink-0 cursor-pointer"
-						>
-							<span className="absolute inset-0 grid place-items-center rounded-md">
-								{appearance.logoRevision ? (
-									// Browser-direct request avoids routing a workspace image
-									// through Next's optimizer.
-									// eslint-disable-next-line @next/next/no-img-element
-									<img
-										src={appearanceLogoUrl(appearance.logoRevision)}
-										alt={appearance.appName}
-										className="size-[22px] rounded-[5px] object-cover"
-									/>
-								) : (
-									<>
-										<Image
-											src="/logo.svg"
-											alt={appearance.appName}
-											height={22}
-											width={22}
-											className="dark:hidden"
-										/>
-										<Image
-											src="/logo-dark.svg"
-											alt={appearance.appName}
-											height={22}
-											width={22}
-											className="hidden dark:block"
-										/>
-									</>
-								)}
-							</span>
-						</Link>
-						<Link
-							href="/"
-							className="cursor-pointer font-display text-[15.5px] font-bold tracking-[-0.02em] text-sidebar-foreground group-data-[collapsible=icon]:hidden animate-in fade-in duration-200"
-							style={{ animationDelay: "100ms", animationFillMode: "both" }}
-						>
-							{appearance.appName}
-						</Link>
+						{usesDefaultBranding(appearance) ? (
+							<Link
+								href="/"
+								title="Home"
+								aria-label="Home"
+								className="flex shrink-0 cursor-pointer items-center"
+							>
+								<BrandLogo className="h-[20px] group-data-[collapsible=icon]:hidden" />
+								<BrandSymbol className="hidden size-[22px] group-data-[collapsible=icon]:block" />
+							</Link>
+						) : (
+							<>
+								<Link
+									href="/"
+									title="Home"
+									aria-label="Home"
+									className="group/brand relative size-[22px] shrink-0 cursor-pointer"
+								>
+									<span className="absolute inset-0 grid place-items-center rounded-md">
+										{appearance.logoRevision ? (
+											// Browser-direct request avoids routing a workspace image
+											// through Next's optimizer.
+											// eslint-disable-next-line @next/next/no-img-element
+											<img
+												src={appearanceLogoUrl(appearance.logoRevision)}
+												alt={appearance.appName}
+												className="size-[22px] rounded-[5px] object-cover"
+											/>
+										) : (
+											<BrandSymbol className="size-[22px]" />
+										)}
+									</span>
+								</Link>
+								<Link
+									href="/"
+									className="cursor-pointer font-display text-[15.5px] font-semibold tracking-[-0.02em] text-sidebar-foreground group-data-[collapsible=icon]:hidden animate-in fade-in duration-200"
+									style={{ animationDelay: "100ms", animationFillMode: "both" }}
+								>
+									{appearance.appName}
+								</Link>
+							</>
+						)}
 						<SidebarTrigger className="ml-auto cursor-pointer text-sidebar-muted group-data-[collapsible=icon]:hidden" />
 					</div>
-					<WorkspaceSwitcher />
+					<div className="flex items-center gap-1.5 group-data-[collapsible=icon]:flex-col">
+						<div className="min-w-0 flex-1 group-data-[collapsible=icon]:flex-none">
+							<WorkspaceSwitcher />
+						</div>
+						<button
+							type="button"
+							onClick={() => {
+								if (agents.length > 0) {
+									const lastAgent = threads[0]
+										? agents.find((a) => a.id === threads[0].agentId)
+										: undefined;
+									navigateTo(`/agents/${(lastAgent ?? agents[0]).id}/chat`);
+								}
+							}}
+							disabled={agents.length === 0}
+							title="Start chat"
+							aria-label="Start chat"
+							className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-not-allowed disabled:opacity-50 group-data-[collapsible=icon]:size-[38px]"
+						>
+							<MessageCirclePlus className="size-[18px]" strokeWidth={2.25} />
+						</button>
+					</div>
 				</SidebarHeader>
 
 				<SidebarContent>
-					<SidebarGroup>
+					<SidebarGroup
+						className={selection.selectionMode ? undefined : "hidden"}
+					>
 						<div className="flex items-center gap-1.5">
-							<button
-								onClick={() => {
-									if (agents.length > 0) {
-										const lastAgent = threads[0]
-											? agents.find((a) => a.id === threads[0].agentId)
-											: undefined;
-										navigateTo(`/agents/${(lastAgent ?? agents[0]).id}/chat`);
-									}
-								}}
-								disabled={agents.length === 0}
-								title="New thread"
-								className={`flex h-9 min-w-0 flex-1 cursor-pointer items-center gap-[9px] rounded-lg border border-input bg-card pl-2 pr-2.5 text-[13.5px] font-semibold text-sidebar-foreground shadow-raised transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50 group-data-[collapsible=icon]:w-[38px] group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:px-1.75 ${
-									selection.selectionMode
-										? "group-data-[collapsible=icon]:hidden"
-										: ""
-								}`}
-							>
-								<IconSlot>
-									<SquarePen className="size-4" />
-								</IconSlot>
-								<span className="truncate group-data-[collapsible=icon]:hidden">
-									New thread
-								</span>
-							</button>
 							{selection.selectionMode && selectedThreads.length > 0 && (
 								<ThreadBulkMenu
 									threads={selectedThreads.map(toBulkThread)}
@@ -754,7 +782,7 @@ export function AppSidebar() {
 					</SidebarGroup>
 
 					<SidebarGroup className="pt-0 pb-1 group-data-[collapsible=icon]:hidden">
-						<div className="grid grid-cols-2 rounded-[8px] border border-sidebar-border bg-sidebar-accent/45 p-0.5">
+						<div className="grid grid-cols-2 rounded-[8px] bg-sidebar-accent/75 p-0.5">
 							{[
 								{
 									key: "threads" as const,
@@ -775,7 +803,7 @@ export function AppSidebar() {
 										changeSidebarMode(item.key);
 									}}
 									className={cn(
-										"flex h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] text-[11.5px] font-semibold transition-colors",
+										"flex h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-[11.5px] font-semibold transition-colors",
 										sidebarMode === item.key
 											? "bg-card text-sidebar-foreground shadow-raised"
 											: "text-sidebar-muted hover:text-sidebar-foreground",
@@ -794,7 +822,7 @@ export function AppSidebar() {
 								{/* mt-0 cancels shadcn's collapsed -mt-8 and nowrap keeps the
 						    (invisible) label the same height in the narrow rail, so the
 						 thread rows below don't move when collapsing */}
-								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[10px] font-semibold text-sidebar-muted-highlight group-data-[collapsible=icon]:mt-0">
+								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
 									<span>Recent threads</span>
 									<div className="ml-auto flex items-center gap-1">
 										<CycleFilterControl
@@ -859,8 +887,8 @@ export function AppSidebar() {
 											const isMenuOpen = openThreadMenuId === thread.id;
 											const trailingMetadataClass = !selection.selectionMode
 												? isMenuOpen
-													? "opacity-0 transition-opacity"
-													: "opacity-0 transition-opacity md:opacity-100 md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0"
+													? "max-md:mr-6 transition-opacity md:opacity-0"
+													: "max-md:mr-6 transition-opacity md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0"
 												: "";
 											return (
 												<SidebarMenuItem
@@ -878,7 +906,7 @@ export function AppSidebar() {
 														data-selected={
 															selection.isSelected(thread.id) || undefined
 														}
-														className={`h-12 rounded-[7px] pr-[5px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-[5px]! group-data-[collapsible=icon]:data-[active=true]:bg-transparent group-data-[collapsible=icon]:data-[selected=true]:bg-sidebar-accent ${
+														className={`h-12 rounded-md pr-[5px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-[5px]! group-data-[collapsible=icon]:data-[active=true]:bg-transparent group-data-[collapsible=icon]:data-[selected=true]:bg-sidebar-accent ${
 															isMenuOpen ? "bg-sidebar-hover" : ""
 														}`}
 													>
@@ -911,7 +939,7 @@ export function AppSidebar() {
 															<div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
 																<div className="flex items-center gap-1.5">
 																	<span
-																		className={`truncate text-[13px] leading-[1.45] text-sidebar-foreground ${isActive ? "font-semibold" : "font-medium"}`}
+																		className="truncate text-[13px] leading-[1.45] font-medium text-sidebar-foreground"
 																	>
 																		{title}
 																	</span>
@@ -1010,18 +1038,10 @@ export function AppSidebar() {
 														hoverOnSelf
 														className="absolute left-[5px] top-1/2 z-10 size-7 -translate-y-1/2"
 													>
-														{isTriggerThread ? (
-															<span
-																title="Started by a trigger"
-																className={`flex size-7 items-center justify-center rounded-[7px] border border-input bg-sidebar-accent ${
-																	isActive
-																		? "group-data-[collapsible=icon]:ring-2 group-data-[collapsible=icon]:ring-sidebar-ring"
-																		: ""
-																}`}
-															>
-																<AlarmClock className="size-3.5 text-sidebar-active-icon" />
-															</span>
-														) : (
+														<span
+															title={isTriggerThread ? "Started by a trigger" : undefined}
+															className="relative flex size-7"
+														>
 															<AgentAvatar
 																agentId={thread.agentId}
 																name={thread.agentName}
@@ -1035,7 +1055,15 @@ export function AppSidebar() {
 																		: undefined
 																}
 															/>
-														)}
+															{isTriggerThread && (
+																<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
+																	<AlarmClock
+																		className="size-[9px]"
+																		strokeWidth={2.75}
+																	/>
+																</span>
+															)}
+														</span>
 													</SelectableLeading>
 													{!selection.selectionMode && (
 														<DropdownMenu
@@ -1140,7 +1168,7 @@ export function AppSidebar() {
 													onClick={() => {
 														void loadMoreThreads();
 													}}
-													className="mt-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-[7px] text-[10.5px] text-sidebar-muted-highlight transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground disabled:cursor-default disabled:opacity-60"
+													className="mt-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-md text-[12px] text-sidebar-muted-highlight transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground disabled:cursor-default disabled:opacity-60"
 												>
 													{isLoadingMore ? (
 														<Loader2 className="size-3.5 animate-spin" />
@@ -1156,7 +1184,7 @@ export function AppSidebar() {
 							</>
 						) : (
 							<>
-								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[10px] font-semibold text-sidebar-muted-highlight group-data-[collapsible=icon]:mt-0">
+								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
 									<span>Projects</span>
 									<div className="ml-auto flex items-center">
 										<CycleFilterControl
@@ -1184,7 +1212,7 @@ export function AppSidebar() {
 					<SidebarGroup
 						className={`mt-auto hidden ${showShortcutsInMenu ? "md:flex" : ""}`}
 					>
-						<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap px-2 pt-2 pb-1.5 font-sans text-[10px] font-semibold text-sidebar-muted-highlight group-data-[collapsible=icon]:mt-0">
+						<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap px-2 pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
 							Workspace
 						</SidebarGroupLabel>
 						<SidebarGroupContent>
@@ -1201,7 +1229,7 @@ export function AppSidebar() {
 												asChild
 												isActive={isNavActive}
 												tooltip={item.title}
-												className="rounded-[7px] px-2 hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-2!"
+												className="h-8 rounded-md px-2 hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-2!"
 											>
 												<Link
 													href={item.href}
@@ -1218,13 +1246,13 @@ export function AppSidebar() {
 														/>
 													</IconSlot>
 													<span
-														className={`truncate text-[13.5px] group-data-[collapsible=icon]:hidden ${isNavActive ? "font-semibold text-sidebar-foreground" : "font-medium text-sidebar-muted"}`}
+														className={`truncate text-[13px] font-medium group-data-[collapsible=icon]:hidden ${isNavActive ? "text-sidebar-foreground" : "text-sidebar-muted"}`}
 													>
 														{item.title}
 													</span>
 													{count !== undefined && (
 														<span
-															className={`ml-auto font-mono text-[10.5px] group-data-[collapsible=icon]:hidden ${isNavActive ? "text-sidebar-active-icon" : "text-sidebar-muted-highlight"}`}
+															className="ml-auto text-[11.5px] tabular-nums text-sidebar-muted-highlight group-data-[collapsible=icon]:hidden"
 														>
 															{count}
 														</span>

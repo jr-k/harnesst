@@ -85,7 +85,7 @@ export default function InviteAcceptPage({
 							src={
 								appearance.logoRevision
 									? appearanceLogoUrl(appearance.logoRevision)
-									: "/pwa-icon.svg"
+									: "/logo.svg"
 							}
 							alt={`${appearance.appName} logo`}
 							width={48}
@@ -122,7 +122,7 @@ export default function InviteAcceptPage({
 						src={
 							appearance.logoRevision
 								? appearanceLogoUrl(appearance.logoRevision)
-								: "/pwa-icon.svg"
+								: "/logo.svg"
 						}
 						alt={`${appearance.appName} logo`}
 						width={48}

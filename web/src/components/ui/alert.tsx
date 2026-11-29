@@ -35,8 +35,8 @@ function getVariant(variant: AlertVariant): VariantConfig {
 		case "info":
 			return {
 				container:
-					"bg-petrol-tint text-petrol dark:bg-white/5 dark:text-panel-terminal",
-				dismissHover: "hover:bg-petrol/10",
+					"bg-hover text-foreground dark:bg-white/5 dark:text-foreground",
+				dismissHover: "hover:bg-hover",
 				Icon: Info,
 			};
 	}

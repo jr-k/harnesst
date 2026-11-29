@@ -77,7 +77,7 @@ export function WorkspaceSwitcher() {
 						type="button"
 						aria-label={`Workspace: ${active?.name ?? "Loading"}`}
 						disabled={isSwitching}
-						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[8px] border border-sidebar-border bg-sidebar-accent/60 px-2 text-left outline-none transition-colors hover:bg-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-wait group-data-[collapsible=icon]:size-[38px] group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[8px] bg-sidebar-accent/85 px-2 text-left outline-none transition-colors hover:bg-sidebar-hover focus-visible:bg-sidebar-hover disabled:cursor-wait group-data-[collapsible=icon]:size-[38px] group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
 					>
 						<WorkspaceAvatar
 							workspaceId={active?.id}
@@ -86,7 +86,7 @@ export function WorkspaceSwitcher() {
 							color={active?.color}
 							imageRevision={active?.imageRevision}
 							size="xs"
-							className="bg-petrol text-white"
+							className="bg-primary text-primary-foreground"
 						/>
 						<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
 							{active?.name ?? (error ? "Workspace unavailable" : isInitialized ? "Workspace" : "Loading…")}
@@ -104,7 +104,7 @@ export function WorkspaceSwitcher() {
 					<DropdownMenuPrimitive.Content
 						align="start"
 						sideOffset={7}
-						className="z-50 w-[280px] overflow-hidden rounded-[11px] border border-hairline bg-canvas shadow-[0_18px_48px_-18px_rgba(10,25,30,0.32)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
+						className="z-50 w-[280px] overflow-hidden rounded-[11px] border border-hairline bg-canvas shadow-[0_18px_48px_-18px_rgba(0,0,0,0.32)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
 					>
 						<div className="p-2">
 							<div className="flex h-9 items-center gap-2 rounded-[7px] bg-sidebar px-2.5 dark:bg-white/5">
@@ -143,7 +143,7 @@ export function WorkspaceSwitcher() {
 							((isInitialized || error) && workspaces.length === 0)) && (
 							<DropdownMenuPrimitive.Item
 								onSelect={() => { setCreateOpen(true); }}
-								className="mx-1 flex cursor-pointer select-none items-center gap-2 rounded-[7px] px-2.5 py-2 text-[12.5px] font-semibold text-petrol outline-none focus:bg-hover dark:text-panel-terminal dark:focus:bg-white/5"
+								className="mx-1 flex cursor-pointer select-none items-center gap-2 rounded-[7px] px-2.5 py-2 text-[12.5px] font-semibold text-brand outline-none focus:bg-hover dark:text-panel-terminal dark:focus:bg-white/5"
 							>
 								<Plus className="size-3.5" />
 								Add workspace
@@ -170,7 +170,7 @@ export function WorkspaceSwitcher() {
 											size="xs"
 										/>
 										<span className="min-w-0 flex-1 truncate font-medium">{workspace.name}</span>
-										{workspace.id === activeWorkspaceId && <Check className="size-3.5 shrink-0 text-petrol dark:text-panel-terminal" strokeWidth={3} />}
+										{workspace.id === activeWorkspaceId && <Check className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" strokeWidth={3} />}
 									</DropdownMenuPrimitive.Item>
 									{workspace.role === "admin" && (
 										<DropdownMenuPrimitive.Item
@@ -179,7 +179,7 @@ export function WorkspaceSwitcher() {
 											onSelect={() => {
 												edit(workspace.id);
 											}}
-											className="flex size-7 shrink-0 cursor-pointer select-none items-center justify-center rounded-[6px] text-meta opacity-0 outline-none transition-opacity hover:bg-card hover:text-ink focus:opacity-100 focus:ring-2 focus:ring-ring/40 group-hover/workspace:opacity-100 group-focus-within/workspace:opacity-100 dark:hover:bg-white/10"
+											className="flex size-7 shrink-0 cursor-pointer select-none items-center justify-center rounded-[6px] text-meta opacity-0 outline-none transition-[opacity,background-color,color] hover:bg-hover hover:text-foreground focus:bg-hover focus:text-foreground focus:opacity-100 group-hover/workspace:opacity-100 group-focus-within/workspace:opacity-100 dark:text-panel-dim dark:hover:bg-white/10 dark:hover:text-white dark:focus:bg-white/10 dark:focus:text-white"
 										>
 											<Pencil className="size-3" />
 										</DropdownMenuPrimitive.Item>

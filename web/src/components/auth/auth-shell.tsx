@@ -1,12 +1,13 @@
 "use client";
 
+import { BrandLogo, BrandSymbol, usesDefaultBranding } from "@/components/brand-logo";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { useAppearanceStore } from "@/stores/appearance-store";
-import { ProductShowcase } from "./showcase";
+import { AuthArt } from "./auth-art";
 
 /**
- * Shared marketing-style auth layout (design 9a): branded form column on the
- * left, dark product-showcase panel on the right. Used by /auth and /setup.
+ * Shared auth layout: branded form column on the left, abstract art panel on
+ * the right. Used by /auth and /setup.
  */
 export function AuthShell({
 	title,
@@ -32,40 +33,33 @@ export function AuthShell({
 				}`}
 			>
 				<div className="flex items-center gap-2.5 px-8 lg:px-14">
-					{appearance.logoRevision ? (
-						// Browser-direct request avoids routing the custom logo through Next's optimizer.
-						// eslint-disable-next-line @next/next/no-img-element
-						<img
-							src={appearanceLogoUrl(appearance.logoRevision)}
-							alt=""
-							className="size-[25px] rounded-[6px] object-cover"
-						/>
+					{usesDefaultBranding(appearance) ? (
+						<BrandLogo className="h-[26px]" />
 					) : (
-						<span aria-hidden="true" className="relative size-[25px] shrink-0">
-							{/* eslint-disable-next-line @next/next/no-img-element -- local SVG */}
-							<img
-								src="/logo.svg"
-								alt=""
-								className="size-[25px] dark:hidden"
-							/>
-							{/* eslint-disable-next-line @next/next/no-img-element -- local SVG */}
-							<img
-								src="/logo-dark.svg"
-								alt=""
-								className="hidden size-[25px] dark:block"
-							/>
-						</span>
+						<>
+							{appearance.logoRevision ? (
+								// Browser-direct request avoids routing the custom logo through Next's optimizer.
+								// eslint-disable-next-line @next/next/no-img-element
+								<img
+									src={appearanceLogoUrl(appearance.logoRevision)}
+									alt=""
+									className="size-[25px] rounded-[6px] object-cover"
+								/>
+							) : (
+								<BrandSymbol className="size-[25px] shrink-0" />
+							)}
+							<span className="font-display text-xl font-semibold tracking-[-0.02em]">
+								{appearance.appName}
+							</span>
+						</>
 					)}
-					<span className="font-display text-xl font-bold tracking-[-0.02em]">
-						{appearance.appName}
-					</span>
 				</div>
 				<div
 					className={`mx-auto flex w-full flex-1 flex-col px-8 ${
 						wide ? "max-w-[760px]" : "max-w-[420px]"
 					} ${wide ? "justify-start py-10" : "justify-center"}`}
 				>
-					<h1 className="font-display text-[40px] font-bold leading-[1.05] tracking-[-0.035em]">
+					<h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.025em]">
 						{title}
 					</h1>
 					<p className="mt-3.5 text-[15px] leading-[1.6] text-body">
@@ -81,24 +75,13 @@ export function AuthShell({
 				</div>
 			</div>
 
-			{/* Right: dark showcase panel */}
+			{/* Right: abstract art panel */}
 			<div
-				className={`relative hidden w-[46%] flex-none flex-col justify-center gap-6 overflow-hidden bg-panel px-14 py-16 lg:flex ${
+				className={`relative hidden w-[46%] flex-none overflow-hidden border-l border-border bg-hover lg:block ${
 					wide ? "h-svh" : ""
 				}`}
 			>
-				<div
-					className="absolute inset-0"
-					style={{
-						backgroundImage:
-							"linear-gradient(var(--pm-panel-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pm-panel-grid) 1px, transparent 1px)",
-						backgroundSize: "40px 40px",
-					}}
-				/>
-				<div className="relative text-xs font-medium tracking-normal text-panel-terminal">
-					Agents that work like your team
-				</div>
-				<ProductShowcase />
+				<AuthArt />
 			</div>
 		</div>
 	);

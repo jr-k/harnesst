@@ -85,7 +85,7 @@ export default function WorkspaceTelegram({
 					onCheckedChange={(checked) => {
 						void toggle(checked);
 					}}
-					className="cursor-pointer data-[state=checked]:bg-petrol"
+					className="cursor-pointer data-[state=checked]:bg-foreground"
 				/>
 			</div>
 			{error && (

@@ -27,7 +27,7 @@ interface ConfirmDialogProps {
 }
 
 /**
- * Petrol Mono confirmation dialog — replaces `window.confirm` for actions
+ * Harnesst confirmation dialog — replaces `window.confirm` for actions
  * that need a sentence of context: title 16/700, description under it,
  * right-aligned outline Cancel + primary/destructive confirm.
  */

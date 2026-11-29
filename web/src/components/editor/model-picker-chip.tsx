@@ -106,7 +106,7 @@ export function ModelPickerChip({
 			className={cn(
 				"inline-flex items-center gap-2 h-9 rounded-full px-3 bg-hover dark:bg-white/5 text-[13px] font-medium text-foreground transition-colors",
 				!disabled &&
-					"cursor-pointer hover:bg-petrol-tint dark:hover:bg-white/10",
+					"cursor-pointer hover:bg-hover dark:hover:bg-white/10",
 			)}
 		>
 			{selected && !showAsUnavailable ? (
@@ -196,10 +196,10 @@ export function ModelPickerChip({
 									handleOpenChange(false);
 								}}
 								className={cn(
-									"flex w-full items-center gap-3 px-3 py-2.5 rounded-[10px] cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-petrol/35 dark:focus-visible:bg-white/5",
+									"flex w-full items-center gap-3 px-3 py-2.5 rounded-[10px] cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:focus-visible:bg-white/5",
 									"text-[14px] font-medium",
 									value == null
-										? "bg-petrol-tint dark:bg-white/5 text-foreground"
+										? "bg-hover dark:bg-white/5 text-foreground"
 										: "text-foreground hover:bg-hover dark:hover:bg-white/5",
 								)}
 							>
@@ -218,7 +218,7 @@ export function ModelPickerChip({
 								</span>
 								{value == null && (
 									<CheckIcon
-										className="ml-auto size-4 shrink-0 text-petrol dark:text-panel-terminal"
+										className="ml-auto size-4 shrink-0 text-brand dark:text-panel-terminal"
 										strokeWidth={3}
 									/>
 								)}
@@ -250,10 +250,10 @@ export function ModelPickerChip({
 													handleOpenChange(false);
 												}}
 												className={cn(
-													"flex w-full items-center gap-3 px-3 py-2.5 rounded-[10px] cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-petrol/35 dark:focus-visible:bg-white/5",
+													"flex w-full items-center gap-3 px-3 py-2.5 rounded-[10px] cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:focus-visible:bg-white/5",
 													"text-[14px] font-medium",
 													isActive
-														? "bg-petrol-tint dark:bg-white/5 text-foreground"
+														? "bg-hover dark:bg-white/5 text-foreground"
 														: "text-foreground hover:bg-hover dark:hover:bg-white/5",
 												)}
 											>
@@ -261,7 +261,7 @@ export function ModelPickerChip({
 												<span className="flex-1 truncate">{model.name}</span>
 												{isActive && (
 													<CheckIcon
-														className="ml-auto size-4 shrink-0 text-petrol dark:text-panel-terminal"
+														className="ml-auto size-4 shrink-0 text-brand dark:text-panel-terminal"
 														strokeWidth={3}
 													/>
 												)}

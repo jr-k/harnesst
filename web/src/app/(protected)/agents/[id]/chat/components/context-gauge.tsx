@@ -131,17 +131,17 @@ const SEGMENTS = [
 	{
 		key: "system",
 		label: "System prompt",
-		className: "bg-petrol dark:bg-panel-terminal",
+		className: "bg-primary",
 	},
 	{
 		key: "tools",
 		label: "Tool definitions",
-		className: "bg-petrol/55 dark:bg-panel-terminal/55",
+		className: "bg-primary/55 dark:bg-panel-terminal/55",
 	},
 	{
 		key: "messages",
 		label: "Conversation",
-		className: "bg-petrol/35 dark:bg-panel-terminal/35",
+		className: "bg-brand/35 dark:bg-panel-terminal/35",
 	},
 ] as const;
 

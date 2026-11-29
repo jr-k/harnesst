@@ -82,13 +82,13 @@ import {
 	contextUsage,
 } from "./context-gauge";
 
-// Petrol Mono composer pills: 34px tall, 999px radius, on the hover tint.
+// Harnesst composer pills: 34px tall, 999px radius, on the hover tint.
 const composerPillClass = cn(
 	"h-[34px] max-w-full shrink-0 whitespace-nowrap px-3 gap-2 rounded-full",
 	"text-[13px] font-medium text-foreground",
 	"bg-hover dark:bg-white/5",
-	"hover:bg-petrol-tint dark:hover:bg-white/10",
-	"data-[state=open]:bg-petrol-tint dark:data-[state=open]:bg-white/10",
+	"hover:bg-hover dark:hover:bg-white/10",
+	"data-[state=open]:bg-hover dark:data-[state=open]:bg-white/10",
 	"disabled:opacity-60 disabled:cursor-not-allowed",
 	"transition-colors",
 );
@@ -1002,8 +1002,8 @@ const ChatPromptInput = ({
 					onSubmit={handleSubmit}
 					className={cn(
 					"transition-all duration-200 md:min-h-[116px]",
-					// Petrol Mono composer (design kit 09): 16px radius, 2px #DCE4E4
-					// border → petrol on focus, depth from the composer shadow.
+					// Harnesst composer (design kit 09): 16px radius, 2px #DDD2C1
+					// border → brand on focus, depth from the composer shadow.
 					// Mobile: one pill row of options button, text and send.
 					"[&>[data-slot=input-group]]:!grid",
 					"[&>[data-slot=input-group]]:grid-cols-[auto_minmax(0,1fr)_auto]",
@@ -1024,7 +1024,7 @@ const ChatPromptInput = ({
 					"[&>[data-slot=input-group]]:transition-colors",
 					effectiveEditingId
 						? "[&>[data-slot=input-group]]:border-sky-400/65 [&>[data-slot=input-group]:focus-within]:border-sky-500"
-						: "[&>[data-slot=input-group]:focus-within]:border-petrol",
+						: "[&>[data-slot=input-group]:focus-within]:border-brand",
 					// Remove default focus ring
 					"[&>[data-slot=input-group]]:has-[[data-slot=input-group-control]:focus-visible]:ring-0",
 				)}
@@ -1085,7 +1085,7 @@ const ChatPromptInput = ({
 							"max-md:fixed max-md:inset-x-3 max-md:bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] max-md:z-50",
 							"max-md:flex-col max-md:flex-nowrap max-md:items-stretch max-md:gap-0.5",
 							"max-md:max-h-[min(70dvh,32rem)] max-md:overflow-y-auto max-md:overscroll-contain",
-							"max-md:rounded-3xl max-md:border max-md:border-border max-md:bg-card max-md:p-2 max-md:shadow-[0_24px_64px_-18px_rgba(10,25,30,0.45)]",
+							"max-md:rounded-3xl max-md:border max-md:border-border max-md:bg-card max-md:p-2 max-md:shadow-[0_24px_64px_-18px_rgba(0,0,0,0.45)]",
 							!mobileOptionsOpen && "max-md:hidden",
 						)}
 					>
@@ -1462,10 +1462,10 @@ const ChatPromptInput = ({
 																			void handleModelChange(m.id);
 																		}}
 																		className={cn(
-																			"flex w-full items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-petrol/35 dark:focus-visible:bg-white/5",
+																			"flex w-full items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:focus-visible:bg-white/5",
 																			"text-[13.5px] font-medium text-foreground",
 																			isActive
-																				? "bg-petrol-tint dark:bg-white/10"
+																				? "bg-hover dark:bg-white/10"
 																				: "hover:bg-hover dark:hover:bg-white/5",
 																		)}
 																	>
@@ -1475,7 +1475,7 @@ const ChatPromptInput = ({
 																		</span>
 																		{isActive && (
 																			<CheckIcon
-																				className="ml-auto size-4 shrink-0 text-petrol"
+																				className="ml-auto size-4 shrink-0 text-brand"
 																				strokeWidth={3}
 																			/>
 																		)}
@@ -1679,7 +1679,7 @@ const ChatPromptInput = ({
 							onClick={() => {
 								onReopen?.();
 							}}
-							className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-petrol px-4 py-2 text-[13px] font-semibold text-white shadow-submit transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+							className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-primary-foreground shadow-submit transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
 						>
 							{reopening && <Loader2 className="size-3.5 animate-spin" />}
 							{reopening ? "Reopening…" : "Reopen conversation"}
@@ -1722,14 +1722,14 @@ const ConversationStat = ({
 		className={cn(
 			"rounded-[10px] border px-3 py-3",
 			primary
-				? "border-petrol/20 bg-petrol-tint dark:border-white/10 dark:bg-white/10"
+				? "border-border bg-hover dark:border-white/10 dark:bg-white/10"
 				: "border-border bg-card",
 		)}
 	>
 		<div
 			className={cn(
 				"font-mono text-[18px] font-semibold tracking-[-0.03em]",
-				primary ? "text-petrol dark:text-panel-terminal" : "text-foreground",
+				primary ? "text-foreground dark:text-foreground" : "text-foreground",
 			)}
 		>
 			{formatStat(value)}
@@ -1825,7 +1825,7 @@ const SubmitButton = ({ disabled = false }: { disabled?: boolean }) => {
 				"flex size-[38px] items-center justify-center rounded-full transition-all",
 				isDisabled
 					? "cursor-not-allowed bg-hover text-ghost dark:bg-white/5 dark:text-panel-dim"
-					: "cursor-pointer bg-petrol text-white shadow-submit hover:opacity-90",
+					: "cursor-pointer bg-primary text-primary-foreground shadow-submit hover:opacity-90",
 			)}
 		>
 			<svg
@@ -1886,7 +1886,7 @@ const ConnectButton = ({
 				composerPillClass,
 				"flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap",
 				needsAttention
-					? "bg-petrol text-white shadow-submit hover:bg-petrol hover:opacity-90 dark:bg-petrol dark:hover:bg-petrol"
+					? "bg-primary text-primary-foreground shadow-submit hover:bg-primary hover:opacity-90 dark:bg-primary dark:hover:bg-primary"
 					: "w-[34px] px-0 text-subtle dark:text-panel-body",
 				mobileOptionRowClass,
 				"max-md:order-5 max-md:text-foreground max-md:shadow-none",
@@ -1895,7 +1895,7 @@ const ConnectButton = ({
 			<PlugIcon className="size-3.5" />
 			<MobileOptionLabel>Resources</MobileOptionLabel>
 			{needsAttention && (
-				<span className="max-md:ml-auto max-md:rounded-full max-md:bg-petrol max-md:px-2.5 max-md:py-0.5 max-md:text-[12px] max-md:font-semibold max-md:text-white">
+				<span className="max-md:ml-auto max-md:rounded-full max-md:bg-primary max-md:px-2.5 max-md:py-0.5 max-md:text-[12px] max-md:font-semibold max-md:text-primary-foreground">
 					Connect
 				</span>
 			)}

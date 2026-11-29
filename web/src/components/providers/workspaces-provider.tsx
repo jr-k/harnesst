@@ -40,7 +40,7 @@ export function FullPageLoader() {
 			className="fixed inset-0 z-[100] flex min-h-svh items-center justify-center bg-background"
 		>
 			<div className="flex flex-col items-center">
-				<span className="size-10 animate-spin rounded-full border-2 border-petrol/15 border-t-petrol motion-reduce:animate-none dark:border-white/10 dark:border-t-panel-terminal" />
+				<span className="size-10 animate-spin rounded-full border-2 border-brand/15 border-t-brand motion-reduce:animate-none dark:border-white/10 dark:border-t-panel-terminal" />
 				<p className="mt-3 text-[11px] font-medium text-meta dark:text-panel-dim">
 					Loading workspace…
 				</p>

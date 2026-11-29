@@ -1,38 +1,38 @@
 import type { ThemeRegistrationRaw } from "shiki";
 
 /**
- * Petrol Mono as a syntax theme — the dark panel the login showcase, the
+ * Harnesst as a syntax theme — the dark panel the login showcase, the
  * landing terminal and the editor console already use, so code in the app
  * reads as one surface instead of borrowing VS Code's palette.
  *
- * Every colour here is a `--pm-panel-*` token from `globals.css`, kept as a
+ * Every colour here is a `--hn-*` token from `globals.css`, kept as a
  * literal because shiki resolves themes before the browser has any CSS: it
  * needs real colours, not `var(...)`. If those tokens move, move these.
  *
- *   panel      #101820  background (`--pm-panel`, the ink)
- *   body       #c9d4d6  plain text  (`--pm-panel-body`)
- *   terminal   #9fd6cb  keywords, types, headings (`--pm-panel-terminal`)
- *   success    #7bc7a9  strings (`--pm-panel-success`)
- *   attention  #e8a085  numbers, constants, attributes (`--pm-panel-attention`)
- *   button     #e6edee  function names — the brightest step (`--pm-panel-button`)
- *   dim        #5a6e74  comments and punctuation (`--pm-panel-dim`)
+ *   panel      #111111  background (`--hn-panel`)
+ *   body       #d4d4d4  plain text  (`--hn-panel-body`)
+ *   terminal   #e38f57  keywords, types, headings (`--hn-panel-terminal`, Abricot)
+ *   success    #f3d97b  strings (`--hn-miel`)
+ *   attention  #e38f57  numbers, constants, attributes (`--hn-panel-attention`, Abricot)
+ *   button     #fafafa  function names — the brightest step (`--hn-panel-button`)
+ *   dim        #8a8a8a  comments and punctuation (`--hn-panel-dim`)
  *
  * The palette is five hues on purpose. Code here is read, not written, so it
- * is grouped coarsely — what a thing *is* (teal), what it *says* (green),
- * what it *counts* (warm) — rather than split into the twenty scopes a
+ * is grouped coarsely — what a thing *is* (ocre), what it *says* (miel),
+ * what it *counts* (abricot) — rather than split into the twenty scopes a
  * writing theme wants.
  */
 
-const PANEL = "#101820";
-const BODY = "#c9d4d6";
-const TERMINAL = "#9fd6cb";
-const SUCCESS = "#7bc7a9";
-const ATTENTION = "#e8a085";
-const BUTTON = "#e6edee";
-const DIM = "#5a6e74";
+const PANEL = "#111111";
+const BODY = "#d4d4d4";
+const TERMINAL = "#e38f57";
+const SUCCESS = "#f3d97b";
+const ATTENTION = "#e38f57";
+const BUTTON = "#fafafa";
+const DIM = "#8a8a8a";
 
-export const PETROL_MONO_THEME: ThemeRegistrationRaw = {
-	name: "petrol-mono",
+export const HARNESST_CODE_THEME: ThemeRegistrationRaw = {
+	name: "harnesst",
 	type: "dark",
 	colors: {
 		"editor.background": PANEL,

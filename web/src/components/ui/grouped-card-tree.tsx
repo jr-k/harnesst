@@ -58,7 +58,7 @@ function GroupedCardNode<T>({
 					{node.name}
 				</h2>
 				<span className="font-mono text-[11px] text-meta">{node.count}</span>
-				<div className="h-px flex-1 bg-[#E8EFE9] dark:bg-white/10" />
+				<div className="h-px flex-1 bg-hover dark:bg-white/10" />
 			</button>
 			{expanded && (
 				<div className="mb-6">

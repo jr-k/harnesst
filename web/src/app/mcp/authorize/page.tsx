@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { ArrowRight, Check, Loader2, ShieldCheck, X } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -105,18 +105,15 @@ function AuthorizationContent() {
 				</div>
 			) : !authorization ? (
 				<div className="flex items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-5 text-[13px] text-body">
-					<Loader2 className="size-4 animate-spin text-petrol" />
+					<Loader2 className="size-4 animate-spin text-brand" />
 					Loading authorization request…
 				</div>
 			) : (
 				<>
 					<div className="rounded-[12px] border border-border bg-card p-4 shadow-sm">
 						<div className="flex items-start gap-3">
-							<div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-petrol/10 text-petrol">
-								<ShieldCheck className="size-5" />
-							</div>
 							<div className="min-w-0">
-								<p className="font-display text-[16px] font-bold text-foreground">
+								<p className="font-display text-[16px] font-semibold text-foreground">
 									{clientName}
 								</p>
 								{clientHost && (
@@ -149,7 +146,7 @@ function AuthorizationContent() {
 										className={cn(
 											"flex cursor-pointer items-center gap-3 rounded-[10px] border px-3.5 py-3 transition-colors",
 											selected
-												? "border-petrol bg-petrol/5"
+												? "border-brand bg-hover"
 												: "border-border bg-card hover:border-border-hover",
 										)}
 									>
@@ -183,7 +180,7 @@ function AuthorizationContent() {
 											className={cn(
 												"flex size-5 items-center justify-center rounded-full border",
 												selected
-													? "border-petrol bg-petrol text-white"
+													? "border-primary bg-primary text-primary-foreground"
 													: "border-input",
 											)}
 										>
@@ -217,12 +214,10 @@ function AuthorizationContent() {
 							onClick={() => {
 								void finish("approve");
 							}}
-							className="flex h-10 flex-[1.6] cursor-pointer items-center justify-center gap-2 rounded-md bg-petrol px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-petrol/90 disabled:cursor-not-allowed disabled:opacity-50"
+							className="flex h-10 flex-[1.6] cursor-pointer items-center justify-center gap-2 rounded-md bg-foreground px-4 text-[13.5px] font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50"
 						>
-							{action === "approve" ? (
+							{action === "approve" && (
 								<Loader2 className="size-4 animate-spin" />
-							) : (
-								<ArrowRight className="size-4" />
 							)}
 							Allow access
 						</button>

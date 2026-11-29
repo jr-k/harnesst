@@ -19,9 +19,9 @@ function CloneChip() {
 	return (
 		// Display and clipboard share CLONE_COMMAND — a reader copying the
 		// visible text by hand must get the same runnable command.
-		<span className="pm-clone-chip">
-			<span className="pm-dollar">$</span> {CLONE_COMMAND}
-			<button type="button" className="pm-clone-copy" onClick={copy}>
+		<span className="hn-clone-chip">
+			<span className="hn-dollar">$</span> {CLONE_COMMAND}
+			<button type="button" className="hn-clone-copy" onClick={copy}>
 				{copied ? "copied!" : "copy"}
 			</button>
 		</span>
@@ -30,18 +30,18 @@ function CloneChip() {
 
 export function LandingHero() {
 	return (
-		<div className="pm-hero">
-			<div className="pm-eyebrow">{"// OPEN-SOURCE MCP CLIENT FOR TEAMS"}</div>
-			<h1 className="pm-hero-title">
+		<div className="hn-hero">
+			<div className="hn-eyebrow">{"// Open-source MCP client for teams"}</div>
+			<h1 className="hn-hero-title">
 				Ship agents to your team, not to someone&apos;s laptop.
 			</h1>
-			<p className="pm-hero-sub">
+			<p className="hn-hero-sub">
 				Register MCP servers once, define agents with guardrails, and run them
-				in the browser, in Slack, or on a schedule — all on infrastructure you
+				in the browser, in Slack, or on a schedule, all on infrastructure you
 				control.
 			</p>
-			<div className="pm-cta-row">
-				<a href="/get-started" className="pm-btn-ink">
+			<div className="hn-cta-row">
+				<a href="/get-started" className="hn-btn-cta">
 					Get started →
 				</a>
 				<CloneChip />
@@ -52,35 +52,35 @@ export function LandingHero() {
 
 const FEATURES = [
 	{
-		num: "01 — AGENTS",
+		num: "01 / Agents",
 		title: "Prompt, tools, subagents",
 		text: "Coordinators dispatch work to specialized subagents, with streaming and checkpointing.",
 	},
 	{
-		num: "02 — GUARDRAILS",
+		num: "02 / Guardrails",
 		title: "Per-tool approval rules",
-		text: "Always allow, needs approval, or disabled — approvals land in chat or Slack.",
+		text: "Always allow, needs approval, or disabled. Approvals land in chat or Slack.",
 	},
 	{
-		num: "03 — RUNS",
+		num: "03 / Runs",
 		title: "Durable & scheduled",
 		text: "Redis-backed runs survive the browser; cron triggers run agents in the background.",
 	},
 	{
-		num: "04 — YOUR INFRA",
+		num: "04 / Your infra",
 		title: "Self-hosted, encrypted",
-		text: "AES-GCM keys, Argon2 auth, per-user OAuth tokens — all in your own Postgres.",
+		text: "AES-GCM keys, Argon2 auth, per-user OAuth tokens, all in your own Postgres.",
 	},
 ];
 
 export function FeatureStrip() {
 	return (
-		<div className="pm-feature-strip">
+		<div className="hn-feature-strip">
 			{FEATURES.map((feature) => (
-				<div key={feature.num} className="pm-feature-cell">
-					<div className="pm-feature-num">{feature.num}</div>
-					<div className="pm-feature-title">{feature.title}</div>
-					<p className="pm-feature-text">{feature.text}</p>
+				<div key={feature.num} className="hn-feature-cell">
+					<div className="hn-feature-num">{feature.num}</div>
+					<div className="hn-feature-title">{feature.title}</div>
+					<p className="hn-feature-text">{feature.text}</p>
 				</div>
 			))}
 		</div>
@@ -88,19 +88,19 @@ export function FeatureStrip() {
 }
 
 const AGENT_CHIPS = [
-	{ emoji: "📊", name: "data-analyst", background: "#D0F5EA" },
-	{ emoji: "🎧", name: "support-orchestrator", background: "#E4DFFF" },
-	{ emoji: "💶", name: "pricing-analyst", background: "#FFF5CC" },
+	{ emoji: "📊", name: "data-analyst", background: "#FBF0C9" },
+	{ emoji: "🎧", name: "support-orchestrator", background: "#F6DDE5" },
+	{ emoji: "💶", name: "pricing-analyst", background: "#F8E4C6" },
 ];
 
 export function AgentChips() {
 	return (
-		<div className="pm-agent-chips">
-			<span className="pm-agent-chips-label">agents in production:</span>
+		<div className="hn-agent-chips">
+			<span className="hn-agent-chips-label">agents in production:</span>
 			{AGENT_CHIPS.map((chip) => (
-				<span key={chip.name} className="pm-agent-chip">
+				<span key={chip.name} className="hn-agent-chip">
 					<span
-						className="pm-agent-chip-emoji"
+						className="hn-agent-chip-emoji"
 						style={{ background: chip.background }}
 					>
 						{chip.emoji}

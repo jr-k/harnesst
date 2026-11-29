@@ -1,1 +1,1 @@
-"""Personal memories owned by an Harnesst user."""
+"""Personal memories owned by a Harnesst user."""

@@ -6,7 +6,7 @@ This lets you build specialized agents (one great at SQL, one great at Slack-dra
 
 ## How it works
 
-When a coordinator has subagents attached, **harnesst** wraps each subagent as a tool of the coordinator's graph:
+When a coordinator has subagents attached, **Harnesst** wraps each subagent as a tool of the coordinator's graph:
 
 ```
 ┌──────────────────┐
@@ -31,7 +31,7 @@ A supervisor and its subagents share **one skill set** and, when the coordinator
 
 ## Constraints
 
-**harnesst** enforces two structural rules at bind time:
+**Harnesst** enforces two structural rules at bind time:
 
 - An agent that has subagents cannot itself be used as a subagent
 - An agent that is already a subagent cannot have subagents

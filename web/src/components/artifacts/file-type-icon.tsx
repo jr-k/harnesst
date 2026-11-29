@@ -2,12 +2,12 @@ import { cn } from "@/lib/utils";
 
 export function tone(mime: string): string {
   if (mime.includes("presentation")) return "#c2502f";
-  if (mime === "text/csv" || mime.includes("spreadsheet")) return "#1e7a56";
+  if (mime === "text/csv" || mime.includes("spreadsheet")) return "#2f7a4f";
   if (mime === "application/pdf") return "#b42318";
   if (mime === "text/html") return "#2a5c8a";
   if (mime.startsWith("image/")) return "#5b4bb0";
-  if (mime.startsWith("text/")) return "#56646a";
-  return "#8a9aa0";
+  if (mime.startsWith("text/")) return "#524c43";
+  return "#a3a3a3";
 }
 
 export function extension(filename: string): string {
@@ -40,13 +40,13 @@ export function FileTypeIcon({
       <path
         d="M4 1.5h16.5L30.5 11.5V36a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 36V4A2.5 2.5 0 0 1 4 1.5z"
         fill="#fff"
-        stroke="#dce4e4"
+        stroke="#ddd2c1"
         strokeWidth="1.5"
       />
       <path
         d="M20.5 1.5v7.5a2.5 2.5 0 0 0 2.5 2.5h7.5"
-        fill="#f1f5f5"
-        stroke="#dce4e4"
+        fill="#f0e9dc"
+        stroke="#ddd2c1"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />

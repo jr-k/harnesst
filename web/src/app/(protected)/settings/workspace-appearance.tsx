@@ -118,7 +118,7 @@ function AppearanceForm({
 						Preview
 					</span>
 					<div className="mt-3 flex h-14 items-center gap-3 rounded-[9px] border border-border bg-background px-3.5 dark:border-white/10">
-						<div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[7px] bg-petrol">
+						<div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[7px]">
 							{logoFile ? (
 								<ImageFilePreview file={logoFile} />
 							) : currentLogoUrl && !logoRemoved ? (
@@ -130,10 +130,10 @@ function AppearanceForm({
 								/>
 							) : (
 								// eslint-disable-next-line @next/next/no-img-element
-								<img src="/logo-dark.svg" alt="" className="size-5" />
+								<img src="/logo.svg" alt="" className="size-7 object-contain" />
 							)}
 						</div>
-						<span className="truncate font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
+						<span className="truncate font-display text-[16px] font-semibold tracking-[-0.02em] text-foreground">
 							{nextAppName}
 						</span>
 					</div>
@@ -185,7 +185,7 @@ function AppearanceForm({
 							label="Android notification badge"
 							accept="image/jpeg,image/png,image/webp"
 							hint="JPEG, PNG or WebP. The icon is converted to a white 96×96 silhouette."
-							previewContainerClassName="bg-[#0c1318] dark:bg-[#0c1318]"
+							previewContainerClassName="bg-panel dark:bg-panel"
 							previewImageClassName="object-contain p-1 brightness-0 invert"
 							onFileChange={(file) => {
 								setNotificationBadgeFile(file);

@@ -27,7 +27,7 @@ const PRIVATE_HINT = (
 	</span>
 );
 const INPUT_CLASS =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
 // GitHub and GitLab are not two vendors to choose between — they are the two
@@ -97,13 +97,13 @@ function HostCards({ value, onChange, detected }: { value: SkillSourceKind; onCh
 						}}
 						className={`flex cursor-pointer flex-col gap-[5px] rounded-[10px] border p-[13px] text-left transition-[border-color,box-shadow] ${
 							selected
-								? "border-petrol bg-[#F7FAFA] shadow-[0_0_0_3px_rgba(22,96,110,0.08)] dark:bg-petrol/10"
+								? "border-brand bg-hover dark:bg-white/[0.06]"
 								: "border-border hover:border-input"
 						}`}
 					>
 						<span className="flex items-center gap-2">
-							<span className={`flex size-3.5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${selected ? "border-petrol" : "border-faint"}`}>
-								{selected && <span className="size-[7px] rounded-full bg-petrol" />}
+							<span className={`flex size-3.5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${selected ? "border-brand" : "border-faint"}`}>
+								{selected && <span className="size-[7px] rounded-full bg-primary" />}
 							</span>
 							<span className="text-[13px] font-semibold text-foreground">{option.label}</span>
 							{detected === option.value && (
@@ -169,7 +169,7 @@ function PreviewPanel({ preview }: { preview: SkillSourcePreview }) {
 			{preview.skills.map((skill) => (
 				<div key={skill.path} className="border-b border-hairline px-4 py-2.5 last:border-b-0 dark:border-white/5">
 					<div className="flex min-w-0 items-center gap-2">
-						<span className={`truncate text-[12.5px] font-semibold ${skill.ok ? "text-petrol" : "text-meta line-through"}`}>{skill.name}</span>
+						<span className={`truncate text-[12.5px] font-semibold ${skill.ok ? "text-brand" : "text-meta line-through"}`}>{skill.name}</span>
 						<SkillRequirementChip scriptCount={skill.scriptCount} />
 						<span className="ml-auto truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">{skill.path}</span>
 					</div>
@@ -208,7 +208,7 @@ function ImportSummary({ preview }: { preview: SkillSourcePreview }) {
 	return (
 		<span className="block">
 			<span className="block">
-				From <span className="font-mono text-[12.5px] font-semibold text-petrol">{preview.name}</span> at{" "}
+				From <span className="font-mono text-[12.5px] font-semibold text-foreground">{preview.name}</span> at{" "}
 				<span className="font-mono text-[12.5px]">{shortRevision(preview.revision)}</span>. Ready skills are pinned to the
 				commit read when you connect, until the next sync.
 			</span>
@@ -219,7 +219,7 @@ function ImportSummary({ preview }: { preview: SkillSourcePreview }) {
 							key={skill.path}
 							className="flex items-center gap-2 border-b border-hairline px-3 py-1.5 last:border-b-0 dark:border-white/5"
 						>
-							<span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-petrol">
+							<span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-foreground">
 								{skill.name}
 							</span>
 							<SkillRequirementChip scriptCount={skill.scriptCount} />
@@ -402,7 +402,7 @@ export default function NewSkillSourcePage() {
 					<div className="mt-4 flex items-start gap-4">
 						<SourceHostTile url={url} kind={effectiveKind} size={38} />
 						<div className="min-w-0">
-							<h1 className="font-display text-[26px] font-bold tracking-[-0.035em] text-foreground">Connect a repository</h1>
+							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">Connect a repository</h1>
 							<p className="mt-1.5 text-[14px] leading-[1.55] text-body dark:text-panel-body">
 								Every skill folder containing a <span className="font-mono text-[12.5px]">SKILL.md</span> becomes
 								available in the library, pinned to its content. Each sync brings in upstream changes; nothing
@@ -535,9 +535,6 @@ export default function NewSkillSourcePage() {
 						</div>
 
 						<div className="flex items-center gap-3 rounded-[10px] border border-border bg-sidebar px-4 py-3 dark:bg-white/[0.02]">
-							<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-petrol-tint text-petrol dark:bg-white/10">
-								{busy === "preview" ? <Loader2 className="size-4 animate-spin" /> : <CircleCheck className="size-4" />}
-							</span>
 							<div className="min-w-0 flex-1">
 								<p className="text-[13px] font-semibold text-foreground">Preview before connecting</p>
 								<p className="text-[12px] text-subtle dark:text-muted-foreground">Reads the repository once and lists what would be imported. Saves nothing.</p>
@@ -550,6 +547,7 @@ export default function NewSkillSourcePage() {
 									void handlePreview();
 								}}
 							>
+								{busy === "preview" && <Loader2 className="size-3.5 animate-spin" />}
 								Preview
 							</HeaderButton>
 						</div>

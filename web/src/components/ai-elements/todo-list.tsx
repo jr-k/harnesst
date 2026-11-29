@@ -51,7 +51,7 @@ const TodoItem = memo(({ todo }: TodoItemProps) => {
 					<span className="text-muted-foreground">&#9675;</span>
 				)}
 				{todo.status === "in_progress" && (
-					<span className="text-primary animate-pulse">&#9673;</span>
+					<span className="text-brand animate-pulse">&#9673;</span>
 				)}
 				{todo.status === "completed" && (
 					<span className="text-emerald-500">&#10003;</span>

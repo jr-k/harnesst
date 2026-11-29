@@ -59,7 +59,7 @@ function ResetPasswordContent() {
 			footer={
 				<Link
 					href="/auth"
-					className="whitespace-nowrap font-semibold text-petrol hover:text-foreground"
+					className="whitespace-nowrap font-semibold text-brand hover:text-foreground"
 				>
 					Back to sign in
 				</Link>
@@ -70,7 +70,7 @@ function ResetPasswordContent() {
 			{isComplete ? (
 				<Link
 					href="/auth"
-					className="flex whitespace-nowrap rounded-md bg-ink p-3.5 text-center text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+					className="flex whitespace-nowrap rounded-md bg-foreground p-3.5 text-center text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
 				>
 					<span className="w-full">Sign in with your new password</span>
 				</Link>

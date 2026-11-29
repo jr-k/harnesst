@@ -77,14 +77,14 @@ export function useDescribeTool(
         return {
           serverName: "Precision",
           toolName: "find_tools",
-          icon: "/pwa-icon.svg",
+          icon: "/pwa-icon-192.png",
         };
       }
       if (!server && /^load_mcp_tools(?:_\d+)?$/.test(name)) {
         return {
           serverName: "Precision",
           toolName: "load_tools",
-          icon: "/pwa-icon.svg",
+          icon: "/pwa-icon-192.png",
         };
       }
       return {
@@ -141,7 +141,7 @@ export const ToolStep = memo(function ToolStep({
     ) : state === "awaiting-approval" ? (
       <NeedsApprovalBadge />
     ) : state === "running" ? (
-      <Loader2 className="size-3 animate-spin text-petrol" />
+      <Loader2 className="size-3 animate-spin text-brand" />
     ) : state === "error" ? (
       <XCircleIcon className="size-3.5 text-destructive" />
     ) : state === "rejected" ? (
@@ -196,7 +196,7 @@ export const ToolStep = memo(function ToolStep({
               <ApprovalButton
                 approval={approval}
                 decision="approve"
-                className="bg-petrol text-white transition-opacity hover:opacity-90"
+                className="bg-foreground text-background transition-opacity hover:opacity-90"
               >
                 Approve
               </ApprovalButton>
@@ -293,7 +293,7 @@ const ToolResult = ({ tc }: { tc: ToolCallView }) => {
                     setLoadError(null);
                     setAttempt((n) => n + 1);
                   }}
-                  className="cursor-pointer font-semibold text-petrol underline-offset-2 hover:underline dark:text-panel-terminal"
+                  className="cursor-pointer font-semibold text-brand underline-offset-2 hover:underline dark:text-panel-terminal"
                 >
                   Retry
                 </button>

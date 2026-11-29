@@ -4,9 +4,9 @@ The sandbox lets an LLM run arbitrary shell commands against a filesystem. That 
 
 ## Isolation model
 
-Every sandbox is an isolated container, **per-thread** — the sandbox tied to thread A cannot be reached from thread B — and opened by **harnesst** at the start of each run of a sandbox-bound agent. No idle containers sit around beyond the provider's own lifetime rules.
+Every sandbox is an isolated container, **per-thread** — the sandbox tied to thread A cannot be reached from thread B — and opened by **Harnesst** at the start of each run of a sandbox-bound agent. No idle containers sit around beyond the provider's own lifetime rules.
 
-The **harnesst** backend never executes commands itself — it always delegates to the sandbox runtime. So the blast radius of a malicious prompt is whatever your sandbox deployment allows the container to do.
+The **Harnesst** backend never executes commands itself — it always delegates to the sandbox runtime. So the blast radius of a malicious prompt is whatever your sandbox deployment allows the container to do.
 
 **With OpenSandbox**, containers are managed by [OpenSandbox](https://github.com/alibaba/OpenSandbox) and have a **TTL** of 30 minutes, renewed each time the thread runs; after expiry they are destroyed and any state inside is lost.
 
@@ -21,7 +21,7 @@ The **harnesst** backend never executes commands itself — it always delegates 
 
 ## Credentials
 
-The API key or gateway secret you enter for a sandbox is **encrypted at rest** (Fernet — AES-128-CBC with an HMAC-SHA256 tag, keyed from `BACKEND_ENCRYPTION_SALT`, like MCP API keys and OAuth client secrets) and never returned by the API — only a last-characters hint for admins. Put the OpenSandbox controller on a private network (VPC, internal DNS) and only let the **harnesst** backend reach it. **Use server proxy** routes file reads and writes through the controller rather than direct container ports, which is simpler in firewalled environments.
+The API key or gateway secret you enter for a sandbox is **encrypted at rest** (Fernet — AES-128-CBC with an HMAC-SHA256 tag, keyed from `BACKEND_ENCRYPTION_SALT`, like MCP API keys and OAuth client secrets) and never returned by the API — only a last-characters hint for admins. Put the OpenSandbox controller on a private network (VPC, internal DNS) and only let the **Harnesst** backend reach it. **Use server proxy** routes file reads and writes through the controller rather than direct container ports, which is simpler in firewalled environments.
 
 ## Volume mounts (OpenSandbox only)
 
@@ -35,7 +35,7 @@ Format: `host_path:sandbox_path[:ro]`, comma-separated.
 
 - Each entry becomes a volume on every sandbox spun up from this row
 - The `:ro` suffix mounts read-only
-- Paths are resolved (`~` expanded) and checked for existence on the **harnesst backend** host, and skipped with a warning when missing — mounts are meant for a controller running on the same host as the backend
+- Paths are resolved (`~` expanded) and checked for existence on the **Harnesst backend** host, and skipped with a warning when missing — mounts are meant for a controller running on the same host as the backend
 
 Treat the host paths you mount as **public** to any agent bound to that sandbox. If you mount `/srv/data` read-only, every such agent can read it. If you mount `/tmp/harnesst` read-write, every sandbox can write to it — it is a shared scratch space. This is also how a sandbox can be given a credential file (a service account key, a `gcloud` configuration) without baking it into the image: mount it read-only, and bind that sandbox only to the agents that should have it.
 
@@ -43,7 +43,7 @@ Treat the host paths you mount as **public** to any agent bound to that sandbox.
 
 Two timeouts apply:
 
-- **Per-command timeout** — the sandbox's **Timeout (seconds)**, default 1800. If a single `execute` call doesn't finish in this window, **harnesst** interrupts it and returns `exit_code=124`.
+- **Per-command timeout** — the sandbox's **Timeout (seconds)**, default 1800. If a single `execute` call doesn't finish in this window, **Harnesst** interrupts it and returns `exit_code=124`.
 - **Container lifetime** — 30 minutes on OpenSandbox (renewed on every run); the idle **Auto-stop** on Daytona (a stopped sandbox is woken, not lost); none on Cloud Run, where the gateway instance and GCS snapshots bound it.
 
 Keep the per-command timeout tight. Long-running commands are rare in practice and chew up sandbox capacity.

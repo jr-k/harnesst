@@ -480,8 +480,8 @@ export function ConnectServersDialog({
 						</div>
 					)}
 					{modeNotice && (
-						<div className="mt-2 flex items-start gap-2.5 rounded-[9px] border border-petrol/20 bg-petrol/5 px-3 py-2.5 text-left dark:border-panel-terminal/20 dark:bg-panel-terminal/8">
-							<InfoIcon className="mt-0.5 size-3.5 shrink-0 text-petrol dark:text-panel-terminal" />
+						<div className="mt-2 flex items-start gap-2.5 rounded-[9px] border border-border bg-hover px-3 py-2.5 text-left dark:border-white/10 dark:bg-white/[0.06]">
+							<InfoIcon className="mt-0.5 size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
 							<p className="text-[11.5px] leading-[1.5] text-subtle dark:text-panel-body">
 								<span className="font-semibold text-foreground">
 									{modeNotice.label}
@@ -492,7 +492,7 @@ export function ConnectServersDialog({
 					)}
 				</DialogHeader>
 
-				<div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[14px] border border-hairline bg-card shadow-[0_1px_2px_rgba(20,35,38,0.03)] sm:h-[500px] sm:flex-row dark:border-white/8 dark:bg-white/[0.025]">
+				<div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[14px] border border-hairline bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:h-[500px] sm:flex-row dark:border-white/8 dark:bg-white/[0.025]">
 					<div className="order-2 flex w-full shrink-0 flex-col border-t border-hairline bg-sidebar/70 p-1.5 sm:order-none sm:w-[220px] sm:border-t-0 sm:border-r sm:p-2.5 dark:border-white/8 dark:bg-white/[0.025]">
 						<div
 							role="tablist"
@@ -536,7 +536,7 @@ export function ConnectServersDialog({
 										className={cn(
 											"group relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1 rounded-[10px] px-1 py-2 text-center whitespace-nowrap transition-[background-color,color,box-shadow] sm:w-full sm:flex-none sm:flex-row sm:gap-2.5 sm:px-2.5 sm:py-2.5 sm:text-left",
 											isActive
-												? "bg-card text-foreground shadow-[0_1px_4px_rgba(20,35,38,0.09)] ring-1 ring-border/70 dark:bg-white/10 dark:ring-white/10"
+												? "bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.09)] ring-1 ring-border/70 dark:bg-white/10 dark:ring-white/10"
 												: "text-meta hover:bg-card/70 hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5",
 										)}
 									>
@@ -544,7 +544,7 @@ export function ConnectServersDialog({
 											className={cn(
 												"flex size-6 shrink-0 items-center justify-center transition-colors sm:size-7",
 												isActive
-													? "text-petrol dark:text-panel-terminal"
+													? "text-foreground dark:text-foreground"
 													: "text-meta group-hover:text-foreground dark:text-panel-dim",
 											)}
 										>
@@ -561,7 +561,7 @@ export function ConnectServersDialog({
 												className={cn(
 													"shrink-0 font-mono text-[8.5px] font-semibold tabular-nums sm:rounded-full sm:px-1.5 sm:py-0.5 sm:text-[9.5px]",
 													isActive
-														? "text-petrol sm:bg-petrol/10 dark:text-panel-terminal"
+														? "text-foreground sm:bg-hover dark:text-foreground"
 														: "text-meta sm:bg-hover dark:text-panel-dim sm:dark:bg-white/5",
 												)}
 											>
@@ -598,7 +598,7 @@ export function ConnectServersDialog({
 									placeholder={searchPlaceholder}
 									aria-label={searchPlaceholder}
 									autoComplete="off"
-									className="h-9 w-full rounded-[9px] border border-hairline bg-sidebar pr-20 pl-9 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-meta focus:border-petrol/45 focus:bg-card focus:ring-2 focus:ring-petrol/10 dark:border-white/8 dark:bg-white/5 dark:text-panel-button dark:placeholder:text-panel-dim dark:focus:border-panel-terminal/35 dark:focus:bg-white/[0.07] dark:focus:ring-panel-terminal/10"
+									className="h-9 w-full rounded-[9px] border border-hairline bg-sidebar pr-20 pl-9 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-meta focus:border-brand/45 focus:bg-card focus:ring-2 focus:ring-brand/10 dark:border-white/8 dark:bg-white/5 dark:text-panel-button dark:placeholder:text-panel-dim dark:focus:border-panel-terminal/35 dark:focus:bg-white/[0.07] dark:focus:ring-panel-terminal/10"
 								/>
 								<div className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1">
 									{normalizedSearchQuery && (
@@ -688,7 +688,7 @@ export function ConnectServersDialog({
 															onClick={() => {
 																void handleConnect(server);
 															}}
-															className="flex h-8 min-w-[82px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-petrol px-3 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
+															className="flex h-8 min-w-[82px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-foreground px-3 text-[11.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
 														>
 															{isConnecting ? (
 																<LoaderIcon className="size-3.5 animate-spin" />
@@ -724,7 +724,6 @@ export function ConnectServersDialog({
 							)
 						) : (
 							<EmptyState
-								icon={PlugIcon}
 								title="No MCP servers"
 								description="This agent has no MCP server enabled."
 							/>
@@ -778,7 +777,7 @@ export function ConnectServersDialog({
 														</p>
 													)}
 												</div>
-												<ExternalLinkIcon className="size-3.5 shrink-0 text-meta transition-colors group-hover:text-petrol dark:text-panel-dim" />
+												<ExternalLinkIcon className="size-3.5 shrink-0 text-meta transition-colors group-hover:text-brand dark:text-panel-dim" />
 											</Link>
 											<Checkbox
 												checked={isEnabled}
@@ -802,7 +801,6 @@ export function ConnectServersDialog({
 							)
 						) : (
 							<EmptyState
-								icon={SparklesIcon}
 								title="No skills"
 								description="This agent has no skill enabled."
 							/>
@@ -873,7 +871,6 @@ export function ConnectServersDialog({
 							)
 						) : (
 							<EmptyState
-								icon={BoxIcon}
 								title="No sandboxes"
 								description="This agent has no sandbox enabled."
 							/>
@@ -945,7 +942,6 @@ export function ConnectServersDialog({
 						)
 					) : (
 						<EmptyState
-							icon={GitForkIcon}
 							title="No subagents"
 							description="This agent has no subagent enabled."
 						/>
@@ -1007,9 +1003,6 @@ function ConnectionStatusBadge() {
 function SearchEmptyState({ query }: { query: string }) {
 	return (
 		<div className="flex min-h-[180px] flex-col items-center justify-center px-6 text-center">
-			<div className="mb-3 flex size-10 items-center justify-center rounded-full bg-hover text-meta dark:bg-white/5 dark:text-panel-dim">
-				<SearchIcon className="size-4" />
-			</div>
 			<p className="text-[13px] font-semibold text-foreground">No matches</p>
 			<p className="mt-1 max-w-[280px] truncate text-[11.5px] text-meta dark:text-panel-dim">
 				No resources match “{query.trim()}”.
@@ -1019,19 +1012,14 @@ function SearchEmptyState({ query }: { query: string }) {
 }
 
 function EmptyState({
-	icon: Icon,
 	title,
 	description,
 }: {
-	icon: typeof PlugIcon;
 	title: string;
 	description: string;
 }) {
 	return (
 		<div className="flex min-h-[180px] flex-col items-center justify-center text-center">
-			<div className="mb-3 flex size-10 items-center justify-center rounded-full bg-hover text-meta dark:bg-white/5 dark:text-panel-dim">
-				<Icon className="size-4" />
-			</div>
 			<p className="text-[13px] font-semibold text-foreground">{title}</p>
 			<p className="mt-1 text-[11.5px] text-meta dark:text-panel-dim">
 				{description}

@@ -75,7 +75,7 @@ export function SelectAgentDialog({
 							role="option"
 							aria-selected={false}
 							data-keyboard-option="true"
-							className="flex w-full items-center gap-3.5 px-3 py-2.5 rounded-[8px] hover:bg-hover focus-visible:bg-hover dark:hover:bg-white/5 dark:focus-visible:bg-white/5 cursor-pointer text-left outline-none transition-colors group focus-visible:ring-2 focus-visible:ring-petrol/35"
+							className="flex w-full items-center gap-3.5 px-3 py-2.5 rounded-[8px] hover:bg-hover focus-visible:bg-hover dark:hover:bg-white/5 dark:focus-visible:bg-white/5 cursor-pointer text-left outline-none transition-colors group focus-visible:ring-2 focus-visible:ring-brand/35"
 							onClick={() => { handleSelectAgent(agent); }}
 						>
 							<AgentAvatar

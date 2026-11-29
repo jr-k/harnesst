@@ -114,7 +114,7 @@ export function UsageFilterSearch({
 					align="end"
 					sideOffset={6}
 					collisionPadding={16}
-					className="z-50 w-[340px] overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(10,25,30,0.16)] dark:border-white/10"
+					className="z-50 w-[340px] overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.16)] dark:border-white/10"
 				>
 					<div className="border-b border-border p-2">
 						<div className="relative">
@@ -143,7 +143,7 @@ export function UsageFilterSearch({
 								}}
 								aria-label="Search projects, vendors, models, users, agents and triggers"
 								placeholder="Project, vendor, model, user…"
-								className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-petrol"
+								className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-brand"
 							/>
 						</div>
 					</div>
@@ -173,7 +173,7 @@ export function UsageFilterSearch({
 										}}
 										className={cn(
 											"my-px flex cursor-pointer items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-foreground outline-none data-[highlighted]:bg-sidebar",
-											active && "bg-petrol-tint dark:bg-white/5",
+											active && "bg-hover dark:bg-white/5",
 										)}
 									>
 										{Icon ? (
@@ -187,7 +187,7 @@ export function UsageFilterSearch({
 										<span className="shrink-0 font-mono text-[11.5px] tabular-nums text-meta">
 											{formatMoney(option.cost, currency)}
 										</span>
-										{active && <Check className="size-3.5 shrink-0 text-petrol" />}
+										{active && <Check className="size-3.5 shrink-0 text-brand" />}
 									</DropdownMenuPrimitive.Item>
 								</Fragment>
 							);

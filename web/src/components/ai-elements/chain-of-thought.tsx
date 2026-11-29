@@ -20,7 +20,7 @@ import { MessageResponse } from "./message";
 import { Shimmer } from "./shimmer";
 
 // ---------------------------------------------------------------------------
-// Petrol Mono chain of thought (design 8a): the agent's work renders as a
+// Harnesst chain of thought (design 8a): the agent's work renders as a
 // mid-air timeline — a collapsible "✦ Worked" header, then steps hanging on
 // a 1px rail. Tool calls and subagent calls are both steps.
 // ---------------------------------------------------------------------------
@@ -238,7 +238,7 @@ export const ChainStepIcon = ({
 		<TooltipTrigger asChild>
 			<span
 				aria-label={name}
-				className="relative z-[1] flex size-[22px] shrink-0 cursor-help items-center justify-center rounded-[6px] border border-border bg-card transition-[border-color,box-shadow,transform] hover:-translate-y-px hover:border-petrol/35 hover:shadow-[0_3px_10px_rgba(20,64,70,0.12)]"
+				className="relative z-[1] flex size-[22px] shrink-0 cursor-help items-center justify-center rounded-[6px] border border-border bg-card transition-[border-color,box-shadow,transform] hover:-translate-y-px hover:border-brand/35 hover:shadow-[0_3px_10px_rgba(0,0,0,0.12)]"
 			>
 				{icon ? (
 					<Image
@@ -259,7 +259,7 @@ export const ChainStepIcon = ({
 		<TooltipContent
 			side="top"
 			sideOffset={8}
-			className="flex max-w-64 items-center gap-2 rounded-[8px] border border-white/10 bg-[#122326] px-2.5 py-1.5 text-white shadow-[0_10px_28px_rgba(7,25,28,0.28)] [&_svg]:fill-[#122326] [&_svg]:bg-[#122326]"
+			className="flex max-w-64 items-center gap-2 rounded-[8px] border border-white/10 bg-ink px-2.5 py-1.5 text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] [&_svg]:fill-ink [&_svg]:bg-ink"
 		>
 			<span className="truncate text-[11.5px] font-semibold">{name}</span>
 		</TooltipContent>
@@ -502,7 +502,7 @@ export const ChainReasoningLine = ({
 }) => (
 	<ChainLine
 		className={className}
-		node={<ChainLineNode className="text-petrol">✦</ChainLineNode>}
+		node={<ChainLineNode className="text-foreground">✦</ChainLineNode>}
 	>
 		{/* The caret lives on this wrapper, not on MessageResponse: that one is
 		    memoized on `children` alone, so a className flip with unchanged
@@ -510,7 +510,7 @@ export const ChainReasoningLine = ({
 		<div
 			className={cn(
 				streaming &&
-					"[&>*>*:last-child]:after:ml-0.5 [&>*>*:last-child]:after:inline-block [&>*>*:last-child]:after:h-3 [&>*>*:last-child]:after:w-1 [&>*>*:last-child]:after:animate-pulse [&>*>*:last-child]:after:rounded-sm [&>*>*:last-child]:after:bg-petrol [&>*>*:last-child]:after:align-text-bottom [&>*>*:last-child]:after:content-['']",
+					"[&>*>*:last-child]:after:ml-0.5 [&>*>*:last-child]:after:inline-block [&>*>*:last-child]:after:h-3 [&>*>*:last-child]:after:w-1 [&>*>*:last-child]:after:animate-pulse [&>*>*:last-child]:after:rounded-sm [&>*>*:last-child]:after:bg-primary [&>*>*:last-child]:after:align-text-bottom [&>*>*:last-child]:after:content-['']",
 			)}
 		>
 			{/* The italic is the subagent's "voice" for prose; bold and markdown
@@ -547,7 +547,7 @@ export const ChainReasoningStep = ({
 }) => (
 	<ChainStep
 		node={
-			<span className="relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border border-border bg-card text-[11px] text-petrol">
+			<span className="relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border border-border bg-card text-[11px] text-foreground">
 				✦
 			</span>
 		}
@@ -567,7 +567,7 @@ export const ChainReasoningStep = ({
 		summary={text.split("\n").find((line) => line.trim()) ?? ""}
 		meta={
 			streaming ? (
-				<Loader2 className="size-3 animate-spin text-petrol" />
+				<Loader2 className="size-3 animate-spin text-brand" />
 			) : undefined
 		}
 		lockOpen={streaming}

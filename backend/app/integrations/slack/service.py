@@ -84,7 +84,7 @@ class AgentSlackBotService:
             "display_information": {
                 "name": display_name,
                 "description": f"Chat with {display_name}, a dedicated AI agent.",
-                "background_color": "#16606E",
+                "background_color": "#14130E",
             },
             "features": {
                 "app_home": {

@@ -28,7 +28,7 @@ function tileFor(size: 26 | 32 | 38 | 52): { tileClass: string; iconPx: number }
 		case 52:
 			return {
 				tileClass:
-					"size-[52px] rounded-[14px] shadow-[0_2px_8px_rgba(10,25,30,0.16)]",
+					"size-[52px] rounded-[14px] shadow-[0_2px_8px_rgba(0,0,0,0.16)]",
 				iconPx: 28,
 			};
 	}
@@ -59,7 +59,7 @@ export function ServerIconTile({
 		<span
 			style={showsImage ? undefined : fallbackStyle}
 			className={cn(
-				"flex shrink-0 items-center justify-center font-bold uppercase shadow-[0_2px_6px_rgba(10,25,30,0.14)]",
+				"flex shrink-0 items-center justify-center font-bold uppercase shadow-[0_2px_6px_rgba(0,0,0,0.14)]",
 				showsUploadedImage
 					? "overflow-hidden"
 					: showsImage && "bg-white dark:bg-white/10",

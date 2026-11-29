@@ -1,212 +1,110 @@
 <div align="center">
-  <img src="docs/public/logo.svg#gh-light-mode-only" alt="harnesst" width="112" />
-  <img src="docs/public/logo-dark.svg#gh-dark-mode-only" alt="harnesst" width="112" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/logo-vertical-dark.svg" />
+    <img src="docs/public/logo-vertical.svg" alt="Harnesst" width="180" />
+  </picture>
 
-  <h1>harnesst</h1>
-  <p><strong>A self-hosted home for team AI agents.</strong></p>
+  <h3>Your team's AI agents, self-hosted.</h3>
+
   <p>
-    Build once, then use your agents from the browser, an installable mobile app,
-    Slack, Telegram, WhatsApp, webhooks, or your own products.
+    Plug in any remote MCP server, pick any model, and give the whole company<br />
+    agents they can use from the browser, their phone, Slack or your own product.
   </p>
 
   <p>
-    <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver"></a>
-    <a href="https://github.com/jr-k/harnesst/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/jr-k/harnesst"></a>
-    <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat"></a>
-    <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Container images" src="https://img.shields.io/badge/images-GHCR-181717?logo=github"></a>
-    <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/harnesst"></a>
+    <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver&color=E8A755"></a>
+    <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Docker images" src="https://img.shields.io/badge/docker-GHCR-111111?logo=docker&logoColor=white"></a>
+    <a href="./LICENSE"><img alt="AGPL-3.0 license" src="https://img.shields.io/github/license/jr-k/harnesst?color=111111"></a>
+    <a href="https://github.com/jr-k/harnesst/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jr-k/harnesst?style=flat&color=E8A755"></a>
   </p>
 
   <p>
     <a href="#quick-start"><strong>Quick start</strong></a>
     &nbsp;/&nbsp;
-    <a href="#what-this-fork-adds"><strong>Fork additions</strong></a>
+    <a href="#features"><strong>Features</strong></a>
     &nbsp;/&nbsp;
-    <a href="#the-agent-platform-underneath"><strong>Platform</strong></a>
+    <a href="./docs/content"><strong>Docs</strong></a>
   </p>
 </div>
 
 ---
 
-harnesst gives a team one place to create, run, share, and govern AI agents. Connect
-remote MCP servers, choose an LLM, add skills and context, then let people use the
-result without asking everyone to configure their own stack.
+Most agent tools are built for one person at a keyboard. Harnesst is built for
+a team: an admin connects the tools and models once, anyone builds agents on
+top, and everyone uses them wherever they already work. Conversations,
+credentials and usage data never leave your infrastructure.
 
-It is open source, self-hosted, and provider-independent. Conversations,
-credentials, permissions, and usage data stay in infrastructure you control.
+- **Everything through MCP.** Tools, search, skills and context all arrive over
+  remote MCP, so the platform stays small and you stay free to swap any piece.
+- **Any model.** Anthropic, OpenAI, Google, DeepSeek, OpenRouter, Ollama and
+  more, configured from the admin UI.
+- **Yours.** Open source, one `docker compose`, no telemetry, no lock-in.
 
-## Why this fork
+## Features
 
-This repository builds on the
-[original auxilia project](https://github.com/keurcien/auxilia) and focuses on
-the parts that turn an agent playground into a product people can use every day:
-mobile access, notifications, projects, collaboration, administration,
-integrations, and operational resilience.
+**Agents that do real work.** Instructions, a model and a curated set of MCP
+tools. Each tool can be disabled or put behind a human approval. Add skills,
+subagents, sandboxed code execution and structured output when you need them.
 
-The fork follows a short release cycle. Features proven in real deployments are
-shipped in small increments, then hardened as usage grows.
+**Available everywhere.** Web app, installable PWA with push notifications,
+Slack, Telegram, WhatsApp, webhooks and an HTTP API to embed agents in your
+own products.
 
-## What this fork adds
+**Running while you sleep.** Cron and webhook triggers, one-shot reminders and
+durable background runs that stream, resume, cancel and survive restarts.
 
-The highlights below focus on capabilities added by this fork.
+**Built for teams.** Workspaces, teams, roles and per-agent permissions.
+Projects to group conversations, memories, file artifacts and shareable
+read-only snapshots.
 
-### Use harnesst anywhere
+**Ready for production.** Usage and cost tracking, Langfuse tracing, TOTP
+two-factor auth, Google sign-in, personal access tokens, secrets encrypted at
+rest and full white-label branding.
 
-- **Installable PWA**: add harnesst to iOS, Android, or desktop with instance
-  branding, app icons, and a standalone experience.
-- **Web Push notifications**: receive agent completion alerts outside the app,
-  open the right conversation directly, and customize the Android monochrome
-  notification badge.
-- **Mobile-native navigation**: responsive chat and administration views,
-  touch-driven drawers that follow the finger, safe-area support, and layouts
-  designed for narrow screens.
-- **Personal preferences**: browser notifications, response sounds, external
-  link confirmation, navigation shortcuts, and a guided preferences onboarding.
-
-### Keep work and context together
-
-- **Projects**: group conversations and triggers in nested folders, attach
-  project instructions and context files, control visibility, and manage
-  projects through MCP.
-- **Better conversations**: queue prompts while a run is active, track unread
-  replies, filter and organize threads, manage conversation resources, and
-  preserve work across long-running jobs.
-- **Memories**: let agents retain useful user context automatically, with
-  controls for reviewing and managing what was remembered.
-- **Artifacts and sharing**: persist generated files locally or in object
-  storage, preview common formats, download results, and publish rich,
-  read-only conversation snapshots.
-
-### Connect agents to the rest of the company
-
-- **Side channels**: assign agents to Slack, Telegram, and WhatsApp. Conversations
-  keep their runtime settings, tool approvals, context, and progress updates.
-- **Managed databases**: connect PostgreSQL, MySQL, MariaDB, SQL Server, and
-  Oracle, or upload SQLite files. Credentials are encrypted, writes can be
-  disabled, and query limits stay under workspace control.
-- **Automation**: trigger agents on a schedule or through a webhook, override
-  selected run inputs, and follow execution in the same durable runtime as web
-  conversations. One-shot triggers pause themselves after their first firing,
-  for reminders that must not repeat.
-- **Native data access**: add Gmail and provider-native web search alongside
-  remote MCP tools.
-
-### Run a real multi-user instance
-
-- **Multiple workspaces**: isolate members, agents, projects, MCP servers,
-  integrations, and credentials while keeping workspace switching simple.
-- **Teams and permissions**: combine workspace roles, teams, resource
-  visibility, and per-agent grants for precise access control.
-- **Administration**: supervise user sessions, inspect usage and costs, manage
-  conversations, configure integrations, and propagate workspace changes in
-  real time.
-- **Security and identity**: password recovery, TOTP two-factor authentication,
-  Google sign-in, personal access tokens, encrypted secrets, and configurable
-  authentication policies.
-- **White-label appearance**: change the instance name, logos, PWA identity,
-  browser metadata, notification badge, and authentication branding from the
-  application.
-
-### Operate MCP and models without the rough edges
-
-- **Expanded MCP management**: a large remote-server catalog, richer connection
-  diagnostics, manual OAuth flows, shared service identities, custom
-  credentials, provider quirks, and per-tool controls.
-- **harnesst as an MCP server**: expose authenticated workspace operations to
-  other MCP clients through OAuth.
-- **More model choice**: configure Anthropic, OpenAI, Google, DeepSeek,
-  OpenRouter, Ollama, Xiaomi, and Meta models from the administration UI.
-- **Graceful degradation**: a broken sandbox, unavailable MCP server, skill
-  failure, or subagent issue is surfaced as a warning without blocking a prompt
-  that the LLM can still answer.
-
-## The agent platform underneath
-
-The original harnesst foundations remain at the center of the product:
-
-- reusable agents with instructions, models, and individually governed tools
-- remote MCP servers with API key, OAuth, and service authentication
-- human approval before sensitive tool calls
-- skills, subagents, structured output, and sandboxed code execution
-- durable background runs with streaming, resume, cancellation, and recovery
-- scheduled triggers and an API for embedding agents in other products
-- Langfuse observability and detailed usage accounting
+**MCP without the friction.** A large catalog of remote servers, API key, OAuth
+and shared service identities, connection diagnostics, and Harnesst itself
+exposed as an MCP server.
 
 ## Quick start
 
-You need Docker and Docker Compose.
+You only need Docker.
 
 ```bash
-git clone https://github.com/jr-k/harnesst.git
-cd harnesst
+git clone https://github.com/jr-k/harnesst.git && cd harnesst
 cp .env.example .env
-make build
-make up
+make build && make up
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The first account becomes
-the administrator. Add an LLM provider in the settings, create an agent, and
-start a conversation.
+Open [localhost:3000](http://localhost:3000). The first account becomes the
+admin: add an LLM provider, create an agent, start chatting.
 
-PostgreSQL, Redis, the optional database gateway, and the local sandbox service
-are included in the Compose stack.
-
-### Before a production deployment
-
-At minimum, replace these development values in `.env`:
+Before going to production, set these in `.env`:
 
 ```dotenv
-BACKEND_JWT_SECRET_KEY=replace-with-a-long-random-secret
-BACKEND_ENCRYPTION_SALT=replace-with-a-stable-random-secret
+BACKEND_JWT_SECRET_KEY=a-long-random-secret
+BACKEND_ENCRYPTION_SALT=a-stable-random-secret   # never change once secrets are stored
 BACKEND_COOKIE_SECURE=true
 ```
 
-Keep `BACKEND_ENCRYPTION_SALT` stable after credentials have been saved. Changing
-it without re-encrypting existing data makes those secrets unreadable.
-
-Optional features use their own settings:
-
-- `WEB_PUSH_VAPID_*` for browser and PWA notifications
-- `SMTP_*` for password recovery email
-- artifact storage variables for S3-compatible storage or Google Cloud Storage
-- side-channel credentials for Slack, Telegram, and WhatsApp
-
-See the deployment documentation in [`docs/`](./docs) for the complete
-configuration.
+Push notifications, email, object storage and side channels are optional and
+documented in [`docs/`](./docs/content/deploy).
 
 ## Development
 
-The local development command starts PostgreSQL, Redis, the backend, and the
-frontend with hot reload:
-
 ```bash
-make dev
+make dev   # Postgres, Redis, backend and frontend with hot reload
 ```
 
-The main stack is:
-
-- **Frontend**: Next.js 16, React 19, Tailwind CSS, and Zustand
-- **Backend**: FastAPI, SQLModel, PostgreSQL, and Redis
-- **Agent runtime**: LangGraph, deepagents, and the Agent Streaming Protocol
-- **Tools**: remote MCP over Streamable HTTP
-- **Sandbox**: OpenSandbox locally, with pluggable hosted providers
-
-Architecture and contribution conventions live in
+Next.js 16 and React 19 on the front, FastAPI, PostgreSQL and Redis on the
+back, LangGraph and deepagents for the runtime. Conventions live in
 [`CLAUDE.md`](./CLAUDE.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
-## Documentation and help
+## Credits
 
-- [Releases](https://github.com/jr-k/harnesst/releases)
-- [Issues](https://github.com/jr-k/harnesst/issues)
-- [Original project](https://github.com/keurcien/auxilia)
-
-## License
-
-harnesst is available under the [AGPL-3.0 license](./LICENSE).
+Harnesst started from [auxilia](https://github.com/keurcien/auxilia) by
+[@keurcien](https://github.com/keurcien) and keeps its core idea: a simple web
+MCP client where every piece of context arrives through MCP.
 
 <div align="center">
-  <sub>
-    Built with <a href="https://www.langchain.com/langgraph">LangGraph</a> and
-    the <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>.
-  </sub>
+  <sub>Released under the <a href="./LICENSE">AGPL-3.0 license</a>.</sub>
 </div>

@@ -52,7 +52,7 @@ function RememberMeField({
 				onChange={(event) => {
 					onCheckedChange(event.target.checked);
 				}}
-				className="mt-0.5 size-4 shrink-0 cursor-pointer accent-petrol"
+				className="mt-0.5 size-4 shrink-0 cursor-pointer accent-brand"
 			/>
 			<span className="text-[12.5px] leading-5 text-meta">
 				Remember me on this device
@@ -184,7 +184,7 @@ function AuthPageContent() {
 			footer={
 				<>
 					No account?{" "}
-					<span className="font-semibold text-petrol">
+					<span className="font-semibold text-foreground">
 						Ask your admin for an invite
 					</span>
 				</>
@@ -211,7 +211,7 @@ function AuthPageContent() {
 						required
 					/>
 					<AuthSubmitButton disabled={isLoading}>
-						{isLoading ? "Verifying…" : "Verify →"}
+						{isLoading ? "Verifying…" : "Verify"}
 					</AuthSubmitButton>
 					<button
 						type="button"
@@ -267,7 +267,7 @@ function AuthPageContent() {
 						<div className="-mt-2 flex justify-end">
 							<Link
 								href="/forgot-password"
-								className="whitespace-nowrap text-[12.5px] font-semibold text-petrol hover:text-foreground"
+								className="whitespace-nowrap text-[12.5px] font-semibold text-brand hover:text-foreground"
 							>
 								Forgot your password?
 							</Link>
@@ -280,7 +280,7 @@ function AuthPageContent() {
 					/>
 
 					<AuthSubmitButton disabled={isLoading}>
-						{isLoading ? "Signing in…" : "Sign in →"}
+						{isLoading ? "Signing in…" : "Sign in"}
 					</AuthSubmitButton>
 				</form>
 			)}
@@ -304,7 +304,7 @@ function AuthPageContent() {
 				<button
 					type="button"
 					onClick={signInWithGoogle}
-					className="flex cursor-pointer items-center justify-center gap-2.5 rounded-md border border-input bg-canvas p-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-border-hover"
+					className="flex cursor-pointer items-center justify-center gap-2.5 rounded-md border border-input bg-canvas p-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-border-hover dark:bg-card dark:text-lin"
 				>
 					<GoogleIcon />
 					Continue with Google

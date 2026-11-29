@@ -285,7 +285,7 @@ export default function AgentToolList({
 					{!readOnly && (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 							onClick={() => {
 								openResourceDialog("mcp");
 							}}
@@ -358,7 +358,7 @@ export default function AgentToolList({
 					{!readOnly && enabledSandboxes.length === 0 && (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 							onClick={() => {
 								openResourceDialog("sandbox");
 							}}
@@ -418,7 +418,7 @@ export default function AgentToolList({
 						This leaves {scriptSkillNames.length} enabled skill
 						{scriptSkillNames.length === 1 ? "" : "s"} without{" "}
 						{scriptSkillNames.length === 1 ? "its" : "their"} scripts:{" "}
-						<span className="text-[12px] font-semibold text-petrol dark:text-panel-terminal">
+						<span className="text-[12px] font-semibold text-foreground dark:text-foreground">
 							{scriptSkillNames.join(", ")}
 						</span>
 						. {scriptSkillNames.length === 1 ? "It stays" : "They stay"}{" "}

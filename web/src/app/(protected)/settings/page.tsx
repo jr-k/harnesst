@@ -5,7 +5,6 @@ import {
 	BookOpenText,
 	Check,
 	Copy,
-	KeyRound,
 	Plus,
 	Trash2,
 } from "lucide-react";
@@ -71,15 +70,12 @@ function TokenRevealBanner({ plaintext }: { plaintext: string }) {
 	};
 
 	return (
-		<div className="mb-3 flex items-center gap-3 rounded-[10px] border border-sparkline bg-[#F2F8F8] px-4 py-[13px] dark:border-petrol/40 dark:bg-petrol/10">
-			<span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#DCE9EB] bg-white text-petrol dark:border-white/10 dark:bg-white/10 dark:text-panel-terminal">
-				<KeyRound className="size-[15px]" />
-			</span>
+		<div className="mb-3 flex items-center gap-3 rounded-[10px] border border-border bg-hover px-4 py-[13px] dark:border-white/10 dark:bg-white/[0.06]">
 			<span className="min-w-0 flex-1">
 				<span className="block text-[13px] font-semibold text-foreground">
 					Copy your new token now, you won&apos;t be able to see it again.
 				</span>
-				<span className="mt-[3px] block truncate font-mono text-[12px] text-petrol dark:text-panel-terminal">
+				<span className="mt-[3px] block truncate font-mono text-[12px] text-foreground dark:text-foreground">
 					{plaintext}
 				</span>
 				{copyState === "failed" && (
@@ -91,7 +87,7 @@ function TokenRevealBanner({ plaintext }: { plaintext: string }) {
 			<button
 				type="button"
 				onClick={handleCopy}
-				className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-petrol px-3.5 py-[7px] text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90"
+				className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 			>
 				{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
 				{copied ? "Copied!" : "Copy"}
@@ -277,7 +273,7 @@ export default function SettingsPage() {
 	const railTabClass = (active: boolean) =>
 		`flex cursor-pointer items-center gap-2 px-3 py-[7px] text-left text-[13px] transition-colors ${
 			active
-				? "font-semibold text-foreground underline decoration-2 decoration-petrol underline-offset-4"
+				? "font-semibold text-foreground underline decoration-2 decoration-foreground underline-offset-4"
 				: "font-medium text-subtle hover:text-foreground dark:text-panel-body"
 		}`;
 
@@ -313,7 +309,7 @@ export default function SettingsPage() {
 			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
 				{/* Left rail: title + vertical section tabs */}
 				<div className="w-full flex-none border-b border-border px-4 pt-5 pb-3 lg:w-[200px] lg:border-b-0 lg:pl-7 lg:pr-0 lg:pt-8 lg:pb-0">
-					<h1 className="pl-3.5 font-display text-[22px] font-bold tracking-[-0.03em] text-foreground lg:mb-[18px]">
+					<h1 className="pl-3.5 font-display text-[22px] font-semibold tracking-[-0.025em] text-foreground lg:mb-[18px]">
 						{tab === "profile" ? "Profile" : "Settings"}
 					</h1>
 					{/* Below lg the SettingsTabBar replaces this rail. */}
@@ -613,7 +609,7 @@ export default function SettingsPage() {
 											onClick={() => {
 												setCreateDialogOpen(true);
 											}}
-											className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+											className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 										>
 											<Plus className="size-3.5" />
 											Generate token

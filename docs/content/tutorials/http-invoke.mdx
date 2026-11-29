@@ -1,6 +1,6 @@
 # Trigger agents over HTTP
 
-**harnesst** agents aren't confined to the chat interface. Every agent can be triggered by a plain web request, which means you can drop them into spreadsheets, automation tools, webhooks, cron jobs, or any other system that can send a message over the internet.
+**Harnesst** agents aren't confined to the chat interface. Every agent can be triggered by a plain web request, which means you can drop them into spreadsheets, automation tools, webhooks, cron jobs, or any other system that can send a message over the internet.
 
 This tutorial walks you through doing that — two requests and a token, no custom code needed for the basic version.
 
@@ -10,11 +10,11 @@ This tutorial walks you through doing that — two requests and a token, no cust
 - You want to embed the agent's answer inside another app without re-hosting the chat UI
 - You want to run an agent from a script or a CI job
 
-If what you want is *a schedule* — every morning at 9, every Monday — you don't need HTTP at all: **harnesst** has built-in **[Triggers](/agents/triggers)** for that.
+If what you want is *a schedule* — every morning at 9, every Monday — you don't need HTTP at all: **Harnesst** has built-in **[Triggers](/agents/triggers)** for that.
 
 ## What you'll need
 
-- An **harnesst** deployment that your team can reach (see [Deploy & Configure](/deploy))
+- A **Harnesst** deployment that your team can reach (see [Deploy & Configure](/deploy))
 - An agent that already works well in the chat UI — see [Build Agents](/agents) if you haven't set one up yet
 - A **personal access token** (PAT) so the external system can authenticate as you
 
@@ -22,9 +22,9 @@ If what you want is *a schedule* — every morning at 9, every Monday — you do
 
 A PAT is like a password your tools use to act as you: it carries your role and your agent permissions, and any OAuth MCP server you have connected.
 
-1. In **harnesst**, open **Settings** (bottom of the sidebar) → **Personal access tokens**
+1. In **Harnesst**, open **Settings** (bottom of the sidebar) → **Personal access tokens**
 2. Click **Create token**, give it a name (e.g. "n8n support automation")
-3. Copy the token the moment it appears — **harnesst** won't show it again
+3. Copy the token the moment it appears — **Harnesst** won't show it again
 4. Store it wherever your automation tool keeps secrets (n8n credentials, Google Cloud Secret Manager, a password manager)
 
 ![Personal access tokens](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/settings-tokens.png)
@@ -33,7 +33,7 @@ Only workspace admins can create PATs. If you're not an admin, ask one to create
 
 ## Step 2 — Find the agent ID and a model ID
 
-Every agent has a unique ID. The easiest way to grab it: open the agent in the **harnesst** UI and copy the ID from the URL.
+Every agent has a unique ID. The easiest way to grab it: open the agent in the **Harnesst** UI and copy the ID from the URL.
 
 ```
 https://your-harnesst-host/agents/3f8a1c22-9b1e-4f9a-b2f0-cafeface1234/chat
@@ -77,7 +77,7 @@ The response is the thread; keep its `id`:
 }
 ```
 
-You may pass your own `"id"` (any unique string) if your system prefers to choose it. Threads created with a PAT show up in the **harnesst** UI like any other conversation, with `source = api`.
+You may pass your own `"id"` (any unique string) if your system prefers to choose it. Threads created with a PAT show up in the **Harnesst** UI like any other conversation, with `source = api`.
 
 ## Step 4 — Send a message and wait for the answer
 
@@ -103,7 +103,7 @@ curl -s -X POST https://your-harnesst-host/api/backend/threads/0b1c6f9e-…/runs
 }
 ```
 
-`content` is the agent's prose answer. The tool calls it made along the way are visible in the thread in the **harnesst** UI (and in [Langfuse](/deploy/langfuse) if enabled).
+`content` is the agent's prose answer. The tool calls it made along the way are visible in the thread in the **Harnesst** UI (and in [Langfuse](/deploy/langfuse) if enabled).
 
 ### Streaming the answer instead
 
@@ -172,4 +172,4 @@ Once the two requests work from your terminal, you can wire them into almost any
 - **A webhook from your product** — "when a new support ticket arrives, have the agent draft a first-line reply"
 - **A schedule** — prefer built-in [Triggers](/agents/triggers); use an external scheduler only when the schedule has to live elsewhere
 
-See **[Use harnesst from n8n & Cloud Scheduler](/tutorials/n8n-cloud-scheduler)** for a step-by-step of each, and **[Embed an agent in a custom UI](/tutorials/embed-custom-ui)** if you want the answer streamed token by token instead of returned at the end.
+See **[Use Harnesst from n8n & Cloud Scheduler](/tutorials/n8n-cloud-scheduler)** for a step-by-step of each, and **[Embed an agent in a custom UI](/tutorials/embed-custom-ui)** if you want the answer streamed token by token instead of returned at the end.

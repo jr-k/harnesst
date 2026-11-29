@@ -114,7 +114,7 @@ export default function AgentSkillList({
 				{!readOnly && (
 					<button
 						type="button"
-						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						onClick={() => {
 							setDialogOpen(true);
 						}}
@@ -186,7 +186,7 @@ export default function AgentSkillList({
 								</button>
 								{isExpanded && (
 									<div className="border-t border-hover dark:border-white/5">
-										<div className="flex items-center gap-3 bg-petrol-tint/55 px-4 py-3 dark:bg-white/5">
+										<div className="flex items-center gap-3 bg-hover px-4 py-3 dark:bg-white/5">
 											<div className="min-w-0 flex-1">
 												<p className="text-[12.5px] font-semibold text-foreground">
 													{mode === "trigger"
@@ -236,7 +236,7 @@ export default function AgentSkillList({
 										<div className="flex items-center justify-between border-t border-hover px-4 py-2 dark:border-white/5">
 											<Link
 												href={`/skills/${skill.id}`}
-												className="rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+												className="rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 											>
 												View skill
 											</Link>
@@ -340,7 +340,7 @@ export default function AgentSkillList({
 									{skills.length === 0 ? (
 										<>
 											No skills in the workspace yet.{" "}
-											<Link href="/skills/new" className="text-petrol underline dark:text-panel-terminal">
+											<Link href="/skills/new" className="text-brand underline dark:text-panel-terminal">
 												Write one
 											</Link>
 											.

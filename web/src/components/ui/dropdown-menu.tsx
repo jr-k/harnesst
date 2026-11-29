@@ -63,7 +63,7 @@ export function DropdownMenu({
 					align={align}
 					sideOffset={sideOffset}
 					className={cn(
-						"z-50 min-w-[200px] rounded-[10px] border border-hairline bg-canvas p-1 shadow-[0_12px_32px_-12px_rgba(10,25,30,0.18)] dark:border-white/10 dark:bg-card",
+						"z-50 min-w-[200px] rounded-lg border border-border bg-popover p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)] dark:border-white/10",
 						"data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1",
 						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
 						className,
@@ -74,7 +74,7 @@ export function DropdownMenu({
 							return (
 								<DropdownMenuPrimitive.Label
 									key={i}
-									className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim"
+									className="px-2 pb-1 pt-1.5 text-[11.5px] font-medium text-meta dark:text-panel-dim"
 								>
 									{item.sectionLabel}
 								</DropdownMenuPrimitive.Label>
@@ -90,13 +90,13 @@ export function DropdownMenu({
 						}
 
 						const itemClass = cn(
-							"flex cursor-pointer select-none items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-[13px] font-medium whitespace-nowrap outline-none transition-colors",
+							"flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] whitespace-nowrap outline-none transition-colors",
 							item.destructive
 								? "text-[#B04A3A] focus:bg-[#FBEFED] dark:focus:bg-[#B04A3A]/10"
 								: "text-ink focus:bg-hover dark:text-panel-button dark:focus:bg-white/5",
 							item.active &&
 								!item.destructive &&
-								"bg-petrol-tint dark:bg-white/10",
+								"bg-hover dark:bg-white/[0.06]",
 							itemClassName,
 						);
 						const content = (
@@ -120,7 +120,7 @@ export function DropdownMenu({
 								{item.active && (
 									<Check
 										className={cn(
-											"size-3.5 shrink-0 text-petrol dark:text-panel-terminal",
+											"size-3.5 shrink-0 text-brand dark:text-panel-terminal",
 											!item.description && "ml-auto",
 										)}
 										strokeWidth={3}

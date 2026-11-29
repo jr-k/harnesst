@@ -67,7 +67,7 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 						emoji={selected.emoji}
 						size="xs"
 					/>
-					<span className="text-[12.5px] font-semibold tracking-[-0.01em] text-petrol truncate">
+					<span className="text-[12.5px] font-semibold tracking-[-0.01em] text-foreground truncate">
 						{selected.name}
 					</span>
 				</div>
@@ -129,9 +129,9 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 								data-keyboard-option="true"
 								aria-selected={isActive}
 								className={cn(
-									"my-px flex w-full items-center gap-3.5 px-3 py-2.5 rounded-[10px] cursor-pointer text-left outline-none transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-petrol/35",
+									"my-px flex w-full items-center gap-3.5 px-3 py-2.5 rounded-[10px] cursor-pointer text-left outline-none transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-brand/35",
 									isActive
-										? "bg-petrol-tint dark:bg-white/5"
+										? "bg-hover dark:bg-white/5"
 										: "hover:bg-hover focus-visible:bg-hover dark:hover:bg-white/5 dark:focus-visible:bg-white/5",
 								)}
 								onClick={() => {
@@ -153,7 +153,7 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 								</span>
 								{isActive && (
 									<CheckIcon
-										className="ml-auto size-4 shrink-0 text-petrol dark:text-panel-terminal"
+										className="ml-auto size-4 shrink-0 text-brand dark:text-panel-terminal"
 										strokeWidth={3}
 									/>
 								)}

@@ -97,7 +97,7 @@ function RowTestButton({ server }: { server: MCPServer }) {
 					void runSavedTest(server);
 				}}
 				className={`flex cursor-pointer items-center gap-1 rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold transition-colors hover:bg-sidebar disabled:cursor-default dark:hover:bg-white/5 ${
-					status === "error" ? "text-destructive" : "text-petrol"
+					status === "error" ? "text-destructive" : "text-brand"
 				}`}
 			>
 				{status === "success" && <Check className="size-3" />}
@@ -416,7 +416,7 @@ export default function MCPServerTable({
 						type="button"
 						disabled={selectableServerIds.length === 0}
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol disabled:cursor-not-allowed disabled:opacity-35"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-35"
 					>
 						Select all
 					</button>
@@ -638,7 +638,7 @@ export default function MCPServerTable({
 								<button
 									type="button"
 									onClick={onClearSearch}
-									className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+									className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
 									Clear search
 								</button>
@@ -656,10 +656,10 @@ export default function MCPServerTable({
 						renderItem={(server, index) => (
 							<article
 								key={server.id}
-								className={`group relative flex min-h-[190px] animate-in flex-col rounded-xl border bg-white p-4 fade-in slide-in-from-bottom-3 transition-[border-color,box-shadow] duration-400 ease-out hover:shadow-[0_3px_10px_rgba(30,45,40,0.06)] dark:bg-card ${
+								className={`group relative flex min-h-[190px] animate-in flex-col rounded-xl border bg-white p-4 fade-in slide-in-from-bottom-3 transition-[border-color,box-shadow] duration-400 ease-out hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:bg-card ${
 									selection.isSelected(server.id)
-										? "border-petrol/45 shadow-[inset_0_0_0_1px_rgba(38,103,81,0.12)] dark:border-petrol/60"
-										: "border-[#e1ebe6] hover:border-[#cfe0d8] dark:border-white/10 dark:hover:border-white/20"
+										? "border-brand/45 shadow-[inset_0_0_0_1px_rgba(227,143,87,0.12)] dark:border-brand/60"
+										: "border-hairline hover:border-border-hover dark:border-white/10 dark:hover:border-white/20"
 								}`}
 								style={{
 									animationDelay: `${index * 40}ms`,
@@ -687,7 +687,7 @@ export default function MCPServerTable({
 										event.preventDefault();
 										selection.toggle(server.id, event.shiftKey);
 									}}
-									className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol ${
+									className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
 										isAdmin ? LONG_PRESS_TARGET_CLASS : ""
 									}`}
 								>
@@ -731,7 +731,7 @@ export default function MCPServerTable({
 								<p className="pointer-events-none mt-3 line-clamp-2 min-h-[38px] flex-1 text-[12.5px] leading-[1.5] text-subtle dark:text-muted-foreground">
 									{server.description || "No description provided."}
 								</p>
-								<p className="pointer-events-none mt-3 truncate border-t border-[#edf2ef] pt-3 font-mono text-[10.5px] text-meta dark:border-white/5 dark:text-panel-dim">
+								<p className="pointer-events-none mt-3 truncate border-t border-hairline pt-3 font-mono text-[10.5px] text-meta dark:border-white/5 dark:text-panel-dim">
 									{server.managedBy === "database"
 										? (server.managedEndpoint ?? "Managed database")
 										: server.url}
@@ -782,7 +782,7 @@ export default function MCPServerTable({
 								<button
 									type="button"
 									onClick={onClearSearch}
-									className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+									className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
 									Clear search
 								</button>

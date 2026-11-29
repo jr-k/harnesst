@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-harnesst is an open-source web MCP client, designed for users and companies to host and configure their MCP-powered AI assistants. harnesst only supports remote MCP servers. The key idea is that all context is provided to LLMs through MCP (skills, semantic search, web search, etc.), keeping harnesst as simple as possible.
+Harnesst is an open-source web MCP client, designed for users and companies to host and configure their MCP-powered AI assistants. Harnesst only supports remote MCP servers. The key idea is that all context is provided to LLMs through MCP (skills, semantic search, web search, etc.), keeping Harnesst as simple as possible.
 
 Core features are MCP and agent management:
 

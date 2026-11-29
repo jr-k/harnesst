@@ -399,7 +399,7 @@ const StarterChatPage = () => {
 								onPointerMove={handleAvatarPointerMove}
 								onPointerUp={handleAvatarPointerUp}
 								onPointerCancel={resetAvatarGesture}
-								className="touch-none cursor-grab rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-petrol/40 active:cursor-grabbing"
+								className="touch-none cursor-grab rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand/40 active:cursor-grabbing"
 							>
 								<span
 									className={
@@ -439,7 +439,7 @@ const StarterChatPage = () => {
 							aria-label="Loading agent"
 						>
 							<Loader2
-								className="size-7 animate-spin text-petrol"
+								className="size-7 animate-spin text-brand"
 								aria-hidden="true"
 							/>
 						</div>

@@ -431,7 +431,7 @@ function SharedFile({
 				/>
 			)}
 			<div className="flex items-center gap-3 p-3">
-				<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] bg-hover text-petrol">
+				<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] bg-hover text-foreground">
 					{artifact.mime_type.startsWith("image/") ? (
 						<ImageIcon className="size-4" />
 					) : (
@@ -589,7 +589,7 @@ function PublicTranscript({
 				return {
 					serverName: "Precision",
 					toolName: name.startsWith("search_") ? "find_tools" : "load_tools",
-					icon: "/pwa-icon.svg",
+					icon: "/pwa-icon-192.png",
 				};
 			}
 			const { serverName, toolName } = getToolMetadata(
@@ -687,7 +687,7 @@ function PublicTranscript({
 									key={file.id}
 									href={file.url}
 									download={file.filename}
-									className="mt-2 block text-[12px] font-medium text-primary underline"
+									className="mt-2 block text-[12px] font-medium text-brand underline"
 								>
 									{file.filename}
 								</a>
@@ -888,7 +888,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 							<HoverCardTrigger asChild>
 								<span
 									tabIndex={costLabel ? 0 : undefined}
-									className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-2.5 text-[11.5px] font-medium text-subtle outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 dark:border-white/8 dark:bg-white/5 dark:text-panel-body"
+									className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-2.5 text-[11.5px] font-medium text-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:border-white/8 dark:bg-white/5 dark:text-panel-body"
 								>
 									<Cpu className="size-3.5" />
 									<span className="max-w-40 truncate">{modelLabel}</span>
@@ -910,7 +910,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 						<span
 							className={`flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-[11.5px] font-medium ${
 								conversation.memories_enabled
-									? "border-petrol/25 bg-petrol/8 text-petrol dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal"
+									? "border-border bg-hover text-foreground dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground"
 									: "border-border bg-card text-meta dark:border-white/8 dark:bg-white/5 dark:text-panel-dim"
 							}`}
 						>
@@ -923,7 +923,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 							<span
 								tabIndex={0}
 								aria-label={`${messageCount} messages and ${toolCount} tool calls`}
-								className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-2.5 text-[11.5px] font-medium text-subtle outline-none focus-visible:ring-2 focus-visible:ring-petrol/40 dark:border-white/8 dark:text-panel-body"
+								className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-2.5 text-[11.5px] font-medium text-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:border-white/8 dark:text-panel-body"
 							>
 								<MessageSquare className="size-3.5" />
 								{messageCount} messages

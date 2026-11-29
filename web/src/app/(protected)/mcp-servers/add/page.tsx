@@ -50,7 +50,7 @@ function CatalogCard({
 	onAdd: () => void;
 }) {
 	return (
-		<div className="flex flex-col gap-3 rounded-[14px] border border-border bg-card p-[17px] transition-[border-color,box-shadow] hover:border-input hover:shadow-[0_6px_18px_-4px_rgba(10,25,30,0.08)]">
+		<div className="flex flex-col gap-3 rounded-[14px] border border-border bg-card p-[17px] transition-[border-color,box-shadow] hover:border-input hover:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.08)]">
 			<div className="flex min-w-0 items-center gap-3">
 				<ServerIconTile iconUrl={server.iconUrl} name={server.name} size={38} />
 				<div className="min-w-0 flex-1">
@@ -83,7 +83,7 @@ function CatalogCard({
 					type="button"
 					disabled={disabled}
 					onClick={onAdd}
-					className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-petrol px-[15px] py-1.5 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
+					className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-[15px] py-1.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
 				>
 					{isPending && <Loader2 className="size-3 animate-spin" />}
 					{isPending
@@ -271,7 +271,7 @@ export default function AddMCPServerPage() {
 
 			<div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-9 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				<div className="mx-auto max-w-[1080px]">
-					<h1 className="font-display text-[30px] font-bold tracking-[-0.035em] text-foreground">
+					<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
 						Add an MCP server
 					</h1>
 					<p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-body dark:text-panel-body text-pretty">
@@ -288,9 +288,9 @@ export default function AddMCPServerPage() {
 						/>
 						<Link
 							href="/mcp-servers/add/database"
-							className="group flex h-10 w-full items-center gap-2.5 rounded-[7px] border border-dashed border-input px-2.5 transition-colors hover:border-petrol hover:bg-sidebar md:ml-auto md:max-w-[240px] dark:border-white/15 dark:hover:bg-white/5"
+							className="group flex h-10 w-full items-center gap-2.5 rounded-[7px] border border-dashed border-input px-2.5 transition-colors hover:border-brand hover:bg-sidebar md:ml-auto md:max-w-[240px] dark:border-white/15 dark:hover:bg-white/5"
 						>
-							<span className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-petrol-tint text-petrol">
+							<span className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-hover text-foreground">
 								<Database className="size-[14px]" />
 							</span>
 							<span className="min-w-0 flex-1 truncate text-[13px] font-bold tracking-[-0.01em] text-foreground">
@@ -300,9 +300,9 @@ export default function AddMCPServerPage() {
 						</Link>
 						<Link
 							href="/mcp-servers/add/custom"
-							className="group flex h-10 w-full items-center gap-2.5 rounded-[7px] border border-dashed border-input px-2.5 transition-colors hover:border-petrol hover:bg-sidebar md:max-w-[230px] dark:border-white/15 dark:hover:bg-white/5"
+							className="group flex h-10 w-full items-center gap-2.5 rounded-[7px] border border-dashed border-input px-2.5 transition-colors hover:border-brand hover:bg-sidebar md:max-w-[230px] dark:border-white/15 dark:hover:bg-white/5"
 						>
-							<span className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-petrol-tint text-petrol">
+							<span className="flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-hover text-foreground">
 								<Plus className="size-[14px]" />
 							</span>
 							<span className="min-w-0 flex-1 truncate text-[13px] font-bold tracking-[-0.01em] text-foreground">

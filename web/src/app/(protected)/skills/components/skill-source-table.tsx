@@ -89,7 +89,7 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
 				{plan.currentRevision ? (
 					<>
 						<span className="font-mono text-[12.5px]">{shortRevision(plan.currentRevision)}</span> →{" "}
-						<span className="font-mono text-[12.5px] font-semibold text-petrol">
+						<span className="font-mono text-[12.5px] font-semibold text-foreground">
 							{shortRevision(plan.revision)}
 						</span>
 						. {changing === 0 ? "Nothing has changed." : `${changing} skill${changing === 1 ? "" : "s"} affected.`}
@@ -97,7 +97,7 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
 				) : (
 					<>
 						First sync, at{" "}
-						<span className="font-mono text-[12.5px] font-semibold text-petrol">
+						<span className="font-mono text-[12.5px] font-semibold text-foreground">
 							{shortRevision(plan.revision)}
 						</span>
 						.
@@ -114,7 +114,7 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
 								key={`${entry.status}-${entry.name}-${entry.path}`}
 								className="flex items-center gap-2 border-b border-hairline px-3 py-1.5 last:border-b-0 dark:border-white/5"
 							>
-								<span className="min-w-0 shrink-0 max-w-[40%] truncate text-[12px] font-semibold text-petrol">
+								<span className="min-w-0 shrink-0 max-w-[40%] truncate text-[12px] font-semibold text-foreground">
 									{entry.name}
 								</span>
 								<span
@@ -262,7 +262,7 @@ function SyncButton({ source, onError }: { source: SkillSource; onError: (m: str
 				disabled={busy}
 				title="Read the repository again and see what would change"
 				onClick={open}
-				className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold text-petrol transition-colors hover:bg-sidebar disabled:cursor-default dark:border-white/10 dark:text-panel-terminal dark:hover:bg-white/5"
+				className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold text-foreground transition-colors hover:bg-sidebar disabled:cursor-default dark:border-white/10 dark:text-foreground dark:hover:bg-white/5"
 			>
 				<RefreshCw className={busy ? "size-3 animate-spin" : "size-3"} />
 				{busy ? "Reading…" : "Sync"}
@@ -312,7 +312,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 						type="button"
 						disabled={!canManage}
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol disabled:cursor-not-allowed disabled:opacity-50"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
 					>
 						Select all
 					</button>
@@ -431,7 +431,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 				title="Disconnect this repository?"
 				description={
 					<>
-						<span className="text-[12.5px] font-semibold text-petrol">{toDisconnect?.name}</span> stops
+						<span className="text-[12.5px] font-semibold text-foreground">{toDisconnect?.name}</span> stops
 						syncing. Its {toDisconnect?.skillCount ?? 0} skill{toDisconnect?.skillCount === 1 ? "" : "s"} stay in the
 						library, files and scripts included, still running, frozen at the commit they are pinned to. Their
 						content is edited nowhere until you connect <span className="font-semibold">this same URL</span> again,

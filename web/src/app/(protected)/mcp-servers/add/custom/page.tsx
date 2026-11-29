@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, FileKey2, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
@@ -75,7 +75,7 @@ const OPTIONAL_HINT = (
 	<span className="font-normal text-meta dark:text-panel-dim"> optional</span>
 );
 const INPUT_CLASS =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 const ERROR_CLASS = "text-[12.5px] text-destructive";
 
@@ -226,17 +226,17 @@ function AuthMethodCard({
 			onClick={onSelect}
 			className={`flex cursor-pointer flex-col gap-[5px] rounded-[10px] border p-[13px] text-left transition-[border-color,box-shadow] ${
 				selected
-					? "border-petrol bg-[#F7FAFA] shadow-[0_0_0_3px_rgba(22,96,110,0.08)] dark:bg-petrol/10"
+					? "border-brand bg-hover dark:bg-white/[0.06]"
 					: "border-border hover:border-input"
 			}`}
 		>
 			<span className="flex items-center gap-2">
 				<span
 					className={`flex size-3.5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${
-						selected ? "border-petrol" : "border-faint"
+						selected ? "border-brand" : "border-faint"
 					}`}
 				>
-					{selected && <span className="size-[7px] rounded-full bg-petrol" />}
+					{selected && <span className="size-[7px] rounded-full bg-primary" />}
 				</span>
 				<span className="text-[13px] font-semibold text-foreground">
 					{option.label}
@@ -483,11 +483,11 @@ export default function CustomMCPServerPage() {
 				<div className="mx-auto max-w-[640px]">
 					<Link
 						href="/mcp-servers/add"
-						className="text-[13px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+						className="text-[13px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 					>
 						‹ Catalog
 					</Link>
-					<h1 className="mt-3.5 font-display text-[26px] font-bold tracking-[-0.03em] text-foreground">
+					<h1 className="mt-3.5 font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
 						{selectedOfficial
 							? `Add ${selectedOfficial.name}`
 							: "Custom MCP server"}
@@ -793,9 +793,6 @@ export default function CustomMCPServerPage() {
 							form.authType === "custom_http") && (
 							<div className="flex flex-col gap-[18px] rounded-xl border border-border bg-sidebar p-[18px] dark:bg-white/5">
 								<div className="flex items-start gap-3">
-									<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-petrol-tint text-petrol">
-										<FileKey2 className="size-[17px]" />
-									</span>
 									<div className="text-[12.5px] leading-[1.55] text-subtle dark:text-panel-body">
 										{isPersonalHeaders
 											? "You choose the header names. Each user fills in their own values when they connect. Enter yours now to be connected right away, or leave the values empty to connect later."
@@ -883,7 +880,7 @@ export default function CustomMCPServerPage() {
 														],
 													}));
 												}}
-												className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+												className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 											>
 												<Plus className="size-3.5" />
 												Add header
@@ -957,9 +954,6 @@ export default function CustomMCPServerPage() {
 
 						{/* Test before adding */}
 						<div className="flex items-center gap-3 rounded-xl border border-border p-[15px] pl-[18px]">
-							<span className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-petrol-tint text-petrol">
-								<ShieldCheck className="size-4" />
-							</span>
 							<span className="min-w-0 flex-1">
 								<span className="block text-[13.5px] font-semibold text-foreground">
 									Test before adding

@@ -58,10 +58,10 @@ export function AppearanceInitializer() {
 			document.head.appendChild(favicon);
 		}
 		favicon.href = isPublicShare
-			? "/pwa-icon.svg"
+			? "/favicon.svg"
 			: appearance.logoRevision
 			? appearanceLogoUrl(appearance.logoRevision)
-			: "/pwa-icon.svg";
+			: "/favicon.svg";
 	}, [appearance.logoRevision, isPublicShare]);
 
 	return null;

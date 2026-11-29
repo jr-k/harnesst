@@ -122,7 +122,7 @@ export function MCPServerToolsPanel({
 			<div className="flex items-start justify-between gap-4 border-b border-hairline pb-4 dark:border-white/5">
 				<div>
 					<div className="flex items-center gap-2">
-						<Wrench className="size-3.5 text-petrol dark:text-panel-terminal" />
+						<Wrench className="size-3.5 text-brand dark:text-panel-terminal" />
 						<h2 className="text-[13px] font-semibold text-foreground">Tools</h2>
 					</div>
 					<p className="mt-1.5 max-w-md text-[12.5px] leading-[1.5] text-meta dark:text-panel-dim">
@@ -171,7 +171,7 @@ export function MCPServerToolsPanel({
 							onClick={() => {
 								void loadTools();
 							}}
-							className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-petrol hover:opacity-80 dark:text-panel-terminal"
+							className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:opacity-80 dark:text-panel-terminal"
 						>
 							<RefreshCw className="size-3" />
 							{error.retryable ? "Try again" : "Check again"}
@@ -193,7 +193,7 @@ export function MCPServerToolsPanel({
 								onClick={() => {
 									setCredentialsOpen(true);
 								}}
-								className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-petrol px-3 py-2 text-[12px] font-semibold text-white hover:opacity-90"
+								className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
 								<KeyRound className="size-3" />
 								Enter credentials
@@ -222,7 +222,7 @@ export function MCPServerToolsPanel({
 										},
 									});
 								}}
-								className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-petrol px-3 py-2 text-[12px] font-semibold text-white hover:opacity-90"
+								className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
 								Authorize
 								<ExternalLink className="size-3" />
@@ -298,7 +298,7 @@ export function MCPServerToolsPanel({
 												setToolEnabled(tool.name, checked);
 											}}
 											aria-label={`${enabled ? "Disable" : "Enable"} ${tool.name}`}
-											className="data-[state=checked]:bg-petrol"
+											className="data-[state=checked]:bg-foreground"
 										/>
 									)}
 								</div>

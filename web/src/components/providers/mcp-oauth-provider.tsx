@@ -9,7 +9,6 @@ import {
 	useState,
 } from "react";
 import {
-	ArrowRight,
 	ClipboardPaste,
 	ExternalLink,
 	Loader2,
@@ -263,14 +262,14 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 											}}
 											className={`group flex w-full cursor-pointer items-center gap-2.5 px-3 py-3 text-left transition-colors sm:px-4 ${
 												manualStep === index
-													? "bg-petrol/[0.07]"
+													? "bg-hover"
 													: "hover:bg-hover"
 											}`}
 										>
 											<span
 												className={`flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] font-semibold transition-colors ${
 													manualStep === index
-														? "border-petrol bg-petrol text-white"
+														? "border-primary bg-primary text-primary-foreground"
 														: "border-border bg-card text-meta group-hover:text-foreground dark:border-white/10"
 												}`}
 											>
@@ -426,10 +425,8 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 										submitting || (manualStep === 2 && !callbackUrl.trim())
 									}
 								>
-									{submitting ? (
+									{submitting && (
 										<Loader2 className="size-3.5 animate-spin" />
-									) : (
-										<ArrowRight className="size-3.5" />
 									)}
 									Continue
 								</DialogButton>

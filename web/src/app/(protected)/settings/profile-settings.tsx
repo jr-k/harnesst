@@ -1,22 +1,13 @@
 "use client";
 
 import {
-	BellRing,
 	Check,
 	Copy,
 	Download,
-	KeyRound,
-	Link2,
 	Loader2,
-	Menu,
 	RotateCcw,
-	ServerCog,
-	ShieldCheck,
 	Unlink,
 	Unplug,
-	UserRound,
-	Volume2,
-	Wrench,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { DisconnectSummaryDialog } from "@/app/(protected)/mcp-servers/components/disconnect-summary-dialog";
@@ -56,7 +47,7 @@ import type {
 } from "@/types/notifications";
 
 const inputClass =
-	"w-full rounded-[8px] border border-input bg-card px-3 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-petrol";
+	"w-full rounded-[8px] border border-input bg-card px-3 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-foreground/40";
 const labelClass =
 	"mb-1.5 block text-[10px] font-semibold text-subtle dark:text-panel-dim";
 
@@ -71,7 +62,7 @@ function Feedback({
 	return (
 		<p
 			className={`mt-3 text-[12px] font-medium ${
-				error ? "text-destructive" : "text-petrol dark:text-panel-terminal"
+				error ? "text-destructive" : "text-success"
 			}`}
 		>
 			{error ?? success}
@@ -96,7 +87,7 @@ function CopyLinkButton({ command }: { command: string }) {
 			onClick={() => {
 				void copy();
 			}}
-			className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-primary px-3 py-1.5 text-[11.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+			className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background transition-opacity hover:opacity-90"
 			aria-label={`Copy ${command}`}
 		>
 			{copied ? (
@@ -110,19 +101,14 @@ function CopyLinkButton({ command }: { command: string }) {
 }
 
 function SectionHeading({
-	icon,
 	title,
 	description,
 }: {
-	icon: React.ReactNode;
 	title: string;
 	description: string;
 }) {
 	return (
 		<div className="mb-5 flex items-start gap-3">
-			<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-input bg-hover text-petrol dark:bg-white/5 dark:text-panel-terminal">
-				{icon}
-			</span>
 			<div>
 				<h2 className="text-[14px] font-semibold text-foreground">{title}</h2>
 				<p className="mt-0.5 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
@@ -173,7 +159,7 @@ function BackupCodes({
 	};
 
 	return (
-		<div className="rounded-[10px] border border-petrol/30 bg-[#F2F8F8] p-4 dark:bg-petrol/10">
+		<div className="rounded-[10px] border border-border bg-hover p-4 dark:bg-white/[0.06]">
 			<div className="flex items-start justify-between gap-4">
 				<div>
 					<p className="text-[13px] font-semibold text-foreground">
@@ -187,7 +173,7 @@ function BackupCodes({
 					<button
 						type="button"
 						onClick={downloadCodes}
-						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-petrol transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-panel-terminal dark:hover:border-white/20"
+						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
 					>
 						<Download className="size-3.5" />
 						Download
@@ -197,14 +183,14 @@ function BackupCodes({
 						onClick={() => {
 							void copyCodes();
 						}}
-						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-petrol transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-panel-terminal dark:hover:border-white/20"
+						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
 					>
 						{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
 						{copied ? "Copied" : "Copy all"}
 					</button>
 				</div>
 			</div>
-			<div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2 rounded-[8px] border border-petrol/15 bg-white/70 px-4 py-3 dark:bg-black/10">
+			<div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2 rounded-[8px] border border-border bg-hover/50 px-4 py-3 dark:bg-white/[0.03]">
 				{codes.map((code) => (
 					<code key={code} className="font-mono text-[12.5px] text-foreground">
 						{code}
@@ -214,7 +200,7 @@ function BackupCodes({
 			<button
 				type="button"
 				onClick={onDone}
-				className="mt-4 cursor-pointer rounded-[7px] bg-petrol px-4 py-2 text-[12px] font-semibold text-white"
+				className="mt-4 cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background"
 			>
 				I have saved these codes
 			</button>
@@ -276,7 +262,6 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
-				icon={<UserRound className="size-4" />}
 				title="Personal details"
 				description="Your name and avatar are visible to other workspace members."
 			/>
@@ -334,7 +319,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 					onClick={() => {
 						void save();
 					}}
-					className="ml-auto cursor-pointer rounded-[7px] bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-50"
+					className="ml-auto cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-50"
 				>
 					{saving ? "Saving…" : "Save profile"}
 				</button>
@@ -505,7 +490,6 @@ function ConnectedAccountsCard() {
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
-				icon={<Link2 className="size-4" />}
 				title="Side-channel identities"
 				description="See how messaging providers identify you when you message an agent."
 			/>
@@ -527,7 +511,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void unlinkSlack();
 							}}
-							className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
 						>
 							<Unlink className="size-3.5" />
 							Unlink
@@ -539,7 +523,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void generateSlackCode();
 							}}
-							className="cursor-pointer rounded-[7px] bg-petrol px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-50"
+							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
 						>
 							{busy === "slack" ? "Generating…" : "Link Slack"}
 						</button>
@@ -566,7 +550,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void unlinkTelegram();
 							}}
-							className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
 						>
 							<Unlink className="size-3.5" />
 							Unlink
@@ -578,7 +562,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void generateTelegramCode();
 							}}
-							className="cursor-pointer rounded-[7px] bg-petrol px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-50"
+							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
 						>
 							{busy === "telegram" ? "Generating…" : "Link Telegram"}
 						</button>
@@ -605,7 +589,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void unlinkWhatsApp();
 							}}
-							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
 						>
 							<Unlink className="size-3.5" />
 							Unlink
@@ -617,7 +601,7 @@ function ConnectedAccountsCard() {
 							onClick={() => {
 								void generateWhatsAppCode();
 							}}
-							className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-petrol px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-50"
+							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
 						>
 							{busy === "whatsapp" ? "Generating…" : "Link WhatsApp"}
 						</button>
@@ -625,7 +609,7 @@ function ConnectedAccountsCard() {
 				</div>
 			</div>
 			{slackLink && !slackIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-petrol/20 bg-petrol/[0.045] p-3 dark:border-petrol/50 dark:bg-petrol/15">
+				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
 					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
 						Send{" "}
 						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
@@ -656,7 +640,7 @@ function ConnectedAccountsCard() {
 				</div>
 			)}
 			{telegramLink && !telegramIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-petrol/20 bg-petrol/[0.045] p-3 dark:border-petrol/50 dark:bg-petrol/15">
+				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
 					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
 						Send{" "}
 						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
@@ -671,7 +655,7 @@ function ConnectedAccountsCard() {
 								href={telegramLink.deepLinkUrl}
 								target="_blank"
 								rel="noreferrer"
-								className="rounded-[6px] bg-petrol px-3 py-1.5 text-[11.5px] font-semibold text-white"
+								className="rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background"
 							>
 								Open Telegram
 							</a>
@@ -697,7 +681,7 @@ function ConnectedAccountsCard() {
 				</div>
 			)}
 			{whatsAppLink && !whatsAppIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-petrol/20 bg-petrol/[0.045] p-3 dark:border-petrol/50 dark:bg-petrol/15">
+				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
 					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
 						Send{" "}
 						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
@@ -712,7 +696,7 @@ function ConnectedAccountsCard() {
 								href={whatsAppLink.deepLinkUrl}
 								target="_blank"
 								rel="noreferrer"
-								className="shrink-0 whitespace-nowrap rounded-[6px] bg-petrol px-3 py-1.5 text-[11.5px] font-semibold text-white"
+								className="shrink-0 whitespace-nowrap rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background"
 							>
 								Open WhatsApp
 							</a>
@@ -777,16 +761,12 @@ function MCPAccountsCard() {
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
-				icon={<Wrench className="size-4" />}
 				title="Tools"
 				description="Manage your personal connections to tools in this workspace."
 			/>
 			<div className="@container rounded-[9px] border border-input px-4 py-3.5">
 				<div className="flex flex-col gap-3 @xl:flex-row @xl:items-center">
 					<div className="flex min-w-0 flex-1 items-center gap-3">
-						<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background text-petrol shadow-sm dark:border-white/10 dark:text-panel-terminal">
-							<ServerCog className="size-4" />
-						</span>
 						<div className="min-w-0 flex-1">
 							<p className="text-[13px] font-semibold text-foreground">
 								Personal MCP connections
@@ -861,7 +841,6 @@ function PasswordCard() {
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
-				icon={<KeyRound className="size-4" />}
 				title="Password"
 				description="Use at least 8 characters. Google-only accounts can set a password here."
 			/>
@@ -1016,7 +995,6 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
-				icon={<ShieldCheck className="size-4" />}
 				title="Two-factor authentication"
 				description="Require a code from an authenticator app whenever you sign in."
 			/>
@@ -1086,7 +1064,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								onClick={() => {
 									void confirmSetup();
 								}}
-								className="cursor-pointer rounded-[7px] bg-petrol px-4 py-2 text-[12px] font-semibold text-white disabled:opacity-50"
+								className="cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background disabled:opacity-50"
 							>
 								Verify and enable
 							</button>
@@ -1095,7 +1073,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 				</div>
 			) : status.enabled ? (
 				<div>
-					<div className="mb-4 flex items-center justify-between rounded-[9px] border border-petrol/20 bg-[#F2F8F8] px-4 py-3 dark:bg-petrol/10">
+					<div className="mb-4 flex items-center justify-between rounded-[9px] border border-border bg-hover px-4 py-3 dark:bg-white/[0.06]">
 						<div className="flex items-center gap-2.5">
 							<span className="size-2 rounded-full bg-emerald-500" />
 							<span className="text-[13px] font-semibold text-foreground">
@@ -1184,7 +1162,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 						onClick={() => {
 							void beginSetup();
 						}}
-						className="w-fit cursor-pointer rounded-[7px] bg-petrol px-4 py-2 text-[12.5px] font-semibold text-white disabled:opacity-50"
+						className="w-fit cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background disabled:opacity-50"
 					>
 						Set up authenticator app
 					</button>
@@ -1255,7 +1233,6 @@ function PreferencesCard() {
 		<div className="flex flex-col gap-4">
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
-					icon={<Menu className="size-4" />}
 					title="Navigation"
 					description="Choose where workspace shortcuts appear."
 				/>
@@ -1279,7 +1256,6 @@ function PreferencesCard() {
 			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
-					icon={<ShieldCheck className="size-4" />}
 					title="External links"
 					description="Choose whether links in assistant responses require confirmation."
 				/>
@@ -1303,7 +1279,6 @@ function PreferencesCard() {
 			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
-					icon={<BellRing className="size-4" />}
 					title="Browser notifications"
 					description={`Choose whether ${appName} can notify you outside the active tab.`}
 				/>
@@ -1360,7 +1335,6 @@ function PreferencesCard() {
 			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
-					icon={<Volume2 className="size-4" />}
 					title="Response sound"
 					description={`Choose whether ${appName} plays a sound when an agent finishes responding.`}
 				/>
@@ -1383,7 +1357,6 @@ function PreferencesCard() {
 			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
-					icon={<RotateCcw className="size-4" />}
 					title="Preferences onboarding"
 					description="Review the four preference choices whenever you want."
 				/>

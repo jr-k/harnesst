@@ -75,11 +75,11 @@ interface DataTableProps<T> {
 }
 
 const HEADER_LABEL_CLASS =
-	"text-[10px] font-semibold text-meta dark:text-panel-dim";
+	"text-[12px] font-medium text-meta dark:text-panel-dim";
 const ROW_CLASS =
-	"group border-b border-hairline py-[11px] transition-colors duration-[110ms] last:border-b-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5";
+	"group border-b border-hairline py-[11px] transition-colors duration-[110ms] last:border-b-0 hover:bg-hover dark:border-white/[0.06] dark:hover:bg-white/[0.03]";
 const PAGER_BUTTON_CLASS =
-	"flex size-7 items-center justify-center rounded-[7px] border border-border font-mono text-[11.5px] font-medium text-subtle cursor-pointer transition-colors hover:bg-sidebar disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
+	"flex size-7 items-center justify-center rounded-md border border-border font-mono text-[11.5px] font-medium text-subtle cursor-pointer transition-colors hover:bg-hover disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
 
 function DataTableTreeGroup<T>({
 	node,
@@ -107,7 +107,7 @@ function DataTableTreeGroup<T>({
 					}`}
 				/>
 				<Folder className="size-3.5 shrink-0 text-meta" />
-				<span className="text-[11px] font-semibold text-subtle dark:text-panel-dim">
+				<span className="text-[12px] font-medium text-subtle dark:text-panel-dim">
 					{node.name}
 				</span>
 				<span className="font-mono text-[10.5px] text-meta dark:text-panel-dim">
@@ -166,7 +166,7 @@ function pageItems(pageCount: number, current: number): (number | null)[] {
 }
 
 /** Below-container footer: mono range count left, numbered pager right
- * (design 7a — active page is a filled petrol square). */
+ * (design 7a — active page is a filled brand square). */
 export function DataTablePaginationFooter({
 	total,
 	limit,
@@ -181,7 +181,7 @@ export function DataTablePaginationFooter({
 
 	return (
 		<div className="flex items-center justify-between px-1 py-3.5">
-			<span className="text-[11px] text-meta dark:text-panel-dim">
+			<span className="text-[12px] text-meta dark:text-panel-dim">
 				<span className="font-mono">{start}–{end}</span> of{" "}
 				<span className="font-mono">{total}</span>
 				{itemLabel ? ` ${itemLabel}` : ""}
@@ -218,7 +218,7 @@ export function DataTablePaginationFooter({
 								}}
 								className={
 									page === currentPage
-										? "flex size-7 cursor-pointer items-center justify-center rounded-[7px] bg-petrol font-mono text-[11.5px] font-semibold text-white"
+										? "flex size-7 cursor-pointer items-center justify-center rounded-[7px] bg-foreground font-mono text-[11.5px] font-semibold text-background"
 										: PAGER_BUTTON_CLASS
 								}
 							>
@@ -327,7 +327,7 @@ export function DataTable<T>({
 				? onRowSelectionClick
 				: undefined;
 		const selectedClass = selected
-			? "bg-petrol/[0.055] dark:bg-petrol/10"
+			? "bg-hover dark:bg-white/[0.06]"
 			: "";
 		const longPressSelectable =
 			!!onRowSelectionClick && (isRowSelectable?.(row) ?? true);
@@ -456,7 +456,7 @@ export function DataTable<T>({
 			<div
 				style={tableWidthStyle}
 				onClickCapture={longPress.onClickCapture}
-				className={`${tableGutterClass} rounded-[10px] border border-border bg-card dark:border-white/10 ${
+				className={`${tableGutterClass} rounded-xl border border-border bg-card dark:border-white/[0.08] ${
 					scrollBody
 						? "relative min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 						: "relative overflow-hidden"

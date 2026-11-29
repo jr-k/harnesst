@@ -344,8 +344,6 @@ class _FakeDB:
         self._rows = rows
 
     async def execute(self, stmt):
-        if stmt.get_final_froms()[0].name == "mcp_server_image_previews":
-            return _FakeResult([])
         return _FakeResult(self._rows)
 
 
@@ -418,8 +416,6 @@ class _CountingDB:
 
     async def execute(self, stmt):
         table = stmt.get_final_froms()[0].name
-        if table == "mcp_server_image_previews":
-            return _FakeResult([])
         if table == "mcp_servers":
             self.server_queries += 1
             return _FakeResult(self._servers)

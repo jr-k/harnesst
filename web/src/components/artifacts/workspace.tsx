@@ -168,7 +168,7 @@ function DownloadLink({ item, icon }: { item: Artifact; icon?: boolean }) {
       href={contentUrl(item)}
       download={item.filename}
       title={FIDELITY}
-      className="inline-flex flex-none items-center gap-1.5 rounded-lg bg-petrol px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-petrol/90"
+      className="inline-flex flex-none items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-2 text-[13px] font-semibold text-background hover:bg-foreground/90"
     >
       <Download className="size-3.5" />
       Download
@@ -243,7 +243,7 @@ function CopyArtifactButton({ item }: { item: Artifact }) {
       {status === "copying" ? (
         <Loader2 className="size-3.5 animate-spin" />
       ) : copied ? (
-        <Check className="size-3.5 text-petrol" />
+        <Check className="size-3.5 text-brand" />
       ) : (
         <Copy className="size-3.5" />
       )}
@@ -311,7 +311,7 @@ function Card({
       className={cn(
         "my-2 flex w-full max-w-md items-center gap-3 rounded-xl border p-2.5 text-left transition-colors",
         selected
-          ? "border-petrol bg-petrol-tint dark:border-panel-terminal/35 dark:bg-panel-terminal/10"
+          ? "border-brand bg-hover dark:border-white/10 dark:bg-white/[0.06]"
           : "border-border hover:bg-hover dark:bg-transparent dark:hover:bg-white/5",
       )}
     >
@@ -324,7 +324,7 @@ function Card({
           {entryMeta(entry)}
         </span>
       </span>
-      <span className="flex-none rounded-full bg-petrol-chip px-2 py-1 text-[11px] font-semibold text-petrol dark:bg-panel-terminal/10 dark:text-panel-terminal">
+      <span className="flex-none rounded-full bg-hover px-2 py-1 text-[11px] font-semibold text-foreground dark:bg-white/[0.06] dark:text-foreground">
         Open
       </span>
     </button>
@@ -608,7 +608,7 @@ function ResizeHandle({
       }}
       className="group absolute inset-y-0 -left-1.5 z-10 hidden w-3 cursor-col-resize touch-none @min-[680px]/ws:block"
     >
-      <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 transition-colors group-hover:w-0.5 group-hover:bg-petrol group-focus-visible:w-0.5 group-focus-visible:bg-petrol group-active:w-0.5 group-active:bg-petrol" />
+      <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 transition-colors group-hover:w-0.5 group-hover:bg-primary group-focus-visible:w-0.5 group-focus-visible:bg-primary group-active:w-0.5 group-active:bg-primary" />
     </div>
   );
 }
@@ -823,10 +823,10 @@ export function ArtifactWorkspace({
                       setOpenAppId(undefined);
                       setListOpen(!showing);
                     }}
-                    className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-petrol-chip text-petrol hover:bg-petrol-tint aria-pressed:ring-1 aria-pressed:ring-petrol/40 dark:border-panel-terminal/25 dark:bg-panel-terminal/10 dark:text-panel-terminal dark:hover:bg-panel-terminal/15"
+                    className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
                   >
                     <FileText className="size-3.5" />
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-petrol px-1 font-mono text-[9.5px] font-semibold leading-none text-white ring-2 ring-background dark:bg-panel-terminal dark:text-ink">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 font-mono text-[9.5px] font-semibold leading-none text-background ring-2 ring-background">
                       {entries.length}
                     </span>
                   </button>

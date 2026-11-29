@@ -11,7 +11,7 @@ If your workspace has no sandbox yet, a workspace admin needs to add one under *
 3. Below the MCP servers, pick a **sandbox** and click **Add**
 4. **Save changes**
 
-An agent binds **one** sandbox. From the next message on, every run of the agent has a live sandbox: **harnesst** opens it before the model sees the conversation — there is nothing for the LLM to create or connect.
+An agent binds **one** sandbox. From the next message on, every run of the agent has a live sandbox: **Harnesst** opens it before the model sees the conversation — there is nothing for the LLM to create or connect.
 
 ![Add tool dialog with a sandbox](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/agent-add-tool-dialog.png)
 
@@ -31,11 +31,11 @@ A sandboxed agent runs on deepagents' harness. On top of its MCP tools it gets:
 | `write_todos` | Keep a plan for multi-step work (rendered in the chat) |
 | `task` | Delegate a sub-task to a general-purpose helper that has the same tools and skills |
 
-All file tools operate on the sandbox's filesystem, never on the **harnesst** host. The packages listed as **Default packages** on the sandbox are pip-installed when a sandbox is created, so the agent doesn't have to.
+All file tools operate on the sandbox's filesystem, never on the **Harnesst** host. The packages listed as **Default packages** on the sandbox are pip-installed when a sandbox is created, so the agent doesn't have to.
 
 ## One sandbox per thread
 
-The thread remembers its sandbox. At the start of every run **harnesst**:
+The thread remembers its sandbox. At the start of every run **Harnesst**:
 
 1. **Reconnects** the thread's sandbox if it still exists — files written in earlier turns are there, and on OpenSandbox the 30-minute lifetime is renewed; on Daytona a sandbox that auto-stopped while idle is started again
 2. **Replaces** it with a fresh one if it is gone (expired, deleted, or lost with its host and no snapshot) — the model receives a host notice saying the earlier files are gone, so it recreates what it needs instead of assuming

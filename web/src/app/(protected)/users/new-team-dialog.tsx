@@ -98,7 +98,7 @@ export default function NewTeamDialog({
 							onChange={(e) => {
 								setName(e.target.value);
 							}}
-							className="w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+							className="w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 						/>
 					</div>
 
@@ -120,7 +120,7 @@ export default function NewTeamDialog({
 									style={{ backgroundColor: c }}
 									className={`size-7 cursor-pointer rounded-full transition-transform hover:scale-110 ${
 										color === c
-											? "ring-2 ring-petrol ring-offset-2 dark:ring-offset-card"
+											? "ring-2 ring-brand ring-offset-2 dark:ring-offset-card"
 											: ""
 									}`}
 								/>
@@ -129,7 +129,7 @@ export default function NewTeamDialog({
 								title="Custom color"
 								className={`relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110 ${
 									!AGENT_COLORS.includes(color)
-										? "ring-2 ring-petrol ring-offset-2 dark:ring-offset-card"
+										? "ring-2 ring-brand ring-offset-2 dark:ring-offset-card"
 										: ""
 								}`}
 							>

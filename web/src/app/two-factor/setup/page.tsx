@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, Download, Loader2, ShieldCheck } from "lucide-react";
+import { Check, Copy, Download, Loader2 } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as authApi from "@/lib/api/resources/auth";
@@ -11,7 +11,7 @@ import { useUserStore } from "@/stores/user-store";
 import type { CurrentUser } from "@/types/auth";
 
 const inputClass =
-	"w-full rounded-md border border-input bg-canvas px-4 py-3 text-[14px] font-medium text-ink outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-md border border-input bg-canvas px-4 py-3 text-[14px] font-medium text-ink outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:bg-card dark:text-lin dark:focus:shadow-[0_0_0_3px_rgba(255,255,255,0.08)]";
 
 export default function RequiredTwoFactorSetupPage() {
 	const setUser = useUserStore((state) => state.setUser);
@@ -126,7 +126,7 @@ export default function RequiredTwoFactorSetupPage() {
 				aria-label="Checking account security"
 				className="flex min-h-svh items-center justify-center bg-background"
 			>
-				<Loader2 className="size-6 animate-spin text-petrol" aria-hidden="true" />
+				<Loader2 className="size-6 animate-spin text-brand" aria-hidden="true" />
 			</div>
 		);
 	}
@@ -142,7 +142,7 @@ export default function RequiredTwoFactorSetupPage() {
 					onClick={() => {
 						void logout();
 					}}
-					className="cursor-pointer font-semibold text-petrol hover:underline"
+					className="cursor-pointer font-semibold text-foreground hover:underline"
 				>
 					Sign out
 				</button>
@@ -150,9 +150,6 @@ export default function RequiredTwoFactorSetupPage() {
 		>
 			<div className="rounded-[12px] border border-border bg-card p-5">
 				<div className="mb-5 flex items-start gap-3">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-input bg-hover text-petrol dark:bg-white/5 dark:text-panel-terminal">
-						<ShieldCheck className="size-4" aria-hidden="true" />
-					</span>
 					<div>
 						<h2 className="text-[14px] font-semibold text-foreground">
 							Authenticator app
@@ -203,7 +200,7 @@ export default function RequiredTwoFactorSetupPage() {
 								onClick={() => {
 									window.location.assign("/agents");
 								}}
-								className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-petrol px-4 py-2 text-[12px] font-semibold text-white hover:opacity-90"
+								className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
 								I saved my codes. Continue
 							</button>
@@ -259,7 +256,7 @@ export default function RequiredTwoFactorSetupPage() {
 								onClick={() => {
 									void confirmSetup();
 								}}
-								className="mt-3 flex cursor-pointer items-center gap-2 rounded-[7px] bg-petrol px-4 py-2.5 text-[12.5px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
+								className="mt-3 flex cursor-pointer items-center gap-2 rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
 							>
 								{busy && (
 									<Loader2
@@ -294,7 +291,7 @@ export default function RequiredTwoFactorSetupPage() {
 							onClick={() => {
 								void beginSetup();
 							}}
-							className="mt-4 flex cursor-pointer items-center gap-2 rounded-[7px] bg-petrol px-4 py-2.5 text-[12.5px] font-semibold text-white disabled:cursor-default disabled:opacity-50"
+							className="mt-4 flex cursor-pointer items-center gap-2 rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
 						>
 							{busy && (
 								<Loader2

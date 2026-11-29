@@ -4,5 +4,5 @@ export default {
   'http-invoke': 'Trigger agents over HTTP',
   slack: 'Trigger agents from Slack',
   'embed-custom-ui': 'Embed an agent in a custom UI',
-  'n8n-cloud-scheduler': 'Use harnesst from n8n & Cloud Scheduler'
+  'n8n-cloud-scheduler': 'Use Harnesst from n8n & Cloud Scheduler'
 }

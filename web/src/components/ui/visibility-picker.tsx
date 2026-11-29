@@ -163,7 +163,7 @@ export function VisibilityPicker({
 						sideOffset={4}
 						collisionPadding={16}
 						className={cn(
-							"z-[70] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-hidden rounded-xl border border-border bg-card shadow-[0_14px_40px_rgba(16,24,32,0.14)] dark:border-white/10",
+							"z-[70] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-hidden rounded-xl border border-border bg-card shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10",
 							compact
 								? "w-[min(320px,calc(100vw-32px))]"
 								: "w-[var(--radix-dropdown-menu-trigger-width)]",
@@ -186,7 +186,7 @@ export function VisibilityPicker({
 									<span className="block text-[12.5px] font-semibold text-foreground">{label}</span>
 									<span className="block text-[10.5px] text-meta">{description}</span>
 								</span>
-								{visibility === value && <Check className="size-3.5 text-petrol" />}
+								{visibility === value && <Check className="size-3.5 text-brand" />}
 							</DropdownMenuPrimitive.Item>
 						))}
 					</div>
@@ -203,7 +203,7 @@ export function VisibilityPicker({
 										event.stopPropagation();
 									}}
 									placeholder="Search teams…"
-									className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12px] outline-none focus:border-petrol"
+									className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12px] outline-none focus:border-brand"
 								/>
 							</div>
 							<div
@@ -233,7 +233,7 @@ export function VisibilityPicker({
 												style={{ backgroundColor: team.color ?? "#78909C" }}
 											/>
 											<span className="min-w-0 flex-1 truncate">{team.name}</span>
-											{checked && <Check className="size-3.5 text-petrol" />}
+											{checked && <Check className="size-3.5 text-brand" />}
 										</DropdownMenuPrimitive.CheckboxItem>
 									);
 								})}

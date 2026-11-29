@@ -101,7 +101,7 @@ export function ElicitationForm({
               href={request.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-petrol underline"
+              className="inline-flex items-center gap-1 text-sm text-brand underline"
             >
               Open link <ExternalLinkIcon className="size-3" />
             </a>
@@ -138,7 +138,7 @@ export function ElicitationForm({
         <button
           type="submit"
           disabled={off || incomplete}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-petrol px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting && <Loader2 className="size-3 animate-spin" />}
           {interrupt.requests.every((request) => request.mode === "url")
@@ -288,7 +288,7 @@ function Chip({
       className={cn(
         "w-full cursor-pointer rounded-md border px-3 py-2 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         on
-          ? "border-petrol bg-petrol text-white"
+          ? "border-primary bg-primary text-primary-foreground"
           : "border-input bg-card text-foreground hover:border-border-hover",
         className,
       )}

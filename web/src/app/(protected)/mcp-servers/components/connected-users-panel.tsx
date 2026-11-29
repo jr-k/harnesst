@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { KeyRound, ServerCog, Unplug } from "lucide-react";
+
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -51,15 +51,6 @@ function CredentialNote({
 	const isCustomHttp = authType === "custom_http";
 	return (
 		<div className="flex items-start gap-3.5 rounded-[10px] border border-border bg-card p-[18px]">
-			<span className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal">
-				{isApiKey || isCustomHttp ? (
-					<KeyRound className="size-4" />
-				) : isServiceIdentity ? (
-					<ServerCog className="size-4" />
-				) : (
-					<Unplug className="size-4" />
-				)}
-			</span>
 			<div className="min-w-0">
 				<div className="text-[13.5px] font-semibold text-foreground">
 					{isApiKey
@@ -289,7 +280,7 @@ export function ConnectedUsersPanel({
 							className={
 								personalConnected
 									? "cursor-pointer rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-foreground transition-colors hover:bg-hover dark:hover:bg-white/5"
-									: "cursor-pointer rounded-[7px] bg-petrol px-3 py-[6px] text-[12px] font-semibold text-white transition-colors hover:bg-petrol/90"
+									: "cursor-pointer rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
 							}
 						>
 							{personalConnected ? "Replace" : "Connect"}
@@ -301,7 +292,7 @@ export function ConnectedUsersPanel({
 							onClick={() => {
 								onReconnect();
 							}}
-							className="cursor-pointer rounded-[7px] bg-petrol px-3 py-[6px] text-[12px] font-semibold text-white transition-colors hover:bg-petrol/90"
+							className="cursor-pointer rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
 						>
 							Reconnect
 						</button>
@@ -379,7 +370,7 @@ export function ConnectedUsersPanel({
 										setIsLoading(true);
 										void fetchConnections();
 									}}
-									className="cursor-pointer text-[13px] font-semibold text-petrol hover:underline dark:text-panel-terminal"
+									className="cursor-pointer text-[13px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
 									Retry loading connections
 								</button>

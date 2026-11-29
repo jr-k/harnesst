@@ -6,21 +6,32 @@ import "./globals.css";
 
 export const metadata = {
 	title: {
-		template: "%s – harnesst",
-		default: "harnesst – Open-Source Web MCP Client",
+		template: "%s – Harnesst",
+		default: "Harnesst – Open-Source Web MCP Client",
 	},
 	description:
 		"Host and share MCP-powered AI assistants for your team. Open-source, self-hosted.",
-	applicationName: "harnesst",
+	applicationName: "Harnesst",
 	icons: {
-		icon: "/logo.svg",
+		icon: [
+			{ url: "/favicon.ico", sizes: "48x48" },
+			{ url: "/favicon.svg", type: "image/svg+xml" },
+		],
+		apple: "/apple-touch-icon.png",
 	},
 	openGraph: {
 		images: [
 			{
-				url: "/logo.svg",
+				url: "/og-image.png",
+				width: 1200,
+				height: 630,
+				alt: "Harnesst",
 			},
 		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		images: ["/og-image.png"],
 	},
 };
 
@@ -32,28 +43,22 @@ export default async function RootLayout({ children }) {
 					style={{
 						display: "inline-flex",
 						alignItems: "center",
-						gap: "0.5rem",
-						fontFamily: "'Space Grotesk', sans-serif",
-						fontWeight: 700,
-						fontSize: "1.1rem",
-						letterSpacing: "-0.02em",
-						color: "var(--harnesst-fg)",
+						gap: "0.75rem",
 					}}
 				>
 					<img
-						src="/logo.svg"
-						alt="harnesst"
+						src="/logo-horizontal.svg"
+						alt="Harnesst"
 						className="logo-light"
-						style={{ height: "1.5rem" }}
+						style={{ height: "1.375rem" }}
 					/>
 					<img
-						src="/logo-dark.svg"
-						alt="harnesst"
+						src="/logo-horizontal-dark.svg"
+						alt="Harnesst"
 						className="logo-dark"
-						style={{ height: "1.5rem" }}
+						style={{ height: "1.375rem" }}
 					/>
-					harnesst
-					<span className="pm-version-chip">v1.x</span>
+					<span className="hn-version-chip">v2026.x</span>
 				</span>
 			}
 			projectLink="https://github.com/jr-k/harnesst"
@@ -67,12 +72,12 @@ export default async function RootLayout({ children }) {
 			<Head
 				backgroundColor={{
 					light: "#ffffff",
-					dark: "#101820",
+					dark: "#000000",
 				}}
 				color={{
-					hue: { light: 190, dark: 168 },
-					saturation: { light: 67, dark: 40 },
-					lightness: { light: 26, dark: 73 },
+					hue: { light: 32, dark: 33 },
+					saturation: { light: 69, dark: 76 },
+					lightness: { light: 38, dark: 62 },
 				}}
 			/>
 			<body>
@@ -84,7 +89,7 @@ export default async function RootLayout({ children }) {
 								backgroundColor: "transparent",
 								borderTop: "1px solid var(--harnesst-sidebar-border)",
 								color: "var(--harnesst-muted)",
-								fontFamily: "'IBM Plex Mono', monospace",
+								fontFamily: "'JetBrains Mono', monospace",
 								fontSize: "13px",
 								display: "flex",
 								justifyContent: "space-between",
@@ -93,7 +98,7 @@ export default async function RootLayout({ children }) {
 							}}
 						>
 							<span>
-								AGPL-3.0 {new Date().getFullYear()} © harnesst · built with
+								AGPL-3.0 {new Date().getFullYear()} © Harnesst, built with
 								LangGraph + MCP
 							</span>
 							<span>github.com/jr-k/harnesst</span>

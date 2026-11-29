@@ -88,7 +88,7 @@ export default function LangfusePublishDialog({
 
 	const fieldLabel = "text-[12.5px] font-semibold text-foreground";
 	const control =
-		"w-full rounded-lg border border-input bg-card px-3 py-[7px] text-[13px] outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] dark:placeholder:text-panel-dim";
+		"w-full rounded-lg border border-input bg-card px-3 py-[7px] text-[13px] outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:placeholder:text-panel-dim";
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>

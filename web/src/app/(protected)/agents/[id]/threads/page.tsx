@@ -217,7 +217,7 @@ export default function AgentThreadsPage() {
 					<Link
 						href={`/agents/${agentId}`}
 						aria-label={`Back to ${agent.name}`}
-						className="flex min-h-10 min-w-0 max-w-full items-center gap-2.5 rounded-[9px] border border-border bg-card px-3 py-1.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/35 dark:border-white/10 dark:bg-white/[0.03]"
+						className="flex min-h-10 min-w-0 max-w-full items-center gap-2.5 rounded-[9px] border border-border bg-card px-3 py-1.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35 dark:border-white/10 dark:bg-white/[0.03]"
 					>
 						<AgentAvatar
 							agentId={agent.id}

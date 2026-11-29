@@ -1,8 +1,6 @@
 "use client";
 
 import {
-	ArrowLeft,
-	ArrowRight,
 	BellRing,
 	Check,
 	Loader2,
@@ -247,7 +245,7 @@ export function PreferencesOnboardingProvider({
 												className={cn(
 													"group flex w-full cursor-pointer items-center justify-center gap-3 px-3 py-3 text-left transition-colors sm:justify-start sm:px-4",
 													active
-														? "bg-petrol/[0.08]"
+														? "bg-hover"
 														: "hover:bg-hover dark:hover:bg-white/5",
 												)}
 											>
@@ -255,9 +253,9 @@ export function PreferencesOnboardingProvider({
 													className={cn(
 														"flex size-8 shrink-0 items-center justify-center rounded-[9px] border transition-colors",
 														active
-															? "border-petrol bg-petrol text-white"
+															? "border-primary bg-primary text-primary-foreground"
 															: visited
-																? "border-petrol/25 bg-petrol/10 text-petrol dark:text-panel-terminal"
+																? "border-border bg-hover text-foreground dark:text-foreground"
 																: "border-border bg-card text-meta dark:border-white/10",
 													)}
 												>
@@ -354,7 +352,6 @@ export function PreferencesOnboardingProvider({
 												setError(null);
 											}}
 										>
-											<ArrowLeft className="size-3.5" />
 											Back
 										</DialogButton>
 									)}
@@ -370,10 +367,8 @@ export function PreferencesOnboardingProvider({
 									>
 										{saving ? (
 											<Loader2 className="size-3.5 animate-spin" />
-										) : isLastStep ? (
-											<Check className="size-3.5" />
 										) : (
-											<ArrowRight className="size-3.5" />
+											isLastStep && <Check className="size-3.5" />
 										)}
 										{saving ? "Saving…" : isLastStep ? "Finish" : "Next"}
 									</DialogButton>

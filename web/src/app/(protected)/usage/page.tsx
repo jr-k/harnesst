@@ -55,7 +55,7 @@ const SCOPE_LABELS: Record<UsageScope, string> = {
 };
 
 const PANEL =
-	"rounded-2xl border border-[#E9EEEB] bg-white dark:border-white/10 dark:bg-card";
+	"rounded-2xl border border-hairline bg-white dark:border-white/10 dark:bg-card";
 
 function Segmented<K extends string>({
 	options,
@@ -72,7 +72,7 @@ function Segmented<K extends string>({
 		<div
 			role="radiogroup"
 			aria-label={label}
-			className="flex shrink-0 rounded-[8px] border border-input bg-[#F4F7F5] p-0.5 dark:border-white/10 dark:bg-white/[0.04]"
+			className="flex shrink-0 rounded-[8px] border border-input bg-hover p-0.5 dark:border-white/10 dark:bg-white/[0.04]"
 		>
 			{options.map((option) => (
 				<button
@@ -83,7 +83,7 @@ function Segmented<K extends string>({
 					className={cn(
 						"cursor-pointer whitespace-nowrap rounded-[6px] px-2.5 py-1 text-[12.5px] font-medium transition-colors",
 						option.key === value
-							? "bg-white text-foreground shadow-[0_1px_2px_rgba(20,30,25,0.08)] dark:bg-white/10"
+							? "bg-white text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-white/10"
 							: "text-meta hover:text-foreground dark:text-panel-dim",
 					)}
 					onClick={() => {
@@ -305,13 +305,13 @@ export default function UsagePage() {
 						{activeFilters.map((filter) => (
 							<span
 								key={filter.dimension}
-								className="flex items-center gap-1 rounded-full border border-petrol/25 bg-petrol-tint py-0.5 pr-1 pl-2.5 font-medium text-petrol dark:border-white/15 dark:bg-white/10 dark:text-panel-terminal"
+								className="flex items-center gap-1 rounded-full border border-border bg-hover py-0.5 pr-1 pl-2.5 font-medium text-foreground dark:border-white/15 dark:bg-white/10 dark:text-foreground"
 							>
 								{DIMENSION_LABELS[filter.dimension].singular}: {filter.label}
 								<button
 									type="button"
 									aria-label={`Remove ${DIMENSION_LABELS[filter.dimension].singular.toLowerCase()} filter`}
-									className="flex size-5 cursor-pointer items-center justify-center rounded-full hover:bg-petrol/10"
+									className="flex size-5 cursor-pointer items-center justify-center rounded-full hover:bg-hover"
 									onClick={() => {
 										setFilter[filter.dimension]("");
 									}}
@@ -323,7 +323,7 @@ export default function UsagePage() {
 						{activeFilters.length > 1 && (
 							<button
 								type="button"
-								className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+								className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 								onClick={() => {
 									for (const dimension of FILTER_DIMENSIONS) setFilter[dimension]("");
 								}}
@@ -335,7 +335,7 @@ export default function UsagePage() {
 				)}
 
 				{report && !report.backfillCompleted && (
-					<div className="flex items-center gap-2.5 rounded-[10px] border border-petrol/20 bg-petrol-tint px-4 py-2.5 text-[13px] text-petrol dark:border-white/10 dark:bg-white/5 dark:text-panel-terminal">
+					<div className="flex items-center gap-2.5 rounded-[10px] border border-border bg-hover px-4 py-2.5 text-[13px] text-foreground dark:border-white/10 dark:bg-white/5 dark:text-foreground">
 						<History className="size-4 shrink-0" />
 						Importing usage from past conversations. Totals before tracking
 						started may still grow.
@@ -419,7 +419,7 @@ export default function UsagePage() {
 											lastInProgress={report.end === today}
 										/>
 										{metric === "cost" && channelLegend.length > 0 && (
-											<div className="mt-4 border-t border-[#F0F3F1] pt-3.5 dark:border-white/5">
+											<div className="mt-4 border-t border-hairline pt-3.5 dark:border-white/5">
 												<ChannelLegend rows={channelLegend} currency={currency} />
 											</div>
 										)}
@@ -508,7 +508,7 @@ function TopSpenders({
 					<li key={`${dimension}-${row.key}`}>
 						<button
 							type="button"
-							className="flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-left transition-colors hover:bg-[#F7FAF8] dark:hover:bg-white/[0.04]"
+							className="flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.04]"
 							onClick={() => {
 								onSelect(dimension, row.key as string);
 							}}

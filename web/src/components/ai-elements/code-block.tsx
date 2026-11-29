@@ -17,7 +17,7 @@ type CodeBlockProps = HTMLAttributes<HTMLDivElement> & {
 	showLineNumbers?: boolean;
 	/**
 	 * One theme for both colour schemes, for a surface that is dark either
-	 * way (the Petrol Mono panel). Given one, the block highlights once
+	 * way (the Harnesst panel). Given one, the block highlights once
 	 * instead of twice and leaves the text colour to the theme; left out, it
 	 * keeps the light-plus / dark-plus pair that follows the app theme.
 	 */

@@ -45,7 +45,7 @@ export function Loading({
         className,
       )}
     >
-      <Loader2 className="size-5 animate-spin text-petrol" />
+      <Loader2 className="size-5 animate-spin text-brand" />
       <span>{label}</span>
     </div>
   );
@@ -118,7 +118,7 @@ export function isolatedHtml(html: string, sources: string[]): string {
   return `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'${remote}; style-src 'unsafe-inline'${remote}; img-src data: blob:${remote}; font-src data:${remote}; media-src data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><script>(${guardLinks.toString()})(document)</script>${html}`;
 }
 const pill =
-  "flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-white/90 text-[12px] font-semibold text-subtle shadow-[0_2px_8px_rgba(10,25,30,0.08)] backdrop-blur hover:bg-hover hover:text-ink";
+  "flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-white/90 text-[12px] font-semibold text-subtle shadow-[0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur hover:bg-hover hover:text-ink dark:bg-card/90 dark:hover:text-lin";
 
 function WebPageViewer({ bytes }: ViewerProps) {
   const box = useRef<HTMLDivElement>(null);

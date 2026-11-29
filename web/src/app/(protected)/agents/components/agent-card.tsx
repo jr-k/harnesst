@@ -35,13 +35,13 @@ const ROLE_BADGE_CONFIG: Record<
 > = {
 	owner: {
 		label: "Owner",
-		bg: "bg-[#e7f0eb] dark:bg-emerald-950",
-		text: "text-[#3d8b63] dark:text-emerald-300",
+		bg: "bg-hover dark:bg-emerald-950",
+		text: "text-success dark:text-emerald-300",
 	},
 	admin: {
 		label: "Admin",
-		bg: "bg-[#e7f0eb] dark:bg-emerald-950",
-		text: "text-[#3d8b63] dark:text-emerald-300",
+		bg: "bg-hover dark:bg-emerald-950",
+		text: "text-success dark:text-emerald-300",
 	},
 	editor: {
 		label: "Editor",
@@ -50,8 +50,8 @@ const ROLE_BADGE_CONFIG: Record<
 	},
 	member: {
 		label: "Member",
-		bg: "bg-[#eef0ee] dark:bg-stone-800",
-		text: "text-[#7d8077] dark:text-stone-400",
+		bg: "bg-hover dark:bg-stone-800",
+		text: "text-label dark:text-stone-400",
 	},
 };
 
@@ -135,10 +135,10 @@ export default function AgentCard({
 	return (
 		<>
 			<div
-				className={`group flex h-full cursor-pointer flex-col rounded-xl border bg-white p-4 pb-0 transition-[border-color,box-shadow] duration-[130ms] ease-out hover:shadow-[0_3px_10px_rgba(30,45,40,0.06)] dark:bg-card ${
+				className={`group flex h-full cursor-pointer flex-col rounded-xl border bg-white p-4 pb-0 transition-[border-color,box-shadow] duration-[130ms] ease-out hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:bg-card ${
 					selected
-						? "border-petrol/45 shadow-[inset_0_0_0_1px_rgba(38,103,81,0.12)] dark:border-petrol/60"
-						: "border-[#e1ebe6] hover:border-[#cfe0d8] dark:border-white/10 dark:hover:border-white/20"
+						? "border-brand/45 shadow-[inset_0_0_0_1px_rgba(227,143,87,0.12)] dark:border-brand/60"
+						: "border-hairline hover:border-border-hover dark:border-white/10 dark:hover:border-white/20"
 				} ${longPressSelectable ? LONG_PRESS_TARGET_CLASS : ""}`}
 				{...pressProps}
 				onClickCapture={longPress.onClickCapture}
@@ -166,7 +166,7 @@ export default function AgentCard({
 						/>
 					</SelectableLeading>
 					<div className="min-w-[90px] flex-1">
-						<div className="flex min-w-0 items-center gap-1.5 font-[family-name:var(--font-jakarta-sans)] text-[14.5px] font-bold tracking-[-0.01em] text-[#1e2d28] dark:text-foreground">
+						<div className="flex min-w-0 items-center gap-1.5 font-[family-name:var(--font-jakarta-sans)] text-[14.5px] font-bold tracking-[-0.01em] text-ink dark:text-foreground">
 							<span className="truncate">{agent.name}</span>
 							{agent.isDefault && (
 								<Star
@@ -176,7 +176,7 @@ export default function AgentCard({
 							)}
 						</div>
 						{ownerName && (
-							<div className="mt-px truncate text-[11px] text-[#94a59d] dark:text-muted-foreground">
+							<div className="mt-px truncate text-[11px] text-meta dark:text-muted-foreground">
 								by {ownerName}
 							</div>
 						)}
@@ -239,13 +239,13 @@ export default function AgentCard({
 				</div>
 
 				{/* Description — 2-line clamp, reserves height so rows align */}
-				<p className="mb-3 min-h-[38px] flex-1 font-[family-name:var(--font-dm-sans)] text-[12.5px] leading-[1.5] text-[#5f7068] dark:text-muted-foreground line-clamp-2">
+				<p className="mb-3 min-h-[38px] flex-1 font-[family-name:var(--font-dm-sans)] text-[12.5px] leading-[1.5] text-subtle dark:text-muted-foreground line-clamp-2">
 					{agent.description || "No description provided."}
 				</p>
 
 				{/* Meta — MCP server icons (left) · subagents (right) */}
 				{(resolvedServers.length > 0 || agent.subagents?.length > 0) && (
-					<div className="flex items-center justify-between border-t border-[#edf2ef] dark:border-white/5 py-2.5">
+					<div className="flex items-center justify-between border-t border-hairline dark:border-white/5 py-2.5">
 						<div className="flex items-center">
 							{resolvedServers
 								.slice(0, MCP_SERVER_PREVIEW_LIMIT)
@@ -253,7 +253,7 @@ export default function AgentCard({
 								<span
 									key={server.id}
 									title={server.name}
-									className="-ml-1.5 flex size-5 items-center justify-center overflow-hidden rounded-full border border-[#e1ebe6] bg-surface first:ml-0 dark:border-white/10 dark:bg-white/5"
+									className="-ml-1.5 flex size-5 items-center justify-center overflow-hidden rounded-full border border-hairline bg-surface first:ml-0 dark:border-white/10 dark:bg-white/5"
 								>
 									{/* eslint-disable-next-line @next/next/no-img-element */}
 									<img
@@ -276,7 +276,7 @@ export default function AgentCard({
 										.slice(MCP_SERVER_PREVIEW_LIMIT)
 										.map((server) => server.name)
 										.join(", ")}
-									className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-[#e1ebe6] bg-surface text-[9px] font-semibold text-[#7d8077] first:ml-0 dark:border-white/10 dark:bg-white/5 dark:text-muted-foreground"
+									className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-hairline bg-surface text-[9px] font-semibold text-label first:ml-0 dark:border-white/10 dark:bg-white/5 dark:text-muted-foreground"
 								>
 									+{resolvedServers.length - MCP_SERVER_PREVIEW_LIMIT}
 								</span>
@@ -296,7 +296,7 @@ export default function AgentCard({
 													}
 												: undefined
 										}
-										className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-[#e1ebe6] bg-surface text-[13px] leading-none first:ml-0 dark:border-white/10 dark:bg-white/5"
+										className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-hairline bg-surface text-[13px] leading-none first:ml-0 dark:border-white/10 dark:bg-white/5"
 									>
 										{sub.emoji || "🤖"}
 									</span>
@@ -307,7 +307,7 @@ export default function AgentCard({
 											.slice(4)
 											.map((s) => s.name)
 											.join(", ")}
-										className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-[#e1ebe6] bg-surface text-[9px] font-semibold text-[#7d8077] first:ml-0 dark:border-white/10 dark:bg-white/5 dark:text-muted-foreground"
+										className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-hairline bg-surface text-[9px] font-semibold text-label first:ml-0 dark:border-white/10 dark:bg-white/5 dark:text-muted-foreground"
 									>
 										+{agent.subagents.length - 4}
 									</span>

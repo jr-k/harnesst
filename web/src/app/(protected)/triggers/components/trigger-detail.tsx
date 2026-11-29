@@ -3,12 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-	AlarmClock,
 	Check,
 	Copy,
 	Play,
 	TriangleAlert,
-	Webhook,
 } from "lucide-react";
 import { Trigger } from "@/types/triggers";
 import {
@@ -239,14 +237,6 @@ export default function TriggerDetail({
 			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				<div className="flex min-w-0 shrink-0 flex-col gap-7 border-b border-border bg-background px-4 py-7 sm:px-7 md:flex-[1.05] md:shrink md:overflow-y-auto md:border-r md:border-b-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					<EditorHeader
-						icon={
-							liveTrigger.triggerType === "schedule" ? (
-								<AlarmClock className="size-[22px]" />
-							) : (
-								<Webhook className="size-[22px]" />
-							)
-						}
-						iconClassName="bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal"
 						title={liveTrigger.name}
 						subtitle={
 							<>
@@ -441,7 +431,7 @@ export default function TriggerDetail({
 											<code className="min-w-0 flex-1 rounded-md bg-sidebar px-3 py-2.5 text-[11.5px] leading-5 break-all text-foreground dark:bg-white/5">
 												{liveTrigger.webhookUrl}
 												{webhookQuerySuffix && (
-													<span className="font-semibold text-petrol dark:text-panel-terminal">
+													<span className="font-semibold text-foreground dark:text-foreground">
 														{webhookQuerySuffix}
 													</span>
 												)}
@@ -451,7 +441,7 @@ export default function TriggerDetail({
 												onClick={() => {
 													void handleCopyWebhook();
 												}}
-												className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-petrol px-3 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90"
+												className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-foreground px-3 text-[11.5px] font-semibold text-background transition-opacity hover:opacity-90"
 											>
 												{copied ? (
 													<Check className="size-3.5" />

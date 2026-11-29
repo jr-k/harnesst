@@ -115,7 +115,7 @@ export function ProjectDialog({
 								}}
 								className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-input bg-card text-lg outline-none transition-colors hover:border-border-hover focus-visible:ring-2 focus-visible:ring-ring/30"
 							>
-								{emoji ?? <Folder className="size-4 text-petrol" />}
+								{emoji ?? <Folder className="size-4 text-brand" />}
 							</button>
 						</EmojiPickerPopover>
 						<input
@@ -133,7 +133,7 @@ export function ProjectDialog({
 								}
 							}}
 							placeholder="Project name"
-							className="h-10 min-w-0 flex-1 rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-petrol"
+							className="h-10 min-w-0 flex-1 rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-brand"
 						/>
 						{emoji && (
 							<button
@@ -161,7 +161,7 @@ export function ProjectDialog({
 							setDescription(event.target.value);
 						}}
 						placeholder="Describe the project, its purpose, and its goals."
-						className="min-h-24 w-full resize-y rounded-[9px] border border-input bg-card px-3 py-2.5 text-[13px] leading-5 text-foreground outline-none placeholder:text-meta focus:border-petrol"
+						className="min-h-24 w-full resize-y rounded-[9px] border border-input bg-card px-3 py-2.5 text-[13px] leading-5 text-foreground outline-none placeholder:text-meta focus:border-brand"
 					/>
 				</label>
 				<VisibilityPicker

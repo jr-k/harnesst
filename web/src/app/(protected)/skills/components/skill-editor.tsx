@@ -81,8 +81,8 @@ function noticeTone(tone: NoticeTone): { box: string; icon: string } {
 			};
 		case "plain":
 			return {
-				box: "border-input bg-petrol-tint text-body dark:border-white/10 dark:bg-white/[0.04] dark:text-panel-body",
-				icon: "text-petrol",
+				box: "border-input bg-hover text-body dark:border-white/10 dark:bg-white/[0.04] dark:text-panel-body",
+				icon: "text-foreground",
 			};
 	}
 }
@@ -321,9 +321,9 @@ export default function SkillEditor({
 	});
 
 	const fieldInputClass =
-		"w-full rounded-lg border border-input bg-card px-3 py-[7px] outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-default";
+		"w-full rounded-lg border border-input bg-card px-3 py-[7px] outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-default";
 	const editorClass =
-		"min-h-[300px] w-full flex-1 resize-none rounded-lg border border-input bg-sidebar p-4 text-[12.5px] leading-[1.7] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] [scrollbar-width:thin]";
+		"min-h-[300px] w-full flex-1 resize-none rounded-lg border border-input bg-sidebar p-4 text-[12.5px] leading-[1.7] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] [scrollbar-width:thin]";
 
 	const secondaryPanel = (
 		<>
@@ -336,7 +336,7 @@ export default function SkillEditor({
 						Scripts and reference files come from a{" "}
 						<Link
 							href="/skills?view=sources"
-							className="font-semibold text-petrol hover:underline dark:text-panel-terminal"
+							className="font-semibold text-brand hover:underline dark:text-panel-terminal"
 						>
 							connected repository
 						</Link>
@@ -573,7 +573,7 @@ export default function SkillEditor({
 						{readOnly || sourced || locked ? (
 							<div className="min-w-0 flex-1">
 								<div className="flex min-w-0 flex-wrap items-center gap-2">
-									<h1 className="min-w-0 truncate py-[2px] text-[19px] font-semibold tracking-[-0.01em] text-petrol">
+									<h1 className="min-w-0 truncate py-[2px] text-[19px] font-semibold tracking-[-0.01em] text-foreground">
 										{name || "untitled"}
 									</h1>
 								</div>
@@ -604,7 +604,7 @@ export default function SkillEditor({
 										placeholder="skill-name"
 										className={cn(
 											fieldInputClass,
-											"text-[15px] font-semibold tracking-[-0.01em] text-petrol dark:text-panel-terminal",
+											"text-[15px] font-semibold tracking-[-0.01em] text-foreground dark:text-foreground",
 											nameError && fields.name && "border-destructive",
 										)}
 									/>
@@ -680,7 +680,7 @@ export default function SkillEditor({
 						<EditorNotice icon={<Unplug />}>
 							{/* The URL, not the word "repository": reconnecting is matched on
 							    it, so the one action this suggests needs it spelled out. */}
-							<Link href="/skills?view=sources" className="font-semibold text-petrol hover:underline dark:text-panel-terminal">
+							<Link href="/skills?view=sources" className="font-semibold text-brand hover:underline dark:text-panel-terminal">
 								{repoLabel(skill.sourceUrl) || "Its repository"}
 							</Link>{" "}
 							is no longer connected. The skill keeps running, pinned to{" "}

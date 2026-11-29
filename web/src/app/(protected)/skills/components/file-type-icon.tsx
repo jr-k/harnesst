@@ -96,7 +96,7 @@ export function FileTypeIcon({ path, className }: FileTypeIconProps) {
 	const kind = skillFileKind(path);
 	const size = cn("size-3.5 shrink-0", className);
 
-	if (kind === "shell") return <TerminalSquare className={cn(size, "text-petrol")} />;
+	if (kind === "shell") return <TerminalSquare className={cn(size, "text-foreground")} />;
 	if (kind === "plain") return <FileText className={size} />;
 
 	return (

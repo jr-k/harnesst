@@ -47,7 +47,7 @@ class AuthSettings(BaseSettings):
     SMTP_USERNAME: str | None = None
     SMTP_PASSWORD: str | None = None
     SMTP_FROM_EMAIL: EmailStr | None = None
-    SMTP_FROM_NAME: str = "harnesst"
+    SMTP_FROM_NAME: str = "Harnesst"
     SMTP_REPLY_TO: EmailStr | None = None
     SMTP_USE_TLS: bool = True
     SMTP_USE_SSL: bool = False

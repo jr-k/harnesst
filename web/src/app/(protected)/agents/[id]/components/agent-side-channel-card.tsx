@@ -414,7 +414,7 @@ export default function AgentSideChannelCard({
 						onClick={() => {
 							setPickerOpen(true);
 						}}
-						className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-petrol transition-opacity hover:opacity-80 dark:text-panel-terminal"
+						className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 					>
 						<Plus className="size-3" />
 						Add side-channel
@@ -514,7 +514,7 @@ export default function AgentSideChannelCard({
 							onClick={() => {
 								void load();
 							}}
-							className="mt-1 cursor-pointer whitespace-nowrap text-[10.5px] font-semibold text-petrol hover:underline"
+							className="mt-1 cursor-pointer whitespace-nowrap text-[10.5px] font-semibold text-brand hover:underline"
 						>
 							Retry
 						</button>
@@ -656,7 +656,7 @@ function ProviderOption({
 			type="button"
 			data-keyboard-option="true"
 			onClick={onClick}
-			className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-border bg-card p-3.5 text-left transition-all hover:border-petrol/35 hover:bg-petrol/[0.035] dark:border-white/10"
+			className="group flex w-full cursor-pointer items-center gap-3 rounded-[10px] border border-border bg-card p-3.5 text-left transition-all hover:border-border hover:bg-hover dark:border-white/10"
 		>
 			{icon}
 			<span className="min-w-0 flex-1">
@@ -667,7 +667,7 @@ function ProviderOption({
 					{description}
 				</span>
 			</span>
-			<span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] border border-input bg-background text-subtle transition-colors group-hover:border-petrol/35 group-hover:text-petrol">
+			<span className="flex size-7 shrink-0 items-center justify-center rounded-[7px] border border-input bg-background text-subtle transition-colors group-hover:border-border group-hover:text-brand">
 				<Plus className="size-3.5" />
 			</span>
 		</button>

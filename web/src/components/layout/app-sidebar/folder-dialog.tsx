@@ -130,7 +130,7 @@ export function FolderDialog({
 						onChange={(event) => {
 							setName(event.target.value);
 						}}
-						className="h-10 w-full rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-petrol"
+						className="h-10 w-full rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-brand"
 					/>
 				</label>
 				<AsyncSearchSelect

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Braces, Webhook } from "lucide-react";
+import { Braces } from "lucide-react";
 import { Trigger, TriggerType } from "@/types/triggers";
 import {
 	buildCronExpression,
@@ -39,7 +39,7 @@ import type { ResourceVisibility } from "@/types/visibility";
 import { groupOptions } from "@/lib/groups";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import * as projectsApi from "@/lib/api/resources/projects";
-import { PETROL_MONO_THEME } from "@/lib/shiki-petrol-mono";
+import { HARNESST_CODE_THEME } from "@/lib/shiki-harnesst";
 import ScheduleBuilder from "@/app/(protected)/triggers/components/schedule-builder";
 import NextRunsCard from "@/app/(protected)/triggers/components/next-runs-card";
 import TriggerResources, {
@@ -418,7 +418,7 @@ export default function TriggerEditor({
 								setField("name", e.target.value);
 							}}
 							placeholder="What does this trigger do?"
-							className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+							className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 						/>
 					</EditorSection>
 
@@ -459,7 +459,7 @@ export default function TriggerEditor({
 						/>
 					</div>
 					{selectedProject ? (
-						<div className="flex flex-wrap items-center gap-2 rounded-[8px] bg-petrol-tint px-3 py-2 text-[11.5px] leading-5 text-petrol dark:bg-white/5 dark:text-panel-dim">
+						<div className="flex flex-wrap items-center gap-2 rounded-[8px] bg-hover px-3 py-2 text-[11.5px] leading-5 text-foreground dark:bg-white/5 dark:text-panel-dim">
 							<span>
 								Access is inherited from {selectedProject.name}.
 								{selectedProject.canManage &&
@@ -570,7 +570,7 @@ export default function TriggerEditor({
 					</div>
 
 					<EditorSection label="Instructions" className="flex-1">
-						<div className="flex min-h-[300px] flex-1 flex-col rounded-[10px] border border-input bg-sidebar p-4 transition-[border-color,box-shadow] focus-within:border-petrol focus-within:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] dark:bg-white/5">
+						<div className="flex min-h-[300px] flex-1 flex-col rounded-[10px] border border-input bg-sidebar p-4 transition-[border-color,box-shadow] focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:bg-white/5">
 							<div className="mb-4 flex shrink-0 flex-wrap items-center gap-2 border-b border-hairline pb-3.5 dark:border-white/5">
 								<ModelPickerChip
 									value={form.modelId}
@@ -711,9 +711,6 @@ export default function TriggerEditor({
 						) : (
 							<div className="overflow-hidden rounded-[10px] border border-border bg-card">
 								<div className="flex gap-3.5 p-5">
-									<div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal">
-										<Webhook className="size-5" />
-									</div>
 									<div>
 										<p className="text-[14px] font-semibold text-foreground">
 											A unique URL will be generated
@@ -726,7 +723,7 @@ export default function TriggerEditor({
 								</div>
 								<div className="border-t border-hairline bg-sidebar/60 p-5 dark:border-white/5 dark:bg-white/3">
 									<div className="mb-3 flex items-center gap-2">
-										<Braces className="size-3.5 text-petrol dark:text-panel-terminal" />
+										<Braces className="size-3.5 text-brand dark:text-panel-terminal" />
 										<span className="text-[11px] font-semibold text-foreground">
 											Optional POST overrides
 										</span>
@@ -738,7 +735,7 @@ export default function TriggerEditor({
   "instructions": "Run-specific prompt"
 }`}
 										language="json"
-										theme={PETROL_MONO_THEME}
+										theme={HARNESST_CODE_THEME}
 										className="bg-panel"
 									/>
 									<p className="mt-3 text-[11.5px] leading-5 text-meta dark:text-panel-dim">

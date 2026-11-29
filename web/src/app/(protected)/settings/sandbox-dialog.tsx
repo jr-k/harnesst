@@ -188,7 +188,7 @@ const extractDetail = (error: unknown): string =>
 	getApiErrorMessage(error, "Something went wrong. Please try again.");
 
 const inputClass =
-	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]";
+	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)]";
 
 function Field({
 	id,
@@ -229,7 +229,7 @@ function SwitchRow({
 			<Switch
 				checked={checked}
 				onCheckedChange={onCheckedChange}
-				className="cursor-pointer data-[state=checked]:bg-petrol"
+				className="cursor-pointer data-[state=checked]:bg-foreground"
 			/>
 		</div>
 	);
@@ -440,8 +440,8 @@ export default function SandboxDialog({
 											}}
 											className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-[9px] text-[13px] font-semibold transition-colors disabled:cursor-default disabled:opacity-50 ${
 												form.provider === option.id
-													? "border-petrol bg-petrol/5 text-petrol dark:text-panel-terminal"
-													: "border-input text-subtle hover:border-petrol/40 hover:text-foreground dark:text-panel-body"
+													? "border-foreground bg-hover text-foreground dark:text-foreground"
+													: "border-input text-subtle hover:border-border hover:text-foreground dark:text-panel-body"
 											}`}
 										>
 											<Image

@@ -171,7 +171,7 @@ export default function MCPToolsDialog({
 									>
 										{humanizeToolName(tool.name)}
 									</h3>
-									<span className="font-mono text-[12px] text-petrol">
+									<span className="font-mono text-[12px] text-foreground">
 										{tool.name}
 									</span>
 									<span

@@ -25,7 +25,7 @@ export function SourceHostTile({
 	return (
 		<span
 			className={cn(
-				"flex shrink-0 items-center justify-center bg-white shadow-[0_2px_6px_rgba(10,25,30,0.14)] dark:bg-white/10",
+				"flex shrink-0 items-center justify-center bg-white shadow-[0_2px_6px_rgba(0,0,0,0.14)] dark:bg-white/10",
 				size === 20
 					? "size-5 rounded-[5px]"
 					: size === 26

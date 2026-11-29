@@ -29,7 +29,7 @@ function badgeFor(
 			return {
 				label: "Service identity",
 				className:
-					"bg-[#E8F3EE] text-[#2E7054] dark:bg-emerald-950 dark:text-emerald-300",
+					"bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
 			};
 		case "custom_http":
 			return {

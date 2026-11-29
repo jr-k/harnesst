@@ -78,7 +78,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 				className={cn(
 					"flex h-9 items-center rounded-lg border border-input bg-card transition-[border-color,box-shadow]",
 					open &&
-						"border-petrol shadow-[0_0_0_3px_rgba(22,96,110,0.10)]",
+						"border-brand shadow-[0_0_0_3px_rgba(227,143,87,0.10)]",
 				)}
 			>
 				<button
@@ -130,7 +130,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 			</div>
 
 			{open && (
-				<div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-border bg-card shadow-[0_14px_40px_rgba(16,24,32,0.14)] dark:border-white/10">
+				<div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-border bg-card shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10">
 					<div className="border-b border-border p-2.5 dark:border-white/10">
 						<input
 							ref={inputRef}
@@ -168,7 +168,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 									}
 								}
 							}}
-							className="h-9 w-full rounded-lg border border-input bg-background px-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-petrol"
+							className="h-9 w-full rounded-lg border border-input bg-background px-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-brand"
 						/>
 					</div>
 					<div role="listbox" className="max-h-56 overflow-y-auto p-1.5">
@@ -215,9 +215,9 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 									choose(normalizedQuery);
 								}}
 								className={cn(
-									"flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-left text-[12.5px] font-medium text-petrol transition-colors dark:text-panel-terminal",
+									"flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-left text-[12.5px] font-medium text-brand transition-colors dark:text-panel-terminal",
 									activeIndex === filtered.length &&
-										"bg-petrol-tint dark:bg-white/5",
+										"bg-hover dark:bg-white/5",
 								)}
 							>
 								<Plus className="size-4 shrink-0" />

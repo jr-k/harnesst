@@ -118,9 +118,9 @@ export function SettingsTabBar({
 							scroll={false}
 							aria-current={active ? "page" : undefined}
 							className={cn(
-								"relative flex min-h-14 w-full flex-col items-center justify-center gap-1 pt-1.5 pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-petrol/40",
+								"relative flex min-h-14 w-full flex-col items-center justify-center gap-1 pt-1.5 pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground/25",
 								active
-									? "text-petrol dark:text-panel-terminal"
+									? "text-foreground dark:text-foreground"
 									: "text-meta hover:text-foreground dark:text-panel-dim dark:hover:text-panel-body",
 							)}
 						>
@@ -128,14 +128,14 @@ export function SettingsTabBar({
 								aria-hidden
 								className={cn(
 									"absolute inset-x-2 top-0 h-0.5 rounded-b-full",
-									active ? "bg-petrol dark:bg-panel-terminal" : "bg-transparent",
+									active ? "bg-foreground" : "bg-transparent",
 								)}
 							/>
 							<span
 								aria-hidden
 								className={cn(
 									"flex h-6 w-10 max-w-full items-center justify-center rounded-full transition-colors",
-									active && "bg-petrol-tint dark:bg-white/10",
+									active && "bg-hover dark:bg-white/10",
 								)}
 							>
 								<Icon className="size-[17px]" />

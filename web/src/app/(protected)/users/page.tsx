@@ -73,9 +73,9 @@ const ROLE_LABELS: Record<Role, string> = {
 
 // Only the dot is tinted; the role-control chrome stays neutral (design 13c).
 const ROLE_DOT: Record<Role, string> = {
-	admin: "#1E7A56",
-	editor: "#B07A2A",
-	member: "#8A9AA0",
+	admin: "#9A3459",
+	editor: "#E8A755",
+	member: "#A3A3A3",
 };
 
 // Bordered dropdown chip shared by the role and team controls.
@@ -724,7 +724,7 @@ export default function UsersPage() {
 					{
 						label: "No team",
 						icon: (
-							<span className="block size-2 rounded-full border border-[#c3d2cb] dark:border-white/25" />
+							<span className="block size-2 rounded-full border border-border-hover dark:border-white/25" />
 						),
 						onClick: () => {
 							void handleTeamChange(user.id, null);
@@ -778,7 +778,7 @@ export default function UsersPage() {
 				</span>
 				{activity.hasActivePrompt && (
 					<Loader2
-						className="size-3.5 shrink-0 animate-spin text-petrol motion-reduce:animate-none"
+						className="size-3.5 shrink-0 animate-spin text-brand motion-reduce:animate-none"
 						aria-label="Prompt is running"
 					/>
 				)}
@@ -841,7 +841,7 @@ export default function UsersPage() {
 									{user.name || "Unnamed"}
 								</span>
 								{isCurrentUser && (
-									<span className="shrink-0 rounded-[4px] bg-petrol-tint px-1.5 py-0.5 text-[9px] font-bold text-petrol dark:bg-white/10 dark:text-panel-terminal">
+									<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
 										You
 									</span>
 								)}
@@ -902,7 +902,7 @@ export default function UsersPage() {
 								onClick={() => {
 									setWorkspaceListUser(user);
 								}}
-								className="mx-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-hover font-mono text-[11px] font-semibold text-label transition-colors hover:bg-petrol-tint hover:text-petrol dark:bg-white/5 dark:text-panel-body dark:hover:bg-white/10 dark:hover:text-panel-terminal"
+								className="mx-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-hover font-mono text-[11px] font-semibold text-label transition-colors hover:bg-hover hover:text-brand dark:bg-white/5 dark:text-panel-body dark:hover:bg-white/10 dark:hover:text-panel-terminal"
 							>
 								{user.memberships?.length ?? 0}
 							</button>
@@ -1080,7 +1080,7 @@ export default function UsersPage() {
 							}}
 							className={
 								active
-									? "inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-petrol-tint px-[13px] py-1.5 text-[12.5px] font-semibold text-petrol dark:bg-white/10 dark:text-panel-terminal"
+									? "inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
 									: "inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-border px-[13px] py-1.5 text-[12.5px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-panel-body dark:hover:bg-white/5"
 							}
 						>
@@ -1103,7 +1103,7 @@ export default function UsersPage() {
 							setTeamFilterId("");
 							setOffset(0);
 						}}
-						className="inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-petrol-tint px-[13px] py-1.5 text-[12.5px] font-semibold text-petrol dark:bg-white/10 dark:text-panel-terminal"
+						className="inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
 					>
 						<span
 							className="size-1.5 rounded-full"
@@ -1174,7 +1174,7 @@ export default function UsersPage() {
 								return (
 									<article
 										key={user.id}
-										className="group flex min-h-[190px] flex-col rounded-xl border border-[#e1ebe6] bg-card p-4 transition-[border-color,box-shadow] hover:border-[#cfe0d8] hover:shadow-[0_3px_10px_rgba(30,45,40,0.06)] dark:border-white/10 dark:hover:border-white/20"
+										className="group flex min-h-[190px] flex-col rounded-xl border border-hairline bg-card p-4 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:border-white/10 dark:hover:border-white/20"
 									>
 										<div className="flex min-w-0 items-start gap-3">
 											<UserAvatar
@@ -1190,7 +1190,7 @@ export default function UsersPage() {
 														{user.name || "Unnamed"}
 													</h2>
 													{isCurrentUser && (
-														<span className="shrink-0 rounded-[4px] bg-petrol-tint px-1.5 py-0.5 text-[9px] font-bold text-petrol dark:bg-white/10 dark:text-panel-terminal">
+														<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
 															You
 														</span>
 													)}

@@ -100,7 +100,7 @@ export function AsyncSearchSelect({
 				<DropdownMenuPrimitive.Trigger asChild disabled={disabled}>
 					<button
 						type="button"
-						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[9px] border border-input bg-card px-3 text-left outline-none transition-[border-color,box-shadow] hover:border-border-hover focus-visible:border-petrol focus-visible:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] disabled:cursor-not-allowed disabled:opacity-50"
+						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[9px] border border-input bg-card px-3 text-left outline-none transition-[border-color,box-shadow] hover:border-border-hover focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-not-allowed disabled:opacity-50"
 					>
 						<span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreground">
 							{selectedLabel}
@@ -113,7 +113,7 @@ export function AsyncSearchSelect({
 						align="start"
 						sideOffset={5}
 						collisionPadding={16}
-						className="z-[70] w-[var(--radix-dropdown-menu-trigger-width)] min-w-64 overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(10,25,30,0.16)] dark:border-white/10"
+						className="z-[70] w-[var(--radix-dropdown-menu-trigger-width)] min-w-64 overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.16)] dark:border-white/10"
 					>
 						<div className="border-b border-border p-2">
 							<div className="relative">
@@ -130,7 +130,7 @@ export function AsyncSearchSelect({
 									}}
 									aria-label={`Search ${label.toLocaleLowerCase()}`}
 									placeholder={placeholder}
-									className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-petrol"
+									className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-brand"
 								/>
 							</div>
 						</div>
@@ -141,14 +141,14 @@ export function AsyncSearchSelect({
 								}}
 								className={cn(
 									"my-px flex cursor-pointer items-center gap-2 rounded-[7px] px-3 py-2.5 text-[12.5px] text-foreground outline-none data-[highlighted]:bg-sidebar",
-									value === null && "bg-petrol-tint dark:bg-white/5",
+									value === null && "bg-hover dark:bg-white/5",
 								)}
 							>
 								<span className="min-w-0 flex-1 truncate">
 									{emptyValueLabel}
 								</span>
 								{value === null && (
-									<Check className="size-3.5 shrink-0 text-petrol" />
+									<Check className="size-3.5 shrink-0 text-brand" />
 								)}
 							</DropdownMenuPrimitive.Item>
 							{options.map((option) => (
@@ -160,7 +160,7 @@ export function AsyncSearchSelect({
 									className={cn(
 										"my-px flex cursor-pointer items-center gap-2 rounded-[7px] px-3 py-2.5 text-foreground outline-none data-[highlighted]:bg-sidebar",
 										value === option.value &&
-											"bg-petrol-tint dark:bg-white/5",
+											"bg-hover dark:bg-white/5",
 									)}
 								>
 									<span className="min-w-0 flex-1">
@@ -174,7 +174,7 @@ export function AsyncSearchSelect({
 										)}
 									</span>
 									{value === option.value && (
-										<Check className="size-3.5 shrink-0 text-petrol" />
+										<Check className="size-3.5 shrink-0 text-brand" />
 									)}
 								</DropdownMenuPrimitive.Item>
 							))}

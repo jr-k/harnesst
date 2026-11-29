@@ -115,7 +115,7 @@ export default function RunHistoryCard({
 					href={`/agents/${run.agentId}/chat/${run.id}`}
 					className="group flex items-center gap-3 py-3.5 border-b border-hairline dark:border-white/5 last:border-b-0"
 				>
-					<span className="flex-1 min-w-0 truncate text-[14px] font-medium text-foreground group-hover:text-petrol dark:group-hover:text-panel-terminal transition-colors">
+					<span className="flex-1 min-w-0 truncate text-[14px] font-medium text-foreground group-hover:text-brand dark:group-hover:text-panel-terminal transition-colors">
 						{formatRunAt(run.createdAt, timezone)}
 					</span>
 					{activeRunThreadIds.has(run.id) || isInFlight(run) ? (

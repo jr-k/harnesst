@@ -46,7 +46,7 @@ interface WorkspacePageProps {
 /**
  * Shared chrome for workspace pages (Agents, MCP servers, Users, Triggers):
  * a 52px top bar (mono breadcrumb + search + primary action) over a
- * scrollable content area with the Space Grotesk page header.
+ * scrollable content area with the Inter Tight page header.
  */
 export function WorkspacePage({
 	slug,
@@ -67,10 +67,10 @@ export function WorkspacePage({
 		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background">
 			{/* pl-14 below md leaves room for the floating sidebar trigger */}
 			<header className="flex h-[52px] shrink-0 items-center gap-3 border-b border-border pl-14 pr-4 md:px-8">
-				<nav className="flex min-w-0 items-center whitespace-nowrap text-[11.5px] text-meta dark:text-panel-dim">
+				<nav className="flex min-w-0 items-center whitespace-nowrap text-[13px] text-label dark:text-panel-dim">
 					<Link
 						href="/"
-						className="min-w-0 truncate rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/35"
+						className="min-w-0 truncate rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35"
 					>
 						{workspaceName ?? "workspace"}
 					</Link>
@@ -82,7 +82,7 @@ export function WorkspacePage({
 							{segment.href ? (
 								<Link
 									href={segment.href}
-									className="min-w-0 truncate rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/35"
+									className="min-w-0 truncate rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35"
 								>
 									{segment.label}
 								</Link>
@@ -114,17 +114,17 @@ export function WorkspacePage({
 			>
 				<PageContainer
 					className={cn(
-						"px-4 pt-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8",
+						"px-4 pt-7 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8",
 						fillHeight && "tall:flex tall:min-h-0 tall:flex-1 tall:flex-col",
 						fullWidth && "@min-screen-xl/layout:max-w-none",
 					)}
 				>
 					<div className="grid shrink-0 grid-cols-1 gap-y-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-6">
 						<div className="min-w-0 lg:col-start-1">
-							<h1 className="font-display text-[30px] font-bold tracking-[-0.035em] text-foreground">
+							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
 								{title}
 							</h1>
-							<p className="mt-2 max-w-[560px] text-[15px] leading-[1.6] text-body dark:text-panel-body text-pretty">
+							<p className="mt-1 max-w-[560px] text-[13.5px] leading-[1.55] text-label dark:text-panel-dim text-pretty">
 								{intro}
 							</p>
 							{search && (
@@ -134,7 +134,7 @@ export function WorkspacePage({
 									onChange={search.onChange}
 									hint="⌘K"
 									focusOnModK
-									className="mt-5 w-full lg:max-w-[560px]"
+									className="mt-4 w-full lg:max-w-[560px]"
 								/>
 							)}
 						</div>
@@ -146,7 +146,7 @@ export function WorkspacePage({
 					</div>
 					<div
 						className={cn(
-							"mt-4",
+							"mt-5",
 							fillHeight && "tall:flex tall:min-h-0 tall:flex-1 tall:flex-col",
 						)}
 					>
@@ -158,7 +158,7 @@ export function WorkspacePage({
 	);
 }
 
-/** Ink primary-action button for the workspace top bar. */
+/** Filled primary-action button for the workspace top bar. */
 export function WorkspaceTopBarButton({
 	className,
 	children,
@@ -167,7 +167,7 @@ export function WorkspaceTopBarButton({
 	return (
 		<ActionButton
 			className={cn(
-				"flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-primary px-[18px] py-[9px] text-[13.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
+				"inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-foreground px-3.5 text-[13px] font-medium text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50",
 				className,
 			)}
 			{...props}

@@ -104,7 +104,7 @@ function UsedByAvatars({
 					return (
 						<span
 							key={agent.id}
-							className="-ml-1.5 rounded-[5px] ring-2 ring-card first:ml-0 dark:ring-[#12191C]"
+							className="-ml-1.5 rounded-[5px] ring-2 ring-card first:ml-0 dark:ring-card"
 						>
 							{avatar}
 						</span>
@@ -119,7 +119,7 @@ function UsedByAvatars({
 								onClick={(event) => {
 									event.stopPropagation();
 								}}
-								className="-ml-1.5 rounded-[5px] ring-2 ring-card transition-transform first:ml-0 hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol dark:ring-[#12191C]"
+								className="-ml-1.5 rounded-[5px] ring-2 ring-card transition-transform first:ml-0 hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:ring-card"
 							>
 								{avatar}
 							</Link>
@@ -127,7 +127,7 @@ function UsedByAvatars({
 						<TooltipContent
 							side="top"
 							sideOffset={6}
-							className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+							className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 						>
 							{agent.name}
 						</TooltipContent>
@@ -145,7 +145,7 @@ function UsedByAvatars({
 						<TooltipContent
 							side="top"
 							sideOffset={6}
-							className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(12,20,17,0.18)]"
+							className="max-w-52 px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 						>
 							{agents
 								.slice(shown.length)
@@ -368,7 +368,7 @@ export default function SkillTable({
 					<button
 						type="button"
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-petrol"
+						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand"
 					>
 						Select all
 					</button>
@@ -398,7 +398,7 @@ export default function SkillTable({
 					</SelectableLeading>
 					<div className="min-w-0">
 						<div className="flex min-w-0 items-center gap-2">
-							<span className="truncate text-[12.5px] font-semibold text-petrol dark:text-panel-terminal">
+							<span className="truncate text-[12.5px] font-semibold text-foreground dark:text-foreground">
 								{skill.name}
 							</span>
 							{skill.missingUpstream && (
@@ -536,7 +536,7 @@ export default function SkillTable({
 							<button
 								type="button"
 								onClick={onClearSearch}
-								className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+								className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 							>
 								Clear search
 							</button>
@@ -569,10 +569,10 @@ export default function SkillTable({
 				renderItem={(skill, index) => (
 					<article
 						key={skill.id}
-						className={`group relative flex min-h-[200px] animate-in flex-col rounded-xl border bg-white p-4 fade-in slide-in-from-bottom-3 transition-[border-color,box-shadow] duration-400 ease-out hover:shadow-[0_3px_10px_rgba(30,45,40,0.06)] dark:bg-card ${
+						className={`group relative flex min-h-[200px] animate-in flex-col rounded-xl border bg-white p-4 fade-in slide-in-from-bottom-3 transition-[border-color,box-shadow] duration-400 ease-out hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:bg-card ${
 							selection.isSelected(skill.id)
-								? "border-petrol/45 shadow-[inset_0_0_0_1px_rgba(38,103,81,0.12)] dark:border-petrol/60"
-								: "border-[#e1ebe6] hover:border-[#cfe0d8] dark:border-white/10 dark:hover:border-white/20"
+								? "border-brand/45 shadow-[inset_0_0_0_1px_rgba(227,143,87,0.12)] dark:border-brand/60"
+								: "border-hairline hover:border-border-hover dark:border-white/10 dark:hover:border-white/20"
 						}`}
 						style={{
 							animationDelay: `${index * 40}ms`,
@@ -596,7 +596,7 @@ export default function SkillTable({
 								event.preventDefault();
 								selection.toggle(skill.id, event.shiftKey);
 							}}
-							className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol ${
+							className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
 								skill.canManage ? LONG_PRESS_TARGET_CLASS : ""
 							}`}
 						>
@@ -624,7 +624,7 @@ export default function SkillTable({
 									/>
 								</SelectableLeading>
 								<div className="min-w-0">
-									<h2 className="truncate font-mono text-[13.5px] font-semibold text-petrol dark:text-panel-terminal">
+									<h2 className="truncate font-mono text-[13.5px] font-semibold text-foreground dark:text-foreground">
 										{skill.name}
 									</h2>
 									<div className="mt-2">
@@ -643,7 +643,7 @@ export default function SkillTable({
 						<p className="pointer-events-none mt-3 line-clamp-3 min-h-[57px] flex-1 text-[12.5px] leading-[1.5] text-subtle dark:text-muted-foreground">
 							{skill.description}
 						</p>
-						<div className="pointer-events-none mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#edf2ef] pt-3 dark:border-white/5">
+						<div className="pointer-events-none mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 dark:border-white/5">
 							<div>
 								{skill.scriptCount > 0 ? (
 									<SkillRequirementChip scriptCount={skill.scriptCount} />
@@ -783,7 +783,7 @@ export default function SkillTable({
 							<button
 								type="button"
 								onClick={onClearSearch}
-								className="cursor-pointer font-semibold text-petrol hover:underline dark:text-panel-terminal"
+								className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 							>
 								Clear search
 							</button>

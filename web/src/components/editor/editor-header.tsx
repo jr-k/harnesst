@@ -1,9 +1,6 @@
 import { cn } from "@/lib/utils";
 
 interface EditorHeaderProps {
-	icon: React.ReactNode;
-	/** Tile background/foreground, e.g. "bg-[#FFF5CC] text-[#9A7B12]". */
-	iconClassName?: string;
 	title: string;
 	/** When set, the title renders as a borderless inline input. */
 	onTitleChange?: (title: string) => void;
@@ -14,13 +11,11 @@ interface EditorHeaderProps {
 }
 
 /**
- * Top bar of an explicit-save editor page: icon tile, page title
- * (optionally editable inline), a subtitle row (status pill, next-run
- * line…), and a right-aligned actions slot.
+ * Top bar of an explicit-save editor page: page title (optionally
+ * editable inline), a subtitle row (status pill, next-run line…), and a
+ * right-aligned actions slot.
  */
 export function EditorHeader({
-	icon,
-	iconClassName,
 	title,
 	onTitleChange,
 	titlePlaceholder,
@@ -29,7 +24,7 @@ export function EditorHeader({
 	className,
 }: EditorHeaderProps) {
 	const titleClassName =
-		"font-display text-[26px] font-bold text-foreground leading-tight tracking-[-0.03em] truncate w-full";
+		"font-display text-[26px] font-semibold text-foreground leading-tight tracking-[-0.025em] truncate w-full";
 
 	return (
 		<div
@@ -39,14 +34,6 @@ export function EditorHeader({
 			)}
 		>
 			<div className="flex items-center gap-4 flex-1 min-w-0">
-				<div
-					className={cn(
-						"flex items-center justify-center shrink-0 size-[46px] rounded-[13px]",
-						iconClassName,
-					)}
-				>
-					{icon}
-				</div>
 				<div className="flex flex-col overflow-hidden flex-1">
 					{onTitleChange ? (
 						<input

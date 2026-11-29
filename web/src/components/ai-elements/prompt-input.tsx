@@ -1028,7 +1028,7 @@ export const PromptInput = ({
 								"pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-[inherit] transition-colors",
 								disableAttachments
 									? "bg-destructive/8 dark:bg-destructive/15"
-									: "bg-petrol/8 dark:bg-petrol/25",
+									: "bg-hover dark:bg-white/[0.06]",
 							)}
 						>
 							{disableAttachments && (

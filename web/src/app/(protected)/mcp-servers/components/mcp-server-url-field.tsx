@@ -55,7 +55,7 @@ export function MCPServerUrlField({
 						type="button"
 						aria-label="Choose MCP server endpoint"
 						className={cn(
-							"group flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border bg-card px-3.5 py-2.5 text-left outline-none transition-[border-color,box-shadow,background-color] hover:border-border-hover focus-visible:border-petrol focus-visible:shadow-[0_0_0_3px_rgba(22,96,110,0.10)] dark:bg-card",
+							"group flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border bg-card px-3.5 py-2.5 text-left outline-none transition-[border-color,box-shadow,background-color] hover:border-border-hover focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:bg-card",
 							invalid ? "border-destructive" : "border-input",
 						)}
 					>
@@ -76,7 +76,7 @@ export function MCPServerUrlField({
 						align="start"
 						sideOffset={6}
 						collisionPadding={16}
-						className="z-[70] flex w-[min(420px,calc(100vw-2rem))] flex-col gap-px overflow-hidden rounded-[12px] border border-border bg-card p-1.5 shadow-[0_20px_55px_rgba(10,25,30,0.18)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10"
+						className="z-[70] flex w-[min(420px,calc(100vw-2rem))] flex-col gap-px overflow-hidden rounded-[12px] border border-border bg-card p-1.5 shadow-[0_20px_55px_rgba(0,0,0,0.18)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10"
 					>
 						{options.map((option) => {
 							const selected = !custom && option.url === value;
@@ -89,7 +89,7 @@ export function MCPServerUrlField({
 									}}
 									className={cn(
 										"flex cursor-pointer select-none items-start gap-3 rounded-[8px] px-3 py-2.5 text-foreground outline-none transition-colors focus:bg-sidebar dark:focus:bg-white/5",
-										selected && "bg-petrol-tint/70 dark:bg-white/[0.06]",
+										selected && "bg-hover dark:bg-white/[0.06]",
 									)}
 								>
 									<span className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ export function MCPServerUrlField({
 									</span>
 									{selected && (
 										<Check
-											className="mt-1 size-3.5 shrink-0 text-petrol dark:text-panel-terminal"
+											className="mt-1 size-3.5 shrink-0 text-brand dark:text-panel-terminal"
 											strokeWidth={3}
 										/>
 									)}
@@ -116,7 +116,7 @@ export function MCPServerUrlField({
 							}}
 							className={cn(
 								"flex cursor-pointer select-none items-center gap-3 rounded-[8px] px-3 py-2.5 text-foreground outline-none transition-colors focus:bg-sidebar dark:focus:bg-white/5",
-								custom && "bg-petrol-tint/70 dark:bg-white/[0.06]",
+								custom && "bg-hover dark:bg-white/[0.06]",
 							)}
 						>
 							<span className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ export function MCPServerUrlField({
 							</span>
 							{custom && (
 								<Check
-									className="size-3.5 shrink-0 text-petrol dark:text-panel-terminal"
+									className="size-3.5 shrink-0 text-brand dark:text-panel-terminal"
 									strokeWidth={3}
 								/>
 							)}

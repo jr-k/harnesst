@@ -6,6 +6,8 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { TrendChip, VendorMark } from "@/components/usage/usage-badge";
 import {
 	CHANNEL_META,
+	CHART_MUTED,
+	CHART_PALETTE,
 	formatChange,
 	formatCount,
 	formatMoney,
@@ -92,8 +94,8 @@ export function UsageBreakdown({
 	const byTool = TOOL_DIMENSIONS.has(current);
 
 	return (
-		<section className="rounded-2xl border border-[#E9EEEB] bg-white dark:border-white/10 dark:bg-card">
-			<div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-[#F0F3F1] px-5 pt-4 dark:border-white/5">
+		<section className="rounded-2xl border border-hairline bg-white dark:border-white/10 dark:bg-card">
+			<div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-hairline px-5 pt-4 dark:border-white/5">
 				<div className="pb-3">
 					<h2 className="text-[15px] font-bold text-foreground">Where the spend goes</h2>
 					<p className="mt-0.5 text-[12.5px] text-meta dark:text-panel-dim">
@@ -145,22 +147,24 @@ export function UsageBreakdown({
 							</tr>
 						</thead>
 						<tbody>
-							{visible.map((row) => {
+							{visible.map((row, index) => {
 								const selectable = filterable && row.key !== null;
 								const active =
 									row.key !== null &&
 									activeFilters[current as FilterDimension] === row.key;
 								const color =
-									current === "channel" && row.key
-										? CHANNEL_META[row.key as UsageChannel]?.color
-										: undefined;
+									row.key === null
+										? CHART_MUTED
+										: current === "channel"
+											? CHANNEL_META[row.key as UsageChannel]?.color
+											: CHART_PALETTE[index % CHART_PALETTE.length];
 								return (
 									<tr
 										key={row.key ?? "none"}
 										className={cn(
-											"group border-t border-[#F0F3F1] dark:border-white/5",
-											selectable && "cursor-pointer hover:bg-[#F7FAF8] dark:hover:bg-white/[0.03]",
-											active && "bg-petrol-tint/60 dark:bg-white/[0.05]",
+											"group border-t border-hairline dark:border-white/5",
+											selectable && "cursor-pointer hover:bg-hover dark:hover:bg-white/[0.03]",
+											active && "bg-hover dark:bg-white/[0.05]",
 										)}
 										onClick={
 											selectable
@@ -195,7 +199,7 @@ export function UsageBreakdown({
 											<div className="flex items-center gap-2.5">
 												<div className="h-1.5 flex-1 overflow-hidden rounded-full bg-hairline dark:bg-white/10">
 													<div
-														className="h-full rounded-full bg-petrol"
+														className="h-full rounded-full bg-primary"
 														style={{
 															width: `${maxShare > 0 ? (row.share / maxShare) * 100 : 0}%`,
 															backgroundColor: color,
@@ -226,7 +230,7 @@ export function UsageBreakdown({
 										{showChange && (
 											<td className="py-2.5 pr-5 pl-3 text-right">
 												{row.previousCost <= 0 && row.cost > 0 ? (
-													<span className="text-[11px] font-semibold text-petrol dark:text-panel-terminal">New</span>
+													<span className="text-[11px] font-semibold text-foreground dark:text-foreground">New</span>
 												) : (
 													<TrendChip current={row.cost} previous={row.previousCost} />
 												)}
@@ -240,7 +244,7 @@ export function UsageBreakdown({
 					{rows.length > COLLAPSED_ROWS && (
 						<button
 							type="button"
-							className="w-full cursor-pointer border-t border-[#F0F3F1] py-2.5 text-[12.5px] font-semibold text-petrol transition-colors hover:bg-[#F7FAF8] dark:border-white/5 dark:text-panel-terminal dark:hover:bg-white/[0.03]"
+							className="w-full cursor-pointer border-t border-hairline py-2.5 text-[12.5px] font-semibold text-brand transition-colors hover:bg-hover dark:border-white/5 dark:text-panel-terminal dark:hover:bg-white/[0.03]"
 							onClick={() => {
 								setExpanded((value) => !value);
 							}}
@@ -301,7 +305,7 @@ export function RisingUsage({
 		.slice(0, 5);
 
 	return (
-		<section className="flex flex-col rounded-2xl border border-[#E9EEEB] bg-white p-5 dark:border-white/10 dark:bg-card">
+		<section className="flex flex-col rounded-2xl border border-hairline bg-white p-5 dark:border-white/10 dark:bg-card">
 			<div className="flex items-center gap-2">
 				<Flame className="size-4 text-[#C27A3A]" />
 				<h2 className="text-[15px] font-bold text-foreground">Biggest increases</h2>
@@ -325,7 +329,7 @@ export function RisingUsage({
 							<li key={`${mover.dimension}-${mover.key}`}>
 								<button
 									type="button"
-									className="flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-left transition-colors hover:bg-[#F7FAF8] dark:hover:bg-white/[0.04]"
+									className="flex w-full cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.04]"
 									onClick={() => {
 										onSelect(mover.dimension, mover.key);
 									}}

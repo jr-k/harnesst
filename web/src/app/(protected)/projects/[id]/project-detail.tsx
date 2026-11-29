@@ -203,7 +203,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 
 	if (!project.canManage) {
 		return (
-			<h1 className="flex min-w-0 items-center gap-2 font-display text-[20px] font-bold text-foreground">
+			<h1 className="flex min-w-0 items-center gap-2 font-display text-[20px] font-semibold text-foreground">
 				{project.emoji && (
 					<span aria-hidden className="shrink-0 text-[19px]">
 						{project.emoji}
@@ -232,7 +232,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 							}}
 							className="flex h-9 w-full cursor-pointer items-center gap-2 border-b border-border bg-card px-3 text-left text-[11.5px] font-semibold text-label transition-colors hover:bg-hover dark:hover:bg-white/10"
 						>
-							<Folder className="size-3.5 text-petrol" />
+							<Folder className="size-3.5 text-brand" />
 							Use folder icon
 						</button>
 					)
@@ -249,9 +249,9 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 						event.preventDefault();
 						setPickerOpen(true);
 					}}
-					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-transparent text-[18px] outline-none transition-colors hover:border-border hover:bg-card focus-visible:border-petrol focus-visible:ring-2 focus-visible:ring-ring/30"
+					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-transparent text-[18px] outline-none transition-colors hover:border-border hover:bg-card focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring/30"
 				>
-					{emoji ?? <Folder className="size-4 text-petrol" />}
+					{emoji ?? <Folder className="size-4 text-brand" />}
 				</button>
 			</EmojiPickerPopover>
 			<input
@@ -275,7 +275,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 						event.currentTarget.blur();
 					}
 				}}
-				className="-ml-1 h-8 min-w-0 flex-1 rounded-[7px] border border-transparent bg-transparent px-1 font-display text-[20px] font-bold text-foreground outline-none transition-colors hover:border-border focus:border-petrol focus:bg-card"
+				className="-ml-1 h-8 min-w-0 flex-1 rounded-[7px] border border-transparent bg-transparent px-1 font-display text-[20px] font-semibold text-foreground outline-none transition-colors hover:border-border focus:border-brand focus:bg-card"
 			/>
 			{pending > 0 && (
 				<Loader2
@@ -366,7 +366,7 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 						event.currentTarget.blur();
 					}
 				}}
-				className="-ml-1 block w-full resize-none overflow-hidden rounded-[7px] border border-transparent bg-transparent py-0.5 pl-1 pr-6 text-[12px] leading-5 text-label outline-none transition-colors placeholder:text-meta hover:border-border focus:border-petrol focus:bg-card"
+				className="-ml-1 block w-full resize-none overflow-hidden rounded-[7px] border border-transparent bg-transparent py-0.5 pl-1 pr-6 text-[12px] leading-5 text-label outline-none transition-colors placeholder:text-meta hover:border-border focus:border-brand focus:bg-card"
 			/>
 			{saving && (
 				<Loader2
@@ -411,7 +411,7 @@ function ProjectViewToggle({
 					className={cn(
 						"flex size-8 cursor-pointer items-center justify-center rounded-[5px] transition-colors",
 						value === option.value
-							? "bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal"
+							? "bg-hover text-foreground dark:bg-white/10 dark:text-foreground"
 							: "text-meta hover:text-foreground",
 					)}
 				>
@@ -460,13 +460,13 @@ function FolderRow({
 	canManage: boolean;
 }) {
 	return (
-		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(10,25,30,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
+		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
 			<button
 				type="button"
 				onClick={onOpen}
 				className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 text-left"
 			>
-				<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-petrol-tint text-petrol dark:bg-white/10 dark:text-panel-terminal">
+				<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-hover text-foreground dark:bg-white/10 dark:text-foreground">
 					<Folder className="size-4" />
 				</span>
 				<span className="min-w-0">
@@ -536,9 +536,9 @@ function ThreadRow({
 	return (
 		<div
 			className={cn(
-				"group flex min-h-14 items-center rounded-[10px] border bg-card px-3 shadow-[0_1px_2px_rgba(10,25,30,0.03)] transition-[border-color,box-shadow] hover:shadow-raised",
+				"group flex min-h-14 items-center rounded-[10px] border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:shadow-raised",
 				selected
-					? "border-petrol/45 dark:border-panel-terminal/45"
+					? "border-brand/45 dark:border-panel-terminal/45"
 					: "border-border hover:border-border-hover",
 			)}
 		>
@@ -655,7 +655,7 @@ function TriggerRow({
 	onMove: () => void;
 }) {
 	return (
-		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(10,25,30,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
+		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
 			<span className="mr-3 flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-warning-bg text-warning">
 				<AlarmClock className="size-4" />
 			</span>
@@ -835,7 +835,7 @@ function ProjectTreeNavigation({
 						<div
 							className={cn(
 								"flex h-8 items-center rounded-[6px] transition-colors hover:bg-hover dark:hover:bg-white/10",
-								isSelected && "bg-petrol-tint dark:bg-white/10",
+								isSelected && "bg-hover dark:bg-white/10",
 							)}
 							style={{ paddingLeft: `${depth * 12 + 4}px` }}
 						>
@@ -874,7 +874,7 @@ function ProjectTreeNavigation({
 								}}
 								className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch text-left"
 							>
-								<Folder className="size-3.5 shrink-0 text-petrol dark:text-panel-terminal" />
+								<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
 								<span className="truncate text-[11.5px] font-medium text-foreground">
 									{folder.name}
 								</span>
@@ -918,10 +918,10 @@ function ProjectTreeNavigation({
 					}}
 					className={cn(
 						"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[6px] px-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/10",
-						selectedFolderId === null && "bg-petrol-tint dark:bg-white/10",
+						selectedFolderId === null && "bg-hover dark:bg-white/10",
 					)}
 				>
-					<Folder className="size-3.5 text-petrol dark:text-panel-terminal" />
+					<Folder className="size-3.5 text-brand dark:text-panel-terminal" />
 					<span className="truncate text-[11.5px] font-semibold text-foreground">
 						Project root
 					</span>
@@ -1481,10 +1481,7 @@ export default function ProjectDetailView({
 			{accessLost && (
 				<div className="fixed inset-0 z-[70] flex items-center justify-center bg-background px-6">
 					<div className="max-w-sm text-center">
-						<span className="mx-auto flex size-12 items-center justify-center rounded-[12px] bg-sidebar text-meta">
-							<Folder className="size-5" />
-						</span>
-						<h1 className="mt-4 font-display text-[20px] font-bold text-foreground">
+						<h1 className="mt-4 font-display text-[20px] font-semibold text-foreground">
 							Project access changed
 						</h1>
 						<p className="mt-2 text-[12.5px] leading-5 text-meta">
@@ -1493,7 +1490,7 @@ export default function ProjectDetailView({
 						</p>
 						<Link
 							href="/"
-							className="mt-5 inline-flex items-center whitespace-nowrap rounded-[7px] bg-petrol px-4 py-2 text-[12.5px] font-semibold text-white"
+							className="mt-5 inline-flex items-center whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background"
 						>
 							Return to workspace
 						</Link>
@@ -1580,7 +1577,7 @@ export default function ProjectDetailView({
 											setQuery(event.target.value);
 										}}
 										placeholder="Search folders, conversations, and triggers"
-										className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+										className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 									/>
 								</div>
 								<ProjectViewToggle value={view} onChange={setView} />
@@ -1589,7 +1586,7 @@ export default function ProjectDetailView({
 										<button
 											type="button"
 											aria-label="Create project resource"
-											className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-petrol px-3 text-[12px] font-semibold text-white transition-opacity hover:opacity-90"
+											className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
 										>
 											<SquarePen className="size-3.5" />
 											<span className="hidden sm:inline">New</span>
@@ -1652,7 +1649,7 @@ export default function ProjectDetailView({
 										{selectedFolderId === null ? (
 											<ProjectIdentityHeading project={detail} />
 										) : (
-											<h1 className="truncate font-display text-[20px] font-bold text-foreground">
+											<h1 className="truncate font-display text-[20px] font-semibold text-foreground">
 												{normalized.foldersById.get(selectedFolderId)?.name}
 											</h1>
 										)}
@@ -1688,7 +1685,7 @@ export default function ProjectDetailView({
 													onChange={(event) => {
 														updateQuery({ folder: event.target.value || null });
 													}}
-													className="mt-1.5 h-9 w-full rounded-[8px] border border-input bg-card px-3 text-[12px] text-foreground outline-none focus:border-petrol"
+													className="mt-1.5 h-9 w-full rounded-[8px] border border-input bg-card px-3 text-[12px] text-foreground outline-none focus:border-brand"
 												>
 													<option value="">Project root</option>
 													{detail.folders.map((folder) => (
@@ -1831,12 +1828,12 @@ export default function ProjectDetailView({
 							}}
 							className={cn(
 								"group absolute inset-y-0 left-[-4px] z-10 hidden w-2 cursor-col-resize touch-none outline-none lg:block",
-								"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-petrol/45 focus-visible:after:bg-petrol",
-								resizingInfoPanel && "after:bg-petrol",
+								"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-hover focus-visible:after:bg-primary",
+								resizingInfoPanel && "after:bg-primary",
 							)}
 						/>
 						<div className="flex h-[52px] shrink-0 items-center gap-2 border-b border-border px-4 lg:hidden">
-							<Info className="size-4 text-petrol" />
+							<Info className="size-4 text-brand" />
 							<div className="min-w-0">
 								<p className="text-[13px] font-semibold text-foreground">
 									Project info

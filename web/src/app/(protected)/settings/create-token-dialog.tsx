@@ -96,7 +96,7 @@ export default function CreateTokenDialog({
 								setName(e.target.value);
 							}}
 							required
-							className="w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-petrol focus:shadow-[0_0_0_3px_rgba(22,96,110,0.10)]"
+							className="w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)]"
 						/>
 					</div>
 

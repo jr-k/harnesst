@@ -371,7 +371,7 @@ function Sidebar({
 				<div
 					data-sidebar="sidebar"
 					data-slot="sidebar-inner"
-					className="bg-sidebar flex h-full w-full flex-col group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-[0_1px_3px_rgba(30,45,40,0.05)]"
+					className="bg-sidebar flex h-full w-full flex-col group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
 				>
 					{children}
 				</div>
@@ -418,8 +418,8 @@ function Sidebar({
 						}}
 						className={cn(
 							"absolute inset-y-0 right-[-4px] z-30 w-2 cursor-col-resize touch-none outline-none",
-							"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-petrol/45 focus-visible:after:bg-petrol",
-							resizing && "after:bg-petrol",
+							"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-border-hover focus-visible:after:bg-primary",
+							resizing && "after:bg-primary",
 						)}
 					/>
 				)}

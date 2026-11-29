@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Coins, TrendingDown, TrendingUp } from "lucide-react";
+import { Coins, TrendingDown, TrendingUp } from "lucide-react";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import {
 	HoverCard,
@@ -10,6 +10,7 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import {
+	CHART_PALETTE,
 	formatChange,
 	formatCount,
 	formatMoney,
@@ -47,10 +48,10 @@ const EMPTY_SUMMARY: UsageSummary = {
 };
 
 const TOKEN_SEGMENTS = [
-	{ key: "input", label: "Input", className: "bg-petrol" },
-	{ key: "cacheRead", label: "Cached", className: "bg-petrol/45" },
+	{ key: "input", label: "Input", className: "bg-primary" },
+	{ key: "cacheRead", label: "Cached", className: "bg-brand/45" },
 	{ key: "cacheCreation", label: "Cache write", className: "bg-[#C27A3A]" },
-	{ key: "output", label: "Output", className: "bg-[#3D8B63]" },
+	{ key: "output", label: "Output", className: "bg-success" },
 ] as const;
 
 const DIMENSION_PARAM: Partial<Record<UsageDimension, string>> = {
@@ -146,7 +147,7 @@ export function VendorMark({ vendor }: { vendor: string | null }) {
 	);
 }
 
-const SPLIT_COLORS = ["#1F5C57", "#3D8B63", "#C27A3A", "#6B7FD7", "#B5547A", "#8A9A92"];
+const SPLIT_COLORS = CHART_PALETTE;
 
 const SPLIT_PERIODS = [
 	{ key: "month", label: "Month" },
@@ -339,14 +340,14 @@ export function UsageSummaryCard({
 		<div className="text-[12px]">
 			<div className="flex items-center justify-between gap-3">
 				<span className="truncate font-semibold text-foreground">{title}</span>
-				<span className="shrink-0 rounded-[4px] bg-petrol-tint px-1.5 py-px text-[10.5px] font-semibold text-petrol dark:bg-white/10 dark:text-panel-terminal">
+				<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-px text-[10.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground">
 					{scope === "personal" ? "Your usage" : "Workspace"}
 				</span>
 			</div>
 
 			<div className="mt-3 text-[11px] text-meta">This month</div>
 			<div className="mt-0.5 flex items-baseline gap-2">
-				<span className="font-display text-[24px] font-bold tabular-nums text-foreground">
+				<span className="font-display text-[24px] font-semibold tabular-nums text-foreground">
 					<Money totals={summary.month} currency={currency} />
 				</span>
 				<TrendChip current={pace} previous={summary.previousMonth.cost} />
@@ -407,10 +408,9 @@ export function UsageSummaryCard({
 			{href && (
 				<Link
 					href={href}
-					className="mt-3 flex items-center justify-between rounded-[7px] border border-input px-2.5 py-1.5 font-semibold text-petrol transition-colors hover:border-border-hover hover:bg-petrol-tint dark:border-white/10 dark:text-panel-terminal dark:hover:bg-white/5"
+					className="mt-3 flex items-center justify-between rounded-[7px] border border-input px-2.5 py-1.5 font-semibold text-foreground transition-colors hover:border-border-hover hover:bg-hover dark:border-white/10 dark:text-foreground dark:hover:bg-white/5"
 				>
 					View usage over time
-					<ArrowRight className="size-3.5" />
 				</Link>
 			)}
 		</div>
@@ -420,10 +420,10 @@ export function UsageSummaryCard({
 type BadgeVariant = "chip" | "header" | "pill";
 
 const VARIANT_CLASS: Record<BadgeVariant, string> = {
-	chip: "flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-[#ECF1EE] bg-[#F4F7F5] px-3 text-[12.5px] font-medium text-[#4A5B53] dark:border-white/10 dark:bg-white/5 dark:text-white/80",
+	chip: "flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 text-[12.5px] font-medium text-subtle dark:border-white/10 dark:bg-white/5 dark:text-white/80",
 	header:
 		"flex items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20",
-	pill: "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-petrol-tint px-[9px] py-[3px] text-[10.5px] font-semibold text-petrol dark:bg-white/10 dark:text-panel-terminal",
+	pill: "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-hover px-[9px] py-[3px] text-[10.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground",
 };
 
 /**
@@ -489,12 +489,12 @@ export function UsageBadge({
 					aria-label={`${title}: usage and cost`}
 					className={cn(
 						VARIANT_CLASS[variant],
-						"cursor-default tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-petrol/40",
+						"cursor-default tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
 						className,
 					)}
 				>
 					{variant !== "pill" && (
-						<Coins className="size-[13px] shrink-0 text-[#7C8C84] dark:text-muted-foreground" />
+						<Coins className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
 					)}
 					<span className="flex min-w-0 items-baseline gap-1 truncate">
 						{label}
