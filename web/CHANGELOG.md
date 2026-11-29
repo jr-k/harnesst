@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.11.5](https://github.com/jr-k/harnesst/compare/web-v2026.11.4...web-v2026.11.5) (2026-11-29)
+
+
+### Features
+
+* **triggers:** styled tooltips on trigger options ([1f36e11](https://github.com/jr-k/harnesst/commit/1f36e1117997e8e17b2964dc8d5081a77231e5f4))
+
+
+### Bug Fixes
+
+* **sidebar:** count only active triggers and use an alarm clock icon ([d2747a7](https://github.com/jr-k/harnesst/commit/d2747a76514dbb029f7514ea48eaa49dbaeeb692))
+
 ## [2026.11.4](https://github.com/jr-k/harnesst/compare/web-v2026.11.3...web-v2026.11.4) (2026-11-29)
 
 
