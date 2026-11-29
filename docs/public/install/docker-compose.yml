@@ -1,7 +1,7 @@
 # Production stack installed by https://jr-k.github.io/harnesst/install.sh.
 # Settings live in .env next to this file; any variable from the environment
-# variables reference can be added there. Update with:
-#   docker compose pull && docker compose up -d
+# variables reference can be added there. Update by running the installer
+# again: it refreshes this file too, then pulls and restarts the stack.
 
 name: harnesst
 
@@ -9,7 +9,7 @@ services:
   web:
     image: ghcr.io/jr-k/harnesst-web:${HARNESST_VERSION:-latest}
     ports:
-      - "${HARNESST_PORT:-9000}:3000"
+      - "${HARNESST_PORT:-9000}:9000"
     environment:
       BACKEND_URL: http://backend:8000
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:9000}
@@ -18,7 +18,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9000/"]
       interval: 30s
       timeout: 10s
       retries: 3

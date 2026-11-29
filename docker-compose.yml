@@ -30,7 +30,7 @@ services:
     image: ${DOCKERHUB_USERNAME:-harnesst}/harnesst-web:${VERSION:-latest}
     container_name: harnesst-web
     ports:
-      - "9000:3000"
+      - "9000:9000"
     environment:
       BACKEND_URL: http://backend:8000
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:9000}
@@ -46,7 +46,7 @@ services:
           "--no-verbose",
           "--tries=1",
           "--spider",
-          "http://127.0.0.1:3000/",
+          "http://127.0.0.1:9000/",
         ]
       interval: 30s
       timeout: 10s

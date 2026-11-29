@@ -44,4 +44,4 @@ Alembic migrations run automatically at backend startup (`alembic upgrade head` 
 
 ## Reverse proxy / HTTPS
 
-The web container listens on port 3000 and proxies `/api/backend/*` to the backend on port 8000. Put a TLS-terminating reverse proxy in front (Cloud Run, Nginx, Caddy, Cloudflare, …) and set `BACKEND_COOKIE_SECURE=true`, `FRONTEND_URL=https://your-domain`.
+The web container listens on port 9000 and proxies `/api/backend/*` to the backend on port 8000. Put a TLS-terminating reverse proxy in front (Cloud Run, Nginx, Caddy, Cloudflare, …) and set `BACKEND_COOKIE_SECURE=true`, `FRONTEND_URL=https://your-domain`.
