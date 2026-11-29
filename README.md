@@ -27,6 +27,9 @@
     <a href="https://jr-k.github.io/harnesst/"><strong>Documentation</strong></a>
   </p>
 
+  <h3>Install with one command</h3>
+  <p><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></p>
+
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/chat-dark.png" />
     <img src="docs/public/screenshots/chat-light.png" alt="A conversation with the Docs Researcher agent, its MCP tool calls and the workspace's recent threads" />
@@ -44,7 +47,7 @@ credentials and usage data never leave your infrastructure.
   remote MCP, so the platform stays small and you stay free to swap any piece.
 - **Any model.** Anthropic, OpenAI, Google, DeepSeek, OpenRouter, Ollama and
   more, configured from the admin UI.
-- **Yours.** Open source, one `docker compose`, no telemetry, no lock-in.
+- **Yours.** Open source, one install command, no telemetry, no lock-in.
 
 ## Features
 
@@ -92,16 +95,37 @@ exposed as an MCP server.
 
 ## Quick start
 
-You only need Docker.
+One command installs and starts Harnesst on a Linux server or a Mac with Docker:
+
+```bash
+curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash
+```
+
+The installer sets up Docker when it is missing (Linux), downloads the
+production stack into `./harnesst`, generates its secrets in `.env` and starts
+the published images. Run it again to update: `.env` and your data are kept.
+
+Open the URL it prints ([localhost:3000](http://localhost:3000) by default).
+The first account becomes the admin: add an LLM provider, create an agent,
+start chatting.
+
+Behind a reverse proxy with HTTPS, pass the public URL and secure cookies are
+turned on:
+
+```bash
+curl -fsSL https://jr-k.github.io/harnesst/install.sh | HARNESST_URL=https://agents.example.com bash
+```
+
+`HARNESST_PORT`, `HARNESST_VERSION` and `HARNESST_INSTALL_DIR` are also
+accepted, for unattended installs.
+
+### From source
 
 ```bash
 git clone https://github.com/jr-k/harnesst.git && cd harnesst
 cp .env.example .env
 make build && make up
 ```
-
-Open [localhost:3000](http://localhost:3000). The first account becomes the
-admin: add an LLM provider, create an agent, start chatting.
 
 Before going to production, set these in `.env`:
 

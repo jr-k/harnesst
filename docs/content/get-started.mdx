@@ -1,6 +1,39 @@
 # Get Started
 
-This guide walks you through running **Harnesst** locally with Docker Compose.
+This guide walks you through running **Harnesst** with Docker.
+
+## Install with one command
+
+On a Linux server or a Mac with Docker, one command installs and starts the
+production stack from the published images:
+
+```bash
+curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash
+```
+
+The installer sets up Docker when it is missing (Linux), downloads
+`docker-compose.yml` into `./harnesst`, generates the secrets in `.env` (JWT
+key, encryption salt, database password) and starts the stack. Run it again to
+update: `.env` and your data are kept.
+
+Every question can be answered ahead of time, for unattended installs:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `HARNESST_URL` | `http://localhost:<port>` | Public URL. An `https://` URL turns secure cookies on. |
+| `HARNESST_PORT` | `3000` | Host port of the web app |
+| `HARNESST_VERSION` | `latest` | Image tag, e.g. `2026.11.1` |
+| `HARNESST_INSTALL_DIR` | `./harnesst` | Where the files go |
+| `HARNESST_START` | ask, else `1` | Start the stack right away |
+| `HARNESST_RESET` | ask, else `0` | Delete existing data first |
+
+```bash
+curl -fsSL https://jr-k.github.io/harnesst/install.sh | HARNESST_URL=https://agents.example.com bash
+```
+
+Then jump to [Create the first admin account](#4-create-the-first-admin-account).
+To run from source instead, to develop or customize the stack, follow steps 1
+to 3.
 
 ## Prerequisites
 
@@ -109,7 +142,7 @@ Navigate to **MCP Servers** in the sidebar, click **Add MCP server**, and either
 - Click **Add** on one of the official servers (Notion, Linear, GitHub, HubSpot, BigQuery, DeepWiki, …), or
 - Click **Add a custom server** to register any remote MCP server by URL.
 
-![Add an MCP server from the catalog](https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/docs/mcp-server-catalog.png)
+![Add an MCP server from the catalog](/screenshots/mcp-server-catalog.png)
 
 See [MCP Servers](/deploy/mcp-servers) for the full registration flow and auth options.
 

@@ -1,0 +1,126 @@
+# Production stack installed by https://jr-k.github.io/harnesst/install.sh.
+# Settings live in .env next to this file; any variable from the environment
+# variables reference can be added there. Update with:
+#   docker compose pull && docker compose up -d
+
+name: harnesst
+
+services:
+  web:
+    image: ghcr.io/jr-k/harnesst-web:${HARNESST_VERSION:-latest}
+    ports:
+      - "${HARNESST_PORT:-3000}:3000"
+    environment:
+      BACKEND_URL: http://backend:8000
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  backend:
+    image: ghcr.io/jr-k/harnesst-backend:${HARNESST_VERSION:-latest}
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: harnesst
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: harnesst
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      BACKEND_URL: http://backend:8000
+      DBHUB_ENABLED: "true"
+      DBHUB_URL: http://dbhub:8080
+      DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:?Set DBHUB_AUTH_TOKEN in .env}
+      DBHUB_CONFIG_PATH: /var/lib/harnesst/dbhub/dbhub.toml
+      DATABASE_FILES_STORAGE_PATH: /var/lib/harnesst/databases
+      DATABASE_FILES_RUNTIME_PATH: /var/lib/harnesst/databases
+      ARTIFACT_LOCAL_PATH: /var/lib/harnesst/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    extra_hosts:
+      # Lets the backend reach an Ollama process running on the Docker host.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - dbhub-config:/var/lib/harnesst/dbhub
+      - database-files:/var/lib/harnesst/databases
+      - artifact-files:/var/lib/harnesst/artifacts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  dbhub:
+    image: bytebase/dbhub:1.5.0
+    init: true
+    user: "1000:1000"
+    environment:
+      DBHUB_AUTH_TOKEN: ${DBHUB_AUTH_TOKEN:?Set DBHUB_AUTH_TOKEN in .env}
+      DBHUB_ALLOWED_HOSTS: dbhub,dbhub:8080,localhost,127.0.0.1
+    entrypoint: ["node", "/opt/harnesst/dbhub-reloader.mjs"]
+    command: ["--transport", "http", "--host", "0.0.0.0", "--port", "8080", "--config", "/tmp/dbhub.toml"]
+    volumes:
+      - dbhub-config:/input:ro
+      - database-files:/var/lib/harnesst/databases
+      - ./docker/dbhub-reloader.mjs:/opt/harnesst/dbhub-reloader.mjs:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    # volatile-lru evicts only keys with a TTL (runs), never the OAuth tokens.
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy volatile-lru
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: harnesst
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: harnesst
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harnesst -d harnesst"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres-data:
+  redis-data:
+  dbhub-config:
+  database-files:
+  artifact-files:

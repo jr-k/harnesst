@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "docker/dbhub-reloader.mjs"
       - ".github/workflows/docs-pages.yml"
   # The MCP catalog page is baked in at build time; rebuild daily to refresh it.
   schedule:
@@ -39,6 +40,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # The one-command installer mounts this script into the DBHub container.
+      - name: Publish installer assets
+        run: cp ../docker/dbhub-reloader.mjs public/install/
       - name: Build static site
         run: npm run build
         env:

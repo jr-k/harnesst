@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 
-const CLONE_COMMAND = "git clone https://github.com/jr-k/harnesst && cd harnesst && make up";
+const INSTALL_COMMAND = "curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash";
 
-function CloneChip() {
+function InstallChip() {
 	const [copied, setCopied] = useState(false);
 
 	const copy = () => {
-		void navigator.clipboard.writeText(CLONE_COMMAND).then(() => {
+		void navigator.clipboard.writeText(INSTALL_COMMAND).then(() => {
 			setCopied(true);
 			setTimeout(() => {
 				setCopied(false);
@@ -18,10 +18,10 @@ function CloneChip() {
 	};
 
 	return (
-		// Display and clipboard share CLONE_COMMAND — a reader copying the
+		// Display and clipboard share INSTALL_COMMAND — a reader copying the
 		// visible text by hand must get the same runnable command.
 		<span className="hn-clone-chip">
-			<span className="hn-dollar">$</span> {CLONE_COMMAND}
+			<span className="hn-dollar">$</span> {INSTALL_COMMAND}
 			<button type="button" className="hn-clone-copy" onClick={copy}>
 				{copied ? "copied!" : "copy"}
 			</button>
@@ -32,7 +32,6 @@ function CloneChip() {
 export function LandingHero() {
 	return (
 		<div className="hn-hero">
-			<div className="hn-eyebrow">{"// Open-source MCP client for teams"}</div>
 			<h1 className="hn-hero-title">
 				Ship agents to your team, not to someone&apos;s laptop.
 			</h1>
@@ -45,7 +44,7 @@ export function LandingHero() {
 				<Link href="/get-started" className="hn-btn-cta">
 					Get started →
 				</Link>
-				<CloneChip />
+				<InstallChip />
 			</div>
 		</div>
 	);
@@ -53,22 +52,18 @@ export function LandingHero() {
 
 const FEATURES = [
 	{
-		num: "01 / Agents",
 		title: "Prompt, tools, subagents",
 		text: "Coordinators dispatch work to specialized subagents, with streaming and checkpointing.",
 	},
 	{
-		num: "02 / Guardrails",
 		title: "Per-tool approval rules",
 		text: "Always allow, needs approval, or disabled. Approvals land in chat or Slack.",
 	},
 	{
-		num: "03 / Runs",
 		title: "Durable & scheduled",
 		text: "Redis-backed runs survive the browser; cron triggers run agents in the background.",
 	},
 	{
-		num: "04 / Your infra",
 		title: "Self-hosted, encrypted",
 		text: "AES-GCM keys, Argon2 auth, per-user OAuth tokens, all in your own Postgres.",
 	},
@@ -78,8 +73,7 @@ export function FeatureStrip() {
 	return (
 		<div className="hn-feature-strip">
 			{FEATURES.map((feature) => (
-				<div key={feature.num} className="hn-feature-cell">
-					<div className="hn-feature-num">{feature.num}</div>
+				<div key={feature.title} className="hn-feature-cell">
 					<div className="hn-feature-title">{feature.title}</div>
 					<p className="hn-feature-text">{feature.text}</p>
 				</div>
