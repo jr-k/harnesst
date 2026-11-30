@@ -1,10 +1,19 @@
+from enum import StrEnum
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Enum as SAEnum, Text
+import sqlalchemy as sa
+from sqlalchemy import JSON, Enum as SAEnum, Text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Column, Field, SQLModel, UniqueConstraint
 
 from app.models import BaseDBModel, TimestampMixin
 from app.visibility import ResourceVisibility
+
+
+class ProjectContextFileKind(StrEnum):
+    markdown = "markdown"
+    todo = "todo"
 
 
 class ProjectBase(SQLModel):
@@ -97,5 +106,42 @@ class ProjectContextFileDB(BaseDBModel, table=True):
         foreign_key="projects.id", ondelete="CASCADE", nullable=False, index=True
     )
     path: str = Field(max_length=500, nullable=False)
+    kind: ProjectContextFileKind = Field(
+        default=ProjectContextFileKind.markdown,
+        sa_column=Column(
+            SAEnum(ProjectContextFileKind, native_enum=False, create_constraint=False),
+            nullable=False,
+            server_default=ProjectContextFileKind.markdown.value,
+        ),
+    )
+    # For a todo list, `content` is the Markdown rendering of these items: the
+    # copy the agent reads in its sandbox and the one the size limits measure.
+    todo_items: list[dict[str, Any]] = Field(
+        default_factory=list,
+        sa_column=Column(
+            JSON().with_variant(JSONB(), "postgresql"),
+            nullable=False,
+            server_default=sa.text("'[]'"),
+        ),
+    )
     content: str = Field(sa_column=Column(Text, nullable=False))
     revision: int = Field(default=1, nullable=False)
+
+
+class ProjectContextFolderDB(BaseDBModel, table=True):
+    """An explicit context folder, so it can exist before it holds a file.
+    Folders that only appear in file paths need no row."""
+
+    __tablename__ = "project_context_folders"
+    __table_args__ = (
+        UniqueConstraint(
+            "project_id",
+            "path",
+            name="uq_project_context_folder_path",
+        ),
+    )
+
+    project_id: UUID = Field(
+        foreign_key="projects.id", ondelete="CASCADE", nullable=False, index=True
+    )
+    path: str = Field(max_length=500, nullable=False)

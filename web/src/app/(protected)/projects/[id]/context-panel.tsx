@@ -1,0 +1,1237 @@
+"use client";
+
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import {
+	ChevronDown,
+	ChevronRight,
+	CircleAlert,
+	Eye,
+	FilePlus2,
+	FileText,
+	Folder,
+	FolderInput,
+	FolderPlus,
+	ListChecks,
+	ListPlus,
+	Loader2,
+	MoreHorizontal,
+	Pencil,
+	Plus,
+	RefreshCw,
+	Trash2,
+} from "lucide-react";
+import { nanoid } from "nanoid";
+import { toast } from "sonner";
+
+import { MessageResponse } from "@/components/ai-elements/message";
+import { useConfirmDialog } from "@/components/providers/dialog-provider";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
+import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
+import { cn } from "@/lib/utils";
+import { useProjectsStore } from "@/stores/projects-store";
+import type {
+	ProjectContextFile,
+	ProjectContextFileKind,
+	ProjectDetail,
+	ProjectTodoStatus,
+} from "@/types/projects";
+import {
+	ContextFolderDialog,
+	type ContextFolderDialogState,
+} from "./context-folder-dialog";
+import { TodoList, type TodoListItem } from "./context-todo-list";
+import {
+	ancestorPaths,
+	availableFilePath,
+	basename,
+	buildContextTree,
+	type ContextTreeFolder,
+	countContextFolder,
+	dirname,
+	isWithin,
+} from "./context-tree";
+import { fieldClass, PanelActions } from "./panel-actions";
+
+type ViewMode = "preview" | "edit";
+
+const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:project-context-sidebar-width";
+const SIDEBAR_MIN_WIDTH = 150;
+const SIDEBAR_DEFAULT_WIDTH = 220;
+const EDITOR_MIN_WIDTH = 220;
+
+const PENDING_PREFIX = "pending-";
+
+const menuButtonClass =
+	"flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta transition-[opacity,colors] hover:bg-hover hover:text-foreground data-[state=open]:bg-hover data-[state=open]:opacity-100 dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10";
+
+/** Same placement as the server's todo move: right before `beforeId`, or last. */
+function moveBefore<T extends { id: string }>(
+	items: T[],
+	id: string,
+	beforeId: string | null,
+): T[] {
+	const moving = items.find((item) => item.id === id);
+	if (!moving || beforeId === id) return items;
+	const rest = items.filter((item) => item.id !== id);
+	const index = rest.findIndex((item) => item.id === beforeId);
+	rest.splice(index < 0 ? rest.length : index, 0, moving);
+	return rest;
+}
+
+function clampSidebarWidth(width: number, containerWidth: number): number {
+	return Math.round(
+		Math.min(
+			Math.max(width, SIDEBAR_MIN_WIDTH),
+			Math.max(SIDEBAR_MIN_WIDTH, containerWidth - EDITOR_MIN_WIDTH),
+		),
+	);
+}
+
+function OmittedImage() {
+	return <span className="text-meta">[Image omitted]</span>;
+}
+
+function ContextTreeView({
+	root,
+	selectedId,
+	collapsed,
+	canManage,
+	onToggle,
+	onSelect,
+	onNewFile,
+	onNewFolder,
+	onMoveFolder,
+	onDeleteFolder,
+}: {
+	root: ContextTreeFolder;
+	selectedId: string | null;
+	collapsed: Set<string>;
+	canManage: boolean;
+	onToggle: (path: string) => void;
+	onSelect: (id: string) => void;
+	onNewFile: (kind: ProjectContextFileKind, folder: string) => void;
+	onNewFolder: (parent: string) => void;
+	onMoveFolder: (folder: ContextTreeFolder) => void;
+	onDeleteFolder: (folder: ContextTreeFolder) => void;
+}) {
+	const indent = (depth: number) => ({ paddingLeft: `${depth * 12 + 4}px` });
+
+	const renderFolder = (folder: ContextTreeFolder, depth: number) => {
+		const isOpen = !collapsed.has(folder.path);
+		return (
+			<li
+				key={`folder:${folder.path}`}
+				role="treeitem"
+				aria-expanded={isOpen}
+				aria-selected={false}
+			>
+				<div
+					className="group flex h-8 items-center rounded-[6px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/10"
+					style={indent(depth)}
+				>
+					<button
+						type="button"
+						onClick={() => {
+							onToggle(folder.path);
+						}}
+						title={folder.path}
+						className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch text-left"
+					>
+						{isOpen ? (
+							<ChevronDown className="size-3.5 shrink-0 text-meta" />
+						) : (
+							<ChevronRight className="size-3.5 shrink-0 text-meta" />
+						)}
+						<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
+						<span className="truncate text-[11.5px] font-medium text-foreground">
+							{folder.name}
+						</span>
+					</button>
+					{canManage && (
+						<DropdownMenu
+							trigger={
+								<button
+									type="button"
+									aria-label={`More options for ${folder.name}`}
+									className={cn(
+										menuButtonClass,
+										"opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+									)}
+								>
+									<MoreHorizontal className="size-3.5" />
+								</button>
+							}
+							items={[
+								{
+									label: "New file",
+									icon: <FilePlus2 />,
+									onClick: () => {
+										onNewFile("markdown", folder.path);
+									},
+								},
+								{
+									label: "New todo list",
+									icon: <ListPlus />,
+									onClick: () => {
+										onNewFile("todo", folder.path);
+									},
+								},
+								{
+									label: "New subfolder",
+									icon: <FolderPlus />,
+									onClick: () => {
+										onNewFolder(folder.path);
+									},
+								},
+								{ separator: true },
+								{
+									label: "Rename or move",
+									icon: <FolderInput />,
+									onClick: () => {
+										onMoveFolder(folder);
+									},
+								},
+								{
+									label: "Delete folder",
+									icon: <Trash2 />,
+									destructive: true,
+									onClick: () => {
+										onDeleteFolder(folder);
+									},
+								},
+							]}
+						/>
+					)}
+				</div>
+				{isOpen && folder.folders.length + folder.files.length > 0 && (
+					<ul role="group" className="space-y-px pt-px">
+						{renderChildren(folder, depth + 1)}
+					</ul>
+				)}
+			</li>
+		);
+	};
+
+	const renderChildren = (folder: ContextTreeFolder, depth: number) => [
+		...folder.folders.map((child) => renderFolder(child, depth)),
+		...folder.files.map((file) => {
+			const isTodo = file.kind === "todo";
+			const Icon = isTodo ? ListChecks : FileText;
+			return (
+				<li key={file.id} role="treeitem" aria-selected={selectedId === file.id}>
+					<button
+						type="button"
+						title={file.path}
+						onClick={() => {
+							onSelect(file.id);
+						}}
+						className={cn(
+							"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[6px] pr-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/10",
+							selectedId === file.id && "bg-hover dark:bg-white/10",
+						)}
+						style={{ paddingLeft: `${depth * 12 + 24}px` }}
+					>
+						<Icon
+							className={cn(
+								"size-3.5 shrink-0",
+								isTodo ? "text-emerald-600" : "text-brand dark:text-panel-terminal",
+							)}
+						/>
+						<span className="min-w-0 flex-1 truncate text-[11.5px] text-foreground">
+							{basename(file.path)}
+						</span>
+						<span className="shrink-0 font-mono text-[9.5px] text-meta">
+							{isTodo
+								? `${file.todoDoneCount}/${file.todoCount}`
+								: formatBytes(file.size)}
+						</span>
+					</button>
+				</li>
+			);
+		}),
+	];
+
+	return (
+		<ul role="tree" aria-label="Context files" className="space-y-px">
+			{renderChildren(root, 0)}
+		</ul>
+	);
+}
+
+function ModeToggle({
+	value,
+	canManage,
+	onChange,
+}: {
+	value: ViewMode;
+	canManage: boolean;
+	onChange: (value: ViewMode) => void;
+}) {
+	return (
+		<div className="inline-flex h-9 shrink-0 rounded-[8px] border border-border bg-card p-0.5">
+			{[
+				{ value: "preview" as const, label: "Preview", icon: Eye },
+				{
+					value: "edit" as const,
+					label: canManage ? "Edit" : "Source",
+					icon: Pencil,
+				},
+			].map((option) => (
+				<button
+					key={option.value}
+					type="button"
+					aria-pressed={value === option.value}
+					onClick={() => {
+						onChange(option.value);
+					}}
+					className={cn(
+						"flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors",
+						value === option.value
+							? "bg-hover text-foreground dark:bg-white/10"
+							: "text-meta hover:text-foreground",
+					)}
+				>
+					<option.icon className="size-3.5" />
+					{option.label}
+				</button>
+			))}
+		</div>
+	);
+}
+
+export function ContextPanel({
+	detail,
+	onDirtyChange,
+}: {
+	detail: ProjectDetail;
+	onDirtyChange: (dirty: boolean) => void;
+}) {
+	const confirm = useConfirmDialog();
+	const getFile = useProjectsStore((state) => state.getContextFile);
+	const createFile = useProjectsStore((state) => state.createContextFile);
+	const updateFile = useProjectsStore((state) => state.updateContextFile);
+	const deleteFile = useProjectsStore((state) => state.deleteContextFile);
+	const addTodoItem = useProjectsStore((state) => state.addTodoItem);
+	const updateTodoItem = useProjectsStore((state) => state.updateTodoItem);
+	const moveTodoItem = useProjectsStore((state) => state.moveTodoItem);
+	const deleteTodoItem = useProjectsStore((state) => state.deleteTodoItem);
+	const deleteFolder = useProjectsStore((state) => state.deleteContextFolder);
+	const refreshDetail = useProjectsStore(
+		(state) => state.refreshProjectDetail,
+	);
+	const [selectedId, setSelectedId] = useState<string | null>(
+		detail.contextFiles[0]?.id ?? null,
+	);
+	const [loaded, setLoaded] = useState<ProjectContextFile | null>(null);
+	const [draftOpen, setDraftOpen] = useState(false);
+	const [draftKind, setDraftKind] = useState<ProjectContextFileKind>("markdown");
+	const [draftItems, setDraftItems] = useState<TodoListItem[]>([]);
+	const [path, setPath] = useState("");
+	const [content, setContent] = useState("");
+	const [mode, setMode] = useState<ViewMode>("preview");
+	const [loading, setLoading] = useState(false);
+	const [saving, setSaving] = useState(false);
+	const [refreshing, setRefreshing] = useState(false);
+	const [pendingTodoOps, setPendingTodoOps] = useState(0);
+	const [remoteState, setRemoteState] = useState<
+		| { kind: "changed"; file: ProjectContextFile }
+		| { kind: "deleted" }
+		| null
+	>(null);
+	const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+	const [folderDialog, setFolderDialog] =
+		useState<ContextFolderDialogState>(null);
+	const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT_WIDTH);
+	const [sidebarMaxWidth, setSidebarMaxWidth] = useState(
+		SIDEBAR_DEFAULT_WIDTH * 2,
+	);
+	const [resizing, setResizing] = useState(false);
+	const containerRef = useRef<HTMLDivElement>(null);
+	const resizeStart = useRef<{ x: number; width: number } | null>(null);
+
+	const tree = useMemo(
+		() => buildContextTree(detail.contextFiles, detail.contextFolders),
+		[detail.contextFiles, detail.contextFolders],
+	);
+	const creating = selectedId === null && loaded === null;
+	const kind: ProjectContextFileKind = loaded?.kind ?? draftKind;
+	const editorOpen = loaded !== null || (creating && draftOpen);
+	const dirty = creating
+		? draftOpen &&
+			(path.length > 0 || content.length > 0 || draftItems.length > 0)
+		: loaded !== null &&
+			(path !== loaded.path ||
+				(loaded.kind === "markdown" && content !== loaded.content));
+
+	useEffect(() => {
+		onDirtyChange(dirty);
+	}, [dirty, onDirtyChange]);
+
+	useEffect(() => {
+		const stored = Number.parseFloat(
+			window.localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY) ?? "",
+		);
+		if (Number.isFinite(stored)) {
+			queueMicrotask(() => {
+				setSidebarWidth(Math.max(stored, SIDEBAR_MIN_WIDTH));
+			});
+		}
+	}, []);
+
+	useEffect(() => {
+		if (saving || pendingTodoOps > 0 || !selectedId || !loaded) return;
+		const summary = detail.contextFiles.find((file) => file.id === selectedId);
+		if (!summary) {
+			if (remoteState?.kind === "deleted") return;
+			queueMicrotask(() => {
+				if (dirty) {
+					setRemoteState({ kind: "deleted" });
+					return;
+				}
+				setSelectedId(detail.contextFiles[0]?.id ?? null);
+				setLoaded(null);
+				setRemoteState(null);
+			});
+			return;
+		}
+		if (
+			summary.revision === loaded.revision ||
+			(remoteState?.kind === "changed" &&
+				remoteState.file.revision === summary.revision)
+		) {
+			return;
+		}
+		let cancelled = false;
+		void getFile(selectedId)
+			.then((fresh) => {
+				if (cancelled) return;
+				// A todo list has no content draft: only a pending rename survives.
+				if (fresh.kind === "todo") {
+					setLoaded(fresh);
+					if (!dirty) setPath(fresh.path);
+					setRemoteState(null);
+				} else if (dirty) {
+					setRemoteState({ kind: "changed", file: fresh });
+				} else {
+					setLoaded(fresh);
+					setPath(fresh.path);
+					setContent(fresh.content);
+					setRemoteState(null);
+				}
+			})
+			.catch((error: unknown) => {
+				if (!cancelled && toApiError(error).status === 404) {
+					setRemoteState({ kind: "deleted" });
+				}
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [
+		detail.contextFiles,
+		dirty,
+		getFile,
+		loaded,
+		pendingTodoOps,
+		remoteState,
+		saving,
+		selectedId,
+	]);
+
+	useEffect(() => {
+		if (!selectedId) return;
+		let cancelled = false;
+		setLoading(true);
+		void getFile(selectedId)
+			.then((file) => {
+				if (cancelled) return;
+				setLoaded(file);
+				setPath(file.path);
+				setContent(file.content);
+				setRemoteState(null);
+			})
+			.catch((error: unknown) => {
+				if (!cancelled) {
+					toast.error(
+						getApiErrorMessage(error, "The context file could not be loaded."),
+					);
+				}
+			})
+			.finally(() => {
+				if (!cancelled) setLoading(false);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [getFile, selectedId]);
+
+	const reveal = (folder: string) => {
+		if (!folder) return;
+		const opened = [...ancestorPaths(folder), folder];
+		setCollapsed((current) => {
+			if (!opened.some((item) => current.has(item))) return current;
+			const next = new Set(current);
+			for (const item of opened) next.delete(item);
+			return next;
+		});
+	};
+
+	const confirmDiscard = async () =>
+		!dirty ||
+		confirm({
+			title: "Discard context file changes?",
+			description: "Your unsaved changes to this context file will be lost.",
+			confirmLabel: "Discard changes",
+			cancelLabel: "Keep editing",
+			destructive: true,
+		});
+
+	const resetToFirst = () => {
+		setSelectedId(detail.contextFiles[0]?.id ?? null);
+		setLoaded(null);
+		setDraftOpen(false);
+		setDraftItems([]);
+		setPath("");
+		setContent("");
+		setRemoteState(null);
+	};
+
+	const choose = async (id: string) => {
+		if (id === selectedId) return;
+		if (!(await confirmDiscard())) return;
+		setSelectedId(id);
+		setLoaded(null);
+		setDraftOpen(false);
+		setRemoteState(null);
+		setMode("preview");
+	};
+
+	const startNew = async (nextKind: ProjectContextFileKind, folder: string) => {
+		if (!(await confirmDiscard())) return;
+		const taken = new Set(detail.contextFiles.map((file) => file.path));
+		setSelectedId(null);
+		setLoaded(null);
+		setRemoteState(null);
+		setDraftOpen(true);
+		setDraftKind(nextKind);
+		setDraftItems([]);
+		setPath(
+			availableFilePath(folder, nextKind === "todo" ? "todo" : "context", taken),
+		);
+		setContent("");
+		setMode("edit");
+		reveal(folder);
+	};
+
+	const save = async () => {
+		const nextPath = path.trim();
+		if (!detail.canManage || saving || !nextPath) return;
+		setSaving(true);
+		try {
+			const file = loaded
+				? await updateFile(
+						loaded.id,
+						loaded.kind === "todo"
+							? { path: nextPath, revision: loaded.revision }
+							: { path: nextPath, content, revision: loaded.revision },
+					)
+				: await createFile(
+						detail.id,
+						kind === "todo"
+							? {
+									path: nextPath,
+									kind: "todo",
+									todoItems: draftItems.map(({ text, status }) => ({
+										text,
+										status,
+									})),
+								}
+							: { path: nextPath, kind: "markdown", content },
+					);
+			setSelectedId(file.id);
+			setLoaded(file);
+			setPath(file.path);
+			setContent(file.content);
+			setRemoteState(null);
+			setDraftOpen(false);
+			setDraftItems([]);
+			if (!loaded) setMode("preview");
+			reveal(dirname(file.path));
+			toast.success(loaded ? "Context file saved." : "Context file created.");
+		} catch (error) {
+			const apiError = toApiError(error);
+			if (
+				loaded &&
+				apiError.status === 409 &&
+				apiError.detail?.includes("changed since you opened it")
+			) {
+				toast.error(
+					"This file changed elsewhere. Your draft is preserved until you choose what to do.",
+				);
+				try {
+					const fresh = await getFile(loaded.id);
+					setRemoteState({ kind: "changed", file: fresh });
+					await refreshDetail(detail.id);
+				} catch (loadError) {
+					if (toApiError(loadError).status === 404) {
+						setRemoteState({ kind: "deleted" });
+					} else {
+						toast.error("The latest context file could not be loaded.");
+					}
+				}
+			} else {
+				toast.error(
+					getApiErrorMessage(error, "The context file could not be saved."),
+				);
+			}
+		} finally {
+			setSaving(false);
+		}
+	};
+
+	const remove = async () => {
+		if (!loaded || !detail.canManage || saving) return;
+		const accepted = await confirm({
+			title: `Delete ${loaded.path}?`,
+			description: "This context file will be removed permanently.",
+			confirmLabel: "Delete file",
+			destructive: true,
+		});
+		if (!accepted) return;
+		setSaving(true);
+		try {
+			await deleteFile(detail.id, loaded.id, loaded.revision);
+			const next = detail.contextFiles.find((file) => file.id !== loaded.id);
+			setSelectedId(next?.id ?? null);
+			setLoaded(null);
+			setDraftOpen(false);
+			setRemoteState(null);
+			if (!next) {
+				setPath("");
+				setContent("");
+			}
+			toast.success("Context file deleted.");
+		} catch (error) {
+			if (toApiError(error).status === 409) {
+				toast.error(
+					"This file changed elsewhere. Review the latest version before deleting it.",
+				);
+				try {
+					const fresh = await getFile(loaded.id);
+					setRemoteState({ kind: "changed", file: fresh });
+					await refreshDetail(detail.id);
+				} catch (loadError) {
+					if (toApiError(loadError).status === 404) {
+						setRemoteState({ kind: "deleted" });
+					}
+				}
+			} else {
+				toast.error(
+					getApiErrorMessage(error, "The context file could not be deleted."),
+				);
+			}
+		} finally {
+			setSaving(false);
+		}
+	};
+
+	/** Shows the edit at once, then settles on the server's list. */
+	const changeTodos = async (
+		optimistic: (items: ProjectContextFile["todoItems"]) => ProjectContextFile["todoItems"],
+		request: (fileId: string) => Promise<ProjectContextFile>,
+		failure: string,
+	) => {
+		if (!loaded) return;
+		const fileId = loaded.id;
+		setLoaded((current) =>
+			current?.id === fileId
+				? { ...current, todoItems: optimistic(current.todoItems) }
+				: current,
+		);
+		setPendingTodoOps((count) => count + 1);
+		try {
+			const file = await request(fileId);
+			setLoaded((current) =>
+				current?.id === file.id && file.revision >= current.revision
+					? file
+					: current,
+			);
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, failure));
+			try {
+				const fresh = await getFile(fileId);
+				setLoaded((current) => (current?.id === fresh.id ? fresh : current));
+			} catch {
+				// The list stays as shown; the next workspace refresh reconciles it.
+			}
+		} finally {
+			setPendingTodoOps((count) => count - 1);
+		}
+	};
+
+	const addTodo = (text: string) => {
+		if (!loaded) {
+			setDraftItems((items) => [...items, { id: nanoid(), text, status: "open" }]);
+			return;
+		}
+		void changeTodos(
+			(items) => [
+				...items,
+				{
+					id: `${PENDING_PREFIX}${nanoid()}`,
+					text,
+					status: "open",
+					createdAt: new Date().toISOString(),
+					completedAt: null,
+				},
+			],
+			(fileId) => addTodoItem(fileId, { text }),
+			"The todo could not be added.",
+		);
+	};
+
+	const setTodoStatus = (item: TodoListItem, status: ProjectTodoStatus) => {
+		if (!loaded) {
+			setDraftItems((items) =>
+				items.map((entry) =>
+					entry.id === item.id ? { ...entry, status } : entry,
+				),
+			);
+			return;
+		}
+		void changeTodos(
+			(items) =>
+				items.map((entry) =>
+					entry.id === item.id ? { ...entry, status } : entry,
+				),
+			(fileId) => updateTodoItem(fileId, item.id, { status }),
+			"The todo could not be updated.",
+		);
+	};
+
+	const moveTodo = (item: TodoListItem, beforeId: string | null) => {
+		if (!loaded) {
+			setDraftItems((items) => moveBefore(items, item.id, beforeId));
+			return;
+		}
+		void changeTodos(
+			(items) => moveBefore(items, item.id, beforeId),
+			(fileId) => moveTodoItem(fileId, item.id, { beforeId }),
+			"The todo could not be moved.",
+		);
+	};
+
+	const editTodo = (item: TodoListItem, text: string) => {
+		if (!loaded) {
+			setDraftItems((items) =>
+				items.map((entry) => (entry.id === item.id ? { ...entry, text } : entry)),
+			);
+			return;
+		}
+		void changeTodos(
+			(items) =>
+				items.map((entry) => (entry.id === item.id ? { ...entry, text } : entry)),
+			(fileId) => updateTodoItem(fileId, item.id, { text }),
+			"The todo could not be updated.",
+		);
+	};
+
+	const deleteTodo = (item: TodoListItem) => {
+		if (!loaded) {
+			setDraftItems((items) => items.filter((entry) => entry.id !== item.id));
+			return;
+		}
+		void changeTodos(
+			(items) => items.filter((entry) => entry.id !== item.id),
+			(fileId) => deleteTodoItem(fileId, item.id),
+			"The todo could not be deleted.",
+		);
+	};
+
+	const removeFolder = async (folder: ContextTreeFolder) => {
+		const count = countContextFolder(folder);
+		const parts = [
+			count.files > 0 && `${count.files} file${count.files === 1 ? "" : "s"}`,
+			count.folders > 0 &&
+				`${count.folders} subfolder${count.folders === 1 ? "" : "s"}`,
+		].filter(Boolean);
+		const accepted = await confirm({
+			title: `Delete ${folder.name}?`,
+			description:
+				parts.length > 0
+					? `This permanently deletes ${parts.join(" and ")} inside it. This cannot be undone.`
+					: "This empty folder will be removed.",
+			confirmLabel: "Delete folder",
+			destructive: true,
+		});
+		if (!accepted) return;
+		const holdsSelection =
+			(loaded !== null && isWithin(loaded.path, folder.path)) ||
+			(creating && draftOpen && isWithin(path, folder.path));
+		try {
+			await deleteFolder(detail.id, folder.path);
+			if (holdsSelection) resetToFirst();
+			toast.success(`${folder.name} was deleted.`);
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "The folder could not be deleted."),
+			);
+		}
+	};
+
+	const refresh = async () => {
+		if (refreshing) return;
+		setRefreshing(true);
+		try {
+			await refreshDetail(detail.id);
+			// A draft is kept; the remote-change banner reports what moved under it.
+			if (loaded && !dirty && !saving && pendingTodoOps === 0) {
+				try {
+					const fresh = await getFile(loaded.id);
+					setLoaded((current) => (current?.id === fresh.id ? fresh : current));
+					setPath(fresh.path);
+					setContent(fresh.content);
+					setRemoteState(null);
+				} catch (error) {
+					if (toApiError(error).status !== 404) throw error;
+				}
+			}
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "The project context could not be refreshed."),
+			);
+		} finally {
+			setRefreshing(false);
+		}
+	};
+
+	const updateSidebarWidth = (width: number) => {
+		const containerWidth = containerRef.current?.clientWidth;
+		const next = clampSidebarWidth(
+			width,
+			containerWidth ?? Number.POSITIVE_INFINITY,
+		);
+		if (containerWidth) {
+			setSidebarMaxWidth(clampSidebarWidth(containerWidth, containerWidth));
+		}
+		setSidebarWidth(next);
+		window.localStorage.setItem(SIDEBAR_WIDTH_STORAGE_KEY, String(next));
+	};
+
+	const todoItems: TodoListItem[] = loaded
+		? loaded.todoItems.map((item) => ({
+				id: item.id,
+				text: item.text,
+				status: item.status,
+				pending: item.id.startsWith(PENDING_PREFIX),
+			}))
+		: draftItems;
+	const isEmpty =
+		detail.contextFiles.length === 0 && detail.contextFolders.length === 0;
+
+	return (
+		<div className="flex min-h-0 flex-1 flex-col">
+			<div
+				ref={containerRef}
+				className={cn(
+					"flex min-h-0 flex-1 flex-col lg:flex-row",
+					resizing && "select-none",
+				)}
+			>
+				<div
+					style={
+						{ "--context-sidebar-width": `${sidebarWidth}px` } as CSSProperties
+					}
+					className="relative flex max-h-56 shrink-0 flex-col border-b border-border bg-sidebar/45 lg:max-h-none lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)] lg:border-b-0 lg:border-r"
+				>
+					<div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
+						<span className="text-[11.5px] font-semibold text-label">Files</span>
+						<div className="flex items-center gap-0.5">
+							<button
+								type="button"
+								aria-label="Refresh context"
+								title="Refresh context"
+								disabled={refreshing}
+								onClick={() => {
+									void refresh();
+								}}
+								className={cn(menuButtonClass, "disabled:cursor-default")}
+							>
+								<RefreshCw
+									className={cn("size-3.5", refreshing && "animate-spin")}
+								/>
+							</button>
+							{detail.canManage && (
+								<DropdownMenu
+									align="start"
+									trigger={
+										<button
+											type="button"
+											aria-label="New context item"
+											className={menuButtonClass}
+										>
+											<Plus className="size-3.5" />
+										</button>
+									}
+									items={[
+										{
+											label: "New file",
+											icon: <FilePlus2 />,
+											onClick: () => {
+												void startNew("markdown", "");
+											},
+										},
+										{
+											label: "New todo list",
+											icon: <ListPlus />,
+											onClick: () => {
+												void startNew("todo", "");
+											},
+										},
+										{
+											label: "New folder",
+											icon: <FolderPlus />,
+											onClick: () => {
+												setFolderDialog({ mode: "create", parent: "" });
+											},
+										},
+									]}
+								/>
+							)}
+						</div>
+					</div>
+					<div className="min-h-0 flex-1 overflow-y-auto p-2">
+						{isEmpty ? (
+							<p className="px-2 py-5 text-center text-[11px] text-meta">
+								No context files
+							</p>
+						) : (
+							<ContextTreeView
+								root={tree}
+								selectedId={selectedId}
+								collapsed={collapsed}
+								canManage={detail.canManage}
+								onToggle={(folderPath) => {
+									setCollapsed((current) => {
+										const next = new Set(current);
+										if (next.has(folderPath)) next.delete(folderPath);
+										else next.add(folderPath);
+										return next;
+									});
+								}}
+								onSelect={(id) => {
+									void choose(id);
+								}}
+								onNewFile={(nextKind, folder) => {
+									void startNew(nextKind, folder);
+								}}
+								onNewFolder={(parent) => {
+									setFolderDialog({ mode: "create", parent });
+								}}
+								onMoveFolder={(folder) => {
+									setFolderDialog({ mode: "move", path: folder.path });
+								}}
+								onDeleteFolder={(folder) => {
+									void removeFolder(folder);
+								}}
+							/>
+						)}
+					</div>
+					<div
+						role="separator"
+						aria-label="Resize context files"
+						aria-orientation="vertical"
+						aria-valuemin={SIDEBAR_MIN_WIDTH}
+						aria-valuemax={Math.max(sidebarMaxWidth, sidebarWidth)}
+						aria-valuenow={sidebarWidth}
+						tabIndex={0}
+						onPointerDown={(event) => {
+							if (event.button !== 0) return;
+							event.currentTarget.setPointerCapture(event.pointerId);
+							resizeStart.current = {
+								x: event.clientX,
+								width:
+									event.currentTarget.parentElement?.getBoundingClientRect()
+										.width ?? sidebarWidth,
+							};
+							setResizing(true);
+						}}
+						onPointerMove={(event) => {
+							if (!resizeStart.current) return;
+							updateSidebarWidth(
+								resizeStart.current.width +
+									event.clientX -
+									resizeStart.current.x,
+							);
+						}}
+						onPointerUp={(event) => {
+							if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+								event.currentTarget.releasePointerCapture(event.pointerId);
+							}
+							resizeStart.current = null;
+							setResizing(false);
+						}}
+						onPointerCancel={() => {
+							resizeStart.current = null;
+							setResizing(false);
+						}}
+						onLostPointerCapture={() => {
+							resizeStart.current = null;
+							setResizing(false);
+						}}
+						onKeyDown={(event) => {
+							if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+								return;
+							}
+							event.preventDefault();
+							updateSidebarWidth(
+								sidebarWidth + (event.key === "ArrowRight" ? 8 : -8),
+							);
+						}}
+						className={cn(
+							"group absolute inset-y-0 right-[-4px] z-10 hidden w-2 cursor-col-resize touch-none outline-none lg:block",
+							"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-hover focus-visible:after:bg-primary",
+							resizing && "after:bg-primary",
+						)}
+					/>
+				</div>
+				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col p-4">
+					{remoteState && (
+						<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
+							<div className="flex items-start gap-2">
+								<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
+								<p className="text-[11px] leading-4 text-warning">
+									{remoteState.kind === "changed"
+										? "This file changed elsewhere. Your draft is preserved."
+										: "This file was deleted elsewhere. Your draft is preserved."}
+								</p>
+							</div>
+							<div className="mt-2 flex flex-wrap items-center gap-3">
+								{remoteState.kind === "changed" ? (
+									<button
+										type="button"
+										onClick={() => {
+											setLoaded(remoteState.file);
+											setPath(remoteState.file.path);
+											setContent(remoteState.file.content);
+											setRemoteState(null);
+										}}
+										className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
+									>
+										Discard draft and reload
+									</button>
+								) : (
+									<>
+										<button
+											type="button"
+											onClick={resetToFirst}
+											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
+										>
+											Discard draft
+										</button>
+										<button
+											type="button"
+											onClick={() => {
+												setDraftKind(loaded?.kind ?? "markdown");
+												setDraftItems(
+													(loaded?.todoItems ?? []).map(
+														({ id, text, status }) => ({ id, text, status }),
+													),
+												);
+												setSelectedId(null);
+												setLoaded(null);
+												setDraftOpen(true);
+												setRemoteState(null);
+											}}
+											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
+										>
+											Keep as a new file
+										</button>
+									</>
+								)}
+							</div>
+						</div>
+					)}
+					{loading ? (
+						<div className="flex flex-1 items-center justify-center text-meta">
+							<Loader2 className="size-5 animate-spin" />
+						</div>
+					) : editorOpen ? (
+						<>
+							<div className="flex items-center gap-2">
+								<input
+									value={path}
+									readOnly={!detail.canManage}
+									onChange={(event) => {
+										setPath(event.target.value);
+									}}
+									aria-label="Context file path"
+									placeholder="folder/context.md"
+									className={cn(fieldClass, "h-9 min-w-0 flex-1 font-mono")}
+								/>
+								{kind === "markdown" && (
+									<ModeToggle
+										value={mode}
+										canManage={detail.canManage}
+										onChange={setMode}
+									/>
+								)}
+								{loaded && detail.canManage && (
+									<button
+										type="button"
+										aria-label={`Delete ${loaded.path}`}
+										onClick={() => {
+											void remove();
+										}}
+										className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
+									>
+										<Trash2 className="size-3.5" />
+									</button>
+								)}
+							</div>
+							<div className="mt-2 flex items-center justify-between text-[10px] text-meta">
+								<span>{kind === "todo" ? "Todo list" : "Markdown"}</span>
+								<span className="font-mono">
+									{kind === "markdown" &&
+										formatBytes(new TextEncoder().encode(content).length)}
+									{loaded
+										? `${kind === "markdown" ? " / " : ""}revision ${loaded.revision}`
+										: ""}
+								</span>
+							</div>
+							<div className="mt-3 flex min-h-0 flex-1 flex-col">
+								{kind === "todo" ? (
+									<TodoList
+										items={todoItems}
+										canManage={detail.canManage}
+										onAdd={addTodo}
+										onStatusChange={setTodoStatus}
+										onMove={moveTodo}
+										onEdit={editTodo}
+										onDelete={deleteTodo}
+									/>
+								) : mode === "preview" ? (
+									<div
+										onDoubleClick={() => {
+											if (detail.canManage) setMode("edit");
+										}}
+										className="min-h-[250px] flex-1 overflow-y-auto rounded-[9px] border border-border bg-card px-4 py-3 text-[13px] leading-6 text-foreground"
+									>
+										{content.trim() ? (
+											<MessageResponse
+												mode="static"
+												components={{ img: OmittedImage }}
+											>
+												{content}
+											</MessageResponse>
+										) : (
+											<p className="py-8 text-center text-[11.5px] text-meta">
+												This file is empty.
+												{detail.canManage && " Double-click to edit it."}
+											</p>
+										)}
+									</div>
+								) : (
+									<textarea
+										value={content}
+										readOnly={!detail.canManage}
+										onChange={(event) => {
+											setContent(event.target.value);
+										}}
+										onKeyDown={(event) => {
+											if (
+												event.key === "s" &&
+												(event.metaKey || event.ctrlKey)
+											) {
+												event.preventDefault();
+												void save();
+											}
+										}}
+										aria-label="Context file content"
+										placeholder="# Project context"
+										className={cn(
+											fieldClass,
+											"min-h-[250px] flex-1 resize-none py-3 font-mono text-[12px] leading-5",
+										)}
+									/>
+								)}
+							</div>
+						</>
+					) : (
+						<div className="flex flex-1 flex-col items-center justify-center text-center">
+							<FileText className="size-7 text-faint" />
+							<p className="mt-3 text-[12.5px] font-semibold text-foreground">
+								{isEmpty ? "No context yet" : "Select a context file"}
+							</p>
+							<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
+								Markdown files and todo lists give the agent durable project
+								knowledge.
+							</p>
+							{detail.canManage && isEmpty && (
+								<div className="mt-4 flex gap-2">
+									<button
+										type="button"
+										onClick={() => {
+											void startNew("markdown", "");
+										}}
+										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+									>
+										<FilePlus2 className="size-3.5" />
+										New file
+									</button>
+									<button
+										type="button"
+										onClick={() => {
+											void startNew("todo", "");
+										}}
+										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+									>
+										<ListPlus className="size-3.5" />
+										New todo list
+									</button>
+								</div>
+							)}
+						</div>
+					)}
+				</div>
+			</div>
+			{detail.canManage &&
+				editorOpen &&
+				!loading &&
+				// Todo items save as they change; only a rename needs the bar.
+				(kind === "markdown" || !loaded || dirty) && (
+				<PanelActions
+					dirty={dirty}
+					saving={saving}
+					disabled={!path.trim() || !path.trim().endsWith(".md")}
+					saveLabel={loaded ? "Save" : "Create"}
+					onDiscard={() => {
+						if (remoteState?.kind === "changed") {
+							setLoaded(remoteState.file);
+							setPath(remoteState.file.path);
+							setContent(remoteState.file.content);
+							setRemoteState(null);
+						} else if (remoteState?.kind === "deleted" || !loaded) {
+							resetToFirst();
+						} else {
+							setPath(loaded.path);
+							setContent(loaded.content);
+						}
+					}}
+					onSave={() => {
+						void save();
+					}}
+				/>
+			)}
+			<ContextFolderDialog
+				projectId={detail.id}
+				state={folderDialog}
+				onClose={() => {
+					setFolderDialog(null);
+				}}
+				onSaved={reveal}
+			/>
+		</div>
+	);
+}

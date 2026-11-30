@@ -12,11 +12,15 @@ import type {
 	ProjectContextFile,
 	ProjectContextFileCreate,
 	ProjectContextFileUpdate,
+	ProjectContextFolder,
 	ProjectDetail,
 	ProjectFolder,
 	ProjectFolderCreate,
 	ProjectFolderPatch,
 	ProjectPatch,
+	ProjectTodoItemMove,
+	ProjectTodoItemPatch,
+	ProjectTodoItemWrite,
 	ProjectTree,
 	ProjectWrite,
 } from "@/types/projects";
@@ -57,6 +61,34 @@ interface ProjectsState {
 		id: string,
 		revision: number,
 	) => Promise<void>;
+	addTodoItem: (
+		fileId: string,
+		payload: ProjectTodoItemWrite,
+	) => Promise<ProjectContextFile>;
+	updateTodoItem: (
+		fileId: string,
+		itemId: string,
+		payload: ProjectTodoItemPatch,
+	) => Promise<ProjectContextFile>;
+	moveTodoItem: (
+		fileId: string,
+		itemId: string,
+		payload: ProjectTodoItemMove,
+	) => Promise<ProjectContextFile>;
+	deleteTodoItem: (
+		fileId: string,
+		itemId: string,
+	) => Promise<ProjectContextFile>;
+	createContextFolder: (
+		projectId: string,
+		path: string,
+	) => Promise<ProjectContextFolder>;
+	moveContextFolder: (
+		projectId: string,
+		path: string,
+		newPath: string,
+	) => Promise<void>;
+	deleteContextFolder: (projectId: string, path: string) => Promise<void>;
 	createProject: (payload: ProjectWrite) => Promise<Project>;
 	updateProject: (id: string, payload: ProjectPatch) => Promise<Project>;
 	deleteProject: (id: string) => Promise<void>;
@@ -101,8 +133,29 @@ const contextSummary = ({
 	// The detail only retains summaries. File content belongs to the editor draft.
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	content,
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	todoItems,
 	...summary
 }: ProjectContextFile) => summary;
+
+const storeContextFile = (file: ProjectContextFile) => {
+	useProjectsStore.setState((state) => {
+		const detail = state.detailsById[file.projectId];
+		if (!detail) return state;
+		return {
+			detailsById: {
+				...state.detailsById,
+				[file.projectId]: {
+					...detail,
+					contextFiles: [
+						...detail.contextFiles.filter((item) => item.id !== file.id),
+						contextSummary(file),
+					].sort((left, right) => left.path.localeCompare(right.path)),
+				},
+			},
+		};
+	});
+};
 
 export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	projects: [],
@@ -369,26 +422,76 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	updateContextFile: async (id, payload) => {
 		const generation = getWorkspaceGeneration();
 		const file = await projectsApi.updateProjectContextFile(id, payload);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	addTodoItem: async (fileId, payload) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.addProjectTodoItem(fileId, payload);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	updateTodoItem: async (fileId, itemId, payload) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.updateProjectTodoItem(
+			fileId,
+			itemId,
+			payload,
+		);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	moveTodoItem: async (fileId, itemId, payload) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.moveProjectTodoItem(fileId, itemId, payload);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	deleteTodoItem: async (fileId, itemId) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.deleteProjectTodoItem(fileId, itemId);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	createContextFolder: async (projectId, path) => {
+		const generation = getWorkspaceGeneration();
+		const folder = await projectsApi.createProjectContextFolder(
+			projectId,
+			path,
+		);
 		if (isCurrentWorkspaceGeneration(generation)) {
 			set((state) => {
-				const detail = state.detailsById[file.projectId];
+				const detail = state.detailsById[projectId];
 				if (!detail) return state;
 				return {
 					detailsById: {
 						...state.detailsById,
-						[file.projectId]: {
+						[projectId]: {
 							...detail,
-							contextFiles: detail.contextFiles
-								.map((item) =>
-									item.id === file.id ? contextSummary(file) : item,
-								)
-								.sort((left, right) => left.path.localeCompare(right.path)),
+							contextFolders: [
+								...detail.contextFolders.filter(
+									(item) => item.id !== folder.id,
+								),
+								folder,
+							].sort((left, right) => left.path.localeCompare(right.path)),
 						},
 					},
 				};
 			});
 		}
-		return file;
+		return folder;
+	},
+	moveContextFolder: async (projectId, path, newPath) => {
+		const generation = getWorkspaceGeneration();
+		await projectsApi.moveProjectContextFolder(projectId, path, newPath);
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		await get().refreshProjectDetail(projectId);
+	},
+	deleteContextFolder: async (projectId, path) => {
+		const generation = getWorkspaceGeneration();
+		await projectsApi.deleteProjectContextFolder(projectId, path);
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		await get().refreshProjectDetail(projectId);
 	},
 	deleteContextFile: async (projectId, id, revision) => {
 		const generation = getWorkspaceGeneration();

@@ -64,12 +64,29 @@ export interface ProjectTree extends Project {
 	triggers: ProjectTrigger[];
 }
 
+export type ProjectContextFileKind = "markdown" | "todo";
+
+/** `abandoned`: seen and deliberately not done. */
+export type ProjectTodoStatus = "open" | "done" | "abandoned";
+
+export interface ProjectTodoItem {
+	id: string;
+	text: string;
+	status: ProjectTodoStatus;
+	createdAt: string;
+	completedAt: string | null;
+}
+
 export interface ProjectContextFileSummary {
 	id: string;
 	projectId: string;
 	path: string;
+	kind: ProjectContextFileKind;
 	description: string | null;
 	size: number;
+	todoCount: number;
+	todoDoneCount: number;
+	todoAbandonedCount: number;
 	revision: number;
 	createdAt: string;
 	updatedAt: string;
@@ -77,12 +94,21 @@ export interface ProjectContextFileSummary {
 
 export interface ProjectContextFile extends ProjectContextFileSummary {
 	content: string;
+	todoItems: ProjectTodoItem[];
+}
+
+export interface ProjectContextFolder {
+	id: string;
+	projectId: string;
+	path: string;
+	createdAt: string;
 }
 
 export interface ProjectDetail extends ProjectTree {
 	systemPrompt: string;
 	revision: number;
 	contextFiles: ProjectContextFileSummary[];
+	contextFolders: ProjectContextFolder[];
 }
 
 export interface ProjectConfigUpdate {
@@ -96,13 +122,34 @@ export interface ProjectConfigResponse {
 	updatedAt: string;
 }
 
-export interface ProjectContextFileCreate {
-	path: string;
-	content: string;
+export interface ProjectTodoItemWrite {
+	id?: string;
+	text: string;
+	status?: ProjectTodoStatus;
 }
 
-export interface ProjectContextFileUpdate extends ProjectContextFileCreate {
+export interface ProjectContextFileCreate {
+	path: string;
+	kind?: ProjectContextFileKind;
+	content?: string;
+	todoItems?: ProjectTodoItemWrite[];
+}
+
+export interface ProjectContextFileUpdate {
+	path: string;
 	revision: number;
+	/** Markdown only; omitted keeps the current content. */
+	content?: string;
+}
+
+/** Puts the item right before `beforeId`, or last when it is null. */
+export interface ProjectTodoItemMove {
+	beforeId: string | null;
+}
+
+export interface ProjectTodoItemPatch {
+	text?: string;
+	status?: ProjectTodoStatus;
 }
 
 export interface ProjectWrite {

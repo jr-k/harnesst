@@ -8,7 +8,7 @@ from uuid import UUID
 from deepagents.backends.sandbox import BaseSandbox
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.projects.models import ProjectContextFileDB
+from app.projects.models import ProjectContextFileDB, ProjectContextFileKind
 from app.projects.repository import ProjectRepository
 from app.users.models import WorkspaceRole
 from app.visibility import ResourceVisibility, is_resource_visible_to_identity
@@ -26,6 +26,16 @@ def context_file_description(content: str) -> str | None:
         if line:
             return line[:200]
     return None
+
+
+def context_index_line(
+    path: str, content: str, kind: ProjectContextFileKind, file_id: UUID
+) -> str:
+    description = context_file_description(content)
+    label = "todo list" if kind == ProjectContextFileKind.todo else "markdown"
+    return f"- `{PROJECT_CONTEXT_ROOT}/{path}` ({label}, file ID `{file_id}`)" + (
+        f": {description}" if description is not None else ""
+    )
 
 
 @dataclass(frozen=True)
@@ -50,14 +60,18 @@ class ProjectRunContext:
                 "## Project context files",
                 "",
                 "Read only the files relevant to the current request with `read_file`.",
+                "These are read-only copies taken at the start of the run. To change "
+                "the project context, use the Harnesst MCP project tools when they "
+                "are available: `update_project_context_file` for Markdown files; "
+                "`add_project_todo_item`, `update_project_todo_item`, "
+                "`move_project_todo_item` and `delete_project_todo_item` for todo lists (item IDs are in the "
+                "`<!-- id:... -->` comments). A todo item is `open`, `done`, or "
+                "`abandoned` (`- [-]`: considered and deliberately not done).",
             ]
-            for row in self.rows:
-                path = f"{PROJECT_CONTEXT_ROOT}/{row.path}"
-                description = context_file_description(row.content)
-                lines.append(
-                    f"- `{path}`"
-                    + (f": {description}" if description is not None else "")
-                )
+            lines.extend(
+                context_index_line(row.path, row.content, row.kind, row.id)
+                for row in self.rows
+            )
             sections.append("\n".join(lines))
         return "\n\n".join(sections) or None
 

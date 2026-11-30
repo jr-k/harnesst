@@ -47,10 +47,15 @@ from app.projects.schemas import (
     ProjectConfigUpdate,
     ProjectContextFileCreate,
     ProjectContextFileUpdate,
+    ProjectContextFolderCreate,
+    ProjectContextFolderMove,
     ProjectCreate,
     ProjectFolderCreate,
     ProjectFolderPatch,
     ProjectPatch,
+    ProjectTodoItemCreate,
+    ProjectTodoItemMove,
+    ProjectTodoItemPatch,
 )
 from app.projects.service import ProjectService
 from app.runtime.hitl import load_interrupt_scopes, pending_approval_requests
@@ -529,7 +534,13 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def list_project_context_files(
         project_id: UUID, ctx: Context
     ) -> list[dict[str, Any]]:
-        """List context files in a visible project."""
+        """List context files in a visible project.
+
+        Each file is `markdown` or a `todo` list (see `kind`, and
+        `todo_count`, `todo_done_count` and
+        `todo_abandoned_count` for lists). Folders are the `/`
+        segments of `path`; `list_project_context_folders` adds empty ones.
+        """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).list_context_files(
@@ -539,7 +550,11 @@ def register_management_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def get_project_context_file(file_id: UUID, ctx: Context) -> dict[str, Any]:
-        """Read one visible project context file, including its content."""
+        """Read one visible project context file, including its content.
+
+        A todo list also returns `todo_items`, each with the `id` the todo
+        item tools take.
+        """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).get_context_file(file_id, user)
@@ -551,7 +566,14 @@ def register_management_tools(mcp: MCPServer) -> None:
         data: ProjectContextFileCreate,
         ctx: Context,
     ) -> dict[str, Any]:
-        """Create a Markdown context file in a managed project."""
+        """Create a context file in a managed project.
+
+        `path` is relative, ends in `.md`, and may contain folders
+        (`specs/api.md`); missing folders are implied. Set `kind` to
+        `markdown` (default) with `content`, or to `todo` with optional
+        `todo_items` (`{text, status}`) to start a todo list the user can tick.
+        An item `status` is `open` (default), `done`, or `abandoned`.
+        """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).create_context_file(
@@ -565,7 +587,13 @@ def register_management_tools(mcp: MCPServer) -> None:
         data: ProjectContextFileUpdate,
         ctx: Context,
     ) -> dict[str, Any]:
-        """Replace a project context file at its current revision."""
+        """Rename, move, or rewrite a project context file at its current revision.
+
+        Change `path` to rename or move it into another folder. Omit
+        `content` (Markdown) or `todo_items` (todo list) to keep them. For a
+        todo list, `todo_items` replaces the whole list: give an item its
+        current `id` to keep it. To change one item, prefer the todo item tools.
+        """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).update_context_file(
@@ -583,6 +611,118 @@ def register_management_tools(mcp: MCPServer) -> None:
                 file_id, revision, user
             )
             return {"deleted": True}
+
+    @mcp.tool()
+    async def add_project_todo_item(
+        file_id: UUID, data: ProjectTodoItemCreate, ctx: Context
+    ) -> dict[str, Any]:
+        """Append one item to a project todo list. Returns the updated list."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).add_todo_item(
+                    file_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def update_project_todo_item(
+        file_id: UUID, item_id: str, data: ProjectTodoItemPatch, ctx: Context
+    ) -> dict[str, Any]:
+        """Edit one todo item's text, or set its `status`: `done` when it is
+        finished, `abandoned` when it was considered and deliberately dropped,
+        `open` to reopen it.
+
+        Returns the updated list.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).update_todo_item(
+                    file_id, item_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def move_project_todo_item(
+        file_id: UUID, item_id: str, data: ProjectTodoItemMove, ctx: Context
+    ) -> dict[str, Any]:
+        """Reorder a project todo list: put one item right before `before_id`,
+        or last when `before_id` is omitted. Open items come first, in this
+        order; done and abandoned ones are always shown after them.
+
+        Returns the updated list.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).move_todo_item(
+                    file_id, item_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def delete_project_todo_item(
+        file_id: UUID, item_id: str, ctx: Context
+    ) -> dict[str, Any]:
+        """Remove one item from a project todo list. Returns the updated list."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).delete_todo_item(
+                    file_id, item_id, user
+                )
+            )
+
+    @mcp.tool()
+    async def list_project_context_folders(
+        project_id: UUID, ctx: Context
+    ) -> list[dict[str, Any]]:
+        """List the explicit context folders of a visible project.
+
+        Folders implied by file paths are not listed here.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).list_context_folders(
+                    project_id, user
+                )
+            )
+
+    @mcp.tool()
+    async def create_project_context_folder(
+        project_id: UUID, data: ProjectContextFolderCreate, ctx: Context
+    ) -> dict[str, Any]:
+        """Create a context folder, nested with `/` (`specs/backend`)."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).create_context_folder(
+                    project_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def move_project_context_folder(
+        project_id: UUID, data: ProjectContextFolderMove, ctx: Context
+    ) -> dict[str, Any]:
+        """Rename or move a context folder with all its files and subfolders.
+
+        `new_path` must not exist yet.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).move_context_folder(
+                    project_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def delete_project_context_folder(
+        project_id: UUID, path: str, ctx: Context
+    ) -> dict[str, Any]:
+        """Permanently delete a context folder with all its files and subfolders."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).delete_context_folder(
+                    project_id, path, user
+                )
+            )
 
     @mcp.tool()
     async def search_project_folders(
