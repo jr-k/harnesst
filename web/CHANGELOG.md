@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.19](https://github.com/jr-k/harnesst/compare/web-v2026.11.18...web-v2026.11.19) (2026-11-30)
+
+
+### Bug Fixes
+
+* **projects:** keep context controls reachable on touch screens ([#413](https://github.com/jr-k/harnesst/issues/413)) ([de7e254](https://github.com/jr-k/harnesst/commit/de7e254579c86f295e4d1d0c9564a87d32b90367))
+
 ## [2026.11.18](https://github.com/jr-k/harnesst/compare/web-v2026.11.17...web-v2026.11.18) (2026-11-30)
 
 
