@@ -1,8 +1,12 @@
 from datetime import datetime
+from enum import StrEnum
+from typing import Any
 from uuid import UUID
 
+from pydantic import model_validator
 from sqlmodel import Field, SQLModel
 
+from app.projects.models import ProjectContextFileKind
 from app.threads.models import ThreadSource
 from app.triggers.models import TriggerType
 from app.visibility import ResourceVisibility
@@ -49,21 +53,101 @@ class ProjectConfigResponse(SQLModel):
     updated_at: datetime
 
 
+class ProjectTodoStatus(StrEnum):
+    open = "open"
+    done = "done"
+    # Seen and deliberately not done.
+    abandoned = "abandoned"
+
+
+def _status_from_done(data: Any) -> Any:
+    """Read the former `done` flag as a status, for items stored before
+    statuses existed and callers that still tick with it."""
+    if isinstance(data, dict) and data.get("status") is None and "done" in data:
+        done = data["done"]
+        if done is not None:
+            data = {
+                **data,
+                "status": ProjectTodoStatus.done if done else ProjectTodoStatus.open,
+            }
+    return data
+
+
+class ProjectTodoItem(SQLModel):
+    id: str
+    text: str
+    status: ProjectTodoStatus = ProjectTodoStatus.open
+    created_at: datetime
+    # When the item was done or abandoned.
+    completed_at: datetime | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def read_legacy_done(cls, data: Any) -> Any:
+        return _status_from_done(data)
+
+
+class ProjectTodoItemCreate(SQLModel):
+    text: str = Field(min_length=1, max_length=2_000)
+    status: ProjectTodoStatus = ProjectTodoStatus.open
+
+    @model_validator(mode="before")
+    @classmethod
+    def read_legacy_done(cls, data: Any) -> Any:
+        return _status_from_done(data)
+
+
+class ProjectTodoItemWrite(ProjectTodoItemCreate):
+    """One item of a whole-list replacement. An `id` from the current list keeps
+    that item's identity and dates; without one the item is new."""
+
+    id: str | None = None
+
+
+class ProjectTodoItemPatch(SQLModel):
+    text: str | None = Field(default=None, min_length=1, max_length=2_000)
+    status: ProjectTodoStatus | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def read_legacy_done(cls, data: Any) -> Any:
+        return _status_from_done(data)
+
+
+class ProjectTodoItemMove(SQLModel):
+    """Puts the item right before `before_id`, or last when it is omitted."""
+
+    before_id: str | None = None
+
+
 class ProjectContextFileCreate(SQLModel):
     path: str = Field(min_length=1, max_length=500)
-    content: str
+    kind: ProjectContextFileKind = ProjectContextFileKind.markdown
+    # Markdown files only.
+    content: str = ""
+    # Todo lists only.
+    todo_items: list[ProjectTodoItemCreate] = Field(default_factory=list)
 
 
-class ProjectContextFileUpdate(ProjectContextFileCreate):
+class ProjectContextFileUpdate(SQLModel):
+    path: str = Field(min_length=1, max_length=500)
     revision: int = Field(ge=1)
+    # Markdown files only; omitted keeps the current content.
+    content: str | None = None
+    # Todo lists only; omitted keeps the current items.
+    todo_items: list[ProjectTodoItemWrite] | None = None
 
 
 class ProjectContextFileSummary(SQLModel):
     id: UUID
     project_id: UUID
     path: str
+    kind: ProjectContextFileKind = ProjectContextFileKind.markdown
     description: str | None = None
     size: int
+    todo_count: int = 0
+    todo_done_count: int = 0
+    todo_abandoned_count: int = 0
     revision: int
     created_at: datetime
     updated_at: datetime
@@ -71,6 +155,32 @@ class ProjectContextFileSummary(SQLModel):
 
 class ProjectContextFileResponse(ProjectContextFileSummary):
     content: str
+    todo_items: list[ProjectTodoItem] = Field(default_factory=list)
+
+
+class ProjectContextFolderCreate(SQLModel):
+    path: str = Field(min_length=1, max_length=500)
+
+
+class ProjectContextFolderMove(SQLModel):
+    path: str = Field(min_length=1, max_length=500)
+    new_path: str = Field(min_length=1, max_length=500)
+
+
+class ProjectContextFolderResponse(SQLModel):
+    id: UUID
+    project_id: UUID
+    path: str
+    created_at: datetime
+
+
+class ProjectContextTreeChange(SQLModel):
+    """What a folder move or delete touched, explicit folder rows included."""
+
+    path: str
+    new_path: str | None = None
+    file_count: int
+    folder_count: int
 
 
 class ProjectFolderCreate(SQLModel):
@@ -132,3 +242,4 @@ class ProjectDetailResponse(ProjectTreeResponse):
     system_prompt: str
     revision: int
     context_files: list[ProjectContextFileSummary] = Field(default_factory=list)
+    context_folders: list[ProjectContextFolderResponse] = Field(default_factory=list)

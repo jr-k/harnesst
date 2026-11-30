@@ -7,12 +7,16 @@ import type {
 	ProjectContextFileCreate,
 	ProjectContextFileSummary,
 	ProjectContextFileUpdate,
+	ProjectContextFolder,
 	ProjectDetail,
 	ProjectFolder,
 	ProjectFolderCreate,
 	ProjectFolderPatch,
 	ProjectFolderSearchResult,
 	ProjectPatch,
+	ProjectTodoItemMove,
+	ProjectTodoItemPatch,
+	ProjectTodoItemWrite,
 	ProjectTree,
 	ProjectWrite,
 } from "@/types/projects";
@@ -134,6 +138,79 @@ export async function deleteProjectContextFile(
 ): Promise<void> {
 	await api.delete(`/projects/context-files/${fileId}`, {
 		params: { revision },
+	});
+}
+
+export async function addProjectTodoItem(
+	fileId: string,
+	payload: ProjectTodoItemWrite,
+): Promise<ProjectContextFile> {
+	const response = await api.post<ProjectContextFile>(
+		`/projects/context-files/${fileId}/todo-items`,
+		payload,
+	);
+	return response.data;
+}
+
+export async function updateProjectTodoItem(
+	fileId: string,
+	itemId: string,
+	payload: ProjectTodoItemPatch,
+): Promise<ProjectContextFile> {
+	const response = await api.patch<ProjectContextFile>(
+		`/projects/context-files/${fileId}/todo-items/${encodeURIComponent(itemId)}`,
+		payload,
+	);
+	return response.data;
+}
+
+export async function moveProjectTodoItem(
+	fileId: string,
+	itemId: string,
+	payload: ProjectTodoItemMove,
+): Promise<ProjectContextFile> {
+	const response = await api.post<ProjectContextFile>(
+		`/projects/context-files/${fileId}/todo-items/${encodeURIComponent(itemId)}/move`,
+		payload,
+	);
+	return response.data;
+}
+
+export async function deleteProjectTodoItem(
+	fileId: string,
+	itemId: string,
+): Promise<ProjectContextFile> {
+	const response = await api.delete<ProjectContextFile>(
+		`/projects/context-files/${fileId}/todo-items/${encodeURIComponent(itemId)}`,
+	);
+	return response.data;
+}
+
+export async function createProjectContextFolder(
+	projectId: string,
+	path: string,
+): Promise<ProjectContextFolder> {
+	const response = await api.post<ProjectContextFolder>(
+		`/projects/${projectId}/context-folders`,
+		{ path },
+	);
+	return response.data;
+}
+
+export async function moveProjectContextFolder(
+	projectId: string,
+	path: string,
+	newPath: string,
+): Promise<void> {
+	await api.patch(`/projects/${projectId}/context-folders`, { path, newPath });
+}
+
+export async function deleteProjectContextFolder(
+	projectId: string,
+	path: string,
+): Promise<void> {
+	await api.delete(`/projects/${projectId}/context-folders`, {
+		params: { path },
 	});
 }
 

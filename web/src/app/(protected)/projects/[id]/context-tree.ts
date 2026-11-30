@@ -1,0 +1,87 @@
+import type {
+	ProjectContextFileSummary,
+	ProjectContextFolder,
+} from "@/types/projects";
+
+export interface ContextTreeFolder {
+	/** "" for the root. */
+	path: string;
+	name: string;
+	folders: ContextTreeFolder[];
+	files: ProjectContextFileSummary[];
+}
+
+export const basename = (path: string) => path.split("/").at(-1) ?? path;
+
+export const dirname = (path: string) =>
+	path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+
+export const ancestorPaths = (path: string): string[] => {
+	const parts = path.split("/");
+	return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join("/"));
+};
+
+export const isWithin = (path: string, folder: string) =>
+	path === folder || path.startsWith(`${folder}/`);
+
+/** Folders come from explicit rows and from the directories of file paths. */
+export function buildContextTree(
+	files: ProjectContextFileSummary[],
+	folders: ProjectContextFolder[],
+): ContextTreeFolder {
+	const root: ContextTreeFolder = { path: "", name: "", folders: [], files: [] };
+	const byPath = new Map<string, ContextTreeFolder>([["", root]]);
+	const ensure = (path: string): ContextTreeFolder => {
+		const existing = byPath.get(path);
+		if (existing) return existing;
+		const node: ContextTreeFolder = {
+			path,
+			name: basename(path),
+			folders: [],
+			files: [],
+		};
+		byPath.set(path, node);
+		ensure(dirname(path)).folders.push(node);
+		return node;
+	};
+	for (const folder of folders) ensure(folder.path);
+	for (const file of files) ensure(dirname(file.path)).files.push(file);
+	const sort = (node: ContextTreeFolder) => {
+		node.folders.sort((left, right) => left.name.localeCompare(right.name));
+		node.files.sort((left, right) =>
+			basename(left.path).localeCompare(basename(right.path)),
+		);
+		node.folders.forEach(sort);
+	};
+	sort(root);
+	return root;
+}
+
+export function countContextFolder(node: ContextTreeFolder): {
+	files: number;
+	folders: number;
+} {
+	return node.folders.reduce(
+		(total, child) => {
+			const nested = countContextFolder(child);
+			return {
+				files: total.files + nested.files,
+				folders: total.folders + 1 + nested.folders,
+			};
+		},
+		{ files: node.files.length, folders: 0 },
+	);
+}
+
+/** `context.md`, else `context-2.md`, … — the first path no file uses. */
+export function availableFilePath(
+	folder: string,
+	stem: string,
+	taken: Set<string>,
+): string {
+	const prefix = folder ? `${folder}/` : "";
+	for (let index = 1; ; index += 1) {
+		const candidate = `${prefix}${stem}${index === 1 ? "" : `-${index}`}.md`;
+		if (!taken.has(candidate)) return candidate;
+	}
+}

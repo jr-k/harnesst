@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import builtins
 import unicodedata
+from collections.abc import Callable
 from pathlib import PurePosixPath
+from typing import Any
 from uuid import UUID
 
 from fastapi import Depends
@@ -18,9 +20,19 @@ from app.exceptions import (
     PermissionDeniedError,
     StaleRevisionError,
 )
-from app.projects.models import ProjectContextFileDB, ProjectDB, ProjectFolderDB
+from app.projects import todos
+from app.projects.models import (
+    ProjectContextFileDB,
+    ProjectContextFileKind,
+    ProjectDB,
+    ProjectFolderDB,
+)
 from app.projects.repository import ProjectRepository
-from app.projects.runtime import PROJECT_CONTEXT_ROOT, context_file_description
+from app.projects.runtime import (
+    PROJECT_CONTEXT_ROOT,
+    context_file_description,
+    context_index_line,
+)
 from app.projects.schemas import (
     ProjectConfigResponse,
     ProjectConfigUpdate,
@@ -28,6 +40,10 @@ from app.projects.schemas import (
     ProjectContextFileResponse,
     ProjectContextFileSummary,
     ProjectContextFileUpdate,
+    ProjectContextFolderCreate,
+    ProjectContextFolderMove,
+    ProjectContextFolderResponse,
+    ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
     ProjectFolderCreate,
@@ -37,6 +53,11 @@ from app.projects.schemas import (
     ProjectPatch,
     ProjectResponse,
     ProjectThreadRow,
+    ProjectTodoItem,
+    ProjectTodoItemCreate,
+    ProjectTodoItemMove,
+    ProjectTodoItemPatch,
+    ProjectTodoStatus,
     ProjectTreeResponse,
     ProjectTriggerRow,
 )
@@ -58,9 +79,11 @@ from app.workspaces.dependencies import get_active_workspace_id
 MAX_CONTEXT_FILE_BYTES = 100_000
 MAX_PROJECT_CONTEXT_BYTES = 500_000
 MAX_PROJECT_CONTEXT_FILES = 100
+MAX_PROJECT_CONTEXT_FOLDERS = 200
+MAX_CONTEXT_PATH_LENGTH = 500
 
 
-def _validate_context_path(path: str) -> str:
+def _validate_relative_path(path: str, noun: str) -> str:
     if (
         not path
         or path != path.strip()
@@ -68,34 +91,80 @@ def _validate_context_path(path: str) -> str:
         or "\\" in path
         or any(unicodedata.category(character) == "Cc" for character in path)
     ):
-        raise DomainValidationError("Context file path must be a safe relative path")
+        raise DomainValidationError(f"{noun} path must be a safe relative path")
+    if len(path) > MAX_CONTEXT_PATH_LENGTH:
+        raise DomainValidationError(
+            f"{noun} path must be at most {MAX_CONTEXT_PATH_LENGTH} characters"
+        )
     parts = path.split("/")
     if any(part in {"", ".", ".."} for part in parts):
-        raise DomainValidationError("Context file path must be normalized")
+        raise DomainValidationError(f"{noun} path must be normalized")
     if any(len(part.encode("utf-8")) > 255 for part in parts):
         raise DomainValidationError(
-            "Each context file path component must be at most 255 bytes"
+            f"Each {noun.lower()} path component must be at most 255 bytes"
         )
     normalized = PurePosixPath(path).as_posix()
-    if normalized != path or PurePosixPath(path).suffix != ".md":
+    if normalized != path:
+        raise DomainValidationError(f"{noun} path must be normalized")
+    return normalized
+
+
+def _validate_context_path(path: str) -> str:
+    normalized = _validate_relative_path(path, "Context file")
+    if PurePosixPath(normalized).suffix != ".md":
         raise DomainValidationError(
             "Context file path must be normalized and end in .md"
         )
     return normalized
 
 
+def _validate_context_folder_path(path: str) -> str:
+    return _validate_relative_path(path.strip().strip("/"), "Context folder")
+
+
+def _ancestors(path: str) -> list[str]:
+    return [
+        parent.as_posix()
+        for parent in PurePosixPath(path).parents
+        if parent.as_posix() != "."
+    ]
+
+
+def _is_within(path: str, folder: str) -> bool:
+    return path == folder or path.startswith(f"{folder}/")
+
+
+def _ensure_context_tree(
+    file_paths: builtins.list[str], folder_paths: builtins.list[str]
+) -> None:
+    """In the sandbox the tree is a real directory: a path cannot be both a
+    file and a folder."""
+    files = set(file_paths)
+    if len(files) != len(file_paths):
+        raise AlreadyExistsError("A project context file already uses this path")
+    directories = {
+        directory
+        for path in [*file_paths, *folder_paths]
+        for directory in _ancestors(path)
+    } | set(folder_paths)
+    clash = sorted(files & directories)
+    if clash:
+        raise DomainValidationError(
+            f"`{clash[0]}` cannot be both a context file and a context folder"
+        )
+
+
 def _context_size(content: str) -> int:
     return len(content.encode("utf-8"))
 
 
-def _context_entry_size(path: str, content: str) -> int:
+def _context_entry_size(
+    path: str,
+    content: str,
+    kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
+) -> int:
     absolute_path = f"{PROJECT_CONTEXT_ROOT}/{path}"
-    description = context_file_description(content)
-    index_line = (
-        f"- `{absolute_path}`"
-        + (f": {description}" if description is not None else "")
-        + "\n"
-    )
+    index_line = context_index_line(path, content, kind, UUID(int=0)) + "\n"
     return (
         _context_size(content)
         + len(absolute_path.encode("utf-8"))
@@ -199,23 +268,30 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         )
 
     @staticmethod
-    def _context_summary(row: ProjectContextFileDB) -> ProjectContextFileSummary:
+    def _context_fields(row: ProjectContextFileDB) -> dict[str, object]:
+        items = todos.parse_items(row.todo_items)
+        return {
+            "description": context_file_description(row.content),
+            "size": _context_size(row.content),
+            "todo_count": len(row.todo_items),
+            "todo_done_count": sum(
+                item.status == ProjectTodoStatus.done for item in items
+            ),
+            "todo_abandoned_count": sum(
+                item.status == ProjectTodoStatus.abandoned for item in items
+            ),
+        }
+
+    @classmethod
+    def _context_summary(cls, row: ProjectContextFileDB) -> ProjectContextFileSummary:
         return ProjectContextFileSummary.model_validate(
-            row,
-            update={
-                "description": context_file_description(row.content),
-                "size": _context_size(row.content),
-            },
+            row, update=cls._context_fields(row)
         )
 
     @classmethod
     def _context_response(cls, row: ProjectContextFileDB) -> ProjectContextFileResponse:
         return ProjectContextFileResponse.model_validate(
-            row,
-            update={
-                "description": context_file_description(row.content),
-                "size": _context_size(row.content),
-            },
+            row, update=cls._context_fields(row)
         )
 
     async def _tree_response(
@@ -354,11 +430,16 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         project = await self.get_visible(project_id, user)
         tree = await self._tree_response(await self._response(project, user), user)
         context_files = await self.repository.list_context_files(project.id)
+        context_folders = await self.repository.list_context_folders(project.id)
         return ProjectDetailResponse(
             **tree.model_dump(),
             system_prompt=project.system_prompt,
             revision=project.revision,
             context_files=[self._context_summary(row) for row in context_files],
+            context_folders=[
+                ProjectContextFolderResponse.model_validate(folder)
+                for folder in context_folders
+            ],
         )
 
     async def create(self, data: ProjectCreate, owner: UserDB) -> ProjectResponse:
@@ -503,6 +584,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         path: str,
         content: str,
         *,
+        kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
         replacing_file_id: UUID | None = None,
     ) -> None:
         rows = await self.repository.list_context_files(project_id)
@@ -511,15 +593,52 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 f"A project can contain at most {MAX_PROJECT_CONTEXT_FILES} "
                 "context files"
             )
-        total = _context_entry_size(path, content)
+        total = _context_entry_size(path, content, kind)
         for row in rows:
             if row.id != replacing_file_id:
-                total += _context_entry_size(row.path, row.content)
+                total += _context_entry_size(row.path, row.content, row.kind)
+        self._ensure_total_size(total)
+
+    @staticmethod
+    def _ensure_total_size(total: int) -> None:
         if total > MAX_PROJECT_CONTEXT_BYTES:
             raise DomainValidationError(
                 f"Project context can contain at most "
                 f"{MAX_PROJECT_CONTEXT_BYTES:,} bytes in total"
             )
+
+    async def _ensure_context_tree_with_file(
+        self, project_id: UUID, path: str, *, replacing_file_id: UUID | None = None
+    ) -> None:
+        files = await self.repository.list_context_files(project_id)
+        folders = await self.repository.list_context_folders(project_id)
+        _ensure_context_tree(
+            [row.path for row in files if row.id != replacing_file_id] + [path],
+            [folder.path for folder in folders],
+        )
+
+    async def _lock_context_file(
+        self, file_id: UUID, user: UserDB
+    ) -> tuple[ProjectDB, ProjectContextFileDB]:
+        """Lock the project, then the file, in that order like every writer."""
+        existing = await self.repository.get_context_file(file_id)
+        if existing is None:
+            raise NotFoundError("Project context file not found")
+        project = await self.repository.get_for_update(existing.project_id)
+        if project is None:
+            raise NotFoundError(self.not_found_message)
+        self._ensure_can_manage(project, user)
+        row = await self.repository.get_context_file(file_id, for_update=True)
+        if row is None or row.project_id != project.id:
+            raise NotFoundError("Project context file not found")
+        return project, row
+
+    async def _lock_managed_project(self, project_id: UUID, user: UserDB) -> ProjectDB:
+        project = await self.repository.get_for_update(project_id)
+        if project is None:
+            raise NotFoundError(self.not_found_message)
+        self._ensure_can_manage(project, user)
+        return project
 
     async def create_context_file(
         self,
@@ -527,16 +646,31 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         data: ProjectContextFileCreate,
         user: UserDB,
     ) -> ProjectContextFileResponse:
-        project = await self.repository.get_for_update(project_id)
-        if project is None:
-            raise NotFoundError(self.not_found_message)
-        self._ensure_can_manage(project, user)
+        project = await self._lock_managed_project(project_id, user)
         path = _validate_context_path(data.path)
-        self._ensure_file_size(data.content)
-        await self._ensure_aggregate_size(project.id, path, data.content)
+        todo_items: builtins.list[dict[str, Any]] | None = None
+        if data.kind == ProjectContextFileKind.todo:
+            if data.content:
+                raise DomainValidationError(
+                    "A todo list takes `todo_items`, not `content`"
+                )
+            items = todos.new_items(data.todo_items)
+            todo_items = todos.dump_items(items)
+            content = todos.render_markdown(path, items)
+        else:
+            if data.todo_items:
+                raise DomainValidationError("Only a todo list takes `todo_items`")
+            content = data.content
+        self._ensure_file_size(content)
+        await self._ensure_aggregate_size(project.id, path, content, kind=data.kind)
+        await self._ensure_context_tree_with_file(project.id, path)
         try:
             row = await self.repository.create_context_file(
-                project.id, path, data.content
+                project.id,
+                path,
+                content,
+                kind=data.kind,
+                todo_items=todo_items,
             )
         except IntegrityError as exc:
             raise AlreadyExistsError(
@@ -551,32 +685,43 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         data: ProjectContextFileUpdate,
         user: UserDB,
     ) -> ProjectContextFileResponse:
-        existing = await self.repository.get_context_file(file_id)
-        if existing is None:
-            raise NotFoundError("Project context file not found")
-        project = await self.repository.get_for_update(existing.project_id)
-        if project is None:
-            raise NotFoundError(self.not_found_message)
-        self._ensure_can_manage(project, user)
-        row = await self.repository.get_context_file(file_id, for_update=True)
-        if row is None or row.project_id != project.id:
-            raise NotFoundError("Project context file not found")
+        project, row = await self._lock_context_file(file_id, user)
         if data.revision != row.revision:
             raise StaleRevisionError(
                 "This context file changed since you opened it. "
                 "Reload it before saving."
             )
         path = _validate_context_path(data.path)
-        self._ensure_file_size(data.content)
+        todo_items: builtins.list[dict[str, Any]] | None = None
+        if row.kind == ProjectContextFileKind.todo:
+            if data.content is not None:
+                raise DomainValidationError(
+                    "A todo list takes `todo_items`, not `content`"
+                )
+            items = todos.parse_items(row.todo_items)
+            if data.todo_items is not None:
+                items = todos.replace_items(items, data.todo_items)
+            todo_items = todos.dump_items(items)
+            content = todos.render_markdown(path, items)
+        else:
+            if data.todo_items is not None:
+                raise DomainValidationError("Only a todo list takes `todo_items`")
+            content = data.content if data.content is not None else row.content
+        self._ensure_file_size(content)
         await self._ensure_aggregate_size(
             project.id,
             path,
-            data.content,
+            content,
+            kind=row.kind,
             replacing_file_id=row.id,
         )
+        if path != row.path:
+            await self._ensure_context_tree_with_file(
+                project.id, path, replacing_file_id=row.id
+            )
         try:
             row = await self.repository.update_context_file(
-                row, path=path, content=data.content
+                row, path=path, content=content, todo_items=todo_items
             )
         except IntegrityError as exc:
             raise AlreadyExistsError(
@@ -588,16 +733,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
     async def delete_context_file(
         self, file_id: UUID, revision: int, user: UserDB
     ) -> None:
-        existing = await self.repository.get_context_file(file_id)
-        if existing is None:
-            raise NotFoundError("Project context file not found")
-        project = await self.repository.get_for_update(existing.project_id)
-        if project is None:
-            raise NotFoundError(self.not_found_message)
-        self._ensure_can_manage(project, user)
-        row = await self.repository.get_context_file(file_id, for_update=True)
-        if row is None or row.project_id != project.id:
-            raise NotFoundError("Project context file not found")
+        _, row = await self._lock_context_file(file_id, user)
         if revision != row.revision:
             raise StaleRevisionError(
                 "This context file changed since you opened it. "
@@ -605,6 +741,181 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
         await self.repository.delete_context_file(row)
         await self._stage_events()
+
+    async def _change_todo_items(
+        self,
+        file_id: UUID,
+        user: UserDB,
+        change: Callable[
+            [builtins.list[ProjectTodoItem]], builtins.list[ProjectTodoItem]
+        ],
+    ) -> ProjectContextFileResponse:
+        """Item edits apply to the latest list under the row lock, so they take
+        no revision: a checkbox ticked while the agent adds an item keeps both."""
+        project, row = await self._lock_context_file(file_id, user)
+        if row.kind != ProjectContextFileKind.todo:
+            raise DomainValidationError("This context file is not a todo list")
+        items = change(todos.parse_items(row.todo_items))
+        content = todos.render_markdown(row.path, items)
+        self._ensure_file_size(content)
+        await self._ensure_aggregate_size(
+            project.id,
+            row.path,
+            content,
+            kind=row.kind,
+            replacing_file_id=row.id,
+        )
+        row = await self.repository.update_context_file(
+            row,
+            path=row.path,
+            content=content,
+            todo_items=todos.dump_items(items),
+        )
+        await self._stage_events()
+        return self._context_response(row)
+
+    async def add_todo_item(
+        self, file_id: UUID, data: ProjectTodoItemCreate, user: UserDB
+    ) -> ProjectContextFileResponse:
+        return await self._change_todo_items(
+            file_id, user, lambda items: todos.add_item(items, data)
+        )
+
+    async def update_todo_item(
+        self,
+        file_id: UUID,
+        item_id: str,
+        data: ProjectTodoItemPatch,
+        user: UserDB,
+    ) -> ProjectContextFileResponse:
+        return await self._change_todo_items(
+            file_id, user, lambda items: todos.update_item(items, item_id, data)
+        )
+
+    async def move_todo_item(
+        self,
+        file_id: UUID,
+        item_id: str,
+        data: ProjectTodoItemMove,
+        user: UserDB,
+    ) -> ProjectContextFileResponse:
+        return await self._change_todo_items(
+            file_id, user, lambda items: todos.move_item(items, item_id, data)
+        )
+
+    async def delete_todo_item(
+        self, file_id: UUID, item_id: str, user: UserDB
+    ) -> ProjectContextFileResponse:
+        return await self._change_todo_items(
+            file_id, user, lambda items: todos.delete_item(items, item_id)
+        )
+
+    async def list_context_folders(
+        self, project_id: UUID, user: UserDB
+    ) -> builtins.list[ProjectContextFolderResponse]:
+        project = await self.get_visible(project_id, user)
+        return [
+            ProjectContextFolderResponse.model_validate(folder)
+            for folder in await self.repository.list_context_folders(project.id)
+        ]
+
+    async def create_context_folder(
+        self, project_id: UUID, data: ProjectContextFolderCreate, user: UserDB
+    ) -> ProjectContextFolderResponse:
+        project = await self._lock_managed_project(project_id, user)
+        path = _validate_context_folder_path(data.path)
+        files = await self.repository.list_context_files(project.id)
+        folders = await self.repository.list_context_folders(project.id)
+        if len(folders) >= MAX_PROJECT_CONTEXT_FOLDERS:
+            raise DomainValidationError(
+                f"A project can contain at most {MAX_PROJECT_CONTEXT_FOLDERS} "
+                "context folders"
+            )
+        if any(folder.path == path for folder in folders):
+            raise AlreadyExistsError("A context folder already uses this path")
+        _ensure_context_tree(
+            [row.path for row in files],
+            [*(folder.path for folder in folders), path],
+        )
+        try:
+            folder = await self.repository.create_context_folder(project.id, path)
+        except IntegrityError as exc:
+            raise AlreadyExistsError("A context folder already uses this path") from exc
+        await self._stage_events()
+        return ProjectContextFolderResponse.model_validate(folder)
+
+    async def move_context_folder(
+        self, project_id: UUID, data: ProjectContextFolderMove, user: UserDB
+    ) -> ProjectContextTreeChange:
+        """Rename or move a context folder with everything under it. The folder
+        may be explicit, implied by file paths, or both."""
+        project = await self._lock_managed_project(project_id, user)
+        path = _validate_context_folder_path(data.path)
+        new_path = _validate_context_folder_path(data.new_path)
+        if _is_within(new_path, path):
+            raise DomainValidationError("A context folder cannot move into itself")
+        files = await self.repository.list_context_files_for_update(project.id)
+        folders = await self.repository.list_context_folders(project.id)
+        moving_files = [row for row in files if _is_within(row.path, path)]
+        moving_folders = [row for row in folders if _is_within(row.path, path)]
+        if not moving_files and not moving_folders:
+            raise NotFoundError("Context folder not found")
+        staying_files = [row for row in files if not _is_within(row.path, path)]
+        staying_folders = [row for row in folders if not _is_within(row.path, path)]
+        staying_paths = [row.path for row in staying_files] + [
+            folder.path for folder in staying_folders
+        ]
+        if any(_is_within(staying, new_path) for staying in staying_paths):
+            raise AlreadyExistsError(f"`{new_path}` already exists")
+        new_paths: dict[UUID, str] = {}
+        for row in moving_files:
+            new_paths[row.id] = _validate_context_path(
+                new_path + row.path.removeprefix(path)
+            )
+        for folder in moving_folders:
+            new_paths[folder.id] = _validate_context_folder_path(
+                new_path + folder.path.removeprefix(path)
+            )
+        _ensure_context_tree(
+            [row.path for row in staying_files]
+            + [new_paths[row.id] for row in moving_files],
+            [folder.path for folder in staying_folders]
+            + [new_paths[folder.id] for folder in moving_folders],
+        )
+        self._ensure_total_size(
+            sum(
+                _context_entry_size(
+                    new_paths.get(row.id, row.path), row.content, row.kind
+                )
+                for row in files
+            )
+        )
+        await self.repository.move_context_tree(moving_files, moving_folders, new_paths)
+        await self._stage_events()
+        return ProjectContextTreeChange(
+            path=path,
+            new_path=new_path,
+            file_count=len(moving_files),
+            folder_count=len(moving_folders),
+        )
+
+    async def delete_context_folder(
+        self, project_id: UUID, path: str, user: UserDB
+    ) -> ProjectContextTreeChange:
+        """Delete a context folder and every file and folder under it."""
+        project = await self._lock_managed_project(project_id, user)
+        path = _validate_context_folder_path(path)
+        files = await self.repository.list_context_files_for_update(project.id)
+        folders = await self.repository.list_context_folders(project.id)
+        file_ids = [row.id for row in files if _is_within(row.path, path)]
+        folder_ids = [row.id for row in folders if _is_within(row.path, path)]
+        if not file_ids and not folder_ids:
+            raise NotFoundError("Context folder not found")
+        await self.repository.delete_context_tree(project.id, file_ids, folder_ids)
+        await self._stage_events()
+        return ProjectContextTreeChange(
+            path=path, file_count=len(file_ids), folder_count=len(folder_ids)
+        )
 
     async def delete(self, project_id: UUID, user: UserDB) -> None:
         project = await self.get_or_404(project_id)

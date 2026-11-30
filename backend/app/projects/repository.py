@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import and_, delete, func, or_, update
@@ -6,6 +7,8 @@ from sqlmodel import SQLModel, col, select
 
 from app.projects.models import (
     ProjectContextFileDB,
+    ProjectContextFileKind,
+    ProjectContextFolderDB,
     ProjectDB,
     ProjectFolderDB,
     ProjectTeamDB,
@@ -106,11 +109,19 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         return result.scalar_one_or_none()
 
     async def create_context_file(
-        self, project_id: UUID, path: str, content: str
+        self,
+        project_id: UUID,
+        path: str,
+        content: str,
+        *,
+        kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
+        todo_items: list[dict[str, Any]] | None = None,
     ) -> ProjectContextFileDB:
         row = ProjectContextFileDB(
             project_id=project_id,
             path=path,
+            kind=kind,
+            todo_items=todo_items or [],
             content=content,
         )
         self.db.add(row)
@@ -124,9 +135,12 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         *,
         path: str,
         content: str,
+        todo_items: list[dict[str, Any]] | None = None,
     ) -> ProjectContextFileDB:
         row.path = path
         row.content = content
+        if todo_items is not None:
+            row.todo_items = todo_items
         row.revision += 1
         self.db.add(row)
         await self.db.flush()
@@ -135,6 +149,82 @@ class ProjectRepository(BaseRepository[ProjectDB]):
 
     async def delete_context_file(self, row: ProjectContextFileDB) -> None:
         await self.db.delete(row)
+        await self.db.flush()
+
+    async def list_context_files_for_update(
+        self, project_id: UUID
+    ) -> list[ProjectContextFileDB]:
+        stmt = (
+            select(ProjectContextFileDB)
+            .where(col(ProjectContextFileDB.project_id) == project_id)
+            .order_by(col(ProjectContextFileDB.id))
+            .with_for_update()
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def list_context_folders(
+        self, project_id: UUID
+    ) -> list[ProjectContextFolderDB]:
+        stmt = (
+            select(ProjectContextFolderDB)
+            .where(col(ProjectContextFolderDB.project_id) == project_id)
+            .order_by(col(ProjectContextFolderDB.path), col(ProjectContextFolderDB.id))
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def create_context_folder(
+        self, project_id: UUID, path: str
+    ) -> ProjectContextFolderDB:
+        folder = ProjectContextFolderDB(project_id=project_id, path=path)
+        self.db.add(folder)
+        await self.db.flush()
+        await self.db.refresh(folder)
+        return folder
+
+    async def move_context_tree(
+        self,
+        files: list[ProjectContextFileDB],
+        folders: list[ProjectContextFolderDB],
+        new_paths: dict[UUID, str],
+    ) -> None:
+        """Give every listed file and folder its path from ``new_paths``.
+
+        Two passes through placeholders (absolute, so never a valid stored
+        path), so a move whose new paths overlap the old ones never trips the
+        per-project unique constraints.
+        """
+        for row in [*files, *folders]:
+            row.path = f"/moving/{row.id}"
+            self.db.add(row)
+        await self.db.flush()
+        for row in files:
+            row.path = new_paths[row.id]
+            row.revision += 1
+            self.db.add(row)
+        for folder in folders:
+            folder.path = new_paths[folder.id]
+            self.db.add(folder)
+        await self.db.flush()
+
+    async def delete_context_tree(
+        self, project_id: UUID, file_ids: list[UUID], folder_ids: list[UUID]
+    ) -> None:
+        if file_ids:
+            await self.db.execute(
+                delete(ProjectContextFileDB).where(
+                    col(ProjectContextFileDB.project_id) == project_id,
+                    col(ProjectContextFileDB.id).in_(file_ids),
+                )
+            )
+        if folder_ids:
+            await self.db.execute(
+                delete(ProjectContextFolderDB).where(
+                    col(ProjectContextFolderDB.project_id) == project_id,
+                    col(ProjectContextFolderDB.id).in_(folder_ids),
+                )
+            )
         await self.db.flush()
 
     async def get_folder(self, folder_id: UUID) -> ProjectFolderDB | None:

@@ -13,6 +13,10 @@ from app.projects.schemas import (
     ProjectContextFileResponse,
     ProjectContextFileSummary,
     ProjectContextFileUpdate,
+    ProjectContextFolderCreate,
+    ProjectContextFolderMove,
+    ProjectContextFolderResponse,
+    ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
     ProjectFolderCreate,
@@ -21,6 +25,9 @@ from app.projects.schemas import (
     ProjectFolderSearchResponse,
     ProjectPatch,
     ProjectResponse,
+    ProjectTodoItemCreate,
+    ProjectTodoItemMove,
+    ProjectTodoItemPatch,
     ProjectTreeResponse,
 )
 from app.projects.service import ProjectService, get_project_service
@@ -140,6 +147,61 @@ async def delete_project_context_file(
     await service.delete_context_file(file_id, revision, user)
 
 
+@router.post(
+    "/context-files/{file_id}/todo-items",
+    response_model=ProjectContextFileResponse,
+    status_code=201,
+)
+async def add_project_todo_item(
+    file_id: UUID,
+    data: ProjectTodoItemCreate,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.add_todo_item(file_id, data, user)
+
+
+@router.patch(
+    "/context-files/{file_id}/todo-items/{item_id}",
+    response_model=ProjectContextFileResponse,
+)
+async def update_project_todo_item(
+    file_id: UUID,
+    item_id: str,
+    data: ProjectTodoItemPatch,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.update_todo_item(file_id, item_id, data, user)
+
+
+@router.post(
+    "/context-files/{file_id}/todo-items/{item_id}/move",
+    response_model=ProjectContextFileResponse,
+)
+async def move_project_todo_item(
+    file_id: UUID,
+    item_id: str,
+    data: ProjectTodoItemMove,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.move_todo_item(file_id, item_id, data, user)
+
+
+@router.delete(
+    "/context-files/{file_id}/todo-items/{item_id}",
+    response_model=ProjectContextFileResponse,
+)
+async def delete_project_todo_item(
+    file_id: UUID,
+    item_id: str,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.delete_todo_item(file_id, item_id, user)
+
+
 @router.get("/{project_id}", response_model=ProjectResponse)
 async def get_project(
     project_id: UUID,
@@ -202,6 +264,58 @@ async def create_project_context_file(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextFileResponse:
     return await service.create_context_file(project_id, data, user)
+
+
+@router.get(
+    "/{project_id}/context-folders",
+    response_model=list[ProjectContextFolderResponse],
+)
+async def list_project_context_folders(
+    project_id: UUID,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> list[ProjectContextFolderResponse]:
+    return await service.list_context_folders(project_id, user)
+
+
+@router.post(
+    "/{project_id}/context-folders",
+    response_model=ProjectContextFolderResponse,
+    status_code=201,
+)
+async def create_project_context_folder(
+    project_id: UUID,
+    data: ProjectContextFolderCreate,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFolderResponse:
+    return await service.create_context_folder(project_id, data, user)
+
+
+@router.patch(
+    "/{project_id}/context-folders",
+    response_model=ProjectContextTreeChange,
+)
+async def move_project_context_folder(
+    project_id: UUID,
+    data: ProjectContextFolderMove,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextTreeChange:
+    return await service.move_context_folder(project_id, data, user)
+
+
+@router.delete(
+    "/{project_id}/context-folders",
+    response_model=ProjectContextTreeChange,
+)
+async def delete_project_context_folder(
+    project_id: UUID,
+    path: str = Query(min_length=1, max_length=500),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextTreeChange:
+    return await service.delete_context_folder(project_id, path, user)
 
 
 @router.patch("/{project_id}", response_model=ProjectResponse)

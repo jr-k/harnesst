@@ -116,13 +116,16 @@ const LARGE_VIEWPORT = "(min-width: 1024px)";
 const INFO_PANEL_WIDTH_STORAGE_KEY = "harnesst:project-info-panel-width";
 const INFO_PANEL_MIN_WIDTH = 340;
 const INFO_PANEL_DEFAULT_WIDTH = 470;
+/** Share of the area the panel splits with the project it may take. */
+const INFO_PANEL_MAX_SHARE = 0.9;
 
-function clampInfoPanelWidth(width: number): number {
-	if (typeof window === "undefined") return INFO_PANEL_DEFAULT_WIDTH;
-	return Math.min(
-		Math.max(width, INFO_PANEL_MIN_WIDTH),
-		window.innerWidth * 0.45,
-	);
+function infoPanelMaxWidth(panel: HTMLElement | null): number {
+	const area = panel?.parentElement?.clientWidth ?? window.innerWidth;
+	return Math.max(INFO_PANEL_MIN_WIDTH, area * INFO_PANEL_MAX_SHARE);
+}
+
+function clampInfoPanelWidth(width: number, maxWidth: number): number {
+	return Math.min(Math.max(width, INFO_PANEL_MIN_WIDTH), maxWidth);
 }
 
 function subscribeLargeViewport(onChange: () => void): () => void {
@@ -1011,6 +1014,7 @@ export default function ProjectDetailView({
 	const [infoPanelWidth, setInfoPanelWidth] = useState(
 		INFO_PANEL_DEFAULT_WIDTH,
 	);
+	const [infoPanelMax, setInfoPanelMax] = useState(INFO_PANEL_DEFAULT_WIDTH);
 	const [resizingInfoPanel, setResizingInfoPanel] = useState(false);
 	const infoPanelRef = useRef<HTMLElement>(null);
 	const infoTriggerRef = useRef<HTMLButtonElement>(null);
@@ -1022,7 +1026,9 @@ export default function ProjectDetailView({
 	);
 	const modalInfoOpen = infoOpen && !isLargeViewport;
 	const updateInfoPanelWidth = (width: number) => {
-		const next = clampInfoPanelWidth(width);
+		const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
+		const next = clampInfoPanelWidth(width, maxWidth);
+		setInfoPanelMax(maxWidth);
 		setInfoPanelWidth(next);
 		window.localStorage.setItem(INFO_PANEL_WIDTH_STORAGE_KEY, String(next));
 	};
@@ -1044,13 +1050,17 @@ export default function ProjectDetailView({
 		const stored = Number.parseFloat(
 			window.localStorage.getItem(INFO_PANEL_WIDTH_STORAGE_KEY) ?? "",
 		);
-		if (Number.isFinite(stored)) {
-			queueMicrotask(() => {
-				setInfoPanelWidth(clampInfoPanelWidth(stored));
-			});
-		}
+		queueMicrotask(() => {
+			const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
+			setInfoPanelMax(maxWidth);
+			if (Number.isFinite(stored)) {
+				setInfoPanelWidth(clampInfoPanelWidth(stored, maxWidth));
+			}
+		});
 		const reclamp = () => {
-			setInfoPanelWidth((current) => clampInfoPanelWidth(current));
+			const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
+			setInfoPanelMax(maxWidth);
+			setInfoPanelWidth((current) => clampInfoPanelWidth(current, maxWidth));
 		};
 		window.addEventListener("resize", reclamp);
 		return () => {
@@ -1765,11 +1775,9 @@ export default function ProjectDetailView({
 						style={isLargeViewport ? { width: infoPanelWidth } : undefined}
 						className={cn(
 							"fixed inset-y-0 right-0 z-50 flex w-[min(92vw,600px)] shrink-0 flex-col border-l border-border bg-background shadow-2xl transition-transform duration-200 lg:relative lg:inset-auto lg:z-auto lg:min-w-[340px] lg:translate-x-0 lg:shadow-none",
-							// The resource list keeps room for its rows' actions; past
-							// that the panel yields instead of covering them.
-							view === "split"
-								? "lg:max-w-[min(45vw,calc(100%_-_30rem))]"
-								: "lg:max-w-[min(45vw,calc(100%_-_20rem))]",
+							// Past 90% of the area, or when the split view's tree needs
+							// its room, the panel yields instead of overflowing.
+							"lg:max-w-[90%] lg:shrink",
 							modalInfoOpen ? "translate-x-0" : "translate-x-full",
 						)}
 					>
@@ -1780,7 +1788,7 @@ export default function ProjectDetailView({
 							aria-valuemin={INFO_PANEL_MIN_WIDTH}
 							aria-valuemax={
 								isLargeViewport
-									? Math.round(window.innerWidth * 0.45)
+									? Math.round(infoPanelMax)
 									: INFO_PANEL_DEFAULT_WIDTH
 							}
 							aria-valuenow={Math.round(infoPanelWidth)}
@@ -1790,7 +1798,9 @@ export default function ProjectDetailView({
 								event.currentTarget.setPointerCapture(event.pointerId);
 								infoResizeStart.current = {
 									x: event.clientX,
-									width: infoPanelWidth,
+									width:
+										infoPanelRef.current?.getBoundingClientRect().width ??
+										infoPanelWidth,
 								};
 								setResizingInfoPanel(true);
 							}}
