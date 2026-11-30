@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.11.13](https://github.com/jr-k/harnesst/compare/web-v2026.11.12...web-v2026.11.13) (2026-11-30)
+
+
+### Features
+
+* **projects:** preview and edit modes for project instructions ([#396](https://github.com/jr-k/harnesst/issues/396)) ([df4a7c8](https://github.com/jr-k/harnesst/commit/df4a7c814a271c3e168f2a3b753f4b87835bc7e8))
+
+
+### Bug Fixes
+
+* **projects:** keep the todo input focused and left-align the explorer ([#397](https://github.com/jr-k/harnesst/issues/397)) ([7200cfa](https://github.com/jr-k/harnesst/commit/7200cfa543f5e8a6f44a6d09293624cfa553ef8a))
+
 ## [2026.11.12](https://github.com/jr-k/harnesst/compare/web-v2026.11.11...web-v2026.11.12) (2026-11-30)
 
 
