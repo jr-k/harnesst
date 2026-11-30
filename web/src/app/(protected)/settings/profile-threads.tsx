@@ -43,7 +43,10 @@ import {
 	type SearchSelectOption,
 } from "@/components/ui/search-select";
 import { ThreadSourceBadge } from "@/components/ui/thread-source-badge";
-import { ThreadUnreadBadge } from "@/components/ui/thread-unread-badge";
+import {
+	ThreadAwaitingBadge,
+	ThreadUnreadBadge,
+} from "@/components/ui/thread-unread-badge";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useRowSelection } from "@/hooks/use-row-selection";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -404,6 +407,10 @@ export default function ProfileThreads() {
 								{threadTitle(thread)}
 							</p>
 							{thread.isUnread && <ThreadUnreadBadge />}
+							<ThreadAwaitingBadge
+								threadId={thread.id}
+								lastRunStatus={thread.lastRunStatus}
+							/>
 						</div>
 						<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
 							{thread.agentArchived

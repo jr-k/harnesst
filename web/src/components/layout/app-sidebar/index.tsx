@@ -86,7 +86,10 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
-import { ThreadUnreadBadge } from "@/components/ui/thread-unread-badge";
+import {
+	ThreadAwaitingBadge,
+	ThreadUnreadBadge,
+} from "@/components/ui/thread-unread-badge";
 import {
 	RenameThreadDialog,
 	type RenameThreadTarget,
@@ -925,6 +928,10 @@ export function AppSidebar() {
 																		{title}
 																	</span>
 																	{thread.isUnread && <ThreadUnreadBadge />}
+																	<ThreadAwaitingBadge
+																		threadId={thread.id}
+																		lastRunStatus={thread.lastRunStatus}
+																	/>
 																</div>
 																<div className="flex items-center gap-1.5">
 																	<span className="truncate text-[10.5px] text-sidebar-muted-highlight">

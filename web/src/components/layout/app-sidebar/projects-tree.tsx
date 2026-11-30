@@ -27,7 +27,10 @@ import {
 import { toast } from "sonner";
 
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
-import { ThreadUnreadBadge } from "@/components/ui/thread-unread-badge";
+import {
+	ThreadAwaitingBadge,
+	ThreadUnreadBadge,
+} from "@/components/ui/thread-unread-badge";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
@@ -769,6 +772,10 @@ function ProjectResources({
 							)}
 							<span className="truncate text-sidebar-foreground">{title}</span>
 							{thread.isUnread && <ThreadUnreadBadge />}
+							<ThreadAwaitingBadge
+								threadId={thread.id}
+								lastRunStatus={thread.lastRunStatus}
+							/>
 						</Link>
 						<DropdownMenu
 							side="right"

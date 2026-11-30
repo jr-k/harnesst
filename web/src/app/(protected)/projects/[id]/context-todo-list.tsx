@@ -31,11 +31,24 @@ export interface TodoListItem {
 	status: ProjectTodoStatus;
 	/** Why it was done or abandoned, shown under it as a reply. */
 	comment?: string | null;
+	/** When it was marked done or abandoned. */
+	completedAt?: string | null;
 	/** Added but not saved yet: it has no server id to act on. */
 	pending?: boolean;
 }
 
 const MAX_TODO_TEXT = 2_000;
+
+function formatClosedAt(value: string): string {
+	const date = new Date(value);
+	return date.toLocaleString("en-US", {
+		month: "short",
+		day: "numeric",
+		...(date.getFullYear() !== new Date().getFullYear() && { year: "numeric" }),
+		hour: "numeric",
+		minute: "2-digit",
+	});
+}
 
 interface RowReorder {
 	dragging: boolean;
@@ -202,7 +215,7 @@ function TodoRow({
 			onDrop={reorder?.onDrop}
 			onDragEnd={reorder?.onDragEnd}
 			className={cn(
-				"group flex items-start gap-2.5 rounded-[8px] border border-transparent px-2 py-1.5 transition-colors hover:bg-hover dark:hover:bg-white/5",
+				"group flex flex-wrap items-start gap-x-2.5 rounded-[8px] border border-transparent px-2 py-1.5 transition-colors hover:bg-hover dark:hover:bg-white/5",
 				reorder && canManage && "pl-0.5",
 				item.pending && "opacity-60",
 				reorder?.over && "border-brand/40",
@@ -357,6 +370,18 @@ function TodoRow({
 				>
 					<X className="size-3.5" />
 				</button>
+			)}
+			{item.status !== "open" && item.completedAt && (
+				<time
+					dateTime={item.completedAt}
+					title={new Date(item.completedAt).toLocaleString("en-US", {
+						dateStyle: "medium",
+						timeStyle: "short",
+					})}
+					className="basis-full text-right font-mono text-[9.5px] leading-3 text-faint"
+				>
+					{abandoned ? "Abandoned" : "Done"} {formatClosedAt(item.completedAt)}
+				</time>
 			)}
 		</li>
 	);

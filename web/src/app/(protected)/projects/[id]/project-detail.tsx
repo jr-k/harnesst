@@ -49,7 +49,10 @@ import {
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { EmojiPickerPopover } from "@/components/ui/emoji-picker-popover";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
-import { ThreadUnreadBadge } from "@/components/ui/thread-unread-badge";
+import {
+	ThreadAwaitingBadge,
+	ThreadUnreadBadge,
+} from "@/components/ui/thread-unread-badge";
 import { UsageBadge } from "@/components/usage/usage-badge";
 import { ProjectVisibilityEditor } from "@/components/sharing/project-visibility-editor";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
@@ -573,6 +576,10 @@ function ThreadRow({
 						{title}
 					</span>
 					{thread.isUnread && <ThreadUnreadBadge />}
+					<ThreadAwaitingBadge
+						threadId={thread.id}
+						lastRunStatus={thread.lastRunStatus}
+					/>
 				</span>
 				<span className="mt-0.5 block text-[10.5px] text-meta">
 					{thread.completedAt ? "Completed conversation" : "Conversation"}
@@ -817,6 +824,10 @@ function ProjectTreeNavigation({
 								{title}
 							</span>
 							{thread.isUnread && <ThreadUnreadBadge />}
+							<ThreadAwaitingBadge
+								threadId={thread.id}
+								lastRunStatus={thread.lastRunStatus}
+							/>
 						</Link>
 					</div>
 				</li>
@@ -1596,12 +1607,7 @@ export default function ProjectDetailView({
 											)}
 										</div>
 									</div>
-									<div
-										className={cn(
-											"w-full",
-											view === "split" && "max-w-3xl",
-										)}
-									>
+									<div className="w-full">
 										{view === "split" && (
 											<div className="mb-4 sm:hidden">
 												<label className="text-[11px] font-semibold text-label">

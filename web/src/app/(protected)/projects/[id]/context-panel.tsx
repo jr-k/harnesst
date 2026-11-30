@@ -647,7 +647,10 @@ export function ContextPanel({
 
 	const setTodoStatus = (item: TodoListItem, status: ProjectTodoStatus) => {
 		// Reopening undoes the close, and with it the comment on it.
-		const patch = status === "open" ? { status, comment: null } : { status };
+		const patch =
+			status === "open"
+				? { status, comment: null, completedAt: null }
+				: { status, completedAt: new Date().toISOString() };
 		if (!loaded) {
 			setDraftItems((items) =>
 				items.map((entry) =>
@@ -800,6 +803,7 @@ export function ContextPanel({
 				text: item.text,
 				status: item.status,
 				comment: item.comment,
+				completedAt: item.completedAt,
 				pending: item.id.startsWith(PENDING_PREFIX),
 			}))
 		: draftItems;
