@@ -229,7 +229,7 @@ function TodoRow({
 					title="Drag to reorder. Use Arrow Up or Arrow Down from this handle."
 					aria-label={`Reorder ${item.text}`}
 					onKeyDown={onGripKeyDown}
-					className="-mx-0.5 mt-0.5 flex h-4 w-3.5 shrink-0 cursor-grab items-center justify-center rounded-[4px] text-ghost opacity-0 transition-opacity hover:text-subtle focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 active:cursor-grabbing group-hover:opacity-100 disabled:invisible"
+					className="-mx-0.5 mt-0.5 flex h-4 w-3.5 shrink-0 cursor-grab items-center justify-center rounded-[4px] text-ghost opacity-0 transition-opacity max-md:opacity-100 hover:text-subtle focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 active:cursor-grabbing group-hover:opacity-100 disabled:invisible"
 				>
 					<GripVertical className="size-3.5" />
 				</button>
@@ -337,7 +337,7 @@ function TodoRow({
 					aria-label={`Comment on ${item.text}`}
 					title="Add a comment"
 					onClick={onComposeStart}
-					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
+					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity max-md:opacity-100 hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
 				>
 					<MessageSquarePlus className="size-3.5" />
 				</button>
@@ -352,7 +352,7 @@ function TodoRow({
 					onClick={() => {
 						onStatusChange(abandoned ? "open" : "abandoned");
 					}}
-					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
+					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity max-md:opacity-100 hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
 				>
 					{abandoned ? (
 						<RotateCcw className="size-3.5" />
@@ -366,7 +366,7 @@ function TodoRow({
 					type="button"
 					aria-label={`Delete ${item.text}`}
 					onClick={onDelete}
-					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
+					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity max-md:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
 				>
 					<X className="size-3.5" />
 				</button>
