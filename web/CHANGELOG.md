@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.21](https://github.com/jr-k/harnesst/compare/web-v2026.11.20...web-v2026.11.21) (2026-11-30)
+
+
+### Features
+
+* **projects:** persist context folder collapse state, add collapse all and deep toggle ([#417](https://github.com/jr-k/harnesst/issues/417)) ([70bd0c9](https://github.com/jr-k/harnesst/commit/70bd0c9a6471073dfdfa56aa9eb6af372e39932f))
+
 ## [2026.11.20](https://github.com/jr-k/harnesst/compare/web-v2026.11.19...web-v2026.11.20) (2026-11-30)
 
 
