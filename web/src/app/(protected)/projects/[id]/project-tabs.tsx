@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { CircleAlert } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,7 +13,7 @@ import type { ProjectDetail } from "@/types/projects";
 import { ContextPanel } from "./context-panel";
 import { fieldClass, PanelActions } from "./panel-actions";
 
-type InfoTab = "prompt" | "context";
+export type ProjectTab = "explorer" | "prompt" | "context";
 type DirtyHandler = (dirty: boolean) => void;
 
 function SystemPromptPanel({
@@ -114,7 +114,7 @@ function SystemPromptPanel({
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
-			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
+			<div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col overflow-y-auto px-4 py-5 sm:px-6">
 				{remote && (
 					<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 						<div className="flex items-start gap-2">
@@ -187,9 +187,18 @@ function SystemPromptPanel({
 	);
 }
 
-export function ProjectInfoPanel({ detail }: { detail: ProjectDetail }) {
-	const [tab, setTab] = useState<InfoTab>("prompt");
-	const [dirtyPanels, setDirtyPanels] = useState<Record<InfoTab, boolean>>({
+export function ProjectTabs({
+	detail,
+	tab,
+	onTabChange,
+	explorer,
+}: {
+	detail: ProjectDetail;
+	tab: ProjectTab;
+	onTabChange: (tab: ProjectTab) => void;
+	explorer: ReactNode;
+}) {
+	const [dirtyPanels, setDirtyPanels] = useState({
 		prompt: false,
 		context: false,
 	});
@@ -205,15 +214,30 @@ export function ProjectInfoPanel({ detail }: { detail: ProjectDetail }) {
 	}, []);
 	const isDirty = Object.values(dirtyPanels).some(Boolean);
 	useUnsavedChangesWarning(isDirty);
+	const idPrefix = `project-${detail.id}`;
+
+	// Every tab stays mounted, so switching never drops a draft.
+	const panel = (key: ProjectTab, content: ReactNode) => (
+		<div
+			id={`${idPrefix}-panel-${key}`}
+			role="tabpanel"
+			aria-labelledby={`${idPrefix}-tab-${key}`}
+			hidden={tab !== key}
+			className={cn("flex min-h-0 flex-1 flex-col", tab !== key && "hidden")}
+		>
+			{content}
+		</div>
+	);
 
 	return (
-		<div className="flex h-full min-h-0 flex-col bg-sidebar/35">
-			<div className="border-b border-border px-2 pt-1">
+		<div className="flex min-h-0 flex-1 flex-col">
+			<div className="shrink-0 border-b border-border px-2 sm:px-4">
 				<UnderlineTabs
 					value={tab}
-					onChange={setTab}
-					idPrefix={`project-info-${detail.id}`}
+					onChange={onTabChange}
+					idPrefix={idPrefix}
 					tabs={[
+						{ key: "explorer", label: "Explorer" },
 						{
 							key: "prompt",
 							label: "Instructions",
@@ -228,33 +252,15 @@ export function ProjectInfoPanel({ detail }: { detail: ProjectDetail }) {
 					]}
 				/>
 			</div>
-			<div
-				id={`project-info-${detail.id}-panel-prompt`}
-				role="tabpanel"
-				aria-labelledby={`project-info-${detail.id}-tab-prompt`}
-				hidden={tab !== "prompt"}
-				className={cn(
-					"flex min-h-0 flex-1 flex-col",
-					tab !== "prompt" && "hidden",
-				)}
-			>
-				<SystemPromptPanel
-					detail={detail}
-					onDirtyChange={setPromptDirty}
-				/>
-			</div>
-			<div
-				id={`project-info-${detail.id}-panel-context`}
-				role="tabpanel"
-				aria-labelledby={`project-info-${detail.id}-tab-context`}
-				hidden={tab !== "context"}
-				className={cn(
-					"flex min-h-0 flex-1 flex-col",
-					tab !== "context" && "hidden",
-				)}
-			>
-				<ContextPanel detail={detail} onDirtyChange={setContextDirty} />
-			</div>
+			{panel("explorer", explorer)}
+			{panel(
+				"prompt",
+				<SystemPromptPanel detail={detail} onDirtyChange={setPromptDirty} />,
+			)}
+			{panel(
+				"context",
+				<ContextPanel detail={detail} onDirtyChange={setContextDirty} />,
+			)}
 		</div>
 	);
 }
