@@ -66,7 +66,8 @@ class ProjectRunContext:
                 "`add_project_todo_item`, `update_project_todo_item`, "
                 "`move_project_todo_item` and `delete_project_todo_item` for todo lists (item IDs are in the "
                 "`<!-- id:... -->` comments). A todo item is `open`, `done`, or "
-                "`abandoned` (`- [-]`: considered and deliberately not done).",
+                "`abandoned` (`- [-]`: considered and deliberately not done); a closed "
+                "item may carry a `comment` (the indented `>` line under it).",
             ]
             lines.extend(
                 context_index_line(row.path, row.content, row.kind, row.id)

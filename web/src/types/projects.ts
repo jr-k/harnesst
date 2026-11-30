@@ -75,6 +75,8 @@ export interface ProjectTodoItem {
 	status: ProjectTodoStatus;
 	createdAt: string;
 	completedAt: string | null;
+	/** Why it was done or abandoned; cleared when the item reopens. */
+	comment: string | null;
 }
 
 export interface ProjectContextFileSummary {
@@ -126,6 +128,7 @@ export interface ProjectTodoItemWrite {
 	id?: string;
 	text: string;
 	status?: ProjectTodoStatus;
+	comment?: string | null;
 }
 
 export interface ProjectContextFileCreate {
@@ -150,6 +153,8 @@ export interface ProjectTodoItemMove {
 export interface ProjectTodoItemPatch {
 	text?: string;
 	status?: ProjectTodoStatus;
+	/** null removes it; omitted keeps it. */
+	comment?: string | null;
 }
 
 export interface ProjectWrite {

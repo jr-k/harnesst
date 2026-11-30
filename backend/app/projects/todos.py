@@ -31,6 +31,12 @@ def _clean_text(text: str) -> str:
     return cleaned
 
 
+def _clean_comment(comment: str | None) -> str | None:
+    if comment is None:
+        return None
+    return " ".join(comment.split()) or None
+
+
 def _new_id(taken: set[str]) -> str:
     while (candidate := uuid4().hex[:8]) in taken:
         pass
@@ -58,12 +64,15 @@ def new_items(data: list[ProjectTodoItemCreate]) -> list[ProjectTodoItem]:
 
 def _new_item(data: ProjectTodoItemCreate, taken: set[str]) -> ProjectTodoItem:
     now = _now()
-    return ProjectTodoItem(
-        id=_new_id(taken),
-        text=_clean_text(data.text),
-        status=data.status,
-        created_at=now,
-        completed_at=None if data.status == ProjectTodoStatus.open else now,
+    return _checked(
+        ProjectTodoItem(
+            id=_new_id(taken),
+            text=_clean_text(data.text),
+            status=data.status,
+            created_at=now,
+            completed_at=None if data.status == ProjectTodoStatus.open else now,
+            comment=_clean_comment(data.comment),
+        )
     )
 
 
@@ -79,7 +88,15 @@ def replace_items(
             taken = kept_ids | {item.id for item in items}
             items.append(_new_item(entry, taken))
             continue
-        items.append(_patched(previous, text=entry.text, status=entry.status))
+        items.append(
+            _patched(
+                previous,
+                text=entry.text,
+                status=entry.status,
+                comment=entry.comment,
+                comment_set="comment" in entry.model_fields_set,
+            )
+        )
     return items
 
 
@@ -94,7 +111,13 @@ def update_item(
 ) -> list[ProjectTodoItem]:
     _ensure_exists(current, item_id)
     return [
-        _patched(item, text=data.text, status=data.status)
+        _patched(
+            item,
+            text=data.text,
+            status=data.status,
+            comment=data.comment,
+            comment_set="comment" in data.model_fields_set,
+        )
         if item.id == item_id
         else item
         for item in current
@@ -128,7 +151,12 @@ def _ensure_exists(current: list[ProjectTodoItem], item_id: str) -> None:
 
 
 def _patched(
-    item: ProjectTodoItem, *, text: str | None, status: ProjectTodoStatus | None
+    item: ProjectTodoItem,
+    *,
+    text: str | None,
+    status: ProjectTodoStatus | None,
+    comment: str | None,
+    comment_set: bool,
 ) -> ProjectTodoItem:
     update: dict[str, Any] = {}
     if text is not None:
@@ -136,7 +164,20 @@ def _patched(
     if status is not None and status != item.status:
         update["status"] = status
         update["completed_at"] = None if status == ProjectTodoStatus.open else _now()
-    return item.model_copy(update=update)
+        # The comment speaks to how the item was closed; reopening undoes that.
+        if status == ProjectTodoStatus.open:
+            update["comment"] = None
+    if comment_set:
+        update["comment"] = _clean_comment(comment)
+    return _checked(item.model_copy(update=update))
+
+
+def _checked(item: ProjectTodoItem) -> ProjectTodoItem:
+    if item.comment is not None and item.status == ProjectTodoStatus.open:
+        raise DomainValidationError(
+            "Only a done or abandoned todo item takes a comment"
+        )
+    return item
 
 
 def _render_item(item: ProjectTodoItem) -> str:
@@ -145,7 +186,10 @@ def _render_item(item: ProjectTodoItem) -> str:
     else:
         mark = "x" if item.status == ProjectTodoStatus.done else " "
         line = f"- [{mark}] {item.text}"
-    return f"{line} <!-- id:{item.id} -->"
+    line = f"{line} <!-- id:{item.id} -->"
+    if item.comment:
+        line += f"\n  > {item.comment}"
+    return line
 
 
 def render_markdown(path: str, items: list[ProjectTodoItem]) -> str:
@@ -159,11 +203,12 @@ def render_markdown(path: str, items: list[ProjectTodoItem]) -> str:
     summary = f"Todo list: {done}/{len(items)} done"
     if abandoned:
         summary += f", {abandoned} abandoned"
-    lines = [f"# {title}", "", f"{summary}.", ""]
-    lines.extend(
-        _render_item(item) for item in items if item.status == ProjectTodoStatus.open
-    )
+    open_items = [item for item in items if item.status == ProjectTodoStatus.open]
     closed = [item for item in items if item.status != ProjectTodoStatus.open]
+    lines = [f"# {title}", "", f"{summary}."]
+    if open_items:
+        lines.append("")
+        lines.extend(_render_item(item) for item in open_items)
     if closed:
         lines.extend(["", "## Done and abandoned", ""])
         lines.extend(_render_item(item) for item in closed)

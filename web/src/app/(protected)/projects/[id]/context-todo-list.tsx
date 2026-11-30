@@ -1,12 +1,21 @@
 "use client";
 
-import { type DragEvent, type KeyboardEvent, useState } from "react";
+import {
+	type ComponentProps,
+	type DragEvent,
+	type KeyboardEvent,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
 import {
 	Ban,
 	Check,
 	ChevronDown,
+	CornerDownRight,
 	GripVertical,
 	ListChecks,
+	MessageSquarePlus,
 	Minus,
 	Plus,
 	RotateCcw,
@@ -20,6 +29,8 @@ export interface TodoListItem {
 	id: string;
 	text: string;
 	status: ProjectTodoStatus;
+	/** Why it was done or abandoned, shown under it as a reply. */
+	comment?: string | null;
 	/** Added but not saved yet: it has no server id to act on. */
 	pending?: boolean;
 }
@@ -37,18 +48,124 @@ interface RowReorder {
 	onMoveKey: (direction: -1 | 1) => void;
 }
 
+/** A one-line field that wraps and grows with its text instead of scrolling
+ * sideways. Focuses with the caret at the end when it mounts. Line breaks
+ * become spaces: the server keeps todo text on one Markdown line. */
+function AutosizeTextarea({
+	value,
+	onValueChange,
+	className,
+	...props
+}: Omit<ComponentProps<"textarea">, "value" | "onChange" | "rows"> & {
+	value: string;
+	onValueChange: (value: string) => void;
+}) {
+	const ref = useRef<HTMLTextAreaElement>(null);
+
+	useLayoutEffect(() => {
+		const textarea = ref.current;
+		if (!textarea) return;
+		const fit = () => {
+			textarea.style.height = "0px";
+			textarea.style.height = `${textarea.scrollHeight}px`;
+		};
+		fit();
+		const observer = new ResizeObserver(fit);
+		observer.observe(textarea);
+		return () => {
+			observer.disconnect();
+		};
+	}, [value]);
+
+	useLayoutEffect(() => {
+		const textarea = ref.current;
+		if (!textarea) return;
+		textarea.focus();
+		textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+	}, []);
+
+	return (
+		<textarea
+			ref={ref}
+			rows={1}
+			value={value}
+			onChange={(event) => {
+				onValueChange(event.target.value.replace(/\s*\n\s*/g, " "));
+			}}
+			className={cn("block resize-none overflow-hidden", className)}
+			{...props}
+		/>
+	);
+}
+
+function CommentComposer({
+	initial,
+	onSave,
+	onCancel,
+}: {
+	initial: string;
+	onSave: (comment: string | null) => void;
+	onCancel: () => void;
+}) {
+	const [value, setValue] = useState(initial);
+	// Escape unmounts the input; the blur that may follow must not save.
+	const settled = useRef(false);
+
+	const settle = (save: boolean) => {
+		if (settled.current) return;
+		settled.current = true;
+		if (save) onSave(value.trim() || null);
+		else onCancel();
+	};
+
+	return (
+		<div className="mt-1 flex items-start gap-1.5">
+			<CornerDownRight className="mt-1.5 size-3 shrink-0 text-faint" />
+			<AutosizeTextarea
+				value={value}
+				maxLength={MAX_TODO_TEXT}
+				aria-label="Comment"
+				placeholder="Add a comment (Enter to save, Esc to skip)"
+				onValueChange={setValue}
+				onBlur={() => {
+					settle(true);
+				}}
+				onKeyDown={(event) => {
+					if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+						event.preventDefault();
+						settle(true);
+					}
+					if (event.key === "Escape") {
+						event.preventDefault();
+						settle(false);
+					}
+				}}
+				className="min-w-0 flex-1 rounded-[6px] border border-input bg-card px-1.5 py-[3px] text-[11.5px] leading-4 text-foreground outline-none transition-colors placeholder:text-meta focus:border-brand"
+			/>
+		</div>
+	);
+}
+
 function TodoRow({
 	item,
 	canManage,
 	reorder,
+	composing,
 	onStatusChange,
+	onComposeStart,
+	onComposeEnd,
+	onCommentChange,
 	onEdit,
 	onDelete,
 }: {
 	item: TodoListItem;
 	canManage: boolean;
 	reorder: RowReorder | null;
+	composing: boolean;
 	onStatusChange: (status: ProjectTodoStatus) => void;
+	onComposeStart: () => void;
+	onComposeEnd: () => void;
+	onCommentChange: (comment: string | null) => void;
 	onEdit: (text: string) => void;
 	onDelete: () => void;
 }) {
@@ -56,7 +173,8 @@ function TodoRow({
 	const editable = canManage && !item.pending;
 	const done = item.status === "done";
 	const abandoned = item.status === "abandoned";
-	const draggable = reorder !== null && editable && draft === null;
+	const draggable =
+		reorder !== null && editable && draft === null && !composing;
 
 	const onGripKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
 		if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
@@ -128,48 +246,87 @@ function TodoRow({
 					<Check className="size-3" strokeWidth={3} />
 				)}
 			</button>
-			{draft !== null ? (
-				<input
-					autoFocus
-					value={draft}
-					maxLength={MAX_TODO_TEXT}
-					aria-label="Todo text"
-					onChange={(event) => {
-						setDraft(event.target.value);
-					}}
-					onBlur={commit}
-					onKeyDown={(event) => {
-						if (event.key === "Enter") {
-							event.preventDefault();
-							commit();
-						}
-						if (event.key === "Escape") {
-							event.preventDefault();
-							setDraft(null);
-						}
-					}}
-					className="-my-0.5 min-w-0 flex-1 rounded-[6px] border border-brand bg-card px-1.5 py-0.5 text-[12.5px] leading-5 text-foreground outline-none"
-				/>
-			) : (
+			<div className="min-w-0 flex-1">
+				{draft !== null ? (
+					<AutosizeTextarea
+						value={draft}
+						maxLength={MAX_TODO_TEXT}
+						aria-label="Todo text"
+						onValueChange={setDraft}
+						onBlur={commit}
+						onKeyDown={(event) => {
+							if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+								event.preventDefault();
+								commit();
+							}
+							if (event.key === "Escape") {
+								event.preventDefault();
+								setDraft(null);
+							}
+						}}
+						className="-my-0.5 w-full rounded-[6px] border border-brand bg-card px-1.5 py-0.5 text-[12.5px] leading-5 text-foreground outline-none"
+					/>
+				) : (
+					<button
+						type="button"
+						disabled={!editable}
+						title={editable ? "Edit" : undefined}
+						onClick={() => {
+							setDraft(item.text);
+						}}
+						className={cn(
+							"block w-full cursor-text whitespace-pre-wrap break-words text-left text-[12.5px] leading-5 disabled:cursor-default",
+							item.status === "open" ? "text-foreground" : "text-meta line-through",
+							abandoned && "decoration-meta/60",
+						)}
+					>
+						{item.text}
+						{abandoned && (
+							<span className="ml-1.5 inline-flex rounded-[4px] bg-hover px-1 align-[1px] text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
+								Abandoned
+							</span>
+						)}
+					</button>
+				)}
+				{composing ? (
+					<CommentComposer
+						initial={item.comment ?? ""}
+						onSave={(comment) => {
+							onComposeEnd();
+							if (comment !== (item.comment ?? null)) onCommentChange(comment);
+						}}
+						onCancel={onComposeEnd}
+					/>
+				) : (
+					item.comment && (
+						<button
+							type="button"
+							disabled={!editable}
+							title={editable ? "Edit comment" : undefined}
+							onClick={onComposeStart}
+							className="mt-0.5 flex w-full cursor-text items-start gap-1 text-left text-[11px] leading-4 text-meta transition-colors hover:text-label disabled:cursor-default disabled:hover:text-meta"
+						>
+							<CornerDownRight className="mt-0.5 size-3 shrink-0 text-faint" />
+							<span className="min-w-0 whitespace-pre-wrap break-words">
+								{item.comment}
+							</span>
+						</button>
+					)
+				)}
+			</div>
+			{editable &&
+				draft === null &&
+				!composing &&
+				!item.comment &&
+				item.status !== "open" && (
 				<button
 					type="button"
-					disabled={!editable}
-					title={editable ? "Edit" : undefined}
-					onClick={() => {
-						setDraft(item.text);
-					}}
-					className={cn(
-						"min-w-0 flex-1 cursor-text whitespace-pre-wrap break-words text-left text-[12.5px] leading-5 disabled:cursor-default",
-						item.status === "open" ? "text-foreground" : "text-meta line-through",
-						abandoned && "decoration-meta/60",
-					)}
+					aria-label={`Comment on ${item.text}`}
+					title="Add a comment"
+					onClick={onComposeStart}
+					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
 				>
-					{item.text}
-					{abandoned && (
-						<span className="ml-1.5 inline-flex rounded-[4px] bg-hover px-1 align-[1px] text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
-							Abandoned
-						</span>
-					)}
+					<MessageSquarePlus className="size-3.5" />
 				</button>
 			)}
 			{editable && draft === null && (
@@ -210,6 +367,7 @@ export function TodoList({
 	canManage,
 	onAdd,
 	onStatusChange,
+	onCommentChange,
 	onMove,
 	onEdit,
 	onDelete,
@@ -218,6 +376,8 @@ export function TodoList({
 	canManage: boolean;
 	onAdd: (text: string) => void;
 	onStatusChange: (item: TodoListItem, status: ProjectTodoStatus) => void;
+	/** null removes the comment. */
+	onCommentChange: (item: TodoListItem, comment: string | null) => void;
 	/** Puts `item` right before `beforeId`, or last when it is null. */
 	onMove: (item: TodoListItem, beforeId: string | null) => void;
 	onEdit: (item: TodoListItem, text: string) => void;
@@ -227,12 +387,24 @@ export function TodoList({
 	const [closedOpen, setClosedOpen] = useState(true);
 	const [draggedId, setDraggedId] = useState<string | null>(null);
 	const [overId, setOverId] = useState<string | null>(null);
+	const [commentingId, setCommentingId] = useState<string | null>(null);
 	const openItems = items.filter((item) => item.status === "open");
 	const closedItems = items.filter((item) => item.status !== "open");
 	const done = items.filter((item) => item.status === "done").length;
 	const abandoned = closedItems.length - done;
 	const share = (count: number) =>
 		items.length > 0 ? (count / items.length) * 100 : 0;
+
+	/** Closing an item offers to say how or why, right under it. */
+	const changeStatus = (item: TodoListItem, status: ProjectTodoStatus) => {
+		onStatusChange(item, status);
+		if (status === "open") {
+			setCommentingId((current) => (current === item.id ? null : current));
+			return;
+		}
+		setCommentingId(item.id);
+		setClosedOpen(true);
+	};
 
 	const endDrag = () => {
 		setDraggedId(null);
@@ -297,8 +469,18 @@ export function TodoList({
 				item={item}
 				canManage={canManage}
 				reorder={section.length > 1 ? reorderFor(section, item, index) : null}
+				composing={commentingId === item.id}
 				onStatusChange={(status) => {
-					onStatusChange(item, status);
+					changeStatus(item, status);
+				}}
+				onComposeStart={() => {
+					setCommentingId(item.id);
+				}}
+				onComposeEnd={() => {
+					setCommentingId((current) => (current === item.id ? null : current));
+				}}
+				onCommentChange={(comment) => {
+					onCommentChange(item, comment);
 				}}
 				onEdit={(text) => {
 					onEdit(item, text);

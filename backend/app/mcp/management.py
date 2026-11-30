@@ -630,7 +630,9 @@ def register_management_tools(mcp: MCPServer) -> None:
     ) -> dict[str, Any]:
         """Edit one todo item's text, or set its `status`: `done` when it is
         finished, `abandoned` when it was considered and deliberately dropped,
-        `open` to reopen it.
+        `open` to reopen it. A done or abandoned item can carry a short
+        `comment` saying how or why (shown under it); reopening clears it, and
+        `comment: null` removes it.
 
         Returns the updated list.
         """
