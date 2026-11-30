@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.11](https://github.com/jr-k/harnesst/compare/backend-v2026.11.10...backend-v2026.11.11) (2026-11-30)
+
+
+### Bug Fixes
+
+* **runs:** make Stop cancel the running run reliably ([#408](https://github.com/jr-k/harnesst/issues/408)) ([5649227](https://github.com/jr-k/harnesst/commit/5649227930948ea9335a89314c770fad00720ab0))
+
 ## [2026.11.10](https://github.com/jr-k/harnesst/compare/backend-v2026.11.9...backend-v2026.11.10) (2026-11-30)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.17](https://github.com/jr-k/harnesst/compare/web-v2026.11.16...web-v2026.11.17) (2026-11-30)
+
+
+### Bug Fixes
+
+* **runs:** make Stop cancel the running run reliably ([#408](https://github.com/jr-k/harnesst/issues/408)) ([5649227](https://github.com/jr-k/harnesst/commit/5649227930948ea9335a89314c770fad00720ab0))
+
 ## [2026.11.16](https://github.com/jr-k/harnesst/compare/web-v2026.11.15...web-v2026.11.16) (2026-11-30)
 
 
