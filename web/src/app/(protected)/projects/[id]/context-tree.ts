@@ -57,6 +57,13 @@ export function buildContextTree(
 	return root;
 }
 
+/** Paths of `node`'s descendant folders, `node` itself included unless root. */
+export function contextFolderPaths(node: ContextTreeFolder): string[] {
+	const paths = node.path ? [node.path] : [];
+	for (const child of node.folders) paths.push(...contextFolderPaths(child));
+	return paths;
+}
+
 export function countContextFolder(node: ContextTreeFolder): {
 	files: number;
 	folders: number;

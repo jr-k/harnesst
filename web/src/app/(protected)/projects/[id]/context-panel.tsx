@@ -4,6 +4,8 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import {
 	ChevronDown,
 	ChevronRight,
+	ChevronsDownUp,
+	ChevronsUpDown,
 	CircleAlert,
 	FilePlus2,
 	FileText,
@@ -46,6 +48,7 @@ import {
 	basename,
 	buildContextTree,
 	type ContextTreeFolder,
+	contextFolderPaths,
 	countContextFolder,
 	dirname,
 	isWithin,
@@ -55,6 +58,8 @@ import { fieldClass, PanelActions } from "./panel-actions";
 
 
 const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:project-context-sidebar-width";
+const collapsedStorageKey = (projectId: string) =>
+	`harnesst:project-context-collapsed:${projectId}`;
 const SIDEBAR_MIN_WIDTH = 150;
 const SIDEBAR_DEFAULT_WIDTH = 220;
 const EDITOR_MIN_WIDTH = 220;
@@ -103,7 +108,7 @@ function ContextTreeView({
 	selectedId: string | null;
 	collapsed: Set<string>;
 	canManage: boolean;
-	onToggle: (path: string) => void;
+	onToggle: (folder: ContextTreeFolder, deep: boolean) => void;
 	onSelect: (id: string) => void;
 	onNewFile: (kind: ProjectContextFileKind, folder: string) => void;
 	onNewFolder: (parent: string) => void;
@@ -127,8 +132,8 @@ function ContextTreeView({
 				>
 					<button
 						type="button"
-						onClick={() => {
-							onToggle(folder.path);
+						onClick={(event) => {
+							onToggle(folder, event.metaKey || event.ctrlKey);
 						}}
 						title={folder.path}
 						className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch text-left"
@@ -303,11 +308,14 @@ export function ContextPanel({
 	const [resizing, setResizing] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const resizeStart = useRef<{ x: number; width: number } | null>(null);
+	const collapsedRestored = useRef(false);
 
 	const tree = useMemo(
 		() => buildContextTree(detail.contextFiles, detail.contextFolders),
 		[detail.contextFiles, detail.contextFolders],
 	);
+	const folderPaths = useMemo(() => contextFolderPaths(tree), [tree]);
+	const anyFolderOpen = folderPaths.some((item) => !collapsed.has(item));
 	const creating = selectedId === null && loaded === null;
 	const kind: ProjectContextFileKind = loaded?.kind ?? draftKind;
 	const editorOpen = loaded !== null || (creating && draftOpen);
@@ -332,6 +340,33 @@ export function ContextPanel({
 			});
 		}
 	}, []);
+
+	useEffect(() => {
+		collapsedRestored.current = false;
+		let stored: unknown = [];
+		try {
+			stored = JSON.parse(
+				window.localStorage.getItem(collapsedStorageKey(detail.id)) ?? "[]",
+			);
+		} catch {
+			// A corrupt entry just means every folder starts expanded.
+		}
+		const paths = Array.isArray(stored)
+			? stored.filter((item): item is string => typeof item === "string")
+			: [];
+		queueMicrotask(() => {
+			setCollapsed(new Set(paths));
+			collapsedRestored.current = true;
+		});
+	}, [detail.id]);
+
+	useEffect(() => {
+		if (!collapsedRestored.current) return;
+		window.localStorage.setItem(
+			collapsedStorageKey(detail.id),
+			JSON.stringify([...collapsed]),
+		);
+	}, [collapsed, detail.id]);
 
 	useEffect(() => {
 		if (saving || pendingTodoOps > 0 || !selectedId || !loaded) return;
@@ -818,6 +853,23 @@ export function ContextPanel({
 
 	const filesActions = (
 		<div className="flex items-center gap-0.5">
+			{folderPaths.length > 0 && (
+				<button
+					type="button"
+					aria-label={anyFolderOpen ? "Collapse all folders" : "Expand all folders"}
+					title={anyFolderOpen ? "Collapse all" : "Expand all"}
+					onClick={() => {
+						setCollapsed(anyFolderOpen ? new Set(folderPaths) : new Set());
+					}}
+					className={menuButtonClass}
+				>
+					{anyFolderOpen ? (
+						<ChevronsDownUp className="size-3.5" />
+					) : (
+						<ChevronsUpDown className="size-3.5" />
+					)}
+				</button>
+			)}
 			<button
 				type="button"
 				aria-label="Refresh context"
@@ -896,11 +948,15 @@ export function ContextPanel({
 			selectedId={selectedId}
 			collapsed={collapsed}
 			canManage={detail.canManage}
-			onToggle={(folderPath) => {
+			onToggle={(folder, deep) => {
 				setCollapsed((current) => {
 					const next = new Set(current);
-					if (next.has(folderPath)) next.delete(folderPath);
-					else next.add(folderPath);
+					const collapse = !current.has(folder.path);
+					const paths = deep ? contextFolderPaths(folder) : [folder.path];
+					for (const item of paths) {
+						if (collapse) next.add(item);
+						else next.delete(item);
+					}
 					return next;
 				});
 			}}
