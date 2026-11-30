@@ -7,7 +7,6 @@ import {
 	useMemo,
 	useRef,
 	useState,
-	useSyncExternalStore,
 } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,7 +19,6 @@ import {
 	Folder,
 	FolderInput,
 	FolderPlus,
-	Info,
 	ListTree,
 	Loader2,
 	Mail,
@@ -28,19 +26,16 @@ import {
 	MessageSquare,
 	MoreHorizontal,
 	MoreVertical,
-	PanelRight,
 	Pencil,
 	Search,
 	SquarePen,
 	Eraser,
 	Trash2,
 	Undo2,
-	X,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import {
-	HeaderButton,
 	HeaderReadOnly,
 	SubpageHeader,
 } from "@/components/layout/subpage-header";
@@ -100,7 +95,7 @@ import type {
 	ProjectThread,
 	ProjectTrigger,
 } from "@/types/projects";
-import { ProjectInfoPanel } from "./project-info-panel";
+import { type ProjectTab, ProjectTabs } from "./project-tabs";
 
 type ProjectView = "directory" | "split";
 
@@ -109,36 +104,12 @@ type FolderDialogState = {
 	parentId: string | null;
 } | null;
 
+// v2: every visit used to save the old "directory" default, which would
+// otherwise keep hiding the tree now that it is the default.
 const viewStorageKey = (workspaceId: string, projectId: string) =>
-	`harnesst:project-view:${workspaceId}:${projectId}`;
+	`harnesst:project-view:v2:${workspaceId}:${projectId}`;
 
-const LARGE_VIEWPORT = "(min-width: 1024px)";
-const INFO_PANEL_WIDTH_STORAGE_KEY = "harnesst:project-info-panel-width";
-const INFO_PANEL_MIN_WIDTH = 340;
-const INFO_PANEL_DEFAULT_WIDTH = 470;
-/** Share of the area the panel splits with the project it may take. */
-const INFO_PANEL_MAX_SHARE = 0.9;
-
-function infoPanelMaxWidth(panel: HTMLElement | null): number {
-	const area = panel?.parentElement?.clientWidth ?? window.innerWidth;
-	return Math.max(INFO_PANEL_MIN_WIDTH, area * INFO_PANEL_MAX_SHARE);
-}
-
-function clampInfoPanelWidth(width: number, maxWidth: number): number {
-	return Math.min(Math.max(width, INFO_PANEL_MIN_WIDTH), maxWidth);
-}
-
-function subscribeLargeViewport(onChange: () => void): () => void {
-	const media = window.matchMedia(LARGE_VIEWPORT);
-	media.addEventListener("change", onChange);
-	return () => {
-		media.removeEventListener("change", onChange);
-	};
-}
-
-function largeViewportSnapshot(): boolean {
-	return window.matchMedia(LARGE_VIEWPORT).matches;
-}
+const PROJECT_TABS: ProjectTab[] = ["explorer", "prompt", "context"];
 
 function titleOf(thread: ProjectThread): string {
 	return thread.title?.trim() || "Untitled conversation";
@@ -992,15 +963,18 @@ export default function ProjectDetailView({
 			: null;
 	const requestedView = searchParams.get("view");
 	const [storedView, setStoredView] = useState<ProjectView>(
-		requestedView === "split" ? "split" : "directory",
+		requestedView === "directory" ? "directory" : "split",
 	);
+	const requestedTab = searchParams.get("tab");
+	const tab: ProjectTab = PROJECT_TABS.includes(requestedTab as ProjectTab)
+		? (requestedTab as ProjectTab)
+		: "explorer";
 	const view: ProjectView =
 		requestedView === "directory" || requestedView === "split"
 			? requestedView
 			: storedView;
 	const [query, setQuery] = useState("");
 	const [expanded, setExpanded] = useState<Set<string>>(new Set());
-	const [infoOpen, setInfoOpen] = useState(false);
 	const [folderDialog, setFolderDialog] = useState<FolderDialogState>(null);
 	const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 	// Set when deleting one conversation from its menu instead of the selection.
@@ -1011,28 +985,6 @@ export default function ProjectDetailView({
 		useState<RenameThreadTarget | null>(null);
 	const [movingTrigger, setMovingTrigger] =
 		useState<TriggerPlacementTarget | null>(null);
-	const [infoPanelWidth, setInfoPanelWidth] = useState(
-		INFO_PANEL_DEFAULT_WIDTH,
-	);
-	const [infoPanelMax, setInfoPanelMax] = useState(INFO_PANEL_DEFAULT_WIDTH);
-	const [resizingInfoPanel, setResizingInfoPanel] = useState(false);
-	const infoPanelRef = useRef<HTMLElement>(null);
-	const infoTriggerRef = useRef<HTMLButtonElement>(null);
-	const infoResizeStart = useRef<{ x: number; width: number } | null>(null);
-	const isLargeViewport = useSyncExternalStore(
-		subscribeLargeViewport,
-		largeViewportSnapshot,
-		() => false,
-	);
-	const modalInfoOpen = infoOpen && !isLargeViewport;
-	const updateInfoPanelWidth = (width: number) => {
-		const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
-		const next = clampInfoPanelWidth(width, maxWidth);
-		setInfoPanelMax(maxWidth);
-		setInfoPanelWidth(next);
-		window.localStorage.setItem(INFO_PANEL_WIDTH_STORAGE_KEY, String(next));
-	};
-
 	useEffect(() => {
 		setProjectDetail(initialDetail);
 		mountProjectDetail(initialDetail.id);
@@ -1047,86 +999,6 @@ export default function ProjectDetailView({
 	]);
 
 	useEffect(() => {
-		const stored = Number.parseFloat(
-			window.localStorage.getItem(INFO_PANEL_WIDTH_STORAGE_KEY) ?? "",
-		);
-		queueMicrotask(() => {
-			const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
-			setInfoPanelMax(maxWidth);
-			if (Number.isFinite(stored)) {
-				setInfoPanelWidth(clampInfoPanelWidth(stored, maxWidth));
-			}
-		});
-		const reclamp = () => {
-			const maxWidth = infoPanelMaxWidth(infoPanelRef.current);
-			setInfoPanelMax(maxWidth);
-			setInfoPanelWidth((current) => clampInfoPanelWidth(current, maxWidth));
-		};
-		window.addEventListener("resize", reclamp);
-		return () => {
-			window.removeEventListener("resize", reclamp);
-		};
-	}, []);
-
-	useEffect(() => {
-		if (!modalInfoOpen) return;
-		const panel = infoPanelRef.current;
-		const trigger = infoTriggerRef.current;
-		const focusableSelector = [
-			"a[href]",
-			"button:not([disabled])",
-			"input:not([disabled])",
-			"textarea:not([disabled])",
-			"select:not([disabled])",
-			'[tabindex]:not([tabindex="-1"])',
-		].join(",");
-		const focusable = () =>
-			Array.from(
-				panel?.querySelectorAll<HTMLElement>(focusableSelector) ?? [],
-			).filter(
-				(element) =>
-					!element.hasAttribute("hidden") && element.offsetParent !== null,
-			);
-		const closeButton = panel?.querySelector<HTMLButtonElement>(
-			'button[aria-label="Close project info"]',
-		);
-		closeButton?.focus();
-		const handleDialogKey = (event: KeyboardEvent) => {
-			if (event.key === "Escape") {
-				event.preventDefault();
-				setInfoOpen(false);
-				return;
-			}
-			if (event.key !== "Tab") return;
-			const elements = focusable();
-			if (elements.length === 0) {
-				event.preventDefault();
-				return;
-			}
-			const first = elements[0];
-			const last = elements.at(-1);
-			const active = document.activeElement;
-			if (event.shiftKey && (active === first || !panel?.contains(active))) {
-				event.preventDefault();
-				last?.focus();
-			} else if (
-				!event.shiftKey &&
-				(active === last || !panel?.contains(active))
-			) {
-				event.preventDefault();
-				first?.focus();
-			}
-		};
-		window.addEventListener("keydown", handleDialogKey);
-		return () => {
-			window.removeEventListener("keydown", handleDialogKey);
-			if (!largeViewportSnapshot() && trigger && document.contains(trigger)) {
-				trigger.focus();
-			}
-		};
-	}, [modalInfoOpen]);
-
-	useEffect(() => {
 		if (requestedView === "directory" || requestedView === "split") {
 			window.localStorage.setItem(
 				viewStorageKey(workspaceId, detail.id),
@@ -1137,7 +1009,7 @@ export default function ProjectDetailView({
 		const stored = window.localStorage.getItem(
 			viewStorageKey(workspaceId, detail.id),
 		);
-		const next = stored === "split" ? "split" : "directory";
+		const next = stored === "directory" ? "directory" : "split";
 		const params = new URLSearchParams(searchParams.toString());
 		params.set("view", next);
 		queueMicrotask(() => {
@@ -1168,6 +1040,13 @@ export default function ProjectDetailView({
 			else params.delete("folder");
 		}
 		if (updates.view) params.set("view", updates.view);
+		router.replace(`?${params.toString()}`, { scroll: false });
+	};
+
+	const setTab = (next: ProjectTab) => {
+		const params = new URLSearchParams(searchParams.toString());
+		if (next === "explorer") params.delete("tab");
+		else params.set("tab", next);
 		router.replace(`?${params.toString()}`, { scroll: false });
 	};
 
@@ -1513,361 +1392,234 @@ export default function ProjectDetailView({
 				className={cn(
 					"flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300",
 					accessLost && "invisible",
-					resizingInfoPanel && "select-none",
 				)}
 			>
-				<div className="contents" inert={modalInfoOpen}>
-					<SubpageHeader
-						trail={[
-							{ label: "workspace", href: "/" },
-							{ label: "projects" },
-							{
-								label: detail.emoji
-									? `${detail.emoji} ${detail.name}`
-									: detail.name,
-								href: selectedFolderId ? folderHref(null) : undefined,
-							},
-							...breadcrumbs.map((folder) => ({
-								label: folder.name,
-								href:
-									folder.id === selectedFolderId
-										? undefined
-										: folderHref(folder.id),
-							})),
-						]}
-					>
-						<UsageBadge
-							dimension="project"
-							id={detail.id}
-							title={detail.name}
-							variant="header"
-							className="hidden lg:flex"
-						/>
-						<HeaderButton
-							ref={infoTriggerRef}
-							className="lg:hidden"
-							aria-haspopup="dialog"
-							aria-expanded={modalInfoOpen}
-							aria-controls="project-info-dialog"
-							onClick={() => {
-								setInfoOpen(true);
-							}}
-						>
-							<PanelRight className="size-3.5" />
-							Info
-						</HeaderButton>
-						{detail.canManage ? (
-							<DropdownMenu
-								items={[
-									{
-										label: "Delete project",
-										icon: <Trash2 />,
-										destructive: true,
-										onClick: () => {
-											void removeProject();
-										},
-									},
-								]}
-							/>
-						) : (
-							<HeaderReadOnly title="You can view this project but cannot change it." />
-						)}
-					</SubpageHeader>
-				</div>
-
-				<div className="flex min-h-0 flex-1 overflow-hidden">
-					<div inert={modalInfoOpen} className="flex min-w-0 flex-1 flex-col">
-						<div className="border-b border-border px-4 py-3 sm:px-6">
-							<div className="flex items-center gap-2">
-								<div className="relative min-w-0 flex-1">
-									<Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-meta" />
-									<input
-										value={query}
-										onChange={(event) => {
-											setQuery(event.target.value);
-										}}
-										placeholder="Search folders, conversations, and triggers"
-										className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
-									/>
-								</div>
-								<ProjectViewToggle value={view} onChange={setView} />
-								<DropdownMenu
-									trigger={
-										<button
-											type="button"
-											aria-label="Create project resource"
-											className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
-										>
-											<SquarePen className="size-3.5" />
-											<span className="hidden sm:inline">New</span>
-										</button>
-									}
-									items={[
-										{
-											label: "New conversation",
-											icon: <SquarePen />,
-											onClick: () => {
-												startConversation(selectedFolderId);
-											},
-										},
-										...(detail.canManage
-											? [
-													{
-														label: "New folder",
-														icon: <FolderPlus />,
-														onClick: () => {
-															setFolderDialog({
-																folder: null,
-																parentId: selectedFolderId,
-															});
-														},
-													},
-												]
-											: []),
-									]}
-								/>
-							</div>
-						</div>
-
-						<div className="flex min-h-0 flex-1">
-							{view === "split" && (
-								<aside className="hidden w-56 shrink-0 overflow-y-auto border-r border-border bg-sidebar/30 p-3 sm:block">
-									<ProjectTreeNavigation
-										detail={detail}
-										selectedFolderId={selectedFolderId}
-										expanded={effectiveExpanded}
-										onSelect={(id) => {
-											updateQuery({ folder: id });
-										}}
-										onToggle={(id) => {
-											setExpanded((current) => {
-												const next = new Set(current);
-												if (next.has(id)) next.delete(id);
-												else next.add(id);
-												return next;
-											});
-										}}
-										onToggleCompletion={(thread) => {
-											void toggleCompletion(thread);
-										}}
-									/>
-								</aside>
-							)}
-							<main className="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
-								<div className="mb-4 flex w-full items-end justify-between gap-3">
-									<div className="min-w-0 flex-1">
-										{selectedFolderId === null ? (
-											<ProjectIdentityHeading project={detail} />
-										) : (
-											<h1 className="truncate font-display text-[20px] font-semibold text-foreground">
-												{normalized.foldersById.get(selectedFolderId)?.name}
-											</h1>
-										)}
-										<p className="mt-1 text-[11px] text-meta">
-											{needle
-												? `${searchFolders.length + searchThreads.length + searchTriggers.length} search results`
-												: `${folders.length} folders / ${threads.length} conversations / ${triggers.length} triggers`}
-										</p>
-										{selectedFolderId === null && (
-											<>
-												<ProjectDescription project={detail} />
-												{detail.canManage && (
-													<div className="mt-1">
-														<ProjectVisibilityEditor project={detail} />
-													</div>
-												)}
-											</>
-										)}
-									</div>
-								</div>
-								<div
-									className={cn(
-										"w-full",
-										view === "split" && "mx-auto max-w-3xl",
-									)}
-								>
-									{view === "split" && (
-										<div className="mb-4 sm:hidden">
-											<label className="text-[11px] font-semibold text-label">
-												Folder
-												<select
-													value={selectedFolderId ?? ""}
-													onChange={(event) => {
-														updateQuery({ folder: event.target.value || null });
-													}}
-													className="mt-1.5 h-9 w-full rounded-[8px] border border-input bg-card px-3 text-[12px] text-foreground outline-none focus:border-brand"
-												>
-													<option value="">Project root</option>
-													{detail.folders.map((folder) => (
-														<option key={folder.id} value={folder.id}>
-															{getProjectFolderAncestors(
-																folder.id,
-																normalized.foldersById,
-															)
-																.map((item) => item.name)
-																.join(" / ")}
-														</option>
-													))}
-												</select>
-											</label>
-										</div>
-									)}
-									{selectableThreadIds.length > 0 && (
-										<BulkActionBar
-											selectedCount={selection.selectedCount}
-											totalCount={selectableThreadIds.length}
-											allSelected={selection.allSelected}
-											someSelected={selection.someSelected}
-											onToggleAll={selection.toggleAll}
-											onClear={selection.clear}
-											menu={
-												bulkThreads.length > 0 && (
-													<ThreadBulkMenu
-														threads={bulkThreads}
-														trigger={
-															<button
-																type="button"
-																title="Bulk options"
-																aria-label={`Bulk options for ${bulkThreads.length} selected conversation${
-																	bulkThreads.length === 1 ? "" : "s"
-																}`}
-																className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
-															>
-																<MoreHorizontal className="size-3.5" />
-															</button>
-														}
-														onUpdated={() => {
-															void refreshDetail(detail.id);
-														}}
-													/>
-												)
-											}
-											actions={bulkActions}
-											showWhenEmpty
-										/>
-									)}
-									{resourceList}
-								</div>
-							</main>
-						</div>
-					</div>
-
-					<button
-						type="button"
-						aria-label="Close project info"
-						tabIndex={modalInfoOpen ? 0 : -1}
-						onClick={() => {
-							setInfoOpen(false);
-						}}
-						className={cn(
-							"fixed inset-0 z-40 bg-black/35 transition-opacity lg:hidden",
-							modalInfoOpen ? "opacity-100" : "pointer-events-none opacity-0",
-						)}
+				<SubpageHeader
+					trail={[
+						{ label: "workspace", href: "/" },
+						{ label: "projects" },
+						{
+							label: detail.emoji
+								? `${detail.emoji} ${detail.name}`
+								: detail.name,
+							href: selectedFolderId ? folderHref(null) : undefined,
+						},
+						...breadcrumbs.map((folder) => ({
+							label: folder.name,
+							href:
+								folder.id === selectedFolderId
+									? undefined
+									: folderHref(folder.id),
+						})),
+					]}
+				>
+					<UsageBadge
+						dimension="project"
+						id={detail.id}
+						title={detail.name}
+						variant="header"
+						className="hidden lg:flex"
 					/>
-					<aside
-						ref={infoPanelRef}
-						id="project-info-dialog"
-						role={isLargeViewport ? undefined : "dialog"}
-						aria-modal={isLargeViewport ? undefined : true}
-						aria-label="Project info"
-						aria-hidden={!isLargeViewport && !modalInfoOpen}
-						inert={!isLargeViewport && !modalInfoOpen}
-						style={isLargeViewport ? { width: infoPanelWidth } : undefined}
-						className={cn(
-							"fixed inset-y-0 right-0 z-50 flex w-[min(92vw,600px)] shrink-0 flex-col border-l border-border bg-background shadow-2xl transition-transform duration-200 lg:relative lg:inset-auto lg:z-auto lg:min-w-[340px] lg:translate-x-0 lg:shadow-none",
-							// Past 90% of the area, or when the split view's tree needs
-							// its room, the panel yields instead of overflowing.
-							"lg:max-w-[90%] lg:shrink",
-							modalInfoOpen ? "translate-x-0" : "translate-x-full",
-						)}
-					>
-						<div
-							role="separator"
-							aria-label="Resize project info panel"
-							aria-orientation="vertical"
-							aria-valuemin={INFO_PANEL_MIN_WIDTH}
-							aria-valuemax={
-								isLargeViewport
-									? Math.round(infoPanelMax)
-									: INFO_PANEL_DEFAULT_WIDTH
-							}
-							aria-valuenow={Math.round(infoPanelWidth)}
-							tabIndex={0}
-							onPointerDown={(event) => {
-								if (event.button !== 0) return;
-								event.currentTarget.setPointerCapture(event.pointerId);
-								infoResizeStart.current = {
-									x: event.clientX,
-									width:
-										infoPanelRef.current?.getBoundingClientRect().width ??
-										infoPanelWidth,
-								};
-								setResizingInfoPanel(true);
-							}}
-							onPointerMove={(event) => {
-								if (!infoResizeStart.current) return;
-								updateInfoPanelWidth(
-									infoResizeStart.current.width +
-										infoResizeStart.current.x -
-										event.clientX,
-								);
-							}}
-							onPointerUp={(event) => {
-								if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-									event.currentTarget.releasePointerCapture(event.pointerId);
-								}
-								infoResizeStart.current = null;
-								setResizingInfoPanel(false);
-							}}
-							onPointerCancel={() => {
-								infoResizeStart.current = null;
-								setResizingInfoPanel(false);
-							}}
-							onLostPointerCapture={() => {
-								infoResizeStart.current = null;
-								setResizingInfoPanel(false);
-							}}
-							onKeyDown={(event) => {
-								if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-									return;
-								}
-								event.preventDefault();
-								updateInfoPanelWidth(
-									infoPanelWidth + (event.key === "ArrowLeft" ? 8 : -8),
-								);
-							}}
-							className={cn(
-								"group absolute inset-y-0 left-[-4px] z-10 hidden w-2 cursor-col-resize touch-none outline-none lg:block",
-								"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-hover focus-visible:after:bg-primary",
-								resizingInfoPanel && "after:bg-primary",
-							)}
+					{detail.canManage ? (
+						<DropdownMenu
+							items={[
+								{
+									label: "Delete project",
+									icon: <Trash2 />,
+									destructive: true,
+									onClick: () => {
+										void removeProject();
+									},
+								},
+							]}
 						/>
-						<div className="flex h-[52px] shrink-0 items-center gap-2 border-b border-border px-4 lg:hidden">
-							<Info className="size-4 text-brand" />
-							<div className="min-w-0">
-								<p className="text-[13px] font-semibold text-foreground">
-									Project info
-								</p>
-								<p className="truncate text-[10.5px] text-meta">
-									Instructions and context files
-								</p>
+					) : (
+						<HeaderReadOnly title="You can view this project but cannot change it." />
+					)}
+				</SubpageHeader>
+
+				<ProjectTabs
+					detail={detail}
+					tab={tab}
+					onTabChange={setTab}
+					explorer={
+						<div className="flex min-h-0 min-w-0 flex-1 flex-col">
+							<div className="border-b border-border px-4 py-3 sm:px-6">
+								<div className="flex items-center gap-2">
+									<div className="relative min-w-0 flex-1">
+										<Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-meta" />
+										<input
+											value={query}
+											onChange={(event) => {
+												setQuery(event.target.value);
+											}}
+											placeholder="Search folders, conversations, and triggers"
+											className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
+										/>
+									</div>
+									<ProjectViewToggle value={view} onChange={setView} />
+									<DropdownMenu
+										trigger={
+											<button
+												type="button"
+												aria-label="Create project resource"
+												className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+											>
+												<SquarePen className="size-3.5" />
+												<span className="hidden sm:inline">New</span>
+											</button>
+										}
+										items={[
+											{
+												label: "New conversation",
+												icon: <SquarePen />,
+												onClick: () => {
+													startConversation(selectedFolderId);
+												},
+											},
+											...(detail.canManage
+												? [
+														{
+															label: "New folder",
+															icon: <FolderPlus />,
+															onClick: () => {
+																setFolderDialog({
+																	folder: null,
+																	parentId: selectedFolderId,
+																});
+															},
+														},
+													]
+												: []),
+										]}
+									/>
+								</div>
 							</div>
-							<button
-								type="button"
-								aria-label="Close project info"
-								onClick={() => {
-									setInfoOpen(false);
-								}}
-								className="ml-auto flex size-8 cursor-pointer items-center justify-center rounded-[7px] text-meta hover:bg-hover hover:text-foreground dark:hover:bg-white/10"
-							>
-								<X className="size-4" />
-							</button>
+
+							<div className="flex min-h-0 flex-1">
+								{view === "split" && (
+									<aside className="hidden w-56 shrink-0 overflow-y-auto border-r border-border bg-sidebar/30 p-3 sm:block">
+										<ProjectTreeNavigation
+											detail={detail}
+											selectedFolderId={selectedFolderId}
+											expanded={effectiveExpanded}
+											onSelect={(id) => {
+												updateQuery({ folder: id });
+											}}
+											onToggle={(id) => {
+												setExpanded((current) => {
+													const next = new Set(current);
+													if (next.has(id)) next.delete(id);
+													else next.add(id);
+													return next;
+												});
+											}}
+											onToggleCompletion={(thread) => {
+												void toggleCompletion(thread);
+											}}
+										/>
+									</aside>
+								)}
+								<main className="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+									<div className="mb-4 flex w-full items-end justify-between gap-3">
+										<div className="min-w-0 flex-1">
+											{selectedFolderId === null ? (
+												<ProjectIdentityHeading project={detail} />
+											) : (
+												<h1 className="truncate font-display text-[20px] font-semibold text-foreground">
+													{normalized.foldersById.get(selectedFolderId)?.name}
+												</h1>
+											)}
+											<p className="mt-1 text-[11px] text-meta">
+												{needle
+													? `${searchFolders.length + searchThreads.length + searchTriggers.length} search results`
+													: `${folders.length} folders / ${threads.length} conversations / ${triggers.length} triggers`}
+											</p>
+											{selectedFolderId === null && (
+												<>
+													<ProjectDescription project={detail} />
+													{detail.canManage && (
+														<div className="mt-1">
+															<ProjectVisibilityEditor project={detail} />
+														</div>
+													)}
+												</>
+											)}
+										</div>
+									</div>
+									<div
+										className={cn(
+											"w-full",
+											view === "split" && "mx-auto max-w-3xl",
+										)}
+									>
+										{view === "split" && (
+											<div className="mb-4 sm:hidden">
+												<label className="text-[11px] font-semibold text-label">
+													Folder
+													<select
+														value={selectedFolderId ?? ""}
+														onChange={(event) => {
+															updateQuery({ folder: event.target.value || null });
+														}}
+														className="mt-1.5 h-9 w-full rounded-[8px] border border-input bg-card px-3 text-[12px] text-foreground outline-none focus:border-brand"
+													>
+														<option value="">Project root</option>
+														{detail.folders.map((folder) => (
+															<option key={folder.id} value={folder.id}>
+																{getProjectFolderAncestors(
+																	folder.id,
+																	normalized.foldersById,
+																)
+																	.map((item) => item.name)
+																	.join(" / ")}
+															</option>
+														))}
+													</select>
+												</label>
+											</div>
+										)}
+										{selectableThreadIds.length > 0 && (
+											<BulkActionBar
+												selectedCount={selection.selectedCount}
+												totalCount={selectableThreadIds.length}
+												allSelected={selection.allSelected}
+												someSelected={selection.someSelected}
+												onToggleAll={selection.toggleAll}
+												onClear={selection.clear}
+												menu={
+													bulkThreads.length > 0 && (
+														<ThreadBulkMenu
+															threads={bulkThreads}
+															trigger={
+																<button
+																	type="button"
+																	title="Bulk options"
+																	aria-label={`Bulk options for ${bulkThreads.length} selected conversation${
+																		bulkThreads.length === 1 ? "" : "s"
+																	}`}
+																	className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
+																>
+																	<MoreHorizontal className="size-3.5" />
+																</button>
+															}
+															onUpdated={() => {
+																void refreshDetail(detail.id);
+															}}
+														/>
+													)
+												}
+												actions={bulkActions}
+												showWhenEmpty
+											/>
+										)}
+										{resourceList}
+									</div>
+								</main>
+							</div>
 						</div>
-						<div className="min-h-0 flex-1">
-							<ProjectInfoPanel detail={detail} />
-						</div>
-					</aside>
-				</div>
+					}
+				/>
 				<FolderDialog
 					open={folderDialog !== null}
 					onOpenChange={(open) => {
