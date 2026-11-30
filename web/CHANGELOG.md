@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.11](https://github.com/jr-k/harnesst/compare/web-v2026.11.10...web-v2026.11.11) (2026-11-30)
+
+
+### Features
+
+* **notifications:** always notify when a run waits for approval ([#390](https://github.com/jr-k/harnesst/issues/390)) ([a9574cf](https://github.com/jr-k/harnesst/commit/a9574cfd5c427182e964065a4f8ab15a06207b72))
+* **projects:** context folders, markdown preview and todo lists ([#391](https://github.com/jr-k/harnesst/issues/391)) ([d708f3a](https://github.com/jr-k/harnesst/commit/d708f3a5421a2e083da0b9ae2cce59b1b65fda14))
+
 ## [2026.11.10](https://github.com/jr-k/harnesst/compare/web-v2026.11.9...web-v2026.11.10) (2026-11-29)
 
 
