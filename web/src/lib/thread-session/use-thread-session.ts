@@ -78,6 +78,7 @@ export type ThreadSessionTransport = {
   fetch?: typeof fetch;
   readThread: (threadId: string) => Promise<ThreadRead>;
   listThreadRuns: (threadId: string) => Promise<Run[]>;
+  cancelRun?: (threadId: string, runId: string) => Promise<unknown>;
   getActiveRun?: (threadId: string) => Promise<Run | null>;
   retryFailedRun?: (threadId: string) => Promise<Run>;
   attachFile?: (
@@ -95,6 +96,7 @@ export type ThreadSessionTransport = {
 export const defaultTransport: ThreadSessionTransport = {
   readThread: threadsApi.readThread,
   listThreadRuns: threadsApi.listThreadRuns,
+  cancelRun: threadsApi.cancelThreadRun,
   getActiveRun: threadsApi.getActiveRun,
   retryFailedRun: threadsApi.retryFailedRun,
   attachFile: async (threadId, file, filename) => {
@@ -780,9 +782,22 @@ export function useThreadSession({
       () => null,
     );
 
+    // The SDK only cancels a run whose id it saw start, and swallows a failed
+    // cancel: a run joined after a reload or resumed from an approval would
+    // keep going. Cancel the server's running run directly as well.
+    const serverCancel = activeRun.then(async (run) => {
+      if (run == null || transport.cancelRun == null) return;
+      try {
+        await transport.cancelRun(threadId, run.id);
+      } catch (error) {
+        console.error("Could not cancel the run:", error);
+      }
+    });
+
     void (async () => {
       try {
         await streamController.stop();
+        await serverCancel;
         const stoppedRun = await activeRun;
         if (stoppedRun != null) {
           const deadline = Date.now() + STOP_SETTLE_TIMEOUT_MS;

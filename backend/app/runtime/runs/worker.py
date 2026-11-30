@@ -54,6 +54,28 @@ async def _cancel(task: asyncio.Task) -> None:
         await task
 
 
+async def _abandon(task: asyncio.Task, *, grace: float) -> bool:
+    """Cancel a task and wait at most `grace` seconds for it to unwind.
+
+    Returns False when the task is still unwinding past the grace window; it is
+    left to finish on its own, its outcome logged instead of awaited."""
+    task.cancel()
+    done, _ = await asyncio.wait({task}, timeout=grace)
+    if done:
+        with suppress(asyncio.CancelledError, Exception):
+            task.result()
+        return True
+    task.add_done_callback(_log_abandoned)
+    return False
+
+
+def _log_abandoned(task: asyncio.Task) -> None:
+    if task.cancelled():
+        return
+    if (exc := task.exception()) is not None:
+        logger.warning("Abandoned run stream ended with %r", exc)
+
+
 class RunWorker:
     """Executes a single claimed run end to end."""
 
@@ -158,7 +180,7 @@ class RunWorker:
             timeout=run_settings.max_duration_seconds or None,
         )
         if not done:  # wall-clock cap elapsed
-            await _cancel(stream_task)
+            await _abandon(stream_task, grace=run_settings.cancel_grace_seconds)
             return RunStatus.timeout, None
 
         # A genuine cancel: the watcher completed cleanly with a signal. A failed
@@ -168,7 +190,12 @@ class RunWorker:
             and not cancel_watch.cancelled()
             and cancel_watch.exception() is None
         ):
-            await _cancel(stream_task)
+            if not await _abandon(stream_task, grace=run_settings.cancel_grace_seconds):
+                logger.warning(
+                    "Run %s did not unwind within %ss of its cancel; finalizing it",
+                    record.id,
+                    run_settings.cancel_grace_seconds,
+                )
             return RunStatus.cancelled, None
         if cancel_watch in done and cancel_watch.exception() is not None:
             logger.warning(
