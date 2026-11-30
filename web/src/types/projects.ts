@@ -1,3 +1,4 @@
+import type { RunTerminalStatus } from "@/types/runs";
 import type { ThreadSource } from "@/types/threads";
 import type { TriggerType } from "@/types/triggers";
 import type { ResourceVisibility } from "@/types/visibility";
@@ -46,6 +47,7 @@ export interface ProjectThread {
 	canDelete: boolean;
 	/** Always false once completed. */
 	isUnread: boolean;
+	lastRunStatus?: RunTerminalStatus | null;
 	createdAt: string;
 }
 

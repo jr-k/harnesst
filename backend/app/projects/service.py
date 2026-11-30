@@ -319,6 +319,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                     can_delete=thread.user_id == user.id
                     or user.role == WorkspaceRole.admin,
                     is_unread=is_unread,
+                    last_run_status=thread.last_run_status,
                     created_at=thread.created_at,
                 )
                 for thread, is_unread in threads

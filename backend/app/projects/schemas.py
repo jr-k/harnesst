@@ -7,6 +7,7 @@ from pydantic import model_validator
 from sqlmodel import Field, SQLModel
 
 from app.projects.models import ProjectContextFileKind
+from app.runtime.runs.state import RunStatus
 from app.threads.models import ThreadSource
 from app.triggers.models import TriggerType
 from app.visibility import ResourceVisibility
@@ -226,6 +227,8 @@ class ProjectThreadRow(SQLModel):
     can_complete: bool = False
     can_delete: bool = False
     is_unread: bool = False
+    # Outcome of the most recent run; "interrupted" = waiting on the user.
+    last_run_status: RunStatus | None = None
     created_at: datetime
 
 

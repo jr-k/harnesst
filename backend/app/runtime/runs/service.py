@@ -724,7 +724,7 @@ class RunService:
                         )
                     thread = await threads.get(thread_id)
                     if (
-                        status == RunStatus.success
+                        status in (RunStatus.success, RunStatus.interrupted)
                         and thread is not None
                         and thread.project_id is not None
                     ):
