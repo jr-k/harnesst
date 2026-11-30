@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.13](https://github.com/jr-k/harnesst/compare/backend-v2026.11.12...backend-v2026.11.13) (2026-11-30)
+
+
+### Features
+
+* **models:** run Anthropic models on a personal Claude subscription ([#415](https://github.com/jr-k/harnesst/issues/415)) ([2bc1b2a](https://github.com/jr-k/harnesst/commit/2bc1b2a4bf3e9e6c8cbc7c391650d3cc059bd55a))
+
 ## [2026.11.12](https://github.com/jr-k/harnesst/compare/backend-v2026.11.11...backend-v2026.11.12) (2026-11-30)
 
 
