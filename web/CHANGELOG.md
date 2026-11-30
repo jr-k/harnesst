@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.14](https://github.com/jr-k/harnesst/compare/web-v2026.11.13...web-v2026.11.14) (2026-11-30)
+
+
+### Bug Fixes
+
+* **projects:** tint folder icons in the explorer ([#399](https://github.com/jr-k/harnesst/issues/399)) ([a4e4d10](https://github.com/jr-k/harnesst/commit/a4e4d10151d18c80f1cacd6efbb15ddfb46669db))
+* **web:** let shadow overrides replace theme shadows ([#400](https://github.com/jr-k/harnesst/issues/400)) ([0f26aaf](https://github.com/jr-k/harnesst/commit/0f26aaf2d3d9b61ac9ae320d4e1546f8bd1c489d))
+
 ## [2026.11.13](https://github.com/jr-k/harnesst/compare/web-v2026.11.12...web-v2026.11.13) (2026-11-30)
 
 
