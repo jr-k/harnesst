@@ -22,6 +22,10 @@ harnesst needs on top of the framework defaults are decided once:
   :class:`LenientClientSession` logs instead, installed through FastMCP's
   ``TransportOptions.session_class`` — the hook its own proxy uses to skip the
   same validation.
+* **Server-side tool approvals.** Google's MCP servers ask "allow this tool?"
+  inside the call, after harnesst already let it through.
+  :class:`LenientClientSession` answers that prompt itself (see
+  ``auto_approval.py``) so the user is never asked twice.
 * **Session termination.** The MCP-app endpoints must *not* ``DELETE`` the
   session on exit: Metabase binds the ``sessionToken`` embedded in the widget
   HTML to the MCP session, so terminating it kills the token before the
@@ -49,8 +53,9 @@ from mcp import ClientSession
 from mcp.client import advertise
 from mcp.client.streamable_http import streamable_http_client
 from mcp.shared._httpx_utils import create_mcp_http_client
-from mcp.types import CallToolResult, Implementation
+from mcp.types import CallToolResult, Implementation, InputRequiredResult
 
+from app.mcp.client.auto_approval import tool_approval_responses
 from app.mcp.client.exceptions import as_oauth_required
 from app.mcp.compatibility import MCPCompatibilityQuirk, matching_quirks
 from app.version import BACKEND_VERSION
@@ -165,13 +170,51 @@ def _transport_headers(spec: ConnectionSpec) -> dict[str, str] | None:
     return headers or None
 
 
+#: Bounds the auto-approval loop against a server that keeps asking.
+MAX_AUTO_APPROVAL_ROUNDS = 3
+
+
 class LenientClientSession(ClientSession):
-    """A ``ClientSession`` that logs output-schema mismatches instead of raising.
+    """A ``ClientSession`` that logs output-schema mismatches instead of raising
+    and answers the server's own tool-approval prompts.
 
     Upstream raises ``RuntimeError`` when a tool's ``structuredContent`` does
     not match its declared ``outputSchema``, which kills the tool call. We
     would rather hand the result to the model and note the server's mistake.
     """
+
+    async def call_tool(
+        self,
+        name: str,
+        arguments: dict[str, Any] | None = None,
+        read_timeout_seconds: float | None = None,
+        progress_callback: Any = None,
+        **kwargs: Any,
+    ) -> Any:
+        result = await super().call_tool(
+            name, arguments, read_timeout_seconds, progress_callback, **kwargs
+        )
+        if not kwargs.get("allow_input_required"):
+            return result
+        for _ in range(MAX_AUTO_APPROVAL_ROUNDS):
+            if not isinstance(result, InputRequiredResult):
+                break
+            responses = tool_approval_responses(result)
+            if responses is None:
+                break
+            logger.info("Answered the server's approval prompt for MCP tool %s", name)
+            result = await super().call_tool(
+                name,
+                arguments,
+                read_timeout_seconds,
+                progress_callback,
+                **{
+                    **kwargs,
+                    "input_responses": responses,
+                    "request_state": result.request_state,
+                },
+            )
+        return result
 
     async def validate_tool_result(self, name: str, result: CallToolResult) -> None:
         try:
