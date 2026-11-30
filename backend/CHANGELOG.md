@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.9](https://github.com/jr-k/harnesst/compare/backend-v2026.11.8...backend-v2026.11.9) (2026-11-30)
+
+
+### Features
+
+* **mcp:** answer a server's own tool approval prompt ([#402](https://github.com/jr-k/harnesst/issues/402)) ([14dd642](https://github.com/jr-k/harnesst/commit/14dd642411877d2df9b2bce41a1fd82eea0cb5c5))
+
 ## [2026.11.8](https://github.com/jr-k/harnesst/compare/backend-v2026.11.7...backend-v2026.11.8) (2026-11-30)
 
 
