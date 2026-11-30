@@ -384,6 +384,7 @@ export function TodoList({
 	onDelete: (item: TodoListItem) => void;
 }) {
 	const [newText, setNewText] = useState("");
+	const newInputRef = useRef<HTMLInputElement>(null);
 	const [closedOpen, setClosedOpen] = useState(true);
 	const [draggedId, setDraggedId] = useState<string | null>(null);
 	const [overId, setOverId] = useState<string | null>(null);
@@ -496,6 +497,7 @@ export function TodoList({
 		if (!text) return;
 		onAdd(text);
 		setNewText("");
+		newInputRef.current?.focus();
 	};
 
 	return (
@@ -519,6 +521,7 @@ export function TodoList({
 			{canManage && (
 				<div className="mt-3 flex items-center gap-2">
 					<input
+						ref={newInputRef}
 						value={newText}
 						maxLength={MAX_TODO_TEXT}
 						aria-label="New todo"

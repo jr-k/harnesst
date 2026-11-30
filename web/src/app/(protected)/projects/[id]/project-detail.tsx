@@ -1550,7 +1550,7 @@ export default function ProjectDetailView({
 									<div
 										className={cn(
 											"w-full",
-											view === "split" && "mx-auto max-w-3xl",
+											view === "split" && "max-w-3xl",
 										)}
 									>
 										{view === "split" && (
