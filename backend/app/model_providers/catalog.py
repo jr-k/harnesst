@@ -1,4 +1,6 @@
 import logging
+from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Any
 
@@ -11,11 +13,14 @@ from langchain_deepseek import ChatDeepSeek
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 from langchain_openai.chat_models.codex import _ChatOpenAICodex
+from pydantic import PrivateAttr
 
-from app.model_providers.chatgpt import SubscriptionTokenProvider
+from app.model_providers import claude
+from app.model_providers.chatgpt import ChatGPTTokens, SubscriptionTokenProvider
 from app.model_providers.settings import model_provider_settings
 from app.model_providers.subscriptions import (
     ResolvedSubscription,
+    SubscriptionTokens,
     refresh_subscription,
 )
 
@@ -366,6 +371,118 @@ class ReplaySafeChatAnthropic(ChatAnthropic):
         return payload
 
 
+def _anthropic_request_kwargs(
+    model_id: str, reasoning_effort: str | None
+) -> dict[str, Any]:
+    """Thinking settings shared by the API-key and Claude-subscription paths."""
+    if model_id in ADAPTIVE_THINKING_MODELS or reasoning_effort:
+        # Adaptive thinking + output_config.effort. Mandatory on Opus 4.7+ /
+        # Sonnet 5 (the legacy budget format 400s there); older models opt in
+        # whenever the user picked an effort level.
+        #
+        # `display` defaults to "omitted" on Opus 4.7+, which returns thinking
+        # blocks with an empty `thinking` field. langchain then drops the field
+        # when round-tripping the block after a tool call, and the API rejects
+        # it with `content.0.thinking.thinking: Field required`. "summarized"
+        # keeps the field populated so it survives the round-trip.
+        return {
+            "thinking": {"type": "adaptive", "display": "summarized"},
+            "effort": reasoning_effort or "medium",
+        }
+    return {"thinking": {"type": "enabled", "budget_tokens": 1024}}
+
+
+def _chatgpt_tokens(tokens: SubscriptionTokens) -> ChatGPTTokens:
+    return ChatGPTTokens(
+        access_token=tokens.access_token,
+        refresh_token=tokens.refresh_token,
+        expires_at=tokens.expires_at,
+        account_id=tokens.account_id,
+        plan_type=tokens.plan_type,
+        email=tokens.email,
+    )
+
+
+def _with_claude_code_identity(system: Any) -> list[dict[str, str]]:
+    """The subscription token is accepted when this identity is the first
+    system block. The harness instructions stay after it."""
+    identity = {"type": "text", "text": claude.CLAUDE_CODE_IDENTITY}
+    if isinstance(system, str) and system.strip():
+        return [identity, {"type": "text", "text": system}]
+    if isinstance(system, list):
+        first = system[0] if system else None
+        if isinstance(first, dict) and first.get("text") == claude.CLAUDE_CODE_IDENTITY:
+            return system
+        return [identity, *system]
+    return [identity]
+
+
+def _claude_default_headers() -> dict[str, str]:
+    """Static OAuth headers. The bearer token is applied per request so a
+    refresh is picked up without rebuilding the client."""
+    return {
+        key: value
+        for key, value in claude.anthropic_oauth_headers("").items()
+        if key.lower() not in {"authorization", "content-type"}
+    }
+
+
+class ClaudeSubscriptionChatAnthropic(ReplaySafeChatAnthropic):
+    """Anthropic models served by a user's Claude subscription.
+
+    The workspace API key is not sent. `auth_token` is updated whenever the
+    access token is refreshed, and the SDK reads it on each request.
+    """
+
+    _subscription_tokens: SubscriptionTokens = PrivateAttr()
+    _subscription_refresh: Callable[[], Awaitable[SubscriptionTokens]] = PrivateAttr()
+
+    def __init__(
+        self,
+        *,
+        subscription_tokens: SubscriptionTokens,
+        subscription_refresh: Callable[[], Awaitable[SubscriptionTokens]],
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(**kwargs)
+        self._subscription_tokens = subscription_tokens
+        self._subscription_refresh = subscription_refresh
+
+    def _apply_oauth_token(self) -> None:
+        token = self._subscription_tokens.access_token
+        for client in (self._client, self._async_client):
+            client.api_key = None
+            client.auth_token = token
+
+    async def _ensure_fresh_oauth(self) -> None:
+        if (
+            datetime.now(UTC)
+            < self._subscription_tokens.expires_at - claude.REFRESH_SKEW
+        ):
+            return
+        self._subscription_tokens = await self._subscription_refresh()
+
+    def _get_request_payload(
+        self,
+        input_: LanguageModelInput,
+        *,
+        stop: list[str] | None = None,
+        **kwargs: Any,
+    ) -> dict:
+        payload = super()._get_request_payload(input_, stop=stop, **kwargs)
+        payload["system"] = _with_claude_code_identity(payload.get("system"))
+        return payload
+
+    def _create(self, payload: dict) -> Any:
+        self._apply_oauth_token()
+        return super()._create(payload)
+
+    async def _acreate(self, payload: dict) -> Any:
+        await self._ensure_fresh_oauth()
+        self._apply_oauth_token()
+        return await super()._acreate(payload)
+
+
 class ChatModelFactory:
     def create(
         self,
@@ -403,26 +520,49 @@ class ChatModelFactory:
         reasoning_effort: str | None,
         session_id: str | None,
     ):
-        if provider != "openai":
-            raise ValueError(f"Provider {provider} cannot be served by a subscription")
-        subscription_id = subscription.id
+        if provider == "openai":
+            subscription_id = subscription.id
 
-        async def refresh():
-            return await refresh_subscription(subscription_id)
+            async def refresh_chatgpt() -> ChatGPTTokens:
+                return _chatgpt_tokens(await refresh_subscription(subscription_id))
 
-        # The Codex backend forces streaming, store=False and the Responses
-        # API; `session_id` keys its prompt cache, so a thread reuses it
-        # across turns.
-        return ChatGPTSubscriptionChatOpenAI(
-            model=model_id,
-            token_provider=SubscriptionTokenProvider(subscription.tokens, refresh),
-            originator=model_provider_settings.chatgpt_originator,
-            **({"session_id": session_id} if session_id else {}),
-            max_retries=0,
-            reasoning_effort=reasoning_effort,
-            stream_usage=True,
-            include=["reasoning.encrypted_content"],
-        )
+            # The Codex backend forces streaming, store=False and the Responses
+            # API; `session_id` keys its prompt cache, so a thread reuses it
+            # across turns.
+            return ChatGPTSubscriptionChatOpenAI(
+                model=model_id,
+                token_provider=SubscriptionTokenProvider(
+                    _chatgpt_tokens(subscription.tokens), refresh_chatgpt
+                ),
+                originator=model_provider_settings.chatgpt_originator,
+                **({"session_id": session_id} if session_id else {}),
+                max_retries=0,
+                reasoning_effort=reasoning_effort,
+                stream_usage=True,
+                include=["reasoning.encrypted_content"],
+            )
+        if provider == "anthropic":
+            subscription_id = subscription.id
+
+            async def refresh_claude() -> SubscriptionTokens:
+                return await refresh_subscription(subscription_id)
+
+            # Empty api_key blocks the ANTHROPIC_API_KEY env fallback. The
+            # client is switched to the OAuth bearer before each request.
+            return ClaudeSubscriptionChatAnthropic(
+                subscription_tokens=subscription.tokens,
+                subscription_refresh=refresh_claude,
+                model=model_id,
+                api_key="",
+                default_headers=_claude_default_headers(),
+                temperature=1,
+                max_tokens=32768,
+                streaming=True,
+                timeout=None,
+                max_retries=0,
+                **_anthropic_request_kwargs(model_id, reasoning_effort),
+            )
+        raise ValueError(f"Provider {provider} cannot be served by a subscription")
 
     def _build(
         self,
@@ -488,24 +628,6 @@ class ChatModelFactory:
                     extra_body=extra_body,
                 )
             case "anthropic":
-                kwargs: dict = {}
-                if model_id in ADAPTIVE_THINKING_MODELS or reasoning_effort:
-                    # Adaptive thinking + output_config.effort. Mandatory on
-                    # Opus 4.7+/Sonnet 5 (the legacy budget format 400s there);
-                    # older models (e.g. Sonnet 4.6) opt in whenever the user
-                    # picked an effort level.
-                    #
-                    # `display` defaults to "omitted" on Opus 4.7+, which returns
-                    # thinking blocks with an empty `thinking` field. langchain
-                    # then drops the field when round-tripping the block after a
-                    # tool call, and the API rejects it with
-                    # `content.0.thinking.thinking: Field required`. Requesting
-                    # "summarized" keeps the field populated so it survives the
-                    # round-trip (and surfaces reasoning to the UI).
-                    kwargs["thinking"] = {"type": "adaptive", "display": "summarized"}
-                    kwargs["effort"] = reasoning_effort or "medium"
-                else:
-                    kwargs["thinking"] = {"type": "enabled", "budget_tokens": 1024}
                 return ReplaySafeChatAnthropic(
                     model=model_id,
                     temperature=1,
@@ -514,7 +636,7 @@ class ChatModelFactory:
                     timeout=None,
                     max_retries=0,
                     api_key=api_key,
-                    **kwargs,
+                    **_anthropic_request_kwargs(model_id, reasoning_effort),
                 )
             case "google":
                 auth_kwargs: dict = {}
