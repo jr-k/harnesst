@@ -149,10 +149,7 @@ function ContextTreeView({
 								<button
 									type="button"
 									aria-label={`More options for ${folder.name}`}
-									className={cn(
-										menuButtonClass,
-										"opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
-									)}
+									className={menuButtonClass}
 								>
 									<MoreHorizontal className="size-3.5" />
 								</button>
@@ -876,6 +873,19 @@ export function ContextPanel({
 		</div>
 	);
 
+	const filesButton = (
+		<button
+			type="button"
+			onClick={() => {
+				setFilesOpen(true);
+			}}
+			className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover lg:hidden"
+		>
+			<ListTree className="size-3.5 text-meta" />
+			Files
+		</button>
+	);
+
 	const filesTree = isEmpty ? (
 		<p className="px-2 py-5 text-center text-[11px] text-meta">
 			No context files
@@ -996,22 +1006,6 @@ export function ContextPanel({
 					/>
 				</div>
 				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col p-4">
-					<button
-						type="button"
-						onClick={() => {
-							setFilesOpen(true);
-						}}
-						className="mb-3 flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 rounded-[8px] border border-input bg-card px-3 text-left transition-colors hover:border-border-hover lg:hidden"
-					>
-						<ListTree className="size-3.5 shrink-0 text-meta" />
-						<span className="text-[12px] font-semibold text-foreground">
-							Files
-						</span>
-						<span className="min-w-0 flex-1 truncate font-mono text-[11px] text-meta">
-							{loaded?.path ?? ""}
-						</span>
-						<ChevronRight className="size-3.5 shrink-0 text-meta" />
-					</button>
 					{remoteState && (
 						<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 							<div className="flex items-start gap-2">
@@ -1109,6 +1103,7 @@ export function ContextPanel({
 										<Trash2 className="size-3.5" />
 									</button>
 								)}
+								{filesButton}
 							</div>
 							<div className="mt-2 flex items-center justify-between text-[10px] text-meta">
 								<span>{kind === "todo" ? "Todo list" : "Markdown"}</span>
@@ -1178,6 +1173,7 @@ export function ContextPanel({
 								Markdown files and todo lists give the agent durable project
 								knowledge.
 							</p>
+							{!isEmpty && <div className="mt-4">{filesButton}</div>}
 							{detail.canManage && isEmpty && (
 								<div className="mt-4 flex gap-2">
 									<button
