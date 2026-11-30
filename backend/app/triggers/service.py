@@ -79,7 +79,7 @@ async def _ensure_model_runnable(
     """A null model resolves per firing to the agent's or workspace default,
     so it only needs the workspace to have some available model."""
     if model_id is not None:
-        await model_service.ensure_available(model_id)
+        await model_service.ensure_available(model_id, resolve_credentials=False)
     elif await model_service.get_default_model_id() is None:
         raise ModelUnavailableError("", "no model is available in the workspace")
 
@@ -93,7 +93,7 @@ async def _validate_model_choice(
                 "Choose a model before setting a reasoning effort"
             )
         return
-    await model_service.ensure_available(model_id)
+    await model_service.ensure_available(model_id, resolve_credentials=False)
     await ModelService.validate_reasoning_effort(model_id, reasoning_effort)
 
 
@@ -104,7 +104,6 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         super().__init__(db, TriggerRepository(db, workspace_id))
         self.workspace_id = workspace_id
         self.agent_service = AgentService(db, workspace_id)
-        self.model_service = ModelService(db, workspace_id)
         self.teams = TeamRepository(db)
 
     # ------------------------------------------------------------------
@@ -324,14 +323,13 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         """Project to responses with `model_available` and the whitelist
         display name stamped — one availability lookup for the whole batch,
         not one per trigger."""
-        available_models = await self.model_service.list_available()
+        model_service = ModelService(self.db, self.workspace_id, user.id)
+        available_models = await model_service.list_available()
         available = {m.model_id for m in available_models}
         has_default = (
-            await self.model_service.get_default_model_id(available_models) is not None
+            await model_service.get_default_model_id(available_models) is not None
         )
-        names = {
-            m.model_id: m.display_name for m in await self.model_service.list_catalog()
-        }
+        names = {m.model_id: m.display_name for m in await model_service.list_catalog()}
         direct_team_ids = await self.repository.list_team_ids_for_triggers(
             [
                 trigger.id
@@ -470,7 +468,9 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
             ensure_valid_schedule(data.cron_expression, data.timezone)
         # Fail at save time, not first fire — 409 model_unavailable on the form.
         await _validate_model_choice(
-            self.model_service, data.model_id, data.reasoning_effort
+            ModelService(self.db, self.workspace_id, owner.id),
+            data.model_id,
+            data.reasoning_effort,
         )
         await self._ensure_agent_usable(data.agent_id, owner, self.workspace_id)
         audience_visibility = (
@@ -630,7 +630,9 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
             ensure_valid_schedule(cron, timezone)
         next_model_id = update_data.get("model_id", trigger.model_id)
         if "model_id" in update_data and next_model_id is not None:
-            await self.model_service.ensure_available(next_model_id)
+            await ModelService(
+                self.db, self.workspace_id, trigger.owner_id
+            ).ensure_available(next_model_id, resolve_credentials=False)
         clear_stale_effort = False
         if "reasoning_effort" in update_data:
             # A fresh user choice is validated strictly against the model
@@ -817,7 +819,10 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         # Before creating the fire thread — RunService.create would reject the
         # run anyway, but this keeps a doomed request from leaving an orphan
         # thread behind.
-        await _ensure_model_runnable(self.model_service, trigger.model_id)
+        await _ensure_model_runnable(
+            ModelService(self.db, trigger.workspace_id, trigger.owner_id),
+            trigger.model_id,
+        )
         thread = await self._create_fire_thread(trigger)
         await self.db.commit()
         record = await RunService().create(
@@ -882,7 +887,7 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         if agent is None or agent.is_archived:
             raise DomainValidationError("Webhook agent is archived or deleted")
         await _ensure_model_runnable(
-            ModelService(self.db, trigger.workspace_id), model_id
+            ModelService(self.db, trigger.workspace_id, trigger.owner_id), model_id
         )
 
         reasoning_effort = (
@@ -1085,7 +1090,8 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
                 continue
             try:
                 await _ensure_model_runnable(
-                    ModelService(self.db, trigger.workspace_id), trigger.model_id
+                    ModelService(self.db, trigger.workspace_id, trigger.owner_id),
+                    trigger.model_id,
                 )
             except ModelUnavailableError:
                 # Skip the firing but keep the schedule advancing (mirrors the

@@ -929,6 +929,12 @@ export default function WorkspaceModels({
 																? "Using Google Application Default Credentials"
 																: "API key not configured"}
 											</p>
+											{selectedGroup.provider.supportsSubscription && (
+												<p className="mt-1 text-[11px] text-meta dark:text-panel-dim">
+													Members can also run enabled models on their own ChatGPT
+													subscription, connected from their profile.
+												</p>
+											)}
 										</div>
 										<div className="flex shrink-0 items-center gap-2">
 											<span className="text-[10.5px] text-meta dark:text-panel-dim">
@@ -1289,6 +1295,7 @@ export default function WorkspaceModels({
 														pendingKeys.has(key) ||
 														isSyncing ||
 														(!selectedGroup.provider.isConfigured &&
+															!selectedGroup.provider.supportsSubscription &&
 															!model.isEnabled) ||
 														(!model.supportsTools && !model.isEnabled) ||
 														(model.deprecated && !model.isEnabled)

@@ -4,6 +4,7 @@ import {
 	Check,
 	Copy,
 	Download,
+	ExternalLink,
 	Loader2,
 	RotateCcw,
 	Unlink,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { DisconnectSummaryDialog } from "@/app/(protected)/mcp-servers/components/disconnect-summary-dialog";
+import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { SlackLogo } from "@/components/slack-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
@@ -20,6 +22,7 @@ import { ImageUpload } from "@/components/ui/image-upload";
 import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
+import * as modelsApi from "@/lib/api/resources/models";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import * as usersApi from "@/lib/api/resources/users";
 import {
@@ -32,11 +35,13 @@ import {
 } from "@/lib/user-preferences";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
+import { useModelsStore } from "@/stores/models-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWebPushStore } from "@/stores/web-push-store";
 import { useAccountNotifications } from "@/hooks/use-account-notifications";
 import type { CurrentUser } from "@/types/auth";
 import type { MCPConnectionDisconnectSummary } from "@/types/mcp-servers";
+import type { DeviceLogin, ModelSubscription } from "@/types/models";
 import type {
 	SlackIdentity,
 	SlackLinkCode,
@@ -714,6 +719,214 @@ function ConnectedAccountsCard() {
 								<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
 							)}
 							{checking === "whatsapp" ? "Checking…" : "Check connection"}
+						</button>
+					</div>
+				</div>
+			)}
+			{error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
+		</section>
+	);
+}
+
+function ModelSubscriptionsCard() {
+	const confirmDialog = useConfirmDialog();
+	const refreshModels = useModelsStore((state) => state.refreshModels);
+	const [subscription, setSubscription] = useState<ModelSubscription | null>(
+		null,
+	);
+	const [login, setLogin] = useState<DeviceLogin | null>(null);
+	const [busy, setBusy] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		let cancelled = false;
+		modelsApi
+			.listSubscriptions()
+			.then((subscriptions) => {
+				if (cancelled) return;
+				setSubscription(
+					subscriptions.find((item) => item.provider === "chatgpt") ?? null,
+				);
+			})
+			.catch((caught: unknown) => {
+				if (cancelled) return;
+				setError(
+					getApiErrorMessage(caught, "Could not load your subscriptions."),
+				);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+
+	useEffect(() => {
+		if (!login) return;
+		let cancelled = false;
+		let timeout = 0;
+		const poll = async () => {
+			try {
+				const result = await modelsApi.pollSubscriptionLogin("chatgpt");
+				if (cancelled) return;
+				if (result.status === "connected") {
+					setSubscription(result.subscription);
+					setLogin(null);
+					void refreshModels().catch(() => undefined);
+					return;
+				}
+				if (result.status === "expired") {
+					setLogin(null);
+					setError("The sign-in code expired. Start again to get a new one.");
+					return;
+				}
+			} catch (caught: unknown) {
+				if (cancelled) return;
+				setLogin(null);
+				setError(getApiErrorMessage(caught, "ChatGPT sign-in failed."));
+				return;
+			}
+			timeout = window.setTimeout(() => {
+				void poll();
+			}, login.interval * 1000);
+		};
+		timeout = window.setTimeout(() => {
+			void poll();
+		}, login.interval * 1000);
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timeout);
+		};
+	}, [login, refreshModels]);
+
+	const connect = async () => {
+		setBusy(true);
+		setError(null);
+		try {
+			setLogin(await modelsApi.startSubscriptionLogin("chatgpt"));
+		} catch (caught: unknown) {
+			setError(
+				getApiErrorMessage(caught, "Could not start the ChatGPT sign-in."),
+			);
+		} finally {
+			setBusy(false);
+		}
+	};
+
+	const disconnect = async () => {
+		if (
+			!(await confirmDialog({
+				title: "Disconnect your ChatGPT subscription?",
+				description:
+					"Your conversations and triggers will use the workspace OpenAI API key again. OpenAI models become unavailable to you if the workspace has none.",
+				confirmLabel: "Disconnect",
+				destructive: true,
+			}))
+		)
+			return;
+		setBusy(true);
+		setError(null);
+		try {
+			setSubscription(await modelsApi.disconnectSubscription("chatgpt"));
+			void refreshModels().catch(() => undefined);
+		} catch (caught: unknown) {
+			setError(
+				getApiErrorMessage(caught, "Could not disconnect your subscription."),
+			);
+		} finally {
+			setBusy(false);
+		}
+	};
+
+	const connected = subscription?.isConnected ?? false;
+	const plan = subscription?.planType
+		? `${subscription.planType.charAt(0).toUpperCase()}${subscription.planType.slice(1)} plan`
+		: null;
+	const status = connected
+		? [subscription?.email ? `Connected as ${subscription.email}` : "Connected", plan]
+				.filter(Boolean)
+				.join(" / ")
+		: "Not connected";
+
+	return (
+		<section className="rounded-[12px] border border-border bg-card p-5">
+			<SectionHeading
+				title="Model subscriptions"
+				description="Run OpenAI models on your own ChatGPT plan instead of the workspace API key. Only your conversations and triggers use it."
+			/>
+			<div className="overflow-hidden rounded-[9px] border border-input">
+				<div className="flex items-center gap-3 px-4 py-3.5">
+					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
+						<ModelSelectorLogo provider="openai" className="size-[55%]" />
+					</span>
+					<div className="min-w-0 flex-1">
+						<p className="text-[13px] font-semibold text-foreground">ChatGPT</p>
+						<p className="mt-0.5 truncate text-[12px] text-subtle dark:text-panel-body">
+							{status}
+						</p>
+					</div>
+					{connected ? (
+						<button
+							type="button"
+							disabled={busy}
+							onClick={() => {
+								void disconnect();
+							}}
+							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+						>
+							<Unlink className="size-3.5" />
+							Disconnect
+						</button>
+					) : (
+						<button
+							type="button"
+							disabled={busy || login !== null}
+							onClick={() => {
+								void connect();
+							}}
+							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
+						>
+							{busy ? "Starting…" : "Connect ChatGPT"}
+						</button>
+					)}
+				</div>
+			</div>
+			{login && (
+				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
+					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
+						Open the OpenAI sign-in page, log in with your ChatGPT account and
+						enter{" "}
+						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
+							{login.userCode}
+						</code>
+						. The code expires at{" "}
+						{new Date(login.expiresAt).toLocaleTimeString([], {
+							hour: "2-digit",
+							minute: "2-digit",
+						})}
+						.
+					</p>
+					<div className="mt-2 flex items-center gap-2">
+						<CopyLinkButton command={login.userCode} />
+						<a
+							href={login.verificationUrl}
+							target="_blank"
+							rel="noreferrer"
+							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground"
+						>
+							<ExternalLink className="size-3.5" aria-hidden="true" />
+							Open sign-in page
+						</a>
+						<span className="flex items-center gap-1.5 text-[11.5px] text-subtle dark:text-panel-body">
+							<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+							Waiting for approval
+						</span>
+						<button
+							type="button"
+							onClick={() => {
+								setLogin(null);
+							}}
+							className="ml-auto shrink-0 cursor-pointer text-[11.5px] font-semibold text-subtle hover:text-foreground"
+						>
+							Cancel
 						</button>
 					</div>
 				</div>
@@ -1463,6 +1676,7 @@ export default function ProfileSettings({
 				}
 			>
 				<ConnectedAccountsCard />
+				<ModelSubscriptionsCard />
 				<MCPAccountsCard />
 			</div>
 		</div>

@@ -108,7 +108,10 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         )
 
     async def _validate_model_defaults(
-        self, model_id: str | None, reasoning_effort: str | None
+        self,
+        model_id: str | None,
+        reasoning_effort: str | None,
+        user_id: UUID | None = None,
     ) -> None:
         if model_id is None:
             if reasoning_effort is not None:
@@ -118,7 +121,9 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
             return
         if self.workspace_id is None:
             raise RuntimeError("workspace_id is required to validate model defaults")
-        await ModelService(self.db, self.workspace_id).ensure_available(model_id)
+        await ModelService(self.db, self.workspace_id, user_id).ensure_available(
+            model_id, resolve_credentials=False
+        )
         await ModelService.validate_reasoning_effort(model_id, reasoning_effort)
 
     async def _get_scoped(self, agent_id: UUID) -> AgentDB:
@@ -515,7 +520,7 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         if self.workspace_id is None:
             raise RuntimeError("workspace_id is required to create an agent")
         await self._validate_model_defaults(
-            config.default_model_id, config.default_reasoning_effort
+            config.default_model_id, config.default_reasoning_effort, owner_id
         )
         agent = await self.repository.create(
             AgentCreateDB(
@@ -673,6 +678,7 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
                     if "default_reasoning_effort" in data.model_fields_set
                     else current.default_reasoning_effort
                 ),
+                user_id,
             )
         await self.repository.update_by_id(agent_id, data)
         response = await self.get(
@@ -778,7 +784,7 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
             user_team_id=user_team_id,
         )
         await self._validate_model_defaults(
-            config.default_model_id, config.default_reasoning_effort
+            config.default_model_id, config.default_reasoning_effort, user_id
         )
         current_agent = await self.repository.get_scoped_for_update(agent_id)
         if not isinstance(current_agent, AgentDB):

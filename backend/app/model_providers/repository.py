@@ -10,6 +10,7 @@ from app.model_providers.models import (
     ModelDB,
     ModelProviderCatalogEntryDB,
     ModelProviderCredentialDB,
+    ModelProviderSubscriptionDB,
 )
 from app.repository import BaseRepository
 from app.utils.encryption import decrypt_value, encrypt_value
@@ -204,6 +205,47 @@ class ModelProviderCredentialRepository:
             stmt = stmt.where(
                 ModelProviderCredentialDB.workspace_id == self.workspace_id  # type: ignore[arg-type]
             )
+        await self.db.execute(stmt)
+        await self.db.flush()
+
+
+class ModelProviderSubscriptionRepository(BaseRepository[ModelProviderSubscriptionDB]):
+    def __init__(self, db: AsyncSession):
+        super().__init__(ModelProviderSubscriptionDB, db)
+
+    async def lock(self, subscription_id: UUID) -> ModelProviderSubscriptionDB | None:
+        stmt = (
+            select(ModelProviderSubscriptionDB)
+            .where(ModelProviderSubscriptionDB.id == subscription_id)
+            .with_for_update()
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def get_for_user(
+        self, user_id: UUID, provider: str, *, for_update: bool = False
+    ) -> ModelProviderSubscriptionDB | None:
+        stmt = select(ModelProviderSubscriptionDB).where(
+            ModelProviderSubscriptionDB.user_id == user_id,
+            ModelProviderSubscriptionDB.provider == provider,
+        )
+        if for_update:
+            stmt = stmt.with_for_update()
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def list_for_user(self, user_id: UUID) -> list[ModelProviderSubscriptionDB]:
+        stmt = select(ModelProviderSubscriptionDB).where(
+            ModelProviderSubscriptionDB.user_id == user_id
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def delete_for_user(self, user_id: UUID, provider: str) -> None:
+        stmt = delete(ModelProviderSubscriptionDB).where(
+            ModelProviderSubscriptionDB.user_id == user_id,  # type: ignore[arg-type]
+            ModelProviderSubscriptionDB.provider == provider,  # type: ignore[arg-type]
+        )
         await self.db.execute(stmt)
         await self.db.flush()
 

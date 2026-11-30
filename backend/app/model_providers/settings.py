@@ -11,6 +11,12 @@ class ModelProviderSettings(BaseSettings):
     xiaomi_api_key: str | None = None
     openrouter_api_key: str | None = None
     metaai_api_key: str | None = None
+    # ChatGPT subscriptions (see chatgpt.py): the public OAuth client used by
+    # Codex, the `originator` header identifying this deployment to OpenAI,
+    # and the client version the Codex model listing is filtered against.
+    chatgpt_oauth_client_id: str = "app_EMoamEEZ73f0CkXaXp7hrann"
+    chatgpt_originator: str = "harnesst"
+    chatgpt_codex_client_version: str = "99.0.0"
     # The project's canonical model catalog (see whitelist.py). Defaults to
     # harnesst's hosted file so every installation picks up new models without
     # upgrading — the LiteLLM cost-map pattern. Opt out by setting

@@ -55,6 +55,36 @@ export interface ModelProviderConfig {
 	baseUrl: string | null;
 	last4: string | null;
 	keyLength: number | null;
+	// Members can serve this provider's models with a personal subscription,
+	// so its models may be enabled without a workspace API key.
+	supportsSubscription: boolean;
+}
+
+export type SubscriptionProvider = "chatgpt";
+
+// A user's personal provider subscription (GET /model-providers/subscriptions).
+export interface ModelSubscription {
+	provider: SubscriptionProvider;
+	// The model provider whose catalog the subscription serves.
+	serves: string;
+	isConnected: boolean;
+	email: string | null;
+	planType: string | null;
+	// null = the provider did not report which models the plan includes.
+	modelIds: string[] | null;
+	connectedAt: string | null;
+}
+
+export interface DeviceLogin {
+	userCode: string;
+	verificationUrl: string;
+	interval: number;
+	expiresAt: string;
+}
+
+export interface DeviceLoginPoll {
+	status: "pending" | "connected" | "expired";
+	subscription: ModelSubscription | null;
 }
 
 export interface OllamaDiscoveryResult {

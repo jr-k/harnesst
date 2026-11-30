@@ -3,6 +3,8 @@ from fastapi import APIRouter, Depends
 from app.auth.dependencies import require_admin
 from app.model_providers.models import ModelProviderType
 from app.model_providers.schemas import (
+    DeviceLoginPollResponse,
+    DeviceLoginResponse,
     ManagedModelResponse,
     ModelDefaultUpdate,
     ModelEnabledUpdate,
@@ -10,15 +12,56 @@ from app.model_providers.schemas import (
     ModelProviderConfigResponse,
     ModelProviderResponse,
     ModelResponse,
+    ModelSubscriptionResponse,
     OllamaConnectionUpdate,
     OllamaDiscoveryResponse,
     WhitelistSyncResponse,
 )
 from app.model_providers.service import ModelService, get_model_service
+from app.model_providers.subscriptions import (
+    ModelSubscriptionService,
+    get_model_subscription_service,
+)
 from app.users.models import UserDB
 
 
 router = APIRouter(prefix="/model-providers", tags=["model-providers"])
+
+
+@router.get("/subscriptions", response_model=list[ModelSubscriptionResponse])
+async def list_model_subscriptions(
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> list[ModelSubscriptionResponse]:
+    """The current user's personal subscriptions (connected or not)."""
+    return await service.list_subscriptions()
+
+
+@router.post("/subscriptions/{provider}/device", response_model=DeviceLoginResponse)
+async def start_model_subscription_login(
+    provider: str,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> DeviceLoginResponse:
+    """Start a device-code sign-in: the user enters the returned code at the
+    verification URL, then the client polls `/device/poll`."""
+    return await service.start_login(provider)
+
+
+@router.post(
+    "/subscriptions/{provider}/device/poll", response_model=DeviceLoginPollResponse
+)
+async def poll_model_subscription_login(
+    provider: str,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> DeviceLoginPollResponse:
+    return await service.poll_login(provider)
+
+
+@router.delete("/subscriptions/{provider}", response_model=ModelSubscriptionResponse)
+async def disconnect_model_subscription(
+    provider: str,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> ModelSubscriptionResponse:
+    return await service.disconnect(provider)
 
 
 @router.get("/", response_model=list[ModelProviderResponse])
