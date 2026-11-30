@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.8](https://github.com/jr-k/harnesst/compare/backend-v2026.11.7...backend-v2026.11.8) (2026-11-30)
+
+
+### Features
+
+* **projects:** comment on done or abandoned todo items ([#393](https://github.com/jr-k/harnesst/issues/393)) ([65b6b1d](https://github.com/jr-k/harnesst/commit/65b6b1d4ab7728a64a8fc7ea5fa07f987ca2edbb))
+
 ## [2026.11.7](https://github.com/jr-k/harnesst/compare/backend-v2026.11.6...backend-v2026.11.7) (2026-11-30)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.12](https://github.com/jr-k/harnesst/compare/web-v2026.11.11...web-v2026.11.12) (2026-11-30)
+
+
+### Features
+
+* **projects:** comment on done or abandoned todo items ([#393](https://github.com/jr-k/harnesst/issues/393)) ([65b6b1d](https://github.com/jr-k/harnesst/commit/65b6b1d4ab7728a64a8fc7ea5fa07f987ca2edbb))
+* **projects:** explorer, instructions and context as tabs ([#394](https://github.com/jr-k/harnesst/issues/394)) ([76f2626](https://github.com/jr-k/harnesst/commit/76f2626df9f63d412e307288dcc71f92edf9bb38))
+
 ## [2026.11.11](https://github.com/jr-k/harnesst/compare/web-v2026.11.10...web-v2026.11.11) (2026-11-30)
 
 
