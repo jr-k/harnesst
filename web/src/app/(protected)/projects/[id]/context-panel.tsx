@@ -5,7 +5,6 @@ import {
 	ChevronDown,
 	ChevronRight,
 	CircleAlert,
-	Eye,
 	FilePlus2,
 	FileText,
 	Folder,
@@ -15,7 +14,6 @@ import {
 	ListPlus,
 	Loader2,
 	MoreHorizontal,
-	Pencil,
 	Plus,
 	RefreshCw,
 	Trash2,
@@ -23,7 +21,6 @@ import {
 import { nanoid } from "nanoid";
 import { toast } from "sonner";
 
-import { MessageResponse } from "@/components/ai-elements/message";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
@@ -51,9 +48,9 @@ import {
 	dirname,
 	isWithin,
 } from "./context-tree";
+import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
 import { fieldClass, PanelActions } from "./panel-actions";
 
-type ViewMode = "preview" | "edit";
 
 const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:project-context-sidebar-width";
 const SIDEBAR_MIN_WIDTH = 150;
@@ -86,10 +83,6 @@ function clampSidebarWidth(width: number, containerWidth: number): number {
 			Math.max(SIDEBAR_MIN_WIDTH, containerWidth - EDITOR_MIN_WIDTH),
 		),
 	);
-}
-
-function OmittedImage() {
-	return <span className="text-meta">[Image omitted]</span>;
 }
 
 function ContextTreeView({
@@ -256,47 +249,6 @@ function ContextTreeView({
 		<ul role="tree" aria-label="Context files" className="space-y-px">
 			{renderChildren(root, 0)}
 		</ul>
-	);
-}
-
-function ModeToggle({
-	value,
-	canManage,
-	onChange,
-}: {
-	value: ViewMode;
-	canManage: boolean;
-	onChange: (value: ViewMode) => void;
-}) {
-	return (
-		<div className="inline-flex h-9 shrink-0 rounded-[8px] border border-border bg-card p-0.5">
-			{[
-				{ value: "preview" as const, label: "Preview", icon: Eye },
-				{
-					value: "edit" as const,
-					label: canManage ? "Edit" : "Source",
-					icon: Pencil,
-				},
-			].map((option) => (
-				<button
-					key={option.value}
-					type="button"
-					aria-pressed={value === option.value}
-					onClick={() => {
-						onChange(option.value);
-					}}
-					className={cn(
-						"flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors",
-						value === option.value
-							? "bg-hover text-foreground dark:bg-white/10"
-							: "text-meta hover:text-foreground",
-					)}
-				>
-					<option.icon className="size-3.5" />
-					{option.label}
-				</button>
-			))}
-		</div>
 	);
 }
 
@@ -1142,26 +1094,15 @@ export function ContextPanel({
 										onDelete={deleteTodo}
 									/>
 								) : mode === "preview" ? (
-									<div
-										onDoubleClick={() => {
-											if (detail.canManage) setMode("edit");
+									<MarkdownPreview
+										content={content}
+										canManage={detail.canManage}
+										emptyLabel="This file is empty."
+										onEdit={() => {
+											setMode("edit");
 										}}
-										className="min-h-[250px] flex-1 overflow-y-auto rounded-[9px] border border-border bg-card px-4 py-3 text-[13px] leading-6 text-foreground"
-									>
-										{content.trim() ? (
-											<MessageResponse
-												mode="static"
-												components={{ img: OmittedImage }}
-											>
-												{content}
-											</MessageResponse>
-										) : (
-											<p className="py-8 text-center text-[11.5px] text-meta">
-												This file is empty.
-												{detail.canManage && " Double-click to edit it."}
-											</p>
-										)}
-									</div>
+										className="min-h-[250px]"
+									/>
 								) : (
 									<textarea
 										value={content}

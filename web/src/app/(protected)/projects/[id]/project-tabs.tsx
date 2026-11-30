@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectDetail } from "@/types/projects";
 import { ContextPanel } from "./context-panel";
+import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
 import { fieldClass, PanelActions } from "./panel-actions";
 
 export type ProjectTab = "explorer" | "prompt" | "context";
@@ -36,6 +37,9 @@ function SystemPromptPanel({
 		revision: number;
 	} | null>(null);
 	const dirty = draft !== basePrompt;
+	const [mode, setMode] = useState<ViewMode>(
+		detail.canManage && !detail.systemPrompt.trim() ? "edit" : "preview",
+	);
 
 	useEffect(() => {
 		onDirtyChange(dirty);
@@ -137,26 +141,52 @@ function SystemPromptPanel({
 						</button>
 					</div>
 				)}
-				<div className="mb-3">
-					<h3 className="text-[13px] font-semibold text-foreground">
-						Project instructions
-					</h3>
-					<p className="mt-1 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-						Applied to every conversation and trigger in this project.
-					</p>
+				<div className="mb-3 flex items-start gap-3">
+					<div className="min-w-0 flex-1">
+						<h3 className="text-[13px] font-semibold text-foreground">
+							Project instructions
+						</h3>
+						<p className="mt-1 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
+							Applied to every conversation and trigger in this project.
+						</p>
+					</div>
+					<ModeToggle
+						value={mode}
+						canManage={detail.canManage}
+						onChange={setMode}
+					/>
 				</div>
-				<textarea
-					value={draft}
-					readOnly={!detail.canManage}
-					onChange={(event) => {
-						setDraft(event.target.value);
-					}}
-					placeholder="Describe the project, its goals, constraints, and working conventions."
-					className={cn(
-						fieldClass,
-						"min-h-[280px] flex-1 resize-none py-3 font-mono text-[12px] leading-5",
-					)}
-				/>
+				{mode === "preview" ? (
+					<MarkdownPreview
+						content={draft}
+						canManage={detail.canManage}
+						emptyLabel="No instructions yet."
+						onEdit={() => {
+							setMode("edit");
+						}}
+						className="min-h-[280px]"
+					/>
+				) : (
+					<textarea
+						value={draft}
+						readOnly={!detail.canManage}
+						onChange={(event) => {
+							setDraft(event.target.value);
+						}}
+						onKeyDown={(event) => {
+							if (event.key === "s" && (event.metaKey || event.ctrlKey)) {
+								event.preventDefault();
+								void save();
+							}
+						}}
+						aria-label="Project instructions"
+						placeholder="Describe the project, its goals, constraints, and working conventions."
+						className={cn(
+							fieldClass,
+							"min-h-[280px] flex-1 resize-none py-3 font-mono text-[12px] leading-5",
+						)}
+					/>
+				)}
 				{!detail.canManage && (
 					<p className="mt-2 text-[11px] text-meta dark:text-panel-dim">
 						You have read-only access to this project.
