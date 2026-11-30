@@ -1,11 +1,13 @@
 """Personal provider subscriptions: sign-in, status, and token refresh.
 
 A subscription belongs to one user and serves its provider's catalog models
-for that user's runs only (see `ModelService`). Only ChatGPT exists today.
+for that user's runs only (see `ModelService`). Supported today: ChatGPT
+(device-code) and Claude (PKCE).
 """
 
+import json
 import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 import httpx
@@ -16,8 +18,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.dependencies import get_current_user
 from app.database import AsyncSessionLocal, get_db
 from app.exceptions import DomainValidationError, NotFoundError
-from app.model_providers import chatgpt
+from app.model_providers import chatgpt, claude
 from app.model_providers.chatgpt import ChatGPTAuthError, ChatGPTTokens, DeviceCode
+from app.model_providers.claude import ClaudeAuthError, ClaudeTokens
 from app.model_providers.models import (
     SUBSCRIPTION_SERVED_PROVIDER,
     ModelProviderSubscriptionDB,
@@ -29,6 +32,8 @@ from app.model_providers.schemas import (
     DeviceLoginResponse,
     ModelSubscriptionCreateDB,
     ModelSubscriptionResponse,
+    PKCECompleteResponse,
+    PKCELoginResponse,
 )
 from app.redis_client import get_redis
 from app.service import BaseService
@@ -39,17 +44,32 @@ from app.utils.encryption import decrypt_value, encrypt_value
 logger = logging.getLogger(__name__)
 
 
+class SubscriptionTokens(BaseModel):
+    """Token bundle stored for every subscription provider."""
+
+    access_token: str
+    refresh_token: str
+    expires_at: datetime
+    account_id: str | None = None
+    plan_type: str | None = None
+    email: str | None = None
+
+
 class ResolvedSubscription(BaseModel):
     """A personal subscription serving a run, with tokens fresh enough to
     start it (the chat model refreshes them itself as they near expiry)."""
 
     id: UUID
     provider: SubscriptionProviderType
-    tokens: ChatGPTTokens
+    tokens: SubscriptionTokens
 
 
 def _pending_key(provider: SubscriptionProviderType, user_id: UUID) -> str:
     return f"model-subscriptions:{provider.value}:device:{user_id}"
+
+
+def _pkce_key(provider: SubscriptionProviderType, user_id: UUID) -> str:
+    return f"model-subscriptions:{provider.value}:pkce:{user_id}"
 
 
 def _provider_type(provider: str) -> SubscriptionProviderType:
@@ -73,8 +93,8 @@ def _response(
     )
 
 
-def tokens_of(row: ModelProviderSubscriptionDB) -> ChatGPTTokens:
-    return ChatGPTTokens(
+def tokens_of(row: ModelProviderSubscriptionDB) -> SubscriptionTokens:
+    return SubscriptionTokens(
         access_token=decrypt_value(row.access_token_encrypted),
         refresh_token=decrypt_value(row.refresh_token_encrypted),
         expires_at=row.expires_at,
@@ -84,7 +104,7 @@ def tokens_of(row: ModelProviderSubscriptionDB) -> ChatGPTTokens:
     )
 
 
-def _store(row: ModelProviderSubscriptionDB, tokens: ChatGPTTokens) -> None:
+def _store(row: ModelProviderSubscriptionDB, tokens: SubscriptionTokens) -> None:
     row.access_token_encrypted = encrypt_value(tokens.access_token)
     row.refresh_token_encrypted = encrypt_value(tokens.refresh_token)
     row.expires_at = tokens.expires_at
@@ -93,29 +113,55 @@ def _store(row: ModelProviderSubscriptionDB, tokens: ChatGPTTokens) -> None:
     row.email = tokens.email or row.email
 
 
-async def refresh_subscription(subscription_id: UUID) -> ChatGPTTokens:
+def _to_subscription_tokens(
+    tokens: ChatGPTTokens | ClaudeTokens,
+) -> SubscriptionTokens:
+    return SubscriptionTokens(
+        access_token=tokens.access_token,
+        refresh_token=tokens.refresh_token,
+        expires_at=tokens.expires_at,
+        account_id=tokens.account_id,
+        plan_type=tokens.plan_type,
+        email=tokens.email,
+    )
+
+
+def _refresh_skew(provider: str) -> timedelta:
+    if provider == SubscriptionProviderType.claude.value:
+        return claude.REFRESH_SKEW
+    return chatgpt.REFRESH_SKEW
+
+
+async def refresh_subscription(subscription_id: UUID) -> SubscriptionTokens:
     """Refresh one subscription's tokens under a row lock, in a session of its
     own: refresh tokens rotate, so two runs refreshing at once would revoke
     each other, and the lock must not outlive this exchange (a run's session
     lasts as long as the run).
 
-    Raises ChatGPTAuthError when the grant is gone; the row is deleted so the
-    user is shown as disconnected and asked to sign in again."""
+    Raises ChatGPTAuthError or ClaudeAuthError when the grant is gone; the row
+    is deleted so the user is shown as disconnected and asked to sign in again.
+    """
     async with AsyncSessionLocal() as db:
         repository = ModelProviderSubscriptionRepository(db)
         row = await repository.lock(subscription_id)
         if row is None:
-            raise ChatGPTAuthError("The ChatGPT subscription was disconnected")
+            raise ChatGPTAuthError("The subscription was disconnected")
         current = tokens_of(row)
-        if datetime.now(UTC) < current.expires_at - chatgpt.REFRESH_SKEW:
+        skew = _refresh_skew(row.provider)
+        if datetime.now(UTC) < current.expires_at - skew:
             # Another process refreshed while this one waited for the lock.
             return current
         try:
-            tokens = await chatgpt.refresh_tokens(current.refresh_token)
-        except ChatGPTAuthError:
+            if row.provider == SubscriptionProviderType.claude.value:
+                fresh = await claude.refresh_tokens(current.refresh_token)
+            else:
+                fresh = await chatgpt.refresh_tokens(current.refresh_token)
+            tokens = _to_subscription_tokens(fresh)
+        except ChatGPTAuthError, ClaudeAuthError:
             logger.warning(
-                "ChatGPT subscription %s was revoked; disconnecting it",
+                "Subscription %s (%s) was revoked; disconnecting it",
                 subscription_id,
+                row.provider,
             )
             await repository.delete(row)
             await db.commit()
@@ -126,20 +172,24 @@ async def refresh_subscription(subscription_id: UUID) -> ChatGPTTokens:
         return tokens
 
 
-async def fresh_tokens(row: ModelProviderSubscriptionDB) -> ChatGPTTokens | None:
+async def fresh_tokens(row: ModelProviderSubscriptionDB) -> SubscriptionTokens | None:
     """The row's tokens, refreshed first when they are about to expire. None
-    when the grant was revoked (the subscription is then disconnected) or
-    OpenAI could not be reached to refresh it."""
+    when the grant was revoked (the subscription is then disconnected) or the
+    provider could not be reached to refresh it."""
     tokens = tokens_of(row)
-    if datetime.now(UTC) < tokens.expires_at - chatgpt.REFRESH_SKEW:
+    skew = _refresh_skew(row.provider)
+    if datetime.now(UTC) < tokens.expires_at - skew:
         return tokens
     try:
         return await refresh_subscription(row.id)
-    except ChatGPTAuthError:
+    except ChatGPTAuthError, ClaudeAuthError:
         return None
     except httpx.HTTPError:
         logger.warning(
-            "Could not refresh ChatGPT subscription %s", row.id, exc_info=True
+            "Could not refresh subscription %s (%s)",
+            row.id,
+            row.provider,
+            exc_info=True,
         )
         return None
 
@@ -165,6 +215,10 @@ class ModelSubscriptionService(
 
     async def start_login(self, provider: str) -> DeviceLoginResponse:
         provider_type = _provider_type(provider)
+        if provider_type is not SubscriptionProviderType.chatgpt:
+            raise DomainValidationError(
+                f"Provider {provider} does not use device-code login."
+            )
         code = await chatgpt.request_device_code()
         ttl = max(int((code.expires_at - datetime.now(UTC)).total_seconds()), 60)
         await get_redis().set(
@@ -181,6 +235,10 @@ class ModelSubscriptionService(
 
     async def poll_login(self, provider: str) -> DeviceLoginPollResponse:
         provider_type = _provider_type(provider)
+        if provider_type is not SubscriptionProviderType.chatgpt:
+            raise DomainValidationError(
+                f"Provider {provider} does not use device-code login."
+            )
         key = _pending_key(provider_type, self.user_id)
         raw = await get_redis().get(key)
         if raw is None:
@@ -202,15 +260,71 @@ class ModelSubscriptionService(
         model_ids = await chatgpt.list_codex_models(
             tokens.access_token, tokens.account_id
         )
-        row = await self._save(provider_type, tokens, model_ids)
+        row = await self._save(
+            provider_type, _to_subscription_tokens(tokens), model_ids
+        )
         return DeviceLoginPollResponse(
+            status="connected", subscription=_response(provider_type, row)
+        )
+
+    async def start_pkce_login(self, provider: str) -> PKCELoginResponse:
+        provider_type = _provider_type(provider)
+        if provider_type is not SubscriptionProviderType.claude:
+            raise DomainValidationError(f"Provider {provider} does not use PKCE login.")
+        challenge = claude.start_pkce_login()
+        ttl = max(int((challenge.expires_at - datetime.now(UTC)).total_seconds()), 60)
+        pending = {
+            "code_verifier": challenge.code_verifier,
+            "state": challenge.state,
+            "expires_at": challenge.expires_at.isoformat(),
+        }
+        await get_redis().set(
+            _pkce_key(provider_type, self.user_id),
+            json.dumps(pending),
+            ex=ttl,
+        )
+        return PKCELoginResponse(
+            authorize_url=challenge.authorize_url,
+            expires_at=challenge.expires_at,
+        )
+
+    async def complete_pkce_login(
+        self, provider: str, code: str, state: str | None
+    ) -> PKCECompleteResponse:
+        provider_type = _provider_type(provider)
+        if provider_type is not SubscriptionProviderType.claude:
+            raise DomainValidationError(f"Provider {provider} does not use PKCE login.")
+        key = _pkce_key(provider_type, self.user_id)
+        raw = await get_redis().get(key)
+        if raw is None:
+            raise DomainValidationError(
+                "Sign-in expired or was never started. Start again."
+            )
+        pending = json.loads(raw)
+        expires_at = datetime.fromisoformat(pending["expires_at"])
+        if datetime.now(UTC) >= expires_at:
+            await get_redis().delete(key)
+            raise DomainValidationError("Sign-in expired. Start again.")
+
+        tokens = await claude.exchange_code(
+            code=code,
+            state=state or "",
+            expected_state=pending["state"],
+            code_verifier=pending["code_verifier"],
+        )
+        await get_redis().delete(key)
+        model_ids = await claude.list_subscription_models(tokens.access_token)
+        row = await self._save(
+            provider_type, _to_subscription_tokens(tokens), model_ids
+        )
+        return PKCECompleteResponse(
             status="connected", subscription=_response(provider_type, row)
         )
 
     async def _save(
         self,
         provider: SubscriptionProviderType,
-        tokens: ChatGPTTokens,
+        tokens: SubscriptionTokens,
         model_ids: list[str] | None,
     ) -> ModelProviderSubscriptionDB:
         row = await self.repository.get_for_user(
@@ -239,7 +353,10 @@ class ModelSubscriptionService(
 
     async def disconnect(self, provider: str) -> ModelSubscriptionResponse:
         provider_type = _provider_type(provider)
-        await get_redis().delete(_pending_key(provider_type, self.user_id))
+        await get_redis().delete(
+            _pending_key(provider_type, self.user_id),
+            _pkce_key(provider_type, self.user_id),
+        )
         await self.repository.delete_for_user(self.user_id, provider_type.value)
         return _response(provider_type, None)
 

@@ -15,6 +15,8 @@ import type {
 	ModelProviderConfig,
 	ModelSubscription,
 	OllamaDiscoveryResult,
+	PkceComplete,
+	PkceLogin,
 	SubscriptionProvider,
 	WhitelistSyncResult,
 } from "@/types/models";
@@ -153,6 +155,28 @@ export async function pollSubscriptionLogin(
 ): Promise<DeviceLoginPoll> {
 	const response = await api.post<DeviceLoginPoll>(
 		`/model-providers/subscriptions/${provider}/device/poll`,
+	);
+	return response.data;
+}
+
+/** Start a PKCE sign-in (Claude): open authorizeUrl, then complete with the pasted code. */
+export async function startSubscriptionPkce(
+	provider: SubscriptionProvider,
+): Promise<PkceLogin> {
+	const response = await api.post<PkceLogin>(
+		`/model-providers/subscriptions/${provider}/pkce`,
+	);
+	return response.data;
+}
+
+export async function completeSubscriptionPkce(
+	provider: SubscriptionProvider,
+	code: string,
+	state?: string,
+): Promise<PkceComplete> {
+	const response = await api.post<PkceComplete>(
+		`/model-providers/subscriptions/${provider}/pkce/complete`,
+		{ code, state: state ?? null },
 	);
 	return response.data;
 }

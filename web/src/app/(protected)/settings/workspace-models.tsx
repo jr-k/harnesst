@@ -931,7 +931,10 @@ export default function WorkspaceModels({
 											</p>
 											{selectedGroup.provider.supportsSubscription && (
 												<p className="mt-1 text-[11px] text-meta dark:text-panel-dim">
-													Members can also run enabled models on their own ChatGPT
+													Members can also run enabled models on their own{" "}
+													{selectedGroup.provider.name === "anthropic"
+														? "Claude"
+														: "ChatGPT"}{" "}
 													subscription, connected from their profile.
 												</p>
 											)}

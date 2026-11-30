@@ -15,6 +15,9 @@ from app.model_providers.schemas import (
     ModelSubscriptionResponse,
     OllamaConnectionUpdate,
     OllamaDiscoveryResponse,
+    PKCECompleteRequest,
+    PKCECompleteResponse,
+    PKCELoginResponse,
     WhitelistSyncResponse,
 )
 from app.model_providers.service import ModelService, get_model_service
@@ -54,6 +57,27 @@ async def poll_model_subscription_login(
     service: ModelSubscriptionService = Depends(get_model_subscription_service),
 ) -> DeviceLoginPollResponse:
     return await service.poll_login(provider)
+
+
+@router.post("/subscriptions/{provider}/pkce", response_model=PKCELoginResponse)
+async def start_model_subscription_pkce(
+    provider: str,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> PKCELoginResponse:
+    """Start a PKCE sign-in (Claude): open the returned authorize_url, then
+    complete with the code pasted from the callback page."""
+    return await service.start_pkce_login(provider)
+
+
+@router.post(
+    "/subscriptions/{provider}/pkce/complete", response_model=PKCECompleteResponse
+)
+async def complete_model_subscription_pkce(
+    provider: str,
+    body: PKCECompleteRequest,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> PKCECompleteResponse:
+    return await service.complete_pkce_login(provider, body.code, body.state)
 
 
 @router.delete("/subscriptions/{provider}", response_model=ModelSubscriptionResponse)

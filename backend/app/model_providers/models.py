@@ -24,11 +24,13 @@ class SubscriptionProviderType(str, Enum):
     """Personal subscriptions a user can connect instead of an API key."""
 
     chatgpt = "chatgpt"
+    claude = "claude"
 
 
 # The model provider whose catalog entries each subscription can serve.
 SUBSCRIPTION_SERVED_PROVIDER: dict[SubscriptionProviderType, ModelProviderType] = {
     SubscriptionProviderType.chatgpt: ModelProviderType.openai,
+    SubscriptionProviderType.claude: ModelProviderType.anthropic,
 }
 
 

@@ -75,6 +75,25 @@ class DeviceLoginPollResponse(BaseModel):
     subscription: ModelSubscriptionResponse | None = None
 
 
+class PKCELoginResponse(BaseModel):
+    """Start a Claude (or other PKCE) subscription sign-in."""
+
+    authorize_url: str
+    expires_at: datetime
+
+
+class PKCECompleteRequest(BaseModel):
+    """The code (or `code#state`) pasted from Anthropic's callback page."""
+
+    code: str = Field(min_length=1, max_length=2048)
+    state: str | None = None
+
+
+class PKCECompleteResponse(BaseModel):
+    status: Literal["connected"]
+    subscription: ModelSubscriptionResponse
+
+
 class ModelProviderAPIKeyUpdate(BaseModel):
     api_key: str = Field(min_length=1, max_length=4096)
 

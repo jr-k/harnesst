@@ -60,7 +60,7 @@ export interface ModelProviderConfig {
 	supportsSubscription: boolean;
 }
 
-export type SubscriptionProvider = "chatgpt";
+export type SubscriptionProvider = "chatgpt" | "claude";
 
 // A user's personal provider subscription (GET /model-providers/subscriptions).
 export interface ModelSubscription {
@@ -85,6 +85,16 @@ export interface DeviceLogin {
 export interface DeviceLoginPoll {
 	status: "pending" | "connected" | "expired";
 	subscription: ModelSubscription | null;
+}
+
+export interface PkceLogin {
+	authorizeUrl: string;
+	expiresAt: string;
+}
+
+export interface PkceComplete {
+	status: "connected";
+	subscription: ModelSubscription;
 }
 
 export interface OllamaDiscoveryResult {

@@ -41,7 +41,7 @@ import { useWebPushStore } from "@/stores/web-push-store";
 import { useAccountNotifications } from "@/hooks/use-account-notifications";
 import type { CurrentUser } from "@/types/auth";
 import type { MCPConnectionDisconnectSummary } from "@/types/mcp-servers";
-import type { DeviceLogin, ModelSubscription } from "@/types/models";
+import type { DeviceLogin, ModelSubscription, PkceLogin } from "@/types/models";
 import type {
 	SlackIdentity,
 	SlackLinkCode,
@@ -728,14 +728,31 @@ function ConnectedAccountsCard() {
 	);
 }
 
+function subscriptionStatus(subscription: ModelSubscription | null): string {
+	if (!subscription?.isConnected) return "Not connected";
+	const plan = subscription.planType
+		? `${subscription.planType.charAt(0).toUpperCase()}${subscription.planType.slice(1)} plan`
+		: null;
+	return [
+		subscription.email ? `Connected as ${subscription.email}` : "Connected",
+		plan,
+	]
+		.filter(Boolean)
+		.join(" / ");
+}
+
 function ModelSubscriptionsCard() {
 	const confirmDialog = useConfirmDialog();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	const [subscription, setSubscription] = useState<ModelSubscription | null>(
 		null,
 	);
+	const [claudeSubscription, setClaudeSubscription] =
+		useState<ModelSubscription | null>(null);
 	const [login, setLogin] = useState<DeviceLogin | null>(null);
-	const [busy, setBusy] = useState(false);
+	const [claudeLogin, setClaudeLogin] = useState<PkceLogin | null>(null);
+	const [claudeCode, setClaudeCode] = useState("");
+	const [busy, setBusy] = useState<"chatgpt" | "claude" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -746,6 +763,9 @@ function ModelSubscriptionsCard() {
 				if (cancelled) return;
 				setSubscription(
 					subscriptions.find((item) => item.provider === "chatgpt") ?? null,
+				);
+				setClaudeSubscription(
+					subscriptions.find((item) => item.provider === "claude") ?? null,
 				);
 			})
 			.catch((caught: unknown) => {
@@ -798,7 +818,7 @@ function ModelSubscriptionsCard() {
 	}, [login, refreshModels]);
 
 	const connect = async () => {
-		setBusy(true);
+		setBusy("chatgpt");
 		setError(null);
 		try {
 			setLogin(await modelsApi.startSubscriptionLogin("chatgpt"));
@@ -807,7 +827,7 @@ function ModelSubscriptionsCard() {
 				getApiErrorMessage(caught, "Could not start the ChatGPT sign-in."),
 			);
 		} finally {
-			setBusy(false);
+			setBusy(null);
 		}
 	};
 
@@ -822,7 +842,7 @@ function ModelSubscriptionsCard() {
 			}))
 		)
 			return;
-		setBusy(true);
+		setBusy("chatgpt");
 		setError(null);
 		try {
 			setSubscription(await modelsApi.disconnectSubscription("chatgpt"));
@@ -832,25 +852,79 @@ function ModelSubscriptionsCard() {
 				getApiErrorMessage(caught, "Could not disconnect your subscription."),
 			);
 		} finally {
-			setBusy(false);
+			setBusy(null);
 		}
 	};
 
-	const connected = subscription?.isConnected ?? false;
-	const plan = subscription?.planType
-		? `${subscription.planType.charAt(0).toUpperCase()}${subscription.planType.slice(1)} plan`
-		: null;
-	const status = connected
-		? [subscription?.email ? `Connected as ${subscription.email}` : "Connected", plan]
-				.filter(Boolean)
-				.join(" / ")
-		: "Not connected";
+	const connectClaude = async () => {
+		setBusy("claude");
+		setError(null);
+		try {
+			const started = await modelsApi.startSubscriptionPkce("claude");
+			setClaudeLogin(started);
+			setClaudeCode("");
+			window.open(started.authorizeUrl, "_blank", "noopener,noreferrer");
+		} catch (caught: unknown) {
+			setError(
+				getApiErrorMessage(caught, "Could not start the Claude sign-in."),
+			);
+		} finally {
+			setBusy(null);
+		}
+	};
+
+	const completeClaude = async () => {
+		const code = claudeCode.trim();
+		if (!code) return;
+		setBusy("claude");
+		setError(null);
+		try {
+			const result = await modelsApi.completeSubscriptionPkce("claude", code);
+			setClaudeSubscription(result.subscription);
+			setClaudeLogin(null);
+			setClaudeCode("");
+			void refreshModels().catch(() => undefined);
+		} catch (caught: unknown) {
+			setError(
+				getApiErrorMessage(caught, "Could not finish the Claude sign-in."),
+			);
+		} finally {
+			setBusy(null);
+		}
+	};
+
+	const disconnectClaude = async () => {
+		if (
+			!(await confirmDialog({
+				title: "Disconnect your Claude subscription?",
+				description:
+					"Your conversations and triggers will use the workspace Anthropic API key again. Claude models become unavailable to you if the workspace has none.",
+				confirmLabel: "Disconnect",
+				destructive: true,
+			}))
+		)
+			return;
+		setBusy("claude");
+		setError(null);
+		try {
+			setClaudeSubscription(await modelsApi.disconnectSubscription("claude"));
+			void refreshModels().catch(() => undefined);
+		} catch (caught: unknown) {
+			setError(
+				getApiErrorMessage(caught, "Could not disconnect your subscription."),
+			);
+		} finally {
+			setBusy(null);
+		}
+	};
+
+	const claudeConnected = claudeSubscription?.isConnected ?? false;
 
 	return (
 		<section className="rounded-[12px] border border-border bg-card p-5">
 			<SectionHeading
 				title="Model subscriptions"
-				description="Run OpenAI models on your own ChatGPT plan instead of the workspace API key. Only your conversations and triggers use it."
+				description="Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
 			/>
 			<div className="overflow-hidden rounded-[9px] border border-input">
 				<div className="flex items-center gap-3 px-4 py-3.5">
@@ -860,17 +934,17 @@ function ModelSubscriptionsCard() {
 					<div className="min-w-0 flex-1">
 						<p className="text-[13px] font-semibold text-foreground">ChatGPT</p>
 						<p className="mt-0.5 truncate text-[12px] text-subtle dark:text-panel-body">
-							{status}
+							{subscriptionStatus(subscription)}
 						</p>
 					</div>
-					{connected ? (
+					{subscription?.isConnected ? (
 						<button
 							type="button"
-							disabled={busy}
+							disabled={busy !== null}
 							onClick={() => {
 								void disconnect();
 							}}
-							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className="flex w-[148px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
 						>
 							<Unlink className="size-3.5" />
 							Disconnect
@@ -878,13 +952,50 @@ function ModelSubscriptionsCard() {
 					) : (
 						<button
 							type="button"
-							disabled={busy || login !== null}
+							disabled={busy !== null || login !== null}
 							onClick={() => {
 								void connect();
 							}}
-							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
+							className="w-[148px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
 						>
-							{busy ? "Starting…" : "Connect ChatGPT"}
+							{busy === "chatgpt" ? "Starting…" : "Connect ChatGPT"}
+						</button>
+					)}
+				</div>
+				<div className="flex items-center gap-3 border-t border-input px-4 py-3.5">
+					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
+						<ModelSelectorLogo provider="anthropic" className="size-[55%]" />
+					</span>
+					<div className="min-w-0 flex-1">
+						<p className="text-[13px] font-semibold text-foreground">Claude</p>
+						<p className="mt-0.5 truncate text-[12px] text-subtle dark:text-panel-body">
+							{subscriptionStatus(claudeSubscription)}
+						</p>
+					</div>
+					{claudeConnected ? (
+						<button
+							type="button"
+							disabled={busy !== null}
+							onClick={() => {
+								void disconnectClaude();
+							}}
+							className="flex w-[148px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+						>
+							<Unlink className="size-3.5" />
+							Disconnect
+						</button>
+					) : (
+						<button
+							type="button"
+							disabled={busy !== null || claudeLogin !== null}
+							onClick={() => {
+								void connectClaude();
+							}}
+							className="w-[148px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
+						>
+							{busy === "claude" && claudeLogin === null
+								? "Starting…"
+								: "Connect Claude"}
 						</button>
 					)}
 				</div>
@@ -925,6 +1036,60 @@ function ModelSubscriptionsCard() {
 								setLogin(null);
 							}}
 							className="ml-auto shrink-0 cursor-pointer text-[11.5px] font-semibold text-subtle hover:text-foreground"
+						>
+							Cancel
+						</button>
+					</div>
+				</div>
+			)}
+			{claudeLogin && (
+				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
+					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
+						Sign in with your Claude account. After you approve access,
+						Anthropic shows a code. Paste it here. The sign-in expires at{" "}
+						{new Date(claudeLogin.expiresAt).toLocaleTimeString([], {
+							hour: "2-digit",
+							minute: "2-digit",
+						})}
+						.
+					</p>
+					<div className="mt-2 flex flex-wrap items-center gap-2">
+						<a
+							href={claudeLogin.authorizeUrl}
+							target="_blank"
+							rel="noreferrer"
+							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground"
+						>
+							<ExternalLink className="size-3.5" aria-hidden="true" />
+							Open Anthropic
+						</a>
+						<input
+							value={claudeCode}
+							onChange={(event) => {
+								setClaudeCode(event.target.value);
+							}}
+							placeholder="Paste the code"
+							autoComplete="off"
+							spellCheck={false}
+							className="min-w-[220px] flex-1 rounded-[6px] border border-input bg-card px-3 py-1.5 font-mono text-[12px] text-foreground outline-none placeholder:font-sans placeholder:text-meta focus:border-foreground/40"
+						/>
+						<button
+							type="button"
+							disabled={busy !== null || claudeCode.trim() === ""}
+							onClick={() => {
+								void completeClaude();
+							}}
+							className="shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background disabled:opacity-50"
+						>
+							{busy === "claude" ? "Connecting…" : "Finish connection"}
+						</button>
+						<button
+							type="button"
+							onClick={() => {
+								setClaudeLogin(null);
+								setClaudeCode("");
+							}}
+							className="shrink-0 cursor-pointer text-[11.5px] font-semibold text-subtle hover:text-foreground"
 						>
 							Cancel
 						</button>

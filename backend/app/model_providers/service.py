@@ -279,7 +279,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
 
         A user subscription serving the model wins over the workspace key.
         Its tokens are refreshed here when about to expire, which can reach
-        OpenAI; `resolve_credentials=False` skips that for pure availability
+        the provider; `resolve_credentials=False` skips that for pure availability
         checks (the subscription's presence is then enough)."""
         if not model_id:
             raise ModelUnavailableError("", "no model is set")
@@ -323,9 +323,15 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                     tokens=tokens,
                 )
             elif not api_key and not base_url:
+                kind = (
+                    "Claude"
+                    if subscription_row.provider
+                    == SubscriptionProviderType.claude.value
+                    else "ChatGPT"
+                )
                 raise ModelUnavailableError(
                     model_id,
-                    "your ChatGPT subscription could not be refreshed, "
+                    f"your {kind} subscription could not be refreshed, "
                     "reconnect it from your profile",
                 )
         # `is not None` (not truthiness): an empty string must clamp like any
