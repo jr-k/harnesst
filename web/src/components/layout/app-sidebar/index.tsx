@@ -580,12 +580,20 @@ export function AppSidebar() {
 		"/skills": skillsReady ? skills.length : undefined,
 	};
 
+	/** Leaves the open conversation for a new chat with its agent when it was
+	 * just deleted; replaced so Back cannot return to it. */
+	const leaveDeletedThreads = (threadIds: string[]) => {
+		const open = threadIds.find((id) => pathname.endsWith(`/chat/${id}`));
+		if (open) router.replace(pathname.slice(0, -(open.length + 1)));
+	};
+
 	const handleDeleteThread = (threadId: string) => {
 		if (!canDeleteThreads) return;
 		threadsApi
 			.deleteThread(threadId)
 			.then(() => {
 				removeThread(threadId);
+				leaveDeletedThreads([threadId]);
 			})
 			.catch((error) => {
 				console.error("Error deleting thread: ", error);
@@ -1378,6 +1386,7 @@ export function AppSidebar() {
 						}
 					});
 					selection.remove(succeeded);
+					leaveDeletedThreads(succeeded);
 					return failures;
 				}}
 			/>
