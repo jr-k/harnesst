@@ -289,7 +289,11 @@ export function ProjectTabs({
 			)}
 			{panel(
 				"context",
-				<ContextPanel detail={detail} onDirtyChange={setContextDirty} />,
+				<ContextPanel
+					detail={detail}
+					active={tab === "context"}
+					onDirtyChange={setContextDirty}
+				/>,
 			)}
 		</div>
 	);
