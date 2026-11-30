@@ -440,7 +440,7 @@ function FolderRow({
 				onClick={onOpen}
 				className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 text-left"
 			>
-				<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-hover text-foreground dark:bg-white/10 dark:text-foreground">
+				<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand dark:bg-panel-terminal/15 dark:text-panel-terminal">
 					<Folder className="size-4" />
 				</span>
 				<span className="min-w-0">
