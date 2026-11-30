@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.10](https://github.com/jr-k/harnesst/compare/backend-v2026.11.9...backend-v2026.11.10) (2026-11-30)
+
+
+### Features
+
+* **web:** approval badge on waiting threads, todo close dates, full-width project tabs ([#406](https://github.com/jr-k/harnesst/issues/406)) ([ce11fbb](https://github.com/jr-k/harnesst/commit/ce11fbba970d304af6b92157014bca5cbe0a14c3))
+
 ## [2026.11.9](https://github.com/jr-k/harnesst/compare/backend-v2026.11.8...backend-v2026.11.9) (2026-11-30)
 
 
