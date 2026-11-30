@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.11.15](https://github.com/jr-k/harnesst/compare/web-v2026.11.14...web-v2026.11.15) (2026-11-30)
+
+
+### Features
+
+* **projects:** parent folder row in the explorer ([#404](https://github.com/jr-k/harnesst/issues/404)) ([0cf01b2](https://github.com/jr-k/harnesst/commit/0cf01b23cd2ad7cabd59bea5b3caf104b0c099b8))
+
+
+### Bug Fixes
+
+* **web:** leave a conversation deleted from the sidebar ([#403](https://github.com/jr-k/harnesst/issues/403)) ([d1ba057](https://github.com/jr-k/harnesst/commit/d1ba057a0b8022f6c0b5190d26999e389b4ea708))
+
 ## [2026.11.14](https://github.com/jr-k/harnesst/compare/web-v2026.11.13...web-v2026.11.14) (2026-11-30)
 
 
