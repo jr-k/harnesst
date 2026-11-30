@@ -542,9 +542,10 @@ export function ContextPanel({
 							? {
 									path: nextPath,
 									kind: "todo",
-									todoItems: draftItems.map(({ text, status }) => ({
+									todoItems: draftItems.map(({ text, status, comment }) => ({
 										text,
 										status,
+										comment,
 									})),
 								}
 							: { path: nextPath, kind: "markdown", content },
@@ -684,6 +685,7 @@ export function ContextPanel({
 					status: "open",
 					createdAt: new Date().toISOString(),
 					completedAt: null,
+					comment: null,
 				},
 			],
 			(fileId) => addTodoItem(fileId, { text }),
@@ -692,10 +694,12 @@ export function ContextPanel({
 	};
 
 	const setTodoStatus = (item: TodoListItem, status: ProjectTodoStatus) => {
+		// Reopening undoes the close, and with it the comment on it.
+		const patch = status === "open" ? { status, comment: null } : { status };
 		if (!loaded) {
 			setDraftItems((items) =>
 				items.map((entry) =>
-					entry.id === item.id ? { ...entry, status } : entry,
+					entry.id === item.id ? { ...entry, ...patch } : entry,
 				),
 			);
 			return;
@@ -703,10 +707,29 @@ export function ContextPanel({
 		void changeTodos(
 			(items) =>
 				items.map((entry) =>
-					entry.id === item.id ? { ...entry, status } : entry,
+					entry.id === item.id ? { ...entry, ...patch } : entry,
 				),
 			(fileId) => updateTodoItem(fileId, item.id, { status }),
 			"The todo could not be updated.",
+		);
+	};
+
+	const commentTodo = (item: TodoListItem, comment: string | null) => {
+		if (!loaded) {
+			setDraftItems((items) =>
+				items.map((entry) =>
+					entry.id === item.id ? { ...entry, comment } : entry,
+				),
+			);
+			return;
+		}
+		void changeTodos(
+			(items) =>
+				items.map((entry) =>
+					entry.id === item.id ? { ...entry, comment } : entry,
+				),
+			(fileId) => updateTodoItem(fileId, item.id, { comment }),
+			"The comment could not be saved.",
 		);
 	};
 
@@ -824,6 +847,7 @@ export function ContextPanel({
 				id: item.id,
 				text: item.text,
 				status: item.status,
+				comment: item.comment,
 				pending: item.id.startsWith(PENDING_PREFIX),
 			}))
 		: draftItems;
@@ -1036,7 +1060,12 @@ export function ContextPanel({
 												setDraftKind(loaded?.kind ?? "markdown");
 												setDraftItems(
 													(loaded?.todoItems ?? []).map(
-														({ id, text, status }) => ({ id, text, status }),
+														({ id, text, status, comment }) => ({
+															id,
+															text,
+															status,
+															comment,
+														}),
 													),
 												);
 												setSelectedId(null);
@@ -1107,6 +1136,7 @@ export function ContextPanel({
 										canManage={detail.canManage}
 										onAdd={addTodo}
 										onStatusChange={setTodoStatus}
+										onCommentChange={commentTodo}
 										onMove={moveTodo}
 										onEdit={editTodo}
 										onDelete={deleteTodo}

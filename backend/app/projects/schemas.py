@@ -80,6 +80,8 @@ class ProjectTodoItem(SQLModel):
     created_at: datetime
     # When the item was done or abandoned.
     completed_at: datetime | None = None
+    # A note on why it was done or abandoned; cleared when the item reopens.
+    comment: str | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -90,6 +92,8 @@ class ProjectTodoItem(SQLModel):
 class ProjectTodoItemCreate(SQLModel):
     text: str = Field(min_length=1, max_length=2_000)
     status: ProjectTodoStatus = ProjectTodoStatus.open
+    # Done or abandoned items only.
+    comment: str | None = Field(default=None, max_length=2_000)
 
     @model_validator(mode="before")
     @classmethod
@@ -107,6 +111,8 @@ class ProjectTodoItemWrite(ProjectTodoItemCreate):
 class ProjectTodoItemPatch(SQLModel):
     text: str | None = Field(default=None, min_length=1, max_length=2_000)
     status: ProjectTodoStatus | None = None
+    # Done or abandoned items only; null or "" removes it, omitted keeps it.
+    comment: str | None = Field(default=None, max_length=2_000)
 
     @model_validator(mode="before")
     @classmethod
