@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.16](https://github.com/jr-k/harnesst/compare/web-v2026.11.15...web-v2026.11.16) (2026-11-30)
+
+
+### Features
+
+* **web:** approval badge on waiting threads, todo close dates, full-width project tabs ([#406](https://github.com/jr-k/harnesst/issues/406)) ([ce11fbb](https://github.com/jr-k/harnesst/commit/ce11fbba970d304af6b92157014bca5cbe0a14c3))
+
 ## [2026.11.15](https://github.com/jr-k/harnesst/compare/web-v2026.11.14...web-v2026.11.15) (2026-11-30)
 
 
