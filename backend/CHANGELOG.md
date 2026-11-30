@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.11.12](https://github.com/jr-k/harnesst/compare/backend-v2026.11.11...backend-v2026.11.12) (2026-11-30)
+
+
+### Features
+
+* **models:** run OpenAI models on a personal ChatGPT subscription ([#410](https://github.com/jr-k/harnesst/issues/410)) ([a36a474](https://github.com/jr-k/harnesst/commit/a36a4746132d770e8a3bc569d7168e97cd7ffd77))
+
 ## [2026.11.11](https://github.com/jr-k/harnesst/compare/backend-v2026.11.10...backend-v2026.11.11) (2026-11-30)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.11.18](https://github.com/jr-k/harnesst/compare/web-v2026.11.17...web-v2026.11.18) (2026-11-30)
+
+
+### Features
+
+* **models:** run OpenAI models on a personal ChatGPT subscription ([#410](https://github.com/jr-k/harnesst/issues/410)) ([a36a474](https://github.com/jr-k/harnesst/commit/a36a4746132d770e8a3bc569d7168e97cd7ffd77))
+* **projects:** open the project and context trees in a swipeable drawer on mobile ([#411](https://github.com/jr-k/harnesst/issues/411)) ([7c8b663](https://github.com/jr-k/harnesst/commit/7c8b66311cb8c319d162af71a11701beb51f7c1b))
+
 ## [2026.11.17](https://github.com/jr-k/harnesst/compare/web-v2026.11.16...web-v2026.11.17) (2026-11-30)
 
 
