@@ -16,6 +16,7 @@ import {
 	CircleCheck,
 	ChevronDown,
 	ChevronRight,
+	CornerLeftUp,
 	Folder,
 	FolderInput,
 	FolderPlus,
@@ -415,6 +416,35 @@ const ResourceMenuButton = forwardRef<
 		</button>
 	);
 });
+
+function ParentFolderRow({
+	parentName,
+	onOpen,
+}: {
+	parentName: string;
+	onOpen: () => void;
+}) {
+	return (
+		<button
+			type="button"
+			onClick={onOpen}
+			aria-label={`Back to ${parentName}`}
+			className="group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-border bg-card/60 px-3 py-3 text-left transition-[border-color,background-color] hover:border-border-hover hover:bg-card"
+		>
+			<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand dark:bg-panel-terminal/15 dark:text-panel-terminal">
+				<CornerLeftUp className="size-4" />
+			</span>
+			<span className="min-w-0">
+				<span className="block font-mono text-[13px] font-semibold text-foreground">
+					..
+				</span>
+				<span className="mt-0.5 block truncate text-[10.5px] text-meta">
+					Back to {parentName}
+				</span>
+			</span>
+		</button>
+	);
+}
 
 function FolderRow({
 	folder,
@@ -1176,6 +1206,9 @@ export default function ProjectDetailView({
 		selectedFolderId,
 		normalized.foldersById,
 	);
+	const parentFolderId = selectedFolderId
+		? (normalized.foldersById.get(selectedFolderId)?.parentId ?? null)
+		: null;
 	const folderHref = (folderId: string | null) => {
 		const params = new URLSearchParams(searchParams.toString());
 		if (folderId) params.set("folder", folderId);
@@ -1347,21 +1380,37 @@ export default function ProjectDetailView({
 				</p>
 			</div>
 		)
-	) : folders.length + threads.length + triggers.length > 0 ? (
-		<div className="grid grid-cols-1 gap-2">
-			{folders.map(renderFolder)}
-			{threads.map(renderThread)}
-			{triggers.map(renderTrigger)}
-		</div>
 	) : (
-		<div className="flex min-h-60 flex-col items-center justify-center rounded-[12px] border border-dashed border-border bg-sidebar/30 text-center">
-			<Folder className="size-8 text-faint" />
-			<p className="mt-3 text-[13px] font-semibold text-foreground">
-				This folder is empty
-			</p>
-			<p className="mt-1 max-w-xs text-[11.5px] leading-5 text-meta">
-				Start a conversation or create a folder to organize project work.
-			</p>
+		<div className="grid grid-cols-1 gap-2">
+			{selectedFolderId !== null && (
+				<ParentFolderRow
+					parentName={
+						(parentFolderId &&
+							normalized.foldersById.get(parentFolderId)?.name) ||
+						detail.name
+					}
+					onOpen={() => {
+						updateQuery({ folder: parentFolderId });
+					}}
+				/>
+			)}
+			{folders.length + threads.length + triggers.length > 0 ? (
+				<>
+					{folders.map(renderFolder)}
+					{threads.map(renderThread)}
+					{triggers.map(renderTrigger)}
+				</>
+			) : (
+				<div className="flex min-h-60 flex-col items-center justify-center rounded-[12px] border border-dashed border-border bg-sidebar/30 text-center">
+					<Folder className="size-8 text-faint" />
+					<p className="mt-3 text-[13px] font-semibold text-foreground">
+						This folder is empty
+					</p>
+					<p className="mt-1 max-w-xs text-[11.5px] leading-5 text-meta">
+						Start a conversation or create a folder to organize project work.
+					</p>
+				</div>
+			)}
 		</div>
 	);
 
