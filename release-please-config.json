@@ -67,8 +67,7 @@
     "web": {
       "release-type": "node",
       "package-name": "harnesst-web",
-      "component": "web",
-      "release-as": "2026.11.13"
+      "component": "web"
     }
   }
 }
