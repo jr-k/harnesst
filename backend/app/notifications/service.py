@@ -1,4 +1,6 @@
 import hashlib
+import logging
+from typing import Any
 from urllib.parse import urlencode
 from uuid import UUID
 
@@ -7,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.repository import AgentRepository
 from app.appearance.service import InstanceAppearanceService
-from app.database import get_db
+from app.database import get_checkpointer, get_db
 from app.exceptions import DomainValidationError
 from app.notifications.repository import (
     SlackNotificationSettingsRepository,
@@ -22,9 +24,19 @@ from app.notifications.schemas import (
     WebPushSubscriptionUpsert,
 )
 from app.notifications.settings import web_push_settings
+from app.runtime.checkpoints import checkpoint_thread_id
+from app.runtime.hitl import load_interrupt_scope, pending_approval_requests
+from app.runtime.protocol.events import is_elicitation
 from app.threads.models import ThreadDB
 from app.users.repository import UserRepository
 from app.utils.encryption import encrypt_value
+
+
+logger = logging.getLogger(__name__)
+
+#: Leads the title of a notification for a run waiting on the user, so it
+#: stands out from the "answered" ones.
+ATTENTION_MARK = "⚠️"
 
 
 class SlackNotificationSettingsService:
@@ -108,6 +120,54 @@ def get_web_push_subscription_service(
     return WebPushSubscriptionService(db)
 
 
+async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
+    """Title and body naming what a paused run is waiting on, or None when
+    the checkpoint cannot tell."""
+    try:
+        async with get_checkpointer() as checkpointer:
+            scope = await load_interrupt_scope(
+                checkpointer, checkpoint_thread_id(thread.workspace_id, thread.id)
+            )
+    except Exception:  # noqa: BLE001 — the generic copy still goes out
+        logger.warning(
+            "Could not read the pending request of thread %s", thread.id, exc_info=True
+        )
+        return None
+    if scope is None:
+        return None
+    value = scope.interrupt.value
+    if is_elicitation(value):
+        tool_name = value.get("tool_name") or "An MCP tool"
+        message = next(
+            (
+                request["message"]
+                for request in value.get("requests") or []
+                if isinstance(request, dict) and request.get("message")
+            ),
+            None,
+        )
+        return (
+            "Input needed",
+            f"{tool_name}: {message}" if message else f"{tool_name} needs your answer.",
+        )
+    names = list(
+        dict.fromkeys(
+            request["tool_name"]
+            for request in pending_approval_requests(
+                scope.root, scope.state, interrupt_id=scope.interrupt.id
+            )
+        )
+    )
+    if not names:
+        return None
+    subject = names[0] if len(names) == 1 else f"{names[0]} (+{len(names) - 1} more)"
+    subagent = scope.subagent_type
+    return (
+        "Approval needed",
+        f"Allow {subject} for {subagent}?" if subagent else f"Allow {subject}?",
+    )
+
+
 async def stage_run_web_push_deliveries(
     db: AsyncSession,
     *,
@@ -138,14 +198,17 @@ async def stage_run_web_push_deliveries(
     }.get(status)
     if copy is None:
         return
+    awaiting_user = status == "interrupted"
     # The thread's own choice (seeded from the account default, and from the
-    # trigger's setting for trigger firings) decides.
-    enabled = thread.notifications_enabled
-    if enabled is None:
-        user = await UserRepository(db).get(user_id)
-        enabled = user is not None and user.notifications_enabled
-    if not enabled:
-        return
+    # trigger's setting for trigger firings) decides — except for a run paused
+    # on the user: it stays stuck until someone answers, so it always notifies.
+    if not awaiting_user:
+        enabled = thread.notifications_enabled
+        if enabled is None:
+            user = await UserRepository(db).get(user_id)
+            enabled = user is not None and user.notifications_enabled
+        if not enabled:
+            return
     agent = await AgentRepository(db, thread.workspace_id).get_scoped(thread.agent_id)
     agent_name = agent.name if agent is not None else "Agent"
     query = urlencode(
@@ -156,16 +219,20 @@ async def stage_run_web_push_deliveries(
         }
     )
     title, body = copy
+    if awaiting_user:
+        title, body = await _pending_request_copy(thread) or copy
+        title = f"{ATTENTION_MARK} {title} · {agent_name}"
+    elif status == "success":
+        title = f"{agent_name} answered"
+    else:
+        title = f"{agent_name}: {title}"
     appearance = await InstanceAppearanceService(db).get_settings()
-    payload = {
-        "title": (
-            f"{agent_name} answered"
-            if status == "success"
-            else f"{agent_name}: {title}"
-        ),
+    payload: dict[str, Any] = {
+        "title": title,
         "body": body,
         "tag": f"run:{run_id}",
         "icon": "/pwa-icon-192.png",
+        "requireInteraction": awaiting_user,
         "data": {
             "runId": run_id,
             "threadId": thread.id,

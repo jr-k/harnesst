@@ -43,6 +43,7 @@ self.addEventListener("push", (event) => {
 				badge: payload.badge,
 				data: payload.data,
 				renotify: true,
+				requireInteraction: Boolean(payload.requireInteraction),
 			});
 		})(),
 	);
