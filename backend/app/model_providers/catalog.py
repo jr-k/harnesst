@@ -10,8 +10,14 @@ from langchain_core.messages import AIMessage, BaseMessage
 from langchain_deepseek import ChatDeepSeek
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
+from langchain_openai.chat_models.codex import _ChatOpenAICodex
 
+from app.model_providers.chatgpt import SubscriptionTokenProvider
 from app.model_providers.settings import model_provider_settings
+from app.model_providers.subscriptions import (
+    ResolvedSubscription,
+    refresh_subscription,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -177,6 +183,11 @@ class ResponsesChatOpenAI(ChatOpenAI):
                 for item in items
             ]
         return payload
+
+
+class ChatGPTSubscriptionChatOpenAI(ResponsesChatOpenAI, _ChatOpenAICodex):
+    """OpenAI models served by a user's ChatGPT subscription (Codex backend),
+    with the same replay repairs as the API-key path."""
 
 
 _ANTHROPIC_SERVER_CALL_TYPES = frozenset({"server_tool_use", "mcp_tool_use"})
@@ -364,8 +375,16 @@ class ChatModelFactory:
         reasoning_effort: str | None = None,
         base_url: str | None = None,
         context_window: int | None = None,
+        subscription: ResolvedSubscription | None = None,
+        session_id: str | None = None,
     ):
-        model = self._build(provider, model_id, api_key, reasoning_effort, base_url)
+        model = (
+            self._build_subscription(
+                provider, model_id, subscription, reasoning_effort, session_id
+            )
+            if subscription is not None
+            else self._build(provider, model_id, api_key, reasoning_effort, base_url)
+        )
         # The catalog wins over langchain's bundled profile, which lags new
         # models; whatever reads the window (the context footprint, deepagents'
         # summarization) reads it from the profile.
@@ -375,6 +394,35 @@ class ChatModelFactory:
                 "max_input_tokens": context_window,
             }
         return model
+
+    def _build_subscription(
+        self,
+        provider: str,
+        model_id: str,
+        subscription: ResolvedSubscription,
+        reasoning_effort: str | None,
+        session_id: str | None,
+    ):
+        if provider != "openai":
+            raise ValueError(f"Provider {provider} cannot be served by a subscription")
+        subscription_id = subscription.id
+
+        async def refresh():
+            return await refresh_subscription(subscription_id)
+
+        # The Codex backend forces streaming, store=False and the Responses
+        # API; `session_id` keys its prompt cache, so a thread reuses it
+        # across turns.
+        return ChatGPTSubscriptionChatOpenAI(
+            model=model_id,
+            token_provider=SubscriptionTokenProvider(subscription.tokens, refresh),
+            originator=model_provider_settings.chatgpt_originator,
+            **({"session_id": session_id} if session_id else {}),
+            max_retries=0,
+            reasoning_effort=reasoning_effort,
+            stream_usage=True,
+            include=["reasoning.encrypted_content"],
+        )
 
     def _build(
         self,

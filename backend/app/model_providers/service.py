@@ -1,11 +1,15 @@
 """ModelService — the single definition of "is this model usable right now".
 
 A model is available iff it is in the whitelist AND its serving provider has
-an API key configured AND a workspace admin has enabled it (row in `models`
-with is_enabled=true; row absent = disabled). Every consumer goes through
-this service: the run-creation gate, Agent.build's backstop, trigger
-create/update, the picker endpoint, and the thread response's
-`model_available` flag.
+an API key configured (or the user has a personal subscription serving it)
+AND a workspace admin has enabled it (row in `models` with is_enabled=true;
+row absent = disabled). Every consumer goes through this service: the
+run-creation gate, Agent.build's backstop, trigger create/update, the picker
+endpoint, and the thread response's `model_available` flag.
+
+Availability is per user once subscriptions exist: callers acting for a user
+(the run's thread owner, the trigger owner, the requester) pass `user_id`.
+Without it only workspace credentials count.
 """
 
 import logging
@@ -17,6 +21,7 @@ from fastapi import Depends
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.dependencies import get_current_user
 from app.database import get_db
 from app.exceptions import (
     DomainValidationError,
@@ -25,9 +30,12 @@ from app.exceptions import (
 )
 from app.model_providers.catalog import GOOGLE_ADC_SENTINEL, provider_api_keys
 from app.model_providers.models import (
+    SUBSCRIPTION_SERVED_PROVIDER,
     ModelDB,
     ModelProviderCatalogEntryDB,
+    ModelProviderSubscriptionDB,
     ModelProviderType,
+    SubscriptionProviderType,
 )
 from app.model_providers.ollama import (
     DiscoveredOllamaModel,
@@ -37,6 +45,7 @@ from app.model_providers.ollama import (
 from app.model_providers.repository import (
     ModelProviderCatalogRepository,
     ModelProviderCredentialRepository,
+    ModelProviderSubscriptionRepository,
     ModelRepository,
 )
 from app.model_providers.schemas import (
@@ -48,16 +57,22 @@ from app.model_providers.schemas import (
     ProviderCredentialSource,
     WhitelistSyncResponse,
 )
+from app.model_providers.subscriptions import ResolvedSubscription, fresh_tokens
 from app.model_providers.whitelist import (
     SupportedModel,
     get_whitelist,
     sync_whitelist,
 )
 from app.service import BaseService
+from app.users.models import UserDB
 from app.workspaces.dependencies import get_active_workspace_id
 
 
 logger = logging.getLogger(__name__)
+
+SUBSCRIPTION_CAPABLE_PROVIDERS: frozenset[str] = frozenset(
+    provider.value for provider in SUBSCRIPTION_SERVED_PROVIDER.values()
+)
 
 
 class ResolvedModel(BaseModel):
@@ -68,6 +83,9 @@ class ResolvedModel(BaseModel):
     runtime_model_id: str
     api_key: str | None = None
     base_url: str | None = None
+    # Set when the user's subscription serves the model instead of the
+    # workspace API key.
+    subscription: ResolvedSubscription | None = None
     # The effort to send: the thread's choice clamped to the whitelist
     # entry's declared levels, else the entry's applied default. None = the
     # model declares no default — send nothing, provider default applies.
@@ -123,14 +141,50 @@ def _catalog_entry(row: ModelProviderCatalogEntryDB) -> SupportedModel:
     )
 
 
+def _subscription_serves(
+    row: ModelProviderSubscriptionDB | None, entry: SupportedModel
+) -> bool:
+    if row is None:
+        return False
+    if row.model_ids is None:
+        return True
+    return (entry.runtime_model_id or entry.model_id) in row.model_ids
+
+
 class ModelService(BaseService[ModelDB, ModelRepository]):
     not_found_message = "Model not found"
 
-    def __init__(self, db: AsyncSession, workspace_id: UUID | None = None):
+    def __init__(
+        self,
+        db: AsyncSession,
+        workspace_id: UUID | None = None,
+        user_id: UUID | None = None,
+    ):
         super().__init__(db, ModelRepository(db, workspace_id))
         self.workspace_id = workspace_id
+        self.user_id = user_id
         self.credential_repository = ModelProviderCredentialRepository(db, workspace_id)
         self.catalog_repository = ModelProviderCatalogRepository(db, workspace_id)
+        self.subscription_repository = ModelProviderSubscriptionRepository(db)
+        self._subscription_rows: dict[str, ModelProviderSubscriptionDB] | None = None
+
+    async def _subscriptions(self) -> dict[str, ModelProviderSubscriptionDB]:
+        """The user's subscriptions keyed by the model provider they serve."""
+        if self.user_id is None:
+            return {}
+        if self._subscription_rows is None:
+            served = {
+                kind.value: provider.value
+                for kind, provider in SUBSCRIPTION_SERVED_PROVIDER.items()
+            }
+            self._subscription_rows = {
+                served[row.provider]: row
+                for row in await self.subscription_repository.list_for_user(
+                    self.user_id
+                )
+                if row.provider in served
+            }
+        return self._subscription_rows
 
     async def _provider_api_keys(self) -> dict[str, str]:
         """Resolve credentials with encrypted DB values taking precedence.
@@ -162,17 +216,23 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         return (await self._provider_api_keys()).get(provider), None
 
     async def list_available(self) -> list[SupportedModel]:
-        """The models users may pick: whitelist ∧ provider key ∧ admin-enabled."""
+        """The models users may pick: whitelist ∧ (provider key ∨ the user's
+        subscription) ∧ admin-enabled."""
         catalog = await self._effective_catalog()
         keys = await self._provider_api_keys()
         base_urls = await self.credential_repository.list_base_urls()
+        subscriptions = await self._subscriptions()
         enabled = await self._enabled_keys()
         return [
             m
             for m in catalog
             if m.is_available
             and m.supports_tools
-            and (m.provider in keys or m.provider in base_urls)
+            and (
+                m.provider in keys
+                or m.provider in base_urls
+                or _subscription_serves(subscriptions.get(m.provider), m)
+            )
             and (m.provider, m.model_id) in enabled
         ]
 
@@ -198,7 +258,11 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         )
 
     async def ensure_available(
-        self, model_id: str | None, reasoning_effort: str | None = None
+        self,
+        model_id: str | None,
+        reasoning_effort: str | None = None,
+        *,
+        resolve_credentials: bool = True,
     ) -> ResolvedModel:
         """The chokepoint: raise ModelUnavailableError with the precise reason,
         or return what ChatModelFactory needs. Called by RunService.create
@@ -211,7 +275,12 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         the CDN file is the policy knob for what unset means — and a model
         with no default falls through to its provider-default path. Strict
         validation of *new* choices happens at selection time via
-        `validate_reasoning_effort`."""
+        `validate_reasoning_effort`.
+
+        A user subscription serving the model wins over the workspace key.
+        Its tokens are refreshed here when about to expire, which can reach
+        OpenAI; `resolve_credentials=False` skips that for pure availability
+        checks (the subscription's presence is then enough)."""
         if not model_id:
             raise ModelUnavailableError("", "no model is set")
         catalog = await self._effective_catalog()
@@ -228,8 +297,11 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             raise ModelUnavailableError(
                 model_id, "it does not advertise the tool support Harnesst requires"
             )
+        subscription_row = (await self._subscriptions()).get(entry.provider)
+        if not _subscription_serves(subscription_row, entry):
+            subscription_row = None
         api_key, base_url = await self._provider_connection(entry.provider)
-        if not api_key and not base_url:
+        if subscription_row is None and not api_key and not base_url:
             raise ModelUnavailableError(
                 model_id,
                 f"provider '{entry.provider}' is not configured",
@@ -241,6 +313,21 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             raise ModelUnavailableError(
                 model_id, "it has been disabled by a workspace admin"
             )
+        subscription: ResolvedSubscription | None = None
+        if subscription_row is not None and resolve_credentials:
+            tokens = await fresh_tokens(subscription_row)
+            if tokens is not None:
+                subscription = ResolvedSubscription(
+                    id=subscription_row.id,
+                    provider=SubscriptionProviderType(subscription_row.provider),
+                    tokens=tokens,
+                )
+            elif not api_key and not base_url:
+                raise ModelUnavailableError(
+                    model_id,
+                    "your ChatGPT subscription could not be refreshed, "
+                    "reconnect it from your profile",
+                )
         # `is not None` (not truthiness): an empty string must clamp like any
         # other undeclared value, never slip through to the factory.
         if (
@@ -260,8 +347,9 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             provider=entry.provider,
             model_id=entry.model_id,
             runtime_model_id=entry.runtime_model_id or entry.model_id,
-            api_key=api_key,
-            base_url=base_url,
+            api_key=None if subscription else api_key,
+            base_url=None if subscription else base_url,
+            subscription=subscription,
             reasoning_effort=reasoning_effort,
             minimal_reasoning_effort=(
                 entry.reasoning_effort_levels[0]
@@ -319,7 +407,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
 
     async def is_available(self, model_id: str | None) -> bool:
         try:
-            await self.ensure_available(model_id)
+            await self.ensure_available(model_id, resolve_credentials=False)
         except ModelUnavailableError:
             return False
         return True
@@ -385,7 +473,11 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                     "This model does not advertise tool support, which Harnesst requires."
                 )
             api_key, base_url = await self._provider_connection(provider)
-            if not api_key and not base_url:
+            if (
+                not api_key
+                and not base_url
+                and provider not in SUBSCRIPTION_CAPABLE_PROVIDERS
+            ):
                 raise DomainValidationError(
                     f"Configure provider '{provider}' before enabling models."
                 )
@@ -608,6 +700,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                 ModelProviderConfigResponse(
                     name=provider_type,
                     is_configured=bool(key),
+                    supports_subscription=provider in SUBSCRIPTION_CAPABLE_PROVIDERS,
                     source=source,
                     last4=key[-4:]
                     if key and len(key) >= 10 and source != ProviderCredentialSource.adc
@@ -636,6 +729,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         return ModelProviderConfigResponse(
             name=provider_type,
             is_configured=True,
+            supports_subscription=provider_type.value in SUBSCRIPTION_CAPABLE_PROVIDERS,
             source=ProviderCredentialSource.database,
             last4=api_key[-4:] if len(api_key) >= 10 else None,
             key_length=len(api_key),
@@ -726,5 +820,6 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
 def get_model_service(
     db: AsyncSession = Depends(get_db),
     workspace_id: UUID = Depends(get_active_workspace_id),
+    current_user: UserDB = Depends(get_current_user),
 ) -> ModelService:
-    return ModelService(db, workspace_id)
+    return ModelService(db, workspace_id, current_user.id)

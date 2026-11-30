@@ -116,8 +116,9 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         self,
         model_id: str | None,
         reasoning_effort: str | None,
+        user_id: UUID,
     ) -> tuple[str | None, str | None]:
-        model_service = ModelService(self.db, self.workspace_id)
+        model_service = ModelService(self.db, self.workspace_id, user_id)
         if model_id is not None and await model_service.is_available(model_id):
             if reasoning_effort is not None and not (
                 await ModelService.is_reasoning_effort_declared(
@@ -138,7 +139,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             raise NotFoundError(self.not_found_message)
         response = _thread_with_agent(*row)
         response.model_available = await ModelService(
-            self.db, self.workspace_id
+            self.db, self.workspace_id, row[0].user_id
         ).is_available(response.model_id)
         return response
 
@@ -298,6 +299,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             model_id, default_effort = await self._resolve_agent_defaults(
                 spec.agent.default_model_id,
                 spec.agent.default_reasoning_effort,
+                user_id,
             )
             if reasoning_effort is None:
                 reasoning_effort = default_effort
@@ -457,7 +459,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             thread,
             update={
                 "model_available": await ModelService(
-                    self.db, self.workspace_id
+                    self.db, self.workspace_id, thread.user_id
                 ).is_available(thread.model_id)
             },
         )
@@ -634,7 +636,9 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         self, thread_id: str, data: ThreadModelUpdate
     ) -> ThreadResponse:
         thread = await self._lock_editable(thread_id)
-        await ModelService(self.db, self.workspace_id).ensure_available(data.model_id)
+        await ModelService(self.db, self.workspace_id, thread.user_id).ensure_available(
+            data.model_id, resolve_credentials=False
+        )
         await ModelService.validate_reasoning_effort(
             data.model_id, data.reasoning_effort
         )
@@ -977,6 +981,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             model_id, reasoning_effort = await self._resolve_agent_defaults(
                 spec.agent.default_model_id,
                 spec.agent.default_reasoning_effort,
+                UUID(user_id),
             )
             (
                 default_disabled_mcp_server_ids,

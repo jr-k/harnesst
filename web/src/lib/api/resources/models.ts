@@ -8,10 +8,14 @@
  */
 import { api } from "@/lib/api/client";
 import type {
+	DeviceLogin,
+	DeviceLoginPoll,
 	ManagedModel,
 	Model,
 	ModelProviderConfig,
+	ModelSubscription,
 	OllamaDiscoveryResult,
+	SubscriptionProvider,
 	WhitelistSyncResult,
 } from "@/types/models";
 
@@ -124,6 +128,42 @@ export async function setQuickModel(
 /** Unset the quick model: the thread's model at minimal effort is used. */
 export async function clearQuickModel(): Promise<void> {
 	await api.delete("/model-providers/models/quick");
+}
+
+/** The current user's personal subscriptions, connected or not. */
+export async function listSubscriptions(): Promise<ModelSubscription[]> {
+	const response = await api.get<ModelSubscription[]>(
+		"/model-providers/subscriptions",
+	);
+	return response.data;
+}
+
+/** Start a device-code sign-in: show the code, then poll until connected. */
+export async function startSubscriptionLogin(
+	provider: SubscriptionProvider,
+): Promise<DeviceLogin> {
+	const response = await api.post<DeviceLogin>(
+		`/model-providers/subscriptions/${provider}/device`,
+	);
+	return response.data;
+}
+
+export async function pollSubscriptionLogin(
+	provider: SubscriptionProvider,
+): Promise<DeviceLoginPoll> {
+	const response = await api.post<DeviceLoginPoll>(
+		`/model-providers/subscriptions/${provider}/device/poll`,
+	);
+	return response.data;
+}
+
+export async function disconnectSubscription(
+	provider: SubscriptionProvider,
+): Promise<ModelSubscription> {
+	const response = await api.delete<ModelSubscription>(
+		`/model-providers/subscriptions/${provider}`,
+	);
+	return response.data;
 }
 
 /** Re-pull the CDN whitelist; reports what was added and removed. */

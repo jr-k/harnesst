@@ -296,8 +296,8 @@ async def list_models(ctx: Context) -> list[dict[str, Any]]:
     the values accepted as a reasoning effort for that model, and
     reasoning_effort_default is the level applied when none is set.
     """
-    async with tool_session(ctx) as (db, _user, workspace_id):
-        service = ModelService(db, workspace_id)
+    async with tool_session(ctx) as (db, user, workspace_id):
+        service = ModelService(db, workspace_id, user.id)
         available = await service.list_available()
         default_model_id = await service.get_default_model_id(available)
         return [

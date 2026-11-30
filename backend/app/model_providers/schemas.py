@@ -1,11 +1,12 @@
 from datetime import datetime
 from enum import Enum
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 from sqlmodel import SQLModel
 
-from app.model_providers.models import ModelProviderType
+from app.model_providers.models import ModelProviderType, SubscriptionProviderType
 from app.model_providers.pricing import TokenPrices
 
 
@@ -33,6 +34,45 @@ class ModelProviderConfigResponse(BaseModel):
     base_url: str | None = None
     last4: str | None = None
     key_length: int | None = None
+    # Members can serve this provider's models with a personal subscription,
+    # so its models may be enabled without a workspace API key.
+    supports_subscription: bool = False
+
+
+class ModelSubscriptionCreateDB(SQLModel):
+    user_id: UUID
+    provider: str
+    access_token_encrypted: str
+    refresh_token_encrypted: str
+    expires_at: datetime
+    account_id: str | None = None
+    plan_type: str | None = None
+    email: str | None = None
+    model_ids: list[str] | None = None
+
+
+class ModelSubscriptionResponse(BaseModel):
+    provider: SubscriptionProviderType
+    # The model provider whose catalog this subscription serves.
+    serves: ModelProviderType
+    is_connected: bool
+    email: str | None = None
+    plan_type: str | None = None
+    # None = the provider did not report its model list.
+    model_ids: list[str] | None = None
+    connected_at: datetime | None = None
+
+
+class DeviceLoginResponse(BaseModel):
+    user_code: str
+    verification_url: str
+    interval: int
+    expires_at: datetime
+
+
+class DeviceLoginPollResponse(BaseModel):
+    status: Literal["pending", "connected", "expired"]
+    subscription: ModelSubscriptionResponse | None = None
 
 
 class ModelProviderAPIKeyUpdate(BaseModel):

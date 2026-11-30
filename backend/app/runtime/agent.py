@@ -1021,7 +1021,8 @@ class Agent:
         # Backstop for the RunService.create gate: covers the race where the
         # model is disabled between enqueue and worker pickup, and any future
         # path that builds an agent without going through `create`.
-        resolved = await ModelService(db, thread.workspace_id).ensure_available(
+        model_service = ModelService(db, thread.workspace_id, thread.user_id)
+        resolved = await model_service.ensure_available(
             thread.model_id, reasoning_effort=thread.reasoning_effort
         )
         web_search_enabled = (
@@ -1049,6 +1050,8 @@ class Agent:
             reasoning_effort=reasoning_effort,
             base_url=resolved.base_url,
             context_window=resolved.context_window,
+            subscription=resolved.subscription,
+            session_id=str(thread.id),
         )
         # The lazy MCP router is one tiny call per prompt. It runs on the
         # workspace quick model when an admin flagged one; otherwise on the
@@ -1059,7 +1062,7 @@ class Agent:
             item.tool_discovery_mode is ToolDiscoveryMode.lazy
             for item in [spec.agent, *spec.subagents]
         ):
-            quick = await ModelService(db, thread.workspace_id).resolve_quick()
+            quick = await model_service.resolve_quick()
             if quick is not None:
                 router_model = ChatModelFactory().create(
                     quick.provider,
@@ -1067,6 +1070,8 @@ class Agent:
                     quick.api_key,
                     reasoning_effort=quick.minimal_reasoning_effort,
                     base_url=quick.base_url,
+                    subscription=quick.subscription,
+                    session_id=str(thread.id),
                 )
             else:
                 minimal_effort = compatible_reasoning_effort(
@@ -1083,6 +1088,8 @@ class Agent:
                         resolved.api_key,
                         reasoning_effort=minimal_effort,
                         base_url=resolved.base_url,
+                        subscription=resolved.subscription,
+                        session_id=str(thread.id),
                     )
                 )
 

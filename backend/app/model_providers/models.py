@@ -1,7 +1,9 @@
+from datetime import datetime
 from enum import Enum
 from uuid import UUID
 
-from sqlalchemy import Column, Index, Text, text
+from sqlalchemy import Column, DateTime, Index, Text, text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, UniqueConstraint
 
 from app.models import BaseDBModel
@@ -16,6 +18,18 @@ class ModelProviderType(str, Enum):
     openrouter = "openrouter"
     meta = "meta"
     ollama = "ollama"
+
+
+class SubscriptionProviderType(str, Enum):
+    """Personal subscriptions a user can connect instead of an API key."""
+
+    chatgpt = "chatgpt"
+
+
+# The model provider whose catalog entries each subscription can serve.
+SUBSCRIPTION_SERVED_PROVIDER: dict[SubscriptionProviderType, ModelProviderType] = {
+    SubscriptionProviderType.chatgpt: ModelProviderType.openai,
+}
 
 
 class ModelDB(BaseDBModel, table=True):
@@ -90,6 +104,37 @@ class ModelProviderCredentialDB(BaseDBModel, table=True):
         default=None, sa_column=Column(Text, nullable=True)
     )
     base_url: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+
+
+class ModelProviderSubscriptionDB(BaseDBModel, table=True):
+    """One user's personal provider subscription (e.g. ChatGPT Plus), connected
+    over OAuth. It serves its provider's models for that user's runs only, so a
+    subscription is never shared across the workspace."""
+
+    __tablename__ = "model_provider_subscriptions"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "provider",
+            name="uq_model_provider_subscriptions_user_provider",
+        ),
+    )
+
+    user_id: UUID = Field(foreign_key="users.id", ondelete="CASCADE", index=True)
+    provider: str = Field(nullable=False)
+    access_token_encrypted: str = Field(sa_column=Column(Text, nullable=False))
+    refresh_token_encrypted: str = Field(sa_column=Column(Text, nullable=False))
+    expires_at: datetime = Field(
+        sa_column=Column(DateTime(timezone=True), nullable=False)
+    )
+    account_id: str | None = Field(default=None)
+    plan_type: str | None = Field(default=None)
+    email: str | None = Field(default=None)
+    # Model ids the provider reports for this subscription. None = unknown:
+    # every catalog model of the served provider is attempted.
+    model_ids: list[str] | None = Field(
+        default=None, sa_column=Column(JSONB, nullable=True)
+    )
 
 
 class ModelProviderCatalogEntryDB(BaseDBModel, table=True):
