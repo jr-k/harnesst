@@ -12,6 +12,7 @@ import {
 	FolderPlus,
 	ListChecks,
 	ListPlus,
+	ListTree,
 	Loader2,
 	MoreHorizontal,
 	Plus,
@@ -21,6 +22,7 @@ import {
 import { nanoid } from "nanoid";
 import { toast } from "sonner";
 
+import { TreeDrawer } from "@/components/layout/tree-drawer";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
@@ -149,7 +151,7 @@ function ContextTreeView({
 									aria-label={`More options for ${folder.name}`}
 									className={cn(
 										menuButtonClass,
-										"opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+										"opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
 									)}
 								>
 									<MoreHorizontal className="size-3.5" />
@@ -254,9 +256,11 @@ function ContextTreeView({
 
 export function ContextPanel({
 	detail,
+	active,
 	onDirtyChange,
 }: {
 	detail: ProjectDetail;
+	active: boolean;
 	onDirtyChange: (dirty: boolean) => void;
 }) {
 	const confirm = useConfirmDialog();
@@ -292,6 +296,7 @@ export function ContextPanel({
 		| null
 	>(null);
 	const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+	const [filesOpen, setFilesOpen] = useState(false);
 	const [folderDialog, setFolderDialog] =
 		useState<ContextFolderDialogState>(null);
 	const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT_WIDTH);
@@ -810,6 +815,108 @@ export function ContextPanel({
 	const isEmpty =
 		detail.contextFiles.length === 0 && detail.contextFolders.length === 0;
 
+	const closeFiles = () => {
+		setFilesOpen(false);
+	};
+
+	const filesActions = (
+		<div className="flex items-center gap-0.5">
+			<button
+				type="button"
+				aria-label="Refresh context"
+				title="Refresh context"
+				disabled={refreshing}
+				onClick={() => {
+					void refresh();
+				}}
+				className={cn(menuButtonClass, "disabled:cursor-default")}
+			>
+				<RefreshCw className={cn("size-3.5", refreshing && "animate-spin")} />
+			</button>
+			{detail.canManage && (
+				<DropdownMenu
+					align="start"
+					trigger={
+						<button
+							type="button"
+							aria-label="New context item"
+							className={menuButtonClass}
+						>
+							<Plus className="size-3.5" />
+						</button>
+					}
+					items={[
+						{
+							label: "New file",
+							icon: <FilePlus2 />,
+							onClick: () => {
+								closeFiles();
+								void startNew("markdown", "");
+							},
+						},
+						{
+							label: "New todo list",
+							icon: <ListPlus />,
+							onClick: () => {
+								closeFiles();
+								void startNew("todo", "");
+							},
+						},
+						{
+							label: "New folder",
+							icon: <FolderPlus />,
+							onClick: () => {
+								closeFiles();
+								setFolderDialog({ mode: "create", parent: "" });
+							},
+						},
+					]}
+				/>
+			)}
+		</div>
+	);
+
+	const filesTree = isEmpty ? (
+		<p className="px-2 py-5 text-center text-[11px] text-meta">
+			No context files
+		</p>
+	) : (
+		<ContextTreeView
+			root={tree}
+			selectedId={selectedId}
+			collapsed={collapsed}
+			canManage={detail.canManage}
+			onToggle={(folderPath) => {
+				setCollapsed((current) => {
+					const next = new Set(current);
+					if (next.has(folderPath)) next.delete(folderPath);
+					else next.add(folderPath);
+					return next;
+				});
+			}}
+			onSelect={(id) => {
+				closeFiles();
+				void choose(id);
+			}}
+			onNewFile={(nextKind, folder) => {
+				closeFiles();
+				void startNew(nextKind, folder);
+			}}
+			onNewFolder={(parent) => {
+				closeFiles();
+				setFolderDialog({ mode: "create", parent });
+			}}
+			onMoveFolder={(folder) => {
+				closeFiles();
+				setFolderDialog({ mode: "move", path: folder.path });
+			}}
+			onDeleteFolder={(folder) => {
+				closeFiles();
+				void removeFolder(folder);
+			}}
+		/>
+	);
+
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
 			<div
@@ -823,101 +930,13 @@ export function ContextPanel({
 					style={
 						{ "--context-sidebar-width": `${sidebarWidth}px` } as CSSProperties
 					}
-					className="relative flex max-h-56 shrink-0 flex-col border-b border-border bg-sidebar/45 lg:max-h-none lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)] lg:border-b-0 lg:border-r"
+					className="relative hidden shrink-0 flex-col border-r border-border bg-sidebar/45 lg:flex lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)]"
 				>
 					<div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
 						<span className="text-[11.5px] font-semibold text-label">Files</span>
-						<div className="flex items-center gap-0.5">
-							<button
-								type="button"
-								aria-label="Refresh context"
-								title="Refresh context"
-								disabled={refreshing}
-								onClick={() => {
-									void refresh();
-								}}
-								className={cn(menuButtonClass, "disabled:cursor-default")}
-							>
-								<RefreshCw
-									className={cn("size-3.5", refreshing && "animate-spin")}
-								/>
-							</button>
-							{detail.canManage && (
-								<DropdownMenu
-									align="start"
-									trigger={
-										<button
-											type="button"
-											aria-label="New context item"
-											className={menuButtonClass}
-										>
-											<Plus className="size-3.5" />
-										</button>
-									}
-									items={[
-										{
-											label: "New file",
-											icon: <FilePlus2 />,
-											onClick: () => {
-												void startNew("markdown", "");
-											},
-										},
-										{
-											label: "New todo list",
-											icon: <ListPlus />,
-											onClick: () => {
-												void startNew("todo", "");
-											},
-										},
-										{
-											label: "New folder",
-											icon: <FolderPlus />,
-											onClick: () => {
-												setFolderDialog({ mode: "create", parent: "" });
-											},
-										},
-									]}
-								/>
-							)}
-						</div>
+						{filesActions}
 					</div>
-					<div className="min-h-0 flex-1 overflow-y-auto p-2">
-						{isEmpty ? (
-							<p className="px-2 py-5 text-center text-[11px] text-meta">
-								No context files
-							</p>
-						) : (
-							<ContextTreeView
-								root={tree}
-								selectedId={selectedId}
-								collapsed={collapsed}
-								canManage={detail.canManage}
-								onToggle={(folderPath) => {
-									setCollapsed((current) => {
-										const next = new Set(current);
-										if (next.has(folderPath)) next.delete(folderPath);
-										else next.add(folderPath);
-										return next;
-									});
-								}}
-								onSelect={(id) => {
-									void choose(id);
-								}}
-								onNewFile={(nextKind, folder) => {
-									void startNew(nextKind, folder);
-								}}
-								onNewFolder={(parent) => {
-									setFolderDialog({ mode: "create", parent });
-								}}
-								onMoveFolder={(folder) => {
-									setFolderDialog({ mode: "move", path: folder.path });
-								}}
-								onDeleteFolder={(folder) => {
-									void removeFolder(folder);
-								}}
-							/>
-						)}
-					</div>
+					<div className="min-h-0 flex-1 overflow-y-auto p-2">{filesTree}</div>
 					<div
 						role="separator"
 						aria-label="Resize context files"
@@ -977,6 +996,22 @@ export function ContextPanel({
 					/>
 				</div>
 				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col p-4">
+					<button
+						type="button"
+						onClick={() => {
+							setFilesOpen(true);
+						}}
+						className="mb-3 flex h-9 w-full shrink-0 cursor-pointer items-center gap-2 rounded-[8px] border border-input bg-card px-3 text-left transition-colors hover:border-border-hover lg:hidden"
+					>
+						<ListTree className="size-3.5 shrink-0 text-meta" />
+						<span className="text-[12px] font-semibold text-foreground">
+							Files
+						</span>
+						<span className="min-w-0 flex-1 truncate font-mono text-[11px] text-meta">
+							{loaded?.path ?? ""}
+						</span>
+						<ChevronRight className="size-3.5 shrink-0 text-meta" />
+					</button>
 					{remoteState && (
 						<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 							<div className="flex items-start gap-2">
@@ -1199,6 +1234,17 @@ export function ContextPanel({
 					}}
 				/>
 			)}
+			<TreeDrawer
+				open={filesOpen}
+				onOpenChange={setFilesOpen}
+				below="lg"
+				active={active}
+				title="Context files"
+				description="Markdown files and todo lists shared with the agent."
+				actions={filesActions}
+			>
+				{filesTree}
+			</TreeDrawer>
 			<ContextFolderDialog
 				projectId={detail.id}
 				state={folderDialog}

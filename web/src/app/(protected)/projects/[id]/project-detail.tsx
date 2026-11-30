@@ -57,6 +57,7 @@ import { UsageBadge } from "@/components/usage/usage-badge";
 import { ProjectVisibilityEditor } from "@/components/sharing/project-visibility-editor";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
 import { FolderDialog } from "@/components/layout/app-sidebar/folder-dialog";
+import { TreeDrawer } from "@/components/layout/tree-drawer";
 import {
 	type BulkThread,
 	ThreadBulkMenu,
@@ -1016,6 +1017,7 @@ export default function ProjectDetailView({
 			: storedView;
 	const [query, setQuery] = useState("");
 	const [expanded, setExpanded] = useState<Set<string>>(new Set());
+	const [treeOpen, setTreeOpen] = useState(false);
 	const [folderDialog, setFolderDialog] = useState<FolderDialogState>(null);
 	const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 	// Set when deleting one conversation from its menu instead of the selection.
@@ -1425,6 +1427,29 @@ export default function ProjectDetailView({
 		</div>
 	);
 
+	const projectTree = (
+		<ProjectTreeNavigation
+			detail={detail}
+			selectedFolderId={selectedFolderId}
+			expanded={effectiveExpanded}
+			onSelect={(id) => {
+				updateQuery({ folder: id });
+				setTreeOpen(false);
+			}}
+			onToggle={(id) => {
+				setExpanded((current) => {
+					const next = new Set(current);
+					if (next.has(id)) next.delete(id);
+					else next.add(id);
+					return next;
+				});
+			}}
+			onToggleCompletion={(thread) => {
+				void toggleCompletion(thread);
+			}}
+		/>
+	);
+
 	return (
 		<>
 			{accessLost && (
@@ -1517,7 +1542,20 @@ export default function ProjectDetailView({
 											className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 										/>
 									</div>
-									<ProjectViewToggle value={view} onChange={setView} />
+									<div className="hidden md:contents">
+										<ProjectViewToggle value={view} onChange={setView} />
+									</div>
+									<button
+										type="button"
+										aria-label="Open project tree"
+										title="Project tree"
+										onClick={() => {
+											setTreeOpen(true);
+										}}
+										className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-meta transition-colors hover:text-foreground md:hidden"
+									>
+										<ListTree className="size-4" />
+									</button>
 									<DropdownMenu
 										trigger={
 											<button
@@ -1558,28 +1596,20 @@ export default function ProjectDetailView({
 
 							<div className="flex min-h-0 flex-1">
 								{view === "split" && (
-									<aside className="hidden w-56 shrink-0 overflow-y-auto border-r border-border bg-sidebar/30 p-3 sm:block">
-										<ProjectTreeNavigation
-											detail={detail}
-											selectedFolderId={selectedFolderId}
-											expanded={effectiveExpanded}
-											onSelect={(id) => {
-												updateQuery({ folder: id });
-											}}
-											onToggle={(id) => {
-												setExpanded((current) => {
-													const next = new Set(current);
-													if (next.has(id)) next.delete(id);
-													else next.add(id);
-													return next;
-												});
-											}}
-											onToggleCompletion={(thread) => {
-												void toggleCompletion(thread);
-											}}
-										/>
+									<aside className="hidden w-56 shrink-0 overflow-y-auto border-r border-border bg-sidebar/30 p-3 md:block">
+										{projectTree}
 									</aside>
 								)}
+								<TreeDrawer
+									open={treeOpen}
+									onOpenChange={setTreeOpen}
+									below="md"
+									active={tab === "explorer"}
+									title="Project tree"
+									description="Browse the folders and conversations of this project."
+								>
+									{projectTree}
+								</TreeDrawer>
 								<main className="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
 									<div className="mb-4 flex w-full items-end justify-between gap-3">
 										<div className="min-w-0 flex-1">
@@ -1608,32 +1638,6 @@ export default function ProjectDetailView({
 										</div>
 									</div>
 									<div className="w-full">
-										{view === "split" && (
-											<div className="mb-4 sm:hidden">
-												<label className="text-[11px] font-semibold text-label">
-													Folder
-													<select
-														value={selectedFolderId ?? ""}
-														onChange={(event) => {
-															updateQuery({ folder: event.target.value || null });
-														}}
-														className="mt-1.5 h-9 w-full rounded-[8px] border border-input bg-card px-3 text-[12px] text-foreground outline-none focus:border-brand"
-													>
-														<option value="">Project root</option>
-														{detail.folders.map((folder) => (
-															<option key={folder.id} value={folder.id}>
-																{getProjectFolderAncestors(
-																	folder.id,
-																	normalized.foldersById,
-																)
-																	.map((item) => item.name)
-																	.join(" / ")}
-															</option>
-														))}
-													</select>
-												</label>
-											</div>
-										)}
 										{selectableThreadIds.length > 0 && (
 											<BulkActionBar
 												selectedCount={selection.selectedCount}
