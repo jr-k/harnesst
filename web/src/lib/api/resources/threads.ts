@@ -332,6 +332,16 @@ export async function listThreadRuns(threadId: string): Promise<Run[]> {
 	return response.data;
 }
 
+export async function cancelThreadRun(
+	threadId: string,
+	runId: string,
+): Promise<Run> {
+	const response = await api.post<Run>(
+		`/threads/${threadId}/runs/${runId}/cancel`,
+	);
+	return response.data;
+}
+
 export async function getActiveRun(threadId: string): Promise<Run | null> {
 	const response = await api.get<Run | null>(
 		`/threads/${threadId}/runs/active`,

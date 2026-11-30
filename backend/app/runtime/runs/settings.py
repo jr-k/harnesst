@@ -19,6 +19,10 @@ class RunSettings(BaseSettings):
     # How often a running worker polls its control channel for a Stop — the
     # upper bound on cancel latency.
     cancel_poll_seconds: float = 1.0
+    # How long a stopped run may take to unwind (save the partial answer,
+    # close tool sessions) before it is finalized as `cancelled` regardless,
+    # so a Stop never waits on a model or tool that ignores cancellation.
+    cancel_grace_seconds: float = Field(default=5.0, gt=0, allow_inf_nan=False)
     # Deprecated compatibility setting. Kept so existing deployments and
     # callers can still parse it; the dispatcher no longer reads this value.
     claim_interval_seconds: float = 0.5
