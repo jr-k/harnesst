@@ -44,6 +44,7 @@ from app.users.schemas import (
     PasswordChange,
     PreferencesOnboardingPatch,
     ProfilePatch,
+    ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
     TwoFactorDisableRequest,
@@ -136,6 +137,19 @@ class UserService(BaseService[UserDB, UserRepository]):
         await self.db.flush()
         await self.db.refresh(user)
         return user
+
+    async def get_thread_tabs(self, user_id: UUID, workspace_id: UUID) -> ThreadTabs:
+        _, membership = await self._get_in_workspace(user_id, workspace_id)
+        return ThreadTabs.model_validate({"tabs": membership.thread_tabs})
+
+    async def set_thread_tabs(
+        self, user_id: UUID, workspace_id: UUID, data: ThreadTabs
+    ) -> ThreadTabs:
+        _, membership = await self._get_in_workspace(user_id, workspace_id)
+        membership.thread_tabs = [tab.model_dump(mode="json") for tab in data.tabs]
+        self.db.add(membership)
+        await self.db.flush()
+        return data
 
     async def update_notifications(
         self, user: UserDB, data: NotificationPreference

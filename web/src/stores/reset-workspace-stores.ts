@@ -7,6 +7,7 @@ import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useSkillsStore } from "@/stores/skills-store";
+import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
 import { useTriggersStore } from "@/stores/triggers-store";
@@ -51,5 +52,6 @@ export function resetWorkspaceStores(): void {
 		optimisticMessages: new Map(),
 	});
 	useWorkspaceEventsStore.getState().reset();
+	useThreadTabsStore.getState().reset();
 	useChatHeaderStore.getState().clearCurrentChat();
 }

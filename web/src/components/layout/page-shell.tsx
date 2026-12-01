@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { ChatHeader } from "@/components/layout/chat-header";
 import { SupervisionBanner } from "@/components/layout/supervision-banner";
+import { ThreadTabBar } from "@/components/layout/thread-tab-bar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useUserStore } from "@/stores/user-store";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 			{isChat ? (
 				<main className="relative flex-1 min-w-0 flex h-svh flex-col bg-background overflow-hidden">
 					<SupervisionBanner />
+					<ThreadTabBar />
 					<ChatHeader />
 					<div className="flex flex-1 flex-col min-h-0 overflow-hidden">
 						{children}

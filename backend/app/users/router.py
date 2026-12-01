@@ -23,6 +23,7 @@ from app.users.schemas import (
     PreferencesOnboardingPatch,
     PreferencesOnboardingResponse,
     ProfilePatch,
+    ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
     TwoFactorDisableRequest,
@@ -139,6 +140,29 @@ async def update_preferences_onboarding(
 ) -> PreferencesOnboardingResponse:
     user = await service.update_preferences_onboarding(current_user, data)
     return PreferencesOnboardingResponse(version=user.preferences_onboarding_version)
+
+
+@router.get("/me/thread-tabs", response_model=ThreadTabs)
+async def get_thread_tabs(
+    current_user: UserDB = Depends(get_current_user),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UserService = Depends(get_user_service),
+) -> ThreadTabs:
+    return await service.get_thread_tabs(current_user.id, workspace_id)
+
+
+@router.put("/me/thread-tabs", response_model=ThreadTabs)
+async def update_thread_tabs(
+    data: ThreadTabs,
+    request: Request,
+    current_user: UserDB = Depends(get_current_user),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UserService = Depends(get_user_service),
+) -> ThreadTabs:
+    # A supervising admin browses with the user's tabs but never rewrites them.
+    if getattr(request.state, "supervision_actor", None) is not None:
+        return await service.get_thread_tabs(current_user.id, workspace_id)
+    return await service.set_thread_tabs(current_user.id, workspace_id, data)
 
 
 @router.get("/me/notifications", response_model=NotificationPreference)

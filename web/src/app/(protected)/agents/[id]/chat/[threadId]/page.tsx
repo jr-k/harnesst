@@ -43,6 +43,8 @@ import type { QueuedPrompt } from "@/types/runs";
 import { ArtifactWorkspace } from "@/components/artifacts/workspace";
 import { isElicitation } from "@/lib/transcript";
 import { useThreadsStore } from "@/stores/threads-store";
+import { useThreadTabsStore } from "@/stores/thread-tabs-store";
+import { threadTabFromThread } from "@/lib/thread-tabs";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import {
@@ -649,9 +651,12 @@ const ChatPage = () => {
       : null);
 
   const { setCurrentChat, clearCurrentChat, setCost } = useChatHeaderStore();
+  const syncThreadTabs = useThreadTabsStore((state) => state.sync);
   useEffect(() => {
-    if (thread) setCurrentChat(chatHeaderFromThread(thread));
-  }, [thread, setCurrentChat]);
+    if (!thread) return;
+    setCurrentChat(chatHeaderFromThread(thread));
+    syncThreadTabs([threadTabFromThread(thread)]);
+  }, [thread, setCurrentChat, syncThreadTabs]);
   useEffect(() => clearCurrentChat, [clearCurrentChat]);
   // The header is global: never leave the previous thread's subtotal visible
   // while the new thread is opening or running.

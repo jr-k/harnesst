@@ -5,6 +5,7 @@
 import { api } from "@/lib/api/client";
 import type { Paginated } from "@/types/api";
 import type { CurrentUser } from "@/types/auth";
+import type { ThreadTab } from "@/types/thread-tabs";
 import type {
 	InstanceUser,
 	RoleCounts,
@@ -100,6 +101,23 @@ export async function updatePreferencesOnboarding(
 		{ version },
 	);
 	return response.data.version;
+}
+
+export async function getThreadTabs(): Promise<ThreadTab[]> {
+	const response = await api.get<{ tabs: ThreadTab[] }>("/users/me/thread-tabs");
+	return response.data.tabs;
+}
+
+/** `keepalive` lets a save started while the page unloads still land. */
+export async function saveThreadTabs(
+	tabs: ThreadTab[],
+	{ keepalive = false }: { keepalive?: boolean } = {},
+): Promise<void> {
+	await api.put(
+		"/users/me/thread-tabs",
+		{ tabs },
+		keepalive ? { adapter: "fetch", fetchOptions: { keepalive: true } } : undefined,
+	);
 }
 
 export async function setTimezone(timezone: string): Promise<string> {

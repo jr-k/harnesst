@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import Field as PydanticField
+from pydantic import Field as PydanticField, field_validator
 from sqlmodel import Field, SQLModel
 
 from app.users.models import OAuthAccountBase, WorkspaceRole
@@ -111,6 +111,35 @@ class PreferencesOnboardingPatch(SQLModel):
 
 class PreferencesOnboardingResponse(SQLModel):
     version: int
+
+
+MAX_THREAD_TABS = 50
+
+
+class ThreadTab(SQLModel):
+    """An open conversation tab. Everything but the ids is a display
+    snapshot the client refreshes whenever it reads the thread."""
+
+    thread_id: str = Field(min_length=1, max_length=255)
+    agent_id: UUID
+    title: str | None = Field(default=None, max_length=500)
+    agent_name: str | None = Field(default=None, max_length=255)
+    agent_emoji: str | None = Field(default=None, max_length=32)
+    agent_color: str | None = Field(default=None, max_length=32)
+    agent_image_revision: str | None = Field(default=None, max_length=64)
+
+
+class ThreadTabs(SQLModel):
+    tabs: list[ThreadTab] = PydanticField(
+        default_factory=list, max_length=MAX_THREAD_TABS
+    )
+
+    @field_validator("tabs")
+    @classmethod
+    def unique_threads(cls, tabs: list[ThreadTab]) -> list[ThreadTab]:
+        if len({tab.thread_id for tab in tabs}) != len(tabs):
+            raise ValueError("tabs contains duplicate thread_id entries")
+        return tabs
 
 
 class NotificationPreference(SQLModel):
