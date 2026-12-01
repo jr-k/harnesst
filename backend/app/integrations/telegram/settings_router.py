@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, File, Response, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.dependencies import require_agent_permission
@@ -23,6 +23,7 @@ from app.integrations.telegram.service import (
     get_telegram_workspace_service,
 )
 from app.users.models import UserDB
+from app.utils.images import process_profile_photo
 from app.workspaces.dependencies import get_active_workspace_id
 
 
@@ -108,6 +109,22 @@ async def update_agent_telegram_bot(
     service: TelegramBotService = Depends(get_telegram_bot_service),
 ) -> TelegramBotResponse:
     return await service.update(agent_id, bot_id, data)
+
+
+@router.put(
+    "/agents/{agent_id}/integrations/telegram/{bot_id}/photo",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(_require_agent_admin)],
+)
+async def set_agent_telegram_bot_photo(
+    agent_id: UUID,
+    bot_id: UUID,
+    file: UploadFile = File(...),
+    service: TelegramBotService = Depends(get_telegram_bot_service),
+) -> Response:
+    photo = await process_profile_photo(file)
+    await service.set_profile_photo(agent_id, bot_id, photo)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.delete(

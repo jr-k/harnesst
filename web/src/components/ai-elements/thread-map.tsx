@@ -40,17 +40,12 @@ function scrollContainerFor(element: HTMLElement): HTMLElement | null {
 	return null;
 }
 
-const smoothScrollBehavior = (): ScrollBehavior =>
-	window.matchMedia("(prefers-reduced-motion: reduce)").matches
-		? "auto"
-		: "smooth";
-
-function jumpToPrompt(anchorId: string, behavior: ScrollBehavior) {
+function jumpToPrompt(anchorId: string) {
 	const target = document.getElementById(anchorId);
 	if (!target) return;
 	const scrollContainer = scrollContainerFor(target);
 	if (!scrollContainer) {
-		target.scrollIntoView({ behavior, block: "center" });
+		target.scrollIntoView({ behavior: "instant", block: "center" });
 		return;
 	}
 	const containerRect = scrollContainer.getBoundingClientRect();
@@ -61,7 +56,7 @@ function jumpToPrompt(anchorId: string, behavior: ScrollBehavior) {
 	const activationOffset = Math.min(180, scrollContainer.clientHeight * 0.3);
 	scrollContainer.scrollTo({
 		top: Math.max(0, targetTop - activationOffset + 1),
-		behavior,
+		behavior: "instant",
 	});
 }
 
@@ -127,7 +122,7 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 		setScrubIndex(index);
 		if (lastJumpRef.current === index) return;
 		lastJumpRef.current = index;
-		jumpToPrompt(prompts[index].anchorId, "auto");
+		jumpToPrompt(prompts[index].anchorId);
 	};
 
 	return (
@@ -231,7 +226,7 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 								}
 								onClick={(event) => {
 									if (event.detail !== 0) return;
-									jumpToPrompt(prompt.anchorId, smoothScrollBehavior());
+									jumpToPrompt(prompt.anchorId);
 									close();
 								}}
 								className="relative z-10 flex min-h-0 flex-1 items-center justify-end pr-4 outline-none"
@@ -497,7 +492,7 @@ export const ThreadMap = memo(function ThreadMap({ messages }: ThreadMapProps) {
 											aria-current={isActive ? "location" : undefined}
 											aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
 											onClick={() => {
-												jumpToPrompt(prompt.anchorId, smoothScrollBehavior());
+												jumpToPrompt(prompt.anchorId);
 											}}
 											className="group relative z-10 flex h-[18px] w-16 cursor-pointer items-center justify-end pr-5 outline-none"
 										>

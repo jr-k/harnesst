@@ -8,6 +8,7 @@
 import { api } from "@/lib/api/client";
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
 import type { Paginated } from "@/types/api";
+import type { ModelCredentialSource } from "@/types/models";
 import type { HumanInput } from "@/lib/thread-session/build-content";
 import type { QueuedPrompt, Run } from "@/types/runs";
 import type {
@@ -159,6 +160,7 @@ export async function startThread(
 				agent_id: payload.agentId,
 				model_id: payload.modelId,
 				reasoning_effort: payload.reasoningEffort,
+				credential_source: payload.credentialSource,
 				project_id: payload.projectId,
 				folder_id: payload.folderId,
 				tool_mode: payload.toolMode,
@@ -224,16 +226,19 @@ export async function updateThreadReadState(
 /**
  * Set the thread's model and reasoning effort for its next runs. `null`
  * effort = the model's default; a model change without an explicit effort
- * drops the previous model's choice.
+ * drops the previous model's choice. An omitted `credentialSource` keeps the
+ * thread's current one.
  */
 export async function updateThreadModel(
 	threadId: string,
 	modelId: string,
 	reasoningEffort: string | null = null,
+	credentialSource?: ModelCredentialSource | null,
 ): Promise<Thread> {
 	const response = await api.put<Thread>(`/threads/${threadId}/model`, {
 		modelId,
 		reasoningEffort,
+		...(credentialSource === undefined ? {} : { credentialSource }),
 	});
 	return response.data;
 }

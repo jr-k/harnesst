@@ -45,6 +45,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, Unpack
 
+import anyio
 import httpx2
 from fastmcp.client import Client
 from fastmcp.client.transports import StreamableHttpTransport
@@ -70,6 +71,20 @@ logger = logging.getLogger(__name__)
 _fastmcp_logger = logging.getLogger("fastmcp")
 _fastmcp_logger.handlers.clear()
 _fastmcp_logger.propagate = True
+
+
+class _DropLateSSEMessages(logging.Filter):
+    """A server's standalone GET stream can deliver one last notification
+    after the session closed its read stream; the SDK logs that as
+    ``ERROR Error parsing SSE message`` with a traceback, though nobody is
+    left to read the message and nothing is lost."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        exc = record.exc_info[1] if record.exc_info else None
+        return not isinstance(exc, anyio.ClosedResourceError)
+
+
+logging.getLogger("mcp.client.streamable_http").addFilter(_DropLateSSEMessages())
 
 # MCP Apps extension identifier and the capability payload a host advertises.
 # https://github.com/modelcontextprotocol/ext-apps (spec 2026-01-26).

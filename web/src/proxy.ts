@@ -66,6 +66,12 @@ function authRedirect(request: NextRequest): NextResponse {
 }
 
 export async function proxy(request: NextRequest) {
+	// The app defines no Server Actions, so a `Next-Action` header only comes
+	// from scanners probing for RSC exploits; each one otherwise logs a
+	// "Server Reference ID did not match" error.
+	if (request.headers.has("next-action")) {
+		return new NextResponse(null, { status: 404 });
+	}
 	const { pathname } = request.nextUrl;
 	if (
 		PUBLIC_MCP_ENDPOINTS.has(pathname) ||

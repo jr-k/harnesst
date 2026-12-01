@@ -11,6 +11,7 @@ import ArchivedAgentDialog from "@/app/(protected)/agents/components/archived-ag
 import { useDuplicateAgent } from "@/app/(protected)/agents/lib/use-duplicate-agent";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { AgentGlyph } from "@/components/ui/botmoji";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import { LONG_PRESS_TARGET_CLASS, useLongPress } from "@/hooks/use-long-press";
@@ -298,7 +299,12 @@ export default function AgentCard({
 										}
 										className="-ml-1.5 flex size-5 items-center justify-center rounded-full border border-hairline bg-surface text-[13px] leading-none first:ml-0 dark:border-white/10 dark:bg-white/5"
 									>
-										{sub.emoji || "🤖"}
+										<AgentGlyph
+											emoji={sub.emoji}
+											color={sub.color}
+											seed={sub.id}
+											className="size-4"
+										/>
 									</span>
 								))}
 								{agent.subagents.length > 4 && (

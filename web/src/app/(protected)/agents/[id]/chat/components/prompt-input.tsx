@@ -32,11 +32,14 @@ import {
 	CheckIcon,
 	ChevronRightIcon,
 	CpuIcon,
+	KeyRoundIcon,
 	Loader2,
 	PaperclipIcon,
 	PlugIcon,
 	PlusIcon,
 	TriangleAlertIcon,
+	UserRoundIcon,
+	WalletIcon,
 	XIcon,
 } from "lucide-react";
 import {
@@ -54,7 +57,7 @@ import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { useModelsStore } from "@/stores/models-store";
 import { useUserStore } from "@/stores/user-store";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
-import { Model } from "@/types/models";
+import { Model, type ModelCredentialSource } from "@/types/models";
 import { MCPServer } from "@/types/mcp-servers";
 import { ConnectServersDialog } from "./connect-servers-dialog";
 import {
@@ -119,6 +122,105 @@ const MobileOptionLabel = ({ children }: { children: string }) => (
 	</span>
 );
 
+const CREDENTIAL_SOURCE_OPTIONS: {
+	value: ModelCredentialSource;
+	label: string;
+	icon: typeof KeyRoundIcon;
+}[] = [
+	{ value: "api_key", label: "Key", icon: KeyRoundIcon },
+	{ value: "account", label: "Account", icon: UserRoundIcon },
+];
+
+// Two-way switch picking which credential pays for the conversation's
+// tokens. Inside the mobile options sheet it becomes a labelled row.
+const CredentialSourceSwitch = ({
+	value,
+	subscriptionName,
+	disabled,
+	pending,
+	onChange,
+}: {
+	value: ModelCredentialSource;
+	subscriptionName: string;
+	disabled: boolean;
+	pending: boolean;
+	onChange: (source: ModelCredentialSource) => void;
+}) => {
+	const selectedIndex = CREDENTIAL_SOURCE_OPTIONS.findIndex(
+		(option) => option.value === value,
+	);
+	return (
+		<div
+			className={cn(
+				"flex shrink-0 items-center",
+				"max-md:order-3 max-md:h-12 max-md:w-full max-md:gap-3 max-md:px-3",
+			)}
+		>
+			<span className="hidden size-5 shrink-0 items-center justify-center text-subtle max-md:flex dark:text-panel-body">
+				{pending ? (
+					<Loader2 className="size-[18px] animate-spin" />
+				) : (
+					<WalletIcon className="size-[18px]" />
+				)}
+			</span>
+			<MobileOptionLabel>Billing</MobileOptionLabel>
+			<div
+				role="radiogroup"
+				aria-label="Which credential pays for this conversation"
+				className={cn(
+					"relative grid h-[34px] grid-cols-2 rounded-full p-0.5",
+					"bg-hover dark:bg-white/5",
+					"max-md:ml-auto",
+					disabled && "opacity-60",
+				)}
+			>
+				<span
+					aria-hidden
+					className="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc((100%-4px)/2)] rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-transform duration-200 ease-out dark:bg-white/[0.12] dark:shadow-none"
+					style={{ transform: `translateX(${selectedIndex * 100}%)` }}
+				/>
+				{CREDENTIAL_SOURCE_OPTIONS.map((option) => {
+					const Icon = option.icon;
+					const checked = option.value === value;
+					return (
+						<button
+							key={option.value}
+							type="button"
+							role="radio"
+							aria-checked={checked}
+							disabled={disabled}
+							title={
+								option.value === "api_key"
+									? "Use the workspace API key"
+									: `Use your ${subscriptionName} subscription`
+							}
+							onClick={() => {
+								onChange(option.value);
+							}}
+							className={cn(
+								"relative z-[1] flex min-w-0 items-center justify-center gap-1.5 rounded-full px-3",
+								"text-[13px] font-medium outline-none transition-colors",
+								"focus-visible:ring-2 focus-visible:ring-ring",
+								"disabled:cursor-not-allowed enabled:cursor-pointer",
+								checked
+									? "text-foreground"
+									: "text-meta enabled:hover:text-foreground dark:text-panel-dim",
+							)}
+						>
+							{pending && checked ? (
+								<Loader2 className="size-3.5 animate-spin max-md:hidden" />
+							) : (
+								<Icon className="size-3.5" />
+							)}
+							<span>{option.label}</span>
+						</button>
+					);
+				})}
+			</div>
+		</div>
+	);
+};
+
 const composerMenuClass =
 	"max-h-[min(420px,calc(100dvh-2rem))] w-[360px] max-w-[calc(100vw-2rem)] overflow-y-auto";
 
@@ -159,6 +261,12 @@ interface ChatPromptInputProps {
 	// May persist (thread page): the pill shows a pending state and a failure
 	// toasts instead of leaving the UI out of sync with the server.
 	onEffortChange?: (effort: string | null) => void | Promise<void>;
+	// Which credential pays when the selected model is served by both the
+	// workspace key and the user's subscription; null = the subscription.
+	selectedCredentialSource?: ModelCredentialSource | null;
+	onCredentialSourceChange?: (
+		source: ModelCredentialSource,
+	) => void | Promise<void>;
 	acceptsFiles?: boolean | null;
 	disconnectedServers?: MCPServer[];
 	resourceWarning?: string | null;
@@ -213,6 +321,8 @@ const ChatPromptInput = ({
 	readOnlyEffort = readOnlyModel,
 	selectedEffort = null,
 	onEffortChange,
+	selectedCredentialSource = null,
+	onCredentialSourceChange,
 	acceptsFiles = null,
 	disconnectedServers = [],
 	resourceWarning = null,
@@ -254,6 +364,7 @@ const ChatPromptInput = ({
 	const [modelSearch, setModelSearch] = useState("");
 	const [modelUpdatePending, setModelUpdatePending] = useState(false);
 	const [effortUpdatePending, setEffortUpdatePending] = useState(false);
+	const [credentialUpdatePending, setCredentialUpdatePending] = useState(false);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const initialFocusPendingRef = useRef(true);
 	const wasCompletedRef = useRef(completed);
@@ -321,6 +432,17 @@ const ChatPromptInput = ({
 		: effortDefault
 			? effortLabel(effortDefault)
 			: "Auto";
+	const credentialSources = selectedModelData?.credentialSources ?? [];
+	const showCredentialSwitch =
+		!readOnlyModel &&
+		onCredentialSourceChange !== undefined &&
+		credentialSources.includes("api_key") &&
+		credentialSources.includes("account");
+	const effectiveCredentialSource: ModelCredentialSource =
+		selectedCredentialSource ?? "account";
+	const subscriptionName = selectedModelData?.providers.includes("openai")
+		? "ChatGPT"
+		: "Claude";
 	const vision =
 		selectedModelData === undefined || selectedModelData.multimodal;
 	useEffect(() => {
@@ -589,6 +711,21 @@ const ChatPromptInput = ({
 			);
 		} finally {
 			setEffortUpdatePending(false);
+		}
+	};
+
+	const handleCredentialSourceChange = async (source: ModelCredentialSource) => {
+		if (configurationLocked || credentialUpdatePending) return;
+		if (source === effectiveCredentialSource) return;
+		setCredentialUpdatePending(true);
+		try {
+			await onCredentialSourceChange?.(source);
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "The billing account could not be changed."),
+			);
+		} finally {
+			setCredentialUpdatePending(false);
 		}
 	};
 
@@ -1627,6 +1764,17 @@ const ChatPromptInput = ({
 										}
 									/>
 								)}
+						{showCredentialSwitch && (
+							<CredentialSourceSwitch
+								value={effectiveCredentialSource}
+								subscriptionName={subscriptionName}
+								disabled={configurationLocked || credentialUpdatePending}
+								pending={credentialUpdatePending}
+								onChange={(source) => {
+									void handleCredentialSourceChange(source);
+								}}
+							/>
+						)}
 						{effectiveThreadToolMode && (
 							<DropdownMenu
 								align="start"

@@ -1,3 +1,4 @@
+import json
 from typing import Any
 
 import httpx
@@ -139,6 +140,41 @@ class TelegramClient:
             raise TelegramAPIError("Could not download the Telegram file") from None
         return response.content, path.rsplit("/", 1)[-1]
 
+    async def _upload(
+        self,
+        method: str,
+        data: dict[str, str],
+        files: dict[str, tuple[str, bytes] | tuple[str, bytes, str]],
+        *,
+        failure: str,
+    ) -> Any:
+        try:
+            async with httpx.AsyncClient(timeout=120, follow_redirects=False) as client:
+                response = await client.post(
+                    f"{self._base_url}/{method}", data=data, files=files
+                )
+        except httpx.HTTPError:
+            raise TelegramAPIError(failure) from None
+        try:
+            body = response.json()
+        except ValueError:
+            raise TelegramAPIError("Telegram returned an invalid response") from None
+        if not response.is_success or not isinstance(body, dict) or not body.get("ok"):
+            raise TelegramAPIError(
+                str(body.get("description") or "Telegram upload failed")
+                if isinstance(body, dict)
+                else "Telegram upload failed"
+            )
+        return body.get("result")
+
+    async def set_my_profile_photo(self, jpeg: bytes) -> None:
+        await self._upload(
+            "setMyProfilePhoto",
+            {"photo": json.dumps({"type": "static", "photo": "attach://avatar"})},
+            {"avatar": ("avatar.jpg", jpeg, "image/jpeg")},
+            failure="Could not upload the Telegram profile photo",
+        )
+
     async def send_document(
         self,
         chat_id: str,
@@ -153,26 +189,12 @@ class TelegramClient:
             data["message_thread_id"] = message_thread_id
         if caption:
             data["caption"] = caption[:1024]
-        try:
-            async with httpx.AsyncClient(timeout=120, follow_redirects=False) as client:
-                response = await client.post(
-                    f"{self._base_url}/sendDocument",
-                    data=data,
-                    files={"document": (filename, content)},
-                )
-        except httpx.HTTPError:
-            raise TelegramAPIError("Could not upload the Telegram file") from None
-        try:
-            body = response.json()
-        except ValueError:
-            raise TelegramAPIError("Telegram returned an invalid response") from None
-        if not response.is_success or not isinstance(body, dict) or not body.get("ok"):
-            raise TelegramAPIError(
-                str(body.get("description") or "Telegram upload failed")
-                if isinstance(body, dict)
-                else "Telegram upload failed"
-            )
-        result = body.get("result")
+        result = await self._upload(
+            "sendDocument",
+            data,
+            {"document": (filename, content)},
+            failure="Could not upload the Telegram file",
+        )
         return result if isinstance(result, dict) else {}
 
     async def send_photo(
@@ -189,24 +211,10 @@ class TelegramClient:
             data["message_thread_id"] = message_thread_id
         if caption:
             data["caption"] = caption[:1024]
-        try:
-            async with httpx.AsyncClient(timeout=120, follow_redirects=False) as client:
-                response = await client.post(
-                    f"{self._base_url}/sendPhoto",
-                    data=data,
-                    files={"photo": (filename, content)},
-                )
-        except httpx.HTTPError:
-            raise TelegramAPIError("Could not upload the Telegram image") from None
-        try:
-            body = response.json()
-        except ValueError:
-            raise TelegramAPIError("Telegram returned an invalid response") from None
-        if not response.is_success or not isinstance(body, dict) or not body.get("ok"):
-            raise TelegramAPIError(
-                str(body.get("description") or "Telegram upload failed")
-                if isinstance(body, dict)
-                else "Telegram upload failed"
-            )
-        result = body.get("result")
+        result = await self._upload(
+            "sendPhoto",
+            data,
+            {"photo": (filename, content)},
+            failure="Could not upload the Telegram image",
+        )
         return result if isinstance(result, dict) else {}

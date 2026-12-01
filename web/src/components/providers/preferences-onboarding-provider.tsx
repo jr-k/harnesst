@@ -4,7 +4,6 @@ import {
 	BellRing,
 	Check,
 	Loader2,
-	Menu,
 	ShieldCheck,
 	Volume2,
 	type LucideIcon,
@@ -29,10 +28,8 @@ import * as usersApi from "@/lib/api/resources/users";
 import {
 	setConfirmExternalLinks,
 	setResponseSoundEnabled,
-	setShowShortcutsInMenu,
 	useConfirmExternalLinks,
 	useResponseSoundEnabled,
-	useShowShortcutsInMenu,
 } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
 import { useAppearanceStore } from "@/stores/appearance-store";
@@ -81,7 +78,6 @@ export function PreferencesOnboardingProvider({
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const confirmExternalLinks = useConfirmExternalLinks();
 	const responseSoundEnabled = useResponseSoundEnabled();
-	const showShortcutsInMenu = useShowShortcutsInMenu();
 	const webPushState = useWebPushStore((state) => state.state);
 	const webPushError = useWebPushStore((state) => state.error);
 	const enableWebPush = useWebPushStore((state) => state.enable);
@@ -163,17 +159,6 @@ export function PreferencesOnboardingProvider({
 			checked: confirmExternalLinks,
 			onCheckedChange: setConfirmExternalLinks,
 		},
-		{
-			title: "Navigation shortcuts",
-			description:
-				"Keep your main workspace destinations visible in the desktop sidebar.",
-			icon: Menu,
-			settingTitle: "Show shortcuts in the sidebar",
-			settingDescription:
-				"When disabled, shortcuts remain available from the overflow menu.",
-			checked: showShortcutsInMenu,
-			onCheckedChange: setShowShortcutsInMenu,
-		},
 	];
 
 	const step = steps[activeStep];
@@ -218,7 +203,7 @@ export function PreferencesOnboardingProvider({
 					<DialogHeader className="border-b border-border px-5 py-4 pr-14 dark:border-white/10 sm:px-6">
 						<DialogTitle>Set up your experience</DialogTitle>
 						<DialogDescription className="mt-0.5">
-							Four quick choices to make {appName} work the way you prefer.
+							Three quick choices to make {appName} work the way you prefer.
 						</DialogDescription>
 					</DialogHeader>
 

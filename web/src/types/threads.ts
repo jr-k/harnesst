@@ -1,3 +1,4 @@
+import { ModelCredentialSource } from "@/types/models";
 import { RunTerminalStatus } from "@/types/runs";
 
 export type ThreadSource =
@@ -39,6 +40,9 @@ export interface Thread {
 	 * client-side (a trigger firing) omit model settings. */
 	modelId?: string | null;
 	reasoningEffort?: string | null;
+	/** Which credential pays when both the workspace key and the owner's
+	 * subscription serve the model. Null = the subscription. */
+	credentialSource?: ModelCredentialSource | null;
 	/** Null inherits the agent's configured discovery mode. */
 	toolMode?: ThreadToolMode | null;
 	/** Whether personal memories may be read or updated in this conversation. */
@@ -74,6 +78,7 @@ export interface ThreadCreate {
 	 * the selected value is explicit in the newly created conversation. */
 	modelId: string;
 	reasoningEffort: string | null;
+	credentialSource?: ModelCredentialSource | null;
 	/** Omitted/null inherits the agent's configured discovery mode. */
 	toolMode?: ThreadToolMode | null;
 	memoriesEnabled?: boolean;

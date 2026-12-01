@@ -24,6 +24,7 @@ import {
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { cn } from "@/lib/utils";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { AgentGlyph } from "@/components/ui/botmoji";
 import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { UsageBadge } from "@/components/usage/usage-badge";
 import { mcpServerImageUrl } from "@/lib/api/resources/mcp-servers";
@@ -280,7 +281,12 @@ export default function AgentTable({
 										}
 										className="flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[rgba(0,0,0,0.06)] bg-hover text-[11px] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 									>
-										{sub.emoji || "🤖"}
+										<AgentGlyph
+											emoji={sub.emoji}
+											color={sub.color}
+											seed={sub.id}
+											className="size-[17px]"
+										/>
 									</Link>
 								</TooltipTrigger>
 								<TooltipContent

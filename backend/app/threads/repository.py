@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
 from app.agents.models import AgentDB
+from app.model_providers.models import ModelCredentialSource
 from app.pagination import PageParams
 from app.repository import BaseRepository
 from app.runtime.runs.state import RunStatus
@@ -311,12 +312,20 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         await self.db.execute(stmt)
 
     async def set_model(
-        self, thread_id: str, model_id: str, reasoning_effort: str | None
+        self,
+        thread_id: str,
+        model_id: str,
+        reasoning_effort: str | None,
+        credential_source: ModelCredentialSource | None,
     ) -> None:
         stmt = (
             update(ThreadDB)
             .where(ThreadDB.id == thread_id)
-            .values(model_id=model_id, reasoning_effort=reasoning_effort)
+            .values(
+                model_id=model_id,
+                reasoning_effort=reasoning_effort,
+                credential_source=credential_source,
+            )
         )
         if self.workspace_id is not None:
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)

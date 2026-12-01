@@ -6,7 +6,11 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 from sqlmodel import SQLModel
 
-from app.model_providers.models import ModelProviderType, SubscriptionProviderType
+from app.model_providers.models import (
+    ModelCredentialSource,
+    ModelProviderType,
+    SubscriptionProviderType,
+)
 from app.model_providers.pricing import TokenPrices
 
 
@@ -129,6 +133,9 @@ class ModelResponse(BaseModel):
     # provider-managed/dynamic, shown as Auto).
     reasoningEffortLevels: list[str] = []
     reasoningEffortDefault: str | None = None
+    # The credentials able to pay for this model for the requesting user:
+    # the workspace API key, their personal subscription, or both.
+    credentialSources: list[ModelCredentialSource] = []
 
 
 class ModelCreateDB(SQLModel):

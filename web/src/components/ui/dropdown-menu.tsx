@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check, EllipsisVertical } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type DropdownItem =
+export type DropdownItem =
 	| {
 			label: React.ReactNode;
 			description?: string;
@@ -19,7 +19,54 @@ type DropdownItem =
 			active?: boolean;
 	  }
 	| { separator: true }
-	| { sectionLabel: string };
+	| { sectionLabel: string }
+	| { segmented: DropdownSegmented };
+
+/** A full-width segmented control; picking a segment keeps the menu open. */
+type DropdownSegmented = {
+	label: string;
+	value: string;
+	options: { value: string; label: string; icon?: React.ReactNode }[];
+	onValueChange: (value: string) => void;
+};
+
+function SegmentedItem({ segmented }: { segmented: DropdownSegmented }) {
+	const { label, value, options, onValueChange } = segmented;
+	const selectedIndex = Math.max(
+		0,
+		options.findIndex((option) => option.value === value),
+	);
+	return (
+		<DropdownMenuPrimitive.RadioGroup
+			aria-label={label}
+			value={value}
+			onValueChange={onValueChange}
+			className="relative my-1 grid h-9 auto-cols-fr grid-flow-col rounded-full bg-black/[0.045] p-0.5 dark:bg-white/[0.06]"
+		>
+			<span
+				aria-hidden
+				className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-transform duration-200 ease-out dark:bg-white/[0.12] dark:shadow-none"
+				style={{
+					width: `calc((100% - 4px) / ${options.length})`,
+					transform: `translateX(${selectedIndex * 100}%)`,
+				}}
+			/>
+			{options.map((option) => (
+				<DropdownMenuPrimitive.RadioItem
+					key={option.value}
+					value={option.value}
+					onSelect={(event) => {
+						event.preventDefault();
+					}}
+					className="relative z-[1] flex min-w-0 cursor-pointer select-none items-center justify-center gap-1.5 rounded-full px-2 text-[12.5px] font-medium text-meta outline-none transition-colors hover:text-ink data-[highlighted]:text-ink data-[state=checked]:text-ink focus-visible:ring-2 focus-visible:ring-ring dark:text-panel-dim dark:hover:text-panel-button dark:data-[highlighted]:text-panel-button dark:data-[state=checked]:text-panel-button [&_svg]:size-[14px] [&_svg]:shrink-0"
+				>
+					{option.icon}
+					<span className="truncate">{option.label}</span>
+				</DropdownMenuPrimitive.RadioItem>
+			))}
+		</DropdownMenuPrimitive.RadioGroup>
+	);
+}
 
 interface DropdownMenuProps {
 	items: DropdownItem[];
@@ -70,6 +117,9 @@ export function DropdownMenu({
 					)}
 				>
 					{items.map((item, i) => {
+						if ("segmented" in item) {
+							return <SegmentedItem key={i} segmented={item.segmented} />;
+						}
 						if ("sectionLabel" in item) {
 							return (
 								<DropdownMenuPrimitive.Label

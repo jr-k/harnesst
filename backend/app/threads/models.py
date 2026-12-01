@@ -6,6 +6,7 @@ from sqlalchemy import JSON, BigInteger, Boolean, DateTime, Enum as SAEnum, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Column, Field, SQLModel, String, Text
 
+from app.model_providers.models import ModelCredentialSource
 from app.models import TimestampMixin
 
 # `state` is a leaf module (stdlib-only), so this cannot cycle even though
@@ -80,6 +81,20 @@ class ThreadBase(SQLModel):
     # whitelist entry's declared levels. NULL = no explicit choice — the
     # model runs on its default path. Changing model resets this choice.
     reasoning_effort: str | None = Field(default=None, nullable=True)
+    # Which credential pays for the model when both the workspace key and the
+    # owner's subscription serve it. NULL = the subscription.
+    credential_source: ModelCredentialSource | None = Field(
+        default=None,
+        sa_column=Column(
+            SAEnum(
+                ModelCredentialSource,
+                native_enum=False,
+                create_constraint=False,
+                length=16,
+            ),
+            nullable=True,
+        ),
+    )
     first_message_content: str | None = Field(
         default=None, sa_column=Column(Text, nullable=True)
     )

@@ -309,6 +309,17 @@ export async function updateAgentTelegramBot(
 	return response.data;
 }
 
+/** Make `file` the bot's Telegram profile photo. */
+export async function setAgentTelegramBotPhoto(
+	agentId: string,
+	botId: string,
+	file: File,
+): Promise<void> {
+	const form = new FormData();
+	form.append("file", file);
+	await api.put(`/agents/${agentId}/integrations/telegram/${botId}/photo`, form);
+}
+
 export async function deleteAgentTelegramBot(
 	agentId: string,
 	botId: string,

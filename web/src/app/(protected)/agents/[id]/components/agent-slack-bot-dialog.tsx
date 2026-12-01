@@ -20,9 +20,11 @@ import {
 } from "@/components/ui/dialog";
 import { CodeBlock } from "@/components/ai-elements/code-block";
 import { SlackLogo } from "@/components/slack-logo";
+import { AgentIconDownloadTile } from "@/components/ui/agent-icon-download";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import type { AgentIconSource } from "@/lib/agent-icon";
 import { useAppearanceStore } from "@/stores/appearance-store";
 import { HARNESST_CODE_THEME } from "@/lib/shiki-harnesst";
 import type {
@@ -66,6 +68,7 @@ interface Props {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	settings: AgentSlackBotSettings;
+	agentIcon: AgentIconSource;
 	saving: boolean;
 	error: string | null;
 	onSave: (update: AgentSlackBotSettingsUpdate) => Promise<void>;
@@ -139,10 +142,12 @@ function CopyValue({
 function AgentSlackSetupGuide({
 	manifest,
 	settings,
+	agentIcon,
 	onDone,
 }: {
 	manifest: string;
 	settings: AgentSlackBotSettings;
+	agentIcon: AgentIconSource;
 	onDone: () => void;
 }) {
 	const [activeStep, setActiveStep] = useState(0);
@@ -154,6 +159,27 @@ function AgentSlackSetupGuide({
 	);
 	const badgeClass =
 		"rounded-[4px] border border-border bg-background px-1.5 py-0.5 text-[11.5px] text-foreground dark:border-white/10";
+
+	const iconStep = {
+		title: "Set the app icon",
+		body: (
+			<div className="space-y-3">
+				<p>
+					Slack manifests cannot carry an icon, so upload the agent&apos;s icon
+					once. Download it below, then open{" "}
+					<strong>Settings → Basic Information</strong>, scroll to{" "}
+					<strong>Display Information</strong>, and upload it under{" "}
+					<strong>App icon &amp; Preview</strong>.
+				</p>
+				<AgentIconDownloadTile agent={agentIcon} />
+				<p>
+					Slack takes square images from 512 to 2000 px, so this file fits as
+					is. Slack saves the icon right away and shows it on every message
+					the bot has already posted.
+				</p>
+			</div>
+		),
+	};
 
 	const manifestSteps = [
 		{
@@ -206,6 +232,7 @@ function AgentSlackSetupGuide({
 				</p>
 			),
 		},
+		iconStep,
 		{
 			title: "Copy the credentials",
 			body: (
@@ -280,6 +307,7 @@ function AgentSlackSetupGuide({
 				</p>
 			),
 		},
+		iconStep,
 		{
 			title: "Disable Socket Mode",
 			body: (
@@ -541,6 +569,7 @@ export default function AgentSlackBotDialog({
 	open,
 	onOpenChange,
 	settings,
+	agentIcon,
 	saving,
 	error,
 	onSave,
@@ -885,6 +914,7 @@ export default function AgentSlackBotDialog({
 					<AgentSlackSetupGuide
 						manifest={manifest}
 						settings={settings}
+						agentIcon={agentIcon}
 						onDone={() => {
 							setView("configuration");
 						}}

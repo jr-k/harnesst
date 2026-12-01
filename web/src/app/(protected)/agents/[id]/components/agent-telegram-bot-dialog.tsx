@@ -4,10 +4,14 @@ import { useState } from "react";
 import {
 	ArrowLeft,
 	ArrowUpRight,
+	Loader2,
 	PackageOpen,
 	Unplug,
 } from "lucide-react";
+import { toast } from "sonner";
 import { TelegramLogo } from "@/components/telegram-logo";
+import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { AgentIconDownloadTile } from "@/components/ui/agent-icon-download";
 import {
 	Dialog,
 	DialogButton,
@@ -20,6 +24,9 @@ import {
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { type AgentIconSource, agentIconFile } from "@/lib/agent-icon";
+import { getApiErrorMessage } from "@/lib/api/errors";
+import { setAgentTelegramBotPhoto } from "@/lib/api/resources/agents";
 import type {
 	AgentTelegramBotSettings,
 	AgentTelegramBotSettingsUpdate,
@@ -30,9 +37,13 @@ interface Props {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	settings: AgentTelegramBotSettings;
+	agentIcon: AgentIconSource;
 	saving: boolean;
 	error: string | null;
-	onSave: (update: AgentTelegramBotSettingsUpdate) => Promise<void>;
+	onSave: (
+		update: AgentTelegramBotSettingsUpdate,
+		options: { applyIcon: boolean },
+	) => Promise<void>;
 	onDisconnect?: () => Promise<void>;
 }
 
@@ -56,7 +67,13 @@ const telegramToolDiscoveryLabel = (
 ): string =>
 	discoveryOptions.find((option) => option.value === mode)?.label ?? mode;
 
-function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
+function AgentTelegramSetupGuide({
+	agentIcon,
+	onDone,
+}: {
+	agentIcon: AgentIconSource;
+	onDone: () => void;
+}) {
 	const [activeStep, setActiveStep] = useState(0);
 	const badgeClass =
 		"rounded-[4px] border border-border bg-background px-1.5 py-0.5 font-mono text-[11.5px] text-foreground dark:border-white/10";
@@ -114,6 +131,13 @@ function AgentTelegramSetupGuide({ onDone }: { onDone: () => void }) {
 						<code className={badgeClass}>bot</code>, for example{" "}
 						<code className={badgeClass}>acme_support_bot</code>.
 					</p>
+					<p>
+						Skip the profile photo: saving the connection sets the
+						agent&apos;s icon on the bot. To set it yourself instead, send{" "}
+						<code className={badgeClass}>/setuserpic</code> to BotFather with
+						this file.
+					</p>
+					<AgentIconDownloadTile agent={agentIcon} format="jpeg" />
 				</div>
 			),
 		},
@@ -248,6 +272,7 @@ export default function AgentTelegramBotDialog({
 	open,
 	onOpenChange,
 	settings,
+	agentIcon,
 	saving,
 	error,
 	onSave,
@@ -255,6 +280,8 @@ export default function AgentTelegramBotDialog({
 }: Props) {
 	const [view, setView] = useState<"configuration" | "guide">("configuration");
 	const [token, setToken] = useState("");
+	const [applyIcon, setApplyIcon] = useState(true);
+	const [applyingIcon, setApplyingIcon] = useState(false);
 	const [enabled, setEnabled] = useState(settings.enabled);
 	const [requireMention, setRequireMention] = useState(
 		settings.requireMentionInGroups,
@@ -269,14 +296,35 @@ export default function AgentTelegramBotDialog({
 		useState<TelegramToolDiscoveryMode>(settings.toolDiscoveryMode);
 
 	const submit = () => {
-		void onSave({
-			enabled,
-			requireMentionInGroups: requireMention,
-			showToolCallouts,
-			showHarnesstLink,
-			toolDiscoveryMode,
-			...(token.trim() ? { botToken: token.trim() } : {}),
-		});
+		void onSave(
+			{
+				enabled,
+				requireMentionInGroups: requireMention,
+				showToolCallouts,
+				showHarnesstLink,
+				toolDiscoveryMode,
+				...(token.trim() ? { botToken: token.trim() } : {}),
+			},
+			{ applyIcon: !settings.isConfigured && applyIcon },
+		);
+	};
+
+	const applyIconNow = async (botId: string) => {
+		setApplyingIcon(true);
+		try {
+			await setAgentTelegramBotPhoto(
+				agentIcon.id,
+				botId,
+				await agentIconFile(agentIcon, "jpeg"),
+			);
+			toast.success("Profile photo updated on Telegram.");
+		} catch (error: unknown) {
+			toast.error(
+				getApiErrorMessage(error, "The profile photo could not be set."),
+			);
+		} finally {
+			setApplyingIcon(false);
+		}
 	};
 
 	const handleOpenChange = (nextOpen: boolean) => {
@@ -410,6 +458,48 @@ export default function AgentTelegramBotDialog({
 										}
 									/>
 								</label>
+							</div>
+
+							<div className="flex items-center gap-3 rounded-[9px] border border-border bg-sidebar px-3.5 py-3 dark:border-white/10">
+								<AgentAvatar
+									agentId={agentIcon.id}
+									name={agentIcon.name}
+									emoji={agentIcon.emoji}
+									color={agentIcon.color}
+									imageRevision={agentIcon.imageRevision}
+									size="sm"
+								/>
+								<div className="min-w-0 flex-1">
+									<p className="text-[12.5px] font-semibold text-foreground">
+										Profile photo
+									</p>
+									<p className="mt-0.5 text-[10.5px] text-meta">
+										{settings.isConfigured
+											? "Replace the bot’s Telegram photo with the agent’s icon."
+											: "Use the agent’s icon as the bot’s photo once saved."}
+									</p>
+								</div>
+								{settings.id ? (
+									<DialogButton
+										variant="outline"
+										disabled={applyingIcon || saving}
+										onClick={() => {
+											if (settings.id) void applyIconNow(settings.id);
+										}}
+									>
+										{applyingIcon ? (
+											<Loader2 className="size-3.5 animate-spin" />
+										) : null}
+										Apply icon
+									</DialogButton>
+								) : (
+									<Switch
+										checked={applyIcon}
+										onCheckedChange={setApplyIcon}
+										aria-label="Use the agent’s icon as profile photo"
+										className="cursor-pointer data-[state=checked]:bg-foreground"
+									/>
+								)}
 							</div>
 
 							<div className="overflow-hidden rounded-[9px] border border-border bg-sidebar dark:border-white/10">
@@ -551,6 +641,7 @@ export default function AgentTelegramBotDialog({
 					</>
 				) : (
 					<AgentTelegramSetupGuide
+						agentIcon={agentIcon}
 						onDone={() => {
 							setView("configuration");
 						}}

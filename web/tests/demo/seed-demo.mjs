@@ -83,8 +83,8 @@ const CATALOG_SERVERS = ["Notion", "Slack", "HubSpot", "BigQuery", "GitHub"];
 const AGENTS = [
 	{
 		name: "Docs Researcher",
-		emoji: "📚",
-		color: "#0984E3",
+		emoji: "bm:gem",
+		color: "#2F8CEB",
 		description: "Answers questions from up-to-date library docs.",
 		instructions: [
 			"You are a documentation researcher for the engineering team.",
@@ -97,8 +97,8 @@ const AGENTS = [
 	},
 	{
 		name: "Model Scout",
-		emoji: "🧭",
-		color: "#6C5CE7",
+		emoji: "bm:cloud",
+		color: "#8B6CF6",
 		description: "Finds models and datasets on the Hugging Face Hub.",
 		instructions: [
 			"You are a machine-learning librarian.",
@@ -111,8 +111,8 @@ const AGENTS = [
 	},
 	{
 		name: "Python Developer",
-		emoji: "🐍",
-		color: "#E17055",
+		emoji: "bm:peak",
+		color: "#7CC243",
 		description: "Writes and runs Python in a sandbox.",
 		instructions: [
 			"You are a Python developer with a sandbox.",
@@ -125,8 +125,8 @@ const AGENTS = [
 	},
 	{
 		name: "Data Analyst",
-		emoji: "📊",
-		color: "#00B894",
+		emoji: "bm:cube",
+		color: "#2DBE8C",
 		description: "Answers business questions from the warehouse and posts results to Slack.",
 		instructions: [
 			"You are the team's data analyst, working on the BigQuery warehouse.",
@@ -141,8 +141,8 @@ const AGENTS = [
 	},
 	{
 		name: "HR Assistant",
-		emoji: "🧑‍💼",
-		color: "#FDCB6E",
+		emoji: "bm:orb",
+		color: "#F5BB2E",
 		description: "Answers employee questions from the HR handbook in Notion.",
 		instructions: [
 			"You are the HR assistant. You answer employees' questions about leave, benefits, expenses, onboarding and internal policies using the HR handbook in Notion.",
@@ -155,8 +155,8 @@ const AGENTS = [
 	},
 	{
 		name: "Sales Assistant",
-		emoji: "💼",
-		color: "#E84393",
+		emoji: "bm:hex",
+		color: "#E25DB4",
 		description: "Researches prospects in HubSpot and drafts outreach for a human to send.",
 		instructions: [
 			"You are a sales research assistant for the revenue team. You research prospects and draft outreach — you never send anything yourself.",
@@ -275,8 +275,8 @@ const SHOWCASE_WALKTHROUGH_SKILL = [
 
 const SHOWCASE_WALKTHROUGH_AGENT = {
 	name: "Research Assistant",
-	emoji: "🔎",
-	color: "#0984E3",
+	emoji: "bm:blob",
+	color: "#2DB7F0",
 	description: "Researches developer docs and writes short briefs.",
 	instructions: [
 		"You are a research assistant for the platform team.",
@@ -449,7 +449,8 @@ async function wipeWorkspace() {
 		threads += page?.total ?? 0;
 		await api("DELETE", `/agents/${agent.id}/permanent`, undefined, { expect: [204, 404] });
 	}
-	const servers = await api("GET", "/mcp-servers/");
+	// The built-in Harnesst server is managed by the backend and cannot be deleted.
+	const servers = (await api("GET", "/mcp-servers/")).filter((server) => !server.managed_by);
 	for (const server of servers) {
 		await api("DELETE", `/mcp-servers/${server.id}?detach_agents=true`, undefined, {
 			expect: [204, 404],

@@ -17,7 +17,14 @@ export interface Model {
 	// nothing (null = provider-managed/dynamic, shown as Auto).
 	reasoningEffortLevels: string[];
 	reasoningEffortDefault: string | null;
+	// The credentials able to pay for this model for the current user. The
+	// composer offers the key/account switch only when both are listed.
+	credentialSources: ModelCredentialSource[];
 }
+
+// Which credential pays for a conversation's tokens: the workspace API key
+// or the user's personal subscription.
+export type ModelCredentialSource = "api_key" | "account";
 
 // One row of the admin Settings view (GET /model-providers/models/manage):
 // a whitelist model with its enablement state, or an orphan enablement row

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Agent } from "@/types/agents";
 import { agentColorBackground } from "@/lib/colors";
+import { AgentGlyph } from "@/components/ui/botmoji";
 
 interface AgentDialogShellProps {
 	agent: Agent;
@@ -43,7 +44,12 @@ export default function AgentDialogShell({
 						}}
 						className="flex size-12 shrink-0 items-center justify-center rounded-[12px] text-[24px]"
 					>
-						{agent.emoji || "🤖"}
+						<AgentGlyph
+							emoji={agent.emoji}
+							color={agent.color}
+							seed={agent.id}
+							className="size-10"
+						/>
 					</div>
 					<div className="min-w-0 flex-1">
 						<div className="truncate text-[16px] leading-snug font-bold text-ink dark:text-panel-button">

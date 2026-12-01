@@ -27,6 +27,14 @@ class SubscriptionProviderType(str, Enum):
     claude = "claude"
 
 
+class ModelCredentialSource(str, Enum):
+    """Which credential pays for a model's tokens when both could serve it:
+    the workspace API key or the user's personal subscription."""
+
+    api_key = "api_key"
+    account = "account"
+
+
 # The model provider whose catalog entries each subscription can serve.
 SUBSCRIPTION_SERVED_PROVIDER: dict[SubscriptionProviderType, ModelProviderType] = {
     SubscriptionProviderType.chatgpt: ModelProviderType.openai,

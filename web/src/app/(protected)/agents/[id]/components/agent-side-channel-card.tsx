@@ -13,6 +13,8 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { type AgentIconSource, agentIconFile } from "@/lib/agent-icon";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
 import { handleKeyboardListNavigation } from "@/lib/keyboard-list-navigation";
@@ -32,6 +34,8 @@ import AgentWhatsAppDialog from "./agent-whatsapp-dialog";
 
 interface Props {
 	agentId: string;
+	/** The saved avatar, offered as the bot icon on each platform. */
+	agentIcon: AgentIconSource;
 	canManage: boolean;
 	readOnly: boolean;
 	onCountChange?: (count: number) => void;
@@ -58,6 +62,7 @@ type SideChannelConnection =
 
 export default function AgentSideChannelCard({
 	agentId,
+	agentIcon,
 	canManage,
 	readOnly,
 	onCountChange,
@@ -202,7 +207,10 @@ export default function AgentSideChannelCard({
 		}
 	};
 
-	const saveTelegram = async (update: AgentTelegramBotSettingsUpdate) => {
+	const saveTelegram = async (
+		update: AgentTelegramBotSettingsUpdate,
+		options: { applyIcon: boolean },
+	) => {
 		if (!selectedTelegram) return;
 		setSaving(true);
 		setSaveError(null);
@@ -214,6 +222,22 @@ export default function AgentSideChannelCard({
 						update,
 					)
 				: await agentsApi.createAgentTelegramBot(agentId, update);
+			if (options.applyIcon && updated.id) {
+				try {
+					await agentsApi.setAgentTelegramBotPhoto(
+						agentId,
+						updated.id,
+						await agentIconFile(agentIcon, "jpeg"),
+					);
+				} catch (error: unknown) {
+					toast.error(
+						getApiErrorMessage(
+							error,
+							"The bot is connected, but its profile photo could not be set.",
+						),
+					);
+				}
+			}
 			setTelegramConnections((current) =>
 				selectedTelegram.id
 					? current.map((connection) =>
@@ -588,6 +612,7 @@ export default function AgentSideChannelCard({
 						if (!open) setSelectedSlack(null);
 					}}
 					settings={selectedSlack}
+					agentIcon={agentIcon}
 					saving={saving}
 					error={saveError}
 					onSave={saveSlack}
@@ -607,6 +632,7 @@ export default function AgentSideChannelCard({
 						if (!open) setSelectedTelegram(null);
 					}}
 					settings={selectedTelegram}
+					agentIcon={agentIcon}
 					saving={saving}
 					error={saveError}
 					onSave={saveTelegram}

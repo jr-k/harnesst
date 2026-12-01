@@ -10,10 +10,12 @@ import {
 	Layers,
 	LoaderCircle,
 	MoreHorizontal,
+	Plus,
 	X,
 	XCircle,
 } from "lucide-react";
 
+import { chatRouteAgentId } from "@/components/layout/app-navigation";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import {
 	Sheet,
@@ -194,12 +196,14 @@ function DesktopTab({
 	groups,
 	onClose,
 	tabRef,
+	frozenWidth,
 }: {
 	tab: ThreadTab;
 	active: boolean;
 	groups: TabAction[][];
 	onClose: () => void;
 	tabRef: (element: HTMLDivElement | null) => void;
+	frozenWidth: number | null;
 }) {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const title = threadTabTitle(tab);
@@ -222,11 +226,14 @@ function DesktopTab({
 					event.preventDefault();
 					onClose();
 				}}
+				style={
+					frozenWidth === null ? undefined : { flex: `0 0 ${frozenWidth}px` }
+				}
 				className={cn(
-					"group relative flex h-7 min-w-[110px] flex-[0_1_200px] items-center rounded-[7px] border transition-colors",
+					"group relative flex h-[30px] min-w-[120px] flex-[0_1_210px] items-center rounded-[9px] border transition-colors",
 					active
-						? "border-border bg-card text-foreground shadow-raised dark:border-white/10 dark:bg-white/[0.07]"
-						: "border-transparent text-meta hover:bg-hover hover:text-foreground dark:hover:bg-white/5",
+						? "border-black/[0.07] bg-background text-chrome-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:border-white/[0.07] dark:bg-card"
+						: "border-transparent text-chrome-muted hover:bg-chrome-accent hover:text-chrome-foreground",
 				)}
 			>
 				{/* Anchors the right-click menu; the tab itself stays a plain link. */}
@@ -240,9 +247,9 @@ function DesktopTab({
 					href={threadTabHref(tab)}
 					title={tab.agentName ? `${title} / ${tab.agentName}` : title}
 					aria-current={active ? "page" : undefined}
-					className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[7px] pl-1.5 pr-1 text-[12.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+					className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[9px] pl-1.5 pr-1 text-[12.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
 				>
-					<TabAvatar tab={tab} className="size-[18px] text-[10px]" />
+					<TabAvatar tab={tab} className="size-5 text-[10.5px]" />
 					<span className="min-w-0 flex-1 truncate">{title}</span>
 					<TabStatus tab={tab} active={active} />
 				</Link>
@@ -251,8 +258,7 @@ function DesktopTab({
 					aria-label={`Close ${title}`}
 					onClick={onClose}
 					className={cn(
-						"mr-1 flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta transition-[opacity,colors] hover:bg-hover hover:text-foreground focus-visible:opacity-100 dark:hover:bg-white/10",
-						active ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+						"mr-1 flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-chrome-muted opacity-0 transition-[opacity,colors] hover:bg-chrome-accent hover:text-chrome-foreground focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100",
 					)}
 				>
 					<X className="size-3.5" />
@@ -367,7 +373,8 @@ function MobileTabsSheet({
 }
 
 /**
- * Conversations kept open as tabs above the chat header. Opening a thread
+ * Conversations kept open as tabs: in the window title bar on desktop, above
+ * the chat header on mobile. Opening a thread
  * adds its tab; the tabs are saved per user and workspace.
  */
 export function ThreadTabBar() {
@@ -382,6 +389,9 @@ export function ThreadTabBar() {
 	const closeTabs = useThreadTabsStore((state) => state.close);
 	const threads = useThreadsStore((state) => state.threads);
 	const [sheetOpen, setSheetOpen] = useState(false);
+	// While the pointer stays on the strip after a close, the remaining tabs
+	// keep their width so the next close button lands under the cursor.
+	const [frozenTabWidth, setFrozenTabWidth] = useState<number | null>(null);
 	const tabElements = useRef(new Map<string, HTMLElement>());
 
 	const match = THREAD_ROUTE.exec(pathname);
@@ -434,11 +444,24 @@ export function ThreadTabBar() {
 		);
 	}, [sync, threads]);
 
+	const stripRef = useRef<HTMLElement | null>(null);
 	useEffect(() => {
 		if (!activeThreadId) return;
-		tabElements.current
-			.get(activeThreadId)
-			?.scrollIntoView({ block: "nearest", inline: "nearest" });
+		const reveal = () => {
+			tabElements.current
+				.get(activeThreadId)
+				?.scrollIntoView({ block: "nearest", inline: "nearest" });
+		};
+		reveal();
+		// The strip narrows once the chat actions beside it load; keep the
+		// active tab in view when it does.
+		const strip = stripRef.current;
+		if (!strip) return;
+		const observer = new ResizeObserver(reveal);
+		observer.observe(strip);
+		return () => {
+			observer.disconnect();
+		};
 	}, [activeThreadId, tabs.length, isMobile]);
 
 	const close = (threadIds: string[]) => {
@@ -458,13 +481,16 @@ export function ThreadTabBar() {
 		if (closing.size >= tabs.length) setSheetOpen(false);
 	};
 
-	if (tabs.length === 0) return null;
-
 	if (isMobile) {
+		if (tabs.length === 0) return null;
 		const active = activeIndex >= 0 ? tabs[activeIndex] : null;
 		return (
 			<div className="flex h-12 shrink-0 items-center gap-2 border-b border-border bg-sidebar/60 pl-3 pr-2">
-				<div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				<div
+					ref={(element) => {
+						stripRef.current = element;
+					}}
+					className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					{tabs.map((tab) => {
 						const isActive = tab.threadId === active?.threadId;
 						const title = threadTabTitle(tab);
@@ -536,11 +562,17 @@ export function ThreadTabBar() {
 		);
 	}
 
+	const newChatAgentId = chatRouteAgentId(pathname);
+
 	return (
-		<div className="flex h-10 shrink-0 items-center gap-1 border-b border-border bg-sidebar/50 pl-2 pr-1.5">
+		<div className="flex h-full min-w-0 flex-1 items-center gap-1">
 			<nav
+				ref={stripRef}
 				aria-label="Open conversations"
-				className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+				onPointerLeave={() => {
+					setFrozenTabWidth(null);
+				}}
+				className="flex min-w-0 flex-[0_1_auto] items-center gap-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 			>
 				{tabs.map((tab, index) => (
 					<DesktopTab
@@ -548,7 +580,12 @@ export function ThreadTabBar() {
 						tab={tab}
 						active={index === activeIndex}
 						groups={tabActions(tabs, index, close)}
+						frozenWidth={frozenTabWidth}
 						onClose={() => {
+							const width = tabElements.current
+								.get(tab.threadId)
+								?.getBoundingClientRect().width;
+							if (width && tabs.length > 1) setFrozenTabWidth(width);
 							close([tab.threadId]);
 						}}
 						tabRef={(element) => {
@@ -558,19 +595,31 @@ export function ThreadTabBar() {
 					/>
 				))}
 			</nav>
-			<DropdownMenuPrimitive.Root>
-				<DropdownMenuPrimitive.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Tab options"
-						title="Tab options"
-						className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground data-[state=open]:bg-hover data-[state=open]:text-foreground dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10"
-					>
-						<MoreHorizontal className="size-4" />
-					</button>
-				</DropdownMenuPrimitive.Trigger>
-				<TabMenuContent groups={tabActions(tabs, activeIndex, close)} />
-			</DropdownMenuPrimitive.Root>
+			{newChatAgentId && (
+				<Link
+					href={`/agents/${encodeURIComponent(newChatAgentId)}/chat`}
+					aria-label="New conversation"
+					title="New conversation"
+					className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-chrome-muted outline-none transition-colors hover:bg-chrome-accent hover:text-chrome-foreground focus-visible:ring-2 focus-visible:ring-ring"
+				>
+					<Plus className="size-4" />
+				</Link>
+			)}
+			{tabs.length > 0 && (
+				<DropdownMenuPrimitive.Root>
+					<DropdownMenuPrimitive.Trigger asChild>
+						<button
+							type="button"
+							aria-label="Tab options"
+							title="Tab options"
+							className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-chrome-muted transition-colors hover:bg-chrome-accent hover:text-chrome-foreground data-[state=open]:bg-chrome-accent data-[state=open]:text-chrome-foreground"
+						>
+							<MoreHorizontal className="size-4" />
+						</button>
+					</DropdownMenuPrimitive.Trigger>
+					<TabMenuContent groups={tabActions(tabs, activeIndex, close)} />
+				</DropdownMenuPrimitive.Root>
+			)}
 		</div>
 	);
 }

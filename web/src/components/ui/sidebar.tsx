@@ -255,7 +255,7 @@ function Sidebar({
 	...props
 }: React.ComponentProps<"div"> & {
 	side?: "left" | "right";
-	variant?: "sidebar" | "floating" | "inset";
+	variant?: "sidebar" | "floating" | "inset" | "panel";
 	collapsible?: "offcanvas" | "icon" | "none";
 }) {
 	const {
@@ -332,6 +332,87 @@ function Sidebar({
 		);
 	}
 
+	const resizeHandle =
+		state === "expanded" && side === "left" ? (
+			<div
+				role="separator"
+				aria-label="Resize sidebar"
+				aria-orientation="vertical"
+				aria-valuemin={Math.round(minWidth)}
+				aria-valuemax={Math.round(maxWidth)}
+				aria-valuenow={Math.round(width)}
+				tabIndex={0}
+				onPointerDown={(event) => {
+					if (event.button !== 0) return;
+					event.currentTarget.setPointerCapture(event.pointerId);
+					resizeStart.current = { x: event.clientX, width };
+					setResizing(true);
+				}}
+				onPointerMove={(event) => {
+					if (!resizeStart.current) return;
+					setWidth(
+						resizeStart.current.width + event.clientX - resizeStart.current.x,
+					);
+				}}
+				onPointerUp={(event) => {
+					if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+						event.currentTarget.releasePointerCapture(event.pointerId);
+					}
+					resizeStart.current = null;
+					setResizing(false);
+				}}
+				onPointerCancel={() => {
+					resizeStart.current = null;
+					setResizing(false);
+				}}
+				onKeyDown={(event) => {
+					if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+						return;
+					}
+					event.preventDefault();
+					setWidth(width + (event.key === "ArrowRight" ? 8 : -8));
+				}}
+				className={cn(
+					"absolute inset-y-0 right-[-4px] z-30 w-2 cursor-col-resize touch-none outline-none",
+					"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-border-hover focus-visible:after:bg-primary",
+					resizing && "after:bg-primary",
+				)}
+			/>
+		) : null;
+
+	// In-flow column (no fixed positioning), so the panel can live inside a
+	// card next to the page; collapsing animates its width to zero.
+	if (variant === "panel") {
+		return (
+			<div
+				className="group peer text-sidebar-foreground relative hidden h-full shrink-0 md:block"
+				data-state={state}
+				data-collapsible={state === "collapsed" ? "offcanvas" : ""}
+				data-variant={variant}
+				data-side={side}
+				data-slot="sidebar"
+			>
+				<div
+					data-slot="sidebar-container"
+					className={cn(
+						"h-full w-(--sidebar-width) overflow-hidden transition-[width] duration-300 ease-in-out group-data-[collapsible=offcanvas]:w-0 group-data-[resizing=true]/sidebar-wrapper:transition-none",
+						className,
+					)}
+					{...props}
+				>
+					<div
+						data-sidebar="sidebar"
+						data-slot="sidebar-inner"
+						className="bg-sidebar flex h-full w-(--sidebar-width) flex-col border-r border-sidebar-border"
+					>
+						{children}
+					</div>
+				</div>
+				{resizeHandle}
+			</div>
+		);
+	}
+
 	return (
 		<div
 			className="group peer text-sidebar-foreground hidden md:block"
@@ -375,54 +456,7 @@ function Sidebar({
 				>
 					{children}
 				</div>
-				{state === "expanded" && side === "left" && (
-					<div
-						role="separator"
-						aria-label="Resize sidebar"
-						aria-orientation="vertical"
-						aria-valuemin={Math.round(minWidth)}
-						aria-valuemax={Math.round(maxWidth)}
-						aria-valuenow={Math.round(width)}
-						tabIndex={0}
-						onPointerDown={(event) => {
-							if (event.button !== 0) return;
-							event.currentTarget.setPointerCapture(event.pointerId);
-							resizeStart.current = { x: event.clientX, width };
-							setResizing(true);
-						}}
-						onPointerMove={(event) => {
-							if (!resizeStart.current) return;
-							setWidth(
-								resizeStart.current.width +
-									event.clientX -
-									resizeStart.current.x,
-							);
-						}}
-						onPointerUp={(event) => {
-							if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-								event.currentTarget.releasePointerCapture(event.pointerId);
-							}
-							resizeStart.current = null;
-							setResizing(false);
-						}}
-						onPointerCancel={() => {
-							resizeStart.current = null;
-							setResizing(false);
-						}}
-						onKeyDown={(event) => {
-							if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-								return;
-							}
-							event.preventDefault();
-							setWidth(width + (event.key === "ArrowRight" ? 8 : -8));
-						}}
-						className={cn(
-							"absolute inset-y-0 right-[-4px] z-30 w-2 cursor-col-resize touch-none outline-none",
-							"after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-transparent after:transition-colors hover:after:bg-border-hover focus-visible:after:bg-primary",
-							resizing && "after:bg-primary",
-						)}
-					/>
-				)}
+				{resizeHandle}
 			</div>
 		</div>
 	);
