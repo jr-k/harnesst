@@ -178,8 +178,8 @@ async function launchLocal(): Promise<void> {
 		setState({ view: "starting", step: "session", firstLaunch });
 		appOrigin = local.origin;
 		const win = createAppWindow("local");
-		await local.openSession(win.webContents.session);
-		await win.loadURL(local.origin);
+		const { needsModelSetup } = await local.openSession(win.webContents.session);
+		await win.loadURL(new URL(needsModelSetup ? "/onboarding/models" : "/", local.origin).toString());
 		showAppWindow(win);
 	} catch (error) {
 		if (stack === local) await fail("local", message(error));
