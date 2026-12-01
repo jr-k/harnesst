@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.1](https://github.com/jr-k/harnesst/compare/backend-v2026.11.13...backend-v2026.12.1) (2026-12-01)
+
+
+### Features
+
+* **agents:** bind the Harnesst MCP server to every new agent ([#419](https://github.com/jr-k/harnesst/issues/419)) ([85e05db](https://github.com/jr-k/harnesst/commit/85e05db39d344161cec7630ff38df6ec1b06fa3c))
+
 ## [2026.11.13](https://github.com/jr-k/harnesst/compare/backend-v2026.11.12...backend-v2026.11.13) (2026-11-30)
 
 
