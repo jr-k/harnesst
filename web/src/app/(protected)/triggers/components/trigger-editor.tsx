@@ -34,6 +34,7 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
 import { ProjectVisibilityEditor } from "@/components/sharing/project-visibility-editor";
+import { isDesktop } from "@/lib/desktop";
 import { useScopeChangePlanner } from "@/components/sharing/scope-plan-dialog";
 import type { ResourceVisibility } from "@/types/visibility";
 import { groupOptions } from "@/lib/groups";
@@ -458,7 +459,7 @@ export default function TriggerEditor({
 							}}
 						/>
 					</div>
-					{selectedProject ? (
+					{isDesktop ? null : selectedProject ? (
 						<div className="flex flex-wrap items-center gap-2 rounded-[8px] bg-hover px-3 py-2 text-[11.5px] leading-5 text-foreground dark:bg-white/5 dark:text-panel-dim">
 							<span>
 								Access is inherited from {selectedProject.name}.

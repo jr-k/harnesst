@@ -14,6 +14,7 @@ from app.auth.dependencies import (
     get_supervision_context,
     require_admin,
 )
+from app.auth.responses import auth_response
 from app.auth.schemas import (
     AuthMessageResponse,
     AuthProvidersResponse,
@@ -89,22 +90,6 @@ def _delete_two_factor_cookie(response: Response) -> None:
         samesite=auth_settings.COOKIE_SAMESITE,
         domain=auth_settings.COOKIE_DOMAIN,
     )
-
-
-def _auth_response(user: UserDB, token: str, status_code: int = 200) -> JSONResponse:
-    user_read = CurrentUserResponse.model_validate(
-        user, update={"workspace_id": user.active_workspace_id}
-    )
-    response = JSONResponse(
-        status_code=status_code,
-        content=user_read.model_dump(mode="json"),
-    )
-    attach_auth_cookie(response, token)
-    if user.active_workspace_id is not None:
-        set_active_workspace_cookie(response, user.active_workspace_id)
-    else:
-        clear_active_workspace_cookie(response)
-    return response
 
 
 @router.get("/providers", response_model=AuthProvidersResponse)
@@ -183,7 +168,7 @@ async def setup(
     service: AuthService = Depends(get_auth_service),
 ) -> JSONResponse:
     user, token = await service.setup(signup_data)
-    return _auth_response(user, token, status_code=201)
+    return auth_response(user, token, status_code=201)
 
 
 @router.post("/signin", response_model=CurrentUserResponse | TwoFactorSigninResponse)
@@ -205,7 +190,7 @@ async def signin(
         else:
             clear_active_workspace_cookie(response)
         return response
-    return _auth_response(user, token)
+    return auth_response(user, token)
 
 
 @router.post("/password/forgot", response_model=AuthMessageResponse)
@@ -243,7 +228,7 @@ async def verify_two_factor_signin(
     user, token = await service.verify_two_factor_signin(
         challenge, data, request.cookies.get(ACTIVE_WORKSPACE_COOKIE)
     )
-    response = _auth_response(user, token)
+    response = auth_response(user, token)
     _delete_two_factor_cookie(response)
     return response
 
@@ -317,7 +302,7 @@ async def accept_invite(
         if user.active_workspace_id is not None:
             set_active_workspace_cookie(response, user.active_workspace_id)
         return response
-    return _auth_response(user, token, status_code=201)
+    return auth_response(user, token, status_code=201)
 
 
 @router.get("/google")

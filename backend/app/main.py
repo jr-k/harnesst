@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.agents.router import router as agents_router
 from app.appearance.router import router as appearance_router
@@ -24,6 +25,8 @@ from app.database import close_checkpointer_pool
 from app.database_connections.reconciler import DBHubReconciler
 from app.database_connections.router import router as database_connections_router
 from app.database_connections.settings import dbhub_settings
+from app.desktop.router import router as desktop_router
+from app.desktop.settings import desktop_settings
 from app.exceptions import DomainError, root_cause, status_for
 from app.integrations.langfuse.router import router as langfuse_router
 from app.integrations.slack.consumer import build_slack_run_consumer
@@ -57,6 +60,7 @@ from app.projects.router import router as projects_router
 from app.realtime.relay import WorkspaceEventRelay
 from app.realtime.router import router as realtime_router
 from app.redis_client import close_redis, get_redis
+from app.redis_snapshot import RedisSnapshot
 from app.runtime.api.protocol_router import router as protocol_router
 from app.runtime.api.runs_router import router as runs_router, user_runs_router
 from app.runtime.runs.delivery import (
@@ -67,6 +71,7 @@ from app.runtime.runs.reaper import RunReaper
 from app.runtime.runs.settings import run_settings
 from app.runtime.runs.worker import RunDispatcher
 from app.sandbox.router import sandboxes_router
+from app.settings import app_settings
 from app.sharing.router import router as sharing_router
 from app.skills.router import router as skills_router
 from app.skills.sources.router import router as skill_sources_router
@@ -107,6 +112,13 @@ async def lifespan(app: FastAPI):
     # longer exist and report the instance unhealthy for ever.
     background_loops.clear()
 
+    # Restored before any loop starts, so nothing reads the MCP token storage
+    # of an in-memory Redis that is still empty.
+    redis_snapshot: RedisSnapshot | None = None
+    if app_settings.redis_mode == "memory" and app_settings.redis_snapshot_path:
+        redis_snapshot = RedisSnapshot(app_settings.redis_snapshot_path)
+        await redis_snapshot.restore()
+
     # The dispatcher + reaper are background loops; they need an always-on
     # instance with CPU allocated (Cloud Run: --no-cpu-throttling, min-instances>=1).
     # Set RUN_DISPATCHER_ENABLED=false on request-only instances.
@@ -124,6 +136,10 @@ async def lifespan(app: FastAPI):
         await dbhub_reconciler.ensure_config_file()
         background.append(
             asyncio.create_task(dbhub_reconciler.run(), name="dbhub-reconciler")
+        )
+    if redis_snapshot is not None:
+        background.append(
+            asyncio.create_task(redis_snapshot.run(), name="redis-snapshot")
         )
     if run_settings.dispatcher_enabled:
         telegram_processor = TelegramUpdateProcessor()
@@ -196,9 +212,14 @@ async def lifespan(app: FastAPI):
                 web_push_processor.stop()
             if dbhub_reconciler is not None:
                 dbhub_reconciler.stop()
+            if redis_snapshot is not None:
+                redis_snapshot.stop()
             for task in background:
                 task.cancel()
             await asyncio.gather(*background, return_exceptions=True)
+            if redis_snapshot is not None:
+                await redis_snapshot.save()
+                await redis_snapshot.close()
             # Ship buffered traces before the instance is frozen. Providers
             # batch spans on a background timer, and on Cloud Run there is no
             # timer left once the last request drains — without this, the tail
@@ -312,6 +333,12 @@ app.add_middleware(
 # Refreshes both the authenticated session and its active-workspace context.
 app.add_middleware(SlidingSessionMiddleware)
 
+# The desktop backend listens on loopback only. Refusing any other Host header
+# shuts out DNS rebinding: a page on a hostile domain resolved to 127.0.0.1
+# would otherwise be same-origin with this API. Added last, so it runs first.
+if desktop_settings.enabled:
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+
 
 @app.get("/health", tags=["health"])
 async def health() -> JSONResponse:
@@ -379,6 +406,8 @@ app.include_router(sandboxes_router)
 app.include_router(slack_router)
 app.include_router(telegram_router)
 app.include_router(whatsapp_router)
+if desktop_settings.enabled:
+    app.include_router(desktop_router)
 
 app.mount(
     "/",

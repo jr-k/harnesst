@@ -9,6 +9,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import * as teamsApi from "@/lib/api/resources/teams";
+import { isDesktop } from "@/lib/desktop";
 import { cn } from "@/lib/utils";
 import type { Team } from "@/types/users";
 import type { ResourceVisibility } from "@/types/visibility";
@@ -27,7 +28,13 @@ const OPTIONS = [
 	{ value: "teams", label: "Teams", description: "Members of selected teams", Icon: Users },
 ] as const;
 
-export function VisibilityPicker({
+export function VisibilityPicker(props: VisibilityPickerProps) {
+	// The desktop app has a single user: there is no one to share with.
+	if (isDesktop) return null;
+	return <VisibilityPickerControl {...props} />;
+}
+
+function VisibilityPickerControl({
 	visibility,
 	teamIds,
 	onChange,

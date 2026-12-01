@@ -55,6 +55,7 @@ import {
 } from "@/components/ui/thread-unread-badge";
 import { UsageBadge } from "@/components/usage/usage-badge";
 import { ProjectVisibilityEditor } from "@/components/sharing/project-visibility-editor";
+import { isDesktop } from "@/lib/desktop";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
 import { FolderDialog } from "@/components/layout/app-sidebar/folder-dialog";
 import { TreeDrawer } from "@/components/layout/tree-drawer";
@@ -1628,7 +1629,7 @@ export default function ProjectDetailView({
 											{selectedFolderId === null && (
 												<>
 													<ProjectDescription project={detail} />
-													{detail.canManage && (
+													{detail.canManage && !isDesktop && (
 														<div className="mt-1">
 															<ProjectVisibilityEditor project={detail} />
 														</div>

@@ -17,6 +17,7 @@ import {
 	UserRound,
 	type LucideIcon,
 } from "lucide-react";
+import { isDesktop } from "@/lib/desktop";
 import { cn } from "@/lib/utils";
 
 interface TabDefinition {
@@ -45,6 +46,14 @@ const ADMIN_TABS: TabDefinition[] = [
 	{ key: "appearance", label: "Appearance", icon: Palette },
 ];
 
+// Password, two-factor, sign-in methods and webhook-based messaging channels
+// need accounts or a public URL, which the desktop app has neither of.
+const DESKTOP_HIDDEN_TABS = new Set(["security", "authentication", "messaging"]);
+
+export function isSettingsTabAvailable(key: string): boolean {
+	return !isDesktop || !DESKTOP_HIDDEN_TABS.has(key);
+}
+
 /** Tabs for the page's current family: every profile section, or the
  * workspace settings tabs, which only admins can reach. */
 export function settingsTabBarItems({
@@ -57,7 +66,7 @@ export function settingsTabBarItems({
 	isAdmin: boolean;
 }): SettingsTabBarItem[] {
 	if (tab === "profile") {
-		return PROFILE_TABS.map(({ key, ...definition }) => ({
+		return PROFILE_TABS.filter(({ key }) => isSettingsTabAvailable(key)).map(({ key, ...definition }) => ({
 			...definition,
 			key,
 			href: `/settings?tab=profile&section=${key}`,
@@ -65,7 +74,7 @@ export function settingsTabBarItems({
 		}));
 	}
 	if (!isAdmin) return [];
-	return ADMIN_TABS.map(({ key, ...definition }) => ({
+	return ADMIN_TABS.filter(({ key }) => isSettingsTabAvailable(key)).map(({ key, ...definition }) => ({
 		...definition,
 		key,
 		href: `/settings?tab=${key}`,

@@ -35,6 +35,16 @@ class UserRepository(BaseRepository[UserDB]):
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
+    async def get_instance_owner(self) -> UserDB | None:
+        stmt = (
+            select(UserDB)
+            .where(UserDB.is_instance_owner.is_(True))
+            .order_by(UserDB.created_at)
+            .limit(1)
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
     async def get_for_update(self, user_id: UUID) -> UserDB | None:
         stmt = select(UserDB).where(UserDB.id == user_id).with_for_update()
         result = await self.db.execute(stmt)

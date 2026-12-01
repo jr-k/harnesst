@@ -27,6 +27,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
+import { isDesktop } from "@/lib/desktop";
 import { threadTabHref } from "@/lib/thread-tabs";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -220,15 +221,19 @@ export function AppRail() {
 						},
 						{ separator: true },
 						themeMenuItem,
-						{ separator: true },
-						{
-							label: "Log out",
-							icon: <LogOut />,
-							destructive: true,
-							onClick: () => {
-								void navigateWithUnsavedChanges(logout);
-							},
-						},
+						...(isDesktop
+							? []
+							: [
+									{ separator: true as const },
+									{
+										label: "Log out",
+										icon: <LogOut />,
+										destructive: true,
+										onClick: () => {
+											void navigateWithUnsavedChanges(logout);
+										},
+									},
+								]),
 					]}
 				/>
 			</div>

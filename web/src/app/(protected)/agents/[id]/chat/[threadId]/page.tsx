@@ -39,6 +39,7 @@ import { ConversationBody } from "./conversation-body";
 import { usePromptQueue } from "@/hooks/use-prompt-queue";
 import { ThreadMap } from "@/components/ai-elements/thread-map";
 import { ShareConversation } from "./share-conversation";
+import { isDesktop } from "@/lib/desktop";
 import type { Thread, ThreadResourceSettings } from "@/types/threads";
 import type { QueuedPrompt } from "@/types/runs";
 import { ArtifactWorkspace } from "@/components/artifacts/workspace";
@@ -799,7 +800,7 @@ const ChatPage = () => {
           )}
         </ChatHeaderActions>
       )}
-      {meta.status === "ready" && meta.viewerRole === null && (
+      {meta.status === "ready" && meta.viewerRole === null && !isDesktop && (
         <ShareConversation
           threadId={threadId}
           disabled={
@@ -960,7 +961,7 @@ const ChatPage = () => {
             </div>
           </section>
 
-          {meta.viewerRole === null && (
+          {meta.viewerRole === null && !isDesktop && (
             <section className="mt-6">
               <ShareConversation
                 threadId={threadId}

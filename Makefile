@@ -1,4 +1,4 @@
-.PHONY: dev-stack migrate dev-backend dev-frontend dev build up down reset rebuild
+.PHONY: dev-stack migrate dev-backend dev-frontend dev build up down reset rebuild desktop-runtime desktop-dev desktop-dist
 
 dev-stack:
 	mkdir -p .runtime/dbhub
@@ -39,3 +39,14 @@ down:
 
 reset:
 	docker compose down -v --remove-orphans
+
+# Desktop app (desktop/): bundles Python, PostgreSQL and the web server for
+# the current platform. `desktop-runtime PARTS="web backend"` redoes only those.
+desktop-runtime:
+	cd desktop && npm i && node tools/prepare-runtime.mjs $(PARTS)
+
+desktop-dev:
+	cd desktop && npm start
+
+desktop-dist: desktop-runtime
+	cd desktop && npm run dist

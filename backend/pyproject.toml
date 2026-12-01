@@ -57,6 +57,13 @@ dependencies = [
     "pywebpush>=2.5.0",
 ]
 
+[project.optional-dependencies]
+# The desktop app runs Redis in-process (`REDIS_MODE=memory`). `lua` backs the
+# scripts redis-py's `Lock` relies on.
+desktop = [
+    "fakeredis[lua]>=2.36.2",
+]
+
 [dependency-groups]
 dev = [
     "ruff>=0.14.4",

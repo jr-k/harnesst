@@ -1,0 +1,224 @@
+name: Desktop app
+
+# The desktop app bundles the backend and the web app, so release-please
+# calls this workflow whenever either is released. A manual dispatch builds
+# the installers as workflow artifacts; it only publishes from main.
+on:
+  workflow_call:
+    inputs:
+      publish:
+        description: "Publish a desktop-v* release and the update feed"
+        required: true
+        type: boolean
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish a desktop-v* release and the update feed (main only)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # YEAR.MONTH.N like the other packages, N counting this month's
+      # desktop releases. Months are not zero-padded (semver).
+      - id: version
+        env:
+          PUBLISH: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+        run: |
+          prefix="$(date -u +%Y).$(date -u +%-m)."
+          last=$(git ls-remote --tags origin "refs/tags/desktop-v${prefix}*" \
+            | sed -nE "s#.*refs/tags/desktop-v${prefix//./\\.}([0-9]+)\$#\1#p" \
+            | sort -n | tail -1)
+          echo "version=${prefix}$(( ${last:-0} + 1 ))" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macos-arm64
+            runner: macos-15
+            arch: arm64
+          - name: macos-x64
+            runner: macos-15-intel
+            arch: x64
+          - name: windows-x64
+            runner: windows-latest
+            arch: x64
+          # The oldest supported glibc keeps the AppImage portable.
+          - name: linux-x64
+            runner: ubuntu-22.04
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            desktop/package-lock.json
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+        with:
+          version: "0.12.17"
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix web --include=optional
+          npm ci --prefix desktop
+
+      - name: Prepare the bundled runtime
+        working-directory: desktop
+        run: npm run prepare-runtime
+
+      - name: Package
+        working-directory: desktop
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          # macOS: Developer ID Application certificate (.p12, base64) + notarization.
+          APPLE_CSC_LINK: ${{ secrets.APPLE_CSC_LINK }}
+          APPLE_CSC_KEY_PASSWORD: ${{ secrets.APPLE_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Windows: Azure Trusted Signing through a service principal.
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          # The publisher name must match the subject of the validated identity.
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT || 'https://weu.codesigning.azure.net' }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT || 'Obscreen' }}
+          # Basic SKU: one Public Trust profile per account, shared with Obscreen Player.
+          AZURE_CERTIFICATE_PROFILE: ${{ vars.AZURE_CERTIFICATE_PROFILE || 'ObscreenPlayer' }}
+          AZURE_PUBLISHER_NAME: ${{ vars.AZURE_PUBLISHER_NAME || 'Obscreen' }}
+        # Signing is optional: without credentials the installers still
+        # build, but macOS refuses unsigned updates and SmartScreen warns.
+        run: |
+          args=(--${{ matrix.arch }} --publish never -c.extraMetadata.version="$VERSION")
+          case "$RUNNER_OS" in
+            macOS)
+              if [ -n "$APPLE_CSC_LINK" ]; then
+                export CSC_LINK="$APPLE_CSC_LINK" CSC_KEY_PASSWORD="$APPLE_CSC_KEY_PASSWORD"
+                if [ -n "$APPLE_ID" ]; then args+=(-c.mac.notarize=true); fi
+              else
+                export CSC_IDENTITY_AUTO_DISCOVERY=false
+                echo "::warning::No macOS certificate: the app is unsigned and cannot auto-update"
+              fi
+              ;;
+            Windows)
+              if [ -n "$AZURE_CLIENT_SECRET" ]; then
+                args+=(
+                  -c.win.azureSignOptions.endpoint="$AZURE_SIGNING_ENDPOINT"
+                  -c.win.azureSignOptions.codeSigningAccountName="$AZURE_SIGNING_ACCOUNT"
+                  -c.win.azureSignOptions.certificateProfileName="$AZURE_CERTIFICATE_PROFILE"
+                  -c.win.azureSignOptions.publisherName="$AZURE_PUBLISHER_NAME"
+                )
+              else
+                echo "::warning::No Azure Trusted Signing credentials: SmartScreen will warn on install"
+              fi
+              ;;
+          esac
+          npm run build
+          npx electron-builder "${args[@]}"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: desktop-${{ matrix.name }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/*.blockmap
+            desktop/dist/latest*.yml
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: [version, build]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      TAG: desktop-v${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_BUCKET: ${{ secrets.CLOUDFLARE_R2_BUCKET }}
+      R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - run: npm ci --prefix desktop --ignore-scripts
+
+      # One directory per build job: both macOS jobs write latest-mac.yml.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          path: artifacts
+          pattern: desktop-*
+
+      # `--latest=false`: the repository's latest release stays the
+      # backend/web one that the README and Docker users follow.
+      - name: Create the GitHub release
+        run: |
+          backend=$(jq -r .backend .release-please-manifest.json)
+          web=$(jq -r .web .release-please-manifest.json)
+          notes="Bundles backend ${backend} and web ${web}."
+          find artifacts -type f ! -name 'latest*.yml' -print0 \
+            | xargs -0 gh release create "$TAG" \
+                --target "$GITHUB_SHA" \
+                --title "desktop v${VERSION}" \
+                --notes "$notes" \
+                --latest=false
+
+      # Published last, so clients never see a version whose files are missing.
+      - name: Publish the update feed
+        run: |
+          node desktop/tools/merge-update-feeds.mjs artifacts feed \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          for file in feed/*.yml; do
+            aws s3api put-object \
+              --endpoint-url "$R2_ENDPOINT" \
+              --bucket "$R2_BUCKET" \
+              --key "desktop/${file##*/}" \
+              --body "$file" \
+              --content-type "application/yaml; charset=utf-8" \
+              --cache-control "public, max-age=60, must-revalidate" \
+              >/dev/null
+          done

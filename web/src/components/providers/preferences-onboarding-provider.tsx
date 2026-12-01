@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import * as usersApi from "@/lib/api/resources/users";
+import { isDesktop } from "@/lib/desktop";
 import {
 	setConfirmExternalLinks,
 	setResponseSoundEnabled,
@@ -120,23 +121,26 @@ export function PreferencesOnboardingProvider({
 		"not-configured",
 	].includes(webPushState);
 
-	const steps: OnboardingStep[] = [
-		{
-			title: "Browser notifications",
-			description: `Let ${appName} tell you when an answer is ready, even when you are working in another tab or app.`,
-			icon: BellRing,
-			settingTitle: "Notify me when an agent finishes",
-			settingDescription:
-				"This permission belongs to this browser and can be changed later.",
-			checked: webPushState === "enabled",
-			disabled: !webPushCanToggle,
-			onCheckedChange: (checked) => {
-				if (checked) void enableWebPush();
-				else void disableWebPush();
-			},
-			status: webPushDescription,
-			statusError: webPushState === "error" || webPushState === "denied",
+	const notificationsStep: OnboardingStep = {
+		title: "Browser notifications",
+		description: `Let ${appName} tell you when an answer is ready, even when you are working in another tab or app.`,
+		icon: BellRing,
+		settingTitle: "Notify me when an agent finishes",
+		settingDescription:
+			"This permission belongs to this browser and can be changed later.",
+		checked: webPushState === "enabled",
+		disabled: !webPushCanToggle,
+		onCheckedChange: (checked) => {
+			if (checked) void enableWebPush();
+			else void disableWebPush();
 		},
+		status: webPushDescription,
+		statusError: webPushState === "error" || webPushState === "denied",
+	};
+
+	// Electron has no push service behind its service workers.
+	const steps: OnboardingStep[] = [
+		...(isDesktop ? [] : [notificationsStep]),
 		{
 			title: "Response sound",
 			description:
@@ -203,7 +207,8 @@ export function PreferencesOnboardingProvider({
 					<DialogHeader className="border-b border-border px-5 py-4 pr-14 dark:border-white/10 sm:px-6">
 						<DialogTitle>Set up your experience</DialogTitle>
 						<DialogDescription className="mt-0.5">
-							Three quick choices to make {appName} work the way you prefer.
+							{isDesktop ? "Two" : "Three"} quick choices to make {appName} work
+							the way you prefer.
 						</DialogDescription>
 					</DialogHeader>
 

@@ -1,0 +1,59 @@
+appId: app.harnesst.desktop
+productName: Harnesst
+copyright: Copyright © Harnesst contributors
+artifactName: Harnesst-${version}-${os}-${arch}.${ext}
+npmRebuild: false
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - out/**
+  - static/**
+  - package.json
+
+# Lives outside the asar archive: Python, PostgreSQL and the Next.js server
+# read their own files from disk.
+extraResources:
+  - from: build/runtime
+    to: runtime
+    filter: ["**/*"]
+
+# The update feed only holds latest*.yml; their file URLs point at the
+# desktop-v* GitHub release (rewritten by tools/merge-update-feeds.mjs).
+publish:
+  provider: generic
+  url: https://pub-fee562950db945e0af49322d187f2a02.r2.dev/desktop
+
+mac:
+  # Same artwork inset to Apple's 824/1024 grid; Windows and Linux use the
+  # full-bleed resources/icon.png.
+  icon: resources/icon-mac.png
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+
+dmg:
+  writeUpdateInfo: false
+
+win:
+  target:
+    - nsis
+
+nsis:
+  oneClick: true
+  perMachine: false
+  differentialPackage: true
+
+linux:
+  category: Office
+  synopsis: Your MCP-powered AI assistants
+  target:
+    - AppImage
+    - deb

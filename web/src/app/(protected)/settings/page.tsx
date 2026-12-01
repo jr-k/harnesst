@@ -20,7 +20,11 @@ import WorkspaceObservability from "./workspace-observability";
 import ProfileSettings, { type ProfileSection } from "./profile-settings";
 import ProfileMemories from "./profile-memories";
 import ProfileThreads from "./profile-threads";
-import { SettingsTabBar, settingsTabBarItems } from "./settings-tab-bar";
+import {
+	isSettingsTabAvailable,
+	SettingsTabBar,
+	settingsTabBarItems,
+} from "./settings-tab-bar";
 import { SubpageHeader } from "@/components/layout/subpage-header";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import * as authApi from "@/lib/api/resources/auth";
@@ -109,12 +113,13 @@ function isAdminSettingsTab(
 	tab: string,
 ): tab is Exclude<SettingsTab, "profile"> {
 	return (
-		tab === "appearance" ||
-		tab === "authentication" ||
-		tab === "messaging" ||
-		tab === "observability" ||
-		tab === "models" ||
-		tab === "sandboxes"
+		(tab === "appearance" ||
+			tab === "authentication" ||
+			tab === "messaging" ||
+			tab === "observability" ||
+			tab === "models" ||
+			tab === "sandboxes") &&
+		isSettingsTabAvailable(tab)
 	);
 }
 
@@ -122,13 +127,14 @@ type ProfilePageSection = ProfileSection | "memories" | "threads" | "tokens";
 
 function isProfileSection(value: string): value is ProfilePageSection {
 	return (
-		value === "information" ||
-		value === "security" ||
-		value === "preferences" ||
-		value === "memories" ||
-		value === "connected-accounts" ||
-		value === "threads" ||
-		value === "tokens"
+		(value === "information" ||
+			value === "security" ||
+			value === "preferences" ||
+			value === "memories" ||
+			value === "connected-accounts" ||
+			value === "threads" ||
+			value === "tokens") &&
+		isSettingsTabAvailable(value)
 	);
 }
 
@@ -329,16 +335,18 @@ export default function SettingsPage() {
 								>
 									Information
 								</button>
-								<button
-									type="button"
-									aria-pressed={profileSection === "security"}
-									className={railTabClass(profileSection === "security")}
-									onClick={() => {
-										setProfileSection("security");
-									}}
-								>
-									Security
-								</button>
+								{isSettingsTabAvailable("security") && (
+									<button
+										type="button"
+										aria-pressed={profileSection === "security"}
+										className={railTabClass(profileSection === "security")}
+										onClick={() => {
+											setProfileSection("security");
+										}}
+									>
+										Security
+									</button>
+								)}
 								<button
 									type="button"
 									aria-pressed={profileSection === "preferences"}
@@ -431,24 +439,28 @@ export default function SettingsPage() {
 								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
 									Integrations
 								</p>
-								<button
-									type="button"
-									className={railTabClass(tab === "authentication")}
-									onClick={() => {
-										setTab("authentication");
-									}}
-								>
-									Authentication
-								</button>
-								<button
-									type="button"
-									className={railTabClass(tab === "messaging")}
-									onClick={() => {
-										setTab("messaging");
-									}}
-								>
-									Messaging
-								</button>
+								{isSettingsTabAvailable("authentication") && (
+									<button
+										type="button"
+										className={railTabClass(tab === "authentication")}
+										onClick={() => {
+											setTab("authentication");
+										}}
+									>
+										Authentication
+									</button>
+								)}
+								{isSettingsTabAvailable("messaging") && (
+									<button
+										type="button"
+										className={railTabClass(tab === "messaging")}
+										onClick={() => {
+											setTab("messaging");
+										}}
+									>
+										Messaging
+									</button>
+								)}
 								<button
 									type="button"
 									className={railTabClass(tab === "observability")}
@@ -557,7 +569,7 @@ export default function SettingsPage() {
 							</section>
 						)}
 
-						{isAdmin && (
+						{isAdmin && isSettingsTabAvailable("authentication") && (
 							<section className={tab === "authentication" ? "" : "hidden"}>
 								<WorkspaceAuthentication
 									onForbidden={handleForbidden}
@@ -565,7 +577,7 @@ export default function SettingsPage() {
 							</section>
 						)}
 
-						{isAdmin && (
+						{isAdmin && isSettingsTabAvailable("messaging") && (
 							<section className={tab === "messaging" ? "" : "hidden"}>
 								<WorkspaceMessaging
 									onForbidden={handleForbidden}
