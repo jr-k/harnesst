@@ -28,6 +28,7 @@ from app.agents.schemas import (
     AgentConfig,
     AgentCreateDB,
     AgentListResponse,
+    AgentMCPServerConfig,
     AgentMCPServerCreate,
     AgentMCPServerListResponse,
     AgentMCPServerResponse,
@@ -56,6 +57,7 @@ from app.exceptions import (
 )
 from app.mcp.client.connectivity import probe_authorization
 from app.mcp.servers.repository import MCPServerRepository
+from app.mcp.servers.service import MCPServerService
 from app.model_providers.service import ModelService
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
@@ -506,6 +508,25 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
                 team_agent_ids.add(agent.id)
         return agents_map, mcp_map, permissions_map, team_agent_ids
 
+    async def _with_harnesst_server(
+        self, configs: list[AgentMCPServerConfig], owner_id: UUID
+    ) -> list[AgentMCPServerConfig]:
+        """Every new agent starts bound to the Harnesst MCP server with all its
+        tools allowed; users unbind it like any other server."""
+        # app.mcp.router imports this module to expose agent tools.
+        from app.mcp.router import harnesst_mcp
+
+        server = await MCPServerService(self.db, self.workspace_id).ensure_harnesst(
+            owner_id
+        )
+        if any(config.mcp_server_id == server.id for config in configs):
+            return configs
+        tools = {
+            tool.name: ToolStatus.always_allow
+            for tool in await harnesst_mcp.list_tools()
+        }
+        return [*configs, AgentMCPServerConfig(mcp_server_id=server.id, tools=tools)]
+
     async def create_from_config(
         self,
         config: AgentConfig,
@@ -542,7 +563,9 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         validate_visibility(config.visibility, config.team_ids)
         if config.team_ids:
             await self.set_teams(agent.id, config.team_ids)
-        await self.mcp_server_service.set_for_agent(agent.id, config.mcp_servers)
+        await self.mcp_server_service.set_for_agent(
+            agent.id, await self._with_harnesst_server(config.mcp_servers, owner_id)
+        )
         await self.set_sandboxes(agent.id, config.sandboxes)
         if config.disabled_subagent_ids_by_default:
             await self.set_subagents(

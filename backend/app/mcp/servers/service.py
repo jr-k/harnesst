@@ -45,6 +45,7 @@ from app.mcp.compatibility import OAuthRedirectMode, OAuthRedirectStrategy
 from app.mcp.oauth.service import resource_url
 from app.mcp.servers import catalog as mcp_catalog
 from app.mcp.servers.models import (
+    HARNESST_MANAGED_BY,
     USER_ENTERED_AUTH_TYPES,
     MCPAuthType,
     MCPCredentialScope,
@@ -324,6 +325,38 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
 
         await self._stage_servers_changed()
         return db_server
+
+    async def ensure_harnesst(self, owner_id: UUID) -> MCPServerDB:
+        """This instance's own MCP server in the workspace. A server an admin
+        already added at the instance URL is reused as is; otherwise one is
+        provisioned (owned by `owner_id`) and follows `FRONTEND_URL` changes."""
+        url = resource_url()
+        server = await self.repository.get_managed(HARNESST_MANAGED_BY)
+        if server is None:
+            existing = await self.repository.get_by_url(url)
+            if existing is not None:
+                return existing
+            server = await self.create(
+                MCPServerCreate(
+                    name="Harnesst",
+                    url=url,
+                    auth_type=MCPAuthType.oauth2,
+                    description=(
+                        "Manages this Harnesst workspace: agents, triggers, "
+                        "skills, conversations, projects, MCP servers and settings."
+                    ),
+                ),
+                owner_id,
+            )
+            return await self.repository.mark_managed(
+                server, managed_by=HARNESST_MANAGED_BY, resource_id=None
+            )
+        if server.url != url:
+            server.url = url
+            self.db.add(server)
+            await self.db.flush()
+            await self._stage_servers_changed()
+        return server
 
     async def duplicate(self, server_id: UUID, owner_id: UUID) -> MCPServerDB:
         """Copy a server's configuration and shared credentials. Users connect

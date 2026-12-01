@@ -224,7 +224,11 @@ async def get_agent_resources(agent_id: UUID, ctx: Context) -> dict[str, Any]:
 
 @harnesst_mcp.tool()
 async def create_agent(config: AgentConfig, ctx: Context) -> dict[str, Any]:
-    """Create an agent with its complete skills, MCP, sandbox, and subagent config."""
+    """Create an agent with its complete skills, MCP, sandbox, and subagent config.
+
+    The Harnesst MCP server is always bound to the new agent, with all its
+    tools allowed, even when `mcp_servers` omits it.
+    """
     async with tool_session(ctx, minimum_role=WorkspaceRole.editor) as (
         db,
         user,
