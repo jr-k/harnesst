@@ -1,5 +1,25 @@
 # Changelog
 
+## [2026.12.2](https://github.com/jr-k/harnesst/compare/backend-v2026.12.1...backend-v2026.12.2) (2026-12-01)
+
+
+### Features
+
+* **agents:** animated Botmoji avatars with downloadable icons and Telegram profile photo ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+* **chat:** switch between API key and account billing in the composer ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+* **threads:** persisted conversation tabs above the chat header ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+* **web:** app rail and title bar window layout with pill switches ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+
+
+### Bug Fixes
+
+* **chat:** keep each conversation's scroll position and drop animated scrolling ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+
+
+### Code Refactoring
+
+* **web:** remove the obsolete sidebar shortcuts preference ([3f53429](https://github.com/jr-k/harnesst/commit/3f53429da46e101ab113ff9ddcf56362a907b827))
+
 ## [2026.12.1](https://github.com/jr-k/harnesst/compare/backend-v2026.11.13...backend-v2026.12.1) (2026-12-01)
 
 
