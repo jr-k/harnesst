@@ -1,19 +1,17 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef } from "react";
 
 import {
 	type BotmojiShape,
 	botmojiColor,
 	botmojiShape,
-	hashSeed,
-	mixColor,
 	seededBotmojiShape,
 } from "@/lib/botmoji";
+import { furImage, furMarkup } from "@/lib/botmoji-fur";
 import { cn } from "@/lib/utils";
 
 interface ShapeSpec {
-	body: (fill: string) => ReactNode;
 	/** Eye centers, in the 100×100 box. */
 	eyes: [[number, number], [number, number]];
 	eye: "pill" | "round";
@@ -22,23 +20,8 @@ interface ShapeSpec {
 	tilt?: number;
 }
 
-function roundedPolygon(points: string, radius: number) {
-	return function RoundedPolygon(fill: string) {
-		return (
-			<polygon
-				points={points}
-				fill={fill}
-				stroke={fill}
-				strokeWidth={radius}
-				strokeLinejoin="round"
-			/>
-		);
-	};
-}
-
 const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 	orb: {
-		body: (fill) => <circle cx="50" cy="52" r="38" fill={fill} />,
 		eyes: [
 			[41, 50],
 			[59, 50],
@@ -47,9 +30,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 17,
 	},
 	cube: {
-		body: (fill) => (
-			<rect x="15" y="17" width="70" height="68" rx="21" fill={fill} />
-		),
 		eyes: [
 			[41, 51],
 			[59, 51],
@@ -58,7 +38,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 16,
 	},
 	peak: {
-		body: roundedPolygon("50,25 82,77 18,77", 20),
 		eyes: [
 			[44, 63],
 			[56, 63],
@@ -68,10 +47,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		tilt: -8,
 	},
 	hex: {
-		body: roundedPolygon(
-			"50,22 76.4,37 76.4,67 50,82 23.6,67 23.6,37",
-			14,
-		),
 		eyes: [
 			[40, 51],
 			[60, 51],
@@ -80,9 +55,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 17,
 	},
 	box: {
-		body: (fill) => (
-			<rect x="17" y="18" width="66" height="66" rx="12" fill={fill} />
-		),
 		eyes: [
 			[42, 49],
 			[58, 49],
@@ -91,16 +63,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 16,
 	},
 	blob: {
-		body: (fill) => (
-			<ellipse
-				cx="50"
-				cy="55"
-				rx="40"
-				ry="31"
-				transform="rotate(-8 50 55)"
-				fill={fill}
-			/>
-		),
 		eyes: [
 			[42, 55],
 			[58, 52],
@@ -110,7 +72,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		tilt: -10,
 	},
 	penta: {
-		body: roundedPolygon("50,23 79,44.5 68,78 32,78 21,44.5", 14),
 		eyes: [
 			[42, 55],
 			[58, 55],
@@ -119,9 +80,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 15,
 	},
 	pill: {
-		body: (fill) => (
-			<rect x="11" y="32" width="78" height="38" rx="19" fill={fill} />
-		),
 		eyes: [
 			[43, 51],
 			[57, 51],
@@ -130,17 +88,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 13,
 	},
 	gem: {
-		body: (fill) => (
-			<rect
-				x="25"
-				y="25"
-				width="50"
-				height="50"
-				rx="13"
-				transform="rotate(45 50 50)"
-				fill={fill}
-			/>
-		),
 		eyes: [
 			[44, 56],
 			[57, 52],
@@ -150,14 +97,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		tilt: -14,
 	},
 	cloud: {
-		body: (fill) => (
-			<g fill={fill}>
-				<circle cx="33" cy="58" r="20" />
-				<circle cx="67" cy="58" r="20" />
-				<circle cx="50" cy="43" r="24" />
-				<circle cx="50" cy="63" r="18" />
-			</g>
-		),
 		eyes: [
 			[41, 54],
 			[59, 54],
@@ -166,9 +105,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 16,
 	},
 	peek: {
-		body: (fill) => (
-			<rect x="18" y="14" width="64" height="72" rx="17" fill={fill} />
-		),
 		eyes: [
 			[57, 33],
 			[69, 33],
@@ -177,12 +113,6 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 		eyeSize: 11,
 	},
 	bean: {
-		body: (fill) => (
-			<path
-				d="M50 15c21 0 37 16 37 37s-15 34-36 34c-11 0-17-5-24-5S12 72 12 56c0-22 17-41 38-41z"
-				fill={fill}
-			/>
-		),
 		eyes: [
 			[40, 50],
 			[57, 50],
@@ -196,7 +126,7 @@ const SHAPES: Record<BotmojiShape, ShapeSpec> = {
 // --- Shared life scheduler -------------------------------------------------
 // One timer drives every mounted Botmoji: each one looks around, blinks and
 // hops on its own random schedule. Everything moves through transforms only,
-// so the furry (filtered) body is never repainted.
+// so the furry body is never repainted.
 
 interface Life {
 	root: HTMLElement;
@@ -351,95 +281,6 @@ function Eyes({ spec }: { spec: ShapeSpec }) {
 	});
 }
 
-/** The furry body, in the 100×100 box; ids are prefixed with `id`. */
-function Fur({
-	id,
-	shape,
-	color,
-	seed,
-}: {
-	id: string;
-	shape: BotmojiShape;
-	color: string;
-	seed: string;
-}) {
-	const tones = useMemo(
-		() => ({
-			light: mixColor(color, "#FFFFFF", 0.42),
-			base: color,
-			dark: mixColor(color, "#000000", 0.38),
-		}),
-		[color],
-	);
-	const grain = hashSeed(`${seed}:${shape}`) % 200;
-	return (
-		<>
-			<defs>
-				<radialGradient id={`${id}-tone`} cx="36%" cy="28%" r="78%">
-					<stop offset="0" stopColor={tones.light} />
-					<stop offset="0.55" stopColor={tones.base} />
-					<stop offset="1" stopColor={tones.dark} />
-				</radialGradient>
-				<filter
-					id={`${id}-fur`}
-					filterUnits="userSpaceOnUse"
-					x="-4"
-					y="-4"
-					width="108"
-					height="108"
-					colorInterpolationFilters="sRGB"
-				>
-					<feTurbulence
-						type="fractalNoise"
-						baseFrequency="0.6"
-						numOctaves="3"
-						seed={grain}
-						result="tufts"
-					/>
-					<feDisplacementMap
-						in="SourceGraphic"
-						in2="tufts"
-						scale="9"
-						xChannelSelector="R"
-						yChannelSelector="G"
-						result="tufted"
-					/>
-					<feGaussianBlur in="tufted" stdDeviation="0.5" result="fuzzy" />
-					<feTurbulence
-						type="fractalNoise"
-						baseFrequency="0.9"
-						numOctaves="2"
-						seed={grain + 11}
-						result="strands"
-					/>
-					<feDiffuseLighting
-						in="strands"
-						surfaceScale="1.4"
-						lightingColor="#FFFFFF"
-						result="sheen"
-					>
-						<feDistantLight azimuth="235" elevation="58" />
-					</feDiffuseLighting>
-					<feComposite
-						in="sheen"
-						in2="fuzzy"
-						operator="arithmetic"
-						k1="0.45"
-						k2="0"
-						k3="0.65"
-						k4="0"
-						result="fur"
-					/>
-					<feComposite in="fur" in2="fuzzy" operator="in" />
-				</filter>
-			</defs>
-			<g filter={`url(#${id}-fur)`}>
-				{SHAPES[shape].body(`url(#${id}-tone)`)}
-			</g>
-		</>
-	);
-}
-
 export function Botmoji({
 	shape,
 	color,
@@ -454,7 +295,6 @@ export function Botmoji({
 	animated?: boolean;
 	className?: string;
 }) {
-	const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 	const rootRef = useRef<HTMLSpanElement>(null);
 	const gazeRef = useRef<HTMLSpanElement>(null);
 	const lidsRef = useRef<HTMLSpanElement>(null);
@@ -481,12 +321,14 @@ export function Botmoji({
 			className={cn("relative inline-block shrink-0", className)}
 			style={{ transformOrigin: "50% 90%" }}
 		>
-			<svg
-				viewBox="0 0 100 100"
-				className="absolute inset-0 size-full overflow-visible"
-			>
-				<Fur id={id} shape={shape} color={color} seed={seed} />
-			</svg>
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img
+				src={furImage(shape, seed, color)}
+				alt=""
+				draggable={false}
+				className="pointer-events-none absolute max-w-none select-none"
+				style={{ left: "-10%", top: "-10%", width: "120%", height: "120%" }}
+			/>
 			<span
 				ref={gazeRef}
 				className="absolute inset-0 transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.3,1)]"
@@ -525,7 +367,9 @@ export function BotmojiStill({
 			width={size}
 			height={size}
 		>
-			<Fur id={id} shape={shape} color={color} seed={seed} />
+			<g
+				dangerouslySetInnerHTML={{ __html: furMarkup(shape, seed, color, id) }}
+			/>
 			<defs>
 				<linearGradient id={`${id}-eye`} x1="0" y1="0" x2="0" y2="1">
 					<stop offset="0" stopColor="#FFFDF8" />
