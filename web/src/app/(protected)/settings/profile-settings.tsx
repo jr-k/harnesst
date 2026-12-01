@@ -28,10 +28,8 @@ import * as usersApi from "@/lib/api/resources/users";
 import {
 	setConfirmExternalLinks,
 	setResponseSoundEnabled,
-	setShowShortcutsInMenu,
 	useConfirmExternalLinks,
 	useResponseSoundEnabled,
-	useShowShortcutsInMenu,
 } from "@/lib/user-preferences";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
@@ -1558,7 +1556,6 @@ function PreferencesCard() {
 	const { openOnboarding } = usePreferencesOnboarding();
 	const confirmExternalLinks = useConfirmExternalLinks();
 	const responseSoundEnabled = useResponseSoundEnabled();
-	const showShortcutsInMenu = useShowShortcutsInMenu();
 	const webPushState = useWebPushStore((state) => state.state);
 	const webPushError = useWebPushStore((state) => state.error);
 	const enableWebPush = useWebPushStore((state) => state.enable);
@@ -1609,29 +1606,6 @@ function PreferencesCard() {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title="Navigation"
-					description="Choose where workspace shortcuts appear."
-				/>
-				<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Show shortcuts in the sidebar
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							On larger screens, workspace shortcuts appear directly in the
-							sidebar instead of the overflow menu.
-						</p>
-					</div>
-					<Switch
-						checked={showShortcutsInMenu}
-						onCheckedChange={setShowShortcutsInMenu}
-						aria-label="Show shortcuts in the sidebar"
-						className="cursor-pointer"
-					/>
-				</div>
-			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
 					title="External links"

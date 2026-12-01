@@ -12,7 +12,6 @@ import {
 	Star,
 } from "lucide-react";
 import { toast } from "sonner";
-import { AGENT_COLORS } from "@/lib/colors";
 import { Agent, ToolDiscoveryMode } from "@/types/agents";
 import AgentToolList from "../[id]/components/agent-tool-list";
 import AgentSubagentList from "../[id]/components/agent-subagent-list";
@@ -34,7 +33,6 @@ import { useUserStore } from "@/stores/user-store";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { onPlainClick } from "@/components/ui/action-button";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
-import { EmojiPickerPopover } from "@/components/ui/emoji-picker-popover";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
@@ -48,10 +46,8 @@ import * as langfuseApi from "@/lib/api/resources/langfuse";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { UsageBadge } from "@/components/usage/usage-badge";
 import { ModelPickerChip } from "@/components/editor/model-picker-chip";
-import {
-	ImageFilePreview,
-	ImageUpload,
-} from "@/components/ui/image-upload";
+import { ImageFilePreview } from "@/components/ui/image-upload";
+import { AgentIdentityPopover } from "./agent-identity-popover";
 import {
 	AgentFormState,
 	defaultAgentForm,
@@ -631,6 +627,7 @@ export default function AgentEditor({
 					<div className="[&>section]:mt-0">
 						<AgentSideChannelCard
 							agentId={agent.id}
+							agentIcon={agent}
 							canManage={canManageAgent}
 							readOnly={readOnly}
 							onCountChange={setSideChannelCount}
@@ -849,70 +846,38 @@ export default function AgentEditor({
 						)}
 					>
 						<div className={cn("shrink-0", !readOnly && "mt-[22px]")}>
-							<EmojiPickerPopover
+							<AgentIdentityPopover
 								open={showEmojiPicker}
 								onOpenChange={setShowEmojiPicker}
-								onSelect={(emoji) => {
-									setField("emoji", emoji);
+								emoji={form.emoji}
+								color={form.color}
+								seed={agent?.id ?? form.name}
+								name={form.name}
+								onGlyphChange={(glyph) => {
+									setForm((prev) => ({
+										...prev,
+										emoji: glyph.emoji,
+										color: glyph.color ?? prev.color,
+									}));
+									setImageFile(null);
+									setRemoveImage(Boolean(agent?.imageRevision));
 								}}
-								label="Change agent identity"
-								header={
-									<div className="border-b border-border bg-card p-3">
-										<ImageUpload
-											currentUrl={currentImageUrl}
-											file={imageFile}
-											removed={removeImage}
-											onFileChange={(file) => {
-												setImageFile(file);
-												if (file) setRemoveImage(false);
-											}}
-											onRemove={() => {
-												setImageFile(null);
-												setRemoveImage(Boolean(agent?.imageRevision));
-											}}
-											label="Agent image"
-											previewShape="circle"
-										/>
-									</div>
-								}
-								footer={
-									<div className="flex items-center justify-center gap-2 border-t border-border bg-card px-3 py-2">
-										{AGENT_COLORS.map((c) => (
-											<button
-												key={c}
-												type="button"
-												onClick={() => {
-													setField("color", c);
-												}}
-												style={{ backgroundColor: c }}
-												className={`size-7 cursor-pointer rounded-full transition-transform hover:scale-110 ${
-													form.color === c
-														? "ring-2 ring-meta ring-offset-2"
-														: ""
-												}`}
-											/>
-										))}
-										<label
-											title="Custom color"
-											className={cn(
-												"relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110",
-												!AGENT_COLORS.includes(form.color) &&
-													"ring-2 ring-meta ring-offset-2",
-											)}
-										>
-											<span className="absolute inset-[5px] rounded-full border border-white/80 bg-card" />
-											<input
-												type="color"
-												value={form.color}
-												aria-label="Custom agent color"
-												onChange={(event) => {
-													setField("color", event.target.value.toUpperCase());
-												}}
-												className="absolute inset-0 size-full cursor-pointer opacity-0"
-											/>
-										</label>
-									</div>
-								}
+								onColorChange={(color) => {
+									setField("color", color);
+								}}
+								image={{
+									currentUrl: currentImageUrl,
+									file: imageFile,
+									removed: removeImage,
+									onFileChange: (file) => {
+										setImageFile(file);
+										if (file) setRemoveImage(false);
+									},
+									onRemove: () => {
+										setImageFile(null);
+										setRemoveImage(Boolean(agent?.imageRevision));
+									},
+								}}
 							>
 							<button
 								type="button"
@@ -947,7 +912,7 @@ export default function AgentEditor({
 									</span>
 								)}
 							</button>
-							</EmojiPickerPopover>
+							</AgentIdentityPopover>
 						</div>
 						{readOnly ? (
 							// Most viewers never edit — the identity reads as plain text,

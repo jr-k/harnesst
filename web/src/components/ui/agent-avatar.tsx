@@ -4,6 +4,12 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { avatarColorStyle } from "@/lib/colors";
 import { agentImageUrl } from "@/lib/api/resources/agents";
+import {
+	botmojiColor,
+	botmojiShape,
+	seededBotmojiShape,
+} from "@/lib/botmoji";
+import { Botmoji } from "@/components/ui/botmoji";
 
 type AvatarSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -44,6 +50,19 @@ export function AgentAvatar({
 	const showsImage = imageUrl !== null && !imageFailed;
 	const identityStyle = avatarColorStyle(color, name ?? agentId ?? "agent");
 	const initial = name?.trim().charAt(0).toUpperCase();
+	const seed = agentId ?? name ?? "agent";
+	const shape = emoji ? botmojiShape(emoji) : seededBotmojiShape(seed);
+
+	if (!showsImage && shape) {
+		return (
+			<Botmoji
+				shape={shape}
+				color={botmojiColor(color, seed)}
+				seed={seed}
+				className={cn(getSizeClass(size), className)}
+			/>
+		);
+	}
 
 	return (
 		<div

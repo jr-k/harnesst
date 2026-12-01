@@ -23,6 +23,12 @@ interface Row {
 	name: string;
 }
 
+interface ThreadRow {
+	id: string;
+	title: string | null;
+	first_message_content: string | null;
+}
+
 /**
  * A named resource. Agents fall back to the first one of their kind (a
  * seeded agent is a fine subject for the agent shots); skills and triggers
@@ -125,6 +131,76 @@ test.describe("docs screenshots", () => {
 			await authenticate(context, baseURL!);
 			await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
 		});
+
+		/* ----------------------------- README --------------------------- */
+
+		// Light and dark pairs for the README's <picture> elements. They run
+		// first, before the live chat shots below add threads to the sidebar,
+		// and need the `--showcase` seed (projects, real conversations).
+		for (const theme of ["light", "dark"] as const) {
+			test(`readme shots (${theme})`, async ({ page }) => {
+				await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+				const docs = await firstNamed("/agents/", "Docs Researcher", "agent", { fallback: false });
+				const scout = await firstNamed("/agents/", "Model Scout", "agent", { fallback: false });
+				const project = await firstNamed("/projects/", "Market research", "project", {
+					createdBy: "npm run demo:reset -- --showcase",
+					fallback: false,
+				});
+				const threadsOf = async (agentId: string) => {
+					const result = await api<{ items: ThreadRow[] } | ThreadRow[]>(
+						"GET",
+						`/agents/${agentId}/threads?limit=20`,
+					);
+					return (Array.isArray(result) ? result : result?.items) ?? [];
+				};
+				const docsThreads = await threadsOf(docs.id);
+				const scoutThreads = await threadsOf(scout.id);
+				const featured = docsThreads.find((thread) => /FastAPI/i.test(thread.title ?? thread.first_message_content ?? ""));
+				if (!featured) {
+					throw new Error('the FastAPI conversation is missing — run `npm run demo:reset -- --showcase` first');
+				}
+
+				// Open tabs are saved per user: start from an empty strip, then
+				// open two other conversations so the title bar has tabs.
+				await api("PUT", "/users/me/thread-tabs", { tabs: [] });
+				for (const [agentId, thread] of [
+					[scout.id, scoutThreads[0]],
+					[docs.id, docsThreads.find((row) => row.id !== featured.id)],
+				] as const) {
+					if (!thread) continue;
+					await page.goto(`/agents/${agentId}/chat/${thread.id}`);
+					await expect(page.locator('textarea[name="message"]')).toBeVisible();
+				}
+				await page.goto(`/agents/${docs.id}/chat/${featured.id}`);
+				await expect(page.getByText("Worked", { exact: true }).first()).toBeVisible();
+				// Frame the question and the tool calls, not the end of the answer.
+				await page.waitForTimeout(1000);
+				await page.evaluate(() => {
+					for (const element of document.querySelectorAll("main *")) {
+						if (
+							element.scrollHeight > element.clientHeight + 20 &&
+							/(auto|scroll)/.test(getComputedStyle(element).overflowY)
+						) {
+							element.scrollTop = 0;
+						}
+					}
+				});
+				await page.mouse.move(1439, 899);
+				await docShot(page, `chat-${theme}`, { settle: 1500 });
+
+				await page.goto(`/projects/${project.id}`);
+				await page.getByRole("radio", { name: "Projects" }).click();
+				await expect(page.getByRole("textbox", { name: "Project name" })).toHaveValue(project.name);
+				await page.mouse.move(1439, 899);
+				await docShot(page, `project-${theme}`, { settle: 1500 });
+
+				await page.goto("/users");
+				await expect(page.getByRole("heading", { name: "Users" })).toBeVisible();
+				await page.getByRole("button", { name: /^Workspace: / }).first().click();
+				await expect(page.getByRole("textbox", { name: "Search workspaces" })).toBeVisible();
+				await docShot(page, `users-${theme}`);
+			});
+		}
 
 		/* ---------------------------- agents ---------------------------- */
 

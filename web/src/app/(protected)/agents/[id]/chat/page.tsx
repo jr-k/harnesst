@@ -28,6 +28,7 @@ import { Agent } from "@/types/agents";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { getDefaultModel } from "@/lib/utils/get-default-model";
 import { useAgentReadiness } from "@/hooks/use-agent-readiness";
+import type { ModelCredentialSource } from "@/types/models";
 import type { ThreadResourceSettings } from "@/types/threads";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -65,6 +66,8 @@ const StarterChatPage = () => {
 	// Reasoning-effort choice for the selected model; null = the model's
 	// default. Pinned onto the thread at creation, like the model.
 	const [reasoningEffort, setReasoningEffort] = useState<string | null>(null);
+	const [credentialSource, setCredentialSource] =
+		useState<ModelCredentialSource | null>(null);
 	const [resourceSettingsState, setResourceSettingsState] = useState<{
 		agentId: string | null;
 		settings: ThreadResourceSettings;
@@ -224,6 +227,7 @@ const StarterChatPage = () => {
 					agentId: submittedAgentId,
 					modelId,
 					reasoningEffort,
+					credentialSource,
 					memoriesEnabled,
 					projectId,
 					folderId,
@@ -465,6 +469,8 @@ const StarterChatPage = () => {
 						}}
 						selectedEffort={reasoningEffort}
 						onEffortChange={setReasoningEffort}
+						selectedCredentialSource={credentialSource}
+						onCredentialSourceChange={setCredentialSource}
 						acceptsFiles={acceptsFiles}
 						disconnectedServers={disconnectedMcpServers}
 						resourceWarning={resourceWarning}

@@ -31,6 +31,7 @@ from app.exceptions import (
 from app.model_providers.catalog import GOOGLE_ADC_SENTINEL, provider_api_keys
 from app.model_providers.models import (
     SUBSCRIPTION_SERVED_PROVIDER,
+    ModelCredentialSource,
     ModelDB,
     ModelProviderCatalogEntryDB,
     ModelProviderSubscriptionDB,
@@ -236,6 +237,24 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             and (m.provider, m.model_id) in enabled
         ]
 
+    async def credential_sources(
+        self, models: list[SupportedModel]
+    ) -> dict[str, list[ModelCredentialSource]]:
+        """Per model id, the credentials able to pay for it. The composer
+        offers the key/account switch only where both are listed."""
+        keys = await self._provider_api_keys()
+        base_urls = await self.credential_repository.list_base_urls()
+        subscriptions = await self._subscriptions()
+        sources: dict[str, list[ModelCredentialSource]] = {}
+        for m in models:
+            served: list[ModelCredentialSource] = []
+            if m.provider in keys or m.provider in base_urls:
+                served.append(ModelCredentialSource.api_key)
+            if _subscription_serves(subscriptions.get(m.provider), m):
+                served.append(ModelCredentialSource.account)
+            sources[m.model_id] = served
+        return sources
+
     async def supports_attachments(
         self, model_id: str | None, *, documents: bool = False
     ) -> bool:
@@ -262,6 +281,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         model_id: str | None,
         reasoning_effort: str | None = None,
         *,
+        credential_source: ModelCredentialSource | None = None,
         resolve_credentials: bool = True,
     ) -> ResolvedModel:
         """The chokepoint: raise ModelUnavailableError with the precise reason,
@@ -277,10 +297,14 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         validation of *new* choices happens at selection time via
         `validate_reasoning_effort`.
 
-        A user subscription serving the model wins over the workspace key.
-        Its tokens are refreshed here when about to expire, which can reach
-        the provider; `resolve_credentials=False` skips that for pure availability
-        checks (the subscription's presence is then enough)."""
+        A user subscription serving the model wins over the workspace key,
+        unless `credential_source` (the thread's choice) asks for the key.
+        That choice is clamped too: when the chosen credential is gone the
+        other one serves. Choosing the account also disables the silent
+        fallback to the key when its refresh fails. Its tokens are refreshed
+        here when about to expire, which can reach the provider;
+        `resolve_credentials=False` skips that for pure availability checks
+        (the subscription's presence is then enough)."""
         if not model_id:
             raise ModelUnavailableError("", "no model is set")
         catalog = await self._effective_catalog()
@@ -301,7 +325,14 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         if not _subscription_serves(subscription_row, entry):
             subscription_row = None
         api_key, base_url = await self._provider_connection(entry.provider)
-        if subscription_row is None and not api_key and not base_url:
+        has_key = bool(api_key or base_url)
+        if credential_source is ModelCredentialSource.api_key and has_key:
+            subscription_row = None
+        account_chosen = (
+            credential_source is ModelCredentialSource.account
+            and subscription_row is not None
+        )
+        if subscription_row is None and not has_key:
             raise ModelUnavailableError(
                 model_id,
                 f"provider '{entry.provider}' is not configured",
@@ -322,7 +353,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                     provider=SubscriptionProviderType(subscription_row.provider),
                     tokens=tokens,
                 )
-            elif not api_key and not base_url:
+            elif account_chosen or not has_key:
                 kind = (
                     "Claude"
                     if subscription_row.provider
@@ -627,7 +658,9 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                 self.db.add(row)
                 await self.db.flush()
 
-    async def resolve_quick(self) -> ResolvedModel | None:
+    async def resolve_quick(
+        self, credential_source: ModelCredentialSource | None = None
+    ) -> ResolvedModel | None:
         """The quick model, resolved for `ChatModelFactory`, or None when
         unset or no longer available — callers fall back, never fail, since
         the quick model is an optimisation and not a dependency."""
@@ -635,7 +668,9 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         if row is None:
             return None
         try:
-            return await self.ensure_available(row.model_id)
+            return await self.ensure_available(
+                row.model_id, credential_source=credential_source
+            )
         except ModelUnavailableError:
             logger.warning(
                 "Quick model %s is flagged but unavailable; falling back",

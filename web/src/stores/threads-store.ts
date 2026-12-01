@@ -3,6 +3,7 @@ import { Thread } from "@/types/threads";
 import { RunTerminalStatus } from "@/types/runs";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useProjectsStore } from "@/stores/projects-store";
+import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
 import { getWorkspaceGeneration, isCurrentWorkspaceGeneration } from "@/lib/workspace-generation";
 
@@ -133,6 +134,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 		// A deleted thread is also a deleted trigger firing — keep run
 		// history in sync.
 		useTriggerRunsStore.getState().removeRun(threadId);
+		useThreadTabsStore.getState().close([threadId]);
 		set((state) => {
 			const threads = state.threads.filter(
 				(thread) => thread.id !== threadId,
@@ -148,6 +150,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 		for (const threadId of threadIds) {
 			useTriggerRunsStore.getState().removeRun(threadId);
 		}
+		useThreadTabsStore.getState().closeForAgent(agentId);
 		set((state) => {
 			const threads = state.threads.filter((thread) => thread.agentId !== agentId);
 			const removed = state.threads.length - threads.length;

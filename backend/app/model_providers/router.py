@@ -168,6 +168,7 @@ async def get_models(
     unless no model is available at all."""
     available = await service.list_available()
     default_model_id = await service.get_default_model_id(available)
+    credential_sources = await service.credential_sources(available)
     return [
         ModelResponse(
             prices=m.prices,
@@ -181,6 +182,7 @@ async def get_models(
             contextWindow=m.context_window,
             reasoningEffortLevels=list(m.reasoning_effort_levels),
             reasoningEffortDefault=m.reasoning_effort_default,
+            credentialSources=credential_sources.get(m.model_id, []),
         )
         for m in available
     ]

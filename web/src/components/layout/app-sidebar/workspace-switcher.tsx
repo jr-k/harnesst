@@ -16,7 +16,7 @@ import { currentWorkspaceSwitchDestination } from "@/lib/workspace-navigation";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 
-export function WorkspaceSwitcher() {
+export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 	const user = useUserStore((state) => state.user);
 	const workspaces = useWorkspacesStore((state) => state.workspaces);
 	const activeWorkspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
@@ -73,6 +73,34 @@ export function WorkspaceSwitcher() {
 		<>
 			<DropdownMenuPrimitive.Root open={open} onOpenChange={handleOpenChange}>
 				<DropdownMenuPrimitive.Trigger asChild>
+					{compact ? (
+						<button
+							type="button"
+							aria-label={`Workspace: ${active?.name ?? "Loading"}`}
+							title={active?.name ?? "Workspace"}
+							disabled={isSwitching}
+							className="relative flex size-9 cursor-pointer items-center justify-center rounded-[10px] outline-none transition-[box-shadow,opacity] hover:ring-2 hover:ring-chrome-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:ring-2 data-[state=open]:ring-chrome-accent disabled:cursor-wait disabled:opacity-60"
+						>
+							<WorkspaceAvatar
+								workspaceId={active?.id}
+								name={active?.name}
+								emoji={active?.emoji}
+								color={active?.color}
+								imageRevision={active?.imageRevision}
+								size="sm"
+								className="bg-primary text-primary-foreground"
+							/>
+							{(isSwitching || isLoading || error) && (
+								<span className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-chrome">
+									{error ? (
+										<AlertCircle className="size-3 text-destructive" />
+									) : (
+										<Loader2 className="size-3 animate-spin text-chrome-muted" />
+									)}
+								</span>
+							)}
+						</button>
+					) : (
 					<button
 						type="button"
 						aria-label={`Workspace: ${active?.name ?? "Loading"}`}
@@ -99,11 +127,13 @@ export function WorkspaceSwitcher() {
 							<ChevronsUpDown className="size-3.5 text-sidebar-muted group-data-[collapsible=icon]:hidden" />
 						)}
 					</button>
+					)}
 				</DropdownMenuPrimitive.Trigger>
 				<DropdownMenuPrimitive.Portal>
 					<DropdownMenuPrimitive.Content
-						align="start"
-						sideOffset={7}
+						side={compact ? "right" : "bottom"}
+						align={compact ? "end" : "start"}
+						sideOffset={compact ? 12 : 7}
 						className="z-50 w-[280px] overflow-hidden rounded-[11px] border border-hairline bg-canvas shadow-[0_18px_48px_-18px_rgba(0,0,0,0.32)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
 					>
 						<div className="p-2">

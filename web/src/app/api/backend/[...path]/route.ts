@@ -57,8 +57,10 @@ async function proxyRequest(
 			duplex: "half",
 		});
 	} catch (error) {
-		// The client left before the backend answered; nobody reads this.
-		if (error instanceof Error && error.name === "AbortError") {
+		// The client left before the backend answered; nobody reads this. Next
+		// aborts the signal with its own `ResponseAborted` reason, not an
+		// `AbortError`, so the error's name cannot identify this case.
+		if (request.signal.aborted) {
 			return new Response(null, { status: 499 });
 		}
 		throw error;

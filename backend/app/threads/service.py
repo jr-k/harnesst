@@ -642,7 +642,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         await ModelService.validate_reasoning_effort(
             data.model_id, data.reasoning_effort
         )
-        await self.repository.set_model(thread_id, data.model_id, data.reasoning_effort)
+        credential_source = (
+            data.credential_source
+            if "credential_source" in data.model_fields_set
+            else thread.credential_source
+        )
+        await self.repository.set_model(
+            thread_id, data.model_id, data.reasoning_effort, credential_source
+        )
         return await self.get_with_agent(thread_id, thread.user_id)
 
     async def update_memories(

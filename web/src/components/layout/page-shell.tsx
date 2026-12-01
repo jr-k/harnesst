@@ -2,9 +2,11 @@
 
 import { usePathname } from "next/navigation";
 
+import { CHAT_ROUTE } from "@/components/layout/app-navigation";
 import { ChatHeader } from "@/components/layout/chat-header";
 import { SupervisionBanner } from "@/components/layout/supervision-banner";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+import { ThreadTabBar } from "@/components/layout/thread-tab-bar";
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { useUserStore } from "@/stores/user-store";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +15,6 @@ import { cn } from "@/lib/utils";
 // the agent editor (/agents/new, /agents/{id}) its own two-panel shell, and
 // the MCP server subpages (add / custom / detail) their SubpageHeader shell;
 // every other route renders in the default padded scroll container.
-const CHAT_ROUTE = /^\/agents\/[^/]+\/chat(\/|$)/;
 const WORKSPACE_ROUTE = /^\/(agents|users)$/;
 const AGENT_THREADS_ROUTE = /^\/agents\/[^/]+\/threads$/;
 const AGENT_EDITOR_ROUTE = /^\/agents\/[^/]+$/;
@@ -24,6 +25,7 @@ const SETTINGS_ROUTE = /^\/settings(\/|$)/;
 
 export function PageShell({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname();
+	const { isMobile } = useSidebar();
 	const isSupervising = useUserStore(
 		(state) => Boolean(state.user?.supervision),
 	);
@@ -39,10 +41,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
 	return (
 		<>
-			{/* On desktop the collapse control lives in the sidebar; below md the
-			    sidebar is an off-canvas sheet that needs an out-of-sheet control to
-			    reopen it. This floating chip is hidden on desktop, so the desktop
-			    layout is unchanged. */}
+			{/* Below md the sidebar is an off-canvas sheet that needs an
+			    out-of-sheet control to reopen it; desktop uses the window rail. */}
 			{!isChat && (
 				<SidebarTrigger
 					className={cn(
@@ -54,24 +54,27 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
 			{/* Every main is `relative` so no absolutely positioned descendant can
 			    fall back to the viewport as containing block, escape the shell's
-			    overflow and make the document scroll behind the page. */}
+			    overflow and make the document scroll behind the page. On desktop
+			    the main fills the window card instead of the viewport. */}
 			{isChat ? (
-				<main className="relative flex-1 min-w-0 flex h-svh flex-col bg-background overflow-hidden">
+				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden bg-background md:h-full">
 					<SupervisionBanner />
-					<ChatHeader />
+					{/* Desktop shows the tabs and the header in the title bar. */}
+					{isMobile && <ThreadTabBar />}
+					{isMobile && <ChatHeader />}
 					<div className="flex flex-1 flex-col min-h-0 overflow-hidden">
 						{children}
 					</div>
 				</main>
 			) : isWorkspace ? (
-				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden">
+				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden md:h-full">
 					<SupervisionBanner />
 					<div className="flex min-h-0 flex-1 overflow-hidden [&>*]:!h-full">
 						{children}
 					</div>
 				</main>
 			) : (
-				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden">
+				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden md:h-full">
 					<SupervisionBanner />
 					<div className="relative min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&>*]:!h-full [&::-webkit-scrollbar]:hidden">
 						{children}

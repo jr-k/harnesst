@@ -19,6 +19,7 @@ OUTPUT_SIZE = (512, 512)
 OUTPUT_MEDIA_TYPE = "image/webp"
 NOTIFICATION_BADGE_SIZE = (96, 96)
 NOTIFICATION_BADGE_MEDIA_TYPE = "image/png"
+PROFILE_PHOTO_SIZE = (640, 640)
 
 
 @dataclass(frozen=True)
@@ -28,36 +29,67 @@ class ProcessedImage:
     sha256: str
 
 
-async def process_uploaded_image(upload: UploadFile) -> ProcessedImage:
-    """Read a bounded upload and produce a metadata-free square WebP."""
+async def _read_bounded(upload: UploadFile) -> bytes:
     raw = await upload.read(MAX_UPLOAD_BYTES + 1)
     if len(raw) > MAX_UPLOAD_BYTES:
         raise DomainValidationError("Image must be 5 MB or smaller")
     if not raw:
         raise DomainValidationError("Image file is empty")
-    return await asyncio.to_thread(_process_image, raw)
+    return raw
+
+
+def _check_source(source: Image.Image) -> None:
+    if source.format not in {"JPEG", "PNG", "WEBP"}:
+        raise DomainValidationError("Image must be JPEG, PNG, or WebP")
+    if getattr(source, "n_frames", 1) != 1:
+        raise DomainValidationError("Animated images are not supported")
+    if source.width * source.height > MAX_SOURCE_PIXELS:
+        raise DomainValidationError("Image dimensions are too large")
+
+
+async def process_uploaded_image(upload: UploadFile) -> ProcessedImage:
+    """Read a bounded upload and produce a metadata-free square WebP."""
+    return await asyncio.to_thread(_process_image, await _read_bounded(upload))
 
 
 async def process_notification_badge(upload: UploadFile) -> ProcessedImage:
     """Produce Android's white-on-transparent monochrome notification badge."""
-    raw = await upload.read(MAX_UPLOAD_BYTES + 1)
-    if len(raw) > MAX_UPLOAD_BYTES:
-        raise DomainValidationError("Image must be 5 MB or smaller")
-    if not raw:
-        raise DomainValidationError("Image file is empty")
-    return await asyncio.to_thread(_process_notification_badge, raw)
+    return await asyncio.to_thread(
+        _process_notification_badge, await _read_bounded(upload)
+    )
+
+
+async def process_profile_photo(upload: UploadFile) -> bytes:
+    """Produce the square, opaque JPEG a messaging bot takes as profile photo."""
+    return await asyncio.to_thread(_process_profile_photo, await _read_bounded(upload))
+
+
+def _process_profile_photo(raw: bytes) -> bytes:
+    try:
+        with Image.open(BytesIO(raw)) as source:
+            _check_source(source)
+            source.load()
+            normalized = ImageOps.fit(
+                ImageOps.exif_transpose(source).convert("RGBA"),
+                PROFILE_PHOTO_SIZE,
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
+            opaque = Image.new("RGB", PROFILE_PHOTO_SIZE, (255, 255, 255))
+            opaque.paste(normalized, mask=normalized.getchannel("A"))
+            output = BytesIO()
+            opaque.save(output, format="JPEG", quality=92)
+    except DomainValidationError:
+        raise
+    except Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError:
+        raise DomainValidationError("Invalid or corrupted image") from None
+    return output.getvalue()
 
 
 def _process_image(raw: bytes) -> ProcessedImage:
     try:
         with Image.open(BytesIO(raw)) as source:
-            if source.format not in {"JPEG", "PNG", "WEBP"}:
-                raise DomainValidationError("Image must be JPEG, PNG, or WebP")
-            if getattr(source, "n_frames", 1) != 1:
-                raise DomainValidationError("Animated images are not supported")
-            if source.width * source.height > MAX_SOURCE_PIXELS:
-                raise DomainValidationError("Image dimensions are too large")
-
+            _check_source(source)
             source.load()
             normalized = ImageOps.exif_transpose(source)
             has_alpha = normalized.mode in {"RGBA", "LA"} or (
@@ -89,13 +121,7 @@ def _process_image(raw: bytes) -> ProcessedImage:
 def _process_notification_badge(raw: bytes) -> ProcessedImage:
     try:
         with Image.open(BytesIO(raw)) as source:
-            if source.format not in {"JPEG", "PNG", "WEBP"}:
-                raise DomainValidationError("Image must be JPEG, PNG, or WebP")
-            if getattr(source, "n_frames", 1) != 1:
-                raise DomainValidationError("Animated images are not supported")
-            if source.width * source.height > MAX_SOURCE_PIXELS:
-                raise DomainValidationError("Image dimensions are too large")
-
+            _check_source(source)
             source.load()
             normalized = ImageOps.exif_transpose(source)
             has_alpha = normalized.mode in {"RGBA", "LA"} or (

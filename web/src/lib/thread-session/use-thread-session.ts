@@ -42,6 +42,7 @@ import {
 import { useActiveRunsStore } from "@/stores/active-runs-store";
 import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
+import type { ModelCredentialSource } from "@/types/models";
 import type { Run } from "@/types/runs";
 import type { ThreadRead } from "@/types/threads";
 
@@ -90,6 +91,7 @@ export type ThreadSessionTransport = {
     threadId: string,
     modelId: string,
     reasoningEffort?: string | null,
+    credentialSource?: ModelCredentialSource | null,
   ) => Promise<ThreadRead["thread"]>;
 };
 
@@ -179,6 +181,9 @@ export type ThreadSession = {
     /** Pin a reasoning effort on the thread's current model for its next
      * runs; `null` = the model's default. */
     changeReasoningEffort: (effort: string | null) => Promise<void>;
+    /** Choose which credential pays for the thread's next runs when both
+     * the workspace key and the user's subscription serve the model. */
+    changeCredentialSource: (source: ModelCredentialSource) => Promise<void>;
     recheckModel: () => Promise<void>;
     /** Clear the mid-session sandbox gate so the composer comes back; the
      * page re-polls readiness alongside it. */
@@ -1001,6 +1006,18 @@ export function useThreadSession({
     [currentModelId, threadId, transport],
   );
 
+  const currentEffort = state.meta.thread?.reasoningEffort ?? null;
+  const changeCredentialSource = useCallback(
+    async (source: ModelCredentialSource) => {
+      if (!currentModelId) return;
+      const thread = await (
+        transport.updateThreadModel ?? threadsApi.updateThreadModel
+      )(threadId, currentModelId, currentEffort, source);
+      dispatch({ type: "thread-updated", threadId, thread });
+    },
+    [currentEffort, currentModelId, threadId, transport],
+  );
+
   const recheckModel = useCallback(async () => {
     const forThread = threadId;
     try {
@@ -1186,6 +1203,7 @@ export function useThreadSession({
       loadLatestMessages,
       changeModel,
       changeReasoningEffort,
+      changeCredentialSource,
       recheckModel,
       recheckSandbox,
       rehydrate,

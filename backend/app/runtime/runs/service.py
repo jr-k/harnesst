@@ -316,7 +316,7 @@ class RunService:
         if thread.completed_at is not None:
             raise DomainValidationError("Completed threads cannot start new runs")
         await ModelService(db, thread.workspace_id, thread.user_id).ensure_available(
-            thread.model_id
+            thread.model_id, credential_source=thread.credential_source
         )
         spec = await AgentRepository(db, thread.workspace_id).get_run_spec(
             thread.agent_id

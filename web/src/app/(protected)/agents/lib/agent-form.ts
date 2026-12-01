@@ -1,5 +1,10 @@
 import { Agent, ToolDiscoveryMode, ToolStatus } from "@/types/agents";
-import { AGENT_COLORS, randomAgentColor } from "@/lib/colors";
+import {
+	botmojiCode,
+	botmojiColor,
+	randomBotmoji,
+	seededBotmojiShape,
+} from "@/lib/botmoji";
 import type { ResourceVisibility } from "@/types/visibility";
 
 export interface AgentMCPServerForm {
@@ -40,6 +45,7 @@ export interface AgentFormState {
 
 /** Blank draft for the create page (`/agents/new`). */
 export function defaultAgentForm(): AgentFormState {
+	const botmoji = randomBotmoji();
 	return {
 		name: "",
 		description: "",
@@ -47,8 +53,8 @@ export function defaultAgentForm(): AgentFormState {
 		visibility: "personal",
 		teamIds: [],
 		instructions: "",
-		emoji: "🤖",
-		color: randomAgentColor(),
+		emoji: botmoji.emoji,
+		color: botmoji.color,
 		webSearchEnabled: false,
 		toolDiscoveryMode: "lazy",
 		defaultModelId: null,
@@ -70,8 +76,8 @@ export function fromAgent(agent: Agent): AgentFormState {
 		visibility: agent.visibility,
 		teamIds: agent.teamIds,
 		instructions: agent.instructions || "",
-		emoji: agent.emoji || "🤖",
-		color: agent.color || AGENT_COLORS[0],
+		emoji: agent.emoji || botmojiCode(seededBotmojiShape(agent.id)),
+		color: agent.color || botmojiColor(null, agent.id),
 		webSearchEnabled: agent.webSearchEnabled ?? false,
 		toolDiscoveryMode: agent.toolDiscoveryMode ?? "lazy",
 		defaultModelId: agent.defaultModelId ?? null,

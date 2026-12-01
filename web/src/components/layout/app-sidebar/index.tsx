@@ -8,33 +8,22 @@ import { usePathname } from "next/navigation";
 import {
 	AlarmClock,
 	AlertCircle,
-	Bot,
-	ChartColumn,
 	Check,
 	Circle,
 	CircleCheck,
 	CircleDashed,
 	ChevronDown,
-	ChevronRight,
 	Loader2,
-	Server,
-	ScrollText,
 	MoreHorizontal,
 	MoreVertical,
 	Pencil,
 	Trash2,
 	LogOut,
 	Settings,
-	Users,
 	Undo2,
-	Moon,
-	Sun,
-	Monitor,
 	List,
 	UserRound,
 	Info,
-	FolderKanban,
-	MessageCirclePlus,
 	MessageSquare,
 	MessagesSquare,
 	FolderClosed,
@@ -43,8 +32,16 @@ import {
 	FolderX,
 	Mail,
 	MailOpen,
+	Plus,
+	Search,
+	X,
 	type LucideIcon,
 } from "lucide-react";
+import {
+	isNavItemActive,
+	navItems,
+	showsThreadPanel,
+} from "@/components/layout/app-navigation";
 import {
 	Sidebar,
 	SidebarContent,
@@ -67,13 +64,10 @@ import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useAgentsStore } from "@/stores/agents-store";
-import { useTriggersStore } from "@/stores/triggers-store";
-import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
-import { useSkillsStore } from "@/stores/skills-store";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { useActiveRunThreadIds } from "@/hooks/use-active-runs";
 import { useRowSelection } from "@/hooks/use-row-selection";
@@ -96,9 +90,8 @@ import {
 } from "@/components/layout/app-sidebar/rename-thread-dialog";
 import { AboutDialog } from "@/components/layout/app-sidebar/about-dialog";
 import { Thread } from "@/types/threads";
-import { useTheme } from "next-themes";
+import { useThemeMenuItem } from "@/components/layout/use-theme-menu-item";
 import { WorkspaceSwitcher } from "@/components/layout/app-sidebar/workspace-switcher";
-import { useShowShortcutsInMenu } from "@/lib/user-preferences";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { userRoleLabel } from "@/lib/user-role";
 import { cn } from "@/lib/utils";
@@ -120,59 +113,6 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-const navItems: {
-	title: string;
-	href: string;
-	icon: LucideIcon;
-	match?: "prefix";
-}[] = [
-	{
-		title: "Agents",
-		href: "/agents",
-		icon: Bot,
-	},
-	{
-		title: "Triggers",
-		href: "/triggers",
-		icon: AlarmClock,
-		match: "prefix",
-	},
-	{
-		title: "MCP Servers",
-		href: "/mcp-servers",
-		icon: Server,
-	},
-	{
-		title: "Skills",
-		href: "/skills",
-		icon: ScrollText,
-		match: "prefix",
-	},
-	{
-		title: "Usage",
-		href: "/usage",
-		icon: ChartColumn,
-	},
-	{
-		title: "Users",
-		href: "/users",
-		icon: Users,
-	},
-];
-
-type ThemeMode = "system" | "dark" | "light";
-const NEXT_THEME: Record<ThemeMode, ThemeMode> = {
-	system: "dark",
-	dark: "light",
-	light: "system",
-};
-
-const THEME_LABELS: Record<ThemeMode, string> = {
-	system: "System mode",
-	dark: "Dark mode",
-	light: "Light mode",
-};
 
 const NEXT_THREAD_FILTER: Record<
 	ThreadCompletionFilter,
@@ -241,16 +181,6 @@ function sortRecentThreads(
 		).getTime();
 		return rightActivityAt - leftActivityAt;
 	});
-}
-
-/** 22px leading-icon slot — the fixed column that keeps icons anchored
- * at the same x position whether the sidebar is open or collapsed. */
-function IconSlot({ children }: { children: React.ReactNode }) {
-	return (
-		<span className="flex w-[22px] shrink-0 items-center justify-center">
-			{children}
-		</span>
-	);
 }
 
 function CycleFilterControl({
@@ -398,7 +328,7 @@ function parseThreadProjectFilter(
 export function AppSidebar() {
 	const router = useRouter();
 	const pathname = usePathname();
-	const { agents, isInitialized: agentsReady } = useAgentsStore();
+	const agents = useAgentsStore((state) => state.agents);
 	const {
 		threads,
 		total,
@@ -408,26 +338,16 @@ export function AppSidebar() {
 		setThreadCompleted,
 		setThreadReadState,
 	} = useThreadsStore();
-	const triggers = useTriggersStore((state) => state.triggers);
 	const refreshProjectTree = useProjectsStore((state) => state.refreshTree);
 	const projectTree = useProjectsStore((state) => state.tree);
 	const projectsById = new Map(
 		projectTree.map((project) => [project.id, project]),
 	);
-	const triggersReady = useTriggersStore((state) => state.isInitialized);
-	const mcpServers = useMcpServersStore((state) => state.mcpServers);
-	const mcpServersReady = useMcpServersStore((state) => state.isInitialized);
-	const skills = useSkillsStore((state) => state.skills);
-	const skillsReady = useSkillsStore((state) => state.isInitialized);
 	const hasMoreThreads = threads.length < total;
 	const { user, logout } = useUserStore();
 	const canDeleteThreads = user?.canDeleteThreads === true;
-	const { theme, setTheme } = useTheme();
-	const themeMode: ThemeMode =
-		theme === "dark" || theme === "light" ? theme : "system";
-	const ThemeIcon =
-		themeMode === "system" ? Monitor : themeMode === "dark" ? Moon : Sun;
-	const { isMobile, setOpen, setOpenMobile, state: sidebarState } = useSidebar();
+	const themeMenuItem = useThemeMenuItem();
+	const { isMobile, setOpenMobile } = useSidebar();
 	const [renamingThread, setRenamingThread] =
 		useState<RenameThreadTarget | null>(null);
 	const [openThreadMenuId, setOpenThreadMenuId] = useState<string | null>(null);
@@ -444,7 +364,18 @@ export function AppSidebar() {
 		useState<ThreadProjectFilter>("all");
 	const [movingThread, setMovingThread] =
 		useState<ThreadPlacementTarget | null>(null);
+	const [threadQuery, setThreadQuery] = useState("");
+	const searchNeedle = threadQuery.trim().toLowerCase();
+	const unreadCount = threads.filter((thread) => thread.isUnread).length;
 	const filteredThreads = threads.filter((thread) => {
+		if (
+			searchNeedle &&
+			![thread.firstMessageContent, thread.agentName].some((text) =>
+				text?.toLowerCase().includes(searchNeedle),
+			)
+		) {
+			return false;
+		}
 		if (threadSourceFilter !== "all") {
 			const isTriggerThread = thread.source === "trigger";
 			if (isTriggerThread !== (threadSourceFilter === "triggers")) {
@@ -469,7 +400,7 @@ export function AppSidebar() {
 		activeRunThreadIds,
 	);
 	const appearance = useAppearanceStore((state) => state.appearance);
-	const showShortcutsInMenu = useShowShortcutsInMenu();
+	const panelVisible = isMobile || showsThreadPanel(pathname);
 	const threadLongPress = useLongPress();
 	const selection = useRowSelection({
 		orderedIds: visibleThreads.map((thread) => thread.id),
@@ -574,15 +505,6 @@ export function AppSidebar() {
 		window.localStorage.setItem(THREAD_PROJECT_FILTER_KEY, next);
 	};
 
-	const navCounts: Record<string, number | undefined> = {
-		"/agents": agentsReady ? agents.length : undefined,
-		"/triggers": triggersReady
-			? triggers.filter((trigger) => trigger.isActive).length
-			: undefined,
-		"/mcp-servers": mcpServersReady ? mcpServers.length : undefined,
-		"/skills": skillsReady ? skills.length : undefined,
-	};
-
 	/** Leaves the open conversation for a new chat with its agent when it was
 	 * just deleted; replaced so Back cannot return to it. */
 	const leaveDeletedThreads = (threadIds: string[]) => {
@@ -636,87 +558,97 @@ export function AppSidebar() {
 	};
 	return (
 		<>
-			<Sidebar collapsible="icon">
-				{!isMobile && sidebarState === "collapsed" && (
-					<button
-						type="button"
-						onClick={() => {
-							setOpen(true);
-						}}
-						title="Expand sidebar"
-						aria-label="Expand sidebar"
-						className="absolute -right-3 top-3 z-30 flex size-6 cursor-pointer items-center justify-center rounded-full border border-sidebar-border bg-sidebar text-sidebar-muted shadow-raised transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-					>
-						<ChevronRight className="size-3.5" strokeWidth={2.25} />
-					</button>
-				)}
-				<SidebarHeader>
-					<div className="flex h-9 items-center gap-2 pl-2 pr-1">
-						{usesDefaultBranding(appearance) ? (
-							<Link
-								href="/"
-								title="Home"
-								aria-label="Home"
-								className="flex shrink-0 cursor-pointer items-center"
-							>
-								<BrandLogo className="h-[20px] group-data-[collapsible=icon]:hidden" />
-								<BrandSymbol className="hidden size-[22px] group-data-[collapsible=icon]:block" />
-							</Link>
-						) : (
-							<>
+			{panelVisible && (
+			<Sidebar variant="panel" collapsible="offcanvas">
+				<SidebarHeader className="gap-2.5 px-3 pt-3 pb-1">
+					{isMobile && (
+						<>
+							<div className="flex h-9 items-center gap-2 pl-1">
 								<Link
 									href="/"
 									title="Home"
 									aria-label="Home"
-									className="group/brand relative size-[22px] shrink-0 cursor-pointer"
+									className="flex shrink-0 cursor-pointer items-center gap-2"
 								>
-									<span className="absolute inset-0 grid place-items-center rounded-md">
-										{appearance.logoRevision ? (
-											// Browser-direct request avoids routing a workspace image
-											// through Next's optimizer.
-											// eslint-disable-next-line @next/next/no-img-element
-											<img
-												src={appearanceLogoUrl(appearance.logoRevision)}
-												alt={appearance.appName}
-												className="size-[22px] rounded-[5px] object-cover"
-											/>
-										) : (
-											<BrandSymbol className="size-[22px]" />
-										)}
-									</span>
+									{usesDefaultBranding(appearance) ? (
+										<BrandLogo className="h-[20px]" />
+									) : (
+										<>
+											{appearance.logoRevision ? (
+												// Browser-direct request avoids routing a workspace image
+												// through Next's optimizer.
+												// eslint-disable-next-line @next/next/no-img-element
+												<img
+													src={appearanceLogoUrl(appearance.logoRevision)}
+													alt=""
+													className="size-[22px] rounded-[5px] object-cover"
+												/>
+											) : (
+												<BrandSymbol className="size-[22px]" />
+											)}
+											<span className="font-display text-[15.5px] font-semibold text-sidebar-foreground">
+												{appearance.appName}
+											</span>
+										</>
+									)}
 								</Link>
-								<Link
-									href="/"
-									className="cursor-pointer font-display text-[15.5px] font-semibold tracking-[-0.02em] text-sidebar-foreground group-data-[collapsible=icon]:hidden animate-in fade-in duration-200"
-									style={{ animationDelay: "100ms", animationFillMode: "both" }}
-								>
-									{appearance.appName}
-								</Link>
-							</>
-						)}
-						<SidebarTrigger className="ml-auto cursor-pointer text-sidebar-muted group-data-[collapsible=icon]:hidden" />
-					</div>
-					<div className="flex items-center gap-1.5 group-data-[collapsible=icon]:flex-col">
-						<div className="min-w-0 flex-1 group-data-[collapsible=icon]:flex-none">
+								<SidebarTrigger className="ml-auto cursor-pointer text-sidebar-muted" />
+							</div>
 							<WorkspaceSwitcher />
-						</div>
-						<button
-							type="button"
-							onClick={() => {
-								if (agents.length > 0) {
-									const lastAgent = threads[0]
-										? agents.find((a) => a.id === threads[0].agentId)
-										: undefined;
-									navigateTo(`/agents/${(lastAgent ?? agents[0]).id}/chat`);
-								}
-							}}
-							disabled={agents.length === 0}
-							title="Start chat"
-							aria-label="Start chat"
-							className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-not-allowed disabled:opacity-50 group-data-[collapsible=icon]:size-[38px]"
-						>
-							<MessageCirclePlus className="size-[18px]" strokeWidth={2.25} />
-						</button>
+						</>
+					)}
+					<div className="flex items-center gap-2">
+						<label className="flex h-9 min-w-0 flex-1 cursor-text items-center gap-2 rounded-[10px] border border-sidebar-border bg-black/[0.025] px-2.5 text-sidebar-muted-highlight transition-colors focus-within:border-border-hover dark:bg-black/25">
+							<Search className="size-[15px] shrink-0" />
+							<input
+								value={threadQuery}
+								onChange={(event) => {
+									setThreadQuery(event.target.value);
+									if (sidebarMode === "projects") changeSidebarMode("threads");
+								}}
+								onKeyDown={(event) => {
+									if (event.key === "Escape") setThreadQuery("");
+								}}
+								placeholder="Search"
+								aria-label="Search conversations"
+								className="min-w-0 flex-1 bg-transparent text-[13px] text-sidebar-foreground outline-none placeholder:text-sidebar-muted-highlight"
+							/>
+							{threadQuery && (
+								<button
+									type="button"
+									aria-label="Clear search"
+									onClick={() => {
+										setThreadQuery("");
+									}}
+									className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-sidebar-muted transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+								>
+									<X className="size-3" />
+								</button>
+							)}
+						</label>
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<button
+									type="button"
+									onClick={() => {
+										if (agents.length > 0) {
+											const lastAgent = threads[0]
+												? agents.find((a) => a.id === threads[0].agentId)
+												: undefined;
+											navigateTo(`/agents/${(lastAgent ?? agents[0]).id}/chat`);
+										}
+									}}
+									disabled={agents.length === 0}
+									aria-label="New conversation"
+									className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-raised transition-[background-color,transform] hover:bg-primary/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-not-allowed disabled:opacity-50"
+								>
+									<Plus className="size-[18px]" strokeWidth={2.25} />
+								</button>
+							</TooltipTrigger>
+							<TooltipContent side="bottom" sideOffset={6}>
+								New conversation
+							</TooltipContent>
+						</Tooltip>
 					</div>
 				</SidebarHeader>
 
@@ -765,36 +697,47 @@ export function AppSidebar() {
 						</div>
 					</SidebarGroup>
 
-					<SidebarGroup className="pt-0 pb-1 group-data-[collapsible=icon]:hidden">
-						<div className="grid grid-cols-2 rounded-[8px] bg-sidebar-accent/75 p-0.5">
+					<SidebarGroup className="px-3 pt-1 pb-0">
+						<div
+							role="radiogroup"
+							aria-label="Sidebar view"
+							className="relative grid h-9 w-full grid-cols-2 rounded-full bg-black/[0.045] p-0.5 dark:bg-white/[0.06]"
+						>
+							<span
+								aria-hidden
+								className={cn(
+									"pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-transform duration-200 ease-out dark:bg-white/[0.12] dark:shadow-none",
+									sidebarMode === "projects" && "translate-x-full",
+								)}
+							/>
 							{[
-								{
-									key: "threads" as const,
-									label: "Threads",
-									icon: MessagesSquare,
-								},
-								{
-									key: "projects" as const,
-									label: "Projects",
-									icon: FolderKanban,
-								},
+								{ key: "threads" as const, label: "Threads", count: unreadCount },
+								{ key: "projects" as const, label: "Projects", count: 0 },
 							].map((item) => (
 								<button
 									key={item.key}
 									type="button"
-									aria-pressed={sidebarMode === item.key}
+									role="radio"
+									aria-checked={sidebarMode === item.key}
 									onClick={() => {
 										changeSidebarMode(item.key);
 									}}
 									className={cn(
-										"flex h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-[11.5px] font-semibold transition-colors",
+										"relative flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
 										sidebarMode === item.key
-											? "bg-card text-sidebar-foreground shadow-raised"
+											? "text-sidebar-foreground"
 											: "text-sidebar-muted hover:text-sidebar-foreground",
 									)}
 								>
-									<item.icon className="size-3.5" />
 									{item.label}
+									{item.count > 0 && (
+										<span
+											title={`${item.count} unread`}
+											className="flex h-4 min-w-4 items-center justify-center rounded-[5px] bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
+										>
+											{item.count}
+										</span>
+									)}
 								</button>
 							))}
 						</div>
@@ -890,7 +833,7 @@ export function AppSidebar() {
 														data-selected={
 															selection.isSelected(thread.id) || undefined
 														}
-														className={`h-12 rounded-md pr-[5px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-[5px]! group-data-[collapsible=icon]:data-[active=true]:bg-transparent group-data-[collapsible=icon]:data-[selected=true]:bg-sidebar-accent ${
+														className={`h-14 rounded-[10px] pr-[6px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent ${
 															isMenuOpen ? "bg-sidebar-hover" : ""
 														}`}
 													>
@@ -915,15 +858,15 @@ export function AppSidebar() {
 																if (isMobile) setOpenMobile(false);
 															}}
 															className={cn(
-																"flex items-center gap-1.5 px-[5px]",
+																"flex items-center gap-2.5 px-[6px]",
 																LONG_PRESS_TARGET_CLASS,
 															)}
 														>
-															<span className="w-7 shrink-0" aria-hidden />
-															<div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+															<span className="w-9 shrink-0" aria-hidden />
+															<div className="min-w-0 flex-1">
 																<div className="flex items-center gap-1.5">
 																	<span
-																		className="truncate text-[13px] leading-[1.45] font-medium text-sidebar-foreground"
+																		className="truncate text-[13.5px] leading-[1.45] font-semibold text-sidebar-foreground"
 																	>
 																		{title}
 																	</span>
@@ -934,7 +877,7 @@ export function AppSidebar() {
 																	/>
 																</div>
 																<div className="flex items-center gap-1.5">
-																	<span className="truncate text-[10.5px] text-sidebar-muted-highlight">
+																	<span className="truncate text-[12px] text-sidebar-muted-highlight">
 																		{subtitle}
 																		{project && (
 																			<>
@@ -950,7 +893,7 @@ export function AppSidebar() {
 																</div>
 															</div>
 															<div
-																className={`flex min-w-8 shrink-0 flex-col items-end justify-center gap-1 group-data-[collapsible=icon]:hidden ${trailingMetadataClass}`}
+																className={`flex min-w-8 shrink-0 flex-col items-end justify-center gap-1 ${trailingMetadataClass}`}
 															>
 																<span className="font-mono text-[10px] text-sidebar-section-label">
 																	{shortTimeAgo(thread.createdAt)}
@@ -1024,11 +967,11 @@ export function AppSidebar() {
 															selection.toggle(thread.id, shiftKey);
 														}}
 														hoverOnSelf
-														className="absolute left-[5px] top-1/2 z-10 size-7 -translate-y-1/2"
+														className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
 													>
 														<span
 															title={isTriggerThread ? "Started by a trigger" : undefined}
-															className="relative flex size-7"
+															className="relative flex size-9"
 														>
 															<AgentAvatar
 																agentId={thread.agentId}
@@ -1036,12 +979,8 @@ export function AppSidebar() {
 																imageRevision={thread.agentImageRevision}
 																color={thread.agentColor}
 																emoji={thread.agentEmoji}
-																size="xs"
-																className={
-																	isActive
-																		? "group-data-[collapsible=icon]:ring-2 group-data-[collapsible=icon]:ring-sidebar-ring"
-																		: undefined
-																}
+																size="sm"
+																className="size-9"
 															/>
 															{isTriggerThread && (
 																<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
@@ -1148,6 +1087,11 @@ export function AppSidebar() {
 												</SidebarMenuItem>
 											);
 										})}
+										{searchNeedle && visibleThreads.length === 0 && (
+											<li className="px-3 py-8 text-center text-[12.5px] text-sidebar-muted-highlight">
+												No conversation matches this search.
+											</li>
+										)}
 										{hasMoreThreads && (
 											<SidebarMenuItem className="group-data-[collapsible=icon]:hidden">
 												<button
@@ -1197,64 +1141,9 @@ export function AppSidebar() {
 						)}
 					</SidebarGroup>
 
-					<SidebarGroup
-						className={`mt-auto hidden ${showShortcutsInMenu ? "md:flex" : ""}`}
-					>
-						<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap px-2 pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
-							Workspace
-						</SidebarGroupLabel>
-						<SidebarGroupContent>
-							<SidebarMenu className="gap-px">
-								{navItems.map((item) => {
-									const isNavActive =
-										item.match === "prefix"
-											? pathname.startsWith(item.href)
-											: pathname === item.href;
-									const count = navCounts[item.href];
-									return (
-										<SidebarMenuItem key={item.href}>
-											<SidebarMenuButton
-												asChild
-												isActive={isNavActive}
-												tooltip={item.title}
-												className="h-8 rounded-md px-2 hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-2!"
-											>
-												<Link
-													href={item.href}
-													className="flex items-center gap-[9px]"
-												>
-													<IconSlot>
-														<item.icon
-															className={
-																isNavActive
-																	? "text-sidebar-active-icon"
-																	: "text-sidebar-muted"
-															}
-															size={16}
-														/>
-													</IconSlot>
-													<span
-														className={`truncate text-[13px] font-medium group-data-[collapsible=icon]:hidden ${isNavActive ? "text-sidebar-foreground" : "text-sidebar-muted"}`}
-													>
-														{item.title}
-													</span>
-													{count !== undefined && (
-														<span
-															className="ml-auto text-[11.5px] tabular-nums text-sidebar-muted-highlight group-data-[collapsible=icon]:hidden"
-														>
-															{count}
-														</span>
-													)}
-												</Link>
-											</SidebarMenuButton>
-										</SidebarMenuItem>
-									);
-								})}
-							</SidebarMenu>
-						</SidebarGroupContent>
-					</SidebarGroup>
 				</SidebarContent>
 
+				{isMobile && (
 				<SidebarFooter className="border-t border-sidebar-border">
 					<SidebarMenu>
 						<SidebarMenuItem>
@@ -1311,36 +1200,24 @@ export function AppSidebar() {
 										},
 									},
 									{
-										label: THEME_LABELS[themeMode],
-										icon: <ThemeIcon />,
-										onClick: () => {
-											setTheme(NEXT_THEME[themeMode]);
-										},
-									},
-									{
 										label: "About",
 										icon: <Info />,
 										onClick: () => {
 											setAboutOpen(true);
 										},
 									},
-									...(isMobile || !showShortcutsInMenu
-										? [
-												{ separator: true as const },
-												{ sectionLabel: "Workspace" },
-												...navItems.map((item) => ({
-													label: item.title,
-													icon: <item.icon />,
-													active:
-														item.match === "prefix"
-															? pathname.startsWith(item.href)
-															: pathname === item.href,
-													onClick: () => {
-														navigateTo(item.href);
-													},
-												})),
-											]
-										: []),
+									{ separator: true },
+									themeMenuItem,
+									{ separator: true },
+									{ sectionLabel: "Workspace" },
+									...navItems.map((item) => ({
+										label: item.title,
+										icon: <item.icon />,
+										active: isNavItemActive(item, pathname),
+										onClick: () => {
+											navigateTo(item.href);
+										},
+									})),
 									{ separator: true },
 									{
 										label: "Log out",
@@ -1353,7 +1230,9 @@ export function AppSidebar() {
 						</SidebarMenuItem>
 					</SidebarMenu>
 				</SidebarFooter>
+				)}
 			</Sidebar>
+			)}
 			<RenameThreadDialog
 				thread={renamingThread}
 				onOpenChange={(open) => {

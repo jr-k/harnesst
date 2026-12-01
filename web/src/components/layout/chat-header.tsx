@@ -616,7 +616,7 @@ export function ChatMemoryToggle({
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
 				enabled
-					? "border-primary bg-primary text-primary-foreground dark:border-foreground dark:bg-foreground dark:text-background"
+					? "border-primary bg-primary text-primary-foreground dark:border-white/15 dark:bg-white/[0.14] dark:text-foreground"
 					: "border-border bg-card text-meta dark:bg-white/5"
 			}`}
 		>
@@ -720,7 +720,7 @@ export function ChatNotificationsToggle({
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
 				enabled
-					? "border-primary bg-primary text-primary-foreground dark:border-foreground dark:bg-foreground dark:text-background"
+					? "border-primary bg-primary text-primary-foreground dark:border-white/15 dark:bg-white/[0.14] dark:text-foreground"
 					: "border-border bg-card text-meta dark:bg-white/5"
 			}`}
 		>
@@ -795,6 +795,82 @@ function HeaderBar({
 				<ModelCostPill />
 				<HeaderActionsSlot />
 			</div>
+		</div>
+	);
+}
+
+/**
+ * Desktop counterpart of `ChatHeader`, laid out in the window title bar
+ * beside the tabs: conversation actions, the agent (or trigger), the model
+ * and the page's own actions.
+ */
+export function ChatTitleBarActions() {
+	const {
+		agentId,
+		agentName,
+		agentEmoji,
+		agentColor,
+		agentImageRevision,
+		triggerId,
+		triggerName,
+	} = useChatHeaderStore();
+	const { openAgentEditor, forbiddenOpen, setForbiddenOpen } =
+		useOpenAgentEditor();
+	const chipClass =
+		"hidden h-[30px] min-w-0 max-w-52 shrink cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card pl-1 pr-3 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 xl:flex dark:bg-white/5";
+
+	return (
+		<div className="flex min-w-0 shrink-0 items-center gap-1.5">
+			<HeaderLeadingActionsSlot />
+			<span className="hidden xl:contents">
+				<ProjectCrumb standalone />
+			</span>
+			{triggerName ? (
+				triggerId ? (
+					<Link href={`/triggers/${triggerId}`} className={chipClass}>
+						<span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-hover dark:bg-white/10">
+							<AlarmClock className="size-3" />
+						</span>
+						<span className="truncate">{triggerName}</span>
+					</Link>
+				) : (
+					<span className={chipClass}>
+						<AlarmClock className="ml-1.5 size-3.5 shrink-0" />
+						<span className="truncate">{triggerName}</span>
+					</span>
+				)
+			) : (
+				agentName &&
+				agentId && (
+					<HeaderTip label={agentName} hint="Open the agent settings">
+						<button
+							type="button"
+							onClick={() => {
+								void openAgentEditor(agentId);
+							}}
+							className={chipClass}
+						>
+							<AgentAvatar
+								agentId={agentId}
+								name={agentName}
+								imageRevision={agentImageRevision}
+								color={agentColor}
+								emoji={agentEmoji}
+								size="2xs"
+							/>
+							<span className="truncate">{agentName}</span>
+						</button>
+					</HeaderTip>
+				)
+			)}
+			<ModelCostPill />
+			<HeaderActionsSlot />
+			<ForbiddenErrorDialog
+				open={forbiddenOpen}
+				onOpenChange={setForbiddenOpen}
+				title="No access"
+				message={AGENT_EDITOR_FORBIDDEN_MESSAGE}
+			/>
 		</div>
 	);
 }

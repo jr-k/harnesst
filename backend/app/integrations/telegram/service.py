@@ -289,6 +289,20 @@ class TelegramBotService:
             agent_id=agent_id,
         )
 
+    async def set_profile_photo(
+        self, agent_id: UUID, bot_id: UUID, jpeg: bytes
+    ) -> None:
+        workspace_id = self._require_workspace()
+        row = await self.repository.get_for_scope(workspace_id, agent_id, bot_id)
+        if row is None:
+            raise NotFoundError("Telegram bot not found")
+        try:
+            await TelegramClient(
+                decrypt_value(row.bot_token_encrypted)
+            ).set_my_profile_photo(jpeg)
+        except TelegramAPIError as exc:
+            raise DomainValidationError(str(exc)) from None
+
     async def delete(self, agent_id: UUID, bot_id: UUID) -> None:
         workspace_id = self._require_workspace()
         row = await self.repository.get_for_scope(workspace_id, agent_id, bot_id)

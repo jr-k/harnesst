@@ -1023,7 +1023,9 @@ class Agent:
         # path that builds an agent without going through `create`.
         model_service = ModelService(db, thread.workspace_id, thread.user_id)
         resolved = await model_service.ensure_available(
-            thread.model_id, reasoning_effort=thread.reasoning_effort
+            thread.model_id,
+            reasoning_effort=thread.reasoning_effort,
+            credential_source=thread.credential_source,
         )
         web_search_enabled = (
             not force_no_tools
@@ -1062,7 +1064,7 @@ class Agent:
             item.tool_discovery_mode is ToolDiscoveryMode.lazy
             for item in [spec.agent, *spec.subagents]
         ):
-            quick = await model_service.resolve_quick()
+            quick = await model_service.resolve_quick(thread.credential_source)
             if quick is not None:
                 router_model = ChatModelFactory().create(
                     quick.provider,

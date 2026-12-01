@@ -22,6 +22,8 @@ import {
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ImageGallery } from "@/components/artifacts/image-gallery";
+import { AgentGlyph } from "@/components/ui/botmoji";
+import { botmojiShape } from "@/lib/botmoji";
 import {
 	Conversation,
 	ConversationContent,
@@ -867,9 +869,19 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 				<div className="flex min-w-0 items-center gap-2.5">
 					<span
 						className="flex size-8 shrink-0 items-center justify-center rounded-full text-sm"
-						style={{ backgroundColor: conversation.agent.color ?? undefined }}
+						style={{
+							backgroundColor:
+								conversation.agent.emoji && !botmojiShape(conversation.agent.emoji)
+									? (conversation.agent.color ?? undefined)
+									: undefined,
+						}}
 					>
-						{conversation.agent.emoji ?? "A"}
+						<AgentGlyph
+							emoji={conversation.agent.emoji}
+							color={conversation.agent.color}
+							seed={conversation.agent.name}
+							className="size-7"
+						/>
 					</span>
 					<div className="min-w-0">
 						<p className="truncate text-[13px] font-semibold text-foreground">

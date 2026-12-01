@@ -5,6 +5,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field as PydanticField
 from sqlmodel import Field, SQLModel
 
+from app.model_providers.models import ModelCredentialSource
 from app.runtime.runs.state import RunStatus
 from app.threads.models import ThreadBase, ThreadToolMode
 
@@ -18,6 +19,8 @@ class ThreadCreate(SQLModel):
     # Validated against the model's whitelist-declared levels at creation
     # (400 on an undeclared value). None = the model's default.
     reasoning_effort: str | None = None
+    # None = the owner's subscription when it serves the model.
+    credential_source: ModelCredentialSource | None = None
     first_message_content: str | None = None
     # None inherits the agent's discovery mode.
     tool_mode: ThreadToolMode | None = None
@@ -58,6 +61,9 @@ class ThreadModelUpdate(SQLModel):
     # undeclared value). None = the model's default — so a bare model change
     # drops any effort chosen for the previous model.
     reasoning_effort: str | None = Field(default=None, max_length=32)
+    # Unlike the effort, it survives a model change: omitted keeps the
+    # thread's choice, an explicit null resets it.
+    credential_source: ModelCredentialSource | None = None
 
 
 class ThreadMemoriesUpdate(SQLModel):

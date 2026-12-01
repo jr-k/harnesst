@@ -21,6 +21,7 @@ from langchain.agents.middleware.types import (
     ToolCallRequest,
 )
 from langchain.tools import ToolRuntime
+from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import BaseTool, StructuredTool
 from langgraph.types import Command, Overwrite
@@ -160,6 +161,14 @@ def _last_human_text(state: Mapping[str, Any]) -> str:
                 return text[start + len(start_marker) : end].strip()
             return text
     return ""
+
+
+def _structured(model, schema: dict[str, Any]):
+    # Claude rejects a forced tool choice with thinking on and on its newest
+    # models; langchain then only hopes for a tool call and raises without one.
+    if isinstance(model, ChatAnthropic):
+        return model.with_structured_output(schema, method="json_schema")
+    return model.with_structured_output(schema)
 
 
 def _free_tool_name(base: str, reserved: set[str]) -> str:
@@ -363,7 +372,7 @@ class LazyToolDiscoveryMiddleware(HiddenSchemaMiddleware):
         if previous:
             prompt += "\n\nActive in the previous turn: " + ", ".join(previous)
         try:
-            routed = await self.model.with_structured_output(schema).ainvoke(
+            routed = await _structured(self.model, schema).ainvoke(
                 [SystemMessage(prompt), HumanMessage(query[:LAZY_QUERY_LIMIT])],
                 config={
                     "metadata": {
@@ -591,7 +600,7 @@ class LocalToolDiscoveryMiddleware(HiddenSchemaMiddleware):
             f"{self.server_context or self.catalog.server_index()}"
         )
         try:
-            routed = await self.model.with_structured_output(server_schema).ainvoke(
+            routed = await _structured(self.model, server_schema).ainvoke(
                 [
                     SystemMessage(server_prompt),
                     HumanMessage(query[:2000]),
@@ -673,7 +682,7 @@ class LocalToolDiscoveryMiddleware(HiddenSchemaMiddleware):
                 f"\n\nIntents: {intent_text}\n\nCandidate signatures:\n"
                 f"{compact_index}"
             )
-            chosen = await self.model.with_structured_output(tool_schema).ainvoke(
+            chosen = await _structured(self.model, tool_schema).ainvoke(
                 [
                     SystemMessage(tool_prompt),
                     HumanMessage(query[:2000]),

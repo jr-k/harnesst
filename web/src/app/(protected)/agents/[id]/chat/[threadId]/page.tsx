@@ -7,6 +7,7 @@ import {
   Conversation,
   ConversationContent,
   ConversationScrollButton,
+  ConversationScrollMemory,
 } from "@/components/ai-elements/conversation";
 import { Button } from "@/components/ui/button";
 import ChatPromptInput from "../components/prompt-input";
@@ -43,6 +44,8 @@ import type { QueuedPrompt } from "@/types/runs";
 import { ArtifactWorkspace } from "@/components/artifacts/workspace";
 import { isElicitation } from "@/lib/transcript";
 import { useThreadsStore } from "@/stores/threads-store";
+import { useThreadTabsStore } from "@/stores/thread-tabs-store";
+import { threadTabFromThread } from "@/lib/thread-tabs";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import {
@@ -290,14 +293,8 @@ const ChatPage = () => {
   useEffect(() => {
     transcriptMessages.current = transcript.messages;
   }, [transcript.messages]);
-  const [scrolledThreadId, setScrolledThreadId] = useState<string | null>(
-    null,
-  );
   const transcriptShown =
     transcript.hydrated && transcript.messages.length > 0;
-  useEffect(() => {
-    if (transcriptShown) setScrolledThreadId(threadId);
-  }, [threadId, transcriptShown]);
   useEffect(() => {
     runStatusRef.current = run.status;
   }, [run.status]);
@@ -649,9 +646,12 @@ const ChatPage = () => {
       : null);
 
   const { setCurrentChat, clearCurrentChat, setCost } = useChatHeaderStore();
+  const syncThreadTabs = useThreadTabsStore((state) => state.sync);
   useEffect(() => {
-    if (thread) setCurrentChat(chatHeaderFromThread(thread));
-  }, [thread, setCurrentChat]);
+    if (!thread) return;
+    setCurrentChat(chatHeaderFromThread(thread));
+    syncThreadTabs([threadTabFromThread(thread)]);
+  }, [thread, setCurrentChat, syncThreadTabs]);
   useEffect(() => clearCurrentChat, [clearCurrentChat]);
   // The header is global: never leave the previous thread's subtotal visible
   // while the new thread is opening or running.
@@ -996,9 +996,11 @@ const ChatPage = () => {
       )}
       <div className="h-full flex flex-col w-full overflow-hidden">
         <div className="h-full relative flex flex-1 flex-col min-h-0 w-full">
-          <Conversation
-            initial={scrolledThreadId === threadId ? "instant" : "smooth"}
-          >
+          <Conversation>
+            <ConversationScrollMemory
+              storageKey={threadId}
+              ready={transcriptShown}
+            />
             <ConversationContent className="max-w-4xl mx-auto w-full pb-16 lg:px-10 sm:px-6 px-2">
               <ConversationBody
                 key={threadId}
@@ -1191,6 +1193,8 @@ const ChatPage = () => {
               }
               selectedEffort={thread?.reasoningEffort ?? null}
               onEffortChange={actions.changeReasoningEffort}
+              selectedCredentialSource={thread?.credentialSource ?? null}
+              onCredentialSourceChange={actions.changeCredentialSource}
               acceptsFiles={acceptsFiles}
               disconnectedServers={disconnectedMcpServers}
               resourceWarning={resourceWarning}

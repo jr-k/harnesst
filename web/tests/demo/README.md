@@ -141,14 +141,26 @@ page is addressed as `127.0.0.1`, leaving pages unhydrated.
 cd web && npm run docs:screenshots
 ```
 
-`tests/docs/screenshots.docs.spec.ts` writes light-mode 1440×900 PNGs
-(rendered at 2× for crisp docs images) to `docs/public/screenshots/`
-(override with `DOCS_SCREENSHOT_DIR`). Several shots feature what the demo
-walkthrough leaves behind — record the demo first for the richest set; each
-falls back to seeded data otherwise.
+`tests/docs/screenshots.docs.spec.ts` writes 1440×900 PNGs (rendered at 2×
+for crisp docs images) to `docs/public/screenshots/` (override with
+`DOCS_SCREENSHOT_DIR`). The docs shots are light mode; the README pairs come
+in light and dark. Seed with `--showcase` first (`npm run demo:reset --
+--showcase`): it creates the projects, conversations, Research Assistant,
+docs-brief skill and triggers the shots feature, so the walkthrough does not
+need to be recorded. Botmoji avatars are captured still (reduced motion).
+
+To capture against an isolated stack, point both URLs at it:
+
+```sh
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:3200 BACKEND_URL=http://127.0.0.1:8100 \
+  npx playwright test --project=docs
+```
 
 | File | Page |
 | --- | --- |
+| `chat-{light,dark}.png` | README hero: a finished turn with tool calls, tabs open |
+| `project-{light,dark}.png` | README: the Market research project |
+| `users-{light,dark}.png` | README: users and teams, workspace switcher open |
 | `auth.png` | Sign-in |
 | `agents.png` | Agents list |
 | `agent-detail.png` | Agent detail (Research Assistant) |

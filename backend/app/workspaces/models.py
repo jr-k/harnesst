@@ -1,7 +1,9 @@
 from enum import Enum
 from uuid import UUID
 
+import sqlalchemy as sa
 from sqlalchemy import LargeBinary
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Column, Field, UniqueConstraint
 
 from app.models import BaseDBModel
@@ -67,4 +69,11 @@ class WorkspaceMembershipDB(BaseDBModel, table=True):
         foreign_key="teams.id",
         ondelete="SET NULL",
         nullable=True,
+    )
+    # Conversations the member keeps open as tabs, in display order
+    # (`ThreadTab` dumps, with a display snapshot so tabs render before
+    # their threads load).
+    thread_tabs: list[dict] = Field(
+        default_factory=list,
+        sa_column=Column(JSONB, nullable=False, server_default=sa.text("'[]'")),
     )

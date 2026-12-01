@@ -11,6 +11,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { SearchBar } from "@/components/ui/search-bar";
+import { AgentGlyph } from "@/components/ui/botmoji";
 import { handleKeyboardListNavigation } from "@/lib/keyboard-list-navigation";
 
 interface AddAgentSubagentDialogProps {
@@ -44,7 +45,12 @@ function AgentCandidateCard({
 		>
 			<div className="flex items-center gap-3 min-w-0 flex-1">
 				<span className="text-xl shrink-0">
-					{candidate.emoji || "🤖"}
+					<AgentGlyph
+						emoji={candidate.emoji}
+						color={candidate.color}
+						seed={candidate.id}
+						className="size-7"
+					/>
 				</span>
 				<div className="min-w-0 flex-1">
 					<p className="truncate text-[13.5px] font-semibold text-ink dark:text-panel-button">
