@@ -162,6 +162,8 @@ interface WorkspaceModelsProps {
 	/** Refresh the remote catalog once before the initial list is loaded. */
 	syncOnMount?: boolean;
 	showSyncControl?: boolean;
+	/** Change it to reload the list after models were changed elsewhere. */
+	reloadKey?: number;
 }
 
 export default function WorkspaceModels({
@@ -169,6 +171,7 @@ export default function WorkspaceModels({
 	onCountChange,
 	syncOnMount = false,
 	showSyncControl = true,
+	reloadKey = 0,
 }: WorkspaceModelsProps) {
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	const [models, setModels] = useState<ManagedModel[]>([]);
@@ -309,6 +312,18 @@ export default function WorkspaceModels({
 			window.clearTimeout(timeoutId);
 		};
 	}, [loadManaged]);
+
+	const loadedReloadKeyRef = useRef(reloadKey);
+	useEffect(() => {
+		if (loadedReloadKeyRef.current === reloadKey) return;
+		const timeoutId = window.setTimeout(() => {
+			loadedReloadKeyRef.current = reloadKey;
+			void loadManaged();
+		}, 0);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [loadManaged, reloadKey]);
 
 	// The order is frozen from the last load: toggling a row updates it in place
 	// instead of making it jump between the enabled and disabled sections.
