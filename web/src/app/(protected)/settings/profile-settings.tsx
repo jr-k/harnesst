@@ -22,6 +22,7 @@ import { ImageUpload } from "@/components/ui/image-upload";
 import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
+import { isDesktop } from "@/lib/desktop";
 import * as modelsApi from "@/lib/api/resources/models";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import * as usersApi from "@/lib/api/resources/users";
@@ -1629,62 +1630,65 @@ function PreferencesCard() {
 					/>
 				</div>
 			</section>
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title="Browser notifications"
-					description={`Choose whether ${appName} can notify you outside the active tab.`}
-				/>
-				<div className="mb-3 flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Notify new conversations by default
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							Each conversation starts with this setting, then has its own
-							switch in the conversation header. Changing it here does not
-							affect conversations already started.
-						</p>
-					</div>
-					<Switch
-						checked={accountNotifications.enabled}
-						disabled={accountNotifications.saving}
-						onCheckedChange={(checked) => {
-							void accountNotifications.setEnabled(checked);
-						}}
-						aria-label="Notify new conversations by default"
-						className="cursor-pointer disabled:cursor-default"
+			{/* Electron has no push service behind its service workers. */}
+			{!isDesktop && (
+				<section className="rounded-[12px] border border-border bg-card p-5">
+					<SectionHeading
+						title="Browser notifications"
+						description={`Choose whether ${appName} can notify you outside the active tab.`}
 					/>
-				</div>
-				<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Notify me when an agent finishes
-						</p>
-						<p
-							className={`mt-0.5 text-[12px] leading-5 ${
-								webPushState === "error" || webPushState === "denied"
-									? "text-destructive"
-									: "text-subtle dark:text-panel-body"
-							}`}
-						>
-							{webPushDescription}
-						</p>
+					<div className="mb-3 flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
+						<div>
+							<p className="text-[13px] font-semibold text-foreground">
+								Notify new conversations by default
+							</p>
+							<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
+								Each conversation starts with this setting, then has its own
+								switch in the conversation header. Changing it here does not
+								affect conversations already started.
+							</p>
+						</div>
+						<Switch
+							checked={accountNotifications.enabled}
+							disabled={accountNotifications.saving}
+							onCheckedChange={(checked) => {
+								void accountNotifications.setEnabled(checked);
+							}}
+							aria-label="Notify new conversations by default"
+							className="cursor-pointer disabled:cursor-default"
+						/>
 					</div>
-					<Switch
-						checked={webPushState === "enabled"}
-						disabled={!webPushCanToggle}
-						onCheckedChange={(checked) => {
-							if (checked) {
-								void enableWebPush();
-							} else {
-								void disableWebPush();
-							}
-						}}
-						aria-label="Notify me when an agent finishes"
-						className="cursor-pointer disabled:cursor-default"
-					/>
-				</div>
-			</section>
+					<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
+						<div>
+							<p className="text-[13px] font-semibold text-foreground">
+								Notify me when an agent finishes
+							</p>
+							<p
+								className={`mt-0.5 text-[12px] leading-5 ${
+									webPushState === "error" || webPushState === "denied"
+										? "text-destructive"
+										: "text-subtle dark:text-panel-body"
+								}`}
+							>
+								{webPushDescription}
+							</p>
+						</div>
+						<Switch
+							checked={webPushState === "enabled"}
+							disabled={!webPushCanToggle}
+							onCheckedChange={(checked) => {
+								if (checked) {
+									void enableWebPush();
+								} else {
+									void disableWebPush();
+								}
+							}}
+							aria-label="Notify me when an agent finishes"
+							className="cursor-pointer disabled:cursor-default"
+						/>
+					</div>
+				</section>
+			)}
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
 					title="Response sound"
@@ -1768,8 +1772,9 @@ const sectionCopy: Record<
 	},
 	"connected-accounts": {
 		title: "Connected accounts",
-		description:
-			"Manage side-channel identities and personal MCP connections.",
+		description: isDesktop
+			? "Manage model subscriptions and personal MCP connections."
+			: "Manage side-channel identities and personal MCP connections.",
 	},
 };
 
@@ -1802,10 +1807,12 @@ export default function ProfileSettings({
 			<div className={section === "information" ? "" : "hidden"}>
 				<IdentityCard user={user} />
 			</div>
-			<div className={section === "security" ? "contents" : "hidden"}>
+			{!isDesktop && (
+				<div className={section === "security" ? "contents" : "hidden"}>
 					<PasswordCard />
 					<TwoFactorCard user={user} />
-			</div>
+				</div>
+			)}
 			<div className={section === "preferences" ? "" : "hidden"}>
 				<PreferencesCard />
 			</div>
@@ -1814,7 +1821,7 @@ export default function ProfileSettings({
 					section === "connected-accounts" ? "flex flex-col gap-4" : "hidden"
 				}
 			>
-				<ConnectedAccountsCard />
+				{!isDesktop && <ConnectedAccountsCard />}
 				<ModelSubscriptionsCard />
 				<MCPAccountsCard />
 			</div>

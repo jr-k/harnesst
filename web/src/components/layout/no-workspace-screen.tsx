@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { CreateWorkspaceDialog } from "@/components/layout/app-sidebar/create-workspace-dialog";
 import { WorkspaceAvatar } from "@/components/ui/workspace-avatar";
+import { isDesktop } from "@/lib/desktop";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 
@@ -43,15 +44,17 @@ export function NoWorkspaceScreen() {
 						: "You are not a member of any workspace yet. Create one to start adding agents, people and integrations."
 				}
 				footer={
-					<button
-						type="button"
-						onClick={() => {
-							void logout();
-						}}
-						className="cursor-pointer font-semibold text-foreground hover:underline"
-					>
-						Sign out
-					</button>
+					isDesktop ? undefined : (
+						<button
+							type="button"
+							onClick={() => {
+								void logout();
+							}}
+							className="cursor-pointer font-semibold text-foreground hover:underline"
+						>
+							Sign out
+						</button>
+					)
 				}
 			>
 				{workspaces.length > 0 && (

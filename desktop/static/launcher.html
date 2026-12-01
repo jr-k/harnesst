@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+		/>
+		<title>Harnesst</title>
+		<link rel="stylesheet" href="launcher.css" />
+	</head>
+	<body>
+		<main>
+			<img class="logo" src="logo.svg" alt="" width="58" height="48" />
+
+			<section id="choose" hidden>
+				<h1>Welcome to Harnesst</h1>
+				<p class="lead">Choose how to run Harnesst on this computer.</p>
+
+				<div class="option">
+					<h2>On this computer</h2>
+					<p>
+						Everything runs locally. Your agents, conversations and credentials
+						stay on this machine.
+					</p>
+					<button id="choose-local" type="button" class="primary">Run locally</button>
+				</div>
+
+				<form id="remote-form" class="option">
+					<h2>Connect to a server</h2>
+					<p>Use a Harnesst server run by you or your company.</p>
+					<div class="row">
+						<input
+							id="server-url"
+							type="text"
+							inputmode="url"
+							autocomplete="url"
+							spellcheck="false"
+							placeholder="https://harnesst.example.com"
+							aria-label="Server address"
+						/>
+						<button type="submit" class="secondary">Connect</button>
+					</div>
+					<p id="remote-error" class="error" role="alert" hidden></p>
+				</form>
+			</section>
+
+			<section id="starting" hidden>
+				<div class="cook" aria-hidden="true">
+					<div class="steam"><span></span><span></span><span></span></div>
+					<div class="pot">
+						<span class="glow"></span>
+						<span class="ring"></span>
+						<span class="disc"><img src="logo.svg" alt="" width="58" height="48" /></span>
+					</div>
+				</div>
+				<h1 id="starting-title">Starting Harnesst</h1>
+				<p class="step-label" id="step-label" aria-live="polite"></p>
+				<ol class="steps" id="steps" aria-hidden="true"></ol>
+				<p class="hint" id="starting-hint"></p>
+			</section>
+
+			<section id="failed" hidden>
+				<h1>Harnesst could not start</h1>
+				<p class="message" id="failed-message"></p>
+				<div class="actions">
+					<button id="retry" type="button" class="primary">Try again</button>
+					<button id="show-logs" type="button" class="secondary">Show logs</button>
+					<button id="change-mode" type="button" class="link">Choose another mode</button>
+				</div>
+			</section>
+		</main>
+		<script src="launcher.js"></script>
+	</body>
+</html>

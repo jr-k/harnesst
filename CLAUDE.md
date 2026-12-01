@@ -194,7 +194,11 @@ harnesst/
 │   │   ├── background.py              # PeriodicLoop + LoopHealth registry — supervised
 │   │   │                              # background loops; /health reports their liveness
 │   │   ├── database.py                # Async engine + request-scoped get_db
-│   │   ├── redis_client.py            # Shared async Redis client (durable runtime, out-of-request)
+│   │   ├── desktop/                   # Desktop-only surface (DESKTOP_ENABLED): POST /desktop/session (bootstrap
+│   │   │                              # token → local owner's cookies), serve.py (migrations + uvicorn, stops on stdin EOF)
+│   │   ├── redis_client.py            # Shared async Redis client (durable runtime, out-of-request);
+│   │   │                              # REDIS_MODE=memory runs fakeredis in-process (desktop)
+│   │   ├── redis_snapshot.py          # memory mode only: persists TTL-less keys (OAuth tokens) to disk
 │   │   ├── exceptions.py              # DomainError hierarchy + root_cause() ExceptionGroup unwrap
 │   │   ├── main.py                    # FastAPI app + global exception handlers
 │   │   ├── models.py                  # BaseDBModel, UUIDMixin, TimestampMixin
@@ -226,6 +230,11 @@ harnesst/
 │   │   └── types/                     # TypeScript type definitions
 │   ├── package.json
 │   └── Dockerfile
+├── desktop/                           # Electron app for macOS / Windows / Linux (see "Desktop app")
+│   ├── src/                           # Main process: launcher, LocalStack (postgres → backend → web), session, updater
+│   ├── static/                        # Launcher window (mode choice, startup progress, errors)
+│   ├── tools/                         # prepare-runtime.mjs (bundled runtime), merge-update-feeds.mjs (CI)
+│   └── electron-builder.yml
 ├── docker-compose.yml                 # Production setup
 ├── docker-compose.dev.yml             # Dev services (postgres, redis)
 └── Makefile                           # Development commands
@@ -264,6 +273,15 @@ make down             # Stop containers
 make reset            # Stop and remove all volumes
 ```
 
+### Desktop
+
+```sh
+make desktop-runtime                       # Bundle Python, PostgreSQL and the web build for this platform
+make desktop-runtime PARTS="web backend"   # Rebuild only some parts (python, backend, postgres, web)
+make desktop-dev                           # Run the Electron app from source
+make desktop-dist                          # Installers in desktop/dist (unsigned locally)
+```
+
 ### Testing
 
 ```sh
@@ -287,6 +305,15 @@ Releases are automated by the **release-please** GitHub Action (`.github/workflo
 - Monorepo manifest mode (`release-please-config.json`): two packages, `backend` (python) and `web` (node), versioned independently. Which package bumps is decided by the **file paths** the commit touches, not the scope — the scope is changelog cosmetics.
 - Versions are calendar-based, `YEAR.MONTH.N` (e.g. `2026.11.1`, `2027.1.3`: the month is not zero-padded, semver forbids leading zeros), with `versioning: always-bump-patch`: every release, `feat`, `fix` or breaking, bumps `N`. The month rollover is automatic: before each release-please run, `.github/calendar-release-as.py` pins each package's `release-as` in `release-please-config.json` to `YEAR.MONTH.1` when its last release is from an earlier month, keeps it until that version is tagged, then removes it (and commits the change to `main`). Don't edit `release-as` by hand.
 - On merge, release-please maintains a release PR (`chore: release main`); merging that PR tags the release and triggers the Docker image publish for whichever package was bumped.
+- The desktop app is **not** a release-please package: any backend or web release also runs `.github/workflows/desktop-release.yml`, which builds every platform and publishes a `desktop-vYEAR.MONTH.N` GitHub release (never marked latest) plus the update feed (`latest*.yml` on the R2 CDN under `desktop/`). A desktop-only change ships with the next backend/web release, or through a manual dispatch with `publish` from `main`.
+
+## Desktop app
+
+`desktop/` packages the same stack for one user on one machine; the self-hosted deployment is unchanged. Choosing "On this computer" starts a private PostgreSQL cluster (bundled binaries, data in the OS user-data folder), the backend from a bundled Python (`python -m app.desktop.serve`, `REDIS_MODE=memory`, `DESKTOP_ENABLED=true`) and the Next.js standalone server (built with `NEXT_PUBLIC_HARNESST_DESKTOP=1`, dist dir `.next-desktop`), all on reserved loopback ports. "Connect to a server" just opens a remote instance.
+
+- **Auth**: there is no login. Each launch generates a bootstrap token; `POST /desktop/session` exchanges it for the local owner's cookies, which the shell injects into its session. In desktop mode `TrustedHostMiddleware` only accepts loopback hosts.
+- **Secrets** (JWT secret, encryption salt, database password) are generated once and kept in `secrets.json`, encrypted with the OS keychain (`safeStorage`). Losing the encryption salt makes stored MCP credentials unreadable.
+- **Web build flag**: `isDesktop` (`web/src/lib/desktop.ts`) hides multi-user and server-only UI (users, teams, sharing, visibility, password/2FA, messaging integrations, Web Push which Electron cannot receive, logout) and `proxy.ts` redirects those routes. Gate new UI of that kind on it too.
 
 ## Technology Stack
 

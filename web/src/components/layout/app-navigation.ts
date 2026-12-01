@@ -7,6 +7,7 @@ import {
 	Users,
 	type LucideIcon,
 } from "lucide-react";
+import { isDesktop } from "@/lib/desktop";
 
 export interface NavItem {
 	title: string;
@@ -21,7 +22,7 @@ export const navItems: NavItem[] = [
 	{ title: "MCP servers", href: "/mcp-servers", icon: Server, match: "prefix" },
 	{ title: "Skills", href: "/skills", icon: ScrollText, match: "prefix" },
 	{ title: "Usage", href: "/usage", icon: ChartColumn },
-	{ title: "Users", href: "/users", icon: Users },
+	...(isDesktop ? [] : [{ title: "Users", href: "/users", icon: Users }]),
 ];
 
 export const CHAT_ROUTE = /^\/agents\/[^/]+\/chat(\/|$)/;

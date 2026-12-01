@@ -1,0 +1,351 @@
+import fs from "node:fs";
+import path from "node:path";
+import {
+	app,
+	BrowserWindow,
+	type IpcMainInvokeEvent,
+	ipcMain,
+	Menu,
+	type MenuItemConstructorOptions,
+	nativeTheme,
+	session,
+	shell,
+} from "electron";
+import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./config";
+import { applyNavigationPolicy, restrictPermissions } from "./navigation";
+import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
+import { LocalStack, type StartStep } from "./stack";
+import { checkForUpdates } from "./updater";
+
+type LauncherState =
+	| { view: "choose"; serverUrl?: string; error?: string }
+	| { view: "starting"; step: StartStep | "session"; firstLaunch: boolean }
+	| { view: "starting"; step: "remote"; serverUrl: string }
+	| { view: "failed"; message: string; mode: Mode };
+
+let launcher: BrowserWindow | null = null;
+let appWindow: BrowserWindow | null = null;
+let stack: LocalStack | null = null;
+let appOrigin: string | null = null;
+let state: LauncherState = { view: "choose" };
+let quitting = false;
+let lastSessionRestore = 0;
+
+const isMac = process.platform === "darwin";
+// Windows and macOS read it from the executable / bundle; Linux window
+// managers only know the icon a window is given.
+const windowIcon = process.platform === "linux" ? path.join(staticDir, "icon.png") : undefined;
+
+// Identity providers (Google in particular) refuse to sign in inside what
+// they detect as an embedded browser.
+app.userAgentFallback = app.userAgentFallback
+	.replace(/ Electron\/\S+/, "")
+	.replace(/ (Harnesst|harnesst-desktop)\/\S+/i, "");
+
+function setState(next: LauncherState): void {
+	state = next;
+	launcher?.webContents.send("launcher:state", next);
+}
+
+function message(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}
+
+function showLauncher(): BrowserWindow {
+	if (launcher && !launcher.isDestroyed()) {
+		launcher.show();
+		launcher.focus();
+		return launcher;
+	}
+	launcher = new BrowserWindow({
+		width: 520,
+		height: 660,
+		resizable: false,
+		maximizable: false,
+		fullscreenable: false,
+		title: "Harnesst",
+		icon: windowIcon,
+		backgroundColor: nativeTheme.shouldUseDarkColors ? "#14130e" : "#faf6ee",
+		show: false,
+		webPreferences: {
+			preload: preloadPath,
+			contextIsolation: true,
+			sandbox: true,
+			nodeIntegration: false,
+		},
+	});
+	launcher.removeMenu();
+	launcher.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+	launcher.webContents.on("will-navigate", (event) => {
+		event.preventDefault();
+	});
+	launcher.once("ready-to-show", () => launcher?.show());
+	launcher.on("closed", () => {
+		launcher = null;
+	});
+	void launcher.loadFile(path.join(staticDir, "launcher.html"));
+	return launcher;
+}
+
+function closeLauncher(): void {
+	if (launcher && !launcher.isDestroyed()) launcher.close();
+}
+
+function createAppWindow(mode: Mode): BrowserWindow {
+	const win = new BrowserWindow({
+		width: 1360,
+		height: 880,
+		minWidth: 900,
+		minHeight: 600,
+		title: "Harnesst",
+		icon: windowIcon,
+		backgroundColor: nativeTheme.shouldUseDarkColors ? "#14130e" : "#ffffff",
+		show: false,
+		webPreferences: {
+			partition: `persist:${mode}`,
+			contextIsolation: true,
+			sandbox: true,
+			nodeIntegration: false,
+			spellcheck: true,
+		},
+	});
+	applyNavigationPolicy(win.webContents, () => appOrigin);
+	restrictPermissions(win.webContents.session, () => appOrigin);
+	if (mode === "local") {
+		win.webContents.on("did-navigate", (_event, url) => {
+			if (new URL(url).pathname === "/auth") void restoreLocalSession(win, url);
+		});
+	}
+	win.on("closed", () => {
+		if (appWindow === win) appWindow = null;
+	});
+	appWindow = win;
+	return win;
+}
+
+function showAppWindow(win: BrowserWindow): void {
+	win.show();
+	win.focus();
+	closeLauncher();
+}
+
+/** The proxy sent the window to /auth: the session expired or was cleared. */
+async function restoreLocalSession(win: BrowserWindow, url: string): Promise<void> {
+	if (!stack || !appOrigin) return;
+	if (Date.now() - lastSessionRestore < 5000) {
+		await fail("local", "The local session could not be opened. See backend.log.");
+		return;
+	}
+	lastSessionRestore = Date.now();
+	const params = new URL(url).searchParams;
+	const next = params.get("returnTo") ?? params.get("next") ?? "/";
+	const target = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+	try {
+		await stack.openSession(win.webContents.session);
+		await win.loadURL(new URL(target, appOrigin).toString());
+	} catch (error) {
+		await fail("local", message(error));
+	}
+}
+
+async function stopLocal(): Promise<void> {
+	const running = stack;
+	stack = null;
+	await running?.stop();
+}
+
+async function fail(mode: Mode, reason: string): Promise<void> {
+	if (quitting) return;
+	appWindow?.destroy();
+	appWindow = null;
+	appOrigin = null;
+	await stopLocal();
+	showLauncher();
+	setState({ view: "failed", message: reason, mode });
+}
+
+async function launchLocal(): Promise<void> {
+	showLauncher();
+	const firstLaunch = !fs.existsSync(path.join(dataDir, "postgres"));
+	setState({ view: "starting", step: "database", firstLaunch });
+	await stopLocal();
+	const local = new LocalStack((reason) => {
+		if (stack === local) void fail("local", reason);
+	});
+	stack = local;
+	try {
+		await local.start((step) => setState({ view: "starting", step, firstLaunch }));
+		setState({ view: "starting", step: "session", firstLaunch });
+		appOrigin = local.origin;
+		const win = createAppWindow("local");
+		await local.openSession(win.webContents.session);
+		await win.loadURL(local.origin);
+		showAppWindow(win);
+	} catch (error) {
+		if (stack === local) await fail("local", message(error));
+	}
+}
+
+async function launchRemote(serverUrl: string): Promise<void> {
+	showLauncher();
+	setState({ view: "starting", step: "remote", serverUrl });
+	await stopLocal();
+	try {
+		await fetch(serverUrl, { signal: AbortSignal.timeout(15_000) });
+	} catch {
+		await fail("remote", `${serverUrl} could not be reached. Check the address and your connection.`);
+		return;
+	}
+	appOrigin = new URL(serverUrl).origin;
+	const win = createAppWindow("remote");
+	win.webContents.on("did-fail-load", (_event, code, description, _url, isMainFrame) => {
+		if (isMainFrame && code !== -3) void fail("remote", `${serverUrl} could not be loaded (${description}).`);
+	});
+	try {
+		await win.loadURL(serverUrl);
+		showAppWindow(win);
+	} catch (error) {
+		await fail("remote", message(error));
+	}
+}
+
+function launch(): void {
+	const config = readConfig();
+	if (config.mode === "local") {
+		void launchLocal();
+	} else if (config.mode === "remote" && config.serverUrl) {
+		void launchRemote(config.serverUrl);
+	} else {
+		showLauncher();
+		setState({ view: "choose", serverUrl: config.serverUrl });
+	}
+}
+
+async function chooseMode(): Promise<void> {
+	appWindow?.destroy();
+	appWindow = null;
+	appOrigin = null;
+	await stopLocal();
+	updateConfig({ mode: undefined });
+	showLauncher();
+	setState({ view: "choose", serverUrl: readConfig().serverUrl });
+}
+
+function fromLauncher(event: IpcMainInvokeEvent): boolean {
+	return event.senderFrame?.url.startsWith("file://") === true;
+}
+
+function registerLauncherIpc(): void {
+	ipcMain.handle("launcher:get-state", (event) => (fromLauncher(event) ? state : null));
+	ipcMain.handle("launcher:choose-local", (event) => {
+		if (!fromLauncher(event)) return;
+		updateConfig({ mode: "local" });
+		void launchLocal();
+	});
+	ipcMain.handle("launcher:choose-remote", (event, value: unknown) => {
+		if (!fromLauncher(event)) return;
+		const serverUrl = typeof value === "string" ? normalizeServerUrl(value) : null;
+		if (!serverUrl) {
+			return { error: "Enter a valid address, for example https://harnesst.example.com" };
+		}
+		updateConfig({ mode: "remote", serverUrl });
+		void launchRemote(serverUrl);
+		return {};
+	});
+	ipcMain.handle("launcher:retry", (event) => {
+		if (fromLauncher(event)) launch();
+	});
+	ipcMain.handle("launcher:change-mode", (event) => {
+		if (fromLauncher(event)) void chooseMode();
+	});
+	ipcMain.handle("launcher:show-logs", (event) => {
+		if (fromLauncher(event)) void shell.openPath(logsDir);
+	});
+}
+
+function buildMenu(): void {
+	const template: MenuItemConstructorOptions[] = [
+		...(isMac ? [{ role: "appMenu" as const }] : []),
+		{
+			label: "File",
+			submenu: [
+				{
+					label: "Choose how to run Harnesst…",
+					click: () => {
+						void chooseMode();
+					},
+				},
+				{
+					label: "Open logs folder",
+					click: () => {
+						fs.mkdirSync(logsDir, { recursive: true });
+						void shell.openPath(logsDir);
+					},
+				},
+				{ type: "separator" },
+				isMac ? { role: "close" } : { role: "quit" },
+			],
+		},
+		{ role: "editMenu" },
+		{ role: "viewMenu" },
+		{ role: "windowMenu" },
+		{
+			role: "help",
+			submenu: [
+				{
+					label: "Harnesst on GitHub",
+					click: () => {
+						void shell.openExternal("https://github.com/jr-k/harnesst");
+					},
+				},
+			],
+		},
+	];
+	Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+if (!app.requestSingleInstanceLock()) {
+	app.quit();
+} else {
+	app.on("second-instance", () => {
+		const win = appWindow ?? launcher;
+		if (!win) return;
+		if (win.isMinimized()) win.restore();
+		win.focus();
+	});
+
+	app.on("window-all-closed", () => {
+		if (!isMac) app.quit();
+	});
+
+	app.on("activate", () => {
+		if (BrowserWindow.getAllWindows().length > 0) return;
+		if (stack && appOrigin) {
+			const win = createAppWindow("local");
+			void win.loadURL(appOrigin).then(() => showAppWindow(win));
+		} else {
+			launch();
+		}
+	});
+
+	// Stop the local stack before exiting: the backend writes its final Redis
+	// snapshot on the way out, and PostgreSQL shuts down cleanly.
+	app.on("before-quit", (event) => {
+		if (quitting || !stack) return;
+		event.preventDefault();
+		quitting = true;
+		void stopLocal().finally(() => {
+			app.quit();
+		});
+	});
+
+	void app.whenReady().then(() => {
+		session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => {
+			callback(false);
+		});
+		registerLauncherIpc();
+		buildMenu();
+		launch();
+		checkForUpdates();
+	});
+}

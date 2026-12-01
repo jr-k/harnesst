@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isDesktop } from "@/lib/desktop";
 
 const PUBLIC_PATHS = [
 	"/auth",
@@ -9,6 +10,15 @@ const PUBLIC_PATHS = [
 	"/reset-password",
 ];
 const ALWAYS_PUBLIC_PATHS = ["/share"];
+// Account and team pages have no meaning with the desktop app's single local user.
+const DESKTOP_HIDDEN_PATHS = [
+	"/setup",
+	"/invite",
+	"/forgot-password",
+	"/reset-password",
+	"/two-factor",
+	"/users",
+];
 const PUBLIC_MCP_ENDPOINTS = new Set([
 	"/mcp",
 	"/register",
@@ -78,6 +88,12 @@ export async function proxy(request: NextRequest) {
 		pathname.startsWith("/.well-known/")
 	) {
 		return NextResponse.next();
+	}
+	if (
+		isDesktop &&
+		DESKTOP_HIDDEN_PATHS.some((path) => isPathWithin(pathname, path))
+	) {
+		return NextResponse.redirect(new URL("/", request.url));
 	}
 	const accessToken = request.cookies.get("access_token")?.value;
 	const isAlwaysPublicPath = ALWAYS_PUBLIC_PATHS.some((path) =>

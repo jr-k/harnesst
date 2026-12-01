@@ -1,0 +1,33 @@
+{
+	"name": "harnesst-desktop",
+	"productName": "Harnesst",
+	"version": "2026.12.2",
+	"description": "Harnesst for macOS, Windows and Linux",
+	"license": "AGPL-3.0-or-later",
+	"private": true,
+	"author": {
+		"name": "Harnesst",
+		"email": "hello@harnesst.app"
+	},
+	"homepage": "https://github.com/jr-k/harnesst",
+	"main": "out/main.js",
+	"scripts": {
+		"build": "tsc -p .",
+		"typecheck": "tsc -p . --noEmit",
+		"start": "npm run build && electron .",
+		"prepare-runtime": "node tools/prepare-runtime.mjs",
+		"pack": "npm run build && electron-builder --dir --publish never",
+		"dist": "npm run build && electron-builder --publish never",
+		"merge-update-feeds": "node tools/merge-update-feeds.mjs"
+	},
+	"dependencies": {
+		"electron-updater": "^6.8.11"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0",
+		"electron": "^45.5.0",
+		"electron-builder": "^26.18.0",
+		"js-yaml": "^4.1.0",
+		"typescript": "^5.9.3"
+	}
+}

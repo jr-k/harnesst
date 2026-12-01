@@ -42,6 +42,14 @@ class AppSettings(BaseSettings):
     redis_port: int = 6379
     redis_db: int = 0
     redis_password: str | None = None
+    # "memory" runs Redis inside this process (fakeredis, from the `desktop`
+    # extra) for single-process installs such as the desktop app. Every
+    # consumer must share that process, so never use it with more than one
+    # backend instance.
+    redis_mode: Literal["server", "memory"] = "server"
+    # Memory mode only: keys without a TTL (MCP OAuth tokens, client
+    # registrations) are written here periodically and restored at boot.
+    redis_snapshot_path: Path | None = None
     backend_url: str = "http://localhost:8000"
     log_level: str = "INFO"
     # "console": plain text for a terminal. "gcp": one JSON object per line in

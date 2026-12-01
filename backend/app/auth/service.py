@@ -240,10 +240,25 @@ class AuthService:
     async def setup(self, data: SignupRequest) -> tuple[UserDB, str]:
         if await self.count_users() > 0:
             raise PermissionDeniedError("Setup already completed")
-        user = UserDB(
-            email=data.email,
+        user = await self.create_instance_owner(
             name=data.name,
+            email=data.email,
             password_hash=await get_password_hash(data.password),
+        )
+        return self.build_jwt_for_user(user)
+
+    async def create_instance_owner(
+        self,
+        *,
+        name: str,
+        email: str | None = None,
+        password_hash: str | None = None,
+    ) -> UserDB:
+        """The instance owner, admin of the first workspace (created if needed)."""
+        user = UserDB(
+            email=email,
+            name=name,
+            password_hash=password_hash,
             can_create_workspace=True,
             is_instance_owner=True,
         )
@@ -264,7 +279,7 @@ class AuthService:
         )
         await self.db.refresh(user)
         user.set_workspace_membership(membership)
-        return self.build_jwt_for_user(user)
+        return user
 
     async def accept_invite(self, data: InviteAcceptRequest) -> tuple[UserDB, str]:
         invite = await self.invites.get_by_token(data.token)

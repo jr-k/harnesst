@@ -24,6 +24,7 @@ import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { useScopeChangePlanner } from "@/components/sharing/scope-plan-dialog";
 import AgentLangfusePanel from "./agent-langfuse-panel";
 import AgentPermissionsPanel from "./agent-permissions-panel";
+import { isDesktop } from "@/lib/desktop";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -318,7 +319,7 @@ export default function AgentEditor({
 				]
 			: []),
 		{ key: "options", label: "Options" },
-		...(agent && canManageAgent
+		...(agent && canManageAgent && !isDesktop
 			? [{ key: "permissions" as const, label: "Permissions" }]
 			: []),
 		...(isMobile ? [{ key: "more" as const, label: "More" }] : []),
