@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.4](https://github.com/jr-k/harnesst/compare/backend-v2026.12.3...backend-v2026.12.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **desktop:** open the model onboarding when no model is usable ([#430](https://github.com/jr-k/harnesst/issues/430)) ([f037385](https://github.com/jr-k/harnesst/commit/f0373859cf041a372714c1377416d1eaeb66e76a))
+
 ## [2026.12.3](https://github.com/jr-k/harnesst/compare/backend-v2026.12.2...backend-v2026.12.3) (2026-12-01)
 
 
