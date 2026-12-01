@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.4](https://github.com/jr-k/harnesst/compare/web-v2026.12.3...web-v2026.12.4) (2026-12-01)
+
+
+### Features
+
+* **web:** connect a model subscription during onboarding ([#428](https://github.com/jr-k/harnesst/issues/428)) ([132c35e](https://github.com/jr-k/harnesst/commit/132c35e1f7e804b45ba88f1f78ab47b4fae0cff0))
+
 ## [2026.12.3](https://github.com/jr-k/harnesst/compare/web-v2026.12.2...web-v2026.12.3) (2026-12-01)
 
 
