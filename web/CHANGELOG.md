@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.2](https://github.com/jr-k/harnesst/compare/web-v2026.12.1...web-v2026.12.2) (2026-12-01)
+
+
+### Features
+
+* **chat:** icon-only key/account billing switch with tooltips ([7608ad1](https://github.com/jr-k/harnesst/commit/7608ad1e0e593d220b0785fb6ac01fb830a8e125))
+
+
+### Bug Fixes
+
+* **web:** harmonize sidebar control radii on the pill shape ([7608ad1](https://github.com/jr-k/harnesst/commit/7608ad1e0e593d220b0785fb6ac01fb830a8e125))
+
 ## [2026.12.1](https://github.com/jr-k/harnesst/compare/web-v2026.11.21...web-v2026.12.1) (2026-12-01)
 
 
