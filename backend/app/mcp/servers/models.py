@@ -29,6 +29,10 @@ class MCPCredentialScope(str, enum.Enum):
 # `none` and `service_identity` are always shared.
 USER_ENTERED_AUTH_TYPES = frozenset({MCPAuthType.api_key, MCPAuthType.custom_http})
 
+# `managed_by` of the workspace server pointing at this instance's own MCP
+# endpoint: provisioned on demand and kept at the current public URL.
+HARNESST_MANAGED_BY = "harnesst"
+
 
 def stores_user_credentials(auth_type: MCPAuthType, scope: MCPCredentialScope) -> bool:
     """Each user's own API key or header values, stored in Postgres."""

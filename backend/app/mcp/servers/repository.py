@@ -50,12 +50,33 @@ class MCPServerRepository(BaseRepository[MCPServerDB]):
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
 
+    async def get_managed(self, managed_by: str) -> MCPServerDB | None:
+        """The oldest server a control plane manages, for singleton kinds."""
+        stmt = (
+            self._scope(select(MCPServerDB).where(MCPServerDB.managed_by == managed_by))
+            .order_by(MCPServerDB.created_at.asc())
+            .limit(1)
+        )
+        return (await self.db.execute(stmt)).scalar_one_or_none()
+
+    async def get_by_url(self, url: str) -> MCPServerDB | None:
+        """The oldest server at `url`, with or without a trailing slash."""
+        bare = url.rstrip("/")
+        stmt = (
+            self._scope(
+                select(MCPServerDB).where(MCPServerDB.url.in_([bare, f"{bare}/"]))
+            )
+            .order_by(MCPServerDB.created_at.asc())
+            .limit(1)
+        )
+        return (await self.db.execute(stmt)).scalar_one_or_none()
+
     async def mark_managed(
         self,
         server: MCPServerDB,
         *,
         managed_by: str,
-        resource_id: UUID,
+        resource_id: UUID | None,
     ) -> MCPServerDB:
         server.managed_by = managed_by
         server.managed_resource_id = resource_id
