@@ -193,19 +193,35 @@ jobs:
           path: artifacts
           pattern: desktop-*
 
-      # `--latest=false`: the repository's latest release stays the
-      # backend/web one that the README and Docker users follow.
+      # Marked latest: backend and web releases carry no files, so this is
+      # the one a visitor of the releases page can download. It runs after
+      # release-please, so it takes the label back on every release.
       - name: Create the GitHub release
         run: |
           backend=$(jq -r .backend .release-please-manifest.json)
           web=$(jq -r .web .release-please-manifest.json)
-          notes="Bundles backend ${backend} and web ${web}."
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          {
+            echo "Bundles backend ${backend} and web ${web}."
+            echo
+            echo "## Download"
+            echo
+            for entry in \
+              "mac-arm64.dmg|macOS (Apple Silicon)" \
+              "mac-x64.dmg|macOS (Intel)" \
+              "win-x64.exe|Windows" \
+              "linux-x86_64.AppImage|Linux (AppImage)" \
+              "linux-amd64.deb|Linux (Debian, Ubuntu)"; do
+              file="Harnesst-${VERSION}-${entry%%|*}"
+              echo "- ${entry#*|}: [${file}](${base}/${file})"
+            done
+          } > notes.md
           find artifacts -type f ! -name 'latest*.yml' -print0 \
             | xargs -0 gh release create "$TAG" \
                 --target "$GITHUB_SHA" \
                 --title "desktop v${VERSION}" \
-                --notes "$notes" \
-                --latest=false
+                --notes-file notes.md \
+                --latest
 
       # Published last, so clients never see a version whose files are missing.
       - name: Publish the update feed
