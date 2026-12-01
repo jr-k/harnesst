@@ -4,7 +4,7 @@ import { readConfig, updateConfig } from "./config";
 import { reservePorts } from "./ports";
 import { Postgres } from "./postgres";
 import { loadSecrets, newBootstrapToken } from "./secrets";
-import { openLocalSession } from "./session";
+import { type LocalSession, openLocalSession } from "./session";
 import { WebServer } from "./web";
 
 export type StartStep = "database" | "server" | "interface";
@@ -42,9 +42,9 @@ export class LocalStack {
 		await this.web.start();
 	}
 
-	async openSession(session: Session): Promise<void> {
+	async openSession(session: Session): Promise<LocalSession> {
 		if (!this.backend || !this.web) throw new Error("The local stack is not running");
-		await openLocalSession(this.backend.origin, this.web.origin, this.bootstrapToken, session);
+		return openLocalSession(this.backend.origin, this.web.origin, this.bootstrapToken, session);
 	}
 
 	/** Reverse start order; each stop is awaited so the backend's final snapshot reaches disk. */

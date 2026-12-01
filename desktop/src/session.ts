@@ -32,6 +32,11 @@ function parseSetCookie(header: string): ParsedCookie | null {
 	return cookie;
 }
 
+export interface LocalSession {
+	/** No usable model yet: open the model onboarding rather than the home page. */
+	needsModelSetup: boolean;
+}
+
 /**
  * Exchange the launch's bootstrap token for the local owner's session and
  * store its cookies for the interface origin. Cookies are scoped to the host,
@@ -42,7 +47,7 @@ export async function openLocalSession(
 	webOrigin: string,
 	bootstrapToken: string,
 	session: Session,
-): Promise<void> {
+): Promise<LocalSession> {
 	const response = await fetch(`${backendOrigin}/desktop/session`, {
 		method: "POST",
 		headers: { [BOOTSTRAP_TOKEN_HEADER]: bootstrapToken },
@@ -74,4 +79,6 @@ export async function openLocalSession(
 		});
 	}
 	await session.cookies.flushStore();
+	const body = (await response.json()) as { needs_model_setup?: boolean };
+	return { needsModelSetup: body.needs_model_setup === true };
 }
