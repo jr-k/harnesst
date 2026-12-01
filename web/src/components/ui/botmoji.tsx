@@ -215,7 +215,10 @@ let timer: ReturnType<typeof setInterval> | null = null;
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
 function prefersReducedMotion(): boolean {
-	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	return (
+		typeof window.matchMedia === "function" &&
+		window.matchMedia("(prefers-reduced-motion: reduce)").matches
+	);
 }
 
 function look(life: Life, center = Math.random() < 0.35) {

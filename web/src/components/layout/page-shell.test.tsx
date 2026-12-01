@@ -15,6 +15,7 @@ vi.mock("@/components/layout/supervision-banner", () => ({
 }));
 vi.mock("@/components/ui/sidebar", () => ({
 	SidebarTrigger: () => null,
+	useSidebar: () => ({ isMobile: false }),
 }));
 
 describe("PageShell", () => {
