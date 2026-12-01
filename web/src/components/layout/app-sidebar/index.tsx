@@ -598,7 +598,7 @@ export function AppSidebar() {
 						</>
 					)}
 					<div className="flex items-center gap-2">
-						<label className="flex h-9 min-w-0 flex-1 cursor-text items-center gap-2 rounded-[10px] border border-sidebar-border bg-black/[0.025] px-2.5 text-sidebar-muted-highlight transition-colors focus-within:border-border-hover dark:bg-black/25">
+						<label className="flex h-9 min-w-0 flex-1 cursor-text items-center gap-2 rounded-full border border-sidebar-border bg-black/[0.025] pl-3.5 pr-2 text-sidebar-muted-highlight transition-colors focus-within:border-border-hover dark:bg-black/25">
 							<Search className="size-[15px] shrink-0" />
 							<input
 								value={threadQuery}
@@ -667,7 +667,7 @@ export function AppSidebar() {
 											aria-label={`Bulk options for ${selection.selectedCount} selected conversation${
 												selection.selectedCount === 1 ? "" : "s"
 											}`}
-											className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-input bg-card text-sidebar-foreground shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-border-hover active:scale-[0.97] data-[state=open]:border-border-hover data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
+											className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card text-sidebar-foreground shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-border-hover active:scale-[0.97] data-[state=open]:border-border-hover data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
 										>
 											<MoreHorizontal className="size-4" />
 										</button>
@@ -686,7 +686,7 @@ export function AppSidebar() {
 									onClick={() => {
 										setBulkDeleteOpen(true);
 									}}
-									className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-destructive/20 bg-destructive/8 text-destructive shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-destructive/35 hover:bg-destructive/13 active:scale-[0.97] group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
+									className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-destructive/20 bg-destructive/8 text-destructive shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-destructive/35 hover:bg-destructive/13 active:scale-[0.97] group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
 								>
 									<Trash2 className="size-4" />
 									<span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-destructive px-1 font-mono text-[9px] font-semibold leading-4 text-white ring-2 ring-sidebar">
@@ -733,7 +733,7 @@ export function AppSidebar() {
 									{item.count > 0 && (
 										<span
 											title={`${item.count} unread`}
-											className="flex h-4 min-w-4 items-center justify-center rounded-[5px] bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
+											className="flex h-4 min-w-4 items-center justify-center rounded-full bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
 										>
 											{item.count}
 										</span>

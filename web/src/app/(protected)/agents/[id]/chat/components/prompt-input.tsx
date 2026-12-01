@@ -73,6 +73,11 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { SearchBar } from "@/components/ui/search-bar";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
 import type { ToolDiscoveryMode } from "@/types/agents";
@@ -127,7 +132,7 @@ const CREDENTIAL_SOURCE_OPTIONS: {
 	label: string;
 	icon: typeof KeyRoundIcon;
 }[] = [
-	{ value: "api_key", label: "Key", icon: KeyRoundIcon },
+	{ value: "api_key", label: "API key", icon: KeyRoundIcon },
 	{ value: "account", label: "Account", icon: UserRoundIcon },
 ];
 
@@ -157,11 +162,7 @@ const CredentialSourceSwitch = ({
 			)}
 		>
 			<span className="hidden size-5 shrink-0 items-center justify-center text-subtle max-md:flex dark:text-panel-body">
-				{pending ? (
-					<Loader2 className="size-[18px] animate-spin" />
-				) : (
-					<WalletIcon className="size-[18px]" />
-				)}
+				<WalletIcon className="size-[18px]" />
 			</span>
 			<MobileOptionLabel>Billing</MobileOptionLabel>
 			<div
@@ -182,38 +183,55 @@ const CredentialSourceSwitch = ({
 				{CREDENTIAL_SOURCE_OPTIONS.map((option) => {
 					const Icon = option.icon;
 					const checked = option.value === value;
+					const hint =
+						option.value === "api_key"
+							? "Tokens are billed to the workspace API key."
+							: `Tokens are billed to your ${subscriptionName} subscription.`;
 					return (
-						<button
-							key={option.value}
-							type="button"
-							role="radio"
-							aria-checked={checked}
-							disabled={disabled}
-							title={
-								option.value === "api_key"
-									? "Use the workspace API key"
-									: `Use your ${subscriptionName} subscription`
-							}
-							onClick={() => {
-								onChange(option.value);
-							}}
-							className={cn(
-								"relative z-[1] flex min-w-0 items-center justify-center gap-1.5 rounded-full px-3",
-								"text-[13px] font-medium outline-none transition-colors",
-								"focus-visible:ring-2 focus-visible:ring-ring",
-								"disabled:cursor-not-allowed enabled:cursor-pointer",
-								checked
-									? "text-foreground"
-									: "text-meta enabled:hover:text-foreground dark:text-panel-dim",
-							)}
-						>
-							{pending && checked ? (
-								<Loader2 className="size-3.5 animate-spin max-md:hidden" />
-							) : (
-								<Icon className="size-3.5" />
-							)}
-							<span>{option.label}</span>
-						</button>
+						<Tooltip key={option.value}>
+							<TooltipTrigger asChild>
+								<button
+									type="button"
+									role="radio"
+									aria-checked={checked}
+									aria-label={`${option.label}. ${hint}`}
+									disabled={disabled}
+									onClick={() => {
+										onChange(option.value);
+									}}
+									className={cn(
+										"relative z-[1] flex w-[34px] items-center justify-center rounded-full",
+										"outline-none transition-colors",
+										"focus-visible:ring-2 focus-visible:ring-ring",
+										"disabled:cursor-not-allowed enabled:cursor-pointer",
+										checked
+											? "text-foreground"
+											: "text-meta enabled:hover:text-foreground dark:text-panel-dim",
+									)}
+								>
+									{pending && checked ? (
+										<Loader2 className="size-3.5 animate-spin" />
+									) : (
+										<Icon className="size-3.5" />
+									)}
+								</button>
+							</TooltipTrigger>
+							<TooltipContent
+								side="top"
+								sideOffset={8}
+								className="max-w-[220px] rounded-[10px] px-3 py-2 text-left"
+							>
+								<p className="text-[12.5px] font-semibold">
+									{option.label}
+									{checked && (
+										<span className="font-normal opacity-60"> (active)</span>
+									)}
+								</p>
+								<p className="mt-0.5 text-[11.5px] font-normal leading-4 opacity-75">
+									{hint}
+								</p>
+							</TooltipContent>
+						</Tooltip>
 					);
 				})}
 			</div>
