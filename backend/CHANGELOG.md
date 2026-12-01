@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.3](https://github.com/jr-k/harnesst/compare/backend-v2026.12.2...backend-v2026.12.3) (2026-12-01)
+
+
+### Features
+
+* **desktop:** macOS, Windows and Linux desktop app ([#425](https://github.com/jr-k/harnesst/issues/425)) ([25933c6](https://github.com/jr-k/harnesst/commit/25933c6f83497d602cfef728fdfe00edf104fa57))
+
 ## [2026.12.2](https://github.com/jr-k/harnesst/compare/backend-v2026.12.1...backend-v2026.12.2) (2026-12-01)
 
 
