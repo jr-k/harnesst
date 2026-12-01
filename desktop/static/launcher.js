@@ -16,22 +16,34 @@ const views = {
 };
 
 function show(view) {
+	document.body.dataset.view = view;
 	for (const [name, element] of Object.entries(views)) {
 		element.hidden = name !== view;
 	}
 }
 
+function setStepLabel(text) {
+	const label = document.getElementById("step-label");
+	if (label.textContent === text) return;
+	label.textContent = text;
+	label.classList.remove("enter");
+	// Reflow so the entrance animation restarts on every new label.
+	void label.offsetWidth;
+	label.classList.add("enter");
+}
+
 function renderSteps(current) {
 	const list = document.getElementById("steps");
-	list.replaceChildren();
 	const index = LOCAL_STEPS.findIndex(([key]) => key === current);
-	LOCAL_STEPS.forEach(([key, label], position) => {
-		const item = document.createElement("li");
-		item.textContent = label;
-		if (key === current) item.classList.add("active");
-		else if (position < index) item.classList.add("done");
-		list.append(item);
+	if (list.children.length !== LOCAL_STEPS.length) {
+		list.replaceChildren(...LOCAL_STEPS.map(() => document.createElement("li")));
+	}
+	LOCAL_STEPS.forEach((_, position) => {
+		const item = list.children[position];
+		item.classList.toggle("active", position === index);
+		item.classList.toggle("done", position < index);
 	});
+	setStepLabel(LOCAL_STEPS[index]?.[1] ?? "");
 }
 
 function render(state) {
@@ -52,12 +64,12 @@ function render(state) {
 			? "Connecting to your server"
 			: "Starting Harnesst";
 		document.getElementById("steps").hidden = remote;
-		document.getElementById("starting-hint").textContent = remote
-			? state.serverUrl ?? ""
-			: state.firstLaunch
+		document.getElementById("starting-hint").textContent =
+			!remote && state.firstLaunch
 				? "The first launch prepares the database and can take a minute."
 				: "";
-		if (!remote) renderSteps(state.step);
+		if (remote) setStepLabel(state.serverUrl ?? "");
+		else renderSteps(state.step);
 		return;
 	}
 	show("failed");
