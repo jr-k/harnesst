@@ -35,6 +35,11 @@ mac:
     - dmg
     - zip
   hardenedRuntime: true
+  # Only Mach-O needs its own signature (executables under bin/, .so, .dylib);
+  # the bundle seal covers the rest. Without this, osx-sign runs codesign on
+  # every binary-looking runtime file (~12k .pyc, timezone data): hours.
+  signIgnore:
+    - '/Contents/Resources/runtime/(?!(?:python|postgres)/bin/)(?!.*\.(?:so|dylib|node)$)'
   gatekeeperAssess: false
   entitlements: resources/entitlements.mac.plist
   entitlementsInherit: resources/entitlements.mac.plist
