@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.10](https://github.com/jr-k/harnesst/compare/v2026.12.9...v2026.12.10) (2026-12-02)
+
+
+### Features
+
+* **desktop:** periodic update checks and restart prompt ([#455](https://github.com/jr-k/harnesst/issues/455)) ([9b5443c](https://github.com/jr-k/harnesst/commit/9b5443cb8918bcccc315abb29707fc5df901bca0))
+
 ## [2026.12.9](https://github.com/jr-k/harnesst/compare/v2026.12.8...v2026.12.9) (2026-12-02)
 
 
