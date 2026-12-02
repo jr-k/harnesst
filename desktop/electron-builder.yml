@@ -21,7 +21,7 @@ extraResources:
     filter: ["**/*"]
 
 # The update feed only holds latest*.yml; their file URLs point at the
-# desktop-v* GitHub release (rewritten by tools/merge-update-feeds.mjs).
+# web-v* GitHub release (rewritten by tools/merge-update-feeds.mjs).
 publish:
   provider: generic
   url: https://pub-fee562950db945e0af49322d187f2a02.r2.dev/desktop
@@ -46,6 +46,22 @@ mac:
 
 dmg:
   writeUpdateInfo: false
+  # 660x380 @1x + @2x (tiffutil -cathidpicheck). The icon slots, the arrow and
+  # the label plates are drawn for these exact positions and icon size.
+  background: resources/dmg-background.tiff
+  iconSize: 96
+  iconTextSize: 13
+  window:
+    width: 660
+    height: 380
+  contents:
+    - x: 170
+      y: 215
+      type: file
+    - x: 490
+      y: 215
+      type: link
+      path: /Applications
 
 win:
   target:

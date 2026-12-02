@@ -1,19 +1,21 @@
 name: Desktop app
 
-# The desktop app bundles the backend and the web app, so release-please
-# calls this workflow whenever either is released. A manual dispatch builds
-# the installers as workflow artifacts; it only publishes from main.
+# The desktop app bundles the backend and the web app, whose versions are
+# linked: release-please calls this workflow on every release, and the
+# installers are attached to the web-v* release, under the same version.
+# A manual dispatch builds the installers as workflow artifacts; from main it
+# can also republish them on the current web release.
 on:
   workflow_call:
     inputs:
       publish:
-        description: "Publish a desktop-v* release and the update feed"
+        description: "Attach the installers to the web release and publish the update feed"
         required: true
         type: boolean
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publish a desktop-v* release and the update feed (main only)"
+        description: "Attach the installers to the current web release and publish the update feed (main only)"
         required: true
         type: boolean
         default: false
@@ -33,17 +35,12 @@ jobs:
       publish: ${{ steps.version.outputs.publish }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      # YEAR.MONTH.N like the other packages, N counting this month's
-      # desktop releases. Months are not zero-padded (semver).
+      # On a release run, main already carries the bumped manifest.
       - id: version
         env:
           PUBLISH: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
         run: |
-          prefix="$(date -u +%Y).$(date -u +%-m)."
-          last=$(git ls-remote --tags origin "refs/tags/desktop-v${prefix}*" \
-            | sed -nE "s#.*refs/tags/desktop-v${prefix//./\\.}([0-9]+)\$#\1#p" \
-            | sort -n | tail -1)
-          echo "version=${prefix}$(( ${last:-0} + 1 ))" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r .web .release-please-manifest.json)" >> "$GITHUB_OUTPUT"
           echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
 
   build:
@@ -168,7 +165,7 @@ jobs:
       contents: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
-      TAG: desktop-v${{ needs.version.outputs.version }}
+      TAG: web-v${{ needs.version.outputs.version }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
@@ -193,18 +190,17 @@ jobs:
           path: artifacts
           pattern: desktop-*
 
-      # Marked latest: backend and web releases carry no files, so this is
-      # the one a visitor of the releases page can download. It runs after
-      # release-please, so it takes the label back on every release.
-      - name: Create the GitHub release
+      # The web release carries the installers and is marked latest, so it is
+      # the one a visitor of the releases page downloads from. The download
+      # section replaces any previous one: a manual republish stays idempotent.
+      - name: Attach the installers to the web release
         run: |
-          backend=$(jq -r .backend .release-please-manifest.json)
-          web=$(jq -r .web .release-please-manifest.json)
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          gh release view "$TAG" --json body --jq .body \
+            | awk '/^## Desktop app$/ { exit } { print }' > notes.md
           {
-            echo "Bundles backend ${backend} and web ${web}."
             echo
-            echo "## Download"
+            echo "## Desktop app"
             echo
             for entry in \
               "mac-arm64.dmg|macOS (Apple Silicon)" \
@@ -215,13 +211,10 @@ jobs:
               file="Harnesst-${VERSION}-${entry%%|*}"
               echo "- ${entry#*|}: [${file}](${base}/${file})"
             done
-          } > notes.md
+          } >> notes.md
           find artifacts -type f ! -name 'latest*.yml' -print0 \
-            | xargs -0 gh release create "$TAG" \
-                --target "$GITHUB_SHA" \
-                --title "desktop v${VERSION}" \
-                --notes-file notes.md \
-                --latest
+            | xargs -0 gh release upload "$TAG" --clobber
+          gh release edit "$TAG" --notes-file notes.md --latest
 
       # Published last, so clients never see a version whose files are missing.
       - name: Publish the update feed

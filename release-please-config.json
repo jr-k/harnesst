@@ -2,6 +2,16 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "bootstrap-sha": "8305a8f37556b9bcd42a7455f718c22dce4bf24e",
   "versioning": "always-bump-patch",
+  "plugins": [
+    {
+      "type": "linked-versions",
+      "groupName": "harnesst",
+      "components": [
+        "backend",
+        "web"
+      ]
+    }
+  ],
   "changelog-sections": [
     {
       "type": "feat",
