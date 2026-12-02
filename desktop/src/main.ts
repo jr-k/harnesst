@@ -15,7 +15,7 @@ import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./confi
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
 import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
 import { LocalStack, type StartStep } from "./stack";
-import { checkForUpdates } from "./updater";
+import { startUpdater, updateMenuItem } from "./updater";
 
 type LauncherState =
 	| { view: "choose"; serverUrl?: string; error?: string }
@@ -275,8 +275,23 @@ function registerLauncherIpc(): void {
 }
 
 function buildMenu(): void {
+	const appMenu: MenuItemConstructorOptions = {
+		label: app.name,
+		submenu: [
+			{ role: "about" },
+			updateMenuItem(),
+			{ type: "separator" },
+			{ role: "services" },
+			{ type: "separator" },
+			{ role: "hide" },
+			{ role: "hideOthers" },
+			{ role: "unhide" },
+			{ type: "separator" },
+			{ role: "quit" },
+		],
+	};
 	const template: MenuItemConstructorOptions[] = [
-		...(isMac ? [{ role: "appMenu" as const }] : []),
+		...(isMac ? [appMenu] : []),
 		{
 			label: "File",
 			submenu: [
@@ -309,6 +324,7 @@ function buildMenu(): void {
 						void shell.openExternal("https://github.com/jr-k/harnesst");
 					},
 				},
+				...(isMac ? [] : [{ type: "separator" as const }, updateMenuItem()]),
 			],
 		},
 	];
@@ -366,6 +382,15 @@ if (!app.requestSingleInstanceLock()) {
 		registerLauncherIpc();
 		buildMenu();
 		launch();
-		checkForUpdates();
+		startUpdater({
+			onStatusChange: buildMenu,
+			// The installer quits the app itself; the local stack must be down
+			// first, as on a regular quit.
+			beforeInstall: async () => {
+				appQuitting = true;
+				quitting = true;
+				await stopLocal();
+			},
+		});
 	});
 }
