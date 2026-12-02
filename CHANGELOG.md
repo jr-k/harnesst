@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.6](https://github.com/jr-k/harnesst/compare/v2026.12.5...v2026.12.6) (2026-12-02)
+
+
+### Bug Fixes
+
+* serve the CDN from cdn.harnesst.run ([#439](https://github.com/jr-k/harnesst/issues/439)) ([648aac1](https://github.com/jr-k/harnesst/commit/648aac16210dc4e7b3ae9ee6cdb1fe4e238cfca8))
+
 ## [2026.12.5](https://github.com/jr-k/harnesst/compare/v2026.12.4...v2026.12.5) (2026-12-02)
 
 
