@@ -23,9 +23,7 @@ class ModelProviderSettings(BaseSettings):
     # MODEL_WHITELIST_URL= (empty) to use only the bundled snapshot, or point
     # it at your own file. Fetch failures always fall back to the bundled
     # snapshot, so this is never on the availability path.
-    model_whitelist_url: str | None = (
-        "https://cdn.harnesst.run/models/whitelist.yaml"
-    )
+    model_whitelist_url: str | None = "https://cdn.harnesst.run/models/whitelist.yaml"
 
     model_config = settings_config()
 
