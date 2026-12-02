@@ -4,11 +4,11 @@
     <img src="docs/public/logo-vertical.svg" alt="Harnesst" width="180" />
   </picture>
 
-  <h3>Your team's AI agents, self-hosted.</h3>
+  <h3>Your AI agents, on your desktop or your team's server.</h3>
 
   <p>
-    Plug in any remote MCP server, pick any model, and give the whole company<br />
-    agents they can use from the browser, their phone, Slack or your own product.
+    Plug in any remote MCP server, pick any model, and run agents on your own computer,<br />
+    or give the whole company agents they can use from the browser, their phone, Slack or your own product.
   </p>
 
   <p>
@@ -20,15 +20,35 @@
   </p>
 
   <p>
-    <a href="#quick-start"><strong>Quick start</strong></a>
+    <a href="#desktop-app"><strong>Desktop app</strong></a>
+    &nbsp;/&nbsp;
+    <a href="#server"><strong>Server</strong></a>
     &nbsp;/&nbsp;
     <a href="#features"><strong>Features</strong></a>
     &nbsp;/&nbsp;
     <a href="https://jr-k.github.io/harnesst/"><strong>Documentation</strong></a>
   </p>
 
-  <h3>Install with one command</h3>
-  <p><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></p>
+  <table>
+    <tr>
+      <th width="50%">Desktop app</th>
+      <th width="50%">Server</th>
+    </tr>
+    <tr>
+      <td align="center">
+        <sub>For you, on your computer. No account, no server to run.</sub>
+        <p>
+          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for macOS" height="28" src="https://img.shields.io/badge/macOS-111111?logo=apple&logoColor=white"></a>
+          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Windows-111111?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHptMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHptMTIuNiAwSDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B"></a>
+          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Linux" height="28" src="https://img.shields.io/badge/Linux-111111?logo=linux&logoColor=white"></a>
+        </p>
+      </td>
+      <td align="center">
+        <sub>For your team, on a Linux server or a Mac with Docker.</sub>
+        <p><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></p>
+      </td>
+    </tr>
+  </table>
 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshots/chat-dark.png" />
@@ -47,7 +67,8 @@ credentials and usage data never leave your infrastructure.
   remote MCP, so the platform stays small and you stay free to swap any piece.
 - **Any model.** Anthropic, OpenAI, Google, DeepSeek, OpenRouter, Ollama and
   more, configured from the admin UI.
-- **Yours.** Open source, one install command, no telemetry, no lock-in.
+- **Yours.** Open source, a desktop app or one install command, no telemetry,
+  no lock-in.
 
 ## Features
 
@@ -55,14 +76,14 @@ credentials and usage data never leave your infrastructure.
 tools. Each tool can be disabled or put behind a human approval. Add skills,
 subagents, sandboxed code execution and structured output when you need them.
 
-**Available everywhere.** Web app, installable PWA with push notifications,
-Slack, Telegram, WhatsApp, webhooks and an HTTP API to embed agents in your
-own products.
+**Available everywhere.** Desktop app for macOS, Windows and Linux, web app,
+installable PWA with push notifications, Slack, Telegram, WhatsApp, webhooks
+and an HTTP API to embed agents in your own products.
 
 **Running while you sleep.** Cron and webhook triggers, one-shot reminders and
 durable background runs that stream, resume, cancel and survive restarts.
 
-**Built for teams.** Workspaces, teams, roles and per-agent permissions.
+**Built for teams.** On a server: workspaces, teams, roles and per-agent permissions.
 Projects to group conversations, memories, file artifacts and shareable
 read-only snapshots.
 
@@ -95,6 +116,33 @@ exposed as an MCP server.
 
 ## Quick start
 
+### Desktop app
+
+Download the installer for your system from the
+[latest release](https://github.com/jr-k/harnesst/releases/latest):
+
+| System | File |
+| --- | --- |
+| macOS, Apple Silicon or Intel | `Harnesst-<version>-mac-arm64.dmg` or `mac-x64.dmg` |
+| Windows | `Harnesst-<version>-win-x64.exe` |
+| Linux | `Harnesst-<version>-linux-x86_64.AppImage` or `linux-amd64.deb` |
+
+Open Harnesst and choose how to run it:
+
+- **On this computer.** Harnesst runs entirely on your machine, with its own
+  database in your user folder. There is no account to create and nothing to
+  configure: add a model (an API key, or your ChatGPT or Claude subscription),
+  create an agent and start chatting. Agents can also use the built-in
+  Computer server, which runs shell commands and works with files on your
+  machine, and asks for your approval before anything that is not read-only.
+- **Connect to a server.** The app opens your team's Harnesst instance in its
+  own window, with system notifications.
+
+The app updates itself. It is made for one person: users, teams, sharing and
+messaging channels are server features.
+
+### Server
+
 One command installs and starts Harnesst on a Linux server or a Mac with Docker:
 
 ```bash
@@ -119,7 +167,7 @@ curl -fsSL https://jr-k.github.io/harnesst/install.sh | HARNESST_URL=https://age
 `HARNESST_PORT`, `HARNESST_VERSION` and `HARNESST_INSTALL_DIR` are also
 accepted, for unattended installs.
 
-### From source
+#### From source
 
 ```bash
 git clone https://github.com/jr-k/harnesst.git && cd harnesst
@@ -141,7 +189,8 @@ documented in the [deployment guide](https://jr-k.github.io/harnesst/deploy/).
 ## Development
 
 ```bash
-make dev   # Postgres, Redis, backend and frontend with hot reload
+make dev           # Postgres, Redis, backend and frontend with hot reload
+make desktop-dev   # The desktop app from source, after `make desktop-runtime`
 ```
 
 The [documentation](https://jr-k.github.io/harnesst/) lives in `docs/` (Nextra);
@@ -149,8 +198,10 @@ The [documentation](https://jr-k.github.io/harnesst/) lives in `docs/` (Nextra);
 rebuilds and publishes it to GitHub Pages.
 
 Next.js 16 and React 19 on the front, FastAPI, PostgreSQL and Redis on the
-back, LangGraph and deepagents for the runtime. Conventions live in
-[`CLAUDE.md`](./CLAUDE.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+back, LangGraph and deepagents for the runtime, Electron for the desktop app.
+Backend, web and desktop ship together as one release, under one version.
+Conventions live in [`CLAUDE.md`](./CLAUDE.md) and
+[`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Credits
 
