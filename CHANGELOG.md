@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.11](https://github.com/jr-k/harnesst/compare/v2026.12.10...v2026.12.11) (2026-12-02)
+
+
+### Bug Fixes
+
+* **desktop:** use selector event loop on Windows ([47ad40e](https://github.com/jr-k/harnesst/commit/47ad40e246620bd37955632f043f5d0aabcab6c6))
+
 ## [2026.12.10](https://github.com/jr-k/harnesst/compare/v2026.12.9...v2026.12.10) (2026-12-02)
 
 
