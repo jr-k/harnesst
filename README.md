@@ -4,7 +4,7 @@
     <img src="docs/public/logo-vertical.svg" alt="Harnesst" width="180" />
   </picture>
 
-  <h3>Your AI agents, on your desktop or your team's server.</h3>
+  <h3>Your AI agents, on your desktop or in your team's cloud.</h3>
 
   <p>
     Plug in any remote MCP server, pick any model, and run agents on your own computer,<br />
@@ -22,7 +22,7 @@
   <p>
     <a href="#desktop-app"><strong>Desktop app</strong></a>
     &nbsp;/&nbsp;
-    <a href="#server"><strong>Server</strong></a>
+    <a href="#cloud-app"><strong>Cloud app</strong></a>
     &nbsp;/&nbsp;
     <a href="#features"><strong>Features</strong></a>
     &nbsp;/&nbsp;
@@ -39,7 +39,7 @@
       </td>
     </tr>
     <tr>
-      <td><strong>Server</strong><br /><sub>For your team, with Docker</sub></td>
+      <td><strong>Cloud app</strong><br /><sub>For your team, with Docker</sub></td>
       <td><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></td>
     </tr>
   </table>
@@ -77,7 +77,7 @@ and an HTTP API to embed agents in your own products.
 **Running while you sleep.** Cron and webhook triggers, one-shot reminders and
 durable background runs that stream, resume, cancel and survive restarts.
 
-**Built for teams.** On a server: workspaces, teams, roles and per-agent permissions.
+**Built for teams.** In the cloud app: workspaces, teams, roles and per-agent permissions.
 Projects to group conversations, memories, file artifacts and shareable
 read-only snapshots.
 
@@ -129,13 +129,13 @@ Open Harnesst and choose how to run it:
   create an agent and start chatting. Agents can also use the built-in
   Computer server, which runs shell commands and works with files on your
   machine, and asks for your approval before anything that is not read-only.
-- **Connect to a server.** The app opens your team's Harnesst instance in its
-  own window, with system notifications.
+- **Connect to a server.** Opens your team's cloud app in its own window, with
+  system notifications.
 
 The app updates itself. It is made for one person: users, teams, sharing and
-messaging channels are server features.
+messaging channels are cloud app features.
 
-### Server
+### Cloud app
 
 One command installs and starts Harnesst on a Linux server or a Mac with Docker:
 
