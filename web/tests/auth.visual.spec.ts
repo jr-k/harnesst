@@ -27,7 +27,7 @@ test("auth page matches the sign-in visual baseline", async ({ page }) => {
 	});
 
 	await page.route(
-		"https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/**",
+		"https://cdn.harnesst.run/assets/icons/**",
 		async (route) => {
 			await route.fulfill({
 				status: 200,

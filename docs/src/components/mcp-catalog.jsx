@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { withBasePath } from "../lib/base-path";
 
 const DEFAULT_ICON =
-	"https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/mcp.png";
+	"https://cdn.harnesst.run/assets/icons/mcp.png";
 
 const BADGES = {
 	oauth2: { label: "OAUTH 2.0", className: "hn-badge-oauth" },

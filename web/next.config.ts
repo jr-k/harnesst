@@ -10,7 +10,16 @@ const nextConfig: NextConfig = {
 		remotePatterns: [
 			{
 				protocol: "https",
+				hostname: "cdn.harnesst.run",
+			},
+			// Former CDN hosts, still found in stored MCP server icon URLs.
+			{
+				protocol: "https",
 				hostname: "pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev",
+			},
+			{
+				protocol: "https",
+				hostname: "pub-fee562950db945e0af49322d187f2a02.r2.dev",
 			},
 			{
 				protocol: "https",

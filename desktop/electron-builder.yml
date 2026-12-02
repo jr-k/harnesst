@@ -24,7 +24,7 @@ extraResources:
 # v* GitHub release (rewritten by tools/merge-update-feeds.mjs).
 publish:
   provider: generic
-  url: https://pub-fee562950db945e0af49322d187f2a02.r2.dev/desktop
+  url: https://cdn.harnesst.run/desktop
 
 mac:
   # Same artwork inset to Apple's 824/1024 grid; Windows and Linux use the

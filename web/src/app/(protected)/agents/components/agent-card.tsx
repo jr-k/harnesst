@@ -262,7 +262,7 @@ export default function AgentCard({
 											(server.imageRevision
 												? mcpServerImageUrl(server.id, server.imageRevision)
 												: server.iconUrl) ??
-											"https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/mcp.png"
+											"https://cdn.harnesst.run/assets/icons/mcp.png"
 										}
 										alt={server.name}
 										width={20}

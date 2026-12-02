@@ -47,7 +47,7 @@ const ADMIN = {
 };
 
 // Official logos served from the workspace asset CDN.
-const ICON_CDN = "https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons";
+const ICON_CDN = "https://cdn.harnesst.run/assets/icons";
 
 // Public, no-auth remote MCP servers that work out of the box — the agents
 // bound to them chat for real on camera.

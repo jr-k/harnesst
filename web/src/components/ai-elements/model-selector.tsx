@@ -84,7 +84,7 @@ export const ModelSelectorLogo = ({
 			: provider === "qwen"
 				? ["/provider-icons/qwen.svg"]
 			: [
-					`https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/${provider}.png`,
+					`https://cdn.harnesst.run/assets/icons/${provider}.png`,
 					`https://models.dev/logos/${provider}.svg`,
 					"/provider-icons/ollama.svg",
 				];

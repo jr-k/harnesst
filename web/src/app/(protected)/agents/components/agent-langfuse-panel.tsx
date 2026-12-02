@@ -57,7 +57,7 @@ function LangfuseLogo() {
 	return (
 		<Image
 			unoptimized
-			src="https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons/langfuse.png"
+			src="https://cdn.harnesst.run/assets/icons/langfuse.png"
 			alt=""
 			width={14}
 			height={14}

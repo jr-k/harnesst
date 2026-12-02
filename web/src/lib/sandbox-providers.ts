@@ -6,7 +6,7 @@ export const SANDBOX_PROVIDER_LABELS: Record<SandboxProviderType, string> = {
 	daytona: "Daytona",
 };
 
-const ICON_BASE = "https://pub-7a6e8912b3c448b8a8bfa47a0363f7bc.r2.dev/assets/icons";
+const ICON_BASE = "https://cdn.harnesst.run/assets/icons";
 
 export const SANDBOX_PROVIDER_ICONS: Record<SandboxProviderType, string> = {
 	opensandbox: `${ICON_BASE}/opensandbox.png`,
