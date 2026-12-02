@@ -442,95 +442,104 @@ export function DataTable<T>({
 					className={`${tableGutterClass} -mb-1`}
 				/>
 			)}
+			{/* min-w-min: the column tracks may need more than `minTableWidth`;
+			    the header and the rows box must grow with them, not let the
+			    grid overflow past their background. */}
 			<div
-				className={`${gridClass} ${tableGutterClass} shrink-0 pb-2 pt-1`}
-				style={tableWidthStyle}
-			>
-				{columns.map((column) => (
-					<span key={column.key} className={`${HEADER_LABEL_CLASS} ${cellClass(column)}`}>
-						{column.header}
-					</span>
-				))}
-			</div>
-
-			<div
-				style={tableWidthStyle}
-				onClickCapture={longPress.onClickCapture}
-				className={`${tableGutterClass} rounded-xl border border-border bg-card dark:border-white/[0.08] ${
-					scrollBody
-						? "relative min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-						: "relative overflow-hidden"
+				className={`${scrollBody ? "flex min-h-0 flex-col " : ""}${
+					minTableWidth ? "min-w-min" : ""
 				}`}
 			>
-				{showSkeleton ? (
-					Array.from({ length: 5 }, (_, i) => (
-						<div key={i} className={`${gridClass} ${ROW_CLASS}`}>
-							{columns.map((column) => (
-								<div key={column.key} className={cellClass(column)}>
-									<div className="h-3.5 w-3/4 max-w-[160px] animate-pulse rounded bg-hover dark:bg-white/10" />
-								</div>
-							))}
-						</div>
-					))
-				) : rows.length === 0 ? (
-					<div className="px-[18px] py-12 text-center text-[14px] font-medium text-faint dark:text-muted-foreground">
-						{emptyMessage}
-					</div>
-				) : (
-					<div
-						key={contentKey}
-						className={`animate-in fade-in duration-300 transition-opacity ${
-							isLoading
-								? "pointer-events-none opacity-40 delay-150"
-								: "opacity-100 delay-0"
-						}`}
-					>
-						{groupTree ? (
-							<>
-								{groupTree.groups.map((group) => (
-									<DataTableTreeGroup
-										key={group.path}
-										node={group}
-										renderRow={renderRow}
-										storageKey={`${groupTree.storageKey}:${group.path}`}
-									/>
+				<div
+					className={`${gridClass} ${tableGutterClass} shrink-0 pb-2 pt-1`}
+					style={tableWidthStyle}
+				>
+					{columns.map((column) => (
+						<span key={column.key} className={`${HEADER_LABEL_CLASS} ${cellClass(column)}`}>
+							{column.header}
+						</span>
+					))}
+				</div>
+
+				<div
+					style={tableWidthStyle}
+					onClickCapture={longPress.onClickCapture}
+					className={`${tableGutterClass} rounded-xl border border-border bg-card dark:border-white/[0.08] ${
+						scrollBody
+							? "relative min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+							: "relative overflow-hidden"
+					}`}
+				>
+					{showSkeleton ? (
+						Array.from({ length: 5 }, (_, i) => (
+							<div key={i} className={`${gridClass} ${ROW_CLASS}`}>
+								{columns.map((column) => (
+									<div key={column.key} className={cellClass(column)}>
+										<div className="h-3.5 w-3/4 max-w-[160px] animate-pulse rounded bg-hover dark:bg-white/10" />
+									</div>
 								))}
-								{groupTree.ungrouped.length > 0 && (
-									<DataTableTreeGroup
-										node={{
-											name: "Default",
-											path: "__ungrouped__",
-											depth: 0,
-											items: groupTree.ungrouped,
-											children: [],
-											count: groupTree.ungrouped.length,
-										}}
-										renderRow={renderRow}
-										storageKey={`${groupTree.storageKey}:__ungrouped__`}
-									/>
-								)}
-							</>
-						) : rows.flatMap((row, index) => {
-							const elements: ReactNode[] = [];
-							if (groupBy) {
-								const groupKey = groupBy.key(row);
-								const prevKey = index > 0 ? groupBy.key(rows[index - 1]) : null;
-								if (groupKey !== prevKey) {
-									elements.push(
-										<div
-											key={`group:${groupKey}`}
-											className="flex items-center border-b border-hairline bg-sidebar px-[18px] py-[9px] dark:border-white/5 dark:bg-white/[0.03]"
-										>
-											{groupBy.header(groupKey)}
-										</div>,
-									);
+							</div>
+						))
+					) : rows.length === 0 ? (
+						<div className="px-[18px] py-12 text-center text-[14px] font-medium text-faint dark:text-muted-foreground">
+							{emptyMessage}
+						</div>
+					) : (
+						<div
+							key={contentKey}
+							className={`animate-in fade-in duration-300 transition-opacity ${
+								isLoading
+									? "pointer-events-none opacity-40 delay-150"
+									: "opacity-100 delay-0"
+							}`}
+						>
+							{groupTree ? (
+								<>
+									{groupTree.groups.map((group) => (
+										<DataTableTreeGroup
+											key={group.path}
+											node={group}
+											renderRow={renderRow}
+											storageKey={`${groupTree.storageKey}:${group.path}`}
+										/>
+									))}
+									{groupTree.ungrouped.length > 0 && (
+										<DataTableTreeGroup
+											node={{
+												name: "Default",
+												path: "__ungrouped__",
+												depth: 0,
+												items: groupTree.ungrouped,
+												children: [],
+												count: groupTree.ungrouped.length,
+											}}
+											renderRow={renderRow}
+											storageKey={`${groupTree.storageKey}:__ungrouped__`}
+										/>
+									)}
+								</>
+							) : rows.flatMap((row, index) => {
+								const elements: ReactNode[] = [];
+								if (groupBy) {
+									const groupKey = groupBy.key(row);
+									const prevKey = index > 0 ? groupBy.key(rows[index - 1]) : null;
+									if (groupKey !== prevKey) {
+										elements.push(
+											<div
+												key={`group:${groupKey}`}
+												className="flex items-center border-b border-hairline bg-sidebar px-[18px] py-[9px] dark:border-white/5 dark:bg-white/[0.03]"
+											>
+												{groupBy.header(groupKey)}
+											</div>,
+										);
+									}
 								}
-							}
-							elements.push(renderRow(row));
-							return elements;
-						})}
-					</div>
-				)}
+								elements.push(renderRow(row));
+								return elements;
+							})}
+						</div>
+					)}
+				</div>
 			</div>
 
 			{pagination && pagination.total > 0 && (

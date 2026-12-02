@@ -1006,6 +1006,7 @@ const ChatPage = () => {
               <ConversationBody
                 key={threadId}
                 agentId={agentId}
+                projectId={projectId}
                 messages={transcript.messages}
                 runs={transcript.runs}
                 toolCalls={transcript.toolCalls}

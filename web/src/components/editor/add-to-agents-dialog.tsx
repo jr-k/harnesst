@@ -11,7 +11,6 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { Switch } from "@/components/ui/switch";
 import { AgentMultiPicker } from "@/components/editor/agent-multi-picker";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { audienceContains, type Audience } from "@/lib/audience";
@@ -26,22 +25,15 @@ import { canConfigureAgent, type Agent } from "@/types/agents";
 
 const COPY: Record<
 	AttachableResource,
-	{ noun: string; description: (name: string) => string }
+	{ description: (name: string) => string }
 > = {
 	mcpServer: {
-		noun: "MCP server",
 		description: (name) =>
 			`The agents you pick can use the tools of ${name}. You can change this later from each agent.`,
 	},
 	skill: {
-		noun: "skill",
 		description: (name) =>
 			`The agents you pick can follow ${name}. You can change this later from each agent.`,
-	},
-	subagent: {
-		noun: "subagent",
-		description: (name) =>
-			`The agents you pick can delegate tasks to ${name}. You can change this later from each agent.`,
 	},
 };
 
@@ -60,14 +52,6 @@ function isCandidate(
 	if (!audienceContains(agent, resource)) return false;
 	if (kind === "mcpServer") {
 		return !agent.mcpServers.some((server) => server.mcpServerId === resource.id);
-	}
-	if (kind === "subagent") {
-		// Graphs are one level deep: an agent used as a subagent cannot supervise.
-		return (
-			agent.id !== resource.id &&
-			!agent.isSubagent &&
-			!agent.subagents.some((subagent) => subagent.id === resource.id)
-		);
 	}
 	return true;
 }
@@ -96,7 +80,6 @@ export function AddToAgentsDialog({
 	const userId = useUserStore((state) => state.user?.id);
 
 	const [selectedIds, setSelectedIds] = useState<string[]>([]);
-	const [enabledByDefault, setEnabledByDefault] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [failures, setFailures] = useState<
 		{ agentId: string; name: string; message: string }[]
@@ -138,7 +121,7 @@ export function AddToAgentsDialog({
 		setFailures([]);
 		const results = await Promise.allSettled(
 			selectedIds.map((agentId) =>
-				attachToAgent(agentId, kind, resource.id, { enabledByDefault }),
+				attachToAgent(agentId, kind, resource.id, { enabledByDefault: false }),
 			),
 		);
 		const added = selectedIds.filter(
@@ -158,9 +141,6 @@ export function AddToAgentsDialog({
 
 		await Promise.allSettled([
 			...added.map((agentId) => refreshAgent(agentId)),
-			...(kind === "subagent" && added.length > 0
-				? [refreshAgent(resource.id)]
-				: []),
 			...(kind === "skill" && added.length > 0 ? [fetchSkills(true)] : []),
 		]);
 		setIsSubmitting(false);
@@ -206,23 +186,6 @@ export function AddToAgentsDialog({
 								setFailures([]);
 							}}
 							disabled={isSubmitting}
-						/>
-					</div>
-
-					<div className="flex items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-3">
-						<div className="min-w-0 flex-1">
-							<p className="text-[12.5px] font-semibold text-foreground">
-								New conversations
-							</p>
-							<p className="mt-0.5 text-[11.5px] text-muted-foreground">
-								Enable this {copy.noun} by default in new conversations
-							</p>
-						</div>
-						<Switch
-							checked={enabledByDefault}
-							disabled={isSubmitting}
-							onCheckedChange={setEnabledByDefault}
-							aria-label={`Enable ${resource.name} by default in new conversations`}
 						/>
 					</div>
 

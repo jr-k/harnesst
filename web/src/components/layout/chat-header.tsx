@@ -1150,7 +1150,7 @@ function HeaderBar({
 
 /**
  * Desktop counterpart of `ChatHeader`, laid out in the window title bar
- * beside the tabs: conversation actions, the agent (or trigger), the model
+ * above the tabs: conversation actions, the agent (or trigger), the model
  * and the page's own actions.
  */
 export function ChatTitleBarActions() {
@@ -1166,12 +1166,12 @@ export function ChatTitleBarActions() {
 	const { openAgentEditor, forbiddenOpen, setForbiddenOpen } =
 		useOpenAgentEditor();
 	const chipClass =
-		"hidden h-[30px] min-w-0 max-w-52 shrink cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card pl-1 pr-3 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 xl:flex dark:bg-white/5";
+		"hidden h-[30px] min-w-0 max-w-52 shrink cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card pl-1 pr-3 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 lg:flex dark:bg-white/5";
 
 	return (
-		<div className="flex min-w-0 shrink-0 items-center gap-1.5">
+		<div className="flex min-w-0 flex-1 items-center gap-1.5">
 			<HeaderLeadingActionsSlot />
-			<span className="hidden xl:contents">
+			<span className="hidden lg:contents">
 				<ProjectCrumb standalone />
 			</span>
 			{triggerName ? (
@@ -1212,8 +1212,10 @@ export function ChatTitleBarActions() {
 					</HeaderTip>
 				)
 			)}
-			<ModelCostPill />
-			<HeaderActionsSlot />
+			<div className="ml-auto flex shrink-0 items-center gap-1.5">
+				<ModelCostPill />
+				<HeaderActionsSlot />
+			</div>
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}

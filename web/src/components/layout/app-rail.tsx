@@ -29,6 +29,7 @@ import { UserAvatar } from "@/components/ui/user-avatar";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { isDesktop } from "@/lib/desktop";
+import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
 import { threadTabHref } from "@/lib/thread-tabs";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -213,7 +214,9 @@ export function AppRail() {
 		const store = useAgentsStore.getState();
 		if (!store.isInitialized) await store.fetchAgents().catch(() => undefined);
 		const { agents } = useAgentsStore.getState();
-		const agent = agents.find((candidate) => candidate.isDefault) ?? agents.at(0);
+		const agent =
+			(await pickNewConversationAgent(agents, user?.newConversationAgent)) ??
+			agents.at(0);
 		if (agent) {
 			navigateTo(`/agents/${agent.id}/chat`);
 			return;

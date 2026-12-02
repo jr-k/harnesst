@@ -4,7 +4,7 @@
  */
 import { api } from "@/lib/api/client";
 import type { Paginated } from "@/types/api";
-import type { CurrentUser } from "@/types/auth";
+import type { CurrentUser, NewConversationAgent } from "@/types/auth";
 import type { ThreadTab } from "@/types/thread-tabs";
 import type {
 	InstanceUser,
@@ -142,6 +142,26 @@ export async function updateNotificationsEnabled(
 		{ enabled },
 	);
 	return response.data.enabled;
+}
+
+export async function updateNewConversationAgent(
+	agent: NewConversationAgent,
+): Promise<NewConversationAgent> {
+	const response = await api.put<{ agent: NewConversationAgent }>(
+		"/users/me/new-conversation-agent",
+		{ agent },
+	);
+	return response.data.agent;
+}
+
+export async function updateComputerApprovals(
+	autoApprove: boolean,
+): Promise<boolean> {
+	const response = await api.put<{ autoApprove: boolean }>(
+		"/users/me/computer-approvals",
+		{ autoApprove },
+	);
+	return response.data.autoApprove;
 }
 
 export async function changePassword(payload: {

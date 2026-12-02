@@ -1,7 +1,8 @@
+from urllib.parse import urlencode
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Header, Query, UploadFile
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.mcp_servers.service import (
@@ -9,7 +10,9 @@ from app.agents.mcp_servers.service import (
     get_agent_mcp_server_service,
 )
 from app.auth.dependencies import get_current_user, require_admin
+from app.auth.settings import auth_settings
 from app.database import get_db
+from app.exceptions import DomainError
 from app.mcp.client.auth import (
     build_oauth_client_metadata_document,
     oauth_callback_url,
@@ -326,17 +329,39 @@ async def revoke_mcp_server_connection(
     return await service.delete_connection(server_id, user_id)
 
 
+def _oauth_result_redirect(query: dict[str, str]) -> RedirectResponse:
+    frontend_url = auth_settings.FRONTEND_URL.rstrip("/")
+    response = RedirectResponse(
+        url=f"{frontend_url}/mcp/connected?{urlencode(query)}",
+        status_code=302,
+    )
+    _secure_oauth_response(response)
+    return response
+
+
 @router.get("/oauth/callback")
 async def oauth_callback(
-    response: Response,
-    code: str = Query(..., description="Authorization code from OAuth provider"),
-    state: str = Query(..., description="State parameter from OAuth provider"),
+    code: str | None = Query(
+        None, description="Authorization code from OAuth provider"
+    ),
+    state: str | None = Query(None, description="State parameter from OAuth provider"),
+    error: str | None = Query(None, description="Error returned by the OAuth provider"),
     current_user: UserDB = Depends(get_current_user),
     service: MCPServerService = Depends(get_mcp_server_service),
-):
-    _secure_oauth_response(response)
-    result = await service.handle_oauth_callback(code, state, current_user.id)
-    return result
+) -> RedirectResponse:
+    """Lands the provider's redirect in the authorization popup, so failures are
+    turned into the result page instead of a JSON error body."""
+    if not state:
+        return _oauth_result_redirect(
+            {"error": "The authorization response is incomplete. Try again."}
+        )
+    try:
+        result = await service.handle_oauth_callback(
+            code, state, current_user.id, provider_error=error is not None
+        )
+    except DomainError as exc:
+        return _oauth_result_redirect({"error": exc.detail})
+    return _oauth_result_redirect({"server": result["server_name"]})
 
 
 @router.post(

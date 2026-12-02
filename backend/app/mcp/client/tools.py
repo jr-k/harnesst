@@ -46,6 +46,10 @@ _MAX_INLINE_TEXT_BYTES = 200_000
 _VALID_PROPERTY_KEY = re.compile(r"^[a-zA-Z0-9_.-]{1,64}$")
 _INVALID_PROPERTY_KEY_CHARS = re.compile(r"[^a-zA-Z0-9_.-]+")
 _MAX_PROPERTY_KEY_LENGTH = 64
+# Keyword arguments LangChain's tool runner fills in itself: `BaseTool.arun`
+# overwrites them and `StructuredTool._arun` captures them, so a top-level
+# argument with one of these names never reaches the MCP server.
+_RUNNER_ARGUMENT_KEYS = frozenset({"config", "run_manager"})
 # Longest first, so `<=` is not read as `<` followed by `=`.
 _PROPERTY_KEY_OPERATORS = (
     ("<=", "_lte"),
@@ -147,14 +151,15 @@ def _property_key_candidate(key: str) -> str:
 
 
 def sanitize_mcp_property_keys(tool: BaseTool) -> tuple[str, ...]:
-    """Rename schema property keys that providers reject, and map the model's
-    arguments back to the server's names on every call.
+    """Rename schema property keys that providers or LangChain cannot carry,
+    and map the model's arguments back to the server's names on every call.
 
     Anthropic rejects the *whole request* when one property key falls outside
     ``^[a-zA-Z0-9_.-]{1,64}$``, so a single tool would take every tool of the
-    agent down with it. Renamed keys are unique across the whole schema, which
-    lets the argument rewrite work by key alone at any depth. Returns the
-    original keys that were renamed.
+    agent down with it. Top-level ``config`` and ``run_manager`` are silently
+    dropped by LangChain before the call. Renamed keys are unique across the
+    whole schema, which lets the argument rewrite work by key alone at any
+    depth. Returns the original keys that were renamed.
     """
     schema = getattr(tool, "args_schema", None)
     if not isinstance(schema, dict):
@@ -192,7 +197,12 @@ def sanitize_mcp_property_keys(tool: BaseTool) -> tuple[str, ...]:
         originals[unique] = key
         return unique
 
-    def visit(value: Any) -> None:
+    def keeps(key: str, *, root: bool) -> bool:
+        if root and key in _RUNNER_ARGUMENT_KEYS:
+            return False
+        return bool(_VALID_PROPERTY_KEY.match(key))
+
+    def visit(value: Any, *, root: bool = False) -> None:
         if isinstance(value, list):
             for item in value:
                 visit(item)
@@ -200,13 +210,13 @@ def sanitize_mcp_property_keys(tool: BaseTool) -> tuple[str, ...]:
         if not isinstance(value, dict):
             return
         properties = value.get("properties")
-        if isinstance(properties, dict) and any(
-            not _VALID_PROPERTY_KEY.match(key) for key in properties
+        if isinstance(properties, dict) and not all(
+            keeps(key, root=root) for key in properties
         ):
             mapping: dict[str, str] = {}
             rebuilt: dict[str, Any] = {}
             for key, subschema in properties.items():
-                if _VALID_PROPERTY_KEY.match(key):
+                if keeps(key, root=root):
                     rebuilt[key] = subschema
                     continue
                 new_key = mapping[key] = renamed(key)
@@ -233,7 +243,7 @@ def sanitize_mcp_property_keys(tool: BaseTool) -> tuple[str, ...]:
             else:
                 visit(child)
 
-    visit(schema)
+    visit(schema, root=True)
     if not originals:
         return ()
 

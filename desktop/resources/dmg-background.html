@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Source of dmg-background.tiff. Rebuild with: node tools/render-dmg-background.mjs
+     Finder draws the item labels black in light mode and white in dark mode, so the
+     band under the labels (y 265 to 290) must stay around framboise, luminance ~0.19. -->
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 660px; height: 380px; overflow: hidden; }
+  svg { display: block; }
+  .title { font: 600 26px "Inter Tight", Inter, sans-serif; letter-spacing: -0.02em; fill: #14130E; }
+  .lead { font: 500 13.5px Inter, sans-serif; fill: rgba(20, 19, 14, 0.72); }
+</style></head>
+<body>
+<svg width="660" height="380" viewBox="0 0 660 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#E9A35A"/>
+      <stop offset="0.24" stop-color="#E38F57"/>
+      <stop offset="0.46" stop-color="#DC6C5A"/>
+      <stop offset="0.62" stop-color="#D65768"/>
+      <stop offset="0.76" stop-color="#C94D70"/>
+      <stop offset="1" stop-color="#A63B62"/>
+    </linearGradient>
+    <linearGradient id="fadeMask" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="250">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="upper"><rect width="660" height="380" fill="url(#fadeMask)"/></mask>
+  </defs>
+  <rect width="660" height="380" fill="url(#sky)"/>
+  <g mask="url(#upper)">
+    <g transform="translate(330 -30) scale(11) translate(-32 -8) translate(32 32) skewX(-12) translate(-32 -32)">
+      <polygon points="8,8 24,8 30,27 32,27 32,32" fill="#fff" fill-opacity="0.16"/>
+      <polygon points="8,8 32,32 8,32" fill="#fff" fill-opacity="0.07"/>
+      <polygon points="32,27 34,27 40,8 56,8 32,32" fill="#fff" fill-opacity="0.09"/>
+      <polygon points="56,8 56,32 32,32" fill="#000" fill-opacity="0.04"/>
+      <polygon points="32,32 56,32 56,56" fill="#000" fill-opacity="0.07"/>
+      <polygon points="32,32 56,56 40,56 34,37 32,37" fill="#000" fill-opacity="0.04"/>
+      <polygon points="32,32 32,37 30,37 24,56 8,56" fill="#000" fill-opacity="0.02"/>
+      <polygon points="8,32 32,32 8,56" fill="#fff" fill-opacity="0.03"/>
+    </g>
+  </g>
+  <text class="title" x="330" y="66" text-anchor="middle">Install Harnesst</text>
+  <text class="lead" x="330" y="92" text-anchor="middle">Drag Harnesst onto the Applications folder</text>
+  <g fill="none" stroke="#FAF6EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M258 215 H394" stroke-dasharray="7 9"/>
+    <path d="M388 204 L400 215 L388 226"/>
+  </g>
+</svg>
+</body></html>

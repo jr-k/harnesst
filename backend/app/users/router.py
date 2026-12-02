@@ -16,8 +16,10 @@ from app.pagination import Page, PageParams
 from app.users.models import UserDB, WorkspaceRole
 from app.users.schemas import (
     BackupCodesResponse,
+    ComputerApprovalPreference,
     CurrentUserResponse,
     InstanceUserResponse,
+    NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
     PreferencesOnboardingPatch,
@@ -180,6 +182,26 @@ async def update_notifications(
 ) -> NotificationPreference:
     user = await service.update_notifications(current_user, data)
     return NotificationPreference(enabled=user.notifications_enabled)
+
+
+@router.put("/me/new-conversation-agent", response_model=NewConversationAgentPreference)
+async def update_new_conversation_agent(
+    data: NewConversationAgentPreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> NewConversationAgentPreference:
+    user = await service.update_new_conversation_agent(current_user, data)
+    return NewConversationAgentPreference(agent=user.new_conversation_agent)
+
+
+@router.put("/me/computer-approvals", response_model=ComputerApprovalPreference)
+async def update_computer_approvals(
+    data: ComputerApprovalPreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> ComputerApprovalPreference:
+    user = await service.update_computer_approvals(current_user, data)
+    return ComputerApprovalPreference(auto_approve=user.auto_approve_computer_tools)
 
 
 @router.put("/me/timezone", response_model=TimezonePreference)

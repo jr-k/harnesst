@@ -12,6 +12,11 @@ import {
 	STREAMDOWN_PLUGINS,
 	STREAMDOWN_SHIKI_THEME,
 } from "@/lib/streamdown";
+import {
+	InternalMessageLink,
+	isInternalHref,
+	useContextFileRemarkPlugins,
+} from "@/components/ai-elements/context-file-links";
 import { MarkdownTable } from "@/components/ai-elements/markdown-table";
 import { useConfirmExternalLinks } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
@@ -130,7 +135,15 @@ export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
 type MessageLinkProps = ComponentProps<"a"> & ExtraProps;
 
-function MessageLink({
+function MessageLink(props: MessageLinkProps) {
+	return isInternalHref(props.href) ? (
+		<InternalMessageLink {...props} href={props.href} />
+	) : (
+		<ExternalMessageLink {...props} />
+	);
+}
+
+function ExternalMessageLink({
 	children,
 	className,
 	href,
@@ -238,6 +251,7 @@ export const MessageResponse = memo(
 		...props
 	}: MessageResponseProps) => {
 		const confirmExternalLinks = useConfirmExternalLinks();
+		const remarkPlugins = useContextFileRemarkPlugins();
 
 		return (
 			<Streamdown
@@ -247,6 +261,7 @@ export const MessageResponse = memo(
 				)}
 				components={{ table: MarkdownTable, ...components, a: MessageLink }}
 				plugins={STREAMDOWN_PLUGINS}
+				remarkPlugins={remarkPlugins}
 				shikiTheme={STREAMDOWN_SHIKI_THEME}
 				linkSafety={{
 					...linkSafety,

@@ -68,6 +68,7 @@ import { useAppearanceStore } from "@/stores/appearance-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
+import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { useActiveRunThreadIds } from "@/hooks/use-active-runs";
 import { useRowSelection } from "@/hooks/use-row-selection";
@@ -630,13 +631,18 @@ export function AppSidebar() {
 							<TooltipTrigger asChild>
 								<button
 									type="button"
+									// Keep the composer focused when it is already the new conversation.
+									onMouseDown={(event) => {
+										event.preventDefault();
+									}}
 									onClick={() => {
-										if (agents.length > 0) {
-											const lastAgent = threads[0]
-												? agents.find((a) => a.id === threads[0].agentId)
-												: undefined;
-											navigateTo(`/agents/${(lastAgent ?? agents[0]).id}/chat`);
-										}
+										void pickNewConversationAgent(
+											agents,
+											user?.newConversationAgent,
+										).then((agent) => {
+											const target = agent ?? agents.at(0);
+											if (target) navigateTo(`/agents/${target.id}/chat`);
+										});
 									}}
 									disabled={agents.length === 0}
 									aria-label="New conversation"

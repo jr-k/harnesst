@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import * as authApi from "@/lib/api/resources/auth";
 import * as usersApi from "@/lib/api/resources/users";
-import type { CurrentUser } from "@/types/auth";
+import type { CurrentUser, NewConversationAgent } from "@/types/auth";
 
 interface UserStore {
 	user: CurrentUser | null;
@@ -12,6 +12,8 @@ interface UserStore {
 	setUser: (user: CurrentUser) => void;
 	setNotificationsEnabled: (enabled: boolean) => Promise<void>;
 	refreshNotifications: () => Promise<void>;
+	setNewConversationAgent: (agent: NewConversationAgent) => Promise<void>;
+	setAutoApproveComputerTools: (autoApprove: boolean) => Promise<void>;
 	logout: () => Promise<void>;
 	clearUser: () => void;
 }
@@ -98,6 +100,37 @@ export const useUserStore = create<UserStore>((set, get) => {
 				if (request === notificationsRequest) {
 					set({ notificationsSaving: false });
 				}
+			}
+		},
+
+		setNewConversationAgent: async (agent) => {
+			const user = get().user;
+			if (user === null || user.newConversationAgent === agent) return;
+			const previous = user.newConversationAgent;
+			const apply = (value: NewConversationAgent) => {
+				const current = get().user;
+				if (current?.id === user.id) {
+					set({ user: { ...current, newConversationAgent: value } });
+				}
+			};
+			apply(agent);
+			try {
+				apply(await usersApi.updateNewConversationAgent(agent));
+			} catch (error) {
+				apply(previous);
+				throw error;
+			}
+		},
+
+		// Not optimistic: pending approvals auto-approve once this flips, and the
+		// resumed run must already find the preference saved.
+		setAutoApproveComputerTools: async (autoApprove) => {
+			const user = get().user;
+			if (user === null) return;
+			const saved = await usersApi.updateComputerApprovals(autoApprove);
+			const current = get().user;
+			if (current?.id === user.id) {
+				set({ user: { ...current, autoApproveComputerTools: saved } });
 			}
 		},
 

@@ -79,8 +79,15 @@ export async function resetPassword(
 	await api.post("/auth/password/reset", { token, password });
 }
 
-export async function getCurrentUser(): Promise<CurrentUser> {
-	const response = await api.get<CurrentUser>("/auth/me");
+/** `cookie` forwards the session from a server component. */
+export async function getCurrentUser(
+	options: { cookie?: string } = {},
+): Promise<CurrentUser> {
+	const response = options.cookie
+		? await api.get<CurrentUser>("/auth/me", {
+				headers: { Cookie: options.cookie },
+			})
+		: await api.get<CurrentUser>("/auth/me");
 	return response.data;
 }
 

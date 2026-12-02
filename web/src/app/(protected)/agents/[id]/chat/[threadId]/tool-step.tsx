@@ -2,8 +2,17 @@
 
 import { memo, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
-import { BanIcon, Globe2, Loader2, Monitor, XCircleIcon } from "lucide-react";
+import {
+  BanIcon,
+  Globe2,
+  Loader2,
+  Monitor,
+  Settings2,
+  XCircleIcon,
+} from "lucide-react";
+import { toast } from "sonner";
 import { parseToolPayload } from "@langchain/langgraph-sdk/stream";
 import {
   ChainStep,
@@ -19,6 +28,8 @@ import {
 import { cn } from "@/lib/utils";
 import { isDesktop } from "@/lib/desktop";
 import { fetchThreadMessage } from "@/lib/api/thread-messages";
+import { getApiErrorMessage } from "@/lib/api/errors";
+import { useUserStore } from "@/stores/user-store";
 import { mcpServerImageUrl } from "@/lib/api/resources/mcp-servers";
 import { sandboxImageUrl } from "@/lib/api/resources/sandboxes";
 import { SANDBOX_PROVIDER_ICONS } from "@/lib/sandbox-providers";
@@ -158,6 +169,43 @@ export const ToolStep = memo(function ToolStep({
   const showResult =
     state === "rejected" || state === "error" || tc.output !== undefined;
   const showApproval = awaiting && approval != null;
+  const isComputer = iconKind === "computer";
+  const autoApproveComputer = useUserStore(
+    (s) => s.user?.autoApproveComputerTools ?? false,
+  );
+  const setAutoApproveComputer = useUserStore(
+    (s) => s.setAutoApproveComputerTools,
+  );
+  const [allowingAll, setAllowingAll] = useState(false);
+  const stepApproval =
+    approval && allowingAll ? { ...approval, disabled: true } : approval;
+
+  // Calls that paused before Computer actions were allowed still need a
+  // decision; give it for the user once they are.
+  const onDecide = approval?.onDecide;
+  const autoApprove =
+    showApproval &&
+    isComputer &&
+    autoApproveComputer &&
+    approval.decided == null &&
+    !approval.disabled;
+  useEffect(() => {
+    if (autoApprove) onDecide?.("approve");
+  }, [autoApprove, onDecide]);
+
+  const allowAllComputer = () => {
+    setAllowingAll(true);
+    setAutoApproveComputer(true)
+      .catch((err: unknown) => {
+        toast.error(
+          getApiErrorMessage(err, "Could not allow all Computer actions."),
+        );
+        approval?.onDecide("approve");
+      })
+      .finally(() => {
+        setAllowingAll(false);
+      });
+  };
   const hasDetails =
     tc.args !== undefined || showResult || showApproval || input != null;
 
@@ -219,22 +267,43 @@ export const ToolStep = memo(function ToolStep({
               </StepSection>
             )
           )}
-          {showApproval && (
-            <div className="flex items-center gap-2 pt-1">
+          {showApproval && stepApproval && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <ApprovalButton
-                approval={approval}
+                approval={stepApproval}
                 decision="approve"
                 className="bg-foreground text-background transition-opacity hover:opacity-90"
               >
                 Approve
               </ApprovalButton>
               <ApprovalButton
-                approval={approval}
+                approval={stepApproval}
                 decision="reject"
                 className="border border-input bg-card text-foreground transition-colors hover:border-border-hover"
               >
                 Deny
               </ApprovalButton>
+              {isComputer && (
+                <>
+                  <button
+                    type="button"
+                    disabled={
+                      stepApproval.decided != null || stepApproval.disabled
+                    }
+                    onClick={allowAllComputer}
+                    className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {allowingAll ? "Allowing…" : "Allow all Computer actions"}
+                  </button>
+                  <Link
+                    href="/settings?tab=profile&section=computer"
+                    className="ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] font-medium text-meta transition-colors hover:text-foreground dark:text-panel-dim dark:hover:text-panel-body"
+                  >
+                    <Settings2 className="size-3" />
+                    Approval settings
+                  </Link>
+                </>
+              )}
             </div>
           )}
           {input}

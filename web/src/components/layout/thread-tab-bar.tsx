@@ -465,8 +465,7 @@ export function ThreadTabBar() {
 				?.scrollIntoView({ block: "nearest", inline: "nearest" });
 		};
 		reveal();
-		// The strip narrows once the chat actions beside it load; keep the
-		// active tab in view when it does.
+		// Keep the active tab in view when the strip is resized.
 		const strip = stripRef.current;
 		if (!strip) return;
 		const observer = new ResizeObserver(reveal);
@@ -612,6 +611,10 @@ export function ThreadTabBar() {
 					href={`/agents/${encodeURIComponent(newChatAgentId)}/chat`}
 					aria-label="New conversation"
 					title="New conversation"
+					// Keep the composer focused when it is already the new conversation.
+					onMouseDown={(event) => {
+						event.preventDefault();
+					}}
 					className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-chrome-muted outline-none transition-colors hover:bg-chrome-accent hover:text-chrome-foreground focus-visible:ring-2 focus-visible:ring-ring"
 				>
 					<Plus className="size-4" />

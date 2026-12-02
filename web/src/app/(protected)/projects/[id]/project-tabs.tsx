@@ -236,6 +236,7 @@ export function ProjectTabs({
 	detail,
 	tab,
 	onTabChange,
+	contextFileId,
 	leading,
 	trailing,
 	explorer,
@@ -243,6 +244,8 @@ export function ProjectTabs({
 	detail: ProjectDetail;
 	tab: ProjectTab;
 	onTabChange: (tab: ProjectTab) => void;
+	/** Context file to open, from the `file` query parameter. */
+	contextFileId: string | null;
 	/** Project identity, left of the tabs in the window toolbar. */
 	leading?: ReactNode;
 	/** Window actions, right of the tabs. */
@@ -326,6 +329,7 @@ export function ProjectTabs({
 				<ContextPanel
 					detail={detail}
 					active={tab === "context"}
+					requestedFileId={contextFileId}
 					onDirtyChange={setContextDirty}
 				/>,
 			)}

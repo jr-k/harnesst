@@ -1,5 +1,8 @@
 import type { WorkspaceRole } from "@/types/users";
 
+/** Which agent a new conversation opens with. */
+export type NewConversationAgent = "default" | "last_used";
+
 /** `GET /auth/me`. */
 export interface CurrentUser {
 	id: string;
@@ -20,6 +23,9 @@ export interface CurrentUser {
 	twoFactorRequired: boolean;
 	preferencesOnboardingVersion: number;
 	notificationsEnabled: boolean;
+	newConversationAgent: NewConversationAgent;
+	/** Desktop only: Computer actions run without asking for approval. */
+	autoApproveComputerTools: boolean;
 	timezone: string | null;
 	supervision: {
 		actorId: string;

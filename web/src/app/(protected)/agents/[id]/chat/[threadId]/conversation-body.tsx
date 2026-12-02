@@ -38,6 +38,7 @@ import {
   MessageContent,
   MessageResponse,
 } from "@/components/ai-elements/message";
+import { ContextFileLinksProvider } from "@/components/ai-elements/context-file-links";
 import { Loader } from "@/components/ai-elements/loader";
 import { RefusalNotice } from "@/components/ai-elements/refusal";
 import {
@@ -117,6 +118,8 @@ import { ElicitationForm } from "./elicitation-form";
 
 export type ConversationBodyProps = {
   agentId: string;
+  /** The thread's project: mentions of its context files become links. */
+  projectId: string | null;
   /** Throttled `stream.messages` (or the hydrated history when idle). */
   messages: BaseMessage[];
   /** Durable run history used to display each prompt's response time. */
@@ -182,6 +185,7 @@ function userTurnKey(message: BaseMessage, index: number) {
  */
 export const ConversationBody = memo(function ConversationBody({
   agentId,
+  projectId,
   messages,
   runs,
   toolCalls,
@@ -324,7 +328,7 @@ export const ConversationBody = memo(function ConversationBody({
       : -1;
 
   return (
-    <>
+    <ContextFileLinksProvider projectId={projectId}>
       {messages.map((message, index) => {
         const key = message.id ?? index;
         if (isHumanMessage(message)) {
@@ -482,7 +486,7 @@ export const ConversationBody = memo(function ConversationBody({
       {showThinking && pendingUserIndex < 0 && optimisticPrompt == null && (
         <ChainThinking />
       )}
-    </>
+    </ContextFileLinksProvider>
   );
 });
 

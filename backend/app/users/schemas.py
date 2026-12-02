@@ -4,7 +4,7 @@ from uuid import UUID
 from pydantic import Field as PydanticField, field_validator
 from sqlmodel import Field, SQLModel
 
-from app.users.models import OAuthAccountBase, WorkspaceRole
+from app.users.models import NewConversationAgent, OAuthAccountBase, WorkspaceRole
 
 
 class UserCreate(SQLModel):
@@ -96,6 +96,8 @@ class CurrentUserResponse(UserResponse):
     two_factor_required: bool = False
     preferences_onboarding_version: int = 0
     notifications_enabled: bool = True
+    new_conversation_agent: NewConversationAgent = NewConversationAgent.default
+    auto_approve_computer_tools: bool = False
     timezone: str | None = None
     supervision: SupervisionInfo | None = None
 
@@ -144,6 +146,14 @@ class ThreadTabs(SQLModel):
 
 class NotificationPreference(SQLModel):
     enabled: bool
+
+
+class NewConversationAgentPreference(SQLModel):
+    agent: NewConversationAgent
+
+
+class ComputerApprovalPreference(SQLModel):
+    auto_approve: bool
 
 
 class TimezonePreference(SQLModel):

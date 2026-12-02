@@ -46,8 +46,9 @@ mac:
 
 dmg:
   writeUpdateInfo: false
-  # 660x380 @1x + @2x (tiffutil -cathidpicheck). The icon slots, the arrow and
-  # the label plates are drawn for these exact positions and icon size.
+  # 660x380 @1x + @2x, rendered from resources/dmg-background.html by
+  # tools/render-dmg-background.mjs. The arrow and the label band are drawn for
+  # these exact positions and icon size.
   background: resources/dmg-background.tiff
   iconSize: 96
   iconTextSize: 13

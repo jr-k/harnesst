@@ -38,8 +38,10 @@ from app.users.models import UserDB, UserImageDB, UserTwoFactorDB, WorkspaceRole
 from app.users.repository import UserRepository
 from app.users.schemas import (
     BackupCodesResponse,
+    ComputerApprovalPreference,
     InstanceUserMembershipResponse,
     InstanceUserResponse,
+    NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
     PreferencesOnboardingPatch,
@@ -166,6 +168,24 @@ class UserService(BaseService[UserDB, UserRepository]):
                 kind=WorkspaceEventKind.notifications,
                 target_user_id=user.id,
             )
+        return user
+
+    async def update_new_conversation_agent(
+        self, user: UserDB, data: NewConversationAgentPreference
+    ) -> UserDB:
+        user.new_conversation_agent = data.agent
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def update_computer_approvals(
+        self, user: UserDB, data: ComputerApprovalPreference
+    ) -> UserDB:
+        user.auto_approve_computer_tools = data.auto_approve
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
         return user
 
     async def update_timezone(self, user: UserDB, data: TimezonePreference) -> UserDB:

@@ -59,9 +59,9 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 			{isChat ? (
 				<main className="relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden bg-background md:h-full">
 					<SupervisionBanner />
-					{/* Desktop shows the tabs and the header in the title bar. */}
+					{/* Desktop shows the tabs in the title bar. */}
 					{isMobile && <ThreadTabBar />}
-					{isMobile && <ChatHeader />}
+					<ChatHeader />
 					<div className="flex flex-1 flex-col min-h-0 overflow-hidden">
 						{children}
 					</div>
