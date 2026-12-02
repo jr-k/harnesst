@@ -24,6 +24,8 @@ from app.notifications.schemas import (
     WebPushSubscriptionUpsert,
 )
 from app.notifications.settings import web_push_settings
+from app.realtime.schemas import WorkspaceEventKind
+from app.realtime.service import stage_workspace_event
 from app.runtime.checkpoints import checkpoint_thread_id
 from app.runtime.hitl import load_interrupt_scope, pending_approval_requests
 from app.runtime.protocol.events import is_elicitation
@@ -168,7 +170,7 @@ async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
     )
 
 
-async def stage_run_web_push_deliveries(
+async def stage_run_notifications(
     db: AsyncSession,
     *,
     run_id: str,
@@ -176,8 +178,9 @@ async def stage_run_web_push_deliveries(
     user_id: UUID,
     thread: ThreadDB,
 ) -> None:
-    if not web_push_settings.enabled:
-        return
+    """Notify the user that a run ended: a Web Push delivery per subscribed
+    browser, and a realtime event the desktop app shows natively (Electron
+    has no push service behind its service workers)."""
     copy = {
         "success": (
             "Response ready",
@@ -244,8 +247,17 @@ async def stage_run_web_push_deliveries(
             "/api/backend/appearance/notification-badge/"
             f"{appearance.notification_badge_revision}"
         )
-    await WebPushDeliveryRepository(db).enqueue_for_user(
-        user_id=user_id,
-        run_id=run_id,
+    await stage_workspace_event(
+        db,
+        workspace_id=thread.workspace_id,
+        kind=WorkspaceEventKind.system_notification,
+        target_user_id=user_id,
+        thread_id=thread.id,
         payload=payload,
     )
+    if web_push_settings.enabled:
+        await WebPushDeliveryRepository(db).enqueue_for_user(
+            user_id=user_id,
+            run_id=run_id,
+            payload=payload,
+        )

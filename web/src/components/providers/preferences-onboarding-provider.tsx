@@ -24,8 +24,8 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { useDesktopShell } from "@/hooks/use-desktop-shell";
 import * as usersApi from "@/lib/api/resources/users";
-import { isDesktop } from "@/lib/desktop";
 import {
 	setConfirmExternalLinks,
 	setResponseSoundEnabled,
@@ -79,6 +79,7 @@ export function PreferencesOnboardingProvider({
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const confirmExternalLinks = useConfirmExternalLinks();
 	const responseSoundEnabled = useResponseSoundEnabled();
+	const desktopShell = useDesktopShell();
 	const webPushState = useWebPushStore((state) => state.state);
 	const webPushError = useWebPushStore((state) => state.error);
 	const enableWebPush = useWebPushStore((state) => state.enable);
@@ -140,7 +141,7 @@ export function PreferencesOnboardingProvider({
 
 	// Electron has no push service behind its service workers.
 	const steps: OnboardingStep[] = [
-		...(isDesktop ? [] : [notificationsStep]),
+		...(desktopShell ? [] : [notificationsStep]),
 		{
 			title: "Response sound",
 			description:
@@ -207,7 +208,7 @@ export function PreferencesOnboardingProvider({
 					<DialogHeader className="border-b border-border px-5 py-4 pr-14 dark:border-white/10 sm:px-6">
 						<DialogTitle>Set up your experience</DialogTitle>
 						<DialogDescription className="mt-0.5">
-							{isDesktop ? "Two" : "Three"} quick choices to make {appName} work
+							{desktopShell ? "Two" : "Three"} quick choices to make {appName} work
 							the way you prefer.
 						</DialogDescription>
 					</DialogHeader>

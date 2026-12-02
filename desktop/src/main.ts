@@ -29,6 +29,7 @@ let stack: LocalStack | null = null;
 let appOrigin: string | null = null;
 let state: LauncherState = { view: "choose" };
 let quitting = false;
+let appQuitting = false;
 let lastSessionRestore = 0;
 
 const isMac = process.platform === "darwin";
@@ -103,6 +104,7 @@ function createAppWindow(mode: Mode): BrowserWindow {
 		show: false,
 		webPreferences: {
 			partition: `persist:${mode}`,
+			preload: preloadPath,
 			contextIsolation: true,
 			sandbox: true,
 			nodeIntegration: false,
@@ -116,6 +118,14 @@ function createAppWindow(mode: Mode): BrowserWindow {
 			if (new URL(url).pathname === "/auth") void restoreLocalSession(win, url);
 		});
 	}
+	// macOS keeps the app running without windows: hide instead, so the page
+	// stays connected and its notifications keep coming.
+	win.on("close", (event) => {
+		if (isMac && !appQuitting) {
+			event.preventDefault();
+			win.hide();
+		}
+	});
 	win.on("closed", () => {
 		if (appWindow === win) appWindow = null;
 	});
@@ -307,10 +317,14 @@ function buildMenu(): void {
 if (!app.requestSingleInstanceLock()) {
 	app.quit();
 } else {
+	// Windows attributes notifications to the Start menu shortcut with this id
+	// (the installer's appId); without it they show up as Electron's.
+	if (process.platform === "win32") app.setAppUserModelId("app.harnesst.desktop");
 	app.on("second-instance", () => {
 		const win = appWindow ?? launcher;
 		if (!win) return;
 		if (win.isMinimized()) win.restore();
+		win.show();
 		win.focus();
 	});
 
@@ -319,6 +333,10 @@ if (!app.requestSingleInstanceLock()) {
 	});
 
 	app.on("activate", () => {
+		if (appWindow && !appWindow.isVisible()) {
+			appWindow.show();
+			return;
+		}
 		if (BrowserWindow.getAllWindows().length > 0) return;
 		if (stack && appOrigin) {
 			const win = createAppWindow("local");
@@ -331,6 +349,7 @@ if (!app.requestSingleInstanceLock()) {
 	// Stop the local stack before exiting: the backend writes its final Redis
 	// snapshot on the way out, and PostgreSQL shuts down cleanly.
 	app.on("before-quit", (event) => {
+		appQuitting = true;
 		if (quitting || !stack) return;
 		event.preventDefault();
 		quitting = true;

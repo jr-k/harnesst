@@ -22,6 +22,7 @@ import { ImageUpload } from "@/components/ui/image-upload";
 import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
+import { useDesktopShell } from "@/hooks/use-desktop-shell";
 import { isDesktop } from "@/lib/desktop";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import * as usersApi from "@/lib/api/resources/users";
@@ -1168,6 +1169,7 @@ function PreferencesCard() {
 	const enableWebPush = useWebPushStore((state) => state.enable);
 	const disableWebPush = useWebPushStore((state) => state.disable);
 	const accountNotifications = useAccountNotifications();
+	const desktopShell = useDesktopShell();
 	const [onboardingResetting, setOnboardingResetting] = useState(false);
 	const [onboardingError, setOnboardingError] = useState<string | null>(null);
 	const webPushDescription = {
@@ -1236,34 +1238,49 @@ function PreferencesCard() {
 					/>
 				</div>
 			</section>
-			{/* Electron has no push service behind its service workers. */}
-			{!isDesktop && (
-				<section className="rounded-[12px] border border-border bg-card p-5">
-					<SectionHeading
-						title="Browser notifications"
-						description={`Choose whether ${appName} can notify you outside the active tab.`}
-					/>
-					<div className="mb-3 flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-						<div>
-							<p className="text-[13px] font-semibold text-foreground">
-								Notify new conversations by default
-							</p>
-							<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-								Each conversation starts with this setting, then has its own
-								switch in the conversation header. Changing it here does not
-								affect conversations already started.
-							</p>
-						</div>
-						<Switch
-							checked={accountNotifications.enabled}
-							disabled={accountNotifications.saving}
-							onCheckedChange={(checked) => {
-								void accountNotifications.setEnabled(checked);
-							}}
-							aria-label="Notify new conversations by default"
-							className="cursor-pointer disabled:cursor-default"
-						/>
+			<section className="rounded-[12px] border border-border bg-card p-5">
+				<SectionHeading
+					title={desktopShell ? "Notifications" : "Browser notifications"}
+					description={
+						desktopShell
+							? `Choose whether ${appName} notifies you when you are in another app.`
+							: `Choose whether ${appName} can notify you outside the active tab.`
+					}
+				/>
+				<div className="mb-3 flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
+					<div>
+						<p className="text-[13px] font-semibold text-foreground">
+							Notify new conversations by default
+						</p>
+						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
+							Each conversation starts with this setting, then has its own
+							switch in the conversation header. Changing it here does not
+							affect conversations already started.
+						</p>
 					</div>
+					<Switch
+						checked={accountNotifications.enabled}
+						disabled={accountNotifications.saving}
+						onCheckedChange={(checked) => {
+							void accountNotifications.setEnabled(checked);
+						}}
+						aria-label="Notify new conversations by default"
+						className="cursor-pointer disabled:cursor-default"
+					/>
+				</div>
+				{/* Electron has no push service: the app shows them itself. */}
+				{desktopShell ? (
+					<div className="rounded-[9px] border border-input px-4 py-3.5">
+						<p className="text-[13px] font-semibold text-foreground">
+							System notifications
+						</p>
+						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
+							{appName} shows them while the app is open, even in the
+							background. If none appear, allow notifications for {appName} in
+							your system settings.
+						</p>
+					</div>
+				) : (
 					<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
 						<div>
 							<p className="text-[13px] font-semibold text-foreground">
@@ -1293,8 +1310,8 @@ function PreferencesCard() {
 							className="cursor-pointer disabled:cursor-default"
 						/>
 					</div>
-				</section>
-			)}
+				)}
+			</section>
 			<section className="rounded-[12px] border border-border bg-card p-5">
 				<SectionHeading
 					title="Response sound"

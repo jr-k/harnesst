@@ -69,6 +69,9 @@ async def run_db(tmp_path, monkeypatch):
     monkeypatch.setattr(
         service_mod.RunService, "_ensure_runnable_thread", runnable_thread
     )
+    # Building a notification reads users, agents and appearance: tables
+    # this database does not have.
+    monkeypatch.setattr(service_mod, "stage_run_notifications", AsyncMock())
     yield factory
     await engine.dispose()
 

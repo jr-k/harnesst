@@ -314,7 +314,8 @@ Releases are automated by the **release-please** GitHub Action (`.github/workflo
 
 - **Auth**: there is no login. Each launch generates a bootstrap token; `POST /desktop/session` exchanges it for the local owner's cookies, which the shell injects into its session. In desktop mode `TrustedHostMiddleware` only accepts loopback hosts.
 - **Secrets** (JWT secret, encryption salt, database password) are generated once and kept in `secrets.json`, encrypted with the OS keychain (`safeStorage`). Losing the encryption salt makes stored MCP credentials unreadable.
-- **Web build flag**: `isDesktop` (`web/src/lib/desktop.ts`) hides multi-user and server-only UI (users, teams, sharing, visibility, password/2FA, messaging integrations, Web Push which Electron cannot receive, logout) and `proxy.ts` redirects those routes. Gate new UI of that kind on it too.
+- **Web build flag**: `isDesktop` (`web/src/lib/desktop.ts`) hides multi-user and server-only UI (users, teams, sharing, visibility, password/2FA, messaging integrations, logout) and `proxy.ts` redirects those routes. Gate new UI of that kind on it too.
+- **Notifications**: Electron has no Web Push. The app window's preload sets `window.harnesstShell` (local or remote, `inDesktopShell()` / `useDesktopShell()`); `stage_run_notifications` also stages a `system_notification` workspace event carrying the Web Push payload, which the SSE stream emits as `event: notify` and the page shows with the `Notification` API when in the shell. On macOS, closing the app window hides it so notifications keep coming.
 
 ## Technology Stack
 

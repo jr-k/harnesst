@@ -1,7 +1,8 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 
 // Only the bundled launcher page talks to the main process; the app itself,
-// local or remote, never gets this bridge.
+// local or remote, only learns that it runs in the desktop app (it then shows
+// system notifications itself, Electron having no Web Push).
 if (location.protocol === "file:") {
 	contextBridge.exposeInMainWorld("harnesstDesktop", {
 		getState: () => ipcRenderer.invoke("launcher:get-state"),
@@ -16,4 +17,6 @@ if (location.protocol === "file:") {
 			});
 		},
 	});
+} else {
+	contextBridge.exposeInMainWorld("harnesstShell", { platform: process.platform });
 }
