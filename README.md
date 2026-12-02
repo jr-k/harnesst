@@ -12,6 +12,7 @@
   </p>
 
   <p>
+    <a href="https://harnesst.run"><img alt="Website" src="https://img.shields.io/badge/website-harnesst.run-E38F57"></a>
     <a href="https://github.com/jr-k/harnesst/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/jr-k/harnesst?display_name=tag&sort=semver&color=E38F57"></a>
     <a href="https://jr-k.github.io/harnesst/"><img alt="Documentation" src="https://img.shields.io/badge/docs-jr--k.github.io%2Fharnesst-111111"></a>
     <a href="https://github.com/jr-k/harnesst/pkgs/container/harnesst-web"><img alt="Docker images" src="https://img.shields.io/badge/docker-GHCR-111111?logo=docker&logoColor=white"></a>
@@ -20,6 +21,8 @@
   </p>
 
   <p>
+    <a href="https://harnesst.run"><strong>Website</strong></a>
+    &nbsp;/&nbsp;
     <a href="#desktop-app"><strong>Desktop app</strong></a>
     &nbsp;/&nbsp;
     <a href="#cloud-app"><strong>Cloud app</strong></a>
