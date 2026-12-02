@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.8](https://github.com/jr-k/harnesst/compare/v2026.12.7...v2026.12.8) (2026-12-02)
+
+
+### Features
+
+* redesigned desktop launcher and credential setup from the composer ([#452](https://github.com/jr-k/harnesst/issues/452)) ([cb83933](https://github.com/jr-k/harnesst/commit/cb8393363243e40ccccc11a296e6d4f75fa7f75b))
+
 ## [2026.12.7](https://github.com/jr-k/harnesst/compare/v2026.12.6...v2026.12.7) (2026-12-02)
 
 
