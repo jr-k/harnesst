@@ -22,6 +22,16 @@ def _migrate() -> None:
     command.upgrade(Config(str(BACKEND_DIR / "alembic.ini")), "head")
 
 
+def _loop() -> str:
+    # uvicorn defaults to the ProactorEventLoop on Windows, which psycopg's
+    # async mode refuses. Commands run by the Computer server use blocking
+    # `subprocess` in a thread, so the selector loop's lack of asyncio
+    # subprocess support on Windows does not matter.
+    if sys.platform == "win32":
+        return "asyncio:SelectorEventLoop"
+    return "auto"
+
+
 def _stop_when_stdin_closes(server: uvicorn.Server) -> None:
     def wait() -> None:
         sys.stdin.read()
@@ -41,6 +51,7 @@ def main() -> None:
             "app.main:app",
             host="127.0.0.1",
             port=args.port,
+            loop=_loop(),
             timeout_graceful_shutdown=5,
         )
     )
