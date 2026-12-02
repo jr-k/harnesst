@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { ChevronsUpDown, Plus } from "lucide-react";
 import { Tooltip } from "react-tooltip";
 import { MCPServer } from "@/types/mcp-servers";
-import { ToolStatus } from "@/types/agents";
+import { ToolDiscoveryMode, ToolStatus } from "@/types/agents";
 import { Sandbox } from "@/types/sandboxes";
 import AgentMCPServer from "./agent-mcp-server";
 import AgentSandbox from "./agent-sandbox";
@@ -29,6 +29,8 @@ interface AgentToolListProps {
 	triggerToolsReadOnly?: boolean;
 	/** Whether the viewer may edit this agent at all (default: yes). */
 	canEdit?: boolean;
+	/** The agent's default tool discovery: MCP default settings apply only in Eager and Precision. */
+	toolDiscoveryMode?: ToolDiscoveryMode;
 	/**
 	 * Functional updater — applied against the LATEST draft state. Never rebuild
 	 * the array from the `mcpServers` prop: several servers can seed their tool
@@ -77,6 +79,7 @@ export default function AgentToolList({
 	triggerDisabledTools = {},
 	triggerToolsReadOnly = false,
 	canEdit = true,
+	toolDiscoveryMode,
 	onMcpServersChange,
 	onSandboxesChange,
 	onTriggerToolEnabledChange,
@@ -313,6 +316,10 @@ export default function AgentToolList({
 								triggerDisabledTools={triggerDisabledTools[server.id] ?? []}
 								triggerToolsReadOnly={triggerToolsReadOnly}
 								canEdit={canEdit}
+								usesResourceSelections={
+									toolDiscoveryMode !== undefined &&
+									toolDiscoveryMode !== "lazy"
+								}
 								onToolsChange={(tools) => {
 									handleToolsChange(server.id, tools);
 								}}

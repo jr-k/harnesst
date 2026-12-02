@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import {
 	BookOpenText,
+	Building2,
+	UserRound,
 	Check,
 	Copy,
 	Plus,
@@ -21,10 +23,26 @@ import ProfileSettings, { type ProfileSection } from "./profile-settings";
 import ProfileMemories from "./profile-memories";
 import ProfileThreads from "./profile-threads";
 import {
+	AboutSettings,
+	AppearanceSettings,
+	GeneralSettings,
+	KeyboardSettings,
+	NotificationSettings,
+} from "./personal-preferences";
+import { SettingsNav } from "./settings-nav";
+import {
+	ADMIN_TABS,
 	isSettingsTabAvailable,
+	PROFILE_TABS,
 	SettingsTabBar,
 	settingsTabBarItems,
 } from "./settings-tab-bar";
+import {
+	SettingsPageHeader,
+	SettingsSegmented,
+	settingsButtonClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 import { SubpageHeader } from "@/components/layout/subpage-header";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import * as authApi from "@/lib/api/resources/auth";
@@ -100,8 +118,7 @@ function TokenRevealBanner({ plaintext }: { plaintext: string }) {
 	);
 }
 
-type SettingsTab =
-	| "profile"
+type WorkspaceTab =
 	| "appearance"
 	| "authentication"
 	| "messaging"
@@ -109,34 +126,79 @@ type SettingsTab =
 	| "models"
 	| "sandboxes";
 
-function isAdminSettingsTab(
-	tab: string,
-): tab is Exclude<SettingsTab, "profile"> {
-	return (
-		(tab === "appearance" ||
-			tab === "authentication" ||
-			tab === "messaging" ||
-			tab === "observability" ||
-			tab === "models" ||
-			tab === "sandboxes") &&
-		isSettingsTabAvailable(tab)
-	);
+function isWorkspaceTab(tab: string): tab is WorkspaceTab {
+	return ADMIN_TABS.some(({ key }) => key === tab) && isSettingsTabAvailable(tab);
 }
 
-type ProfilePageSection = ProfileSection | "memories" | "threads" | "tokens";
+type PersonalSection =
+	| ProfileSection
+	| "general"
+	| "appearance"
+	| "notifications"
+	| "keyboard"
+	| "memories"
+	| "threads"
+	| "tokens"
+	| "about";
 
-function isProfileSection(value: string): value is ProfilePageSection {
-	return (
-		(value === "information" ||
-			value === "security" ||
-			value === "preferences" ||
-			value === "memories" ||
-			value === "connected-accounts" ||
-			value === "threads" ||
-			value === "tokens") &&
-		isSettingsTabAvailable(value)
-	);
+/** Sections renamed since, still reachable from older links. */
+const PERSONAL_SECTION_ALIASES: Partial<Record<string, PersonalSection>> = {
+	preferences: "general",
+};
+
+function isPersonalSection(value: string): value is PersonalSection {
+	return PROFILE_TABS.some(({ key }) => key === value) && isSettingsTabAvailable(value);
 }
+
+const PAGE_COPY: Record<string, { title: string; description?: string }> = {
+	general: { title: "General" },
+	appearance: { title: "Appearance" },
+	notifications: { title: "Notifications" },
+	keyboard: {
+		title: "Keyboard",
+		description: "Shortcuts available everywhere in the app.",
+	},
+	memories: {
+		title: "Memories",
+		description:
+			"Personal information your assistants can recall across conversations.",
+	},
+	threads: {
+		title: "Threads",
+		description: "Find and manage the conversations you started in this workspace.",
+	},
+	tokens: {
+		title: "Access tokens",
+		description:
+			"Authenticate external services against the API: n8n, the invoke endpoint, scripts. Tokens act as you.",
+	},
+	about: { title: "About" },
+	"workspace:models": {
+		title: "Models",
+		description:
+			"Choose which providers and models this workspace can use, and which one answers by default.",
+	},
+	"workspace:sandboxes": {
+		title: "Sandboxes",
+		description: "Execution backends where agents run code.",
+	},
+	"workspace:authentication": {
+		title: "Authentication",
+		description: "Sign-in methods and security requirements for this workspace.",
+	},
+	"workspace:messaging": {
+		title: "Messaging",
+		description: "Let agents answer from Slack, Telegram and WhatsApp.",
+	},
+	"workspace:observability": {
+		title: "Observability",
+		description: "Send agent traces, costs and generations to Langfuse.",
+	},
+	"workspace:appearance": {
+		title: "Branding",
+		description: "The name, logo and Android notification badge every member sees.",
+	},
+};
 
 export default function SettingsPage() {
 	const confirmDialog = useConfirmDialog();
@@ -154,25 +216,39 @@ export default function SettingsPage() {
 		setErrorDialogOpen(true);
 	}, []);
 
-	const [tabParam, setTab] = useQueryParamState("tab", "appearance");
-	const [profileSectionParam, setProfileSection] = useQueryParamState(
-		"section",
-		"information",
-	);
-	const profileSection: ProfilePageSection =
+	const [tabParam, setTab] = useQueryParamState("tab", "profile");
+	const [sectionParam, setSection] = useQueryParamState("section", "general");
+	const scope: "personal" | "workspace" =
+		isAdmin && isWorkspaceTab(tabParam) ? "workspace" : "personal";
+	const workspaceTab: WorkspaceTab = isWorkspaceTab(tabParam) ? tabParam : "models";
+	const aliasedSection = PERSONAL_SECTION_ALIASES[sectionParam] ?? sectionParam;
+	const personalSection: PersonalSection =
 		tabParam === "tokens"
 			? "tokens"
-			: isProfileSection(profileSectionParam)
-				? profileSectionParam
-				: "information";
-	const tab: SettingsTab =
-		tabParam === "profile" || tabParam === "tokens"
-			? "profile"
-			: isAdmin && isAdminSettingsTab(tabParam)
-				? tabParam
-				: isAdmin
-					? "appearance"
-					: "profile";
+			: isPersonalSection(aliasedSection)
+				? aliasedSection
+				: "general";
+	const activeKey = scope === "workspace" ? workspaceTab : personalSection;
+	const isProfilePane =
+		scope === "personal" &&
+		(personalSection === "information" ||
+			personalSection === "security" ||
+			personalSection === "connected-accounts");
+	const pageCopy = isProfilePane
+		? null
+		: PAGE_COPY[scope === "workspace" ? `workspace:${workspaceTab}` : personalSection];
+
+	const selectPersonal = (key: string) => {
+		setTab("profile");
+		setSection(key);
+	};
+	const selectWorkspace = (key: string) => {
+		setTab(key);
+	};
+	const showPersonal = scope === "personal";
+	const showWorkspace = (key: WorkspaceTab) =>
+		scope === "workspace" && workspaceTab === key;
+	const showSection = (key: PersonalSection) => showPersonal && personalSection === key;
 
 	useEffect(() => {
 		void fetchUser();
@@ -274,26 +350,27 @@ export default function SettingsPage() {
 		},
 	];
 
-	const tabBarItems = settingsTabBarItems({ tab, profileSection, isAdmin });
-
-	const railTabClass = (active: boolean) =>
-		`flex cursor-pointer items-center gap-2 px-3 py-[7px] text-left text-[13px] transition-colors ${
-			active
-				? "font-semibold text-foreground underline decoration-2 decoration-foreground underline-offset-4"
-				: "font-medium text-subtle hover:text-foreground dark:text-panel-body"
-		}`;
+	const tabBarItems = settingsTabBarItems({
+		tab: scope === "workspace" ? workspaceTab : "profile",
+		profileSection: personalSection,
+		isAdmin,
+	});
+	const navTabs = (scope === "workspace" ? ADMIN_TABS : PROFILE_TABS).filter(({ key }) =>
+		isSettingsTabAvailable(key),
+	);
+	const activeLabel = navTabs.find(({ key }) => key === activeKey)?.label ?? activeKey;
 
 	return (
 		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
 			<SubpageHeader
 				trail={
-					tab === "profile"
+					scope === "workspace"
 						? [
 								{ label: "workspace" },
-								{ label: "profile" },
-								{ label: profileSection },
+								{ label: "settings" },
+								{ label: activeLabel.toLocaleLowerCase() },
 							]
-						: [{ label: "workspace" }, { label: "settings" }]
+						: [{ label: "settings" }, { label: activeLabel.toLocaleLowerCase() }]
 				}
 			/>
 
@@ -312,330 +389,114 @@ export default function SettingsPage() {
 				}}
 			/>
 
-			<div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-				{/* Left rail: title + vertical section tabs */}
-				<div className="w-full flex-none border-b border-border px-4 pt-5 pb-3 lg:w-[200px] lg:border-b-0 lg:pl-7 lg:pr-0 lg:pt-8 lg:pb-0">
-					<h1 className="pl-3.5 font-display text-[22px] font-semibold tracking-[-0.025em] text-foreground lg:mb-[18px]">
-						{tab === "profile" ? "Profile" : "Settings"}
-					</h1>
-					{/* Below lg the SettingsTabBar replaces this rail. */}
-					{tab === "profile" ? (
-						<div className="hidden lg:flex lg:flex-col">
-							<div className="shrink-0 lg:mb-5">
-								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-									Account
-								</p>
-								<button
-									type="button"
-									aria-pressed={profileSection === "information"}
-									className={railTabClass(profileSection === "information")}
-									onClick={() => {
-										setProfileSection("information");
-									}}
-								>
-									Information
-								</button>
-								{isSettingsTabAvailable("security") && (
-									<button
-										type="button"
-										aria-pressed={profileSection === "security"}
-										className={railTabClass(profileSection === "security")}
-										onClick={() => {
-											setProfileSection("security");
-										}}
-									>
-										Security
-									</button>
-								)}
-								<button
-									type="button"
-									aria-pressed={profileSection === "preferences"}
-									className={railTabClass(profileSection === "preferences")}
-									onClick={() => {
-										setProfileSection("preferences");
-									}}
-								>
-									Preferences
-								</button>
-								<button
-									type="button"
-									aria-pressed={profileSection === "threads"}
-									className={railTabClass(profileSection === "threads")}
-									onClick={() => {
-										setProfileSection("threads");
-									}}
-								>
-									Threads
-								</button>
-								<button
-									type="button"
-									aria-pressed={profileSection === "memories"}
-									className={railTabClass(profileSection === "memories")}
-									onClick={() => {
-										setProfileSection("memories");
-									}}
-								>
-									Memories
-								</button>
-								<button
-									type="button"
-									aria-pressed={profileSection === "connected-accounts"}
-									className={railTabClass(
-										profileSection === "connected-accounts",
-									)}
-									onClick={() => {
-										setProfileSection("connected-accounts");
-									}}
-								>
-									Connected accounts
-								</button>
-							</div>
-							<div className="shrink-0">
-								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-									Developer
-								</p>
-								<button
-									type="button"
-									aria-pressed={profileSection === "tokens"}
-									className={railTabClass(profileSection === "tokens")}
-									onClick={() => {
-										setProfileSection("tokens");
-									}}
-								>
-									Access tokens
-									{isAdmin && (
-										<span className="font-mono text-[10.5px] font-normal text-meta dark:text-panel-dim">
-											{tokens.length}
-										</span>
-									)}
-								</button>
-							</div>
-						</div>
-					) : (
-						<div className="hidden lg:flex lg:flex-col">
-						{isAdmin && (
-							<div className="shrink-0 lg:mb-5">
-								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-									General
-								</p>
-								<button
-									type="button"
-									className={railTabClass(tab === "models")}
-									onClick={() => {
-										setTab("models");
-									}}
-								>
-									Models
-									{modelCount !== null && (
-										<span className="font-mono text-[10.5px] font-normal text-meta dark:text-panel-dim">
-											{modelCount}
-										</span>
-									)}
-								</button>
-							</div>
-						)}
-						{isAdmin && (
-							<div className="shrink-0 lg:mb-5">
-								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-									Integrations
-								</p>
-								{isSettingsTabAvailable("authentication") && (
-									<button
-										type="button"
-										className={railTabClass(tab === "authentication")}
-										onClick={() => {
-											setTab("authentication");
-										}}
-									>
-										Authentication
-									</button>
-								)}
-								{isSettingsTabAvailable("messaging") && (
-									<button
-										type="button"
-										className={railTabClass(tab === "messaging")}
-										onClick={() => {
-											setTab("messaging");
-										}}
-									>
-										Messaging
-									</button>
-								)}
-								<button
-									type="button"
-									className={railTabClass(tab === "observability")}
-									onClick={() => {
-										setTab("observability");
-									}}
-								>
-									Observability
-								</button>
-								<button
-									type="button"
-									className={railTabClass(tab === "sandboxes")}
-									onClick={() => {
-										setTab("sandboxes");
-									}}
-								>
-									Sandboxes
-									{sandboxCount !== null && (
-										<span className="font-mono text-[10.5px] font-normal text-meta dark:text-panel-dim">
-											{sandboxCount}
-										</span>
-									)}
-								</button>
-							</div>
-						)}
-						{isAdmin && (
-							<div className="shrink-0 lg:mb-5">
-								<p className="mb-1.5 px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-									Server
-								</p>
-								<button
-									type="button"
-									className={railTabClass(tab === "appearance")}
-									onClick={() => {
-										setTab("appearance");
-									}}
-								>
-									Appearance
-								</button>
-							</div>
-						)}
-						</div>
-					)}
-				</div>
+			<div className="flex min-h-0 flex-1">
+				<SettingsNav
+					scope={scope}
+					tabs={navTabs}
+					activeKey={activeKey}
+					counts={
+						scope === "workspace"
+							? { models: modelCount, sandboxes: sandboxCount }
+							: { tokens: isAdmin ? tokens.length : null }
+					}
+					onSelect={scope === "workspace" ? selectWorkspace : selectPersonal}
+					canSwitchScope={isAdmin}
+					onSwitchScope={() => {
+						if (scope === "workspace") selectPersonal("general");
+						else selectWorkspace("models");
+					}}
+				/>
 
-				{/* Content */}
-				<div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-6 [scrollbar-width:none] sm:px-6 lg:px-9 lg:py-8 [&::-webkit-scrollbar]:hidden">
-					<div className="mx-auto max-w-[800px]">
-						<section
-							className={
-								tab === "profile" &&
-								profileSection !== "tokens" &&
-								profileSection !== "threads" &&
-								profileSection !== "memories"
-									? ""
-									: "hidden"
-							}
-						>
+				<div className="relative min-h-0 min-w-0 flex-1 overflow-y-auto px-4 [scrollbar-width:none] sm:px-6 lg:px-10 [&::-webkit-scrollbar]:hidden">
+					<div
+						className={`py-6 lg:py-9 ${
+							showSection("threads") ? "w-full" : "mx-auto max-w-[760px]"
+						}`}
+					>
+						{isAdmin && (
+							<div className="mb-5 lg:hidden">
+								<SettingsSegmented<"personal" | "workspace">
+									aria-label="Settings scope"
+									value={scope}
+									onChange={(next) => {
+										if (next === "personal") selectPersonal("general");
+										else selectWorkspace("models");
+									}}
+									options={[
+										{ value: "personal", label: "Personal", icon: <UserRound /> },
+										{ value: "workspace", label: "Workspace", icon: <Building2 /> },
+									]}
+								/>
+							</div>
+						)}
+
+						{pageCopy && (
+							<SettingsPageHeader
+								title={pageCopy.title}
+								description={pageCopy.description}
+								actions={
+									showSection("tokens") ? (
+										<>
+											<a
+												href="/docs"
+												target="_blank"
+												rel="noreferrer"
+												className={settingsButtonClass}
+											>
+												<BookOpenText />
+												API documentation
+											</a>
+											{isAdmin && (
+												<button
+													type="button"
+													onClick={() => {
+														setCreateDialogOpen(true);
+													}}
+													className={settingsPrimaryButtonClass}
+												>
+													<Plus />
+													Generate token
+												</button>
+											)}
+										</>
+									) : undefined
+								}
+							/>
+						)}
+
+						{showSection("general") && <GeneralSettings />}
+						{showSection("appearance") && (
+							<AppearanceSettings
+								onOpenBranding={
+									isAdmin
+										? () => {
+												selectWorkspace("appearance");
+											}
+										: undefined
+								}
+							/>
+						)}
+						{showSection("notifications") && <NotificationSettings />}
+						{showSection("keyboard") && <KeyboardSettings />}
+						{showSection("about") && <AboutSettings />}
+
+						<section className={isProfilePane ? "" : "hidden"}>
 							{user ? (
 								<ProfileSettings
 									user={user}
-									section={
-										profileSection === "tokens" ||
-										profileSection === "threads" ||
-										profileSection === "memories"
-											? "information"
-											: profileSection
-									}
+									section={isProfilePane ? (personalSection as ProfileSection) : "information"}
 								/>
 							) : (
 								<div className="h-40 animate-pulse rounded-[12px] border border-border bg-card" />
 							)}
 						</section>
 
-						<section
-							className={
-								tab === "profile" && profileSection === "memories"
-									? ""
-									: "hidden"
-							}
-						>
-							{tab === "profile" && profileSection === "memories" && (
-								<ProfileMemories />
-							)}
-						</section>
+						{showSection("memories") && <ProfileMemories />}
+						{showSection("threads") && <ProfileThreads />}
 
-						<section
-							className={
-								tab === "profile" && profileSection === "threads"
-									? ""
-									: "hidden"
-							}
-						>
-							{tab === "profile" && profileSection === "threads" && (
-								<ProfileThreads />
-							)}
-						</section>
-
-						{isAdmin && (
-							<section className={tab === "appearance" ? "" : "hidden"}>
-								<InstanceAppearanceSettings
-									onForbidden={() => {
-										setErrorDialogOpen(true);
-									}}
-								/>
-							</section>
-						)}
-
-						{isAdmin && isSettingsTabAvailable("authentication") && (
-							<section className={tab === "authentication" ? "" : "hidden"}>
-								<WorkspaceAuthentication
-									onForbidden={handleForbidden}
-								/>
-							</section>
-						)}
-
-						{isAdmin && isSettingsTabAvailable("messaging") && (
-							<section className={tab === "messaging" ? "" : "hidden"}>
-								<WorkspaceMessaging
-									onForbidden={handleForbidden}
-								/>
-							</section>
-						)}
-
-						{isAdmin && (
-							<section className={tab === "observability" ? "" : "hidden"}>
-								<WorkspaceObservability
-									onForbidden={handleForbidden}
-								/>
-							</section>
-						)}
-
-						{/* Access tokens — kept mounted so the profile count stays live */}
-						<section
-							className={
-								tab === "profile" && profileSection === "tokens"
-									? ""
-									: "hidden"
-							}
-						>
-							<div className="mb-3.5 grid gap-x-2.5 gap-y-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
-								<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-									Personal access tokens
-								</span>
-								<div className="flex flex-wrap items-center gap-2.5 max-sm:order-last max-sm:mt-1.5">
-									<a
-										href="/docs"
-										target="_blank"
-										rel="noreferrer"
-										className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input px-3.5 py-2 text-[12.5px] font-semibold text-foreground transition-colors hover:border-meta hover:bg-muted/50 dark:border-white/15 dark:text-panel-body dark:hover:border-white/25 dark:hover:bg-white/5"
-									>
-										<BookOpenText className="size-3.5" />
-										API documentation
-									</a>
-									{isAdmin && (
-										<button
-											type="button"
-											onClick={() => {
-												setCreateDialogOpen(true);
-											}}
-											className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
-										>
-											<Plus className="size-3.5" />
-											Generate token
-										</button>
-									)}
-								</div>
-								<p className="max-w-[620px] text-[13px] leading-[1.55] text-subtle sm:col-span-2 dark:text-panel-body">
-									Authenticate external services against the API, n8n, the
-									invoke endpoint, scripts. Tokens act as you.
-								</p>
-							</div>
-
+						{/* Access tokens — kept mounted so the nav count stays live */}
+						<section className={showSection("tokens") ? "" : "hidden"}>
 							{revealedToken && <TokenRevealBanner plaintext={revealedToken} />}
-
 							{isAdmin ? (
 								<DataTable
 									columns={tokenColumns}
@@ -653,27 +514,43 @@ export default function SettingsPage() {
 									}
 								/>
 							) : (
-								<div className="rounded-[10px] border border-dashed border-input px-5 py-8 text-center text-[13px] font-medium text-meta dark:border-white/15 dark:text-panel-dim">
+								<div className="rounded-[12px] border border-dashed border-input px-5 py-8 text-center text-[13px] font-medium text-meta dark:border-white/15 dark:text-panel-dim">
 									Personal access tokens are managed by workspace admins.
 								</div>
 							)}
 						</section>
 
-						{/* Workspace models — admin only */}
 						{isAdmin && (
-							<section className={tab === "models" ? "" : "hidden"}>
+							<section className={showWorkspace("appearance") ? "" : "hidden"}>
+								<InstanceAppearanceSettings onForbidden={handleForbidden} />
+							</section>
+						)}
+						{isAdmin && isSettingsTabAvailable("authentication") && (
+							<section className={showWorkspace("authentication") ? "" : "hidden"}>
+								<WorkspaceAuthentication onForbidden={handleForbidden} />
+							</section>
+						)}
+						{isAdmin && isSettingsTabAvailable("messaging") && (
+							<section className={showWorkspace("messaging") ? "" : "hidden"}>
+								<WorkspaceMessaging onForbidden={handleForbidden} />
+							</section>
+						)}
+						{isAdmin && (
+							<section className={showWorkspace("observability") ? "" : "hidden"}>
+								<WorkspaceObservability onForbidden={handleForbidden} />
+							</section>
+						)}
+						{/* Kept mounted so the nav counts stay live */}
+						{isAdmin && (
+							<section className={showWorkspace("models") ? "" : "hidden"}>
 								<WorkspaceModels
-									onForbidden={() => {
-										setErrorDialogOpen(true);
-									}}
+									onForbidden={handleForbidden}
 									onCountChange={setModelCount}
 								/>
 							</section>
 						)}
-
-						{/* Workspace sandboxes — admin only */}
 						{isAdmin && (
-							<section className={tab === "sandboxes" ? "" : "hidden"}>
+							<section className={showWorkspace("sandboxes") ? "" : "hidden"}>
 								<WorkspaceSandboxes
 									onForbidden={handleForbidden}
 									onCountChange={setSandboxCount}
@@ -685,7 +562,7 @@ export default function SettingsPage() {
 			</div>
 
 			<SettingsTabBar
-				label={tab === "profile" ? "Profile sections" : "Settings sections"}
+				label={scope === "workspace" ? "Settings sections" : "Profile sections"}
 				items={tabBarItems}
 			/>
 		</div>

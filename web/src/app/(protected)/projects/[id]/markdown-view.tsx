@@ -21,7 +21,7 @@ export function ModeToggle({
 	onChange: (value: ViewMode) => void;
 }) {
 	return (
-		<div className="inline-flex h-9 shrink-0 rounded-[8px] border border-border bg-card p-0.5">
+		<div className="inline-flex h-8 shrink-0 rounded-[9px] border border-input bg-hover/60 p-0.5 dark:border-white/10 dark:bg-white/[0.04]">
 			{[
 				{ value: "preview" as const, label: "Preview", icon: Eye },
 				{
@@ -38,10 +38,10 @@ export function ModeToggle({
 						onChange(option.value);
 					}}
 					className={cn(
-						"flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors",
+						"flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 text-[12px] font-medium transition-colors",
 						value === option.value
-							? "bg-hover text-foreground dark:bg-white/10"
-							: "text-meta hover:text-foreground",
+							? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-white/[0.12]"
+							: "text-subtle hover:text-foreground dark:text-panel-body",
 					)}
 				>
 					<option.icon className="size-3.5" />

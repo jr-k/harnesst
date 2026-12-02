@@ -1,0 +1,54 @@
+Upstream: https://github.com/keurcien/auxilia
+Synchronization date: 2026-11-23
+Mode: compatible forward-port (not verbatim cherry-picks)
+
+0cd8f036864febcbf20543d5570a77b8e65edf64	feat(agents): let agent editors manage subagents (#392)
+1318b82d480d7125e5615177ca75abc6e9a7e4bc	fix(runtime): enable Anthropic prompt caching for agents without a sandbox (#417)
+1a048d834835f2ef743e30eb2318ebdc83fcefee	feat(chat): queue messages while the agent runs, with send now (#421) [partial: interrupted-answer persistence only; local durable queue preserved]
+5098d9b3d6cf4ff20254234126557b1c91e8fab2	fix(auth): return to the original page after sign-in, and keep active users signed in (#423)
+37a7a15b7ddb25b8a1691f9401ab61ba3cccc395	fix(models): Update list (#395)
+e8db65a1f433077b410a1e8fd31705b61a095686	feat(models): add Muse Wonder and Gemini 4 Argon, enable Meta vision, structured output and effort (#404)
+b63322a189ded56be5767512d1486265bc71f1de	feat(costs): live thread cost in the chat model pill, with USD catalog prices (#406)
+b9687a93a2eba0e9b74001be4aeea877ebaaf654	feat(agents): version agent instructions in Langfuse (#408)
+28b1d331ca4c88615d8156aa000078fa4a2703ec	feat(langfuse): publish the agent's MCP servers in the prompt config (#410)
+b8f4fb017893659ddb46f857059e9249ee264aab	feat(agents): hint when instructions diverge from Langfuse production (#412)
+9262cc231e5c56c5fff3b4cd2b406038c23ab282	feat(agents): flag the Versions tab when instructions diverge from Langfuse (#414)
+0c207ee84beaacfee7f38dd307f400bfdad51445	fix(langfuse): list enabled tools in the published MCP config (#415)
+94979e1e0d5de53362688593a023d0a6a5564aa6	feat(artifacts): chat artifact previews with optional S3 persistence (#398)
+47434462ce61d00643e2b4c69c882b23fea3ae27	feat(artifacts): keyless GCS storage via ADC (#399)
+816d0db7d3114d7d323793371b5028e93ad483a3	feat(artifacts): export PPTX artifacts to Google Slides (#401)
+c153e8ea6ea33570ceba61fe897c50c2992bdada	feat(artifacts): run HTML artifact scripts, with configurable CDN sources (#403)
+77674f71e66da2045785a6db7e96555205f7682d	feat(mcp): open MCP apps in the artifact side panel (#407)
+84d2a069cb74dc3112741b146408a20ea22e32bd	feat(artifacts): edit presentations in place, from the panel and the agent (#420)
+ea77c1f5f40c2b75718f24b955f155b6847c18bf	feat(artifacts): preview JSON, Python and JavaScript files with syntax highlighting (#429)
+be7bad9dada180c5e1f5e4af2a00fcdb0dcef593	feat(runtime): accept output schema for async runs (#431)
+ade63ccf25d405a06c61626bff8ee45c6f6a9dac	feat(attachments): place chat attachments on the sandbox disk (#433) [compatible forward-port: multi-workspace + durable queue]
+61cee4cb455ad50fa1be7a7e5f6d2e08c89e1261	fix(attachments): always create /workspace/files on the sandbox [upstream/fix/attachments-workspace-path]
+143a77d248e69f72e5e15d99bae16ced8e09f04c	fix(artifacts): let the agent present an attachment it edited in place [upstream/fix/attachments-workspace-path]
+6a1a932ef098785602756e0629d8170c8127cc89	fix(attachments): make the folder mkdir best-effort inside the check [upstream/fix/attachments-workspace-path]
+a36eb78b457995216369912768c25f1af67eb2fd	fix(attachments): tolerate a failed folder mkdir when nothing is checked [upstream/fix/attachments-workspace-path]
+09612f27b235c83abaea6115cee920ca8482bb32	fix(artifacts): keep HTML artifact links from loading the app in the viewer [upstream/fix/html-viewer-links]
+6c8a783615ddd75212ec680a9a4919d9c73d5464	fix(artifacts): harden the HTML viewer link guard; scope sandbox.html framing [upstream/fix/html-viewer-links]
+db65e7705f22b15f56c1cf558c485c2e474eccf1	fix(artifacts): find guarded links through open shadow roots; test auxclick [compatible forward-port without tests]
+f40f1e0a3a2f203caca0aeb37c80d992de74676b	build(web): upgrade Node.js from 22 to 24 [upstream/codex/bump-node-24]
+cd5c223be3b105ed0a5ce3b75a427e4b787d09fa	feat(skills): sync applies upstream skill updates directly (#424) [compatible forward-port for multi-workspace and current UI]
+4e53e6007151c7df2c0357f1ff933b2d1ea95d65	fix(attachments): keep host notices out of the chat and in regenerations (#438) [compatible forward-port without tests]
+afe2c40ddd944147812f12484e64d4c9735d155f	fix(artifacts): restore the presented file when it shares a timestamp with its attachment (#440) [compatible forward-port in repository ordering]
+26e077ae1bb546e853cde01f662d2ee5a4ccef35	build(web): upgrade Node.js from 22 to 24 (#437) [already covered by f40f1e0a3a2f203caca0aeb37c80d992de74676b / local c7fe537e]
+dcc6f82c2833827704a76c08f921f0d5769b04b3	feat(mcp): answer MCP elicitation requests in the chat (#444) [compatible forward-port for workspace-scoped runtime, renamed tools, Slack, Telegram and WhatsApp]
+1fc9046df581640780c5bcb95d09b987e3d0891a	perf(runs): wake the dispatcher and stream sessions through Redis (#447) [compatible forward-port with workspace-scoped thread markers and post-commit signaling]
+4482f0eaff2a36146c5d5e997c74fe7b6595ad5f	deps(web): upgrade @langchain/langgraph-sdk to 1.12.8 and @langchain/react to 1.2.8 (#449)
+d9925f479bc645b85df214bc37cf56286aec35ba	Improve Slack agent search and import existing thread context (#452) [covered by dedicated agent bots and existing Slack context import; shared picker not applicable]
+4bc326b5b3d1492908a33580082bf4dd7a52d15c	fix(slack): require a mention to activate channel threads (#454) [covered by configurable require_mention_in_threads]
+ba6e9fd0f3a7c2c8f5cf58cf225f7573fbdfa299	feat(langfuse): review config and label in a dialog before publishing (#457) [compatible forward-port for workspace-scoped Langfuse clients and server-owned publisher metadata]
+7366a5aadf38204d12f9a2bf061dd073e39c4905	fix(runtime): stop thread history from hanging on the subagent description fallback (#462) [already covered by the SQL-backed subagent description lookup]
+db463d922ee7299983182818863870d3b1cb8c64	feat(runs): close idle stream sessions after a timeout (#464)
+f7eb6d54588afc97751fcaf99ea00aa9796a94ca	fix(runtime): isolate structured output formatting from work tools (#461)
+9380f4d096b9c1d36b6599d4358080aa86701b52	feat(mcp): identify the client as auxilia to MCP servers (#466) [compatible forward-port using BACKEND_VERSION]
+71eb960faf6303e92d7ab414dc453eda15f5a17e	feat(runs): stream a run's events over a single request (#469) [compatible forward-port for workspace-scoped runs and checkpoints]
+5ba709d6ce5cee7a35aba9bbc7a20305964df891	build(backend): upgrade to Python 3.14 (#471)
+64b938bbf38c0140e1321c43c170abfa59c2170c	deps(backend): upgrade web, MCP and database packages (#472) [lockfile re-resolved for fork-only dependencies]
+b861545f176444c70c4a7ac79ca7e40394a001c3	deps(backend): upgrade langchain, langgraph and deepagents (#473) [compatible forward-port keeping fork middleware, elicitation tool_call_id and memory state; upstream-only elicitation tests not added]
+d76435398abb9d2031f5729ae6f625b807507d12	deps(web): update node dependencies and fix audit advisories (#475) [version bumps applied to shared dependencies, lockfiles regenerated for the fork]
+11be441834e2c1f6851110857f953a9a3c77c74d	fix(runtime): log server errors that are turned into responses (#476) [partial: DomainError 5xx logging only; the fork's ModelRetryMiddleware already re-raises with on_failure="error"]
+0bb567f0027777221773d7c3b903ea3b9faf8539	fix(runtime): pin ToolStrategy for agent structured output (#478) [same as upstream/fix/pin-tool-strategy-for-structured-output eed0fcac]

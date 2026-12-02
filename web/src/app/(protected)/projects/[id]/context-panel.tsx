@@ -54,7 +54,12 @@ import {
 	isWithin,
 } from "./context-tree";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
-import { fieldClass, PanelActions } from "./panel-actions";
+import {
+	editorCardClass,
+	editorFieldClass,
+	fieldClass,
+	PanelActions,
+} from "./panel-actions";
 
 
 const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:project-context-sidebar-width";
@@ -127,7 +132,7 @@ function ContextTreeView({
 				aria-selected={false}
 			>
 				<div
-					className="group flex h-8 items-center rounded-[6px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/10"
+					className="group flex h-8 items-center rounded-[8px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 					style={indent(depth)}
 				>
 					<button
@@ -144,7 +149,7 @@ function ContextTreeView({
 							<ChevronRight className="size-3.5 shrink-0 text-meta" />
 						)}
 						<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
-						<span className="truncate text-[11.5px] font-medium text-foreground">
+						<span className="truncate text-[12.5px] font-medium text-foreground">
 							{folder.name}
 						</span>
 					</button>
@@ -224,8 +229,9 @@ function ContextTreeView({
 							onSelect(file.id);
 						}}
 						className={cn(
-							"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[6px] pr-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/10",
-							selectedId === file.id && "bg-hover dark:bg-white/10",
+							"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[8px] pr-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+							selectedId === file.id &&
+								"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
 						)}
 						style={{ paddingLeft: `${depth * 12 + 24}px` }}
 					>
@@ -235,10 +241,17 @@ function ContextTreeView({
 								isTodo ? "text-emerald-600" : "text-brand dark:text-panel-terminal",
 							)}
 						/>
-						<span className="min-w-0 flex-1 truncate text-[11.5px] text-foreground">
+						<span
+							className={cn(
+								"min-w-0 flex-1 truncate text-[12.5px]",
+								selectedId === file.id
+									? "font-medium text-foreground"
+									: "text-subtle dark:text-panel-body",
+							)}
+						>
 							{basename(file.path)}
 						</span>
-						<span className="shrink-0 font-mono text-[9.5px] text-meta">
+						<span className="shrink-0 font-mono text-[10px] text-meta">
 							{isTodo
 								? `${file.todoDoneCount}/${file.todoCount}`
 								: formatBytes(file.size)}
@@ -931,7 +944,7 @@ export function ContextPanel({
 			onClick={() => {
 				setFilesOpen(true);
 			}}
-			className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover lg:hidden"
+			className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-input bg-card px-3 text-[12.5px] font-medium text-foreground shadow-raised transition-colors hover:border-border-hover lg:hidden dark:border-white/10 dark:bg-white/[0.05]"
 		>
 			<ListTree className="size-3.5 text-meta" />
 			Files
@@ -983,6 +996,57 @@ export function ContextPanel({
 		/>
 	);
 
+	const fileMeta = [
+		kind === "todo" ? "Todo list" : "Markdown",
+		...(kind === "markdown"
+			? [formatBytes(new TextEncoder().encode(content).length)]
+			: []),
+		...(loaded ? [`revision ${loaded.revision}`] : []),
+	].join(" / ");
+	const actions =
+		detail.canManage &&
+		// Todo items save as they change; only a rename needs the bar.
+		(kind === "markdown" || !loaded || dirty) ? (
+			<PanelActions
+				dirty={dirty}
+				saving={saving}
+				disabled={!path.trim() || !path.trim().endsWith(".md")}
+				saveLabel={loaded ? "Save" : "Create"}
+				hint={fileMeta}
+				className={cn(
+					kind === "todo" &&
+						"mt-3 rounded-[12px] border border-border bg-card dark:border-white/[0.07] dark:bg-white/[0.025]",
+				)}
+				onDiscard={() => {
+					if (remoteState?.kind === "changed") {
+						setLoaded(remoteState.file);
+						setPath(remoteState.file.path);
+						setContent(remoteState.file.content);
+						setRemoteState(null);
+					} else if (remoteState?.kind === "deleted" || !loaded) {
+						resetToFirst();
+					} else {
+						setPath(loaded.path);
+						setContent(loaded.content);
+					}
+				}}
+				onSave={() => {
+					void save();
+				}}
+			/>
+		) : (
+			<p
+				className={cn(
+					"shrink-0 px-3 py-2.5 text-[11.5px] text-meta dark:text-panel-dim",
+					kind === "markdown"
+						? "border-t border-hairline dark:border-white/[0.06]"
+						: "mt-2 px-0.5",
+				)}
+			>
+				{fileMeta}
+			</p>
+		);
+
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
 			<div
@@ -996,13 +1060,17 @@ export function ContextPanel({
 					style={
 						{ "--context-sidebar-width": `${sidebarWidth}px` } as CSSProperties
 					}
-					className="relative hidden shrink-0 flex-col border-r border-border bg-sidebar/45 lg:flex lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)]"
+					className="relative hidden shrink-0 flex-col border-r border-border bg-sidebar/40 dark:border-white/[0.06] dark:bg-white/[0.012] lg:flex lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)]"
 				>
-					<div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
-						<span className="text-[11.5px] font-semibold text-label">Files</span>
+					<div className="flex h-11 shrink-0 items-center justify-between gap-2 pr-2.5 pl-4">
+						<span className="text-[12px] font-medium text-meta dark:text-panel-dim">
+							Files
+						</span>
 						{filesActions}
 					</div>
-					<div className="min-h-0 flex-1 overflow-y-auto p-2">{filesTree}</div>
+					<div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
+						{filesTree}
+					</div>
 					<div
 						role="separator"
 						aria-label="Resize context files"
@@ -1061,9 +1129,9 @@ export function ContextPanel({
 						)}
 					/>
 				</div>
-				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col p-4">
+				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
 					{remoteState && (
-						<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
+						<div className="mb-3 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 							<div className="flex items-start gap-2">
 								<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
 								<p className="text-[11px] leading-4 text-warning">
@@ -1138,7 +1206,10 @@ export function ContextPanel({
 									}}
 									aria-label="Context file path"
 									placeholder="folder/context.md"
-									className={cn(fieldClass, "h-9 min-w-0 flex-1 font-mono")}
+									className={cn(
+										fieldClass,
+										"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
+									)}
 								/>
 								{kind === "markdown" && (
 									<ModeToggle
@@ -1154,24 +1225,19 @@ export function ContextPanel({
 										onClick={() => {
 											void remove();
 										}}
-										className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
+										className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
 									>
 										<Trash2 className="size-3.5" />
 									</button>
 								)}
 								{filesButton}
 							</div>
-							<div className="mt-2 flex items-center justify-between text-[10px] text-meta">
-								<span>{kind === "todo" ? "Todo list" : "Markdown"}</span>
-								<span className="font-mono">
-									{kind === "markdown" &&
-										formatBytes(new TextEncoder().encode(content).length)}
-									{loaded
-										? `${kind === "markdown" ? " / " : ""}revision ${loaded.revision}`
-										: ""}
-								</span>
-							</div>
-							<div className="mt-3 flex min-h-0 flex-1 flex-col">
+							<div
+								className={cn(
+									"mt-3 flex min-h-0 flex-1 flex-col",
+									kind === "markdown" && editorCardClass,
+								)}
+							>
 								{kind === "todo" ? (
 									<TodoList
 										items={todoItems}
@@ -1191,7 +1257,7 @@ export function ContextPanel({
 										onEdit={() => {
 											setMode("edit");
 										}}
-										className="min-h-[250px]"
+										className="min-h-[250px] rounded-none border-0 bg-transparent px-5 py-4"
 									/>
 								) : (
 									<textarea
@@ -1212,11 +1278,12 @@ export function ContextPanel({
 										aria-label="Context file content"
 										placeholder="# Project context"
 										className={cn(
-											fieldClass,
-											"min-h-[250px] flex-1 resize-none py-3 font-mono text-[12px] leading-5",
+											editorFieldClass,
+											"min-h-[250px] flex-1 px-5 py-4",
 										)}
 									/>
 								)}
+								{actions}
 							</div>
 						</>
 					) : (
@@ -1258,34 +1325,6 @@ export function ContextPanel({
 					)}
 				</div>
 			</div>
-			{detail.canManage &&
-				editorOpen &&
-				!loading &&
-				// Todo items save as they change; only a rename needs the bar.
-				(kind === "markdown" || !loaded || dirty) && (
-				<PanelActions
-					dirty={dirty}
-					saving={saving}
-					disabled={!path.trim() || !path.trim().endsWith(".md")}
-					saveLabel={loaded ? "Save" : "Create"}
-					onDiscard={() => {
-						if (remoteState?.kind === "changed") {
-							setLoaded(remoteState.file);
-							setPath(remoteState.file.path);
-							setContent(remoteState.file.content);
-							setRemoteState(null);
-						} else if (remoteState?.kind === "deleted" || !loaded) {
-							resetToFirst();
-						} else {
-							setPath(loaded.path);
-							setContent(loaded.content);
-						}
-					}}
-					onSave={() => {
-						void save();
-					}}
-				/>
-			)}
 			<TreeDrawer
 				open={filesOpen}
 				onOpenChange={setFilesOpen}

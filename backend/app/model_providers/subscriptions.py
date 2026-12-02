@@ -34,6 +34,7 @@ from app.model_providers.schemas import (
     ModelSubscriptionResponse,
     PKCECompleteResponse,
     PKCELoginResponse,
+    SubscriptionUsageResponse,
 )
 from app.redis_client import get_redis
 from app.service import BaseService
@@ -70,6 +71,15 @@ def _pending_key(provider: SubscriptionProviderType, user_id: UUID) -> str:
 
 def _pkce_key(provider: SubscriptionProviderType, user_id: UUID) -> str:
     return f"model-subscriptions:{provider.value}:pkce:{user_id}"
+
+
+def _usage_key(provider: SubscriptionProviderType, user_id: UUID) -> str:
+    return f"model-subscriptions:{provider.value}:usage:{user_id}"
+
+
+# Short enough that a finished run shows up, long enough that every open
+# conversation tab does not poll the provider.
+_USAGE_CACHE_SECONDS = 30
 
 
 def _provider_type(provider: str) -> SubscriptionProviderType:
@@ -212,6 +222,35 @@ class ModelSubscriptionService(
             _response(provider, rows.get(provider.value))
             for provider in SubscriptionProviderType
         ]
+
+    async def get_usage(self, provider: str) -> SubscriptionUsageResponse:
+        """The plan's quota windows as the provider reports them. A provider
+        that cannot be reached yields `available=False`, never an error: the
+        quota is informative and must not break the conversation view."""
+        provider_type = _provider_type(provider)
+        key = _usage_key(provider_type, self.user_id)
+        cached = await get_redis().get(key)
+        if cached is not None:
+            return SubscriptionUsageResponse.model_validate_json(cached)
+        row = await self.repository.get_for_user(self.user_id, provider_type.value)
+        if row is None:
+            raise NotFoundError("Subscription not connected")
+        unavailable = SubscriptionUsageResponse(
+            provider=provider_type, plan_type=row.plan_type, available=False
+        )
+        tokens = await fresh_tokens(row)
+        if tokens is None:
+            return unavailable
+        if provider_type is SubscriptionProviderType.claude:
+            usage = await claude.fetch_usage(tokens.access_token, tokens.plan_type)
+        else:
+            usage = await chatgpt.fetch_usage(tokens.access_token, tokens.account_id)
+        if usage is None:
+            return unavailable
+        if usage.plan_type is None:
+            usage.plan_type = tokens.plan_type
+        await get_redis().set(key, usage.model_dump_json(), ex=_USAGE_CACHE_SECONDS)
+        return usage
 
     async def start_login(self, provider: str) -> DeviceLoginResponse:
         provider_type = _provider_type(provider)

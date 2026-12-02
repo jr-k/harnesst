@@ -31,6 +31,16 @@ import {
 } from "@/stores/chat-header-store";
 import { useModelsStore } from "@/stores/models-store";
 import { useProjectsStore } from "@/stores/projects-store";
+import { useUserStore } from "@/stores/user-store";
+import * as modelsApi from "@/lib/api/resources/models";
+import { cn } from "@/lib/utils";
+import type {
+	Model,
+	ModelCredentialSource,
+	SubscriptionProvider,
+	SubscriptionQuotaWindow,
+	SubscriptionUsage,
+} from "@/types/models";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import {
@@ -187,11 +197,190 @@ function CostBreakdown({ cost }: { cost: ThreadCost }) {
 	);
 }
 
+const SUBSCRIPTION_NAMES: Record<SubscriptionProvider, string> = {
+	chatgpt: "ChatGPT",
+	claude: "Claude",
+};
+
+const QUOTA_WARNING_PERCENT = 80;
+
+/** The subscription paying for the thread, mirroring the backend's choice:
+ * the account serves unless the thread asked for a key that exists. */
+function billedSubscription(
+	model: Model | undefined,
+	credentialSource: ModelCredentialSource | null,
+): SubscriptionProvider | null {
+	const sources = model?.credentialSources ?? [];
+	if (!sources.includes("account")) return null;
+	if (credentialSource === "api_key" && sources.includes("api_key")) return null;
+	if (model?.providers.includes("openai")) return "chatgpt";
+	if (model?.providers.includes("anthropic")) return "claude";
+	return null;
+}
+
+function formatQuotaPercent(value: number): string {
+	if (value > 0 && value < 1) return "<1%";
+	if (value > 99 && value < 100) return ">99%";
+	return `${Math.round(value)}%`;
+}
+
+function formatQuotaReset(iso: string, now = Date.now()): string {
+	const minutes = Math.round((new Date(iso).getTime() - now) / 60_000);
+	if (minutes <= 0) return "Resets now";
+	if (minutes < 60) return `Resets in ${minutes} min`;
+	const hours = Math.floor(minutes / 60);
+	if (hours < 24) return `Resets in ${hours} h ${minutes % 60} min`;
+	return `Resets ${new Date(iso).toLocaleString("en-US", {
+		weekday: "short",
+		hour: "numeric",
+		minute: "2-digit",
+	})}`;
+}
+
+function quotaTone(percent: number) {
+	if (percent >= 100) return { text: "text-destructive", bar: "bg-destructive" };
+	if (percent >= QUOTA_WARNING_PERCENT) return { text: "text-warning", bar: "bg-warning" };
+	return { text: "", bar: "bg-primary" };
+}
+
+const RING_RADII = [7.75, 4.25];
+
+/** Concentric rings, outermost first: the short window, then the long one. */
+function QuotaRings({ windows }: { windows: SubscriptionQuotaWindow[] }) {
+	return (
+		<svg viewBox="0 0 18 18" aria-hidden="true" className="size-[18px] shrink-0 -rotate-90">
+			{windows.map((window, index) => {
+				const radius = RING_RADII[index];
+				const circumference = 2 * Math.PI * radius;
+				const filled = (Math.min(window.usedPercent, 100) / 100) * circumference;
+				return (
+					<g key={window.label}>
+						<circle
+							cx="9"
+							cy="9"
+							r={radius}
+							fill="none"
+							strokeWidth="2"
+							className="stroke-current opacity-20"
+						/>
+						{filled > 0 && (
+							<circle
+								cx="9"
+								cy="9"
+								r={radius}
+								fill="none"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeDasharray={`${filled} ${circumference}`}
+								className={cn("stroke-current", quotaTone(window.usedPercent).text)}
+							/>
+						)}
+					</g>
+				);
+			})}
+		</svg>
+	);
+}
+
+/** Rings plus each window's percentage, e.g. "12% / 40%". */
+function QuotaGauge({ windows }: { windows: SubscriptionQuotaWindow[] }) {
+	return (
+		<span className="flex flex-none items-center gap-1.5 tabular-nums">
+			<QuotaRings windows={windows} />
+			<span>
+				{windows.map((window, index) => (
+					<span key={window.label}>
+						{index > 0 && <span className="text-meta"> / </span>}
+						<span className={quotaTone(window.usedPercent).text}>
+							{formatQuotaPercent(window.usedPercent)}
+						</span>
+					</span>
+				))}
+			</span>
+		</span>
+	);
+}
+
+interface HeaderQuota {
+	provider: SubscriptionProvider;
+	usage: SubscriptionUsage | null;
+	loading: boolean;
+	/** The header gauge: the plan's first (shortest) window, then the
+	 * fullest of the longer ones. Empty when nothing was reported. */
+	rings: SubscriptionQuotaWindow[];
+}
+
+function gaugeWindows(windows: SubscriptionQuotaWindow[]): SubscriptionQuotaWindow[] {
+	const [short, ...longer] = windows;
+	if (!short) return [];
+	const fullest = longer.reduce<SubscriptionQuotaWindow | null>(
+		(best, window) =>
+			best === null || window.usedPercent > best.usedPercent ? window : best,
+		null,
+	);
+	return fullest ? [short, fullest] : [short];
+}
+
+/** The quota of the subscription paying for the open thread, re-read with
+ * every cost refresh (each settled run) and when the details open. */
+function useHeaderQuota(
+	provider: SubscriptionProvider | null,
+	refreshKey: unknown,
+): { quota: HeaderQuota | null; refresh: () => void } {
+	const [result, setResult] = useState<{
+		provider: SubscriptionProvider;
+		usage: SubscriptionUsage | null;
+	} | null>(null);
+	const [tick, setTick] = useState(0);
+	useEffect(() => {
+		if (!provider) return;
+		let stale = false;
+		void modelsApi.getSubscriptionUsage(provider).then(
+			(usage) => {
+				if (!stale) setResult({ provider, usage });
+			},
+			() => {
+				if (!stale) setResult({ provider, usage: null });
+			},
+		);
+		return () => {
+			stale = true;
+		};
+	}, [provider, refreshKey, tick]);
+	const refresh = useCallback(() => {
+		setTick((value) => value + 1);
+	}, []);
+	if (!provider) return { quota: null, refresh };
+	const usage = result?.provider === provider ? result.usage : null;
+	return {
+		quota: {
+			provider,
+			usage,
+			loading: result?.provider !== provider,
+			rings: usage?.available ? gaugeWindows(usage.windows) : [],
+		},
+		refresh,
+	};
+}
+
 function useHeaderModelCost() {
 	const modelId = useChatHeaderStore((state) => state.modelId);
+	const ownerId = useChatHeaderStore((state) => state.ownerId);
+	const credentialSource = useChatHeaderStore((state) => state.credentialSource);
 	const cost = useChatHeaderStore((state) => state.cost);
+	const userId = useUserStore((state) => state.user?.id ?? null);
 	const model = useModelsStore((state) =>
 		state.models.find((candidate) => candidate.id === modelId),
+	);
+	// Quotas belong to the viewer's own subscription: never shown on
+	// someone else's thread.
+	const provider =
+		ownerId !== null && ownerId === userId
+			? billedSubscription(model, credentialSource)
+			: null;
+	const { quota, refresh: refreshQuota } = useHeaderQuota(
+		provider,
+		cost?.callCount,
 	);
 	const showCost = cost !== null && cost.callCount > 0;
 	const costLabel = !showCost
@@ -199,27 +388,187 @@ function useHeaderModelCost() {
 		: cost.unpricedCallCount === cost.callCount
 			? "Unavailable"
 			: `${cost.complete ? "" : "≥"}${formatPillCost(cost.knownCost)}`;
-	return { modelId, model, cost: showCost ? cost : null, costLabel };
+	return {
+		modelId,
+		model,
+		cost: showCost ? cost : null,
+		costLabel,
+		quota,
+		refreshQuota,
+	};
+}
+
+function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
+	const name = SUBSCRIPTION_NAMES[quota.provider];
+	if (quota.loading) {
+		return (
+			<div className="space-y-2">
+				<div className="h-3 w-24 animate-pulse rounded bg-hairline dark:bg-white/10" />
+				<div className="h-1.5 w-full animate-pulse rounded-full bg-hairline dark:bg-white/10" />
+				<div className="h-3 w-32 animate-pulse rounded bg-hairline dark:bg-white/10" />
+			</div>
+		);
+	}
+	const usage = quota.usage;
+	if (!usage?.available) {
+		return (
+			<div className="text-[12px]">
+				<p className="font-semibold text-foreground">Quota unavailable</p>
+				<p className="mt-1 leading-5 text-meta">
+					{name} did not report the usage of your subscription. Try again in a
+					moment.
+				</p>
+			</div>
+		);
+	}
+	const plan = usage.planType
+		? `${usage.planType.charAt(0).toUpperCase()}${usage.planType.slice(1).replaceAll("_", " ")} plan`
+		: "Subscription";
+	return (
+		<div className="text-[12px]">
+			<p className="text-meta">
+				{name} / {plan}
+			</p>
+			{usage.windows.length === 0 ? (
+				<p className="mt-2 leading-5 text-meta">
+					No usage limit reported for this plan.
+				</p>
+			) : (
+				<ul className="mt-2.5 space-y-3">
+					{usage.windows.map((window) => {
+						const tone = quotaTone(window.usedPercent);
+						return (
+							<li key={window.label}>
+								<div className="flex items-baseline justify-between gap-3">
+									<span className="text-subtle">{window.label}</span>
+									<span
+										className={cn(
+											"font-mono font-semibold tabular-nums text-foreground",
+											tone.text,
+										)}
+									>
+										{formatQuotaPercent(window.usedPercent)}
+									</span>
+								</div>
+								<div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-hairline dark:bg-white/10">
+									<div
+										className={cn("h-full rounded-full", tone.bar)}
+										style={{ width: `${Math.min(window.usedPercent, 100)}%` }}
+									/>
+								</div>
+								{window.resetsAt && (
+									<p className="mt-1 text-[11px] text-meta">
+										{formatQuotaReset(window.resetsAt)}
+									</p>
+								)}
+							</li>
+						);
+					})}
+				</ul>
+			)}
+			{usage.limitReached && (
+				<p className="mt-3 rounded-[8px] bg-warning-bg px-3 py-2 leading-[1.5] text-warning">
+					Usage limit reached. {name} refuses new requests until the limit
+					resets.
+				</p>
+			)}
+		</div>
+	);
+}
+
+const USAGE_VIEWS = [
+	{ key: "cost", label: "Cost" },
+	{ key: "quota", label: "Quota" },
+] as const;
+
+/** Cost alone on an API key; Cost and Quota side by side on a subscription. */
+function ModelUsageDetails({
+	cost,
+	quota,
+}: {
+	cost: ThreadCost | null;
+	quota: HeaderQuota | null;
+}) {
+	const [view, setView] = useState<"cost" | "quota">("quota");
+	const costView = cost ? (
+		<>
+			<CostBreakdown cost={cost} />
+			{quota && (
+				<p className="mt-2 text-[12px] leading-5 text-meta">
+					Estimated at API prices. Your {SUBSCRIPTION_NAMES[quota.provider]}{" "}
+					subscription covers these calls.
+				</p>
+			)}
+		</>
+	) : (
+		<p className="text-[12px] leading-5 text-meta">No model calls recorded yet.</p>
+	);
+	if (!quota) return costView;
+	return (
+		<>
+			<div
+				role="tablist"
+				aria-label="Usage view"
+				className="mb-3 grid grid-cols-2 rounded-[6px] bg-hover p-0.5 dark:bg-white/5"
+			>
+				{USAGE_VIEWS.map(({ key, label }) => (
+					<button
+						key={key}
+						type="button"
+						role="tab"
+						aria-selected={view === key}
+						className={cn(
+							"cursor-pointer whitespace-nowrap rounded-[4px] px-2 py-1 text-[11.5px] font-semibold transition-colors",
+							view === key
+								? "bg-card text-foreground shadow-xs dark:bg-white/10"
+								: "text-meta hover:text-foreground",
+						)}
+						onClick={() => {
+							setView(key);
+						}}
+					>
+						{label}
+					</button>
+				))}
+			</div>
+			{view === "cost" ? costView : <QuotaBreakdown quota={quota} />}
+		</>
+	);
 }
 
 function ModelCostPill() {
-	const { modelId, model, cost, costLabel } = useHeaderModelCost();
+	const { modelId, model, cost, costLabel, quota, refreshQuota } =
+		useHeaderModelCost();
 	if (!modelId) return null;
 
 	const showCost = cost !== null;
+	const rings = quota?.rings ?? [];
+	const showDetails = showCost || rings.length > 0;
 	const name = model?.name ?? modelId;
+	const ariaParts = [
+		`Model ${name}`,
+		...rings.map(
+			(window) => `${window.label} ${formatQuotaPercent(window.usedPercent)} used`,
+		),
+		showCost && `cost ${costLabel}`,
+	].filter(Boolean);
 	const pill = (
 		<span
 			tabIndex={0}
-			aria-label={showCost ? `Model ${name}, cost ${costLabel}` : `Model ${name}`}
+			aria-label={ariaParts.join(", ")}
 			className={`hidden h-[30px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border bg-white text-[13px] font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40 md:flex dark:bg-white/5 ${
-				showCost ? "pl-2 pr-3" : "w-[30px] justify-center"
+				showDetails ? "pl-2 pr-3" : "w-[30px] justify-center"
 			}`}
 		>
 			{model?.chefSlug ? (
 				<ModelSelectorLogo provider={model.chefSlug} />
 			) : (
 				<Cpu className="size-3.5 text-meta" />
+			)}
+			{rings.length > 0 && (
+				<span className="flex-none border-l border-border pl-2 text-subtle">
+					<QuotaGauge windows={rings} />
+				</span>
 			)}
 			{showCost && (
 				<span className="flex-none border-l border-border pl-2 text-right tabular-nums text-subtle">
@@ -228,15 +577,21 @@ function ModelCostPill() {
 			)}
 		</span>
 	);
-	return showCost ? (
-		<HoverCard openDelay={150} closeDelay={100}>
+	return showCost || quota ? (
+		<HoverCard
+			openDelay={150}
+			closeDelay={100}
+			onOpenChange={(open) => {
+				if (open && quota) refreshQuota();
+			}}
+		>
 			<HoverCardTrigger asChild>{pill}</HoverCardTrigger>
 			<HoverCardContent align="end" className="w-80">
 				<div className="mb-3 flex items-center gap-2 border-b border-border pb-2.5 text-[12.5px] font-semibold text-foreground">
 					{model?.chefSlug && <ModelSelectorLogo provider={model.chefSlug} />}
 					<span className="min-w-0 truncate">{name}</span>
 				</div>
-				<CostBreakdown cost={cost} />
+				<ModelUsageDetails cost={cost} quota={quota} />
 			</HoverCardContent>
 		</HoverCard>
 	) : (
@@ -247,33 +602,27 @@ function ModelCostPill() {
 }
 
 function ChatMobileModelCost() {
-	const { modelId, model, cost, costLabel } = useHeaderModelCost();
+	const { modelId, model, cost, costLabel, quota } = useHeaderModelCost();
 	if (!modelId) return null;
+	const rings = quota?.rings ?? [];
 	return (
 		<section className="mb-6">
 			<div className="mb-2 px-1">
 				<h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-					Model and cost
+					{quota ? "Model, cost and quota" : "Model and cost"}
 				</h2>
 			</div>
 			<div className="overflow-hidden rounded-[12px] border border-sidebar-border bg-card">
 				<div className="flex min-h-14 items-center gap-2.5 px-4 py-2.5 text-[15px] font-semibold text-sidebar-foreground">
 					{model?.chefSlug && <ModelSelectorLogo provider={model.chefSlug} />}
 					<span className="min-w-0 truncate">{model?.name ?? modelId}</span>
-					{costLabel && (
-						<span className="ml-auto flex-none tabular-nums text-sidebar-muted">
-							{costLabel}
-						</span>
-					)}
+					<span className="ml-auto flex flex-none items-center gap-2.5 tabular-nums text-sidebar-muted">
+						{rings.length > 0 && <QuotaGauge windows={rings} />}
+						{costLabel}
+					</span>
 				</div>
 				<div className="border-t border-sidebar-border px-4 py-3">
-					{cost ? (
-						<CostBreakdown cost={cost} />
-					) : (
-						<p className="text-[13.5px] leading-5 text-sidebar-muted">
-							No model calls recorded yet.
-						</p>
-					)}
+					<ModelUsageDetails cost={cost} quota={quota} />
 				</div>
 			</div>
 		</section>

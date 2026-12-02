@@ -3,6 +3,7 @@
 import {
 	forwardRef,
 	type ComponentPropsWithoutRef,
+	type ReactNode,
 	useEffect,
 	useMemo,
 	useRef,
@@ -16,8 +17,9 @@ import {
 	CircleCheck,
 	ChevronDown,
 	ChevronRight,
-	CornerLeftUp,
+	ArrowLeft,
 	Folder,
+	FolderOpen,
 	FolderInput,
 	FolderPlus,
 	ListTree,
@@ -101,6 +103,11 @@ import type {
 	ProjectThread,
 	ProjectTrigger,
 } from "@/types/projects";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+	SettingsSection,
+} from "../../settings/settings-ui";
 import { type ProjectTab, ProjectTabs } from "./project-tabs";
 
 type ProjectView = "directory" | "split";
@@ -183,12 +190,13 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 
 	if (!project.canManage) {
 		return (
-			<h1 className="flex min-w-0 items-center gap-2 font-display text-[20px] font-semibold text-foreground">
-				{project.emoji && (
-					<span aria-hidden className="shrink-0 text-[19px]">
-						{project.emoji}
-					</span>
-				)}
+			<h1 className="flex min-w-0 items-center gap-2 font-display text-[16px] font-semibold text-foreground">
+				<span
+					aria-hidden
+					className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-card text-[16px] shadow-raised dark:border-white/10 dark:bg-white/[0.04]"
+				>
+					{project.emoji ?? <Folder className="size-4 text-brand" />}
+				</span>
 				<span className="truncate">{project.name}</span>
 			</h1>
 		);
@@ -229,7 +237,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 						event.preventDefault();
 						setPickerOpen(true);
 					}}
-					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-transparent text-[18px] outline-none transition-colors hover:border-border hover:bg-card focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring/30"
+					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-[16px] shadow-raised outline-none transition-colors hover:border-border-hover hover:bg-hover focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
 				>
 					{emoji ?? <Folder className="size-4 text-brand" />}
 				</button>
@@ -255,7 +263,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 						event.currentTarget.blur();
 					}
 				}}
-				className="-ml-1 h-8 min-w-0 flex-1 rounded-[7px] border border-transparent bg-transparent px-1 font-display text-[20px] font-semibold text-foreground outline-none transition-colors hover:border-border focus:border-brand focus:bg-card"
+				className="h-8 min-w-[4ch] max-w-full rounded-[8px] border border-transparent bg-transparent px-1.5 font-display text-[16px] font-semibold text-foreground outline-none transition-colors [field-sizing:content] hover:border-border focus:border-brand focus:bg-card"
 			/>
 			{pending > 0 && (
 				<Loader2
@@ -314,14 +322,19 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 
 	if (!project.canManage) {
 		return project.description ? (
-			<p className="mt-2 max-w-2xl whitespace-pre-wrap text-[12px] leading-5 text-label">
+			<p className="mt-0.5 max-w-[720px] whitespace-pre-wrap text-[12.5px] leading-5 text-subtle dark:text-panel-body">
 				{project.description}
 			</p>
-		) : null;
+		) : (
+			<p className="mt-0.5 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+				Folders, conversations, and triggers at the top level of this
+				project
+			</p>
+		);
 	}
 
 	return (
-		<div className="relative mt-1.5 w-full sm:w-1/2">
+		<div className="relative -ml-1.5 w-full max-w-[720px]">
 			<textarea
 				ref={textareaRef}
 				rows={1}
@@ -346,7 +359,7 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 						event.currentTarget.blur();
 					}
 				}}
-				className="-ml-1 block w-full resize-none overflow-hidden rounded-[7px] border border-transparent bg-transparent py-0.5 pl-1 pr-6 text-[12px] leading-5 text-label outline-none transition-colors placeholder:text-meta hover:border-border focus:border-brand focus:bg-card"
+				className="block w-full resize-none overflow-hidden rounded-[7px] border border-transparent bg-transparent py-0.5 pl-1.5 pr-6 text-[12.5px] leading-5 text-subtle outline-none transition-colors placeholder:text-meta hover:border-border focus:border-brand focus:bg-card focus:text-foreground dark:text-panel-body"
 			/>
 			{saving && (
 				<Loader2
@@ -366,7 +379,7 @@ function ProjectViewToggle({
 	onChange: (value: ProjectView) => void;
 }) {
 	return (
-		<div className="inline-flex shrink-0 rounded-[7px] border border-border bg-card p-0.5">
+		<div className="inline-flex shrink-0 rounded-[9px] border border-input bg-hover/60 p-0.5 dark:border-white/10 dark:bg-white/[0.04]">
 			{[
 				{
 					value: "directory" as const,
@@ -389,10 +402,10 @@ function ProjectViewToggle({
 						onChange(option.value);
 					}}
 					className={cn(
-						"flex size-8 cursor-pointer items-center justify-center rounded-[5px] transition-colors",
+						"flex size-7 cursor-pointer items-center justify-center rounded-[7px] transition-colors",
 						value === option.value
-							? "bg-hover text-foreground dark:bg-white/10 dark:text-foreground"
-							: "text-meta hover:text-foreground",
+							? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-white/[0.12]"
+							: "text-subtle hover:text-foreground dark:text-panel-body",
 					)}
 				>
 					<option.icon className="size-3.5" />
@@ -422,37 +435,21 @@ const ResourceMenuButton = forwardRef<
 	);
 });
 
-function ParentFolderRow({
-	parentName,
-	onOpen,
-}: {
-	parentName: string;
-	onOpen: () => void;
-}) {
-	return (
-		<button
-			type="button"
-			onClick={onOpen}
-			aria-label={`Back to ${parentName}`}
-			className="group flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-border bg-card/60 px-3 py-3 text-left transition-[border-color,background-color] hover:border-border-hover hover:bg-card"
-		>
-			<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand dark:bg-panel-terminal/15 dark:text-panel-terminal">
-				<CornerLeftUp className="size-4" />
-			</span>
-			<span className="min-w-0">
-				<span className="block font-mono text-[13px] font-semibold text-foreground">
-					..
-				</span>
-				<span className="mt-0.5 block truncate text-[10.5px] text-meta">
-					Back to {parentName}
-				</span>
-			</span>
-		</button>
-	);
+const primaryButtonClass =
+	"inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] bg-foreground px-3.5 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90";
+const secondaryButtonClass =
+	"inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-input bg-card px-3 text-[12.5px] font-medium text-foreground shadow-raised transition-colors hover:border-border-hover hover:bg-hover dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.08]";
+
+const rowClass =
+	"group flex min-h-[56px] items-center gap-3 px-3 transition-colors hover:bg-hover/50 dark:hover:bg-white/[0.03]";
+
+function pluralize(count: number, noun: string) {
+	return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
 
 function FolderRow({
 	folder,
+	summary,
 	onOpen,
 	onCreate,
 	onEdit,
@@ -461,6 +458,7 @@ function FolderRow({
 	canManage,
 }: {
 	folder: ProjectFolder;
+	summary: string;
 	onOpen: () => void;
 	onCreate: () => void;
 	onEdit: () => void;
@@ -469,21 +467,24 @@ function FolderRow({
 	canManage: boolean;
 }) {
 	return (
-		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
+		<div className={rowClass}>
 			<button
 				type="button"
 				onClick={onOpen}
-				className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 text-left"
+				className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 self-stretch py-2.5 text-left"
 			>
-				<span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-brand/10 text-brand dark:bg-panel-terminal/15 dark:text-panel-terminal">
+				<SettingsIconTile className="border-brand/20 bg-brand/10 text-brand dark:border-panel-terminal/20 dark:bg-panel-terminal/10 dark:text-panel-terminal">
 					<Folder className="size-4" />
-				</span>
-				<span className="min-w-0">
-					<span className="block truncate text-[13px] font-semibold text-foreground">
+				</SettingsIconTile>
+				<span className="min-w-0 flex-1">
+					<span className="block truncate text-[13.5px] font-medium text-foreground">
 						{folder.name}
 					</span>
-					<span className="mt-0.5 block text-[10.5px] text-meta">Folder</span>
+					<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+						{summary}
+					</span>
 				</span>
+				<ChevronRight className="size-4 shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
 			</button>
 			{canManage && (
 				<DropdownMenu
@@ -520,6 +521,7 @@ function FolderRow({
 
 function ThreadRow({
 	thread,
+	meta,
 	selectable,
 	selected,
 	selectionMode,
@@ -531,6 +533,7 @@ function ThreadRow({
 	onDelete,
 }: {
 	thread: ProjectThread;
+	meta: string;
 	selectable: boolean;
 	selected: boolean;
 	selectionMode: boolean;
@@ -545,10 +548,8 @@ function ThreadRow({
 	return (
 		<div
 			className={cn(
-				"group flex min-h-14 items-center rounded-[10px] border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:shadow-raised",
-				selected
-					? "border-brand/45 dark:border-panel-terminal/45"
-					: "border-border hover:border-border-hover",
+				rowClass,
+				selected && "bg-brand/[0.06] hover:bg-brand/[0.08] dark:bg-panel-terminal/[0.08]",
 			)}
 		>
 			<SelectableLeading
@@ -557,11 +558,11 @@ function ThreadRow({
 				disabled={!selectable}
 				label={`Select ${title}`}
 				onToggle={onToggleSelected}
-				className="mr-3 size-9"
+				className="size-8"
 			>
-				<span className="flex size-9 items-center justify-center rounded-[9px] bg-sidebar text-meta dark:bg-white/5 dark:text-panel-dim">
+				<SettingsIconTile>
 					<MessageSquare className="size-4" />
-				</span>
+				</SettingsIconTile>
 			</SelectableLeading>
 			<Link
 				href={`/agents/${thread.agentId}/chat/${thread.id}`}
@@ -571,10 +572,17 @@ function ThreadRow({
 					event.preventDefault();
 					onToggleSelected(event.shiftKey);
 				}}
-				className="min-w-0 flex-1 py-3"
+				className="min-w-0 flex-1 self-stretch py-2.5"
 			>
 				<span className="flex items-center gap-1.5">
-					<span className="truncate text-[13px] font-semibold text-foreground">
+					<span
+						className={cn(
+							"truncate text-[13.5px] font-medium",
+							thread.completedAt
+								? "text-subtle dark:text-panel-body"
+								: "text-foreground",
+						)}
+					>
 						{title}
 					</span>
 					{thread.isUnread && <ThreadUnreadBadge />}
@@ -583,11 +591,11 @@ function ThreadRow({
 						lastRunStatus={thread.lastRunStatus}
 					/>
 				</span>
-				<span className="mt-0.5 block text-[10.5px] text-meta">
-					{thread.completedAt ? "Completed conversation" : "Conversation"}
+				<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+					{meta}
 				</span>
 			</Link>
-			<span className="ml-3 mr-1 flex size-8 shrink-0 items-center justify-center">
+			<span className="flex size-8 shrink-0 items-center justify-center">
 				{thread.canComplete ? (
 					<ConversationCompletionButton
 						completed={thread.completedAt !== null}
@@ -668,16 +676,26 @@ function TriggerRow({
 	onMove: () => void;
 }) {
 	return (
-		<div className="group flex min-h-14 items-center rounded-[10px] border border-border bg-card px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-raised">
-			<span className="mr-3 flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-warning-bg text-warning">
+		<div className={rowClass}>
+			<SettingsIconTile className="border-warning/20 bg-warning-bg text-warning">
 				<AlarmClock className="size-4" />
-			</span>
-			<Link href={`/triggers/${trigger.id}`} className="min-w-0 flex-1 py-3">
-				<span className="block truncate text-[13px] font-semibold text-foreground">
+			</SettingsIconTile>
+			<Link
+				href={`/triggers/${trigger.id}`}
+				className="min-w-0 flex-1 self-stretch py-2.5"
+			>
+				<span className="block truncate text-[13.5px] font-medium text-foreground">
 					{trigger.name}
 				</span>
-				<span className="mt-0.5 block text-[10.5px] text-meta">
-					{trigger.isActive ? "Active trigger" : "Paused trigger"}
+				<span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-subtle dark:text-panel-body">
+					<span
+						aria-hidden
+						className={cn(
+							"size-1.5 rounded-full",
+							trigger.isActive ? "bg-emerald-500" : "bg-faint",
+						)}
+					/>
+					{trigger.isActive ? "Active" : "Paused"}
 				</span>
 			</Link>
 			{trigger.canManage && (
@@ -698,6 +716,7 @@ function TriggerRow({
 
 function ProjectTreeNavigation({
 	detail,
+	rootLabel,
 	selectedFolderId,
 	expanded,
 	onSelect,
@@ -705,6 +724,7 @@ function ProjectTreeNavigation({
 	onToggleCompletion,
 }: {
 	detail: ProjectDetail;
+	rootLabel: string;
 	selectedFolderId: string | null;
 	expanded: Set<string>;
 	onSelect: (id: string | null) => void;
@@ -775,7 +795,7 @@ function ProjectTreeNavigation({
 			return (
 				<li key={thread.id} role="treeitem" aria-selected={false}>
 					<div
-						className="flex h-8 items-center rounded-[6px] transition-colors hover:bg-hover dark:hover:bg-white/10"
+						className="flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 						style={{ paddingLeft: `${depth * 12 + 4}px` }}
 					>
 						<span className="size-6 shrink-0" />
@@ -819,8 +839,10 @@ function ProjectTreeNavigation({
 						>
 							<span
 								className={cn(
-									"truncate text-[11.5px]",
-									thread.completedAt ? "text-meta" : "text-foreground",
+									"truncate text-[12.5px]",
+									thread.completedAt
+										? "text-meta"
+										: "text-subtle dark:text-panel-body",
 								)}
 							>
 								{title}
@@ -851,8 +873,9 @@ function ProjectTreeNavigation({
 					>
 						<div
 							className={cn(
-								"flex h-8 items-center rounded-[6px] transition-colors hover:bg-hover dark:hover:bg-white/10",
-								isSelected && "bg-hover dark:bg-white/10",
+								"flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+								isSelected &&
+									"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
 							)}
 							style={{ paddingLeft: `${depth * 12 + 4}px` }}
 						>
@@ -892,7 +915,12 @@ function ProjectTreeNavigation({
 								className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch text-left"
 							>
 								<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
-								<span className="truncate text-[11.5px] font-medium text-foreground">
+								<span
+									className={cn(
+										"truncate text-[12.5px] text-foreground",
+										isSelected ? "font-semibold" : "font-medium",
+									)}
+								>
 									{folder.name}
 								</span>
 							</button>
@@ -934,14 +962,16 @@ function ProjectTreeNavigation({
 						});
 					}}
 					className={cn(
-						"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[6px] px-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/10",
-						selectedFolderId === null && "bg-hover dark:bg-white/10",
+						"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[8px] px-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+						selectedFolderId === null &&
+							"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
 					)}
 				>
-					<Folder className="size-3.5 text-brand dark:text-panel-terminal" />
-					<span className="truncate text-[11.5px] font-semibold text-foreground">
-						Project root
+					<FolderOpen className="size-3.5 text-brand dark:text-panel-terminal" />
+					<span className="truncate text-[12.5px] font-semibold text-foreground">
+						{rootLabel}
 					</span>
+
 				</button>
 			</li>
 			{renderFolders(null, 0)}
@@ -1298,10 +1328,34 @@ export default function ProjectDetailView({
 			: []),
 	];
 
+	const agentNames = new Map(allAgents.map((agent) => [agent.id, agent.name]));
+	const folderSummary = (folder: ProjectFolder) => {
+		const parts = [
+			pluralize(normalized.foldersByParent.get(folder.id)?.length ?? 0, "folder"),
+			pluralize(
+				normalized.threadsByFolder.get(folder.id)?.length ?? 0,
+				"conversation",
+			),
+		];
+		const triggerCount = normalized.triggersByFolder.get(folder.id)?.length ?? 0;
+		if (triggerCount > 0) parts.push(pluralize(triggerCount, "trigger"));
+		return parts.join(" / ");
+	};
+	const threadMeta = (thread: ProjectThread) =>
+		[
+			agentNames.get(thread.agentId) ?? "Unknown agent",
+			new Date(thread.createdAt).toLocaleDateString(undefined, {
+				month: "short",
+				day: "numeric",
+			}),
+			...(thread.completedAt ? ["Completed"] : []),
+		].join(" / ");
+
 	const renderFolder = (folder: ProjectFolder) => (
 		<FolderRow
 			key={folder.id}
 			folder={folder}
+			summary={folderSummary(folder)}
 			canManage={detail.canManage}
 			onOpen={() => {
 				updateQuery({ folder: folder.id });
@@ -1328,6 +1382,7 @@ export default function ProjectDetailView({
 		<ThreadRow
 			key={thread.id}
 			thread={thread}
+			meta={threadMeta(thread)}
 			selectable={isSelectable(thread)}
 			selected={selection.isSelected(thread.id)}
 			selectionMode={selection.selectionMode}
@@ -1376,61 +1431,130 @@ export default function ProjectDetailView({
 		/>
 	);
 
-	const resourceList = needle ? (
-		searchFolders.length + searchThreads.length + searchTriggers.length > 0 ? (
-			<div className="grid grid-cols-1 gap-2">
-				{searchFolders.map(renderFolder)}
-				{searchThreads.map(renderThread)}
-				{searchTriggers.map(renderTrigger)}
-			</div>
-		) : (
-			<div className="flex min-h-60 flex-col items-center justify-center text-center">
-				<Search className="size-7 text-faint" />
-				<p className="mt-3 text-[13px] font-semibold text-foreground">
-					No project resources found
-				</p>
-				<p className="mt-1 text-[11.5px] text-meta">
-					Try another folder, conversation, or trigger name.
-				</p>
-			</div>
-		)
-	) : (
-		<div className="grid grid-cols-1 gap-2">
-			{selectedFolderId !== null && (
-				<ParentFolderRow
-					parentName={
-						(parentFolderId &&
-							normalized.foldersById.get(parentFolderId)?.name) ||
-						detail.name
-					}
-					onOpen={() => {
-						updateQuery({ folder: parentFolderId });
-					}}
-				/>
-			)}
-			{folders.length + threads.length + triggers.length > 0 ? (
-				<>
-					{folders.map(renderFolder)}
-					{threads.map(renderThread)}
-					{triggers.map(renderTrigger)}
-				</>
-			) : (
-				<div className="flex min-h-60 flex-col items-center justify-center rounded-[12px] border border-dashed border-border bg-sidebar/30 text-center">
-					<Folder className="size-8 text-faint" />
-					<p className="mt-3 text-[13px] font-semibold text-foreground">
-						This folder is empty
-					</p>
-					<p className="mt-1 max-w-xs text-[11.5px] leading-5 text-meta">
-						Start a conversation or create a folder to organize project work.
-					</p>
+	const bulkBar = selectableThreadIds.length > 0 && (
+		<BulkActionBar
+			selectedCount={selection.selectedCount}
+			totalCount={selectableThreadIds.length}
+			allSelected={selection.allSelected}
+			someSelected={selection.someSelected}
+			onToggleAll={selection.toggleAll}
+			onClear={selection.clear}
+			menu={
+				bulkThreads.length > 0 && (
+					<ThreadBulkMenu
+						threads={bulkThreads}
+						trigger={
+							<button
+								type="button"
+								title="Bulk options"
+								aria-label={`Bulk options for ${bulkThreads.length} selected conversation${
+									bulkThreads.length === 1 ? "" : "s"
+								}`}
+								className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
+							>
+								<MoreHorizontal className="size-3.5" />
+							</button>
+						}
+						onUpdated={() => {
+							void refreshDetail(detail.id);
+						}}
+					/>
+				)
+			}
+			actions={bulkActions}
+			showWhenEmpty
+		/>
+	);
+	const resourceSection = (
+		title: string,
+		items: ReactNode[],
+		leading?: ReactNode,
+	) =>
+		items.length > 0 && (
+			<SettingsSection
+				title={
+					<span className="flex items-baseline gap-2">
+						{title}
+						<span className="font-mono text-[11.5px] font-normal text-meta dark:text-panel-dim">
+							{items.length}
+						</span>
+					</span>
+				}
+				bare
+			>
+				{leading}
+				<SettingsGroup>{items}</SettingsGroup>
+			</SettingsSection>
+		);
+	const shownFolders = needle ? searchFolders : folders;
+	const shownTriggers = needle ? searchTriggers : triggers;
+	const isEmptyView =
+		shownFolders.length + visibleThreads.length + shownTriggers.length === 0;
+
+	const resourceList = isEmptyView ? (
+		<div className="flex min-h-72 flex-col items-center justify-center rounded-[14px] border border-dashed border-border px-6 py-12 text-center dark:border-white/10">
+			<SettingsIconTile className="size-11 rounded-[12px]">
+				{needle ? (
+					<Search className="size-[18px]" />
+				) : (
+					<FolderOpen className="size-[18px]" />
+				)}
+			</SettingsIconTile>
+			<p className="mt-4 text-[14px] font-semibold text-foreground">
+				{needle
+					? "No project resources found"
+					: selectedFolderId
+						? "This folder is empty"
+						: "Nothing in this project yet"}
+			</p>
+			<p className="mt-1 max-w-sm text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body">
+				{needle
+					? "Try another folder, conversation, or trigger name."
+					: "Start a conversation or create a folder to organize project work."}
+			</p>
+			{!needle && (
+				<div className="mt-5 flex flex-wrap justify-center gap-2">
+					{detail.canManage && (
+						<button
+							type="button"
+							onClick={() => {
+								setFolderDialog({ folder: null, parentId: selectedFolderId });
+							}}
+							className={secondaryButtonClass}
+						>
+							<FolderPlus className="size-3.5" />
+							New folder
+						</button>
+					)}
+					<button
+						type="button"
+						onClick={() => {
+							startConversation(selectedFolderId);
+						}}
+						className={primaryButtonClass}
+					>
+						<SquarePen className="size-3.5" />
+						New conversation
+					</button>
 				</div>
 			)}
 		</div>
+	) : (
+		<>
+			{resourceSection("Folders", shownFolders.map(renderFolder))}
+			{resourceSection(
+				"Conversations",
+				visibleThreads.map(renderThread),
+				bulkBar && <div className="mb-2">{bulkBar}</div>,
+			)}
+			{resourceSection("Triggers", shownTriggers.map(renderTrigger))}
+		</>
 	);
 
 	const projectTree = (
 		<ProjectTreeNavigation
 			detail={detail}
+			rootLabel={detail.name}
 			selectedFolderId={selectedFolderId}
 			expanded={effectiveExpanded}
 			onSelect={(id) => {
@@ -1450,6 +1574,10 @@ export default function ProjectDetailView({
 			}}
 		/>
 	);
+
+	const parentName =
+		(parentFolderId && normalized.foldersById.get(parentFolderId)?.name) ||
+		detail.name;
 
 	return (
 		<>
@@ -1528,155 +1656,158 @@ export default function ProjectDetailView({
 					detail={detail}
 					tab={tab}
 					onTabChange={setTab}
+					leading={
+						<>
+							<ProjectIdentityHeading project={detail} />
+							{detail.canManage && !isDesktop && (
+								<span className="shrink-0 max-sm:hidden">
+									<ProjectVisibilityEditor project={detail} />
+								</span>
+							)}
+						</>
+					}
+					trailing={
+						<>
+							{detail.canManage && (
+								<button
+									type="button"
+									aria-label="New folder"
+									title="New folder"
+									onClick={() => {
+										setFolderDialog({
+											folder: null,
+											parentId: tab === "explorer" ? selectedFolderId : null,
+										});
+									}}
+									className={cn(secondaryButtonClass, "px-2.5")}
+								>
+									<FolderPlus className="size-3.5" />
+								</button>
+							)}
+							<button
+								type="button"
+								onClick={() => {
+									startConversation(tab === "explorer" ? selectedFolderId : null);
+								}}
+								className={primaryButtonClass}
+							>
+								<SquarePen className="size-3.5" />
+								<span className="max-sm:hidden">New conversation</span>
+								<span className="sm:hidden">New</span>
+							</button>
+						</>
+					}
 					explorer={
-						<div className="flex min-h-0 min-w-0 flex-1 flex-col">
-							<div className="border-b border-border px-4 py-3 sm:px-6">
-								<div className="flex items-center gap-2">
-									<div className="relative min-w-0 flex-1">
-										<Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-meta" />
-										<input
-											value={query}
-											onChange={(event) => {
-												setQuery(event.target.value);
-											}}
-											placeholder="Search folders, conversations, and triggers"
-											className="h-9 w-full rounded-[8px] border border-input bg-card pl-9 pr-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
-										/>
-									</div>
-									<div className="hidden md:contents">
-										<ProjectViewToggle value={view} onChange={setView} />
-									</div>
-									<button
-										type="button"
-										aria-label="Open project tree"
-										title="Project tree"
-										onClick={() => {
-											setTreeOpen(true);
-										}}
-										className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-meta transition-colors hover:text-foreground md:hidden"
-									>
-										<ListTree className="size-4" />
-									</button>
-									<DropdownMenu
-										trigger={
+						<div className="flex min-h-0 min-w-0 flex-1">
+							{view === "split" && (
+								<aside className="hidden w-[248px] shrink-0 flex-col border-r border-border bg-sidebar/40 md:flex dark:border-white/[0.06] dark:bg-white/[0.012]">
+									<div className="flex h-11 shrink-0 items-center justify-between gap-2 pr-2.5 pl-4">
+										<span className="text-[12px] font-medium text-meta dark:text-panel-dim">
+											Folders
+										</span>
+										{detail.canManage && (
 											<button
 												type="button"
-												aria-label="Create project resource"
-												className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+												aria-label="New folder"
+												title="New folder"
+												onClick={() => {
+													setFolderDialog({
+														folder: null,
+														parentId: selectedFolderId,
+													});
+												}}
+												className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/[0.06]"
 											>
-												<SquarePen className="size-3.5" />
-												<span className="hidden sm:inline">New</span>
+												<FolderPlus className="size-3.5" />
 											</button>
-										}
-										items={[
-											{
-												label: "New conversation",
-												icon: <SquarePen />,
-												onClick: () => {
-													startConversation(selectedFolderId);
-												},
-											},
-											...(detail.canManage
-												? [
-														{
-															label: "New folder",
-															icon: <FolderPlus />,
-															onClick: () => {
-																setFolderDialog({
-																	folder: null,
-																	parentId: selectedFolderId,
-																});
-															},
-														},
-													]
-												: []),
-										]}
-									/>
-								</div>
-							</div>
-
-							<div className="flex min-h-0 flex-1">
-								{view === "split" && (
-									<aside className="hidden w-56 shrink-0 overflow-y-auto border-r border-border bg-sidebar/30 p-3 md:block">
+										)}
+									</div>
+									<div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
 										{projectTree}
-									</aside>
-								)}
-								<TreeDrawer
-									open={treeOpen}
-									onOpenChange={setTreeOpen}
-									below="md"
-									active={tab === "explorer"}
-									title="Project tree"
-									description="Browse the folders and conversations of this project."
-								>
-									{projectTree}
-								</TreeDrawer>
-								<main className="min-w-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
-									<div className="mb-4 flex w-full items-end justify-between gap-3">
-										<div className="min-w-0 flex-1">
-											{selectedFolderId === null ? (
-												<ProjectIdentityHeading project={detail} />
-											) : (
-												<h1 className="truncate font-display text-[20px] font-semibold text-foreground">
-													{normalized.foldersById.get(selectedFolderId)?.name}
-												</h1>
+									</div>
+								</aside>
+							)}
+							<TreeDrawer
+								open={treeOpen}
+								onOpenChange={setTreeOpen}
+								below="md"
+								active={tab === "explorer"}
+								title="Project tree"
+								description="Browse the folders and conversations of this project."
+							>
+								{projectTree}
+							</TreeDrawer>
+							<main className="relative min-w-0 flex-1 overflow-y-auto">
+								<div className="px-4 py-5 sm:px-8">
+									<div className="mb-6 flex flex-wrap items-start gap-x-4 gap-y-3">
+										<div className="flex min-w-0 flex-1 items-center gap-2.5">
+											{selectedFolderId !== null && !needle && (
+												<button
+													type="button"
+													onClick={() => {
+														updateQuery({ folder: parentFolderId });
+													}}
+													aria-label={`Back to ${parentName}`}
+													title={`Back to ${parentName}`}
+													className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:border-border-hover hover:text-foreground dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body"
+												>
+													<ArrowLeft className="size-3.5" />
+												</button>
 											)}
-											<p className="mt-1 text-[11px] text-meta">
-												{needle
-													? `${searchFolders.length + searchThreads.length + searchTriggers.length} search results`
-													: `${folders.length} folders / ${threads.length} conversations / ${triggers.length} triggers`}
-											</p>
-											{selectedFolderId === null && (
-												<>
+											<div className="min-w-0 flex-1">
+												<h2 className="truncate text-[16px] font-semibold text-foreground">
+													{needle
+														? "Search results"
+														: selectedFolderId
+															? normalized.foldersById.get(selectedFolderId)?.name
+															: "All content"}
+												</h2>
+												{needle || selectedFolderId ? (
+													<p className="mt-0.5 truncate text-[12.5px] text-subtle dark:text-panel-body">
+														{needle
+															? `${pluralize(shownFolders.length + visibleThreads.length + shownTriggers.length, "result")} for "${query.trim()}"`
+															: `In ${[detail.name, ...breadcrumbs.slice(0, -1).map((folder) => folder.name)].join(" / ")}`}
+													</p>
+												) : (
 													<ProjectDescription project={detail} />
-													{detail.canManage && !isDesktop && (
-														<div className="mt-1">
-															<ProjectVisibilityEditor project={detail} />
-														</div>
-													)}
-												</>
-											)}
+												)}
+											</div>
+										</div>
+										<div className="flex w-full items-center gap-2 sm:w-auto">
+											<div className="relative min-w-0 flex-1 sm:w-[260px] sm:flex-none">
+												<Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-meta" />
+												<input
+													value={query}
+													onChange={(event) => {
+														setQuery(event.target.value);
+													}}
+													onKeyDown={(event) => {
+														if (event.key === "Escape") setQuery("");
+													}}
+													placeholder="Search this project"
+													aria-label="Search folders, conversations, and triggers"
+													className="h-8 w-full rounded-[8px] border border-input bg-card pr-3 pl-8 text-[12.5px] text-foreground shadow-raised outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05]"
+												/>
+											</div>
+											<button
+												type="button"
+												aria-label="Open project tree"
+												title="Project tree"
+												onClick={() => {
+													setTreeOpen(true);
+												}}
+												className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:text-foreground md:hidden dark:border-white/10 dark:bg-white/[0.05]"
+											>
+												<ListTree className="size-4" />
+											</button>
+											<div className="hidden md:contents">
+												<ProjectViewToggle value={view} onChange={setView} />
+											</div>
 										</div>
 									</div>
-									<div className="w-full">
-										{selectableThreadIds.length > 0 && (
-											<BulkActionBar
-												selectedCount={selection.selectedCount}
-												totalCount={selectableThreadIds.length}
-												allSelected={selection.allSelected}
-												someSelected={selection.someSelected}
-												onToggleAll={selection.toggleAll}
-												onClear={selection.clear}
-												menu={
-													bulkThreads.length > 0 && (
-														<ThreadBulkMenu
-															threads={bulkThreads}
-															trigger={
-																<button
-																	type="button"
-																	title="Bulk options"
-																	aria-label={`Bulk options for ${bulkThreads.length} selected conversation${
-																		bulkThreads.length === 1 ? "" : "s"
-																	}`}
-																	className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
-																>
-																	<MoreHorizontal className="size-3.5" />
-																</button>
-															}
-															onUpdated={() => {
-																void refreshDetail(detail.id);
-															}}
-														/>
-													)
-												}
-												actions={bulkActions}
-												showWhenEmpty
-											/>
-										)}
-										{resourceList}
-									</div>
-								</main>
-							</div>
+									{resourceList}
+								</div>
+							</main>
 						</div>
 					}
 				/>

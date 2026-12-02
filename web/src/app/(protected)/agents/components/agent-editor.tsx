@@ -521,6 +521,7 @@ export default function AgentEditor({
 			readOnly={readOnly}
 			query={capabilityQuery}
 			canEdit={canEditAgent}
+			toolDiscoveryMode={form.toolDiscoveryMode}
 			mcpServers={form.mcpServers}
 			sandboxes={form.sandboxes}
 			resourceKind={resourceKind}

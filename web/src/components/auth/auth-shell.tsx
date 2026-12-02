@@ -32,8 +32,10 @@ export function AuthShell({
 		>
 			{/* Left: form */}
 			<div
-				className={`flex min-w-0 flex-1 flex-col py-8 sm:py-10 ${
-					wide ? "h-svh overflow-y-auto" : ""
+				className={`flex min-w-0 flex-1 flex-col ${
+					wide
+						? "h-svh overflow-y-auto [&>:first-child]:mt-8 [&>:last-child]:mb-8 sm:[&>:first-child]:mt-10 sm:[&>:last-child]:mb-10"
+						: "py-8 sm:py-10"
 				}`}
 			>
 				<div className="flex items-center gap-2.5 px-6 sm:px-8 lg:px-14">

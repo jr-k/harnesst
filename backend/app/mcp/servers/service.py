@@ -17,6 +17,7 @@ from app.database import get_db
 from app.database_connections.models import DATABASE_ENGINE_ICON_URLS
 from app.database_connections.repository import DatabaseConnectionRepository
 from app.database_connections.tools import DBHUB_MANAGED_BY, filter_managed_tools
+from app.desktop.settings import desktop_settings
 from app.exceptions import (
     DomainValidationError,
     NotFoundError,
@@ -42,7 +43,7 @@ from app.mcp.client.service_credentials import (
 )
 from app.mcp.client.storage import TokenStorageFactory
 from app.mcp.compatibility import OAuthRedirectMode, OAuthRedirectStrategy
-from app.mcp.oauth.service import resource_url
+from app.mcp.oauth.service import icon_url as harnesst_icon_url, resource_url
 from app.mcp.servers import catalog as mcp_catalog
 from app.mcp.servers.models import (
     HARNESST_MANAGED_BY,
@@ -97,6 +98,18 @@ from app.workspaces.repository import WorkspaceRepository
 
 
 logger = logging.getLogger(__name__)
+
+
+def managed_icon_url(server: MCPServerDB) -> str | None:
+    """The icon of the instance's own server, which is provisioned without
+    one; follows `FRONTEND_URL` like the server URL does."""
+    if server.managed_by == HARNESST_MANAGED_BY:
+        return harnesst_icon_url()
+    return None
+
+
+def _same_url(left: str, right: str) -> bool:
+    return left.strip().rstrip("/") == right.rstrip("/")
 
 
 def _parse_manual_oauth_callback_url(
@@ -227,6 +240,10 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
         await self._stage_servers_changed()
 
     async def create(self, data: MCPServerCreate, owner_id: UUID) -> MCPServerDB:
+        if desktop_settings.enabled and _same_url(data.url, resource_url()):
+            raise DomainValidationError(
+                "The Harnesst MCP server is built into every agent of the desktop app."
+            )
         if (
             data.credential_scope == MCPCredentialScope.personal
             and data.auth_type not in USER_ENTERED_AUTH_TYPES
@@ -358,6 +375,12 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             await self._stage_servers_changed()
         return server
 
+    async def list_harnesst(self) -> list[MCPServerDB]:
+        """Every row pointing at this instance's own MCP server."""
+        return await self.repository.list_managed_or_at_url(
+            HARNESST_MANAGED_BY, resource_url()
+        )
+
     async def duplicate(self, server_id: UUID, owner_id: UUID) -> MCPServerDB:
         """Copy a server's configuration and shared credentials. Users connect
         the copy on their own: personal credentials and OAuth tokens stay with
@@ -445,7 +468,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             else []
         )
         managed_endpoint = None
-        icon_url = server.icon_url
+        icon_url = server.icon_url or managed_icon_url(server)
         if (
             server.managed_by == DBHUB_MANAGED_BY
             and server.managed_resource_id is not None
@@ -515,6 +538,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             MCPServerResponse(
                 **server.model_dump(exclude={"icon_url"}),
                 icon_url=server.icon_url
+                or managed_icon_url(server)
                 or (
                     DATABASE_ENGINE_ICON_URLS[
                         managed_connections_by_id[server.managed_resource_id].engine

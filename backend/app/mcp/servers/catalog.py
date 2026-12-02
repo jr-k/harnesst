@@ -23,6 +23,7 @@ import yaml
 from pydantic import BaseModel, Field, model_validator
 
 from app.auth.settings import auth_settings
+from app.desktop.settings import desktop_settings
 from app.exceptions import DomainValidationError
 from app.mcp.compatibility import MCPCompatibilityQuirk, bind_quirk_to_server
 from app.mcp.servers.models import MCPAuthType, ServiceCredentialProvider
@@ -237,8 +238,13 @@ def bundled_compatibility_quirks() -> tuple[MCPCompatibilityQuirk, ...]:
 
 
 async def get_catalog() -> list[OfficialServer]:
-    """The current catalog, through memo → Redis → CDN → last_good → bundled."""
+    """The current catalog, through memo → Redis → CDN → last_good → bundled.
+
+    The desktop app builds the Harnesst server into every agent, so it is not
+    offered there."""
     catalog = await _catalog.get()
+    if desktop_settings.enabled:
+        return [entry for entry in catalog if entry.url != _HARNESST_TEMPLATE_URL]
     frontend_url = auth_settings.FRONTEND_URL.rstrip("/")
     return [
         entry.model_copy(

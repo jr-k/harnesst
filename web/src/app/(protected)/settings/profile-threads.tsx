@@ -517,15 +517,6 @@ export default function ProfileThreads() {
 
 	return (
 		<div className="flex flex-col gap-3">
-			<div className="mb-1">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Threads
-				</span>
-				<p className="mt-1.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-					Find and manage the conversations you started in this workspace.
-				</p>
-			</div>
-
 			<div className="flex flex-col gap-2 rounded-[11px] border border-border bg-sidebar/55 p-2 dark:border-white/10 dark:bg-white/[0.025]">
 				<div className="flex flex-wrap items-center gap-2">
 					<div className="flex h-8 shrink-0 items-center gap-1.5 px-1 text-[11px] font-semibold text-subtle">

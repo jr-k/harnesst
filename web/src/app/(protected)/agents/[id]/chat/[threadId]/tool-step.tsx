@@ -3,7 +3,7 @@
 import { memo, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useParams } from "next/navigation";
-import { BanIcon, Globe2, Loader2, XCircleIcon } from "lucide-react";
+import { BanIcon, Globe2, Loader2, Monitor, XCircleIcon } from "lucide-react";
 import { parseToolPayload } from "@langchain/langgraph-sdk/stream";
 import {
   ChainStep,
@@ -17,6 +17,7 @@ import {
   summarizeToolArgs,
 } from "@/components/ai-elements/chain-of-thought";
 import { cn } from "@/lib/utils";
+import { isDesktop } from "@/lib/desktop";
 import { fetchThreadMessage } from "@/lib/api/thread-messages";
 import { mcpServerImageUrl } from "@/lib/api/resources/mcp-servers";
 import { sandboxImageUrl } from "@/lib/api/resources/sandboxes";
@@ -34,8 +35,21 @@ type ToolIdentity = {
   serverName: string;
   toolName: string;
   icon: string | undefined;
-  iconKind?: "web";
+  iconKind?: "web" | "computer";
 };
+
+/** Servers every desktop run carries without a workspace row
+ * (`backend/app/desktop/builtin_mcp.py`). */
+const DESKTOP_BUILTIN_SERVERS: readonly {
+  name: string;
+  icon?: string;
+  iconKind?: "computer";
+}[] = isDesktop
+  ? [
+      { name: "Harnesst", icon: "/logo.svg" },
+      { name: "Computer", iconKind: "computer" },
+    ]
+  : [];
 
 export type DescribeTool = (toolName: string) => ToolIdentity;
 
@@ -48,9 +62,10 @@ export function useDescribeTool(
   sandbox?: AgentResourceSandbox,
 ): DescribeTool {
   return useMemo(() => {
-    const known = mcpServers
-      .map((s) => s.name)
-      .sort((a, b) => b.length - a.length);
+    const known = [
+      ...mcpServers.map((s) => s.name),
+      ...DESKTOP_BUILTIN_SERVERS.map((s) => s.name),
+    ].sort((a, b) => b.length - a.length);
     return (name: string) => {
       if (isSandboxTool(name)) {
         return {
@@ -72,6 +87,17 @@ export function useDescribeTool(
         };
       }
       const { serverName, toolName } = getToolMetadata(name, known);
+      const builtin = DESKTOP_BUILTIN_SERVERS.find(
+        (candidate) => candidate.name === serverName,
+      );
+      if (builtin) {
+        return {
+          serverName,
+          toolName,
+          icon: builtin.icon,
+          iconKind: builtin.iconKind,
+        };
+      }
       const server = mcpServers.find((candidate) => candidate.name === serverName);
       if (!server && /^search_mcp_tools(?:_\d+)?$/.test(name)) {
         return {
@@ -158,6 +184,8 @@ export const ToolStep = memo(function ToolStep({
           fallback={
             iconKind === "web" ? (
               <Globe2 className="size-[13px] text-label dark:text-panel-dim" />
+            ) : iconKind === "computer" ? (
+              <Monitor className="size-[13px] text-label dark:text-panel-dim" />
             ) : undefined
           }
         />

@@ -17,6 +17,7 @@ import {
 
 import { chatRouteAgentId } from "@/components/layout/app-navigation";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { MenuShortcut } from "@/components/ui/dropdown-menu";
 import {
 	Sheet,
 	SheetContent,
@@ -31,6 +32,11 @@ import {
 	threadTabHref,
 	threadTabTitle,
 } from "@/lib/thread-tabs";
+import {
+	assignMenuShortcuts,
+	handleMenuShortcutKeyDown,
+	menuShortcutProps,
+} from "@/lib/menu-shortcuts";
 import { cn } from "@/lib/utils";
 import { useActiveRunsStore } from "@/stores/active-runs-store";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
@@ -106,12 +112,16 @@ function TabMenuContent({
 	groups: TabAction[][];
 	align?: "start" | "end";
 }) {
+	const actions = groups.flat();
+	const shortcuts = assignMenuShortcuts(actions);
+	const shortcutFor = (action: TabAction) => shortcuts[actions.indexOf(action)];
 	return (
 		<DropdownMenuPrimitive.Portal>
 			<DropdownMenuPrimitive.Content
 				align={align}
 				sideOffset={6}
 				className="z-50 min-w-[210px] rounded-lg border border-border bg-popover p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 dark:border-white/10"
+				onKeyDown={handleMenuShortcutKeyDown}
 			>
 				{groups.map((group, groupIndex) => (
 					<div key={groupIndex}>
@@ -123,6 +133,7 @@ function TabMenuContent({
 								key={action.label}
 								disabled={action.disabled}
 								onSelect={action.onSelect}
+								{...menuShortcutProps(shortcutFor(action))}
 								className={cn(
 									"flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] whitespace-nowrap outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
 									action.destructive
@@ -139,6 +150,7 @@ function TabMenuContent({
 									{action.icon}
 								</span>
 								{action.label}
+								<MenuShortcut letter={shortcutFor(action)} />
 							</DropdownMenuPrimitive.Item>
 						))}
 					</div>

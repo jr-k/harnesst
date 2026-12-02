@@ -48,11 +48,15 @@ from typing import Any, Unpack
 import anyio
 import httpx2
 from fastmcp.client import Client
-from fastmcp.client.transports import StreamableHttpTransport
+from fastmcp.client.transports import FastMCPTransport, StreamableHttpTransport
 from fastmcp.client.transports.base import SessionKwargs, TransportOptions
 from mcp import ClientSession
 from mcp.client import advertise
 from mcp.client.streamable_http import streamable_http_client
+from mcp.server.auth.middleware.auth_context import auth_context_var
+from mcp.server.auth.middleware.bearer_auth import AuthenticatedUser
+from mcp.server.auth.provider import AccessToken
+from mcp.server.mcpserver import MCPServer
 from mcp.shared._httpx_utils import create_mcp_http_client
 from mcp.types import CallToolResult, Implementation, InputRequiredResult
 
@@ -101,12 +105,18 @@ class ConnectionSpec:
     ``headers`` carries an API key as a Bearer header; ``auth`` carries the
     user's OAuth provider (an ``httpx2.Auth``). At most one is set — see
     ``connectivity.resolve_transport_auth``, the single auth dispatch.
+
+    ``server`` is set instead for a server of this very process (the desktop
+    built-ins): it is reached in memory, as ``identity``, and ``url`` is only
+    a label.
     """
 
     url: str
     headers: dict[str, str] | None = None
     auth: httpx2.Auth | None = None
     quirks: tuple[MCPCompatibilityQuirk, ...] = ()
+    server: MCPServer | None = None
+    identity: AccessToken | None = None
 
 
 def _matching_transport_quirks(
@@ -330,12 +340,68 @@ class SessionKeepingTransport(StreamableHttpTransport):
                 yield session
 
 
+class _IdentifiedWriteStream:
+    """A client's write stream to an in-process server, sending as ``user``.
+
+    The SDK runs each server handler in the context the message was sent
+    from; over HTTP that is where the auth middleware put the caller tools
+    read through ``get_access_token()``. In memory there is no middleware, so
+    the caller is set around each send instead, and reset before returning.
+    """
+
+    def __init__(self, inner: Any, user: AuthenticatedUser):
+        self._inner = inner
+        self._user = user
+
+    async def send(self, item: Any, /) -> None:
+        token = auth_context_var.set(self._user)
+        try:
+            await self._inner.send(item)
+        finally:
+            auth_context_var.reset(token)
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
+
+    async def __aenter__(self) -> _IdentifiedWriteStream:
+        await self._inner.__aenter__()
+        return self
+
+    async def __aexit__(self, *exc_info: Any) -> bool | None:
+        return await self._inner.__aexit__(*exc_info)
+
+
+def _identified_session(identity: AccessToken) -> type[LenientClientSession]:
+    user = AuthenticatedUser(identity)
+
+    class IdentifiedClientSession(LenientClientSession):
+        def __init__(self, *args: Any, **kwargs: Any):
+            kwargs["write_stream"] = _IdentifiedWriteStream(
+                kwargs["write_stream"], user
+            )
+            super().__init__(*args, **kwargs)
+
+    return IdentifiedClientSession
+
+
 def build_client(spec: ConnectionSpec, *, terminate_on_close: bool = True) -> Client:
     """A disconnected FastMCP ``Client`` for ``spec``, configured for harnesst.
 
     Connect it with ``async with client:`` — reentrant, so a tool bound to it
     can enter it again while a longer-lived context already holds the session.
     """
+    if spec.server is not None:
+        client: Client[Any] = RecoveringClient(
+            FastMCPTransport(spec.server), client_info=CLIENT_INFO
+        )
+        client._transport_options = TransportOptions(
+            session_class=(
+                _identified_session(spec.identity)
+                if spec.identity is not None
+                else LenientClientSession
+            )
+        )
+        return client
     transport_cls: type[StreamableHttpTransport] = (
         StreamableHttpTransport if terminate_on_close else SessionKeepingTransport
     )
@@ -354,7 +420,7 @@ def build_client(spec: ConnectionSpec, *, terminate_on_close: bool = True) -> Cl
         auth=spec.auth,
         httpx_client_factory=httpx_client_factory,
     )
-    client: Client[Any] = RecoveringClient(
+    client = RecoveringClient(
         transport,
         client_info=CLIENT_INFO,
         extensions=[advertise(UI_EXTENSION, UI_CAPABILITY)],

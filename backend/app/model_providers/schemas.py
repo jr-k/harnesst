@@ -67,6 +67,24 @@ class ModelSubscriptionResponse(BaseModel):
     connected_at: datetime | None = None
 
 
+class SubscriptionQuotaWindow(BaseModel):
+    """One rolling usage limit of a subscription plan (e.g. 5-hour, weekly)."""
+
+    label: str
+    # Share of the window's allowance already used, 0 to 100.
+    used_percent: float
+    resets_at: datetime | None = None
+
+
+class SubscriptionUsageResponse(BaseModel):
+    provider: SubscriptionProviderType
+    plan_type: str | None = None
+    # False when the provider could not be asked or did not answer.
+    available: bool
+    limit_reached: bool = False
+    windows: list[SubscriptionQuotaWindow] = []
+
+
 class DeviceLoginResponse(BaseModel):
     user_code: str
     verification_url: str

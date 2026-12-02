@@ -36,7 +36,14 @@ function renderSteps(current) {
 	const list = document.getElementById("steps");
 	const index = LOCAL_STEPS.findIndex(([key]) => key === current);
 	if (list.children.length !== LOCAL_STEPS.length) {
-		list.replaceChildren(...LOCAL_STEPS.map(() => document.createElement("li")));
+		list.style.setProperty("--count", String(LOCAL_STEPS.length));
+		list.replaceChildren(
+			...LOCAL_STEPS.map((_, position) => {
+				const item = document.createElement("li");
+				item.style.setProperty("--i", String(position));
+				return item;
+			}),
+		);
 	}
 	LOCAL_STEPS.forEach((_, position) => {
 		const item = list.children[position];

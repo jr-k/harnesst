@@ -2,12 +2,17 @@
 
 import { useState } from "react";
 import { ImageUpload, ImageFilePreview } from "@/components/ui/image-upload";
-import { Input } from "@/components/ui/input";
-import { HeaderButton } from "@/components/layout/subpage-header";
 import * as appearanceApi from "@/lib/api/resources/appearance";
 import { isApiError } from "@/lib/api/errors";
 import { DEFAULT_APP_NAME, useAppearanceStore } from "@/stores/appearance-store";
 import type { InstanceAppearance } from "@/types/appearance";
+import {
+	SettingsGroup,
+	SettingsRow,
+	SettingsSection,
+	settingsInputClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 
 interface InstanceAppearanceProps {
 	onForbidden: () => void;
@@ -99,25 +104,9 @@ function AppearanceForm({
 
 	return (
 		<div>
-			<div className="mb-1.5 flex items-baseline gap-2.5">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Instance appearance
-				</span>
-				<span className="text-[10.5px] text-meta dark:text-panel-dim">
-					admin
-				</span>
-			</div>
-			<p className="mb-3.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-				Customize the name, logo and Android notification badge used by this
-				instance.
-			</p>
-
-			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
-				<div className="border-b border-hairline bg-sidebar px-4 py-3 dark:border-white/5 dark:bg-white/[0.03]">
-					<span className="text-[12px] font-semibold text-subtle dark:text-panel-body">
-						Preview
-					</span>
-					<div className="mt-3 flex h-14 items-center gap-3 rounded-[9px] border border-border bg-background px-3.5 dark:border-white/10">
+			<SettingsSection title="Preview" bare>
+				<SettingsGroup className="bg-hover/40 p-4 dark:bg-white/[0.02]">
+					<div className="flex h-14 items-center gap-3 rounded-[10px] border border-border bg-background px-3.5 dark:border-white/10">
 						<div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[7px]">
 							{logoFile ? (
 								<ImageFilePreview file={logoFile} />
@@ -133,18 +122,21 @@ function AppearanceForm({
 								<img src="/logo.svg" alt="" className="size-7 object-contain" />
 							)}
 						</div>
-						<span className="truncate font-display text-[16px] font-semibold tracking-[-0.02em] text-foreground">
+						<span className="truncate font-display text-[16px] font-semibold text-foreground">
 							{nextAppName}
 						</span>
 					</div>
-				</div>
+				</SettingsGroup>
+			</SettingsSection>
 
-				<div className="space-y-5 px-4 py-4">
-					<label className="block">
-						<span className="mb-1.5 block text-[12px] font-semibold text-subtle dark:text-panel-body">
-							Application name
-						</span>
-						<Input
+			<SettingsSection title="Identity">
+				<SettingsRow
+					title="Application name"
+					description={`Page title and sidebar brand. Leave empty to use ${DEFAULT_APP_NAME}.`}
+					htmlFor="instance-app-name"
+					control={
+						<input
+							id="instance-app-name"
 							value={appName}
 							maxLength={50}
 							disabled={isSaving}
@@ -152,14 +144,11 @@ function AppearanceForm({
 								setAppName(event.target.value);
 							}}
 							placeholder={DEFAULT_APP_NAME}
-							className="max-w-[420px]"
+							className={`h-8 w-[240px] max-sm:w-full ${settingsInputClass}`}
 						/>
-						<span className="mt-1.5 block text-[11.5px] text-meta dark:text-panel-dim">
-							Used for the page title and the brand in the sidebar. Leave empty
-							to use {DEFAULT_APP_NAME}.
-						</span>
-					</label>
-
+					}
+				/>
+				<div className="px-4 py-4">
 					<ImageUpload
 						currentUrl={currentLogoUrl}
 						file={logoFile}
@@ -175,53 +164,48 @@ function AppearanceForm({
 							setLogoRemoved(true);
 						}}
 					/>
-
-					<div className="border-t border-hairline pt-5 dark:border-white/5">
-						<ImageUpload
-							currentUrl={currentNotificationBadgeUrl}
-							file={notificationBadgeFile}
-							removed={notificationBadgeRemoved}
-							disabled={isSaving}
-							label="Android notification badge"
-							accept="image/jpeg,image/png,image/webp"
-							hint="JPEG, PNG or WebP. The icon is converted to a white 96×96 silhouette."
-							previewContainerClassName="bg-panel dark:bg-panel"
-							previewImageClassName="object-contain p-1 brightness-0 invert"
-							onFileChange={(file) => {
-								setNotificationBadgeFile(file);
-								setNotificationBadgeRemoved(false);
-							}}
-							onRemove={() => {
-								setNotificationBadgeFile(null);
-								setNotificationBadgeRemoved(true);
-							}}
-						/>
-					</div>
 				</div>
-
-				<div className="flex items-center gap-3 border-t border-hairline px-4 py-3 dark:border-white/5">
-					<HeaderButton
-						accent
+				<div className="px-4 py-4">
+					<ImageUpload
+						currentUrl={currentNotificationBadgeUrl}
+						file={notificationBadgeFile}
+						removed={notificationBadgeRemoved}
+						disabled={isSaving}
+						label="Android notification badge"
+						accept="image/jpeg,image/png,image/webp"
+						hint="JPEG, PNG or WebP. The icon is converted to a white 96×96 silhouette."
+						previewContainerClassName="bg-panel dark:bg-panel"
+						previewImageClassName="object-contain p-1 brightness-0 invert"
+						onFileChange={(file) => {
+							setNotificationBadgeFile(file);
+							setNotificationBadgeRemoved(false);
+						}}
+						onRemove={() => {
+							setNotificationBadgeFile(null);
+							setNotificationBadgeRemoved(true);
+						}}
+					/>
+				</div>
+				<div className="flex flex-wrap items-center gap-2 px-4 py-3">
+					<span
+						className={`min-w-0 flex-1 text-[12px] font-medium ${
+							status?.kind === "error" ? "text-destructive" : "text-success"
+						}`}
+					>
+						{status?.text}
+					</span>
+					<button
+						type="button"
 						disabled={!canSave || isSaving}
 						onClick={() => {
 							void handleSave();
 						}}
+						className={settingsPrimaryButtonClass}
 					>
 						{isSaving ? "Saving…" : "Save changes"}
-					</HeaderButton>
-					{status && (
-						<span
-							className={`text-[12px] font-medium ${
-								status.kind === "error"
-									? "text-destructive"
-									: "text-success"
-							}`}
-						>
-							{status.text}
-						</span>
-					)}
+					</button>
 				</div>
-			</div>
+			</SettingsSection>
 		</div>
 	);
 }
@@ -234,7 +218,7 @@ export default function InstanceAppearanceSettings({
 
 	if (!isInitialized) {
 		return (
-			<div className="h-64 animate-pulse rounded-[10px] border border-border bg-card" />
+			<div className="h-64 animate-pulse rounded-[12px] border border-border bg-card" />
 		);
 	}
 

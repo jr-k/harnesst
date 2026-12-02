@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Collection, Sequence
 from uuid import UUID, uuid4
 
-from sqlalchemy import delete, func, update
+from sqlalchemy import delete, func, or_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
@@ -58,6 +58,21 @@ class MCPServerRepository(BaseRepository[MCPServerDB]):
             .limit(1)
         )
         return (await self.db.execute(stmt)).scalar_one_or_none()
+
+    async def list_managed_or_at_url(
+        self, managed_by: str, url: str
+    ) -> list[MCPServerDB]:
+        """Servers a control plane manages, plus any added by hand at `url`."""
+        bare = url.rstrip("/")
+        stmt = self._scope(
+            select(MCPServerDB).where(
+                or_(
+                    MCPServerDB.managed_by == managed_by,
+                    MCPServerDB.url.in_([bare, f"{bare}/"]),
+                )
+            )
+        )
+        return list((await self.db.execute(stmt)).scalars().all())
 
     async def get_by_url(self, url: str) -> MCPServerDB | None:
         """The oldest server at `url`, with or without a trailing slash."""

@@ -6,6 +6,12 @@ import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage, isApiError } from "@/lib/api/errors";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import type { SlackNotificationSettings } from "@/types/notifications";
+import {
+	SettingsGroup,
+	SettingsRow,
+	SettingsSection,
+	settingsButtonClass,
+} from "./settings-ui";
 import WorkspaceTelegram from "./workspace-telegram";
 import WorkspaceWhatsApp from "./workspace-whatsapp";
 
@@ -69,68 +75,58 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 	};
 
 	return (
-		<div>
-			<div className="mb-1.5 flex items-center gap-2.5">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Messaging
-				</span>
-				<span className="text-[10.5px] text-meta dark:text-panel-dim">admin</span>
-			</div>
-			<p className="mb-3.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-				Enable or disable messaging side channels for this workspace. Configure
-				each bot directly from the agent it belongs to.
-			</p>
-
-			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
+		<SettingsSection
+			title="Side channels"
+			description="Turn each channel on for the workspace, then configure its bot from the agent it belongs to."
+			bare
+		>
+			<SettingsGroup>
 				{settings ? (
-					<div className="flex items-center gap-3 px-4 py-4">
-						<div className="flex size-9 shrink-0 items-center justify-center">
-							<SlackLogo />
-						</div>
-						<div className="min-w-0 flex-1">
-							<p className="text-[13px] font-semibold text-foreground">
-								Slack integration
-							</p>
-							<p className="mt-0.5 text-[11.5px] text-meta">
-								{enabled
-									? "Enabled for agent-specific bots"
-									: "Disabled for all agent bots"}
-							</p>
-						</div>
-						<Switch
-							aria-label="Enable Slack notifications"
-							checked={enabled}
-							disabled={saving}
-							onCheckedChange={(checked) => {
-								void toggleEnabled(checked);
-							}}
-							className="cursor-pointer data-[state=checked]:bg-foreground"
-						/>
-					</div>
+					<SettingsRow
+						icon={<SlackLogo className="size-8 shadow-none" />}
+						title="Slack"
+						description={
+							enabled ? "Enabled for agent-specific bots" : "Disabled for all agent bots"
+						}
+						control={
+							<Switch
+								aria-label="Enable Slack notifications"
+								checked={enabled}
+								disabled={saving}
+								onCheckedChange={(checked) => {
+									void toggleEnabled(checked);
+								}}
+							/>
+						}
+					/>
 				) : loadError ? (
-					<div className="flex items-center justify-between gap-3 px-4 py-4">
-						<p className="text-[12px] text-destructive">{loadError}</p>
-						<button
-							type="button"
-							onClick={() => {
-								void load();
-							}}
-							className="cursor-pointer rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground"
-						>
-							Retry Slack
-						</button>
-					</div>
+					<SettingsRow
+						title="Slack"
+						description={loadError}
+						descriptionTone="error"
+						control={
+							<button
+								type="button"
+								onClick={() => {
+									void load();
+								}}
+								className={settingsButtonClass}
+							>
+								Retry
+							</button>
+						}
+					/>
 				) : (
-					<div className="h-[73px] animate-pulse bg-card" />
+					<div className="h-[61px] animate-pulse" />
 				)}
 				<WorkspaceTelegram onForbidden={onForbidden} />
 				<WorkspaceWhatsApp onForbidden={onForbidden} />
 				{status && (
-					<div className="border-t border-hairline px-4 py-3 text-[12px] text-subtle">
+					<div className="px-4 py-3 text-[12px] text-subtle dark:text-panel-body">
 						{status}
 					</div>
 				)}
-			</div>
-		</div>
+			</SettingsGroup>
+		</SettingsSection>
 	);
 }

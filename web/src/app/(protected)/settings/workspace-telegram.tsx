@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { Switch } from "@/components/ui/switch";
+import { SettingsIconTile, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage, isApiError } from "@/lib/api/errors";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 
@@ -57,27 +58,20 @@ export default function WorkspaceTelegram({
 	};
 
 	if (!loaded) {
-		return (
-			<div className="h-20 animate-pulse border-t border-hairline bg-card" />
-		);
+		return <div className="h-[61px] animate-pulse" />;
 	}
 
 	return (
-		<>
-			<div className="flex items-center gap-3 border-t border-hairline px-4 py-4">
-				<div className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
-					<TelegramLogo className="size-[62%]" />
-				</div>
-				<div className="min-w-0 flex-1">
-					<p className="text-[13px] font-semibold text-foreground">
-						Telegram integration
-					</p>
-					<p className="mt-0.5 text-[11.5px] text-meta">
-						{enabled
-							? "Enabled for agent-specific bots"
-							: "Disabled for all agent bots"}
-					</p>
-				</div>
+		<SettingsRow
+			icon={
+				<SettingsIconTile>
+					<TelegramLogo className="size-4" />
+				</SettingsIconTile>
+			}
+			title="Telegram"
+			description={error ?? (enabled ? "Enabled for agent-specific bots" : "Disabled for all agent bots")}
+			descriptionTone={error ? "error" : "default"}
+			control={
 				<Switch
 					aria-label="Enable Telegram side channels"
 					checked={enabled}
@@ -85,14 +79,8 @@ export default function WorkspaceTelegram({
 					onCheckedChange={(checked) => {
 						void toggle(checked);
 					}}
-					className="cursor-pointer data-[state=checked]:bg-foreground"
 				/>
-			</div>
-			{error && (
-				<div className="border-t border-hairline px-4 py-3 text-[12px] text-destructive">
-					{error}
-				</div>
-			)}
-		</>
+			}
+		/>
 	);
 }

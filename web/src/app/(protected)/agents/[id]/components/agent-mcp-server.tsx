@@ -14,9 +14,10 @@ import {
 	usesUserCredentials,
 } from "@/types/mcp-servers";
 import { ToolStatus } from "@/types/agents";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Settings2 } from "lucide-react";
 import AgentMCPTool from "./agent-mcp-tool";
 import MCPToolsDialog from "./mcp-tools-dialog";
+import MCPServerDefaultsDialog from "./mcp-server-defaults-dialog";
 import { AgentMCPServerForm } from "../../lib/agent-form";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
@@ -39,6 +40,12 @@ interface AgentMCPServerProps {
 	triggerToolsReadOnly?: boolean;
 	/** Whether the viewer may edit this agent at all (default: yes). */
 	canEdit?: boolean;
+	/**
+	 * The agent's tool discovery uses per-conversation resource selections
+	 * (Eager, Precision), the only modes where `enabledByDefault` has an
+	 * effect. Agent mode shows its settings button only then.
+	 */
+	usesResourceSelections?: boolean;
 	/** Draft update: the complete per-tool map for this server. */
 	onToolsChange?: (tools: Record<string, ToolStatus>) => void;
 	/** Draft update: whether new conversations start with this server enabled. */
@@ -154,44 +161,34 @@ function ProgressiveToolList({
 	);
 }
 
-function DefaultEnabledRow({
+function TriggerEnabledRow({
 	serverName,
 	binding,
-	readOnly,
-	canToggleDefault,
-	mode,
+	disabled,
 	onDefaultEnabledChange,
 }: {
 	serverName: string;
 	binding: AgentMCPServerForm;
-	readOnly?: boolean;
-	canToggleDefault?: boolean;
-	mode: "agent" | "trigger";
+	disabled: boolean;
 	onDefaultEnabledChange?: (enabled: boolean) => void;
 }) {
 	return (
 		<div className="flex items-center gap-3 border-b border-hover bg-hover px-4 py-3 dark:border-white/5 dark:bg-white/5">
 			<div className="min-w-0 flex-1">
 				<p className="text-[12.5px] font-semibold text-foreground">
-					{mode === "trigger" ? "This trigger" : "New conversations"}
+					This trigger
 				</p>
 				<p className="mt-0.5 text-[11.5px] text-muted-foreground">
-					{mode === "trigger"
-						? "Allow this MCP server during automated runs"
-						: "Enable this MCP server by default"}
+					Allow this MCP server during automated runs
 				</p>
 			</div>
 			<Switch
 				checked={binding.enabledByDefault ?? true}
-				disabled={canToggleDefault === false || (readOnly && !canToggleDefault)}
+				disabled={disabled}
 				onCheckedChange={(checked) => {
 					onDefaultEnabledChange?.(checked);
 				}}
-				aria-label={
-					mode === "trigger"
-						? `Allow ${serverName} for this trigger`
-						: `Enable ${serverName} by default in new conversations`
-				}
+				aria-label={`Allow ${serverName} for this trigger`}
 			/>
 		</div>
 	);
@@ -209,6 +206,7 @@ export default function AgentMCPServer({
 	triggerDisabledTools = [],
 	triggerToolsReadOnly = false,
 	canEdit = true,
+	usesResourceSelections = false,
 	onToolsChange,
 	onDefaultEnabledChange,
 	onTriggerToolEnabledChange,
@@ -217,6 +215,10 @@ export default function AgentMCPServer({
 	onRemove,
 }: AgentMCPServerProps) {
 	const { startAuthorization } = useMcpOAuth();
+	const [settingsOpen, setSettingsOpen] = useState(false);
+	const defaultToggleDisabled =
+		canToggleDefault === false || Boolean(readOnly && !canToggleDefault);
+	const showSettings = mode === "agent" && usesResourceSelections;
 	const [tools, setTools] = useState<MCPServerTool[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isConnected, setIsConnected] = useState(false);
@@ -582,14 +584,14 @@ export default function AgentMCPServer({
 
 			{isExpanded && (
 				<div className="border-t border-hover dark:border-white/5">
-					<DefaultEnabledRow
-						serverName={server.name}
-						binding={binding}
-						readOnly={readOnly}
-						canToggleDefault={canToggleDefault}
-						mode={mode}
-						onDefaultEnabledChange={onDefaultEnabledChange}
-					/>
+					{mode === "trigger" && (
+						<TriggerEnabledRow
+							serverName={server.name}
+							binding={binding}
+							disabled={defaultToggleDisabled}
+							onDefaultEnabledChange={onDefaultEnabledChange}
+						/>
+					)}
 					{mode === "trigger" && binding.enabledByDefault === false ? null : toolsError ? (
 						<div className="p-6 text-center">
 							<p className="mb-1 text-[13.5px] font-semibold text-foreground">
@@ -680,7 +682,7 @@ export default function AgentMCPServer({
 							No enabled tools available
 						</div>
 					)}
-					{mode === "agent" && (hasTools || !readOnly) && (
+					{mode === "agent" && (hasTools || !readOnly || showSettings) && (
 						<div
 							className={`flex items-center border-t border-hover px-4 py-2 dark:border-white/5 ${
 								hasTools ? "justify-between" : "justify-center"
@@ -696,16 +698,31 @@ export default function AgentMCPServer({
 									See full descriptions
 								</button>
 							)}
-							{!readOnly && (
-								<button
-									className="cursor-pointer rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
-									onClick={() => {
-										onRemove?.();
-									}}
-								>
-									Disable {server.name}
-								</button>
-							)}
+							<div className="flex items-center gap-1">
+								{showSettings && (
+									<button
+										type="button"
+										aria-label={`${server.name} settings`}
+										title="Settings"
+										className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-foreground"
+										onClick={() => {
+											setSettingsOpen(true);
+										}}
+									>
+										<Settings2 className="size-3.5" />
+									</button>
+								)}
+								{!readOnly && (
+									<button
+										className="cursor-pointer rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
+										onClick={() => {
+											onRemove?.();
+										}}
+									>
+										Disable {server.name}
+									</button>
+								)}
+							</div>
 						</div>
 					)}
 				</div>
@@ -718,6 +735,16 @@ export default function AgentMCPServer({
 					server={server}
 					tools={configurableTools}
 					statusFor={statusFor}
+				/>
+			)}
+			{showSettings && (
+				<MCPServerDefaultsDialog
+					open={settingsOpen}
+					onOpenChange={setSettingsOpen}
+					server={server}
+					enabledByDefault={binding.enabledByDefault ?? true}
+					disabled={defaultToggleDisabled}
+					onEnabledByDefaultChange={onDefaultEnabledChange}
 				/>
 			)}
 			<PersonalCredentialsDialog

@@ -32,6 +32,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { SettingsGroup, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as memoriesApi from "@/lib/api/resources/memories";
 import type {
@@ -415,48 +416,31 @@ export default function ProfileMemories() {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div className="mb-1 flex items-start justify-between gap-4">
-				<div>
-					<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-						Memories
+			<SettingsGroup>
+				<SettingsRow
+					title="Automatic capture"
+					description="Let conversations remember information about you. Content resembling passwords, authentication secrets or payment card numbers is rejected."
+					control={
+						<Switch
+							checked={autoCapture}
+							disabled={loading || !preferenceLoaded || preferenceSaving}
+							onCheckedChange={(checked) => {
+								void updateAutoCapture(checked);
+							}}
+							aria-label="Allow automatic memory capture"
+						/>
+					}
+				/>
+				<div className="flex items-center gap-2 px-4 py-2.5 text-[12px] text-meta dark:text-panel-dim">
+					<Brain className="size-3.5" />
+					<span className="min-w-0 flex-1">
+						Memories are account-wide and can always be edited here.
 					</span>
-					<p className="mt-1.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-						Organize personal information your assistants can recall across
-						conversations.
-					</p>
+					<span className="tabular-nums">
+						{library.total} {library.total === 1 ? "memory" : "memories"}
+					</span>
 				</div>
-				<span className="flex h-8 shrink-0 items-center rounded-full border border-border bg-card px-3 font-mono text-[10.5px] text-meta">
-					{library.total} {library.total === 1 ? "memory" : "memories"}
-				</span>
-			</div>
-
-			<section className="overflow-hidden rounded-[12px] border border-border bg-card">
-				<div className="flex items-start gap-3 border-b border-border bg-[linear-gradient(135deg,rgba(0,0,0,0.025),transparent_65%)] p-5 dark:bg-[linear-gradient(135deg,rgba(255,255,255,0.04),transparent_65%)]">
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">
-							Automatic capture
-						</p>
-						<p className="mt-1 max-w-[590px] text-[12px] leading-5 text-subtle dark:text-panel-body">
-							Allow conversations to automatically remember information about
-							you. Content resembling passwords, authentication secrets, or
-							payment-card numbers is rejected.
-						</p>
-					</div>
-					<Switch
-						checked={autoCapture}
-						disabled={loading || !preferenceLoaded || preferenceSaving}
-						onCheckedChange={(checked) => {
-							void updateAutoCapture(checked);
-						}}
-						aria-label="Allow automatic memory capture"
-						className="mt-1"
-					/>
-				</div>
-				<div className="flex items-center gap-2 px-5 py-3 text-[11px] text-meta">
-					<Brain className="size-3.5 text-meta dark:text-panel-dim" />
-					Memories are account-wide and can always be edited here.
-				</div>
-			</section>
+			</SettingsGroup>
 
 			<section className="rounded-[12px] border border-border bg-card p-4 sm:p-5">
 				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">

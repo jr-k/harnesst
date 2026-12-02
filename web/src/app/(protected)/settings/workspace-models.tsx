@@ -1,10 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { KeyRound, Loader2, RefreshCw, Star, Trash2, Zap } from "lucide-react";
+import {
+	ChevronRight,
+	KeyRound,
+	Loader2,
+	RefreshCw,
+	Sparkles,
+	Trash2,
+} from "lucide-react";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
-import { HeaderButton } from "@/components/layout/subpage-header";
-import { Input } from "@/components/ui/input";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
@@ -16,6 +21,17 @@ import type {
 	ModelProviderConfig,
 	WhitelistSyncResult,
 } from "@/types/models";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+	SettingsRow,
+	SettingsSection,
+	SettingsSelect,
+	settingsButtonClass,
+	settingsDangerButtonClass,
+	settingsInputClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 
 const PROVIDER_LABELS = new Map<string, string>([
 	["openai", "OpenAI"],
@@ -68,90 +84,49 @@ function preserveManagedModelOrder(
 	return [...ordered, ...byKey.values()];
 }
 
-/** Mono-caps chip on a model row (DEFAULT / capabilities / deprecation). */
-function ModelBadge({
-	tone,
-	children,
-}: {
-	tone: "accent" | "neutral" | "destructive";
-	children: React.ReactNode;
-}) {
-	const toneClass =
-		tone === "accent"
-			? "bg-hover text-foreground dark:bg-white/10 dark:text-foreground"
-			: tone === "destructive"
-				? "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/10"
-				: "bg-hover text-subtle dark:bg-white/10 dark:text-panel-body";
+/** Small pill next to a model name: its workspace role. */
+function RolePill({ children }: { children: React.ReactNode }) {
 	return (
-		<span
-			className={`shrink-0 rounded-[4px] px-[7px] py-[2px] text-[9px] font-semibold ${toneClass}`}
-		>
+		<span className="shrink-0 rounded-full bg-brand-chip px-2 py-px text-[11px] font-medium text-foreground">
 			{children}
 		</span>
 	);
 }
 
-function ModelRoleCard({
-	title,
-	description,
-	model,
-	emptyText,
-}: {
-	title: string;
-	description: string;
-	model?: ManagedModel;
-	emptyText: string;
-}) {
+function StatusDot({ on }: { on: boolean }) {
 	return (
-		<div className="min-w-0 overflow-hidden rounded-[10px] border border-hairline bg-card dark:border-white/10">
-			<div className="flex items-center gap-2.5 border-b border-hairline bg-sidebar px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.025]">
-				<div className="min-w-0">
-					<p className="text-[11.5px] font-semibold text-foreground">{title}</p>
-					<p className="text-[10.5px] text-meta dark:text-panel-dim">
-						{description}
-					</p>
-				</div>
-			</div>
-			<div className="flex min-h-[82px] items-center px-3.5 py-3">
-				{model ? (
-					<div className="flex min-w-0 items-center gap-3">
-						<div className="flex size-10 shrink-0 items-center justify-center rounded-[9px] border border-hairline bg-canvas dark:border-white/10 dark:bg-white/[0.035]">
-							<ModelSelectorLogo
-								provider={model.chefSlug}
-								className="size-5"
-							/>
-						</div>
-						<div className="min-w-0">
-							<div className="flex min-w-0 items-center gap-2">
-								<p className="truncate text-[13px] font-semibold text-foreground">
-									{model.displayName}
-								</p>
-								<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[8.5px] font-semibold uppercase tracking-[0.04em] text-meta dark:bg-white/10 dark:text-panel-dim">
-									{providerLabel(model.provider)}
-								</span>
-							</div>
-							<p className="mt-0.5 truncate font-mono text-[10px] text-meta dark:text-panel-dim">
-								{model.modelId}
-							</p>
-							<div className="mt-1.5 flex flex-wrap gap-1">
-								{model.multimodal && (
-									<ModelBadge tone="neutral">Multimodal</ModelBadge>
-								)}
-								{model.supportsStructuredOutput && (
-									<ModelBadge tone="neutral">Structured</ModelBadge>
-								)}
-								<ModelBadge tone="neutral">Tools</ModelBadge>
-							</div>
-						</div>
-					</div>
-				) : (
-					<div className="flex items-center gap-2 text-[11.5px] text-meta dark:text-panel-dim">
-						<span className="size-1.5 rounded-full bg-faint" />
-						{emptyText}
-					</div>
-				)}
-			</div>
-		</div>
+		<span
+			aria-hidden
+			className={`size-1.5 shrink-0 rounded-full ${on ? "bg-emerald-500" : "bg-faint"}`}
+		/>
+	);
+}
+
+function credentialSummary(provider: ModelProviderConfig): string {
+	if (provider.configurationType === "base_url") {
+		return provider.baseUrl ? `Connected to ${provider.baseUrl}` : "Endpoint not configured";
+	}
+	switch (provider.source) {
+		case "database":
+			return provider.last4 ? `API key ending in ${provider.last4}` : "API key configured";
+		case "environment":
+			return "Deployment environment key";
+		case "adc":
+			return "Google Application Default Credentials";
+		default:
+			return provider.supportsSubscription
+				? "No API key, member subscriptions only"
+				: "No API key";
+	}
+}
+
+/** Whether a model can be picked as the default or quick model. */
+function isSelectable(model: ManagedModel, provider: ModelProviderConfig | undefined) {
+	return (
+		model.isEnabled &&
+		!!provider?.isConfigured &&
+		model.supportsTools &&
+		!model.deprecated
 	);
 }
 
@@ -164,6 +139,10 @@ interface WorkspaceModelsProps {
 	showSyncControl?: boolean;
 	/** Change it to reload the list after models were changed elsewhere. */
 	reloadKey?: number;
+	/** The quick model row; onboarding only sets the default. */
+	showQuickModel?: boolean;
+	/** List providers above the defaults, for a first-time setup. */
+	providersFirst?: boolean;
 }
 
 export default function WorkspaceModels({
@@ -172,6 +151,8 @@ export default function WorkspaceModels({
 	syncOnMount = false,
 	showSyncControl = true,
 	reloadKey = 0,
+	showQuickModel = true,
+	providersFirst = false,
 }: WorkspaceModelsProps) {
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	const [models, setModels] = useState<ManagedModel[]>([]);
@@ -350,6 +331,9 @@ export default function WorkspaceModels({
 		) ??
 		providerGroups.find(({ provider }) => provider.isConfigured) ??
 		providerGroups[0];
+
+	const [isCollapsed, setIsCollapsed] = useState(false);
+	const expandedProvider = isCollapsed ? null : selectedGroup?.provider.name;
 
 	const visibleModels = useMemo(() => {
 		const query = searchQuery.trim().toLocaleLowerCase();
@@ -764,574 +748,471 @@ export default function WorkspaceModels({
 
 	const defaultModel = models.find((model) => model.isDefault);
 	const quickModel = models.find((model) => model.isQuick);
+	const roleOptions = (current: ManagedModel | undefined, automaticLabel: string) => [
+		{ value: "", label: automaticLabel },
+		...providers.flatMap((provider) =>
+			models
+				.filter(
+					(model) =>
+						model.provider === provider.name &&
+						(isSelectable(model, provider) || model === current),
+				)
+				.map((model) => ({
+					value: `${model.provider}/${model.modelId}`,
+					label: model.displayName,
+					group: providerLabel(provider.name),
+				})),
+		),
+	];
+	const chooseRole = (
+		key: string,
+		current: ManagedModel | undefined,
+		apply: (model: ManagedModel) => Promise<void>,
+	) => {
+		if (!key) {
+			if (current) void apply(current);
+			return;
+		}
+		const model = models.find((item) => `${item.provider}/${item.modelId}` === key);
+		if (model && model !== current) void apply(model);
+	};
+	const roleIcon = (model: ManagedModel | undefined) => (
+		<SettingsIconTile>
+			{model ? (
+				<ModelSelectorLogo provider={model.chefSlug} className="size-4" />
+			) : (
+				<Sparkles className="size-3.5" />
+			)}
+		</SettingsIconTile>
+	);
+
+	const defaultsSection = (
+		<SettingsSection
+			title="Defaults"
+			description="Used whenever a chat, trigger or Slack message does not pick a model."
+		>
+			<SettingsRow
+				icon={roleIcon(defaultModel)}
+				title="Default model"
+				description="New chats and Slack conversations start with it."
+				control={
+					<SettingsSelect
+						aria-label="Default model"
+						className="w-[220px] max-sm:w-full"
+						value={defaultModel ? `${defaultModel.provider}/${defaultModel.modelId}` : ""}
+						disabled={isLoading || isSyncing || isDefaultUpdating}
+						options={roleOptions(defaultModel, "Automatic")}
+						onChange={(key) => {
+							chooseRole(key, defaultModel, handleSetDefault);
+						}}
+					/>
+				}
+			/>
+			{showQuickModel && (
+				<SettingsRow
+					icon={roleIcon(quickModel)}
+					title="Quick model"
+					description="Runs short intermediate steps, such as picking tools."
+					control={
+						<SettingsSelect
+							aria-label="Quick model"
+							className="w-[220px] max-sm:w-full"
+							value={quickModel ? `${quickModel.provider}/${quickModel.modelId}` : ""}
+							disabled={isLoading || isSyncing || isQuickUpdating}
+							options={roleOptions(quickModel, "Same as the conversation")}
+							onChange={(key) => {
+								chooseRole(key, quickModel, handleSetQuick);
+							}}
+						/>
+					}
+				/>
+			)}
+		</SettingsSection>
+	);
 
 	return (
 		<div>
-			<div className="mb-1.5 flex items-baseline gap-2.5">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Workspace models
-				</span>
-				<span className="text-[10.5px] text-meta dark:text-panel-dim">
-					admin
-				</span>
-				<span className="flex-1" />
-				{showSyncControl && (
-					<HeaderButton
-						accent
-						className="gap-1.5 px-3.5 py-[7px] text-[12.5px]"
-						disabled={isSyncing}
-						onClick={() => {
-							void handleSync();
-						}}
-					>
-						<RefreshCw
-							className={
-								isSyncing ? "size-[13px] animate-spin" : "size-[13px]"
-							}
-						/>
-						Sync catalog
-					</HeaderButton>
-				)}
-			</div>
-			<p className="mb-3.5 max-w-[640px] text-[13px] leading-[1.55] text-subtle text-pretty dark:text-panel-body">
-				Choose which models members can use in chats and triggers. New catalog
-				models start disabled.
-			</p>
 			{status && (
 				<p
-					className={`mb-3 text-[13px] font-medium ${
+					role="status"
+					className={`mb-5 rounded-[10px] px-3.5 py-2.5 text-[12.5px] font-medium ${
 						status.kind === "error"
-							? "text-destructive"
-							: "text-subtle dark:text-panel-body"
+							? "bg-destructive/10 text-destructive"
+							: "bg-hover text-subtle dark:bg-white/[0.05] dark:text-panel-body"
 					}`}
 				>
 					{status.text}
 				</p>
 			)}
-			<div className="mb-3 grid gap-3 sm:grid-cols-2">
-				<ModelRoleCard
-					title="Default model"
-					description="New chats and Slack"
-					model={defaultModel}
-					emptyText="Automatic (first available model)"
-				/>
-				<ModelRoleCard
-					title="Quick model"
-					description="Fast intermediate actions"
-					model={quickModel}
-					emptyText="Conversation model at minimal effort"
-				/>
-			</div>
-			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
-				{isLoading ? (
-					<div className="flex items-center justify-center gap-2 px-4 py-12 text-[14px] font-medium text-faint dark:text-muted-foreground">
-						<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-						<span>Loading…</span>
-					</div>
-				) : loadFailed ? (
-					<div className="px-4 py-12 text-center">
-						<p className="mb-3 text-[14px] font-medium text-faint dark:text-muted-foreground">
-							Could not load the workspace models.
-						</p>
-						<HeaderButton
-							className="mx-auto"
-							onClick={() => {
-								void loadManaged();
-							}}
-						>
-							Retry
-						</HeaderButton>
-					</div>
-				) : providerGroups.length === 0 ? (
-					<div className="px-4 py-12 text-center text-[14px] font-medium text-faint dark:text-muted-foreground">
-						No model providers are available.
-					</div>
-				) : (
-					<div className="grid min-h-[430px] md:grid-cols-[190px_minmax(0,1fr)]">
-						<nav
-							aria-label="Model providers"
-							className="flex gap-1 overflow-x-auto border-b border-hairline bg-sidebar p-2 md:flex-col md:overflow-x-visible md:border-r md:border-b-0 md:p-2.5 dark:border-white/5 dark:bg-white/[0.025]"
-						>
-							{providerGroups.map(
-								({ provider, enabledCount, totalCount }) => {
-									const isSelected =
-										provider.name === selectedGroup?.provider.name;
-									return (
-										<button
-											key={provider.name}
-											type="button"
-											aria-current={isSelected ? "page" : undefined}
-											onClick={() => {
-												if (!isSelected) {
-													setSearchQuery("");
-													closeKeyEditor();
-												}
-												setSelectedProvider(provider.name);
-											}}
-											className={`group flex min-w-[165px] cursor-pointer items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-left transition-colors md:min-w-0 ${
-												isSelected
-													? "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-border dark:bg-white/[0.08] dark:ring-white/10"
-													: "hover:bg-hover dark:hover:bg-white/[0.05]"
-											}`}
-										>
-											<span
-												className={`flex size-7 shrink-0 items-center justify-center rounded-[7px] border ${
-													isSelected
-														? "border-border bg-background dark:border-white/10 dark:bg-black/15"
-														: "border-transparent bg-card dark:bg-white/[0.05]"
-												}`}
-											>
-												<ModelSelectorLogo
-													provider={provider.name}
-													className="size-4"
-												/>
-											</span>
-											<span className="min-w-0 flex-1">
-												<span className="flex items-center gap-1.5">
-													<span className="truncate text-[12.5px] font-semibold text-foreground">
-														{providerLabel(provider.name)}
-													</span>
-													<span
-														className={`size-1.5 shrink-0 rounded-full ${
-															provider.isConfigured
-																? "bg-emerald-500"
-																: "bg-faint"
-														}`}
-													/>
-												</span>
-												<span className="mt-0.5 block font-mono text-[9.5px] text-meta dark:text-panel-dim">
-													{enabledCount}/{totalCount} enabled
-												</span>
-											</span>
-										</button>
-									);
-								},
-							)}
-						</nav>
 
-						{selectedGroup && (
-							<div className="min-w-0">
-								<div className="border-b border-hairline px-4 py-4 dark:border-white/5 sm:px-5">
-									<div className="flex items-start justify-between gap-4">
-										<div className="min-w-0">
-											<div className="flex items-center gap-2">
-												<h2 className="text-[15px] font-semibold text-foreground">
-													{providerLabel(selectedGroup.provider.name)}
-												</h2>
-												<span
-													className={`size-1.5 rounded-full ${
-														selectedGroup.provider.isConfigured
-															? "bg-emerald-500"
-															: "bg-faint"
-													}`}
-												/>
-											</div>
-											<p className="mt-0.5 text-[11px] text-meta dark:text-panel-dim">
-												{selectedGroup.provider.configurationType ===
-												"base_url"
-													? selectedGroup.provider.baseUrl
-														? `Connected to ${selectedGroup.provider.baseUrl}`
-														: "Ollama endpoint not configured"
-													: selectedGroup.provider.source === "database"
-														? `API key configured${
-																selectedGroup.provider.last4
-																	? `, ending in ${selectedGroup.provider.last4}`
-																	: ""
-															}`
-														: selectedGroup.provider.source === "environment"
-															? "Using deployment environment key"
-															: selectedGroup.provider.source === "adc"
-																? "Using Google Application Default Credentials"
-																: "API key not configured"}
-											</p>
-											{selectedGroup.provider.supportsSubscription && (
-												<p className="mt-1 text-[11px] text-meta dark:text-panel-dim">
-													Members can also run enabled models on their own{" "}
-													{selectedGroup.provider.name === "anthropic"
-														? "Claude"
-														: "ChatGPT"}{" "}
-													subscription, connected from their profile.
-												</p>
-											)}
-										</div>
-										<div className="flex shrink-0 items-center gap-2">
-											<span className="text-[10.5px] text-meta dark:text-panel-dim">
-												<span className="font-mono">
-													{selectedGroup.enabledCount}/
-													{selectedGroup.totalCount}
-												</span>{" "}
-												enabled
-											</span>
-											{selectedGroup.provider.configurationType !==
-												"base_url" && (
-												<button
-													type="button"
-													aria-expanded={
-														keyEditorProvider === selectedGroup.provider.name
-													}
-													aria-label={`${
-														selectedGroup.provider.isConfigured
-															? "Replace"
-															: "Add"
-													} ${providerLabel(selectedGroup.provider.name)} API key`}
-													title={
-														selectedGroup.provider.isConfigured
-															? "Replace API key"
-															: "Add API key"
-													}
-													onClick={() => {
-														if (
-															keyEditorProvider === selectedGroup.provider.name
-														) {
-															closeKeyEditor();
-														} else {
-															setKeyEditorProvider(selectedGroup.provider.name);
-														}
-													}}
-													className={`flex size-8 cursor-pointer items-center justify-center rounded-[7px] transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/10 ${
-														keyEditorProvider === selectedGroup.provider.name
-															? "bg-hover text-foreground dark:bg-white/10"
-															: "text-faint"
-													}`}
-												>
-													<KeyRound className="size-[15px]" />
-												</button>
-											)}
-										</div>
-									</div>
-									{selectedGroup.provider.configurationType ===
-									"base_url" ? (
-										<div className="mt-3">
-											<form
-												className="flex flex-col gap-2 sm:flex-row sm:items-center"
-												onSubmit={(event) => {
-													event.preventDefault();
-													void handleOllamaConnect();
-												}}
-											>
-												<Input
-													type="url"
-													value={ollamaUrlDraft}
-													onChange={(event) => {
-														setOllamaUrlDraft(event.target.value);
-													}}
-													placeholder="http://localhost:11434"
-													aria-label="Ollama base URL"
-													disabled={pendingProviders.has("ollama")}
-													className="h-9 flex-1 font-mono text-[12px]"
-												/>
-												<div className="flex items-center gap-2">
-													<HeaderButton
-														type="submit"
-														accent
-														disabled={
-															pendingProviders.has("ollama") ||
-															!ollamaUrlDraft.trim()
-														}
-													>
-														{pendingProviders.has("ollama")
-															? "Connecting…"
-															: selectedGroup.provider.isConfigured
-																? "Connect & refresh"
-																: "Connect & discover"}
-													</HeaderButton>
-													{selectedGroup.provider.isConfigured && (
-														<>
-															<HeaderButton
-																type="button"
-																disabled={pendingProviders.has("ollama")}
-																onClick={() => {
-																	void handleOllamaDiscover();
-																}}
-															>
-																<RefreshCw className="size-3.5" />
-																Refresh
-															</HeaderButton>
-															<button
-																type="button"
-																aria-label="Disconnect Ollama"
-																title="Disconnect Ollama"
-																disabled={pendingProviders.has("ollama")}
-																onClick={() => {
-																	void handleOllamaDisconnect();
-																}}
-																className="flex size-8 cursor-pointer items-center justify-center rounded-[7px] text-faint transition-colors hover:bg-destructive/10 hover:text-destructive disabled:cursor-default disabled:opacity-50"
-															>
-																<Trash2 className="size-3.5" />
-															</button>
-														</>
-													)}
-												</div>
-											</form>
-											<p className="mt-2 text-[10.5px] leading-relaxed text-meta dark:text-panel-dim">
-												Use{" "}
-												<span className="font-mono">localhost:11434</span>{" "}
-												when the backend runs on the host,{" "}
-												<span className="font-mono">
-													host.docker.internal:11434
-												</span>{" "}
-												from Docker, a service name on a shared network, or
-												any remote URL reachable by the backend.
-											</p>
-										</div>
-									) : keyEditorProvider === selectedGroup.provider.name ? (
-										<form
-											className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center"
-											onSubmit={(event) => {
-												event.preventDefault();
-												void handleProviderKeySave(selectedGroup.provider);
-											}}
-											onKeyDown={(event) => {
-												if (event.key === "Escape") {
-													event.preventDefault();
-													closeKeyEditor();
-												}
-											}}
-										>
-											<Input
-												type="password"
-												autoComplete="new-password"
-												autoFocus
-												value={keyDrafts[selectedGroup.provider.name] ?? ""}
-												onChange={(event) => {
-													setKeyDrafts((current) => ({
-														...current,
-														[selectedGroup.provider.name]:
-															event.target.value,
-													}));
-												}}
-												placeholder={
-													selectedGroup.provider.isConfigured
-														? "Enter a new API key to replace the current key"
-														: "Enter API key"
-												}
-												aria-label={`${providerLabel(selectedGroup.provider.name)} API key`}
-												disabled={pendingProviders.has(
-													selectedGroup.provider.name,
-												)}
-												className="h-9 flex-1 font-mono text-[12px]"
-											/>
-											<div className="flex items-center gap-2">
-												<HeaderButton
-													type="submit"
-													accent
-													disabled={
-														pendingProviders.has(
-															selectedGroup.provider.name,
-														) ||
-														!keyDrafts[
-															selectedGroup.provider.name
-														]?.trim()
-													}
-												>
-													{pendingProviders.has(
-														selectedGroup.provider.name,
-													)
-														? "Saving…"
-														: selectedGroup.provider.source === "database"
-															? "Replace key"
-															: "Save key"}
-												</HeaderButton>
-												{selectedGroup.provider.source === "database" && (
-													<button
-														type="button"
-														aria-label={`Remove ${providerLabel(selectedGroup.provider.name)} API key`}
-														title="Remove stored API key"
-														disabled={pendingProviders.has(
-															selectedGroup.provider.name,
-														)}
-														onClick={() => {
-															void handleProviderKeyDelete(
-																selectedGroup.provider,
-															);
-														}}
-														className="flex size-8 cursor-pointer items-center justify-center rounded-[7px] text-faint transition-colors hover:bg-destructive/10 hover:text-destructive disabled:cursor-default disabled:opacity-50"
-													>
-														<Trash2 className="size-3.5" />
-													</button>
-												)}
-											</div>
-										</form>
-									) : null}
-								</div>
+			{!providersFirst && defaultsSection}
 
-								{selectedGroup.totalCount > 0 && (
-									<div className="border-b border-hairline px-4 py-3 dark:border-white/5 sm:px-5">
-										<SearchBar
-											value={searchQuery}
-											onChange={setSearchQuery}
-											placeholder={`Search ${providerLabel(selectedGroup.provider.name)} models`}
-											hint="⌘K"
-											focusOnModK
+			<SettingsSection
+				title="Providers"
+				description="Connect a provider, then enable the models members can pick in chats and triggers. New catalog models start disabled."
+				bare
+			>
+				<SettingsGroup>
+					{isLoading ? (
+						<div className="flex items-center justify-center gap-2 px-4 py-12 text-[13px] font-medium text-meta dark:text-panel-dim">
+							<Loader2 className="size-4 animate-spin" aria-hidden="true" />
+							<span>Loading…</span>
+						</div>
+					) : loadFailed ? (
+						<div className="px-4 py-12 text-center">
+							<p className="mb-3 text-[13px] font-medium text-meta dark:text-panel-dim">
+								Could not load the workspace models.
+							</p>
+							<button
+								type="button"
+								className={settingsButtonClass}
+								onClick={() => {
+									void loadManaged();
+								}}
+							>
+								Retry
+							</button>
+						</div>
+					) : providerGroups.length === 0 ? (
+						<div className="px-4 py-12 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
+							No model providers are available.
+						</div>
+					) : (
+						providerGroups.map(({ provider, enabledCount, totalCount }) => {
+							const isOpen = provider.name === expandedProvider;
+							return (
+								<div key={provider.name}>
+									<button
+										type="button"
+										aria-expanded={isOpen}
+										onClick={() => {
+											closeKeyEditor();
+											setSearchQuery("");
+											if (!isOpen) setSelectedProvider(provider.name);
+											setIsCollapsed(isOpen);
+										}}
+										className={`flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors ${
+											isOpen
+												? "sticky top-0 z-10 border-b border-hairline bg-card dark:border-white/[0.06] dark:bg-[color-mix(in_srgb,var(--color-background)_97.5%,white)]"
+												: "hover:bg-hover/60 dark:hover:bg-white/[0.03]"
+										}`}
+									>
+										<SettingsIconTile>
+											<ModelSelectorLogo provider={provider.name} className="size-4" />
+										</SettingsIconTile>
+										<span className="min-w-0 flex-1">
+											<span className="flex items-center gap-2">
+												<span className="truncate text-[13.5px] font-medium text-foreground">
+													{providerLabel(provider.name)}
+												</span>
+												<StatusDot on={provider.isConfigured} />
+											</span>
+											<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+												{credentialSummary(provider)}
+											</span>
+										</span>
+										<span className="hidden shrink-0 text-[12px] text-meta tabular-nums sm:block dark:text-panel-dim">
+											{totalCount === 0
+												? "No models"
+												: `${enabledCount} of ${totalCount} enabled`}
+										</span>
+										<ChevronRight
+											aria-hidden
+											className={`size-4 shrink-0 text-meta transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`}
 										/>
-									</div>
-								)}
+									</button>
+									{isOpen && renderProviderDetail(provider, totalCount)}
+								</div>
+							);
+						})
+					)}
+				</SettingsGroup>
+			</SettingsSection>
 
-								{visibleModels.length === 0 ? (
-									<div className="px-4 py-12 text-center text-[13px] text-faint">
-										{searchQuery.trim()
-											? "No models match your search for this provider."
-											: "No models available for this provider."}
-									</div>
-								) : (
-									visibleModels.map((model) => {
-										const key = `${model.provider}/${model.modelId}`;
-										return (
-											<div
-												key={key}
-												className="flex items-center gap-3 border-b border-hairline px-4 py-3 transition-colors last:border-b-0 hover:bg-sidebar sm:px-5 dark:border-white/5 dark:hover:bg-white/5"
-											>
-												<ModelSelectorLogo
-													provider={model.chefSlug}
-													className={
-														model.isEnabled
-															? "size-4 shrink-0"
-															: "size-4 shrink-0 opacity-45"
-													}
-												/>
-												<div className="min-w-0 flex-1">
-													<div className="flex flex-wrap items-center gap-2">
-														<span
-															className={`text-[13.5px] font-semibold ${
-																model.isEnabled
-																	? "text-foreground"
-																	: "text-meta dark:text-panel-dim"
-															}`}
-														>
-															{model.displayName}
-														</span>
-														{model.isDefault && (
-															<ModelBadge tone="accent">Default</ModelBadge>
-														)}
-														{model.isQuick && (
-															<ModelBadge tone="accent">Quick</ModelBadge>
-														)}
-														{model.deprecated && (
-															<ModelBadge tone="destructive">
-																{model.provider === "ollama"
-																	? "Not found on Ollama"
-																	: "No longer supported"}
-															</ModelBadge>
-														)}
-														{!model.supportsTools &&
-															model.isAvailable && (
-																<ModelBadge tone="destructive">
-																	No tool support
-																</ModelBadge>
-															)}
-														{model.multimodal && (
-															<ModelBadge tone="neutral">Multimodal</ModelBadge>
-														)}
-														{model.supportsStructuredOutput && (
-															<ModelBadge tone="neutral">
-																Structured output
-															</ModelBadge>
-														)}
-													</div>
-													<span
-														className={`mt-0.5 block truncate font-mono text-[10.5px] ${
-															model.isEnabled
-																? "text-meta dark:text-panel-dim"
-																: "text-faint dark:text-panel-dim/70"
-														}`}
-													>
-														{model.modelId}
-													</span>
-												</div>
-												<button
-													type="button"
-													aria-label={
-														model.isQuick
-															? `Unset ${model.displayName} as the quick model`
-															: `Set ${model.displayName} as the quick model`
-													}
-													title={
-														model.isQuick
-															? "Unset as quick model"
-															: "Set as quick model (fast intermediate steps)"
-													}
-													disabled={
-														pendingKeys.has(key) ||
-														isSyncing ||
-														isQuickUpdating ||
-														!model.isEnabled ||
-														!selectedGroup.provider.isConfigured ||
-														!model.supportsTools ||
-														model.deprecated
-													}
-													onClick={() => {
-														void handleSetQuick(model);
-													}}
-													className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] transition-colors hover:bg-hover disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent dark:hover:bg-white/10"
-												>
-													<Zap
-														className={
-															model.isQuick
-																? "size-[15px] fill-current text-ink dark:text-white"
-																: "size-[15px] text-faint"
-														}
-													/>
-												</button>
-												<button
-													type="button"
-													aria-label={
-														model.isDefault
-															? `Unset ${model.displayName} as the workspace default`
-															: `Set ${model.displayName} as the workspace default`
-													}
-													title={
-														model.isDefault
-															? "Unset as default (back to automatic)"
-															: "Set as workspace default"
-													}
-													disabled={
-														pendingKeys.has(key) ||
-														isSyncing ||
-														isDefaultUpdating ||
-														!model.isEnabled ||
-														!selectedGroup.provider.isConfigured ||
-														!model.supportsTools ||
-														model.deprecated
-													}
-													onClick={() => {
-														void handleSetDefault(model);
-													}}
-													className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] transition-colors hover:bg-hover disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent dark:hover:bg-white/10"
-												>
-													<Star
-														className={
-															model.isDefault
-																? "size-[15px] fill-current text-ink dark:text-white"
-																: "size-[15px] text-faint"
-														}
-													/>
-												</button>
-												<Switch
-													checked={model.isEnabled}
-													aria-label={`Enable ${model.displayName} (${model.modelId})`}
-													disabled={
-														pendingKeys.has(key) ||
-														isSyncing ||
-														(!selectedGroup.provider.isConfigured &&
-															!selectedGroup.provider.supportsSubscription &&
-															!model.isEnabled) ||
-														(!model.supportsTools && !model.isEnabled) ||
-														(model.deprecated && !model.isEnabled)
-													}
-													onCheckedChange={(checked) => {
-														void handleToggle(model, checked);
-													}}
-													className="cursor-pointer data-[state=checked]:bg-foreground"
-												/>
-											</div>
-										);
-									})
-								)}
-							</div>
-						)}
-					</div>
-				)}
-			</div>
+			{providersFirst && defaultsSection}
+
+			{showSyncControl && (
+				<SettingsSection title="Catalog">
+					<SettingsRow
+						title="Model catalog"
+						description="Fetch the latest list of models, prices and capabilities for every provider."
+						control={
+							<button
+								type="button"
+								disabled={isSyncing}
+								onClick={() => {
+									void handleSync();
+								}}
+								className={settingsButtonClass}
+							>
+								<RefreshCw className={isSyncing ? "animate-spin" : undefined} />
+								{isSyncing ? "Syncing…" : "Sync catalog"}
+							</button>
+						}
+					/>
+				</SettingsSection>
+			)}
 		</div>
 	);
+
+	function renderProviderDetail(provider: ModelProviderConfig, totalCount: number) {
+		const pending = pendingProviders.has(provider.name);
+		const isEditingKey = keyEditorProvider === provider.name;
+		const showsKeySummary =
+			provider.configurationType !== "base_url" && !isEditingKey && provider.isConfigured;
+		const subscriptionNote = provider.supportsSubscription
+			? `Members can also run enabled models on their own ${
+					provider.name === "anthropic" ? "Claude" : "ChatGPT"
+				} subscription, connected from their profile.`
+			: null;
+		return (
+			<div className="bg-hover/30 dark:bg-black/10">
+				<div className="px-4 py-3.5 sm:pl-[60px]">
+					{provider.configurationType === "base_url" ? (
+						<div>
+							<form
+								className="flex flex-col gap-2 sm:flex-row sm:items-center"
+								onSubmit={(event) => {
+									event.preventDefault();
+									void handleOllamaConnect();
+								}}
+							>
+								<input
+									type="url"
+									value={ollamaUrlDraft}
+									onChange={(event) => {
+										setOllamaUrlDraft(event.target.value);
+									}}
+									placeholder="http://localhost:11434"
+									aria-label="Ollama base URL"
+									disabled={pending}
+									className={`h-8 flex-1 font-mono text-[12px] ${settingsInputClass}`}
+								/>
+								<div className="flex items-center gap-2">
+									<button
+										type="submit"
+										disabled={pending || !ollamaUrlDraft.trim()}
+										className={settingsPrimaryButtonClass}
+									>
+										{pending
+											? "Connecting…"
+											: provider.isConfigured
+												? "Connect and refresh"
+												: "Connect"}
+									</button>
+									{provider.isConfigured && (
+										<>
+											<button
+												type="button"
+												disabled={pending}
+												onClick={() => {
+													void handleOllamaDiscover();
+												}}
+												className={settingsButtonClass}
+											>
+												<RefreshCw />
+												Refresh
+											</button>
+											<button
+												type="button"
+												disabled={pending}
+												onClick={() => {
+													void handleOllamaDisconnect();
+												}}
+												className={settingsDangerButtonClass}
+											>
+												Disconnect
+											</button>
+										</>
+									)}
+								</div>
+							</form>
+							<p className="mt-2 text-[12px] leading-relaxed text-meta dark:text-panel-dim">
+								Use <span className="font-mono">localhost:11434</span> when the
+								backend runs on the host,{" "}
+								<span className="font-mono">host.docker.internal:11434</span> from
+								Docker, or any URL the backend can reach.
+							</p>
+						</div>
+					) : isEditingKey || !provider.isConfigured ? (
+						<form
+							className="flex flex-col gap-2 sm:flex-row sm:items-center"
+							onSubmit={(event) => {
+								event.preventDefault();
+								void handleProviderKeySave(provider);
+							}}
+							onKeyDown={(event) => {
+								if (event.key === "Escape") {
+									event.preventDefault();
+									closeKeyEditor();
+								}
+							}}
+						>
+							<input
+								type="password"
+								autoComplete="new-password"
+								autoFocus={isEditingKey}
+								value={keyDrafts[provider.name] ?? ""}
+								onChange={(event) => {
+									setKeyDrafts((current) => ({
+										...current,
+										[provider.name]: event.target.value,
+									}));
+								}}
+								placeholder={
+									provider.isConfigured
+										? "New API key to replace the current one"
+										: `${providerLabel(provider.name)} API key`
+								}
+								aria-label={`${providerLabel(provider.name)} API key`}
+								disabled={pending}
+								className={`h-8 flex-1 font-mono text-[12px] placeholder:font-sans ${settingsInputClass}`}
+							/>
+							<div className="flex items-center gap-2">
+								<button
+									type="submit"
+									disabled={pending || !keyDrafts[provider.name]?.trim()}
+									className={settingsPrimaryButtonClass}
+								>
+									{pending ? "Saving…" : "Save key"}
+								</button>
+								{isEditingKey && (
+									<button
+										type="button"
+										onClick={closeKeyEditor}
+										className={settingsButtonClass}
+									>
+										Cancel
+									</button>
+								)}
+							</div>
+						</form>
+					) : (
+						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+							<div className="min-w-0 flex-1">
+								<p className="flex min-w-0 items-center gap-2 text-[12.5px] text-foreground">
+									<KeyRound aria-hidden className="size-3.5 shrink-0 text-meta" />
+									<span className="truncate">{credentialSummary(provider)}</span>
+								</p>
+								{subscriptionNote && (
+									<p className="mt-1 text-[12px] leading-[1.45] text-meta text-pretty dark:text-panel-dim">
+										{subscriptionNote}
+									</p>
+								)}
+							</div>
+							<div className="flex shrink-0 items-center gap-2">
+								<button
+									type="button"
+									onClick={() => {
+										setKeyEditorProvider(provider.name);
+									}}
+									className={settingsButtonClass}
+								>
+									Replace key
+								</button>
+								{provider.source === "database" && (
+									<button
+										type="button"
+										disabled={pending}
+										onClick={() => {
+											void handleProviderKeyDelete(provider);
+										}}
+										className={settingsDangerButtonClass}
+									>
+										<Trash2 />
+										Remove
+									</button>
+								)}
+							</div>
+						</div>
+					)}
+					{subscriptionNote && !showsKeySummary && (
+						<p className="mt-2 text-[12px] leading-[1.45] text-meta dark:text-panel-dim">
+							{subscriptionNote}
+						</p>
+					)}
+				</div>
+
+				{totalCount > 8 && (
+					<div className="border-t border-hairline px-4 py-2.5 sm:pl-[60px] dark:border-white/[0.05]">
+						<SearchBar
+							value={searchQuery}
+							onChange={setSearchQuery}
+							placeholder={`Search ${providerLabel(provider.name)} models`}
+						/>
+					</div>
+				)}
+
+				{visibleModels.length === 0 ? (
+					<div className="border-t border-hairline px-4 py-8 text-center text-[12.5px] text-meta dark:border-white/[0.05] dark:text-panel-dim">
+						{searchQuery.trim()
+							? "No models match your search."
+							: "No models available for this provider."}
+					</div>
+				) : (
+					<ul>
+						{visibleModels.map((model) => {
+							const key = `${model.provider}/${model.modelId}`;
+							const warning = model.deprecated
+								? model.provider === "ollama"
+									? "Not found on Ollama"
+									: "No longer supported"
+								: !model.supportsTools && model.isAvailable
+									? "No tool support"
+									: null;
+							const capabilities = [
+								model.multimodal && "Multimodal",
+								model.supportsStructuredOutput && "Structured output",
+							].filter(Boolean);
+							return (
+								<li
+									key={key}
+									className="flex items-center gap-3 border-t border-hairline px-4 py-2.5 sm:pl-[60px] dark:border-white/[0.05]"
+								>
+									<div className="min-w-0 flex-1">
+										<div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+											<span
+												className={`truncate text-[13px] font-medium ${
+													model.isEnabled
+														? "text-foreground"
+														: "text-subtle dark:text-panel-body"
+												}`}
+											>
+												{model.displayName}
+											</span>
+											{model.isDefault && <RolePill>Default</RolePill>}
+											{showQuickModel && model.isQuick && <RolePill>Quick</RolePill>}
+										</div>
+										<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
+											<span className="font-mono">{model.modelId}</span>
+											{capabilities.length > 0 && ` / ${capabilities.join(" / ")}`}
+											{warning && (
+												<span className="text-destructive"> / {warning}</span>
+											)}
+										</p>
+									</div>
+									<Switch
+										checked={model.isEnabled}
+										aria-label={`Enable ${model.displayName} (${model.modelId})`}
+										disabled={
+											pendingKeys.has(key) ||
+											isSyncing ||
+											(!provider.isConfigured &&
+												!provider.supportsSubscription &&
+												!model.isEnabled) ||
+											(!model.supportsTools && !model.isEnabled) ||
+											(model.deprecated && !model.isEnabled)
+										}
+										onCheckedChange={(checked) => {
+											void handleToggle(model, checked);
+										}}
+									/>
+								</li>
+							);
+						})}
+					</ul>
+				)}
+			</div>
+		);
+	}
 }
