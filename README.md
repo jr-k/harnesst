@@ -31,7 +31,7 @@
 
   <table>
     <tr>
-      <td><strong>Desktop app</strong><br /><sub>For you, on your computer.<br />No account, no server to run.</sub></td>
+      <td><strong>Desktop app</strong><br /><sub>For you, on your computer</sub></td>
       <td>
         <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-Download-E38F57?labelColor=111111&logo=apple&logoColor=white"></a>
         <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download-E38F57?labelColor=111111&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHptMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHptMTIuNiAwSDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
@@ -39,7 +39,7 @@
       </td>
     </tr>
     <tr>
-      <td><strong>Server</strong><br /><sub>For your team, on a Linux server<br />or a Mac with Docker.</sub></td>
+      <td><strong>Server</strong><br /><sub>For your team, with Docker</sub></td>
       <td><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></td>
     </tr>
   </table>
