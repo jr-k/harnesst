@@ -113,11 +113,11 @@ jobs:
       registry: ghcr
       version: ${{ needs.release-please.outputs.web_version }}
 
-  # The desktop app is not a release-please package: it ships whatever
-  # backend and web are on main, so either release rebuilds it.
+  # The desktop app is not a release-please package: it bundles backend and
+  # web, whose versions are linked, and ships in the web release.
   publish-desktop:
     needs: release-please
-    if: needs.release-please.outputs.backend_released == 'true' || needs.release-please.outputs.web_released == 'true'
+    if: needs.release-please.outputs.web_released == 'true'
     permissions:
       contents: write
     uses: ./.github/workflows/desktop-release.yml
