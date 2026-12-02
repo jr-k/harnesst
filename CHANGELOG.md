@@ -1,5 +1,24 @@
 # Changelog
 
+## [2026.12.7](https://github.com/jr-k/harnesst/compare/v2026.12.6...v2026.12.7) (2026-12-02)
+
+
+### Features
+
+* **desktop:** allow all Computer actions from the approval card, with a Computer settings section ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **projects:** link the context files mentioned in answers, search and filter the context panel ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **settings:** open new conversations with the default agent or the last used one ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+
+
+### Bug Fixes
+
+* **agents:** resources added from the "Add to agents" dialog start disabled in new conversations ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **agents:** settings button on MCP server rows ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **agents:** stop offering to add a new agent as a subagent of the others ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **chat:** show the conversation actions below the tab bar on desktop ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **mcp:** show the OAuth result in the authorization popup instead of a JSON body ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+* **ui:** wide data tables keep their background ([1b4c1b2](https://github.com/jr-k/harnesst/commit/1b4c1b2de960b1e149738e579976d5dc08069393))
+
 ## [2026.12.6](https://github.com/jr-k/harnesst/compare/v2026.12.5...v2026.12.6) (2026-12-02)
 
 
