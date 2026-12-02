@@ -18,6 +18,7 @@ from app.model_providers.schemas import (
     PKCECompleteRequest,
     PKCECompleteResponse,
     PKCELoginResponse,
+    SubscriptionUsageResponse,
     WhitelistSyncResponse,
 )
 from app.model_providers.service import ModelService, get_model_service
@@ -37,6 +38,15 @@ async def list_model_subscriptions(
 ) -> list[ModelSubscriptionResponse]:
     """The current user's personal subscriptions (connected or not)."""
     return await service.list_subscriptions()
+
+
+@router.get("/subscriptions/{provider}/usage", response_model=SubscriptionUsageResponse)
+async def get_model_subscription_usage(
+    provider: str,
+    service: ModelSubscriptionService = Depends(get_model_subscription_service),
+) -> SubscriptionUsageResponse:
+    """The current user's quota windows on this subscription (5-hour, weekly…)."""
+    return await service.get_usage(provider)
 
 
 @router.post("/subscriptions/{provider}/device", response_model=DeviceLoginResponse)

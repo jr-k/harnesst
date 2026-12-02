@@ -24,6 +24,11 @@ import httpx
 from pydantic import BaseModel
 
 from app.exceptions import DomainValidationError
+from app.model_providers.models import SubscriptionProviderType
+from app.model_providers.schemas import (
+    SubscriptionQuotaWindow,
+    SubscriptionUsageResponse,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -41,6 +46,15 @@ TOKEN_URLS = (
 )
 # Callback page that displays `code#state` for the manual paste flow.
 REDIRECT_URI = "https://platform.claude.com/oauth/code/callback"
+# The endpoint behind Claude Code's /usage view.
+USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
+# Usage windows in the order the plan shows them; missing ones are skipped.
+_USAGE_WINDOWS = (
+    ("five_hour", "5-hour limit"),
+    ("seven_day", "Weekly limit"),
+    ("seven_day_opus", "Weekly Opus limit"),
+    ("seven_day_sonnet", "Weekly Sonnet limit"),
+)
 SCOPES = (
     "org:create_api_key user:profile user:inference "
     "user:sessions:claude_code user:mcp_servers user:file_upload"
@@ -291,3 +305,56 @@ def anthropic_oauth_headers(access_token: str) -> dict[str, str]:
 async def list_subscription_models(_access_token: str) -> list[str] | None:
     """Best-effort model list for this subscription, or None if unavailable."""
     return None
+
+
+def _resets_at(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+async def fetch_usage(
+    access_token: str, plan_type: str | None
+) -> SubscriptionUsageResponse | None:
+    """The plan's usage windows, or None when Anthropic did not answer."""
+    try:
+        async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+            response = await client.get(
+                USAGE_URL,
+                headers={
+                    **_token_headers(),
+                    "Authorization": f"Bearer {access_token}",
+                },
+            )
+        response.raise_for_status()
+        body = response.json()
+    except httpx.HTTPError, ValueError:
+        logger.warning("Could not read Claude subscription usage", exc_info=True)
+        return None
+    if not isinstance(body, dict):
+        return None
+    windows: list[SubscriptionQuotaWindow] = []
+    for key, label in _USAGE_WINDOWS:
+        window = body.get(key)
+        if not isinstance(window, dict):
+            continue
+        used = window.get("utilization")
+        if not isinstance(used, int | float):
+            continue
+        windows.append(
+            SubscriptionQuotaWindow(
+                label=label,
+                used_percent=float(used),
+                resets_at=_resets_at(window.get("resets_at")),
+            )
+        )
+    return SubscriptionUsageResponse(
+        provider=SubscriptionProviderType.claude,
+        plan_type=plan_type,
+        available=True,
+        limit_reached=any(window.used_percent >= 100 for window in windows),
+        windows=windows,
+    )

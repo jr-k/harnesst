@@ -14,6 +14,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.models import AgentMCPServerBase
 from app.database_connections.tools import DBHUB_MANAGED_BY, allowed_tool_names
+from app.desktop.builtin_mcp import builtin_servers
+from app.desktop.settings import desktop_settings
 from app.exceptions import root_cause
 from app.mcp.client.connection import ConnectionSpec, build_client
 from app.mcp.client.connectivity import (
@@ -27,7 +29,7 @@ from app.mcp.client.tools import (
     normalize_mcp_tool_schema,
     sanitize_mcp_property_keys,
 )
-from app.mcp.servers.models import MCPServerDB
+from app.mcp.servers.models import HARNESST_MANAGED_BY, MCPServerDB
 from app.mcp.servers.repository import MCPServerRepository
 from app.memories.constants import MEMORY_TOOL_NAMES
 
@@ -393,17 +395,21 @@ class Toolset:
         batched server read across them; without it this agent gets a scope of
         its own and the reads stay per-agent.
         """
-        empty = PreparedToolset(
-            connections={},
-            tool_settings={},
-            disabled_tools={},
-            managed_allowed_tools={},
-            server_id_by_name={},
-            interrupt_on={},
-            apply_ui=apply_ui,
+        builtins = (
+            await builtin_servers(user_id, workspace_id)
+            if desktop_settings.enabled
+            else []
         )
-        if not agent_mcp_servers:
-            return empty
+        if not agent_mcp_servers and not builtins:
+            return PreparedToolset(
+                connections={},
+                tool_settings={},
+                disabled_tools={},
+                managed_allowed_tools={},
+                server_id_by_name={},
+                interrupt_on={},
+                apply_ui=apply_ui,
+            )
 
         # 1. Load MCP server records from DB
         server_ids = [s.mcp_server_id for s in agent_mcp_servers]
@@ -411,6 +417,16 @@ class Toolset:
             scope = MCPResolutionScope(db, user_id, workspace_id)
             await scope.load(server_ids)
         mcp_servers = scope.servers(server_ids)
+        if builtins:
+            # A workspace row for the instance's own server, or one named like
+            # a built-in, would duplicate or shadow it.
+            builtin_names = {builtin.name for builtin in builtins}
+            mcp_servers = [
+                server
+                for server in mcp_servers
+                if server.managed_by != HARNESST_MANAGED_BY
+                and server.name not in builtin_names
+            ]
 
         # 2. Resolve each server's connection (auth to Redis/header values — no
         #    live SQL handle is retained, so the specs are safe to use later
@@ -452,6 +468,11 @@ class Toolset:
         server_description_by_name = {
             server.name: server.description for server in mcp_servers
         }
+        for builtin in builtins:
+            connections[builtin.name] = builtin.connection
+            tool_settings[builtin.name] = builtin.tools
+            server_id_by_name[builtin.name] = builtin.server_id
+            server_description_by_name[builtin.name] = builtin.description
 
         # 4. Derive interrupt_on from the persisted tool map — the synced
         #    settings already hold every tool name, so no session is opened.
@@ -526,9 +547,13 @@ class Toolset:
                     async with asyncio.timeout(MCP_OPEN_TIMEOUT_SECONDS):
                         await adapter.__aenter__()
                         entered = True
-                        if client.instructions and client.instructions.strip():
+                        live = adapter.client
+                        instructions = (
+                            live.instructions if isinstance(live, Client) else None
+                        )
+                        if instructions and instructions.strip():
                             prepared.server_instructions_by_name[server_name] = (
-                                client.instructions.strip()
+                                instructions.strip()
                             )
                         lc_tools = await adapter.list_tools()
                 except BaseException as exc:

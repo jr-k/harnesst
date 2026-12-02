@@ -10,6 +10,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useAgentStepsExpanded } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
 import { Blocks, ChevronDownIcon, Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -113,9 +114,13 @@ export const ChainOfThought = ({
 	const [userOpenPreference, setUserOpenPreference] = useState<boolean | null>(
 		null,
 	);
+	const expandedByDefault = useAgentStepsExpanded();
 	// Open by default and stays open when the run finishes — collapsing is
-	// the user's call (except an undecided approval, which forces open).
-	const isOpen = lockOpen ? true : (userOpenPreference ?? true);
+	// the user's call (except an undecided approval, which forces open). With
+	// the preference off, only a running chain opens on its own.
+	const isOpen = lockOpen
+		? true
+		: (userOpenPreference ?? (expandedByDefault || active));
 
 	const hasCounts = toolCount > 0 || subagentCount > 0;
 

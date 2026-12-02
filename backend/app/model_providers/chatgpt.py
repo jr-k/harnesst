@@ -22,6 +22,11 @@ from langchain_openai.chatgpt_oauth import _ChatGPTToken, decode_jwt_claims
 from pydantic import BaseModel
 
 from app.exceptions import DomainValidationError
+from app.model_providers.models import SubscriptionProviderType
+from app.model_providers.schemas import (
+    SubscriptionQuotaWindow,
+    SubscriptionUsageResponse,
+)
 from app.model_providers.settings import model_provider_settings
 
 
@@ -33,6 +38,8 @@ DEVICE_TOKEN_URL = f"{ISSUER}/api/accounts/deviceauth/token"
 DEVICE_REDIRECT_URI = f"{ISSUER}/deviceauth/callback"
 VERIFICATION_URL = f"{ISSUER}/codex/device"
 TOKEN_URL = f"{ISSUER}/oauth/token"
+# The endpoint behind the Codex CLI's /status rate-limit view.
+USAGE_URL = CHATGPT_CODEX_BASE_URL.removesuffix("/codex") + "/wham/usage"
 _AUTH_CLAIMS = "https://api.openai.com/auth"
 _TIMEOUT = httpx.Timeout(30.0)
 # Refreshed this long before expiry, so a run never starts on a token that
@@ -264,6 +271,78 @@ async def list_codex_models(
         if isinstance(entry, dict)
     ]
     return sorted({model_id for model_id in ids if isinstance(model_id, str)}) or None
+
+
+def _window_label(seconds: object) -> str:
+    if not isinstance(seconds, int | float) or seconds <= 0:
+        return "Usage limit"
+    hours = round(seconds / 3600)
+    if hours == 24 * 7:
+        return "Weekly limit"
+    if hours == 24:
+        return "Daily limit"
+    if hours >= 1:
+        return f"{hours}-hour limit"
+    return f"{max(round(seconds / 60), 1)}-minute limit"
+
+
+def _quota_window(payload: object) -> SubscriptionQuotaWindow | None:
+    if not isinstance(payload, dict):
+        return None
+    used = payload.get("used_percent")
+    if not isinstance(used, int | float):
+        return None
+    reset_at = payload.get("reset_at")
+    return SubscriptionQuotaWindow(
+        label=_window_label(payload.get("limit_window_seconds")),
+        used_percent=float(used),
+        resets_at=(
+            datetime.fromtimestamp(reset_at, tz=UTC)
+            if isinstance(reset_at, int | float) and reset_at > 0
+            else None
+        ),
+    )
+
+
+async def fetch_usage(
+    access_token: str, account_id: str | None
+) -> SubscriptionUsageResponse | None:
+    """The plan's rate-limit windows, or None when ChatGPT did not answer."""
+    try:
+        async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+            response = await client.get(
+                USAGE_URL,
+                headers={
+                    "Authorization": f"Bearer {access_token}",
+                    **codex_headers(account_id),
+                },
+            )
+        response.raise_for_status()
+        body = response.json()
+    except httpx.HTTPError, ValueError:
+        logger.warning("Could not read ChatGPT subscription usage", exc_info=True)
+        return None
+    if not isinstance(body, dict):
+        return None
+    rate_limit = body.get("rate_limit")
+    if not isinstance(rate_limit, dict):
+        rate_limit = {}
+    windows = [
+        window
+        for window in (
+            _quota_window(rate_limit.get("primary_window")),
+            _quota_window(rate_limit.get("secondary_window")),
+        )
+        if window is not None
+    ]
+    plan_type = body.get("plan_type")
+    return SubscriptionUsageResponse(
+        provider=SubscriptionProviderType.chatgpt,
+        plan_type=plan_type if isinstance(plan_type, str) else None,
+        available=True,
+        limit_reached=rate_limit.get("limit_reached") is True,
+        windows=windows,
+    )
 
 
 class SubscriptionTokenProvider:

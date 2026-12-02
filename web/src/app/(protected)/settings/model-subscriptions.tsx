@@ -9,6 +9,15 @@ import { getApiErrorMessage } from "@/lib/api/errors";
 import * as modelsApi from "@/lib/api/resources/models";
 import { useModelsStore } from "@/stores/models-store";
 import type { DeviceLogin, ModelSubscription, PkceLogin } from "@/types/models";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+	SettingsRow,
+	settingsButtonClass,
+	settingsDangerButtonClass,
+	settingsInputClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 
 function subscriptionStatus(subscription: ModelSubscription | null): string {
 	if (!subscription?.isConnected) return "Not connected";
@@ -215,30 +224,30 @@ export function ModelSubscriptions({
 	};
 
 	const claudeConnected = claudeSubscription?.isConnected ?? false;
+	const instructionsClass =
+		"mt-3 rounded-[9px] bg-hover/70 p-3 sm:ml-11 dark:bg-white/[0.04]";
 
 	return (
-		<>
-			<div className="overflow-hidden rounded-[9px] border border-input">
-				<div className="flex items-center gap-3 px-4 py-3.5">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
-						<ModelSelectorLogo provider="openai" className="size-[55%]" />
-					</span>
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">ChatGPT</p>
-						<p className="mt-0.5 truncate text-[12px] text-subtle dark:text-panel-body">
-							{subscriptionStatus(subscription)}
-						</p>
-					</div>
-					{subscription?.isConnected ? (
+		<SettingsGroup>
+			<SettingsRow
+				icon={
+					<SettingsIconTile>
+						<ModelSelectorLogo provider="openai" className="size-4" />
+					</SettingsIconTile>
+				}
+				title="ChatGPT"
+				description={subscriptionStatus(subscription)}
+				control={
+					subscription?.isConnected ? (
 						<button
 							type="button"
 							disabled={busy !== null}
 							onClick={() => {
 								void disconnect();
 							}}
-							className="flex w-[148px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className={settingsDangerButtonClass}
 						>
-							<Unlink className="size-3.5" />
+							<Unlink />
 							Disconnect
 						</button>
 					) : (
@@ -248,32 +257,75 @@ export function ModelSubscriptions({
 							onClick={() => {
 								void connect();
 							}}
-							className="w-[148px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
+							className={settingsButtonClass}
 						>
-							{busy === "chatgpt" ? "Starting…" : "Connect ChatGPT"}
+							{busy === "chatgpt" ? "Starting…" : "Connect"}
 						</button>
-					)}
-				</div>
-				<div className="flex items-center gap-3 border-t border-input px-4 py-3.5">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
-						<ModelSelectorLogo provider="anthropic" className="size-[55%]" />
-					</span>
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">Claude</p>
-						<p className="mt-0.5 truncate text-[12px] text-subtle dark:text-panel-body">
-							{subscriptionStatus(claudeSubscription)}
+					)
+				}
+			>
+				{login && (
+					<div className={instructionsClass}>
+						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+							Open the OpenAI sign-in page, log in with your ChatGPT account and
+							enter{" "}
+							<code className="rounded-[4px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground dark:border-white/10">
+								{login.userCode}
+							</code>
+							. The code expires at{" "}
+							{new Date(login.expiresAt).toLocaleTimeString([], {
+								hour: "2-digit",
+								minute: "2-digit",
+							})}
+							.
 						</p>
+						<div className="mt-2.5 flex flex-wrap items-center gap-2">
+							<CopyLinkButton command={login.userCode} />
+							<a
+								href={login.verificationUrl}
+								target="_blank"
+								rel="noreferrer"
+								className={settingsButtonClass}
+							>
+								<ExternalLink aria-hidden="true" />
+								Open sign-in page
+							</a>
+							<span className="flex items-center gap-1.5 text-[12px] text-subtle dark:text-panel-body">
+								<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+								Waiting for approval
+							</span>
+							<button
+								type="button"
+								onClick={() => {
+									setLogin(null);
+								}}
+								className="ml-auto shrink-0 cursor-pointer text-[12px] font-medium text-subtle hover:text-foreground"
+							>
+								Cancel
+							</button>
+						</div>
 					</div>
-					{claudeConnected ? (
+				)}
+			</SettingsRow>
+			<SettingsRow
+				icon={
+					<SettingsIconTile>
+						<ModelSelectorLogo provider="anthropic" className="size-4" />
+					</SettingsIconTile>
+				}
+				title="Claude"
+				description={subscriptionStatus(claudeSubscription)}
+				control={
+					claudeConnected ? (
 						<button
 							type="button"
 							disabled={busy !== null}
 							onClick={() => {
 								void disconnectClaude();
 							}}
-							className="flex w-[148px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
+							className={settingsDangerButtonClass}
 						>
-							<Unlink className="size-3.5" />
+							<Unlink />
 							Disconnect
 						</button>
 					) : (
@@ -283,112 +335,71 @@ export function ModelSubscriptions({
 							onClick={() => {
 								void connectClaude();
 							}}
-							className="w-[148px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
+							className={settingsButtonClass}
 						>
-							{busy === "claude" && claudeLogin === null
-								? "Starting…"
-								: "Connect Claude"}
+							{busy === "claude" && claudeLogin === null ? "Starting…" : "Connect"}
 						</button>
-					)}
-				</div>
-			</div>
-			{login && (
-				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
-					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Open the OpenAI sign-in page, log in with your ChatGPT account and
-						enter{" "}
-						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
-							{login.userCode}
-						</code>
-						. The code expires at{" "}
-						{new Date(login.expiresAt).toLocaleTimeString([], {
-							hour: "2-digit",
-							minute: "2-digit",
-						})}
-						.
-					</p>
-					<div className="mt-2 flex items-center gap-2">
-						<CopyLinkButton command={login.userCode} />
-						<a
-							href={login.verificationUrl}
-							target="_blank"
-							rel="noreferrer"
-							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground"
-						>
-							<ExternalLink className="size-3.5" aria-hidden="true" />
-							Open sign-in page
-						</a>
-						<span className="flex items-center gap-1.5 text-[11.5px] text-subtle dark:text-panel-body">
-							<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-							Waiting for approval
-						</span>
-						<button
-							type="button"
-							onClick={() => {
-								setLogin(null);
-							}}
-							className="ml-auto shrink-0 cursor-pointer text-[11.5px] font-semibold text-subtle hover:text-foreground"
-						>
-							Cancel
-						</button>
+					)
+				}
+			>
+				{claudeLogin && (
+					<div className={instructionsClass}>
+						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+							Sign in with your Claude account. After you approve access,
+							Anthropic shows a code. Paste it here. The sign-in expires at{" "}
+							{new Date(claudeLogin.expiresAt).toLocaleTimeString([], {
+								hour: "2-digit",
+								minute: "2-digit",
+							})}
+							.
+						</p>
+						<div className="mt-2.5 flex flex-wrap items-center gap-2">
+							<a
+								href={claudeLogin.authorizeUrl}
+								target="_blank"
+								rel="noreferrer"
+								className={settingsButtonClass}
+							>
+								<ExternalLink aria-hidden="true" />
+								Open Anthropic
+							</a>
+							<input
+								value={claudeCode}
+								onChange={(event) => {
+									setClaudeCode(event.target.value);
+								}}
+								placeholder="Paste the code"
+								autoComplete="off"
+								spellCheck={false}
+								className={`h-8 min-w-[200px] flex-1 font-mono text-[12px] placeholder:font-sans ${settingsInputClass}`}
+							/>
+							<button
+								type="button"
+								disabled={busy !== null || claudeCode.trim() === ""}
+								onClick={() => {
+									void completeClaude();
+								}}
+								className={settingsPrimaryButtonClass}
+							>
+								{busy === "claude" ? "Connecting…" : "Finish connection"}
+							</button>
+							<button
+								type="button"
+								onClick={() => {
+									setClaudeLogin(null);
+									setClaudeCode("");
+								}}
+								className="shrink-0 cursor-pointer text-[12px] font-medium text-subtle hover:text-foreground"
+							>
+								Cancel
+							</button>
+						</div>
 					</div>
-				</div>
+				)}
+			</SettingsRow>
+			{error && (
+				<p className="px-4 py-3 text-[12.5px] text-destructive">{error}</p>
 			)}
-			{claudeLogin && (
-				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
-					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Sign in with your Claude account. After you approve access,
-						Anthropic shows a code. Paste it here. The sign-in expires at{" "}
-						{new Date(claudeLogin.expiresAt).toLocaleTimeString([], {
-							hour: "2-digit",
-							minute: "2-digit",
-						})}
-						.
-					</p>
-					<div className="mt-2 flex flex-wrap items-center gap-2">
-						<a
-							href={claudeLogin.authorizeUrl}
-							target="_blank"
-							rel="noreferrer"
-							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground"
-						>
-							<ExternalLink className="size-3.5" aria-hidden="true" />
-							Open Anthropic
-						</a>
-						<input
-							value={claudeCode}
-							onChange={(event) => {
-								setClaudeCode(event.target.value);
-							}}
-							placeholder="Paste the code"
-							autoComplete="off"
-							spellCheck={false}
-							className="min-w-[220px] flex-1 rounded-[6px] border border-input bg-card px-3 py-1.5 font-mono text-[12px] text-foreground outline-none placeholder:font-sans placeholder:text-meta focus:border-foreground/40"
-						/>
-						<button
-							type="button"
-							disabled={busy !== null || claudeCode.trim() === ""}
-							onClick={() => {
-								void completeClaude();
-							}}
-							className="shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background disabled:opacity-50"
-						>
-							{busy === "claude" ? "Connecting…" : "Finish connection"}
-						</button>
-						<button
-							type="button"
-							onClick={() => {
-								setClaudeLogin(null);
-								setClaudeCode("");
-							}}
-							className="shrink-0 cursor-pointer text-[11.5px] font-semibold text-subtle hover:text-foreground"
-						>
-							Cancel
-						</button>
-					</div>
-				</div>
-			)}
-			{error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
-		</>
+		</SettingsGroup>
 	);
 }

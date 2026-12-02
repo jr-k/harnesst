@@ -49,6 +49,7 @@ from app.database import get_db
 from app.database_connections.models import DATABASE_ENGINE_ICON_URLS
 from app.database_connections.repository import DatabaseConnectionRepository
 from app.database_connections.tools import DBHUB_MANAGED_BY, allowed_tool_names
+from app.desktop.settings import desktop_settings
 from app.exceptions import (
     DomainValidationError,
     NotFoundError,
@@ -57,7 +58,7 @@ from app.exceptions import (
 )
 from app.mcp.client.connectivity import probe_authorization
 from app.mcp.servers.repository import MCPServerRepository
-from app.mcp.servers.service import MCPServerService
+from app.mcp.servers.service import MCPServerService, managed_icon_url
 from app.model_providers.service import ModelService
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
@@ -202,6 +203,7 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
                 id=server.id,
                 name=server.name,
                 icon_url=server.icon_url
+                or managed_icon_url(server)
                 or (
                     managed_icons.get(server.managed_resource_id)
                     if server.managed_resource_id is not None
@@ -512,7 +514,10 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         self, configs: list[AgentMCPServerConfig], owner_id: UUID
     ) -> list[AgentMCPServerConfig]:
         """Every new agent starts bound to the Harnesst MCP server with all its
-        tools allowed; users unbind it like any other server."""
+        tools allowed; users unbind it like any other server. The desktop app
+        builds it into every run instead (`app/desktop/builtin_mcp.py`)."""
+        if desktop_settings.enabled:
+            return configs
         # app.mcp.router imports this module to expose agent tools.
         from app.mcp.router import harnesst_mcp
 

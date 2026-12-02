@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-	Fragment,
+	type ReactNode,
 	useState,
 	useCallback,
 	useEffect,
@@ -35,6 +35,7 @@ import {
 	SparklesIcon,
 	TriangleAlertIcon,
 	XIcon,
+	type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
@@ -43,6 +44,11 @@ import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { SkillAvatar } from "@/components/ui/skill-avatar";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { Checkbox } from "@/components/ui/checkbox";
+import { SegmentedTabs } from "@/components/ui/segmented-tabs";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+} from "@/app/(protected)/settings/settings-ui";
 import { SandboxIcon } from "@/components/sandbox-icon";
 import { cn } from "@/lib/utils";
 import { SANDBOX_PROVIDER_LABELS } from "@/lib/sandbox-providers";
@@ -454,276 +460,267 @@ export function ConnectServersDialog({
 		});
 	};
 
+	const resourcesLoaded = resourcesAgentId === agentId;
+	const resourceTabs = [
+		{
+			key: "servers" as const,
+			label: isMobile ? "MCP" : "MCP servers",
+			icon: PlugIcon,
+			count: `${enabledServerCount}/${servers.length}`,
+		},
+		{
+			key: "skills" as const,
+			label: "Skills",
+			icon: SparklesIcon,
+			count: `${enabledSkillCount}/${skills.length}`,
+		},
+		{
+			key: "sandboxes" as const,
+			label: "Sandbox",
+			icon: BoxIcon,
+			count: `${enabledSandboxCount}/${sandboxes.length}`,
+		},
+		{
+			key: "subagents" as const,
+			label: isMobile ? "Agents" : "Subagents",
+			icon: GitForkIcon,
+			count: `${enabledSubagentCount}/${subagents.length}`,
+		},
+	].map((tab) =>
+		isMobile
+			? { ...tab, icon: undefined, count: undefined }
+			: resourcesLoaded
+				? tab
+				: { ...tab, count: undefined },
+	);
+	const isServerDisconnected = (server: AgentResourceMCPServer) =>
+		disconnectedIds.has(server.id) && !connectedIds.has(server.id);
+	const renderServer = (server: AgentResourceMCPServer) => {
+		const isEnabled = !disabledServerIds.has(server.id);
+		const isDisconnected = isServerDisconnected(server);
+		const isConnecting = connectingId === server.id;
+		return (
+			<ResourceRow
+				key={server.id}
+				enabled={isDisconnected || isEnabled}
+				leading={
+					<ServerIconTile
+						iconUrl={server.iconUrl}
+						serverId={server.id}
+						imageRevision={server.imageRevision}
+						name={server.name}
+						size={32}
+					/>
+				}
+				title={server.name}
+				description={
+					isDisconnected ? "Connect your account to use it here" : undefined
+				}
+				trailing={
+					isDisconnected ? (
+						<button
+							type="button"
+							disabled={connectingId !== null}
+							onClick={() => {
+								void handleConnect(server);
+							}}
+							className="inline-flex h-8 min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-foreground px-3 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
+						>
+							{isConnecting ? (
+								<LoaderIcon className="size-3.5 animate-spin" />
+							) : (
+								<PlugIcon className="size-3.5" />
+							)}
+							{isConnecting ? "Waiting…" : "Connect"}
+						</button>
+					) : (
+						<>
+							<ConnectionStatusBadge />
+							<Checkbox
+								checked={isEnabled}
+								aria-disabled={resourceSettingsSaving}
+								onCheckedChange={(checked, event) => {
+									setResourceEnabled(
+										"servers",
+										server.id,
+										checked,
+										event.shiftKey,
+									);
+								}}
+								aria-label={`${isEnabled ? "Disable" : "Enable"} ${server.name} for this conversation`}
+							/>
+						</>
+					)
+				}
+			/>
+		);
+	};
+	const disconnectedServerRows = filteredServers.filter(isServerDisconnected);
+	const connectedServerRows = filteredServers.filter(
+		(server) => !isServerDisconnected(server),
+	);
+
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>
-			<DialogContent className="h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-y-hidden! p-4 sm:h-auto sm:max-w-[820px] sm:grid-rows-none sm:gap-4 sm:p-6">
-				<DialogHeader>
+			<DialogContent className="flex h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden! p-0 sm:h-[min(640px,calc(100dvh-4rem))] sm:max-w-[840px]">
+				<DialogHeader className="shrink-0 gap-1 px-5 pt-5 pr-12">
 					<DialogTitle>Conversation resources</DialogTitle>
-					<DialogDescription>
-						Choose which MCP servers, skills, sandboxes and subagents are
-						available in this conversation.
+					<DialogDescription className="text-[12.5px]">
+						Choose which MCP servers, skills, sandboxes and subagents this
+						conversation can use.
 					</DialogDescription>
-					{resourceWarning && (
-						<div className="mt-2 flex items-start gap-2.5 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5 text-left dark:bg-amber-950/30">
-							<TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-warning dark:text-amber-400" />
-							<p className="min-w-0 flex-1 text-[11.5px] leading-[1.5] text-warning dark:text-amber-400">
-								{resourceWarning} The agent can still answer without this
-								resource.
-							</p>
-							<button
-								type="button"
-								onClick={onConnectionChange}
-								className="shrink-0 cursor-pointer text-[11.5px] font-semibold text-warning underline-offset-2 hover:underline dark:text-amber-400"
-							>
-								Check again
-							</button>
-						</div>
-					)}
-					{modeNotice && (
-						<div className="mt-2 flex items-start gap-2.5 rounded-[9px] border border-border bg-hover px-3 py-2.5 text-left dark:border-white/10 dark:bg-white/[0.06]">
-							<InfoIcon className="mt-0.5 size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
-							<p className="text-[11.5px] leading-[1.5] text-subtle dark:text-panel-body">
-								<span className="font-semibold text-foreground">
-									{modeNotice.label}
-								</span>{" "}
-								{modeNotice.detail}
-							</p>
-						</div>
-					)}
 				</DialogHeader>
 
-				<div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[14px] border border-hairline bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:h-[500px] sm:flex-row dark:border-white/8 dark:bg-white/[0.025]">
-					<div className="order-2 flex w-full shrink-0 flex-col border-t border-hairline bg-sidebar/70 p-1.5 sm:order-none sm:w-[220px] sm:border-t-0 sm:border-r sm:p-2.5 dark:border-white/8 dark:bg-white/[0.025]">
-						<div
-							role="tablist"
-							aria-label="Agent resource type"
-							aria-orientation={isMobile ? "horizontal" : "vertical"}
-							className="flex gap-1 sm:flex-col"
-						>
-							{(
-								[
-									["servers", "MCP servers", PlugIcon],
-									["skills", "Skills", SparklesIcon],
-									["sandboxes", "Sandbox", BoxIcon],
-									["subagents", "Subagents", GitForkIcon],
-								] as const
-							).map(([tab, label, Icon]) => {
-								const isActive = activeTab === tab;
-								const mobileLabel =
-									tab === "servers"
-										? "MCP"
-										: tab === "subagents"
-											? "Agents"
-											: label;
-								const count =
-									tab === "servers"
-										? `${enabledServerCount}/${servers.length}`
-										: tab === "skills"
-											? `${enabledSkillCount}/${skills.length}`
-											: tab === "sandboxes"
-												? `${enabledSandboxCount}/${sandboxes.length}`
-												: `${enabledSubagentCount}/${subagents.length}`;
-								return (
-									<button
-										key={tab}
-										type="button"
-										role="tab"
-										aria-selected={isActive}
-										aria-controls="conversation-resource-panel"
-										onClick={() => {
-											setActiveTab(tab);
-										}}
-										className={cn(
-											"group relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1 rounded-[10px] px-1 py-2 text-center whitespace-nowrap transition-[background-color,color,box-shadow] sm:w-full sm:flex-none sm:flex-row sm:gap-2.5 sm:px-2.5 sm:py-2.5 sm:text-left",
-											isActive
-												? "bg-card text-foreground shadow-[0_1px_4px_rgba(0,0,0,0.09)] ring-1 ring-border/70 dark:bg-white/10 dark:ring-white/10"
-												: "text-meta hover:bg-card/70 hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5",
-										)}
-									>
-										<span
-											className={cn(
-												"flex size-6 shrink-0 items-center justify-center transition-colors sm:size-7",
-												isActive
-													? "text-foreground dark:text-foreground"
-													: "text-meta group-hover:text-foreground dark:text-panel-dim",
-											)}
-										>
-											<Icon className="size-3.5" />
-										</span>
-										<span className="max-w-full truncate text-[10px] font-semibold sm:hidden">
-											{mobileLabel}
-										</span>
-										<span className="hidden min-w-0 flex-1 truncate text-[12.5px] font-semibold sm:block">
-											{label}
-										</span>
-										{resourcesAgentId === agentId && (
-											<span
-												className={cn(
-													"shrink-0 font-mono text-[8.5px] font-semibold tabular-nums sm:rounded-full sm:px-1.5 sm:py-0.5 sm:text-[9.5px]",
-													isActive
-														? "text-foreground sm:bg-hover dark:text-foreground"
-														: "text-meta sm:bg-hover dark:text-panel-dim sm:dark:bg-white/5",
-												)}
-											>
-												{count}
-											</span>
-										)}
-									</button>
-								);
-							})}
-						</div>
-					</div>
-
-					<div
-						id="conversation-resource-panel"
-						role="tabpanel"
-						className="order-1 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden p-2.5 sm:order-none sm:p-3"
-					>
-						{!isLoadingResources && activeResourceCount > 0 && (
-							<div className="relative mb-2.5 shrink-0">
-								<SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-meta dark:text-panel-dim" />
-								<input
-									type="text"
-									value={searchQuery}
-									onChange={(event) => {
-										setSearchQuery(event.target.value);
-									}}
-									onKeyDown={(event) => {
-										if (event.key === "Escape" && searchQuery) {
-											event.preventDefault();
-											event.stopPropagation();
-											setSearchQuery("");
-										}
-									}}
-									placeholder={searchPlaceholder}
-									aria-label={searchPlaceholder}
-									autoComplete="off"
-									className="h-9 w-full rounded-[9px] border border-hairline bg-sidebar pr-20 pl-9 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-meta focus:border-brand/45 focus:bg-card focus:ring-2 focus:ring-brand/10 dark:border-white/8 dark:bg-white/5 dark:text-panel-button dark:placeholder:text-panel-dim dark:focus:border-panel-terminal/35 dark:focus:bg-white/[0.07] dark:focus:ring-panel-terminal/10"
-								/>
-								<div className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1">
-									{normalizedSearchQuery && (
-										<span className="font-mono text-[9.5px] font-semibold text-meta tabular-nums dark:text-panel-dim">
-											{visibleResourceCount}/{activeResourceCount}
-										</span>
-									)}
-									{searchQuery && (
-										<button
-											type="button"
-											onClick={() => {
-												setSearchQuery("");
-											}}
-											aria-label="Clear resource search"
-											className="flex size-6 cursor-pointer items-center justify-center rounded-md text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/8 dark:hover:text-panel-button"
-										>
-											<XIcon className="size-3.5" />
-										</button>
-									)}
-								</div>
+				{(resourceWarning || modeNotice) && (
+					<div className="flex shrink-0 flex-col gap-2 px-5 pt-3">
+						{resourceWarning && (
+							<div className="flex items-center gap-2.5 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2 dark:bg-amber-950/30">
+								<TriangleAlertIcon className="size-3.5 shrink-0 text-warning dark:text-amber-400" />
+								<p
+									title={resourceWarning}
+									className="line-clamp-2 min-w-0 flex-1 text-[12px] leading-[1.45] text-warning dark:text-amber-400"
+								>
+									{resourceWarning} The agent can still answer without this
+									resource.
+								</p>
+								<button
+									type="button"
+									onClick={onConnectionChange}
+									className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline dark:text-amber-400"
+								>
+									Check again
+								</button>
 							</div>
 						)}
-						<div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin]">
+						{modeNotice && (
+							<div className="flex items-start gap-2.5 rounded-[10px] border border-border bg-hover/60 px-3 py-2 dark:border-white/10 dark:bg-white/[0.04]">
+								<InfoIcon className="mt-[3px] size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
+								<p className="min-w-0 flex-1 text-[12px] leading-[1.45] text-subtle dark:text-panel-body">
+									<span className="font-semibold text-foreground">
+										{modeNotice.label}
+									</span>{" "}
+									{modeNotice.detail}
+								</p>
+							</div>
+						)}
+					</div>
+				)}
+
+				<div className="flex shrink-0 flex-wrap items-center gap-2.5 border-b border-hairline px-5 pt-4 pb-4 dark:border-white/[0.06]">
+					<SegmentedTabs
+						idPrefix="conversation-resources"
+						className="max-md:flex max-md:w-full"
+						tabClassName="px-3 max-md:flex-auto max-sm:gap-1.5 max-sm:px-2"
+						value={activeTab}
+						onChange={setActiveTab}
+						tabs={resourceTabs}
+					/>
+					{!isLoadingResources && activeResourceCount > 0 && (
+						<div className="relative min-w-[160px] flex-1 md:ml-auto md:max-w-[240px]">
+							<SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-meta dark:text-panel-dim" />
+							<input
+								type="text"
+								value={searchQuery}
+								onChange={(event) => {
+									setSearchQuery(event.target.value);
+								}}
+								onKeyDown={(event) => {
+									if (event.key === "Escape" && searchQuery) {
+										event.preventDefault();
+										event.stopPropagation();
+										setSearchQuery("");
+									}
+								}}
+								placeholder={searchPlaceholder}
+								aria-label={searchPlaceholder}
+								autoComplete="off"
+								className={cn(
+									"h-9 w-full rounded-[9px] border border-input bg-card pl-8 text-[12.5px] text-foreground shadow-raised outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05] dark:placeholder:text-panel-dim",
+									searchQuery ? "pr-16" : "pr-3",
+								)}
+							/>
+							<div className="absolute top-1/2 right-1.5 flex -translate-y-1/2 items-center gap-1">
+								{normalizedSearchQuery && (
+									<span className="font-mono text-[10.5px] text-meta tabular-nums dark:text-panel-dim">
+										{visibleResourceCount}/{activeResourceCount}
+									</span>
+								)}
+								{searchQuery && (
+									<button
+										type="button"
+										onClick={() => {
+											setSearchQuery("");
+										}}
+										aria-label="Clear resource search"
+										className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/8 dark:hover:text-panel-button"
+									>
+										<XIcon className="size-3.5" />
+									</button>
+								)}
+							</div>
+						</div>
+					)}
+				</div>
+
+				<div
+					id={`conversation-resources-panel-${activeTab}`}
+					role="tabpanel"
+					aria-labelledby={`conversation-resources-tab-${activeTab}`}
+					className="min-h-0 flex-1 overflow-y-auto bg-background/50 px-5 py-4 [scrollbar-width:thin] dark:bg-black/10"
+				>
 					{isLoadingResources ? (
-						<div className="flex min-h-[180px] items-center justify-center gap-2 text-[13px] text-meta dark:text-panel-dim">
+						<div className="flex min-h-[220px] items-center justify-center gap-2 text-[13px] text-meta dark:text-panel-dim">
 							<LoaderIcon className="size-4 animate-spin" />
 							Loading resources…
 						</div>
 					) : activeTab === "servers" ? (
 						servers.length > 0 ? (
 							filteredServers.length > 0 ? (
-							<div className="flex flex-col gap-2">
-								<ResourceAllToggle
-									checked={
-										allServersEnabled
-											? true
-											: someServersEnabled
-												? "indeterminate"
-												: false
+								<ResourceList
+									enabled={enabledServerCount}
+									total={servers.length}
+									allToggle={
+										<ResourceAllToggle
+											checked={
+												allServersEnabled
+													? true
+													: someServersEnabled
+														? "indeterminate"
+														: false
+											}
+											disabled={resourceSettingsSaving}
+											label="All MCP servers"
+											onCheckedChange={(checked) => {
+												setAllResourcesEnabled("servers", checked);
+											}}
+										/>
 									}
-									disabled={resourceSettingsSaving}
-									label="All MCP servers"
-									onCheckedChange={(checked) => {
-										setAllResourcesEnabled("servers", checked);
-									}}
-								/>
-								{filteredServers.map((server, index) => {
-									const isEnabled = !disabledServerIds.has(server.id);
-									const isDisconnected =
-										disconnectedIds.has(server.id) &&
-										!connectedIds.has(server.id);
-									const isConnecting = connectingId === server.id;
-									const previous = filteredServers.at(index - 1);
-									const previousIsDisconnected =
-										previous !== undefined &&
-										disconnectedIds.has(previous.id) &&
-										!connectedIds.has(previous.id);
-									const startsConnectedGroup =
-										!isDisconnected && previousIsDisconnected;
-									return (
-										<Fragment key={server.id}>
-											{startsConnectedGroup && (
-												<div className="flex items-center gap-2 px-1 pt-2">
-													<span className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-meta dark:text-panel-dim">
-														Connected
-													</span>
-													<span className="h-px flex-1 bg-hairline dark:bg-white/8" />
-												</div>
+								>
+									{disconnectedServerRows.length > 0 && (
+										<>
+											<ResourceGroupLabel>Needs connection</ResourceGroupLabel>
+											<SettingsGroup>
+												{disconnectedServerRows.map(renderServer)}
+											</SettingsGroup>
+											{connectedServerRows.length > 0 && (
+												<ResourceGroupLabel className="mt-5">
+													Connected
+												</ResourceGroupLabel>
 											)}
-											<div className="flex items-center gap-3 rounded-[10px] border border-hairline bg-sidebar p-3 dark:bg-white/5">
-												<ServerIconTile
-													iconUrl={server.iconUrl}
-													serverId={server.id}
-													imageRevision={server.imageRevision}
-													name={server.name}
-													size={32}
-												/>
-												<p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink dark:text-panel-button">
-													{server.name}
-												</p>
-												<div className="ml-auto flex shrink-0 items-center gap-2">
-													{!isDisconnected && <ConnectionStatusBadge />}
-													{isDisconnected && (
-														<button
-															type="button"
-															disabled={connectingId !== null}
-															onClick={() => {
-																void handleConnect(server);
-															}}
-															className="flex h-8 min-w-[82px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-foreground px-3 text-[11.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
-														>
-															{isConnecting ? (
-																<LoaderIcon className="size-3.5 animate-spin" />
-															) : (
-																<PlugIcon className="size-3.5" />
-															)}
-															{isConnecting ? "Waiting…" : "Connect"}
-														</button>
-													)}
-													{!isDisconnected && (
-														<Checkbox
-															checked={isEnabled}
-															aria-disabled={resourceSettingsSaving}
-															onCheckedChange={(checked, event) => {
-																setResourceEnabled(
-																	"servers",
-																	server.id,
-																	checked,
-																	event.shiftKey,
-																);
-															}}
-															aria-label={`${isEnabled ? "Disable" : "Enable"} ${server.name} for this conversation`}
-														/>
-													)}
-												</div>
-											</div>
-										</Fragment>
-									);
-								})}
-							</div>
+										</>
+									)}
+									{connectedServerRows.length > 0 && (
+										<SettingsGroup>
+											{connectedServerRows.map(renderServer)}
+										</SettingsGroup>
+									)}
+								</ResourceList>
 							) : (
 								<SearchEmptyState query={searchQuery} />
 							)
 						) : (
 							<EmptyState
+								icon={PlugIcon}
 								title="No MCP servers"
 								description="This agent has no MCP server enabled."
 							/>
@@ -731,76 +728,72 @@ export function ConnectServersDialog({
 					) : activeTab === "skills" ? (
 						skills.length > 0 ? (
 							filteredSkills.length > 0 ? (
-							<div className="flex flex-col gap-2">
-								<ResourceAllToggle
-									checked={
-										allSkillsEnabled
-											? true
-											: someSkillsEnabled
-												? "indeterminate"
-												: false
+								<ResourceList
+									enabled={enabledSkillCount}
+									total={skills.length}
+									allToggle={
+										<ResourceAllToggle
+											checked={
+												allSkillsEnabled
+													? true
+													: someSkillsEnabled
+														? "indeterminate"
+														: false
+											}
+											disabled={resourceSettingsSaving}
+											label="All skills"
+											onCheckedChange={(checked) => {
+												setAllResourcesEnabled("skills", checked);
+											}}
+										/>
 									}
-									disabled={resourceSettingsSaving}
-									label="All skills"
-									onCheckedChange={(checked) => {
-										setAllResourcesEnabled("skills", checked);
-									}}
-								/>
-								{filteredSkills.map((skill) => {
-									const isEnabled = !disabledSkillIds.has(skill.id);
-									return (
-										<div
-											key={skill.id}
-											className="flex items-center gap-3 rounded-[10px] border border-hairline bg-sidebar p-3 dark:bg-white/5"
-										>
-											<Link
-												href={`/skills/${skill.id}`}
-												target="_blank"
-												rel="noreferrer"
-												className="group flex min-w-0 flex-1 items-center gap-3 rounded-md"
-											>
-												<SkillAvatar
-													skillId={skill.id}
-													name={skill.name}
-													emoji={skill.emoji}
-													color={skill.color}
-													imageRevision={skill.imageRevision}
-													size="sm"
+								>
+									<SettingsGroup>
+										{filteredSkills.map((skill) => {
+											const isEnabled = !disabledSkillIds.has(skill.id);
+											return (
+												<ResourceRow
+													key={skill.id}
+													enabled={isEnabled}
+													href={`/skills/${skill.id}`}
+													leading={
+														<SkillAvatar
+															skillId={skill.id}
+															name={skill.name}
+															emoji={skill.emoji}
+															color={skill.color}
+															imageRevision={skill.imageRevision}
+															size="sm"
+														/>
+													}
+													title={skill.name}
+													description={skill.description}
+													trailing={
+														<Checkbox
+															checked={isEnabled}
+															aria-disabled={resourceSettingsSaving}
+															onCheckedChange={(checked, event) => {
+																setResourceEnabled(
+																	"skills",
+																	skill.id,
+																	checked,
+																	event.shiftKey,
+																);
+															}}
+															aria-label={`${isEnabled ? "Disable" : "Enable"} ${skill.name} for this conversation`}
+														/>
+													}
 												/>
-												<div className="min-w-0 flex-1">
-													<p className="truncate text-[13px] font-semibold text-ink dark:text-panel-button">
-														{skill.name}
-													</p>
-													{skill.description && (
-														<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
-															{skill.description}
-														</p>
-													)}
-												</div>
-												<ExternalLinkIcon className="size-3.5 shrink-0 text-meta transition-colors group-hover:text-brand dark:text-panel-dim" />
-											</Link>
-											<Checkbox
-												checked={isEnabled}
-												aria-disabled={resourceSettingsSaving}
-												onCheckedChange={(checked, event) => {
-													setResourceEnabled(
-														"skills",
-														skill.id,
-														checked,
-														event.shiftKey,
-													);
-												}}
-												aria-label={`${isEnabled ? "Disable" : "Enable"} ${skill.name} for this conversation`}
-											/>
-										</div>
-									);
-								})}
-							</div>
+											);
+										})}
+									</SettingsGroup>
+								</ResourceList>
 							) : (
 								<SearchEmptyState query={searchQuery} />
 							)
 						) : (
 							<EmptyState
+								icon={SparklesIcon}
 								title="No skills"
 								description="This agent has no skill enabled."
 							/>
@@ -808,146 +801,152 @@ export function ConnectServersDialog({
 					) : activeTab === "sandboxes" ? (
 						sandboxes.length > 0 ? (
 							filteredSandboxes.length > 0 ? (
-							<div className="flex flex-col gap-2">
-								<ResourceAllToggle
-									checked={
-										allSandboxesEnabled
-											? true
-											: someSandboxesEnabled
-												? "indeterminate"
-												: false
+								<ResourceList
+									enabled={enabledSandboxCount}
+									total={sandboxes.length}
+									allToggle={
+										<ResourceAllToggle
+											checked={
+												allSandboxesEnabled
+													? true
+													: someSandboxesEnabled
+														? "indeterminate"
+														: false
+											}
+											disabled={resourceSettingsSaving}
+											label="All sandboxes"
+											onCheckedChange={(checked) => {
+												setAllResourcesEnabled("sandboxes", checked);
+											}}
+										/>
 									}
-									disabled={resourceSettingsSaving}
-									label="All sandboxes"
-									onCheckedChange={(checked) => {
-										setAllResourcesEnabled("sandboxes", checked);
-									}}
-								/>
-								{filteredSandboxes.map((sandbox) => {
-									const isEnabled = !disabledSandboxIds.has(sandbox.id);
-									return (
-										<div
-											key={sandbox.id}
-											className="flex items-center gap-3 rounded-[10px] border border-hairline bg-sidebar p-3 dark:bg-white/5"
-										>
-											<span className="flex size-8 shrink-0 items-center justify-center rounded-[7px] border border-border bg-card">
-												<SandboxIcon
-													sandboxId={sandbox.id}
-													imageRevision={sandbox.imageRevision}
-													provider={sandbox.provider}
-													size={17}
+								>
+									<SettingsGroup>
+										{filteredSandboxes.map((sandbox) => {
+											const isEnabled = !disabledSandboxIds.has(sandbox.id);
+											return (
+												<ResourceRow
+													key={sandbox.id}
+													enabled={isEnabled}
+													leading={
+														<span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background dark:border-white/10 dark:bg-white/[0.04]">
+															<SandboxIcon
+																sandboxId={sandbox.id}
+																imageRevision={sandbox.imageRevision}
+																provider={sandbox.provider}
+																size={17}
+															/>
+														</span>
+													}
+													title={sandbox.name}
+													description={SANDBOX_PROVIDER_LABELS[sandbox.provider]}
+													trailing={
+														<>
+															<ConnectionStatusBadge />
+															<Checkbox
+																checked={isEnabled}
+																aria-disabled={resourceSettingsSaving}
+																onCheckedChange={(checked, event) => {
+																	setResourceEnabled(
+																		"sandboxes",
+																		sandbox.id,
+																		checked,
+																		event.shiftKey,
+																	);
+																}}
+																aria-label={`${isEnabled ? "Disable" : "Enable"} ${sandbox.name} for this conversation`}
+															/>
+														</>
+													}
 												/>
-											</span>
-											<div className="min-w-0 flex-1">
-												<p className="truncate text-[13px] font-semibold text-ink dark:text-panel-button">
-													{sandbox.name}
-												</p>
-												<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
-													{SANDBOX_PROVIDER_LABELS[sandbox.provider]}
-												</p>
-											</div>
-											<div className="ml-auto flex shrink-0 items-center gap-2">
-												<ConnectionStatusBadge />
-												<Checkbox
-													checked={isEnabled}
-													aria-disabled={resourceSettingsSaving}
-													onCheckedChange={(checked, event) => {
-														setResourceEnabled(
-															"sandboxes",
-															sandbox.id,
-															checked,
-															event.shiftKey,
-														);
-													}}
-													aria-label={`${isEnabled ? "Disable" : "Enable"} ${sandbox.name} for this conversation`}
-												/>
-											</div>
-										</div>
-									);
-								})}
-							</div>
+											);
+										})}
+									</SettingsGroup>
+								</ResourceList>
 							) : (
 								<SearchEmptyState query={searchQuery} />
 							)
 						) : (
 							<EmptyState
+								icon={BoxIcon}
 								title="No sandboxes"
 								description="This agent has no sandbox enabled."
 							/>
 						)
 					) : subagents.length > 0 ? (
 						filteredSubagents.length > 0 ? (
-						<div className="flex flex-col gap-2">
-							<ResourceAllToggle
-								checked={
-									allSubagentsEnabled
-										? true
-										: someSubagentsEnabled
-											? "indeterminate"
-											: false
+							<ResourceList
+								enabled={enabledSubagentCount}
+								total={subagents.length}
+								allToggle={
+									<ResourceAllToggle
+										checked={
+											allSubagentsEnabled
+												? true
+												: someSubagentsEnabled
+													? "indeterminate"
+													: false
+										}
+										disabled={resourceSettingsSaving}
+										label="All subagents"
+										onCheckedChange={(checked) => {
+											setAllResourcesEnabled("subagents", checked);
+										}}
+									/>
 								}
-								disabled={resourceSettingsSaving}
-								label="All subagents"
-								onCheckedChange={(checked) => {
-									setAllResourcesEnabled("subagents", checked);
-								}}
-							/>
-							{filteredSubagents.map((subagent) => {
-								const isEnabled = !disabledSubagentIds.has(subagent.id);
-								return (
-									<div
-										key={subagent.id}
-										className="flex items-center gap-3 rounded-[10px] border border-hairline bg-sidebar p-3 dark:bg-white/5"
-									>
-										<AgentAvatar
-											agentId={subagent.id}
-											name={subagent.name}
-											emoji={subagent.emoji}
-											color={subagent.color}
-											imageRevision={subagent.imageRevision}
-											size="sm"
-										/>
-										<div className="min-w-0 flex-1">
-											<p className="truncate text-[13px] font-semibold text-ink dark:text-panel-button">
-												{subagent.name}
-											</p>
-											{subagent.description && (
-												<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
-													{subagent.description}
-												</p>
-											)}
-										</div>
-										<div className="ml-auto flex shrink-0 items-center gap-2">
-											<ConnectionStatusBadge />
-											<Checkbox
-												checked={isEnabled}
-												aria-disabled={resourceSettingsSaving}
-												onCheckedChange={(checked, event) => {
-													setResourceEnabled(
-														"subagents",
-														subagent.id,
-														checked,
-														event.shiftKey,
-													);
-												}}
-												aria-label={`${isEnabled ? "Disable" : "Enable"} ${subagent.name} for this conversation`}
+							>
+								<SettingsGroup>
+									{filteredSubagents.map((subagent) => {
+										const isEnabled = !disabledSubagentIds.has(subagent.id);
+										return (
+											<ResourceRow
+												key={subagent.id}
+												enabled={isEnabled}
+												leading={
+													<AgentAvatar
+														agentId={subagent.id}
+														name={subagent.name}
+														emoji={subagent.emoji}
+														color={subagent.color}
+														imageRevision={subagent.imageRevision}
+														size="sm"
+													/>
+												}
+												title={subagent.name}
+												description={subagent.description}
+												trailing={
+													<>
+														<ConnectionStatusBadge />
+														<Checkbox
+															checked={isEnabled}
+															aria-disabled={resourceSettingsSaving}
+															onCheckedChange={(checked, event) => {
+																setResourceEnabled(
+																	"subagents",
+																	subagent.id,
+																	checked,
+																	event.shiftKey,
+																);
+															}}
+															aria-label={`${isEnabled ? "Disable" : "Enable"} ${subagent.name} for this conversation`}
+														/>
+													</>
+												}
 											/>
-										</div>
-									</div>
-								);
-							})}
-						</div>
+										);
+									})}
+								</SettingsGroup>
+							</ResourceList>
 						) : (
 							<SearchEmptyState query={searchQuery} />
 						)
 					) : (
 						<EmptyState
+							icon={GitForkIcon}
 							title="No subagents"
 							description="This agent has no subagent enabled."
 						/>
 					)}
-					</div>
-					</div>
 				</div>
 			</DialogContent>
 			<PersonalCredentialsDialog
@@ -965,6 +964,108 @@ export function ConnectServersDialog({
 	);
 }
 
+function ResourceList({
+	enabled,
+	total,
+	allToggle,
+	children,
+}: {
+	enabled: number;
+	total: number;
+	allToggle: ReactNode;
+	children: ReactNode;
+}) {
+	return (
+		<>
+			<div className="mb-2.5 flex items-center gap-3 px-0.5">
+				<p className="min-w-0 flex-1 text-[12.5px] text-subtle dark:text-panel-body">
+					<span className="font-medium text-foreground tabular-nums">
+						{enabled}
+					</span>{" "}
+					of {total} enabled
+				</p>
+				{allToggle}
+			</div>
+			{children}
+		</>
+	);
+}
+
+function ResourceGroupLabel({
+	children,
+	className,
+}: {
+	children: ReactNode;
+	className?: string;
+}) {
+	return (
+		<p
+			className={cn(
+				"mb-2 px-0.5 text-[12px] font-medium text-meta dark:text-panel-dim",
+				className,
+			)}
+		>
+			{children}
+		</p>
+	);
+}
+
+function ResourceRow({
+	enabled,
+	leading,
+	title,
+	description,
+	href,
+	trailing,
+}: {
+	enabled: boolean;
+	leading: ReactNode;
+	title: string;
+	description?: string | null;
+	href?: string;
+	trailing: ReactNode;
+}) {
+	const body = (
+		<>
+			<span className="flex shrink-0 items-center">{leading}</span>
+			<span className="min-w-0 flex-1">
+				<span className="block truncate text-[13.5px] font-medium text-foreground">
+					{title}
+				</span>
+				{description && (
+					<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+						{description}
+					</span>
+				)}
+			</span>
+			{href && (
+				<ExternalLinkIcon className="size-3.5 shrink-0 text-meta opacity-0 transition-[opacity,color] group-hover:opacity-100 group-hover:text-brand dark:text-panel-dim" />
+			)}
+		</>
+	);
+	const bodyClass = cn(
+		"flex min-w-0 flex-1 items-center gap-3 transition-opacity",
+		!enabled && "opacity-50",
+	);
+	return (
+		<div className="flex min-h-[56px] items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-hover/40 dark:hover:bg-white/[0.02]">
+			{href ? (
+				<Link
+					href={href}
+					target="_blank"
+					rel="noreferrer"
+					className={cn(bodyClass, "group rounded-[6px]")}
+				>
+					{body}
+				</Link>
+			) : (
+				<div className={bodyClass}>{body}</div>
+			)}
+			<div className="flex shrink-0 items-center gap-3">{trailing}</div>
+		</div>
+	);
+}
+
 function ResourceAllToggle({
 	checked,
 	disabled,
@@ -977,8 +1078,8 @@ function ResourceAllToggle({
 	onCheckedChange: (checked: boolean) => void;
 }) {
 	return (
-		<div className="flex items-center justify-end gap-2 px-1 pb-1">
-			<span className="text-[11.5px] font-semibold text-meta dark:text-panel-dim">
+		<div className="flex shrink-0 items-center gap-2 pr-3.5">
+			<span className="text-[12px] font-medium text-subtle dark:text-panel-body">
 				{label}
 			</span>
 			<Checkbox
@@ -993,8 +1094,8 @@ function ResourceAllToggle({
 
 function ConnectionStatusBadge() {
 	return (
-		<span className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] bg-success-bg px-2 py-[3px] text-[9.5px] font-semibold text-success dark:bg-emerald-950 dark:text-emerald-300">
-			<span className="size-[5px] rounded-full bg-success" />
+		<span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium text-success max-sm:hidden dark:text-emerald-400">
+			<span className="size-1.5 rounded-full bg-success dark:bg-emerald-400" />
 			Connected
 		</span>
 	);
@@ -1002,26 +1103,30 @@ function ConnectionStatusBadge() {
 
 function SearchEmptyState({ query }: { query: string }) {
 	return (
-		<div className="flex min-h-[180px] flex-col items-center justify-center px-6 text-center">
-			<p className="text-[13px] font-semibold text-foreground">No matches</p>
-			<p className="mt-1 max-w-[280px] truncate text-[11.5px] text-meta dark:text-panel-dim">
-				No resources match “{query.trim()}”.
-			</p>
-		</div>
+		<EmptyState
+			icon={SearchIcon}
+			title="No matches"
+			description={`No resources match "${query.trim()}".`}
+		/>
 	);
 }
 
 function EmptyState({
+	icon: Icon,
 	title,
 	description,
 }: {
+	icon: LucideIcon;
 	title: string;
 	description: string;
 }) {
 	return (
-		<div className="flex min-h-[180px] flex-col items-center justify-center text-center">
-			<p className="text-[13px] font-semibold text-foreground">{title}</p>
-			<p className="mt-1 text-[11.5px] text-meta dark:text-panel-dim">
+		<div className="flex min-h-[240px] flex-col items-center justify-center rounded-[14px] border border-dashed border-border px-6 text-center dark:border-white/10">
+			<SettingsIconTile className="size-10 rounded-[10px]">
+				<Icon className="size-[18px]" />
+			</SettingsIconTile>
+			<p className="mt-3.5 text-[14px] font-semibold text-foreground">{title}</p>
+			<p className="mt-1 max-w-[320px] truncate text-[12.5px] text-subtle dark:text-panel-body">
 				{description}
 			</p>
 		</div>

@@ -18,6 +18,7 @@ import type {
 	PkceComplete,
 	PkceLogin,
 	SubscriptionProvider,
+	SubscriptionUsage,
 	WhitelistSyncResult,
 } from "@/types/models";
 
@@ -136,6 +137,16 @@ export async function clearQuickModel(): Promise<void> {
 export async function listSubscriptions(): Promise<ModelSubscription[]> {
 	const response = await api.get<ModelSubscription[]>(
 		"/model-providers/subscriptions",
+	);
+	return response.data;
+}
+
+/** The quota windows of the current user's subscription, as its provider reports them. */
+export async function getSubscriptionUsage(
+	provider: SubscriptionProvider,
+): Promise<SubscriptionUsage> {
+	const response = await api.get<SubscriptionUsage>(
+		`/model-providers/subscriptions/${provider}/usage`,
 	);
 	return response.data;
 }

@@ -1189,7 +1189,7 @@ export function AppSidebar() {
 										label: "Profile",
 										icon: <UserRound />,
 										onClick: () => {
-											navigateTo("/settings?tab=profile");
+											navigateTo("/settings?tab=profile&section=information");
 										},
 									},
 									{

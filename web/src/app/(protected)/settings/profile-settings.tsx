@@ -5,7 +5,7 @@ import {
 	Copy,
 	Download,
 	Loader2,
-	RotateCcw,
+	Pencil,
 	Unlink,
 	Unplug,
 } from "lucide-react";
@@ -17,27 +17,30 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { SlackLogo } from "@/components/slack-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
-import { usePreferencesOnboarding } from "@/components/providers/preferences-onboarding-provider";
 import { ImageUpload } from "@/components/ui/image-upload";
-import { Switch } from "@/components/ui/switch";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
-import { useDesktopShell } from "@/hooks/use-desktop-shell";
 import { isDesktop } from "@/lib/desktop";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import * as usersApi from "@/lib/api/resources/users";
-import {
-	setConfirmExternalLinks,
-	setResponseSoundEnabled,
-	useConfirmExternalLinks,
-	useResponseSoundEnabled,
-} from "@/lib/user-preferences";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
 import { useUserStore } from "@/stores/user-store";
-import { useWebPushStore } from "@/stores/web-push-store";
-import { useAccountNotifications } from "@/hooks/use-account-notifications";
 import type { CurrentUser } from "@/types/auth";
+import { ProfileOverview } from "./profile-overview";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+	SettingsPageHeader,
+	SettingsRow,
+	SettingsSection,
+	settingsButtonClass,
+	settingsDangerButtonClass,
+	settingsInputClass,
+	settingsLabelClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 import type { MCPConnectionDisconnectSummary } from "@/types/mcp-servers";
 import type {
 	SlackIdentity,
@@ -48,10 +51,8 @@ import type {
 	WhatsAppLinkCode,
 } from "@/types/notifications";
 
-const inputClass =
-	"w-full rounded-[8px] border border-input bg-card px-3 py-2.5 text-[13px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-foreground/40";
-const labelClass =
-	"mb-1.5 block text-[10px] font-semibold text-subtle dark:text-panel-dim";
+const inputClass = settingsInputClass;
+const labelClass = settingsLabelClass;
 
 function Feedback({
 	error,
@@ -72,21 +73,25 @@ function Feedback({
 	);
 }
 
-function SectionHeading({
+/** A titled settings block whose card holds a free-form form. */
+function Panel({
+	id,
 	title,
 	description,
+	children,
 }: {
+	id?: string;
 	title: string;
 	description: string;
+	children: React.ReactNode;
 }) {
 	return (
-		<div className="mb-5 flex items-start gap-3">
-			<div>
-				<h2 className="text-[14px] font-semibold text-foreground">{title}</h2>
-				<p className="mt-0.5 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-					{description}
-				</p>
-			</div>
+		<div id={id} className="mb-8 scroll-mt-6 last:mb-0">
+			<SettingsSection title={title} description={description} bare className="mb-0">
+				<SettingsGroup>
+					<div className="p-4 sm:p-5">{children}</div>
+				</SettingsGroup>
+			</SettingsSection>
 		</div>
 	);
 }
@@ -145,7 +150,7 @@ function BackupCodes({
 					<button
 						type="button"
 						onClick={downloadCodes}
-						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
+						className={settingsButtonClass}
 					>
 						<Download className="size-3.5" />
 						Download
@@ -155,7 +160,7 @@ function BackupCodes({
 						onClick={() => {
 							void copyCodes();
 						}}
-						className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
+						className={settingsButtonClass}
 					>
 						{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
 						{copied ? "Copied" : "Copy all"}
@@ -172,7 +177,7 @@ function BackupCodes({
 			<button
 				type="button"
 				onClick={onDone}
-				className="mt-4 cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background"
+				className={`mt-4 ${settingsPrimaryButtonClass}`}
 			>
 				I have saved these codes
 			</button>
@@ -232,11 +237,11 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 	};
 
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Personal details"
-				description="Your name and avatar are visible to other workspace members."
-			/>
+		<Panel
+			id="personal-details"
+			title="Personal details"
+			description="Your name and avatar are visible to other workspace members."
+		>
 			<ImageUpload
 				currentUrl={currentImageUrl}
 				file={imageFile}
@@ -259,6 +264,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 				<label>
 					<span className={labelClass}>First name</span>
 					<input
+						id="profile-first-name"
 						value={firstName}
 						onChange={(event) => {
 							setFirstName(event.target.value);
@@ -291,12 +297,47 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 					onClick={() => {
 						void save();
 					}}
-					className="ml-auto cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-50"
+					className={`ml-auto ${settingsPrimaryButtonClass}`}
 				>
 					{saving ? "Saving…" : "Save profile"}
 				</button>
 			</div>
-		</section>
+		</Panel>
+	);
+}
+
+function ProfileHeader({ user }: { user: CurrentUser }) {
+	const editProfile = () => {
+		document
+			.getElementById("personal-details")
+			?.scrollIntoView({ behavior: "smooth", block: "start" });
+		document.getElementById("profile-first-name")?.focus({ preventScroll: true });
+	};
+	const roleLabel = { admin: "Admin", editor: "Editor", member: "Member" }[user.role];
+
+	return (
+		<div className="mb-7 flex flex-wrap items-center gap-4">
+			<UserAvatar
+				name={user.name}
+				pictureUrl={user.pictureUrl}
+				userId={user.id}
+				imageRevision={user.imageRevision}
+				className="size-14"
+				fallbackClassName="bg-primary text-[19px] text-primary-foreground dark:bg-primary"
+			/>
+			<div className="min-w-0 flex-1">
+				<h1 className="truncate font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground">
+					{user.name || user.email || "Profile"}
+				</h1>
+				<p className="mt-0.5 truncate text-[13px] text-subtle dark:text-panel-body">
+					{[user.email, isDesktop ? null : roleLabel].filter(Boolean).join(" / ")}
+				</p>
+			</div>
+			<button type="button" onClick={editProfile} className={settingsButtonClass}>
+				<Pencil />
+				Edit profile
+			</button>
+		</div>
 	);
 }
 
@@ -459,251 +500,186 @@ function ConnectedAccountsCard() {
 		whatsAppIdentity?.phoneNumber ??
 		"WhatsApp user";
 
+	const linkButton = (channel: Channel, label: string, onClick: () => void) => (
+		<button
+			type="button"
+			disabled={busy !== null}
+			onClick={onClick}
+			className={settingsButtonClass}
+		>
+			{busy === channel ? "Generating…" : label}
+		</button>
+	);
+	const unlinkButton = (onClick: () => void) => (
+		<button
+			type="button"
+			disabled={busy !== null}
+			onClick={onClick}
+			className={settingsDangerButtonClass}
+		>
+			<Unlink />
+			Unlink
+		</button>
+	);
+	const checkButton = (channel: Channel) => (
+		<button
+			type="button"
+			disabled={checking !== null}
+			onClick={() => {
+				void checkConnection(channel);
+			}}
+			className={settingsButtonClass}
+		>
+			{checking === channel && <Loader2 className="animate-spin" aria-hidden="true" />}
+			{checking === channel ? "Checking…" : "Check connection"}
+		</button>
+	);
+	const codeClass =
+		"rounded-[4px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground dark:border-white/10";
+	const instructionsClass =
+		"mt-3 rounded-[9px] bg-hover/70 p-3 sm:ml-11 dark:bg-white/[0.04]";
+
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Side-channel identities"
-				description="See how messaging providers identify you when you message an agent."
-			/>
-			<div className="overflow-hidden rounded-[9px] border border-input">
-				<div className="flex items-center gap-3 px-4 py-3.5">
-					<SlackLogo />
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">Slack</p>
-						<p className="mt-0.5 text-[12px] text-subtle dark:text-panel-body">
-							{slackIdentity?.linked
-								? `Linked in ${slackIdentity.workspaceCount} Slack ${slackIdentity.workspaceCount === 1 ? "workspace" : "workspaces"}`
-								: "Not linked"}
-						</p>
-					</div>
-					{slackIdentity?.linked ? (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+		<SettingsSection
+			title="Messaging identities"
+			description="See how messaging providers identify you when you message an agent."
+		>
+			<SettingsRow
+				icon={
+					<SlackLogo className="size-8 shadow-none dark:bg-white/[0.04]" />
+				}
+				title="Slack"
+				description={
+					slackIdentity?.linked
+						? `Linked in ${slackIdentity.workspaceCount} Slack ${slackIdentity.workspaceCount === 1 ? "workspace" : "workspaces"}`
+						: "Not linked"
+				}
+				control={
+					slackIdentity?.linked
+						? unlinkButton(() => {
 								void unlinkSlack();
-							}}
-							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
-						>
-							<Unlink className="size-3.5" />
-							Unlink
-						</button>
-					) : (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+							})
+						: linkButton("slack", "Link Slack", () => {
 								void generateSlackCode();
-							}}
-							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
-						>
-							{busy === "slack" ? "Generating…" : "Link Slack"}
-						</button>
-					)}
-				</div>
-				<div className="flex items-center gap-3 border-t border-hairline px-4 py-3.5">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
+							})
+				}
+			>
+				{slackLink && !slackIdentity?.linked && (
+					<div className={instructionsClass}>
+						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+							Send <code className={codeClass}>link {slackLink.code}</code> in a
+							direct message to any Slack bot connected to this workspace. The
+							code expires in 10 minutes and can only be used once.
+						</p>
+						<div className="mt-2.5 flex flex-wrap items-center gap-2">
+							<CopyLinkButton command={`link ${slackLink.code}`} />
+							{checkButton("slack")}
+						</div>
+					</div>
+				)}
+			</SettingsRow>
+			<SettingsRow
+				icon={
+					<SettingsIconTile>
 						<TelegramLogo className="size-[62%]" />
-					</span>
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">
-							Telegram
-						</p>
-						<p className="mt-0.5 text-[12px] text-subtle dark:text-panel-body">
-							{telegramIdentity?.linked
-								? `Linked as ${linkedName}`
-								: "Not linked"}
-						</p>
-					</div>
-					{telegramIdentity?.linked ? (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+					</SettingsIconTile>
+				}
+				title="Telegram"
+				description={telegramIdentity?.linked ? `Linked as ${linkedName}` : "Not linked"}
+				control={
+					telegramIdentity?.linked
+						? unlinkButton(() => {
 								void unlinkTelegram();
-							}}
-							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
-						>
-							<Unlink className="size-3.5" />
-							Unlink
-						</button>
-					) : (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+							})
+						: linkButton("telegram", "Link Telegram", () => {
 								void generateTelegramCode();
-							}}
-							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
-						>
-							{busy === "telegram" ? "Generating…" : "Link Telegram"}
-						</button>
-					)}
-				</div>
-				<div className="flex items-center gap-3 border-t border-hairline px-4 py-3.5">
-					<span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
+							})
+				}
+			>
+				{telegramLink && !telegramIdentity?.linked && (
+					<div className={instructionsClass}>
+						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+							Send <code className={codeClass}>/link {telegramLink.code}</code> in a
+							private chat with the bot. The code expires in 10 minutes and can
+							only be used once.
+						</p>
+						<div className="mt-2.5 flex flex-wrap items-center gap-2">
+							{telegramLink.deepLinkUrl && (
+								<a
+									href={telegramLink.deepLinkUrl}
+									target="_blank"
+									rel="noreferrer"
+									className={settingsPrimaryButtonClass}
+								>
+									Open Telegram
+								</a>
+							)}
+							<CopyLinkButton command={`/link ${telegramLink.code}`} />
+							{checkButton("telegram")}
+						</div>
+					</div>
+				)}
+			</SettingsRow>
+			<SettingsRow
+				icon={
+					<SettingsIconTile>
 						<WhatsAppLogo className="size-[62%]" />
-					</span>
-					<div className="min-w-0 flex-1">
-						<p className="text-[13px] font-semibold text-foreground">
-							WhatsApp
-						</p>
-						<p className="mt-0.5 text-[12px] text-subtle dark:text-panel-body">
-							{whatsAppIdentity?.linked
-								? `Linked as ${whatsAppLinkedName}`
-								: "Not linked"}
-						</p>
-					</div>
-					{whatsAppIdentity?.linked ? (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+					</SettingsIconTile>
+				}
+				title="WhatsApp"
+				description={
+					whatsAppIdentity?.linked ? `Linked as ${whatsAppLinkedName}` : "Not linked"
+				}
+				control={
+					whatsAppIdentity?.linked
+						? unlinkButton(() => {
 								void unlinkWhatsApp();
-							}}
-							className="flex w-[132px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-destructive disabled:opacity-50"
-						>
-							<Unlink className="size-3.5" />
-							Unlink
-						</button>
-					) : (
-						<button
-							type="button"
-							disabled={busy !== null}
-							onClick={() => {
+							})
+						: linkButton("whatsapp", "Link WhatsApp", () => {
 								void generateWhatsAppCode();
-							}}
-							className="w-[132px] shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-center text-[12px] font-semibold text-background disabled:opacity-50"
-						>
-							{busy === "whatsapp" ? "Generating…" : "Link WhatsApp"}
-						</button>
-					)}
-				</div>
-			</div>
-			{slackLink && !slackIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
-					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Send{" "}
-						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
-							link {slackLink.code}
-						</code>{" "}
-						in a direct message to any Slack bot connected to this workspace.
-						The code expires in 10 minutes and can only be used once.
-					</p>
-					<div className="mt-2 flex items-center gap-2">
-						<CopyLinkButton command={`link ${slackLink.code}`} />
-						<button
-							type="button"
-							disabled={checking !== null}
-							onClick={() => {
-								void checkConnection("slack");
-							}}
-							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground disabled:cursor-default disabled:opacity-60"
-						>
-							{checking === "slack" && (
-								<Loader2
-									className="size-3.5 animate-spin"
-									aria-hidden="true"
-								/>
+							})
+				}
+			>
+				{whatsAppLink && !whatsAppIdentity?.linked && (
+					<div className={instructionsClass}>
+						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
+							Send <code className={codeClass}>/link {whatsAppLink.code}</code> to
+							the agent&apos;s WhatsApp number. The code expires in 10 minutes and
+							can only be used once.
+						</p>
+						<div className="mt-2.5 flex flex-wrap items-center gap-2">
+							{whatsAppLink.deepLinkUrl && (
+								<a
+									href={whatsAppLink.deepLinkUrl}
+									target="_blank"
+									rel="noreferrer"
+									className={settingsPrimaryButtonClass}
+								>
+									Open WhatsApp
+								</a>
 							)}
-							{checking === "slack" ? "Checking…" : "Check connection"}
-						</button>
+							<CopyLinkButton command={`/link ${whatsAppLink.code}`} />
+							{checkButton("whatsapp")}
+						</div>
 					</div>
-				</div>
+				)}
+			</SettingsRow>
+			{error && (
+				<p className="px-4 py-3 text-[12.5px] text-destructive">{error}</p>
 			)}
-			{telegramLink && !telegramIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
-					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Send{" "}
-						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
-							/link {telegramLink.code}
-						</code>{" "}
-						in a private chat with the bot.
-						The code expires in 10 minutes and can only be used once.
-					</p>
-					<div className="mt-2 flex items-center gap-2">
-						{telegramLink.deepLinkUrl && (
-							<a
-								href={telegramLink.deepLinkUrl}
-								target="_blank"
-								rel="noreferrer"
-								className="rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background"
-							>
-								Open Telegram
-							</a>
-						)}
-						<CopyLinkButton command={`/link ${telegramLink.code}`} />
-						<button
-							type="button"
-							disabled={checking !== null}
-							onClick={() => {
-								void checkConnection("telegram");
-							}}
-							className="flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground disabled:cursor-default disabled:opacity-60"
-						>
-							{checking === "telegram" && (
-								<Loader2
-									className="size-3.5 animate-spin"
-									aria-hidden="true"
-								/>
-							)}
-							{checking === "telegram" ? "Checking…" : "Check connection"}
-						</button>
-					</div>
-				</div>
-			)}
-			{whatsAppLink && !whatsAppIdentity?.linked && (
-				<div className="mt-3 rounded-[9px] border border-border bg-hover p-3 dark:border-white/10 dark:bg-white/[0.06]">
-					<p className="text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Send{" "}
-						<code className="rounded-[2px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground">
-							/link {whatsAppLink.code}
-						</code>{" "}
-						to the agent&apos;s WhatsApp number. The code expires in 10 minutes
-						and can only be used once.
-					</p>
-					<div className="mt-2 flex items-center gap-2">
-						{whatsAppLink.deepLinkUrl && (
-							<a
-								href={whatsAppLink.deepLinkUrl}
-								target="_blank"
-								rel="noreferrer"
-								className="shrink-0 whitespace-nowrap rounded-[6px] bg-foreground px-3 py-1.5 text-[11.5px] font-semibold text-background"
-							>
-								Open WhatsApp
-							</a>
-						)}
-						<CopyLinkButton command={`/link ${whatsAppLink.code}`} />
-						<button
-							type="button"
-							disabled={checking !== null}
-							onClick={() => {
-								void checkConnection("whatsapp");
-							}}
-							className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-card px-3 py-1.5 text-[11.5px] font-semibold text-foreground disabled:cursor-default disabled:opacity-60"
-						>
-							{checking === "whatsapp" && (
-								<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-							)}
-							{checking === "whatsapp" ? "Checking…" : "Check connection"}
-						</button>
-					</div>
-				</div>
-			)}
-			{error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
-		</section>
+		</SettingsSection>
 	);
 }
 
 function ModelSubscriptionsCard() {
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Model subscriptions"
-				description="Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
-			/>
+		<SettingsSection
+			title="Model subscriptions"
+			description="Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
+			bare
+		>
 			<ModelSubscriptions />
-		</section>
+		</SettingsSection>
 	);
 }
 
@@ -743,46 +719,37 @@ function MCPAccountsCard() {
 	};
 
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Tools"
-				description="Manage your personal connections to tools in this workspace."
-			/>
-			<div className="@container rounded-[9px] border border-input px-4 py-3.5">
-				<div className="flex flex-col gap-3 @xl:flex-row @xl:items-center">
-					<div className="flex min-w-0 flex-1 items-center gap-3">
-						<div className="min-w-0 flex-1">
-							<p className="text-[13px] font-semibold text-foreground">
-								Personal MCP connections
-							</p>
-							<p className="mt-0.5 text-[12px] leading-[1.45] text-subtle dark:text-panel-body">
-								Disconnect your accounts without affecting other users or shared
-								workspace credentials.
-							</p>
-						</div>
-					</div>
+		<SettingsSection
+			title="Tools"
+			description="Manage your personal connections to tools in this workspace."
+		>
+			<SettingsRow
+				title="Personal MCP connections"
+				description={
+					error ??
+					"Disconnect your accounts without affecting other users or shared workspace credentials."
+				}
+				descriptionTone={error ? "error" : "default"}
+				control={
 					<button
 						type="button"
 						disabled={isDisconnecting}
 						onClick={() => {
 							void disconnectAll();
 						}}
-						className="flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-2 text-[12px] font-semibold text-destructive disabled:cursor-default disabled:opacity-50 @xl:py-1.5"
+						className={settingsDangerButtonClass}
 					>
-						<Unplug className="size-3.5" />
-						{isDisconnecting
-							? "Disconnecting…"
-							: "Disconnect all my MCP accounts"}
+						<Unplug />
+						{isDisconnecting ? "Disconnecting…" : "Disconnect all"}
 					</button>
-				</div>
-			</div>
-			{error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
+				}
+			/>
 			<DisconnectSummaryDialog
 				open={summaryOpen}
 				onOpenChange={setSummaryOpen}
 				summary={summary}
 			/>
-		</section>
+		</SettingsSection>
 	);
 }
 
@@ -823,11 +790,10 @@ function PasswordCard() {
 	};
 
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Password"
-				description="Use at least 8 characters. Google-only accounts can set a password here."
-			/>
+		<Panel
+			title="Password"
+			description="Use at least 8 characters. Google-only accounts can set a password here."
+		>
 			<div className="grid gap-4 sm:grid-cols-2">
 				<label className="sm:col-span-2">
 					<span className={labelClass}>Current password</span>
@@ -875,12 +841,12 @@ function PasswordCard() {
 					onClick={() => {
 						void save();
 					}}
-					className="ml-auto cursor-pointer rounded-[7px] border border-input bg-card px-4 py-2 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-default disabled:opacity-50"
+					className={`ml-auto ${settingsButtonClass}`}
 				>
 					{saving ? "Updating…" : "Update password"}
 				</button>
 			</div>
-		</section>
+		</Panel>
 	);
 }
 
@@ -977,11 +943,10 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 	};
 
 	return (
-		<section className="rounded-[12px] border border-border bg-card p-5">
-			<SectionHeading
-				title="Two-factor authentication"
-				description="Require a code from an authenticator app whenever you sign in."
-			/>
+		<Panel
+			title="Two-factor authentication"
+			description="Require a code from an authenticator app whenever you sign in."
+		>
 
 			{backupCodes ? (
 				<BackupCodes
@@ -1038,7 +1003,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 									setSetup(null);
 									setCode("");
 								}}
-								className="cursor-pointer rounded-[7px] border border-input px-3 py-2 text-[12px] font-semibold"
+								className={settingsButtonClass}
 							>
 								Cancel
 							</button>
@@ -1048,7 +1013,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								onClick={() => {
 									void confirmSetup();
 								}}
-								className="cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background disabled:opacity-50"
+								className={settingsPrimaryButtonClass}
 							>
 								Verify and enable
 							</button>
@@ -1100,7 +1065,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 							onClick={() => {
 								void regenerate();
 							}}
-							className="cursor-pointer rounded-[7px] border border-input px-3.5 py-2 text-[12px] font-semibold text-foreground disabled:opacity-50"
+							className={settingsButtonClass}
 						>
 							Regenerate backup codes
 						</button>
@@ -1115,7 +1080,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								onClick={() => {
 									void disable();
 								}}
-								className="cursor-pointer rounded-[7px] px-3.5 py-2 text-[12px] font-semibold text-destructive hover:bg-destructive/10 disabled:opacity-50"
+								className={settingsDangerButtonClass}
 							>
 								Disable 2FA
 							</button>
@@ -1146,258 +1111,32 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 						onClick={() => {
 							void beginSetup();
 						}}
-						className="w-fit cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background disabled:opacity-50"
+						className={`w-fit ${settingsPrimaryButtonClass}`}
 					>
 						Set up authenticator app
 					</button>
 				</div>
 			)}
 			<Feedback error={error} success={null} />
-		</section>
+		</Panel>
 	);
 }
 
-function PreferencesCard() {
-	const appName = useAppearanceStore((state) => state.appearance.appName);
-	const user = useUserStore((state) => state.user);
-	const setUser = useUserStore((state) => state.setUser);
-	const { openOnboarding } = usePreferencesOnboarding();
-	const confirmExternalLinks = useConfirmExternalLinks();
-	const responseSoundEnabled = useResponseSoundEnabled();
-	const webPushState = useWebPushStore((state) => state.state);
-	const webPushError = useWebPushStore((state) => state.error);
-	const enableWebPush = useWebPushStore((state) => state.enable);
-	const disableWebPush = useWebPushStore((state) => state.disable);
-	const accountNotifications = useAccountNotifications();
-	const desktopShell = useDesktopShell();
-	const [onboardingResetting, setOnboardingResetting] = useState(false);
-	const [onboardingError, setOnboardingError] = useState<string | null>(null);
-	const webPushDescription = {
-		loading: "Checking notification status…",
-		unsupported: "This browser does not support Web Push notifications.",
-		"not-configured":
-			"Browser notifications are not configured on this deployment.",
-		denied:
-			"Permission is blocked. Allow notifications in your browser site settings, then try again.",
-		disabled:
-			"Get a system notification when a response is ready, even when this tab is in the background.",
-		enabled: "System notifications are enabled on this browser.",
-		error: webPushError ?? "Could not check notification status.",
-	}[webPushState];
-	const webPushCanToggle = ![
-		"loading",
-		"unsupported",
-		"not-configured",
-	].includes(webPushState);
-
-	const restartOnboarding = async () => {
-		if (user === null || onboardingResetting) return;
-		setOnboardingResetting(true);
-		setOnboardingError(null);
-		try {
-			const version = await usersApi.updatePreferencesOnboarding(0);
-			const currentUser = useUserStore.getState().user;
-			if (currentUser?.id === user.id) {
-				setUser({
-					...currentUser,
-					preferencesOnboardingVersion: version,
-				});
-			}
-			openOnboarding();
-		} catch (error) {
-			setOnboardingError(
-				getApiErrorMessage(error, "Could not reset the preferences onboarding."),
-			);
-		} finally {
-			setOnboardingResetting(false);
-		}
-	};
-
-	return (
-		<div className="flex flex-col gap-4">
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title="External links"
-					description="Choose whether links in assistant responses require confirmation."
-				/>
-				<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Confirm before opening external links
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							Regular clicks show a safety confirmation. Ctrl/Cmd+click opens
-							directly in a new tab. This preference is saved on this browser.
-						</p>
-					</div>
-					<Switch
-						checked={confirmExternalLinks}
-						onCheckedChange={setConfirmExternalLinks}
-						aria-label="Confirm before opening external links"
-						className="cursor-pointer"
-					/>
-				</div>
-			</section>
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title={desktopShell ? "Notifications" : "Browser notifications"}
-					description={
-						desktopShell
-							? `Choose whether ${appName} notifies you when you are in another app.`
-							: `Choose whether ${appName} can notify you outside the active tab.`
-					}
-				/>
-				<div className="mb-3 flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Notify new conversations by default
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							Each conversation starts with this setting, then has its own
-							switch in the conversation header. Changing it here does not
-							affect conversations already started.
-						</p>
-					</div>
-					<Switch
-						checked={accountNotifications.enabled}
-						disabled={accountNotifications.saving}
-						onCheckedChange={(checked) => {
-							void accountNotifications.setEnabled(checked);
-						}}
-						aria-label="Notify new conversations by default"
-						className="cursor-pointer disabled:cursor-default"
-					/>
-				</div>
-				{/* Electron has no push service: the app shows them itself. */}
-				{desktopShell ? (
-					<div className="rounded-[9px] border border-input px-4 py-3.5">
-						<p className="text-[13px] font-semibold text-foreground">
-							System notifications
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							{appName} shows them while the app is open, even in the
-							background. If none appear, allow notifications for {appName} in
-							your system settings.
-						</p>
-					</div>
-				) : (
-					<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-						<div>
-							<p className="text-[13px] font-semibold text-foreground">
-								Notify me when an agent finishes
-							</p>
-							<p
-								className={`mt-0.5 text-[12px] leading-5 ${
-									webPushState === "error" || webPushState === "denied"
-										? "text-destructive"
-										: "text-subtle dark:text-panel-body"
-								}`}
-							>
-								{webPushDescription}
-							</p>
-						</div>
-						<Switch
-							checked={webPushState === "enabled"}
-							disabled={!webPushCanToggle}
-							onCheckedChange={(checked) => {
-								if (checked) {
-									void enableWebPush();
-								} else {
-									void disableWebPush();
-								}
-							}}
-							aria-label="Notify me when an agent finishes"
-							className="cursor-pointer disabled:cursor-default"
-						/>
-					</div>
-				)}
-			</section>
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title="Response sound"
-					description={`Choose whether ${appName} plays a sound when an agent finishes responding.`}
-				/>
-				<div className="flex items-center justify-between gap-6 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							Play a sound when a response is ready
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							This preference is saved on this browser.
-						</p>
-					</div>
-					<Switch
-						checked={responseSoundEnabled}
-						onCheckedChange={setResponseSoundEnabled}
-						aria-label="Play a sound when a response is ready"
-						className="cursor-pointer"
-					/>
-				</div>
-			</section>
-			<section className="rounded-[12px] border border-border bg-card p-5">
-				<SectionHeading
-					title="Preferences onboarding"
-					description="Review the four preference choices whenever you want."
-				/>
-				<div className="flex flex-wrap items-center justify-between gap-4 rounded-[9px] border border-input px-4 py-3.5">
-					<div>
-						<p className="text-[13px] font-semibold text-foreground">
-							View the onboarding again
-						</p>
-						<p className="mt-0.5 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							This resets only the onboarding progress. Your current choices
-							stay unchanged.
-						</p>
-					</div>
-					<button
-						type="button"
-						disabled={onboardingResetting || user === null}
-						onClick={() => {
-							void restartOnboarding();
-						}}
-						className="flex cursor-pointer items-center gap-2 rounded-[7px] border border-input px-3.5 py-2 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-default disabled:opacity-50"
-					>
-						{onboardingResetting ? (
-							<Loader2 className="size-3.5 animate-spin" />
-						) : (
-							<RotateCcw className="size-3.5" />
-						)}
-						{onboardingResetting ? "Resetting…" : "View onboarding"}
-					</button>
-				</div>
-				<Feedback error={onboardingError} success={null} />
-			</section>
-		</div>
-	);
-}
-
-export type ProfileSection =
-	| "information"
-	| "security"
-	| "preferences"
-	| "connected-accounts";
+export type ProfileSection = "information" | "security" | "connected-accounts";
 
 const sectionCopy: Record<
-	ProfileSection,
+	Exclude<ProfileSection, "information">,
 	{ title: string; description: string }
 > = {
-	information: {
-		title: "Information",
-		description: "Manage your name, email, and profile photo.",
-	},
 	security: {
 		title: "Security",
 		description: "Manage your password and two-factor authentication.",
-	},
-	preferences: {
-		title: "Preferences",
-		description: "",
 	},
 	"connected-accounts": {
 		title: "Connected accounts",
 		description: isDesktop
 			? "Manage model subscriptions and personal MCP connections."
-			: "Manage side-channel identities and personal MCP connections.",
+			: "Manage messaging identities, model subscriptions and personal MCP connections.",
 	},
 };
 
@@ -1408,42 +1147,29 @@ export default function ProfileSettings({
 	user: CurrentUser;
 	section: ProfileSection;
 }) {
-	const appName = useAppearanceStore((state) => state.appearance.appName);
-	const copy =
-		section === "preferences"
-			? {
-					...sectionCopy.preferences,
-					description: `Choose how ${appName} behaves for you on this browser.`,
-				}
-			: sectionCopy[section];
-
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="mb-1">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					{copy.title}
-				</span>
-				<p className="mt-1.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-					{copy.description}
-				</p>
-			</div>
+		<div>
+			{section === "information" ? (
+				<>
+					<ProfileHeader user={user} />
+					<ProfileOverview />
+				</>
+			) : (
+				<SettingsPageHeader
+					title={sectionCopy[section].title}
+					description={sectionCopy[section].description}
+				/>
+			)}
 			<div className={section === "information" ? "" : "hidden"}>
 				<IdentityCard user={user} />
 			</div>
 			{!isDesktop && (
-				<div className={section === "security" ? "contents" : "hidden"}>
+				<div className={section === "security" ? "" : "hidden"}>
 					<PasswordCard />
 					<TwoFactorCard user={user} />
 				</div>
 			)}
-			<div className={section === "preferences" ? "" : "hidden"}>
-				<PreferencesCard />
-			</div>
-			<div
-				className={
-					section === "connected-accounts" ? "flex flex-col gap-4" : "hidden"
-				}
-			>
+			<div className={section === "connected-accounts" ? "" : "hidden"}>
 				{!isDesktop && <ConnectedAccountsCard />}
 				<ModelSubscriptionsCard />
 				<MCPAccountsCard />

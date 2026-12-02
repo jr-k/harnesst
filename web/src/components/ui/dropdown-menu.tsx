@@ -4,7 +4,24 @@ import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import Link from "next/link";
 import { Check, EllipsisVertical } from "lucide-react";
+import {
+	assignMenuShortcuts,
+	handleMenuShortcutKeyDown,
+	menuShortcutProps,
+} from "@/lib/menu-shortcuts";
 import { cn } from "@/lib/utils";
+
+export function MenuShortcut({ letter }: { letter: string | null | undefined }) {
+	if (!letter) return null;
+	return (
+		<span
+			aria-hidden
+			className="ml-auto shrink-0 pl-3 text-[11.5px] font-normal text-meta/60 dark:text-panel-dim/60"
+		>
+			{letter.toUpperCase()}
+		</span>
+	);
+}
 
 export type DropdownItem =
 	| {
@@ -91,6 +108,9 @@ export function DropdownMenu({
 	itemClassName,
 	onOpenChange,
 }: DropdownMenuProps) {
+	const shortcuts = assignMenuShortcuts(
+		items.map((item) => ("label" in item ? item : null)),
+	);
 	return (
 		<DropdownMenuPrimitive.Root modal={modal} onOpenChange={onOpenChange}>
 			<DropdownMenuPrimitive.Trigger asChild>
@@ -115,6 +135,7 @@ export function DropdownMenu({
 						"data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
 						className,
 					)}
+					onKeyDown={handleMenuShortcutKeyDown}
 				>
 					{items.map((item, i) => {
 						if ("segmented" in item) {
@@ -176,6 +197,7 @@ export function DropdownMenu({
 										strokeWidth={3}
 									/>
 								)}
+								<MenuShortcut letter={shortcuts[i]} />
 							</>
 						);
 						if (item.href) {
@@ -185,6 +207,7 @@ export function DropdownMenu({
 									asChild
 									onSelect={item.onClick}
 									className={itemClass}
+									{...menuShortcutProps(shortcuts[i])}
 								>
 									<Link href={item.href}>{content}</Link>
 								</DropdownMenuPrimitive.Item>
@@ -195,6 +218,7 @@ export function DropdownMenu({
 								key={i}
 								onSelect={item.onClick}
 								className={itemClass}
+								{...menuShortcutProps(shortcuts[i])}
 							>
 								{content}
 							</DropdownMenuPrimitive.Item>

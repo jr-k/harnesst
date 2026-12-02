@@ -248,43 +248,6 @@ body[data-view="starting"] main > .logo {
 	animation: simmer 1.8s ease-in-out infinite;
 }
 
-.steam {
-	position: absolute;
-	bottom: calc(100% - 4px);
-	left: 50%;
-	display: flex;
-	gap: 4px;
-	transform: translateX(-50%);
-}
-
-.steam span {
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	background: radial-gradient(
-		circle,
-		color-mix(in srgb, var(--text) 30%, #e8a755 25%),
-		transparent 70%
-	);
-	filter: blur(2px);
-	opacity: 0;
-	animation: steam 2.6s ease-out infinite;
-}
-
-.steam span:nth-child(1) {
-	--drift: -10px;
-	animation-delay: 0.9s;
-}
-
-.steam span:nth-child(2) {
-	--drift: 3px;
-}
-
-.steam span:nth-child(3) {
-	--drift: 11px;
-	animation-delay: 1.7s;
-}
-
 .step-label {
 	min-height: 1.55em;
 	margin-top: 8px;
@@ -296,9 +259,14 @@ body[data-view="starting"] main > .logo {
 	animation: rise 0.4s ease-out;
 }
 
+/* One gradient across the whole track, gaps included: each segment shows
+   its own slice of it, offset by its index (--i, set by launcher.js). */
 .steps {
+	--segment: 38px;
+	--gap: 6px;
+	--count: 4;
 	display: flex;
-	gap: 6px;
+	gap: var(--gap);
 	margin: 22px 0 0;
 	padding: 0;
 	list-style: none;
@@ -310,7 +278,7 @@ body[data-view="starting"] main > .logo {
 
 .steps li {
 	position: relative;
-	width: 38px;
+	width: var(--segment);
 	height: 4px;
 	overflow: hidden;
 	border-radius: 999px;
@@ -318,15 +286,20 @@ body[data-view="starting"] main > .logo {
 	transition: background 0.4s ease;
 }
 
-.steps li.done {
-	background: linear-gradient(90deg, #e8a755, #d65768);
+.steps li.done,
+.steps li.active::after {
+	background-image: linear-gradient(90deg, #f3d97b, #e8a755, #e38f57, #d65768, #ca4f71);
+	background-size: calc(var(--count) * var(--segment) + (var(--count) - 1) * var(--gap)) 100%;
+	background-position: calc(var(--i, 0) * (var(--segment) + var(--gap)) * -1) 0;
 }
 
 .steps li.active::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(90deg, transparent, #e8a755, #d65768, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000, transparent);
+	mask-size: var(--segment) 100%;
+	mask-repeat: no-repeat;
 	animation: shimmer 1.2s ease-in-out infinite;
 }
 
@@ -361,20 +334,6 @@ body[data-view="starting"] main > .logo {
 	}
 }
 
-@keyframes steam {
-	0% {
-		opacity: 0;
-		transform: translate(0, 14px) scale(0.4);
-	}
-	30% {
-		opacity: 1;
-	}
-	100% {
-		opacity: 0;
-		transform: translate(var(--drift), -42px) scale(1.9);
-	}
-}
-
 @keyframes rise {
 	from {
 		opacity: 0;
@@ -384,10 +343,10 @@ body[data-view="starting"] main > .logo {
 
 @keyframes shimmer {
 	from {
-		transform: translateX(-100%);
+		mask-position: calc(var(--segment) * -1) 0;
 	}
 	to {
-		transform: translateX(100%);
+		mask-position: var(--segment) 0;
 	}
 }
 
@@ -398,14 +357,14 @@ body[data-view="starting"] main > .logo {
 	}
 
 	.disc img,
-	.steam span,
 	.step-label.enter,
 	.steps li.active::after {
 		animation: none;
 	}
 
-	.steps li.active {
-		background: #e8a755;
+	.steps li.active::after {
+		mask-image: none;
+		opacity: 0.6;
 	}
 }
 

@@ -82,6 +82,9 @@ const ROLE_DOT: Record<Role, string> = {
 const CHIP_CLASS =
 	"inline-flex items-center gap-[7px] rounded-[7px] border border-border bg-card px-2.5 py-[5px] text-[12.5px] font-medium text-foreground cursor-pointer transition-colors hover:border-border-hover dark:border-white/10";
 
+// Fits the widest role label ("Member") inside the 110px role column.
+const ROLE_CHIP_WIDTH = "w-[106px]";
+
 const ROLE_FILTERS: { key: "all" | Role; label: string }[] = [
 	{ key: "all", label: "All" },
 	{ key: "admin", label: "Admins" },
@@ -575,7 +578,9 @@ export default function UsersPage() {
 	const renderRoleControl = (user: ListedUser) => {
 		if (user.isInstanceOwner) {
 			return (
-				<span className="inline-flex rounded-[7px] bg-amber-500/12 px-2.5 py-1 text-[11.5px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200">
+				<span
+					className={`inline-flex ${ROLE_CHIP_WIDTH} items-center justify-center rounded-[7px] border border-transparent bg-amber-500/12 px-2.5 py-[5px] text-[12.5px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200`}
+				>
 					Owner
 				</span>
 			);
@@ -603,13 +608,15 @@ export default function UsersPage() {
 		) : (
 			<DropdownMenu
 				trigger={
-					<button className={CHIP_CLASS}>
+					<button
+						className={`${CHIP_CLASS} ${ROLE_CHIP_WIDTH} whitespace-nowrap`}
+					>
 						<span
 							className="size-1.5 rounded-full"
 							style={{ background: ROLE_DOT[role] }}
 						/>
 						{ROLE_LABELS[role]}
-						<ChevronDown className="size-3.5 text-meta" />
+						<ChevronDown className="ml-auto size-3.5 text-meta" />
 					</button>
 				}
 				items={[

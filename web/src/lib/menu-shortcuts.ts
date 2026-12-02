@@ -1,0 +1,55 @@
+import type * as React from "react";
+
+interface ShortcutCandidate {
+	label?: React.ReactNode;
+	destructive?: boolean;
+}
+
+function letterFor(label: string, taken: Set<string>): string | null {
+	const lower = label.toLowerCase();
+	const initials = lower.split(/\s+/).map((word) => word.charAt(0));
+	const letter = [...initials, ...lower].find(
+		(char) => /^[a-z]$/.test(char) && !taken.has(char),
+	);
+	return letter ?? null;
+}
+
+/**
+ * One distinct letter per text item, preferring word initials. Destructive
+ * items pick first, so "Delete" keeps D next to "Duplicate".
+ */
+export function assignMenuShortcuts(
+	items: (ShortcutCandidate | null)[],
+): (string | null)[] {
+	const taken = new Set<string>();
+	const letters: (string | null)[] = items.map(() => null);
+	const order = items
+		.map((item, index) => ({ item, index }))
+		.sort((a, b) => Number(!!b.item?.destructive) - Number(!!a.item?.destructive));
+	for (const { item, index } of order) {
+		if (typeof item?.label !== "string") continue;
+		const letter = letterFor(item.label, taken);
+		if (!letter) continue;
+		taken.add(letter);
+		letters[index] = letter;
+	}
+	return letters;
+}
+
+export function menuShortcutProps(letter: string | null | undefined) {
+	return letter
+		? { "data-menu-shortcut": letter, "aria-keyshortcuts": letter.toUpperCase() }
+		: {};
+}
+
+/** Activates the item whose letter was pressed, instead of only focusing it. */
+export function handleMenuShortcutKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+	if (event.ctrlKey || event.metaKey || event.altKey) return;
+	if (!/^[a-z]$/i.test(event.key)) return;
+	const item = event.currentTarget.querySelector<HTMLElement>(
+		`[data-menu-shortcut="${event.key.toLowerCase()}"]:not([data-disabled])`,
+	);
+	if (!item) return;
+	event.preventDefault();
+	item.click();
+}

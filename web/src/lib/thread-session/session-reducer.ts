@@ -1,3 +1,4 @@
+import type { ModelCredentialSource } from "@/types/models";
 import type { Run } from "@/types/runs";
 import type { Thread, ThreadRead, ViewerRole } from "@/types/threads";
 
@@ -158,6 +159,8 @@ export type ChatHeaderData = {
 	agentColor: string | null;
 	agentImageRevision: string | null;
 	modelId: string | null;
+	ownerId: string | null;
+	credentialSource: ModelCredentialSource | null;
 	triggerId: string | null;
 	triggerName: string | null;
 	triggerRunAt: string | null;
@@ -172,6 +175,8 @@ export function chatHeaderFromThread(thread: Thread): ChatHeaderData {
 		agentColor: thread.agentColor ?? null,
 		agentImageRevision: thread.agentImageRevision ?? null,
 		modelId: thread.modelId ?? null,
+		ownerId: thread.userId,
+		credentialSource: thread.credentialSource ?? null,
 		triggerId: isTrigger ? (thread.triggerId ?? null) : null,
 		triggerName: isTrigger ? (thread.firstMessageContent ?? null) : null,
 		triggerRunAt: isTrigger ? (thread.createdAt ?? null) : null,

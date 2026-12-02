@@ -1,10 +1,15 @@
 "use client";
 
 import { type ReactNode, useCallback, useEffect, useState } from "react";
-import { CircleAlert } from "lucide-react";
+import {
+	CircleAlert,
+	FolderTree,
+	Files,
+	ScrollText,
+} from "lucide-react";
 import { toast } from "sonner";
 
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
@@ -12,7 +17,12 @@ import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectDetail } from "@/types/projects";
 import { ContextPanel } from "./context-panel";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
-import { fieldClass, PanelActions } from "./panel-actions";
+import { Kbd } from "../../settings/settings-ui";
+import {
+	editorCardClass,
+	editorFieldClass,
+	PanelActions,
+} from "./panel-actions";
 
 export type ProjectTab = "explorer" | "prompt" | "context";
 type DirtyHandler = (dirty: boolean) => void;
@@ -117,37 +127,16 @@ function SystemPromptPanel({
 	};
 
 	return (
-		<div className="flex min-h-0 flex-1 flex-col">
-			<div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-4 py-5 sm:px-6">
-				{remote && (
-					<div className="mb-3 rounded-[9px] border border-warning/25 bg-warning-bg px-3 py-2.5">
-						<div className="flex items-start gap-2">
-							<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
-							<p className="text-[11px] leading-4 text-warning">
-								The system prompt changed elsewhere. Your draft is preserved.
-							</p>
-						</div>
-						<button
-							type="button"
-							onClick={() => {
-								setDraft(remote.systemPrompt);
-								setBasePrompt(remote.systemPrompt);
-								setRevision(remote.revision);
-								setRemote(null);
-							}}
-							className="mt-2 cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
-						>
-							Discard draft and reload
-						</button>
-					</div>
-				)}
-				<div className="mb-3 flex items-start gap-3">
+		<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+			<div className="mx-auto flex w-full max-w-[920px] flex-1 flex-col px-4 py-7 sm:px-8">
+				<div className="mb-3 flex items-end gap-3 px-0.5">
 					<div className="min-w-0 flex-1">
-						<h3 className="text-[13px] font-semibold text-foreground">
+						<h2 className="text-[14px] font-semibold text-foreground">
 							Project instructions
-						</h3>
-						<p className="mt-1 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-							Applied to every conversation and trigger in this project.
+						</h2>
+						<p className="mt-0.5 text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body">
+							Applied to every conversation and trigger in this project, on
+							top of the instructions of each agent.
 						</p>
 					</div>
 					<ModeToggle
@@ -156,63 +145,89 @@ function SystemPromptPanel({
 						onChange={setMode}
 					/>
 				</div>
-				{mode === "preview" ? (
-					<MarkdownPreview
-						content={draft}
-						canManage={detail.canManage}
-						emptyLabel="No instructions yet."
-						onEdit={() => {
-							setMode("edit");
-						}}
-						className="min-h-[280px]"
-					/>
-				) : (
-					<textarea
-						value={draft}
-						readOnly={!detail.canManage}
-						onChange={(event) => {
-							setDraft(event.target.value);
-						}}
-						onKeyDown={(event) => {
-							if (event.key === "s" && (event.metaKey || event.ctrlKey)) {
-								event.preventDefault();
-								void save();
+				{remote && (
+					<div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
+						<CircleAlert className="size-3.5 shrink-0 text-warning" />
+						<p className="min-w-0 flex-1 text-[12px] leading-4 text-warning">
+							The system prompt changed elsewhere. Your draft is preserved.
+						</p>
+						<button
+							type="button"
+							onClick={() => {
+								setDraft(remote.systemPrompt);
+								setBasePrompt(remote.systemPrompt);
+								setRevision(remote.revision);
+								setRemote(null);
+							}}
+							className="cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline"
+						>
+							Discard draft and reload
+						</button>
+					</div>
+				)}
+				<div className={cn(editorCardClass, "min-h-[360px]")}>
+					{mode === "preview" ? (
+						<MarkdownPreview
+							content={draft}
+							canManage={detail.canManage}
+							emptyLabel="No instructions yet."
+							onEdit={() => {
+								setMode("edit");
+							}}
+							className="rounded-none border-0 bg-transparent px-5 py-4"
+						/>
+					) : (
+						<textarea
+							value={draft}
+							readOnly={!detail.canManage}
+							onChange={(event) => {
+								setDraft(event.target.value);
+							}}
+							onKeyDown={(event) => {
+								if (event.key === "s" && (event.metaKey || event.ctrlKey)) {
+									event.preventDefault();
+									void save();
+								}
+							}}
+							aria-label="Project instructions"
+							placeholder="Describe the project, its goals, constraints, and working conventions."
+							className={cn(editorFieldClass, "min-h-0 flex-1 px-5 py-4")}
+						/>
+					)}
+					{detail.canManage ? (
+						<PanelActions
+							dirty={dirty}
+							saving={saving}
+							disabled={false}
+							hint={
+								<>
+									Markdown / {draft.length.toLocaleString()} characters /{" "}
+									<span className="max-sm:hidden">
+										Press <Kbd>⌘</Kbd> <Kbd>S</Kbd> to save
+									</span>
+								</>
 							}
-						}}
-						aria-label="Project instructions"
-						placeholder="Describe the project, its goals, constraints, and working conventions."
-						className={cn(
-							fieldClass,
-							"min-h-[280px] flex-1 resize-none py-3 font-mono text-[12px] leading-5",
-						)}
-					/>
-				)}
-				{!detail.canManage && (
-					<p className="mt-2 text-[11px] text-meta dark:text-panel-dim">
-						You have read-only access to this project.
-					</p>
-				)}
+							onDiscard={() => {
+								if (remote) {
+									setDraft(remote.systemPrompt);
+									setBasePrompt(remote.systemPrompt);
+									setRevision(remote.revision);
+									setRemote(null);
+								} else {
+									setDraft(basePrompt);
+								}
+							}}
+							onSave={() => {
+								void save();
+							}}
+						/>
+					) : (
+						<p className="border-t border-hairline px-4 py-2.5 text-[11.5px] text-meta dark:border-white/[0.06] dark:text-panel-dim">
+							You have read-only access to this project.
+						</p>
+					)}
+				</div>
 			</div>
-			{detail.canManage && (
-				<PanelActions
-					dirty={dirty}
-					saving={saving}
-					disabled={false}
-					onDiscard={() => {
-						if (remote) {
-							setDraft(remote.systemPrompt);
-							setBasePrompt(remote.systemPrompt);
-							setRevision(remote.revision);
-							setRemote(null);
-						} else {
-							setDraft(basePrompt);
-						}
-					}}
-					onSave={() => {
-						void save();
-					}}
-				/>
-			)}
 		</div>
 	);
 }
@@ -221,11 +236,17 @@ export function ProjectTabs({
 	detail,
 	tab,
 	onTabChange,
+	leading,
+	trailing,
 	explorer,
 }: {
 	detail: ProjectDetail;
 	tab: ProjectTab;
 	onTabChange: (tab: ProjectTab) => void;
+	/** Project identity, left of the tabs in the window toolbar. */
+	leading?: ReactNode;
+	/** Window actions, right of the tabs. */
+	trailing?: ReactNode;
 	explorer: ReactNode;
 }) {
 	const [dirtyPanels, setDirtyPanels] = useState({
@@ -261,26 +282,39 @@ export function ProjectTabs({
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
-			<div className="shrink-0 border-b border-border px-2 sm:px-4">
-				<UnderlineTabs
+			<div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-border px-4 py-2.5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] dark:border-white/[0.06]">
+				<div className="flex min-w-0 flex-1 items-center gap-2">{leading}</div>
+				<SegmentedTabs
+					className="max-lg:order-last max-lg:flex max-lg:w-full"
+					tabClassName="max-lg:flex-auto max-sm:gap-1.5 max-sm:px-2"
 					value={tab}
 					onChange={onTabChange}
 					idPrefix={idPrefix}
 					tabs={[
-						{ key: "explorer", label: "Explorer" },
+						{
+							key: "explorer",
+							label: "Explorer",
+							icon: FolderTree,
+							count: detail.threads.length,
+						},
 						{
 							key: "prompt",
 							label: "Instructions",
+							icon: ScrollText,
 							alert: dirtyPanels.prompt ? "Unsaved changes" : undefined,
 						},
 						{
 							key: "context",
 							label: "Context",
+							icon: Files,
 							count: detail.contextFiles.length,
 							alert: dirtyPanels.context ? "Unsaved changes" : undefined,
 						},
 					]}
 				/>
+				<div className="flex shrink-0 items-center justify-end gap-2">
+					{trailing}
+				</div>
 			</div>
 			{panel("explorer", explorer)}
 			{panel(

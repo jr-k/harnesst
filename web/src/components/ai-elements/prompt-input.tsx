@@ -13,6 +13,7 @@ import {
 	InputGroupButton,
 	InputGroupTextarea,
 } from "@/components/ui/input-group";
+import { useSendShortcut } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
 import type { FileUIPart } from "./attachments";
 import { PaperclipIcon, XIcon } from "lucide-react";
@@ -1104,6 +1105,7 @@ export const PromptInputTextarea = ({
 	const addChecked = useContext(AttachmentsAddContext);
 	const [isComposing, setIsComposing] = useState(false);
 	const touchKeyboard = useTouchKeyboard();
+	const sendShortcut = useSendShortcut();
 
 	const handleKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = (e) => {
 		// The caller's handler runs first and may claim the key.
@@ -1120,6 +1122,9 @@ export const PromptInputTextarea = ({
 				return;
 			}
 			if (e.shiftKey || touchKeyboard) {
+				return;
+			}
+			if (sendShortcut === "mod-enter" && !(e.metaKey || e.ctrlKey)) {
 				return;
 			}
 			e.preventDefault();

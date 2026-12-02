@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import EmojiPicker, { Theme } from "emoji-picker-react";
 import { useTheme } from "next-themes";
 
@@ -39,6 +39,10 @@ export interface AgentIdentityImage {
 	onRemove: () => void;
 }
 
+/** The native picker fires on every drag step, and each new color re-renders
+ * the fur of every Botmoji on screen. */
+const CUSTOM_COLOR_DEBOUNCE_MS = 150;
+
 function ColorSwatches({
 	colors,
 	value,
@@ -50,7 +54,35 @@ function ColorSwatches({
 	onChange: (color: string) => void;
 	label: string;
 }) {
-	const custom = !colors.includes(value);
+	const [draft, setDraft] = useState<string | null>(null);
+	const pending = useRef<{
+		color: string;
+		timer: ReturnType<typeof setTimeout>;
+	} | null>(null);
+	const onChangeRef = useRef(onChange);
+	useEffect(() => {
+		onChangeRef.current = onChange;
+	});
+	useEffect(
+		() => () => {
+			const current = pending.current;
+			if (!current) return;
+			clearTimeout(current.timer);
+			onChangeRef.current(current.color);
+		},
+		[],
+	);
+
+	const commit = () => {
+		const current = pending.current;
+		if (!current) return;
+		pending.current = null;
+		onChangeRef.current(current.color);
+		setDraft(null);
+	};
+
+	const shown = draft ?? value;
+	const custom = !colors.includes(shown);
 	return (
 		<div className="flex flex-wrap justify-center gap-2">
 			{colors.map((color) => (
@@ -58,14 +90,17 @@ function ColorSwatches({
 					key={color}
 					type="button"
 					aria-label={`Color ${color}`}
-					aria-pressed={value === color}
+					aria-pressed={shown === color}
 					onClick={() => {
+						if (pending.current) clearTimeout(pending.current.timer);
+						pending.current = null;
+						setDraft(null);
 						onChange(color);
 					}}
 					style={{ backgroundColor: color }}
 					className={cn(
 						"size-7 cursor-pointer rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-						value === color &&
+						shown === color &&
 							"ring-2 ring-foreground/70 ring-offset-2 ring-offset-popover",
 					)}
 				/>
@@ -80,10 +115,16 @@ function ColorSwatches({
 				<span className="absolute inset-[5px] rounded-full border border-white/80 bg-popover" />
 				<input
 					type="color"
-					value={value}
+					value={shown}
 					aria-label={label}
 					onChange={(event) => {
-						onChange(event.target.value.toUpperCase());
+						const color = event.target.value.toUpperCase();
+						setDraft(color);
+						if (pending.current) clearTimeout(pending.current.timer);
+						pending.current = {
+							color,
+							timer: setTimeout(commit, CUSTOM_COLOR_DEBOUNCE_MS),
+						};
 					}}
 					className="absolute inset-0 size-full cursor-pointer opacity-0"
 				/>

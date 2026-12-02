@@ -11,13 +11,17 @@ describe("settingsTabBarItems", () => {
 		});
 
 		expect(items.map((item) => item.key)).toEqual([
+			"general",
+			"appearance",
+			"notifications",
+			"keyboard",
 			"information",
 			"security",
-			"preferences",
-			"threads",
-			"memories",
 			"connected-accounts",
+			"memories",
+			"threads",
 			"tokens",
+			"about",
 		]);
 		expect(items.filter((item) => item.active).map((item) => item.key)).toEqual([
 			"memories",
@@ -39,10 +43,10 @@ describe("settingsTabBarItems", () => {
 		});
 		expect(items.map((item) => item.key)).toEqual([
 			"models",
+			"sandboxes",
 			"authentication",
 			"messaging",
 			"observability",
-			"sandboxes",
 			"appearance",
 		]);
 		expect(items.find((item) => item.active)?.href).toBe("/settings?tab=sandboxes");
@@ -56,7 +60,7 @@ describe("SettingsTabBar", () => {
 				label="Profile sections"
 				items={settingsTabBarItems({
 					tab: "profile",
-					profileSection: "preferences",
+					profileSection: "keyboard",
 					isAdmin: false,
 				})}
 			/>,
@@ -64,15 +68,15 @@ describe("SettingsTabBar", () => {
 
 		const nav = screen.getByRole("navigation", { name: "Profile sections" });
 		const links = within(nav).getAllByRole("link");
-		expect(links).toHaveLength(7);
+		expect(links).toHaveLength(11);
 
-		const current = within(nav).getByRole("link", { name: "Preferences" });
+		const current = within(nav).getByRole("link", { name: "Keyboard" });
 		expect(current).toHaveAttribute("aria-current", "page");
 		expect(current).toHaveAttribute(
 			"href",
-			"/settings?tab=profile&section=preferences",
+			"/settings?tab=profile&section=keyboard",
 		);
-		expect(within(nav).getByText("Options")).toBeInTheDocument();
+		expect(within(nav).getByText("Keys")).toBeInTheDocument();
 		expect(
 			within(nav).getByRole("link", { name: "Connected accounts" }),
 		).not.toHaveAttribute("aria-current");

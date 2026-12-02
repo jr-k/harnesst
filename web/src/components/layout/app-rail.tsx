@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -11,6 +11,7 @@ import {
 	UserRound,
 	type LucideIcon,
 } from "lucide-react";
+import { toast } from "sonner";
 
 import { AboutDialog } from "@/components/layout/app-sidebar/about-dialog";
 import { WorkspaceSwitcher } from "@/components/layout/app-sidebar/workspace-switcher";
@@ -43,11 +44,91 @@ const railItemClass = (active: boolean) =>
 			: "border-transparent text-chrome-muted hover:bg-chrome-accent hover:text-chrome-foreground",
 	);
 
+/** Digit keys 1 to 9, by physical position so AZERTY layouts work too. */
+function shortcutIndex(event: KeyboardEvent): number | null {
+	if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) {
+		return null;
+	}
+	const match = /^Digit([1-9])$/.exec(event.code);
+	return match ? Number(match[1]) - 1 : null;
+}
+
+const HOLD_HINT_DELAY_MS = 600;
+
+/** True while ⌘ or Ctrl has been held for a moment with no other key pressed. */
+function useModifierHold(): boolean {
+	const [held, setHeld] = useState(false);
+	useEffect(() => {
+		let timer: number | undefined;
+		const reset = () => {
+			window.clearTimeout(timer);
+			timer = undefined;
+			setHeld(false);
+		};
+		const start = () => {
+			timer = window.setTimeout(() => {
+				setHeld(true);
+			}, HOLD_HINT_DELAY_MS);
+		};
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) {
+				reset();
+				return;
+			}
+			const isModifier = event.key === "Meta" || event.key === "Control";
+			if (!isModifier) {
+				// The modifier never repeats its keydown, so a combo restarts the wait.
+				reset();
+				start();
+				return;
+			}
+			if (timer === undefined) start();
+		};
+		const onKeyUp = (event: KeyboardEvent) => {
+			if (event.key === "Meta" || event.key === "Control") reset();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		window.addEventListener("keyup", onKeyUp);
+		window.addEventListener("blur", reset);
+		window.addEventListener("pointerdown", reset);
+		return () => {
+			window.clearTimeout(timer);
+			window.removeEventListener("keydown", onKeyDown);
+			window.removeEventListener("keyup", onKeyUp);
+			window.removeEventListener("blur", reset);
+			window.removeEventListener("pointerdown", reset);
+		};
+	}, []);
+	return held;
+}
+
+function ShortcutBadge({ index }: { index: number }) {
+	return (
+		<span
+			aria-hidden
+			className="pointer-events-none absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-[4px] bg-[#e2e2df] text-[9px] font-medium leading-none text-chrome-muted ring-1 ring-[#d6d6d3] animate-in fade-in-0 zoom-in-75 dark:bg-[#262626] dark:ring-[#333333]"
+		>
+			{index + 1}
+		</span>
+	);
+}
+
+function ShortcutHint({ index }: { index: number }) {
+	const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+	return (
+		<span className="ml-2 text-background/60">
+			{isMac ? `⌘${index + 1}` : `Ctrl+${index + 1}`}
+		</span>
+	);
+}
+
 function RailTip({
 	label,
+	shortcut,
 	children,
 }: {
 	label: string;
+	shortcut?: number;
 	children: React.ReactElement;
 }) {
 	return (
@@ -55,6 +136,9 @@ function RailTip({
 			<TooltipTrigger asChild>{children}</TooltipTrigger>
 			<TooltipContent side="right" sideOffset={8}>
 				{label}
+				{shortcut !== undefined && shortcut < 9 && (
+					<ShortcutHint index={shortcut} />
+				)}
 			</TooltipContent>
 		</Tooltip>
 	);
@@ -65,14 +149,18 @@ function RailLink({
 	label,
 	icon: Icon,
 	active,
+	shortcut,
+	showShortcut = false,
 }: {
 	href: string;
 	label: string;
 	icon: LucideIcon;
 	active: boolean;
+	shortcut?: number;
+	showShortcut?: boolean;
 }) {
 	return (
-		<RailTip label={label}>
+		<RailTip label={label} shortcut={shortcut}>
 			<Link
 				href={href}
 				aria-label={label}
@@ -80,6 +168,9 @@ function RailLink({
 				className={railItemClass(active)}
 			>
 				<Icon className="size-[18px]" strokeWidth={1.75} />
+				{showShortcut && shortcut !== undefined && shortcut < 9 && (
+					<ShortcutBadge index={shortcut} />
+				)}
 			</Link>
 		</RailTip>
 	);
@@ -91,10 +182,11 @@ export function AppRail() {
 	const router = useRouter();
 	const { open, setOpen } = useSidebar();
 	const appearance = useAppearanceStore((state) => state.appearance);
-	const agents = useAgentsStore((state) => state.agents);
 	const { user, logout } = useUserStore();
+	const canCreateAgents = !!user && user.role !== "member";
 	const themeMenuItem = useThemeMenuItem();
 	const [aboutOpen, setAboutOpen] = useState(false);
+	const showShortcuts = useModifierHold();
 	const isChat = CHAT_ROUTE.test(pathname);
 
 	const navigateTo = (href: string) => {
@@ -103,12 +195,9 @@ export function AppRail() {
 		});
 	};
 
-	const openConversations = () => {
-		if (isChat) {
-			setOpen(!open);
-			return;
-		}
+	const showConversations = () => {
 		setOpen(true);
+		if (isChat) return;
 		const { tabs, activeThreadId } = useThreadTabsStore.getState();
 		const tab =
 			tabs.find((candidate) => candidate.threadId === activeThreadId) ??
@@ -117,9 +206,61 @@ export function AppRail() {
 			navigateTo(threadTabHref(tab));
 			return;
 		}
-		const agent = agents.find((candidate) => candidate.isDefault) ?? agents.at(0);
-		navigateTo(agent ? `/agents/${agent.id}/chat` : "/agents");
+		void openFirstAgentChat();
 	};
+
+	const openFirstAgentChat = async () => {
+		const store = useAgentsStore.getState();
+		if (!store.isInitialized) await store.fetchAgents().catch(() => undefined);
+		const { agents } = useAgentsStore.getState();
+		const agent = agents.find((candidate) => candidate.isDefault) ?? agents.at(0);
+		if (agent) {
+			navigateTo(`/agents/${agent.id}/chat`);
+			return;
+		}
+		toast.info("No agent to chat with yet", {
+			description: canCreateAgents
+				? "Create an agent to start a conversation."
+				: "Ask a workspace editor to create an agent.",
+			action: canCreateAgents
+				? {
+						label: "Create agent",
+						onClick: () => {
+							navigateTo("/agents/new");
+						},
+					}
+				: undefined,
+		});
+	};
+
+	const openConversations = () => {
+		if (isChat && open) {
+			setOpen(false);
+			return;
+		}
+		showConversations();
+	};
+
+	const onShortcut = useEffectEvent((event: KeyboardEvent) => {
+		const index = shortcutIndex(event);
+		if (index === null) return;
+		if (index === 0) {
+			event.preventDefault();
+			showConversations();
+			return;
+		}
+		const item = navItems.at(index - 1);
+		if (!item) return;
+		event.preventDefault();
+		if (pathname !== item.href) navigateTo(item.href);
+	});
+
+	useEffect(() => {
+		window.addEventListener("keydown", onShortcut);
+		return () => {
+			window.removeEventListener("keydown", onShortcut);
+		};
+	}, []);
 
 	return (
 		<nav
@@ -146,7 +287,10 @@ export function AppRail() {
 				)}
 			</Link>
 
-			<RailTip label={isChat && open ? "Hide conversations" : "Conversations"}>
+			<RailTip
+				label={isChat && open ? "Hide conversations" : "Conversations"}
+				shortcut={0}
+			>
 				<button
 					type="button"
 					aria-label="Conversations"
@@ -155,15 +299,18 @@ export function AppRail() {
 					className={railItemClass(isChat)}
 				>
 					<MessagesSquare className="size-[18px]" strokeWidth={1.75} />
+					{showShortcuts && <ShortcutBadge index={0} />}
 				</button>
 			</RailTip>
-			{navItems.map((item) => (
+			{navItems.map((item, index) => (
 				<RailLink
 					key={item.href}
 					href={item.href}
 					label={item.title}
 					icon={item.icon}
 					active={isNavItemActive(item, pathname)}
+					shortcut={index + 1}
+					showShortcut={showShortcuts}
 				/>
 			))}
 
@@ -202,7 +349,7 @@ export function AppRail() {
 							label: "Profile",
 							icon: <UserRound />,
 							onClick: () => {
-								navigateTo("/settings?tab=profile");
+								navigateTo("/settings?tab=profile&section=information");
 							},
 						},
 						{

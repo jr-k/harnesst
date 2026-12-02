@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HeaderButton } from "@/components/layout/subpage-header";
-import { Input } from "@/components/ui/input";
+import { Activity } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { isApiError } from "@/lib/api/errors";
 import * as observabilityApi from "@/lib/api/resources/observability";
 import type { WorkspaceObservabilitySettings } from "@/types/observability";
+import {
+	SettingsIconTile,
+	SettingsRow,
+	SettingsSection,
+	settingsInputClass,
+	settingsLabelClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 
 interface Props {
 	onForbidden: () => void;
 }
-
-const labelClass =
-	"mb-1.5 block text-[12px] font-semibold text-subtle dark:text-panel-body";
 
 export default function WorkspaceObservability({ onForbidden }: Props) {
 	const [settings, setSettings] =
@@ -42,7 +46,7 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 
 	if (!settings) {
 		return (
-			<div className="h-64 animate-pulse rounded-[10px] border border-border bg-card" />
+			<div className="h-64 animate-pulse rounded-[12px] border border-border bg-card" />
 		);
 	}
 
@@ -108,114 +112,101 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 	};
 
 	return (
-		<div>
-			<div className="mb-1.5 flex items-baseline gap-2.5">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Observability
-				</span>
-				<span className="text-[10.5px] text-meta dark:text-panel-dim">admin</span>
-			</div>
-			<p className="mb-3.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-				Send agent traces, costs and generations to Langfuse.
-			</p>
-			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
-				<div className="space-y-5 px-4 py-4">
-					<div className="flex items-center justify-between gap-4">
-						<div>
-							<div className="text-[13px] font-semibold text-foreground">
-								Langfuse
-							</div>
-							<div className="text-[11.5px] text-meta">
-								{settings.isConfigured
-									? `Configured, public key ending in ${settings.publicKeyLast4}`
-									: "Not configured"}
-							</div>
-						</div>
-						<Switch
-							checked={enabled}
-							disabled={saving}
-							onCheckedChange={(checked) => {
-								void toggleEnabled(checked);
+		<SettingsSection title="Langfuse">
+			<SettingsRow
+				icon={
+					<SettingsIconTile>
+						<Activity className="size-4" />
+					</SettingsIconTile>
+				}
+				title="Send traces to Langfuse"
+				description={
+					settings.isConfigured
+						? `Configured, public key ending in ${settings.publicKeyLast4}`
+						: "Not configured"
+				}
+				control={
+					<Switch
+						aria-label="Send traces to Langfuse"
+						checked={enabled}
+						disabled={saving}
+						onCheckedChange={(checked) => {
+							void toggleEnabled(checked);
+						}}
+					/>
+				}
+			/>
+			{enabled && (
+				<div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
+					<label className="block sm:col-span-2">
+						<span className={settingsLabelClass}>Base URL</span>
+						<input
+							type="url"
+							value={baseUrl}
+							onChange={(event) => {
+								setBaseUrl(event.target.value);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-foreground"
+							className={settingsInputClass}
 						/>
-					</div>
-					{enabled && (
-						<>
-							<label className="block">
-								<span className={labelClass}>Base URL</span>
-								<Input
-									type="url"
-									value={baseUrl}
-									onChange={(event) => {
-										setBaseUrl(event.target.value);
-									}}
-								/>
-							</label>
-							<div className="grid gap-4 sm:grid-cols-2">
-								<label className="block">
-									<span className={labelClass}>Public key</span>
-									<Input
-										type="password"
-										value={publicKey}
-										onChange={(event) => {
-											setPublicKey(event.target.value);
-										}}
-										placeholder={
-											settings.isConfigured
-												? "Leave blank to keep current"
-												: ""
-										}
-									/>
-								</label>
-								<label className="block">
-									<span className={labelClass}>Secret key</span>
-									<Input
-										type="password"
-										value={secretKey}
-										onChange={(event) => {
-											setSecretKey(event.target.value);
-										}}
-										placeholder={
-											settings.isConfigured
-												? "Leave blank to keep current"
-												: ""
-										}
-									/>
-								</label>
-							</div>
-							<label className="block max-w-[180px]">
-								<span className={labelClass}>Timeout in seconds</span>
-								<Input
-									type="number"
-									min={1}
-									max={120}
-									value={timeout}
-									onChange={(event) => {
-										setTimeoutValue(Number(event.target.value));
-									}}
-								/>
-							</label>
-						</>
-					)}
+					</label>
+					<label className="block">
+						<span className={settingsLabelClass}>Public key</span>
+						<input
+							type="password"
+							value={publicKey}
+							onChange={(event) => {
+								setPublicKey(event.target.value);
+							}}
+							placeholder={settings.isConfigured ? "Leave blank to keep current" : ""}
+							className={settingsInputClass}
+						/>
+					</label>
+					<label className="block">
+						<span className={settingsLabelClass}>Secret key</span>
+						<input
+							type="password"
+							value={secretKey}
+							onChange={(event) => {
+								setSecretKey(event.target.value);
+							}}
+							placeholder={settings.isConfigured ? "Leave blank to keep current" : ""}
+							className={settingsInputClass}
+						/>
+					</label>
+					<label className="block">
+						<span className={settingsLabelClass}>Timeout in seconds</span>
+						<input
+							type="number"
+							min={1}
+							max={120}
+							value={timeout}
+							onChange={(event) => {
+								setTimeoutValue(Number(event.target.value));
+							}}
+							className={`max-w-[140px] ${settingsInputClass}`}
+						/>
+					</label>
 				</div>
-				{enabled && (
-					<div className="flex items-center gap-3 border-t border-hairline px-4 py-3">
-						<HeaderButton
-							accent
+			)}
+			{(enabled || status) && (
+				<div className="flex flex-wrap items-center gap-2 px-4 py-3">
+					<span className="min-w-0 flex-1 text-[12px] text-subtle dark:text-panel-body">
+						{status}
+					</span>
+					{enabled && (
+						<button
+							type="button"
 							disabled={saving}
 							onClick={() => {
 								void save();
 							}}
+							className={settingsPrimaryButtonClass}
 						>
 							{saving ? "Saving…" : "Save changes"}
-						</HeaderButton>
-						{status && (
-							<span className="text-[12px] text-subtle">{status}</span>
-						)}
-					</div>
-				)}
-			</div>
-		</div>
+						</button>
+					)}
+				</div>
+			)}
+		</SettingsSection>
 	);
 }

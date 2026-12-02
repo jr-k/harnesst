@@ -2,108 +2,94 @@
 
 import { useSyncExternalStore } from "react";
 
-const RESPONSE_SOUND_KEY = "harnesst:play-response-sound";
-const CONFIRM_EXTERNAL_LINKS_KEY = "harnesst:confirm-external-links";
-const responseSoundListeners = new Set<() => void>();
-const externalLinksListeners = new Set<() => void>();
-let responseSoundFallback = true;
-let externalLinksFallback = true;
-
-function readPreference(key: string, fallback: boolean): boolean {
-	if (typeof window === "undefined") return fallback;
-	try {
-		const value = window.localStorage.getItem(key);
-		return value === null ? fallback : value !== "false";
-	} catch {
-		return fallback;
-	}
-}
-
-function readResponseSoundPreference(): boolean {
-	responseSoundFallback = readPreference(RESPONSE_SOUND_KEY, responseSoundFallback);
-	return responseSoundFallback;
-}
-
-function readConfirmExternalLinksPreference(): boolean {
-	externalLinksFallback = readPreference(
-		CONFIRM_EXTERNAL_LINKS_KEY,
-		externalLinksFallback,
-	);
-	return externalLinksFallback;
-}
-
-function subscribeToPreference(
+/**
+ * A preference saved in this browser's localStorage, readable from React and
+ * from plain code, and kept in sync across tabs.
+ */
+function createPreference<T extends string | boolean>(
 	key: string,
-	listeners: Set<() => void>,
-	listener: () => void,
-): () => void {
-	listeners.add(listener);
-	const handleStorage = (event: StorageEvent) => {
-		if (event.key === null || event.key === key) listener();
+	defaultValue: T,
+	parse: (raw: string) => T | null,
+) {
+	const listeners = new Set<() => void>();
+	let fallback = defaultValue;
+
+	const read = (): T => {
+		if (typeof window === "undefined") return fallback;
+		try {
+			const raw = window.localStorage.getItem(key);
+			fallback = raw === null ? fallback : (parse(raw) ?? defaultValue);
+		} catch {
+			// Keep the in-memory preference when storage is unavailable.
+		}
+		return fallback;
 	};
-	window.addEventListener("storage", handleStorage);
-	return () => {
-		listeners.delete(listener);
-		window.removeEventListener("storage", handleStorage);
+
+	const subscribe = (listener: () => void) => {
+		listeners.add(listener);
+		const handleStorage = (event: StorageEvent) => {
+			if (event.key === null || event.key === key) listener();
+		};
+		window.addEventListener("storage", handleStorage);
+		return () => {
+			listeners.delete(listener);
+			window.removeEventListener("storage", handleStorage);
+		};
 	};
+
+	const write = (value: T) => {
+		fallback = value;
+		try {
+			window.localStorage.setItem(key, String(value));
+		} catch {
+			// Keep the in-memory preference when storage is unavailable.
+		}
+		listeners.forEach((listener) => {
+			listener();
+		});
+	};
+
+	const useValue = (): T =>
+		useSyncExternalStore(subscribe, read, () => defaultValue);
+
+	return { read, write, useValue };
 }
 
-function subscribeToResponseSound(listener: () => void): () => void {
-	return subscribeToPreference(
-		RESPONSE_SOUND_KEY,
-		responseSoundListeners,
-		listener,
-	);
-}
+const parseBoolean = (raw: string) => raw !== "false";
 
-function subscribeToExternalLinks(listener: () => void): () => void {
-	return subscribeToPreference(
-		CONFIRM_EXTERNAL_LINKS_KEY,
-		externalLinksListeners,
-		listener,
-	);
-}
+const responseSound = createPreference(
+	"harnesst:play-response-sound",
+	true,
+	parseBoolean,
+);
+const confirmExternalLinks = createPreference(
+	"harnesst:confirm-external-links",
+	true,
+	parseBoolean,
+);
+const agentStepsExpanded = createPreference(
+	"harnesst:agent-steps-expanded",
+	true,
+	parseBoolean,
+);
 
-export function useResponseSoundEnabled(): boolean {
-	return useSyncExternalStore(
-		subscribeToResponseSound,
-		readResponseSoundPreference,
-		() => true,
-	);
-}
+export type SendShortcut = "enter" | "mod-enter";
 
-export function useConfirmExternalLinks(): boolean {
-	return useSyncExternalStore(
-		subscribeToExternalLinks,
-		readConfirmExternalLinksPreference,
-		() => true,
-	);
-}
+const sendShortcut = createPreference<SendShortcut>(
+	"harnesst:send-shortcut",
+	"enter",
+	(raw) => (raw === "enter" || raw === "mod-enter" ? raw : null),
+);
 
-export function isResponseSoundEnabled(): boolean {
-	return readResponseSoundPreference();
-}
+export const useResponseSoundEnabled = responseSound.useValue;
+export const isResponseSoundEnabled = responseSound.read;
+export const setResponseSoundEnabled = responseSound.write;
 
-export function setResponseSoundEnabled(enabled: boolean): void {
-	responseSoundFallback = enabled;
-	try {
-		window.localStorage.setItem(RESPONSE_SOUND_KEY, String(enabled));
-	} catch {
-		// Keep the in-memory preference when storage is unavailable.
-	}
-	responseSoundListeners.forEach((listener) => {
-		listener();
-	});
-}
+export const useConfirmExternalLinks = confirmExternalLinks.useValue;
+export const setConfirmExternalLinks = confirmExternalLinks.write;
 
-export function setConfirmExternalLinks(enabled: boolean): void {
-	externalLinksFallback = enabled;
-	try {
-		window.localStorage.setItem(CONFIRM_EXTERNAL_LINKS_KEY, String(enabled));
-	} catch {
-		// Keep the in-memory preference when storage is unavailable.
-	}
-	externalLinksListeners.forEach((listener) => {
-		listener();
-	});
-}
+export const useAgentStepsExpanded = agentStepsExpanded.useValue;
+export const setAgentStepsExpanded = agentStepsExpanded.write;
+
+export const useSendShortcut = sendShortcut.useValue;
+export const setSendShortcut = sendShortcut.write;

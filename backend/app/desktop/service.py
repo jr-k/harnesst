@@ -1,12 +1,18 @@
+from uuid import UUID
+
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agents.mcp_servers.service import AgentMCPServerService
 from app.auth.service import AuthService
 from app.database import get_db
 from app.desktop.settings import desktop_settings
+from app.mcp.servers.models import HARNESST_MANAGED_BY
+from app.mcp.servers.service import MCPServerService
 from app.model_providers.service import ModelService
 from app.users.models import UserDB
 from app.users.repository import UserRepository
+from app.workspaces.service import WorkspaceService
 
 
 class DesktopService:
@@ -30,10 +36,23 @@ class DesktopService:
             )
         else:
             await self.auth.hydrate_default_workspace(owner)
+        for workspace in await WorkspaceService(self.db).list_for_user(owner.id):
+            await self._retire_harnesst_servers(workspace.id)
         user, token = self.auth.build_jwt_for_user(owner, remember_me=True)
         models = ModelService(self.db, user.active_workspace_id, user.id)
         needs_model_setup = not await models.list_available()
         return user, token, needs_model_setup
+
+    async def _retire_harnesst_servers(self, workspace_id: UUID) -> None:
+        """Every desktop run carries the Harnesst server built in
+        (`app/desktop/builtin_mcp.py`): a workspace row for it, such as the
+        one agents created before were bound to, would be a second,
+        configurable copy."""
+        servers = MCPServerService(self.db, workspace_id)
+        bindings = AgentMCPServerService(self.db, workspace_id)
+        for server in await servers.list_harnesst():
+            await bindings.detach_server(server.id)
+            await servers.delete(server.id, _managed_by=HARNESST_MANAGED_BY)
 
 
 def get_desktop_service(db: AsyncSession = Depends(get_db)) -> DesktopService:

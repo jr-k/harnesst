@@ -1,21 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KeyRound, LogIn, ShieldCheck } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { HeaderButton } from "@/components/layout/subpage-header";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
-import { Input } from "@/components/ui/input";
 import * as authApi from "@/lib/api/resources/auth";
 import { isApiError } from "@/lib/api/errors";
 import { useUserStore } from "@/stores/user-store";
 import type { WorkspaceAuthenticationSettings } from "@/types/auth";
+import {
+	SettingsIconTile,
+	SettingsRow,
+	SettingsSection,
+	settingsDangerButtonClass,
+	settingsInputClass,
+	settingsLabelClass,
+	settingsPrimaryButtonClass,
+} from "./settings-ui";
 
 interface Props {
 	onForbidden: () => void;
 }
-
-const labelClass =
-	"mb-1.5 block text-[12px] font-semibold text-subtle dark:text-panel-body";
 
 export default function WorkspaceAuthentication({ onForbidden }: Props) {
 	const confirmDialog = useConfirmDialog();
@@ -46,7 +51,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 
 	if (!settings) {
 		return (
-			<div className="h-64 animate-pulse rounded-[10px] border border-border bg-card" />
+			<div className="h-64 animate-pulse rounded-[12px] border border-border bg-card" />
 		);
 	}
 
@@ -177,27 +182,16 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 
 	return (
 		<div>
-			<div className="mb-1.5 flex items-baseline gap-2.5">
-				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Authentication
-				</span>
-				<span className="text-[10.5px] text-meta dark:text-panel-dim">admin</span>
-			</div>
-			<p className="mb-3.5 max-w-[620px] text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-				Configure sign-in methods and security requirements for this workspace.
-			</p>
-			<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
-				<div className="space-y-5 px-4 py-4">
-					<div className="flex items-center justify-between gap-4">
-						<div>
-							<div className="text-[13px] font-semibold text-foreground">
-								Enforce 2FA for all users
-							</div>
-							<div className="max-w-[560px] text-[11.5px] text-meta">
-								Users without 2FA must configure an authenticator before
-								they can access this workspace.
-							</div>
-						</div>
+			<SettingsSection title="Security">
+				<SettingsRow
+					icon={
+						<SettingsIconTile>
+							<ShieldCheck className="size-4" />
+						</SettingsIconTile>
+					}
+					title="Require two-factor authentication"
+					description="Members without an authenticator app must set one up before they can use this workspace."
+					control={
 						<Switch
 							aria-label="Enforce 2FA for all users"
 							checked={enforceTwoFactor}
@@ -205,21 +199,28 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 							onCheckedChange={(checked) => {
 								void toggleTwoFactorEnforcement(checked);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-foreground"
 						/>
-					</div>
-					<div className="border-t border-hairline" />
-					<div className="flex items-center justify-between gap-4">
-						<div>
-							<div className="text-[13px] font-semibold text-foreground">
-								Google OAuth
-							</div>
-							<div className="text-[11.5px] text-meta">
-								{settings.isConfigured
-									? `Configured, client ID ending in ${settings.clientIdLast4}`
-									: "Not configured"}
-							</div>
-						</div>
+					}
+				/>
+			</SettingsSection>
+
+			<SettingsSection
+				title="Sign-in methods"
+				description="Password sign-in is always available unless Google-only authentication is on."
+			>
+				<SettingsRow
+					icon={
+						<SettingsIconTile>
+							<LogIn className="size-4" />
+						</SettingsIconTile>
+					}
+					title="Google"
+					description={
+						settings.isConfigured
+							? `Configured, client ID ending in ${settings.clientIdLast4}`
+							: "Not configured"
+					}
+					control={
 						<Switch
 							aria-label="Enable Google authentication"
 							checked={enabled}
@@ -227,69 +228,71 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 							onCheckedChange={(checked) => {
 								void toggleEnabled(checked);
 							}}
-							className="cursor-pointer data-[state=checked]:bg-foreground"
 						/>
+					}
+				/>
+				{enabled && (
+					<div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
+						<label className="block">
+							<span className={settingsLabelClass}>Client ID</span>
+							<input
+								value={clientId}
+								onChange={(event) => {
+									setClientId(event.target.value);
+								}}
+								placeholder={
+									settings.isConfigured ? "Leave blank to keep current" : ""
+								}
+								className={settingsInputClass}
+							/>
+						</label>
+						<label className="block">
+							<span className={settingsLabelClass}>Client secret</span>
+							<input
+								type="password"
+								value={clientSecret}
+								onChange={(event) => {
+									setClientSecret(event.target.value);
+								}}
+								placeholder={
+									settings.isConfigured ? "Leave blank to keep current" : ""
+								}
+								className={settingsInputClass}
+							/>
+						</label>
+						<label className="block sm:col-span-2">
+							<span className={settingsLabelClass}>Authorized redirect URI</span>
+							<input
+								readOnly
+								value={settings.callbackUrl}
+								className={`font-mono text-[12px] ${settingsInputClass}`}
+							/>
+						</label>
 					</div>
-					{enabled && (
-						<>
-							<label className="block">
-								<span className={labelClass}>Client ID</span>
-								<Input
-									value={clientId}
-									onChange={(event) => {
-										setClientId(event.target.value);
-									}}
-									placeholder={
-										settings.isConfigured
-											? "Leave blank to keep current"
-											: ""
-									}
-								/>
-							</label>
-							<label className="block">
-								<span className={labelClass}>Client secret</span>
-								<Input
-									type="password"
-									value={clientSecret}
-									onChange={(event) => {
-										setClientSecret(event.target.value);
-									}}
-									placeholder={
-										settings.isConfigured
-											? "Leave blank to keep current"
-											: ""
-									}
-								/>
-							</label>
-							<label className="block">
-								<span className={labelClass}>Authorized redirect URI</span>
-								<Input
-									readOnly
-									value={settings.callbackUrl}
-									className="font-mono"
-								/>
-							</label>
-							<div className="flex items-center justify-between gap-4 border-t border-hairline pt-4">
-								<div>
-									<div className="text-[13px] font-semibold text-foreground">
-										Google-only authentication
-									</div>
-									<div className="text-[11.5px] text-meta">
-										Disable password sign-in and invite acceptance.
-									</div>
-								</div>
-								<Switch
-									aria-label="Require Google-only authentication"
-									checked={exclusive}
-									onCheckedChange={setExclusive}
-									className="cursor-pointer data-[state=checked]:bg-foreground"
-								/>
-							</div>
-						</>
-					)}
-				</div>
-				{(enabled || settings.isConfigured || enforceTwoFactor || status) && (
-					<div className="flex items-center gap-3 border-t border-hairline px-4 py-3">
+				)}
+				{enabled && (
+					<SettingsRow
+						icon={
+							<SettingsIconTile>
+								<KeyRound className="size-4" />
+							</SettingsIconTile>
+						}
+						title="Google-only authentication"
+						description="Turns off password sign-in and invite acceptance by password."
+						control={
+							<Switch
+								aria-label="Require Google-only authentication"
+								checked={exclusive}
+								onCheckedChange={setExclusive}
+							/>
+						}
+					/>
+				)}
+				{(enabled || settings.isConfigured) && (
+					<div className="flex flex-wrap items-center gap-2 px-4 py-3">
+						<span className="min-w-0 flex-1 text-[12px] text-subtle dark:text-panel-body">
+							{status}
+						</span>
 						{settings.isConfigured && (
 							<button
 								type="button"
@@ -297,28 +300,29 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 								onClick={() => {
 									void removeCredentials();
 								}}
-								className="cursor-pointer text-[12px] font-semibold text-destructive hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+								className={settingsDangerButtonClass}
 							>
 								Remove credentials
 							</button>
 						)}
 						{enabled && (
-							<HeaderButton
-								accent
+							<button
+								type="button"
 								disabled={saving}
 								onClick={() => {
 									void save();
 								}}
+								className={settingsPrimaryButtonClass}
 							>
 								{saving ? "Saving…" : "Save changes"}
-							</HeaderButton>
-						)}
-						{status && (
-							<span className="text-[12px] text-subtle">{status}</span>
+							</button>
 						)}
 					</div>
 				)}
-			</div>
+			</SettingsSection>
+			{status && !enabled && !settings.isConfigured && (
+				<p className="mt-3 text-[12px] text-subtle dark:text-panel-body">{status}</p>
+			)}
 		</div>
 	);
 }

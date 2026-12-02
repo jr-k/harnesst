@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { ThreadCost } from "@/lib/api/resources/thread-costs";
+import type { ModelCredentialSource } from "@/types/models";
 
 /** The project a conversation lives in (or will be created in). */
 export interface ChatHeaderProject {
@@ -19,6 +20,10 @@ interface ChatHeaderState {
   agentColor: string | null;
   agentImageRevision: string | null;
   modelId: string | null;
+  /** The thread's owner: only they see the quota of their own subscription. */
+  ownerId: string | null;
+  /** The thread's billing choice; null = the subscription when it serves. */
+  credentialSource: ModelCredentialSource | null;
   /** Set for trigger-fired threads: the trigger's id, name and firing time. */
   triggerId: string | null;
   triggerName: string | null;
@@ -41,6 +46,8 @@ interface ChatHeaderState {
     agentColor?: string | null;
     agentImageRevision?: string | null;
     modelId: string | null;
+    ownerId?: string | null;
+    credentialSource?: ModelCredentialSource | null;
     triggerId?: string | null;
     triggerName?: string | null;
     triggerRunAt?: string | null;
@@ -55,6 +62,8 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
   agentColor: null,
   agentImageRevision: null,
   modelId: null,
+  ownerId: null,
+  credentialSource: null,
   triggerId: null,
   triggerName: null,
   triggerRunAt: null,
@@ -79,6 +88,8 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
       agentId: null,
       agentColor: null,
       agentImageRevision: null,
+      ownerId: null,
+      credentialSource: null,
       triggerId: null,
       triggerName: null,
       triggerRunAt: null,
@@ -93,6 +104,8 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
       agentColor: null,
       agentImageRevision: null,
       modelId: null,
+      ownerId: null,
+      credentialSource: null,
       triggerId: null,
       triggerName: null,
       triggerRunAt: null,

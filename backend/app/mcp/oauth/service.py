@@ -63,6 +63,10 @@ def resource_url() -> str:
     return f"{issuer_url()}/mcp"
 
 
+def icon_url() -> str:
+    return f"{issuer_url()}/logo.svg"
+
+
 class HarnesstAuthorizationCode(AuthorizationCode):
     request_id: UUID
     user_id: UUID

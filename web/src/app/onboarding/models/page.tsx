@@ -1,8 +1,13 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Check, CreditCard, KeyRound, Loader2, type LucideIcon } from "lucide-react";
 import { ModelSubscriptions } from "@/app/(protected)/settings/model-subscriptions";
+import {
+	SettingsGroup,
+	SettingsIconTile,
+	SettingsSection,
+} from "@/app/(protected)/settings/settings-ui";
 import WorkspaceModels from "@/app/(protected)/settings/workspace-models";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { SupervisionPageFrame } from "@/components/layout/supervision-page-frame";
@@ -15,9 +20,24 @@ import type { ModelSubscription } from "@/types/models";
 
 type Billing = "key" | "subscription";
 
-const BILLING_OPTIONS: { key: Billing; label: string }[] = [
-	{ key: "key", label: "API key" },
-	{ key: "subscription", label: "Subscription" },
+const BILLING_OPTIONS: {
+	key: Billing;
+	label: string;
+	description: string;
+	icon: LucideIcon;
+}[] = [
+	{
+		key: "key",
+		label: "API key",
+		description: "Pay a provider per token, or point to an Ollama endpoint.",
+		icon: KeyRound,
+	},
+	{
+		key: "subscription",
+		label: "Subscription",
+		description: "Sign in with your own Claude or ChatGPT plan.",
+		icon: CreditCard,
+	},
 ];
 
 /**
@@ -71,46 +91,68 @@ function ModelSetup({
 
 	return (
 		<>
-			<div
-				role="radiogroup"
-				aria-label="How models are paid"
-				className="relative grid h-9 w-full grid-cols-2 rounded-full bg-black/[0.045] p-0.5 dark:bg-white/[0.06]"
-			>
-				<span
-					aria-hidden
-					className={cn(
-						"pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-transform duration-200 ease-out dark:bg-white/[0.12] dark:shadow-none",
-						billing === "subscription" && "translate-x-full",
-					)}
-				/>
-				{BILLING_OPTIONS.map((option) => (
-					<button
-						key={option.key}
-						type="button"
-						role="radio"
-						aria-checked={billing === option.key}
-						onClick={() => {
-							onBillingChange(option.key);
-						}}
-						className={cn(
-							"relative flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-							billing === option.key
-								? "text-foreground"
-								: "text-subtle hover:text-foreground dark:text-panel-body",
-						)}
-					>
-						{option.label}
-					</button>
-				))}
-			</div>
+			<SettingsSection title="How you pay" bare className="mb-6">
+				<SettingsGroup>
+					<div role="radiogroup" aria-label="How models are paid">
+						{BILLING_OPTIONS.map((option) => {
+							const Icon = option.icon;
+							const active = billing === option.key;
+							return (
+								<button
+									key={option.key}
+									type="button"
+									role="radio"
+									aria-checked={active}
+									onClick={() => {
+										onBillingChange(option.key);
+									}}
+									className={cn(
+										"flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors [&+&]:border-t [&+&]:border-hairline dark:[&+&]:border-white/[0.06]",
+										active
+											? "bg-hover/70 dark:bg-white/[0.05]"
+											: "hover:bg-hover/40 dark:hover:bg-white/[0.025]",
+									)}
+								>
+									<SettingsIconTile>
+										<Icon className="size-4" />
+									</SettingsIconTile>
+									<span className="min-w-0 flex-1">
+										<span className="block text-[13.5px] font-medium text-foreground">
+											{option.label}
+										</span>
+										<span className="mt-0.5 block text-[12.5px] leading-[1.45] text-subtle dark:text-panel-body">
+											{option.description}
+										</span>
+									</span>
+									<span
+										aria-hidden
+										className={cn(
+											"flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors",
+											active
+												? "border-foreground bg-foreground text-background"
+												: "border-input dark:border-white/20",
+										)}
+									>
+										{active && <Check className="size-3" strokeWidth={3} />}
+									</span>
+								</button>
+							);
+						})}
+					</div>
+				</SettingsGroup>
+			</SettingsSection>
 
 			{billing === "subscription" && (
-				<div>
-					<p className="mb-3 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-						{isDesktop
-							? "Sign in with your Claude or ChatGPT plan. Its models are enabled for you right away, and you can fine-tune them below."
-							: "Sign in with your Claude or ChatGPT plan. It runs your own conversations and triggers, and its models are enabled right away. Other members use the workspace API key or connect their own plan from their profile."}
-					</p>
+				<SettingsSection
+					title="Your plan"
+					description={
+						isDesktop
+							? "Its models are enabled for you right away, and you can fine-tune them below."
+							: "It runs your own conversations and triggers, and its models are enabled right away. Other members use the workspace API key or connect their own plan from their profile."
+					}
+					bare
+					className="mb-6"
+				>
 					<ModelSubscriptions
 						onConnected={(subscription) => {
 							void handleConnected(subscription);
@@ -122,7 +164,7 @@ function ModelSetup({
 							Enabling the models of your plan…
 						</p>
 					)}
-				</div>
+				</SettingsSection>
 			)}
 
 			<WorkspaceModels
@@ -130,6 +172,8 @@ function ModelSetup({
 				showSyncControl={false}
 				onForbidden={onForbidden}
 				reloadKey={reloadKey}
+				showQuickModel={false}
+				providersFirst
 			/>
 		</>
 	);
@@ -150,7 +194,7 @@ export default function ModelOnboardingPage() {
 			<AuthShell
 				wide
 				title="Connect an LLM"
-				description="Pay for tokens with a provider API key or an Ollama endpoint, or sign in with your own Claude or ChatGPT subscription. Then choose which models your workspace can use. Credentials are encrypted before they are stored."
+				description="Choose how you pay, connect a provider, then pick the models your workspace can use. Credentials are encrypted before they are stored."
 				footer={
 					billing === "key" ? (
 						<>
@@ -187,7 +231,7 @@ export default function ModelOnboardingPage() {
 					disabled={isContinuing}
 					aria-busy={isContinuing}
 					onClick={continueToAgents}
-					className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-md bg-foreground p-3.5 text-center text-[15px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
+					className="mt-2 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-foreground text-center text-[14px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
 				>
 					{isContinuing && (
 						<Loader2 className="size-4 animate-spin" aria-hidden="true" />

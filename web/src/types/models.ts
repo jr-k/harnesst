@@ -82,6 +82,24 @@ export interface ModelSubscription {
 	connectedAt: string | null;
 }
 
+// One rolling usage limit of a subscription plan (5-hour, weekly...).
+export interface SubscriptionQuotaWindow {
+	label: string;
+	// 0 to 100.
+	usedPercent: number;
+	resetsAt: string | null;
+}
+
+// GET /model-providers/subscriptions/{provider}/usage.
+export interface SubscriptionUsage {
+	provider: SubscriptionProvider;
+	planType: string | null;
+	// False when the provider could not be asked or did not answer.
+	available: boolean;
+	limitReached: boolean;
+	windows: SubscriptionQuotaWindow[];
+}
+
 export interface DeviceLogin {
 	userCode: string;
 	verificationUrl: string;
