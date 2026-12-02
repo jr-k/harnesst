@@ -31,6 +31,33 @@ mac:
   # full-bleed resources/icon.png.
   icon: resources/icon-mac.png
   category: public.app-category.productivity
+  # macOS privacy attributes the shell commands of the Computer MCP server to
+  # the app: a protected resource without a usage description here (and, under
+  # the hardened runtime, an entitlement in entitlements.mac.plist) is denied
+  # without a prompt. Full Disk Access, Accessibility and Screen Recording have
+  # no key: the user grants them in System Settings.
+  extendInfo:
+    NSLocalNetworkUsageDescription: Harnesst agents run commands and connect to servers on your local network when you ask them to.
+    NSDesktopFolderUsageDescription: Harnesst agents read and write files in your Desktop folder when you ask them to.
+    NSDocumentsFolderUsageDescription: Harnesst agents read and write files in your Documents folder when you ask them to.
+    NSDownloadsFolderUsageDescription: Harnesst agents read and write files in your Downloads folder when you ask them to.
+    NSNetworkVolumesUsageDescription: Harnesst agents read and write files on network volumes when you ask them to.
+    NSRemovableVolumesUsageDescription: Harnesst agents read and write files on removable volumes when you ask them to.
+    NSFileProviderDomainUsageDescription: Harnesst agents read and write files in iCloud Drive and other cloud storage folders when you ask them to.
+    NSAppleEventsUsageDescription: Harnesst agents control other apps through scripts when you ask them to.
+    NSSystemAdministrationUsageDescription: Harnesst agents run commands that change system settings when you ask them to.
+    NSCameraUsageDescription: Harnesst agents use the camera when you ask them to.
+    NSMicrophoneUsageDescription: Harnesst agents use the microphone when you ask them to.
+    NSSpeechRecognitionUsageDescription: Harnesst agents transcribe speech when you ask them to.
+    NSContactsUsageDescription: Harnesst agents read and update your contacts when you ask them to.
+    NSCalendarsUsageDescription: Harnesst agents read and update your calendars when you ask them to.
+    NSCalendarsFullAccessUsageDescription: Harnesst agents read and update your calendars when you ask them to.
+    NSRemindersUsageDescription: Harnesst agents read and update your reminders when you ask them to.
+    NSRemindersFullAccessUsageDescription: Harnesst agents read and update your reminders when you ask them to.
+    NSPhotoLibraryUsageDescription: Harnesst agents read and add photos in your library when you ask them to.
+    NSLocationUsageDescription: Harnesst agents use your location when you ask them to.
+    NSLocationWhenInUseUsageDescription: Harnesst agents use your location when you ask them to.
+    NSBluetoothAlwaysUsageDescription: Harnesst agents connect to Bluetooth devices when you ask them to.
   target:
     - dmg
     - zip
