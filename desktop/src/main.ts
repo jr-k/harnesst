@@ -59,14 +59,15 @@ function showLauncher(): BrowserWindow {
 		return launcher;
 	}
 	launcher = new BrowserWindow({
-		width: 520,
-		height: 660,
-		resizable: false,
+		width: 920,
+		height: 620,
+		minWidth: 560,
+		minHeight: 560,
 		maximizable: false,
 		fullscreenable: false,
 		title: "Harnesst",
 		icon: windowIcon,
-		backgroundColor: nativeTheme.shouldUseDarkColors ? "#14130e" : "#faf6ee",
+		backgroundColor: nativeTheme.shouldUseDarkColors ? "#0c0c0c" : "#eeeeec",
 		show: false,
 		webPreferences: {
 			preload: preloadPath,
@@ -100,7 +101,7 @@ function createAppWindow(mode: Mode): BrowserWindow {
 		minHeight: 600,
 		title: "Harnesst",
 		icon: windowIcon,
-		backgroundColor: nativeTheme.shouldUseDarkColors ? "#14130e" : "#ffffff",
+		backgroundColor: nativeTheme.shouldUseDarkColors ? "#0c0c0c" : "#eeeeec",
 		show: false,
 		webPreferences: {
 			partition: `persist:${mode}`,

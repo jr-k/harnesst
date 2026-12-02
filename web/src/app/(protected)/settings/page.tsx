@@ -1,14 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
 	BookOpenText,
 	Building2,
 	UserRound,
 	Check,
 	Copy,
+	Info,
 	Plus,
 	Trash2,
+	X,
 } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -206,6 +209,76 @@ const PAGE_COPY: Record<string, { title: string; description?: string }> = {
 		description: "The name, logo and Android notification badge every member sees.",
 	},
 };
+
+const NOTICE_PROVIDER_NAMES: Partial<Record<string, string>> = {
+	openai: "OpenAI",
+	anthropic: "Anthropic",
+	chatgpt: "ChatGPT",
+	claude: "Claude",
+};
+
+/** Only same-origin paths: the param comes from the URL. */
+function safeReturnPath(value: string): string | null {
+	return value.startsWith("/") && !value.startsWith("//") && !value.startsWith("/\\")
+		? value
+		: null;
+}
+
+/** Why the user was sent here from a conversation, with the way back. */
+function ConfigurationNotice({
+	notice,
+	visible,
+}: {
+	notice: "add-api-key" | "connect-subscription";
+	visible: boolean;
+}) {
+	const [noticeParam, setNotice] = useQueryParamState("notice");
+	const [returnToParam, setReturnTo] = useQueryParamState("returnTo");
+	const [providerParam] = useQueryParamState(
+		notice === "add-api-key" ? "provider" : "subscription",
+	);
+	// The models page rewrites `provider` as the admin browses providers.
+	const [target] = useState(() => NOTICE_PROVIDER_NAMES[providerParam] ?? null);
+	if (!visible || noticeParam !== notice || !target) return null;
+	const returnTo = safeReturnPath(returnToParam);
+	const text =
+		notice === "add-api-key"
+			? `Add an ${target} API key below so conversations can be billed to the workspace.`
+			: `Connect your ${target} subscription below so your conversations can be billed to your own plan.`;
+	return (
+		<div
+			role="status"
+			className="mb-5 flex items-start gap-2.5 rounded-[10px] bg-hover px-3.5 py-2.5 text-[12.5px] font-medium text-subtle dark:bg-white/[0.05] dark:text-panel-body"
+		>
+			<Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+			<p className="min-w-0 flex-1 text-pretty">
+				{text}
+				{returnTo && (
+					<>
+						{" "}
+						<Link
+							href={returnTo}
+							className="whitespace-nowrap text-foreground underline underline-offset-2"
+						>
+							Back to the conversation
+						</Link>
+					</>
+				)}
+			</p>
+			<button
+				type="button"
+				aria-label="Dismiss"
+				onClick={() => {
+					setNotice("");
+					setReturnTo("");
+				}}
+				className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta transition-colors hover:text-foreground dark:text-panel-dim"
+			>
+				<X className="size-3.5" />
+			</button>
+		</div>
+	);
+}
 
 export default function SettingsPage() {
 	const confirmDialog = useConfirmDialog();
@@ -436,6 +509,15 @@ export default function SettingsPage() {
 								/>
 							</div>
 						)}
+
+						<ConfigurationNotice
+							notice="add-api-key"
+							visible={showWorkspace("models")}
+						/>
+						<ConfigurationNotice
+							notice="connect-subscription"
+							visible={showSection("connected-accounts")}
+						/>
 
 						{pageCopy && (
 							<SettingsPageHeader

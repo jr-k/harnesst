@@ -137,19 +137,29 @@ const CREDENTIAL_SOURCE_OPTIONS: {
 ];
 
 // Two-way switch picking which credential pays for the conversation's
-// tokens. Inside the mobile options sheet it becomes a labelled row.
+// tokens. Inside the mobile options sheet it becomes a labelled row. A
+// credential the user does not have stays clickable, greyed out: picking it
+// leads to where it is configured.
 const CredentialSourceSwitch = ({
 	value,
+	available,
+	providerName,
 	subscriptionName,
+	canConfigureApiKey,
 	disabled,
 	pending,
 	onChange,
+	onConfigure,
 }: {
 	value: ModelCredentialSource;
+	available: ModelCredentialSource[];
+	providerName: string;
 	subscriptionName: string;
+	canConfigureApiKey: boolean;
 	disabled: boolean;
 	pending: boolean;
 	onChange: (source: ModelCredentialSource) => void;
+	onConfigure: (source: ModelCredentialSource) => void;
 }) => {
 	const selectedIndex = CREDENTIAL_SOURCE_OPTIONS.findIndex(
 		(option) => option.value === value,
@@ -183,8 +193,14 @@ const CredentialSourceSwitch = ({
 				{CREDENTIAL_SOURCE_OPTIONS.map((option) => {
 					const Icon = option.icon;
 					const checked = option.value === value;
-					const hint =
-						option.value === "api_key"
+					const unavailable = !available.includes(option.value);
+					const hint = unavailable
+						? option.value === "api_key"
+							? canConfigureApiKey
+								? `The workspace has no ${providerName} API key. Add one in the workspace settings.`
+								: `The workspace has no ${providerName} API key. Ask a workspace admin to add one.`
+							: `You have not connected a ${subscriptionName} subscription. Connect it in your account settings.`
+						: option.value === "api_key"
 							? "Tokens are billed to the workspace API key."
 							: `Tokens are billed to your ${subscriptionName} subscription.`;
 					return (
@@ -197,16 +213,19 @@ const CredentialSourceSwitch = ({
 									aria-label={`${option.label}. ${hint}`}
 									disabled={disabled}
 									onClick={() => {
-										onChange(option.value);
+										if (unavailable) onConfigure(option.value);
+										else onChange(option.value);
 									}}
 									className={cn(
 										"relative z-[1] flex w-[34px] items-center justify-center rounded-full",
 										"outline-none transition-colors",
 										"focus-visible:ring-2 focus-visible:ring-ring",
 										"disabled:cursor-not-allowed enabled:cursor-pointer",
-										checked
-											? "text-foreground"
-											: "text-meta enabled:hover:text-foreground dark:text-panel-dim",
+										unavailable
+											? "text-meta opacity-40 enabled:hover:opacity-70 dark:text-panel-dim"
+											: checked
+												? "text-foreground"
+												: "text-meta enabled:hover:text-foreground dark:text-panel-dim",
 									)}
 								>
 									{pending && checked ? (
@@ -223,8 +242,12 @@ const CredentialSourceSwitch = ({
 							>
 								<p className="text-[12.5px] font-semibold">
 									{option.label}
-									{checked && (
-										<span className="font-normal opacity-60"> (active)</span>
+									{unavailable ? (
+										<span className="font-normal opacity-60"> (not set up)</span>
+									) : (
+										checked && (
+											<span className="font-normal opacity-60"> (active)</span>
+										)
 									)}
 								</p>
 								<p className="mt-0.5 text-[11.5px] font-normal leading-4 opacity-75">
@@ -238,6 +261,23 @@ const CredentialSourceSwitch = ({
 		</div>
 	);
 };
+
+// Models whose provider a personal subscription can serve, and where each
+// credential is configured.
+const SUBSCRIPTION_TARGETS = {
+	openai: {
+		provider: "openai",
+		providerName: "OpenAI",
+		subscription: "chatgpt",
+		subscriptionName: "ChatGPT",
+	},
+	anthropic: {
+		provider: "anthropic",
+		providerName: "Anthropic",
+		subscription: "claude",
+		subscriptionName: "Claude",
+	},
+} as const;
 
 const composerMenuClass =
 	"max-h-[min(420px,calc(100dvh-2rem))] w-[360px] max-w-[calc(100vw-2rem)] overflow-y-auto";
@@ -451,16 +491,19 @@ const ChatPromptInput = ({
 			? effortLabel(effortDefault)
 			: "Auto";
 	const credentialSources = selectedModelData?.credentialSources ?? [];
+	const subscriptionTarget = selectedModelData?.providers.includes("openai")
+		? SUBSCRIPTION_TARGETS.openai
+		: selectedModelData?.providers.includes("anthropic")
+			? SUBSCRIPTION_TARGETS.anthropic
+			: null;
 	const showCredentialSwitch =
 		!readOnlyModel &&
 		onCredentialSourceChange !== undefined &&
-		credentialSources.includes("api_key") &&
-		credentialSources.includes("account");
+		subscriptionTarget !== null;
 	const effectiveCredentialSource: ModelCredentialSource =
-		selectedCredentialSource ?? "account";
-	const subscriptionName = selectedModelData?.providers.includes("openai")
-		? "ChatGPT"
-		: "Claude";
+		credentialSources.length === 1
+			? credentialSources[0]
+			: (selectedCredentialSource ?? "account");
 	const vision =
 		selectedModelData === undefined || selectedModelData.multimodal;
 	useEffect(() => {
@@ -730,6 +773,32 @@ const ChatPromptInput = ({
 		} finally {
 			setEffortUpdatePending(false);
 		}
+	};
+
+	const handleCredentialSourceConfigure = (source: ModelCredentialSource) => {
+		if (!subscriptionTarget) return;
+		if (source === "api_key" && !isAdmin) {
+			toast.info(
+				`Ask a workspace admin to add an ${subscriptionTarget.providerName} API key.`,
+			);
+			return;
+		}
+		const params = new URLSearchParams(
+			source === "api_key"
+				? {
+						tab: "models",
+						provider: subscriptionTarget.provider,
+						notice: "add-api-key",
+					}
+				: {
+						tab: "profile",
+						section: "connected-accounts",
+						subscription: subscriptionTarget.subscription,
+						notice: "connect-subscription",
+					},
+		);
+		params.set("returnTo", `${window.location.pathname}${window.location.search}`);
+		router.push(`/settings?${params.toString()}`);
 	};
 
 	const handleCredentialSourceChange = async (source: ModelCredentialSource) => {
@@ -1785,12 +1854,16 @@ const ChatPromptInput = ({
 						{showCredentialSwitch && (
 							<CredentialSourceSwitch
 								value={effectiveCredentialSource}
-								subscriptionName={subscriptionName}
+								available={credentialSources}
+								providerName={subscriptionTarget.providerName}
+								subscriptionName={subscriptionTarget.subscriptionName}
+								canConfigureApiKey={isAdmin}
 								disabled={configurationLocked || credentialUpdatePending}
 								pending={credentialUpdatePending}
 								onChange={(source) => {
 									void handleCredentialSourceChange(source);
 								}}
+								onConfigure={handleCredentialSourceConfigure}
 							/>
 						)}
 						{effectiveThreadToolMode && (
