@@ -33,11 +33,13 @@
     <tr>
       <td><strong>Desktop app</strong><br /><sup>For&nbsp;you,&nbsp;on&nbsp;your&nbsp;computer</sup></td>
       <td>
+        <sub>
         <a href="https://github.com/jr-k/harnesst/releases/latest" title="macOS"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/macos-dark.png" /><img alt="macOS" src="docs/public/platforms/macos-light.png" width="48" height="48" /></picture></a>
         &nbsp;
         <a href="https://github.com/jr-k/harnesst/releases/latest" title="Windows"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/windows-dark.png" /><img alt="Windows" src="docs/public/platforms/windows-light.png" width="48" height="48" /></picture></a>
         &nbsp;
         <a href="https://github.com/jr-k/harnesst/releases/latest" title="Linux"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/linux-dark.png" /><img alt="Linux" src="docs/public/platforms/linux-light.png" width="48" height="48" /></picture></a>
+        </sub>
       </td>
     </tr>
     <tr>
