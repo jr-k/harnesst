@@ -31,22 +31,16 @@
 
   <table>
     <tr>
-      <th width="50%">Desktop app</th>
-      <th width="50%">Server</th>
+      <td><strong>Desktop app</strong><br /><sub>For you, on your computer.<br />No account, no server to run.</sub></td>
+      <td>
+        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-Download-E38F57?labelColor=111111&logo=apple&logoColor=white"></a>
+        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download-E38F57?labelColor=111111&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHptMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHptMTIuNiAwSDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
+        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-Download-E38F57?labelColor=111111&logo=linux&logoColor=white"></a>
+      </td>
     </tr>
     <tr>
-      <td align="center">
-        <sub>For you, on your computer. No account, no server to run.</sub>
-        <p>
-          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for macOS" height="28" src="https://img.shields.io/badge/macOS-111111?logo=apple&logoColor=white"></a>
-          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Windows" height="28" src="https://img.shields.io/badge/Windows-111111?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHptMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHptMTIuNiAwSDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B"></a>
-          <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Linux" height="28" src="https://img.shields.io/badge/Linux-111111?logo=linux&logoColor=white"></a>
-        </p>
-      </td>
-      <td align="center">
-        <sub>For your team, on a Linux server or a Mac with Docker.</sub>
-        <p><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></p>
-      </td>
+      <td><strong>Server</strong><br /><sub>For your team, on a Linux server<br />or a Mac with Docker.</sub></td>
+      <td><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></td>
     </tr>
   </table>
 
