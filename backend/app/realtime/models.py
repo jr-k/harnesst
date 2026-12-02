@@ -1,8 +1,10 @@
 """Transactional outbox rows for workspace realtime invalidations."""
 
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Column, Index
+from sqlalchemy import JSON, Column, Index
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, String
 
 from app.models import BaseDBModel
@@ -31,4 +33,9 @@ class WorkspaceEventOutboxDB(BaseDBModel, table=True):
     thread_id: str | None = Field(
         default=None,
         sa_column=Column(String, nullable=True),
+    )
+    # Only events that carry content (a system notification) set it.
+    payload: dict[str, Any] | None = Field(
+        default=None,
+        sa_column=Column(JSON().with_variant(JSONB(), "postgresql"), nullable=True),
     )

@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import delete
@@ -19,6 +20,7 @@ class WorkspaceEventOutboxRepository(BaseRepository[WorkspaceEventOutboxDB]):
         kind: str,
         target_user_id: UUID | None = None,
         thread_id: str | None = None,
+        payload: dict[str, Any] | None = None,
     ) -> None:
         self.db.add(
             WorkspaceEventOutboxDB(
@@ -26,6 +28,7 @@ class WorkspaceEventOutboxRepository(BaseRepository[WorkspaceEventOutboxDB]):
                 target_user_id=target_user_id,
                 kind=kind,
                 thread_id=thread_id,
+                payload=payload,
             )
         )
 

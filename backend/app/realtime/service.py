@@ -1,4 +1,5 @@
 from collections.abc import AsyncGenerator
+from typing import Any
 from uuid import UUID
 
 from redis.asyncio import Redis
@@ -17,6 +18,7 @@ async def stage_workspace_event(
     kind: WorkspaceEventKind,
     target_user_id: UUID | None = None,
     thread_id: str | None = None,
+    payload: dict[str, Any] | None = None,
 ) -> None:
     """Add an invalidation to the caller's transaction.
 
@@ -28,6 +30,7 @@ async def stage_workspace_event(
         kind=kind.value,
         target_user_id=target_user_id,
         thread_id=thread_id,
+        payload=payload,
     )
 
 
