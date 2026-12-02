@@ -20,9 +20,7 @@ class MCPServerSettings(BaseSettings):
     # snapshot, or point it at your own file to publish an internal list of
     # approved servers. Fetch failures always fall back to the bundled
     # snapshot, so this is never on the availability path.
-    mcp_catalog_url: str | None = (
-        "https://pub-fee562950db945e0af49322d187f2a02.r2.dev/mcp/catalog.yaml"
-    )
+    mcp_catalog_url: str | None = "https://cdn.harnesst.run/mcp/catalog.yaml"
 
     @model_validator(mode="after")
     def require_salt(self) -> MCPServerSettings:

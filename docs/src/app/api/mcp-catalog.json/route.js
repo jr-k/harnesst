@@ -4,7 +4,7 @@ import { parse } from "yaml";
 // (backend/app/mcp/servers/settings.py). Fetched at build time because the CDN
 // bucket sends no CORS headers; the static site is rebuilt daily to refresh it.
 const CATALOG_URL =
-	"https://pub-fee562950db945e0af49322d187f2a02.r2.dev/mcp/catalog.yaml";
+	"https://cdn.harnesst.run/mcp/catalog.yaml";
 
 export const dynamic = "force-static";
 
