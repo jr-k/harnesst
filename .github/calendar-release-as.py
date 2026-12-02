@@ -1,6 +1,6 @@
 """Keep release-please on calendar versions: YEAR.MONTH.N.
 
-release-please has no calendar versioning strategy, so each package's
+release-please has no calendar versioning strategy, so the single package's
 `release-as` in release-please-config.json is maintained here, before every
 release-please run:
 
@@ -34,22 +34,15 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     prefix = f"{now.year}.{now.month}."
     config = json.loads(CONFIG.read_text())
-    manifest = json.loads(MANIFEST.read_text())
+    package = config["packages"]["."]
+    current = json.loads(MANIFEST.read_text()).get(".", "")
 
-    for path, package in config["packages"].items():
-        current = manifest.get(path, "")
-        component = package.get("component", path)
-        if not current.startswith(prefix):
-            wanted = f"{prefix}1"
-        elif not tag_exists(f"{component}-v{current}"):
-            wanted = current
-        else:
-            wanted = None
-
-        if wanted is None:
-            package.pop("release-as", None)
-        else:
-            package["release-as"] = wanted
+    if not current.startswith(prefix):
+        package["release-as"] = f"{prefix}1"
+    elif not tag_exists(f"v{current}"):
+        package["release-as"] = current
+    else:
+        package.pop("release-as", None)
 
     updated = json.dumps(config, indent=2) + "\n"
     if updated != CONFIG.read_text():

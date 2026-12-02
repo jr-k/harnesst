@@ -1,17 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "bootstrap-sha": "8305a8f37556b9bcd42a7455f718c22dce4bf24e",
+  "bootstrap-sha": "48c5059389ddb1579245b50342ab43914cf2dcd4",
   "versioning": "always-bump-patch",
-  "plugins": [
-    {
-      "type": "linked-versions",
-      "groupName": "harnesst",
-      "components": [
-        "backend",
-        "web"
-      ]
-    }
-  ],
   "changelog-sections": [
     {
       "type": "feat",
@@ -69,15 +59,27 @@
     }
   ],
   "packages": {
-    "backend": {
-      "release-type": "python",
-      "package-name": "harnesst-backend",
-      "component": "backend"
-    },
-    "web": {
-      "release-type": "node",
-      "package-name": "harnesst-web",
-      "component": "web"
+    ".": {
+      "release-type": "simple",
+      "package-name": "harnesst",
+      "include-component-in-tag": false,
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "backend/pyproject.toml",
+          "jsonpath": "$.project.version"
+        },
+        {
+          "type": "json",
+          "path": "web/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "desktop/package.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }

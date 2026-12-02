@@ -16,11 +16,10 @@ concurrency:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    # One package at the repository root: its outputs carry no path prefix.
     outputs:
-      backend_released: ${{ steps.release.outputs['backend--release_created'] }}
-      backend_version: ${{ steps.release.outputs['backend--version'] }}
-      web_released: ${{ steps.release.outputs['web--release_created'] }}
-      web_version: ${{ steps.release.outputs['web--version'] }}
+      released: ${{ steps.release.outputs.release_created }}
+      version: ${{ steps.release.outputs.version }}
       release_pr: ${{ steps.release.outputs.pr }}
     steps:
       - uses: actions/checkout@v7
@@ -44,11 +43,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-  # release-please bumps the version in backend/pyproject.toml but never
-  # regenerates uv.lock, so main ends up with a stale lockfile that any
-  # local `uv run` dirties. Re-lock on the release PR branch so the merge
-  # lands with both files in sync.
-  sync-uv-lock:
+  # release-please bumps the version in backend/pyproject.toml and in the
+  # web and desktop package.json, but never in their lockfiles, so main would
+  # end up with stale lockfiles that any local `uv run` or `npm install`
+  # dirties. Sync them on the release PR branch so the merge lands consistent.
+  sync-lockfiles:
     needs: release-please
     if: needs.release-please.outputs.release_pr != ''
     runs-on: ubuntu-latest
@@ -64,19 +63,27 @@ jobs:
       - name: Sync uv.lock with bumped version
         working-directory: backend
         run: uv lock
-      - name: Commit lockfile if changed
+      - name: Sync package-lock.json with bumped versions
         run: |
-          if ! git diff --quiet backend/uv.lock; then
+          for app in web desktop; do
+            version=$(jq -r .version "$app/package.json")
+            jq --tab --arg v "$version" '.version = $v | .packages[""].version = $v' \
+              "$app/package-lock.json" > "$app/package-lock.json.tmp"
+            mv "$app/package-lock.json.tmp" "$app/package-lock.json"
+          done
+      - name: Commit lockfiles if changed
+        run: |
+          if ! git diff --quiet backend/uv.lock web/package-lock.json desktop/package-lock.json; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add backend/uv.lock
-            git commit -m "chore(backend): sync uv.lock with release version"
+            git add backend/uv.lock web/package-lock.json desktop/package-lock.json
+            git commit -m "chore: sync lockfiles with release version"
             git push
           fi
 
   publish-backend-github:
     needs: release-please
-    if: needs.release-please.outputs.backend_released == 'true'
+    if: needs.release-please.outputs.released == 'true'
     permissions:
       contents: read
       packages: write
@@ -85,11 +92,11 @@ jobs:
     with:
       component: backend
       registry: ghcr
-      version: ${{ needs.release-please.outputs.backend_version }}
+      version: ${{ needs.release-please.outputs.version }}
 
   publish-dbhub-github:
     needs: release-please
-    if: needs.release-please.outputs.backend_released == 'true'
+    if: needs.release-please.outputs.released == 'true'
     permissions:
       contents: read
       packages: write
@@ -98,11 +105,11 @@ jobs:
     with:
       component: dbhub
       registry: ghcr
-      version: ${{ needs.release-please.outputs.backend_version }}
+      version: ${{ needs.release-please.outputs.version }}
 
   publish-web-github:
     needs: release-please
-    if: needs.release-please.outputs.web_released == 'true'
+    if: needs.release-please.outputs.released == 'true'
     permissions:
       contents: read
       packages: write
@@ -111,13 +118,13 @@ jobs:
     with:
       component: web
       registry: ghcr
-      version: ${{ needs.release-please.outputs.web_version }}
+      version: ${{ needs.release-please.outputs.version }}
 
-  # The desktop app is not a release-please package: it bundles backend and
-  # web, whose versions are linked, and ships in the web release.
+  # Backend, web and desktop ship as one release: every image and the
+  # desktop installers carry its version.
   publish-desktop:
     needs: release-please
-    if: needs.release-please.outputs.web_released == 'true'
+    if: needs.release-please.outputs.released == 'true'
     permissions:
       contents: write
     uses: ./.github/workflows/desktop-release.yml
