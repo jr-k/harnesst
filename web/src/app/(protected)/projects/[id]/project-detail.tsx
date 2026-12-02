@@ -1042,6 +1042,7 @@ export default function ProjectDetailView({
 	const tab: ProjectTab = PROJECT_TABS.includes(requestedTab as ProjectTab)
 		? (requestedTab as ProjectTab)
 		: "explorer";
+	const requestedContextFileId = searchParams.get("file");
 	const view: ProjectView =
 		requestedView === "directory" || requestedView === "split"
 			? requestedView
@@ -1656,6 +1657,7 @@ export default function ProjectDetailView({
 					detail={detail}
 					tab={tab}
 					onTabChange={setTab}
+					contextFileId={requestedContextFileId}
 					leading={
 						<>
 							<ProjectIdentityHeading project={detail} />

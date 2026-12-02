@@ -57,6 +57,21 @@ export function buildContextTree(
 	return root;
 }
 
+/** The tree with only the files `keep` accepts, and the folders leading to
+ *  them. The root always remains. */
+export function filterContextTree(
+	node: ContextTreeFolder,
+	keep: (file: ProjectContextFileSummary) => boolean,
+): ContextTreeFolder | null {
+	const folders = node.folders.flatMap((child) => {
+		const kept = filterContextTree(child, keep);
+		return kept ? [kept] : [];
+	});
+	const files = node.files.filter(keep);
+	if (node.path && folders.length === 0 && files.length === 0) return null;
+	return { ...node, folders, files };
+}
+
 /** Paths of `node`'s descendant folders, `node` itself included unless root. */
 export function contextFolderPaths(node: ContextTreeFolder): string[] {
 	const paths = node.path ? [node.path] : [];

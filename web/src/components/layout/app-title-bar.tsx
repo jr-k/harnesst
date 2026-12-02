@@ -8,7 +8,6 @@ import {
 	pageTitle,
 	showsThreadPanel,
 } from "@/components/layout/app-navigation";
-import { ChatTitleBarActions } from "@/components/layout/chat-header";
 import { ThreadTabBar } from "@/components/layout/thread-tab-bar";
 import { useSidebar } from "@/components/ui/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -49,8 +48,8 @@ function TitleBarButton({
 
 /**
  * Desktop window title bar above the content card: history controls, the
- * conversation panel toggle, then the open tabs and the chat actions (or the
- * page title outside chat).
+ * conversation panel toggle, then the open tabs (or the page title outside
+ * chat). The chat actions sit below it, in the chat header.
  */
 export function AppTitleBar() {
 	const pathname = usePathname();
@@ -98,12 +97,9 @@ export function AppTitleBar() {
 				)}
 			</div>
 			{isChat ? (
-				<>
-					<div className="flex min-w-0 flex-1 items-center">
-						<ThreadTabBar />
-					</div>
-					<ChatTitleBarActions />
-				</>
+				<div className="flex min-w-0 flex-1 items-center">
+					<ThreadTabBar />
+				</div>
 			) : (
 				title && (
 					<span className="min-w-0 truncate pl-1 text-[13px] font-semibold text-chrome-foreground">

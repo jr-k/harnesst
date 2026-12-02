@@ -14,7 +14,7 @@ import {
 	usesUserCredentials,
 } from "@/types/mcp-servers";
 import { ToolStatus } from "@/types/agents";
-import { ChevronRight, Settings2 } from "lucide-react";
+import { ChevronRight, Settings } from "lucide-react";
 import AgentMCPTool from "./agent-mcp-tool";
 import MCPToolsDialog from "./mcp-tools-dialog";
 import MCPServerDefaultsDialog from "./mcp-server-defaults-dialog";
@@ -541,11 +541,9 @@ export default function AgentMCPServer({
 					: ""
 			}`}
 		>
-			<button
-				type="button"
+			{/* The whole row toggles; the chevron is the keyboard-reachable expand button. */}
+			<div
 				onClick={handleToggleExpand}
-				aria-expanded={isExpanded}
-				aria-label={isExpanded ? "Collapse" : "Expand"}
 				className="flex w-full cursor-pointer items-center gap-2.5 bg-card px-4 py-3 text-left"
 			>
 				<ServerIconTile
@@ -559,6 +557,20 @@ export default function AgentMCPServer({
 					{server.name}
 				</span>
 				<div className="ml-auto flex shrink-0 items-center gap-2">
+					{showSettings && (
+						<button
+							type="button"
+							aria-label={`${server.name} settings`}
+							title="Settings"
+							className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-foreground"
+							onClick={(event) => {
+								event.stopPropagation();
+								setSettingsOpen(true);
+							}}
+						>
+							<Settings className="size-3.5" />
+						</button>
+					)}
 					{!isCheckingConnection &&
 						(toolsUnavailable ? (
 							<span className="rounded-[4px] bg-[#FBEFED] px-2 py-0.5 text-[9.5px] font-semibold text-[#B04A3A]">
@@ -573,14 +585,25 @@ export default function AgentMCPServer({
 								Not connected
 							</span>
 						))}
-					<ChevronRight
-						aria-hidden="true"
-						className={`m-1 size-4 text-meta transition-all dark:text-panel-dim ${
-							isExpanded ? "rotate-90" : ""
-						}`}
-					/>
+					<button
+						type="button"
+						onClick={(event) => {
+							event.stopPropagation();
+							handleToggleExpand();
+						}}
+						aria-expanded={isExpanded}
+						aria-label={isExpanded ? "Collapse" : "Expand"}
+						className="cursor-pointer rounded-[6px]"
+					>
+						<ChevronRight
+							aria-hidden="true"
+							className={`m-1 size-4 text-meta transition-all dark:text-panel-dim ${
+								isExpanded ? "rotate-90" : ""
+							}`}
+						/>
+					</button>
 				</div>
-			</button>
+			</div>
 
 			{isExpanded && (
 				<div className="border-t border-hover dark:border-white/5">
@@ -682,7 +705,7 @@ export default function AgentMCPServer({
 							No enabled tools available
 						</div>
 					)}
-					{mode === "agent" && (hasTools || !readOnly || showSettings) && (
+					{mode === "agent" && (hasTools || !readOnly) && (
 						<div
 							className={`flex items-center border-t border-hover px-4 py-2 dark:border-white/5 ${
 								hasTools ? "justify-between" : "justify-center"
@@ -698,31 +721,16 @@ export default function AgentMCPServer({
 									See full descriptions
 								</button>
 							)}
-							<div className="flex items-center gap-1">
-								{showSettings && (
-									<button
-										type="button"
-										aria-label={`${server.name} settings`}
-										title="Settings"
-										className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-foreground"
-										onClick={() => {
-											setSettingsOpen(true);
-										}}
-									>
-										<Settings2 className="size-3.5" />
-									</button>
-								)}
-								{!readOnly && (
-									<button
-										className="cursor-pointer rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
-										onClick={() => {
-											onRemove?.();
-										}}
-									>
-										Disable {server.name}
-									</button>
-								)}
-							</div>
+							{!readOnly && (
+								<button
+									className="cursor-pointer rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
+									onClick={() => {
+										onRemove?.();
+									}}
+								>
+									Disable {server.name}
+								</button>
+							)}
 						</div>
 					)}
 				</div>

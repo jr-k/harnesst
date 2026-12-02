@@ -53,7 +53,9 @@ async def _tool_statuses(
     return statuses
 
 
-async def builtin_servers(user_id: str, workspace_id: UUID) -> list[BuiltinServer]:
+async def builtin_servers(
+    user_id: str, workspace_id: UUID, *, approve_computer_writes: bool = True
+) -> list[BuiltinServer]:
     # app.mcp.router reaches the runtime, which imports this module.
     from app.mcp.router import harnesst_mcp
 
@@ -80,6 +82,8 @@ async def builtin_servers(user_id: str, workspace_id: UUID) -> list[BuiltinServe
             name="Computer",
             description=computer_mcp.description or "",
             connection=ConnectionSpec(url="builtin://computer", server=computer_mcp),
-            tools=await _tool_statuses(computer_mcp, approve_writes=True),
+            tools=await _tool_statuses(
+                computer_mcp, approve_writes=approve_computer_writes
+            ),
         ),
     ]

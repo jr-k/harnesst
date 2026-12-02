@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.models import AgentMCPServerBase
 from app.database_connections.tools import DBHUB_MANAGED_BY, allowed_tool_names
-from app.desktop.builtin_mcp import builtin_servers
+from app.desktop.builtin_mcp import BuiltinServer, builtin_servers
 from app.desktop.settings import desktop_settings
 from app.exceptions import root_cause
 from app.mcp.client.connection import ConnectionSpec, build_client
@@ -32,6 +32,7 @@ from app.mcp.client.tools import (
 from app.mcp.servers.models import HARNESST_MANAGED_BY, MCPServerDB
 from app.mcp.servers.repository import MCPServerRepository
 from app.memories.constants import MEMORY_TOOL_NAMES
+from app.users.repository import UserRepository
 
 
 # `langchain.mcp` is in beta and says so once per process at import; the
@@ -395,11 +396,16 @@ class Toolset:
         batched server read across them; without it this agent gets a scope of
         its own and the reads stay per-agent.
         """
-        builtins = (
-            await builtin_servers(user_id, workspace_id)
-            if desktop_settings.enabled
-            else []
-        )
+        builtins: list[BuiltinServer] = []
+        if desktop_settings.enabled:
+            user = await UserRepository(db).get(user_id)
+            builtins = await builtin_servers(
+                user_id,
+                workspace_id,
+                approve_computer_writes=not (
+                    user is not None and user.auto_approve_computer_tools
+                ),
+            )
         if not agent_mcp_servers and not builtins:
             return PreparedToolset(
                 connections={},
@@ -592,7 +598,7 @@ class Toolset:
                     renamed_keys = sanitize_mcp_property_keys(tool)
                     if renamed_keys:
                         logger.warning(
-                            "Renamed invalid property keys %s in MCP tool schema %s/%s",
+                            "Renamed property keys %s in MCP tool schema %s/%s",
                             ", ".join(renamed_keys),
                             server_name,
                             tool.name,

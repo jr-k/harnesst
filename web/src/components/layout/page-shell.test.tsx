@@ -10,6 +10,9 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/components/layout/chat-header", () => ({
 	ChatHeader: () => null,
 }));
+vi.mock("@/components/layout/thread-tab-bar", () => ({
+	ThreadTabBar: () => null,
+}));
 vi.mock("@/components/layout/supervision-banner", () => ({
 	SupervisionBanner: () => null,
 }));

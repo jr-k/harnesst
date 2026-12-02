@@ -3,22 +3,26 @@ import { redirect } from "next/navigation";
 
 import { isApiError } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
+import * as authApi from "@/lib/api/resources/auth";
+import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
 import type { Agent } from "@/types/agents";
 
 export default async function HomePage() {
-	const cookieStore = await cookies();
+	const cookie = (await cookies()).toString();
 	let agents: Agent[];
 	try {
-		agents = await agentsApi.listAgents({
-			cookie: cookieStore.toString(),
-		});
+		agents = await agentsApi.listAgents({ cookie });
 	} catch (error) {
 		// Without an active workspace the protected layout renders the
 		// workspace picker in place of this page.
 		if (isApiError(error) && error.status === 400) return null;
 		throw error;
 	}
-	const defaultAgent = agents.find((agent) => agent.isDefault);
+	const preference = await authApi
+		.getCurrentUser({ cookie })
+		.then((user) => user.newConversationAgent)
+		.catch(() => undefined);
+	const agent = await pickNewConversationAgent(agents, preference, { cookie });
 
-	redirect(defaultAgent ? `/agents/${defaultAgent.id}/chat` : "/agents");
+	redirect(agent ? `/agents/${agent.id}/chat` : "/agents");
 }

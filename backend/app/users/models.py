@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import TYPE_CHECKING, TypeVar, cast
 from uuid import UUID
 
@@ -13,6 +14,13 @@ if TYPE_CHECKING:
     from app.workspaces.models import WorkspaceMembershipDB
 
 T = TypeVar("T")
+
+
+class NewConversationAgent(str, Enum):
+    """Which agent a new conversation opens with."""
+
+    default = "default"
+    last_used = "last_used"
 
 
 class UserBase(SQLModel):
@@ -35,6 +43,16 @@ class UserDB(UserBase, BaseDBModel, table=True):
     preferences_onboarding_version: int = Field(default=0, nullable=False)
     # Account-wide mute, checked before any device subscription is notified.
     notifications_enabled: bool = Field(default=True, nullable=False)
+    # Desktop only: the Computer server's write tools run without approval.
+    auto_approve_computer_tools: bool = Field(default=False, nullable=False)
+    new_conversation_agent: NewConversationAgent = Field(
+        default=NewConversationAgent.default,
+        sa_column=Column(
+            String(16),
+            nullable=False,
+            server_default=NewConversationAgent.default.value,
+        ),
+    )
     # IANA name synced from the browser; dates webhook trigger conversations,
     # which have no schedule timezone of their own.
     timezone: str | None = Field(default=None, max_length=64, nullable=True)

@@ -1,6 +1,13 @@
 "use client";
 
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import {
+	type CSSProperties,
+	type ReactNode,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import {
 	ChevronDown,
 	ChevronRight,
@@ -9,17 +16,21 @@ import {
 	CircleAlert,
 	FilePlus2,
 	FileText,
+	Files,
 	Folder,
 	FolderInput,
 	FolderPlus,
 	ListChecks,
+	ListFilter,
 	ListPlus,
 	ListTree,
 	Loader2,
 	MoreHorizontal,
 	Plus,
 	RefreshCw,
+	Search,
 	Trash2,
+	X,
 } from "lucide-react";
 import { nanoid } from "nanoid";
 import { toast } from "sonner";
@@ -51,6 +62,7 @@ import {
 	contextFolderPaths,
 	countContextFolder,
 	dirname,
+	filterContextTree,
 	isWithin,
 } from "./context-tree";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
@@ -65,6 +77,60 @@ import {
 const SIDEBAR_WIDTH_STORAGE_KEY = "harnesst:project-context-sidebar-width";
 const collapsedStorageKey = (projectId: string) =>
 	`harnesst:project-context-collapsed:${projectId}`;
+const filtersStorageKey = (projectId: string) =>
+	`harnesst:project-context-filters:${projectId}`;
+
+type KindFilter = "all" | ProjectContextFileKind;
+type ContextFilters = { query: string; kind: KindFilter };
+
+const NO_FILTERS: ContextFilters = { query: "", kind: "all" };
+
+/** `needle` is the trimmed, lowercased search; it matches anywhere in the path. */
+function matchesFilters(
+	file: { path: string; kind: ProjectContextFileKind },
+	kind: KindFilter,
+	needle: string,
+): boolean {
+	return (
+		(kind === "all" || file.kind === kind) &&
+		file.path.toLocaleLowerCase().includes(needle)
+	);
+}
+
+function parseFilters(raw: string | null): ContextFilters {
+	try {
+		const value = JSON.parse(raw ?? "null") as Partial<ContextFilters> | null;
+		return {
+			query: typeof value?.query === "string" ? value.query : "",
+			kind:
+				value?.kind === "markdown" || value?.kind === "todo"
+					? value.kind
+					: "all",
+		};
+	} catch {
+		return NO_FILTERS;
+	}
+}
+
+const KIND_FILTERS: { value: KindFilter; label: string; icon: ReactNode }[] = [
+	{ value: "all", label: "All files", icon: <Files /> },
+	{ value: "markdown", label: "Markdown files", icon: <FileText /> },
+	{ value: "todo", label: "Todo lists", icon: <ListChecks /> },
+];
+
+function Highlighted({ text, query }: { text: string; query: string }) {
+	const start = query ? text.toLocaleLowerCase().indexOf(query) : -1;
+	if (start < 0) return text;
+	return (
+		<>
+			{text.slice(0, start)}
+			<mark className="rounded-[3px] bg-brand-chip text-inherit">
+				{text.slice(start, start + query.length)}
+			</mark>
+			{text.slice(start + query.length)}
+		</>
+	);
+}
 const SIDEBAR_MIN_WIDTH = 150;
 const SIDEBAR_DEFAULT_WIDTH = 220;
 const EDITOR_MIN_WIDTH = 220;
@@ -101,6 +167,7 @@ function ContextTreeView({
 	root,
 	selectedId,
 	collapsed,
+	query,
 	canManage,
 	onToggle,
 	onSelect,
@@ -112,6 +179,8 @@ function ContextTreeView({
 	root: ContextTreeFolder;
 	selectedId: string | null;
 	collapsed: Set<string>;
+	/** Lowercased search, highlighted in names. */
+	query: string;
 	canManage: boolean;
 	onToggle: (folder: ContextTreeFolder, deep: boolean) => void;
 	onSelect: (id: string) => void;
@@ -150,7 +219,7 @@ function ContextTreeView({
 						)}
 						<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
 						<span className="truncate text-[12.5px] font-medium text-foreground">
-							{folder.name}
+							<Highlighted text={folder.name} query={query} />
 						</span>
 					</button>
 					{canManage && (
@@ -249,7 +318,7 @@ function ContextTreeView({
 									: "text-subtle dark:text-panel-body",
 							)}
 						>
-							{basename(file.path)}
+							<Highlighted text={basename(file.path)} query={query} />
 						</span>
 						<span className="shrink-0 font-mono text-[10px] text-meta">
 							{isTodo
@@ -272,10 +341,12 @@ function ContextTreeView({
 export function ContextPanel({
 	detail,
 	active,
+	requestedFileId = null,
 	onDirtyChange,
 }: {
 	detail: ProjectDetail;
 	active: boolean;
+	requestedFileId?: string | null;
 	onDirtyChange: (dirty: boolean) => void;
 }) {
 	const confirm = useConfirmDialog();
@@ -292,7 +363,9 @@ export function ContextPanel({
 		(state) => state.refreshProjectDetail,
 	);
 	const [selectedId, setSelectedId] = useState<string | null>(
-		detail.contextFiles[0]?.id ?? null,
+		detail.contextFiles.find((file) => file.id === requestedFileId)?.id ??
+			detail.contextFiles[0]?.id ??
+			null,
 	);
 	const [loaded, setLoaded] = useState<ProjectContextFile | null>(null);
 	const [draftOpen, setDraftOpen] = useState(false);
@@ -322,13 +395,37 @@ export function ContextPanel({
 	const containerRef = useRef<HTMLDivElement>(null);
 	const resizeStart = useRef<{ x: number; width: number } | null>(null);
 	const collapsedRestored = useRef(false);
+	const [filters, setFilters] = useState<ContextFilters>(NO_FILTERS);
+	const filtersRestored = useRef(false);
+	const needle = filters.query.trim().toLocaleLowerCase();
+	const filtering = needle.length > 0 || filters.kind !== "all";
 
-	const tree = useMemo(
+	const fullTree = useMemo(
 		() => buildContextTree(detail.contextFiles, detail.contextFolders),
 		[detail.contextFiles, detail.contextFolders],
 	);
+	const tree = useMemo(
+		() =>
+			filtering
+				? (filterContextTree(fullTree, (file) =>
+						matchesFilters(file, filters.kind, needle),
+					) ?? fullTree)
+				: fullTree,
+		[filtering, filters.kind, fullTree, needle],
+	);
 	const folderPaths = useMemo(() => contextFolderPaths(tree), [tree]);
-	const anyFolderOpen = folderPaths.some((item) => !collapsed.has(item));
+	// Filtering opens every folder over a match; folders closed meanwhile only
+	// stay closed until the filters change.
+	const [filterCollapsed, setFilterCollapsed] = useState<Set<string>>(
+		new Set(),
+	);
+	const shownCollapsed = filtering ? filterCollapsed : collapsed;
+	const setShownCollapsed = filtering ? setFilterCollapsed : setCollapsed;
+	const updateFilters = (patch: Partial<ContextFilters>) => {
+		setFilters((current) => ({ ...current, ...patch }));
+		setFilterCollapsed(new Set());
+	};
+	const anyFolderOpen = folderPaths.some((item) => !shownCollapsed.has(item));
 	const creating = selectedId === null && loaded === null;
 	const kind: ProjectContextFileKind = loaded?.kind ?? draftKind;
 	const editorOpen = loaded !== null || (creating && draftOpen);
@@ -372,6 +469,61 @@ export function ContextPanel({
 			collapsedRestored.current = true;
 		});
 	}, [detail.id]);
+
+	useEffect(() => {
+		filtersRestored.current = false;
+		const stored = parseFilters(
+			window.localStorage.getItem(filtersStorageKey(detail.id)),
+		);
+		queueMicrotask(() => {
+			setFilters(stored);
+			filtersRestored.current = true;
+		});
+	}, [detail.id]);
+
+	useEffect(() => {
+		if (!filtersRestored.current) return;
+		window.localStorage.setItem(
+			filtersStorageKey(detail.id),
+			JSON.stringify(filters),
+		);
+	}, [detail.id, filters]);
+
+	// Declared after the restores above, so its expansion lands after the
+	// restored collapsed folders and filters.
+	const revealedFileId = useRef<string | null>(null);
+	useEffect(() => {
+		if (!requestedFileId || revealedFileId.current === requestedFileId) return;
+		const file = detail.contextFiles.find(
+			(item) => item.id === requestedFileId,
+		);
+		if (!file) return;
+		revealedFileId.current = requestedFileId;
+		queueMicrotask(() => {
+			const opened = ancestorPaths(file.path);
+			setCollapsed((current) =>
+				opened.some((item) => current.has(item))
+					? new Set([...current].filter((item) => !opened.includes(item)))
+					: current,
+			);
+			setFilters((current) =>
+				matchesFilters(
+					file,
+					current.kind,
+					current.query.trim().toLocaleLowerCase(),
+				)
+					? current
+					: NO_FILTERS,
+			);
+			// A draft in progress is never dropped for a navigation.
+			if (file.id === selectedId || dirty) return;
+			setSelectedId(file.id);
+			setLoaded(null);
+			setDraftOpen(false);
+			setRemoteState(null);
+			setMode("preview");
+		});
+	}, [detail.contextFiles, dirty, requestedFileId, selectedId]);
 
 	useEffect(() => {
 		if (!collapsedRestored.current) return;
@@ -872,7 +1024,7 @@ export function ContextPanel({
 					aria-label={anyFolderOpen ? "Collapse all folders" : "Expand all folders"}
 					title={anyFolderOpen ? "Collapse all" : "Expand all"}
 					onClick={() => {
-						setCollapsed(anyFolderOpen ? new Set(folderPaths) : new Set());
+						setShownCollapsed(anyFolderOpen ? new Set(folderPaths) : new Set());
 					}}
 					className={menuButtonClass}
 				>
@@ -951,18 +1103,96 @@ export function ContextPanel({
 		</button>
 	);
 
+	const activeKind = KIND_FILTERS.find((item) => item.value === filters.kind);
+	const filterBar = isEmpty ? null : (
+		<div className="flex shrink-0 items-center gap-1 pb-2">
+			<div className="relative min-w-0 flex-1">
+				<Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-meta" />
+				<input
+					value={filters.query}
+					onChange={(event) => {
+						updateFilters({ query: event.target.value });
+					}}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" && filters.query) {
+							event.stopPropagation();
+							updateFilters({ query: "" });
+						}
+					}}
+					placeholder="Search files"
+					aria-label="Search context files"
+					className="h-7 w-full rounded-[7px] border border-input bg-card pr-6 pl-7 text-[12px] text-foreground outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05]"
+				/>
+				{filters.query && (
+					<button
+						type="button"
+						aria-label="Clear search"
+						onClick={() => {
+							updateFilters({ query: "" });
+						}}
+						className="absolute top-1/2 right-1 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-meta transition-colors hover:bg-hover hover:text-foreground"
+					>
+						<X className="size-3" />
+					</button>
+				)}
+			</div>
+			<DropdownMenu
+				trigger={
+					<button
+						type="button"
+						aria-label={`Filter by type: ${activeKind?.label ?? "All files"}`}
+						title={`Showing ${(activeKind?.label ?? "All files").toLocaleLowerCase()}`}
+						className={cn(
+							menuButtonClass,
+							"size-7",
+							filters.kind !== "all" &&
+								"bg-brand-tint text-brand hover:bg-brand-chip hover:text-brand dark:bg-brand-tint dark:text-brand",
+						)}
+					>
+						<ListFilter className="size-3.5" />
+					</button>
+				}
+				items={[
+					{ sectionLabel: "Show" },
+					...KIND_FILTERS.map((item) => ({
+						label: item.label,
+						icon: item.icon,
+						active: filters.kind === item.value,
+						onClick: () => {
+							updateFilters({ kind: item.value });
+						},
+					})),
+				]}
+			/>
+		</div>
+	);
+
 	const filesTree = isEmpty ? (
 		<p className="px-2 py-5 text-center text-[11px] text-meta">
 			No context files
 		</p>
+	) : filtering && tree.files.length === 0 && tree.folders.length === 0 ? (
+		<div className="flex flex-col items-center gap-2 px-2 py-5 text-center">
+			<p className="text-[11px] text-meta">No matching files</p>
+			<button
+				type="button"
+				onClick={() => {
+					updateFilters(NO_FILTERS);
+				}}
+				className="cursor-pointer whitespace-nowrap rounded-[6px] border border-input bg-card px-2.5 py-1 text-[11.5px] font-medium text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.05]"
+			>
+				Clear filters
+			</button>
+		</div>
 	) : (
 		<ContextTreeView
 			root={tree}
 			selectedId={selectedId}
-			collapsed={collapsed}
+			collapsed={shownCollapsed}
+			query={needle}
 			canManage={detail.canManage}
 			onToggle={(folder, deep) => {
-				setCollapsed((current) => {
+				setShownCollapsed((current) => {
 					const next = new Set(current);
 					const collapse = !current.has(folder.path);
 					const paths = deep ? contextFolderPaths(folder) : [folder.path];
@@ -1068,6 +1298,7 @@ export function ContextPanel({
 						</span>
 						{filesActions}
 					</div>
+					{filterBar && <div className="px-2.5">{filterBar}</div>}
 					<div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
 						{filesTree}
 					</div>
@@ -1334,6 +1565,7 @@ export function ContextPanel({
 				description="Markdown files and todo lists shared with the agent."
 				actions={filesActions}
 			>
+				{filterBar}
 				{filesTree}
 			</TreeDrawer>
 			<ContextFolderDialog

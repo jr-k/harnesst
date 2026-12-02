@@ -1073,7 +1073,7 @@ export default function AgentEditor({
 
 						{activeTab === "options" &&
 							(readOnly ? (
-								<div className="w-full max-w-2xl">
+								<div className="w-full">
 									<h2 className="text-[14px] font-semibold text-foreground">
 										Conversation defaults
 									</h2>

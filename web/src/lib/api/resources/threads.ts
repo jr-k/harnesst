@@ -113,11 +113,18 @@ const normalizeQueuedPrompt = (prompt: QueuedPromptWire): QueuedPrompt => ({
 	attachments: prompt.attachments ?? [],
 });
 
-/** The caller's threads, newest first. */
+/** The caller's threads, newest first. `cookie` forwards the session from a
+ * server component. */
 export async function listThreads(
 	page: ThreadPageParams,
+	options: { cookie?: string } = {},
 ): Promise<Paginated<Thread>> {
-	const response = await api.get<Paginated<Thread>>("/threads", { params: page });
+	const response = options.cookie
+		? await api.get<Paginated<Thread>>("/threads/", {
+				params: page,
+				headers: { Cookie: options.cookie },
+			})
+		: await api.get<Paginated<Thread>>("/threads", { params: page });
 	return response.data;
 }
 

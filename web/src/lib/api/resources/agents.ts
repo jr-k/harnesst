@@ -132,12 +132,11 @@ export async function saveAgentConfig(agentId: string, payload: AgentWrite): Pro
 }
 
 /** A resource that can be enabled on an agent one at a time. */
-export type AttachableResource = "mcpServer" | "skill" | "subagent";
+export type AttachableResource = "mcpServer" | "skill";
 
 const ATTACH_PATHS: Record<AttachableResource, string> = {
 	mcpServer: "mcp-servers",
 	skill: "skills",
-	subagent: "subagents",
 };
 
 /** Enable one resource on an agent without resending its whole config.

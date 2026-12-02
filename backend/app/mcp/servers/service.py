@@ -1440,17 +1440,24 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 await lock.release()
 
     async def handle_oauth_callback(
-        self, code: str, state: str, user_id: UUID
+        self,
+        code: str | None,
+        state: str,
+        user_id: UUID,
+        *,
+        provider_error: bool = False,
     ) -> dict[str, str]:
-        await self._complete_oauth(
+        server = await self._complete_oauth(
             code=code,
             state=state,
             user_id=user_id,
             expected_mode=OAuthRedirectMode.hosted_callback,
+            provider_error=provider_error,
         )
         return {
             "status": "success",
             "message": "Authorization code received and published",
+            "server_name": server.name,
         }
 
     async def handle_manual_oauth_callback(

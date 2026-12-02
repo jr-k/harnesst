@@ -25,6 +25,7 @@ import ProfileThreads from "./profile-threads";
 import {
 	AboutSettings,
 	AppearanceSettings,
+	ComputerSettings,
 	GeneralSettings,
 	KeyboardSettings,
 	NotificationSettings,
@@ -136,6 +137,7 @@ type PersonalSection =
 	| "appearance"
 	| "notifications"
 	| "keyboard"
+	| "computer"
 	| "memories"
 	| "threads"
 	| "tokens"
@@ -157,6 +159,11 @@ const PAGE_COPY: Record<string, { title: string; description?: string }> = {
 	keyboard: {
 		title: "Keyboard",
 		description: "Shortcuts available everywhere in the app.",
+	},
+	computer: {
+		title: "Computer",
+		description:
+			"What agents can do on this computer through the built-in Computer server: shell commands and files.",
 	},
 	memories: {
 		title: "Memories",
@@ -478,6 +485,7 @@ export default function SettingsPage() {
 						)}
 						{showSection("notifications") && <NotificationSettings />}
 						{showSection("keyboard") && <KeyboardSettings />}
+						{showSection("computer") && <ComputerSettings />}
 						{showSection("about") && <AboutSettings />}
 
 						<section className={isProfilePane ? "" : "hidden"}>

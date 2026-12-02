@@ -33,6 +33,7 @@ import {
 import { useAppearanceStore } from "@/stores/appearance-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWebPushStore } from "@/stores/web-push-store";
+import type { NewConversationAgent } from "@/types/auth";
 import packageJson from "../../../../package.json";
 import {
 	Kbd,
@@ -61,6 +62,10 @@ function useIsMac(): boolean {
 export function GeneralSettings() {
 	const user = useUserStore((state) => state.user);
 	const setUser = useUserStore((state) => state.setUser);
+	const setNewConversationAgent = useUserStore(
+		(state) => state.setNewConversationAgent,
+	);
+	const [agentError, setAgentError] = useState<string | null>(null);
 	const { openOnboarding } = usePreferencesOnboarding();
 	const isMac = useIsMac();
 	const sendShortcut = useSendShortcut();
@@ -93,6 +98,33 @@ export function GeneralSettings() {
 	return (
 		<>
 			<SettingsSection title="Conversations">
+				<SettingsRow
+					title="Agent for new conversations"
+					description={
+						agentError ??
+						"The agent a new conversation opens with. Without a previous conversation, the default agent is used."
+					}
+					descriptionTone={agentError ? "error" : "default"}
+					control={
+						<SettingsSelect<NewConversationAgent>
+							aria-label="Agent for new conversations"
+							value={user?.newConversationAgent ?? "default"}
+							disabled={user === null}
+							onChange={(value) => {
+								setAgentError(null);
+								setNewConversationAgent(value).catch((caught: unknown) => {
+									setAgentError(
+										getApiErrorMessage(caught, "Could not save this choice."),
+									);
+								});
+							}}
+							options={[
+								{ value: "default", label: "Default agent" },
+								{ value: "last_used", label: "Last used agent" },
+							]}
+						/>
+					}
+				/>
 				<SettingsRow
 					title="Send shortcut"
 					description="Choose the keys that send a message in this browser. Shift+Enter always adds a new line."
@@ -316,6 +348,50 @@ export function NotificationSettings() {
 				/>
 			</SettingsSection>
 		</>
+	);
+}
+
+export function ComputerSettings() {
+	const user = useUserStore((state) => state.user);
+	const setAutoApprove = useUserStore(
+		(state) => state.setAutoApproveComputerTools,
+	);
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	const toggle = async (checked: boolean) => {
+		setSaving(true);
+		setError(null);
+		try {
+			await setAutoApprove(checked);
+		} catch (caught) {
+			setError(getApiErrorMessage(caught, "Could not save this choice."));
+		} finally {
+			setSaving(false);
+		}
+	};
+
+	return (
+		<SettingsSection title="Approvals">
+			<SettingsRow
+				title="Allow all Computer actions"
+				description={
+					error ??
+					"Agents run shell commands and change files on this computer without asking first. Reading files and folders never asks."
+				}
+				descriptionTone={error ? "error" : "default"}
+				control={
+					<Switch
+						checked={user?.autoApproveComputerTools ?? false}
+						disabled={user === null || saving}
+						onCheckedChange={(checked) => {
+							void toggle(checked);
+						}}
+						aria-label="Allow all Computer actions"
+					/>
+				}
+			/>
+		</SettingsSection>
 	);
 }
 
