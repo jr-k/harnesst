@@ -31,7 +31,7 @@
 
   <table>
     <tr>
-      <td><strong>Desktop app</strong><br /><small>For you, on your computer</small></td>
+      <td><strong>Desktop app</strong><br /><sup>For&nbsp;you,&nbsp;on&nbsp;your&nbsp;computer</sup></td>
       <td>
         <a href="https://github.com/jr-k/harnesst/releases/latest" title="macOS"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/macos-dark.png" /><img alt="macOS" src="docs/public/platforms/macos-light.png" width="48" height="48" /></picture></a>
         &nbsp;
@@ -41,7 +41,7 @@
       </td>
     </tr>
     <tr>
-      <td><strong>Cloud app</strong><br /><small>For your team, with Docker</small></td>
+      <td><strong>Cloud app</strong><br /><sup>For&nbsp;your&nbsp;team,&nbsp;with&nbsp;Docker</sup></td>
       <td><code>curl -fsSL https://jr-k.github.io/harnesst/install.sh | bash</code></td>
     </tr>
   </table>
