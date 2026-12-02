@@ -33,11 +33,11 @@
     <tr>
       <td><strong>Desktop app</strong><br /><sub>For you, on your computer</sub></td>
       <td>
-        <a href="https://github.com/jr-k/harnesst/releases/latest" title="macOS"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/apple-dark.svg" /><img alt="macOS" src="docs/public/platforms/apple.svg" width="36" height="36" /></picture></a>
-        &nbsp;&nbsp;
-        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Windows"><img alt="Windows" src="docs/public/platforms/windows.svg" width="36" height="36" /></a>
-        &nbsp;&nbsp;
-        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Linux"><img alt="Linux" src="docs/public/platforms/linux.png" width="36" height="36" /></a>
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="macOS"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/macos-dark.png" /><img alt="macOS" src="docs/public/platforms/macos-light.png" width="48" height="48" /></picture></a>
+        &nbsp;
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Windows"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/windows-dark.png" /><img alt="Windows" src="docs/public/platforms/windows-light.png" width="48" height="48" /></picture></a>
+        &nbsp;
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Linux"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/linux-dark.png" /><img alt="Linux" src="docs/public/platforms/linux-light.png" width="48" height="48" /></picture></a>
       </td>
     </tr>
     <tr>
