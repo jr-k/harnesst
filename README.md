@@ -33,9 +33,11 @@
     <tr>
       <td><strong>Desktop app</strong><br /><sub>For you, on your computer</sub></td>
       <td>
-        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-Download-E38F57?labelColor=111111&logo=apple&logoColor=white"></a>
-        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download-E38F57?labelColor=111111&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgxMS40djExLjRIMHptMTIuNiAwSDI0djExLjRIMTIuNnpNMCAxMi42aDExLjRWMjRIMHptMTIuNiAwSDI0VjI0SDEyLjZ6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
-        <a href="https://github.com/jr-k/harnesst/releases/latest"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-Download-E38F57?labelColor=111111&logo=linux&logoColor=white"></a>
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="macOS"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/platforms/apple-dark.svg" /><img alt="macOS" src="docs/public/platforms/apple.svg" width="36" height="36" /></picture></a>
+        &nbsp;&nbsp;
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Windows"><img alt="Windows" src="docs/public/platforms/windows.svg" width="36" height="36" /></a>
+        &nbsp;&nbsp;
+        <a href="https://github.com/jr-k/harnesst/releases/latest" title="Linux"><img alt="Linux" src="docs/public/platforms/linux.png" width="36" height="36" /></a>
       </td>
     </tr>
     <tr>
