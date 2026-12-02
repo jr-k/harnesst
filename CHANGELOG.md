@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.12](https://github.com/jr-k/harnesst/compare/v2026.12.11...v2026.12.12) (2026-12-02)
+
+
+### Bug Fixes
+
+* **desktop:** declare macOS privacy usage for agent commands ([#458](https://github.com/jr-k/harnesst/issues/458)) ([45cbcf3](https://github.com/jr-k/harnesst/commit/45cbcf3ca6fa4fe0194cf9addcbcc3b53f89cfac))
+
 ## [2026.12.11](https://github.com/jr-k/harnesst/compare/v2026.12.10...v2026.12.11) (2026-12-02)
 
 
