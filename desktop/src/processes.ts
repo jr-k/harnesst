@@ -60,8 +60,19 @@ export function run(
 		child.stdout?.on("data", collect);
 		child.stderr?.on("data", collect);
 		child.once("error", reject);
-		child.once("close", (code) => {
-			resolve({ code, output });
+		// On Windows, a server the command starts (pg_ctl start) inherits the
+		// output pipes and keeps them open, so "close" never comes: settle on
+		// "exit" once the pipes drain, or after a grace period.
+		child.once("exit", (code) => {
+			const timer = setTimeout(() => {
+				child.stdout?.destroy();
+				child.stderr?.destroy();
+				resolve({ code, output });
+			}, 1000);
+			child.once("close", () => {
+				clearTimeout(timer);
+				resolve({ code, output });
+			});
 		});
 	});
 }
