@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.5](https://github.com/jr-k/harnesst/compare/web-v2026.12.4...web-v2026.12.5) (2026-12-02)
+
+
+### Features
+
+* **desktop:** native system notifications ([#434](https://github.com/jr-k/harnesst/issues/434)) ([39ef5bd](https://github.com/jr-k/harnesst/commit/39ef5bdd8ad64a9ba73e352a9442673ceb45ea81))
+
 ## [2026.12.4](https://github.com/jr-k/harnesst/compare/web-v2026.12.3...web-v2026.12.4) (2026-12-01)
 
 
