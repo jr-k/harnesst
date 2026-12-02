@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.9](https://github.com/jr-k/harnesst/compare/v2026.12.8...v2026.12.9) (2026-12-02)
+
+
+### Features
+
+* **web:** group sidebar threads by day ([df3d95c](https://github.com/jr-k/harnesst/commit/df3d95ccfeb9874a2b9186baa8bae1d9ac315f1c))
+
 ## [2026.12.8](https://github.com/jr-k/harnesst/compare/v2026.12.7...v2026.12.8) (2026-12-02)
 
 
