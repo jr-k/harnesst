@@ -1,21 +1,20 @@
 name: Desktop app
 
-# The desktop app bundles the backend and the web app, whose versions are
-# linked: release-please calls this workflow on every release, and the
-# installers are attached to the web-v* release, under the same version.
-# A manual dispatch builds the installers as workflow artifacts; from main it
-# can also republish them on the current web release.
+# Backend, web and desktop ship as one release: release-please calls this
+# workflow on every release, and the installers are attached to its v* tag,
+# under the same version. A manual dispatch builds the installers as workflow
+# artifacts; from main it can also republish them on the current release.
 on:
   workflow_call:
     inputs:
       publish:
-        description: "Attach the installers to the web release and publish the update feed"
+        description: "Attach the installers to the release and publish the update feed"
         required: true
         type: boolean
   workflow_dispatch:
     inputs:
       publish:
-        description: "Attach the installers to the current web release and publish the update feed (main only)"
+        description: "Attach the installers to the current release and publish the update feed (main only)"
         required: true
         type: boolean
         default: false
@@ -40,7 +39,7 @@ jobs:
         env:
           PUBLISH: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
         run: |
-          echo "version=$(jq -r .web .release-please-manifest.json)" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r '."."' .release-please-manifest.json)" >> "$GITHUB_OUTPUT"
           echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
 
   build:
@@ -165,7 +164,7 @@ jobs:
       contents: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
-      TAG: web-v${{ needs.version.outputs.version }}
+      TAG: v${{ needs.version.outputs.version }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDFLARE_R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDFLARE_R2_SECRET_ACCESS_KEY }}
@@ -190,10 +189,10 @@ jobs:
           path: artifacts
           pattern: desktop-*
 
-      # The web release carries the installers and is marked latest, so it is
-      # the one a visitor of the releases page downloads from. The download
+      # The release carries the installers and is marked latest, so it is the
+      # one a visitor of the releases page downloads from. The download
       # section replaces any previous one: a manual republish stays idempotent.
-      - name: Attach the installers to the web release
+      - name: Attach the installers to the release
         run: |
           base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
           gh release view "$TAG" --json body --jq .body \
