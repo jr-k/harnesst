@@ -155,6 +155,57 @@ function shortTimeAgo(dateStr: string): string {
 	return `${Math.floor(days / 7)}w`;
 }
 
+type ThreadListEntry =
+	| { kind: "label"; label: string }
+	| { kind: "thread"; thread: Thread };
+
+/** Splits by local day of last activity, keeping the order; a running
+ *  thread counts as today. */
+function groupThreadsByDay(
+	threads: Thread[],
+	activeRunThreadIds: Set<string>,
+	now = new Date(),
+): { today: Thread[]; yesterday: Thread[]; earlier: Thread[] } {
+	const startOfToday = new Date(
+		now.getFullYear(),
+		now.getMonth(),
+		now.getDate(),
+	).getTime();
+	const startOfYesterday = new Date(
+		now.getFullYear(),
+		now.getMonth(),
+		now.getDate() - 1,
+	).getTime();
+	const groups = {
+		today: [] as Thread[],
+		yesterday: [] as Thread[],
+		earlier: [] as Thread[],
+	};
+	for (const thread of threads) {
+		const activityAt = new Date(thread.updatedAt ?? thread.createdAt).getTime();
+		if (activeRunThreadIds.has(thread.id) || activityAt >= startOfToday) {
+			groups.today.push(thread);
+		} else if (activityAt >= startOfYesterday) {
+			groups.yesterday.push(thread);
+		} else {
+			groups.earlier.push(thread);
+		}
+	}
+	return groups;
+}
+
+function threadSection(label: string, threads: Thread[]): ThreadListEntry[] {
+	if (threads.length === 0) return [];
+	return [
+		{ kind: "label", label },
+		...threads.map((thread) => ({ kind: "thread" as const, thread })),
+	];
+}
+
+function showMoreLabel(count: number | null): string {
+	return count ? `Show ${count} more` : "Show more";
+}
+
 function sortRecentThreads(
 	threads: Thread[],
 	activeRunThreadIds: Set<string>,
@@ -366,6 +417,7 @@ export function AppSidebar() {
 	const [movingThread, setMovingThread] =
 		useState<ThreadPlacementTarget | null>(null);
 	const [threadQuery, setThreadQuery] = useState("");
+	const [showEarlierThreads, setShowEarlierThreads] = useState(false);
 	const searchNeedle = threadQuery.trim().toLowerCase();
 	const unreadCount = threads.filter((thread) => thread.isUnread).length;
 	const filteredThreads = threads.filter((thread) => {
@@ -396,10 +448,33 @@ export function AppSidebar() {
 		return thread.completedAt == null;
 	});
 	const activeRunThreadIds = useActiveRunThreadIds(filteredThreads);
-	const visibleThreads = sortRecentThreads(
-		filteredThreads,
-		activeRunThreadIds,
+	const sortedThreads = sortRecentThreads(filteredThreads, activeRunThreadIds);
+	const threadDays = groupThreadsByDay(sortedThreads, activeRunThreadIds);
+	// Searching looks everywhere, and with nothing recent the list never
+	// opens on an empty space.
+	const showEarlier =
+		showEarlierThreads ||
+		searchNeedle !== "" ||
+		(threadDays.today.length === 0 && threadDays.yesterday.length === 0);
+	const threadEntries: ThreadListEntry[] = [
+		...threadSection("Today", threadDays.today),
+		...threadSection("Yesterday", threadDays.yesterday),
+		...(showEarlier ? threadSection("Earlier", threadDays.earlier) : []),
+	];
+	const visibleThreads = threadEntries.flatMap((entry) =>
+		entry.kind === "thread" ? [entry.thread] : [],
 	);
+	// The server total ignores the sidebar filters, so it only counts
+	// unloaded threads when none is active.
+	const threadFiltersActive =
+		searchNeedle !== "" ||
+		threadSourceFilter !== "all" ||
+		threadProjectFilter !== "all" ||
+		threadCompletionFilter !== "mixed";
+	const unloadedThreadCount = threadFiltersActive
+		? null
+		: Math.max(0, total - threads.length);
+	const canRevealEarlier = !showEarlier && threadDays.earlier.length > 0;
 	const appearance = useAppearanceStore((state) => state.appearance);
 	const panelVisible = isMobile || showsThreadPanel(pathname);
 	const threadLongPress = useLongPress();
@@ -794,7 +869,21 @@ export function AppSidebar() {
 								</SidebarGroupLabel>
 								<SidebarGroupContent className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 									<SidebarMenu className="gap-px">
-										{visibleThreads.map((thread, i) => {
+										{threadEntries.map((entry, i) => {
+											if (entry.kind === "label") {
+												return (
+													<li
+														key={`label:${entry.label}`}
+														className={cn(
+															"px-2 pb-1 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:hidden",
+															i === 0 ? "pt-1" : "pt-3",
+														)}
+													>
+														{entry.label}
+													</li>
+												);
+											}
+											const { thread } = entry;
 											const isActive =
 												pathname ===
 												`/agents/${thread.agentId}/chat/${thread.id}`;
@@ -1098,13 +1187,14 @@ export function AppSidebar() {
 												No conversation matches this search.
 											</li>
 										)}
-										{hasMoreThreads && (
+										{(canRevealEarlier || hasMoreThreads) && (
 											<SidebarMenuItem className="group-data-[collapsible=icon]:hidden">
 												<button
 													type="button"
 													disabled={isLoadingMore}
 													onClick={() => {
-														void loadMoreThreads();
+														setShowEarlierThreads(true);
+														if (!canRevealEarlier) void loadMoreThreads();
 													}}
 													className="mt-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-md text-[12px] text-sidebar-muted-highlight transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground disabled:cursor-default disabled:opacity-60"
 												>
@@ -1113,7 +1203,14 @@ export function AppSidebar() {
 													) : (
 														<ChevronDown className="size-3.5" />
 													)}
-													{isLoadingMore ? "loading…" : "show more"}
+													{isLoadingMore
+														? "Loading…"
+														: showMoreLabel(
+																canRevealEarlier
+																	? threadDays.earlier.length +
+																			(unloadedThreadCount ?? 0)
+																	: unloadedThreadCount,
+															)}
 												</button>
 											</SidebarMenuItem>
 										)}
