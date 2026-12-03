@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -7,6 +8,7 @@ import {
 	ipcMain,
 	Menu,
 	type MenuItemConstructorOptions,
+	Notification,
 	nativeTheme,
 	session,
 	shell,
@@ -44,6 +46,9 @@ let lastSessionRestore = 0;
 let updateOutcome: UpdateOutcome | undefined;
 
 const isMac = process.platform === "darwin";
+// Squirrel names its installer job after the bundle id (electron-builder appId).
+const SHIPIT_LABEL = "app.harnesst.desktop.ShipIt";
+const INSTALL_GRACE_MS = 5 * 60 * 1000;
 // Windows and macOS read it from the executable / bundle; Linux window
 // managers only know the icon a window is given.
 const windowIcon = process.platform === "linux" ? path.join(staticDir, "icon.png") : undefined;
@@ -155,15 +160,43 @@ function showAppWindow(win: BrowserWindow): void {
 function takeUpdateOutcome(): UpdateOutcome | undefined {
 	const { installingVersion } = readConfig();
 	if (!installingVersion) return undefined;
-	updateConfig({ installingVersion: undefined });
+	updateConfig({ installingVersion: undefined, installRequestedAt: undefined });
 	return { version: installingVersion, installed: installingVersion === app.getVersion() };
+}
+
+/**
+ * The version Squirrel's installer is still putting in place, if any. It
+ * verifies the new bundle for a minute or two with no window on screen, and
+ * gives up if the app is opened meanwhile. Past the grace period a failing
+ * installer (which launchd keeps restarting) must not stop the app from opening.
+ */
+function pendingMacInstall(): string | undefined {
+	if (!isMac) return undefined;
+	const { installingVersion, installRequestedAt } = readConfig();
+	if (!installingVersion || installingVersion === app.getVersion()) return undefined;
+	if (!installRequestedAt || Date.now() - installRequestedAt > INSTALL_GRACE_MS) return undefined;
+	try {
+		execFileSync("pgrep", ["-f", SHIPIT_LABEL], { stdio: "ignore" });
+		return installingVersion;
+	} catch {
+		return undefined;
+	}
+}
+
+/** Opened mid-install: say so, then get out of the installer's way. */
+function yieldToInstaller(version: string): void {
+	appQuitting = true;
+	quitting = true;
+	showLauncher();
+	setState({ view: "updating", version, step: "install", local: false });
+	setTimeout(() => app.quit(), 4000);
 }
 
 /** Restart to update: the launcher shows each step until the installer takes over. */
 async function prepareUpdateInstall(version: string): Promise<void> {
 	appQuitting = true;
 	quitting = true;
-	updateConfig({ installingVersion: version });
+	updateConfig({ installingVersion: version, installRequestedAt: Date.now() });
 	const local = stack !== null;
 	appWindow?.destroy();
 	appWindow = null;
@@ -173,6 +206,13 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 	stack = null;
 	await running?.stop((step) => setState({ view: "updating", version, step, local }));
 	setState({ view: "updating", version, step: "install", local });
+	// The installer runs once the app has quit, with no window of its own.
+	if (Notification.isSupported()) {
+		new Notification({
+			title: `Installing Harnesst ${version}`,
+			body: "Harnesst reopens by itself in a minute or two.",
+		}).show();
+	}
 }
 
 /** The proxy sent the window to /auth: the session expired or was cleared. */
@@ -387,6 +427,7 @@ if (!app.requestSingleInstanceLock()) {
 	});
 
 	app.on("activate", () => {
+		if (quitting) return;
 		if (appWindow && !appWindow.isVisible()) {
 			appWindow.show();
 			return;
@@ -418,6 +459,11 @@ if (!app.requestSingleInstanceLock()) {
 		});
 		registerLauncherIpc();
 		buildMenu();
+		const installing = pendingMacInstall();
+		if (installing) {
+			yieldToInstaller(installing);
+			return;
+		}
 		updateOutcome = takeUpdateOutcome();
 		launch();
 		startUpdater({

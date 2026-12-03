@@ -128,7 +128,7 @@ function render(state) {
 		document.getElementById("starting-title").textContent = `Updating to Harnesst ${state.version}`;
 		document.getElementById("steps").hidden = !state.local;
 		document.getElementById("starting-hint").textContent =
-			"Harnesst closes, installs the update and reopens by itself. This can take up to a minute.";
+			"Harnesst closes, installs the update and reopens by itself in a minute or two.";
 		if (state.local) renderSteps(UPDATE_STEPS, state.step);
 		else setStepLabel(UPDATE_STEPS[2][1]);
 		return;
