@@ -1,8 +1,9 @@
 """Redis-backed limits and one-time consumption for 2FA sign-in challenges."""
 
+import math
 from uuid import UUID
 
-from app.exceptions import InvalidCredentialsError
+from app.exceptions import InvalidCredentialsError, TooManyAttemptsError
 from app.redis_client import get_redis
 
 
@@ -16,7 +17,11 @@ def _attempt_key(kind: str, value: str) -> str:
 
 
 async def record_challenge_attempt(user_id: UUID, jti: str) -> None:
-    """Atomically count one guess against both the challenge and the account."""
+    """Atomically count one guess against both the challenge and the account.
+
+    Both windows are fixed: only the first guess sets the TTL, so guessing
+    during a lockout never pushes its end back.
+    """
     redis = get_redis()
     challenge_key = _attempt_key("challenge-attempts", jti)
     user_key = _attempt_key("user-attempts", str(user_id))
@@ -24,23 +29,38 @@ async def record_challenge_attempt(user_id: UUID, jti: str) -> None:
 
     async with redis.pipeline(transaction=True) as pipeline:
         pipeline.exists(used_key)
+        pipeline.set(challenge_key, 0, nx=True, ex=_CHALLENGE_TTL_SECONDS)
         pipeline.incr(challenge_key)
-        pipeline.expire(challenge_key, _CHALLENGE_TTL_SECONDS)
+        pipeline.set(user_key, 0, nx=True, ex=_CHALLENGE_TTL_SECONDS)
         pipeline.incr(user_key)
-        pipeline.expire(user_key, _CHALLENGE_TTL_SECONDS)
-        used, challenge_attempts, _, user_attempts, _ = await pipeline.execute()
+        pipeline.ttl(user_key)
+        (
+            used,
+            _,
+            challenge_attempts,
+            _,
+            user_attempts,
+            user_ttl,
+        ) = await pipeline.execute()
 
-    if (
-        used
-        or challenge_attempts > _MAX_CHALLENGE_ATTEMPTS
-        or user_attempts > _MAX_USER_ATTEMPTS
-    ):
+    if used:
         raise InvalidCredentialsError("Invalid or expired two-factor challenge")
+    if user_attempts > _MAX_USER_ATTEMPTS:
+        minutes = max(1, math.ceil(user_ttl / 60))
+        unit = "minute" if minutes == 1 else "minutes"
+        raise TooManyAttemptsError(f"Too many attempts. Try again in {minutes} {unit}.")
+    if challenge_attempts > _MAX_CHALLENGE_ATTEMPTS:
+        raise TooManyAttemptsError("Too many attempts. Sign in again to continue.")
 
 
-async def consume_challenge(jti: str) -> None:
-    """Mark a successfully verified challenge as single-use."""
-    consumed = await get_redis().set(
+async def consume_challenge(user_id: UUID, jti: str) -> None:
+    """Mark a successfully verified challenge as single-use.
+
+    A verified code also clears the account's guess count, so earlier typos
+    do not lock the owner out of their next sign-in.
+    """
+    redis = get_redis()
+    consumed = await redis.set(
         _attempt_key("used", jti),
         "1",
         nx=True,
@@ -48,3 +68,4 @@ async def consume_challenge(jti: str) -> None:
     )
     if not consumed:
         raise InvalidCredentialsError("Invalid or expired two-factor challenge")
+    await redis.delete(_attempt_key("user-attempts", str(user_id)))

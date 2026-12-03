@@ -234,7 +234,7 @@ class AuthService:
         workspace_id = await self.hydrate_signin_workspace(user, workspace_value)
         await self._ensure_password_auth(workspace_id)
         await UserService(self.db).verify_second_factor(user.id, data.code)
-        await consume_challenge(decoded.jti)
+        await consume_challenge(user.id, decoded.jti)
         return self.build_jwt_for_user(user, remember_me=decoded.remember_me)
 
     async def setup(self, data: SignupRequest) -> tuple[UserDB, str]:

@@ -59,6 +59,10 @@ class InvalidCredentialsError(DomainError):
     """Signin failed (wrong email/password, or password auth disabled)."""
 
 
+class TooManyAttemptsError(DomainError):
+    """A rate limit on guesses (2FA sign-in codes) is exhausted."""
+
+
 class NoInviteError(DomainError):
     """OAuth signup attempted with no matching invite."""
 
@@ -137,6 +141,7 @@ STATUS: dict[type[DomainError], int] = {
     DomainValidationError: 400,
     PermissionDeniedError: 403,
     InvalidCredentialsError: 401,
+    TooManyAttemptsError: 429,
     ModelUnavailableError: 409,
     SandboxUnavailableError: 409,
     StaleApprovalError: 409,
