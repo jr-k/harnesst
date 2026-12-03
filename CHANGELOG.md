@@ -1,5 +1,18 @@
 # Changelog
 
+## [2026.12.13](https://github.com/jr-k/harnesst/compare/v2026.12.12...v2026.12.13) (2026-12-03)
+
+
+### Features
+
+* **agents:** always allow a tool from its approval card ([9ceb6d3](https://github.com/jr-k/harnesst/commit/9ceb6d3eb26e21fa85dd307f6788b2d2a1370812))
+* **web:** shared select component across settings and dialogs ([9ceb6d3](https://github.com/jr-k/harnesst/commit/9ceb6d3eb26e21fa85dd307f6788b2d2a1370812))
+
+
+### Bug Fixes
+
+* **desktop:** trigger the macOS local network prompt from the app ([9ceb6d3](https://github.com/jr-k/harnesst/commit/9ceb6d3eb26e21fa85dd307f6788b2d2a1370812))
+
 ## [2026.12.12](https://github.com/jr-k/harnesst/compare/v2026.12.11...v2026.12.12) (2026-12-02)
 
 
