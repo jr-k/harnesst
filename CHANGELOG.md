@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.19](https://github.com/jr-k/harnesst/compare/v2026.12.18...v2026.12.19) (2026-12-03)
+
+
+### Bug Fixes
+
+* **runs:** clear a stale approval flag when a resume ends without settling it ([#472](https://github.com/jr-k/harnesst/issues/472)) ([8a9cfd8](https://github.com/jr-k/harnesst/commit/8a9cfd8de13952352809429f86dc184fbd1a6c1b))
+
 ## [2026.12.18](https://github.com/jr-k/harnesst/compare/v2026.12.17...v2026.12.18) (2026-12-03)
 
 
