@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.16](https://github.com/jr-k/harnesst/compare/v2026.12.15...v2026.12.16) (2026-12-03)
+
+
+### Bug Fixes
+
+* **desktop:** keep the in-memory Redis replies in order after a cancelled read ([#466](https://github.com/jr-k/harnesst/issues/466)) ([13248e3](https://github.com/jr-k/harnesst/commit/13248e3373ece859a4783f86d773b5f6396e3d81))
+
 ## [2026.12.15](https://github.com/jr-k/harnesst/compare/v2026.12.14...v2026.12.15) (2026-12-03)
 
 
