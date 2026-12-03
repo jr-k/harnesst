@@ -8,6 +8,7 @@ import { type LocalSession, openLocalSession } from "./session";
 import { WebServer } from "./web";
 
 export type StartStep = "database" | "server" | "interface";
+export type StopStep = "server" | "database";
 
 /** Everything "run on this computer" needs: PostgreSQL, the backend and the interface. */
 export class LocalStack {
@@ -48,11 +49,13 @@ export class LocalStack {
 	}
 
 	/** Reverse start order; each stop is awaited so the backend's final snapshot reaches disk. */
-	async stop(): Promise<void> {
+	async stop(onStep?: (step: StopStep) => void): Promise<void> {
+		onStep?.("server");
 		this.web?.stop();
 		this.web = null;
 		await this.backend?.stop();
 		this.backend = null;
+		onStep?.("database");
 		await this.postgres?.stop();
 		this.postgres = null;
 	}

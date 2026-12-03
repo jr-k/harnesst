@@ -15,13 +15,22 @@ import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./confi
 import { requestLocalNetworkAccess } from "./local-network";
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
 import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
-import { LocalStack, type StartStep } from "./stack";
+import { LocalStack, type StartStep, type StopStep } from "./stack";
 import { startUpdater, updateMenuItem } from "./updater";
+
+/** How the last update restart went, told once on the next start. */
+type UpdateOutcome = { version: string; installed: boolean };
 
 type LauncherState =
 	| { view: "choose"; serverUrl?: string; error?: string }
-	| { view: "starting"; step: StartStep | "session"; firstLaunch: boolean }
-	| { view: "starting"; step: "remote"; serverUrl: string }
+	| {
+			view: "starting";
+			step: StartStep | "session";
+			firstLaunch: boolean;
+			update?: UpdateOutcome;
+	  }
+	| { view: "starting"; step: "remote"; serverUrl: string; update?: UpdateOutcome }
+	| { view: "updating"; version: string; step: StopStep | "install"; local: boolean }
 	| { view: "failed"; message: string; mode: Mode };
 
 let launcher: BrowserWindow | null = null;
@@ -32,6 +41,7 @@ let state: LauncherState = { view: "choose" };
 let quitting = false;
 let appQuitting = false;
 let lastSessionRestore = 0;
+let updateOutcome: UpdateOutcome | undefined;
 
 const isMac = process.platform === "darwin";
 // Windows and macOS read it from the executable / bundle; Linux window
@@ -139,6 +149,30 @@ function showAppWindow(win: BrowserWindow): void {
 	win.show();
 	win.focus();
 	closeLauncher();
+	updateOutcome = undefined;
+}
+
+function takeUpdateOutcome(): UpdateOutcome | undefined {
+	const { installingVersion } = readConfig();
+	if (!installingVersion) return undefined;
+	updateConfig({ installingVersion: undefined });
+	return { version: installingVersion, installed: installingVersion === app.getVersion() };
+}
+
+/** Restart to update: the launcher shows each step until the installer takes over. */
+async function prepareUpdateInstall(version: string): Promise<void> {
+	appQuitting = true;
+	quitting = true;
+	updateConfig({ installingVersion: version });
+	const local = stack !== null;
+	appWindow?.destroy();
+	appWindow = null;
+	showLauncher();
+	setState({ view: "updating", version, step: local ? "server" : "install", local });
+	const running = stack;
+	stack = null;
+	await running?.stop((step) => setState({ view: "updating", version, step, local }));
+	setState({ view: "updating", version, step: "install", local });
 }
 
 /** The proxy sent the window to /auth: the session expired or was cleared. */
@@ -179,15 +213,16 @@ async function fail(mode: Mode, reason: string): Promise<void> {
 async function launchLocal(): Promise<void> {
 	showLauncher();
 	const firstLaunch = !fs.existsSync(path.join(dataDir, "postgres"));
-	setState({ view: "starting", step: "database", firstLaunch });
+	const update = updateOutcome;
+	setState({ view: "starting", step: "database", firstLaunch, update });
 	await stopLocal();
 	const local = new LocalStack((reason) => {
 		if (stack === local) void fail("local", reason);
 	});
 	stack = local;
 	try {
-		await local.start((step) => setState({ view: "starting", step, firstLaunch }));
-		setState({ view: "starting", step: "session", firstLaunch });
+		await local.start((step) => setState({ view: "starting", step, firstLaunch, update }));
+		setState({ view: "starting", step: "session", firstLaunch, update });
 		appOrigin = local.origin;
 		const win = createAppWindow("local");
 		const { needsModelSetup } = await local.openSession(win.webContents.session);
@@ -201,7 +236,7 @@ async function launchLocal(): Promise<void> {
 
 async function launchRemote(serverUrl: string): Promise<void> {
 	showLauncher();
-	setState({ view: "starting", step: "remote", serverUrl });
+	setState({ view: "starting", step: "remote", serverUrl, update: updateOutcome });
 	await stopLocal();
 	try {
 		await fetch(serverUrl, { signal: AbortSignal.timeout(15_000) });
@@ -383,16 +418,13 @@ if (!app.requestSingleInstanceLock()) {
 		});
 		registerLauncherIpc();
 		buildMenu();
+		updateOutcome = takeUpdateOutcome();
 		launch();
 		startUpdater({
 			onStatusChange: buildMenu,
 			// The installer quits the app itself; the local stack must be down
 			// first, as on a regular quit.
-			beforeInstall: async () => {
-				appQuitting = true;
-				quitting = true;
-				await stopLocal();
-			},
+			beforeInstall: prepareUpdateInstall,
 		});
 	});
 }

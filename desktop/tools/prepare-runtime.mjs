@@ -71,6 +71,25 @@ function pythonExecutable() {
 		: path.join(runtimeDir, "python", "bin", "python3");
 }
 
+// Timestamp-checked bytecode goes stale as soon as a copy or the packager
+// touches file times, and the app never writes bytecode (it may live on a
+// read-only volume), so every launch would recompile thousands of modules in
+// memory. Unchecked hashes stay valid. Outside `strict`, failures are ignored
+// like pip does: some packages ship templates that are not valid Python.
+function compileBytecode(dir, { strict = false } = {}) {
+	sh(pythonExecutable(), [
+		"-c",
+		[
+			"import compileall, py_compile, sys",
+			"ok = compileall.compile_dir(sys.argv[1], quiet=1 if sys.argv[2] == '1' else 2, force=True,",
+			"    workers=0, invalidation_mode=py_compile.PycInvalidationMode.UNCHECKED_HASH)",
+			"sys.exit(0 if ok or sys.argv[2] != '1' else 1)",
+		].join("\n"),
+		dir,
+		strict ? "1" : "0",
+	]);
+}
+
 function preparePython() {
 	const installDir = path.join(cacheDir, "python");
 	const env = { ...process.env, UV_PYTHON_INSTALL_DIR: installDir };
@@ -121,12 +140,12 @@ function preparePython() {
 		"--python",
 		pythonExecutable(),
 		"--break-system-packages",
-		"--compile-bytecode",
 		"--link-mode",
 		"copy",
 		"-r",
 		requirements,
 	]);
+	compileBytecode(stdlib);
 	// Console-script launchers: the backend runs as `python -m`, and on
 	// Windows each .exe here would cost one code signature per build.
 	if (isWindows) fs.rmSync(path.join(target, "Scripts"), { recursive: true, force: true });
@@ -143,16 +162,7 @@ function prepareBackend() {
 			filter: (source) => path.basename(source) !== "__pycache__",
 		});
 	}
-	// Unchecked hashes stay valid whatever the packager does to file times,
-	// and the app never writes bytecode (it may live on a read-only volume).
-	sh(pythonExecutable(), [
-		"-m",
-		"compileall",
-		"-q",
-		"--invalidation-mode",
-		"unchecked-hash",
-		target,
-	]);
+	compileBytecode(target, { strict: true });
 	return { backend: relative(target) };
 }
 

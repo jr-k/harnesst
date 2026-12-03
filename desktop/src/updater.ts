@@ -14,8 +14,8 @@ type UpdateStatus =
 
 type UpdaterOptions = {
 	onStatusChange: () => void;
-	/** Shuts the app down cleanly before the installer replaces it. */
-	beforeInstall: () => Promise<void>;
+	/** Shuts the app down cleanly, showing progress, before the installer replaces it. */
+	beforeInstall: (version: string) => Promise<void>;
 };
 
 let status: UpdateStatus = { state: "idle" };
@@ -55,7 +55,7 @@ async function promptRestart(version: string): Promise<void> {
 async function installUpdate(): Promise<void> {
 	if (status.state !== "ready" || installing) return;
 	installing = true;
-	await options?.beforeInstall();
+	await options?.beforeInstall(status.version);
 	autoUpdater.quitAndInstall(true, true);
 }
 

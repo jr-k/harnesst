@@ -9,6 +9,12 @@ const LOCAL_STEPS = [
 	["session", "Opening your workspace"],
 ];
 
+const UPDATE_STEPS = [
+	["server", "Stopping the server"],
+	["database", "Stopping the database"],
+	["install", "Installing the update"],
+];
+
 const views = {
 	choose: document.getElementById("choose"),
 	starting: document.getElementById("starting"),
@@ -62,25 +68,33 @@ function setStepLabel(text) {
 	label.classList.add("enter");
 }
 
-function renderSteps(current) {
+function renderSteps(steps, current) {
 	const list = document.getElementById("steps");
-	const index = LOCAL_STEPS.findIndex(([key]) => key === current);
-	if (list.children.length !== LOCAL_STEPS.length) {
-		list.style.setProperty("--count", String(LOCAL_STEPS.length));
+	const index = steps.findIndex(([key]) => key === current);
+	if (list.dataset.steps !== steps.map(([key]) => key).join()) {
+		list.dataset.steps = steps.map(([key]) => key).join();
+		list.style.setProperty("--count", String(steps.length));
 		list.replaceChildren(
-			...LOCAL_STEPS.map((_, position) => {
+			...steps.map((_, position) => {
 				const item = document.createElement("li");
 				item.style.setProperty("--i", String(position));
 				return item;
 			}),
 		);
 	}
-	LOCAL_STEPS.forEach((_, position) => {
+	steps.forEach((_, position) => {
 		const item = list.children[position];
 		item.classList.toggle("active", position === index);
 		item.classList.toggle("done", position < index);
 	});
-	setStepLabel(LOCAL_STEPS[index]?.[1] ?? "");
+	setStepLabel(steps[index]?.[1] ?? "");
+}
+
+function updateHint(update) {
+	if (!update) return "";
+	return update.installed
+		? `Updated to Harnesst ${update.version}.`
+		: `Harnesst ${update.version} could not be installed. It will be offered again.`;
 }
 
 function render(state) {
@@ -101,11 +115,22 @@ function render(state) {
 			: "Starting Harnesst";
 		document.getElementById("steps").hidden = remote;
 		document.getElementById("starting-hint").textContent =
-			!remote && state.firstLaunch
+			updateHint(state.update) ||
+			(!remote && state.firstLaunch
 				? "The first launch prepares the database and can take a minute."
-				: "";
+				: "");
 		if (remote) setStepLabel(state.serverUrl ?? "");
-		else renderSteps(state.step);
+		else renderSteps(LOCAL_STEPS, state.step);
+		return;
+	}
+	if (state.view === "updating") {
+		show("starting");
+		document.getElementById("starting-title").textContent = `Updating to Harnesst ${state.version}`;
+		document.getElementById("steps").hidden = !state.local;
+		document.getElementById("starting-hint").textContent =
+			"Harnesst closes, installs the update and reopens by itself. This can take up to a minute.";
+		if (state.local) renderSteps(UPDATE_STEPS, state.step);
+		else setStepLabel(UPDATE_STEPS[2][1]);
 		return;
 	}
 	show("failed");
