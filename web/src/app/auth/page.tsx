@@ -4,7 +4,7 @@ import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import * as authApi from "@/lib/api/resources/auth";
-import { getApiErrorMessage } from "@/lib/api/errors";
+import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import type { AuthProviders } from "@/types/auth";
 import { AuthShell } from "@/components/auth/auth-shell";
 import {
@@ -142,6 +142,19 @@ function AuthPageContent() {
 		}
 	};
 
+	const returnToPasswordStep = () => {
+		setTwoFactorRequired(false);
+		setTwoFactorCode("");
+		setError(null);
+		router.replace(
+			returnTo
+				? `/auth?returnTo=${encodeURIComponent(returnTo)}`
+				: next
+					? `/auth?next=${encodeURIComponent(next)}`
+					: "/auth",
+		);
+	};
+
 	const handleTwoFactorSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (!twoFactorRequired) return;
@@ -151,6 +164,9 @@ function AuthPageContent() {
 			await authApi.verifyTwoFactorSignIn(twoFactorCode);
 			router.push(destination);
 		} catch (err: unknown) {
+			// A 429 means this verification step is spent: further codes would
+			// be refused even when valid, so the password step has to run again.
+			if (toApiError(err).status === 429) returnToPasswordStep();
 			setError(getApiErrorMessage(err, "Invalid authentication code"));
 		} finally {
 			setIsLoading(false);
@@ -215,18 +231,7 @@ function AuthPageContent() {
 					</AuthSubmitButton>
 					<button
 						type="button"
-						onClick={() => {
-							setTwoFactorRequired(false);
-							setTwoFactorCode("");
-							setError(null);
-							router.replace(
-								returnTo
-									? `/auth?returnTo=${encodeURIComponent(returnTo)}`
-									: next
-										? `/auth?next=${encodeURIComponent(next)}`
-										: "/auth",
-							);
-						}}
+						onClick={returnToPasswordStep}
 						className="cursor-pointer text-[12.5px] font-semibold text-meta hover:text-foreground"
 					>
 						Back to sign in
