@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.20](https://github.com/jr-k/harnesst/compare/v2026.12.19...v2026.12.20) (2026-12-03)
+
+
+### Bug Fixes
+
+* **desktop:** don't let a reopened app abort a macOS update install ([#474](https://github.com/jr-k/harnesst/issues/474)) ([9a4d233](https://github.com/jr-k/harnesst/commit/9a4d233018dc7a8690280a86d221953ac7a4f34e))
+
 ## [2026.12.19](https://github.com/jr-k/harnesst/compare/v2026.12.18...v2026.12.19) (2026-12-03)
 
 
