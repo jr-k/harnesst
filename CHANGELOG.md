@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.14](https://github.com/jr-k/harnesst/compare/v2026.12.13...v2026.12.14) (2026-12-03)
+
+
+### Features
+
+* **desktop:** approve sudo for Computer commands from the conversation ([#462](https://github.com/jr-k/harnesst/issues/462)) ([d7db7d7](https://github.com/jr-k/harnesst/commit/d7db7d79b14ba0d082687abd7d39249bbfcde93f))
+
 ## [2026.12.13](https://github.com/jr-k/harnesst/compare/v2026.12.12...v2026.12.13) (2026-12-03)
 
 
