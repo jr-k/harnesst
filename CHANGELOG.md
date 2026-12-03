@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.18](https://github.com/jr-k/harnesst/compare/v2026.12.17...v2026.12.18) (2026-12-03)
+
+
+### Bug Fixes
+
+* **auth:** answer two-factor lockouts with a 429 and the time left ([#470](https://github.com/jr-k/harnesst/issues/470)) ([01cd347](https://github.com/jr-k/harnesst/commit/01cd347e16e38129a222fe08f4d8eb5902fa8da0))
+
 ## [2026.12.17](https://github.com/jr-k/harnesst/compare/v2026.12.16...v2026.12.17) (2026-12-03)
 
 
