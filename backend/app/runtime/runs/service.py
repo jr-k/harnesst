@@ -493,6 +493,7 @@ class RunService:
         self, thread_id: str, run_id: str, workspace_id: UUID
     ) -> None:
         """Promote one queued prompt, then stop the turn currently executing."""
+        await self.reconcile_awaiting_input(thread_id, workspace_id)
         current_run_id: str | None = None
         async with AsyncSessionLocal() as db:
             repository = RunRepository(db, workspace_id)
@@ -759,6 +760,13 @@ class RunService:
             # claimable. Publish the end first so the next run cannot overtake
             # the terminal event observed by thread-scoped stream sessions.
             await self._signal_dispatch()
+            if was_command and status not in (RunStatus.success, RunStatus.interrupted):
+                try:
+                    await self.reconcile_awaiting_input(thread_id, record.workspace_id)
+                except Exception:
+                    logger.exception(
+                        "Could not reconcile awaiting input (run %s)", run_id
+                    )
         # `thread_id is None` means the guarded UPDATE matched nothing, which
         # covers three different situations and only two of them are finished:
         #   1. the run was already terminal — expire, it is over;
@@ -775,6 +783,38 @@ class RunService:
                 run_id, record.workspace_id if record is not None else None
             )
         return record
+
+    async def reconcile_awaiting_input(
+        self, thread_id: str, workspace_id: UUID
+    ) -> None:
+        """Clear `awaiting_input` when the checkpoint holds no pending interrupt.
+
+        Only a successful resume clears the flag, so a resume cancelled or
+        failed after it consumed the interrupt leaves it set with nothing to
+        approve: queued prompts are then never claimed and cannot be sent now.
+        """
+        async with AsyncSessionLocal() as db:
+            thread = await ThreadRepository(db, workspace_id).get(thread_id)
+            if thread is None or not thread.awaiting_input:
+                return
+        async with get_checkpointer() as checkpointer:
+            scope = await load_interrupt_scope(
+                checkpointer, checkpoint_thread_id(workspace_id, thread_id)
+            )
+        if scope is not None:
+            return
+        async with AsyncSessionLocal() as db:
+            repository = RunRepository(db, workspace_id)
+            await repository.lock_thread_runs(thread_id)
+            # A run claimed meanwhile settles the flag itself when it ends.
+            if await repository.get_current_for_thread(thread_id) is not None:
+                return
+            await ThreadRepository(db, workspace_id).set_awaiting_input(
+                thread_id, False
+            )
+            await db.commit()
+        logger.warning("Cleared a stale awaiting_input flag on thread %s", thread_id)
+        await self._signal_dispatch()
 
     # --- reaper support -----------------------------------------------------
 
