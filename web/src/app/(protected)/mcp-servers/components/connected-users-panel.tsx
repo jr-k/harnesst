@@ -403,7 +403,15 @@ export function ConnectedUsersPanel({
 									<StatusBadge status={connection.status} />
 									<button
 										type="button"
-										disabled={revokingId === connection.userId}
+										disabled={
+											!connection.canRevoke ||
+											revokingId === connection.userId
+										}
+										title={
+											connection.canRevoke
+												? undefined
+												: "Only the instance owner can revoke an admin's connection."
+										}
 										onClick={() => {
 											void handleRevoke(connection);
 										}}

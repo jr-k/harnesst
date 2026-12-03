@@ -196,6 +196,17 @@ export async function disconnectAllMyMcpConnections(): Promise<MCPConnectionDisc
 	return response.data;
 }
 
+/** Disconnect every personal MCP account of one workspace member. Admins can
+ * do it for members and editors, the instance owner for anyone. */
+export async function disconnectUserMcpConnections(
+	userId: string,
+): Promise<MCPConnectionDisconnectSummary> {
+	const response = await api.delete<MCPConnectionDisconnectSummary>(
+		`/mcp-servers/connections/users/${userId}`,
+	);
+	return response.data;
+}
+
 /** Probe a saved server as the caller (may answer with an OAuth URL). */
 export async function testMcpServerConnection(
 	serverId: string,

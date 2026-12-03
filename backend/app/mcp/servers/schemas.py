@@ -270,6 +270,9 @@ class MCPServerConnectionResponse(SQLModel):
     picture_url: str | None = None
     image_revision: UUID | None = None
     status: Literal["active", "expired"] = "active"
+    # False for an admin's or the instance owner's connection, unless the
+    # caller is the instance owner.
+    can_revoke: bool = True
 
 
 class MCPConnectionReference(SQLModel):

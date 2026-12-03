@@ -21,6 +21,7 @@ from app.desktop.settings import desktop_settings
 from app.exceptions import (
     DomainValidationError,
     NotFoundError,
+    PermissionDeniedError,
 )
 from app.mcp.client.auth import hosted_oauth_redirect_strategy
 from app.mcp.client.connectivity import (
@@ -181,6 +182,25 @@ def _user_credential_plaintext(
     return personal_headers_json(
         server.personal_header_names,
         [(header.name.strip(), header.value) for header in payload.headers or []],
+    )
+
+
+def _require_connection_manager(actor: UserDB) -> None:
+    if not actor.is_instance_owner and actor.role != WorkspaceRole.admin:
+        raise PermissionDeniedError("admin access required")
+
+
+def can_manage_connections_of(
+    actor: UserDB, target: UserDB, target_role: WorkspaceRole
+) -> bool:
+    """The instance owner manages anyone's MCP connections; a workspace admin
+    those of members and editors, never another admin's or the owner's."""
+    if actor.id == target.id or actor.is_instance_owner:
+        return True
+    return (
+        actor.role == WorkspaceRole.admin
+        and target_role != WorkspaceRole.admin
+        and not target.is_instance_owner
     )
 
 
@@ -935,12 +955,13 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
         return {"deleted_keys": deleted}
 
     async def list_connections(
-        self, server_id: UUID
+        self, server_id: UUID, actor: UserDB
     ) -> list[MCPServerConnectionResponse]:
         """Users holding a stored OAuth token (or their own API key / header
         values) for the server, with a coarse token status: ``expired`` when
         the access token is past its expiry and no refresh token can renew it,
-        ``active`` otherwise."""
+        ``active`` otherwise, and whether ``actor`` may revoke it."""
+        _require_connection_manager(actor)
         server = await self.get(server_id)
         if self.workspace_id is None:
             raise RuntimeError("workspace_id is required")
@@ -958,15 +979,22 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 except ValueError:
                     continue
 
-        if self.workspace_id is not None:
-            user_ids = [
-                user_id
-                for user_id in user_ids
-                if await self.workspaces.get_membership(self.workspace_id, user_id)
-                is not None
-            ]
+        roles: dict[UUID, WorkspaceRole] = {}
+        for user_id in user_ids:
+            membership = await self.workspaces.get_membership(
+                self.workspace_id, user_id
+            )
+            if membership is not None:
+                roles[user_id] = membership.role
+        user_ids = [user_id for user_id in user_ids if user_id in roles]
         users = await UserRepository(self.db).list_by_ids(user_ids)
         users_by_id = {user.id: user for user in users}
+
+        def can_revoke(user_id: UUID) -> bool:
+            user = users_by_id.get(user_id)
+            return user is None or can_manage_connections_of(
+                actor, user, roles[user_id]
+            )
 
         connections: list[MCPServerConnectionResponse] = []
         for user_id in user_ids:
@@ -979,6 +1007,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                         email=user.email if user else None,
                         picture_url=user.picture_url if user else None,
                         image_revision=user.image_revision if user else None,
+                        can_revoke=can_revoke(user_id),
                     )
                 )
                 continue
@@ -1003,24 +1032,48 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                     picture_url=user.picture_url if user else None,
                     image_revision=user.image_revision if user else None,
                     status="expired" if expired else "active",
+                    can_revoke=can_revoke(user_id),
                 )
             )
 
         connections.sort(key=lambda c: (c.name or c.email or str(c.user_id)).lower())
         return connections
 
-    async def delete_connection(self, server_id: UUID, user_id: UUID) -> dict:
+    async def _connection_target(self, actor: UserDB, user_id: UUID) -> UserDB:
+        """The workspace member whose connections ``actor`` acts on, hydrated
+        with their role, once the hierarchy allows it."""
+        _require_connection_manager(actor)
+        if self.workspace_id is None:
+            raise RuntimeError("workspace_id is required")
+        membership = await self.workspaces.get_membership(self.workspace_id, user_id)
+        target = await UserRepository(self.db).get(user_id)
+        if membership is None or target is None:
+            raise NotFoundError("User not found")
+        target.set_workspace_membership(membership)
+        if not can_manage_connections_of(actor, target, membership.role):
+            raise PermissionDeniedError(
+                "Only the instance owner can disconnect an admin's connections"
+            )
+        return target
+
+    async def disconnect_user_connections(
+        self, actor: UserDB, user_id: UUID, server_id: UUID | None = None
+    ) -> MCPConnectionDisconnectSummary:
+        """Disconnect another member's personal accounts, on one server or on
+        all of them, as they could themselves (provider tokens revoked)."""
+        target = await self._connection_target(actor, user_id)
+        if server_id is None:
+            return await self.disconnect_all_my_connections(target)
+        return await self.disconnect_my_connection(server_id, target)
+
+    async def delete_connection(
+        self, server_id: UUID, user_id: UUID, actor: UserDB
+    ) -> dict:
         """Revoke one user's connection: clear their stored tokens, client
         info and OAuth metadata for the server. The user re-authenticates on
         their next use."""
+        await self._connection_target(actor, user_id)
         server = await self.get(server_id)
-        if self.workspace_id is None:
-            raise RuntimeError("workspace_id is required")
-        if (
-            self.workspace_id is not None
-            and await self.workspaces.get_membership(self.workspace_id, user_id) is None
-        ):
-            raise NotFoundError("User not found")
         if server.uses_user_credentials:
             deleted = await self.repository.delete_user_credential(server_id, user_id)
             return {"deleted_keys": int(deleted)}
