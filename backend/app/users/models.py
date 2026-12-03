@@ -45,6 +45,11 @@ class UserDB(UserBase, BaseDBModel, table=True):
     notifications_enabled: bool = Field(default=True, nullable=False)
     # Desktop only: the Computer server's write tools run without approval.
     auto_approve_computer_tools: bool = Field(default=False, nullable=False)
+    # Desktop only: the user's session password, encrypted (app.utils.
+    # encryption), answering sudo for the Computer server's commands.
+    computer_sudo_password_encrypted: str | None = Field(default=None, nullable=True)
+    # Desktop only: commands use sudo with the saved password without asking.
+    auto_approve_computer_sudo: bool = Field(default=False, nullable=False)
     new_conversation_agent: NewConversationAgent = Field(
         default=NewConversationAgent.default,
         sa_column=Column(

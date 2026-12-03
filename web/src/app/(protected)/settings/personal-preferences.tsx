@@ -16,6 +16,7 @@ import { usePreferencesOnboarding } from "@/components/providers/preferences-onb
 import { Switch } from "@/components/ui/switch";
 import { useAccountNotifications } from "@/hooks/use-account-notifications";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import * as desktopApi from "@/lib/api/resources/desktop";
 import { getBackendVersion } from "@/lib/api/resources/system";
 import * as usersApi from "@/lib/api/resources/users";
 import { useDesktopShell } from "@/hooks/use-desktop-shell";
@@ -42,6 +43,9 @@ import {
 	SettingsSegmented,
 	SettingsSelect,
 	settingsButtonClass,
+	settingsDangerButtonClass,
+	settingsInputClass,
+	settingsPrimaryButtonClass,
 } from "./settings-ui";
 
 const GITHUB_URL = "https://github.com/jr-k/harnesst";
@@ -372,25 +376,196 @@ export function ComputerSettings() {
 	};
 
 	return (
-		<SettingsSection title="Approvals">
+		<>
+			<SettingsSection title="Approvals">
+				<SettingsRow
+					title="Allow all Computer actions"
+					description={
+						error ??
+						"Agents run shell commands and change files on this computer without asking first. Reading files and folders never asks."
+					}
+					descriptionTone={error ? "error" : "default"}
+					control={
+						<Switch
+							checked={user?.autoApproveComputerTools ?? false}
+							disabled={user === null || saving}
+							onCheckedChange={(checked) => {
+								void toggle(checked);
+							}}
+							aria-label="Allow all Computer actions"
+						/>
+					}
+				/>
+			</SettingsSection>
+			<SudoPasswordSettings />
+		</>
+	);
+}
+
+function SudoPasswordSettings() {
+	const [status, setStatus] = useState<desktopApi.SudoStatus | null>(null);
+	const [editing, setEditing] = useState(false);
+	const [password, setPassword] = useState("");
+	const [busy, setBusy] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const [autoApproveError, setAutoApproveError] = useState<string | null>(
+		null,
+	);
+
+	useEffect(() => {
+		desktopApi
+			.getSudoStatus()
+			.then(setStatus)
+			.catch((caught: unknown) => {
+				setError(getApiErrorMessage(caught, "Could not load this setting."));
+			});
+	}, []);
+
+	const toggleAutoApprove = async (checked: boolean) => {
+		setBusy(true);
+		setAutoApproveError(null);
+		try {
+			setStatus(await desktopApi.setSudoAutoApprove(checked));
+		} catch (caught) {
+			setAutoApproveError(
+				getApiErrorMessage(caught, "Could not save this choice."),
+			);
+		} finally {
+			setBusy(false);
+		}
+	};
+
+	const run = async (action: () => Promise<desktopApi.SudoStatus>) => {
+		setBusy(true);
+		setError(null);
+		try {
+			setStatus(await action());
+			setEditing(false);
+			setPassword("");
+		} catch (caught) {
+			setError(getApiErrorMessage(caught, "Could not save the password."));
+		} finally {
+			setBusy(false);
+		}
+	};
+
+	const unsupported = status !== null && !status.supported;
+	const description = unsupported
+		? "Not available on this system. Windows asks for administrator approval in its own dialog."
+		: status?.saved
+			? "Saved, so approving a sudo command no longer asks for it. It is stored encrypted on this computer and hidden from command output."
+			: "Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on this computer.";
+
+	return (
+		<SettingsSection title="Administrator access">
 			<SettingsRow
-				title="Allow all Computer actions"
-				description={
-					error ??
-					"Agents run shell commands and change files on this computer without asking first. Reading files and folders never asks."
-				}
+				title="Session password for sudo"
+				htmlFor={editing ? "sudo-password" : undefined}
+				description={error ?? description}
 				descriptionTone={error ? "error" : "default"}
 				control={
-					<Switch
-						checked={user?.autoApproveComputerTools ?? false}
-						disabled={user === null || saving}
-						onCheckedChange={(checked) => {
-							void toggle(checked);
-						}}
-						aria-label="Allow all Computer actions"
-					/>
+					status === null || unsupported ? null : editing ? (
+						<button
+							type="button"
+							className={settingsButtonClass}
+							disabled={busy}
+							onClick={() => {
+								setEditing(false);
+								setPassword("");
+								setError(null);
+							}}
+						>
+							Cancel
+						</button>
+					) : status.saved ? (
+						<>
+							<button
+								type="button"
+								className={settingsButtonClass}
+								onClick={() => {
+									setEditing(true);
+								}}
+							>
+								Change
+							</button>
+							<button
+								type="button"
+								className={settingsDangerButtonClass}
+								disabled={busy}
+								onClick={() => {
+									void run(desktopApi.forgetSudoPassword);
+								}}
+							>
+								Remove
+							</button>
+						</>
+					) : (
+						<button
+							type="button"
+							className={settingsButtonClass}
+							onClick={() => {
+								setEditing(true);
+							}}
+						>
+							Add password
+						</button>
+					)
 				}
-			/>
+			>
+				{editing && (
+					<form
+						className="mt-3 flex flex-col gap-2 sm:flex-row"
+						onSubmit={(event) => {
+							event.preventDefault();
+							void run(() => desktopApi.saveSudoPassword(password));
+						}}
+					>
+						<input
+							id="sudo-password"
+							type="password"
+							autoComplete="current-password"
+							autoFocus
+							value={password}
+							disabled={busy}
+							onChange={(event) => {
+								setPassword(event.target.value);
+							}}
+							placeholder="Password of this computer's session"
+							className={`sm:max-w-[320px] ${settingsInputClass}`}
+						/>
+						<button
+							type="submit"
+							className={settingsPrimaryButtonClass}
+							disabled={busy || password.length === 0}
+						>
+							{busy && <Loader2 className="animate-spin" />}
+							{busy ? "Checking…" : "Save"}
+						</button>
+					</form>
+				)}
+			</SettingsRow>
+			{status !== null && !unsupported && (
+				<SettingsRow
+					title="Use sudo without asking"
+					description={
+						autoApproveError ??
+						(status.saved
+							? "Commands run as administrator with the saved password, without asking you to approve them."
+							: "Save the session password first. Until then, each sudo command asks you to approve it.")
+					}
+					descriptionTone={autoApproveError ? "error" : "default"}
+					control={
+						<Switch
+							checked={status.autoApprove && status.saved}
+							disabled={busy || !status.saved}
+							onCheckedChange={(checked) => {
+								void toggleAutoApprove(checked);
+							}}
+							aria-label="Use sudo without asking"
+						/>
+					}
+				/>
+			)}
 		</SettingsSection>
 	);
 }
