@@ -15,6 +15,8 @@ export interface DesktopConfig {
 	serverUrl?: string;
 	/** Reused across launches: OAuth redirect URIs registered with MCP servers embed them. */
 	ports?: Partial<Ports>;
+	/** The version an update restart installs, read back by the next launch. */
+	installingVersion?: string;
 }
 
 const configFile = path.join(dataDir, "config.json");
