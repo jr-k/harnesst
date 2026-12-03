@@ -270,6 +270,28 @@ class AgentMCPServerService(BaseService[AgentMCPServerDB, AgentMCPServerReposito
         await self._stage_agents_changed()
         return updated
 
+    async def set_tool_status(
+        self, agent_id: UUID, server_id: UUID, tool_name: str, status: ToolStatus
+    ) -> AgentMCPServerDB:
+        """One tool's status, e.g. "always allow" given from an approval card.
+        Only a tool already in the synced map can be set, so a mistyped name
+        is refused instead of stored as a key no live tool matches."""
+        await self._ensure_agent_for_update(agent_id)
+        await self._ensure_server_for_update(server_id)
+        link = await self.repository.get(agent_id, server_id)
+        if not link:
+            raise NotFoundError(self.not_found_message)
+        tools = link.tools or {}
+        if tool_name not in tools:
+            raise NotFoundError(f"Tool '{tool_name}' is not bound to this agent")
+
+        link.tools = {**tools, tool_name: status}
+        self.db.add(link)
+        await self.db.flush()
+        await self.db.refresh(link)
+        await self._stage_agents_changed()
+        return link
+
     async def set_for_agent(
         self, agent_id: UUID, configs: list[AgentMCPServerConfig]
     ) -> None:

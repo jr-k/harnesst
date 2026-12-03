@@ -245,6 +245,10 @@ export const ConversationBody = memo(function ConversationBody({
     };
   }, [agentId]);
 
+  const currentAgent = useMemo(
+    () => workspaceAgents.find((a) => a.id === agentId),
+    [workspaceAgents, agentId],
+  );
   const findAgent = useCallback(
     (subagentType: string) =>
       workspaceAgents.find(
@@ -366,6 +370,7 @@ export const ConversationBody = memo(function ConversationBody({
                 subagents={subagents}
                 stream={stream}
                 describe={describe}
+                agent={currentAgent}
                 findAgent={findAgent}
                 isInterrupted={isInterrupted}
                 hitlToolNames={hitlToolNames}
@@ -1089,6 +1094,8 @@ type ChainProps = {
   subagents: ReadonlyMap<string, SubagentDiscoverySnapshot>;
   stream: AnyStream;
   describe: DescribeTool;
+  /** The thread's agent, whose tool settings gate the root calls. */
+  agent: React.ComponentProps<typeof ToolStep>["agent"];
   findAgent: (subagentType: string) => SubAgentCardAgent | undefined;
   isInterrupted: boolean;
   hitlToolNames: Set<string> | null;
@@ -1129,6 +1136,7 @@ const Chain = ({
   subagents,
   stream,
   describe,
+  agent,
   findAgent,
   isInterrupted,
   hitlToolNames,
@@ -1237,6 +1245,7 @@ const Chain = ({
                     }
                   : undefined
               }
+              agent={agent}
               input={
                 state === "awaiting-input" &&
                 elicitation?.id != null &&

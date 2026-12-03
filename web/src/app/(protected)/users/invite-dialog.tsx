@@ -11,6 +11,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { Select, type SelectOption } from "@/components/ui/select";
 import * as invitesApi from "@/lib/api/resources/invites";
 import * as teamsApi from "@/lib/api/resources/teams";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -19,8 +20,12 @@ import type { Invite, Team, WorkspaceRole as Role } from "@/types/users";
 
 const fieldClass =
 	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
-const selectClass = `${fieldClass} cursor-pointer appearance-none pr-9 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2712%27%20height%3D%2712%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238FA89E%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%3E%3Cpolyline%20points%3D%276%209%2012%2015%2018%209%27/%3E%3C/svg%3E')] bg-no-repeat bg-[right_12px_center]`;
 const labelClass = "text-[13px] font-semibold text-ink dark:text-panel-button";
+const ROLE_OPTIONS: SelectOption<Role>[] = [
+	{ value: "member", label: "Member" },
+	{ value: "editor", label: "Editor" },
+	{ value: "admin", label: "Admin" },
+];
 
 interface InviteDialogProps {
 	open: boolean;
@@ -183,21 +188,19 @@ export default function InviteDialog({
 							<label htmlFor="invite-workspace" className={labelClass}>
 								Workspace
 							</label>
-							<select
+							<Select
 								id="invite-workspace"
 								value={selectedWorkspaceId}
-								onChange={(event) => {
-									setWorkspaceId(event.target.value);
+								options={adminWorkspaces.map((workspace) => ({
+									value: workspace.id,
+									label: workspace.name,
+								}))}
+								onChange={(nextWorkspaceId) => {
+									setWorkspaceId(nextWorkspaceId);
 									setTeamId("");
 									setTeams([]);
 								}}
-								required
-								className={selectClass}
-							>
-								{adminWorkspaces.map((workspace) => (
-									<option key={workspace.id} value={workspace.id}>{workspace.name}</option>
-								))}
-							</select>
+							/>
 						</div>
 
 						{/* Role */}
@@ -205,16 +208,12 @@ export default function InviteDialog({
 							<label htmlFor="invite-role" className={labelClass}>
 								Role
 							</label>
-							<select
+							<Select<Role>
 								id="invite-role"
 								value={role}
-								onChange={(e) => { setRole(e.target.value as Role); }}
-								className={selectClass}
-							>
-								<option value="member">Member</option>
-								<option value="editor">Editor</option>
-								<option value="admin">Admin</option>
-							</select>
+								options={ROLE_OPTIONS}
+								onChange={setRole}
+							/>
 						</div>
 
 						{/* Team */}
@@ -223,19 +222,15 @@ export default function InviteDialog({
 								Team{" "}
 								<span className="font-normal text-meta">(Optional)</span>
 							</label>
-							<select
+							<Select
 								id="invite-team"
 								value={teamId}
-								onChange={(e) => { setTeamId(e.target.value); }}
-								className={selectClass}
-							>
-								<option value="">No team</option>
-								{teams.map((t) => (
-									<option key={t.id} value={t.id}>
-										{t.name}
-									</option>
-								))}
-							</select>
+								options={[
+									{ value: "", label: "No team" },
+									...teams.map((t) => ({ value: t.id, label: t.name })),
+								]}
+								onChange={setTeamId}
+							/>
 						</div>
 
 						<DialogFooter>

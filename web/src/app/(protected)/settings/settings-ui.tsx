@@ -1,7 +1,6 @@
 "use client";
 
-import { ChevronsUpDown } from "lucide-react";
-import { Fragment } from "react";
+import { Select, type SelectOption } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 /** Page title of a settings section, as in a native preferences window. */
@@ -173,25 +172,9 @@ export function SettingsIconTile({
 	);
 }
 
-export interface SettingsSelectOption<T extends string> {
-	value: T;
-	label: string;
-	disabled?: boolean;
-	/** Consecutive options sharing a group render under one heading. */
-	group?: string;
-}
+export type SettingsSelectOption<T extends string> = SelectOption<T>;
 
-function groupOptions<T extends string>(options: SettingsSelectOption<T>[]) {
-	const groups: { label: string | undefined; options: SettingsSelectOption<T>[] }[] = [];
-	for (const option of options) {
-		const last = groups.at(-1);
-		if (last && last.label === option.group) last.options.push(option);
-		else groups.push({ label: option.group, options: [option] });
-	}
-	return groups;
-}
-
-/** Native select styled as a compact popup button. */
+/** Compact popup button for a settings row. */
 export function SettingsSelect<T extends string>({
 	value,
 	options,
@@ -210,37 +193,16 @@ export function SettingsSelect<T extends string>({
 	id?: string;
 }) {
 	return (
-		<span className={cn("relative inline-flex min-w-[168px]", className)}>
-			<select
-				id={id}
-				value={value}
-				disabled={disabled}
-				aria-label={ariaLabel}
-				onChange={(event) => {
-					onChange(event.target.value as T);
-				}}
-				className="h-8 w-full cursor-pointer appearance-none truncate rounded-[8px] border border-input bg-card pr-8 pl-3 text-[12.5px] font-medium text-foreground shadow-raised outline-none transition-colors hover:border-border-hover focus-visible:border-brand disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.05] dark:hover:border-white/20"
-			>
-				{groupOptions(options).map((group, index) => {
-					const items = group.options.map((option) => (
-						<option key={option.value} value={option.value} disabled={option.disabled}>
-							{option.label}
-						</option>
-					));
-					return group.label ? (
-						<optgroup key={group.label} label={group.label}>
-							{items}
-						</optgroup>
-					) : (
-						<Fragment key={`ungrouped-${index}`}>{items}</Fragment>
-					);
-				})}
-			</select>
-			<ChevronsUpDown
-				aria-hidden
-				className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-meta dark:text-panel-dim"
-			/>
-		</span>
+		<Select
+			size="sm"
+			id={id}
+			aria-label={ariaLabel}
+			value={value}
+			options={options}
+			disabled={disabled}
+			onChange={onChange}
+			className={cn("w-[200px] max-sm:w-full", className)}
+		/>
 	);
 }
 

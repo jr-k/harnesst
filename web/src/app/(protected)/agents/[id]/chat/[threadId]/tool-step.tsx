@@ -30,11 +30,18 @@ import { isDesktop } from "@/lib/desktop";
 import { fetchThreadMessage } from "@/lib/api/thread-messages";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useUserStore } from "@/stores/user-store";
-import { mcpServerImageUrl } from "@/lib/api/resources/mcp-servers";
+import {
+  mcpServerImageUrl,
+  setAgentMcpToolStatus,
+} from "@/lib/api/resources/mcp-servers";
 import { sandboxImageUrl } from "@/lib/api/resources/sandboxes";
 import { SANDBOX_PROVIDER_ICONS } from "@/lib/sandbox-providers";
 import type { MCPServer } from "@/types/mcp-servers";
-import type { AgentResourceSandbox } from "@/types/agents";
+import {
+  type AgentPermission,
+  type AgentResourceSandbox,
+  canConfigureAgent,
+} from "@/types/agents";
 import type { HitlDecision } from "@/hooks/use-hitl-approvals";
 import {
   type ToolCallView,
@@ -44,6 +51,8 @@ import {
 
 type ToolIdentity = {
   serverName: string;
+  /** The workspace MCP server behind the tool, when there is one. */
+  serverId?: string;
   toolName: string;
   icon: string | undefined;
   iconKind?: "web" | "computer";
@@ -126,6 +135,7 @@ export function useDescribeTool(
       }
       return {
         serverName,
+        serverId: server?.id,
         toolName,
         icon:
           server?.imageRevision != null
@@ -150,6 +160,9 @@ export type ToolStepProps = {
   nested?: boolean;
   /** Approve / deny footer — root chains only. */
   approval?: ToolStepApproval;
+  /** The agent whose tool settings gate this call; an editor of it can
+   *  turn an approval into "always allow". */
+  agent?: { id: string; currentUserPermission?: AgentPermission | null };
   /** MCP elicitation controls rendered inside the paused tool step. */
   input?: ReactNode;
 };
@@ -161,9 +174,10 @@ export const ToolStep = memo(function ToolStep({
   describe,
   nested = false,
   approval,
+  agent,
   input,
 }: ToolStepProps) {
-  const { serverName, toolName, icon, iconKind } = describe(tc.name);
+  const { serverName, serverId, toolName, icon, iconKind } = describe(tc.name);
   const awaiting = state === "awaiting-approval";
   const awaitingInput = state === "awaiting-input";
   const showResult =
@@ -179,6 +193,10 @@ export const ToolStep = memo(function ToolStep({
   const [allowingAll, setAllowingAll] = useState(false);
   const stepApproval =
     approval && allowingAll ? { ...approval, disabled: true } : approval;
+  const canAlwaysAllow =
+    serverId != null &&
+    agent != null &&
+    canConfigureAgent(agent.currentUserPermission);
 
   // Calls that paused before Computer actions were allowed still need a
   // decision; give it for the user once they are.
@@ -204,6 +222,19 @@ export const ToolStep = memo(function ToolStep({
       })
       .finally(() => {
         setAllowingAll(false);
+      });
+  };
+
+  const alwaysAllowTool = () => {
+    if (agent == null || serverId == null) return;
+    setAllowingAll(true);
+    setAgentMcpToolStatus(agent.id, serverId, toolName, "always_allow")
+      .catch((err: unknown) => {
+        toast.error(getApiErrorMessage(err, "Could not always allow this tool."));
+      })
+      .finally(() => {
+        setAllowingAll(false);
+        approval?.onDecide("approve");
       });
   };
   const hasDetails =
@@ -283,6 +314,19 @@ export const ToolStep = memo(function ToolStep({
               >
                 Deny
               </ApprovalButton>
+              {canAlwaysAllow && (
+                <button
+                  type="button"
+                  disabled={
+                    stepApproval.decided != null || stepApproval.disabled
+                  }
+                  onClick={alwaysAllowTool}
+                  title={`Stop asking before ${humanizeToolName(toolName)} runs for this agent`}
+                  className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {allowingAll ? "Allowing…" : "Always allow"}
+                </button>
+              )}
               {isComputer && (
                 <>
                   <button

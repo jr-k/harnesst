@@ -12,6 +12,7 @@ import {
 	shell,
 } from "electron";
 import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./config";
+import { requestLocalNetworkAccess } from "./local-network";
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
 import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
 import { LocalStack, type StartStep } from "./stack";
@@ -192,6 +193,7 @@ async function launchLocal(): Promise<void> {
 		const { needsModelSetup } = await local.openSession(win.webContents.session);
 		await win.loadURL(new URL(needsModelSetup ? "/onboarding/models" : "/", local.origin).toString());
 		showAppWindow(win);
+		requestLocalNetworkAccess();
 	} catch (error) {
 		if (stack === local) await fail("local", message(error));
 	}

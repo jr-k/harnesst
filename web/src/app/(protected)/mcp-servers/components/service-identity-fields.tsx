@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Eye, EyeOff, Upload } from "lucide-react";
+import { Select } from "@/components/ui/select";
 import type { ServiceCredentialProvider } from "@/types/mcp-servers";
 import {
 	SERVICE_IDENTITY_PROVIDERS,
@@ -117,20 +118,15 @@ export function ServiceIdentityFields({
 				<label htmlFor="mcp-service-provider" className={LABEL_CLASS}>
 					Credential provider
 				</label>
-				<select
+				<Select<ServiceIdentityProvider>
 					id="mcp-service-provider"
 					value={provider}
-					onChange={(event) => {
-						onProviderChange(event.target.value as ServiceIdentityProvider);
-					}}
-					className={INPUT_CLASS}
-				>
-					{providers.map((entry) => (
-						<option key={entry.value} value={entry.value}>
-							{entry.label}
-						</option>
-					))}
-				</select>
+					options={providers.map((entry) => ({
+						value: entry.value,
+						label: entry.label,
+					}))}
+					onChange={onProviderChange}
+				/>
 				{selected && (
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
 						{selected.description}
@@ -241,17 +237,20 @@ export function ServiceIdentityFields({
 						/>
 					</div>
 					<div className="flex flex-col gap-[7px]">
-						<label className={LABEL_CLASS}>Token endpoint authentication</label>
-						<select
+						<label htmlFor="mcp-token-endpoint-auth" className={LABEL_CLASS}>
+							Token endpoint authentication
+						</label>
+						<Select
+							id="mcp-token-endpoint-auth"
 							value={fields.tokenEndpointAuthMethod}
-							onChange={(event) => {
-								update("tokenEndpointAuthMethod", event.target.value);
+							options={[
+								{ value: "client_secret_basic", label: "Client secret Basic" },
+								{ value: "client_secret_post", label: "Client secret POST" },
+							]}
+							onChange={(value) => {
+								update("tokenEndpointAuthMethod", value);
 							}}
-							className={INPUT_CLASS}
-						>
-							<option value="client_secret_basic">Client secret Basic</option>
-							<option value="client_secret_post">Client secret POST</option>
-						</select>
+						/>
 					</div>
 					<Field
 						label="OAuth scopes"
