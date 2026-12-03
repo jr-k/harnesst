@@ -81,7 +81,10 @@ async def builtin_servers(
         BuiltinServer(
             name="Computer",
             description=computer_mcp.description or "",
-            connection=ConnectionSpec(url="builtin://computer", server=computer_mcp),
+            # The identity finds the user's saved sudo password.
+            connection=ConnectionSpec(
+                url="builtin://computer", server=computer_mcp, identity=identity
+            ),
             tools=await _tool_statuses(
                 computer_mcp, approve_writes=approve_computer_writes
             ),

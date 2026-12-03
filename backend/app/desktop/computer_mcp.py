@@ -11,18 +11,43 @@ from __future__ import annotations
 import os
 import platform
 from pathlib import Path
+from typing import Annotated
 
 from deepagents.backends import LocalShellBackend
 from deepagents.backends.utils import format_content_with_line_numbers
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import (
+    AcceptedElicitation,
+    ElicitationResult,
+    MCPServer,
+    Resolve,
+)
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
+
+from app.desktop.elevation import (
+    REDACTED,
+    SudoAccess,
+    SudoApproval,
+    approved_password,
+    resolve_sudo_access,
+    saved_password,
+    sudo_environment,
+)
 
 
 COMMAND_TIMEOUT_SECONDS = 120
 MAX_COMMAND_TIMEOUT_SECONDS = 1_800
 MAX_OUTPUT_BYTES = 100_000
 MAX_LISTED_ENTRIES = 500
+SUDO_NEEDS_PASSWORD = "a terminal is required to read the password"
+SUDO_NOT_APPROVED = (
+    "[sudo was not approved for this command: write `sudo` in the command "
+    "itself so the user is asked]"
+)
+SUDO_DENIED = (
+    "The user denied administrator access, so the command did not run. Do not "
+    "retry it with sudo unless they ask."
+)
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 WRITES = ToolAnnotations(
@@ -49,7 +74,9 @@ def _instructions() -> str:
         "directory is given. Prefer the file tools over shell commands to read, "
         "search and edit files. Nothing here is sandboxed: never delete or "
         "overwrite data, install software or change system settings unless the "
-        "user asked for it."
+        "user asked for it. A command that runs `sudo` asks the user to approve "
+        "administrator access and to give their password in their own card; "
+        "never ask for that password in the conversation."
     )
 
 
@@ -70,13 +97,16 @@ def _path(value: str) -> str:
     return str(path)
 
 
-def _backend(working_directory: str | None = None) -> LocalShellBackend:
+def _backend(
+    working_directory: str | None = None, env: dict[str, str] | None = None
+) -> LocalShellBackend:
     root = _path(working_directory) if working_directory else str(_home())
     if not Path(root).is_dir():
         raise ToolError(f"Not a directory: {root}")
     return LocalShellBackend(
         root_dir=root,
         virtual_mode=False,
+        env=env,
         inherit_env=True,
         timeout=COMMAND_TIMEOUT_SECONDS,
         max_output_bytes=MAX_OUTPUT_BYTES,
@@ -86,6 +116,7 @@ def _backend(working_directory: str | None = None) -> LocalShellBackend:
 @computer_mcp.tool(annotations=WRITES)
 async def run_command(
     command: str,
+    sudo: Annotated[ElicitationResult[SudoApproval], Resolve(resolve_sudo_access)],
     working_directory: str | None = None,
     timeout_seconds: int = COMMAND_TIMEOUT_SECONDS,
 ) -> str:
@@ -94,13 +125,33 @@ async def run_command(
 
     `working_directory` defaults to the home directory. Long-running servers
     or interactive programs never return: run them in the background or
-    avoid them.
+    avoid them. Write `sudo` in the command itself when it needs
+    administrator rights: the user is asked to approve it.
     """
     if not command.strip():
         raise ToolError("command is empty")
+    if not isinstance(sudo, AcceptedElicitation):
+        return SUDO_DENIED
     timeout = max(1, min(timeout_seconds, MAX_COMMAND_TIMEOUT_SECONDS))
-    result = await _backend(working_directory).aexecute(command, timeout=timeout)
-    output = result.output.rstrip() or "(no output)"
+    if isinstance(sudo.data, SudoApproval):
+        password = await approved_password()
+        if password is None:
+            raise ToolError("No administrator password was given for this command.")
+    elif sudo.data is SudoAccess.always:
+        password = await saved_password()
+    else:
+        password = None
+    if password is None:
+        result = await _backend(working_directory).aexecute(command, timeout=timeout)
+        output = result.output.rstrip() or "(no output)"
+        if SUDO_NEEDS_PASSWORD in output:
+            output += f"\n\n{SUDO_NOT_APPROVED}"
+    else:
+        with sudo_environment(password) as env:
+            result = await _backend(working_directory, env).aexecute(
+                command, timeout=timeout
+            )
+        output = result.output.rstrip().replace(password, REDACTED) or "(no output)"
     status = (
         f"exit code {result.exit_code}"
         if result.exit_code is not None

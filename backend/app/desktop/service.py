@@ -6,12 +6,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.mcp_servers.service import AgentMCPServerService
 from app.auth.service import AuthService
 from app.database import get_db
+from app.desktop.elevation import hold_one_time_password, sudo_path, verify_password
+from app.desktop.schemas import SudoStatus
 from app.desktop.settings import desktop_settings
+from app.exceptions import DomainValidationError
 from app.mcp.servers.models import HARNESST_MANAGED_BY
 from app.mcp.servers.service import MCPServerService
 from app.model_providers.service import ModelService
 from app.users.models import UserDB
 from app.users.repository import UserRepository
+from app.utils.encryption import encrypt_value
 from app.workspaces.service import WorkspaceService
 
 
@@ -42,6 +46,48 @@ class DesktopService:
         models = ModelService(self.db, user.active_workspace_id, user.id)
         needs_model_setup = not await models.list_available()
         return user, token, needs_model_setup
+
+    def sudo_status(self, user: UserDB) -> SudoStatus:
+        return SudoStatus(
+            supported=sudo_path() is not None,
+            saved=user.computer_sudo_password_encrypted is not None,
+            auto_approve=user.auto_approve_computer_sudo,
+        )
+
+    async def save_sudo_password(
+        self, user: UserDB, password: str, *, auto_approve: bool | None = None
+    ) -> SudoStatus:
+        """Saved only once sudo accepted it, so a typo never reaches a run."""
+        await verify_password(password)
+        user.computer_sudo_password_encrypted = encrypt_value(password)
+        if auto_approve is not None:
+            user.auto_approve_computer_sudo = auto_approve
+        await self._save(user)
+        return self.sudo_status(user)
+
+    async def forget_sudo_password(self, user: UserDB) -> SudoStatus:
+        user.computer_sudo_password_encrypted = None
+        user.auto_approve_computer_sudo = False
+        await self._save(user)
+        return self.sudo_status(user)
+
+    async def set_sudo_auto_approve(
+        self, user: UserDB, auto_approve: bool
+    ) -> SudoStatus:
+        if auto_approve and user.computer_sudo_password_encrypted is None:
+            raise DomainValidationError("Save the session password first.")
+        user.auto_approve_computer_sudo = auto_approve
+        await self._save(user)
+        return self.sudo_status(user)
+
+    async def give_sudo_password_once(self, user: UserDB, password: str) -> None:
+        """For the user's next approved sudo command, without saving it."""
+        await verify_password(password)
+        hold_one_time_password(user.id, password)
+
+    async def _save(self, user: UserDB) -> None:
+        self.db.add(user)
+        await self.db.flush()
 
     async def _retire_harnesst_servers(self, workspace_id: UUID) -> None:
         """Every desktop run carries the Harnesst server built in

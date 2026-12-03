@@ -13,15 +13,11 @@ import {
   type ElicitationResponse,
   elicitationChoices,
 } from "@/lib/transcript";
+import { isSudoApproval, SudoApprovalCard } from "./sudo-approval-card";
 
 type FormValues = Map<string, Map<string, unknown>>;
 
-export function ElicitationForm({
-  interrupt,
-  interruptId,
-  respond,
-  disabled = false,
-}: {
+type ElicitationProps = {
   interrupt: ElicitationInterrupt;
   interruptId: string;
   respond: (
@@ -29,14 +25,26 @@ export function ElicitationForm({
     interruptId: string | null,
   ) => Promise<void>;
   disabled?: boolean;
-}) {
+};
+
+export function ElicitationForm(props: ElicitationProps) {
+  return isSudoApproval(props.interrupt) ? (
+    <SudoApprovalCard {...props} />
+  ) : (
+    <SchemaForm {...props} />
+  );
+}
+
+function SchemaForm({
+  interrupt,
+  interruptId,
+  respond,
+  disabled = false,
+}: ElicitationProps) {
   const [values, setValues] = useState<FormValues>(
     () =>
       new Map(
-        interrupt.requests.map((request) => [
-          request.key,
-          defaults(request),
-        ]),
+        interrupt.requests.map((request) => [request.key, defaults(request)]),
       ),
   );
   const [submitting, setSubmitting] = useState(false);
@@ -53,10 +61,7 @@ export function ElicitationForm({
       await respond(
         {
           responses: Object.fromEntries(
-            interrupt.requests.map((request) => [
-              request.key,
-              build(request),
-            ]),
+            interrupt.requests.map((request) => [request.key, build(request)]),
           ),
         },
         interruptId,
@@ -212,7 +217,11 @@ function FieldInput({
         {titled && (
           <p className="text-xs font-medium text-muted-foreground">{title}</p>
         )}
-        <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label={title}>
+        <div
+          className="grid grid-cols-2 gap-1.5"
+          role="radiogroup"
+          aria-label={title}
+        >
           <Chip
             on={value === true}
             role="radio"
@@ -265,8 +274,7 @@ function FieldInput({
         }
         onChange={(event) => {
           const raw = event.target.value;
-          const numeric =
-            field.type === "number" || field.type === "integer";
+          const numeric = field.type === "number" || field.type === "integer";
           onChange(numeric && raw !== "" ? Number(raw) : raw);
         }}
       />
