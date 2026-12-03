@@ -17,6 +17,8 @@ export interface DesktopConfig {
 	ports?: Partial<Ports>;
 	/** The version an update restart installs, read back by the next launch. */
 	installingVersion?: string;
+	/** When that restart quit the app (epoch ms). */
+	installRequestedAt?: number;
 }
 
 const configFile = path.join(dataDir, "config.json");
