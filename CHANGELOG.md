@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.15](https://github.com/jr-k/harnesst/compare/v2026.12.14...v2026.12.15) (2026-12-03)
+
+
+### Features
+
+* **mcp:** let admins disconnect a member's MCP accounts ([#464](https://github.com/jr-k/harnesst/issues/464)) ([00dcf77](https://github.com/jr-k/harnesst/commit/00dcf7734ed2d0b2446677bca8c85e7bc08d936a))
+
 ## [2026.12.14](https://github.com/jr-k/harnesst/compare/v2026.12.13...v2026.12.14) (2026-12-03)
 
 
