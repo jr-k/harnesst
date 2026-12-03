@@ -14,6 +14,8 @@ import {
 	Users,
 	Eye,
 	Loader2,
+	Unplug,
+	UserMinus,
 } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -44,6 +46,9 @@ import * as invitesApi from "@/lib/api/resources/invites";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as usersApi from "@/lib/api/resources/users";
 import * as authApi from "@/lib/api/resources/auth";
+import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
+import { DisconnectSummaryDialog } from "../mcp-servers/components/disconnect-summary-dialog";
+import type { MCPConnectionDisconnectSummary } from "@/types/mcp-servers";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
@@ -131,9 +136,12 @@ export default function UsersPage() {
 	const currentUser = useUserStore((state) => state.user);
 	const activeWorkspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
 	const isOwner = currentUser?.isInstanceOwner === true;
-	const isAdmin =
-		currentUser?.role === "admin" ||
-		(isOwner && currentUser.supervision === null);
+	const actsAsOwner = isOwner && currentUser.supervision === null;
+	const isAdmin = currentUser?.role === "admin" || actsAsOwner;
+	const [mcpDisconnect, setMcpDisconnect] = useState<{
+		who: string;
+		summary: MCPConnectionDisconnectSummary;
+	} | null>(null);
 	// Per-user usage is a workspace-scope read, which needs the admin role itself.
 	const canSeeUsage = currentUser?.role === "admin";
 	const fetchUsersTicket = useRef(0);
@@ -543,6 +551,50 @@ export default function UsersPage() {
 		}
 	};
 
+	/** Mirrors the backend rule: the instance owner can disconnect anyone in
+	 * the active workspace, an admin only members and editors. */
+	const canDisconnectMcp = (user: ListedUser) => {
+		if (user.id === currentUser?.id) return false;
+		const role = user.memberships
+			? user.memberships.find(
+					(membership) => membership.workspaceId === activeWorkspaceId,
+				)?.role
+			: user.role;
+		if (!role) return false;
+		if (actsAsOwner) return true;
+		return isAdmin && role !== "admin" && !user.isInstanceOwner;
+	};
+
+	const handleDisconnectMcp = async (user: ListedUser) => {
+		const who = user.name || user.email || "this user";
+		const confirmed = await confirmDialog({
+			title: `Disconnect ${who}'s MCP accounts?`,
+			description:
+				"Their personal accounts on every MCP server of this workspace are disconnected, and they will need to reconnect before using them. Shared credentials and other users are not affected.",
+			confirmLabel: "Disconnect accounts",
+			destructive: true,
+		});
+		if (!confirmed) return;
+		try {
+			const summary = await mcpServersApi.disconnectUserMcpConnections(
+				user.id,
+			);
+			setMcpDisconnect({ who, summary });
+		} catch (error) {
+			console.error("Error disconnecting MCP accounts:", error);
+			setErrorDialogOpen(true);
+		}
+	};
+
+	const disconnectMcpItem = (user: ListedUser) => ({
+		label: "Disconnect MCP accounts",
+		icon: <Unplug />,
+		destructive: true,
+		onClick: () => {
+			void handleDisconnectMcp(user);
+		},
+	});
+
 	const handleSupervise = async (
 		user: ListedUser,
 		membership: InstanceUserMembership,
@@ -795,19 +847,43 @@ export default function UsersPage() {
 
 	const renderRowActions = (user: ListedUser) => {
 		if (user.id === currentUser?.id) return null;
+		const trigger = (
+			<button
+				type="button"
+				aria-label={`Actions for ${user.name || user.email || "user"}`}
+				className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
+			>
+				<MoreVertical className="size-[16px]" />
+			</button>
+		);
 		if (isOwner && (user.memberships?.length ?? 0) > 0) {
 			return (
 				<DropdownMenu
-					trigger={
-						<button
-							type="button"
-							aria-label={`Actions for ${user.name || user.email || "user"}`}
-							className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
-						>
-							<MoreVertical className="size-[16px]" />
-						</button>
-					}
-					items={supervisionItems(user)}
+					trigger={trigger}
+					items={[
+						...supervisionItems(user),
+						...(canDisconnectMcp(user)
+							? [{ separator: true as const }, disconnectMcpItem(user)]
+							: []),
+					]}
+				/>
+			);
+		}
+		if (!isOwner && isAdmin && canDisconnectMcp(user)) {
+			return (
+				<DropdownMenu
+					trigger={trigger}
+					items={[
+						disconnectMcpItem(user),
+						{
+							label: "Remove user",
+							icon: <UserMinus />,
+							destructive: true,
+							onClick: () => {
+								void handleRemoveUser(user.id, user.name);
+							},
+						},
+					]}
 				/>
 			);
 		}
@@ -1037,6 +1113,14 @@ export default function UsersPage() {
 				onOpenChange={setErrorDialogOpen}
 				title="Insufficient privileges"
 				message="You are not allowed to perform this action."
+			/>
+			<DisconnectSummaryDialog
+				open={mcpDisconnect !== null}
+				onOpenChange={(open) => {
+					if (!open) setMcpDisconnect(null);
+				}}
+				summary={mcpDisconnect?.summary ?? null}
+				title={`${mcpDisconnect?.who ?? "User"}'s MCP accounts`}
 			/>
 			{isAdmin && (
 				<InviteDialog

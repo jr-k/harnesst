@@ -206,6 +206,9 @@ export interface MCPServerConnection {
 	pictureUrl?: string | null;
 	imageRevision?: string | null;
 	status: "active" | "expired";
+	/** False for an admin's or the instance owner's connection, unless you
+	 * are the instance owner. */
+	canRevoke: boolean;
 }
 
 export interface MCPConnectionReference {

@@ -37,6 +37,7 @@ from app.mcp.servers.schemas import (
     MCPServerPatch,
 )
 from app.mcp.servers.service import MCPServerService
+from app.workspaces.models import WorkspaceRole
 from tests.conftest import TEST_WORKSPACE_ID
 
 
@@ -185,8 +186,19 @@ def mock_repo():
 def service(mock_db, mock_repo):
     svc = MCPServerService(mock_db, TEST_WORKSPACE_ID)
     svc.repository = mock_repo
-    svc.workspaces = MagicMock(get_membership=AsyncMock(return_value=SimpleNamespace()))
+    svc.workspaces = MagicMock(
+        get_membership=AsyncMock(
+            return_value=SimpleNamespace(
+                role=WorkspaceRole.member,
+                team_id=None,
+                workspace_id=TEST_WORKSPACE_ID,
+            )
+        )
+    )
     return svc
+
+
+ADMIN = SimpleNamespace(id=uuid4(), is_instance_owner=False, role=WorkspaceRole.admin)
 
 
 def make_mcp_server(**kwargs):
@@ -690,6 +702,7 @@ async def test_list_connections_classifies_token_status(
             email="ada@x.io",
             picture_url=None,
             image_revision=None,
+            is_instance_owner=False,
         ),
         SimpleNamespace(
             id=refreshable_id,
@@ -697,6 +710,7 @@ async def test_list_connections_classifies_token_status(
             email="bob@x.io",
             picture_url=None,
             image_revision=None,
+            is_instance_owner=False,
         ),
         SimpleNamespace(
             id=fresh_id,
@@ -704,11 +718,12 @@ async def test_list_connections_classifies_token_status(
             email="cleo@x.io",
             picture_url="https://x.io/c.png",
             image_revision=None,
+            is_instance_owner=False,
         ),
     ]
     monkeypatch.setattr(service_module, "UserRepository", lambda db: _users_repo(users))
 
-    connections = await service.list_connections(uuid4())
+    connections = await service.list_connections(uuid4(), ADMIN)
 
     by_user = {c.user_id: c for c in connections}
     assert by_user[expired_id].status == "expired"
@@ -730,7 +745,7 @@ async def test_list_connections_keeps_orphaned_tokens_of_deleted_users(
     )
     monkeypatch.setattr(service_module, "UserRepository", lambda db: _users_repo([]))
 
-    connections = await service.list_connections(uuid4())
+    connections = await service.list_connections(uuid4(), ADMIN)
 
     assert len(connections) == 1
     assert connections[0].user_id == ghost_id
@@ -747,7 +762,11 @@ async def test_delete_connection_clears_only_that_users_keys(
     monkeypatch.setattr(service_module, "TokenStorageFactory", lambda: factory)
 
     server_id, user_id = uuid4(), uuid4()
-    result = await service.delete_connection(server_id, user_id)
+    target = MagicMock(id=user_id, is_instance_owner=False)
+    users = _users_repo([])
+    users.get = AsyncMock(return_value=target)
+    monkeypatch.setattr(service_module, "UserRepository", lambda db: users)
+    result = await service.delete_connection(server_id, user_id, ADMIN)
 
     assert result == {"deleted_keys": 3}
     factory.clear_user_server_data.assert_awaited_once_with(

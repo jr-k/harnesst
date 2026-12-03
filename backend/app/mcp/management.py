@@ -1061,6 +1061,37 @@ def register_management_tools(mcp: MCPServer) -> None:
         ):
             return await MCPServerService(db, workspace_id).reset(server_id)
 
+    @mcp.tool()
+    async def list_mcp_server_connections(
+        server_id: UUID, ctx: Context
+    ) -> list[dict[str, Any]]:
+        """List the users connected to a personal MCP server, with whether you
+        can disconnect each of them. Admins and the instance owner only."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await MCPServerService(db, workspace_id).list_connections(
+                    server_id, user
+                )
+            )
+
+    @mcp.tool()
+    async def disconnect_user_mcp_connections(
+        user_id: UUID, ctx: Context, server_id: UUID | None = None
+    ) -> dict[str, Any]:
+        """Disconnect one user's personal MCP accounts: on one server when
+        `server_id` is given, otherwise on every server of the workspace.
+
+        Other users and shared workspace credentials are not affected. Admins
+        can do it for members and editors; only the instance owner can do it
+        for an admin.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await MCPServerService(db, workspace_id).disconnect_user_connections(
+                    user, user_id, server_id
+                )
+            )
+
     # Models and providers
 
     @mcp.tool()

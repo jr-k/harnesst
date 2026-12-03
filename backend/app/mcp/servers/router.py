@@ -142,6 +142,24 @@ async def disconnect_all_my_mcp_connections(
     return await service.disconnect_all_my_connections(current_user)
 
 
+@router.delete(
+    "/connections/users/{user_id}",
+    response_model=MCPConnectionDisconnectSummary,
+    status_code=200,
+)
+async def disconnect_user_mcp_connections(
+    user_id: UUID,
+    current_user: UserDB = Depends(require_admin),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> MCPConnectionDisconnectSummary:
+    """Disconnect every personal MCP account of one workspace member.
+
+    An admin can do it for members and editors; another admin's or the
+    instance owner's accounts take the instance owner.
+    """
+    return await service.disconnect_user_connections(current_user, user_id)
+
+
 @router.get("/{server_id}", response_model=MCPServerResponse)
 async def get_mcp_server(
     server_id: UUID,
@@ -307,26 +325,27 @@ async def disconnect_my_mcp_connection(
 )
 async def list_mcp_server_connections(
     server_id: UUID,
-    _current_user: UserDB = Depends(require_admin),
+    current_user: UserDB = Depends(require_admin),
     service: MCPServerService = Depends(get_mcp_server_service),
 ) -> list[MCPServerConnectionResponse]:
     """Admin-only: users holding a stored OAuth connection to this server."""
-    return await service.list_connections(server_id)
+    return await service.list_connections(server_id, current_user)
 
 
 @router.delete("/{server_id}/connections/{user_id}", status_code=200)
 async def revoke_mcp_server_connection(
     server_id: UUID,
     user_id: UUID,
-    _current_user: UserDB = Depends(require_admin),
+    current_user: UserDB = Depends(require_admin),
     service: MCPServerService = Depends(get_mcp_server_service),
 ):
     """Admin-only: revoke one user's connection to this server.
 
     Clears the user's OAuth tokens, client info, and metadata from Redis;
-    they will need to re-authenticate to use the server again.
+    they will need to re-authenticate to use the server again. Another
+    admin's or the instance owner's connection takes the instance owner.
     """
-    return await service.delete_connection(server_id, user_id)
+    return await service.delete_connection(server_id, user_id, current_user)
 
 
 def _oauth_result_redirect(query: dict[str, str]) -> RedirectResponse:
