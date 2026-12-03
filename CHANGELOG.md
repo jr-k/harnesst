@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.17](https://github.com/jr-k/harnesst/compare/v2026.12.16...v2026.12.17) (2026-12-03)
+
+
+### Bug Fixes
+
+* **desktop:** show progress while restarting to install an update ([d021448](https://github.com/jr-k/harnesst/commit/d021448d58bebf4b4509557942e29f70e0cfaf16))
+
+
+### Performance Improvements
+
+* **desktop:** stop recompiling the bundled Python on every launch ([d021448](https://github.com/jr-k/harnesst/commit/d021448d58bebf4b4509557942e29f70e0cfaf16))
+
 ## [2026.12.16](https://github.com/jr-k/harnesst/compare/v2026.12.15...v2026.12.16) (2026-12-03)
 
 
