@@ -182,6 +182,10 @@ class AgentMCPServerPatch(SQLModel):
     tools: dict[str, ToolStatus] | None = None
 
 
+class AgentMCPToolStatusSet(SQLModel):
+    status: ToolStatus
+
+
 class AgentMCPServerListResponse(SQLModel):
     """Slim binding for list responses — identifies the server without the
     per-tool map, which only the agent detail/editor flow consumes."""

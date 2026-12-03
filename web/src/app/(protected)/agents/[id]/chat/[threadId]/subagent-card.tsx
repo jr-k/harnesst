@@ -31,6 +31,7 @@ import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { TodoList } from "@/components/ai-elements/todo-list";
 import type { Todo } from "@/components/ai-elements/todo-list";
 import { cn } from "@/lib/utils";
+import type { AgentPermission } from "@/types/agents";
 import {
   type ElicitationInterrupt,
   type ElicitationResponse,
@@ -42,7 +43,7 @@ import {
   isElicitation,
   pairToolCalls,
 } from "@/lib/transcript";
-import { type DescribeTool, ToolStep } from "./tool-step";
+import { type DescribeTool, ToolStep, type ToolStepProps } from "./tool-step";
 import { ElicitationForm } from "./elicitation-form";
 
 const formatElapsed = (ms: number) => {
@@ -64,6 +65,7 @@ const SubAgentConversation = memo(function SubAgentConversation({
   decisions,
   recordDecision,
   approvalsDisabled,
+  agent,
   elicitation,
   elicitationId,
   respond,
@@ -79,6 +81,7 @@ const SubAgentConversation = memo(function SubAgentConversation({
   decisions: Partial<Record<string, HitlDecision>>;
   recordDecision: (toolCallId: string, decision: HitlDecision) => void;
   approvalsDisabled: boolean;
+  agent: ToolStepProps["agent"];
   elicitation: ElicitationInterrupt | null;
   elicitationId: string | null;
   respond: (
@@ -134,6 +137,7 @@ const SubAgentConversation = memo(function SubAgentConversation({
                         }
                       : undefined
                   }
+                  agent={agent}
                   input={
                     state === "awaiting-input" &&
                     elicitation &&
@@ -165,8 +169,15 @@ export type SubAgentCardProps = {
    *  thread's history is seeded by the SDK from `POST /threads/{id}/history`. */
   stream: AnyStream;
   describe: DescribeTool;
-  /** The workspace agent behind this subagent, for its emoji/pastel tile. */
-  agent?: { name: string; emoji?: string | null; color?: string | null };
+  /** The workspace agent behind this subagent, for its emoji/pastel tile
+   *  and the tool settings that gate its calls. */
+  agent?: {
+    id: string;
+    name: string;
+    emoji?: string | null;
+    color?: string | null;
+    currentUserPermission?: AgentPermission | null;
+  };
   /** Interrupts raised inside subagents; the card claims its own. */
   interrupts: readonly Interrupt[];
   /** Resume — `stream.respond(response, { interruptId })`. */
@@ -308,6 +319,7 @@ export const SubAgentCard = memo(function SubAgentCard({
           decisions={decisions}
           recordDecision={recordDecision}
           approvalsDisabled={modelUnavailable}
+          agent={agent}
           elicitation={elicitation}
           elicitationId={interrupt?.id ?? null}
           respond={respond}

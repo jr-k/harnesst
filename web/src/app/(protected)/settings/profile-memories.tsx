@@ -31,6 +31,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { SettingsGroup, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -102,20 +103,17 @@ function MemoryEditor({
 						<span className="mb-1.5 block text-[10px] font-semibold text-subtle">
 							Category
 						</span>
-						<select
+						<Select
 							value={draft.categoryId}
 							disabled={busy}
-							onChange={(event) => {
-								onChange({ ...draft, categoryId: event.target.value });
+							options={categories.map((category) => ({
+								value: category.id,
+								label: category.name,
+							}))}
+							onChange={(categoryId) => {
+								onChange({ ...draft, categoryId });
 							}}
-							className={inputClass}
-						>
-							{categories.map((category) => (
-								<option key={category.id} value={category.id}>
-									{category.name}
-								</option>
-							))}
-						</select>
+						/>
 					</label>
 					<label>
 						<span className="mb-1.5 block text-[10px] font-semibold text-subtle">

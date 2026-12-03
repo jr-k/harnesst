@@ -760,6 +760,7 @@ export default function WorkspaceModels({
 				.map((model) => ({
 					value: `${model.provider}/${model.modelId}`,
 					label: model.displayName,
+					icon: <ModelSelectorLogo provider={model.chefSlug} className="size-3.5" />,
 					group: providerLabel(provider.name),
 				})),
 		),

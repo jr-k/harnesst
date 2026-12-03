@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getUsageSettings, updateUsageSettings } from "@/lib/api/resources/usage";
 import type { UsageSettings } from "@/types/usage";
@@ -96,21 +97,17 @@ export function UsageSettingsDialog({
 					<div className="grid grid-cols-[120px_minmax(0,1fr)] gap-3">
 						<div className="grid gap-1.5">
 							<Label htmlFor="usage-currency">Currency</Label>
-							<select
+							<Select
 								id="usage-currency"
 								value={currency}
 								disabled={!settings}
-								onChange={(event) => {
-									setCurrency(event.target.value);
-								}}
-								className="h-9 rounded-md border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
-							>
-								{(settings?.supportedCurrencies ?? [currency]).map((code) => (
-									<option key={code} value={code}>
-										{code}
-									</option>
-								))}
-							</select>
+								options={(settings?.supportedCurrencies ?? [currency]).map((code) => ({
+									value: code,
+									label: code,
+								}))}
+								onChange={setCurrency}
+								className="h-9"
+							/>
 						</div>
 						<div className="grid gap-1.5">
 							<Label htmlFor="usage-rate">1 USD in {currency}</Label>

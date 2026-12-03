@@ -24,6 +24,7 @@ import {
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { GroupPicker } from "@/components/ui/group-picker";
 import { ImageUpload } from "@/components/ui/image-upload";
+import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
@@ -915,22 +916,19 @@ export function DatabaseConnectionForm({
 											<label htmlFor="database-engine" className={LABEL_CLASS}>
 												Engine
 											</label>
-											<select
+											<Select<DatabaseEngine>
 												id="database-engine"
 												value={form.engine}
-												onChange={(event) => {
-													handleEngineChange(
-														event.target.value as DatabaseEngine,
-													);
-												}}
-												className={INPUT_CLASS}
-											>
-												{ENGINE_OPTIONS.map((option) => (
-													<option key={option.value} value={option.value}>
-														{option.label}
-													</option>
-												))}
-											</select>
+												options={ENGINE_OPTIONS.map((option) => ({
+													value: option.value,
+													label: option.label,
+													icon: (
+														// eslint-disable-next-line @next/next/no-img-element
+														<img src={option.iconUrl} alt="" className="size-4" />
+													),
+												}))}
+												onChange={handleEngineChange}
+											/>
 										</div>
 										{isSQLite ? (
 											<div className="flex flex-col gap-[7px] sm:col-span-2">

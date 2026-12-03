@@ -263,3 +263,17 @@ export async function syncAgentMcpServerTools(
 	);
 	return response.data;
 }
+
+/** Set one tool's status on the agent's binding (editor-gated). */
+export async function setAgentMcpToolStatus(
+	agentId: string,
+	serverId: string,
+	toolName: string,
+	status: ToolStatus,
+): Promise<AgentMcpServerBinding> {
+	const response = await api.put<AgentMcpServerBinding>(
+		`/agents/${agentId}/mcp-servers/${serverId}/tools/${encodeURIComponent(toolName)}`,
+		{ status },
+	);
+	return response.data;
+}

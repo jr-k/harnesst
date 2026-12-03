@@ -19,6 +19,7 @@ from app.agents.schemas import (
     AgentMCPServerCreate,
     AgentMCPServerPatch,
     AgentMCPServerResponse,
+    AgentMCPToolStatusSet,
     AgentPatch,
     AgentPermissionCreate,
     AgentPermissionResponse,
@@ -398,6 +399,21 @@ async def update_mcp_server(
     service: AgentMCPServerService = Depends(get_agent_mcp_server_service),
 ) -> AgentMCPServerResponse:
     return await service.update(agent_id, server_id, data)
+
+
+@router.put(
+    "/{agent_id}/mcp-servers/{server_id}/tools/{tool_name}",
+    response_model=AgentMCPServerResponse,
+    dependencies=[Depends(_require_binding_editor)],
+)
+async def set_mcp_tool_status(
+    agent_id: UUID,
+    server_id: UUID,
+    tool_name: str,
+    data: AgentMCPToolStatusSet,
+    service: AgentMCPServerService = Depends(get_agent_mcp_server_service),
+) -> AgentMCPServerResponse:
+    return await service.set_tool_status(agent_id, server_id, tool_name, data.status)
 
 
 @router.delete(

@@ -12,6 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { Select } from "@/components/ui/select";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { useProjectsStore } from "@/stores/projects-store";
@@ -79,42 +80,42 @@ export function TriggerPlacementDialog({
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
 							Project
 						</span>
-						<select
+						<Select
 							value={projectId ?? ""}
-							onChange={(event) => {
-								setProjectId(event.target.value || null);
+							options={[
+								{ value: "", label: "No project" },
+								...projects.map((project) => ({
+									value: project.id,
+									label: project.name,
+									icon: project.emoji ? (
+										<span className="text-[13px] leading-none">{project.emoji}</span>
+									) : undefined,
+								})),
+							]}
+							onChange={(nextProjectId) => {
+								setProjectId(nextProjectId || null);
 								setFolderId(null);
 							}}
-							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-brand"
-						>
-							<option value="">No project</option>
-							{projects.map((project) => (
-								<option key={project.id} value={project.id}>
-									{project.emoji ? `${project.emoji} ` : ""}
-									{project.name}
-								</option>
-							))}
-						</select>
+						/>
 					</label>
 					<label className="block">
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
 							Folder
 						</span>
-						<select
+						<Select
 							value={folderId ?? ""}
 							disabled={projectId === null}
-							onChange={(event) => {
-								setFolderId(event.target.value || null);
+							options={[
+								{ value: "", label: "Project root" },
+								...folders.map((folder) => ({
+									value: folder.id,
+									label: getProjectFolderPath(folder, folders),
+								})),
+							]}
+							onChange={(nextFolderId) => {
+								setFolderId(nextFolderId || null);
 							}}
-							className="h-10 w-full cursor-pointer rounded-[9px] border border-input bg-card px-3 text-[13px] text-foreground outline-none focus:border-brand disabled:cursor-not-allowed disabled:opacity-50"
-						>
-							<option value="">Project root</option>
-							{folders.map((folder) => (
-								<option key={folder.id} value={folder.id}>
-									{getProjectFolderPath(folder, folders)}
-								</option>
-							))}
-						</select>
+						/>
 					</label>
 				</div>
 				<DialogFooter>
