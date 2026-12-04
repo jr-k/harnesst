@@ -99,6 +99,7 @@ nsis:
   oneClick: true
   perMachine: false
   differentialPackage: true
+  include: resources/installer.nsh
 
 linux:
   category: Office
