@@ -35,7 +35,10 @@ import * as threadsApi from "@/lib/api/resources/threads";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getThreadCost } from "@/lib/api/resources/thread-costs";
 import { isResponseSoundEnabled } from "@/lib/user-preferences";
-import { ConversationBody } from "./conversation-body";
+import {
+  ConversationBody,
+  promptTimingsByMessageIndex,
+} from "./conversation-body";
 import { usePromptQueue } from "@/hooks/use-prompt-queue";
 import { ThreadMap } from "@/components/ai-elements/thread-map";
 import { ShareConversation } from "./share-conversation";
@@ -296,6 +299,10 @@ const ChatPage = () => {
   }, [transcript.messages]);
   const transcriptShown =
     transcript.hydrated && transcript.messages.length > 0;
+  const promptTimings = useMemo(
+    () => promptTimingsByMessageIndex(transcript.messages, transcript.runs),
+    [transcript.messages, transcript.runs],
+  );
   useEffect(() => {
     runStatusRef.current = run.status;
   }, [run.status]);
@@ -1077,7 +1084,7 @@ const ChatPage = () => {
             </ConversationContent>
             <ConversationScrollButton />
           </Conversation>
-          <ThreadMap messages={transcript.messages} />
+          <ThreadMap messages={transcript.messages} timings={promptTimings} />
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background to-transparent z-10" />
         </div>
         <div className="w-full shrink-0 bg-background">

@@ -54,6 +54,10 @@ import {
 	type ToolCallView,
 } from "@/lib/transcript";
 import {
+	formatDuration,
+	type PromptTiming,
+} from "@/lib/transcript/prompt-timing";
+import {
 	getPublicArtifact,
 	getPublicConversation,
 	type PublicConversation,
@@ -95,18 +99,6 @@ function printableLanguage(value: unknown): "json" | "plaintext" {
 	} catch {
 		return "plaintext";
 	}
-}
-
-function formatDuration(durationMs: number): string {
-	const seconds = durationMs / 1000;
-	if (seconds < 1) return `${Math.max(0.1, seconds).toFixed(1)} s`;
-	if (seconds < 10) return `${seconds.toFixed(1)} s`;
-	if (seconds < 60) return `${Math.round(seconds)} s`;
-	const minutes = Math.floor(seconds / 60);
-	const remainingSeconds = Math.round(seconds % 60);
-	if (minutes < 60) return `${minutes} min ${remainingSeconds} s`;
-	const hours = Math.floor(minutes / 60);
-	return `${hours} h ${minutes % 60} min`;
 }
 
 function userTurnKey(message: BaseMessage, index: number): string {
@@ -200,6 +192,19 @@ function mapRunMetadataToUserTurns(
 		}
 	}
 	return metadata;
+}
+
+function promptTimingsByMessageIndex(
+	messages: readonly BaseMessage[],
+	runs: readonly PublicConversationRun[],
+): Map<number, PromptTiming> {
+	const byUserTurn = mapRunMetadataToUserTurns(messages, runs);
+	const timings = new Map<number, PromptTiming>();
+	messages.forEach((message, index) => {
+		const timing = byUserTurn.get(userTurnKey(message, index));
+		if (timing) timings.set(index, timing);
+	});
+	return timings;
 }
 
 function formatPromptTimestamp(value: string): string | null {
@@ -844,6 +849,10 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 	const messages = conversation.messages.map((message) =>
 		coerceMessageLikeToMessage(message as BaseMessageLike),
 	);
+	const promptTimings = promptTimingsByMessageIndex(
+		messages,
+		conversation.runs ?? [],
+	);
 	const humanMessageCount = messages.filter(isHumanMessage).length;
 	const assistantMessageCount = messages.filter(isAIMessage).length;
 	const messageCount = humanMessageCount + assistantMessageCount;
@@ -971,7 +980,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 						/>
 					</ConversationContent>
 				</Conversation>
-				<ThreadMap messages={messages} />
+				<ThreadMap messages={messages} timings={promptTimings} />
 			</div>
 		</main>
 	);

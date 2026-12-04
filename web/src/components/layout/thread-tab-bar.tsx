@@ -11,6 +11,7 @@ import {
 	LoaderCircle,
 	MoreHorizontal,
 	Plus,
+	SquareStack,
 	X,
 	XCircle,
 } from "lucide-react";
@@ -478,6 +479,34 @@ export function ThreadTabBar() {
 		};
 	}, [activeThreadId, tabs.length, isMobile]);
 
+	const [stripOverflow, setStripOverflow] = useState({
+		start: false,
+		end: false,
+	});
+	useEffect(() => {
+		const strip = stripRef.current;
+		if (!isMobile || !strip) return;
+		const update = () => {
+			const { scrollLeft, scrollWidth, clientWidth } = strip;
+			const start = scrollLeft > 1;
+			const end = scrollLeft + clientWidth < scrollWidth - 1;
+			setStripOverflow((previous) =>
+				previous.start === start && previous.end === end
+					? previous
+					: { start, end },
+			);
+		};
+		update();
+		strip.addEventListener("scroll", update, { passive: true });
+		const observer = new ResizeObserver(update);
+		observer.observe(strip);
+		for (const child of strip.children) observer.observe(child);
+		return () => {
+			strip.removeEventListener("scroll", update);
+			observer.disconnect();
+		};
+	}, [isMobile, tabs]);
+
 	const close = (threadIds: string[]) => {
 		if (threadIds.length === 0) return;
 		const closing = new Set(threadIds);
@@ -498,12 +527,18 @@ export function ThreadTabBar() {
 	if (isMobile) {
 		if (tabs.length === 0) return null;
 		const active = activeIndex >= 0 ? tabs[activeIndex] : null;
+		const fadeStart = stripOverflow.start ? "transparent 0, #000 20px" : "#000 0";
+		const fadeEnd = stripOverflow.end
+			? "#000 calc(100% - 40px), transparent 100%"
+			: "#000 100%";
+		const stripMask = `linear-gradient(to right, ${fadeStart}, ${fadeEnd})`;
 		return (
 			<div className="flex h-12 shrink-0 items-center gap-2 border-b border-border bg-sidebar/60 pl-3 pr-2">
 				<div
 					ref={(element) => {
 						stripRef.current = element;
 					}}
+					style={{ maskImage: stripMask, WebkitMaskImage: stripMask }}
 					className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					{tabs.map((tab) => {
 						const isActive = tab.threadId === active?.threadId;
@@ -559,8 +594,8 @@ export function ThreadTabBar() {
 					}}
 					className="flex h-9 min-w-9 shrink-0 touch-manipulation cursor-pointer items-center justify-center gap-1 rounded-lg border border-sidebar-border bg-sidebar px-2 text-[13px] font-semibold tabular-nums text-sidebar-foreground shadow-raised active:bg-sidebar-accent"
 				>
+					<SquareStack className="size-4 text-sidebar-muted" />
 					{tabs.length}
-					<MoreHorizontal className="size-4 text-sidebar-muted" />
 				</button>
 				<MobileTabsSheet
 					open={sheetOpen}

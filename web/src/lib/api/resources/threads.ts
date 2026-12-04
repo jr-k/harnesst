@@ -47,6 +47,7 @@ export type ThreadPageParams = PageParams & {
 	readStatus?: "all" | "read" | "unread";
 	completion?: "all" | "completed" | "uncompleted";
 	source?: ThreadSource;
+	excludeSource?: ThreadSource;
 	createdFrom?: string;
 	createdBefore?: string;
 	order?: "created" | "activity";
