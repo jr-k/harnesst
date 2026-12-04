@@ -9,7 +9,7 @@ from sqlmodel import select
 
 from app.agents.models import AgentDB
 from app.model_providers.models import ModelCredentialSource
-from app.pagination import PageParams
+from app.pagination import PageParams, SortDirection, sort_clause
 from app.repository import BaseRepository
 from app.runtime.runs.state import RunStatus
 from app.threads.models import (
@@ -19,7 +19,13 @@ from app.threads.models import (
     ThreadSource,
     ThreadToolMode,
 )
+from app.threads.schemas import AgentThreadSort, ThreadSort
 from app.users.models import UserDB
+
+
+def _conversation_sort_key():
+    """A conversation sorts by its first message, the title lists show."""
+    return func.lower(func.nullif(func.trim(ThreadDB.first_message_content), ""))
 
 
 class ThreadRepository(BaseRepository[ThreadDB]):
@@ -140,6 +146,8 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: Literal["created", "activity"] = "created",
+        sort: ThreadSort | None = None,
+        direction: SortDirection = "asc",
     ):
         sources = (
             (*FIRST_PARTY_SOURCES, ThreadSource.api)
@@ -160,17 +168,25 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             .where(ThreadDB.user_id == user_id)
             .where(ThreadDB.source.in_(sources))
         )
-        stmt = stmt.order_by(
-            *(
-                (
-                    ThreadDB.updated_at.desc(),
-                    ThreadDB.created_at.desc(),
-                    ThreadDB.id,
-                )
-                if order == "activity"
-                else (ThreadDB.created_at.desc(), ThreadDB.id)
+        if sort is not None:
+            sort_column = {
+                "conversation": _conversation_sort_key(),
+                "source": ThreadDB.source,
+                "created": ThreadDB.created_at,
+                "completed": ThreadDB.completed_at,
+                "read": ~self._is_unread(),
+            }[sort]
+            stmt = stmt.order_by(
+                sort_clause(sort_column, direction),
+                ThreadDB.created_at.desc(),
+                ThreadDB.id,
             )
-        )
+        elif order == "activity":
+            stmt = stmt.order_by(
+                ThreadDB.updated_at.desc(), ThreadDB.created_at.desc(), ThreadDB.id
+            )
+        else:
+            stmt = stmt.order_by(ThreadDB.created_at.desc(), ThreadDB.id)
         stmt = self._join_read_state(stmt, user_id)
         if project_id is not None:
             stmt = stmt.where(ThreadDB.project_id == project_id)
@@ -470,7 +486,22 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         agent_id: UUID,
         page: PageParams,
         viewer_id: UUID,
+        sort: AgentThreadSort | None = None,
+        direction: SortDirection = "asc",
     ):
+        newest_first = (ThreadDB.created_at.desc(), ThreadDB.id)
+        if sort is None:
+            order = newest_first
+        else:
+            sort_column = {
+                "conversation": _conversation_sort_key(),
+                "user": func.lower(
+                    func.coalesce(func.nullif(UserDB.name, ""), UserDB.email)
+                ),
+                "source": ThreadDB.source,
+                "created": ThreadDB.created_at,
+            }[sort]
+            order = (sort_clause(sort_column, direction), *newest_first)
         stmt = (
             select(
                 ThreadDB,
@@ -486,7 +517,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             .join(AgentDB, ThreadDB.agent_id == AgentDB.id)
             .join(UserDB, ThreadDB.user_id == UserDB.id)
             .where(ThreadDB.agent_id == agent_id)
-            .order_by(ThreadDB.created_at.desc(), ThreadDB.id)
+            .order_by(*order)
         )
         stmt = self._join_read_state(stmt, viewer_id)
         stmt = self._scope(stmt)

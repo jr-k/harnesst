@@ -21,6 +21,24 @@ import type {
 } from "@/types/threads";
 
 export type PageParams = { limit: number; offset: number };
+
+export const THREAD_SORTS = [
+	"conversation",
+	"source",
+	"created",
+	"completed",
+	"read",
+] as const;
+export type ThreadSort = (typeof THREAD_SORTS)[number];
+
+export const AGENT_THREAD_SORTS = [
+	"conversation",
+	"user",
+	"source",
+	"created",
+] as const;
+export type AgentThreadSort = (typeof AGENT_THREAD_SORTS)[number];
+
 export type ThreadPageParams = PageParams & {
 	q?: string;
 	projectId?: string;
@@ -32,6 +50,9 @@ export type ThreadPageParams = PageParams & {
 	createdFrom?: string;
 	createdBefore?: string;
 	order?: "created" | "activity";
+	/** Takes precedence over `order`. */
+	sort?: ThreadSort;
+	direction?: "asc" | "desc";
 	includeApi?: boolean;
 };
 
@@ -131,7 +152,7 @@ export async function listThreads(
 /** Every user's threads on one agent — admin/owner only (403 otherwise). */
 export async function listAgentThreads(
 	agentId: string,
-	page: PageParams,
+	page: PageParams & { sort?: AgentThreadSort; direction?: "asc" | "desc" },
 ): Promise<Paginated<AgentThread>> {
 	const response = await api.get<Paginated<AgentThread>>(
 		`/agents/${agentId}/threads`,

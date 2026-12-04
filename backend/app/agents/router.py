@@ -35,9 +35,9 @@ from app.auth.dependencies import (
     require_editor,
 )
 from app.database import get_db
-from app.pagination import Page, PageParams
+from app.pagination import Page, PageParams, SortDirection
 from app.threads.models import ThreadToolMode
-from app.threads.schemas import AgentThreadResponse
+from app.threads.schemas import AgentThreadResponse, AgentThreadSort
 from app.threads.service import ThreadService, get_thread_service
 from app.triggers.service import TriggerService, get_trigger_service
 from app.users.models import UserDB
@@ -563,10 +563,14 @@ async def is_ready(
 )
 async def list_agent_threads(
     agent_id: UUID,
+    sort: AgentThreadSort | None = None,
+    direction: SortDirection = "asc",
     page: PageParams = Depends(),
     current_user: UserDB = Depends(get_current_user),
     thread_service: ThreadService = Depends(get_thread_service),
 ) -> Page[AgentThreadResponse]:
-    """List an agent's threads across users, newest first. Restricted to agent
-    owners and admins (workspace or agent-level)."""
-    return await thread_service.list_for_agent(agent_id, page, current_user.id)
+    """List an agent's threads across users, newest first unless `sort` is
+    given. Restricted to agent owners and admins (workspace or agent-level)."""
+    return await thread_service.list_for_agent(
+        agent_id, page, current_user.id, sort=sort, direction=direction
+    )

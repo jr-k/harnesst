@@ -13,6 +13,7 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { BulkActionBar } from "@/components/ui/bulk-action-bar";
+import { ContentLoader } from "@/components/ui/content-loader";
 import { ActionButton } from "@/components/ui/action-button";
 import { Agent } from "@/types/agents";
 import AgentCard from "@/app/(protected)/agents/components/agent-card";
@@ -374,7 +375,7 @@ export default function AgentList({
 		</>
 	);
 
-	if (isLoading) return null;
+	if (isLoading) return <ContentLoader />;
 
 	// Empty archived view.
 	if (archived && agents.length === 0) {

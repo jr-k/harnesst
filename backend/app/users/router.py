@@ -12,7 +12,7 @@ from app.auth.dependencies import (
 )
 from app.database import get_db
 from app.mcp.client.storage import TokenStorageFactory
-from app.pagination import Page, PageParams
+from app.pagination import Page, PageParams, SortDirection
 from app.users.models import UserDB, WorkspaceRole
 from app.users.schemas import (
     BackupCodesResponse,
@@ -39,6 +39,7 @@ from app.users.schemas import (
     UserResponse,
     UserRoleCounts,
     UserRolePatch,
+    UserSort,
     UserTeamPatch,
 )
 from app.users.service import UserService, get_user_service
@@ -67,13 +68,21 @@ async def get_users(
     role: WorkspaceRole | None = None,
     search: str | None = None,
     team_id: UUID | None = None,
+    sort: UserSort | None = None,
+    direction: SortDirection = "asc",
     page: PageParams = Depends(),
     _: UserDB = Depends(get_current_user),
     workspace_id: UUID = Depends(get_active_workspace_id),
     service: UserService = Depends(get_user_service),
 ) -> Page[UserResponse]:
     return await service.list(
-        workspace_id, page, role=role, search=search, team_id=team_id
+        workspace_id,
+        page,
+        role=role,
+        search=search,
+        team_id=team_id,
+        sort=sort,
+        direction=direction,
     )
 
 
@@ -95,6 +104,8 @@ async def get_instance_users(
     role: WorkspaceRole | None = None,
     search: str | None = None,
     team_id: UUID | None = None,
+    sort: UserSort | None = None,
+    direction: SortDirection = "asc",
     page: PageParams = Depends(),
     _: UserDB = Depends(require_instance_owner),
     workspace_id: UUID = Depends(get_active_workspace_id),
@@ -106,6 +117,8 @@ async def get_instance_users(
         role=role,
         search=search,
         team_id=team_id,
+        sort=sort,
+        direction=direction,
     )
 
 

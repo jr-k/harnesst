@@ -388,6 +388,7 @@ export default function SettingsPage() {
 			key: "token",
 			header: "Token",
 			width: "minmax(0, 1fr)",
+			sortValue: (token) => token.name,
 			cell: (token) => (
 				<div className="min-w-0">
 					<span className="block truncate text-[13.5px] font-semibold text-foreground">
@@ -404,6 +405,7 @@ export default function SettingsPage() {
 			header: "Created",
 			width: "160px",
 			mobileWidth: "auto",
+			sortValue: (token) => new Date(token.createdAt),
 			cell: (token) => (
 				<span className="font-mono text-[11px] text-subtle dark:text-muted-foreground">
 					{formatDate(token.createdAt)}

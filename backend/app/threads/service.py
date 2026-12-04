@@ -17,7 +17,7 @@ from app.artifacts.settings import artifact_settings
 from app.database import get_checkpointer, get_db
 from app.exceptions import DomainValidationError, NotFoundError
 from app.model_providers.service import ModelService
-from app.pagination import Page, PageParams
+from app.pagination import Page, PageParams, SortDirection
 from app.projects.service import ProjectService
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
@@ -29,6 +29,7 @@ from app.threads.models import ThreadDB, ThreadSource, ThreadToolMode
 from app.threads.repository import ThreadRepository
 from app.threads.schemas import (
     AgentThreadResponse,
+    AgentThreadSort,
     ThreadBulkPlacementResponse,
     ThreadBulkPlacementUpdate,
     ThreadCompletionFilter,
@@ -47,6 +48,7 @@ from app.threads.schemas import (
     ThreadReadStateUpdate,
     ThreadResourcesPatch,
     ThreadResponse,
+    ThreadSort,
     ThreadStartCreate,
 )
 from app.users.models import UserDB
@@ -159,6 +161,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: ThreadOrder = "created",
+        sort: ThreadSort | None = None,
+        direction: SortDirection = "asc",
     ) -> Page[ThreadResponse]:
         if placement == "unassigned" and (
             project_id is not None or folder_id is not None
@@ -188,6 +192,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             created_from=created_from,
             created_before=created_before,
             order=order,
+            sort=sort,
+            direction=direction,
         )
         return Page.build([_thread_with_agent(*row) for row in rows], total, page)
 
@@ -196,11 +202,15 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         agent_id: UUID,
         page: PageParams,
         viewer_id: UUID,
+        sort: AgentThreadSort | None = None,
+        direction: SortDirection = "asc",
     ) -> Page[AgentThreadResponse]:
         rows, total = await self.repository.list_for_agent(
             agent_id,
             page,
             viewer_id,
+            sort=sort,
+            direction=direction,
         )
         return Page.build([_agent_thread(*row) for row in rows], total, page)
 

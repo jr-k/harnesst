@@ -1,5 +1,11 @@
+from typing import Any, Literal
+
 from fastapi import Query
 from pydantic import BaseModel
+from sqlalchemy import ColumnElement, UnaryExpression
+
+
+SortDirection = Literal["asc", "desc"]
 
 
 class PageParams:
@@ -15,6 +21,14 @@ class PageParams:
     ):
         self.limit = limit
         self.offset = offset
+
+
+def sort_clause(
+    column: ColumnElement[Any], direction: SortDirection
+) -> UnaryExpression[Any]:
+    """Order by one column, empty values last whichever the direction."""
+    ordered = column.desc() if direction == "desc" else column.asc()
+    return ordered.nulls_last()
 
 
 class Page[ItemType](BaseModel):

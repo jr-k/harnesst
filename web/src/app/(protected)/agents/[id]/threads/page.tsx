@@ -7,7 +7,13 @@ import { RotateCcw } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { WorkspacePage } from "@/components/layout/workspace-page";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import {
+	DataTable,
+	formatSortParam,
+	parseSortParam,
+	type DataTableColumn,
+	type DataTableSort,
+} from "@/components/ui/data-table";
 import { ThreadSourceBadge } from "@/components/ui/thread-source-badge";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
@@ -54,9 +60,9 @@ function formatDateTime(value: string): string {
 }
 
 /**
- * Every user's conversations with one agent, newest first. The endpoint is
- * restricted to the agent's owner and admins and only pages, so the list is
- * read-only: opening a row is the one action.
+ * Every user's conversations with one agent, newest first unless a column
+ * sort is picked. The endpoint is restricted to the agent's owner and admins
+ * and only pages, so the list is read-only: opening a row is the one action.
  */
 export default function AgentThreadsPage() {
 	const params = useParams();
@@ -72,8 +78,18 @@ export default function AgentThreadsPage() {
 	const parsedOffset = Number.parseInt(offsetParam, 10);
 	const offset =
 		Number.isFinite(parsedOffset) && parsedOffset >= 0 ? parsedOffset : 0;
+	const [sortParam, setSortParam] = useQueryParamState("sort");
+	const sort = parseSortParam(sortParam, threadsApi.AGENT_THREAD_SORTS);
+	const sortKey = sort?.key as threadsApi.AgentThreadSort | undefined;
+	const sortDirection = sort?.direction;
 	const [reloadVersion, setReloadVersion] = useState(0);
-	const requestKey = [agentId, offset, threadsVersion, reloadVersion].join(":");
+	const requestKey = [
+		agentId,
+		offset,
+		sortParam,
+		threadsVersion,
+		reloadVersion,
+	].join(":");
 	const [settledRequestKey, setSettledRequestKey] = useState<string | null>(
 		null,
 	);
@@ -99,7 +115,11 @@ export default function AgentThreadsPage() {
 	useEffect(() => {
 		let cancelled = false;
 		void threadsApi
-			.listAgentThreads(agentId, { limit: PAGE_SIZE, offset })
+			.listAgentThreads(agentId, {
+				limit: PAGE_SIZE,
+				offset,
+				...(sortKey && { sort: sortKey, direction: sortDirection }),
+			})
 			.then((page) => {
 				if (cancelled) return;
 				setThreads(page.items);
@@ -120,7 +140,12 @@ export default function AgentThreadsPage() {
 		return () => {
 			cancelled = true;
 		};
-	}, [agentId, offset, requestKey]);
+	}, [agentId, offset, requestKey, sortKey, sortDirection]);
+
+	const changeSort = (next: DataTableSort | null) => {
+		setSortParam(formatSortParam(next));
+		setOffsetParam("");
+	};
 
 	const changePage = (nextOffset: number) => {
 		setOffsetParam(nextOffset > 0 ? String(nextOffset) : "");
@@ -132,6 +157,7 @@ export default function AgentThreadsPage() {
 		{
 			key: "conversation",
 			header: "Conversation",
+			sortable: true,
 			width: "minmax(0, 2fr)",
 			mobileWidth: "minmax(0, 1fr)",
 			cell: (thread) => (
@@ -154,6 +180,7 @@ export default function AgentThreadsPage() {
 		{
 			key: "user",
 			header: "User",
+			sortable: true,
 			width: "minmax(0, 1fr)",
 			hideBelowLg: true,
 			cell: (thread) => (
@@ -181,6 +208,7 @@ export default function AgentThreadsPage() {
 		{
 			key: "source",
 			header: "Source",
+			sortable: true,
 			width: "100px",
 			hideBelowLg: true,
 			cell: (thread) => <ThreadSourceBadge source={thread.source} />,
@@ -188,6 +216,7 @@ export default function AgentThreadsPage() {
 		{
 			key: "created",
 			header: "Created",
+			sortable: true,
 			width: "110px",
 			mobileWidth: "auto",
 			align: "right",
@@ -267,6 +296,8 @@ export default function AgentThreadsPage() {
 					rows={threads}
 					rowKey={(thread) => thread.id}
 					isLoading={isLoading}
+					sort={sort}
+					onSortChange={changeSort}
 					emptyMessage="No conversations with this agent yet."
 					getRowHref={(thread) => `/agents/${agentId}/chat/${thread.id}`}
 					pagination={{

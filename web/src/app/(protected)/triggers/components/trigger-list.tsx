@@ -26,6 +26,7 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { BulkActionBar } from "@/components/ui/bulk-action-bar";
+import { ContentLoader } from "@/components/ui/content-loader";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -354,6 +355,8 @@ export default function TriggerList({
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
+			sortValue: (trigger) => trigger.name,
+			sortLabel: "Name",
 			cell: (trigger) => (
 				<div className="flex min-w-0 items-center gap-2.5">
 					<SelectableLeading
@@ -395,6 +398,8 @@ export default function TriggerList({
 			key: "agent",
 			header: "Agent",
 			width: "170px",
+			sortValue: (trigger) =>
+				agents.find((candidate) => candidate.id === trigger.agentId)?.name,
 			cell: (trigger) => {
 				const agent = agents.find((candidate) => candidate.id === trigger.agentId);
 				return (
@@ -418,6 +423,7 @@ export default function TriggerList({
 			key: "project",
 			header: "Project",
 			width: "170px",
+			sortValue: (trigger) => triggerPlacement(trigger, projects)?.project,
 			cell: (trigger) => (
 				<TriggerProjectCell trigger={trigger} projects={projects} />
 			),
@@ -426,6 +432,7 @@ export default function TriggerList({
 			key: "frequency",
 			header: "Frequency",
 			width: "180px",
+			sortValue: triggerFrequency,
 			cell: (trigger) => (
 				<div className="flex min-w-0 items-center gap-2 text-[11.5px] text-subtle dark:text-muted-foreground">
 					{trigger.triggerType === "schedule" ? (
@@ -441,6 +448,10 @@ export default function TriggerList({
 			key: "nextRun",
 			header: "Next run",
 			width: "160px",
+			sortValue: (trigger) =>
+				trigger.triggerType === "schedule" && trigger.nextRunAt
+					? new Date(trigger.nextRunAt)
+					: null,
 			cell: (trigger) => (
 				<span className="font-mono text-[11px] text-meta dark:text-panel-dim">
 					{trigger.triggerType === "webhook"
@@ -601,7 +612,9 @@ export default function TriggerList({
 				minTableWidth="1372px"
 				bleedOnNarrow
 			/>
-		) : null;
+		) : (
+			<ContentLoader />
+		);
 	}
 
 	if (triggers.length === 0) {

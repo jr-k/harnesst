@@ -164,6 +164,9 @@ function RailLink({
 		<RailTip label={label} shortcut={shortcut}>
 			<Link
 				href={href}
+				// Section pages fetch their data in the browser, so their full
+				// render is cheap to prefetch and the click paints at once.
+				prefetch
 				aria-label={label}
 				aria-current={active ? "page" : undefined}
 				className={railItemClass(active)}

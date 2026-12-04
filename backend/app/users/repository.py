@@ -1,22 +1,60 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import case, delete, func, or_, update
+from sqlalchemy import ColumnElement, UnaryExpression, case, delete, func, or_, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 from sqlmodel import select
 
-from app.pagination import PageParams
+from app.pagination import PageParams, SortDirection, sort_clause
 from app.repository import BaseRepository
 from app.runtime.runs.models import RunDB
 from app.runtime.runs.state import RunStatus
+from app.teams.models import TeamDB
 from app.users.models import UserDB, UserImageDB, UserTwoFactorDB, WorkspaceRole
+from app.users.schemas import UserSort
 from app.workspaces.models import WorkspaceDB, WorkspaceMembershipDB
 
 
 def _escape_like(value: str) -> str:
     return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def _user_order(
+    sort: UserSort | None,
+    direction: SortDirection,
+    role: ColumnElement[WorkspaceRole],
+    team_name: ColumnElement[str],
+) -> list[ColumnElement[Any] | UnaryExpression[Any]]:
+    """Order for a user list: the requested column first, then by name. The
+    callers join whatever `role` and `team_name` come from."""
+    name = func.lower(func.coalesce(func.nullif(UserDB.name, ""), "Unnamed"))
+    email = func.lower(func.coalesce(UserDB.email, ""))
+    by_name = [name, email, UserDB.id]
+    match sort:
+        case "name":
+            name_first = [
+                sort_clause(func.lower(func.nullif(UserDB.name, "")), direction),
+                sort_clause(email, direction),
+            ]
+            return [*name_first, UserDB.id]
+        case "email":
+            return [sort_clause(func.lower(UserDB.email), direction), *by_name]
+        case "role":
+            rank = case(
+                (role == WorkspaceRole.admin, 0),
+                (role == WorkspaceRole.editor, 1),
+                (role == WorkspaceRole.member, 2),
+                else_=None,
+            )
+            return [sort_clause(rank, direction), *by_name]
+        case "team":
+            return [sort_clause(func.lower(team_name), direction), *by_name]
+        case None:
+            return by_name
 
 
 class UserRepository(BaseRepository[UserDB]):
@@ -168,6 +206,8 @@ class UserRepository(BaseRepository[UserDB]):
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
+        sort: UserSort | None = None,
+        direction: SortDirection = "asc",
     ) -> tuple[list[tuple[UserDB, WorkspaceMembershipDB]], int]:
         stmt = (
             select(UserDB, WorkspaceMembershipDB)
@@ -176,11 +216,11 @@ class UserRepository(BaseRepository[UserDB]):
                 WorkspaceMembershipDB.user_id == UserDB.id,
             )
             .where(WorkspaceMembershipDB.workspace_id == workspace_id)
-            .order_by(
-                func.lower(func.coalesce(func.nullif(UserDB.name, ""), "Unnamed")),
-                func.lower(func.coalesce(UserDB.email, "")),
-                UserDB.id,
-            )
+        )
+        if sort == "team":
+            stmt = stmt.outerjoin(TeamDB, TeamDB.id == WorkspaceMembershipDB.team_id)
+        stmt = stmt.order_by(
+            *_user_order(sort, direction, WorkspaceMembershipDB.role, TeamDB.name)
         )
         if role is not None:
             stmt = stmt.where(WorkspaceMembershipDB.role == role)
@@ -238,11 +278,23 @@ class UserRepository(BaseRepository[UserDB]):
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
+        sort: UserSort | None = None,
+        direction: SortDirection = "asc",
     ) -> tuple[list[UserDB], int]:
-        stmt = select(UserDB).order_by(
-            func.lower(func.coalesce(func.nullif(UserDB.name, ""), "Unnamed")),
-            func.lower(func.coalesce(UserDB.email, "")),
-            UserDB.id,
+        # Role and team are the user's in the active workspace; aliased so
+        # the membership filter below still correlates with its own table.
+        active_membership = aliased(WorkspaceMembershipDB)
+        stmt = select(UserDB)
+        if sort in ("role", "team"):
+            stmt = stmt.outerjoin(
+                active_membership,
+                (active_membership.user_id == UserDB.id)
+                & (active_membership.workspace_id == workspace_id),
+            )
+        if sort == "team":
+            stmt = stmt.outerjoin(TeamDB, TeamDB.id == active_membership.team_id)
+        stmt = stmt.order_by(
+            *_user_order(sort, direction, active_membership.role, TeamDB.name)
         )
         if role is not None or team_id is not None:
             membership_filter = select(WorkspaceMembershipDB.user_id).where(

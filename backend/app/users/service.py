@@ -28,7 +28,7 @@ from app.exceptions import (
     NotFoundError,
 )
 from app.memories.service import MemoryService
-from app.pagination import Page, PageParams
+from app.pagination import Page, PageParams, SortDirection
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
 from app.service import BaseService
@@ -61,6 +61,7 @@ from app.users.schemas import (
     UserResponse,
     UserRoleCounts,
     UserRolePatch,
+    UserSort,
     UserTeamPatch,
 )
 from app.utils.encryption import decrypt_value, encrypt_value
@@ -369,9 +370,17 @@ class UserService(BaseService[UserDB, UserRepository]):
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
+        sort: UserSort | None = None,
+        direction: SortDirection = "asc",
     ) -> Page[UserResponse]:
         rows, total = await self.repository.list(
-            workspace_id, page, role=role, search=search, team_id=team_id
+            workspace_id,
+            page,
+            role=role,
+            search=search,
+            team_id=team_id,
+            sort=sort,
+            direction=direction,
         )
         items = []
         for user, membership in rows:
@@ -409,6 +418,8 @@ class UserService(BaseService[UserDB, UserRepository]):
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
+        sort: UserSort | None = None,
+        direction: SortDirection = "asc",
     ) -> Page[InstanceUserResponse]:
         users, total = await self.repository.list_instance_users(
             page,
@@ -416,6 +427,8 @@ class UserService(BaseService[UserDB, UserRepository]):
             role=role,
             search=search,
             team_id=team_id,
+            sort=sort,
+            direction=direction,
         )
         rows = await self.repository.list_workspace_memberships_for_users(
             [user.id for user in users]

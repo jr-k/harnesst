@@ -35,7 +35,13 @@ import {
 } from "@/components/ui/bulk-confirm-dialog";
 import { BulkActionBar } from "@/components/ui/bulk-action-bar";
 import { Checkbox } from "@/components/ui/checkbox";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import {
+	DataTable,
+	formatSortParam,
+	parseSortParam,
+	type DataTableColumn,
+	type DataTableSort,
+} from "@/components/ui/data-table";
 import { RowActionLink } from "@/components/ui/row-action-link";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import {
@@ -200,6 +206,10 @@ export default function ProfileThreads() {
 	const [createdFrom, setCreatedFrom] = useQueryParamState("threadFrom");
 	const [createdTo, setCreatedTo] = useQueryParamState("threadTo");
 	const [offsetParam, setOffsetParam] = useQueryParamState("threadOffset");
+	const [sortParam, setSortParam] = useQueryParamState("threadSort");
+	const sort = parseSortParam(sortParam, threadsApi.THREAD_SORTS);
+	const sortKey = sort?.key as threadsApi.ThreadSort | undefined;
+	const sortDirection = sort?.direction;
 	const readStatus = READ_FILTERS.includes(
 		readParam as (typeof READ_FILTERS)[number],
 	)
@@ -222,6 +232,7 @@ export default function ProfileThreads() {
 	const [reloadVersion, setReloadVersion] = useState(0);
 	const requestKey = [
 		offset,
+		sortParam,
 		deferredSearch.trim(),
 		readStatus,
 		completion,
@@ -254,6 +265,11 @@ export default function ProfileThreads() {
 		setOffsetParam("");
 	};
 
+	const changeSort = (next: DataTableSort | null) => {
+		setSortParam(formatSortParam(next));
+		resetOffset();
+	};
+
 	useEffect(() => {
 		let cancelled = false;
 		void threadsApi
@@ -267,6 +283,7 @@ export default function ProfileThreads() {
 				createdFrom: localDateBoundary(createdFrom),
 				createdBefore: localDateBoundary(createdTo, true),
 				includeApi: true,
+				...(sortKey && { sort: sortKey, direction: sortDirection }),
 			})
 			.then((page) => {
 				if (cancelled) return;
@@ -294,6 +311,8 @@ export default function ProfileThreads() {
 		offset,
 		readStatus,
 		requestKey,
+		sortDirection,
+		sortKey,
 		source,
 	]);
 
@@ -381,6 +400,8 @@ export default function ProfileThreads() {
 				</span>
 			),
 			width: "minmax(240px, 1fr)",
+			sortable: true,
+			sortLabel: "Conversation",
 			cell: (thread) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
@@ -424,13 +445,15 @@ export default function ProfileThreads() {
 		{
 			key: "source",
 			header: "Source",
+			sortable: true,
 			width: "100px",
 			mobileWidth: "auto",
 			cell: (thread) => <ThreadSourceBadge source={thread.source} />,
 		},
 		{
-			key: "updated",
+			key: "created",
 			header: "Created",
+			sortable: true,
 			width: "120px",
 			mobileWidth: "auto",
 			align: "right",
@@ -443,6 +466,7 @@ export default function ProfileThreads() {
 		{
 			key: "completed",
 			header: "Complete",
+			sortable: true,
 			width: "76px",
 			mobileWidth: "auto",
 			align: "right",
@@ -460,6 +484,7 @@ export default function ProfileThreads() {
 		{
 			key: "read",
 			header: "Read",
+			sortable: true,
 			width: "64px",
 			mobileWidth: "auto",
 			align: "right",
@@ -687,6 +712,8 @@ export default function ProfileThreads() {
 				rows={threads}
 				rowKey={(thread) => thread.id}
 				isLoading={isLoading}
+				sort={sort}
+				onSortChange={changeSort}
 				isRowSelected={(thread) => selection.isSelected(thread.id)}
 				selectionMode={selection.selectionMode}
 				onRowSelectionClick={(thread, shiftKey) => {

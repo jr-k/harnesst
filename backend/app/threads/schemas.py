@@ -79,6 +79,8 @@ ThreadPlacementFilter = Literal["all", "assigned", "unassigned"]
 ThreadReadFilter = Literal["all", "read", "unread"]
 ThreadCompletionFilter = Literal["all", "completed", "uncompleted"]
 ThreadOrder = Literal["created", "activity"]
+ThreadSort = Literal["conversation", "source", "created", "completed", "read"]
+AgentThreadSort = Literal["conversation", "user", "source", "created"]
 
 
 class ThreadBulkPlacementUpdate(BaseModel):

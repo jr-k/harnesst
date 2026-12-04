@@ -12,7 +12,7 @@ from app.agents.models import EffectivePermission
 from app.auth.dependencies import detect_auth_method, get_current_user
 from app.database import get_db
 from app.exceptions import PermissionDeniedError
-from app.pagination import Page, PageParams
+from app.pagination import Page, PageParams, SortDirection
 from app.threads.dependencies import resolve_viewer_role
 from app.threads.models import ThreadSource
 from app.threads.schemas import (
@@ -33,6 +33,7 @@ from app.threads.schemas import (
     ThreadReadStateUpdate,
     ThreadResourcesPatch,
     ThreadResponse,
+    ThreadSort,
     ThreadStartCreate,
 )
 from app.threads.service import (
@@ -118,6 +119,8 @@ async def get_threads(
     created_from: datetime | None = None,
     created_before: datetime | None = None,
     order: ThreadOrder = "created",
+    sort: ThreadSort | None = None,
+    direction: SortDirection = "asc",
     include_api: bool = False,
     current_user: UserDB = Depends(get_current_user),
     service: ThreadService = Depends(get_thread_service),
@@ -135,6 +138,8 @@ async def get_threads(
         created_from=created_from,
         created_before=created_before,
         order=order,
+        sort=sort,
+        direction=direction,
         include_api=include_api,
     )
 
