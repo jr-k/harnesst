@@ -143,6 +143,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         read_status: Literal["all", "read", "unread"] = "all",
         completion: Literal["all", "completed", "uncompleted"] = "all",
         source: ThreadSource | None = None,
+        exclude_source: ThreadSource | None = None,
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: Literal["created", "activity"] = "created",
@@ -206,6 +207,8 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.completed_at.is_(None))
         if source is not None:
             stmt = stmt.where(ThreadDB.source == source)
+        if exclude_source is not None:
+            stmt = stmt.where(ThreadDB.source != exclude_source)
         if created_from is not None:
             stmt = stmt.where(ThreadDB.created_at >= created_from)
         if created_before is not None:

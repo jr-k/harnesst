@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -166,20 +166,25 @@ function groupThreadsByDay(
 	threads: Thread[],
 	activeRunThreadIds: Set<string>,
 	now = new Date(),
-): { today: Thread[]; yesterday: Thread[]; earlier: Thread[] } {
-	const startOfToday = new Date(
-		now.getFullYear(),
-		now.getMonth(),
-		now.getDate(),
-	).getTime();
-	const startOfYesterday = new Date(
-		now.getFullYear(),
-		now.getMonth(),
-		now.getDate() - 1,
-	).getTime();
+): {
+	today: Thread[];
+	yesterday: Thread[];
+	lastWeek: Thread[];
+	earlier: Thread[];
+} {
+	const startOfDaysAgo = (days: number) =>
+		new Date(
+			now.getFullYear(),
+			now.getMonth(),
+			now.getDate() - days,
+		).getTime();
+	const startOfToday = startOfDaysAgo(0);
+	const startOfYesterday = startOfDaysAgo(1);
+	const startOfLastWeek = startOfDaysAgo(7);
 	const groups = {
 		today: [] as Thread[],
 		yesterday: [] as Thread[],
+		lastWeek: [] as Thread[],
 		earlier: [] as Thread[],
 	};
 	for (const thread of threads) {
@@ -188,11 +193,114 @@ function groupThreadsByDay(
 			groups.today.push(thread);
 		} else if (activityAt >= startOfYesterday) {
 			groups.yesterday.push(thread);
+		} else if (activityAt >= startOfLastWeek) {
+			groups.lastWeek.push(thread);
 		} else {
 			groups.earlier.push(thread);
 		}
 	}
 	return groups;
+}
+
+type ThreadListFilters = {
+	/** Trimmed and lowercased. */
+	search: string;
+	source: ThreadSourceFilter;
+	project: ThreadProjectFilter;
+	completion: ThreadCompletionFilter;
+};
+
+function matchesThreadFilters(
+	thread: Thread,
+	filters: ThreadListFilters,
+): boolean {
+	if (
+		filters.search &&
+		![thread.firstMessageContent, thread.agentName].some((text) =>
+			text?.toLowerCase().includes(filters.search),
+		)
+	) {
+		return false;
+	}
+	if (filters.source !== "all") {
+		const isTriggerThread = thread.source === "trigger";
+		if (isTriggerThread !== (filters.source === "triggers")) return false;
+	}
+	if (filters.project !== "all") {
+		const inProject = thread.projectId != null;
+		if (inProject !== (filters.project === "inProject")) return false;
+	}
+	if (filters.completion === "mixed") return true;
+	if (filters.completion === "completed") return thread.completedAt != null;
+	return thread.completedAt == null;
+}
+
+/** The server-side equivalent of `matchesThreadFilters`. */
+function threadFilterParams(
+	filters: ThreadListFilters,
+): Omit<threadsApi.ThreadPageParams, "limit" | "offset"> {
+	return {
+		q: filters.search || undefined,
+		source: filters.source === "triggers" ? "trigger" : undefined,
+		excludeSource: filters.source === "conversations" ? "trigger" : undefined,
+		placement:
+			filters.project === "inProject"
+				? "assigned"
+				: filters.project === "noProject"
+					? "unassigned"
+					: "all",
+		completion: filters.completion === "mixed" ? "all" : filters.completion,
+	};
+}
+
+function threadFiltersActive(filters: ThreadListFilters): boolean {
+	return (
+		filters.search !== "" ||
+		filters.source !== "all" ||
+		filters.project !== "all" ||
+		filters.completion !== "mixed"
+	);
+}
+
+/** How many threads match `filters` on the server, null while unknown or
+ *  when no filter is active. Refreshed whenever the loaded list changes in
+ *  a way that can move a thread in or out of the filters. */
+function useMatchingThreadTotal(
+	filters: ThreadListFilters,
+	refreshKey: string,
+): number | null {
+	const { search, source, project, completion } = filters;
+	const active = threadFiltersActive(filters);
+	const filtersKey = [search, source, project, completion].join("\0");
+	const [result, setResult] = useState<{
+		filtersKey: string;
+		total: number;
+	} | null>(null);
+	useEffect(() => {
+		if (!active) return;
+		let cancelled = false;
+		const timer = window.setTimeout(() => {
+			threadsApi
+				.listThreads({
+					...threadFilterParams({ search, source, project, completion }),
+					limit: 1,
+					offset: 0,
+					order: "activity",
+				})
+				.then((page) => {
+					if (!cancelled) setResult({ filtersKey, total: page.total });
+				})
+				.catch(() => {});
+		}, 250);
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timer);
+		};
+	}, [active, search, source, project, completion, filtersKey, refreshKey]);
+	// A list refresh keeps the previous answer until the next one lands, so
+	// the button does not blink; a filter change discards it.
+	if (!active || result?.filtersKey !== filtersKey) return null;
+	return result.total;
 }
 
 function threadSection(label: string, threads: Thread[]): ThreadListEntry[] {
@@ -421,33 +529,15 @@ export function AppSidebar() {
 	const [showEarlierThreads, setShowEarlierThreads] = useState(false);
 	const searchNeedle = threadQuery.trim().toLowerCase();
 	const unreadCount = threads.filter((thread) => thread.isUnread).length;
-	const filteredThreads = threads.filter((thread) => {
-		if (
-			searchNeedle &&
-			![thread.firstMessageContent, thread.agentName].some((text) =>
-				text?.toLowerCase().includes(searchNeedle),
-			)
-		) {
-			return false;
-		}
-		if (threadSourceFilter !== "all") {
-			const isTriggerThread = thread.source === "trigger";
-			if (isTriggerThread !== (threadSourceFilter === "triggers")) {
-				return false;
-			}
-		}
-		if (threadProjectFilter !== "all") {
-			const inProject = thread.projectId != null;
-			if (inProject !== (threadProjectFilter === "inProject")) {
-				return false;
-			}
-		}
-		if (threadCompletionFilter === "mixed") return true;
-		if (threadCompletionFilter === "completed") {
-			return thread.completedAt != null;
-		}
-		return thread.completedAt == null;
-	});
+	const threadFilters: ThreadListFilters = {
+		search: searchNeedle,
+		source: threadSourceFilter,
+		project: threadProjectFilter,
+		completion: threadCompletionFilter,
+	};
+	const filteredThreads = threads.filter((thread) =>
+		matchesThreadFilters(thread, threadFilters),
+	);
 	const activeRunThreadIds = useActiveRunThreadIds(filteredThreads);
 	const sortedThreads = sortRecentThreads(filteredThreads, activeRunThreadIds);
 	const threadDays = groupThreadsByDay(sortedThreads, activeRunThreadIds);
@@ -456,26 +546,61 @@ export function AppSidebar() {
 	const showEarlier =
 		showEarlierThreads ||
 		searchNeedle !== "" ||
-		(threadDays.today.length === 0 && threadDays.yesterday.length === 0);
+		(threadDays.today.length === 0 &&
+			threadDays.yesterday.length === 0 &&
+			threadDays.lastWeek.length === 0);
 	const threadEntries: ThreadListEntry[] = [
 		...threadSection("Today", threadDays.today),
 		...threadSection("Yesterday", threadDays.yesterday),
+		...threadSection("Last 7 days", threadDays.lastWeek),
 		...(showEarlier ? threadSection("Earlier", threadDays.earlier) : []),
 	];
 	const visibleThreads = threadEntries.flatMap((entry) =>
 		entry.kind === "thread" ? [entry.thread] : [],
 	);
-	// The server total ignores the sidebar filters, so it only counts
-	// unloaded threads when none is active.
-	const threadFiltersActive =
-		searchNeedle !== "" ||
-		threadSourceFilter !== "all" ||
-		threadProjectFilter !== "all" ||
-		threadCompletionFilter !== "mixed";
-	const unloadedThreadCount = threadFiltersActive
-		? null
+	// The store's total ignores the sidebar filters: with one active, the
+	// server is asked how many threads match them.
+	const filtersActive = threadFiltersActive(threadFilters);
+	const matchingThreadTotal = useMatchingThreadTotal(
+		threadFilters,
+		`${total}\0${filteredThreads.length}`,
+	);
+	const unloadedThreadCount = filtersActive
+		? matchingThreadTotal == null
+			? null
+			: Math.max(0, matchingThreadTotal - filteredThreads.length)
 		: Math.max(0, total - threads.length);
 	const canRevealEarlier = !showEarlier && threadDays.earlier.length > 0;
+	const canLoadMore = hasMoreThreads && (unloadedThreadCount ?? 0) > 0;
+	const [isRevealingMore, setIsRevealingMore] = useState(false);
+	// Loaded pages are unfiltered, so one may hold no matching thread: keep
+	// loading until a match shows up or the server runs out.
+	const loadMoreMatchingThreads = async () => {
+		const matchingCount = () =>
+			useThreadsStore
+				.getState()
+				.threads.filter((thread) => matchesThreadFilters(thread, threadFilters))
+				.length;
+		const initialMatches = matchingCount();
+		setIsRevealingMore(true);
+		try {
+			for (;;) {
+				const before = useThreadsStore.getState().threads.length;
+				await loadMoreThreads();
+				const { threads: loaded, total: loadedTotal } =
+					useThreadsStore.getState();
+				if (
+					matchingCount() > initialMatches ||
+					loaded.length === before ||
+					loaded.length >= loadedTotal
+				) {
+					return;
+				}
+			}
+		} finally {
+			setIsRevealingMore(false);
+		}
+	};
 	const appearance = useAppearanceStore((state) => state.appearance);
 	const panelVisible = isMobile || showsThreadPanel(pathname);
 	const threadLongPress = useLongPress();
@@ -486,7 +611,14 @@ export function AppSidebar() {
 		selection.selectedIds.has(thread.id),
 	);
 
+	// Leaving a just-deleted conversation is not a navigation the user asked
+	// for, so the mobile drawer stays open through it.
+	const keepMobileOpenOnRouteChange = useRef(false);
 	useEffect(() => {
+		if (keepMobileOpenOnRouteChange.current) {
+			keepMobileOpenOnRouteChange.current = false;
+			return;
+		}
 		if (isMobile) setOpenMobile(false);
 	}, [isMobile, pathname, setOpenMobile]);
 
@@ -586,7 +718,9 @@ export function AppSidebar() {
 	 * just deleted; replaced so Back cannot return to it. */
 	const leaveDeletedThreads = (threadIds: string[]) => {
 		const open = threadIds.find((id) => pathname.endsWith(`/chat/${id}`));
-		if (open) router.replace(pathname.slice(0, -(open.length + 1)));
+		if (!open) return;
+		keepMobileOpenOnRouteChange.current = true;
+		router.replace(pathname.slice(0, -(open.length + 1)));
 	};
 
 	const handleDeleteThread = (threadId: string) => {
@@ -1184,23 +1318,23 @@ export function AppSidebar() {
 												No conversation matches this search.
 											</li>
 										)}
-										{(canRevealEarlier || hasMoreThreads) && (
+										{(canRevealEarlier || canLoadMore) && (
 											<SidebarMenuItem className="group-data-[collapsible=icon]:hidden">
 												<button
 													type="button"
-													disabled={isLoadingMore}
+													disabled={isLoadingMore || isRevealingMore}
 													onClick={() => {
 														setShowEarlierThreads(true);
-														if (!canRevealEarlier) void loadMoreThreads();
+														if (!canRevealEarlier) void loadMoreMatchingThreads();
 													}}
 													className="mt-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-md text-[12px] text-sidebar-muted-highlight transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground disabled:cursor-default disabled:opacity-60"
 												>
-													{isLoadingMore ? (
+													{isLoadingMore || isRevealingMore ? (
 														<Loader2 className="size-3.5 animate-spin" />
 													) : (
 														<ChevronDown className="size-3.5" />
 													)}
-													{isLoadingMore
+													{isLoadingMore || isRevealingMore
 														? "Loading…"
 														: showMoreLabel(
 																canRevealEarlier

@@ -3,24 +3,72 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { BaseMessage } from "@langchain/core/messages";
 import { isHumanMessage } from "@langchain/core/messages";
+import { Clock3Icon } from "lucide-react";
 
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import {
+	formatDuration,
+	formatPromptSentAt,
+	type PromptTiming,
+} from "@/lib/transcript/prompt-timing";
 import { presentSideChannelMessage } from "@/lib/transcript/side-channel-context";
 import { cn } from "@/lib/utils";
 
 type ThreadMapProps = {
 	messages: BaseMessage[];
+	/** Keyed by the index of the prompt in `messages`. */
+	timings?: ReadonlyMap<number, PromptTiming>;
 };
 
 type PromptMarker = {
 	anchorId: string;
 	index: number;
 	text: string;
+	timing?: PromptTiming;
 };
+
+function PromptPreviewMeta({
+	rank,
+	total,
+	timing,
+}: {
+	rank: number;
+	total: number;
+	timing?: PromptTiming;
+}) {
+	const sentAt = timing ? formatPromptSentAt(timing.promptedAt) : null;
+	const responseTime =
+		timing?.durationMs != null ? formatDuration(timing.durationMs) : null;
+	return (
+		<div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[10px] font-medium leading-4 tabular-nums text-meta">
+			<span className="text-foreground/80">
+				{rank} / {total}
+			</span>
+			{sentAt && (
+				<>
+					<span aria-hidden="true">/</span>
+					<time dateTime={timing?.promptedAt}>{sentAt}</time>
+				</>
+			)}
+			{responseTime && (
+				<>
+					<span aria-hidden="true">/</span>
+					<span
+						className="inline-flex items-center gap-1"
+						title={`Response time: ${responseTime}`}
+					>
+						<Clock3Icon aria-hidden="true" className="size-2.5" />
+						{responseTime}
+					</span>
+				</>
+			)}
+		</div>
+	);
+}
 
 export const threadMapAnchor = (messageIndex: number) =>
 	`thread-prompt-${messageIndex}`;
@@ -257,15 +305,17 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 					{scrubbed && scrubIndex !== null && (
 						<div
 							aria-hidden="true"
-							className="pointer-events-none absolute right-full mr-4 w-56 max-w-[calc(100vw-6rem)] -translate-y-1/2 rounded-md border border-hairline bg-card/95 p-2.5 shadow-raised backdrop-blur-md"
+							className="pointer-events-none absolute right-full mr-4 w-64 max-w-[calc(100vw-6rem)] -translate-y-1/2 rounded-md border border-hairline bg-card/95 p-2.5 shadow-raised backdrop-blur-md"
 							style={{
 								top: `${((scrubIndex + 0.5) / prompts.length) * 100}%`,
 							}}
 						>
-							<p className="font-mono text-[10px] font-medium tabular-nums text-meta">
-								{scrubIndex + 1} / {prompts.length}
-							</p>
-							<p className="mt-0.5 line-clamp-3 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.5] text-foreground">
+							<PromptPreviewMeta
+								rank={scrubIndex + 1}
+								total={prompts.length}
+								timing={scrubbed.timing}
+							/>
+							<p className="mt-1 line-clamp-3 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.5] text-foreground">
 								{scrubbed.text}
 							</p>
 						</div>
@@ -276,7 +326,10 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 	);
 }
 
-export const ThreadMap = memo(function ThreadMap({ messages }: ThreadMapProps) {
+export const ThreadMap = memo(function ThreadMap({
+	messages,
+	timings,
+}: ThreadMapProps) {
 	const [activeAnchorId, setActiveAnchorId] = useState<string | null>(null);
 	const activeAnchorIdRef = useRef<string | null>(null);
 	const markerListRef = useRef<HTMLDivElement | null>(null);
@@ -293,10 +346,11 @@ export const ThreadMap = memo(function ThreadMap({ messages }: ThreadMapProps) {
 						anchorId: threadMapAnchor(messageIndex),
 						index: messageIndex,
 						text: text.trim() || "Prompt with attachments",
+						timing: timings?.get(messageIndex),
 					},
 				];
 			}),
-		[messages],
+		[messages, timings],
 	);
 	const promptSignature = prompts.map((prompt) => prompt.anchorId).join("\0");
 	const [canScrollUp, setCanScrollUp] = useState(false);
@@ -522,9 +576,14 @@ export const ThreadMap = memo(function ThreadMap({ messages }: ThreadMapProps) {
 										side="left"
 										align="center"
 										sideOffset={12}
-										className="pointer-events-none w-72 rounded-md border-hairline bg-card/95 p-3 shadow-raised backdrop-blur-md"
+										className="pointer-events-none w-80 rounded-md border-hairline bg-card/95 p-3 shadow-raised backdrop-blur-md"
 									>
-										<p className="line-clamp-6 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.55] text-foreground">
+										<PromptPreviewMeta
+											rank={rank}
+											total={prompts.length}
+											timing={prompt.timing}
+										/>
+										<p className="mt-1.5 line-clamp-6 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.55] text-foreground">
 											{prompt.text}
 										</p>
 									</HoverCardContent>
