@@ -8,6 +8,7 @@ from typing import Literal, overload
 from uuid import UUID, uuid4
 
 from fastapi import Depends
+from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.repository import AgentRepository
@@ -26,6 +27,7 @@ from app.agents.models import (
 )
 from app.agents.schemas import (
     AgentConfig,
+    AgentConfigPatch,
     AgentCreateDB,
     AgentListResponse,
     AgentMCPServerConfig,
@@ -906,6 +908,77 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         )
         await self._stage_agents_changed()
         return response
+
+    async def patch_config(
+        self,
+        agent_id: UUID,
+        patch: AgentConfigPatch,
+        user_id: UUID,
+        user_role: WorkspaceRole | None = None,
+        user_team_id: UUID | None = None,
+    ) -> AgentResponse:
+        """Partial config save: the fields `patch` sets replace the stored ones
+        and everything else, per-tool maps included, is carried over, then the
+        merged config goes through `set_config`."""
+        current = await self.get(
+            agent_id, user_id=user_id, user_role=user_role, user_team_id=user_team_id
+        )
+        changes = patch.model_dump(exclude_unset=True)
+        subagents = current.subagents or []
+        skills = current.skills or []
+        subagent_ids = changes.get("subagent_ids", [s.id for s in subagents])
+        skill_ids = changes.get("skill_ids", [s.id for s in skills])
+        # Visibility and teams stay out: set_config keeps the stored scope for
+        # whichever of the two is not in the config's fields_set.
+        stored = {
+            "name": current.name,
+            "instructions": current.instructions,
+            "description": current.description,
+            "emoji": current.emoji,
+            "color": current.color,
+            "group": current.group,
+            "web_search_enabled": current.web_search_enabled,
+            "tool_discovery_mode": current.tool_discovery_mode,
+            "default_model_id": current.default_model_id,
+            "default_reasoning_effort": current.default_reasoning_effort,
+            "mcp_servers": [
+                AgentMCPServerConfig(
+                    mcp_server_id=binding.mcp_server_id,
+                    enabled_by_default=binding.enabled_by_default,
+                    tools=binding.tools,
+                )
+                for binding in current.mcp_servers or []
+            ],
+            "sandboxes": [
+                AgentSandboxConfig(
+                    sandbox_id=binding.sandbox_id,
+                    enabled_by_default=binding.enabled_by_default,
+                    tools=binding.tools,
+                )
+                for binding in current.sandboxes or []
+            ],
+            "subagent_ids": subagent_ids,
+            "disabled_subagent_ids_by_default": [
+                s.id
+                for s in subagents
+                if not s.enabled_by_default and s.id in subagent_ids
+            ],
+            "skill_ids": skill_ids,
+            "disabled_skill_ids_by_default": [
+                s.id for s in skills if not s.enabled_by_default and s.id in skill_ids
+            ],
+        }
+        try:
+            config = AgentConfig.model_validate(stored | changes)
+        except ValidationError as error:
+            raise DomainValidationError(str(error)) from error
+        return await self.set_config(
+            agent_id,
+            config,
+            user_id=user_id,
+            user_role=user_role,
+            user_team_id=user_team_id,
+        )
 
     async def _validate_trigger_dependencies_for_scope(
         self,

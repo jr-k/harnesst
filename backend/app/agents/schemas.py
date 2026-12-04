@@ -158,6 +158,16 @@ class AgentSandboxConfig(SQLModel):
     tools: dict[str, ToolStatus] | None = None
 
 
+DEFAULT_MODEL_DESCRIPTION = (
+    "Model preselected for new conversations, an ID from list_models. "
+    "Null uses the workspace default."
+)
+DEFAULT_REASONING_DESCRIPTION = (
+    "One of default_model_id's reasoning_effort_levels from list_models. "
+    "Null uses the model's default effort."
+)
+
+
 class AgentConfig(SQLModel):
     """The whole agent config as one document — the payload of the unified
     PUT /agents/{id}/config save. Full replace semantics: `tools` is the
@@ -175,20 +185,10 @@ class AgentConfig(SQLModel):
     web_search_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = Field(
-        default=None,
-        max_length=255,
-        description=(
-            "Model preselected for new conversations, an ID from list_models. "
-            "Null uses the workspace default."
-        ),
+        default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
     )
     default_reasoning_effort: str | None = Field(
-        default=None,
-        max_length=32,
-        description=(
-            "One of default_model_id's reasoning_effort_levels from list_models. "
-            "Null uses the model's default effort."
-        ),
+        default=None, max_length=32, description=DEFAULT_REASONING_DESCRIPTION
     )
     team_ids: list[UUID] = []
     mcp_servers: list[AgentMCPServerConfig] = []
@@ -234,6 +234,38 @@ class AgentConfig(SQLModel):
         if len(server_ids) != len(set(server_ids)):
             raise ValueError("mcp_servers contains duplicate mcp_server_id entries")
         return v
+
+
+class AgentConfigPatch(SQLModel):
+    """A partial `AgentConfig`: the fields sent replace the stored ones, every
+    other field keeps its stored value. A list field, once sent, replaces the
+    whole list; `mcp_servers` carries every binding with its per-tool map.
+    Validated as the merged `AgentConfig`."""
+
+    name: str | None = None
+    instructions: str | None = None
+    description: str | None = None
+    emoji: str | None = Field(
+        default=None, max_length=10, description=AGENT_EMOJI_DESCRIPTION
+    )
+    color: str | None = Field(default=None, description=AGENT_COLOR_DESCRIPTION)
+    group: str | None = None
+    visibility: ResourceVisibility | None = None
+    web_search_enabled: bool | None = None
+    tool_discovery_mode: ToolDiscoveryMode | None = None
+    default_model_id: str | None = Field(
+        default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
+    )
+    default_reasoning_effort: str | None = Field(
+        default=None, max_length=32, description=DEFAULT_REASONING_DESCRIPTION
+    )
+    team_ids: list[UUID] | None = None
+    mcp_servers: list[AgentMCPServerConfig] | None = None
+    sandboxes: list[AgentSandboxConfig] | None = None
+    subagent_ids: list[UUID] | None = None
+    disabled_subagent_ids_by_default: list[UUID] | None = None
+    skill_ids: list[UUID] | None = None
+    disabled_skill_ids_by_default: list[UUID] | None = None
 
 
 class AgentMCPServerCreate(SQLModel):
