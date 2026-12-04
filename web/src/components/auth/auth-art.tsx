@@ -41,7 +41,8 @@ const BACK_PATHS = Array.from({ length: LINES }, (_, index) => wavePath(index, B
 
 /**
  * Full-bleed animated wave field for the auth side panel. Two counter-drifting
- * layers of thin lines in currentColor, with a few accent strands; motion
+ * layers of thin lines in currentColor, with a few brand-gradient strands
+ * (the same field as the desktop launcher's side panel); motion
  * stops under prefers-reduced-motion.
  */
 export function AuthArt() {
@@ -56,6 +57,23 @@ export function AuthArt() {
 				className="absolute inset-0 h-full w-full"
 				fill="none"
 			>
+				<defs>
+					<linearGradient
+						id="auth-wave-spectrum"
+						gradientUnits="userSpaceOnUse"
+						x1="0"
+						x2={WIDTH}
+						y1="0"
+						y2="0"
+						spreadMethod="repeat"
+					>
+						<stop offset="0" stopColor="#f3d97b" />
+						<stop offset="0.25" stopColor="#e38f57" />
+						<stop offset="0.5" stopColor="#ca4f71" />
+						<stop offset="0.75" stopColor="#e38f57" />
+						<stop offset="1" stopColor="#f3d97b" />
+					</linearGradient>
+				</defs>
 				<g
 					className="auth-wave"
 					style={{ "--auth-wave-duration": "90s", animationDirection: "reverse" } as CSSProperties}
@@ -76,8 +94,8 @@ export function AuthArt() {
 						<path
 							key={index}
 							d={d}
-							stroke={index % 9 === 4 ? "var(--primary)" : "currentColor"}
-							strokeOpacity={index % 9 === 4 ? 0.7 : 0.13}
+							stroke={index % 6 === 3 ? "url(#auth-wave-spectrum)" : "currentColor"}
+							strokeOpacity={index % 6 === 3 ? 0.85 : 0.13}
 						/>
 					))}
 				</g>

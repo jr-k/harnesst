@@ -1256,7 +1256,7 @@ def register_management_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def create_team(data: TeamCreate, ctx: Context) -> dict[str, Any]:
-        """Create a workspace team."""
+        """Create a workspace team, optionally with a hex color (#RRGGBB)."""
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,
@@ -1268,7 +1268,11 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def update_team(
         team_id: UUID, data: TeamPatch, ctx: Context
     ) -> dict[str, Any]:
-        """Update a workspace team."""
+        """Rename a workspace team or change its color.
+
+        Only the fields sent are changed: `color` takes a hex color (#RRGGBB),
+        or null to remove it.
+        """
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,
