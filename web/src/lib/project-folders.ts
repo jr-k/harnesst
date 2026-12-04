@@ -4,6 +4,7 @@ import type {
 	ProjectTree,
 	ProjectTrigger,
 } from "@/types/projects";
+import { compareLabels } from "@/lib/sort-labels";
 
 export const PROJECT_ROOT = "__project_root__";
 
@@ -41,8 +42,10 @@ export function normalizeProjectTree(
 	for (const trigger of project.triggers) {
 		appendToMap(triggersByFolder, parentKey(trigger.folderId), trigger);
 	}
+	for (const folders of foldersByParent.values()) {
+		folders.sort((left, right) => compareLabels(left.name, right.name));
+	}
 	for (const values of [
-		...foldersByParent.values(),
 		...threadsByFolder.values(),
 		...triggersByFolder.values(),
 	]) {

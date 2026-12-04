@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Folder, Plus, X } from "lucide-react";
 import { handleKeyboardListNavigation } from "@/lib/keyboard-list-navigation";
 import { normalizeGroup } from "@/lib/groups";
+import { compareLabels } from "@/lib/sort-labels";
 import { cn } from "@/lib/utils";
 
 interface GroupPickerProps {
@@ -25,7 +26,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 	const term = query.trim().toLocaleLowerCase();
 	const filtered = availableGroups
 		.filter((group) => !term || group.toLocaleLowerCase().includes(term))
-		.sort((a, b) => a.localeCompare(b));
+		.sort(compareLabels);
 	const canCreate =
 		normalizedQuery.length > 0 &&
 		!availableGroups.some(

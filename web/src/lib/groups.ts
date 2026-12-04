@@ -1,3 +1,5 @@
+import { compareLabels } from "@/lib/sort-labels";
+
 export interface GroupedResource {
 	group?: string | null;
 }
@@ -50,14 +52,14 @@ export function groupOptions(resources: GroupedResource[]): string[] {
 					return parts.map((_, index) => parts.slice(0, index + 1).join("/"));
 				}),
 		),
-	].sort((a, b) => a.localeCompare(b));
+	].sort(compareLabels);
 }
 
 const finalize = <T extends NamedGroupedResource>(
 	node: MutableGroupNode<T>,
 ): GroupNode<T> => {
 	const children = [...node.children.values()]
-		.sort((a, b) => a.name.localeCompare(b.name))
+		.sort((a, b) => compareLabels(a.name, b.name))
 		.map(finalize);
 	return {
 		...node,
@@ -108,7 +110,7 @@ export function buildGroupTree<T extends NamedGroupedResource>(
 
 	return {
 		groups: [...roots.values()]
-			.sort((a, b) => a.name.localeCompare(b.name))
+			.sort((a, b) => compareLabels(a.name, b.name))
 			.map(finalize),
 		ungrouped: ungrouped.sort((a, b) => a.name.localeCompare(b.name)),
 	};

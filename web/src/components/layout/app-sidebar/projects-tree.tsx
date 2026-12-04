@@ -36,6 +36,7 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { compareLabels } from "@/lib/sort-labels";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -158,7 +159,14 @@ export function ProjectsTree({
 	const confirm = useConfirmDialog();
 	const workspaceId =
 		useWorkspacesStore((state) => state.activeWorkspaceId) ?? "unknown";
-	const projects = useProjectsStore((state) => state.tree);
+	const projectTree = useProjectsStore((state) => state.tree);
+	const projects = useMemo(
+		() =>
+			[...projectTree].sort((left, right) =>
+				compareLabels(left.name, right.name),
+			),
+		[projectTree],
+	);
 	const isLoading = useProjectsStore((state) => state.isLoading);
 	const deleteProject = useProjectsStore((state) => state.deleteProject);
 	const deleteFolder = useProjectsStore((state) => state.deleteFolder);
@@ -615,7 +623,10 @@ function ProjectResources({
 		(state) => state.setThreadReadState,
 	);
 	const folders = useMemo(
-		() => project.folders.filter((folder) => folder.parentId === folderId),
+		() =>
+			project.folders
+				.filter((folder) => folder.parentId === folderId)
+				.sort((left, right) => compareLabels(left.name, right.name)),
 		[folderId, project.folders],
 	);
 	const threads = project.threads.filter(
