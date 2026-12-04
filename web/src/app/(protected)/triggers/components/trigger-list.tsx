@@ -26,6 +26,7 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { BulkActionBar } from "@/components/ui/bulk-action-bar";
+import { ContentLoader } from "@/components/ui/content-loader";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -601,7 +602,9 @@ export default function TriggerList({
 				minTableWidth="1372px"
 				bleedOnNarrow
 			/>
-		) : null;
+		) : (
+			<ContentLoader />
+		);
 	}
 
 	if (triggers.length === 0) {

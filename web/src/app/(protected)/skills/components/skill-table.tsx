@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Copy, Pencil, PencilLine, Trash2, Unplug } from "lucide-react";
 import { toast } from "sonner";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { ContentLoader } from "@/components/ui/content-loader";
 import {
 	BulkConfirmDialog,
 	type BulkConfirmItem,
@@ -526,7 +527,7 @@ export default function SkillTable({
 	];
 
 	if (mode === "cards") {
-		if (isLoading) return null;
+		if (isLoading) return <ContentLoader />;
 		if (skills.length === 0) {
 			return (
 				<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">

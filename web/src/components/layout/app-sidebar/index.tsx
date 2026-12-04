@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { usePathname } from "next/navigation";
 import {
 	AlarmClock,
@@ -932,12 +933,8 @@ export function AppSidebar() {
 															isMenuOpen ? "bg-sidebar-hover" : ""
 														}`}
 													>
-														<Link
+														<IntentPrefetchLink
 															href={`/agents/${thread.agentId}/chat/${thread.id}`}
-															// Every visible link would otherwise fire two router
-															// prefetches on page load — dozens of requests for
-															// threads the user rarely opens.
-															prefetch={false}
 															{...threadLongPress.bind(() => {
 																if (!selection.isSelected(thread.id)) {
 																	selection.toggle(thread.id);
@@ -1052,7 +1049,7 @@ export function AppSidebar() {
 																	)}
 																</div>
 															</div>
-														</Link>
+														</IntentPrefetchLink>
 													</SidebarMenuButton>
 													<SelectableLeading
 														selected={selection.isSelected(thread.id)}

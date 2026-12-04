@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { useRouter } from "next/navigation";
 import {
 	AlarmClock,
@@ -741,9 +742,8 @@ function ProjectResources({
 					pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
 				return (
 					<li key={thread.id} className="group/resource relative">
-						<Link
+						<IntentPrefetchLink
 							href={`/agents/${thread.agentId}/chat/${thread.id}`}
-							prefetch={false}
 							onClick={closeMobile}
 							className={cn(
 								"flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] hover:bg-sidebar-hover",
@@ -776,7 +776,7 @@ function ProjectResources({
 								threadId={thread.id}
 								lastRunStatus={thread.lastRunStatus}
 							/>
-						</Link>
+						</IntentPrefetchLink>
 						<DropdownMenu
 							side="right"
 							align="start"

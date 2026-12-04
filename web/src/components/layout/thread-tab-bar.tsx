@@ -257,6 +257,9 @@ function DesktopTab({
 				</DropdownMenuPrimitive.Trigger>
 				<Link
 					href={threadTabHref(tab)}
+					// Open tabs are few and likely next, so switching should not wait
+					// on a server round trip.
+					prefetch
 					title={tab.agentName ? `${title} / ${tab.agentName}` : title}
 					aria-current={active ? "page" : undefined}
 					className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[9px] pl-1.5 pr-1 text-[12.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
@@ -521,6 +524,7 @@ export function ThreadTabBar() {
 							>
 								<Link
 									href={threadTabHref(tab)}
+									prefetch
 									aria-current={isActive ? "page" : undefined}
 									className={cn(
 										"flex h-full min-w-0 touch-manipulation items-center gap-2 pl-1.5 text-[13.5px] font-medium",

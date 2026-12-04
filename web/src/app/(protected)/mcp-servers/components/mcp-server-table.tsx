@@ -11,6 +11,7 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { BulkActionBar } from "@/components/ui/bulk-action-bar";
+import { ContentLoader } from "@/components/ui/content-loader";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
@@ -630,7 +631,7 @@ export default function MCPServerTable({
 				showWhenEmpty={mode === "cards"}
 			/>
 			{mode === "cards" ? (
-				isLoading ? null : filtered.length === 0 ? (
+				isLoading ? <ContentLoader /> : filtered.length === 0 ? (
 					<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
 						{search && mcpServers.length > 0 ? (
 							<span>
