@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.28](https://github.com/jr-k/harnesst/compare/v2026.12.27...v2026.12.28) (2026-12-04)
+
+
+### Features
+
+* **mcp:** update_agent changes only the fields sent, keeping per-tool settings ([95b81d7](https://github.com/jr-k/harnesst/commit/95b81d71252680d4494fa0844fc19198b4546b65))
+
+
+### Bug Fixes
+
+* **web:** spacing between adjacent dropdown menu items ([95b81d7](https://github.com/jr-k/harnesst/commit/95b81d71252680d4494fa0844fc19198b4546b65))
+
 ## [2026.12.27](https://github.com/jr-k/harnesst/compare/v2026.12.26...v2026.12.27) (2026-12-04)
 
 
