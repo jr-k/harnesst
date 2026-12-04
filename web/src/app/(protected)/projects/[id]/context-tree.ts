@@ -2,6 +2,7 @@ import type {
 	ProjectContextFileSummary,
 	ProjectContextFolder,
 } from "@/types/projects";
+import { compareLabels } from "@/lib/sort-labels";
 
 export interface ContextTreeFolder {
 	/** "" for the root. */
@@ -47,7 +48,7 @@ export function buildContextTree(
 	for (const folder of folders) ensure(folder.path);
 	for (const file of files) ensure(dirname(file.path)).files.push(file);
 	const sort = (node: ContextTreeFolder) => {
-		node.folders.sort((left, right) => left.name.localeCompare(right.name));
+		node.folders.sort((left, right) => compareLabels(left.name, right.name));
 		node.files.sort((left, right) =>
 			basename(left.path).localeCompare(basename(right.path)),
 		);

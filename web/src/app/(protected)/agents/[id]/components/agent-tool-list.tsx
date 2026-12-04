@@ -14,6 +14,7 @@ import { AgentMCPServerForm, AgentSandboxForm } from "../../lib/agent-form";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import * as sandboxesApi from "@/lib/api/resources/sandboxes";
 import { matchesQuery } from "@/lib/quick-search";
+import { compareLabels } from "@/lib/sort-labels";
 import { THREE_STATE_TOGGLE_TOOLTIP_ID } from "@/components/ui/three-state-toggle";
 
 interface AgentToolListProps {
@@ -121,7 +122,7 @@ export default function AgentToolList({
 		const enabledIds = new Set(mcpServers.map((s) => s.mcpServerId));
 		return allMCPServers
 			.filter((server) => enabledIds.has(server.id))
-			.sort((a, b) => a.name.localeCompare(b.name));
+			.sort((a, b) => compareLabels(a.name, b.name));
 	}, [allMCPServers, mcpServers]);
 	const visibleServers = enabledServers.filter((server) =>
 		matchesQuery(
