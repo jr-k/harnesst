@@ -29,7 +29,10 @@ import { UserAvatar } from "@/components/ui/user-avatar";
 import {
 	DataTable,
 	DataTablePaginationFooter,
+	formatSortParam,
+	parseSortParam,
 	type DataTableColumn,
+	type DataTableSort,
 } from "@/components/ui/data-table";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
@@ -162,6 +165,10 @@ export default function UsersPage() {
 	const [debouncedSearch, setDebouncedSearch] = useState(search.trim());
 	const [roleFilterParam, setRoleFilter] = useQueryParamState("role", "all");
 	const [teamFilterId, setTeamFilterId] = useQueryParamState("team");
+	const [sortParam, setSortParam] = useQueryParamState("sort");
+	const sort = parseSortParam(sortParam, usersApi.USER_SORTS);
+	const sortKey = sort?.key as usersApi.UserSort | undefined;
+	const sortDirection = sort?.direction;
 	const roleFilter: "all" | Role =
 		roleFilterParam === "admin" ||
 		roleFilterParam === "editor" ||
@@ -198,6 +205,7 @@ export default function UsersPage() {
 				...(roleFilter !== "all" && { role: roleFilter }),
 				...(debouncedSearch && { search: debouncedSearch }),
 				...(teamFilterId && { teamId: teamFilterId }),
+				...(sortKey && { sort: sortKey, direction: sortDirection }),
 			};
 			const page = isOwner
 				? await usersApi.listInstanceUsers(params)
@@ -230,6 +238,8 @@ export default function UsersPage() {
 		roleFilter,
 		debouncedSearch,
 		teamFilterId,
+		sortKey,
+		sortDirection,
 		isOwner,
 		activeWorkspaceId,
 	]);
@@ -317,6 +327,11 @@ export default function UsersPage() {
 
 	const handleRoleFilterChange = (key: "all" | Role) => {
 		setRoleFilter(key);
+		setOffset(0);
+	};
+
+	const handleSortChange = (next: DataTableSort | null) => {
+		setSortParam(formatSortParam(next));
 		setOffset(0);
 	};
 
@@ -907,6 +922,7 @@ export default function UsersPage() {
 			key: "name",
 			header: "Name",
 			width: "minmax(150px, 1.5fr)",
+			sortable: true,
 			cell: (user) => {
 				const isCurrentUser = user.id === currentUser?.id;
 				return (
@@ -938,6 +954,7 @@ export default function UsersPage() {
 			key: "email",
 			header: "Email",
 			width: "minmax(130px, 1fr)",
+			sortable: true,
 			cell: (user) => (
 				<span className="block truncate font-mono text-[11.5px] text-subtle dark:text-muted-foreground">
 					{user.email}
@@ -998,6 +1015,7 @@ export default function UsersPage() {
 			header: "Role",
 			width: "110px",
 			mobileWidth: "auto",
+			sortable: true,
 			cell: renderRoleControl,
 		},
 		{
@@ -1020,6 +1038,7 @@ export default function UsersPage() {
 						key: "team",
 						header: "Team",
 						width: "150px",
+						sortable: true,
 						cell: renderTeamControl,
 					},
 				]
@@ -1219,6 +1238,8 @@ export default function UsersPage() {
 						rows={users}
 						rowKey={(user) => user.id}
 						isLoading={isLoading}
+						sort={sort}
+						onSortChange={handleSortChange}
 						minTableWidth={`${tableMinWidth}px`}
 						bleedOnNarrow
 						emptyMessage={

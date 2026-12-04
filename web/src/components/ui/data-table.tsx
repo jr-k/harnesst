@@ -1,8 +1,15 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Folder } from "lucide-react";
+import {
+	ArrowDown,
+	ArrowUp,
+	ArrowUpDown,
+	ChevronLeft,
+	ChevronRight,
+	Folder,
+} from "lucide-react";
 import { GroupExpansionToggle } from "@/components/ui/group-expansion-toggle";
 import type { GroupNode } from "@/lib/groups";
 import { groupTreeStorageKeys, useGroupExpanded } from "@/lib/group-expansion";
@@ -22,6 +29,116 @@ export interface DataTableColumn<T> {
 	hideBelowLg?: boolean;
 	align?: "left" | "center" | "right";
 	cell: (row: T) => ReactNode;
+	/** Value the rows are sorted by when this column's header is clicked.
+	 * Empty values always sort last. */
+	sortValue?: (row: T) => SortValue;
+	/** Sortable through `onSortChange` (server-side sort) instead of
+	 * `sortValue`. */
+	sortable?: boolean;
+	/** Accessible sort label when `header` is not plain text. */
+	sortLabel?: string;
+}
+
+export type SortValue = string | number | boolean | Date | null | undefined;
+
+export type SortDirection = "asc" | "desc";
+
+export interface DataTableSort {
+	key: string;
+	direction: SortDirection;
+}
+
+/** Click cycle on a header: ascending, descending, then back to the
+ * table's natural order. */
+export function nextSort(
+	current: DataTableSort | null,
+	key: string,
+): DataTableSort | null {
+	if (current?.key !== key) return { key, direction: "asc" };
+	return current.direction === "asc" ? { key, direction: "desc" } : null;
+}
+
+/** `name.asc` query-param form of a sort, for pages that keep it in the URL. */
+export function parseSortParam(
+	value: string,
+	keys: readonly string[],
+): DataTableSort | null {
+	const [key, direction] = value.split(".");
+	if (!keys.includes(key)) return null;
+	return { key, direction: direction === "desc" ? "desc" : "asc" };
+}
+
+export function formatSortParam(sort: DataTableSort | null): string {
+	return sort ? `${sort.key}.${sort.direction}` : "";
+}
+
+const collator = new Intl.Collator(undefined, {
+	numeric: true,
+	sensitivity: "base",
+});
+
+function isEmptySortValue(value: SortValue): boolean {
+	return (
+		value === null ||
+		value === undefined ||
+		(typeof value === "string" && value.trim() === "") ||
+		(value instanceof Date && Number.isNaN(value.getTime()))
+	);
+}
+
+function compareSortValues(a: SortValue, b: SortValue): number {
+	if (typeof a === "string" && typeof b === "string") {
+		return collator.compare(a.trim(), b.trim());
+	}
+	const toNumber = (value: SortValue) =>
+		value instanceof Date ? value.getTime() : Number(value);
+	return toNumber(a) - toNumber(b);
+}
+
+function sortRows<T>(
+	rows: T[],
+	sortValue: (row: T) => SortValue,
+	direction: SortDirection,
+): T[] {
+	const sign = direction === "asc" ? 1 : -1;
+	return rows
+		.map((row, index) => ({ row, index, value: sortValue(row) }))
+		.sort((a, b) => {
+			const aEmpty = isEmptySortValue(a.value);
+			const bEmpty = isEmptySortValue(b.value);
+			if (aEmpty || bEmpty) {
+				return aEmpty === bEmpty ? a.index - b.index : aEmpty ? 1 : -1;
+			}
+			return sign * compareSortValues(a.value, b.value) || a.index - b.index;
+		})
+		.map(({ row }) => row);
+}
+
+/** Sorts inside each `groupBy` group, keeping the groups in arrival order. */
+function sortGroupedRows<T>(
+	rows: T[],
+	groupKey: (row: T) => string,
+	sort: (rows: T[]) => T[],
+): T[] {
+	const groups = new Map<string, T[]>();
+	for (const row of rows) {
+		const key = groupKey(row);
+		const group = groups.get(key);
+		if (group) group.push(row);
+		else groups.set(key, [row]);
+	}
+	return [...groups.values()].flatMap(sort);
+}
+
+function sortGroupNode<T>(
+	node: GroupNode<T>,
+	sort: (rows: T[]) => T[],
+): GroupNode<T> {
+	return {
+		...node,
+		items: sort(node.items),
+		children: node.children.map((child) => sortGroupNode(child, sort)),
+	};
 }
 
 export interface DataTablePagination {
@@ -71,6 +188,11 @@ interface DataTableProps<T> {
 	bleedOnNarrow?: boolean;
 	pagination?: DataTablePagination;
 	isRowSelected?: (row: T) => boolean;
+	/** Controlled sort for server-sorted tables: `rows` arrive in order and
+	 * header clicks only report the next sort. Without it the table sorts
+	 * `rows` itself with the columns' `sortValue`. */
+	sort?: DataTableSort | null;
+	onSortChange?: (sort: DataTableSort | null) => void;
 	className?: string;
 }
 
@@ -128,6 +250,72 @@ function DataTableTreeGroup<T>({
 				</>
 			)}
 		</>
+	);
+}
+
+function SortableHeader({
+	header,
+	label,
+	direction,
+	alignEnd,
+	onSort,
+}: {
+	header: ReactNode;
+	label: string;
+	direction: SortDirection | null;
+	alignEnd: boolean;
+	onSort: () => void;
+}) {
+	const Icon =
+		direction === "asc"
+			? ArrowUp
+			: direction === "desc"
+				? ArrowDown
+				: ArrowUpDown;
+	const ariaLabel =
+		direction === null
+			? `Sort by ${label}`
+			: `${label}, sorted ${direction === "asc" ? "ascending" : "descending"}`;
+	const activeClass = direction ? "text-foreground" : "";
+
+	// Headers that carry their own controls (select all) keep them and get a
+	// separate sort button.
+	if (typeof header !== "string" || header === "") {
+		return (
+			<span className="inline-flex max-w-full items-center gap-1.5">
+				{header}
+				<button
+					type="button"
+					aria-label={ariaLabel}
+					title={ariaLabel}
+					onClick={onSort}
+					className={`flex size-5 shrink-0 cursor-pointer items-center justify-center rounded transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/5 ${activeClass}`}
+				>
+					<Icon className={`size-3 ${direction ? "" : "opacity-60"}`} />
+				</button>
+			</span>
+		);
+	}
+
+	return (
+		<button
+			type="button"
+			aria-label={ariaLabel}
+			onClick={onSort}
+			className={`group/sort inline-flex max-w-full cursor-pointer items-center gap-1 transition-colors hover:text-foreground ${
+				alignEnd ? "flex-row-reverse" : ""
+			} ${activeClass}`}
+		>
+			<span className="truncate">{header}</span>
+			<Icon
+				aria-hidden
+				className={`size-3 shrink-0 ${
+					direction
+						? ""
+						: "opacity-0 transition-opacity group-hover/sort:opacity-100 group-focus-visible/sort:opacity-100"
+				}`}
+			/>
+		</button>
 	);
 }
 
@@ -280,9 +468,36 @@ export function DataTable<T>({
 	bleedOnNarrow = false,
 	pagination,
 	isRowSelected,
+	sort: controlledSort,
+	onSortChange,
 	className = "",
 }: DataTableProps<T>) {
 	const longPress = useLongPress();
+	const [localSort, setLocalSort] = useState<DataTableSort | null>(null);
+	const isSortControlled = onSortChange !== undefined;
+	const activeSort = isSortControlled ? (controlledSort ?? null) : localSort;
+	const changeSort = onSortChange ?? setLocalSort;
+	const isColumnSortable = (column: DataTableColumn<T>) =>
+		isSortControlled ? !!column.sortable : !!column.sortValue;
+	const localSortValue = isSortControlled
+		? undefined
+		: columns.find((column) => column.key === activeSort?.key)?.sortValue;
+	const sortVisibleRows = (items: T[]): T[] =>
+		localSortValue && activeSort
+			? sortRows(items, localSortValue, activeSort.direction)
+			: items;
+	const sortedRows = groupBy
+		? sortGroupedRows(rows, groupBy.key, sortVisibleRows)
+		: sortVisibleRows(rows);
+	const sortedGroupTree = groupTree && localSortValue
+		? {
+				...groupTree,
+				groups: groupTree.groups.map((group) =>
+					sortGroupNode(group, sortVisibleRows),
+				),
+				ungrouped: sortVisibleRows(groupTree.ungrouped),
+			}
+		: groupTree;
 	const groupStorageKeys =
 		groupTree && groupTree.groups.length > 0
 			? groupTreeStorageKeys(
@@ -423,7 +638,7 @@ export function DataTable<T>({
 	const showSkeleton = isLoading && rows.length === 0;
 	// Changes whenever another page (or filter result) lands, restarting the
 	// fade-in on the rows container.
-	const contentKey = `${pagination?.offset ?? 0}:${rows[0] ? rowKey(rows[0]) : "empty"}`;
+	const contentKey = `${pagination?.offset ?? 0}:${sortedRows[0] ? rowKey(sortedRows[0]) : "empty"}`;
 
 	return (
 		<div
@@ -456,7 +671,24 @@ export function DataTable<T>({
 				>
 					{columns.map((column) => (
 						<span key={column.key} className={`${HEADER_LABEL_CLASS} ${cellClass(column)}`}>
-							{column.header}
+							{isColumnSortable(column) ? (
+								<SortableHeader
+									header={column.header}
+									label={
+										column.sortLabel ??
+										(typeof column.header === "string" ? column.header : column.key)
+									}
+									direction={
+										activeSort?.key === column.key ? activeSort.direction : null
+									}
+									alignEnd={column.align === "right"}
+									onSort={() => {
+										changeSort(nextSort(activeSort, column.key));
+									}}
+								/>
+							) : (
+								column.header
+							)}
 						</span>
 					))}
 				</div>
@@ -493,36 +725,37 @@ export function DataTable<T>({
 									: "opacity-100 delay-0"
 							}`}
 						>
-							{groupTree ? (
+							{sortedGroupTree ? (
 								<>
-									{groupTree.groups.map((group) => (
+									{sortedGroupTree.groups.map((group) => (
 										<DataTableTreeGroup
 											key={group.path}
 											node={group}
 											renderRow={renderRow}
-											storageKey={`${groupTree.storageKey}:${group.path}`}
+											storageKey={`${sortedGroupTree.storageKey}:${group.path}`}
 										/>
 									))}
-									{groupTree.ungrouped.length > 0 && (
+									{sortedGroupTree.ungrouped.length > 0 && (
 										<DataTableTreeGroup
 											node={{
 												name: "Default",
 												path: "__ungrouped__",
 												depth: 0,
-												items: groupTree.ungrouped,
+												items: sortedGroupTree.ungrouped,
 												children: [],
-												count: groupTree.ungrouped.length,
+												count: sortedGroupTree.ungrouped.length,
 											}}
 											renderRow={renderRow}
-											storageKey={`${groupTree.storageKey}:__ungrouped__`}
+											storageKey={`${sortedGroupTree.storageKey}:__ungrouped__`}
 										/>
 									)}
 								</>
-							) : rows.flatMap((row, index) => {
+							) : sortedRows.flatMap((row, index) => {
 								const elements: ReactNode[] = [];
 								if (groupBy) {
 									const groupKey = groupBy.key(row);
-									const prevKey = index > 0 ? groupBy.key(rows[index - 1]) : null;
+									const prevKey =
+										index > 0 ? groupBy.key(sortedRows[index - 1]) : null;
 									if (groupKey !== prevKey) {
 										elements.push(
 											<div

@@ -23,7 +23,13 @@ export interface UserListParams {
 	search?: string;
 	/** Only members assigned to this team. */
 	teamId?: string;
+	/** Role and team are the user's in the active workspace. */
+	sort?: UserSort;
+	direction?: "asc" | "desc";
 }
+
+export const USER_SORTS = ["name", "email", "role", "team"] as const;
+export type UserSort = (typeof USER_SORTS)[number];
 
 export async function listUsers(params: UserListParams): Promise<Paginated<User>> {
 	const response = await api.get<Paginated<User>>("/users", { params });

@@ -376,6 +376,8 @@ export default function SkillTable({
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
+			sortValue: (skill) => skill.name,
+			sortLabel: "Name",
 			cell: (skill) => (
 				<div className="flex min-w-0 items-center gap-2.5">
 					<SelectableLeading
@@ -423,12 +425,15 @@ export default function SkillTable({
 			header: "Source",
 			width: "200px",
 			mobileWidth: "auto",
+			sortValue: (skill) =>
+				isSourced(skill) ? repoLabel(skill.sourceUrl) : "in-app",
 			cell: (skill) => <SourceCell skill={skill} />,
 		},
 		{
 			key: "visibility",
 			header: "Visibility",
 			width: "120px",
+			sortValue: (skill) => skill.visibility,
 			cell: (skill) => (
 				<VisibilityBadge
 					visibility={skill.visibility}
@@ -445,6 +450,7 @@ export default function SkillTable({
 			// among it; marking only the exceptions means the eye lands on the
 			// rows that actually restrict which agent can use them. Same rule the
 			// chip follows everywhere else it appears.
+			sortValue: (skill) => skill.scriptCount,
 			cell: (skill) =>
 				skill.scriptCount > 0 ? (
 					<SkillRequirementChip scriptCount={skill.scriptCount} />
@@ -461,12 +467,14 @@ export default function SkillTable({
 			key: "used",
 			header: "Used by",
 			width: "110px",
+			sortValue: (skill) => skill.agents.length,
 			cell: (skill) => <UsedByAvatars agents={skill.agents} interactive />,
 		},
 		{
 			key: "updated",
 			header: "Updated",
 			width: "100px",
+			sortValue: (skill) => new Date(skill.updatedAt),
 			cell: (skill) => (
 				<span className="font-mono text-[11px] text-meta dark:text-panel-dim">
 					{relativeTime(skill.updatedAt)}

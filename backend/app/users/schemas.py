@@ -1,10 +1,14 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import Field as PydanticField, field_validator
 from sqlmodel import Field, SQLModel
 
 from app.users.models import NewConversationAgent, OAuthAccountBase, WorkspaceRole
+
+
+UserSort = Literal["name", "email", "role", "team"]
 
 
 class UserCreate(SQLModel):

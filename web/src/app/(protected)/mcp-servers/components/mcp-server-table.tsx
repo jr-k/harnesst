@@ -424,6 +424,8 @@ export default function MCPServerTable({
 				</span>
 			),
 			width: "minmax(220px, 1.35fr)",
+			sortValue: (server) => server.name,
+			sortLabel: "Name",
 			cell: (server) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
@@ -459,6 +461,10 @@ export default function MCPServerTable({
 			key: "endpoint",
 			header: "Endpoint",
 			width: "220px",
+			sortValue: (server) =>
+				server.managedBy === "database"
+					? (server.managedEndpoint ?? "Managed database")
+					: server.url,
 			cell: (server) => (
 				<span className="block truncate font-mono text-[11px] text-subtle dark:text-muted-foreground">
 					{server.managedBy === "database"
@@ -472,6 +478,7 @@ export default function MCPServerTable({
 			header: "Auth",
 			width: "110px",
 			mobileWidth: "auto",
+			sortValue: (server) => server.authType,
 			cell: (server) => <AuthTypeBadge
 				authType={server.authType}
 				credentialScope={server.credentialScope}
@@ -481,6 +488,7 @@ export default function MCPServerTable({
 			key: "visibility",
 			header: "Visibility",
 			width: "120px",
+			sortValue: (server) => server.visibility ?? "workspace",
 			cell: (server) => (
 				<VisibilityBadge
 					visibility={server.visibility ?? "workspace"}

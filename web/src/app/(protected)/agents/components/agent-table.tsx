@@ -32,6 +32,13 @@ import { buildGroupTree } from "@/lib/groups";
 
 const MAX_INLINE_AVATARS = 3;
 
+const PERMISSION_RANK: Record<AgentPermission, number> = {
+	owner: 0,
+	admin: 1,
+	editor: 2,
+	member: 3,
+};
+
 const ROLE_BADGES: Record<AgentPermission, { label: string; className: string }> = {
 	owner: {
 		label: "Owner",
@@ -146,6 +153,8 @@ export default function AgentTable({
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
+			sortValue: (agent) => agent.name,
+			sortLabel: "Name",
 			cell: (agent) => {
 				return (
 					<span className="flex min-w-0 items-center gap-3">
@@ -193,6 +202,7 @@ export default function AgentTable({
 			key: "mcpServers",
 			header: "MCP servers",
 			width: "140px",
+			sortValue: (agent) => agent.mcpServers?.length ?? 0,
 			cell: (agent) => {
 				const servers = (agent.mcpServers ?? []).map((s) =>
 					serverInfo(s.mcpServerId),
@@ -261,6 +271,7 @@ export default function AgentTable({
 			key: "subagents",
 			header: "Subagents",
 			width: "110px",
+			sortValue: (agent) => agent.subagents?.length ?? 0,
 			cell: (agent) => {
 				const subagents = agent.subagents ?? [];
 				return (
@@ -325,6 +336,7 @@ export default function AgentTable({
 			key: "visibility",
 			header: "Visibility",
 			width: "120px",
+			sortValue: (agent) => agent.visibility,
 			cell: (agent) => (
 				<VisibilityBadge
 					visibility={agent.visibility}
@@ -336,6 +348,7 @@ export default function AgentTable({
 			key: "owner",
 			header: "Owner",
 			width: "170px",
+			sortValue: (agent) => agent.owner?.name || agent.owner?.email,
 			cell: (agent) => {
 				const ownerName = agent.owner?.name || agent.owner?.email || "Unknown";
 				return (
@@ -360,6 +373,10 @@ export default function AgentTable({
 			header: "Access",
 			width: "100px",
 			mobileWidth: "auto",
+			sortValue: (agent) =>
+				agent.currentUserPermission
+					? PERMISSION_RANK[agent.currentUserPermission]
+					: null,
 			cell: (agent) => {
 				const badge = agent.currentUserPermission
 					? ROLE_BADGES[agent.currentUserPermission]
