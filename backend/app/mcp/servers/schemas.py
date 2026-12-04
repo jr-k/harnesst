@@ -176,6 +176,9 @@ class MCPServerResponse(SQLModel):
     service_credential_provider: ServiceCredentialProvider | None = None
     service_credential_principal: str | None = None
     service_credential_scopes: list[str] = Field(default_factory=list)
+    # Names of a shared custom HTTP server's stored headers, so the edit form
+    # can list them; the values are write-only. Filled on the detail response.
+    service_header_names: list[str] = Field(default_factory=list)
 
     @field_serializer("managed_by")
     def serialize_managed_by(self, value: str | None) -> str | None:
@@ -315,6 +318,9 @@ class ConnectionProbeRequest(SQLModel):
     )
     service_credentials_json: str | None = Field(default=None, exclude=True)
     service_credential_scopes: list[str] = Field(default_factory=list, exclude=True)
+    # The saved server being edited: blank custom header values take its
+    # stored ones, as the save would.
+    server_id: UUID | None = None
 
 
 class MCPToolInfo(SQLModel):

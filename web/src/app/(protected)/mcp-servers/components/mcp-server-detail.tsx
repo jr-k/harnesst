@@ -123,9 +123,47 @@ function formFromServer(server: MCPServer): EditFormValues {
 			server.serviceCredentialScopes?.join(" ") ??
 			"https://www.googleapis.com/auth/cloud-platform",
 		serviceCredentialFields: { ...EMPTY_SERVICE_CREDENTIAL_FIELDS },
-		serviceHeaders: [{ name: "", value: "" }],
+		// Stored values are write-only: rows list the names, a blank value
+		// keeps the stored one.
+		serviceHeaders: server.serviceHeaderNames?.length
+			? server.serviceHeaderNames.map((name) => ({ name, value: "" }))
+			: [{ name: "", value: "" }],
 		personalHeaderNames: server.personalHeaderNames ?? [],
 	};
+}
+
+type HeaderRow = { name: string; value: string };
+
+function filledHeaderRows(rows: HeaderRow[]): HeaderRow[] {
+	return rows.filter((row) => row.name.trim() || row.value.trim());
+}
+
+function isStoredHeader(name: string, storedNames: string[]): boolean {
+	const key = name.trim().toLowerCase();
+	return storedNames.some((stored) => stored.toLowerCase() === key);
+}
+
+/** A value was entered, or a header was added, removed or renamed. */
+function serviceHeadersChanged(rows: HeaderRow[], storedNames: string[]): boolean {
+	const filled = filledHeaderRows(rows);
+	if (filled.some((row) => row.value.trim())) return true;
+	return (
+		filled.map((row) => row.name.trim()).join("\n") !== storedNames.join("\n")
+	);
+}
+
+/** Like `validateServiceHeaders`, but a stored header may keep its value. */
+function validateEditedServiceHeaders(
+	rows: HeaderRow[],
+	storedNames: string[],
+): string | undefined {
+	return validateServiceHeaders(
+		filledHeaderRows(rows).map((row) =>
+			!row.value.trim() && isStoredHeader(row.name, storedNames)
+				? { ...row, value: "stored" }
+				: row,
+		),
+	);
 }
 
 /** Label/value row of the CONFIGURATION block (view mode). */
@@ -353,6 +391,16 @@ export default function MCPServerDetail({
 		if (testStatus !== "idle") resetTest();
 	};
 
+	const storedHeaderNames = server.serviceHeaderNames ?? [];
+	// The rows the server should send: blank stored values are filled in by
+	// the backend from the saved set.
+	const serviceHeadersPayload = () =>
+		buildServiceCredentialsPayload({
+			...form,
+			authType: server.authType,
+			serviceHeaders: filledHeaderRows(form.serviceHeaders),
+		});
+
 	const handleTest = () => {
 		// OAuth is per-user and interactive, so it's tested against the saved
 		// server. An api_key edit with a blank field means "keep the stored
@@ -360,13 +408,16 @@ export default function MCPServerDetail({
 		// the current form values without saving.
 		const hasServiceCredentialReplacement =
 			server.authType === "custom_http"
-				? form.serviceHeaders.some((header) => header.name.trim())
+				? serviceHeadersChanged(form.serviceHeaders, storedHeaderNames)
 				: hasProviderCredentialInput(
 						form.serviceCredentialProvider as ServiceIdentityProvider,
 						form.serviceCredentialFields,
 						form.serviceCredentialsJson,
 					);
-		const serviceCredentialsJson = buildServiceCredentialsPayload(form);
+		const serviceCredentialsJson =
+			server.authType === "custom_http"
+				? serviceHeadersPayload()
+				: buildServiceCredentialsPayload(form);
 		const useSavedTest =
 			!editing ||
 			isPersonalAuth(server) ||
@@ -389,6 +440,7 @@ export default function MCPServerDetail({
 				serviceCredentialScopes: parseServiceCredentialScopes(
 					form.serviceCredentialScopes,
 				),
+				serverId: server.id,
 			});
 		}
 	};
@@ -469,11 +521,14 @@ export default function MCPServerDetail({
 			);
 			if (headerError) errors.personalHeaderNames = headerError;
 		} else if (server.authType === "custom_http") {
-			const hasHeaders = form.serviceHeaders.some((header) =>
-				header.name.trim(),
-			);
-			if (!server.serviceCredentialProvider || hasHeaders) {
-				const headerError = validateServiceHeaders(form.serviceHeaders);
+			if (
+				!server.serviceCredentialProvider ||
+				serviceHeadersChanged(form.serviceHeaders, storedHeaderNames)
+			) {
+				const headerError = validateEditedServiceHeaders(
+					form.serviceHeaders,
+					storedHeaderNames,
+				);
 				if (headerError) errors.serviceHeaders = headerError;
 			}
 		}
@@ -485,7 +540,7 @@ export default function MCPServerDetail({
 		try {
 			const hasServiceCredentialReplacement =
 				server.authType === "custom_http"
-					? form.serviceHeaders.some((header) => header.name.trim())
+					? serviceHeadersChanged(form.serviceHeaders, storedHeaderNames)
 					: hasProviderCredentialInput(
 							form.serviceCredentialProvider as ServiceIdentityProvider,
 							form.serviceCredentialFields,
@@ -538,7 +593,9 @@ export default function MCPServerDetail({
 					: undefined,
 				serviceCredentialsJson:
 					usesSharedServiceCredential && hasServiceCredentialReplacement
-						? buildServiceCredentialsPayload(form)
+						? server.authType === "custom_http"
+							? serviceHeadersPayload()
+							: buildServiceCredentialsPayload(form)
 						: undefined,
 				serviceCredentialScopes: usesSharedServiceCredential
 					? server.authType === "service_identity"
@@ -1433,9 +1490,7 @@ export default function MCPServerDetail({
 									{server.authType === "custom_http" && (
 										<div className="flex flex-col gap-3">
 											<div className="flex items-center justify-between gap-3">
-												<span className={LABEL_CLASS}>
-													Replacement HTTP headers
-												</span>
+												<span className={LABEL_CLASS}>HTTP headers</span>
 												<button
 													type="button"
 													onClick={() => {
@@ -1447,7 +1502,7 @@ export default function MCPServerDetail({
 															],
 														}));
 													}}
-													className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
+													className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 												>
 													<Plus className="size-3.5" />
 													Add header
@@ -1474,7 +1529,12 @@ export default function MCPServerDetail({
 													<input
 														aria-label={`Header ${index + 1} value`}
 														type="password"
-														placeholder="Bearer ••••••••"
+														autoComplete="new-password"
+														placeholder={
+															isStoredHeader(header.name, storedHeaderNames)
+																? "Unchanged"
+																: "Bearer ••••••••"
+														}
 														value={header.value}
 														onChange={(e) => {
 															updateServiceHeader(
@@ -1508,8 +1568,9 @@ export default function MCPServerDetail({
 												</span>
 											)}
 											<span className="text-[12px] text-meta dark:text-panel-dim">
-												Leave all rows empty to keep the stored headers.
-												Entering any header replaces the complete set.
+												{storedHeaderNames.length > 0
+													? "Leave a value empty to keep the stored one, or type a new one to replace it. Removing a row removes that header."
+													: "Every header needs a name and a value."}
 											</span>
 										</div>
 									)}

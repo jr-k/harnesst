@@ -38,6 +38,8 @@ from app.mcp.client.exceptions import (
 from app.mcp.client.failures import classify_mcp_failure
 from app.mcp.client.revocation import revoke_oauth_tokens
 from app.mcp.client.service_credentials import (
+    custom_header_names,
+    merge_custom_headers,
     personal_headers_json,
     validate_header_names,
     validate_service_credential,
@@ -61,6 +63,8 @@ from app.mcp.servers.models import (
 from app.mcp.servers.repository import MCPServerRepository
 from app.mcp.servers.schemas import (
     AuthorizationRequired,
+    ConnectionProbeRequest,
+    ConnectionTestResult,
     CredentialsRequired,
     MCPCatalogSyncResponse,
     MCPConnectionDisconnectFailure,
@@ -512,6 +516,14 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 service_creds.principal if service_creds else None
             ),
             service_credential_scopes=(service_creds.scopes if service_creds else []),
+            service_header_names=(
+                custom_header_names(decrypt_value(service_creds.credentials_encrypted))
+                if service_creds
+                and server.auth_type == MCPAuthType.custom_http
+                and service_creds.provider
+                == ServiceCredentialProvider.custom_http_headers
+                else []
+            ),
             team_ids=team_ids,
             managed_endpoint=managed_endpoint,
         )
@@ -753,9 +765,19 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             provider = data.service_credential_provider or (
                 existing.provider if existing else None
             )
-            credentials_json = data.service_credentials_json or (
+            stored_json = (
                 decrypt_value(existing.credentials_encrypted) if existing else None
             )
+            credentials_json = data.service_credentials_json or stored_json
+            if (
+                data.service_credentials_json
+                and provider == ServiceCredentialProvider.custom_http_headers
+                and existing is not None
+                and existing.provider == ServiceCredentialProvider.custom_http_headers
+            ):
+                credentials_json = merge_custom_headers(
+                    data.service_credentials_json, stored_json
+                )
             scopes = (
                 data.service_credential_scopes
                 if data.service_credential_scopes is not None
@@ -1212,6 +1234,36 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             server.workspace_id,
             refresh=refresh,
             repository=self.repository,
+        )
+
+    async def probe_candidate(
+        self, payload: ConnectionProbeRequest
+    ) -> ConnectionTestResult:
+        """Test unsaved form values; when editing a saved custom HTTP server,
+        blank header values take its stored ones, as :meth:`update` does."""
+        credentials_json = payload.service_credentials_json
+        if (
+            payload.server_id is not None
+            and credentials_json
+            and payload.service_credential_provider
+            == ServiceCredentialProvider.custom_http_headers
+        ):
+            await self.get_scoped(payload.server_id)
+            existing = await self.repository.get_service_credential(payload.server_id)
+            if (
+                existing is not None
+                and existing.provider == ServiceCredentialProvider.custom_http_headers
+            ):
+                credentials_json = merge_custom_headers(
+                    credentials_json, decrypt_value(existing.credentials_encrypted)
+                )
+        return await probe_candidate(
+            payload.url,
+            payload.auth_type,
+            api_key=payload.api_key,
+            service_credential_provider=payload.service_credential_provider,
+            service_credentials_json=credentials_json,
+            service_credential_scopes=payload.service_credential_scopes,
         )
 
     async def set_my_credentials(

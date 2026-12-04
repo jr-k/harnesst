@@ -38,6 +38,64 @@ def _normalize_color(value: str | None) -> str | None:
     return normalized
 
 
+# Must match web/src/lib/botmoji.ts, which renders them.
+BOTMOJI_PREFIX = "bm:"
+BOTMOJI_SHAPES = (
+    "orb",
+    "cube",
+    "peak",
+    "hex",
+    "box",
+    "blob",
+    "penta",
+    "pill",
+    "gem",
+    "cloud",
+    "peek",
+    "bean",
+)
+BOTMOJI_COLORS = (
+    "#F0553F",
+    "#F7931E",
+    "#F5BB2E",
+    "#7CC243",
+    "#2DBE8C",
+    "#17B3A3",
+    "#2DB7F0",
+    "#2F8CEB",
+    "#2D4FA6",
+    "#5568F0",
+    "#8B6CF6",
+    "#E25DB4",
+    "#F28AA6",
+    "#B83B50",
+    "#9A6A45",
+    "#D9B98A",
+    "#A3A3A3",
+)
+
+AGENT_EMOJI_DESCRIPTION = (
+    "The agent's avatar: either one emoji (e.g. '🤖') or a botmoji, the "
+    f"furry Harnesst mascot, written '{BOTMOJI_PREFIX}<shape>' with shape one "
+    f"of {', '.join(BOTMOJI_SHAPES)} (e.g. '{BOTMOJI_PREFIX}orb'). A botmoji "
+    "takes its fur color from `color`. Null shows a botmoji derived from the "
+    "agent id."
+)
+AGENT_COLOR_DESCRIPTION = (
+    "Six-digit hex color, used as the botmoji fur color. Botmoji palette: "
+    f"{', '.join(BOTMOJI_COLORS)}. Null derives one from the agent id."
+)
+
+
+def _normalize_emoji(value: str | None) -> str | None:
+    if value is None or not value.startswith(BOTMOJI_PREFIX):
+        return value
+    shape = value.removeprefix(BOTMOJI_PREFIX).strip().lower()
+    if shape not in BOTMOJI_SHAPES:
+        raise ValueError(f"botmoji shape must be one of: {', '.join(BOTMOJI_SHAPES)}")
+    return f"{BOTMOJI_PREFIX}{shape}"
+
+
 class AgentCreateDB(SQLModel):
     workspace_id: UUID
     name: str
@@ -62,7 +120,7 @@ class AgentCreateDB(SQLModel):
 class AgentPatch(SQLModel):
     name: str | None = None
     instructions: str | None = None
-    emoji: str | None = None
+    emoji: str | None = Field(default=None, max_length=10)
     color: str | None = None
     description: str | None = None
     group: str | None = None
@@ -76,6 +134,11 @@ class AgentPatch(SQLModel):
     @classmethod
     def validate_color(cls, v: str | None) -> str | None:
         return _normalize_color(v)
+
+    @field_validator("emoji")
+    @classmethod
+    def validate_emoji(cls, v: str | None) -> str | None:
+        return _normalize_emoji(v)
 
     @field_validator("group")
     @classmethod
@@ -103,8 +166,10 @@ class AgentConfig(SQLModel):
     name: str
     instructions: str
     description: str | None = None
-    emoji: str | None = None
-    color: str | None = None
+    emoji: str | None = Field(
+        default=None, max_length=10, description=AGENT_EMOJI_DESCRIPTION
+    )
+    color: str | None = Field(default=None, description=AGENT_COLOR_DESCRIPTION)
     group: str | None = None
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
@@ -154,6 +219,11 @@ class AgentConfig(SQLModel):
     @classmethod
     def validate_color(cls, v: str | None) -> str | None:
         return _normalize_color(v)
+
+    @field_validator("emoji")
+    @classmethod
+    def validate_emoji(cls, v: str | None) -> str | None:
+        return _normalize_emoji(v)
 
     @field_validator("mcp_servers")
     @classmethod

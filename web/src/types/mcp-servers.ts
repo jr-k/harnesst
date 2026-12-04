@@ -42,6 +42,9 @@ export interface MCPServer {
 	serviceCredentialProvider?: ServiceCredentialProvider | null;
 	serviceCredentialPrincipal?: string | null;
 	serviceCredentialScopes?: string[];
+	// Names of a shared custom HTTP server's stored headers (values are
+	// write-only). Only the detail response fills it.
+	serviceHeaderNames?: string[];
 }
 
 export type MCPServerAuthShape = Pick<MCPServer, "authType" | "credentialScope">;

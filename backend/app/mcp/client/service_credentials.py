@@ -275,6 +275,37 @@ def _custom_headers(credentials_json: str) -> tuple[tuple[str, str], ...]:
     return tuple(headers)
 
 
+def custom_header_names(credentials_json: str) -> list[str]:
+    """The names of a stored ``custom_http_headers`` document, never its values."""
+    return [name for name, _ in _custom_headers(credentials_json)]
+
+
+def merge_custom_headers(credentials_json: str, stored_json: str | None) -> str:
+    """Fill each blank header value from the stored document, matched by name.
+
+    Lets an edit form change one value without re-entering the others, which
+    are write-only. A header the stored set lacks still needs its own value.
+    """
+    if stored_json is None:
+        return credentials_json
+    stored = {name.lower(): value for name, value in _custom_headers(stored_json)}
+    document = _json_object(credentials_json)
+    raw_headers = document.get("headers")
+    if not isinstance(raw_headers, list):
+        return credentials_json
+    for raw in raw_headers:
+        if not isinstance(raw, dict):
+            continue
+        name, value = raw.get("name"), raw.get("value")
+        if (
+            isinstance(name, str)
+            and (value is None or (isinstance(value, str) and not value.strip()))
+            and name.strip().lower() in stored
+        ):
+            raw["value"] = stored[name.strip().lower()]
+    return json.dumps(document)
+
+
 def validate_header_names(names: Sequence[str]) -> list[str]:
     """The header names a personal custom HTTP server asks each user to fill."""
     seen: set[str] = set()
