@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.22](https://github.com/jr-k/harnesst/compare/v2026.12.21...v2026.12.22) (2026-12-04)
+
+
+### Features
+
+* sort list tables by clicking column headers ([542e879](https://github.com/jr-k/harnesst/commit/542e87913fdfb2b006bc0db87dec522c0ce6e850))
+* **web:** switch pages instantly with spinners while data loads ([542e879](https://github.com/jr-k/harnesst/commit/542e87913fdfb2b006bc0db87dec522c0ce6e850))
+
 ## [2026.12.21](https://github.com/jr-k/harnesst/compare/v2026.12.20...v2026.12.21) (2026-12-04)
 
 
