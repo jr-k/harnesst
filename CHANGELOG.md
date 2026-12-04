@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.21](https://github.com/jr-k/harnesst/compare/v2026.12.20...v2026.12.21) (2026-12-04)
+
+
+### Bug Fixes
+
+* **desktop:** remove long-path web caches before Windows updates ([3baaeb1](https://github.com/jr-k/harnesst/commit/3baaeb1a74dc4d97bae7c053bbed8aa388b28074))
+
 ## [2026.12.20](https://github.com/jr-k/harnesst/compare/v2026.12.19...v2026.12.20) (2026-12-03)
 
 
