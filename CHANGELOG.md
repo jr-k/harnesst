@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.24](https://github.com/jr-k/harnesst/compare/v2026.12.23...v2026.12.24) (2026-12-04)
+
+
+### Bug Fixes
+
+* **web:** hide dropdown menu shortcut letters on mobile ([#481](https://github.com/jr-k/harnesst/issues/481)) ([0e09e37](https://github.com/jr-k/harnesst/commit/0e09e3781621b93609eb0a63563d21c92a1b4de5))
+
 ## [2026.12.23](https://github.com/jr-k/harnesst/compare/v2026.12.22...v2026.12.23) (2026-12-04)
 
 
