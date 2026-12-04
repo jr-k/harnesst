@@ -16,7 +16,7 @@ export function MenuShortcut({ letter }: { letter: string | null | undefined }) 
 	return (
 		<span
 			aria-hidden
-			className="ml-auto shrink-0 pl-3 text-[11.5px] font-normal text-meta/60 dark:text-panel-dim/60"
+			className="ml-auto shrink-0 pl-3 text-[11.5px] font-normal text-meta/60 max-md:hidden dark:text-panel-dim/60"
 		>
 			{letter.toUpperCase()}
 		</span>
