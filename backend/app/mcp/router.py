@@ -15,7 +15,7 @@ from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
 from app.agents.core.service import AgentService
-from app.agents.schemas import AgentConfig
+from app.agents.schemas import AgentConfig, AgentConfigPatch
 from app.exceptions import DomainValidationError, NotFoundError
 from app.mcp.context import to_json, tool_session
 from app.mcp.management import register_management_tools
@@ -246,12 +246,18 @@ async def create_agent(config: AgentConfig, ctx: Context) -> dict[str, Any]:
 
 @harnesst_mcp.tool()
 async def update_agent(
-    agent_id: UUID, config: AgentConfig, ctx: Context
+    agent_id: UUID, config: AgentConfigPatch, ctx: Context
 ) -> dict[str, Any]:
-    """Replace an agent's complete configuration atomically."""
+    """Update an agent's configuration atomically, changing only the fields sent.
+
+    Omitted fields keep their stored value, so a small change such as `group`
+    leaves the instructions, bindings and per-tool settings untouched. A list
+    field that is sent replaces that whole list: to change `mcp_servers`, send
+    every binding with its complete `tools` map (read it with get_agent).
+    """
     async with tool_session(ctx) as (db, user, workspace_id):
         return to_json(
-            await AgentService(db, workspace_id).set_config(
+            await AgentService(db, workspace_id).patch_config(
                 agent_id,
                 config,
                 user_id=user.id,
