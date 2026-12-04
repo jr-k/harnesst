@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.25](https://github.com/jr-k/harnesst/compare/v2026.12.24...v2026.12.25) (2026-12-04)
+
+
+### Features
+
+* **auth:** gradient wave lines on the login page ([957f838](https://github.com/jr-k/harnesst/commit/957f8381e76439edd24662112d4215f8f64f4187))
+* **teams:** customizable team color, also through the Harnesst MCP server ([957f838](https://github.com/jr-k/harnesst/commit/957f8381e76439edd24662112d4215f8f64f4187))
+* **users:** Users / Teams switch with inline team actions and a team filter ([957f838](https://github.com/jr-k/harnesst/commit/957f8381e76439edd24662112d4215f8f64f4187))
+
 ## [2026.12.24](https://github.com/jr-k/harnesst/compare/v2026.12.23...v2026.12.24) (2026-12-04)
 
 
