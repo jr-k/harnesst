@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.12.23](https://github.com/jr-k/harnesst/compare/v2026.12.22...v2026.12.23) (2026-12-04)
+
+
+### Features
+
+* **web:** add a Last 7 days section to recent threads and only show Show more when matching threads remain ([b7ade6c](https://github.com/jr-k/harnesst/commit/b7ade6c322ee9dd868c369d31dd014d7da7bdeb7))
+* **web:** fade the mobile tab strip edges and use a tabs icon for the open tabs button ([b7ade6c](https://github.com/jr-k/harnesst/commit/b7ade6c322ee9dd868c369d31dd014d7da7bdeb7))
+* **web:** show prompt send time and response time in the conversation map preview ([b7ade6c](https://github.com/jr-k/harnesst/commit/b7ade6c322ee9dd868c369d31dd014d7da7bdeb7))
+
+
+### Bug Fixes
+
+* **web:** keep the mobile sidebar open when deleting the open conversation ([b7ade6c](https://github.com/jr-k/harnesst/commit/b7ade6c322ee9dd868c369d31dd014d7da7bdeb7))
+
 ## [2026.12.22](https://github.com/jr-k/harnesst/compare/v2026.12.21...v2026.12.22) (2026-12-04)
 
 
