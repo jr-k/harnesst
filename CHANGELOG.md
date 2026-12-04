@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.26](https://github.com/jr-k/harnesst/compare/v2026.12.25...v2026.12.26) (2026-12-04)
+
+
+### Features
+
+* **web:** sort groups alphabetically, ignoring emojis ([#485](https://github.com/jr-k/harnesst/issues/485)) ([6660747](https://github.com/jr-k/harnesst/commit/66607470e32128dcfd1b1340593a5be1ae670b60))
+
 ## [2026.12.25](https://github.com/jr-k/harnesst/compare/v2026.12.24...v2026.12.25) (2026-12-04)
 
 
