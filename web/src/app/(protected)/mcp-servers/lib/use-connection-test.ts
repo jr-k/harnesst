@@ -29,6 +29,7 @@ export interface CandidateTestInput {
 	serviceCredentialProvider?: ServiceCredentialProvider;
 	serviceCredentialsJson?: string;
 	serviceCredentialScopes?: string[];
+	serverId?: string;
 }
 
 /**
@@ -295,6 +296,7 @@ export function useConnectionTest() {
 						usesServiceCredentials
 							? input.serviceCredentialScopes
 							: undefined,
+					serverId: input.serverId,
 				});
 				if (isStale()) return;
 				applyResult(data);

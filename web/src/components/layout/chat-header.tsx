@@ -56,6 +56,7 @@ import {
 import type { ThreadCost } from "@/lib/api/resources/thread-costs";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
+import { FadingText } from "@/components/ui/fading-text";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
@@ -1132,11 +1133,11 @@ function HeaderBar({
 	className?: string;
 }) {
 	return (
-		<div className="relative grid h-14 shrink-0 grid-cols-[44px_minmax(0,1fr)_auto] items-center border-b border-border px-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:px-5">
+		<div className="relative grid h-14 shrink-0 grid-cols-[44px_minmax(0,1fr)_auto] items-center border-b border-border px-3 md:grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] md:px-5">
 			<MobileSidebarTrigger />
 			<HeaderLeadingActionsSlot />
 			<div
-				className={`col-start-2 flex min-w-0 items-center justify-center gap-2 ${className ?? ""}`}
+				className={`col-start-2 flex min-w-0 items-center justify-center-safe gap-2 overflow-x-clip ${className ?? ""}`}
 			>
 				{children}
 			</div>
@@ -1275,24 +1276,26 @@ export function ChatHeader() {
 				{triggerId ? (
 					<Link
 						href={`/triggers/${triggerId}`}
-						className="min-w-0 cursor-pointer truncate rounded-sm font-semibold leading-none text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
+						className="flex min-w-0 cursor-pointer rounded-sm font-semibold leading-none text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
 					>
-						{triggerName}
+						<FadingText text={triggerName} />
 					</Link>
 				) : (
-					<span className="min-w-0 truncate font-semibold leading-none text-foreground">
-						{triggerName}
-					</span>
+					<FadingText
+						text={triggerName}
+						className="font-semibold leading-none text-foreground"
+					/>
 				)}
 				{triggerRunAt && (
 					<span className="hidden md:contents">
-						<span className="text-ghost dark:text-panel-dim">/</span>
-						<span className="flex-none whitespace-nowrap font-mono text-[12px] leading-none text-meta dark:text-panel-dim">
-							{formatRunAt(
+						<span className="shrink-0 text-ghost dark:text-panel-dim">/</span>
+						<FadingText
+							text={formatRunAt(
 								triggerRunAt,
 								Intl.DateTimeFormat().resolvedOptions().timeZone,
 							)}
-						</span>
+							className="font-mono text-[12px] leading-none text-meta dark:text-panel-dim"
+						/>
 					</span>
 				)}
 			</HeaderBar>
@@ -1324,14 +1327,15 @@ export function ChatHeader() {
 					onClick={() => {
 						void openAgentEditor(agentId);
 					}}
-					className="min-w-0 cursor-pointer truncate rounded-sm text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
+					className="flex min-w-0 cursor-pointer rounded-sm text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:hover:text-panel-terminal"
 				>
-					{agentName}
+					<FadingText text={agentName} />
 				</button>
 			) : (
-				<span className="min-w-0 truncate text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground">
-					{agentName}
-				</span>
+				<FadingText
+					text={agentName}
+					className="text-[14px] font-semibold leading-none tracking-[-0.01em] text-foreground"
+				/>
 			)}
 
 			<ForbiddenErrorDialog

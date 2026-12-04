@@ -224,6 +224,8 @@ export interface ConnectionTestInput {
 	serviceCredentialProvider?: ServiceCredentialProvider;
 	serviceCredentialsJson?: string;
 	serviceCredentialScopes?: string[];
+	// The saved server being edited: blank header values use its stored ones.
+	serverId?: string;
 }
 
 /** Probe a server that is not saved yet (the add form). */

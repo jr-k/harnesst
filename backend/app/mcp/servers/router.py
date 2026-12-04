@@ -18,7 +18,7 @@ from app.mcp.client.auth import (
     oauth_callback_url,
     oauth_client_metadata_document_url,
 )
-from app.mcp.client.connectivity import probe_candidate, test_connection
+from app.mcp.client.connectivity import test_connection
 from app.mcp.servers.models import MCPServerDB
 from app.mcp.servers.schemas import (
     AuthorizationRequired,
@@ -465,20 +465,14 @@ async def set_my_mcp_credentials(
 async def test_connection_candidate(
     payload: ConnectionProbeRequest,
     _current_user: UserDB = Depends(require_admin),
+    service: MCPServerService = Depends(get_mcp_server_service),
 ) -> ConnectionTestResult:
     """Test candidate credentials without saving (create/edit form).
 
     Performs a real MCP handshake for ``none``/``api_key`` servers; OAuth can't
     be validated before saving (it is per-user and interactive).
     """
-    return await probe_candidate(
-        payload.url,
-        payload.auth_type,
-        api_key=payload.api_key,
-        service_credential_provider=payload.service_credential_provider,
-        service_credentials_json=payload.service_credentials_json,
-        service_credential_scopes=payload.service_credential_scopes,
-    )
+    return await service.probe_candidate(payload)
 
 
 @router.post("/{server_id}/test-connection", response_model=ConnectionTestResult)
