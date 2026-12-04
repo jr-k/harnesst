@@ -34,9 +34,15 @@ export default function NewTeamDialog({
 }: NewTeamDialogProps) {
 	const isEdit = !!team;
 	const [name, setName] = useState(team?.name ?? "");
-	const [color, setColor] = useState<string>(
-		team?.color ?? AGENT_COLORS[0],
+	const [color, setColorState] = useState<string>(
+		team?.color?.toUpperCase() ?? AGENT_COLORS[0],
 	);
+	const [hexDraft, setHexDraft] = useState(color);
+	const setColor = (next: string) => {
+		setColorState(next);
+		setHexDraft(next);
+	};
+	const isCustomColor = !AGENT_COLORS.includes(color);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -106,7 +112,7 @@ export default function NewTeamDialog({
 						<span className="text-[13px] font-semibold text-ink dark:text-panel-button">
 							Color
 						</span>
-						<div className="flex items-center gap-2.5">
+						<div className="flex flex-wrap items-center gap-2.5">
 							{AGENT_COLORS.map((c) => (
 								<button
 									key={c}
@@ -128,12 +134,15 @@ export default function NewTeamDialog({
 							<label
 								title="Custom color"
 								className={`relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110 ${
-									!AGENT_COLORS.includes(color)
+									isCustomColor
 										? "ring-2 ring-brand ring-offset-2 dark:ring-offset-card"
 										: ""
 								}`}
 							>
-								<span className="absolute inset-[5px] rounded-full border border-white/80 bg-card" />
+								<span
+									className="absolute inset-[5px] rounded-full border border-white/80 bg-card"
+									style={isCustomColor ? { backgroundColor: color } : undefined}
+								/>
 								<input
 									type="color"
 									value={color}
@@ -144,6 +153,23 @@ export default function NewTeamDialog({
 									className="absolute inset-0 size-full cursor-pointer opacity-0"
 								/>
 							</label>
+							<input
+								type="text"
+								aria-label="Hex color"
+								spellCheck={false}
+								maxLength={7}
+								value={hexDraft}
+								onChange={(event) => {
+									const raw = event.target.value.trim().toUpperCase();
+									const next = raw.startsWith("#") ? raw : `#${raw}`;
+									setHexDraft(next);
+									if (/^#[0-9A-F]{6}$/.test(next)) setColorState(next);
+								}}
+								onBlur={() => {
+									setHexDraft(color);
+								}}
+								className="ml-1 w-[88px] rounded-lg border border-input bg-card px-2.5 py-1.5 font-mono text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
+							/>
 						</div>
 					</div>
 

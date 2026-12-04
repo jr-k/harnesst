@@ -3,18 +3,24 @@ from datetime import datetime
 from uuid import UUID
 
 from pydantic import field_validator
-from sqlmodel import SQLModel
+from sqlmodel import Field, SQLModel
+
+
+TEAM_COLOR_DESCRIPTION = (
+    "Hex color shown next to the team, as #RRGGBB (for example, #0984E3). "
+    "Null removes it."
+)
 
 
 def _validate_color(v: str | None) -> str | None:
     if v is not None and re.fullmatch(r"#[0-9A-Fa-f]{6}", v) is None:
         raise ValueError("color must be a valid hex color (for example, #0984E3)")
-    return v
+    return v.upper() if v is not None else None
 
 
 class TeamCreate(SQLModel):
     name: str
-    color: str | None = None
+    color: str | None = Field(default=None, description=TEAM_COLOR_DESCRIPTION)
 
     @field_validator("color")
     @classmethod
@@ -28,7 +34,7 @@ class TeamCreateDB(TeamCreate):
 
 class TeamPatch(SQLModel):
     name: str | None = None
-    color: str | None = None
+    color: str | None = Field(default=None, description=TEAM_COLOR_DESCRIPTION)
 
     @field_validator("color")
     @classmethod

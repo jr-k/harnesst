@@ -12,6 +12,7 @@ import {
 	Pencil,
 	Trash2,
 	Users,
+	UserRound,
 	Eye,
 	Loader2,
 	Unplug,
@@ -35,6 +36,7 @@ import {
 	type DataTableSort,
 } from "@/components/ui/data-table";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { Switch } from "@/components/ui/switch";
 import { ViewToggle } from "@/components/ui/view-toggle";
 import { UsageBadge } from "@/components/usage/usage-badge";
@@ -89,6 +91,9 @@ const ROLE_DOT: Record<Role, string> = {
 // Bordered dropdown chip shared by the role and team controls.
 const CHIP_CLASS =
 	"inline-flex items-center gap-[7px] rounded-[7px] border border-border bg-card px-2.5 py-[5px] text-[12.5px] font-medium text-foreground cursor-pointer transition-colors hover:border-border-hover dark:border-white/10";
+
+const TEAM_ACTION_CLASS =
+	"inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 text-[12px] font-medium text-subtle transition-colors hover:bg-card hover:text-foreground dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
 
 // Fits the widest role label ("Member") inside the 110px role column.
 const ROLE_CHIP_WIDTH = "w-[106px]";
@@ -148,7 +153,6 @@ export default function UsersPage() {
 	// Per-user usage is a workspace-scope read, which needs the admin role itself.
 	const canSeeUsage = currentUser?.role === "admin";
 	const fetchUsersTicket = useRef(0);
-	const membersTableRef = useRef<HTMLDivElement>(null);
 	const [users, setUsers] = useState<ListedUser[]>([]);
 	const [promptActivityByUser, setPromptActivityByUser] = useState<
 		Record<string, UserPromptActivity>
@@ -165,6 +169,15 @@ export default function UsersPage() {
 	const [debouncedSearch, setDebouncedSearch] = useState(search.trim());
 	const [roleFilterParam, setRoleFilter] = useQueryParamState("role", "all");
 	const [teamFilterId, setTeamFilterId] = useQueryParamState("team");
+	const [viewParam, setView] = useQueryParamState("view", "users");
+	const view: "users" | "teams" = viewParam === "teams" ? "teams" : "users";
+	const [teamSearch, setTeamSearch] = useState("");
+	const visibleTeams = useMemo(() => {
+		const needle = teamSearch.trim().toLowerCase();
+		return needle
+			? teams.filter((team) => team.name.toLowerCase().includes(needle))
+			: teams;
+	}, [teams, teamSearch]);
 	const [sortParam, setSortParam] = useQueryParamState("sort");
 	const sort = parseSortParam(sortParam, usersApi.USER_SORTS);
 	const sortKey = sort?.key as usersApi.UserSort | undefined;
@@ -493,12 +506,7 @@ export default function UsersPage() {
 		setRoleFilter("all");
 		setTeamFilterId(team.id);
 		setOffset(0);
-		requestAnimationFrame(() => {
-			membersTableRef.current?.scrollIntoView({
-				behavior: "smooth",
-				block: "start",
-			});
-		});
+		setView("users");
 	};
 
 	const handleDeleteTeam = async (team: Team) => {
@@ -1072,24 +1080,34 @@ export default function UsersPage() {
 					? "Supervise users across the instance and review their workspace access."
 					: "Manage who's in your workspace and what they can do."
 			}
-			search={{
-				placeholder: "Search users…",
-				value: search,
-				onChange: setSearch,
-			}}
-			actions={isAdmin ? (
-				<WorkspaceTopBarButton
-					aria-label="Invite user"
-					title="Invite user"
-					className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
-					onClick={() => {
-						setInviteDialogOpen(true);
-					}}
-				>
-					<Plus className="size-3.5" />
-					<span className="hidden lg:inline">Invite user</span>
-				</WorkspaceTopBarButton>
-			) : undefined}
+			search={
+				view === "teams"
+					? {
+							placeholder: "Search teams…",
+							value: teamSearch,
+							onChange: setTeamSearch,
+						}
+					: {
+							placeholder: "Search users…",
+							value: search,
+							onChange: setSearch,
+						}
+			}
+			actions={
+				isAdmin ? (
+					<WorkspaceTopBarButton
+						aria-label="Invite user"
+						title="Invite user"
+						className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
+						onClick={() => {
+							setInviteDialogOpen(true);
+						}}
+					>
+						<Plus className="size-3.5" />
+						<span className="hidden lg:inline">Invite user</span>
+					</WorkspaceTopBarButton>
+				) : undefined
+			}
 		>
 			<Dialog
 				open={workspaceListUser !== null}
@@ -1171,313 +1189,460 @@ export default function UsersPage() {
 					onTeamUpdated={handleTeamUpdated}
 				/>
 			)}
-			{/* Role filter chips (design 13c: pills above the table) */}
-			<div className="flex flex-wrap items-center gap-2 pb-[18px] pt-1.5">
-				{ROLE_FILTERS.map((filter) => {
-					const active = roleFilter === filter.key;
-					const count =
-						filter.key === "all"
-							? isOwner
-								? total
-								: roleCounts?.total
-							: roleCounts?.[filter.key];
-					return (
-						<button
-							key={filter.key}
-							type="button"
-							onClick={() => {
-								handleRoleFilterChange(filter.key);
-							}}
-							className={
-								active
-									? "inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
-									: "inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-border px-[13px] py-1.5 text-[12.5px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-panel-body dark:hover:bg-white/5"
-							}
-						>
-							{filter.label}
-							{count !== undefined && (
-								<span
-									className={`font-mono text-[10.5px] ${active ? "opacity-70" : "text-meta dark:text-panel-dim"}`}
-								>
-									{count}
-								</span>
-							)}
-						</button>
-					);
-				})}
-				{teamFilterId && (
+			<div className="flex flex-wrap items-center gap-3 pb-4 pt-1.5">
+				<SegmentedTabs
+					idPrefix="users-view"
+					className="max-sm:flex max-sm:w-full"
+					tabClassName="max-sm:flex-auto max-sm:gap-1.5 max-sm:px-2"
+					value={view}
+					onChange={setView}
+					tabs={[
+						{
+							key: "users",
+							label: "Users",
+							icon: UserRound,
+							count: isOwner ? undefined : roleCounts?.total,
+						},
+						{
+							key: "teams",
+							label: "Teams",
+							icon: Users,
+							count: teams.length,
+						},
+					]}
+				/>
+				{view === "teams" && isAdmin && (
 					<button
 						type="button"
-						aria-label={`Clear ${filteredTeam?.name ?? "team"} filter`}
-						onClick={() => {
-							setTeamFilterId("");
-							setOffset(0);
-						}}
-						className="inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
-					>
-						<span
-							className="size-1.5 rounded-full"
-							style={{ background: filteredTeam?.color ?? "#9E9E9E" }}
-						/>
-						{filteredTeam?.name ?? "Team"}
-						<X className="size-3.5 opacity-70" />
-					</button>
-				)}
-				<ViewToggle
-					value={viewMode}
-					onChange={setViewMode}
-					className="ml-auto"
-				/>
-			</div>
-
-			{/* Member list */}
-			<div ref={membersTableRef} className="scroll-mt-4">
-				{viewMode === "table" ? (
-					<DataTable
-						columns={columns}
-						rows={users}
-						rowKey={(user) => user.id}
-						isLoading={isLoading}
-						sort={sort}
-						onSortChange={handleSortChange}
-						minTableWidth={`${tableMinWidth}px`}
-						bleedOnNarrow
-						emptyMessage={
-							debouncedSearch || roleFilter !== "all" || teamFilterId
-								? "No users match your filters."
-								: isOwner
-									? "No users in this instance."
-									: "No members in this workspace."
-						}
-						pagination={{
-							total,
-							limit: PAGE_SIZE,
-							offset,
-							onOffsetChange: setOffset,
-							itemLabel: total === 1 ? "user" : "users",
-						}}
-					/>
-				) : isLoading && users.length === 0 ? (
-					<div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3">
-						{Array.from({ length: 6 }, (_, index) => (
-							<div
-								key={index}
-								className="h-[190px] animate-pulse rounded-xl border border-border bg-card dark:border-white/10"
-							/>
-						))}
-					</div>
-				) : users.length === 0 ? (
-					<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
-						{debouncedSearch || roleFilter !== "all" || teamFilterId
-							? "No users match your filters."
-							: isOwner
-								? "No users in this instance."
-								: "No members in this workspace."}
-					</div>
-				) : (
-					<>
-						<div
-							className={`grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3 transition-opacity ${
-								isLoading ? "opacity-60" : ""
-							}`}
-						>
-							{users.map((user) => {
-								const isCurrentUser = user.id === currentUser?.id;
-								return (
-									<article
-										key={user.id}
-										className="group flex min-h-[190px] flex-col rounded-xl border border-hairline bg-card p-4 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:border-white/10 dark:hover:border-white/20"
-									>
-										<div className="flex min-w-0 items-start gap-3">
-											<UserAvatar
-												name={user.name}
-												pictureUrl={user.pictureUrl}
-												userId={user.id}
-												imageRevision={user.imageRevision}
-												className="shrink-0"
-											/>
-											<div className="min-w-0 flex-1">
-												<div className="flex min-w-0 items-center gap-2">
-													<h2 className="truncate text-[13.5px] font-semibold text-foreground">
-														{user.name || "Unnamed"}
-													</h2>
-													{isCurrentUser && (
-														<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
-															You
-														</span>
-													)}
-												</div>
-												<p className="mt-0.5 truncate font-mono text-[11.5px] text-subtle dark:text-muted-foreground">
-													{user.email}
-												</p>
-											</div>
-											{isOwner &&
-												!isCurrentUser &&
-												(user.memberships?.length ?? 0) > 0 && (
-													<DropdownMenu
-														trigger={
-															<button
-																type="button"
-																aria-label={`Actions for ${user.name || user.email || "user"}`}
-																className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
-															>
-																<MoreVertical className="size-[16px]" />
-															</button>
-														}
-														items={supervisionItems(user)}
-													/>
-												)}
-											{!isOwner && isAdmin && !isCurrentUser && (
-												<button
-													type="button"
-													aria-label={`Remove ${user.name || user.email || "user"}`}
-													className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-ghost transition-colors hover:bg-[#FBEFED] hover:text-[#B04A3A] dark:hover:bg-rose-950"
-													onClick={() => {
-														void handleRemoveUser(user.id, user.name);
-													}}
-												>
-													<X className="size-[15px]" />
-												</button>
-											)}
-										</div>
-										<div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
-											<div className="min-w-0">
-												<p className="mb-1.5 text-[10px] font-semibold text-meta">
-													Role
-												</p>
-												{renderRoleControl(user)}
-											</div>
-											{isAdmin && (
-												<div className="min-w-0">
-													<p className="mb-1.5 text-[10px] font-semibold text-meta">
-														Last prompt
-													</p>
-													<div className="flex min-h-[28px] items-center">
-														{renderPromptActivity(user)}
-													</div>
-												</div>
-											)}
-											{!isOwner && (
-												<div className="min-w-0">
-													<p className="mb-1.5 text-[10px] font-semibold text-meta">
-														Team
-													</p>
-													{renderTeamControl(user)}
-												</div>
-											)}
-										</div>
-										<div className="mt-auto pt-4">
-											<div className="grid grid-cols-2 gap-3 border-t border-hairline pt-3 dark:border-white/5">
-												<div>
-													<p className="mb-1.5 text-[10px] font-semibold text-meta">
-														Create workspaces
-													</p>
-													{renderWorkspaceCreationControl(user)}
-												</div>
-												<div>
-													<p className="mb-1.5 text-[10px] font-semibold text-meta">
-														Delete conversations
-													</p>
-													{renderThreadDeletionControl(user)}
-												</div>
-											</div>
-										</div>
-									</article>
-								);
-							})}
-						</div>
-						<DataTablePaginationFooter
-							total={total}
-							limit={PAGE_SIZE}
-							offset={offset}
-							onOffsetChange={setOffset}
-							itemLabel={total === 1 ? "user" : "users"}
-						/>
-					</>
-				)}
-			</div>
-
-			{/* Teams */}
-			<div className="flex items-baseline gap-2.5 pt-[18px] pb-3">
-				<span className="text-[14px] font-bold tracking-[-0.01em] text-foreground">
-					Teams
-				</span>
-				<span className="font-mono text-[10.5px] text-meta dark:text-panel-dim">
-					{teams.length}
-				</span>
-				<span className="h-px flex-1 self-center bg-border dark:bg-white/10" />
-				{isAdmin && (
-					<button
 						onClick={openCreateTeam}
-						className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-semibold text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
+						className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-semibold text-subtle transition-colors hover:bg-sidebar max-sm:ml-0 dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
 					>
 						<Plus className="size-3.5" />
 						New team
 					</button>
 				)}
 			</div>
-
-			{teams.length === 0 ? (
-				<div className="rounded-[10px] border border-dashed border-input bg-transparent px-[18px] py-8 text-center text-[14px] font-medium text-faint dark:border-white/10 dark:text-muted-foreground">
-					No teams yet. Create one to group members.
-				</div>
-			) : (
-				<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
-					{teams.map((team) => (
-						<div
-							key={team.id}
-							className="group flex items-center gap-3 border-b border-hairline px-4 py-[11px] transition-colors duration-[110ms] last:border-b-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5"
-						>
+			{view === "users" && (
+				<>
+					{/* Role filter chips (design 13c: pills above the table) */}
+					<div className="flex flex-wrap items-center gap-2 pb-[18px]">
+						{ROLE_FILTERS.map((filter) => {
+							const active = roleFilter === filter.key;
+							const count =
+								filter.key === "all"
+									? isOwner
+										? total
+										: roleCounts?.total
+									: roleCounts?.[filter.key];
+							return (
+								<button
+									key={filter.key}
+									type="button"
+									onClick={() => {
+										handleRoleFilterChange(filter.key);
+									}}
+									className={
+										active
+											? "inline-flex cursor-pointer items-center gap-[7px] rounded-full bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
+											: "inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-border px-[13px] py-1.5 text-[12.5px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-panel-body dark:hover:bg-white/5"
+									}
+								>
+									{filter.label}
+									{count !== undefined && (
+										<span
+											className={`font-mono text-[10.5px] ${active ? "opacity-70" : "text-meta dark:text-panel-dim"}`}
+										>
+											{count}
+										</span>
+									)}
+								</button>
+							);
+						})}
+						{(teams.length > 0 || teamFilterId) && (
 							<span
-								className="block size-[9px] shrink-0 rounded-full"
-								style={{ background: team.color ?? "#9E9E9E" }}
+								className="h-4 w-px bg-border dark:bg-white/10"
+								aria-hidden
 							/>
-							<span className="flex-1 truncate text-[13.5px] font-semibold text-foreground">
-								{team.name}
-							</span>
-							<span className="shrink-0 text-[10.5px] text-meta dark:text-panel-dim">
-								<span className="font-mono">{team.memberCount}</span> member
-								{team.memberCount === 1 ? "" : "s"}
-							</span>
-							{isAdmin && (
+						)}
+						{(teams.length > 0 || teamFilterId) && (
+							<div className="inline-flex items-center">
 								<DropdownMenu
+									align="start"
 									trigger={
-										<button className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-all hover:bg-hover md:opacity-0 md:group-hover:opacity-100 dark:hover:bg-white/10">
-											<MoreVertical className="size-[18px]" />
+										<button
+											type="button"
+											aria-label={
+												teamFilterId
+													? `Team filter: ${filteredTeam?.name ?? "Team"}`
+													: "Filter by team"
+											}
+											className={
+												teamFilterId
+													? "inline-flex cursor-pointer items-center gap-[7px] rounded-l-full bg-hover py-1.5 pl-[13px] pr-2 text-[12.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground"
+													: "inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-border px-[13px] py-1.5 text-[12.5px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-panel-body dark:hover:bg-white/5"
+											}
+										>
+											{teamFilterId ? (
+												<span
+													className="size-1.5 rounded-full"
+													style={{
+														background: filteredTeam?.color ?? "#9E9E9E",
+													}}
+												/>
+											) : (
+												<Users className="size-3.5 text-meta" />
+											)}
+											{teamFilterId ? (filteredTeam?.name ?? "Team") : "Team"}
+											<ChevronDown className="size-3.5 opacity-70" />
 										</button>
 									}
 									items={[
 										{
-											label: "View Members",
+											label: "All teams",
 											icon: <Users />,
+											active: !teamFilterId,
 											onClick: () => {
-												handleViewTeamMembers(team);
+												setTeamFilterId("");
+												setOffset(0);
 											},
 										},
 										{ separator: true },
-										{
-											label: "Rename",
-											icon: <Pencil />,
-											onClick: () => { openEditTeam(team); },
-										},
-										{
-											label: "Delete",
-											icon: <Trash2 />,
-											destructive: true,
+										...teams.map((team) => ({
+											label: team.name,
+											icon: (
+												<span
+													className="block size-2 rounded-full"
+													style={{ background: team.color ?? "#9E9E9E" }}
+												/>
+											),
+											active: team.id === teamFilterId,
 											onClick: () => {
-												void handleDeleteTeam(team);
+												setTeamFilterId(team.id);
+												setOffset(0);
 											},
-										},
+										})),
 									]}
 								/>
-							)}
-						</div>
-					))}
-				</div>
+								{teamFilterId && (
+									<button
+										type="button"
+										aria-label={`Clear ${filteredTeam?.name ?? "team"} filter`}
+										onClick={() => {
+											setTeamFilterId("");
+											setOffset(0);
+										}}
+										className="inline-flex cursor-pointer items-center self-stretch rounded-r-full bg-hover pl-1 pr-2.5 text-foreground transition-colors hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15"
+									>
+										<X className="size-3.5 opacity-70" />
+									</button>
+								)}
+							</div>
+						)}
+						<ViewToggle
+							value={viewMode}
+							onChange={setViewMode}
+							className="ml-auto"
+						/>
+					</div>
+
+					{/* Member list */}
+					<div>
+						{viewMode === "table" ? (
+							<DataTable
+								columns={columns}
+								rows={users}
+								rowKey={(user) => user.id}
+								isLoading={isLoading}
+								sort={sort}
+								onSortChange={handleSortChange}
+								minTableWidth={`${tableMinWidth}px`}
+								bleedOnNarrow
+								emptyMessage={
+									debouncedSearch || roleFilter !== "all" || teamFilterId
+										? "No users match your filters."
+										: isOwner
+											? "No users in this instance."
+											: "No members in this workspace."
+								}
+								pagination={{
+									total,
+									limit: PAGE_SIZE,
+									offset,
+									onOffsetChange: setOffset,
+									itemLabel: total === 1 ? "user" : "users",
+								}}
+							/>
+						) : isLoading && users.length === 0 ? (
+							<div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3">
+								{Array.from({ length: 6 }, (_, index) => (
+									<div
+										key={index}
+										className="h-[190px] animate-pulse rounded-xl border border-border bg-card dark:border-white/10"
+									/>
+								))}
+							</div>
+						) : users.length === 0 ? (
+							<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
+								{debouncedSearch || roleFilter !== "all" || teamFilterId
+									? "No users match your filters."
+									: isOwner
+										? "No users in this instance."
+										: "No members in this workspace."}
+							</div>
+						) : (
+							<>
+								<div
+									className={`grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3 transition-opacity ${
+										isLoading ? "opacity-60" : ""
+									}`}
+								>
+									{users.map((user) => {
+										const isCurrentUser = user.id === currentUser?.id;
+										return (
+											<article
+												key={user.id}
+												className="group flex min-h-[190px] flex-col rounded-xl border border-hairline bg-card p-4 transition-[border-color,box-shadow] hover:border-border-hover hover:shadow-[0_3px_10px_rgba(0,0,0,0.06)] dark:border-white/10 dark:hover:border-white/20"
+											>
+												<div className="flex min-w-0 items-start gap-3">
+													<UserAvatar
+														name={user.name}
+														pictureUrl={user.pictureUrl}
+														userId={user.id}
+														imageRevision={user.imageRevision}
+														className="shrink-0"
+													/>
+													<div className="min-w-0 flex-1">
+														<div className="flex min-w-0 items-center gap-2">
+															<h2 className="truncate text-[13.5px] font-semibold text-foreground">
+																{user.name || "Unnamed"}
+															</h2>
+															{isCurrentUser && (
+																<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
+																	You
+																</span>
+															)}
+														</div>
+														<p className="mt-0.5 truncate font-mono text-[11.5px] text-subtle dark:text-muted-foreground">
+															{user.email}
+														</p>
+													</div>
+													{isOwner &&
+														!isCurrentUser &&
+														(user.memberships?.length ?? 0) > 0 && (
+															<DropdownMenu
+																trigger={
+																	<button
+																		type="button"
+																		aria-label={`Actions for ${user.name || user.email || "user"}`}
+																		className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
+																	>
+																		<MoreVertical className="size-[16px]" />
+																	</button>
+																}
+																items={supervisionItems(user)}
+															/>
+														)}
+													{!isOwner && isAdmin && !isCurrentUser && (
+														<button
+															type="button"
+															aria-label={`Remove ${user.name || user.email || "user"}`}
+															className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-ghost transition-colors hover:bg-[#FBEFED] hover:text-[#B04A3A] dark:hover:bg-rose-950"
+															onClick={() => {
+																void handleRemoveUser(user.id, user.name);
+															}}
+														>
+															<X className="size-[15px]" />
+														</button>
+													)}
+												</div>
+												<div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
+													<div className="min-w-0">
+														<p className="mb-1.5 text-[10px] font-semibold text-meta">
+															Role
+														</p>
+														{renderRoleControl(user)}
+													</div>
+													{isAdmin && (
+														<div className="min-w-0">
+															<p className="mb-1.5 text-[10px] font-semibold text-meta">
+																Last prompt
+															</p>
+															<div className="flex min-h-[28px] items-center">
+																{renderPromptActivity(user)}
+															</div>
+														</div>
+													)}
+													{!isOwner && (
+														<div className="min-w-0">
+															<p className="mb-1.5 text-[10px] font-semibold text-meta">
+																Team
+															</p>
+															{renderTeamControl(user)}
+														</div>
+													)}
+												</div>
+												<div className="mt-auto pt-4">
+													<div className="grid grid-cols-2 gap-3 border-t border-hairline pt-3 dark:border-white/5">
+														<div>
+															<p className="mb-1.5 text-[10px] font-semibold text-meta">
+																Create workspaces
+															</p>
+															{renderWorkspaceCreationControl(user)}
+														</div>
+														<div>
+															<p className="mb-1.5 text-[10px] font-semibold text-meta">
+																Delete conversations
+															</p>
+															{renderThreadDeletionControl(user)}
+														</div>
+													</div>
+												</div>
+											</article>
+										);
+									})}
+								</div>
+								<DataTablePaginationFooter
+									total={total}
+									limit={PAGE_SIZE}
+									offset={offset}
+									onOffsetChange={setOffset}
+									itemLabel={total === 1 ? "user" : "users"}
+								/>
+							</>
+						)}
+					</div>
+				</>
 			)}
 
+			{view === "teams" &&
+				(teams.length === 0 ? (
+					<div className="rounded-[10px] border border-dashed border-input bg-transparent px-[18px] py-8 text-center text-[14px] font-medium text-faint dark:border-white/10 dark:text-muted-foreground">
+						No teams yet. Create one to group members.
+					</div>
+				) : visibleTeams.length === 0 ? (
+					<div className="rounded-[10px] border border-dashed border-input bg-transparent px-[18px] py-8 text-center text-[14px] font-medium text-faint dark:border-white/10 dark:text-muted-foreground">
+						No team matches this search.
+					</div>
+				) : (
+					<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
+						{visibleTeams.map((team) => (
+							<div
+								key={team.id}
+								className="group flex items-center gap-3 border-b border-hairline px-4 py-[11px] transition-colors duration-[110ms] last:border-b-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5"
+							>
+								{isAdmin ? (
+									<button
+										type="button"
+										aria-label={`Change the color of ${team.name}`}
+										title="Change color"
+										onClick={() => {
+											openEditTeam(team);
+										}}
+										className="-m-1.5 flex shrink-0 cursor-pointer items-center justify-center rounded-full p-1.5 outline-none transition-transform hover:scale-125 focus-visible:ring-2 focus-visible:ring-brand/40"
+									>
+										<span
+											className="block size-[9px] rounded-full"
+											style={{ background: team.color ?? "#9E9E9E" }}
+										/>
+									</button>
+								) : (
+									<span
+										className="block size-[9px] shrink-0 rounded-full"
+										style={{ background: team.color ?? "#9E9E9E" }}
+									/>
+								)}
+								<button
+									type="button"
+									title="View members"
+									onClick={() => {
+										handleViewTeamMembers(team);
+									}}
+									className="min-w-0 flex-1 cursor-pointer truncate text-left text-[13.5px] font-semibold text-foreground outline-none hover:underline focus-visible:underline"
+								>
+									{team.name}
+								</button>
+								<span className="shrink-0 text-[10.5px] text-meta dark:text-panel-dim">
+									<span className="font-mono">{team.memberCount}</span> member
+									{team.memberCount === 1 ? "" : "s"}
+								</span>
+								<div className="hidden shrink-0 items-center gap-1.5 md:flex">
+									<button
+										type="button"
+										onClick={() => {
+											handleViewTeamMembers(team);
+										}}
+										className={TEAM_ACTION_CLASS}
+									>
+										<Users className="size-3.5" />
+										View members
+									</button>
+									{isAdmin && (
+										<>
+											<button
+												type="button"
+												onClick={() => {
+													openEditTeam(team);
+												}}
+												className={TEAM_ACTION_CLASS}
+											>
+												<Pencil className="size-3.5" />
+												Edit
+											</button>
+											<button
+												type="button"
+												aria-label={`Delete ${team.name}`}
+												title="Delete team"
+												onClick={() => {
+													void handleDeleteTeam(team);
+												}}
+												className="flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:border-white/10 dark:hover:bg-rose-950"
+											>
+												<Trash2 className="size-3.5" />
+											</button>
+										</>
+									)}
+								</div>
+								{isAdmin && (
+									<DropdownMenu
+										trigger={
+											<button className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-all hover:bg-hover md:hidden dark:hover:bg-white/10">
+												<MoreVertical className="size-[18px]" />
+											</button>
+										}
+										items={[
+											{
+												label: "View members",
+												icon: <Users />,
+												onClick: () => {
+													handleViewTeamMembers(team);
+												},
+											},
+											{ separator: true },
+											{
+												label: "Edit name and color",
+												icon: <Pencil />,
+												onClick: () => {
+													openEditTeam(team);
+												},
+											},
+											{
+												label: "Delete",
+												icon: <Trash2 />,
+												destructive: true,
+												onClick: () => {
+													void handleDeleteTeam(team);
+												},
+											},
+										]}
+									/>
+								)}
+							</div>
+						))}
+					</div>
+				))}
+
 			{/* Pending invites */}
-			{invites.length > 0 && (
+			{view === "users" && invites.length > 0 && (
 				<>
 					<div className="flex items-baseline gap-2.5 pt-[22px] pb-3">
 						<span className="text-[14px] font-bold tracking-[-0.01em] text-foreground">
