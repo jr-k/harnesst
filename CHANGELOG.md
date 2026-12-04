@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.27](https://github.com/jr-k/harnesst/compare/v2026.12.26...v2026.12.27) (2026-12-04)
+
+
+### Features
+
+* **agents:** botmoji avatars validated and documented on the API and MCP ([327e37f](https://github.com/jr-k/harnesst/commit/327e37fa39090105eaab71619f4c992894bdfa03))
+* **mcp:** edit custom HTTP headers one at a time, keeping stored values ([327e37f](https://github.com/jr-k/harnesst/commit/327e37fa39090105eaab71619f4c992894bdfa03))
+* **web:** long names in the chat header fade out and show in full on hover ([327e37f](https://github.com/jr-k/harnesst/commit/327e37fa39090105eaab71619f4c992894bdfa03))
+
 ## [2026.12.26](https://github.com/jr-k/harnesst/compare/v2026.12.25...v2026.12.26) (2026-12-04)
 
 
