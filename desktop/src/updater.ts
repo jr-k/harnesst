@@ -59,11 +59,31 @@ async function installUpdate(): Promise<void> {
 	autoUpdater.quitAndInstall(true, true);
 }
 
+/** The downloaded update waiting to be installed, if any. */
+export function readyUpdateVersion(): string | null {
+	return status.state === "ready" && !installing ? status.version : null;
+}
+
+/**
+ * Starts the installer of the ready update, without reopening the app: the
+ * user quit. Only call it once the local stack is down, since the Windows
+ * installer kills every process left running from the install folder.
+ */
+export function installOnQuit(): void {
+	if (status.state !== "ready" || installing) return;
+	installing = true;
+	autoUpdater.quitAndInstall(true, false);
+}
+
 /** Downloads updates in the background, then offers to restart. */
 export function startUpdater(updaterOptions: UpdaterOptions): void {
 	options = updaterOptions;
 	if (!app.isPackaged) return;
 	const log = openLog("updater");
+	// electron-updater's own install-on-quit starts the installer from the
+	// "quit" event, outside of our shutdown: before-quit runs it instead, once
+	// the local stack is stopped (see installOnQuit).
+	autoUpdater.autoInstallOnAppQuit = false;
 	autoUpdater.logger = {
 		info: (message: unknown) => log.write(`${String(message)}\n`),
 		warn: (message: unknown) => log.write(`warn: ${String(message)}\n`),

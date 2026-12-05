@@ -17,8 +17,9 @@ import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./confi
 import { requestLocalNetworkAccess } from "./local-network";
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
 import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
+import { delay } from "./processes";
 import { LocalStack, type StartStep, type StopStep } from "./stack";
-import { startUpdater, updateMenuItem } from "./updater";
+import { installOnQuit, readyUpdateVersion, startUpdater, updateMenuItem } from "./updater";
 
 /** How the last update restart went, told once on the next start. */
 type UpdateOutcome = { version: string; installed: boolean };
@@ -32,7 +33,7 @@ type LauncherState =
 			update?: UpdateOutcome;
 	  }
 	| { view: "starting"; step: "remote"; serverUrl: string; update?: UpdateOutcome }
-	| { view: "updating"; version: string; step: StopStep | "install"; local: boolean }
+	| { view: "updating"; version: string; step: StopStep | "install"; local: boolean; reopens: boolean }
 	| { view: "failed"; message: string; mode: Mode };
 
 let launcher: BrowserWindow | null = null;
@@ -49,6 +50,11 @@ const isMac = process.platform === "darwin";
 // Squirrel names its installer job after the bundle id (electron-builder appId).
 const SHIPIT_LABEL = "app.harnesst.desktop.ShipIt";
 const INSTALL_GRACE_MS = 5 * 60 * 1000;
+// The NSIS installer first uninstalls the old version, then extracts ~36k
+// files: five minutes or more on a slow disk.
+const WINDOWS_INSTALL_GRACE_MS = 15 * 60 * 1000;
+// Right before exiting, the installer starts the app it installed.
+const WINDOWS_INSTALLER_EXIT_WAIT_MS = 5000;
 // Windows and macOS read it from the executable / bundle; Linux window
 // managers only know the icon a window is given.
 const windowIcon = process.platform === "linux" ? path.join(staticDir, "icon.png") : undefined;
@@ -171,7 +177,6 @@ function takeUpdateOutcome(): UpdateOutcome | undefined {
  * installer (which launchd keeps restarting) must not stop the app from opening.
  */
 function pendingMacInstall(): string | undefined {
-	if (!isMac) return undefined;
 	const { installingVersion, installRequestedAt } = readConfig();
 	if (!installingVersion || installingVersion === app.getVersion()) return undefined;
 	if (!installRequestedAt || Date.now() - installRequestedAt > INSTALL_GRACE_MS) return undefined;
@@ -183,12 +188,50 @@ function pendingMacInstall(): string | undefined {
 	}
 }
 
+/** Whether the NSIS installer electron-updater downloaded for this version is running. */
+function windowsInstallerRunning(version: string): boolean {
+	const tasklist = path.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tasklist.exe");
+	try {
+		const output = execFileSync(tasklist, ["/FI", `IMAGENAME eq Harnesst-${version}-win-*`, "/FO", "CSV", "/NH"], {
+			encoding: "utf8",
+			windowsHide: true,
+		});
+		return output.toLowerCase().includes(`"harnesst-${version}-win-`);
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * The version the NSIS installer is still putting in place, if any. Opened
+ * meanwhile, the app runs from a half-removed or half-extracted folder (its
+ * PostgreSQL binaries may not be there yet), and the installer kills it.
+ */
+async function pendingWindowsInstall(): Promise<string | undefined> {
+	const { installingVersion, installRequestedAt } = readConfig();
+	if (!installingVersion || !installRequestedAt) return undefined;
+	if (Date.now() - installRequestedAt > WINDOWS_INSTALL_GRACE_MS) return undefined;
+	const deadline = Date.now() + WINDOWS_INSTALLER_EXIT_WAIT_MS;
+	while (windowsInstallerRunning(installingVersion)) {
+		if (Date.now() > deadline) return installingVersion;
+		await delay(500);
+	}
+	return undefined;
+}
+
+async function pendingInstall(): Promise<string | undefined> {
+	if (isMac) return pendingMacInstall();
+	if (process.platform === "win32") return pendingWindowsInstall();
+	return undefined;
+}
+
 /** Opened mid-install: say so, then get out of the installer's way. */
 function yieldToInstaller(version: string): void {
 	appQuitting = true;
 	quitting = true;
 	showLauncher();
-	setState({ view: "updating", version, step: "install", local: false });
+	// Squirrel reopens the app; the NSIS installer only does after "Restart now".
+	setState({ view: "updating", version, step: "install", local: false, reopens: isMac });
 	setTimeout(() => app.quit(), 4000);
 }
 
@@ -201,11 +244,11 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 	appWindow?.destroy();
 	appWindow = null;
 	showLauncher();
-	setState({ view: "updating", version, step: local ? "server" : "install", local });
+	setState({ view: "updating", version, step: local ? "server" : "install", local, reopens: true });
 	const running = stack;
 	stack = null;
-	await running?.stop((step) => setState({ view: "updating", version, step, local }));
-	setState({ view: "updating", version, step: "install", local });
+	await running?.stop((step) => setState({ view: "updating", version, step, local, reopens: true }));
+	setState({ view: "updating", version, step: "install", local, reopens: true });
 	// The installer runs once the app has quit, with no window of its own.
 	if (Notification.isSupported()) {
 		new Notification({
@@ -443,23 +486,31 @@ if (!app.requestSingleInstanceLock()) {
 
 	// Stop the local stack before exiting: the backend writes its final Redis
 	// snapshot on the way out, and PostgreSQL shuts down cleanly.
+	// A downloaded update is installed on the way out, only once the stack is
+	// down: the installer kills whatever still runs from the install folder.
 	app.on("before-quit", (event) => {
 		appQuitting = true;
-		if (quitting || !stack) return;
+		if (quitting) return;
+		const update = readyUpdateVersion();
+		if (!stack && !update) return;
 		event.preventDefault();
 		quitting = true;
 		void stopLocal().finally(() => {
+			if (update) {
+				updateConfig({ installingVersion: update, installRequestedAt: Date.now() });
+				installOnQuit();
+			}
 			app.quit();
 		});
 	});
 
-	void app.whenReady().then(() => {
+	void app.whenReady().then(async () => {
 		session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => {
 			callback(false);
 		});
 		registerLauncherIpc();
 		buildMenu();
-		const installing = pendingMacInstall();
+		const installing = await pendingInstall();
 		if (installing) {
 			yieldToInstaller(installing);
 			return;
