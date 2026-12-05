@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.30](https://github.com/jr-k/harnesst/compare/v2026.12.29...v2026.12.30) (2026-12-05)
+
+
+### Features
+
+* **web:** drag the conversation prompt map with the mouse ([15a7cfc](https://github.com/jr-k/harnesst/commit/15a7cfc8ccf94448c1453561de5e74c01ad44192))
+
+
+### Bug Fixes
+
+* **desktop:** stop the local stack before installing Windows updates ([5449833](https://github.com/jr-k/harnesst/commit/5449833d823f3a3c6a717a8bdcdf697efce04684))
+
 ## [2026.12.29](https://github.com/jr-k/harnesst/compare/v2026.12.28...v2026.12.29) (2026-12-05)
 
 
