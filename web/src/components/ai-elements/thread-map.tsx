@@ -1,6 +1,13 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import {
+	memo,
+	type PointerEvent as ReactPointerEvent,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import type { BaseMessage } from "@langchain/core/messages";
 import { isHumanMessage } from "@langchain/core/messages";
 import { Clock3Icon } from "lucide-react";
@@ -176,8 +183,10 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 	return (
 		<div
 			ref={rootRef}
-			className="pointer-events-none absolute inset-y-0 right-0 z-20 lg:hidden"
+			className="pointer-events-none absolute inset-y-0 right-0 z-20 select-none lg:hidden"
 			onPointerDown={(event) => {
+				// Keeps a mouse drag from selecting the conversation's text.
+				if (event.pointerType === "mouse") event.preventDefault();
 				const pointerId = event.pointerId;
 				const gesture = {
 					startY: event.clientY,
@@ -355,7 +364,65 @@ export const ThreadMap = memo(function ThreadMap({
 	const promptSignature = prompts.map((prompt) => prompt.anchorId).join("\0");
 	const [canScrollUp, setCanScrollUp] = useState(false);
 	const [canScrollDown, setCanScrollDown] = useState(false);
+	const [dragging, setDragging] = useState(false);
+	const suppressClickRef = useRef(false);
 	const hasMarkerList = prompts.length >= 2;
+
+	// Past the list's visible edges this picks the edge marker; jumping to it
+	// scrolls the list, so holding the pointer there keeps advancing.
+	const markerAnchorAt = (clientY: number): string | null => {
+		const markerList = markerListRef.current;
+		if (!markerList) return null;
+		const markers = markerList.querySelectorAll<HTMLElement>(
+			"[data-prompt-anchor]",
+		);
+		const last = markers.item(markers.length - 1);
+		if (!last) return null;
+		const listRect = markerList.getBoundingClientRect();
+		const y = Math.min(listRect.bottom - 1, Math.max(listRect.top + 1, clientY));
+		const hit = Array.from(markers).find(
+			(marker) => y < marker.getBoundingClientRect().bottom,
+		);
+		return (hit ?? last).dataset.promptAnchor ?? null;
+	};
+
+	const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+		if (event.button !== 0) return;
+		// Keeps a mouse drag from selecting the conversation's text.
+		event.preventDefault();
+		const pointerId = event.pointerId;
+		const startY = event.clientY;
+		let dragged = false;
+		let lastAnchor: string | null = null;
+		const handleMove = (moveEvent: PointerEvent) => {
+			if (moveEvent.pointerId !== pointerId) return;
+			if (!dragged) {
+				if (Math.abs(moveEvent.clientY - startY) < DRAG_THRESHOLD_PX) return;
+				dragged = true;
+				setDragging(true);
+			}
+			const anchor = markerAnchorAt(moveEvent.clientY);
+			if (!anchor || anchor === lastAnchor) return;
+			lastAnchor = anchor;
+			jumpToPrompt(anchor);
+		};
+		const handleEnd = (endEvent: PointerEvent) => {
+			if (endEvent.pointerId !== pointerId) return;
+			window.removeEventListener("pointermove", handleMove);
+			window.removeEventListener("pointerup", handleEnd);
+			window.removeEventListener("pointercancel", handleEnd);
+			if (!dragged) return;
+			setDragging(false);
+			// The click that follows a drag must not jump back to where it began.
+			suppressClickRef.current = true;
+			window.setTimeout(() => {
+				suppressClickRef.current = false;
+			}, 0);
+		};
+		window.addEventListener("pointermove", handleMove);
+		window.addEventListener("pointerup", handleEnd);
+		window.addEventListener("pointercancel", handleEnd);
+	};
 
 	useEffect(() => {
 		const markerList = markerListRef.current;
@@ -514,7 +581,17 @@ export const ThreadMap = memo(function ThreadMap({
 			>
 				<div
 					ref={markerListRef}
-					className="pointer-events-auto max-h-[56vh] overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+					onPointerDown={startDrag}
+					onClickCapture={(event) => {
+						if (!suppressClickRef.current) return;
+						suppressClickRef.current = false;
+						event.preventDefault();
+						event.stopPropagation();
+					}}
+					className={cn(
+						"pointer-events-auto max-h-[56vh] touch-none select-none overflow-y-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+						dragging && "cursor-grabbing [&_*]:cursor-grabbing",
+					)}
 					style={{ maskImage: overflowMask, WebkitMaskImage: overflowMask }}
 				>
 					<div className="relative flex min-h-10 w-16 flex-col items-end py-1">
