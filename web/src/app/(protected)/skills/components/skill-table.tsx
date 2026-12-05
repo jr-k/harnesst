@@ -87,7 +87,7 @@ function UsedByAvatars({
 	const rest = agents.length - shown.length;
 	return (
 		<span
-			className="flex items-center"
+			className="flex items-center gap-1"
 			title={interactive ? undefined : agents.map((a) => a.name).join(", ")}
 		>
 			{shown.map((agent) => {
@@ -103,10 +103,7 @@ function UsedByAvatars({
 				);
 				if (!interactive) {
 					return (
-						<span
-							key={agent.id}
-							className="-ml-1.5 rounded-[5px] ring-2 ring-card first:ml-0 dark:ring-card"
-						>
+						<span key={agent.id} className="flex">
 							{avatar}
 						</span>
 					);
@@ -120,7 +117,7 @@ function UsedByAvatars({
 								onClick={(event) => {
 									event.stopPropagation();
 								}}
-								className="-ml-1.5 rounded-[5px] ring-2 ring-card transition-transform first:ml-0 hover:z-10 hover:-translate-y-0.5 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:ring-card"
+								className="flex rounded-[5px] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 							>
 								{avatar}
 							</Link>
@@ -139,7 +136,7 @@ function UsedByAvatars({
 				interactive ? (
 					<Tooltip delayDuration={250}>
 						<TooltipTrigger asChild>
-							<span className="ml-1.5 font-mono text-[11px] text-meta dark:text-panel-dim">
+							<span className="ml-0.5 font-mono text-[11px] text-meta dark:text-panel-dim">
 								+{rest}
 							</span>
 						</TooltipTrigger>
@@ -155,7 +152,7 @@ function UsedByAvatars({
 						</TooltipContent>
 					</Tooltip>
 				) : (
-					<span className="ml-1.5 font-mono text-[11px] text-meta dark:text-panel-dim">
+					<span className="ml-0.5 font-mono text-[11px] text-meta dark:text-panel-dim">
 						+{rest}
 					</span>
 				)
