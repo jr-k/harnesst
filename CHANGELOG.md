@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.29](https://github.com/jr-k/harnesst/compare/v2026.12.28...v2026.12.29) (2026-12-05)
+
+
+### Bug Fixes
+
+* **skills:** remove dark frames around agent avatars in the skills table ([#491](https://github.com/jr-k/harnesst/issues/491)) ([b4a63ec](https://github.com/jr-k/harnesst/commit/b4a63ecca9e61e5003578a42ec0b529cd2c08756))
+
 ## [2026.12.28](https://github.com/jr-k/harnesst/compare/v2026.12.27...v2026.12.28) (2026-12-04)
 
 
