@@ -40,6 +40,7 @@ from app.redis_client import get_redis
 from app.service import BaseService
 from app.users.models import UserDB
 from app.utils.encryption import decrypt_value, encrypt_value
+from app.workspaces.service import WorkspaceService
 
 
 logger = logging.getLogger(__name__)
@@ -209,9 +210,23 @@ class ModelSubscriptionService(
 ):
     not_found_message = "Subscription not found"
 
-    def __init__(self, db: AsyncSession, user_id: UUID):
+    def __init__(
+        self, db: AsyncSession, user_id: UUID, workspace_id: UUID | None = None
+    ):
         super().__init__(db, ModelProviderSubscriptionRepository(db))
         self.user_id = user_id
+        self.workspace_id = workspace_id
+
+    async def _require_enabled(self) -> None:
+        """New sign-ins follow the active workspace's policy; existing
+        subscriptions stay connected and are only ignored where it is off."""
+        if self.workspace_id is None:
+            return
+        _, enabled = await WorkspaceService(self.db).get_model_access(self.workspace_id)
+        if not enabled:
+            raise DomainValidationError(
+                "Subscriptions are turned off for this workspace"
+            )
 
     async def list_subscriptions(self) -> list[ModelSubscriptionResponse]:
         rows = {
@@ -258,6 +273,7 @@ class ModelSubscriptionService(
             raise DomainValidationError(
                 f"Provider {provider} does not use device-code login."
             )
+        await self._require_enabled()
         code = await chatgpt.request_device_code()
         ttl = max(int((code.expires_at - datetime.now(UTC)).total_seconds()), 60)
         await get_redis().set(
@@ -310,6 +326,7 @@ class ModelSubscriptionService(
         provider_type = _provider_type(provider)
         if provider_type is not SubscriptionProviderType.claude:
             raise DomainValidationError(f"Provider {provider} does not use PKCE login.")
+        await self._require_enabled()
         challenge = claude.start_pkce_login()
         ttl = max(int((challenge.expires_at - datetime.now(UTC)).total_seconds()), 60)
         pending = {
@@ -404,4 +421,6 @@ def get_model_subscription_service(
     db: AsyncSession = Depends(get_db),
     current_user: UserDB = Depends(get_current_user),
 ) -> ModelSubscriptionService:
-    return ModelSubscriptionService(db, current_user.id)
+    return ModelSubscriptionService(
+        db, current_user.id, current_user.active_workspace_id
+    )

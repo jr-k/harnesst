@@ -17,6 +17,7 @@ import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import CreateTokenDialog, { type PersonalAccessToken } from "./create-token-dialog";
 import WorkspaceModels from "./workspace-models";
+import WorkspaceModelAccess from "./workspace-model-access";
 import WorkspaceSandboxes from "./workspace-sandboxes";
 import InstanceAppearanceSettings from "./workspace-appearance";
 import WorkspaceAuthentication from "./workspace-authentication";
@@ -635,6 +636,7 @@ export default function SettingsPage() {
 						{/* Kept mounted so the nav counts stay live */}
 						{isAdmin && (
 							<section className={showWorkspace("models") ? "" : "hidden"}>
+								{user?.isInstanceOwner && <WorkspaceModelAccess />}
 								<WorkspaceModels
 									onForbidden={handleForbidden}
 									onCountChange={setModelCount}

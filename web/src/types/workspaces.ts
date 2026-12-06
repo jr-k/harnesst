@@ -6,6 +6,10 @@ export interface Workspace {
 	emoji: string | null;
 	color: string | null;
 	imageRevision: string | null;
+	/** Workspace API keys and Ollama may pay for models. */
+	apiKeysEnabled: boolean;
+	/** Members' own Claude or ChatGPT plans may pay for models. */
+	subscriptionsEnabled: boolean;
 	role: WorkspaceRole;
 	createdAt: string;
 	updatedAt: string;
@@ -21,4 +25,7 @@ export interface WorkspacePatch {
 	name?: string;
 	emoji?: string | null;
 	color?: string | null;
+	/** Instance owner only. */
+	apiKeysEnabled?: boolean;
+	subscriptionsEnabled?: boolean;
 }

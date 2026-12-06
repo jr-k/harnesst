@@ -22,6 +22,10 @@ class WorkspaceDB(BaseDBModel, table=True):
     emoji: str | None = Field(default=None, max_length=10, nullable=True)
     color: str | None = Field(default=None, max_length=7, nullable=True)
     image_revision: UUID | None = Field(default=None, nullable=True)
+    # How models may be paid for in this workspace, set by the instance owner.
+    # Turning a mode off keeps its credentials stored, only unused.
+    api_keys_enabled: bool = Field(default=True, nullable=False)
+    subscriptions_enabled: bool = Field(default=True, nullable=False)
 
 
 class WorkspaceImageDB(BaseDBModel, table=True):
