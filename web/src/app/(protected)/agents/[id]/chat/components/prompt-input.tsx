@@ -54,6 +54,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
+import { useModelAccess } from "@/hooks/use-model-access";
 import { useModelsStore } from "@/stores/models-store";
 import { useUserStore } from "@/stores/user-store";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
@@ -414,6 +415,7 @@ const ChatPromptInput = ({
 	const fetchModels = useModelsStore((state) => state.fetchModels);
 	const modelsInitialized = useModelsStore((state) => state.isInitialized);
 	const isAdmin = useUserStore((state) => state.user?.role === "admin");
+	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
 	const router = useRouter();
 	const noModelAvailable = modelsInitialized && models.length === 0;
 	const agentName = useChatHeaderStore((state) => state.agentName);
@@ -499,6 +501,8 @@ const ChatPromptInput = ({
 	const showCredentialSwitch =
 		!readOnlyModel &&
 		onCredentialSourceChange !== undefined &&
+		apiKeysEnabled &&
+		subscriptionsEnabled &&
 		subscriptionTarget !== null;
 	const effectiveCredentialSource: ModelCredentialSource =
 		credentialSources.length === 1

@@ -11,6 +11,7 @@ import {
 import WorkspaceModels from "@/app/(protected)/settings/workspace-models";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { SupervisionPageFrame } from "@/components/layout/supervision-page-frame";
+import { useModelAccess } from "@/hooks/use-model-access";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import * as modelsApi from "@/lib/api/resources/models";
 import { isDesktop } from "@/lib/desktop";
@@ -63,10 +64,12 @@ async function enableSubscriptionModels(subscription: ModelSubscription) {
 
 function ModelSetup({
 	billing,
+	billingOptions,
 	onBillingChange,
 	onForbidden,
 }: {
 	billing: Billing;
+	billingOptions: typeof BILLING_OPTIONS;
 	onBillingChange: (billing: Billing) => void;
 	onForbidden: () => void;
 }) {
@@ -91,56 +94,58 @@ function ModelSetup({
 
 	return (
 		<>
-			<SettingsSection title="How you pay" bare className="mb-6">
-				<SettingsGroup>
-					<div role="radiogroup" aria-label="How models are paid">
-						{BILLING_OPTIONS.map((option) => {
-							const Icon = option.icon;
-							const active = billing === option.key;
-							return (
-								<button
-									key={option.key}
-									type="button"
-									role="radio"
-									aria-checked={active}
-									onClick={() => {
-										onBillingChange(option.key);
-									}}
-									className={cn(
-										"flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors [&+&]:border-t [&+&]:border-hairline dark:[&+&]:border-white/[0.06]",
-										active
-											? "bg-hover/70 dark:bg-white/[0.05]"
-											: "hover:bg-hover/40 dark:hover:bg-white/[0.025]",
-									)}
-								>
-									<SettingsIconTile>
-										<Icon className="size-4" />
-									</SettingsIconTile>
-									<span className="min-w-0 flex-1">
-										<span className="block text-[13.5px] font-medium text-foreground">
-											{option.label}
-										</span>
-										<span className="mt-0.5 block text-[12.5px] leading-[1.45] text-subtle dark:text-panel-body">
-											{option.description}
-										</span>
-									</span>
-									<span
-										aria-hidden
+			{billingOptions.length > 1 && (
+				<SettingsSection title="How you pay" bare className="mb-6">
+					<SettingsGroup>
+						<div role="radiogroup" aria-label="How models are paid">
+							{billingOptions.map((option) => {
+								const Icon = option.icon;
+								const active = billing === option.key;
+								return (
+									<button
+										key={option.key}
+										type="button"
+										role="radio"
+										aria-checked={active}
+										onClick={() => {
+											onBillingChange(option.key);
+										}}
 										className={cn(
-											"flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors",
+											"flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors [&+&]:border-t [&+&]:border-hairline dark:[&+&]:border-white/[0.06]",
 											active
-												? "border-foreground bg-foreground text-background"
-												: "border-input dark:border-white/20",
+												? "bg-hover/70 dark:bg-white/[0.05]"
+												: "hover:bg-hover/40 dark:hover:bg-white/[0.025]",
 										)}
 									>
-										{active && <Check className="size-3" strokeWidth={3} />}
-									</span>
-								</button>
-							);
-						})}
-					</div>
-				</SettingsGroup>
-			</SettingsSection>
+										<SettingsIconTile>
+											<Icon className="size-4" />
+										</SettingsIconTile>
+										<span className="min-w-0 flex-1">
+											<span className="block text-[13.5px] font-medium text-foreground">
+												{option.label}
+											</span>
+											<span className="mt-0.5 block text-[12.5px] leading-[1.45] text-subtle dark:text-panel-body">
+												{option.description}
+											</span>
+										</span>
+										<span
+											aria-hidden
+											className={cn(
+												"flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors",
+												active
+													? "border-foreground bg-foreground text-background"
+													: "border-input dark:border-white/20",
+											)}
+										>
+											{active && <Check className="size-3" strokeWidth={3} />}
+										</span>
+									</button>
+								);
+							})}
+						</div>
+					</SettingsGroup>
+				</SettingsSection>
+			)}
 
 			{billing === "subscription" && (
 				<SettingsSection
@@ -181,7 +186,14 @@ function ModelSetup({
 
 export default function ModelOnboardingPage() {
 	const [isContinuing, setIsContinuing] = useState(false);
-	const [billing, setBilling] = useState<Billing>("key");
+	const [chosenBilling, setBilling] = useState<Billing>("key");
+	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
+	const billingOptions = BILLING_OPTIONS.filter(({ key }) =>
+		key === "key" ? apiKeysEnabled : subscriptionsEnabled,
+	);
+	const billing = billingOptions.some(({ key }) => key === chosenBilling)
+		? chosenBilling
+		: (billingOptions[0]?.key ?? chosenBilling);
 
 	const continueToAgents = () => {
 		if (isContinuing) return;
@@ -221,6 +233,7 @@ export default function ModelOnboardingPage() {
 				>
 					<ModelSetup
 						billing={billing}
+						billingOptions={billingOptions}
 						onBillingChange={setBilling}
 						onForbidden={continueToAgents}
 					/>

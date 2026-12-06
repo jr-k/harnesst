@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { CopyLinkButton } from "@/app/(protected)/settings/copy-link-button";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
+import { useModelAccess } from "@/hooks/use-model-access";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as modelsApi from "@/lib/api/resources/models";
 import { useModelsStore } from "@/stores/models-store";
@@ -40,6 +41,9 @@ export function ModelSubscriptions({
 }) {
 	const confirmDialog = useConfirmDialog();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
+	// Turned off by the instance owner: connected plans can still be
+	// disconnected, new ones can't be signed in.
+	const { subscriptionsEnabled } = useModelAccess();
 	const [subscription, setSubscription] = useState<ModelSubscription | null>(
 		null,
 	);
@@ -250,7 +254,7 @@ export function ModelSubscriptions({
 							<Unlink />
 							Disconnect
 						</button>
-					) : (
+					) : subscriptionsEnabled ? (
 						<button
 							type="button"
 							disabled={busy !== null || login !== null}
@@ -261,7 +265,7 @@ export function ModelSubscriptions({
 						>
 							{busy === "chatgpt" ? "Starting…" : "Connect"}
 						</button>
-					)
+					) : null
 				}
 			>
 				{login && (
@@ -328,7 +332,7 @@ export function ModelSubscriptions({
 							<Unlink />
 							Disconnect
 						</button>
-					) : (
+					) : subscriptionsEnabled ? (
 						<button
 							type="button"
 							disabled={busy !== null || claudeLogin !== null}
@@ -339,7 +343,7 @@ export function ModelSubscriptions({
 						>
 							{busy === "claude" && claudeLogin === null ? "Starting…" : "Connect"}
 						</button>
-					)
+					) : null
 				}
 			>
 				{claudeLogin && (

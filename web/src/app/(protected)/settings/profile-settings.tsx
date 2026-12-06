@@ -13,6 +13,7 @@ import { useCallback, useEffect, useState } from "react";
 import { DisconnectSummaryDialog } from "@/app/(protected)/mcp-servers/components/disconnect-summary-dialog";
 import { CopyLinkButton } from "@/app/(protected)/settings/copy-link-button";
 import { ModelSubscriptions } from "@/app/(protected)/settings/model-subscriptions";
+import { useModelAccess } from "@/hooks/use-model-access";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { SlackLogo } from "@/components/slack-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
@@ -672,10 +673,15 @@ function ConnectedAccountsCard() {
 }
 
 function ModelSubscriptionsCard() {
+	const { subscriptionsEnabled } = useModelAccess();
 	return (
 		<SettingsSection
 			title="Model subscriptions"
-			description="Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
+			description={
+				subscriptionsEnabled
+					? "Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
+					: "Subscriptions are turned off in this workspace. A connected plan stays linked to your account but is not used here."
+			}
 			bare
 		>
 			<ModelSubscriptions />

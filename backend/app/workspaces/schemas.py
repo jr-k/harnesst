@@ -32,6 +32,9 @@ class WorkspacePatch(SQLModel):
     name: str | None = Field(default=None, max_length=255)
     emoji: str | None = Field(default=None, max_length=10)
     color: str | None = Field(default=None, max_length=7)
+    # Instance owner only.
+    api_keys_enabled: bool | None = None
+    subscriptions_enabled: bool | None = None
 
     @field_validator("color")
     @classmethod
@@ -53,6 +56,8 @@ class WorkspaceResponse(SQLModel):
     emoji: str | None = None
     color: str | None = None
     image_revision: UUID | None = None
+    api_keys_enabled: bool = True
+    subscriptions_enabled: bool = True
     role: WorkspaceRole
     created_at: datetime
     updated_at: datetime

@@ -1854,11 +1854,11 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def update_current_workspace(
         data: WorkspacePatch, ctx: Context
     ) -> dict[str, Any]:
-        """Update the name, emoji, or color of the selected workspace."""
+        """Update the name, emoji, or color of the selected workspace. The
+        instance owner can also turn API keys or subscriptions on and off as
+        ways to pay for models (stored credentials are kept)."""
         async with tool_session(ctx) as (db, user, workspace_id):
-            return to_json(
-                await WorkspaceService(db).update(workspace_id, user.id, data)
-            )
+            return to_json(await WorkspaceService(db).update(workspace_id, user, data))
 
     @mcp.tool()
     async def list_agent_conversations(

@@ -61,7 +61,7 @@ async def update_workspace(
     current_user: UserDB = Depends(get_current_user),
     service: WorkspaceService = Depends(get_workspace_service),
 ) -> WorkspaceResponse:
-    return await service.update(workspace_id, current_user.id, data)
+    return await service.update(workspace_id, current_user, data)
 
 
 @router.delete("/{workspace_id}", response_model=WorkspaceDeleteResponse)

@@ -67,6 +67,7 @@ from app.model_providers.whitelist import (
 from app.service import BaseService
 from app.users.models import UserDB
 from app.workspaces.dependencies import get_active_workspace_id
+from app.workspaces.service import WorkspaceService
 
 
 logger = logging.getLogger(__name__)
@@ -168,10 +169,26 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         self.catalog_repository = ModelProviderCatalogRepository(db, workspace_id)
         self.subscription_repository = ModelProviderSubscriptionRepository(db)
         self._subscription_rows: dict[str, ModelProviderSubscriptionDB] | None = None
+        self._access: tuple[bool, bool] | None = None
+
+    async def model_access(self) -> tuple[bool, bool]:
+        """Whether API keys, then subscriptions, may pay for models in this
+        workspace. A mode turned off keeps its credentials, unused."""
+        if self.workspace_id is None:
+            return True, True
+        if self._access is None:
+            self._access = await WorkspaceService(self.db).get_model_access(
+                self.workspace_id
+            )
+        return self._access
+
+    async def _require_api_keys_enabled(self) -> None:
+        if not (await self.model_access())[0]:
+            raise DomainValidationError("API keys are turned off for this workspace")
 
     async def _subscriptions(self) -> dict[str, ModelProviderSubscriptionDB]:
         """The user's subscriptions keyed by the model provider they serve."""
-        if self.user_id is None:
+        if self.user_id is None or not (await self.model_access())[1]:
             return {}
         if self._subscription_rows is None:
             served = {
@@ -194,9 +211,16 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         is not an API key and remains available when the runtime identity has
         Vertex AI access.
         """
+        if not (await self.model_access())[0]:
+            return {}
         keys = provider_api_keys()
         keys.update(await self.credential_repository.list_api_keys())
         return keys
+
+    async def _base_urls(self) -> dict[str, str]:
+        if not (await self.model_access())[0]:
+            return {}
+        return await self.credential_repository.list_base_urls()
 
     async def _enabled_keys(self) -> set[tuple[str, str]]:
         rows = await self.repository.list_all()
@@ -213,7 +237,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         self, provider: str
     ) -> tuple[str | None, str | None]:
         if provider == ModelProviderType.ollama.value:
-            return None, await self.credential_repository.get_base_url(provider)
+            return None, (await self._base_urls()).get(provider)
         return (await self._provider_api_keys()).get(provider), None
 
     async def list_available(self) -> list[SupportedModel]:
@@ -221,7 +245,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         subscription) ∧ admin-enabled."""
         catalog = await self._effective_catalog()
         keys = await self._provider_api_keys()
-        base_urls = await self.credential_repository.list_base_urls()
+        base_urls = await self._base_urls()
         subscriptions = await self._subscriptions()
         enabled = await self._enabled_keys()
         return [
@@ -243,7 +267,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         """Per model id, the credentials able to pay for it. The composer
         offers the key/account switch only where both are listed."""
         keys = await self._provider_api_keys()
-        base_urls = await self.credential_repository.list_base_urls()
+        base_urls = await self._base_urls()
         subscriptions = await self._subscriptions()
         sources: dict[str, list[ModelCredentialSource]] = {}
         for m in models:
@@ -335,7 +359,9 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         if subscription_row is None and not has_key:
             raise ModelUnavailableError(
                 model_id,
-                f"provider '{entry.provider}' is not configured",
+                f"provider '{entry.provider}' is not configured"
+                if (await self.model_access())[0]
+                else "API keys are turned off for this workspace",
             )
         row = await self.repository.get_by_provider_and_model_id(
             entry.provider, entry.model_id
@@ -510,13 +536,18 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                     "This model does not advertise tool support, which Harnesst requires."
                 )
             api_key, base_url = await self._provider_connection(provider)
+            api_keys_enabled, subscriptions_enabled = await self.model_access()
             if (
                 not api_key
                 and not base_url
-                and provider not in SUBSCRIPTION_CAPABLE_PROVIDERS
+                and not (
+                    subscriptions_enabled and provider in SUBSCRIPTION_CAPABLE_PROVIDERS
+                )
             ):
                 raise DomainValidationError(
                     f"Configure provider '{provider}' before enabling models."
+                    if api_keys_enabled
+                    else "API keys are turned off for this workspace."
                 )
         if not is_enabled:
             available = await self.list_available()
@@ -761,6 +792,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         provider_type = self._provider_type(provider)
         if provider_type is ModelProviderType.ollama:
             raise DomainValidationError("Ollama is configured with a base URL")
+        await self._require_api_keys_enabled()
         api_key = api_key.strip()
         if not api_key:
             raise DomainValidationError("API key cannot be empty")
@@ -794,6 +826,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
     async def connect_ollama(self, base_url: str) -> OllamaDiscoveryResponse:
         if self.workspace_id is None:
             raise RuntimeError("workspace_id is required to configure Ollama")
+        await self._require_api_keys_enabled()
         normalized = await validate_ollama_url(base_url)
         discovered = await discover_ollama_models(normalized)
         await self.credential_repository.set_base_url(
@@ -802,6 +835,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         return await self._persist_ollama_discovery(normalized, discovered)
 
     async def refresh_ollama(self) -> OllamaDiscoveryResponse:
+        await self._require_api_keys_enabled()
         base_url = await self.credential_repository.get_base_url(
             ModelProviderType.ollama.value
         )

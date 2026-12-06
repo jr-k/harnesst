@@ -12,6 +12,7 @@ import {
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
+import { useModelAccess } from "@/hooks/use-model-access";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import * as modelsApi from "@/lib/api/resources/models";
 import { isApiError } from "@/lib/api/errors";
@@ -102,7 +103,11 @@ function StatusDot({ on }: { on: boolean }) {
 	);
 }
 
-function credentialSummary(provider: ModelProviderConfig): string {
+function credentialSummary(
+	provider: ModelProviderConfig,
+	apiKeysEnabled = true,
+): string {
+	if (!apiKeysEnabled) return "Member subscriptions only";
 	if (provider.configurationType === "base_url") {
 		return provider.baseUrl ? `Connected to ${provider.baseUrl}` : "Endpoint not configured";
 	}
@@ -121,10 +126,15 @@ function credentialSummary(provider: ModelProviderConfig): string {
 }
 
 /** Whether a model can be picked as the default or quick model. */
-function isSelectable(model: ManagedModel, provider: ModelProviderConfig | undefined) {
+function isSelectable(
+	model: ManagedModel,
+	provider: ModelProviderConfig | undefined,
+	apiKeysEnabled: boolean,
+) {
 	return (
 		model.isEnabled &&
-		!!provider?.isConfigured &&
+		(!!provider?.isConfigured ||
+			(!apiKeysEnabled && !!provider?.supportsSubscription)) &&
 		model.supportsTools &&
 		!model.deprecated
 	);
@@ -155,8 +165,27 @@ export default function WorkspaceModels({
 	providersFirst = false,
 }: WorkspaceModelsProps) {
 	const refreshModels = useModelsStore((state) => state.refreshModels);
+	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
 	const [models, setModels] = useState<ManagedModel[]>([]);
-	const [providers, setProviders] = useState<ModelProviderConfig[]>([]);
+	const [storedProviders, setProviders] = useState<ModelProviderConfig[]>([]);
+	// A mode the instance owner turned off keeps its credentials stored: the
+	// providers are shown as if they were absent.
+	const providers = useMemo(
+		() =>
+			storedProviders.flatMap((provider) => {
+				if (!apiKeysEnabled && !provider.supportsSubscription) return [];
+				return [
+					{
+						...provider,
+						isConfigured: apiKeysEnabled && provider.isConfigured,
+						source: apiKeysEnabled ? provider.source : ("none" as const),
+						supportsSubscription:
+							subscriptionsEnabled && !!provider.supportsSubscription,
+					},
+				];
+			}),
+		[apiKeysEnabled, storedProviders, subscriptionsEnabled],
+	);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [selectedProvider, setSelectedProvider] = useQueryParamState("provider");
 	const [keyDrafts, setKeyDrafts] = useState<
@@ -205,7 +234,11 @@ export default function WorkspaceModels({
 		if (!hasLoadedModelsRef.current) return;
 		const configuredProviders = new Set(
 			providers
-				.filter((provider) => provider.isConfigured)
+				.filter(
+					(provider) =>
+						provider.isConfigured ||
+						(!apiKeysEnabled && provider.supportsSubscription),
+				)
 				.map((provider) => provider.name),
 		);
 		onCountChangeRef.current?.(
@@ -217,7 +250,7 @@ export default function WorkspaceModels({
 					configuredProviders.has(model.provider),
 			).length,
 		);
-	}, [models, providers]);
+	}, [apiKeysEnabled, models, providers]);
 
 	const loadManaged = useCallback(async () => {
 		setIsLoading(true);
@@ -254,20 +287,6 @@ export default function WorkspaceModels({
 				(provider) => provider.name === "ollama",
 			);
 			setOllamaUrlDraft((current) => current || ollama?.baseUrl || "");
-			const providerFromUrl = new URL(
-				window.location.href,
-			).searchParams.get("provider");
-			if (
-				!providerFromUrl ||
-				!providerConfigs.some(
-					(provider) => provider.name === providerFromUrl,
-				)
-			) {
-				const fallback =
-					providerConfigs.find((provider) => provider.isConfigured)?.name ??
-					providerConfigs[0]?.name;
-				if (fallback) setSelectedProvider(fallback);
-			}
 			// Only model state originating from a successful fetch reports a count;
 			// the initial empty array must not show a misleading "Models 0".
 			hasLoadedModelsRef.current = true;
@@ -283,7 +302,7 @@ export default function WorkspaceModels({
 		} finally {
 			setIsLoading(false);
 		}
-	}, [setSelectedProvider, syncOnMount]);
+	}, [syncOnMount]);
 
 	useEffect(() => {
 		const timeoutId = window.setTimeout(() => {
@@ -332,7 +351,8 @@ export default function WorkspaceModels({
 		providerGroups.find(({ provider }) => provider.isConfigured) ??
 		providerGroups[0];
 
-	const [isCollapsed, setIsCollapsed] = useState(false);
+	// Every provider starts collapsed so the whole list is visible on arrival.
+	const [isCollapsed, setIsCollapsed] = useState(true);
 	const expandedProvider = isCollapsed ? null : selectedGroup?.provider.name;
 
 	const visibleModels = useMemo(() => {
@@ -755,7 +775,7 @@ export default function WorkspaceModels({
 				.filter(
 					(model) =>
 						model.provider === provider.name &&
-						(isSelectable(model, provider) || model === current),
+						(isSelectable(model, provider, apiKeysEnabled) || model === current),
 				)
 				.map((model) => ({
 					value: `${model.provider}/${model.modelId}`,
@@ -850,7 +870,11 @@ export default function WorkspaceModels({
 
 			<SettingsSection
 				title="Providers"
-				description="Connect a provider, then enable the models members can pick in chats and triggers. New catalog models start disabled."
+				description={
+					apiKeysEnabled
+						? "Connect a provider, then enable the models members can pick in chats and triggers. New catalog models start disabled."
+						: "API keys are turned off for this workspace: enabled models run on each member's own Claude or ChatGPT subscription. New catalog models start disabled."
+				}
 				bare
 			>
 				<SettingsGroup>
@@ -909,7 +933,7 @@ export default function WorkspaceModels({
 												<StatusDot on={provider.isConfigured} />
 											</span>
 											<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
-												{credentialSummary(provider)}
+												{credentialSummary(provider, apiKeysEnabled)}
 											</span>
 										</span>
 										<span className="hidden shrink-0 text-[12px] text-meta tabular-nums sm:block dark:text-panel-dim">
@@ -969,7 +993,7 @@ export default function WorkspaceModels({
 		return (
 			<div className="bg-hover/30 dark:bg-black/10">
 				<div className="px-4 py-3.5 sm:pl-[60px]">
-					{provider.configurationType === "base_url" ? (
+					{!apiKeysEnabled ? null : provider.configurationType === "base_url" ? (
 						<div>
 							<form
 								className="flex flex-col gap-2 sm:flex-row sm:items-center"
@@ -1128,7 +1152,11 @@ export default function WorkspaceModels({
 						</div>
 					)}
 					{subscriptionNote && !showsKeySummary && (
-						<p className="mt-2 text-[12px] leading-[1.45] text-meta dark:text-panel-dim">
+						<p
+							className={`text-[12px] leading-[1.45] text-meta dark:text-panel-dim ${
+								apiKeysEnabled ? "mt-2" : ""
+							}`}
+						>
 							{subscriptionNote}
 						</p>
 					)}

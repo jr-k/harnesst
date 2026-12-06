@@ -62,11 +62,27 @@ class WorkspaceService(BaseService[WorkspaceDB, WorkspaceRepository]):
         return workspace
 
     async def update(
-        self, workspace_id: UUID, user_id: UUID, data: WorkspacePatch
+        self, workspace_id: UUID, user: UserDB, data: WorkspacePatch
     ) -> WorkspaceResponse:
-        await self.require_admin(workspace_id, user_id)
+        await self.require_admin(workspace_id, user.id)
         workspace = await self.get_or_404(workspace_id)
         update_data = data.model_dump(exclude_unset=True)
+        for mode in ("api_keys_enabled", "subscriptions_enabled"):
+            if update_data.get(mode, False) is None:
+                del update_data[mode]
+        if {"api_keys_enabled", "subscriptions_enabled"} & update_data.keys():
+            if not user.is_instance_owner:
+                raise PermissionDeniedError(
+                    "Only the instance owner can change how models are paid for"
+                )
+            if not update_data.get(
+                "api_keys_enabled", workspace.api_keys_enabled
+            ) and not update_data.get(
+                "subscriptions_enabled", workspace.subscriptions_enabled
+            ):
+                raise DomainValidationError(
+                    "Keep API keys or subscriptions enabled, models need one of them"
+                )
         if "name" in update_data:
             name = update_data["name"]
             if name is None or not name.strip():
@@ -134,6 +150,13 @@ class WorkspaceService(BaseService[WorkspaceDB, WorkspaceRepository]):
             await database_connections.bump_desired_revision()
         await self.repository.delete(workspace)
         return next_workspace_id
+
+    async def get_model_access(self, workspace_id: UUID) -> tuple[bool, bool]:
+        """Whether API keys, then subscriptions, may pay for models here."""
+        workspace = await self.repository.get(workspace_id)
+        if workspace is None:
+            return True, True
+        return workspace.api_keys_enabled, workspace.subscriptions_enabled
 
     async def require_membership(
         self, workspace_id: UUID, user_id: UUID
