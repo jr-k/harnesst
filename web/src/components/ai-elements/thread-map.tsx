@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { BaseMessage } from "@langchain/core/messages";
 import { isHumanMessage } from "@langchain/core/messages";
-import { Clock3Icon } from "lucide-react";
+import { CalendarIcon, Clock3Icon } from "lucide-react";
 
 import {
 	HoverCard,
@@ -38,40 +38,35 @@ type PromptMarker = {
 	timing?: PromptTiming;
 };
 
-function PromptPreviewMeta({
-	rank,
-	total,
-	timing,
-}: {
-	rank: number;
-	total: number;
-	timing?: PromptTiming;
-}) {
+function PromptPreviewRank({ rank, total }: { rank: number; total: number }) {
+	return (
+		<div className="text-[10.5px] font-medium leading-4 tabular-nums text-meta">
+			Prompt <span className="text-foreground/80">{rank}</span> of {total}
+		</div>
+	);
+}
+
+function PromptPreviewTiming({ timing }: { timing?: PromptTiming }) {
 	const sentAt = timing ? formatPromptSentAt(timing.promptedAt) : null;
 	const responseTime =
 		timing?.durationMs != null ? formatDuration(timing.durationMs) : null;
+	if (!sentAt && !responseTime) return null;
 	return (
-		<div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[10px] font-medium leading-4 tabular-nums text-meta">
-			<span className="text-foreground/80">
-				{rank} / {total}
-			</span>
+		<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[10px] font-medium leading-4 tabular-nums text-meta">
 			{sentAt && (
-				<>
-					<span aria-hidden="true">/</span>
+				<span className="inline-flex items-center gap-1">
+					<CalendarIcon aria-hidden="true" className="size-2.5" />
 					<time dateTime={timing?.promptedAt}>{sentAt}</time>
-				</>
+				</span>
 			)}
 			{responseTime && (
-				<>
-					<span aria-hidden="true">/</span>
-					<span
-						className="inline-flex items-center gap-1"
-						title={`Response time: ${responseTime}`}
-					>
-						<Clock3Icon aria-hidden="true" className="size-2.5" />
-						{responseTime}
-					</span>
-				</>
+				<span
+					className="inline-flex items-center gap-1"
+					title={`Response time: ${responseTime}`}
+				>
+					<Clock3Icon aria-hidden="true" className="size-2.5" />
+					{responseTime}
+				</span>
 			)}
 		</div>
 	);
@@ -319,14 +314,11 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 								top: `${((scrubIndex + 0.5) / prompts.length) * 100}%`,
 							}}
 						>
-							<PromptPreviewMeta
-								rank={scrubIndex + 1}
-								total={prompts.length}
-								timing={scrubbed.timing}
-							/>
+							<PromptPreviewRank rank={scrubIndex + 1} total={prompts.length} />
 							<p className="mt-1 line-clamp-3 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.5] text-foreground">
 								{scrubbed.text}
 							</p>
+							<PromptPreviewTiming timing={scrubbed.timing} />
 						</div>
 					)}
 				</div>
@@ -655,14 +647,11 @@ export const ThreadMap = memo(function ThreadMap({
 										sideOffset={12}
 										className="pointer-events-none w-80 rounded-md border-hairline bg-card/95 p-3 shadow-raised backdrop-blur-md"
 									>
-										<PromptPreviewMeta
-											rank={rank}
-											total={prompts.length}
-											timing={prompt.timing}
-										/>
+										<PromptPreviewRank rank={rank} total={prompts.length} />
 										<p className="mt-1.5 line-clamp-6 whitespace-pre-wrap text-[12.5px] font-medium leading-[1.55] text-foreground">
 											{prompt.text}
 										</p>
+										<PromptPreviewTiming timing={prompt.timing} />
 									</HoverCardContent>
 								</HoverCard>
 							);
