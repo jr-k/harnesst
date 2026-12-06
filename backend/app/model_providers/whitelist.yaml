@@ -481,6 +481,24 @@ models:
     supports_tool_search: true
     reasoning_effort_levels: [low, medium, high, xhigh, max]
     reasoning_effort_default: high
+  # Claude Mythos 5.2 is the same model behind Anthropic's verification
+  # programs; only the generally available Fable id is listed.
+  - provider: anthropic
+    model_id: claude-fable-5-2
+    context_window: 1000000
+    display_name: Claude Fable 5.2
+    prices:
+      input: "8e-6"
+      input_cache_read: "2e-7"
+      output: "4e-5"
+      input_cache_creation: "1e-5"
+    chef: Anthropic
+    chef_slug: anthropic
+    multimodal: true
+    supports_structured_output: true
+    supports_tool_search: true
+    reasoning_effort_levels: [low, medium, high, xhigh, max]
+    reasoning_effort_default: high
 
   # --- DeepSeek (native endpoint: json_object only, no schema guarantee) ---
   # The two V4 aliases are retained for pinned threads and currently serve
@@ -652,24 +670,73 @@ models:
     supports_structured_output: true
     reasoning_effort_levels: [low, medium, high]
     reasoning_effort_default: medium
+  # Deprecated 2026-12-01: from 2026-12-15 Google routes it to gemini-4-carbon
+  # at the same rates.
   - provider: google
     model_id: gemini-4-argon
+    context_window: 1048576
     display_name: Gemini 4 Argon
-    # Promotional price through 2026-11-30.
     prices:
-      input: "2e-6"
-      input_cache_read: "1e-7"
-      output: "1e-5"
+      input: "4e-6"
+      input_cache_read: "2e-7"
+      output: "2e-5"
     chef: Google
     chef_slug: google
     multimodal: true
     supports_structured_output: true
     reasoning_effort_levels: [low, medium, high]
+  # Gemini 4 GA lineup (Nov 2026). Thinking cannot be disabled and `minimal`
+  # is rejected; only Neon and Hydrogen accept `xhigh`, which langchain-google
+  # sends as-is because their model profiles list it. Defaults are Google's.
+  - provider: google
+    model_id: gemini-4-carbon
+    context_window: 1048576
+    display_name: Gemini 4 Carbon
+    prices:
+      input: "4e-6"
+      input_cache_read: "2e-7"
+      output: "2e-5"
+    chef: Google
+    chef_slug: google
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [low, medium, high]
+    reasoning_effort_default: medium
+  - provider: google
+    model_id: gemini-4-neon
+    context_window: 1048576
+    display_name: Gemini 4 Neon
+    prices:
+      input: "3e-6"
+      input_cache_read: "1.5e-7"
+      output: "1.5e-5"
+    chef: Google
+    chef_slug: google
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [low, medium, high, xhigh]
+    reasoning_effort_default: high
+  - provider: google
+    model_id: gemini-4-hydrogen
+    context_window: 1048576
+    display_name: Gemini 4 Hydrogen
+    prices:
+      input: "1.5e-6"
+      input_cache_read: "7.5e-8"
+      output: "7.5e-6"
+    chef: Google
+    chef_slug: google
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [low, medium, high, xhigh]
+    reasoning_effort_default: high
 
   # --- Xiaomi (native endpoint) ---
   # SO flags conservative: OpenRouter's listing says the models support
   # structured outputs, but we call Xiaomi's NATIVE endpoint, which is
   # unverified — flip to true only after testing json_schema there.
+  # The V2.5 names stopped working on 2026-10-21; kept so threads pinned to
+  # them report the retirement instead of an unknown model.
   - provider: xiaomi
     model_id: mimo-v2.5-pro
     display_name: MiMo V2.5 Pro
@@ -682,10 +749,37 @@ models:
     chef_slug: xiaomi
     multimodal: false
     supports_structured_output: false
+    is_available: false
   - provider: xiaomi
     model_id: mimo-v2.5
     display_name: MiMo V2.5
     # Via OpenRouter's Xiaomi endpoint listing.
+    prices:
+      input: "1.4e-7"
+      input_cache_read: "2.8e-9"
+      output: "2.8e-7"
+    chef: Xiaomi
+    chef_slug: xiaomi
+    multimodal: true
+    supports_structured_output: false
+    is_available: false
+  # Overseas pay-as-you-go rates.
+  - provider: xiaomi
+    model_id: mimo-v2.6-pro
+    context_window: 1048576
+    display_name: MiMo V2.6 Pro
+    prices:
+      input: "4.35e-7"
+      input_cache_read: "3.6e-9"
+      output: "8.7e-7"
+    chef: Xiaomi
+    chef_slug: xiaomi
+    multimodal: true
+    supports_structured_output: false
+  - provider: xiaomi
+    model_id: mimo-v2.6-flash
+    context_window: 1048576
+    display_name: MiMo V2.6 Flash
     prices:
       input: "1.4e-7"
       input_cache_read: "2.8e-9"
@@ -729,6 +823,21 @@ models:
       input: "4e-6"
       input_cache_read: "2e-7"
       output: "2e-5"
+    chef: Meta
+    chef_slug: meta
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [minimal, low, medium, high, xhigh, max]
+  # Same request body as Muse Spark, Standard mode only.
+  - provider: meta
+    model_id: muse-ember-1.0
+    context_window: 1048576
+    display_name: Muse Ember 1.0
+    # <=200K-input tier; above it 3x input and output.
+    prices:
+      input: "1e-7"
+      input_cache_read: "4e-9"
+      output: "5e-7"
     chef: Meta
     chef_slug: meta
     multimodal: true
@@ -821,6 +930,21 @@ models:
     supports_structured_output: true
     reasoning_effort_levels: [low, high, max]
     reasoning_effort_default: max
+  # First GLM flagship with native vision; same thinking tiers as 5.3.
+  - provider: openrouter
+    model_id: z-ai/glm-5.4
+    context_window: 1048576
+    display_name: GLM 5.4
+    prices:
+      input: "1.4e-6"
+      input_cache_read: "2.6e-7"
+      output: "4.4e-6"
+    chef: Z.ai
+    chef_slug: z-ai
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [low, high, max]
+    reasoning_effort_default: max
 
   # --- Qwen 3.8 via OpenRouter ---
   # The current agent-capable lineup uses low|medium|xhigh, with xhigh as the
@@ -903,6 +1027,39 @@ models:
     supports_structured_output: true
     reasoning_effort_levels: [low, medium, xhigh]
     reasoning_effort_default: xhigh
+
+  # --- Qwen4 via OpenRouter ---
+  # Thinking is optional ("none" turns it off) with low|high|xhigh tiers,
+  # default high.
+  - provider: openrouter
+    model_id: qwen/qwen4-max
+    context_window: 1000000
+    display_name: Qwen4 Max
+    prices:
+      input: "1.425e-6"
+      input_cache_read: "7.125e-8"
+      output: "4.275e-6"
+      input_cache_creation: "1.78125e-6"
+    chef: Qwen
+    chef_slug: qwen
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [none, low, high, xhigh]
+    reasoning_effort_default: high
+  - provider: openrouter
+    model_id: qwen/qwen4-35b-a3b
+    context_window: 1048576
+    display_name: Qwen4 35B A3B
+    prices:
+      input: "6e-8"
+      input_cache_read: "3e-9"
+      output: "3.6e-7"
+    chef: Qwen
+    chef_slug: qwen
+    multimodal: true
+    supports_structured_output: true
+    reasoning_effort_levels: [none, low, high, xhigh]
+    reasoning_effort_default: high
   - provider: openrouter
     model_id: openrouter/auto
     display_name: Auto Router

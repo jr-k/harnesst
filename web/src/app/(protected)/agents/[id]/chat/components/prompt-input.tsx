@@ -1786,6 +1786,21 @@ const ChatPromptInput = ({
 											)
 										)}
 									</div>
+									{isAdmin && !noModelAvailable && (
+										<div className="border-t border-hairline px-3 py-2 sm:px-4 dark:border-white/10">
+											<Link
+												href={MODEL_SETTINGS_HREF}
+												onClick={() => {
+													handleModelSelectorOpenChange(false);
+												}}
+												className="flex items-center gap-3 rounded-lg px-5 py-2.5 text-[13px] font-medium text-meta outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-panel-button dark:focus-visible:bg-white/5"
+											>
+												<CpuIcon className="size-4 shrink-0" />
+												<span className="flex-1">Configure models</span>
+												<ChevronRightIcon className="size-4 shrink-0" />
+											</Link>
+										</div>
+									)}
 								</DialogContent>
 							</Dialog>
 						)}
