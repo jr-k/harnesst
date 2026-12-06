@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.31](https://github.com/jr-k/harnesst/compare/v2026.12.30...v2026.12.31) (2026-12-06)
+
+
+### Features
+
+* **models:** let the instance owner turn API keys or subscriptions off per workspace ([45f6851](https://github.com/jr-k/harnesst/commit/45f6851e2e3d59d5cdc5aef9de9f4574020d9fe6))
+* **models:** start provider panels collapsed on the models and onboarding pages ([45f6851](https://github.com/jr-k/harnesst/commit/45f6851e2e3d59d5cdc5aef9de9f4574020d9fe6))
+
 ## [2026.12.30](https://github.com/jr-k/harnesst/compare/v2026.12.29...v2026.12.30) (2026-12-06)
 
 
