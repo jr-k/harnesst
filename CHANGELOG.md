@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.12.33](https://github.com/jr-k/harnesst/compare/v2026.12.32...v2026.12.33) (2026-12-07)
+
+
+### Features
+
+* **desktop:** browser mode, agents drive an in-app browser beside the chat ([086653d](https://github.com/jr-k/harnesst/commit/086653d6edea1ba0061ed9b239be2ec75a63226d))
+* **desktop:** computers connected to a server join their user's runs ([086653d](https://github.com/jr-k/harnesst/commit/086653d6edea1ba0061ed9b239be2ec75a63226d))
+* **threads:** completion and unread state on conversation tabs, close completed tabs ([086653d](https://github.com/jr-k/harnesst/commit/086653d6edea1ba0061ed9b239be2ec75a63226d))
+
+
+### Bug Fixes
+
+* **agents:** approve a tool by the name the runtime gives it ([086653d](https://github.com/jr-k/harnesst/commit/086653d6edea1ba0061ed9b239be2ec75a63226d))
+
 ## [2026.12.32](https://github.com/jr-k/harnesst/compare/v2026.12.31...v2026.12.32) (2026-12-07)
 
 
