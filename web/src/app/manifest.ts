@@ -72,6 +72,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
 		start_url: "/",
 		scope: "/",
 		display: "standalone",
+		launch_handler: { client_mode: ["navigate-existing", "auto"] },
 		background_color: "#111111",
 		theme_color: "#111111",
 		orientation: "any",

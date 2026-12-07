@@ -83,12 +83,35 @@ self.addEventListener("notificationclick", (event) => {
 					(client) => new URL(client.url).origin === self.location.origin,
 				);
 			if (existing) {
-				const navigated = await existing.navigate(targetUrl);
-				await (navigated ?? existing).focus();
-				return;
+				const focused = (await existing.focus().catch(() => null)) ?? existing;
+				if (await askToOpen(focused, relativeUrl)) return;
+				try {
+					const navigated = await focused.navigate(targetUrl);
+					if (navigated) return;
+				} catch {
+					// navigate() rejects for a client this worker does not control.
+				}
 			}
 			const opened = await self.clients.openWindow(targetUrl);
 			await opened?.focus();
 		})(),
 	);
 });
+
+// A full navigation (navigate / openWindow) can be captured by Chrome into a
+// new installed-app window; the page routes client-side instead and acks.
+// The timeout stays short: openWindow needs the click's window-interaction
+// allowance, which expires a few seconds after the click.
+function askToOpen(client, url) {
+	return new Promise((resolve) => {
+		const channel = new MessageChannel();
+		const timer = setTimeout(() => {
+			resolve(false);
+		}, 800);
+		channel.port1.onmessage = () => {
+			clearTimeout(timer);
+			resolve(true);
+		};
+		client.postMessage({ type: "notification-open", url }, [channel.port2]);
+	});
+}
