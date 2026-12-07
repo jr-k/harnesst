@@ -188,6 +188,7 @@ export interface Agent {
 	webSearchEnabled?: boolean;
 	/** Detail responses only. Applies to runs with a sandbox. */
 	codeModeEnabled?: boolean;
+	browserEnabled?: boolean;
 	toolDiscoveryMode?: ToolDiscoveryMode;
 	/** Detail responses only. Null inherits the workspace default model. */
 	defaultModelId?: string | null;

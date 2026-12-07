@@ -35,6 +35,7 @@ class WorkspacePatch(SQLModel):
     # Instance owner only.
     api_keys_enabled: bool | None = None
     subscriptions_enabled: bool | None = None
+    computers_enabled: bool | None = None
 
     @field_validator("color")
     @classmethod
@@ -58,6 +59,7 @@ class WorkspaceResponse(SQLModel):
     image_revision: UUID | None = None
     api_keys_enabled: bool = True
     subscriptions_enabled: bool = True
+    computers_enabled: bool = True
     role: WorkspaceRole
     created_at: datetime
     updated_at: datetime

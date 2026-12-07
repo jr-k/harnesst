@@ -21,6 +21,7 @@ from app.auth.settings import auth_settings
 from app.auth.supervision.router import router as supervision_router
 from app.auth.tokens.router import router as tokens_router
 from app.background import registry as background_loops
+from app.computers.router import router as computers_router
 from app.database import close_checkpointer_pool
 from app.database_connections.reconciler import DBHubReconciler
 from app.database_connections.router import router as database_connections_router
@@ -379,6 +380,7 @@ app.include_router(user_runs_router)
 app.include_router(auth_router)
 app.include_router(supervision_router)
 app.include_router(tokens_router)
+app.include_router(computers_router)
 app.include_router(artifacts_router)
 app.include_router(artifacts_slides_router)
 app.include_router(mcp_apps_router)

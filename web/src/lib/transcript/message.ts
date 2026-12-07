@@ -169,7 +169,13 @@ export const getToolMetadata = (
   knownServerNames: readonly string[],
 ) => {
   for (const serverName of knownServerNames) {
-    for (const alias of [serverName, sanitizeToolIdentifier(serverName)]) {
+    // The runtime sanitizes `<server>_<tool>` as one string, so a server name
+    // ending in a replaced character keeps its trailing underscores.
+    const prefix = serverName
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .replace(/^_+/, "");
+    for (const alias of [serverName, prefix]) {
+      if (!alias) continue;
       if (toolName === alias || toolName.startsWith(`${alias}_`)) {
         const suffix = toolName.slice(alias.length);
         const name = suffix.startsWith("_") ? suffix.slice(1) : suffix;

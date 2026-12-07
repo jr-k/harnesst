@@ -1,4 +1,5 @@
 import logging
+import re
 from uuid import UUID
 
 from fastapi import Depends
@@ -44,6 +45,22 @@ from app.workspaces.repository import WorkspaceRepository
 
 
 logger = logging.getLogger(__name__)
+
+_INVALID_TOOL_NAME_CHARS = re.compile(r"[^a-zA-Z0-9_-]")
+
+
+def _bound_tool_name(tools: dict[str, ToolStatus], name: str) -> str | None:
+    """The binding key for `name`, which a client may only know in the
+    runtime's sanitized form (invalid characters replaced, edges stripped)."""
+    if name in tools:
+        return name
+
+    def sanitized(value: str) -> str:
+        return _INVALID_TOOL_NAME_CHARS.sub("_", value).strip("_")
+
+    wanted = sanitized(name)
+    matches = [key for key in tools if sanitized(key) == wanted]
+    return matches[0] if len(matches) == 1 else None
 
 
 class AgentMCPServerService(BaseService[AgentMCPServerDB, AgentMCPServerRepository]):
@@ -282,10 +299,11 @@ class AgentMCPServerService(BaseService[AgentMCPServerDB, AgentMCPServerReposito
         if not link:
             raise NotFoundError(self.not_found_message)
         tools = link.tools or {}
-        if tool_name not in tools:
+        bound_name = _bound_tool_name(tools, tool_name)
+        if bound_name is None:
             raise NotFoundError(f"Tool '{tool_name}' is not bound to this agent")
 
-        link.tools = {**tools, tool_name: status}
+        link.tools = {**tools, bound_name: status}
         self.db.add(link)
         await self.db.flush()
         await self.db.refresh(link)

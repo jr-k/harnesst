@@ -15,6 +15,7 @@ describe("settingsTabBarItems", () => {
 			"appearance",
 			"notifications",
 			"keyboard",
+			"computer",
 			"information",
 			"security",
 			"connected-accounts",
@@ -68,7 +69,7 @@ describe("SettingsTabBar", () => {
 
 		const nav = screen.getByRole("navigation", { name: "Profile sections" });
 		const links = within(nav).getAllByRole("link");
-		expect(links).toHaveLength(11);
+		expect(links).toHaveLength(12);
 
 		const current = within(nav).getByRole("link", { name: "Keyboard" });
 		expect(current).toHaveAttribute("aria-current", "page");

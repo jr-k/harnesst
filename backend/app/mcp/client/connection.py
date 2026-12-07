@@ -49,7 +49,11 @@ import anyio
 import httpx2
 from fastmcp.client import Client
 from fastmcp.client.transports import FastMCPTransport, StreamableHttpTransport
-from fastmcp.client.transports.base import SessionKwargs, TransportOptions
+from fastmcp.client.transports.base import (
+    ClientTransport,
+    SessionKwargs,
+    TransportOptions,
+)
 from mcp import ClientSession
 from mcp.client import advertise
 from mcp.client.streamable_http import streamable_http_client
@@ -108,7 +112,8 @@ class ConnectionSpec:
 
     ``server`` is set instead for a server of this very process (the desktop
     built-ins): it is reached in memory, as ``identity``, and ``url`` is only
-    a label.
+    a label. ``transport`` is set for a server reached another way (a
+    computer connected from the desktop app), ``url`` again only a label.
     """
 
     url: str
@@ -117,6 +122,7 @@ class ConnectionSpec:
     quirks: tuple[MCPCompatibilityQuirk, ...] = ()
     server: MCPServer | None = None
     identity: AccessToken | None = None
+    transport: ClientTransport | None = None
 
 
 def _matching_transport_quirks(
@@ -390,6 +396,12 @@ def build_client(spec: ConnectionSpec, *, terminate_on_close: bool = True) -> Cl
     Connect it with ``async with client:`` — reentrant, so a tool bound to it
     can enter it again while a longer-lived context already holds the session.
     """
+    if spec.transport is not None:
+        relayed: Client[Any] = RecoveringClient(spec.transport, client_info=CLIENT_INFO)
+        relayed._transport_options = TransportOptions(
+            session_class=LenientClientSession
+        )
+        return relayed
     if spec.server is not None:
         client: Client[Any] = RecoveringClient(
             FastMCPTransport(spec.server), client_info=CLIENT_INFO

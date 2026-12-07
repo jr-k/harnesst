@@ -13,6 +13,8 @@ import {
 	session,
 	shell,
 } from "electron";
+import { browserHost } from "./browser";
+import { ComputerBridge } from "./computer";
 import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./config";
 import { requestLocalNetworkAccess } from "./local-network";
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
@@ -39,6 +41,7 @@ type LauncherState =
 let launcher: BrowserWindow | null = null;
 let appWindow: BrowserWindow | null = null;
 let stack: LocalStack | null = null;
+let computer: ComputerBridge | null = null;
 let appOrigin: string | null = null;
 let state: LauncherState = { view: "choose" };
 let quitting = false;
@@ -153,6 +156,7 @@ function createAppWindow(mode: Mode): BrowserWindow {
 		if (appWindow === win) appWindow = null;
 	});
 	appWindow = win;
+	browserHost.setWindow(win);
 	return win;
 }
 
@@ -247,6 +251,9 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 	setState({ view: "updating", version, step: local ? "server" : "install", local, reopens: true });
 	const running = stack;
 	stack = null;
+	const bridge = computer;
+	computer = null;
+	await bridge?.stop();
 	await running?.stop((step) => setState({ view: "updating", version, step, local, reopens: true }));
 	setState({ view: "updating", version, step: "install", local, reopens: true });
 	// The installer runs once the app has quit, with no window of its own.
@@ -278,9 +285,24 @@ async function restoreLocalSession(win: BrowserWindow, url: string): Promise<voi
 }
 
 async function stopLocal(): Promise<void> {
+	browserHost.closeAll();
 	const running = stack;
 	stack = null;
-	await running?.stop();
+	const bridge = computer;
+	computer = null;
+	await Promise.all([running?.stop(), bridge?.stop()]);
+}
+
+/** Offer this computer to the remote server's runs, once the user is signed in there. */
+function connectComputer(win: BrowserWindow, serverUrl: string): void {
+	const bridge = new ComputerBridge(serverUrl, win.webContents.session);
+	computer = bridge;
+	const ensure = () => {
+		if (computer === bridge) bridge.ensure();
+	};
+	win.webContents.on("did-navigate", ensure);
+	win.webContents.on("did-navigate-in-page", ensure);
+	ensure();
 }
 
 async function fail(mode: Mode, reason: string): Promise<void> {
@@ -335,6 +357,7 @@ async function launchRemote(serverUrl: string): Promise<void> {
 	try {
 		await win.loadURL(serverUrl);
 		showAppWindow(win);
+		connectComputer(win, serverUrl);
 	} catch (error) {
 		await fail("remote", message(error));
 	}
@@ -364,6 +387,18 @@ async function chooseMode(): Promise<void> {
 
 function fromLauncher(event: IpcMainInvokeEvent): boolean {
 	return event.senderFrame?.url.startsWith("file://") === true;
+}
+
+/** The app page itself, local or remote: its main frame, on the app's origin. */
+function fromAppPage(event: IpcMainInvokeEvent): boolean {
+	const frame = event.senderFrame;
+	if (!appWindow || event.sender !== appWindow.webContents || !appOrigin || !frame) return false;
+	if (frame !== event.sender.mainFrame) return false;
+	try {
+		return new URL(frame.url).origin === appOrigin;
+	} catch {
+		return false;
+	}
 }
 
 function registerLauncherIpc(): void {
@@ -509,6 +544,7 @@ if (!app.requestSingleInstanceLock()) {
 			callback(false);
 		});
 		registerLauncherIpc();
+		await browserHost.start(fromAppPage);
 		buildMenu();
 		const installing = await pendingInstall();
 		if (installing) {

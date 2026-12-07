@@ -123,6 +123,7 @@ async def get_threads(
     sort: ThreadSort | None = None,
     direction: SortDirection = "asc",
     include_api: bool = False,
+    ids: list[UUID] | None = Query(default=None, max_length=200),
     current_user: UserDB = Depends(get_current_user),
     service: ThreadService = Depends(get_thread_service),
 ) -> Page[ThreadResponse]:
@@ -130,6 +131,7 @@ async def get_threads(
         current_user.id,
         page,
         query=q,
+        thread_ids=ids,
         project_id=project_id,
         folder_id=folder_id,
         placement=placement,

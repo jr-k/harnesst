@@ -17,6 +17,7 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Globe,
   Loader2,
   X,
 } from "lucide-react";
@@ -44,6 +45,8 @@ import {
 } from "@/lib/api/resources/artifacts";
 import { getAuthProviders } from "@/lib/api/resources/auth";
 import type { Artifact } from "@/lib/api/resources/artifacts";
+import { useConversationBrowser } from "@/hooks/use-conversation-browser";
+import { BrowserPanel } from "./browser-panel";
 
 // MCP apps are thread outputs too: inline by default, and while one is open in
 // the panel (the MCP Apps `fullscreen` display mode) its inline spot is a card.
@@ -56,13 +59,24 @@ const ArtifactContext = createContext<{
   openApp: (toolCallId: string) => void;
   registerApp: (toolCallId: string, app: SlotApp) => void;
   unregisterApp: (toolCallId: string) => void;
+  /** The desktop app's browser for this thread is open. */
+  browserAvailable: boolean;
+  openBrowser: () => void;
 }>({
   items: [],
   open: () => {},
   openApp: () => {},
   registerApp: () => {},
   unregisterApp: () => {},
+  browserAvailable: false,
+  openBrowser: () => {},
 });
+
+/** Show the thread's browser in the panel, when the desktop app has one open. */
+export function useBrowserPanel(): { available: boolean; open: () => void } {
+  const { browserAvailable, openBrowser } = useContext(ArtifactContext);
+  return { available: browserAvailable, open: openBrowser };
+}
 
 type Entry =
   | { kind: "file"; key: string; toolCallId: string; item: Artifact }
@@ -640,6 +654,12 @@ export function ArtifactWorkspace({
   // Set when the user chose what the panel shows: auto-open never replaces it.
   const userPicked = useRef(false);
   const [listOpen, setListOpen] = useState(false);
+  const browser = useConversationBrowser(threadId);
+  const [browserOpen, setBrowserOpen] = useState(false);
+  // Hidden by the user: the agent's next steps do not bring it back, only
+  // its asking for the user's turn does.
+  const browserDismissed = useRef(false);
+  const lastHandOver = useRef<string | null>(null);
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
   // Artifact id → sha256: an agent update in place shows like a new file.
@@ -651,13 +671,22 @@ export function ArtifactWorkspace({
     userPicked.current = true;
     setListOpen(false);
     setOpenAppId(undefined);
+    setBrowserOpen(false);
     setSelected(item);
   }, []);
   const openApp = useCallback((toolCallId: string) => {
     userPicked.current = true;
     setListOpen(false);
     setSelected(undefined);
+    setBrowserOpen(false);
     setOpenAppId(toolCallId);
+  }, []);
+  const openBrowser = useCallback(() => {
+    browserDismissed.current = false;
+    setListOpen(false);
+    setSelected(undefined);
+    setOpenAppId(undefined);
+    setBrowserOpen(true);
   }, []);
   const registerApp = useCallback((toolCallId: string, app: SlotApp) => {
     setApps((prev) => {
@@ -677,16 +706,42 @@ export function ArtifactWorkspace({
   }, []);
   const close = () => {
     userPicked.current = false;
+    if (browserOpen) browserDismissed.current = true;
     setListOpen(false);
     setSelected(undefined);
     setOpenAppId(undefined);
+    setBrowserOpen(false);
   };
   // From the list: keeps `listOpen`, so the header offers a way back.
   const pick = (entry: Entry) => {
     userPicked.current = true;
+    setBrowserOpen(false);
     setSelected(entry.kind === "file" ? entry.item : undefined);
     setOpenAppId(entry.kind === "app" ? entry.key : undefined);
   };
+  const showingBrowser = browserOpen && browser !== null;
+  const panelBusy = selected !== undefined || openAppId !== undefined || listOpen;
+  // The browser comes forward when the agent starts using it and the panel
+  // shows nothing else, and whenever the agent hands the user their turn.
+  useEffect(() => {
+    if (!browser) {
+      lastHandOver.current = null;
+      setBrowserOpen(false);
+      return;
+    }
+    const asking =
+      browser.handOver !== null && browser.handOver !== lastHandOver.current;
+    lastHandOver.current = browser.handOver;
+    if (asking || (browser.busy && !browserDismissed.current && !panelBusy)) {
+      if (asking) {
+        setListOpen(false);
+        setSelected(undefined);
+        setOpenAppId(undefined);
+      }
+      browserDismissed.current = false;
+      setBrowserOpen(true);
+    }
+  }, [browser, panelBusy]);
   useEffect(() => {
     const controller = new AbortController();
     let fetching = false;
@@ -783,6 +838,8 @@ export function ArtifactWorkspace({
         openApp,
         registerApp,
         unregisterApp,
+        browserAvailable: browser !== null,
+        openBrowser,
       }}
     >
       {/* Side by side only once both minimums fit (MIN_PANEL + MIN_CHAT); overlay below. */}
@@ -791,6 +848,35 @@ export function ArtifactWorkspace({
         className="@container/ws relative flex h-full min-w-0"
       >
         <div className="relative flex min-w-0 flex-1 flex-col">
+          {browser && (
+            <ChatHeaderActions>
+              <HeaderTip
+                label="Browser"
+                hint={
+                  browser.handOver
+                    ? "The agent is waiting for you"
+                    : "The agent's browser for this thread"
+                }
+              >
+                <button
+                  type="button"
+                  aria-label="Browser"
+                  aria-pressed={showingBrowser}
+                  onClick={() => {
+                    if (showingBrowser) close();
+                    else openBrowser();
+                  }}
+                  className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
+                >
+                  {browser.busy ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Globe className="size-3.5" />
+                  )}
+                </button>
+              </HeaderTip>
+            </ChatHeaderActions>
+          )}
           {(entries.length > 0 || error) && (
             <ChatHeaderActions>
               {/* A failed poll keeps already-loaded files reachable; the next
@@ -821,6 +907,7 @@ export function ArtifactWorkspace({
                       userPicked.current = !showing;
                       setSelected(undefined);
                       setOpenAppId(undefined);
+                      setBrowserOpen(false);
                       setListOpen(!showing);
                     }}
                     className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
@@ -836,7 +923,7 @@ export function ArtifactWorkspace({
           )}
           <div className="min-h-0 flex-1">{children}</div>
         </div>
-        {(selected || app || listOpen) && (
+        {(selected || app || listOpen || showingBrowser) && (
           <aside
             aria-label="Artifact viewer"
             style={
@@ -849,7 +936,9 @@ export function ArtifactWorkspace({
               width={width}
               onResize={setWidth}
             />
-            {selected || app ? (
+            {showingBrowser ? (
+              <BrowserPanel state={browser} onClose={close} />
+            ) : selected || app ? (
               <>
                 <header className="flex items-center gap-2.5 border-b border-hairline py-3 pl-3 pr-3">
                   {listOpen ? (

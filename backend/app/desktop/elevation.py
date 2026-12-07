@@ -3,7 +3,9 @@
 A command that calls `sudo` asks the user first, in the conversation: approve
 once, always approve, or deny. The answer recorded in the conversation is a
 decision only; the password reaches this process through the desktop API
-instead, saved encrypted on the user or held in memory for one command.
+instead, saved encrypted on the user or held in memory for one command. A
+computer connected to a server keeps it on the computer instead
+(`app.computers.bridge`, through `use_settings_source`).
 Always approve with a saved password skips the question, and then lets any
 command use sudo.
 
@@ -25,22 +27,18 @@ import shlex
 import shutil
 import tempfile
 import time
-from collections.abc import Iterator
+from collections.abc import Awaitable, Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 from uuid import UUID
 
-from cryptography.fernet import InvalidToken
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.mcpserver import Elicit
 from pydantic import BaseModel, Field
 
-from app.database import AsyncSessionLocal
 from app.exceptions import DomainValidationError
-from app.users.repository import UserRepository
-from app.utils.encryption import decrypt_value
 
 
 logger = logging.getLogger(__name__)
@@ -79,10 +77,12 @@ class SudoAccess(Enum):
 
 
 @dataclass(frozen=True)
-class _SudoSettings:
+class SudoSettings:
     password: str | None
     auto_approve: bool
 
+
+type SudoSettingsSource = Callable[[UUID | None], Awaitable[SudoSettings]]
 
 _one_time: dict[UUID, tuple[str, float]] = {}
 
@@ -150,22 +150,41 @@ def _caller_id() -> UUID | None:
     return UUID(access_token.subject)
 
 
-async def _settings(user_id: UUID | None) -> _SudoSettings:
+async def _database_settings(user_id: UUID | None) -> SudoSettings:
+    """The desktop app's own backend: saved encrypted on the user."""
+    from cryptography.fernet import InvalidToken
+
+    from app.database import AsyncSessionLocal
+    from app.users.repository import UserRepository
+    from app.utils.encryption import decrypt_value
+
     if user_id is None:
-        return _SudoSettings(password=None, auto_approve=False)
+        return SudoSettings(password=None, auto_approve=False)
     async with AsyncSessionLocal() as db:
         user = await UserRepository(db).get(user_id)
     if user is None:
-        return _SudoSettings(password=None, auto_approve=False)
+        return SudoSettings(password=None, auto_approve=False)
     password = None
     if user.computer_sudo_password_encrypted:
         try:
             password = decrypt_value(user.computer_sudo_password_encrypted)
         except InvalidToken:
             logger.warning("The saved sudo password can no longer be decrypted")
-    return _SudoSettings(
-        password=password, auto_approve=user.auto_approve_computer_sudo
-    )
+    return SudoSettings(password=password, auto_approve=user.auto_approve_computer_sudo)
+
+
+_settings_source: SudoSettingsSource = _database_settings
+
+
+def use_settings_source(source: SudoSettingsSource) -> None:
+    """Read the saved password elsewhere: a computer connected to a server
+    keeps it on the computer (`app.computers.bridge`)."""
+    global _settings_source
+    _settings_source = source
+
+
+async def _settings(user_id: UUID | None) -> SudoSettings:
+    return await _settings_source(user_id)
 
 
 async def resolve_sudo_access(command: str) -> SudoAccess | Elicit[SudoApproval]:

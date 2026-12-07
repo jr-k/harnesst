@@ -26,6 +26,8 @@ class WorkspaceDB(BaseDBModel, table=True):
     # Turning a mode off keeps its credentials stored, only unused.
     api_keys_enabled: bool = Field(default=True, nullable=False)
     subscriptions_enabled: bool = Field(default=True, nullable=False)
+    # Computers connected from the desktop app join their owner's runs.
+    computers_enabled: bool = Field(default=True, nullable=False)
 
 
 class WorkspaceImageDB(BaseDBModel, table=True):

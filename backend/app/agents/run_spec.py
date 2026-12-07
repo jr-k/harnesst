@@ -56,6 +56,7 @@ class AgentSpec:
     sandbox: SandboxSpec | None
     web_search_enabled: bool = False
     code_mode_enabled: bool = False
+    browser_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = None
     default_reasoning_effort: str | None = None

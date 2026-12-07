@@ -67,7 +67,7 @@ class WorkspaceService(BaseService[WorkspaceDB, WorkspaceRepository]):
         await self.require_admin(workspace_id, user.id)
         workspace = await self.get_or_404(workspace_id)
         update_data = data.model_dump(exclude_unset=True)
-        for mode in ("api_keys_enabled", "subscriptions_enabled"):
+        for mode in ("api_keys_enabled", "subscriptions_enabled", "computers_enabled"):
             if update_data.get(mode, False) is None:
                 del update_data[mode]
         if {"api_keys_enabled", "subscriptions_enabled"} & update_data.keys():

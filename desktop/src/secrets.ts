@@ -24,40 +24,46 @@ interface SecretsFile {
 
 const secretsFile = path.join(dataDir, "secrets.json");
 
-function token(): string {
+export function token(): string {
 	return crypto.randomBytes(32).toString("base64url");
 }
 
-async function save(secrets: LocalSecrets): Promise<void> {
-	const json = JSON.stringify(secrets);
+/** Write `value` as JSON to `file`, encrypted with the OS keychain when available. */
+export async function writeSealed(file: string, value: unknown): Promise<void> {
+	const json = JSON.stringify(value);
 	const isProtected = await safeStorage.isAsyncEncryptionAvailable();
 	const data = isProtected ? await safeStorage.encryptStringAsync(json) : Buffer.from(json, "utf8");
-	const file: SecretsFile = { version: 1, protected: isProtected, data: data.toString("base64") };
-	fs.mkdirSync(dataDir, { recursive: true });
-	fs.writeFileSync(secretsFile, JSON.stringify(file), { mode: 0o600 });
+	const sealed: SecretsFile = { version: 1, protected: isProtected, data: data.toString("base64") };
+	fs.mkdirSync(path.dirname(file), { recursive: true });
+	fs.writeFileSync(file, JSON.stringify(sealed), { mode: 0o600 });
 }
 
-export async function loadSecrets(): Promise<LocalSecrets> {
-	if (!fs.existsSync(secretsFile)) {
-		const secrets: LocalSecrets = {
-			jwtSecret: token(),
-			encryptionSalt: token(),
-			databasePassword: token(),
-		};
-		await save(secrets);
-		return secrets;
-	}
-	const file = JSON.parse(fs.readFileSync(secretsFile, "utf8")) as SecretsFile;
-	const raw = Buffer.from(file.data, "base64");
-	if (!file.protected) return JSON.parse(raw.toString("utf8")) as LocalSecrets;
+/** What `writeSealed` wrote, or null when there is no such file. */
+export async function readSealed<T>(file: string): Promise<T | null> {
+	if (!fs.existsSync(file)) return null;
+	const sealed = JSON.parse(fs.readFileSync(file, "utf8")) as SecretsFile;
+	const raw = Buffer.from(sealed.data, "base64");
+	if (!sealed.protected) return JSON.parse(raw.toString("utf8")) as T;
 	if (!(await safeStorage.isAsyncEncryptionAvailable())) {
 		throw new Error(
 			"The system keychain is unavailable, so Harnesst cannot read its encryption keys. Unlock or restore the keychain, then restart Harnesst.",
 		);
 	}
 	const { result, shouldReEncrypt } = await safeStorage.decryptStringAsync(raw);
-	const secrets = JSON.parse(result) as LocalSecrets;
-	if (shouldReEncrypt) await save(secrets);
+	const value = JSON.parse(result) as T;
+	if (shouldReEncrypt) await writeSealed(file, value);
+	return value;
+}
+
+export async function loadSecrets(): Promise<LocalSecrets> {
+	const saved = await readSealed<LocalSecrets>(secretsFile);
+	if (saved) return saved;
+	const secrets: LocalSecrets = {
+		jwtSecret: token(),
+		encryptionSalt: token(),
+		databasePassword: token(),
+	};
+	await writeSealed(secretsFile, secrets);
 	return secrets;
 }
 
