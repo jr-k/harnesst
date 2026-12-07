@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.34](https://github.com/jr-k/harnesst/compare/v2026.12.33...v2026.12.34) (2026-12-07)
+
+
+### Bug Fixes
+
+* **web:** open a notification in the app window already open ([#501](https://github.com/jr-k/harnesst/issues/501)) ([6161d0e](https://github.com/jr-k/harnesst/commit/6161d0efe3dd603817a37006086c7973df053a73))
+
 ## [2026.12.33](https://github.com/jr-k/harnesst/compare/v2026.12.32...v2026.12.33) (2026-12-07)
 
 
