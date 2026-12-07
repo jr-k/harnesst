@@ -117,6 +117,12 @@ class AgentBase(SQLModel):
         default=False,
         sa_column=Column(Boolean, nullable=False, server_default="false"),
     )
+    # Only takes effect on a run that has a sandbox: its MCP tools that need
+    # no approval become programs there (`app/runtime/code_mode`).
+    code_mode_enabled: bool = Field(
+        default=False,
+        sa_column=Column(Boolean, nullable=False, server_default="false"),
+    )
     tool_discovery_mode: ToolDiscoveryMode = Field(
         default=ToolDiscoveryMode.lazy,
         sa_column=Column(

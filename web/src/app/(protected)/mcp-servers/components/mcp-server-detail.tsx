@@ -19,7 +19,7 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import { groupOptions } from "@/lib/groups";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useEditorSplit } from "@/hooks/use-editor-split";
 import { cn } from "@/lib/utils";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useUserStore } from "@/stores/user-store";
@@ -226,7 +226,7 @@ export default function MCPServerDetail({
 	const [mobileTab, setMobileTab] = useState<"configuration" | "more">(
 		"configuration",
 	);
-	const isMobile = useIsMobile();
+	const [editorRef, split] = useEditorSplit();
 	// ?edit=1 must not expose the editor to non-admins — the backend would
 	// 403 the save, but the destructive controls shouldn't render at all.
 	const editing = isEditing && isAdmin && managedDatabaseHref === null;
@@ -801,7 +801,10 @@ export default function MCPServerDetail({
 	);
 
 	return (
-		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
+		<div
+			ref={editorRef}
+			className="@container/editor flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300"
+		>
 			<SubpageHeader
 				trail={[
 					{ label: "workspace" },
@@ -880,9 +883,9 @@ export default function MCPServerDetail({
 				)}
 			</SubpageHeader>
 
-			<div className="flex min-h-0 flex-1 flex-col md:flex-row">
+			<div className="flex min-h-0 flex-1 flex-col @4xl/editor:flex-row">
 				{/* Left panel — identity + configuration */}
-				<div className="min-w-0 overflow-y-auto border-b border-border bg-background p-7 pb-11 md:flex-[1.05] md:border-b-0 md:border-r [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				<div className="@container min-h-0 min-w-0 flex-1 overflow-y-auto bg-background px-4 pt-6 pb-11 @xl/editor:p-7 @xl/editor:pb-11 @4xl/editor:flex-[1.05] @4xl/editor:border-r @4xl/editor:border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					<div className="flex items-center gap-4">
 						<ServerIconTile
 							iconUrl={editing ? form.iconUrl || null : server.iconUrl}
@@ -921,12 +924,12 @@ export default function MCPServerDetail({
 						]}
 						value={mobileTab}
 						onChange={setMobileTab}
-						className="mt-6 border-b border-border md:hidden"
+						className="mt-6 border-b border-border @4xl/editor:hidden"
 					/>
 
 					<div
 						className={cn(
-							mobileTab === "more" && "hidden md:block",
+							mobileTab === "more" && "hidden @4xl/editor:block",
 						)}
 					>
 					{submitError && (
@@ -1370,7 +1373,7 @@ export default function MCPServerDetail({
 									</div>
 									{hasStoredSecret &&
 										(resetOauthCredentials ? (
-											<div className="flex flex-col gap-3 rounded-lg border border-destructive/25 bg-destructive/5 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
+											<div className="flex flex-col gap-3 rounded-lg border border-destructive/25 bg-destructive/5 px-3.5 py-3 @md:flex-row @md:items-center @md:justify-between">
 												<p className="text-[12.5px] leading-[1.5] text-destructive">
 													Saving will remove the stored Client ID and secret,
 													clear existing OAuth connections, and enable Dynamic
@@ -1606,7 +1609,7 @@ export default function MCPServerDetail({
 					)}
 					{!editing && <MCPServerUsedBy serverId={server.id} />}
 					</div>
-					{isMobile && mobileTab === "more" && (
+					{!split && mobileTab === "more" && (
 						<div className="flex min-w-0 flex-col pt-5">
 							{secondaryPanel}
 						</div>
@@ -1614,8 +1617,8 @@ export default function MCPServerDetail({
 				</div>
 
 				{/* Right panel — tools while editing, connections otherwise */}
-				{!isMobile && (
-					<div className="hidden min-w-0 flex-1 flex-col overflow-hidden bg-sidebar p-7 md:flex dark:bg-white/[0.02]">
+				{split && (
+					<div className="hidden min-w-0 flex-1 flex-col overflow-hidden bg-sidebar p-7 @4xl/editor:flex dark:bg-white/[0.02]">
 						{secondaryPanel}
 					</div>
 				)}

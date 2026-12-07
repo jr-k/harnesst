@@ -38,7 +38,7 @@ import { SkillDeleteDescription } from "./skill-delete-description";
 import type { ResourceVisibility } from "@/types/visibility";
 import { cn } from "@/lib/utils";
 import { useSkillsStore } from "@/stores/skills-store";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useEditorSplit } from "@/hooks/use-editor-split";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
 import {
 	countScripts,
@@ -228,7 +228,7 @@ export default function SkillEditor({
 	const [isSaving, setIsSaving] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [mobileTab, setMobileTab] = useState<SkillEditorTab>(initialTab);
-	const isMobile = useIsMobile();
+	const [editorRef, split] = useEditorSplit();
 
 	const isDirty =
 		!readOnly &&
@@ -349,7 +349,10 @@ export default function SkillEditor({
 	);
 
 	return (
-		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
+		<div
+			ref={editorRef}
+			className="@container/editor flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300"
+		>
 			<SubpageHeader
 				trail={[
 					{ label: "workspace" },
@@ -447,14 +450,19 @@ export default function SkillEditor({
 				</>
 			)}
 
-			<div className="flex min-h-0 flex-1 flex-col md:flex-row">
+			<div className="flex min-h-0 flex-1 flex-col @4xl/editor:flex-row">
 				{/* Left: definition */}
-				<div className="flex min-w-0 flex-col overflow-y-auto border-b border-border bg-background p-7 md:flex-[1.05] md:border-b-0 md:border-r [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-					<div className="flex min-w-0 items-start gap-4">
+				<div className="@container flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-background px-4 py-6 @xl/editor:p-7 @4xl/editor:flex-[1.05] @4xl/editor:border-r @4xl/editor:border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+					<div
+						className={cn(
+							"flex min-w-0 items-start gap-4",
+							!(readOnly || sourced || locked) && "flex-col @sm:flex-row",
+						)}
+					>
 						<div
 							className={cn(
 								"shrink-0",
-								!(readOnly || sourced || locked) && "mt-[22px]",
+								!(readOnly || sourced || locked) && "@sm:mt-[22px]",
 							)}
 						>
 							<EmojiPickerPopover
@@ -588,7 +596,7 @@ export default function SkillEditor({
 								)}
 							</div>
 						) : (
-							<div className="flex min-w-0 flex-1 flex-col gap-4">
+							<div className="flex w-full min-w-0 flex-1 flex-col gap-4">
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
 										Name
@@ -725,12 +733,12 @@ export default function SkillEditor({
 							setMobileTab(key);
 							onTabChange?.(key);
 						}}
-						className="mt-6 border-b border-border md:hidden"
+						className="mt-6 border-b border-border @4xl/editor:hidden"
 					/>
 
-					{(!isMobile || mobileTab === "instructions") && (
+					{(split || mobileTab === "instructions") && (
 						<>
-							<div className="mt-6 hidden min-h-[24px] shrink-0 items-center justify-between border-b border-border pb-2 md:flex">
+							<div className="mt-6 hidden min-h-[24px] shrink-0 items-center justify-between border-b border-border pb-2 @4xl/editor:flex">
 								<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
 									Instructions
 								</span>
@@ -761,7 +769,7 @@ export default function SkillEditor({
 							</div>
 						</>
 					)}
-					{isMobile && mobileTab === "more" && (
+					{!split && mobileTab === "more" && (
 						<div className="flex min-w-0 flex-col pt-4">
 							{secondaryPanel}
 						</div>
@@ -769,8 +777,8 @@ export default function SkillEditor({
 				</div>
 
 				{/* Right: files (sourced skills only) + where it's used */}
-				{!isMobile && (
-					<div className="hidden min-w-0 flex-col overflow-y-auto bg-sidebar p-7 md:flex md:flex-1 dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				{split && (
+					<div className="hidden min-w-0 flex-col overflow-y-auto bg-sidebar p-7 @4xl/editor:flex @4xl/editor:flex-1 dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 						{secondaryPanel}
 					</div>
 				)}

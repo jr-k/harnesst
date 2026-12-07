@@ -63,6 +63,7 @@ from app.redis_client import close_redis, get_redis
 from app.redis_snapshot import RedisSnapshot
 from app.runtime.api.protocol_router import router as protocol_router
 from app.runtime.api.runs_router import router as runs_router, user_runs_router
+from app.runtime.code_mode.router import router as code_mode_router
 from app.runtime.runs.delivery import (
     compose_delivery_factories,
     compose_runtime_tool_factories,
@@ -373,6 +374,7 @@ app.include_router(whatsapp_settings_router)
 app.include_router(appearance_router)
 app.include_router(protocol_router)
 app.include_router(runs_router)
+app.include_router(code_mode_router)
 app.include_router(user_runs_router)
 app.include_router(auth_router)
 app.include_router(supervision_router)

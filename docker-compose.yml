@@ -111,6 +111,10 @@ services:
       # OpenSandbox lifetime in minutes. Zero disables automatic expiration.
       OPEN_SANDBOX_TTL_MINUTES: ${OPEN_SANDBOX_TTL_MINUTES:-30}
       AGENT_RECURSION_LIMIT: ${AGENT_RECURSION_LIMIT:-100}
+      # Backend API base URL as seen from inside a sandbox, for code mode.
+      # Empty uses FRONTEND_URL/api/backend; local OpenSandbox containers
+      # need http://host.docker.internal:8000.
+      CODE_MODE_CALLBACK_URL: ${CODE_MODE_CALLBACK_URL:-}
       ARTIFACT_BUCKET: ${ARTIFACT_BUCKET:-}
       ARTIFACT_LOCAL_PATH: /var/lib/harnesst/artifacts
       ARTIFACT_S3_ENDPOINT_URL: ${ARTIFACT_S3_ENDPOINT_URL:-}

@@ -33,6 +33,7 @@ export interface AgentWrite {
 	color: string | null;
 	visibility: ResourceVisibility;
 	webSearchEnabled?: boolean;
+	codeModeEnabled?: boolean;
 	toolDiscoveryMode?: ToolDiscoveryMode;
 	defaultModelId?: string | null;
 	defaultReasoningEffort?: string | null;

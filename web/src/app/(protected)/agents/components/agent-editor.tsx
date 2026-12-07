@@ -37,10 +37,15 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { groupOptions } from "@/lib/groups";
 import { effortLabel } from "@/lib/reasoning-effort";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useEditorSplit } from "@/hooks/use-editor-split";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as langfuseApi from "@/lib/api/resources/langfuse";
@@ -132,7 +137,7 @@ export default function AgentEditor({
 	const user = useUserStore((state) => state.user);
 	const isAdmin = user?.role === "admin";
 	const librarySkills = useSkillsStore((state) => state.skills);
-	const isMobile = useIsMobile();
+	const [editorRef, split] = useEditorSplit();
 
 	const canManageAgent =
 		agent?.currentUserPermission === "owner" ||
@@ -322,7 +327,7 @@ export default function AgentEditor({
 		...(agent && canManageAgent && !isDesktop
 			? [{ key: "permissions" as const, label: "Permissions" }]
 			: []),
-		...(isMobile ? [{ key: "more" as const, label: "More" }] : []),
+		...(split ? [] : [{ key: "more" as const, label: "More" }]),
 	];
 	const activeTab = tabs.some((candidate) => candidate.key === tab)
 		? tab
@@ -692,7 +697,10 @@ export default function AgentEditor({
 	);
 
 	return (
-		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
+		<div
+			ref={editorRef}
+			className="@container/editor flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300"
+		>
 			{scopePlanDialog}
 			{/* Header bar */}
 			<header className="flex h-[52px] shrink-0 items-center gap-3 border-b border-border pl-14 pr-4 md:px-7">
@@ -717,7 +725,7 @@ export default function AgentEditor({
 							id={agent.id}
 							title={agent.name}
 							variant="header"
-							className="hidden lg:flex"
+							className="hidden @5xl/editor:flex"
 						/>
 					)}
 					{agent && canSetDefaultAgent && (
@@ -743,7 +751,7 @@ export default function AgentEditor({
 								className="size-3.5"
 								fill={agent.isDefault ? "currentColor" : "none"}
 							/>
-							<span className="hidden lg:inline">
+							<span className="hidden whitespace-nowrap @5xl/editor:inline">
 								{isSettingDefault
 									? agent.isDefault
 										? "Removing…"
@@ -758,10 +766,11 @@ export default function AgentEditor({
 						<Link
 							href={`/agents/${agent.id}/chat`}
 							title="Opens the real chat with the last saved configuration"
-							className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20"
+							aria-label="Test in chat"
+							className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20 @2xl/editor:px-4"
 						>
 							<Play className="size-3" fill="currentColor" />
-							Test in chat
+							<span className="hidden @2xl/editor:inline">Test in chat</span>
 						</Link>
 					)}
 					{readOnly && onEdit && agent && (
@@ -781,7 +790,7 @@ export default function AgentEditor({
 							onClick={() => {
 								void handleDiscard();
 							}}
-								className="cursor-pointer rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50"
+								className="cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50"
 							>
 								{agent ? "Discard" : "Cancel"}
 							</button>
@@ -791,7 +800,7 @@ export default function AgentEditor({
 								onClick={() => {
 									void handleSave();
 								}}
-								className="cursor-pointer rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+								className="cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
 							>
 								{isSaving
 									? "Saving…"
@@ -832,22 +841,24 @@ export default function AgentEditor({
 			</header>
 
 			{error && (
-				<div className="mx-7 mt-4 shrink-0 rounded-md bg-destructive/10 px-4 py-2.5 text-[13px] text-destructive">
+				<div className="mx-4 mt-4 shrink-0 rounded-md @xl/editor:mx-7 bg-destructive/10 px-4 py-2.5 text-[13px] text-destructive">
 					{error}
 				</div>
 			)}
 
 			{/* Two panels: definition left, capabilities right */}
-			<div className="flex min-h-0 flex-1 flex-col md:flex-row">
+			<div className="flex min-h-0 flex-1 flex-col @4xl/editor:flex-row">
 				{/* Left: identity + tabs */}
-				<div className="flex min-w-0 flex-col overflow-y-auto border-b border-border bg-background p-7 md:flex-[1.05] md:border-b-0 md:border-r [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				<div className="@container flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-background px-4 py-6 @xl/editor:p-7 @4xl/editor:flex-[1.05] @4xl/editor:border-r @4xl/editor:border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					<div
 						className={cn(
 							"flex gap-3.5",
-							readOnly ? "items-center" : "items-start",
+							readOnly
+								? "items-center"
+								: "flex-col items-start @sm:flex-row",
 						)}
 					>
-						<div className={cn("shrink-0", !readOnly && "mt-[22px]")}>
+						<div className={cn("shrink-0", !readOnly && "@sm:mt-[22px]")}>
 							<AgentIdentityPopover
 								open={showEmojiPicker}
 								onOpenChange={setShowEmojiPicker}
@@ -935,7 +946,7 @@ export default function AgentEditor({
 								/>
 							</div>
 						) : (
-							<div className="flex min-w-0 flex-1 flex-col gap-4">
+							<div className="flex w-full min-w-0 flex-1 flex-col gap-4">
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
 										Name
@@ -1154,13 +1165,33 @@ export default function AgentEditor({
 												{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
 											</dd>
 										</div>
+										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
+											<div className="min-w-0 flex-1">
+												<dt className="text-[12.5px] font-semibold text-foreground">
+													Code mode
+													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
+														MCP tools callable from scripts in the sandbox.
+													</span>
+												</dt>
+											</div>
+											<dd
+												className={cn(
+													"rounded-full px-3 py-1.5 text-[11.5px] font-semibold",
+													form.codeModeEnabled
+														? "bg-success-bg text-success"
+														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
+												)}
+											>
+												{form.codeModeEnabled ? "Enabled" : "Disabled"}
+											</dd>
+										</div>
 									</dl>
 								</div>
 							) : (
 						<div className="flex flex-col gap-3">
 						<div className="overflow-hidden rounded-xl border border-border bg-card">
-							<div className="flex items-start gap-3 px-4 py-3.5">
-								<div className="min-w-0 flex-1">
+							<div className="flex flex-col items-start gap-3 px-4 py-3.5 @md:flex-row">
+								<div className="min-w-0 @md:flex-1">
 									<p className="text-[13px] font-semibold text-foreground">
 										Default model
 									</p>
@@ -1168,7 +1199,7 @@ export default function AgentEditor({
 										Preselected when a conversation starts with this agent.
 									</p>
 								</div>
-								<div className="flex shrink-0 flex-col items-end gap-1.5">
+								<div className="flex min-w-0 max-w-full shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 @md:flex-col @md:flex-nowrap @md:items-end">
 									<ModelPickerChip
 										value={form.defaultModelId}
 										disabled={readOnly || !canEditAgent}
@@ -1195,15 +1226,15 @@ export default function AgentEditor({
 													defaultReasoningEffort: null,
 												}));
 											}}
-											className="cursor-pointer px-1 text-[10.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
+											className="cursor-pointer whitespace-nowrap px-1 text-[10.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
 										>
 											Use workspace default
 										</button>
 									)}
 								</div>
 							</div>
-							<div className="flex items-center gap-3 border-t border-hairline px-4 py-3 dark:border-white/5">
-								<div className="min-w-0 flex-1">
+							<div className="flex flex-col items-start gap-3 border-t border-hairline px-4 py-3 dark:border-white/5 @md:flex-row @md:items-center">
+								<div className="min-w-0 @md:flex-1">
 									<p className="text-[12px] font-semibold text-foreground">
 										Reasoning effort
 									</p>
@@ -1240,14 +1271,14 @@ export default function AgentEditor({
 										trigger={
 											<button
 												type="button"
-												className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
+												className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
 												{defaultEffortLabel}
 											</button>
 										}
 									/>
 								) : (
-									<span className="inline-flex h-8 items-center rounded-full bg-hover px-3 text-[12px] font-medium text-meta dark:bg-white/5 dark:text-panel-dim">
+									<span className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-meta dark:bg-white/5 dark:text-panel-dim">
 										{form.defaultModelId
 											? validatedDefaultEffort
 												? effortLabel(validatedDefaultEffort)
@@ -1276,8 +1307,8 @@ export default function AgentEditor({
 								}}
 							/>
 						</div>
-						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
-							<div className="min-w-0 flex-1">
+						<div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 @md:flex-row @md:items-center">
+							<div className="min-w-0 @md:flex-1">
 								<p className="text-[13px] font-semibold text-foreground">
 									AI tool discovery
 								</p>
@@ -1320,16 +1351,71 @@ export default function AgentEditor({
 									<button
 										type="button"
 										disabled={readOnly || !canEditAgent}
-										className="inline-flex h-8 cursor-pointer items-center rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white/5 dark:hover:bg-white/10"
+										className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white/5 dark:hover:bg-white/10"
 									>
 										{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
 									</button>
 								}
 							/>
 						</div>
+						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+							<div className="min-w-0 flex-1">
+								<p className="text-[13px] font-semibold text-foreground">
+									Code mode
+								</p>
+								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
+									Lets the agent call its MCP tools from scripts in its
+									sandbox, to chain calls and process large results. Tools
+									that need approval stay direct calls.
+								</p>
+							</div>
+							{form.sandboxes.length === 0 && !form.codeModeEnabled ? (
+								<Tooltip delayDuration={150}>
+									<TooltipTrigger asChild>
+										<span
+											tabIndex={0}
+											aria-label="Code mode needs a sandbox"
+											className="inline-flex cursor-not-allowed rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+										>
+											<Switch
+												aria-hidden
+												tabIndex={-1}
+												checked={false}
+												disabled
+												className="pointer-events-none"
+											/>
+										</span>
+									</TooltipTrigger>
+									<TooltipContent
+										side="top"
+										align="end"
+										sideOffset={8}
+										className="max-w-64 px-3 py-2.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
+									>
+										<p className="text-[12px] font-semibold">
+											Needs a sandbox
+										</p>
+										<p className="mt-1 text-[11.5px] leading-[1.45] font-normal opacity-75">
+											Code mode runs your MCP tools from scripts, and scripts
+											need somewhere to run. Add a sandbox in the Sandbox tab
+											to turn it on.
+										</p>
+									</TooltipContent>
+								</Tooltip>
+							) : (
+								<Switch
+									aria-label="Enable code mode"
+									checked={form.codeModeEnabled}
+									disabled={readOnly || !canEditAgent}
+									onCheckedChange={(checked) => {
+										setField("codeModeEnabled", checked);
+									}}
+								/>
+							)}
+						</div>
 						</div>
 							))}
-						{activeTab === "more" && isMobile && (
+						{activeTab === "more" && !split && (
 							<div className="flex min-w-0 flex-col">
 								{capabilitiesPanel}
 							</div>
@@ -1338,8 +1424,8 @@ export default function AgentEditor({
 				</div>
 
 				{/* Right: capabilities */}
-				{!isMobile && (
-					<div className="hidden min-w-0 overflow-y-auto bg-sidebar p-7 md:block md:flex-1 dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				{split && (
+					<div className="hidden min-w-0 overflow-y-auto bg-sidebar p-7 @4xl/editor:block @4xl/editor:flex-1 dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 						{capabilitiesPanel}
 					</div>
 				)}

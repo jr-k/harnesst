@@ -74,6 +74,7 @@ def _spec(instructions: str = "You are a test agent") -> AgentSpec:
     spec.name = "Tester"
     spec.description = "a test agent"
     spec.sandbox = None
+    spec.code_mode_enabled = False
     return spec
 
 
