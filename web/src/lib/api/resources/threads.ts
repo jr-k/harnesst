@@ -206,6 +206,7 @@ export async function startThread(
 				folder_id: payload.folderId,
 				tool_mode: payload.toolMode,
 				memories_enabled: payload.memoriesEnabled,
+				code_mode_enabled: payload.codeModeEnabled,
 				disabled_mcp_server_ids: payload.disabledMcpServerIds,
 				disabled_skill_ids: payload.disabledSkillIds,
 				disabled_sandbox_ids: payload.disabledSandboxIds,
@@ -301,6 +302,16 @@ export async function updateThreadMemories(
 ): Promise<Thread> {
 	const response = await api.put<Thread>(`/threads/${threadId}/memories`, {
 		memoriesEnabled,
+	});
+	return response.data;
+}
+
+export async function updateThreadCodeMode(
+	threadId: string,
+	codeModeEnabled: boolean,
+): Promise<Thread> {
+	const response = await api.put<Thread>(`/threads/${threadId}/code-mode`, {
+		codeModeEnabled,
 	});
 	return response.data;
 }

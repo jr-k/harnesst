@@ -18,6 +18,7 @@ from app.threads.models import ThreadSource
 from app.threads.schemas import (
     ThreadBulkPlacementResponse,
     ThreadBulkPlacementUpdate,
+    ThreadCodeModeUpdate,
     ThreadCompletionFilter,
     ThreadCompletionUpdate,
     ThreadCreate,
@@ -223,6 +224,19 @@ async def update_thread_memories(
     if thread.user_id != current_user.id:
         raise PermissionDeniedError("Not authorized to edit this thread")
     return await service.update_memories(thread_id, data)
+
+
+@router.put("/{thread_id}/code-mode")
+async def update_thread_code_mode(
+    thread_id: str,
+    data: ThreadCodeModeUpdate,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service_before_response),
+) -> ThreadResponse:
+    thread = await service.get(thread_id)
+    if thread.user_id != current_user.id:
+        raise PermissionDeniedError("Not authorized to edit this thread")
+    return await service.update_code_mode(thread_id, data)
 
 
 @router.put("/{thread_id}/notifications")

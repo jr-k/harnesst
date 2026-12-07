@@ -59,6 +59,7 @@ const StarterChatPage = () => {
 	useChatHeaderProject(projectId, folderId);
 	const [isCreating, setIsCreating] = useState(false);
 	const [memoriesEnabled, setMemoriesEnabled] = useState(true);
+	const [codeModeEnabled, setCodeModeEnabled] = useState(true);
 	const { modelSelection, starterAgent } = usePromptInputController();
 	const setStarterAgent = starterAgent.set;
 	const selectedModel = modelSelection.value;
@@ -229,6 +230,7 @@ const StarterChatPage = () => {
 					reasoningEffort,
 					credentialSource,
 					memoriesEnabled,
+					codeModeEnabled,
 					projectId,
 					folderId,
 					...(submittedResourceSettings ?? {}),
@@ -471,6 +473,8 @@ const StarterChatPage = () => {
 						onEffortChange={setReasoningEffort}
 						selectedCredentialSource={credentialSource}
 						onCredentialSourceChange={setCredentialSource}
+						codeModeEnabled={codeModeEnabled}
+						onCodeModeChange={setCodeModeEnabled}
 						acceptsFiles={acceptsFiles}
 						disconnectedServers={disconnectedMcpServers}
 						resourceWarning={resourceWarning}

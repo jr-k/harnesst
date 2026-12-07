@@ -184,6 +184,7 @@ export type ThreadSession = {
     /** Choose which credential pays for the thread's next runs when both
      * the workspace key and the user's subscription serve the model. */
     changeCredentialSource: (source: ModelCredentialSource) => Promise<void>;
+    changeCodeMode: (enabled: boolean) => Promise<void>;
     recheckModel: () => Promise<void>;
     /** Clear the mid-session sandbox gate so the composer comes back; the
      * page re-polls readiness alongside it. */
@@ -1018,6 +1019,14 @@ export function useThreadSession({
     [currentEffort, currentModelId, threadId, transport],
   );
 
+  const changeCodeMode = useCallback(
+    async (enabled: boolean) => {
+      const thread = await threadsApi.updateThreadCodeMode(threadId, enabled);
+      dispatch({ type: "thread-updated", threadId, thread });
+    },
+    [threadId],
+  );
+
   const recheckModel = useCallback(async () => {
     const forThread = threadId;
     try {
@@ -1204,6 +1213,7 @@ export function useThreadSession({
       changeModel,
       changeReasoningEffort,
       changeCredentialSource,
+      changeCodeMode,
       recheckModel,
       recheckSandbox,
       rehydrate,

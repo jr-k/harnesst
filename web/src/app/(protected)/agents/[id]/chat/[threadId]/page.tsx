@@ -1204,6 +1204,10 @@ const ChatPage = () => {
               onEffortChange={actions.changeReasoningEffort}
               selectedCredentialSource={thread?.credentialSource ?? null}
               onCredentialSourceChange={actions.changeCredentialSource}
+              codeModeEnabled={thread?.codeModeEnabled !== false}
+              onCodeModeChange={
+                meta.viewerRole === null ? actions.changeCodeMode : undefined
+              }
               acceptsFiles={acceptsFiles}
               disconnectedServers={disconnectedMcpServers}
               resourceWarning={resourceWarning}

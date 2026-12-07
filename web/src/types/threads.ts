@@ -47,6 +47,8 @@ export interface Thread {
 	toolMode?: ThreadToolMode | null;
 	/** Whether personal memories may be read or updated in this conversation. */
 	memoriesEnabled?: boolean;
+	/** False turns the agent's code mode off for this conversation. */
+	codeModeEnabled?: boolean;
 	/** Web Push when this conversation's runs end, seeded from the account
 	 * default at creation. Null follows the account default. */
 	notificationsEnabled?: boolean | null;
@@ -82,6 +84,7 @@ export interface ThreadCreate {
 	/** Omitted/null inherits the agent's configured discovery mode. */
 	toolMode?: ThreadToolMode | null;
 	memoriesEnabled?: boolean;
+	codeModeEnabled?: boolean;
 	firstMessageContent?: string;
 	projectId?: string | null;
 	folderId?: string | null;
