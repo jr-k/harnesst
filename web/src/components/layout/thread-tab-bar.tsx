@@ -181,8 +181,21 @@ function useTabThread(threadId: string) {
 	);
 }
 
-/** Running, unread and completion, as the sidebar shows them. */
-function TabStatus({ tab }: { tab: ThreadTab }) {
+function TabUnread({ tab }: { tab: ThreadTab }) {
+	const thread = useTabThread(tab.threadId);
+	if (!thread?.isUnread) return null;
+	return (
+		<span
+			role="img"
+			aria-label="Unread"
+			title="Unread"
+			className="size-1.5 shrink-0 rounded-full bg-brand dark:bg-panel-terminal"
+		/>
+	);
+}
+
+/** Running, or whether the conversation is completed, as the sidebar shows it. */
+function TabProgress({ tab }: { tab: ThreadTab }) {
 	const running = useActiveRunsStore((state) =>
 		state.confirmedThreadIds.includes(tab.threadId),
 	);
@@ -198,28 +211,27 @@ function TabStatus({ tab }: { tab: ThreadTab }) {
 	if (!thread) return null;
 	const completed = thread.completedAt != null;
 	return (
-		<span className="flex shrink-0 items-center gap-1.5">
-			{thread.isUnread && (
-				<span
-					role="img"
-					aria-label="Unread"
-					title="Unread"
-					className="size-1.5 rounded-full bg-brand dark:bg-panel-terminal"
-				/>
+		<span
+			role="img"
+			aria-label={completed ? "Completed" : "Open"}
+			title={completed ? "Completed" : "Open"}
+			className={cn(
+				"flex size-3 shrink-0 items-center justify-center rounded-full border",
+				completed
+					? "border-emerald-600 bg-emerald-600 text-white"
+					: "border-meta text-transparent dark:border-panel-dim",
 			)}
-			<span
-				role="img"
-				aria-label={completed ? "Completed" : "Open"}
-				title={completed ? "Completed" : "Open"}
-				className={cn(
-					"flex size-3 items-center justify-center rounded-full border",
-					completed
-						? "border-emerald-600 bg-emerald-600 text-white"
-						: "border-meta text-transparent dark:border-panel-dim",
-				)}
-			>
-				<Check className="size-2" strokeWidth={3} />
-			</span>
+		>
+			<Check className="size-2" strokeWidth={3} />
+		</span>
+	);
+}
+
+function TabStatus({ tab }: { tab: ThreadTab }) {
+	return (
+		<span className="flex shrink-0 items-center gap-1.5">
+			<TabUnread tab={tab} />
+			<TabProgress tab={tab} />
 		</span>
 	);
 }
@@ -302,18 +314,22 @@ function DesktopTab({
 				>
 					<TabAvatar tab={tab} className="size-5 text-[10.5px]" />
 					<span className="min-w-0 flex-1 truncate">{title}</span>
-					<TabStatus tab={tab} />
+					<TabUnread tab={tab} />
 				</Link>
-				<button
-					type="button"
-					aria-label={`Close ${title}`}
-					onClick={onClose}
-					className={cn(
-						"mr-1 flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-chrome-muted opacity-0 transition-[opacity,colors] hover:bg-chrome-accent hover:text-chrome-foreground focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100",
-					)}
-				>
-					<X className="size-3.5" />
-				</button>
+				{/* The close button takes the progress mark's place on hover. */}
+				<span className="relative mr-1 flex size-5 shrink-0 items-center justify-center">
+					<span className="pointer-events-none flex transition-opacity group-hover:opacity-0 group-has-[:focus-visible]:opacity-0">
+						<TabProgress tab={tab} />
+					</span>
+					<button
+						type="button"
+						aria-label={`Close ${title}`}
+						onClick={onClose}
+						className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-[6px] text-chrome-muted opacity-0 transition-[opacity,colors] hover:bg-chrome-accent hover:text-chrome-foreground group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
+					>
+						<X className="size-3.5" />
+					</button>
+				</span>
 			</div>
 			<TabMenuContent groups={groups} align="start" />
 		</DropdownMenuPrimitive.Root>

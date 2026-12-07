@@ -1016,8 +1016,15 @@ export default function AgentEditor({
 						className="mt-6 border-b border-border"
 					/>
 
-					{/* The active tab fills the remaining panel height. */}
-					<div className="flex min-h-0 flex-1 flex-col pt-5">
+					{/* The active tab fills the remaining panel height. Only the
+					    instructions may shrink under their content: a taller tab
+					    would overflow the panel's bottom padding. */}
+					<div
+						className={cn(
+							"flex flex-1 flex-col pt-5",
+							activeTab === "instructions" && "min-h-0",
+						)}
+					>
 						{activeTab === "instructions" &&
 							(readOnly ? (
 								<div className="min-h-[200px] w-full flex-1 overflow-y-auto rounded-lg border border-border bg-sidebar p-4 [scrollbar-width:thin]">

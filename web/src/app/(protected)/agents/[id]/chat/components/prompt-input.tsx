@@ -31,6 +31,7 @@ import {
 	ChartNoAxesColumnIncreasingIcon,
 	CheckIcon,
 	ChevronRightIcon,
+	CodeXmlIcon,
 	CpuIcon,
 	KeyRoundIcon,
 	Loader2,
@@ -74,6 +75,7 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { SearchBar } from "@/components/ui/search-bar";
+import { Switch } from "@/components/ui/switch";
 import {
 	Tooltip,
 	TooltipContent,
@@ -263,6 +265,52 @@ const CredentialSourceSwitch = ({
 	);
 };
 
+// Turns the agent's code mode on or off for this conversation. Inside the
+// mobile options sheet it becomes a labelled row.
+const CodeModeSwitch = ({
+	enabled,
+	disabled,
+	pending,
+	hint,
+	onChange,
+}: {
+	enabled: boolean;
+	disabled: boolean;
+	pending: boolean;
+	hint: string;
+	onChange: (enabled: boolean) => void;
+}) => (
+	<label
+		title={hint}
+		className={cn(
+			composerPillClass,
+			mobileOptionRowClass,
+			"inline-flex items-center",
+			"max-md:order-5",
+			disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
+		)}
+	>
+		{pending ? (
+			<Loader2 className="size-3.5 animate-spin" />
+		) : (
+			<CodeXmlIcon className="size-3.5" />
+		)}
+		<span className="max-md:hidden">Code</span>
+		<MobileOptionLabel>Code mode</MobileOptionLabel>
+		<Switch
+			checked={enabled}
+			disabled={disabled}
+			aria-label={
+				enabled
+					? "Turn code mode off for this conversation"
+					: "Turn code mode on for this conversation"
+			}
+			onCheckedChange={onChange}
+			className="max-md:ml-auto"
+		/>
+	</label>
+);
+
 // Models whose provider a personal subscription can serve, and where each
 // credential is configured.
 const SUBSCRIPTION_TARGETS = {
@@ -326,6 +374,9 @@ interface ChatPromptInputProps {
 	onCredentialSourceChange?: (
 		source: ModelCredentialSource,
 	) => void | Promise<void>;
+	// Shown only for an agent with code mode; may persist like the effort.
+	codeModeEnabled?: boolean;
+	onCodeModeChange?: (enabled: boolean) => void | Promise<void>;
 	acceptsFiles?: boolean | null;
 	disconnectedServers?: MCPServer[];
 	resourceWarning?: string | null;
@@ -382,6 +433,8 @@ const ChatPromptInput = ({
 	onEffortChange,
 	selectedCredentialSource = null,
 	onCredentialSourceChange,
+	codeModeEnabled = true,
+	onCodeModeChange,
 	acceptsFiles = null,
 	disconnectedServers = [],
 	resourceWarning = null,
@@ -442,7 +495,10 @@ const ChatPromptInput = ({
 	const [toolDiscoveryConfig, setToolDiscoveryConfig] = useState<{
 		agentId: string;
 		mode: ToolDiscoveryMode;
+		codeMode: boolean;
+		sandboxIds: string[];
 	} | null>(null);
+	const [codeModeUpdatePending, setCodeModeUpdatePending] = useState(false);
 	// A direct `onSubmit` (the protocol stream's `submit`) must only happen
 	// while the server has no run on the thread: it shows the message
 	// optimistically, and if a run is active the server parks it in the
@@ -471,6 +527,24 @@ const ChatPromptInput = ({
 	// A resume rebuilds the graph from the thread. Changing its tool surface
 	// while a run/HITL is active could remove the very tool being resumed.
 	const canChangeToolMode = !readOnlyModel && !configurationLocked;
+	const agentSandboxIds =
+		toolDiscoveryConfig?.agentId === agentId
+			? toolDiscoveryConfig.sandboxIds
+			: [];
+	const showCodeModeSwitch =
+		onCodeModeChange !== undefined &&
+		toolDiscoveryConfig?.agentId === agentId &&
+		toolDiscoveryConfig.codeMode &&
+		agentSandboxIds.length > 0;
+	// Code mode runs in the agent's sandbox, which the conversation may have
+	// turned off.
+	const codeModeSandboxOn =
+		effectiveThreadToolMode === "lazy" ||
+		effectiveThreadToolMode === "force_all" ||
+		(effectiveThreadToolMode !== "no_tools" &&
+			agentSandboxIds.some(
+				(id) => !resourceSettings.disabledSandboxIds.includes(id),
+			));
 
 	const currentModel = externalSelectedModel ?? model;
 	const selectedModelData = models.find((m) => m.id === currentModel);
@@ -724,6 +798,10 @@ const ChatPromptInput = ({
 				setToolDiscoveryConfig({
 					agentId,
 					mode: agent.toolDiscoveryMode ?? "disabled",
+					codeMode: agent.codeModeEnabled === true,
+					sandboxIds: (agent.sandboxes ?? []).map(
+						(sandbox) => sandbox.sandboxId,
+					),
 				});
 			})
 			.catch(() => {
@@ -776,6 +854,20 @@ const ChatPromptInput = ({
 			);
 		} finally {
 			setEffortUpdatePending(false);
+		}
+	};
+
+	const handleCodeModeChange = async (enabled: boolean) => {
+		if (!canChangeToolMode || codeModeUpdatePending) return;
+		setCodeModeUpdatePending(true);
+		try {
+			await onCodeModeChange?.(enabled);
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "Code mode could not be changed."),
+			);
+		} finally {
+			setCodeModeUpdatePending(false);
 		}
 	};
 
@@ -1984,6 +2076,29 @@ const ChatPromptInput = ({
 										<ChevronRightIcon className={mobileOptionChevronClass} />
 									</PromptInputButton>
 								}
+							/>
+						)}
+						{showCodeModeSwitch && (
+							<CodeModeSwitch
+								enabled={codeModeEnabled && codeModeSandboxOn}
+								disabled={
+									!canChangeToolMode ||
+									codeModeUpdatePending ||
+									!codeModeSandboxOn
+								}
+								pending={codeModeUpdatePending}
+								hint={
+									!codeModeSandboxOn
+										? "Code mode needs the agent's sandbox, which is off in this conversation"
+										: readOnlyModel
+											? "This conversation is read-only"
+											: configurationLocked
+												? "Wait for the current run to finish"
+												: "Code mode: the agent runs its MCP tools from scripts in its sandbox"
+								}
+								onChange={(enabled) => {
+									void handleCodeModeChange(enabled);
+								}}
 							/>
 						)}
 					</PromptInputTools>

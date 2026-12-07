@@ -1456,7 +1456,11 @@ class Agent:
                 ra.live = live
             # Only the parent: code mode offers its tools, and the prompt
             # that announces them is the parent's.
-            if self.agent.config.code_mode_enabled and self.agent.sandbox is not None:
+            if (
+                self.agent.config.code_mode_enabled
+                and self.thread.code_mode_enabled
+                and self.agent.sandbox is not None
+            ):
                 bridge = code_mode_bridge(
                     self.agent.live, callbacks=self.tracing.callbacks
                 )

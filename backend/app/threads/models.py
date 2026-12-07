@@ -118,6 +118,12 @@ class ThreadBase(SQLModel):
         default=True,
         sa_column=Column(Boolean, nullable=False, server_default="true"),
     )
+    # Turns the agent's code mode off for this conversation; it has no
+    # effect on an agent without code mode.
+    code_mode_enabled: bool = Field(
+        default=True,
+        sa_column=Column(Boolean, nullable=False, server_default="true"),
+    )
 
 
 class ThreadDB(ThreadBase, TimestampMixin, table=True):

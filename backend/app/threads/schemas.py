@@ -25,6 +25,7 @@ class ThreadCreate(SQLModel):
     # None inherits the agent's discovery mode.
     tool_mode: ThreadToolMode | None = None
     memories_enabled: bool = True
+    code_mode_enabled: bool = True
     disabled_mcp_server_ids: list[UUID] = Field(default_factory=list)
     disabled_skill_ids: list[UUID] = Field(default_factory=list)
     disabled_sandbox_ids: list[UUID] = Field(default_factory=list)
@@ -68,6 +69,10 @@ class ThreadModelUpdate(SQLModel):
 
 class ThreadMemoriesUpdate(SQLModel):
     memories_enabled: bool
+
+
+class ThreadCodeModeUpdate(SQLModel):
+    code_mode_enabled: bool
 
 
 class ThreadPlacementUpdate(SQLModel):

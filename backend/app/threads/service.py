@@ -32,6 +32,7 @@ from app.threads.schemas import (
     AgentThreadSort,
     ThreadBulkPlacementResponse,
     ThreadBulkPlacementUpdate,
+    ThreadCodeModeUpdate,
     ThreadCompletionFilter,
     ThreadCompletionUpdate,
     ThreadCreate,
@@ -671,6 +672,13 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
     ) -> ThreadResponse:
         thread = await self._lock_editable(thread_id)
         await self.repository.set_memories_enabled(thread_id, data.memories_enabled)
+        return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def update_code_mode(
+        self, thread_id: str, data: ThreadCodeModeUpdate
+    ) -> ThreadResponse:
+        thread = await self._lock_editable(thread_id)
+        await self.repository.set_code_mode_enabled(thread_id, data.code_mode_enabled)
         return await self.get_with_agent(thread_id, thread.user_id)
 
     async def update_notifications(
