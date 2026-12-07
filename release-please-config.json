@@ -79,8 +79,7 @@
           "path": "desktop/package.json",
           "jsonpath": "$.version"
         }
-      ],
-      "release-as": "2026.12.31"
+      ]
     }
   }
 }
