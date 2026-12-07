@@ -372,7 +372,7 @@ export default function TriggerEditor({
 	};
 
 	return (
-		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
+		<div className="@container/editor flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
 			{scopePlanDialog}
 			<SubpageHeader
 				trail={[
@@ -400,9 +400,9 @@ export default function TriggerEditor({
 				/>
 			</SubpageHeader>
 
-			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+			<div className="flex min-h-0 flex-1 flex-col overflow-y-auto @4xl/editor:flex-row @4xl/editor:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				{/* Left: trigger definition */}
-				<div className="flex min-w-0 shrink-0 flex-col gap-7 border-b border-border bg-background px-4 py-7 sm:px-7 md:flex-[1.05] md:shrink md:overflow-y-auto md:border-r md:border-b-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				<div className="@container flex min-w-0 shrink-0 flex-col gap-7 border-b border-border bg-background px-4 py-7 @xl/editor:px-7 @4xl/editor:flex-[1.05] @4xl/editor:shrink @4xl/editor:overflow-y-auto @4xl/editor:border-r @4xl/editor:border-b-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					{error && (
 						<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[13.5px] font-medium text-destructive">
 							{error}
@@ -430,7 +430,7 @@ export default function TriggerEditor({
 							setField("group", group);
 						}}
 					/>
-					<div className="grid gap-3 sm:grid-cols-2">
+					<div className="grid gap-3 @md:grid-cols-2">
 						<AsyncSearchSelect
 							label="Project"
 							value={form.projectId}
@@ -640,7 +640,7 @@ export default function TriggerEditor({
 				</div>
 
 				{/* Right: launch configuration and inherited resources */}
-				<div className="min-w-0 shrink-0 bg-sidebar px-4 py-7 sm:px-7 md:flex-1 md:shrink md:overflow-y-auto dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+				<div className="min-w-0 shrink-0 bg-sidebar px-4 py-7 @xl/editor:px-7 @4xl/editor:flex-1 @4xl/editor:shrink @4xl/editor:overflow-y-auto dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 					<UnderlineTabs
 						tabs={[
 							{

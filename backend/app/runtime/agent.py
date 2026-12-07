@@ -76,6 +76,12 @@ from app.runtime.checkpoints import (
     get_checkpoint_state,
     get_run_checkpoint_state,
 )
+from app.runtime.code_mode.bridge import CodeModeBridge, code_mode_bridge
+from app.runtime.code_mode.sandbox import (
+    CODE_MODE_PROMPT,
+    sandbox_files as code_mode_files,
+    upload_code_mode,
+)
 from app.runtime.harness import (
     HARNESS_CONFIG,
     bind_private_state_keys,
@@ -827,6 +833,8 @@ class Agent:
         # tool (or immediately when this turn attaches files).
         self._sandbox: SandboxSession | None = None
         self._sandbox_backend: DeferredSandbox | None = None
+        # Open for the whole stream when the parent runs in code mode.
+        self._code_mode: CodeModeBridge | None = None
         # Files restored or attached to this turn and announced to the model.
         self._announced_files: list[ArtifactDB] = []
 
@@ -1281,6 +1289,10 @@ class Agent:
             system_prompt = _append_system_prompt_context(
                 system_prompt, BATCH_DELEGATION_PROMPT
             )
+        if self._code_mode is not None and sandbox_backend is not None:
+            system_prompt = _append_system_prompt_context(
+                system_prompt, CODE_MODE_PROMPT
+            )
         # The gallery shows what other tools found, so an agent without any
         # (or a no-tools thread, which strips them) is not offered it.
         gallery_tools = (
@@ -1436,6 +1448,14 @@ class Agent:
                     raise result
             for ra, live in zip(resolved, results, strict=True):
                 ra.live = live
+            # Only the parent: code mode offers its tools, and the prompt
+            # that announces them is the parent's.
+            if self.agent.config.code_mode_enabled and self.agent.sandbox is not None:
+                bridge = code_mode_bridge(
+                    self.agent.live, callbacks=self.tracing.callbacks
+                )
+                if bridge is not None:
+                    self._code_mode = await stack.enter_async_context(bridge)
             attachment_ids = input_attachment_ids(agent_input)
             source = self._sandbox_binding()
             if source is not None:
@@ -1544,6 +1564,13 @@ class Agent:
         await asyncio.to_thread(
             upload_skills, session.backend, skill_files(self.skills)
         )
+        if self._code_mode is not None:
+            await asyncio.to_thread(
+                upload_code_mode,
+                session.backend,
+                code_mode_files(self._code_mode.manifest),
+                self._code_mode.session_file,
+            )
         await asyncio.to_thread(
             upload_project_context,
             session.backend,

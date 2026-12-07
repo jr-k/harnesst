@@ -31,6 +31,7 @@ export interface AgentFormState {
 	emoji: string;
 	color: string;
 	webSearchEnabled: boolean;
+	codeModeEnabled: boolean;
 	toolDiscoveryMode: ToolDiscoveryMode;
 	defaultModelId: string | null;
 	defaultReasoningEffort: string | null;
@@ -56,6 +57,7 @@ export function defaultAgentForm(): AgentFormState {
 		emoji: botmoji.emoji,
 		color: botmoji.color,
 		webSearchEnabled: false,
+		codeModeEnabled: false,
 		toolDiscoveryMode: "lazy",
 		defaultModelId: null,
 		defaultReasoningEffort: null,
@@ -79,6 +81,7 @@ export function fromAgent(agent: Agent): AgentFormState {
 		emoji: agent.emoji || botmojiCode(seededBotmojiShape(agent.id)),
 		color: agent.color || botmojiColor(null, agent.id),
 		webSearchEnabled: agent.webSearchEnabled ?? false,
+		codeModeEnabled: agent.codeModeEnabled ?? false,
 		toolDiscoveryMode: agent.toolDiscoveryMode ?? "lazy",
 		defaultModelId: agent.defaultModelId ?? null,
 		defaultReasoningEffort: agent.defaultReasoningEffort ?? null,
@@ -130,6 +133,7 @@ export function toPayload(form: AgentFormState) {
 		emoji: form.emoji || null,
 		color: form.color || null,
 		webSearchEnabled: form.webSearchEnabled,
+		codeModeEnabled: form.codeModeEnabled,
 		toolDiscoveryMode: form.toolDiscoveryMode,
 		defaultModelId: form.defaultModelId,
 		defaultReasoningEffort: form.defaultReasoningEffort,

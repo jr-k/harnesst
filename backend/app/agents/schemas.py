@@ -107,6 +107,7 @@ class AgentCreateDB(SQLModel):
     group: str | None = None
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
+    code_mode_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = Field(default=None, max_length=255)
     default_reasoning_effort: str | None = Field(default=None, max_length=32)
@@ -126,6 +127,7 @@ class AgentPatch(SQLModel):
     group: str | None = None
     visibility: ResourceVisibility | None = None
     web_search_enabled: bool = False
+    code_mode_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled
     default_model_id: str | None = Field(default=None, max_length=255)
     default_reasoning_effort: str | None = Field(default=None, max_length=32)
@@ -162,6 +164,11 @@ DEFAULT_MODEL_DESCRIPTION = (
     "Model preselected for new conversations, an ID from list_models. "
     "Null uses the workspace default."
 )
+CODE_MODE_DESCRIPTION = (
+    "Also expose the agent's MCP tools that need no approval as programs in "
+    "its sandbox, so it can chain calls and process results in code. Needs a "
+    "sandbox; ignored on runs without one."
+)
 DEFAULT_REASONING_DESCRIPTION = (
     "One of default_model_id's reasoning_effort_levels from list_models. "
     "Null uses the model's default effort."
@@ -183,6 +190,7 @@ class AgentConfig(SQLModel):
     group: str | None = None
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
+    code_mode_enabled: bool = Field(default=False, description=CODE_MODE_DESCRIPTION)
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = Field(
         default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
@@ -252,6 +260,9 @@ class AgentConfigPatch(SQLModel):
     group: str | None = None
     visibility: ResourceVisibility | None = None
     web_search_enabled: bool | None = None
+    code_mode_enabled: bool | None = Field(
+        default=None, description=CODE_MODE_DESCRIPTION
+    )
     tool_discovery_mode: ToolDiscoveryMode | None = None
     default_model_id: str | None = Field(
         default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
@@ -425,6 +436,7 @@ class AgentListResponse(SQLModel):
 
 class AgentResponse(AgentListResponse):
     instructions: str
+    code_mode_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled
     default_model_id: str | None = None
     default_reasoning_effort: str | None = None

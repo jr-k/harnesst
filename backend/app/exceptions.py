@@ -128,6 +128,11 @@ class SandboxUnavailableError(DomainError):
         }
 
 
+class CodeModeTimeoutError(DomainError):
+    """A sandbox's code mode call got no answer from the worker running its
+    conversation in time."""
+
+
 #: HTTP status per domain exception — the whole translation table, in one place
 #: instead of one copy-paste handler each (design review §2.3).
 #:
@@ -146,6 +151,7 @@ STATUS: dict[type[DomainError], int] = {
     SandboxUnavailableError: 409,
     StaleApprovalError: 409,
     StaleRevisionError: 409,
+    CodeModeTimeoutError: 504,
     DomainError: 500,
 }
 

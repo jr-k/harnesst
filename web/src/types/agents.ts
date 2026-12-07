@@ -186,6 +186,8 @@ export interface Agent {
 	group?: string | null;
 	visibility: ResourceVisibility;
 	webSearchEnabled?: boolean;
+	/** Detail responses only. Applies to runs with a sandbox. */
+	codeModeEnabled?: boolean;
 	toolDiscoveryMode?: ToolDiscoveryMode;
 	/** Detail responses only. Null inherits the workspace default model. */
 	defaultModelId?: string | null;
