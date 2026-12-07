@@ -1,5 +1,18 @@
 # Changelog
 
+## [2026.12.35](https://github.com/jr-k/harnesst/compare/v2026.12.34...v2026.12.35) (2026-12-07)
+
+
+### Features
+
+* **threads:** completion mark in place of the tab close button, which shows on hover ([a849bd8](https://github.com/jr-k/harnesst/commit/a849bd87340e388a9f3c102117ed8af843852bde))
+* **threads:** turn code mode on or off per conversation ([a849bd8](https://github.com/jr-k/harnesst/commit/a849bd87340e388a9f3c102117ed8af843852bde))
+
+
+### Bug Fixes
+
+* **agents:** keep space under long lists in the agent editor ([a849bd8](https://github.com/jr-k/harnesst/commit/a849bd87340e388a9f3c102117ed8af843852bde))
+
 ## [2026.12.34](https://github.com/jr-k/harnesst/compare/v2026.12.33...v2026.12.34) (2026-12-07)
 
 
