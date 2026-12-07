@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.32](https://github.com/jr-k/harnesst/compare/v2026.12.31...v2026.12.32) (2026-12-07)
+
+
+### Features
+
+* **agents:** code mode, MCP tools as programs in the agent's sandbox ([6de211d](https://github.com/jr-k/harnesst/commit/6de211d51d06777fe34713ea8346bc71db24a70f))
+
+
+### Bug Fixes
+
+* **web:** responsive agent, skill, trigger and MCP server editors ([6de211d](https://github.com/jr-k/harnesst/commit/6de211d51d06777fe34713ea8346bc71db24a70f))
+
 ## [2026.12.31](https://github.com/jr-k/harnesst/compare/v2026.12.30...v2026.12.31) (2026-12-06)
 
 
