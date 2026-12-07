@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import type { Ports } from "./config";
 import { dataDir, runtimePath } from "./paths";
+import { browserHost } from "./browser";
 import { DATABASE_NAME, DATABASE_USER } from "./postgres";
 import { delay, openLog, pipeTo, waitForHttp } from "./processes";
 import type { LocalSecrets } from "./secrets";
@@ -58,6 +59,7 @@ export class Backend {
 			DESKTOP_ENABLED: "true",
 			DESKTOP_BOOTSTRAP_TOKEN: this.bootstrapToken,
 			DESKTOP_OWNER_NAME: os.userInfo().username || "Local user",
+			...browserHost.env(),
 		};
 		this.exitReason = null;
 		this.stopping = false;

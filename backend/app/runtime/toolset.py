@@ -13,6 +13,10 @@ from langchain_core.tools import BaseTool
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.models import AgentMCPServerBase
+from app.computers.runtime import (
+    approve_computer_writes,
+    connected_computer_servers,
+)
 from app.database_connections.tools import DBHUB_MANAGED_BY, allowed_tool_names
 from app.desktop.builtin_mcp import BuiltinServer, builtin_servers
 from app.desktop.settings import desktop_settings
@@ -32,7 +36,6 @@ from app.mcp.client.tools import (
 from app.mcp.servers.models import HARNESST_MANAGED_BY, MCPServerDB
 from app.mcp.servers.repository import MCPServerRepository
 from app.memories.constants import MEMORY_TOOL_NAMES
-from app.users.repository import UserRepository
 
 
 # `langchain.mcp` is in beta and says so once per process at import; the
@@ -380,6 +383,7 @@ class Toolset:
         *,
         apply_ui: bool,
         scope: MCPResolutionScope | None = None,
+        browser_thread_id: UUID | None = None,
     ) -> PreparedToolset:
         """Build-time phase: DB lookup -> connection specs -> interrupt_on. No network.
 
@@ -395,17 +399,22 @@ class Toolset:
         ``scope`` lets a caller resolving several agents (a run graph) share one
         batched server read across them; without it this agent gets a scope of
         its own and the reads stay per-agent.
+
+        ``browser_thread_id`` is set for an agent with the browser on: the
+        desktop app's browser for that conversation joins the built-ins.
         """
-        builtins: list[BuiltinServer] = []
-        if desktop_settings.enabled:
-            user = await UserRepository(db).get(user_id)
-            builtins = await builtin_servers(
+        builtins: list[BuiltinServer] = (
+            await builtin_servers(
                 user_id,
                 workspace_id,
-                approve_computer_writes=not (
-                    user is not None and user.auto_approve_computer_tools
-                ),
+                approve_computer_writes=await approve_computer_writes(db, user_id),
+                browser_thread_id=browser_thread_id,
             )
+            if desktop_settings.enabled
+            else await connected_computer_servers(
+                db, user_id, workspace_id, browser_thread_id=browser_thread_id
+            )
+        )
         if not agent_mcp_servers and not builtins:
             return PreparedToolset(
                 connections={},

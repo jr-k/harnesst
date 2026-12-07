@@ -108,6 +108,7 @@ class AgentCreateDB(SQLModel):
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
     code_mode_enabled: bool = False
+    browser_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = Field(default=None, max_length=255)
     default_reasoning_effort: str | None = Field(default=None, max_length=32)
@@ -128,6 +129,7 @@ class AgentPatch(SQLModel):
     visibility: ResourceVisibility | None = None
     web_search_enabled: bool = False
     code_mode_enabled: bool = False
+    browser_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled
     default_model_id: str | None = Field(default=None, max_length=255)
     default_reasoning_effort: str | None = Field(default=None, max_length=32)
@@ -169,6 +171,11 @@ CODE_MODE_DESCRIPTION = (
     "its sandbox, so it can chain calls and process results in code. Needs a "
     "sandbox; ignored on runs without one."
 )
+BROWSER_DESCRIPTION = (
+    "Let the agent open a browser next to the conversation in the user's "
+    "desktop app, to browse, fill in forms and guide the user step by step "
+    "with highlights. Only available while that desktop app is open."
+)
 DEFAULT_REASONING_DESCRIPTION = (
     "One of default_model_id's reasoning_effort_levels from list_models. "
     "Null uses the model's default effort."
@@ -191,6 +198,7 @@ class AgentConfig(SQLModel):
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
     code_mode_enabled: bool = Field(default=False, description=CODE_MODE_DESCRIPTION)
+    browser_enabled: bool = Field(default=False, description=BROWSER_DESCRIPTION)
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.lazy
     default_model_id: str | None = Field(
         default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
@@ -263,6 +271,7 @@ class AgentConfigPatch(SQLModel):
     code_mode_enabled: bool | None = Field(
         default=None, description=CODE_MODE_DESCRIPTION
     )
+    browser_enabled: bool | None = Field(default=None, description=BROWSER_DESCRIPTION)
     tool_discovery_mode: ToolDiscoveryMode | None = None
     default_model_id: str | None = Field(
         default=None, max_length=255, description=DEFAULT_MODEL_DESCRIPTION
@@ -437,6 +446,7 @@ class AgentListResponse(SQLModel):
 class AgentResponse(AgentListResponse):
     instructions: str
     code_mode_enabled: bool = False
+    browser_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled
     default_model_id: str | None = None
     default_reasoning_effort: str | None = None

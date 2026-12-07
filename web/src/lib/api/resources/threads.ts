@@ -150,6 +150,18 @@ export async function listThreads(
 	return response.data;
 }
 
+/** The current user's threads among `threadIds`, in any order. */
+export async function listThreadsByIds(threadIds: string[]): Promise<Thread[]> {
+	if (threadIds.length === 0) return [];
+	const query = new URLSearchParams([
+		...threadIds.map((id) => ["ids", id]),
+		["limit", String(Math.min(threadIds.length, 200))],
+		["include_api", "true"],
+	]);
+	const response = await api.get<Paginated<Thread>>(`/threads?${query.toString()}`);
+	return response.data.items;
+}
+
 /** Every user's threads on one agent — admin/owner only (403 otherwise). */
 export async function listAgentThreads(
 	agentId: string,

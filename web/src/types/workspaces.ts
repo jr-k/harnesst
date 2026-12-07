@@ -10,6 +10,8 @@ export interface Workspace {
 	apiKeysEnabled: boolean;
 	/** Members' own Claude or ChatGPT plans may pay for models. */
 	subscriptionsEnabled: boolean;
+	/** Members' computers connected from the desktop app join their runs. */
+	computersEnabled: boolean;
 	role: WorkspaceRole;
 	createdAt: string;
 	updatedAt: string;
@@ -28,4 +30,5 @@ export interface WorkspacePatch {
 	/** Instance owner only. */
 	apiKeysEnabled?: boolean;
 	subscriptionsEnabled?: boolean;
+	computersEnabled?: boolean;
 }

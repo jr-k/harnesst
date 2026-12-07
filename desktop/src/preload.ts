@@ -1,8 +1,9 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 
-// Only the bundled launcher page talks to the main process; the app itself,
-// local or remote, only learns that it runs in the desktop app (it then shows
-// system notifications itself, Electron having no Web Push).
+// The bundled launcher page drives the app's start. The app itself, local or
+// remote, learns that it runs in the desktop app (it then shows system
+// notifications itself, Electron having no Web Push) and places the browser
+// an agent drives next to a conversation (`browser.ts`).
 if (location.protocol === "file:") {
 	contextBridge.exposeInMainWorld("harnesstDesktop", {
 		getState: () => ipcRenderer.invoke("launcher:get-state"),
@@ -18,5 +19,23 @@ if (location.protocol === "file:") {
 		},
 	});
 } else {
-	contextBridge.exposeInMainWorld("harnesstShell", { platform: process.platform });
+	contextBridge.exposeInMainWorld("harnesstShell", {
+		platform: process.platform,
+		browser: {
+			attach: (threadId: string, rect: unknown) => ipcRenderer.invoke("browser:attach", threadId, rect),
+			state: (threadId: string) => ipcRenderer.invoke("browser:state", threadId),
+			capture: (threadId: string) => ipcRenderer.invoke("browser:capture", threadId),
+			command: (threadId: string, command: string, arg?: string) =>
+				ipcRenderer.invoke("browser:command", threadId, command, arg),
+			onState: (listener: (state: unknown) => void) => {
+				const handler = (_event: IpcRendererEvent, state: unknown) => {
+					listener(state);
+				};
+				ipcRenderer.on("browser:state", handler);
+				return () => {
+					ipcRenderer.removeListener("browser:state", handler);
+				};
+			},
+		},
+	});
 }

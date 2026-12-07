@@ -173,11 +173,9 @@ export const ADMIN_TABS: TabDefinition[] = [
 // Password, two-factor, sign-in methods and webhook-based messaging channels
 // need accounts or a public URL, which the desktop app has neither of.
 const DESKTOP_HIDDEN_TABS = new Set(["security", "authentication", "messaging"]);
-// The Computer server only exists in the desktop app.
-const DESKTOP_ONLY_TABS = new Set(["computer"]);
 
 export function isSettingsTabAvailable(key: string): boolean {
-	return isDesktop ? !DESKTOP_HIDDEN_TABS.has(key) : !DESKTOP_ONLY_TABS.has(key);
+	return !isDesktop || !DESKTOP_HIDDEN_TABS.has(key);
 }
 
 /** Tabs for the page's current family: every personal section, or the

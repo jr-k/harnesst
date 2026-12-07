@@ -19,6 +19,7 @@ import CreateTokenDialog, { type PersonalAccessToken } from "./create-token-dial
 import WorkspaceModels from "./workspace-models";
 import WorkspaceModelAccess from "./workspace-model-access";
 import WorkspaceSandboxes from "./workspace-sandboxes";
+import WorkspaceComputerAccess from "./workspace-computer-access";
 import InstanceAppearanceSettings from "./workspace-appearance";
 import WorkspaceAuthentication from "./workspace-authentication";
 import WorkspaceMessaging from "./workspace-notifications";
@@ -51,6 +52,7 @@ import {
 import { SubpageHeader } from "@/components/layout/subpage-header";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import * as authApi from "@/lib/api/resources/auth";
+import { isDesktop } from "@/lib/desktop";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useUserStore } from "@/stores/user-store";
 
@@ -166,8 +168,9 @@ const PAGE_COPY: Record<string, { title: string; description?: string }> = {
 	},
 	computer: {
 		title: "Computer",
-		description:
-			"What agents can do on this computer through the built-in Computer server: shell commands and files.",
+		description: isDesktop
+			? "What agents can do on this computer through the built-in Computer server: shell commands and files."
+			: "What agents can do on your own computers, connected through the Harnesst desktop app: shell commands and files.",
 	},
 	memories: {
 		title: "Memories",
@@ -649,6 +652,7 @@ export default function SettingsPage() {
 									onForbidden={handleForbidden}
 									onCountChange={setSandboxCount}
 								/>
+								{!isDesktop && <WorkspaceComputerAccess />}
 							</section>
 						)}
 					</div>

@@ -16,7 +16,15 @@ import { usePreferencesOnboarding } from "@/components/providers/preferences-onb
 import { Switch } from "@/components/ui/switch";
 import { useAccountNotifications } from "@/hooks/use-account-notifications";
 import { getApiErrorMessage } from "@/lib/api/errors";
-import * as desktopApi from "@/lib/api/resources/desktop";
+import { computerSudoApi } from "@/lib/api/resources/computers";
+import {
+	type SudoApi,
+	type SudoStatus,
+	desktopSudoApi,
+} from "@/lib/api/resources/desktop";
+import { isDesktop } from "@/lib/desktop";
+import { useComputersStore } from "@/stores/computers-store";
+import { useWorkspacesStore } from "@/stores/workspaces-store";
 import { getBackendVersion } from "@/lib/api/resources/system";
 import * as usersApi from "@/lib/api/resources/users";
 import { useDesktopShell } from "@/hooks/use-desktop-shell";
@@ -377,12 +385,13 @@ export function ComputerSettings() {
 
 	return (
 		<>
+			{!isDesktop && <ConnectedComputers />}
 			<SettingsSection title="Approvals">
 				<SettingsRow
 					title="Allow all Computer actions"
 					description={
 						error ??
-						"Agents run shell commands and change files on this computer without asking first. Reading files and folders never asks."
+						`Agents run shell commands and change files on ${isDesktop ? "this computer" : "your computers"} without asking first. Reading files and folders never asks.`
 					}
 					descriptionTone={error ? "error" : "default"}
 					control={
@@ -397,13 +406,138 @@ export function ComputerSettings() {
 					}
 				/>
 			</SettingsSection>
-			<SudoPasswordSettings />
+			{isDesktop && <SudoPasswordSettings api={desktopSudoApi} />}
 		</>
 	);
 }
 
-function SudoPasswordSettings() {
-	const [status, setStatus] = useState<desktopApi.SudoStatus | null>(null);
+const PLATFORM_LABELS: Record<string, string> = {
+	darwin: "macOS",
+	win32: "Windows",
+	linux: "Linux",
+};
+
+function ConnectedComputers() {
+	const computers = useComputersStore((state) => state.computers);
+	const initialized = useComputersStore((state) => state.isInitialized);
+	const refreshComputers = useComputersStore((state) => state.refreshComputers);
+	const removeComputer = useComputersStore((state) => state.removeComputer);
+	const workspace = useWorkspacesStore((state) =>
+		state.workspaces.find((item) => item.id === state.activeWorkspaceId),
+	);
+	const [removing, setRemoving] = useState<string | null>(null);
+	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		refreshComputers().catch((caught: unknown) => {
+			setError(getApiErrorMessage(caught, "Could not load your computers."));
+		});
+	}, [refreshComputers]);
+
+	const remove = async (computerId: string) => {
+		setRemoving(computerId);
+		setError(null);
+		try {
+			await removeComputer(computerId);
+		} catch (caught) {
+			setError(getApiErrorMessage(caught, "Could not remove this computer."));
+		} finally {
+			setRemoving(null);
+		}
+	};
+
+	const turnedOff = workspace?.computersEnabled === false;
+
+	return (
+		<>
+			<SettingsSection
+				title="Computers"
+				description={
+					turnedOff
+						? "An admin turned connected computers off in this workspace, so its agents cannot use them."
+						: "Open this server in the Harnesst desktop app and your agents can run commands and work with files on that computer, while the app is open."
+				}
+			>
+				{!initialized ? (
+					<SettingsRow
+						title="Loading your computers…"
+						control={<Loader2 className="size-4 animate-spin text-meta" />}
+					/>
+				) : computers.length === 0 ? (
+					<SettingsRow
+						title="No computer connected yet"
+						description="Install the Harnesst desktop app, choose Connect to a server and enter this server's address."
+						control={
+							<a
+								href={`${GITHUB_URL}/releases/latest`}
+								target="_blank"
+								rel="noreferrer"
+								className={settingsButtonClass}
+							>
+								Get the app
+							</a>
+						}
+					/>
+				) : (
+					computers.map((computer) => {
+						const platform = PLATFORM_LABELS[computer.platform] ?? computer.platform;
+						const presence = computer.online
+							? "Online"
+							: computer.lastSeenAt
+								? `Last seen ${new Date(computer.lastSeenAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`
+								: "Offline";
+						return (
+							<SettingsRow
+								key={computer.id}
+								title={computer.name}
+								description={`${platform} / ${presence}`}
+								control={
+									<button
+										type="button"
+										className={settingsDangerButtonClass}
+										disabled={removing !== null}
+										onClick={() => {
+											void remove(computer.id);
+										}}
+									>
+										{removing === computer.id && <Loader2 className="animate-spin" />}
+										Remove
+									</button>
+								}
+							/>
+						);
+					})
+				)}
+				{error && <p className="px-4 py-3 text-[12.5px] text-destructive">{error}</p>}
+			</SettingsSection>
+			{computers
+				.filter((computer) => computer.online && computer.sudo?.supported)
+				.map((computer) => (
+					<SudoPasswordSettings
+						key={computer.id}
+						api={computerSudoApi(computer.id)}
+						title={`Administrator access on ${computer.name}`}
+						computerLabel={computer.name}
+						initialStatus={computer.sudo}
+					/>
+				))}
+		</>
+	);
+}
+
+function SudoPasswordSettings({
+	api,
+	title = "Administrator access",
+	computerLabel = "this computer",
+	initialStatus = null,
+}: {
+	api: SudoApi;
+	title?: string;
+	/** Where the password is kept, as read in a sentence. */
+	computerLabel?: string;
+	initialStatus?: SudoStatus | null;
+}) {
+	const [status, setStatus] = useState<SudoStatus | null>(initialStatus);
 	const [editing, setEditing] = useState(false);
 	const [password, setPassword] = useState("");
 	const [busy, setBusy] = useState(false);
@@ -413,19 +547,20 @@ function SudoPasswordSettings() {
 	);
 
 	useEffect(() => {
-		desktopApi
-			.getSudoStatus()
+		if (initialStatus) return;
+		api
+			.getStatus()
 			.then(setStatus)
 			.catch((caught: unknown) => {
 				setError(getApiErrorMessage(caught, "Could not load this setting."));
 			});
-	}, []);
+	}, [api, initialStatus]);
 
 	const toggleAutoApprove = async (checked: boolean) => {
 		setBusy(true);
 		setAutoApproveError(null);
 		try {
-			setStatus(await desktopApi.setSudoAutoApprove(checked));
+			setStatus(await api.setAutoApprove(checked));
 		} catch (caught) {
 			setAutoApproveError(
 				getApiErrorMessage(caught, "Could not save this choice."),
@@ -435,7 +570,7 @@ function SudoPasswordSettings() {
 		}
 	};
 
-	const run = async (action: () => Promise<desktopApi.SudoStatus>) => {
+	const run = async (action: () => Promise<SudoStatus>) => {
 		setBusy(true);
 		setError(null);
 		try {
@@ -453,11 +588,11 @@ function SudoPasswordSettings() {
 	const description = unsupported
 		? "Not available on this system. Windows asks for administrator approval in its own dialog."
 		: status?.saved
-			? "Saved, so approving a sudo command no longer asks for it. It is stored encrypted on this computer and hidden from command output."
-			: "Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on this computer.";
+			? `Saved, so approving a sudo command no longer asks for it. It is stored encrypted on ${computerLabel} and hidden from command output.`
+			: `Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on ${computerLabel}.`;
 
 	return (
-		<SettingsSection title="Administrator access">
+		<SettingsSection title={title}>
 			<SettingsRow
 				title="Session password for sudo"
 				htmlFor={editing ? "sudo-password" : undefined}
@@ -493,7 +628,7 @@ function SudoPasswordSettings() {
 								className={settingsDangerButtonClass}
 								disabled={busy}
 								onClick={() => {
-									void run(desktopApi.forgetSudoPassword);
+									void run(() => api.forgetPassword());
 								}}
 							>
 								Remove
@@ -517,7 +652,7 @@ function SudoPasswordSettings() {
 						className="mt-3 flex flex-col gap-2 sm:flex-row"
 						onSubmit={(event) => {
 							event.preventDefault();
-							void run(() => desktopApi.saveSudoPassword(password));
+							void run(() => api.savePassword(password));
 						}}
 					>
 						<input
@@ -530,7 +665,7 @@ function SudoPasswordSettings() {
 							onChange={(event) => {
 								setPassword(event.target.value);
 							}}
-							placeholder="Password of this computer's session"
+							placeholder="Session password of the computer"
 							className={`sm:max-w-[320px] ${settingsInputClass}`}
 						/>
 						<button

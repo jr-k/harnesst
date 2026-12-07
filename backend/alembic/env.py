@@ -9,6 +9,7 @@ from app.appearance import models as appearance_models  # noqa: F401
 from app.artifacts import models as artifact_models  # noqa: F401
 from app.auth import models as auth_models  # noqa: F401
 from app.auth.tokens import models as auth_token_models  # noqa: F401
+from app.computers import models as computer_models  # noqa: F401
 from app.database_connections import models as database_connection_models  # noqa: F401
 from app.integrations.slack import db_models as slack_models  # noqa: F401
 from app.integrations.telegram import db_models as telegram_models  # noqa: F401

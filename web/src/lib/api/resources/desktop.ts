@@ -8,40 +8,45 @@ export interface SudoStatus {
   autoApprove: boolean;
 }
 
-const SUDO_PATH = "/desktop/computer/sudo";
-
-export async function getSudoStatus(): Promise<SudoStatus> {
-  const { data } = await api.get<SudoStatus>(SUDO_PATH);
-  return data;
+/** The sudo settings of one computer: the desktop app's own, or a
+ * computer connected to this server (`computers.ts`), which keeps them. */
+export interface SudoApi {
+  getStatus(): Promise<SudoStatus>;
+  /** Checked with sudo before it is saved. */
+  savePassword(password: string, autoApprove?: boolean): Promise<SudoStatus>;
+  forgetPassword(): Promise<SudoStatus>;
+  setAutoApprove(autoApprove: boolean): Promise<SudoStatus>;
+  /** For the next approved sudo command only; checked with sudo, never saved. */
+  givePasswordOnce(password: string): Promise<void>;
 }
 
-/** Checked with sudo before it is saved. */
-export async function saveSudoPassword(
-  password: string,
-  autoApprove?: boolean,
-): Promise<SudoStatus> {
-  const { data } = await api.put<SudoStatus>(`${SUDO_PATH}/password`, {
-    password,
-    autoApprove,
-  });
-  return data;
+export function sudoApi(path: string): SudoApi {
+  return {
+    async getStatus() {
+      const { data } = await api.get<SudoStatus>(path);
+      return data;
+    },
+    async savePassword(password, autoApprove) {
+      const { data } = await api.put<SudoStatus>(`${path}/password`, {
+        password,
+        autoApprove,
+      });
+      return data;
+    },
+    async forgetPassword() {
+      const { data } = await api.delete<SudoStatus>(`${path}/password`);
+      return data;
+    },
+    async setAutoApprove(autoApprove) {
+      const { data } = await api.put<SudoStatus>(`${path}/auto-approve`, {
+        autoApprove,
+      });
+      return data;
+    },
+    async givePasswordOnce(password) {
+      await api.post(`${path}/once`, { password });
+    },
+  };
 }
 
-export async function forgetSudoPassword(): Promise<SudoStatus> {
-  const { data } = await api.delete<SudoStatus>(`${SUDO_PATH}/password`);
-  return data;
-}
-
-export async function setSudoAutoApprove(
-  autoApprove: boolean,
-): Promise<SudoStatus> {
-  const { data } = await api.put<SudoStatus>(`${SUDO_PATH}/auto-approve`, {
-    autoApprove,
-  });
-  return data;
-}
-
-/** For the next approved sudo command only; checked with sudo, never saved. */
-export async function giveSudoPasswordOnce(password: string): Promise<void> {
-  await api.post(`${SUDO_PATH}/once`, { password });
-}
+export const desktopSudoApi = sudoApi("/desktop/computer/sudo");

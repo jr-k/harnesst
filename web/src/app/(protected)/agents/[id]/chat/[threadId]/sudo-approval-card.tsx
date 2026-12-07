@@ -1,14 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { getApiErrorMessage } from "@/lib/api/errors";
-import * as desktopApi from "@/lib/api/resources/desktop";
-import type {
-  ElicitationInterrupt,
-  ElicitationResponse,
+import {
+  computerServerName,
+  computerSudoApi,
+} from "@/lib/api/resources/computers";
+import {
+  type SudoApi,
+  type SudoStatus,
+  desktopSudoApi,
+} from "@/lib/api/resources/desktop";
+import { isDesktop } from "@/lib/desktop";
+import {
+  type ElicitationInterrupt,
+  type ElicitationResponse,
+  getToolMetadata,
 } from "@/lib/transcript";
+import { useComputersStore } from "@/stores/computers-store";
 
 /** Field the Computer server's sudo question carries (`app/desktop/elevation.py`). */
 const SUDO_FIELD = "always_approve_sudo";
@@ -24,6 +35,28 @@ export function isSudoApproval(interrupt: ElicitationInterrupt): boolean {
 }
 
 type Choice = "approve" | "always" | "deny";
+
+/** The computer running the command: the desktop app's own, or the
+ * connected computer whose Computer server the tool belongs to. Undefined
+ * while the computers load, null when it is not among them. */
+function useSudoApi(toolName: string): SudoApi | null | undefined {
+  const computers = useComputersStore((state) => state.computers);
+  const initialized = useComputersStore((state) => state.isInitialized);
+  const fetchComputers = useComputersStore((state) => state.fetchComputers);
+  useEffect(() => {
+    fetchComputers().catch(() => undefined);
+  }, [fetchComputers]);
+  return useMemo(() => {
+    if (isDesktop) return desktopSudoApi;
+    if (!initialized) return undefined;
+    const names = computers.map(computerServerName);
+    const { serverName } = getToolMetadata(toolName, names);
+    const computer = computers.find(
+      (candidate) => computerServerName(candidate) === serverName,
+    );
+    return computer ? computerSudoApi(computer.id) : null;
+  }, [computers, initialized, toolName]);
+}
 
 /** Approve once, always approve or deny sudo for one command. Without a saved
  * password it asks for one; the password goes to the desktop API, never into
@@ -43,7 +76,8 @@ export function SudoApprovalCard({
   disabled?: boolean;
 }) {
   const request = interrupt.requests[0];
-  const [status, setStatus] = useState<desktopApi.SudoStatus | null>(null);
+  const sudoApi = useSudoApi(interrupt.tool_name);
+  const [status, setStatus] = useState<SudoStatus | null>(null);
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState<Choice | null>(null);
   const [sent, setSent] = useState(false);
@@ -55,15 +89,22 @@ export function SudoApprovalCard({
   );
 
   useEffect(() => {
-    desktopApi
-      .getSudoStatus()
+    if (sudoApi === null) {
+      setError(
+        "This computer is not connected. Open the Harnesst app on it, then try again.",
+      );
+    }
+    if (!sudoApi) return;
+    setError(null);
+    sudoApi
+      .getStatus()
       .then(setStatus)
       .catch((caught: unknown) => {
         setError(
           getApiErrorMessage(caught, "Could not load the sudo settings."),
         );
       });
-  }, []);
+  }, [sudoApi]);
 
   const needsPassword = status !== null && !status.saved;
 
@@ -85,11 +126,12 @@ export function SudoApprovalCard({
         );
       } else {
         const always = choice === "always";
+        if (!sudoApi) throw new Error("This computer is not connected.");
         if (needsPassword) {
-          if (always) await desktopApi.saveSudoPassword(password, true);
-          else await desktopApi.giveSudoPasswordOnce(password);
+          if (always) await sudoApi.savePassword(password, true);
+          else await sudoApi.givePasswordOnce(password);
         } else if (always) {
-          await desktopApi.setSudoAutoApprove(true);
+          await sudoApi.setAutoApprove(true);
         }
         await respond(
           {
@@ -111,7 +153,8 @@ export function SudoApprovalCard({
     }
   };
 
-  const off = disabled || pending !== null || sent || status === null;
+  const busy = disabled || pending !== null || sent;
+  const off = busy || status === null;
   const missingPassword = needsPassword && password.length === 0;
 
   return (
@@ -180,7 +223,7 @@ export function SudoApprovalCard({
         </button>
         <button
           type="button"
-          disabled={off}
+          disabled={busy}
           onClick={() => {
             void choose("deny");
           }}

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
+  AppWindow,
   BanIcon,
   Globe2,
   Loader2,
@@ -35,6 +36,9 @@ import {
   setAgentMcpToolStatus,
 } from "@/lib/api/resources/mcp-servers";
 import { sandboxImageUrl } from "@/lib/api/resources/sandboxes";
+import { computerServerName } from "@/lib/api/resources/computers";
+import { useComputersStore } from "@/stores/computers-store";
+import { useBrowserPanel } from "@/components/artifacts/workspace";
 import { SANDBOX_PROVIDER_ICONS } from "@/lib/sandbox-providers";
 import type { MCPServer } from "@/types/mcp-servers";
 import {
@@ -55,7 +59,7 @@ type ToolIdentity = {
   serverId?: string;
   toolName: string;
   icon: string | undefined;
-  iconKind?: "web" | "computer";
+  iconKind?: "web" | "computer" | "browser";
 };
 
 /** Servers every desktop run carries without a workspace row
@@ -63,11 +67,12 @@ type ToolIdentity = {
 const DESKTOP_BUILTIN_SERVERS: readonly {
   name: string;
   icon?: string;
-  iconKind?: "computer";
+  iconKind?: "computer" | "browser";
 }[] = isDesktop
   ? [
       { name: "Harnesst", icon: "/logo.svg" },
       { name: "Computer", iconKind: "computer" },
+      { name: "Browser", iconKind: "browser" },
     ]
   : [];
 
@@ -81,10 +86,31 @@ export function useDescribeTool(
   >[],
   sandbox?: AgentResourceSandbox,
 ): DescribeTool {
+  const computers = useComputersStore((state) => state.computers);
+  const fetchComputers = useComputersStore((state) => state.fetchComputers);
+  useEffect(() => {
+    fetchComputers().catch(() => undefined);
+  }, [fetchComputers]);
+
   return useMemo(() => {
+    const builtins = [
+      ...DESKTOP_BUILTIN_SERVERS,
+      ...computers.flatMap((computer) => [
+        {
+          name: computerServerName(computer),
+          icon: undefined,
+          iconKind: "computer" as const,
+        },
+        {
+          name: `Browser ${computer.name}`,
+          icon: undefined,
+          iconKind: "browser" as const,
+        },
+      ]),
+    ];
     const known = [
       ...mcpServers.map((s) => s.name),
-      ...DESKTOP_BUILTIN_SERVERS.map((s) => s.name),
+      ...builtins.map((s) => s.name),
     ].sort((a, b) => b.length - a.length);
     return (name: string) => {
       if (isSandboxTool(name)) {
@@ -107,7 +133,7 @@ export function useDescribeTool(
         };
       }
       const { serverName, toolName } = getToolMetadata(name, known);
-      const builtin = DESKTOP_BUILTIN_SERVERS.find(
+      const builtin = builtins.find(
         (candidate) => candidate.name === serverName,
       );
       if (builtin) {
@@ -143,7 +169,7 @@ export function useDescribeTool(
             : server?.iconUrl,
       };
     };
-  }, [mcpServers, sandbox]);
+  }, [computers, mcpServers, sandbox]);
 }
 
 type ToolStepApproval = {
@@ -265,6 +291,8 @@ export const ToolStep = memo(function ToolStep({
               <Globe2 className="size-[13px] text-label dark:text-panel-dim" />
             ) : iconKind === "computer" ? (
               <Monitor className="size-[13px] text-label dark:text-panel-dim" />
+            ) : iconKind === "browser" ? (
+              <AppWindow className="size-[13px] text-label dark:text-panel-dim" />
             ) : undefined
           }
         />
@@ -350,12 +378,29 @@ export const ToolStep = memo(function ToolStep({
               )}
             </div>
           )}
+          {iconKind === "browser" && <ShowBrowserButton />}
           {input}
         </>
       )}
     </ChainStep>
   );
 });
+
+/** Brings the thread's browser back into the panel, in the desktop app. */
+const ShowBrowserButton = () => {
+  const browser = useBrowserPanel();
+  if (!browser.available) return null;
+  return (
+    <button
+      type="button"
+      onClick={browser.open}
+      className="mt-1 inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover"
+    >
+      <AppWindow className="size-3.5" />
+      Show the browser
+    </button>
+  );
+};
 
 /**
  * A step's result. The thread snapshot carries at most a preview of a large

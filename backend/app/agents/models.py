@@ -123,6 +123,12 @@ class AgentBase(SQLModel):
         default=False,
         sa_column=Column(Boolean, nullable=False, server_default="false"),
     )
+    # Only takes effect where a desktop app can show the browser: the local
+    # install, or a computer connected to this server (`app/desktop/browser_mcp`).
+    browser_enabled: bool = Field(
+        default=False,
+        sa_column=Column(Boolean, nullable=False, server_default="false"),
+    )
     tool_discovery_mode: ToolDiscoveryMode = Field(
         default=ToolDiscoveryMode.lazy,
         sa_column=Column(

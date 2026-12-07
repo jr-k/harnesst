@@ -383,6 +383,7 @@ class AgentRepository(BaseRepository[AgentDB]):
                 description=agent.description,
                 web_search_enabled=agent.web_search_enabled,
                 code_mode_enabled=agent.code_mode_enabled,
+                browser_enabled=agent.browser_enabled,
                 tool_discovery_mode=agent.tool_discovery_mode,
                 default_model_id=agent.default_model_id,
                 default_reasoning_effort=agent.default_reasoning_effort,

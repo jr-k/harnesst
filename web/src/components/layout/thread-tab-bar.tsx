@@ -7,6 +7,8 @@ import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import {
 	ArrowLeftToLine,
 	ArrowRightToLine,
+	Check,
+	CircleCheck,
 	Layers,
 	LoaderCircle,
 	MoreHorizontal,
@@ -57,8 +59,17 @@ function tabActions(
 	tabs: ThreadTab[],
 	index: number,
 	close: (threadIds: string[]) => void,
+	completedIds: string[],
 ): TabAction[][] {
 	const ids = tabs.map((tab) => tab.threadId);
+	const closeCompleted: TabAction = {
+		label: "Close completed tabs",
+		icon: <CircleCheck />,
+		disabled: completedIds.length === 0,
+		onSelect: () => {
+			close(completedIds);
+		},
+	};
 	const closeAll: TabAction = {
 		label: "Close all tabs",
 		icon: <XCircle />,
@@ -67,7 +78,7 @@ function tabActions(
 			close(ids);
 		},
 	};
-	if (index < 0) return [[closeAll]];
+	if (index < 0) return [[closeCompleted], [closeAll]];
 	return [
 		[
 			{
@@ -101,6 +112,7 @@ function tabActions(
 					close(ids.slice(index + 1));
 				},
 			},
+			closeCompleted,
 		],
 		[closeAll],
 	];
@@ -161,15 +173,20 @@ function TabMenuContent({
 	);
 }
 
-function TabStatus({ tab, active }: { tab: ThreadTab; active: boolean }) {
+function useTabThread(threadId: string) {
+	return useThreadsStore(
+		(state) =>
+			state.threads.find((thread) => thread.id === threadId) ??
+			state.tabThreads.find((thread) => thread.id === threadId),
+	);
+}
+
+/** Running, unread and completion, as the sidebar shows them. */
+function TabStatus({ tab }: { tab: ThreadTab }) {
 	const running = useActiveRunsStore((state) =>
 		state.confirmedThreadIds.includes(tab.threadId),
 	);
-	const unread = useThreadsStore(
-		(state) =>
-			state.threads.find((thread) => thread.id === tab.threadId)?.isUnread ===
-			true,
-	);
+	const thread = useTabThread(tab.threadId);
 	if (running) {
 		return (
 			<LoaderCircle
@@ -178,15 +195,33 @@ function TabStatus({ tab, active }: { tab: ThreadTab; active: boolean }) {
 			/>
 		);
 	}
-	if (unread && !active) {
-		return (
+	if (!thread) return null;
+	const completed = thread.completedAt != null;
+	return (
+		<span className="flex shrink-0 items-center gap-1.5">
+			{thread.isUnread && (
+				<span
+					role="img"
+					aria-label="Unread"
+					title="Unread"
+					className="size-1.5 rounded-full bg-brand dark:bg-panel-terminal"
+				/>
+			)}
 			<span
-				aria-label="Unread"
-				className="size-1.5 shrink-0 rounded-full bg-brand dark:bg-panel-terminal"
-			/>
-		);
-	}
-	return null;
+				role="img"
+				aria-label={completed ? "Completed" : "Open"}
+				title={completed ? "Completed" : "Open"}
+				className={cn(
+					"flex size-3 items-center justify-center rounded-full border",
+					completed
+						? "border-emerald-600 bg-emerald-600 text-white"
+						: "border-meta text-transparent dark:border-panel-dim",
+				)}
+			>
+				<Check className="size-2" strokeWidth={3} />
+			</span>
+		</span>
+	);
 }
 
 function TabAvatar({ tab, className }: { tab: ThreadTab; className?: string }) {
@@ -267,7 +302,7 @@ function DesktopTab({
 				>
 					<TabAvatar tab={tab} className="size-5 text-[10.5px]" />
 					<span className="min-w-0 flex-1 truncate">{title}</span>
-					<TabStatus tab={tab} active={active} />
+					<TabStatus tab={tab} />
 				</Link>
 				<button
 					type="button"
@@ -292,6 +327,7 @@ function MobileTabsSheet({
 	activeIndex,
 	onSelect,
 	close,
+	completedIds,
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
@@ -299,6 +335,7 @@ function MobileTabsSheet({
 	activeIndex: number;
 	onSelect: (tab: ThreadTab) => void;
 	close: (threadIds: string[]) => void;
+	completedIds: string[];
 }) {
 	const ids = tabs.map((tab) => tab.threadId);
 	const activeId = activeIndex >= 0 ? ids[activeIndex] : null;
@@ -345,7 +382,7 @@ function MobileTabsSheet({
 												</span>
 											)}
 										</span>
-										<TabStatus tab={tab} active={active} />
+										<TabStatus tab={tab} />
 									</button>
 									<button
 										type="button"
@@ -363,6 +400,18 @@ function MobileTabsSheet({
 					})}
 				</ul>
 				<div className="grid grid-cols-2 gap-2 border-t border-sidebar-border px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+					<button
+						type="button"
+						disabled={completedIds.length === 0}
+						onClick={() => {
+							close(completedIds);
+						}}
+						className="col-span-2 h-11 touch-manipulation cursor-pointer rounded-[10px] border border-sidebar-border bg-card text-[14px] font-semibold text-sidebar-foreground transition-[background-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+					>
+						{completedIds.length > 0
+							? `Close completed (${completedIds.length})`
+							: "Close completed"}
+					</button>
 					<button
 						type="button"
 						disabled={activeId === null || tabs.length < 2}
@@ -404,6 +453,8 @@ export function ThreadTabBar() {
 	const sync = useThreadTabsStore((state) => state.sync);
 	const closeTabs = useThreadTabsStore((state) => state.close);
 	const threads = useThreadsStore((state) => state.threads);
+	const tabThreads = useThreadsStore((state) => state.tabThreads);
+	const refreshTabThreads = useThreadsStore((state) => state.refreshTabThreads);
 	const [sheetOpen, setSheetOpen] = useState(false);
 	// While the pointer stays on the strip after a close, the remaining tabs
 	// keep their width so the next close button lands under the cursor.
@@ -414,6 +465,14 @@ export function ThreadTabBar() {
 	const routeAgentId = match ? decodeURIComponent(match[1]) : null;
 	const activeThreadId = match ? decodeURIComponent(match[2]) : null;
 	const activeIndex = tabs.findIndex((tab) => tab.threadId === activeThreadId);
+	const completedThreadIds = new Set(
+		[...threads, ...tabThreads]
+			.filter((thread) => thread.completedAt != null)
+			.map((thread) => thread.id),
+	);
+	const completedTabIds = tabs
+		.map((tab) => tab.threadId)
+		.filter((threadId) => completedThreadIds.has(threadId));
 
 	useEffect(() => {
 		if (!loaded) void load();
@@ -444,7 +503,7 @@ export function ThreadTabBar() {
 			useThreadTabsStore.getState().tabs.map((tab) => [tab.threadId, tab]),
 		);
 		sync(
-			threads
+			[...threads, ...tabThreads]
 				.filter((thread) => current.has(thread.id))
 				.map((thread) => {
 					const tab = threadTabFromThread(thread);
@@ -458,7 +517,14 @@ export function ThreadTabBar() {
 						: tab;
 				}),
 		);
-	}, [sync, threads]);
+	}, [sync, tabThreads, threads]);
+
+	// A tab opened on a thread beyond the sidebar's pages still shows its state.
+	const tabIdsKey = tabs.map((tab) => tab.threadId).join(",");
+	useEffect(() => {
+		if (!loaded || !tabIdsKey) return;
+		void refreshTabThreads();
+	}, [loaded, refreshTabThreads, tabIdsKey]);
 
 	const stripRef = useRef<HTMLElement | null>(null);
 	useEffect(() => {
@@ -568,7 +634,7 @@ export function ThreadTabBar() {
 								>
 									<TabAvatar tab={tab} className="size-6 text-[12px]" />
 									<span className="min-w-0 truncate">{title}</span>
-									<TabStatus tab={tab} active={isActive} />
+									<TabStatus tab={tab} />
 								</Link>
 								{isActive && (
 									<button
@@ -607,6 +673,7 @@ export function ThreadTabBar() {
 						router.push(threadTabHref(tab));
 					}}
 					close={close}
+					completedIds={completedTabIds}
 				/>
 			</div>
 		);
@@ -629,7 +696,7 @@ export function ThreadTabBar() {
 						key={tab.threadId}
 						tab={tab}
 						active={index === activeIndex}
-						groups={tabActions(tabs, index, close)}
+						groups={tabActions(tabs, index, close, completedTabIds)}
 						frozenWidth={frozenTabWidth}
 						onClose={() => {
 							const width = tabElements.current
@@ -671,7 +738,9 @@ export function ThreadTabBar() {
 							<MoreHorizontal className="size-4" />
 						</button>
 					</DropdownMenuPrimitive.Trigger>
-					<TabMenuContent groups={tabActions(tabs, activeIndex, close)} />
+					<TabMenuContent
+						groups={tabActions(tabs, activeIndex, close, completedTabIds)}
+					/>
 				</DropdownMenuPrimitive.Root>
 			)}
 		</div>

@@ -1185,6 +1185,26 @@ export default function AgentEditor({
 												{form.codeModeEnabled ? "Enabled" : "Disabled"}
 											</dd>
 										</div>
+										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
+											<div className="min-w-0 flex-1">
+												<dt className="text-[12.5px] font-semibold text-foreground">
+													Browser
+													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
+														A browser next to the conversation in the desktop app.
+													</span>
+												</dt>
+											</div>
+											<dd
+												className={cn(
+													"rounded-full px-3 py-1.5 text-[11.5px] font-semibold",
+													form.browserEnabled
+														? "bg-success-bg text-success"
+														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
+												)}
+											>
+												{form.browserEnabled ? "Enabled" : "Disabled"}
+											</dd>
+										</div>
 									</dl>
 								</div>
 							) : (
@@ -1412,6 +1432,26 @@ export default function AgentEditor({
 									}}
 								/>
 							)}
+						</div>
+						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+							<div className="min-w-0 flex-1">
+								<p className="text-[13px] font-semibold text-foreground">
+									Browser
+								</p>
+								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
+									Opens a browser next to the conversation in the desktop app,
+									to browse, fill in forms and guide you step by step. Only
+									while the desktop app is open.
+								</p>
+							</div>
+							<Switch
+								aria-label="Enable the browser"
+								checked={form.browserEnabled}
+								disabled={readOnly || !canEditAgent}
+								onCheckedChange={(checked) => {
+									setField("browserEnabled", checked);
+								}}
+							/>
 						</div>
 						</div>
 							))}

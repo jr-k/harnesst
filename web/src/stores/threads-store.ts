@@ -11,6 +11,9 @@ const PAGE_SIZE = 30;
 
 interface ThreadsState {
 	threads: Thread[];
+	/** Threads open in a tab but outside the loaded pages, kept apart so
+	 * they don't shift the sidebar's pagination offsets. */
+	tabThreads: Thread[];
 	/** Server-side total for the current user; drives hasMoreThreads. */
 	total: number;
 	isLoadingMore: boolean;
@@ -21,6 +24,8 @@ interface ThreadsState {
 	pollRecentThreads: () => Promise<void>;
 	/** Append the next page (deduped by id — new threads shift offsets). */
 	loadMoreThreads: () => Promise<void>;
+	/** Load the open tabs' threads that the loaded pages don't include. */
+	refreshTabThreads: () => Promise<void>;
 	addThread: (thread: Thread) => void;
 	removeThread: (threadId: string) => void;
 	removeThreadsForAgent: (agentId: string) => string[];
@@ -47,12 +52,46 @@ const loadFirstPageAfterPrevious = (load: () => Promise<void>) => {
 	return firstPageLoad;
 };
 
+type ThreadLists = Pick<ThreadsState, "threads" | "tabThreads">;
+
+/** Apply `update` to a thread wherever the store holds it. */
+function patchThread(
+	state: ThreadLists,
+	threadId: string,
+	update: (thread: Thread) => Thread,
+): ThreadLists {
+	const apply = (thread: Thread) => (thread.id === threadId ? update(thread) : thread);
+	return {
+		threads: state.threads.map(apply),
+		tabThreads: state.tabThreads.map(apply),
+	};
+}
+
 export const useThreadsStore = create<ThreadsState>((set, get) => ({
 	threads: [],
+	tabThreads: [],
 	total: 0,
 	isLoadingMore: false,
 	fetchThreads: async () => {
 		await get().refreshThreads();
+	},
+	refreshTabThreads: async () => {
+		const generation = getWorkspaceGeneration();
+		const loaded = new Set(get().threads.map((thread) => thread.id));
+		const missing = useThreadTabsStore
+			.getState()
+			.tabs.map((tab) => tab.threadId)
+			.filter((threadId) => !loaded.has(threadId));
+		if (missing.length === 0) {
+			if (get().tabThreads.length > 0) set({ tabThreads: [] });
+			return;
+		}
+		try {
+			const tabThreads = await threadsApi.listThreadsByIds(missing);
+			if (isCurrentWorkspaceGeneration(generation)) set({ tabThreads });
+		} catch (error) {
+			console.error("Error fetching the open tabs' threads:", error);
+		}
 	},
 	refreshThreads: () =>
 		loadFirstPageAfterPrevious(async () => {
@@ -69,6 +108,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 			} catch (error) {
 				console.error("Error fetching threads:", error);
 			}
+			await get().refreshTabThreads();
 		}),
 	pollRecentThreads: () =>
 		loadFirstPageAfterPrevious(async () => {
@@ -95,6 +135,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 			} catch (error) {
 				console.error("Error polling recent threads:", error);
 			}
+			await get().refreshTabThreads();
 		}),
 	loadMoreThreads: async () => {
 		const generation = getWorkspaceGeneration();
@@ -140,7 +181,11 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 				(thread) => thread.id !== threadId,
 			);
 			const removed = state.threads.length - threads.length;
-			return { threads, total: Math.max(0, state.total - removed) };
+			return {
+				threads,
+				tabThreads: state.tabThreads.filter((thread) => thread.id !== threadId),
+				total: Math.max(0, state.total - removed),
+			};
 		});
 	},
 	removeThreadsForAgent: (agentId) => {
@@ -159,11 +204,9 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 		return threadIds;
 	},
 	renameThread: (threadId, firstMessageContent) => {
-		set((state) => ({
-			threads: state.threads.map((thread) =>
-				thread.id === threadId ? { ...thread, firstMessageContent } : thread,
-			),
-		}));
+		set((state) =>
+			patchThread(state, threadId, (thread) => ({ ...thread, firstMessageContent })),
+		);
 	},
 	setThreadPlacement: async (threadId, projectId, folderId) => {
 		const previous = get().threads.find((thread) => thread.id === threadId);
@@ -196,59 +239,47 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 		}
 	},
 	setThreadCompleted: async (threadId, completed) => {
-		const previous = get().threads.find((thread) => thread.id === threadId);
+		const { threads, tabThreads } = get();
+		const previous = [...threads, ...tabThreads].find(
+			(thread) => thread.id === threadId,
+		);
 		const completedAt = completed ? new Date().toISOString() : null;
-		set((state) => ({
-			threads: state.threads.map((thread) =>
-				thread.id === threadId
-					? {
-							...thread,
-							completedAt,
-							isUnread: completed ? false : thread.isUnread,
-						}
-					: thread,
-			),
-		}));
+		set((state) =>
+			patchThread(state, threadId, (thread) => ({
+				...thread,
+				completedAt,
+				isUnread: completed ? false : thread.isUnread,
+			})),
+		);
 		try {
 			const updated = await threadsApi.updateThreadCompletion(threadId, completed);
-			set((state) => ({
-				threads: state.threads.map((thread) =>
-					thread.id === threadId ? { ...thread, ...updated } : thread,
-				),
-			}));
+			set((state) =>
+				patchThread(state, threadId, (thread) => ({ ...thread, ...updated })),
+			);
 			return updated;
 		} catch (error) {
 			if (previous) {
-				set((state) => ({
-					threads: state.threads.map((thread) =>
-						thread.id === threadId ? previous : thread,
-					),
-				}));
+				set((state) => patchThread(state, threadId, () => previous));
 			}
 			throw error;
 		}
 	},
 	setThreadReadState: async (threadId, isUnread) => {
-		const previous = get().threads.find((thread) => thread.id === threadId);
+		const { threads, tabThreads } = get();
+		const previous = [...threads, ...tabThreads].find(
+			(thread) => thread.id === threadId,
+		);
 		const projects = useProjectsStore.getState();
 		const previousProjectThread = projects.tree
 			.flatMap((project) => project.threads)
 			.find((thread) => thread.id === threadId);
-		set((state) => ({
-			threads: state.threads.map((thread) =>
-				thread.id === threadId ? { ...thread, isUnread } : thread,
-			),
-		}));
+		set((state) => patchThread(state, threadId, (thread) => ({ ...thread, isUnread })));
 		projects.setThreadReadState(threadId, isUnread);
 		try {
 			await threadsApi.updateThreadReadState(threadId, isUnread);
 		} catch (error) {
 			if (previous) {
-				set((state) => ({
-					threads: state.threads.map((thread) =>
-						thread.id === threadId ? previous : thread,
-					),
-				}));
+				set((state) => patchThread(state, threadId, () => previous));
 			}
 			if (previousProjectThread) {
 				useProjectsStore

@@ -667,6 +667,7 @@ class ResolvedAgent:
         *,
         is_parent: bool = False,
         scope: MCPResolutionScope | None = None,
+        thread_id: UUID | None = None,
     ) -> ResolvedAgent:
         """Bind one agent's spec to a prepared toolset.
 
@@ -677,7 +678,8 @@ class ResolvedAgent:
         depending on API response assembly.
 
         `scope` carries the graph's MCP server rows, read once by `Agent.build`
-        for the parent and every subagent together.
+        for the parent and every subagent together. `thread_id` is the
+        conversation the desktop app's browser follows, when the agent has it on.
         """
         prepared = await Toolset.prepare(
             spec.mcp_servers,
@@ -686,6 +688,7 @@ class ResolvedAgent:
             spec.workspace_id,
             apply_ui=is_parent,
             scope=scope,
+            browser_thread_id=thread_id if spec.browser_enabled else None,
         )
         return cls(config=spec, prepared=prepared, sandbox=cls._resolve_sandbox(spec))
 
@@ -1002,6 +1005,7 @@ class Agent:
                 web_search_enabled=(
                     False if force_no_tools else agent_spec.web_search_enabled
                 ),
+                browser_enabled=not force_no_tools and agent_spec.browser_enabled,
             )
 
         spec = RunSpec(
@@ -1023,7 +1027,7 @@ class Agent:
             authorized_only=True,
         )
         agent = await ResolvedAgent.resolve(
-            spec.agent, db, user_id, is_parent=True, scope=scope
+            spec.agent, db, user_id, is_parent=True, scope=scope, thread_id=thread.id
         )
 
         # Backstop for the RunService.create gate: covers the race where the
@@ -1136,7 +1140,9 @@ class Agent:
         # `get_run_spec` read the agent rows and `scope` the MCP ones, so each
         # resolve is Redis/CPU work over rows already in hand.
         subagents = [
-            await ResolvedAgent.resolve(sub, db, user_id, scope=scope)
+            await ResolvedAgent.resolve(
+                sub, db, user_id, scope=scope, thread_id=thread.id
+            )
             for sub in spec.subagents
         ]
 

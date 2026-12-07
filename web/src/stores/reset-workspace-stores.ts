@@ -17,7 +17,12 @@ import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 export function resetWorkspaceStores(): void {
 	advanceWorkspaceGeneration();
 	useAgentsStore.setState({ agents: [], isInitialized: false });
-	useThreadsStore.setState({ threads: [], total: 0, isLoadingMore: false });
+	useThreadsStore.setState({
+		threads: [],
+		tabThreads: [],
+		total: 0,
+		isLoadingMore: false,
+	});
 	useProjectsStore.setState({
 		projects: [],
 		tree: [],

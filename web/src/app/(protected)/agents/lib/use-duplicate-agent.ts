@@ -27,6 +27,7 @@ export function useDuplicateAgent() {
 					visibility: source.visibility,
 					webSearchEnabled: source.webSearchEnabled ?? false,
 					codeModeEnabled: source.codeModeEnabled ?? false,
+					browserEnabled: source.browserEnabled ?? false,
 					toolDiscoveryMode: source.toolDiscoveryMode ?? "lazy",
 					defaultModelId: source.defaultModelId ?? null,
 					defaultReasoningEffort: source.defaultReasoningEffort ?? null,
