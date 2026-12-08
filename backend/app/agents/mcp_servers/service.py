@@ -253,7 +253,7 @@ class AgentMCPServerService(BaseService[AgentMCPServerDB, AgentMCPServerReposito
                 agent_id=agent_id,
                 mcp_server_id=server_id,
                 enabled_by_default=data.enabled_by_default,
-                tools=None,
+                tools=data.tools,
             )
         )
 
