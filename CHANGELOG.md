@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.36](https://github.com/jr-k/harnesst/compare/v2026.12.35...v2026.12.36) (2026-12-08)
+
+
+### Bug Fixes
+
+* **web:** hide code mode for now ([#505](https://github.com/jr-k/harnesst/issues/505)) ([152c5dd](https://github.com/jr-k/harnesst/commit/152c5ddd6b7807e70281afb9875ff91d5e649a21))
+
 ## [2026.12.35](https://github.com/jr-k/harnesst/compare/v2026.12.34...v2026.12.35) (2026-12-07)
 
 
