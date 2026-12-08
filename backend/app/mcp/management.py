@@ -13,7 +13,12 @@ from pydantic import BaseModel, Field
 from app.agents.core.service import AgentService
 from app.agents.mcp_servers.service import AgentMCPServerService
 from app.agents.models import EffectivePermission
-from app.agents.schemas import AgentPermissionCreate
+from app.agents.schemas import (
+    AgentMCPServerCreate,
+    AgentMCPServerPatch,
+    AgentMCPServerResponse,
+    AgentPermissionCreate,
+)
 from app.appearance.schemas import InstanceAppearancePatch
 from app.appearance.service import InstanceAppearanceService
 from app.auth.configuration import WorkspaceAuthenticationService
@@ -179,6 +184,7 @@ def _apply_tool_annotations(mcp: MCPServer) -> None:
         "restore_",
     )
     open_world_names = {
+        "add_agent_mcp_server",
         "list_mcp_server_tools",
         "test_mcp_server",
         "preview_skill_source",
@@ -919,6 +925,78 @@ def register_management_tools(mcp: MCPServer) -> None:
                 "use this agent",
             )
             return await service.describe_readiness(agent_id, str(user.id))
+
+    # Agent MCP server bindings
+
+    @mcp.tool()
+    async def add_agent_mcp_server(
+        agent_id: UUID,
+        mcp_server_id: UUID,
+        ctx: Context,
+        data: AgentMCPServerCreate | None = None,
+    ) -> dict[str, Any]:
+        """Bind one MCP server to an agent, leaving its other bindings untouched.
+
+        The server's tools are discovered and default to always_allow; statuses
+        given in `data.tools` take precedence. On a server already bound, a sent
+        `tools` map replaces that binding's map.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = AgentService(db, workspace_id)
+            await _require_agent(
+                service,
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's MCP servers",
+            )
+            link = await service.attach_mcp_server(
+                agent_id, mcp_server_id, data or AgentMCPServerCreate(), user.id
+            )
+            return to_json(AgentMCPServerResponse.model_validate(link))
+
+    @mcp.tool()
+    async def update_agent_mcp_server(
+        agent_id: UUID,
+        mcp_server_id: UUID,
+        data: AgentMCPServerPatch,
+        ctx: Context,
+    ) -> dict[str, Any]:
+        """Change one MCP server binding of an agent.
+
+        `tools` is merged into the stored map: only the tools sent change
+        status, the others keep theirs.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            await _require_agent(
+                AgentService(db, workspace_id),
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's MCP servers",
+            )
+            link = await AgentMCPServerService(db, workspace_id).update(
+                agent_id, mcp_server_id, data
+            )
+            return to_json(AgentMCPServerResponse.model_validate(link))
+
+    @mcp.tool()
+    async def remove_agent_mcp_server(
+        agent_id: UUID, mcp_server_id: UUID, ctx: Context
+    ) -> dict[str, bool]:
+        """Unbind one MCP server from an agent, leaving its other bindings untouched."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            await _require_agent(
+                AgentService(db, workspace_id),
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's MCP servers",
+            )
+            await AgentMCPServerService(db, workspace_id).delete(
+                agent_id, mcp_server_id
+            )
+            return {"removed": True}
 
     # MCP servers
 
