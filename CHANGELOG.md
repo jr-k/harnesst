@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.38](https://github.com/jr-k/harnesst/compare/v2026.12.37...v2026.12.38) (2026-12-08)
+
+
+### Features
+
+* **mcp:** single-binding agent tools and Harnesst tool sync on startup ([#509](https://github.com/jr-k/harnesst/issues/509)) ([0ce2fda](https://github.com/jr-k/harnesst/commit/0ce2fda939160fab0f26026a427c662852af3cae))
+
 ## [2026.12.37](https://github.com/jr-k/harnesst/compare/v2026.12.36...v2026.12.37) (2026-12-08)
 
 
