@@ -592,6 +592,7 @@ export default function AgentEditor({
 					<div className="[&>div]:mt-0">
 						<AgentSkillList
 							readOnly={readOnly}
+							defaultsOverridden={form.toolDiscoveryMode === "lazy"}
 							query={capabilityQuery}
 							skillIds={form.skillIds}
 							disabledByDefaultIds={form.disabledSkillIdsByDefault}
@@ -647,6 +648,7 @@ export default function AgentEditor({
 					<div className="[&>div]:mt-0">
 						<AgentSubagentList
 							readOnly={readOnly}
+							defaultsOverridden={form.toolDiscoveryMode === "lazy"}
 							query={capabilityQuery}
 							agentId={agent?.id ?? ""}
 							isSubagent={agent?.isSubagent ?? false}

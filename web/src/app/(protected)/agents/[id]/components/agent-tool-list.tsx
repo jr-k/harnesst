@@ -30,7 +30,7 @@ interface AgentToolListProps {
 	triggerToolsReadOnly?: boolean;
 	/** Whether the viewer may edit this agent at all (default: yes). */
 	canEdit?: boolean;
-	/** The agent's default tool discovery: MCP default settings apply only in Eager and Precision. */
+	/** The agent's default tool discovery: Lazy overrides every "enabled by default" setting. */
 	toolDiscoveryMode?: ToolDiscoveryMode;
 	/**
 	 * Functional updater — applied against the LATEST draft state. Never rebuild
@@ -91,6 +91,7 @@ export default function AgentToolList({
 	resourceKind = "all",
 	query = "",
 }: AgentToolListProps) {
+	const defaultsOverridden = mode === "agent" && toolDiscoveryMode === "lazy";
 	const [allMCPServers, setAllMCPServers] = useState<MCPServer[]>([]);
 	const [allSandboxes, setAllSandboxes] = useState<Sandbox[]>([]);
 	const [expandedServerIds, setExpandedServerIds] = useState<Set<string>>(
@@ -317,10 +318,7 @@ export default function AgentToolList({
 								triggerDisabledTools={triggerDisabledTools[server.id] ?? []}
 								triggerToolsReadOnly={triggerToolsReadOnly}
 								canEdit={canEdit}
-								usesResourceSelections={
-									toolDiscoveryMode !== undefined &&
-									toolDiscoveryMode !== "lazy"
-								}
+								defaultsOverridden={defaultsOverridden}
 								onToolsChange={(tools) => {
 									handleToolsChange(server.id, tools);
 								}}
@@ -390,6 +388,7 @@ export default function AgentToolList({
 									readOnly={readOnly}
 									canToggleDefault={canToggleDefault}
 									mode={mode}
+									defaultsOverridden={defaultsOverridden}
 									onDefaultEnabledChange={(enabled) => {
 										onSandboxesChange?.(
 											sandboxes.map((candidate) =>

@@ -179,42 +179,47 @@ export function ConnectServersDialog({
 		() => new Set(resourceSettings.disabledSubagentIds),
 		[resourceSettings.disabledSubagentIds],
 	);
-	const enabledServerCount = servers.filter(
-		(server) => !disabledServerIds.has(server.id),
+	// Lazy and Force all enable every resource, No tools none: the selections
+	// are shown as the mode applies them and can't be changed.
+	const modeOverride =
+		toolMode === "lazy" || toolMode === "force_all"
+			? true
+			: toolMode === "no_tools"
+				? false
+				: null;
+	const selectionsLocked = modeOverride !== null;
+	const isServerEnabled = (id: string) =>
+		modeOverride ?? !disabledServerIds.has(id);
+	const isSkillEnabled = (id: string) =>
+		modeOverride ?? !disabledSkillIds.has(id);
+	const isSandboxEnabled = (id: string) =>
+		modeOverride ?? !disabledSandboxIds.has(id);
+	const isSubagentEnabled = (id: string) =>
+		modeOverride ?? !disabledSubagentIds.has(id);
+	const enabledServerCount = servers.filter((server) =>
+		isServerEnabled(server.id),
 	).length;
-	const enabledSkillCount = skills.filter(
-		(skill) => !disabledSkillIds.has(skill.id),
+	const enabledSkillCount = skills.filter((skill) =>
+		isSkillEnabled(skill.id),
 	).length;
-	const enabledSandboxCount = sandboxes.filter(
-		(sandbox) => !disabledSandboxIds.has(sandbox.id),
+	const enabledSandboxCount = sandboxes.filter((sandbox) =>
+		isSandboxEnabled(sandbox.id),
 	).length;
-	const enabledSubagentCount = subagents.filter(
-		(subagent) => !disabledSubagentIds.has(subagent.id),
+	const enabledSubagentCount = subagents.filter((subagent) =>
+		isSubagentEnabled(subagent.id),
 	).length;
 	const allServersEnabled =
-		servers.length > 0 &&
-		servers.every((server) => !disabledServerIds.has(server.id));
-	const someServersEnabled = servers.some(
-		(server) => !disabledServerIds.has(server.id),
-	);
+		servers.length > 0 && enabledServerCount === servers.length;
+	const someServersEnabled = enabledServerCount > 0;
 	const allSkillsEnabled =
-		skills.length > 0 &&
-		skills.every((skill) => !disabledSkillIds.has(skill.id));
-	const someSkillsEnabled = skills.some(
-		(skill) => !disabledSkillIds.has(skill.id),
-	);
+		skills.length > 0 && enabledSkillCount === skills.length;
+	const someSkillsEnabled = enabledSkillCount > 0;
 	const allSandboxesEnabled =
-		sandboxes.length > 0 &&
-		sandboxes.every((sandbox) => !disabledSandboxIds.has(sandbox.id));
-	const someSandboxesEnabled = sandboxes.some(
-		(sandbox) => !disabledSandboxIds.has(sandbox.id),
-	);
+		sandboxes.length > 0 && enabledSandboxCount === sandboxes.length;
+	const someSandboxesEnabled = enabledSandboxCount > 0;
 	const allSubagentsEnabled =
-		subagents.length > 0 &&
-		subagents.every((subagent) => !disabledSubagentIds.has(subagent.id));
-	const someSubagentsEnabled = subagents.some(
-		(subagent) => !disabledSubagentIds.has(subagent.id),
-	);
+		subagents.length > 0 && enabledSubagentCount === subagents.length;
+	const someSubagentsEnabled = enabledSubagentCount > 0;
 	const isLoadingResources =
 		open && resourcesAgentId !== agentId && loadFailedFor !== agentId;
 	const modeNotice =
@@ -222,19 +227,19 @@ export function ConnectServersDialog({
 			? {
 					label: "Lazy overrides these selections.",
 					detail:
-						"All attached resources are available, and MCP servers are chosen automatically for each prompt. Changes below are saved for Eager or Precision.",
+						"All attached resources are available, and MCP servers are chosen automatically for each prompt. Switch to Eager or Precision to choose them.",
 				}
 			: toolMode === "no_tools"
 				? {
 						label: "No tools overrides these selections.",
 						detail:
-							"No MCP server, skill, sandbox, or subagent is available. Changes below are saved for another mode.",
+							"No MCP server, skill, sandbox, or subagent is available. Switch to Eager or Precision to choose them.",
 					}
 				: toolMode === "force_all"
 					? {
 							label: "Force all overrides these selections.",
 							detail:
-								"Every attached resource and allowed MCP tool is available. Changes below are saved for Eager or Precision.",
+								"Every attached resource and allowed MCP tool is available. Switch to Eager or Precision to choose them.",
 						}
 					: null;
 
@@ -496,7 +501,7 @@ export function ConnectServersDialog({
 	const isServerDisconnected = (server: AgentResourceMCPServer) =>
 		disconnectedIds.has(server.id) && !connectedIds.has(server.id);
 	const renderServer = (server: AgentResourceMCPServer) => {
-		const isEnabled = !disabledServerIds.has(server.id);
+		const isEnabled = isServerEnabled(server.id);
 		const isDisconnected = isServerDisconnected(server);
 		const isConnecting = connectingId === server.id;
 		return (
@@ -538,6 +543,7 @@ export function ConnectServersDialog({
 							<ConnectionStatusBadge />
 							<Checkbox
 								checked={isEnabled}
+								disabled={selectionsLocked}
 								aria-disabled={resourceSettingsSaving}
 								onCheckedChange={(checked, event) => {
 									setResourceEnabled(
@@ -689,6 +695,7 @@ export function ConnectServersDialog({
 														: false
 											}
 											disabled={resourceSettingsSaving}
+											locked={selectionsLocked}
 											label="All MCP servers"
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("servers", checked);
@@ -741,6 +748,7 @@ export function ConnectServersDialog({
 														: false
 											}
 											disabled={resourceSettingsSaving}
+											locked={selectionsLocked}
 											label="All skills"
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("skills", checked);
@@ -750,7 +758,7 @@ export function ConnectServersDialog({
 								>
 									<SettingsGroup>
 										{filteredSkills.map((skill) => {
-											const isEnabled = !disabledSkillIds.has(skill.id);
+											const isEnabled = isSkillEnabled(skill.id);
 											return (
 												<ResourceRow
 													key={skill.id}
@@ -771,6 +779,7 @@ export function ConnectServersDialog({
 													trailing={
 														<Checkbox
 															checked={isEnabled}
+															disabled={selectionsLocked}
 															aria-disabled={resourceSettingsSaving}
 															onCheckedChange={(checked, event) => {
 																setResourceEnabled(
@@ -814,6 +823,7 @@ export function ConnectServersDialog({
 														: false
 											}
 											disabled={resourceSettingsSaving}
+											locked={selectionsLocked}
 											label="All sandboxes"
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("sandboxes", checked);
@@ -823,7 +833,7 @@ export function ConnectServersDialog({
 								>
 									<SettingsGroup>
 										{filteredSandboxes.map((sandbox) => {
-											const isEnabled = !disabledSandboxIds.has(sandbox.id);
+											const isEnabled = isSandboxEnabled(sandbox.id);
 											return (
 												<ResourceRow
 													key={sandbox.id}
@@ -845,6 +855,7 @@ export function ConnectServersDialog({
 															<ConnectionStatusBadge />
 															<Checkbox
 																checked={isEnabled}
+																disabled={selectionsLocked}
 																aria-disabled={resourceSettingsSaving}
 																onCheckedChange={(checked, event) => {
 																	setResourceEnabled(
@@ -888,6 +899,7 @@ export function ConnectServersDialog({
 													: false
 										}
 										disabled={resourceSettingsSaving}
+										locked={selectionsLocked}
 										label="All subagents"
 										onCheckedChange={(checked) => {
 											setAllResourcesEnabled("subagents", checked);
@@ -897,7 +909,7 @@ export function ConnectServersDialog({
 							>
 								<SettingsGroup>
 									{filteredSubagents.map((subagent) => {
-										const isEnabled = !disabledSubagentIds.has(subagent.id);
+										const isEnabled = isSubagentEnabled(subagent.id);
 										return (
 											<ResourceRow
 												key={subagent.id}
@@ -919,6 +931,7 @@ export function ConnectServersDialog({
 														<ConnectionStatusBadge />
 														<Checkbox
 															checked={isEnabled}
+															disabled={selectionsLocked}
 															aria-disabled={resourceSettingsSaving}
 															onCheckedChange={(checked, event) => {
 																setResourceEnabled(
@@ -1069,11 +1082,13 @@ function ResourceRow({
 function ResourceAllToggle({
 	checked,
 	disabled,
+	locked,
 	label,
 	onCheckedChange,
 }: {
 	checked: boolean | "indeterminate";
 	disabled: boolean;
+	locked: boolean;
 	label: string;
 	onCheckedChange: (checked: boolean) => void;
 }) {
@@ -1084,6 +1099,7 @@ function ResourceAllToggle({
 			</span>
 			<Checkbox
 				checked={checked}
+				disabled={locked}
 				aria-disabled={disabled}
 				onCheckedChange={onCheckedChange}
 				aria-label={`${checked === true ? "Disable" : "Enable"} ${label.toLowerCase()} for this conversation`}
