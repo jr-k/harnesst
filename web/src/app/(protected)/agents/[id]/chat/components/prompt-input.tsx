@@ -83,6 +83,7 @@ import {
 } from "@/components/ui/tooltip";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
+import { codeModeVisible } from "@/lib/code-mode";
 import type { ToolDiscoveryMode } from "@/types/agents";
 import type { QueuedPrompt } from "@/types/runs";
 import type {
@@ -532,6 +533,7 @@ const ChatPromptInput = ({
 			? toolDiscoveryConfig.sandboxIds
 			: [];
 	const showCodeModeSwitch =
+		codeModeVisible &&
 		onCodeModeChange !== undefined &&
 		toolDiscoveryConfig?.agentId === agentId &&
 		toolDiscoveryConfig.codeMode &&

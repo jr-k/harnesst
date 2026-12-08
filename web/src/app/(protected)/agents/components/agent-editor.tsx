@@ -49,6 +49,7 @@ import { useEditorSplit } from "@/hooks/use-editor-split";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as langfuseApi from "@/lib/api/resources/langfuse";
+import { codeModeVisible } from "@/lib/code-mode";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { UsageBadge } from "@/components/usage/usage-badge";
 import { ModelPickerChip } from "@/components/editor/model-picker-chip";
@@ -1172,26 +1173,28 @@ export default function AgentEditor({
 												{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
 											</dd>
 										</div>
-										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
-											<div className="min-w-0 flex-1">
-												<dt className="text-[12.5px] font-semibold text-foreground">
-													Code mode
-													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														MCP tools callable from scripts in the sandbox.
-													</span>
-												</dt>
+										{codeModeVisible && (
+											<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
+												<div className="min-w-0 flex-1">
+													<dt className="text-[12.5px] font-semibold text-foreground">
+														Code mode
+														<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
+															MCP tools callable from scripts in the sandbox.
+														</span>
+													</dt>
+												</div>
+												<dd
+													className={cn(
+														"rounded-full px-3 py-1.5 text-[11.5px] font-semibold",
+														form.codeModeEnabled
+															? "bg-success-bg text-success"
+															: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
+													)}
+												>
+													{form.codeModeEnabled ? "Enabled" : "Disabled"}
+												</dd>
 											</div>
-											<dd
-												className={cn(
-													"rounded-full px-3 py-1.5 text-[11.5px] font-semibold",
-													form.codeModeEnabled
-														? "bg-success-bg text-success"
-														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
-												)}
-											>
-												{form.codeModeEnabled ? "Enabled" : "Disabled"}
-											</dd>
-										</div>
+										)}
 										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
@@ -1385,61 +1388,63 @@ export default function AgentEditor({
 								}
 							/>
 						</div>
-						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
-							<div className="min-w-0 flex-1">
-								<p className="text-[13px] font-semibold text-foreground">
-									Code mode
-								</p>
-								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-									Lets the agent call its MCP tools from scripts in its
-									sandbox, to chain calls and process large results. Tools
-									that need approval stay direct calls.
-								</p>
-							</div>
-							{form.sandboxes.length === 0 && !form.codeModeEnabled ? (
-								<Tooltip delayDuration={150}>
-									<TooltipTrigger asChild>
-										<span
-											tabIndex={0}
-											aria-label="Code mode needs a sandbox"
-											className="inline-flex cursor-not-allowed rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+						{codeModeVisible && (
+							<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+								<div className="min-w-0 flex-1">
+									<p className="text-[13px] font-semibold text-foreground">
+										Code mode
+									</p>
+									<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
+										Lets the agent call its MCP tools from scripts in its
+										sandbox, to chain calls and process large results. Tools
+										that need approval stay direct calls.
+									</p>
+								</div>
+								{form.sandboxes.length === 0 && !form.codeModeEnabled ? (
+									<Tooltip delayDuration={150}>
+										<TooltipTrigger asChild>
+											<span
+												tabIndex={0}
+												aria-label="Code mode needs a sandbox"
+												className="inline-flex cursor-not-allowed rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+											>
+												<Switch
+													aria-hidden
+													tabIndex={-1}
+													checked={false}
+													disabled
+													className="pointer-events-none"
+												/>
+											</span>
+										</TooltipTrigger>
+										<TooltipContent
+											side="top"
+											align="end"
+											sideOffset={8}
+											className="max-w-64 px-3 py-2.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
 										>
-											<Switch
-												aria-hidden
-												tabIndex={-1}
-												checked={false}
-												disabled
-												className="pointer-events-none"
-											/>
-										</span>
-									</TooltipTrigger>
-									<TooltipContent
-										side="top"
-										align="end"
-										sideOffset={8}
-										className="max-w-64 px-3 py-2.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
-									>
-										<p className="text-[12px] font-semibold">
-											Needs a sandbox
-										</p>
-										<p className="mt-1 text-[11.5px] leading-[1.45] font-normal opacity-75">
-											Code mode runs your MCP tools from scripts, and scripts
-											need somewhere to run. Add a sandbox in the Sandbox tab
-											to turn it on.
-										</p>
-									</TooltipContent>
-								</Tooltip>
-							) : (
-								<Switch
-									aria-label="Enable code mode"
-									checked={form.codeModeEnabled}
-									disabled={readOnly || !canEditAgent}
-									onCheckedChange={(checked) => {
-										setField("codeModeEnabled", checked);
-									}}
-								/>
-							)}
-						</div>
+											<p className="text-[12px] font-semibold">
+												Needs a sandbox
+											</p>
+											<p className="mt-1 text-[11.5px] leading-[1.45] font-normal opacity-75">
+												Code mode runs your MCP tools from scripts, and scripts
+												need somewhere to run. Add a sandbox in the Sandbox tab
+												to turn it on.
+											</p>
+										</TooltipContent>
+									</Tooltip>
+								) : (
+									<Switch
+										aria-label="Enable code mode"
+										checked={form.codeModeEnabled}
+										disabled={readOnly || !canEditAgent}
+										onCheckedChange={(checked) => {
+											setField("codeModeEnabled", checked);
+										}}
+									/>
+								)}
+							</div>
+						)}
 						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
 							<div className="min-w-0 flex-1">
 								<p className="text-[13px] font-semibold text-foreground">
