@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.40](https://github.com/jr-k/harnesst/compare/v2026.12.39...v2026.12.40) (2026-12-08)
+
+
+### Bug Fixes
+
+* **chat:** keep lists, bold, links and code when copying answers to Slack, Discord or docs ([278a54f](https://github.com/jr-k/harnesst/commit/278a54febaa5bee03ab43475035c38678fcbaa37))
+* **slack:** replace the hourglass message with the eyes reaction on every handled message ([278a54f](https://github.com/jr-k/harnesst/commit/278a54febaa5bee03ab43475035c38678fcbaa37))
+* **slack:** tell agents their side-channel reply is delivered automatically ([278a54f](https://github.com/jr-k/harnesst/commit/278a54febaa5bee03ab43475035c38678fcbaa37))
+
 ## [2026.12.39](https://github.com/jr-k/harnesst/compare/v2026.12.38...v2026.12.39) (2026-12-08)
 
 
