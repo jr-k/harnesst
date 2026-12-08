@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.37](https://github.com/jr-k/harnesst/compare/v2026.12.36...v2026.12.37) (2026-12-08)
+
+
+### Features
+
+* **mcp:** add, update and remove a single agent MCP server binding ([#507](https://github.com/jr-k/harnesst/issues/507)) ([43ec305](https://github.com/jr-k/harnesst/commit/43ec3051997aef58bb79ef8aabdab0343b939111))
+
 ## [2026.12.36](https://github.com/jr-k/harnesst/compare/v2026.12.35...v2026.12.36) (2026-12-08)
 
 
