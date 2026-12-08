@@ -40,12 +40,8 @@ interface AgentMCPServerProps {
 	triggerToolsReadOnly?: boolean;
 	/** Whether the viewer may edit this agent at all (default: yes). */
 	canEdit?: boolean;
-	/**
-	 * The agent's tool discovery uses per-conversation resource selections
-	 * (Eager, Precision), the only modes where `enabledByDefault` has an
-	 * effect. Agent mode shows its settings button only then.
-	 */
-	usesResourceSelections?: boolean;
+	/** The agent's tool discovery (Lazy) enables every server, whatever `enabledByDefault` says. */
+	defaultsOverridden?: boolean;
 	/** Draft update: the complete per-tool map for this server. */
 	onToolsChange?: (tools: Record<string, ToolStatus>) => void;
 	/** Draft update: whether new conversations start with this server enabled. */
@@ -206,7 +202,7 @@ export default function AgentMCPServer({
 	triggerDisabledTools = [],
 	triggerToolsReadOnly = false,
 	canEdit = true,
-	usesResourceSelections = false,
+	defaultsOverridden = false,
 	onToolsChange,
 	onDefaultEnabledChange,
 	onTriggerToolEnabledChange,
@@ -218,7 +214,7 @@ export default function AgentMCPServer({
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const defaultToggleDisabled =
 		canToggleDefault === false || Boolean(readOnly && !canToggleDefault);
-	const showSettings = mode === "agent" && usesResourceSelections;
+	const showSettings = mode === "agent";
 	const [tools, setTools] = useState<MCPServerTool[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isConnected, setIsConnected] = useState(false);
@@ -752,6 +748,7 @@ export default function AgentMCPServer({
 					server={server}
 					enabledByDefault={binding.enabledByDefault ?? true}
 					disabled={defaultToggleDisabled}
+					overridden={defaultsOverridden}
 					onEnabledByDefaultChange={onDefaultEnabledChange}
 				/>
 			)}

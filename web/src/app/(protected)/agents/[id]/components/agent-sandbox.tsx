@@ -26,6 +26,8 @@ interface AgentSandboxProps {
 	readOnly?: boolean;
 	canToggleDefault?: boolean;
 	mode?: "agent" | "trigger";
+	/** The agent is in Lazy mode, which enables every sandbox: shown on and locked. */
+	defaultsOverridden?: boolean;
 	onDefaultEnabledChange?: (enabled: boolean) => void;
 	/** Draft update: detach this sandbox from the agent. */
 	onRemove?: () => void;
@@ -37,6 +39,7 @@ export default function AgentSandbox({
 	readOnly,
 	canToggleDefault,
 	mode = "agent",
+	defaultsOverridden = false,
 	onDefaultEnabledChange,
 	onRemove,
 }: AgentSandboxProps) {
@@ -90,12 +93,15 @@ export default function AgentSandbox({
 							<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 								{mode === "trigger"
 									? "Allow this sandbox during automated runs"
-									: "Enable this sandbox by default"}
+									: defaultsOverridden
+										? "Lazy mode enables it in every conversation"
+										: "Enable this sandbox by default"}
 							</p>
 						</div>
 						<Switch
-							checked={enabledByDefault}
+							checked={defaultsOverridden || enabledByDefault}
 							disabled={
+								defaultsOverridden ||
 								canToggleDefault === false ||
 								(readOnly && !canToggleDefault)
 							}

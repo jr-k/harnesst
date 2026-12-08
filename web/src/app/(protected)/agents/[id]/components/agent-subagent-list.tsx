@@ -25,6 +25,8 @@ interface AgentSubagentListProps {
 	readOnly?: boolean;
 	canToggleDefault?: boolean;
 	mode?: "agent" | "trigger";
+	/** The agent is in Lazy mode, which enables every subagent: shown on and locked. */
+	defaultsOverridden?: boolean;
 	onChange?: (subagentIds: string[]) => void;
 	onDefaultEnabledChange?: (subagentId: string, enabled: boolean) => void;
 	/** Asked before a row navigates away to the subagent's page; return false
@@ -43,6 +45,7 @@ export default function AgentSubagentList({
 	readOnly,
 	canToggleDefault,
 	mode = "agent",
+	defaultsOverridden = false,
 	onChange,
 	onDefaultEnabledChange,
 	confirmLeave,
@@ -198,12 +201,15 @@ export default function AgentSubagentList({
 											<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 												{mode === "trigger"
 													? "Allow this subagent during automated runs"
-													: "Enable this subagent by default"}
+													: defaultsOverridden
+														? "Lazy mode enables it in every conversation"
+														: "Enable this subagent by default"}
 											</p>
 										</div>
 										<Switch
-											checked={enabledByDefault}
+											checked={defaultsOverridden || enabledByDefault}
 											disabled={
+												defaultsOverridden ||
 												canToggleDefault === false ||
 												(readOnly && !canToggleDefault)
 											}

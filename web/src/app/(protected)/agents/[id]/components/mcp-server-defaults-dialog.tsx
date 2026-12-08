@@ -19,14 +19,15 @@ interface MCPServerDefaultsDialogProps {
 	server: MCPServer;
 	enabledByDefault: boolean;
 	disabled?: boolean;
+	/** The agent is in Lazy mode, which enables every server: shown on and locked. */
+	overridden?: boolean;
 	onEnabledByDefaultChange?: (enabled: boolean) => void;
 }
 
 /**
- * Whether new conversations start with the server enabled. Only shown for
- * agents whose tool discovery uses per-conversation resource selections
- * (Eager, Precision): Lazy and Force all enable every server, so the
- * setting is ignored there.
+ * Whether new conversations start with the server enabled. It only has an
+ * effect with per-conversation resource selections (Eager, Precision): Lazy
+ * and Force all enable every server.
  */
 export default function MCPServerDefaultsDialog({
 	open,
@@ -34,6 +35,7 @@ export default function MCPServerDefaultsDialog({
 	server,
 	enabledByDefault,
 	disabled,
+	overridden = false,
 	onEnabledByDefaultChange,
 }: MCPServerDefaultsDialogProps) {
 	return (
@@ -64,12 +66,14 @@ export default function MCPServerDefaultsDialog({
 								Enabled in new conversations
 							</p>
 							<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-								Users can still turn it on or off in each conversation.
+								{overridden
+									? "Lazy mode enables it in every conversation."
+									: "Users can still turn it on or off in each conversation."}
 							</p>
 						</div>
 						<Switch
-							checked={enabledByDefault}
-							disabled={disabled}
+							checked={overridden || enabledByDefault}
+							disabled={disabled || overridden}
 							onCheckedChange={(checked) => {
 								onEnabledByDefaultChange?.(checked);
 							}}

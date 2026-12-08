@@ -29,6 +29,8 @@ interface AgentSkillListProps {
 	readOnly?: boolean;
 	canToggleDefault?: boolean;
 	mode?: "agent" | "trigger";
+	/** The agent is in Lazy mode, which enables every skill: shown on and locked. */
+	defaultsOverridden?: boolean;
 	onChange?: (skillIds: string[]) => void;
 	onDefaultEnabledChange?: (skillId: string, enabled: boolean) => void;
 	/** Edit mode: open the tool picker on its sandbox choice. */
@@ -55,6 +57,7 @@ export default function AgentSkillList({
 	readOnly,
 	canToggleDefault,
 	mode = "agent",
+	defaultsOverridden = false,
 	onChange,
 	onDefaultEnabledChange,
 	onEnableCodeExecution,
@@ -196,12 +199,15 @@ export default function AgentSkillList({
 												<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 													{mode === "trigger"
 														? "Allow this skill during automated runs"
-														: "Enable this skill by default"}
+														: defaultsOverridden
+															? "Lazy mode enables it in every conversation"
+															: "Enable this skill by default"}
 												</p>
 											</div>
 											<Switch
-												checked={enabledByDefault}
+												checked={defaultsOverridden || enabledByDefault}
 												disabled={
+													defaultsOverridden ||
 													canToggleDefault === false ||
 													(readOnly && !canToggleDefault)
 												}
