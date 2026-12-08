@@ -18,6 +18,7 @@ import {
 	useContextFileRemarkPlugins,
 } from "@/components/ai-elements/context-file-links";
 import { MarkdownTable } from "@/components/ai-elements/markdown-table";
+import { selectionClipboard } from "@/lib/rich-clipboard";
 import { useConfirmExternalLinks } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, HTMLAttributes } from "react";
@@ -52,12 +53,10 @@ export const MessageContent = ({
 }: MessageContentProps) => {
 	const handleCopy = (e: React.ClipboardEvent) => {
 		const selection = document.getSelection();
-		if (selection) {
-			const cleanText = selection
-				.toString()
-				.replace(/\n\s*\n/g, "\n")
-				.trim();
-			e.clipboardData.setData("text/plain", cleanText);
+		const copied = selection ? selectionClipboard(selection) : null;
+		if (copied) {
+			e.clipboardData.setData("text/html", copied.html);
+			e.clipboardData.setData("text/plain", copied.text);
 			e.preventDefault();
 		}
 	};

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID
 
@@ -23,10 +23,18 @@ _MESSAGE_CHUNK_CHARS = 4_096
 _MAX_MESSAGE_CHARS = 16_384
 
 
+WHATSAPP_DELIVERY_INSTRUCTIONS = """## WhatsApp conversation
+
+The user is writing to you from WhatsApp. Your reply is sent automatically in \
+that chat, so answer directly: do not send your answer again with a WhatsApp \
+tool, and do not ask whether to send it on WhatsApp."""
+
+
 @dataclass(frozen=True)
 class WhatsAppRunTools:
     tools: tuple[BaseTool, ...] = ()
     interrupt_on: dict[str, bool] | None = None
+    instructions: str | None = None
 
 
 def _message_chunks(text: str) -> list[str]:
@@ -84,6 +92,22 @@ def _bound_whatsapp_tools(
 
 
 async def build_whatsapp_run_tools(
+    db: AsyncSession,
+    delivery: dict[str, Any] | None,
+    *,
+    workspace_id: UUID,
+    agent_id: UUID,
+    user_id: UUID,
+) -> WhatsAppRunTools:
+    bundle = await _whatsapp_run_tools(
+        db, delivery, workspace_id=workspace_id, agent_id=agent_id, user_id=user_id
+    )
+    if isinstance(delivery, dict) and delivery.get("channel") == "whatsapp":
+        return replace(bundle, instructions=WHATSAPP_DELIVERY_INSTRUCTIONS)
+    return bundle
+
+
+async def _whatsapp_run_tools(
     db: AsyncSession,
     delivery: dict[str, Any] | None,
     *,

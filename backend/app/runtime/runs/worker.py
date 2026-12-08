@@ -152,9 +152,9 @@ class RunWorker:
         db: AsyncSession,
         record: RunDB,
         agent_id: UUID,
-    ) -> tuple[list[BaseTool], dict[str, bool]]:
+    ) -> tuple[list[BaseTool], dict[str, bool], str | None]:
         if self._runtime_tool_factory is None:
-            return [], {}
+            return [], {}, None
         try:
             resolved = await self._runtime_tool_factory(
                 db,
@@ -163,10 +163,14 @@ class RunWorker:
                 agent_id=agent_id,
                 user_id=record.user_id,
             )
-            return list(resolved.tools), dict(resolved.interrupt_on or {})
+            return (
+                list(resolved.tools),
+                dict(resolved.interrupt_on or {}),
+                resolved.instructions,
+            )
         except Exception:
             logger.exception("Runtime tool factory failed for run %s", record.id)
-            return [], {}
+            return [], {}, None
 
     async def _execute(
         self, record: RunDB, events: RunEventStream, cancel_watch: asyncio.Task
@@ -264,17 +268,19 @@ class RunWorker:
                 include_archived=True,
             )
             await agents.ensure_subagent_scopes(thread.agent_id)
-            runtime_tools, runtime_tool_interrupt_on = await self._runtime_tools(
-                db,
-                record,
-                thread.agent_id,
-            )
+            (
+                runtime_tools,
+                runtime_tool_interrupt_on,
+                runtime_instructions,
+            ) = await self._runtime_tools(db, record, thread.agent_id)
             runtime_options: dict[str, Any] = {}
             if runtime_tools:
                 runtime_options = {
                     "runtime_tools": runtime_tools,
                     "runtime_tool_interrupt_on": runtime_tool_interrupt_on,
                 }
+            if runtime_instructions:
+                runtime_options["runtime_instructions"] = runtime_instructions
             agent = await Agent.build(
                 thread=thread,
                 db=db,

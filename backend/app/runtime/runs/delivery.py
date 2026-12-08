@@ -51,10 +51,12 @@ def compose_delivery_factories(
 
 
 class RuntimeToolBundle(Protocol):
-    """Integration-owned tools and their run-local approval policy."""
+    """Integration-owned tools, their run-local approval policy, and what the
+    supervisor must know about the channel its answer is delivered to."""
 
     tools: Sequence[BaseTool]
     interrupt_on: dict[str, bool] | None
+    instructions: str | None
 
 
 class RuntimeToolFactory(Protocol):
@@ -75,6 +77,7 @@ class RuntimeToolFactory(Protocol):
 class CombinedRuntimeToolBundle:
     tools: tuple[BaseTool, ...] = ()
     interrupt_on: dict[str, bool] | None = None
+    instructions: str | None = None
 
 
 def compose_runtime_tool_factories(
@@ -92,6 +95,7 @@ def compose_runtime_tool_factories(
     ) -> CombinedRuntimeToolBundle:
         tools: list[BaseTool] = []
         interrupt_on: dict[str, bool] = {}
+        instructions: list[str] = []
         names: set[str] = set()
         for factory in factories:
             resolved = await factory(
@@ -107,6 +111,10 @@ def compose_runtime_tool_factories(
                 names.add(item.name)
                 tools.append(item)
             interrupt_on.update(resolved.interrupt_on or {})
-        return CombinedRuntimeToolBundle(tuple(tools), interrupt_on)
+            if resolved.instructions:
+                instructions.append(resolved.instructions)
+        return CombinedRuntimeToolBundle(
+            tuple(tools), interrupt_on, "\n\n".join(instructions) or None
+        )
 
     return cast(RuntimeToolFactory, build)

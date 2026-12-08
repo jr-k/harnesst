@@ -11,7 +11,7 @@ import logging
 import re
 import unicodedata
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from typing import Any
 from uuid import UUID
@@ -62,12 +62,21 @@ class SlackChannel:
     name: str
 
 
+SLACK_DELIVERY_INSTRUCTIONS = """## Slack conversation
+
+The user is writing to you from a Slack thread. Your reply is posted \
+automatically in that thread, so answer directly: do not post your answer \
+again with a Slack tool, and do not ask whether to post it on Slack. Use Slack \
+tools only when the user asks you to read or post somewhere else."""
+
+
 @dataclass(frozen=True)
 class SlackRunTools:
     """Direct Slack tools available to interactive and autonomous runs."""
 
     tools: tuple[BaseTool, ...] = ()
     interrupt_on: dict[str, bool] | None = None
+    instructions: str | None = None
 
 
 def _channel_name(value: str) -> str:
@@ -444,6 +453,18 @@ async def build_slack_run_tools(
     user_id: UUID,  # noqa: ARG001 - shared runtime-tool factory interface
 ) -> SlackRunTools:
     """Resolve active agent Slack bots without exposing their tokens."""
+    bundle = await _slack_run_tools(db, delivery, workspace_id, agent_id)
+    if isinstance(delivery, dict) and delivery.get("channel") == "slack":
+        return replace(bundle, instructions=SLACK_DELIVERY_INSTRUCTIONS)
+    return bundle
+
+
+async def _slack_run_tools(
+    db: AsyncSession,
+    delivery: dict[str, Any] | None,
+    workspace_id: UUID,
+    agent_id: UUID,
+) -> SlackRunTools:
     service = AgentSlackBotService(db, workspace_id)
     configs = [
         config
