@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.39](https://github.com/jr-k/harnesst/compare/v2026.12.38...v2026.12.39) (2026-12-08)
+
+
+### Bug Fixes
+
+* **web:** show resource selections a tool mode overrides as locked ([#511](https://github.com/jr-k/harnesst/issues/511)) ([3b91dad](https://github.com/jr-k/harnesst/commit/3b91dade78f808fca8dd6e08b7e3d7b17da03be8))
+
 ## [2026.12.38](https://github.com/jr-k/harnesst/compare/v2026.12.37...v2026.12.38) (2026-12-08)
 
 
