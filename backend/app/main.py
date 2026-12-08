@@ -48,6 +48,7 @@ from app.integrations.whatsapp.tools import build_whatsapp_run_tools
 from app.invites.router import router as invites_router
 from app.logging_config import configure_logging
 from app.mcp.apps.router import router as mcp_apps_router
+from app.mcp.harnesst_bindings import sync_harnesst_bindings
 from app.mcp.oauth.router import router as mcp_oauth_router
 from app.mcp.router import harnesst_mcp, transport_security_settings
 from app.mcp.servers.router import router as mcp_servers_router
@@ -191,6 +192,10 @@ async def lifespan(app: FastAPI):
             background.append(
                 asyncio.create_task(scanner.run(), name="trigger-scanner")
             )
+    # One-shot: tools added to the Harnesst server reach agents bound before.
+    background.append(
+        asyncio.create_task(sync_harnesst_bindings(), name="harnesst-bindings-sync")
+    )
     for task in background:
         task.add_done_callback(_log_background_crash)
 

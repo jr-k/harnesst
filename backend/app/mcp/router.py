@@ -254,8 +254,10 @@ async def update_agent(
     leaves the instructions, bindings and per-tool settings untouched. A list
     field that is sent replaces that whole list: to change `mcp_servers`, send
     every binding with its complete `tools` map (read it with get_agent). To
-    add, change or remove a single MCP server, use add_agent_mcp_server,
-    update_agent_mcp_server or remove_agent_mcp_server instead.
+    change one binding, use the single-binding tools instead:
+    add/update/remove_agent_mcp_server, set_agent_mcp_tool_status,
+    sync_agent_mcp_server_tools, add/remove_agent_skill and
+    add/remove_agent_subagent.
     """
     async with tool_session(ctx) as (db, user, workspace_id):
         return to_json(

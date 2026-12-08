@@ -1745,6 +1745,12 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         attached = await self.skill_service.list_for_agent(agent_id)
         return next(skill for skill in attached if skill.id == skill_id)
 
+    async def detach_skill(self, agent_id: UUID, skill_id: UUID) -> None:
+        if await self.repository.get_scoped_for_update(agent_id) is None:
+            raise NotFoundError(self.not_found_message)
+        await self.skill_service.remove_for_agent(agent_id, skill_id)
+        await self._stage_agents_changed()
+
     async def set_subagents(
         self,
         agent_id: UUID,

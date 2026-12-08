@@ -581,6 +581,20 @@ class SkillService(BaseService[SkillDB, SkillRepository]):
             disabled_by_default=disabled,
         )
 
+    async def remove_for_agent(self, agent_id: UUID, skill_id: UUID) -> None:
+        """Disable one skill on an agent, keeping the others as they are."""
+        current_links = await self.repository.list_attached_links(agent_id)
+        if not any(link.skill_id == skill_id for link in current_links):
+            raise NotFoundError("Skill is not enabled on this agent")
+        kept = [link for link in current_links if link.skill_id != skill_id]
+        await self.set_for_agent(
+            agent_id,
+            [link.skill_id for link in kept],
+            disabled_by_default=[
+                link.skill_id for link in kept if not link.enabled_by_default
+            ],
+        )
+
 
 def _reject_files(data: SkillSave) -> None:
     """A skill written in the app is one SKILL.md and nothing else.
