@@ -514,6 +514,25 @@ async def attach_skill(
     )
 
 
+@router.delete(
+    "/{agent_id}/skills/{skill_id}",
+    status_code=204,
+    dependencies=[
+        Depends(
+            require_agent_permission(
+                EffectivePermission.editor, action="edit this agent's skills"
+            )
+        )
+    ],
+)
+async def detach_skill(
+    agent_id: UUID,
+    skill_id: UUID,
+    service: AgentService = Depends(get_agent_service),
+) -> None:
+    await service.detach_skill(agent_id, skill_id)
+
+
 @router.get(
     "/{agent_id}/is-ready",
     dependencies=[

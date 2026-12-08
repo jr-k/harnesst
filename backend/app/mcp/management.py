@@ -12,12 +12,13 @@ from pydantic import BaseModel, Field
 
 from app.agents.core.service import AgentService
 from app.agents.mcp_servers.service import AgentMCPServerService
-from app.agents.models import EffectivePermission
+from app.agents.models import EffectivePermission, ToolStatus
 from app.agents.schemas import (
     AgentMCPServerCreate,
     AgentMCPServerPatch,
     AgentMCPServerResponse,
     AgentPermissionCreate,
+    AgentSubagentResponse,
 )
 from app.appearance.schemas import InstanceAppearancePatch
 from app.appearance.service import InstanceAppearanceService
@@ -185,6 +186,7 @@ def _apply_tool_annotations(mcp: MCPServer) -> None:
     )
     open_world_names = {
         "add_agent_mcp_server",
+        "sync_agent_mcp_server_tools",
         "list_mcp_server_tools",
         "test_mcp_server",
         "preview_skill_source",
@@ -996,6 +998,136 @@ def register_management_tools(mcp: MCPServer) -> None:
             await AgentMCPServerService(db, workspace_id).delete(
                 agent_id, mcp_server_id
             )
+            return {"removed": True}
+
+    @mcp.tool()
+    async def set_agent_mcp_tool_status(
+        agent_id: UUID,
+        mcp_server_id: UUID,
+        tool_name: str,
+        status: ToolStatus,
+        ctx: Context,
+    ) -> dict[str, Any]:
+        """Set one tool of an agent's MCP server binding to always_allow,
+        needs_approval or disabled. The tool must already be in the binding;
+        sync_agent_mcp_server_tools picks up tools the server added since."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            await _require_agent(
+                AgentService(db, workspace_id),
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's MCP servers",
+            )
+            link = await AgentMCPServerService(db, workspace_id).set_tool_status(
+                agent_id, mcp_server_id, tool_name, status
+            )
+            return to_json(AgentMCPServerResponse.model_validate(link))
+
+    @mcp.tool()
+    async def sync_agent_mcp_server_tools(
+        agent_id: UUID, mcp_server_id: UUID, ctx: Context
+    ) -> dict[str, Any]:
+        """Refresh a binding's tools from the live MCP server: new tools are
+        always allowed, removed ones dropped, existing statuses kept."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            await _require_agent(
+                AgentService(db, workspace_id),
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's MCP servers",
+            )
+            link = await AgentMCPServerService(db, workspace_id).sync_tools(
+                agent_id, mcp_server_id, str(user.id)
+            )
+            return to_json(AgentMCPServerResponse.model_validate(link))
+
+    # Agent skill and subagent bindings
+
+    @mcp.tool()
+    async def add_agent_skill(
+        agent_id: UUID,
+        skill_id: UUID,
+        ctx: Context,
+        enabled_by_default: bool = True,
+    ) -> dict[str, Any]:
+        """Enable one skill on an agent, leaving its other skills untouched.
+        An already-enabled skill keeps its current default."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = AgentService(db, workspace_id)
+            await _require_agent(
+                service,
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's skills",
+            )
+            return to_json(
+                await service.attach_skill(
+                    agent_id, skill_id, enabled_by_default=enabled_by_default
+                )
+            )
+
+    @mcp.tool()
+    async def remove_agent_skill(
+        agent_id: UUID, skill_id: UUID, ctx: Context
+    ) -> dict[str, bool]:
+        """Disable one skill on an agent, leaving its other skills untouched."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = AgentService(db, workspace_id)
+            await _require_agent(
+                service,
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's skills",
+            )
+            await service.detach_skill(agent_id, skill_id)
+            return {"removed": True}
+
+    @mcp.tool()
+    async def add_agent_subagent(
+        agent_id: UUID,
+        subagent_id: UUID,
+        ctx: Context,
+        enabled_by_default: bool = True,
+    ) -> dict[str, Any]:
+        """Add one subagent to an agent, leaving its other subagents untouched."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = AgentService(db, workspace_id)
+            await _require_agent(
+                service,
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's subagents",
+            )
+            link = await service.attach_subagent(
+                agent_id,
+                subagent_id,
+                enabled_by_default=enabled_by_default,
+                user_id=user.id,
+                user_role=user.role,
+                user_team_id=user.team_id,
+            )
+            return to_json(AgentSubagentResponse.model_validate(link))
+
+    @mcp.tool()
+    async def remove_agent_subagent(
+        agent_id: UUID, subagent_id: UUID, ctx: Context
+    ) -> dict[str, bool]:
+        """Remove one subagent from an agent, leaving its other subagents untouched."""
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = AgentService(db, workspace_id)
+            await _require_agent(
+                service,
+                user,
+                agent_id,
+                EffectivePermission.editor,
+                "edit this agent's subagents",
+            )
+            await service.delete_subagent(agent_id, subagent_id)
             return {"removed": True}
 
     # MCP servers

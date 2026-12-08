@@ -1,11 +1,12 @@
 from uuid import UUID
 
-from sqlalchemy import delete
+from sqlalchemy import delete, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
 from app.agents.core.repository import visible_agent_clause
 from app.agents.models import AgentDB, AgentMCPServerDB
+from app.mcp.servers.models import MCPServerDB
 from app.repository import BaseRepository
 
 
@@ -52,6 +53,26 @@ class AgentMCPServerRepository(BaseRepository[AgentMCPServerDB]):
     async def list_for_server(self, server_id: UUID) -> list[AgentMCPServerDB]:
         stmt = select(AgentMCPServerDB).where(
             AgentMCPServerDB.mcp_server_id == server_id
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def list_for_managed_or_url_for_update(
+        self, managed_by: str, url: str
+    ) -> list[AgentMCPServerDB]:
+        """Bindings, in every workspace, to the servers a control plane manages
+        or that were added by hand at `url`."""
+        bare = url.rstrip("/")
+        stmt = (
+            select(AgentMCPServerDB)
+            .join(MCPServerDB, MCPServerDB.id == AgentMCPServerDB.mcp_server_id)
+            .where(
+                or_(
+                    MCPServerDB.managed_by == managed_by,
+                    MCPServerDB.url.in_([bare, f"{bare}/"]),
+                )
+            )
+            .with_for_update(of=AgentMCPServerDB)
         )
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
