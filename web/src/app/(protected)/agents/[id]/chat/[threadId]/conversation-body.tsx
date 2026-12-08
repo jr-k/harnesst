@@ -73,6 +73,7 @@ import {
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useAgentsStore } from "@/stores/agents-store";
 import * as agentsApi from "@/lib/api/resources/agents";
+import { copyMarkdown } from "@/lib/rich-clipboard";
 import { describeRunError } from "@/lib/run-errors";
 import type { HitlDecision, HitlResponse } from "@/hooks/use-hitl-approvals";
 import type { AgentResourceSandbox } from "@/types/agents";
@@ -409,7 +410,7 @@ export const ConversationBody = memo(function ConversationBody({
                     )}
                     <MessageAction
                       onClick={() => {
-                        void navigator.clipboard.writeText(text);
+                        void copyMarkdown(text);
                       }}
                       label="Copy"
                     >

@@ -811,6 +811,7 @@ class Agent:
         tracing: RunTracing | None = None,
         runtime_tools: Sequence[BaseTool] = (),
         runtime_tool_interrupt_on: dict[str, bool] | None = None,
+        runtime_instructions: str | None = None,
         usage: UsageRecorder | None = None,
     ):
         self.thread = thread
@@ -829,6 +830,8 @@ class Agent:
         # agent and never included in MCP discovery.
         self.runtime_tools = list(runtime_tools)
         self.runtime_tool_interrupt_on = dict(runtime_tool_interrupt_on or {})
+        # Supervisor-only: subagents' answers never reach the delivery channel.
+        self.runtime_instructions = runtime_instructions
         # One skill set for the whole graph, frozen for this run.
         self.skills = list(skills)
         self.project_context = project_context
@@ -902,6 +905,7 @@ class Agent:
         *,
         runtime_tools: Sequence[BaseTool] = (),
         runtime_tool_interrupt_on: dict[str, bool] | None = None,
+        runtime_instructions: str | None = None,
     ) -> Agent:
         """Resolve everything a run needs from the database.
 
@@ -1200,6 +1204,7 @@ class Agent:
             project_context=project_context,
             runtime_tools=runtime_tools,
             runtime_tool_interrupt_on=runtime_tool_interrupt_on,
+            runtime_instructions=runtime_instructions,
             usage=usage,
         )
 
@@ -1299,6 +1304,9 @@ class Agent:
             system_prompt = _append_system_prompt_context(
                 system_prompt, CODE_MODE_PROMPT
             )
+        system_prompt = _append_system_prompt_context(
+            system_prompt, self.runtime_instructions
+        )
         # The gallery shows what other tools found, so an agent without any
         # (or a no-tools thread, which strips them) is not offered it.
         gallery_tools = (

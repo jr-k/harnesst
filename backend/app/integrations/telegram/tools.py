@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID
 
@@ -30,12 +30,20 @@ _MESSAGE_CHUNK_CHARS = 4_096
 _MAX_MESSAGE_CHARS = 16_384
 
 
+TELEGRAM_DELIVERY_INSTRUCTIONS = """## Telegram conversation
+
+The user is writing to you from Telegram. Your reply is sent automatically in \
+that chat, so answer directly: do not send your answer again with a Telegram \
+tool, and do not ask whether to send it on Telegram."""
+
+
 @dataclass(frozen=True)
 class TelegramRunTools:
     """Tools injected when this user can receive messages from the agent bot."""
 
     tools: tuple[BaseTool, ...] = ()
     interrupt_on: dict[str, bool] | None = None
+    instructions: str | None = None
 
 
 def _message_chunks(text: str) -> list[str]:
@@ -105,6 +113,22 @@ async def build_telegram_run_tools(
     user_id: UUID,
 ) -> TelegramRunTools:
     """Resolve a profile-bound Telegram sender for this run's user and agent."""
+    bundle = await _telegram_run_tools(
+        db, delivery, workspace_id=workspace_id, agent_id=agent_id, user_id=user_id
+    )
+    if isinstance(delivery, dict) and delivery.get("channel") == "telegram":
+        return replace(bundle, instructions=TELEGRAM_DELIVERY_INSTRUCTIONS)
+    return bundle
+
+
+async def _telegram_run_tools(
+    db: AsyncSession,
+    delivery: dict[str, Any] | None,
+    *,
+    workspace_id: UUID,
+    agent_id: UUID,
+    user_id: UUID,
+) -> TelegramRunTools:
     identity = await TelegramIdentityRepository(db).get_for_user(workspace_id, user_id)
     if identity is None:
         return TelegramRunTools()

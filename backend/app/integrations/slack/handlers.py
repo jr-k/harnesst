@@ -791,12 +791,12 @@ async def _post_link_prompt(
     )
 
 
-async def _acknowledge_agent_mention(
+async def _acknowledge_agent_message(
     client: AsyncWebClient,
     event: SlackEvent,
 ) -> None:
-    """Best-effort visual acknowledgement for an actionable channel mention."""
-    if event.type != "app_mention" or not event.channel or not event.ts:
+    """Best-effort reaction telling the user the agent took their message."""
+    if not event.channel or not event.ts:
         return
     try:
         await client.reactions_add(
@@ -807,7 +807,7 @@ async def _acknowledge_agent_mention(
     except SlackApiError as exc:
         if exc.response.get("error") != "already_reacted":
             logger.warning(
-                "Could not acknowledge Slack mention %s/%s",
+                "Could not acknowledge Slack message %s/%s",
                 event.channel,
                 event.ts,
                 exc_info=True,
@@ -923,7 +923,7 @@ async def handle_agent_message(
             )
             return
 
-        await _acknowledge_agent_mention(client, event)
+        await _acknowledge_agent_message(client, event)
 
         if binding is None:
             if not raw_question and not event.files:
