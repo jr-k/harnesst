@@ -12,9 +12,11 @@ import {
 import {
 	ArrowDown,
 	ArrowDownToLine,
+	ArrowDownWideNarrow,
 	ArrowLeft,
 	ArrowRight,
 	ArrowUp,
+	ArrowUpNarrowWide,
 	ArrowUpToLine,
 	Calendar,
 	Check,
@@ -24,6 +26,7 @@ import {
 	Hash,
 	Link2,
 	ListChecks,
+	ListFilter,
 	type LucideIcon,
 	Minus,
 	MoreHorizontal,
@@ -35,6 +38,7 @@ import {
 	SquareCheck,
 	Trash2,
 	Type,
+	X,
 } from "lucide-react";
 
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -99,6 +103,144 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
 function displayDate(iso: string): string {
 	const date = new Date(`${iso}T00:00:00Z`);
 	return Number.isNaN(date.getTime()) ? iso : dateFormat.format(date);
+}
+
+type SortDirection = "asc" | "desc";
+/** How one person looks at a table: never written to it. A checkbox column
+ *  filters on `checked` or `unchecked`, any other on a search. */
+interface TableView {
+	sort: { columnId: string; direction: SortDirection } | null;
+	filters: Record<string, string>;
+}
+
+const EMPTY_VIEW: TableView = { sort: null, filters: {} };
+
+const viewStorageKey = (fileId: string) => `harnesst:table-view:${fileId}`;
+
+function readView(fileId: string | null): TableView {
+	if (!fileId) return EMPTY_VIEW;
+	try {
+		const stored = JSON.parse(
+			window.localStorage.getItem(viewStorageKey(fileId)) ?? "null",
+		) as Partial<TableView> | null;
+		const sort = stored?.sort;
+		return {
+			sort:
+				sort &&
+				typeof sort.columnId === "string" &&
+				(sort.direction === "asc" || sort.direction === "desc")
+					? sort
+					: null,
+			filters:
+				stored?.filters && typeof stored.filters === "object"
+					? Object.fromEntries(
+							Object.entries(stored.filters).filter(
+								(entry): entry is [string, string] =>
+									typeof entry[1] === "string" && entry[1] !== "",
+							),
+						)
+					: {},
+		};
+	} catch {
+		return EMPTY_VIEW;
+	}
+}
+
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+const isEmptyCell = (value: ProjectTableCellValue | undefined) =>
+	value === null ||
+	value === undefined ||
+	value === "" ||
+	(Array.isArray(value) && value.length === 0);
+
+/** What a filter search looks into: the value as shown, and as typed. */
+function searchText(
+	value: ProjectTableCellValue | undefined,
+	column: ProjectTableColumn,
+	targets: RelationTargets,
+): string {
+	if (REFERENCE_TYPES.has(column.type)) {
+		return relationRefs(value)
+			.map((ref) => targets[ref]?.label ?? ref)
+			.join(" ");
+	}
+	if (value === null || value === undefined) return "";
+	const text = cellText(value, column);
+	if (column.type === "date" && typeof value === "string") {
+		return `${text} ${displayDate(value)}`;
+	}
+	if (typeof value === "number") return `${text} ${numberFormat.format(value)}`;
+	return text;
+}
+
+function matchesFilter(
+	value: ProjectTableCellValue | undefined,
+	column: ProjectTableColumn,
+	filter: string,
+	targets: RelationTargets,
+): boolean {
+	if (column.type === "checkbox") {
+		return filter === "checked" ? value === true : value !== true;
+	}
+	const needle = filter.trim().toLocaleLowerCase();
+	return (
+		!needle || searchText(value, column, targets).toLocaleLowerCase().includes(needle)
+	);
+}
+
+/** Both values are filled. */
+function compareCells(
+	left: ProjectTableCellValue | undefined,
+	right: ProjectTableCellValue | undefined,
+	column: ProjectTableColumn,
+	targets: RelationTargets,
+): number {
+	if (typeof left === "number" && typeof right === "number") return left - right;
+	if (column.type === "checkbox") return Number(left === true) - Number(right === true);
+	return collator.compare(
+		searchText(left, column, targets),
+		searchText(right, column, targets),
+	);
+}
+
+/** Filtered, then sorted with empty cells last either way. Pinned rows, just
+ *  added or edited, skip the filters so they do not vanish under the cursor. */
+function viewRows(
+	rows: ProjectTableRow[],
+	columns: ProjectTableColumn[],
+	view: TableView,
+	pinned: ReadonlySet<string>,
+	targets: RelationTargets,
+): ProjectTableRow[] {
+	const filters = columns.flatMap((column) => {
+		const filter = view.filters[column.id];
+		return filter ? [{ column, filter }] : [];
+	});
+	const kept =
+		filters.length === 0
+			? rows
+			: rows.filter(
+					(row) =>
+						pinned.has(row.id) ||
+						filters.every(({ column, filter }) =>
+							matchesFilter(row.cells[column.id], column, filter, targets),
+						),
+				);
+	const sortColumn = view.sort
+		? columns.find((column) => column.id === view.sort?.columnId)
+		: undefined;
+	if (!view.sort || !sortColumn) return kept;
+	const sign = view.sort.direction === "asc" ? 1 : -1;
+	const checkbox = sortColumn.type === "checkbox";
+	return [...kept].sort((left, right) => {
+		const a = left.cells[sortColumn.id];
+		const b = right.cells[sortColumn.id];
+		const emptyA = !checkbox && isEmptyCell(a);
+		const emptyB = !checkbox && isEmptyCell(b);
+		if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
+		return sign * compareCells(a, b, sortColumn, targets);
+	});
 }
 
 type Pos = { row: number; col: number };
@@ -498,7 +640,88 @@ export function TableGrid({
 		commit(edit.redo);
 	};
 
-	const { columns, rows } = table;
+	const { columns } = table;
+	const [view, setView] = useState<TableView>(EMPTY_VIEW);
+	const [pinned, setPinned] = useState<ReadonlySet<string>>(new Set());
+	const [filtersOpen, setFiltersOpen] = useState(false);
+	const viewLoaded = useRef<string | null>(null);
+	const filterInputs = useRef(new Map<string, HTMLElement>());
+
+	useEffect(() => {
+		viewLoaded.current = null;
+		const stored = readView(fileId);
+		queueMicrotask(() => {
+			setView(stored);
+			setPinned(new Set());
+			setFiltersOpen(Object.keys(stored.filters).length > 0);
+			viewLoaded.current = fileId;
+		});
+	}, [fileId]);
+
+	useEffect(() => {
+		if (!fileId || viewLoaded.current !== fileId) return;
+		if (!view.sort && Object.keys(view.filters).length === 0) {
+			window.localStorage.removeItem(viewStorageKey(fileId));
+		} else {
+			window.localStorage.setItem(viewStorageKey(fileId), JSON.stringify(view));
+		}
+	}, [fileId, view]);
+
+	const sortedBy = view.sort
+		? columns.find((column) => column.id === view.sort?.columnId)
+		: undefined;
+	const filtered = columns.some((column) => view.filters[column.id]);
+	const rows = viewRows(table.rows, columns, view, pinned, targets);
+
+	const changeView = (change: (current: TableView) => TableView) => {
+		setView(change);
+		setPinned(new Set());
+	};
+	const setSort = (columnId: string, direction: SortDirection | null) => {
+		changeView((current) => ({
+			...current,
+			sort: direction ? { columnId, direction } : null,
+		}));
+	};
+	const setFilter = (columnId: string, value: string) => {
+		changeView((current) => {
+			const filters = { ...current.filters };
+			if (value) filters[columnId] = value;
+			else delete filters[columnId];
+			return { ...current, filters };
+		});
+	};
+	const clearFilters = () => {
+		changeView((current) => ({ ...current, filters: {} }));
+		setFiltersOpen(false);
+		focusGrid();
+	};
+	const pendingFilter = useRef<string | null>(null);
+	const openFilter = (columnId: string) => {
+		pendingFilter.current = columnId;
+		setFiltersOpen(true);
+		requestAnimationFrame(() => {
+			filterInputs.current.get(columnId)?.focus();
+		});
+	};
+	/** Rows an edit touches stay shown until the filters change. */
+	const pin = (ids: string[]) => {
+		if (!filtered || ids.length === 0) return;
+		setPinned((current) => new Set([...current, ...ids]));
+	};
+
+	// A row just added is selected where the view puts it.
+	const focusRow = useRef<{ id: string; col: number } | null>(null);
+	useEffect(() => {
+		const target = focusRow.current;
+		if (!target) return;
+		const index = rows.findIndex((row) => row.id === target.id);
+		if (index < 0) return;
+		focusRow.current = null;
+		setActive({ row: index, col: target.col });
+		setExtent({ row: index, col: target.col });
+	}, [rows]);
+
 	const rowCount = rows.length;
 	const colCount = columns.length;
 	const clampPos = (pos: Pos | null): Pos | null =>
@@ -589,7 +812,10 @@ export function TableGrid({
 
 	const keepMenuFocus = (event: Event) => {
 		event.preventDefault();
-		if (!renaming) focusGrid();
+		const filter = pendingFilter.current;
+		pendingFilter.current = null;
+		if (filter) filterInputs.current.get(filter)?.focus();
+		else if (!renaming) focusGrid();
 	};
 
 	const cellsIn = (area: Range) =>
@@ -630,6 +856,7 @@ export function TableGrid({
 		const row = rows.find((entry) => entry.id === target.rowId);
 		const column = columns.find((entry) => entry.id === target.columnId);
 		if (row && column && value !== cellText(row.cells[column.id], column)) {
+			pin([row.id]);
 			onOperations([
 				{
 					op: "update_cells",
@@ -643,6 +870,7 @@ export function TableGrid({
 	};
 
 	const setRelation = (rowId: string, columnId: string, refs: string[]) => {
+		pin([rowId]);
 		onOperations([
 			{
 				op: "update_cells",
@@ -671,6 +899,7 @@ export function TableGrid({
 				column: target.id,
 				value: next,
 			}));
+		pin(updates.map((update) => update.rowId));
 		onOperations([{ op: "update_cells", updates }]);
 	};
 
@@ -679,7 +908,9 @@ export function TableGrid({
 		const updates = cellsIn(range)
 			.filter(({ row, column }) => row.cells[column.id] != null)
 			.map(({ row, column }) => ({ rowId: row.id, column: column.id, value: null }));
-		if (updates.length > 0) onOperations([{ op: "update_cells", updates }]);
+		if (updates.length === 0) return;
+		pin(updates.map((update) => update.rowId));
+		onOperations([{ op: "update_cells", updates }]);
 	};
 
 	/** Plain text keeps relation references, so pasting them back works;
@@ -723,6 +954,7 @@ export function TableGrid({
 		// One value over a selection fills it, as in a spreadsheet.
 		if (grid.length === 1 && grid[0].length === 1 && range) {
 			const value = grid[0][0];
+			pin(rows.slice(range.top, range.bottom + 1).map((row) => row.id));
 			onOperations([
 				{
 					op: "update_cells",
@@ -766,6 +998,7 @@ export function TableGrid({
 		if (updates.length > 0) operations.push({ op: "update_cells", updates });
 		if (added.length > 0) operations.push({ op: "add_rows", rows: added });
 		if (operations.length === 0) return;
+		pin([...updates.map((update) => update.rowId), ...added.map((row) => row.id)]);
 		onOperations(operations);
 		select(start, {
 			row: start.row + grid.length - 1,
@@ -873,10 +1106,11 @@ export function TableGrid({
 
 	const insertRow = (index: number) => {
 		const id = newTableId();
+		pin([id]);
+		focusRow.current = { id, col: active?.col ?? 0 };
 		onOperations([
 			{ op: "add_rows", rows: [{ id, cells: {} }], beforeRowId: rows[index]?.id ?? null },
 		]);
-		select({ row: index, col: active?.col ?? 0 });
 	};
 
 	const rowsFor = (index: number) =>
@@ -921,9 +1155,63 @@ export function TableGrid({
 		}
 	};
 
+	const viewMenu = (column: ProjectTableColumn): DropdownItem[] => {
+		const direction = view.sort?.columnId === column.id ? view.sort.direction : null;
+		return [
+			{
+				label: "Sort ascending",
+				icon: <ArrowUpNarrowWide />,
+				active: direction === "asc",
+				onClick: () => {
+					setSort(column.id, direction === "asc" ? null : "asc");
+				},
+			},
+			{
+				label: "Sort descending",
+				icon: <ArrowDownWideNarrow />,
+				active: direction === "desc",
+				onClick: () => {
+					setSort(column.id, direction === "desc" ? null : "desc");
+				},
+			},
+			...(direction
+				? [
+						{
+							label: "Clear sort",
+							icon: <X />,
+							onClick: () => {
+								setSort(column.id, null);
+							},
+						},
+					]
+				: []),
+			{
+				label: view.filters[column.id] ? "Edit filter" : "Filter",
+				icon: <ListFilter />,
+				onClick: () => {
+					openFilter(column.id);
+				},
+			},
+			...(view.filters[column.id]
+				? [
+						{
+							label: "Clear filter",
+							icon: <X />,
+							onClick: () => {
+								setFilter(column.id, "");
+							},
+						},
+					]
+				: []),
+		];
+	};
+
 	const columnMenu = (column: ProjectTableColumn, index: number): DropdownItem[] => {
+		if (!canManage) return viewMenu(column);
 		const ColumnTypeIcon = typeIcon(column.type);
 		return [
+			...viewMenu(column),
+			{ separator: true },
 			{
 				label: "Rename",
 				icon: <Pencil />,
@@ -1075,7 +1363,7 @@ export function TableGrid({
 					insertRow(index + 1);
 				},
 			},
-			...(index > 0
+			...(index > 0 && !sortedBy
 				? [
 						{
 							label: "Move up",
@@ -1089,7 +1377,7 @@ export function TableGrid({
 						},
 					]
 				: []),
-			...(index < rowCount - 1
+			...(index < rowCount - 1 && !sortedBy
 				? [
 						{
 							label: "Move down",
@@ -1188,7 +1476,8 @@ export function TableGrid({
 				onCopy={onCopy}
 				onCut={onCut}
 				onPaste={onPaste}
-				onFocus={() => {
+				onFocus={(event) => {
+					if (event.target !== event.currentTarget) return;
 					if (!rawActive && rowCount > 0) select({ row: 0, col: 0 });
 				}}
 				className="group/grid relative min-h-0 flex-1 overflow-auto rounded-[10px] border border-border bg-card outline-none dark:border-white/[0.07]"
@@ -1286,24 +1575,60 @@ export function TableGrid({
 															{targetPath(column.target).split("/").at(-1)}
 														</span>
 													)}
+													{view.filters[column.id] && (
+														<ListFilter
+															aria-label="Filtered"
+															className="size-3 shrink-0 text-brand"
+														/>
+													)}
 												</button>
-												{canManage && (
-													<DropdownMenu
-														align="start"
-														onCloseAutoFocus={keepMenuFocus}
-														trigger={
-															<button
-																type="button"
-																tabIndex={-1}
-																aria-label={`${column.name} column actions`}
-																className="mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/head:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
-															>
-																<ChevronDown className="size-3.5" />
-															</button>
+												{sortedBy?.id === column.id && view.sort && (
+													<button
+														type="button"
+														tabIndex={-1}
+														aria-label={
+															view.sort.direction === "asc"
+																? `Sorted ascending by ${column.name}, sort descending`
+																: `Sorted descending by ${column.name}, clear sort`
 														}
-														items={columnMenu(column, index)}
-													/>
+														title={
+															view.sort.direction === "asc"
+																? "Sorted ascending. Click to sort descending"
+																: "Sorted descending. Click to clear"
+														}
+														onMouseDown={(event) => {
+															event.preventDefault();
+														}}
+														onClick={() => {
+															setSort(
+																column.id,
+																view.sort?.direction === "asc" ? "desc" : null,
+															);
+														}}
+														className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-brand transition-colors hover:bg-hover dark:hover:bg-white/10"
+													>
+														{view.sort.direction === "asc" ? (
+															<ArrowUp className="size-3.5" />
+														) : (
+															<ArrowDown className="size-3.5" />
+														)}
+													</button>
 												)}
+												<DropdownMenu
+													align="start"
+													onCloseAutoFocus={keepMenuFocus}
+													trigger={
+														<button
+															type="button"
+															tabIndex={-1}
+															aria-label={`${column.name} column actions`}
+															className="mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/head:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
+														>
+															<ChevronDown className="size-3.5" />
+														</button>
+													}
+													items={columnMenu(column, index)}
+												/>
 											</div>
 										)}
 									</th>
@@ -1327,6 +1652,93 @@ export function TableGrid({
 								</th>
 							)}
 						</tr>
+						{(filtersOpen || filtered) && (
+							<tr>
+								<th className={cn(gutterClass, "z-[11] h-8 bg-card p-0")}>
+									<button
+										type="button"
+										tabIndex={-1}
+										aria-label="Clear filters"
+										title="Clear filters"
+										onClick={clearFilters}
+										className="flex h-8 w-full cursor-pointer items-center justify-center text-meta transition-colors hover:text-foreground"
+									>
+										<X className="size-3.5" />
+									</button>
+								</th>
+								{columns.map((column, index) => {
+									const value = view.filters[column.id] ?? "";
+									const register = (element: HTMLElement | null) => {
+										if (element) filterInputs.current.set(column.id, element);
+										else filterInputs.current.delete(column.id);
+									};
+									const stop = (event: { stopPropagation: () => void }) => {
+										event.stopPropagation();
+									};
+									const field =
+										"h-8 w-full bg-transparent px-2.5 text-[12px] font-normal text-foreground outline-none placeholder:text-faint focus:shadow-[inset_0_0_0_2px_var(--color-brand)]";
+									return (
+										<th
+											key={column.id}
+											className={cn(
+												"h-8 border-r border-b border-border bg-card p-0 dark:border-white/[0.07]",
+												index === 0 && cn("sticky z-[2]", frozenLeft),
+											)}
+										>
+											{column.type === "checkbox" ? (
+												<select
+													ref={register}
+													aria-label={`Filter ${column.name}`}
+													value={value}
+													onChange={(event) => {
+														setFilter(column.id, event.target.value);
+													}}
+													className={cn(field, "cursor-pointer", !value && "text-faint")}
+												>
+													<option value="">All</option>
+													<option value="checked">Checked</option>
+													<option value="unchecked">Unchecked</option>
+												</select>
+											) : (
+												<input
+													ref={register}
+													type="search"
+													aria-label={`Filter ${column.name}`}
+													placeholder="Filter"
+													value={value}
+													onChange={(event) => {
+														setFilter(column.id, event.target.value);
+													}}
+													onKeyDown={(event) => {
+														if (event.key === "Escape") {
+															event.preventDefault();
+															if (value) setFilter(column.id, "");
+															else if (!filtered) clearFilters();
+															else focusGrid();
+														} else if (event.key === "Enter") {
+															event.preventDefault();
+															focusGrid();
+														}
+													}}
+													onCopy={stop}
+													onCut={stop}
+													onPaste={stop}
+													className={cn(
+														field,
+														"[&::-webkit-search-cancel-button]:hidden",
+														(column.type === "number" || column.type === "percent") &&
+															"text-right",
+													)}
+												/>
+											)}
+										</th>
+									);
+								})}
+								{canManage && (
+									<th className="h-8 w-10 min-w-10 border-b border-border bg-card p-0 dark:border-white/[0.07]" />
+								)}
+							</tr>
+						)}
 					</thead>
 					<tbody>
 						{rows.map((row, rowIndex) => {
@@ -1432,6 +1844,7 @@ export function TableGrid({
 												className={cn(
 													"relative h-9 min-w-[150px] max-w-[320px] cursor-cell truncate border-r border-b border-border px-2.5 text-foreground select-none dark:border-white/[0.07]",
 													column.type === "number" && "text-right tabular-nums",
+													column.type === "date" && "pr-8",
 													colIndex === 0 && cn("sticky z-[4] bg-card", frozenLeft),
 													(inRange || rowMarked) &&
 														(colIndex === 0 ? SOFT_TINT_LAYER : "bg-brand-tint/60"),
@@ -1528,6 +1941,12 @@ export function TableGrid({
 														}}
 													/>
 												)}
+												{column.type === "date" && (
+													<Calendar
+														aria-hidden
+														className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-faint"
+													/>
+												)}
 											</td>
 										);
 									})}
@@ -1555,8 +1974,21 @@ export function TableGrid({
 						)}
 					</tbody>
 				</table>
-				{rowCount === 0 && !canManage && (
+				{table.rows.length === 0 && !canManage && (
 					<p className="px-3 py-4 text-[11.5px] text-meta">No rows yet.</p>
+				)}
+				{table.rows.length > 0 && rowCount === 0 && (
+					<p className="sticky left-0 px-3 py-4 text-[11.5px] text-meta">
+						No row matches these filters.{" "}
+						<button
+							type="button"
+							tabIndex={-1}
+							onClick={clearFilters}
+							className="cursor-pointer font-medium text-foreground underline-offset-2 hover:underline"
+						>
+							Clear filters
+						</button>
+					</p>
 				)}
 			</div>
 			{canManage && checkedCount > 0 && (
