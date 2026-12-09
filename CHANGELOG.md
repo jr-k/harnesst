@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.42](https://github.com/jr-k/harnesst/compare/v2026.12.41...v2026.12.42) (2026-12-09)
+
+
+### Features
+
+* **projects:** relation columns linking files, todo items and table rows ([4ad5152](https://github.com/jr-k/harnesst/commit/4ad51526dea3e14ad5db1072d4a9f55575d193e3))
+* **projects:** tables in project context ([4ad5152](https://github.com/jr-k/harnesst/commit/4ad51526dea3e14ad5db1072d4a9f55575d193e3))
+
 ## [2026.12.41](https://github.com/jr-k/harnesst/compare/v2026.12.40...v2026.12.41) (2026-12-09)
 
 
