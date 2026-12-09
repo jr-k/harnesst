@@ -142,6 +142,9 @@ class ProjectContextFileDB(BaseDBModel, table=True):
     )
     content: str = Field(sa_column=Column(Text, nullable=False))
     revision: int = Field(default=1, nullable=False)
+    # Rank among the files of its folder once arranged by hand; unranked files
+    # follow, by name.
+    position: int | None = Field(default=None, nullable=True)
 
 
 class ProjectContextFolderDB(BaseDBModel, table=True):
@@ -163,3 +166,6 @@ class ProjectContextFolderDB(BaseDBModel, table=True):
     path: str = Field(max_length=500, nullable=False)
     # `#RRGGBB`; none shows the default folder color.
     color: str | None = Field(default=None, max_length=7, nullable=True)
+    # Rank among the subfolders of its parent once arranged by hand; unranked
+    # folders follow, by name.
+    position: int | None = Field(default=None, nullable=True)

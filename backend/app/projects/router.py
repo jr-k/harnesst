@@ -10,6 +10,7 @@ from app.projects.schemas import (
     ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
+    ProjectContextArrange,
     ProjectContextFileCreate,
     ProjectContextFileResponse,
     ProjectContextFileSummary,
@@ -18,6 +19,7 @@ from app.projects.schemas import (
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
+    ProjectContextLevel,
     ProjectContextLink,
     ProjectContextLinkKind,
     ProjectContextTreeChange,
@@ -340,6 +342,19 @@ async def move_project_context_folder(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextTreeChange:
     return await service.move_context_folder(project_id, data, user)
+
+
+@router.put(
+    "/{project_id}/context-folders/arrange",
+    response_model=ProjectContextLevel,
+)
+async def arrange_project_context(
+    project_id: UUID,
+    data: ProjectContextArrange,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextLevel:
+    return await service.arrange_context(project_id, data, user)
 
 
 @router.put(

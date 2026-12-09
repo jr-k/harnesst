@@ -349,6 +349,7 @@ class ProjectContextFileSummary(SQLModel):
     table_column_count: int = 0
     table_row_count: int = 0
     revision: int
+    position: int | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -382,7 +383,29 @@ class ProjectContextFolderResponse(SQLModel):
     project_id: UUID
     path: str
     color: str | None = None
+    position: int | None = None
     created_at: datetime
+
+
+class ProjectContextArrange(SQLModel):
+    """The whole ordered content of one context folder, by kind. A kind left
+    out keeps its order; an item of that kind left out of the list loses its
+    rank and follows, by name."""
+
+    # The folder; "" is the root.
+    folder: str = Field(default="", max_length=500)
+    # Paths of its direct subfolders.
+    folder_paths: list[str] | None = Field(default=None, max_length=500)
+    # IDs of the files directly inside it.
+    file_ids: list[UUID] | None = Field(default=None, max_length=500)
+
+
+class ProjectContextLevel(SQLModel):
+    """One context folder's content, in the order it is shown."""
+
+    folder: str
+    folder_paths: list[str]
+    file_ids: list[UUID]
 
 
 class ProjectContextTreeChange(SQLModel):

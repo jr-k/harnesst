@@ -197,6 +197,13 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         await self.db.refresh(folder)
         return folder
 
+    async def save_context_rows(
+        self, rows: list[ProjectContextFileDB | ProjectContextFolderDB]
+    ) -> None:
+        for row in rows:
+            self.db.add(row)
+        await self.db.flush()
+
     async def move_context_tree(
         self,
         files: list[ProjectContextFileDB],

@@ -10,6 +10,8 @@ export interface ContextTreeFolder {
 	name: string;
 	/** Set on an explicit folder row only. */
 	color: string | null;
+	/** Rank among its siblings once arranged by hand; explicit rows only. */
+	position: number | null;
 	folders: ContextTreeFolder[];
 	files: ProjectContextFileSummary[];
 }
@@ -49,6 +51,53 @@ export const canDropInto = (item: ContextDragItem, parent: string) => {
 	);
 };
 
+/** Where a dragged item lands: a folder, and next to which sibling of its
+ *  kind. Without an anchor the folder's order is left as it is. */
+export interface ContextDrop {
+	/** "" is the root. */
+	parent: string;
+	anchor?: { path: string; after: boolean };
+}
+
+export const sameDrop = (left: ContextDrop | null, right: ContextDrop | null) =>
+	left === right ||
+	(left !== null &&
+		right !== null &&
+		left.parent === right.parent &&
+		left.anchor?.path === right.anchor?.path &&
+		left.anchor?.after === right.anchor?.after);
+
+/** Next to itself, or a folder anywhere inside itself, is refused; so is a
+ *  plain drop into the folder it is already in. */
+export const canDropAt = (item: ContextDragItem, drop: ContextDrop) => {
+	if (!drop.anchor) return canDropInto(item, drop.parent);
+	const path = dragItemPath(item);
+	return (
+		drop.anchor.path !== path &&
+		!(item.kind === "folder" && isWithin(drop.parent, path))
+	);
+};
+
+/** Ranked first, by rank; unranked ones follow. */
+const compareRanks = (
+	left: number | null | undefined,
+	right: number | null | undefined,
+) => {
+	if (left == null) return right == null ? 0 : 1;
+	return right == null ? -1 : left - right;
+};
+
+export function findContextFolder(
+	root: ContextTreeFolder,
+	path: string,
+): ContextTreeFolder | null {
+	if (root.path === path) return root;
+	for (const child of root.folders) {
+		if (isWithin(path, child.path)) return findContextFolder(child, path);
+	}
+	return null;
+}
+
 /** Folders come from explicit rows and from the directories of file paths. */
 export function buildContextTree(
 	files: ProjectContextFileSummary[],
@@ -58,6 +107,7 @@ export function buildContextTree(
 		path: "",
 		name: "",
 		color: null,
+		position: null,
 		folders: [],
 		files: [],
 	};
@@ -69,6 +119,7 @@ export function buildContextTree(
 			path,
 			name: basename(path),
 			color: null,
+			position: null,
 			folders: [],
 			files: [],
 		};
@@ -76,12 +127,22 @@ export function buildContextTree(
 		ensure(dirname(path)).folders.push(node);
 		return node;
 	};
-	for (const folder of folders) ensure(folder.path).color = folder.color;
+	for (const folder of folders) {
+		const node = ensure(folder.path);
+		node.color = folder.color;
+		node.position = folder.position ?? null;
+	}
 	for (const file of files) ensure(dirname(file.path)).files.push(file);
 	const sort = (node: ContextTreeFolder) => {
-		node.folders.sort((left, right) => compareLabels(left.name, right.name));
-		node.files.sort((left, right) =>
-			basename(left.path).localeCompare(basename(right.path)),
+		node.folders.sort(
+			(left, right) =>
+				compareRanks(left.position, right.position) ||
+				compareLabels(left.name, right.name),
+		);
+		node.files.sort(
+			(left, right) =>
+				compareRanks(left.position, right.position) ||
+				basename(left.path).localeCompare(basename(right.path)),
 		);
 		node.folders.forEach(sort);
 	};

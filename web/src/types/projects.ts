@@ -108,6 +108,8 @@ export interface ProjectContextFileSummary {
 	tableColumnCount: number;
 	tableRowCount: number;
 	revision: number;
+	/** Rank among the files of its folder once arranged by hand. */
+	position?: number | null;
 	createdAt: string;
 	updatedAt: string;
 }
@@ -217,7 +219,17 @@ export interface ProjectContextFolder {
 	path: string;
 	/** `#RRGGBB`; null shows the default folder color. */
 	color: string | null;
+	/** Rank among its sibling folders once arranged by hand. */
+	position?: number | null;
 	createdAt: string;
+}
+
+/** The whole ordered content of one context folder, by kind. */
+export interface ProjectContextArrange {
+	/** "" is the root. */
+	folder: string;
+	folderPaths?: string[];
+	fileIds?: string[];
 }
 
 export interface ProjectDetail extends ProjectTree {

@@ -13,6 +13,7 @@ import type {
 	ProjectContextFile,
 	ProjectContextFileCreate,
 	ProjectContextFileUpdate,
+	ProjectContextArrange,
 	ProjectContextFolder,
 	ProjectDetail,
 	ProjectFolder,
@@ -100,6 +101,11 @@ interface ProjectsState {
 		path: string,
 		newPath: string,
 	) => Promise<void>;
+	/** Shown at once, then replaced by the server's detail. */
+	arrangeContext: (
+		projectId: string,
+		payload: ProjectContextArrange,
+	) => Promise<void>;
 	deleteContextFolder: (projectId: string, path: string) => Promise<void>;
 	createProject: (payload: ProjectWrite) => Promise<Project>;
 	updateProject: (id: string, payload: ProjectPatch) => Promise<Project>;
@@ -162,6 +168,51 @@ const withContextFolder = (
 			},
 		},
 	};
+};
+
+const contextParent = (path: string) =>
+	path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+
+/** Items of the level left out of a listed kind lose their rank, like on the
+ *  server. */
+const withContextOrder = (
+	detail: ProjectDetail,
+	payload: ProjectContextArrange,
+): ProjectDetail => {
+	let { contextFiles, contextFolders } = detail;
+	if (payload.fileIds) {
+		const ranks = new Map(payload.fileIds.map((id, index) => [id, index]));
+		contextFiles = contextFiles.map((file) =>
+			contextParent(file.path) === payload.folder
+				? { ...file, position: ranks.get(file.id) ?? null }
+				: file,
+		);
+	}
+	if (payload.folderPaths) {
+		const ranks = new Map(
+			payload.folderPaths.map((path, index) => [path, index]),
+		);
+		const known = new Set(contextFolders.map((folder) => folder.path));
+		contextFolders = [
+			...contextFolders.map((folder) =>
+				contextParent(folder.path) === payload.folder
+					? { ...folder, position: ranks.get(folder.path) ?? null }
+					: folder,
+			),
+			// A folder only implied by file paths gets its row on the server.
+			...payload.folderPaths
+				.filter((path) => !known.has(path))
+				.map((path) => ({
+					id: `pending-${path}`,
+					projectId: detail.id,
+					path,
+					color: null,
+					position: ranks.get(path) ?? null,
+					createdAt: new Date().toISOString(),
+				})),
+		];
+	}
+	return { ...detail, contextFiles, contextFolders };
 };
 
 const contextSummary = ({
@@ -565,6 +616,29 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	moveContextFolder: async (projectId, path, newPath) => {
 		const generation = getWorkspaceGeneration();
 		await projectsApi.moveProjectContextFolder(projectId, path, newPath);
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		await get().refreshProjectDetail(projectId);
+	},
+	arrangeContext: async (projectId, payload) => {
+		const generation = getWorkspaceGeneration();
+		set((state) => {
+			const detail = state.detailsById[projectId];
+			if (!detail) return state;
+			return {
+				detailsById: {
+					...state.detailsById,
+					[projectId]: withContextOrder(detail, payload),
+				},
+			};
+		});
+		try {
+			await projectsApi.arrangeProjectContext(projectId, payload);
+		} catch (error) {
+			if (isCurrentWorkspaceGeneration(generation)) {
+				await get().refreshProjectDetail(projectId);
+			}
+			throw error;
+		}
 		if (!isCurrentWorkspaceGeneration(generation)) return;
 		await get().refreshProjectDetail(projectId);
 	},
