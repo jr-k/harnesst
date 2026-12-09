@@ -68,14 +68,20 @@ class _FakeClient:
     def __init__(self):
         self.streamer = _FakeStreamer()
         self.posts: list[dict] = []
+        self.deleted: list[dict] = []
 
     async def chat_stream(self, **kwargs):
         self.streamer.kwargs = kwargs
         return self.streamer
 
     async def chat_postMessage(self, **kwargs):
+        if kwargs.get("text") == ":hourglass_flowing_sand: Working on it…":
+            return {"ts": "marker"}
         self.posts.append(kwargs)
         return {}
+
+    async def chat_delete(self, **kwargs):
+        self.deleted.append(kwargs)
 
 
 def _log(*events, status: RunStatus | None = RunStatus.success, error=None):
