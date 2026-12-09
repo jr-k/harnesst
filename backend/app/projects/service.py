@@ -24,6 +24,7 @@ from app.projects import links, tables, todos
 from app.projects.models import (
     ProjectContextFileDB,
     ProjectContextFileKind,
+    ProjectContextFolderDB,
     ProjectDB,
     ProjectFolderDB,
 )
@@ -37,6 +38,7 @@ from app.projects.schemas import (
     ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
+    ProjectContextArrange,
     ProjectContextFileCreate,
     ProjectContextFileResponse,
     ProjectContextFileSummary,
@@ -45,6 +47,7 @@ from app.projects.schemas import (
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
+    ProjectContextLevel,
     ProjectContextLink,
     ProjectContextLinkKind,
     ProjectContextTreeChange,
@@ -137,6 +140,32 @@ def _ancestors(path: str) -> list[str]:
 
 def _is_within(path: str, folder: str) -> bool:
     return path == folder or path.startswith(f"{folder}/")
+
+
+def _parent_of(path: str) -> str:
+    return path.rpartition("/")[0]
+
+
+def _child_folders(
+    parent: str, file_paths: builtins.list[str], folder_paths: builtins.list[str]
+) -> set[str]:
+    """Direct subfolders of `parent` ("" for the root), explicit or implied."""
+    prefix = f"{parent}/" if parent else ""
+    children: set[str] = set()
+    for path, is_folder in [
+        *((path, False) for path in file_paths),
+        *((path, True) for path in folder_paths),
+    ]:
+        if not path.startswith(prefix) or path == parent:
+            continue
+        head, nested, _ = path.removeprefix(prefix).partition("/")
+        if nested or is_folder:
+            children.add(prefix + head)
+    return children
+
+
+def _rank_key(position: int | None, name: str) -> tuple[bool, int, str]:
+    return (position is None, position or 0, name.casefold())
 
 
 def _ensure_context_tree(
@@ -796,6 +825,8 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             await self._ensure_context_tree_with_file(
                 project.id, path, replacing_file_id=row.id
             )
+        if _parent_of(path) != _parent_of(row.path):
+            row.position = None
         try:
             row = await self.repository.update_context_file(
                 row,
@@ -1031,6 +1062,10 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 for row in files
             )
         )
+        if _parent_of(new_path) != _parent_of(path):
+            for folder in moving_folders:
+                if folder.path == path:
+                    folder.position = None
         await self.repository.move_context_tree(moving_files, moving_folders, new_paths)
         await self._stage_events()
         return ProjectContextTreeChange(
@@ -1038,6 +1073,87 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             new_path=new_path,
             file_count=len(moving_files),
             folder_count=len(moving_folders),
+        )
+
+    async def arrange_context(
+        self, project_id: UUID, data: ProjectContextArrange, user: UserDB
+    ) -> ProjectContextLevel:
+        """Give one context folder its order after a drag. Ordering never moves
+        anything: every listed item must already be directly inside it."""
+        project = await self._lock_managed_project(project_id, user)
+        parent = data.folder.strip().strip("/")
+        if parent:
+            parent = _validate_context_folder_path(parent)
+        files = await self.repository.list_context_files_for_update(project.id)
+        folders = await self.repository.list_context_folders(project.id)
+        child_files = [row for row in files if _parent_of(row.path) == parent]
+        subfolders = _child_folders(
+            parent, [row.path for row in files], [folder.path for folder in folders]
+        )
+        folder_rows = {folder.path: folder for folder in folders}
+        if parent and parent not in folder_rows and not child_files and not subfolders:
+            raise NotFoundError("Context folder not found")
+        changed: builtins.list[ProjectContextFileDB | ProjectContextFolderDB] = []
+        if data.file_ids is not None:
+            file_ranks = {
+                file_id: index
+                for index, file_id in enumerate(dict.fromkeys(data.file_ids))
+            }
+            if not file_ranks.keys() <= {row.id for row in child_files}:
+                raise DomainValidationError(
+                    "Only files directly inside this folder can be ordered; "
+                    "move a file here first"
+                )
+            for row in child_files:
+                if row.position != file_ranks.get(row.id):
+                    row.position = file_ranks.get(row.id)
+                    changed.append(row)
+        if data.folder_paths is not None:
+            paths = [_validate_context_folder_path(path) for path in data.folder_paths]
+            folder_ranks = {
+                path: index for index, path in enumerate(dict.fromkeys(paths))
+            }
+            if not folder_ranks.keys() <= subfolders:
+                raise DomainValidationError(
+                    "Only folders directly inside this folder can be ordered; "
+                    "move a folder here first"
+                )
+            implied = [path for path in folder_ranks if path not in folder_rows]
+            if len(folders) + len(implied) > MAX_PROJECT_CONTEXT_FOLDERS:
+                raise DomainValidationError(
+                    f"A project can contain at most {MAX_PROJECT_CONTEXT_FOLDERS} "
+                    "context folders"
+                )
+            # A ranked folder needs its own row, which keeps it once empty.
+            for path in implied:
+                folder_rows[path] = await self.repository.create_context_folder(
+                    project.id, path
+                )
+            for path in subfolders:
+                folder = folder_rows.get(path)
+                if folder is not None and folder.position != folder_ranks.get(path):
+                    folder.position = folder_ranks.get(path)
+                    changed.append(folder)
+        await self.repository.save_context_rows(changed)
+        await self._stage_events()
+        return ProjectContextLevel(
+            folder=parent,
+            folder_paths=sorted(
+                subfolders,
+                key=lambda path: _rank_key(
+                    folder_rows[path].position if path in folder_rows else None,
+                    path.rpartition("/")[2],
+                ),
+            ),
+            file_ids=[
+                row.id
+                for row in sorted(
+                    child_files,
+                    key=lambda row: _rank_key(
+                        row.position, row.path.rpartition("/")[2]
+                    ),
+                )
+            ],
         )
 
     async def delete_context_folder(

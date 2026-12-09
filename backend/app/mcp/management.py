@@ -52,6 +52,7 @@ from app.pagination import PageParams
 from app.projects.schemas import (
     ProjectArrange,
     ProjectConfigUpdate,
+    ProjectContextArrange,
     ProjectContextFileCreate,
     ProjectContextFileUpdate,
     ProjectContextFolderColor,
@@ -797,6 +798,27 @@ def register_management_tools(mcp: MCPServer) -> None:
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).move_context_folder(
+                    project_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def arrange_project_context(
+        project_id: UUID, data: ProjectContextArrange, ctx: Context
+    ) -> dict[str, Any]:
+        """Set the order of one context folder, as a drag in the app does.
+
+        `folder` is the folder path ("" for the root). `folder_paths` (full
+        paths of its direct subfolders) and `file_ids` (files directly inside
+        it) are its complete ordered content, by kind; a kind left out keeps its
+        order, and an item left out of a given list loses its rank and follows,
+        by name. Subfolders are always shown before files. Ordering never moves
+        anything: move a file with update_project_context_file or a folder with
+        move_project_context_folder first. Returns the folder's resulting order.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).arrange_context(
                     project_id, data, user
                 )
             )

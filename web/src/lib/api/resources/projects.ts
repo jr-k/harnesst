@@ -8,6 +8,7 @@ import type {
 	ProjectContextFileCreate,
 	ProjectContextFileSummary,
 	ProjectContextFileUpdate,
+	ProjectContextArrange,
 	ProjectContextFolder,
 	ProjectContextLink,
 	ProjectContextLinkKind,
@@ -246,6 +247,13 @@ export async function setProjectContextFolderColor(
 		{ path, color },
 	);
 	return response.data;
+}
+
+export async function arrangeProjectContext(
+	projectId: string,
+	payload: ProjectContextArrange,
+): Promise<void> {
+	await api.put(`/projects/${projectId}/context-folders/arrange`, payload);
 }
 
 export async function moveProjectContextFolder(

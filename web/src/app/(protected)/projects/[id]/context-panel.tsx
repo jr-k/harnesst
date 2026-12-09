@@ -79,16 +79,19 @@ import {
 	availableFilePath,
 	basename,
 	buildContextTree,
-	canDropInto,
+	canDropAt,
 	type ContextDragItem,
+	type ContextDrop,
 	type ContextTreeFolder,
 	contextFolderPaths,
 	countContextFolder,
 	dirname,
 	dragItemPath,
 	filterContextTree,
+	findContextFolder,
 	isWithin,
 	movedPath,
+	sameDrop,
 } from "./context-tree";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
 import {
@@ -233,8 +236,8 @@ export function ContextTreeView({
 	onMoveFolder: (folder: ContextTreeFolder) => void;
 	onDeleteFolder: (folder: ContextTreeFolder) => void;
 	onColorFolder: (folder: ContextTreeFolder, color: string | null) => void;
-	/** Moves a dragged file or folder into `parent` ("" for the root). */
-	onDrop?: (item: ContextDragItem, parent: string) => void;
+	/** Moves or reorders a dragged file or folder. */
+	onDrop?: (item: ContextDragItem, drop: ContextDrop) => void;
 	/** Opens a closed folder hovered for a moment during a drag. */
 	onExpand?: (path: string) => void;
 }) {
@@ -243,27 +246,39 @@ export function ContextTreeView({
 		useFolderColorPicker<string>();
 	const canDrag = canManage && onDrop !== undefined;
 	const [dragging, setDragging] = useState<ContextDragItem | null>(null);
-	// The folder the dragged item would land in; "" is the root.
-	const [over, setOver] = useState<string | null>(null);
+	const [over, setOver] = useState<ContextDrop | null>(null);
+	const showOver = (next: ContextDrop | null) => {
+		setOver((current) => (sameDrop(current, next) ? current : next));
+	};
 
 	const expandRef = useRef(onExpand);
 	useEffect(() => {
 		expandRef.current = onExpand;
 	});
-	const expandable = over !== null && over !== "" && collapsed.has(over);
+	const intoFolder = over && !over.anchor ? over.parent : null;
+	const expandable =
+		intoFolder !== null && intoFolder !== "" && collapsed.has(intoFolder);
 	useEffect(() => {
-		if (!expandable) return;
+		if (!expandable || intoFolder === null) return;
 		const timer = window.setTimeout(() => {
-			expandRef.current?.(over);
+			expandRef.current?.(intoFolder);
 		}, EXPAND_DELAY_MS);
 		return () => {
 			window.clearTimeout(timer);
 		};
-	}, [expandable, over]);
+	}, [expandable, intoFolder]);
 
 	const endDrag = () => {
 		setDragging(null);
 		setOver(null);
+	};
+
+	const land = (event: DragEvent<HTMLElement>, drop: ContextDrop) => {
+		event.preventDefault();
+		event.stopPropagation();
+		const item = dragging;
+		endDrag();
+		if (item && canDropAt(item, drop)) onDrop?.(item, drop);
 	};
 
 	const dragProps = (item: ContextDragItem) =>
@@ -283,35 +298,78 @@ export function ContextTreeView({
 				}
 			: {};
 
-	/** Rows nested in a folder bubble up to it, so a file drops beside itself. */
+	/** A drop into `parent`. Rows nested in a folder bubble up to it when they
+	 *  take no drop themselves. */
 	const dropProps = (parent: string) =>
 		canDrag && dragging
 			? {
 					onDragOver: (event: DragEvent<HTMLElement>) => {
 						event.stopPropagation();
-						if (!canDropInto(dragging, parent)) {
-							setOver(null);
+						const drop = { parent };
+						if (!canDropAt(dragging, drop)) {
+							showOver(null);
 							return;
 						}
 						event.preventDefault();
 						event.dataTransfer.dropEffect = "move";
-						setOver(parent);
+						showOver(drop);
 					},
 					onDragLeave: (event: DragEvent<HTMLElement>) => {
 						if (event.currentTarget.contains(event.relatedTarget as Node | null)) {
 							return;
 						}
-						setOver((current) => (current === parent ? null : current));
+						// Leaving the whole tree drops any target, a row's line included.
+						setOver((current) =>
+							parent === "" ||
+							(current && !current.anchor && current.parent === parent)
+								? null
+								: current,
+						);
 					},
 					onDrop: (event: DragEvent<HTMLElement>) => {
-						event.preventDefault();
-						event.stopPropagation();
-						const item = dragging;
-						endDrag();
-						if (canDropInto(item, parent)) onDrop?.(item, parent);
+						land(event, { parent });
 					},
 				}
 			: {};
+
+	/** Before or after a sibling of the same kind: the halves of a file row, the
+	 *  thin edges of a folder row (its middle drops inside). */
+	const rowDropProps = (kind: ContextDragItem["kind"], path: string) => {
+		if (!canDrag || dragging?.kind !== kind) return {};
+		const dropAt = (event: DragEvent<HTMLElement>): ContextDrop | null => {
+			const rect = event.currentTarget.getBoundingClientRect();
+			const ratio = (event.clientY - rect.top) / rect.height;
+			if (kind === "folder" && ratio > 0.25 && ratio < 0.75) return null;
+			const drop = { parent: dirname(path), anchor: { path, after: ratio >= 0.5 } };
+			return canDropAt(dragging, drop) ? drop : null;
+		};
+		return {
+			onDragOver: (event: DragEvent<HTMLElement>) => {
+				const drop = dropAt(event);
+				if (!drop) return;
+				event.preventDefault();
+				event.stopPropagation();
+				event.dataTransfer.dropEffect = "move";
+				showOver(drop);
+			},
+			onDrop: (event: DragEvent<HTMLElement>) => {
+				const drop = dropAt(event);
+				if (drop) land(event, drop);
+			},
+		};
+	};
+
+	const dropLine = (path: string, inset: number) =>
+		over?.anchor?.path === path ? (
+			<span
+				aria-hidden
+				style={{ left: inset }}
+				className={cn(
+					"pointer-events-none absolute right-1 z-10 h-0.5 rounded-full bg-brand dark:bg-panel-terminal",
+					over.anchor.after ? "-bottom-px" : "-top-px",
+				)}
+			/>
+		) : null;
 
 	const isDragged = (path: string) =>
 		dragging !== null && dragItemPath(dragging) === path;
@@ -326,7 +384,8 @@ export function ContextTreeView({
 				aria-selected={false}
 				{...dropProps(folder.path)}
 				className={cn(
-					over === folder.path && dropTargetClass,
+					"relative",
+					intoFolder === folder.path && dropTargetClass,
 					dragging?.kind === "folder" &&
 						isDragged(folder.path) &&
 						"opacity-40",
@@ -344,6 +403,7 @@ export function ContextTreeView({
 				>
 					<div
 						{...dragProps({ kind: "folder", folder })}
+						{...rowDropProps("folder", folder.path)}
 						className="group flex h-8 items-center rounded-[8px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 						style={indent(depth)}
 					>
@@ -437,6 +497,7 @@ export function ContextTreeView({
 						)}
 					</div>
 				</FolderColorPopover>
+				{dropLine(folder.path, depth * 12 + 4)}
 				{isOpen && folder.folders.length + folder.files.length > 0 && (
 					<ul role="group" className="space-y-px pt-px">
 						{renderChildren(folder, depth + 1)}
@@ -458,7 +519,8 @@ export function ContextTreeView({
 					role="treeitem"
 					aria-selected={selectedId === file.id}
 					{...dragProps({ kind: "file", file })}
-					className={cn(isDragged(file.path) && "opacity-40")}
+					{...rowDropProps("file", file.path)}
+					className={cn("relative", isDragged(file.path) && "opacity-40")}
 				>
 					<button
 						type="button"
@@ -501,6 +563,7 @@ export function ContextTreeView({
 									: formatBytes(file.size)}
 						</span>
 					</button>
+					{dropLine(file.path, depth * 12 + 24)}
 				</li>
 			);
 		}),
@@ -509,7 +572,10 @@ export function ContextTreeView({
 	return (
 		<div
 			{...dropProps("")}
-			className={cn("min-h-full flex-1 pb-6", over === "" && dropTargetClass)}
+			className={cn(
+				"min-h-full flex-1 pb-6",
+				intoFolder === "" && dropTargetClass,
+			)}
 		>
 			<ul role="tree" aria-label="Context files" className="space-y-px">
 				{renderChildren(root, 0)}
@@ -541,6 +607,7 @@ export function ContextPanel({
 	const applyTableOps = useProjectsStore((state) => state.applyTableOperations);
 	const deleteFolder = useProjectsStore((state) => state.deleteContextFolder);
 	const moveFolder = useProjectsStore((state) => state.moveContextFolder);
+	const arrangeContext = useProjectsStore((state) => state.arrangeContext);
 	const setFolderColor = useProjectsStore((state) => state.setContextFolderColor);
 	const refreshDetail = useProjectsStore(
 		(state) => state.refreshProjectDetail,
@@ -1228,15 +1295,19 @@ export function ContextPanel({
 		}
 	};
 
-	const moveEntry = async (item: ContextDragItem, parent: string) => {
+	const moveEntry = async (item: ContextDragItem, drop: ContextDrop) => {
+		const { parent, anchor } = drop;
 		const from = dragItemPath(item);
-		const to = movedPath(item, parent);
-		if (dirty && loaded !== null && isWithin(loaded.path, from)) {
+		const moves = dirname(from) !== parent;
+		const to = moves ? movedPath(item, parent) : from;
+		if (moves && dirty && loaded !== null && isWithin(loaded.path, from)) {
 			toast.error("Save or discard your changes before moving this file.");
 			return;
 		}
+		// Read before the move, which refreshes the tree.
+		const level = anchor ? findContextFolder(fullTree, parent) : null;
 		try {
-			if (item.kind === "file") {
+			if (moves && item.kind === "file") {
 				const file = await updateFile(item.file.id, {
 					path: to,
 					revision: item.file.revision,
@@ -1245,7 +1316,7 @@ export function ContextPanel({
 					setLoaded(file);
 					setPath(file.path);
 				}
-			} else {
+			} else if (moves) {
 				await moveFolder(detail.id, from, to);
 				const remap = (paths: Set<string>) =>
 					new Set(
@@ -1255,6 +1326,33 @@ export function ContextPanel({
 					);
 				setCollapsed(remap);
 				setFilterCollapsed(remap);
+			}
+			if (anchor && level) {
+				const siblings =
+					item.kind === "file"
+						? level.files.map((file) => ({ key: file.id, path: file.path }))
+						: level.folders.map((folder) => ({
+								key: folder.path,
+								path: folder.path,
+							}));
+				const key = item.kind === "file" ? item.file.id : to;
+				const order = siblings
+					.filter((sibling) => sibling.path !== from)
+					.map((sibling) => sibling.key);
+				const index = siblings
+					.filter((sibling) => sibling.path !== from)
+					.findIndex((sibling) => sibling.path === anchor.path);
+				order.splice(
+					index < 0 ? order.length : index + (anchor.after ? 1 : 0),
+					0,
+					key,
+				);
+				await arrangeContext(
+					detail.id,
+					item.kind === "file"
+						? { folder: parent, fileIds: order }
+						: { folder: parent, folderPaths: order },
+				);
 			}
 			reveal(parent);
 		} catch (error) {
@@ -1545,8 +1643,8 @@ export function ContextPanel({
 					toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
 				});
 			}}
-			onDrop={(item, parent) => {
-				void moveEntry(item, parent);
+			onDrop={(item, drop) => {
+				void moveEntry(item, drop);
 			}}
 			onExpand={(folderPath) => {
 				setShownCollapsed((current) => {
