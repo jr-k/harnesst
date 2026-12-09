@@ -425,9 +425,10 @@ def _approval_payload(
             decision.get("tool_call_id"), str
         ):
             raise DomainValidationError("Each decision needs a string tool_call_id.")
-        supplied[decision["tool_call_id"]] = {
-            k: v for k, v in decision.items() if k != "tool_call_id"
-        }
+        answer = {k: v for k, v in decision.items() if k != "tool_call_id"}
+        if answer.get("type") == "respond":
+            answer["message"] = _custom_answer(answer.get("message"))
+        supplied[decision["tool_call_id"]] = answer
 
     expected = [
         r["tool_call_id"]
@@ -442,6 +443,19 @@ def _approval_payload(
         )
 
     return {"decisions": [supplied[tc] for tc in expected]}
+
+
+#: Prefix of the result the model reads for a call the user answered instead
+#: of running; the web client matches it to show the answer as the user's.
+_CUSTOM_ANSWER_PREFIX = "The user did not run this tool call and answered instead:"
+
+
+def _custom_answer(message: Any) -> str:
+    """A `respond` decision's message, framed so the model reads it as the
+    user's reply rather than as the tool's output."""
+    if not isinstance(message, str) or not message.strip():
+        raise DomainValidationError("A custom answer needs a non-empty message.")
+    return f"{_CUSTOM_ANSWER_PREFIX}\n\n{message.strip()}"
 
 
 _ELICITATION_ACTIONS = frozenset({"accept", "decline", "cancel"})

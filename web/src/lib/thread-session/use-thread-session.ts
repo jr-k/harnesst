@@ -163,7 +163,11 @@ export type ThreadSession = {
     hitlToolNames: Set<string> | null;
     pendingToolCalls: ToolCallView[];
     decisions: Record<string, HitlDecision>;
-    recordDecision: (toolCallId: string, decision: HitlDecision) => void;
+    recordDecision: (
+      toolCallId: string,
+      decision: HitlDecision,
+      message?: string,
+    ) => void;
   };
   actions: {
     send: (

@@ -84,7 +84,9 @@ function isoDate(year: number, month: number, day: number): string {
 	return date.toISOString().slice(0, 10);
 }
 
-function parseDate(text: string): string | null {
+/** `YYYY-MM-DD`, from ISO or day-first text; null when blank, throws `TableError`
+ * when it is not a date. */
+export function parseDate(text: string): string | null {
 	const cleaned = text.trim();
 	if (!cleaned) return null;
 	const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/.exec(cleaned);

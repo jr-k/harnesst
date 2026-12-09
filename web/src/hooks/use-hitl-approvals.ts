@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type HitlDecision = "approve" | "reject";
+/** `respond` skips the tool and hands the model the user's own answer
+ *  instead; `reject` ends the turn. */
+export type HitlDecision = "approve" | "reject" | "respond";
 
 /**
  * The `input.respond` payload. Addressed form (interrupt id + decisions keyed
@@ -11,7 +13,7 @@ export type HitlDecision = "approve" | "reject";
  * `approval-<index>`, which the client cannot reproduce.
  */
 export type HitlResponse = {
-  decisions: { tool_call_id?: string; type: HitlDecision }[];
+  decisions: { tool_call_id?: string; type: HitlDecision; message?: string }[];
 };
 
 type UseHitlApprovalsArgs<TPending extends { id: string }> = {
@@ -32,6 +34,7 @@ type UseHitlApprovalsArgs<TPending extends { id: string }> = {
 type Recorded = {
   batchKey: string | null;
   decisions: Record<string, HitlDecision>;
+  messages: Record<string, string>;
 };
 
 /**
@@ -56,12 +59,13 @@ export function useHitlApprovals<TPending extends { id: string }>({
   const [recorded, setRecorded] = useState<Recorded>({
     batchKey,
     decisions: {},
+    messages: {},
   });
   if (recorded.batchKey !== batchKey) {
-    setRecorded({ batchKey, decisions: {} });
+    setRecorded({ batchKey, decisions: {}, messages: {} });
   }
-  const decisions =
-    recorded.batchKey === batchKey ? recorded.decisions : EMPTY_DECISIONS;
+  const current = recorded.batchKey === batchKey ? recorded : EMPTY_RECORDED;
+  const { decisions, messages } = current;
   const submittedBatch = useRef<string | null>(null);
 
   useEffect(() => {
@@ -76,27 +80,43 @@ export function useHitlApprovals<TPending extends { id: string }>({
 
     void respond(
       {
-        decisions: pendingToolCalls.map((tc) =>
-          interruptId
-            ? { tool_call_id: tc.id, type: decisions[tc.id] }
-            : { type: decisions[tc.id] },
-        ),
+        decisions: pendingToolCalls.map((tc) => {
+          const message = messages[tc.id];
+          return {
+            ...(interruptId ? { tool_call_id: tc.id } : {}),
+            type: decisions[tc.id],
+            ...(message ? { message } : {}),
+          };
+        }),
       },
       interruptId,
     ).catch(() => {
       if (submittedBatch.current !== batchKey) return;
       submittedBatch.current = null;
       setRecorded((current) =>
-        current.batchKey === batchKey ? { batchKey, decisions: {} } : current,
+        current.batchKey === batchKey
+          ? { batchKey, decisions: {}, messages: {} }
+          : current,
       );
     });
-  }, [batchKey, enabled, interruptId, pendingToolCalls, decisions, respond]);
+  }, [
+    batchKey,
+    enabled,
+    interruptId,
+    pendingToolCalls,
+    decisions,
+    messages,
+    respond,
+  ]);
 
   const recordDecision = useCallback(
-    (toolCallId: string, type: HitlDecision) => {
+    (toolCallId: string, type: HitlDecision, message?: string) => {
       setRecorded((current) => ({
         ...current,
         decisions: { ...current.decisions, [toolCallId]: type },
+        messages: message
+          ? { ...current.messages, [toolCallId]: message }
+          : current.messages,
       }));
     },
     [],
@@ -105,4 +125,8 @@ export function useHitlApprovals<TPending extends { id: string }>({
   return { decisions, recordDecision };
 }
 
-const EMPTY_DECISIONS: Record<string, HitlDecision> = {};
+const EMPTY_RECORDED: Recorded = {
+  batchKey: null,
+  decisions: {},
+  messages: {},
+};

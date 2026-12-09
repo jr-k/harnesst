@@ -9,6 +9,7 @@ import {
   BanIcon,
   Globe2,
   Loader2,
+  MessageSquareText,
   Monitor,
   Settings2,
   XCircleIcon,
@@ -26,6 +27,7 @@ import {
   isSandboxTool,
   summarizeToolArgs,
 } from "@/components/ai-elements/chain-of-thought";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { isDesktop } from "@/lib/desktop";
 import { fetchThreadMessage } from "@/lib/api/thread-messages";
@@ -50,6 +52,7 @@ import type { HitlDecision } from "@/hooks/use-hitl-approvals";
 import {
   type ToolCallView,
   type ToolStepState,
+  getCustomAnswer,
   getToolMetadata,
 } from "@/lib/transcript";
 
@@ -175,7 +178,8 @@ export function useDescribeTool(
 type ToolStepApproval = {
   decided: HitlDecision | undefined;
   disabled: boolean;
-  onDecide: (decision: HitlDecision) => void;
+  /** `message` carries the user's custom answer, for `respond`. */
+  onDecide: (decision: HitlDecision, message?: string) => void;
 };
 
 export type ToolStepProps = {
@@ -209,6 +213,8 @@ export const ToolStep = memo(function ToolStep({
   const showResult =
     state === "rejected" || state === "error" || tc.output !== undefined;
   const showApproval = awaiting && approval != null;
+  const customAnswer = state === "answered" ? getCustomAnswer(tc) : null;
+  const [answering, setAnswering] = useState(false);
   const isComputer = iconKind === "computer";
   const autoApproveComputer = useUserStore(
     (s) => s.user?.autoApproveComputerTools ?? false,
@@ -277,6 +283,8 @@ export const ToolStep = memo(function ToolStep({
       <XCircleIcon className="size-3.5 text-destructive" />
     ) : state === "rejected" ? (
       <BanIcon className="size-3.5 text-meta dark:text-panel-dim" />
+    ) : state === "answered" ? (
+      <MessageSquareText className="size-3.5 text-meta dark:text-panel-dim" />
     ) : undefined;
 
   return (
@@ -315,6 +323,10 @@ export const ToolStep = memo(function ToolStep({
             <StepSection label="Denied">
               <StepCode value="Denied by the user, the tool was not executed." />
             </StepSection>
+          ) : customAnswer != null ? (
+            <StepSection label="Your answer">
+              <StepCode value={customAnswer} />
+            </StepSection>
           ) : state === "error" ? (
             <StepSection label="Error" error>
               <StepCode value={tc.error} />
@@ -326,7 +338,18 @@ export const ToolStep = memo(function ToolStep({
               </StepSection>
             )
           )}
-          {showApproval && stepApproval && (
+          {showApproval && stepApproval && answering && (
+            <CustomAnswerForm
+              disabled={stepApproval.decided != null || stepApproval.disabled}
+              onCancel={() => {
+                setAnswering(false);
+              }}
+              onSubmit={(message) => {
+                stepApproval.onDecide("respond", message);
+              }}
+            />
+          )}
+          {showApproval && stepApproval && !answering && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <ApprovalButton
                 approval={stepApproval}
@@ -342,6 +365,22 @@ export const ToolStep = memo(function ToolStep({
               >
                 Deny
               </ApprovalButton>
+              <button
+                type="button"
+                disabled={stepApproval.decided != null || stepApproval.disabled}
+                onClick={() => {
+                  setAnswering(true);
+                }}
+                title="Answer in place of the tool, to refine the request"
+                className={cn(
+                  "shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed",
+                  stepApproval.decided != null &&
+                    stepApproval.decided !== "respond" &&
+                    "opacity-40",
+                )}
+              >
+                Custom answer
+              </button>
               {canAlwaysAllow && (
                 <button
                   type="button"
@@ -498,6 +537,71 @@ const formatChars = (n: number): string =>
     : n >= 1_000
       ? `${Math.round(n / 1_000)} K chars`
       : `${n} chars`;
+
+/** The user's reply in place of the tool: it does not run, and the agent
+ *  goes on with this answer instead. */
+const CustomAnswerForm = ({
+  disabled,
+  onCancel,
+  onSubmit,
+}: {
+  disabled: boolean;
+  onCancel: () => void;
+  onSubmit: (message: string) => void;
+}) => {
+  const [message, setMessage] = useState("");
+  const trimmed = message.trim();
+  const submit = () => {
+    if (trimmed && !disabled) onSubmit(trimmed);
+  };
+  return (
+    <form
+      className="space-y-2 pt-1"
+      onSubmit={(event) => {
+        event.preventDefault();
+        submit();
+      }}
+    >
+      <Textarea
+        autoFocus
+        value={message}
+        disabled={disabled}
+        onChange={(event) => {
+          setMessage(event.target.value);
+        }}
+        onKeyDown={(event) => {
+          if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.nativeEvent.isComposing
+          ) {
+            event.preventDefault();
+            submit();
+          }
+        }}
+        placeholder="Tell the agent what to do instead, or how to refine this call"
+        className="min-h-16 rounded-[7px] text-[13px] md:text-[13px]"
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="submit"
+          disabled={disabled || !trimmed}
+          className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-4 py-1.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Send answer
+        </button>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onCancel}
+          className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+};
 
 const ApprovalButton = ({
   approval,
