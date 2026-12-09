@@ -1,7 +1,7 @@
 {
 	"name": "harnesst-desktop",
 	"productName": "Harnesst",
-	"version": "2026.12.45",
+	"version": "2026.12.46",
 	"description": "Harnesst for macOS, Windows and Linux",
 	"license": "AGPL-3.0-or-later",
 	"private": true,
