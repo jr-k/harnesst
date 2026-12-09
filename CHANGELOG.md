@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.41](https://github.com/jr-k/harnesst/compare/v2026.12.40...v2026.12.41) (2026-12-09)
+
+
+### Bug Fixes
+
+* **slack:** restore the temporary waiting message and its setting ([40d4425](https://github.com/jr-k/harnesst/commit/40d4425b75f5a7734397660a003c658183250853))
+* **slack:** tell the agent and the requester when a thread's earlier messages cannot be read ([40d4425](https://github.com/jr-k/harnesst/commit/40d4425b75f5a7734397660a003c658183250853))
+
 ## [2026.12.40](https://github.com/jr-k/harnesst/compare/v2026.12.39...v2026.12.40) (2026-12-08)
 
 
