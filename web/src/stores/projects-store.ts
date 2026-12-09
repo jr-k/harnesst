@@ -18,6 +18,7 @@ import type {
 	ProjectFolderCreate,
 	ProjectFolderPatch,
 	ProjectPatch,
+	ProjectTableOperation,
 	ProjectTodoItemMove,
 	ProjectTodoItemPatch,
 	ProjectTodoItemWrite,
@@ -79,6 +80,10 @@ interface ProjectsState {
 		fileId: string,
 		itemId: string,
 	) => Promise<ProjectContextFile>;
+	applyTableOperations: (
+		fileId: string,
+		operations: ProjectTableOperation[],
+	) => Promise<ProjectContextFile>;
 	createContextFolder: (
 		projectId: string,
 		path: string,
@@ -135,6 +140,8 @@ const contextSummary = ({
 	content,
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	todoItems,
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	table,
 	...summary
 }: ProjectContextFile) => summary;
 
@@ -450,6 +457,15 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	deleteTodoItem: async (fileId, itemId) => {
 		const generation = getWorkspaceGeneration();
 		const file = await projectsApi.deleteProjectTodoItem(fileId, itemId);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
+		return file;
+	},
+	applyTableOperations: async (fileId, operations) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.applyProjectTableOperations(
+			fileId,
+			operations,
+		);
 		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
 		return file;
 	},

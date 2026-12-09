@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, ListChecks } from "lucide-react";
+import { FileText, ListChecks, Sheet } from "lucide-react";
 import {
 	createContext,
 	useContext,
@@ -233,7 +233,8 @@ export function InternalMessageLink({
 			</Link>
 		);
 	const isTodo = file.kind === "todo";
-	const Icon = isTodo ? ListChecks : FileText;
+	const isTable = file.kind === "table";
+	const Icon = isTodo ? ListChecks : isTable ? Sheet : FileText;
 	const label = typeof children === "string" ? children : null;
 	const folderEnd = label ? label.lastIndexOf("/") + 1 : 0;
 	return (
@@ -248,7 +249,11 @@ export function InternalMessageLink({
 				aria-hidden
 				className={cn(
 					"mr-1 inline size-3.5 -translate-y-px align-middle",
-					isTodo ? "text-emerald-600" : "text-brand dark:text-panel-terminal",
+					isTodo
+						? "text-emerald-600"
+						: isTable
+							? "text-sky-600"
+							: "text-brand dark:text-panel-terminal",
 				)}
 			/>
 			{label && folderEnd > 0 ? (

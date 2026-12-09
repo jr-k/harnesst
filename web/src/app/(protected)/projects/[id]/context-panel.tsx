@@ -29,6 +29,7 @@ import {
 	Plus,
 	RefreshCw,
 	Search,
+	Sheet,
 	Trash2,
 	X,
 } from "lucide-react";
@@ -46,12 +47,20 @@ import type {
 	ProjectContextFile,
 	ProjectContextFileKind,
 	ProjectDetail,
+	ProjectTable,
+	ProjectTableOperation,
 	ProjectTodoStatus,
 } from "@/types/projects";
 import {
 	ContextFolderDialog,
 	type ContextFolderDialogState,
 } from "./context-folder-dialog";
+import { TableGrid } from "./context-table";
+import {
+	applyTableOperations,
+	emptyDraftTable,
+	TableError,
+} from "./context-table-ops";
 import { TodoList, type TodoListItem } from "./context-todo-list";
 import {
 	ancestorPaths,
@@ -103,7 +112,9 @@ function parseFilters(raw: string | null): ContextFilters {
 		return {
 			query: typeof value?.query === "string" ? value.query : "",
 			kind:
-				value?.kind === "markdown" || value?.kind === "todo"
+				value?.kind === "markdown" ||
+				value?.kind === "todo" ||
+				value?.kind === "table"
 					? value.kind
 					: "all",
 		};
@@ -116,7 +127,16 @@ const KIND_FILTERS: { value: KindFilter; label: string; icon: ReactNode }[] = [
 	{ value: "all", label: "All files", icon: <Files /> },
 	{ value: "markdown", label: "Markdown files", icon: <FileText /> },
 	{ value: "todo", label: "Todo lists", icon: <ListChecks /> },
+	{ value: "table", label: "Tables", icon: <Sheet /> },
 ];
+
+const EMPTY_TABLE: ProjectTable = { columns: [], rows: [] };
+
+const FILE_STEMS: Record<ProjectContextFileKind, string> = {
+	markdown: "context",
+	todo: "todo",
+	table: "table",
+};
 
 function Highlighted({ text, query }: { text: string; query: string }) {
 	const start = query ? text.toLocaleLowerCase().indexOf(query) : -1;
@@ -249,6 +269,13 @@ function ContextTreeView({
 									},
 								},
 								{
+									label: "New table",
+									icon: <Sheet />,
+									onClick: () => {
+										onNewFile("table", folder.path);
+									},
+								},
+								{
 									label: "New subfolder",
 									icon: <FolderPlus />,
 									onClick: () => {
@@ -288,7 +315,8 @@ function ContextTreeView({
 		...folder.folders.map((child) => renderFolder(child, depth)),
 		...folder.files.map((file) => {
 			const isTodo = file.kind === "todo";
-			const Icon = isTodo ? ListChecks : FileText;
+			const isTable = file.kind === "table";
+			const Icon = isTodo ? ListChecks : isTable ? Sheet : FileText;
 			return (
 				<li key={file.id} role="treeitem" aria-selected={selectedId === file.id}>
 					<button
@@ -307,7 +335,11 @@ function ContextTreeView({
 						<Icon
 							className={cn(
 								"size-3.5 shrink-0",
-								isTodo ? "text-emerald-600" : "text-brand dark:text-panel-terminal",
+								isTodo
+									? "text-emerald-600"
+									: isTable
+										? "text-sky-600"
+										: "text-brand dark:text-panel-terminal",
 							)}
 						/>
 						<span
@@ -323,7 +355,9 @@ function ContextTreeView({
 						<span className="shrink-0 font-mono text-[10px] text-meta">
 							{isTodo
 								? `${file.todoDoneCount}/${file.todoCount}`
-								: formatBytes(file.size)}
+								: isTable
+									? `${file.tableRowCount} × ${file.tableColumnCount}`
+									: formatBytes(file.size)}
 						</span>
 					</button>
 				</li>
@@ -358,6 +392,7 @@ export function ContextPanel({
 	const updateTodoItem = useProjectsStore((state) => state.updateTodoItem);
 	const moveTodoItem = useProjectsStore((state) => state.moveTodoItem);
 	const deleteTodoItem = useProjectsStore((state) => state.deleteTodoItem);
+	const applyTableOps = useProjectsStore((state) => state.applyTableOperations);
 	const deleteFolder = useProjectsStore((state) => state.deleteContextFolder);
 	const refreshDetail = useProjectsStore(
 		(state) => state.refreshProjectDetail,
@@ -371,13 +406,17 @@ export function ContextPanel({
 	const [draftOpen, setDraftOpen] = useState(false);
 	const [draftKind, setDraftKind] = useState<ProjectContextFileKind>("markdown");
 	const [draftItems, setDraftItems] = useState<TodoListItem[]>([]);
+	const [draftTable, setDraftTable] = useState<ProjectTable>(EMPTY_TABLE);
+	// Table edits reach the server one batch at a time, in the order they were made.
+	const tableQueue = useRef<Promise<void>>(Promise.resolve());
+	const queuedTableOps = useRef(0);
 	const [path, setPath] = useState("");
 	const [content, setContent] = useState("");
 	const [mode, setMode] = useState<ViewMode>("preview");
 	const [loading, setLoading] = useState(false);
 	const [saving, setSaving] = useState(false);
 	const [refreshing, setRefreshing] = useState(false);
-	const [pendingTodoOps, setPendingTodoOps] = useState(0);
+	const [pendingItemOps, setPendingItemOps] = useState(0);
 	const [remoteState, setRemoteState] = useState<
 		| { kind: "changed"; file: ProjectContextFile }
 		| { kind: "deleted" }
@@ -534,7 +573,7 @@ export function ContextPanel({
 	}, [collapsed, detail.id]);
 
 	useEffect(() => {
-		if (saving || pendingTodoOps > 0 || !selectedId || !loaded) return;
+		if (saving || pendingItemOps > 0 || !selectedId || !loaded) return;
 		const summary = detail.contextFiles.find((file) => file.id === selectedId);
 		if (!summary) {
 			if (remoteState?.kind === "deleted") return;
@@ -560,8 +599,9 @@ export function ContextPanel({
 		void getFile(selectedId)
 			.then((fresh) => {
 				if (cancelled) return;
-				// A todo list has no content draft: only a pending rename survives.
-				if (fresh.kind === "todo") {
+				// A todo list or a table has no content draft: only a pending
+				// rename survives.
+				if (fresh.kind !== "markdown") {
 					setLoaded(fresh);
 					if (!dirty) setPath(fresh.path);
 					setRemoteState(null);
@@ -587,7 +627,7 @@ export function ContextPanel({
 		dirty,
 		getFile,
 		loaded,
-		pendingTodoOps,
+		pendingItemOps,
 		remoteState,
 		saving,
 		selectedId,
@@ -670,9 +710,8 @@ export function ContextPanel({
 		setDraftOpen(true);
 		setDraftKind(nextKind);
 		setDraftItems([]);
-		setPath(
-			availableFilePath(folder, nextKind === "todo" ? "todo" : "context", taken),
-		);
+		setDraftTable(nextKind === "table" ? emptyDraftTable() : EMPTY_TABLE);
+		setPath(availableFilePath(folder, FILE_STEMS[nextKind], taken));
 		setContent("");
 		setMode("edit");
 		reveal(folder);
@@ -686,7 +725,7 @@ export function ContextPanel({
 			const file = loaded
 				? await updateFile(
 						loaded.id,
-						loaded.kind === "todo"
+						loaded.kind !== "markdown"
 							? { path: nextPath, revision: loaded.revision }
 							: { path: nextPath, content, revision: loaded.revision },
 					)
@@ -702,7 +741,9 @@ export function ContextPanel({
 										comment,
 									})),
 								}
-							: { path: nextPath, kind: "markdown", content },
+							: kind === "table"
+								? { path: nextPath, kind: "table", table: draftTable }
+								: { path: nextPath, kind: "markdown", content },
 					);
 			setSelectedId(file.id);
 			setLoaded(file);
@@ -711,6 +752,7 @@ export function ContextPanel({
 			setRemoteState(null);
 			setDraftOpen(false);
 			setDraftItems([]);
+			setDraftTable(EMPTY_TABLE);
 			if (!loaded) setMode("preview");
 			reveal(dirname(file.path));
 			toast.success(loaded ? "Context file saved." : "Context file created.");
@@ -804,7 +846,7 @@ export function ContextPanel({
 				? { ...current, todoItems: optimistic(current.todoItems) }
 				: current,
 		);
-		setPendingTodoOps((count) => count + 1);
+		setPendingItemOps((count) => count + 1);
 		try {
 			const file = await request(fileId);
 			setLoaded((current) =>
@@ -821,7 +863,7 @@ export function ContextPanel({
 				// The list stays as shown; the next workspace refresh reconciles it.
 			}
 		} finally {
-			setPendingTodoOps((count) => count - 1);
+			setPendingItemOps((count) => count - 1);
 		}
 	};
 
@@ -929,6 +971,57 @@ export function ContextPanel({
 		);
 	};
 
+	/** Shows the edit at once, then settles on the server's table once every
+	 * queued batch has answered. */
+	const changeTable = (operations: ProjectTableOperation[]) => {
+		const base = loaded ? (loaded.table ?? EMPTY_TABLE) : draftTable;
+		let next: ProjectTable;
+		try {
+			next = applyTableOperations(base, operations);
+		} catch (error) {
+			toast.error(
+				error instanceof TableError && error.message
+					? error.message
+					: "The table could not be updated.",
+			);
+			return;
+		}
+		if (!loaded) {
+			setDraftTable(next);
+			return;
+		}
+		const fileId = loaded.id;
+		setLoaded((current) =>
+			current?.id === fileId ? { ...current, table: next } : current,
+		);
+		setPendingItemOps((count) => count + 1);
+		queuedTableOps.current += 1;
+		tableQueue.current = tableQueue.current.then(async () => {
+			let settled: ProjectContextFile | null = null;
+			try {
+				settled = await applyTableOps(fileId, operations);
+			} catch (error) {
+				toast.error(getApiErrorMessage(error, "The table could not be updated."));
+				try {
+					settled = await getFile(fileId);
+				} catch {
+					// The table stays as shown; the next workspace refresh reconciles it.
+				}
+			} finally {
+				queuedTableOps.current -= 1;
+				const fresh = queuedTableOps.current === 0 ? settled : null;
+				if (fresh) {
+					setLoaded((current) =>
+						current?.id === fresh.id && fresh.revision >= current.revision
+							? fresh
+							: current,
+					);
+				}
+				setPendingItemOps((count) => count - 1);
+			}
+		});
+	};
+
 	const removeFolder = async (folder: ContextTreeFolder) => {
 		const count = countContextFolder(folder);
 		const parts = [
@@ -966,7 +1059,7 @@ export function ContextPanel({
 		try {
 			await refreshDetail(detail.id);
 			// A draft is kept; the remote-change banner reports what moved under it.
-			if (loaded && !dirty && !saving && pendingTodoOps === 0) {
+			if (loaded && !dirty && !saving && pendingItemOps === 0) {
 				try {
 					const fresh = await getFile(loaded.id);
 					setLoaded((current) => (current?.id === fresh.id ? fresh : current));
@@ -1074,6 +1167,14 @@ export function ContextPanel({
 							onClick: () => {
 								closeFiles();
 								void startNew("todo", "");
+							},
+						},
+						{
+							label: "New table",
+							icon: <Sheet />,
+							onClick: () => {
+								closeFiles();
+								void startNew("table", "");
 							},
 						},
 						{
@@ -1226,16 +1327,23 @@ export function ContextPanel({
 		/>
 	);
 
+	const shownTable = loaded ? (loaded.table ?? EMPTY_TABLE) : draftTable;
 	const fileMeta = [
-		kind === "todo" ? "Todo list" : "Markdown",
+		kind === "todo" ? "Todo list" : kind === "table" ? "Table" : "Markdown",
 		...(kind === "markdown"
 			? [formatBytes(new TextEncoder().encode(content).length)]
+			: []),
+		...(kind === "table"
+			? [
+					`${shownTable.rows.length} row${shownTable.rows.length === 1 ? "" : "s"}`,
+					`${shownTable.columns.length} column${shownTable.columns.length === 1 ? "" : "s"}`,
+				]
 			: []),
 		...(loaded ? [`revision ${loaded.revision}`] : []),
 	].join(" / ");
 	const actions =
 		detail.canManage &&
-		// Todo items save as they change; only a rename needs the bar.
+		// Todo items and table cells save as they change; only a rename needs the bar.
 		(kind === "markdown" || !loaded || dirty) ? (
 			<PanelActions
 				dirty={dirty}
@@ -1244,8 +1352,8 @@ export function ContextPanel({
 				saveLabel={loaded ? "Save" : "Create"}
 				hint={fileMeta}
 				className={cn(
-					kind === "todo" &&
-						"mt-3 rounded-[12px] border border-border bg-card dark:border-white/[0.07] dark:bg-white/[0.025]",
+					kind !== "markdown" &&
+						"mt-3 rounded-[10px] border border-border bg-card dark:border-white/[0.07] dark:bg-white/[0.025]",
 				)}
 				onDiscard={() => {
 					if (remoteState?.kind === "changed") {
@@ -1398,6 +1506,14 @@ export function ContextPanel({
 											type="button"
 											onClick={() => {
 												setDraftKind(loaded?.kind ?? "markdown");
+												setDraftTable(
+													loaded?.table
+														? {
+																columns: loaded.table.columns,
+																rows: loaded.table.rows,
+															}
+														: EMPTY_TABLE,
+												);
 												setDraftItems(
 													(loaded?.todoItems ?? []).map(
 														({ id, text, status, comment }) => ({
@@ -1480,6 +1596,12 @@ export function ContextPanel({
 										onEdit={editTodo}
 										onDelete={deleteTodo}
 									/>
+								) : kind === "table" ? (
+									<TableGrid
+										table={shownTable}
+										canManage={detail.canManage}
+										onOperations={changeTable}
+									/>
 								) : mode === "preview" ? (
 									<MarkdownPreview
 										content={content}
@@ -1524,8 +1646,8 @@ export function ContextPanel({
 								{isEmpty ? "No context yet" : "Select a context file"}
 							</p>
 							<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
-								Markdown files and todo lists give the agent durable project
-								knowledge.
+								Markdown files, todo lists and tables give the agent durable
+								project knowledge.
 							</p>
 							{!isEmpty && <div className="mt-4">{filesButton}</div>}
 							{detail.canManage && isEmpty && (
@@ -1550,6 +1672,16 @@ export function ContextPanel({
 										<ListPlus className="size-3.5" />
 										New todo list
 									</button>
+									<button
+										type="button"
+										onClick={() => {
+											void startNew("table", "");
+										}}
+										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+									>
+										<Sheet className="size-3.5" />
+										New table
+									</button>
 								</div>
 							)}
 						</div>
@@ -1562,7 +1694,7 @@ export function ContextPanel({
 				below="lg"
 				active={active}
 				title="Context files"
-				description="Markdown files and todo lists shared with the agent."
+				description="Markdown files, todo lists and tables shared with the agent."
 				actions={filesActions}
 			>
 				{filterBar}

@@ -14,6 +14,7 @@ import type {
 	ProjectFolderPatch,
 	ProjectFolderSearchResult,
 	ProjectPatch,
+	ProjectTableOperation,
 	ProjectTodoItemMove,
 	ProjectTodoItemPatch,
 	ProjectTodoItemWrite,
@@ -182,6 +183,17 @@ export async function deleteProjectTodoItem(
 ): Promise<ProjectContextFile> {
 	const response = await api.delete<ProjectContextFile>(
 		`/projects/context-files/${fileId}/todo-items/${encodeURIComponent(itemId)}`,
+	);
+	return response.data;
+}
+
+export async function applyProjectTableOperations(
+	fileId: string,
+	operations: ProjectTableOperation[],
+): Promise<ProjectContextFile> {
+	const response = await api.post<ProjectContextFile>(
+		`/projects/context-files/${fileId}/table/operations`,
+		{ operations },
 	);
 	return response.data;
 }

@@ -20,7 +20,7 @@ from app.exceptions import (
     PermissionDeniedError,
     StaleRevisionError,
 )
-from app.projects import todos
+from app.projects import tables, todos
 from app.projects.models import (
     ProjectContextFileDB,
     ProjectContextFileKind,
@@ -52,6 +52,7 @@ from app.projects.schemas import (
     ProjectFolderSearchResponse,
     ProjectPatch,
     ProjectResponse,
+    ProjectTableOperations,
     ProjectThreadRow,
     ProjectTodoItem,
     ProjectTodoItemCreate,
@@ -270,6 +271,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
     @staticmethod
     def _context_fields(row: ProjectContextFileDB) -> dict[str, object]:
         items = todos.parse_items(row.todo_items)
+        table = (
+            tables.parse_table(row.table_data)
+            if row.kind == ProjectContextFileKind.table
+            else None
+        )
         return {
             "description": context_file_description(row.content),
             "size": _context_size(row.content),
@@ -280,13 +286,16 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             "todo_abandoned_count": sum(
                 item.status == ProjectTodoStatus.abandoned for item in items
             ),
+            "table": table,
+            "table_column_count": len(table.columns) if table else 0,
+            "table_row_count": len(table.rows) if table else 0,
         }
 
     @classmethod
     def _context_summary(cls, row: ProjectContextFileDB) -> ProjectContextFileSummary:
-        return ProjectContextFileSummary.model_validate(
-            row, update=cls._context_fields(row)
-        )
+        fields = cls._context_fields(row)
+        del fields["table"]
+        return ProjectContextFileSummary.model_validate(row, update=fields)
 
     @classmethod
     def _context_response(cls, row: ProjectContextFileDB) -> ProjectContextFileResponse:
@@ -650,6 +659,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         project = await self._lock_managed_project(project_id, user)
         path = _validate_context_path(data.path)
         todo_items: builtins.list[dict[str, Any]] | None = None
+        table_data: dict[str, Any] | None = None
+        if data.kind != ProjectContextFileKind.todo and data.todo_items:
+            raise DomainValidationError("Only a todo list takes `todo_items`")
+        if data.kind != ProjectContextFileKind.table and data.table is not None:
+            raise DomainValidationError("Only a table takes `table`")
         if data.kind == ProjectContextFileKind.todo:
             if data.content:
                 raise DomainValidationError(
@@ -658,9 +672,13 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             items = todos.new_items(data.todo_items)
             todo_items = todos.dump_items(items)
             content = todos.render_markdown(path, items)
+        elif data.kind == ProjectContextFileKind.table:
+            if data.content:
+                raise DomainValidationError("A table takes `table`, not `content`")
+            table = tables.build_table(data.table)
+            table_data = tables.dump_table(table)
+            content = tables.render_markdown(path, table)
         else:
-            if data.todo_items:
-                raise DomainValidationError("Only a todo list takes `todo_items`")
             content = data.content
         self._ensure_file_size(content)
         await self._ensure_aggregate_size(project.id, path, content, kind=data.kind)
@@ -672,6 +690,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 content,
                 kind=data.kind,
                 todo_items=todo_items,
+                table_data=table_data,
             )
         except IntegrityError as exc:
             raise AlreadyExistsError(
@@ -694,6 +713,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
         path = _validate_context_path(data.path)
         todo_items: builtins.list[dict[str, Any]] | None = None
+        table_data: dict[str, Any] | None = None
+        if row.kind != ProjectContextFileKind.todo and data.todo_items is not None:
+            raise DomainValidationError("Only a todo list takes `todo_items`")
+        if row.kind != ProjectContextFileKind.table and data.table is not None:
+            raise DomainValidationError("Only a table takes `table`")
         if row.kind == ProjectContextFileKind.todo:
             if data.content is not None:
                 raise DomainValidationError(
@@ -704,9 +728,17 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 items = todos.replace_items(items, data.todo_items)
             todo_items = todos.dump_items(items)
             content = todos.render_markdown(path, items)
+        elif row.kind == ProjectContextFileKind.table:
+            if data.content is not None:
+                raise DomainValidationError("A table takes `table`, not `content`")
+            table = (
+                tables.build_table(data.table)
+                if data.table is not None
+                else tables.parse_table(row.table_data)
+            )
+            table_data = tables.dump_table(table)
+            content = tables.render_markdown(path, table)
         else:
-            if data.todo_items is not None:
-                raise DomainValidationError("Only a todo list takes `todo_items`")
             content = data.content if data.content is not None else row.content
         self._ensure_file_size(content)
         await self._ensure_aggregate_size(
@@ -722,7 +754,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
         try:
             row = await self.repository.update_context_file(
-                row, path=path, content=content, todo_items=todo_items
+                row,
+                path=path,
+                content=content,
+                todo_items=todo_items,
+                table_data=table_data,
             )
         except IntegrityError as exc:
             raise AlreadyExistsError(
@@ -810,6 +846,34 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         return await self._change_todo_items(
             file_id, user, lambda items: todos.delete_item(items, item_id)
         )
+
+    async def apply_table_operations(
+        self, file_id: UUID, data: ProjectTableOperations, user: UserDB
+    ) -> ProjectContextFileResponse:
+        """Like todo item edits, operations apply to the latest table under the
+        row lock and take no revision: a cell typed while the agent adds rows
+        keeps both."""
+        project, row = await self._lock_context_file(file_id, user)
+        if row.kind != ProjectContextFileKind.table:
+            raise DomainValidationError("This context file is not a table")
+        table = tables.apply_operations(
+            tables.parse_table(row.table_data), data.operations
+        )
+        table_data = tables.dump_table(table)
+        content = tables.render_markdown(row.path, table)
+        self._ensure_file_size(content)
+        await self._ensure_aggregate_size(
+            project.id,
+            row.path,
+            content,
+            kind=row.kind,
+            replacing_file_id=row.id,
+        )
+        row = await self.repository.update_context_file(
+            row, path=row.path, content=content, table_data=table_data
+        )
+        await self._stage_events()
+        return self._context_response(row)
 
     async def list_context_folders(
         self, project_id: UUID, user: UserDB

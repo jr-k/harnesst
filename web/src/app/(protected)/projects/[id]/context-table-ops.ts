@@ -1,0 +1,408 @@
+import { nanoid } from "nanoid";
+
+import type {
+	ProjectTable,
+	ProjectTableCellValue,
+	ProjectTableColumn,
+	ProjectTableColumnType,
+	ProjectTableOperation,
+	ProjectTableRow,
+} from "@/types/projects";
+
+/** The client copy of the server's table rules (`app/projects/tables.py`),
+ * for drafts and optimistic edits. The server stays the authority. */
+
+export const MAX_TABLE_COLUMNS = 50;
+export const MAX_TABLE_ROWS = 5_000;
+const MAX_CELL_TEXT = 5_000;
+
+const TRUE_WORDS = new Set(["true", "yes", "y", "oui", "vrai", "1", "x", "✓", "✔", "checked", "on"]);
+const FALSE_WORDS = new Set(["false", "no", "n", "non", "faux", "0", "unchecked", "off", ""]);
+
+export class TableError extends Error {}
+
+export const newTableId = () => nanoid(8);
+
+export function emptyDraftTable(): ProjectTable {
+	const columns: ProjectTableColumn[] = [
+		{ id: newTableId(), name: "Name", type: "text" },
+		{ id: newTableId(), name: "Notes", type: "text" },
+	];
+	return {
+		columns,
+		rows: Array.from({ length: 3 }, () => ({ id: newTableId(), cells: {} })),
+	};
+}
+
+function normalizedNumber(value: number): number {
+	if (!Number.isFinite(value)) throw new TableError();
+	return value;
+}
+
+function parseNumber(text: string): number | null {
+	let cleaned = text.replace(/[\s\u00a0\u202f'€$£]/g, "");
+	if (!cleaned) return null;
+	if (cleaned.includes(",") && cleaned.includes(".")) {
+		cleaned =
+			cleaned.lastIndexOf(",") > cleaned.lastIndexOf(".")
+				? cleaned.replace(/\./g, "").replace(",", ".")
+				: cleaned.replace(/,/g, "");
+	} else if (cleaned.split(",").length === 2) {
+		cleaned = cleaned.replace(",", ".");
+	} else {
+		cleaned = cleaned.replace(/,/g, "");
+	}
+	if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(cleaned)) {
+		throw new TableError();
+	}
+	return normalizedNumber(Number(cleaned));
+}
+
+function isoDate(year: number, month: number, day: number): string {
+	const date = new Date(Date.UTC(year, month - 1, day));
+	if (
+		date.getUTCFullYear() !== year ||
+		date.getUTCMonth() !== month - 1 ||
+		date.getUTCDate() !== day
+	) {
+		throw new TableError();
+	}
+	return date.toISOString().slice(0, 10);
+}
+
+function parseDate(text: string): string | null {
+	const cleaned = text.trim();
+	if (!cleaned) return null;
+	const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/.exec(cleaned);
+	if (iso) return isoDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+	const dayFirst = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(cleaned);
+	if (dayFirst) {
+		return isoDate(Number(dayFirst[3]), Number(dayFirst[2]), Number(dayFirst[1]));
+	}
+	throw new TableError();
+}
+
+function parseUrl(text: string): string | null {
+	let cleaned = text.trim();
+	if (!cleaned) return null;
+	if (/\s/.test(cleaned)) throw new TableError();
+	if (!cleaned.includes("://") && !cleaned.startsWith("mailto:")) {
+		cleaned = `https://${cleaned}`;
+	}
+	try {
+		const url = new URL(cleaned);
+		if (url.protocol === "mailto:" && url.pathname.includes("@")) return cleaned;
+		if (
+			(url.protocol === "http:" || url.protocol === "https:") &&
+			(url.hostname.includes(".") || url.hostname === "localhost")
+		) {
+			return cleaned;
+		}
+	} catch {
+		// Falls through to the error below.
+	}
+	throw new TableError();
+}
+
+function checkLength(text: string): string {
+	if (text.length > MAX_CELL_TEXT) {
+		throw new TableError(
+			`A table cell can contain at most ${MAX_CELL_TEXT.toLocaleString("en-US")} characters`,
+		);
+	}
+	return text;
+}
+
+function coerceValue(
+	value: ProjectTableCellValue,
+	type: ProjectTableColumnType,
+): ProjectTableCellValue {
+	switch (type) {
+		case "text":
+			if (value === null) return null;
+			if (typeof value === "boolean") return value ? "true" : "false";
+			if (typeof value === "number") return String(normalizedNumber(value));
+			return checkLength(value.trim()) || null;
+		case "number":
+			if (value === null) return null;
+			if (typeof value === "boolean") return value ? 1 : 0;
+			if (typeof value === "number") return normalizedNumber(value);
+			return parseNumber(value);
+		case "checkbox": {
+			if (value === null) return false;
+			if (typeof value === "boolean") return value;
+			if (typeof value === "number") {
+				if (value === 0 || value === 1) return value === 1;
+				throw new TableError();
+			}
+			const key = value.trim().toLocaleLowerCase();
+			if (TRUE_WORDS.has(key)) return true;
+			if (FALSE_WORDS.has(key)) return false;
+			throw new TableError();
+		}
+		case "date":
+			if (value === null) return null;
+			if (typeof value !== "string") throw new TableError();
+			return parseDate(value);
+		case "url":
+			if (value === null) return null;
+			if (typeof value !== "string") throw new TableError();
+			return checkLength(parseUrl(value) ?? "") || null;
+	}
+}
+
+function describe(value: ProjectTableCellValue): string {
+	const text = String(value);
+	return text.length <= 40 ? text : `${text.slice(0, 37)}...`;
+}
+
+export function coerceCell(
+	value: ProjectTableCellValue,
+	column: ProjectTableColumn,
+): ProjectTableCellValue {
+	try {
+		return coerceValue(value, column.type);
+	} catch (error) {
+		if (error instanceof TableError && error.message) throw error;
+		throw new TableError(
+			`"${describe(value)}" is not a valid ${column.type} for the column "${column.name}"`,
+		);
+	}
+}
+
+function cleanName(
+	name: string,
+	columns: ProjectTableColumn[],
+	skip: string | null,
+): string {
+	const cleaned = name.split(/\s+/).filter(Boolean).join(" ");
+	if (!cleaned) throw new TableError("A column needs a name");
+	if (cleaned.length > 100) {
+		throw new TableError("A column name can contain at most 100 characters");
+	}
+	const key = cleaned.toLocaleLowerCase();
+	if (columns.some((column) => column.name.toLocaleLowerCase() === key && column.id !== skip)) {
+		throw new TableError(`A column is already named "${cleaned}"`);
+	}
+	return cleaned;
+}
+
+export function columnIndex(columns: ProjectTableColumn[], ref: string): number {
+	const byId = columns.findIndex((column) => column.id === ref);
+	if (byId >= 0) return byId;
+	const key = ref.split(/\s+/).filter(Boolean).join(" ").toLocaleLowerCase();
+	const byName = columns.findIndex(
+		(column) => column.name.toLocaleLowerCase() === key,
+	);
+	if (byName >= 0) return byName;
+	throw new TableError(`Column "${ref}" not found`);
+}
+
+function rowIndex(rows: ProjectTableRow[], rowId: string): number {
+	const index = rows.findIndex((row) => row.id === rowId);
+	if (index < 0) throw new TableError(`Row "${rowId}" not found`);
+	return index;
+}
+
+function setCell(row: ProjectTableRow, columnId: string, value: ProjectTableCellValue) {
+	if (value === null) {
+		const rest = { ...row.cells };
+		delete rest[columnId];
+		row.cells = rest;
+	} else {
+		row.cells = { ...row.cells, [columnId]: value };
+	}
+}
+
+function move<T>(items: T[], index: number, before: number | null) {
+	const [moving] = items.splice(index, 1);
+	if (before === null) items.push(moving);
+	else items.splice(before < index ? before : before - 1, 0, moving);
+}
+
+/** Applies every operation in order to a copy, or throws `TableError`. */
+export function applyTableOperations(
+	table: ProjectTable,
+	operations: ProjectTableOperation[],
+): ProjectTable {
+	const columns = table.columns.map((column) => ({ ...column }));
+	let rows = table.rows.map((row) => ({ ...row, cells: { ...row.cells } }));
+	for (const op of operations) {
+		switch (op.op) {
+			case "add_column": {
+				if (columns.length >= MAX_TABLE_COLUMNS) {
+					throw new TableError(`A table can contain at most ${MAX_TABLE_COLUMNS} columns`);
+				}
+				const id = op.id ?? newTableId();
+				if (columns.some((column) => column.id === id)) {
+					throw new TableError(`The column id ${id} is already used`);
+				}
+				const index =
+					op.beforeColumn == null ? columns.length : columnIndex(columns, op.beforeColumn);
+				columns.splice(index, 0, {
+					id,
+					name: cleanName(op.name, columns, null),
+					type: op.type ?? "text",
+				});
+				break;
+			}
+			case "update_column": {
+				const column = columns[columnIndex(columns, op.column)];
+				if (op.name !== undefined) column.name = cleanName(op.name, columns, column.id);
+				if (op.type === undefined || op.type === column.type) break;
+				const converted = new Map<string, ProjectTableCellValue>();
+				for (const row of rows) {
+					if (!(column.id in row.cells)) continue;
+					const value = row.cells[column.id];
+					try {
+						converted.set(row.id, coerceValue(value, op.type));
+					} catch (error) {
+						if (error instanceof TableError && error.message) throw error;
+						throw new TableError(
+							`The column "${column.name}" cannot become ${op.type}: "${describe(value)}" does not fit`,
+						);
+					}
+				}
+				for (const row of rows) {
+					if (converted.has(row.id)) setCell(row, column.id, converted.get(row.id) ?? null);
+				}
+				column.type = op.type;
+				break;
+			}
+			case "move_column": {
+				const index = columnIndex(columns, op.column);
+				const before =
+					op.beforeColumn == null ? null : columnIndex(columns, op.beforeColumn);
+				if (before !== index) move(columns, index, before);
+				break;
+			}
+			case "delete_column": {
+				const [column] = columns.splice(columnIndex(columns, op.column), 1);
+				for (const row of rows) setCell(row, column.id, null);
+				break;
+			}
+			case "add_rows": {
+				if (rows.length + op.rows.length > MAX_TABLE_ROWS) {
+					throw new TableError(
+						`A table can contain at most ${MAX_TABLE_ROWS.toLocaleString("en-US")} rows`,
+					);
+				}
+				const index = op.beforeRowId == null ? rows.length : rowIndex(rows, op.beforeRowId);
+				const added = op.rows.map((entry) => {
+					const row: ProjectTableRow = { id: entry.id ?? newTableId(), cells: {} };
+					for (const [ref, value] of Object.entries(entry.cells)) {
+						const column = columns[columnIndex(columns, ref)];
+						setCell(row, column.id, coerceCell(value, column));
+					}
+					return row;
+				});
+				rows.splice(index, 0, ...added);
+				break;
+			}
+			case "update_cells": {
+				const byId = new Map(rows.map((row) => [row.id, row]));
+				for (const update of op.updates) {
+					const row = byId.get(update.rowId);
+					if (!row) throw new TableError(`Row "${update.rowId}" not found`);
+					const column = columns[columnIndex(columns, update.column)];
+					setCell(row, column.id, coerceCell(update.value, column));
+				}
+				break;
+			}
+			case "move_row": {
+				const index = rowIndex(rows, op.rowId);
+				const before = op.beforeRowId == null ? null : rowIndex(rows, op.beforeRowId);
+				if (before !== index) move(rows, index, before);
+				break;
+			}
+			case "delete_rows": {
+				const doomed = new Set(op.rowIds);
+				rows = rows.filter((row) => !doomed.has(row.id));
+				break;
+			}
+		}
+	}
+	return { columns, rows };
+}
+
+/** The plain text a cell copies as, and the text its editor starts from. */
+export function cellText(
+	value: ProjectTableCellValue | undefined,
+	column: ProjectTableColumn,
+): string {
+	if (column.type === "checkbox") return value === true ? "true" : "false";
+	if (value === null || value === undefined) return "";
+	return String(value);
+}
+
+function quoteTsv(text: string): string {
+	return /[\t\n\r"]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+export function toTsv(grid: string[][]): string {
+	return grid.map((line) => line.map(quoteTsv).join("\t")).join("\n");
+}
+
+function escapeHtml(text: string): string {
+	return text
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;");
+}
+
+export function toHtmlTable(grid: string[][]): string {
+	const body = grid
+		.map(
+			(line) =>
+				`<tr>${line.map((cell) => `<td>${escapeHtml(cell).replace(/\n/g, "<br>")}</td>`).join("")}</tr>`,
+		)
+		.join("");
+	return `<table><tbody>${body}</tbody></table>`;
+}
+
+/** Reads what Excel, Sheets and Numbers copy: tab-separated lines, with
+ * quoted cells for tabs, line breaks and quotes. */
+export function parseTsv(text: string): string[][] {
+	const source = text.replace(/\r\n?/g, "\n").replace(/\n$/, "");
+	const lines: string[][] = [];
+	let line: string[] = [];
+	let cell = "";
+	let index = 0;
+	let quoted = false;
+	while (index < source.length) {
+		const char = source[index];
+		if (quoted) {
+			if (char === '"' && source[index + 1] === '"') {
+				cell += '"';
+				index += 2;
+				continue;
+			}
+			if (char === '"') {
+				quoted = false;
+				index += 1;
+				continue;
+			}
+			cell += char;
+			index += 1;
+			continue;
+		}
+		if (char === '"' && cell === "") {
+			quoted = true;
+		} else if (char === "\t") {
+			line.push(cell);
+			cell = "";
+		} else if (char === "\n") {
+			line.push(cell);
+			lines.push(line);
+			line = [];
+			cell = "";
+		} else {
+			cell += char;
+		}
+		index += 1;
+	}
+	line.push(cell);
+	lines.push(line);
+	return lines;
+}

@@ -14,6 +14,7 @@ from app.visibility import ResourceVisibility
 class ProjectContextFileKind(StrEnum):
     markdown = "markdown"
     todo = "todo"
+    table = "table"
 
 
 class ProjectBase(SQLModel):
@@ -122,6 +123,16 @@ class ProjectContextFileDB(BaseDBModel, table=True):
             JSON().with_variant(JSONB(), "postgresql"),
             nullable=False,
             server_default=sa.text("'[]'"),
+        ),
+    )
+    # For a table, `{"columns": [...], "rows": [...]}`; `content` is its
+    # Markdown rendering, like a todo list's.
+    table_data: dict[str, Any] = Field(
+        default_factory=dict,
+        sa_column=Column(
+            JSON().with_variant(JSONB(), "postgresql"),
+            nullable=False,
+            server_default=sa.text("'{}'"),
         ),
     )
     content: str = Field(sa_column=Column(Text, nullable=False))

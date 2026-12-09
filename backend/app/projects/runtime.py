@@ -32,7 +32,10 @@ def context_index_line(
     path: str, content: str, kind: ProjectContextFileKind, file_id: UUID
 ) -> str:
     description = context_file_description(content)
-    label = "todo list" if kind == ProjectContextFileKind.todo else "markdown"
+    label = {
+        ProjectContextFileKind.todo: "todo list",
+        ProjectContextFileKind.table: "table",
+    }.get(kind, "markdown")
     return f"- `{PROJECT_CONTEXT_ROOT}/{path}` ({label}, file ID `{file_id}`)" + (
         f": {description}" if description is not None else ""
     )
@@ -67,7 +70,11 @@ class ProjectRunContext:
                 "`move_project_todo_item` and `delete_project_todo_item` for todo lists (item IDs are in the "
                 "`<!-- id:... -->` comments). A todo item is `open`, `done`, or "
                 "`abandoned` (`- [-]`: considered and deliberately not done); a closed "
-                "item may carry a `comment` (the indented `>` line under it).",
+                "item may carry a `comment` (the indented `>` line under it). "
+                "For tables, `edit_project_table` applies a list of operations in "
+                "one call (add, rename, retype, move or delete columns; add, move "
+                "or delete rows; update cells); a column is named by its ID or "
+                "its name, and row IDs are in the `Row ID` column.",
             ]
             lines.extend(
                 context_index_line(row.path, row.content, row.kind, row.id)

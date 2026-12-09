@@ -25,6 +25,7 @@ from app.projects.schemas import (
     ProjectFolderSearchResponse,
     ProjectPatch,
     ProjectResponse,
+    ProjectTableOperations,
     ProjectTodoItemCreate,
     ProjectTodoItemMove,
     ProjectTodoItemPatch,
@@ -200,6 +201,19 @@ async def delete_project_todo_item(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextFileResponse:
     return await service.delete_todo_item(file_id, item_id, user)
+
+
+@router.post(
+    "/context-files/{file_id}/table/operations",
+    response_model=ProjectContextFileResponse,
+)
+async def apply_project_table_operations(
+    file_id: UUID,
+    data: ProjectTableOperations,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.apply_table_operations(file_id, data, user)
 
 
 @router.get("/{project_id}", response_model=ProjectResponse)

@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from pydantic import model_validator
@@ -127,6 +127,133 @@ class ProjectTodoItemMove(SQLModel):
     before_id: str | None = None
 
 
+class ProjectTableColumnType(StrEnum):
+    text = "text"
+    number = "number"
+    # ISO `YYYY-MM-DD`.
+    date = "date"
+    checkbox = "checkbox"
+    url = "url"
+
+
+# `bool` before the numbers: the union keeps the JSON type it was given.
+ProjectTableCellValue = bool | int | float | str | None
+
+
+class ProjectTableColumn(SQLModel):
+    id: str
+    name: str
+    type: ProjectTableColumnType = ProjectTableColumnType.text
+
+
+class ProjectTableRow(SQLModel):
+    id: str
+    # Keyed by column id; a missing key is an empty cell.
+    cells: dict[str, ProjectTableCellValue] = Field(default_factory=dict)
+
+
+class ProjectTable(SQLModel):
+    columns: list[ProjectTableColumn] = Field(default_factory=list)
+    rows: list[ProjectTableRow] = Field(default_factory=list)
+
+
+class ProjectTableColumnWrite(SQLModel):
+    """An `id` from the current table keeps that column; without one it is new.
+    A new column may bring its own id so later operations can target it."""
+
+    id: str | None = None
+    name: str = Field(min_length=1, max_length=100)
+    type: ProjectTableColumnType = ProjectTableColumnType.text
+
+
+class ProjectTableRowWrite(SQLModel):
+    id: str | None = None
+    # Keyed by column id or column name.
+    cells: dict[str, ProjectTableCellValue] = Field(default_factory=dict)
+
+
+class ProjectTableWrite(SQLModel):
+    columns: list[ProjectTableColumnWrite] = Field(default_factory=list)
+    rows: list[ProjectTableRowWrite] = Field(default_factory=list)
+
+
+class ProjectTableCellWrite(SQLModel):
+    row_id: str
+    # Column id or column name.
+    column: str
+    value: ProjectTableCellValue = None
+
+
+class ProjectTableAddColumn(SQLModel):
+    op: Literal["add_column"]
+    id: str | None = None
+    name: str = Field(min_length=1, max_length=100)
+    type: ProjectTableColumnType = ProjectTableColumnType.text
+    # Column id or name to insert before; omitted appends it.
+    before_column: str | None = None
+
+
+class ProjectTableUpdateColumn(SQLModel):
+    op: Literal["update_column"]
+    column: str
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    # Converts every cell, or fails naming one that does not fit.
+    type: ProjectTableColumnType | None = None
+
+
+class ProjectTableMoveColumn(SQLModel):
+    op: Literal["move_column"]
+    column: str
+    before_column: str | None = None
+
+
+class ProjectTableDeleteColumn(SQLModel):
+    op: Literal["delete_column"]
+    column: str
+
+
+class ProjectTableAddRows(SQLModel):
+    op: Literal["add_rows"]
+    rows: list[ProjectTableRowWrite] = Field(min_length=1)
+    # Row id to insert before; omitted appends them.
+    before_row_id: str | None = None
+
+
+class ProjectTableUpdateCells(SQLModel):
+    op: Literal["update_cells"]
+    updates: list[ProjectTableCellWrite] = Field(min_length=1)
+
+
+class ProjectTableMoveRow(SQLModel):
+    op: Literal["move_row"]
+    row_id: str
+    before_row_id: str | None = None
+
+
+class ProjectTableDeleteRows(SQLModel):
+    op: Literal["delete_rows"]
+    row_ids: list[str] = Field(min_length=1)
+
+
+ProjectTableOperation = Annotated[
+    ProjectTableAddColumn
+    | ProjectTableUpdateColumn
+    | ProjectTableMoveColumn
+    | ProjectTableDeleteColumn
+    | ProjectTableAddRows
+    | ProjectTableUpdateCells
+    | ProjectTableMoveRow
+    | ProjectTableDeleteRows,
+    Field(discriminator="op"),
+]
+
+
+class ProjectTableOperations(SQLModel):
+    """Applied in order, all or nothing."""
+
+    operations: list[ProjectTableOperation] = Field(min_length=1, max_length=200)
+
+
 class ProjectContextFileCreate(SQLModel):
     path: str = Field(min_length=1, max_length=500)
     kind: ProjectContextFileKind = ProjectContextFileKind.markdown
@@ -134,6 +261,8 @@ class ProjectContextFileCreate(SQLModel):
     content: str = ""
     # Todo lists only.
     todo_items: list[ProjectTodoItemCreate] = Field(default_factory=list)
+    # Tables only.
+    table: ProjectTableWrite | None = None
 
 
 class ProjectContextFileUpdate(SQLModel):
@@ -143,6 +272,8 @@ class ProjectContextFileUpdate(SQLModel):
     content: str | None = None
     # Todo lists only; omitted keeps the current items.
     todo_items: list[ProjectTodoItemWrite] | None = None
+    # Tables only; replaces the whole table, omitted keeps it.
+    table: ProjectTableWrite | None = None
 
 
 class ProjectContextFileSummary(SQLModel):
@@ -155,6 +286,8 @@ class ProjectContextFileSummary(SQLModel):
     todo_count: int = 0
     todo_done_count: int = 0
     todo_abandoned_count: int = 0
+    table_column_count: int = 0
+    table_row_count: int = 0
     revision: int
     created_at: datetime
     updated_at: datetime
@@ -163,6 +296,7 @@ class ProjectContextFileSummary(SQLModel):
 class ProjectContextFileResponse(ProjectContextFileSummary):
     content: str
     todo_items: list[ProjectTodoItem] = Field(default_factory=list)
+    table: ProjectTable | None = None
 
 
 class ProjectContextFolderCreate(SQLModel):

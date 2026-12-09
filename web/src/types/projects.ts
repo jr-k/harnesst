@@ -66,7 +66,7 @@ export interface ProjectTree extends Project {
 	triggers: ProjectTrigger[];
 }
 
-export type ProjectContextFileKind = "markdown" | "todo";
+export type ProjectContextFileKind = "markdown" | "todo" | "table";
 
 /** `abandoned`: seen and deliberately not done. */
 export type ProjectTodoStatus = "open" | "done" | "abandoned";
@@ -91,6 +91,8 @@ export interface ProjectContextFileSummary {
 	todoCount: number;
 	todoDoneCount: number;
 	todoAbandonedCount: number;
+	tableColumnCount: number;
+	tableRowCount: number;
 	revision: number;
 	createdAt: string;
 	updatedAt: string;
@@ -99,7 +101,68 @@ export interface ProjectContextFileSummary {
 export interface ProjectContextFile extends ProjectContextFileSummary {
 	content: string;
 	todoItems: ProjectTodoItem[];
+	table: ProjectTable | null;
 }
+
+export type ProjectTableColumnType =
+	| "text"
+	| "number"
+	| "date"
+	| "checkbox"
+	| "url";
+
+export type ProjectTableCellValue = string | number | boolean | null;
+
+export interface ProjectTableColumn {
+	id: string;
+	name: string;
+	type: ProjectTableColumnType;
+}
+
+export interface ProjectTableRow {
+	id: string;
+	/** Keyed by column id; a missing key is an empty cell. */
+	cells: Record<string, ProjectTableCellValue>;
+}
+
+export interface ProjectTable {
+	columns: ProjectTableColumn[];
+	rows: ProjectTableRow[];
+}
+
+/** Applied in order, all or nothing. `column` is a column id or name; an
+ * omitted `before*` puts the item last. */
+export type ProjectTableOperation =
+	| {
+			op: "add_column";
+			id?: string;
+			name: string;
+			type?: ProjectTableColumnType;
+			beforeColumn?: string | null;
+	  }
+	| {
+			op: "update_column";
+			column: string;
+			name?: string;
+			type?: ProjectTableColumnType;
+	  }
+	| { op: "move_column"; column: string; beforeColumn?: string | null }
+	| { op: "delete_column"; column: string }
+	| {
+			op: "add_rows";
+			rows: { id?: string; cells: Record<string, ProjectTableCellValue> }[];
+			beforeRowId?: string | null;
+	  }
+	| {
+			op: "update_cells";
+			updates: {
+				rowId: string;
+				column: string;
+				value: ProjectTableCellValue;
+			}[];
+	  }
+	| { op: "move_row"; rowId: string; beforeRowId?: string | null }
+	| { op: "delete_rows"; rowIds: string[] };
 
 export interface ProjectContextFolder {
 	id: string;
@@ -138,6 +201,7 @@ export interface ProjectContextFileCreate {
 	kind?: ProjectContextFileKind;
 	content?: string;
 	todoItems?: ProjectTodoItemWrite[];
+	table?: ProjectTable;
 }
 
 export interface ProjectContextFileUpdate {
