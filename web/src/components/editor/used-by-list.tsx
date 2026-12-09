@@ -24,22 +24,25 @@ export function UsedByList({
 	items,
 	loading = false,
 	emptyText,
+	action,
 	className,
 }: {
 	items: UsedByItem[];
 	loading?: boolean;
 	emptyText: ReactNode;
+	action?: ReactNode;
 	className?: string;
 }) {
 	return (
 		<div className={cn("flex flex-col", className)}>
-			<div className="mb-3 flex min-h-[24px] shrink-0 items-center">
+			<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 				<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
 					Used by
 					{!loading && (
 						<span className="ml-1 text-meta dark:text-panel-dim">{items.length}</span>
 					)}
 				</span>
+				{action}
 			</div>
 			{loading ? (
 				<div className="h-[42px] animate-pulse rounded-[10px] border border-border bg-card" />

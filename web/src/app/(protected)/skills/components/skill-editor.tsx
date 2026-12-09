@@ -238,7 +238,6 @@ export default function SkillEditor({
 	useUnsavedChangesWarning(isDirty);
 	const name = fields?.name ?? skill?.name ?? "";
 	const description = fields?.description ?? skill?.description ?? "";
-	const agents = skill?.agents ?? [];
 	const scriptCount = countScripts(draft.files);
 
 	const setFields = (patch: Partial<NonNullable<typeof fields>>) => {
@@ -344,7 +343,7 @@ export default function SkillEditor({
 					</span>
 				</div>
 			)}
-			{skill && <SkillUsedBy agents={agents} />}
+			{skill && <SkillUsedBy skill={skill} />}
 		</>
 	);
 
