@@ -1607,7 +1607,7 @@ export default function MCPServerDetail({
 							</div>
 						</div>
 					)}
-					{!editing && <MCPServerUsedBy serverId={server.id} />}
+					{!editing && <MCPServerUsedBy server={server} />}
 					</div>
 					{!split && mobileTab === "more" && (
 						<div className="flex min-w-0 flex-col pt-5">

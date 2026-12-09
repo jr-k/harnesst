@@ -154,6 +154,14 @@ export async function attachToAgent(
 	});
 }
 
+export async function detachFromAgent(
+	agentId: string,
+	kind: AttachableResource,
+	resourceId: string,
+): Promise<void> {
+	await api.delete(`/agents/${agentId}/${ATTACH_PATHS[kind]}/${resourceId}`);
+}
+
 export function agentImageUrl(agentId: string, revision: string): string {
 	return `/api/backend/agents/${agentId}/image?v=${encodeURIComponent(revision)}`;
 }
