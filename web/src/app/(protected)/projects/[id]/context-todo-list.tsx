@@ -4,6 +4,7 @@ import {
 	type ComponentProps,
 	type DragEvent,
 	type KeyboardEvent,
+	useEffect,
 	useLayoutEffect,
 	useRef,
 	useState,
@@ -162,6 +163,7 @@ function CommentComposer({
 function TodoRow({
 	item,
 	canManage,
+	highlighted,
 	reorder,
 	composing,
 	onStatusChange,
@@ -173,6 +175,7 @@ function TodoRow({
 }: {
 	item: TodoListItem;
 	canManage: boolean;
+	highlighted: boolean;
 	reorder: RowReorder | null;
 	composing: boolean;
 	onStatusChange: (status: ProjectTodoStatus) => void;
@@ -183,7 +186,12 @@ function TodoRow({
 	onDelete: () => void;
 }) {
 	const [draft, setDraft] = useState<string | null>(null);
+	const rowRef = useRef<HTMLLIElement>(null);
 	const editable = canManage && !item.pending;
+
+	useEffect(() => {
+		if (highlighted) rowRef.current?.scrollIntoView({ block: "center" });
+	}, [highlighted]);
 	const done = item.status === "done";
 	const abandoned = item.status === "abandoned";
 	const draggable =
@@ -204,6 +212,7 @@ function TodoRow({
 
 	return (
 		<li
+			ref={rowRef}
 			draggable={draggable}
 			onDragStart={(event) => {
 				if (!draggable) return;
@@ -218,6 +227,7 @@ function TodoRow({
 				"group flex flex-wrap items-start gap-x-2.5 rounded-[8px] border border-transparent px-2 py-1.5 transition-colors hover:bg-hover dark:hover:bg-white/5",
 				reorder && canManage && "pl-0.5",
 				item.pending && "opacity-60",
+				highlighted && "border-brand/30 bg-brand-tint/60 hover:bg-brand-tint/60 dark:hover:bg-brand-tint/60",
 				reorder?.over && "border-brand/40",
 				reorder?.dragging && "opacity-45",
 			)}
@@ -390,6 +400,7 @@ function TodoRow({
 export function TodoList({
 	items,
 	canManage,
+	highlightedId = null,
 	onAdd,
 	onStatusChange,
 	onCommentChange,
@@ -399,6 +410,8 @@ export function TodoList({
 }: {
 	items: TodoListItem[];
 	canManage: boolean;
+	/** The item a reference points to, scrolled to and marked. */
+	highlightedId?: string | null;
 	onAdd: (text: string) => void;
 	onStatusChange: (item: TodoListItem, status: ProjectTodoStatus) => void;
 	/** null removes the comment. */
@@ -420,6 +433,12 @@ export function TodoList({
 	const abandoned = closedItems.length - done;
 	const share = (count: number) =>
 		items.length > 0 ? (count / items.length) * 100 : 0;
+
+	const [revealedId, setRevealedId] = useState<string | null>(null);
+	if (highlightedId !== revealedId) {
+		setRevealedId(highlightedId);
+		if (closedItems.some((item) => item.id === highlightedId)) setClosedOpen(true);
+	}
 
 	/** Closing an item offers to say how or why, right under it. */
 	const changeStatus = (item: TodoListItem, status: ProjectTodoStatus) => {
@@ -494,6 +513,7 @@ export function TodoList({
 				key={item.id}
 				item={item}
 				canManage={canManage}
+				highlighted={item.id === highlightedId}
 				reorder={section.length > 1 ? reorderFor(section, item, index) : null}
 				composing={commentingId === item.id}
 				onStatusChange={(status) => {

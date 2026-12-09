@@ -34,16 +34,19 @@ from app.projects.runtime import (
     context_index_line,
 )
 from app.projects.schemas import (
+    ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
     ProjectContextFileCreate,
     ProjectContextFileResponse,
     ProjectContextFileSummary,
     ProjectContextFileUpdate,
+    ProjectContextFolderColor,
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
     ProjectContextLink,
+    ProjectContextLinkKind,
     ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
@@ -346,6 +349,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                     or user.role == WorkspaceRole.admin,
                     is_unread=is_unread,
                     last_run_status=thread.last_run_status,
+                    position=thread.project_position,
                     created_at=thread.created_at,
                 )
                 for thread, is_unread in threads
@@ -598,10 +602,18 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         return await self._file_response(row)
 
     async def search_context_links(
-        self, project_id: UUID, query: str, limit: int, user: UserDB
+        self,
+        project_id: UUID,
+        query: str,
+        limit: int,
+        user: UserDB,
+        kind: ProjectContextLinkKind | None = None,
+        file: UUID | None = None,
     ) -> builtins.list[ProjectContextLink]:
         project = await self.get_visible(project_id, user)
-        return links.search(await self._link_catalog(project.id), query, limit)
+        return links.search(
+            await self._link_catalog(project.id), query, limit, kind, file
+        )
 
     @staticmethod
     def _ensure_file_size(content: str) -> None:
@@ -683,6 +695,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         path = _validate_context_path(data.path)
         todo_items: builtins.list[dict[str, Any]] | None = None
         table_data: dict[str, Any] | None = None
+        catalog: dict[str, ProjectContextLink] | None = None
         if data.kind != ProjectContextFileKind.todo and data.todo_items:
             raise DomainValidationError("Only a todo list takes `todo_items`")
         if data.kind != ProjectContextFileKind.table and data.table is not None:
@@ -699,7 +712,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             if data.content:
                 raise DomainValidationError("A table takes `table`, not `content`")
             catalog = await self._link_catalog(project.id)
-            table = tables.build_table(data.table, refs=catalog)
+            table = tables.build_table(data.table, catalog=catalog)
             table_data = tables.dump_table(table)
             content = tables.render_markdown(
                 path, table, links.resolve(links.table_refs(table), catalog)
@@ -760,7 +773,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 raise DomainValidationError("A table takes `table`, not `content`")
             catalog = await self._link_catalog(project.id)
             table = (
-                tables.build_table(data.table, refs=catalog)
+                tables.build_table(data.table, catalog=catalog)
                 if data.table is not None
                 else tables.parse_table(row.table_data)
             )
@@ -889,7 +902,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             raise DomainValidationError("This context file is not a table")
         catalog = await self._link_catalog(project.id)
         table = tables.apply_operations(
-            tables.parse_table(row.table_data), data.operations, refs=catalog
+            tables.parse_table(row.table_data), data.operations, catalog=catalog
         )
         table_data = tables.dump_table(table)
         catalog = links.with_table(catalog, row.id, row.path, table)
@@ -938,9 +951,37 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             [*(folder.path for folder in folders), path],
         )
         try:
-            folder = await self.repository.create_context_folder(project.id, path)
+            folder = await self.repository.create_context_folder(
+                project.id, path, data.color
+            )
         except IntegrityError as exc:
             raise AlreadyExistsError("A context folder already uses this path") from exc
+        await self._stage_events()
+        return ProjectContextFolderResponse.model_validate(folder)
+
+    async def set_context_folder_color(
+        self, project_id: UUID, data: ProjectContextFolderColor, user: UserDB
+    ) -> ProjectContextFolderResponse:
+        """Color a context folder. A folder only implied by file paths gets its
+        explicit row, which keeps it once it is empty."""
+        project = await self._lock_managed_project(project_id, user)
+        path = _validate_context_folder_path(data.path)
+        folders = await self.repository.list_context_folders(project.id)
+        folder = next((row for row in folders if row.path == path), None)
+        if folder is None:
+            files = await self.repository.list_context_files(project.id)
+            implied = any(_is_within(row.path, path) for row in files) or any(
+                _is_within(row.path, path) for row in folders
+            )
+            if not implied:
+                raise NotFoundError("Context folder not found")
+            if len(folders) >= MAX_PROJECT_CONTEXT_FOLDERS:
+                raise DomainValidationError(
+                    f"A project can contain at most {MAX_PROJECT_CONTEXT_FOLDERS} "
+                    "context folders"
+                )
+            folder = await self.repository.create_context_folder(project.id, path)
+        folder = await self.repository.set_context_folder_color(folder, data.color)
         await self._stage_events()
         return ProjectContextFolderResponse.model_validate(folder)
 
@@ -1032,7 +1073,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         await self._validate_parent(project.id, data.parent_id)
         try:
             folder = await self.repository.create_folder(
-                project.id, data.name, data.parent_id
+                project.id, data.name, data.parent_id, data.color
             )
         except IntegrityError as exc:
             raise AlreadyExistsError(
@@ -1051,6 +1092,8 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         self._ensure_can_manage(project, user)
         if "parent_id" in data.model_fields_set:
             await self._validate_parent(project.id, data.parent_id, folder.id)
+            if data.parent_id != folder.parent_id:
+                folder.position = None
         try:
             folder = await self.repository.update_folder(folder, data)
         except IntegrityError as exc:
@@ -1059,6 +1102,59 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             ) from exc
         await self._stage_events()
         return ProjectFolderResponse.model_validate(folder)
+
+    async def arrange(
+        self, project_id: UUID, data: ProjectArrange, user: UserDB
+    ) -> ProjectTreeResponse:
+        """Give one level its order after a drag. Listed items from another
+        level move into it; a conversation moves only for its owner."""
+        project = await self.get_visible(project_id, user, for_update=True)
+        self._ensure_can_manage(project, user)
+        await self._validate_parent(project.id, data.folder_id)
+        moved_threads = False
+        if data.folder_ids is not None:
+            folder_ids = list(dict.fromkeys(data.folder_ids))
+            folders = {
+                folder.id: folder
+                for folder in await self.repository.list_folders(project.id)
+            }
+            for position, folder_id in enumerate(folder_ids):
+                folder = folders.get(folder_id)
+                if folder is None:
+                    raise NotFoundError("Folder not found")
+                if folder.parent_id != data.folder_id:
+                    await self._validate_parent(project.id, data.folder_id, folder.id)
+                    folder.parent_id = data.folder_id
+                folder.position = position
+            try:
+                await self.repository.save_folders(
+                    [folders[folder_id] for folder_id in folder_ids]
+                )
+            except IntegrityError as exc:
+                raise AlreadyExistsError(
+                    "A folder with this name already exists at this level"
+                ) from exc
+        if data.thread_ids is not None:
+            thread_ids = list(dict.fromkeys(data.thread_ids))
+            threads = await self.repository.lock_threads(thread_ids)
+            if len(threads) != len(thread_ids):
+                raise NotFoundError("Conversation not found")
+            for thread in threads:
+                if (thread.project_id, thread.folder_id) == (
+                    project.id,
+                    data.folder_id,
+                ):
+                    continue
+                if thread.user_id != user.id:
+                    raise PermissionDeniedError(
+                        "Only its owner can move a conversation"
+                    )
+                moved_threads = True
+            await self.repository.arrange_threads(
+                project.id, data.folder_id, thread_ids
+            )
+        await self._stage_events(content=moved_threads)
+        return await self._tree_response(await self._response(project, user), user)
 
     async def delete_folder(self, folder_id: UUID, user: UserDB) -> None:
         folder = await self.repository.get_folder(folder_id)

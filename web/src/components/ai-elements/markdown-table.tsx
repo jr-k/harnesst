@@ -23,6 +23,19 @@ import {
 import { cn } from "@/lib/utils";
 
 type MarkdownTableProps = ComponentProps<"table"> & ExtraProps;
+
+/** The header row and the first column stay in view while the table
+ * scrolls. Frozen cells get opaque backgrounds, and inset shadows for the
+ * lines a collapsed border would leave behind. */
+const FROZEN_TABLE = cn(
+	"[&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-[2] [&_thead_th]:bg-muted",
+	"[&_thead_th]:shadow-[inset_0_-1px_0_var(--color-border)]",
+	"[&_tr>*:first-child]:sticky [&_tr>*:first-child]:left-0 [&_tr>*:first-child]:z-[1]",
+	"[&_tbody_td:first-child]:bg-background",
+	"[&_tbody_td:first-child]:shadow-[inset_-1px_0_0_var(--color-border)]",
+	"[&_thead_th:first-child]:z-[3]",
+	"[&_thead_th:first-child]:shadow-[inset_-1px_-1px_0_var(--color-border)]",
+);
 type TableControl = "copy" | "download" | "fullscreen";
 type ExportFormat = "csv" | "markdown" | "json";
 
@@ -236,7 +249,7 @@ function TableFullscreenButton({
 							<div className="flex-1 overflow-auto p-4 pt-0 [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10">
 								<table
 									data-streamdown="table"
-									className="w-full border-collapse border border-border"
+									className={cn("w-full border-collapse border border-border", FROZEN_TABLE)}
 								>
 									{children}
 								</table>
@@ -287,7 +300,7 @@ export function MarkdownTable({
 				<table
 					{...props}
 					data-streamdown="table"
-					className={cn("w-full divide-y divide-border", className)}
+					className={cn("w-full divide-y divide-border", FROZEN_TABLE, className)}
 				>
 					{children}
 				</table>

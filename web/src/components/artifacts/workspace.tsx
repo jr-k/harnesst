@@ -29,6 +29,12 @@ import { relativeTime } from "@/app/(protected)/skills/lib/relative-time";
 import { ChatHeaderActions, HeaderTip } from "@/components/layout/chat-header";
 import { humanizeToolName } from "@/components/ai-elements/chain-of-thought";
 import { McpAppWidget } from "@/app/(protected)/agents/[id]/chat/components/mcp-app-widget";
+import { ContextFileViewer } from "@/app/(protected)/projects/[id]/context-file-viewer";
+import {
+  type ProjectPanelView,
+  ProjectSidePanel,
+} from "@/app/(protected)/projects/[id]/project-side-panel";
+import { useChatHeaderStore } from "@/stores/chat-header-store";
 import type { DisplayedApp } from "@/app/(protected)/agents/[id]/chat/components/mcp-app-widget";
 import { ArtifactViewer, decodeArtifactText, Loading } from "./viewers";
 import { ImageGallery } from "./image-gallery";
@@ -50,6 +56,12 @@ import { BrowserPanel } from "./browser-panel";
 
 // MCP apps are thread outputs too: inline by default, and while one is open in
 // the panel (the MCP Apps `fullscreen` display mode) its inline spot is a card.
+/** A context file (`fromList` when picked in the context panel, which it
+ *  goes back to), or a project's context or instructions. */
+type ProjectPanelState =
+  | { view: "file"; projectId: string; fileId: string; fromList: boolean }
+  | { view: ProjectPanelView; projectId: string };
+
 const ArtifactContext = createContext<{
   threadId?: string;
   items: Artifact[];
@@ -62,6 +74,8 @@ const ArtifactContext = createContext<{
   /** The desktop app's browser for this thread is open. */
   browserAvailable: boolean;
   openBrowser: () => void;
+  /** Unset outside a thread: the caller falls back to its link. */
+  openContextFile?: (projectId: string, fileId: string) => void;
 }>({
   items: [],
   open: () => {},
@@ -71,6 +85,13 @@ const ArtifactContext = createContext<{
   browserAvailable: false,
   openBrowser: () => {},
 });
+
+/** Show one of the project's context files in the panel, inside a thread. */
+export function useContextFilePanel():
+  | ((projectId: string, fileId: string) => void)
+  | undefined {
+  return useContext(ArtifactContext).openContextFile;
+}
 
 /** Show the thread's browser in the panel, when the desktop app has one open. */
 export function useBrowserPanel(): { available: boolean; open: () => void } {
@@ -656,6 +677,7 @@ export function ArtifactWorkspace({
   const [listOpen, setListOpen] = useState(false);
   const browser = useConversationBrowser(threadId);
   const [browserOpen, setBrowserOpen] = useState(false);
+  const [projectPanel, setProjectPanel] = useState<ProjectPanelState>();
   // Hidden by the user: the agent's next steps do not bring it back, only
   // its asking for the user's turn does.
   const browserDismissed = useRef(false);
@@ -672,6 +694,7 @@ export function ArtifactWorkspace({
     setListOpen(false);
     setOpenAppId(undefined);
     setBrowserOpen(false);
+    setProjectPanel(undefined);
     setSelected(item);
   }, []);
   const openApp = useCallback((toolCallId: string) => {
@@ -679,6 +702,7 @@ export function ArtifactWorkspace({
     setListOpen(false);
     setSelected(undefined);
     setBrowserOpen(false);
+    setProjectPanel(undefined);
     setOpenAppId(toolCallId);
   }, []);
   const openBrowser = useCallback(() => {
@@ -686,8 +710,36 @@ export function ArtifactWorkspace({
     setListOpen(false);
     setSelected(undefined);
     setOpenAppId(undefined);
+    setProjectPanel(undefined);
     setBrowserOpen(true);
   }, []);
+  const showProjectPanel = useCallback((next: ProjectPanelState) => {
+    userPicked.current = true;
+    setListOpen(false);
+    setSelected(undefined);
+    setOpenAppId(undefined);
+    setBrowserOpen(false);
+    setProjectPanel(next);
+  }, []);
+  const openContextFile = useCallback(
+    (projectId: string, fileId: string) => {
+      showProjectPanel({ view: "file", projectId, fileId, fromList: false });
+    },
+    [showProjectPanel],
+  );
+  const headerProjectId = useChatHeaderStore((state) => state.project?.id);
+  const setOpenProjectPanel = useChatHeaderStore(
+    (state) => state.setOpenProjectPanel,
+  );
+  useEffect(() => {
+    if (!headerProjectId) return;
+    setOpenProjectPanel((view) => {
+      showProjectPanel({ view, projectId: headerProjectId });
+    });
+    return () => {
+      setOpenProjectPanel(null);
+    };
+  }, [headerProjectId, setOpenProjectPanel, showProjectPanel]);
   const registerApp = useCallback((toolCallId: string, app: SlotApp) => {
     setApps((prev) => {
       const known = prev.get(toolCallId);
@@ -711,16 +763,22 @@ export function ArtifactWorkspace({
     setSelected(undefined);
     setOpenAppId(undefined);
     setBrowserOpen(false);
+    setProjectPanel(undefined);
   };
   // From the list: keeps `listOpen`, so the header offers a way back.
   const pick = (entry: Entry) => {
     userPicked.current = true;
     setBrowserOpen(false);
+    setProjectPanel(undefined);
     setSelected(entry.kind === "file" ? entry.item : undefined);
     setOpenAppId(entry.kind === "app" ? entry.key : undefined);
   };
   const showingBrowser = browserOpen && browser !== null;
-  const panelBusy = selected !== undefined || openAppId !== undefined || listOpen;
+  const panelBusy =
+    selected !== undefined ||
+    openAppId !== undefined ||
+    listOpen ||
+    projectPanel !== undefined;
   // The browser comes forward when the agent starts using it and the panel
   // shows nothing else, and whenever the agent hands the user their turn.
   useEffect(() => {
@@ -737,6 +795,7 @@ export function ArtifactWorkspace({
         setListOpen(false);
         setSelected(undefined);
         setOpenAppId(undefined);
+        setProjectPanel(undefined);
       }
       browserDismissed.current = false;
       setBrowserOpen(true);
@@ -772,6 +831,7 @@ export function ArtifactWorkspace({
         setError(undefined);
         if (fresh.length && !userPicked.current) {
           setOpenAppId(undefined);
+          setProjectPanel(undefined);
           setSelected(fresh[fresh.length - 1]);
         }
       } catch (cause) {
@@ -840,6 +900,7 @@ export function ArtifactWorkspace({
         unregisterApp,
         browserAvailable: browser !== null,
         openBrowser,
+        openContextFile,
       }}
     >
       {/* Side by side only once both minimums fit (MIN_PANEL + MIN_CHAT); overlay below. */}
@@ -908,6 +969,7 @@ export function ArtifactWorkspace({
                       setSelected(undefined);
                       setOpenAppId(undefined);
                       setBrowserOpen(false);
+                      setProjectPanel(undefined);
                       setListOpen(!showing);
                     }}
                     className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
@@ -923,7 +985,7 @@ export function ArtifactWorkspace({
           )}
           <div className="min-h-0 flex-1">{children}</div>
         </div>
-        {(selected || app || listOpen || showingBrowser) && (
+        {(selected || app || listOpen || showingBrowser || projectPanel) && (
           <aside
             aria-label="Artifact viewer"
             style={
@@ -936,7 +998,38 @@ export function ArtifactWorkspace({
               width={width}
               onResize={setWidth}
             />
-            {showingBrowser ? (
+            {projectPanel?.view === "file" ? (
+              <ContextFileViewer
+                projectId={projectPanel.projectId}
+                fileId={projectPanel.fileId}
+                onClose={close}
+                onBack={
+                  projectPanel.fromList
+                    ? () => {
+                        setProjectPanel({
+                          view: "context",
+                          projectId: projectPanel.projectId,
+                        });
+                      }
+                    : undefined
+                }
+              />
+            ) : projectPanel ? (
+              <ProjectSidePanel
+                key={`${projectPanel.projectId}:${projectPanel.view}`}
+                projectId={projectPanel.projectId}
+                view={projectPanel.view}
+                onOpenFile={(fileId) => {
+                  setProjectPanel({
+                    view: "file",
+                    projectId: projectPanel.projectId,
+                    fileId,
+                    fromList: true,
+                  });
+                }}
+                onClose={close}
+              />
+            ) : showingBrowser ? (
               <BrowserPanel state={browser} onClose={close} />
             ) : selected || app ? (
               <>

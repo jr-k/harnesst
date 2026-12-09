@@ -46,7 +46,11 @@ export function menuShortcutProps(letter: string | null | undefined) {
 export function handleMenuShortcutKeyDown(event: React.KeyboardEvent<HTMLElement>) {
 	if (event.ctrlKey || event.metaKey || event.altKey) return;
 	if (!/^[a-z]$/i.test(event.key)) return;
-	const item = event.currentTarget.querySelector<HTMLElement>(
+	// Keys from a portalled submenu bubble here too: look in the menu that has focus.
+	const menu =
+		(event.target as HTMLElement).closest<HTMLElement>('[role="menu"]') ??
+		event.currentTarget;
+	const item = menu.querySelector<HTMLElement>(
 		`[data-menu-shortcut="${event.key.toLowerCase()}"]:not([data-disabled])`,
 	);
 	if (!item) return;

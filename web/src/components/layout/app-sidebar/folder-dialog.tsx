@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { ColorSwatches } from "@/components/ui/color-swatches";
 import {
 	AsyncSearchSelect,
 	type AsyncSearchOption,
@@ -16,8 +17,10 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { FolderIcon } from "@/components/ui/folder-color";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as projectsApi from "@/lib/api/resources/projects";
+import { AGENT_COLORS } from "@/lib/colors";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectFolder, ProjectTree } from "@/types/projects";
@@ -57,12 +60,14 @@ export function FolderDialog({
 	const updateFolder = useProjectsStore((state) => state.updateFolder);
 	const [name, setName] = useState("");
 	const [parentId, setParentId] = useState<string | null>(null);
+	const [color, setColor] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
 
 	useEffect(() => {
 		if (!open) return;
 		setName(folder?.name ?? "");
 		setParentId(folder?.parentId ?? initialParentId);
+		setColor(folder?.color ?? null);
 	}, [folder, initialParentId, open]);
 
 	const unavailable = useMemo(
@@ -98,9 +103,9 @@ export function FolderDialog({
 		setSaving(true);
 		try {
 			if (folder) {
-				await updateFolder(folder.id, { name: name.trim(), parentId });
+				await updateFolder(folder.id, { name: name.trim(), parentId, color });
 			} else {
-				await createFolder(project.id, { name: name.trim(), parentId });
+				await createFolder(project.id, { name: name.trim(), parentId, color });
 			}
 			onOpenChange(false);
 		} catch (error) {
@@ -116,23 +121,54 @@ export function FolderDialog({
 				<DialogHeader>
 					<DialogTitle>{folder ? "Edit folder" : "Create folder"}</DialogTitle>
 					<DialogDescription>
-						Choose a name and where this folder belongs.
+						Choose a name, a color and where this folder belongs.
 					</DialogDescription>
 				</DialogHeader>
 				<label className="block">
 					<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
 						Name
 					</span>
-					<input
-						autoFocus
-						maxLength={255}
-						value={name}
-						onChange={(event) => {
-							setName(event.target.value);
-						}}
-						className="h-10 w-full rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-brand"
-					/>
+					<span className="relative block">
+						<FolderIcon
+							color={color}
+							className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-brand dark:text-panel-terminal"
+						/>
+						<input
+							autoFocus
+							maxLength={255}
+							value={name}
+							onChange={(event) => {
+								setName(event.target.value);
+							}}
+							className="h-10 w-full rounded-[9px] border border-input bg-card pr-3 pl-9 text-[13.5px] font-medium text-foreground outline-none focus:border-brand"
+						/>
+					</span>
 				</label>
+				<div>
+					<div className="mb-1.5 flex items-center justify-between">
+						<span className="text-[11px] font-semibold text-label dark:text-muted-foreground">
+							Color
+						</span>
+						<button
+							type="button"
+							disabled={!color}
+							onClick={() => {
+								setColor(null);
+							}}
+							className="cursor-pointer text-[11.5px] font-medium text-meta transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-40 disabled:hover:text-meta"
+						>
+							Default color
+						</button>
+					</div>
+					<ColorSwatches
+						colors={AGENT_COLORS}
+						value={color ?? ""}
+						onChange={setColor}
+						label="Custom folder color"
+						shape="square"
+						className="justify-start"
+					/>
+				</div>
 				<AsyncSearchSelect
 					label="Parent folder"
 					value={parentId}

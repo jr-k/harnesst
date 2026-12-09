@@ -24,7 +24,7 @@ import {
   ShieldCheck,
   Undo2,
 } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useAgentReadiness } from "@/hooks/use-agent-readiness";
@@ -48,6 +48,8 @@ import type { QueuedPrompt } from "@/types/runs";
 import { ArtifactWorkspace } from "@/components/artifacts/workspace";
 import { isElicitation } from "@/lib/transcript";
 import { useThreadsStore } from "@/stores/threads-store";
+import { useUserStore } from "@/stores/user-store";
+import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { threadTabFromThread } from "@/lib/thread-tabs";
 import { useProjectsStore } from "@/stores/projects-store";
@@ -62,6 +64,7 @@ import {
   ChatMobileTitleRow,
   ChatMoveToProjectButton,
   ChatNotificationsToggle,
+  ChatDeleteButton,
   ChatRenameButton,
   HeaderTip,
   headerIconButtonClass,
@@ -150,6 +153,14 @@ const ChatPage = () => {
   const refreshProjectTree = useProjectsStore((state) => state.refreshTree);
   const [moveOpen, setMoveOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
+  const router = useRouter();
+  const confirm = useConfirmDialog();
+  const canDeleteThreads = useUserStore(
+    (state) => state.user?.canDeleteThreads === true,
+  );
+  const removeStoredThread = useThreadsStore((state) => state.removeThread);
+  const closeThreadTabs = useThreadTabsStore((state) => state.close);
+  const [deleting, setDeleting] = useState(false);
 
   const acknowledgeCurrentResponse = () => {
     acknowledgedAssistantId.current =
@@ -704,6 +715,33 @@ const ChatPage = () => {
           ? "Reopen conversation"
           : "Mark conversation as completed";
 
+  // The owner, or a workspace admin reading someone else's conversation.
+  const canDelete = canDeleteThreads && meta.viewerRole !== "viewer";
+  const deleteConversation = async () => {
+    const accepted = await confirm({
+      title: "Delete this conversation?",
+      description:
+        "Messages and run history will be removed permanently. This cannot be undone.",
+      confirmLabel: "Delete conversation",
+      destructive: true,
+    });
+    if (!accepted) return;
+    setDeleting(true);
+    try {
+      await threadsApi.deleteThread(threadId);
+    } catch (error) {
+      setDeleting(false);
+      toast.error(
+        getApiErrorMessage(error, "The conversation could not be deleted."),
+      );
+      return;
+    }
+    removeStoredThread(threadId);
+    closeThreadTabs([threadId]);
+    router.replace(`/agents/${agentId}/chat`);
+    if (thread?.projectId) void refreshProjectTree();
+  };
+
   return (
     <ArtifactWorkspace
       key={threadId}
@@ -787,6 +825,14 @@ const ChatPage = () => {
             <ChatRenameButton
               onRename={() => {
                 setRenameOpen(true);
+              }}
+            />
+          )}
+          {canDelete && (
+            <ChatDeleteButton
+              deleting={deleting}
+              onDelete={() => {
+                void deleteConversation();
               }}
             />
           )}
@@ -908,14 +954,25 @@ const ChatPage = () => {
             </div>
           </section>
 
-          {meta.viewerRole === null && (
+          {(meta.viewerRole === null || canDelete) && (
             <ChatMobileTitleRow
               title={
                 thread?.firstMessageContent?.trim() || "Untitled conversation"
               }
-              onRename={() => {
-                setRenameOpen(true);
-              }}
+              onRename={
+                meta.viewerRole === null
+                  ? () => {
+                      setRenameOpen(true);
+                    }
+                  : undefined
+              }
+              onDelete={
+                canDelete
+                  ? () => {
+                      void deleteConversation();
+                    }
+                  : undefined
+              }
             />
           )}
 

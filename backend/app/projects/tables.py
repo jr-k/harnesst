@@ -2,16 +2,18 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable, Collection, Mapping
+from collections.abc import Callable, Mapping
 from datetime import date, datetime
 from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from app.exceptions import DomainValidationError, NotFoundError
 from app.projects.schemas import (
+    REFERENCE_COLUMN_TYPES,
     ProjectContextLink,
+    ProjectContextLinkKind,
     ProjectTable,
     ProjectTableAddColumn,
     ProjectTableAddRows,
@@ -38,11 +40,31 @@ MAX_CELL_LINKS = 50
 
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 _DAY_FIRST_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$")
-_NUMBER_NOISE = re.compile(r"[\s\u00a0\u202f'€$£]")
+_NUMBER_NOISE = re.compile(r"[\s\u00a0\u202f'€$£%]")
 _TRUE = {"true", "yes", "y", "oui", "vrai", "1", "x", "✓", "✔", "checked", "on"}
 _FALSE = {"false", "no", "n", "non", "faux", "0", "unchecked", "off", ""}
 _UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 _REF = re.compile(rf"^(file:{_UUID}|(todo|row):{_UUID}:[A-Za-z0-9_-]{{1,40}})$")
+_FILE_REF = re.compile(rf"^file:{_UUID}$")
+_TODO_REF = re.compile(rf"^todo:{_UUID}:[A-Za-z0-9_-]{{1,40}}$")
+_ROW_REF = re.compile(rf"^row:({_UUID}):[A-Za-z0-9_-]{{1,40}}$")
+
+# What a reference column points to, as the catalog's link kind.
+_REFERENCE_KINDS = {
+    ProjectTableColumnType.relation: ProjectContextLinkKind.table_row,
+    ProjectTableColumnType.markdown_ref: ProjectContextLinkKind.markdown,
+    ProjectTableColumnType.todo_list_ref: ProjectContextLinkKind.todo,
+    ProjectTableColumnType.todo_item_ref: ProjectContextLinkKind.todo_item,
+}
+_KIND_NOUNS = {
+    ProjectContextLinkKind.table_row: "a row of the linked table",
+    ProjectContextLinkKind.markdown: "a Markdown file of this project",
+    ProjectContextLinkKind.todo: "a todo list of this project",
+    ProjectContextLinkKind.todo_item: "a todo item of this project",
+}
+
+# Every reference of the project, as links by reference.
+Catalog = Mapping[str, ProjectContextLink]
 
 
 class _CellError(ValueError):
@@ -148,28 +170,56 @@ def _check_length(text: str) -> str:
     return text
 
 
-def _parse_relation(
-    value: str | list[str], refs: Collection[str] | None
+def _reference(item: str, type_: ProjectTableColumnType, target: UUID | None) -> str:
+    """One reference in its stored form; a relation also takes a bare row id
+    of its table."""
+    if type_ == ProjectTableColumnType.relation:
+        if target is None:
+            if _REF.match(item):
+                return item
+        elif _ID.match(item):
+            return f"row:{target}:{item}"
+        elif (match := _ROW_REF.match(item)) and match[1] == str(target):
+            return item
+        raise _CellError
+    pattern = _TODO_REF if type_ == ProjectTableColumnType.todo_item_ref else _FILE_REF
+    if pattern.match(item):
+        return item
+    raise _CellError
+
+
+def _parse_references(
+    value: str | list[str],
+    type_: ProjectTableColumnType,
+    target: UUID | None,
+    catalog: Catalog | None,
 ) -> list[str] | None:
-    """References as a list or one comma-separated string; `refs`, when
-    given, is every reference that exists in the project."""
+    """References as a list or one comma-separated string, each checked
+    against the project's `catalog` when given."""
     items = value if isinstance(value, list) else re.split(r"[\s,;]+", value)
+    kind = _REFERENCE_KINDS[type_]
+    # A relation column without a table keeps taking any reference.
+    any_kind = type_ == ProjectTableColumnType.relation and target is None
     result: list[str] = []
-    for item in items:
-        ref = item.strip()
-        if not ref:
+    for raw in items:
+        item = raw.strip()
+        if not item:
             continue
-        if not _REF.match(ref):
-            raise _CellError
-        if refs is not None and ref not in refs:
-            raise DomainValidationError(
-                f'"{ref}" is not a context file, todo item or table row of this project'
-            )
+        ref = _reference(item, type_, target)
+        if catalog is not None:
+            link = catalog.get(ref)
+            if link is None or (not any_kind and link.kind != kind):
+                noun = (
+                    "a context file, todo item or table row of this project"
+                    if any_kind
+                    else _KIND_NOUNS[kind]
+                )
+                raise DomainValidationError(f'"{item}" is not {noun}')
         if ref not in result:
             result.append(ref)
     if len(result) > MAX_CELL_LINKS:
         raise DomainValidationError(
-            f"A relation cell can link at most {MAX_CELL_LINKS} items"
+            f"A reference cell can link at most {MAX_CELL_LINKS} items"
         )
     return result or None
 
@@ -177,14 +227,15 @@ def _parse_relation(
 def _coerce_value(
     value: ProjectTableCellValue,
     type_: ProjectTableColumnType,
-    refs: Collection[str] | None = None,
+    catalog: Catalog | None = None,
+    target: UUID | None = None,
 ) -> ProjectTableCellValue:
-    if type_ == ProjectTableColumnType.relation:
+    if type_ in REFERENCE_COLUMN_TYPES:
         if value is None:
             return None
         if not isinstance(value, str | list):
             raise _CellError
-        return _parse_relation(value, refs)
+        return _parse_references(value, type_, target, catalog)
     if isinstance(value, list):
         if type_ != ProjectTableColumnType.text:
             raise _CellError
@@ -198,7 +249,7 @@ def _coerce_value(
             if isinstance(value, int | float):
                 return _format_number(_normalized_number(float(value)))
             return _check_length(value.strip()) or None
-        case ProjectTableColumnType.number:
+        case ProjectTableColumnType.number | ProjectTableColumnType.percent:
             if value is None:
                 return None
             if isinstance(value, bool):
@@ -235,6 +286,7 @@ def _coerce_value(
             if not isinstance(value, str):
                 raise _CellError
             return _check_length(_parse_url(value) or "") or None
+    raise _CellError
 
 
 def _describe(value: ProjectTableCellValue) -> str:
@@ -245,10 +297,10 @@ def _describe(value: ProjectTableCellValue) -> str:
 def coerce_cell(
     value: ProjectTableCellValue,
     column: ProjectTableColumn,
-    refs: Collection[str] | None = None,
+    catalog: Catalog | None = None,
 ) -> ProjectTableCellValue:
     try:
-        return _coerce_value(value, column.type, refs)
+        return _coerce_value(value, column.type, catalog, column.target)
     except _CellError as exc:
         raise DomainValidationError(
             f'"{_describe(value)}" is not a valid {column.type.value} '
@@ -299,6 +351,44 @@ def _column_index(columns: list[ProjectTableColumn], ref: str) -> int:
     raise NotFoundError(f'Column "{ref}" not found')
 
 
+def _resolve_target(target: str, catalog: Catalog | None) -> UUID:
+    """A table of the project, by file id or path."""
+    cleaned = target.strip()
+    if catalog is None:
+        try:
+            return UUID(cleaned)
+        except ValueError as exc:
+            raise DomainValidationError(f'"{target}" is not a table file id') from exc
+    path = cleaned.lstrip("/")
+    for link in catalog.values():
+        if (
+            link.kind == ProjectContextLinkKind.table
+            and link.file is not None
+            and (str(link.file) == cleaned.lower() or link.label == path)
+        ):
+            return link.file
+    raise DomainValidationError(f'"{target}" is not a table of this project')
+
+
+def _column_target(
+    type_: ProjectTableColumnType,
+    target: str | None,
+    name: str,
+    catalog: Catalog | None,
+) -> UUID | None:
+    if type_ != ProjectTableColumnType.relation:
+        if target is not None:
+            raise DomainValidationError(
+                f'Only a relation column links to a table, not "{name}"'
+            )
+        return None
+    if target is None:
+        raise DomainValidationError(
+            f'The relation column "{name}" needs the table it links to'
+        )
+    return _resolve_target(target, catalog)
+
+
 def _row_index(rows: list[ProjectTableRow], row_id: str) -> int:
     for index, row in enumerate(rows):
         if row.id == row_id:
@@ -309,7 +399,7 @@ def _row_index(rows: list[ProjectTableRow], row_id: str) -> int:
 def _row_cells(
     columns: list[ProjectTableColumn],
     cells: dict[str, ProjectTableCellValue],
-    refs: Collection[str] | None,
+    catalog: Catalog | None,
 ) -> dict[str, ProjectTableCellValue]:
     result: dict[str, ProjectTableCellValue] = {}
     for ref, value in cells.items():
@@ -318,7 +408,7 @@ def _row_cells(
             raise DomainValidationError(
                 f'The column "{column.name}" is given twice in one row'
             )
-        coerced = coerce_cell(value, column, refs)
+        coerced = coerce_cell(value, column, catalog)
         if coerced is not None:
             result[column.id] = coerced
     return result
@@ -328,20 +418,20 @@ def _new_rows(
     columns: list[ProjectTableColumn],
     rows: list[ProjectTableRow],
     data: list[ProjectTableRowWrite],
-    refs: Collection[str] | None,
+    catalog: Catalog | None,
 ) -> list[ProjectTableRow]:
     taken = {row.id for row in rows}
     return [
         ProjectTableRow(
             id=_take_id(entry.id, taken, "row"),
-            cells=_row_cells(columns, entry.cells, refs),
+            cells=_row_cells(columns, entry.cells, catalog),
         )
         for entry in data
     ]
 
 
 def build_table(
-    data: ProjectTableWrite | None, refs: Collection[str] | None = None
+    data: ProjectTableWrite | None, catalog: Catalog | None = None
 ) -> ProjectTable:
     """A whole table from a write: given ids are kept, missing ones made."""
     if data is None:
@@ -349,14 +439,18 @@ def build_table(
     columns: list[ProjectTableColumn] = []
     taken: set[str] = set()
     for entry in data.columns:
+        name = _clean_name(entry.name, columns, None)
         columns.append(
             ProjectTableColumn(
                 id=_take_id(entry.id, taken, "column"),
-                name=_clean_name(entry.name, columns, None),
+                name=name,
                 type=entry.type,
+                target=_column_target(entry.type, entry.target, name, catalog),
             )
         )
-    table = ProjectTable(columns=columns, rows=_new_rows(columns, [], data.rows, refs))
+    table = ProjectTable(
+        columns=columns, rows=_new_rows(columns, [], data.rows, catalog)
+    )
     dump_table(table)
     return table
 
@@ -375,37 +469,59 @@ def _move(items: list[Any], index: int, before: int | None) -> None:
     items.insert(before if before < index else before - 1, moving)
 
 
-def _add_column(table: ProjectTable, op: ProjectTableAddColumn) -> None:
+def _add_column(
+    table: ProjectTable, op: ProjectTableAddColumn, catalog: Catalog | None
+) -> None:
     if len(table.columns) >= MAX_TABLE_COLUMNS:
         raise DomainValidationError(
             f"A table can contain at most {MAX_TABLE_COLUMNS} columns"
         )
+    name = _clean_name(op.name, table.columns, None)
     column = ProjectTableColumn(
         id=_take_id(op.id, {c.id for c in table.columns}, "column"),
-        name=_clean_name(op.name, table.columns, None),
+        name=name,
         type=op.type,
+        target=_column_target(op.type, op.target, name, catalog),
     )
     index = _insert_index(table.columns, op.before_column, _column_index)
     table.columns.insert(index, column)
 
 
 def _update_column(
-    table: ProjectTable, op: ProjectTableUpdateColumn, refs: Collection[str] | None
+    table: ProjectTable, op: ProjectTableUpdateColumn, catalog: Catalog | None
 ) -> None:
     column = table.columns[_column_index(table.columns, op.column)]
     if op.name is not None:
         column.name = _clean_name(op.name, table.columns, column.id)
-    if op.type is None or op.type == column.type:
+    type_ = op.type or column.type
+    if op.target is None and type_ == column.type:
+        # Keeps the table, or the lack of one on an older relation column.
+        target = column.target
+    else:
+        # A column leaving the relation type drops its table.
+        kept = (
+            str(column.target)
+            if column.target and type_ == ProjectTableColumnType.relation
+            else None
+        )
+        target = _column_target(
+            type_,
+            op.target if op.target is not None else kept,
+            column.name,
+            catalog,
+        )
+    if type_ == column.type and target == column.target:
         return
+    becoming = "link to that table" if type_ == column.type else f"become {type_.value}"
     converted: dict[str, ProjectTableCellValue] = {}
     for row in table.rows:
         if column.id in row.cells:
             value = row.cells[column.id]
             try:
-                converted[row.id] = _coerce_value(value, op.type, refs)
+                converted[row.id] = _coerce_value(value, type_, catalog, target)
             except _CellError as exc:
                 raise DomainValidationError(
-                    f'The column "{column.name}" cannot become {op.type.value}: '
+                    f'The column "{column.name}" cannot {becoming}: '
                     f'"{_describe(value)}" does not fit'
                 ) from exc
     for row in table.rows:
@@ -415,7 +531,8 @@ def _update_column(
                 row.cells.pop(column.id, None)
             else:
                 row.cells[column.id] = value
-    column.type = op.type
+    column.type = type_
+    column.target = target
 
 
 def _move_column(table: ProjectTable, op: ProjectTableMoveColumn) -> None:
@@ -436,18 +553,18 @@ def _delete_column(table: ProjectTable, op: ProjectTableDeleteColumn) -> None:
 
 
 def _add_rows(
-    table: ProjectTable, op: ProjectTableAddRows, refs: Collection[str] | None
+    table: ProjectTable, op: ProjectTableAddRows, catalog: Catalog | None
 ) -> None:
     if len(table.rows) + len(op.rows) > MAX_TABLE_ROWS:
         raise DomainValidationError(
             f"A table can contain at most {MAX_TABLE_ROWS:,} rows"
         )
     index = _insert_index(table.rows, op.before_row_id, _row_index)
-    table.rows[index:index] = _new_rows(table.columns, table.rows, op.rows, refs)
+    table.rows[index:index] = _new_rows(table.columns, table.rows, op.rows, catalog)
 
 
 def _update_cells(
-    table: ProjectTable, op: ProjectTableUpdateCells, refs: Collection[str] | None
+    table: ProjectTable, op: ProjectTableUpdateCells, catalog: Catalog | None
 ) -> None:
     rows = {row.id: row for row in table.rows}
     for cell in op.updates:
@@ -455,7 +572,7 @@ def _update_cells(
         if row is None:
             raise NotFoundError(f'Row "{cell.row_id}" not found')
         column = table.columns[_column_index(table.columns, cell.column)]
-        value = coerce_cell(cell.value, column, refs)
+        value = coerce_cell(cell.value, column, catalog)
         if value is None:
             row.cells.pop(column.id, None)
         else:
@@ -482,25 +599,25 @@ def _delete_rows(table: ProjectTable, op: ProjectTableDeleteRows) -> None:
 def apply_operations(
     table: ProjectTable,
     operations: list[ProjectTableOperation],
-    refs: Collection[str] | None = None,
+    catalog: Catalog | None = None,
 ) -> ProjectTable:
     """Applies every operation in order to a copy; any failure leaves the
-    stored table untouched. `refs` is what relation cells may point to."""
+    stored table untouched. `catalog` is what reference cells may point to."""
     result = table.model_copy(deep=True)
     for op in operations:
         match op:
             case ProjectTableAddColumn():
-                _add_column(result, op)
+                _add_column(result, op, catalog)
             case ProjectTableUpdateColumn():
-                _update_column(result, op, refs)
+                _update_column(result, op, catalog)
             case ProjectTableMoveColumn():
                 _move_column(result, op)
             case ProjectTableDeleteColumn():
                 _delete_column(result, op)
             case ProjectTableAddRows():
-                _add_rows(result, op, refs)
+                _add_rows(result, op, catalog)
             case ProjectTableUpdateCells():
-                _update_cells(result, op, refs)
+                _update_cells(result, op, catalog)
             case ProjectTableMoveRow():
                 _move_row(result, op)
             case ProjectTableDeleteRows():
@@ -528,12 +645,24 @@ def _render_cell(
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, int | float):
+        if column.type == ProjectTableColumnType.percent:
+            return f"{_format_number(value)}%"
         return _format_number(value)
     return _escape(value)
 
 
 def _escape(text: str) -> str:
     return text.replace("\\", "\\\\").replace("|", "\\|").replace("\n", "<br>")
+
+
+def _column_kind(
+    column: ProjectTableColumn, targets: Mapping[str, ProjectContextLink]
+) -> str:
+    if column.type != ProjectTableColumnType.relation or column.target is None:
+        return column.type.value
+    link = targets.get(f"file:{column.target}")
+    table = link.label if link and not link.missing else "a missing table"
+    return f"relation to rows of {table}"
 
 
 def _plural(count: int, noun: str) -> str:
@@ -547,7 +676,7 @@ def render_markdown(
 ) -> str:
     """The table as the Markdown the agent reads: its columns (id, name, type),
     then a Markdown table whose first column holds each row's id, for the
-    table tool of the MCP server. A relation cell lists each target's label
+    table tool of the MCP server. A reference cell lists each target's label
     and reference, from `targets`."""
     title = PurePosixPath(path).stem
     lines = [
@@ -559,7 +688,7 @@ def render_markdown(
     if table.columns:
         lines.extend(["", "Columns:"])
         lines.extend(
-            f"- `{column.id}` {column.name} ({column.type.value})"
+            f"- `{column.id}` {column.name} ({_column_kind(column, targets or {})})"
             for column in table.columns
         )
         header = ["Row ID", *(_escape(column.name) for column in table.columns)]

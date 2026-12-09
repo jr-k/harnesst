@@ -53,8 +53,10 @@ from app.projects.schemas import (
     ProjectConfigUpdate,
     ProjectContextFileCreate,
     ProjectContextFileUpdate,
+    ProjectContextFolderColor,
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
+    ProjectContextLinkKind,
     ProjectCreate,
     ProjectFolderCreate,
     ProjectFolderPatch,
@@ -563,8 +565,9 @@ def register_management_tools(mcp: MCPServer) -> None:
 
         A todo list also returns `todo_items`, each with the `id` the todo
         item tools take. A table also returns `table`: its `columns` (`id`,
-        `name`, `type`) and `rows` (`id`, `cells` keyed by column id), and
-        `relation_targets`: what its relation cells point to, by reference.
+        `name`, `type`, and `target`, the table a relation column links to)
+        and `rows` (`id`, `cells` keyed by column id), and `relation_targets`:
+        what its reference cells and relation columns point to, by reference.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -586,8 +589,9 @@ def register_management_tools(mcp: MCPServer) -> None:
         An item `status` is `open` (default), `done`, or `abandoned`. Or set it
         to `table` with an optional `table`: `{columns: [{name, type}], rows:
         [{cells: {<column name or id>: value}}]}`, a spreadsheet the user edits.
-        A column `type` is `text` (default), `number`, `date` (`YYYY-MM-DD`),
-        `checkbox`, `url` or `relation` (see `edit_project_table`).
+        A column `type` is `text` (default), `number`, `percent` (`42.5` for
+        42.5 %), `date` (`YYYY-MM-DD`), `checkbox`, `url`, `relation` (with
+        `target`) or a reference type (see `edit_project_table`).
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -696,11 +700,12 @@ def register_management_tools(mcp: MCPServer) -> None:
         """Edit a project table with `operations`, applied in order, all or
         nothing, to its latest version (no revision needed):
 
-        - `add_column` `{name, type, before_column?}`; `type` is `text`
-          (default), `number`, `date` (`YYYY-MM-DD`), `checkbox`, `url` or
-          `relation`
-        - `update_column` `{column, name?, type?}`: a new type converts every
-          cell, or fails naming one that does not fit
+        - `add_column` `{name, type, target?, before_column?}`; `type` is
+          `text` (default), `number`, `percent` (`42.5` for 42.5 %), `date`
+          (`YYYY-MM-DD`), `checkbox`, `url`, `relation`, `markdown_ref`,
+          `todo_list_ref` or `todo_item_ref`
+        - `update_column` `{column, name?, type?, target?}`: a new type or
+          target converts every cell, or fails naming one that does not fit
         - `move_column` `{column, before_column?}`, `delete_column` `{column}`
         - `add_rows` `{rows: [{cells: {<column>: value}}], before_row_id?}`
         - `update_cells` `{updates: [{row_id, column, value}]}`; `null` empties
@@ -708,11 +713,16 @@ def register_management_tools(mcp: MCPServer) -> None:
         - `move_row` `{row_id, before_row_id?}`, `delete_rows` `{row_ids}`
 
         A column is named by its id or its name. Without `before_*` an item
-        goes last. A `relation` cell is a list of references to things in the
-        same project: `file:<file id>` (a Markdown file, todo list or table),
-        `todo:<file id>:<item id>` (a todo item), `row:<file id>:<row id>` (a
-        table row). `search_project_context_links` finds them. Returns the
-        updated table.
+        goes last. Reference cells hold lists of references within the project:
+
+        - `relation`: rows of one other table (or this one), the column's
+          `target` (its file id or path, required). A cell takes row ids of
+          that table, stored as `row:<file id>:<row id>`.
+        - `markdown_ref`: Markdown files, `file:<file id>`.
+        - `todo_list_ref`: todo lists, `file:<file id>`.
+        - `todo_item_ref`: todo items, `todo:<file id>:<item id>`.
+
+        `search_project_context_links` finds them. Returns the updated table.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -723,18 +733,26 @@ def register_management_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def search_project_context_links(
-        project_id: UUID, ctx: Context, query: str = "", limit: int = 20
+        project_id: UUID,
+        ctx: Context,
+        query: str = "",
+        limit: int = 20,
+        kind: ProjectContextLinkKind | None = None,
+        file_id: UUID | None = None,
     ) -> list[dict[str, Any]]:
-        """Find what a table `relation` cell can point to in a visible project:
+        """Find what a table reference cell can point to in a visible project:
         context files, todo items and table rows whose label or file path
-        contains `query` (all of them, files first, when empty). Each result
-        has the `ref` to put in the cell, its `kind` and `label`, and `detail`,
-        the file a todo item or row belongs to. `limit` is at most 50.
+        contains `query` (all of them, files first, when empty). `kind`
+        narrows them to `markdown`, `todo` (lists), `table`, `todo_item` or
+        `table_row`; `file_id` to the rows or items of one file, e.g. a
+        relation column's `target`. Each result has the `ref` to put in the
+        cell, its `kind` and `label`, and `detail`, the file a todo item or
+        row belongs to. `limit` is at most 50.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).search_context_links(
-                    project_id, query, limit, user
+                    project_id, query, limit, user, kind, file_id
                 )
             )
 
@@ -757,7 +775,8 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def create_project_context_folder(
         project_id: UUID, data: ProjectContextFolderCreate, ctx: Context
     ) -> dict[str, Any]:
-        """Create a context folder, nested with `/` (`specs/backend`)."""
+        """Create a context folder, nested with `/` (`specs/backend`), optionally
+        colored (`#RRGGBB`)."""
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).create_context_folder(
@@ -776,6 +795,23 @@ def register_management_tools(mcp: MCPServer) -> None:
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).move_context_folder(
+                    project_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def set_project_context_folder_color(
+        project_id: UUID, data: ProjectContextFolderColor, ctx: Context
+    ) -> dict[str, Any]:
+        """Color a context folder (`#RRGGBB`), or restore its default color with
+        null.
+
+        A folder only implied by file paths becomes explicit, so it stays once
+        empty.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).set_context_folder_color(
                     project_id, data, user
                 )
             )
@@ -815,7 +851,8 @@ def register_management_tools(mcp: MCPServer) -> None:
         data: ProjectFolderCreate,
         ctx: Context,
     ) -> dict[str, Any]:
-        """Create a folder, optionally nested under another project folder."""
+        """Create a project folder, optionally nested under another one and colored
+        (`#RRGGBB`)."""
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).create_folder(
@@ -829,7 +866,10 @@ def register_management_tools(mcp: MCPServer) -> None:
         data: ProjectFolderPatch,
         ctx: Context,
     ) -> dict[str, Any]:
-        """Rename or move a managed project folder."""
+        """Rename, move or recolor a managed project folder.
+
+        `color` is `#RRGGBB`; null restores the default color.
+        """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).update_folder(

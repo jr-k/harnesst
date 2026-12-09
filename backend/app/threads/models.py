@@ -156,6 +156,9 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         index=True,
         nullable=True,
     )
+    # Rank within its project folder once arranged by hand; unranked
+    # conversations come first, newest first. Cleared on every move.
+    project_position: int | None = Field(default=None, nullable=True)
     completed_at: datetime | None = Field(
         default=None,
         sa_column=Column(DateTime(timezone=True), nullable=True),

@@ -6,6 +6,7 @@ from uuid import UUID
 from app.projects import tables, todos
 from app.projects.models import ProjectContextFileDB, ProjectContextFileKind
 from app.projects.schemas import (
+    REFERENCE_COLUMN_TYPES,
     ProjectContextLink,
     ProjectContextLinkKind,
     ProjectTable,
@@ -41,7 +42,7 @@ def row_label(table: ProjectTable, row: ProjectTableRow, index: int) -> str:
     texts = [c for c in table.columns if c.type == ProjectTableColumnType.text]
     for column in [*texts, *table.columns]:
         value = row.cells.get(column.id)
-        if column.type == ProjectTableColumnType.relation or value in (None, ""):
+        if column.type in REFERENCE_COLUMN_TYPES or value in (None, ""):
             continue
         if column.type == ProjectTableColumnType.checkbox:
             continue
@@ -126,10 +127,12 @@ def resolve(
 
 
 def table_refs(table: ProjectTable) -> list[str]:
-    relation_ids = {
-        c.id for c in table.columns if c.type == ProjectTableColumnType.relation
-    }
-    found: dict[str, None] = {}
+    """What the table points to: its reference cells, and the tables its
+    relation columns link to."""
+    relation_ids = {c.id for c in table.columns if c.type in REFERENCE_COLUMN_TYPES}
+    found: dict[str, None] = dict.fromkeys(
+        file_ref(c.target) for c in table.columns if c.target is not None
+    )
     for row in table.rows:
         for column_id in relation_ids:
             value = row.cells.get(column_id)
@@ -139,17 +142,26 @@ def table_refs(table: ProjectTable) -> list[str]:
 
 
 def search(
-    catalog: Mapping[str, ProjectContextLink], query: str, limit: int
+    catalog: Mapping[str, ProjectContextLink],
+    query: str,
+    limit: int,
+    kind: ProjectContextLinkKind | None = None,
+    file: UUID | None = None,
 ) -> list[ProjectContextLink]:
-    """Matches the label or the containing file; labels starting with the
-    query first, then files before items, then by label."""
+    """Matches the label or the containing file, optionally of one `kind` or
+    within one `file`; labels starting with the query first, then files
+    before items, then by label."""
     needle = " ".join(query.split()).casefold()
     matches = [
         link
         for link in catalog.values()
-        if not needle
-        or needle in link.label.casefold()
-        or needle in (link.detail or "").casefold()
+        if (kind is None or link.kind == kind)
+        and (file is None or (link.file == file and link.ref != file_ref(file)))
+        and (
+            not needle
+            or needle in link.label.casefold()
+            or needle in (link.detail or "").casefold()
+        )
     ]
     matches.sort(
         key=lambda link: (

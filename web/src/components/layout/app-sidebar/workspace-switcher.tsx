@@ -134,7 +134,8 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 						side={compact ? "right" : "bottom"}
 						align={compact ? "end" : "start"}
 						sideOffset={compact ? 12 : 7}
-						className="z-50 w-[280px] overflow-hidden rounded-[11px] border border-hairline bg-canvas shadow-[0_18px_48px_-18px_rgba(0,0,0,0.32)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
+						collisionPadding={8}
+						className="z-50 flex max-h-[var(--radix-dropdown-menu-content-available-height)] w-[280px] flex-col overflow-hidden rounded-[11px] border border-hairline bg-canvas shadow-[0_18px_48px_-18px_rgba(0,0,0,0.32)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1 dark:border-white/10 dark:bg-card"
 					>
 						<div className="p-2">
 							<div className="flex h-9 items-center gap-2 rounded-[7px] bg-sidebar px-2.5 dark:bg-white/5">
@@ -180,7 +181,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 							</DropdownMenuPrimitive.Item>
 						)}
 						<DropdownMenuPrimitive.Separator className="mx-2 my-1 h-px bg-hairline dark:bg-white/10" />
-						<div className="max-h-64 overflow-y-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+						<div className="max-h-64 min-h-0 overflow-y-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 							{filtered.map((workspace) => (
 								<div
 									key={workspace.id}

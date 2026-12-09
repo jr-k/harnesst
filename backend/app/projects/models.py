@@ -91,6 +91,11 @@ class ProjectFolderDB(BaseDBModel, table=True):
         index=True,
     )
     name: str = Field(min_length=1, max_length=255, nullable=False)
+    # `#RRGGBB`; none shows the default folder color.
+    color: str | None = Field(default=None, max_length=7, nullable=True)
+    # Rank among its siblings once arranged by hand; unranked folders follow,
+    # by name.
+    position: int | None = Field(default=None, nullable=True)
 
 
 class ProjectContextFileDB(BaseDBModel, table=True):
@@ -156,3 +161,5 @@ class ProjectContextFolderDB(BaseDBModel, table=True):
         foreign_key="projects.id", ondelete="CASCADE", nullable=False, index=True
     )
     path: str = Field(max_length=500, nullable=False)
+    # `#RRGGBB`; none shows the default folder color.
+    color: str | None = Field(default=None, max_length=7, nullable=True)

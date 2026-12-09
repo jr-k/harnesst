@@ -250,10 +250,11 @@ export const MessageResponse = memo(
 		...props
 	}: MessageResponseProps) => {
 		const confirmExternalLinks = useConfirmExternalLinks();
-		const remarkPlugins = useContextFileRemarkPlugins();
+		const { remarkPlugins, key } = useContextFileRemarkPlugins();
 
 		return (
 			<Streamdown
+				key={key}
 				className={cn(
 					"size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
 					className,

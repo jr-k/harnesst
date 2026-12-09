@@ -2,16 +2,20 @@
 
 import {
 	AlarmClock,
+	ArrowUpRight,
 	Bell,
 	BellOff,
 	Brain,
 	Cpu,
+	Files,
 	Folder,
 	FolderInput,
 	LoaderCircle,
 	MoreHorizontal,
 	Pencil,
+	ScrollText,
 	Settings2,
+	Trash2,
 } from "lucide-react";
 import {
 	createContext,
@@ -43,6 +47,7 @@ import type {
 } from "@/types/models";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -691,10 +696,24 @@ function ProjectGlyph({
  */
 function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 	const project = useChatHeaderStore((state) => state.project);
+	const openPanel = useChatHeaderStore((state) => state.openProjectPanel);
 	if (!project) return null;
 	const label = project.folderPath
 		? `${project.name} / ${project.folderPath}`
 		: project.name;
+	const chipClass =
+		"flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:border-border hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 data-[state=open]:text-brand dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal dark:data-[state=open]:text-panel-terminal";
+	const chipContent = (
+		<>
+			<ProjectGlyph emoji={project.emoji} className="size-3.5" />
+			<span className="truncate">{project.name}</span>
+			{project.folderPath && (
+				<span className="hidden min-w-0 truncate font-medium text-meta lg:inline dark:text-panel-dim">
+					/ {project.folderPath}
+				</span>
+			)}
+		</>
+	);
 	return (
 		<span
 			className={
@@ -703,26 +722,57 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					: "hidden min-w-0 max-w-64 shrink items-center gap-2 md:flex"
 			}
 		>
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<Link
-						href={project.href}
-						aria-label={`Open project ${label}`}
-						className="flex min-w-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:border-border hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal"
-					>
-						<ProjectGlyph emoji={project.emoji} className="size-3.5" />
-						<span className="truncate">{project.name}</span>
-						{project.folderPath && (
-							<span className="hidden min-w-0 truncate font-medium text-meta lg:inline dark:text-panel-dim">
-								/ {project.folderPath}
-							</span>
-						)}
-					</Link>
-				</TooltipTrigger>
-				<TooltipContent side="bottom" sideOffset={7}>
-					Open project
-				</TooltipContent>
-			</Tooltip>
+			{openPanel ? (
+				<DropdownMenu
+					align="start"
+					trigger={
+						<button
+							type="button"
+							aria-label={`Project ${label}`}
+							className={chipClass}
+						>
+							{chipContent}
+						</button>
+					}
+					items={[
+						{
+							label: "Open project page",
+							icon: <ArrowUpRight />,
+							href: project.href,
+						},
+						{ separator: true },
+						{
+							label: "Open context",
+							icon: <Files />,
+							onClick: () => {
+								openPanel("context");
+							},
+						},
+						{
+							label: "Open instructions",
+							icon: <ScrollText />,
+							onClick: () => {
+								openPanel("instructions");
+							},
+						},
+					]}
+				/>
+			) : (
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<Link
+							href={project.href}
+							aria-label={`Open project ${label}`}
+							className={chipClass}
+						>
+							{chipContent}
+						</Link>
+					</TooltipTrigger>
+					<TooltipContent side="bottom" sideOffset={7}>
+						Open project
+					</TooltipContent>
+				</Tooltip>
+			)}
 			{!standalone && (
 				<span aria-hidden className="text-ghost dark:text-panel-dim">
 					/
@@ -767,14 +817,46 @@ export function ChatRenameButton({ onRename }: { onRename: () => void }) {
 	);
 }
 
+export function ChatDeleteButton({
+	onDelete,
+	deleting,
+}: {
+	onDelete: () => void;
+	deleting: boolean;
+}) {
+	return (
+		<HeaderTip label="Delete" hint="Delete this conversation and its history">
+			<button
+				type="button"
+				aria-label="Delete conversation"
+				disabled={deleting}
+				onClick={onDelete}
+				className={cn(
+					headerIconButtonClass(),
+					"hover:text-[#B04A3A] disabled:cursor-wait",
+				)}
+			>
+				{deleting ? (
+					<LoaderCircle className="size-3.5 animate-spin" />
+				) : (
+					<Trash2 className="size-3.5" />
+				)}
+			</button>
+		</HeaderTip>
+	);
+}
+
 const MobileActionsCloseContext = createContext<() => void>(() => {});
 
 export function ChatMobileTitleRow({
 	title,
 	onRename,
+	onDelete,
 }: {
 	title: string;
-	onRename: () => void;
+	onRename?: () => void;
+	/** Unset when the viewer may not delete this conversation. */
+	onDelete?: () => void;
 }) {
 	const close = useContext(MobileActionsCloseContext);
 	return (
@@ -788,16 +870,33 @@ export function ChatMobileTitleRow({
 				<span className="min-w-0 truncate text-[15px] font-semibold text-sidebar-foreground">
 					{title}
 				</span>
-				<button
-					type="button"
-					onClick={() => {
-						close();
-						onRename();
-					}}
-					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
-				>
-					Rename
-				</button>
+				<div className="flex shrink-0 items-center gap-2">
+					{onDelete && (
+						<button
+							type="button"
+							aria-label="Delete conversation"
+							onClick={() => {
+								close();
+								onDelete();
+							}}
+							className="flex size-10 touch-manipulation cursor-pointer items-center justify-center rounded-[8px] border border-sidebar-border text-[#B04A3A] transition-[background-color,transform] hover:bg-[#B04A3A]/10 active:scale-[0.98]"
+						>
+							<Trash2 className="size-4" />
+						</button>
+					)}
+					{onRename && (
+						<button
+							type="button"
+							onClick={() => {
+								close();
+								onRename();
+							}}
+							className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
+						>
+							Rename
+						</button>
+					)}
+				</div>
 			</div>
 		</section>
 	);

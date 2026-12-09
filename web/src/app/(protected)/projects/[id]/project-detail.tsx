@@ -29,6 +29,7 @@ import {
 	MessageSquare,
 	MoreHorizontal,
 	MoreVertical,
+	Palette,
 	Pencil,
 	Search,
 	SquarePen,
@@ -48,8 +49,17 @@ import {
 	BulkConfirmDialog,
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import {
+	ProjectDndRow,
+	type ProjectDropConfig,
+} from "@/components/projects/project-dnd-row";
+import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
 import { EmojiPickerPopover } from "@/components/ui/emoji-picker-popover";
+import {
+	FolderColorPopover,
+	FolderIcon,
+	useFolderColorPicker,
+} from "@/components/ui/folder-color";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import {
 	ThreadAwaitingBadge,
@@ -91,6 +101,7 @@ import {
 	normalizeProjectTree,
 	PROJECT_ROOT,
 } from "@/lib/project-folders";
+import type { ProjectDragItem } from "@/lib/project-dnd";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useProjectsStore } from "@/stores/projects-store";
@@ -447,75 +458,158 @@ function pluralize(count: number, noun: string) {
 	return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }
 
+type FolderActions = {
+	onCreate: () => void;
+	onEdit: () => void;
+	/** Unset when the user is not allowed to delete conversations. */
+	onEmpty?: () => void;
+	onDelete: () => void;
+	onColor: (color: string | null) => void;
+};
+
+type ThreadActions = {
+	onToggleCompletion: () => void;
+	onToggleReadState: () => void;
+	/** Unset when the user is not allowed to delete this conversation. */
+	onDelete?: () => void;
+	onMove: () => void;
+	onRename: () => void;
+};
+
+function folderMenuItems(
+	actions: FolderActions,
+	onRequestColor: () => void,
+): DropdownItem[] {
+	return [
+		{ label: "New folder", icon: <FolderPlus />, onClick: actions.onCreate },
+		{ label: "Rename or move", icon: <FolderInput />, onClick: actions.onEdit },
+		{ label: "Change color", icon: <Palette />, onClick: onRequestColor },
+		...(actions.onEmpty
+			? [
+					{
+						label: "Empty folder",
+						icon: <Eraser />,
+						destructive: true,
+						onClick: actions.onEmpty,
+					},
+				]
+			: []),
+		{
+			label: "Delete folder",
+			icon: <Trash2 />,
+			destructive: true,
+			onClick: actions.onDelete,
+		},
+	];
+}
+
+function threadMenuItems(
+	thread: ProjectThread,
+	actions: ThreadActions,
+): DropdownItem[] {
+	return [
+		...(thread.completedAt === null
+			? [
+					{
+						label: thread.isUnread ? "Mark as read" : "Mark as unread",
+						icon: thread.isUnread ? <MailOpen /> : <Mail />,
+						onClick: actions.onToggleReadState,
+					},
+				]
+			: []),
+		...(thread.canComplete
+			? [
+					{
+						label: thread.completedAt === null ? "Mark as complete" : "Reopen",
+						icon: thread.completedAt === null ? <CircleCheck /> : <Undo2 />,
+						onClick: actions.onToggleCompletion,
+					},
+				]
+			: []),
+		...(thread.canManage
+			? [
+					{
+						label: "Move or detach conversation",
+						icon: <FolderInput />,
+						onClick: actions.onMove,
+					},
+					{ label: "Rename", icon: <Pencil />, onClick: actions.onRename },
+				]
+			: []),
+		...(actions.onDelete
+			? [
+					{
+						label: "Delete conversation",
+						icon: <Trash2 />,
+						destructive: true,
+						onClick: actions.onDelete,
+					},
+				]
+			: []),
+	];
+}
+
 function FolderRow({
 	folder,
 	summary,
 	onOpen,
-	onCreate,
-	onEdit,
-	onEmpty,
-	onDelete,
+	actions,
 	canManage,
+	drag,
+	drop,
 }: {
 	folder: ProjectFolder;
 	summary: string;
 	onOpen: () => void;
-	onCreate: () => void;
-	onEdit: () => void;
-	onEmpty?: () => void;
-	onDelete: () => void;
+	actions: FolderActions;
 	canManage: boolean;
+	drag?: ProjectDragItem | null;
+	drop?: ProjectDropConfig | null;
 }) {
+	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
+		useFolderColorPicker<true>();
 	return (
-		<div className={rowClass}>
-			<button
-				type="button"
-				onClick={onOpen}
-				className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 self-stretch py-2.5 text-left"
-			>
-				<SettingsIconTile className="border-brand/20 bg-brand/10 text-brand dark:border-panel-terminal/20 dark:bg-panel-terminal/10 dark:text-panel-terminal">
-					<Folder className="size-4" />
-				</SettingsIconTile>
-				<span className="min-w-0 flex-1">
-					<span className="block truncate text-[13.5px] font-medium text-foreground">
-						{folder.name}
+		<FolderColorPopover
+			open={coloring === true}
+			onOpenChange={(open) => {
+				setColoring(open ? true : null);
+			}}
+			color={folder.color}
+			onChange={actions.onColor}
+		>
+			<ProjectDndRow drag={drag} drop={drop} className={rowClass}>
+				<button
+					type="button"
+					onClick={onOpen}
+					className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 self-stretch py-2.5 text-left"
+				>
+					<span className="flex size-8 shrink-0 items-center justify-center">
+						<FolderIcon
+							color={folder.color}
+							className="size-5 text-brand dark:text-panel-terminal"
+						/>
 					</span>
-					<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
-						{summary}
+					<span className="min-w-0 flex-1">
+						<span className="block truncate text-[13.5px] font-medium text-foreground">
+							{folder.name}
+						</span>
+						<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+							{summary}
+						</span>
 					</span>
-				</span>
-				<ChevronRight className="size-4 shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
-			</button>
-			{canManage && (
-				<DropdownMenu
-					trigger={<ResourceMenuButton label={folder.name} />}
-					items={[
-						{ label: "New folder", icon: <FolderPlus />, onClick: onCreate },
-						{
-							label: "Rename or move",
-							icon: <FolderInput />,
-							onClick: onEdit,
-						},
-						...(onEmpty
-							? [
-									{
-										label: "Empty folder",
-										icon: <Eraser />,
-										destructive: true,
-										onClick: onEmpty,
-									},
-								]
-							: []),
-						{
-							label: "Delete folder",
-							icon: <Trash2 />,
-							destructive: true,
-							onClick: onDelete,
-						},
-					]}
-				/>
-			)}
-		</div>
+					<ChevronRight className="size-4 shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
+				</button>
+				{canManage && (
+					<DropdownMenu
+						onCloseAutoFocus={onMenuCloseAutoFocus}
+						trigger={<ResourceMenuButton label={folder.name} />}
+						items={folderMenuItems(actions, () => {
+							request(true);
+						})}
+					/>
+				)}
+			</ProjectDndRow>
+		</FolderColorPopover>
 	);
 }
 
@@ -526,11 +620,9 @@ function ThreadRow({
 	selected,
 	selectionMode,
 	onToggleSelected,
-	onToggleCompletion,
-	onToggleReadState,
-	onMove,
-	onRename,
-	onDelete,
+	actions,
+	drag,
+	drop,
 }: {
 	thread: ProjectThread;
 	meta: string;
@@ -538,15 +630,15 @@ function ThreadRow({
 	selected: boolean;
 	selectionMode: boolean;
 	onToggleSelected: (shiftKey: boolean) => void;
-	onToggleCompletion: () => void;
-	onToggleReadState: () => void;
-	onDelete?: () => void;
-	onMove: () => void;
-	onRename: () => void;
+	actions: ThreadActions;
+	drag?: ProjectDragItem | null;
+	drop?: ProjectDropConfig | null;
 }) {
 	const title = titleOf(thread);
 	return (
-		<div
+		<ProjectDndRow
+			drag={drag}
+			drop={drop}
 			className={cn(
 				rowClass,
 				selected && "bg-brand/[0.06] hover:bg-brand/[0.08] dark:bg-panel-terminal/[0.08]",
@@ -599,7 +691,7 @@ function ThreadRow({
 				{thread.canComplete ? (
 					<ConversationCompletionButton
 						completed={thread.completedAt !== null}
-						onToggle={onToggleCompletion}
+						onToggle={actions.onToggleCompletion}
 						className="size-5"
 					/>
 				) : (
@@ -617,54 +709,9 @@ function ThreadRow({
 			</span>
 			<DropdownMenu
 				trigger={<ResourceMenuButton label={title} />}
-				items={[
-					...(thread.completedAt === null
-						? [
-								{
-									label: thread.isUnread ? "Mark as read" : "Mark as unread",
-									icon: thread.isUnread ? <MailOpen /> : <Mail />,
-									onClick: onToggleReadState,
-								},
-							]
-						: []),
-					...(thread.canComplete
-						? [
-								{
-									label:
-										thread.completedAt === null ? "Mark as complete" : "Reopen",
-									icon:
-										thread.completedAt === null ? <CircleCheck /> : <Undo2 />,
-									onClick: onToggleCompletion,
-								},
-							]
-						: []),
-					...(thread.canManage
-						? [
-								{
-									label: "Move or detach conversation",
-									icon: <FolderInput />,
-									onClick: onMove,
-								},
-								{
-									label: "Rename",
-									icon: <Pencil />,
-									onClick: onRename,
-								},
-							]
-						: []),
-					...(onDelete
-						? [
-								{
-									label: "Delete conversation",
-									icon: <Trash2 />,
-									destructive: true,
-									onClick: onDelete,
-								},
-							]
-						: []),
-				]}
+				items={threadMenuItems(thread, actions)}
 			/>
-		</div>
+		</ProjectDndRow>
 	);
 }
 
@@ -714,6 +761,9 @@ function TriggerRow({
 	);
 }
 
+const treeMenuButtonClass =
+	"mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 outline-none transition-[opacity,colors] group-hover:opacity-100 hover:bg-black/[0.05] hover:text-foreground focus-visible:opacity-100 data-[state=open]:bg-black/[0.05] data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100 dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10";
+
 function ProjectTreeNavigation({
 	detail,
 	rootLabel,
@@ -721,7 +771,9 @@ function ProjectTreeNavigation({
 	expanded,
 	onSelect,
 	onToggle,
-	onToggleCompletion,
+	folderActions,
+	threadActions,
+	onCloseDrawer,
 }: {
 	detail: ProjectDetail;
 	rootLabel: string;
@@ -729,10 +781,19 @@ function ProjectTreeNavigation({
 	expanded: Set<string>;
 	onSelect: (id: string | null) => void;
 	onToggle: (id: string) => void;
-	onToggleCompletion: (thread: ProjectThread) => void;
+	folderActions: (folder: ProjectFolder) => FolderActions;
+	threadActions: (thread: ProjectThread) => ThreadActions;
+	/** Before an action that opens a dialog, on screens where the tree is a drawer. */
+	onCloseDrawer: () => void;
 }) {
 	const normalized = useMemo(() => normalizeProjectTree(detail), [detail]);
 	const treeRef = useRef<HTMLUListElement>(null);
+	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
+		useFolderColorPicker<string>();
+	const leaving = (action: () => void) => () => {
+		onCloseDrawer();
+		action();
+	};
 
 	const handleTreeKey = (
 		event: React.KeyboardEvent<HTMLElement>,
@@ -792,19 +853,29 @@ function ProjectTreeNavigation({
 	const renderThreads = (parentKey: string, depth: number) =>
 		(normalized.threadsByFolder.get(parentKey) ?? []).map((thread) => {
 			const title = titleOf(thread);
+			const actions = threadActions(thread);
 			return (
 				<li key={thread.id} role="treeitem" aria-selected={false}>
-					<div
-						className="flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
+					<ProjectDndRow
+						drag={
+							thread.canManage || detail.canManage
+								? { kind: "thread", projectId: detail.id, thread }
+								: null
+						}
+						drop={{
+							key: `tree:thread:${thread.id}`,
+							target: { kind: "thread", projectId: detail.id, thread },
+							project: detail,
+						}}
+						lineInset={depth * 12 + 4}
+						className="group flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 						style={{ paddingLeft: `${depth * 12 + 4}px` }}
 					>
 						<span className="size-6 shrink-0" />
 						{thread.canComplete ? (
 							<ConversationCompletionButton
 								completed={thread.completedAt !== null}
-								onToggle={() => {
-									onToggleCompletion(thread);
-								}}
+								onToggle={actions.onToggleCompletion}
 								className="mr-2 size-4"
 							/>
 						) : (
@@ -835,7 +906,7 @@ function ProjectTreeNavigation({
 									isOpen: false,
 								});
 							}}
-							className="flex min-w-0 flex-1 items-center gap-2 self-stretch pr-1.5"
+							className="flex min-w-0 flex-1 items-center gap-2 self-stretch pr-1.5 outline-none"
 						>
 							<span
 								className={cn(
@@ -853,7 +924,25 @@ function ProjectTreeNavigation({
 								lastRunStatus={thread.lastRunStatus}
 							/>
 						</Link>
-					</div>
+						<DropdownMenu
+							trigger={
+								<button
+									type="button"
+									tabIndex={-1}
+									aria-label={`More options for ${title}`}
+									className={treeMenuButtonClass}
+								>
+									<MoreHorizontal className="size-3.5" />
+								</button>
+							}
+							items={threadMenuItems(thread, {
+								...actions,
+								onMove: leaving(actions.onMove),
+								onRename: leaving(actions.onRename),
+								onDelete: actions.onDelete && leaving(actions.onDelete),
+							})}
+						/>
+					</ProjectDndRow>
 				</li>
 			);
 		});
@@ -864,6 +953,7 @@ function ProjectTreeNavigation({
 				const children = childCount(folder.id);
 				const isOpen = expanded.has(folder.id);
 				const isSelected = selectedFolderId === folder.id;
+				const actions = folderActions(folder);
 				return (
 					<li
 						key={folder.id}
@@ -871,60 +961,116 @@ function ProjectTreeNavigation({
 						aria-selected={isSelected}
 						aria-expanded={children > 0 ? isOpen : undefined}
 					>
-						<div
-							className={cn(
-								"flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
-								isSelected &&
-									"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
-							)}
-							style={{ paddingLeft: `${depth * 12 + 4}px` }}
+						<FolderColorPopover
+							open={coloring === folder.id}
+							onOpenChange={(open) => {
+								setColoring(open ? folder.id : null);
+							}}
+							color={folder.color}
+							onChange={actions.onColor}
 						>
-							<button
-								type="button"
-								tabIndex={-1}
-								aria-label={`${isOpen ? "Collapse" : "Expand"} ${folder.name}`}
-								disabled={children === 0}
-								onClick={() => {
-									onToggle(folder.id);
+							<ProjectDndRow
+								drag={
+									detail.canManage
+										? { kind: "folder", projectId: detail.id, folder }
+										: null
+								}
+								drop={{
+									key: `tree:folder:${folder.id}`,
+									target: { kind: "folder", projectId: detail.id, folder },
+									project: detail,
+									onExpand:
+										children > 0 && !isOpen
+											? () => {
+													onToggle(folder.id);
+												}
+											: undefined,
 								}}
-								className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta disabled:cursor-default disabled:opacity-30"
-							>
-								{isOpen ? (
-									<ChevronDown className="size-3.5" />
-								) : (
-									<ChevronRight className="size-3.5" />
+								lineInset={depth * 12 + 4}
+								className={cn(
+									"group flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+									isSelected &&
+										"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
 								)}
-							</button>
-							<button
-								type="button"
-								data-tree-id={folder.id}
-								data-tree-parent={folder.parentId ?? PROJECT_ROOT}
-								tabIndex={isSelected ? 0 : -1}
-								onClick={() => {
-									onSelect(folder.id);
-								}}
-								onKeyDown={(event) => {
-									handleTreeKey(event, {
-										id: folder.id,
-										parentKey: folder.parentId ?? PROJECT_ROOT,
-										folderId: folder.id,
-										hasChildren: children > 0,
-										isOpen,
-									});
-								}}
-								className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch text-left"
+								style={{ paddingLeft: `${depth * 12 + 4}px` }}
 							>
-								<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
-								<span
-									className={cn(
-										"truncate text-[12.5px] text-foreground",
-										isSelected ? "font-semibold" : "font-medium",
-									)}
+								<button
+									type="button"
+									tabIndex={-1}
+									aria-label={`${isOpen ? "Collapse" : "Expand"} ${folder.name}`}
+									disabled={children === 0}
+									onClick={() => {
+										onToggle(folder.id);
+									}}
+									className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta outline-none disabled:cursor-default disabled:opacity-30"
 								>
-									{folder.name}
-								</span>
-							</button>
-						</div>
+									{isOpen ? (
+										<ChevronDown className="size-3.5" />
+									) : (
+										<ChevronRight className="size-3.5" />
+									)}
+								</button>
+								<button
+									type="button"
+									data-tree-id={folder.id}
+									data-tree-parent={folder.parentId ?? PROJECT_ROOT}
+									tabIndex={isSelected ? 0 : -1}
+									onClick={() => {
+										onSelect(folder.id);
+									}}
+									onKeyDown={(event) => {
+										handleTreeKey(event, {
+											id: folder.id,
+											parentKey: folder.parentId ?? PROJECT_ROOT,
+											folderId: folder.id,
+											hasChildren: children > 0,
+											isOpen,
+										});
+									}}
+									className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch text-left outline-none"
+								>
+									<FolderIcon
+										color={folder.color}
+										className="size-3.5 text-brand dark:text-panel-terminal"
+									/>
+									<span
+										className={cn(
+											"truncate text-[12.5px] text-foreground",
+											isSelected ? "font-semibold" : "font-medium",
+										)}
+									>
+										{folder.name}
+									</span>
+								</button>
+								{detail.canManage && (
+									<DropdownMenu
+										onCloseAutoFocus={onMenuCloseAutoFocus}
+										trigger={
+											<button
+												type="button"
+												tabIndex={-1}
+												aria-label={`More options for ${folder.name}`}
+												className={treeMenuButtonClass}
+											>
+												<MoreHorizontal className="size-3.5" />
+											</button>
+										}
+										items={folderMenuItems(
+											{
+												...actions,
+												onCreate: leaving(actions.onCreate),
+												onEdit: leaving(actions.onEdit),
+												onEmpty: actions.onEmpty && leaving(actions.onEmpty),
+												onDelete: leaving(actions.onDelete),
+											},
+											() => {
+												request(folder.id);
+											},
+										)}
+									/>
+								)}
+							</ProjectDndRow>
+						</FolderColorPopover>
 						{isOpen && children > 0 && (
 							<ul role="group" className="space-y-px pt-px">
 								{renderFolders(folder.id, depth + 1)}
@@ -944,35 +1090,43 @@ function ProjectTreeNavigation({
 			className="space-y-px"
 		>
 			<li role="treeitem" aria-selected={selectedFolderId === null}>
-				<button
-					type="button"
-					data-tree-id={PROJECT_ROOT}
-					data-tree-parent=""
-					tabIndex={selectedFolderId === null ? 0 : -1}
-					onClick={() => {
-						onSelect(null);
+				<ProjectDndRow
+					drop={{
+						key: `tree:root:${detail.id}`,
+						target: { kind: "level", projectId: detail.id, folderId: null },
+						project: detail,
 					}}
-					onKeyDown={(event) => {
-						handleTreeKey(event, {
-							id: PROJECT_ROOT,
-							parentKey: "",
-							folderId: null,
-							hasChildren: childCount(PROJECT_ROOT) > 0,
-							isOpen: true,
-						});
-					}}
-					className={cn(
-						"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[8px] px-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
-						selectedFolderId === null &&
-							"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
-					)}
+					className="rounded-[8px]"
 				>
-					<FolderOpen className="size-3.5 text-brand dark:text-panel-terminal" />
-					<span className="truncate text-[12.5px] font-semibold text-foreground">
-						{rootLabel}
-					</span>
-
-				</button>
+					<button
+						type="button"
+						data-tree-id={PROJECT_ROOT}
+						data-tree-parent=""
+						tabIndex={selectedFolderId === null ? 0 : -1}
+						onClick={() => {
+							onSelect(null);
+						}}
+						onKeyDown={(event) => {
+							handleTreeKey(event, {
+								id: PROJECT_ROOT,
+								parentKey: "",
+								folderId: null,
+								hasChildren: childCount(PROJECT_ROOT) > 0,
+								isOpen: true,
+							});
+						}}
+						className={cn(
+							"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[8px] px-2 text-left outline-none transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+							selectedFolderId === null &&
+								"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
+						)}
+					>
+						<FolderOpen className="size-3.5 text-brand dark:text-panel-terminal" />
+						<span className="truncate text-[12.5px] font-semibold text-foreground">
+							{rootLabel}
+						</span>
+					</button>
+				</ProjectDndRow>
 			</li>
 			{renderFolders(null, 0)}
 			{renderThreads(PROJECT_ROOT, 0)}
@@ -1007,6 +1161,7 @@ export default function ProjectDetailView({
 	);
 	const deleteProject = useProjectsStore((state) => state.deleteProject);
 	const deleteFolder = useProjectsStore((state) => state.deleteFolder);
+	const updateFolder = useProjectsStore((state) => state.updateFolder);
 	const emptyFolder = useProjectsStore((state) => state.emptyFolder);
 	const canDeleteThreads = useUserStore(
 		(state) => state.user?.canDeleteThreads === true,
@@ -1093,18 +1248,26 @@ export default function ProjectDetailView({
 		});
 	}, [detail.id, requestedView, router, searchParams, workspaceId]);
 
-	const effectiveExpanded = useMemo(() => {
-		const next = new Set(expanded);
-		if (selectedFolderId) {
-			for (const folder of getProjectFolderAncestors(
-				selectedFolderId,
-				normalized.foldersById,
-			)) {
-				next.add(folder.id);
+	// The selected folder's path opens once per selection, then stays the
+	// user's to collapse.
+	const [revealedFolderId, setRevealedFolderId] = useState<string | null>(
+		null,
+	);
+	if (selectedFolderId !== revealedFolderId) {
+		const path = getProjectFolderAncestors(
+			selectedFolderId,
+			normalized.foldersById,
+		);
+		if (selectedFolderId === null || path.length > 0) {
+			setRevealedFolderId(selectedFolderId);
+			if (path.some((folder) => !expanded.has(folder.id))) {
+				setExpanded(
+					(current) =>
+						new Set([...current, ...path.map((folder) => folder.id)]),
+				);
 			}
 		}
-		return next;
-	}, [expanded, normalized.foldersById, selectedFolderId]);
+	}
 
 	const updateQuery = (
 		updates: Partial<{ folder: string | null; view: ProjectView }>,
@@ -1352,31 +1515,80 @@ export default function ProjectDetailView({
 			...(thread.completedAt ? ["Completed"] : []),
 		].join(" / ");
 
+	const folderActions = (folder: ProjectFolder): FolderActions => ({
+		onCreate: () => {
+			setFolderDialog({ folder: null, parentId: folder.id });
+		},
+		onEdit: () => {
+			setFolderDialog({ folder, parentId: folder.parentId });
+		},
+		onEmpty: canDeleteThreads
+			? () => {
+					void emptyFolderContent(folder);
+				}
+			: undefined,
+		onDelete: () => {
+			void removeFolder(folder);
+		},
+		onColor: (color) => {
+			updateFolder(folder.id, { color }).catch((error: unknown) => {
+				toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+			});
+		},
+	});
+	const threadActions = (thread: ProjectThread): ThreadActions => ({
+		onToggleCompletion: () => {
+			void toggleCompletion(thread);
+		},
+		onToggleReadState: () => {
+			void toggleReadState(thread);
+		},
+		onDelete:
+			canDeleteThreads && thread.canDelete
+				? () => {
+						setDeleteTarget(thread);
+						setBulkDeleteOpen(true);
+					}
+				: undefined,
+		onMove: () => {
+			setMovingThread({
+				id: thread.id,
+				title: titleOf(thread),
+				projectId: detail.id,
+				folderId: thread.folderId,
+			});
+		},
+		onRename: () => {
+			setRenamingThread({ id: thread.id, title: thread.title });
+		},
+	});
+
+	// Search results mix levels, so they are not arranged by hand.
+	const arranging = !needle;
 	const renderFolder = (folder: ProjectFolder) => (
 		<FolderRow
 			key={folder.id}
 			folder={folder}
 			summary={folderSummary(folder)}
 			canManage={detail.canManage}
+			drag={
+				arranging && detail.canManage
+					? { kind: "folder", projectId: detail.id, folder }
+					: null
+			}
+			drop={
+				arranging
+					? {
+							key: `view:folder:${folder.id}`,
+							target: { kind: "folder", projectId: detail.id, folder },
+							project: detail,
+						}
+					: null
+			}
 			onOpen={() => {
 				updateQuery({ folder: folder.id });
 			}}
-			onCreate={() => {
-				setFolderDialog({ folder: null, parentId: folder.id });
-			}}
-			onEdit={() => {
-				setFolderDialog({ folder, parentId: folder.parentId });
-			}}
-			onEmpty={
-				canDeleteThreads
-					? () => {
-							void emptyFolderContent(folder);
-						}
-					: undefined
-			}
-			onDelete={() => {
-				void removeFolder(folder);
-			}}
+			actions={folderActions(folder)}
 		/>
 	);
 	const renderThread = (thread: ProjectThread) => (
@@ -1390,31 +1602,21 @@ export default function ProjectDetailView({
 			onToggleSelected={(shiftKey) => {
 				selection.toggle(thread.id, shiftKey);
 			}}
-			onToggleCompletion={() => {
-				void toggleCompletion(thread);
-			}}
-			onToggleReadState={() => {
-				void toggleReadState(thread);
-			}}
-			onDelete={
-				canDeleteThreads && thread.canDelete
-					? () => {
-							setDeleteTarget(thread);
-							setBulkDeleteOpen(true);
-						}
-					: undefined
+			actions={threadActions(thread)}
+			drag={
+				arranging && (thread.canManage || detail.canManage)
+					? { kind: "thread", projectId: detail.id, thread }
+					: null
 			}
-			onMove={() => {
-				setMovingThread({
-					id: thread.id,
-					title: titleOf(thread),
-					projectId: detail.id,
-					folderId: thread.folderId,
-				});
-			}}
-			onRename={() => {
-				setRenamingThread({ id: thread.id, title: thread.title });
-			}}
+			drop={
+				arranging
+					? {
+							key: `view:thread:${thread.id}`,
+							target: { kind: "thread", projectId: detail.id, thread },
+							project: detail,
+						}
+					: null
+			}
 		/>
 	);
 	const renderTrigger = (trigger: ProjectTrigger) => (
@@ -1557,7 +1759,7 @@ export default function ProjectDetailView({
 			detail={detail}
 			rootLabel={detail.name}
 			selectedFolderId={selectedFolderId}
-			expanded={effectiveExpanded}
+			expanded={expanded}
 			onSelect={(id) => {
 				updateQuery({ folder: id });
 				setTreeOpen(false);
@@ -1570,8 +1772,10 @@ export default function ProjectDetailView({
 					return next;
 				});
 			}}
-			onToggleCompletion={(thread) => {
-				void toggleCompletion(thread);
+			folderActions={folderActions}
+			threadActions={threadActions}
+			onCloseDrawer={() => {
+				setTreeOpen(false);
 			}}
 		/>
 	);
@@ -1744,17 +1948,30 @@ export default function ProjectDetailView({
 									<div className="mb-6 flex flex-wrap items-start gap-x-4 gap-y-3">
 										<div className="flex min-w-0 flex-1 items-center gap-2.5">
 											{selectedFolderId !== null && !needle && (
-												<button
-													type="button"
-													onClick={() => {
-														updateQuery({ folder: parentFolderId });
+												<ProjectDndRow
+													drop={{
+														key: `view:up:${selectedFolderId}`,
+														target: {
+															kind: "level",
+															projectId: detail.id,
+															folderId: parentFolderId,
+														},
+														project: detail,
 													}}
-													aria-label={`Back to ${parentName}`}
-													title={`Back to ${parentName}`}
-													className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:border-border-hover hover:text-foreground dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body"
+													className="shrink-0 rounded-[8px]"
 												>
-													<ArrowLeft className="size-3.5" />
-												</button>
+													<button
+														type="button"
+														onClick={() => {
+															updateQuery({ folder: parentFolderId });
+														}}
+														aria-label={`Back to ${parentName}`}
+														title={`Back to ${parentName}`}
+														className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:border-border-hover hover:text-foreground dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body"
+													>
+														<ArrowLeft className="size-3.5" />
+													</button>
+												</ProjectDndRow>
 											)}
 											<div className="min-w-0 flex-1">
 												<h2 className="truncate text-[16px] font-semibold text-foreground">

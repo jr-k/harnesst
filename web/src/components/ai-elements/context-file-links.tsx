@@ -12,6 +12,7 @@ import {
 } from "react";
 import { defaultRemarkPlugins, type ExtraProps, type Streamdown } from "streamdown";
 
+import { useContextFilePanel } from "@/components/artifacts/workspace";
 import { cn } from "@/lib/utils";
 import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectContextFileKind } from "@/types/projects";
@@ -25,6 +26,8 @@ type ContextFileRef = { id: string; path: string; kind: ProjectContextFileKind }
 type ContextFileLinks = {
 	projectId: string;
 	files: ContextFileRef[];
+	/** Changes with the linkable files. */
+	filesKey: string;
 	remarkPlugins: ComponentProps<typeof Streamdown>["remarkPlugins"];
 };
 
@@ -182,6 +185,7 @@ export function ContextFileLinksProvider({
 		return {
 			projectId,
 			files,
+			filesKey,
 			remarkPlugins: files.length
 				? [
 						...Object.values(defaultRemarkPlugins),
@@ -198,8 +202,11 @@ export function ContextFileLinksProvider({
 	);
 }
 
+/** The plugins, and a key that changes with them: Streamdown's memo ignores
+ *  `remarkPlugins`, so a rendered message only picks new ones up remounted. */
 export function useContextFileRemarkPlugins() {
-	return useContext(ContextFileLinksContext)?.remarkPlugins;
+	const links = useContext(ContextFileLinksContext);
+	return { remarkPlugins: links?.remarkPlugins, key: links?.filesKey };
 }
 
 export const isInternalHref = (href: string | undefined): href is string =>
@@ -221,6 +228,7 @@ export function InternalMessageLink({
 	href,
 }: ComponentProps<"a"> & ExtraProps & { href: string }) {
 	const links = useContext(ContextFileLinksContext);
+	const openContextFile = useContextFilePanel();
 	const file = linkedFile(href, links);
 	if (!file)
 		return (
@@ -240,7 +248,22 @@ export function InternalMessageLink({
 	return (
 		<Link
 			href={href}
-			title={`Open ${file.path} in the project context`}
+			title={`Open ${file.path}`}
+			onClick={(event) => {
+				// Cmd, Ctrl, Shift or a middle click still open the project.
+				if (
+					!openContextFile ||
+					!links ||
+					event.button !== 0 ||
+					event.metaKey ||
+					event.ctrlKey ||
+					event.shiftKey ||
+					event.altKey
+				)
+					return;
+				event.preventDefault();
+				openContextFile(links.projectId, file.id);
+			}}
 			aria-label={label ?? undefined}
 			data-streamdown="link"
 			className="inline-block max-w-full rounded-md border border-brand/25 bg-brand-tint px-1.5 py-px align-baseline text-[13.5px] leading-[1.45] font-medium wrap-anywhere text-foreground no-underline transition-colors hover:border-brand/50 hover:bg-brand-chip"

@@ -22,6 +22,10 @@ export interface ProjectFolder {
 	projectId: string;
 	parentId: string | null;
 	name: string;
+	/** `#RRGGBB`; null shows the default folder color. */
+	color: string | null;
+	/** Rank among its siblings once arranged; unranked folders follow, by name. */
+	position?: number | null;
 	createdAt: string;
 	updatedAt: string;
 }
@@ -48,7 +52,17 @@ export interface ProjectThread {
 	/** Always false once completed. */
 	isUnread: boolean;
 	lastRunStatus?: RunTerminalStatus | null;
+	/** Rank in its folder once arranged; unranked conversations come first, newest first. */
+	position?: number | null;
 	createdAt: string;
+}
+
+/** The whole ordered content of one level, by kind. */
+export interface ProjectArrange {
+	/** The level; null is the project root. */
+	folderId: string | null;
+	folderIds?: string[];
+	threadIds?: string[];
 }
 
 export interface ProjectTrigger {
@@ -109,13 +123,19 @@ export interface ProjectContextFile extends ProjectContextFileSummary {
 export type ProjectTableColumnType =
 	| "text"
 	| "number"
+	/** A number of percent, `42.5` for 42.5 %. */
+	| "percent"
 	| "date"
 	| "checkbox"
 	| "url"
-	| "relation";
+	| "relation"
+	| "markdown_ref"
+	| "todo_list_ref"
+	| "todo_item_ref";
 
-/** A relation cell holds references: `file:<file id>`,
- * `todo:<file id>:<item id>` or `row:<file id>:<row id>`. */
+/** A reference cell holds a list of references: `row:<file id>:<row id>`
+ * (relation), `file:<file id>` (Markdown file or todo list) or
+ * `todo:<file id>:<item id>` (todo item). */
 export type ProjectTableCellValue = string | number | boolean | string[] | null;
 
 export type ProjectContextLinkKind =
@@ -139,6 +159,8 @@ export interface ProjectTableColumn {
 	id: string;
 	name: string;
 	type: ProjectTableColumnType;
+	/** The table a relation column links to; unset on an older one. */
+	target?: string | null;
 }
 
 export interface ProjectTableRow {
@@ -160,6 +182,8 @@ export type ProjectTableOperation =
 			id?: string;
 			name: string;
 			type?: ProjectTableColumnType;
+			/** A relation column's table, by file id. */
+			target?: string;
 			beforeColumn?: string | null;
 	  }
 	| {
@@ -167,6 +191,7 @@ export type ProjectTableOperation =
 			column: string;
 			name?: string;
 			type?: ProjectTableColumnType;
+			target?: string;
 	  }
 	| { op: "move_column"; column: string; beforeColumn?: string | null }
 	| { op: "delete_column"; column: string }
@@ -190,6 +215,8 @@ export interface ProjectContextFolder {
 	id: string;
 	projectId: string;
 	path: string;
+	/** `#RRGGBB`; null shows the default folder color. */
+	color: string | null;
 	createdAt: string;
 }
 
@@ -258,9 +285,11 @@ export type ProjectPatch = Partial<ProjectWrite>;
 export interface ProjectFolderCreate {
 	name: string;
 	parentId?: string | null;
+	color?: string | null;
 }
 
 export interface ProjectFolderPatch {
 	name?: string;
 	parentId?: string | null;
+	color?: string | null;
 }

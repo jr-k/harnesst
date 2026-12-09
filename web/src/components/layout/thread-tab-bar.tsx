@@ -133,7 +133,8 @@ function TabMenuContent({
 			<DropdownMenuPrimitive.Content
 				align={align}
 				sideOffset={6}
-				className="z-50 min-w-[210px] rounded-lg border border-border bg-popover p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 dark:border-white/10"
+				collisionPadding={8}
+				className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[210px] overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 dark:border-white/10"
 				onKeyDown={handleMenuShortcutKeyDown}
 			>
 				{groups.map((group, groupIndex) => (

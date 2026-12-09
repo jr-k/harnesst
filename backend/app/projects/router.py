@@ -7,16 +7,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth.dependencies import get_current_user
 from app.database import get_db
 from app.projects.schemas import (
+    ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
     ProjectContextFileCreate,
     ProjectContextFileResponse,
     ProjectContextFileSummary,
     ProjectContextFileUpdate,
+    ProjectContextFolderColor,
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
     ProjectContextLink,
+    ProjectContextLinkKind,
     ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
@@ -275,10 +278,15 @@ async def search_project_context_links(
     project_id: UUID,
     query: str = Query(default="", max_length=255),
     limit: int = Query(default=20, ge=1, le=50),
+    kind: ProjectContextLinkKind | None = None,
+    # Only what lives in this file: a table's rows, a todo list's items.
+    file: UUID | None = None,
     user: UserDB = Depends(get_current_user),
     service: ProjectService = Depends(get_project_service),
 ) -> list[ProjectContextLink]:
-    return await service.search_context_links(project_id, query, limit, user)
+    return await service.search_context_links(
+        project_id, query, limit, user, kind, file
+    )
 
 
 @router.post(
@@ -334,6 +342,19 @@ async def move_project_context_folder(
     return await service.move_context_folder(project_id, data, user)
 
 
+@router.put(
+    "/{project_id}/context-folders/color",
+    response_model=ProjectContextFolderResponse,
+)
+async def set_project_context_folder_color(
+    project_id: UUID,
+    data: ProjectContextFolderColor,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFolderResponse:
+    return await service.set_context_folder_color(project_id, data, user)
+
+
 @router.delete(
     "/{project_id}/context-folders",
     response_model=ProjectContextTreeChange,
@@ -378,6 +399,16 @@ async def create_project_folder(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectFolderResponse:
     return await service.create_folder(project_id, data, user)
+
+
+@router.put("/{project_id}/arrange", response_model=ProjectTreeResponse)
+async def arrange_project(
+    project_id: UUID,
+    data: ProjectArrange,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectTreeResponse:
+    return await service.arrange(project_id, data, user)
 
 
 @router.get(

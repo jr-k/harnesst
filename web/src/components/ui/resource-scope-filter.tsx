@@ -102,7 +102,7 @@ export function ResourceScopeFilterDropdown({
 					align="start"
 					sideOffset={4}
 					collisionPadding={16}
-					className="z-50 max-h-[min(70dvh,36rem)] w-[min(300px,calc(100vw-2rem))] overflow-y-auto rounded-[7px] border border-border bg-card shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10"
+					className="z-50 max-h-[min(36rem,var(--radix-dropdown-menu-content-available-height))] w-[min(300px,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[7px] border border-border bg-card shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10"
 				>
 					<div className="p-1.5">
 						<p className="px-3 pb-1 pt-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-meta">

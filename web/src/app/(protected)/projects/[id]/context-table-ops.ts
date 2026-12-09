@@ -17,7 +17,18 @@ export const MAX_TABLE_ROWS = 5_000;
 const MAX_CELL_TEXT = 5_000;
 const MAX_CELL_LINKS = 50;
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-const RELATION_REF = new RegExp(`^(file:${UUID}|(todo|row):${UUID}:[A-Za-z0-9_-]{1,40})$`);
+const ANY_REF = new RegExp(`^(file:${UUID}|(todo|row):${UUID}:[A-Za-z0-9_-]{1,40})$`);
+const FILE_REF = new RegExp(`^file:${UUID}$`);
+const TODO_REF = new RegExp(`^todo:${UUID}:[A-Za-z0-9_-]{1,40}$`);
+const ROW_REF = new RegExp(`^row:(${UUID}):[A-Za-z0-9_-]{1,40}$`);
+const ROW_ID = /^[A-Za-z0-9_-]{1,40}$/;
+
+export const REFERENCE_TYPES: ReadonlySet<ProjectTableColumnType> = new Set([
+	"relation",
+	"markdown_ref",
+	"todo_list_ref",
+	"todo_item_ref",
+]);
 
 const TRUE_WORDS = new Set(["true", "yes", "y", "oui", "vrai", "1", "x", "✓", "✔", "checked", "on"]);
 const FALSE_WORDS = new Set(["false", "no", "n", "non", "faux", "0", "unchecked", "off", ""]);
@@ -43,7 +54,7 @@ function normalizedNumber(value: number): number {
 }
 
 function parseNumber(text: string): number | null {
-	let cleaned = text.replace(/[\s\u00a0\u202f'€$£]/g, "");
+	let cleaned = text.replace(/[\s\u00a0\u202f'€$£%]/g, "");
 	if (!cleaned) return null;
 	if (cleaned.includes(",") && cleaned.includes(".")) {
 		cleaned =
@@ -116,22 +127,46 @@ function checkLength(text: string): string {
 	return text;
 }
 
-/** The references of a relation cell, in order. */
+/** The references of a reference cell, in order. */
 export function relationRefs(value: ProjectTableCellValue | undefined): string[] {
 	return Array.isArray(value) ? value : [];
 }
 
-function parseRelation(value: string | string[]): string[] | null {
+/** One reference in its stored form; a relation also takes a bare row id
+ * of its table. */
+function reference(
+	item: string,
+	type: ProjectTableColumnType,
+	target: string | null,
+): string {
+	if (type === "relation") {
+		if (target === null) {
+			if (ANY_REF.test(item)) return item;
+		} else if (ROW_ID.test(item)) {
+			return `row:${target}:${item}`;
+		} else if (ROW_REF.exec(item)?.[1] === target) {
+			return item;
+		}
+		throw new TableError();
+	}
+	if ((type === "todo_item_ref" ? TODO_REF : FILE_REF).test(item)) return item;
+	throw new TableError();
+}
+
+function parseReferences(
+	value: string | string[],
+	type: ProjectTableColumnType,
+	target: string | null,
+): string[] | null {
 	const items = Array.isArray(value) ? value : value.split(/[\s,;]+/);
 	const result: string[] = [];
 	for (const item of items) {
-		const ref = item.trim();
-		if (!ref) continue;
-		if (!RELATION_REF.test(ref)) throw new TableError();
+		if (!item.trim()) continue;
+		const ref = reference(item.trim(), type, target);
 		if (!result.includes(ref)) result.push(ref);
 	}
 	if (result.length > MAX_CELL_LINKS) {
-		throw new TableError(`A relation cell can link at most ${MAX_CELL_LINKS} items`);
+		throw new TableError(`A reference cell can link at most ${MAX_CELL_LINKS} items`);
 	}
 	return result.length ? result : null;
 }
@@ -139,11 +174,12 @@ function parseRelation(value: string | string[]): string[] | null {
 function coerceValue(
 	value: ProjectTableCellValue,
 	type: ProjectTableColumnType,
+	target: string | null = null,
 ): ProjectTableCellValue {
-	if (type === "relation") {
+	if (REFERENCE_TYPES.has(type)) {
 		if (value === null) return null;
 		if (typeof value !== "string" && !Array.isArray(value)) throw new TableError();
-		return parseRelation(value);
+		return parseReferences(value, type, target);
 	}
 	if (Array.isArray(value)) {
 		if (type !== "text") throw new TableError();
@@ -156,6 +192,7 @@ function coerceValue(
 			if (typeof value === "number") return String(normalizedNumber(value));
 			return checkLength(value.trim()) || null;
 		case "number":
+		case "percent":
 			if (value === null) return null;
 			if (typeof value === "boolean") return value ? 1 : 0;
 			if (typeof value === "number") return normalizedNumber(value);
@@ -180,6 +217,8 @@ function coerceValue(
 			if (value === null) return null;
 			if (typeof value !== "string") throw new TableError();
 			return checkLength(parseUrl(value) ?? "") || null;
+		default:
+			throw new TableError();
 	}
 }
 
@@ -193,13 +232,30 @@ export function coerceCell(
 	column: ProjectTableColumn,
 ): ProjectTableCellValue {
 	try {
-		return coerceValue(value, column.type);
+		return coerceValue(value, column.type, column.target ?? null);
 	} catch (error) {
 		if (error instanceof TableError && error.message) throw error;
 		throw new TableError(
 			`"${describe(value)}" is not a valid ${column.type} for the column "${column.name}"`,
 		);
 	}
+}
+
+function columnTarget(
+	type: ProjectTableColumnType,
+	target: string | undefined,
+	name: string,
+): string | null {
+	if (type !== "relation") {
+		if (target !== undefined) {
+			throw new TableError(`Only a relation column links to a table, not "${name}"`);
+		}
+		return null;
+	}
+	if (target === undefined) {
+		throw new TableError(`The relation column "${name}" needs the table it links to`);
+	}
+	return target;
 }
 
 function cleanName(
@@ -271,34 +327,50 @@ export function applyTableOperations(
 				}
 				const index =
 					op.beforeColumn == null ? columns.length : columnIndex(columns, op.beforeColumn);
+				const name = cleanName(op.name, columns, null);
+				const type = op.type ?? "text";
 				columns.splice(index, 0, {
 					id,
-					name: cleanName(op.name, columns, null),
-					type: op.type ?? "text",
+					name,
+					type,
+					target: columnTarget(type, op.target, name),
 				});
 				break;
 			}
 			case "update_column": {
 				const column = columns[columnIndex(columns, op.column)];
 				if (op.name !== undefined) column.name = cleanName(op.name, columns, column.id);
-				if (op.type === undefined || op.type === column.type) break;
+				const type = op.type ?? column.type;
+				const current = column.target ?? null;
+				const target =
+					op.target === undefined && type === column.type
+						? current
+						: columnTarget(
+								type,
+								op.target ?? (type === "relation" ? (current ?? undefined) : undefined),
+								column.name,
+							);
+				if (type === column.type && target === current) break;
 				const converted = new Map<string, ProjectTableCellValue>();
 				for (const row of rows) {
 					if (!(column.id in row.cells)) continue;
 					const value = row.cells[column.id];
 					try {
-						converted.set(row.id, coerceValue(value, op.type));
+						converted.set(row.id, coerceValue(value, type, target));
 					} catch (error) {
 						if (error instanceof TableError && error.message) throw error;
+						const becoming =
+							type === column.type ? "link to that table" : `become ${type}`;
 						throw new TableError(
-							`The column "${column.name}" cannot become ${op.type}: "${describe(value)}" does not fit`,
+							`The column "${column.name}" cannot ${becoming}: "${describe(value)}" does not fit`,
 						);
 					}
 				}
 				for (const row of rows) {
 					if (converted.has(row.id)) setCell(row, column.id, converted.get(row.id) ?? null);
 				}
-				column.type = op.type;
+				column.type = type;
+				column.target = target;
 				break;
 			}
 			case "move_column": {
@@ -355,6 +427,145 @@ export function applyTableOperations(
 		}
 	}
 	return { columns, rows };
+}
+
+/** The moves that turn `current` into `target` (same ids, another order),
+ * leaving its longest already ordered run in place. */
+function reorderMoves(current: string[], target: string[]): [string, string | null][] {
+	const position = new Map(current.map((id, index) => [id, index]));
+	const sequence = target.map((id) => position.get(id) ?? 0);
+	const tails: number[] = [];
+	const previous = new Array<number>(sequence.length).fill(-1);
+	for (let i = 0; i < sequence.length; i++) {
+		let low = 0;
+		let high = tails.length;
+		while (low < high) {
+			const middle = (low + high) >> 1;
+			if (sequence[tails[middle]] < sequence[i]) low = middle + 1;
+			else high = middle;
+		}
+		if (low > 0) previous[i] = tails[low - 1];
+		tails[low] = i;
+	}
+	const kept = new Set<number>();
+	for (let i = tails.at(-1) ?? -1; i >= 0; i = previous[i]) kept.add(i);
+	const moves: [string, string | null][] = [];
+	for (let i = target.length - 1; i >= 0; i--) {
+		if (!kept.has(i)) moves.push([target[i], target[i + 1] ?? null]);
+	}
+	return moves;
+}
+
+const sameCell = (
+	a: ProjectTableCellValue | undefined,
+	b: ProjectTableCellValue | undefined,
+) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/** The operations that turn `from` into `to`, matching rows and columns by id:
+ * what undo and redo send. */
+export function diffTableOperations(
+	from: ProjectTable,
+	to: ProjectTable,
+): ProjectTableOperation[] {
+	const operations: ProjectTableOperation[] = [];
+	const toColumns = new Map(to.columns.map((column) => [column.id, column]));
+	const toRowIds = new Set(to.rows.map((row) => row.id));
+	const fromRows = new Map(from.rows.map((row) => [row.id, row]));
+
+	const deletedRows = from.rows.filter((row) => !toRowIds.has(row.id)).map((row) => row.id);
+	if (deletedRows.length > 0) operations.push({ op: "delete_rows", rowIds: deletedRows });
+	const keptRows = from.rows.filter((row) => toRowIds.has(row.id));
+
+	// A column changing type or table is recreated under the same id: converting
+	// its cells back is not always possible (an empty checkbox reads as false).
+	const keptColumns = from.columns.filter((column) => {
+		const next = toColumns.get(column.id);
+		return (
+			next !== undefined &&
+			next.type === column.type &&
+			(next.target ?? null) === (column.target ?? null)
+		);
+	});
+	const keptIds = new Set(keptColumns.map((column) => column.id));
+	for (const column of from.columns) {
+		if (!keptIds.has(column.id)) operations.push({ op: "delete_column", column: column.id });
+	}
+
+	const renamed = keptColumns.filter(
+		(column) => toColumns.get(column.id)?.name !== column.name,
+	);
+	const taken = new Set(keptColumns.map((column) => column.name.toLocaleLowerCase()));
+	const swapping = renamed.some((column) =>
+		taken.has((toColumns.get(column.id)?.name ?? "").toLocaleLowerCase()),
+	);
+	if (swapping) {
+		for (const column of renamed) {
+			operations.push({ op: "update_column", column: column.id, name: `Renaming ${column.id}` });
+		}
+	}
+	for (const column of renamed) {
+		const name = toColumns.get(column.id)?.name;
+		if (name) operations.push({ op: "update_column", column: column.id, name });
+	}
+
+	const added = to.columns.filter((column) => !keptIds.has(column.id));
+	for (const column of added) {
+		operations.push({
+			op: "add_column",
+			id: column.id,
+			name: column.name,
+			type: column.type,
+			...(column.target ? { target: column.target } : {}),
+		});
+	}
+	const columnOrder = [...keptColumns, ...added].map((column) => column.id);
+	for (const [column, before] of reorderMoves(
+		columnOrder,
+		to.columns.map((entry) => entry.id),
+	)) {
+		operations.push({ op: "move_column", column, beforeColumn: before });
+	}
+
+	const keptOrder = to.rows.filter((row) => fromRows.has(row.id)).map((row) => row.id);
+	for (const [rowId, before] of reorderMoves(
+		keptRows.map((row) => row.id),
+		keptOrder,
+	)) {
+		operations.push({ op: "move_row", rowId, beforeRowId: before });
+	}
+
+	let run: ProjectTableRow[] = [];
+	const flush = (before: string | null) => {
+		if (run.length === 0) return;
+		operations.push({
+			op: "add_rows",
+			rows: run.map((row) => ({ id: row.id, cells: { ...row.cells } })),
+			beforeRowId: before,
+		});
+		run = [];
+	};
+	for (const row of to.rows) {
+		if (fromRows.has(row.id)) flush(row.id);
+		else run.push(row);
+	}
+	flush(null);
+
+	const updates = to.rows.flatMap((row) => {
+		const before = fromRows.get(row.id);
+		if (!before) return [];
+		return to.columns
+			.filter((column) => {
+				const old = keptIds.has(column.id) ? before.cells[column.id] : undefined;
+				return !sameCell(old, row.cells[column.id]);
+			})
+			.map((column) => ({
+				rowId: row.id,
+				column: column.id,
+				value: row.cells[column.id] ?? null,
+			}));
+	});
+	if (updates.length > 0) operations.push({ op: "update_cells", updates });
+	return operations;
 }
 
 /** The plain text a cell copies as, and the text its editor starts from. */
