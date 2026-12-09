@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.46](https://github.com/jr-k/harnesst/compare/v2026.12.45...v2026.12.46) (2026-12-09)
+
+
+### Features
+
+* **agents:** assign and unassign agents from skill and MCP server pages ([#526](https://github.com/jr-k/harnesst/issues/526)) ([c560d1f](https://github.com/jr-k/harnesst/commit/c560d1f1b04bf5d526848b5c282129242d4231a8))
+
 ## [2026.12.45](https://github.com/jr-k/harnesst/compare/v2026.12.44...v2026.12.45) (2026-12-09)
 
 
