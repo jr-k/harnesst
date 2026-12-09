@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026.12.43](https://github.com/jr-k/harnesst/compare/v2026.12.42...v2026.12.43) (2026-12-09)
+
+
+### Features
+
+* **projects:** drag and drop to move and order folders and conversations ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+* **projects:** folder colors, settable from the MCP ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+* **projects:** open context files, context and instructions in the conversation side panel ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+* **projects:** percent columns, row selection, undo/redo and frozen headers in tables ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+* **threads:** delete a conversation from its header ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+* **ui:** nested dropdown submenus kept within the viewport ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+
+
+### Bug Fixes
+
+* **projects:** relation columns reference rows of another table ([44007ff](https://github.com/jr-k/harnesst/commit/44007ffdfad40771100b654081514a42db43e189))
+
 ## [2026.12.42](https://github.com/jr-k/harnesst/compare/v2026.12.41...v2026.12.42) (2026-12-09)
 
 
