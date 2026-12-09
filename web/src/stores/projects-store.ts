@@ -8,6 +8,7 @@ import {
 } from "@/lib/workspace-generation";
 import type {
 	Project,
+	ProjectArrange,
 	ProjectConfigUpdate,
 	ProjectContextFile,
 	ProjectContextFileCreate,
@@ -19,6 +20,7 @@ import type {
 	ProjectFolderPatch,
 	ProjectPatch,
 	ProjectTableOperation,
+	ProjectThread,
 	ProjectTodoItemMove,
 	ProjectTodoItemPatch,
 	ProjectTodoItemWrite,
@@ -88,6 +90,11 @@ interface ProjectsState {
 		projectId: string,
 		path: string,
 	) => Promise<ProjectContextFolder>;
+	setContextFolderColor: (
+		projectId: string,
+		path: string,
+		color: string | null,
+	) => Promise<ProjectContextFolder>;
 	moveContextFolder: (
 		projectId: string,
 		path: string,
@@ -107,6 +114,8 @@ interface ProjectsState {
 	) => Promise<ProjectFolder>;
 	deleteFolder: (id: string) => Promise<void>;
 	emptyFolder: (id: string) => Promise<void>;
+	/** Shown at once, then replaced by the server's tree or rolled back. */
+	arrangeProject: (projectId: string, payload: ProjectArrange) => Promise<void>;
 }
 
 // `started` is false while a load waits behind an earlier one: it has not read
@@ -133,6 +142,27 @@ const projectFromTree = (project: ProjectTree): Project => ({
 	createdAt: project.createdAt,
 	updatedAt: project.updatedAt,
 });
+
+const withContextFolder = (
+	state: ProjectsState,
+	projectId: string,
+	folder: ProjectContextFolder,
+): Partial<ProjectsState> => {
+	const detail = state.detailsById[projectId];
+	if (!detail) return state;
+	return {
+		detailsById: {
+			...state.detailsById,
+			[projectId]: {
+				...detail,
+				contextFolders: [
+					...detail.contextFolders.filter((item) => item.id !== folder.id),
+					folder,
+				].sort((left, right) => left.path.localeCompare(right.path)),
+			},
+		},
+	};
+};
 
 const contextSummary = ({
 	// The detail only retains summaries. File content belongs to the editor draft.
@@ -163,6 +193,46 @@ const storeContextFile = (file: ProjectContextFile) => {
 		};
 	});
 };
+
+/** The project's content once `payload` is applied: listed folders and
+ * conversations move to the level and take their rank. */
+function arrangeContent<T extends ProjectTree>(
+	project: T,
+	targetId: string,
+	payload: ProjectArrange,
+	threads: Map<string, ProjectThread>,
+): T {
+	const folderRanks = new Map(payload.folderIds?.map((id, index) => [id, index]));
+	const threadRanks = new Map(payload.threadIds?.map((id, index) => [id, index]));
+	if (project.id !== targetId) {
+		return threadRanks.size === 0 ||
+			!project.threads.some((thread) => threadRanks.has(thread.id))
+			? project
+			: {
+					...project,
+					threads: project.threads.filter((thread) => !threadRanks.has(thread.id)),
+				};
+	}
+	const present = new Set(project.threads.map((thread) => thread.id));
+	const incoming = [...threads.values()].filter(
+		(thread) => threadRanks.has(thread.id) && !present.has(thread.id),
+	);
+	return {
+		...project,
+		folders: project.folders.map((folder) => {
+			const position = folderRanks.get(folder.id);
+			return position === undefined
+				? folder
+				: { ...folder, parentId: payload.folderId, position };
+		}),
+		threads: [...project.threads, ...incoming].map((thread) => {
+			const position = threadRanks.get(thread.id);
+			return position === undefined
+				? thread
+				: { ...thread, folderId: payload.folderId, position };
+		}),
+	};
+}
 
 export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	projects: [],
@@ -476,24 +546,19 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 			path,
 		);
 		if (isCurrentWorkspaceGeneration(generation)) {
-			set((state) => {
-				const detail = state.detailsById[projectId];
-				if (!detail) return state;
-				return {
-					detailsById: {
-						...state.detailsById,
-						[projectId]: {
-							...detail,
-							contextFolders: [
-								...detail.contextFolders.filter(
-									(item) => item.id !== folder.id,
-								),
-								folder,
-							].sort((left, right) => left.path.localeCompare(right.path)),
-						},
-					},
-				};
-			});
+			set((state) => withContextFolder(state, projectId, folder));
+		}
+		return folder;
+	},
+	setContextFolderColor: async (projectId, path, color) => {
+		const generation = getWorkspaceGeneration();
+		const folder = await projectsApi.setProjectContextFolderColor(
+			projectId,
+			path,
+			color,
+		);
+		if (isCurrentWorkspaceGeneration(generation)) {
+			set((state) => withContextFolder(state, projectId, folder));
 		}
 		return folder;
 	},
@@ -621,6 +686,48 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 				: state.detailsById,
 		}));
 		return folder;
+	},
+	arrangeProject: async (projectId, payload) => {
+		const generation = getWorkspaceGeneration();
+		const { tree, detailsById } = get();
+		const threads = new Map<string, ProjectThread>();
+		for (const project of [...tree, ...Object.values(detailsById)]) {
+			for (const thread of project.threads) threads.set(thread.id, thread);
+		}
+		const movedFromElsewhere = tree.some(
+			(project) =>
+				project.id !== projectId &&
+				project.threads.some((thread) => payload.threadIds?.includes(thread.id)),
+		);
+		set((state) => ({
+			tree: state.tree.map((project) =>
+				arrangeContent(project, projectId, payload, threads),
+			),
+			detailsById: Object.fromEntries(
+				Object.entries(state.detailsById).map(([id, detail]) => [
+					id,
+					arrangeContent(detail, projectId, payload, threads),
+				]),
+			),
+		}));
+		let next: ProjectTree;
+		try {
+			next = await projectsApi.arrangeProject(projectId, payload);
+		} catch (error) {
+			if (isCurrentWorkspaceGeneration(generation)) set({ tree, detailsById });
+			throw error;
+		}
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		set((state) => ({
+			tree: state.tree.map((project) => (project.id === next.id ? next : project)),
+			detailsById: state.detailsById[next.id]
+				? {
+						...state.detailsById,
+						[next.id]: { ...state.detailsById[next.id], ...next },
+					}
+				: state.detailsById,
+		}));
+		if (movedFromElsewhere) await get().refreshTree();
 	},
 	deleteFolder: async (id) => {
 		const generation = getWorkspaceGeneration();

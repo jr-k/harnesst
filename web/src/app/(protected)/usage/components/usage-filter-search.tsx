@@ -114,7 +114,7 @@ export function UsageFilterSearch({
 					align="end"
 					sideOffset={6}
 					collisionPadding={16}
-					className="z-50 w-[340px] overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.16)] dark:border-white/10"
+					className="z-50 flex max-h-[var(--radix-dropdown-menu-content-available-height)] w-[340px] flex-col overflow-hidden rounded-[11px] border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.16)] dark:border-white/10"
 				>
 					<div className="border-b border-border p-2">
 						<div className="relative">
@@ -150,7 +150,7 @@ export function UsageFilterSearch({
 					<div
 						ref={listRef}
 						className={cn(
-							"max-h-[360px] overflow-y-auto p-1.5 transition-opacity",
+							"max-h-[360px] min-h-0 overflow-y-auto p-1.5 transition-opacity",
 							loading && options.length > 0 && "opacity-60",
 						)}
 					>

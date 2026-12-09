@@ -8,6 +8,8 @@ export interface ContextTreeFolder {
 	/** "" for the root. */
 	path: string;
 	name: string;
+	/** Set on an explicit folder row only. */
+	color: string | null;
 	folders: ContextTreeFolder[];
 	files: ProjectContextFileSummary[];
 }
@@ -30,7 +32,13 @@ export function buildContextTree(
 	files: ProjectContextFileSummary[],
 	folders: ProjectContextFolder[],
 ): ContextTreeFolder {
-	const root: ContextTreeFolder = { path: "", name: "", folders: [], files: [] };
+	const root: ContextTreeFolder = {
+		path: "",
+		name: "",
+		color: null,
+		folders: [],
+		files: [],
+	};
 	const byPath = new Map<string, ContextTreeFolder>([["", root]]);
 	const ensure = (path: string): ContextTreeFolder => {
 		const existing = byPath.get(path);
@@ -38,6 +46,7 @@ export function buildContextTree(
 		const node: ContextTreeFolder = {
 			path,
 			name: basename(path),
+			color: null,
 			folders: [],
 			files: [],
 		};
@@ -45,7 +54,7 @@ export function buildContextTree(
 		ensure(dirname(path)).folders.push(node);
 		return node;
 	};
-	for (const folder of folders) ensure(folder.path);
+	for (const folder of folders) ensure(folder.path).color = folder.color;
 	for (const file of files) ensure(dirname(file.path)).files.push(file);
 	const sort = (node: ContextTreeFolder) => {
 		node.folders.sort((left, right) => compareLabels(left.name, right.name));

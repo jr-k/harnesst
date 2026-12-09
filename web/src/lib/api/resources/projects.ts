@@ -1,6 +1,7 @@
 import { api } from "@/lib/api/client";
 import type {
 	Project,
+	ProjectArrange,
 	ProjectConfigResponse,
 	ProjectConfigUpdate,
 	ProjectContextFile,
@@ -9,6 +10,7 @@ import type {
 	ProjectContextFileUpdate,
 	ProjectContextFolder,
 	ProjectContextLink,
+	ProjectContextLinkKind,
 	ProjectDetail,
 	ProjectFolder,
 	ProjectFolderCreate,
@@ -58,6 +60,17 @@ export async function getSingleProjectTree(
 	projectId: string,
 ): Promise<ProjectTree> {
 	const response = await api.get<ProjectTree>(`/projects/${projectId}/tree`);
+	return response.data;
+}
+
+export async function arrangeProject(
+	projectId: string,
+	payload: ProjectArrange,
+): Promise<ProjectTree> {
+	const response = await api.put<ProjectTree>(
+		`/projects/${projectId}/arrange`,
+		payload,
+	);
 	return response.data;
 }
 
@@ -117,11 +130,12 @@ export async function createProjectContextFile(
 export async function searchProjectContextLinks(
 	projectId: string,
 	query: string,
+	filter: { kind?: ProjectContextLinkKind; file?: string },
 	signal?: AbortSignal,
 ): Promise<ProjectContextLink[]> {
 	const response = await api.get<ProjectContextLink[]>(
 		`/projects/${projectId}/context-links`,
-		{ params: { query, limit: 30 }, signal },
+		{ params: { query, limit: 30, ...filter }, signal },
 	);
 	return response.data;
 }
@@ -218,6 +232,18 @@ export async function createProjectContextFolder(
 	const response = await api.post<ProjectContextFolder>(
 		`/projects/${projectId}/context-folders`,
 		{ path },
+	);
+	return response.data;
+}
+
+export async function setProjectContextFolderColor(
+	projectId: string,
+	path: string,
+	color: string | null,
+): Promise<ProjectContextFolder> {
+	const response = await api.put<ProjectContextFolder>(
+		`/projects/${projectId}/context-folders/color`,
+		{ path, color },
 	);
 	return response.data;
 }

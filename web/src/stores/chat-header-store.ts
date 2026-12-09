@@ -33,6 +33,12 @@ interface ChatHeaderState {
   setCost: (cost: ThreadCost | null) => void;
   project: ChatHeaderProject | null;
   setProject: (project: ChatHeaderProject | null) => void;
+  /** Set by the thread's side panel: shows the project's context or
+   *  instructions beside the conversation. */
+  openProjectPanel: ((view: "context" | "instructions") => void) | null;
+  setOpenProjectPanel: (
+    open: ((view: "context" | "instructions") => void) | null,
+  ) => void;
   /** Right-hand slot in the header; chat pages portal actions into it. */
   actionsEl: HTMLElement | null;
   setActionsEl: (element: HTMLElement | null) => void;
@@ -74,6 +80,10 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
   project: null,
   setProject: (project) => {
     set({ project });
+  },
+  openProjectPanel: null,
+  setOpenProjectPanel: (openProjectPanel) => {
+    set({ openProjectPanel });
   },
   actionsEl: null,
   setActionsEl: (actionsEl) => {

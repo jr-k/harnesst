@@ -392,7 +392,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         stmt = (
             update(ThreadDB)
             .where(ThreadDB.id == thread_id)
-            .values(project_id=project_id, folder_id=folder_id)
+            .values(project_id=project_id, folder_id=folder_id, project_position=None)
         )
         if self.workspace_id is not None:
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
@@ -411,7 +411,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
                 ThreadDB.id.in_(thread_ids),
                 ThreadDB.user_id == user_id,
             )
-            .values(project_id=project_id, folder_id=folder_id)
+            .values(project_id=project_id, folder_id=folder_id, project_position=None)
         )
         if self.workspace_id is not None:
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)

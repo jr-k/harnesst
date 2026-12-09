@@ -18,6 +18,7 @@ import {
 	Mail,
 	MailOpen,
 	MoreVertical,
+	Palette,
 	Pencil,
 	Plus,
 	SquarePen,
@@ -27,7 +28,13 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { ProjectDndRow } from "@/components/projects/project-dnd-row";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import {
+	FolderColorPopover,
+	FolderIcon,
+	useFolderColorPicker,
+} from "@/components/ui/folder-color";
 import {
 	ThreadAwaitingBadge,
 	ThreadUnreadBadge,
@@ -36,6 +43,7 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { compareFolders, compareThreads } from "@/lib/project-folders";
 import { compareLabels } from "@/lib/sort-labels";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
@@ -391,9 +399,19 @@ export function ProjectsTree({
 						).length + project.triggers.length;
 					return (
 						<li key={project.id} className="group/project">
-							<div
+							<ProjectDndRow
+								drop={{
+									key: `sidebar:project:${project.id}`,
+									target: { kind: "level", projectId: project.id, folderId: null },
+									project,
+									onExpand: isOpen
+										? undefined
+										: () => {
+												toggleExpanded(project.id);
+											},
+								}}
 								className={cn(
-									"relative flex h-9 items-center rounded-[7px] hover:bg-sidebar-hover",
+									"flex h-9 items-center rounded-[7px] hover:bg-sidebar-hover",
 									isActive && "bg-sidebar-accent",
 								)}
 							>
@@ -497,7 +515,7 @@ export function ProjectsTree({
 											: []),
 									]}
 								/>
-							</div>
+							</ProjectDndRow>
 							{isOpen && (
 								<div className="ml-[15px] border-l border-sidebar-border pl-1.5 pt-px">
 									<ProjectResources
@@ -622,18 +640,23 @@ function ProjectResources({
 	const setThreadReadState = useThreadsStore(
 		(state) => state.setThreadReadState,
 	);
+	const updateFolder = useProjectsStore((state) => state.updateFolder);
+	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
+		useFolderColorPicker<string>();
 	const folders = useMemo(
 		() =>
 			project.folders
 				.filter((folder) => folder.parentId === folderId)
-				.sort((left, right) => compareLabels(left.name, right.name)),
+				.sort(compareFolders),
 		[folderId, project.folders],
 	);
-	const threads = project.threads.filter(
-		(thread) =>
-			thread.folderId === folderId &&
-			matchesCompletionFilter(thread, completionFilter),
-	);
+	const threads = project.threads
+		.filter(
+			(thread) =>
+				thread.folderId === folderId &&
+				matchesCompletionFilter(thread, completionFilter),
+		)
+		.sort(compareThreads);
 	const triggers = project.triggers.filter(
 		(trigger) => trigger.folderId === folderId,
 	);
@@ -647,79 +670,124 @@ function ProjectResources({
 		}
 	};
 
+	const saveFolderColor = (folder: ProjectFolder, color: string | null) => {
+		updateFolder(folder.id, { color }).catch((error: unknown) => {
+			toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+		});
+	};
+
 	return (
 		<ul className="flex flex-col gap-px">
 			{folders.map((folder) => {
 				const isOpen = expanded.has(folder.id);
 				return (
 					<li key={folder.id} className="group/folder">
-						<div className="relative flex h-8 items-center rounded-[6px] hover:bg-sidebar-hover">
-							<button
-								type="button"
-								onClick={() => {
-									onToggleExpanded(folder.id);
-								}}
-								className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 px-1.5 text-left"
-							>
-								{isOpen ? (
-									<ChevronDown className="size-3 shrink-0 text-sidebar-muted" />
-								) : (
-									<ChevronRight className="size-3 shrink-0 text-sidebar-muted" />
-								)}
-								<Folder className="size-3.5 shrink-0 text-sidebar-muted-highlight" />
-								<span className="truncate text-[12px] font-medium text-sidebar-foreground">
-									{folder.name}
-								</span>
-							</button>
-							<DropdownMenu
-								side="right"
-								align="start"
-								trigger={
-									<button
-										type="button"
-										aria-label={`More options for ${folder.name}`}
-										className="absolute right-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/folder:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
-									>
-										<MoreVertical className="size-3.5" />
-									</button>
+						<FolderColorPopover
+							open={coloring === folder.id}
+							onOpenChange={(open) => {
+								setColoring(open ? folder.id : null);
+							}}
+							color={folder.color}
+							onChange={(color) => {
+								saveFolderColor(folder, color);
+							}}
+						>
+							<ProjectDndRow
+								drag={
+									project.canManage
+										? { kind: "folder", projectId: project.id, folder }
+										: null
 								}
-								items={[
-									{
-										label: "New conversation",
-										icon: <SquarePen />,
-										onClick: () => {
-											onStartConversation(project.id, folder.id);
+								drop={{
+									key: `sidebar:folder:${folder.id}`,
+									target: { kind: "folder", projectId: project.id, folder },
+									project,
+									onExpand: isOpen
+										? undefined
+										: () => {
+												onToggleExpanded(folder.id);
+											},
+								}}
+								className="flex h-8 items-center rounded-[6px] hover:bg-sidebar-hover"
+							>
+								<button
+									type="button"
+									onClick={() => {
+										onToggleExpanded(folder.id);
+									}}
+									className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 px-1.5 text-left"
+								>
+									{isOpen ? (
+										<ChevronDown className="size-3 shrink-0 text-sidebar-muted" />
+									) : (
+										<ChevronRight className="size-3 shrink-0 text-sidebar-muted" />
+									)}
+									<FolderIcon
+										color={folder.color}
+										className="size-3.5 text-sidebar-muted-highlight"
+									/>
+									<span className="truncate text-[12px] font-medium text-sidebar-foreground">
+										{folder.name}
+									</span>
+								</button>
+								<DropdownMenu
+									onCloseAutoFocus={onMenuCloseAutoFocus}
+									side="right"
+									align="start"
+									trigger={
+										<button
+											type="button"
+											aria-label={`More options for ${folder.name}`}
+											className="absolute right-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/folder:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+										>
+											<MoreVertical className="size-3.5" />
+										</button>
+									}
+									items={[
+										{
+											label: "New conversation",
+											icon: <SquarePen />,
+											onClick: () => {
+												onStartConversation(project.id, folder.id);
+											},
 										},
-									},
-									...(project.canManage
-										? [
-												{
-													label: "New folder",
-													icon: <FolderPlus />,
-													onClick: () => {
-														onCreateFolder(folder.id);
+										...(project.canManage
+											? [
+													{
+														label: "New folder",
+														icon: <FolderPlus />,
+														onClick: () => {
+															onCreateFolder(folder.id);
+														},
 													},
-												},
-												{
-													label: "Rename or move",
-													icon: <FolderInput />,
-													onClick: () => {
-														onEditFolder(folder);
+													{
+														label: "Rename or move",
+														icon: <FolderInput />,
+														onClick: () => {
+															onEditFolder(folder);
+														},
 													},
-												},
-												{
-													label: "Delete folder",
-													icon: <Trash2 />,
-													destructive: true,
-													onClick: () => {
-														onDeleteFolder(folder);
+													{
+														label: "Change color",
+														icon: <Palette />,
+														onClick: () => {
+															request(folder.id);
+														},
 													},
-												},
-											]
-										: []),
-								]}
-							/>
-						</div>
+													{
+														label: "Delete folder",
+														icon: <Trash2 />,
+														destructive: true,
+														onClick: () => {
+															onDeleteFolder(folder);
+														},
+													},
+												]
+											: []),
+									]}
+								/>
+							</ProjectDndRow>
+						</FolderColorPopover>
 						{isOpen && (
 							<div className="ml-[10px] border-l border-sidebar-border pl-1.5 pt-px">
 								<ProjectResources
@@ -752,127 +820,141 @@ function ProjectResources({
 				const active =
 					pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
 				return (
-					<li key={thread.id} className="group/resource relative">
-						<IntentPrefetchLink
-							href={`/agents/${thread.agentId}/chat/${thread.id}`}
-							onClick={closeMobile}
-							className={cn(
-								"flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] hover:bg-sidebar-hover",
-								active && "bg-sidebar-accent font-semibold",
-							)}
-						>
-							{thread.canComplete ? (
-								<ConversationCompletionButton
-									completed={thread.completedAt !== null}
-									onToggle={() => {
-										onToggleCompletion(thread);
-									}}
-									className="size-4"
-								/>
-							) : (
-								<span
-									className={cn(
-										"flex size-4 shrink-0 items-center justify-center rounded-full border",
-										thread.completedAt
-											? "border-emerald-600 bg-emerald-600 text-white"
-											: "border-sidebar-muted-highlight text-transparent",
-									)}
-								>
-									<Check className="size-2.5" strokeWidth={3} />
-								</span>
-							)}
-							<span className="truncate text-sidebar-foreground">{title}</span>
-							{thread.isUnread && <ThreadUnreadBadge />}
-							<ThreadAwaitingBadge
-								threadId={thread.id}
-								lastRunStatus={thread.lastRunStatus}
-							/>
-						</IntentPrefetchLink>
-						<DropdownMenu
-							side="right"
-							align="start"
-							trigger={
-								<button
-									type="button"
-									aria-label={`More options for ${title}`}
-									className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
-								>
-									<MoreVertical className="size-3.5" />
-								</button>
+					<li key={thread.id} className="group/resource">
+						<ProjectDndRow
+							drag={
+								owned || project.canManage
+									? { kind: "thread", projectId: project.id, thread }
+									: null
 							}
-							items={[
-								...(thread.completedAt === null
-									? [
-											{
-												label: thread.isUnread
-													? "Mark as read"
-													: "Mark as unread",
-												icon: thread.isUnread ? <MailOpen /> : <Mail />,
-												onClick: () => {
-													void toggleReadState(thread);
+							drop={{
+								key: `sidebar:thread:${thread.id}`,
+								target: { kind: "thread", projectId: project.id, thread },
+								project,
+							}}
+							className="rounded-[6px]"
+						>
+							<IntentPrefetchLink
+								href={`/agents/${thread.agentId}/chat/${thread.id}`}
+								onClick={closeMobile}
+								className={cn(
+									"flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] hover:bg-sidebar-hover",
+									active && "bg-sidebar-accent font-semibold",
+								)}
+							>
+								{thread.canComplete ? (
+									<ConversationCompletionButton
+										completed={thread.completedAt !== null}
+										onToggle={() => {
+											onToggleCompletion(thread);
+										}}
+										className="size-4"
+									/>
+								) : (
+									<span
+										className={cn(
+											"flex size-4 shrink-0 items-center justify-center rounded-full border",
+											thread.completedAt
+												? "border-emerald-600 bg-emerald-600 text-white"
+												: "border-sidebar-muted-highlight text-transparent",
+										)}
+									>
+										<Check className="size-2.5" strokeWidth={3} />
+									</span>
+								)}
+								<span className="truncate text-sidebar-foreground">{title}</span>
+								{thread.isUnread && <ThreadUnreadBadge />}
+								<ThreadAwaitingBadge
+									threadId={thread.id}
+									lastRunStatus={thread.lastRunStatus}
+								/>
+							</IntentPrefetchLink>
+							<DropdownMenu
+								side="right"
+								align="start"
+								trigger={
+									<button
+										type="button"
+										aria-label={`More options for ${title}`}
+										className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+									>
+										<MoreVertical className="size-3.5" />
+									</button>
+								}
+								items={[
+									...(thread.completedAt === null
+										? [
+												{
+													label: thread.isUnread
+														? "Mark as read"
+														: "Mark as unread",
+													icon: thread.isUnread ? <MailOpen /> : <Mail />,
+													onClick: () => {
+														void toggleReadState(thread);
+													},
 												},
-											},
-										]
-									: []),
-								...(thread.canComplete
-									? [
-											{
-												label:
-													thread.completedAt === null
-														? "Mark as complete"
-														: "Reopen",
-												icon:
-													thread.completedAt === null ? (
-														<CircleCheck />
-													) : (
-														<Undo2 />
-													),
-												onClick: () => {
-													onToggleCompletion(thread);
+											]
+										: []),
+									...(thread.canComplete
+										? [
+												{
+													label:
+														thread.completedAt === null
+															? "Mark as complete"
+															: "Reopen",
+													icon:
+														thread.completedAt === null ? (
+															<CircleCheck />
+														) : (
+															<Undo2 />
+														),
+													onClick: () => {
+														onToggleCompletion(thread);
+													},
 												},
-											},
-										]
-									: []),
-								...(owned
-									? [
-											{
-												label: "Move conversation",
-												icon: <FolderInput />,
-												onClick: () => {
-													onMoveThread({
-														id: thread.id,
-														title,
-														projectId: project.id,
-														folderId: thread.folderId,
-													});
+											]
+										: []),
+									...(owned
+										? [
+												{
+													label: "Move conversation",
+													icon: <FolderInput />,
+													onClick: () => {
+														onMoveThread({
+															id: thread.id,
+															title,
+															projectId: project.id,
+															folderId: thread.folderId,
+														});
+													},
 												},
-											},
-											{
-												label: "Rename",
-												icon: <Pencil />,
-												onClick: () => {
-													onRenameThread({
-														id: thread.id,
-														title: thread.title,
-													});
+												{
+													label: "Rename",
+													icon: <Pencil />,
+													onClick: () => {
+														onRenameThread({
+															id: thread.id,
+															title: thread.title,
+														});
+													},
 												},
-											},
-										]
-									: []),
-								...(onDeleteThread && thread.canDelete
-									? [
-											{
-												label: "Delete conversation",
-												icon: <Trash2 />,
-												destructive: true,
-												onClick: () => {
-													onDeleteThread(thread);
+											]
+										: []),
+									...(onDeleteThread && thread.canDelete
+										? [
+												{
+													label: "Delete conversation",
+													icon: <Trash2 />,
+													destructive: true,
+													onClick: () => {
+														onDeleteThread(thread);
+													},
 												},
-											},
-										]
-									: []),
-							]}
-						/>
+											]
+										: []),
+								]}
+							/>
+						</ProjectDndRow>
 					</li>
 				);
 			})}

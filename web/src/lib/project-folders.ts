@@ -10,6 +10,30 @@ export const PROJECT_ROOT = "__project_root__";
 
 const parentKey = (folderId: string | null) => folderId ?? PROJECT_ROOT;
 
+/** Arranged folders first, by rank, then the others by name. */
+export function compareFolders(left: ProjectFolder, right: ProjectFolder) {
+	const a = left.position ?? null;
+	const b = right.position ?? null;
+	if (a !== b) {
+		if (a === null) return 1;
+		if (b === null) return -1;
+		return a - b;
+	}
+	return compareLabels(left.name, right.name);
+}
+
+/** Unarranged conversations first, newest first, then the others by rank. */
+export function compareThreads(left: ProjectThread, right: ProjectThread) {
+	const a = left.position ?? null;
+	const b = right.position ?? null;
+	if (a !== b) {
+		if (a === null) return -1;
+		if (b === null) return 1;
+		return a - b;
+	}
+	return right.createdAt.localeCompare(left.createdAt);
+}
+
 export interface NormalizedProjectTree {
 	foldersById: Map<string, ProjectFolder>;
 	foldersByParent: Map<string, ProjectFolder[]>;
@@ -42,18 +66,10 @@ export function normalizeProjectTree(
 	for (const trigger of project.triggers) {
 		appendToMap(triggersByFolder, parentKey(trigger.folderId), trigger);
 	}
-	for (const folders of foldersByParent.values()) {
-		folders.sort((left, right) => compareLabels(left.name, right.name));
-	}
-	for (const values of [
-		...threadsByFolder.values(),
-		...triggersByFolder.values(),
-	]) {
-		values.sort((left, right) => {
-			const leftName = "name" in left ? left.name : (left.title ?? "");
-			const rightName = "name" in right ? right.name : (right.title ?? "");
-			return leftName.localeCompare(rightName);
-		});
+	for (const folders of foldersByParent.values()) folders.sort(compareFolders);
+	for (const threads of threadsByFolder.values()) threads.sort(compareThreads);
+	for (const triggers of triggersByFolder.values()) {
+		triggers.sort((left, right) => compareLabels(left.name, right.name));
 	}
 
 	return {

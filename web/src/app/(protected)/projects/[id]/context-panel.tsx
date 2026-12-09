@@ -17,7 +17,6 @@ import {
 	FilePlus2,
 	FileText,
 	Files,
-	Folder,
 	FolderInput,
 	FolderPlus,
 	ListChecks,
@@ -26,6 +25,7 @@ import {
 	ListTree,
 	Loader2,
 	MoreHorizontal,
+	Palette,
 	Plus,
 	RefreshCw,
 	Search,
@@ -39,6 +39,16 @@ import { toast } from "sonner";
 import { TreeDrawer } from "@/components/layout/tree-drawer";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import {
+	FolderColorPopover,
+	FolderIcon,
+	useFolderColorPicker,
+} from "@/components/ui/folder-color";
+import {
+	Sheet as SidePanel,
+	SheetContent as SidePanelContent,
+	SheetTitle as SidePanelTitle,
+} from "@/components/ui/sheet";
 import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
@@ -55,6 +65,7 @@ import {
 	ContextFolderDialog,
 	type ContextFolderDialogState,
 } from "./context-folder-dialog";
+import { ContextFileViewer } from "./context-file-viewer";
 import { TableGrid } from "./context-table";
 import {
 	applyTableOperations,
@@ -183,7 +194,7 @@ function clampSidebarWidth(width: number, containerWidth: number): number {
 	);
 }
 
-function ContextTreeView({
+export function ContextTreeView({
 	root,
 	selectedId,
 	collapsed,
@@ -195,6 +206,7 @@ function ContextTreeView({
 	onNewFolder,
 	onMoveFolder,
 	onDeleteFolder,
+	onColorFolder,
 }: {
 	root: ContextTreeFolder;
 	selectedId: string | null;
@@ -208,8 +220,11 @@ function ContextTreeView({
 	onNewFolder: (parent: string) => void;
 	onMoveFolder: (folder: ContextTreeFolder) => void;
 	onDeleteFolder: (folder: ContextTreeFolder) => void;
+	onColorFolder: (folder: ContextTreeFolder, color: string | null) => void;
 }) {
 	const indent = (depth: number) => ({ paddingLeft: `${depth * 12 + 4}px` });
+	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
+		useFolderColorPicker<string>();
 
 	const renderFolder = (folder: ContextTreeFolder, depth: number) => {
 		const isOpen = !collapsed.has(folder.path);
@@ -220,88 +235,110 @@ function ContextTreeView({
 				aria-expanded={isOpen}
 				aria-selected={false}
 			>
-				<div
-					className="group flex h-8 items-center rounded-[8px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
-					style={indent(depth)}
+				<FolderColorPopover
+					open={coloring === folder.path}
+					onOpenChange={(open) => {
+						setColoring(open ? folder.path : null);
+					}}
+					color={folder.color}
+					onChange={(color) => {
+						onColorFolder(folder, color);
+					}}
 				>
-					<button
-						type="button"
-						onClick={(event) => {
-							onToggle(folder, event.metaKey || event.ctrlKey);
-						}}
-						title={folder.path}
-						className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch text-left"
+					<div
+						className="group flex h-8 items-center rounded-[8px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
+						style={indent(depth)}
 					>
-						{isOpen ? (
-							<ChevronDown className="size-3.5 shrink-0 text-meta" />
-						) : (
-							<ChevronRight className="size-3.5 shrink-0 text-meta" />
+						<button
+							type="button"
+							onClick={(event) => {
+								onToggle(folder, event.metaKey || event.ctrlKey);
+							}}
+							title={folder.path}
+							className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch text-left"
+						>
+							{isOpen ? (
+								<ChevronDown className="size-3.5 shrink-0 text-meta" />
+							) : (
+								<ChevronRight className="size-3.5 shrink-0 text-meta" />
+							)}
+							<FolderIcon
+								color={folder.color}
+								className="size-3.5 text-brand dark:text-panel-terminal"
+							/>
+							<span className="truncate text-[12.5px] font-medium text-foreground">
+								<Highlighted text={folder.name} query={query} />
+							</span>
+						</button>
+						{canManage && (
+							<DropdownMenu
+								onCloseAutoFocus={onMenuCloseAutoFocus}
+								trigger={
+									<button
+										type="button"
+										aria-label={`More options for ${folder.name}`}
+										className={menuButtonClass}
+									>
+										<MoreHorizontal className="size-3.5" />
+									</button>
+								}
+								items={[
+									{
+										label: "New file",
+										icon: <FilePlus2 />,
+										onClick: () => {
+											onNewFile("markdown", folder.path);
+										},
+									},
+									{
+										label: "New todo list",
+										icon: <ListPlus />,
+										onClick: () => {
+											onNewFile("todo", folder.path);
+										},
+									},
+									{
+										label: "New table",
+										icon: <Sheet />,
+										onClick: () => {
+											onNewFile("table", folder.path);
+										},
+									},
+									{
+										label: "New subfolder",
+										icon: <FolderPlus />,
+										onClick: () => {
+											onNewFolder(folder.path);
+										},
+									},
+									{ separator: true },
+									{
+										label: "Rename or move",
+										icon: <FolderInput />,
+										onClick: () => {
+											onMoveFolder(folder);
+										},
+									},
+									{
+										label: "Change color",
+										icon: <Palette />,
+										onClick: () => {
+											request(folder.path);
+										},
+									},
+									{
+										label: "Delete folder",
+										icon: <Trash2 />,
+										destructive: true,
+										onClick: () => {
+											onDeleteFolder(folder);
+										},
+									},
+								]}
+							/>
 						)}
-						<Folder className="size-3.5 shrink-0 text-brand dark:text-panel-terminal" />
-						<span className="truncate text-[12.5px] font-medium text-foreground">
-							<Highlighted text={folder.name} query={query} />
-						</span>
-					</button>
-					{canManage && (
-						<DropdownMenu
-							trigger={
-								<button
-									type="button"
-									aria-label={`More options for ${folder.name}`}
-									className={menuButtonClass}
-								>
-									<MoreHorizontal className="size-3.5" />
-								</button>
-							}
-							items={[
-								{
-									label: "New file",
-									icon: <FilePlus2 />,
-									onClick: () => {
-										onNewFile("markdown", folder.path);
-									},
-								},
-								{
-									label: "New todo list",
-									icon: <ListPlus />,
-									onClick: () => {
-										onNewFile("todo", folder.path);
-									},
-								},
-								{
-									label: "New table",
-									icon: <Sheet />,
-									onClick: () => {
-										onNewFile("table", folder.path);
-									},
-								},
-								{
-									label: "New subfolder",
-									icon: <FolderPlus />,
-									onClick: () => {
-										onNewFolder(folder.path);
-									},
-								},
-								{ separator: true },
-								{
-									label: "Rename or move",
-									icon: <FolderInput />,
-									onClick: () => {
-										onMoveFolder(folder);
-									},
-								},
-								{
-									label: "Delete folder",
-									icon: <Trash2 />,
-									destructive: true,
-									onClick: () => {
-										onDeleteFolder(folder);
-									},
-								},
-							]}
-						/>
-					)}
-				</div>
+					</div>
+				</FolderColorPopover>
 				{isOpen && folder.folders.length + folder.files.length > 0 && (
 					<ul role="group" className="space-y-px pt-px">
 						{renderChildren(folder, depth + 1)}
@@ -356,7 +393,7 @@ function ContextTreeView({
 							{isTodo
 								? `${file.todoDoneCount}/${file.todoCount}`
 								: isTable
-									? `${file.tableRowCount} × ${file.tableColumnCount}`
+									? file.tableRowCount
 									: formatBytes(file.size)}
 						</span>
 					</button>
@@ -394,6 +431,7 @@ export function ContextPanel({
 	const deleteTodoItem = useProjectsStore((state) => state.deleteTodoItem);
 	const applyTableOps = useProjectsStore((state) => state.applyTableOperations);
 	const deleteFolder = useProjectsStore((state) => state.deleteContextFolder);
+	const setFolderColor = useProjectsStore((state) => state.setContextFolderColor);
 	const refreshDetail = useProjectsStore(
 		(state) => state.refreshProjectDetail,
 	);
@@ -403,6 +441,10 @@ export function ContextPanel({
 			null,
 	);
 	const [loaded, setLoaded] = useState<ProjectContextFile | null>(null);
+	// A file opened from a relation cell, beside the one being edited.
+	const [peek, setPeek] = useState<{ fileId: string; reference: string } | null>(
+		null,
+	);
 	const [draftOpen, setDraftOpen] = useState(false);
 	const [draftKind, setDraftKind] = useState<ProjectContextFileKind>("markdown");
 	const [draftItems, setDraftItems] = useState<TodoListItem[]>([]);
@@ -715,6 +757,29 @@ export function ContextPanel({
 		setContent("");
 		setMode("edit");
 		reveal(folder);
+	};
+
+	const saveFromShortcut = useRef<() => void>(() => undefined);
+	useEffect(() => {
+		saveFromShortcut.current = () => {
+			// Todo items and table cells save as they change.
+			if (dirty || !loaded) void save();
+		};
+	});
+	const onSaveShortcut = (event: React.KeyboardEvent) => {
+		if (
+			event.key.toLowerCase() !== "s" ||
+			!(event.metaKey || event.ctrlKey) ||
+			event.altKey ||
+			event.shiftKey
+		) {
+			return;
+		}
+		event.preventDefault();
+		// A table cell being edited commits on this keystroke: save once it applied.
+		setTimeout(() => {
+			saveFromShortcut.current();
+		});
 	};
 
 	const save = async () => {
@@ -1324,6 +1389,11 @@ export function ContextPanel({
 				closeFiles();
 				void removeFolder(folder);
 			}}
+			onColorFolder={(folder, color) => {
+				setFolderColor(detail.id, folder.path, color).catch((error: unknown) => {
+					toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+				});
+			}}
 		/>
 	);
 
@@ -1543,7 +1613,7 @@ export function ContextPanel({
 							<Loader2 className="size-5 animate-spin" />
 						</div>
 					) : editorOpen ? (
-						<>
+						<div className="contents" onKeyDown={onSaveShortcut}>
 							<div className="flex items-center gap-2">
 								<input
 									value={path}
@@ -1604,8 +1674,8 @@ export function ContextPanel({
 										projectId={detail.id}
 										fileId={loaded?.id ?? null}
 										relationTargets={loaded?.relationTargets ?? {}}
-										onOpenFile={(fileId) => {
-											void choose(fileId);
+										onOpenFile={(fileId, reference) => {
+											setPeek({ fileId, reference });
 										}}
 									/>
 								) : mode === "preview" ? (
@@ -1625,15 +1695,6 @@ export function ContextPanel({
 										onChange={(event) => {
 											setContent(event.target.value);
 										}}
-										onKeyDown={(event) => {
-											if (
-												event.key === "s" &&
-												(event.metaKey || event.ctrlKey)
-											) {
-												event.preventDefault();
-												void save();
-											}
-										}}
 										aria-label="Context file content"
 										placeholder="# Project context"
 										className={cn(
@@ -1644,7 +1705,7 @@ export function ContextPanel({
 								)}
 								{actions}
 							</div>
-						</>
+						</div>
 					) : (
 						<div className="flex flex-1 flex-col items-center justify-center text-center">
 							<FileText className="size-7 text-faint" />
@@ -1714,6 +1775,35 @@ export function ContextPanel({
 				}}
 				onSaved={reveal}
 			/>
+			<SidePanel
+				open={peek !== null}
+				onOpenChange={(open) => {
+					if (!open) setPeek(null);
+				}}
+			>
+				<SidePanelContent
+					side="right"
+					aria-describedby={undefined}
+					overlayClassName="bg-black/20"
+					className="w-full gap-0 p-0 sm:max-w-[min(640px,90vw)] [&>button:last-child]:hidden"
+				>
+					<SidePanelTitle className="sr-only">Context file</SidePanelTitle>
+					{peek && (
+						<ContextFileViewer
+							projectId={detail.id}
+							fileId={peek.fileId}
+							reference={peek.reference}
+							onClose={() => {
+								setPeek(null);
+							}}
+							onOpenInProject={(fileId) => {
+								setPeek(null);
+								void choose(fileId);
+							}}
+						/>
+					)}
+				</SidePanelContent>
+			</SidePanel>
 		</div>
 	);
 }

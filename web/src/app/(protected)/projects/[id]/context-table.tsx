@@ -11,18 +11,25 @@ import {
 } from "react";
 import {
 	ArrowDown,
+	ArrowDownToLine,
 	ArrowLeft,
 	ArrowRight,
 	ArrowUp,
+	ArrowUpToLine,
 	Calendar,
 	Check,
 	ChevronDown,
+	CircleCheck,
+	FileText,
 	Hash,
 	Link2,
+	ListChecks,
 	type LucideIcon,
+	Minus,
 	MoreHorizontal,
 	Network,
 	Pencil,
+	Percent,
 	Plus,
 	Sheet,
 	SquareCheck,
@@ -33,6 +40,7 @@ import {
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu, type DropdownItem } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { useProjectsStore } from "@/stores/projects-store";
 import type {
 	ProjectContextLink,
 	ProjectTable,
@@ -40,12 +48,16 @@ import type {
 	ProjectTableColumn,
 	ProjectTableColumnType,
 	ProjectTableOperation,
+	ProjectTableRow,
 } from "@/types/projects";
 import {
+	applyTableOperations,
 	cellText,
+	diffTableOperations,
 	MAX_TABLE_COLUMNS,
 	newTableId,
 	parseTsv,
+	REFERENCE_TYPES,
 	relationRefs,
 	toHtmlTable,
 	toTsv,
@@ -59,14 +71,21 @@ import {
 const TYPES: { type: ProjectTableColumnType; label: string; icon: LucideIcon }[] = [
 	{ type: "text", label: "Text", icon: Type },
 	{ type: "number", label: "Number", icon: Hash },
+	{ type: "percent", label: "Percent", icon: Percent },
 	{ type: "date", label: "Date", icon: Calendar },
 	{ type: "checkbox", label: "Checkbox", icon: SquareCheck },
 	{ type: "url", label: "Link", icon: Link2 },
+	{ type: "markdown_ref", label: "Markdown reference", icon: FileText },
+	{ type: "todo_list_ref", label: "Todo list reference", icon: ListChecks },
+	{ type: "todo_item_ref", label: "Todo item reference", icon: CircleCheck },
 	{ type: "relation", label: "Relation", icon: Network },
 ];
 
 const typeIcon = (type: ProjectTableColumnType) =>
 	TYPES.find((entry) => entry.type === type)?.icon ?? Type;
+
+const typeLabel = (type: ProjectTableColumnType) =>
+	TYPES.find((entry) => entry.type === type)?.label ?? type;
 
 const numberFormat = new Intl.NumberFormat(undefined, {
 	maximumFractionDigits: 10,
@@ -102,6 +121,20 @@ function uniqueColumnName(columns: ProjectTableColumn[], base = "Column"): strin
 	let index = columns.length + 1;
 	while (taken.has(`${base} ${index}`.toLocaleLowerCase())) index += 1;
 	return `${base} ${index}`;
+}
+
+/** The selection tint as a layer: frozen cells keep their opaque
+ * background, so what scrolls under them stays hidden. */
+const TINT_LAYER =
+	"bg-[linear-gradient(var(--color-brand-tint),var(--color-brand-tint))]";
+const SOFT_TINT_LAYER =
+	"bg-[linear-gradient(color-mix(in_srgb,var(--color-brand-tint)_60%,transparent),color-mix(in_srgb,var(--color-brand-tint)_60%,transparent))]";
+
+const MAX_HISTORY = 100;
+
+interface TableEdit {
+	undo: ProjectTableOperation[];
+	redo: ProjectTableOperation[];
 }
 
 const isMod = (event: { metaKey: boolean; ctrlKey: boolean }) =>
@@ -140,6 +173,12 @@ function CellEditor({
 	};
 
 	const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+		if (event.key.toLowerCase() === "s" && (event.metaKey || event.ctrlKey)) {
+			// Left to bubble: the page saves once the cell has committed.
+			event.preventDefault();
+			settle(true);
+			return;
+		}
 		event.stopPropagation();
 		if (event.nativeEvent.isComposing) return;
 		if (event.key === "Enter" && !event.shiftKey && !event.altKey) {
@@ -176,20 +215,34 @@ function CellEditor({
 			/>
 		);
 	}
-	return (
+	const numeric = column.type === "number" || column.type === "percent";
+	const input = (
 		<input
 			ref={ref}
 			{...shared}
 			type={column.type === "date" ? "date" : "text"}
-			inputMode={column.type === "number" ? "decimal" : undefined}
+			inputMode={numeric ? "decimal" : undefined}
 			onChange={(event) => {
 				setValue(event.target.value);
 			}}
 			className={cn(
 				"absolute inset-0 z-20 w-full bg-card px-2.5 text-[12.5px] text-foreground shadow-[0_0_0_2px_var(--color-brand)] outline-none",
-				column.type === "number" && "text-right tabular-nums",
+				numeric && "text-right tabular-nums",
+				column.type === "percent" && "pr-7",
 			)}
 		/>
+	);
+	if (column.type !== "percent") return input;
+	return (
+		<>
+			{input}
+			<span
+				aria-hidden
+				className="pointer-events-none absolute top-1/2 right-2.5 z-20 -translate-y-1/2 text-[12.5px] text-meta"
+			>
+				%
+			</span>
+		</>
 	);
 }
 
@@ -200,27 +253,33 @@ function CellDisplay({
 	onToggle,
 	targets,
 	onRemoveRef,
+	canOpen,
 }: {
 	value: ProjectTableCellValue | undefined;
 	column: ProjectTableColumn;
 	canToggle: boolean;
-	onToggle: () => void;
+	/** `extend` is a shift click: the toggle spans from the active cell. */
+	onToggle: (extend: boolean) => void;
 	targets: RelationTargets;
 	onRemoveRef: (ref: string) => void;
+	/** A click on a link opens it (handled by the cell's mouse down). */
+	canOpen: boolean;
 }) {
-	if (column.type === "relation") {
+	if (REFERENCE_TYPES.has(column.type)) {
 		const refs = relationRefs(value);
 		if (refs.length === 0) return null;
 		return (
-			<span
-				title="Cmd or Ctrl + click a link to open its file"
-				className="flex max-w-[300px] items-center gap-1 overflow-hidden"
-			>
+			<span className="flex max-w-[300px] items-center gap-1 overflow-hidden">
 				{refs.map((ref) => (
 					<RelationPill
 						key={ref}
 						reference={ref}
 						link={targets[ref] as ProjectContextLink | undefined}
+						className={
+							canOpen && targets[ref]?.file && !targets[ref]?.missing
+								? "cursor-pointer transition-[filter] hover:brightness-95 dark:hover:brightness-125"
+								: undefined
+						}
 						onRemove={
 							canToggle
 								? () => {
@@ -246,8 +305,11 @@ function CellDisplay({
 					tabIndex={-1}
 					onMouseDown={(event) => {
 						event.stopPropagation();
+						if (event.shiftKey) event.preventDefault();
 					}}
-					onClick={onToggle}
+					onClick={(event) => {
+						onToggle(event.shiftKey);
+					}}
 					className={cn(
 						"flex size-4 cursor-pointer items-center justify-center rounded-[4px] border transition-colors disabled:cursor-default",
 						checked
@@ -263,6 +325,9 @@ function CellDisplay({
 	if (value === null || value === undefined || value === "") return null;
 	if (column.type === "number" && typeof value === "number") {
 		return <>{numberFormat.format(value)}</>;
+	}
+	if (column.type === "percent" && typeof value === "number") {
+		return <PercentBar value={value} />;
 	}
 	if (column.type === "date" && typeof value === "string") {
 		return <>{displayDate(value)}</>;
@@ -280,14 +345,76 @@ function CellDisplay({
 	return <>{String(value)}</>;
 }
 
+function PercentBar({ value }: { value: number }) {
+	const width = Math.min(Math.max(value, 0), 100);
+	return (
+		<span className="flex items-center gap-2.5">
+			<span className="h-1.5 min-w-10 flex-1 overflow-hidden rounded-[3px] bg-hover dark:bg-white/[0.08]">
+				<span
+					className={cn(
+						"block h-full rounded-[3px] transition-[width]",
+						value >= 100 ? "bg-emerald-600" : "bg-brand",
+					)}
+					style={{ width: `${width}%` }}
+				/>
+			</span>
+			<span className="min-w-11 shrink-0 text-right tabular-nums">
+				{numberFormat.format(value)}%
+			</span>
+		</span>
+	);
+}
+
+function RowCheckbox({
+	checked,
+	label,
+	onToggle,
+	className,
+}: {
+	checked: boolean | "mixed";
+	label: string;
+	onToggle: (extend: boolean) => void;
+	className?: string;
+}) {
+	return (
+		<button
+			type="button"
+			role="checkbox"
+			aria-checked={checked}
+			aria-label={label}
+			tabIndex={-1}
+			onMouseDown={(event) => {
+				event.preventDefault();
+			}}
+			onClick={(event) => {
+				onToggle(event.shiftKey);
+			}}
+			className={cn(
+				"flex size-3.5 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-[opacity,colors]",
+				checked
+					? "border-brand bg-brand text-white"
+					: "border-border-hover bg-card text-transparent hover:border-brand",
+				className,
+			)}
+		>
+			{checked === "mixed" ? (
+				<Minus className="size-2.5" strokeWidth={3} />
+			) : (
+				<Check className="size-2.5" strokeWidth={3} />
+			)}
+		</button>
+	);
+}
+
 export function TableGrid({
 	table,
 	canManage,
-	onOperations,
+	onOperations: commit,
 	projectId,
 	fileId,
 	relationTargets,
 	onOpenFile,
+	highlightedRowId = null,
 }: {
 	table: ProjectTable;
 	canManage: boolean;
@@ -298,7 +425,10 @@ export function TableGrid({
 	fileId: string | null;
 	/** What the relation cells point to, from the server. */
 	relationTargets: RelationTargets;
-	onOpenFile?: (fileId: string) => void;
+	/** `reference` is what the cell pointed to: the file, a todo item or a row. */
+	onOpenFile?: (fileId: string, reference: string) => void;
+	/** The row a reference points to, scrolled to and marked. */
+	highlightedRowId?: string | null;
 }) {
 	const confirm = useConfirmDialog();
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -310,6 +440,64 @@ export function TableGrid({
 	const [picked, setPicked] = useState<RelationTargets>({});
 	const targets: RelationTargets = { ...picked, ...relationTargets };
 	const selecting = useRef(false);
+	const contextFiles = useProjectsStore(
+		(state) => state.detailsById[projectId]?.contextFiles,
+	);
+	const projectTables = (contextFiles ?? []).filter((file) => file.kind === "table");
+	/** The path of the table a relation column links to. */
+	const targetPath = (target: string): string => {
+		const live = projectTables.find((file) => file.id === target);
+		if (live) return live.path;
+		const link = targets[`file:${target}`] as ProjectContextLink | undefined;
+		return link && !link.missing ? link.label : "a missing table";
+	};
+
+	// Each edit keeps the operations that revert it and those that replay it, so
+	// undo only reverts that edit, not what an agent changed meanwhile.
+	const history = useRef<{
+		fileId: string | null;
+		undo: TableEdit[];
+		redo: TableEdit[];
+	}>({ fileId, undo: [], redo: [] });
+	const historyFor = () => {
+		if (history.current.fileId !== fileId) history.current = { fileId, undo: [], redo: [] };
+		return history.current;
+	};
+
+	const onOperations = (operations: ProjectTableOperation[]) => {
+		let after: ProjectTable | null = null;
+		try {
+			after = applyTableOperations(table, operations);
+		} catch {
+			// The parent reports the error.
+		}
+		if (after) {
+			const undo = diffTableOperations(after, table);
+			if (undo.length > 0) {
+				const entries = historyFor();
+				entries.undo.push({ undo, redo: diffTableOperations(table, after) });
+				if (entries.undo.length > MAX_HISTORY) entries.undo.shift();
+				entries.redo = [];
+			}
+		}
+		commit(operations);
+	};
+
+	const undo = () => {
+		const entries = historyFor();
+		const edit = entries.undo.pop();
+		if (!edit) return;
+		entries.redo.push(edit);
+		commit(edit.undo);
+	};
+
+	const redo = () => {
+		const entries = historyFor();
+		const edit = entries.redo.pop();
+		if (!edit) return;
+		entries.undo.push(edit);
+		commit(edit.redo);
+	};
 
 	const { columns, rows } = table;
 	const rowCount = rows.length;
@@ -321,6 +509,51 @@ export function TableGrid({
 	const active = clampPos(rawActive);
 	const extent = clampPos(rawExtent) ?? active;
 	const range = active && extent ? rangeOf(active, extent) : null;
+
+	const [rawChecked, setChecked] = useState<ReadonlySet<string>>(new Set());
+	const checkAnchor = useRef<number | null>(null);
+	const checkedRows = rows.filter((row) => rawChecked.has(row.id));
+	const checkedCount = checkedRows.length;
+	const allChecked = rowCount > 0 && checkedCount === rowCount;
+
+	const toggleChecked = (index: number, extend: boolean) => {
+		const on = !rawChecked.has(rows[index].id);
+		const anchor = checkAnchor.current;
+		const span =
+			extend && anchor !== null && anchor < rowCount
+				? rows.slice(Math.min(anchor, index), Math.max(anchor, index) + 1)
+				: [rows[index]];
+		setChecked((previous) => {
+			const next = new Set(previous);
+			for (const row of span) {
+				if (on) next.add(row.id);
+				else next.delete(row.id);
+			}
+			return next;
+		});
+		checkAnchor.current = index;
+	};
+
+	const toggleAllChecked = () => {
+		setChecked(allChecked ? new Set() : new Set(rows.map((row) => row.id)));
+		checkAnchor.current = null;
+	};
+
+	const deleteChecked = async () => {
+		const count = checkedRows.length;
+		if (count === 0) return;
+		const accepted = await confirm({
+			title: count === 1 ? "Delete this row?" : `Delete ${count} rows?`,
+			description: "Their cells will be removed from the table.",
+			confirmLabel: count === 1 ? "Delete row" : `Delete ${count} rows`,
+			destructive: true,
+		});
+		if (!accepted) return;
+		onOperations([{ op: "delete_rows", rowIds: checkedRows.map((row) => row.id) }]);
+		setChecked(new Set());
+		checkAnchor.current = null;
+		focusGrid();
+	};
 
 	useEffect(() => {
 		const stop = () => {
@@ -338,6 +571,13 @@ export function TableGrid({
 			?.querySelector(`[data-cell="${extent.row}:${extent.col}"]`)
 			?.scrollIntoView({ block: "nearest", inline: "nearest" });
 	}, [extent?.row, extent?.col]); // eslint-disable-line react-hooks/exhaustive-deps
+
+	useEffect(() => {
+		if (!highlightedRowId) return;
+		containerRef.current
+			?.querySelector(`[data-row-id="${CSS.escape(highlightedRowId)}"]`)
+			?.scrollIntoView({ block: "center" });
+	}, [highlightedRowId]);
 
 	const focusGrid = () => {
 		containerRef.current?.focus({ preventScroll: true });
@@ -364,7 +604,7 @@ export function TableGrid({
 		const column = columns[pos.col];
 		if (!row || !column || column.type === "checkbox") return;
 		const current =
-			column.type === "relation" ? "" : cellText(row.cells[column.id], column);
+			REFERENCE_TYPES.has(column.type) ? "" : cellText(row.cells[column.id], column);
 		setEditing({
 			rowId: row.id,
 			columnId: column.id,
@@ -450,12 +690,13 @@ export function TableGrid({
 			? rows.slice(range.top, range.bottom + 1).map((row) =>
 					columns.slice(range.left, range.right + 1).map((column) => {
 						const value = row.cells[column.id];
-						if (labels && column.type === "relation") {
+						if (labels && REFERENCE_TYPES.has(column.type)) {
 							return relationRefs(value)
 								.map((ref) => targets[ref]?.label ?? ref)
 								.join(", ");
 						}
-						return cellText(value, column);
+						const text = cellText(value, column);
+						return column.type === "percent" && text ? `${text}%` : text;
 					}),
 				)
 			: [];
@@ -535,6 +776,13 @@ export function TableGrid({
 
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		if (editing || renaming || event.target !== containerRef.current) return;
+		const key = event.key.toLowerCase();
+		if (canManage && isMod(event) && (key === "z" || (key === "y" && !event.metaKey))) {
+			event.preventDefault();
+			if (key === "y" || event.shiftKey) redo();
+			else undo();
+			return;
+		}
 		if (!active) {
 			if (rowCount > 0 && colCount > 0 && event.key.startsWith("Arrow")) {
 				event.preventDefault();
@@ -604,14 +852,16 @@ export function TableGrid({
 			window.open(value, "_blank", "noopener,noreferrer");
 			return;
 		}
-		if (isMod(event) && column?.type === "relation" && onOpenFile) {
+		if (column !== undefined && REFERENCE_TYPES.has(column.type) && onOpenFile) {
 			const ref = (event.target as HTMLElement)
 				.closest("[data-ref]")
 				?.getAttribute("data-ref");
 			const file = ref ? targets[ref]?.file : null;
-			if (file && !targets[ref ?? ""]?.missing) {
+			if (ref && file && !targets[ref]?.missing) {
 				event.preventDefault();
-				onOpenFile(file);
+				focusGrid();
+				select(pos);
+				onOpenFile(file, ref);
 				return;
 			}
 		}
@@ -672,83 +922,137 @@ export function TableGrid({
 		}
 	};
 
-	const columnMenu = (column: ProjectTableColumn, index: number): DropdownItem[] => [
-		{
-			label: "Rename",
-			icon: <Pencil />,
-			onClick: () => {
-				setRenaming(column.id);
+	const columnMenu = (column: ProjectTableColumn, index: number): DropdownItem[] => {
+		const ColumnTypeIcon = typeIcon(column.type);
+		return [
+			{
+				label: "Rename",
+				icon: <Pencil />,
+				onClick: () => {
+					setRenaming(column.id);
+				},
 			},
-		},
-		{
-			label: "Insert column left",
-			icon: <ArrowLeft />,
-			onClick: () => {
-				insertColumn(index);
+			{
+				label: "Insert column left",
+				icon: <ArrowLeft />,
+				onClick: () => {
+					insertColumn(index);
+				},
 			},
-		},
-		{
-			label: "Insert column right",
-			icon: <ArrowRight />,
-			onClick: () => {
-				insertColumn(index + 1);
+			{
+				label: "Insert column right",
+				icon: <ArrowRight />,
+				onClick: () => {
+					insertColumn(index + 1);
+				},
 			},
-		},
-		...(index > 0
-			? [
-					{
-						label: "Move left",
-						icon: <ArrowLeft />,
-						onClick: () => {
-							onOperations([
-								{ op: "move_column", column: column.id, beforeColumn: columns[index - 1].id },
-							]);
+			...(index > 0
+				? [
+						{
+							label: "Move left",
+							icon: <ArrowLeft />,
+							onClick: () => {
+								onOperations([
+									{ op: "move_column", column: column.id, beforeColumn: columns[index - 1].id },
+								]);
+							},
 						},
-					},
-				]
-			: []),
-		...(index < colCount - 1
-			? [
-					{
-						label: "Move right",
-						icon: <ArrowRight />,
-						onClick: () => {
-							onOperations([
-								{
-									op: "move_column",
-									column: column.id,
-									beforeColumn: columns[index + 2]?.id ?? null,
-								},
-							]);
+					]
+				: []),
+			...(index < colCount - 1
+				? [
+						{
+							label: "Move right",
+							icon: <ArrowRight />,
+							onClick: () => {
+								onOperations([
+									{
+										op: "move_column",
+										column: column.id,
+										beforeColumn: columns[index + 2]?.id ?? null,
+									},
+								]);
+							},
 						},
-					},
-				]
-			: []),
-		{ separator: true },
-		{ sectionLabel: "Type" },
-		...TYPES.map(({ type, label, icon: Icon }) => ({
-			label,
-			icon: <Icon />,
-			active: column.type === type,
-			onClick: () => {
-				if (type !== column.type) {
-					onOperations([{ op: "update_column", column: column.id, type }]);
-				}
+					]
+				: []),
+			{ separator: true },
+			{
+				label: "Type",
+				icon: <ColumnTypeIcon className="size-[15px]" />,
+				description:
+					column.type === "relation"
+						? (projectTables.find((file) => file.id === column.target)?.path ?? "Relation")
+						: typeLabel(column.type),
+				submenu: [
+					...TYPES.filter(({ type }) => type !== "relation").map(
+					({ type, label, icon: Icon }) => ({
+						label,
+						icon: <Icon />,
+						active: column.type === type,
+						onClick: () => {
+							if (type !== column.type) {
+								onOperations([{ op: "update_column", column: column.id, type }]);
+							}
+						},
+					}),
+				),
+				...(projectTables.length > 0
+					? [
+							{ sectionLabel: "Relation to a table" },
+							...projectTables.map((file) => {
+								const active = column.type === "relation" && column.target === file.id;
+								return {
+									label: file.id === fileId ? `${file.path} (this table)` : file.path,
+									icon: <Network />,
+									active,
+									onClick: () => {
+										if (!active) {
+											onOperations([
+												{
+													op: "update_column",
+													column: column.id,
+													type: "relation",
+													target: file.id,
+												},
+											]);
+										}
+									},
+								};
+							}),
+						]
+					: []),
+				],
 			},
-		})),
-		{ separator: true },
-		{
-			label: "Delete column",
-			icon: <Trash2 />,
+			{ separator: true },
+			{
+				label: "Delete column",
+				icon: <Trash2 />,
+				destructive: true,
+				onClick: () => {
+					void deleteColumn(column);
+				},
+			},
+		];
+	};
+
+	const deleteSpan = async (span: ProjectTableRow[], where: "above" | "below", keep: number) => {
+		const count = span.length;
+		const accepted = await confirm({
+			title: count === 1 ? `Delete the row ${where}?` : `Delete the ${count} rows ${where}?`,
+			description: "Their cells will be removed from the table.",
+			confirmLabel: count === 1 ? "Delete row" : `Delete ${count} rows`,
 			destructive: true,
-			onClick: () => {
-				void deleteColumn(column);
-			},
-		},
-	];
+		});
+		if (!accepted) return;
+		onOperations([{ op: "delete_rows", rowIds: span.map((row) => row.id) }]);
+		select({ row: keep, col: 0 }, { row: keep, col: colCount - 1 });
+	};
 
 	const rowMenu = (index: number): DropdownItem[] => {
-		const doomed = rowsFor(index);
+		const doomed = rawChecked.has(rows[index].id) ? checkedRows : rowsFor(index);
+		const above = rows.slice(0, index);
+		const below = rows.slice(index + 1);
 		return [
 			{
 				label: "Insert row above",
@@ -806,6 +1110,30 @@ export function TableGrid({
 					select({ row: Math.max(0, index - 1), col: active?.col ?? 0 });
 				},
 			},
+			...(above.length > 0
+				? [
+						{
+							label: above.length === 1 ? "Delete row above" : `Delete ${above.length} rows above`,
+							icon: <ArrowUpToLine />,
+							destructive: true,
+							onClick: () => {
+								void deleteSpan(above, "above", 0);
+							},
+						},
+					]
+				: []),
+			...(below.length > 0
+				? [
+						{
+							label: below.length === 1 ? "Delete row below" : `Delete ${below.length} rows below`,
+							icon: <ArrowDownToLine />,
+							destructive: true,
+							onClick: () => {
+								void deleteSpan(below, "below", index);
+							},
+						},
+					]
+				: []),
 		];
 	};
 
@@ -834,308 +1162,405 @@ export function TableGrid({
 		);
 	}
 
-	const gutterClass =
-		"sticky left-0 z-[5] w-11 min-w-11 border-r border-b border-border bg-sidebar text-center font-mono text-[10.5px] text-meta dark:border-white/[0.07]";
+	const gutterClass = cn(
+		"sticky left-0 z-[5] border-r border-b border-border bg-sidebar text-center font-mono text-[10.5px] text-meta dark:border-white/[0.07]",
+		canManage ? "w-16 min-w-16" : "w-11 min-w-11",
+	);
+	const frozenLeft = canManage ? "left-16" : "left-11";
 
 	return (
-		<div
-			ref={containerRef}
-			role="grid"
-			aria-label="Table"
-			aria-rowcount={rowCount + 1}
-			aria-colcount={colCount}
-			tabIndex={0}
-			onKeyDown={onKeyDown}
-			onCopy={onCopy}
-			onCut={onCut}
-			onPaste={onPaste}
-			onFocus={() => {
-				if (!rawActive && rowCount > 0) select({ row: 0, col: 0 });
-			}}
-			className="group/grid relative min-h-[220px] flex-1 overflow-auto rounded-[10px] border border-border bg-card outline-none dark:border-white/[0.07]"
-		>
-			<table className="border-separate border-spacing-0 text-[12.5px]">
-				<thead className="sticky top-0 z-10">
-					<tr>
-						<th className={cn(gutterClass, "z-[11] h-9")} />
-						{columns.map((column, index) => {
-							const Icon = typeIcon(column.type);
-							const selectedColumn =
-								range !== null &&
-								range.left <= index &&
-								index <= range.right;
-							return (
-								<th
-									key={column.id}
-									className={cn(
-										"group/head h-9 min-w-[150px] max-w-[320px] border-r border-b border-border bg-sidebar p-0 text-left font-medium dark:border-white/[0.07]",
-										selectedColumn && "bg-brand-tint dark:bg-brand-tint",
-									)}
-								>
-									{renaming === column.id ? (
-										<input
-											autoFocus
-											defaultValue={column.name}
-											maxLength={100}
-											aria-label="Column name"
-											onFocus={(event) => {
-												event.currentTarget.select();
-											}}
-											onBlur={(event) => {
-												commitRename(column, event.currentTarget.value);
-											}}
-											onKeyDown={(event) => {
-												event.stopPropagation();
-												if (event.key === "Enter") {
-													event.preventDefault();
-													event.currentTarget.blur();
-												} else if (event.key === "Escape") {
-													event.preventDefault();
-													setRenaming(null);
-													focusGrid();
-												}
-											}}
-											className="h-9 w-full bg-card px-2.5 text-[12.5px] font-medium text-foreground shadow-[inset_0_0_0_2px_var(--color-brand)] outline-none"
+		<div className="relative flex min-h-[220px] flex-1 flex-col">
+			<div
+				ref={containerRef}
+				role="grid"
+				aria-label="Table"
+				aria-rowcount={rowCount + 1}
+				aria-colcount={colCount}
+				tabIndex={0}
+				onKeyDown={onKeyDown}
+				onCopy={onCopy}
+				onCut={onCut}
+				onPaste={onPaste}
+				onFocus={() => {
+					if (!rawActive && rowCount > 0) select({ row: 0, col: 0 });
+				}}
+				className="group/grid relative min-h-0 flex-1 overflow-auto rounded-[10px] border border-border bg-card outline-none dark:border-white/[0.07]"
+			>
+				<table className="border-separate border-spacing-0 text-[12.5px]">
+					<thead className="sticky top-0 z-10">
+						<tr>
+							<th className={cn(gutterClass, "z-[11] h-9")}>
+								{canManage && rowCount > 0 && (
+									<span className="flex h-9 items-center pl-2.5">
+										<RowCheckbox
+											checked={allChecked ? true : checkedCount > 0 ? "mixed" : false}
+											label={allChecked ? "Uncheck all rows" : "Check all rows"}
+											onToggle={toggleAllChecked}
 										/>
-									) : (
-										<div className="flex h-9 items-center">
-											<button
-												type="button"
-												tabIndex={-1}
-												title={`${column.name} (${column.type})`}
-												onMouseDown={(event) => {
-													event.preventDefault();
-													focusGrid();
-													if (rowCount === 0) return;
-													if (event.shiftKey && active) {
-														setExtent({ row: rowCount - 1, col: index });
-													} else {
-														select({ row: 0, col: index }, { row: rowCount - 1, col: index });
-													}
-												}}
-												onDoubleClick={() => {
-													if (canManage) setRenaming(column.id);
-												}}
-												className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-1.5 pl-2.5 text-left text-foreground"
-											>
-												<Icon className="size-3.5 shrink-0 text-meta" />
-												<span className="truncate">{column.name}</span>
-											</button>
-											{canManage && (
-												<DropdownMenu
-													align="start"
-													onCloseAutoFocus={keepMenuFocus}
-													trigger={
-														<button
-															type="button"
-															tabIndex={-1}
-															aria-label={`${column.name} column actions`}
-															className="mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/head:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
-														>
-															<ChevronDown className="size-3.5" />
-														</button>
-													}
-													items={columnMenu(column, index)}
-												/>
-											)}
-										</div>
-									)}
-								</th>
-							);
-						})}
-						{canManage && (
-							<th className="h-9 w-10 min-w-10 border-b border-border bg-sidebar p-0 dark:border-white/[0.07]">
-								<button
-									type="button"
-									tabIndex={-1}
-									aria-label="Add column"
-									title="Add column"
-									disabled={colCount >= MAX_TABLE_COLUMNS}
-									onClick={() => {
-										insertColumn(colCount);
-									}}
-									className="flex h-9 w-full cursor-pointer items-center justify-center text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/[0.06]"
-								>
-									<Plus className="size-3.5" />
-								</button>
+									</span>
+								)}
 							</th>
-						)}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.map((row, rowIndex) => {
-						const selectedRow =
-							range !== null && range.top <= rowIndex && rowIndex <= range.bottom;
-						return (
-							<tr key={row.id} className="group/row">
-								<td
-									className={cn(
-										gutterClass,
-										"relative h-9 p-0",
-										selectedRow && "bg-brand-tint text-brand dark:bg-brand-tint",
-									)}
-								>
-									<button
-										type="button"
-										tabIndex={-1}
-										aria-label={`Select row ${rowIndex + 1}`}
-										onMouseDown={(event) => {
-											event.preventDefault();
-											focusGrid();
-											if (event.shiftKey && active) {
-												setExtent({ row: rowIndex, col: colCount - 1 });
-												setActive({ row: active.row, col: 0 });
-											} else {
-												select({ row: rowIndex, col: 0 }, { row: rowIndex, col: colCount - 1 });
-											}
-										}}
+							{columns.map((column, index) => {
+								const Icon = typeIcon(column.type);
+								const selectedColumn =
+									range !== null &&
+									range.left <= index &&
+									index <= range.right;
+								return (
+									<th
+										key={column.id}
 										className={cn(
-											"flex h-9 w-full cursor-pointer items-center justify-center",
-											canManage && "group-hover/row:opacity-0 max-md:opacity-0",
+											"group/head h-9 min-w-[150px] max-w-[320px] border-r border-b border-border bg-sidebar p-0 text-left font-medium dark:border-white/[0.07]",
+											index === 0 && cn("sticky z-[2]", frozenLeft),
+											selectedColumn && TINT_LAYER,
 										)}
 									>
-										{rowIndex + 1}
-									</button>
-									{canManage && (
-										<DropdownMenu
-											align="start"
-											onCloseAutoFocus={keepMenuFocus}
-											trigger={
+										{renaming === column.id ? (
+											<input
+												autoFocus
+												defaultValue={column.name}
+												maxLength={100}
+												aria-label="Column name"
+												onFocus={(event) => {
+													event.currentTarget.select();
+												}}
+												onBlur={(event) => {
+													commitRename(column, event.currentTarget.value);
+												}}
+												onKeyDown={(event) => {
+													event.stopPropagation();
+													if (event.key === "Enter") {
+														event.preventDefault();
+														event.currentTarget.blur();
+													} else if (event.key === "Escape") {
+														event.preventDefault();
+														setRenaming(null);
+														focusGrid();
+													}
+												}}
+												className="h-9 w-full bg-card px-2.5 text-[12.5px] font-medium text-foreground shadow-[inset_0_0_0_2px_var(--color-brand)] outline-none"
+											/>
+										) : (
+											<div className="flex h-9 items-center">
 												<button
 													type="button"
 													tabIndex={-1}
-													aria-label={`Row ${rowIndex + 1} actions`}
-													className="absolute inset-1 flex cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground group-hover/row:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
+													title={
+														column.type !== "relation"
+															? `${column.name} (${typeLabel(column.type)})`
+															: column.target
+																? `${column.name} (relation to ${targetPath(column.target)})`
+																: `${column.name} (relation: choose its table in the column menu)`
+													}
+													onMouseDown={(event) => {
+														event.preventDefault();
+														focusGrid();
+														if (rowCount === 0) return;
+														if (event.shiftKey && active) {
+															setExtent({ row: rowCount - 1, col: index });
+														} else {
+															select({ row: 0, col: index }, { row: rowCount - 1, col: index });
+														}
+													}}
+													onDoubleClick={() => {
+														if (canManage) setRenaming(column.id);
+													}}
+													className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-1.5 pl-2.5 text-left text-foreground"
 												>
-													<MoreHorizontal className="size-3.5" />
+													<Icon
+														className={cn(
+															"size-3.5 shrink-0 text-meta",
+															column.type === "relation" && !column.target && "text-warning",
+														)}
+													/>
+													<span className="truncate">{column.name}</span>
+													{column.type === "relation" && column.target && (
+														<span className="truncate text-[11.5px] font-normal text-meta">
+															{targetPath(column.target).split("/").at(-1)}
+														</span>
+													)}
 												</button>
-											}
-											items={rowMenu(rowIndex)}
-										/>
-									)}
-								</td>
-								{columns.map((column, colIndex) => {
-									const inRange =
-										range !== null &&
-										selectedRow &&
-										range.left <= colIndex &&
-										colIndex <= range.right;
-									const isActive =
-										active !== null && active.row === rowIndex && active.col === colIndex;
-									const isEditing =
-										editing !== null &&
-										editing.rowId === row.id &&
-										editing.columnId === column.id;
-									return (
-										<td
-											key={column.id}
-											role="gridcell"
-											aria-selected={inRange}
-											data-cell={`${rowIndex}:${colIndex}`}
-											onMouseDown={(event) => {
-												onCellMouseDown(event, { row: rowIndex, col: colIndex });
-											}}
-											onMouseEnter={() => {
-												if (selecting.current) setExtent({ row: rowIndex, col: colIndex });
-											}}
-											onDoubleClick={() => {
-												startEdit({ row: rowIndex, col: colIndex });
-											}}
-											className={cn(
-												"relative h-9 min-w-[150px] max-w-[320px] cursor-cell truncate border-r border-b border-border px-2.5 text-foreground select-none dark:border-white/[0.07]",
-												column.type === "number" && "text-right tabular-nums",
-												inRange && "bg-brand-tint/60",
-												isActive &&
-													"shadow-[inset_0_0_0_2px_var(--color-border-hover)] group-focus-within/grid:shadow-[inset_0_0_0_2px_var(--color-brand)]",
+												{canManage && (
+													<DropdownMenu
+														align="start"
+														onCloseAutoFocus={keepMenuFocus}
+														trigger={
+															<button
+																type="button"
+																tabIndex={-1}
+																aria-label={`${column.name} column actions`}
+																className="mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/head:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
+															>
+																<ChevronDown className="size-3.5" />
+															</button>
+														}
+														items={columnMenu(column, index)}
+													/>
+												)}
+											</div>
+										)}
+									</th>
+								);
+							})}
+							{canManage && (
+								<th className="h-9 w-10 min-w-10 border-b border-border bg-sidebar p-0 dark:border-white/[0.07]">
+									<button
+										type="button"
+										tabIndex={-1}
+										aria-label="Add column"
+										title="Add column"
+										disabled={colCount >= MAX_TABLE_COLUMNS}
+										onClick={() => {
+											insertColumn(colCount);
+										}}
+										className="flex h-9 w-full cursor-pointer items-center justify-center text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/[0.06]"
+									>
+										<Plus className="size-3.5" />
+									</button>
+								</th>
+							)}
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((row, rowIndex) => {
+							const selectedRow =
+								range !== null && range.top <= rowIndex && rowIndex <= range.bottom;
+							const rowChecked = rawChecked.has(row.id);
+							const rowMarked = rowChecked || row.id === highlightedRowId;
+							return (
+								<tr key={row.id} data-row-id={row.id} className="group/row">
+									<td
+										className={cn(
+											gutterClass,
+											"h-9 p-0",
+											(selectedRow || rowMarked) && cn(TINT_LAYER, "text-brand"),
+										)}
+									>
+										<div className="flex h-9 items-center">
+											{canManage && (
+												<span className="flex h-9 items-center pl-2.5">
+													<RowCheckbox
+														checked={rowChecked}
+														label={`Check row ${rowIndex + 1}`}
+														onToggle={(extend) => {
+															toggleChecked(rowIndex, extend);
+														}}
+														className={cn(
+															!rowChecked &&
+																checkedCount === 0 &&
+																"opacity-0 group-hover/row:opacity-100 max-md:opacity-100",
+														)}
+													/>
+												</span>
 											)}
-										>
-											{isEditing && column.type === "relation" ? (
-												<>
+											<div className="relative h-9 min-w-0 flex-1">
+												<button
+													type="button"
+													tabIndex={-1}
+													aria-label={`Select row ${rowIndex + 1}`}
+													onMouseDown={(event) => {
+														event.preventDefault();
+														focusGrid();
+														if (event.shiftKey && active) {
+															setExtent({ row: rowIndex, col: colCount - 1 });
+															setActive({ row: active.row, col: 0 });
+														} else {
+															select({ row: rowIndex, col: 0 }, { row: rowIndex, col: colCount - 1 });
+														}
+													}}
+													className={cn(
+														"flex h-9 w-full cursor-pointer items-center justify-center",
+														canManage && "group-hover/row:opacity-0 max-md:opacity-0",
+													)}
+												>
+													{rowIndex + 1}
+												</button>
+												{canManage && (
+													<DropdownMenu
+														align="start"
+														onCloseAutoFocus={keepMenuFocus}
+														trigger={
+															<button
+																type="button"
+																tabIndex={-1}
+																aria-label={`Row ${rowIndex + 1} actions`}
+																className="absolute inset-1 flex cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground group-hover/row:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
+															>
+																<MoreHorizontal className="size-3.5" />
+															</button>
+														}
+														items={rowMenu(rowIndex)}
+													/>
+												)}
+											</div>
+										</div>
+									</td>
+									{columns.map((column, colIndex) => {
+										const inRange =
+											range !== null &&
+											selectedRow &&
+											range.left <= colIndex &&
+											colIndex <= range.right;
+										const isActive =
+											active !== null && active.row === rowIndex && active.col === colIndex;
+										const isEditing =
+											editing !== null &&
+											editing.rowId === row.id &&
+											editing.columnId === column.id;
+										return (
+											<td
+												key={column.id}
+												role="gridcell"
+												aria-selected={inRange}
+												data-cell={`${rowIndex}:${colIndex}`}
+												onMouseDown={(event) => {
+													onCellMouseDown(event, { row: rowIndex, col: colIndex });
+												}}
+												onMouseEnter={() => {
+													if (selecting.current) setExtent({ row: rowIndex, col: colIndex });
+												}}
+												onDoubleClick={() => {
+													startEdit({ row: rowIndex, col: colIndex });
+												}}
+												className={cn(
+													"relative h-9 min-w-[150px] max-w-[320px] cursor-cell truncate border-r border-b border-border px-2.5 text-foreground select-none dark:border-white/[0.07]",
+													column.type === "number" && "text-right tabular-nums",
+													colIndex === 0 && cn("sticky z-[4] bg-card", frozenLeft),
+													(inRange || rowMarked) &&
+														(colIndex === 0 ? SOFT_TINT_LAYER : "bg-brand-tint/60"),
+													isActive &&
+														"shadow-[inset_0_0_0_2px_var(--color-border-hover)] group-focus-within/grid:shadow-[inset_0_0_0_2px_var(--color-brand)]",
+												)}
+											>
+												{isEditing && REFERENCE_TYPES.has(column.type) ? (
+													<>
+														<CellDisplay
+															value={row.cells[column.id]}
+															column={column}
+															canToggle={false}
+															onToggle={() => undefined}
+															targets={targets}
+															onRemoveRef={() => undefined}
+															canOpen={false}
+														/>
+														<RelationEditor
+															projectId={projectId}
+															refs={relationRefs(row.cells[column.id])}
+															targets={targets}
+															initialQuery={editing.initial}
+															excludeRef={fileId ? `row:${fileId}:${row.id}` : null}
+															column={column}
+															onChange={(refs, link) => {
+																if (link) {
+																	setPicked((current) => ({ ...current, [link.ref]: link }));
+																}
+																setRelation(row.id, column.id, refs);
+															}}
+															onOpenFile={onOpenFile}
+															onClose={closeRelationEditor}
+														/>
+													</>
+												) : isEditing ? (
+													<CellEditor
+														column={column}
+														initial={editing.initial}
+														onCommit={commitEdit}
+														onCancel={() => {
+															setEditing(null);
+															focusGrid();
+														}}
+													/>
+												) : (
 													<CellDisplay
 														value={row.cells[column.id]}
 														column={column}
-														canToggle={false}
-														onToggle={() => undefined}
-														targets={targets}
-														onRemoveRef={() => undefined}
-													/>
-													<RelationEditor
-														projectId={projectId}
-														refs={relationRefs(row.cells[column.id])}
-														targets={targets}
-														initialQuery={editing.initial}
-														excludeRef={fileId ? `row:${fileId}:${row.id}` : null}
-														columnName={column.name}
-														onChange={(refs, link) => {
-															if (link) {
-																setPicked((current) => ({ ...current, [link.ref]: link }));
+														canToggle={canManage}
+														onToggle={(extend) => {
+															const pos = { row: rowIndex, col: colIndex };
+															focusGrid();
+															if (extend && active) {
+																const anchor = { row: active.row, col: colIndex };
+																select(anchor, pos);
+																toggleCheckboxes(pos, rangeOf(anchor, pos));
+															} else {
+																select(pos);
+																toggleCheckboxes(pos);
 															}
-															setRelation(row.id, column.id, refs);
 														}}
-														onOpenFile={onOpenFile}
-														onClose={closeRelationEditor}
+														targets={targets}
+														canOpen={onOpenFile !== undefined}
+														onRemoveRef={(ref) => {
+															setRelation(
+																row.id,
+																column.id,
+																relationRefs(row.cells[column.id]).filter(
+																	(entry) => entry !== ref,
+																),
+															);
+														}}
 													/>
-												</>
-											) : isEditing ? (
-												<CellEditor
-													column={column}
-													initial={editing.initial}
-													onCommit={commitEdit}
-													onCancel={() => {
-														setEditing(null);
-														focusGrid();
-													}}
-												/>
-											) : (
-												<CellDisplay
-													value={row.cells[column.id]}
-													column={column}
-													canToggle={canManage}
-													onToggle={() => {
-														select({ row: rowIndex, col: colIndex });
-														toggleCheckboxes({ row: rowIndex, col: colIndex });
-													}}
-													targets={targets}
-													onRemoveRef={(ref) => {
-														setRelation(
-															row.id,
-															column.id,
-															relationRefs(row.cells[column.id]).filter(
-																(entry) => entry !== ref,
-															),
-														);
-													}}
-												/>
-											)}
-										</td>
-									);
-								})}
-								{canManage && <td className="border-b border-border dark:border-white/[0.07]" />}
+												)}
+											</td>
+										);
+									})}
+									{canManage && <td className="border-b border-border dark:border-white/[0.07]" />}
+								</tr>
+							);
+						})}
+						{canManage && (
+							<tr>
+								<td colSpan={colCount + 2} className="p-0">
+									<button
+										type="button"
+										tabIndex={-1}
+										onClick={() => {
+											insertRow(rowCount);
+											focusGrid();
+										}}
+										className="sticky left-0 flex h-9 cursor-pointer items-center gap-1.5 px-3 text-[12px] text-meta transition-colors hover:text-foreground"
+									>
+										<Plus className="size-3.5" />
+										New row
+									</button>
+								</td>
 							</tr>
-						);
-					})}
-					{canManage && (
-						<tr>
-							<td colSpan={colCount + 2} className="p-0">
-								<button
-									type="button"
-									tabIndex={-1}
-									onClick={() => {
-										insertRow(rowCount);
-										focusGrid();
-									}}
-									className="sticky left-0 flex h-9 cursor-pointer items-center gap-1.5 px-3 text-[12px] text-meta transition-colors hover:text-foreground"
-								>
-									<Plus className="size-3.5" />
-									New row
-								</button>
-							</td>
-						</tr>
-					)}
-				</tbody>
-			</table>
-			{rowCount === 0 && !canManage && (
-				<p className="px-3 py-4 text-[11.5px] text-meta">No rows yet.</p>
+						)}
+					</tbody>
+				</table>
+				{rowCount === 0 && !canManage && (
+					<p className="px-3 py-4 text-[11.5px] text-meta">No rows yet.</p>
+				)}
+			</div>
+			{canManage && checkedCount > 0 && (
+				<div
+					role="toolbar"
+					aria-label="Checked rows"
+					className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-[9px] border border-border bg-card py-1 pr-1 pl-3 text-[12px] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.25)] dark:border-white/10"
+				>
+					<span className="mr-2 font-medium text-foreground">
+						{checkedCount === 1 ? "1 row checked" : `${checkedCount} rows checked`}
+					</span>
+					<button
+						type="button"
+						onClick={() => {
+							setChecked(new Set());
+							checkAnchor.current = null;
+						}}
+						className="cursor-pointer rounded-[6px] px-2 py-1 text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/[0.06]"
+					>
+						Uncheck
+					</button>
+					<button
+						type="button"
+						onClick={() => {
+							void deleteChecked();
+						}}
+						className="flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2 py-1 font-medium text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
+					>
+						<Trash2 className="size-3.5" />
+						{checkedCount === 1 ? "Delete row" : `Delete ${checkedCount} rows`}
+					</button>
+				</div>
 			)}
 		</div>
 	);

@@ -1,7 +1,7 @@
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import and_, delete, func, or_, update
+from sqlalchemy import and_, case, delete, func, or_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import SQLModel, col, select
 
@@ -180,9 +180,18 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         return list(result.scalars().all())
 
     async def create_context_folder(
-        self, project_id: UUID, path: str
+        self, project_id: UUID, path: str, color: str | None = None
     ) -> ProjectContextFolderDB:
-        folder = ProjectContextFolderDB(project_id=project_id, path=path)
+        folder = ProjectContextFolderDB(project_id=project_id, path=path, color=color)
+        self.db.add(folder)
+        await self.db.flush()
+        await self.db.refresh(folder)
+        return folder
+
+    async def set_context_folder_color(
+        self, folder: ProjectContextFolderDB, color: str | None
+    ) -> ProjectContextFolderDB:
+        folder.color = color
         self.db.add(folder)
         await self.db.flush()
         await self.db.refresh(folder)
@@ -261,23 +270,36 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         stmt = (
             select(ProjectFolderDB)
             .where(col(ProjectFolderDB.project_id) == project_id)
-            .order_by(col(ProjectFolderDB.name), col(ProjectFolderDB.id))
+            .order_by(
+                col(ProjectFolderDB.position).asc().nulls_last(),
+                col(ProjectFolderDB.name),
+                col(ProjectFolderDB.id),
+            )
         )
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
 
     async def create_folder(
-        self, project_id: UUID, name: str, parent_id: UUID | None
+        self,
+        project_id: UUID,
+        name: str,
+        parent_id: UUID | None,
+        color: str | None = None,
     ) -> ProjectFolderDB:
         folder = ProjectFolderDB(
             project_id=project_id,
             name=name,
             parent_id=parent_id,
+            color=color,
         )
         self.db.add(folder)
         await self.db.flush()
         await self.db.refresh(folder)
         return folder
+
+    async def save_folders(self, folders: list[ProjectFolderDB]) -> None:
+        self.db.add_all(folders)
+        await self.db.flush()
 
     async def update_folder(
         self, folder: ProjectFolderDB, data: SQLModel
@@ -310,10 +332,47 @@ class ProjectRepository(BaseRepository[ProjectDB]):
                 col(ThreadDB.workspace_id) == self.workspace_id,
                 col(ThreadDB.project_id) == project_id,
             )
-            .order_by(col(ThreadDB.created_at).desc(), col(ThreadDB.id))
+            .order_by(
+                col(ThreadDB.project_position).asc().nulls_first(),
+                col(ThreadDB.created_at).desc(),
+                col(ThreadDB.id),
+            )
         )
         result = await self.db.execute(stmt)
         return result.all()
+
+    async def lock_threads(self, thread_ids: list[str]) -> list[ThreadDB]:
+        stmt = (
+            select(ThreadDB)
+            .where(
+                col(ThreadDB.workspace_id) == self.workspace_id,
+                col(ThreadDB.id).in_(thread_ids),
+            )
+            .with_for_update()
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def arrange_threads(
+        self, project_id: UUID, folder_id: UUID | None, thread_ids: list[str]
+    ) -> None:
+        """Place the threads in this folder, ranked in list order."""
+        stmt = (
+            update(ThreadDB)
+            .where(
+                col(ThreadDB.workspace_id) == self.workspace_id,
+                col(ThreadDB.id).in_(thread_ids),
+            )
+            .values(
+                project_id=project_id,
+                folder_id=folder_id,
+                project_position=case(
+                    {thread_id: index for index, thread_id in enumerate(thread_ids)},
+                    value=ThreadDB.id,
+                ),
+            )
+        )
+        await self.db.execute(stmt)
 
     async def list_triggers(self, project_id: UUID) -> list[TriggerDB]:
         stmt = (

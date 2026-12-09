@@ -27,12 +27,15 @@ import {
 export type ProjectTab = "explorer" | "prompt" | "context";
 type DirtyHandler = (dirty: boolean) => void;
 
-function SystemPromptPanel({
+export function SystemPromptPanel({
 	detail,
 	onDirtyChange,
+	compact = false,
 }: {
 	detail: ProjectDetail;
 	onDirtyChange: DirtyHandler;
+	/** In a side panel, whose header already names it. */
+	compact?: boolean;
 }) {
 	const updateConfig = useProjectsStore((state) => state.updateProjectConfig);
 	const refreshDetail = useProjectsStore(
@@ -128,13 +131,25 @@ function SystemPromptPanel({
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-			<div className="mx-auto flex w-full max-w-[920px] flex-1 flex-col px-4 py-7 sm:px-8">
+			<div
+				className={cn(
+					"mx-auto flex w-full max-w-[920px] flex-1 flex-col",
+					compact ? "p-4" : "px-4 py-7 sm:px-8",
+				)}
+			>
 				<div className="mb-3 flex items-end gap-3 px-0.5">
 					<div className="min-w-0 flex-1">
-						<h2 className="text-[14px] font-semibold text-foreground">
-							Project instructions
-						</h2>
-						<p className="mt-0.5 text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body">
+						{!compact && (
+							<h2 className="text-[14px] font-semibold text-foreground">
+								Project instructions
+							</h2>
+						)}
+						<p
+							className={cn(
+								"text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body",
+								!compact && "mt-0.5",
+							)}
+						>
 							Applied to every conversation and trigger in this project, on
 							top of the instructions of each agent.
 						</p>

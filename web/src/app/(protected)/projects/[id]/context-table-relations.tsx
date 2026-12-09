@@ -23,7 +23,11 @@ import {
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { searchProjectContextLinks } from "@/lib/api/resources/projects";
 import { cn } from "@/lib/utils";
-import type { ProjectContextLink, ProjectContextLinkKind } from "@/types/projects";
+import type {
+	ProjectContextLink,
+	ProjectContextLinkKind,
+	ProjectTableColumn,
+} from "@/types/projects";
 
 const LINK_ICONS: Record<ProjectContextLinkKind, LucideIcon> = {
 	markdown: FileText,
@@ -69,6 +73,32 @@ const SEARCH_DELAY_MS = 250;
 
 export type RelationTargets = Record<string, ProjectContextLink>;
 
+/** What a reference column's editor searches, and how it says so. */
+function columnSearch(
+	column: ProjectTableColumn,
+	targets: RelationTargets,
+): { filter: { kind?: ProjectContextLinkKind; file?: string }; placeholder: string } {
+	switch (column.type) {
+		case "markdown_ref":
+			return { filter: { kind: "markdown" }, placeholder: "Search Markdown files" };
+		case "todo_list_ref":
+			return { filter: { kind: "todo" }, placeholder: "Search todo lists" };
+		case "todo_item_ref":
+			return { filter: { kind: "todo_item" }, placeholder: "Search todo items" };
+		default: {
+			if (!column.target) {
+				return { filter: {}, placeholder: "Search files, todos and rows" };
+			}
+			const table = targets[`file:${column.target}`] as ProjectContextLink | undefined;
+			return {
+				filter: { kind: "table_row", file: column.target },
+				placeholder:
+					table && !table.missing ? `Search rows of ${table.label}` : "Search rows",
+			};
+		}
+	}
+}
+
 function linkTitle(link: ProjectContextLink | undefined): string {
 	if (!link) return "Loading";
 	if (link.missing) return "This item no longer exists";
@@ -89,7 +119,7 @@ export function RelationPill({
 	reference: string;
 	link: ProjectContextLink | undefined;
 	onRemove?: () => void;
-	/** Cmd or Ctrl + click in a cell, a plain click in the editor. */
+	/** A click in the editor; in a cell, the cell handles it. */
 	onOpen?: (event: MouseEvent) => void;
 	className?: string;
 }) {
@@ -141,7 +171,7 @@ export function RelationEditor({
 	targets,
 	initialQuery,
 	excludeRef,
-	columnName,
+	column,
 	onChange,
 	onOpenFile,
 	onClose,
@@ -152,9 +182,9 @@ export function RelationEditor({
 	initialQuery: string;
 	/** The row being edited, which should not link to itself. */
 	excludeRef: string | null;
-	columnName: string;
+	column: ProjectTableColumn;
 	onChange: (refs: string[], picked: ProjectContextLink | null) => void;
-	onOpenFile?: (fileId: string) => void;
+	onOpenFile?: (fileId: string, reference: string) => void;
 	onClose: (move: { dr: number; dc: number } | null) => void;
 }) {
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -167,6 +197,8 @@ export function RelationEditor({
 	const [failed, setFailed] = useState(false);
 	const [highlight, setHighlight] = useState(0);
 	const firstSearch = useRef(true);
+	const { filter, placeholder } = columnSearch(column, targets);
+	const { kind, file } = filter;
 
 	useEffect(() => {
 		const controller = new AbortController();
@@ -176,7 +208,7 @@ export function RelationEditor({
 		const timeout = window.setTimeout(() => {
 			setLoading(true);
 			setFailed(false);
-			void searchProjectContextLinks(projectId, searched, controller.signal)
+			void searchProjectContextLinks(projectId, searched, { kind, file }, controller.signal)
 				.then((found) => {
 					if (controller.signal.aborted) return;
 					setResults(found.filter((link) => link.ref !== excludeRef));
@@ -194,7 +226,7 @@ export function RelationEditor({
 			window.clearTimeout(timeout);
 			controller.abort();
 		};
-	}, [excludeRef, projectId, query]);
+	}, [excludeRef, file, kind, projectId, query]);
 
 	useEffect(() => {
 		listRef.current
@@ -280,7 +312,7 @@ export function RelationEditor({
 									onOpen={
 										link?.file && !link.missing && onOpenFile
 											? () => {
-													onOpenFile(link.file as string);
+													onOpenFile(link.file as string, ref);
 												}
 											: undefined
 									}
@@ -308,8 +340,8 @@ export function RelationEditor({
 						role="combobox"
 						aria-expanded
 						aria-controls="relation-results"
-						aria-label={`Link to ${columnName}`}
-						placeholder="Search files, todos and rows"
+						aria-label={`Link to ${column.name}`}
+						placeholder={placeholder}
 						className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-foreground outline-none placeholder:text-faint"
 					/>
 					{loading && <Loader2 className="size-3.5 shrink-0 animate-spin text-meta" />}

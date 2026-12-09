@@ -76,7 +76,7 @@ export function CredentialScopeFilterDropdown({
 					align="start"
 					sideOffset={4}
 					collisionPadding={16}
-					className="z-50 w-[min(300px,calc(100vw-2rem))] rounded-[7px] border border-border bg-card p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10"
+					className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[min(300px,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[7px] border border-border bg-card p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10"
 				>
 					<p className="px-3 pb-1 pt-1 text-[10.5px] font-semibold text-meta">
 						Credentials

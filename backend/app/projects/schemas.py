@@ -3,7 +3,7 @@ from enum import StrEnum
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import model_validator
+from pydantic import AfterValidator, StringConstraints, model_validator
 from sqlmodel import Field, SQLModel
 
 from app.projects.models import ProjectContextFileKind
@@ -11,6 +11,13 @@ from app.runtime.runs.state import RunStatus
 from app.threads.models import ThreadSource
 from app.triggers.models import TriggerType
 from app.visibility import ResourceVisibility
+
+
+FolderColor = Annotated[
+    str,
+    StringConstraints(pattern=r"^#[0-9A-Fa-f]{6}$"),
+    AfterValidator(str.upper),
+]
 
 
 class ProjectCreate(SQLModel):
@@ -130,14 +137,31 @@ class ProjectTodoItemMove(SQLModel):
 class ProjectTableColumnType(StrEnum):
     text = "text"
     number = "number"
+    # A number of percent, `42.5` for 42.5 %, shown as a progress bar.
+    percent = "percent"
     # ISO `YYYY-MM-DD`.
     date = "date"
     checkbox = "checkbox"
     url = "url"
-    # A list of references to context files, todo items or table rows of the
-    # same project: `file:<file id>`, `todo:<file id>:<item id>`,
-    # `row:<file id>:<row id>`.
+    # The cells below hold lists of references to the same project.
+    # Rows of one table, the column's `target`: `row:<file id>:<row id>`.
     relation = "relation"
+    # Markdown files, `file:<file id>`.
+    markdown_ref = "markdown_ref"
+    # Todo lists, `file:<file id>`.
+    todo_list_ref = "todo_list_ref"
+    # Todo items, `todo:<file id>:<item id>`.
+    todo_item_ref = "todo_item_ref"
+
+
+REFERENCE_COLUMN_TYPES = frozenset(
+    {
+        ProjectTableColumnType.relation,
+        ProjectTableColumnType.markdown_ref,
+        ProjectTableColumnType.todo_list_ref,
+        ProjectTableColumnType.todo_item_ref,
+    }
+)
 
 
 # `bool` before the numbers: the union keeps the JSON type it was given.
@@ -170,6 +194,9 @@ class ProjectTableColumn(SQLModel):
     id: str
     name: str
     type: ProjectTableColumnType = ProjectTableColumnType.text
+    # The table a relation column links to. Unset on a relation column made
+    # before columns had one: its cells keep any reference until it is set.
+    target: UUID | None = None
 
 
 class ProjectTableRow(SQLModel):
@@ -190,6 +217,8 @@ class ProjectTableColumnWrite(SQLModel):
     id: str | None = None
     name: str = Field(min_length=1, max_length=100)
     type: ProjectTableColumnType = ProjectTableColumnType.text
+    # A relation column's table: its file id or path.
+    target: str | None = None
 
 
 class ProjectTableRowWrite(SQLModel):
@@ -215,6 +244,8 @@ class ProjectTableAddColumn(SQLModel):
     id: str | None = None
     name: str = Field(min_length=1, max_length=100)
     type: ProjectTableColumnType = ProjectTableColumnType.text
+    # A relation column's table: its file id or path.
+    target: str | None = None
     # Column id or name to insert before; omitted appends it.
     before_column: str | None = None
 
@@ -225,6 +256,9 @@ class ProjectTableUpdateColumn(SQLModel):
     name: str | None = Field(default=None, min_length=1, max_length=100)
     # Converts every cell, or fails naming one that does not fit.
     type: ProjectTableColumnType | None = None
+    # Another table for a relation column (file id or path): its cells must
+    # already point to rows of it.
+    target: str | None = None
 
 
 class ProjectTableMoveColumn(SQLModel):
@@ -329,6 +363,7 @@ class ProjectContextFileResponse(ProjectContextFileSummary):
 
 class ProjectContextFolderCreate(SQLModel):
     path: str = Field(min_length=1, max_length=500)
+    color: FolderColor | None = None
 
 
 class ProjectContextFolderMove(SQLModel):
@@ -336,10 +371,17 @@ class ProjectContextFolderMove(SQLModel):
     new_path: str = Field(min_length=1, max_length=500)
 
 
+class ProjectContextFolderColor(SQLModel):
+    path: str = Field(min_length=1, max_length=500)
+    # Null restores the default color.
+    color: FolderColor | None
+
+
 class ProjectContextFolderResponse(SQLModel):
     id: UUID
     project_id: UUID
     path: str
+    color: str | None = None
     created_at: datetime
 
 
@@ -355,11 +397,14 @@ class ProjectContextTreeChange(SQLModel):
 class ProjectFolderCreate(SQLModel):
     name: str = Field(min_length=1, max_length=255)
     parent_id: UUID | None = None
+    color: FolderColor | None = None
 
 
 class ProjectFolderPatch(SQLModel):
     name: str | None = Field(default=None, min_length=1, max_length=255)
     parent_id: UUID | None = None
+    # Null restores the default color.
+    color: FolderColor | None = None
 
 
 class ProjectFolderResponse(SQLModel):
@@ -367,8 +412,20 @@ class ProjectFolderResponse(SQLModel):
     project_id: UUID
     parent_id: UUID | None = None
     name: str
+    color: str | None = None
+    position: int | None = None
     created_at: datetime
     updated_at: datetime
+
+
+class ProjectArrange(SQLModel):
+    """The whole ordered content of one level, by kind. A kind left out keeps
+    its order."""
+
+    # The level; none is the project root.
+    folder_id: UUID | None = None
+    folder_ids: list[UUID] | None = Field(default=None, max_length=500)
+    thread_ids: list[str] | None = Field(default=None, max_length=500)
 
 
 class ProjectFolderSearchResponse(SQLModel):
@@ -391,6 +448,7 @@ class ProjectThreadRow(SQLModel):
     is_unread: bool = False
     # Outcome of the most recent run; "interrupted" = waiting on the user.
     last_run_status: RunStatus | None = None
+    position: int | None = None
     created_at: datetime
 
 
