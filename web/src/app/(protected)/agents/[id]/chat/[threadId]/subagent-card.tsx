@@ -79,7 +79,11 @@ const SubAgentConversation = memo(function SubAgentConversation({
   isInterrupted: boolean;
   hitlToolNames: Set<string> | null;
   decisions: Partial<Record<string, HitlDecision>>;
-  recordDecision: (toolCallId: string, decision: HitlDecision) => void;
+  recordDecision: (
+    toolCallId: string,
+    decision: HitlDecision,
+    message?: string,
+  ) => void;
   approvalsDisabled: boolean;
   agent: ToolStepProps["agent"];
   elicitation: ElicitationInterrupt | null;
@@ -131,8 +135,8 @@ const SubAgentConversation = memo(function SubAgentConversation({
                       ? {
                           decided: decisions[tc.id],
                           disabled: approvalsDisabled,
-                          onDecide: (decision) => {
-                            recordDecision(tc.id, decision);
+                          onDecide: (decision, message) => {
+                            recordDecision(tc.id, decision, message);
                           },
                         }
                       : undefined

@@ -126,11 +126,24 @@ export type ToolStepState =
   | "done"
   | "error"
   | "rejected"
+  | "answered"
   | "awaiting-approval"
   | "awaiting-input"
   | "running";
 
 const REJECTION_NOTICE = /^User rejected the tool call\b/;
+
+/** Backend `_custom_answer` (`app/runtime/hitl.py`): the result the model
+ *  reads for a call the user answered instead of running. */
+const CUSTOM_ANSWER_PREFIX =
+  "The user did not run this tool call and answered instead:";
+
+/** The user's own answer to a gated call they chose not to run. */
+export function getCustomAnswer(tc: ToolCallView): string | null {
+  if (tc.status !== "finished" || typeof tc.output !== "string") return null;
+  if (!tc.output.startsWith(CUSTOM_ANSWER_PREFIX)) return null;
+  return tc.output.slice(CUSTOM_ANSWER_PREFIX.length).trim();
+}
 
 export function getToolStepState(
   tc: ToolCallView,
@@ -138,7 +151,9 @@ export function getToolStepState(
   hitlToolNames: ReadonlySet<string> | null = null,
   elicitedCallId: string | null = null,
 ): ToolStepState {
-  if (tc.status === "finished") return "done";
+  if (tc.status === "finished") {
+    return getCustomAnswer(tc) != null ? "answered" : "done";
+  }
   if (tc.status === "error") {
     return REJECTION_NOTICE.test(tc.error ?? "") ? "rejected" : "error";
   }

@@ -90,6 +90,7 @@ from app.runtime.harness import (
     harness_tools,
     harness_trailing_middleware,
 )
+from app.runtime.middleware.approval_denial import ApprovalDenialMiddleware
 from app.runtime.middleware.context_footprint import ContextFootprintMiddleware
 from app.runtime.middleware.current_date import CurrentDateMiddleware
 from app.runtime.middleware.incomplete_response import IncompleteResponseMiddleware
@@ -456,9 +457,14 @@ def build_runnable(
             skills_enabled=skills_enabled,
             mcp_context=mcp_context,
             shared_context=shared_context,
-            general_purpose_middleware=(
-                [general_purpose_discovery] if general_purpose_discovery else []
-            ),
+            general_purpose_middleware=[
+                *([general_purpose_discovery] if general_purpose_discovery else []),
+                *(
+                    [ApprovalDenialMiddleware(root=False)]
+                    if general_purpose_interrupt_on is not None
+                    else []
+                ),
+            ],
             general_purpose_interrupt_on=(
                 discovery_interrupt_on(
                     general_purpose_interrupt_on, tool_discovery_mode
@@ -550,6 +556,7 @@ def build_agent_middleware(
     recursion_limit: int,
     interrupt_on: dict[str, bool] | None = None,
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled,
+    root: bool = False,
 ) -> list:
     """The middleware stack every agent gets, parent or subagent.
 
@@ -586,6 +593,9 @@ def build_agent_middleware(
     ambient config, ``recursion_limit`` included (on the sandbox path the
     graph's bound ``HARNESS_CONFIG`` then wins the merge, so the tool budget
     is the limit that actually ends the run).
+
+    ``root`` — the thread's own agent rather than a subagent; see
+    ``ApprovalDenialMiddleware``, which ends the turn on a denied approval.
     """
     checkpointed = interrupt_on is not None
     resolved_interrupt_on = discovery_interrupt_on(interrupt_on, tool_discovery_mode)
@@ -602,7 +612,8 @@ def build_agent_middleware(
                 HumanInTheLoopMiddleware(
                     interrupt_on=resolved_interrupt_on,
                     description_prefix="Tool execution pending approval",
-                )
+                ),
+                ApprovalDenialMiddleware(root=root),
             ]
             if checkpointed
             else []
@@ -627,6 +638,7 @@ def build_parent_middleware(
         recursion_limit=agent_settings.recursion_limit,
         interrupt_on=interrupt_on,
         tool_discovery_mode=tool_discovery_mode,
+        root=True,
     )
 
 

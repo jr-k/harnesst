@@ -50,6 +50,7 @@ from app.observability.schemas import WorkspaceObservabilityUpdate
 from app.observability.service import WorkspaceObservabilityService
 from app.pagination import PageParams
 from app.projects.schemas import (
+    ProjectArrange,
     ProjectConfigUpdate,
     ProjectContextFileCreate,
     ProjectContextFileUpdate,
@@ -180,6 +181,7 @@ def _apply_tool_annotations(mcp: MCPServer) -> None:
         "cancel_",
     )
     idempotent_prefixes = (
+        "arrange_",
         "update_",
         "set_",
         "rename_",
@@ -875,6 +877,23 @@ def register_management_tools(mcp: MCPServer) -> None:
                 await ProjectService(db, workspace_id).update_folder(
                     folder_id, data, user
                 )
+            )
+
+    @mcp.tool()
+    async def arrange_project(
+        project_id: UUID, data: ProjectArrange, ctx: Context
+    ) -> dict[str, Any]:
+        """Set the order of one level of a managed project, as a drag in the app does.
+
+        `folder_id` is the level (null for the project root). `folder_ids` and
+        `thread_ids` are the complete ordered content of that level, by kind; a
+        kind left out keeps its order. A listed folder or conversation from
+        another level moves into this one (a conversation only for its owner).
+        Read the current order with get_project first. Returns the project tree.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).arrange(project_id, data, user)
             )
 
     @mcp.tool()

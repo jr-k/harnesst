@@ -62,6 +62,7 @@ import {
 	toHtmlTable,
 	toTsv,
 } from "./context-table-ops";
+import { DateCellEditor } from "./context-table-date";
 import {
 	RelationEditor,
 	RelationPill,
@@ -160,10 +161,8 @@ function CellEditor({
 		const field = ref.current;
 		if (!field) return;
 		field.focus();
-		if (column.type !== "date") {
-			field.setSelectionRange(field.value.length, field.value.length);
-		}
-	}, [column.type]);
+		field.setSelectionRange(field.value.length, field.value.length);
+	}, []);
 
 	const settle = (commit: boolean, move: Move | null = null) => {
 		if (settled.current) return;
@@ -220,7 +219,7 @@ function CellEditor({
 		<input
 			ref={ref}
 			{...shared}
-			type={column.type === "date" ? "date" : "text"}
+			type="text"
 			inputMode={numeric ? "decimal" : undefined}
 			onChange={(event) => {
 				setValue(event.target.value);
@@ -608,7 +607,7 @@ export function TableGrid({
 		setEditing({
 			rowId: row.id,
 			columnId: column.id,
-			initial: typed !== undefined && column.type !== "date" ? typed : current,
+			initial: typed ?? current,
 		});
 	};
 
@@ -984,9 +983,43 @@ export function TableGrid({
 					column.type === "relation"
 						? (projectTables.find((file) => file.id === column.target)?.path ?? "Relation")
 						: typeLabel(column.type),
-				submenu: [
-					...TYPES.filter(({ type }) => type !== "relation").map(
-					({ type, label, icon: Icon }) => ({
+				submenu: TYPES.map(({ type, label, icon: Icon }): DropdownItem => {
+					if (type === "relation") {
+						const current =
+							column.type === "relation" && column.target
+								? targetPath(column.target).split("/").at(-1)
+								: undefined;
+						return {
+							label: "Relation to a table",
+							icon: <Icon />,
+							description: current,
+							submenu:
+								projectTables.length > 0
+									? projectTables.map((file) => {
+											const active =
+												column.type === "relation" && column.target === file.id;
+											return {
+												label: file.id === fileId ? `${file.path} (this table)` : file.path,
+												icon: <Sheet />,
+												active,
+												onClick: () => {
+													if (!active) {
+														onOperations([
+															{
+																op: "update_column",
+																column: column.id,
+																type: "relation",
+																target: file.id,
+															},
+														]);
+													}
+												},
+											};
+										})
+									: [{ sectionLabel: "No table in this project yet" }],
+						};
+					}
+					return {
 						label,
 						icon: <Icon />,
 						active: column.type === type,
@@ -995,34 +1028,8 @@ export function TableGrid({
 								onOperations([{ op: "update_column", column: column.id, type }]);
 							}
 						},
-					}),
-				),
-				...(projectTables.length > 0
-					? [
-							{ sectionLabel: "Relation to a table" },
-							...projectTables.map((file) => {
-								const active = column.type === "relation" && column.target === file.id;
-								return {
-									label: file.id === fileId ? `${file.path} (this table)` : file.path,
-									icon: <Network />,
-									active,
-									onClick: () => {
-										if (!active) {
-											onOperations([
-												{
-													op: "update_column",
-													column: column.id,
-													type: "relation",
-													target: file.id,
-												},
-											]);
-										}
-									},
-								};
-							}),
-						]
-					: []),
-				],
+					};
+				}),
 			},
 			{ separator: true },
 			{
@@ -1458,6 +1465,27 @@ export function TableGrid({
 															}}
 															onOpenFile={onOpenFile}
 															onClose={closeRelationEditor}
+														/>
+													</>
+												) : isEditing && column.type === "date" ? (
+													<>
+														<CellDisplay
+															value={row.cells[column.id]}
+															column={column}
+															canToggle={false}
+															onToggle={() => undefined}
+															targets={targets}
+															onRemoveRef={() => undefined}
+															canOpen={false}
+														/>
+														<DateCellEditor
+															initial={editing.initial}
+															label={column.name}
+															onCommit={commitEdit}
+															onCancel={() => {
+																setEditing(null);
+																focusGrid();
+															}}
 														/>
 													</>
 												) : isEditing ? (

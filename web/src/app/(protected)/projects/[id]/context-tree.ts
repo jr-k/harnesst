@@ -27,6 +27,28 @@ export const ancestorPaths = (path: string): string[] => {
 export const isWithin = (path: string, folder: string) =>
 	path === folder || path.startsWith(`${folder}/`);
 
+export type ContextDragItem =
+	| { kind: "file"; file: ProjectContextFileSummary }
+	| { kind: "folder"; folder: ContextTreeFolder };
+
+export const dragItemPath = (item: ContextDragItem) =>
+	item.kind === "file" ? item.file.path : item.folder.path;
+
+/** Where `item` lands once dropped in `parent` ("" for the root). */
+export const movedPath = (item: ContextDragItem, parent: string) => {
+	const name = basename(dragItemPath(item));
+	return parent ? `${parent}/${name}` : name;
+};
+
+/** A drop that changes nothing, or puts a folder inside itself, is refused. */
+export const canDropInto = (item: ContextDragItem, parent: string) => {
+	const path = dragItemPath(item);
+	return (
+		dirname(path) !== parent &&
+		!(item.kind === "folder" && isWithin(parent, path))
+	);
+};
+
 /** Folders come from explicit rows and from the directories of file paths. */
 export function buildContextTree(
 	files: ProjectContextFileSummary[],

@@ -144,7 +144,11 @@ export type ConversationBodyProps = {
   resumeInFlight: boolean;
   hitlToolNames: Set<string> | null;
   decisions: Partial<Record<string, HitlDecision>>;
-  recordDecision: (toolCallId: string, decision: HitlDecision) => void;
+  recordDecision: (
+    toolCallId: string,
+    decision: HitlDecision,
+    message?: string,
+  ) => void;
   /** Interrupts raised inside subagents (`stream.interrupts` minus the root
    *  one); each card claims its own and approves it itself. */
   nestedInterrupts: Interrupt[];
@@ -1106,7 +1110,11 @@ type ChainProps = {
   isInterrupted: boolean;
   hitlToolNames: Set<string> | null;
   decisions: Partial<Record<string, HitlDecision>>;
-  recordDecision: (toolCallId: string, decision: HitlDecision) => void;
+  recordDecision: (
+    toolCallId: string,
+    decision: HitlDecision,
+    message?: string,
+  ) => void;
   nestedInterrupts: Interrupt[];
   elicitation: Interrupt | null;
   elicitedCallId: string | null;
@@ -1245,8 +1253,8 @@ const Chain = ({
                   ? {
                       decided: decisions[tc.id],
                       disabled: modelUnavailable,
-                      onDecide: (decision) => {
-                        recordDecision(tc.id, decision);
+                      onDecide: (decision, message) => {
+                        recordDecision(tc.id, decision, message);
                       },
                     }
                   : undefined

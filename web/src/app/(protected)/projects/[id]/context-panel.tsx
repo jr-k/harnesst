@@ -2,6 +2,7 @@
 
 import {
 	type CSSProperties,
+	type DragEvent,
 	type ReactNode,
 	useEffect,
 	useMemo,
@@ -78,12 +79,16 @@ import {
 	availableFilePath,
 	basename,
 	buildContextTree,
+	canDropInto,
+	type ContextDragItem,
 	type ContextTreeFolder,
 	contextFolderPaths,
 	countContextFolder,
 	dirname,
+	dragItemPath,
 	filterContextTree,
 	isWithin,
+	movedPath,
 } from "./context-tree";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
 import {
@@ -194,6 +199,11 @@ function clampSidebarWidth(width: number, containerWidth: number): number {
 	);
 }
 
+const EXPAND_DELAY_MS = 600;
+
+const dropTargetClass =
+	"rounded-[8px] bg-brand/[0.09] ring-1 ring-inset ring-brand/45 dark:bg-panel-terminal/10 dark:ring-panel-terminal/45";
+
 export function ContextTreeView({
 	root,
 	selectedId,
@@ -207,6 +217,8 @@ export function ContextTreeView({
 	onMoveFolder,
 	onDeleteFolder,
 	onColorFolder,
+	onDrop,
+	onExpand,
 }: {
 	root: ContextTreeFolder;
 	selectedId: string | null;
@@ -221,10 +233,88 @@ export function ContextTreeView({
 	onMoveFolder: (folder: ContextTreeFolder) => void;
 	onDeleteFolder: (folder: ContextTreeFolder) => void;
 	onColorFolder: (folder: ContextTreeFolder, color: string | null) => void;
+	/** Moves a dragged file or folder into `parent` ("" for the root). */
+	onDrop?: (item: ContextDragItem, parent: string) => void;
+	/** Opens a closed folder hovered for a moment during a drag. */
+	onExpand?: (path: string) => void;
 }) {
 	const indent = (depth: number) => ({ paddingLeft: `${depth * 12 + 4}px` });
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
 		useFolderColorPicker<string>();
+	const canDrag = canManage && onDrop !== undefined;
+	const [dragging, setDragging] = useState<ContextDragItem | null>(null);
+	// The folder the dragged item would land in; "" is the root.
+	const [over, setOver] = useState<string | null>(null);
+
+	const expandRef = useRef(onExpand);
+	useEffect(() => {
+		expandRef.current = onExpand;
+	});
+	const expandable = over !== null && over !== "" && collapsed.has(over);
+	useEffect(() => {
+		if (!expandable) return;
+		const timer = window.setTimeout(() => {
+			expandRef.current?.(over);
+		}, EXPAND_DELAY_MS);
+		return () => {
+			window.clearTimeout(timer);
+		};
+	}, [expandable, over]);
+
+	const endDrag = () => {
+		setDragging(null);
+		setOver(null);
+	};
+
+	const dragProps = (item: ContextDragItem) =>
+		canDrag
+			? {
+					draggable: true,
+					onDragStart: (event: DragEvent<HTMLElement>) => {
+						event.stopPropagation();
+						event.dataTransfer.effectAllowed = "move";
+						event.dataTransfer.setData("text/plain", dragItemPath(item));
+						// After the browser took its snapshot, so the image is not dimmed.
+						requestAnimationFrame(() => {
+							setDragging(item);
+						});
+					},
+					onDragEnd: endDrag,
+				}
+			: {};
+
+	/** Rows nested in a folder bubble up to it, so a file drops beside itself. */
+	const dropProps = (parent: string) =>
+		canDrag && dragging
+			? {
+					onDragOver: (event: DragEvent<HTMLElement>) => {
+						event.stopPropagation();
+						if (!canDropInto(dragging, parent)) {
+							setOver(null);
+							return;
+						}
+						event.preventDefault();
+						event.dataTransfer.dropEffect = "move";
+						setOver(parent);
+					},
+					onDragLeave: (event: DragEvent<HTMLElement>) => {
+						if (event.currentTarget.contains(event.relatedTarget as Node | null)) {
+							return;
+						}
+						setOver((current) => (current === parent ? null : current));
+					},
+					onDrop: (event: DragEvent<HTMLElement>) => {
+						event.preventDefault();
+						event.stopPropagation();
+						const item = dragging;
+						endDrag();
+						if (canDropInto(item, parent)) onDrop?.(item, parent);
+					},
+				}
+			: {};
+
+	const isDragged = (path: string) =>
+		dragging !== null && dragItemPath(dragging) === path;
 
 	const renderFolder = (folder: ContextTreeFolder, depth: number) => {
 		const isOpen = !collapsed.has(folder.path);
@@ -234,6 +324,13 @@ export function ContextTreeView({
 				role="treeitem"
 				aria-expanded={isOpen}
 				aria-selected={false}
+				{...dropProps(folder.path)}
+				className={cn(
+					over === folder.path && dropTargetClass,
+					dragging?.kind === "folder" &&
+						isDragged(folder.path) &&
+						"opacity-40",
+				)}
 			>
 				<FolderColorPopover
 					open={coloring === folder.path}
@@ -246,6 +343,7 @@ export function ContextTreeView({
 					}}
 				>
 					<div
+						{...dragProps({ kind: "folder", folder })}
 						className="group flex h-8 items-center rounded-[8px] pr-1 transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 						style={indent(depth)}
 					>
@@ -355,7 +453,13 @@ export function ContextTreeView({
 			const isTable = file.kind === "table";
 			const Icon = isTodo ? ListChecks : isTable ? Sheet : FileText;
 			return (
-				<li key={file.id} role="treeitem" aria-selected={selectedId === file.id}>
+				<li
+					key={file.id}
+					role="treeitem"
+					aria-selected={selectedId === file.id}
+					{...dragProps({ kind: "file", file })}
+					className={cn(isDragged(file.path) && "opacity-40")}
+				>
 					<button
 						type="button"
 						title={file.path}
@@ -403,9 +507,14 @@ export function ContextTreeView({
 	];
 
 	return (
-		<ul role="tree" aria-label="Context files" className="space-y-px">
-			{renderChildren(root, 0)}
-		</ul>
+		<div
+			{...dropProps("")}
+			className={cn("min-h-full flex-1 pb-6", over === "" && dropTargetClass)}
+		>
+			<ul role="tree" aria-label="Context files" className="space-y-px">
+				{renderChildren(root, 0)}
+			</ul>
+		</div>
 	);
 }
 
@@ -431,6 +540,7 @@ export function ContextPanel({
 	const deleteTodoItem = useProjectsStore((state) => state.deleteTodoItem);
 	const applyTableOps = useProjectsStore((state) => state.applyTableOperations);
 	const deleteFolder = useProjectsStore((state) => state.deleteContextFolder);
+	const moveFolder = useProjectsStore((state) => state.moveContextFolder);
 	const setFolderColor = useProjectsStore((state) => state.setContextFolderColor);
 	const refreshDetail = useProjectsStore(
 		(state) => state.refreshProjectDetail,
@@ -1118,6 +1228,47 @@ export function ContextPanel({
 		}
 	};
 
+	const moveEntry = async (item: ContextDragItem, parent: string) => {
+		const from = dragItemPath(item);
+		const to = movedPath(item, parent);
+		if (dirty && loaded !== null && isWithin(loaded.path, from)) {
+			toast.error("Save or discard your changes before moving this file.");
+			return;
+		}
+		try {
+			if (item.kind === "file") {
+				const file = await updateFile(item.file.id, {
+					path: to,
+					revision: item.file.revision,
+				});
+				if (loaded?.id === file.id) {
+					setLoaded(file);
+					setPath(file.path);
+				}
+			} else {
+				await moveFolder(detail.id, from, to);
+				const remap = (paths: Set<string>) =>
+					new Set(
+						[...paths].map((entry) =>
+							isWithin(entry, from) ? to + entry.slice(from.length) : entry,
+						),
+					);
+				setCollapsed(remap);
+				setFilterCollapsed(remap);
+			}
+			reveal(parent);
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(
+					error,
+					item.kind === "file"
+						? "The file could not be moved."
+						: "The folder could not be moved.",
+				),
+			);
+		}
+	};
+
 	const refresh = async () => {
 		if (refreshing) return;
 		setRefreshing(true);
@@ -1394,6 +1545,17 @@ export function ContextPanel({
 					toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
 				});
 			}}
+			onDrop={(item, parent) => {
+				void moveEntry(item, parent);
+			}}
+			onExpand={(folderPath) => {
+				setShownCollapsed((current) => {
+					if (!current.has(folderPath)) return current;
+					const next = new Set(current);
+					next.delete(folderPath);
+					return next;
+				});
+			}}
 		/>
 	);
 
@@ -1477,7 +1639,7 @@ export function ContextPanel({
 						{filesActions}
 					</div>
 					{filterBar && <div className="px-2.5">{filterBar}</div>}
-					<div className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4">
+					<div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2.5">
 						{filesTree}
 					</div>
 					<div
