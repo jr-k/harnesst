@@ -21,6 +21,7 @@ import {
 	Link2,
 	type LucideIcon,
 	MoreHorizontal,
+	Network,
 	Pencil,
 	Plus,
 	Sheet,
@@ -33,6 +34,7 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu, type DropdownItem } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import type {
+	ProjectContextLink,
 	ProjectTable,
 	ProjectTableCellValue,
 	ProjectTableColumn,
@@ -44,9 +46,15 @@ import {
 	MAX_TABLE_COLUMNS,
 	newTableId,
 	parseTsv,
+	relationRefs,
 	toHtmlTable,
 	toTsv,
 } from "./context-table-ops";
+import {
+	RelationEditor,
+	RelationPill,
+	type RelationTargets,
+} from "./context-table-relations";
 
 const TYPES: { type: ProjectTableColumnType; label: string; icon: LucideIcon }[] = [
 	{ type: "text", label: "Text", icon: Type },
@@ -54,6 +62,7 @@ const TYPES: { type: ProjectTableColumnType; label: string; icon: LucideIcon }[]
 	{ type: "date", label: "Date", icon: Calendar },
 	{ type: "checkbox", label: "Checkbox", icon: SquareCheck },
 	{ type: "url", label: "Link", icon: Link2 },
+	{ type: "relation", label: "Relation", icon: Network },
 ];
 
 const typeIcon = (type: ProjectTableColumnType) =>
@@ -189,12 +198,41 @@ function CellDisplay({
 	column,
 	canToggle,
 	onToggle,
+	targets,
+	onRemoveRef,
 }: {
 	value: ProjectTableCellValue | undefined;
 	column: ProjectTableColumn;
 	canToggle: boolean;
 	onToggle: () => void;
+	targets: RelationTargets;
+	onRemoveRef: (ref: string) => void;
 }) {
+	if (column.type === "relation") {
+		const refs = relationRefs(value);
+		if (refs.length === 0) return null;
+		return (
+			<span
+				title="Cmd or Ctrl + click a link to open its file"
+				className="flex max-w-[300px] items-center gap-1 overflow-hidden"
+			>
+				{refs.map((ref) => (
+					<RelationPill
+						key={ref}
+						reference={ref}
+						link={targets[ref] as ProjectContextLink | undefined}
+						onRemove={
+							canToggle
+								? () => {
+										onRemoveRef(ref);
+									}
+								: undefined
+						}
+					/>
+				))}
+			</span>
+		);
+	}
 	if (column.type === "checkbox") {
 		const checked = value === true;
 		return (
@@ -246,11 +284,21 @@ export function TableGrid({
 	table,
 	canManage,
 	onOperations,
+	projectId,
+	fileId,
+	relationTargets,
+	onOpenFile,
 }: {
 	table: ProjectTable;
 	canManage: boolean;
 	/** Applies the edit; the parent reports a rejected one. */
 	onOperations: (operations: ProjectTableOperation[]) => void;
+	projectId: string;
+	/** Null for a table not saved yet. */
+	fileId: string | null;
+	/** What the relation cells point to, from the server. */
+	relationTargets: RelationTargets;
+	onOpenFile?: (fileId: string) => void;
 }) {
 	const confirm = useConfirmDialog();
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -258,6 +306,9 @@ export function TableGrid({
 	const [rawExtent, setExtent] = useState<Pos | null>(null);
 	const [editing, setEditing] = useState<Editing | null>(null);
 	const [renaming, setRenaming] = useState<string | null>(null);
+	// Links picked in the editor, shown until the server's answer names them.
+	const [picked, setPicked] = useState<RelationTargets>({});
+	const targets: RelationTargets = { ...picked, ...relationTargets };
 	const selecting = useRef(false);
 
 	const { columns, rows } = table;
@@ -312,7 +363,8 @@ export function TableGrid({
 		const row = rows[pos.row];
 		const column = columns[pos.col];
 		if (!row || !column || column.type === "checkbox") return;
-		const current = cellText(row.cells[column.id], column);
+		const current =
+			column.type === "relation" ? "" : cellText(row.cells[column.id], column);
 		setEditing({
 			rowId: row.id,
 			columnId: column.id,
@@ -351,6 +403,21 @@ export function TableGrid({
 		if (move) moveBy(move);
 	};
 
+	const setRelation = (rowId: string, columnId: string, refs: string[]) => {
+		onOperations([
+			{
+				op: "update_cells",
+				updates: [{ rowId, column: columnId, value: refs.length > 0 ? refs : null }],
+			},
+		]);
+	};
+
+	const closeRelationEditor = (move: Move | null) => {
+		setEditing(null);
+		focusGrid();
+		if (move) moveBy(move);
+	};
+
 	/** Sets every checkbox of `area` to the opposite of the one at `pos`. */
 	const toggleCheckboxes = (pos: Pos, area: Range = rangeOf(pos, pos)) => {
 		if (!canManage) return;
@@ -376,21 +443,28 @@ export function TableGrid({
 		if (updates.length > 0) onOperations([{ op: "update_cells", updates }]);
 	};
 
-	const selectedGrid = (): string[][] =>
+	/** Plain text keeps relation references, so pasting them back works;
+	 * labels are what another app shows. */
+	const selectedGrid = (labels = false): string[][] =>
 		range
 			? rows.slice(range.top, range.bottom + 1).map((row) =>
-					columns
-						.slice(range.left, range.right + 1)
-						.map((column) => cellText(row.cells[column.id], column)),
+					columns.slice(range.left, range.right + 1).map((column) => {
+						const value = row.cells[column.id];
+						if (labels && column.type === "relation") {
+							return relationRefs(value)
+								.map((ref) => targets[ref]?.label ?? ref)
+								.join(", ");
+						}
+						return cellText(value, column);
+					}),
 				)
 			: [];
 
 	const onCopy = (event: ClipboardEvent<HTMLDivElement>) => {
 		if (editing || renaming || !range) return;
 		event.preventDefault();
-		const grid = selectedGrid();
-		event.clipboardData.setData("text/plain", toTsv(grid));
-		event.clipboardData.setData("text/html", toHtmlTable(grid));
+		event.clipboardData.setData("text/plain", toTsv(selectedGrid()));
+		event.clipboardData.setData("text/html", toHtmlTable(selectedGrid(true)));
 	};
 
 	const onCut = (event: ClipboardEvent<HTMLDivElement>) => {
@@ -529,6 +603,17 @@ export function TableGrid({
 			event.preventDefault();
 			window.open(value, "_blank", "noopener,noreferrer");
 			return;
+		}
+		if (isMod(event) && column?.type === "relation" && onOpenFile) {
+			const ref = (event.target as HTMLElement)
+				.closest("[data-ref]")
+				?.getAttribute("data-ref");
+			const file = ref ? targets[ref]?.file : null;
+			if (file && !targets[ref ?? ""]?.missing) {
+				event.preventDefault();
+				onOpenFile(file);
+				return;
+			}
 		}
 		event.preventDefault();
 		focusGrid();
@@ -964,7 +1049,34 @@ export function TableGrid({
 													"shadow-[inset_0_0_0_2px_var(--color-border-hover)] group-focus-within/grid:shadow-[inset_0_0_0_2px_var(--color-brand)]",
 											)}
 										>
-											{isEditing ? (
+											{isEditing && column.type === "relation" ? (
+												<>
+													<CellDisplay
+														value={row.cells[column.id]}
+														column={column}
+														canToggle={false}
+														onToggle={() => undefined}
+														targets={targets}
+														onRemoveRef={() => undefined}
+													/>
+													<RelationEditor
+														projectId={projectId}
+														refs={relationRefs(row.cells[column.id])}
+														targets={targets}
+														initialQuery={editing.initial}
+														excludeRef={fileId ? `row:${fileId}:${row.id}` : null}
+														columnName={column.name}
+														onChange={(refs, link) => {
+															if (link) {
+																setPicked((current) => ({ ...current, [link.ref]: link }));
+															}
+															setRelation(row.id, column.id, refs);
+														}}
+														onOpenFile={onOpenFile}
+														onClose={closeRelationEditor}
+													/>
+												</>
+											) : isEditing ? (
 												<CellEditor
 													column={column}
 													initial={editing.initial}
@@ -982,6 +1094,16 @@ export function TableGrid({
 													onToggle={() => {
 														select({ row: rowIndex, col: colIndex });
 														toggleCheckboxes({ row: rowIndex, col: colIndex });
+													}}
+													targets={targets}
+													onRemoveRef={(ref) => {
+														setRelation(
+															row.id,
+															column.id,
+															relationRefs(row.cells[column.id]).filter(
+																(entry) => entry !== ref,
+															),
+														);
 													}}
 												/>
 											)}

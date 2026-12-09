@@ -1601,6 +1601,12 @@ export function ContextPanel({
 										table={shownTable}
 										canManage={detail.canManage}
 										onOperations={changeTable}
+										projectId={detail.id}
+										fileId={loaded?.id ?? null}
+										relationTargets={loaded?.relationTargets ?? {}}
+										onOpenFile={(fileId) => {
+											void choose(fileId);
+										}}
 									/>
 								) : mode === "preview" ? (
 									<MarkdownPreview

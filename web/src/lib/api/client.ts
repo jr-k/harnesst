@@ -28,12 +28,19 @@ export const api = axios.create({
 /**
  * Keys whose *values* are passed through untouched in both directions: they
  * hold protocol-shaped JSON (the agent `tools` map, MCP tool `arguments`,
- * Slack app `manifest`, project table row `cells` keyed by column id) whose key
+ * Slack app `manifest`, project table row `cells` keyed by column id and
+ * `relationTargets` keyed by reference) whose key
  * spelling is part of the data, not our API contract.
  * Bodies that are protocol-shaped end to end do not use this client at all —
  * see `lib/api/protocol.ts`.
  */
-const PRESERVE_KEYS_FIELDS = ["tools", "arguments", "manifest", "cells"];
+const PRESERVE_KEYS_FIELDS = [
+	"tools",
+	"arguments",
+	"manifest",
+	"cells",
+	"relationTargets",
+];
 
 // Recursively transform keys to snake_case while preserving specified fields
 function snakecaseKeysWithExclusions(

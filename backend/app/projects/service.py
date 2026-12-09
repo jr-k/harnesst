@@ -20,7 +20,7 @@ from app.exceptions import (
     PermissionDeniedError,
     StaleRevisionError,
 )
-from app.projects import tables, todos
+from app.projects import links, tables, todos
 from app.projects.models import (
     ProjectContextFileDB,
     ProjectContextFileKind,
@@ -43,6 +43,7 @@ from app.projects.schemas import (
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
+    ProjectContextLink,
     ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
@@ -302,6 +303,22 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         return ProjectContextFileResponse.model_validate(
             row, update=cls._context_fields(row)
         )
+
+    async def _link_catalog(self, project_id: UUID) -> dict[str, ProjectContextLink]:
+        return links.build_catalog(await self.repository.list_context_files(project_id))
+
+    async def _file_response(
+        self,
+        row: ProjectContextFileDB,
+        catalog: dict[str, ProjectContextLink] | None = None,
+    ) -> ProjectContextFileResponse:
+        response = self._context_response(row)
+        refs = links.table_refs(response.table) if response.table else []
+        if refs:
+            if catalog is None:
+                catalog = await self._link_catalog(row.project_id)
+            response.relation_targets = links.resolve(refs, catalog)
+        return response
 
     async def _tree_response(
         self, project: ProjectResponse, user: UserDB
@@ -578,7 +595,13 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         project = await self.get_visible(row.project_id, user)
         if project.id != row.project_id:
             raise NotFoundError("Project context file not found")
-        return self._context_response(row)
+        return await self._file_response(row)
+
+    async def search_context_links(
+        self, project_id: UUID, query: str, limit: int, user: UserDB
+    ) -> builtins.list[ProjectContextLink]:
+        project = await self.get_visible(project_id, user)
+        return links.search(await self._link_catalog(project.id), query, limit)
 
     @staticmethod
     def _ensure_file_size(content: str) -> None:
@@ -675,9 +698,12 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         elif data.kind == ProjectContextFileKind.table:
             if data.content:
                 raise DomainValidationError("A table takes `table`, not `content`")
-            table = tables.build_table(data.table)
+            catalog = await self._link_catalog(project.id)
+            table = tables.build_table(data.table, refs=catalog)
             table_data = tables.dump_table(table)
-            content = tables.render_markdown(path, table)
+            content = tables.render_markdown(
+                path, table, links.resolve(links.table_refs(table), catalog)
+            )
         else:
             content = data.content
         self._ensure_file_size(content)
@@ -697,7 +723,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 "A project context file already uses this path"
             ) from exc
         await self._stage_events()
-        return self._context_response(row)
+        return await self._file_response(row, catalog)
 
     async def update_context_file(
         self,
@@ -714,6 +740,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         path = _validate_context_path(data.path)
         todo_items: builtins.list[dict[str, Any]] | None = None
         table_data: dict[str, Any] | None = None
+        catalog: dict[str, ProjectContextLink] | None = None
         if row.kind != ProjectContextFileKind.todo and data.todo_items is not None:
             raise DomainValidationError("Only a todo list takes `todo_items`")
         if row.kind != ProjectContextFileKind.table and data.table is not None:
@@ -731,13 +758,17 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         elif row.kind == ProjectContextFileKind.table:
             if data.content is not None:
                 raise DomainValidationError("A table takes `table`, not `content`")
+            catalog = await self._link_catalog(project.id)
             table = (
-                tables.build_table(data.table)
+                tables.build_table(data.table, refs=catalog)
                 if data.table is not None
                 else tables.parse_table(row.table_data)
             )
             table_data = tables.dump_table(table)
-            content = tables.render_markdown(path, table)
+            catalog = links.with_table(catalog, row.id, path, table)
+            content = tables.render_markdown(
+                path, table, links.resolve(links.table_refs(table), catalog)
+            )
         else:
             content = data.content if data.content is not None else row.content
         self._ensure_file_size(content)
@@ -765,7 +796,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 "A project context file already uses this path"
             ) from exc
         await self._stage_events()
-        return self._context_response(row)
+        return await self._file_response(row, catalog)
 
     async def delete_context_file(
         self, file_id: UUID, revision: int, user: UserDB
@@ -856,11 +887,15 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         project, row = await self._lock_context_file(file_id, user)
         if row.kind != ProjectContextFileKind.table:
             raise DomainValidationError("This context file is not a table")
+        catalog = await self._link_catalog(project.id)
         table = tables.apply_operations(
-            tables.parse_table(row.table_data), data.operations
+            tables.parse_table(row.table_data), data.operations, refs=catalog
         )
         table_data = tables.dump_table(table)
-        content = tables.render_markdown(row.path, table)
+        catalog = links.with_table(catalog, row.id, row.path, table)
+        content = tables.render_markdown(
+            row.path, table, links.resolve(links.table_refs(table), catalog)
+        )
         self._ensure_file_size(content)
         await self._ensure_aggregate_size(
             project.id,
@@ -873,7 +908,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             row, path=row.path, content=content, table_data=table_data
         )
         await self._stage_events()
-        return self._context_response(row)
+        return await self._file_response(row, catalog)
 
     async def list_context_folders(
         self, project_id: UUID, user: UserDB

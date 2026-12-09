@@ -563,7 +563,8 @@ def register_management_tools(mcp: MCPServer) -> None:
 
         A todo list also returns `todo_items`, each with the `id` the todo
         item tools take. A table also returns `table`: its `columns` (`id`,
-        `name`, `type`) and `rows` (`id`, `cells` keyed by column id).
+        `name`, `type`) and `rows` (`id`, `cells` keyed by column id), and
+        `relation_targets`: what its relation cells point to, by reference.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -586,7 +587,7 @@ def register_management_tools(mcp: MCPServer) -> None:
         to `table` with an optional `table`: `{columns: [{name, type}], rows:
         [{cells: {<column name or id>: value}}]}`, a spreadsheet the user edits.
         A column `type` is `text` (default), `number`, `date` (`YYYY-MM-DD`),
-        `checkbox` or `url`.
+        `checkbox`, `url` or `relation` (see `edit_project_table`).
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -696,7 +697,8 @@ def register_management_tools(mcp: MCPServer) -> None:
         nothing, to its latest version (no revision needed):
 
         - `add_column` `{name, type, before_column?}`; `type` is `text`
-          (default), `number`, `date` (`YYYY-MM-DD`), `checkbox` or `url`
+          (default), `number`, `date` (`YYYY-MM-DD`), `checkbox`, `url` or
+          `relation`
         - `update_column` `{column, name?, type?}`: a new type converts every
           cell, or fails naming one that does not fit
         - `move_column` `{column, before_column?}`, `delete_column` `{column}`
@@ -706,12 +708,33 @@ def register_management_tools(mcp: MCPServer) -> None:
         - `move_row` `{row_id, before_row_id?}`, `delete_rows` `{row_ids}`
 
         A column is named by its id or its name. Without `before_*` an item
-        goes last. Returns the updated table.
+        goes last. A `relation` cell is a list of references to things in the
+        same project: `file:<file id>` (a Markdown file, todo list or table),
+        `todo:<file id>:<item id>` (a todo item), `row:<file id>:<row id>` (a
+        table row). `search_project_context_links` finds them. Returns the
+        updated table.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).apply_table_operations(
                     file_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def search_project_context_links(
+        project_id: UUID, ctx: Context, query: str = "", limit: int = 20
+    ) -> list[dict[str, Any]]:
+        """Find what a table `relation` cell can point to in a visible project:
+        context files, todo items and table rows whose label or file path
+        contains `query` (all of them, files first, when empty). Each result
+        has the `ref` to put in the cell, its `kind` and `label`, and `detail`,
+        the file a todo item or row belongs to. `limit` is at most 50.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).search_context_links(
+                    project_id, query, limit, user
                 )
             )
 

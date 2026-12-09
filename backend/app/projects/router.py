@@ -16,6 +16,7 @@ from app.projects.schemas import (
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
+    ProjectContextLink,
     ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
@@ -264,6 +265,20 @@ async def list_project_context_files(
     service: ProjectService = Depends(get_project_service),
 ) -> list[ProjectContextFileSummary]:
     return await service.list_context_files(project_id, user)
+
+
+@router.get(
+    "/{project_id}/context-links",
+    response_model=list[ProjectContextLink],
+)
+async def search_project_context_links(
+    project_id: UUID,
+    query: str = Query(default="", max_length=255),
+    limit: int = Query(default=20, ge=1, le=50),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> list[ProjectContextLink]:
+    return await service.search_context_links(project_id, query, limit, user)
 
 
 @router.post(

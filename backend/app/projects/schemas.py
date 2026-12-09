@@ -134,10 +134,36 @@ class ProjectTableColumnType(StrEnum):
     date = "date"
     checkbox = "checkbox"
     url = "url"
+    # A list of references to context files, todo items or table rows of the
+    # same project: `file:<file id>`, `todo:<file id>:<item id>`,
+    # `row:<file id>:<row id>`.
+    relation = "relation"
 
 
 # `bool` before the numbers: the union keeps the JSON type it was given.
-ProjectTableCellValue = bool | int | float | str | None
+ProjectTableCellValue = bool | int | float | str | list[str] | None
+
+
+class ProjectContextLinkKind(StrEnum):
+    markdown = "markdown"
+    todo = "todo"
+    table = "table"
+    todo_item = "todo_item"
+    table_row = "table_row"
+
+
+class ProjectContextLink(SQLModel):
+    """Something a relation cell can point to. Single-word fields: the client
+    keeps `relation_targets` as is, keys included."""
+
+    ref: str
+    kind: ProjectContextLinkKind
+    label: str
+    # The file it lives in, for a todo item or a table row.
+    detail: str | None = None
+    file: UUID | None = None
+    # The reference no longer resolves (deleted file, item or row).
+    missing: bool = False
 
 
 class ProjectTableColumn(SQLModel):
@@ -297,6 +323,8 @@ class ProjectContextFileResponse(ProjectContextFileSummary):
     content: str
     todo_items: list[ProjectTodoItem] = Field(default_factory=list)
     table: ProjectTable | None = None
+    # What the relation cells of a table point to, by reference.
+    relation_targets: dict[str, ProjectContextLink] = Field(default_factory=dict)
 
 
 class ProjectContextFolderCreate(SQLModel):

@@ -102,6 +102,8 @@ export interface ProjectContextFile extends ProjectContextFileSummary {
 	content: string;
 	todoItems: ProjectTodoItem[];
 	table: ProjectTable | null;
+	/** What the relation cells point to, keyed by reference. */
+	relationTargets: Record<string, ProjectContextLink>;
 }
 
 export type ProjectTableColumnType =
@@ -109,9 +111,29 @@ export type ProjectTableColumnType =
 	| "number"
 	| "date"
 	| "checkbox"
-	| "url";
+	| "url"
+	| "relation";
 
-export type ProjectTableCellValue = string | number | boolean | null;
+/** A relation cell holds references: `file:<file id>`,
+ * `todo:<file id>:<item id>` or `row:<file id>:<row id>`. */
+export type ProjectTableCellValue = string | number | boolean | string[] | null;
+
+export type ProjectContextLinkKind =
+	| "markdown"
+	| "todo"
+	| "table"
+	| "todo_item"
+	| "table_row";
+
+export interface ProjectContextLink {
+	ref: string;
+	kind: ProjectContextLinkKind;
+	label: string;
+	/** The file a todo item or table row belongs to. */
+	detail: string | null;
+	file: string | null;
+	missing: boolean;
+}
 
 export interface ProjectTableColumn {
 	id: string;

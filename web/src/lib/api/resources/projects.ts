@@ -8,6 +8,7 @@ import type {
 	ProjectContextFileSummary,
 	ProjectContextFileUpdate,
 	ProjectContextFolder,
+	ProjectContextLink,
 	ProjectDetail,
 	ProjectFolder,
 	ProjectFolderCreate,
@@ -109,6 +110,18 @@ export async function createProjectContextFile(
 	const response = await api.post<ProjectContextFile>(
 		`/projects/${projectId}/context-files`,
 		payload,
+	);
+	return response.data;
+}
+
+export async function searchProjectContextLinks(
+	projectId: string,
+	query: string,
+	signal?: AbortSignal,
+): Promise<ProjectContextLink[]> {
+	const response = await api.get<ProjectContextLink[]>(
+		`/projects/${projectId}/context-links`,
+		{ params: { query, limit: 30 }, signal },
 	);
 	return response.data;
 }

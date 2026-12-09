@@ -15,6 +15,9 @@ import type {
 export const MAX_TABLE_COLUMNS = 50;
 export const MAX_TABLE_ROWS = 5_000;
 const MAX_CELL_TEXT = 5_000;
+const MAX_CELL_LINKS = 50;
+const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const RELATION_REF = new RegExp(`^(file:${UUID}|(todo|row):${UUID}:[A-Za-z0-9_-]{1,40})$`);
 
 const TRUE_WORDS = new Set(["true", "yes", "y", "oui", "vrai", "1", "x", "✓", "✔", "checked", "on"]);
 const FALSE_WORDS = new Set(["false", "no", "n", "non", "faux", "0", "unchecked", "off", ""]);
@@ -113,10 +116,39 @@ function checkLength(text: string): string {
 	return text;
 }
 
+/** The references of a relation cell, in order. */
+export function relationRefs(value: ProjectTableCellValue | undefined): string[] {
+	return Array.isArray(value) ? value : [];
+}
+
+function parseRelation(value: string | string[]): string[] | null {
+	const items = Array.isArray(value) ? value : value.split(/[\s,;]+/);
+	const result: string[] = [];
+	for (const item of items) {
+		const ref = item.trim();
+		if (!ref) continue;
+		if (!RELATION_REF.test(ref)) throw new TableError();
+		if (!result.includes(ref)) result.push(ref);
+	}
+	if (result.length > MAX_CELL_LINKS) {
+		throw new TableError(`A relation cell can link at most ${MAX_CELL_LINKS} items`);
+	}
+	return result.length ? result : null;
+}
+
 function coerceValue(
 	value: ProjectTableCellValue,
 	type: ProjectTableColumnType,
 ): ProjectTableCellValue {
+	if (type === "relation") {
+		if (value === null) return null;
+		if (typeof value !== "string" && !Array.isArray(value)) throw new TableError();
+		return parseRelation(value);
+	}
+	if (Array.isArray(value)) {
+		if (type !== "text") throw new TableError();
+		return checkLength(value.join(", ")) || null;
+	}
 	switch (type) {
 		case "text":
 			if (value === null) return null;
@@ -332,6 +364,7 @@ export function cellText(
 ): string {
 	if (column.type === "checkbox") return value === true ? "true" : "false";
 	if (value === null || value === undefined) return "";
+	if (Array.isArray(value)) return value.join(", ");
 	return String(value);
 }
 

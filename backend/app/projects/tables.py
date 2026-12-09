@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Collection, Mapping
 from datetime import date, datetime
 from pathlib import PurePosixPath
 from typing import Any
@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from app.exceptions import DomainValidationError, NotFoundError
 from app.projects.schemas import (
+    ProjectContextLink,
     ProjectTable,
     ProjectTableAddColumn,
     ProjectTableAddRows,
@@ -33,12 +34,15 @@ from app.projects.schemas import (
 MAX_TABLE_COLUMNS = 50
 MAX_TABLE_ROWS = 5_000
 MAX_CELL_TEXT = 5_000
+MAX_CELL_LINKS = 50
 
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 _DAY_FIRST_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$")
 _NUMBER_NOISE = re.compile(r"[\s\u00a0\u202f'€$£]")
 _TRUE = {"true", "yes", "y", "oui", "vrai", "1", "x", "✓", "✔", "checked", "on"}
 _FALSE = {"false", "no", "n", "non", "faux", "0", "unchecked", "off", ""}
+_UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+_REF = re.compile(rf"^(file:{_UUID}|(todo|row):{_UUID}:[A-Za-z0-9_-]{{1,40}})$")
 
 
 class _CellError(ValueError):
@@ -144,9 +148,47 @@ def _check_length(text: str) -> str:
     return text
 
 
+def _parse_relation(
+    value: str | list[str], refs: Collection[str] | None
+) -> list[str] | None:
+    """References as a list or one comma-separated string; `refs`, when
+    given, is every reference that exists in the project."""
+    items = value if isinstance(value, list) else re.split(r"[\s,;]+", value)
+    result: list[str] = []
+    for item in items:
+        ref = item.strip()
+        if not ref:
+            continue
+        if not _REF.match(ref):
+            raise _CellError
+        if refs is not None and ref not in refs:
+            raise DomainValidationError(
+                f'"{ref}" is not a context file, todo item or table row of this project'
+            )
+        if ref not in result:
+            result.append(ref)
+    if len(result) > MAX_CELL_LINKS:
+        raise DomainValidationError(
+            f"A relation cell can link at most {MAX_CELL_LINKS} items"
+        )
+    return result or None
+
+
 def _coerce_value(
-    value: ProjectTableCellValue, type_: ProjectTableColumnType
+    value: ProjectTableCellValue,
+    type_: ProjectTableColumnType,
+    refs: Collection[str] | None = None,
 ) -> ProjectTableCellValue:
+    if type_ == ProjectTableColumnType.relation:
+        if value is None:
+            return None
+        if not isinstance(value, str | list):
+            raise _CellError
+        return _parse_relation(value, refs)
+    if isinstance(value, list):
+        if type_ != ProjectTableColumnType.text:
+            raise _CellError
+        return _check_length(", ".join(value)) or None
     match type_:
         case ProjectTableColumnType.text:
             if value is None:
@@ -201,10 +243,12 @@ def _describe(value: ProjectTableCellValue) -> str:
 
 
 def coerce_cell(
-    value: ProjectTableCellValue, column: ProjectTableColumn
+    value: ProjectTableCellValue,
+    column: ProjectTableColumn,
+    refs: Collection[str] | None = None,
 ) -> ProjectTableCellValue:
     try:
-        return _coerce_value(value, column.type)
+        return _coerce_value(value, column.type, refs)
     except _CellError as exc:
         raise DomainValidationError(
             f'"{_describe(value)}" is not a valid {column.type.value} '
@@ -263,7 +307,9 @@ def _row_index(rows: list[ProjectTableRow], row_id: str) -> int:
 
 
 def _row_cells(
-    columns: list[ProjectTableColumn], cells: dict[str, ProjectTableCellValue]
+    columns: list[ProjectTableColumn],
+    cells: dict[str, ProjectTableCellValue],
+    refs: Collection[str] | None,
 ) -> dict[str, ProjectTableCellValue]:
     result: dict[str, ProjectTableCellValue] = {}
     for ref, value in cells.items():
@@ -272,7 +318,7 @@ def _row_cells(
             raise DomainValidationError(
                 f'The column "{column.name}" is given twice in one row'
             )
-        coerced = coerce_cell(value, column)
+        coerced = coerce_cell(value, column, refs)
         if coerced is not None:
             result[column.id] = coerced
     return result
@@ -282,18 +328,21 @@ def _new_rows(
     columns: list[ProjectTableColumn],
     rows: list[ProjectTableRow],
     data: list[ProjectTableRowWrite],
+    refs: Collection[str] | None,
 ) -> list[ProjectTableRow]:
     taken = {row.id for row in rows}
     return [
         ProjectTableRow(
             id=_take_id(entry.id, taken, "row"),
-            cells=_row_cells(columns, entry.cells),
+            cells=_row_cells(columns, entry.cells, refs),
         )
         for entry in data
     ]
 
 
-def build_table(data: ProjectTableWrite | None) -> ProjectTable:
+def build_table(
+    data: ProjectTableWrite | None, refs: Collection[str] | None = None
+) -> ProjectTable:
     """A whole table from a write: given ids are kept, missing ones made."""
     if data is None:
         return ProjectTable()
@@ -307,7 +356,7 @@ def build_table(data: ProjectTableWrite | None) -> ProjectTable:
                 type=entry.type,
             )
         )
-    table = ProjectTable(columns=columns, rows=_new_rows(columns, [], data.rows))
+    table = ProjectTable(columns=columns, rows=_new_rows(columns, [], data.rows, refs))
     dump_table(table)
     return table
 
@@ -340,7 +389,9 @@ def _add_column(table: ProjectTable, op: ProjectTableAddColumn) -> None:
     table.columns.insert(index, column)
 
 
-def _update_column(table: ProjectTable, op: ProjectTableUpdateColumn) -> None:
+def _update_column(
+    table: ProjectTable, op: ProjectTableUpdateColumn, refs: Collection[str] | None
+) -> None:
     column = table.columns[_column_index(table.columns, op.column)]
     if op.name is not None:
         column.name = _clean_name(op.name, table.columns, column.id)
@@ -351,7 +402,7 @@ def _update_column(table: ProjectTable, op: ProjectTableUpdateColumn) -> None:
         if column.id in row.cells:
             value = row.cells[column.id]
             try:
-                converted[row.id] = _coerce_value(value, op.type)
+                converted[row.id] = _coerce_value(value, op.type, refs)
             except _CellError as exc:
                 raise DomainValidationError(
                     f'The column "{column.name}" cannot become {op.type.value}: '
@@ -384,23 +435,27 @@ def _delete_column(table: ProjectTable, op: ProjectTableDeleteColumn) -> None:
         row.cells.pop(column.id, None)
 
 
-def _add_rows(table: ProjectTable, op: ProjectTableAddRows) -> None:
+def _add_rows(
+    table: ProjectTable, op: ProjectTableAddRows, refs: Collection[str] | None
+) -> None:
     if len(table.rows) + len(op.rows) > MAX_TABLE_ROWS:
         raise DomainValidationError(
             f"A table can contain at most {MAX_TABLE_ROWS:,} rows"
         )
     index = _insert_index(table.rows, op.before_row_id, _row_index)
-    table.rows[index:index] = _new_rows(table.columns, table.rows, op.rows)
+    table.rows[index:index] = _new_rows(table.columns, table.rows, op.rows, refs)
 
 
-def _update_cells(table: ProjectTable, op: ProjectTableUpdateCells) -> None:
+def _update_cells(
+    table: ProjectTable, op: ProjectTableUpdateCells, refs: Collection[str] | None
+) -> None:
     rows = {row.id: row for row in table.rows}
     for cell in op.updates:
         row = rows.get(cell.row_id)
         if row is None:
             raise NotFoundError(f'Row "{cell.row_id}" not found')
         column = table.columns[_column_index(table.columns, cell.column)]
-        value = coerce_cell(cell.value, column)
+        value = coerce_cell(cell.value, column, refs)
         if value is None:
             row.cells.pop(column.id, None)
         else:
@@ -425,25 +480,27 @@ def _delete_rows(table: ProjectTable, op: ProjectTableDeleteRows) -> None:
 
 
 def apply_operations(
-    table: ProjectTable, operations: list[ProjectTableOperation]
+    table: ProjectTable,
+    operations: list[ProjectTableOperation],
+    refs: Collection[str] | None = None,
 ) -> ProjectTable:
     """Applies every operation in order to a copy; any failure leaves the
-    stored table untouched."""
+    stored table untouched. `refs` is what relation cells may point to."""
     result = table.model_copy(deep=True)
     for op in operations:
         match op:
             case ProjectTableAddColumn():
                 _add_column(result, op)
             case ProjectTableUpdateColumn():
-                _update_column(result, op)
+                _update_column(result, op, refs)
             case ProjectTableMoveColumn():
                 _move_column(result, op)
             case ProjectTableDeleteColumn():
                 _delete_column(result, op)
             case ProjectTableAddRows():
-                _add_rows(result, op)
+                _add_rows(result, op, refs)
             case ProjectTableUpdateCells():
-                _update_cells(result, op)
+                _update_cells(result, op, refs)
             case ProjectTableMoveRow():
                 _move_row(result, op)
             case ProjectTableDeleteRows():
@@ -454,11 +511,20 @@ def apply_operations(
 # Rendering
 
 
-def _render_cell(value: ProjectTableCellValue, column: ProjectTableColumn) -> str:
+def _render_cell(
+    value: ProjectTableCellValue,
+    column: ProjectTableColumn,
+    targets: Mapping[str, ProjectContextLink],
+) -> str:
     if column.type == ProjectTableColumnType.checkbox:
         return "yes" if value is True else "no"
     if value is None:
         return ""
+    if isinstance(value, list):
+        return "; ".join(
+            f"{_escape(targets[ref].label if ref in targets else 'Missing')} (`{ref}`)"
+            for ref in value
+        )
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, int | float):
@@ -474,10 +540,15 @@ def _plural(count: int, noun: str) -> str:
     return f"{count} {noun}{'' if count == 1 else 's'}"
 
 
-def render_markdown(path: str, table: ProjectTable) -> str:
+def render_markdown(
+    path: str,
+    table: ProjectTable,
+    targets: Mapping[str, ProjectContextLink] | None = None,
+) -> str:
     """The table as the Markdown the agent reads: its columns (id, name, type),
     then a Markdown table whose first column holds each row's id, for the
-    table tool of the MCP server."""
+    table tool of the MCP server. A relation cell lists each target's label
+    and reference, from `targets`."""
     title = PurePosixPath(path).stem
     lines = [
         f"# {title}",
@@ -505,7 +576,7 @@ def render_markdown(path: str, table: ProjectTable) -> str:
                 [
                     f"`{row.id}`",
                     *(
-                        _render_cell(row.cells.get(column.id), column)
+                        _render_cell(row.cells.get(column.id), column, targets or {})
                         for column in table.columns
                     ),
                 ]
