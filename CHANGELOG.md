@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.45](https://github.com/jr-k/harnesst/compare/v2026.12.44...v2026.12.45) (2026-12-09)
+
+
+### Features
+
+* **projects:** calendar icon on table date cells ([2f991ac](https://github.com/jr-k/harnesst/commit/2f991ac0f01c409b90406af178454b4278a6968b))
+* **projects:** sort and filter table columns ([2f991ac](https://github.com/jr-k/harnesst/commit/2f991ac0f01c409b90406af178454b4278a6968b))
+
 ## [2026.12.44](https://github.com/jr-k/harnesst/compare/v2026.12.43...v2026.12.44) (2026-12-09)
 
 
