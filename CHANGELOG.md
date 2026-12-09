@@ -1,5 +1,16 @@
 # Changelog
 
+## [2026.12.44](https://github.com/jr-k/harnesst/compare/v2026.12.43...v2026.12.44) (2026-12-09)
+
+
+### Features
+
+* **mcp:** arrange_project tool to reorder a project's folders and conversations ([4bbe352](https://github.com/jr-k/harnesst/commit/4bbe3522005c4542b47b0951bf4f57a8c8129448))
+* **projects:** custom date picker in table date cells and nested relation table submenu ([4bbe352](https://github.com/jr-k/harnesst/commit/4bbe3522005c4542b47b0951bf4f57a8c8129448))
+* **projects:** drag and drop context files and folders between folders ([4bbe352](https://github.com/jr-k/harnesst/commit/4bbe3522005c4542b47b0951bf4f57a8c8129448))
+* **projects:** manual order for context files and folders ([#523](https://github.com/jr-k/harnesst/issues/523)) ([3a80885](https://github.com/jr-k/harnesst/commit/3a80885a1888a2c68022ae97c5bdcdca5ec72695))
+* **runtime:** stop the run when a tool approval is denied and allow a custom answer instead ([4bbe352](https://github.com/jr-k/harnesst/commit/4bbe3522005c4542b47b0951bf4f57a8c8129448))
+
 ## [2026.12.43](https://github.com/jr-k/harnesst/compare/v2026.12.42...v2026.12.43) (2026-12-09)
 
 
