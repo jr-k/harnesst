@@ -221,6 +221,7 @@ class SlackRunConsumer(DeliveryConsumer):
         self.client = client
         self.app_name = DEFAULT_APP_NAME
         self.show_tool_callouts = True
+        self.show_thinking_message = True
         self.show_harnesst_link = True
         self.artifact_ids: list[UUID] = []
 
@@ -252,6 +253,7 @@ class SlackRunConsumer(DeliveryConsumer):
                     logger.error("Slack agent bot mismatch for run %s", self.record.id)
                     return None
                 self.show_tool_callouts = config.show_tool_callouts
+                self.show_thinking_message = config.show_thinking_message
                 self.show_harnesst_link = config.show_harnesst_link
                 return AsyncWebClient(token=config.bot_token)
             except Exception:
@@ -291,54 +293,112 @@ class SlackRunConsumer(DeliveryConsumer):
             channel_id,
             thread_ts,
         )
+        marker_ts = (
+            await self._post_working_marker(channel_id, thread_ts)
+            if self.show_thinking_message
+            else None
+        )
+        run_finished = False
         try:
-            text_chars, status = await self._stream_to_slack(channel_id, thread_ts)
-        except Exception:
-            logger.exception("Slack delivery crashed for run %s", self.record.id)
             try:
-                record = await self._recover_artifacts_until_terminal()
-                if self.artifact_ids:
-                    await self._post_artifacts(channel_id, thread_ts)
+                text_chars, status = await self._stream_to_slack(channel_id, thread_ts)
             except Exception:
-                logger.exception(
-                    "Could not wait for run %s after Slack delivery crashed",
-                    self.record.id,
-                )
-                await self._post_failure_notice(channel_id, thread_ts)
+                logger.exception("Slack delivery crashed for run %s", self.record.id)
+                try:
+                    record = await self._recover_artifacts_until_terminal()
+                    run_finished = True
+                    if self.artifact_ids:
+                        await self._post_artifacts(channel_id, thread_ts)
+                except Exception:
+                    logger.exception(
+                        "Could not wait for run %s after Slack delivery crashed",
+                        self.record.id,
+                    )
+                    await self._post_failure_notice(channel_id, thread_ts)
+                    return
+                if record.status is RunStatus.interrupted:
+                    await self._post_approvals(channel_id, thread_ts)
+                elif record.status is RunStatus.cancelled:
+                    pass
+                elif record.status not in (
+                    RunStatus.error,
+                    RunStatus.timeout,
+                ) or not await self._post_reauth_prompt_if_gated(channel_id, thread_ts):
+                    await self._post_failure_notice(channel_id, thread_ts)
                 return
-            if record.status is RunStatus.interrupted:
+
+            run_finished = status is not None
+            logger.info(
+                "Slack delivery for run %s ended: status=%s text_chars=%s",
+                self.record.id,
+                status,
+                text_chars,
+            )
+            if status is not None and self.artifact_ids:
+                await self._post_artifacts(channel_id, thread_ts)
+            if status is None:
+                # The log ended but the record is not terminal (it vanished, or a
+                # producer this build doesn't understand finalized it): the
+                # streaming message is already stopped, so say *something* rather
+                # than leaving the thread hanging. `cancelled` stays silent below
+                # on purpose — the user stopped the run themselves.
+                await self._post_failure_notice(channel_id, thread_ts)
+            elif status is RunStatus.interrupted:
                 await self._post_approvals(channel_id, thread_ts)
-            elif record.status is RunStatus.cancelled:
-                pass
-            elif record.status not in (
+            elif status in (
                 RunStatus.error,
                 RunStatus.timeout,
-            ) or not await self._post_reauth_prompt_if_gated(channel_id, thread_ts):
+            ) and not await self._post_reauth_prompt_if_gated(channel_id, thread_ts):
                 await self._post_failure_notice(channel_id, thread_ts)
-            return
+        finally:
+            if run_finished:
+                await self._remove_working_marker(channel_id, marker_ts)
 
-        logger.info(
-            "Slack delivery for run %s ended: status=%s text_chars=%s",
-            self.record.id,
-            status,
-            text_chars,
-        )
-        if status is not None and self.artifact_ids:
-            await self._post_artifacts(channel_id, thread_ts)
-        if status is None:
-            # The log ended but the record is not terminal (it vanished, or a
-            # producer this build doesn't understand finalized it): the
-            # streaming message is already stopped, so say *something* rather
-            # than leaving the thread hanging. `cancelled` stays silent below
-            # on purpose — the user stopped the run themselves.
-            await self._post_failure_notice(channel_id, thread_ts)
-        elif status is RunStatus.interrupted:
-            await self._post_approvals(channel_id, thread_ts)
-        elif status in (
-            RunStatus.error,
-            RunStatus.timeout,
-        ) and not await self._post_reauth_prompt_if_gated(channel_id, thread_ts):
-            await self._post_failure_notice(channel_id, thread_ts)
+    async def _post_working_marker(self, channel_id: str, thread_ts: str) -> str | None:
+        """Post a temporary progress marker with a link to the conversation."""
+        try:
+            blocks: list[dict[str, Any]] = [
+                {
+                    "type": "section",
+                    "text": {
+                        "type": "mrkdwn",
+                        "text": ":hourglass_flowing_sand: Working on it…",
+                    },
+                }
+            ]
+            blocks.extend(await self._instance_link_blocks() or [])
+            response = await self.slack_client.chat_postMessage(
+                channel=channel_id,
+                thread_ts=thread_ts,
+                text=":hourglass_flowing_sand: Working on it…",
+                blocks=blocks,
+                unfurl_links=False,
+                unfurl_media=False,
+            )
+            message_ts = response.get("ts")
+            return str(message_ts) if message_ts else None
+        except Exception:  # noqa: BLE001 — cosmetic marker must never fail delivery
+            logger.warning(
+                "Could not post Slack progress marker for run %s",
+                self.record.id,
+                exc_info=True,
+            )
+            return None
+
+    async def _remove_working_marker(
+        self, channel_id: str, message_ts: str | None
+    ) -> None:
+        """Best-effort cleanup of the temporary progress marker."""
+        if message_ts is None:
+            return
+        try:
+            await self.slack_client.chat_delete(channel=channel_id, ts=message_ts)
+        except Exception:  # noqa: BLE001 — cosmetic cleanup must never fail delivery
+            logger.warning(
+                "Could not remove Slack progress marker for run %s",
+                self.record.id,
+                exc_info=True,
+            )
 
     async def _stream_to_slack(
         self, channel_id: str, thread_ts: str

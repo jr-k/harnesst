@@ -217,6 +217,12 @@ function AgentSlackSetupGuide({
 						<code className={badgeClass}>xoxb-</code> bot token and does not
 						use <strong>User Token Scopes</strong>.
 					</p>
+					<p className="mt-3">
+						It includes <code className={badgeClass}>groups:history</code>,
+						which lets the agent read the earlier messages of a thread in a
+						private channel. If your app was installed before this scope was
+						added, apply the manifest again and reinstall the app.
+					</p>
 				</div>
 			),
 		},
@@ -358,6 +364,11 @@ function AgentSlackSetupGuide({
 						))}
 					</div>
 					<p className="mt-3">
+						The history scopes let the agent read the earlier messages of the
+						thread it is mentioned in.{" "}
+						<code className={badgeClass}>groups:history</code> covers private
+						channels: without it, the agent only sees the message that
+						mentions it there.{" "}
 						The channel read scopes let the agent find the best channel from
 						an approximate name before publishing.{" "}
 						The public write scope lets the agent publish in public channels.
@@ -583,6 +594,9 @@ export default function AgentSlackBotDialog({
 	const [showToolCallouts, setShowToolCallouts] = useState(
 		settings.showToolCallouts,
 	);
+	const [showThinkingMessage, setShowThinkingMessage] = useState(
+		settings.showThinkingMessage,
+	);
 	const [showHarnesstLink, setShowHarnesstLink] = useState(
 		settings.showHarnesstLink,
 	);
@@ -608,6 +622,7 @@ export default function AgentSlackBotDialog({
 			enabled,
 			requireMentionInThreads,
 			showToolCallouts,
+			showThinkingMessage,
 			showHarnesstLink,
 			toolDiscoveryMode,
 			...(credentialsComplete
@@ -831,6 +846,22 @@ export default function AgentSlackBotDialog({
 									<Switch
 										checked={showToolCallouts}
 										onCheckedChange={setShowToolCallouts}
+										className="cursor-pointer data-[state=checked]:bg-foreground"
+									/>
+								</div>
+								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
+									<div>
+										<p className="text-[12.5px] font-semibold text-foreground">
+											Show thinking message
+										</p>
+										<p className="mt-0.5 text-[10.5px] text-meta">
+											Post a temporary “Working on it…” message while the
+											agent prepares its response.
+										</p>
+									</div>
+									<Switch
+										checked={showThinkingMessage}
+										onCheckedChange={setShowThinkingMessage}
 										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								</div>
