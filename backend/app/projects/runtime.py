@@ -2,14 +2,17 @@ from __future__ import annotations
 
 import shlex
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import PurePosixPath
 from uuid import UUID
 
 from deepagents.backends.sandbox import BaseSandbox
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.projects import links, tables
 from app.projects.models import ProjectContextFileDB, ProjectContextFileKind
 from app.projects.repository import ProjectRepository
+from app.projects.schemas import ProjectContextLink
 from app.users.models import WorkspaceRole
 from app.visibility import ResourceVisibility, is_resource_visible_to_identity
 from app.workspaces.repository import WorkspaceRepository
@@ -32,7 +35,10 @@ def context_index_line(
     path: str, content: str, kind: ProjectContextFileKind, file_id: UUID
 ) -> str:
     description = context_file_description(content)
-    label = "todo list" if kind == ProjectContextFileKind.todo else "markdown"
+    label = {
+        ProjectContextFileKind.todo: "todo list",
+        ProjectContextFileKind.table: "table",
+    }.get(kind, "markdown")
     return f"- `{PROJECT_CONTEXT_ROOT}/{path}` ({label}, file ID `{file_id}`)" + (
         f": {description}" if description is not None else ""
     )
@@ -43,12 +49,29 @@ class ProjectRunContext:
     system_prompt: str
     rows: tuple[ProjectContextFileDB, ...]
 
-    @property
+    @cached_property
     def files(self) -> dict[str, bytes]:
         return {
-            f"{PROJECT_CONTEXT_ROOT}/{row.path}": row.content.encode("utf-8")
+            f"{PROJECT_CONTEXT_ROOT}/{row.path}": self._content(row).encode("utf-8")
             for row in self.rows
         }
+
+    @cached_property
+    def _link_catalog(self) -> dict[str, ProjectContextLink]:
+        return links.build_catalog(self.rows)
+
+    def _content(self, row: ProjectContextFileDB) -> str:
+        """A table with relations is rendered again: the stored copy keeps the
+        labels its targets had when the table was last written."""
+        if row.kind != ProjectContextFileKind.table:
+            return row.content
+        table = tables.parse_table(row.table_data)
+        refs = links.table_refs(table)
+        if not refs:
+            return row.content
+        return tables.render_markdown(
+            row.path, table, links.resolve(refs, self._link_catalog)
+        )
 
     @property
     def system_context(self) -> str | None:
@@ -67,7 +90,14 @@ class ProjectRunContext:
                 "`move_project_todo_item` and `delete_project_todo_item` for todo lists (item IDs are in the "
                 "`<!-- id:... -->` comments). A todo item is `open`, `done`, or "
                 "`abandoned` (`- [-]`: considered and deliberately not done); a closed "
-                "item may carry a `comment` (the indented `>` line under it).",
+                "item may carry a `comment` (the indented `>` line under it). "
+                "For tables, `edit_project_table` applies a list of operations in "
+                "one call (add, rename, retype, move or delete columns; add, move "
+                "or delete rows; update cells); a column is named by its ID or "
+                "its name, and row IDs are in the `Row ID` column. A `relation` "
+                "cell lists references (`file:…`, `todo:…`, `row:…`) to files, "
+                "todo items or rows of this project; "
+                "`search_project_context_links` finds them.",
             ]
             lines.extend(
                 context_index_line(row.path, row.content, row.kind, row.id)

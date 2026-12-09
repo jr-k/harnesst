@@ -116,12 +116,14 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         *,
         kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
         todo_items: list[dict[str, Any]] | None = None,
+        table_data: dict[str, Any] | None = None,
     ) -> ProjectContextFileDB:
         row = ProjectContextFileDB(
             project_id=project_id,
             path=path,
             kind=kind,
             todo_items=todo_items or [],
+            table_data=table_data or {},
             content=content,
         )
         self.db.add(row)
@@ -136,11 +138,14 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         path: str,
         content: str,
         todo_items: list[dict[str, Any]] | None = None,
+        table_data: dict[str, Any] | None = None,
     ) -> ProjectContextFileDB:
         row.path = path
         row.content = content
         if todo_items is not None:
             row.todo_items = todo_items
+        if table_data is not None:
+            row.table_data = table_data
         row.revision += 1
         self.db.add(row)
         await self.db.flush()

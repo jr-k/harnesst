@@ -59,6 +59,7 @@ from app.projects.schemas import (
     ProjectFolderCreate,
     ProjectFolderPatch,
     ProjectPatch,
+    ProjectTableOperations,
     ProjectTodoItemCreate,
     ProjectTodoItemMove,
     ProjectTodoItemPatch,
@@ -544,9 +545,9 @@ def register_management_tools(mcp: MCPServer) -> None:
     ) -> list[dict[str, Any]]:
         """List context files in a visible project.
 
-        Each file is `markdown` or a `todo` list (see `kind`, and
-        `todo_count`, `todo_done_count` and
-        `todo_abandoned_count` for lists). Folders are the `/`
+        Each file is `markdown`, a `todo` list (see `kind`, and
+        `todo_count`, `todo_done_count` and `todo_abandoned_count` for lists)
+        or a `table` (`table_column_count`, `table_row_count`). Folders are the `/`
         segments of `path`; `list_project_context_folders` adds empty ones.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
@@ -561,7 +562,9 @@ def register_management_tools(mcp: MCPServer) -> None:
         """Read one visible project context file, including its content.
 
         A todo list also returns `todo_items`, each with the `id` the todo
-        item tools take.
+        item tools take. A table also returns `table`: its `columns` (`id`,
+        `name`, `type`) and `rows` (`id`, `cells` keyed by column id), and
+        `relation_targets`: what its relation cells point to, by reference.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -580,7 +583,11 @@ def register_management_tools(mcp: MCPServer) -> None:
         (`specs/api.md`); missing folders are implied. Set `kind` to
         `markdown` (default) with `content`, or to `todo` with optional
         `todo_items` (`{text, status}`) to start a todo list the user can tick.
-        An item `status` is `open` (default), `done`, or `abandoned`.
+        An item `status` is `open` (default), `done`, or `abandoned`. Or set it
+        to `table` with an optional `table`: `{columns: [{name, type}], rows:
+        [{cells: {<column name or id>: value}}]}`, a spreadsheet the user edits.
+        A column `type` is `text` (default), `number`, `date` (`YYYY-MM-DD`),
+        `checkbox`, `url` or `relation` (see `edit_project_table`).
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -598,9 +605,11 @@ def register_management_tools(mcp: MCPServer) -> None:
         """Rename, move, or rewrite a project context file at its current revision.
 
         Change `path` to rename or move it into another folder. Omit
-        `content` (Markdown) or `todo_items` (todo list) to keep them. For a
-        todo list, `todo_items` replaces the whole list: give an item its
-        current `id` to keep it. To change one item, prefer the todo item tools.
+        `content` (Markdown), `todo_items` (todo list) or `table` (table) to
+        keep them. For a todo list, `todo_items` replaces the whole list: give
+        an item its current `id` to keep it. To change one item, prefer the todo
+        item tools. `table` replaces the whole table; to change part of it,
+        prefer `edit_project_table`.
         """
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
@@ -677,6 +686,55 @@ def register_management_tools(mcp: MCPServer) -> None:
             return to_json(
                 await ProjectService(db, workspace_id).delete_todo_item(
                     file_id, item_id, user
+                )
+            )
+
+    @mcp.tool()
+    async def edit_project_table(
+        file_id: UUID, data: ProjectTableOperations, ctx: Context
+    ) -> dict[str, Any]:
+        """Edit a project table with `operations`, applied in order, all or
+        nothing, to its latest version (no revision needed):
+
+        - `add_column` `{name, type, before_column?}`; `type` is `text`
+          (default), `number`, `date` (`YYYY-MM-DD`), `checkbox`, `url` or
+          `relation`
+        - `update_column` `{column, name?, type?}`: a new type converts every
+          cell, or fails naming one that does not fit
+        - `move_column` `{column, before_column?}`, `delete_column` `{column}`
+        - `add_rows` `{rows: [{cells: {<column>: value}}], before_row_id?}`
+        - `update_cells` `{updates: [{row_id, column, value}]}`; `null` empties
+          a cell
+        - `move_row` `{row_id, before_row_id?}`, `delete_rows` `{row_ids}`
+
+        A column is named by its id or its name. Without `before_*` an item
+        goes last. A `relation` cell is a list of references to things in the
+        same project: `file:<file id>` (a Markdown file, todo list or table),
+        `todo:<file id>:<item id>` (a todo item), `row:<file id>:<row id>` (a
+        table row). `search_project_context_links` finds them. Returns the
+        updated table.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).apply_table_operations(
+                    file_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def search_project_context_links(
+        project_id: UUID, ctx: Context, query: str = "", limit: int = 20
+    ) -> list[dict[str, Any]]:
+        """Find what a table `relation` cell can point to in a visible project:
+        context files, todo items and table rows whose label or file path
+        contains `query` (all of them, files first, when empty). Each result
+        has the `ref` to put in the cell, its `kind` and `label`, and `detail`,
+        the file a todo item or row belongs to. `limit` is at most 50.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(
+                await ProjectService(db, workspace_id).search_context_links(
+                    project_id, query, limit, user
                 )
             )
 

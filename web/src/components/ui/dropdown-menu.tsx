@@ -95,6 +95,8 @@ interface DropdownMenuProps {
 	className?: string;
 	itemClassName?: string;
 	onOpenChange?: (open: boolean) => void;
+	/** Call `event.preventDefault()` to keep focus where an item put it. */
+	onCloseAutoFocus?: (event: Event) => void;
 }
 
 export function DropdownMenu({
@@ -107,6 +109,7 @@ export function DropdownMenu({
 	className,
 	itemClassName,
 	onOpenChange,
+	onCloseAutoFocus,
 }: DropdownMenuProps) {
 	const shortcuts = assignMenuShortcuts(
 		items.map((item) => ("label" in item ? item : null)),
@@ -129,6 +132,7 @@ export function DropdownMenu({
 					side={side}
 					align={align}
 					sideOffset={sideOffset}
+					onCloseAutoFocus={onCloseAutoFocus}
 					className={cn(
 						"z-50 min-w-[200px] rounded-lg border border-border bg-popover p-1 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.2)] dark:border-white/10",
 						"data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1",

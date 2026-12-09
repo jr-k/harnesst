@@ -16,6 +16,7 @@ from app.projects.schemas import (
     ProjectContextFolderCreate,
     ProjectContextFolderMove,
     ProjectContextFolderResponse,
+    ProjectContextLink,
     ProjectContextTreeChange,
     ProjectCreate,
     ProjectDetailResponse,
@@ -25,6 +26,7 @@ from app.projects.schemas import (
     ProjectFolderSearchResponse,
     ProjectPatch,
     ProjectResponse,
+    ProjectTableOperations,
     ProjectTodoItemCreate,
     ProjectTodoItemMove,
     ProjectTodoItemPatch,
@@ -202,6 +204,19 @@ async def delete_project_todo_item(
     return await service.delete_todo_item(file_id, item_id, user)
 
 
+@router.post(
+    "/context-files/{file_id}/table/operations",
+    response_model=ProjectContextFileResponse,
+)
+async def apply_project_table_operations(
+    file_id: UUID,
+    data: ProjectTableOperations,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    return await service.apply_table_operations(file_id, data, user)
+
+
 @router.get("/{project_id}", response_model=ProjectResponse)
 async def get_project(
     project_id: UUID,
@@ -250,6 +265,20 @@ async def list_project_context_files(
     service: ProjectService = Depends(get_project_service),
 ) -> list[ProjectContextFileSummary]:
     return await service.list_context_files(project_id, user)
+
+
+@router.get(
+    "/{project_id}/context-links",
+    response_model=list[ProjectContextLink],
+)
+async def search_project_context_links(
+    project_id: UUID,
+    query: str = Query(default="", max_length=255),
+    limit: int = Query(default=20, ge=1, le=50),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> list[ProjectContextLink]:
+    return await service.search_context_links(project_id, query, limit, user)
 
 
 @router.post(

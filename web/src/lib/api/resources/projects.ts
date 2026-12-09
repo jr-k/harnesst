@@ -8,12 +8,14 @@ import type {
 	ProjectContextFileSummary,
 	ProjectContextFileUpdate,
 	ProjectContextFolder,
+	ProjectContextLink,
 	ProjectDetail,
 	ProjectFolder,
 	ProjectFolderCreate,
 	ProjectFolderPatch,
 	ProjectFolderSearchResult,
 	ProjectPatch,
+	ProjectTableOperation,
 	ProjectTodoItemMove,
 	ProjectTodoItemPatch,
 	ProjectTodoItemWrite,
@@ -112,6 +114,18 @@ export async function createProjectContextFile(
 	return response.data;
 }
 
+export async function searchProjectContextLinks(
+	projectId: string,
+	query: string,
+	signal?: AbortSignal,
+): Promise<ProjectContextLink[]> {
+	const response = await api.get<ProjectContextLink[]>(
+		`/projects/${projectId}/context-links`,
+		{ params: { query, limit: 30 }, signal },
+	);
+	return response.data;
+}
+
 export async function getProjectContextFile(
 	fileId: string,
 ): Promise<ProjectContextFile> {
@@ -182,6 +196,17 @@ export async function deleteProjectTodoItem(
 ): Promise<ProjectContextFile> {
 	const response = await api.delete<ProjectContextFile>(
 		`/projects/context-files/${fileId}/todo-items/${encodeURIComponent(itemId)}`,
+	);
+	return response.data;
+}
+
+export async function applyProjectTableOperations(
+	fileId: string,
+	operations: ProjectTableOperation[],
+): Promise<ProjectContextFile> {
+	const response = await api.post<ProjectContextFile>(
+		`/projects/context-files/${fileId}/table/operations`,
+		{ operations },
 	);
 	return response.data;
 }
