@@ -1,5 +1,19 @@
 # Changelog
 
+## [2026.12.49](https://github.com/jr-k/harnesst/compare/v2026.12.48...v2026.12.49) (2026-12-10)
+
+
+### Features
+
+* **teams:** assign agents to a team from the teams view ([1bdd757](https://github.com/jr-k/harnesst/commit/1bdd7571381f91e842fbc772897e3ca86c960075))
+* **triggers:** show visibility in the triggers table ([1bdd757](https://github.com/jr-k/harnesst/commit/1bdd7571381f91e842fbc772897e3ca86c960075))
+
+
+### Bug Fixes
+
+* **teams:** sort team dots by name and show them to non-admins in the users table ([1bdd757](https://github.com/jr-k/harnesst/commit/1bdd7571381f91e842fbc772897e3ca86c960075))
+* **visibility:** show team names and colors to non-admins ([1bdd757](https://github.com/jr-k/harnesst/commit/1bdd7571381f91e842fbc772897e3ca86c960075))
+
 ## [2026.12.48](https://github.com/jr-k/harnesst/compare/v2026.12.47...v2026.12.48) (2026-12-10)
 
 
