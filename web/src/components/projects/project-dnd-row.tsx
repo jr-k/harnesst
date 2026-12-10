@@ -14,6 +14,8 @@ import { create } from "zustand";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import {
 	allowedZones,
+	dragItemId,
+	dragItemLabel,
 	resolveDrop,
 	zoneAt,
 	type DropZone,
@@ -37,6 +39,10 @@ const EXPAND_DELAY_MS = 600;
 async function performDrop(drop: ProjectDrop) {
 	const projects = useProjectsStore.getState();
 	try {
+		if (drop.type === "order") {
+			await projects.orderProjects(drop.projectIds);
+			return;
+		}
 		if (drop.type === "arrange") {
 			await projects.arrangeProject(drop.projectId, drop.payload);
 			const moved = new Set(drop.payload.threadIds);
@@ -102,9 +108,7 @@ export function ProjectDndRow({
 		dragging !== null &&
 		drag != null &&
 		dragging.kind === drag.kind &&
-		(drag.kind === "folder"
-			? dragging.kind === "folder" && dragging.folder.id === drag.folder.id
-			: dragging.kind === "thread" && dragging.thread.id === drag.thread.id);
+		dragItemId(dragging) === dragItemId(drag);
 
 	const expandRef = useRef(drop?.onExpand);
 	useEffect(() => {
@@ -130,12 +134,7 @@ export function ProjectDndRow({
 					event.stopPropagation();
 					const rect = event.currentTarget.getBoundingClientRect();
 					event.dataTransfer.effectAllowed = "move";
-					event.dataTransfer.setData(
-						"text/plain",
-						drag.kind === "folder"
-							? drag.folder.name
-							: (drag.thread.title ?? "Conversation"),
-					);
+					event.dataTransfer.setData("text/plain", dragItemLabel(drag));
 					event.dataTransfer.setDragImage(
 						event.currentTarget,
 						event.clientX - rect.left,

@@ -451,6 +451,13 @@ class ProjectArrange(SQLModel):
     thread_ids: list[str] | None = Field(default=None, max_length=500)
 
 
+class ProjectOrder(SQLModel):
+    """The caller's own order of the projects they see. Projects left out lose
+    their rank and follow, by name."""
+
+    project_ids: list[UUID] = Field(max_length=1000)
+
+
 class ProjectFolderSearchResponse(SQLModel):
     id: UUID
     name: str

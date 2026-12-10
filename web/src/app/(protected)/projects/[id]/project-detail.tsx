@@ -1816,7 +1816,7 @@ export default function ProjectDetailView({
 				<SubpageHeader
 					trail={[
 						{ label: "workspace", href: "/" },
-						{ label: "projects" },
+						{ label: "projects", href: "/projects" },
 						{
 							label: detail.emoji
 								? `${detail.emoji} ${detail.name}`

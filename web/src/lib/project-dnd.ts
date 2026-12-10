@@ -1,5 +1,6 @@
 import { compareFolders, compareThreads } from "@/lib/project-folders";
 import type {
+	Project,
 	ProjectArrange,
 	ProjectFolder,
 	ProjectThread,
@@ -7,18 +8,37 @@ import type {
 } from "@/types/projects";
 
 export type ProjectDragItem =
+	| { kind: "project"; projectId: string; project: Project }
 	| { kind: "folder"; projectId: string; folder: ProjectFolder }
 	| { kind: "thread"; projectId: string; thread: ProjectThread };
 
 export type ProjectDropTarget =
-	/** A whole level: a project row, a breadcrumb, a back button. */
+	/** A project in a list of projects: its root, and a place in the list.
+	 * `order` is the whole list, filtered rows included. */
+	| { kind: "project"; projectId: string; order: string[] }
+	/** A whole level: a breadcrumb, a back button. */
 	| { kind: "level"; projectId: string; folderId: string | null }
 	| { kind: "folder"; projectId: string; folder: ProjectFolder }
 	| { kind: "thread"; projectId: string; thread: ProjectThread };
 
 export type DropZone = "before" | "after" | "inside";
 
+export const dragItemId = (item: ProjectDragItem) =>
+	item.kind === "project"
+		? item.project.id
+		: item.kind === "folder"
+			? item.folder.id
+			: item.thread.id;
+
+export const dragItemLabel = (item: ProjectDragItem) =>
+	item.kind === "project"
+		? item.project.name
+		: item.kind === "folder"
+			? item.folder.name
+			: (item.thread.title ?? "Conversation");
+
 export type ProjectDrop =
+	| { type: "order"; projectIds: string[] }
 	| { type: "arrange"; projectId: string; payload: ProjectArrange }
 	/** Owners who cannot manage the project can still file their conversation. */
 	| {
@@ -49,6 +69,7 @@ function canEnter(
 	project: ProjectTree,
 	folderId: string | null,
 ): boolean {
+	if (item.kind === "project") return false;
 	if (item.kind === "folder") {
 		return (
 			project.canManage &&
@@ -67,6 +88,14 @@ export function allowedZones(
 	target: ProjectDropTarget,
 	project: ProjectTree,
 ): DropZone[] {
+	if (item.kind === "project") {
+		return target.kind === "project" && target.projectId !== item.project.id
+			? ["before", "after"]
+			: [];
+	}
+	if (target.kind === "project") {
+		return canEnter(item, project, null) ? ["inside"] : [];
+	}
 	if (target.kind === "level") {
 		return canEnter(item, project, target.folderId) ? ["inside"] : [];
 	}
@@ -122,16 +151,27 @@ export function resolveDrop(
 	zone: DropZone,
 	project: ProjectTree,
 ): ProjectDrop | null {
+	if (item.kind === "project") {
+		if (target.kind !== "project" || zone === "inside") return null;
+		const rest = target.order.filter((id) => id !== item.project.id);
+		const anchor = rest.indexOf(target.projectId);
+		if (anchor === -1) return null;
+		const index = zone === "after" ? anchor + 1 : anchor;
+		const order = [...rest.slice(0, index), item.project.id, ...rest.slice(index)];
+		return sameOrder(order, target.order) ? null : { type: "order", projectIds: order };
+	}
 	const folderId =
-		target.kind === "level"
-			? target.folderId
-			: target.kind === "folder"
-				? zone === "inside"
-					? target.folder.id
-					: target.folder.parentId
-				: target.thread.folderId;
+		target.kind === "project"
+			? null
+			: target.kind === "level"
+				? target.folderId
+				: target.kind === "folder"
+					? zone === "inside"
+						? target.folder.id
+						: target.folder.parentId
+					: target.thread.folderId;
 	const anchorId =
-		target.kind === "level" || zone === "inside"
+		target.kind === "project" || target.kind === "level" || zone === "inside"
 			? null
 			: target.kind === "folder"
 				? target.folder.id

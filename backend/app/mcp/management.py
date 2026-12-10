@@ -62,6 +62,7 @@ from app.projects.schemas import (
     ProjectCreate,
     ProjectFolderCreate,
     ProjectFolderPatch,
+    ProjectOrder,
     ProjectPatch,
     ProjectTableOperations,
     ProjectTodoItemCreate,
@@ -491,7 +492,8 @@ def register_management_tools(mcp: MCPServer) -> None:
         query: str | None = None,
         limit: int = 50,
     ) -> list[dict[str, Any]]:
-        """List visible projects, optionally matching their name or description."""
+        """List visible projects in the caller's own order, optionally matching
+        their name or description."""
         if not 1 <= limit <= 50:
             raise DomainValidationError("limit must be between 1 and 50")
         async with tool_session(ctx) as (db, user, workspace_id):
@@ -500,6 +502,18 @@ def register_management_tools(mcp: MCPServer) -> None:
                     user, query=query, limit=limit
                 )
             )
+
+    @mcp.tool()
+    async def order_projects(data: ProjectOrder, ctx: Context) -> list[dict[str, Any]]:
+        """Set the order of the caller's projects, as a drag in the sidebar or
+        on the projects page does.
+
+        `project_ids` is the complete ordered list. The order is the caller's
+        own: other users keep theirs. A visible project left out loses its rank
+        and follows, by name. Returns every visible project in the new order.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            return to_json(await ProjectService(db, workspace_id).order(data, user))
 
     @mcp.tool()
     async def get_project(project_id: UUID, ctx: Context) -> dict[str, Any]:
