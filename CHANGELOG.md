@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.47](https://github.com/jr-k/harnesst/compare/v2026.12.46...v2026.12.47) (2026-12-10)
+
+
+### Features
+
+* **projects:** drag projects into your own order ([5a056b7](https://github.com/jr-k/harnesst/commit/5a056b715b3f0ae5fc6661e9995cbc134369e3af))
+* **projects:** order_projects MCP tool ([5a056b7](https://github.com/jr-k/harnesst/commit/5a056b715b3f0ae5fc6661e9995cbc134369e3af))
+* **projects:** projects page listing every project ([5a056b7](https://github.com/jr-k/harnesst/commit/5a056b715b3f0ae5fc6661e9995cbc134369e3af))
+* **projects:** table add column fills the remaining width ([5a056b7](https://github.com/jr-k/harnesst/commit/5a056b715b3f0ae5fc6661e9995cbc134369e3af))
+
 ## [2026.12.46](https://github.com/jr-k/harnesst/compare/v2026.12.45...v2026.12.46) (2026-12-09)
 
 
