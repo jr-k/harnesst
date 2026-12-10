@@ -57,6 +57,7 @@ from app.projects.schemas import (
     ProjectFolderPatch,
     ProjectFolderResponse,
     ProjectFolderSearchResponse,
+    ProjectOrder,
     ProjectPatch,
     ProjectResponse,
     ProjectTableOperations,
@@ -402,7 +403,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         query: str | None = None,
         limit: int | None = None,
     ) -> list[ProjectResponse]:
-        projects = await self.repository.list_all()
+        positions = await self.repository.list_user_positions(user.id)
+        projects = sorted(
+            await self.repository.list_all(),
+            key=lambda project: _rank_key(positions.get(project.id), project.name),
+        )
         team_ids = await self.repository.list_team_ids_for_projects(
             [
                 project.id
@@ -477,6 +482,18 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
     async def tree(self, user: UserDB) -> builtins.list[ProjectTreeResponse]:
         projects = await self.list(user)
         return [await self._tree_response(project, user) for project in projects]
+
+    async def order(
+        self, data: ProjectOrder, user: UserDB
+    ) -> builtins.list[ProjectResponse]:
+        """Set the caller's own order of their projects; nobody else's changes."""
+        project_ids = list(dict.fromkeys(data.project_ids))
+        visible = {project.id for project in await self.list(user)}
+        if any(project_id not in visible for project_id in project_ids):
+            raise NotFoundError(self.not_found_message)
+        await self.repository.set_user_positions(user.id, project_ids)
+        await self._stage_events()
+        return await self.list(user)
 
     async def get(self, project_id: UUID, user: UserDB) -> ProjectResponse:
         project = await self.get_visible(project_id, user)

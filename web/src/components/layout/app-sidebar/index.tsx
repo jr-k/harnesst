@@ -1351,7 +1351,15 @@ export function AppSidebar() {
 						) : (
 							<>
 								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
-									<span>Projects</span>
+									<Link
+										href="/projects"
+										onClick={() => {
+											if (isMobile) setOpenMobile(false);
+										}}
+										className="rounded-[3px] transition-colors hover:text-sidebar-foreground"
+									>
+										Projects
+									</Link>
 									<div className="ml-auto flex items-center">
 										<CycleFilterControl
 											name="Thread filter"

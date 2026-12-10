@@ -75,6 +75,12 @@ export async function arrangeProject(
 	return response.data;
 }
 
+/** The caller's own order; other users keep theirs. */
+export async function orderProjects(projectIds: string[]): Promise<Project[]> {
+	const response = await api.put<Project[]>("/projects/order", { projectIds });
+	return response.data;
+}
+
 export async function getProject(projectId: string): Promise<Project> {
 	const response = await api.get<Project>(`/projects/${projectId}`);
 	return response.data;

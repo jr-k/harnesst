@@ -122,6 +122,18 @@ interface ProjectsState {
 	emptyFolder: (id: string) => Promise<void>;
 	/** Shown at once, then replaced by the server's tree or rolled back. */
 	arrangeProject: (projectId: string, payload: ProjectArrange) => Promise<void>;
+	/** The user's own order of their projects, shown at once, rolled back on
+	 * failure. */
+	orderProjects: (projectIds: string[]) => Promise<void>;
+}
+
+function inOrder<T extends { id: string }>(items: T[], ids: string[]): T[] {
+	const ranks = new Map(ids.map((id, index) => [id, index]));
+	return [...items].sort(
+		(left, right) =>
+			(ranks.get(left.id) ?? Number.MAX_SAFE_INTEGER) -
+			(ranks.get(right.id) ?? Number.MAX_SAFE_INTEGER),
+	);
 }
 
 // `started` is false while a load waits behind an earlier one: it has not read
@@ -802,6 +814,27 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 				: state.detailsById,
 		}));
 		if (movedFromElsewhere) await get().refreshTree();
+	},
+	orderProjects: async (projectIds) => {
+		const generation = getWorkspaceGeneration();
+		const { tree, projects } = get();
+		set({
+			tree: inOrder(tree, projectIds),
+			projects: inOrder(projects, projectIds),
+		});
+		let next: Project[];
+		try {
+			next = await projectsApi.orderProjects(projectIds);
+		} catch (error) {
+			if (isCurrentWorkspaceGeneration(generation)) set({ tree, projects });
+			throw error;
+		}
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		const ids = next.map((project) => project.id);
+		set((state) => ({
+			tree: inOrder(state.tree, ids),
+			projects: inOrder(state.projects, ids),
+		}));
 	},
 	deleteFolder: async (id) => {
 		const generation = getWorkspaceGeneration();

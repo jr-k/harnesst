@@ -68,6 +68,28 @@ class ProjectTeamDB(TimestampMixin, SQLModel, table=True):
     )
 
 
+class ProjectUserPositionDB(TimestampMixin, SQLModel, table=True):
+    """Where a user put a project in their own list. Each user orders the
+    projects they see; projects they never ranked follow, by name."""
+
+    __tablename__ = "project_user_positions"
+
+    user_id: UUID = Field(
+        foreign_key="users.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+    )
+    project_id: UUID = Field(
+        foreign_key="projects.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+        index=True,
+    )
+    position: int = Field(nullable=False)
+
+
 class ProjectFolderDB(BaseDBModel, table=True):
     __tablename__ = "project_folders"
     __table_args__ = (

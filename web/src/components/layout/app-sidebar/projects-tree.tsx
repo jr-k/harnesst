@@ -44,7 +44,6 @@ import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { compareFolders, compareThreads } from "@/lib/project-folders";
-import { compareLabels } from "@/lib/sort-labels";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -167,13 +166,10 @@ export function ProjectsTree({
 	const confirm = useConfirmDialog();
 	const workspaceId =
 		useWorkspacesStore((state) => state.activeWorkspaceId) ?? "unknown";
-	const projectTree = useProjectsStore((state) => state.tree);
-	const projects = useMemo(
-		() =>
-			[...projectTree].sort((left, right) =>
-				compareLabels(left.name, right.name),
-			),
-		[projectTree],
+	const projects = useProjectsStore((state) => state.tree);
+	const projectOrder = useMemo(
+		() => projects.map((project) => project.id),
+		[projects],
 	);
 	const isLoading = useProjectsStore((state) => state.isLoading);
 	const deleteProject = useProjectsStore((state) => state.deleteProject);
@@ -400,9 +396,10 @@ export function ProjectsTree({
 					return (
 						<li key={project.id} className="group/project">
 							<ProjectDndRow
+								drag={{ kind: "project", projectId: project.id, project }}
 								drop={{
 									key: `sidebar:project:${project.id}`,
-									target: { kind: "level", projectId: project.id, folderId: null },
+									target: { kind: "project", projectId: project.id, order: projectOrder },
 									project,
 									onExpand: isOpen
 										? undefined

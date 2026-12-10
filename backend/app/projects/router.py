@@ -29,6 +29,7 @@ from app.projects.schemas import (
     ProjectFolderPatch,
     ProjectFolderResponse,
     ProjectFolderSearchResponse,
+    ProjectOrder,
     ProjectPatch,
     ProjectResponse,
     ProjectTableOperations,
@@ -63,6 +64,15 @@ async def list_projects(
     service: ProjectService = Depends(get_project_service),
 ) -> list[ProjectResponse]:
     return await service.list(user, query=query, limit=limit)
+
+
+@router.put("/order", response_model=list[ProjectResponse])
+async def order_projects(
+    data: ProjectOrder,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> list[ProjectResponse]:
+    return await service.order(data, user)
 
 
 @router.post("/", response_model=ProjectResponse, status_code=201)

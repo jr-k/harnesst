@@ -274,6 +274,7 @@ const SOFT_TINT_LAYER =
 	"bg-[linear-gradient(color-mix(in_srgb,var(--color-brand-tint)_60%,transparent),color-mix(in_srgb,var(--color-brand-tint)_60%,transparent))]";
 
 const MAX_HISTORY = 100;
+const ADD_COLUMN_WIDTH = 40;
 
 interface TableEdit {
 	undo: ProjectTableOperation[];
@@ -793,6 +794,33 @@ export function TableGrid({
 			?.querySelector(`[data-cell="${extent.row}:${extent.col}"]`)
 			?.scrollIntoView({ block: "nearest", inline: "nearest" });
 	}, [extent?.row, extent?.col]); // eslint-disable-line react-hooks/exhaustive-deps
+
+	// The add column fills what the other columns leave of the grid's width.
+	const tableRef = useRef<HTMLTableElement>(null);
+	const addColumnRef = useRef<HTMLTableCellElement>(null);
+	const [addColumnWidth, setAddColumnWidth] = useState(ADD_COLUMN_WIDTH);
+	useLayoutEffect(() => {
+		const container = containerRef.current;
+		const grid = tableRef.current;
+		const cell = addColumnRef.current;
+		if (!container || !grid || !cell) return;
+		const fit = () => {
+			const others =
+				grid.getBoundingClientRect().width - cell.getBoundingClientRect().width;
+			const next = Math.max(
+				ADD_COLUMN_WIDTH,
+				Math.floor(container.clientWidth - others),
+			);
+			setAddColumnWidth((current) => (current === next ? current : next));
+		};
+		fit();
+		const observer = new ResizeObserver(fit);
+		observer.observe(container);
+		observer.observe(grid);
+		return () => {
+			observer.disconnect();
+		};
+	}, [canManage, colCount]);
 
 	useEffect(() => {
 		if (!highlightedRowId) return;
@@ -1482,7 +1510,7 @@ export function TableGrid({
 				}}
 				className="group/grid relative min-h-0 flex-1 overflow-auto rounded-[10px] border border-border bg-card outline-none dark:border-white/[0.07]"
 			>
-				<table className="border-separate border-spacing-0 text-[12.5px]">
+				<table ref={tableRef} className="border-separate border-spacing-0 text-[12.5px]">
 					<thead className="sticky top-0 z-10">
 						<tr>
 							<th className={cn(gutterClass, "z-[11] h-9")}>
@@ -1635,7 +1663,11 @@ export function TableGrid({
 								);
 							})}
 							{canManage && (
-								<th className="h-9 w-10 min-w-10 border-b border-border bg-sidebar p-0 dark:border-white/[0.07]">
+								<th
+									ref={addColumnRef}
+									style={{ width: addColumnWidth, minWidth: addColumnWidth }}
+									className="h-9 border-b border-border bg-sidebar p-0 dark:border-white/[0.07]"
+								>
 									<button
 										type="button"
 										tabIndex={-1}
@@ -1645,7 +1677,7 @@ export function TableGrid({
 										onClick={() => {
 											insertColumn(colCount);
 										}}
-										className="flex h-9 w-full cursor-pointer items-center justify-center text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/[0.06]"
+										className="flex h-9 w-10 cursor-pointer items-center justify-center text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/[0.06]"
 									>
 										<Plus className="size-3.5" />
 									</button>
@@ -1735,7 +1767,7 @@ export function TableGrid({
 									);
 								})}
 								{canManage && (
-									<th className="h-8 w-10 min-w-10 border-b border-border bg-card p-0 dark:border-white/[0.07]" />
+									<th className="h-8 border-b border-border bg-card p-0 dark:border-white/[0.07]" />
 								)}
 							</tr>
 						)}

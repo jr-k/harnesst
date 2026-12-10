@@ -2,6 +2,7 @@ from typing import Any
 from uuid import UUID
 
 from sqlalchemy import and_, case, delete, func, or_, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import SQLModel, col, select
 
@@ -12,6 +13,7 @@ from app.projects.models import (
     ProjectDB,
     ProjectFolderDB,
     ProjectTeamDB,
+    ProjectUserPositionDB,
 )
 from app.repository import BaseRepository
 from app.threads.models import ThreadDB, ThreadReadStateDB
@@ -51,6 +53,46 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         )
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
+
+    async def list_user_positions(self, user_id: UUID) -> dict[UUID, int]:
+        stmt = (
+            select(ProjectUserPositionDB.project_id, ProjectUserPositionDB.position)
+            .join(ProjectDB, col(ProjectDB.id) == col(ProjectUserPositionDB.project_id))
+            .where(
+                col(ProjectUserPositionDB.user_id) == user_id,
+                col(ProjectDB.workspace_id) == self.workspace_id,
+            )
+        )
+        result = await self.db.execute(stmt)
+        return dict(result.tuples().all())
+
+    async def set_user_positions(self, user_id: UUID, project_ids: list[UUID]) -> None:
+        """Replace the user's ranks in this workspace with `project_ids`, in order.
+
+        An upsert rather than delete-then-insert, so two overlapping drags wait
+        on each other's rows instead of colliding on the primary key."""
+        workspace_projects = select(ProjectDB.id).where(
+            col(ProjectDB.workspace_id) == self.workspace_id
+        )
+        delete_stmt = delete(ProjectUserPositionDB).where(
+            col(ProjectUserPositionDB.user_id) == user_id,
+            col(ProjectUserPositionDB.project_id).in_(workspace_projects),
+            col(ProjectUserPositionDB.project_id).not_in(project_ids),
+        )
+        await self.db.execute(delete_stmt)
+        if not project_ids:
+            return
+        insert_stmt = pg_insert(ProjectUserPositionDB).values(
+            [
+                {"user_id": user_id, "project_id": project_id, "position": position}
+                for position, project_id in enumerate(project_ids)
+            ]
+        )
+        upsert_stmt = insert_stmt.on_conflict_do_update(
+            index_elements=["user_id", "project_id"],
+            set_={"position": insert_stmt.excluded.position, "updated_at": func.now()},
+        )
+        await self.db.execute(upsert_stmt)
 
     async def list_team_ids(self, project_id: UUID) -> list[UUID]:
         stmt = select(ProjectTeamDB.team_id).where(
