@@ -1,6 +1,6 @@
 {
 	"name": "web",
-	"version": "2026.12.47",
+	"version": "2026.12.48",
 	"license": "AGPL-3.0-or-later",
 	"private": true,
 	"scripts": {
