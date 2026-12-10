@@ -8,6 +8,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { listTeams } from "@/lib/api/resources/teams";
+import { compareTeams } from "@/lib/teams";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 import type { Team } from "@/types/users";
 import type { ResourceVisibility } from "@/types/visibility";
@@ -22,18 +23,22 @@ const teamCache = new Map<
 	}
 >();
 
-function loadTeams(workspaceId: string | null): Promise<Team[]> {
+function loadTeams(workspaceId: string | null, wanted: Set<string>): Promise<Team[]> {
 	const key = workspaceId ?? "active";
 	const cached = teamCache.get(key);
+	const known = new Set(cached?.teams?.map((team) => team.id));
 	if (
 		cached?.teams &&
-		Date.now() - cached.loadedAt < TEAM_CACHE_TTL_MS
+		Date.now() - cached.loadedAt < TEAM_CACHE_TTL_MS &&
+		[...wanted].every((teamId) => known.has(teamId))
 	) {
 		return Promise.resolve(cached.teams);
 	}
 	if (cached?.promise) return cached.promise;
 
-	const promise = listTeams(workspaceId ?? undefined)
+	// The active workspace, implicitly: naming it requires workspace admin.
+	// `workspaceId` only keys the cache, so a switch reloads.
+	const promise = listTeams()
 		.then((teams) => {
 			teamCache.set(key, {
 				teams,
@@ -90,10 +95,10 @@ export function VisibilityBadge({
 				cancelled = true;
 			};
 		}
-		void loadTeams(workspaceId)
+		const wanted = new Set(requestKey.split(","));
+		void loadTeams(workspaceId, wanted)
 			.then((teams) => {
 				if (cancelled) return;
-				const wanted = new Set(requestKey.split(","));
 				setResolved({
 					key: requestKey,
 					teams: teams.filter((team) => wanted.has(team.id)),
@@ -108,8 +113,10 @@ export function VisibilityBadge({
 	}, [requestKey, workspaceId]);
 	const resolvedTeams = resolved.key === requestKey ? resolved.teams : [];
 	const teamsById = new Map(resolvedTeams.map((team) => [team.id, team]));
-	const selectedTeams = teamIds.map((teamId) => teamsById.get(teamId));
-	const teamNames = selectedTeams.flatMap((team) => (team ? [team.name] : []));
+	const selectedTeams = teamIds
+		.map((id) => ({ id, team: teamsById.get(id) }))
+		.sort((a, b) => compareTeams(a.team, b.team));
+	const teamNames = selectedTeams.flatMap(({ team }) => (team ? [team.name] : []));
 	const text =
 		showTeams && visibility === "teams" && teamNames.length > 0
 			? `${label}: ${teamNames.join(", ")}`
@@ -120,9 +127,9 @@ export function VisibilityBadge({
 			{text}
 			{!showTeams && visibility === "teams" && teamIds.length > 0 && (
 				<span className="flex items-center -space-x-0.5" aria-hidden="true">
-					{selectedTeams.slice(0, 4).map((team, index) => (
+					{selectedTeams.slice(0, 4).map(({ id, team }) => (
 						<span
-							key={team?.id ?? teamIds[index]}
+							key={id}
 							className="size-2 rounded-full border border-card"
 							style={{ backgroundColor: team?.color ?? "#78909C" }}
 						/>
@@ -144,9 +151,9 @@ export function VisibilityBadge({
 			<TooltipContent sideOffset={6}>
 				<div className="space-y-1.5">
 					<p className="font-semibold">Visible to teams</p>
-					{selectedTeams.map((team, index) => (
+					{selectedTeams.map(({ id, team }) => (
 						<div
-							key={team?.id ?? teamIds[index]}
+							key={id}
 							className="flex items-center gap-2"
 						>
 							<span

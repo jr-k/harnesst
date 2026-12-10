@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -23,14 +23,155 @@ import {
 } from "@/lib/api/resources/agents";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useSkillsStore } from "@/stores/skills-store";
-import { canConfigureAgent } from "@/types/agents";
+import { canConfigureAgent, type Agent } from "@/types/agents";
 
 const DESCRIPTION: Record<AttachableResource, (name: string) => string> = {
 	mcpServer: (name) => `The agents you pick can use the tools of ${name}.`,
 	skill: (name) => `The agents you pick can follow ${name}.`,
 };
 
-const plural = (count: number) => `${count} agent${count === 1 ? "" : "s"}`;
+export const pluralAgents = (count: number) =>
+	`${count} agent${count === 1 ? "" : "s"}`;
+
+export interface AgentOperation {
+	agentId: string;
+	run: () => Promise<unknown>;
+}
+
+export interface AgentFailure {
+	agentId: string;
+	name: string;
+	message: string;
+}
+
+/** Run one operation per agent; every one is attempted, failures are kept per agent. */
+export async function settleAgentOperations(
+	operations: AgentOperation[],
+	agents: Agent[],
+): Promise<{ changed: AgentOperation[]; failed: AgentFailure[] }> {
+	const results = await Promise.allSettled(
+		operations.map((operation) => operation.run()),
+	);
+	const changed = operations.filter(
+		(_, index) => results[index]?.status === "fulfilled",
+	);
+	const failed = operations.flatMap((operation, index) => {
+		const result = results[index];
+		if (result?.status !== "rejected") return [];
+		return [
+			{
+				agentId: operation.agentId,
+				name:
+					agents.find((agent) => agent.id === operation.agentId)?.name ??
+					"Agent",
+				message: getApiErrorMessage(result.reason, "Could not update it."),
+			},
+		];
+	});
+	return { changed, failed };
+}
+
+interface ManageAgentsDialogProps {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	title: string;
+	description: string;
+	candidates: Agent[];
+	value: string[];
+	onChange: (agentIds: string[]) => void;
+	/** Agents in the set the viewer cannot configure. */
+	lockedCount: number;
+	failures: AgentFailure[];
+	isSubmitting: boolean;
+	canSave: boolean;
+	onSubmit: () => void;
+	/** Notices about what the selection will change, under the picker. */
+	children?: ReactNode;
+}
+
+/** Pick the agents a resource is enabled on, from the resource's side. */
+export function ManageAgentsDialog({
+	open,
+	onOpenChange,
+	title,
+	description,
+	candidates,
+	value,
+	onChange,
+	lockedCount,
+	failures,
+	isSubmitting,
+	canSave,
+	onSubmit,
+	children,
+}: ManageAgentsDialogProps) {
+	return (
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				if (!isSubmitting) onOpenChange(next);
+			}}
+		>
+			<DialogContent className="sm:max-w-[520px]">
+				<DialogHeader>
+					<DialogTitle>{title}</DialogTitle>
+					<DialogDescription>{description}</DialogDescription>
+				</DialogHeader>
+
+				<div className="flex flex-col gap-4">
+					<div>
+						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
+							Agents
+						</span>
+						<AgentMultiPicker
+							agents={candidates}
+							value={value}
+							onChange={onChange}
+							disabled={isSubmitting}
+						/>
+						{lockedCount > 0 && (
+							<p className="mt-1.5 text-[12px] text-meta dark:text-panel-dim">
+								Also used by {pluralAgents(lockedCount)} you cannot configure.
+							</p>
+						)}
+					</div>
+
+					{children}
+
+					{failures.length > 0 && (
+						<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[12.5px] text-destructive">
+							<p className="font-semibold">
+								Not updated on {pluralAgents(failures.length)}:
+							</p>
+							<ul className="mt-1 space-y-0.5">
+								{failures.map((failure) => (
+									<li key={failure.agentId}>
+										{failure.name}: {failure.message}
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+				</div>
+
+				<DialogFooter>
+					<DialogButton
+						variant="outline"
+						disabled={isSubmitting}
+						onClick={() => {
+							onOpenChange(false);
+						}}
+					>
+						Cancel
+					</DialogButton>
+					<DialogButton disabled={isSubmitting || !canSave} onClick={onSubmit}>
+						{isSubmitting ? "Saving…" : failures.length > 0 ? "Retry" : "Save"}
+					</DialogButton>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
+	);
+}
 
 interface ManageAgentsButtonProps {
 	kind: AttachableResource;
@@ -60,9 +201,7 @@ export function ManageAgentsButton({
 	const [open, setOpen] = useState(false);
 	const [selectedIds, setSelectedIds] = useState<string[]>([]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [failures, setFailures] = useState<
-		{ agentId: string; name: string; message: string }[]
-	>([]);
+	const [failures, setFailures] = useState<AgentFailure[]>([]);
 
 	useEffect(() => {
 		fetchAgents().catch(() => {
@@ -106,36 +245,20 @@ export function ManageAgentsButton({
 		if (!hasChanges) return;
 		setIsSubmitting(true);
 		setFailures([]);
-		const operations = [
-			...toAttach.map((agentId) => ({
-				agentId,
-				run: () =>
-					attachToAgent(agentId, kind, resource.id, { enabledByDefault: false }),
-			})),
-			...toDetach.map((agentId) => ({
-				agentId,
-				run: () => detachFromAgent(agentId, kind, resource.id),
-			})),
-		];
-		const results = await Promise.allSettled(
-			operations.map((operation) => operation.run()),
+		const { changed, failed } = await settleAgentOperations(
+			[
+				...toAttach.map((agentId) => ({
+					agentId,
+					run: () =>
+						attachToAgent(agentId, kind, resource.id, { enabledByDefault: false }),
+				})),
+				...toDetach.map((agentId) => ({
+					agentId,
+					run: () => detachFromAgent(agentId, kind, resource.id),
+				})),
+			],
+			agents,
 		);
-		const changed = operations.filter(
-			(_, index) => results[index]?.status === "fulfilled",
-		);
-		const failed = operations.flatMap((operation, index) => {
-			const result = results[index];
-			if (result?.status !== "rejected") return [];
-			return [
-				{
-					agentId: operation.agentId,
-					name:
-						agents.find((agent) => agent.id === operation.agentId)?.name ??
-						"Agent",
-					message: getApiErrorMessage(result.reason, "Could not update it."),
-				},
-			];
-		});
 
 		await Promise.allSettled([
 			...changed.map((operation) => refreshAgent(operation.agentId)),
@@ -147,8 +270,8 @@ export function ManageAgentsButton({
 			const added = changed.filter((op) => toAttach.includes(op.agentId)).length;
 			const removed = changed.length - added;
 			const parts = [
-				added > 0 ? `added to ${plural(added)}` : null,
-				removed > 0 ? `removed from ${plural(removed)}` : null,
+				added > 0 ? `added to ${pluralAgents(added)}` : null,
+				removed > 0 ? `removed from ${pluralAgents(removed)}` : null,
 			].filter(Boolean);
 			toast.success(`${resource.name} ${parts.join(" and ")}.`);
 			onChanged();
@@ -170,76 +293,25 @@ export function ManageAgentsButton({
 				{boundAgentIds.length === 0 && <Plus className="size-3" />}
 				{boundAgentIds.length === 0 ? "Add to agents" : "Manage agents"}
 			</button>
-			<Dialog
+			<ManageAgentsDialog
 				open={open}
-				onOpenChange={(next) => {
-					if (!isSubmitting) setOpen(next);
+				onOpenChange={setOpen}
+				title={`Agents using ${resource.name}`}
+				description={DESCRIPTION[kind](resource.name)}
+				candidates={candidates}
+				value={selectedIds}
+				onChange={(ids) => {
+					setSelectedIds(ids);
+					setFailures([]);
 				}}
-			>
-				<DialogContent className="sm:max-w-[520px]">
-					<DialogHeader>
-						<DialogTitle>Agents using {resource.name}</DialogTitle>
-						<DialogDescription>{DESCRIPTION[kind](resource.name)}</DialogDescription>
-					</DialogHeader>
-
-					<div className="flex flex-col gap-4">
-						<div>
-							<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-								Agents
-							</span>
-							<AgentMultiPicker
-								agents={candidates}
-								value={selectedIds}
-								onChange={(ids) => {
-									setSelectedIds(ids);
-									setFailures([]);
-								}}
-								disabled={isSubmitting}
-							/>
-							{lockedCount > 0 && (
-								<p className="mt-1.5 text-[12px] text-meta dark:text-panel-dim">
-									Also used by {plural(lockedCount)} you cannot configure.
-								</p>
-							)}
-						</div>
-
-						{failures.length > 0 && (
-							<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[12.5px] text-destructive">
-								<p className="font-semibold">
-									Not updated on {plural(failures.length)}:
-								</p>
-								<ul className="mt-1 space-y-0.5">
-									{failures.map((failure) => (
-										<li key={failure.agentId}>
-											{failure.name}: {failure.message}
-										</li>
-									))}
-								</ul>
-							</div>
-						)}
-					</div>
-
-					<DialogFooter>
-						<DialogButton
-							variant="outline"
-							disabled={isSubmitting}
-							onClick={() => {
-								setOpen(false);
-							}}
-						>
-							Cancel
-						</DialogButton>
-						<DialogButton
-							disabled={isSubmitting || !hasChanges}
-							onClick={() => {
-								void handleSubmit();
-							}}
-						>
-							{isSubmitting ? "Saving…" : failures.length > 0 ? "Retry" : "Save"}
-						</DialogButton>
-					</DialogFooter>
-				</DialogContent>
-			</Dialog>
+				lockedCount={lockedCount}
+				failures={failures}
+				isSubmitting={isSubmitting}
+				canSave={hasChanges}
+				onSubmit={() => {
+					void handleSubmit();
+				}}
+			/>
 		</>
 	);
 }
