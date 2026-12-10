@@ -361,6 +361,13 @@ class SkillRepository(BaseRepository[SkillDB]):
         await self.db.execute(update_stmt)
         await self.db.flush()
 
+    async def list_by_ids(self, skill_ids: Iterable[UUID]) -> list[SkillDB]:
+        ids = list(skill_ids)
+        if not ids:
+            return []
+        stmt = self._skills().where(col(SkillDB.id).in_(ids))
+        return list((await self.db.execute(stmt)).scalars().all())
+
     async def list_existing_ids(self, skill_ids: Iterable[UUID]) -> set[UUID]:
         ids = list(skill_ids)
         if not ids:

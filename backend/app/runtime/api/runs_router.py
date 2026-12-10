@@ -365,6 +365,7 @@ async def enqueue_prompt(
             attachment_metadata,
             display_text=body.display_text,
             inline_text_files=body.inline_text_files,
+            skills=body.skills,
         ),
         multitask_strategy="enqueue",
         force_queue_position=True,

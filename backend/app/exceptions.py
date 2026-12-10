@@ -133,6 +133,12 @@ class CodeModeTimeoutError(DomainError):
     conversation in time."""
 
 
+class MCPServerError(DomainError):
+    """An MCP server failed a request the browser relayed through the backend
+    (an MCP App reading a resource or calling a tool): the failure is the
+    upstream server's, so it is a 502 carrying its message, not a bare 500."""
+
+
 #: HTTP status per domain exception — the whole translation table, in one place
 #: instead of one copy-paste handler each (design review §2.3).
 #:
@@ -152,6 +158,7 @@ STATUS: dict[type[DomainError], int] = {
     StaleApprovalError: 409,
     StaleRevisionError: 409,
     CodeModeTimeoutError: 504,
+    MCPServerError: 502,
     DomainError: 500,
 }
 

@@ -26,6 +26,7 @@ import {
   MessagesSquareIcon,
   PaperclipIcon,
   RefreshCcwIcon,
+  ScrollTextIcon,
 } from "lucide-react";
 import { FileIcon } from "@/components/artifacts/file-type-icon";
 import { SlackLogo } from "@/components/slack-logo";
@@ -97,6 +98,7 @@ import {
   getAttachmentIds,
   getFileAttachments,
   getImageGallery,
+  getInvokedSkills,
   getMcpAppInfo,
   getReasoning,
   getRefusal,
@@ -845,6 +847,7 @@ const UserTurn = ({
   const { text, context, source } = presentSideChannelMessage(
     typeof displayText === "string" ? displayText : message.text,
   );
+  const skills = getInvokedSkills(message);
   const inline = getFileAttachments(message);
   const hasInlineImages = inline.some(
     (attachment) => getMediaCategory(attachment) === "image",
@@ -942,6 +945,20 @@ const UserTurn = ({
       )}
       {context.length > 0 && (
         <SideChannelContextDetails messages={context} source={source} />
+      )}
+      {skills.length > 0 && (
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {skills.map((skill) => (
+            <span
+              key={skill.id}
+              className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2 py-0.5 text-xs font-medium text-foreground/80"
+              title={`Invoked the ${skill.name} skill`}
+            >
+              <ScrollTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              <span className="truncate">{skill.name}</span>
+            </span>
+          ))}
+        </div>
       )}
       {text && (
         <Message from="user">

@@ -13,9 +13,11 @@ from uuid import UUID
 
 from langchain_core.messages import BaseMessage
 from langgraph.types import Overwrite
+from pydantic import ValidationError
 
 from app.artifacts.keys import artifact_descriptors
 from app.memories.constants import MEMORY_TOOL_NAMES
+from app.skills.schemas import InvokedSkill
 
 
 def serialize_message(msg: Any) -> dict[str, Any]:
@@ -256,6 +258,17 @@ def serialize_public_message(msg: Any) -> dict[str, Any] | None:
     display_text = kwargs.get("display_text")
     if message_type == "human" and isinstance(display_text, str):
         safe_kwargs["display_text"] = display_text
+    skills = kwargs.get("skills")
+    if message_type == "human" and isinstance(skills, list):
+        safe_skills = []
+        for item in skills:
+            try:
+                skill = InvokedSkill.model_validate(item)
+            except ValidationError:
+                continue
+            safe_skills.append(skill.model_dump(mode="json"))
+        if safe_skills:
+            safe_kwargs["skills"] = safe_skills
     inline_text_files = kwargs.get("inline_text_files")
     if message_type == "human" and isinstance(inline_text_files, list):
         safe_inline_files = []

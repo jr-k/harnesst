@@ -240,6 +240,12 @@ export interface AgentSkill {
 	enabledByDefault?: boolean;
 }
 
+/** A skill a message invokes with the composer's `/` menu (`additional_kwargs.skills`). */
+export interface InvokedSkill {
+	id: string;
+	name: string;
+}
+
 /**
  * Same rule as the backend (`app/skills/schemas.py`) and the Agent Skills
  * spec: lowercase alphanumerics in hyphen-separated words.

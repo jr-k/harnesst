@@ -191,7 +191,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.order_by(ThreadDB.created_at.desc(), ThreadDB.id)
         stmt = self._join_read_state(stmt, user_id)
         if thread_ids is not None:
-            stmt = stmt.where(ThreadDB.id.in_(thread_ids))
+            stmt = stmt.where(ThreadDB.id.in_([str(i) for i in thread_ids]))
         if project_id is not None:
             stmt = stmt.where(ThreadDB.project_id == project_id)
         if folder_id is not None:

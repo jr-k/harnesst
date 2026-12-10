@@ -128,6 +128,11 @@ from app.sandbox.provider import (
     build_provider,
     open_sandbox,
 )
+from app.skills.invocation import (
+    SKILLS_NOTICE_KIND,
+    invoked_skills_notice,
+    with_invoked_skills,
+)
 from app.skills.middleware import read_only_files_middleware, skills_read_middleware
 from app.skills.runtime import (
     SkillsBackend,
@@ -825,6 +830,7 @@ class Agent:
         runtime_tool_interrupt_on: dict[str, bool] | None = None,
         runtime_instructions: str | None = None,
         usage: UsageRecorder | None = None,
+        invoked_skills: Sequence[SkillBundle] = (),
     ):
         self.thread = thread
         self.agent = agent
@@ -846,6 +852,9 @@ class Agent:
         self.runtime_instructions = runtime_instructions
         # One skill set for the whole graph, frozen for this run.
         self.skills = list(skills)
+        # Invoked with `/` in this turn's message; also part of `skills`
+        # unless the thread runs without tools.
+        self.invoked_skills = list(invoked_skills)
         self.project_context = project_context
         # The provider session exists only after the model first uses a sandbox
         # tool (or immediately when this turn attaches files).
@@ -918,11 +927,14 @@ class Agent:
         runtime_tools: Sequence[BaseTool] = (),
         runtime_tool_interrupt_on: dict[str, bool] | None = None,
         runtime_instructions: str | None = None,
+        invoked_skills: Sequence[SkillBundle] = (),
     ) -> Agent:
         """Resolve everything a run needs from the database.
 
         A resume (a HITL approval) resolves exactly as a first run does —
-        there is no per-thread copy of anything to reuse.
+        there is no per-thread copy of anything to reuse. `invoked_skills`
+        are the skills the turn's message invokes, resolved by the caller,
+        which knows the run's input and user.
         """
         user_id = str(thread.user_id)
 
@@ -1182,6 +1194,8 @@ class Agent:
                 exc_info=True,
             )
             skills = []
+        if invoked_skills and not force_no_tools:
+            skills = with_invoked_skills(skills, invoked_skills)
         try:
             observability = await WorkspaceObservabilityService(db).get_runtime_config(
                 thread.workspace_id
@@ -1218,6 +1232,7 @@ class Agent:
             runtime_tool_interrupt_on=runtime_tool_interrupt_on,
             runtime_instructions=runtime_instructions,
             usage=usage,
+            invoked_skills=invoked_skills,
         )
 
     def _web_search_tool(self, agent: ResolvedAgent) -> dict | None:
@@ -1517,6 +1532,12 @@ class Agent:
             if self._sandbox is not None and self._sandbox.replaced:
                 resolved_input = _with_host_notice(
                     resolved_input, SANDBOX_REPLACED_NOTICE, "sandbox_replaced"
+                )
+            if self.invoked_skills:
+                resolved_input = _with_host_notice(
+                    resolved_input,
+                    invoked_skills_notice(self.invoked_skills, files=bool(self.skills)),
+                    SKILLS_NOTICE_KIND,
                 )
             yield agent, resolved_input, config
 

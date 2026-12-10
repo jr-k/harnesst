@@ -38,6 +38,7 @@ import {
 	PaperclipIcon,
 	PlugIcon,
 	PlusIcon,
+	ScrollTextIcon,
 	TriangleAlertIcon,
 	UserRoundIcon,
 	WalletIcon,
@@ -91,6 +92,15 @@ import type {
 	ThreadToolMode,
 } from "@/types/threads";
 import { PromptQueue } from "./prompt-queue";
+import {
+	type SkillCommand,
+	SkillCommandMenu,
+	filterCommands,
+	findSlashQuery,
+	invokedSkillsInText,
+	removeInvocation,
+	useSkillCatalog,
+} from "./skill-command-menu";
 import {
 	ContextRing,
 	ContextUsagePanel,
@@ -516,6 +526,71 @@ const ChatPromptInput = ({
 		editingId && queuedPrompts.some((item) => item.id === editingId)
 			? editingId
 			: null;
+	const skillCatalog = useSkillCatalog(agentId);
+	const loadSkillCatalog = skillCatalog.load;
+	const promptText = controller.textInput.value;
+	// The caret while the textarea has the focus; the `/` menu follows it.
+	const [caret, setCaret] = useState<number | null>(null);
+	const [dismissedSlashStart, setDismissedSlashStart] = useState<number | null>(
+		null,
+	);
+	const [slashActiveIndex, setSlashActiveIndex] = useState(0);
+	const slash =
+		caret === null || completed ? null : findSlashQuery(promptText, caret);
+	const slashOpen = slash !== null && slash.start !== dismissedSlashStart;
+	const slashCommands = useMemo(
+		() =>
+			slashOpen
+				? filterCommands(skillCatalog.catalog?.commands ?? [], slash?.query ?? "")
+				: [],
+		[slashOpen, skillCatalog.catalog, slash?.query],
+	);
+	const activeSlashIndex = Math.min(
+		slashActiveIndex,
+		Math.max(0, slashCommands.length - 1),
+	);
+	const invokedSkills = useMemo(
+		() => invokedSkillsInText(promptText, skillCatalog.catalog),
+		[promptText, skillCatalog.catalog],
+	);
+	const mentionsSkill = /(?:^|\s)\/[a-z0-9]/.test(promptText);
+
+	useEffect(() => {
+		if (slashOpen) void loadSkillCatalog({ refresh: true }).catch(() => {});
+	}, [slashOpen, loadSkillCatalog]);
+
+	useEffect(() => {
+		// A restored draft can name skills before the menu was ever opened.
+		if (mentionsSkill) void loadSkillCatalog().catch(() => {});
+	}, [mentionsSkill, loadSkillCatalog]);
+
+	const pickSkill = (command: SkillCommand) => {
+		if (!slash) return;
+		const textarea = textareaRef.current;
+		const end = slash.start + 1 + slash.query.length;
+		const before = promptText.slice(0, slash.start);
+		const inserted = `/${command.name} `;
+		const next = before + inserted + promptText.slice(end).replace(/^ /, "");
+		const position = before.length + inserted.length;
+		controller.textInput.setInput(next);
+		setSlashActiveIndex(0);
+		setCaret(position);
+		requestAnimationFrame(() => {
+			textarea?.focus();
+			textarea?.setSelectionRange(position, position);
+		});
+	};
+
+	const withInvokedSkills = async (
+		message: PromptInputMessage,
+	): Promise<PromptInputMessage> => {
+		const text = message.text ?? "";
+		if (!/(?:^|\s)\/[a-z0-9]/.test(text)) return message;
+		const catalog =
+			skillCatalog.catalog ?? (await loadSkillCatalog().catch(() => null));
+		const skills = invokedSkillsInText(text, catalog);
+		return skills.length > 0 ? { ...message, skills } : message;
+	};
 	const agentToolDiscoveryMode =
 		toolDiscoveryConfig?.agentId === agentId
 			? toolDiscoveryConfig.mode
@@ -1021,10 +1096,11 @@ const ChatPromptInput = ({
 			}
 			return;
 		}
+		const sent = await withInvokedSkills(message);
 		const enqueue = async () => {
 			if (!(hasText || hasAttachments) || !onEnqueue) return;
 			try {
-				await onEnqueue(message);
+				await onEnqueue(sent);
 			} catch (error) {
 				if (error instanceof DOMException && error.name === "AbortError") {
 					throw error;
@@ -1077,7 +1153,7 @@ const ChatPromptInput = ({
 		}
 		directRunLockRef.current = true;
 		try {
-			await onSubmit(message);
+			await onSubmit(sent);
 		} catch (error) {
 			if (error instanceof DOMException && error.name === "AbortError") {
 				throw error;
@@ -1360,6 +1436,18 @@ const ChatPromptInput = ({
 						}}
 					/>
 				)}
+				{slashOpen && (
+					<div className="absolute right-0 bottom-full left-0 z-50 mb-2">
+						<SkillCommandMenu
+							commands={slashCommands}
+							query={slash.query}
+							loading={skillCatalog.loading}
+							activeIndex={activeSlashIndex}
+							onActiveIndexChange={setSlashActiveIndex}
+							onPick={pickSkill}
+						/>
+					</div>
+				)}
 				<PromptInput
 					globalDrop
 					multiple
@@ -1407,11 +1495,91 @@ const ChatPromptInput = ({
 				<PromptInputAttachments className="order-0 col-span-full w-full justify-start px-1.5 pt-1.5 pb-1 md:px-[18px] md:pt-4 md:pb-0">
 					{(attachment) => <PromptInputAttachment data={attachment} />}
 				</PromptInputAttachments>
+				{invokedSkills.length > 0 && (
+					<div className="order-0 col-span-full flex w-full flex-wrap gap-1.5 px-1.5 pt-1.5 md:px-[18px] md:pt-3">
+						{invokedSkills.map((skill) => (
+							<span
+								key={skill.id}
+								className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted/50 py-0.5 pr-0.5 pl-2 text-xs font-medium"
+							>
+								<ScrollTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
+								<span className="truncate">{skill.name}</span>
+								<button
+									type="button"
+									className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+									aria-label={`Remove the ${skill.name} skill`}
+									onClick={() => {
+										controller.textInput.setInput(
+											removeInvocation(promptText, skill.name),
+										);
+										textareaRef.current?.focus();
+									}}
+								>
+									<XIcon className="size-3" />
+								</button>
+							</span>
+						))}
+					</div>
+				)}
 				<PromptInputBody>
 					<PromptInputTextarea
 						ref={textareaRef}
 						disabled={queueLoading || completed}
+						role={slashOpen ? "combobox" : undefined}
+						aria-expanded={slashOpen ? true : undefined}
+						aria-controls={slashOpen ? "skill-command-menu" : undefined}
+						aria-activedescendant={
+							slashOpen && slashCommands[activeSlashIndex]
+								? `skill-command-${slashCommands[activeSlashIndex].id}`
+								: undefined
+						}
+						onSelect={(event) => {
+							setCaret(event.currentTarget.selectionStart);
+						}}
+						onChange={(event) => {
+							const { value, selectionStart } = event.currentTarget;
+							setCaret(selectionStart);
+							setSlashActiveIndex(0);
+							if (!findSlashQuery(value, selectionStart)) {
+								setDismissedSlashStart(null);
+							}
+						}}
+						onFocus={(event) => {
+							setCaret(event.currentTarget.selectionStart);
+						}}
+						onBlur={() => {
+							setCaret(null);
+						}}
 						onKeyDown={(event) => {
+							if (slashOpen && !event.nativeEvent.isComposing) {
+								const count = slashCommands.length;
+								if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+									event.preventDefault();
+									if (count > 0) {
+										const step = event.key === "ArrowDown" ? 1 : -1;
+										setSlashActiveIndex(
+											(activeSlashIndex + step + count) % count,
+										);
+									}
+									return;
+								}
+								if (
+									(event.key === "Enter" && !event.shiftKey) ||
+									event.key === "Tab"
+								) {
+									const command = slashCommands[activeSlashIndex];
+									if (command) {
+										event.preventDefault();
+										pickSkill(command);
+										return;
+									}
+								}
+								if (event.key === "Escape") {
+									event.preventDefault();
+									setDismissedSlashStart(slash.start);
+									return;
+								}
+							}
 							// Escape leaves edit mode without saving: the lease is
 							// released and the pre-edit draft comes back.
 							if (event.key !== "Escape" || !effectiveEditingId) return;

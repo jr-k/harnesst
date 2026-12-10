@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/input-group";
 import { useSendShortcut } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
+import type { InvokedSkill } from "@/types/skills";
 import type { FileUIPart } from "./attachments";
 import { PaperclipIcon, XIcon } from "lucide-react";
 import { FileIcon } from "@/components/artifacts/file-type-icon";
@@ -565,6 +566,7 @@ export const PromptInputAddAttachmentButton = ({
 export type PromptInputMessage = {
 	text?: string;
 	files?: FileUIPart[];
+	skills?: InvokedSkill[];
 };
 
 export type PromptInputProps = Omit<

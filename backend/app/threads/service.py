@@ -599,6 +599,11 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 **({"attachments": attachment_metadata} if attachment_metadata else {}),
                 **({"display_text": text} if inline_text_parts else {}),
                 **(
+                    {"skills": [skill.model_dump(mode="json") for skill in data.skills]}
+                    if data.skills
+                    else {}
+                ),
+                **(
                     {
                         "inline_text_files": [
                             {

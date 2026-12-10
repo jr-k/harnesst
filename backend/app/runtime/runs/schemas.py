@@ -7,6 +7,8 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from app.runtime.protocol.events import KNOWN_CHANNELS
 from app.runtime.runs.models import RunDB
 from app.runtime.runs.state import MultitaskStrategy, RunStatus
+from app.skills.invocation import MAX_INVOKED_SKILLS, skills_still_named
+from app.skills.schemas import InvokedSkill
 
 
 class RunCreate(BaseModel):
@@ -122,6 +124,9 @@ class QueuedPromptCreate(BaseModel):
     attachment_ids: list[UUID] = Field(default_factory=list, max_length=10)
     display_text: str | None = Field(default=None, max_length=100_000)
     inline_text_files: list[InlineTextFile] = Field(default_factory=list, max_length=10)
+    skills: list[InvokedSkill] = Field(
+        default_factory=list, max_length=MAX_INVOKED_SKILLS
+    )
 
 
 class QueuedPromptPatch(BaseModel):
@@ -471,6 +476,16 @@ def run_input_content_error(agent_input: dict[str, Any]) -> str | None:
         display_text = kwargs.get("display_text")
         if isinstance(display_text, str) and len(display_text) > 100_000:
             return "A prompt can contain at most 100,000 characters"
+        raw_skills = kwargs.get("skills", [])
+        if not isinstance(raw_skills, list):
+            return "Invoked skills must be a list"
+        if len(raw_skills) > MAX_INVOKED_SKILLS:
+            return f"A message can invoke at most {MAX_INVOKED_SKILLS} skills"
+        try:
+            for skill in raw_skills:
+                InvokedSkill.model_validate(skill)
+        except ValidationError:
+            return "Invoked skill references are invalid"
     return None
 
 
@@ -480,11 +495,17 @@ def queued_prompt_input(
     *,
     display_text: str | None = None,
     inline_text_files: list[InlineTextFile] | None = None,
+    skills: list[InvokedSkill] | None = None,
 ) -> dict:
     message: dict[str, Any] = {"type": "human", "content": content}
     additional_kwargs = {
         **({"attachments": attachments} if attachments else {}),
         **({"display_text": display_text} if display_text is not None else {}),
+        **(
+            {"skills": [skill.model_dump(mode="json") for skill in skills]}
+            if skills
+            else {}
+        ),
         **(
             {
                 "inline_text_files": [
@@ -511,6 +532,11 @@ def queued_prompt_input_with_text(record: RunDB, text: str) -> dict:
         additional_kwargs = dict(additional_kwargs)
         if "display_text" in additional_kwargs:
             additional_kwargs["display_text"] = text
+        if isinstance(additional_kwargs.get("skills"), list):
+            if skills := skills_still_named(additional_kwargs["skills"], text):
+                additional_kwargs["skills"] = skills
+            else:
+                additional_kwargs.pop("skills")
     if not isinstance(content, list):
         updated = queued_prompt_input(text)
         if isinstance(additional_kwargs, dict):
