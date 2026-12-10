@@ -44,6 +44,7 @@ import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { compareFolders, compareThreads } from "@/lib/project-folders";
+import { compareTeams } from "@/lib/teams";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -117,10 +118,12 @@ function ProjectVisibilityIcon({
 				: "Workspace";
 	const selectedTeams =
 		visibility === "teams"
-			? teamIds.flatMap((teamId) => {
-					const team = teams.find((candidate) => candidate.id === teamId);
-					return team ? [team] : [];
-				})
+			? teamIds
+					.flatMap((teamId) => {
+						const team = teams.find((candidate) => candidate.id === teamId);
+						return team ? [team] : [];
+					})
+					.sort(compareTeams)
 			: [];
 	const detail =
 		selectedTeams.length > 0
@@ -136,16 +139,17 @@ function ProjectVisibilityIcon({
 				<Icon className="size-3.5" />
 				{visibility === "teams" && teamIds.length > 0 && (
 					<span className="flex -space-x-0.5" aria-hidden="true">
-						{teamIds.slice(0, 2).map((teamId) => {
-							const team = teams.find((candidate) => candidate.id === teamId);
-							return (
+						{teamIds
+							.map((id) => ({ id, team: teams.find((candidate) => candidate.id === id) }))
+							.sort((a, b) => compareTeams(a.team, b.team))
+							.slice(0, 2)
+							.map(({ id, team }) => (
 								<span
-									key={teamId}
+									key={id}
 									className="size-1.5 rounded-full border border-sidebar"
 									style={{ backgroundColor: team?.color ?? "#78909C" }}
 								/>
-							);
-						})}
+							))}
 					</span>
 				)}
 			</span>
@@ -206,8 +210,9 @@ export function ProjectsTree({
 
 	useEffect(() => {
 		let cancelled = false;
+		// The active workspace, implicitly: naming it requires workspace admin.
 		void teamsApi
-			.listTeams(workspaceId === "unknown" ? undefined : workspaceId)
+			.listTeams()
 			.then((nextTeams) => {
 				if (!cancelled) setTeams(nextTeams);
 			})

@@ -32,6 +32,7 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { UsageBadge } from "@/components/usage/usage-badge";
+import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { RowActionLink } from "@/components/ui/row-action-link";
 import { GroupedCardTree } from "@/components/ui/grouped-card-tree";
@@ -465,6 +466,18 @@ export default function TriggerList({
 			),
 		},
 		{
+			key: "visibility",
+			header: "Visibility",
+			width: "120px",
+			sortValue: (trigger) => trigger.visibility,
+			cell: (trigger) => (
+				<VisibilityBadge
+					visibility={trigger.visibility}
+					teamIds={trigger.teamIds}
+				/>
+			),
+		},
+		{
 			key: "options",
 			header: "Options",
 			width: "84px",
@@ -609,7 +622,7 @@ export default function TriggerList({
 				rowKey={(trigger) => trigger.id}
 				isLoading
 				scrollBody
-				minTableWidth="1372px"
+				minTableWidth="1492px"
 				bleedOnNarrow
 			/>
 		) : (
@@ -684,7 +697,7 @@ export default function TriggerList({
 						selection.toggle(trigger.id, shiftKey);
 					}}
 					scrollBody
-					minTableWidth="1372px"
+					minTableWidth="1492px"
 					bleedOnNarrow
 					groupTree={{
 						...groupTree,

@@ -17,11 +17,13 @@ import {
 	Loader2,
 	Unplug,
 	UserMinus,
+	Bot,
 } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import InviteDialog from "./invite-dialog";
 import NewTeamDialog, { type Team } from "./new-team-dialog";
+import { TeamAgentsDialog, useConfigurableAgents } from "./team-agents-dialog";
 import {
 	WorkspacePage,
 	WorkspaceTopBarButton,
@@ -191,6 +193,8 @@ export default function UsersPage() {
 	const [isLoading, setIsLoading] = useState(true);
 	const [errorDialogOpen, setErrorDialogOpen] = useState(false);
 	const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
+	const [agentsTeam, setAgentsTeam] = useState<Team | null>(null);
+	const canManageTeamAgents = useConfigurableAgents().length > 0;
 	const [newTeamDialogOpen, setNewTeamDialogOpen] = useState(false);
 	const [pendingTeamUserId, setPendingTeamUserId] = useState<string | null>(null);
 	const [editingTeam, setEditingTeam] = useState<Team | null>(null);
@@ -775,9 +779,17 @@ export default function UsersPage() {
 	const renderTeamControl = (user: User) => {
 		const team = user.teamId ? teamsById.get(user.teamId) : undefined;
 		if (!isAdmin) {
-			return (
-				<span className="text-[12.5px] font-medium text-subtle dark:text-muted-foreground">
-					{team?.name ?? "No team"}
+			return team ? (
+				<span className="flex min-w-0 items-center gap-[7px] text-[12.5px] font-medium text-subtle dark:text-muted-foreground">
+					<span
+						className="size-1.5 shrink-0 rounded-full"
+						style={{ background: team.color ?? "#9E9E9E" }}
+					/>
+					<span className="truncate">{team.name}</span>
+				</span>
+			) : (
+				<span className="text-[12.5px] font-medium text-meta dark:text-panel-dim">
+					No team
 				</span>
 			);
 		}
@@ -1158,6 +1170,12 @@ export default function UsersPage() {
 				}}
 				summary={mcpDisconnect?.summary ?? null}
 				title={`${mcpDisconnect?.who ?? "User"}'s MCP accounts`}
+			/>
+			<TeamAgentsDialog
+				team={agentsTeam}
+				onOpenChange={(open) => {
+					if (!open) setAgentsTeam(null);
+				}}
 			/>
 			{isAdmin && (
 				<InviteDialog
@@ -1576,6 +1594,18 @@ export default function UsersPage() {
 										<Users className="size-3.5" />
 										View members
 									</button>
+									{canManageTeamAgents && (
+										<button
+											type="button"
+											onClick={() => {
+												setAgentsTeam(team);
+											}}
+											className={TEAM_ACTION_CLASS}
+										>
+											<Bot className="size-3.5" />
+											Agents
+										</button>
+									)}
 									{isAdmin && (
 										<>
 											<button
@@ -1617,6 +1647,17 @@ export default function UsersPage() {
 													handleViewTeamMembers(team);
 												},
 											},
+											...(canManageTeamAgents
+												? [
+														{
+															label: "Agents",
+															icon: <Bot />,
+															onClick: () => {
+																setAgentsTeam(team);
+															},
+														},
+													]
+												: []),
 											{ separator: true },
 											{
 												label: "Edit name and color",

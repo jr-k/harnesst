@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/tooltip";
 import * as teamsApi from "@/lib/api/resources/teams";
 import { isDesktop } from "@/lib/desktop";
+import { compareTeams } from "@/lib/teams";
 import { cn } from "@/lib/utils";
 import type { Team } from "@/types/users";
 import type { ResourceVisibility } from "@/types/visibility";
@@ -67,10 +68,12 @@ function VisibilityPickerControl({
 	}, [query, teams]);
 	const selectedTeams = useMemo(() => {
 		const teamsById = new Map(teams.map((team) => [team.id, team]));
-		return teamIds.flatMap((teamId) => {
-			const team = teamsById.get(teamId);
-			return team ? [team] : [];
-		});
+		return teamIds
+			.flatMap((teamId) => {
+				const team = teamsById.get(teamId);
+				return team ? [team] : [];
+			})
+			.sort(compareTeams);
 	}, [teamIds, teams]);
 
 	const chooseVisibility = (next: ResourceVisibility) => {
