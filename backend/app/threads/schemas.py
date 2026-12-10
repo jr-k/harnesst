@@ -7,6 +7,8 @@ from sqlmodel import Field, SQLModel
 
 from app.model_providers.models import ModelCredentialSource
 from app.runtime.runs.state import RunStatus
+from app.skills.invocation import MAX_INVOKED_SKILLS
+from app.skills.schemas import InvokedSkill
 from app.threads.models import ThreadBase, ThreadToolMode
 
 
@@ -40,6 +42,9 @@ class ThreadStartCreate(BaseModel):
     project_id: UUID | None = None
     folder_id: UUID | None = None
     message_text: str = PydanticField(default="", max_length=100_000)
+    skills: list[InvokedSkill] = PydanticField(
+        default_factory=list, max_length=MAX_INVOKED_SKILLS
+    )
     include_images: bool = True
     store_files: bool = False
 

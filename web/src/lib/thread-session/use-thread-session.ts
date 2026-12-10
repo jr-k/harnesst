@@ -644,6 +644,14 @@ export function useThreadSession({
           ...(Array.isArray(input.content)
             ? { display_text: input.displayText }
             : {}),
+          ...(input.skills.length > 0
+            ? {
+                skills: input.skills.map((skill) => ({
+                  id: skill.id,
+                  name: skill.name,
+                })),
+              }
+            : {}),
           ...(input.inlineTextFiles.length > 0
             ? {
                 inline_text_files: input.inlineTextFiles.map((file) => ({

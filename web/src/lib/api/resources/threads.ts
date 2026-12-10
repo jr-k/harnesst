@@ -213,6 +213,7 @@ export async function startThread(
 				disabled_subagent_ids: payload.disabledSubagentIds,
 			},
 			message_text: message.text ?? "",
+			skills: message.skills ?? [],
 			include_images: includeImages,
 			store_files: storeFiles,
 		}),
@@ -435,6 +436,7 @@ export async function enqueuePrompt(
 			attachmentIds: attachments.map((attachment) => attachment.id),
 			displayText,
 			inlineTextFiles: input.inlineTextFiles,
+			skills: input.skills,
 			...(displayText.trim() ? { text: displayText } : {}),
 		},
 		// Enqueues are serialized by the queue hook: one request that never

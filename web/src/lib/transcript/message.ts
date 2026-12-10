@@ -1,5 +1,6 @@
 import type { BaseMessage } from "@langchain/core/messages";
 import type { AttachmentData } from "@/components/ai-elements/attachments";
+import type { InvokedSkill } from "@/types/skills";
 
 /** Reasoning text: v1 `reasoning` blocks, or DeepSeek's `reasoning_content`
  *  on checkpoints written before the v3 protocol. */
@@ -147,6 +148,19 @@ export function getAttachmentIds(message: BaseMessage): string[] {
       return [(item as { id: string }).id];
     }
     return [];
+  });
+}
+
+/** The skills a human message invoked with the composer's `/` menu. */
+export function getInvokedSkills(message: BaseMessage): InvokedSkill[] {
+  const skills = message.additional_kwargs?.skills;
+  if (!Array.isArray(skills)) return [];
+  return skills.flatMap((item) => {
+    if (typeof item !== "object" || item === null) return [];
+    const { id, name } = item as { id?: unknown; name?: unknown };
+    return typeof id === "string" && typeof name === "string"
+      ? [{ id, name }]
+      : [];
   });
 }
 

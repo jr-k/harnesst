@@ -27,7 +27,7 @@ from app.database import AsyncSessionLocal, get_checkpointer
 from app.exceptions import root_cause
 from app.mcp.client.exceptions import as_oauth_required
 from app.runtime.agent import Agent
-from app.runtime.checkpoints import checkpoint_thread_id
+from app.runtime.checkpoints import checkpoint_thread_id, get_checkpoint_state
 from app.runtime.hitl import pending_interrupt
 from app.runtime.model_errors import describe_model_error
 from app.runtime.protocol.wire import encode_event
@@ -39,6 +39,8 @@ from app.runtime.runs.models import RunDB
 from app.runtime.runs.service import RunService
 from app.runtime.runs.settings import run_settings
 from app.runtime.runs.state import RunStatus, mcp_reauth_error
+from app.skills.invocation import invoked_skill_ids, resolve_invoked_skills
+from app.skills.schemas import SkillBundle
 from app.threads.models import ThreadDB
 from app.users.models import UserDB
 from app.workspaces.repository import WorkspaceRepository
@@ -281,6 +283,8 @@ class RunWorker:
                 }
             if runtime_instructions:
                 runtime_options["runtime_instructions"] = runtime_instructions
+            if invoked_skills := await self._invoked_skills(db, record, user):
+                runtime_options["invoked_skills"] = invoked_skills
             agent = await Agent.build(
                 thread=thread,
                 db=db,
@@ -335,6 +339,41 @@ class RunWorker:
                     liveness.run_id,
                     exc_info=True,
                 )
+
+    async def _invoked_skills(
+        self, db: AsyncSession, record: RunDB, user: UserDB
+    ) -> list[SkillBundle]:
+        """The skills the turn's message invokes with `/`. A run without
+        input (a resume, a regeneration) continues or redoes the latest turn,
+        so its message is read off the checkpoint."""
+        try:
+            if record.input is not None:
+                messages = record.input.get("messages")
+            else:
+                async with get_checkpointer() as checkpointer:
+                    state = await get_checkpoint_state(
+                        checkpointer,
+                        checkpoint_thread_id(record.workspace_id, record.thread_id),
+                    )
+                last = next(
+                    (
+                        message
+                        for message in reversed(state.messages)
+                        if message.type == "human" and message.name != "host"
+                    ),
+                    None,
+                )
+                messages = [last] if last is not None else []
+            return await resolve_invoked_skills(
+                db, record.workspace_id, user, invoked_skill_ids(messages)
+            )
+        except Exception:  # noqa: BLE001 — the message still runs without them
+            logger.warning(
+                "Could not resolve the skills invoked by run %s; continuing without them",
+                record.id,
+                exc_info=True,
+            )
+            return []
 
     async def _is_interrupted(self, workspace_id, thread_id: str) -> bool:
         async with get_checkpointer() as checkpointer:

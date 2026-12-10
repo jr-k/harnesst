@@ -1,5 +1,6 @@
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
 import { UserFacingError } from "@/lib/api/errors";
+import type { InvokedSkill } from "@/types/skills";
 
 /** A human turn as the backend accepts it: plain text, or LangChain content blocks. */
 export type HumanContent = string | Array<Record<string, unknown>>;
@@ -19,6 +20,7 @@ export interface HumanInput {
 		filename: string;
 		mediaType: string;
 	}>;
+	skills: InvokedSkill[];
 }
 
 type UploadFile = (
@@ -267,7 +269,13 @@ export async function promptMessageToInput(
 		inlineTextFiles.length === 0
 			? (parts[0].text as string)
 			: parts;
-	return { content, attachments, displayText: text, inlineTextFiles };
+	return {
+		content,
+		attachments,
+		displayText: text,
+		inlineTextFiles,
+		skills: message.skills ?? [],
+	};
 }
 
 /**

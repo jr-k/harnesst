@@ -31,6 +31,10 @@ harnesst needs on top of the framework defaults are decided once:
   HTML to the MCP session, so terminating it kills the token before the
   browser uses it. The SDK transport takes ``terminate_on_close``; FastMCP's
   ``StreamableHttpTransport`` does not forward it, hence the small subclass.
+* **SSE event size.** The SDK refuses any single SSE event over 1 MiB. An
+  MCP App's UI resource is one self-contained HTML bundle in one event, and
+  GitHub's exceeds that, so the bound is raised to
+  :data:`MAX_SSE_EVENT_SIZE`, still finite against a runaway server.
 
 The FastMCP client is reentrant and hosts its session in a background task, so
 its context manager may be entered and exited from different tasks — the
@@ -97,6 +101,7 @@ logging.getLogger("mcp.client.streamable_http").addFilter(_DropLateSSEMessages()
 # MCP Apps extension identifier and the capability payload a host advertises.
 # https://github.com/modelcontextprotocol/ext-apps (spec 2026-01-26).
 UI_EXTENSION = "io.modelcontextprotocol/ui"
+MAX_SSE_EVENT_SIZE = 32 * 1024 * 1024
 UI_CAPABILITY = {"mimeTypes": ["text/html;profile=mcp-app"]}
 
 CLIENT_INFO = Implementation(name="harnesst", version=BACKEND_VERSION)
@@ -337,7 +342,10 @@ class SessionKeepingTransport(StreamableHttpTransport):
         async with (  # noqa: SIM117 — nesting is deliberate, see above
             http_client,
             streamable_http_client(
-                self.url, http_client=http_client, terminate_on_close=False
+                self.url,
+                http_client=http_client,
+                terminate_on_close=False,
+                max_sse_event_size=self.max_sse_event_size,
             ) as (read_stream, write_stream),
         ):
             async with options.session_class(
@@ -431,6 +439,7 @@ def build_client(spec: ConnectionSpec, *, terminate_on_close: bool = True) -> Cl
         headers=_transport_headers(spec),
         auth=spec.auth,
         httpx_client_factory=httpx_client_factory,
+        max_sse_event_size=MAX_SSE_EVENT_SIZE,
     )
     client = RecoveringClient(
         transport,

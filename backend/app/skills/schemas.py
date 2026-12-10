@@ -120,6 +120,14 @@ class SkillBundle(BaseModel):
         return self
 
 
+class InvokedSkill(BaseModel):
+    """A skill the user invoked in a message with the composer's `/` menu, as
+    the message's ``additional_kwargs.skills`` carries it."""
+
+    id: UUID
+    name: str = Field(min_length=1, max_length=64)
+
+
 class SkillSave(BaseModel):
     """Create/update payload: the SKILL.md text and the files. `revision` is
     the revision the client last read — required on update, refused when
