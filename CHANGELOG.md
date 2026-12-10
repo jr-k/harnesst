@@ -1,5 +1,18 @@
 # Changelog
 
+## [2026.12.48](https://github.com/jr-k/harnesst/compare/v2026.12.47...v2026.12.48) (2026-12-10)
+
+
+### Features
+
+* **chat:** invoke skills with / commands in the composer ([5204a8a](https://github.com/jr-k/harnesst/commit/5204a8ab0dc7f31de14c6b8de470fe465da717e3))
+
+
+### Bug Fixes
+
+* **mcp-apps:** load app resources larger than 1 MiB and report MCP server failures as 502 ([5204a8a](https://github.com/jr-k/harnesst/commit/5204a8ab0dc7f31de14c6b8de470fe465da717e3))
+* **threads:** filter threads by id without a VARCHAR/UUID mismatch ([5204a8a](https://github.com/jr-k/harnesst/commit/5204a8ab0dc7f31de14c6b8de470fe465da717e3))
+
 ## [2026.12.47](https://github.com/jr-k/harnesst/compare/v2026.12.46...v2026.12.47) (2026-12-10)
 
 
