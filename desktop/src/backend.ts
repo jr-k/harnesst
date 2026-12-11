@@ -1,7 +1,8 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
-import type { Ports } from "./config";
+import { type BackendEnv, savedBackendEnv } from "./backend-env";
+import { type Ports, readConfig } from "./config";
 import { dataDir, runtimePath } from "./paths";
 import { browserHost } from "./browser";
 import { DATABASE_NAME, DATABASE_USER } from "./postgres";
@@ -16,6 +17,8 @@ export class Backend {
 	private child: ChildProcess | null = null;
 	private exitReason: string | null = null;
 	private stopping = false;
+	/** The user's variables (Settings › Advanced) this process started with. */
+	appliedEnv: BackendEnv = {};
 
 	constructor(
 		private readonly ports: Ports,
@@ -31,8 +34,12 @@ export class Backend {
 	async start(): Promise<void> {
 		const log = openLog("backend");
 		const python = runtimePath("python");
+		this.appliedEnv = savedBackendEnv(readConfig().backendEnv);
 		const env: NodeJS.ProcessEnv = {
 			...process.env,
+			// The user's own settings win over the OS environment, never over
+			// what the app sets below.
+			...this.appliedEnv,
 			PYTHONHOME: undefined,
 			PYTHONPATH: undefined,
 			PYTHONNOUSERSITE: "1",

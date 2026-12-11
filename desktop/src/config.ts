@@ -19,6 +19,8 @@ export interface DesktopConfig {
 	installingVersion?: string;
 	/** When that restart quit the app (epoch ms). */
 	installRequestedAt?: number;
+	/** Extra environment variables for the local backend (Settings › Advanced). */
+	backendEnv?: Record<string, string>;
 }
 
 const configFile = path.join(dataDir, "config.json");

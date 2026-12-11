@@ -27,6 +27,7 @@ import WorkspaceObservability from "./workspace-observability";
 import ProfileSettings, { type ProfileSection } from "./profile-settings";
 import ProfileMemories from "./profile-memories";
 import ProfileThreads from "./profile-threads";
+import DesktopAdvancedSettings from "./desktop-advanced";
 import {
 	AboutSettings,
 	AppearanceSettings,
@@ -147,6 +148,7 @@ type PersonalSection =
 	| "memories"
 	| "threads"
 	| "tokens"
+	| "advanced"
 	| "about";
 
 /** Sections renamed since, still reachable from older links. */
@@ -185,6 +187,11 @@ const PAGE_COPY: Record<string, { title: string; description?: string }> = {
 		title: "Access tokens",
 		description:
 			"Authenticate external services against the API: n8n, the invoke endpoint, scripts. Tokens act as you.",
+	},
+	advanced: {
+		title: "Advanced",
+		description:
+			"Environment variables the local server starts with. Changes apply when it restarts.",
 	},
 	about: { title: "About" },
 	"workspace:models": {
@@ -574,6 +581,7 @@ export default function SettingsPage() {
 						{showSection("notifications") && <NotificationSettings />}
 						{showSection("keyboard") && <KeyboardSettings />}
 						{showSection("computer") && <ComputerSettings />}
+						{showSection("advanced") && <DesktopAdvancedSettings />}
 						{showSection("about") && <AboutSettings />}
 
 						<section className={isProfilePane ? "" : "hidden"}>

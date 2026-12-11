@@ -13,6 +13,7 @@ import {
 	session,
 	shell,
 } from "electron";
+import { parseBackendEnv, savedBackendEnv } from "./backend-env";
 import { browserHost } from "./browser";
 import { ComputerBridge } from "./computer";
 import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./config";
@@ -316,7 +317,17 @@ async function fail(mode: Mode, reason: string): Promise<void> {
 	setState({ view: "failed", message: reason, mode });
 }
 
-async function launchLocal(): Promise<void> {
+/** Restart the local server, e.g. to apply Settings › Advanced, then reopen `returnTo`. */
+async function restartLocal(returnTo: string): Promise<void> {
+	if (quitting || !stack) return;
+	showLauncher();
+	appWindow?.destroy();
+	appWindow = null;
+	appOrigin = null;
+	await launchLocal(returnTo);
+}
+
+async function launchLocal(returnTo = "/"): Promise<void> {
 	showLauncher();
 	const firstLaunch = !fs.existsSync(path.join(dataDir, "postgres"));
 	const update = updateOutcome;
@@ -332,7 +343,7 @@ async function launchLocal(): Promise<void> {
 		appOrigin = local.origin;
 		const win = createAppWindow("local");
 		const { needsModelSetup } = await local.openSession(win.webContents.session);
-		await win.loadURL(new URL(needsModelSetup ? "/onboarding/models" : "/", local.origin).toString());
+		await win.loadURL(new URL(needsModelSetup ? "/onboarding/models" : returnTo, local.origin).toString());
 		showAppWindow(win);
 		requestLocalNetworkAccess();
 	} catch (error) {
@@ -400,6 +411,37 @@ function fromAppPage(event: IpcMainInvokeEvent): boolean {
 	} catch {
 		return false;
 	}
+}
+
+/** The local app's page: only it may change how the local server starts. */
+function fromLocalAppPage(event: IpcMainInvokeEvent): boolean {
+	return stack !== null && fromAppPage(event);
+}
+
+function registerSettingsIpc(): void {
+	ipcMain.handle("settings:get", (event) => {
+		if (!fromLocalAppPage(event) || !stack) return null;
+		return {
+			saved: savedBackendEnv(readConfig().backendEnv),
+			applied: stack.appliedBackendEnv,
+		};
+	});
+	ipcMain.handle("settings:save", (event, value: unknown) => {
+		if (!fromLocalAppPage(event)) return null;
+		const parsed = parseBackendEnv(value);
+		if ("error" in parsed) return parsed;
+		updateConfig({ backendEnv: parsed.env });
+		return { saved: parsed.env };
+	});
+	ipcMain.handle("settings:restart", (event, value: unknown) => {
+		if (!fromLocalAppPage(event)) return false;
+		const returnTo = typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+		// After the reply: the restart closes the window that asked for it.
+		setImmediate(() => {
+			void restartLocal(returnTo);
+		});
+		return true;
+	});
 }
 
 function registerLauncherIpc(): void {
@@ -547,6 +589,7 @@ if (!app.requestSingleInstanceLock()) {
 			callback(false);
 		});
 		registerLauncherIpc();
+		registerSettingsIpc();
 		await browserHost.start(fromAppPage);
 		buildMenu();
 		const installing = await pendingInstall();

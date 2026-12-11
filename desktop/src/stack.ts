@@ -1,5 +1,6 @@
 import type { Session } from "electron";
 import { Backend } from "./backend";
+import type { BackendEnv } from "./backend-env";
 import { readConfig, updateConfig } from "./config";
 import { reservePorts } from "./ports";
 import { Postgres } from "./postgres";
@@ -41,6 +42,11 @@ export class LocalStack {
 		onStep("interface");
 		this.web = new WebServer(ports, this.onCrash);
 		await this.web.start();
+	}
+
+	/** The Settings › Advanced variables the running backend started with. */
+	get appliedBackendEnv(): BackendEnv {
+		return this.backend?.appliedEnv ?? {};
 	}
 
 	async openSession(session: Session): Promise<LocalSession> {

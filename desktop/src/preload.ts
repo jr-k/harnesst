@@ -21,6 +21,13 @@ if (location.protocol === "file:") {
 } else {
 	contextBridge.exposeInMainWorld("harnesstShell", {
 		platform: process.platform,
+		// Settings › Advanced: the local server's environment variables. The
+		// main process only answers the local app's page.
+		settings: {
+			get: () => ipcRenderer.invoke("settings:get"),
+			save: (env: Record<string, string>) => ipcRenderer.invoke("settings:save", env),
+			restart: (returnTo: string) => ipcRenderer.invoke("settings:restart", returnTo),
+		},
 		browser: {
 			attach: (threadId: string, rect: unknown) => ipcRenderer.invoke("browser:attach", threadId, rect),
 			state: (threadId: string) => ipcRenderer.invoke("browser:state", threadId),

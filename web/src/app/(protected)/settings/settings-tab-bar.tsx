@@ -20,6 +20,7 @@ import {
 	SlidersHorizontal,
 	SwatchBook,
 	UserRound,
+	Wrench,
 	type LucideIcon,
 } from "lucide-react";
 import { isDesktop } from "@/lib/desktop";
@@ -115,6 +116,14 @@ export const PROFILE_TABS: TabDefinition[] = [
 		keywords: "api personal access token pat developer",
 	},
 	{
+		key: "advanced",
+		label: "Advanced",
+		icon: Wrench,
+		group: "App",
+		keywords:
+			"environment variables env step limit recursion timeout duration retention logs debug server",
+	},
+	{
 		key: "about",
 		label: "About",
 		icon: Info,
@@ -173,9 +182,11 @@ export const ADMIN_TABS: TabDefinition[] = [
 // Password, two-factor, sign-in methods and webhook-based messaging channels
 // need accounts or a public URL, which the desktop app has neither of.
 const DESKTOP_HIDDEN_TABS = new Set(["security", "authentication", "messaging"]);
+// The local server's environment, which only the desktop app starts.
+const DESKTOP_ONLY_TABS = new Set(["advanced"]);
 
 export function isSettingsTabAvailable(key: string): boolean {
-	return !isDesktop || !DESKTOP_HIDDEN_TABS.has(key);
+	return isDesktop ? !DESKTOP_HIDDEN_TABS.has(key) : !DESKTOP_ONLY_TABS.has(key);
 }
 
 /** Tabs for the page's current family: every personal section, or the
