@@ -34,7 +34,7 @@ from app.redis_client import get_redis
 
 logger = logging.getLogger(__name__)
 
-_CHANNEL_ID = re.compile(r"^[CG][A-Z0-9]+$")
+_CHANNEL_ID = re.compile(r"^[CGD][A-Z0-9]+$")
 _MESSAGE_TS = re.compile(r"^\d+\.\d+$")
 _MAX_SCANNED_MESSAGES = 1_000
 _MAX_RESULT_TEXT_CHARS = 1_500
@@ -323,8 +323,8 @@ def _bound_slack_tools(targets: Sequence[SlackTarget]) -> tuple[BaseTool, ...]:
         """Search recent messages in a channel this agent's Slack bot can read.
 
         `channel` accepts an exact or approximate channel name, such as
-        `transfo`, `transfo ia`, or `#transfo-ia`, as well as a C... or G...
-        channel ID. The tool lists accessible channels and picks a name only
+        `transfo`, `transfo ia`, or `#transfo-ia`, as well as a C..., G... or
+        D... conversation ID. The tool lists accessible channels and picks a name only
         when the match is unambiguous. Use this before replying when the user
         identifies a message by text rather than by Slack timestamp. Returns
         JSON containing each matching message's `ts` and reply-ready `thread_ts`.
@@ -392,14 +392,17 @@ def _bound_slack_tools(targets: Sequence[SlackTarget]) -> tuple[BaseTool, ...]:
     ) -> str:
         """Post a Slack message as this agent's dedicated Slack bot.
 
-        This is the primary tool for any explicit request to send, post,
-        publish, share, or forward content on Slack, including requests made
-        from web chat and scheduled runs. Use it directly instead of a browser,
-        computer-control tool, or external Slack MCP. `channel` accepts an exact
-        or approximate name. The tool lists accessible channels and publishes
-        only when one match is clearly better than the alternatives. To reply
-        below an existing message, pass the `thread_ts` returned by
-        `slack_search_channel_messages`.
+        Prefer this tool for explicit requests to send, post, publish, share,
+        or forward content on Slack, including requests made from web chat and
+        scheduled runs. The message is posted by the bot, not by the user, and
+        only where the bot is a member. When the bot cannot reach the
+        conversation (for example a DM between the user and someone else), or
+        the message must come from the user, use another available Slack tool
+        such as a Slack MCP instead. `channel` accepts an exact or approximate
+        name, or a C..., G... or D... conversation ID. The tool lists accessible
+        channels and publishes only when one match is clearly better than the
+        alternatives. To reply below an existing message, pass the `thread_ts`
+        returned by `slack_search_channel_messages`.
         """
         resolved = await _resolve_channel(targets, channel, require_read=False)
         resolved_thread = _thread_ts(thread_ts)

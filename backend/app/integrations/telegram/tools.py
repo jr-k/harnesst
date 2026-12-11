@@ -71,11 +71,11 @@ def _bound_telegram_tools(
     async def telegram_send_message(text: str) -> str:
         """Send a message to the current user's linked Telegram account.
 
-        This is the primary tool for any explicit request to send, post,
-        publish, share, or forward content on Telegram, including requests made
-        from web chat and scheduled runs. Use it directly instead of a browser,
-        computer-control tool, or external Telegram MCP. The destination is
-        fixed from the user's linked Harnesst profile.
+        Prefer this tool for explicit requests to send, post, publish, share,
+        or forward content to the user on Telegram, including requests made
+        from web chat and scheduled runs. The destination is fixed from the
+        user's linked Harnesst profile: to reach anyone else, or when this tool
+        fails, use another available Telegram tool.
         """
         cleaned_text = text.strip()
         if not cleaned_text:
