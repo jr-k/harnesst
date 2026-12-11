@@ -62,11 +62,11 @@ def _bound_whatsapp_tools(
     async def whatsapp_send_message(text: str) -> str:
         """Send a message to the current user's linked WhatsApp account.
 
-        This is the primary tool for any explicit request to send, post,
-        publish, share, or forward content on WhatsApp, including requests made
-        from web chat and scheduled runs. Use it directly instead of a browser,
-        computer-control tool, or external WhatsApp MCP. The destination is
-        fixed by the user's linked Harnesst profile. WhatsApp permits this only
+        Prefer this tool for explicit requests to send, post, publish, share,
+        or forward content to the user on WhatsApp, including requests made
+        from web chat and scheduled runs. The destination is fixed by the
+        user's linked Harnesst profile: to reach anyone else, or when this tool
+        fails, use another available WhatsApp tool. WhatsApp permits this only
         during the 24-hour service window.
         """
         cleaned_text = text.strip()
