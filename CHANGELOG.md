@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.51](https://github.com/jr-k/harnesst/compare/v2026.12.50...v2026.12.51) (2026-12-11)
+
+
+### Bug Fixes
+
+* **integrations:** accept Slack DM ids and allow MCP fallback for messaging tools ([#535](https://github.com/jr-k/harnesst/issues/535)) ([1f24978](https://github.com/jr-k/harnesst/commit/1f249781fe2dc230c951c3be5d46956888b19da1))
+
 ## [2026.12.50](https://github.com/jr-k/harnesst/compare/v2026.12.49...v2026.12.50) (2026-12-11)
 
 
