@@ -245,9 +245,10 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 	quitting = true;
 	updateConfig({ installingVersion: version, installRequestedAt: Date.now() });
 	const local = stack !== null;
+	// Launcher first: closing the last window quits the app on Windows and Linux.
+	showLauncher();
 	appWindow?.destroy();
 	appWindow = null;
-	showLauncher();
 	setState({ view: "updating", version, step: local ? "server" : "install", local, reopens: true });
 	const running = stack;
 	stack = null;
@@ -307,11 +308,11 @@ function connectComputer(win: BrowserWindow, serverUrl: string): void {
 
 async function fail(mode: Mode, reason: string): Promise<void> {
 	if (quitting) return;
+	showLauncher();
 	appWindow?.destroy();
 	appWindow = null;
 	appOrigin = null;
 	await stopLocal();
-	showLauncher();
 	setState({ view: "failed", message: reason, mode });
 }
 
@@ -376,12 +377,12 @@ function launch(): void {
 }
 
 async function chooseMode(): Promise<void> {
+	showLauncher();
 	appWindow?.destroy();
 	appWindow = null;
 	appOrigin = null;
 	await stopLocal();
 	updateConfig({ mode: undefined });
-	showLauncher();
 	setState({ view: "choose", serverUrl: readConfig().serverUrl });
 }
 
@@ -500,8 +501,10 @@ if (!app.requestSingleInstanceLock()) {
 		win.focus();
 	});
 
+	// While shutting down or installing an update, the app quits by itself once
+	// the local stack is stopped: quitting here would skip that.
 	app.on("window-all-closed", () => {
-		if (!isMac) app.quit();
+		if (!isMac && !quitting) app.quit();
 	});
 
 	app.on("activate", () => {
