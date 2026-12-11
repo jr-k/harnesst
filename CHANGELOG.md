@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.50](https://github.com/jr-k/harnesst/compare/v2026.12.49...v2026.12.50) (2026-12-11)
+
+
+### Features
+
+* **desktop:** advanced settings for the local server's environment ([0671131](https://github.com/jr-k/harnesst/commit/067113171fb282779df2ec740f30ac363fb5ca9c))
+
+
+### Bug Fixes
+
+* **desktop:** keep the app open while switching to the launcher window ([f29b708](https://github.com/jr-k/harnesst/commit/f29b7086bc0d1cbb02805a318054a16a5fcd6419))
+
 ## [2026.12.49](https://github.com/jr-k/harnesst/compare/v2026.12.48...v2026.12.49) (2026-12-10)
 
 
