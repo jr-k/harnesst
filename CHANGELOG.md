@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.52](https://github.com/jr-k/harnesst/compare/v2026.12.51...v2026.12.52) (2026-12-13)
+
+
+### Features
+
+* **i18n:** translate the app into 21 languages with a per-user language setting ([#537](https://github.com/jr-k/harnesst/issues/537)) ([dfaf26f](https://github.com/jr-k/harnesst/commit/dfaf26fc0c6a18eddc18cf06538067d7cfd05f37))
+
 ## [2026.12.51](https://github.com/jr-k/harnesst/compare/v2026.12.50...v2026.12.51) (2026-12-11)
 
 
