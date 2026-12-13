@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Agentens resursstatus kunde inte kontrolleras."
+	},
+	"deleteMcpServer": {
+		"confirm": "Ta bort server",
+		"description": "Den här MCP-servern tas bort permanent från arbetsytan.",
+		"title": "Vill du ta bort ”{name}”?"
+	},
+	"notifications": {
+		"subscribeFailed": "Den här webbläsaren kunde inte prenumerera på aviseringar.",
+		"updateFailed": "Aviseringarna kunde inte uppdateras."
+	},
+	"openAgentEditor": {
+		"forbidden": "Du har inte behörighet att konfigurera den här agenten. Be agentens ägare eller en administratör för arbetsytan att ge dig redaktörsåtkomst."
+	},
+	"unsavedChanges": {
+		"confirm": "Ignorera ändringar",
+		"description": "Dina ändringar går förlorade om du lämnar sidan.",
+		"title": "Vill du ignorera osparade ändringar?"
+	}
+}

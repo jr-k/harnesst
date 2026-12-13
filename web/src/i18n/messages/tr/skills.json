@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "çalışma alanı",
+		"skills": "beceriler",
+		"new": "yeni"
+	},
+	"delete": {
+		"title": "Bu beceri silinsin mi?",
+		"confirm": "Beceriyi sil",
+		"error": "Beceri silinemedi.",
+		"retryError": "Beceri silinemedi. Lütfen tekrar deneyin."
+	},
+	"forbidden": {
+		"title": "Yetersiz yetki",
+		"message": "Kitaplığa yalnızca bir düzenleyici beceri ekleyebilir. Kitaplıktaki her beceriyi zaten kullanabilirsiniz."
+	},
+	"validation": {
+		"nameRequired": "Ad gerekli",
+		"tooLong": "En fazla {max} karakter",
+		"nameFormat": "Yalnızca küçük harf, rakam ve tek kısa çizgi (ör. web-research)",
+		"descriptionRequired": "Açıklama gerekli",
+		"instructionsRequired": "Talimatlar gerekli"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "az önce",
+		"minutes": "{count} dk önce",
+		"hours": "{count} sa önce",
+		"days": "{count} gün önce"
+	},
+	"page": {
+		"title": "Beceriler",
+		"introLibrary": "Çalışma alanındaki herhangi bir ajana verilebilecek prosedürler: ne zaman kullanılacağını ve ne yapılacağını anlatan bir SKILL.md. Betik ve referans içeren beceriler bağlı bir depodan gelir.",
+		"introSources": "Çalışma alanının becerileri eşitlediği depolar. Her eşitleme bu becerileri günceller.",
+		"searchPlaceholder": "Beceri ara…",
+		"loadError": "Beceriler yüklenemedi.",
+		"loadSourcesError": "Beceri kaynakları yüklenemedi.",
+		"tabs": {
+			"library": "Kitaplık",
+			"sources": "Kaynaklar"
+		},
+		"connectRepository": "Depo bağla",
+		"newSkill": "Yeni beceri",
+		"noSources": {
+			"title": "Bağlı depo yok",
+			"description": "Şirketin becerilerini herkese açık ya da özel tek bir git deposunda tutun; inceleme ve sürüm yönetimi orada yapılsın. Depoyu bağladığınızda her <mono>{path}</mono> içeriğine sabitlenmiş olarak kitaplıkta kullanılabilir hale gelir; bir eşitleme kaynaktaki değişiklikleri getirir.",
+			"adminHint": "Bir çalışma alanı yöneticisi depo bağlayabilir."
+		},
+		"empty": {
+			"title": "Kitaplığınız boş",
+			"description": "Beceri bir SKILL.md’dir: adı, ne zaman kullanılacağı ve adımları. Çalışma alanındaki herhangi bir ajana verilebilir. Burada bir tane yazın ya da betik ve referans içeren, orada incelenip sürümlenen becerileri getirmek için bir depo bağlayın; bunlar kod çalıştıran bir ajan gerektirir.",
+			"editorHint": "Bir düzenleyici beceri ekleyebilir. Kitaplığa eklenen her beceriyi kullanabilirsiniz.",
+			"write": "Beceri yaz",
+			"connect": "Depo bağla"
+		},
+		"noScopeMatch": "Bu görünürlük filtresine uyan beceri yok."
+	},
+	"editor": {
+		"loadError": "Bu beceri yüklenemedi.",
+		"imageUploadFailed": "Beceri oluşturuldu ancak görseli yüklenemedi.",
+		"saveError": "Beceri kaydedilemedi.",
+		"discard": {
+			"title": "Kaydedilmemiş değişiklikler atılsın mı?",
+			"description": "Beceride yaptığınız düzenlemeler kaybolacak ve geri alınamayacak.",
+			"confirm": "Değişiklikleri at"
+		},
+		"writtenHere": "Burada yazılan bir beceri tek bir SKILL.md’dir ve her ajanda çalışır.",
+		"scriptsFromRepository": "Betikler ve referans dosyaları, incelenip sürümlendikleri <link>bağlı bir depodan</link> gelir.",
+		"readOnly": {
+			"detached": "Artık bağlı olmayan bir depodan geliyor; bu beceriyi değiştirmek için depoyu yeniden bağlayın",
+			"detachedPath": "Artık bağlı olmayan bir depodan geliyor ({path}); bu beceriyi değiştirmek için depoyu yeniden bağlayın",
+			"synced": "Kaynak: {source}. Burada değil, depoda düzenlenir",
+			"syncedPath": "Kaynak: {source}, {path}. Burada değil, depoda düzenlenir",
+			"aRepository": "bir depo"
+		},
+		"discardButton": "Vazgeç",
+		"create": "Beceri oluştur",
+		"identity": {
+			"change": "Beceri kimliğini değiştir",
+			"image": "Beceri görseli",
+			"useColor": "{color} rengini kullan",
+			"customColor": "Özel renk",
+			"customSkillColor": "Özel beceri rengi"
+		},
+		"untitled": "adsız",
+		"lockedYaml": "Bu SKILL.md, düzenleyicinin güvenle yeniden yazamayacağı bir YAML kullanıyor (katlanmış veya çok satırlı bir değer). Dışa aktarın ve bağlı bir depoda tutun.",
+		"namePlaceholder": "skill-name",
+		"descriptionPlaceholder": "Becerinin ne yaptığı ve ne zaman kullanılacağı; ajanlar onu seçip seçmemeye buna bakarak karar verir",
+		"detachedNotice": "<link>{repo}</link> artık bağlı değil. Beceri <mono>{revision}</mono> sürümüne sabitlenmiş olarak çalışmaya devam ediyor. Değiştirmek için <mono>{url}</mono> adresini yeniden bağlayın; bu beceri ikinci kez içe aktarılmak yerine yeniden sabitlenir. Kitaplıktan silmek yine de mümkün.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> artık bağlı değil. Beceri <mono>{revision}</mono> sürümüne sabitlenmiş olarak çalışmaya devam ediyor. Değiştirmek için depoyu yeniden bağlayın; bu beceri ikinci kez içe aktarılmak yerine yeniden sabitlenir. Kitaplıktan silmek yine de mümkün.",
+		"itsRepository": "Deposu",
+		"itsRepositoryLower": "deposu",
+		"missingUpstream": "Son eşitlemeden bu yana <link>{repo}</link> içinde yok; <mono>{revision}</mono> sürümüne sabitlenmiş olarak çalışmaya devam ediyor.",
+		"scriptsNotice": "Bu beceri, kod yürütebilen bir ajan gerektirir. {count, plural, one {# betiği yalnızca orada çalışır} other {# betiği yalnızca orada çalışır}}; talimatlar ise her ajanda geçerlidir.",
+		"instructions": "Talimatlar",
+		"instructionsHint": "markdown; ad, açıklama ve bu metin SKILL.md’yi oluşturur",
+		"noInstructions": "Talimat yok",
+		"bodyPlaceholder": "Ajanın bu beceriyi seçtiğinde izleyeceği prosedür…"
+	},
+	"deleteDescription": {
+		"repoFallback": "deposu",
+		"base": "<skill>{name}</skill> hiçbir ajanda etkin değil. Silmek, SKILL.md’yi ve dosyalarını herkes için kaldırır; onu daha önce kullanmış sohbetler etkilenmez.",
+		"detached": "Artık hiçbir şey onu eşitlemediği için bu işlem kalıcıdır.",
+		"sourced": "<strong>Beceri hâlâ {repo} içinde olduğundan bir sonraki eşitleme onu geri getirir</strong>, hiçbir ajanda etkin olmayan yeni bir beceri olarak. Kalıcı olarak kaldırmak için önce depodan kaldırın ya da deponun bağlantısını kesin."
+	},
+	"files": {
+		"heading": "Dosyalar",
+		"empty": "Destekleyici dosya yok, bu beceri her ajanda çalışır.",
+		"script": "Betik",
+		"binary": "İkili dosya, {size}.",
+		"disconnected": "bağlantısı kesildi",
+		"repository": "depo"
+	},
+	"inUse": {
+		"resource": "Beceri",
+		"consequence": "bu prosedüre erişimi"
+	},
+	"requirement": {
+		"title": "Bu beceri {count, plural, one {# betik} other {# betik}} çalıştırır. Talimatları her ajanda geçerlidir ancak betikler yalnızca kod yürütebilen bir ajanda çalışır.",
+		"label": "Kod yürütme"
+	},
+	"usedBy": {
+		"empty": "Henüz hiçbir ajanda etkin değil."
+	},
+	"sourceStatus": {
+		"synced": "Eşitlendi",
+		"needsToken": "Token gerekli",
+		"empty": "Boş",
+		"unreachable": "Erişilemiyor",
+		"notFound": "Bulunamadı",
+		"invalid": "Geçersiz",
+		"neverSynced": "Hiç eşitlenmedi"
+	},
+	"table": {
+		"openAgent": "{name} ajanını aç",
+		"openSkill": "Aç: {name}",
+		"selectAll": "Tümünü seç",
+		"selectAllAria": "Tüm becerileri seç",
+		"unselectAll": "Tüm becerilerin seçimini kaldır",
+		"selectOne": "Seç: {name}",
+		"goneUpstream": "Kaynakta yok",
+		"goneUpstreamTitle": "Son eşitleme bu beceriyi deposunda artık bulamadı. Sabitlendiği haliyle çalışmaya devam ediyor.",
+		"columns": {
+			"source": "Kaynak",
+			"visibility": "Görünürlük",
+			"requires": "Gereksinim",
+			"usedBy": "Kullanan",
+			"updated": "Güncellenme"
+		},
+		"instructionsOnly": "Yalnızca talimatlar",
+		"instructionsOnlyTitle": "Yalnızca talimatlar, bu beceri her ajanda çalışır.",
+		"noMatch": "“{search}” ile eşleşen beceri yok.",
+		"clearSearch": "Aramayı temizle",
+		"noSkills": "Henüz beceri yok.",
+		"updatedAgo": "{time} güncellendi",
+		"duplicate": {
+			"action": "Çoğalt",
+			"hasFiles": "Depo dosyaları olan beceriler bağımsız beceri olarak çoğaltılamaz.",
+			"success": "“{name}” olarak çoğaltıldı.",
+			"noName": "Kullanılabilir bir beceri adı bulunamadı.",
+			"error": "Beceri çoğaltılamadı."
+		},
+		"bulk": {
+			"verifyFailed": "Ajan atamaları doğrulanamadı.",
+			"willDetach": "{count, plural, one {# ajandan ayrılacak.} other {# ajandan ayrılacak.}}",
+			"title": "Seçili beceriler silinsin mi?",
+			"description": "Seçili beceriler kalıcı olarak kaldırılacak. Ajan atamaları otomatik olarak kaldırılır.",
+			"acknowledgement": "Bu becerilerin onları kullanan tüm ajanlardan kaldırılacağını ve kalıcı olarak silineceğini anlıyorum.",
+			"deleteFailed": "Silme başarısız oldu."
+		},
+		"source": {
+			"inApp": "uygulama içi",
+			"inAppTitle": "{appName} içinde yazıldı, burada düzenleyin",
+			"aRepository": "bir depo",
+			"repository": "depo",
+			"disconnected": "bağlantısı kesildi",
+			"detachedTitle": "Kaynak: {source} (artık bağlı değil){hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, sürüm {revision}} other {}}. Bu beceriyi değiştirmek için yeniden bağlayın",
+			"syncedTitle": "Kaynak: {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, sürüm {revision}} other {}}. Burada değil, orada düzenlenir"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Yeni",
+			"updated": "Güncellendi",
+			"unchanged": "Değişmedi",
+			"gone": "Kaldırıldı",
+			"skipped": "Atlandı"
+		},
+		"syncNote": {
+			"new": "kitaplığa eklendi",
+			"updated": "kitaplığı güncelleyecek",
+			"gone": "sabitlenmiş olarak çalışmaya devam eder",
+			"skipped": "içe aktarılmadı"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Hiçbir şey değişmedi.} one {# beceri etkilendi.} other {# beceri etkilendi.}}",
+			"firstSync": "İlk eşitleme, <to>{toRevision}</to> sürümünde.",
+			"footer": "Ajanlar yeni ve güncellenen becerileri bir sonraki çalıştırmalarında alır; kaynakta kaldırılan bir beceri sabitlendiği sürümde çalışmaya devam eder."
+		},
+		"outcome": {
+			"new": "{count} yeni",
+			"updated": "{count} güncellendi",
+			"gone": "{count} kaldırıldı",
+			"skipped": "{count} atlandı",
+			"warned": "{count} uyarı",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Depo okunamadı.",
+			"title": "Bu depo eşitlensin mi?",
+			"action": "Eşitle",
+			"error": "Eşitleme başarısız oldu.",
+			"buttonTitle": "Depoyu yeniden okuyun ve nelerin değişeceğini görün",
+			"reading": "Okunuyor…"
+		},
+		"selectAll": "Tümünü seç",
+		"selectAllAria": "Tüm depoları seç",
+		"selectOne": "Seç: {name}",
+		"columns": {
+			"ref": "Referans",
+			"status": "Durum",
+			"skills": "Beceriler",
+			"lastSync": "Son eşitleme"
+		},
+		"notAvailable": "Kullanılamıyor",
+		"empty": "Henüz bağlı depo yok.",
+		"disconnect": {
+			"action": "Bağlantıyı kes",
+			"title": "Bu deponun bağlantısı kesilsin mi?",
+			"description": "<source>{name}</source> artık eşitlenmez. Deponun {count, plural, one {# becerisi} other {# becerisi}} dosyaları ve betikleri dahil kitaplıkta kalır ve sabitlendikleri commit’te dondurulmuş olarak çalışmaya devam eder. <strong>Aynı URL’yi</strong> yeniden bağlayana kadar içerikleri hiçbir yerde düzenlenemez; yeniden bağladığınızda aynı beceriler yeniden sabitlenir ve onları kullanan ajanlar korunur. Bu sürede adları ayrılmış kalır, böylece başka bir depo bunları sessizce devralamaz.",
+			"error": "Deponun bağlantısı kesilemedi. Lütfen tekrar deneyin.",
+			"bulkTitle": "Seçili depoların bağlantısı kesilsin mi?",
+			"bulkDescription": "Becerileri, mevcut sürümlerinde dondurulmuş olarak kitaplıkta kalır ancak artık eşitlenmez.",
+			"bulkNote": "{count, plural, one {# beceri kullanılabilir kalacak.} other {# beceri kullanılabilir kalacak.}}",
+			"busy": "Bağlantı kesiliyor…",
+			"refreshError": "Depoların bağlantısı kesildi ancak beceri kitaplığı yenilenemedi.",
+			"failed": "Bağlantı kesilemedi."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Sunucu",
+			"detected": "algılandı",
+			"github": "github.com veya kendi alan adınızda GitHub Enterprise.",
+			"gitlab": "gitlab.com veya kendi alan adınızda bir GitLab örneği."
+		},
+		"preview": {
+			"noSkillFound": "Bu depoda beceri bulunamadı",
+			"readyToImport": "{count, plural, one {# beceri içe aktarılmaya hazır} other {# beceri içe aktarılmaya hazır}}",
+			"lookedForErrors": "{appName}; <mono>{layout}</mono>, bir seviye daha derinde bir kategori klasörü ya da kökte bir <mono>SKILL.md</mono> aradı. Bulduğu her SKILL.md’de aşağıda bir hata var.",
+			"lookedForEmpty": "{appName}; <mono>{layout}</mono>, bir seviye daha derinde bir kategori klasörü ya da kökte bir <mono>SKILL.md</mono> aradı. Birazdan bir tane gönderecekseniz yine de bağlanabilirsiniz."
+		},
+		"import": {
+			"title": "{count, plural, one {Bu depodan # beceri içe aktarılsın mı?} other {Bu depodan # beceri içe aktarılsın mı?}}",
+			"from": "Kaynak: <source>{name}</source>, sürüm <rev>{revision}</rev>. Hazır beceriler, bir sonraki eşitlemeye kadar bağlandığınız anda okunan commit’e sabitlenir.",
+			"skipped": "{count, plural, one {# beceri atlanacak: {names}. Depoda düzeltip yeniden eşitleyin.} other {# beceri atlanacak: {names}. Depoda düzeltip yeniden eşitleyin.}}",
+			"nothingYet": "Henüz içe aktarılacak bir şey yok. Şimdi bağlanabilirsiniz; bir beceri gönderdiğinizde eşitleyin."
+		},
+		"urlError": "Deponun https:// ile başlayan tam web adresini yapıştırın, örneğin {example}",
+		"readError": "Depo okunamadı.",
+		"connectError": "Depo bağlanamadı.",
+		"forbidden": "Beceri deposunu yalnızca bir çalışma alanı yöneticisi bağlayabilir.",
+		"connect": "Depo bağla",
+		"trail": "depo bağla",
+		"connecting": "Bağlanıyor…",
+		"reading": "Okunuyor…",
+		"back": "‹ Kaynaklar",
+		"title": "Depo bağla",
+		"intro": "<mono>SKILL.md</mono> içeren her beceri klasörü, içeriğine sabitlenmiş olarak kitaplıkta kullanılabilir hale gelir. Her eşitleme kaynaktaki değişiklikleri getirir; buradaki hiçbir şey uygulamadan düzenlenmez.",
+		"urlLabel": "Depo adresi",
+		"urlHint": "Herkese açık veya özel. Yapı Agent Skills kuralını izler: <mono>{layout}</mono>, bir seviye derinlikte kategoriler ya da kökte bir <mono>SKILL.md</mono>.",
+		"apiLabel": "Bu sunucunun kullandığı API",
+		"unsupported": "{host} desteklenmiyor, {appName} yalnızca GitHub ve GitLab okuyabilir",
+		"sayWhich": "hangisi olduğunu belirtin, bu alan adı ne github.com ne de gitlab.com",
+		"refLabel": "Dal veya etiket",
+		"refHint": "Her eşitlemede bir commit’e çözümlenir. Etiket tüm depoyu sabitler; dal ise ilerler ve her eşitleme onu izler.",
+		"folderLabel": "Klasör <hint>isteğe bağlı</hint>",
+		"folderHint": "Yalnızca deponun bu klasörüne bakılır.",
+		"tokenLabel": "Erişim token’ı <hint>özel depo için gerekli</hint>",
+		"tokenPlaceholder": "Özel depo için gerekli",
+		"hideToken": "Token’ı gizle",
+		"showToken": "Token’ı göster",
+		"tokenHint": "Deponun içeriğine okuma erişimi olan ayrıntılı (fine-grained) bir token (GitHub) ya da <mono>read_repository</mono> izinli bir proje token’ı (GitLab). Depolanırken şifrelenir ve yalnızca bu sunucuya gönderilir.",
+		"previewTitle": "Bağlamadan önce önizle",
+		"previewDescription": "Depoyu bir kez okur ve nelerin içe aktarılacağını listeler. Hiçbir şey kaydetmez.",
+		"previewAction": "Önizle"
+	}
+}

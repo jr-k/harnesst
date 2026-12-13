@@ -10,17 +10,55 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Download, Maximize2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	type ControlsConfig,
 	type CSVSeparator,
 	type ExtraProps,
 	StreamdownContext,
+	type StreamdownTranslations,
 	TableCopyDropdown,
 	extractTableDataFromElement,
 	tableDataToCSV,
 	tableDataToMarkdown,
 } from "streamdown";
 import { cn } from "@/lib/utils";
+
+/** Streamdown's built-in control labels (copy, download, fullscreen…) in the
+ *  interface language. Format names (CSV, PNG…) keep the library's. */
+export function useStreamdownTranslations(): Partial<StreamdownTranslations> {
+	const t = useTranslations("aiElements.streamdown");
+	return {
+		close: t("close"),
+		copied: t("copied"),
+		copyCode: t("copyCode"),
+		copyLink: t("copyLink"),
+		copyTable: t("copyTable"),
+		copyTableAsCsv: t("copyTableAsCsv"),
+		copyTableAsMarkdown: t("copyTableAsMarkdown"),
+		copyTableAsTsv: t("copyTableAsTsv"),
+		downloadDiagram: t("downloadDiagram"),
+		downloadDiagramAsMmd: t("downloadDiagramAsMmd"),
+		downloadDiagramAsPng: t("downloadDiagramAsPng"),
+		downloadDiagramAsSvg: t("downloadDiagramAsSvg"),
+		downloadFile: t("downloadFile"),
+		downloadImage: t("downloadImage"),
+		downloadTable: t("downloadTable"),
+		downloadTableAsCsv: t("downloadTableAsCsv"),
+		downloadTableAsMarkdown: t("downloadTableAsMarkdown"),
+		errorMermaid: t("errorMermaid"),
+		exitFullscreen: t("exitFullscreen"),
+		externalLinkWarning: t("externalLinkWarning"),
+		imageNotAvailable: t("imageNotAvailable"),
+		mermaidAriaLabel: t("mermaidAriaLabel"),
+		openExternalLink: t("openExternalLink"),
+		openLink: t("openLink"),
+		resetView: t("resetView"),
+		viewFullscreen: t("viewFullscreen"),
+		zoomIn: t("zoomIn"),
+		zoomOut: t("zoomOut"),
+	};
+}
 
 type MarkdownTableProps = ComponentProps<"table"> & ExtraProps;
 
@@ -97,6 +135,7 @@ function downloadText(filename: string, content: string, type: string): void {
 }
 
 function TableExportDropdown({ className }: { className?: string }) {
+	const t = useTranslations("aiElements.markdownTable");
 	const [open, setOpen] = useState(false);
 	const rootRef = useRef<HTMLDivElement>(null);
 	const { controls, isAnimating } = useContext(StreamdownContext);
@@ -138,8 +177,8 @@ function TableExportDropdown({ className }: { className?: string }) {
 		<div className="relative" ref={rootRef}>
 			<button
 				type="button"
-				aria-label="Download table"
-				title="Download table"
+				aria-label={t("download")}
+				title={t("download")}
 				disabled={isAnimating}
 				onClick={() => {
 					setOpen((value) => !value);
@@ -163,7 +202,7 @@ function TableExportDropdown({ className }: { className?: string }) {
 						<button
 							key={format}
 							type="button"
-							title={`Download table as ${label}`}
+							title={t("downloadAs", { format: label })}
 							onClick={() => {
 								exportTable(format);
 							}}
@@ -187,6 +226,7 @@ function TableFullscreenButton({
 	showCopy: boolean;
 	showDownload: boolean;
 }) {
+	const t = useTranslations("aiElements.markdownTable");
 	const [open, setOpen] = useState(false);
 	const { isAnimating } = useContext(StreamdownContext);
 
@@ -208,8 +248,8 @@ function TableFullscreenButton({
 		<>
 			<button
 				type="button"
-				aria-label="View fullscreen"
-				title="View fullscreen"
+				aria-label={t("viewFullscreen")}
+				title={t("viewFullscreen")}
 				disabled={isAnimating}
 				onClick={() => {
 					setOpen(true);
@@ -223,7 +263,7 @@ function TableFullscreenButton({
 					<div
 						role="dialog"
 						aria-modal="true"
-						aria-label="View fullscreen"
+						aria-label={t("viewFullscreen")}
 						data-streamdown="table-fullscreen"
 						className="fixed inset-0 z-50 flex flex-col bg-background"
 					>
@@ -236,8 +276,8 @@ function TableFullscreenButton({
 								{showDownload && <TableExportDropdown />}
 								<button
 									type="button"
-									aria-label="Exit fullscreen"
-									title="Exit fullscreen"
+									aria-label={t("exitFullscreen")}
+									title={t("exitFullscreen")}
 									onClick={() => {
 										setOpen(false);
 									}}

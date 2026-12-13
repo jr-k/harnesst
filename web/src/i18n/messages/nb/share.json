@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Delt samtale",
+	"unavailableTitle": "Samtalen er ikke tilgjengelig",
+	"unavailableDescription": "Denne lenken er ugyldig, eller publiseringen er fjernet.",
+	"published": "Publisert {date}",
+	"memoriesOn": "Minner på",
+	"memoriesOff": "Minner av",
+	"activitySummary": "{messages, plural, one {# melding} other {# meldinger}} og {tools, plural, one {# verktøykall} other {# verktøykall}}",
+	"messageCount": "{count, plural, one {# melding} other {# meldinger}}",
+	"callCount": "/ {count, plural, one {# kall} other {# kall}}",
+	"readOnly": "Skrivebeskyttet",
+	"reasoning": "Resonnering",
+	"promptSent": "Prompt sendt: {date}",
+	"responseTime": "Svartid: {duration}",
+	"codeExecution": "Kodekjøring",
+	"webSearch": "Nettsøk",
+	"imageUnavailable": "Dette delte bildet er ikke tilgjengelig.",
+	"downloadFile": "Last ned {filename}",
+	"fileSizeUnavailable": "{size} / Ikke tilgjengelig",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} kB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Fullført",
+		"failed": "Mislyktes",
+		"incomplete": "Ufullstendig",
+		"truncated": "Viser en forhåndsvisning. Det opprinnelige resultatet inneholder {count, plural, one {# tegn} other {# tegn}}."
+	},
+	"activity": {
+		"title": "Samtaleaktivitet",
+		"yourMessages": "Dine meldinger",
+		"assistantMessages": "Assistentens meldinger",
+		"completedToolCalls": "Fullførte verktøykall",
+		"failedToolCalls": "Mislykkede verktøykall",
+		"incompleteToolCalls": "Ufullstendige verktøykall",
+		"explanation": "Et verktøykall er én handling som forespørres fra en MCP-server eller sandkassen."
+	},
+	"cost": {
+		"unavailable": "Kostnaden er ikke tilgjengelig",
+		"details": "Kostnadsdetaljer",
+		"modelCalls": "Modellkall",
+		"tokens": "Tokens",
+		"cost": "Kostnad",
+		"total": "Totalt",
+		"knownSubtotal": "Kjent delsum",
+		"input": "Inndata",
+		"cachedInput": "Bufret inndata",
+		"cacheWrite": "Skriving til buffer",
+		"output": "Utdata",
+		"incompleteSubtotal": "{unpriced} av {total, plural, one {# modellkall} other {# modellkall}} har ingen pris eller bruk. Denne delsummen dekker bare priste kall.",
+		"incompleteTotal": "{unpriced} av {total, plural, one {# modellkall} other {# modellkall}} har ingen lagret pris eller bruk."
+	}
+}

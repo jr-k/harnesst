@@ -1,3 +1,4 @@
+import type { useTranslations } from "next-intl";
 import { formatRange, isoDate } from "@/lib/usage/format";
 import type { UsageGranularity } from "@/types/usage";
 
@@ -10,15 +11,17 @@ export type RangePreset =
 	| "year"
 	| "all";
 
-export const RANGE_PRESETS: { key: RangePreset; label: string }[] = [
-	{ key: "7d", label: "Last 7 days" },
-	{ key: "30d", label: "Last 30 days" },
-	{ key: "90d", label: "Last 90 days" },
-	{ key: "month", label: "This month" },
-	{ key: "last-month", label: "Last month" },
-	{ key: "year", label: "This year" },
-	{ key: "all", label: "All time" },
-];
+type UsageT = ReturnType<typeof useTranslations<"usage">>;
+
+export const RANGE_PRESETS = [
+	{ key: "7d", labelKey: "range.presets.last7Days" },
+	{ key: "30d", labelKey: "range.presets.last30Days" },
+	{ key: "90d", labelKey: "range.presets.last90Days" },
+	{ key: "month", labelKey: "range.presets.thisMonth" },
+	{ key: "last-month", labelKey: "range.presets.lastMonth" },
+	{ key: "year", labelKey: "range.presets.thisYear" },
+	{ key: "all", labelKey: "range.presets.allTime" },
+] as const satisfies readonly { key: RangePreset; labelKey: string }[];
 
 export const DEFAULT_PRESET: RangePreset = "30d";
 
@@ -53,9 +56,10 @@ export function serializeRange(range: UsageRange): string {
 	return range.preset === DEFAULT_PRESET ? "" : range.preset;
 }
 
-export function rangeLabel(range: UsageRange): string {
+export function rangeLabel(range: UsageRange, t: UsageT): string {
 	if (range.preset === "custom") return formatRange(range.start, range.end);
-	return RANGE_PRESETS.find((option) => option.key === range.preset)?.label ?? "";
+	const preset = RANGE_PRESETS.find((option) => option.key === range.preset);
+	return preset ? t(preset.labelKey) : "";
 }
 
 /** Inclusive local dates; `all` leaves the start to the server (first call). */
@@ -120,11 +124,12 @@ export function rangeGranularities(range: UsageRange): UsageGranularity[] {
 	}
 }
 
-export const GRANULARITY_LABELS: Record<UsageGranularity, string> = {
-	day: "Daily",
-	week: "Weekly",
-	month: "Monthly",
-};
+/** Keys of the `usage` namespace. */
+export const GRANULARITY_LABELS = {
+	day: "granularity.day",
+	week: "granularity.week",
+	month: "granularity.month",
+} as const satisfies Record<UsageGranularity, string>;
 
 /** Days in an inclusive `YYYY-MM-DD` range. */
 export function rangeDays(start: string, end: string): number {

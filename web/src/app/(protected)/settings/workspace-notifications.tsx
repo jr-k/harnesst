@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SlackLogo } from "@/components/slack-logo";
 import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage, isApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 import type { SlackNotificationSettings } from "@/types/notifications";
 import {
@@ -20,6 +22,8 @@ interface Props {
 }
 
 export default function WorkspaceMessaging({ onForbidden }: Props) {
+	const t = useTranslations("settings.workspaceChannels");
+	const tc = useTranslations("common");
 	const [settings, setSettings] = useState<SlackNotificationSettings | null>(null);
 	const [enabled, setEnabled] = useState(false);
 	const [saving, setSaving] = useState(false);
@@ -38,7 +42,12 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 				return;
 			}
 			setLoadError(
-				getApiErrorMessage(error, "Could not load Slack settings."),
+				getApiErrorMessage(
+					error,
+					getTranslator("settings.workspaceChannels")("loadError", {
+						channel: "Slack",
+					}),
+				),
 			);
 		}
 	}, [onForbidden]);
@@ -67,7 +76,7 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not update Slack settings.",
+					: t("updateError", { channel: "Slack" }),
 			);
 		} finally {
 			setSaving(false);
@@ -76,8 +85,8 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 
 	return (
 		<SettingsSection
-			title="Side channels"
-			description="Turn each channel on for the workspace, then configure its bot from the agent it belongs to."
+			title={t("title")}
+			description={t("description")}
 			bare
 		>
 			<SettingsGroup>
@@ -86,11 +95,11 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 						icon={<SlackLogo className="size-8 shadow-none" />}
 						title="Slack"
 						description={
-							enabled ? "Enabled for agent-specific bots" : "Disabled for all agent bots"
+							enabled ? t("botsEnabled") : t("botsDisabled")
 						}
 						control={
 							<Switch
-								aria-label="Enable Slack notifications"
+								aria-label={t("enableSlack")}
 								checked={enabled}
 								disabled={saving}
 								onCheckedChange={(checked) => {
@@ -112,7 +121,7 @@ export default function WorkspaceMessaging({ onForbidden }: Props) {
 								}}
 								className={settingsButtonClass}
 							>
-								Retry
+								{tc("retry")}
 							</button>
 						}
 					/>

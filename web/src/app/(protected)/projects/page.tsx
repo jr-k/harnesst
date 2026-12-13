@@ -13,6 +13,7 @@ import {
 	Trash2,
 	Users,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { ProjectDialog } from "@/components/layout/app-sidebar/project-dialog";
@@ -29,15 +30,13 @@ import { useProjectsStore } from "@/stores/projects-store";
 import type { Project, ProjectTree } from "@/types/projects";
 
 const VISIBILITY = {
-	personal: { label: "Personal", icon: LockKeyhole },
-	teams: { label: "Teams", icon: Users },
-	workspace: { label: "Workspace", icon: Building2 },
+	personal: { labelKey: "personal", icon: LockKeyhole },
+	teams: { labelKey: "teams", icon: Users },
+	workspace: { labelKey: "workspace", icon: Building2 },
 } as const;
 
-const plural = (count: number, word: string) =>
-	`${count} ${word}${count === 1 ? "" : "s"}`;
-
 export default function ProjectsPage() {
+	const t = useTranslations("projects.list");
 	const confirm = useConfirmDialog();
 	const projects = useProjectsStore((state) => state.tree);
 	const isInitialized = useProjectsStore((state) => state.isInitialized);
@@ -63,41 +62,40 @@ export default function ProjectsPage() {
 
 	const remove = async (project: ProjectTree) => {
 		const accepted = await confirm({
-			title: `Delete ${project.name}?`,
-			description:
-				"Conversations and triggers will be detached from this project. This cannot be undone.",
-			confirmLabel: "Delete project",
+			title: t("deleteConfirm.title", { name: project.name }),
+			description: t("deleteConfirm.description"),
+			confirmLabel: t("deleteProject"),
 			destructive: true,
 		});
 		if (!accepted) return;
 		try {
 			await deleteProject(project.id);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "The project could not be deleted."));
+			toast.error(getApiErrorMessage(error, t("deleteFailed")));
 		}
 	};
 
 	return (
 		<WorkspacePage
 			slug="projects"
-			title="Projects"
-			intro="Conversations, triggers and shared context grouped by project. Drag a project to change its place in your list and in the sidebar."
+			title={t("title")}
+			intro={t("intro")}
 			search={{
-				placeholder: "Search projects…",
+				placeholder: t("searchPlaceholder"),
 				value: search,
 				onChange: setSearch,
 			}}
 			actions={
 				<WorkspaceTopBarButton
-					aria-label="New project"
-					title="New project"
+					aria-label={t("newProject")}
+					title={t("newProject")}
 					className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
 					onClick={() => {
 						openDialog(null);
 					}}
 				>
 					<Plus className="size-3.5" />
-					<span className="hidden lg:inline">New project</span>
+					<span className="hidden lg:inline">{t("newProject")}</span>
 				</WorkspaceTopBarButton>
 			}
 		>
@@ -107,10 +105,10 @@ export default function ProjectsPage() {
 				<div className="flex flex-col items-center rounded-[10px] border border-border bg-card px-6 py-12 text-center dark:border-white/[0.07]">
 					<Folder className="size-6 text-faint" />
 					<p className="mt-3 text-[13px] font-semibold text-foreground">
-						No projects yet
+						{t("empty.title")}
 					</p>
 					<p className="mt-1 max-w-72 text-[12px] leading-5 text-meta">
-						A project keeps related conversations, triggers and context files together.
+						{t("empty.description")}
 					</p>
 					<button
 						type="button"
@@ -120,12 +118,12 @@ export default function ProjectsPage() {
 						className="mt-4 inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
 					>
 						<Plus className="size-3.5" />
-						Create project
+						{t("createProject")}
 					</button>
 				</div>
 			) : shown.length === 0 ? (
 				<p className="rounded-[10px] border border-border bg-card px-4 py-6 text-center text-[12.5px] text-meta dark:border-white/[0.07]">
-					No project matches this search.
+					{t("noMatch")}
 				</p>
 			) : (
 				<ul className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/[0.07]">
@@ -177,13 +175,18 @@ export default function ProjectsPage() {
 											)}
 										</span>
 										<span className="hidden shrink-0 text-[12px] text-meta tabular-nums sm:block">
-											{plural(project.threads.length, "conversation")}
-											{project.triggers.length > 0 &&
-												` / ${plural(project.triggers.length, "trigger")}`}
+											{project.triggers.length > 0
+												? t("countsWithTriggers", {
+														conversations: project.threads.length,
+														triggers: project.triggers.length,
+													})
+												: t("counts", { conversations: project.threads.length })}
 										</span>
 										<span className="flex w-24 shrink-0 items-center gap-1.5 text-[12px] text-meta max-sm:w-auto">
 											<VisibilityIcon className="size-3.5 shrink-0" />
-											<span className="max-sm:hidden">{visibility.label}</span>
+											<span className="max-sm:hidden">
+												{t(`visibility.${visibility.labelKey}`)}
+											</span>
 										</span>
 									</Link>
 									<div className="w-10 shrink-0 pr-2">
@@ -193,7 +196,7 @@ export default function ProjectsPage() {
 												trigger={
 													<button
 														type="button"
-														aria-label={`More options for ${project.name}`}
+														aria-label={t("moreOptions", { name: project.name })}
 														className="flex size-7 cursor-pointer items-center justify-center rounded-[6px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/project:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
 													>
 														<MoreHorizontal className="size-4" />
@@ -201,14 +204,14 @@ export default function ProjectsPage() {
 												}
 												items={[
 													{
-														label: "Edit project",
+														label: t("editProject"),
 														icon: <Pencil />,
 														onClick: () => {
 															openDialog(project);
 														},
 													},
 													{
-														label: "Delete project",
+														label: t("deleteProject"),
 														icon: <Trash2 />,
 														destructive: true,
 														onClick: () => {

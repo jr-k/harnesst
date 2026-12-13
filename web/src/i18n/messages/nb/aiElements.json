@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Modellen avslo å svare"
+	},
+	"error": {
+		"dismiss": "Lukk feilmeldingen"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {oppgave} other {oppgaver}}"
+	},
+	"loader": {
+		"title": "Laster inn"
+	},
+	"modelSelector": {
+		"logoAlt": "Logoen til {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Vil du åpne den eksterne lenken?",
+			"description": "Denne lenken fører til et eksternt nettsted:",
+			"confirm": "Åpne lenken"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Åpne {path}"
+	},
+	"streamdown": {
+		"close": "Lukk",
+		"copied": "Kopiert",
+		"copyCode": "Kopier kode",
+		"copyLink": "Kopier lenke",
+		"copyTable": "Kopier tabell",
+		"copyTableAsCsv": "Kopier tabell som CSV",
+		"copyTableAsMarkdown": "Kopier tabell som Markdown",
+		"copyTableAsTsv": "Kopier tabell som TSV",
+		"downloadDiagram": "Last ned diagram",
+		"downloadDiagramAsMmd": "Last ned diagram som MMD",
+		"downloadDiagramAsPng": "Last ned diagram som PNG",
+		"downloadDiagramAsSvg": "Last ned diagram som SVG",
+		"downloadFile": "Last ned fil",
+		"downloadImage": "Last ned bilde",
+		"downloadTable": "Last ned tabell",
+		"downloadTableAsCsv": "Last ned tabell som CSV",
+		"downloadTableAsMarkdown": "Last ned tabell som Markdown",
+		"errorMermaid": "Kunne ikke gjengi Mermaid-diagrammet",
+		"exitFullscreen": "Avslutt fullskjerm",
+		"externalLinkWarning": "Du er i ferd med å besøke et eksternt nettsted.",
+		"imageNotAvailable": "Bildet er ikke tilgjengelig",
+		"mermaidAriaLabel": "Mermaid-diagram",
+		"openExternalLink": "Vil du åpne den eksterne lenken?",
+		"openLink": "Åpne lenken",
+		"resetView": "Tilbakestill zoom og panorering",
+		"viewFullscreen": "Vis i fullskjerm",
+		"zoomIn": "Zoom inn",
+		"zoomOut": "Zoom ut"
+	},
+	"markdownTable": {
+		"download": "Last ned tabell",
+		"downloadAs": "Last ned tabell som {format}",
+		"viewFullscreen": "Vis i fullskjerm",
+		"exitFullscreen": "Avslutt fullskjerm"
+	},
+	"attachments": {
+		"source": "Kilde",
+		"image": "Bilde",
+		"attachment": "Vedlegg",
+		"attachmentPreview": "Forhåndsvisning av vedlegg"
+	},
+	"chainOfThought": {
+		"working": "Jobber",
+		"worked": "Jobbet",
+		"toolCalls": "{count, plural, one {<n>#</n> verktøykall} other {<n>#</n> verktøykall}}",
+		"subagents": "{count, plural, one {<n>#</n> underagent} other {<n>#</n> underagenter}}",
+		"thinking": "Tenker …",
+		"reasoning": "Resonnerer",
+		"reasoned": "Resonnerte",
+		"needsApproval": "Krever godkjenning",
+		"needsInput": "Krever svar"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> av {total}",
+		"responseTime": "Svartid: {duration}",
+		"showMap": "Vis promptkartet",
+		"mapLabel": "Samtalens promptkart",
+		"goToPrompt": "Gå til prompt {number}: {text}",
+		"withAttachments": "Prompt med vedlegg"
+	},
+	"promptInput": {
+		"removeAttachment": "Fjern vedlegg",
+		"attachmentsUnsupported": "Denne modellen støtter ikke vedlegg",
+		"uploadFiles": "Last opp filer",
+		"placeholder": "Hva kan jeg hjelpe deg med?",
+		"errors": {
+			"noneAccepted": "Ingen filer samsvarer med de godtatte typene.",
+			"allTooLarge": "Alle filene overskrider maksimal størrelse.",
+			"tooMany": "For mange filer. Noen ble ikke lagt til.",
+			"someNotAccepted": "Noen filer samsvarer ikke med de godtatte typene.",
+			"someTooLarge": "Noen filer overskrider maksimal størrelse."
+		}
+	}
+}

@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "{date} का हफ़्ता",
+		"range": "{start} से {end}"
+	},
+	"channels": {
+		"web": "वेब चैट",
+		"schedule": "शेड्यूल किए गए ट्रिगर",
+		"webhook": "Webhook ट्रिगर",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "हटाए गए ट्रिगर"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "पिछले 7 दिन",
+			"last30Days": "पिछले 30 दिन",
+			"last90Days": "पिछले 90 दिन",
+			"thisMonth": "इस महीने",
+			"lastMonth": "पिछले महीने",
+			"thisYear": "इस साल",
+			"allTime": "अब तक"
+		},
+		"summary": "{range} / {count, plural, one {# दिन} other {# दिन}}",
+		"pickEnd": "अंतिम तारीख चुनें",
+		"pickStart": "शुरुआती तारीख चुनें"
+	},
+	"granularity": {
+		"day": "दैनिक",
+		"week": "साप्ताहिक",
+		"month": "मासिक"
+	},
+	"chart": {
+		"average": "औसत {value}",
+		"inProgress": "जारी है",
+		"timesAverage": "औसत का {ratio, number} गुना",
+		"shareOfAverage": "औसत का {share, number, percent}"
+	},
+	"tokensAndCalls": "{tokens} टोकन / {calls, plural, one {# मॉडल कॉल} other {# मॉडल कॉल}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {चैनल} agent {एजेंट} project {प्रोजेक्ट} trigger {ट्रिगर} user {उपयोगकर्ता} model {मॉडल} vendor {वेंडर} workspace {वर्कस्पेस} mcp {MCP सर्वर} skill {स्किल} other {{dimension}}}",
+		"singular": "{dimension, select, channel {चैनल} agent {एजेंट} project {प्रोजेक्ट} trigger {ट्रिगर} user {उपयोगकर्ता} model {मॉडल} vendor {वेंडर} workspace {वर्कस्पेस} mcp {MCP सर्वर} skill {स्किल} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "खर्च कहाँ हो रहा है",
+		"byToolHint": "हर मॉडल कॉल की लागत उसके द्वारा कॉल किए गए टूल में बराबर बाँटी जाती है।",
+		"selectHint": "पूरे पेज को किसी पंक्ति पर केंद्रित करने के लिए उसे चुनें।",
+		"rankedHint": "चुनी गई अवधि में लागत के अनुसार क्रमबद्ध।",
+		"emptyTriggers": "इस अवधि में किसी ट्रिगर ने मॉडल नहीं चलाया।",
+		"empty": "इस अवधि में विभाजित करने के लिए कुछ नहीं है।",
+		"columns": {
+			"share": "खर्च में हिस्सा",
+			"tokens": "टोकन",
+			"toolCalls": "टूल कॉल",
+			"modelCalls": "मॉडल कॉल",
+			"calls": "कॉल",
+			"cost": "लागत",
+			"change": "बदलाव"
+		},
+		"notPriced": "मूल्य नहीं",
+		"new": "नया",
+		"showFewer": "कम दिखाएँ",
+		"showAll": "सभी {count} दिखाएँ"
+	},
+	"rising": {
+		"title": "सबसे बड़ी बढ़ोतरी",
+		"comparedWith": "{days, plural, one {पिछले दिन} other {पिछले # दिनों}} की तुलना में।",
+		"empty": "पिछली अवधि की तुलना में कोई एजेंट, ट्रिगर, प्रोजेक्ट या उपयोगकर्ता अलग से नहीं दिखता।",
+		"detail": "{dimension, select, agent {एजेंट} trigger {ट्रिगर} project {प्रोजेक्ट} user {उपयोगकर्ता} other {{dimension}}} / पहले {previous}, अब {current}"
+	},
+	"filter": {
+		"button": "फ़िल्टर",
+		"searchLabel": "प्रोजेक्ट, वेंडर, मॉडल, उपयोगकर्ता, एजेंट और ट्रिगर खोजें",
+		"searchPlaceholder": "प्रोजेक्ट, वेंडर, मॉडल, उपयोगकर्ता…",
+		"searching": "खोज रहे हैं…",
+		"failed": "खोज लोड नहीं हो सकी।",
+		"noMatch": "उपयोग वाली कोई भी चीज़ मेल नहीं खाती।",
+		"noUsage": "अभी तक कोई उपयोग दर्ज नहीं हुआ।"
+	},
+	"kpis": {
+		"spend": "खर्च",
+		"previousSpend": "{days, plural, one {पिछले दिन} other {पिछले # दिनों}} में <money></money>",
+		"perDay": "औसतन {amount} प्रति दिन",
+		"tokens": "टोकन",
+		"modelCalls": "मॉडल कॉल",
+		"perCall": "प्रति कॉल {amount} और {tokens} टोकन",
+		"unpricedCalls": "{count, plural, one {बिना मूल्य वाले मॉडल पर # कॉल} other {बिना मूल्य वाले मॉडल पर # कॉल}}",
+		"noCalls": "इस अवधि में कोई मॉडल कॉल नहीं",
+		"dailyAverage": "दैनिक औसत",
+		"setBudget": "मासिक बजट तय करें",
+		"overDays": "{count, plural, one {# दिन में} other {# दिनों में}}",
+		"monthlyBudget": "मासिक बजट",
+		"overBudget": "बजट से अधिक",
+		"onTrackToExceed": "बजट पार होने की राह पर",
+		"onTrack": "बजट के भीतर",
+		"ofBudget": "{amount} में से",
+		"used": "{percent} उपयोग हुआ",
+		"projected": "अनुमानित {amount}"
+	},
+	"settings": {
+		"loadFailed": "उपयोग सेटिंग्स लोड नहीं हो सकीं।",
+		"saved": "उपयोग सेटिंग्स सहेजी गईं",
+		"saveFailed": "उपयोग सेटिंग्स सहेजी नहीं जा सकीं।",
+		"title": "उपयोग सेटिंग्स",
+		"description": "मॉडल के मूल्य अमेरिकी डॉलर में हैं। लागत नीचे दी गई दर से वर्कस्पेस की मुद्रा में दिखाई जाती है और मासिक बजट से तुलना की जाती है।",
+		"currency": "मुद्रा",
+		"rate": "{currency} में 1 USD",
+		"budget": "मासिक बजट ({currency})",
+		"noBudget": "कोई बजट नहीं",
+		"budgetHint": "जब इस महीने बजट पार होने की संभावना हो, तो उपयोग पेज चेतावनी देता है। बिना बजट के लिए खाली छोड़ें।"
+	},
+	"scopes": {
+		"personal": "मेरा उपयोग",
+		"workspace": "वर्कस्पेस",
+		"instance": "सभी वर्कस्पेस"
+	},
+	"page": {
+		"loadFailed": "उपयोग लोड नहीं हो सका।",
+		"title": "उपयोग",
+		"introPersonal": "चैट, ट्रिगर और इंटीग्रेशन से की गई आपकी मॉडल कॉल के टोकन और अनुमानित लागत।",
+		"intro": "हर मॉडल कॉल के टोकन और अनुमानित लागत, चैनल, एजेंट, प्रोजेक्ट और ट्रिगर के अनुसार। देखें कि असल में खपत कहाँ हो रही है और बजट पर नियंत्रण रखें।",
+		"currencyAndBudget": "मुद्रा और बजट",
+		"scope": "दायरा",
+		"interval": "अंतराल",
+		"clearAll": "सभी साफ़ करें",
+		"backfilling": "पिछली बातचीत से उपयोग आयात किया जा रहा है। ट्रैकिंग शुरू होने से पहले के कुल योग अभी बढ़ सकते हैं।",
+		"spendOverTime": "समय के साथ खर्च",
+		"tokensOverTime": "समय के साथ टोकन",
+		"chartMetric": "चार्ट मेट्रिक",
+		"metricCost": "लागत",
+		"metricTokens": "टोकन",
+		"emptyTitle": "इस अवधि में कोई मॉडल कॉल नहीं",
+		"emptyDescription": "जैसे ही कोई एजेंट चैट में जवाब देता है, कोई ट्रिगर चलता है या कोई उससे Slack पर बात करता है, उपयोग यहाँ दिखाई देने लगता है।",
+		"footnote": {
+			"costs": "लागत कैटलॉग में दिए मॉडल मूल्यों पर आधारित अनुमान है।",
+			"costsConverted": "लागत कैटलॉग में दिए मॉडल मूल्यों पर आधारित अनुमान है, 1 USD = {rate, number, ::.######} {currency} की दर से बदली गई।",
+			"unpriced": "बिना कैटलॉग मूल्य वाले मॉडल पर की गई कॉल के टोकन गिने जाते हैं, लेकिन उनकी लागत नहीं।",
+			"trackingStarted": "{date} से उपयोग लाइव दर्ज किया जा रहा है; उससे पहले का उपयोग बातचीत के इतिहास से फिर से बनाया गया।"
+		},
+		"unknownFilter": "{dimension, select, agent {अज्ञात एजेंट} project {अज्ञात प्रोजेक्ट} trigger {अज्ञात ट्रिगर} user {अज्ञात उपयोगकर्ता} channel {अज्ञात चैनल} model {अज्ञात मॉडल} vendor {अज्ञात वेंडर} other {अज्ञात}}",
+		"activeFilter": "{dimension, select, agent {एजेंट} project {प्रोजेक्ट} trigger {ट्रिगर} user {उपयोगकर्ता} channel {चैनल} model {मॉडल} vendor {वेंडर} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {एजेंट फ़िल्टर हटाएँ} project {प्रोजेक्ट फ़िल्टर हटाएँ} trigger {ट्रिगर फ़िल्टर हटाएँ} user {उपयोगकर्ता फ़िल्टर हटाएँ} channel {चैनल फ़िल्टर हटाएँ} model {मॉडल फ़िल्टर हटाएँ} vendor {वेंडर फ़िल्टर हटाएँ} other {फ़िल्टर हटाएँ}}",
+		"chartHintCost": "{granularity, select, day {दैनिक योग।} week {साप्ताहिक योग।} other {मासिक योग।}} बार चैनल के अनुसार बँटे हैं; बिंदु उन अवधियों को दिखाते हैं जो औसत के दोगुने से ऊपर हैं।",
+		"chartHintTokens": "{granularity, select, day {दैनिक योग।} week {साप्ताहिक योग।} other {मासिक योग।}} बिंदु उन अवधियों को दिखाते हैं जो औसत के दोगुने से ऊपर हैं।"
+	},
+	"topSpenders": {
+		"title": "सबसे ज़्यादा खपत",
+		"description": "सबसे ज़्यादा खर्च वाले एजेंट, ट्रिगर और प्रोजेक्ट।",
+		"empty": "अभी तक कोई खर्च दर्ज नहीं हुआ।",
+		"detail": "{dimension, select, agent {एजेंट} trigger {ट्रिगर} project {प्रोजेक्ट} other {{dimension}}} / खर्च का {share}"
+	},
+	"badge": {
+		"atLeast": "कम से कम: कुछ कॉल में बिना कैटलॉग मूल्य वाला मॉडल उपयोग हुआ",
+		"tokenSegments": {
+			"input": "इनपुट",
+			"cacheRead": "कैश किया गया",
+			"cacheCreation": "कैश राइट",
+			"output": "आउटपुट"
+		},
+		"splitPeriods": {
+			"month": "महीना",
+			"year": "साल",
+			"allTime": "अब तक"
+		},
+		"spendByVendor": "वेंडर के अनुसार खर्च",
+		"model": "मॉडल",
+		"noCalls": "इस अवधि में कोई मॉडल कॉल नहीं।",
+		"topModels": "{count} में से शीर्ष {shown} मॉडल",
+		"byModel": "मॉडल के अनुसार",
+		"lastMonth": "पिछला महीना",
+		"thisYear": "इस साल",
+		"allTime": "अब तक",
+		"yourUsage": "आपका उपयोग",
+		"workspace": "वर्कस्पेस",
+		"thisMonth": "इस महीने",
+		"tokensAndCalls": "{tokens} टोकन / {calls, plural, one {# मॉडल कॉल} other {# मॉडल कॉल}}",
+		"onPace": "इस महीने {amount} तक पहुँचने की राह पर",
+		"tokens": "{tokens} टोकन",
+		"unpriced": "{count, plural, one {# कॉल} other {# कॉल}} में से {unpriced} में बिना कैटलॉग मूल्य वाला मॉडल उपयोग हुआ; उनके टोकन गिने जाते हैं, लेकिन लागत नहीं।",
+		"viewOverTime": "समय के साथ उपयोग देखें",
+		"noUsage": "अभी तक कोई उपयोग नहीं",
+		"perMonthShort": "/माह",
+		"thisMonthSuffix": "इस महीने",
+		"ariaLabel": "{title}: उपयोग और लागत"
+	}
+}

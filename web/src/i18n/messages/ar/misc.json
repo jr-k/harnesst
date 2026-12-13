@@ -1,0 +1,13 @@
+{
+	"appDescription": "منصة لبناء مساعدين مدعومين بالذكاء الاصطناعي",
+	"manifestDescription": "ابنِ مساعدي ذكاء اصطناعي مدعومين بـ MCP واستخدمهم.",
+	"resourceInUse": {
+		"title": "{resource} مُسند إلى وكلاء",
+		"description": "لا يزال «{name}» مفعّلًا على {count, plural, zero {# وكيل} one {هذا الوكيل} two {هذين الوكيلين} few {هؤلاء الوكلاء الـ#} many {هؤلاء الوكلاء الـ#} other {هؤلاء الوكلاء الـ#}}.",
+		"detachNote": "سيُفصل «{name}» تلقائيًا. سيفقد {count, plural, zero {الوكلاء المتأثرون} one {الوكيل المتأثر} two {الوكيلان المتأثران} few {الوكلاء المتأثرون} many {الوكلاء المتأثرون} other {الوكلاء المتأثرون}} {consequence}. لن تتأثر المحادثات.",
+		"acknowledgeLabel": "تأكيد الفصل والحذف",
+		"acknowledge": "أدرك أن <strong>{name}</strong> سيُزال من {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}} ويُحذف نهائيًا.",
+		"confirm": "الفصل عن {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}} والحذف",
+		"deleteFailed": "تعذّر حذف «{name}». يُرجى المحاولة مرة أخرى."
+	}
+}

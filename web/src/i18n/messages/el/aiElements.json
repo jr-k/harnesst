@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Το μοντέλο αρνήθηκε να απαντήσει"
+	},
+	"error": {
+		"dismiss": "Απόρριψη σφάλματος"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {εργασία} other {εργασίες}}"
+	},
+	"loader": {
+		"title": "Φόρτωση"
+	},
+	"modelSelector": {
+		"logoAlt": "Λογότυπο {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Άνοιγμα εξωτερικού συνδέσμου;",
+			"description": "Αυτός ο σύνδεσμος οδηγεί σε εξωτερικό ιστότοπο:",
+			"confirm": "Άνοιγμα συνδέσμου"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Άνοιγμα {path}"
+	},
+	"streamdown": {
+		"close": "Κλείσιμο",
+		"copied": "Αντιγράφηκε",
+		"copyCode": "Αντιγραφή κώδικα",
+		"copyLink": "Αντιγραφή συνδέσμου",
+		"copyTable": "Αντιγραφή πίνακα",
+		"copyTableAsCsv": "Αντιγραφή πίνακα ως CSV",
+		"copyTableAsMarkdown": "Αντιγραφή πίνακα ως Markdown",
+		"copyTableAsTsv": "Αντιγραφή πίνακα ως TSV",
+		"downloadDiagram": "Λήψη διαγράμματος",
+		"downloadDiagramAsMmd": "Λήψη διαγράμματος ως MMD",
+		"downloadDiagramAsPng": "Λήψη διαγράμματος ως PNG",
+		"downloadDiagramAsSvg": "Λήψη διαγράμματος ως SVG",
+		"downloadFile": "Λήψη αρχείου",
+		"downloadImage": "Λήψη εικόνας",
+		"downloadTable": "Λήψη πίνακα",
+		"downloadTableAsCsv": "Λήψη πίνακα ως CSV",
+		"downloadTableAsMarkdown": "Λήψη πίνακα ως Markdown",
+		"errorMermaid": "Η απόδοση του διαγράμματος Mermaid απέτυχε",
+		"exitFullscreen": "Έξοδος από πλήρη οθόνη",
+		"externalLinkWarning": "Πρόκειται να επισκεφθείτε έναν εξωτερικό ιστότοπο.",
+		"imageNotAvailable": "Η εικόνα δεν είναι διαθέσιμη",
+		"mermaidAriaLabel": "Διάγραμμα Mermaid",
+		"openExternalLink": "Άνοιγμα εξωτερικού συνδέσμου;",
+		"openLink": "Άνοιγμα συνδέσμου",
+		"resetView": "Επαναφορά ζουμ και μετατόπισης",
+		"viewFullscreen": "Προβολή σε πλήρη οθόνη",
+		"zoomIn": "Μεγέθυνση",
+		"zoomOut": "Σμίκρυνση"
+	},
+	"markdownTable": {
+		"download": "Λήψη πίνακα",
+		"downloadAs": "Λήψη πίνακα ως {format}",
+		"viewFullscreen": "Προβολή σε πλήρη οθόνη",
+		"exitFullscreen": "Έξοδος από πλήρη οθόνη"
+	},
+	"attachments": {
+		"source": "Πηγή",
+		"image": "Εικόνα",
+		"attachment": "Συνημμένο",
+		"attachmentPreview": "Προεπισκόπηση συνημμένου"
+	},
+	"chainOfThought": {
+		"working": "Σε εξέλιξη",
+		"worked": "Ολοκληρώθηκε",
+		"toolCalls": "{count, plural, one {<n>#</n> κλήση εργαλείου} other {<n>#</n> κλήσεις εργαλείων}}",
+		"subagents": "{count, plural, one {<n>#</n> υποπράκτορας} other {<n>#</n> υποπράκτορες}}",
+		"thinking": "Σκέφτεται…",
+		"reasoning": "Συλλογισμός",
+		"reasoned": "Συλλογίστηκε",
+		"needsApproval": "Χρειάζεται έγκριση",
+		"needsInput": "Χρειάζεται απάντηση"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> από {total}",
+		"responseTime": "Χρόνος απάντησης: {duration}",
+		"showMap": "Εμφάνιση χάρτη prompts",
+		"mapLabel": "Χάρτης prompts της συνομιλίας",
+		"goToPrompt": "Μετάβαση στο prompt {number}: {text}",
+		"withAttachments": "Prompt με συνημμένα"
+	},
+	"promptInput": {
+		"removeAttachment": "Αφαίρεση συνημμένου",
+		"attachmentsUnsupported": "Αυτό το μοντέλο δεν υποστηρίζει συνημμένα",
+		"uploadFiles": "Μεταφόρτωση αρχείων",
+		"placeholder": "Πώς μπορώ να σας βοηθήσω;",
+		"errors": {
+			"noneAccepted": "Κανένα αρχείο δεν αντιστοιχεί στους αποδεκτούς τύπους.",
+			"allTooLarge": "Όλα τα αρχεία υπερβαίνουν το μέγιστο μέγεθος.",
+			"tooMany": "Πάρα πολλά αρχεία. Ορισμένα δεν προστέθηκαν.",
+			"someNotAccepted": "Ορισμένα αρχεία δεν αντιστοιχούν στους αποδεκτούς τύπους.",
+			"someTooLarge": "Ορισμένα αρχεία υπερβαίνουν το μέγιστο μέγεθος."
+		}
+	}
+}

@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Il modello si è rifiutato di rispondere"
+	},
+	"error": {
+		"dismiss": "Ignora errore"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {attività} other {attività}}"
+	},
+	"loader": {
+		"title": "Caricamento"
+	},
+	"modelSelector": {
+		"logoAlt": "Logo {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Aprire il link esterno?",
+			"description": "Questo link porta a un sito esterno:",
+			"confirm": "Apri link"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Apri {path}"
+	},
+	"streamdown": {
+		"close": "Chiudi",
+		"copied": "Copiato",
+		"copyCode": "Copia codice",
+		"copyLink": "Copia link",
+		"copyTable": "Copia tabella",
+		"copyTableAsCsv": "Copia tabella come CSV",
+		"copyTableAsMarkdown": "Copia tabella come Markdown",
+		"copyTableAsTsv": "Copia tabella come TSV",
+		"downloadDiagram": "Scarica diagramma",
+		"downloadDiagramAsMmd": "Scarica diagramma come MMD",
+		"downloadDiagramAsPng": "Scarica diagramma come PNG",
+		"downloadDiagramAsSvg": "Scarica diagramma come SVG",
+		"downloadFile": "Scarica file",
+		"downloadImage": "Scarica immagine",
+		"downloadTable": "Scarica tabella",
+		"downloadTableAsCsv": "Scarica tabella come CSV",
+		"downloadTableAsMarkdown": "Scarica tabella come Markdown",
+		"errorMermaid": "Impossibile visualizzare il grafico Mermaid",
+		"exitFullscreen": "Esci da schermo intero",
+		"externalLinkWarning": "Stai per visitare un sito esterno.",
+		"imageNotAvailable": "Immagine non disponibile",
+		"mermaidAriaLabel": "Grafico Mermaid",
+		"openExternalLink": "Aprire il link esterno?",
+		"openLink": "Apri link",
+		"resetView": "Reimposta zoom e posizione",
+		"viewFullscreen": "Visualizza a schermo intero",
+		"zoomIn": "Aumenta zoom",
+		"zoomOut": "Riduci zoom"
+	},
+	"markdownTable": {
+		"download": "Scarica tabella",
+		"downloadAs": "Scarica tabella come {format}",
+		"viewFullscreen": "Visualizza a schermo intero",
+		"exitFullscreen": "Esci da schermo intero"
+	},
+	"attachments": {
+		"source": "Fonte",
+		"image": "Immagine",
+		"attachment": "Allegato",
+		"attachmentPreview": "Anteprima allegato"
+	},
+	"chainOfThought": {
+		"working": "Al lavoro",
+		"worked": "Completato",
+		"toolCalls": "{count, plural, one {<n>#</n> chiamata a strumento} other {<n>#</n> chiamate a strumenti}}",
+		"subagents": "{count, plural, one {<n>#</n> sottoagente} other {<n>#</n> sottoagenti}}",
+		"thinking": "Sto pensando…",
+		"reasoning": "Ragionamento",
+		"reasoned": "Ragionamento completato",
+		"needsApproval": "Richiede approvazione",
+		"needsInput": "Richiede una risposta"
+	},
+	"threadMap": {
+		"rank": "Richiesta <n>{rank}</n> di {total}",
+		"responseTime": "Tempo di risposta: {duration}",
+		"showMap": "Mostra mappa delle richieste",
+		"mapLabel": "Mappa delle richieste della conversazione",
+		"goToPrompt": "Vai alla richiesta {number}: {text}",
+		"withAttachments": "Richiesta con allegati"
+	},
+	"promptInput": {
+		"removeAttachment": "Rimuovi allegato",
+		"attachmentsUnsupported": "Questo modello non supporta gli allegati",
+		"uploadFiles": "Carica file",
+		"placeholder": "Come posso aiutarti?",
+		"errors": {
+			"noneAccepted": "Nessun file corrisponde ai tipi accettati.",
+			"allTooLarge": "Tutti i file superano la dimensione massima.",
+			"tooMany": "Troppi file. Alcuni non sono stati aggiunti.",
+			"someNotAccepted": "Alcuni file non corrispondono ai tipi accettati.",
+			"someTooLarge": "Alcuni file superano la dimensione massima."
+		}
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Impossible d’enregistrer la visibilité du projet.",
+		"saving": "Enregistrement de la visibilité du projet"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Projet",
+			"trigger": "Déclencheur",
+			"mcpServer": "Serveur MCP",
+			"skill": "Compétence"
+		},
+		"roles": {
+			"target": "Demande",
+			"required": "Obligatoire",
+			"suggested": "Suggestion"
+		},
+		"cannotManage": "Vous ne pouvez pas modifier cet élément vous-même.",
+		"applyFailed": "Impossible d’appliquer les modifications d’accès.",
+		"title": "Vérifier les modifications d’accès",
+		"description": "Modifier qui peut accéder à <strong>{name}</strong> a un effet sur les ressources qui y sont liées.",
+		"descriptionWithSummary": "Modifier qui peut accéder à <strong>{name}</strong> a un effet sur les ressources qui y sont liées : {summary}.",
+		"descriptionFallback": "Cette modification a un effet sur des ressources liées.",
+		"summaryBoth": "{required, plural, one {# modification requise} other {# modifications requises}} et {suggested, plural, one {# suggestion} other {# suggestions}}",
+		"summaryRequired": "{required, plural, one {# modification requise} other {# modifications requises}}",
+		"summarySuggested": "{suggested, plural, one {# suggestion} other {# suggestions}}",
+		"blocked": "Cette modification ne peut pas encore être appliquée.",
+		"optionalHint": "Les suggestions sont facultatives : vous pouvez modifier uniquement {name} et partager le reste plus tard.",
+		"optionalHintFallback": "Les suggestions sont facultatives : vous pouvez modifier uniquement la ressource demandée et partager le reste plus tard.",
+		"onlyThis": "{kind, select, agent {Cet agent uniquement} project {Ce projet uniquement} trigger {Ce déclencheur uniquement} mcpServer {Ce serveur MCP uniquement} other {Cette compétence uniquement}}",
+		"skipSuggestions": "Ignorer les suggestions",
+		"applying": "Application…",
+		"apply": "Appliquer {count, plural, one {# modification} other {# modifications}}"
+	}
+}

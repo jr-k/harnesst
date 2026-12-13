@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "espace de travail",
+		"skills": "compétences",
+		"new": "nouvelle"
+	},
+	"delete": {
+		"title": "Supprimer cette compétence ?",
+		"confirm": "Supprimer la compétence",
+		"error": "Impossible de supprimer la compétence.",
+		"retryError": "Impossible de supprimer la compétence. Veuillez réessayer."
+	},
+	"forbidden": {
+		"title": "Droits insuffisants",
+		"message": "Seul un éditeur peut ajouter une compétence à la bibliothèque. Toutes celles qui y figurent déjà sont à votre disposition."
+	},
+	"validation": {
+		"nameRequired": "Un nom est requis",
+		"tooLong": "{max} caractères au maximum",
+		"nameFormat": "Lettres minuscules, chiffres et tirets simples uniquement (ex. web-research)",
+		"descriptionRequired": "Une description est requise",
+		"instructionsRequired": "Les instructions sont requises"
+	},
+	"bytes": {
+		"b": "{size} o",
+		"kb": "{size} Ko",
+		"mb": "{size} Mo"
+	},
+	"relativeTime": {
+		"justNow": "à l’instant",
+		"minutes": "il y a {count} min",
+		"hours": "il y a {count} h",
+		"days": "il y a {count} j"
+	},
+	"page": {
+		"title": "Compétences",
+		"introLibrary": "Des procédures que vous pouvez confier à n’importe quel agent de l’espace de travail : un SKILL.md qui indique quand l’utiliser et quoi faire. Les compétences avec scripts et références proviennent d’un dépôt connecté.",
+		"introSources": "Les dépôts depuis lesquels l’espace de travail synchronise ses compétences. Chaque synchronisation les met à jour.",
+		"searchPlaceholder": "Rechercher des compétences…",
+		"loadError": "Impossible de charger les compétences.",
+		"loadSourcesError": "Impossible de charger les sources de compétences.",
+		"tabs": {
+			"library": "Bibliothèque",
+			"sources": "Sources"
+		},
+		"connectRepository": "Connecter un dépôt",
+		"newSkill": "Nouvelle compétence",
+		"noSources": {
+			"title": "Aucun dépôt connecté",
+			"description": "Gardez les compétences de l’entreprise dans un seul dépôt git, public ou privé, relues et versionnées à cet endroit. Connectez-le et chaque <mono>{path}</mono> devient disponible dans la bibliothèque, épinglé à son contenu ; une synchronisation récupère les changements en amont.",
+			"adminHint": "Un admin de l’espace de travail peut en connecter un."
+		},
+		"empty": {
+			"title": "Votre bibliothèque est vide",
+			"description": "Une compétence est un SKILL.md (son nom, quand l’utiliser, les étapes) que vous pouvez confier à n’importe quel agent de l’espace de travail. Rédigez-en une ici, ou connectez un dépôt pour importer des compétences avec scripts et références, relues et versionnées là-bas ; celles-ci nécessitent un agent capable d’exécuter du code.",
+			"editorHint": "Un éditeur peut en ajouter une. Toute compétence de la bibliothèque est à votre disposition dès qu’elle y figure.",
+			"write": "Rédiger une compétence",
+			"connect": "Connecter un dépôt"
+		},
+		"noScopeMatch": "Aucune compétence ne correspond à ce filtre de visibilité."
+	},
+	"editor": {
+		"loadError": "Impossible de charger cette compétence.",
+		"imageUploadFailed": "Compétence créée, mais son image n’a pas pu être envoyée.",
+		"saveError": "Impossible d’enregistrer la compétence.",
+		"discard": {
+			"title": "Abandonner les modifications non enregistrées ?",
+			"description": "Vos modifications de la compétence seront perdues définitivement.",
+			"confirm": "Abandonner les modifications"
+		},
+		"writtenHere": "Une compétence rédigée ici est un seul SKILL.md, elle fonctionne sur n’importe quel agent.",
+		"scriptsFromRepository": "Les scripts et fichiers de référence proviennent d’un <link>dépôt connecté</link>, où ils sont relus et versionnés.",
+		"readOnly": {
+			"detached": "Issue d’un dépôt qui n’est plus connecté : reconnectez-le pour modifier cette compétence",
+			"detachedPath": "Issue d’un dépôt qui n’est plus connecté ({path}) : reconnectez-le pour modifier cette compétence",
+			"synced": "Synchronisée depuis {source}, modifiable dans le dépôt, pas ici",
+			"syncedPath": "Synchronisée depuis {source} ({path}), modifiable dans le dépôt, pas ici",
+			"aRepository": "un dépôt"
+		},
+		"discardButton": "Abandonner",
+		"create": "Créer la compétence",
+		"identity": {
+			"change": "Modifier l’identité de la compétence",
+			"image": "Image de la compétence",
+			"useColor": "Utiliser la couleur {color}",
+			"customColor": "Couleur personnalisée",
+			"customSkillColor": "Couleur personnalisée de la compétence"
+		},
+		"untitled": "sans titre",
+		"lockedYaml": "Ce SKILL.md utilise du YAML que l’éditeur ne peut pas réécrire sans risque (une valeur repliée ou sur plusieurs lignes). Exportez-le et conservez-le dans un dépôt connecté.",
+		"namePlaceholder": "nom-de-la-competence",
+		"descriptionPlaceholder": "Ce que fait la compétence et quand l’utiliser : c’est ainsi que les agents décident de la choisir",
+		"detachedNotice": "<link>{repo}</link> n’est plus connecté. La compétence continue de fonctionner, épinglée à <mono>{revision}</mono>. Reconnectez <mono>{url}</mono> pour la modifier : cette compétence sera alors réépinglée plutôt qu’importée une seconde fois. Vous pouvez toujours la supprimer de la bibliothèque.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> n’est plus connecté. La compétence continue de fonctionner, épinglée à <mono>{revision}</mono>. Reconnectez le dépôt pour la modifier : cette compétence sera alors réépinglée plutôt qu’importée une seconde fois. Vous pouvez toujours la supprimer de la bibliothèque.",
+		"itsRepository": "Son dépôt",
+		"itsRepositoryLower": "son dépôt",
+		"missingUpstream": "Absente de <link>{repo}</link> depuis la dernière synchronisation, elle continue de fonctionner, épinglée à <mono>{revision}</mono>.",
+		"scriptsNotice": "Cette compétence nécessite un agent capable d’exécuter du code. {count, plural, one {Son script ne s’exécute} other {Ses # scripts ne s’exécutent}} que là, les instructions s’appliquent à n’importe quel agent.",
+		"instructions": "Instructions",
+		"instructionsHint": "le nom, la description et ce texte en markdown forment le SKILL.md",
+		"noInstructions": "Aucune instruction",
+		"bodyPlaceholder": "La procédure que l’agent suit une fois qu’il a choisi cette compétence…"
+	},
+	"deleteDescription": {
+		"repoFallback": "son dépôt",
+		"base": "<skill>{name}</skill> n’est activée sur aucun agent. La supprimer retire le SKILL.md et ses fichiers pour tout le monde ; les conversations qui l’ont déjà utilisée ne sont pas affectées.",
+		"detached": "Plus rien ne la synchronise, cette suppression est donc définitive.",
+		"sourced": "<strong>Elle se trouve toujours dans {repo}, la prochaine synchronisation la fera donc revenir</strong> comme nouvelle compétence, activée sur aucun agent. Pour la supprimer définitivement, retirez-la d’abord du dépôt ou déconnectez le dépôt."
+	},
+	"files": {
+		"heading": "Fichiers",
+		"empty": "Aucun fichier associé, cette compétence fonctionne sur n’importe quel agent.",
+		"script": "Script",
+		"binary": "Fichier binaire, {size}.",
+		"disconnected": "déconnecté",
+		"repository": "dépôt"
+	},
+	"inUse": {
+		"resource": "Compétence",
+		"consequence": "l’accès à cette procédure"
+	},
+	"requirement": {
+		"title": "Cette compétence exécute {count, plural, one {# script} other {# scripts}} : ses instructions s’appliquent à n’importe quel agent, mais les scripts ne s’exécutent que sur un agent capable d’exécuter du code.",
+		"label": "Exécution de code"
+	},
+	"usedBy": {
+		"empty": "Activée sur aucun agent pour l’instant."
+	},
+	"sourceStatus": {
+		"synced": "Synchronisé",
+		"needsToken": "Jeton requis",
+		"empty": "Vide",
+		"unreachable": "Injoignable",
+		"notFound": "Introuvable",
+		"invalid": "Invalide",
+		"neverSynced": "Jamais synchronisé"
+	},
+	"table": {
+		"openAgent": "Ouvrir l’agent {name}",
+		"openSkill": "Ouvrir {name}",
+		"selectAll": "Tout sélectionner",
+		"selectAllAria": "Sélectionner toutes les compétences",
+		"unselectAll": "Désélectionner toutes les compétences",
+		"selectOne": "Sélectionner {name}",
+		"goneUpstream": "Retirée en amont",
+		"goneUpstreamTitle": "La dernière synchronisation n’a plus trouvé cette compétence dans son dépôt. Elle continue de fonctionner telle qu’épinglée.",
+		"columns": {
+			"source": "Source",
+			"visibility": "Visibilité",
+			"requires": "Nécessite",
+			"usedBy": "Utilisée par",
+			"updated": "Mise à jour"
+		},
+		"instructionsOnly": "Instructions uniquement",
+		"instructionsOnlyTitle": "Instructions uniquement, cette compétence fonctionne sur n’importe quel agent.",
+		"noMatch": "Aucune compétence ne correspond à « {search} ».",
+		"clearSearch": "Effacer la recherche",
+		"noSkills": "Aucune compétence pour l’instant.",
+		"updatedAgo": "Mise à jour {time}",
+		"duplicate": {
+			"action": "Dupliquer",
+			"hasFiles": "Les compétences avec des fichiers de dépôt ne peuvent pas être dupliquées en compétences autonomes.",
+			"success": "Dupliquée sous le nom « {name} ».",
+			"noName": "Impossible de trouver un nom de compétence disponible.",
+			"error": "Impossible de dupliquer la compétence."
+		},
+		"bulk": {
+			"verifyFailed": "Impossible de vérifier ses affectations aux agents.",
+			"willDetach": "Sera détachée de {count, plural, one {# agent} other {# agents}}.",
+			"title": "Supprimer les compétences sélectionnées ?",
+			"description": "Les compétences sélectionnées seront supprimées définitivement. Leurs affectations aux agents seront détachées automatiquement.",
+			"acknowledgement": "Je comprends que ces compétences seront retirées de tous les agents qui les utilisent et supprimées définitivement.",
+			"deleteFailed": "Échec de la suppression."
+		},
+		"source": {
+			"inApp": "dans l’app",
+			"inAppTitle": "Rédigée dans {appName}, modifiable ici",
+			"aRepository": "un dépôt",
+			"repository": "dépôt",
+			"disconnected": "déconnecté",
+			"detachedTitle": "Synchronisée depuis {source}, qui n’est plus connecté{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, à {revision}} other {}} : reconnectez-le pour modifier cette compétence",
+			"syncedTitle": "Synchronisée depuis {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, à {revision}} other {}}, modifiable là-bas, pas ici"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Nouvelle",
+			"updated": "Mise à jour",
+			"unchanged": "Inchangée",
+			"gone": "Retirée",
+			"skipped": "Ignorée"
+		},
+		"syncNote": {
+			"new": "ajoutée à la bibliothèque",
+			"updated": "mettra à jour la bibliothèque",
+			"gone": "continue de fonctionner, épinglée",
+			"skipped": "non importée"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Rien n’a changé.} one {# compétence concernée.} other {# compétences concernées.}}",
+			"firstSync": "Première synchronisation, à <to>{toRevision}</to>.",
+			"footer": "Les agents prennent en compte les compétences nouvelles et mises à jour à leur prochaine exécution ; une compétence retirée en amont continue de fonctionner à sa version épinglée."
+		},
+		"outcome": {
+			"new": "{count, plural, one {# nouvelle} other {# nouvelles}}",
+			"updated": "{count, plural, one {# mise à jour} other {# mises à jour}}",
+			"gone": "{count, plural, one {# retirée} other {# retirées}}",
+			"skipped": "{count, plural, one {# ignorée} other {# ignorées}}",
+			"warned": "{count, plural, one {# avertissement} other {# avertissements}}",
+			"line": "{name} ({path}) : {status}"
+		},
+		"sync": {
+			"readError": "Impossible de lire le dépôt.",
+			"title": "Synchroniser ce dépôt ?",
+			"action": "Synchroniser",
+			"error": "Échec de la synchronisation.",
+			"buttonTitle": "Relire le dépôt et voir ce qui changerait",
+			"reading": "Lecture…"
+		},
+		"selectAll": "Tout sélectionner",
+		"selectAllAria": "Sélectionner tous les dépôts",
+		"selectOne": "Sélectionner {name}",
+		"columns": {
+			"ref": "Réf.",
+			"status": "Statut",
+			"skills": "Compétences",
+			"lastSync": "Dernière synchro"
+		},
+		"notAvailable": "Non disponible",
+		"empty": "Aucun dépôt connecté pour l’instant.",
+		"disconnect": {
+			"action": "Déconnecter",
+			"title": "Déconnecter ce dépôt ?",
+			"description": "<source>{name}</source> cesse d’être synchronisé. {count, plural, one {Sa # compétence reste} other {Ses # compétences restent}} dans la bibliothèque, fichiers et scripts compris, toujours actives, figées au commit auquel elles sont épinglées. Leur contenu n’est modifiable nulle part tant que vous ne reconnectez pas <strong>cette même URL</strong>, ce qui réépingle exactement les mêmes compétences en conservant les agents qui les utilisent. Leurs noms restent réservés entre-temps, afin qu’aucun autre dépôt ne puisse discrètement s’en emparer.",
+			"error": "Impossible de déconnecter le dépôt. Veuillez réessayer.",
+			"bulkTitle": "Déconnecter les dépôts sélectionnés ?",
+			"bulkDescription": "Leurs compétences restent dans la bibliothèque, figées à leur révision actuelle, mais ne seront plus synchronisées.",
+			"bulkNote": "{count, plural, one {# compétence restera disponible.} other {# compétences resteront disponibles.}}",
+			"busy": "Déconnexion…",
+			"refreshError": "Les dépôts ont été déconnectés, mais la bibliothèque de compétences n’a pas pu être actualisée.",
+			"failed": "Échec de la déconnexion."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Hébergeur",
+			"detected": "détecté",
+			"github": "github.com, ou GitHub Enterprise sur votre propre domaine.",
+			"gitlab": "gitlab.com, ou une instance GitLab sur votre propre domaine."
+		},
+		"preview": {
+			"noSkillFound": "Aucune compétence trouvée dans ce dépôt",
+			"readyToImport": "{count, plural, one {# compétence prête à importer} other {# compétences prêtes à importer}}",
+			"lookedForErrors": "{appName} a cherché <mono>{layout}</mono>, un dossier de catégorie un niveau plus bas, ou un <mono>SKILL.md</mono> à la racine : chaque SKILL.md trouvé comporte une erreur ci-dessous.",
+			"lookedForEmpty": "{appName} a cherché <mono>{layout}</mono>, un dossier de catégorie un niveau plus bas, ou un <mono>SKILL.md</mono> à la racine. Vous pouvez quand même connecter le dépôt si vous êtes sur le point d’en pousser un."
+		},
+		"import": {
+			"title": "{count, plural, one {Importer # compétence depuis ce dépôt ?} other {Importer # compétences depuis ce dépôt ?}}",
+			"from": "Depuis <source>{name}</source> à <rev>{revision}</rev>. Les compétences prêtes sont épinglées au commit lu lors de la connexion, jusqu’à la prochaine synchronisation.",
+			"skipped": "{count, plural, one {# compétence sera ignorée : {names}. Corrigez-la dans le dépôt puis synchronisez à nouveau.} other {# compétences seront ignorées : {names}. Corrigez-les dans le dépôt puis synchronisez à nouveau.}}",
+			"nothingYet": "Rien à importer pour l’instant. Vous pouvez connecter le dépôt maintenant et synchroniser une fois une compétence poussée."
+		},
+		"urlError": "Collez l’adresse web complète du dépôt, commençant par https://, par exemple {example}",
+		"readError": "Impossible de lire le dépôt.",
+		"connectError": "Impossible de connecter le dépôt.",
+		"forbidden": "Seul un admin de l’espace de travail peut connecter un dépôt de compétences.",
+		"connect": "Connecter le dépôt",
+		"trail": "connecter un dépôt",
+		"connecting": "Connexion…",
+		"reading": "Lecture…",
+		"back": "‹ Sources",
+		"title": "Connecter un dépôt",
+		"intro": "Chaque dossier de compétence contenant un <mono>SKILL.md</mono> devient disponible dans la bibliothèque, épinglé à son contenu. Chaque synchronisation récupère les changements en amont ; rien n’est modifié ici depuis l’app.",
+		"urlLabel": "Adresse du dépôt",
+		"urlHint": "Public ou privé. La structure suit la convention Agent Skills : <mono>{layout}</mono>, des catégories sur un niveau, ou un <mono>SKILL.md</mono> à la racine.",
+		"apiLabel": "API utilisée par ce serveur",
+		"unsupported": "{host} n’est pas pris en charge, {appName} lit uniquement GitHub et GitLab",
+		"sayWhich": "précisez laquelle, ce domaine n’est ni github.com ni gitlab.com",
+		"refLabel": "Branche ou tag",
+		"refHint": "Résolu en commit à chaque synchronisation. Un tag épingle tout le dépôt ; une branche évolue, et chaque synchronisation la suit.",
+		"folderLabel": "Dossier <hint>facultatif</hint>",
+		"folderHint": "Chercher uniquement dans ce dossier du dépôt.",
+		"tokenLabel": "Jeton d’accès <hint>requis pour un dépôt privé</hint>",
+		"tokenPlaceholder": "Nécessaire pour un dépôt privé",
+		"hideToken": "Masquer le jeton",
+		"showToken": "Afficher le jeton",
+		"tokenHint": "Un jeton à granularité fine avec accès en lecture au contenu du dépôt (GitHub) ou un jeton de projet avec <mono>read_repository</mono> (GitLab). Chiffré au repos, envoyé uniquement à l’hébergeur.",
+		"previewTitle": "Aperçu avant connexion",
+		"previewDescription": "Lit le dépôt une fois et liste ce qui serait importé. N’enregistre rien.",
+		"previewAction": "Aperçu"
+	}
+}

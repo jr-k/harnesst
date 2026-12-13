@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "プロジェクトの公開範囲を保存できませんでした。",
+		"saving": "プロジェクトの公開範囲を保存中"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "エージェント",
+			"project": "プロジェクト",
+			"trigger": "トリガー",
+			"mcpServer": "MCP サーバー",
+			"skill": "スキル"
+		},
+		"roles": {
+			"target": "要求",
+			"required": "必須",
+			"suggested": "提案"
+		},
+		"cannotManage": "これはご自身では変更できません。",
+		"applyFailed": "アクセス権の変更を適用できませんでした。",
+		"title": "アクセス権の変更を確認",
+		"description": "<strong>{name}</strong>にアクセスできるユーザーを変更すると、リンクされているリソースにも影響します。",
+		"descriptionWithSummary": "<strong>{name}</strong>にアクセスできるユーザーを変更すると、リンクされているリソースにも影響します: {summary}。",
+		"descriptionFallback": "この変更はリンクされているリソースに影響します。",
+		"summaryBoth": "{required, plural, other {#件の必須の変更}}と{suggested, plural, other {#件の提案}}",
+		"summaryRequired": "{required, plural, other {#件の必須の変更}}",
+		"summarySuggested": "{suggested, plural, other {#件の提案}}",
+		"blocked": "この変更はまだ適用できません。",
+		"optionalHint": "提案は任意です。{name}だけを変更し、残りは後で共有することもできます。",
+		"optionalHintFallback": "提案は任意です。要求されたリソースだけを変更し、残りは後で共有することもできます。",
+		"onlyThis": "{kind, select, agent {このエージェントのみ} project {このプロジェクトのみ} trigger {このトリガーのみ} mcpServer {この MCP サーバーのみ} other {このスキルのみ}}",
+		"skipSuggestions": "提案をスキップ",
+		"applying": "適用中…",
+		"apply": "{count, plural, other {#件の変更}}を適用"
+	}
+}

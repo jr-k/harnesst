@@ -6,7 +6,10 @@ interface ShortcutCandidate {
 }
 
 function letterFor(label: string, taken: Set<string>): string | null {
-	const lower = label.toLowerCase();
+	const lower = label
+		.normalize("NFD")
+		.replace(/\p{Diacritic}/gu, "")
+		.toLowerCase();
 	const initials = lower.split(/\s+/).map((word) => word.charAt(0));
 	const letter = [...initials, ...lower].find(
 		(char) => /^[a-z]$/.test(char) && !taken.has(char),

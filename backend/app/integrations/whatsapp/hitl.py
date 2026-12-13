@@ -4,6 +4,7 @@ from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.database import get_checkpointer
 from app.exceptions import DomainValidationError, NotFoundError
+from app.i18n import translate
 from app.integrations.whatsapp.db_models import WhatsAppIdentityDB
 from app.integrations.whatsapp.outbound import WhatsAppOutboundGateway
 from app.integrations.whatsapp.repository import WhatsAppApprovalRepository
@@ -23,6 +24,7 @@ async def handle_approval_reply(
     identity: WhatsAppIdentityDB,
     chat_id: str,
     recipient_type: str,
+    language: str | None,
 ) -> None:
     parts = action_id.split(":")
     if len(parts) != 3 or parts[0] != "th":
@@ -66,7 +68,7 @@ async def handle_approval_reply(
         recipient_type=recipient_type,
     )
     if action.decision is not None:
-        await gateway.send_text("This decision was already saved.")
+        await gateway.send_text(translate(language, "This decision was already saved."))
         return
     async with get_checkpointer() as checkpointer:
         scope = await load_interrupt_scope(
@@ -79,7 +81,9 @@ async def handle_approval_reply(
                 row.decision = "stale"
                 db.add(row)
         await db.commit()
-        await gateway.send_text("This approval was already handled elsewhere.")
+        await gateway.send_text(
+            translate(language, "This approval was already handled elsewhere.")
+        )
         return
     requests = pending_approval_requests(
         scope.root, scope.state, interrupt_id=scope.interrupt.id
@@ -91,14 +95,16 @@ async def handle_approval_reply(
                 row.decision = "stale"
                 db.add(row)
         await db.commit()
-        await gateway.send_text("This approval was already handled elsewhere.")
+        await gateway.send_text(
+            translate(language, "This approval was already handled elsewhere.")
+        )
         return
     action.decision = decision
     db.add(action)
     await db.flush()
     if any(row.decision is None for row in batch):
         await db.commit()
-        await gateway.send_text("Decision saved.")
+        await gateway.send_text(translate(language, "Decision saved."))
         return
     by_tool = {row.tool_call_id: row for row in batch}
     command = {
@@ -137,4 +143,4 @@ async def handle_approval_reply(
     )
     await db.commit()
     await runs.signal_created(record)
-    await gateway.send_text("Decisions saved. Resuming.")
+    await gateway.send_text(translate(language, "Decisions saved. Resuming."))

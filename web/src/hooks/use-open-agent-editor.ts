@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { getTranslator } from "@/i18n/translator";
 import { useAgentsStore } from "@/stores/agents-store";
 import { canConfigureAgent } from "@/types/agents";
 
 /** Copy for the "No access" dialog shown when the gate below refuses. */
-export const AGENT_EDITOR_FORBIDDEN_MESSAGE =
-	"You don't have permission to configure this agent. Ask the agent's owner or a workspace admin to grant you editor access.";
+export function agentEditorForbiddenMessage(): string {
+	return getTranslator("hooks")("openAgentEditor.forbidden");
+}
 
 interface OpenAgentEditorOptions {
 	/** Runs once access is confirmed, right before navigating; return false to

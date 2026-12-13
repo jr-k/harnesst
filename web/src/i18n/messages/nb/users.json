@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Administrator} editor {Redaktør} member {Medlem} other {{role}}}",
+		"owner": "Eier"
+	},
+	"roleFilters": {
+		"all": "Alle",
+		"admin": "Administratorer",
+		"editor": "Redaktører",
+		"member": "Medlemmer"
+	},
+	"deleteTeam": {
+		"title": "Vil du slette «{name}»?",
+		"descriptionWithMembers": "{count, plural, one {# medlem fjernes fra teamet} other {# medlemmer fjernes fra teamet}}, og teamets agentkoblinger fjernes.",
+		"description": "Teamets agentkoblinger fjernes. Denne handlingen kan ikke angres.",
+		"confirm": "Slett team"
+	},
+	"removeUser": {
+		"title": "Vil du fjerne {name}?",
+		"titleFallback": "Vil du fjerne denne brukeren?",
+		"description": "Vedkommende mister tilgangen til dette arbeidsområdet og de delte ressursene.",
+		"confirm": "Fjern bruker",
+		"ariaLabel": "Fjern {name}"
+	},
+	"disconnectMcp": {
+		"title": "Vil du koble fra MCP-kontoene til {name}?",
+		"titleFallback": "Vil du koble fra denne brukerens MCP-kontoer?",
+		"description": "Brukerens personlige kontoer på alle MCP-serverne i dette arbeidsområdet kobles fra, og brukeren må koble til på nytt før de kan brukes. Delt legitimasjon og andre brukere påvirkes ikke.",
+		"confirm": "Koble fra kontoer",
+		"menuItem": "Koble fra MCP-kontoer",
+		"summaryTitle": "MCP-kontoene til {name}",
+		"summaryTitleFallback": "Brukerens MCP-kontoer"
+	},
+	"supervise": {
+		"title": "Vil du overvåke som {name}?",
+		"titleFallback": "Vil du overvåke som denne brukeren?",
+		"description": "Du handler med denne brukerens tillatelser i {workspace}. Et oransje banner forblir synlig til du avslutter overvåkingen.",
+		"confirm": "Start overvåking",
+		"inWorkspace": "Overvåk i {workspace}",
+		"asUser": "Overvåk som bruker"
+	},
+	"noAccess": "Ingen tilgang",
+	"permissions": {
+		"allowCreateWorkspaces": "Tillat {name} å opprette arbeidsområder",
+		"allowDeleteConversations": "Tillat {name} å slette samtaler",
+		"allowed": "Tillatt"
+	},
+	"userFallback": "bruker",
+	"userFallbackTitle": "Bruker",
+	"teams": {
+		"noTeam": "Ingen team",
+		"newTeam": "Nytt team",
+		"empty": "Ingen team ennå. Opprett et for å gruppere medlemmer.",
+		"noMatch": "Ingen team samsvarer med dette søket.",
+		"changeColorOf": "Endre fargen på {name}",
+		"changeColor": "Endre farge",
+		"viewMembers": "Vis medlemmer",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {medlem} other {medlemmer}}",
+		"agents": "Agenter",
+		"deleteNamed": "Slett {name}",
+		"editNameAndColor": "Rediger navn og farge"
+	},
+	"lastPrompt": {
+		"justNow": "Akkurat nå",
+		"never": "Aldri",
+		"running": "Prompten kjører"
+	},
+	"actionsFor": "Handlinger for {name}",
+	"unnamed": "Uten navn",
+	"you": "Deg",
+	"columns": {
+		"email": "E-post",
+		"lastPrompt": "Siste prompt",
+		"thisMonth": "Denne måneden",
+		"workspaces": "Arbeidsområder",
+		"role": "Rolle",
+		"createWorkspaces": "Opprette arbeidsområder",
+		"deleteConversations": "Slette samtaler",
+		"team": "Team"
+	},
+	"viewWorkspaces": "Vis arbeidsområdene til {name}",
+	"page": {
+		"title": "Brukere",
+		"introOwner": "Overvåk brukere på tvers av instansen og se gjennom tilgangen deres til arbeidsområder.",
+		"intro": "Administrer hvem som er med i arbeidsområdet ditt og hva de kan gjøre.",
+		"searchTeams": "Søk i team …",
+		"searchUsers": "Søk i brukere …",
+		"inviteUser": "Inviter bruker"
+	},
+	"workspacesDialog": {
+		"title": "Arbeidsområdene til {name}",
+		"count": "{count, plural, one {# arbeidsområde} other {# arbeidsområder}}"
+	},
+	"forbidden": {
+		"title": "Utilstrekkelige rettigheter",
+		"message": "Du har ikke lov til å utføre denne handlingen."
+	},
+	"tabs": {
+		"users": "Brukere",
+		"teams": "Team"
+	},
+	"teamFilter": {
+		"active": "Teamfilter: {name}",
+		"label": "Filtrer etter team",
+		"all": "Alle team",
+		"clear": "Fjern filteret {name}",
+		"clearFallback": "Fjern teamfilteret"
+	},
+	"empty": {
+		"filtered": "Ingen brukere samsvarer med filtrene dine.",
+		"instance": "Ingen brukere i denne instansen.",
+		"workspace": "Ingen medlemmer i dette arbeidsområdet."
+	},
+	"itemLabel": "{count, plural, one {bruker} other {brukere}}",
+	"invites": {
+		"title": "Ventende invitasjoner",
+		"invitedBy": "Invitert {time} av {name}",
+		"roleInvite": "{role, select, admin {Administratorinvitasjon} editor {Redaktørinvitasjon} member {Medlemsinvitasjon} other {Invitasjon som {role}}}",
+		"copied": "Kopiert!",
+		"copyLink": "Kopier lenke",
+		"revoke": "Trekk tilbake"
+	},
+	"teamDialog": {
+		"editTitle": "Rediger team",
+		"newTitle": "Nytt team",
+		"description": "Grupper medlemmer slik at de deler et sett med agenter",
+		"namePlaceholder": "f.eks. Markedsføring",
+		"color": "Farge",
+		"colorOption": "Farge {color}",
+		"customColor": "Egendefinert farge",
+		"customTeamColor": "Egendefinert teamfarge",
+		"hexColor": "Heksadesimal farge",
+		"create": "Opprett team"
+	},
+	"inviteDialog": {
+		"title": "Inviter et medlem",
+		"description": "Inviter noen til et arbeidsområde og tildel eventuelt et team.",
+		"shareLink": "Del denne lenken med <strong>{email}</strong> for å invitere vedkommende til arbeidsområdet.",
+		"inviteLink": "Invitasjonslenke",
+		"copied": "Kopiert!",
+		"email": "E-post",
+		"emailPlaceholder": "kollega@eksempel.no",
+		"workspace": "Arbeidsområde",
+		"role": "Rolle",
+		"team": "Team <optional>(Valgfritt)</optional>",
+		"noTeam": "Ingen team",
+		"create": "Opprett invitasjon"
+	},
+	"teamAgents": {
+		"title": "Agentene til {team}",
+		"titleFallback": "Agentene til dette teamet",
+		"description": "Medlemmer av dette teamet kan bruke agentene du velger.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agent} other {# agenter}} lagt til, {removed} fjernet.",
+		"toastAdded": "{count, plural, one {# agent} other {# agenter}} lagt til i {team}.",
+		"toastRemoved": "{count, plural, one {# agent} other {# agenter}} fjernet fra {team}.",
+		"narrowed": "{count, plural, one {{names} er i dag synlig for hele arbeidsområdet. Når den er lagt til, ser bare medlemmer av {team} den.} other {{names} er i dag synlige for hele arbeidsområdet. Når de er lagt til, ser bare medlemmer av {team} dem.}}",
+		"orphaned": "{count, plural, one {{names} har ikke noe annet team. Hvem skal se den heretter?} other {{names} har ikke noe annet team. Hvem skal se dem heretter?}}",
+		"fallbacks": {
+			"personal": "Personlig",
+			"personalHint": "Bare eieren",
+			"workspace": "Arbeidsområde",
+			"workspaceHint": "Alle medlemmer"
+		}
+	}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import {
 	Building2,
@@ -23,24 +24,9 @@ interface ResourceScopeFilterProps {
 }
 
 const VISIBILITY_OPTIONS = [
-	{
-		value: "personal",
-		label: "Personal",
-		description: "Only owners and workspace admins",
-		Icon: LockKeyhole,
-	},
-	{
-		value: "workspace",
-		label: "Workspace",
-		description: "Visible to every workspace member",
-		Icon: Building2,
-	},
-	{
-		value: "teams",
-		label: "Teams",
-		description: "Visible to selected teams",
-		Icon: Users,
-	},
+	{ value: "personal", Icon: LockKeyhole },
+	{ value: "workspace", Icon: Building2 },
+	{ value: "teams", Icon: Users },
 ] as const;
 
 export function ResourceScopeFilterDropdown({
@@ -48,6 +34,7 @@ export function ResourceScopeFilterDropdown({
 	teamIds,
 	onChange,
 }: ResourceScopeFilterProps) {
+	const t = useTranslations("ui.visibility");
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [teams, setTeams] = useState<Team[]>([]);
@@ -61,11 +48,13 @@ export function ResourceScopeFilterDropdown({
 			});
 	}, []);
 
+	const selectedOption =
+		VISIBILITY_OPTIONS.find((option) => option.value === value) ??
+		VISIBILITY_OPTIONS[1];
 	const selected =
 		value === "all"
-			? { label: "All", Icon: Layers3 }
-			: (VISIBILITY_OPTIONS.find((option) => option.value === value) ??
-				VISIBILITY_OPTIONS[1]);
+			? { label: t("filter.all"), Icon: Layers3 }
+			: { label: t(selectedOption.value), Icon: selectedOption.Icon };
 
 	const filteredTeams = useMemo(() => {
 		const term = query.trim().toLowerCase();
@@ -106,7 +95,7 @@ export function ResourceScopeFilterDropdown({
 				>
 					<div className="p-1.5">
 						<p className="px-3 pb-1 pt-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-meta">
-							Visibility
+							{t("label")}
 						</p>
 						<DropdownMenuPrimitive.Item
 							onSelect={() => {
@@ -117,10 +106,10 @@ export function ResourceScopeFilterDropdown({
 							<Layers3 className="size-4 shrink-0 text-meta" />
 							<span className="min-w-0 flex-1">
 								<span className="block text-[12.5px] font-semibold text-foreground">
-									All
+									{t("filter.all")}
 								</span>
 								<span className="block text-[10.5px] text-meta">
-									Every visibility
+									{t("filter.allDescription")}
 								</span>
 							</span>
 							{value === "all" && (
@@ -128,7 +117,7 @@ export function ResourceScopeFilterDropdown({
 							)}
 						</DropdownMenuPrimitive.Item>
 						{VISIBILITY_OPTIONS.map(
-							({ value: optionValue, label, description, Icon }) => (
+							({ value: optionValue, Icon }) => (
 								<DropdownMenuPrimitive.Item
 									key={optionValue}
 									onSelect={(event) => {
@@ -140,10 +129,10 @@ export function ResourceScopeFilterDropdown({
 									<Icon className="size-4 shrink-0 text-meta" />
 									<span className="min-w-0 flex-1">
 										<span className="block text-[12.5px] font-semibold text-foreground">
-											{label}
+											{t(optionValue)}
 										</span>
 										<span className="block text-[10.5px] text-meta">
-											{description}
+											{t(`filter.${optionValue}`)}
 										</span>
 									</span>
 									{value === optionValue && (
@@ -179,7 +168,7 @@ export function ResourceScopeFilterDropdown({
 										}
 										if (event.key.length === 1) event.stopPropagation();
 									}}
-									placeholder="Search teams…"
+									placeholder={t("searchTeams")}
 									className="h-8 w-full rounded-[5px] border border-input bg-background pl-8 pr-2 text-[12px] outline-none focus:border-brand"
 								/>
 							</div>
@@ -215,7 +204,7 @@ export function ResourceScopeFilterDropdown({
 								})}
 								{filteredTeams.length === 0 && (
 									<p className="px-3 py-4 text-center text-[12px] text-meta">
-										No teams found
+										{t("noTeams")}
 									</p>
 								)}
 							</div>

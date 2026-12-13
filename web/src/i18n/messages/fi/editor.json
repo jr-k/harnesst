@@ -1,0 +1,61 @@
+{
+	"agents": "Agentit",
+	"agentFallback": "Agentti",
+	"agentCount": "{count, plural, one {# agentti} other {# agenttia}}",
+	"effort": {
+		"label": "Päättelyn taso",
+		"default": "Oletus ({level})",
+		"auto": "Automaattinen"
+	},
+	"usedBy": {
+		"title": "Käyttäjät"
+	},
+	"agentPicker": {
+		"title": "Valitse agentti",
+		"description": "Suoritukset käyttävät tämän agentin työkaluja",
+		"search": "Hae agenttia…",
+		"empty": "Agentteja ei löytynyt."
+	},
+	"multiPicker": {
+		"placeholder": "Valitse agentit",
+		"search": "Hae agentteja",
+		"empty": "Agentteja ei löytynyt",
+		"selected": "{count} valittu",
+		"selectMatches": "Valitse osumat",
+		"selectAll": "Valitse kaikki"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Valitsemasi agentit voivat käyttää kohteen {name} työkaluja. Voit muuttaa tätä myöhemmin kunkin agentin asetuksista.",
+		"descriptionSkill": "Valitsemasi agentit voivat noudattaa taitoa {name}. Voit muuttaa tätä myöhemmin kunkin agentin asetuksista.",
+		"addFailed": "Lisääminen epäonnistui.",
+		"added": "{name} lisätty: {count, plural, one {# agentti} other {# agenttia}}.",
+		"title": "Lisätäänkö {name} agentteihin?",
+		"notAdded": "Ei lisätty: {count, plural, one {# agentti} other {# agenttia}}:",
+		"notNow": "Ei nyt",
+		"adding": "Lisätään…",
+		"submit": "Lisää agentteihin",
+		"submitCount": "Lisää {count, plural, one {# agenttiin} other {# agenttiin}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Valitsemasi agentit voivat käyttää kohteen {name} työkaluja.",
+		"descriptionSkill": "Valitsemasi agentit voivat noudattaa taitoa {name}.",
+		"updateFailed": "Päivittäminen epäonnistui.",
+		"lockedNote": "Käytössä myös {count, plural, one {# agentilla} other {# agentilla}}, joita et voi määrittää.",
+		"notUpdated": "Ei päivitetty: {count, plural, one {# agentti} other {# agenttia}}:",
+		"changedAdded": "{name} lisätty: {added, plural, one {# agentti} other {# agenttia}}.",
+		"changedRemoved": "{name} poistettu: {removed, plural, one {# agentti} other {# agenttia}}.",
+		"changedBoth": "{name} lisätty: {added, plural, one {# agentti} other {# agenttia}}, poistettu: {removed, plural, one {# agentti} other {# agenttia}}.",
+		"add": "Lisää agentteihin",
+		"manage": "Hallitse agentteja",
+		"title": "Agentit, jotka käyttävät kohdetta {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Valitse malli",
+		"unavailable": "<name>{model}</name><muted>, ei saatavilla</muted>",
+		"title": "Valitse malli",
+		"description": "Valitse malli, joka suorittaa ohjeet",
+		"search": "Hae malleja…",
+		"currently": "Nykyinen: {name}",
+		"empty": "Malleja ei löytynyt."
+	}
+}

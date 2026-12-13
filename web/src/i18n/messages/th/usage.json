@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "สัปดาห์ของ {date}",
+		"range": "{start} ถึง {end}"
+	},
+	"channels": {
+		"web": "แชทบนเว็บ",
+		"schedule": "ทริกเกอร์ตามกำหนดเวลา",
+		"webhook": "ทริกเกอร์ Webhook",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "ทริกเกอร์ที่ถูกลบ"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "7 วันที่ผ่านมา",
+			"last30Days": "30 วันที่ผ่านมา",
+			"last90Days": "90 วันที่ผ่านมา",
+			"thisMonth": "เดือนนี้",
+			"lastMonth": "เดือนที่แล้ว",
+			"thisYear": "ปีนี้",
+			"allTime": "ตลอดเวลา"
+		},
+		"summary": "{range} / {count, plural, other {# วัน}}",
+		"pickEnd": "เลือกวันที่สิ้นสุด",
+		"pickStart": "เลือกวันที่เริ่มต้น"
+	},
+	"granularity": {
+		"day": "รายวัน",
+		"week": "รายสัปดาห์",
+		"month": "รายเดือน"
+	},
+	"chart": {
+		"average": "เฉลี่ย {value}",
+		"inProgress": "กำลังดำเนินการ",
+		"timesAverage": "{ratio, number} เท่าของค่าเฉลี่ย",
+		"shareOfAverage": "{share, number, percent} ของค่าเฉลี่ย"
+	},
+	"tokensAndCalls": "{tokens} โทเค็น / {calls, plural, other {เรียกโมเดล # ครั้ง}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {ช่องทาง} agent {เอเจนต์} project {โปรเจกต์} trigger {ทริกเกอร์} user {ผู้ใช้} model {โมเดล} vendor {ผู้ให้บริการ} workspace {เวิร์กสเปซ} mcp {เซิร์ฟเวอร์ MCP} skill {สกิล} other {{dimension}}}",
+		"singular": "{dimension, select, channel {ช่องทาง} agent {เอเจนต์} project {โปรเจกต์} trigger {ทริกเกอร์} user {ผู้ใช้} model {โมเดล} vendor {ผู้ให้บริการ} workspace {เวิร์กสเปซ} mcp {เซิร์ฟเวอร์ MCP} skill {สกิล} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "ค่าใช้จ่ายไปที่ไหน",
+		"byToolHint": "ค่าใช้จ่ายของการเรียกโมเดลแต่ละครั้งจะถูกแบ่งเท่าๆ กันระหว่างเครื่องมือที่เรียกใช้",
+		"selectHint": "เลือกแถวเพื่อให้ทั้งหน้าโฟกัสที่แถวนั้น",
+		"rankedHint": "จัดอันดับตามค่าใช้จ่ายในช่วงเวลาที่เลือก",
+		"emptyTriggers": "ไม่มีทริกเกอร์ใดเรียกใช้โมเดลในช่วงเวลานี้",
+		"empty": "ไม่มีข้อมูลให้แจกแจงในช่วงเวลานี้",
+		"columns": {
+			"share": "สัดส่วนค่าใช้จ่าย",
+			"tokens": "โทเค็น",
+			"toolCalls": "การเรียกเครื่องมือ",
+			"modelCalls": "การเรียกโมเดล",
+			"calls": "การเรียก",
+			"cost": "ค่าใช้จ่าย",
+			"change": "การเปลี่ยนแปลง"
+		},
+		"notPriced": "ไม่มีราคา",
+		"new": "ใหม่",
+		"showFewer": "แสดงน้อยลง",
+		"showAll": "แสดงทั้งหมด {count}"
+	},
+	"rising": {
+		"title": "เพิ่มขึ้นมากที่สุด",
+		"comparedWith": "เทียบกับ {days, plural, other {# วัน}}ก่อนหน้า",
+		"empty": "ไม่มีเอเจนต์ ทริกเกอร์ โปรเจกต์ หรือผู้ใช้ใดโดดเด่นเมื่อเทียบกับช่วงก่อนหน้า",
+		"detail": "{dimension, select, agent {เอเจนต์} trigger {ทริกเกอร์} project {โปรเจกต์} user {ผู้ใช้} other {{dimension}}} / {previous} เป็น {current}"
+	},
+	"filter": {
+		"button": "ตัวกรอง",
+		"searchLabel": "ค้นหาโปรเจกต์ ผู้ให้บริการ โมเดล ผู้ใช้ เอเจนต์ และทริกเกอร์",
+		"searchPlaceholder": "โปรเจกต์ ผู้ให้บริการ โมเดล ผู้ใช้…",
+		"searching": "กำลังค้นหา…",
+		"failed": "ไม่สามารถโหลดผลการค้นหาได้",
+		"noMatch": "ไม่มีรายการที่มีการใช้งานตรงกัน",
+		"noUsage": "ยังไม่มีการบันทึกการใช้งาน"
+	},
+	"kpis": {
+		"spend": "ค่าใช้จ่าย",
+		"previousSpend": "<money></money> ใน {days, plural, other {# วัน}}ก่อนหน้า",
+		"perDay": "เฉลี่ย {amount} ต่อวัน",
+		"tokens": "โทเค็น",
+		"modelCalls": "การเรียกโมเดล",
+		"perCall": "{amount} และ {tokens} โทเค็นต่อการเรียก",
+		"unpricedCalls": "{count, plural, other {การเรียก # ครั้งกับโมเดลที่ไม่มีราคา}}",
+		"noCalls": "ไม่มีการเรียกโมเดลในช่วงเวลานี้",
+		"dailyAverage": "ค่าเฉลี่ยรายวัน",
+		"setBudget": "ตั้งงบประมาณรายเดือน",
+		"overDays": "ตลอด {count, plural, other {# วัน}}",
+		"monthlyBudget": "งบประมาณรายเดือน",
+		"overBudget": "เกินงบประมาณ",
+		"onTrackToExceed": "มีแนวโน้มจะเกินงบ",
+		"onTrack": "เป็นไปตามแผน",
+		"ofBudget": "จาก {amount}",
+		"used": "ใช้ไป {percent}",
+		"projected": "คาดการณ์ {amount}"
+	},
+	"settings": {
+		"loadFailed": "โหลดการตั้งค่าการใช้งานไม่สำเร็จ",
+		"saved": "บันทึกการตั้งค่าการใช้งานแล้ว",
+		"saveFailed": "บันทึกการตั้งค่าการใช้งานไม่สำเร็จ",
+		"title": "การตั้งค่าการใช้งาน",
+		"description": "ราคาโมเดลเป็นดอลลาร์สหรัฐ ค่าใช้จ่ายจะแสดงเป็นสกุลเงินของเวิร์กสเปซตามอัตราด้านล่าง และเปรียบเทียบกับงบประมาณรายเดือน",
+		"currency": "สกุลเงิน",
+		"rate": "1 USD เป็น {currency}",
+		"budget": "งบประมาณรายเดือน ({currency})",
+		"noBudget": "ไม่มีงบประมาณ",
+		"budgetHint": "หน้าการใช้งานจะแจ้งเตือนเมื่อเดือนนี้มีแนวโน้มจะเกินงบ เว้นว่างไว้หากไม่ต้องการตั้งงบประมาณ"
+	},
+	"scopes": {
+		"personal": "การใช้งานของฉัน",
+		"workspace": "เวิร์กสเปซ",
+		"instance": "ทุกเวิร์กสเปซ"
+	},
+	"page": {
+		"loadFailed": "โหลดการใช้งานไม่สำเร็จ",
+		"title": "การใช้งาน",
+		"introPersonal": "โทเค็นและค่าใช้จ่ายโดยประมาณของการเรียกโมเดลของคุณ จากแชท ทริกเกอร์ และการผสานรวม",
+		"intro": "โทเค็นและค่าใช้จ่ายโดยประมาณของการเรียกโมเดลทุกครั้ง แยกตามช่องทาง เอเจนต์ โปรเจกต์ และทริกเกอร์ ดูว่าอะไรใช้ทรัพยากรจริงๆ และควบคุมงบประมาณ",
+		"currencyAndBudget": "สกุลเงินและงบประมาณ",
+		"scope": "ขอบเขต",
+		"interval": "ช่วงเวลา",
+		"clearAll": "ล้างทั้งหมด",
+		"backfilling": "กำลังนำเข้าการใช้งานจากบทสนทนาที่ผ่านมา ยอดรวมก่อนเริ่มติดตามอาจยังเพิ่มขึ้น",
+		"spendOverTime": "ค่าใช้จ่ายตามช่วงเวลา",
+		"tokensOverTime": "โทเค็นตามช่วงเวลา",
+		"chartMetric": "ตัวชี้วัดของแผนภูมิ",
+		"metricCost": "ค่าใช้จ่าย",
+		"metricTokens": "โทเค็น",
+		"emptyTitle": "ไม่มีการเรียกโมเดลในช่วงเวลานี้",
+		"emptyDescription": "การใช้งานจะแสดงที่นี่ทันทีที่เอเจนต์ตอบในแชท ทริกเกอร์ทำงาน หรือมีคนคุยกับเอเจนต์จาก Slack",
+		"footnote": {
+			"costs": "ค่าใช้จ่ายเป็นค่าประมาณจากราคาโมเดลในแค็ตตาล็อก",
+			"costsConverted": "ค่าใช้จ่ายเป็นค่าประมาณจากราคาโมเดลในแค็ตตาล็อก แปลงที่อัตรา 1 USD = {rate, number, ::.######} {currency}",
+			"unpriced": "การเรียกโมเดลที่ไม่มีราคาในแค็ตตาล็อกจะนับโทเค็นแต่ไม่นับค่าใช้จ่าย",
+			"trackingStarted": "มีการบันทึกการใช้งานแบบเรียลไทม์ตั้งแต่ {date} การใช้งานก่อนหน้านั้นสร้างขึ้นใหม่จากประวัติบทสนทนา"
+		},
+		"unknownFilter": "{dimension, select, agent {เอเจนต์ที่ไม่รู้จัก} project {โปรเจกต์ที่ไม่รู้จัก} trigger {ทริกเกอร์ที่ไม่รู้จัก} user {ผู้ใช้ที่ไม่รู้จัก} channel {ช่องทางที่ไม่รู้จัก} model {โมเดลที่ไม่รู้จัก} vendor {ผู้ให้บริการที่ไม่รู้จัก} other {ไม่รู้จัก}}",
+		"activeFilter": "{dimension, select, agent {เอเจนต์} project {โปรเจกต์} trigger {ทริกเกอร์} user {ผู้ใช้} channel {ช่องทาง} model {โมเดล} vendor {ผู้ให้บริการ} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {นำตัวกรองเอเจนต์ออก} project {นำตัวกรองโปรเจกต์ออก} trigger {นำตัวกรองทริกเกอร์ออก} user {นำตัวกรองผู้ใช้ออก} channel {นำตัวกรองช่องทางออก} model {นำตัวกรองโมเดลออก} vendor {นำตัวกรองผู้ให้บริการออก} other {นำตัวกรองออก}}",
+		"chartHintCost": "{granularity, select, day {ยอดรวมรายวัน} week {ยอดรวมรายสัปดาห์} other {ยอดรวมรายเดือน}} แท่งกราฟแบ่งตามช่องทาง จุดแสดงช่วงเวลาที่สูงกว่าสองเท่าของค่าเฉลี่ย",
+		"chartHintTokens": "{granularity, select, day {ยอดรวมรายวัน} week {ยอดรวมรายสัปดาห์} other {ยอดรวมรายเดือน}} จุดแสดงช่วงเวลาที่สูงกว่าสองเท่าของค่าเฉลี่ย"
+	},
+	"topSpenders": {
+		"title": "ผู้ใช้ทรัพยากรสูงสุด",
+		"description": "เอเจนต์ ทริกเกอร์ และโปรเจกต์ที่มีค่าใช้จ่ายสูงสุด",
+		"empty": "ยังไม่มีการบันทึกค่าใช้จ่าย",
+		"detail": "{dimension, select, agent {เอเจนต์} trigger {ทริกเกอร์} project {โปรเจกต์} other {{dimension}}} / {share} ของค่าใช้จ่าย"
+	},
+	"badge": {
+		"atLeast": "อย่างน้อย: การเรียกบางครั้งใช้โมเดลที่ไม่มีราคาในแค็ตตาล็อก",
+		"tokenSegments": {
+			"input": "อินพุต",
+			"cacheRead": "แคช",
+			"cacheCreation": "เขียนแคช",
+			"output": "เอาต์พุต"
+		},
+		"splitPeriods": {
+			"month": "เดือน",
+			"year": "ปี",
+			"allTime": "ตลอดเวลา"
+		},
+		"spendByVendor": "ค่าใช้จ่ายตามผู้ให้บริการ",
+		"model": "โมเดล",
+		"noCalls": "ไม่มีการเรียกโมเดลในช่วงเวลานี้",
+		"topModels": "{shown} อันดับแรกจาก {count} โมเดล",
+		"byModel": "ตามโมเดล",
+		"lastMonth": "เดือนที่แล้ว",
+		"thisYear": "ปีนี้",
+		"allTime": "ตลอดเวลา",
+		"yourUsage": "การใช้งานของคุณ",
+		"workspace": "เวิร์กสเปซ",
+		"thisMonth": "เดือนนี้",
+		"tokensAndCalls": "{tokens} โทเค็น / {calls, plural, other {เรียกโมเดล # ครั้ง}}",
+		"onPace": "คาดว่าจะถึง {amount} ในเดือนนี้",
+		"tokens": "{tokens} โทเค็น",
+		"unpriced": "{unpriced} จาก{count, plural, other {การเรียก # ครั้ง}}ใช้โมเดลที่ไม่มีราคาในแค็ตตาล็อก โทเค็นจะถูกนับแต่ไม่นับค่าใช้จ่าย",
+		"viewOverTime": "ดูการใช้งานตามช่วงเวลา",
+		"noUsage": "ยังไม่มีการใช้งาน",
+		"perMonthShort": "/เดือน",
+		"thisMonthSuffix": "เดือนนี้",
+		"ariaLabel": "{title}: การใช้งานและค่าใช้จ่าย"
+	}
+}

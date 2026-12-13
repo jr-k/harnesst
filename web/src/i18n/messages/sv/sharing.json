@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Projektets synlighet kunde inte sparas.",
+		"saving": "Sparar projektets synlighet"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"trigger": "Utlösare",
+			"mcpServer": "MCP-server",
+			"skill": "Färdighet"
+		},
+		"roles": {
+			"target": "Begärd",
+			"required": "Obligatorisk",
+			"suggested": "Föreslagen"
+		},
+		"cannotManage": "Du kan inte ändra den här själv.",
+		"applyFailed": "Åtkomständringarna kunde inte tillämpas.",
+		"title": "Granska åtkomständringar",
+		"description": "Att ändra vem som har åtkomst till <strong>{name}</strong> påverkar de resurser den är kopplad till.",
+		"descriptionWithSummary": "Att ändra vem som har åtkomst till <strong>{name}</strong> påverkar de resurser den är kopplad till: {summary}.",
+		"descriptionFallback": "Den här ändringen påverkar kopplade resurser.",
+		"summaryBoth": "{required, plural, one {# obligatorisk ändring} other {# obligatoriska ändringar}} och {suggested, plural, one {# förslag} other {# förslag}}",
+		"summaryRequired": "{required, plural, one {# obligatorisk ändring} other {# obligatoriska ändringar}}",
+		"summarySuggested": "{suggested, plural, one {# förslag} other {# förslag}}",
+		"blocked": "Den här ändringen kan inte tillämpas än.",
+		"optionalHint": "Förslagen är valfria: du kan ändra bara {name} och dela resten senare.",
+		"optionalHintFallback": "Förslagen är valfria: du kan ändra bara den begärda resursen och dela resten senare.",
+		"onlyThis": "{kind, select, agent {Endast den här agenten} project {Endast det här projektet} trigger {Endast den här utlösaren} mcpServer {Endast den här MCP-servern} other {Endast den här färdigheten}}",
+		"skipSuggestions": "Hoppa över förslag",
+		"applying": "Tillämpar…",
+		"apply": "Tillämpa {count, plural, one {# ändring} other {# ändringar}}"
+	}
+}

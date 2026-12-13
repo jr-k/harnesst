@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ToolStatus } from "@/types/agents";
 import { ThreeStateToggle } from "@/components/ui/three-state-toggle";
 import { Switch } from "@/components/ui/switch";
@@ -29,6 +30,7 @@ export default function AgentMCPTool({
 	onStatusChange,
 	onTriggerEnabledChange,
 }: AgentMCPToolProps) {
+	const t = useTranslations("agents.tool");
 	const isDisabled =
 		status === "disabled" || (mode === "trigger" && !triggerEnabled);
 	const interactionDisabled = Boolean(
@@ -67,8 +69,8 @@ export default function AgentMCPTool({
 			>
 				{mode === "trigger" ? (
 					<div className="flex items-center gap-2">
-						<span className="w-12 text-right text-[11px] font-medium text-muted-foreground">
-							{triggerEnabled ? "Accept" : "Reject"}
+						<span className="min-w-12 whitespace-nowrap text-right text-[11px] font-medium text-muted-foreground">
+							{triggerEnabled ? t("accept") : t("reject")}
 						</span>
 						<Switch
 							checked={triggerEnabled}
@@ -76,7 +78,9 @@ export default function AgentMCPTool({
 							onCheckedChange={(enabled) => {
 								onTriggerEnabledChange?.(enabled);
 							}}
-							aria-label={`${triggerEnabled ? "Reject" : "Accept"} ${humanizeToolName(toolName)} for this trigger`}
+							aria-label={t(triggerEnabled ? "rejectForTrigger" : "acceptForTrigger", {
+								name: humanizeToolName(toolName),
+							})}
 						/>
 					</div>
 				) : (

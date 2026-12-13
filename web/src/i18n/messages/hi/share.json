@@ -1,0 +1,55 @@
+{
+	"metaTitle": "शेयर की गई बातचीत",
+	"unavailableTitle": "बातचीत उपलब्ध नहीं",
+	"unavailableDescription": "यह लिंक अमान्य है या प्रकाशन हटा दिया गया है।",
+	"published": "{date} को प्रकाशित",
+	"memoriesOn": "मेमोरी चालू",
+	"memoriesOff": "मेमोरी बंद",
+	"activitySummary": "{messages, plural, one {# संदेश} other {# संदेश}} और {tools, plural, one {# टूल कॉल} other {# टूल कॉल}}",
+	"messageCount": "{count, plural, one {# संदेश} other {# संदेश}}",
+	"callCount": "/ {count, plural, one {# कॉल} other {# कॉल}}",
+	"readOnly": "केवल पढ़ने के लिए",
+	"reasoning": "रीज़निंग",
+	"promptSent": "प्रॉम्प्ट भेजा गया: {date}",
+	"responseTime": "जवाब का समय: {duration}",
+	"codeExecution": "कोड निष्पादन",
+	"webSearch": "वेब खोज",
+	"imageUnavailable": "यह शेयर की गई छवि उपलब्ध नहीं है।",
+	"downloadFile": "{filename} डाउनलोड करें",
+	"fileSizeUnavailable": "{size} / उपलब्ध नहीं",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "पूर्ण",
+		"failed": "विफल",
+		"incomplete": "अधूरा",
+		"truncated": "पूर्वावलोकन दिखाया जा रहा है। मूल परिणाम में {count, plural, one {# अक्षर} other {# अक्षर}} हैं।"
+	},
+	"activity": {
+		"title": "बातचीत की गतिविधि",
+		"yourMessages": "आपके संदेश",
+		"assistantMessages": "असिस्टेंट के संदेश",
+		"completedToolCalls": "पूर्ण टूल कॉल",
+		"failedToolCalls": "विफल टूल कॉल",
+		"incompleteToolCalls": "अधूरी टूल कॉल",
+		"explanation": "टूल कॉल किसी MCP सर्वर या सैंडबॉक्स से माँगी गई एक कार्रवाई है।"
+	},
+	"cost": {
+		"unavailable": "लागत उपलब्ध नहीं",
+		"details": "लागत का विवरण",
+		"modelCalls": "मॉडल कॉल",
+		"tokens": "टोकन",
+		"cost": "लागत",
+		"total": "कुल",
+		"knownSubtotal": "ज्ञात उप-योग",
+		"input": "इनपुट",
+		"cachedInput": "कैश किया गया इनपुट",
+		"cacheWrite": "कैश राइट",
+		"output": "आउटपुट",
+		"incompleteSubtotal": "{total, plural, one {# मॉडल कॉल} other {# मॉडल कॉल}} में से {unpriced} का कोई मूल्य या उपयोग नहीं है। यह उप-योग केवल मूल्य वाली कॉल को दर्शाता है।",
+		"incompleteTotal": "{total, plural, one {# मॉडल कॉल} other {# मॉडल कॉल}} में से {unpriced} का मूल्य या उपयोग सहेजा नहीं गया।"
+	}
+}

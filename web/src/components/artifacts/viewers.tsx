@@ -5,13 +5,17 @@ import type { ComponentType } from "react";
 import Papa from "papaparse";
 import { Streamdown } from "streamdown";
 import { Loader2, Maximize } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { getHtmlSources } from "@/lib/api/resources/artifacts";
 import {
   CodeBlock,
   SHIKI_MAX_CHARS,
 } from "@/components/ai-elements/code-block";
-import { MarkdownTable } from "@/components/ai-elements/markdown-table";
+import {
+  MarkdownTable,
+  useStreamdownTranslations,
+} from "@/components/ai-elements/markdown-table";
 import {
   STREAMDOWN_PLUGINS,
   STREAMDOWN_SHIKI_THEME,
@@ -121,6 +125,7 @@ const pill =
   "flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-white/90 text-[12px] font-semibold text-subtle shadow-[0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur hover:bg-hover hover:text-ink dark:bg-card/90 dark:hover:text-lin";
 
 function WebPageViewer({ bytes }: ViewerProps) {
+  const t = useTranslations("artifacts.viewers");
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [sources, setSources] = useState<string[]>();
@@ -129,7 +134,7 @@ function WebPageViewer({ bytes }: ViewerProps) {
   useEffect(() => {
     void getHtmlSources().then(setSources);
   }, []);
-  if (!sources) return <Loading label="Loading page…" />;
+  if (!sources) return <Loading label={t("loadingPage")} />;
   return (
     <div className="flex h-full min-h-96 flex-col">
       {preview !== bytes && <PreviewLimitNote />}
@@ -140,7 +145,7 @@ function WebPageViewer({ bytes }: ViewerProps) {
       >
         <iframe
           ref={frame}
-          title="HTML artifact"
+          title={t("htmlTitle")}
           className="h-full w-full border-0 bg-white"
           sandbox="allow-scripts"
           referrerPolicy="no-referrer"
@@ -149,8 +154,8 @@ function WebPageViewer({ bytes }: ViewerProps) {
         <div className="absolute right-3 top-3 flex gap-2">
           <button
             type="button"
-            aria-label="Full screen"
-            title="Full screen"
+            aria-label={t("fullScreen")}
+            title={t("fullScreen")}
             onClick={() => {
               // Focus the page so its own keys (e.g. arrows in a deck) work.
               // Rejected when the browser or an embedding policy denies it: stay inline.
@@ -169,6 +174,7 @@ function WebPageViewer({ bytes }: ViewerProps) {
   );
 }
 function PdfViewer({ bytes }: ViewerProps) {
+  const t = useTranslations("artifacts.viewers");
   const [url, setUrl] = useState<string>();
   useEffect(() => {
     const next = URL.createObjectURL(
@@ -182,10 +188,12 @@ function PdfViewer({ bytes }: ViewerProps) {
     };
   }, [bytes]);
   return url ? (
-    <iframe title="PDF artifact" src={url} className="h-full min-h-96 w-full" />
+    <iframe title={t("pdfTitle")} src={url} className="h-full min-h-96 w-full" />
   ) : null;
 }
 function MarkdownViewer({ bytes }: ViewerProps) {
+  const t = useTranslations("artifacts.viewers");
+  const translations = useStreamdownTranslations();
   const limit = 512 * 1024;
   const preview = bytes.byteLength > limit ? bytes.slice(0, limit) : bytes;
   return (
@@ -195,8 +203,9 @@ function MarkdownViewer({ bytes }: ViewerProps) {
         <Streamdown
           mode="static"
           allowedTags={{}}
+          translations={translations}
           components={{
-            img: () => <span>[Image omitted]</span>,
+            img: () => <span>{t("imageOmitted")}</span>,
             table: MarkdownTable,
           }}
           plugins={STREAMDOWN_PLUGINS}
@@ -407,12 +416,16 @@ function CodeViewer({ artifact, bytes }: ViewerProps) {
   );
 }
 
-const PreviewLimitNote = () => (
-  <p className="border-b border-border px-4 py-2 text-xs text-muted-foreground">
-    Preview truncated for performance. Download for the complete file.
-  </p>
-);
+const PreviewLimitNote = () => {
+  const t = useTranslations("artifacts.viewers");
+  return (
+    <p className="border-b border-border px-4 py-2 text-xs text-muted-foreground">
+      {t("truncated")}
+    </p>
+  );
+};
 function CsvViewer({ bytes }: ViewerProps) {
+  const t = useTranslations("artifacts.viewers");
   const limit = 1024 * 1024;
   const preview = useMemo(
     () => (bytes.byteLength > limit ? bytes.slice(0, limit) : bytes),
@@ -429,10 +442,7 @@ function CsvViewer({ bytes }: ViewerProps) {
   const rows = result.data.slice(0, 500);
   return (
     <div className="overflow-auto p-3">
-      <p className="mb-3 text-xs text-muted-foreground">
-        Preview: up to 500 rows, 50 columns, and 1 MB. Download for the complete
-        file.
-      </p>
+      <p className="mb-3 text-xs text-muted-foreground">{t("csvLimit")}</p>
       <table className="w-full border-collapse text-sm">
         <tbody>
           {rows.map((row, i) => (
@@ -479,6 +489,7 @@ export const viewers: ViewerAdapter[] = [
   },
 ];
 export function ArtifactViewer(props: ViewerProps) {
+  const t = useTranslations("artifacts.viewers");
   const adapter = viewers.find((viewer) =>
     viewer.supports(props.artifact.mime_type),
   );
@@ -501,13 +512,10 @@ export function ArtifactViewer(props: ViewerProps) {
         : CodeViewer
       : undefined);
   return Viewer ? (
-    <Suspense fallback={<Loading label="Loading viewer…" />}>
+    <Suspense fallback={<Loading label={t("loadingViewer")} />}>
       <Viewer {...props} />
     </Suspense>
   ) : (
-    <p className="p-4 text-sm">
-      Preview unavailable for this file type. Download the original file to open
-      it.
-    </p>
+    <p className="p-4 text-sm">{t("unavailable")}</p>
   );
 }

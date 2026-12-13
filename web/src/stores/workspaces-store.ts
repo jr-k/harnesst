@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { getTranslator } from "@/i18n/translator";
 import * as authApi from "@/lib/api/resources/auth";
 import * as workspacesApi from "@/lib/api/resources/workspaces";
 import { resetWorkspaceStores } from "@/stores/reset-workspace-stores";
@@ -54,7 +55,9 @@ export const useWorkspacesStore = create<WorkspacesState>((set, get) => ({
 				const failed =
 					workspacesResult.status === "rejected" || userResult.status === "rejected";
 				set({
-					error: failed ? "Could not load workspaces." : null,
+					error: failed
+						? getTranslator("stores.workspaces")("loadFailed")
+						: null,
 					isInitialized: !failed,
 				});
 			})

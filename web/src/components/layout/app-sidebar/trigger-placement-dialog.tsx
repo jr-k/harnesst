@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import {
@@ -34,6 +35,8 @@ export function TriggerPlacementDialog({
 	onOpenChange: (open: boolean) => void;
 	trigger: TriggerPlacementTarget | null;
 }) {
+	const t = useTranslations("layout.placement");
+	const tc = useTranslations("common");
 	const projects = useProjectsStore((state) => state.tree);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
 	const updateTrigger = useTriggersStore((state) => state.updateTrigger);
@@ -60,7 +63,7 @@ export function TriggerPlacementDialog({
 			await refreshTree();
 			onOpenChange(false);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "The trigger could not be moved."));
+			toast.error(getApiErrorMessage(error, t("trigger.error")));
 		} finally {
 			setSaving(false);
 		}
@@ -70,20 +73,22 @@ export function TriggerPlacementDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Move trigger</DialogTitle>
+					<DialogTitle>{t("trigger.title")}</DialogTitle>
 					<DialogDescription className="truncate">
-						Choose a project and folder for {trigger?.name ?? "this trigger"}.
+						{trigger?.name
+							? t("trigger.description", { name: trigger.name })
+							: t("trigger.descriptionFallback")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid gap-3 sm:grid-cols-2">
 					<label className="block">
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-							Project
+							{t("project")}
 						</span>
 						<Select
 							value={projectId ?? ""}
 							options={[
-								{ value: "", label: "No project" },
+								{ value: "", label: t("noProject") },
 								...projects.map((project) => ({
 									value: project.id,
 									label: project.name,
@@ -100,13 +105,13 @@ export function TriggerPlacementDialog({
 					</label>
 					<label className="block">
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-							Folder
+							{t("folder")}
 						</span>
 						<Select
 							value={folderId ?? ""}
 							disabled={projectId === null}
 							options={[
-								{ value: "", label: "Project root" },
+								{ value: "", label: t("projectRoot") },
 								...folders.map((folder) => ({
 									value: folder.id,
 									label: getProjectFolderPath(folder, folders),
@@ -125,7 +130,7 @@ export function TriggerPlacementDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={!trigger || saving}
@@ -133,7 +138,7 @@ export function TriggerPlacementDialog({
 							void save();
 						}}
 					>
-						{saving ? "Moving…" : "Move"}
+						{saving ? t("moving") : t("move")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

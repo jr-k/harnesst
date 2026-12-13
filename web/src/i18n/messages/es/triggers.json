@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "espacio de trabajo",
+		"triggers": "disparadores",
+		"new": "nuevo"
+	},
+	"status": {
+		"active": "Activo",
+		"paused": "En pausa"
+	},
+	"actions": {
+		"new": "Nuevo disparador",
+		"runNow": "Ejecutar ahora",
+		"pause": "Pausar",
+		"resume": "Reanudar",
+		"duplicate": "Duplicar"
+	},
+	"tabs": {
+		"frequency": "Frecuencia",
+		"webhook": "Webhook",
+		"mcp": "Servidores MCP",
+		"skills": "Habilidades",
+		"subagents": "Subagentes",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Notificaciones push",
+		"runOnce": "Ejecutar una vez",
+		"autoComplete": "Completar automáticamente"
+	},
+	"deleteDialog": {
+		"title": "¿Eliminar este disparador?",
+		"description": "Su configuración se eliminará de forma permanente. El historial de ejecuciones existente no se modifica.",
+		"confirm": "Eliminar disparador"
+	},
+	"errors": {
+		"update": "No se pudo actualizar el disparador.",
+		"run": "No se pudo ejecutar el disparador.",
+		"delete": "No se pudo eliminar el disparador.",
+		"updateRetry": "No se pudo actualizar el disparador. Inténtalo de nuevo.",
+		"runRetry": "No se pudo ejecutar el disparador. Inténtalo de nuevo.",
+		"deleteRetry": "No se pudo eliminar el disparador. Inténtalo de nuevo."
+	},
+	"selectTrigger": "Seleccionar {name}",
+	"unknownAgent": "Agente desconocido",
+	"modelUnavailable": "Modelo no disponible",
+	"page": {
+		"title": "Disparadores",
+		"intro": "Ejecuta agentes automáticamente según una programación o desde un webhook externo.",
+		"searchPlaceholder": "Buscar disparadores…"
+	},
+	"new": {
+		"heading": "¿Cómo debe empezar?",
+		"intro": "Elige el evento que inicia el agente. El tipo de disparador no se puede cambiar después de crearlo.",
+		"schedule": {
+			"title": "Programación",
+			"description": "Ejecuta un agente automáticamente según un calendario recurrente."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Expón una URL única y ejecuta un agente cada vez que reciba un POST."
+		}
+	},
+	"editor": {
+		"create": "Crear disparador",
+		"saveError": "No se pudo guardar el disparador.",
+		"discard": {
+			"title": "¿Descartar los cambios sin guardar?",
+			"description": "Los cambios en el disparador se perderán y no se podrán recuperar.",
+			"confirm": "Descartar cambios"
+		},
+		"name": {
+			"label": "Nombre del disparador",
+			"placeholder": "¿Qué hace este disparador?"
+		},
+		"project": {
+			"label": "Proyecto",
+			"placeholder": "Buscar proyectos",
+			"none": "Sin proyecto",
+			"inherited": "El acceso se hereda de {project}.",
+			"inheritedManage": "El acceso se hereda de {project}. Si lo cambias aquí, compartes todo el proyecto."
+		},
+		"folder": {
+			"label": "Carpeta",
+			"placeholder": "Buscar carpetas",
+			"root": "Raíz del proyecto"
+		},
+		"agent": "Agente",
+		"pushNotificationsDescription": "Avisa al propietario del disparador cuando una ejecución termina, falla o necesita una respuesta.",
+		"runOnceWebhookDescription": "Pausa este disparador tras su primera llamada al webhook, para una acción puntual. Su ejecución y su historial se conservan, y puedes reanudarlo más tarde.",
+		"runOnceScheduleDescription": "Pausa este disparador en cuanto se active, para un recordatorio puntual. Su ejecución y su historial se conservan, y puedes reanudarlo más tarde.",
+		"autoCompleteDescription": "Marca la conversación de cada ejecución como completada en cuanto termina con éxito. Las ejecuciones fallidas y las que esperan una aprobación siguen abiertas.",
+		"instructions": {
+			"label": "Instrucciones",
+			"placeholder": "El mensaje que se envía al agente en cada ejecución…"
+		},
+		"webhook": {
+			"title": "Se generará una URL única",
+			"description": "Cada POST inicia una conversación nueva. Podrás copiar la URL después de crear el disparador.",
+			"overrides": "Parámetros POST opcionales",
+			"fallback": "Cualquier valor omitido usa la configuración de este disparador."
+		}
+	},
+	"detail": {
+		"starting": "Iniciando…",
+		"copyError": "No se pudo copiar la URL del webhook.",
+		"ranOnce": "Ejecutado una vez, ahora en pausa",
+		"listeningOnce": "Esperando una solicitud POST",
+		"listening": "Esperando solicitudes POST",
+		"webhookDisabled": "Webhook desactivado",
+		"runsOnceAt": "Se ejecuta una vez <mono>{when}</mono>",
+		"nextRunAt": "Próxima ejecución <mono>{when}</mono>",
+		"nextRunPending": "Próxima ejecución pendiente",
+		"noScheduledRuns": "No hay ejecuciones programadas",
+		"modelUnavailable": "El modelo que usa este disparador ({model}) ya no está disponible en este espacio de trabajo, así que este disparador no puede ejecutarse. Elige otro modelo en Editar o pide a un administrador del espacio de trabajo que lo vuelva a activar.",
+		"noModel": "No hay ningún modelo disponible en este espacio de trabajo, así que este disparador no puede ejecutarse. Pide a un administrador del espacio de trabajo que active uno.",
+		"agent": "Agente",
+		"settings": "Configuración",
+		"instructions": "Instrucciones",
+		"runHistory": "Historial de ejecuciones",
+		"runHistoryHint": "Últimos 30 días",
+		"webhook": {
+			"addParam": "Añadir <code>{param}</code> al enlace",
+			"waitOn": "Las llamadas a este enlace permanecen abiertas hasta que termina la ejecución y devuelven la respuesta del agente. Solo cambia el enlace copiado, no el disparador.",
+			"waitOff": "Las llamadas a este enlace responden de inmediato mientras la ejecución continúa en segundo plano. Solo cambia el enlace copiado, no el disparador.",
+			"appendOn": "Las instrucciones enviadas en la solicitud se añaden después de las de este disparador. Solo cambia el enlace copiado, no el disparador.",
+			"appendOff": "Las instrucciones enviadas en la solicitud reemplazan las de este disparador. Solo cambia el enlace copiado, no el disparador.",
+			"payload": "Envía JSON con <code>agent_id</code>, <code>model_id</code> e <code>instructions</code> opcionales. Los campos omitidos usan los valores predeterminados que se muestran aquí."
+		}
+	},
+	"summary": {
+		"title": "Qué hace este disparador",
+		"theAgent": "el agente",
+		"schedule": "{schedule}, {agent} inicia una conversación nueva y ejecuta estas instrucciones por su cuenta.",
+		"cron": "Según la programación {cron}, {agent} inicia una conversación nueva y ejecuta estas instrucciones por su cuenta.",
+		"webhook": "Cuando este webhook recibe un POST, {agent} inicia una conversación nueva con estos valores predeterminados y los parámetros enviados."
+	},
+	"list": {
+		"noProject": "Sin proyecto",
+		"projectNotVisible": "Proyecto no visible",
+		"optionState": "{label}: {enabled, select, true {activado} other {desactivado}}",
+		"on": "Activado",
+		"off": "Desactivado",
+		"copyName": "{name} (copia)",
+		"duplicated": "Duplicado como «{name}» y en pausa.",
+		"duplicateError": "No se pudo duplicar el disparador.",
+		"selectAllTriggers": "Seleccionar todos los disparadores",
+		"selectAll": "Seleccionar todo",
+		"columns": {
+			"agent": "Agente",
+			"project": "Proyecto",
+			"frequency": "Frecuencia",
+			"nextRun": "Próxima ejecución",
+			"visibility": "Visibilidad",
+			"options": "Opciones",
+			"usage": "Este mes"
+		},
+		"onRequest": "Bajo demanda",
+		"bulkDelete": {
+			"title": "¿Eliminar los disparadores seleccionados?",
+			"description": "Sus configuraciones se eliminarán de forma permanente. El historial de ejecuciones existente no se modifica.",
+			"failed": "No se pudo eliminar."
+		},
+		"empty": {
+			"title": "Aún no hay disparadores",
+			"description": "Ejecuta un agente según una programación o desde un webhook externo."
+		},
+		"noMatch": "Ningún disparador coincide con «{search}».",
+		"clearSearch": "Borrar búsqueda",
+		"noScopeMatch": "Ningún disparador coincide con este filtro de visibilidad.",
+		"noActive": "No hay disparadores activos.",
+		"noPaused": "No hay disparadores en pausa."
+	},
+	"card": {
+		"options": "Opciones del disparador",
+		"runOnceHint": "Este disparador se pausa en cuanto se activa.",
+		"autoComplete": "Se completa automáticamente",
+		"autoCompleteHint": "La conversación de cada ejecución se marca como completada cuando termina con éxito.",
+		"modelUnavailableHint": "El modelo que usa este disparador ({model}) ya no está disponible, así que no puede ejecutarse.",
+		"noModelHint": "No hay ningún modelo disponible en este espacio de trabajo, así que este disparador no puede ejecutarse."
+	},
+	"resources": {
+		"noAgentTitle": "Primero selecciona un agente",
+		"noAgentDescription": "Aquí aparecerán sus herramientas permitidas, su sandbox, sus habilidades y sus subagentes.",
+		"loading": "Cargando los recursos del agente…",
+		"loadError": "No se pudieron cargar los recursos de este agente.",
+		"search": {
+			"mcp": "Buscar servidores MCP y herramientas",
+			"skills": "Buscar habilidades",
+			"subagents": "Buscar subagentes",
+			"sandbox": "Buscar sandboxes"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Proyecto vinculado",
+		"group": "Grupo",
+		"project": "Proyecto"
+	},
+	"nextRuns": {
+		"title": "Próximas ejecuciones",
+		"error": "No se puede calcular esta programación.",
+		"empty": "Elige una programación para ver las próximas ejecuciones."
+	},
+	"runHistory": {
+		"empty": "Aún no hay ejecuciones.",
+		"running": "En curso",
+		"failed": "Fallida"
+	},
+	"timezone": {
+		"searchLabel": "Buscar zonas horarias",
+		"searchPlaceholder": "Buscar zona horaria…",
+		"empty": "No se encontró ninguna zona horaria."
+	},
+	"defaultModel": {
+		"agent": "Predeterminado del agente",
+		"workspace": "Predeterminado del espacio de trabajo"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Todos los días",
+			"weekdays": "Entre semana (lun–vie)",
+			"weekly": "Una vez por semana",
+			"biweekly": "Cada dos semanas",
+			"monthly": "Una vez al mes",
+			"custom": "Personalizado…",
+			"raw": "Cron personalizado"
+		},
+		"at": "a las",
+		"openTimePicker": "Abrir el selector de hora",
+		"on": "El",
+		"onDay": "El día",
+		"repeatEvery": "Repetir cada",
+		"units": {
+			"day": "{count, plural, one {día} other {días}}",
+			"week": "{count, plural, one {semana} other {semanas}}",
+			"days": "días",
+			"weeks": "semanas"
+		},
+		"onDays": "Los días",
+		"editAsCustom": "Editar como personalizado",
+		"timezone": "Zona horaria",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#}}",
+		"daily": "Todos los días",
+		"weekdays": "Entre semana",
+		"weekly": "Cada {day}",
+		"biweekly": "Cada dos semanas el {day}",
+		"monthly": "Cada mes el día {day}",
+		"everyNDays": "{count, plural, one {Todos los días} other {Cada # días}}",
+		"weeklyOn": "Cada semana los {days}",
+		"biweeklyOn": "Cada dos semanas los {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} a las {time}",
+		"today": "Hoy, {time}",
+		"tomorrow": "Mañana, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

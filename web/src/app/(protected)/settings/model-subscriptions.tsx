@@ -2,11 +2,13 @@
 
 import { ExternalLink, Loader2, Unlink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { CopyLinkButton } from "@/app/(protected)/settings/copy-link-button";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { useModelAccess } from "@/hooks/use-model-access";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as modelsApi from "@/lib/api/resources/models";
 import { useModelsStore } from "@/stores/models-store";
 import type { DeviceLogin, ModelSubscription, PkceLogin } from "@/types/models";
@@ -20,13 +22,19 @@ import {
 	settingsPrimaryButtonClass,
 } from "./settings-ui";
 
-function subscriptionStatus(subscription: ModelSubscription | null): string {
-	if (!subscription?.isConnected) return "Not connected";
+type T = ReturnType<typeof useTranslations<"settings.subscriptions">>;
+
+function subscriptionStatus(subscription: ModelSubscription | null, t: T): string {
+	if (!subscription?.isConnected) return t("notConnected");
 	const plan = subscription.planType
-		? `${subscription.planType.charAt(0).toUpperCase()}${subscription.planType.slice(1)} plan`
+		? t("plan", {
+				plan: `${subscription.planType.charAt(0).toUpperCase()}${subscription.planType.slice(1)}`,
+			})
 		: null;
 	return [
-		subscription.email ? `Connected as ${subscription.email}` : "Connected",
+		subscription.email
+			? t("connectedAs", { email: subscription.email })
+			: t("connected"),
 		plan,
 	]
 		.filter(Boolean)
@@ -39,6 +47,9 @@ export function ModelSubscriptions({
 	/** Called once a subscription finishes connecting. */
 	onConnected?: (subscription: ModelSubscription) => void;
 }) {
+	const t = useTranslations("settings.subscriptions");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const confirmDialog = useConfirmDialog();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	// Turned off by the instance owner: connected plans can still be
@@ -76,7 +87,7 @@ export function ModelSubscriptions({
 			.catch((caught: unknown) => {
 				if (cancelled) return;
 				setError(
-					getApiErrorMessage(caught, "Could not load your subscriptions."),
+					getApiErrorMessage(caught, getTranslator("settings.subscriptions")("errors.load")),
 				);
 			});
 		return () => {
@@ -103,13 +114,18 @@ export function ModelSubscriptions({
 				}
 				if (result.status === "expired") {
 					setLogin(null);
-					setError("The sign-in code expired. Start again to get a new one.");
+					setError(getTranslator("settings.subscriptions")("errors.codeExpired"));
 					return;
 				}
 			} catch (caught: unknown) {
 				if (cancelled) return;
 				setLogin(null);
-				setError(getApiErrorMessage(caught, "ChatGPT sign-in failed."));
+				setError(
+					getApiErrorMessage(
+						caught,
+						getTranslator("settings.subscriptions")("errors.chatgptFailed"),
+					),
+				);
 				return;
 			}
 			timeout = window.setTimeout(() => {
@@ -132,7 +148,7 @@ export function ModelSubscriptions({
 			setLogin(await modelsApi.startSubscriptionLogin("chatgpt"));
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not start the ChatGPT sign-in."),
+				getApiErrorMessage(caught, t("errors.chatgptStart")),
 			);
 		} finally {
 			setBusy(null);
@@ -142,10 +158,9 @@ export function ModelSubscriptions({
 	const disconnect = async () => {
 		if (
 			!(await confirmDialog({
-				title: "Disconnect your ChatGPT subscription?",
-				description:
-					"Your conversations and triggers will use the workspace OpenAI API key again. OpenAI models become unavailable to you if the workspace has none.",
-				confirmLabel: "Disconnect",
+				title: t("disconnectChatgpt.title"),
+				description: t("disconnectChatgpt.description"),
+				confirmLabel: t("disconnect"),
 				destructive: true,
 			}))
 		)
@@ -157,7 +172,7 @@ export function ModelSubscriptions({
 			void refreshModels().catch(() => undefined);
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not disconnect your subscription."),
+				getApiErrorMessage(caught, t("errors.disconnect")),
 			);
 		} finally {
 			setBusy(null);
@@ -174,7 +189,7 @@ export function ModelSubscriptions({
 			window.open(started.authorizeUrl, "_blank", "noopener,noreferrer");
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not start the Claude sign-in."),
+				getApiErrorMessage(caught, t("errors.claudeStart")),
 			);
 		} finally {
 			setBusy(null);
@@ -195,7 +210,7 @@ export function ModelSubscriptions({
 			onConnected?.(result.subscription);
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not finish the Claude sign-in."),
+				getApiErrorMessage(caught, t("errors.claudeFinish")),
 			);
 		} finally {
 			setBusy(null);
@@ -205,10 +220,9 @@ export function ModelSubscriptions({
 	const disconnectClaude = async () => {
 		if (
 			!(await confirmDialog({
-				title: "Disconnect your Claude subscription?",
-				description:
-					"Your conversations and triggers will use the workspace Anthropic API key again. Claude models become unavailable to you if the workspace has none.",
-				confirmLabel: "Disconnect",
+				title: t("disconnectClaude.title"),
+				description: t("disconnectClaude.description"),
+				confirmLabel: t("disconnect"),
 				destructive: true,
 			}))
 		)
@@ -220,7 +234,7 @@ export function ModelSubscriptions({
 			void refreshModels().catch(() => undefined);
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not disconnect your subscription."),
+				getApiErrorMessage(caught, t("errors.disconnect")),
 			);
 		} finally {
 			setBusy(null);
@@ -228,6 +242,11 @@ export function ModelSubscriptions({
 	};
 
 	const claudeConnected = claudeSubscription?.isConnected ?? false;
+	const formatTime = (value: string) =>
+		new Date(value).toLocaleTimeString(locale, {
+			hour: "2-digit",
+			minute: "2-digit",
+		});
 	const instructionsClass =
 		"mt-3 rounded-[9px] bg-hover/70 p-3 sm:ml-11 dark:bg-white/[0.04]";
 
@@ -240,7 +259,7 @@ export function ModelSubscriptions({
 					</SettingsIconTile>
 				}
 				title="ChatGPT"
-				description={subscriptionStatus(subscription)}
+				description={subscriptionStatus(subscription, t)}
 				control={
 					subscription?.isConnected ? (
 						<button
@@ -252,7 +271,7 @@ export function ModelSubscriptions({
 							className={settingsDangerButtonClass}
 						>
 							<Unlink />
-							Disconnect
+							{t("disconnect")}
 						</button>
 					) : subscriptionsEnabled ? (
 						<button
@@ -263,7 +282,7 @@ export function ModelSubscriptions({
 							}}
 							className={settingsButtonClass}
 						>
-							{busy === "chatgpt" ? "Starting…" : "Connect"}
+							{busy === "chatgpt" ? t("starting") : t("connect")}
 						</button>
 					) : null
 				}
@@ -271,17 +290,15 @@ export function ModelSubscriptions({
 				{login && (
 					<div className={instructionsClass}>
 						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Open the OpenAI sign-in page, log in with your ChatGPT account and
-							enter{" "}
-							<code className="rounded-[4px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground dark:border-white/10">
-								{login.userCode}
-							</code>
-							. The code expires at{" "}
-							{new Date(login.expiresAt).toLocaleTimeString([], {
-								hour: "2-digit",
-								minute: "2-digit",
+							{t.rich("chatgptInstructions", {
+								code: (chunks) => (
+									<code className="rounded-[4px] border border-border bg-background px-1 py-px font-mono text-[11.5px] text-foreground dark:border-white/10">
+										{chunks}
+									</code>
+								),
+								userCode: login.userCode,
+								time: formatTime(login.expiresAt),
 							})}
-							.
 						</p>
 						<div className="mt-2.5 flex flex-wrap items-center gap-2">
 							<CopyLinkButton command={login.userCode} />
@@ -292,11 +309,11 @@ export function ModelSubscriptions({
 								className={settingsButtonClass}
 							>
 								<ExternalLink aria-hidden="true" />
-								Open sign-in page
+								{t("openSignIn")}
 							</a>
 							<span className="flex items-center gap-1.5 text-[12px] text-subtle dark:text-panel-body">
 								<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-								Waiting for approval
+								{t("waiting")}
 							</span>
 							<button
 								type="button"
@@ -305,7 +322,7 @@ export function ModelSubscriptions({
 								}}
 								className="ml-auto shrink-0 cursor-pointer text-[12px] font-medium text-subtle hover:text-foreground"
 							>
-								Cancel
+								{tc("cancel")}
 							</button>
 						</div>
 					</div>
@@ -318,7 +335,7 @@ export function ModelSubscriptions({
 					</SettingsIconTile>
 				}
 				title="Claude"
-				description={subscriptionStatus(claudeSubscription)}
+				description={subscriptionStatus(claudeSubscription, t)}
 				control={
 					claudeConnected ? (
 						<button
@@ -330,7 +347,7 @@ export function ModelSubscriptions({
 							className={settingsDangerButtonClass}
 						>
 							<Unlink />
-							Disconnect
+							{t("disconnect")}
 						</button>
 					) : subscriptionsEnabled ? (
 						<button
@@ -341,7 +358,7 @@ export function ModelSubscriptions({
 							}}
 							className={settingsButtonClass}
 						>
-							{busy === "claude" && claudeLogin === null ? "Starting…" : "Connect"}
+							{busy === "claude" && claudeLogin === null ? t("starting") : t("connect")}
 						</button>
 					) : null
 				}
@@ -349,13 +366,7 @@ export function ModelSubscriptions({
 				{claudeLogin && (
 					<div className={instructionsClass}>
 						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Sign in with your Claude account. After you approve access,
-							Anthropic shows a code. Paste it here. The sign-in expires at{" "}
-							{new Date(claudeLogin.expiresAt).toLocaleTimeString([], {
-								hour: "2-digit",
-								minute: "2-digit",
-							})}
-							.
+							{t("claudeInstructions", { time: formatTime(claudeLogin.expiresAt) })}
 						</p>
 						<div className="mt-2.5 flex flex-wrap items-center gap-2">
 							<a
@@ -365,14 +376,14 @@ export function ModelSubscriptions({
 								className={settingsButtonClass}
 							>
 								<ExternalLink aria-hidden="true" />
-								Open Anthropic
+								{t("openAnthropic")}
 							</a>
 							<input
 								value={claudeCode}
 								onChange={(event) => {
 									setClaudeCode(event.target.value);
 								}}
-								placeholder="Paste the code"
+								placeholder={t("pasteCode")}
 								autoComplete="off"
 								spellCheck={false}
 								className={`h-8 min-w-[200px] flex-1 font-mono text-[12px] placeholder:font-sans ${settingsInputClass}`}
@@ -385,7 +396,7 @@ export function ModelSubscriptions({
 								}}
 								className={settingsPrimaryButtonClass}
 							>
-								{busy === "claude" ? "Connecting…" : "Finish connection"}
+								{busy === "claude" ? t("connecting") : t("finish")}
 							</button>
 							<button
 								type="button"
@@ -395,7 +406,7 @@ export function ModelSubscriptions({
 								}}
 								className="shrink-0 cursor-pointer text-[12px] font-medium text-subtle hover:text-foreground"
 							>
-								Cancel
+								{tc("cancel")}
 							</button>
 						</div>
 					</div>

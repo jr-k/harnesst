@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import { protocolFetch } from "@/lib/api/protocol";
 
 /**
@@ -22,7 +23,11 @@ export async function fetchThreadMessage(
   const path = `/api/backend/threads/${encodeURIComponent(threadId)}/messages/${encodeURIComponent(messageId)}`;
   const response = await protocolFetch(path);
   if (!response.ok) {
-    throw new Error(`Could not load the tool output (${response.status}).`);
+    throw new Error(
+      getTranslator("lib.threadMessages")("toolOutputFailed", {
+        status: response.status,
+      }),
+    );
   }
   return (await response.json()) as ThreadMessage;
 }

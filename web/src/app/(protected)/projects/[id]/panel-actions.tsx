@@ -1,4 +1,5 @@
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 export const fieldClass =
@@ -16,7 +17,7 @@ export function PanelActions({
 	dirty,
 	saving,
 	disabled,
-	saveLabel = "Save",
+	saveLabel,
 	hint,
 	className,
 	onDiscard,
@@ -32,6 +33,8 @@ export function PanelActions({
 	onDiscard: () => void;
 	onSave: () => void;
 }) {
+	const t = useTranslations("projects.panelActions");
+	const tc = useTranslations("common");
 	return (
 		<div
 			className={cn(
@@ -40,7 +43,7 @@ export function PanelActions({
 			)}
 		>
 			<span className="min-w-0 flex-1 truncate text-[11.5px] text-meta dark:text-panel-dim">
-				{dirty ? "Unsaved changes" : hint}
+				{dirty ? t("unsavedChanges") : hint}
 			</span>
 			<button
 				type="button"
@@ -48,7 +51,7 @@ export function PanelActions({
 				onClick={onDiscard}
 				className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[8px] border border-input bg-card px-3 text-[12.5px] font-medium text-foreground shadow-raised transition-colors hover:border-border-hover hover:bg-hover disabled:cursor-not-allowed disabled:opacity-45 dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.08]"
 			>
-				Discard
+				{t("discard")}
 			</button>
 			<button
 				type="button"
@@ -57,7 +60,7 @@ export function PanelActions({
 				className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] bg-foreground px-3.5 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
 			>
 				{saving && <Loader2 className="size-3.5 animate-spin" />}
-				{saving ? "Saving…" : saveLabel}
+				{saving ? tc("saving") : (saveLabel ?? tc("save"))}
 			</button>
 		</div>
 	);

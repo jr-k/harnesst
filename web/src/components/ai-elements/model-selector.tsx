@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { useState, type ComponentProps } from "react";
@@ -77,6 +78,7 @@ export const ModelSelectorLogo = ({
 	onError,
 	...props
 }: ModelSelectorLogoProps) => {
+	const t = useTranslations("aiElements.modelSelector");
 	const [failedSources, setFailedSources] = useState<Record<string, number>>({});
 	const sources =
 		provider === "ollama"
@@ -94,7 +96,7 @@ export const ModelSelectorLogo = ({
 	return (
 		<Image
 			{...props}
-			alt={`${provider} logo`}
+			alt={t("logoAlt", { provider })}
 			className={cn(
 				"size-3",
 				(provider === "openai" ||

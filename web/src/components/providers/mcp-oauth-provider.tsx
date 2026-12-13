@@ -14,6 +14,7 @@ import {
 	Loader2,
 	LockKeyhole,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	Dialog,
@@ -64,7 +65,11 @@ function safeAuthorizationUrl(value: string): string | null {
 	}
 }
 
+const MANUAL_STEPS = ["signIn", "redirect", "callback"] as const;
+
 export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
+	const t = useTranslations("providers.mcpOAuth");
+	const tc = useTranslations("common");
 	const [manualAttempt, setManualAttempt] = useState<ManualAttempt | null>(null);
 	const [manualStep, setManualStep] = useState(0);
 	const [callbackUrl, setCallbackUrl] = useState("");
@@ -89,7 +94,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 			const authUrl = safeAuthorizationUrl(request.authUrl);
 			if (!authUrl) {
 				request.popup?.close();
-				toast.error("The authorization URL is invalid.");
+				toast.error(t("invalidUrl"));
 				return false;
 			}
 
@@ -99,9 +104,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 					: null;
 				if (!signInUrl) {
 					request.popup?.close();
-					toast.error(
-						"This server is missing the separate sign-in page required for manual OAuth.",
-					);
+					toast.error(t("missingSignIn"));
 					return false;
 				}
 				request.popup?.close();
@@ -121,20 +124,20 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 				request.popup ??
 				window.open("", "_blank", "width=600,height=700");
 			if (!popup) {
-				toast.error("Allow pop-ups for this site, then try again.");
+				toast.error(t("allowPopups"));
 				return false;
 			}
 			popup.location.href = authUrl;
 			return true;
 		},
-		[],
+		[t],
 	);
 
 	const openServiceSignIn = useCallback(() => {
 		if (!manualAttempt) return;
 		const popup = window.open(manualAttempt.signInUrl, "_blank");
 		if (!popup) {
-			setError("Allow pop-ups for this site, then try again.");
+			setError(t("allowPopups"));
 			return;
 		}
 		if (manualPopupRef.current && !manualPopupRef.current.closed) {
@@ -142,13 +145,13 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 		}
 		manualPopupRef.current = popup;
 		setError(null);
-	}, [manualAttempt]);
+	}, [manualAttempt, t]);
 
 	const openManualAuthorization = useCallback(() => {
 		if (!manualAttempt) return;
 		const popup = window.open(manualAttempt.authUrl, "_blank");
 		if (!popup) {
-			setError("Allow pop-ups for this site, then try again.");
+			setError(t("allowPopups"));
 			return;
 		}
 		if (manualPopupRef.current && !manualPopupRef.current.closed) {
@@ -157,29 +160,27 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 		manualPopupRef.current = popup;
 		setManualAttempt((current) => (current ? { ...current, popup } : null));
 		setError(null);
-	}, [manualAttempt]);
+	}, [manualAttempt, t]);
 
 	const pasteManualCallback = useCallback(async () => {
 		try {
 			const value = (await navigator.clipboard.readText()).trim();
 			if (!value) {
-				setError("The clipboard is empty.");
+				setError(t("clipboardEmpty"));
 				return;
 			}
 			setCallbackUrl(value);
 			setError(null);
 		} catch {
-			setError(
-				"Could not read the clipboard. Paste the complete address into the field instead.",
-			);
+			setError(t("clipboardFailed"));
 		}
-	}, []);
+	}, [t]);
 
 	const finishManualConnection = useCallback(async () => {
 		if (!manualAttempt || submitting) return;
 		const value = callbackUrl.trim();
 		if (!value) {
-			setError("Paste the complete address from your browser.");
+			setError(t("pasteAddress"));
 			return;
 		}
 		setSubmitting(true);
@@ -188,12 +189,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 		try {
 			result = await mcpServersApi.completeManualOAuth(value);
 		} catch (caught: unknown) {
-			setError(
-				getApiErrorMessage(
-					caught,
-					"Could not finish the connection. Restart authorization and try again.",
-				),
-			);
+			setError(getApiErrorMessage(caught, t("finishFailed")));
 			setSubmitting(false);
 			return;
 		}
@@ -205,13 +201,13 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 		setManualAttempt(null);
 		setCallbackUrl("");
 		setSubmitting(false);
-		toast.success(`${result.serverName} is connected.`);
+		toast.success(t("connected", { name: result.serverName }));
 		try {
 			await onSuccess?.(result);
 		} catch {
-			toast.error("Connected, but this page could not refresh automatically.");
+			toast.error(t("refreshFailed"));
 		}
-	}, [callbackUrl, manualAttempt, submitting]);
+	}, [callbackUrl, manualAttempt, submitting, t]);
 
 	const value = useMemo(
 		() => ({ startAuthorization }),
@@ -230,29 +226,24 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 				<DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[880px]">
 					<DialogHeader className="border-b border-border px-7 py-6 pr-14 dark:border-white/10">
 						<DialogTitle>
-							Connect {manualAttempt?.serverName ?? "the MCP server"}
+							{manualAttempt?.serverName
+								? t("title", { name: manualAttempt.serverName })
+								: t("titleFallback")}
 						</DialogTitle>
-						<DialogDescription>
-							Sign in first, then start authorization and return the redirect
-							address.
-						</DialogDescription>
+						<DialogDescription>{t("description")}</DialogDescription>
 					</DialogHeader>
 
 					<div className="grid min-h-[420px] grid-cols-[160px_minmax(0,1fr)] sm:grid-cols-[220px_minmax(0,1fr)]">
 						<nav
-							aria-label="OAuth connection steps"
+							aria-label={t("stepsLabel")}
 							className="border-r border-border bg-card/45 py-4 dark:border-white/10 dark:bg-white/[0.025]"
 						>
 							<p className="mb-2 px-4 text-[10.5px] font-semibold text-meta sm:px-5">
-								Connection steps
+								{t("stepsTitle")}
 							</p>
 							<ol>
-								{[
-									"Sign in to the service",
-									"Get the redirect address",
-									"Paste the callback address",
-								].map((title, index) => (
-									<li key={title}>
+								{MANUAL_STEPS.map((stepKey, index) => (
+									<li key={stepKey}>
 										<button
 											type="button"
 											aria-current={manualStep === index ? "step" : undefined}
@@ -282,7 +273,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 														: "text-subtle"
 												}`}
 											>
-												{title}
+												{t(`steps.${stepKey}`)}
 											</span>
 										</button>
 									</li>
@@ -295,12 +286,12 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 								{manualStep === 0 && (
 									<div className="space-y-3">
 										<h3 className="text-[15px] font-semibold text-foreground">
-											Sign in to {manualAttempt?.serverName ?? "the service"}
+											{manualAttempt?.serverName
+												? t("signIn.title", { name: manualAttempt.serverName })
+												: t("signIn.titleFallback")}
 										</h3>
 										<p className="text-[12.5px] leading-[1.6] text-meta dark:text-panel-dim">
-											Open the service and complete sign-in first. This step
-											does not start OAuth and will not redirect you to
-											127.0.0.1.
+											{t("signIn.body")}
 										</p>
 										{manualAttempt && (
 											<DialogButton
@@ -309,7 +300,9 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 												disabled={submitting}
 											>
 												<ExternalLink className="size-3.5" />
-												Open {manualAttempt.serverName ?? "the service"}
+												{manualAttempt.serverName
+													? t("signIn.open", { name: manualAttempt.serverName })
+													: t("signIn.openFallback")}
 											</DialogButton>
 										)}
 									</div>
@@ -318,16 +311,13 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 								{manualStep === 1 && (
 									<div className="space-y-3">
 										<h3 className="text-[15px] font-semibold text-foreground">
-											Get the redirect address
+											{t("redirect.title")}
 										</h3>
 										<p className="text-[12.5px] leading-[1.6] text-meta dark:text-panel-dim">
-											Now start authorization. The service opens again and,
-											after approval, redirects the browser to 127.0.0.1.
+											{t("redirect.body")}
 										</p>
 										<p className="text-[12px] leading-[1.55] text-meta dark:text-panel-dim">
-											The browser may report that it cannot connect. This is
-											expected. Keep that page open so you can copy its
-											complete address.
+											{t("redirect.note")}
 										</p>
 										<DialogButton
 											variant="outline"
@@ -335,7 +325,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 											disabled={submitting}
 										>
 											<ExternalLink className="size-3.5" />
-											Get redirect address
+											{t("redirect.button")}
 										</DialogButton>
 									</div>
 								)}
@@ -344,11 +334,10 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 									<div className="space-y-4">
 										<div>
 											<h3 className="text-[15px] font-semibold text-foreground">
-												Paste the callback address
+												{t("callback.title")}
 											</h3>
 											<p className="mt-2 text-[12.5px] leading-[1.6] text-meta dark:text-panel-dim">
-												Copy the complete 127.0.0.1 address from the browser
-												address bar, then paste it below.
+												{t("callback.body")}
 											</p>
 										</div>
 										<DialogButton
@@ -359,14 +348,14 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 											disabled={submitting}
 										>
 											<ClipboardPaste className="size-3.5" />
-											Paste address from clipboard
+											{t("callback.paste")}
 										</DialogButton>
 										<div>
 											<label
 												htmlFor="manual-oauth-callback-url"
 												className="text-[12px] font-semibold text-foreground"
 											>
-												Callback address
+												{t("callback.label")}
 											</label>
 											<Textarea
 												id="manual-oauth-callback-url"
@@ -386,10 +375,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 										</div>
 										<div className="flex gap-2.5 text-[11.5px] leading-[1.5] text-meta dark:text-panel-dim">
 											<LockKeyhole className="mt-0.5 size-3.5 shrink-0" />
-											<p>
-												The callback address is sensitive and temporary. Do
-												not share it.
-											</p>
+											<p>{t("callback.sensitive")}</p>
 										</div>
 									</div>
 								)}
@@ -410,7 +396,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 									onClick={closeManualAttempt}
 									disabled={submitting}
 								>
-									Cancel
+									{tc("cancel")}
 								</DialogButton>
 								<DialogButton
 									onClick={() => {
@@ -428,7 +414,7 @@ export function McpOAuthProvider({ children }: { children: React.ReactNode }) {
 									{submitting && (
 										<Loader2 className="size-3.5 animate-spin" />
 									)}
-									Continue
+									{tc("continue")}
 								</DialogButton>
 							</DialogFooter>
 						</section>

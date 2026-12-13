@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface TimezonePickerProps {
 	value: string;
@@ -49,6 +50,7 @@ export default function TimezonePicker({
 	value,
 	onChange,
 }: TimezonePickerProps) {
+	const t = useTranslations("triggers.timezone");
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -91,7 +93,7 @@ export default function TimezonePicker({
 							<Search className="size-3.5 shrink-0 text-faint" />
 							<input
 								ref={inputRef}
-								aria-label="Search timezones"
+								aria-label={t("searchLabel")}
 								value={query}
 								onChange={(event) => {
 									setQuery(event.target.value);
@@ -107,7 +109,7 @@ export default function TimezonePicker({
 										event.stopPropagation();
 									}
 								}}
-								placeholder="Search timezone…"
+								placeholder={t("searchPlaceholder")}
 								className="min-w-0 flex-1 bg-transparent text-[12.5px] text-foreground outline-none placeholder:text-faint"
 							/>
 						</div>
@@ -134,7 +136,7 @@ export default function TimezonePicker({
 						))}
 						{timezones.length === 0 && (
 							<p className="px-3 py-6 text-center text-[12px] text-meta dark:text-panel-dim">
-								No timezone found.
+								{t("empty")}
 							</p>
 						)}
 					</div>

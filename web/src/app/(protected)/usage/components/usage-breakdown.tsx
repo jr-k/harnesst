@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronRight, Flame, TrendingUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { TrendChip, VendorMark } from "@/components/usage/usage-badge";
 import {
@@ -11,6 +12,7 @@ import {
 	formatChange,
 	formatCount,
 	formatMoney,
+	formatPercent,
 	formatTokens,
 	relativeChange,
 } from "@/lib/usage/format";
@@ -35,19 +37,6 @@ const FILTERABLE = new Set<UsageDimension>([
 	"model",
 	"vendor",
 ]);
-
-export const DIMENSION_LABELS: Record<UsageDimension, { tab: string; singular: string }> = {
-	channel: { tab: "Channels", singular: "Channel" },
-	agent: { tab: "Agents", singular: "Agent" },
-	project: { tab: "Projects", singular: "Project" },
-	trigger: { tab: "Triggers", singular: "Trigger" },
-	user: { tab: "Users", singular: "User" },
-	model: { tab: "Models", singular: "Model" },
-	vendor: { tab: "Vendors", singular: "Vendor" },
-	workspace: { tab: "Workspaces", singular: "Workspace" },
-	mcp: { tab: "MCP servers", singular: "MCP server" },
-	skill: { tab: "Skills", singular: "Skill" },
-};
 
 const TAB_ORDER: UsageDimension[] = [
 	"channel",
@@ -84,6 +73,7 @@ export function UsageBreakdown({
 	/** False when there is no previous period to compare with (all time). */
 	showChange: boolean;
 }) {
+	const t = useTranslations("usage");
 	const [expanded, setExpanded] = useState(false);
 	const available = TAB_ORDER.filter((key) => breakdowns[key] !== undefined);
 	const current = available.includes(dimension) ? dimension : (available[0] ?? "channel");
@@ -97,19 +87,19 @@ export function UsageBreakdown({
 		<section className="rounded-2xl border border-hairline bg-white dark:border-white/10 dark:bg-card">
 			<div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-hairline px-5 pt-4 dark:border-white/5">
 				<div className="pb-3">
-					<h2 className="text-[15px] font-bold text-foreground">Where the spend goes</h2>
+					<h2 className="text-[15px] font-bold text-foreground">{t("breakdown.title")}</h2>
 					<p className="mt-0.5 text-[12.5px] text-meta dark:text-panel-dim">
 						{byTool
-							? "Each model call's cost is split evenly between the tools it called."
+							? t("breakdown.byToolHint")
 							: filterable
-								? "Select a row to focus the whole page on it."
-								: "Ranked by cost over the selected period."}
+								? t("breakdown.selectHint")
+								: t("breakdown.rankedHint")}
 					</p>
 				</div>
 				<UnderlineTabs
 					tabs={available.map((key) => ({
 						key,
-						label: DIMENSION_LABELS[key].tab,
+						label: t("dimensions.tab", { dimension: key }),
 						count: breakdowns[key]?.length ?? 0,
 					}))}
 					value={current}
@@ -123,26 +113,32 @@ export function UsageBreakdown({
 			{rows.length === 0 ? (
 				<p className="px-5 py-10 text-center text-[13px] text-meta">
 					{current === "trigger"
-						? "No trigger ran a model in this period."
-						: "Nothing to break down in this period."}
+						? t("breakdown.emptyTriggers")
+						: t("breakdown.empty")}
 				</p>
 			) : (
 				<div className="overflow-x-auto">
 					<table className="w-full min-w-[640px] text-[13px] tabular-nums">
 						<thead>
 							<tr className="text-left text-[11.5px] font-medium text-meta dark:text-panel-dim">
-								<th className="py-2.5 pr-3 pl-5 font-medium">{DIMENSION_LABELS[current].singular}</th>
-								<th className="w-[28%] px-3 py-2.5 font-medium">Share of spend</th>
-								<th className="px-3 py-2.5 text-right font-medium">Tokens</th>
+								<th className="py-2.5 pr-3 pl-5 font-medium">
+									{t("dimensions.singular", { dimension: current })}
+								</th>
+								<th className="w-[28%] px-3 py-2.5 font-medium">{t("breakdown.columns.share")}</th>
+								<th className="px-3 py-2.5 text-right font-medium">{t("breakdown.columns.tokens")}</th>
 								{byTool && (
-									<th className="px-3 py-2.5 text-right font-medium">Tool calls</th>
+									<th className="px-3 py-2.5 text-right font-medium">
+										{t("breakdown.columns.toolCalls")}
+									</th>
 								)}
 								<th className="px-3 py-2.5 text-right font-medium">
-									{byTool ? "Model calls" : "Calls"}
+									{byTool ? t("breakdown.columns.modelCalls") : t("breakdown.columns.calls")}
 								</th>
-								<th className="px-3 py-2.5 text-right font-medium">Cost</th>
+								<th className="px-3 py-2.5 text-right font-medium">{t("breakdown.columns.cost")}</th>
 								{showChange && (
-									<th className="py-2.5 pr-5 pl-3 text-right font-medium">Change</th>
+									<th className="py-2.5 pr-5 pl-3 text-right font-medium">
+										{t("breakdown.columns.change")}
+									</th>
 								)}
 							</tr>
 						</thead>
@@ -207,7 +203,9 @@ export function UsageBreakdown({
 													/>
 												</div>
 												<span className="w-10 text-right text-[12px] text-meta">
-													{row.share >= 0.001 ? `${(row.share * 100).toFixed(row.share < 0.1 ? 1 : 0)}%` : "0%"}
+													{row.share >= 0.001
+														? formatPercent(row.share, row.share < 0.1 ? 1 : 0)
+														: formatPercent(0)}
 												</span>
 											</div>
 										</td>
@@ -224,13 +222,15 @@ export function UsageBreakdown({
 										</td>
 										<td className="px-3 py-2.5 text-right font-mono font-medium text-foreground">
 											{row.unpricedCalls > 0 && row.unpricedCalls === row.calls
-												? "Not priced"
+												? t("breakdown.notPriced")
 												: formatMoney(row.cost, currency)}
 										</td>
 										{showChange && (
 											<td className="py-2.5 pr-5 pl-3 text-right">
 												{row.previousCost <= 0 && row.cost > 0 ? (
-													<span className="text-[11px] font-semibold text-foreground dark:text-foreground">New</span>
+													<span className="text-[11px] font-semibold text-foreground dark:text-foreground">
+														{t("breakdown.new")}
+													</span>
 												) : (
 													<TrendChip current={row.cost} previous={row.previousCost} />
 												)}
@@ -249,7 +249,7 @@ export function UsageBreakdown({
 								setExpanded((value) => !value);
 							}}
 						>
-							{expanded ? "Show fewer" : `Show all ${rows.length}`}
+							{expanded ? t("breakdown.showFewer") : t("breakdown.showAll", { count: rows.length })}
 						</button>
 					)}
 				</div>
@@ -272,15 +272,17 @@ export function RisingUsage({
 	breakdowns,
 	currency,
 	totalCost,
-	previousLabel,
+	previousDays,
 	onSelect,
 }: {
 	breakdowns: Partial<Record<UsageDimension, UsageBreakdownRow[]>>;
 	currency: string;
 	totalCost: number;
-	previousLabel: string;
+	/** Length of the previous period the change is measured against. */
+	previousDays: number;
 	onSelect: (dimension: FilterDimension, key: string) => void;
 }) {
+	const t = useTranslations("usage");
 	const dimensions: FilterDimension[] = ["agent", "trigger", "project", "user"];
 	const movers: Mover[] = dimensions
 		.flatMap((dimension) =>
@@ -308,17 +310,16 @@ export function RisingUsage({
 		<section className="flex flex-col rounded-2xl border border-hairline bg-white p-5 dark:border-white/10 dark:bg-card">
 			<div className="flex items-center gap-2">
 				<Flame className="size-4 text-[#C27A3A]" />
-				<h2 className="text-[15px] font-bold text-foreground">Biggest increases</h2>
+				<h2 className="text-[15px] font-bold text-foreground">{t("rising.title")}</h2>
 			</div>
 			<p className="mt-0.5 text-[12.5px] text-meta dark:text-panel-dim">
-				Compared with {previousLabel}.
+				{t("rising.comparedWith", { days: previousDays })}
 			</p>
 			{movers.length === 0 ? (
 				<div className="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
 					<TrendingUp className="size-5 text-ghost" />
 					<p className="max-w-[240px] text-[12.5px] text-meta">
-						No agent, trigger, project or user stands out against the previous
-						period.
+						{t("rising.empty")}
 					</p>
 				</div>
 			) : (
@@ -337,9 +338,11 @@ export function RisingUsage({
 									<div className="min-w-0 flex-1">
 										<div className="truncate text-[13px] font-semibold text-foreground">{mover.label}</div>
 										<div className="text-[11.5px] text-meta">
-											{DIMENSION_LABELS[mover.dimension].singular} /{" "}
-											{formatMoney(mover.previousCost, currency)} then{" "}
-											{formatMoney(mover.cost, currency)}
+											{t("rising.detail", {
+												dimension: mover.dimension,
+												previous: formatMoney(mover.previousCost, currency),
+												current: formatMoney(mover.cost, currency),
+											})}
 										</div>
 									</div>
 									<div className="shrink-0 text-right">
@@ -347,7 +350,7 @@ export function RisingUsage({
 											+{formatMoney(mover.delta, currency)}
 										</div>
 										<div className="text-[11px] tabular-nums text-meta">
-											{change === null ? "New" : formatChange(change)}
+											{change === null ? t("breakdown.new") : formatChange(change)}
 										</div>
 									</div>
 								</button>

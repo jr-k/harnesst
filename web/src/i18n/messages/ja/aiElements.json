@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "モデルが応答を拒否しました"
+	},
+	"error": {
+		"dismiss": "エラーを閉じる"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, other {タスク}}"
+	},
+	"loader": {
+		"title": "読み込み中"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider} のロゴ"
+	},
+	"message": {
+		"externalLink": {
+			"title": "外部リンクを開きますか？",
+			"description": "このリンクは外部のウェブサイトに移動します:",
+			"confirm": "リンクを開く"
+		}
+	},
+	"contextFileLinks": {
+		"open": "{path} を開く"
+	},
+	"streamdown": {
+		"close": "閉じる",
+		"copied": "コピーしました",
+		"copyCode": "コードをコピー",
+		"copyLink": "リンクをコピー",
+		"copyTable": "表をコピー",
+		"copyTableAsCsv": "表を CSV としてコピー",
+		"copyTableAsMarkdown": "表を Markdown としてコピー",
+		"copyTableAsTsv": "表を TSV としてコピー",
+		"downloadDiagram": "図をダウンロード",
+		"downloadDiagramAsMmd": "図を MMD としてダウンロード",
+		"downloadDiagramAsPng": "図を PNG としてダウンロード",
+		"downloadDiagramAsSvg": "図を SVG としてダウンロード",
+		"downloadFile": "ファイルをダウンロード",
+		"downloadImage": "画像をダウンロード",
+		"downloadTable": "表をダウンロード",
+		"downloadTableAsCsv": "表を CSV としてダウンロード",
+		"downloadTableAsMarkdown": "表を Markdown としてダウンロード",
+		"errorMermaid": "Mermaid チャートを表示できませんでした",
+		"exitFullscreen": "全画面表示を終了",
+		"externalLinkWarning": "外部のウェブサイトに移動しようとしています。",
+		"imageNotAvailable": "画像を表示できません",
+		"mermaidAriaLabel": "Mermaid チャート",
+		"openExternalLink": "外部リンクを開きますか？",
+		"openLink": "リンクを開く",
+		"resetView": "ズームと位置をリセット",
+		"viewFullscreen": "全画面表示",
+		"zoomIn": "拡大",
+		"zoomOut": "縮小"
+	},
+	"markdownTable": {
+		"download": "表をダウンロード",
+		"downloadAs": "表を {format} としてダウンロード",
+		"viewFullscreen": "全画面表示",
+		"exitFullscreen": "全画面表示を終了"
+	},
+	"attachments": {
+		"source": "ソース",
+		"image": "画像",
+		"attachment": "添付ファイル",
+		"attachmentPreview": "添付ファイルのプレビュー"
+	},
+	"chainOfThought": {
+		"working": "作業中",
+		"worked": "作業完了",
+		"toolCalls": "{count, plural, other {<n>#</n> 件のツール呼び出し}}",
+		"subagents": "{count, plural, other {<n>#</n> 件のサブエージェント}}",
+		"thinking": "考え中…",
+		"reasoning": "推論中",
+		"reasoned": "推論完了",
+		"needsApproval": "承認が必要です",
+		"needsInput": "入力が必要です"
+	},
+	"threadMap": {
+		"rank": "プロンプト <n>{rank}</n>/{total}",
+		"responseTime": "応答時間: {duration}",
+		"showMap": "プロンプトマップを表示",
+		"mapLabel": "会話のプロンプトマップ",
+		"goToPrompt": "プロンプト {number} に移動: {text}",
+		"withAttachments": "添付ファイル付きのプロンプト"
+	},
+	"promptInput": {
+		"removeAttachment": "添付ファイルを削除",
+		"attachmentsUnsupported": "このモデルは添付ファイルに対応していません",
+		"uploadFiles": "ファイルをアップロード",
+		"placeholder": "どのようなご用件ですか？",
+		"errors": {
+			"noneAccepted": "対応する形式のファイルがありません。",
+			"allTooLarge": "すべてのファイルが最大サイズを超えています。",
+			"tooMany": "ファイルが多すぎます。一部のファイルは追加されませんでした。",
+			"someNotAccepted": "一部のファイルが対応する形式ではありません。",
+			"someTooLarge": "一部のファイルが最大サイズを超えています。"
+		}
+	}
+}

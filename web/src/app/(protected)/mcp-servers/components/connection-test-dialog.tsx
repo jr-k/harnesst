@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleAlert, CircleCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -21,6 +22,8 @@ export function ConnectionTestDialog({
 	message: string | null;
 	onClose: () => void;
 }) {
+	const t = useTranslations("mcpServers.connectionTest");
+	const tc = useTranslations("common");
 	const isOpen =
 		message !== null && (status === "success" || status === "error");
 	const isSuccess = status === "success";
@@ -48,12 +51,12 @@ export function ConnectionTestDialog({
 				</div>
 				<DialogHeader>
 					<DialogTitle>
-						{isSuccess ? "Connection successful" : "Connection test failed"}
+						{isSuccess ? t("successTitle") : t("failureTitle")}
 					</DialogTitle>
 					<DialogDescription>{message}</DialogDescription>
 				</DialogHeader>
 				<DialogFooter>
-					<DialogButton onClick={onClose}>Close</DialogButton>
+					<DialogButton onClick={onClose}>{tc("close")}</DialogButton>
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>

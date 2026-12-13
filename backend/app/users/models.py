@@ -23,6 +23,32 @@ class NewConversationAgent(str, Enum):
     last_used = "last_used"
 
 
+class Language(str, Enum):
+    """Interface languages, as ISO 639-1 codes."""
+
+    en = "en"
+    fr = "fr"
+    es = "es"
+    it = "it"
+    de = "de"
+    pt = "pt"
+    ru = "ru"
+    pl = "pl"
+    tr = "tr"
+    el = "el"
+    ar = "ar"
+    hi = "hi"
+    zh = "zh"
+    ja = "ja"
+    ko = "ko"
+    th = "th"
+    vi = "vi"
+    da = "da"
+    fi = "fi"
+    nb = "nb"
+    sv = "sv"
+
+
 class UserBase(SQLModel):
     name: str | None = Field(default=None, max_length=255)
     first_name: str | None = Field(default=None, max_length=100)
@@ -61,6 +87,10 @@ class UserDB(UserBase, BaseDBModel, table=True):
     # IANA name synced from the browser; dates webhook trigger conversations,
     # which have no schedule timezone of their own.
     timezone: str | None = Field(default=None, max_length=64, nullable=True)
+    # None follows the browser's language.
+    language: Language | None = Field(
+        default=None, sa_column=Column(String(8), nullable=True)
+    )
 
     _workspace_role: WorkspaceRole = PrivateAttr(default=WorkspaceRole.member)
     _workspace_team_id: UUID | None = PrivateAttr(default=None)

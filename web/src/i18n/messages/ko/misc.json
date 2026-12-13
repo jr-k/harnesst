@@ -1,0 +1,13 @@
+{
+	"appDescription": "AI 어시스턴트를 만드는 플랫폼",
+	"manifestDescription": "MCP 기반 AI 어시스턴트를 만들고 사용하세요.",
+	"resourceInUse": {
+		"title": "에이전트에 할당된 {resource}",
+		"description": "“{name}”이(가) 아직 {count, plural, other {에이전트 #개}}에서 활성화되어 있어요.",
+		"detachNote": "“{name}”은(는) 자동으로 분리돼요. 영향을 받는 {count, plural, other {에이전트}}는 {consequence}을(를) 잃게 돼요. 대화에는 영향이 없어요.",
+		"acknowledgeLabel": "분리 및 삭제 확인",
+		"acknowledge": "<strong>{name}</strong>이(가) {count, plural, other {에이전트 #개}}에서 제거되고 영구적으로 삭제된다는 것을 이해했어요.",
+		"confirm": "{count, plural, other {에이전트 #개}}에서 분리 후 삭제",
+		"deleteFailed": "“{name}”을(를) 삭제할 수 없어요. 다시 시도해 주세요."
+	}
+}

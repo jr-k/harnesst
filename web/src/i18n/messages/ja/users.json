@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {管理者} editor {編集者} member {メンバー} other {{role}}}",
+		"owner": "オーナー"
+	},
+	"roleFilters": {
+		"all": "すべて",
+		"admin": "管理者",
+		"editor": "編集者",
+		"member": "メンバー"
+	},
+	"deleteTeam": {
+		"title": "「{name}」を削除しますか？",
+		"descriptionWithMembers": "{count, plural, other {#人のメンバーのチーム割り当てが解除され}}、チームとエージェントのリンクも削除されます。",
+		"description": "チームとエージェントのリンクが削除されます。この操作は元に戻せません。",
+		"confirm": "チームを削除"
+	},
+	"removeUser": {
+		"title": "{name}を削除しますか？",
+		"titleFallback": "このユーザーを削除しますか？",
+		"description": "このワークスペースと共有リソースにアクセスできなくなります。",
+		"confirm": "ユーザーを削除",
+		"ariaLabel": "{name}を削除"
+	},
+	"disconnectMcp": {
+		"title": "{name}の MCP アカウントの接続を解除しますか？",
+		"titleFallback": "このユーザーの MCP アカウントの接続を解除しますか？",
+		"description": "このワークスペースのすべての MCP サーバーで、このユーザーの個人アカウントの接続が解除されます。再び使用するには再接続が必要です。共有の認証情報や他のユーザーには影響しません。",
+		"confirm": "アカウントの接続を解除",
+		"menuItem": "MCP アカウントの接続を解除",
+		"summaryTitle": "{name}の MCP アカウント",
+		"summaryTitleFallback": "ユーザーの MCP アカウント"
+	},
+	"supervise": {
+		"title": "{name}として監督しますか？",
+		"titleFallback": "このユーザーとして監督しますか？",
+		"description": "{workspace}でこのユーザーの権限で操作します。監督を終了するまで、オレンジ色のバナーが表示され続けます。",
+		"confirm": "監督を開始",
+		"inWorkspace": "{workspace}で監督",
+		"asUser": "ユーザーとして監督"
+	},
+	"noAccess": "アクセス権なし",
+	"permissions": {
+		"allowCreateWorkspaces": "{name}にワークスペースの作成を許可",
+		"allowDeleteConversations": "{name}に会話の削除を許可",
+		"allowed": "許可済み"
+	},
+	"userFallback": "ユーザー",
+	"userFallbackTitle": "ユーザー",
+	"teams": {
+		"noTeam": "チームなし",
+		"newTeam": "新しいチーム",
+		"empty": "チームはまだありません。チームを作成してメンバーをグループ化しましょう。",
+		"noMatch": "この検索に一致するチームはありません。",
+		"changeColorOf": "{name}の色を変更",
+		"changeColor": "色を変更",
+		"viewMembers": "メンバーを表示",
+		"memberCount": "メンバー<mono>{count}</mono>{count, plural, other {人}}",
+		"agents": "エージェント",
+		"deleteNamed": "{name}を削除",
+		"editNameAndColor": "名前と色を編集"
+	},
+	"lastPrompt": {
+		"justNow": "たった今",
+		"never": "なし",
+		"running": "プロンプトを実行中"
+	},
+	"actionsFor": "{name}の操作",
+	"unnamed": "名前なし",
+	"you": "あなた",
+	"columns": {
+		"email": "メールアドレス",
+		"lastPrompt": "最後のプロンプト",
+		"thisMonth": "今月",
+		"workspaces": "ワークスペース",
+		"role": "ロール",
+		"createWorkspaces": "ワークスペースの作成",
+		"deleteConversations": "会話の削除",
+		"team": "チーム"
+	},
+	"viewWorkspaces": "{name}のワークスペースを表示",
+	"page": {
+		"title": "ユーザー",
+		"introOwner": "インスタンス全体のユーザーを監督し、ワークスペースへのアクセス権を確認します。",
+		"intro": "ワークスペースのメンバーと、その権限を管理します。",
+		"searchTeams": "チームを検索…",
+		"searchUsers": "ユーザーを検索…",
+		"inviteUser": "ユーザーを招待"
+	},
+	"workspacesDialog": {
+		"title": "{name}のワークスペース",
+		"count": "{count, plural, other {#件のワークスペース}}"
+	},
+	"forbidden": {
+		"title": "権限が不足しています",
+		"message": "この操作を実行する権限がありません。"
+	},
+	"tabs": {
+		"users": "ユーザー",
+		"teams": "チーム"
+	},
+	"teamFilter": {
+		"active": "チームフィルター: {name}",
+		"label": "チームで絞り込む",
+		"all": "すべてのチーム",
+		"clear": "{name}のフィルターをクリア",
+		"clearFallback": "チームのフィルターをクリア"
+	},
+	"empty": {
+		"filtered": "フィルターに一致するユーザーはいません。",
+		"instance": "このインスタンスにはユーザーがいません。",
+		"workspace": "このワークスペースにはメンバーがいません。"
+	},
+	"itemLabel": "{count, plural, other {ユーザー}}",
+	"invites": {
+		"title": "保留中の招待",
+		"invitedBy": "{name}が招待（{time}）",
+		"roleInvite": "{role, select, admin {管理者として招待} editor {編集者として招待} member {メンバーとして招待} other {{role}として招待}}",
+		"copied": "コピーしました",
+		"copyLink": "リンクをコピー",
+		"revoke": "取り消す"
+	},
+	"teamDialog": {
+		"editTitle": "チームを編集",
+		"newTitle": "新しいチーム",
+		"description": "メンバーをグループ化して、同じエージェントを共有します",
+		"namePlaceholder": "例: マーケティング",
+		"color": "色",
+		"colorOption": "色 {color}",
+		"customColor": "カスタムカラー",
+		"customTeamColor": "チームのカスタムカラー",
+		"hexColor": "16進数カラー",
+		"create": "チームを作成"
+	},
+	"inviteDialog": {
+		"title": "メンバーを招待",
+		"description": "ワークスペースにユーザーを招待し、必要に応じてチームを割り当てます。",
+		"shareLink": "このリンクを<strong>{email}</strong>に共有して、ワークスペースに招待してください。",
+		"inviteLink": "招待リンク",
+		"copied": "コピーしました",
+		"email": "メールアドレス",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "ワークスペース",
+		"role": "ロール",
+		"team": "チーム<optional>（任意）</optional>",
+		"noTeam": "チームなし",
+		"create": "招待を作成"
+	},
+	"teamAgents": {
+		"title": "{team}のエージェント",
+		"titleFallback": "このチームのエージェント",
+		"description": "このチームのメンバーは、選択したエージェントを使用できます。",
+		"toastAddedAndRemoved": "{team}: {added, plural, other {#件のエージェント}}を追加し、{removed}件を削除しました。",
+		"toastAdded": "{team}に{count, plural, other {#件のエージェント}}を追加しました。",
+		"toastRemoved": "{team}から{count, plural, other {#件のエージェント}}を削除しました。",
+		"narrowed": "{count, plural, other {{names}は現在ワークスペース全体に公開されています。追加すると、{team}のメンバーだけが表示できるようになります。}}",
+		"orphaned": "{count, plural, other {{names}には他のチームがありません。今後は誰に公開しますか？}}",
+		"fallbacks": {
+			"personal": "個人",
+			"personalHint": "オーナーのみ",
+			"workspace": "ワークスペース",
+			"workspaceHint": "すべてのメンバー"
+		}
+	}
+}

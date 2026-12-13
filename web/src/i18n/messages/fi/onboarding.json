@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Yhdistä kielimalli",
+		"description": "Valitse maksutapa, yhdistä palveluntarjoaja ja valitse sitten mallit, joita työtilasi voi käyttää. Tunnistetiedot salataan ennen tallennusta.",
+		"howYouPay": "Maksutapa",
+		"howPaidAria": "Miten mallit maksetaan",
+		"billing": {
+			"apiKey": "API-avain",
+			"apiKeyDescription": "Maksa palveluntarjoajalle tokenien mukaan tai osoita Ollama-päätepisteeseen.",
+			"subscription": "Tilaus",
+			"subscriptionDescription": "Kirjaudu omalla Claude- tai ChatGPT-tilauksellasi."
+		},
+		"yourPlan": "Tilauksesi",
+		"planDescriptionDesktop": "Sen mallit otetaan heti käyttöösi, ja voit hienosäätää niitä alla.",
+		"planDescription": "Se suorittaa omat keskustelusi ja laukaisimesi, ja sen mallit otetaan heti käyttöön. Muut jäsenet käyttävät työtilan API-avainta tai yhdistävät oman tilauksensa profiilistaan.",
+		"enablingModels": "Otetaan tilauksesi malleja käyttöön…",
+		"footerKeys": "Voit lisätä tai vaihtaa avaimia myöhemmin kohdassa <strong>Asetukset → Mallit</strong>",
+		"footerSubscriptions": "Voit hallita tilauksiasi myöhemmin kohdassa <strong>Profiili → Yhdistetyt tilit</strong>",
+		"continueToAgents": "Jatka agentteihin",
+		"openingAgents": "Avataan agentteja…"
+	}
+}

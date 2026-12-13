@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getTranslations } from "next-intl/server";
 
 const DEFAULT_APP_NAME = "Harnesst";
 const DEFAULT_ICONS: MetadataRoute.Manifest["icons"] = [
@@ -46,7 +47,10 @@ async function getAppearance(): Promise<AppearanceResponse> {
 }
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
-	const appearance = await getAppearance();
+	const [appearance, t] = await Promise.all([
+		getAppearance(),
+		getTranslations("misc"),
+	]);
 	const name = appearance.app_name.trim() || DEFAULT_APP_NAME;
 	const icons = appearance.logo_revision
 		? [
@@ -68,7 +72,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
 	return {
 		name,
 		short_name: name,
-		description: "Build and use MCP-powered AI assistants.",
+		description: t("manifestDescription"),
 		start_url: "/",
 		scope: "/",
 		display: "standalone",

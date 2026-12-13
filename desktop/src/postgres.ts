@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { t } from "./i18n";
 import { dataDir, logsDir, postgresExecutable, postgresMajorVersion } from "./paths";
 import { openLog, run } from "./processes";
 
@@ -43,7 +44,7 @@ export class Postgres {
 			`-p ${this.port} -c jit=off`,
 		]);
 		if (started.code !== 0) {
-			throw new Error(`The database did not start: ${lastLine(started.output)}`);
+			throw new Error(t("start.databaseStart", { reason: lastLine(started.output) }));
 		}
 		await this.ensureDatabase();
 	}
@@ -76,7 +77,7 @@ export class Postgres {
 				this.log,
 			);
 			if (result.code !== 0) {
-				throw new Error(`The database could not be created: ${lastLine(result.output)}`);
+				throw new Error(t("start.databaseCreate", { reason: lastLine(result.output) }));
 			}
 		} finally {
 			fs.rmSync(passwordFile, { force: true });
@@ -103,7 +104,7 @@ export class Postgres {
 			{ env: { ...process.env, PGPASSWORD: this.password } },
 		);
 		if (result.code !== 0 && !result.output.includes("already exists")) {
-			throw new Error(`The database could not be created: ${lastLine(result.output)}`);
+			throw new Error(t("start.databaseCreate", { reason: lastLine(result.output) }));
 		}
 	}
 
@@ -113,5 +114,5 @@ export class Postgres {
 }
 
 function lastLine(output: string): string {
-	return output.trim().split(/\r?\n/).at(-1) ?? "unknown error";
+	return output.trim().split(/\r?\n/).at(-1) ?? t("start.unknownError");
 }

@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "workspace",
+		"skills": "skills",
+		"new": "new"
+	},
+	"delete": {
+		"title": "Delete this skill?",
+		"confirm": "Delete skill",
+		"error": "Failed to delete the skill.",
+		"retryError": "Could not delete the skill. Please try again."
+	},
+	"forbidden": {
+		"title": "Insufficient privileges",
+		"message": "Only an editor can add a skill to the library. Every skill already there is yours to use."
+	},
+	"validation": {
+		"nameRequired": "A name is required",
+		"tooLong": "At most {max} characters",
+		"nameFormat": "Lowercase letters, digits and single hyphens only (e.g. web-research)",
+		"descriptionRequired": "A description is required",
+		"instructionsRequired": "Instructions are required"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "just now",
+		"minutes": "{count}m ago",
+		"hours": "{count}h ago",
+		"days": "{count}d ago"
+	},
+	"page": {
+		"title": "Skills",
+		"introLibrary": "Procedures any agent in the workspace can be given: a SKILL.md that says when to use it and what to do. Skills with scripts and references come from a connected repository.",
+		"introSources": "Repositories the workspace syncs skills from. Each sync brings their skills up to date.",
+		"searchPlaceholder": "Search skills…",
+		"loadError": "Failed to load the skills.",
+		"loadSourcesError": "Failed to load the skill sources.",
+		"tabs": {
+			"library": "Library",
+			"sources": "Sources"
+		},
+		"connectRepository": "Connect repository",
+		"newSkill": "New skill",
+		"noSources": {
+			"title": "No repository connected",
+			"description": "Keep the company's skills in one git repository, public or private, reviewed and versioned there. Connect it and every <mono>{path}</mono> becomes available in the library, pinned to its content; a sync brings in changes upstream.",
+			"adminHint": "A workspace admin can connect one."
+		},
+		"empty": {
+			"title": "Your library is empty",
+			"description": "A skill is a SKILL.md, its name, when to use it, the steps, that any agent in the workspace can be given. Write one here, or connect a repository to bring in skills with scripts and references, reviewed and versioned there; those need an agent that runs code.",
+			"editorHint": "An editor can add one. Every skill in the library is yours to use once it is there.",
+			"write": "Write a skill",
+			"connect": "Connect a repository"
+		},
+		"noScopeMatch": "No skill matches this visibility filter."
+	},
+	"editor": {
+		"loadError": "This skill could not be loaded.",
+		"imageUploadFailed": "Skill created, but its image could not be uploaded.",
+		"saveError": "Failed to save the skill.",
+		"discard": {
+			"title": "Discard unsaved changes?",
+			"description": "Your skill edits will be lost and cannot be recovered.",
+			"confirm": "Discard changes"
+		},
+		"writtenHere": "A skill written here is one SKILL.md, it runs on any agent.",
+		"scriptsFromRepository": "Scripts and reference files come from a <link>connected repository</link>, where they are reviewed and versioned.",
+		"readOnly": {
+			"detached": "From a repository that is no longer connected, connect it again to change this skill",
+			"detachedPath": "From a repository that is no longer connected, {path}, connect it again to change this skill",
+			"synced": "Synced from {source}, edited in the repository, not here",
+			"syncedPath": "Synced from {source}, {path}, edited in the repository, not here",
+			"aRepository": "a repository"
+		},
+		"discardButton": "Discard",
+		"create": "Create skill",
+		"identity": {
+			"change": "Change skill identity",
+			"image": "Skill image",
+			"useColor": "Use color {color}",
+			"customColor": "Custom color",
+			"customSkillColor": "Custom skill color"
+		},
+		"untitled": "untitled",
+		"lockedYaml": "This SKILL.md uses YAML the editor cannot rewrite safely (a folded or multi-line value). Export it, and keep it in a connected repository.",
+		"namePlaceholder": "skill-name",
+		"descriptionPlaceholder": "What the skill does and when to use it, this is how agents decide to pick it",
+		"detachedNotice": "<link>{repo}</link> is no longer connected. The skill keeps running, pinned to <mono>{revision}</mono>, connect <mono>{url}</mono> again to change it, and this skill is re-pinned rather than imported a second time. Deleting it from the library still works.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> is no longer connected. The skill keeps running, pinned to <mono>{revision}</mono>, connect the repository again to change it, and this skill is re-pinned rather than imported a second time. Deleting it from the library still works.",
+		"itsRepository": "Its repository",
+		"itsRepositoryLower": "its repository",
+		"missingUpstream": "No longer in <link>{repo}</link> as of the last sync, it keeps working, pinned to <mono>{revision}</mono>.",
+		"scriptsNotice": "This skill requires an agent with code execution. Its {count, plural, one {# script only runs} other {# scripts only run}} there, the instructions apply on any agent.",
+		"instructions": "Instructions",
+		"instructionsHint": "markdown, name, description and this text make the SKILL.md",
+		"noInstructions": "No instructions",
+		"bodyPlaceholder": "The procedure the agent follows once it picks this skill…"
+	},
+	"deleteDescription": {
+		"repoFallback": "its repository",
+		"base": "<skill>{name}</skill> isn't enabled on any agent. Deleting it removes the SKILL.md and its files for everyone; threads that already used it are unaffected.",
+		"detached": "Nothing syncs it any more, so this is permanent.",
+		"sourced": "<strong>It is still in {repo}, so the next sync brings it back</strong> as a new skill with no agents enabled. To remove it for good, remove it from the repository first, or disconnect the repository."
+	},
+	"files": {
+		"heading": "Files",
+		"empty": "No supporting files, this skill runs on any agent.",
+		"script": "Script",
+		"binary": "Binary file, {size}.",
+		"disconnected": "disconnected",
+		"repository": "repository"
+	},
+	"inUse": {
+		"resource": "Skill",
+		"consequence": "access to this procedure"
+	},
+	"requirement": {
+		"title": "This skill runs {count, plural, one {# script} other {# scripts}}, its instructions apply on any agent, but the scripts only run on one with code execution.",
+		"label": "Code execution"
+	},
+	"usedBy": {
+		"empty": "Not enabled on any agent yet."
+	},
+	"sourceStatus": {
+		"synced": "Synced",
+		"needsToken": "Needs a token",
+		"empty": "Empty",
+		"unreachable": "Unreachable",
+		"notFound": "Not found",
+		"invalid": "Invalid",
+		"neverSynced": "Never synced"
+	},
+	"table": {
+		"openAgent": "Open agent {name}",
+		"openSkill": "Open {name}",
+		"selectAll": "Select all",
+		"selectAllAria": "Select all skills",
+		"unselectAll": "Unselect all skills",
+		"selectOne": "Select {name}",
+		"goneUpstream": "Gone upstream",
+		"goneUpstreamTitle": "The last sync no longer found this skill in its repository. It keeps working as pinned.",
+		"columns": {
+			"source": "Source",
+			"visibility": "Visibility",
+			"requires": "Requires",
+			"usedBy": "Used by",
+			"updated": "Updated"
+		},
+		"instructionsOnly": "Instructions only",
+		"instructionsOnlyTitle": "Instructions only, this skill runs on any agent.",
+		"noMatch": "No skill matches “{search}”.",
+		"clearSearch": "Clear search",
+		"noSkills": "No skills yet.",
+		"updatedAgo": "Updated {time}",
+		"duplicate": {
+			"action": "Duplicate",
+			"hasFiles": "Skills with repository files cannot be duplicated as standalone skills.",
+			"success": "Duplicated as “{name}”.",
+			"noName": "Could not find an available skill name.",
+			"error": "Could not duplicate the skill."
+		},
+		"bulk": {
+			"verifyFailed": "Could not verify its agent assignments.",
+			"willDetach": "Will be detached from {count, plural, one {# agent} other {# agents}}.",
+			"title": "Delete selected skills?",
+			"description": "The selected skills will be removed permanently. Agent assignments will be detached automatically.",
+			"acknowledgement": "I understand that these skills will be removed from every agent using them and deleted permanently.",
+			"deleteFailed": "Delete failed."
+		},
+		"source": {
+			"inApp": "in-app",
+			"inAppTitle": "Written in {appName}, edit it here",
+			"aRepository": "a repository",
+			"repository": "repository",
+			"disconnected": "disconnected",
+			"detachedTitle": "From {source}, which is no longer connected{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes { at {revision}} other {}}, connect it again to change this skill",
+			"syncedTitle": "Synced from {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes { at {revision}} other {}}, edited there, not here"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "New",
+			"updated": "Updated",
+			"unchanged": "Unchanged",
+			"gone": "Gone",
+			"skipped": "Skipped"
+		},
+		"syncNote": {
+			"new": "added to the library",
+			"updated": "will update the library",
+			"gone": "keeps working, pinned",
+			"skipped": "not imported"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Nothing has changed.} one {# skill affected.} other {# skills affected.}}",
+			"firstSync": "First sync, at <to>{toRevision}</to>.",
+			"footer": "Agents pick up new and updated skills on their next run; a skill gone upstream keeps working at its pinned version."
+		},
+		"outcome": {
+			"new": "{count} new",
+			"updated": "{count} updated",
+			"gone": "{count} gone",
+			"skipped": "{count} skipped",
+			"warned": "{count} warned",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Could not read the repository.",
+			"title": "Sync this repository?",
+			"action": "Sync",
+			"error": "Sync failed.",
+			"buttonTitle": "Read the repository again and see what would change",
+			"reading": "Reading…"
+		},
+		"selectAll": "Select all",
+		"selectAllAria": "Select all repositories",
+		"selectOne": "Select {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Status",
+			"skills": "Skills",
+			"lastSync": "Last sync"
+		},
+		"notAvailable": "Not available",
+		"empty": "No repository connected yet.",
+		"disconnect": {
+			"action": "Disconnect",
+			"title": "Disconnect this repository?",
+			"description": "<source>{name}</source> stops syncing. Its {count, plural, one {# skill stays} other {# skills stay}} in the library, files and scripts included, still running, frozen at the commit they are pinned to. Their content is edited nowhere until you connect <strong>this same URL</strong> again, which re-pins the very same skills, keeping the agents that use them. Their names stay taken meanwhile, so another repository cannot quietly take one over.",
+			"error": "Could not disconnect the repository. Please try again.",
+			"bulkTitle": "Disconnect selected repositories?",
+			"bulkDescription": "Their skills stay in the library, frozen at their current revisions, but will no longer sync.",
+			"bulkNote": "{count, plural, one {# skill will stay available.} other {# skills will stay available.}}",
+			"busy": "Disconnecting…",
+			"refreshError": "Repositories were disconnected, but the skill library could not be refreshed.",
+			"failed": "Disconnect failed."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Host",
+			"detected": "detected",
+			"github": "github.com, or GitHub Enterprise on your own domain.",
+			"gitlab": "gitlab.com, or a GitLab instance on your own domain."
+		},
+		"preview": {
+			"noSkillFound": "No skill found in this repository",
+			"readyToImport": "{count, plural, one {# skill ready to import} other {# skills ready to import}}",
+			"lookedForErrors": "{appName} looked for <mono>{layout}</mono>, a category folder one level deeper, or a <mono>SKILL.md</mono> at the root, every SKILL.md it did find has an error below.",
+			"lookedForEmpty": "{appName} looked for <mono>{layout}</mono>, a category folder one level deeper, or a <mono>SKILL.md</mono> at the root. Connecting is still fine if you are about to push one."
+		},
+		"import": {
+			"title": "{count, plural, one {Import # skill from this repository?} other {Import # skills from this repository?}}",
+			"from": "From <source>{name}</source> at <rev>{revision}</rev>. Ready skills are pinned to the commit read when you connect, until the next sync.",
+			"skipped": "{count, plural, one {# skill will be skipped: {names}. Fix it in the repository and sync again.} other {# skills will be skipped: {names}. Fix them in the repository and sync again.}}",
+			"nothingYet": "Nothing to import yet. Connecting now is fine, sync once you have pushed a skill."
+		},
+		"urlError": "Paste the repository's full web address, starting with https://, for example {example}",
+		"readError": "Could not read the repository.",
+		"connectError": "Could not connect the repository.",
+		"forbidden": "Only a workspace admin can connect a skill repository.",
+		"connect": "Connect repository",
+		"trail": "connect repository",
+		"connecting": "Connecting…",
+		"reading": "Reading…",
+		"back": "‹ Sources",
+		"title": "Connect a repository",
+		"intro": "Every skill folder containing a <mono>SKILL.md</mono> becomes available in the library, pinned to its content. Each sync brings in upstream changes; nothing here is edited from the app.",
+		"urlLabel": "Repository address",
+		"urlHint": "Public or private. The layout follows the Agent Skills convention: <mono>{layout}</mono>, categories one level deep, or a root <mono>SKILL.md</mono>.",
+		"apiLabel": "Which API this server speaks",
+		"unsupported": "{host} is not supported, {appName} reads GitHub and GitLab only",
+		"sayWhich": "say which, this domain is neither github.com nor gitlab.com",
+		"refLabel": "Branch or tag",
+		"refHint": "Resolved to a commit at every sync. A tag pins the whole repository; a branch moves, and each sync follows it.",
+		"folderLabel": "Folder <hint>optional</hint>",
+		"folderHint": "Only look under this folder of the repository.",
+		"tokenLabel": "Access token <hint>required for a private repository</hint>",
+		"tokenPlaceholder": "Needed for a private repository",
+		"hideToken": "Hide token",
+		"showToken": "Show token",
+		"tokenHint": "A fine-grained token with read access to the repository's contents (GitHub) or a project token with <mono>read_repository</mono> (GitLab). Encrypted at rest, only ever sent to the host.",
+		"previewTitle": "Preview before connecting",
+		"previewDescription": "Reads the repository once and lists what would be imported. Saves nothing.",
+		"previewAction": "Preview"
+	}
+}

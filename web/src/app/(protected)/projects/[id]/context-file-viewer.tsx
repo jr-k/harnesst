@@ -12,6 +12,7 @@ import {
 	Sheet,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getProjectContextFile } from "@/lib/api/resources/projects";
@@ -40,20 +41,23 @@ function referencedId(reference: string | null, kind: "todo" | "row") {
 	return reference.split(":").slice(2).join(":") || null;
 }
 
-function fileMeta(file: ProjectContextFile): string {
+type T = ReturnType<typeof useTranslations<"projects">>;
+
+function fileMeta(file: ProjectContextFile, t: T): string {
 	const folder = file.path.includes("/")
 		? file.path.slice(0, file.path.lastIndexOf("/"))
 		: null;
 	const parts = [
 		...(folder ? [folder] : []),
-		file.kind === "todo" ? "Todo list" : file.kind === "table" ? "Table" : "Markdown",
+		t(`kinds.${file.kind}`),
 	];
 	if (file.kind === "todo") {
-		parts.push(`${file.todoDoneCount}/${file.todoCount} done`);
+		parts.push(
+			t("fileViewer.todoProgress", { done: file.todoDoneCount, total: file.todoCount }),
+		);
 	}
 	if (file.kind === "table" && file.table) {
-		const rows = file.table.rows.length;
-		parts.push(`${rows} row${rows === 1 ? "" : "s"}`);
+		parts.push(t("fileViewer.rowCount", { count: file.table.rows.length }));
 	}
 	return parts.join(" / ");
 }
@@ -81,6 +85,8 @@ export function ContextFileViewer({
 	 *  button is a link to the project. */
 	onOpenInProject?: (fileId: string) => void;
 }) {
+	const t = useTranslations("projects");
+	const tc = useTranslations("common");
 	type Step = { id: string; reference: string | null };
 	const [trail, setTrail] = useState<Step[]>([{ id: fileId, reference }]);
 	const [shownFor, setShownFor] = useState({ fileId, reference });
@@ -110,12 +116,12 @@ export function ContextFileViewer({
 			.catch((cause: unknown) => {
 				if (cancelled) return;
 				setFile(null);
-				setError(getApiErrorMessage(cause, "This file could not be loaded."));
+				setError(getApiErrorMessage(cause, t("fileViewer.loadFailed")));
 			});
 		return () => {
 			cancelled = true;
 		};
-	}, [currentId, revision]);
+	}, [currentId, revision, t]);
 
 	const shown = file?.id === currentId ? file : null;
 	const { icon: Icon, tone } = KIND_ICONS[shown?.kind ?? "markdown"];
@@ -130,7 +136,7 @@ export function ContextFileViewer({
 	};
 
 	const actionClass =
-		"flex h-8 flex-none cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-[12px] font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.04]";
+		"flex h-8 flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-card px-2.5 text-[12px] font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.04]";
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
@@ -138,7 +144,7 @@ export function ContextFileViewer({
 				{trail.length > 1 || onBack ? (
 					<button
 						type="button"
-						aria-label="Back"
+						aria-label={tc("back")}
 						onClick={() => {
 							if (trail.length > 1) setTrail((current) => current.slice(0, -1));
 							else onBack?.();
@@ -153,10 +159,14 @@ export function ContextFileViewer({
 				<Icon className={cn("size-4 flex-none", tone)} />
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 					<h2 className="truncate text-[14.5px] font-bold" title={shown?.path}>
-						{shown ? name : "Context file"}
+						{shown ? name : t("fileViewer.contextFile")}
 					</h2>
 					<p className="truncate font-mono text-[11px] text-label">
-						{shown ? fileMeta(shown) : error ? "Unavailable" : "Loading"}
+						{shown
+							? fileMeta(shown, t)
+							: error
+								? t("fileViewer.unavailable")
+								: t("fileViewer.loading")}
 					</p>
 				</div>
 				{onOpenInProject ? (
@@ -168,17 +178,17 @@ export function ContextFileViewer({
 						className={actionClass}
 					>
 						<ArrowUpRight className="size-3.5" />
-						Open in project
+						{t("fileViewer.openInProject")}
 					</button>
 				) : (
 					<Link href={contextFileHref(projectId, currentId)} className={actionClass}>
 						<ArrowUpRight className="size-3.5" />
-						Open in project
+						{t("fileViewer.openInProject")}
 					</Link>
 				)}
 				<button
 					type="button"
-					aria-label="Close"
+					aria-label={tc("close")}
 					onClick={onClose}
 					className="flex size-8 flex-none cursor-pointer items-center justify-center rounded-lg text-subtle hover:bg-hover"
 				>
@@ -228,7 +238,7 @@ export function ContextFileViewer({
 					<MarkdownPreview
 						content={shown.content}
 						canManage={false}
-						emptyLabel="This file is empty."
+						emptyLabel={t("fileViewer.empty")}
 						onEdit={noop}
 						className="rounded-none border-0 bg-transparent px-5 py-4"
 					/>

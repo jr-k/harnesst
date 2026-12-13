@@ -1,0 +1,157 @@
+{
+	"loading": "लोड हो रहा है",
+	"working": "काम चल रहा है…",
+	"searchPlaceholder": "खोजें…",
+	"alert": {
+		"dismiss": "खारिज करें"
+	},
+	"agentIcon": {
+		"failed": "आइकन नहीं बन सका।",
+		"downloadJpg": "JPG डाउनलोड करें",
+		"downloadPng": "PNG डाउनलोड करें",
+		"title": "{name} आइकन",
+		"fallbackName": "एजेंट",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "चुना गया आइटम",
+		"searchLabel": "{label} खोजें",
+		"searching": "खोज रहे हैं…",
+		"failed": "खोज लोड नहीं हो सकी।",
+		"noResults": "कोई परिणाम नहीं मिला।"
+	},
+	"bulk": {
+		"selectAllCount": "{count, plural, one {सभी # आइटम चुनें} other {सभी # आइटम चुनें}}",
+		"selectAll": "सभी चुनें",
+		"unselectAll": "सभी का चयन हटाएँ",
+		"selectedCount": "{count} चुने गए"
+	},
+	"bulkConfirm": {
+		"actionFailed": "कार्रवाई पूरी नहीं हो सकी।",
+		"protected": "{count, plural, one {# चुना गया आइटम सुरक्षित है और उसे नहीं छुआ जाएगा।} other {# चुने गए आइटम सुरक्षित हैं और उन्हें नहीं छुआ जाएगा।}}",
+		"acknowledge": "विनाशकारी बल्क कार्रवाई की पुष्टि करें",
+		"failures": "{count, plural, one {# आइटम प्रोसेस नहीं हो सका।} other {# आइटम प्रोसेस नहीं हो सके।}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "कुछ गलत हो गया। कृपया फिर से कोशिश करें।"
+	},
+	"colors": {
+		"color": "रंग {color}",
+		"custom": "कस्टम रंग"
+	},
+	"folderColor": {
+		"title": "फ़ोल्डर का रंग",
+		"custom": "कस्टम फ़ोल्डर रंग",
+		"default": "डिफ़ॉल्ट रंग"
+	},
+	"dataTable": {
+		"empty": "कोई परिणाम नहीं।",
+		"sortBy": "{label} के अनुसार क्रमबद्ध करें",
+		"sortedAscending": "{label}, आरोही क्रम में",
+		"sortedDescending": "{label}, अवरोही क्रम में",
+		"previousPage": "पिछला पेज",
+		"nextPage": "अगला पेज",
+		"page": "पेज {page}",
+		"range": "<mono>{total}</mono> में से <mono>{start}–{end}</mono>",
+		"rangeWithLabel": "<mono>{total}</mono> {itemLabel} में से <mono>{start}–{end}</mono>"
+	},
+	"dropdown": {
+		"moreActions": "और कार्रवाइयाँ"
+	},
+	"emojiPicker": {
+		"search": "खोजें",
+		"clear": "साफ़ करें",
+		"categories": {
+			"suggested": "अक्सर उपयोग किए गए",
+			"custom": "कस्टम इमोजी",
+			"smileysPeople": "स्माइली और लोग",
+			"animalsNature": "जानवर और प्रकृति",
+			"foodDrink": "खाना और पेय",
+			"travelPlaces": "यात्रा और जगहें",
+			"activities": "गतिविधियाँ",
+			"objects": "वस्तुएँ",
+			"symbols": "चिह्न",
+			"flags": "झंडे"
+		}
+	},
+	"groups": {
+		"defaultGroup": "डिफ़ॉल्ट",
+		"collapseAll": "सभी समेटें",
+		"expandAll": "सभी फैलाएँ"
+	},
+	"groupPicker": {
+		"label": "समूह",
+		"optional": "(वैकल्पिक)",
+		"placeholder": "समूह का नाम",
+		"clear": "समूह हटाएँ",
+		"search": "समूह खोजें या बनाएँ…",
+		"create": "“{name}” बनाएँ",
+		"empty": "समूह का नाम टाइप करें"
+	},
+	"imageUpload": {
+		"label": "छवि",
+		"hint": "JPEG, PNG या WebP, 512×512 में क्रॉप की गई",
+		"replace": "बदलें"
+	},
+	"calendar": {
+		"previousMonth": "पिछला महीना",
+		"nextMonth": "अगला महीना"
+	},
+	"searchSelect": {
+		"noMatch": "कोई मेल खाता फ़िल्टर नहीं"
+	},
+	"select": {
+		"noOptions": "कोई विकल्प नहीं"
+	},
+	"sidebar": {
+		"title": "साइडबार",
+		"description": "मोबाइल साइडबार दिखाता है।",
+		"resize": "साइडबार का आकार बदलें",
+		"close": "साइडबार बंद करें",
+		"toggle": "साइडबार टॉगल करें"
+	},
+	"threadSource": {
+		"web": "ऐप में",
+		"api": "बाहरी",
+		"trigger": "ट्रिगर",
+		"initiatedFrom": "{source} से शुरू की गई बातचीत"
+	},
+	"threadBadge": {
+		"new": "नया",
+		"awaitingApproval": "आपकी स्वीकृति की प्रतीक्षा में"
+	},
+	"toolState": {
+		"alwaysAllow": "हमेशा अनुमति दें",
+		"needsApproval": "स्वीकृति ज़रूरी",
+		"disabled": "बंद"
+	},
+	"viewToggle": {
+		"table": "तालिका दृश्य",
+		"cards": "कार्ड दृश्य"
+	},
+	"visibility": {
+		"label": "दृश्यता",
+		"personal": "व्यक्तिगत",
+		"workspace": "वर्कस्पेस",
+		"teams": "टीमें",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "टीमों को दिखाई देता है",
+		"selectedTeam": "चुनी गई टीम",
+		"searchTeams": "टीम खोजें…",
+		"noTeams": "कोई टीम नहीं मिली",
+		"selectAtLeastOneTeam": "कम से कम एक टीम चुनें।",
+		"picker": {
+			"personal": "केवल आप और वर्कस्पेस एडमिन",
+			"workspace": "वर्कस्पेस का हर सदस्य",
+			"teams": "चुनी गई टीमों के सदस्य"
+		},
+		"filter": {
+			"all": "सभी",
+			"allDescription": "हर दृश्यता",
+			"personal": "केवल स्वामी और वर्कस्पेस एडमिन",
+			"workspace": "वर्कस्पेस के हर सदस्य को दिखाई देता है",
+			"teams": "चुनी गई टीमों को दिखाई देता है"
+		}
+	}
+}

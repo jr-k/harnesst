@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "通知の状態を確認できませんでした。",
+		"disableFailed": "ブラウザー通知を無効にできませんでした。",
+		"enableFailed": "ブラウザー通知を有効にできませんでした。"
+	},
+	"workspaces": {
+		"loadFailed": "ワークスペースを読み込めませんでした。"
+	}
+}

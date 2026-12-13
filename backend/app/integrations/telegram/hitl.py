@@ -6,6 +6,7 @@ from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.database import get_checkpointer
 from app.exceptions import DomainValidationError, NotFoundError
+from app.i18n import translate
 from app.integrations.telegram.client import TelegramClient
 from app.integrations.telegram.db_models import TelegramIdentityDB
 from app.integrations.telegram.repository import TelegramApprovalRepository
@@ -36,6 +37,7 @@ async def handle_approval_callback(
     config: TelegramRuntimeConfig,
     identity: TelegramIdentityDB,
     client: TelegramClient,
+    language: str | None,
 ) -> None:
     callback_id = str(callback.get("id") or "")
     data = str(callback.get("data") or "")
@@ -78,7 +80,9 @@ async def handle_approval_callback(
     if action is None:
         raise NotFoundError("Approval request not found")
     if action.decision is not None:
-        await client.answer_callback(callback_id, "This decision was already saved")
+        await client.answer_callback(
+            callback_id, translate(language, "This decision was already saved")
+        )
         return
     async with get_checkpointer() as checkpointer:
         scope = await load_interrupt_scope(
@@ -92,7 +96,9 @@ async def handle_approval_callback(
                 db.add(row)
         await db.commit()
         await _clear_buttons(client, chat_id, batch)
-        await client.answer_callback(callback_id, "Already handled elsewhere")
+        await client.answer_callback(
+            callback_id, translate(language, "Already handled elsewhere")
+        )
         return
     requests = pending_approval_requests(
         scope.root, scope.state, interrupt_id=scope.interrupt.id
@@ -105,7 +111,9 @@ async def handle_approval_callback(
                 db.add(row)
         await db.commit()
         await _clear_buttons(client, chat_id, batch)
-        await client.answer_callback(callback_id, "Already handled elsewhere")
+        await client.answer_callback(
+            callback_id, translate(language, "Already handled elsewhere")
+        )
         return
     action.decision = decision
     db.add(action)
@@ -117,7 +125,7 @@ async def handle_approval_callback(
             int(message["message_id"]),
             {"inline_keyboard": []},
         )
-        await client.answer_callback(callback_id, "Decision saved")
+        await client.answer_callback(callback_id, translate(language, "Decision saved"))
         return
     by_tool = {row.tool_call_id: row for row in batch}
     command = {
@@ -157,4 +165,6 @@ async def handle_approval_callback(
     await db.commit()
     await runs.signal_created(record)
     await _clear_buttons(client, chat_id, batch)
-    await client.answer_callback(callback_id, "Decisions saved. Resuming.")
+    await client.answer_callback(
+        callback_id, translate(language, "Decisions saved. Resuming.")
+    )

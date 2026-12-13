@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Alt ajan ekle",
+		"add": "{name} ekle",
+		"hasOwnSubagents": "Kendi alt ajanları var",
+		"searchPlaceholder": "Ajan ara…",
+		"empty": "Alt ajan olarak eklenebilecek ajan yok."
+	},
+	"addTool": {
+		"add": "{name} ekle",
+		"sandboxes": "Sandbox’lar",
+		"mcpServers": "MCP sunucuları",
+		"loadError": "Çalışma alanının MCP sunucuları yüklenemedi.",
+		"loadErrorRetry": "{error} Tekrar denemek için bu pencereyi kapatıp yeniden açın.",
+		"noServers": "MCP sunucusu bulunamadı. Çalışma alanınıza bir MCP sunucusu ekleyerek başlayın.",
+		"addMcpServer": "MCP sunucusu ekle",
+		"allEnabled": "Çalışma alanındaki tüm sunucular bu ajan için zaten etkin.",
+		"addSandbox": "Sandbox ekle",
+		"addTool": "Araç ekle",
+		"descriptions": {
+			"mcp": "Çalışma alanındaki bir MCP sunucusunun araçlarını bağlayın.",
+			"sandbox": "Bu ajana yalıtılmış bir kod çalıştırma ortamı verin.",
+			"all": "Ajanınızın yeteneklerini genişletin."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Arşivlendi",
+		"intro": "Bu ajanı yeniden kullanılabilir yapmak için geri yükleyin ya da ajanı ve tüm sohbet geçmişini kaldırmak için kalıcı olarak silin.",
+		"deleteWarning": "Bu işlem ajanı, araç bağlantılarını ve onu kullanan tüm sohbetleri kalıcı olarak siler. Geri alınamaz.",
+		"deletePermanently": "Kalıcı olarak sil",
+		"restore": "Geri yükle",
+		"restoring": "Geri yükleniyor…",
+		"restoreError": "Ajan geri yüklenemedi. Lütfen tekrar deneyin.",
+		"deleteError": "Ajan silinemedi. Lütfen tekrar deneyin."
+	},
+	"card": {
+		"select": "{name} seç",
+		"defaultAgent": "Varsayılan ajan",
+		"byOwner": "oluşturan: {name}",
+		"noAccess": "Erişim yok",
+		"options": "Ajan seçenekleri",
+		"duplicate": "Çoğalt",
+		"noDescription": "Açıklama yok.",
+		"noAccessMessage": "Bu ajanı görüntüleme izniniz yok. Erişim için ajanın sahibine veya bir çalışma alanı yöneticisine başvurun."
+	},
+	"channelDialog": {
+		"backAria": "Yapılandırmaya dön",
+		"required": "Zorunlu",
+		"tokenConfigured": "Token yapılandırıldı",
+		"keepCurrent": "Mevcut değeri korumak için boş bırakın",
+		"discoveryOverride": "MCP araçlarının bu bağlantıda modele nasıl ulaştığı (ajanın kendi ayarını geçersiz kılar).",
+		"discovery": "MCP araçlarının bu bağlantıda modele nasıl ulaştığı.",
+		"acceptDescription": "Ajan izinleri her mesajda denetlenir.",
+		"callouts": {
+			"title": "Araç bildirimlerini göster",
+			"description": "Ajan çalışırken araç adlarını gösterir. Yalnızca metin yanıtını tutmak için kapatın."
+		},
+		"harnesstLink": {
+			"title": "Harnesst bağlantısını göster",
+			"description": "Başarılı yanıtlara “Harnesst’te görüntüle” bağlantısını ekler."
+		},
+		"workspaceDisabled": "{provider} bu çalışma alanında devre dışı. Bir yöneticinin bunu Ayarlar / Entegrasyonlar / Mesajlaşma bölümünden etkinleştirmesi gerekir.",
+		"disconnect": "Bağlantıyı kes",
+		"saveConnection": "Bağlantıyı kaydet"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Tam",
+			"lazy": "Ertelenmiş",
+			"precision": "Hassas",
+			"allCapabilities": "Tüm yetenekleri etkinleştir"
+		},
+		"descriptions": {
+			"eager": "Tüm MCP şemalarını yükler",
+			"lazy": "Her istem için sunucuları seçer",
+			"precision": "Araçları uyarlamalı olarak getirir",
+			"allCapabilities": "Yapılandırılmış tüm kaynakları zorunlu kılar",
+			"forceAll": "Tümünü zorla"
+		}
+	},
+	"common": {
+		"collapse": "Daralt",
+		"expand": "Genişlet",
+		"thisTrigger": "Bu tetikleyici",
+		"newConversations": "Yeni sohbetler",
+		"lazyEnablesIt": "Ertelenmiş mod bunu her sohbette etkinleştirir",
+		"allowForTrigger": "Bu tetikleyici için izin ver: {name}",
+		"enableByDefaultAria": "Yeni sohbetlerde varsayılan olarak etkinleştir: {name}"
+	},
+	"duplicate": {
+		"copyName": "{name} kopyası",
+		"success": "“{name}” adıyla çoğaltıldı.",
+		"imageNotCopied": "“{name}” adıyla çoğaltıldı, ancak görseli kopyalanamadı.",
+		"error": "Ajan çoğaltılamadı."
+	},
+	"editor": {
+		"breadcrumb": "ajanlar",
+		"unsaved": "Kaydedilmedi",
+		"testInChat": "Sohbette dene",
+		"testInChatTitle": "Son kaydedilen yapılandırmayla gerçek sohbeti açar",
+		"discardButton": "Vazgeç",
+		"createAgent": "Ajan oluştur",
+		"tabs": {
+			"instructions": "Talimatlar",
+			"versions": "Sürümler",
+			"versionsAlert": "Talimatlar Langfuse üretim sürümünden farklı",
+			"options": "Seçenekler",
+			"permissions": "İzinler",
+			"more": "Diğer"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP sunucuları",
+			"skills": "Beceriler",
+			"subagents": "Alt ajanlar",
+			"slack": "Yan kanallar",
+			"sandbox": "Sandbox"
+		},
+		"capabilitySearch": {
+			"mcp": "MCP sunucularında ve araçlarda ara",
+			"skills": "Becerilerde ara",
+			"subagents": "Alt ajanlarda ara",
+			"slack": "Yan kanallarda ara",
+			"sandbox": "Sandbox’larda ara"
+		},
+		"toasts": {
+			"promoteFailed": "Kaydedildi, ancak Langfuse sürümü üretime alınamadı.",
+			"imageUploadFailed": "Ajan oluşturuldu, ancak görseli yüklenemedi.",
+			"defaultCleared": "{name} artık varsayılan ajan değil.",
+			"defaultSet": "{name} artık varsayılan ajan."
+		},
+		"errors": {
+			"save": "Ajan kaydedilemedi.",
+			"archive": "Ajan arşivlenemedi.",
+			"defaultAgent": "Varsayılan ajan güncellenemedi."
+		},
+		"discard": {
+			"title": "Kaydedilmemiş değişiklikler atılsın mı?",
+			"description": "Düzenlemeleriniz kaybolacak ve geri alınamayacak.",
+			"confirm": "Değişiklikleri at",
+			"subagentDescription": "Alt ajanı açmak bu sayfadan çıkar ve düzenlemelerinizi atar.",
+			"leave": "At ve çık"
+		},
+		"archive": {
+			"title": "Bu ajan arşivlensin mi?",
+			"description": "Ajan artık yeni sohbetlerde kullanılamayacak. Daha sonra arşivlenmiş ajanlar görünümünden geri yükleyebilirsiniz.",
+			"confirm": "Ajanı arşivle"
+		},
+		"duplicate": {
+			"title": "Kaydedilmiş ajan çoğaltılsın mı?",
+			"description": "Kaydedilmemiş düzenlemeleriniz kaydedilmiş yapılandırmaya dahil değil. Çoğaltma bu taslaktan çıkar ve son kaydedilen sürümü kopyalar.",
+			"confirm": "Kaydedilmiş sürümü çoğalt"
+		},
+		"default": {
+			"removeTitle": "Çalışma alanı varsayılanı olmaktan çıkar",
+			"setTitle": "Çalışma alanı varsayılanı yap",
+			"setting": "Ayarlanıyor…",
+			"remove": "Varsayılanı kaldır",
+			"set": "Varsayılan yap"
+		},
+		"menu": {
+			"threadHistory": "Sohbet geçmişini görüntüle",
+			"duplicate": "Çoğalt"
+		},
+		"identity": {
+			"change": "Ajan kimliğini değiştir",
+			"changeTitle": "Kimliği değiştir"
+		},
+		"fields": {
+			"namePlaceholder": "Ajan adı",
+			"optional": "(İsteğe bağlı)",
+			"descriptionPlaceholder": "Bu ajanın ne yaptığını açıklayın"
+		},
+		"instructions": {
+			"empty": "Talimat yok",
+			"placeholder": "Ajanınız için talimatları girin…",
+			"langfuseHint": "Bu talimatlar Langfuse üretim sürümünden farklı. <link>Sürümler</link> sekmesine bakın."
+		},
+		"options": {
+			"conversationDefaults": "Sohbet varsayılanları",
+			"conversationDefaultsDescription": "Bu ajanla bir sohbet başladığında otomatik olarak uygulanır.",
+			"defaultModel": "Varsayılan model",
+			"defaultModelReadDescription": "Yeni sohbetlerde kullanılır.",
+			"defaultModelDescription": "Bu ajanla bir sohbet başladığında önceden seçilir.",
+			"reasoningEffort": "Akıl yürütme düzeyi",
+			"reasoningEffortReadDescription": "Modelin ne kadar derin akıl yürüteceğini belirler.",
+			"reasoningEffortDescription": "Ajanın varsayılan modeliyle uygulanır.",
+			"effortDefault": "Varsayılan ({effort})",
+			"effortAuto": "Otomatik",
+			"workspaceDefault": "Çalışma alanı varsayılanı",
+			"useWorkspaceDefault": "Çalışma alanı varsayılanını kullan",
+			"webSearch": "Web araması",
+			"webSearchReadDescription": "Seçili model sağlayıcısının yerel araması.",
+			"webSearchDescription": "Mümkün olduğunda seçili model sağlayıcısının yerel aramasını kullanır. MCP sunucusu gerekmez.",
+			"webSearchAria": "Yerel web aramasını etkinleştir",
+			"codeMode": "Kod modu",
+			"codeModeReadDescription": "MCP araçları sandbox’taki betiklerden çağrılabilir.",
+			"codeModeDescription": "Ajanın, çağrıları zincirlemek ve büyük sonuçları işlemek için MCP araçlarını sandbox’ındaki betiklerden çağırmasını sağlar. Onay gerektiren araçlar doğrudan çağrılmaya devam eder.",
+			"codeModeAria": "Kod modunu etkinleştir",
+			"codeModeNeedsSandboxAria": "Kod modu bir sandbox gerektirir",
+			"needsSandbox": "Sandbox gerekli",
+			"needsSandboxDescription": "Kod modu MCP araçlarınızı betiklerden çalıştırır ve betiklerin çalışacak bir yere ihtiyacı vardır. Açmak için Sandbox sekmesinden bir sandbox ekleyin.",
+			"browser": "Tarayıcı",
+			"browserReadDescription": "Masaüstü uygulamasında sohbetin yanında bir tarayıcı.",
+			"browserDescription": "Masaüstü uygulamasında sohbetin yanında, gezinmek, form doldurmak ve size adım adım yol göstermek için bir tarayıcı açar. Yalnızca masaüstü uygulaması açıkken çalışır.",
+			"browserAria": "Tarayıcıyı etkinleştir"
+		},
+		"toolDiscovery": {
+			"title": "Yapay zekâ ile araç keşfi",
+			"readDescription": "İlgili araç şemalarını gerektiğinde yükler.",
+			"description": "Tam şemalarını yüklemeden önce ilgili MCP araçlarını bulur. Etkin tüm araçlar keşfedilebilir kalır.",
+			"modes": {
+				"disabled": "Tam",
+				"lazy": "Ertelenmiş",
+				"local": "Hassas"
+			},
+			"descriptions": {
+				"disabled": "tüm MCP şemalarını yükler",
+				"lazy": "her istem için sunucuları seçer",
+				"local": "araçları uyarlamalı olarak getirir"
+			}
+		}
+	},
+	"identity": {
+		"change": "Ajan kimliğini değiştir",
+		"type": "Kimlik türü",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Görsel"
+		},
+		"customFurColor": "Özel tüy rengi",
+		"shape": "Şekil {shape}",
+		"customAgentColor": "Özel ajan rengi",
+		"image": "Ajan görseli"
+	},
+	"langfuse": {
+		"loadingVersions": "Sürümler yükleniyor…",
+		"publishedNotice": "v{version}, {label} etiketiyle yayımlandı. Burada gösterilen üretim sürümü değişmedi.",
+		"adminsOnly": "Langfuse’a yalnızca çalışma alanı yöneticileri yayımlayabilir.",
+		"noVersions": "Henüz Langfuse sürümü yok. Ajanı kaydedin, ardından talimatlarını bu sekmeden yayımlayın.",
+		"version": "Langfuse sürümü",
+		"selectVersion": "Bir sürüm seçin",
+		"noCommitMessage": "Commit mesajı yok",
+		"pickedNoticeAdmin": "Kaydettiğinizde <strong>v{version}</strong>, Langfuse’taki üretim sürümü olur.",
+		"pickedNoticeMember": "Kaydettiğinizde <strong>v{version}</strong>, bu ajanın talimatları olur. Langfuse üretim sürümü değişmez.",
+		"replace": {
+			"title": "Kaydedilmemiş düzenlemeleriniz değiştirilsin mi?",
+			"description": "v{version} yüklendiğinde mevcut talimatların yerini alır. Kaydedilmemiş değişiklikleriniz kaybolur.",
+			"confirm": "Değiştir"
+		},
+		"manageTitle": "Ajan talimatlarını Langfuse ile yönetin",
+		"manageDescription": "Kaydedilmiş talimatları bir üretim istemi olarak yayımlayın. Langfuse, harici kullanıcılar için sürüm geçmişini tutar.",
+		"firstVersionPlaceholder": "{name} için ilk sürümü yayımla",
+		"diverged": "Langfuse üretim istemi ile ajan talimatları birbirinden ayrıştı.",
+		"commitMessagePlaceholder": "Commit mesajı (isteğe bağlı)"
+	},
+	"langfusePublish": {
+		"title": "Langfuse’a yayımla",
+		"description": "Kaydedilmiş talimatları yeni bir istem sürümü olarak yayımlamadan önce etiketi ve herkese açık yapılandırmayı gözden geçirin.",
+		"commitMessage": "Commit mesajı",
+		"label": "Etiket",
+		"publicConfig": "Herkese açık yapılandırma",
+		"publicConfigWarning": "Bu yapılandırma, Langfuse projesine erişimi olan her kullanıcı tarafından görülebilir. Kimlik bilgileri, token’lar veya gizli anahtarlar eklemeyin. Kimlik bilgisi, sorgu parametresi veya parça (fragment) içeren URL’ler reddedilir.",
+		"publish": "Yayımla",
+		"publishing": "Yayımlanıyor…",
+		"reachError": "Langfuse’a ulaşılamadı",
+		"publishError": "Langfuse’a yayımlanamadı"
+	},
+	"list": {
+		"deletePermanently": "Kalıcı olarak sil",
+		"archive": "Arşivle",
+		"archiving": "Arşivleniyor…",
+		"actionFailed": "İşlem başarısız oldu.",
+		"bulkDelete": {
+			"title": "Seçili ajanlar kalıcı olarak silinsin mi?",
+			"description": "Bu işlem ajanları, araç bağlantılarını ve onları kullanan tüm sohbetleri kalıcı olarak kaldırır."
+		},
+		"bulkArchive": {
+			"title": "Seçili ajanlar arşivlensin mi?",
+			"description": "Arşivlenen ajanlar artık sohbet ve otomasyonlarda kullanılamaz, ancak daha sonra geri yüklenebilir."
+		},
+		"empty": {
+			"archived": {
+				"title": "Arşivlenmiş ajan yok",
+				"subtitle": "Arşivlediğiniz ajanlar burada görünür; buradan geri yüklenebilir veya kalıcı olarak silinebilirler."
+			},
+			"none": {
+				"title": "İlk ajanınızı oluşturun",
+				"subtitle": "Ajanlar, ekibinizin görevleri otomatikleştirmesine ve veri araçlarına erişmesine yardımcı olur.",
+				"action": "Ajan oluştur"
+			},
+			"search": {
+				"title": "Ajan bulunamadı",
+				"subtitle": "Aradığınızı bulmak için aramanızı değiştirmeyi deneyin.",
+				"action": "Aramayı temizle"
+			},
+			"filter": {
+				"title": "Bu filtreyle eşleşen ajan yok",
+				"subtitle": "Başka bir görünürlük filtresi seçin."
+			}
+		},
+		"defaultGroup": "Varsayılan"
+	},
+	"mcpServer": {
+		"allTools": "Tüm araçlar",
+		"allToolsDescription": "Tüm araçlara tek bir onay politikası uygulayın",
+		"moreTools": "{count, plural, one {# araç daha. Yüklemek için kaydırın} other {# araç daha. Yüklemek için kaydırın}}",
+		"allowDuringRuns": "Bu MCP sunucusuna otomatik çalıştırmalarda izin ver",
+		"settingsAria": "{name} ayarları",
+		"requestFailed": {
+			"title": "Araçlar yüklenemedi",
+			"detail": "Harnesst araç isteğini tamamlayamadı.",
+			"action": "Sunucunun durumunu kontrol edip tekrar deneyin."
+		},
+		"status": {
+			"unavailable": "Kullanılamıyor",
+			"connected": "Bağlı",
+			"notConnected": "Bağlı değil"
+		},
+		"checkAgain": "Tekrar kontrol et",
+		"connect": {
+			"title": "Hesabınızı bağlayın",
+			"apiKey": "Bu sunucu kendi API anahtarınızı gerektiriyor.",
+			"headers": "Bu sunucu kendi HTTP başlık değerlerinizi gerektiriyor.",
+			"auth": "Bu sunucu kimlik doğrulama gerektiriyor.",
+			"button": "Bağlan"
+		},
+		"loadingTools": "Araçlar yükleniyor…",
+		"unavailable": {
+			"title": "Sunucu geçici olarak kullanılamıyor",
+			"description": "Ajan yine de yanıt verebilir, ancak bu sunucunun araçları atlanacak."
+		},
+		"noTools": "Kullanılabilir etkin araç yok",
+		"seeDescriptions": "Tam açıklamaları gör",
+		"disable": "Devre dışı bırak: {name}"
+	},
+	"page": {
+		"title": "Ajanlar",
+		"intro": "Ekibinizin araçlarına bağlı asistanlar. Onlarla sohbet edin veya tetikleyicilerin onları bir zamanlamaya göre çalıştırmasına izin verin.",
+		"searchPlaceholder": "Ajan ara…",
+		"newAgent": "Yeni ajan",
+		"tabs": {
+			"active": "Etkin",
+			"archived": "Arşivlenmiş"
+		},
+		"forbidden": {
+			"title": "Yetersiz yetki",
+			"message": "Ajan oluşturmak için en az düzenleyici izinlerine sahip olmanız gerekir."
+		}
+	},
+	"permissions": {
+		"save": "İzinleri kaydet",
+		"searchPlaceholder": "Kullanıcıları ada veya e-postaya göre arayın…",
+		"unnamed": "Adsız",
+		"noUsers": "Kullanıcı bulunamadı.",
+		"remove": "{name} kaldır",
+		"user": "kullanıcı",
+		"empty": "Ayarlanmış izin yok. Eklemek için kullanıcı arayın."
+	},
+	"roles": {
+		"owner": "Sahip",
+		"admin": "Yönetici",
+		"editor": "Düzenleyici",
+		"member": "Üye"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Bu sandbox’a otomatik çalıştırmalarda izin ver",
+		"enableByDefault": "Bu sandbox’ı varsayılan olarak etkinleştir",
+		"disable": "Devre dışı bırak: {name}",
+		"tools": {
+			"execute": "Ortamda kabuk komutları çalıştırır",
+			"ls": "Bir dizindeki dosyaları meta verileriyle (boyut, değiştirilme zamanı) listeler",
+			"read_file": "Dosya içeriğini satır numaralarıyla okur, büyük dosyalar için offset/limit destekler",
+			"write_file": "Yeni dosyalar oluşturur",
+			"edit_file": "Dosyalarda birebir metin değiştirme yapar (genel değiştirme moduyla)",
+			"glob": "Kalıplarla eşleşen dosyaları bulur (ör. **/*.py)",
+			"grep": "Dosya içeriğinde birden çok çıktı moduyla arar (yalnızca dosyalar, bağlamlı içerik veya sayılar)"
+		}
+	},
+	"serverDefaults": {
+		"title": "{name} ayarları",
+		"description": "Bu sunucunun yeni sohbetlerde nasıl başlayacağı.",
+		"enabledInNew": "Yeni sohbetlerde etkin",
+		"lazyOverride": "Ertelenmiş mod bunu her sohbette etkinleştirir.",
+		"perConversation": "Kullanıcılar yine de her sohbette açıp kapatabilir.",
+		"explanation": "Bu ajanın araç keşfi kaynak seçimlerini kullanıyor (Tam veya Hassas): model yalnızca sohbette etkinleştirilen MCP sunucularının araçlarını görür. Bunu kapatmak, biri etkinleştirene kadar {name} sunucusunu yeni sohbetlerin dışında tutar.",
+		"lazyExplanation": "Ertelenmiş modda tüm sunucular etkindir ve bir yönlendirici her mesaj için ilgili olanları seçer; bu nedenle bu ayarın etkisi yoktur. Aynısı Ertelenmiş veya Tümünü zorla moduna geçirilen sohbetler için de geçerlidir."
+	},
+	"sideChannels": {
+		"title": "Yan kanallar",
+		"add": "Yan kanal ekle",
+		"intro": "Kişilerin bu ajanı harici sohbetlerden kullanmasına izin verin.",
+		"checking": "Bağlantılar kontrol ediliyor…",
+		"empty": "Yapılandırılmış yan kanal yok",
+		"noMatch": "“{query}” ile eşleşen yan kanal yok",
+		"configure": "Yapılandır",
+		"pickerDescription": "Kişilerin bu ajanla nerede konuşabileceğini seçin.",
+		"providers": {
+			"slack": "Bir Slack çalışma alanına özel bir bot kurun.",
+			"telegram": "Doğrudan mesajlar ve gruplar için bir BotFather botu bağlayın.",
+			"whatsApp": "Özel bir Meta uygulaması ve Cloud API telefon numarası bağlayın."
+		},
+		"slackWorkspace": "Slack çalışma alanı",
+		"telegramBot": "Telegram botu",
+		"status": {
+			"workspaceDisabled": "Çalışma alanında devre dışı",
+			"connected": "Bağlı",
+			"paused": "Duraklatıldı"
+		},
+		"errors": {
+			"load": "Bazı yan kanal bağlantıları yüklenemedi.",
+			"saveSlack": "Slack bağlantısı kaydedilemedi.",
+			"telegramPhoto": "Bot bağlandı, ancak profil fotoğrafı ayarlanamadı.",
+			"saveTelegram": "Telegram bağlantısı kaydedilemedi.",
+			"saveWhatsApp": "WhatsApp bağlantısı kaydedilemedi.",
+			"disconnectSlack": "Slack botunun bağlantısı kesilemedi.",
+			"disconnectTelegram": "Telegram botunun bağlantısı kesilemedi.",
+			"disconnectWhatsApp": "WhatsApp bağlantısı kesilemedi."
+		},
+		"disconnect": {
+			"title": "{name} bağlantısı kesilsin mi?",
+			"confirm": "Bağlantıyı kes",
+			"slackFallback": "bu Slack çalışma alanı",
+			"telegramFallback": "bu Telegram botu",
+			"whatsAppFallback": "bu WhatsApp numarası",
+			"slackDescription": "Yeni Slack mesajları artık ajana ulaşmayacak. Mevcut {appName} sohbetleri kullanılabilir kalır.",
+			"telegramDescription": "Yeni Telegram mesajları artık ajana ulaşmayacak. Mevcut {appName} sohbetleri kullanılabilir kalır.",
+			"whatsAppDescription": "Yeni WhatsApp mesajları artık ajana ulaşmayacak. Mevcut {appName} sohbetleri kullanılabilir kalır."
+		}
+	},
+	"skills": {
+		"title": "Beceriler",
+		"unknownSkill": "bilinmeyen beceri",
+		"add": "Beceri ekle",
+		"addNamed": "{name} ekle",
+		"allowDuringRuns": "Bu beceriye otomatik çalıştırmalarda izin ver",
+		"enableByDefault": "Bu beceriyi varsayılan olarak etkinleştir",
+		"scriptsInactive": "{count, plural, one {# betiği burada çalışmaz} other {# betiği burada çalışmaz}}, bu ajan kod çalıştırmıyor. Talimatlar yine de uygulanır.",
+		"turnOnCodeExecution": "Kod çalıştırmayı aç",
+		"view": "Beceriyi görüntüle",
+		"disable": "Devre dışı bırak: {name}",
+		"noMatch": "“{query}” ile eşleşen beceri yok",
+		"empty": "Etkin beceri yok",
+		"dialogDescription": "Çalışma alanındaki herhangi bir beceri. Talimatlar her ajana uygulanır; betikler yalnızca kod çalıştırabilen ajanlarda çalışır.",
+		"searchPlaceholder": "Beceri ara…",
+		"scriptsWontRun": "betikler burada çalışmaz, bu ajan kod çalıştırmıyor",
+		"noSkills": "Çalışma alanında henüz beceri yok. <link>Bir tane yazın</link>.",
+		"allEnabled": "Tüm beceriler zaten etkin."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Ajan Slack kurulum adımları",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "Manuel"
+			},
+			"setup": "Kurulum",
+			"sameEmail": "Slack ve {appName} üyeleri aynı e-posta adresini kullanmalıdır.",
+			"icon": {
+				"title": "Uygulama simgesini ayarlayın",
+				"p1": "Slack manifestleri simge taşıyamaz, bu yüzden ajanın simgesini bir kez yükleyin. Aşağıdan indirin, ardından <strong>Settings → Basic Information</strong> bölümünü açın, <strong>Display Information</strong> kısmına kaydırın ve <strong>App icon & Preview</strong> altından yükleyin.",
+				"p2": "Slack 512 ile 2000 px arasındaki kare görselleri kabul eder, bu dosya olduğu gibi uygundur. Slack simgeyi hemen kaydeder ve botun daha önce gönderdiği tüm mesajlarda gösterir."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Ajan manifestini uygulayın",
+					"p1": "Yeni bir uygulama için <link>Slack API Apps</link> sayfasını açın, <strong>Create New App → From a manifest</strong> seçeneğini seçin, ardından çalışma alanınızı seçin. Mevcut bir uygulama için <strong>Settings → App Manifest</strong> bölümünü açın. Bu JSON’u yapıştırın ve değişiklikleri uygulayın. Bu, Slack’in güncel <strong>Agent view</strong> özelliğini etkinleştirir; böylece bot yalnızca normal bir uygulama gibi davranmak yerine Agents menüsünden kullanılabilir olur.",
+					"copyLabel": "Slack uygulama manifesti",
+					"p2": "Manifest izinleri bilerek yalnızca <strong>Bot Token Scopes</strong> üzerinden verir. Bu yan kanal <code>xoxb-</code> bot token’ını kullanır, <strong>User Token Scopes</strong> kullanmaz.",
+					"p3": "Ajanın özel bir kanaldaki bir dizinin önceki mesajlarını okumasını sağlayan <code>groups:history</code> iznini içerir. Uygulamanız bu izin eklenmeden önce kurulduysa manifesti yeniden uygulayın ve uygulamayı yeniden kurun."
+				},
+				"install": {
+					"title": "Uygulamayı kurun",
+					"p1": "Slack genellikle manifest uygulandıktan hemen sonra uygulamayı kurmanızı ister, bu yüzden bu adım zaten tamamlanmış olabilir. Atladıysanız veya yeniden kurmanız gerekiyorsa <strong>OAuth & Permissions</strong> bölümünü açın ve <strong>Install to Workspace</strong> ya da <strong>Reinstall to Workspace</strong> düğmesine tıklayın."
+				},
+				"credentials": {
+					"title": "Kimlik bilgilerini kopyalayın",
+					"p1": "<strong>OAuth & Permissions</strong> bölümünde <code>xoxb-</code> ile başlayan <strong>Bot User OAuth Token</strong> değerini kopyalayın. <code>xoxp-</code> kullanıcı token’ını kullanmayın.",
+					"p2": "Ardından <strong>Settings → Basic Information</strong> bölümünü açın. <strong>App Credentials</strong> altında <strong>Signing Secret</strong> yanındaki <strong>Show</strong> düğmesine tıklayın ve değeri kopyalayın."
+				},
+				"verify": {
+					"title": "Kaydedin ve doğrulayın",
+					"p1": "Yapılandırma formuna dönün, iki kimlik bilgisini de yapıştırın, botu etkinleştirin ve kaydedin.",
+					"p2": "Ardından Slack’te <strong>Event Subscriptions</strong> bölümüne dönün ve Request URL henüz doğrulanmadıysa <strong>Retry</strong> düğmesine tıklayın. Manifest bot olaylarını, etkileşimi ve izinleri zaten yapılandırır ve Socket Mode’u devre dışı bırakır."
+				},
+				"pin": {
+					"title": "Ajanı açın veya sabitleyin",
+					"p1": "Slack’in sağ üst köşesine yakın <strong>Agents</strong> menüsünü açın, bu botu seçin, ardından Slack seçenek sunduğunda onu tutun veya sabitleyin. Artık Messages sekmesinde özel bir ajan olarak açılır.",
+					"p2": "Ayrıca onu herkese açık bir kanala davet edip bir istekle anabilirsiniz. {appName}, gönderenin bu ajanı kullanıp kullanamayacağını kontrol ederken yanıtlar kanalda görünür kalır."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Slack uygulamasını oluşturun",
+					"p1": "<link>Slack API Apps</link> sayfasını açın, <strong>Create New App → From scratch</strong> seçeneğini seçin, ardından Slack çalışma alanınızı seçin."
+				},
+				"socket": {
+					"title": "Socket Mode’u devre dışı bırakın",
+					"p1": "<strong>Settings → Socket Mode</strong> bölümünü açın ve kapatın. {appName} herkese açık HTTP geri çağırma URL’leri kullanır; Socket Mode etkinken Slack, Request URL alanlarını gizler."
+				},
+				"agent": {
+					"title": "Agent deneyimini etkinleştirin",
+					"p1": "<strong>Features → Agents</strong> bölümünü açın ve Agent özelliğini etkinleştirin. Kısa bir ajan açıklaması ekleyin. Eski Assistant deneyimini değil, güncel <strong>Agent messaging experience</strong> seçeneğini seçin. Botun Slack’in Agents menüsünde görünmesini sağlayan budur.",
+					"p2": "Ardından <strong>Features → App Home</strong> bölümünü açın. <strong>Messages Tab</strong> seçeneğini etkinleştirin, kullanıcıların buradan mesaj göndermesine izin verin ve Home sekmesini devre dışı bırakın."
+				},
+				"scopes": {
+					"title": "Bot izinlerini ekleyin",
+					"p1": "<strong>OAuth & Permissions</strong> bölümünde şu <strong>Bot Token Scopes</strong> izinlerini ekleyin:",
+					"p2": "Bunları <strong>User Token Scopes</strong> altına eklemeyin. Harnesst, <code>xoxp-</code> kullanıcı token’ını değil, <code>xoxb-</code> bot token’ını kullanır.",
+					"p3": "Geçmiş izinleri, ajanın anıldığı dizinin önceki mesajlarını okumasını sağlar. <code>groups:history</code> özel kanalları kapsar: bu izin olmadan ajan orada yalnızca kendisini anan mesajı görür. Kanal okuma izinleri, ajanın yayımlamadan önce yaklaşık bir addan en uygun kanalı bulmasını sağlar. Herkese açık yazma izni, ajanın herkese açık kanallarda yayımlamasını sağlar. Özel kanallar yine de davet gerektirir. Tepki izinleri, mevcut tepkileri anlamasını, anılmaları onaylamasını ve istenen emoji tepkilerini eklemesini sağlar."
+				},
+				"install": {
+					"title": "Kurun ve kimlik bilgilerini kopyalayın",
+					"p1": "Uygulamayı <strong>OAuth & Permissions</strong> bölümünden kurun veya yeniden kurun ve <code>xoxp-</code> kullanıcı token’ını değil, <code>xoxb-</code> ile başlayan <strong>Bot User OAuth Token</strong> değerini kopyalayın.",
+					"p2": "<strong>Settings → Basic Information → App Credentials</strong> bölümünde <strong>Signing Secret</strong> yanındaki <strong>Show</strong> düğmesine tıklayın ve değeri kopyalayın."
+				},
+				"events": {
+					"title": "Bot olaylarına abone olun",
+					"p1": "<strong>Event Subscriptions</strong> bölümünde olayları etkinleştirin ve aşağıdaki URL’yi yapıştırın. <strong>Subscribe to bot events</strong> altında <strong>Add Bot User Event</strong> düğmesine tıklayın ve <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> ve <code>message.mpim</code> olaylarını ekleyin. <strong>Subscribe to events on behalf of users</strong> seçeneğini kullanmayın.",
+					"copyLabel": "Olaylar için istek URL’si"
+				},
+				"interactivity": {
+					"title": "Etkileşimi etkinleştirin",
+					"p1": "<strong>Interactivity & Shortcuts</strong> bölümünde etkileşimi etkinleştirin ve bu URL’yi <strong>Request URL</strong> alanına yapıştırın. Alan görünmüyorsa önce Socket Mode’u devre dışı bırakın.",
+					"copyLabel": "Etkileşimler için istek URL’si"
+				},
+				"shortcut": {
+					"title": "Mesaj kısayolunu ekleyin",
+					"p1": "Yine <strong>Interactivity & Shortcuts</strong> altında <strong>Create New Shortcut</strong> düğmesine tıklayın ve <strong>On messages</strong> seçeneğini seçin.",
+					"p2": "Adı <strong>Ask agent about message</strong>, callback ID’yi <code>agent_message_shortcut</code> ve açıklamayı <strong>Use this message as context for the agent</strong> olarak ayarlayın."
+				},
+				"test": {
+					"title": "Yeniden kurun ve test edin",
+					"p1": "Slack’in yeni Agent iznini vermesi için uygulamayı yeniden kurun. Buraya dönün ve <code>xoxb-</code> token’ını ve Signing Secret değerini kaydedin.",
+					"p2": "Slack’in sağ üst köşesine yakın <strong>Agents</strong> menüsünü açın, bu botu seçin ve orada sabitleyin veya tutun. Ayrıca onu bir kanala davet edip anabilirsiniz."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Slack botunu oluşturun",
+				"configured": "Slack bağlantısı",
+				"new": "Slack yan kanalı ekle"
+			},
+			"descriptions": {
+				"guide": "Tek bir Slack uygulaması bu ajanı Slack’in Agents menüsünde sunar.",
+				"configured": "Bağlı: {name}.",
+				"fallback": "bir Slack çalışma alanı",
+				"new": "Bu ajana bir Slack çalışma alanında kendi kimliğini verin."
+			},
+			"workspaceDisabled": "Slack bu çalışma alanında devre dışı. Bu botu şimdi hazırlayabilirsiniz, ancak yanıt verebilmesi için bir yöneticinin Slack’i etkinleştirmesi gerekir.",
+			"install": {
+				"review": "Slack kurulumunu gözden geçir",
+				"title": "Slack’e kur",
+				"description": "Slack uygulamasını oluşturun, çalışma alanınıza kurun ve geri çağırma URL’lerini yapılandırın."
+			},
+			"credentials": {
+				"title": "Slack kimlik bilgilerini ekleyin",
+				"description": "İki değeri de az önce oluşturduğunuz Slack uygulamasından kopyalayın.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Slack’te araç keşfi",
+			"accept": "Slack isteklerini kabul et",
+			"mention": {
+				"title": "Kanal dizilerinde @mention zorunlu olsun",
+				"description": "Bu botu anmayan kanal yanıtlarını yok sayar. Doğrudan mesajlar her zaman kabul edilir."
+			},
+			"thinking": {
+				"title": "Düşünme mesajını göster",
+				"description": "Ajan yanıtını hazırlarken geçici bir “Üzerinde çalışıyorum…” mesajı gönderir."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Alt ajanlar",
+		"unknownAgent": "Bilinmeyen ajan",
+		"isSubagent": "Bu ajan zaten alt ajan olarak kullanılıyor, alt ajanları olamaz.",
+		"add": "Alt ajan ekle",
+		"allowDuringRuns": "Bu alt ajana otomatik çalıştırmalarda izin ver",
+		"enableByDefault": "Bu alt ajanı varsayılan olarak etkinleştir",
+		"open": "Alt ajanı aç",
+		"disable": "Devre dışı bırak: {name}",
+		"noMatch": "“{query}” ile eşleşen alt ajan yok",
+		"empty": "Yapılandırılmış alt ajan yok"
+	},
+	"table": {
+		"selectAllAgents": "Tüm ajanları seç",
+		"selectAll": "Tümünü seç",
+		"columns": {
+			"mcpServers": "MCP sunucuları",
+			"subagents": "Alt ajanlar",
+			"visibility": "Görünürlük",
+			"owner": "Sahip",
+			"access": "Erişim",
+			"thisMonth": "Bu ay"
+		},
+		"openMcpServer": "{name} MCP sunucusunu aç",
+		"openAgent": "{name} ajanını aç",
+		"chat": "Sohbet",
+		"empty": "Burada ajan yok."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram botu kurulum adımları",
+			"heading": "BotFather kurulumu",
+			"footer": "Her Telegram botu yalnızca bu ajana bağlıdır.",
+			"open": {
+				"title": "BotFather’ı açın",
+				"p1": "<link>Telegram’da @BotFather</link> hesabını açın. BotFather, Telegram’ın diğer botları oluşturmak ve yönetmek için kullanılan resmi botudur.",
+				"p2": "Hesabın doğrulanmış rozete ve <code>@BotFather</code> kullanıcı adına sahip olduğundan emin olun."
+			},
+			"newBot": {
+				"title": "Yeni bir bot oluşturun",
+				"p1": "BotFather’a <code>/newbot</code> komutunu gönderin.",
+				"p2": "BotFather önce bir görünen ad, ardından benzersiz bir kullanıcı adı isteyecek."
+			},
+			"identity": {
+				"title": "Kimliğini seçin",
+				"p1": "Ajan için kolayca tanınan bir görünen ad seçin. Bu, kişilerin sohbetlerde göreceği addır.",
+				"p2": "Ardından <code>bot</code> ile biten benzersiz bir kullanıcı adı seçin, örneğin <code>acme_support_bot</code>.",
+				"p3": "Profil fotoğrafını atlayın: bağlantıyı kaydetmek ajanın simgesini bota atar. Bunu kendiniz yapmak isterseniz bu dosyayla birlikte BotFather’a <code>/setuserpic</code> gönderin."
+			},
+			"token": {
+				"title": "Bot token’ını kopyalayın",
+				"p1": "BotFather, <code>123456:ABC-DEF1234...</code> benzeri bir bot token’ı döndürecek. Değerin tamamını kopyalayın.",
+				"p2": "Bu token’ı gizli tutun. Ona sahip olan herkes botu kontrol edebilir. Harnesst onu şifreli olarak saklar."
+			},
+			"groups": {
+				"title": "Grup bağlamını etkinleştirin",
+				"p1": "Ajan gruplarda kullanılacaksa BotFather’a <code>/setprivacy</code> gönderin, bu botu seçin ve <strong>Disable</strong> seçeneğini seçin.",
+				"p2": "Bu, botun grup bağlamını 30 gün boyunca saklamasını sağlar. Anmalar ve forum konuları desteklenmeye devam eder."
+			},
+			"save": {
+				"title": "Yapıştırın ve kaydedin",
+				"p1": "Önceki pencereye dönün, token’ı <strong>Bot token’ı</strong> alanına yapıştırın ve bağlantıyı kaydedin.",
+				"p2": "Kaydettikten sonra botu, bu ajanın kullanılabilir olması gereken Telegram gruplarına ekleyin."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Telegram botunu oluşturun",
+				"configured": "Telegram bağlantısı",
+				"new": "Telegram yan kanalı ekle"
+			},
+			"descriptions": {
+				"guide": "Telegram’ın resmi BotFather’ı ile özel bir bot oluşturun.",
+				"configured": "Bağlı: @{name}.",
+				"fallback": "Telegram botu",
+				"new": "Bu ajana Telegram’da kendi kimliğini verin."
+			},
+			"setup": {
+				"review": "BotFather kurulumunu gözden geçir",
+				"start": "BotFather ile kur",
+				"description": "Botu oluşturun, kullanıcı adını seçin ve token’ını kopyalayın."
+			},
+			"credentials": {
+				"title": "Telegram kimlik bilgilerini ekleyin",
+				"description": "Token’ı az önce oluşturduğunuz BotFather botundan kopyalayın.",
+				"openBot": "Botu aç",
+				"botToken": "Bot token’ı"
+			},
+			"photo": {
+				"title": "Profil fotoğrafı",
+				"replace": "Botun Telegram fotoğrafını ajanın simgesiyle değiştirin.",
+				"useOnSave": "Kaydedildiğinde ajanın simgesini botun fotoğrafı olarak kullan.",
+				"apply": "Simgeyi uygula",
+				"switchAria": "Ajanın simgesini profil fotoğrafı olarak kullan",
+				"updated": "Profil fotoğrafı Telegram’da güncellendi.",
+				"failed": "Profil fotoğrafı ayarlanamadı."
+			},
+			"discoveryTitle": "Telegram’da araç keşfi",
+			"accept": "Telegram isteklerini kabul et",
+			"mention": {
+				"title": "Gruplarda @mention zorunlu olsun",
+				"description": "Yalnızca anmalar bir çalıştırma başlatır. Diğer mesajlar bağlam olarak kullanılabilir kalır."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Adsız sohbet",
+		"unknownUser": "Bilinmeyen kullanıcı",
+		"loadError": "Sohbetler yüklenemedi.",
+		"columns": {
+			"conversation": "Sohbet",
+			"user": "Kullanıcı",
+			"source": "Kaynak",
+			"created": "Oluşturulma"
+		},
+		"breadcrumbAgents": "ajanlar",
+		"breadcrumbAgent": "ajan",
+		"title": "Sohbet geçmişi",
+		"intro": "Çalışma alanı genelinde bu ajanla yapılan tüm sohbetler, en yeniden eskiye.",
+		"backTo": "{name} sayfasına dön",
+		"forbidden": {
+			"title": "Yetersiz yetki",
+			"message": "Bu ajanın sohbetlerini görüntüleme izniniz yok."
+		},
+		"retry": "Tekrar dene",
+		"empty": "Bu ajanla henüz sohbet yok.",
+		"itemLabel": "{count, plural, one {sohbet} other {sohbet}}"
+	},
+	"tool": {
+		"accept": "Kabul et",
+		"reject": "Reddet",
+		"acceptForTrigger": "Bu tetikleyici için kabul et: {name}",
+		"rejectForTrigger": "Bu tetikleyici için reddet: {name}"
+	},
+	"toolList": {
+		"mcpServers": "MCP sunucuları",
+		"collapseAll": "Tümünü daralt",
+		"expandAll": "Tümünü genişlet",
+		"addServer": "Sunucu ekle",
+		"noServersMatch": "“{query}” ile eşleşen MCP sunucusu yok",
+		"noServers": "Etkin MCP sunucusu yok",
+		"sandboxes": "Sandbox’lar",
+		"addSandbox": "Sandbox ekle",
+		"noSandboxesMatch": "“{query}” ile eşleşen sandbox yok",
+		"noSandbox": "Etkin sandbox yok",
+		"turnOffCodeExecution": {
+			"title": "Kod çalıştırma kapatılsın mı?",
+			"confirm": "Kapat",
+			"description": "{count, plural, one {Bu işlem # etkin beceriyi betikleri olmadan bırakır: <strong>{names}</strong>. Beceri etkin kalır, talimatlar uygulanmaya devam eder, betikler atlanır.} other {Bu işlem # etkin beceriyi betikleri olmadan bırakır: <strong>{names}</strong>. Beceriler etkin kalır, talimatlar uygulanmaya devam eder, betikler atlanır.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "{name} MCP sunucusu",
+		"subtitle": "MCP sunucusunda kullanılabilen tüm araçların listesi.",
+		"status": {
+			"always_allow": "Her zaman izinli",
+			"needs_approval": "Onay gerektirir",
+			"disabled": "Devre dışı"
+		},
+		"noDescription": "Açıklama yok.",
+		"copyFailed": "Kopyalanamadı",
+		"copyMarkdown": "Markdown olarak kopyala"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (duraklatıldı)",
+		"empty": "Henüz bu ajanı çalıştıran tetikleyici yok."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp kurulum adımları",
+			"heading": "Meta Cloud API kurulumu",
+			"footer": "Her WhatsApp numarası yalnızca bu ajana bağlıdır.",
+			"app": {
+				"title": "Bir Meta uygulaması oluşturun",
+				"p1": "<link>Meta for Developers</link> sayfasını açın, bir işletme uygulaması oluşturun, ardından <strong>WhatsApp</strong> ürününü ekleyin.",
+				"p2": "Kimliğinin ve webhook yaşam döngüsünün ayrı kalması için bu ajana özel bir Meta uygulaması ve telefon numarası kullanın."
+			},
+			"phone": {
+				"title": "Telefon numarasını bağlayın",
+				"p1": "<strong>WhatsApp / API Setup</strong> bölümünde bu ajanın kullanacağı telefon numarasını ekleyin veya seçin.",
+				"p2": "<strong>Phone number ID</strong> ve <strong>WhatsApp Business Account ID</strong> değerlerini kopyalayın. Bunlar görüntülenen telefon numarası değil, sayısal tanımlayıcılardır."
+			},
+			"token": {
+				"title": "Kalıcı bir token oluşturun",
+				"p1": "Meta Business Settings’te bir sistem kullanıcısı oluşturun ve ona uygulamaya ve WhatsApp hesabına erişim verin. <code>whatsapp_business_messaging</code> ve <code>whatsapp_business_management</code> izinleriyle kalıcı bir erişim token’ı oluşturun.",
+				"p2": "Üretim bağlantısı için API Setup sayfasındaki geçici token’ı kullanmayın."
+			},
+			"webhook": {
+				"title": "Webhook’u yapılandırın",
+				"p1": "<strong>WhatsApp / Configuration</strong> bölümünde Webhook altındaki <strong>Edit</strong> seçeneğini seçin ve şu değerleri girin.",
+				"callbackUrl": "Geri çağırma URL’si",
+				"verifyToken": "Doğrulama token’ı",
+				"saveFirst": "Önce bağlantıyı kaydedin, ardından bağlantıya özel geri çağırma URL’sini ve doğrulama token’ını kopyalamak için bu kılavuzu yeniden açın.",
+				"p2": "Meta geri çağırmayı doğruladıktan sonra WhatsApp Business Account’u <code>messages</code> alanına abone edin."
+			},
+			"secret": {
+				"title": "Uygulama gizli anahtarını kopyalayın",
+				"p1": "<strong>App settings / Basic</strong> bölümünü açın, <strong>App secret</strong> değerini gösterin ve kopyalayın. Harnesst bunu webhook isteklerinin Meta’dan geldiğini doğrulamak için kullanır.",
+				"p2": "Uygulama gizli anahtarını ve erişim token’ını gizli tutun. İkisi de şifreli olarak saklanır ve API tarafından asla döndürülmez."
+			},
+			"test": {
+				"title": "Kaydedin ve test edin",
+				"p1": "Yapılandırma formuna dönün ve erişim token’ını, uygulama gizli anahtarını, işletme hesabı kimliğini ve telefon numarası kimliğini girin.",
+				"p2": "Bağlantıyı etkinleştirin, kaydedin, ardından bağlı numaraya bir WhatsApp mesajı gönderin. Ajan 24 saatlik müşteri hizmetleri penceresi dışında bir sohbet başlattığında Meta onaylanmış bir şablon gerektirebilir."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Meta Cloud API’yi bağlayın",
+				"configured": "WhatsApp bağlantısı",
+				"new": "WhatsApp yan kanalı ekle"
+			},
+			"descriptions": {
+				"guide": "Bu ajana özel bir Meta uygulaması ve telefon numarası verin.",
+				"configured": "Bağlı: {name}.",
+				"fallback": "bir WhatsApp numarası",
+				"new": "WhatsApp Cloud API üzerinden mesaj alın ve yanıtlayın."
+			},
+			"setup": {
+				"review": "Meta kurulumunu gözden geçir",
+				"start": "Meta Cloud API’yi kur",
+				"description": "Uygulamayı oluşturun, bir numara bağlayın ve webhook’unu yapılandırın."
+			},
+			"credentials": {
+				"title": "Meta kimlik bilgilerini ekleyin",
+				"description": "Bu uygulamanın tanımlayıcılarını ve kalıcı kimlik bilgilerini kullanın.",
+				"businessAccountId": "İşletme hesabı kimliği",
+				"phoneNumberId": "Telefon numarası kimliği",
+				"accessToken": "Erişim token’ı",
+				"accessTokenPlaceholder": "Kalıcı erişim token’ı",
+				"appSecret": "Uygulama gizli anahtarı",
+				"appSecretPlaceholder": "Meta uygulama gizli anahtarı",
+				"verifiedIdentity": "Doğrulanmış kimlik: <value>{identity}</value>"
+			},
+			"discoveryTitle": "WhatsApp’ta araç keşfi",
+			"accept": "WhatsApp isteklerini kabul et",
+			"typing": {
+				"title": "Yazıyor göstergesini göster",
+				"description": "Ajan yanıtını hazırlarken etkinlik gösterir."
+			},
+			"calloutsDescription": "Ajan araç kullanırken kısa güncellemeler gönderir."
+		}
+	}
+}

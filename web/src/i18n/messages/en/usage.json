@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Week of {date}",
+		"range": "{start} to {end}"
+	},
+	"channels": {
+		"web": "Web chat",
+		"schedule": "Scheduled triggers",
+		"webhook": "Webhook triggers",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Deleted triggers"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Last 7 days",
+			"last30Days": "Last 30 days",
+			"last90Days": "Last 90 days",
+			"thisMonth": "This month",
+			"lastMonth": "Last month",
+			"thisYear": "This year",
+			"allTime": "All time"
+		},
+		"summary": "{range} / {count, plural, one {# day} other {# days}}",
+		"pickEnd": "Pick an end date",
+		"pickStart": "Pick a start date"
+	},
+	"granularity": {
+		"day": "Daily",
+		"week": "Weekly",
+		"month": "Monthly"
+	},
+	"chart": {
+		"average": "Avg {value}",
+		"inProgress": "In progress",
+		"timesAverage": "{ratio, number}x average",
+		"shareOfAverage": "{share, number, percent} of average"
+	},
+	"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# model call} other {# model calls}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Channels} agent {Agents} project {Projects} trigger {Triggers} user {Users} model {Models} vendor {Vendors} workspace {Workspaces} mcp {MCP servers} skill {Skills} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Channel} agent {Agent} project {Project} trigger {Trigger} user {User} model {Model} vendor {Vendor} workspace {Workspace} mcp {MCP server} skill {Skill} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Where the spend goes",
+		"byToolHint": "Each model call's cost is split evenly between the tools it called.",
+		"selectHint": "Select a row to focus the whole page on it.",
+		"rankedHint": "Ranked by cost over the selected period.",
+		"emptyTriggers": "No trigger ran a model in this period.",
+		"empty": "Nothing to break down in this period.",
+		"columns": {
+			"share": "Share of spend",
+			"tokens": "Tokens",
+			"toolCalls": "Tool calls",
+			"modelCalls": "Model calls",
+			"calls": "Calls",
+			"cost": "Cost",
+			"change": "Change"
+		},
+		"notPriced": "Not priced",
+		"new": "New",
+		"showFewer": "Show fewer",
+		"showAll": "Show all {count}"
+	},
+	"rising": {
+		"title": "Biggest increases",
+		"comparedWith": "Compared with the previous {days, plural, one {day} other {# days}}.",
+		"empty": "No agent, trigger, project or user stands out against the previous period.",
+		"detail": "{dimension, select, agent {Agent} trigger {Trigger} project {Project} user {User} other {{dimension}}} / {previous} then {current}"
+	},
+	"filter": {
+		"button": "Filter",
+		"searchLabel": "Search projects, vendors, models, users, agents and triggers",
+		"searchPlaceholder": "Project, vendor, model, user…",
+		"searching": "Searching…",
+		"failed": "Search could not be loaded.",
+		"noMatch": "Nothing with usage matches.",
+		"noUsage": "No usage recorded yet."
+	},
+	"kpis": {
+		"spend": "Spend",
+		"previousSpend": "<money></money> over the previous {days, plural, one {day} other {# days}}",
+		"perDay": "{amount} per day on average",
+		"tokens": "Tokens",
+		"modelCalls": "Model calls",
+		"perCall": "{amount} and {tokens} tokens per call",
+		"unpricedCalls": "{count, plural, one {# call on a model without a price} other {# calls on models without a price}}",
+		"noCalls": "No model calls in this period",
+		"dailyAverage": "Daily average",
+		"setBudget": "Set a monthly budget",
+		"overDays": "Over {count, plural, one {# day} other {# days}}",
+		"monthlyBudget": "Monthly budget",
+		"overBudget": "Over budget",
+		"onTrackToExceed": "On track to exceed",
+		"onTrack": "On track",
+		"ofBudget": "of {amount}",
+		"used": "{percent} used",
+		"projected": "Projected {amount}"
+	},
+	"settings": {
+		"loadFailed": "Failed to load usage settings.",
+		"saved": "Usage settings saved",
+		"saveFailed": "Failed to save usage settings.",
+		"title": "Usage settings",
+		"description": "Model prices are in US dollars. Costs are shown in the workspace currency with the rate below, and compared with the monthly budget.",
+		"currency": "Currency",
+		"rate": "1 USD in {currency}",
+		"budget": "Monthly budget ({currency})",
+		"noBudget": "No budget",
+		"budgetHint": "The usage page warns when this month is on track to exceed it. Leave empty for no budget."
+	},
+	"scopes": {
+		"personal": "My usage",
+		"workspace": "Workspace",
+		"instance": "All workspaces"
+	},
+	"page": {
+		"loadFailed": "Failed to load usage.",
+		"title": "Usage",
+		"introPersonal": "Tokens and estimated cost of your model calls, from chats, triggers and integrations.",
+		"intro": "Tokens and estimated cost of every model call, by channel, agent, project and trigger. Spot what really consumes and keep the budget in check.",
+		"currencyAndBudget": "Currency and budget",
+		"scope": "Scope",
+		"interval": "Interval",
+		"clearAll": "Clear all",
+		"backfilling": "Importing usage from past conversations. Totals before tracking started may still grow.",
+		"spendOverTime": "Spend over time",
+		"tokensOverTime": "Tokens over time",
+		"chartMetric": "Chart metric",
+		"metricCost": "Cost",
+		"metricTokens": "Tokens",
+		"emptyTitle": "No model calls in this period",
+		"emptyDescription": "Usage appears here as soon as an agent answers in a chat, a trigger runs or someone talks to it from Slack.",
+		"footnote": {
+			"costs": "Costs are estimates from catalog model prices.",
+			"costsConverted": "Costs are estimates from catalog model prices, converted at 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Calls on models without a catalog price count their tokens but not their cost.",
+			"trackingStarted": "Usage has been recorded live since {date}; earlier usage was rebuilt from conversation history."
+		},
+		"unknownFilter": "{dimension, select, agent {Unknown agent} project {Unknown project} trigger {Unknown trigger} user {Unknown user} channel {Unknown channel} model {Unknown model} vendor {Unknown vendor} other {Unknown}}",
+		"activeFilter": "{dimension, select, agent {Agent} project {Project} trigger {Trigger} user {User} channel {Channel} model {Model} vendor {Vendor} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Remove agent filter} project {Remove project filter} trigger {Remove trigger filter} user {Remove user filter} channel {Remove channel filter} model {Remove model filter} vendor {Remove vendor filter} other {Remove filter}}",
+		"chartHintCost": "{granularity, select, day {Daily totals.} week {Weekly totals.} other {Monthly totals.}} Bars are split by channel; dots mark periods above twice the average.",
+		"chartHintTokens": "{granularity, select, day {Daily totals.} week {Weekly totals.} other {Monthly totals.}} Dots mark periods above twice the average."
+	},
+	"topSpenders": {
+		"title": "Top consumers",
+		"description": "Agents, triggers and projects with the highest spend.",
+		"empty": "No spend recorded yet.",
+		"detail": "{dimension, select, agent {Agent} trigger {Trigger} project {Project} other {{dimension}}} / {share} of spend"
+	},
+	"badge": {
+		"atLeast": "At least: some calls used a model without a catalog price",
+		"tokenSegments": {
+			"input": "Input",
+			"cacheRead": "Cached",
+			"cacheCreation": "Cache write",
+			"output": "Output"
+		},
+		"splitPeriods": {
+			"month": "Month",
+			"year": "Year",
+			"allTime": "All time"
+		},
+		"spendByVendor": "Spend by vendor",
+		"model": "Model",
+		"noCalls": "No model calls in this period.",
+		"topModels": "Top {shown} of {count} models",
+		"byModel": "By model",
+		"lastMonth": "Last month",
+		"thisYear": "This year",
+		"allTime": "All time",
+		"yourUsage": "Your usage",
+		"workspace": "Workspace",
+		"thisMonth": "This month",
+		"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# model call} other {# model calls}}",
+		"onPace": "On pace for {amount} this month",
+		"tokens": "{tokens} tokens",
+		"unpriced": "{unpriced} of {count, plural, one {# call} other {# calls}} used a model without a catalog price; their tokens are counted but not their cost.",
+		"viewOverTime": "View usage over time",
+		"noUsage": "No usage yet",
+		"perMonthShort": "/mo",
+		"thisMonthSuffix": "this month",
+		"ariaLabel": "{title}: usage and cost"
+	}
+}

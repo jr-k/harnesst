@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Общий диалог",
+	"unavailableTitle": "Диалог недоступен",
+	"unavailableDescription": "Ссылка недействительна, или публикация удалена.",
+	"published": "Опубликовано {date}",
+	"memoriesOn": "Память включена",
+	"memoriesOff": "Память отключена",
+	"activitySummary": "{messages, plural, one {# сообщение} few {# сообщения} many {# сообщений} other {# сообщения}} и {tools, plural, one {# вызов инструмента} few {# вызова инструментов} many {# вызовов инструментов} other {# вызова инструментов}}",
+	"messageCount": "{count, plural, one {# сообщение} few {# сообщения} many {# сообщений} other {# сообщения}}",
+	"callCount": "/ {count, plural, one {# вызов} few {# вызова} many {# вызовов} other {# вызова}}",
+	"readOnly": "Только чтение",
+	"reasoning": "Рассуждения",
+	"promptSent": "Запрос отправлен: {date}",
+	"responseTime": "Время ответа: {duration}",
+	"codeExecution": "Выполнение кода",
+	"webSearch": "Поиск в интернете",
+	"imageUnavailable": "Это общее изображение недоступно.",
+	"downloadFile": "Скачать {filename}",
+	"fileSizeUnavailable": "{size} / Недоступен",
+	"units": {
+		"bytes": "{size} Б",
+		"kilobytes": "{size} КБ",
+		"megabytes": "{size} МБ"
+	},
+	"toolCall": {
+		"completed": "Выполнен",
+		"failed": "Ошибка",
+		"incomplete": "Не завершён",
+		"truncated": "Показан фрагмент. Исходный результат содержит {count, plural, one {# символ} few {# символа} many {# символов} other {# символа}}."
+	},
+	"activity": {
+		"title": "Активность в диалоге",
+		"yourMessages": "Ваши сообщения",
+		"assistantMessages": "Сообщения ассистента",
+		"completedToolCalls": "Выполненные вызовы инструментов",
+		"failedToolCalls": "Вызовы инструментов с ошибкой",
+		"incompleteToolCalls": "Незавершённые вызовы инструментов",
+		"explanation": "Вызов инструмента означает одно действие, запрошенное у MCP-сервера или песочницы."
+	},
+	"cost": {
+		"unavailable": "Стоимость недоступна",
+		"details": "Подробности стоимости",
+		"modelCalls": "Вызовы модели",
+		"tokens": "Токены",
+		"cost": "Стоимость",
+		"total": "Итого",
+		"knownSubtotal": "Известный промежуточный итог",
+		"input": "Вход",
+		"cachedInput": "Вход из кеша",
+		"cacheWrite": "Запись в кеш",
+		"output": "Выход",
+		"incompleteSubtotal": "{unpriced} из {total, plural, one {# вызова модели} few {# вызовов модели} many {# вызовов модели} other {# вызова модели}} не имеют цены или данных об использовании. Этот промежуточный итог учитывает только оценённые вызовы.",
+		"incompleteTotal": "Для {unpriced} из {total, plural, one {# вызова модели} few {# вызовов модели} many {# вызовов модели} other {# вызова модели}} не сохранились цена или данные об использовании."
+	}
+}

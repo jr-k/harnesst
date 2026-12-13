@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, PanelLeft } from "lucide-react";
 
 import {
@@ -52,6 +53,9 @@ function TitleBarButton({
  * chat). The chat actions sit below it, in the chat header.
  */
 export function AppTitleBar() {
+	const tPageTitles = useTranslations("layout.pageTitles");
+	const t = useTranslations("layout.titleBar");
+	const tc = useTranslations("common");
 	const pathname = usePathname();
 	const router = useRouter();
 	const { open, isMobile, toggleSidebar } = useSidebar();
@@ -60,7 +64,8 @@ export function AppTitleBar() {
 	const isChat = CHAT_ROUTE.test(pathname);
 	const hasPanel = showsThreadPanel(pathname);
 	const panelOpen = hasPanel && open;
-	const title = isChat ? null : pageTitle(pathname);
+	const titleKey = isChat ? null : pageTitle(pathname);
+	const title = titleKey ? tPageTitles(titleKey) : null;
 
 	return (
 		<header className="hidden h-11 shrink-0 items-center gap-2 pr-2 md:flex">
@@ -71,7 +76,7 @@ export function AppTitleBar() {
 				)}
 			>
 				<TitleBarButton
-					label="Back"
+					label={tc("back")}
 					onClick={() => {
 						router.back();
 					}}
@@ -79,7 +84,7 @@ export function AppTitleBar() {
 					<ArrowLeft className="size-4" />
 				</TitleBarButton>
 				<TitleBarButton
-					label="Forward"
+					label={t("forward")}
 					onClick={() => {
 						router.forward();
 					}}
@@ -88,7 +93,7 @@ export function AppTitleBar() {
 				</TitleBarButton>
 				{hasPanel && (
 					<TitleBarButton
-						label={open ? "Hide conversations" : "Show conversations"}
+						label={open ? t("hideConversations") : t("showConversations")}
 						onClick={toggleSidebar}
 						className={panelOpen ? "ml-auto" : "ml-1"}
 					>

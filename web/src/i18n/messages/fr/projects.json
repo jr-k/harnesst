@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projet indisponible",
+		"description": "Ce projet a été supprimé, appartient à un autre espace de travail ou n’est plus partagé avec vous.",
+		"returnToWorkspace": "Retour à l’espace de travail"
+	},
+	"error": {
+		"title": "Impossible de charger le projet",
+		"description": "Réessayez de le charger. Si le problème persiste, revenez à l’espace de travail.",
+		"returnToWorkspace": "Retour à l’espace de travail"
+	},
+	"panelActions": {
+		"unsavedChanges": "Modifications non enregistrées",
+		"discard": "Abandonner"
+	},
+	"markdown": {
+		"imageOmitted": "[Image omise]",
+		"preview": "Aperçu",
+		"edit": "Modifier",
+		"source": "Source",
+		"emptyEditable": "{label} Double-cliquez pour le modifier."
+	},
+	"folderDialog": {
+		"saveFailed": "Impossible d’enregistrer le dossier.",
+		"moveTitle": "Renommer ou déplacer le dossier",
+		"createTitle": "Nouveau dossier de contexte",
+		"moveDescription": "Ses fichiers et sous-dossiers le suivent. Utilisez / pour le déplacer dans un autre dossier.",
+		"createDescription": "Utilisez / pour imbriquer des dossiers, par exemple specs/backend.",
+		"pathLabel": "Chemin du dossier",
+		"moveSubmit": "Déplacer le dossier",
+		"createSubmit": "Créer le dossier"
+	},
+	"list": {
+		"title": "Projets",
+		"intro": "Conversations, déclencheurs et contexte partagé regroupés par projet. Faites glisser un projet pour changer sa place dans votre liste et dans la barre latérale.",
+		"searchPlaceholder": "Rechercher des projets…",
+		"newProject": "Nouveau projet",
+		"createProject": "Créer un projet",
+		"editProject": "Modifier le projet",
+		"deleteProject": "Supprimer le projet",
+		"deleteFailed": "Impossible de supprimer le projet.",
+		"deleteConfirm": {
+			"title": "Supprimer {name} ?",
+			"description": "Les conversations et les déclencheurs seront détachés de ce projet. Cette action est irréversible."
+		},
+		"empty": {
+			"title": "Aucun projet pour l’instant",
+			"description": "Un projet rassemble les conversations, déclencheurs et fichiers de contexte liés."
+		},
+		"noMatch": "Aucun projet ne correspond à cette recherche.",
+		"counts": "{conversations, plural, one {# conversation} other {# conversations}}",
+		"countsWithTriggers": "{conversations, plural, one {# conversation} other {# conversations}} / {triggers, plural, one {# déclencheur} other {# déclencheurs}}",
+		"visibility": {
+			"personal": "Personnel",
+			"teams": "Équipes",
+			"workspace": "Espace de travail"
+		},
+		"moreOptions": "Plus d’options pour {name}"
+	},
+	"dnd": {
+		"moveFailed": "Impossible de déplacer cet élément."
+	},
+	"sidePanel": {
+		"loadFailed": "Impossible de charger ce projet.",
+		"noFiles": "Ce projet n’a pas encore de fichiers de contexte.",
+		"searchPlaceholder": "Rechercher des fichiers",
+		"searchLabel": "Rechercher des fichiers de contexte",
+		"noMatch": "Aucun fichier ne correspond à cette recherche.",
+		"contextTitle": "Contexte",
+		"instructionsTitle": "Instructions",
+		"unavailable": "Indisponible",
+		"loading": "Chargement",
+		"contextMeta": "{name} / {count, plural, one {# fichier} other {# fichiers}}",
+		"discardConfirm": {
+			"title": "Abandonner vos modifications ?",
+			"description": "Les instructions du projet contiennent des modifications non enregistrées.",
+			"confirm": "Abandonner"
+		},
+		"openInProject": "Ouvrir dans le projet"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Liste de tâches",
+		"table": "Tableau"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} terminées",
+		"rowCount": "{count, plural, one {# ligne} other {# lignes}}",
+		"loadFailed": "Impossible de charger ce fichier.",
+		"contextFile": "Fichier de contexte",
+		"unavailable": "Indisponible",
+		"loading": "Chargement",
+		"openInProject": "Ouvrir dans le projet",
+		"empty": "Ce fichier est vide."
+	},
+	"instructions": {
+		"saved": "Prompt système enregistré.",
+		"conflict": "Le projet a été modifié ailleurs. Consultez la dernière version avant d’abandonner votre brouillon.",
+		"reloadFailed": "Impossible de charger la dernière version du projet.",
+		"saveFailed": "Impossible d’enregistrer le prompt système.",
+		"title": "Instructions du projet",
+		"description": "Appliquées à chaque conversation et chaque déclencheur de ce projet, en plus des instructions de chaque agent.",
+		"changedElsewhere": "Le prompt système a été modifié ailleurs. Votre brouillon est conservé.",
+		"discardAndReload": "Abandonner le brouillon et recharger",
+		"empty": "Aucune instruction pour l’instant.",
+		"placeholder": "Décrivez le projet, ses objectifs, ses contraintes et ses conventions de travail.",
+		"stats": "Markdown / {count, plural, one {# caractère} other {# caractères}} /",
+		"saveHint": "Appuyez sur <key>⌘</key> <key>S</key> pour enregistrer",
+		"readOnly": "Vous avez un accès en lecture seule à ce projet."
+	},
+	"tabs": {
+		"explorer": "Explorateur",
+		"instructions": "Instructions",
+		"context": "Contexte",
+		"unsavedChanges": "Modifications non enregistrées"
+	},
+	"dateEditor": {
+		"pickLabel": "Choisir une date pour {label}",
+		"typeLabel": "Saisir une date pour {label}",
+		"placeholder": "AAAA-MM-JJ ou JJ/MM/AAAA",
+		"invalid": "Ce n’est pas une date.",
+		"previousMonth": "Mois précédent",
+		"nextMonth": "Mois suivant",
+		"today": "Aujourd’hui"
+	},
+	"columnTypes": {
+		"text": "Texte",
+		"number": "Nombre",
+		"percent": "Pourcentage",
+		"date": "Date",
+		"checkbox": "Case à cocher",
+		"url": "Lien",
+		"relation": "Relation",
+		"markdownRef": "Référence Markdown",
+		"todoListRef": "Référence de liste de tâches",
+		"todoItemRef": "Référence de tâche"
+	},
+	"tableErrors": {
+		"cellTooLong": "Une cellule peut contenir au maximum {max, number} caractères",
+		"tooManyLinks": "Une cellule de référence peut lier au maximum {max, number} éléments",
+		"invalidValue": "« {value} » n’est pas valide dans la colonne « {column} » ({type})",
+		"onlyRelationLinks": "Seule une colonne de relation peut être liée à un tableau, pas « {column} »",
+		"relationNeedsTarget": "La colonne de relation « {column} » a besoin du tableau auquel elle est liée",
+		"columnNameRequired": "Une colonne doit avoir un nom",
+		"columnNameTooLong": "Un nom de colonne peut contenir au maximum {max, number} caractères",
+		"columnNameTaken": "Une colonne s’appelle déjà « {name} »",
+		"columnNotFound": "Colonne « {column} » introuvable",
+		"rowNotFound": "Ligne « {row} » introuvable",
+		"tooManyColumns": "Un tableau peut contenir au maximum {max, number} colonnes",
+		"columnIdTaken": "L’identifiant de colonne {id} est déjà utilisé",
+		"cannotRetarget": "La colonne « {column} » ne peut pas être liée à ce tableau : « {value} » ne convient pas",
+		"cannotConvert": "La colonne « {column} » ne peut pas passer au type {type} : « {value} » ne convient pas",
+		"tooManyRows": "Un tableau peut contenir au maximum {max, number} lignes"
+	},
+	"table": {
+		"editCell": "Modifier {column}",
+		"openLinkHint": "{url} (Cmd ou Ctrl + clic pour ouvrir)",
+		"missingTable": "un tableau manquant",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Supprimer cette ligne ?} other {Supprimer # lignes ?}}",
+			"description": "Leurs cellules seront retirées du tableau."
+		},
+		"deleteRows": "{count, plural, one {Supprimer la ligne} other {Supprimer # lignes}}",
+		"deleteColumnConfirm": {
+			"title": "Supprimer la colonne {column} ?",
+			"description": "{count, plural, one {Sa # cellule remplie sera supprimée.} other {Ses # cellules remplies seront supprimées.}}"
+		},
+		"deleteColumn": "Supprimer la colonne",
+		"sortAscending": "Trier par ordre croissant",
+		"sortDescending": "Trier par ordre décroissant",
+		"clearSort": "Retirer le tri",
+		"editFilter": "Modifier le filtre",
+		"filter": "Filtrer",
+		"clearFilter": "Retirer le filtre",
+		"insertColumnLeft": "Insérer une colonne à gauche",
+		"insertColumnRight": "Insérer une colonne à droite",
+		"moveLeft": "Déplacer à gauche",
+		"moveRight": "Déplacer à droite",
+		"type": "Type",
+		"relationToTable": "Relation vers un tableau",
+		"thisTable": "{path} (ce tableau)",
+		"noTables": "Aucun tableau dans ce projet pour l’instant",
+		"deleteAboveConfirm": "{count, plural, one {Supprimer la ligne au-dessus ?} other {Supprimer les # lignes au-dessus ?}}",
+		"deleteBelowConfirm": "{count, plural, one {Supprimer la ligne en dessous ?} other {Supprimer les # lignes en dessous ?}}",
+		"insertRowAbove": "Insérer une ligne au-dessus",
+		"insertRowBelow": "Insérer une ligne en dessous",
+		"moveUp": "Monter",
+		"moveDown": "Descendre",
+		"deleteRowsAbove": "{count, plural, one {Supprimer la ligne au-dessus} other {Supprimer les # lignes au-dessus}}",
+		"deleteRowsBelow": "{count, plural, one {Supprimer la ligne en dessous} other {Supprimer les # lignes en dessous}}",
+		"empty": {
+			"title": "Aucune colonne pour l’instant",
+			"description": "Ajoutez une colonne, collez des cellules depuis un tableur ou laissez l’agent remplir ce tableau avec les outils du projet."
+		},
+		"addColumn": "Ajouter une colonne",
+		"gridLabel": "Tableau",
+		"uncheckAllRows": "Décocher toutes les lignes",
+		"checkAllRows": "Cocher toutes les lignes",
+		"columnName": "Nom de la colonne",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relation vers {target})",
+		"relationColumnNoTarget": "{column} (relation : choisissez son tableau dans le menu de la colonne)",
+		"filtered": "Filtrée",
+		"sortedAscendingLabel": "Trié par {column} en ordre croissant, trier en ordre décroissant",
+		"sortedDescendingLabel": "Trié par {column} en ordre décroissant, retirer le tri",
+		"sortedAscendingHint": "Tri croissant. Cliquez pour trier en ordre décroissant",
+		"sortedDescendingHint": "Tri décroissant. Cliquez pour retirer le tri",
+		"columnActions": "Actions de la colonne {column}",
+		"clearFilters": "Retirer les filtres",
+		"filterColumn": "Filtrer {column}",
+		"checked": "Cochées",
+		"unchecked": "Non cochées",
+		"checkRow": "Cocher la ligne {row}",
+		"selectRow": "Sélectionner la ligne {row}",
+		"rowActions": "Actions de la ligne {row}",
+		"newRow": "Nouvelle ligne",
+		"noRows": "Aucune ligne pour l’instant.",
+		"noMatch": "Aucune ligne ne correspond à ces filtres.",
+		"checkedRows": "Lignes cochées",
+		"rowsChecked": "{count, plural, one {# ligne cochée} other {# lignes cochées}}",
+		"uncheck": "Décocher"
+	},
+	"relations": {
+		"searchMarkdown": "Rechercher des fichiers Markdown",
+		"searchTodoLists": "Rechercher des listes de tâches",
+		"searchTodoItems": "Rechercher des tâches",
+		"searchAll": "Rechercher des fichiers, tâches et lignes",
+		"searchRowsOf": "Rechercher des lignes de {table}",
+		"searchRows": "Rechercher des lignes",
+		"loading": "Chargement",
+		"missing": "Cet élément n’existe plus",
+		"remove": "Retirer {label}",
+		"removeLink": "Retirer le lien",
+		"linkTo": "Lier à {column}",
+		"searchFailed": "La recherche a échoué.",
+		"searching": "Recherche",
+		"noMatch": "Aucun résultat."
+	},
+	"todos": {
+		"comment": "Commentaire",
+		"commentPlaceholder": "Ajouter un commentaire (Entrée pour enregistrer, Échap pour ignorer)",
+		"reorderHint": "Faites glisser pour réorganiser. Utilisez Flèche haut ou Flèche bas depuis cette poignée.",
+		"reorder": "Réorganiser {text}",
+		"complete": "Terminer {text}",
+		"reopenItem": "Rouvrir {text}",
+		"todoText": "Texte de la tâche",
+		"edit": "Modifier",
+		"abandoned": "Abandonnée",
+		"editComment": "Modifier le commentaire",
+		"commentOn": "Commenter {text}",
+		"addComment": "Ajouter un commentaire",
+		"abandonItem": "Abandonner {text}",
+		"reopen": "Rouvrir",
+		"abandonHint": "Abandonner : notée, mais ne sera pas faite",
+		"deleteItem": "Supprimer {text}",
+		"abandonedAt": "Abandonnée le {date}",
+		"doneAt": "Terminée le {date}",
+		"progress": "{done}/{total} terminées",
+		"progressWithAbandoned": "{done}/{total} terminées / {abandoned} abandonnées",
+		"newTodo": "Nouvelle tâche",
+		"newTodoPlaceholder": "Ajoutez une tâche et appuyez sur Entrée",
+		"addTodo": "Ajouter la tâche",
+		"nothingLeft": "Plus rien à faire.",
+		"closedSection": "Terminées et abandonnées",
+		"empty": {
+			"title": "Aucune tâche pour l’instant",
+			"description": "Ajoutez des éléments ici ou laissez l’agent remplir cette liste avec les outils du projet."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Plus d’options pour {name}",
+			"newFile": "Nouveau fichier",
+			"newTodoList": "Nouvelle liste de tâches",
+			"newTable": "Nouveau tableau",
+			"newSubfolder": "Nouveau sous-dossier",
+			"renameOrMove": "Renommer ou déplacer",
+			"changeColor": "Changer la couleur",
+			"deleteFolder": "Supprimer le dossier",
+			"label": "Fichiers de contexte"
+		},
+		"kindFilters": {
+			"all": "Tous les fichiers",
+			"markdown": "Fichiers Markdown",
+			"todo": "Listes de tâches",
+			"table": "Tableaux"
+		},
+		"loadFailed": "Impossible de charger le fichier de contexte.",
+		"discardConfirm": {
+			"title": "Abandonner les modifications du fichier de contexte ?",
+			"description": "Vos modifications non enregistrées de ce fichier de contexte seront perdues.",
+			"confirm": "Abandonner les modifications",
+			"cancel": "Continuer l’édition"
+		},
+		"saved": "Fichier de contexte enregistré.",
+		"created": "Fichier de contexte créé.",
+		"saveConflict": "Ce fichier a été modifié ailleurs. Votre brouillon est conservé jusqu’à ce que vous choisissiez quoi faire.",
+		"reloadFailed": "Impossible de charger la dernière version du fichier de contexte.",
+		"saveFailed": "Impossible d’enregistrer le fichier de contexte.",
+		"deleteFileConfirm": {
+			"title": "Supprimer {path} ?",
+			"description": "Ce fichier de contexte sera définitivement supprimé."
+		},
+		"deleteFile": "Supprimer le fichier",
+		"deleted": "Fichier de contexte supprimé.",
+		"deleteConflict": "Ce fichier a été modifié ailleurs. Consultez la dernière version avant de le supprimer.",
+		"deleteFailed": "Impossible de supprimer le fichier de contexte.",
+		"todoErrors": {
+			"add": "Impossible d’ajouter la tâche.",
+			"update": "Impossible de mettre à jour la tâche.",
+			"comment": "Impossible d’enregistrer le commentaire.",
+			"move": "Impossible de déplacer la tâche.",
+			"delete": "Impossible de supprimer la tâche."
+		},
+		"tableUpdateFailed": "Impossible de mettre à jour le tableau.",
+		"deleteFolderConfirm": {
+			"title": "Supprimer {name} ?",
+			"filesAndFolders": "Cette action supprime définitivement {files, plural, one {# fichier} other {# fichiers}} et {folders, plural, one {# sous-dossier} other {# sous-dossiers}} qu’il contient. Cette action est irréversible.",
+			"files": "Cette action supprime définitivement {files, plural, one {# fichier} other {# fichiers}} qu’il contient. Cette action est irréversible.",
+			"folders": "Cette action supprime définitivement {folders, plural, one {# sous-dossier} other {# sous-dossiers}} qu’il contient. Cette action est irréversible.",
+			"empty": "Ce dossier vide sera supprimé."
+		},
+		"folderDeleted": "{name} a été supprimé.",
+		"folderDeleteFailed": "Impossible de supprimer le dossier.",
+		"saveBeforeMove": "Enregistrez ou abandonnez vos modifications avant de déplacer ce fichier.",
+		"fileMoveFailed": "Impossible de déplacer le fichier.",
+		"folderMoveFailed": "Impossible de déplacer le dossier.",
+		"refreshFailed": "Impossible d’actualiser le contexte du projet.",
+		"collapseAllFolders": "Replier tous les dossiers",
+		"expandAllFolders": "Déplier tous les dossiers",
+		"collapseAll": "Tout replier",
+		"expandAll": "Tout déplier",
+		"refresh": "Actualiser le contexte",
+		"newItem": "Nouvel élément de contexte",
+		"newFolder": "Nouveau dossier",
+		"files": "Fichiers",
+		"searchPlaceholder": "Rechercher des fichiers",
+		"searchLabel": "Rechercher des fichiers de contexte",
+		"clearSearch": "Effacer la recherche",
+		"filterByType": "Filtrer par type : {kind}",
+		"showing": "{kind, select, markdown {Fichiers Markdown affichés} todo {Listes de tâches affichées} table {Tableaux affichés} other {Tous les fichiers affichés}}",
+		"show": "Afficher",
+		"noFiles": "Aucun fichier de contexte",
+		"noMatch": "Aucun fichier correspondant",
+		"clearFilters": "Retirer les filtres",
+		"folderColorFailed": "Impossible d’enregistrer la couleur du dossier.",
+		"rowCount": "{count, plural, one {# ligne} other {# lignes}}",
+		"columnCount": "{count, plural, one {# colonne} other {# colonnes}}",
+		"revision": "révision {revision}",
+		"resize": "Redimensionner les fichiers de contexte",
+		"remoteChanged": "Ce fichier a été modifié ailleurs. Votre brouillon est conservé.",
+		"remoteDeleted": "Ce fichier a été supprimé ailleurs. Votre brouillon est conservé.",
+		"discardAndReload": "Abandonner le brouillon et recharger",
+		"discardDraft": "Abandonner le brouillon",
+		"keepAsNew": "Conserver comme nouveau fichier",
+		"pathLabel": "Chemin du fichier de contexte",
+		"pathPlaceholder": "dossier/contexte.md",
+		"emptyFile": "Ce fichier est vide.",
+		"contentLabel": "Contenu du fichier de contexte",
+		"contentPlaceholder": "# Contexte du projet",
+		"emptyTitle": "Aucun contexte pour l’instant",
+		"selectTitle": "Sélectionnez un fichier de contexte",
+		"emptyDescription": "Les fichiers Markdown, listes de tâches et tableaux donnent à l’agent une connaissance durable du projet.",
+		"drawerDescription": "Fichiers Markdown, listes de tâches et tableaux partagés avec l’agent.",
+		"contextFile": "Fichier de contexte"
+	},
+	"detail": {
+		"untitledConversation": "Conversation sans titre",
+		"identity": {
+			"nameSaveFailed": "Impossible d’enregistrer le nom du projet.",
+			"iconSaveFailed": "Impossible d’enregistrer l’icône du projet.",
+			"changeEmoji": "Changer l’emoji du projet",
+			"useFolderIcon": "Utiliser l’icône de dossier",
+			"name": "Nom du projet",
+			"saving": "Enregistrement de l’identité du projet"
+		},
+		"description": {
+			"saveFailed": "Impossible d’enregistrer la description du projet.",
+			"fallback": "Dossiers, conversations et déclencheurs à la racine de ce projet",
+			"label": "Description du projet",
+			"placeholder": "Ajouter une description du projet",
+			"saving": "Enregistrement de la description du projet"
+		},
+		"view": {
+			"directory": "Vue répertoire",
+			"split": "Vue arborescence"
+		},
+		"moreOptions": "Plus d’options pour {name}",
+		"menu": {
+			"newFolder": "Nouveau dossier",
+			"renameOrMove": "Renommer ou déplacer",
+			"changeColor": "Changer la couleur",
+			"emptyFolder": "Vider le dossier",
+			"deleteFolder": "Supprimer le dossier",
+			"markRead": "Marquer comme lue",
+			"markUnread": "Marquer comme non lue",
+			"markComplete": "Marquer comme terminée",
+			"reopen": "Rouvrir",
+			"moveConversation": "Déplacer ou détacher la conversation",
+			"rename": "Renommer",
+			"deleteConversation": "Supprimer la conversation",
+			"moveTrigger": "Déplacer ou détacher le déclencheur"
+		},
+		"select": "Sélectionner {title}",
+		"triggerActive": "Actif",
+		"triggerPaused": "En pause",
+		"collapse": "Replier {name}",
+		"expand": "Déplier {name}",
+		"treeLabel": "Contenu du projet",
+		"noAgent": "Créez un agent ou demandez-en l’accès d’abord.",
+		"deleteFolderConfirm": {
+			"title": "Supprimer {name} ?",
+			"description": "Ses conversations, déclencheurs et sous-dossiers remonteront d’un niveau."
+		},
+		"folderDeleteFailed": "Impossible de supprimer le dossier.",
+		"counts": {
+			"conversations": "{count, plural, one {# conversation} other {# conversations}}",
+			"triggers": "{count, plural, one {# déclencheur} other {# déclencheurs}}",
+			"folders": "{count, plural, one {# dossier} other {# dossiers}}"
+		},
+		"alreadyEmpty": "{name} est déjà vide.",
+		"emptyFolderConfirm": {
+			"title": "Vider {name} ?",
+			"description": "Cette action supprime définitivement {summary} qu’il contient, y compris tout le contenu des sous-dossiers. Le dossier lui-même est conservé. Cette action est irréversible."
+		},
+		"folderEmptied": "{name} a été vidé.",
+		"folderEmptyFailed": "Impossible de vider le dossier.",
+		"deleteProjectConfirm": {
+			"title": "Supprimer {name} ?",
+			"description": "Les conversations et les déclencheurs seront détachés de ce projet. Cette action est irréversible."
+		},
+		"deleteProject": "Supprimer le projet",
+		"projectDeleteFailed": "Impossible de supprimer le projet.",
+		"conversationUpdateFailed": "Impossible de mettre à jour la conversation.",
+		"unknownAgent": "Agent inconnu",
+		"completed": "Terminée",
+		"folderColorFailed": "Impossible d’enregistrer la couleur du dossier.",
+		"bulkOptions": "Actions groupées",
+		"bulkOptionsLabel": "{count, plural, one {Actions groupées pour # conversation sélectionnée} other {Actions groupées pour # conversations sélectionnées}}",
+		"empty": {
+			"searchTitle": "Aucune ressource trouvée dans le projet",
+			"folderTitle": "Ce dossier est vide",
+			"projectTitle": "Rien dans ce projet pour l’instant",
+			"searchDescription": "Essayez un autre nom de dossier, de conversation ou de déclencheur.",
+			"description": "Démarrez une conversation ou créez un dossier pour organiser le travail du projet."
+		},
+		"newConversation": "Nouvelle conversation",
+		"sections": {
+			"folders": "Dossiers",
+			"conversations": "Conversations",
+			"triggers": "Déclencheurs"
+		},
+		"accessLost": {
+			"title": "L’accès au projet a changé",
+			"description": "Ce projet a été supprimé ou n’est plus disponible dans l’espace de travail actuel.",
+			"returnToWorkspace": "Retour à l’espace de travail"
+		},
+		"breadcrumb": {
+			"workspace": "espace de travail",
+			"projects": "projets"
+		},
+		"readOnly": "Vous pouvez consulter ce projet, mais pas le modifier.",
+		"newShort": "Nouvelle",
+		"tree": {
+			"title": "Arborescence du projet",
+			"description": "Parcourez les dossiers et les conversations de ce projet.",
+			"open": "Ouvrir l’arborescence du projet"
+		},
+		"backTo": "Retour à {name}",
+		"searchResults": "Résultats de recherche",
+		"allContent": "Tout le contenu",
+		"resultsFor": "{count, plural, one {# résultat} other {# résultats}} pour « {query} »",
+		"inPath": "Dans {path}",
+		"searchPlaceholder": "Rechercher dans ce projet",
+		"searchLabel": "Rechercher des dossiers, conversations et déclencheurs",
+		"deleteConversationsConfirm": {
+			"one": "Supprimer cette conversation ?",
+			"selected": "Supprimer les conversations sélectionnées ?",
+			"description": "Les messages et l’historique des exécutions seront définitivement supprimés. Cette action est irréversible."
+		},
+		"deleteFailed": "Échec de la suppression."
+	}
+}

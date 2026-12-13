@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import * as authApi from "@/lib/api/resources/auth";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -12,6 +13,8 @@ import {
 } from "@/components/auth/form";
 
 export default function SetupPage() {
+	const t = useTranslations("auth.setup");
+	const tf = useTranslations("auth.fields");
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState(false);
 	const [isChecking, setIsChecking] = useState(true);
@@ -46,7 +49,7 @@ export default function SetupPage() {
 			await authApi.completeSetup({ email, password, name });
 			router.push("/onboarding/models");
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, t("genericError")));
 		} finally {
 			setIsLoading(false);
 		}
@@ -58,14 +61,14 @@ export default function SetupPage() {
 
 	return (
 		<AuthShell
-			title="Set up your workspace"
-			description="Create the admin account for this workspace to get started."
+			title={t("title")}
+			description={t("description")}
 			footer={
-				<>
-					You&apos;ll be able to{" "}
-					<span className="font-semibold text-foreground">invite your team</span>{" "}
-					once you&apos;re in
-				</>
+				t.rich("footer", {
+					strong: (chunks) => (
+						<span className="font-semibold text-foreground">{chunks}</span>
+					),
+				})
 			}
 		>
 			<AuthErrorAlert error={error} />
@@ -78,9 +81,9 @@ export default function SetupPage() {
 			>
 				<AuthField
 					id="name"
-					label="Name"
+					label={tf("name")}
 					type="text"
-					placeholder="John Doe"
+					placeholder={tf("namePlaceholder")}
 					value={name}
 					onChange={(e) => {
 						setName(e.target.value);
@@ -89,9 +92,9 @@ export default function SetupPage() {
 
 				<AuthField
 					id="email"
-					label="Email"
+					label={tf("email")}
 					type="email"
-					placeholder="you@example.com"
+					placeholder={tf("emailPlaceholder")}
 					value={email}
 					onChange={(e) => {
 						setEmail(e.target.value);
@@ -101,7 +104,7 @@ export default function SetupPage() {
 
 				<AuthField
 					id="password"
-					label="Password"
+					label={tf("password")}
 					type="password"
 					placeholder="••••••••••••"
 					value={password}
@@ -118,13 +121,13 @@ export default function SetupPage() {
 									: "opacity-0 -translate-y-1 pointer-events-none"
 							}`}
 						>
-							Password must be at least 8 characters
+							{tf("passwordMinLength")}
 						</p>
 					</div>
 				</AuthField>
 
 				<AuthSubmitButton disabled={isLoading}>
-					{isLoading ? "Creating account…" : "Create admin account"}
+					{isLoading ? t("creating") : t("create")}
 				</AuthSubmitButton>
 			</form>
 		</AuthShell>

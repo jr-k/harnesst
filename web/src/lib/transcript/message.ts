@@ -1,5 +1,6 @@
 import type { BaseMessage } from "@langchain/core/messages";
 import type { AttachmentData } from "@/components/ai-elements/attachments";
+import { getTranslator } from "@/i18n/translator";
 import type { InvokedSkill } from "@/types/skills";
 
 /** Reasoning text: v1 `reasoning` blocks, or DeepSeek's `reasoning_content`
@@ -45,7 +46,7 @@ export function getRefusal(message: BaseMessage): RefusalInfo | null {
   const explanation =
     typeof details?.explanation === "string" && details.explanation.trim()
       ? details.explanation.trim()
-      : "The model declined to respond to this request.";
+      : getTranslator("lib.transcript")("refusal");
   const category =
     typeof details?.category === "string" && details.category.trim()
       ? details.category.trim()
@@ -94,7 +95,7 @@ export function getFileAttachments(message: BaseMessage): AttachmentData[] {
           url.startsWith("data:") || /^https?:\/\//.test(url)
             ? url
             : `data:image/jpeg;base64,${url}`,
-        filename: `Image.${extension}`,
+        filename: getTranslator("lib.transcript")("imageFilename", { extension }),
         mediaType,
       });
     } else if (b.type === "file") {

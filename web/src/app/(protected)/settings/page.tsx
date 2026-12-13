@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import {
 	BookOpenText,
 	Building2,
@@ -43,6 +44,7 @@ import {
 	PROFILE_TABS,
 	SettingsTabBar,
 	settingsTabBarItems,
+	type TabLabelKey,
 } from "./settings-tab-bar";
 import {
 	SettingsPageHeader,
@@ -57,9 +59,9 @@ import { isDesktop } from "@/lib/desktop";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useUserStore } from "@/stores/user-store";
 
-function formatDate(dateStr: string): string {
+function formatDate(dateStr: string, locale: string): string {
 	return new Date(dateStr)
-		.toLocaleDateString("en-US", {
+		.toLocaleDateString(locale, {
 			year: "numeric",
 			month: "short",
 			day: "numeric",
@@ -69,6 +71,8 @@ function formatDate(dateStr: string): string {
 
 /** One-time reveal of a freshly created token (design 18a banner). */
 function TokenRevealBanner({ plaintext }: { plaintext: string }) {
+	const t = useTranslations("settings.page.tokenReveal");
+	const tc = useTranslations("common");
 	const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
 		"idle",
 	);
@@ -103,14 +107,14 @@ function TokenRevealBanner({ plaintext }: { plaintext: string }) {
 		<div className="mb-3 flex items-center gap-3 rounded-[10px] border border-border bg-hover px-4 py-[13px] dark:border-white/10 dark:bg-white/[0.06]">
 			<span className="min-w-0 flex-1">
 				<span className="block text-[13px] font-semibold text-foreground">
-					Copy your new token now, you won&apos;t be able to see it again.
+					{t("title")}
 				</span>
 				<span className="mt-[3px] block truncate font-mono text-[12px] text-foreground dark:text-foreground">
 					{plaintext}
 				</span>
 				{copyState === "failed" && (
 					<span className="mt-1 block text-[11.5px] font-medium text-destructive">
-						Copying failed, select the token above and copy it manually.
+						{t("copyFailed")}
 					</span>
 				)}
 			</span>
@@ -120,7 +124,7 @@ function TokenRevealBanner({ plaintext }: { plaintext: string }) {
 				className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 			>
 				{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-				{copied ? "Copied!" : "Copy"}
+				{copied ? t("copied") : tc("copy")}
 			</button>
 		</div>
 	);
@@ -160,65 +164,50 @@ function isPersonalSection(value: string): value is PersonalSection {
 	return PROFILE_TABS.some(({ key }) => key === value) && isSettingsTabAvailable(value);
 }
 
-const PAGE_COPY: Record<string, { title: string; description?: string }> = {
-	general: { title: "General" },
-	appearance: { title: "Appearance" },
-	notifications: { title: "Notifications" },
-	keyboard: {
-		title: "Keyboard",
-		description: "Shortcuts available everywhere in the app.",
-	},
+type PageDescriptionKey =
+	| "keyboard"
+	| "computerDesktop"
+	| "computerWeb"
+	| "memories"
+	| "threads"
+	| "tokens"
+	| "advanced"
+	| "models"
+	| "sandboxes"
+	| "authentication"
+	| "messaging"
+	| "observability"
+	| "branding";
+
+const PAGE_COPY: Record<
+	string,
+	{ titleKey: TabLabelKey; descriptionKey?: PageDescriptionKey }
+> = {
+	general: { titleKey: "general" },
+	appearance: { titleKey: "appearance" },
+	notifications: { titleKey: "notifications" },
+	keyboard: { titleKey: "keyboard", descriptionKey: "keyboard" },
 	computer: {
-		title: "Computer",
-		description: isDesktop
-			? "What agents can do on this computer through the built-in Computer server: shell commands and files."
-			: "What agents can do on your own computers, connected through the Harnesst desktop app: shell commands and files.",
+		titleKey: "computer",
+		descriptionKey: isDesktop ? "computerDesktop" : "computerWeb",
 	},
-	memories: {
-		title: "Memories",
-		description:
-			"Personal information your assistants can recall across conversations.",
-	},
-	threads: {
-		title: "Threads",
-		description: "Find and manage the conversations you started in this workspace.",
-	},
-	tokens: {
-		title: "Access tokens",
-		description:
-			"Authenticate external services against the API: n8n, the invoke endpoint, scripts. Tokens act as you.",
-	},
-	advanced: {
-		title: "Advanced",
-		description:
-			"Environment variables the local server starts with. Changes apply when it restarts.",
-	},
-	about: { title: "About" },
-	"workspace:models": {
-		title: "Models",
-		description:
-			"Choose which providers and models this workspace can use, and which one answers by default.",
-	},
-	"workspace:sandboxes": {
-		title: "Sandboxes",
-		description: "Execution backends where agents run code.",
-	},
+	memories: { titleKey: "memories", descriptionKey: "memories" },
+	threads: { titleKey: "threads", descriptionKey: "threads" },
+	tokens: { titleKey: "tokens", descriptionKey: "tokens" },
+	advanced: { titleKey: "advanced", descriptionKey: "advanced" },
+	about: { titleKey: "about" },
+	"workspace:models": { titleKey: "models", descriptionKey: "models" },
+	"workspace:sandboxes": { titleKey: "sandboxes", descriptionKey: "sandboxes" },
 	"workspace:authentication": {
-		title: "Authentication",
-		description: "Sign-in methods and security requirements for this workspace.",
+		titleKey: "authentication",
+		descriptionKey: "authentication",
 	},
-	"workspace:messaging": {
-		title: "Messaging",
-		description: "Let agents answer from Slack, Telegram and WhatsApp.",
-	},
+	"workspace:messaging": { titleKey: "messaging", descriptionKey: "messaging" },
 	"workspace:observability": {
-		title: "Observability",
-		description: "Send agent traces, costs and generations to Langfuse.",
+		titleKey: "observability",
+		descriptionKey: "observability",
 	},
-	"workspace:appearance": {
-		title: "Branding",
-		description: "The name, logo and Android notification badge every member sees.",
-	},
+	"workspace:appearance": { titleKey: "branding", descriptionKey: "branding" },
 };
 
 const NOTICE_PROVIDER_NAMES: Partial<Record<string, string>> = {
@@ -243,6 +232,7 @@ function ConfigurationNotice({
 	notice: "add-api-key" | "connect-subscription";
 	visible: boolean;
 }) {
+	const t = useTranslations("settings.page.notice");
 	const [noticeParam, setNotice] = useQueryParamState("notice");
 	const [returnToParam, setReturnTo] = useQueryParamState("returnTo");
 	const [providerParam] = useQueryParamState(
@@ -254,8 +244,8 @@ function ConfigurationNotice({
 	const returnTo = safeReturnPath(returnToParam);
 	const text =
 		notice === "add-api-key"
-			? `Add an ${target} API key below so conversations can be billed to the workspace.`
-			: `Connect your ${target} subscription below so your conversations can be billed to your own plan.`;
+			? t("addApiKey", { provider: target })
+			: t("connectSubscription", { provider: target });
 	return (
 		<div
 			role="status"
@@ -271,14 +261,14 @@ function ConfigurationNotice({
 							href={returnTo}
 							className="whitespace-nowrap text-foreground underline underline-offset-2"
 						>
-							Back to the conversation
+							{t("backToConversation")}
 						</Link>
 					</>
 				)}
 			</p>
 			<button
 				type="button"
-				aria-label="Dismiss"
+				aria-label={t("dismiss")}
 				onClick={() => {
 					setNotice("");
 					setReturnTo("");
@@ -292,6 +282,10 @@ function ConfigurationNotice({
 }
 
 export default function SettingsPage() {
+	const t = useTranslations("settings.page");
+	const tTabs = useTranslations("settings.tabs");
+	const tNav = useTranslations("settings.nav");
+	const locale = useLocale();
 	const confirmDialog = useConfirmDialog();
 	const [tokens, setTokens] = useState<PersonalAccessToken[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
@@ -370,10 +364,9 @@ export default function SettingsPage() {
 
 	const handleDelete = async (token: PersonalAccessToken) => {
 		const confirmed = await confirmDialog({
-			title: `Revoke “${token.name}”?`,
-			description:
-				"Any services using this token will immediately lose access.",
-			confirmLabel: "Revoke token",
+			title: t("revoke.title", { name: token.name }),
+			description: t("revoke.description"),
+			confirmLabel: t("revoke.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -397,7 +390,7 @@ export default function SettingsPage() {
 	const tokenColumns: DataTableColumn<PersonalAccessToken>[] = [
 		{
 			key: "token",
-			header: "Token",
+			header: t("tokens.token"),
 			width: "minmax(0, 1fr)",
 			sortValue: (token) => token.name,
 			cell: (token) => (
@@ -413,13 +406,13 @@ export default function SettingsPage() {
 		},
 		{
 			key: "created",
-			header: "Created",
+			header: t("tokens.created"),
 			width: "160px",
 			mobileWidth: "auto",
 			sortValue: (token) => new Date(token.createdAt),
 			cell: (token) => (
 				<span className="font-mono text-[11px] text-subtle dark:text-muted-foreground">
-					{formatDate(token.createdAt)}
+					{formatDate(token.createdAt, locale)}
 				</span>
 			),
 		},
@@ -430,8 +423,8 @@ export default function SettingsPage() {
 			cell: (token) => (
 				<button
 					type="button"
-					title="Revoke token"
-					aria-label={`Revoke ${token.name}`}
+					title={t("revoke.confirm")}
+					aria-label={t("revoke.label", { name: token.name })}
 					onClick={() => {
 						void handleDelete(token);
 					}}
@@ -451,7 +444,8 @@ export default function SettingsPage() {
 	const navTabs = (scope === "workspace" ? ADMIN_TABS : PROFILE_TABS).filter(({ key }) =>
 		isSettingsTabAvailable(key),
 	);
-	const activeLabel = navTabs.find(({ key }) => key === activeKey)?.label ?? activeKey;
+	const activeLabelKey = navTabs.find(({ key }) => key === activeKey)?.labelKey;
+	const activeLabel = activeLabelKey ? tTabs(`labels.${activeLabelKey}`) : activeKey;
 
 	return (
 		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
@@ -459,19 +453,22 @@ export default function SettingsPage() {
 				trail={
 					scope === "workspace"
 						? [
-								{ label: "workspace" },
-								{ label: "settings" },
-								{ label: activeLabel.toLocaleLowerCase() },
+								{ label: t("trail.workspace") },
+								{ label: t("trail.settings") },
+								{ label: activeLabel.toLocaleLowerCase(locale) },
 							]
-						: [{ label: "settings" }, { label: activeLabel.toLocaleLowerCase() }]
+						: [
+								{ label: t("trail.settings") },
+								{ label: activeLabel.toLocaleLowerCase(locale) },
+							]
 				}
 			/>
 
 			<ForbiddenErrorDialog
 				open={errorDialogOpen}
 				onOpenChange={setErrorDialogOpen}
-				title="Insufficient privileges"
-				message="You are not allowed to perform this action."
+				title={t("forbidden.title")}
+				message={t("forbidden.message")}
 			/>
 			<CreateTokenDialog
 				open={createDialogOpen}
@@ -509,15 +506,15 @@ export default function SettingsPage() {
 						{isAdmin && (
 							<div className="mb-5 lg:hidden">
 								<SettingsSegmented<"personal" | "workspace">
-									aria-label="Settings scope"
+									aria-label={tNav("scope")}
 									value={scope}
 									onChange={(next) => {
 										if (next === "personal") selectPersonal("general");
 										else selectWorkspace("models");
 									}}
 									options={[
-										{ value: "personal", label: "Personal", icon: <UserRound /> },
-										{ value: "workspace", label: "Workspace", icon: <Building2 /> },
+										{ value: "personal", label: tNav("personal"), icon: <UserRound /> },
+										{ value: "workspace", label: tNav("workspace"), icon: <Building2 /> },
 									]}
 								/>
 							</div>
@@ -534,8 +531,12 @@ export default function SettingsPage() {
 
 						{pageCopy && (
 							<SettingsPageHeader
-								title={pageCopy.title}
-								description={pageCopy.description}
+								title={tTabs(`labels.${pageCopy.titleKey}`)}
+								description={
+									pageCopy.descriptionKey
+										? t(`descriptions.${pageCopy.descriptionKey}`)
+										: undefined
+								}
 								actions={
 									showSection("tokens") ? (
 										<>
@@ -546,7 +547,7 @@ export default function SettingsPage() {
 												className={settingsButtonClass}
 											>
 												<BookOpenText />
-												API documentation
+												{t("apiDocumentation")}
 											</a>
 											{isAdmin && (
 												<button
@@ -557,7 +558,7 @@ export default function SettingsPage() {
 													className={settingsPrimaryButtonClass}
 												>
 													<Plus />
-													Generate token
+													{t("generateToken")}
 												</button>
 											)}
 										</>
@@ -609,17 +610,17 @@ export default function SettingsPage() {
 									isLoading={isLoading}
 									emptyMessage={
 										<span>
-											No personal access tokens yet.
+											{t("tokens.emptyTitle")}
 											<br />
 											<span className="text-[13px] font-normal">
-												Generate a token to authenticate external services.
+												{t("tokens.emptyDescription")}
 											</span>
 										</span>
 									}
 								/>
 							) : (
 								<div className="rounded-[12px] border border-dashed border-input px-5 py-8 text-center text-[13px] font-medium text-meta dark:border-white/15 dark:text-panel-dim">
-									Personal access tokens are managed by workspace admins.
+									{t("tokens.adminOnly")}
 								</div>
 							)}
 						</section>
@@ -668,7 +669,7 @@ export default function SettingsPage() {
 			</div>
 
 			<SettingsTabBar
-				label={scope === "workspace" ? "Settings sections" : "Profile sections"}
+				label={scope === "workspace" ? t("tabBar.workspace") : t("tabBar.personal")}
 				items={tabBarItems}
 			/>
 		</div>

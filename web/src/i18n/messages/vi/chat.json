@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Không thể bắt đầu cuộc trò chuyện. Hãy thử lại.",
+		"chooseAgentLabel": "Chọn tác tử. Vuốt lên để sang tác tử tiếp theo hoặc vuốt xuống để về tác tử trước. Tác tử hiện tại: {name}",
+		"swipeHint": "Vuốt lên hoặc xuống để đổi tác tử",
+		"loadingAgent": "Đang tải tác tử",
+		"prompt": "Hãy hỏi tôi bất cứ điều gì để bắt đầu"
+	},
+	"readiness": {
+		"sandboxUnavailable": "Sandbox của tác tử này hiện không khả dụng.",
+		"toolsNotConfigured": "Một số công cụ MCP chưa được cấu hình."
+	},
+	"selectAgent": {
+		"title": "Trò chuyện với một tác tử",
+		"description": "Chọn một tác tử để bắt đầu cuộc trò chuyện",
+		"searchPlaceholder": "Tìm một tác tử…",
+		"empty": "Không tìm thấy tác tử nào."
+	},
+	"contextGauge": {
+		"title": "Cửa sổ ngữ cảnh",
+		"tokens": "{count, plural, other {{value} token}}",
+		"tokensOfWindow": "{used} / {window} token",
+		"tokensOfWindowPercent": "{used} / {window} token ({percent})",
+		"usageBySource": "Mức sử dụng cửa sổ ngữ cảnh theo nguồn",
+		"segments": {
+			"system": "Lời nhắc hệ thống",
+			"tools": "Định nghĩa công cụ",
+			"messages": "Cuộc trò chuyện"
+		},
+		"toolsLoaded": "Đã tải {loaded} trên {available} công cụ",
+		"toolsLoadedWithMode": "Đã tải {loaded} trên {available} công cụ / chế độ {mode}",
+		"systemHint": "Hướng dẫn, ngữ cảnh máy chủ MCP, kỹ năng và bộ khung",
+		"harnessFootprint": "<strong>Dung lượng bộ khung: {tokens} token</strong> ({percent} của yêu cầu gần nhất), được gửi lại ở mỗi lần gọi mô hình.",
+		"hiddenTools": "Tải mọi công cụ sẽ thêm khoảng {tokens} token.",
+		"reasoning": "Suy luận (câu trả lời gần nhất)",
+		"effort": "Mức độ: {effort}",
+		"output": "Đầu ra (câu trả lời gần nhất)",
+		"cached": "Đọc từ bộ nhớ đệm",
+		"nearLimit": "Cuộc trò chuyện này sắp đạt giới hạn của mô hình. Các tin nhắn cũ sẽ được tự động tóm tắt để giải phóng chỗ.",
+		"measured": "Yêu cầu mô hình gần nhất, theo báo cáo của nhà cung cấp. Phần chia theo nguồn là ước tính.",
+		"estimated": "Ước tính: nhà cung cấp không báo cáo mức sử dụng cho yêu cầu gần nhất.",
+		"unknownWindow": "Không rõ cửa sổ ngữ cảnh của mô hình này."
+	},
+	"promptQueue": {
+		"moved": "Đã chuyển lời nhắc tới vị trí {position} trên {total}.",
+		"queued": "{count, plural, other {# lời nhắc đang chờ}}",
+		"runsInOrder": "Chạy theo thứ tự",
+		"reorderHint": "Kéo để sắp xếp lại. Dùng phím mũi tên lên hoặc xuống từ tay cầm này.",
+		"reorderLabel": "Sắp xếp lại lời nhắc đang chờ {position}",
+		"attachment": "Tệp đính kèm",
+		"attachments": "{count, plural, other {# tệp đính kèm}}",
+		"sendNowBlocked": "Hãy xử lý yêu cầu phê duyệt đang chờ trước khi gửi lời nhắc này.",
+		"sendNowHint": "Dừng phản hồi hiện tại và gửi lời nhắc này tiếp theo.",
+		"sendNowLabel": "Gửi ngay lời nhắc đang chờ",
+		"sendNow": "Gửi ngay",
+		"editLabel": "Chỉnh sửa lời nhắc đang chờ",
+		"removeLabel": "Gỡ lời nhắc đang chờ"
+	},
+	"skillMenu": {
+		"label": "Kỹ năng",
+		"loading": "Đang tải kỹ năng…",
+		"noMatch": "Không có kỹ năng nào khớp với “{query}”.",
+		"empty": "Không gian làm việc này chưa có kỹ năng nào.",
+		"sections": {
+			"agent": "Tác tử này",
+			"library": "Thư viện"
+		}
+	},
+	"toolModes": {
+		"noTools": "Không công cụ",
+		"eager": "Chủ động",
+		"lazy": "Lười",
+		"precision": "Chính xác",
+		"forceAll": "Bắt buộc tất cả"
+	},
+	"resources": {
+		"title": "Tài nguyên của cuộc trò chuyện",
+		"description": "Chọn máy chủ MCP, kỹ năng, sandbox và tác tử con mà cuộc trò chuyện này có thể dùng.",
+		"search": {
+			"servers": "Tìm máy chủ MCP…",
+			"skills": "Tìm kỹ năng…",
+			"sandboxes": "Tìm sandbox…",
+			"subagents": "Tìm tác tử con…"
+		},
+		"modeOverride": "{mode} ghi đè các lựa chọn này.",
+		"modeDetail": {
+			"lazy": "Mọi tài nguyên đã gắn đều khả dụng, và máy chủ MCP được chọn tự động cho mỗi lời nhắc. Hãy chuyển sang {eager} hoặc {precision} để tự chọn.",
+			"noTools": "Không có máy chủ MCP, kỹ năng, sandbox hay tác tử con nào khả dụng. Hãy chuyển sang {eager} hoặc {precision} để tự chọn.",
+			"forceAll": "Mọi tài nguyên đã gắn và mọi công cụ MCP được phép đều khả dụng. Hãy chuyển sang {eager} hoặc {precision} để tự chọn."
+		},
+		"connectTimeout": "Kết nối tới {name} đã hết thời gian chờ.",
+		"connectError": "Không thể kết nối {name}.",
+		"tabs": {
+			"servers": "Máy chủ MCP",
+			"skills": "Kỹ năng",
+			"sandbox": "Sandbox",
+			"agents": "Tác tử",
+			"subagents": "Tác tử con"
+		},
+		"connectAccount": "Kết nối tài khoản của bạn để dùng ở đây",
+		"waiting": "Đang chờ…",
+		"connect": "Kết nối",
+		"disableForConversation": "Tắt {name} cho cuộc trò chuyện này",
+		"enableForConversation": "Bật {name} cho cuộc trò chuyện này",
+		"resourceWarning": "{warning} Tác tử vẫn có thể trả lời mà không cần tài nguyên này.",
+		"checkAgain": "Kiểm tra lại",
+		"clearSearch": "Xóa tìm kiếm tài nguyên",
+		"loading": "Đang tải tài nguyên…",
+		"all": {
+			"servers": "Tất cả máy chủ MCP",
+			"skills": "Tất cả kỹ năng",
+			"sandboxes": "Tất cả sandbox",
+			"subagents": "Tất cả tác tử con"
+		},
+		"needsConnection": "Cần kết nối",
+		"connected": "Đã kết nối",
+		"empty": {
+			"servers": {
+				"title": "Không có máy chủ MCP",
+				"description": "Tác tử này chưa bật máy chủ MCP nào."
+			},
+			"skills": {
+				"title": "Không có kỹ năng",
+				"description": "Tác tử này chưa bật kỹ năng nào."
+			},
+			"sandboxes": {
+				"title": "Không có sandbox",
+				"description": "Tác tử này chưa bật sandbox nào."
+			},
+			"subagents": {
+				"title": "Không có tác tử con",
+				"description": "Tác tử này chưa bật tác tử con nào."
+			}
+		},
+		"serverConnected": "Đã kết nối {name}",
+		"serverConnectedFallback": "Đã kết nối máy chủ",
+		"enabledCount": "Đã bật <strong>{enabled}</strong> trên {total}",
+		"noMatches": "Không có kết quả",
+		"noMatchesDescription": "Không có tài nguyên nào khớp với “{query}”."
+	},
+	"composer": {
+		"billing": {
+			"label": "Thanh toán",
+			"groupLabel": "Thông tin xác thực nào chi trả cho cuộc trò chuyện này",
+			"apiKey": "Khóa API",
+			"account": "Tài khoản",
+			"noApiKeyAdmin": "Không gian làm việc chưa có khóa API {provider}. Hãy thêm một khóa trong cài đặt không gian làm việc.",
+			"noApiKey": "Không gian làm việc chưa có khóa API {provider}. Hãy nhờ quản trị viên không gian làm việc thêm một khóa.",
+			"noSubscription": "Bạn chưa kết nối gói đăng ký {subscription}. Hãy kết nối trong cài đặt tài khoản.",
+			"billedToApiKey": "Token được tính phí vào khóa API của không gian làm việc.",
+			"billedToSubscription": "Token được tính vào gói đăng ký {subscription} của bạn.",
+			"notSetUp": "(chưa thiết lập)",
+			"active": "(đang dùng)",
+			"askAdminForApiKey": "Hãy nhờ quản trị viên không gian làm việc thêm khóa API {provider}."
+		},
+		"codeMode": {
+			"short": "Mã",
+			"label": "Chế độ mã",
+			"turnOff": "Tắt chế độ mã cho cuộc trò chuyện này",
+			"turnOn": "Bật chế độ mã cho cuộc trò chuyện này",
+			"needsSandbox": "Chế độ mã cần sandbox của tác tử, vốn đang tắt trong cuộc trò chuyện này",
+			"hint": "Chế độ mã: tác tử chạy các công cụ MCP của nó từ script trong sandbox"
+		},
+		"effortAuto": "Tự động",
+		"effort": {
+			"label": "Suy luận",
+			"section": "Mức độ suy luận",
+			"default": "Mặc định ({effort})"
+		},
+		"imagesUnavailable": "Hình ảnh không khả dụng cho mô hình và tác tử này.",
+		"errors": {
+			"statsLoad": "Không thể tải thống kê cuộc trò chuyện.",
+			"modelChange": "Không thể đổi mô hình của cuộc trò chuyện.",
+			"effortChange": "Không thể đổi mức độ suy luận.",
+			"codeModeChange": "Không thể đổi chế độ mã.",
+			"billingChange": "Không thể đổi tài khoản thanh toán.",
+			"queueUpdate": "Không thể cập nhật lời nhắc đang chờ.",
+			"queueReconnect": "Hãy kết nối lại máy chủ MCP của tác tử trước khi đưa lời nhắc này vào hàng chờ.",
+			"queueAdd": "Không thể thêm lời nhắc vào hàng chờ.",
+			"send": "Không thể gửi tin nhắn.",
+			"fileSupportPending": "Vẫn đang kiểm tra khả năng hỗ trợ tệp. Hãy thử lại sau giây lát.",
+			"modelsLoading": "Các mô hình vẫn đang tải. Hãy thử lại sau giây lát.",
+			"editWithAttachments": "Hãy gửi hoặc gỡ các tệp đính kèm hiện tại trước khi chỉnh sửa.",
+			"queueEditStart": "Không thể chỉnh sửa lời nhắc đang chờ này nữa.",
+			"queueEditClose": "Không thể đóng chế độ chỉnh sửa lời nhắc đang chờ.",
+			"queueRemove": "Không thể gỡ lời nhắc đang chờ.",
+			"queueSendNow": "Không thể gửi ngay lời nhắc đang chờ.",
+			"queueReorder": "Không thể sắp xếp lại hàng chờ lời nhắc."
+		},
+		"connect": "Kết nối",
+		"toolMode": {
+			"label": "Chế độ công cụ",
+			"agentDefault": "Mặc định của tác tử",
+			"agentDefaultWithMode": "Mặc định của tác tử ({mode})",
+			"changed": "Đã đặt chế độ công cụ thành {mode} cho tin nhắn tiếp theo.",
+			"usesSelections": "Dùng các lựa chọn tài nguyên",
+			"overridesSelections": "Ghi đè các lựa chọn tài nguyên",
+			"current": "Chế độ công cụ: {mode}",
+			"currentDefault": "Chế độ công cụ: {mode} (mặc định của tác tử)",
+			"descriptions": {
+				"agentDefault": "theo cấu hình của tác tử",
+				"eager": "tải mọi công cụ từ các máy chủ MCP đã bật",
+				"precision": "tìm các công cụ phù hợp từ các máy chủ MCP đã bật",
+				"noTools": "tắt mọi tài nguyên của cuộc trò chuyện",
+				"lazy": "bật mọi tài nguyên; chọn MCP theo từng lời nhắc",
+				"forceAll": "bật mọi tài nguyên; tải mọi công cụ MCP"
+			}
+		},
+		"noModel": {
+			"title": "Không gian làm việc này chưa thiết lập mô hình nào",
+			"descriptionAdmin": "Hãy bật một nhà cung cấp mô hình trong Cài đặt để bắt đầu trò chuyện.",
+			"description": "Hãy nhờ quản trị viên không gian làm việc bật một nhà cung cấp mô hình.",
+			"action": "Thiết lập mô hình",
+			"banner": "Không gian làm việc này chưa thiết lập mô hình nào.",
+			"bannerAdmin": "Hãy bật một nhà cung cấp mô hình để bắt đầu trò chuyện."
+		},
+		"queueStarted": "Lời nhắc đó đã bắt đầu chạy nên không thể chỉnh sửa nữa.",
+		"editing": {
+			"title": "Đang chỉnh sửa lời nhắc đang chờ",
+			"hint": "Gửi để lưu",
+			"cancel": "Hủy chỉnh sửa lời nhắc đang chờ",
+			"attachmentsLocked": "Không thể thay đổi tệp đính kèm khi đang chỉnh sửa lời nhắc đang chờ"
+		},
+		"removeSkill": "Gỡ kỹ năng {name}",
+		"placeholder": {
+			"reply": "Trả lời {name}…",
+			"default": "Hỏi bất cứ điều gì…"
+		},
+		"options": {
+			"open": "Mở tùy chọn trò chuyện",
+			"title": "Tùy chọn trò chuyện",
+			"close": "Đóng tùy chọn trò chuyện"
+		},
+		"addFiles": "Thêm tệp",
+		"stats": {
+			"title": "Thống kê cuộc trò chuyện",
+			"description": "Mức sử dụng do nhà cung cấp báo cáo từ các phản hồi mô hình lưu trong luồng này. Không bao gồm các lệnh gọi định tuyến nội bộ.",
+			"loading": "Đang tải thống kê mới nhất…",
+			"totalTokens": "Tổng token",
+			"inputTokens": "Token đầu vào",
+			"outputTokens": "Token đầu ra",
+			"contextLoading": "Nạp ngữ cảnh",
+			"contextLoadingHint": "Đầu vào ban đầu là yêu cầu mô hình đầu tiên. Đầu vào sau đó là tổng của mọi yêu cầu tiếp theo, bao gồm cả ngữ cảnh được gửi lại.",
+			"initialInput": "Đầu vào ban đầu",
+			"laterInput": "Đầu vào sau đó",
+			"inputAfterTools": "Đầu vào sau công cụ",
+			"toolsCounting": "<strong>Cách tính công cụ:</strong> lược đồ công cụ là một phần của đầu vào mô hình, đối số lệnh gọi công cụ là đầu ra mô hình, và kết quả công cụ trở thành đầu vào mô hình ở lần gọi sau. Bản thân việc thực thi công cụ không dùng token mô hình. Nhà cung cấp không báo cáo chính xác số token theo từng nguồn.",
+			"inputByCall": "Đầu vào mô hình theo lần gọi",
+			"inputByCallHint": "Mỗi hàng là toàn bộ ngữ cảnh được gửi cho lần gọi đó, không chỉ các token mới được thêm từ lần gọi trước.",
+			"messages": "Tin nhắn",
+			"yourMessages": "Tin nhắn của bạn",
+			"assistantMessages": "Tin nhắn của trợ lý",
+			"modelCalls": "Lệnh gọi mô hình",
+			"toolCalls": "Lệnh gọi công cụ",
+			"cachedInputTokens": "Token đầu vào từ bộ nhớ đệm",
+			"reasoningTokens": "Token suy luận",
+			"noUsage": "Không có dữ liệu sử dụng token cho các phản hồi trong cuộc trò chuyện này.",
+			"notAvailable": "Không có",
+			"phases": {
+				"initial": "Nạp ban đầu",
+				"followUp": "Tiếp nối",
+				"afterTools": "Sau kết quả công cụ"
+			},
+			"call": "Lần gọi {number}",
+			"callInput": "{tokens} vào",
+			"callOutput": "{output} ra / tổng {total}"
+		},
+		"contextUsage": "Mức sử dụng cửa sổ ngữ cảnh",
+		"context": "Ngữ cảnh",
+		"model": {
+			"label": "Mô hình",
+			"select": "Chọn mô hình",
+			"dialogTitle": "Chọn một mô hình",
+			"dialogDescription": "Chọn mô hình vận hành cuộc trò chuyện này",
+			"search": "Tìm mô hình…",
+			"empty": "Không tìm thấy mô hình nào.",
+			"configure": "Cấu hình mô hình"
+		},
+		"readOnly": "Cuộc trò chuyện này chỉ đọc",
+		"waitForRun": "Hãy chờ lần chạy hiện tại kết thúc",
+		"reopening": "Đang mở lại…",
+		"reopen": "Mở lại cuộc trò chuyện",
+		"stopping": "Đang dừng phản hồi hiện tại",
+		"stop": "Dừng phản hồi hiện tại",
+		"resourcesButton": {
+			"label": "Tài nguyên",
+			"reviewLabel": "Xem các tài nguyên tác tử không khả dụng",
+			"viewLabel": "Xem các tài nguyên đã kết nối",
+			"reviewTitle": "Một số tài nguyên của tác tử không khả dụng",
+			"viewTitle": "Xem tài nguyên của tác tử",
+			"connect": "Kết nối"
+		}
+	},
+	"thread": {
+		"thisConversation": "cuộc trò chuyện này",
+		"untitled": "Cuộc trò chuyện không có tiêu đề",
+		"errors": {
+			"resourcesUpdate": "Không thể cập nhật tài nguyên của cuộc trò chuyện.",
+			"memoriesUpdate": "Không thể cập nhật bộ nhớ của cuộc trò chuyện.",
+			"complete": "Không thể hoàn tất cuộc trò chuyện.",
+			"reopen": "Không thể mở lại cuộc trò chuyện.",
+			"readState": "Không thể cập nhật trạng thái đã đọc.",
+			"delete": "Không thể xóa cuộc trò chuyện.",
+			"retryInitial": "Không thể thử lại tin nhắn ban đầu.",
+			"send": "Không thể gửi tin nhắn.",
+			"load": "Không thể tải cuộc trò chuyện này."
+		},
+		"completion": {
+			"ownerOnly": "Chỉ chủ sở hữu cuộc trò chuyện mới có thể thay đổi trạng thái hoàn tất",
+			"waitForPrompts": "Hãy chờ các lời nhắc đang chạy và đang chờ kết thúc",
+			"reopenConversation": "Mở lại cuộc trò chuyện",
+			"completeConversation": "Hoàn tất cuộc trò chuyện",
+			"markCompleted": "Đánh dấu cuộc trò chuyện là hoàn tất",
+			"reopen": "Mở lại",
+			"complete": "Hoàn tất"
+		},
+		"delete": {
+			"title": "Xóa cuộc trò chuyện này?",
+			"description": "Tin nhắn và lịch sử chạy sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+			"confirm": "Xóa cuộc trò chuyện"
+		},
+		"read": {
+			"markRead": "Đánh dấu đã đọc",
+			"markUnread": "Đánh dấu chưa đọc",
+			"markConversationRead": "Đánh dấu cuộc trò chuyện là đã đọc",
+			"markConversationUnread": "Đánh dấu cuộc trò chuyện là chưa đọc",
+			"markAsRead": "Đánh dấu là đã đọc",
+			"markAsUnread": "Đánh dấu là chưa đọc"
+		},
+		"mobile": {
+			"state": "Trạng thái cuộc trò chuyện",
+			"complete": "Hoàn tất",
+			"inProgress": "Đang diễn ra",
+			"read": "Đã đọc",
+			"unread": "Chưa đọc",
+			"context": "Ngữ cảnh",
+			"memories": "Bộ nhớ",
+			"disableMemories": "Tắt bộ nhớ cho cuộc trò chuyện này",
+			"enableMemories": "Bật bộ nhớ cho cuộc trò chuyện này",
+			"memoriesOn": "Tác tử này có thể dùng ngữ cảnh đã lưu của bạn trong cuộc trò chuyện này.",
+			"memoriesOff": "Ngữ cảnh đã lưu không được dùng trong cuộc trò chuyện này.",
+			"manageMemories": "Quản lý ký ức đã lưu"
+		},
+		"modelUnavailableWithId": "Mô hình mà cuộc trò chuyện này dùng ({model}) không còn khả dụng trong không gian làm việc này. Hãy chọn mô hình khác bên dưới, hoặc nhờ quản trị viên không gian làm việc khôi phục nó.",
+		"modelUnavailable": "Mô hình mà cuộc trò chuyện này dùng không còn khả dụng trong không gian làm việc này. Hãy chọn mô hình khác bên dưới, hoặc nhờ quản trị viên không gian làm việc khôi phục nó.",
+		"checkAgain": "Kiểm tra lại",
+		"readOnly": {
+			"admin": "Đang xem với tư cách quản trị viên, cuộc trò chuyện này thuộc về người dùng khác và chỉ đọc.",
+			"project": "Cuộc trò chuyện này được chia sẻ qua dự án của nó và chỉ đọc.",
+			"archived": "Tác tử liên kết với cuộc trò chuyện này đã được lưu trữ. Luồng này được giữ ở chế độ chỉ đọc để bạn vẫn có thể xem lại các tin nhắn cũ."
+		}
+	},
+	"conversation": {
+		"historyError": "Không thể tải lịch sử cuộc trò chuyện.",
+		"retryHistory": "Thử tải lại lịch sử",
+		"empty": {
+			"firstResponseFailed": "Phản hồi đầu tiên đã thất bại trước khi có tin nhắn nào được lưu.",
+			"firstMessageNotSaved": "Tin nhắn đầu tiên của cuộc trò chuyện này không được lưu.",
+			"noMessages": "Cuộc trò chuyện này không có tin nhắn nào được lưu."
+		},
+		"retryOriginal": "Thử lại tin nhắn ban đầu",
+		"sources": "Nguồn",
+		"promptSent": "Đã gửi lời nhắc: {time}",
+		"responseTime": "Thời gian phản hồi: {duration}",
+		"invokedSkill": "Đã gọi kỹ năng {name}",
+		"sendingQueued": "Đang gửi tin nhắn đang chờ",
+		"sideChannel": {
+			"fallback": "Kênh phụ",
+			"context": "ngữ cảnh",
+			"messages": "{count, plural, other {# tin nhắn}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Không thể gửi phản hồi.",
+		"openLink": "Mở liên kết",
+		"submit": "Gửi",
+		"decline": "Từ chối",
+		"cancelTool": "Hủy công cụ"
+	},
+	"sudo": {
+		"notConnectedHint": "Máy tính này chưa được kết nối. Hãy mở ứng dụng Harnesst trên máy đó rồi thử lại.",
+		"notConnected": "Máy tính này chưa được kết nối.",
+		"loadError": "Không thể tải cài đặt sudo.",
+		"sendError": "Không thể gửi câu trả lời.",
+		"enterPassword": "Nhập mật khẩu phiên của máy tính này để cho phép lệnh này dùng sudo.",
+		"savedPassword": "Mật khẩu phiên đã lưu sẽ trả lời sudo cho lệnh này.",
+		"checking": "Đang kiểm tra cài đặt sudo…",
+		"passwordLabel": "Mật khẩu phiên",
+		"saveHint": "Luôn phê duyệt sẽ lưu mật khẩu này, đã mã hóa, trên máy tính này, để các lệnh sudo sau chạy mà không cần hỏi. Bạn có thể xóa nó trong Cài đặt, Máy tính.",
+		"approve": "Phê duyệt",
+		"alwaysApprove": "Luôn phê duyệt",
+		"deny": "Từ chối"
+	},
+	"share": {
+		"title": "Chia sẻ cuộc trò chuyện",
+		"short": "Chia sẻ",
+		"description": "Xuất bản một bản chụp chỉ đọc. Các tin nhắn mới thêm sau sẽ không xuất hiện trong phiên bản được chia sẻ.",
+		"loadError": "Không thể tải trạng thái chia sẻ",
+		"published": "Đã xuất bản cuộc trò chuyện",
+		"publishError": "Không thể xuất bản cuộc trò chuyện",
+		"linkCopied": "Đã sao chép liên kết công khai",
+		"copyError": "Không thể sao chép liên kết công khai",
+		"removed": "Đã gỡ bản xuất bản",
+		"menu": {
+			"active": "Một bản chụp chỉ đọc đang hoạt động. Hãy mở nó để sao chép hoặc thu hồi liên kết.",
+			"inactive": "Xuất bản một bản chụp chỉ đọc và gửi liên kết riêng của nó."
+		},
+		"status": {
+			"checking": "Đang kiểm tra trạng thái chia sẻ",
+			"active": "Đang chia sẻ",
+			"private": "Cuộc trò chuyện riêng tư"
+		},
+		"hint": {
+			"disabled": "Khả dụng khi cuộc trò chuyện có tin nhắn và tác tử đang rảnh",
+			"enabled": "Xuất bản một bản chụp chỉ đọc kèm liên kết riêng"
+		},
+		"anyoneCanView": "Bất kỳ ai có liên kết đều có thể xem bản chụp này",
+		"viewersCannot": "Họ không thể gửi tin nhắn, phê duyệt công cụ hay tương tác với tác tử.",
+		"publicLink": "Liên kết công khai của cuộc trò chuyện",
+		"linkStaysActive": "Liên kết vẫn hoạt động cho tới khi bạn ngừng chia sẻ.",
+		"stopSharing": "Ngừng chia sẻ",
+		"copyLink": "Sao chép liên kết",
+		"publishing": "Đang xuất bản…",
+		"publish": "Xuất bản bản chụp",
+		"confirm": {
+			"title": "Ngừng chia sẻ cuộc trò chuyện này?",
+			"description": "Liên kết công khai sẽ ngừng hoạt động ngay lập tức."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms}ms",
+			"seconds": "{seconds}s",
+			"minutes": "{minutes}m {seconds}s"
+		},
+		"ask": "Hỏi {name}",
+		"task": "Nhiệm vụ",
+		"error": "Lỗi",
+		"progress": "Đã xong <count>{completed}/{total}</count>",
+		"synthesizing": "Đang tổng hợp kết quả…"
+	},
+	"tools": {
+		"codeExecution": "Thực thi mã",
+		"webSearch": "Tìm kiếm web",
+		"errors": {
+			"allowAllComputer": "Không thể cho phép mọi thao tác Máy tính.",
+			"alwaysAllow": "Không thể luôn cho phép công cụ này.",
+			"loadOutput": "Không thể tải đầu ra của công cụ."
+		},
+		"sections": {
+			"parameters": "Tham số",
+			"denied": "Đã từ chối",
+			"yourAnswer": "Câu trả lời của bạn",
+			"error": "Lỗi",
+			"result": "Kết quả"
+		},
+		"deniedDetail": "Người dùng đã từ chối, công cụ không được thực thi.",
+		"approve": "Phê duyệt",
+		"deny": "Từ chối",
+		"customAnswer": "Câu trả lời tùy chỉnh",
+		"customAnswerHint": "Trả lời thay cho công cụ, để tinh chỉnh yêu cầu",
+		"customAnswerPlaceholder": "Cho tác tử biết nên làm gì thay thế, hoặc cách tinh chỉnh lệnh gọi này",
+		"sendAnswer": "Gửi câu trả lời",
+		"alwaysAllow": "Luôn cho phép",
+		"alwaysAllowHint": "Không hỏi nữa trước khi {tool} chạy cho tác tử này",
+		"allowing": "Đang cho phép…",
+		"allowAllComputer": "Cho phép mọi thao tác Máy tính",
+		"approvalSettings": "Cài đặt phê duyệt",
+		"showBrowser": "Hiện trình duyệt",
+		"output": {
+			"loading": "Đang tải toàn bộ đầu ra ({size})…",
+			"preview": "Đang hiện {shown} đầu tiên trên {total}.",
+			"retry": "Thử lại",
+			"millionChars": "{value} M ký tự",
+			"thousandChars": "{value} K ký tự",
+			"chars": "{count, plural, other {# ký tự}}"
+		}
+	}
+}

@@ -1,0 +1,157 @@
+{
+	"loading": "กำลังโหลด",
+	"working": "กำลังทำงาน…",
+	"searchPlaceholder": "ค้นหา…",
+	"alert": {
+		"dismiss": "ปิด"
+	},
+	"agentIcon": {
+		"failed": "ไม่สามารถสร้างไอคอนได้",
+		"downloadJpg": "ดาวน์โหลด JPG",
+		"downloadPng": "ดาวน์โหลด PNG",
+		"title": "ไอคอนของ {name}",
+		"fallbackName": "เอเจนต์",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "รายการที่เลือก",
+		"searchLabel": "ค้นหา {label}",
+		"searching": "กำลังค้นหา…",
+		"failed": "ไม่สามารถโหลดผลการค้นหาได้",
+		"noResults": "ไม่พบผลลัพธ์"
+	},
+	"bulk": {
+		"selectAllCount": "เลือกทั้งหมด{count, plural, other { # รายการ}}",
+		"selectAll": "เลือกทั้งหมด",
+		"unselectAll": "ยกเลิกการเลือกทั้งหมด",
+		"selectedCount": "เลือกแล้ว {count}"
+	},
+	"bulkConfirm": {
+		"actionFailed": "ไม่สามารถดำเนินการให้เสร็จได้",
+		"protected": "{count, plural, other {รายการที่เลือก # รายการได้รับการป้องกันและจะไม่ถูกเปลี่ยนแปลง}}",
+		"acknowledge": "ยืนยันการดำเนินการแบบกลุ่มที่ไม่สามารถย้อนกลับได้",
+		"failures": "{count, plural, other {ไม่สามารถดำเนินการกับ # รายการได้}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "เกิดข้อผิดพลาดบางอย่าง โปรดลองอีกครั้ง"
+	},
+	"colors": {
+		"color": "สี {color}",
+		"custom": "สีกำหนดเอง"
+	},
+	"folderColor": {
+		"title": "สีโฟลเดอร์",
+		"custom": "สีโฟลเดอร์กำหนดเอง",
+		"default": "สีเริ่มต้น"
+	},
+	"dataTable": {
+		"empty": "ไม่มีผลลัพธ์",
+		"sortBy": "เรียงตาม {label}",
+		"sortedAscending": "{label} เรียงจากน้อยไปมาก",
+		"sortedDescending": "{label} เรียงจากมากไปน้อย",
+		"previousPage": "หน้าก่อนหน้า",
+		"nextPage": "หน้าถัดไป",
+		"page": "หน้า {page}",
+		"range": "<mono>{start}–{end}</mono> จาก <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> จาก <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "การดำเนินการเพิ่มเติม"
+	},
+	"emojiPicker": {
+		"search": "ค้นหา",
+		"clear": "ล้าง",
+		"categories": {
+			"suggested": "ใช้บ่อย",
+			"custom": "อีโมจิกำหนดเอง",
+			"smileysPeople": "หน้ายิ้มและผู้คน",
+			"animalsNature": "สัตว์และธรรมชาติ",
+			"foodDrink": "อาหารและเครื่องดื่ม",
+			"travelPlaces": "การเดินทางและสถานที่",
+			"activities": "กิจกรรม",
+			"objects": "สิ่งของ",
+			"symbols": "สัญลักษณ์",
+			"flags": "ธง"
+		}
+	},
+	"groups": {
+		"defaultGroup": "ค่าเริ่มต้น",
+		"collapseAll": "ยุบทั้งหมด",
+		"expandAll": "ขยายทั้งหมด"
+	},
+	"groupPicker": {
+		"label": "กลุ่ม",
+		"optional": "(ไม่บังคับ)",
+		"placeholder": "ชื่อกลุ่ม",
+		"clear": "ล้างกลุ่ม",
+		"search": "ค้นหาหรือสร้างกลุ่ม…",
+		"create": "สร้าง “{name}”",
+		"empty": "พิมพ์ชื่อกลุ่ม"
+	},
+	"imageUpload": {
+		"label": "รูปภาพ",
+		"hint": "JPEG, PNG หรือ WebP ครอปเป็น 512×512",
+		"replace": "แทนที่"
+	},
+	"calendar": {
+		"previousMonth": "เดือนก่อนหน้า",
+		"nextMonth": "เดือนถัดไป"
+	},
+	"searchSelect": {
+		"noMatch": "ไม่มีตัวกรองที่ตรงกัน"
+	},
+	"select": {
+		"noOptions": "ไม่มีตัวเลือก"
+	},
+	"sidebar": {
+		"title": "แถบด้านข้าง",
+		"description": "แสดงแถบด้านข้างบนมือถือ",
+		"resize": "ปรับขนาดแถบด้านข้าง",
+		"close": "ปิดแถบด้านข้าง",
+		"toggle": "สลับแถบด้านข้าง"
+	},
+	"threadSource": {
+		"web": "ในแอป",
+		"api": "ภายนอก",
+		"trigger": "ทริกเกอร์",
+		"initiatedFrom": "เธรดเริ่มจาก {source}"
+	},
+	"threadBadge": {
+		"new": "ใหม่",
+		"awaitingApproval": "รอการอนุมัติจากคุณ"
+	},
+	"toolState": {
+		"alwaysAllow": "อนุญาตเสมอ",
+		"needsApproval": "ต้องอนุมัติ",
+		"disabled": "ปิดใช้"
+	},
+	"viewToggle": {
+		"table": "มุมมองตาราง",
+		"cards": "มุมมองการ์ด"
+	},
+	"visibility": {
+		"label": "การมองเห็น",
+		"personal": "ส่วนตัว",
+		"workspace": "เวิร์กสเปซ",
+		"teams": "ทีม",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "มองเห็นได้โดยทีม",
+		"selectedTeam": "ทีมที่เลือก",
+		"searchTeams": "ค้นหาทีม…",
+		"noTeams": "ไม่พบทีม",
+		"selectAtLeastOneTeam": "เลือกอย่างน้อยหนึ่งทีม",
+		"picker": {
+			"personal": "เฉพาะคุณและผู้ดูแลเวิร์กสเปซ",
+			"workspace": "สมาชิกทุกคนในเวิร์กสเปซ",
+			"teams": "สมาชิกของทีมที่เลือก"
+		},
+		"filter": {
+			"all": "ทั้งหมด",
+			"allDescription": "การมองเห็นทุกแบบ",
+			"personal": "เฉพาะเจ้าของและผู้ดูแลเวิร์กสเปซ",
+			"workspace": "มองเห็นได้โดยสมาชิกทุกคนในเวิร์กสเปซ",
+			"teams": "มองเห็นได้โดยทีมที่เลือก"
+		}
+	}
+}

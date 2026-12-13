@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Nie udało się sprawdzić stanu powiadomień.",
+		"disableFailed": "Nie udało się wyłączyć powiadomień przeglądarki.",
+		"enableFailed": "Nie udało się włączyć powiadomień przeglądarki."
+	},
+	"workspaces": {
+		"loadFailed": "Nie udało się załadować obszarów roboczych."
+	}
+}

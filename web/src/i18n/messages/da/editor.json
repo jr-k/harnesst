@@ -1,0 +1,61 @@
+{
+	"agents": "Agenter",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} other {# agenter}}",
+	"effort": {
+		"label": "Ræsonneringsindsats",
+		"default": "Standard ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Bruges af"
+	},
+	"agentPicker": {
+		"title": "Vælg en agent",
+		"description": "Kørsler udføres med denne agents værktøjer",
+		"search": "Søg efter en agent...",
+		"empty": "Ingen agenter fundet."
+	},
+	"multiPicker": {
+		"placeholder": "Vælg agenter",
+		"search": "Søg i agenter",
+		"empty": "Ingen agenter fundet",
+		"selected": "{count} valgt",
+		"selectMatches": "Vælg resultater",
+		"selectAll": "Vælg alle"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "De agenter, du vælger, kan bruge værktøjerne i {name}. Du kan ændre det senere fra hver agent.",
+		"descriptionSkill": "De agenter, du vælger, kan følge {name}. Du kan ændre det senere fra hver agent.",
+		"addFailed": "Den kunne ikke tilføjes.",
+		"added": "{name} tilføjet til {count, plural, one {# agent} other {# agenter}}.",
+		"title": "Vil du tilføje {name} til agenter?",
+		"notAdded": "Ikke tilføjet til {count, plural, one {# agent} other {# agenter}}:",
+		"notNow": "Ikke nu",
+		"adding": "Tilføjer…",
+		"submit": "Tilføj til agenter",
+		"submitCount": "Tilføj til {count, plural, one {# agent} other {# agenter}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "De agenter, du vælger, kan bruge værktøjerne i {name}.",
+		"descriptionSkill": "De agenter, du vælger, kan følge {name}.",
+		"updateFailed": "Den kunne ikke opdateres.",
+		"lockedNote": "Bruges også af {count, plural, one {# agent} other {# agenter}}, som du ikke kan konfigurere.",
+		"notUpdated": "Ikke opdateret på {count, plural, one {# agent} other {# agenter}}:",
+		"changedAdded": "{name} tilføjet til {added, plural, one {# agent} other {# agenter}}.",
+		"changedRemoved": "{name} fjernet fra {removed, plural, one {# agent} other {# agenter}}.",
+		"changedBoth": "{name} tilføjet til {added, plural, one {# agent} other {# agenter}} og fjernet fra {removed, plural, one {# agent} other {# agenter}}.",
+		"add": "Tilføj til agenter",
+		"manage": "Administrer agenter",
+		"title": "Agenter, der bruger {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Vælg model",
+		"unavailable": "<name>{model}</name><muted>, ikke tilgængelig</muted>",
+		"title": "Vælg en model",
+		"description": "Vælg den model, der udfører instruktionerne",
+		"search": "Søg i modeller...",
+		"currently": "Aktuelt {name}",
+		"empty": "Ingen modeller fundet."
+	}
+}

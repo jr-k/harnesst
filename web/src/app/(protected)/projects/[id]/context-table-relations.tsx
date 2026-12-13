@@ -19,6 +19,7 @@ import {
 	Sheet,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { searchProjectContextLinks } from "@/lib/api/resources/projects";
@@ -73,35 +74,40 @@ const SEARCH_DELAY_MS = 250;
 
 export type RelationTargets = Record<string, ProjectContextLink>;
 
+type T = ReturnType<typeof useTranslations<"projects.relations">>;
+
 /** What a reference column's editor searches, and how it says so. */
 function columnSearch(
 	column: ProjectTableColumn,
 	targets: RelationTargets,
+	t: T,
 ): { filter: { kind?: ProjectContextLinkKind; file?: string }; placeholder: string } {
 	switch (column.type) {
 		case "markdown_ref":
-			return { filter: { kind: "markdown" }, placeholder: "Search Markdown files" };
+			return { filter: { kind: "markdown" }, placeholder: t("searchMarkdown") };
 		case "todo_list_ref":
-			return { filter: { kind: "todo" }, placeholder: "Search todo lists" };
+			return { filter: { kind: "todo" }, placeholder: t("searchTodoLists") };
 		case "todo_item_ref":
-			return { filter: { kind: "todo_item" }, placeholder: "Search todo items" };
+			return { filter: { kind: "todo_item" }, placeholder: t("searchTodoItems") };
 		default: {
 			if (!column.target) {
-				return { filter: {}, placeholder: "Search files, todos and rows" };
+				return { filter: {}, placeholder: t("searchAll") };
 			}
 			const table = targets[`file:${column.target}`] as ProjectContextLink | undefined;
 			return {
 				filter: { kind: "table_row", file: column.target },
 				placeholder:
-					table && !table.missing ? `Search rows of ${table.label}` : "Search rows",
+					table && !table.missing
+						? t("searchRowsOf", { table: table.label })
+						: t("searchRows"),
 			};
 		}
 	}
 }
 
-function linkTitle(link: ProjectContextLink | undefined): string {
-	if (!link) return "Loading";
-	if (link.missing) return "This item no longer exists";
+function linkTitle(link: ProjectContextLink | undefined, t: T): string {
+	if (!link) return t("loading");
+	if (link.missing) return t("missing");
 	return link.detail ? `${link.label} / ${link.detail}` : link.label;
 }
 
@@ -123,13 +129,14 @@ export function RelationPill({
 	onOpen?: (event: MouseEvent) => void;
 	className?: string;
 }) {
+	const t = useTranslations("projects.relations");
 	const Icon = link ? LINK_ICONS[link.kind] : FileText;
 	const missing = link?.missing ?? false;
 	const style = KIND_STYLES[!link || missing ? "missing" : link.kind];
 	return (
 		<span
 			data-ref={reference}
-			title={linkTitle(link)}
+			title={linkTitle(link, t)}
 			onClick={onOpen}
 			className={cn(
 				"group/pill inline-flex h-[22px] max-w-[180px] shrink-0 items-center gap-1 rounded-[5px] border pr-0.5 pl-1.5 text-[11.5px] font-medium shadow-[0_1px_2px_-1px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_1px_2px_-1px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)]",
@@ -141,13 +148,13 @@ export function RelationPill({
 		>
 			<Icon className={cn("size-3 shrink-0", style.icon)} />
 			<span className={cn("truncate", missing && "line-through")}>
-				{link?.label ?? "Loading"}
+				{link?.label ?? t("loading")}
 			</span>
 			{onRemove && (
 				<button
 					type="button"
 					tabIndex={-1}
-					aria-label={`Remove ${link?.label ?? "link"}`}
+					aria-label={link ? t("remove", { label: link.label }) : t("removeLink")}
 					onMouseDown={(event) => {
 						event.stopPropagation();
 						event.preventDefault();
@@ -187,6 +194,7 @@ export function RelationEditor({
 	onOpenFile?: (fileId: string, reference: string) => void;
 	onClose: (move: { dr: number; dc: number } | null) => void;
 }) {
+	const t = useTranslations("projects.relations");
 	const inputRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState(initialQuery);
@@ -197,7 +205,7 @@ export function RelationEditor({
 	const [failed, setFailed] = useState(false);
 	const [highlight, setHighlight] = useState(0);
 	const firstSearch = useRef(true);
-	const { filter, placeholder } = columnSearch(column, targets);
+	const { filter, placeholder } = columnSearch(column, targets, t);
 	const { kind, file } = filter;
 
 	useEffect(() => {
@@ -340,7 +348,7 @@ export function RelationEditor({
 						role="combobox"
 						aria-expanded
 						aria-controls="relation-results"
-						aria-label={`Link to ${column.name}`}
+						aria-label={t("linkTo", { column: column.name })}
 						placeholder={placeholder}
 						className="h-full min-w-0 flex-1 bg-transparent text-[12.5px] text-foreground outline-none placeholder:text-faint"
 					/>
@@ -358,10 +366,10 @@ export function RelationEditor({
 					)}
 				>
 					{failed ? (
-						<p className="px-2 py-3 text-[11.5px] text-meta">The search failed.</p>
+						<p className="px-2 py-3 text-[11.5px] text-meta">{t("searchFailed")}</p>
 					) : results.length === 0 ? (
 						<p className="px-2 py-3 text-[11.5px] text-meta">
-							{loading ? "Searching" : "Nothing matches."}
+							{loading ? t("searching") : t("noMatch")}
 						</p>
 					) : (
 						results.map((link, index) => {

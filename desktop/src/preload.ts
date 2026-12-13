@@ -7,6 +7,7 @@ import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 if (location.protocol === "file:") {
 	contextBridge.exposeInMainWorld("harnesstDesktop", {
 		getState: () => ipcRenderer.invoke("launcher:get-state"),
+		getLocale: () => ipcRenderer.invoke("launcher:get-locale"),
 		chooseLocal: () => ipcRenderer.invoke("launcher:choose-local"),
 		chooseRemote: (url: string) => ipcRenderer.invoke("launcher:choose-remote", url),
 		retry: () => ipcRenderer.invoke("launcher:retry"),
@@ -15,6 +16,11 @@ if (location.protocol === "file:") {
 		onState: (listener: (state: unknown) => void) => {
 			ipcRenderer.on("launcher:state", (_event: IpcRendererEvent, state: unknown) => {
 				listener(state);
+			});
+		},
+		onLocale: (listener: (locale: unknown) => void) => {
+			ipcRenderer.on("launcher:locale", (_event: IpcRendererEvent, locale: unknown) => {
+				listener(locale);
 			});
 		},
 	});

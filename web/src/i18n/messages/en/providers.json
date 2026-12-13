@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Loading workspace",
+		"loading": "Loading workspace…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "The authorization URL is invalid.",
+		"missingSignIn": "This server is missing the separate sign-in page required for manual OAuth.",
+		"allowPopups": "Allow pop-ups for this site, then try again.",
+		"clipboardEmpty": "The clipboard is empty.",
+		"clipboardFailed": "Could not read the clipboard. Paste the complete address into the field instead.",
+		"pasteAddress": "Paste the complete address from your browser.",
+		"finishFailed": "Could not finish the connection. Restart authorization and try again.",
+		"connected": "{name} is connected.",
+		"refreshFailed": "Connected, but this page could not refresh automatically.",
+		"title": "Connect {name}",
+		"titleFallback": "Connect the MCP server",
+		"description": "Sign in first, then start authorization and return the redirect address.",
+		"stepsLabel": "OAuth connection steps",
+		"stepsTitle": "Connection steps",
+		"steps": {
+			"signIn": "Sign in to the service",
+			"redirect": "Get the redirect address",
+			"callback": "Paste the callback address"
+		},
+		"signIn": {
+			"title": "Sign in to {name}",
+			"titleFallback": "Sign in to the service",
+			"body": "Open the service and complete sign-in first. This step does not start OAuth and will not redirect you to 127.0.0.1.",
+			"open": "Open {name}",
+			"openFallback": "Open the service"
+		},
+		"redirect": {
+			"title": "Get the redirect address",
+			"body": "Now start authorization. The service opens again and, after approval, redirects the browser to 127.0.0.1.",
+			"note": "The browser may report that it cannot connect. This is expected. Keep that page open so you can copy its complete address.",
+			"button": "Get redirect address"
+		},
+		"callback": {
+			"title": "Paste the callback address",
+			"body": "Copy the complete 127.0.0.1 address from the browser address bar, then paste it below.",
+			"paste": "Paste address from clipboard",
+			"label": "Callback address",
+			"sensitive": "The callback address is sensitive and temporary. Do not share it."
+		}
+	},
+	"onboarding": {
+		"title": "Set up your experience",
+		"description": "{steps, select, two {Two quick choices} other {Three quick choices}} to make {appName} work the way you prefer.",
+		"stepsLabel": "Preference onboarding steps",
+		"skip": "Skip for now",
+		"finish": "Finish",
+		"saveFailed": "Could not save your onboarding progress. Please try again.",
+		"webPush": {
+			"loading": "Checking notification status…",
+			"unsupported": "This browser does not support Web Push notifications.",
+			"notConfigured": "Browser notifications are not configured on this deployment.",
+			"denied": "Permission is blocked. Allow notifications in your browser settings first.",
+			"disabled": "Receive a system notification when an agent finishes, even in the background.",
+			"enabled": "System notifications are enabled on this browser.",
+			"error": "Could not check notification status."
+		},
+		"notifications": {
+			"title": "Browser notifications",
+			"description": "Let {appName} tell you when an answer is ready, even when you are working in another tab or app.",
+			"settingTitle": "Notify me when an agent finishes",
+			"settingDescription": "This permission belongs to this browser and can be changed later."
+		},
+		"sound": {
+			"title": "Response sound",
+			"description": "Use a short sound as a quiet cue that the current response has finished.",
+			"settingTitle": "Play a sound when a response is ready",
+			"settingDescription": "Useful when a long-running answer is open in the background."
+		},
+		"links": {
+			"title": "External links",
+			"description": "Choose whether assistant links pause for a safety confirmation before leaving the app.",
+			"settingTitle": "Confirm before opening external links",
+			"settingDescription": "Ctrl/Cmd+click can still open a link directly in a new tab."
+		}
+	}
+}

@@ -5,6 +5,7 @@
  * live here and nowhere else. No React, no stores, no toasts; failures reject
  * with `ApiError`. Cache updates belong to the store that calls these.
  */
+import { getTranslator } from "@/i18n/translator";
 import { api } from "@/lib/api/client";
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
 import type { Paginated } from "@/types/api";
@@ -363,7 +364,9 @@ export async function getPublicConversation(
 		credentials: "omit",
 		cache: "no-store",
 	});
-	if (!response.ok) throw new Error("This shared conversation is unavailable.");
+	if (!response.ok) {
+		throw new Error(getTranslator("lib.sharedConversation")("unavailable"));
+	}
 	return (await response.json()) as PublicConversation;
 }
 
@@ -380,7 +383,9 @@ export async function getPublicArtifact(
 			cache: "no-store",
 		},
 	);
-	if (!response.ok) throw new Error("This shared file is unavailable.");
+	if (!response.ok) {
+		throw new Error(getTranslator("lib.sharedConversation")("fileUnavailable"));
+	}
 	return response.blob();
 }
 

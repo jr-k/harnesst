@@ -7,6 +7,7 @@ import {
 	type IpcMainInvokeEvent,
 	ipcMain,
 	Menu,
+	type MenuItem,
 	type MenuItemConstructorOptions,
 	Notification,
 	nativeTheme,
@@ -17,10 +18,12 @@ import { parseBackendEnv, savedBackendEnv } from "./backend-env";
 import { browserHost } from "./browser";
 import { ComputerBridge } from "./computer";
 import { type Mode, normalizeServerUrl, readConfig, updateConfig } from "./config";
+import { launcherLocale, roleLabel, startLanguage, t } from "./i18n";
 import { requestLocalNetworkAccess } from "./local-network";
 import { applyNavigationPolicy, restrictPermissions } from "./navigation";
 import { dataDir, logsDir, preloadPath, staticDir } from "./paths";
 import { delay } from "./processes";
+import { appSession } from "./session";
 import { LocalStack, type StartStep, type StopStep } from "./stack";
 import { installOnQuit, readyUpdateVersion, startUpdater, updateMenuItem } from "./updater";
 
@@ -130,7 +133,7 @@ function createAppWindow(mode: Mode): BrowserWindow {
 		backgroundColor: nativeTheme.shouldUseDarkColors ? "#0c0c0c" : "#eeeeec",
 		show: false,
 		webPreferences: {
-			partition: `persist:${mode}`,
+			session: appSession(mode),
 			preload: preloadPath,
 			contextIsolation: true,
 			sandbox: true,
@@ -261,8 +264,8 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 	// The installer runs once the app has quit, with no window of its own.
 	if (Notification.isSupported()) {
 		new Notification({
-			title: `Installing Harnesst ${version}`,
-			body: "Harnesst reopens by itself in a minute or two.",
+			title: t("update.installingTitle", { version }),
+			body: t("update.installingBody"),
 		}).show();
 	}
 }
@@ -271,7 +274,7 @@ async function prepareUpdateInstall(version: string): Promise<void> {
 async function restoreLocalSession(win: BrowserWindow, url: string): Promise<void> {
 	if (!stack || !appOrigin) return;
 	if (Date.now() - lastSessionRestore < 5000) {
-		await fail("local", "The local session could not be opened. See backend.log.");
+		await fail("local", t("start.sessionFailed"));
 		return;
 	}
 	lastSessionRestore = Date.now();
@@ -358,13 +361,15 @@ async function launchRemote(serverUrl: string): Promise<void> {
 	try {
 		await fetch(serverUrl, { signal: AbortSignal.timeout(15_000) });
 	} catch {
-		await fail("remote", `${serverUrl} could not be reached. Check the address and your connection.`);
+		await fail("remote", t("start.unreachable", { url: serverUrl }));
 		return;
 	}
 	appOrigin = new URL(serverUrl).origin;
 	const win = createAppWindow("remote");
 	win.webContents.on("did-fail-load", (_event, code, description, _url, isMainFrame) => {
-		if (isMainFrame && code !== -3) void fail("remote", `${serverUrl} could not be loaded (${description}).`);
+		if (isMainFrame && code !== -3) {
+			void fail("remote", t("start.loadFailed", { url: serverUrl, reason: description }));
+		}
 	});
 	try {
 		await win.loadURL(serverUrl);
@@ -446,6 +451,7 @@ function registerSettingsIpc(): void {
 
 function registerLauncherIpc(): void {
 	ipcMain.handle("launcher:get-state", (event) => (fromLauncher(event) ? state : null));
+	ipcMain.handle("launcher:get-locale", (event) => (fromLauncher(event) ? launcherLocale() : null));
 	ipcMain.handle("launcher:choose-local", (event) => {
 		if (!fromLauncher(event)) return;
 		updateConfig({ mode: "local" });
@@ -455,7 +461,7 @@ function registerLauncherIpc(): void {
 		if (!fromLauncher(event)) return;
 		const serverUrl = typeof value === "string" ? normalizeServerUrl(value) : null;
 		if (!serverUrl) {
-			return { error: "Enter a valid address, for example https://harnesst.example.com" };
+			return { error: t("start.invalidServerUrl") };
 		}
 		updateConfig({ mode: "remote", serverUrl });
 		void launchRemote(serverUrl);
@@ -472,52 +478,67 @@ function registerLauncherIpc(): void {
 	});
 }
 
+function localizedItem(item: MenuItem): MenuItemConstructorOptions {
+	if (item.type === "separator") return { type: "separator" };
+	return {
+		role: item.role ?? undefined,
+		label: roleLabel(item.label),
+		submenu: item.submenu?.items.map(localizedItem),
+	};
+}
+
+/** Electron's own item for `role` (with its platform's submenu), in the app's language. */
+function roleItem(role: NonNullable<MenuItemConstructorOptions["role"]>): MenuItemConstructorOptions {
+	return localizedItem(Menu.buildFromTemplate([{ role }]).items[0]);
+}
+
 function buildMenu(): void {
 	const appMenu: MenuItemConstructorOptions = {
 		label: app.name,
 		submenu: [
-			{ role: "about" },
+			roleItem("about"),
 			updateMenuItem(),
 			{ type: "separator" },
-			{ role: "services" },
+			roleItem("services"),
 			{ type: "separator" },
-			{ role: "hide" },
-			{ role: "hideOthers" },
-			{ role: "unhide" },
+			roleItem("hide"),
+			roleItem("hideOthers"),
+			roleItem("unhide"),
 			{ type: "separator" },
-			{ role: "quit" },
+			roleItem("quit"),
 		],
 	};
 	const template: MenuItemConstructorOptions[] = [
 		...(isMac ? [appMenu] : []),
 		{
-			label: "File",
+			label: t("menu.file"),
 			submenu: [
 				{
-					label: "Choose how to run Harnesst…",
+					label: t("menu.chooseMode"),
 					click: () => {
 						void chooseMode();
 					},
 				},
 				{
-					label: "Open logs folder",
+					label: t("menu.openLogs"),
 					click: () => {
 						fs.mkdirSync(logsDir, { recursive: true });
 						void shell.openPath(logsDir);
 					},
 				},
 				{ type: "separator" },
-				isMac ? { role: "close" } : { role: "quit" },
+				roleItem(isMac ? "close" : "quit"),
 			],
 		},
-		{ role: "editMenu" },
-		{ role: "viewMenu" },
-		{ role: "windowMenu" },
+		roleItem("editMenu"),
+		roleItem("viewMenu"),
+		roleItem("windowMenu"),
 		{
 			role: "help",
+			label: t("role.help"),
 			submenu: [
 				{
-					label: "Harnesst on GitHub",
+					label: t("menu.github"),
 					click: () => {
 						void shell.openExternal("https://github.com/jr-k/harnesst");
 					},
@@ -527,6 +548,11 @@ function buildMenu(): void {
 		},
 	];
 	Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+function languageChanged(): void {
+	buildMenu();
+	launcher?.webContents.send("launcher:locale", launcherLocale());
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -591,6 +617,7 @@ if (!app.requestSingleInstanceLock()) {
 		registerLauncherIpc();
 		registerSettingsIpc();
 		await browserHost.start(fromAppPage);
+		await startLanguage(languageChanged);
 		buildMenu();
 		const installing = await pendingInstall();
 		if (installing) {

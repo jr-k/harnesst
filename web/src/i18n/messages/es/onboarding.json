@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Conecta un LLM",
+		"description": "Elige cómo pagas, conecta un proveedor y luego selecciona los modelos que puede usar tu espacio de trabajo. Las credenciales se cifran antes de guardarse.",
+		"howYouPay": "Cómo pagas",
+		"howPaidAria": "Cómo se pagan los modelos",
+		"billing": {
+			"apiKey": "Clave de API",
+			"apiKeyDescription": "Paga a un proveedor por token o indica un endpoint de Ollama.",
+			"subscription": "Suscripción",
+			"subscriptionDescription": "Inicia sesión con tu propio plan de Claude o ChatGPT."
+		},
+		"yourPlan": "Tu plan",
+		"planDescriptionDesktop": "Sus modelos se activan para ti al momento y puedes ajustarlos abajo.",
+		"planDescription": "Ejecuta tus propias conversaciones y disparadores, y sus modelos se activan al momento. Los demás miembros usan la clave de API del espacio de trabajo o conectan su propio plan desde su perfil.",
+		"enablingModels": "Activando los modelos de tu plan…",
+		"footerKeys": "Puedes añadir o sustituir claves más adelante en <strong>Configuración → Modelos</strong>",
+		"footerSubscriptions": "Puedes gestionar tus suscripciones más adelante en <strong>Perfil → Cuentas conectadas</strong>",
+		"continueToAgents": "Continuar a los agentes",
+		"openingAgents": "Abriendo agentes…"
+	}
+}

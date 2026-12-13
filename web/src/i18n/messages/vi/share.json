@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Cuộc trò chuyện được chia sẻ",
+	"unavailableTitle": "Cuộc trò chuyện không khả dụng",
+	"unavailableDescription": "Liên kết này không hợp lệ hoặc bản công bố đã bị gỡ.",
+	"published": "Đã công bố {date}",
+	"memoriesOn": "Bộ nhớ bật",
+	"memoriesOff": "Bộ nhớ tắt",
+	"activitySummary": "{messages, plural, other {# tin nhắn}} và {tools, plural, other {# lệnh gọi công cụ}}",
+	"messageCount": "{count, plural, other {# tin nhắn}}",
+	"callCount": "/ {count, plural, other {# lệnh gọi}}",
+	"readOnly": "Chỉ đọc",
+	"reasoning": "Suy luận",
+	"promptSent": "Đã gửi lời nhắc: {date}",
+	"responseTime": "Thời gian phản hồi: {duration}",
+	"codeExecution": "Thực thi mã",
+	"webSearch": "Tìm kiếm web",
+	"imageUnavailable": "Hình ảnh được chia sẻ này không khả dụng.",
+	"downloadFile": "Tải xuống {filename}",
+	"fileSizeUnavailable": "{size} / Không khả dụng",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Đã hoàn tất",
+		"failed": "Thất bại",
+		"incomplete": "Chưa hoàn tất",
+		"truncated": "Đang hiển thị bản xem trước. Kết quả gốc có {count, plural, other {# ký tự}}."
+	},
+	"activity": {
+		"title": "Hoạt động của cuộc trò chuyện",
+		"yourMessages": "Tin nhắn của bạn",
+		"assistantMessages": "Tin nhắn của trợ lý",
+		"completedToolCalls": "Lệnh gọi công cụ đã hoàn tất",
+		"failedToolCalls": "Lệnh gọi công cụ thất bại",
+		"incompleteToolCalls": "Lệnh gọi công cụ chưa hoàn tất",
+		"explanation": "Một lệnh gọi công cụ là một hành động được yêu cầu từ máy chủ MCP hoặc sandbox."
+	},
+	"cost": {
+		"unavailable": "Không có thông tin chi phí",
+		"details": "Chi tiết chi phí",
+		"modelCalls": "Lệnh gọi mô hình",
+		"tokens": "Token",
+		"cost": "Chi phí",
+		"total": "Tổng",
+		"knownSubtotal": "Tạm tính đã biết",
+		"input": "Đầu vào",
+		"cachedInput": "Đầu vào từ bộ nhớ đệm",
+		"cacheWrite": "Ghi bộ nhớ đệm",
+		"output": "Đầu ra",
+		"incompleteSubtotal": "{unpriced} trên {total, plural, other {# lệnh gọi mô hình}} không có giá hoặc dữ liệu sử dụng. Khoản tạm tính này chỉ gồm các lệnh gọi có giá.",
+		"incompleteTotal": "{unpriced} trên {total, plural, other {# lệnh gọi mô hình}} không có giá hoặc dữ liệu sử dụng được lưu lại."
+	}
+}

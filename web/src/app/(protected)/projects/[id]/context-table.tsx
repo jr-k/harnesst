@@ -40,6 +40,7 @@ import {
 	Type,
 	X,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { DropdownMenu, type DropdownItem } from "@/components/ui/dropdown-menu";
@@ -57,6 +58,7 @@ import type {
 import {
 	applyTableOperations,
 	cellText,
+	COLUMN_TYPE_KEYS,
 	diffTableOperations,
 	MAX_TABLE_COLUMNS,
 	newTableId,
@@ -73,36 +75,43 @@ import {
 	type RelationTargets,
 } from "./context-table-relations";
 
-const TYPES: { type: ProjectTableColumnType; label: string; icon: LucideIcon }[] = [
-	{ type: "text", label: "Text", icon: Type },
-	{ type: "number", label: "Number", icon: Hash },
-	{ type: "percent", label: "Percent", icon: Percent },
-	{ type: "date", label: "Date", icon: Calendar },
-	{ type: "checkbox", label: "Checkbox", icon: SquareCheck },
-	{ type: "url", label: "Link", icon: Link2 },
-	{ type: "markdown_ref", label: "Markdown reference", icon: FileText },
-	{ type: "todo_list_ref", label: "Todo list reference", icon: ListChecks },
-	{ type: "todo_item_ref", label: "Todo item reference", icon: CircleCheck },
-	{ type: "relation", label: "Relation", icon: Network },
+const TYPES: { type: ProjectTableColumnType; icon: LucideIcon }[] = [
+	{ type: "text", icon: Type },
+	{ type: "number", icon: Hash },
+	{ type: "percent", icon: Percent },
+	{ type: "date", icon: Calendar },
+	{ type: "checkbox", icon: SquareCheck },
+	{ type: "url", icon: Link2 },
+	{ type: "markdown_ref", icon: FileText },
+	{ type: "todo_list_ref", icon: ListChecks },
+	{ type: "todo_item_ref", icon: CircleCheck },
+	{ type: "relation", icon: Network },
 ];
 
 const typeIcon = (type: ProjectTableColumnType) =>
 	TYPES.find((entry) => entry.type === type)?.icon ?? Type;
 
-const typeLabel = (type: ProjectTableColumnType) =>
-	TYPES.find((entry) => entry.type === type)?.label ?? type;
+const localeFormats = new Map<
+	string,
+	{ number: Intl.NumberFormat; date: Intl.DateTimeFormat; collator: Intl.Collator }
+>();
 
-const numberFormat = new Intl.NumberFormat(undefined, {
-	maximumFractionDigits: 10,
-});
-const dateFormat = new Intl.DateTimeFormat(undefined, {
-	dateStyle: "medium",
-	timeZone: "UTC",
-});
+function formatsFor(locale: string) {
+	let formats = localeFormats.get(locale);
+	if (!formats) {
+		formats = {
+			number: new Intl.NumberFormat(locale, { maximumFractionDigits: 10 }),
+			date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }),
+			collator: new Intl.Collator(locale, { numeric: true, sensitivity: "base" }),
+		};
+		localeFormats.set(locale, formats);
+	}
+	return formats;
+}
 
-function displayDate(iso: string): string {
+function displayDate(iso: string, locale: string): string {
 	const date = new Date(`${iso}T00:00:00Z`);
-	return Number.isNaN(date.getTime()) ? iso : dateFormat.format(date);
+	return Number.isNaN(date.getTime()) ? iso : formatsFor(locale).date.format(date);
 }
 
 type SortDirection = "asc" | "desc";
@@ -146,8 +155,6 @@ function readView(fileId: string | null): TableView {
 	}
 }
 
-const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-
 const isEmptyCell = (value: ProjectTableCellValue | undefined) =>
 	value === null ||
 	value === undefined ||
@@ -159,6 +166,7 @@ function searchText(
 	value: ProjectTableCellValue | undefined,
 	column: ProjectTableColumn,
 	targets: RelationTargets,
+	locale: string,
 ): string {
 	if (REFERENCE_TYPES.has(column.type)) {
 		return relationRefs(value)
@@ -168,9 +176,9 @@ function searchText(
 	if (value === null || value === undefined) return "";
 	const text = cellText(value, column);
 	if (column.type === "date" && typeof value === "string") {
-		return `${text} ${displayDate(value)}`;
+		return `${text} ${displayDate(value, locale)}`;
 	}
-	if (typeof value === "number") return `${text} ${numberFormat.format(value)}`;
+	if (typeof value === "number") return `${text} ${formatsFor(locale).number.format(value)}`;
 	return text;
 }
 
@@ -179,13 +187,15 @@ function matchesFilter(
 	column: ProjectTableColumn,
 	filter: string,
 	targets: RelationTargets,
+	locale: string,
 ): boolean {
 	if (column.type === "checkbox") {
 		return filter === "checked" ? value === true : value !== true;
 	}
 	const needle = filter.trim().toLocaleLowerCase();
 	return (
-		!needle || searchText(value, column, targets).toLocaleLowerCase().includes(needle)
+		!needle ||
+		searchText(value, column, targets, locale).toLocaleLowerCase().includes(needle)
 	);
 }
 
@@ -195,12 +205,13 @@ function compareCells(
 	right: ProjectTableCellValue | undefined,
 	column: ProjectTableColumn,
 	targets: RelationTargets,
+	locale: string,
 ): number {
 	if (typeof left === "number" && typeof right === "number") return left - right;
 	if (column.type === "checkbox") return Number(left === true) - Number(right === true);
-	return collator.compare(
-		searchText(left, column, targets),
-		searchText(right, column, targets),
+	return formatsFor(locale).collator.compare(
+		searchText(left, column, targets, locale),
+		searchText(right, column, targets, locale),
 	);
 }
 
@@ -212,6 +223,7 @@ function viewRows(
 	view: TableView,
 	pinned: ReadonlySet<string>,
 	targets: RelationTargets,
+	locale: string,
 ): ProjectTableRow[] {
 	const filters = columns.flatMap((column) => {
 		const filter = view.filters[column.id];
@@ -224,7 +236,7 @@ function viewRows(
 					(row) =>
 						pinned.has(row.id) ||
 						filters.every(({ column, filter }) =>
-							matchesFilter(row.cells[column.id], column, filter, targets),
+							matchesFilter(row.cells[column.id], column, filter, targets, locale),
 						),
 				);
 	const sortColumn = view.sort
@@ -239,7 +251,7 @@ function viewRows(
 		const emptyA = !checkbox && isEmptyCell(a);
 		const emptyB = !checkbox && isEmptyCell(b);
 		if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
-		return sign * compareCells(a, b, sortColumn, targets);
+		return sign * compareCells(a, b, sortColumn, targets, locale);
 	});
 }
 
@@ -295,6 +307,7 @@ function CellEditor({
 	onCommit: (value: string, move: Move | null) => void;
 	onCancel: () => void;
 }) {
+	const t = useTranslations("projects.table");
 	const [value, setValue] = useState(initial);
 	// Enter or Escape unmounts the editor; the blur that follows must not commit again.
 	const settled = useRef(false);
@@ -337,7 +350,7 @@ function CellEditor({
 
 	const shared = {
 		value,
-		"aria-label": `Edit ${column.name}`,
+		"aria-label": t("editCell", { column: column.name }),
 		onKeyDown,
 		onBlur: () => {
 			settle(true);
@@ -407,6 +420,8 @@ function CellDisplay({
 	/** A click on a link opens it (handled by the cell's mouse down). */
 	canOpen: boolean;
 }) {
+	const t = useTranslations("projects.table");
+	const locale = useLocale();
 	if (REFERENCE_TYPES.has(column.type)) {
 		const refs = relationRefs(value);
 		if (refs.length === 0) return null;
@@ -466,18 +481,18 @@ function CellDisplay({
 	}
 	if (value === null || value === undefined || value === "") return null;
 	if (column.type === "number" && typeof value === "number") {
-		return <>{numberFormat.format(value)}</>;
+		return <>{formatsFor(locale).number.format(value)}</>;
 	}
 	if (column.type === "percent" && typeof value === "number") {
 		return <PercentBar value={value} />;
 	}
 	if (column.type === "date" && typeof value === "string") {
-		return <>{displayDate(value)}</>;
+		return <>{displayDate(value, locale)}</>;
 	}
 	if (column.type === "url") {
 		return (
 			<span
-				title={`${String(value)} (Cmd or Ctrl + click to open)`}
+				title={t("openLinkHint", { url: String(value) })}
 				className="text-brand underline decoration-brand/30 underline-offset-2"
 			>
 				{String(value).replace(/^https?:\/\//, "")}
@@ -488,6 +503,7 @@ function CellDisplay({
 }
 
 function PercentBar({ value }: { value: number }) {
+	const locale = useLocale();
 	const width = Math.min(Math.max(value, 0), 100);
 	return (
 		<span className="flex items-center gap-2.5">
@@ -501,7 +517,7 @@ function PercentBar({ value }: { value: number }) {
 				/>
 			</span>
 			<span className="min-w-11 shrink-0 text-right tabular-nums">
-				{numberFormat.format(value)}%
+				{formatsFor(locale).number.format(value)}%
 			</span>
 		</span>
 	);
@@ -572,6 +588,11 @@ export function TableGrid({
 	/** The row a reference points to, scrolled to and marked. */
 	highlightedRowId?: string | null;
 }) {
+	const t = useTranslations("projects.table");
+	const tt = useTranslations("projects.columnTypes");
+	const tc = useTranslations("common");
+	const locale = useLocale();
+	const typeLabel = (type: ProjectTableColumnType) => tt(COLUMN_TYPE_KEYS[type]);
 	const confirm = useConfirmDialog();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [rawActive, setActive] = useState<Pos | null>(null);
@@ -591,7 +612,7 @@ export function TableGrid({
 		const live = projectTables.find((file) => file.id === target);
 		if (live) return live.path;
 		const link = targets[`file:${target}`] as ProjectContextLink | undefined;
-		return link && !link.missing ? link.label : "a missing table";
+		return link && !link.missing ? link.label : t("missingTable");
 	};
 
 	// Each edit keeps the operations that revert it and those that replay it, so
@@ -672,7 +693,7 @@ export function TableGrid({
 		? columns.find((column) => column.id === view.sort?.columnId)
 		: undefined;
 	const filtered = columns.some((column) => view.filters[column.id]);
-	const rows = viewRows(table.rows, columns, view, pinned, targets);
+	const rows = viewRows(table.rows, columns, view, pinned, targets, locale);
 
 	const changeView = (change: (current: TableView) => TableView) => {
 		setView(change);
@@ -766,9 +787,9 @@ export function TableGrid({
 		const count = checkedRows.length;
 		if (count === 0) return;
 		const accepted = await confirm({
-			title: count === 1 ? "Delete this row?" : `Delete ${count} rows?`,
-			description: "Their cells will be removed from the table.",
-			confirmLabel: count === 1 ? "Delete row" : `Delete ${count} rows`,
+			title: t("deleteRowsConfirm.title", { count }),
+			description: t("deleteRowsConfirm.description"),
+			confirmLabel: t("deleteRows", { count }),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1163,9 +1184,9 @@ export function TableGrid({
 		const filled = rows.filter((row) => row.cells[column.id] != null).length;
 		if (filled > 0) {
 			const accepted = await confirm({
-				title: `Delete the column ${column.name}?`,
-				description: `Its ${filled} filled cell${filled === 1 ? "" : "s"} will be removed.`,
-				confirmLabel: "Delete column",
+				title: t("deleteColumnConfirm.title", { column: column.name }),
+				description: t("deleteColumnConfirm.description", { count: filled }),
+				confirmLabel: t("deleteColumn"),
 				destructive: true,
 			});
 			if (!accepted) return;
@@ -1187,7 +1208,7 @@ export function TableGrid({
 		const direction = view.sort?.columnId === column.id ? view.sort.direction : null;
 		return [
 			{
-				label: "Sort ascending",
+				label: t("sortAscending"),
 				icon: <ArrowUpNarrowWide />,
 				active: direction === "asc",
 				onClick: () => {
@@ -1195,7 +1216,7 @@ export function TableGrid({
 				},
 			},
 			{
-				label: "Sort descending",
+				label: t("sortDescending"),
 				icon: <ArrowDownWideNarrow />,
 				active: direction === "desc",
 				onClick: () => {
@@ -1205,7 +1226,7 @@ export function TableGrid({
 			...(direction
 				? [
 						{
-							label: "Clear sort",
+							label: t("clearSort"),
 							icon: <X />,
 							onClick: () => {
 								setSort(column.id, null);
@@ -1214,7 +1235,7 @@ export function TableGrid({
 					]
 				: []),
 			{
-				label: view.filters[column.id] ? "Edit filter" : "Filter",
+				label: view.filters[column.id] ? t("editFilter") : t("filter"),
 				icon: <ListFilter />,
 				onClick: () => {
 					openFilter(column.id);
@@ -1223,7 +1244,7 @@ export function TableGrid({
 			...(view.filters[column.id]
 				? [
 						{
-							label: "Clear filter",
+							label: t("clearFilter"),
 							icon: <X />,
 							onClick: () => {
 								setFilter(column.id, "");
@@ -1241,21 +1262,21 @@ export function TableGrid({
 			...viewMenu(column),
 			{ separator: true },
 			{
-				label: "Rename",
+				label: tc("rename"),
 				icon: <Pencil />,
 				onClick: () => {
 					setRenaming(column.id);
 				},
 			},
 			{
-				label: "Insert column left",
+				label: t("insertColumnLeft"),
 				icon: <ArrowLeft />,
 				onClick: () => {
 					insertColumn(index);
 				},
 			},
 			{
-				label: "Insert column right",
+				label: t("insertColumnRight"),
 				icon: <ArrowRight />,
 				onClick: () => {
 					insertColumn(index + 1);
@@ -1264,7 +1285,7 @@ export function TableGrid({
 			...(index > 0
 				? [
 						{
-							label: "Move left",
+							label: t("moveLeft"),
 							icon: <ArrowLeft />,
 							onClick: () => {
 								onOperations([
@@ -1277,7 +1298,7 @@ export function TableGrid({
 			...(index < colCount - 1
 				? [
 						{
-							label: "Move right",
+							label: t("moveRight"),
 							icon: <ArrowRight />,
 							onClick: () => {
 								onOperations([
@@ -1293,20 +1314,20 @@ export function TableGrid({
 				: []),
 			{ separator: true },
 			{
-				label: "Type",
+				label: t("type"),
 				icon: <ColumnTypeIcon className="size-[15px]" />,
 				description:
 					column.type === "relation"
-						? (projectTables.find((file) => file.id === column.target)?.path ?? "Relation")
+						? (projectTables.find((file) => file.id === column.target)?.path ?? tt("relation"))
 						: typeLabel(column.type),
-				submenu: TYPES.map(({ type, label, icon: Icon }): DropdownItem => {
+				submenu: TYPES.map(({ type, icon: Icon }): DropdownItem => {
 					if (type === "relation") {
 						const current =
 							column.type === "relation" && column.target
 								? targetPath(column.target).split("/").at(-1)
 								: undefined;
 						return {
-							label: "Relation to a table",
+							label: t("relationToTable"),
 							icon: <Icon />,
 							description: current,
 							submenu:
@@ -1315,7 +1336,7 @@ export function TableGrid({
 											const active =
 												column.type === "relation" && column.target === file.id;
 											return {
-												label: file.id === fileId ? `${file.path} (this table)` : file.path,
+												label: file.id === fileId ? t("thisTable", { path: file.path }) : file.path,
 												icon: <Sheet />,
 												active,
 												onClick: () => {
@@ -1332,11 +1353,11 @@ export function TableGrid({
 												},
 											};
 										})
-									: [{ sectionLabel: "No table in this project yet" }],
+									: [{ sectionLabel: t("noTables") }],
 						};
 					}
 					return {
-						label,
+						label: typeLabel(type),
 						icon: <Icon />,
 						active: column.type === type,
 						onClick: () => {
@@ -1349,7 +1370,7 @@ export function TableGrid({
 			},
 			{ separator: true },
 			{
-				label: "Delete column",
+				label: t("deleteColumn"),
 				icon: <Trash2 />,
 				destructive: true,
 				onClick: () => {
@@ -1362,9 +1383,12 @@ export function TableGrid({
 	const deleteSpan = async (span: ProjectTableRow[], where: "above" | "below", keep: number) => {
 		const count = span.length;
 		const accepted = await confirm({
-			title: count === 1 ? `Delete the row ${where}?` : `Delete the ${count} rows ${where}?`,
-			description: "Their cells will be removed from the table.",
-			confirmLabel: count === 1 ? "Delete row" : `Delete ${count} rows`,
+			title:
+				where === "above"
+					? t("deleteAboveConfirm", { count })
+					: t("deleteBelowConfirm", { count }),
+			description: t("deleteRowsConfirm.description"),
+			confirmLabel: t("deleteRows", { count }),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1378,14 +1402,14 @@ export function TableGrid({
 		const below = rows.slice(index + 1);
 		return [
 			{
-				label: "Insert row above",
+				label: t("insertRowAbove"),
 				icon: <ArrowUp />,
 				onClick: () => {
 					insertRow(index);
 				},
 			},
 			{
-				label: "Insert row below",
+				label: t("insertRowBelow"),
 				icon: <ArrowDown />,
 				onClick: () => {
 					insertRow(index + 1);
@@ -1394,7 +1418,7 @@ export function TableGrid({
 			...(index > 0 && !sortedBy
 				? [
 						{
-							label: "Move up",
+							label: t("moveUp"),
 							icon: <ArrowUp />,
 							onClick: () => {
 								onOperations([
@@ -1408,7 +1432,7 @@ export function TableGrid({
 			...(index < rowCount - 1 && !sortedBy
 				? [
 						{
-							label: "Move down",
+							label: t("moveDown"),
 							icon: <ArrowDown />,
 							onClick: () => {
 								onOperations([
@@ -1425,7 +1449,7 @@ export function TableGrid({
 				: []),
 			{ separator: true },
 			{
-				label: doomed.length > 1 ? `Delete ${doomed.length} rows` : "Delete row",
+				label: t("deleteRows", { count: doomed.length }),
 				icon: <Trash2 />,
 				destructive: true,
 				onClick: () => {
@@ -1436,7 +1460,7 @@ export function TableGrid({
 			...(above.length > 0
 				? [
 						{
-							label: above.length === 1 ? "Delete row above" : `Delete ${above.length} rows above`,
+							label: t("deleteRowsAbove", { count: above.length }),
 							icon: <ArrowUpToLine />,
 							destructive: true,
 							onClick: () => {
@@ -1448,7 +1472,7 @@ export function TableGrid({
 			...(below.length > 0
 				? [
 						{
-							label: below.length === 1 ? "Delete row below" : `Delete ${below.length} rows below`,
+							label: t("deleteRowsBelow", { count: below.length }),
 							icon: <ArrowDownToLine />,
 							destructive: true,
 							onClick: () => {
@@ -1464,10 +1488,9 @@ export function TableGrid({
 		return (
 			<div className="flex flex-1 flex-col items-center justify-center rounded-[10px] border border-border bg-card py-12 text-center dark:border-white/[0.07]">
 				<Sheet className="size-7 text-faint" />
-				<p className="mt-3 text-[12.5px] font-semibold text-foreground">No columns yet</p>
+				<p className="mt-3 text-[12.5px] font-semibold text-foreground">{t("empty.title")}</p>
 				<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
-					Add a column, paste cells from a spreadsheet, or let the agent fill this table
-					through the project tools.
+					{t("empty.description")}
 				</p>
 				{canManage && (
 					<button
@@ -1478,7 +1501,7 @@ export function TableGrid({
 						className="mt-4 flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
 					>
 						<Plus className="size-3.5" />
-						Add column
+						{t("addColumn")}
 					</button>
 				)}
 			</div>
@@ -1496,7 +1519,7 @@ export function TableGrid({
 			<div
 				ref={containerRef}
 				role="grid"
-				aria-label="Table"
+				aria-label={t("gridLabel")}
 				aria-rowcount={rowCount + 1}
 				aria-colcount={colCount}
 				tabIndex={0}
@@ -1518,7 +1541,7 @@ export function TableGrid({
 									<span className="flex h-9 items-center pl-2.5">
 										<RowCheckbox
 											checked={allChecked ? true : checkedCount > 0 ? "mixed" : false}
-											label={allChecked ? "Uncheck all rows" : "Check all rows"}
+											label={allChecked ? t("uncheckAllRows") : t("checkAllRows")}
 											onToggle={toggleAllChecked}
 										/>
 									</span>
@@ -1544,7 +1567,7 @@ export function TableGrid({
 												autoFocus
 												defaultValue={column.name}
 												maxLength={100}
-												aria-label="Column name"
+												aria-label={t("columnName")}
 												onFocus={(event) => {
 													event.currentTarget.select();
 												}}
@@ -1571,10 +1594,13 @@ export function TableGrid({
 													tabIndex={-1}
 													title={
 														column.type !== "relation"
-															? `${column.name} (${typeLabel(column.type)})`
+															? t("columnTitle", { column: column.name, type: typeLabel(column.type) })
 															: column.target
-																? `${column.name} (relation to ${targetPath(column.target)})`
-																: `${column.name} (relation: choose its table in the column menu)`
+																? t("relationColumnTitle", {
+																		column: column.name,
+																		target: targetPath(column.target),
+																	})
+																: t("relationColumnNoTarget", { column: column.name })
 													}
 													onMouseDown={(event) => {
 														event.preventDefault();
@@ -1605,7 +1631,7 @@ export function TableGrid({
 													)}
 													{view.filters[column.id] && (
 														<ListFilter
-															aria-label="Filtered"
+															aria-label={t("filtered")}
 															className="size-3 shrink-0 text-brand"
 														/>
 													)}
@@ -1616,13 +1642,13 @@ export function TableGrid({
 														tabIndex={-1}
 														aria-label={
 															view.sort.direction === "asc"
-																? `Sorted ascending by ${column.name}, sort descending`
-																: `Sorted descending by ${column.name}, clear sort`
+																? t("sortedAscendingLabel", { column: column.name })
+																: t("sortedDescendingLabel", { column: column.name })
 														}
 														title={
 															view.sort.direction === "asc"
-																? "Sorted ascending. Click to sort descending"
-																: "Sorted descending. Click to clear"
+																? t("sortedAscendingHint")
+																: t("sortedDescendingHint")
 														}
 														onMouseDown={(event) => {
 															event.preventDefault();
@@ -1649,7 +1675,7 @@ export function TableGrid({
 														<button
 															type="button"
 															tabIndex={-1}
-															aria-label={`${column.name} column actions`}
+															aria-label={t("columnActions", { column: column.name })}
 															className="mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover/head:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
 														>
 															<ChevronDown className="size-3.5" />
@@ -1671,8 +1697,8 @@ export function TableGrid({
 									<button
 										type="button"
 										tabIndex={-1}
-										aria-label="Add column"
-										title="Add column"
+										aria-label={t("addColumn")}
+										title={t("addColumn")}
 										disabled={colCount >= MAX_TABLE_COLUMNS}
 										onClick={() => {
 											insertColumn(colCount);
@@ -1690,8 +1716,8 @@ export function TableGrid({
 									<button
 										type="button"
 										tabIndex={-1}
-										aria-label="Clear filters"
-										title="Clear filters"
+										aria-label={t("clearFilters")}
+										title={t("clearFilters")}
 										onClick={clearFilters}
 										className="flex h-8 w-full cursor-pointer items-center justify-center text-meta transition-colors hover:text-foreground"
 									>
@@ -1720,23 +1746,23 @@ export function TableGrid({
 											{column.type === "checkbox" ? (
 												<select
 													ref={register}
-													aria-label={`Filter ${column.name}`}
+													aria-label={t("filterColumn", { column: column.name })}
 													value={value}
 													onChange={(event) => {
 														setFilter(column.id, event.target.value);
 													}}
 													className={cn(field, "cursor-pointer", !value && "text-faint")}
 												>
-													<option value="">All</option>
-													<option value="checked">Checked</option>
-													<option value="unchecked">Unchecked</option>
+													<option value="">{tc("all")}</option>
+													<option value="checked">{t("checked")}</option>
+													<option value="unchecked">{t("unchecked")}</option>
 												</select>
 											) : (
 												<input
 													ref={register}
 													type="search"
-													aria-label={`Filter ${column.name}`}
-													placeholder="Filter"
+													aria-label={t("filterColumn", { column: column.name })}
+													placeholder={t("filter")}
 													value={value}
 													onChange={(event) => {
 														setFilter(column.id, event.target.value);
@@ -1792,7 +1818,7 @@ export function TableGrid({
 												<span className="flex h-9 items-center pl-2.5">
 													<RowCheckbox
 														checked={rowChecked}
-														label={`Check row ${rowIndex + 1}`}
+														label={t("checkRow", { row: rowIndex + 1 })}
 														onToggle={(extend) => {
 															toggleChecked(rowIndex, extend);
 														}}
@@ -1808,7 +1834,7 @@ export function TableGrid({
 												<button
 													type="button"
 													tabIndex={-1}
-													aria-label={`Select row ${rowIndex + 1}`}
+													aria-label={t("selectRow", { row: rowIndex + 1 })}
 													onMouseDown={(event) => {
 														event.preventDefault();
 														focusGrid();
@@ -1834,7 +1860,7 @@ export function TableGrid({
 															<button
 																type="button"
 																tabIndex={-1}
-																aria-label={`Row ${rowIndex + 1} actions`}
+																aria-label={t("rowActions", { row: rowIndex + 1 })}
 																className="absolute inset-1 flex cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity hover:bg-hover hover:text-foreground group-hover/row:opacity-100 data-[state=open]:opacity-100 max-md:opacity-100 dark:hover:bg-white/10"
 															>
 																<MoreHorizontal className="size-3.5" />
@@ -1999,7 +2025,7 @@ export function TableGrid({
 										className="sticky left-0 flex h-9 cursor-pointer items-center gap-1.5 px-3 text-[12px] text-meta transition-colors hover:text-foreground"
 									>
 										<Plus className="size-3.5" />
-										New row
+										{t("newRow")}
 									</button>
 								</td>
 							</tr>
@@ -2007,18 +2033,18 @@ export function TableGrid({
 					</tbody>
 				</table>
 				{table.rows.length === 0 && !canManage && (
-					<p className="px-3 py-4 text-[11.5px] text-meta">No rows yet.</p>
+					<p className="px-3 py-4 text-[11.5px] text-meta">{t("noRows")}</p>
 				)}
 				{table.rows.length > 0 && rowCount === 0 && (
 					<p className="sticky left-0 px-3 py-4 text-[11.5px] text-meta">
-						No row matches these filters.{" "}
+						{t("noMatch")}{" "}
 						<button
 							type="button"
 							tabIndex={-1}
 							onClick={clearFilters}
 							className="cursor-pointer font-medium text-foreground underline-offset-2 hover:underline"
 						>
-							Clear filters
+							{t("clearFilters")}
 						</button>
 					</p>
 				)}
@@ -2026,11 +2052,11 @@ export function TableGrid({
 			{canManage && checkedCount > 0 && (
 				<div
 					role="toolbar"
-					aria-label="Checked rows"
+					aria-label={t("checkedRows")}
 					className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-[9px] border border-border bg-card py-1 pr-1 pl-3 text-[12px] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.25)] dark:border-white/10"
 				>
 					<span className="mr-2 font-medium text-foreground">
-						{checkedCount === 1 ? "1 row checked" : `${checkedCount} rows checked`}
+						{t("rowsChecked", { count: checkedCount })}
 					</span>
 					<button
 						type="button"
@@ -2040,7 +2066,7 @@ export function TableGrid({
 						}}
 						className="cursor-pointer rounded-[6px] px-2 py-1 text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/[0.06]"
 					>
-						Uncheck
+						{t("uncheck")}
 					</button>
 					<button
 						type="button"
@@ -2050,7 +2076,7 @@ export function TableGrid({
 						className="flex cursor-pointer items-center gap-1.5 rounded-[6px] px-2 py-1 font-medium text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:hover:bg-[#B04A3A]/10"
 					>
 						<Trash2 className="size-3.5" />
-						{checkedCount === 1 ? "Delete row" : `Delete ${checkedCount} rows`}
+						{t("deleteRows", { count: checkedCount })}
 					</button>
 				</div>
 			)}

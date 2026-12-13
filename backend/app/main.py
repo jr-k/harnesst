@@ -1,9 +1,12 @@
 import asyncio
 import logging
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
@@ -29,6 +32,7 @@ from app.database_connections.settings import dbhub_settings
 from app.desktop.router import router as desktop_router
 from app.desktop.settings import desktop_settings
 from app.exceptions import DomainError, root_cause, status_for
+from app.i18n import localize, negotiate
 from app.integrations.langfuse.router import router as langfuse_router
 from app.integrations.slack.consumer import build_slack_run_consumer
 from app.integrations.slack.router import router as slack_router
@@ -250,8 +254,25 @@ app = FastAPI(lifespan=lifespan, version=BACKEND_VERSION)
 # with an auth URL (design review §2.4).
 
 
+def _localized(body: dict[str, Any], request: Request) -> dict[str, Any]:
+    """`body` with its human-readable `detail` in the caller's language."""
+    detail = body.get("detail")
+    if not isinstance(detail, str):
+        return body
+    language = negotiate(request.headers.get("accept-language"))
+    return {**body, "detail": localize(detail, language)}
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error_handler(request: Request, exc: StarletteHTTPException):
+    if isinstance(exc.detail, str):
+        language = negotiate(request.headers.get("accept-language"))
+        exc.detail = localize(exc.detail, language)
+    return await http_exception_handler(request, exc)
+
+
 @app.exception_handler(DomainError)
-async def domain_error_handler(_request: Request, exc: DomainError):
+async def domain_error_handler(request: Request, exc: DomainError):
     """The one translation from a domain failure to a response.
 
     Status and body both come from `app/exceptions.py` — the table and the
@@ -265,7 +286,7 @@ async def domain_error_handler(_request: Request, exc: DomainError):
     status = status_for(exc)
     if status >= 500:
         logger.error("%s: %s", type(exc).__name__, exc.detail, exc_info=exc)
-    return JSONResponse(status_code=status, content=exc.body())
+    return JSONResponse(status_code=status, content=_localized(exc.body(), request))
 
 
 @app.exception_handler(ExceptionGroup)

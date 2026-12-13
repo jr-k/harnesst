@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import { useMemo, useSyncExternalStore } from "react";
 import type { McpUiHostContext, McpUiStyles } from "@modelcontextprotocol/ext-apps";
 
@@ -131,6 +132,7 @@ export function useMcpHostContext(): McpUiHostContext {
 		getTheme,
 		() => "light" as const,
 	);
+	const locale = useLocale();
 
 	// Memoize by theme — style variables only change with the theme class flip.
 	// Without this, every parent re-render produces a new hostContext object,
@@ -142,9 +144,10 @@ export function useMcpHostContext(): McpUiHostContext {
 			styles: {
 				variables: resolveStyleVariables() as McpUiStyles,
 			},
+			locale,
 			platform: "web",
 			deviceCapabilities: { touch: false, hover: true },
 		}),
-		[theme],
+		[theme, locale],
 	);
 }

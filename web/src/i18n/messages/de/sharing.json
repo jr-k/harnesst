@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Die Sichtbarkeit des Projekts konnte nicht gespeichert werden.",
+		"saving": "Sichtbarkeit des Projekts wird gespeichert"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"trigger": "Trigger",
+			"mcpServer": "MCP-Server",
+			"skill": "Skill"
+		},
+		"roles": {
+			"target": "Angefragt",
+			"required": "Erforderlich",
+			"suggested": "Vorgeschlagen"
+		},
+		"cannotManage": "Du kannst das nicht selbst ändern.",
+		"applyFailed": "Die Zugriffsänderungen konnten nicht übernommen werden.",
+		"title": "Zugriffsänderungen prüfen",
+		"description": "Wenn du änderst, wer auf <strong>{name}</strong> zugreifen kann, wirkt sich das auf die verknüpften Ressourcen aus.",
+		"descriptionWithSummary": "Wenn du änderst, wer auf <strong>{name}</strong> zugreifen kann, wirkt sich das auf die verknüpften Ressourcen aus: {summary}.",
+		"descriptionFallback": "Diese Änderung wirkt sich auf verknüpfte Ressourcen aus.",
+		"summaryBoth": "{required, plural, one {# erforderliche Änderung} other {# erforderliche Änderungen}} und {suggested, plural, one {# Vorschlag} other {# Vorschläge}}",
+		"summaryRequired": "{required, plural, one {# erforderliche Änderung} other {# erforderliche Änderungen}}",
+		"summarySuggested": "{suggested, plural, one {# Vorschlag} other {# Vorschläge}}",
+		"blocked": "Diese Änderung kann noch nicht übernommen werden.",
+		"optionalHint": "Die Vorschläge sind optional: Du kannst nur {name} ändern und den Rest später teilen.",
+		"optionalHintFallback": "Die Vorschläge sind optional: Du kannst nur die angefragte Ressource ändern und den Rest später teilen.",
+		"onlyThis": "{kind, select, agent {Nur dieser Agent} project {Nur dieses Projekt} trigger {Nur dieser Trigger} mcpServer {Nur dieser MCP-Server} other {Nur dieser Skill}}",
+		"skipSuggestions": "Vorschläge überspringen",
+		"applying": "Wird übernommen…",
+		"apply": "{count, plural, one {# Änderung} other {# Änderungen}} übernehmen"
+	}
+}

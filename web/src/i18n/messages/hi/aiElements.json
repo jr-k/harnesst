@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "मॉडल ने जवाब देने से मना कर दिया"
+	},
+	"error": {
+		"dismiss": "त्रुटि हटाएँ"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {टास्क} other {टास्क}}"
+	},
+	"loader": {
+		"title": "लोड हो रहा है"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider} लोगो"
+	},
+	"message": {
+		"externalLink": {
+			"title": "बाहरी लिंक खोलें?",
+			"description": "यह लिंक एक बाहरी वेबसाइट पर ले जाता है:",
+			"confirm": "लिंक खोलें"
+		}
+	},
+	"contextFileLinks": {
+		"open": "{path} खोलें"
+	},
+	"streamdown": {
+		"close": "बंद करें",
+		"copied": "कॉपी हो गया",
+		"copyCode": "कोड कॉपी करें",
+		"copyLink": "लिंक कॉपी करें",
+		"copyTable": "टेबल कॉपी करें",
+		"copyTableAsCsv": "टेबल को CSV के रूप में कॉपी करें",
+		"copyTableAsMarkdown": "टेबल को Markdown के रूप में कॉपी करें",
+		"copyTableAsTsv": "टेबल को TSV के रूप में कॉपी करें",
+		"downloadDiagram": "डायग्राम डाउनलोड करें",
+		"downloadDiagramAsMmd": "डायग्राम को MMD के रूप में डाउनलोड करें",
+		"downloadDiagramAsPng": "डायग्राम को PNG के रूप में डाउनलोड करें",
+		"downloadDiagramAsSvg": "डायग्राम को SVG के रूप में डाउनलोड करें",
+		"downloadFile": "फ़ाइल डाउनलोड करें",
+		"downloadImage": "इमेज डाउनलोड करें",
+		"downloadTable": "टेबल डाउनलोड करें",
+		"downloadTableAsCsv": "टेबल को CSV के रूप में डाउनलोड करें",
+		"downloadTableAsMarkdown": "टेबल को Markdown के रूप में डाउनलोड करें",
+		"errorMermaid": "Mermaid चार्ट रेंडर नहीं हो सका",
+		"exitFullscreen": "फ़ुलस्क्रीन से बाहर निकलें",
+		"externalLinkWarning": "आप एक बाहरी वेबसाइट पर जाने वाले हैं।",
+		"imageNotAvailable": "इमेज उपलब्ध नहीं है",
+		"mermaidAriaLabel": "Mermaid चार्ट",
+		"openExternalLink": "बाहरी लिंक खोलें?",
+		"openLink": "लिंक खोलें",
+		"resetView": "ज़ूम और पैन रीसेट करें",
+		"viewFullscreen": "फ़ुलस्क्रीन में देखें",
+		"zoomIn": "ज़ूम इन करें",
+		"zoomOut": "ज़ूम आउट करें"
+	},
+	"markdownTable": {
+		"download": "टेबल डाउनलोड करें",
+		"downloadAs": "टेबल को {format} के रूप में डाउनलोड करें",
+		"viewFullscreen": "फ़ुलस्क्रीन में देखें",
+		"exitFullscreen": "फ़ुलस्क्रीन से बाहर निकलें"
+	},
+	"attachments": {
+		"source": "स्रोत",
+		"image": "इमेज",
+		"attachment": "अटैचमेंट",
+		"attachmentPreview": "अटैचमेंट प्रीव्यू"
+	},
+	"chainOfThought": {
+		"working": "काम कर रहा है",
+		"worked": "काम पूरा हुआ",
+		"toolCalls": "{count, plural, one {<n>#</n> टूल कॉल} other {<n>#</n> टूल कॉल}}",
+		"subagents": "{count, plural, one {<n>#</n> सब-एजेंट} other {<n>#</n> सब-एजेंट}}",
+		"thinking": "सोच रहा है…",
+		"reasoning": "विचार कर रहा है",
+		"reasoned": "विचार किया",
+		"needsApproval": "स्वीकृति चाहिए",
+		"needsInput": "इनपुट चाहिए"
+	},
+	"threadMap": {
+		"rank": "{total} में से प्रॉम्प्ट <n>{rank}</n>",
+		"responseTime": "जवाब का समय: {duration}",
+		"showMap": "प्रॉम्प्ट मैप दिखाएँ",
+		"mapLabel": "बातचीत का प्रॉम्प्ट मैप",
+		"goToPrompt": "प्रॉम्प्ट {number} पर जाएँ: {text}",
+		"withAttachments": "अटैचमेंट वाला प्रॉम्प्ट"
+	},
+	"promptInput": {
+		"removeAttachment": "अटैचमेंट हटाएँ",
+		"attachmentsUnsupported": "यह मॉडल अटैचमेंट सपोर्ट नहीं करता",
+		"uploadFiles": "फ़ाइलें अपलोड करें",
+		"placeholder": "मैं आपकी क्या मदद कर सकता हूँ?",
+		"errors": {
+			"noneAccepted": "कोई भी फ़ाइल स्वीकृत प्रकारों से मेल नहीं खाती।",
+			"allTooLarge": "सभी फ़ाइलें अधिकतम आकार से बड़ी हैं।",
+			"tooMany": "बहुत ज़्यादा फ़ाइलें। कुछ नहीं जोड़ी गईं।",
+			"someNotAccepted": "कुछ फ़ाइलें स्वीकृत प्रकारों से मेल नहीं खातीं।",
+			"someTooLarge": "कुछ फ़ाइलें अधिकतम आकार से बड़ी हैं।"
+		}
+	}
+}

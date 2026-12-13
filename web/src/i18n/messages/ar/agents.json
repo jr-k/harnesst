@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "إضافة وكيل فرعي",
+		"add": "إضافة {name}",
+		"hasOwnSubagents": "لديه وكلاء فرعيون خاصون به",
+		"searchPlaceholder": "ابحث في الوكلاء…",
+		"empty": "لا يوجد وكلاء متاحون لإضافتهم كوكلاء فرعيين."
+	},
+	"addTool": {
+		"add": "إضافة {name}",
+		"sandboxes": "البيئات المعزولة",
+		"mcpServers": "خوادم MCP",
+		"loadError": "تعذّر تحميل خوادم MCP الخاصة بمساحة العمل.",
+		"loadErrorRetry": "{error} أغلق مربع الحوار هذا وأعد فتحه للمحاولة مرة أخرى.",
+		"noServers": "لم يتم العثور على خوادم MCP. ابدأ بإضافة خادم MCP إلى مساحة العمل.",
+		"addMcpServer": "إضافة خادم MCP",
+		"allEnabled": "جميع خوادم مساحة العمل مفعّلة بالفعل لهذا الوكيل.",
+		"addSandbox": "إضافة بيئة معزولة",
+		"addTool": "إضافة أداة",
+		"descriptions": {
+			"mcp": "اربط أدوات من خادم MCP في مساحة العمل.",
+			"sandbox": "امنح هذا الوكيل بيئة معزولة لتنفيذ الشيفرة.",
+			"all": "وسّع إمكانات وكيلك."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "مؤرشف",
+		"intro": "استعد هذا الوكيل لجعله متاحًا مرة أخرى، أو احذفه نهائيًا لإزالته مع كل سجل الدردشة الخاص به.",
+		"deleteWarning": "سيؤدي هذا إلى حذف الوكيل واتصالات أدواته وكل محادثة استخدمته نهائيًا. لا يمكن التراجع عن ذلك.",
+		"deletePermanently": "حذف نهائي",
+		"restore": "استعادة",
+		"restoring": "جارٍ الاستعادة…",
+		"restoreError": "تعذّرت استعادة الوكيل. يرجى المحاولة مرة أخرى.",
+		"deleteError": "تعذّر حذف الوكيل. يرجى المحاولة مرة أخرى."
+	},
+	"card": {
+		"select": "تحديد {name}",
+		"defaultAgent": "الوكيل الافتراضي",
+		"byOwner": "بواسطة {name}",
+		"noAccess": "لا يوجد وصول",
+		"options": "خيارات الوكيل",
+		"duplicate": "تكرار",
+		"noDescription": "لا يوجد وصف.",
+		"noAccessMessage": "ليست لديك صلاحية لعرض هذا الوكيل. اطلب من مالك الوكيل أو من مسؤول مساحة العمل منحك الوصول."
+	},
+	"channelDialog": {
+		"backAria": "العودة إلى الإعدادات",
+		"required": "مطلوب",
+		"tokenConfigured": "تم إعداد الرمز المميز",
+		"keepCurrent": "اتركه فارغًا للإبقاء على القيمة الحالية",
+		"discoveryOverride": "طريقة وصول أدوات MCP إلى النموذج في هذا الاتصال، متجاوزةً إعداد الوكيل نفسه.",
+		"discovery": "طريقة وصول أدوات MCP إلى النموذج في هذا الاتصال.",
+		"acceptDescription": "يتم التحقق من صلاحيات الوكيل مع كل رسالة.",
+		"callouts": {
+			"title": "إظهار تنبيهات الأدوات",
+			"description": "عرض أسماء الأدوات أثناء عمل الوكيل. أوقفه للإبقاء على الرد النصي فقط."
+		},
+		"harnesstLink": {
+			"title": "إظهار رابط Harnesst",
+			"description": "تضمين «العرض في Harnesst» مع الردود الناجحة."
+		},
+		"workspaceDisabled": "{provider} معطّل لمساحة العمل هذه. يجب على أحد المسؤولين تفعيله من الإعدادات / التكاملات / المراسلة.",
+		"disconnect": "قطع الاتصال",
+		"saveConnection": "حفظ الاتصال"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "فوري",
+			"lazy": "عند الطلب",
+			"precision": "دقيق",
+			"allCapabilities": "تفعيل جميع الإمكانات"
+		},
+		"descriptions": {
+			"eager": "تحميل كل مخططات MCP",
+			"lazy": "اختيار الخوادم لكل طلب",
+			"precision": "استرجاع الأدوات بشكل تكيّفي",
+			"allCapabilities": "فرض جميع الموارد المهيأة",
+			"forceAll": "فرض الكل"
+		}
+	},
+	"common": {
+		"collapse": "طي",
+		"expand": "توسيع",
+		"thisTrigger": "هذا المُشغِّل",
+		"newConversations": "المحادثات الجديدة",
+		"lazyEnablesIt": "يفعّله الوضع «عند الطلب» في كل محادثة",
+		"allowForTrigger": "السماح بـ {name} لهذا المُشغِّل",
+		"enableByDefaultAria": "تفعيل {name} افتراضيًا في المحادثات الجديدة"
+	},
+	"duplicate": {
+		"copyName": "نسخة من {name}",
+		"success": "تم التكرار باسم «{name}».",
+		"imageNotCopied": "تم التكرار باسم «{name}»، لكن تعذّر نسخ صورته.",
+		"error": "تعذّر تكرار الوكيل."
+	},
+	"editor": {
+		"breadcrumb": "الوكلاء",
+		"unsaved": "غير محفوظ",
+		"testInChat": "الاختبار في الدردشة",
+		"testInChatTitle": "يفتح الدردشة الفعلية بآخر إعدادات محفوظة",
+		"discardButton": "تجاهل",
+		"createAgent": "إنشاء وكيل",
+		"tabs": {
+			"instructions": "التعليمات",
+			"versions": "الإصدارات",
+			"versionsAlert": "تختلف التعليمات عن إصدار الإنتاج في Langfuse",
+			"options": "الخيارات",
+			"permissions": "الصلاحيات",
+			"more": "المزيد"
+		},
+		"capabilityTabs": {
+			"mcp": "خوادم MCP",
+			"skills": "المهارات",
+			"subagents": "الوكلاء الفرعيون",
+			"slack": "القنوات الجانبية",
+			"sandbox": "البيئة المعزولة"
+		},
+		"capabilitySearch": {
+			"mcp": "ابحث في خوادم MCP والأدوات",
+			"skills": "ابحث في المهارات",
+			"subagents": "ابحث في الوكلاء الفرعيين",
+			"slack": "ابحث في القنوات الجانبية",
+			"sandbox": "ابحث في البيئات المعزولة"
+		},
+		"toasts": {
+			"promoteFailed": "تم الحفظ، لكن فشلت ترقية إصدار Langfuse.",
+			"imageUploadFailed": "تم إنشاء الوكيل، لكن تعذّر رفع صورته.",
+			"defaultCleared": "لم يعد {name} الوكيل الافتراضي.",
+			"defaultSet": "أصبح {name} الوكيل الافتراضي."
+		},
+		"errors": {
+			"save": "تعذّر حفظ الوكيل.",
+			"archive": "تعذّرت أرشفة الوكيل.",
+			"defaultAgent": "تعذّر تحديث الوكيل الافتراضي."
+		},
+		"discard": {
+			"title": "تجاهل التغييرات غير المحفوظة؟",
+			"description": "ستفقد تعديلاتك ولن يمكن استعادتها.",
+			"confirm": "تجاهل التغييرات",
+			"subagentDescription": "سيؤدي فتح الوكيل الفرعي إلى مغادرة هذه الصفحة وتجاهل تعديلاتك.",
+			"leave": "تجاهل ومغادرة"
+		},
+		"archive": {
+			"title": "أرشفة هذا الوكيل؟",
+			"description": "لن يكون الوكيل متاحًا للمحادثات الجديدة. يمكنك استعادته لاحقًا من عرض الوكلاء المؤرشفين.",
+			"confirm": "أرشفة الوكيل"
+		},
+		"duplicate": {
+			"title": "تكرار الوكيل المحفوظ؟",
+			"description": "تعديلاتك غير المحفوظة ليست جزءًا من الإعدادات المحفوظة. سيؤدي التكرار إلى مغادرة هذه المسودة ونسخ آخر إصدار محفوظ.",
+			"confirm": "تكرار الإصدار المحفوظ"
+		},
+		"default": {
+			"removeTitle": "إزالة كافتراضي لمساحة العمل",
+			"setTitle": "تعيين كافتراضي لمساحة العمل",
+			"setting": "جارٍ التعيين…",
+			"remove": "إزالة الافتراضي",
+			"set": "تعيين كافتراضي"
+		},
+		"menu": {
+			"threadHistory": "عرض سجل المحادثات",
+			"duplicate": "تكرار"
+		},
+		"identity": {
+			"change": "تغيير هوية الوكيل",
+			"changeTitle": "تغيير الهوية"
+		},
+		"fields": {
+			"namePlaceholder": "اسم الوكيل",
+			"optional": "(اختياري)",
+			"descriptionPlaceholder": "صِف ما يفعله هذا الوكيل"
+		},
+		"instructions": {
+			"empty": "لا توجد تعليمات",
+			"placeholder": "أدخل تعليمات وكيلك…",
+			"langfuseHint": "تختلف هذه التعليمات عن إصدار الإنتاج في Langfuse. راجع علامة التبويب <link>الإصدارات</link>."
+		},
+		"options": {
+			"conversationDefaults": "الإعدادات الافتراضية للمحادثة",
+			"conversationDefaultsDescription": "تُطبَّق تلقائيًا عند بدء محادثة مع هذا الوكيل.",
+			"defaultModel": "النموذج الافتراضي",
+			"defaultModelReadDescription": "يُستخدم للمحادثات الجديدة.",
+			"defaultModelDescription": "يُحدَّد مسبقًا عند بدء محادثة مع هذا الوكيل.",
+			"reasoningEffort": "جهد الاستدلال",
+			"reasoningEffortReadDescription": "يتحكم في مدى عمق استدلال النموذج.",
+			"reasoningEffortDescription": "يُطبَّق مع النموذج الافتراضي للوكيل.",
+			"effortDefault": "الافتراضي ({effort})",
+			"effortAuto": "تلقائي",
+			"workspaceDefault": "الافتراضي لمساحة العمل",
+			"useWorkspaceDefault": "استخدام الافتراضي لمساحة العمل",
+			"webSearch": "البحث على الويب",
+			"webSearchReadDescription": "البحث المدمج لدى مزوّد النموذج المحدد.",
+			"webSearchDescription": "يستخدم البحث المدمج لدى مزوّد النموذج المحدد عند توفره. لا يتطلب خادم MCP.",
+			"webSearchAria": "تفعيل البحث المدمج على الويب",
+			"codeMode": "وضع الشيفرة",
+			"codeModeReadDescription": "أدوات MCP قابلة للاستدعاء من سكربتات في البيئة المعزولة.",
+			"codeModeDescription": "يتيح للوكيل استدعاء أدوات MCP الخاصة به من سكربتات في بيئته المعزولة، لتسلسل الاستدعاءات ومعالجة النتائج الكبيرة. تظل الأدوات التي تحتاج إلى موافقة استدعاءات مباشرة.",
+			"codeModeAria": "تفعيل وضع الشيفرة",
+			"codeModeNeedsSandboxAria": "يحتاج وضع الشيفرة إلى بيئة معزولة",
+			"needsSandbox": "يحتاج إلى بيئة معزولة",
+			"needsSandboxDescription": "يشغّل وضع الشيفرة أدوات MCP من خلال سكربتات، وتحتاج السكربتات إلى مكان لتعمل فيه. أضف بيئة معزولة من علامة التبويب «البيئة المعزولة» لتفعيله.",
+			"browser": "المتصفح",
+			"browserReadDescription": "متصفح بجانب المحادثة في تطبيق سطح المكتب.",
+			"browserDescription": "يفتح متصفحًا بجانب المحادثة في تطبيق سطح المكتب، للتصفح وملء النماذج وإرشادك خطوة بخطوة. يعمل فقط أثناء فتح تطبيق سطح المكتب.",
+			"browserAria": "تفعيل المتصفح"
+		},
+		"toolDiscovery": {
+			"title": "اكتشاف الأدوات بالذكاء الاصطناعي",
+			"readDescription": "يحمّل مخططات الأدوات المناسبة عند الحاجة.",
+			"description": "يعثر على أدوات MCP المناسبة قبل تحميل مخططاتها الكاملة. تظل جميع الأدوات المفعّلة قابلة للاكتشاف.",
+			"modes": {
+				"disabled": "فوري",
+				"lazy": "عند الطلب",
+				"local": "دقيق"
+			},
+			"descriptions": {
+				"disabled": "تحميل كل مخططات MCP",
+				"lazy": "اختيار الخوادم لكل طلب",
+				"local": "استرجاع الأدوات بشكل تكيّفي"
+			}
+		}
+	},
+	"identity": {
+		"change": "تغيير هوية الوكيل",
+		"type": "نوع الهوية",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "رمز تعبيري",
+			"image": "صورة"
+		},
+		"customFurColor": "لون فرو مخصص",
+		"shape": "الشكل {shape}",
+		"customAgentColor": "لون مخصص للوكيل",
+		"image": "صورة الوكيل"
+	},
+	"langfuse": {
+		"loadingVersions": "جارٍ تحميل الإصدارات…",
+		"publishedNotice": "تم نشر الإصدار v{version} بالتسمية {label}. لم يتغير إصدار الإنتاج المعروض هنا.",
+		"adminsOnly": "يمكن لمسؤولي مساحة العمل فقط النشر إلى Langfuse.",
+		"noVersions": "لا توجد إصدارات في Langfuse بعد. احفظ الوكيل، ثم انشر تعليماته من علامة التبويب هذه.",
+		"version": "إصدار Langfuse",
+		"selectVersion": "اختر إصدارًا",
+		"noCommitMessage": "لا توجد رسالة إيداع",
+		"pickedNoticeAdmin": "عند الحفظ، يصبح <strong>v{version}</strong> إصدار الإنتاج في Langfuse.",
+		"pickedNoticeMember": "عند الحفظ، يصبح <strong>v{version}</strong> تعليمات هذا الوكيل. يبقى إصدار الإنتاج في Langfuse دون تغيير.",
+		"replace": {
+			"title": "استبدال تعديلاتك غير المحفوظة؟",
+			"description": "سيؤدي تحميل v{version} إلى استبدال التعليمات الحالية. ستفقد تغييراتك غير المحفوظة.",
+			"confirm": "استبدال"
+		},
+		"manageTitle": "إدارة تعليمات الوكيل باستخدام Langfuse",
+		"manageDescription": "انشر التعليمات المحفوظة كموجّه إنتاج. يحتفظ Langfuse بسجل الإصدارات للمستهلكين الخارجيين.",
+		"firstVersionPlaceholder": "نشر الإصدار الأول من {name}",
+		"diverged": "اختلف موجّه الإنتاج في Langfuse عن تعليمات الوكيل.",
+		"commitMessagePlaceholder": "رسالة الإيداع (اختيارية)"
+	},
+	"langfusePublish": {
+		"title": "النشر إلى Langfuse",
+		"description": "راجع التسمية والإعدادات العامة قبل نشر التعليمات المحفوظة كإصدار جديد من الموجّه.",
+		"commitMessage": "رسالة الإيداع",
+		"label": "التسمية",
+		"publicConfig": "الإعدادات العامة",
+		"publicConfigWarning": "هذه الإعدادات مرئية لكل مستخدم لديه وصول إلى مشروع Langfuse. لا تضمّنها بيانات اعتماد أو رموزًا مميزة أو أسرارًا. يتم رفض عناوين URL التي تحتوي على بيانات اعتماد أو معلمات استعلام أو أجزاء.",
+		"publish": "نشر",
+		"publishing": "جارٍ النشر…",
+		"reachError": "تعذّر الوصول إلى Langfuse",
+		"publishError": "تعذّر النشر إلى Langfuse"
+	},
+	"list": {
+		"deletePermanently": "حذف نهائي",
+		"archive": "أرشفة",
+		"archiving": "جارٍ الأرشفة…",
+		"actionFailed": "فشل الإجراء.",
+		"bulkDelete": {
+			"title": "حذف الوكلاء المحددين نهائيًا؟",
+			"description": "سيؤدي هذا إلى إزالة الوكلاء واتصالات أدواتهم وكل محادثة استخدمتهم نهائيًا."
+		},
+		"bulkArchive": {
+			"title": "أرشفة الوكلاء المحددين؟",
+			"description": "لا يعود الوكلاء المؤرشفون متاحين للدردشة والأتمتة، لكن يمكن استعادتهم لاحقًا."
+		},
+		"empty": {
+			"archived": {
+				"title": "لا يوجد وكلاء مؤرشفون",
+				"subtitle": "يظهر هنا الوكلاء الذين تؤرشفهم، حيث يمكن استعادتهم أو حذفهم نهائيًا."
+			},
+			"none": {
+				"title": "أنشئ وكيلك الأول",
+				"subtitle": "يساعد الوكلاء فريقك على أتمتة المهام والوصول إلى أدوات بياناتكم.",
+				"action": "إنشاء وكيل"
+			},
+			"search": {
+				"title": "لم يتم العثور على وكلاء",
+				"subtitle": "جرّب تعديل البحث للعثور على ما تبحث عنه.",
+				"action": "مسح البحث"
+			},
+			"filter": {
+				"title": "لا يوجد وكلاء يطابقون عامل التصفية هذا",
+				"subtitle": "اختر عامل تصفية آخر للظهور."
+			}
+		},
+		"defaultGroup": "الافتراضي"
+	},
+	"mcpServer": {
+		"allTools": "جميع الأدوات",
+		"allToolsDescription": "تطبيق سياسة موافقة واحدة على كل الأدوات",
+		"moreTools": "{count, plural, zero {لا توجد أدوات إضافية} one {أداة إضافية واحدة. مرّر للتحميل} two {أداتان إضافيتان. مرّر للتحميل} few {# أدوات إضافية. مرّر للتحميل} many {# أداة إضافية. مرّر للتحميل} other {# أداة إضافية. مرّر للتحميل}}",
+		"allowDuringRuns": "السماح بخادم MCP هذا أثناء عمليات التشغيل الآلية",
+		"settingsAria": "إعدادات {name}",
+		"requestFailed": {
+			"title": "تعذّر تحميل الأدوات",
+			"detail": "تعذّر على Harnesst إكمال طلب الأدوات.",
+			"action": "تحقق من حالة الخادم وحاول مرة أخرى."
+		},
+		"status": {
+			"unavailable": "غير متاح",
+			"connected": "متصل",
+			"notConnected": "غير متصل"
+		},
+		"checkAgain": "التحقق مرة أخرى",
+		"connect": {
+			"title": "اربط حسابك",
+			"apiKey": "يحتاج هذا الخادم إلى مفتاح API الخاص بك.",
+			"headers": "يحتاج هذا الخادم إلى قيم ترويسات HTTP الخاصة بك.",
+			"auth": "يتطلب هذا الخادم المصادقة.",
+			"button": "اتصال"
+		},
+		"loadingTools": "جارٍ تحميل الأدوات…",
+		"unavailable": {
+			"title": "الخادم غير متاح مؤقتًا",
+			"description": "لا يزال بإمكان الوكيل الرد، لكن سيتم تخطي أدوات هذا الخادم."
+		},
+		"noTools": "لا توجد أدوات مفعّلة متاحة",
+		"seeDescriptions": "عرض الأوصاف الكاملة",
+		"disable": "تعطيل {name}"
+	},
+	"page": {
+		"title": "الوكلاء",
+		"intro": "مساعدون متصلون بأدوات فريقك. تحدّث معهم، أو دع المُشغِّلات تشغّلهم وفق جدول زمني.",
+		"searchPlaceholder": "ابحث في الوكلاء…",
+		"newAgent": "وكيل جديد",
+		"tabs": {
+			"active": "النشطون",
+			"archived": "المؤرشفون"
+		},
+		"forbidden": {
+			"title": "صلاحيات غير كافية",
+			"message": "تحتاج إلى صلاحيات محرر على الأقل لإنشاء وكلاء."
+		}
+	},
+	"permissions": {
+		"save": "حفظ الصلاحيات",
+		"searchPlaceholder": "ابحث عن المستخدمين بالاسم أو البريد الإلكتروني…",
+		"unnamed": "بلا اسم",
+		"noUsers": "لم يتم العثور على مستخدمين.",
+		"remove": "إزالة {name}",
+		"user": "مستخدم",
+		"empty": "لم يتم تعيين صلاحيات. ابحث عن مستخدمين لإضافتهم."
+	},
+	"roles": {
+		"owner": "المالك",
+		"admin": "مسؤول",
+		"editor": "محرر",
+		"member": "عضو"
+	},
+	"sandbox": {
+		"allowDuringRuns": "السماح بهذه البيئة المعزولة أثناء عمليات التشغيل الآلية",
+		"enableByDefault": "تفعيل هذه البيئة المعزولة افتراضيًا",
+		"disable": "تعطيل {name}",
+		"tools": {
+			"execute": "تشغيل أوامر shell في البيئة",
+			"ls": "عرض الملفات في مجلد مع بياناتها الوصفية (الحجم، وقت التعديل)",
+			"read_file": "قراءة محتوى الملفات مع أرقام الأسطر، مع دعم offset/limit للملفات الكبيرة",
+			"write_file": "إنشاء ملفات جديدة",
+			"edit_file": "إجراء استبدالات دقيقة للنصوص في الملفات (مع وضع الاستبدال الشامل)",
+			"glob": "العثور على الملفات المطابقة لأنماط (مثل **/*.py)",
+			"grep": "البحث في محتوى الملفات بعدة أوضاع للمخرجات (الملفات فقط، أو المحتوى مع السياق، أو الأعداد)"
+		}
+	},
+	"serverDefaults": {
+		"title": "إعدادات {name}",
+		"description": "كيف يبدأ هذا الخادم في المحادثات الجديدة.",
+		"enabledInNew": "مفعّل في المحادثات الجديدة",
+		"lazyOverride": "يفعّله الوضع «عند الطلب» في كل محادثة.",
+		"perConversation": "لا يزال بإمكان المستخدمين تشغيله أو إيقافه في كل محادثة.",
+		"explanation": "يعتمد اكتشاف الأدوات لدى هذا الوكيل على اختيارات الموارد (فوري أو دقيق): لا يرى النموذج إلا أدوات خوادم MCP المفعّلة في المحادثة. يؤدي إيقاف هذا الخيار إلى إبقاء {name} خارج المحادثات الجديدة حتى يفعّله أحد.",
+		"lazyExplanation": "في الوضع «عند الطلب»، تكون جميع الخوادم مفعّلة ويختار موجّه تلقائي الخوادم المناسبة لكل رسالة، لذا لا يكون لهذا الإعداد أي تأثير. وينطبق الأمر نفسه على المحادثة التي تم تحويلها إلى «عند الطلب» أو «فرض الكل»."
+	},
+	"sideChannels": {
+		"title": "القنوات الجانبية",
+		"add": "إضافة قناة جانبية",
+		"intro": "اسمح للأشخاص بتشغيل هذا الوكيل من محادثات خارجية.",
+		"checking": "جارٍ التحقق من الاتصالات…",
+		"empty": "لم يتم إعداد قنوات جانبية",
+		"noMatch": "لا توجد قنوات جانبية تطابق «{query}»",
+		"configure": "إعداد",
+		"pickerDescription": "اختر أين يمكن للأشخاص التحدث إلى هذا الوكيل.",
+		"providers": {
+			"slack": "ثبّت بوتًا مخصصًا في مساحة عمل Slack.",
+			"telegram": "اربط بوتًا من BotFather للرسائل المباشرة والمجموعات.",
+			"whatsApp": "اربط تطبيق Meta مخصصًا ورقم هاتف Cloud API."
+		},
+		"slackWorkspace": "مساحة عمل Slack",
+		"telegramBot": "بوت Telegram",
+		"status": {
+			"workspaceDisabled": "معطّل في مساحة العمل",
+			"connected": "متصل",
+			"paused": "متوقف مؤقتًا"
+		},
+		"errors": {
+			"load": "تعذّر تحميل بعض اتصالات القنوات الجانبية.",
+			"saveSlack": "تعذّر حفظ اتصال Slack.",
+			"telegramPhoto": "البوت متصل، لكن تعذّر تعيين صورة ملفه الشخصي.",
+			"saveTelegram": "تعذّر حفظ اتصال Telegram.",
+			"saveWhatsApp": "تعذّر حفظ اتصال WhatsApp.",
+			"disconnectSlack": "تعذّر قطع اتصال بوت Slack.",
+			"disconnectTelegram": "تعذّر قطع اتصال بوت Telegram.",
+			"disconnectWhatsApp": "تعذّر قطع اتصال WhatsApp."
+		},
+		"disconnect": {
+			"title": "قطع الاتصال بـ {name}؟",
+			"confirm": "قطع الاتصال",
+			"slackFallback": "مساحة عمل Slack هذه",
+			"telegramFallback": "بوت Telegram هذا",
+			"whatsAppFallback": "رقم WhatsApp هذا",
+			"slackDescription": "ستتوقف رسائل Slack الجديدة عن الوصول إلى الوكيل. تظل محادثات {appName} الحالية متاحة.",
+			"telegramDescription": "ستتوقف رسائل Telegram الجديدة عن الوصول إلى الوكيل. تظل محادثات {appName} الحالية متاحة.",
+			"whatsAppDescription": "ستتوقف رسائل WhatsApp الجديدة عن الوصول إلى الوكيل. تظل محادثات {appName} الحالية متاحة."
+		}
+	},
+	"skills": {
+		"title": "المهارات",
+		"unknownSkill": "مهارة غير معروفة",
+		"add": "إضافة مهارة",
+		"addNamed": "إضافة {name}",
+		"allowDuringRuns": "السماح بهذه المهارة أثناء عمليات التشغيل الآلية",
+		"enableByDefault": "تفعيل هذه المهارة افتراضيًا",
+		"scriptsInactive": "{count, plural, zero {لن تعمل سكربتاتها هنا} one {لن يعمل سكربتها هنا} two {لن يعمل سكربتاها هنا} few {لن تعمل سكربتاتها الـ # هنا} many {لن تعمل سكربتاتها الـ # هنا} other {لن تعمل سكربتاتها الـ # هنا}}، فهذا الوكيل لا يشغّل الشيفرة. تظل التعليمات سارية.",
+		"turnOnCodeExecution": "تشغيل تنفيذ الشيفرة",
+		"view": "عرض المهارة",
+		"disable": "تعطيل {name}",
+		"noMatch": "لا توجد مهارات تطابق «{query}»",
+		"empty": "لا توجد مهارات مفعّلة",
+		"dialogDescription": "أي مهارة في مساحة العمل. تنطبق التعليمات على كل الوكلاء، أما السكربتات فلا تعمل إلا لدى الوكلاء الذين يملكون تنفيذ الشيفرة.",
+		"searchPlaceholder": "ابحث في المهارات…",
+		"scriptsWontRun": "لن تعمل السكربتات هنا، فهذا الوكيل لا يشغّل الشيفرة",
+		"noSkills": "لا توجد مهارات في مساحة العمل بعد. <link>اكتب واحدة</link>.",
+		"allEnabled": "جميع المهارات مفعّلة بالفعل."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "خطوات إعداد Slack للوكيل",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "يدوي"
+			},
+			"setup": "الإعداد",
+			"sameEmail": "يجب أن يستخدم أعضاء Slack و{appName} عنوان البريد الإلكتروني نفسه.",
+			"icon": {
+				"title": "تعيين أيقونة التطبيق",
+				"p1": "لا يمكن أن يتضمن ملف Manifest في Slack أيقونة، لذا ارفع أيقونة الوكيل مرة واحدة. نزّلها أدناه، ثم افتح <strong>Settings → Basic Information</strong>، ومرّر إلى <strong>Display Information</strong>، وارفعها ضمن <strong>App icon & Preview</strong>.",
+				"p2": "يقبل Slack الصور المربعة من 512 إلى 2000 بكسل، لذا يناسب هذا الملف كما هو. يحفظ Slack الأيقونة فورًا ويعرضها على كل رسالة نشرها البوت بالفعل."
+			},
+			"manifest": {
+				"apply": {
+					"title": "تطبيق ملف Manifest للوكيل",
+					"p1": "لتطبيق جديد، افتح <link>Slack API Apps</link>، واختر <strong>Create New App → From a manifest</strong>، ثم حدد مساحة العمل. لتطبيق موجود، افتح <strong>Settings → App Manifest</strong>. الصق ملف JSON هذا وطبّق التغييرات. فهو يفعّل <strong>Agent view</strong> الحالية في Slack، مما يجعل هذا البوت متاحًا من قائمة Agents بدلًا من أن يتصرف كتطبيق عادي فقط.",
+					"copyLabel": "ملف Manifest لتطبيق Slack",
+					"p2": "يمنح ملف Manifest الصلاحيات عمدًا من خلال <strong>Bot Token Scopes</strong> فقط. تستخدم هذه القناة الجانبية رمز البوت <code>xoxb-</code> ولا تستخدم <strong>User Token Scopes</strong>.",
+					"p3": "يتضمن <code>groups:history</code>، الذي يتيح للوكيل قراءة الرسائل السابقة في سلسلة ضمن قناة خاصة. إذا كان تطبيقك قد ثُبّت قبل إضافة هذا النطاق، فطبّق ملف Manifest مرة أخرى وأعد تثبيت التطبيق."
+				},
+				"install": {
+					"title": "تثبيت التطبيق",
+					"p1": "يطلب منك Slack عادةً تثبيت التطبيق مباشرة بعد تطبيق ملف Manifest، لذا قد يكون ذلك قد تم بالفعل. إذا تخطيته أو احتجت إلى إعادة التثبيت، فافتح <strong>OAuth & Permissions</strong> وانقر على <strong>Install to Workspace</strong> أو <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "نسخ بيانات الاعتماد",
+					"p1": "في <strong>OAuth & Permissions</strong>، انسخ <strong>Bot User OAuth Token</strong> الذي يبدأ بـ <code>xoxb-</code>. لا تستخدم رمز المستخدم <code>xoxp-</code>.",
+					"p2": "ثم افتح <strong>Settings → Basic Information</strong>. ضمن <strong>App Credentials</strong>، انقر على <strong>Show</strong> بجانب <strong>Signing Secret</strong> وانسخه."
+				},
+				"verify": {
+					"title": "الحفظ والتحقق",
+					"p1": "عد إلى نموذج الإعداد، والصق بيانات الاعتماد كلتيهما، وفعّل البوت، ثم احفظ.",
+					"p2": "ثم عد إلى <strong>Event Subscriptions</strong> في Slack وانقر على <strong>Retry</strong> إذا لم يتم التحقق من Request URL بعد. يهيّئ ملف Manifest بالفعل أحداث البوت والتفاعلية والصلاحيات، ويعطّل Socket Mode."
+				},
+				"pin": {
+					"title": "فتح الوكيل أو تثبيته",
+					"p1": "افتح قائمة <strong>Agents</strong> قرب أعلى يمين Slack، وحدد هذا البوت، ثم احتفظ به أو ثبّته عندما يعرض Slack ذلك. سيفتح الآن كوكيل مخصص في علامة التبويب Messages.",
+					"p2": "يمكنك أيضًا دعوته إلى قناة عامة والإشارة إليه مع طلب. تظل الردود مرئية للقناة بينما يتحقق {appName} من أن المرسل يمكنه استخدام هذا الوكيل."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "إنشاء تطبيق Slack",
+					"p1": "افتح <link>Slack API Apps</link>، واختر <strong>Create New App → From scratch</strong>، ثم حدد مساحة عمل Slack."
+				},
+				"socket": {
+					"title": "تعطيل Socket Mode",
+					"p1": "افتح <strong>Settings → Socket Mode</strong> وأوقفه. يستخدم {appName} عناوين URL عامة لاستدعاءات HTTP، ويخفي Slack حقول Request URL أثناء تفعيل Socket Mode."
+				},
+				"agent": {
+					"title": "تفعيل تجربة الوكيل",
+					"p1": "افتح <strong>Features → Agents</strong> وفعّل ميزة Agent. أضف وصفًا قصيرًا للوكيل. اختر <strong>Agent messaging experience</strong> الحالية، وليس تجربة Assistant القديمة. هذا ما يجعل البوت يظهر في قائمة Agents في Slack.",
+					"p2": "ثم افتح <strong>Features → App Home</strong>. فعّل <strong>Messages Tab</strong>، واسمح للمستخدمين بإرسال الرسائل منها، واترك علامة التبويب Home معطّلة."
+				},
+				"scopes": {
+					"title": "إضافة صلاحيات البوت",
+					"p1": "في <strong>OAuth & Permissions</strong>، أضف <strong>Bot Token Scopes</strong> التالية:",
+					"p2": "لا تضفها ضمن <strong>User Token Scopes</strong>. يستخدم Harnesst رمز البوت <code>xoxb-</code>، وليس رمز المستخدم <code>xoxp-</code>.",
+					"p3": "تتيح نطاقات السجل للوكيل قراءة الرسائل السابقة في السلسلة التي تمت الإشارة إليه فيها. يغطي <code>groups:history</code> القنوات الخاصة: من دونه، لا يرى الوكيل هناك سوى الرسالة التي تشير إليه. تتيح نطاقات قراءة القنوات للوكيل العثور على القناة الأنسب من اسم تقريبي قبل النشر. ويتيح نطاق الكتابة العامة للوكيل النشر في القنوات العامة. لا تزال القنوات الخاصة تتطلب دعوة. وتتيح نطاقات التفاعلات له فهم التفاعلات الموجودة، والإقرار بالإشارات، وإضافة تفاعلات الرموز التعبيرية المطلوبة."
+				},
+				"install": {
+					"title": "التثبيت ونسخ بيانات الاعتماد",
+					"p1": "ثبّت التطبيق أو أعد تثبيته من <strong>OAuth & Permissions</strong> وانسخ <strong>Bot User OAuth Token</strong> الذي يبدأ بـ <code>xoxb-</code>، وليس رمز المستخدم <code>xoxp-</code>.",
+					"p2": "في <strong>Settings → Basic Information → App Credentials</strong>، انقر على <strong>Show</strong> بجانب <strong>Signing Secret</strong> وانسخه."
+				},
+				"events": {
+					"title": "الاشتراك في أحداث البوت",
+					"p1": "في <strong>Event Subscriptions</strong>، فعّل الأحداث والصق عنوان URL أدناه. ضمن <strong>Subscribe to bot events</strong>، انقر على <strong>Add Bot User Event</strong> وأضف <code>app_mention</code> و<code>message.channels</code> و<code>message.groups</code> و<code>message.im</code> و<code>message.mpim</code>. لا تستخدم <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "عنوان URL لطلبات الأحداث"
+				},
+				"interactivity": {
+					"title": "تفعيل التفاعلية",
+					"p1": "في <strong>Interactivity & Shortcuts</strong>، فعّل التفاعلية والصق عنوان URL هذا في <strong>Request URL</strong>. إذا كان الحقل غير موجود، فعطّل Socket Mode أولًا.",
+					"copyLabel": "عنوان URL لطلبات التفاعلات"
+				},
+				"shortcut": {
+					"title": "إضافة اختصار الرسائل",
+					"p1": "لا تزال ضمن <strong>Interactivity & Shortcuts</strong>، انقر على <strong>Create New Shortcut</strong> واختر <strong>On messages</strong>.",
+					"p2": "عيّن الاسم إلى <strong>Ask agent about message</strong>، ومعرّف الاستدعاء إلى <code>agent_message_shortcut</code>، والوصف إلى <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "إعادة التثبيت والاختبار",
+					"p1": "أعد تثبيت التطبيق ليمنح Slack نطاق Agent الجديد. عد إلى هنا واحفظ الرمز <code>xoxb-</code> وSigning Secret.",
+					"p2": "افتح قائمة <strong>Agents</strong> في Slack قرب أعلى اليمين، وحدد هذا البوت، وثبّته أو احتفظ به هناك. يمكنك أيضًا دعوته إلى قناة والإشارة إليه."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "إنشاء بوت Slack",
+				"configured": "اتصال Slack",
+				"new": "إضافة قناة Slack الجانبية"
+			},
+			"descriptions": {
+				"guide": "يعرض تطبيق Slack واحد هذا الوكيل في قائمة Agents في Slack.",
+				"configured": "متصل بـ {name}.",
+				"fallback": "مساحة عمل Slack",
+				"new": "امنح هذا الوكيل هويته الخاصة في مساحة عمل Slack."
+			},
+			"workspaceDisabled": "Slack معطّل لمساحة العمل. يمكنك إعداد هذا البوت الآن، لكن يجب على أحد المسؤولين تفعيل Slack قبل أن يتمكن من الرد.",
+			"install": {
+				"review": "مراجعة تثبيت Slack",
+				"title": "التثبيت في Slack",
+				"description": "أنشئ تطبيق Slack، وثبّته في مساحة العمل، واضبط عناوين URL لاستدعاءاته."
+			},
+			"credentials": {
+				"title": "إضافة بيانات اعتماد Slack",
+				"description": "انسخ القيمتين من تطبيق Slack الذي أنشأته للتو.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "اكتشاف الأدوات في Slack",
+			"accept": "قبول طلبات Slack",
+			"mention": {
+				"title": "اشتراط @الإشارة في سلاسل القنوات",
+				"description": "تجاهل الردود في القنوات التي لا تشير إلى هذا البوت. تُقبل الرسائل المباشرة دائمًا."
+			},
+			"thinking": {
+				"title": "إظهار رسالة التفكير",
+				"description": "نشر رسالة مؤقتة «Working on it…» أثناء تحضير الوكيل لرده."
+			}
+		}
+	},
+	"subagents": {
+		"title": "الوكلاء الفرعيون",
+		"unknownAgent": "وكيل غير معروف",
+		"isSubagent": "يُستخدم هذا الوكيل بالفعل كوكيل فرعي، لذا لا يمكن أن يكون له وكلاء فرعيون.",
+		"add": "إضافة وكيل فرعي",
+		"allowDuringRuns": "السماح بهذا الوكيل الفرعي أثناء عمليات التشغيل الآلية",
+		"enableByDefault": "تفعيل هذا الوكيل الفرعي افتراضيًا",
+		"open": "فتح الوكيل الفرعي",
+		"disable": "تعطيل {name}",
+		"noMatch": "لا يوجد وكلاء فرعيون يطابقون «{query}»",
+		"empty": "لم يتم إعداد وكلاء فرعيين"
+	},
+	"table": {
+		"selectAllAgents": "تحديد كل الوكلاء",
+		"selectAll": "تحديد الكل",
+		"columns": {
+			"mcpServers": "خوادم MCP",
+			"subagents": "الوكلاء الفرعيون",
+			"visibility": "الظهور",
+			"owner": "المالك",
+			"access": "الوصول",
+			"thisMonth": "هذا الشهر"
+		},
+		"openMcpServer": "فتح خادم MCP {name}",
+		"openAgent": "فتح الوكيل {name}",
+		"chat": "دردشة",
+		"empty": "لا يوجد وكلاء هنا."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "خطوات إعداد بوت Telegram",
+			"heading": "الإعداد عبر BotFather",
+			"footer": "كل بوت Telegram متصل بهذا الوكيل فقط.",
+			"open": {
+				"title": "فتح BotFather",
+				"p1": "افتح <link>@BotFather في Telegram</link>. BotFather هو البوت الرسمي في Telegram لإنشاء البوتات الأخرى وإدارتها.",
+				"p2": "تأكد من أن الحساب يحمل شارة التوثيق واسم المستخدم <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "إنشاء بوت جديد",
+				"p1": "أرسل الأمر <code>/newbot</code> إلى BotFather.",
+				"p2": "سيطلب BotFather أولًا اسمًا للعرض، ثم اسم مستخدم فريدًا."
+			},
+			"identity": {
+				"title": "اختيار هويته",
+				"p1": "اختر اسم عرض مميزًا للوكيل. هذا هو الاسم الذي سيراه الأشخاص في المحادثات.",
+				"p2": "ثم اختر اسم مستخدم فريدًا ينتهي بـ <code>bot</code>، مثل <code>acme_support_bot</code>.",
+				"p3": "تخطَّ صورة الملف الشخصي: يؤدي حفظ الاتصال إلى تعيين أيقونة الوكيل على البوت. لتعيينها بنفسك بدلًا من ذلك، أرسل <code>/setuserpic</code> إلى BotFather مع هذا الملف."
+			},
+			"token": {
+				"title": "نسخ رمز البوت",
+				"p1": "سيعيد BotFather رمز بوت مشابهًا لـ <code>123456:ABC-DEF1234...</code>. انسخ القيمة كاملة.",
+				"p2": "حافظ على سرية هذا الرمز. يمكن لأي شخص يملكه التحكم في البوت. يخزّنه Harnesst مشفّرًا."
+			},
+			"groups": {
+				"title": "تفعيل سياق المجموعات",
+				"p1": "إذا كان الوكيل سيُستخدم في مجموعات، فأرسل <code>/setprivacy</code> إلى BotFather، وحدد هذا البوت، ثم اختر <strong>Disable</strong>.",
+				"p2": "يتيح ذلك للبوت الاحتفاظ بسياق المجموعة لمدة 30 يومًا. تظل الإشارات ومواضيع المنتديات مدعومة."
+			},
+			"save": {
+				"title": "اللصق والحفظ",
+				"p1": "عد إلى النافذة السابقة، والصق الرمز في <strong>رمز البوت</strong>، واحفظ الاتصال.",
+				"p2": "بعد الحفظ، أضف البوت إلى أي مجموعات Telegram يجب أن يكون هذا الوكيل متاحًا فيها."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "إنشاء بوت Telegram",
+				"configured": "اتصال Telegram",
+				"new": "إضافة قناة Telegram الجانبية"
+			},
+			"descriptions": {
+				"guide": "أنشئ بوتًا مخصصًا باستخدام BotFather الرسمي في Telegram.",
+				"configured": "متصل بـ @{name}.",
+				"fallback": "بوت Telegram",
+				"new": "امنح هذا الوكيل هويته الخاصة على Telegram."
+			},
+			"setup": {
+				"review": "مراجعة الإعداد عبر BotFather",
+				"start": "الإعداد عبر BotFather",
+				"description": "أنشئ البوت، واختر اسم المستخدم الخاص به، وانسخ رمزه."
+			},
+			"credentials": {
+				"title": "إضافة بيانات اعتماد Telegram",
+				"description": "انسخ الرمز من بوت BotFather الذي أنشأته للتو.",
+				"openBot": "فتح البوت",
+				"botToken": "رمز البوت"
+			},
+			"photo": {
+				"title": "صورة الملف الشخصي",
+				"replace": "استبدال صورة البوت في Telegram بأيقونة الوكيل.",
+				"useOnSave": "استخدام أيقونة الوكيل كصورة للبوت بعد الحفظ.",
+				"apply": "تطبيق الأيقونة",
+				"switchAria": "استخدام أيقونة الوكيل كصورة للملف الشخصي",
+				"updated": "تم تحديث صورة الملف الشخصي على Telegram.",
+				"failed": "تعذّر تعيين صورة الملف الشخصي."
+			},
+			"discoveryTitle": "اكتشاف الأدوات في Telegram",
+			"accept": "قبول طلبات Telegram",
+			"mention": {
+				"title": "اشتراط @الإشارة في المجموعات",
+				"description": "الإشارات وحدها تبدأ تشغيلًا. تظل الرسائل الأخرى متاحة كسياق."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "محادثة بلا عنوان",
+		"unknownUser": "مستخدم غير معروف",
+		"loadError": "تعذّر تحميل المحادثات.",
+		"columns": {
+			"conversation": "المحادثة",
+			"user": "المستخدم",
+			"source": "المصدر",
+			"created": "تاريخ الإنشاء"
+		},
+		"breadcrumbAgents": "الوكلاء",
+		"breadcrumbAgent": "الوكيل",
+		"title": "سجل المحادثات",
+		"intro": "كل المحادثات مع هذا الوكيل في مساحة العمل، الأحدث أولًا.",
+		"backTo": "العودة إلى {name}",
+		"forbidden": {
+			"title": "صلاحيات غير كافية",
+			"message": "ليست لديك صلاحية لعرض محادثات هذا الوكيل."
+		},
+		"retry": "إعادة المحاولة",
+		"empty": "لا توجد محادثات مع هذا الوكيل بعد.",
+		"itemLabel": "{count, plural, zero {محادثة} one {محادثة} two {محادثتان} few {محادثات} many {محادثة} other {محادثة}}"
+	},
+	"tool": {
+		"accept": "قبول",
+		"reject": "رفض",
+		"acceptForTrigger": "قبول {name} لهذا المُشغِّل",
+		"rejectForTrigger": "رفض {name} لهذا المُشغِّل"
+	},
+	"toolList": {
+		"mcpServers": "خوادم MCP",
+		"collapseAll": "طي الكل",
+		"expandAll": "توسيع الكل",
+		"addServer": "إضافة خادم",
+		"noServersMatch": "لا توجد خوادم MCP تطابق «{query}»",
+		"noServers": "لا توجد خوادم MCP مفعّلة",
+		"sandboxes": "البيئات المعزولة",
+		"addSandbox": "إضافة بيئة معزولة",
+		"noSandboxesMatch": "لا توجد بيئات معزولة تطابق «{query}»",
+		"noSandbox": "لا توجد بيئة معزولة مفعّلة",
+		"turnOffCodeExecution": {
+			"title": "إيقاف تنفيذ الشيفرة؟",
+			"confirm": "إيقاف",
+			"description": "{count, plural, zero {لن تبقى أي مهارة مفعّلة دون سكربتاتها: <strong>{names}</strong>.} one {سيؤدي هذا إلى ترك مهارة مفعّلة واحدة دون سكربتاتها: <strong>{names}</strong>. ستظل مفعّلة، وتبقى تعليماتها سارية، وسيتم تخطي السكربتات.} two {سيؤدي هذا إلى ترك مهارتين مفعّلتين دون سكربتاتهما: <strong>{names}</strong>. ستظلان مفعّلتين، وتبقى التعليمات سارية، وسيتم تخطي السكربتات.} few {سيؤدي هذا إلى ترك # مهارات مفعّلة دون سكربتاتها: <strong>{names}</strong>. ستظل مفعّلة، وتبقى التعليمات سارية، وسيتم تخطي السكربتات.} many {سيؤدي هذا إلى ترك # مهارة مفعّلة دون سكربتاتها: <strong>{names}</strong>. ستظل مفعّلة، وتبقى التعليمات سارية، وسيتم تخطي السكربتات.} other {سيؤدي هذا إلى ترك # مهارة مفعّلة دون سكربتاتها: <strong>{names}</strong>. ستظل مفعّلة، وتبقى التعليمات سارية، وسيتم تخطي السكربتات.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "خادم MCP {name}",
+		"subtitle": "قائمة بجميع الأدوات المتاحة في خادم MCP.",
+		"status": {
+			"always_allow": "مسموح دائمًا",
+			"needs_approval": "بحاجة إلى موافقة",
+			"disabled": "معطّل"
+		},
+		"noDescription": "لا يوجد وصف.",
+		"copyFailed": "فشل النسخ",
+		"copyMarkdown": "نسخ بتنسيق Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (متوقف مؤقتًا)",
+		"empty": "لا يوجد مُشغِّل يشغّل هذا الوكيل بعد."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "خطوات إعداد WhatsApp",
+			"heading": "إعداد Meta Cloud API",
+			"footer": "كل رقم WhatsApp متصل بهذا الوكيل فقط.",
+			"app": {
+				"title": "إنشاء تطبيق Meta",
+				"p1": "افتح <link>Meta for Developers</link>، وأنشئ تطبيق أعمال، ثم أضف المنتج <strong>WhatsApp</strong>.",
+				"p2": "استخدم تطبيق Meta ورقم هاتف مخصصين لهذا الوكيل حتى تظل هويته ودورة حياة الـ webhook الخاص به معزولتين."
+			},
+			"phone": {
+				"title": "ربط رقم الهاتف",
+				"p1": "في <strong>WhatsApp / API Setup</strong>، أضف رقم الهاتف الذي سيستخدمه هذا الوكيل أو حدده.",
+				"p2": "انسخ <strong>Phone number ID</strong> و<strong>WhatsApp Business Account ID</strong>. هذه معرّفات رقمية، وليست رقم الهاتف المعروض."
+			},
+			"token": {
+				"title": "إنشاء رمز دائم",
+				"p1": "في Meta Business Settings، أنشئ مستخدم نظام وامنحه الوصول إلى التطبيق وحساب WhatsApp. أنشئ رمز وصول دائمًا يتضمن <code>whatsapp_business_messaging</code> و<code>whatsapp_business_management</code>.",
+				"p2": "لا تستخدم الرمز المؤقت من صفحة API Setup لاتصال إنتاجي."
+			},
+			"webhook": {
+				"title": "إعداد الـ webhook",
+				"p1": "في <strong>WhatsApp / Configuration</strong>، اختر <strong>Edit</strong> ضمن Webhook وأدخل هذه القيم.",
+				"callbackUrl": "Callback URL",
+				"verifyToken": "Verify token",
+				"saveFirst": "احفظ الاتصال أولًا، ثم أعد فتح هذا الدليل لنسخ Callback URL وVerify token الخاصين بهذا الاتصال.",
+				"p2": "بعد أن تتحقق Meta من الاستدعاء، اشترك بحساب WhatsApp Business في الحقل <code>messages</code>."
+			},
+			"secret": {
+				"title": "نسخ سر التطبيق",
+				"p1": "افتح <strong>App settings / Basic</strong>، واكشف <strong>App secret</strong>، وانسخه. يستخدمه Harnesst للتحقق من أن طلبات الـ webhook صادرة من Meta.",
+				"p2": "حافظ على سرية سر التطبيق ورمز الوصول. كلاهما يُخزَّن مشفّرًا ولا تُعيده واجهة API أبدًا."
+			},
+			"test": {
+				"title": "الحفظ والاختبار",
+				"p1": "عد إلى نموذج الإعداد وأدخل رمز الوصول وسر التطبيق ومعرّف حساب الأعمال ومعرّف رقم الهاتف.",
+				"p2": "فعّل الاتصال واحفظه، ثم أرسل رسالة WhatsApp إلى الرقم المتصل. قد تتطلب Meta قالبًا معتمدًا عندما يبدأ الوكيل محادثة خارج نافذة خدمة العملاء البالغة 24 ساعة."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "ربط Meta Cloud API",
+				"configured": "اتصال WhatsApp",
+				"new": "إضافة قناة WhatsApp الجانبية"
+			},
+			"descriptions": {
+				"guide": "امنح هذا الوكيل تطبيق Meta ورقم هاتف مخصصين.",
+				"configured": "متصل بـ {name}.",
+				"fallback": "رقم WhatsApp",
+				"new": "استقبل الرسائل وأجب عنها عبر WhatsApp Cloud API."
+			},
+			"setup": {
+				"review": "مراجعة إعداد Meta",
+				"start": "إعداد Meta Cloud API",
+				"description": "أنشئ التطبيق، واربط رقمًا، واضبط الـ webhook الخاص به."
+			},
+			"credentials": {
+				"title": "إضافة بيانات اعتماد Meta",
+				"description": "استخدم المعرّفات وبيانات الاعتماد الدائمة لهذا التطبيق.",
+				"businessAccountId": "معرّف حساب الأعمال",
+				"phoneNumberId": "معرّف رقم الهاتف",
+				"accessToken": "رمز الوصول",
+				"accessTokenPlaceholder": "رمز وصول دائم",
+				"appSecret": "سر التطبيق",
+				"appSecretPlaceholder": "سر تطبيق Meta",
+				"verifiedIdentity": "الهوية الموثّقة: <value>{identity}</value>"
+			},
+			"discoveryTitle": "اكتشاف الأدوات في WhatsApp",
+			"accept": "قبول طلبات WhatsApp",
+			"typing": {
+				"title": "إظهار مؤشر الكتابة",
+				"description": "إظهار النشاط أثناء تحضير الوكيل لرده."
+			},
+			"calloutsDescription": "إرسال تحديثات قصيرة أثناء استخدام الوكيل للأدوات."
+		}
+	}
+}

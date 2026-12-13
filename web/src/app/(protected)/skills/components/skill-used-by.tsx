@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { UsedByList, agentUsedByItem } from "@/components/editor/used-by-list";
 import { ManageAgentsButton } from "@/components/editor/manage-agents-dialog";
 import * as skillsApi from "@/lib/api/resources/skills";
@@ -13,6 +14,7 @@ import type { Skill } from "@/types/skills";
  * code execution is turned on if its scripts need it.
  */
 export default function SkillUsedBy({ skill }: { skill: Skill }) {
+	const t = useTranslations("skills.usedBy");
 	const [reloaded, setReloaded] = useState<BoundAgent[] | null>(null);
 	const agents = reloaded ?? skill.agents;
 
@@ -29,7 +31,7 @@ export default function SkillUsedBy({ skill }: { skill: Skill }) {
 		<UsedByList
 			className="mt-8"
 			items={agents.map(agentUsedByItem)}
-			emptyText="Not enabled on any agent yet."
+			emptyText={t("empty")}
 			action={
 				<ManageAgentsButton
 					kind="skill"

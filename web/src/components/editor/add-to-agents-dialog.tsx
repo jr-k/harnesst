@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	Dialog,
@@ -23,19 +24,10 @@ import { useSkillsStore } from "@/stores/skills-store";
 import { useUserStore } from "@/stores/user-store";
 import { canConfigureAgent, type Agent } from "@/types/agents";
 
-const COPY: Record<
-	AttachableResource,
-	{ description: (name: string) => string }
-> = {
-	mcpServer: {
-		description: (name) =>
-			`The agents you pick can use the tools of ${name}. You can change this later from each agent.`,
-	},
-	skill: {
-		description: (name) =>
-			`The agents you pick can follow ${name}. You can change this later from each agent.`,
-	},
-};
+const DESCRIPTION_KEY = {
+	mcpServer: "descriptionMcpServer",
+	skill: "descriptionSkill",
+} as const satisfies Record<AttachableResource, string>;
 
 /** `ownerId` defaults to the current user, who owns what they just created. */
 export type AttachedResource = Audience & { id: string; name: string };
@@ -72,6 +64,9 @@ export function AddToAgentsDialog({
 	resource,
 	onDone,
 }: AddToAgentsDialogProps) {
+	const t = useTranslations("editor.addToAgents");
+	const te = useTranslations("editor");
+	const tc = useTranslations("common");
 	const agents = useAgentsStore((state) => state.agents);
 	const isInitialized = useAgentsStore((state) => state.isInitialized);
 	const fetchAgents = useAgentsStore((state) => state.fetchAgents);
@@ -133,8 +128,10 @@ export function AddToAgentsDialog({
 			return [
 				{
 					agentId,
-					name: agents.find((agent) => agent.id === agentId)?.name ?? "Agent",
-					message: getApiErrorMessage(result.reason, "Could not add it."),
+					name:
+						agents.find((agent) => agent.id === agentId)?.name ??
+						te("agentFallback"),
+					message: getApiErrorMessage(result.reason, t("addFailed")),
 				},
 			];
 		});
@@ -146,9 +143,7 @@ export function AddToAgentsDialog({
 		setIsSubmitting(false);
 
 		if (added.length > 0) {
-			toast.success(
-				`${resource.name} added to ${added.length} agent${added.length === 1 ? "" : "s"}.`,
-			);
+			toast.success(t("added", { name: resource.name, count: added.length }));
 		}
 		if (failed.length === 0) {
 			finish();
@@ -157,8 +152,6 @@ export function AddToAgentsDialog({
 		setSelectedIds(failed.map((failure) => failure.agentId));
 		setFailures(failed);
 	};
-
-	const copy = COPY[kind];
 
 	return (
 		<Dialog
@@ -169,14 +162,16 @@ export function AddToAgentsDialog({
 		>
 			<DialogContent className="sm:max-w-[520px]">
 				<DialogHeader>
-					<DialogTitle>Add {resource.name} to agents?</DialogTitle>
-					<DialogDescription>{copy.description(resource.name)}</DialogDescription>
+					<DialogTitle>{t("title", { name: resource.name })}</DialogTitle>
+					<DialogDescription>
+						{t(DESCRIPTION_KEY[kind], { name: resource.name })}
+					</DialogDescription>
 				</DialogHeader>
 
 				<div className="flex flex-col gap-4">
 					<div>
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-							Agents
+							{te("agents")}
 						</span>
 						<AgentMultiPicker
 							agents={candidates}
@@ -192,8 +187,7 @@ export function AddToAgentsDialog({
 					{failures.length > 0 && (
 						<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[12.5px] text-destructive">
 							<p className="font-semibold">
-								Not added to {failures.length} agent
-								{failures.length === 1 ? "" : "s"}:
+								{t("notAdded", { count: failures.length })}
 							</p>
 							<ul className="mt-1 space-y-0.5">
 								{failures.map((failure) => (
@@ -212,7 +206,7 @@ export function AddToAgentsDialog({
 						disabled={isSubmitting}
 						onClick={finish}
 					>
-						{failures.length > 0 ? "Continue" : "Not now"}
+						{failures.length > 0 ? tc("continue") : t("notNow")}
 					</DialogButton>
 					<DialogButton
 						disabled={isSubmitting || selectedIds.length === 0}
@@ -221,12 +215,12 @@ export function AddToAgentsDialog({
 						}}
 					>
 						{isSubmitting
-							? "Adding…"
+							? t("adding")
 							: selectedIds.length === 0
-								? "Add to agents"
+								? t("submit")
 								: failures.length > 0
-									? "Retry"
-									: `Add to ${selectedIds.length} agent${selectedIds.length === 1 ? "" : "s"}`}
+									? tc("retry")
+									: t("submitCount", { count: selectedIds.length })}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

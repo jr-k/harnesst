@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "에이전트 아이콘을 그릴 수 없어요."
+	},
+	"apiErrors": {
+		"network": "네트워크 오류",
+		"requestFailed": "요청이 실패했어요 (상태 {status})"
+	},
+	"artifacts": {
+		"attachFailed": "{filename}을(를) 첨부할 수 없어요.",
+		"attachFailedWithDetail": "{filename}을(를) 첨부할 수 없어요: {detail}",
+		"gone": "이 파일은 더 이상 사용할 수 없어요.",
+		"imageFailed": "이 이미지를 불러올 수 없어요.",
+		"imageForbidden": "이 이미지에 접근할 권한이 없어요.",
+		"listFailed": "대화 파일을 불러올 수 없어요.",
+		"saveFailed": "변경 사항을 저장할 수 없어요.",
+		"unavailable": "지금은 이 파일을 사용할 수 없어요. 잠시 후 다시 시도하세요."
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}”은(는) 텍스트로 보내기에 너무 커요. 첨부한 텍스트 파일은 메시지당 최대 {max, number}자까지 포함할 수 있어요. 더 큰 파일은 샌드박스가 있는 에이전트가 필요해요.",
+		"tooManyFiles": "메시지 하나에는 최대 {max, plural, other {#개}}의 파일을 첨부할 수 있어요."
+	},
+	"lastRun": {
+		"failed": "마지막 실행이 실패했어요.",
+		"timeout": "마지막 실행이 시간 제한을 초과했어요."
+	},
+	"projectDnd": {
+		"conversation": "대화"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "이 대화의 모델은 더 이상 이 워크스페이스에서 사용할 수 없어요.",
+		"sandboxUnavailable": "지금은 이 에이전트의 샌드박스를 사용할 수 없어요.",
+		"staleInterrupt": "이 승인은 이미 다른 곳에서 처리됐어요."
+	},
+	"reasoningEffort": {
+		"high": "높음",
+		"low": "낮음",
+		"max": "최대",
+		"medium": "중간",
+		"minimal": "최소",
+		"none": "끔",
+		"xhigh": "매우 높음"
+	},
+	"roles": {
+		"admin": "관리자",
+		"editor": "편집자",
+		"member": "멤버",
+		"owner": "소유자"
+	},
+	"runErrors": {
+		"accessDenied": "이 모델에 접근할 수 없어요",
+		"apiKeyRejected": "모델 제공업체가 API 키를 거부했어요",
+		"contextWindowExceeded": "이 대화는 모델이 처리하기에 너무 길어요",
+		"notFound": "이 모델은 더 이상 사용할 수 없어요",
+		"overloaded": "모델 제공업체가 과부하 상태예요",
+		"providerError": "모델 제공업체가 응답하지 못했어요",
+		"rateLimited": "모델 제공업체가 요청 속도를 제한하고 있어요",
+		"unknown": "오류가 발생했어요.",
+		"unreachable": "모델 제공업체에 연결할 수 없어요"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "이 공유 파일을 사용할 수 없어요.",
+		"unavailable": "이 공유 대화를 사용할 수 없어요."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "도구 출력을 불러올 수 없어요 ({status})."
+	},
+	"threadTabs": {
+		"untitled": "제목 없는 대화"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours}시간 {minutes}분",
+			"minutes": "{minutes}분 {seconds}초",
+			"seconds": "{seconds}초"
+		},
+		"imageFilename": "이미지.{extension}",
+		"refusal": "모델이 이 요청에 대한 응답을 거부했어요.",
+		"toolExecutionFailed": "도구 실행 실패"
+	}
+}

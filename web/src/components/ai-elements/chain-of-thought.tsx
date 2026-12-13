@@ -14,6 +14,7 @@ import { useAgentStepsExpanded } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
 import { Blocks, ChevronDownIcon, Loader2 } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { CodeBlock, SHIKI_MAX_CHARS } from "./code-block";
@@ -111,6 +112,7 @@ export const ChainOfThought = ({
 	className,
 	children,
 }: ChainOfThoughtProps) => {
+	const t = useTranslations("aiElements.chainOfThought");
 	const [userOpenPreference, setUserOpenPreference] = useState<boolean | null>(
 		null,
 	);
@@ -133,28 +135,20 @@ export const ChainOfThought = ({
 			<CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-2.5 py-0.5 text-left">
 				{active ? (
 					<DotsLabel className="text-[13px] font-semibold text-body dark:text-panel-body">
-						Working
+						{t("working")}
 					</DotsLabel>
 				) : (
 					<span className="text-[13px] font-semibold text-body dark:text-panel-body">
-						Worked
+						{t("worked")}
 					</span>
 				)}
 				{hasCounts && (
 					<span className="text-[10.5px] text-meta dark:text-panel-dim">
-						{toolCount > 0 && (
-							<>
-								<span className="font-mono">{toolCount}</span> tool call
-								{toolCount === 1 ? "" : "s"}
-							</>
-						)}
+						{toolCount > 0 &&
+							t.rich("toolCalls", { count: toolCount, n: mono })}
 						{toolCount > 0 && subagentCount > 0 && ", "}
-						{subagentCount > 0 && (
-							<>
-								<span className="font-mono">{subagentCount}</span> subagent
-								{subagentCount === 1 ? "" : "s"}
-							</>
-						)}
+						{subagentCount > 0 &&
+							t.rich("subagents", { count: subagentCount, n: mono })}
 					</span>
 				)}
 				<ChevronDownIcon className="size-3 shrink-0 text-meta transition-transform duration-150 -rotate-90 group-data-[state=open]/cot:rotate-0" />
@@ -165,6 +159,10 @@ export const ChainOfThought = ({
 		</Collapsible>
 	);
 };
+
+const mono = (chunks: ReactNode) => (
+	<span className="font-mono">{chunks}</span>
+);
 
 /** A word followed by three dots pulsing in sequence — the header's
  *  in-progress state. */
@@ -193,13 +191,14 @@ const DotsLabel = ({
  *  padding as the `ChainOfThought` trigger, so "Thinking…" becomes
  *  "Working…" in place once the first step lands. Muted and shimmering on
  *  purpose: the task has not started yet. */
-export const ChainThinking = ({ className }: { className?: string }) => (
-	<div className={cn("flex w-full items-center gap-2.5 py-0.5", className)}>
-		<Shimmer className="text-[13px] font-semibold">
-			Thinking…
-		</Shimmer>
-	</div>
-);
+export const ChainThinking = ({ className }: { className?: string }) => {
+	const t = useTranslations("aiElements.chainOfThought");
+	return (
+		<div className={cn("flex w-full items-center gap-2.5 py-0.5", className)}>
+			<Shimmer className="text-[13px] font-semibold">{t("thinking")}</Shimmer>
+		</div>
+	);
+};
 
 /** The 1px vertical rail steps hang on. Also used for nested subagent work. */
 export const ChainRail = ({
@@ -529,17 +528,23 @@ export const ChainReasoningLine = ({
 );
 
 /** Amber approval badge for steps waiting on a human. */
-export const NeedsApprovalBadge = () => (
-	<span className="rounded-[4px] bg-warning-bg px-2 py-0.5 text-[9.5px] font-semibold text-warning">
-		Needs approval
-	</span>
-);
+export const NeedsApprovalBadge = () => {
+	const t = useTranslations("aiElements.chainOfThought");
+	return (
+		<span className="whitespace-nowrap rounded-[4px] bg-warning-bg px-2 py-0.5 text-[9.5px] font-semibold text-warning">
+			{t("needsApproval")}
+		</span>
+	);
+};
 
-export const NeedsInputBadge = () => (
-	<span className="rounded-[4px] bg-warning-bg px-2 py-0.5 text-[9.5px] font-semibold text-warning">
-		Needs input
-	</span>
-);
+export const NeedsInputBadge = () => {
+	const t = useTranslations("aiElements.chainOfThought");
+	return (
+		<span className="whitespace-nowrap rounded-[4px] bg-warning-bg px-2 py-0.5 text-[9.5px] font-semibold text-warning">
+			{t("needsInput")}
+		</span>
+	);
+};
 
 /** The model's reasoning as a step on the rail: open while it streams, folded
  *  behind its first line once done. */
@@ -549,36 +554,39 @@ export const ChainReasoningStep = ({
 }: {
 	text: string;
 	streaming?: boolean;
-}) => (
-	<ChainStep
-		node={
-			<span className="relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border border-border bg-card text-[11px] text-foreground">
-				✦
-			</span>
-		}
-		title={
-			streaming ? (
-				// A quiet shimmer, no ellipsis: the header already carries the motion.
-				<Shimmer
-					duration={1.6}
-					className="[--shimmer-color:var(--color-body)] dark:[--shimmer-color:var(--color-panel-body)]"
-				>
-					Reasoning
-				</Shimmer>
-			) : (
-				"Reasoned"
-			)
-		}
-		summary={text.split("\n").find((line) => line.trim()) ?? ""}
-		meta={
-			streaming ? (
-				<Loader2 className="size-3 animate-spin text-brand" />
-			) : undefined
-		}
-		lockOpen={streaming}
-	>
-		<MessageResponse className="text-[12.5px] leading-[1.6] text-muted-foreground">
-			{text}
-		</MessageResponse>
-	</ChainStep>
-);
+}) => {
+	const t = useTranslations("aiElements.chainOfThought");
+	return (
+		<ChainStep
+			node={
+				<span className="relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border border-border bg-card text-[11px] text-foreground">
+					✦
+				</span>
+			}
+			title={
+				streaming ? (
+					// A quiet shimmer, no ellipsis: the header already carries the motion.
+					<Shimmer
+						duration={1.6}
+						className="[--shimmer-color:var(--color-body)] dark:[--shimmer-color:var(--color-panel-body)]"
+					>
+						{t("reasoning")}
+					</Shimmer>
+				) : (
+					t("reasoned")
+				)
+			}
+			summary={text.split("\n").find((line) => line.trim()) ?? ""}
+			meta={
+				streaming ? (
+					<Loader2 className="size-3 animate-spin text-brand" />
+				) : undefined
+			}
+			lockOpen={streaming}
+		>
+			<MessageResponse className="text-[12.5px] leading-[1.6] text-muted-foreground">
+				{text}
+			</MessageResponse>
+		</ChainStep>
+	);
+};

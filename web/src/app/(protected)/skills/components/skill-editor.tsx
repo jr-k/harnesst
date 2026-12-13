@@ -2,6 +2,7 @@
 
 import { cloneElement, useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	CircleAlert,
@@ -175,6 +176,9 @@ export default function SkillEditor({
 	initialTab = "instructions",
 	onTabChange,
 }: SkillEditorProps) {
+	const t = useTranslations("skills.editor");
+	const ts = useTranslations("skills");
+	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
 	const createSkill = useSkillsStore((state) => state.createSkill);
 	const updateSkill = useSkillsStore((state) => state.updateSkill);
@@ -250,7 +254,8 @@ export default function SkillEditor({
 
 	const nameError = fields ? skillNameError(fields.name) : null;
 	const descriptionError = fields ? skillDescriptionError(fields.description) : null;
-	const bodyError = fields && !fields.body.trim() ? "Instructions are required" : null;
+	const bodyError =
+		fields && !fields.body.trim() ? ts("validation.instructionsRequired") : null;
 	const canSave =
 		!locked &&
 		draft.content.trim().length > 0 &&
@@ -286,11 +291,11 @@ export default function SkillEditor({
 				setSkillImageRevision(saved.id, null);
 			}
 			if (imageUploadFailed) {
-				toast.warning("Skill created, but its image could not be uploaded.");
+				toast.warning(t("imageUploadFailed"));
 			}
 			onSaved(saved);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to save the skill."));
+			setError(getApiErrorMessage(err, t("saveError")));
 		} finally {
 			setIsSaving(false);
 		}
@@ -300,9 +305,9 @@ export default function SkillEditor({
 		if (
 			isDirty &&
 			!(await confirmDialog({
-				title: "Discard unsaved changes?",
-				description: "Your skill edits will be lost and cannot be recovered.",
-				confirmLabel: "Discard changes",
+				title: t("discard.title"),
+				description: t("discard.description"),
+				confirmLabel: t("discard.confirm"),
 				destructive: true,
 			}))
 		)
@@ -315,7 +320,7 @@ export default function SkillEditor({
 			onDeleted?.();
 		},
 		onError: (err) => {
-			setError(getApiErrorMessage(err, "Failed to delete the skill."));
+			setError(getApiErrorMessage(err, ts("delete.error")));
 		},
 	});
 
@@ -330,16 +335,18 @@ export default function SkillEditor({
 				<SkillFilesPanel files={draft.files} skill={skill} />
 			) : (
 				<div className="rounded-[10px] border border-dashed border-input px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-					A skill written here is one SKILL.md, it runs on any agent.
+					{t("writtenHere")}
 					<span className="mt-1 block text-[12px]">
-						Scripts and reference files come from a{" "}
-						<Link
-							href="/skills?view=sources"
-							className="font-semibold text-brand hover:underline dark:text-panel-terminal"
-						>
-							connected repository
-						</Link>
-						, where they are reviewed and versioned.
+						{t.rich("scriptsFromRepository", {
+							link: (chunks) => (
+								<Link
+									href="/skills?view=sources"
+									className="font-semibold text-brand hover:underline dark:text-panel-terminal"
+								>
+									{chunks}
+								</Link>
+							),
+						})}
 					</span>
 				</div>
 			)}
@@ -354,9 +361,9 @@ export default function SkillEditor({
 		>
 			<SubpageHeader
 				trail={[
-					{ label: "workspace" },
-					{ label: "skills", href: "/skills" },
-					{ label: name || (skill ? skill.name : "new") },
+					{ label: ts("trail.workspace") },
+					{ label: ts("trail.skills"), href: "/skills" },
+					{ label: name || (skill ? skill.name : ts("trail.new")) },
 				]}
 				badge={isDirty ? <UnsavedBadge /> : undefined}
 			>
@@ -365,19 +372,24 @@ export default function SkillEditor({
 						href={`/skills/${skill.id}?edit=1`}
 						onClick={onPlainClick(onEdit)}
 					>
-						Edit
+						{tc("edit")}
 					</HeaderPrimaryButton>
 				)}
 				{readOnly && skill && sourced && (
 					<HeaderReadOnly
 						title={
 							detached
-								? `From a repository that is no longer connected${
-										skill.sourcePath ? `, ${skill.sourcePath}` : ""
-									}, connect it again to change this skill`
-								: `Synced from ${skill.sourceName ?? "a repository"}${
-										skill.sourcePath ? `, ${skill.sourcePath}` : ""
-									}, edited in the repository, not here`
+								? skill.sourcePath
+									? t("readOnly.detachedPath", { path: skill.sourcePath })
+									: t("readOnly.detached")
+								: skill.sourcePath
+									? t("readOnly.syncedPath", {
+											source: skill.sourceName ?? t("readOnly.aRepository"),
+											path: skill.sourcePath,
+										})
+									: t("readOnly.synced", {
+											source: skill.sourceName ?? t("readOnly.aRepository"),
+										})
 						}
 					/>
 				)}
@@ -389,7 +401,7 @@ export default function SkillEditor({
 								void handleCancel();
 							}}
 						>
-							{skill ? "Discard" : "Cancel"}
+							{skill ? t("discardButton") : tc("cancel")}
 						</HeaderButton>
 						<HeaderPrimaryButton
 							disabled={isSaving || !canSave || Boolean(skill && !isDirty)}
@@ -397,7 +409,7 @@ export default function SkillEditor({
 								void handleSave();
 							}}
 						>
-							{isSaving ? "Saving…" : skill ? "Save changes" : "Create skill"}
+							{isSaving ? tc("saving") : skill ? tc("saveChanges") : t("create")}
 						</HeaderPrimaryButton>
 					</>
 				)}
@@ -408,7 +420,7 @@ export default function SkillEditor({
 								? [
 										{ separator: true as const },
 										{
-											label: "Delete skill",
+											label: ts("delete.confirm"),
 											icon: <Trash2 />,
 											destructive: true,
 											onClick: () => {
@@ -439,12 +451,12 @@ export default function SkillEditor({
 						onOpenChange={(open) => {
 							if (!open) remove.clearPending();
 						}}
-						title="Delete this skill?"
+						title={ts("delete.title")}
 						description={<SkillDeleteDescription skill={skill} />}
-						confirmLabel="Delete skill"
+						confirmLabel={ts("delete.confirm")}
 						destructive
 						onConfirm={remove.confirmDelete}
-						errorMessage="Could not delete the skill. Please try again."
+						errorMessage={ts("delete.retryError")}
 					/>
 				</>
 			)}
@@ -470,7 +482,7 @@ export default function SkillEditor({
 								onSelect={(emoji) => {
 									setDraft((current) => ({ ...current, emoji }));
 								}}
-								label="Change skill identity"
+								label={t("identity.change")}
 								header={
 									<div className="border-b border-border bg-card p-3">
 										<ImageUpload
@@ -485,7 +497,7 @@ export default function SkillEditor({
 												setImageFile(null);
 												setRemoveImage(Boolean(skill?.imageRevision));
 											}}
-											label="Skill image"
+											label={t("identity.image")}
 										/>
 									</div>
 								}
@@ -495,7 +507,7 @@ export default function SkillEditor({
 											<button
 												key={candidate}
 												type="button"
-												aria-label={`Use color ${candidate}`}
+												aria-label={t("identity.useColor", { color: candidate })}
 												style={{ backgroundColor: candidate }}
 												onClick={() => {
 													setDraft((current) => ({
@@ -511,7 +523,7 @@ export default function SkillEditor({
 											/>
 										))}
 										<label
-											title="Custom color"
+											title={t("identity.customColor")}
 											className={cn(
 												"relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110",
 												draft.color !== null &&
@@ -523,7 +535,7 @@ export default function SkillEditor({
 											<input
 												type="color"
 												value={draft.color ?? AGENT_COLORS[0]}
-												aria-label="Custom skill color"
+												aria-label={t("identity.customSkillColor")}
 												onChange={(event) => {
 													setDraft((current) => ({
 														...current,
@@ -542,7 +554,7 @@ export default function SkillEditor({
 								aria-label={
 									readOnly || locked
 										? undefined
-										: "Change skill identity"
+										: t("identity.change")
 								}
 								onKeyDown={(event) => {
 									if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
@@ -581,7 +593,7 @@ export default function SkillEditor({
 							<div className="min-w-0 flex-1">
 								<div className="flex min-w-0 flex-wrap items-center gap-2">
 									<h1 className="min-w-0 truncate py-[2px] text-[19px] font-semibold tracking-[-0.01em] text-foreground">
-										{name || "untitled"}
+										{name || t("untitled")}
 									</h1>
 								</div>
 								<p className="py-[2px] text-[13.5px] font-medium text-label dark:text-muted-foreground">
@@ -589,8 +601,7 @@ export default function SkillEditor({
 								</p>
 								{locked && !readOnly && (
 									<p className="mt-2 text-[12px] text-warning">
-										This SKILL.md uses YAML the editor cannot rewrite safely (a folded or
-										multi-line value). Export it, and keep it in a connected repository.
+										{t("lockedYaml")}
 									</p>
 								)}
 							</div>
@@ -598,7 +609,7 @@ export default function SkillEditor({
 							<div className="flex w-full min-w-0 flex-1 flex-col gap-4">
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-										Name
+										{tc("name")}
 									</span>
 									<input
 										type="text"
@@ -608,7 +619,7 @@ export default function SkillEditor({
 										onChange={(e) => {
 											setFields({ name: e.target.value.trim().toLowerCase() });
 										}}
-										placeholder="skill-name"
+										placeholder={t("namePlaceholder")}
 										className={cn(
 											fieldInputClass,
 											"text-[15px] font-semibold tracking-[-0.01em] text-foreground dark:text-foreground",
@@ -618,7 +629,7 @@ export default function SkillEditor({
 								</label>
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-										Description
+										{tc("description")}
 									</span>
 									<textarea
 										maxLength={1024}
@@ -626,7 +637,7 @@ export default function SkillEditor({
 										onChange={(e) => {
 											setFields({ description: e.target.value });
 										}}
-										placeholder="What the skill does and when to use it, this is how agents decide to pick it"
+										placeholder={t("descriptionPlaceholder")}
 										rows={3}
 										className={cn(
 											fieldInputClass,
@@ -687,45 +698,49 @@ export default function SkillEditor({
 						<EditorNotice icon={<Unplug />}>
 							{/* The URL, not the word "repository": reconnecting is matched on
 							    it, so the one action this suggests needs it spelled out. */}
-							<Link href="/skills?view=sources" className="font-semibold text-brand hover:underline dark:text-panel-terminal">
-								{repoLabel(skill.sourceUrl) || "Its repository"}
-							</Link>{" "}
-							is no longer connected. The skill keeps running, pinned to{" "}
-							<span className="font-mono text-[11.5px]">{shortRevision(skill.sourceRevision)}</span>, connect{" "}
-							{skill.sourceUrl ? (
-								<span className="font-mono text-[11.5px]">{skill.sourceUrl}</span>
-							) : (
-								"the repository"
-							)}{" "}
-							again to
-							change it, and this skill is re-pinned rather than imported a second time. Deleting it from the
-							library still works.
+							{t.rich(skill.sourceUrl ? "detachedNotice" : "detachedNoticeNoUrl", {
+								repo: repoLabel(skill.sourceUrl) || t("itsRepository"),
+								revision: shortRevision(skill.sourceRevision),
+								url: skill.sourceUrl ?? "",
+								link: (chunks) => (
+									<Link href="/skills?view=sources" className="font-semibold text-brand hover:underline dark:text-panel-terminal">
+										{chunks}
+									</Link>
+								),
+								mono: (chunks) => (
+									<span className="font-mono text-[11.5px]">{chunks}</span>
+								),
+							})}
 						</EditorNotice>
 					)}
 
 					{skill && sourced && skill.missingUpstream && (
 						<EditorNotice tone="warning" icon={<TriangleAlert />}>
-							No longer in{" "}
-							<Link href="/skills?view=sources" className="font-semibold underline">
-								{skill.sourceName ?? "its repository"}
-							</Link>{" "}
-							as of the last sync, it keeps working, pinned to{" "}
-							<span className="font-mono text-[11.5px]">{shortRevision(skill.sourceRevision)}</span>.
+							{t.rich("missingUpstream", {
+								repo: skill.sourceName ?? t("itsRepositoryLower"),
+								revision: shortRevision(skill.sourceRevision),
+								link: (chunks) => (
+									<Link href="/skills?view=sources" className="font-semibold underline">
+										{chunks}
+									</Link>
+								),
+								mono: (chunks) => (
+									<span className="font-mono text-[11.5px]">{chunks}</span>
+								),
+							})}
 						</EditorNotice>
 					)}
 
 					{scriptCount > 0 && (
 						<EditorNotice icon={<TerminalSquare />}>
-							This skill requires an agent with code execution. Its {scriptCount}{" "}
-							script{scriptCount === 1 ? "" : "s"} only run there, the instructions
-							apply on any agent.
+							{t("scriptsNotice", { count: scriptCount })}
 						</EditorNotice>
 					)}
 
 					<UnderlineTabs
 						tabs={[
-							{ key: "instructions", label: "Instructions" },
-							{ key: "more", label: "More" },
+							{ key: "instructions", label: t("instructions") },
+							{ key: "more", label: tc("more") },
 						]}
 						value={mobileTab}
 						onChange={(key) => {
@@ -739,11 +754,11 @@ export default function SkillEditor({
 						<>
 							<div className="mt-6 hidden min-h-[24px] shrink-0 items-center justify-between border-b border-border pb-2 @4xl/editor:flex">
 								<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-									Instructions
+									{t("instructions")}
 								</span>
 								{!readOnly && !locked && (
 									<span className="text-[10.5px] text-meta dark:text-panel-dim">
-										markdown, name, description and this text make the SKILL.md
+										{t("instructionsHint")}
 									</span>
 								)}
 							</div>
@@ -752,7 +767,7 @@ export default function SkillEditor({
 								{readOnly || sourced || locked ? (
 									<div className="min-h-[200px] w-full flex-1 overflow-y-auto rounded-lg border border-border bg-sidebar p-4 [scrollbar-width:thin]">
 										<MessageResponse className="text-[13px] leading-[1.65] text-foreground">
-											{body?.trim() || "*No instructions*"}
+											{body?.trim() || `*${t("noInstructions")}*`}
 										</MessageResponse>
 									</div>
 								) : (
@@ -761,7 +776,7 @@ export default function SkillEditor({
 										onChange={(e) => {
 											setFields({ body: e.target.value });
 										}}
-										placeholder="The procedure the agent follows once it picks this skill…"
+										placeholder={t("bodyPlaceholder")}
 										className={editorClass}
 									/>
 								)}

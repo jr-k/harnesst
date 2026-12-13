@@ -1,0 +1,61 @@
+{
+	"agents": "エージェント",
+	"agentFallback": "エージェント",
+	"agentCount": "{count, plural, other {#件のエージェント}}",
+	"effort": {
+		"label": "推論の強度",
+		"default": "デフォルト（{level}）",
+		"auto": "自動"
+	},
+	"usedBy": {
+		"title": "使用中のエージェント"
+	},
+	"agentPicker": {
+		"title": "エージェントを選択",
+		"description": "実行にはこのエージェントのツールが使われます",
+		"search": "エージェントを検索…",
+		"empty": "エージェントが見つかりません。"
+	},
+	"multiPicker": {
+		"placeholder": "エージェントを選択",
+		"search": "エージェントを検索",
+		"empty": "エージェントが見つかりません",
+		"selected": "{count}件を選択中",
+		"selectMatches": "一致する項目を選択",
+		"selectAll": "すべて選択"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "選択したエージェントは {name} のツールを使用できます。これは各エージェントから後で変更できます。",
+		"descriptionSkill": "選択したエージェントは {name} に従って動作できます。これは各エージェントから後で変更できます。",
+		"addFailed": "追加できませんでした。",
+		"added": "{name} を{count, plural, other {#件のエージェント}}に追加しました。",
+		"title": "{name} をエージェントに追加しますか？",
+		"notAdded": "{count, plural, other {#件のエージェント}}に追加されませんでした:",
+		"notNow": "今はしない",
+		"adding": "追加中…",
+		"submit": "エージェントに追加",
+		"submitCount": "{count, plural, other {#件のエージェント}}に追加"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "選択したエージェントは {name} のツールを使用できます。",
+		"descriptionSkill": "選択したエージェントは {name} に従って動作できます。",
+		"updateFailed": "更新できませんでした。",
+		"lockedNote": "あなたが設定できない{count, plural, other {#件のエージェント}}でも使用されています。",
+		"notUpdated": "{count, plural, other {#件のエージェント}}で更新されませんでした:",
+		"changedAdded": "{name} を{added, plural, other {#件のエージェント}}に追加しました。",
+		"changedRemoved": "{name} を{removed, plural, other {#件のエージェント}}から削除しました。",
+		"changedBoth": "{name} を{added, plural, other {#件のエージェント}}に追加し、{removed, plural, other {#件のエージェント}}から削除しました。",
+		"add": "エージェントに追加",
+		"manage": "エージェントを管理",
+		"title": "{name} を使用しているエージェント"
+	},
+	"modelPicker": {
+		"placeholder": "モデルを選択",
+		"unavailable": "<name>{model}</name><muted>（利用不可）</muted>",
+		"title": "モデルを選択",
+		"description": "指示を実行するモデルを選択してください",
+		"search": "モデルを検索…",
+		"currently": "現在: {name}",
+		"empty": "モデルが見つかりません。"
+	}
+}

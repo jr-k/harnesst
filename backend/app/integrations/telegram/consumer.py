@@ -8,6 +8,7 @@ from redis.asyncio import Redis
 from app.artifacts.service import ArtifactService
 from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
+from app.i18n import translate
 from app.integrations.channels.protocol import ChannelProtocolAdapter
 from app.integrations.telegram.client import TelegramClient
 from app.integrations.telegram.db_models import (
@@ -29,6 +30,7 @@ from app.runtime.runs.models import RunDB
 from app.runtime.runs.service import RunService
 from app.runtime.runs.state import RunStatus, is_mcp_reauth_error
 from app.threads.repository import ThreadRepository
+from app.users.repository import UserRepository
 
 
 logger = logging.getLogger(__name__)
@@ -70,12 +72,15 @@ class TelegramRunConsumer(DeliveryConsumer):
         self.delivery = cast(TelegramDelivery, record.delivery or {})
         self.redis = redis
         self.show_harnesst_link = True
+        self.language: str | None = None
 
     async def _client(self) -> TelegramClient | None:
         async with AsyncSessionLocal() as db:
             config = await TelegramBotService(db).get_runtime(
                 UUID(self.delivery["telegram_bot_id"])
             )
+            user = await UserRepository(db).get(self.record.user_id)
+        self.language = user.language if user is not None else None
         if config is not None:
             self.show_harnesst_link = config.show_harnesst_link
         return TelegramClient(config.bot_token) if config else None
@@ -94,7 +99,9 @@ class TelegramRunConsumer(DeliveryConsumer):
             await client.send_chat_action(chat_id, "typing", message_thread_id=topic)
             if cursor.primary_message_id is None:
                 placeholder = await client.send_message(
-                    chat_id, "Thinking...", message_thread_id=topic
+                    chat_id,
+                    translate(self.language, "Thinking..."),
+                    message_thread_id=topic,
                 )
                 cursor.primary_message_id = int(placeholder["message_id"])
                 await self._save_cursor(cursor)
@@ -103,13 +110,16 @@ class TelegramRunConsumer(DeliveryConsumer):
             record = await RunService(self.redis).get(self.record.id)
             final = text.strip()
             if record.status is RunStatus.interrupted and not final:
-                final = "Approval required."
+                final = translate(self.language, "Approval required.")
             elif record.status is RunStatus.cancelled and not final:
-                final = "Stopped."
+                final = translate(self.language, "Stopped.")
             elif record.status in {RunStatus.error, RunStatus.timeout} and not final:
-                final = "Sorry, something went wrong while generating a response."
+                final = translate(
+                    self.language,
+                    "Sorry, something went wrong while generating a response.",
+                )
             elif not final:
-                final = "Done."
+                final = translate(self.language, "Done.")
             await client.edit_message(chat_id, message_id, final[:TELEGRAM_TEXT_CHUNK])
             extra_chunks = [
                 final[offset : offset + TELEGRAM_TEXT_CHUNK]
@@ -139,7 +149,11 @@ class TelegramRunConsumer(DeliveryConsumer):
             } and is_mcp_reauth_error(record.error):
                 await client.send_message(
                     chat_id,
-                    "Reconnect this agent's MCP servers in Harnesst, then try again.",
+                    translate(
+                        self.language,
+                        "Reconnect this agent's MCP servers in Harnesst, then try "
+                        "again.",
+                    ),
                     message_thread_id=topic,
                 )
             cursor.completed = True
@@ -149,8 +163,11 @@ class TelegramRunConsumer(DeliveryConsumer):
             try:
                 await client.send_message(
                     chat_id,
-                    "Sorry, I could not deliver the complete response. "
-                    "Open the conversation in Harnesst to continue.",
+                    translate(
+                        self.language,
+                        "Sorry, I could not deliver the complete response. "
+                        "Open the conversation in Harnesst to continue.",
+                    ),
                     message_thread_id=topic,
                 )
             except Exception:
@@ -162,7 +179,8 @@ class TelegramRunConsumer(DeliveryConsumer):
         self, client: TelegramClient, chat_id: str, message_id: int
     ) -> tuple[str, ChannelProtocolAdapter]:
         adapter = ChannelProtocolAdapter(
-            show_tool_callouts=self.delivery.get("show_tool_callouts", True)
+            show_tool_callouts=self.delivery.get("show_tool_callouts", True),
+            language=self.language,
         )
         text = ""
         last_edit = time.monotonic()
@@ -174,7 +192,9 @@ class TelegramRunConsumer(DeliveryConsumer):
             if _is_failed_terminal(event):
                 error = (event["params"]["data"] or {}).get("error")
                 if error and not is_mcp_reauth_error(str(error)):
-                    text += "\n\nError: The run could not be completed."
+                    text += "\n\n" + translate(
+                        self.language, "Error: The run could not be completed."
+                    )
             else:
                 text += "".join(adapter.texts(event))
             now = time.monotonic()
@@ -231,8 +251,11 @@ class TelegramRunConsumer(DeliveryConsumer):
         if failed:
             await client.send_message(
                 self.delivery["chat_id"],
-                "A generated file could not be attached here. "
-                "Open the conversation in Harnesst to download it.",
+                translate(
+                    self.language,
+                    "A generated file could not be attached here. "
+                    "Open the conversation in Harnesst to download it.",
+                ),
                 message_thread_id=self.delivery["message_thread_id"],
             )
 
@@ -272,10 +295,16 @@ class TelegramRunConsumer(DeliveryConsumer):
         if scope is None:
             return
         if is_elicitation(scope.interrupt.value):
-            tool_name = scope.interrupt.value.get("tool_name") or "An MCP tool"
+            tool_name = scope.interrupt.value.get("tool_name") or translate(
+                self.language, "An MCP tool"
+            )
             await client.send_message(
                 self.delivery["chat_id"],
-                f"{tool_name} needs more information. Answer in Harnesst.",
+                translate(
+                    self.language,
+                    "{tool_name} needs more information. Answer in Harnesst.",
+                    tool_name=tool_name,
+                ),
                 message_thread_id=self.delivery["message_thread_id"],
             )
             await self._post_harnesst_link(client, force=True)
@@ -313,13 +342,28 @@ class TelegramRunConsumer(DeliveryConsumer):
             for request, row in zip(requests, rows, strict=True):
                 if row.message_id is not None or row.decision is not None:
                     continue
-                subagent = f" for {scope.subagent_type}" if scope.subagent_type else ""
-                details = str(request.get("input") or "")
+                details = str(request.get("input") or "")[:3000]
+                prompt = (
+                    translate(
+                        self.language,
+                        "Approve {tool_name} for {subagent}?\n{details}",
+                        tool_name=request["tool_name"],
+                        subagent=scope.subagent_type,
+                        details=details,
+                    )
+                    if scope.subagent_type
+                    else translate(
+                        self.language,
+                        "Approve {tool_name}?\n{details}",
+                        tool_name=request["tool_name"],
+                        details=details,
+                    )
+                )
                 sent = await client.send_message(
                     self.delivery["chat_id"],
-                    f"Approve {request['tool_name']}{subagent}?\n{details[:3000]}",
+                    prompt,
                     message_thread_id=self.delivery["message_thread_id"],
-                    reply_markup=approval_keyboard(row.token),
+                    reply_markup=approval_keyboard(row.token, self.language),
                 )
                 row.message_id = int(sent["message_id"])
                 db.add(row)
@@ -338,8 +382,12 @@ class TelegramRunConsumer(DeliveryConsumer):
             return
         await client.send_message(
             self.delivery["chat_id"],
-            f"View in Harnesst: {auth_settings.FRONTEND_URL}/agents/"
-            f"{thread.agent_id}/chat/{thread.id}",
+            translate(
+                self.language,
+                "View in Harnesst: {url}",
+                url=f"{auth_settings.FRONTEND_URL}/agents/"
+                f"{thread.agent_id}/chat/{thread.id}",
+            ),
             message_thread_id=self.delivery["message_thread_id"],
         )
 

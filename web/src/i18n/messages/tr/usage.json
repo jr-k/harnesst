@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "{date} haftası",
+		"range": "{start} – {end}"
+	},
+	"channels": {
+		"web": "Web sohbeti",
+		"schedule": "Zamanlanmış tetikleyiciler",
+		"webhook": "Webhook tetikleyicileri",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Silinmiş tetikleyiciler"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Son 7 gün",
+			"last30Days": "Son 30 gün",
+			"last90Days": "Son 90 gün",
+			"thisMonth": "Bu ay",
+			"lastMonth": "Geçen ay",
+			"thisYear": "Bu yıl",
+			"allTime": "Tüm zamanlar"
+		},
+		"summary": "{range} / {count, plural, one {# gün} other {# gün}}",
+		"pickEnd": "Bir bitiş tarihi seçin",
+		"pickStart": "Bir başlangıç tarihi seçin"
+	},
+	"granularity": {
+		"day": "Günlük",
+		"week": "Haftalık",
+		"month": "Aylık"
+	},
+	"chart": {
+		"average": "Ort. {value}",
+		"inProgress": "Devam ediyor",
+		"timesAverage": "Ortalamanın {ratio, number} katı",
+		"shareOfAverage": "Ortalamaya göre {share, number, percent}"
+	},
+	"tokensAndCalls": "{tokens} token / {calls, plural, one {# model çağrısı} other {# model çağrısı}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Kanallar} agent {Ajanlar} project {Projeler} trigger {Tetikleyiciler} user {Kullanıcılar} model {Modeller} vendor {Sağlayıcılar} workspace {Çalışma alanları} mcp {MCP sunucuları} skill {Beceriler} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Kanal} agent {Ajan} project {Proje} trigger {Tetikleyici} user {Kullanıcı} model {Model} vendor {Sağlayıcı} workspace {Çalışma alanı} mcp {MCP sunucusu} skill {Beceri} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Harcama nereye gidiyor",
+		"byToolHint": "Her model çağrısının maliyeti, çağırdığı araçlar arasında eşit olarak bölünür.",
+		"selectHint": "Tüm sayfayı bir satıra odaklamak için o satırı seçin.",
+		"rankedHint": "Seçili dönemdeki maliyete göre sıralanmıştır.",
+		"emptyTriggers": "Bu dönemde hiçbir tetikleyici model çalıştırmadı.",
+		"empty": "Bu dönemde ayrıştırılacak bir şey yok.",
+		"columns": {
+			"share": "Harcama payı",
+			"tokens": "Token",
+			"toolCalls": "Araç çağrıları",
+			"modelCalls": "Model çağrıları",
+			"calls": "Çağrılar",
+			"cost": "Maliyet",
+			"change": "Değişim"
+		},
+		"notPriced": "Fiyatlandırılmamış",
+		"new": "Yeni",
+		"showFewer": "Daha az göster",
+		"showAll": "Tümünü göster ({count})"
+	},
+	"rising": {
+		"title": "En büyük artışlar",
+		"comparedWith": "Önceki {days, plural, one {günle} other {# günle}} karşılaştırılmıştır.",
+		"empty": "Önceki döneme göre öne çıkan bir ajan, tetikleyici, proje veya kullanıcı yok.",
+		"detail": "{dimension, select, agent {Ajan} trigger {Tetikleyici} project {Proje} user {Kullanıcı} other {{dimension}}} / önce {previous}, şimdi {current}"
+	},
+	"filter": {
+		"button": "Filtrele",
+		"searchLabel": "Projelerde, sağlayıcılarda, modellerde, kullanıcılarda, ajanlarda ve tetikleyicilerde ara",
+		"searchPlaceholder": "Proje, sağlayıcı, model, kullanıcı…",
+		"searching": "Aranıyor…",
+		"failed": "Arama yüklenemedi.",
+		"noMatch": "Kullanımı olan bir eşleşme yok.",
+		"noUsage": "Henüz kaydedilmiş kullanım yok."
+	},
+	"kpis": {
+		"spend": "Harcama",
+		"previousSpend": "Önceki {days, plural, one {günde} other {# günde}} <money></money>",
+		"perDay": "Günde ortalama {amount}",
+		"tokens": "Token",
+		"modelCalls": "Model çağrıları",
+		"perCall": "Çağrı başına {amount} ve {tokens} token",
+		"unpricedCalls": "{count, plural, one {Fiyatı olmayan bir modelde # çağrı} other {Fiyatı olmayan modellerde # çağrı}}",
+		"noCalls": "Bu dönemde model çağrısı yok",
+		"dailyAverage": "Günlük ortalama",
+		"setBudget": "Aylık bütçe belirle",
+		"overDays": "{count, plural, one {# gün boyunca} other {# gün boyunca}}",
+		"monthlyBudget": "Aylık bütçe",
+		"overBudget": "Bütçe aşıldı",
+		"onTrackToExceed": "Bütçeyi aşma yolunda",
+		"onTrack": "Bütçe dahilinde",
+		"ofBudget": "/ {amount}",
+		"used": "{percent} kullanıldı",
+		"projected": "Tahmini {amount}"
+	},
+	"settings": {
+		"loadFailed": "Kullanım ayarları yüklenemedi.",
+		"saved": "Kullanım ayarları kaydedildi",
+		"saveFailed": "Kullanım ayarları kaydedilemedi.",
+		"title": "Kullanım ayarları",
+		"description": "Model fiyatları ABD doları cinsindendir. Maliyetler aşağıdaki kurla çalışma alanının para biriminde gösterilir ve aylık bütçeyle karşılaştırılır.",
+		"currency": "Para birimi",
+		"rate": "{currency} cinsinden 1 USD",
+		"budget": "Aylık bütçe ({currency})",
+		"noBudget": "Bütçe yok",
+		"budgetHint": "Bu ay bütçeyi aşma yolundaysa kullanım sayfası uyarır. Bütçe istemiyorsanız boş bırakın."
+	},
+	"scopes": {
+		"personal": "Kullanımım",
+		"workspace": "Çalışma alanı",
+		"instance": "Tüm çalışma alanları"
+	},
+	"page": {
+		"loadFailed": "Kullanım yüklenemedi.",
+		"title": "Kullanım",
+		"introPersonal": "Sohbetlerden, tetikleyicilerden ve entegrasyonlardan gelen model çağrılarınızın token sayısı ve tahmini maliyeti.",
+		"intro": "Kanala, ajana, projeye ve tetikleyiciye göre her model çağrısının token sayısı ve tahmini maliyeti. Gerçekte neyin tükettiğini görün ve bütçeyi kontrol altında tutun.",
+		"currencyAndBudget": "Para birimi ve bütçe",
+		"scope": "Kapsam",
+		"interval": "Aralık",
+		"clearAll": "Tümünü temizle",
+		"backfilling": "Geçmiş sohbetlerden kullanım içe aktarılıyor. İzleme başlamadan önceki toplamlar hâlâ artabilir.",
+		"spendOverTime": "Zaman içinde harcama",
+		"tokensOverTime": "Zaman içinde token",
+		"chartMetric": "Grafik ölçütü",
+		"metricCost": "Maliyet",
+		"metricTokens": "Token",
+		"emptyTitle": "Bu dönemde model çağrısı yok",
+		"emptyDescription": "Bir ajan sohbette yanıt verdiği, bir tetikleyici çalıştığı veya biri Slack’ten ajanla konuştuğu anda kullanım burada görünür.",
+		"footnote": {
+			"costs": "Maliyetler, katalogdaki model fiyatlarına dayalı tahminlerdir.",
+			"costsConverted": "Maliyetler, katalogdaki model fiyatlarına dayalı tahminlerdir ve 1 USD = {rate, number, ::.######} {currency} kuruyla dönüştürülmüştür.",
+			"unpriced": "Katalog fiyatı olmayan modellerdeki çağrıların token sayısı hesaba katılır, ancak maliyeti katılmaz.",
+			"trackingStarted": "Kullanım {date} tarihinden beri canlı olarak kaydediliyor; önceki kullanım sohbet geçmişinden yeniden oluşturuldu."
+		},
+		"unknownFilter": "{dimension, select, agent {Bilinmeyen ajan} project {Bilinmeyen proje} trigger {Bilinmeyen tetikleyici} user {Bilinmeyen kullanıcı} channel {Bilinmeyen kanal} model {Bilinmeyen model} vendor {Bilinmeyen sağlayıcı} other {Bilinmiyor}}",
+		"activeFilter": "{dimension, select, agent {Ajan} project {Proje} trigger {Tetikleyici} user {Kullanıcı} channel {Kanal} model {Model} vendor {Sağlayıcı} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Ajan filtresini kaldır} project {Proje filtresini kaldır} trigger {Tetikleyici filtresini kaldır} user {Kullanıcı filtresini kaldır} channel {Kanal filtresini kaldır} model {Model filtresini kaldır} vendor {Sağlayıcı filtresini kaldır} other {Filtreyi kaldır}}",
+		"chartHintCost": "{granularity, select, day {Günlük toplamlar.} week {Haftalık toplamlar.} other {Aylık toplamlar.}} Çubuklar kanallara göre bölünmüştür; noktalar ortalamanın iki katını aşan dönemleri gösterir.",
+		"chartHintTokens": "{granularity, select, day {Günlük toplamlar.} week {Haftalık toplamlar.} other {Aylık toplamlar.}} Noktalar ortalamanın iki katını aşan dönemleri gösterir."
+	},
+	"topSpenders": {
+		"title": "En çok tüketenler",
+		"description": "En yüksek harcamaya sahip ajanlar, tetikleyiciler ve projeler.",
+		"empty": "Henüz kaydedilmiş harcama yok.",
+		"detail": "{dimension, select, agent {Ajan} trigger {Tetikleyici} project {Proje} other {{dimension}}} / harcama payı {share}"
+	},
+	"badge": {
+		"atLeast": "En az: bazı çağrılar katalog fiyatı olmayan bir model kullandı",
+		"tokenSegments": {
+			"input": "Girdi",
+			"cacheRead": "Önbellekten",
+			"cacheCreation": "Önbelleğe yazma",
+			"output": "Çıktı"
+		},
+		"splitPeriods": {
+			"month": "Ay",
+			"year": "Yıl",
+			"allTime": "Tüm zamanlar"
+		},
+		"spendByVendor": "Sağlayıcıya göre harcama",
+		"model": "Model",
+		"noCalls": "Bu dönemde model çağrısı yok.",
+		"topModels": "{count} modelden ilk {shown}",
+		"byModel": "Modele göre",
+		"lastMonth": "Geçen ay",
+		"thisYear": "Bu yıl",
+		"allTime": "Tüm zamanlar",
+		"yourUsage": "Kullanımınız",
+		"workspace": "Çalışma alanı",
+		"thisMonth": "Bu ay",
+		"tokensAndCalls": "{tokens} token / {calls, plural, one {# model çağrısı} other {# model çağrısı}}",
+		"onPace": "Bu ay için tahmini {amount}",
+		"tokens": "{tokens} token",
+		"unpriced": "{count, plural, one {# çağrıdan} other {# çağrıdan}} {unpriced} tanesi katalog fiyatı olmayan bir model kullandı; bunların token sayısı hesaba katılır, ancak maliyeti katılmaz.",
+		"viewOverTime": "Zaman içindeki kullanımı gör",
+		"noUsage": "Henüz kullanım yok",
+		"perMonthShort": "/ay",
+		"thisMonthSuffix": "bu ay",
+		"ariaLabel": "{title}: kullanım ve maliyet"
+	}
+}

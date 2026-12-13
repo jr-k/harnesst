@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Lägg till underagent",
+		"add": "Lägg till {name}",
+		"hasOwnSubagents": "Har egna underagenter",
+		"searchPlaceholder": "Sök agenter…",
+		"empty": "Inga agenter kan läggas till som underagenter."
+	},
+	"addTool": {
+		"add": "Lägg till {name}",
+		"sandboxes": "Sandlådor",
+		"mcpServers": "MCP-servrar",
+		"loadError": "Arbetsytans MCP-servrar kunde inte läsas in.",
+		"loadErrorRetry": "{error} Stäng och öppna dialogrutan igen för att försöka på nytt.",
+		"noServers": "Inga MCP-servrar hittades. Börja med att lägga till en MCP-server i arbetsytan.",
+		"addMcpServer": "Lägg till MCP-server",
+		"allEnabled": "Alla servrar i arbetsytan är redan aktiverade för agenten.",
+		"addSandbox": "Lägg till sandlåda",
+		"addTool": "Lägg till verktyg",
+		"descriptions": {
+			"mcp": "Anslut verktyg från en MCP-server i arbetsytan.",
+			"sandbox": "Ge agenten en isolerad miljö för kodkörning.",
+			"all": "Utöka agentens förmågor."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Arkiverad",
+		"intro": "Återställ agenten för att göra den tillgänglig igen eller ta bort den permanent tillsammans med hela dess chatthistorik.",
+		"deleteWarning": "Detta tar permanent bort agenten, dess verktygsanslutningar och alla konversationer som använt den. Det går inte att ångra.",
+		"deletePermanently": "Ta bort permanent",
+		"restore": "Återställ",
+		"restoring": "Återställer…",
+		"restoreError": "Agenten kunde inte återställas. Försök igen.",
+		"deleteError": "Agenten kunde inte tas bort. Försök igen."
+	},
+	"card": {
+		"select": "Välj {name}",
+		"defaultAgent": "Standardagent",
+		"byOwner": "av {name}",
+		"noAccess": "Ingen åtkomst",
+		"options": "Agentalternativ",
+		"duplicate": "Duplicera",
+		"noDescription": "Ingen beskrivning angiven.",
+		"noAccessMessage": "Du har inte behörighet att visa agenten. Be agentens ägare eller en administratör för arbetsytan om åtkomst."
+	},
+	"channelDialog": {
+		"backAria": "Tillbaka till konfigurationen",
+		"required": "Obligatoriskt",
+		"tokenConfigured": "Token konfigurerad",
+		"keepCurrent": "Lämna tomt för att behålla nuvarande",
+		"discoveryOverride": "Hur MCP-verktyg når modellen för den här anslutningen, vilket åsidosätter agentens egen inställning.",
+		"discovery": "Hur MCP-verktyg når modellen för den här anslutningen.",
+		"acceptDescription": "Agentens behörigheter kontrolleras vid varje meddelande.",
+		"callouts": {
+			"title": "Visa verktygsmeddelanden",
+			"description": "Visa verktygsnamn medan agenten arbetar. Stäng av för att bara behålla textsvaret."
+		},
+		"harnesstLink": {
+			"title": "Visa Harnesst-länk",
+			"description": "Inkludera ”Visa i Harnesst” i lyckade svar."
+		},
+		"workspaceDisabled": "{provider} är inaktiverat för arbetsytan. En administratör måste aktivera det i Inställningar / Integrationer / Meddelanden.",
+		"disconnect": "Koppla från",
+		"saveConnection": "Spara anslutning"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Ivrigt",
+			"lazy": "Lat",
+			"precision": "Precision",
+			"allCapabilities": "Aktivera alla förmågor"
+		},
+		"descriptions": {
+			"eager": "Läs in alla MCP-scheman",
+			"lazy": "Välj servrar per prompt",
+			"precision": "Hämta verktyg adaptivt",
+			"allCapabilities": "Tvinga alla konfigurerade resurser",
+			"forceAll": "Tvinga alla"
+		}
+	},
+	"common": {
+		"collapse": "Fäll ihop",
+		"expand": "Fäll ut",
+		"thisTrigger": "Den här utlösaren",
+		"newConversations": "Nya konversationer",
+		"lazyEnablesIt": "Lat läge aktiverar den i alla konversationer",
+		"allowForTrigger": "Tillåt {name} för den här utlösaren",
+		"enableByDefaultAria": "Aktivera {name} som standard i nya konversationer"
+	},
+	"duplicate": {
+		"copyName": "{name} kopia",
+		"success": "Duplicerad som ”{name}”.",
+		"imageNotCopied": "Duplicerad som ”{name}”, men bilden kunde inte kopieras.",
+		"error": "Agenten kunde inte dupliceras."
+	},
+	"editor": {
+		"breadcrumb": "agenter",
+		"unsaved": "Osparat",
+		"testInChat": "Testa i chatten",
+		"testInChatTitle": "Öppnar den riktiga chatten med den senast sparade konfigurationen",
+		"discardButton": "Förkasta",
+		"createAgent": "Skapa agent",
+		"tabs": {
+			"instructions": "Instruktioner",
+			"versions": "Versioner",
+			"versionsAlert": "Instruktionerna skiljer sig från produktionsversionen i Langfuse",
+			"options": "Alternativ",
+			"permissions": "Behörigheter",
+			"more": "Mer"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP-servrar",
+			"skills": "Färdigheter",
+			"subagents": "Underagenter",
+			"slack": "Sidokanaler",
+			"sandbox": "Sandlåda"
+		},
+		"capabilitySearch": {
+			"mcp": "Sök MCP-servrar och verktyg",
+			"skills": "Sök färdigheter",
+			"subagents": "Sök underagenter",
+			"slack": "Sök sidokanaler",
+			"sandbox": "Sök sandlådor"
+		},
+		"toasts": {
+			"promoteFailed": "Sparat, men versionen i Langfuse kunde inte befordras.",
+			"imageUploadFailed": "Agenten skapades, men dess bild kunde inte laddas upp.",
+			"defaultCleared": "{name} är inte längre standardagent.",
+			"defaultSet": "{name} är nu standardagent."
+		},
+		"errors": {
+			"save": "Agenten kunde inte sparas.",
+			"archive": "Agenten kunde inte arkiveras.",
+			"defaultAgent": "Standardagenten kunde inte uppdateras."
+		},
+		"discard": {
+			"title": "Vill du förkasta osparade ändringar?",
+			"description": "Dina ändringar går förlorade och kan inte återställas.",
+			"confirm": "Förkasta ändringar",
+			"subagentDescription": "Om du öppnar underagenten lämnar du sidan och dina ändringar förkastas.",
+			"leave": "Förkasta och lämna"
+		},
+		"archive": {
+			"title": "Vill du arkivera agenten?",
+			"description": "Agenten är inte längre tillgänglig för nya chattar. Du kan återställa den senare från vyn med arkiverade agenter.",
+			"confirm": "Arkivera agent"
+		},
+		"duplicate": {
+			"title": "Vill du duplicera den sparade agenten?",
+			"description": "Dina osparade ändringar ingår inte i den sparade konfigurationen. Om du duplicerar lämnar du utkastet och kopierar den senast sparade versionen.",
+			"confirm": "Duplicera sparad version"
+		},
+		"default": {
+			"removeTitle": "Ta bort som standard för arbetsytan",
+			"setTitle": "Ange som standard för arbetsytan",
+			"setting": "Anger…",
+			"remove": "Ta bort standard",
+			"set": "Ange som standard"
+		},
+		"menu": {
+			"threadHistory": "Visa konversationshistorik",
+			"duplicate": "Duplicera"
+		},
+		"identity": {
+			"change": "Ändra agentens identitet",
+			"changeTitle": "Ändra identitet"
+		},
+		"fields": {
+			"namePlaceholder": "Agentens namn",
+			"optional": "(Valfritt)",
+			"descriptionPlaceholder": "Beskriv vad agenten gör"
+		},
+		"instructions": {
+			"empty": "Inga instruktioner",
+			"placeholder": "Ange instruktioner för din agent…",
+			"langfuseHint": "Instruktionerna skiljer sig från produktionsversionen i Langfuse. Se fliken <link>Versioner</link>."
+		},
+		"options": {
+			"conversationDefaults": "Standardvärden för konversationer",
+			"conversationDefaultsDescription": "Tillämpas automatiskt när en konversation startar med agenten.",
+			"defaultModel": "Standardmodell",
+			"defaultModelReadDescription": "Används för nya konversationer.",
+			"defaultModelDescription": "Förvald när en konversation startar med agenten.",
+			"reasoningEffort": "Resonemangsansträngning",
+			"reasoningEffortReadDescription": "Styr hur djupt modellen resonerar.",
+			"reasoningEffortDescription": "Tillämpas med agentens standardmodell.",
+			"effortDefault": "Standard ({effort})",
+			"effortAuto": "Auto",
+			"workspaceDefault": "Arbetsytans standard",
+			"useWorkspaceDefault": "Använd arbetsytans standard",
+			"webSearch": "Webbsökning",
+			"webSearchReadDescription": "Inbyggd sökning från den valda modelleverantören.",
+			"webSearchDescription": "Använder den valda modelleverantörens inbyggda sökning när den finns. Ingen MCP-server krävs.",
+			"webSearchAria": "Aktivera inbyggd webbsökning",
+			"codeMode": "Kodläge",
+			"codeModeReadDescription": "MCP-verktyg som kan anropas från skript i sandlådan.",
+			"codeModeDescription": "Låter agenten anropa sina MCP-verktyg från skript i sin sandlåda, för att kedja anrop och bearbeta stora resultat. Verktyg som kräver godkännande förblir direkta anrop.",
+			"codeModeAria": "Aktivera kodläge",
+			"codeModeNeedsSandboxAria": "Kodläget kräver en sandlåda",
+			"needsSandbox": "Kräver en sandlåda",
+			"needsSandboxDescription": "Kodläget kör dina MCP-verktyg från skript, och skript behöver någonstans att köras. Lägg till en sandlåda på fliken Sandlåda för att slå på det.",
+			"browser": "Webbläsare",
+			"browserReadDescription": "En webbläsare bredvid konversationen i skrivbordsappen.",
+			"browserDescription": "Öppnar en webbläsare bredvid konversationen i skrivbordsappen för att surfa, fylla i formulär och guida dig steg för steg. Endast medan skrivbordsappen är öppen.",
+			"browserAria": "Aktivera webbläsaren"
+		},
+		"toolDiscovery": {
+			"title": "AI-baserad verktygsidentifiering",
+			"readDescription": "Läser in relevanta verktygsscheman vid behov.",
+			"description": "Hittar relevanta MCP-verktyg innan deras fullständiga scheman läses in. Alla aktiverade verktyg förblir sökbara.",
+			"modes": {
+				"disabled": "Ivrigt",
+				"lazy": "Lat",
+				"local": "Precision"
+			},
+			"descriptions": {
+				"disabled": "läs in alla MCP-scheman",
+				"lazy": "välj servrar per prompt",
+				"local": "hämta verktyg adaptivt"
+			}
+		}
+	},
+	"identity": {
+		"change": "Ändra agentens identitet",
+		"type": "Identitetstyp",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Bild"
+		},
+		"customFurColor": "Anpassad pälsfärg",
+		"shape": "Form {shape}",
+		"customAgentColor": "Anpassad agentfärg",
+		"image": "Agentens bild"
+	},
+	"langfuse": {
+		"loadingVersions": "Läser in versioner…",
+		"publishedNotice": "v{version} har publicerats med etiketten {label}. Produktionsversionen som visas här är oförändrad.",
+		"adminsOnly": "Endast administratörer för arbetsytan kan publicera till Langfuse.",
+		"noVersions": "Inga Langfuse-versioner än. Spara agenten och publicera sedan dess instruktioner från den här fliken.",
+		"version": "Langfuse-version",
+		"selectVersion": "Välj en version",
+		"noCommitMessage": "Inget commit-meddelande",
+		"pickedNoticeAdmin": "När du sparar blir <strong>v{version}</strong> produktionsversionen i Langfuse.",
+		"pickedNoticeMember": "När du sparar blir <strong>v{version}</strong> agentens instruktioner. Produktionsversionen i Langfuse förblir oförändrad.",
+		"replace": {
+			"title": "Vill du ersätta dina osparade ändringar?",
+			"description": "Om du läser in v{version} ersätts de nuvarande instruktionerna. Dina osparade ändringar går förlorade.",
+			"confirm": "Ersätt"
+		},
+		"manageTitle": "Hantera agentens instruktioner med Langfuse",
+		"manageDescription": "Publicera de sparade instruktionerna som en produktionsprompt. Langfuse behåller versionshistoriken för externa konsumenter.",
+		"firstVersionPlaceholder": "Publicera första versionen av {name}",
+		"diverged": "Produktionsprompten i Langfuse och agentens instruktioner har glidit isär.",
+		"commitMessagePlaceholder": "Commit-meddelande (valfritt)"
+	},
+	"langfusePublish": {
+		"title": "Publicera till Langfuse",
+		"description": "Granska etiketten och den offentliga konfigurationen innan du publicerar de sparade instruktionerna som en ny promptversion.",
+		"commitMessage": "Commit-meddelande",
+		"label": "Etikett",
+		"publicConfig": "Offentlig konfiguration",
+		"publicConfigWarning": "Konfigurationen är synlig för alla användare med åtkomst till Langfuse-projektet. Inkludera inga autentiseringsuppgifter, tokens eller hemligheter. URL:er med autentiseringsuppgifter, frågeparametrar eller fragment avvisas.",
+		"publish": "Publicera",
+		"publishing": "Publicerar…",
+		"reachError": "Det gick inte att nå Langfuse",
+		"publishError": "Publiceringen till Langfuse misslyckades"
+	},
+	"list": {
+		"deletePermanently": "Ta bort permanent",
+		"archive": "Arkivera",
+		"archiving": "Arkiverar…",
+		"actionFailed": "Åtgärden misslyckades.",
+		"bulkDelete": {
+			"title": "Vill du ta bort de valda agenterna permanent?",
+			"description": "Detta tar permanent bort agenterna, deras verktygsanslutningar och alla konversationer som använt dem."
+		},
+		"bulkArchive": {
+			"title": "Vill du arkivera de valda agenterna?",
+			"description": "Arkiverade agenter är inte längre tillgängliga för chatt och automatiseringar, men kan återställas senare."
+		},
+		"empty": {
+			"archived": {
+				"title": "Inga arkiverade agenter",
+				"subtitle": "Agenter som du arkiverar visas här, där de kan återställas eller tas bort permanent."
+			},
+			"none": {
+				"title": "Skapa din första agent",
+				"subtitle": "Agenter hjälper ditt team att automatisera uppgifter och nå era dataverktyg.",
+				"action": "Skapa en agent"
+			},
+			"search": {
+				"title": "Inga agenter hittades",
+				"subtitle": "Justera sökningen för att hitta det du letar efter.",
+				"action": "Rensa sökning"
+			},
+			"filter": {
+				"title": "Inga agenter matchar filtret",
+				"subtitle": "Välj ett annat synlighetsfilter."
+			}
+		},
+		"defaultGroup": "Standard"
+	},
+	"mcpServer": {
+		"allTools": "Alla verktyg",
+		"allToolsDescription": "Tillämpa en godkännandepolicy på alla verktyg",
+		"moreTools": "{count, plural, one {# verktyg till. Scrolla för att läsa in} other {# verktyg till. Scrolla för att läsa in}}",
+		"allowDuringRuns": "Tillåt MCP-servern under automatiserade körningar",
+		"settingsAria": "Inställningar för {name}",
+		"requestFailed": {
+			"title": "Verktygen kunde inte läsas in",
+			"detail": "Harnesst kunde inte slutföra förfrågan om verktyg.",
+			"action": "Kontrollera serverns status och försök igen."
+		},
+		"status": {
+			"unavailable": "Inte tillgänglig",
+			"connected": "Ansluten",
+			"notConnected": "Inte ansluten"
+		},
+		"checkAgain": "Kontrollera igen",
+		"connect": {
+			"title": "Anslut ditt konto",
+			"apiKey": "Servern behöver din egen API-nyckel.",
+			"headers": "Servern behöver dina egna värden för HTTP-huvuden.",
+			"auth": "Servern kräver autentisering.",
+			"button": "Anslut"
+		},
+		"loadingTools": "Läser in verktyg…",
+		"unavailable": {
+			"title": "Servern är tillfälligt otillgänglig",
+			"description": "Agenten kan fortfarande svara, men serverns verktyg hoppas över."
+		},
+		"noTools": "Inga aktiverade verktyg tillgängliga",
+		"seeDescriptions": "Visa fullständiga beskrivningar",
+		"disable": "Inaktivera {name}"
+	},
+	"page": {
+		"title": "Agenter",
+		"intro": "Assistenter som är anslutna till ditt teams verktyg. Chatta med dem eller låt utlösare köra dem enligt schema.",
+		"searchPlaceholder": "Sök agenter…",
+		"newAgent": "Ny agent",
+		"tabs": {
+			"active": "Aktiva",
+			"archived": "Arkiverade"
+		},
+		"forbidden": {
+			"title": "Otillräcklig behörighet",
+			"message": "Du behöver minst redaktörsbehörighet för att skapa agenter."
+		}
+	},
+	"permissions": {
+		"save": "Spara behörigheter",
+		"searchPlaceholder": "Sök användare efter namn eller e-post…",
+		"unnamed": "Namnlös",
+		"noUsers": "Inga användare hittades.",
+		"remove": "Ta bort {name}",
+		"user": "användare",
+		"empty": "Inga behörigheter angivna. Sök efter användare att lägga till."
+	},
+	"roles": {
+		"owner": "Ägare",
+		"admin": "Administratör",
+		"editor": "Redaktör",
+		"member": "Medlem"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Tillåt sandlådan under automatiserade körningar",
+		"enableByDefault": "Aktivera sandlådan som standard",
+		"disable": "Inaktivera {name}",
+		"tools": {
+			"execute": "Kör skalkommandon i miljön",
+			"ls": "Lista filer i en katalog med metadata (storlek, ändringstid)",
+			"read_file": "Läs filinnehåll med radnummer, stöder offset/limit för stora filer",
+			"write_file": "Skapa nya filer",
+			"edit_file": "Gör exakta strängersättningar i filer (med läge för global ersättning)",
+			"glob": "Hitta filer som matchar mönster (t.ex. **/*.py)",
+			"grep": "Sök i filinnehåll med flera utdatalägen (endast filer, innehåll med kontext eller antal)"
+		}
+	},
+	"serverDefaults": {
+		"title": "Inställningar för {name}",
+		"description": "Hur servern startar i nya konversationer.",
+		"enabledInNew": "Aktiverad i nya konversationer",
+		"lazyOverride": "Lat läge aktiverar den i alla konversationer.",
+		"perConversation": "Användare kan fortfarande slå på eller av den i varje konversation.",
+		"explanation": "Agentens verktygsidentifiering använder resursval (Ivrigt eller Precision): modellen ser bara verktygen från de MCP-servrar som är aktiverade i konversationen. Om du stänger av detta hålls {name} borta från nya konversationer tills någon aktiverar den.",
+		"lazyExplanation": "I lat läge är alla servrar aktiverade och en router väljer de relevanta för varje meddelande, så inställningen har ingen effekt. Detsamma gäller en konversation som bytts till Lat eller Tvinga alla."
+	},
+	"sideChannels": {
+		"title": "Sidokanaler",
+		"add": "Lägg till sidokanal",
+		"intro": "Låt personer använda agenten från externa konversationer.",
+		"checking": "Kontrollerar anslutningar…",
+		"empty": "Inga sidokanaler konfigurerade",
+		"noMatch": "Inga sidokanaler matchar ”{query}”",
+		"configure": "Konfigurera",
+		"pickerDescription": "Välj var personer kan prata med agenten.",
+		"providers": {
+			"slack": "Installera en dedikerad bot i en Slack-arbetsyta.",
+			"telegram": "Anslut en BotFather-bot för direktmeddelanden och grupper.",
+			"whatsApp": "Anslut en dedikerad Meta-app och ett telefonnummer för Cloud API."
+		},
+		"slackWorkspace": "Slack-arbetsyta",
+		"telegramBot": "Telegram-bot",
+		"status": {
+			"workspaceDisabled": "Inaktiverad i arbetsytan",
+			"connected": "Ansluten",
+			"paused": "Pausad"
+		},
+		"errors": {
+			"load": "Vissa sidokanalsanslutningar kunde inte läsas in.",
+			"saveSlack": "Slack-anslutningen kunde inte sparas.",
+			"telegramPhoto": "Boten är ansluten, men dess profilbild kunde inte anges.",
+			"saveTelegram": "Telegram-anslutningen kunde inte sparas.",
+			"saveWhatsApp": "WhatsApp-anslutningen kunde inte sparas.",
+			"disconnectSlack": "Slack-boten kunde inte kopplas från.",
+			"disconnectTelegram": "Telegram-boten kunde inte kopplas från.",
+			"disconnectWhatsApp": "WhatsApp kunde inte kopplas från."
+		},
+		"disconnect": {
+			"title": "Vill du koppla från {name}?",
+			"confirm": "Koppla från",
+			"slackFallback": "den här Slack-arbetsytan",
+			"telegramFallback": "den här Telegram-boten",
+			"whatsAppFallback": "det här WhatsApp-numret",
+			"slackDescription": "Nya Slack-meddelanden når inte längre agenten. Befintliga konversationer i {appName} förblir tillgängliga.",
+			"telegramDescription": "Nya Telegram-meddelanden når inte längre agenten. Befintliga konversationer i {appName} förblir tillgängliga.",
+			"whatsAppDescription": "Nya WhatsApp-meddelanden når inte längre agenten. Befintliga konversationer i {appName} förblir tillgängliga."
+		}
+	},
+	"skills": {
+		"title": "Färdigheter",
+		"unknownSkill": "okänd färdighet",
+		"add": "Lägg till färdighet",
+		"addNamed": "Lägg till {name}",
+		"allowDuringRuns": "Tillåt färdigheten under automatiserade körningar",
+		"enableByDefault": "Aktivera färdigheten som standard",
+		"scriptsInactive": "{count, plural, one {Dess # skript körs inte här} other {Dess # skript körs inte här}}, agenten kör ingen kod. Instruktionerna gäller fortfarande.",
+		"turnOnCodeExecution": "Slå på kodkörning",
+		"view": "Visa färdighet",
+		"disable": "Inaktivera {name}",
+		"noMatch": "Inga färdigheter matchar ”{query}”",
+		"empty": "Inga färdigheter aktiverade",
+		"dialogDescription": "Valfri färdighet i arbetsytan. Instruktionerna gäller för alla agenter; skript körs bara på agenter med kodkörning.",
+		"searchPlaceholder": "Sök färdigheter…",
+		"scriptsWontRun": "skript körs inte här, agenten kör ingen kod",
+		"noSkills": "Inga färdigheter i arbetsytan än. <link>Skriv en</link>.",
+		"allEnabled": "Alla färdigheter är redan aktiverade."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Steg för att konfigurera agenten i Slack",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "Manuellt"
+			},
+			"setup": "Konfiguration",
+			"sameEmail": "Medlemmar i Slack och {appName} måste använda samma e-postadress.",
+			"icon": {
+				"title": "Ange appens ikon",
+				"p1": "Slack-manifest kan inte innehålla en ikon, så ladda upp agentens ikon en gång. Ladda ned den nedan, öppna sedan <strong>Settings → Basic Information</strong>, scrolla till <strong>Display Information</strong> och ladda upp den under <strong>App icon & Preview</strong>.",
+				"p2": "Slack tar emot kvadratiska bilder från 512 till 2000 px, så filen passar som den är. Slack sparar ikonen direkt och visar den på alla meddelanden som boten redan har publicerat."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Tillämpa agentmanifestet",
+					"p1": "För en ny app öppnar du <link>Slack API Apps</link>, väljer <strong>Create New App → From a manifest</strong> och väljer sedan din arbetsyta. För en befintlig app öppnar du <strong>Settings → App Manifest</strong>. Klistra in denna JSON och tillämpa ändringarna. Den aktiverar Slacks aktuella <strong>Agent view</strong>, som gör boten tillgänglig från agentmenyn i stället för att bara bete sig som en vanlig app.",
+					"copyLabel": "Slack-appens manifest",
+					"p2": "Manifestet beviljar avsiktligt behörigheter endast via <strong>Bot Token Scopes</strong>. Sidokanalen använder bottoken <code>xoxb-</code> och använder inte <strong>User Token Scopes</strong>.",
+					"p3": "Det innehåller <code>groups:history</code>, som låter agenten läsa tidigare meddelanden i en tråd i en privat kanal. Om appen installerades innan detta omfång lades till tillämpar du manifestet igen och installerar om appen."
+				},
+				"install": {
+					"title": "Installera appen",
+					"p1": "Slack ber dig vanligtvis installera appen direkt efter att manifestet tillämpats, så det kan redan vara gjort. Om du hoppade över det eller behöver installera om öppnar du <strong>OAuth & Permissions</strong> och klickar på <strong>Install to Workspace</strong> eller <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "Kopiera autentiseringsuppgifterna",
+					"p1": "I <strong>OAuth & Permissions</strong> kopierar du <strong>Bot User OAuth Token</strong> som börjar med <code>xoxb-</code>. Använd inte användartoken <code>xoxp-</code>.",
+					"p2": "Öppna sedan <strong>Settings → Basic Information</strong>. Under <strong>App Credentials</strong> klickar du på <strong>Show</strong> bredvid <strong>Signing Secret</strong> och kopierar den."
+				},
+				"verify": {
+					"title": "Spara och verifiera",
+					"p1": "Gå tillbaka till konfigurationsformuläret, klistra in båda uppgifterna, aktivera boten och spara.",
+					"p2": "Gå sedan tillbaka till <strong>Event Subscriptions</strong> i Slack och klicka på <strong>Retry</strong> om Request URL inte är verifierad än. Manifestet konfigurerar redan bothändelser, interaktivitet och behörigheter och inaktiverar Socket Mode."
+				},
+				"pin": {
+					"title": "Öppna eller fäst agenten",
+					"p1": "Öppna menyn <strong>Agents</strong> uppe till höger i Slack, välj boten och behåll eller fäst den när Slack erbjuder det. Den öppnas nu som en dedikerad agent på fliken Meddelanden.",
+					"p2": "Du kan också bjuda in den till en offentlig kanal och nämna den med en förfrågan. Svaren förblir synliga i kanalen medan {appName} kontrollerar att avsändaren får använda agenten."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Skapa Slack-appen",
+					"p1": "Öppna <link>Slack API Apps</link>, välj <strong>Create New App → From scratch</strong> och välj sedan din Slack-arbetsyta."
+				},
+				"socket": {
+					"title": "Inaktivera Socket Mode",
+					"p1": "Öppna <strong>Settings → Socket Mode</strong> och stäng av det. {appName} använder offentliga HTTP-callback-URL:er; Slack döljer fälten för Request URL medan Socket Mode är aktiverat."
+				},
+				"agent": {
+					"title": "Aktivera agentupplevelsen",
+					"p1": "Öppna <strong>Features → Agents</strong> och aktivera agentfunktionen. Lägg till en kort beskrivning av agenten. Välj den aktuella <strong>Agent messaging experience</strong>, inte den äldre Assistant-upplevelsen. Det är detta som gör att boten visas i Slacks agentmeny.",
+					"p2": "Öppna sedan <strong>Features → App Home</strong>. Aktivera <strong>Messages Tab</strong>, låt användare skicka meddelanden därifrån och lämna fliken Home inaktiverad."
+				},
+				"scopes": {
+					"title": "Lägg till botbehörigheter",
+					"p1": "I <strong>OAuth & Permissions</strong> lägger du till dessa <strong>Bot Token Scopes</strong>:",
+					"p2": "Lägg inte till dem under <strong>User Token Scopes</strong>. Harnesst använder bottoken <code>xoxb-</code>, inte en användartoken <code>xoxp-</code>.",
+					"p3": "Historikomfången låter agenten läsa tidigare meddelanden i tråden där den nämns. <code>groups:history</code> täcker privata kanaler: utan det ser agenten bara meddelandet som nämner den där. Läsomfången för kanaler låter agenten hitta rätt kanal utifrån ett ungefärligt namn innan den publicerar. Det offentliga skrivomfånget låter agenten publicera i offentliga kanaler. Privata kanaler kräver fortfarande en inbjudan. Reaktionsomfången låter den förstå befintliga reaktioner, bekräfta omnämnanden och lägga till begärda emoji-reaktioner."
+				},
+				"install": {
+					"title": "Installera och kopiera uppgifterna",
+					"p1": "Installera eller installera om appen från <strong>OAuth & Permissions</strong> och kopiera <strong>Bot User OAuth Token</strong> som börjar med <code>xoxb-</code>, inte användartoken <code>xoxp-</code>.",
+					"p2": "I <strong>Settings → Basic Information → App Credentials</strong> klickar du på <strong>Show</strong> bredvid <strong>Signing Secret</strong> och kopierar den."
+				},
+				"events": {
+					"title": "Prenumerera på bothändelser",
+					"p1": "I <strong>Event Subscriptions</strong> aktiverar du händelser och klistrar in URL:en nedan. Under <strong>Subscribe to bot events</strong> klickar du på <strong>Add Bot User Event</strong> och lägger till <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> och <code>message.mpim</code>. Använd inte <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "Request URL för händelser"
+				},
+				"interactivity": {
+					"title": "Aktivera interaktivitet",
+					"p1": "I <strong>Interactivity & Shortcuts</strong> aktiverar du interaktivitet och klistrar in denna URL i <strong>Request URL</strong>. Om fältet saknas inaktiverar du Socket Mode först.",
+					"copyLabel": "Request URL för interaktioner"
+				},
+				"shortcut": {
+					"title": "Lägg till meddelandegenvägen",
+					"p1": "Fortfarande under <strong>Interactivity & Shortcuts</strong> klickar du på <strong>Create New Shortcut</strong> och väljer <strong>On messages</strong>.",
+					"p2": "Ange namnet <strong>Ask agent about message</strong>, callback-ID:t <code>agent_message_shortcut</code> och beskrivningen <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "Installera om och testa",
+					"p1": "Installera om appen så att Slack beviljar det nya agentomfånget. Gå tillbaka hit och spara token <code>xoxb-</code> och Signing Secret.",
+					"p2": "Öppna Slacks meny <strong>Agents</strong> uppe till höger, välj boten och fäst eller behåll den där. Du kan också bjuda in den till en kanal och nämna den."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Skapa Slack-boten",
+				"configured": "Slack-anslutning",
+				"new": "Lägg till Slack-sidokanal"
+			},
+			"descriptions": {
+				"guide": "En Slack-app exponerar agenten i Slacks agentmeny.",
+				"configured": "Ansluten till {name}.",
+				"fallback": "en Slack-arbetsyta",
+				"new": "Ge agenten en egen identitet i en Slack-arbetsyta."
+			},
+			"workspaceDisabled": "Slack är inaktiverat för arbetsytan. Du kan förbereda boten nu, men en administratör måste aktivera Slack innan den kan svara.",
+			"install": {
+				"review": "Granska Slack-installationen",
+				"title": "Installera i Slack",
+				"description": "Skapa Slack-appen, installera den i din arbetsyta och konfigurera dess callback-URL:er."
+			},
+			"credentials": {
+				"title": "Lägg till Slack-uppgifterna",
+				"description": "Kopiera båda värdena från Slack-appen du just skapade.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signeringshemlighet"
+			},
+			"discoveryTitle": "Verktygsidentifiering i Slack",
+			"accept": "Ta emot Slack-förfrågningar",
+			"mention": {
+				"title": "Kräv @omnämnande i kanaltrådar",
+				"description": "Ignorera kanalsvar som inte nämner boten. Direktmeddelanden tas alltid emot."
+			},
+			"thinking": {
+				"title": "Visa tänkermeddelande",
+				"description": "Publicera ett tillfälligt ”Arbetar på det…”-meddelande medan agenten förbereder sitt svar."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Underagenter",
+		"unknownAgent": "Okänd agent",
+		"isSubagent": "Agenten används redan som underagent och kan inte ha egna underagenter.",
+		"add": "Lägg till underagent",
+		"allowDuringRuns": "Tillåt underagenten under automatiserade körningar",
+		"enableByDefault": "Aktivera underagenten som standard",
+		"open": "Öppna underagent",
+		"disable": "Inaktivera {name}",
+		"noMatch": "Inga underagenter matchar ”{query}”",
+		"empty": "Inga underagenter konfigurerade"
+	},
+	"table": {
+		"selectAllAgents": "Välj alla agenter",
+		"selectAll": "Välj alla",
+		"columns": {
+			"mcpServers": "MCP-servrar",
+			"subagents": "Underagenter",
+			"visibility": "Synlighet",
+			"owner": "Ägare",
+			"access": "Åtkomst",
+			"thisMonth": "Den här månaden"
+		},
+		"openMcpServer": "Öppna MCP-servern {name}",
+		"openAgent": "Öppna agenten {name}",
+		"chat": "Chatta",
+		"empty": "Inga agenter här."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Steg för att konfigurera Telegram-boten",
+			"heading": "Konfiguration med BotFather",
+			"footer": "Varje Telegram-bot är bara ansluten till den här agenten.",
+			"open": {
+				"title": "Öppna BotFather",
+				"p1": "Öppna <link>@BotFather i Telegram</link>. BotFather är Telegrams officiella bot för att skapa och hantera andra botar.",
+				"p2": "Kontrollera att kontot har verifieringsmärket och användarnamnet <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "Skapa en ny bot",
+				"p1": "Skicka kommandot <code>/newbot</code> till BotFather.",
+				"p2": "BotFather frågar först efter ett visningsnamn och sedan efter ett unikt användarnamn."
+			},
+			"identity": {
+				"title": "Välj dess identitet",
+				"p1": "Välj ett lättigenkännligt visningsnamn för agenten. Det är namnet som personer ser i konversationer.",
+				"p2": "Välj sedan ett unikt användarnamn som slutar med <code>bot</code>, till exempel <code>acme_support_bot</code>.",
+				"p3": "Hoppa över profilbilden: när anslutningen sparas används agentens ikon för boten. Om du vill ange den själv skickar du <code>/setuserpic</code> till BotFather med den här filen."
+			},
+			"token": {
+				"title": "Kopiera bottoken",
+				"p1": "BotFather returnerar en bottoken som liknar <code>123456:ABC-DEF1234...</code>. Kopiera hela värdet.",
+				"p2": "Håll token hemlig. Alla som har den kan styra boten. Harnesst lagrar den krypterad."
+			},
+			"groups": {
+				"title": "Aktivera gruppkontext",
+				"p1": "Om agenten ska användas i grupper skickar du <code>/setprivacy</code> till BotFather, väljer boten och sedan <strong>Disable</strong>.",
+				"p2": "Det låter boten behålla gruppkontext i 30 dagar. Omnämnanden och forumämnen stöds fortfarande."
+			},
+			"save": {
+				"title": "Klistra in och spara",
+				"p1": "Gå tillbaka till föregående fönster, klistra in token i <strong>Bottoken</strong> och spara anslutningen.",
+				"p2": "När du har sparat lägger du till boten i de Telegram-grupper där agenten ska vara tillgänglig."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Skapa Telegram-boten",
+				"configured": "Telegram-anslutning",
+				"new": "Lägg till Telegram-sidokanal"
+			},
+			"descriptions": {
+				"guide": "Skapa en dedikerad bot med Telegrams officiella BotFather.",
+				"configured": "Ansluten till @{name}.",
+				"fallback": "Telegram-bot",
+				"new": "Ge agenten en egen identitet på Telegram."
+			},
+			"setup": {
+				"review": "Granska konfigurationen med BotFather",
+				"start": "Konfigurera med BotFather",
+				"description": "Skapa boten, välj dess användarnamn och kopiera dess token."
+			},
+			"credentials": {
+				"title": "Lägg till Telegram-uppgifterna",
+				"description": "Kopiera token från BotFather-boten du just skapade.",
+				"openBot": "Öppna bot",
+				"botToken": "Bottoken"
+			},
+			"photo": {
+				"title": "Profilbild",
+				"replace": "Ersätt botens Telegram-bild med agentens ikon.",
+				"useOnSave": "Använd agentens ikon som botens bild när du sparar.",
+				"apply": "Tillämpa ikon",
+				"switchAria": "Använd agentens ikon som profilbild",
+				"updated": "Profilbilden har uppdaterats på Telegram.",
+				"failed": "Profilbilden kunde inte anges."
+			},
+			"discoveryTitle": "Verktygsidentifiering i Telegram",
+			"accept": "Ta emot Telegram-förfrågningar",
+			"mention": {
+				"title": "Kräv @omnämnande i grupper",
+				"description": "Endast omnämnanden startar en körning. Andra meddelanden förblir tillgängliga som kontext."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Namnlös konversation",
+		"unknownUser": "Okänd användare",
+		"loadError": "Konversationerna kunde inte läsas in.",
+		"columns": {
+			"conversation": "Konversation",
+			"user": "Användare",
+			"source": "Källa",
+			"created": "Skapad"
+		},
+		"breadcrumbAgents": "agenter",
+		"breadcrumbAgent": "agent",
+		"title": "Konversationshistorik",
+		"intro": "Alla konversationer med agenten i arbetsytan, nyaste först.",
+		"backTo": "Tillbaka till {name}",
+		"forbidden": {
+			"title": "Otillräcklig behörighet",
+			"message": "Du har inte behörighet att visa agentens konversationer."
+		},
+		"retry": "Försök igen",
+		"empty": "Inga konversationer med agenten än.",
+		"itemLabel": "{count, plural, one {konversation} other {konversationer}}"
+	},
+	"tool": {
+		"accept": "Godkänn",
+		"reject": "Avvisa",
+		"acceptForTrigger": "Godkänn {name} för den här utlösaren",
+		"rejectForTrigger": "Avvisa {name} för den här utlösaren"
+	},
+	"toolList": {
+		"mcpServers": "MCP-servrar",
+		"collapseAll": "Fäll ihop alla",
+		"expandAll": "Fäll ut alla",
+		"addServer": "Lägg till server",
+		"noServersMatch": "Inga MCP-servrar matchar ”{query}”",
+		"noServers": "Inga MCP-servrar aktiverade",
+		"sandboxes": "Sandlådor",
+		"addSandbox": "Lägg till sandlåda",
+		"noSandboxesMatch": "Inga sandlådor matchar ”{query}”",
+		"noSandbox": "Ingen sandlåda aktiverad",
+		"turnOffCodeExecution": {
+			"title": "Vill du stänga av kodkörning?",
+			"confirm": "Stäng av",
+			"description": "{count, plural, one {Detta lämnar # aktiverad färdighet utan sina skript: <strong>{names}</strong>. Den förblir aktiverad, instruktionerna gäller fortfarande och skripten hoppas över.} other {Detta lämnar # aktiverade färdigheter utan sina skript: <strong>{names}</strong>. De förblir aktiverade, instruktionerna gäller fortfarande och skripten hoppas över.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "MCP-servern {name}",
+		"subtitle": "Lista över alla verktyg som finns i MCP-servern.",
+		"status": {
+			"always_allow": "Alltid tillåten",
+			"needs_approval": "Kräver godkännande",
+			"disabled": "Inaktiverad"
+		},
+		"noDescription": "Ingen beskrivning angiven.",
+		"copyFailed": "Kopieringen misslyckades",
+		"copyMarkdown": "Kopiera som Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (pausad)",
+		"empty": "Ingen utlösare kör agenten än."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "Steg för att konfigurera WhatsApp",
+			"heading": "Konfiguration av Meta Cloud API",
+			"footer": "Varje WhatsApp-nummer är bara anslutet till den här agenten.",
+			"app": {
+				"title": "Skapa en Meta-app",
+				"p1": "Öppna <link>Meta for Developers</link>, skapa en företagsapp och lägg sedan till produkten <strong>WhatsApp</strong>.",
+				"p2": "Använd en dedikerad Meta-app och ett dedikerat telefonnummer för agenten så att dess identitet och webhookens livscykel förblir isolerade."
+			},
+			"phone": {
+				"title": "Anslut telefonnumret",
+				"p1": "I <strong>WhatsApp / API Setup</strong> lägger du till eller väljer det telefonnummer som agenten ska använda.",
+				"p2": "Kopiera <strong>Phone number ID</strong> och <strong>WhatsApp Business Account ID</strong>. Det är numeriska identifierare, inte det visade telefonnumret."
+			},
+			"token": {
+				"title": "Skapa en permanent token",
+				"p1": "I Meta Business Settings skapar du en systemanvändare och ger den åtkomst till appen och WhatsApp-kontot. Generera en permanent åtkomsttoken med <code>whatsapp_business_messaging</code> och <code>whatsapp_business_management</code>.",
+				"p2": "Använd inte den tillfälliga token från sidan API Setup för en produktionsanslutning."
+			},
+			"webhook": {
+				"title": "Konfigurera webhooken",
+				"p1": "I <strong>WhatsApp / Configuration</strong> väljer du <strong>Edit</strong> under Webhook och anger dessa värden.",
+				"callbackUrl": "Callback-URL",
+				"verifyToken": "Verifieringstoken",
+				"saveFirst": "Spara anslutningen först och öppna sedan guiden igen för att kopiera anslutningens callback-URL och verifieringstoken.",
+				"p2": "När Meta har verifierat callbacken prenumererar du WhatsApp Business-kontot på fältet <code>messages</code>."
+			},
+			"secret": {
+				"title": "Kopiera apphemligheten",
+				"p1": "Öppna <strong>App settings / Basic</strong>, visa <strong>App secret</strong> och kopiera den. Harnesst använder den för att verifiera att webhook-förfrågningar kommer från Meta.",
+				"p2": "Håll apphemligheten och åtkomsttoken hemliga. Båda lagras krypterade och returneras aldrig av API:et."
+			},
+			"test": {
+				"title": "Spara och testa",
+				"p1": "Gå tillbaka till konfigurationsformuläret och ange åtkomsttoken, apphemligheten, företagskontots ID och telefonnummer-ID:t.",
+				"p2": "Aktivera anslutningen, spara den och skicka sedan ett WhatsApp-meddelande till det anslutna numret. Meta kan kräva en godkänd mall när agenten startar en konversation utanför kundtjänstfönstret på 24 timmar."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Anslut Meta Cloud API",
+				"configured": "WhatsApp-anslutning",
+				"new": "Lägg till WhatsApp-sidokanal"
+			},
+			"descriptions": {
+				"guide": "Ge agenten en dedikerad Meta-app och ett dedikerat telefonnummer.",
+				"configured": "Ansluten till {name}.",
+				"fallback": "ett WhatsApp-nummer",
+				"new": "Ta emot och besvara meddelanden via WhatsApp Cloud API."
+			},
+			"setup": {
+				"review": "Granska Meta-konfigurationen",
+				"start": "Konfigurera Meta Cloud API",
+				"description": "Skapa appen, anslut ett nummer och konfigurera dess webhook."
+			},
+			"credentials": {
+				"title": "Lägg till Meta-uppgifterna",
+				"description": "Använd identifierarna och de permanenta uppgifterna för den här appen.",
+				"businessAccountId": "Företagskontots ID",
+				"phoneNumberId": "Telefonnummer-ID",
+				"accessToken": "Åtkomsttoken",
+				"accessTokenPlaceholder": "Permanent åtkomsttoken",
+				"appSecret": "Apphemlighet",
+				"appSecretPlaceholder": "Meta-appens hemlighet",
+				"verifiedIdentity": "Verifierad identitet: <value>{identity}</value>"
+			},
+			"discoveryTitle": "Verktygsidentifiering i WhatsApp",
+			"accept": "Ta emot WhatsApp-förfrågningar",
+			"typing": {
+				"title": "Visa skrivindikator",
+				"description": "Visa aktivitet medan agenten förbereder sitt svar."
+			},
+			"calloutsDescription": "Skicka korta uppdateringar medan agenten använder verktyg."
+		}
+	}
+}

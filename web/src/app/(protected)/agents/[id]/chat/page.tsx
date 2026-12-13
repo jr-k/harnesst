@@ -31,6 +31,7 @@ import { useAgentReadiness } from "@/hooks/use-agent-readiness";
 import type { ModelCredentialSource } from "@/types/models";
 import type { ThreadResourceSettings } from "@/types/threads";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import {
 	ChatHeaderActions,
@@ -50,6 +51,8 @@ const AVATAR_SWIPE_THRESHOLD = 28;
 const AVATAR_SWIPE_LIMIT = 44;
 
 const StarterChatPage = () => {
+	const t = useTranslations("chat.starter");
+	const tReadiness = useTranslations("chat.readiness");
 	const params = useParams();
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -115,9 +118,9 @@ const StarterChatPage = () => {
 	} = useAgentReadiness(agentId, resourceSettings);
 	const resourceWarning =
 		status === "sandbox_unavailable"
-			? (statusDetail ?? "This agent's sandbox is not available right now.")
+			? (statusDetail ?? tReadiness("sandboxUnavailable"))
 			: status === "not_configured"
-				? "Some MCP tools are not configured."
+				? tReadiness("toolsNotConfigured")
 				: status === "disconnected" &&
 						disconnectedMcpServers.length === 0
 					? statusDetail
@@ -267,10 +270,7 @@ const StarterChatPage = () => {
 			if (!aborted) {
 				console.error("Error creating thread:", error);
 				toast.error(
-					getApiErrorMessage(
-						error,
-						"Could not start the conversation. Try again.",
-					),
+					getApiErrorMessage(error, t("startError")),
 				);
 			}
 			throw error;
@@ -395,8 +395,8 @@ const StarterChatPage = () => {
 						<div className="mx-auto flex items-center justify-center gap-2">
 							<button
 								type="button"
-								aria-label={`Choose agent. Swipe up for the next agent or down for the previous agent. Current agent: ${headerAgent.name}`}
-								title="Swipe up or down to switch agents"
+								aria-label={t("chooseAgentLabel", { name: headerAgent.name })}
+								title={t("swipeHint")}
 								onClick={() => {
 									if (suppressAvatarClickRef.current) return;
 									setIsAgentDialogOpen(true);
@@ -442,7 +442,7 @@ const StarterChatPage = () => {
 						<div
 							className="mx-auto flex h-[52px] items-center justify-center"
 							role="status"
-							aria-label="Loading agent"
+							aria-label={t("loadingAgent")}
 						>
 							<Loader2
 								className="size-7 animate-spin text-brand"
@@ -451,7 +451,7 @@ const StarterChatPage = () => {
 						</div>
 					)}
 					<p className="text-lg text-muted-foreground">
-						Ask me anything to begin
+						{t("prompt")}
 					</p>
 				</div>
 

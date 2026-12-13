@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Clock, Webhook } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { UsedByList } from "@/components/editor/used-by-list";
 import { describeSchedule, parseCronExpression } from "@/lib/triggers/schedule";
 import { useTriggersStore } from "@/stores/triggers-store";
 
 /** The triggers that run this agent, among those the viewer can see. */
 export default function AgentTriggersUsedBy({ agentId }: { agentId: string }) {
+	const t = useTranslations("agents.triggersUsedBy");
 	const triggers = useTriggersStore((state) => state.triggers);
 	const isInitialized = useTriggersStore((state) => state.isInitialized);
 	const fetchTriggers = useTriggersStore((state) => state.fetchTriggers);
@@ -28,7 +30,7 @@ export default function AgentTriggersUsedBy({ agentId }: { agentId: string }) {
 					const kind =
 						trigger.triggerType === "schedule"
 							? describeSchedule(parseCronExpression(trigger.cronExpression))
-							: "Webhook";
+							: t("webhook");
 					const Icon = trigger.triggerType === "schedule" ? Clock : Webhook;
 					return {
 						id: trigger.id,
@@ -39,10 +41,10 @@ export default function AgentTriggersUsedBy({ agentId }: { agentId: string }) {
 								<Icon className="size-3.5 text-subtle dark:text-panel-body" />
 							</span>
 						),
-						meta: trigger.isActive ? kind : `${kind} (paused)`,
+						meta: trigger.isActive ? kind : t("paused", { kind }),
 					};
 				}),
-		[triggers, agentId],
+		[triggers, agentId, t],
 	);
 
 	return (
@@ -50,7 +52,7 @@ export default function AgentTriggersUsedBy({ agentId }: { agentId: string }) {
 			className="mt-8"
 			loading={!isInitialized && !failed}
 			items={items}
-			emptyText="No trigger runs this agent yet."
+			emptyText={t("empty")}
 		/>
 	);
 }

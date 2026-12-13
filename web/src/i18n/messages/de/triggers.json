@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "arbeitsbereich",
+		"triggers": "trigger",
+		"new": "neu"
+	},
+	"status": {
+		"active": "Aktiv",
+		"paused": "Pausiert"
+	},
+	"actions": {
+		"new": "Neuer Trigger",
+		"runNow": "Jetzt ausführen",
+		"pause": "Pausieren",
+		"resume": "Fortsetzen",
+		"duplicate": "Duplizieren"
+	},
+	"tabs": {
+		"frequency": "Häufigkeit",
+		"webhook": "Webhook",
+		"mcp": "MCP-Server",
+		"skills": "Skills",
+		"subagents": "Subagents",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Push-Benachrichtigungen",
+		"runOnce": "Einmal ausführen",
+		"autoComplete": "Automatisch abschließen"
+	},
+	"deleteDialog": {
+		"title": "Diesen Trigger löschen?",
+		"description": "Seine Konfiguration wird endgültig entfernt. Der bisherige Ausführungsverlauf bleibt erhalten.",
+		"confirm": "Trigger löschen"
+	},
+	"errors": {
+		"update": "Der Trigger konnte nicht aktualisiert werden.",
+		"run": "Der Trigger konnte nicht ausgeführt werden.",
+		"delete": "Der Trigger konnte nicht gelöscht werden.",
+		"updateRetry": "Der Trigger konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+		"runRetry": "Der Trigger konnte nicht ausgeführt werden. Bitte versuche es erneut.",
+		"deleteRetry": "Der Trigger konnte nicht gelöscht werden. Bitte versuche es erneut."
+	},
+	"selectTrigger": "{name} auswählen",
+	"unknownAgent": "Unbekannter Agent",
+	"modelUnavailable": "Modell nicht verfügbar",
+	"page": {
+		"title": "Trigger",
+		"intro": "Führe Agents automatisch nach Zeitplan oder über einen externen Webhook aus.",
+		"searchPlaceholder": "Trigger suchen…"
+	},
+	"new": {
+		"heading": "Wie soll er starten?",
+		"intro": "Wähle das Ereignis, das den Agent startet. Der Trigger-Typ lässt sich nach dem Erstellen nicht mehr ändern.",
+		"schedule": {
+			"title": "Zeitplan",
+			"description": "Führe einen Agent automatisch nach einem wiederkehrenden Kalenderplan aus."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Stelle eine eindeutige URL bereit und führe einen Agent aus, sobald sie einen POST empfängt."
+		}
+	},
+	"editor": {
+		"create": "Trigger erstellen",
+		"saveError": "Der Trigger konnte nicht gespeichert werden.",
+		"discard": {
+			"title": "Ungespeicherte Änderungen verwerfen?",
+			"description": "Deine Änderungen am Trigger gehen verloren und können nicht wiederhergestellt werden.",
+			"confirm": "Änderungen verwerfen"
+		},
+		"name": {
+			"label": "Name des Triggers",
+			"placeholder": "Was macht dieser Trigger?"
+		},
+		"project": {
+			"label": "Projekt",
+			"placeholder": "Projekte suchen",
+			"none": "Kein Projekt",
+			"inherited": "Der Zugriff wird von {project} übernommen.",
+			"inheritedManage": "Der Zugriff wird von {project} übernommen. Eine Änderung hier teilt das gesamte Projekt."
+		},
+		"folder": {
+			"label": "Ordner",
+			"placeholder": "Ordner suchen",
+			"root": "Projektstamm"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Benachrichtigt den Eigentümer des Triggers, wenn eine Ausführung endet, fehlschlägt oder eine Eingabe braucht.",
+		"runOnceWebhookDescription": "Pausiert diesen Trigger nach seinem ersten Webhook-Aufruf, für eine einmalige Aktion. Ausführung und Verlauf bleiben erhalten, und du kannst ihn später fortsetzen.",
+		"runOnceScheduleDescription": "Pausiert diesen Trigger, sobald er auslöst, für eine einmalige Erinnerung. Ausführung und Verlauf bleiben erhalten, und du kannst ihn später fortsetzen.",
+		"autoCompleteDescription": "Markiert die Unterhaltung jeder Ausführung als abgeschlossen, sobald sie erfolgreich ist. Fehlgeschlagene Ausführungen und solche, die auf eine Freigabe warten, bleiben offen.",
+		"instructions": {
+			"label": "Anweisungen",
+			"placeholder": "Die Nachricht, die bei jeder Ausführung an den Agent gesendet wird…"
+		},
+		"webhook": {
+			"title": "Eine eindeutige URL wird erzeugt",
+			"description": "Jeder POST startet eine neue Unterhaltung. Du kannst den Endpunkt nach dem Erstellen des Triggers kopieren.",
+			"overrides": "Optionale POST-Überschreibungen",
+			"fallback": "Für jeden ausgelassenen Wert gilt die Konfiguration dieses Triggers."
+		}
+	},
+	"detail": {
+		"starting": "Wird gestartet…",
+		"copyError": "Die Webhook-URL konnte nicht kopiert werden.",
+		"ranOnce": "Einmal ausgeführt, jetzt pausiert",
+		"listeningOnce": "Wartet auf eine POST-Anfrage",
+		"listening": "Wartet auf POST-Anfragen",
+		"webhookDisabled": "Webhook deaktiviert",
+		"runsOnceAt": "Einmalige Ausführung <mono>{when}</mono>",
+		"nextRunAt": "Nächste Ausführung <mono>{when}</mono>",
+		"nextRunPending": "Nächste Ausführung ausstehend",
+		"noScheduledRuns": "Keine geplanten Ausführungen",
+		"modelUnavailable": "Das Modell dieses Triggers ({model}) ist in diesem Arbeitsbereich nicht mehr verfügbar, daher kann der Trigger nicht ausgeführt werden. Wähle unter Bearbeiten ein anderes Modell oder bitte einen Admin des Arbeitsbereichs, es wieder zu aktivieren.",
+		"noModel": "In diesem Arbeitsbereich ist kein Modell verfügbar, daher kann der Trigger nicht ausgeführt werden. Bitte einen Admin des Arbeitsbereichs, eines zu aktivieren.",
+		"agent": "Agent",
+		"settings": "Einstellungen",
+		"instructions": "Anweisungen",
+		"runHistory": "Ausführungsverlauf",
+		"runHistoryHint": "Letzte 30 Tage",
+		"webhook": {
+			"addParam": "<code>{param}</code> an den Link anhängen",
+			"waitOn": "Aufrufe dieses Links bleiben offen, bis die Ausführung endet, und liefern die Antwort des Agents. Nur der kopierte Link ändert sich, nicht der Trigger.",
+			"waitOff": "Aufrufe dieses Links antworten sofort, während die Ausführung im Hintergrund weiterläuft. Nur der kopierte Link ändert sich, nicht der Trigger.",
+			"appendOn": "Anweisungen aus der Anfrage werden nach den Anweisungen dieses Triggers angefügt. Nur der kopierte Link ändert sich, nicht der Trigger.",
+			"appendOff": "Anweisungen aus der Anfrage ersetzen die Anweisungen dieses Triggers. Nur der kopierte Link ändert sich, nicht der Trigger.",
+			"payload": "Sende JSON mit optionalem <code>agent_id</code>, <code>model_id</code> und <code>instructions</code>. Ausgelassene Felder nutzen die hier gezeigten Standardwerte."
+		}
+	},
+	"summary": {
+		"title": "Was dieser Trigger macht",
+		"theAgent": "der Agent",
+		"schedule": "{schedule} startet {agent} eine neue Unterhaltung und führt diese Anweisungen selbstständig aus.",
+		"cron": "Nach dem Zeitplan {cron} startet {agent} eine neue Unterhaltung und führt diese Anweisungen selbstständig aus.",
+		"webhook": "Wenn dieser Webhook einen POST empfängt, startet {agent} eine neue Unterhaltung mit diesen Standardwerten und allen mitgesendeten Überschreibungen."
+	},
+	"list": {
+		"noProject": "Kein Projekt",
+		"projectNotVisible": "Projekt nicht sichtbar",
+		"optionState": "{label}: {enabled, select, true {an} other {aus}}",
+		"on": "An",
+		"off": "Aus",
+		"copyName": "{name} (Kopie)",
+		"duplicated": "Als „{name}“ dupliziert und pausiert.",
+		"duplicateError": "Der Trigger konnte nicht dupliziert werden.",
+		"selectAllTriggers": "Alle Trigger auswählen",
+		"selectAll": "Alle auswählen",
+		"columns": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"frequency": "Häufigkeit",
+			"nextRun": "Nächste Ausführung",
+			"visibility": "Sichtbarkeit",
+			"options": "Optionen",
+			"usage": "Diesen Monat"
+		},
+		"onRequest": "Auf Anfrage",
+		"bulkDelete": {
+			"title": "Ausgewählte Trigger löschen?",
+			"description": "Ihre Konfigurationen werden endgültig entfernt. Der bisherige Ausführungsverlauf bleibt erhalten.",
+			"failed": "Löschen fehlgeschlagen."
+		},
+		"empty": {
+			"title": "Noch keine Trigger",
+			"description": "Führe einen Agent nach Zeitplan oder über einen externen Webhook aus."
+		},
+		"noMatch": "Kein Trigger passt zu „{search}“.",
+		"clearSearch": "Suche löschen",
+		"noScopeMatch": "Kein Trigger passt zu diesem Sichtbarkeitsfilter.",
+		"noActive": "Keine aktiven Trigger.",
+		"noPaused": "Keine pausierten Trigger."
+	},
+	"card": {
+		"options": "Trigger-Optionen",
+		"runOnceHint": "Dieser Trigger pausiert sich selbst, sobald er auslöst.",
+		"autoComplete": "Wird automatisch abgeschlossen",
+		"autoCompleteHint": "Die Unterhaltung jeder Ausführung wird als abgeschlossen markiert, sobald sie erfolgreich ist.",
+		"modelUnavailableHint": "Das Modell dieses Triggers ({model}) ist nicht mehr verfügbar, daher kann er nicht ausgeführt werden.",
+		"noModelHint": "In diesem Arbeitsbereich ist kein Modell verfügbar, daher kann dieser Trigger nicht ausgeführt werden."
+	},
+	"resources": {
+		"noAgentTitle": "Wähle zuerst einen Agent",
+		"noAgentDescription": "Hier erscheinen seine erlaubten Tools, seine Sandbox, Skills und Subagents.",
+		"loading": "Ressourcen des Agents werden geladen…",
+		"loadError": "Die Ressourcen dieses Agents konnten nicht geladen werden.",
+		"search": {
+			"mcp": "MCP-Server und Tools suchen",
+			"skills": "Skills suchen",
+			"subagents": "Subagents suchen",
+			"sandbox": "Sandboxes suchen"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Verknüpftes Projekt",
+		"group": "Gruppe",
+		"project": "Projekt"
+	},
+	"nextRuns": {
+		"title": "Nächste Ausführungen",
+		"error": "Dieser Zeitplan kann nicht berechnet werden.",
+		"empty": "Wähle einen Zeitplan, um die nächsten Ausführungen zu sehen."
+	},
+	"runHistory": {
+		"empty": "Noch keine Ausführungen.",
+		"running": "Läuft",
+		"failed": "Fehlgeschlagen"
+	},
+	"timezone": {
+		"searchLabel": "Zeitzonen suchen",
+		"searchPlaceholder": "Zeitzone suchen…",
+		"empty": "Keine Zeitzone gefunden."
+	},
+	"defaultModel": {
+		"agent": "Standard des Agents",
+		"workspace": "Standard des Arbeitsbereichs"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Täglich",
+			"weekdays": "Werktags (Mo–Fr)",
+			"weekly": "Einmal pro Woche",
+			"biweekly": "Alle zwei Wochen",
+			"monthly": "Einmal im Monat",
+			"custom": "Benutzerdefiniert…",
+			"raw": "Benutzerdefinierter Cron"
+		},
+		"at": "um",
+		"openTimePicker": "Zeitauswahl öffnen",
+		"on": "Am",
+		"onDay": "Am Tag",
+		"repeatEvery": "Wiederholen alle",
+		"units": {
+			"day": "{count, plural, one {Tag} other {Tage}}",
+			"week": "{count, plural, one {Woche} other {Wochen}}",
+			"days": "Tage",
+			"weeks": "Wochen"
+		},
+		"onDays": "An den Tagen",
+		"editAsCustom": "Als benutzerdefiniert bearbeiten",
+		"timezone": "Zeitzone",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#.}}",
+		"daily": "Täglich",
+		"weekdays": "Werktags",
+		"weekly": "Jeden {day}",
+		"biweekly": "Alle zwei Wochen am {day}",
+		"monthly": "Monatlich am {day, selectordinal, other {#.}}",
+		"everyNDays": "{count, plural, one {Täglich} other {Alle # Tage}}",
+		"weeklyOn": "Jede Woche am {days}",
+		"biweeklyOn": "Alle zwei Wochen am {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} um {time}",
+		"today": "Heute, {time}",
+		"tomorrow": "Morgen, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

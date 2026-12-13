@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projeto indisponível",
+		"description": "Este projeto foi removido, pertence a outro espaço de trabalho ou não está mais compartilhado com você.",
+		"returnToWorkspace": "Voltar ao espaço de trabalho"
+	},
+	"error": {
+		"title": "Não foi possível carregar o projeto",
+		"description": "Tente carregá-lo novamente. Se o problema continuar, volte ao espaço de trabalho.",
+		"returnToWorkspace": "Voltar ao espaço de trabalho"
+	},
+	"panelActions": {
+		"unsavedChanges": "Alterações não salvas",
+		"discard": "Descartar"
+	},
+	"markdown": {
+		"imageOmitted": "[Imagem omitida]",
+		"preview": "Prévia",
+		"edit": "Editar",
+		"source": "Código-fonte",
+		"emptyEditable": "{label} Clique duas vezes para editar."
+	},
+	"folderDialog": {
+		"saveFailed": "Não foi possível salvar a pasta.",
+		"moveTitle": "Renomear ou mover pasta",
+		"createTitle": "Nova pasta de contexto",
+		"moveDescription": "Os arquivos e subpastas acompanham a pasta. Use / para movê-la para outra pasta.",
+		"createDescription": "Use / para aninhar pastas, por exemplo specs/backend.",
+		"pathLabel": "Caminho da pasta",
+		"moveSubmit": "Mover pasta",
+		"createSubmit": "Criar pasta"
+	},
+	"list": {
+		"title": "Projetos",
+		"intro": "Conversas, gatilhos e contexto compartilhado agrupados por projeto. Arraste um projeto para mudar sua posição na lista e na barra lateral.",
+		"searchPlaceholder": "Pesquisar projetos…",
+		"newProject": "Novo projeto",
+		"createProject": "Criar projeto",
+		"editProject": "Editar projeto",
+		"deleteProject": "Excluir projeto",
+		"deleteFailed": "Não foi possível excluir o projeto.",
+		"deleteConfirm": {
+			"title": "Excluir {name}?",
+			"description": "As conversas e os gatilhos serão desvinculados deste projeto. Esta ação não pode ser desfeita."
+		},
+		"empty": {
+			"title": "Nenhum projeto ainda",
+			"description": "Um projeto reúne conversas, gatilhos e arquivos de contexto relacionados."
+		},
+		"noMatch": "Nenhum projeto corresponde a esta pesquisa.",
+		"counts": "{conversations, plural, one {# conversa} other {# conversas}}",
+		"countsWithTriggers": "{conversations, plural, one {# conversa} other {# conversas}} / {triggers, plural, one {# gatilho} other {# gatilhos}}",
+		"visibility": {
+			"personal": "Pessoal",
+			"teams": "Equipes",
+			"workspace": "Espaço de trabalho"
+		},
+		"moreOptions": "Mais opções para {name}"
+	},
+	"dnd": {
+		"moveFailed": "Não foi possível mover este item."
+	},
+	"sidePanel": {
+		"loadFailed": "Não foi possível carregar este projeto.",
+		"noFiles": "Este projeto ainda não tem arquivos de contexto.",
+		"searchPlaceholder": "Pesquisar arquivos",
+		"searchLabel": "Pesquisar arquivos de contexto",
+		"noMatch": "Nenhum arquivo corresponde a esta pesquisa.",
+		"contextTitle": "Contexto",
+		"instructionsTitle": "Instruções",
+		"unavailable": "Indisponível",
+		"loading": "Carregando",
+		"contextMeta": "{name} / {count, plural, one {# arquivo} other {# arquivos}}",
+		"discardConfirm": {
+			"title": "Descartar suas alterações?",
+			"description": "As instruções do projeto têm alterações não salvas.",
+			"confirm": "Descartar"
+		},
+		"openInProject": "Abrir no projeto"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Lista de tarefas",
+		"table": "Tabela"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} concluídas",
+		"rowCount": "{count, plural, one {# linha} other {# linhas}}",
+		"loadFailed": "Não foi possível carregar este arquivo.",
+		"contextFile": "Arquivo de contexto",
+		"unavailable": "Indisponível",
+		"loading": "Carregando",
+		"openInProject": "Abrir no projeto",
+		"empty": "Este arquivo está vazio."
+	},
+	"instructions": {
+		"saved": "Prompt do sistema salvo.",
+		"conflict": "O projeto foi alterado em outro lugar. Revise a versão mais recente antes de descartar seu rascunho.",
+		"reloadFailed": "Não foi possível carregar a versão mais recente do projeto.",
+		"saveFailed": "Não foi possível salvar o prompt do sistema.",
+		"title": "Instruções do projeto",
+		"description": "Aplicadas a todas as conversas e gatilhos deste projeto, além das instruções de cada agente.",
+		"changedElsewhere": "O prompt do sistema foi alterado em outro lugar. Seu rascunho foi preservado.",
+		"discardAndReload": "Descartar rascunho e recarregar",
+		"empty": "Nenhuma instrução ainda.",
+		"placeholder": "Descreva o projeto, seus objetivos, restrições e convenções de trabalho.",
+		"stats": "Markdown / {count, plural, one {# caractere} other {# caracteres}} /",
+		"saveHint": "Pressione <key>⌘</key> <key>S</key> para salvar",
+		"readOnly": "Você tem acesso somente leitura a este projeto."
+	},
+	"tabs": {
+		"explorer": "Explorador",
+		"instructions": "Instruções",
+		"context": "Contexto",
+		"unsavedChanges": "Alterações não salvas"
+	},
+	"dateEditor": {
+		"pickLabel": "Escolher uma data para {label}",
+		"typeLabel": "Digitar uma data para {label}",
+		"placeholder": "AAAA-MM-DD ou DD/MM/AAAA",
+		"invalid": "Isto não é uma data.",
+		"previousMonth": "Mês anterior",
+		"nextMonth": "Próximo mês",
+		"today": "Hoje"
+	},
+	"columnTypes": {
+		"text": "Texto",
+		"number": "Número",
+		"percent": "Porcentagem",
+		"date": "Data",
+		"checkbox": "Caixa de seleção",
+		"url": "Link",
+		"relation": "Relação",
+		"markdownRef": "Referência Markdown",
+		"todoListRef": "Referência a lista de tarefas",
+		"todoItemRef": "Referência a tarefa"
+	},
+	"tableErrors": {
+		"cellTooLong": "Uma célula de tabela pode conter no máximo {max, number} caracteres",
+		"tooManyLinks": "Uma célula de referência pode vincular no máximo {max, number} itens",
+		"invalidValue": "“{value}” não é válido na coluna “{column}” ({type})",
+		"onlyRelationLinks": "Somente uma coluna de relação se vincula a uma tabela, não “{column}”",
+		"relationNeedsTarget": "A coluna de relação “{column}” precisa da tabela à qual se vincula",
+		"columnNameRequired": "Uma coluna precisa de um nome",
+		"columnNameTooLong": "Um nome de coluna pode conter no máximo {max, number} caracteres",
+		"columnNameTaken": "Já existe uma coluna chamada “{name}”",
+		"columnNotFound": "Coluna “{column}” não encontrada",
+		"rowNotFound": "Linha “{row}” não encontrada",
+		"tooManyColumns": "Uma tabela pode conter no máximo {max, number} colunas",
+		"columnIdTaken": "O id de coluna {id} já está em uso",
+		"cannotRetarget": "A coluna “{column}” não pode se vincular a essa tabela: “{value}” não é compatível",
+		"cannotConvert": "A coluna “{column}” não pode mudar para o tipo {type}: “{value}” não é compatível",
+		"tooManyRows": "Uma tabela pode conter no máximo {max, number} linhas"
+	},
+	"table": {
+		"editCell": "Editar {column}",
+		"openLinkHint": "{url} (Cmd ou Ctrl + clique para abrir)",
+		"missingTable": "uma tabela ausente",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Excluir esta linha?} other {Excluir # linhas?}}",
+			"description": "As células serão removidas da tabela."
+		},
+		"deleteRows": "{count, plural, one {Excluir linha} other {Excluir # linhas}}",
+		"deleteColumnConfirm": {
+			"title": "Excluir a coluna {column}?",
+			"description": "{count, plural, one {A # célula preenchida será removida.} other {As # células preenchidas serão removidas.}}"
+		},
+		"deleteColumn": "Excluir coluna",
+		"sortAscending": "Ordem crescente",
+		"sortDescending": "Ordem decrescente",
+		"clearSort": "Limpar ordenação",
+		"editFilter": "Editar filtro",
+		"filter": "Filtrar",
+		"clearFilter": "Limpar filtro",
+		"insertColumnLeft": "Inserir coluna à esquerda",
+		"insertColumnRight": "Inserir coluna à direita",
+		"moveLeft": "Mover para a esquerda",
+		"moveRight": "Mover para a direita",
+		"type": "Tipo",
+		"relationToTable": "Relação com uma tabela",
+		"thisTable": "{path} (esta tabela)",
+		"noTables": "Ainda não há tabelas neste projeto",
+		"deleteAboveConfirm": "{count, plural, one {Excluir a linha acima?} other {Excluir as # linhas acima?}}",
+		"deleteBelowConfirm": "{count, plural, one {Excluir a linha abaixo?} other {Excluir as # linhas abaixo?}}",
+		"insertRowAbove": "Inserir linha acima",
+		"insertRowBelow": "Inserir linha abaixo",
+		"moveUp": "Mover para cima",
+		"moveDown": "Mover para baixo",
+		"deleteRowsAbove": "{count, plural, one {Excluir linha acima} other {Excluir # linhas acima}}",
+		"deleteRowsBelow": "{count, plural, one {Excluir linha abaixo} other {Excluir # linhas abaixo}}",
+		"empty": {
+			"title": "Nenhuma coluna ainda",
+			"description": "Adicione uma coluna, cole células de uma planilha ou deixe o agente preencher esta tabela com as ferramentas do projeto."
+		},
+		"addColumn": "Adicionar coluna",
+		"gridLabel": "Tabela",
+		"uncheckAllRows": "Desmarcar todas as linhas",
+		"checkAllRows": "Marcar todas as linhas",
+		"columnName": "Nome da coluna",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relação com {target})",
+		"relationColumnNoTarget": "{column} (relação: escolha a tabela no menu da coluna)",
+		"filtered": "Filtrada",
+		"sortedAscendingLabel": "Em ordem crescente por {column}, ordenar de forma decrescente",
+		"sortedDescendingLabel": "Em ordem decrescente por {column}, limpar ordenação",
+		"sortedAscendingHint": "Em ordem crescente. Clique para ordenar de forma decrescente",
+		"sortedDescendingHint": "Em ordem decrescente. Clique para limpar",
+		"columnActions": "Ações da coluna {column}",
+		"clearFilters": "Limpar filtros",
+		"filterColumn": "Filtrar {column}",
+		"checked": "Marcada",
+		"unchecked": "Desmarcada",
+		"checkRow": "Marcar linha {row}",
+		"selectRow": "Selecionar linha {row}",
+		"rowActions": "Ações da linha {row}",
+		"newRow": "Nova linha",
+		"noRows": "Nenhuma linha ainda.",
+		"noMatch": "Nenhuma linha corresponde a estes filtros.",
+		"checkedRows": "Linhas marcadas",
+		"rowsChecked": "{count, plural, one {# linha marcada} other {# linhas marcadas}}",
+		"uncheck": "Desmarcar"
+	},
+	"relations": {
+		"searchMarkdown": "Pesquisar arquivos Markdown",
+		"searchTodoLists": "Pesquisar listas de tarefas",
+		"searchTodoItems": "Pesquisar tarefas",
+		"searchAll": "Pesquisar arquivos, tarefas e linhas",
+		"searchRowsOf": "Pesquisar linhas de {table}",
+		"searchRows": "Pesquisar linhas",
+		"loading": "Carregando",
+		"missing": "Este item não existe mais",
+		"remove": "Remover {label}",
+		"removeLink": "Remover vínculo",
+		"linkTo": "Vincular a {column}",
+		"searchFailed": "A pesquisa falhou.",
+		"searching": "Pesquisando",
+		"noMatch": "Nenhum resultado."
+	},
+	"todos": {
+		"comment": "Comentário",
+		"commentPlaceholder": "Adicione um comentário (Enter para salvar, Esc para pular)",
+		"reorderHint": "Arraste para reordenar. Use Seta para cima ou Seta para baixo a partir desta alça.",
+		"reorder": "Reordenar {text}",
+		"complete": "Concluir {text}",
+		"reopenItem": "Reabrir {text}",
+		"todoText": "Texto da tarefa",
+		"edit": "Editar",
+		"abandoned": "Abandonada",
+		"editComment": "Editar comentário",
+		"commentOn": "Comentar {text}",
+		"addComment": "Adicionar um comentário",
+		"abandonItem": "Abandonar {text}",
+		"reopen": "Reabrir",
+		"abandonHint": "Abandonar: registrada, mas não será feita",
+		"deleteItem": "Excluir {text}",
+		"abandonedAt": "Abandonada em {date}",
+		"doneAt": "Concluída em {date}",
+		"progress": "{done}/{total} concluídas",
+		"progressWithAbandoned": "{done}/{total} concluídas / {abandoned} abandonadas",
+		"newTodo": "Nova tarefa",
+		"newTodoPlaceholder": "Adicione uma tarefa e pressione Enter",
+		"addTodo": "Adicionar tarefa",
+		"nothingLeft": "Nada mais a fazer.",
+		"closedSection": "Concluídas e abandonadas",
+		"empty": {
+			"title": "Nenhuma tarefa ainda",
+			"description": "Adicione itens aqui ou deixe o agente preencher esta lista com as ferramentas do projeto."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Mais opções para {name}",
+			"newFile": "Novo arquivo",
+			"newTodoList": "Nova lista de tarefas",
+			"newTable": "Nova tabela",
+			"newSubfolder": "Nova subpasta",
+			"renameOrMove": "Renomear ou mover",
+			"changeColor": "Mudar cor",
+			"deleteFolder": "Excluir pasta",
+			"label": "Arquivos de contexto"
+		},
+		"kindFilters": {
+			"all": "Todos os arquivos",
+			"markdown": "Arquivos Markdown",
+			"todo": "Listas de tarefas",
+			"table": "Tabelas"
+		},
+		"loadFailed": "Não foi possível carregar o arquivo de contexto.",
+		"discardConfirm": {
+			"title": "Descartar as alterações do arquivo de contexto?",
+			"description": "As alterações não salvas neste arquivo de contexto serão perdidas.",
+			"confirm": "Descartar alterações",
+			"cancel": "Continuar editando"
+		},
+		"saved": "Arquivo de contexto salvo.",
+		"created": "Arquivo de contexto criado.",
+		"saveConflict": "Este arquivo foi alterado em outro lugar. Seu rascunho será preservado até você decidir o que fazer.",
+		"reloadFailed": "Não foi possível carregar a versão mais recente do arquivo de contexto.",
+		"saveFailed": "Não foi possível salvar o arquivo de contexto.",
+		"deleteFileConfirm": {
+			"title": "Excluir {path}?",
+			"description": "Este arquivo de contexto será removido permanentemente."
+		},
+		"deleteFile": "Excluir arquivo",
+		"deleted": "Arquivo de contexto excluído.",
+		"deleteConflict": "Este arquivo foi alterado em outro lugar. Revise a versão mais recente antes de excluí-lo.",
+		"deleteFailed": "Não foi possível excluir o arquivo de contexto.",
+		"todoErrors": {
+			"add": "Não foi possível adicionar a tarefa.",
+			"update": "Não foi possível atualizar a tarefa.",
+			"comment": "Não foi possível salvar o comentário.",
+			"move": "Não foi possível mover a tarefa.",
+			"delete": "Não foi possível excluir a tarefa."
+		},
+		"tableUpdateFailed": "Não foi possível atualizar a tabela.",
+		"deleteFolderConfirm": {
+			"title": "Excluir {name}?",
+			"filesAndFolders": "Isso exclui permanentemente {files, plural, one {# arquivo} other {# arquivos}} e {folders, plural, one {# subpasta} other {# subpastas}} contidos nela. Esta ação não pode ser desfeita.",
+			"files": "Isso exclui permanentemente {files, plural, one {# arquivo} other {# arquivos}} contidos nela. Esta ação não pode ser desfeita.",
+			"folders": "Isso exclui permanentemente {folders, plural, one {# subpasta} other {# subpastas}} contidas nela. Esta ação não pode ser desfeita.",
+			"empty": "Esta pasta vazia será removida."
+		},
+		"folderDeleted": "{name} foi excluída.",
+		"folderDeleteFailed": "Não foi possível excluir a pasta.",
+		"saveBeforeMove": "Salve ou descarte suas alterações antes de mover este arquivo.",
+		"fileMoveFailed": "Não foi possível mover o arquivo.",
+		"folderMoveFailed": "Não foi possível mover a pasta.",
+		"refreshFailed": "Não foi possível atualizar o contexto do projeto.",
+		"collapseAllFolders": "Recolher todas as pastas",
+		"expandAllFolders": "Expandir todas as pastas",
+		"collapseAll": "Recolher tudo",
+		"expandAll": "Expandir tudo",
+		"refresh": "Atualizar contexto",
+		"newItem": "Novo item de contexto",
+		"newFolder": "Nova pasta",
+		"files": "Arquivos",
+		"searchPlaceholder": "Pesquisar arquivos",
+		"searchLabel": "Pesquisar arquivos de contexto",
+		"clearSearch": "Limpar pesquisa",
+		"filterByType": "Filtrar por tipo: {kind}",
+		"showing": "{kind, select, markdown {Mostrando arquivos Markdown} todo {Mostrando listas de tarefas} table {Mostrando tabelas} other {Mostrando todos os arquivos}}",
+		"show": "Mostrar",
+		"noFiles": "Nenhum arquivo de contexto",
+		"noMatch": "Nenhum arquivo correspondente",
+		"clearFilters": "Limpar filtros",
+		"folderColorFailed": "Não foi possível salvar a cor da pasta.",
+		"rowCount": "{count, plural, one {# linha} other {# linhas}}",
+		"columnCount": "{count, plural, one {# coluna} other {# colunas}}",
+		"revision": "revisão {revision}",
+		"resize": "Redimensionar arquivos de contexto",
+		"remoteChanged": "Este arquivo foi alterado em outro lugar. Seu rascunho foi preservado.",
+		"remoteDeleted": "Este arquivo foi excluído em outro lugar. Seu rascunho foi preservado.",
+		"discardAndReload": "Descartar rascunho e recarregar",
+		"discardDraft": "Descartar rascunho",
+		"keepAsNew": "Manter como novo arquivo",
+		"pathLabel": "Caminho do arquivo de contexto",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "Este arquivo está vazio.",
+		"contentLabel": "Conteúdo do arquivo de contexto",
+		"contentPlaceholder": "# Contexto do projeto",
+		"emptyTitle": "Nenhum contexto ainda",
+		"selectTitle": "Selecione um arquivo de contexto",
+		"emptyDescription": "Arquivos Markdown, listas de tarefas e tabelas dão ao agente um conhecimento duradouro do projeto.",
+		"drawerDescription": "Arquivos Markdown, listas de tarefas e tabelas compartilhados com o agente.",
+		"contextFile": "Arquivo de contexto"
+	},
+	"detail": {
+		"untitledConversation": "Conversa sem título",
+		"identity": {
+			"nameSaveFailed": "Não foi possível salvar o nome do projeto.",
+			"iconSaveFailed": "Não foi possível salvar o ícone do projeto.",
+			"changeEmoji": "Mudar emoji do projeto",
+			"useFolderIcon": "Usar ícone de pasta",
+			"name": "Nome do projeto",
+			"saving": "Salvando a identidade do projeto"
+		},
+		"description": {
+			"saveFailed": "Não foi possível salvar a descrição do projeto.",
+			"fallback": "Pastas, conversas e gatilhos no nível principal deste projeto",
+			"label": "Descrição do projeto",
+			"placeholder": "Adicione uma descrição ao projeto",
+			"saving": "Salvando a descrição do projeto"
+		},
+		"view": {
+			"directory": "Visualização em diretório",
+			"split": "Visualização em árvore dividida"
+		},
+		"moreOptions": "Mais opções para {name}",
+		"menu": {
+			"newFolder": "Nova pasta",
+			"renameOrMove": "Renomear ou mover",
+			"changeColor": "Mudar cor",
+			"emptyFolder": "Esvaziar pasta",
+			"deleteFolder": "Excluir pasta",
+			"markRead": "Marcar como lida",
+			"markUnread": "Marcar como não lida",
+			"markComplete": "Marcar como concluída",
+			"reopen": "Reabrir",
+			"moveConversation": "Mover ou desvincular conversa",
+			"rename": "Renomear",
+			"deleteConversation": "Excluir conversa",
+			"moveTrigger": "Mover ou desvincular gatilho"
+		},
+		"select": "Selecionar {title}",
+		"triggerActive": "Ativo",
+		"triggerPaused": "Pausado",
+		"collapse": "Recolher {name}",
+		"expand": "Expandir {name}",
+		"treeLabel": "Conteúdo do projeto",
+		"noAgent": "Primeiro crie um agente ou solicite acesso a um.",
+		"deleteFolderConfirm": {
+			"title": "Excluir {name}?",
+			"description": "As conversas, os gatilhos e as subpastas dela subirão um nível."
+		},
+		"folderDeleteFailed": "Não foi possível excluir a pasta.",
+		"counts": {
+			"conversations": "{count, plural, one {# conversa} other {# conversas}}",
+			"triggers": "{count, plural, one {# gatilho} other {# gatilhos}}",
+			"folders": "{count, plural, one {# pasta} other {# pastas}}"
+		},
+		"alreadyEmpty": "{name} já está vazia.",
+		"emptyFolderConfirm": {
+			"title": "Esvaziar {name}?",
+			"description": "Isso exclui permanentemente {summary} contidos nela, incluindo tudo nas subpastas. A pasta em si é mantida. Esta ação não pode ser desfeita."
+		},
+		"folderEmptied": "{name} foi esvaziada.",
+		"folderEmptyFailed": "Não foi possível esvaziar a pasta.",
+		"deleteProjectConfirm": {
+			"title": "Excluir {name}?",
+			"description": "As conversas e os gatilhos serão desvinculados deste projeto. Esta ação não pode ser desfeita."
+		},
+		"deleteProject": "Excluir projeto",
+		"projectDeleteFailed": "Não foi possível excluir o projeto.",
+		"conversationUpdateFailed": "Não foi possível atualizar a conversa.",
+		"unknownAgent": "Agente desconhecido",
+		"completed": "Concluída",
+		"folderColorFailed": "Não foi possível salvar a cor da pasta.",
+		"bulkOptions": "Opções em massa",
+		"bulkOptionsLabel": "{count, plural, one {Opções em massa para # conversa selecionada} other {Opções em massa para # conversas selecionadas}}",
+		"empty": {
+			"searchTitle": "Nenhum recurso do projeto encontrado",
+			"folderTitle": "Esta pasta está vazia",
+			"projectTitle": "Ainda não há nada neste projeto",
+			"searchDescription": "Tente outro nome de pasta, conversa ou gatilho.",
+			"description": "Inicie uma conversa ou crie uma pasta para organizar o trabalho do projeto."
+		},
+		"newConversation": "Nova conversa",
+		"sections": {
+			"folders": "Pastas",
+			"conversations": "Conversas",
+			"triggers": "Gatilhos"
+		},
+		"accessLost": {
+			"title": "O acesso ao projeto mudou",
+			"description": "Este projeto foi removido ou não está mais disponível no espaço de trabalho atual.",
+			"returnToWorkspace": "Voltar ao espaço de trabalho"
+		},
+		"breadcrumb": {
+			"workspace": "espaço de trabalho",
+			"projects": "projetos"
+		},
+		"readOnly": "Você pode ver este projeto, mas não pode alterá-lo.",
+		"newShort": "Novo",
+		"tree": {
+			"title": "Árvore do projeto",
+			"description": "Navegue pelas pastas e conversas deste projeto.",
+			"open": "Abrir árvore do projeto"
+		},
+		"backTo": "Voltar para {name}",
+		"searchResults": "Resultados da pesquisa",
+		"allContent": "Todo o conteúdo",
+		"resultsFor": "{count, plural, one {# resultado} other {# resultados}} para “{query}”",
+		"inPath": "Em {path}",
+		"searchPlaceholder": "Pesquisar neste projeto",
+		"searchLabel": "Pesquisar pastas, conversas e gatilhos",
+		"deleteConversationsConfirm": {
+			"one": "Excluir esta conversa?",
+			"selected": "Excluir as conversas selecionadas?",
+			"description": "As mensagens e o histórico de execuções serão removidos permanentemente. Esta ação não pode ser desfeita."
+		},
+		"deleteFailed": "Falha ao excluir."
+	}
+}

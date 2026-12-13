@@ -1,4 +1,5 @@
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
+import { getTranslator } from "@/i18n/translator";
 import { UserFacingError } from "@/lib/api/errors";
 import type { InvokedSkill } from "@/types/skills";
 
@@ -201,7 +202,9 @@ export async function promptMessageToInput(
 	const files = message.files ?? [];
 	if (!text && files.length === 0) return null;
 	if (files.length > 10) {
-		throw new UserFacingError("A message can contain at most 10 files.");
+		throw new UserFacingError(
+			getTranslator("lib.attachments")("tooManyFiles", { max: 10 }),
+		);
 	}
 
 	const parts: Array<Record<string, unknown>> = [];
@@ -228,7 +231,10 @@ export async function promptMessageToInput(
 			inlineTextChars + textContent.length <= INLINE_TEXT_MAX_CHARS;
 		if (textContent != null && !fitsInline && options.upload == null) {
 			throw new UserFacingError(
-				`"${file.filename || "file"}" is too large to send as text: attached text files can contain at most ${INLINE_TEXT_MAX_CHARS.toLocaleString("en-US")} characters per message. Larger files need an agent with a sandbox.`,
+				getTranslator("lib.attachments")("textTooLarge", {
+					filename: file.filename || "file",
+					max: INLINE_TEXT_MAX_CHARS,
+				}),
 			);
 		}
 		if (textContent != null && fitsInline) {

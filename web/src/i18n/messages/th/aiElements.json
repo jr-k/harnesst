@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "โมเดลปฏิเสธที่จะตอบ"
+	},
+	"error": {
+		"dismiss": "ปิดข้อผิดพลาด"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, other {งาน}}"
+	},
+	"loader": {
+		"title": "กำลังโหลด"
+	},
+	"modelSelector": {
+		"logoAlt": "โลโก้ {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "เปิดลิงก์ภายนอกไหม",
+			"description": "ลิงก์นี้จะพาไปยังเว็บไซต์ภายนอก:",
+			"confirm": "เปิดลิงก์"
+		}
+	},
+	"contextFileLinks": {
+		"open": "เปิด {path}"
+	},
+	"streamdown": {
+		"close": "ปิด",
+		"copied": "คัดลอกแล้ว",
+		"copyCode": "คัดลอกโค้ด",
+		"copyLink": "คัดลอกลิงก์",
+		"copyTable": "คัดลอกตาราง",
+		"copyTableAsCsv": "คัดลอกตารางเป็น CSV",
+		"copyTableAsMarkdown": "คัดลอกตารางเป็น Markdown",
+		"copyTableAsTsv": "คัดลอกตารางเป็น TSV",
+		"downloadDiagram": "ดาวน์โหลดไดอะแกรม",
+		"downloadDiagramAsMmd": "ดาวน์โหลดไดอะแกรมเป็น MMD",
+		"downloadDiagramAsPng": "ดาวน์โหลดไดอะแกรมเป็น PNG",
+		"downloadDiagramAsSvg": "ดาวน์โหลดไดอะแกรมเป็น SVG",
+		"downloadFile": "ดาวน์โหลดไฟล์",
+		"downloadImage": "ดาวน์โหลดรูปภาพ",
+		"downloadTable": "ดาวน์โหลดตาราง",
+		"downloadTableAsCsv": "ดาวน์โหลดตารางเป็น CSV",
+		"downloadTableAsMarkdown": "ดาวน์โหลดตารางเป็น Markdown",
+		"errorMermaid": "แสดงแผนภูมิ Mermaid ไม่สำเร็จ",
+		"exitFullscreen": "ออกจากโหมดเต็มหน้าจอ",
+		"externalLinkWarning": "คุณกำลังจะไปยังเว็บไซต์ภายนอก",
+		"imageNotAvailable": "ไม่มีรูปภาพ",
+		"mermaidAriaLabel": "แผนภูมิ Mermaid",
+		"openExternalLink": "เปิดลิงก์ภายนอกไหม",
+		"openLink": "เปิดลิงก์",
+		"resetView": "รีเซ็ตการซูมและการเลื่อน",
+		"viewFullscreen": "ดูแบบเต็มหน้าจอ",
+		"zoomIn": "ซูมเข้า",
+		"zoomOut": "ซูมออก"
+	},
+	"markdownTable": {
+		"download": "ดาวน์โหลดตาราง",
+		"downloadAs": "ดาวน์โหลดตารางเป็น {format}",
+		"viewFullscreen": "ดูแบบเต็มหน้าจอ",
+		"exitFullscreen": "ออกจากโหมดเต็มหน้าจอ"
+	},
+	"attachments": {
+		"source": "แหล่งที่มา",
+		"image": "รูปภาพ",
+		"attachment": "ไฟล์แนบ",
+		"attachmentPreview": "ตัวอย่างไฟล์แนบ"
+	},
+	"chainOfThought": {
+		"working": "กำลังทำงาน",
+		"worked": "ทำงานแล้ว",
+		"toolCalls": "{count, plural, other {เรียกใช้เครื่องมือ <n>#</n> ครั้ง}}",
+		"subagents": "{count, plural, other {เอเจนต์ย่อย <n>#</n> ตัว}}",
+		"thinking": "กำลังคิด…",
+		"reasoning": "กำลังให้เหตุผล",
+		"reasoned": "ให้เหตุผลแล้ว",
+		"needsApproval": "ต้องการการอนุมัติ",
+		"needsInput": "ต้องการข้อมูลเพิ่มเติม"
+	},
+	"threadMap": {
+		"rank": "พรอมต์ที่ <n>{rank}</n> จาก {total}",
+		"responseTime": "เวลาตอบกลับ: {duration}",
+		"showMap": "แสดงแผนที่พรอมต์",
+		"mapLabel": "แผนที่พรอมต์ของบทสนทนา",
+		"goToPrompt": "ไปที่พรอมต์ {number}: {text}",
+		"withAttachments": "พรอมต์ที่มีไฟล์แนบ"
+	},
+	"promptInput": {
+		"removeAttachment": "นำไฟล์แนบออก",
+		"attachmentsUnsupported": "โมเดลนี้ไม่รองรับไฟล์แนบ",
+		"uploadFiles": "อัปโหลดไฟล์",
+		"placeholder": "มีอะไรให้ช่วยไหม",
+		"errors": {
+			"noneAccepted": "ไม่มีไฟล์ที่ตรงกับประเภทที่รองรับ",
+			"allTooLarge": "ไฟล์ทั้งหมดมีขนาดเกินขีดจำกัด",
+			"tooMany": "ไฟล์มากเกินไป ไฟล์บางส่วนไม่ได้ถูกเพิ่ม",
+			"someNotAccepted": "ไฟล์บางไฟล์ไม่ตรงกับประเภทที่รองรับ",
+			"someTooLarge": "ไฟล์บางไฟล์มีขนาดเกินขีดจำกัด"
+		}
+	}
+}

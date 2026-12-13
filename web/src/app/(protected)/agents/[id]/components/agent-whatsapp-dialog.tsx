@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	ArrowLeft,
 	ArrowUpRight,
@@ -38,22 +39,18 @@ interface Props {
 	onDisconnect?: () => Promise<void>;
 }
 
-const discoveryOptions: Array<{
+const discoveryOptions = [
+	{ value: "disabled", key: "eager" },
+	{ value: "lazy", key: "lazy" },
+	{ value: "local", key: "precision" },
+	{ value: "all_capabilities", key: "allCapabilities" },
+] as const satisfies ReadonlyArray<{
 	value: WhatsAppToolDiscoveryMode;
-	label: string;
-	description: string;
-}> = [
-	{ value: "disabled", label: "Eager", description: "Load every MCP schema" },
-	{ value: "lazy", label: "Lazy", description: "Choose servers per prompt" },
-	{ value: "local", label: "Precision", description: "Retrieve tools adaptively" },
-	{
-		value: "all_capabilities",
-		label: "Enable all capabilities",
-		description: "Force all configured resources",
-	},
-];
+	key: string;
+}>;
 
 function CopyValue({ label, value }: { label: string; value: string }) {
+	const tc = useTranslations("common");
 	const [copied, setCopied] = useState(false);
 	const copy = () => {
 		void navigator.clipboard.writeText(value).then(() => {
@@ -74,7 +71,7 @@ function CopyValue({ label, value }: { label: string; value: string }) {
 					className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-hover"
 				>
 					{copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-					{copied ? "Copied" : "Copy"}
+					{copied ? tc("copied") : tc("copy")}
 				</button>
 			</div>
 			<code className="block break-all px-3 py-2.5 text-[12px] text-foreground">
@@ -91,123 +88,92 @@ function AgentWhatsAppSetupGuide({
 	settings: AgentWhatsAppSettings;
 	onDone: () => void;
 }) {
+	const t = useTranslations("agents.whatsApp.guide");
+	const tc = useTranslations("common");
 	const [activeStep, setActiveStep] = useState(0);
 	const badgeClass =
 		"rounded-[4px] border border-border bg-background px-1.5 py-0.5 font-mono text-[11.5px] text-foreground dark:border-white/10";
+	const rich = {
+		strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
+		code: (chunks: ReactNode) => <code className={badgeClass}>{chunks}</code>,
+		link: (chunks: ReactNode) => (
+			<a
+				href="https://developers.facebook.com/apps/"
+				target="_blank"
+				rel="noreferrer"
+				className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+			>
+				{chunks}
+				<ArrowUpRight className="size-3" />
+			</a>
+		),
+	};
 	const steps = [
 		{
-			title: "Create a Meta app",
+			title: t("app.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Open{" "}
-						<a
-							href="https://developers.facebook.com/apps/"
-							target="_blank"
-							rel="noreferrer"
-							className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
-						>
-							Meta for Developers
-							<ArrowUpRight className="size-3" />
-						</a>
-						, create a business app, then add the{" "}
-						<strong>WhatsApp</strong> product.
-					</p>
-					<p>
-						Use a dedicated Meta app and phone number for this agent so its
-						identity and webhook lifecycle remain isolated.
-					</p>
+					<p>{t.rich("app.p1", rich)}</p>
+					<p>{t("app.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Connect the phone number",
+			title: t("phone.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						In <strong>WhatsApp / API Setup</strong>, add or select the phone
-						number this agent will use.
-					</p>
-					<p>
-						Copy the <strong>Phone number ID</strong> and the{" "}
-						<strong>WhatsApp Business Account ID</strong>. These are numeric
-						identifiers, not the displayed phone number.
-					</p>
+					<p>{t.rich("phone.p1", rich)}</p>
+					<p>{t.rich("phone.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Create a permanent token",
+			title: t("token.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						In Meta Business Settings, create a system user and grant it access
-						to the app and WhatsApp account. Generate a permanent access token
-						with <code className={badgeClass}>whatsapp_business_messaging</code>{" "}
-						and{" "}
-						<code className={badgeClass}>whatsapp_business_management</code>.
-					</p>
-					<p>
-						Do not use the temporary token from the API Setup page for a
-						production connection.
-					</p>
+					<p>{t.rich("token.p1", rich)}</p>
+					<p>{t("token.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Configure the webhook",
+			title: t("webhook.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						In <strong>WhatsApp / Configuration</strong>, choose{" "}
-						<strong>Edit</strong> under Webhook and enter these values.
-					</p>
-					<CopyValue label="Callback URL" value={settings.webhookUrl} />
+					<p>{t.rich("webhook.p1", rich)}</p>
+					<CopyValue
+						label={t("webhook.callbackUrl")}
+						value={settings.webhookUrl}
+					/>
 					{settings.verifyToken ? (
-						<CopyValue label="Verify token" value={settings.verifyToken} />
+						<CopyValue
+							label={t("webhook.verifyToken")}
+							value={settings.verifyToken}
+						/>
 					) : (
 						<p className="rounded-[8px] border border-amber-300/60 bg-amber-50 px-3 py-2 text-[11.5px] text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-							Save the connection first, then reopen this guide to copy the
-							connection-specific callback URL and verify token.
+							{t("webhook.saveFirst")}
 						</p>
 					)}
-					<p>
-						After Meta verifies the callback, subscribe the WhatsApp Business
-						Account to the <code className={badgeClass}>messages</code> field.
-					</p>
+					<p>{t.rich("webhook.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Copy the app secret",
+			title: t("secret.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Open <strong>App settings / Basic</strong>, reveal the{" "}
-						<strong>App secret</strong>, and copy it. Harnesst uses it to verify
-						that webhook requests came from Meta.
-					</p>
-					<p>
-						Keep the app secret and access token private. Both are stored
-						encrypted and are never returned by the API.
-					</p>
+					<p>{t.rich("secret.p1", rich)}</p>
+					<p>{t("secret.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Save and test",
+			title: t("test.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Return to the configuration form and enter the access token, app
-						secret, business account ID, and phone number ID.
-					</p>
-					<p>
-						Enable the connection, save it, then send a WhatsApp message to the
-						connected number. Meta may require an approved template when the
-						agent starts a conversation outside the 24-hour customer service
-						window.
-					</p>
+					<p>{t("test.p1")}</p>
+					<p>{t("test.p2")}</p>
 				</div>
 			),
 		},
@@ -218,11 +184,11 @@ function AgentWhatsAppSetupGuide({
 	return (
 		<div className="grid min-h-[410px] grid-cols-[158px_minmax(0,1fr)] sm:grid-cols-[220px_minmax(0,1fr)]">
 			<nav
-				aria-label="WhatsApp setup steps"
+				aria-label={t("navLabel")}
 				className="border-r border-border bg-card/45 py-4 dark:border-white/10 dark:bg-white/[0.025]"
 			>
 				<p className="mb-2 px-4 text-[10.5px] font-semibold text-meta sm:px-5">
-					Meta Cloud API setup
+					{t("heading")}
 				</p>
 				<ol>
 					{steps.map((candidate, index) => (
@@ -270,7 +236,7 @@ function AgentWhatsAppSetupGuide({
 				</div>
 				<div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-4 dark:border-white/10">
 					<p className="max-w-[260px] text-[11px] leading-[1.45] text-meta">
-						Each WhatsApp number is connected to this agent only.
+						{t("footer")}
 					</p>
 					<DialogButton
 						className="shrink-0 whitespace-nowrap"
@@ -282,7 +248,7 @@ function AgentWhatsAppSetupGuide({
 							setActiveStep((current) => current + 1);
 						}}
 					>
-						{isLastStep ? "Done" : "Next"}
+						{isLastStep ? tc("done") : tc("next")}
 					</DialogButton>
 				</div>
 			</section>
@@ -299,6 +265,10 @@ export default function AgentWhatsAppDialog({
 	onSave,
 	onDisconnect,
 }: Props) {
+	const t = useTranslations("agents.whatsApp.dialog");
+	const tch = useTranslations("agents.channelDialog");
+	const td = useTranslations("agents.channelDiscovery");
+	const tc = useTranslations("common");
 	const [view, setView] = useState<"configuration" | "guide">("configuration");
 	const [accessToken, setAccessToken] = useState("");
 	const [appSecret, setAppSecret] = useState("");
@@ -320,6 +290,13 @@ export default function AgentWhatsAppDialog({
 	);
 	const [toolDiscoveryMode, setToolDiscoveryMode] =
 		useState<WhatsAppToolDiscoveryMode>(settings.toolDiscoveryMode);
+
+	const discoveryOption = discoveryOptions.find(
+		(option) => option.value === toolDiscoveryMode,
+	);
+	const discoveryLabel = discoveryOption
+		? td(`labels.${discoveryOption.key}`)
+		: toolDiscoveryMode;
 
 	const hasNewSecrets = Boolean(accessToken.trim() || appSecret.trim());
 	const secretsComplete = Boolean(accessToken.trim() && appSecret.trim());
@@ -372,7 +349,7 @@ export default function AgentWhatsAppDialog({
 									setView("configuration");
 								}}
 								className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-subtle transition-colors hover:text-foreground"
-								aria-label="Back to configuration"
+								aria-label={tch("backAria")}
 							>
 								<ArrowLeft className="size-4" />
 							</button>
@@ -384,17 +361,22 @@ export default function AgentWhatsAppDialog({
 						<div className="min-w-0">
 							<DialogTitle>
 								{view === "guide"
-									? "Connect the Meta Cloud API"
+									? t("titles.guide")
 									: settings.isConfigured
-										? "WhatsApp connection"
-										: "Add WhatsApp side-channel"}
+										? t("titles.configured")
+										: t("titles.new")}
 							</DialogTitle>
 							<DialogDescription className="mt-0.5">
 								{view === "guide"
-									? "Give this agent a dedicated Meta app and phone number."
+									? t("descriptions.guide")
 									: settings.isConfigured
-										? `Connected to ${settings.displayPhoneNumber ?? settings.verifiedName ?? "a WhatsApp number"}.`
-										: "Receive and answer messages through the WhatsApp Cloud API."}
+										? t("descriptions.configured", {
+												name:
+													settings.displayPhoneNumber ??
+													settings.verifiedName ??
+													t("descriptions.fallback"),
+											})
+										: t("descriptions.new")}
 							</DialogDescription>
 						</div>
 					</div>
@@ -405,8 +387,7 @@ export default function AgentWhatsAppDialog({
 						<div className="max-h-[68vh] space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
 							{!settings.workspaceEnabled && (
 								<p className="rounded-[8px] border border-amber-300/60 bg-amber-50 px-3 py-2 text-[11.5px] text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-									WhatsApp is disabled for this workspace. An administrator
-									must enable it in Settings / Integrations / Messaging.
+									{tch("workspaceDisabled", { provider: "WhatsApp" })}
 								</p>
 							)}
 
@@ -421,17 +402,17 @@ export default function AgentWhatsAppDialog({
 									<span className="flex items-center gap-2">
 										<span className="block text-[12.5px] font-semibold text-foreground">
 											{settings.isConfigured
-												? "Review the Meta setup"
-												: "Set up the Meta Cloud API"}
+												? t("setup.review")
+												: t("setup.start")}
 										</span>
 										{!settings.isConfigured && (
-											<span className="rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
-												Required
+											<span className="whitespace-nowrap rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
+												{tch("required")}
 											</span>
 										)}
 									</span>
 									<span className="mt-0.5 block text-[10.5px] text-subtle dark:text-panel-body">
-										Create the app, connect a number, and configure its webhook.
+										{t("setup.description")}
 									</span>
 								</span>
 								<PackageOpen className="size-4 shrink-0 text-brand dark:text-panel-terminal" />
@@ -440,16 +421,16 @@ export default function AgentWhatsAppDialog({
 							<div className="space-y-3">
 								<div>
 									<p className="text-[12px] font-semibold text-foreground">
-										Add the Meta credentials
+										{t("credentials.title")}
 									</p>
 									<p className="text-[10.5px] text-meta">
-										Use the identifiers and permanent credentials for this app.
+										{t("credentials.description")}
 									</p>
 								</div>
 								<div className="grid gap-4 sm:grid-cols-2">
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											Business account ID
+											{t("credentials.businessAccountId")}
 										</span>
 										<Input
 											value={businessAccountId}
@@ -461,7 +442,7 @@ export default function AgentWhatsAppDialog({
 									</label>
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											Phone number ID
+											{t("credentials.phoneNumberId")}
 										</span>
 										<Input
 											value={phoneNumberId}
@@ -473,7 +454,7 @@ export default function AgentWhatsAppDialog({
 									</label>
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											Access token
+											{t("credentials.accessToken")}
 										</span>
 										<Input
 											type="password"
@@ -486,14 +467,14 @@ export default function AgentWhatsAppDialog({
 												settings.isConfigured
 													? settings.accessTokenLast4
 														? `****${settings.accessTokenLast4}`
-														: "Token configured"
-													: "Permanent access token"
+														: tch("tokenConfigured")
+													: t("credentials.accessTokenPlaceholder")
 											}
 										/>
 									</label>
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											App secret
+											{t("credentials.appSecret")}
 										</span>
 										<Input
 											type="password"
@@ -504,21 +485,24 @@ export default function AgentWhatsAppDialog({
 											}}
 											placeholder={
 												settings.hasAppSecret
-													? "Leave blank to keep current"
-													: "Meta app secret"
+													? tch("keepCurrent")
+													: t("credentials.appSecretPlaceholder")
 											}
 										/>
 									</label>
 								</div>
 								{settings.verifiedName && (
 									<p className="text-[11px] text-meta">
-										Verified identity:{" "}
-										<span className="font-semibold text-foreground">
-											{settings.verifiedName}
-											{settings.displayPhoneNumber
-												? ` / ${settings.displayPhoneNumber}`
-												: ""}
-										</span>
+										{t.rich("credentials.verifiedIdentity", {
+											identity: settings.displayPhoneNumber
+												? `${settings.verifiedName} / ${settings.displayPhoneNumber}`
+												: settings.verifiedName,
+											value: (chunks) => (
+												<span className="font-semibold text-foreground">
+													{chunks}
+												</span>
+											),
+										})}
 									</p>
 								)}
 							</div>
@@ -527,18 +511,18 @@ export default function AgentWhatsAppDialog({
 								<div className="flex items-center justify-between gap-4 px-3.5 py-3">
 									<div className="min-w-0">
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Tool discovery in WhatsApp
+											{t("discoveryTitle")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											How MCP tools reach the model for this connection.
+											{tch("discovery")}
 										</p>
 									</div>
 									<DropdownMenu
 										align="end"
 										itemClassName="py-[9px]"
 										items={discoveryOptions.map((option) => ({
-											label: option.label,
-											description: option.description,
+											label: td(`labels.${option.key}`),
+											description: td(`descriptions.${option.key}`),
 											active: toolDiscoveryMode === option.value,
 											onClick: () => {
 												setToolDiscoveryMode(option.value);
@@ -549,42 +533,44 @@ export default function AgentWhatsAppDialog({
 												type="button"
 												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
-												{discoveryOptions.find(
-													(option) => option.value === toolDiscoveryMode,
-												)?.label ?? toolDiscoveryMode}
+												{discoveryLabel}
 											</button>
 										}
 									/>
 								</div>
 								{[
 									{
-										label: "Accept WhatsApp requests",
-										description: "Agent permissions are checked on every message.",
+										id: "accept",
+										label: t("accept"),
+										description: tch("acceptDescription"),
 										checked: enabled,
 										onChange: setEnabled,
 										disabled: !settings.workspaceEnabled,
 									},
 									{
-										label: "Show typing indicator",
-										description: "Show activity while the agent prepares its response.",
+										id: "typing",
+										label: t("typing.title"),
+										description: t("typing.description"),
 										checked: showTypingIndicator,
 										onChange: setShowTypingIndicator,
 									},
 									{
-										label: "Show tool callouts",
-										description: "Send short updates while the agent uses tools.",
+										id: "callouts",
+										label: tch("callouts.title"),
+										description: t("calloutsDescription"),
 										checked: showToolCallouts,
 										onChange: setShowToolCallouts,
 									},
 									{
-										label: "Show Harnesst link",
-										description: "Include “View in Harnesst” with successful responses.",
+										id: "harnesstLink",
+										label: tch("harnesstLink.title"),
+										description: tch("harnesstLink.description"),
 										checked: showHarnesstLink,
 										onChange: setShowHarnesstLink,
 									},
 								].map((option) => (
 									<div
-										key={option.label}
+										key={option.id}
 										className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3"
 									>
 										<div>
@@ -622,7 +608,7 @@ export default function AgentWhatsAppDialog({
 									}}
 								>
 									<Unplug className="size-3.5" />
-									Disconnect
+									{tch("disconnect")}
 								</DialogButton>
 							)}
 							<DialogButton
@@ -633,14 +619,14 @@ export default function AgentWhatsAppDialog({
 									handleOpenChange(false);
 								}}
 							>
-								Cancel
+								{tc("cancel")}
 							</DialogButton>
 							<DialogButton
 								className="shrink-0 whitespace-nowrap"
 								disabled={!canSave}
 								onClick={submit}
 							>
-								{saving ? "Saving…" : "Save connection"}
+								{saving ? tc("saving") : tch("saveConnection")}
 							</DialogButton>
 						</DialogFooter>
 					</>

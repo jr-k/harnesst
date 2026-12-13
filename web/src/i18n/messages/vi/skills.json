@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "không gian làm việc",
+		"skills": "kỹ năng",
+		"new": "mới"
+	},
+	"delete": {
+		"title": "Xóa kỹ năng này?",
+		"confirm": "Xóa kỹ năng",
+		"error": "Không thể xóa kỹ năng.",
+		"retryError": "Không thể xóa kỹ năng. Vui lòng thử lại."
+	},
+	"forbidden": {
+		"title": "Không đủ quyền",
+		"message": "Chỉ biên tập viên mới có thể thêm kỹ năng vào thư viện. Mọi kỹ năng đã có trong đó đều sẵn sàng để bạn dùng."
+	},
+	"validation": {
+		"nameRequired": "Tên là bắt buộc",
+		"tooLong": "Tối đa {max} ký tự",
+		"nameFormat": "Chỉ dùng chữ thường, chữ số và dấu gạch nối đơn (ví dụ: web-research)",
+		"descriptionRequired": "Mô tả là bắt buộc",
+		"instructionsRequired": "Hướng dẫn là bắt buộc"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "vừa xong",
+		"minutes": "{count} phút trước",
+		"hours": "{count} giờ trước",
+		"days": "{count} ngày trước"
+	},
+	"page": {
+		"title": "Kỹ năng",
+		"introLibrary": "Các quy trình có thể giao cho bất kỳ tác tử nào trong không gian làm việc: một SKILL.md cho biết khi nào dùng và cần làm gì. Các kỹ năng có script và tài liệu tham khảo đến từ một kho mã được kết nối.",
+		"introSources": "Các kho mã mà không gian làm việc đồng bộ kỹ năng từ đó. Mỗi lần đồng bộ sẽ cập nhật các kỹ năng của chúng.",
+		"searchPlaceholder": "Tìm kỹ năng…",
+		"loadError": "Không thể tải các kỹ năng.",
+		"loadSourcesError": "Không thể tải các nguồn kỹ năng.",
+		"tabs": {
+			"library": "Thư viện",
+			"sources": "Nguồn"
+		},
+		"connectRepository": "Kết nối kho mã",
+		"newSkill": "Kỹ năng mới",
+		"noSources": {
+			"title": "Chưa kết nối kho mã nào",
+			"description": "Giữ các kỹ năng của công ty trong một kho git, công khai hoặc riêng tư, được xem xét và quản lý phiên bản tại đó. Hãy kết nối nó và mỗi <mono>{path}</mono> sẽ có trong thư viện, được ghim theo nội dung; một lần đồng bộ sẽ mang về các thay đổi từ nguồn.",
+			"adminHint": "Quản trị viên không gian làm việc có thể kết nối một kho mã."
+		},
+		"empty": {
+			"title": "Thư viện của bạn đang trống",
+			"description": "Một kỹ năng là một SKILL.md, gồm tên, khi nào dùng và các bước, có thể giao cho bất kỳ tác tử nào trong không gian làm việc. Hãy viết một kỹ năng ở đây, hoặc kết nối một kho mã để mang về các kỹ năng có script và tài liệu tham khảo, được xem xét và quản lý phiên bản tại đó; những kỹ năng này cần một tác tử có thể chạy mã.",
+			"editorHint": "Biên tập viên có thể thêm kỹ năng. Mọi kỹ năng trong thư viện đều sẵn sàng để bạn dùng khi đã có ở đó.",
+			"write": "Viết một kỹ năng",
+			"connect": "Kết nối một kho mã"
+		},
+		"noScopeMatch": "Không có kỹ năng nào khớp với bộ lọc hiển thị này."
+	},
+	"editor": {
+		"loadError": "Không thể tải kỹ năng này.",
+		"imageUploadFailed": "Đã tạo kỹ năng, nhưng không thể tải lên hình ảnh của nó.",
+		"saveError": "Không thể lưu kỹ năng.",
+		"discard": {
+			"title": "Hủy các thay đổi chưa lưu?",
+			"description": "Các chỉnh sửa kỹ năng của bạn sẽ bị mất và không thể khôi phục.",
+			"confirm": "Hủy thay đổi"
+		},
+		"writtenHere": "Một kỹ năng viết ở đây là một SKILL.md duy nhất, nó chạy trên mọi tác tử.",
+		"scriptsFromRepository": "Script và tệp tham khảo đến từ một <link>kho mã được kết nối</link>, nơi chúng được xem xét và quản lý phiên bản.",
+		"readOnly": {
+			"detached": "Từ một kho mã không còn được kết nối, hãy kết nối lại để thay đổi kỹ năng này",
+			"detachedPath": "Từ một kho mã không còn được kết nối, {path}, hãy kết nối lại để thay đổi kỹ năng này",
+			"synced": "Được đồng bộ từ {source}, chỉnh sửa trong kho mã, không phải ở đây",
+			"syncedPath": "Được đồng bộ từ {source}, {path}, chỉnh sửa trong kho mã, không phải ở đây",
+			"aRepository": "một kho mã"
+		},
+		"discardButton": "Hủy",
+		"create": "Tạo kỹ năng",
+		"identity": {
+			"change": "Thay đổi nhận diện kỹ năng",
+			"image": "Hình ảnh kỹ năng",
+			"useColor": "Dùng màu {color}",
+			"customColor": "Màu tùy chỉnh",
+			"customSkillColor": "Màu kỹ năng tùy chỉnh"
+		},
+		"untitled": "không có tiêu đề",
+		"lockedYaml": "SKILL.md này dùng YAML mà trình soạn thảo không thể viết lại an toàn (giá trị gấp hoặc nhiều dòng). Hãy xuất nó ra và lưu trong một kho mã được kết nối.",
+		"namePlaceholder": "ten-ky-nang",
+		"descriptionPlaceholder": "Kỹ năng làm gì và khi nào dùng, đây là cách tác tử quyết định chọn nó",
+		"detachedNotice": "<link>{repo}</link> không còn được kết nối. Kỹ năng vẫn chạy, được ghim ở <mono>{revision}</mono>; hãy kết nối lại <mono>{url}</mono> để thay đổi nó, và kỹ năng này sẽ được ghim lại thay vì nhập lần thứ hai. Bạn vẫn có thể xóa nó khỏi thư viện.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> không còn được kết nối. Kỹ năng vẫn chạy, được ghim ở <mono>{revision}</mono>; hãy kết nối lại kho mã để thay đổi nó, và kỹ năng này sẽ được ghim lại thay vì nhập lần thứ hai. Bạn vẫn có thể xóa nó khỏi thư viện.",
+		"itsRepository": "Kho mã của nó",
+		"itsRepositoryLower": "kho mã của nó",
+		"missingUpstream": "Không còn trong <link>{repo}</link> kể từ lần đồng bộ gần nhất; nó vẫn hoạt động, được ghim ở <mono>{revision}</mono>.",
+		"scriptsNotice": "Kỹ năng này cần một tác tử có khả năng thực thi mã. {count, plural, other {# script}} của nó chỉ chạy ở đó, còn hướng dẫn áp dụng cho mọi tác tử.",
+		"instructions": "Hướng dẫn",
+		"instructionsHint": "markdown, tên, mô tả và văn bản này tạo nên SKILL.md",
+		"noInstructions": "Không có hướng dẫn",
+		"bodyPlaceholder": "Quy trình mà tác tử làm theo khi chọn kỹ năng này…"
+	},
+	"deleteDescription": {
+		"repoFallback": "kho mã của nó",
+		"base": "<skill>{name}</skill> không được bật trên tác tử nào. Xóa nó sẽ gỡ SKILL.md và các tệp của nó cho tất cả mọi người; các cuộc trò chuyện đã dùng nó không bị ảnh hưởng.",
+		"detached": "Không còn gì đồng bộ nó nữa, vì vậy việc này là vĩnh viễn.",
+		"sourced": "<strong>Nó vẫn còn trong {repo}, nên lần đồng bộ tiếp theo sẽ mang nó trở lại</strong> dưới dạng một kỹ năng mới chưa bật trên tác tử nào. Để gỡ bỏ hẳn, hãy xóa nó khỏi kho mã trước, hoặc ngắt kết nối kho mã."
+	},
+	"files": {
+		"heading": "Tệp",
+		"empty": "Không có tệp hỗ trợ, kỹ năng này chạy trên mọi tác tử.",
+		"script": "Script",
+		"binary": "Tệp nhị phân, {size}.",
+		"disconnected": "đã ngắt kết nối",
+		"repository": "kho mã"
+	},
+	"inUse": {
+		"resource": "Kỹ năng",
+		"consequence": "quyền truy cập vào quy trình này"
+	},
+	"requirement": {
+		"title": "Kỹ năng này chạy {count, plural, other {# script}}; hướng dẫn của nó áp dụng cho mọi tác tử, nhưng script chỉ chạy trên tác tử có khả năng thực thi mã.",
+		"label": "Thực thi mã"
+	},
+	"usedBy": {
+		"empty": "Chưa được bật trên tác tử nào."
+	},
+	"sourceStatus": {
+		"synced": "Đã đồng bộ",
+		"needsToken": "Cần token",
+		"empty": "Trống",
+		"unreachable": "Không truy cập được",
+		"notFound": "Không tìm thấy",
+		"invalid": "Không hợp lệ",
+		"neverSynced": "Chưa từng đồng bộ"
+	},
+	"table": {
+		"openAgent": "Mở tác tử {name}",
+		"openSkill": "Mở {name}",
+		"selectAll": "Chọn tất cả",
+		"selectAllAria": "Chọn tất cả kỹ năng",
+		"unselectAll": "Bỏ chọn tất cả kỹ năng",
+		"selectOne": "Chọn {name}",
+		"goneUpstream": "Đã mất ở nguồn",
+		"goneUpstreamTitle": "Lần đồng bộ gần nhất không còn tìm thấy kỹ năng này trong kho mã của nó. Nó vẫn hoạt động theo phiên bản đã ghim.",
+		"columns": {
+			"source": "Nguồn",
+			"visibility": "Chế độ hiển thị",
+			"requires": "Yêu cầu",
+			"usedBy": "Được dùng bởi",
+			"updated": "Cập nhật"
+		},
+		"instructionsOnly": "Chỉ hướng dẫn",
+		"instructionsOnlyTitle": "Chỉ hướng dẫn, kỹ năng này chạy trên mọi tác tử.",
+		"noMatch": "Không có kỹ năng nào khớp với “{search}”.",
+		"clearSearch": "Xóa tìm kiếm",
+		"noSkills": "Chưa có kỹ năng nào.",
+		"updatedAgo": "Cập nhật {time}",
+		"duplicate": {
+			"action": "Nhân bản",
+			"hasFiles": "Không thể nhân bản các kỹ năng có tệp từ kho mã thành kỹ năng độc lập.",
+			"success": "Đã nhân bản thành “{name}”.",
+			"noName": "Không tìm được tên kỹ năng còn trống.",
+			"error": "Không thể nhân bản kỹ năng."
+		},
+		"bulk": {
+			"verifyFailed": "Không thể xác minh các tác tử được gán.",
+			"willDetach": "Sẽ được gỡ khỏi {count, plural, other {# tác tử}}.",
+			"title": "Xóa các kỹ năng đã chọn?",
+			"description": "Các kỹ năng đã chọn sẽ bị xóa vĩnh viễn. Các liên kết với tác tử sẽ tự động được gỡ.",
+			"acknowledgement": "Tôi hiểu rằng các kỹ năng này sẽ bị gỡ khỏi mọi tác tử đang dùng chúng và bị xóa vĩnh viễn.",
+			"deleteFailed": "Xóa thất bại."
+		},
+		"source": {
+			"inApp": "trong ứng dụng",
+			"inAppTitle": "Được viết trong {appName}, chỉnh sửa tại đây",
+			"aRepository": "một kho mã",
+			"repository": "kho mã",
+			"disconnected": "đã ngắt kết nối",
+			"detachedTitle": "Từ {source}, không còn được kết nối{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, phiên bản {revision}} other {}}; hãy kết nối lại để thay đổi kỹ năng này",
+			"syncedTitle": "Được đồng bộ từ {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, phiên bản {revision}} other {}}, chỉnh sửa ở đó, không phải ở đây"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Mới",
+			"updated": "Đã cập nhật",
+			"unchanged": "Không đổi",
+			"gone": "Đã mất",
+			"skipped": "Bỏ qua"
+		},
+		"syncNote": {
+			"new": "được thêm vào thư viện",
+			"updated": "sẽ cập nhật thư viện",
+			"gone": "vẫn hoạt động, được ghim",
+			"skipped": "không được nhập"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Không có gì thay đổi.} other {# kỹ năng bị ảnh hưởng.}}",
+			"firstSync": "Lần đồng bộ đầu tiên, tại <to>{toRevision}</to>.",
+			"footer": "Tác tử sẽ nhận các kỹ năng mới và đã cập nhật ở lần chạy tiếp theo; một kỹ năng đã mất ở nguồn vẫn hoạt động theo phiên bản đã ghim."
+		},
+		"outcome": {
+			"new": "{count} mới",
+			"updated": "{count} đã cập nhật",
+			"gone": "{count} đã mất",
+			"skipped": "{count} bỏ qua",
+			"warned": "{count} cảnh báo",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Không thể đọc kho mã.",
+			"title": "Đồng bộ kho mã này?",
+			"action": "Đồng bộ",
+			"error": "Đồng bộ thất bại.",
+			"buttonTitle": "Đọc lại kho mã và xem những gì sẽ thay đổi",
+			"reading": "Đang đọc…"
+		},
+		"selectAll": "Chọn tất cả",
+		"selectAllAria": "Chọn tất cả kho mã",
+		"selectOne": "Chọn {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Trạng thái",
+			"skills": "Kỹ năng",
+			"lastSync": "Đồng bộ gần nhất"
+		},
+		"notAvailable": "Không khả dụng",
+		"empty": "Chưa kết nối kho mã nào.",
+		"disconnect": {
+			"action": "Ngắt kết nối",
+			"title": "Ngắt kết nối kho mã này?",
+			"description": "<source>{name}</source> sẽ ngừng đồng bộ. {count, plural, other {# kỹ năng}} của nó vẫn ở trong thư viện, kèm tệp và script, vẫn chạy, được cố định tại commit mà chúng được ghim. Nội dung của chúng không được chỉnh sửa ở đâu cả cho tới khi bạn kết nối lại <strong>chính URL này</strong>, khi đó chính các kỹ năng đó sẽ được ghim lại và giữ nguyên các tác tử đang dùng chúng. Trong lúc đó tên của chúng vẫn được giữ, để một kho mã khác không thể lặng lẽ chiếm lấy.",
+			"error": "Không thể ngắt kết nối kho mã. Vui lòng thử lại.",
+			"bulkTitle": "Ngắt kết nối các kho mã đã chọn?",
+			"bulkDescription": "Các kỹ năng của chúng vẫn ở trong thư viện, được cố định ở phiên bản hiện tại, nhưng sẽ không còn được đồng bộ.",
+			"bulkNote": "{count, plural, other {# kỹ năng vẫn sẽ khả dụng.}}",
+			"busy": "Đang ngắt kết nối…",
+			"refreshError": "Đã ngắt kết nối các kho mã, nhưng không thể làm mới thư viện kỹ năng.",
+			"failed": "Ngắt kết nối thất bại."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Máy chủ",
+			"detected": "đã phát hiện",
+			"github": "github.com, hoặc GitHub Enterprise trên tên miền của bạn.",
+			"gitlab": "gitlab.com, hoặc một phiên bản GitLab trên tên miền của bạn."
+		},
+		"preview": {
+			"noSkillFound": "Không tìm thấy kỹ năng nào trong kho mã này",
+			"readyToImport": "{count, plural, other {# kỹ năng sẵn sàng để nhập}}",
+			"lookedForErrors": "{appName} đã tìm <mono>{layout}</mono>, một thư mục phân loại sâu hơn một cấp, hoặc một <mono>SKILL.md</mono> ở thư mục gốc; mỗi SKILL.md tìm thấy đều có lỗi bên dưới.",
+			"lookedForEmpty": "{appName} đã tìm <mono>{layout}</mono>, một thư mục phân loại sâu hơn một cấp, hoặc một <mono>SKILL.md</mono> ở thư mục gốc. Bạn vẫn có thể kết nối nếu sắp đẩy một kỹ năng lên."
+		},
+		"import": {
+			"title": "{count, plural, other {Nhập # kỹ năng từ kho mã này?}}",
+			"from": "Từ <source>{name}</source> tại <rev>{revision}</rev>. Các kỹ năng sẵn sàng được ghim vào commit đọc được khi bạn kết nối, cho tới lần đồng bộ tiếp theo.",
+			"skipped": "{count, plural, other {# kỹ năng sẽ bị bỏ qua: {names}. Hãy sửa trong kho mã và đồng bộ lại.}}",
+			"nothingYet": "Chưa có gì để nhập. Bạn có thể kết nối ngay bây giờ và đồng bộ sau khi đã đẩy một kỹ năng lên."
+		},
+		"urlError": "Dán địa chỉ web đầy đủ của kho mã, bắt đầu bằng https://, ví dụ {example}",
+		"readError": "Không thể đọc kho mã.",
+		"connectError": "Không thể kết nối kho mã.",
+		"forbidden": "Chỉ quản trị viên không gian làm việc mới có thể kết nối kho kỹ năng.",
+		"connect": "Kết nối kho mã",
+		"trail": "kết nối kho mã",
+		"connecting": "Đang kết nối…",
+		"reading": "Đang đọc…",
+		"back": "‹ Nguồn",
+		"title": "Kết nối một kho mã",
+		"intro": "Mỗi thư mục kỹ năng chứa một <mono>SKILL.md</mono> sẽ có trong thư viện, được ghim theo nội dung. Mỗi lần đồng bộ mang về các thay đổi từ nguồn; không có gì ở đây được chỉnh sửa từ ứng dụng.",
+		"urlLabel": "Địa chỉ kho mã",
+		"urlHint": "Công khai hoặc riêng tư. Cấu trúc tuân theo quy ước Agent Skills: <mono>{layout}</mono>, các phân loại sâu một cấp, hoặc một <mono>SKILL.md</mono> ở thư mục gốc.",
+		"apiLabel": "Máy chủ này dùng API nào",
+		"unsupported": "{host} không được hỗ trợ, {appName} chỉ đọc GitHub và GitLab",
+		"sayWhich": "hãy cho biết là loại nào, tên miền này không phải github.com cũng không phải gitlab.com",
+		"refLabel": "Nhánh hoặc thẻ",
+		"refHint": "Được phân giải thành một commit ở mỗi lần đồng bộ. Một thẻ sẽ ghim toàn bộ kho mã; một nhánh thì thay đổi, và mỗi lần đồng bộ sẽ theo nó.",
+		"folderLabel": "Thư mục <hint>tùy chọn</hint>",
+		"folderHint": "Chỉ tìm trong thư mục này của kho mã.",
+		"tokenLabel": "Token truy cập <hint>bắt buộc với kho mã riêng tư</hint>",
+		"tokenPlaceholder": "Cần cho kho mã riêng tư",
+		"hideToken": "Ẩn token",
+		"showToken": "Hiện token",
+		"tokenHint": "Một token chi tiết có quyền đọc nội dung kho mã (GitHub) hoặc một token dự án có quyền <mono>read_repository</mono> (GitLab). Được mã hóa khi lưu, chỉ được gửi tới máy chủ đó.",
+		"previewTitle": "Xem trước trước khi kết nối",
+		"previewDescription": "Đọc kho mã một lần và liệt kê những gì sẽ được nhập. Không lưu gì cả.",
+		"previewAction": "Xem trước"
+	}
+}

@@ -5,7 +5,12 @@ from uuid import UUID
 from pydantic import Field as PydanticField, field_validator
 from sqlmodel import Field, SQLModel
 
-from app.users.models import NewConversationAgent, OAuthAccountBase, WorkspaceRole
+from app.users.models import (
+    Language,
+    NewConversationAgent,
+    OAuthAccountBase,
+    WorkspaceRole,
+)
 
 
 UserSort = Literal["name", "email", "role", "team"]
@@ -103,6 +108,7 @@ class CurrentUserResponse(UserResponse):
     new_conversation_agent: NewConversationAgent = NewConversationAgent.default
     auto_approve_computer_tools: bool = False
     timezone: str | None = None
+    language: Language | None = None
     supervision: SupervisionInfo | None = None
 
 
@@ -162,6 +168,10 @@ class ComputerApprovalPreference(SQLModel):
 
 class TimezonePreference(SQLModel):
     timezone: str = Field(min_length=1, max_length=64)
+
+
+class LanguagePreference(SQLModel):
+    language: Language | None = None
 
 
 class PasswordChange(SQLModel):

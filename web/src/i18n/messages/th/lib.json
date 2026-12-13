@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "ไม่สามารถวาดไอคอนของเอเจนต์ได้"
+	},
+	"apiErrors": {
+		"network": "ข้อผิดพลาดของเครือข่าย",
+		"requestFailed": "คำขอล้มเหลวด้วยสถานะ {status}"
+	},
+	"artifacts": {
+		"attachFailed": "ไม่สามารถแนบ {filename} ได้",
+		"attachFailedWithDetail": "ไม่สามารถแนบ {filename} ได้: {detail}",
+		"gone": "ไฟล์นี้ไม่พร้อมใช้งานอีกต่อไป",
+		"imageFailed": "ไม่สามารถโหลดรูปภาพนี้ได้",
+		"imageForbidden": "คุณไม่มีสิทธิ์เข้าถึงรูปภาพนี้",
+		"listFailed": "ไม่สามารถโหลดไฟล์ของบทสนทนาได้",
+		"saveFailed": "ไม่สามารถบันทึกการเปลี่ยนแปลงของคุณได้",
+		"unavailable": "ไฟล์นี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองใหม่ในอีกสักครู่"
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}” มีขนาดใหญ่เกินกว่าจะส่งเป็นข้อความ: ไฟล์ข้อความที่แนบมีได้สูงสุด {max, number} อักขระต่อข้อความ ไฟล์ที่ใหญ่กว่านี้ต้องใช้เอเจนต์ที่มีแซนด์บ็อกซ์",
+		"tooManyFiles": "ข้อความหนึ่งมีได้สูงสุด{max, plural, other { # ไฟล์}}"
+	},
+	"lastRun": {
+		"failed": "การรันครั้งล่าสุดล้มเหลว",
+		"timeout": "การรันครั้งล่าสุดเกินเวลาที่กำหนด"
+	},
+	"projectDnd": {
+		"conversation": "บทสนทนา"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "โมเดลของบทสนทนานี้ไม่พร้อมใช้งานในเวิร์กสเปซนี้อีกต่อไป",
+		"sandboxUnavailable": "แซนด์บ็อกซ์ของเอเจนต์นี้ไม่พร้อมใช้งานในขณะนี้",
+		"staleInterrupt": "คำขออนุมัตินี้ได้รับการจัดการที่อื่นแล้ว"
+	},
+	"reasoningEffort": {
+		"high": "สูง",
+		"low": "ต่ำ",
+		"max": "สูงสุด",
+		"medium": "ปานกลาง",
+		"minimal": "น้อยที่สุด",
+		"none": "ปิด",
+		"xhigh": "สูงพิเศษ"
+	},
+	"roles": {
+		"admin": "ผู้ดูแล",
+		"editor": "ผู้แก้ไข",
+		"member": "สมาชิก",
+		"owner": "เจ้าของ"
+	},
+	"runErrors": {
+		"accessDenied": "ไม่สามารถเข้าถึงโมเดลนี้ได้",
+		"apiKeyRejected": "ผู้ให้บริการโมเดลปฏิเสธ API key",
+		"contextWindowExceeded": "บทสนทนานี้ยาวเกินไปสำหรับโมเดล",
+		"notFound": "โมเดลนี้ไม่พร้อมใช้งานอีกต่อไป",
+		"overloaded": "ผู้ให้บริการโมเดลมีภาระงานเกินกำลัง",
+		"providerError": "ผู้ให้บริการโมเดลไม่สามารถตอบกลับได้",
+		"rateLimited": "ผู้ให้บริการโมเดลกำลังจำกัดอัตราคำขอ",
+		"unknown": "เกิดข้อผิดพลาด",
+		"unreachable": "ไม่สามารถเชื่อมต่อผู้ให้บริการโมเดลได้"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "ไฟล์ที่แชร์นี้ไม่พร้อมใช้งาน",
+		"unavailable": "บทสนทนาที่แชร์นี้ไม่พร้อมใช้งาน"
+	},
+	"threadMessages": {
+		"toolOutputFailed": "ไม่สามารถโหลดเอาต์พุตของเครื่องมือได้ ({status})"
+	},
+	"threadTabs": {
+		"untitled": "บทสนทนาที่ไม่มีชื่อ"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} ชม. {minutes} นาที",
+			"minutes": "{minutes} นาที {seconds} วินาที",
+			"seconds": "{seconds} วินาที"
+		},
+		"imageFilename": "รูปภาพ.{extension}",
+		"refusal": "โมเดลปฏิเสธที่จะตอบคำขอนี้",
+		"toolExecutionFailed": "การทำงานของเครื่องมือล้มเหลว"
+	}
+}

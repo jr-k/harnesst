@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { usePathname } from "next/navigation";
@@ -125,35 +126,25 @@ const NEXT_THREAD_FILTER: Record<
 	completed: "mixed",
 };
 
-const THREAD_FILTER_COPY: Record<
-	ThreadCompletionFilter,
-	{ label: string; description: string }
-> = {
-	mixed: {
-		label: "Mixed",
-		description: "Showing open and completed conversations",
-	},
-	uncompleted: {
-		label: "Uncompleted",
-		description: "Showing open conversations only",
-	},
-	completed: {
-		label: "Completed",
-		description: "Showing completed conversations only",
-	},
-};
+type SidebarT = ReturnType<typeof useTranslations<"layout.sidebar">>;
 
 /** Compact relative time for thread rows: now, 5m, 2h, 3d, 4w */
-function shortTimeAgo(dateStr: string): string {
+function shortTimeAgo(dateStr: string, t: SidebarT, locale: string): string {
 	const seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
-	if (seconds < 60) return "now";
+	if (seconds < 60) return t("now");
+	const narrow = (value: number, unit: "minute" | "hour" | "day" | "week") =>
+		new Intl.NumberFormat(locale, {
+			style: "unit",
+			unit,
+			unitDisplay: "narrow",
+		}).format(value);
 	const minutes = Math.floor(seconds / 60);
-	if (minutes < 60) return `${minutes}m`;
+	if (minutes < 60) return narrow(minutes, "minute");
 	const hours = Math.floor(minutes / 60);
-	if (hours < 24) return `${hours}h`;
+	if (hours < 24) return narrow(hours, "hour");
 	const days = Math.floor(hours / 24);
-	if (days < 7) return `${days}d`;
-	return `${Math.floor(days / 7)}w`;
+	if (days < 7) return narrow(days, "day");
+	return narrow(Math.floor(days / 7), "week");
 }
 
 type ThreadListEntry =
@@ -311,8 +302,8 @@ function threadSection(label: string, threads: Thread[]): ThreadListEntry[] {
 	];
 }
 
-function showMoreLabel(count: number | null): string {
-	return count ? `Show ${count} more` : "Show more";
+function showMoreLabel(count: number | null, t: SidebarT): string {
+	return count ? t("showMoreCount", { count }) : t("showMore");
 }
 
 function sortRecentThreads(
@@ -401,24 +392,6 @@ const NEXT_THREAD_SOURCE_FILTER: Record<ThreadSourceFilter, ThreadSourceFilter> 
 		triggers: "all",
 	};
 
-const THREAD_SOURCE_FILTER_COPY: Record<
-	ThreadSourceFilter,
-	{ label: string; description: string }
-> = {
-	all: {
-		label: "All threads",
-		description: "Showing conversations and trigger runs",
-	},
-	conversations: {
-		label: "Conversations",
-		description: "Showing conversations only",
-	},
-	triggers: {
-		label: "Trigger runs",
-		description: "Showing trigger runs only",
-	},
-};
-
 const THREAD_SOURCE_FILTER_ICON: Record<ThreadSourceFilter, LucideIcon> = {
 	all: MessagesSquare,
 	conversations: MessageSquare,
@@ -434,24 +407,6 @@ const NEXT_THREAD_PROJECT_FILTER: Record<
 	all: "inProject",
 	inProject: "noProject",
 	noProject: "all",
-};
-
-const THREAD_PROJECT_FILTER_COPY: Record<
-	ThreadProjectFilter,
-	{ label: string; description: string }
-> = {
-	all: {
-		label: "All threads",
-		description: "Showing threads with and without a project",
-	},
-	inProject: {
-		label: "In a project",
-		description: "Showing threads that belong to a project only",
-	},
-	noProject: {
-		label: "No project",
-		description: "Showing threads without a project only",
-	},
 };
 
 const THREAD_PROJECT_FILTER_ICON: Record<ThreadProjectFilter, LucideIcon> = {
@@ -487,6 +442,12 @@ function parseThreadProjectFilter(
 }
 
 export function AppSidebar() {
+	const tNav = useTranslations("layout.nav");
+	const t = useTranslations("layout.sidebar");
+	const tThread = useTranslations("layout.thread");
+	const tAccount = useTranslations("layout.account");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const router = useRouter();
 	const pathname = usePathname();
 	const agents = useAgentsStore((state) => state.agents);
@@ -550,10 +511,10 @@ export function AppSidebar() {
 			threadDays.yesterday.length === 0 &&
 			threadDays.lastWeek.length === 0);
 	const threadEntries: ThreadListEntry[] = [
-		...threadSection("Today", threadDays.today),
-		...threadSection("Yesterday", threadDays.yesterday),
-		...threadSection("Last 7 days", threadDays.lastWeek),
-		...(showEarlier ? threadSection("Earlier", threadDays.earlier) : []),
+		...threadSection(t("today"), threadDays.today),
+		...threadSection(t("yesterday"), threadDays.yesterday),
+		...threadSection(t("lastWeek"), threadDays.lastWeek),
+		...(showEarlier ? threadSection(t("earlier"), threadDays.earlier) : []),
 	];
 	const visibleThreads = threadEntries.flatMap((entry) =>
 		entry.kind === "thread" ? [entry.thread] : [],
@@ -741,9 +702,7 @@ export function AppSidebar() {
 			await setThreadCompleted(thread.id, !thread.completedAt);
 			void refreshProjectTree();
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
-			);
+			toast.error(getApiErrorMessage(error, tThread("updateError")));
 		}
 	};
 
@@ -751,10 +710,13 @@ export function AppSidebar() {
 		try {
 			await setThreadReadState(thread.id, !thread.isUnread);
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
-			);
+			toast.error(getApiErrorMessage(error, tThread("updateError")));
 		}
+	};
+
+	const completionFilterCopy = {
+		label: t(`filters.completion.${threadCompletionFilter}.label`),
+		description: t(`filters.completion.${threadCompletionFilter}.description`),
 	};
 
 	const handleLogout = () => {
@@ -777,8 +739,8 @@ export function AppSidebar() {
 							<div className="flex h-9 items-center gap-2 pl-1">
 								<Link
 									href="/"
-									title="Home"
-									aria-label="Home"
+									title={tAccount("home")}
+									aria-label={tAccount("home")}
 									className="flex shrink-0 cursor-pointer items-center gap-2"
 								>
 									{usesDefaultBranding(appearance) ? (
@@ -820,14 +782,14 @@ export function AppSidebar() {
 								onKeyDown={(event) => {
 									if (event.key === "Escape") setThreadQuery("");
 								}}
-								placeholder="Search"
-								aria-label="Search conversations"
+								placeholder={tc("search")}
+								aria-label={t("searchAria")}
 								className="min-w-0 flex-1 bg-transparent text-[13px] text-sidebar-foreground outline-none placeholder:text-sidebar-muted-highlight"
 							/>
 							{threadQuery && (
 								<button
 									type="button"
-									aria-label="Clear search"
+									aria-label={t("clearSearch")}
 									onClick={() => {
 										setThreadQuery("");
 									}}
@@ -855,14 +817,14 @@ export function AppSidebar() {
 										});
 									}}
 									disabled={agents.length === 0}
-									aria-label="New conversation"
+									aria-label={t("newConversation")}
 									className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-raised transition-[background-color,transform] hover:bg-primary/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									<Plus className="size-[18px]" strokeWidth={2.25} />
 								</button>
 							</TooltipTrigger>
 							<TooltipContent side="bottom" sideOffset={6}>
-								New conversation
+								{t("newConversation")}
 							</TooltipContent>
 						</Tooltip>
 					</div>
@@ -879,10 +841,10 @@ export function AppSidebar() {
 									trigger={
 										<button
 											type="button"
-											title="Bulk options"
-											aria-label={`Bulk options for ${selection.selectedCount} selected conversation${
-												selection.selectedCount === 1 ? "" : "s"
-											}`}
+											title={t("bulkOptions")}
+											aria-label={t("bulkOptionsAria", {
+												count: selection.selectedCount,
+											})}
 											className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card text-sidebar-foreground shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-border-hover active:scale-[0.97] data-[state=open]:border-border-hover data-[state=open]:bg-sidebar-accent group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
 										>
 											<MoreHorizontal className="size-4" />
@@ -893,12 +855,12 @@ export function AppSidebar() {
 							{canDeleteThreads && selection.selectionMode && (
 								<button
 									type="button"
-									title={`Delete ${selection.selectedCount} selected conversation${
-										selection.selectedCount === 1 ? "" : "s"
-									}`}
-									aria-label={`Delete ${selection.selectedCount} selected conversation${
-										selection.selectedCount === 1 ? "" : "s"
-									}`}
+									title={t("deleteSelected", {
+										count: selection.selectedCount,
+									})}
+									aria-label={t("deleteSelected", {
+										count: selection.selectedCount,
+									})}
 									onClick={() => {
 										setBulkDeleteOpen(true);
 									}}
@@ -916,7 +878,7 @@ export function AppSidebar() {
 					<SidebarGroup className="px-3 pt-1 pb-0">
 						<div
 							role="radiogroup"
-							aria-label="Sidebar view"
+							aria-label={t("viewLabel")}
 							className="relative grid h-9 w-full grid-cols-2 rounded-full bg-black/[0.045] p-0.5 dark:bg-white/[0.06]"
 						>
 							<span
@@ -927,8 +889,8 @@ export function AppSidebar() {
 								)}
 							/>
 							{[
-								{ key: "threads" as const, label: "Threads", count: unreadCount },
-								{ key: "projects" as const, label: "Projects", count: 0 },
+								{ key: "threads" as const, label: t("threads"), count: unreadCount },
+								{ key: "projects" as const, label: t("projects"), count: 0 },
 							].map((item) => (
 								<button
 									key={item.key}
@@ -948,7 +910,7 @@ export function AppSidebar() {
 									{item.label}
 									{item.count > 0 && (
 										<span
-											title={`${item.count} unread`}
+											title={t("unreadCount", { count: item.count })}
 											className="flex h-4 min-w-4 items-center justify-center rounded-full bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
 										>
 											{item.count}
@@ -966,33 +928,43 @@ export function AppSidebar() {
 						    (invisible) label the same height in the narrow rail, so the
 						 thread rows below don't move when collapsing */}
 								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
-									<span>Recent threads</span>
+									<span>{t("recentThreads")}</span>
 									<div className="ml-auto flex items-center gap-1">
 										<CycleFilterControl
-											name="Thread source filter"
-											copy={THREAD_SOURCE_FILTER_COPY[threadSourceFilter]}
+											name={t("filters.sourceName")}
+											copy={{
+												label: t(`filters.source.${threadSourceFilter}.label`),
+												description: t(
+													`filters.source.${threadSourceFilter}.description`,
+												),
+											}}
 											icon={THREAD_SOURCE_FILTER_ICON[threadSourceFilter]}
 											active={threadSourceFilter !== "all"}
 											onChange={cycleThreadSourceFilter}
 										/>
 										<CycleFilterControl
-											name="Thread project filter"
-											copy={THREAD_PROJECT_FILTER_COPY[threadProjectFilter]}
+											name={t("filters.projectName")}
+											copy={{
+												label: t(`filters.project.${threadProjectFilter}.label`),
+												description: t(
+													`filters.project.${threadProjectFilter}.description`,
+												),
+											}}
 											icon={THREAD_PROJECT_FILTER_ICON[threadProjectFilter]}
 											active={threadProjectFilter !== "all"}
 											onChange={cycleThreadProjectFilter}
 										/>
 										<CycleFilterControl
-											name="Thread filter"
-											copy={THREAD_FILTER_COPY[threadCompletionFilter]}
+											name={t("filters.completionName")}
+											copy={completionFilterCopy}
 											icon={THREAD_FILTER_ICON[threadCompletionFilter]}
 											active={threadCompletionFilter !== "mixed"}
 											onChange={cycleThreadCompletionFilter}
 										/>
 										<Link
 											href="/settings?tab=profile&section=threads"
-											title="View all threads"
-											aria-label="View all threads"
+											title={t("viewAll")}
+											aria-label={t("viewAll")}
 											onClick={() => {
 												if (isMobile) setOpenMobile(false);
 											}}
@@ -1032,9 +1004,9 @@ export function AppSidebar() {
 														Intl.DateTimeFormat().resolvedOptions().timeZone,
 													)
 												: (thread.firstMessageContent ??
-													"Untitled conversation");
+													tThread("untitled"));
 											const subtitle = thread.agentArchived
-												? "Archived agent"
+												? t("archivedAgent")
 												: isTriggerThread
 													? thread.firstMessageContent
 													: thread.agentName;
@@ -1122,17 +1094,17 @@ export function AppSidebar() {
 																className={`flex min-w-8 shrink-0 flex-col items-end justify-center gap-1 ${trailingMetadataClass}`}
 															>
 																<span className="font-mono text-[10px] text-sidebar-section-label">
-																	{shortTimeAgo(thread.createdAt)}
+																	{shortTimeAgo(thread.createdAt, t, locale)}
 																</span>
 																<div className="flex items-center gap-[3px]">
 																	{!activeRunThreadIds.has(thread.id) &&
 																		(thread.lastRunStatus === "error" ||
 																			thread.lastRunStatus === "timeout") && (
 																			<AlertCircle
-																				aria-label="Last run failed"
+																				aria-label={t("lastRunFailed")}
 																				className="size-3 shrink-0 text-destructive"
 																			>
-																				<title>Last run failed</title>
+																				<title>{t("lastRunFailed")}</title>
 																			</AlertCircle>
 																		)}
 																	{thread.source === "slack" && (
@@ -1142,7 +1114,7 @@ export function AppSidebar() {
 																			height={12}
 																			width={12}
 																			className="size-3 shrink-0"
-																			title="Thread initiated in Slack"
+																			title={t("slackThread")}
 																		/>
 																	)}
 																	{thread.source === "telegram" && (
@@ -1153,20 +1125,20 @@ export function AppSidebar() {
 																	)}
 																	{activeRunThreadIds.has(thread.id) ? (
 																		<Loader2
-																			aria-label="Running"
+																			aria-label={tThread("running")}
 																			className="size-3 shrink-0 animate-spin text-sidebar-active-icon"
 																		/>
 																	) : (
 																		<span
 																			aria-label={
 																				thread.completedAt
-																					? "Conversation completed"
-																					: "Conversation open"
+																					? t("conversationCompleted")
+																					: t("conversationOpen")
 																			}
 																			title={
 																				thread.completedAt
-																					? "Completed"
-																					: "Open"
+																					? tThread("completed")
+																					: tThread("open")
 																			}
 																			className={cn(
 																				"flex size-3 items-center justify-center rounded-full border",
@@ -1188,7 +1160,7 @@ export function AppSidebar() {
 													<SelectableLeading
 														selected={selection.isSelected(thread.id)}
 														selectionMode={selection.selectionMode}
-														label={`Select ${title}`}
+														label={t("select", { title })}
 														onToggle={(shiftKey) => {
 															selection.toggle(thread.id, shiftKey);
 														}}
@@ -1196,7 +1168,7 @@ export function AppSidebar() {
 														className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
 													>
 														<span
-															title={isTriggerThread ? "Started by a trigger" : undefined}
+															title={isTriggerThread ? t("startedByTrigger") : undefined}
 															className="relative flex size-9"
 														>
 															<AgentAvatar
@@ -1235,7 +1207,7 @@ export function AppSidebar() {
 																	className="z-20 cursor-pointer data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 																>
 																	<MoreVertical className="size-4" />
-																	<span className="sr-only">More options</span>
+																	<span className="sr-only">{t("moreOptions")}</span>
 																</SidebarMenuAction>
 															}
 															side="right"
@@ -1245,8 +1217,8 @@ export function AppSidebar() {
 																	? [
 																			{
 																				label: thread.isUnread
-																					? "Mark as read"
-																					: "Mark as unread",
+																					? tThread("markRead")
+																					: tThread("markUnread"),
 																				icon: thread.isUnread ? (
 																					<MailOpen />
 																				) : (
@@ -1261,8 +1233,8 @@ export function AppSidebar() {
 																{
 																	label:
 																		thread.completedAt == null
-																			? "Mark as complete"
-																			: "Reopen",
+																			? tThread("markComplete")
+																			: tThread("reopen"),
 																	icon:
 																		thread.completedAt == null ? (
 																			<CircleCheck />
@@ -1274,7 +1246,7 @@ export function AppSidebar() {
 																	},
 																},
 																{
-																	label: "Move conversation",
+																	label: tThread("move"),
 																	icon: <FolderInput />,
 																	onClick: () => {
 																		setMovingThread({
@@ -1286,7 +1258,7 @@ export function AppSidebar() {
 																	},
 																},
 																{
-																	label: "Rename",
+																	label: tc("rename"),
 																	icon: <Pencil />,
 																	onClick: () => {
 																		setRenamingThread({
@@ -1298,7 +1270,7 @@ export function AppSidebar() {
 																...(canDeleteThreads
 																	? [
 																			{
-																				label: "Delete",
+																				label: tc("delete"),
 																				icon: <Trash2 />,
 																				destructive: true,
 																				onClick: () => {
@@ -1315,7 +1287,7 @@ export function AppSidebar() {
 										})}
 										{searchNeedle && visibleThreads.length === 0 && (
 											<li className="px-3 py-8 text-center text-[12.5px] text-sidebar-muted-highlight">
-												No conversation matches this search.
+												{t("noMatch")}
 											</li>
 										)}
 										{(canRevealEarlier || canLoadMore) && (
@@ -1335,12 +1307,13 @@ export function AppSidebar() {
 														<ChevronDown className="size-3.5" />
 													)}
 													{isLoadingMore || isRevealingMore
-														? "Loading…"
+														? tc("loading")
 														: showMoreLabel(
 																canRevealEarlier
 																	? threadDays.earlier.length +
 																			(unloadedThreadCount ?? 0)
 																	: unloadedThreadCount,
+																t,
 															)}
 												</button>
 											</SidebarMenuItem>
@@ -1358,12 +1331,12 @@ export function AppSidebar() {
 										}}
 										className="rounded-[3px] transition-colors hover:text-sidebar-foreground"
 									>
-										Projects
+										{t("projects")}
 									</Link>
 									<div className="ml-auto flex items-center">
 										<CycleFilterControl
-											name="Thread filter"
-											copy={THREAD_FILTER_COPY[threadCompletionFilter]}
+											name={t("filters.completionName")}
+											copy={completionFilterCopy}
 											icon={THREAD_FILTER_ICON[threadCompletionFilter]}
 											active={threadCompletionFilter !== "mixed"}
 											onChange={cycleThreadCompletionFilter}
@@ -1394,13 +1367,13 @@ export function AppSidebar() {
 								trigger={
 									<SidebarMenuButton
 										size="lg"
-										tooltip={user?.name || "User"}
+										tooltip={user?.name || tAccount("user")}
 										// Collapsed, the avatar is the button's only visible
 										// content and the name column is hidden — without this
 										// the trigger has no accessible name (the tooltip is
 										// aria-describedby, and the initials chip disappears
 										// the moment the profile picture loads).
-										aria-label={user?.name || "User"}
+										aria-label={user?.name || tAccount("user")}
 										className="h-11 cursor-pointer rounded-lg pl-[5px] pr-2 hover:bg-sidebar-hover data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:h-11! group-data-[collapsible=icon]:w-[38px]! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:pl-[5px]!"
 									>
 										<UserAvatar
@@ -1413,7 +1386,7 @@ export function AppSidebar() {
 										/>
 										<div className="grid flex-1 text-left leading-tight min-w-0 group-data-[collapsible=icon]:hidden">
 											<span className="truncate text-[12.5px] font-semibold text-sidebar-foreground">
-												{user?.name || "User"}
+												{user?.name || tAccount("user")}
 											</span>
 											<span className="truncate text-[10px] text-sidebar-muted-highlight">
 												{user ? userRoleLabel(user) : ""}
@@ -1428,21 +1401,21 @@ export function AppSidebar() {
 								className="max-h-[70dvh] w-(--radix-dropdown-menu-trigger-width) min-w-56 overflow-y-auto overscroll-contain"
 								items={[
 									{
-										label: "Profile",
+										label: tAccount("profile"),
 										icon: <UserRound />,
 										onClick: () => {
 											navigateTo("/settings?tab=profile&section=information");
 										},
 									},
 									{
-										label: "Settings",
+										label: tc("settings"),
 										icon: <Settings />,
 										onClick: () => {
 											navigateTo("/settings");
 										},
 									},
 									{
-										label: "About",
+										label: tAccount("about"),
 										icon: <Info />,
 										onClick: () => {
 											setAboutOpen(true);
@@ -1451,9 +1424,9 @@ export function AppSidebar() {
 									{ separator: true },
 									themeMenuItem,
 									{ separator: true },
-									{ sectionLabel: "Workspace" },
+									{ sectionLabel: tAccount("workspace") },
 									...navItems.map((item) => ({
-										label: item.title,
+										label: tNav(item.titleKey),
 										icon: <item.icon />,
 										active: isNavItemActive(item, pathname),
 										onClick: () => {
@@ -1462,7 +1435,7 @@ export function AppSidebar() {
 									})),
 									{ separator: true },
 									{
-										label: "Log out",
+										label: tAccount("logOut"),
 										icon: <LogOut />,
 										destructive: true,
 										onClick: handleLogout,
@@ -1484,15 +1457,17 @@ export function AppSidebar() {
 			<BulkConfirmDialog
 				open={bulkDeleteOpen}
 				onOpenChange={setBulkDeleteOpen}
-				title="Delete selected conversations?"
-				description="Their messages and run history will be removed permanently. This cannot be undone."
+				title={t("bulkDelete.title")}
+				description={t("bulkDelete.description")}
 				items={selectedThreads.map((thread) => ({
 					id: thread.id,
-					name: thread.firstMessageContent?.trim() || "Untitled conversation",
-					note: thread.agentName ? `Agent: ${thread.agentName}` : undefined,
+					name: thread.firstMessageContent?.trim() || tThread("untitled"),
+					note: thread.agentName
+						? t("bulkDelete.agentNote", { name: thread.agentName })
+						: undefined,
 				}))}
-				confirmLabel="Delete"
-				busyLabel="Deleting…"
+				confirmLabel={tc("delete")}
+				busyLabel={tc("deleting")}
 				onConfirm={async (items) => {
 					const results = await Promise.allSettled(
 						items.map((item) => threadsApi.deleteThread(item.id)),
@@ -1509,7 +1484,10 @@ export function AppSidebar() {
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Delete failed."),
+								message: getApiErrorMessage(
+									result.reason,
+									t("bulkDelete.failed"),
+								),
 							});
 						}
 					});

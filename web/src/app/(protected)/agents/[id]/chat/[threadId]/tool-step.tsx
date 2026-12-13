@@ -15,6 +15,7 @@ import {
   XCircleIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 import { parseToolPayload } from "@langchain/langgraph-sdk/stream";
 import {
   ChainStep,
@@ -89,6 +90,8 @@ export function useDescribeTool(
   >[],
   sandbox?: AgentResourceSandbox,
 ): DescribeTool {
+  const t = useTranslations("chat.tools");
+  const tModes = useTranslations("chat.toolModes");
   const computers = useComputersStore((state) => state.computers);
   const fetchComputers = useComputersStore((state) => state.fetchComputers);
   useEffect(() => {
@@ -118,7 +121,7 @@ export function useDescribeTool(
     return (name: string) => {
       if (isSandboxTool(name)) {
         return {
-          serverName: sandbox?.name ?? "Code execution",
+          serverName: sandbox?.name ?? t("codeExecution"),
           toolName: name,
           icon: sandbox
             ? sandbox.imageRevision
@@ -129,7 +132,7 @@ export function useDescribeTool(
       }
       if (/^(?:web_search|google_search)(?:_\d+)?$/.test(name)) {
         return {
-          serverName: "Web search",
+          serverName: t("webSearch"),
           toolName: "web_search",
           icon: undefined,
           iconKind: "web",
@@ -150,14 +153,14 @@ export function useDescribeTool(
       const server = mcpServers.find((candidate) => candidate.name === serverName);
       if (!server && /^search_mcp_tools(?:_\d+)?$/.test(name)) {
         return {
-          serverName: "Precision",
+          serverName: tModes("precision"),
           toolName: "find_tools",
           icon: "/pwa-icon-192.png",
         };
       }
       if (!server && /^load_mcp_tools(?:_\d+)?$/.test(name)) {
         return {
-          serverName: "Precision",
+          serverName: tModes("precision"),
           toolName: "load_tools",
           icon: "/pwa-icon-192.png",
         };
@@ -172,7 +175,7 @@ export function useDescribeTool(
             : server?.iconUrl,
       };
     };
-  }, [computers, mcpServers, sandbox]);
+  }, [computers, mcpServers, sandbox, t, tModes]);
 }
 
 type ToolStepApproval = {
@@ -207,6 +210,7 @@ export const ToolStep = memo(function ToolStep({
   agent,
   input,
 }: ToolStepProps) {
+  const t = useTranslations("chat.tools");
   const { serverName, serverId, toolName, icon, iconKind } = describe(tc.name);
   const awaiting = state === "awaiting-approval";
   const awaitingInput = state === "awaiting-input";
@@ -248,7 +252,7 @@ export const ToolStep = memo(function ToolStep({
     setAutoApproveComputer(true)
       .catch((err: unknown) => {
         toast.error(
-          getApiErrorMessage(err, "Could not allow all Computer actions."),
+          getApiErrorMessage(err, t("errors.allowAllComputer")),
         );
         approval?.onDecide("approve");
       })
@@ -262,7 +266,7 @@ export const ToolStep = memo(function ToolStep({
     setAllowingAll(true);
     setAgentMcpToolStatus(agent.id, serverId, toolName, "always_allow")
       .catch((err: unknown) => {
-        toast.error(getApiErrorMessage(err, "Could not always allow this tool."));
+        toast.error(getApiErrorMessage(err, t("errors.alwaysAllow")));
       })
       .finally(() => {
         setAllowingAll(false);
@@ -315,25 +319,25 @@ export const ToolStep = memo(function ToolStep({
       {hasDetails && (
         <>
           {tc.args !== undefined && (
-            <StepSection label="Parameters">
+            <StepSection label={t("sections.parameters")}>
               <StepCode value={tc.args} />
             </StepSection>
           )}
           {state === "rejected" ? (
-            <StepSection label="Denied">
-              <StepCode value="Denied by the user, the tool was not executed." />
+            <StepSection label={t("sections.denied")}>
+              <StepCode value={t("deniedDetail")} />
             </StepSection>
           ) : customAnswer != null ? (
-            <StepSection label="Your answer">
+            <StepSection label={t("sections.yourAnswer")}>
               <StepCode value={customAnswer} />
             </StepSection>
           ) : state === "error" ? (
-            <StepSection label="Error" error>
+            <StepSection label={t("sections.error")} error>
               <StepCode value={tc.error} />
             </StepSection>
           ) : (
             tc.output !== undefined && (
-              <StepSection label="Result">
+              <StepSection label={t("sections.result")}>
                 <ToolResult key={tc.resultMessageId ?? tc.id} tc={tc} />
               </StepSection>
             )
@@ -356,14 +360,14 @@ export const ToolStep = memo(function ToolStep({
                 decision="approve"
                 className="bg-foreground text-background transition-opacity hover:opacity-90"
               >
-                Approve
+                {t("approve")}
               </ApprovalButton>
               <ApprovalButton
                 approval={stepApproval}
                 decision="reject"
                 className="border border-input bg-card text-foreground transition-colors hover:border-border-hover"
               >
-                Deny
+                {t("deny")}
               </ApprovalButton>
               <button
                 type="button"
@@ -371,7 +375,7 @@ export const ToolStep = memo(function ToolStep({
                 onClick={() => {
                   setAnswering(true);
                 }}
-                title="Answer in place of the tool, to refine the request"
+                title={t("customAnswerHint")}
                 className={cn(
                   "shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed",
                   stepApproval.decided != null &&
@@ -379,7 +383,7 @@ export const ToolStep = memo(function ToolStep({
                     "opacity-40",
                 )}
               >
-                Custom answer
+                {t("customAnswer")}
               </button>
               {canAlwaysAllow && (
                 <button
@@ -388,10 +392,10 @@ export const ToolStep = memo(function ToolStep({
                     stepApproval.decided != null || stepApproval.disabled
                   }
                   onClick={alwaysAllowTool}
-                  title={`Stop asking before ${humanizeToolName(toolName)} runs for this agent`}
+                  title={t("alwaysAllowHint", { tool: humanizeToolName(toolName) })}
                   className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {allowingAll ? "Allowing…" : "Always allow"}
+                  {allowingAll ? t("allowing") : t("alwaysAllow")}
                 </button>
               )}
               {isComputer && (
@@ -404,14 +408,14 @@ export const ToolStep = memo(function ToolStep({
                     onClick={allowAllComputer}
                     className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    {allowingAll ? "Allowing…" : "Allow all Computer actions"}
+                    {allowingAll ? t("allowing") : t("allowAllComputer")}
                   </button>
                   <Link
                     href="/settings?tab=profile&section=computer"
                     className="ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11.5px] font-medium text-meta transition-colors hover:text-foreground dark:text-panel-dim dark:hover:text-panel-body"
                   >
                     <Settings2 className="size-3" />
-                    Approval settings
+                    {t("approvalSettings")}
                   </Link>
                 </>
               )}
@@ -427,6 +431,7 @@ export const ToolStep = memo(function ToolStep({
 
 /** Brings the thread's browser back into the panel, in the desktop app. */
 const ShowBrowserButton = () => {
+  const t = useTranslations("chat.tools");
   const browser = useBrowserPanel();
   if (!browser.available) return null;
   return (
@@ -436,7 +441,7 @@ const ShowBrowserButton = () => {
       className="mt-1 inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover"
     >
       <AppWindow className="size-3.5" />
-      Show the browser
+      {t("showBrowser")}
     </button>
   );
 };
@@ -451,6 +456,8 @@ const ShowBrowserButton = () => {
 const ToolResult = ({ tc }: { tc: ToolCallView }) => {
   // Keyed by the result message in `ToolStep`, so a different result mounts a
   // fresh instance: no load state leaks from one message to the next.
+  const t = useTranslations("chat.tools");
+  const locale = useLocale();
   const params = useParams<{ threadId?: string }>();
   const threadId = params.threadId;
   const [full, setFull] = useState<{ forMessage: string; output: unknown } | null>(
@@ -484,13 +491,14 @@ const ToolResult = ({ tc }: { tc: ToolCallView }) => {
       .catch((err: unknown) => {
         if (cancelled) return;
         setLoadError(
-          err instanceof Error ? err.message : "Could not load the tool output.",
+          err instanceof Error ? err.message : t("errors.loadOutput"),
         );
       });
     return () => {
       cancelled = true;
     };
-  }, [canLoad, threadId, tc.resultMessageId, loadError, attempt]);
+  }, [canLoad, threadId, tc.resultMessageId, loadError, attempt, t]);
+  const chars = (n: number) => formatChars(n, t, locale);
 
   return (
     <>
@@ -501,14 +509,16 @@ const ToolResult = ({ tc }: { tc: ToolCallView }) => {
             <>
               <Loader2 className="size-3 animate-spin" />
               <span>
-                Loading the full output ({formatChars(tc.truncatedChars ?? 0)})…
+                {t("output.loading", { size: chars(tc.truncatedChars ?? 0) })}
               </span>
             </>
           ) : (
             <>
               <span>
-                Showing the first {formatChars(String(tc.output ?? "").length)} of{" "}
-                {formatChars(tc.truncatedChars ?? 0)}.
+                {t("output.preview", {
+                  shown: chars(String(tc.output ?? "").length),
+                  total: chars(tc.truncatedChars ?? 0),
+                })}
               </span>
               {loadError && <span className="text-destructive">{loadError}</span>}
               {canLoad && (
@@ -520,7 +530,7 @@ const ToolResult = ({ tc }: { tc: ToolCallView }) => {
                   }}
                   className="cursor-pointer font-semibold text-brand underline-offset-2 hover:underline dark:text-panel-terminal"
                 >
-                  Retry
+                  {t("output.retry")}
                 </button>
               )}
             </>
@@ -531,12 +541,23 @@ const ToolResult = ({ tc }: { tc: ToolCallView }) => {
   );
 };
 
-const formatChars = (n: number): string =>
+const formatChars = (
+  n: number,
+  t: ReturnType<typeof useTranslations<"chat.tools">>,
+  locale: string,
+): string =>
   n >= 1_000_000
-    ? `${(n / 1_000_000).toFixed(1)} M chars`
+    ? t("output.millionChars", {
+        value: new Intl.NumberFormat(locale, {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+        }).format(n / 1_000_000),
+      })
     : n >= 1_000
-      ? `${Math.round(n / 1_000)} K chars`
-      : `${n} chars`;
+      ? t("output.thousandChars", {
+          value: new Intl.NumberFormat(locale).format(Math.round(n / 1_000)),
+        })
+      : t("output.chars", { count: n });
 
 /** The user's reply in place of the tool: it does not run, and the agent
  *  goes on with this answer instead. */
@@ -549,6 +570,8 @@ const CustomAnswerForm = ({
   onCancel: () => void;
   onSubmit: (message: string) => void;
 }) => {
+  const t = useTranslations("chat.tools");
+  const tc = useTranslations("common");
   const [message, setMessage] = useState("");
   const trimmed = message.trim();
   const submit = () => {
@@ -579,7 +602,7 @@ const CustomAnswerForm = ({
             submit();
           }
         }}
-        placeholder="Tell the agent what to do instead, or how to refine this call"
+        placeholder={t("customAnswerPlaceholder")}
         className="min-h-16 rounded-[7px] text-[13px] md:text-[13px]"
       />
       <div className="flex flex-wrap items-center gap-2">
@@ -588,7 +611,7 @@ const CustomAnswerForm = ({
           disabled={disabled || !trimmed}
           className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-4 py-1.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Send answer
+          {t("sendAnswer")}
         </button>
         <button
           type="button"
@@ -596,7 +619,7 @@ const CustomAnswerForm = ({
           onClick={onCancel}
           className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Cancel
+          {tc("cancel")}
         </button>
       </div>
     </form>

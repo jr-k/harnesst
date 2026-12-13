@@ -1,0 +1,55 @@
+{
+	"metaTitle": "บทสนทนาที่แชร์",
+	"unavailableTitle": "บทสนทนาไม่พร้อมใช้งาน",
+	"unavailableDescription": "ลิงก์นี้ไม่ถูกต้องหรือการเผยแพร่ถูกนำออกแล้ว",
+	"published": "เผยแพร่เมื่อ {date}",
+	"memoriesOn": "เปิดความจำ",
+	"memoriesOff": "ปิดความจำ",
+	"activitySummary": "{messages, plural, other {# ข้อความ}} และ{tools, plural, other {การเรียกเครื่องมือ # ครั้ง}}",
+	"messageCount": "{count, plural, other {# ข้อความ}}",
+	"callCount": "/ {count, plural, other {# ครั้ง}}",
+	"readOnly": "อ่านอย่างเดียว",
+	"reasoning": "การให้เหตุผล",
+	"promptSent": "ส่งพรอมต์เมื่อ: {date}",
+	"responseTime": "เวลาตอบกลับ: {duration}",
+	"codeExecution": "การรันโค้ด",
+	"webSearch": "การค้นหาเว็บ",
+	"imageUnavailable": "รูปภาพที่แชร์นี้ไม่พร้อมใช้งาน",
+	"downloadFile": "ดาวน์โหลด {filename}",
+	"fileSizeUnavailable": "{size} / ไม่พร้อมใช้งาน",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "เสร็จสิ้น",
+		"failed": "ล้มเหลว",
+		"incomplete": "ไม่สมบูรณ์",
+		"truncated": "กำลังแสดงตัวอย่าง ผลลัพธ์ต้นฉบับมี{count, plural, other { # อักขระ}}"
+	},
+	"activity": {
+		"title": "กิจกรรมของบทสนทนา",
+		"yourMessages": "ข้อความของคุณ",
+		"assistantMessages": "ข้อความของผู้ช่วย",
+		"completedToolCalls": "การเรียกเครื่องมือที่เสร็จสิ้น",
+		"failedToolCalls": "การเรียกเครื่องมือที่ล้มเหลว",
+		"incompleteToolCalls": "การเรียกเครื่องมือที่ไม่สมบูรณ์",
+		"explanation": "การเรียกเครื่องมือคือการดำเนินการหนึ่งครั้งที่ร้องขอจากเซิร์ฟเวอร์ MCP หรือแซนด์บ็อกซ์"
+	},
+	"cost": {
+		"unavailable": "ไม่มีข้อมูลค่าใช้จ่าย",
+		"details": "รายละเอียดค่าใช้จ่าย",
+		"modelCalls": "การเรียกโมเดล",
+		"tokens": "โทเค็น",
+		"cost": "ค่าใช้จ่าย",
+		"total": "รวม",
+		"knownSubtotal": "ยอดรวมย่อยที่ทราบ",
+		"input": "อินพุต",
+		"cachedInput": "อินพุตจากแคช",
+		"cacheWrite": "การเขียนแคช",
+		"output": "เอาต์พุต",
+		"incompleteSubtotal": "{unpriced} จาก{total, plural, other {การเรียกโมเดล # ครั้ง}}ไม่มีราคาหรือข้อมูลการใช้งาน ยอดรวมย่อยนี้ครอบคลุมเฉพาะการเรียกที่มีราคาเท่านั้น",
+		"incompleteTotal": "{unpriced} จาก{total, plural, other {การเรียกโมเดล # ครั้ง}}ไม่มีราคาหรือข้อมูลการใช้งานที่เก็บไว้"
+	}
+}

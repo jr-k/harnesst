@@ -34,6 +34,7 @@ import {
 	Trash2,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { nanoid } from "nanoid";
 import { toast } from "sonner";
 
@@ -142,12 +143,12 @@ function parseFilters(raw: string | null): ContextFilters {
 	}
 }
 
-const KIND_FILTERS: { value: KindFilter; label: string; icon: ReactNode }[] = [
-	{ value: "all", label: "All files", icon: <Files /> },
-	{ value: "markdown", label: "Markdown files", icon: <FileText /> },
-	{ value: "todo", label: "Todo lists", icon: <ListChecks /> },
-	{ value: "table", label: "Tables", icon: <Sheet /> },
-];
+const KIND_FILTERS = [
+	{ value: "all", labelKey: "all", icon: <Files /> },
+	{ value: "markdown", labelKey: "markdown", icon: <FileText /> },
+	{ value: "todo", labelKey: "todo", icon: <ListChecks /> },
+	{ value: "table", labelKey: "table", icon: <Sheet /> },
+] as const satisfies readonly { value: KindFilter; labelKey: string; icon: ReactNode }[];
 
 const EMPTY_TABLE: ProjectTable = { columns: [], rows: [] };
 
@@ -241,6 +242,7 @@ export function ContextTreeView({
 	/** Opens a closed folder hovered for a moment during a drag. */
 	onExpand?: (path: string) => void;
 }) {
+	const t = useTranslations("projects.context.tree");
 	const indent = (depth: number) => ({ paddingLeft: `${depth * 12 + 4}px` });
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
 		useFolderColorPicker<string>();
@@ -434,7 +436,7 @@ export function ContextTreeView({
 								trigger={
 									<button
 										type="button"
-										aria-label={`More options for ${folder.name}`}
+										aria-label={t("moreOptions", { name: folder.name })}
 										className={menuButtonClass}
 									>
 										<MoreHorizontal className="size-3.5" />
@@ -442,28 +444,28 @@ export function ContextTreeView({
 								}
 								items={[
 									{
-										label: "New file",
+										label: t("newFile"),
 										icon: <FilePlus2 />,
 										onClick: () => {
 											onNewFile("markdown", folder.path);
 										},
 									},
 									{
-										label: "New todo list",
+										label: t("newTodoList"),
 										icon: <ListPlus />,
 										onClick: () => {
 											onNewFile("todo", folder.path);
 										},
 									},
 									{
-										label: "New table",
+										label: t("newTable"),
 										icon: <Sheet />,
 										onClick: () => {
 											onNewFile("table", folder.path);
 										},
 									},
 									{
-										label: "New subfolder",
+										label: t("newSubfolder"),
 										icon: <FolderPlus />,
 										onClick: () => {
 											onNewFolder(folder.path);
@@ -471,21 +473,21 @@ export function ContextTreeView({
 									},
 									{ separator: true },
 									{
-										label: "Rename or move",
+										label: t("renameOrMove"),
 										icon: <FolderInput />,
 										onClick: () => {
 											onMoveFolder(folder);
 										},
 									},
 									{
-										label: "Change color",
+										label: t("changeColor"),
 										icon: <Palette />,
 										onClick: () => {
 											request(folder.path);
 										},
 									},
 									{
-										label: "Delete folder",
+										label: t("deleteFolder"),
 										icon: <Trash2 />,
 										destructive: true,
 										onClick: () => {
@@ -577,7 +579,7 @@ export function ContextTreeView({
 				intoFolder === "" && dropTargetClass,
 			)}
 		>
-			<ul role="tree" aria-label="Context files" className="space-y-px">
+			<ul role="tree" aria-label={t("label")} className="space-y-px">
 				{renderChildren(root, 0)}
 			</ul>
 		</div>
@@ -595,6 +597,9 @@ export function ContextPanel({
 	requestedFileId?: string | null;
 	onDirtyChange: (dirty: boolean) => void;
 }) {
+	const t = useTranslations("projects.context");
+	const tk = useTranslations("projects.kinds");
+	const tc = useTranslations("common");
 	const confirm = useConfirmDialog();
 	const getFile = useProjectsStore((state) => state.getContextFile);
 	const createFile = useProjectsStore((state) => state.createContextFile);
@@ -867,7 +872,7 @@ export function ContextPanel({
 			.catch((error: unknown) => {
 				if (!cancelled) {
 					toast.error(
-						getApiErrorMessage(error, "The context file could not be loaded."),
+						getApiErrorMessage(error, t("loadFailed")),
 					);
 				}
 			})
@@ -877,7 +882,7 @@ export function ContextPanel({
 		return () => {
 			cancelled = true;
 		};
-	}, [getFile, selectedId]);
+	}, [getFile, selectedId, t]);
 
 	const reveal = (folder: string) => {
 		if (!folder) return;
@@ -893,10 +898,10 @@ export function ContextPanel({
 	const confirmDiscard = async () =>
 		!dirty ||
 		confirm({
-			title: "Discard context file changes?",
-			description: "Your unsaved changes to this context file will be lost.",
-			confirmLabel: "Discard changes",
-			cancelLabel: "Keep editing",
+			title: t("discardConfirm.title"),
+			description: t("discardConfirm.description"),
+			confirmLabel: t("discardConfirm.confirm"),
+			cancelLabel: t("discardConfirm.cancel"),
 			destructive: true,
 		});
 
@@ -997,17 +1002,11 @@ export function ContextPanel({
 			setDraftTable(EMPTY_TABLE);
 			if (!loaded) setMode("preview");
 			reveal(dirname(file.path));
-			toast.success(loaded ? "Context file saved." : "Context file created.");
+			toast.success(loaded ? t("saved") : t("created"));
 		} catch (error) {
 			const apiError = toApiError(error);
-			if (
-				loaded &&
-				apiError.status === 409 &&
-				apiError.detail?.includes("changed since you opened it")
-			) {
-				toast.error(
-					"This file changed elsewhere. Your draft is preserved until you choose what to do.",
-				);
+			if (loaded && apiError.code === "stale_revision") {
+				toast.error(t("saveConflict"));
 				try {
 					const fresh = await getFile(loaded.id);
 					setRemoteState({ kind: "changed", file: fresh });
@@ -1016,12 +1015,12 @@ export function ContextPanel({
 					if (toApiError(loadError).status === 404) {
 						setRemoteState({ kind: "deleted" });
 					} else {
-						toast.error("The latest context file could not be loaded.");
+						toast.error(t("reloadFailed"));
 					}
 				}
 			} else {
 				toast.error(
-					getApiErrorMessage(error, "The context file could not be saved."),
+					getApiErrorMessage(error, t("saveFailed")),
 				);
 			}
 		} finally {
@@ -1032,9 +1031,9 @@ export function ContextPanel({
 	const remove = async () => {
 		if (!loaded || !detail.canManage || saving) return;
 		const accepted = await confirm({
-			title: `Delete ${loaded.path}?`,
-			description: "This context file will be removed permanently.",
-			confirmLabel: "Delete file",
+			title: t("deleteFileConfirm.title", { path: loaded.path }),
+			description: t("deleteFileConfirm.description"),
+			confirmLabel: t("deleteFile"),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1050,12 +1049,10 @@ export function ContextPanel({
 				setPath("");
 				setContent("");
 			}
-			toast.success("Context file deleted.");
+			toast.success(t("deleted"));
 		} catch (error) {
 			if (toApiError(error).status === 409) {
-				toast.error(
-					"This file changed elsewhere. Review the latest version before deleting it.",
-				);
+				toast.error(t("deleteConflict"));
 				try {
 					const fresh = await getFile(loaded.id);
 					setRemoteState({ kind: "changed", file: fresh });
@@ -1067,7 +1064,7 @@ export function ContextPanel({
 				}
 			} else {
 				toast.error(
-					getApiErrorMessage(error, "The context file could not be deleted."),
+					getApiErrorMessage(error, t("deleteFailed")),
 				);
 			}
 		} finally {
@@ -1127,7 +1124,7 @@ export function ContextPanel({
 				},
 			],
 			(fileId) => addTodoItem(fileId, { text }),
-			"The todo could not be added.",
+			t("todoErrors.add"),
 		);
 	};
 
@@ -1151,7 +1148,7 @@ export function ContextPanel({
 					entry.id === item.id ? { ...entry, ...patch } : entry,
 				),
 			(fileId) => updateTodoItem(fileId, item.id, { status }),
-			"The todo could not be updated.",
+			t("todoErrors.update"),
 		);
 	};
 
@@ -1170,7 +1167,7 @@ export function ContextPanel({
 					entry.id === item.id ? { ...entry, comment } : entry,
 				),
 			(fileId) => updateTodoItem(fileId, item.id, { comment }),
-			"The comment could not be saved.",
+			t("todoErrors.comment"),
 		);
 	};
 
@@ -1182,7 +1179,7 @@ export function ContextPanel({
 		void changeTodos(
 			(items) => moveBefore(items, item.id, beforeId),
 			(fileId) => moveTodoItem(fileId, item.id, { beforeId }),
-			"The todo could not be moved.",
+			t("todoErrors.move"),
 		);
 	};
 
@@ -1197,7 +1194,7 @@ export function ContextPanel({
 			(items) =>
 				items.map((entry) => (entry.id === item.id ? { ...entry, text } : entry)),
 			(fileId) => updateTodoItem(fileId, item.id, { text }),
-			"The todo could not be updated.",
+			t("todoErrors.update"),
 		);
 	};
 
@@ -1209,7 +1206,7 @@ export function ContextPanel({
 		void changeTodos(
 			(items) => items.filter((entry) => entry.id !== item.id),
 			(fileId) => deleteTodoItem(fileId, item.id),
-			"The todo could not be deleted.",
+			t("todoErrors.delete"),
 		);
 	};
 
@@ -1224,7 +1221,7 @@ export function ContextPanel({
 			toast.error(
 				error instanceof TableError && error.message
 					? error.message
-					: "The table could not be updated.",
+					: t("tableUpdateFailed"),
 			);
 			return;
 		}
@@ -1243,7 +1240,7 @@ export function ContextPanel({
 			try {
 				settled = await applyTableOps(fileId, operations);
 			} catch (error) {
-				toast.error(getApiErrorMessage(error, "The table could not be updated."));
+				toast.error(getApiErrorMessage(error, t("tableUpdateFailed")));
 				try {
 					settled = await getFile(fileId);
 				} catch {
@@ -1266,18 +1263,20 @@ export function ContextPanel({
 
 	const removeFolder = async (folder: ContextTreeFolder) => {
 		const count = countContextFolder(folder);
-		const parts = [
-			count.files > 0 && `${count.files} file${count.files === 1 ? "" : "s"}`,
-			count.folders > 0 &&
-				`${count.folders} subfolder${count.folders === 1 ? "" : "s"}`,
-		].filter(Boolean);
 		const accepted = await confirm({
-			title: `Delete ${folder.name}?`,
+			title: t("deleteFolderConfirm.title", { name: folder.name }),
 			description:
-				parts.length > 0
-					? `This permanently deletes ${parts.join(" and ")} inside it. This cannot be undone.`
-					: "This empty folder will be removed.",
-			confirmLabel: "Delete folder",
+				count.files > 0 && count.folders > 0
+					? t("deleteFolderConfirm.filesAndFolders", {
+							files: count.files,
+							folders: count.folders,
+						})
+					: count.files > 0
+						? t("deleteFolderConfirm.files", { files: count.files })
+						: count.folders > 0
+							? t("deleteFolderConfirm.folders", { folders: count.folders })
+							: t("deleteFolderConfirm.empty"),
+			confirmLabel: t("tree.deleteFolder"),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1287,10 +1286,10 @@ export function ContextPanel({
 		try {
 			await deleteFolder(detail.id, folder.path);
 			if (holdsSelection) resetToFirst();
-			toast.success(`${folder.name} was deleted.`);
+			toast.success(t("folderDeleted", { name: folder.name }));
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The folder could not be deleted."),
+				getApiErrorMessage(error, t("folderDeleteFailed")),
 			);
 		}
 	};
@@ -1301,7 +1300,7 @@ export function ContextPanel({
 		const moves = dirname(from) !== parent;
 		const to = moves ? movedPath(item, parent) : from;
 		if (moves && dirty && loaded !== null && isWithin(loaded.path, from)) {
-			toast.error("Save or discard your changes before moving this file.");
+			toast.error(t("saveBeforeMove"));
 			return;
 		}
 		// Read before the move, which refreshes the tree.
@@ -1360,8 +1359,8 @@ export function ContextPanel({
 				getApiErrorMessage(
 					error,
 					item.kind === "file"
-						? "The file could not be moved."
-						: "The folder could not be moved.",
+						? t("fileMoveFailed")
+						: t("folderMoveFailed"),
 				),
 			);
 		}
@@ -1386,7 +1385,7 @@ export function ContextPanel({
 			}
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The project context could not be refreshed."),
+				getApiErrorMessage(error, t("refreshFailed")),
 			);
 		} finally {
 			setRefreshing(false);
@@ -1428,8 +1427,8 @@ export function ContextPanel({
 			{folderPaths.length > 0 && (
 				<button
 					type="button"
-					aria-label={anyFolderOpen ? "Collapse all folders" : "Expand all folders"}
-					title={anyFolderOpen ? "Collapse all" : "Expand all"}
+					aria-label={anyFolderOpen ? t("collapseAllFolders") : t("expandAllFolders")}
+					title={anyFolderOpen ? t("collapseAll") : t("expandAll")}
 					onClick={() => {
 						setShownCollapsed(anyFolderOpen ? new Set(folderPaths) : new Set());
 					}}
@@ -1444,8 +1443,8 @@ export function ContextPanel({
 			)}
 			<button
 				type="button"
-				aria-label="Refresh context"
-				title="Refresh context"
+				aria-label={t("refresh")}
+				title={t("refresh")}
 				disabled={refreshing}
 				onClick={() => {
 					void refresh();
@@ -1460,7 +1459,7 @@ export function ContextPanel({
 					trigger={
 						<button
 							type="button"
-							aria-label="New context item"
+							aria-label={t("newItem")}
 							className={menuButtonClass}
 						>
 							<Plus className="size-3.5" />
@@ -1468,7 +1467,7 @@ export function ContextPanel({
 					}
 					items={[
 						{
-							label: "New file",
+							label: t("tree.newFile"),
 							icon: <FilePlus2 />,
 							onClick: () => {
 								closeFiles();
@@ -1476,7 +1475,7 @@ export function ContextPanel({
 							},
 						},
 						{
-							label: "New todo list",
+							label: t("tree.newTodoList"),
 							icon: <ListPlus />,
 							onClick: () => {
 								closeFiles();
@@ -1484,7 +1483,7 @@ export function ContextPanel({
 							},
 						},
 						{
-							label: "New table",
+							label: t("tree.newTable"),
 							icon: <Sheet />,
 							onClick: () => {
 								closeFiles();
@@ -1492,7 +1491,7 @@ export function ContextPanel({
 							},
 						},
 						{
-							label: "New folder",
+							label: t("newFolder"),
 							icon: <FolderPlus />,
 							onClick: () => {
 								closeFiles();
@@ -1514,7 +1513,7 @@ export function ContextPanel({
 			className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-input bg-card px-3 text-[12.5px] font-medium text-foreground shadow-raised transition-colors hover:border-border-hover lg:hidden dark:border-white/10 dark:bg-white/[0.05]"
 		>
 			<ListTree className="size-3.5 text-meta" />
-			Files
+			{t("files")}
 		</button>
 	);
 
@@ -1534,14 +1533,14 @@ export function ContextPanel({
 							updateFilters({ query: "" });
 						}
 					}}
-					placeholder="Search files"
-					aria-label="Search context files"
+					placeholder={t("searchPlaceholder")}
+					aria-label={t("searchLabel")}
 					className="h-7 w-full rounded-[7px] border border-input bg-card pr-6 pl-7 text-[12px] text-foreground outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05]"
 				/>
 				{filters.query && (
 					<button
 						type="button"
-						aria-label="Clear search"
+						aria-label={t("clearSearch")}
 						onClick={() => {
 							updateFilters({ query: "" });
 						}}
@@ -1555,8 +1554,10 @@ export function ContextPanel({
 				trigger={
 					<button
 						type="button"
-						aria-label={`Filter by type: ${activeKind?.label ?? "All files"}`}
-						title={`Showing ${(activeKind?.label ?? "All files").toLocaleLowerCase()}`}
+						aria-label={t("filterByType", {
+							kind: t(`kindFilters.${activeKind?.labelKey ?? "all"}`),
+						})}
+						title={t("showing", { kind: filters.kind })}
 						className={cn(
 							menuButtonClass,
 							"size-7",
@@ -1568,9 +1569,9 @@ export function ContextPanel({
 					</button>
 				}
 				items={[
-					{ sectionLabel: "Show" },
+					{ sectionLabel: t("show") },
 					...KIND_FILTERS.map((item) => ({
-						label: item.label,
+						label: t(`kindFilters.${item.labelKey}`),
 						icon: item.icon,
 						active: filters.kind === item.value,
 						onClick: () => {
@@ -1584,11 +1585,11 @@ export function ContextPanel({
 
 	const filesTree = isEmpty ? (
 		<p className="px-2 py-5 text-center text-[11px] text-meta">
-			No context files
+			{t("noFiles")}
 		</p>
 	) : filtering && tree.files.length === 0 && tree.folders.length === 0 ? (
 		<div className="flex flex-col items-center gap-2 px-2 py-5 text-center">
-			<p className="text-[11px] text-meta">No matching files</p>
+			<p className="text-[11px] text-meta">{t("noMatch")}</p>
 			<button
 				type="button"
 				onClick={() => {
@@ -1596,7 +1597,7 @@ export function ContextPanel({
 				}}
 				className="cursor-pointer whitespace-nowrap rounded-[6px] border border-input bg-card px-2.5 py-1 text-[11.5px] font-medium text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.05]"
 			>
-				Clear filters
+				{t("clearFilters")}
 			</button>
 		</div>
 	) : (
@@ -1640,7 +1641,7 @@ export function ContextPanel({
 			}}
 			onColorFolder={(folder, color) => {
 				setFolderColor(detail.id, folder.path, color).catch((error: unknown) => {
-					toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+					toast.error(getApiErrorMessage(error, t("folderColorFailed")));
 				});
 			}}
 			onDrop={(item, drop) => {
@@ -1659,17 +1660,17 @@ export function ContextPanel({
 
 	const shownTable = loaded ? (loaded.table ?? EMPTY_TABLE) : draftTable;
 	const fileMeta = [
-		kind === "todo" ? "Todo list" : kind === "table" ? "Table" : "Markdown",
+		tk(kind),
 		...(kind === "markdown"
 			? [formatBytes(new TextEncoder().encode(content).length)]
 			: []),
 		...(kind === "table"
 			? [
-					`${shownTable.rows.length} row${shownTable.rows.length === 1 ? "" : "s"}`,
-					`${shownTable.columns.length} column${shownTable.columns.length === 1 ? "" : "s"}`,
+					t("rowCount", { count: shownTable.rows.length }),
+					t("columnCount", { count: shownTable.columns.length }),
 				]
 			: []),
-		...(loaded ? [`revision ${loaded.revision}`] : []),
+		...(loaded ? [t("revision", { revision: loaded.revision })] : []),
 	].join(" / ");
 	const actions =
 		detail.canManage &&
@@ -1679,7 +1680,7 @@ export function ContextPanel({
 				dirty={dirty}
 				saving={saving}
 				disabled={!path.trim() || !path.trim().endsWith(".md")}
-				saveLabel={loaded ? "Save" : "Create"}
+				saveLabel={loaded ? tc("save") : tc("create")}
 				hint={fileMeta}
 				className={cn(
 					kind !== "markdown" &&
@@ -1732,7 +1733,7 @@ export function ContextPanel({
 				>
 					<div className="flex h-11 shrink-0 items-center justify-between gap-2 pr-2.5 pl-4">
 						<span className="text-[12px] font-medium text-meta dark:text-panel-dim">
-							Files
+							{t("files")}
 						</span>
 						{filesActions}
 					</div>
@@ -1742,7 +1743,7 @@ export function ContextPanel({
 					</div>
 					<div
 						role="separator"
-						aria-label="Resize context files"
+						aria-label={t("resize")}
 						aria-orientation="vertical"
 						aria-valuemin={SIDEBAR_MIN_WIDTH}
 						aria-valuemax={Math.max(sidebarMaxWidth, sidebarWidth)}
@@ -1805,8 +1806,8 @@ export function ContextPanel({
 								<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
 								<p className="text-[11px] leading-4 text-warning">
 									{remoteState.kind === "changed"
-										? "This file changed elsewhere. Your draft is preserved."
-										: "This file was deleted elsewhere. Your draft is preserved."}
+										? t("remoteChanged")
+										: t("remoteDeleted")}
 								</p>
 							</div>
 							<div className="mt-2 flex flex-wrap items-center gap-3">
@@ -1821,7 +1822,7 @@ export function ContextPanel({
 										}}
 										className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
 									>
-										Discard draft and reload
+										{t("discardAndReload")}
 									</button>
 								) : (
 									<>
@@ -1830,7 +1831,7 @@ export function ContextPanel({
 											onClick={resetToFirst}
 											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
 										>
-											Discard draft
+											{t("discardDraft")}
 										</button>
 										<button
 											type="button"
@@ -1861,7 +1862,7 @@ export function ContextPanel({
 											}}
 											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
 										>
-											Keep as a new file
+											{t("keepAsNew")}
 										</button>
 									</>
 								)}
@@ -1881,8 +1882,8 @@ export function ContextPanel({
 									onChange={(event) => {
 										setPath(event.target.value);
 									}}
-									aria-label="Context file path"
-									placeholder="folder/context.md"
+									aria-label={t("pathLabel")}
+									placeholder={t("pathPlaceholder")}
 									className={cn(
 										fieldClass,
 										"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
@@ -1898,7 +1899,7 @@ export function ContextPanel({
 								{loaded && detail.canManage && (
 									<button
 										type="button"
-										aria-label={`Delete ${loaded.path}`}
+										aria-label={t("deleteFileConfirm.title", { path: loaded.path })}
 										onClick={() => {
 											void remove();
 										}}
@@ -1942,7 +1943,7 @@ export function ContextPanel({
 									<MarkdownPreview
 										content={content}
 										canManage={detail.canManage}
-										emptyLabel="This file is empty."
+										emptyLabel={t("emptyFile")}
 										onEdit={() => {
 											setMode("edit");
 										}}
@@ -1955,8 +1956,8 @@ export function ContextPanel({
 										onChange={(event) => {
 											setContent(event.target.value);
 										}}
-										aria-label="Context file content"
-										placeholder="# Project context"
+										aria-label={t("contentLabel")}
+										placeholder={t("contentPlaceholder")}
 										className={cn(
 											editorFieldClass,
 											"min-h-[250px] flex-1 px-5 py-4",
@@ -1970,11 +1971,10 @@ export function ContextPanel({
 						<div className="flex flex-1 flex-col items-center justify-center text-center">
 							<FileText className="size-7 text-faint" />
 							<p className="mt-3 text-[12.5px] font-semibold text-foreground">
-								{isEmpty ? "No context yet" : "Select a context file"}
+								{isEmpty ? t("emptyTitle") : t("selectTitle")}
 							</p>
 							<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
-								Markdown files, todo lists and tables give the agent durable
-								project knowledge.
+								{t("emptyDescription")}
 							</p>
 							{!isEmpty && <div className="mt-4">{filesButton}</div>}
 							{detail.canManage && isEmpty && (
@@ -1987,7 +1987,7 @@ export function ContextPanel({
 										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
 									>
 										<FilePlus2 className="size-3.5" />
-										New file
+										{t("tree.newFile")}
 									</button>
 									<button
 										type="button"
@@ -1997,7 +1997,7 @@ export function ContextPanel({
 										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
 									>
 										<ListPlus className="size-3.5" />
-										New todo list
+										{t("tree.newTodoList")}
 									</button>
 									<button
 										type="button"
@@ -2007,7 +2007,7 @@ export function ContextPanel({
 										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
 									>
 										<Sheet className="size-3.5" />
-										New table
+										{t("tree.newTable")}
 									</button>
 								</div>
 							)}
@@ -2020,8 +2020,8 @@ export function ContextPanel({
 				onOpenChange={setFilesOpen}
 				below="lg"
 				active={active}
-				title="Context files"
-				description="Markdown files, todo lists and tables shared with the agent."
+				title={t("tree.label")}
+				description={t("drawerDescription")}
 				actions={filesActions}
 			>
 				{filterBar}
@@ -2047,7 +2047,7 @@ export function ContextPanel({
 					overlayClassName="bg-black/20"
 					className="w-full gap-0 p-0 sm:max-w-[min(640px,90vw)] [&>button:last-child]:hidden"
 				>
-					<SidePanelTitle className="sr-only">Context file</SidePanelTitle>
+					<SidePanelTitle className="sr-only">{t("contextFile")}</SidePanelTitle>
 					{peek && (
 						<ContextFileViewer
 							projectId={detail.id}

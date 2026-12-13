@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import ResourceInUseDialog from "@/components/resource-in-use-dialog";
 import type { BoundAgent } from "@/types/agents";
 
@@ -18,14 +19,15 @@ export default function SkillInUseDialog({
 	agents,
 	onConfirm,
 }: SkillInUseDialogProps) {
+	const t = useTranslations("skills.inUse");
 	return (
 		<ResourceInUseDialog
 			open={open}
 			onOpenChange={onOpenChange}
-			resourceLabel="Skill"
+			resourceLabel={t("resource")}
 			resourceName={skillName}
 			agents={agents}
-			consequence="access to this procedure"
+			consequence={t("consequence")}
 			onConfirm={onConfirm}
 		/>
 	);

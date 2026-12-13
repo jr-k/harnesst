@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "L’icône de l’agent n’a pas pu être générée."
+	},
+	"apiErrors": {
+		"network": "Erreur réseau",
+		"requestFailed": "La requête a échoué (statut {status})"
+	},
+	"artifacts": {
+		"attachFailed": "Impossible de joindre {filename}.",
+		"attachFailedWithDetail": "Impossible de joindre {filename} : {detail}",
+		"gone": "Ce fichier n’est plus disponible.",
+		"imageFailed": "Impossible de charger cette image.",
+		"imageForbidden": "Vous n’avez pas accès à cette image.",
+		"listFailed": "Impossible de charger les fichiers de la conversation.",
+		"saveFailed": "Impossible d’enregistrer vos modifications.",
+		"unavailable": "Ce fichier est indisponible pour le moment. Réessayez dans un instant."
+	},
+	"attachments": {
+		"textTooLarge": "« {filename} » est trop volumineux pour être envoyé en texte : les fichiers texte joints peuvent contenir au maximum {max, number} caractères par message. Les fichiers plus volumineux nécessitent un agent avec une sandbox.",
+		"tooManyFiles": "Un message peut contenir au maximum {max, plural, one {# fichier} other {# fichiers}}."
+	},
+	"lastRun": {
+		"failed": "La dernière exécution a échoué.",
+		"timeout": "La dernière exécution a dépassé la limite de temps."
+	},
+	"projectDnd": {
+		"conversation": "Conversation"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Le modèle de cette conversation n’est plus disponible dans cet espace de travail.",
+		"sandboxUnavailable": "La sandbox de cet agent n’est pas disponible pour le moment.",
+		"staleInterrupt": "Cette approbation a déjà été traitée ailleurs."
+	},
+	"reasoningEffort": {
+		"high": "Élevé",
+		"low": "Faible",
+		"max": "Max",
+		"medium": "Moyen",
+		"minimal": "Minimal",
+		"none": "Désactivé",
+		"xhigh": "Très élevé"
+	},
+	"roles": {
+		"admin": "Admin",
+		"editor": "Éditeur",
+		"member": "Membre",
+		"owner": "Propriétaire"
+	},
+	"runErrors": {
+		"accessDenied": "Ce modèle n’est pas accessible",
+		"apiKeyRejected": "Le fournisseur de modèles a refusé la clé API",
+		"contextWindowExceeded": "Cette conversation est trop longue pour le modèle",
+		"notFound": "Ce modèle n’est plus disponible",
+		"overloaded": "Le fournisseur de modèles est surchargé",
+		"providerError": "Le fournisseur de modèles n’a pas pu répondre",
+		"rateLimited": "Le fournisseur de modèles limite les requêtes",
+		"unknown": "Une erreur s’est produite.",
+		"unreachable": "Le fournisseur de modèles est injoignable"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Ce fichier partagé est indisponible.",
+		"unavailable": "Cette conversation partagée est indisponible."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Impossible de charger le résultat de l’outil ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Conversation sans titre"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Image.{extension}",
+		"refusal": "Le modèle a refusé de répondre à cette demande.",
+		"toolExecutionFailed": "L’exécution de l’outil a échoué"
+	}
+}

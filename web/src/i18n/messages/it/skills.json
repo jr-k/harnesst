@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "spazio di lavoro",
+		"skills": "skill",
+		"new": "nuova"
+	},
+	"delete": {
+		"title": "Eliminare questa skill?",
+		"confirm": "Elimina skill",
+		"error": "Impossibile eliminare la skill.",
+		"retryError": "Impossibile eliminare la skill. Riprova."
+	},
+	"forbidden": {
+		"title": "Privilegi insufficienti",
+		"message": "Solo un editor può aggiungere una skill alla libreria. Puoi usare tutte quelle già presenti."
+	},
+	"validation": {
+		"nameRequired": "Il nome è obbligatorio",
+		"tooLong": "Massimo {max} caratteri",
+		"nameFormat": "Solo lettere minuscole, cifre e trattini singoli (es. web-research)",
+		"descriptionRequired": "La descrizione è obbligatoria",
+		"instructionsRequired": "Le istruzioni sono obbligatorie"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "proprio ora",
+		"minutes": "{count} min fa",
+		"hours": "{count} h fa",
+		"days": "{count} g fa"
+	},
+	"page": {
+		"title": "Skill",
+		"introLibrary": "Procedure che puoi assegnare a qualsiasi agente dello spazio di lavoro: un SKILL.md che dice quando usarla e cosa fare. Le skill con script e riferimenti provengono da un repository connesso.",
+		"introSources": "I repository da cui lo spazio di lavoro sincronizza le skill. Ogni sincronizzazione le aggiorna.",
+		"searchPlaceholder": "Cerca skill…",
+		"loadError": "Impossibile caricare le skill.",
+		"loadSourcesError": "Impossibile caricare le origini delle skill.",
+		"tabs": {
+			"library": "Libreria",
+			"sources": "Origini"
+		},
+		"connectRepository": "Connetti repository",
+		"newSkill": "Nuova skill",
+		"noSources": {
+			"title": "Nessun repository connesso",
+			"description": "Tieni le skill dell’azienda in un unico repository git, pubblico o privato, revisionate e versionate lì. Connettilo e ogni <mono>{path}</mono> diventa disponibile nella libreria, fissato al suo contenuto; una sincronizzazione porta le modifiche dall’origine.",
+			"adminHint": "Un amministratore dello spazio di lavoro può connetterne uno."
+		},
+		"empty": {
+			"title": "La tua libreria è vuota",
+			"description": "Una skill è un SKILL.md (il nome, quando usarla, i passaggi) che puoi assegnare a qualsiasi agente dello spazio di lavoro. Scrivine una qui oppure connetti un repository per importare skill con script e riferimenti, revisionate e versionate lì; queste richiedono un agente che esegue codice.",
+			"editorHint": "Un editor può aggiungerne una. Ogni skill della libreria è a tua disposizione non appena è presente.",
+			"write": "Scrivi una skill",
+			"connect": "Connetti un repository"
+		},
+		"noScopeMatch": "Nessuna skill corrisponde a questo filtro di visibilità."
+	},
+	"editor": {
+		"loadError": "Impossibile caricare questa skill.",
+		"imageUploadFailed": "Skill creata, ma non è stato possibile caricarne l’immagine.",
+		"saveError": "Impossibile salvare la skill.",
+		"discard": {
+			"title": "Annullare le modifiche non salvate?",
+			"description": "Le modifiche alla skill andranno perse e non potranno essere recuperate.",
+			"confirm": "Annulla modifiche"
+		},
+		"writtenHere": "Una skill scritta qui è un unico SKILL.md e funziona su qualsiasi agente.",
+		"scriptsFromRepository": "Script e file di riferimento provengono da un <link>repository connesso</link>, dove vengono revisionati e versionati.",
+		"readOnly": {
+			"detached": "Da un repository non più connesso: connettilo di nuovo per modificare questa skill",
+			"detachedPath": "Da un repository non più connesso ({path}): connettilo di nuovo per modificare questa skill",
+			"synced": "Sincronizzata da {source}, si modifica nel repository, non qui",
+			"syncedPath": "Sincronizzata da {source} ({path}), si modifica nel repository, non qui",
+			"aRepository": "un repository"
+		},
+		"discardButton": "Annulla",
+		"create": "Crea skill",
+		"identity": {
+			"change": "Cambia l’identità della skill",
+			"image": "Immagine della skill",
+			"useColor": "Usa il colore {color}",
+			"customColor": "Colore personalizzato",
+			"customSkillColor": "Colore personalizzato della skill"
+		},
+		"untitled": "senza titolo",
+		"lockedYaml": "Questo SKILL.md usa YAML che l’editor non può riscrivere in sicurezza (un valore ripiegato o su più righe). Esportalo e conservalo in un repository connesso.",
+		"namePlaceholder": "nome-della-skill",
+		"descriptionPlaceholder": "Cosa fa la skill e quando usarla: è così che gli agenti decidono di sceglierla",
+		"detachedNotice": "<link>{repo}</link> non è più connesso. La skill continua a funzionare, fissata a <mono>{revision}</mono>. Connetti di nuovo <mono>{url}</mono> per modificarla: questa skill verrà fissata di nuovo invece di essere importata una seconda volta. Puoi comunque eliminarla dalla libreria.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> non è più connesso. La skill continua a funzionare, fissata a <mono>{revision}</mono>. Connetti di nuovo il repository per modificarla: questa skill verrà fissata di nuovo invece di essere importata una seconda volta. Puoi comunque eliminarla dalla libreria.",
+		"itsRepository": "Il suo repository",
+		"itsRepositoryLower": "il suo repository",
+		"missingUpstream": "Non più presente in <link>{repo}</link> dall’ultima sincronizzazione, continua a funzionare, fissata a <mono>{revision}</mono>.",
+		"scriptsNotice": "Questa skill richiede un agente con esecuzione di codice. {count, plural, one {Il suo script viene eseguito} other {I suoi # script vengono eseguiti}} solo lì, le istruzioni valgono su qualsiasi agente.",
+		"instructions": "Istruzioni",
+		"instructionsHint": "nome, descrizione e questo testo in markdown formano il SKILL.md",
+		"noInstructions": "Nessuna istruzione",
+		"bodyPlaceholder": "La procedura che l’agente segue una volta scelta questa skill…"
+	},
+	"deleteDescription": {
+		"repoFallback": "il suo repository",
+		"base": "<skill>{name}</skill> non è attiva su nessun agente. Eliminarla rimuove il SKILL.md e i suoi file per tutti; le conversazioni che l’hanno già usata non vengono toccate.",
+		"detached": "Nulla la sincronizza più, quindi l’eliminazione è definitiva.",
+		"sourced": "<strong>È ancora in {repo}, quindi la prossima sincronizzazione la riporterà</strong> come nuova skill senza agenti attivi. Per rimuoverla definitivamente, eliminala prima dal repository oppure disconnetti il repository."
+	},
+	"files": {
+		"heading": "File",
+		"empty": "Nessun file di supporto, questa skill funziona su qualsiasi agente.",
+		"script": "Script",
+		"binary": "File binario, {size}.",
+		"disconnected": "disconnesso",
+		"repository": "repository"
+	},
+	"inUse": {
+		"resource": "Skill",
+		"consequence": "l’accesso a questa procedura"
+	},
+	"requirement": {
+		"title": "Questa skill esegue {count, plural, one {# script} other {# script}}: le sue istruzioni valgono su qualsiasi agente, ma gli script vengono eseguiti solo su uno con esecuzione di codice.",
+		"label": "Esecuzione di codice"
+	},
+	"usedBy": {
+		"empty": "Non ancora attiva su nessun agente."
+	},
+	"sourceStatus": {
+		"synced": "Sincronizzato",
+		"needsToken": "Serve un token",
+		"empty": "Vuoto",
+		"unreachable": "Irraggiungibile",
+		"notFound": "Non trovato",
+		"invalid": "Non valido",
+		"neverSynced": "Mai sincronizzato"
+	},
+	"table": {
+		"openAgent": "Apri l’agente {name}",
+		"openSkill": "Apri {name}",
+		"selectAll": "Seleziona tutto",
+		"selectAllAria": "Seleziona tutte le skill",
+		"unselectAll": "Deseleziona tutte le skill",
+		"selectOne": "Seleziona {name}",
+		"goneUpstream": "Rimossa all’origine",
+		"goneUpstreamTitle": "L’ultima sincronizzazione non ha più trovato questa skill nel suo repository. Continua a funzionare come fissata.",
+		"columns": {
+			"source": "Origine",
+			"visibility": "Visibilità",
+			"requires": "Richiede",
+			"usedBy": "Usata da",
+			"updated": "Aggiornata"
+		},
+		"instructionsOnly": "Solo istruzioni",
+		"instructionsOnlyTitle": "Solo istruzioni, questa skill funziona su qualsiasi agente.",
+		"noMatch": "Nessuna skill corrisponde a “{search}”.",
+		"clearSearch": "Cancella ricerca",
+		"noSkills": "Ancora nessuna skill.",
+		"updatedAgo": "Aggiornata {time}",
+		"duplicate": {
+			"action": "Duplica",
+			"hasFiles": "Le skill con file di repository non possono essere duplicate come skill autonome.",
+			"success": "Duplicata come “{name}”.",
+			"noName": "Impossibile trovare un nome di skill disponibile.",
+			"error": "Impossibile duplicare la skill."
+		},
+		"bulk": {
+			"verifyFailed": "Impossibile verificare le sue assegnazioni agli agenti.",
+			"willDetach": "Verrà scollegata da {count, plural, one {# agente} other {# agenti}}.",
+			"title": "Eliminare le skill selezionate?",
+			"description": "Le skill selezionate verranno rimosse definitivamente. Le assegnazioni agli agenti verranno scollegate automaticamente.",
+			"acknowledgement": "Ho capito che queste skill verranno rimosse da tutti gli agenti che le usano ed eliminate definitivamente.",
+			"deleteFailed": "Eliminazione non riuscita."
+		},
+		"source": {
+			"inApp": "nell’app",
+			"inAppTitle": "Scritta in {appName}, si modifica qui",
+			"aRepository": "un repository",
+			"repository": "repository",
+			"disconnected": "disconnesso",
+			"detachedTitle": "Da {source}, non più connesso{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, a {revision}} other {}}: connettilo di nuovo per modificare questa skill",
+			"syncedTitle": "Sincronizzata da {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, a {revision}} other {}}, si modifica lì, non qui"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Nuova",
+			"updated": "Aggiornata",
+			"unchanged": "Invariata",
+			"gone": "Rimossa",
+			"skipped": "Saltata"
+		},
+		"syncNote": {
+			"new": "aggiunta alla libreria",
+			"updated": "aggiornerà la libreria",
+			"gone": "continua a funzionare, fissata",
+			"skipped": "non importata"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Non è cambiato nulla.} one {# skill interessata.} other {# skill interessate.}}",
+			"firstSync": "Prima sincronizzazione, a <to>{toRevision}</to>.",
+			"footer": "Gli agenti adottano le skill nuove e aggiornate alla prossima esecuzione; una skill rimossa all’origine continua a funzionare nella versione fissata."
+		},
+		"outcome": {
+			"new": "{count, plural, one {# nuova} other {# nuove}}",
+			"updated": "{count, plural, one {# aggiornata} other {# aggiornate}}",
+			"gone": "{count, plural, one {# rimossa} other {# rimosse}}",
+			"skipped": "{count, plural, one {# saltata} other {# saltate}}",
+			"warned": "{count, plural, one {# con avviso} other {# con avvisi}}",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Impossibile leggere il repository.",
+			"title": "Sincronizzare questo repository?",
+			"action": "Sincronizza",
+			"error": "Sincronizzazione non riuscita.",
+			"buttonTitle": "Rileggi il repository e guarda cosa cambierebbe",
+			"reading": "Lettura…"
+		},
+		"selectAll": "Seleziona tutto",
+		"selectAllAria": "Seleziona tutti i repository",
+		"selectOne": "Seleziona {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Stato",
+			"skills": "Skill",
+			"lastSync": "Ultima sincr."
+		},
+		"notAvailable": "Non disponibile",
+		"empty": "Ancora nessun repository connesso.",
+		"disconnect": {
+			"action": "Disconnetti",
+			"title": "Disconnettere questo repository?",
+			"description": "<source>{name}</source> smette di sincronizzarsi. {count, plural, one {La sua # skill resta} other {Le sue # skill restano}} nella libreria, file e script inclusi, ancora attive, bloccate al commit a cui sono fissate. Il loro contenuto non si modifica da nessuna parte finché non connetti di nuovo <strong>questo stesso URL</strong>, che fissa di nuovo le stesse identiche skill mantenendo gli agenti che le usano. Nel frattempo i loro nomi restano riservati, così nessun altro repository può appropriarsene di nascosto.",
+			"error": "Impossibile disconnettere il repository. Riprova.",
+			"bulkTitle": "Disconnettere i repository selezionati?",
+			"bulkDescription": "Le loro skill restano nella libreria, bloccate alla revisione attuale, ma non verranno più sincronizzate.",
+			"bulkNote": "{count, plural, one {# skill resterà disponibile.} other {# skill resteranno disponibili.}}",
+			"busy": "Disconnessione…",
+			"refreshError": "I repository sono stati disconnessi, ma non è stato possibile aggiornare la libreria delle skill.",
+			"failed": "Disconnessione non riuscita."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Host",
+			"detected": "rilevato",
+			"github": "github.com, oppure GitHub Enterprise sul tuo dominio.",
+			"gitlab": "gitlab.com, oppure un’istanza GitLab sul tuo dominio."
+		},
+		"preview": {
+			"noSkillFound": "Nessuna skill trovata in questo repository",
+			"readyToImport": "{count, plural, one {# skill pronta da importare} other {# skill pronte da importare}}",
+			"lookedForErrors": "{appName} ha cercato <mono>{layout}</mono>, una cartella di categoria un livello più in basso o un <mono>SKILL.md</mono> nella radice: ogni SKILL.md trovato ha un errore qui sotto.",
+			"lookedForEmpty": "{appName} ha cercato <mono>{layout}</mono>, una cartella di categoria un livello più in basso o un <mono>SKILL.md</mono> nella radice. Puoi comunque connetterlo se stai per pubblicarne uno."
+		},
+		"import": {
+			"title": "{count, plural, one {Importare # skill da questo repository?} other {Importare # skill da questo repository?}}",
+			"from": "Da <source>{name}</source> a <rev>{revision}</rev>. Le skill pronte vengono fissate al commit letto al momento della connessione, fino alla prossima sincronizzazione.",
+			"skipped": "{count, plural, one {# skill verrà saltata: {names}. Correggila nel repository e sincronizza di nuovo.} other {# skill verranno saltate: {names}. Correggile nel repository e sincronizza di nuovo.}}",
+			"nothingYet": "Ancora niente da importare. Puoi connetterlo ora e sincronizzare dopo aver pubblicato una skill."
+		},
+		"urlError": "Incolla l’indirizzo web completo del repository, che inizia con https://, ad esempio {example}",
+		"readError": "Impossibile leggere il repository.",
+		"connectError": "Impossibile connettere il repository.",
+		"forbidden": "Solo un amministratore dello spazio di lavoro può connettere un repository di skill.",
+		"connect": "Connetti repository",
+		"trail": "connetti repository",
+		"connecting": "Connessione…",
+		"reading": "Lettura…",
+		"back": "‹ Origini",
+		"title": "Connetti un repository",
+		"intro": "Ogni cartella di skill che contiene un <mono>SKILL.md</mono> diventa disponibile nella libreria, fissata al suo contenuto. Ogni sincronizzazione porta le modifiche dall’origine; qui nulla si modifica dall’app.",
+		"urlLabel": "Indirizzo del repository",
+		"urlHint": "Pubblico o privato. La struttura segue la convenzione Agent Skills: <mono>{layout}</mono>, categorie a un livello di profondità o un <mono>SKILL.md</mono> nella radice.",
+		"apiLabel": "Quale API usa questo server",
+		"unsupported": "{host} non è supportato, {appName} legge solo GitHub e GitLab",
+		"sayWhich": "indica quale, questo dominio non è né github.com né gitlab.com",
+		"refLabel": "Branch o tag",
+		"refHint": "Risolto in un commit a ogni sincronizzazione. Un tag fissa l’intero repository; un branch si sposta e ogni sincronizzazione lo segue.",
+		"folderLabel": "Cartella <hint>facoltativa</hint>",
+		"folderHint": "Cerca solo in questa cartella del repository.",
+		"tokenLabel": "Token di accesso <hint>obbligatorio per un repository privato</hint>",
+		"tokenPlaceholder": "Necessario per un repository privato",
+		"hideToken": "Nascondi token",
+		"showToken": "Mostra token",
+		"tokenHint": "Un token fine-grained con accesso in lettura ai contenuti del repository (GitHub) o un token di progetto con <mono>read_repository</mono> (GitLab). Cifrato a riposo, inviato solo all’host.",
+		"previewTitle": "Anteprima prima di connettere",
+		"previewDescription": "Legge il repository una volta ed elenca cosa verrebbe importato. Non salva nulla.",
+		"previewAction": "Anteprima"
+	}
+}

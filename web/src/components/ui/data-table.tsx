@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import {
 	ArrowDown,
 	ArrowUp,
@@ -72,10 +73,16 @@ export function formatSortParam(sort: DataTableSort | null): string {
 	return sort ? `${sort.key}.${sort.direction}` : "";
 }
 
-const collator = new Intl.Collator(undefined, {
-	numeric: true,
-	sensitivity: "base",
-});
+const collators = new Map<string, Intl.Collator>();
+
+function collatorFor(locale: string): Intl.Collator {
+	let collator = collators.get(locale);
+	if (!collator) {
+		collator = new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
+		collators.set(locale, collator);
+	}
+	return collator;
+}
 
 function isEmptySortValue(value: SortValue): boolean {
 	return (
@@ -86,7 +93,11 @@ function isEmptySortValue(value: SortValue): boolean {
 	);
 }
 
-function compareSortValues(a: SortValue, b: SortValue): number {
+function compareSortValues(
+	a: SortValue,
+	b: SortValue,
+	collator: Intl.Collator,
+): number {
 	if (typeof a === "string" && typeof b === "string") {
 		return collator.compare(a.trim(), b.trim());
 	}
@@ -99,6 +110,7 @@ function sortRows<T>(
 	rows: T[],
 	sortValue: (row: T) => SortValue,
 	direction: SortDirection,
+	collator: Intl.Collator,
 ): T[] {
 	const sign = direction === "asc" ? 1 : -1;
 	return rows
@@ -109,7 +121,9 @@ function sortRows<T>(
 			if (aEmpty || bEmpty) {
 				return aEmpty === bEmpty ? a.index - b.index : aEmpty ? 1 : -1;
 			}
-			return sign * compareSortValues(a.value, b.value) || a.index - b.index;
+			return (
+				sign * compareSortValues(a.value, b.value, collator) || a.index - b.index
+			);
 		})
 		.map(({ row }) => row);
 }
@@ -203,6 +217,8 @@ const ROW_CLASS =
 const PAGER_BUTTON_CLASS =
 	"flex size-7 items-center justify-center rounded-md border border-border font-mono text-[11.5px] font-medium text-subtle cursor-pointer transition-colors hover:bg-hover disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
 
+const mono = (chunks: ReactNode) => <span className="font-mono">{chunks}</span>;
+
 function DataTableTreeGroup<T>({
 	node,
 	renderRow,
@@ -266,6 +282,7 @@ function SortableHeader({
 	alignEnd: boolean;
 	onSort: () => void;
 }) {
+	const t = useTranslations("ui.dataTable");
 	const Icon =
 		direction === "asc"
 			? ArrowUp
@@ -274,8 +291,10 @@ function SortableHeader({
 				: ArrowUpDown;
 	const ariaLabel =
 		direction === null
-			? `Sort by ${label}`
-			: `${label}, sorted ${direction === "asc" ? "ascending" : "descending"}`;
+			? t("sortBy", { label })
+			: direction === "asc"
+				? t("sortedAscending", { label })
+				: t("sortedDescending", { label });
 	const activeClass = direction ? "text-foreground" : "";
 
 	// Headers that carry their own controls (select all) keep them and get a
@@ -362,6 +381,7 @@ export function DataTablePaginationFooter({
 	onOffsetChange,
 	itemLabel,
 }: DataTablePagination) {
+	const t = useTranslations("ui.dataTable");
 	const pageCount = Math.max(1, Math.ceil(total / limit));
 	const currentPage = Math.min(Math.floor(offset / limit), pageCount - 1);
 	const start = offset + 1;
@@ -370,15 +390,15 @@ export function DataTablePaginationFooter({
 	return (
 		<div className="flex items-center justify-between px-1 py-3.5">
 			<span className="text-[12px] text-meta dark:text-panel-dim">
-				<span className="font-mono">{start}–{end}</span> of{" "}
-				<span className="font-mono">{total}</span>
-				{itemLabel ? ` ${itemLabel}` : ""}
+				{itemLabel
+					? t.rich("rangeWithLabel", { start, end, total, itemLabel, mono })
+					: t.rich("range", { start, end, total, mono })}
 			</span>
 			{pageCount > 1 && (
 				<span className="flex items-center gap-1">
 					<button
 						type="button"
-						aria-label="Previous page"
+						aria-label={t("previousPage")}
 						disabled={currentPage === 0}
 						className={PAGER_BUTTON_CLASS}
 						onClick={() => {
@@ -399,7 +419,7 @@ export function DataTablePaginationFooter({
 							<button
 								key={page}
 								type="button"
-								aria-label={`Page ${page + 1}`}
+								aria-label={t("page", { page: page + 1 })}
 								aria-current={page === currentPage ? "page" : undefined}
 								onClick={() => {
 									onOffsetChange(page * limit);
@@ -416,7 +436,7 @@ export function DataTablePaginationFooter({
 					)}
 					<button
 						type="button"
-						aria-label="Next page"
+						aria-label={t("nextPage")}
 						disabled={currentPage >= pageCount - 1}
 						className={PAGER_BUTTON_CLASS}
 						onClick={() => {
@@ -455,7 +475,7 @@ export function DataTable<T>({
 	rows,
 	rowKey,
 	isLoading = false,
-	emptyMessage = "No results.",
+	emptyMessage,
 	getRowHref,
 	onRowClick,
 	selectionMode = false,
@@ -472,6 +492,8 @@ export function DataTable<T>({
 	onSortChange,
 	className = "",
 }: DataTableProps<T>) {
+	const t = useTranslations("ui");
+	const collator = collatorFor(useLocale());
 	const longPress = useLongPress();
 	const [localSort, setLocalSort] = useState<DataTableSort | null>(null);
 	const isSortControlled = onSortChange !== undefined;
@@ -484,7 +506,7 @@ export function DataTable<T>({
 		: columns.find((column) => column.key === activeSort?.key)?.sortValue;
 	const sortVisibleRows = (items: T[]): T[] =>
 		localSortValue && activeSort
-			? sortRows(items, localSortValue, activeSort.direction)
+			? sortRows(items, localSortValue, activeSort.direction, collator)
 			: items;
 	const sortedRows = groupBy
 		? sortGroupedRows(rows, groupBy.key, sortVisibleRows)
@@ -714,7 +736,7 @@ export function DataTable<T>({
 						))
 					) : rows.length === 0 ? (
 						<div className="px-[18px] py-12 text-center text-[14px] font-medium text-faint dark:text-muted-foreground">
-							{emptyMessage}
+							{emptyMessage ?? t("dataTable.empty")}
 						</div>
 					) : (
 						<div
@@ -738,7 +760,7 @@ export function DataTable<T>({
 									{sortedGroupTree.ungrouped.length > 0 && (
 										<DataTableTreeGroup
 											node={{
-												name: "Default",
+												name: t("groups.defaultGroup"),
 												path: "__ungrouped__",
 												depth: 0,
 												items: sortedGroupTree.ungrouped,

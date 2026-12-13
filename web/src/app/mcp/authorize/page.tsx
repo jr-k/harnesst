@@ -3,11 +3,13 @@
 import { Suspense, useEffect, useState } from "react";
 import { Check, Loader2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { AuthShell } from "@/components/auth/auth-shell";
 import { SupervisionPageFrame } from "@/components/layout/supervision-page-frame";
 import { WorkspaceAvatar } from "@/components/ui/workspace-avatar";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as mcpOAuthApi from "@/lib/api/resources/mcp-oauth";
 import { cn } from "@/lib/utils";
 import type { MCPOAuthAuthorization } from "@/types/mcp-oauth";
@@ -22,6 +24,7 @@ function clientHostname(uri: string | null | undefined): string | null {
 }
 
 function AuthorizationContent() {
+	const t = useTranslations("mcpServers.oauthAuthorize");
 	const searchParams = useSearchParams();
 	const request = searchParams.get("request");
 	const [authorization, setAuthorization] =
@@ -50,7 +53,7 @@ function AuthorizationContent() {
 					setError(
 						getApiErrorMessage(
 							cause,
-							"This authorization request is invalid or has expired.",
+							getTranslator("mcpServers.oauthAuthorize")("invalidRequest"),
 						),
 					);
 				}
@@ -62,7 +65,7 @@ function AuthorizationContent() {
 
 	const displayError = request
 		? error
-		: "This authorization link is incomplete.";
+		: t("incompleteLink");
 	const clientHost = clientHostname(authorization?.client.uri);
 
 	const finish = async (decision: "approve" | "deny") => {
@@ -77,24 +80,24 @@ function AuthorizationContent() {
 			window.location.replace(result.redirectUrl);
 		} catch (cause: unknown) {
 			setError(
-				getApiErrorMessage(cause, "Could not complete this authorization."),
+				getApiErrorMessage(cause, t("completeError")),
 			);
 			setAction(null);
 		}
 	};
 
-	const clientName = authorization?.client.name ?? "MCP client";
+	const clientName = authorization?.client.name ?? t("fallbackClientName");
 
 	return (
 		<SupervisionPageFrame>
 			<AuthShell
-				title="Connect to Harnesst"
+				title={t("title")}
 				description={
 					authorization
-						? `${clientName} is requesting access to one of your workspaces.`
-						: "Review and approve this MCP connection."
+						? t("requesting", { client: clientName })
+						: t("review")
 				}
-				footer="You can revoke this connection at any time from the MCP client."
+				footer={t("footer")}
 			>
 			{displayError ? (
 				<div
@@ -106,7 +109,7 @@ function AuthorizationContent() {
 			) : !authorization ? (
 				<div className="flex items-center gap-3 rounded-[10px] border border-border bg-card px-4 py-5 text-[13px] text-body">
 					<Loader2 className="size-4 animate-spin text-brand" />
-					Loading authorization request…
+					{t("loading")}
 				</div>
 			) : (
 				<>
@@ -122,8 +125,7 @@ function AuthorizationContent() {
 									</p>
 								)}
 								<p className="mt-2 text-[13px] leading-5 text-body">
-									This connection can manage agents and skills, configure MCP
-									servers, and search conversations as you.
+									{t("scope")}
 								</p>
 							</div>
 						</div>
@@ -131,11 +133,11 @@ function AuthorizationContent() {
 
 					<fieldset className="space-y-2">
 						<legend className="mb-2 text-[12px] font-semibold text-label">
-							Choose a workspace
+							{t("chooseWorkspace")}
 						</legend>
 						{authorization.workspaces.length === 0 ? (
 							<p className="rounded-[10px] border border-border bg-card px-4 py-3 text-[13px] text-body">
-								Your account does not belong to a workspace.
+								{t("noWorkspace")}
 							</p>
 						) : (
 							authorization.workspaces.map((workspace) => {
@@ -172,8 +174,8 @@ function AuthorizationContent() {
 											<span className="block truncate text-[13.5px] font-semibold text-foreground">
 												{workspace.name}
 											</span>
-											<span className="block text-[11.5px] capitalize text-meta">
-												{workspace.role}
+											<span className="block text-[11.5px] text-meta">
+												{t("role", { role: workspace.role })}
 											</span>
 										</span>
 										<span
@@ -206,7 +208,7 @@ function AuthorizationContent() {
 							) : (
 								<X className="size-4" />
 							)}
-							Deny
+							{t("deny")}
 						</button>
 						<button
 							type="button"
@@ -219,7 +221,7 @@ function AuthorizationContent() {
 							{action === "approve" && (
 								<Loader2 className="size-4 animate-spin" />
 							)}
-							Allow access
+							{t("allow")}
 						</button>
 					</div>
 				</>

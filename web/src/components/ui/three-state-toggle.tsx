@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 export type ToggleState = "always_allow" | "needs_approval" | "disabled";
@@ -8,11 +9,11 @@ export const THREE_STATE_TOGGLE_TOOLTIP_ID = "three-state-toggle-tooltip";
 const states: {
 	id: ToggleState;
 	icon: "check" | "hand" | "block";
-	label: string;
+	labelKey: "alwaysAllow" | "needsApproval" | "disabled";
 }[] = [
-	{ id: "always_allow", icon: "check", label: "Always allow" },
-	{ id: "needs_approval", icon: "hand", label: "Needs approval" },
-	{ id: "disabled", icon: "block", label: "Disabled" },
+	{ id: "always_allow", icon: "check", labelKey: "alwaysAllow" },
+	{ id: "needs_approval", icon: "hand", labelKey: "needsApproval" },
+	{ id: "disabled", icon: "block", labelKey: "disabled" },
 ];
 
 function CheckIcon() {
@@ -90,6 +91,7 @@ export function ThreeStateToggle({
 	onChange,
 	className,
 }: ThreeStateToggleProps) {
+	const t = useTranslations("ui.toolState");
 	const selectedIndex = states.findIndex((s) => s.id === value);
 
 	return (
@@ -126,10 +128,10 @@ export function ThreeStateToggle({
 								? "text-foreground"
 								: "text-faint hover:text-label dark:text-panel-dim",
 						)}
-						aria-label={state.label}
+						aria-label={t(state.labelKey)}
 						aria-pressed={isSelected}
 						data-tooltip-id={THREE_STATE_TOGGLE_TOOLTIP_ID}
-						data-tooltip-content={state.label}
+						data-tooltip-content={t(state.labelKey)}
 					>
 						<span className="scale-[0.6]">
 							<Icon />

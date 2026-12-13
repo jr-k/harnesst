@@ -11,6 +11,7 @@ import {
 	type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 
 export interface ConfirmDialogOptions {
@@ -43,6 +44,7 @@ export function requestConfirmDialog(
  * same accessible, themed dialog.
  */
 export function DialogProvider({ children }: { children: ReactNode }) {
+	const tc = useTranslations("common");
 	const pathname = usePathname();
 	const nextId = useRef(0);
 	const previousPathname = useRef(pathname);
@@ -103,7 +105,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
 					}}
 					title={pending.title}
 					description={pending.description}
-					confirmLabel={pending.confirmLabel ?? "Continue"}
+					confirmLabel={pending.confirmLabel ?? tc("continue")}
 					cancelLabel={pending.cancelLabel}
 					destructive={pending.destructive}
 					onConfirm={() => {

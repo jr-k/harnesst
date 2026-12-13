@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Viikko alkaen {date}",
+		"range": "{start}–{end}"
+	},
+	"channels": {
+		"web": "Verkkochat",
+		"schedule": "Ajastetut laukaisimet",
+		"webhook": "Webhook-laukaisimet",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Poistetut laukaisimet"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Viimeiset 7 päivää",
+			"last30Days": "Viimeiset 30 päivää",
+			"last90Days": "Viimeiset 90 päivää",
+			"thisMonth": "Tämä kuukausi",
+			"lastMonth": "Edellinen kuukausi",
+			"thisYear": "Tämä vuosi",
+			"allTime": "Koko ajalta"
+		},
+		"summary": "{range} / {count, plural, one {# päivä} other {# päivää}}",
+		"pickEnd": "Valitse päättymispäivä",
+		"pickStart": "Valitse alkamispäivä"
+	},
+	"granularity": {
+		"day": "Päivittäin",
+		"week": "Viikoittain",
+		"month": "Kuukausittain"
+	},
+	"chart": {
+		"average": "Keskiarvo {value}",
+		"inProgress": "Käynnissä",
+		"timesAverage": "{ratio, number}x keskiarvo",
+		"shareOfAverage": "{share, number, percent} keskiarvosta"
+	},
+	"tokensAndCalls": "{tokens} tokenia / {calls, plural, one {# mallikutsu} other {# mallikutsua}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Kanavat} agent {Agentit} project {Projektit} trigger {Laukaisimet} user {Käyttäjät} model {Mallit} vendor {Toimittajat} workspace {Työtilat} mcp {MCP-palvelimet} skill {Taidot} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Kanava} agent {Agentti} project {Projekti} trigger {Laukaisin} user {Käyttäjä} model {Malli} vendor {Toimittaja} workspace {Työtila} mcp {MCP-palvelin} skill {Taito} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Mihin kulut menevät",
+		"byToolHint": "Kunkin mallikutsun kustannus jaetaan tasan sen kutsumien työkalujen kesken.",
+		"selectHint": "Valitse rivi kohdistaaksesi koko sivun siihen.",
+		"rankedHint": "Järjestetty kustannuksen mukaan valitulla jaksolla.",
+		"emptyTriggers": "Yksikään laukaisin ei suorittanut mallia tällä jaksolla.",
+		"empty": "Tällä jaksolla ei ole eriteltävää.",
+		"columns": {
+			"share": "Osuus kuluista",
+			"tokens": "Tokenit",
+			"toolCalls": "Työkalukutsut",
+			"modelCalls": "Mallikutsut",
+			"calls": "Kutsut",
+			"cost": "Kustannus",
+			"change": "Muutos"
+		},
+		"notPriced": "Ei hinnoiteltu",
+		"new": "Uusi",
+		"showFewer": "Näytä vähemmän",
+		"showAll": "Näytä kaikki {count}"
+	},
+	"rising": {
+		"title": "Suurimmat kasvut",
+		"comparedWith": "Verrattuna {days, plural, one {edelliseen päivään} other {edellisiin # päivään}}.",
+		"empty": "Mikään agentti, laukaisin, projekti tai käyttäjä ei erotu edellisestä jaksosta.",
+		"detail": "{dimension, select, agent {Agentti} trigger {Laukaisin} project {Projekti} user {Käyttäjä} other {{dimension}}} / {previous}, sitten {current}"
+	},
+	"filter": {
+		"button": "Suodata",
+		"searchLabel": "Hae projekteja, toimittajia, malleja, käyttäjiä, agentteja ja laukaisimia",
+		"searchPlaceholder": "Projekti, toimittaja, malli, käyttäjä…",
+		"searching": "Haetaan…",
+		"failed": "Hakua ei voitu ladata.",
+		"noMatch": "Mikään käyttöä sisältävä kohde ei vastaa hakua.",
+		"noUsage": "Käyttöä ei ole vielä kirjattu."
+	},
+	"kpis": {
+		"spend": "Kulut",
+		"previousSpend": "<money></money> {days, plural, one {edellisenä päivänä} other {edellisinä # päivänä}}",
+		"perDay": "keskimäärin {amount} päivässä",
+		"tokens": "Tokenit",
+		"modelCalls": "Mallikutsut",
+		"perCall": "{amount} ja {tokens} tokenia kutsua kohden",
+		"unpricedCalls": "{count, plural, one {# kutsu malliin, jolla ei ole hintaa} other {# kutsua malleihin, joilla ei ole hintaa}}",
+		"noCalls": "Ei mallikutsuja tällä jaksolla",
+		"dailyAverage": "Päivittäinen keskiarvo",
+		"setBudget": "Aseta kuukausibudjetti",
+		"overDays": "{count, plural, one {# päivän aikana} other {# päivän aikana}}",
+		"monthlyBudget": "Kuukausibudjetti",
+		"overBudget": "Yli budjetin",
+		"onTrackToExceed": "Ylittymässä",
+		"onTrack": "Aikataulussa",
+		"ofBudget": "/ {amount}",
+		"used": "{percent} käytetty",
+		"projected": "Ennuste {amount}"
+	},
+	"settings": {
+		"loadFailed": "Käyttöasetuksia ei voitu ladata.",
+		"saved": "Käyttöasetukset tallennettu",
+		"saveFailed": "Käyttöasetuksia ei voitu tallentaa.",
+		"title": "Käyttöasetukset",
+		"description": "Mallien hinnat ovat Yhdysvaltain dollareina. Kustannukset näytetään työtilan valuuttana alla olevalla kurssilla, ja niitä verrataan kuukausibudjettiin.",
+		"currency": "Valuutta",
+		"rate": "1 USD valuuttana {currency}",
+		"budget": "Kuukausibudjetti ({currency})",
+		"noBudget": "Ei budjettia",
+		"budgetHint": "Käyttösivu varoittaa, kun kuluva kuukausi on ylittämässä budjetin. Jätä tyhjäksi, jos budjettia ei ole."
+	},
+	"scopes": {
+		"personal": "Oma käyttöni",
+		"workspace": "Työtila",
+		"instance": "Kaikki työtilat"
+	},
+	"page": {
+		"loadFailed": "Käyttötietoja ei voitu ladata.",
+		"title": "Käyttö",
+		"introPersonal": "Mallikutsujesi tokenit ja arvioidut kustannukset keskusteluista, laukaisimista ja integraatioista.",
+		"intro": "Jokaisen mallikutsun tokenit ja arvioidut kustannukset kanavittain, agenteittain, projekteittain ja laukaisimittain. Näe, mikä todella kuluttaa, ja pidä budjetti hallinnassa.",
+		"currencyAndBudget": "Valuutta ja budjetti",
+		"scope": "Laajuus",
+		"interval": "Väli",
+		"clearAll": "Tyhjennä kaikki",
+		"backfilling": "Tuodaan käyttötietoja aiemmista keskusteluista. Seurantaa edeltävät summat voivat vielä kasvaa.",
+		"spendOverTime": "Kulut ajan mittaan",
+		"tokensOverTime": "Tokenit ajan mittaan",
+		"chartMetric": "Kaavion mittari",
+		"metricCost": "Kustannus",
+		"metricTokens": "Tokenit",
+		"emptyTitle": "Ei mallikutsuja tällä jaksolla",
+		"emptyDescription": "Käyttö näkyy tässä heti, kun agentti vastaa keskustelussa, laukaisin suoritetaan tai joku keskustelee agentin kanssa Slackissa.",
+		"footnote": {
+			"costs": "Kustannukset ovat arvioita luettelon mallihintojen perusteella.",
+			"costsConverted": "Kustannukset ovat arvioita luettelon mallihintojen perusteella, muunnettu kurssilla 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Kutsuista malleihin, joilla ei ole luettelohintaa, lasketaan tokenit mutta ei kustannusta.",
+			"trackingStarted": "Käyttöä on kirjattu reaaliajassa {date} alkaen; aiempi käyttö on koottu keskusteluhistoriasta."
+		},
+		"unknownFilter": "{dimension, select, agent {Tuntematon agentti} project {Tuntematon projekti} trigger {Tuntematon laukaisin} user {Tuntematon käyttäjä} channel {Tuntematon kanava} model {Tuntematon malli} vendor {Tuntematon toimittaja} other {Tuntematon}}",
+		"activeFilter": "{dimension, select, agent {Agentti} project {Projekti} trigger {Laukaisin} user {Käyttäjä} channel {Kanava} model {Malli} vendor {Toimittaja} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Poista agenttisuodatin} project {Poista projektisuodatin} trigger {Poista laukaisinsuodatin} user {Poista käyttäjäsuodatin} channel {Poista kanavasuodatin} model {Poista mallisuodatin} vendor {Poista toimittajasuodatin} other {Poista suodatin}}",
+		"chartHintCost": "{granularity, select, day {Päivittäiset summat.} week {Viikoittaiset summat.} other {Kuukausittaiset summat.}} Pylväät on jaettu kanavittain; pisteet merkitsevät jaksoja, jotka ylittävät kaksinkertaisen keskiarvon.",
+		"chartHintTokens": "{granularity, select, day {Päivittäiset summat.} week {Viikoittaiset summat.} other {Kuukausittaiset summat.}} Pisteet merkitsevät jaksoja, jotka ylittävät kaksinkertaisen keskiarvon."
+	},
+	"topSpenders": {
+		"title": "Suurimmat kuluttajat",
+		"description": "Agentit, laukaisimet ja projektit, joilla on suurimmat kulut.",
+		"empty": "Kuluja ei ole vielä kirjattu.",
+		"detail": "{dimension, select, agent {Agentti} trigger {Laukaisin} project {Projekti} other {{dimension}}} / {share} kuluista"
+	},
+	"badge": {
+		"atLeast": "Vähintään: osa kutsuista käytti mallia, jolla ei ole luettelohintaa",
+		"tokenSegments": {
+			"input": "Syöte",
+			"cacheRead": "Välimuistista",
+			"cacheCreation": "Välimuistiin kirjoitus",
+			"output": "Tuloste"
+		},
+		"splitPeriods": {
+			"month": "Kuukausi",
+			"year": "Vuosi",
+			"allTime": "Koko ajalta"
+		},
+		"spendByVendor": "Kulut toimittajittain",
+		"model": "Malli",
+		"noCalls": "Ei mallikutsuja tällä jaksolla.",
+		"topModels": "Kärki {shown}/{count} mallista",
+		"byModel": "Malleittain",
+		"lastMonth": "Edellinen kuukausi",
+		"thisYear": "Tämä vuosi",
+		"allTime": "Koko ajalta",
+		"yourUsage": "Oma käyttösi",
+		"workspace": "Työtila",
+		"thisMonth": "Tämä kuukausi",
+		"tokensAndCalls": "{tokens} tokenia / {calls, plural, one {# mallikutsu} other {# mallikutsua}}",
+		"onPace": "Ennuste tälle kuukaudelle {amount}",
+		"tokens": "{tokens} tokenia",
+		"unpriced": "{unpriced}/{count, plural, one {# kutsu} other {# kutsua}} käytti mallia ilman luettelohintaa; niiden tokenit lasketaan mutta ei kustannusta.",
+		"viewOverTime": "Näytä käyttö ajan mittaan",
+		"noUsage": "Ei vielä käyttöä",
+		"perMonthShort": "/kk",
+		"thisMonthSuffix": "tässä kuussa",
+		"ariaLabel": "{title}: käyttö ja kustannukset"
+	}
+}

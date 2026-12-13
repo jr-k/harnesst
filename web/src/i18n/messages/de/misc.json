@@ -1,0 +1,13 @@
+{
+	"appDescription": "Plattform zum Erstellen KI-gestützter Assistenten",
+	"manifestDescription": "MCP-gestützte KI-Assistenten erstellen und nutzen.",
+	"resourceInUse": {
+		"title": "{resource} wird von Agents verwendet",
+		"description": "„{name}“ ist noch für {count, plural, one {diesen Agent} other {diese # Agents}} aktiviert.",
+		"detachNote": "„{name}“ wird automatisch getrennt. {count, plural, one {Der betroffene Agent verliert} other {Die betroffenen Agents verlieren}} {consequence}. Unterhaltungen sind nicht betroffen.",
+		"acknowledgeLabel": "Trennen und Löschen bestätigen",
+		"acknowledge": "Mir ist klar, dass <strong>{name}</strong> von {count, plural, one {# Agent} other {# Agents}} entfernt und endgültig gelöscht wird.",
+		"confirm": "Von {count, plural, one {# Agent} other {# Agents}} trennen und löschen",
+		"deleteFailed": "„{name}“ konnte nicht gelöscht werden. Bitte versuche es erneut."
+	}
+}

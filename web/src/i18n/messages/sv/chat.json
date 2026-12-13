@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Konversationen kunde inte startas. Försök igen.",
+		"chooseAgentLabel": "Välj agent. Svep uppåt för nästa agent eller nedåt för föregående. Aktuell agent: {name}",
+		"swipeHint": "Svep uppåt eller nedåt för att byta agent",
+		"loadingAgent": "Läser in agent",
+		"prompt": "Fråga mig vad som helst för att börja"
+	},
+	"readiness": {
+		"sandboxUnavailable": "Agentens sandlåda är inte tillgänglig just nu.",
+		"toolsNotConfigured": "Vissa MCP-verktyg är inte konfigurerade."
+	},
+	"selectAgent": {
+		"title": "Chatta med en agent",
+		"description": "Välj en agent för att starta en konversation",
+		"searchPlaceholder": "Sök efter en agent…",
+		"empty": "Inga agenter hittades."
+	},
+	"contextGauge": {
+		"title": "Kontextfönster",
+		"tokens": "{count, plural, one {{value} token} other {{value} tokens}}",
+		"tokensOfWindow": "{used} / {window} tokens",
+		"tokensOfWindowPercent": "{used} / {window} tokens ({percent})",
+		"usageBySource": "Kontextfönstrets användning per källa",
+		"segments": {
+			"system": "Systemprompt",
+			"tools": "Verktygsdefinitioner",
+			"messages": "Konversation"
+		},
+		"toolsLoaded": "{loaded} av {available} verktyg inlästa",
+		"toolsLoadedWithMode": "{loaded} av {available} verktyg inlästa / läget {mode}",
+		"systemHint": "Instruktioner, MCP-serverkontext, färdigheter och harness",
+		"harnessFootprint": "<strong>Harnessens fotavtryck: {tokens} tokens</strong> ({percent} av den senaste förfrågan), skickas igen vid varje modellanrop.",
+		"hiddenTools": "Att läsa in alla verktyg skulle lägga till cirka {tokens} tokens.",
+		"reasoning": "Resonemang (senaste svaret)",
+		"effort": "Ansträngning: {effort}",
+		"output": "Utdata (senaste svaret)",
+		"cached": "Läst från cache",
+		"nearLimit": "Konversationen närmar sig modellens gräns. Äldre meddelanden sammanfattas automatiskt för att frigöra utrymme.",
+		"measured": "Senaste modellförfrågan, enligt leverantören. Fördelningen per källa är uppskattad.",
+		"estimated": "Uppskattat: leverantören rapporterade ingen användning för den senaste förfrågan.",
+		"unknownWindow": "Modellens kontextfönster är okänt."
+	},
+	"promptQueue": {
+		"moved": "Prompten flyttades till position {position} av {total}.",
+		"queued": "{count, plural, one {# prompt i kö} other {# promptar i kö}}",
+		"runsInOrder": "Körs i ordning",
+		"reorderHint": "Dra för att ändra ordning. Använd uppåt- eller nedåtpil från handtaget.",
+		"reorderLabel": "Ändra ordning på köad prompt {position}",
+		"attachment": "Bilaga",
+		"attachments": "{count, plural, one {# bilaga} other {# bilagor}}",
+		"sendNowBlocked": "Hantera det väntande godkännandet innan du skickar den här prompten.",
+		"sendNowHint": "Stoppa det aktuella svaret och skicka den här prompten härnäst.",
+		"sendNowLabel": "Skicka köad prompt nu",
+		"sendNow": "Skicka nu",
+		"editLabel": "Redigera köad prompt",
+		"removeLabel": "Ta bort köad prompt"
+	},
+	"skillMenu": {
+		"label": "Färdigheter",
+		"loading": "Läser in färdigheter…",
+		"noMatch": "Ingen färdighet matchar ”{query}”.",
+		"empty": "Inga färdigheter i arbetsytan än.",
+		"sections": {
+			"agent": "Den här agenten",
+			"library": "Bibliotek"
+		}
+	},
+	"toolModes": {
+		"noTools": "Inga verktyg",
+		"eager": "Ivrigt",
+		"lazy": "Lat",
+		"precision": "Precision",
+		"forceAll": "Tvinga alla"
+	},
+	"resources": {
+		"title": "Konversationens resurser",
+		"description": "Välj vilka MCP-servrar, färdigheter, sandlådor och underagenter den här konversationen kan använda.",
+		"search": {
+			"servers": "Sök MCP-servrar…",
+			"skills": "Sök färdigheter…",
+			"sandboxes": "Sök sandlådor…",
+			"subagents": "Sök underagenter…"
+		},
+		"modeOverride": "{mode} åsidosätter de här valen.",
+		"modeDetail": {
+			"lazy": "Alla kopplade resurser är tillgängliga och MCP-servrar väljs automatiskt för varje prompt. Byt till {eager} eller {precision} för att välja dem själv.",
+			"noTools": "Ingen MCP-server, färdighet, sandlåda eller underagent är tillgänglig. Byt till {eager} eller {precision} för att välja dem.",
+			"forceAll": "Alla kopplade resurser och tillåtna MCP-verktyg är tillgängliga. Byt till {eager} eller {precision} för att välja dem själv."
+		},
+		"connectTimeout": "Anslutningen till {name} tog för lång tid.",
+		"connectError": "{name} kunde inte anslutas.",
+		"tabs": {
+			"servers": "MCP-servrar",
+			"skills": "Färdigheter",
+			"sandbox": "Sandlåda",
+			"agents": "Agenter",
+			"subagents": "Underagenter"
+		},
+		"connectAccount": "Anslut ditt konto för att använda den här",
+		"waiting": "Väntar…",
+		"connect": "Anslut",
+		"disableForConversation": "Inaktivera {name} för den här konversationen",
+		"enableForConversation": "Aktivera {name} för den här konversationen",
+		"resourceWarning": "{warning} Agenten kan fortfarande svara utan den här resursen.",
+		"checkAgain": "Kontrollera igen",
+		"clearSearch": "Rensa resurssökning",
+		"loading": "Läser in resurser…",
+		"all": {
+			"servers": "Alla MCP-servrar",
+			"skills": "Alla färdigheter",
+			"sandboxes": "Alla sandlådor",
+			"subagents": "Alla underagenter"
+		},
+		"needsConnection": "Kräver anslutning",
+		"connected": "Ansluten",
+		"empty": {
+			"servers": {
+				"title": "Inga MCP-servrar",
+				"description": "Agenten har ingen aktiverad MCP-server."
+			},
+			"skills": {
+				"title": "Inga färdigheter",
+				"description": "Agenten har ingen aktiverad färdighet."
+			},
+			"sandboxes": {
+				"title": "Inga sandlådor",
+				"description": "Agenten har ingen aktiverad sandlåda."
+			},
+			"subagents": {
+				"title": "Inga underagenter",
+				"description": "Agenten har ingen aktiverad underagent."
+			}
+		},
+		"serverConnected": "{name} är ansluten",
+		"serverConnectedFallback": "Servern är ansluten",
+		"enabledCount": "<strong>{enabled}</strong> av {total} aktiverade",
+		"noMatches": "Inga träffar",
+		"noMatchesDescription": "Inga resurser matchar ”{query}”."
+	},
+	"composer": {
+		"billing": {
+			"label": "Fakturering",
+			"groupLabel": "Vilka autentiseringsuppgifter som betalar för den här konversationen",
+			"apiKey": "API-nyckel",
+			"account": "Konto",
+			"noApiKeyAdmin": "Arbetsytan har ingen API-nyckel för {provider}. Lägg till en i arbetsytans inställningar.",
+			"noApiKey": "Arbetsytan har ingen API-nyckel för {provider}. Be en administratör för arbetsytan att lägga till en.",
+			"noSubscription": "Du har inte anslutit någon {subscription}-prenumeration. Anslut den i kontoinställningarna.",
+			"billedToApiKey": "Tokens faktureras arbetsytans API-nyckel.",
+			"billedToSubscription": "Tokens faktureras din {subscription}-prenumeration.",
+			"notSetUp": "(inte konfigurerad)",
+			"active": "(aktiv)",
+			"askAdminForApiKey": "Be en administratör för arbetsytan att lägga till en API-nyckel för {provider}."
+		},
+		"codeMode": {
+			"short": "Kod",
+			"label": "Kodläge",
+			"turnOff": "Stäng av kodläget för den här konversationen",
+			"turnOn": "Slå på kodläget för den här konversationen",
+			"needsSandbox": "Kodläget kräver agentens sandlåda, som är avstängd i den här konversationen",
+			"hint": "Kodläge: agenten kör sina MCP-verktyg från skript i sin sandlåda"
+		},
+		"effortAuto": "Auto",
+		"effort": {
+			"label": "Resonemang",
+			"section": "Resonemangsansträngning",
+			"default": "Standard ({effort})"
+		},
+		"imagesUnavailable": "Bilder är inte tillgängliga för den här modellen och agenten.",
+		"errors": {
+			"statsLoad": "Konversationens statistik kunde inte läsas in.",
+			"modelChange": "Konversationens modell kunde inte ändras.",
+			"effortChange": "Resonemangsansträngningen kunde inte ändras.",
+			"codeModeChange": "Kodläget kunde inte ändras.",
+			"billingChange": "Faktureringskontot kunde inte ändras.",
+			"queueUpdate": "Den köade prompten kunde inte uppdateras.",
+			"queueReconnect": "Anslut agentens MCP-server igen innan du köar den här prompten.",
+			"queueAdd": "Prompten kunde inte läggas till i kön.",
+			"send": "Meddelandet kunde inte skickas.",
+			"fileSupportPending": "Filstödet kontrolleras fortfarande. Försök igen om en stund.",
+			"modelsLoading": "Modellerna läses fortfarande in. Försök igen om en stund.",
+			"editWithAttachments": "Skicka eller ta bort de aktuella bilagorna innan du redigerar.",
+			"queueEditStart": "Den köade prompten kan inte längre redigeras.",
+			"queueEditClose": "Redigeringen av den köade prompten kunde inte stängas.",
+			"queueRemove": "Den köade prompten kunde inte tas bort.",
+			"queueSendNow": "Den köade prompten kunde inte skickas nu.",
+			"queueReorder": "Promptkön kunde inte ordnas om."
+		},
+		"connect": "Anslut",
+		"toolMode": {
+			"label": "Verktygsläge",
+			"agentDefault": "Agentens standard",
+			"agentDefaultWithMode": "Agentens standard ({mode})",
+			"changed": "Verktygsläget är inställt på {mode} för nästa meddelande.",
+			"usesSelections": "Använder resursvalen",
+			"overridesSelections": "Åsidosätter resursvalen",
+			"current": "Verktygsläge: {mode}",
+			"currentDefault": "Verktygsläge: {mode} (agentens standard)",
+			"descriptions": {
+				"agentDefault": "följ agentens konfiguration",
+				"eager": "läs in alla verktyg från aktiverade MCP-servrar",
+				"precision": "hitta relevanta verktyg från aktiverade MCP-servrar",
+				"noTools": "inaktivera alla konversationsresurser",
+				"lazy": "aktivera alla resurser; välj MCP per prompt",
+				"forceAll": "aktivera alla resurser; läs in alla MCP-verktyg"
+			}
+		},
+		"noModel": {
+			"title": "Ingen modell är konfigurerad för arbetsytan",
+			"descriptionAdmin": "Aktivera en modelleverantör i Inställningar för att börja chatta.",
+			"description": "Be en administratör för arbetsytan att aktivera en modelleverantör.",
+			"action": "Konfigurera modeller",
+			"banner": "Ingen modell är konfigurerad för arbetsytan.",
+			"bannerAdmin": "Aktivera en modelleverantör för att börja chatta."
+		},
+		"queueStarted": "Prompten har redan startat och kan inte längre redigeras.",
+		"editing": {
+			"title": "Redigerar köad prompt",
+			"hint": "Skicka för att spara",
+			"cancel": "Avbryt redigeringen av den köade prompten",
+			"attachmentsLocked": "Bilagor kan inte ändras medan en köad prompt redigeras"
+		},
+		"removeSkill": "Ta bort färdigheten {name}",
+		"placeholder": {
+			"reply": "Svara {name}…",
+			"default": "Fråga vad som helst…"
+		},
+		"options": {
+			"open": "Öppna chattalternativ",
+			"title": "Chattalternativ",
+			"close": "Stäng chattalternativ"
+		},
+		"addFiles": "Lägg till filer",
+		"stats": {
+			"title": "Konversationens statistik",
+			"description": "Användning som leverantören rapporterat i modellsvaren som sparats i konversationen. Interna routninganrop ingår inte.",
+			"loading": "Läser in senaste statistiken…",
+			"totalTokens": "Totalt antal tokens",
+			"inputTokens": "Indatatokens",
+			"outputTokens": "Utdatatokens",
+			"contextLoading": "Kontextinläsning",
+			"contextLoadingHint": "Första indata är den första modellförfrågan. Senare indata är summan av alla efterföljande förfrågningar, inklusive kontext som skickas igen.",
+			"initialInput": "Första indata",
+			"laterInput": "Senare indata",
+			"inputAfterTools": "Indata efter verktyg",
+			"toolsCounting": "<strong>Så räknas verktyg:</strong> verktygsscheman är en del av modellens indata, argumenten i verktygsanrop är modellens utdata och verktygsresultat blir indata i ett senare anrop. Själva verktygskörningen använder inga modelltokens. Leverantörerna rapporterar ingen exakt fördelning av tokens per källa.",
+			"inputByCall": "Modellens indata per anrop",
+			"inputByCallHint": "Varje rad är hela kontexten som skickades i anropet, inte bara de nya tokens som lagts till sedan föregående anrop.",
+			"messages": "Meddelanden",
+			"yourMessages": "Dina meddelanden",
+			"assistantMessages": "Assistentens meddelanden",
+			"modelCalls": "Modellanrop",
+			"toolCalls": "Verktygsanrop",
+			"cachedInputTokens": "Cachelagrade indatatokens",
+			"reasoningTokens": "Resonemangstokens",
+			"noUsage": "Tokenanvändning är inte tillgänglig för svaren i den här konversationen.",
+			"notAvailable": "Ej tillg.",
+			"phases": {
+				"initial": "Första inläsning",
+				"followUp": "Uppföljning",
+				"afterTools": "Efter verktygsresultat"
+			},
+			"call": "Anrop {number}",
+			"callInput": "{tokens} in",
+			"callOutput": "{output} ut / {total} totalt"
+		},
+		"contextUsage": "Kontextfönstrets användning",
+		"context": "Kontext",
+		"model": {
+			"label": "Modell",
+			"select": "Välj modell",
+			"dialogTitle": "Välj en modell",
+			"dialogDescription": "Välj modellen som driver den här chatten",
+			"search": "Sök modeller…",
+			"empty": "Inga modeller hittades.",
+			"configure": "Konfigurera modeller"
+		},
+		"readOnly": "Konversationen är skrivskyddad",
+		"waitForRun": "Vänta tills den aktuella körningen är klar",
+		"reopening": "Öppnar igen…",
+		"reopen": "Öppna konversationen igen",
+		"stopping": "Stoppar det aktuella svaret",
+		"stop": "Stoppa det aktuella svaret",
+		"resourcesButton": {
+			"label": "Resurser",
+			"reviewLabel": "Granska agentresurser som inte är tillgängliga",
+			"viewLabel": "Visa anslutna resurser",
+			"reviewTitle": "Vissa agentresurser är inte tillgängliga",
+			"viewTitle": "Visa agentens resurser",
+			"connect": "Anslut"
+		}
+	},
+	"thread": {
+		"thisConversation": "den här konversationen",
+		"untitled": "Namnlös konversation",
+		"errors": {
+			"resourcesUpdate": "Konversationens resurser kunde inte uppdateras.",
+			"memoriesUpdate": "Konversationens minnen kunde inte uppdateras.",
+			"complete": "Konversationen kunde inte slutföras.",
+			"reopen": "Konversationen kunde inte öppnas igen.",
+			"readState": "Lässtatusen kunde inte uppdateras.",
+			"delete": "Konversationen kunde inte tas bort.",
+			"retryInitial": "Det ursprungliga meddelandet kunde inte skickas igen.",
+			"send": "Meddelandet kunde inte skickas.",
+			"load": "Konversationen kunde inte läsas in."
+		},
+		"completion": {
+			"ownerOnly": "Endast konversationens ägare kan ändra slutförandet",
+			"waitForPrompts": "Vänta tills aktiva och köade promptar är klara",
+			"reopenConversation": "Öppna konversationen igen",
+			"completeConversation": "Slutför konversationen",
+			"markCompleted": "Markera konversationen som slutförd",
+			"reopen": "Öppna igen",
+			"complete": "Slutför"
+		},
+		"delete": {
+			"title": "Vill du ta bort den här konversationen?",
+			"description": "Meddelanden och körningshistorik tas bort permanent. Det går inte att ångra.",
+			"confirm": "Ta bort konversation"
+		},
+		"read": {
+			"markRead": "Markera som läst",
+			"markUnread": "Markera som oläst",
+			"markConversationRead": "Markera konversationen som läst",
+			"markConversationUnread": "Markera konversationen som oläst",
+			"markAsRead": "Markera som läst",
+			"markAsUnread": "Markera som oläst"
+		},
+		"mobile": {
+			"state": "Konversationens status",
+			"complete": "Slutförd",
+			"inProgress": "Pågår",
+			"read": "Läst",
+			"unread": "Oläst",
+			"context": "Kontext",
+			"memories": "Minnen",
+			"disableMemories": "Inaktivera minnen för den här konversationen",
+			"enableMemories": "Aktivera minnen för den här konversationen",
+			"memoriesOn": "Agenten kan använda din sparade kontext i den här konversationen.",
+			"memoriesOff": "Sparad kontext används inte i den här konversationen.",
+			"manageMemories": "Hantera sparade minnen"
+		},
+		"modelUnavailableWithId": "Modellen som används i den här konversationen ({model}) är inte längre tillgänglig i arbetsytan. Välj en annan modell nedan eller be en administratör för arbetsytan att återställa den.",
+		"modelUnavailable": "Modellen som används i den här konversationen är inte längre tillgänglig i arbetsytan. Välj en annan modell nedan eller be en administratör för arbetsytan att återställa den.",
+		"checkAgain": "Kontrollera igen",
+		"readOnly": {
+			"admin": "Du visar som administratör. Konversationen tillhör en annan användare och är skrivskyddad.",
+			"project": "Konversationen delas via sitt projekt och är skrivskyddad.",
+			"archived": "Agenten som är kopplad till konversationen har arkiverats. Konversationen bevaras som skrivskyddad så att du fortfarande kan läsa dina tidigare meddelanden."
+		}
+	},
+	"conversation": {
+		"historyError": "Konversationens historik kunde inte läsas in.",
+		"retryHistory": "Försök läsa in historiken igen",
+		"empty": {
+			"firstResponseFailed": "Det första svaret misslyckades innan några meddelanden sparades.",
+			"firstMessageNotSaved": "Konversationens första meddelande sparades inte.",
+			"noMessages": "Konversationen har inga sparade meddelanden."
+		},
+		"retryOriginal": "Skicka det ursprungliga meddelandet igen",
+		"sources": "Källor",
+		"promptSent": "Prompt skickad: {time}",
+		"responseTime": "Svarstid: {duration}",
+		"invokedSkill": "Använde färdigheten {name}",
+		"sendingQueued": "Skickar köat meddelande",
+		"sideChannel": {
+			"fallback": "Sidokanal",
+			"context": "kontext",
+			"messages": "{count, plural, one {# meddelande} other {# meddelanden}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Svaret kunde inte skickas.",
+		"openLink": "Öppna länk",
+		"submit": "Skicka",
+		"decline": "Avböj",
+		"cancelTool": "Avbryt verktyg"
+	},
+	"sudo": {
+		"notConnectedHint": "Datorn är inte ansluten. Öppna Harnesst-appen på den och försök igen.",
+		"notConnected": "Datorn är inte ansluten.",
+		"loadError": "Sudo-inställningarna kunde inte läsas in.",
+		"sendError": "Svaret kunde inte skickas.",
+		"enterPassword": "Ange lösenordet för datorns session så att kommandot kan använda sudo.",
+		"savedPassword": "Det sparade sessionslösenordet besvarar sudo för det här kommandot.",
+		"checking": "Kontrollerar sudo-inställningarna…",
+		"passwordLabel": "Sessionslösenord",
+		"saveHint": "Godkänn alltid sparar lösenordet krypterat på den här datorn, så att senare sudo-kommandon körs utan att fråga. Du kan ta bort det i Inställningar, Dator.",
+		"approve": "Godkänn",
+		"alwaysApprove": "Godkänn alltid",
+		"deny": "Neka"
+	},
+	"share": {
+		"title": "Dela konversation",
+		"short": "Dela",
+		"description": "Publicera en skrivskyddad ögonblicksbild. Meddelanden som läggs till senare visas inte i den delade versionen.",
+		"loadError": "Delningsstatusen kunde inte läsas in",
+		"published": "Konversationen har publicerats",
+		"publishError": "Konversationen kunde inte publiceras",
+		"linkCopied": "Den offentliga länken har kopierats",
+		"copyError": "Den offentliga länken kunde inte kopieras",
+		"removed": "Publiceringen har tagits bort",
+		"menu": {
+			"active": "En skrivskyddad ögonblicksbild är aktiv. Öppna den för att kopiera eller återkalla länken.",
+			"inactive": "Publicera en skrivskyddad ögonblicksbild och skicka dess privata länk."
+		},
+		"status": {
+			"checking": "Kontrollerar delningsstatus",
+			"active": "Delning aktiv",
+			"private": "Konversationen är privat"
+		},
+		"hint": {
+			"disabled": "Tillgängligt när konversationen har meddelanden och agenten är inaktiv",
+			"enabled": "Publicera en skrivskyddad ögonblicksbild med en privat länk"
+		},
+		"anyoneCanView": "Alla som har länken kan visa ögonblicksbilden",
+		"viewersCannot": "De kan inte skicka meddelanden, godkänna verktyg eller interagera med agenten.",
+		"publicLink": "Offentlig länk till konversationen",
+		"linkStaysActive": "Länken är aktiv tills du slutar dela den.",
+		"stopSharing": "Sluta dela",
+		"copyLink": "Kopiera länk",
+		"publishing": "Publicerar…",
+		"publish": "Publicera ögonblicksbild",
+		"confirm": {
+			"title": "Vill du sluta dela konversationen?",
+			"description": "Den offentliga länken slutar fungera omedelbart."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} ms",
+			"seconds": "{seconds} s",
+			"minutes": "{minutes} min {seconds} s"
+		},
+		"ask": "Fråga {name}",
+		"task": "Uppgift",
+		"error": "Fel",
+		"progress": "<count>{completed}/{total}</count> klara",
+		"synthesizing": "Sammanställer resultat…"
+	},
+	"tools": {
+		"codeExecution": "Kodkörning",
+		"webSearch": "Webbsökning",
+		"errors": {
+			"allowAllComputer": "Alla Dator-åtgärder kunde inte tillåtas.",
+			"alwaysAllow": "Verktyget kunde inte tillåtas alltid.",
+			"loadOutput": "Verktygets utdata kunde inte läsas in."
+		},
+		"sections": {
+			"parameters": "Parametrar",
+			"denied": "Nekad",
+			"yourAnswer": "Ditt svar",
+			"error": "Fel",
+			"result": "Resultat"
+		},
+		"deniedDetail": "Nekad av användaren, verktyget kördes inte.",
+		"approve": "Godkänn",
+		"deny": "Neka",
+		"customAnswer": "Eget svar",
+		"customAnswerHint": "Svara i stället för verktyget för att förfina förfrågan",
+		"customAnswerPlaceholder": "Berätta för agenten vad den ska göra i stället eller hur anropet ska förfinas",
+		"sendAnswer": "Skicka svar",
+		"alwaysAllow": "Tillåt alltid",
+		"alwaysAllowHint": "Sluta fråga innan {tool} körs för den här agenten",
+		"allowing": "Tillåter…",
+		"allowAllComputer": "Tillåt alla Dator-åtgärder",
+		"approvalSettings": "Inställningar för godkännande",
+		"showBrowser": "Visa webbläsaren",
+		"output": {
+			"loading": "Läser in hela utdata ({size})…",
+			"preview": "Visar de första {shown} av {total}.",
+			"retry": "Försök igen",
+			"millionChars": "{value} M tecken",
+			"thousandChars": "{value} K tecken",
+			"chars": "{count, plural, one {# tecken} other {# tecken}}"
+		}
+	}
+}

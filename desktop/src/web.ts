@@ -1,6 +1,7 @@
 import path from "node:path";
 import { type UtilityProcess, utilityProcess } from "electron";
 import type { Ports } from "./config";
+import { t } from "./i18n";
 import { runtimePath } from "./paths";
 import { openLog, pipeTo, waitForHttp } from "./processes";
 
@@ -47,7 +48,7 @@ export class WebServer {
 		pipeTo(log, child.stdout, child.stderr);
 		child.once("exit", (code) => {
 			this.child = null;
-			this.exitReason ??= `The interface server stopped (exit code ${code}). See web.log.`;
+			this.exitReason ??= t("start.interfaceExit", { code: String(code) });
 			if (!this.stopping) this.onUnexpectedExit(this.exitReason);
 		});
 		await waitForHttp(`${this.origin}/favicon.svg`, STARTUP_TIMEOUT_MS, () => this.exitReason);

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Copy, Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Agent, AgentPermission, canConfigureAgent } from "@/types/agents";
 import { agentColorBackground } from "@/lib/colors";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
@@ -39,30 +40,25 @@ const PERMISSION_RANK: Record<AgentPermission, number> = {
 	member: 3,
 };
 
-const ROLE_BADGES: Record<AgentPermission, { label: string; className: string }> = {
+const ROLE_BADGES: Record<AgentPermission, { className: string }> = {
 	owner: {
-		label: "Owner",
 		className:
 			"bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
 	},
 	admin: {
-		label: "Admin",
 		className:
 			"bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
 	},
 	editor: {
-		label: "Editor",
 		className:
 			"bg-warning-bg text-warning dark:bg-amber-950 dark:text-amber-300",
 	},
 	member: {
-		label: "Member",
 		className: "bg-neutral-bg text-meta dark:bg-white/10 dark:text-panel-dim",
 	},
 };
 
 const NO_ACCESS_BADGE = {
-	label: "No access",
 	className:
 		"bg-[#FBEFED] text-[#B04A3A] dark:bg-rose-950 dark:text-rose-300",
 };
@@ -87,6 +83,10 @@ export default function AgentTable({
 	onToggleAll,
 	onToggleSelection,
 }: AgentTableProps) {
+	const t = useTranslations("agents.table");
+	const tCard = useTranslations("agents.card");
+	const tRoles = useTranslations("agents.roles");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const mcpServers = useMcpServersStore((state) => state.mcpServers);
 	const canCreateAgents = useUserStore(
@@ -138,7 +138,7 @@ export default function AgentTable({
 				<span className="flex items-center gap-3">
 					<Checkbox
 						checked={false}
-						aria-label="Select all agents"
+						aria-label={t("selectAllAgents")}
 						disabled={!hasSelectableAgents}
 						onCheckedChange={onToggleAll}
 					/>
@@ -146,15 +146,15 @@ export default function AgentTable({
 						type="button"
 						disabled={!hasSelectableAgents}
 						onClick={onToggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
+						className="cursor-pointer whitespace-nowrap text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
 			sortValue: (agent) => agent.name,
-			sortLabel: "Name",
+			sortLabel: tc("name"),
 			cell: (agent) => {
 				return (
 					<span className="flex min-w-0 items-center gap-3">
@@ -165,7 +165,7 @@ export default function AgentTable({
 								agent.currentUserPermission !== "owner" &&
 								agent.currentUserPermission !== "admin"
 							}
-							label={`Select ${agent.name}`}
+							label={tCard("select", { name: agent.name })}
 							onToggle={(shiftKey) => {
 								onToggleSelection(agent.id, shiftKey);
 							}}
@@ -185,13 +185,13 @@ export default function AgentTable({
 								<span className="truncate">{agent.name}</span>
 								{agent.isDefault && (
 									<Star
-										aria-label="Default agent"
+										aria-label={tCard("defaultAgent")}
 										className="size-3.5 shrink-0 fill-amber-400 text-amber-500 dark:fill-amber-300 dark:text-amber-300"
 									/>
 								)}
 							</span>
 							<span className="mt-0.5 block truncate text-xs text-muted-foreground">
-								{agent.description || "No description provided."}
+								{agent.description || tCard("noDescription")}
 							</span>
 						</span>
 					</span>
@@ -200,7 +200,7 @@ export default function AgentTable({
 		},
 		{
 			key: "mcpServers",
-			header: "MCP servers",
+			header: t("columns.mcpServers"),
 			width: "140px",
 			sortValue: (agent) => agent.mcpServers?.length ?? 0,
 			cell: (agent) => {
@@ -214,7 +214,7 @@ export default function AgentTable({
 								<TooltipTrigger asChild>
 									<Link
 										href={`/mcp-servers/${server.id}`}
-										aria-label={`Open MCP server ${server.name}`}
+										aria-label={t("openMcpServer", { name: server.name })}
 										onClick={(event) => {
 											event.stopPropagation();
 										}}
@@ -269,7 +269,7 @@ export default function AgentTable({
 		},
 		{
 			key: "subagents",
-			header: "Subagents",
+			header: t("columns.subagents"),
 			width: "110px",
 			sortValue: (agent) => agent.subagents?.length ?? 0,
 			cell: (agent) => {
@@ -281,7 +281,7 @@ export default function AgentTable({
 								<TooltipTrigger asChild>
 									<Link
 										href={`/agents/${sub.id}`}
-										aria-label={`Open agent ${sub.name}`}
+										aria-label={t("openAgent", { name: sub.name })}
 										onClick={(event) => {
 											event.stopPropagation();
 										}}
@@ -334,7 +334,7 @@ export default function AgentTable({
 		},
 		{
 			key: "visibility",
-			header: "Visibility",
+			header: t("columns.visibility"),
 			width: "120px",
 			sortValue: (agent) => agent.visibility,
 			cell: (agent) => (
@@ -346,11 +346,11 @@ export default function AgentTable({
 		},
 		{
 			key: "owner",
-			header: "Owner",
+			header: t("columns.owner"),
 			width: "170px",
 			sortValue: (agent) => agent.owner?.name || agent.owner?.email,
 			cell: (agent) => {
-				const ownerName = agent.owner?.name || agent.owner?.email || "Unknown";
+				const ownerName = agent.owner?.name || agent.owner?.email || tc("unknown");
 				return (
 					<span className="flex min-w-0 items-center gap-2">
 						<UserAvatar
@@ -370,7 +370,7 @@ export default function AgentTable({
 		},
 		{
 			key: "access",
-			header: "Access",
+			header: t("columns.access"),
 			width: "100px",
 			mobileWidth: "auto",
 			sortValue: (agent) =>
@@ -388,14 +388,16 @@ export default function AgentTable({
 							badge.className,
 						)}
 					>
-						{badge.label}
+						{agent.currentUserPermission
+							? tRoles(agent.currentUserPermission)
+							: tCard("noAccess")}
 					</span>
 				);
 			},
 		},
 		{
 			key: "usage",
-			header: "This month",
+			header: t("columns.thisMonth"),
 			width: "130px",
 			hideBelowLg: true,
 			cell: (agent) => (
@@ -433,20 +435,20 @@ export default function AgentTable({
 						}}
 					>
 						<RowActionLink href={`/agents/${agent.id}/chat`}>
-							Chat
+							{t("chat")}
 						</RowActionLink>
 						<RowActionLink
 							href={
 								canEdit ? `/agents/${agent.id}?edit=1` : `/agents/${agent.id}`
 							}
 						>
-							{canEdit ? "Edit" : "Open"}
+							{canEdit ? tc("edit") : tc("open")}
 						</RowActionLink>
 						{canDuplicate && (
 							<DropdownMenu
 								items={[
 									{
-										label: "Duplicate",
+										label: tCard("duplicate"),
 										icon: <Copy />,
 										onClick: () => {
 											void duplicateAgent(agent.id);
@@ -477,7 +479,7 @@ export default function AgentTable({
 					onToggleSelection(agent.id, shiftKey);
 				}}
 				onRowClick={handleRowClick}
-				emptyMessage="No agents here."
+				emptyMessage={t("empty")}
 				scrollBody
 				minTableWidth="1160px"
 				bleedOnNarrow
@@ -500,8 +502,8 @@ export default function AgentTable({
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="No access"
-				message="You don't have permission to view this agent. Ask the agent's owner or a workspace admin to grant you access."
+				title={tCard("noAccess")}
+				message={tCard("noAccessMessage")}
 			/>
 		</>
 	);

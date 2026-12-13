@@ -1,0 +1,61 @@
+{
+	"agents": "เอเจนต์",
+	"agentFallback": "เอเจนต์",
+	"agentCount": "{count, plural, other {# เอเจนต์}}",
+	"effort": {
+		"label": "ระดับการให้เหตุผล",
+		"default": "ค่าเริ่มต้น ({level})",
+		"auto": "อัตโนมัติ"
+	},
+	"usedBy": {
+		"title": "ใช้โดย"
+	},
+	"agentPicker": {
+		"title": "เลือกเอเจนต์",
+		"description": "การรันจะทำงานด้วยเครื่องมือของเอเจนต์นี้",
+		"search": "ค้นหาเอเจนต์...",
+		"empty": "ไม่พบเอเจนต์"
+	},
+	"multiPicker": {
+		"placeholder": "เลือกเอเจนต์",
+		"search": "ค้นหาเอเจนต์",
+		"empty": "ไม่พบเอเจนต์",
+		"selected": "เลือกแล้ว {count}",
+		"selectMatches": "เลือกรายการที่ตรงกัน",
+		"selectAll": "เลือกทั้งหมด"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "เอเจนต์ที่คุณเลือกจะใช้เครื่องมือของ {name} ได้ คุณสามารถเปลี่ยนภายหลังได้จากแต่ละเอเจนต์",
+		"descriptionSkill": "เอเจนต์ที่คุณเลือกจะทำตาม {name} ได้ คุณสามารถเปลี่ยนภายหลังได้จากแต่ละเอเจนต์",
+		"addFailed": "ไม่สามารถเพิ่มได้",
+		"added": "เพิ่ม {name} ให้กับ{count, plural, other {เอเจนต์ # รายการ}}แล้ว",
+		"title": "เพิ่ม {name} ให้กับเอเจนต์หรือไม่",
+		"notAdded": "ไม่ได้เพิ่มให้กับ{count, plural, other {เอเจนต์ # รายการ}}:",
+		"notNow": "ไม่ใช่ตอนนี้",
+		"adding": "กำลังเพิ่ม…",
+		"submit": "เพิ่มให้กับเอเจนต์",
+		"submitCount": "เพิ่มให้กับ{count, plural, other {เอเจนต์ # รายการ}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "เอเจนต์ที่คุณเลือกจะใช้เครื่องมือของ {name} ได้",
+		"descriptionSkill": "เอเจนต์ที่คุณเลือกจะทำตาม {name} ได้",
+		"updateFailed": "ไม่สามารถอัปเดตได้",
+		"lockedNote": "ยังถูกใช้โดย{count, plural, other {เอเจนต์ # รายการ}}ที่คุณไม่สามารถกำหนดค่าได้",
+		"notUpdated": "ไม่ได้อัปเดตใน{count, plural, other {เอเจนต์ # รายการ}}:",
+		"changedAdded": "เพิ่ม {name} ให้กับ{added, plural, other {เอเจนต์ # รายการ}}แล้ว",
+		"changedRemoved": "นำ {name} ออกจาก{removed, plural, other {เอเจนต์ # รายการ}}แล้ว",
+		"changedBoth": "เพิ่ม {name} ให้กับ{added, plural, other {เอเจนต์ # รายการ}} และนำออกจาก{removed, plural, other {เอเจนต์ # รายการ}}แล้ว",
+		"add": "เพิ่มให้กับเอเจนต์",
+		"manage": "จัดการเอเจนต์",
+		"title": "เอเจนต์ที่ใช้ {name}"
+	},
+	"modelPicker": {
+		"placeholder": "เลือกโมเดล",
+		"unavailable": "<name>{model}</name><muted>, ไม่พร้อมใช้งาน</muted>",
+		"title": "เลือกโมเดล",
+		"description": "เลือกโมเดลที่ใช้ทำตามคำสั่ง",
+		"search": "ค้นหาโมเดล...",
+		"currently": "ปัจจุบันคือ {name}",
+		"empty": "ไม่พบโมเดล"
+	}
+}

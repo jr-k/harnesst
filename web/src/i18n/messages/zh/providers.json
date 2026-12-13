@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "正在加载工作区",
+		"loading": "正在加载工作区…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "授权 URL 无效。",
+		"missingSignIn": "此服务器缺少手动 OAuth 所需的独立登录页面。",
+		"allowPopups": "请允许此网站显示弹出窗口，然后重试。",
+		"clipboardEmpty": "剪贴板为空。",
+		"clipboardFailed": "无法读取剪贴板。请将完整地址粘贴到输入框中。",
+		"pasteAddress": "请粘贴浏览器中的完整地址。",
+		"finishFailed": "无法完成连接。请重新开始授权并重试。",
+		"connected": "{name} 已连接。",
+		"refreshFailed": "已连接，但此页面无法自动刷新。",
+		"title": "连接 {name}",
+		"titleFallback": "连接 MCP 服务器",
+		"description": "先登录，然后开始授权并返回重定向地址。",
+		"stepsLabel": "OAuth 连接步骤",
+		"stepsTitle": "连接步骤",
+		"steps": {
+			"signIn": "登录服务",
+			"redirect": "获取重定向地址",
+			"callback": "粘贴回调地址"
+		},
+		"signIn": {
+			"title": "登录 {name}",
+			"titleFallback": "登录服务",
+			"body": "先打开服务并完成登录。此步骤不会开始 OAuth，也不会将你重定向到 127.0.0.1。",
+			"open": "打开 {name}",
+			"openFallback": "打开服务"
+		},
+		"redirect": {
+			"title": "获取重定向地址",
+			"body": "现在开始授权。服务会再次打开，批准后会将浏览器重定向到 127.0.0.1。",
+			"note": "浏览器可能会提示无法连接，这是正常的。请保持该页面打开，以便复制其完整地址。",
+			"button": "获取重定向地址"
+		},
+		"callback": {
+			"title": "粘贴回调地址",
+			"body": "从浏览器地址栏复制完整的 127.0.0.1 地址，然后粘贴到下方。",
+			"paste": "从剪贴板粘贴地址",
+			"label": "回调地址",
+			"sensitive": "回调地址是敏感的临时信息，请勿分享。"
+		}
+	},
+	"onboarding": {
+		"title": "设置你的使用体验",
+		"description": "{steps, select, two {两个简单选择} other {三个简单选择}}，让 {appName} 按你喜欢的方式工作。",
+		"stepsLabel": "偏好设置引导步骤",
+		"skip": "暂时跳过",
+		"finish": "完成",
+		"saveFailed": "无法保存你的引导进度，请重试。",
+		"webPush": {
+			"loading": "正在检查通知状态…",
+			"unsupported": "此浏览器不支持 Web Push 通知。",
+			"notConfigured": "此部署未配置浏览器通知。",
+			"denied": "权限已被阻止。请先在浏览器设置中允许通知。",
+			"disabled": "智能体完成时接收系统通知，即使在后台也可以。",
+			"enabled": "此浏览器已启用系统通知。",
+			"error": "无法检查通知状态。"
+		},
+		"notifications": {
+			"title": "浏览器通知",
+			"description": "让 {appName} 在回答准备好时通知你，即使你正在其他标签页或应用中工作。",
+			"settingTitle": "智能体完成时通知我",
+			"settingDescription": "此权限属于当前浏览器，之后可以更改。"
+		},
+		"sound": {
+			"title": "回复提示音",
+			"description": "用一段简短的声音轻声提示当前回复已完成。",
+			"settingTitle": "回复准备好时播放提示音",
+			"settingDescription": "适用于在后台等待耗时较长的回答。"
+		},
+		"links": {
+			"title": "外部链接",
+			"description": "选择在离开应用前，助手提供的链接是否需要安全确认。",
+			"settingTitle": "打开外部链接前进行确认",
+			"settingDescription": "按住 Ctrl/Cmd 点击仍可直接在新标签页中打开链接。"
+		}
+	}
+}

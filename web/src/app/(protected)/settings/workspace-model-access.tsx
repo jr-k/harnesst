@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Switch } from "@/components/ui/switch";
 import { useModelAccess } from "@/hooks/use-model-access";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -11,6 +12,7 @@ import { SettingsRow, SettingsSection } from "./settings-ui";
 
 /** Instance owner only: which ways of paying for models this workspace allows. */
 export default function WorkspaceModelAccess() {
+	const t = useTranslations("settings.workspaceModelAccess");
 	const { workspace, apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
 	const updateWorkspace = useWorkspacesStore((state) => state.updateWorkspace);
 	const refreshModels = useModelsStore((state) => state.refreshModels);
@@ -25,7 +27,7 @@ export default function WorkspaceModelAccess() {
 			await updateWorkspace(workspace.id, patch);
 			await refreshModels().catch(() => undefined);
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not update the billing methods."));
+			setError(getApiErrorMessage(caught, t("error")));
 		} finally {
 			setSaving(false);
 		}
@@ -33,15 +35,15 @@ export default function WorkspaceModelAccess() {
 
 	return (
 		<SettingsSection
-			title="Billing methods"
-			description="How models can be paid for in this workspace. Turning a method off keeps its keys and connected plans, they are just not used."
+			title={t("title")}
+			description={t("description")}
 		>
 			<SettingsRow
-				title="Workspace API keys"
-				description="Provider API keys and Ollama, paid by the workspace."
+				title={t("apiKeys.title")}
+				description={t("apiKeys.description")}
 				control={
 					<Switch
-						aria-label="Allow workspace API keys"
+						aria-label={t("apiKeys.label")}
 						checked={apiKeysEnabled}
 						disabled={!workspace || saving || (apiKeysEnabled && !subscriptionsEnabled)}
 						onCheckedChange={(checked) => {
@@ -51,11 +53,11 @@ export default function WorkspaceModelAccess() {
 				}
 			/>
 			<SettingsRow
-				title="Member subscriptions"
-				description="Each member runs models on their own Claude or ChatGPT plan."
+				title={t("subscriptions.title")}
+				description={t("subscriptions.description")}
 				control={
 					<Switch
-						aria-label="Allow member subscriptions"
+						aria-label={t("subscriptions.label")}
 						checked={subscriptionsEnabled}
 						disabled={!workspace || saving || (subscriptionsEnabled && !apiKeysEnabled)}
 						onCheckedChange={(checked) => {

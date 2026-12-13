@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "تعذّر رسم أيقونة الوكيل."
+	},
+	"apiErrors": {
+		"network": "خطأ في الشبكة",
+		"requestFailed": "فشل الطلب برمز الحالة {status}"
+	},
+	"artifacts": {
+		"attachFailed": "تعذّر إرفاق {filename}.",
+		"attachFailedWithDetail": "تعذّر إرفاق {filename}: {detail}",
+		"gone": "لم يعد هذا الملف متاحًا.",
+		"imageFailed": "تعذّر تحميل هذه الصورة.",
+		"imageForbidden": "ليس لديك حق الوصول إلى هذه الصورة.",
+		"listFailed": "تعذّر تحميل ملفات المحادثة.",
+		"saveFailed": "تعذّر حفظ تغييراتك.",
+		"unavailable": "هذا الملف غير متاح حاليًا. أعد المحاولة بعد قليل."
+	},
+	"attachments": {
+		"textTooLarge": "«{filename}» كبير جدًا لإرساله كنص: يمكن أن تحتوي الملفات النصية المرفقة على {max, number} حرف كحد أقصى في كل رسالة. تحتاج الملفات الأكبر إلى وكيل لديه بيئة معزولة.",
+		"tooManyFiles": "يمكن أن تحتوي الرسالة على {max, plural, zero {# ملف} one {ملف واحد} two {ملفين} few {# ملفات} many {# ملفًا} other {# ملف}} كحد أقصى."
+	},
+	"lastRun": {
+		"failed": "فشل التشغيل الأخير.",
+		"timeout": "تجاوز التشغيل الأخير الحد الزمني."
+	},
+	"projectDnd": {
+		"conversation": "محادثة"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "لم يعد نموذج هذه المحادثة متاحًا في مساحة العمل هذه.",
+		"sandboxUnavailable": "البيئة المعزولة لهذا الوكيل غير متاحة حاليًا.",
+		"staleInterrupt": "تمت معالجة هذه الموافقة في مكان آخر بالفعل."
+	},
+	"reasoningEffort": {
+		"high": "مرتفع",
+		"low": "منخفض",
+		"max": "أقصى",
+		"medium": "متوسط",
+		"minimal": "أدنى",
+		"none": "معطّل",
+		"xhigh": "مرتفع جدًا"
+	},
+	"roles": {
+		"admin": "مسؤول",
+		"editor": "محرر",
+		"member": "عضو",
+		"owner": "المالك"
+	},
+	"runErrors": {
+		"accessDenied": "لا يمكن الوصول إلى هذا النموذج",
+		"apiKeyRejected": "رفض مزوّد النموذج مفتاح API",
+		"contextWindowExceeded": "هذه المحادثة طويلة جدًا بالنسبة إلى النموذج",
+		"notFound": "لم يعد هذا النموذج متاحًا",
+		"overloaded": "مزوّد النموذج مثقل بالطلبات",
+		"providerError": "لم يتمكن مزوّد النموذج من الرد",
+		"rateLimited": "يفرض مزوّد النموذج حدًا لمعدل الطلبات",
+		"unknown": "حدث خطأ.",
+		"unreachable": "تعذّر الوصول إلى مزوّد النموذج"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "هذا الملف المشترك غير متاح.",
+		"unavailable": "هذه المحادثة المشتركة غير متاحة."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "تعذّر تحميل مخرجات الأداة ({status})."
+	},
+	"threadTabs": {
+		"untitled": "محادثة بلا عنوان"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} س {minutes} د",
+			"minutes": "{minutes} د {seconds} ث",
+			"seconds": "{seconds} ث"
+		},
+		"imageFilename": "صورة.{extension}",
+		"refusal": "رفض النموذج الرد على هذا الطلب.",
+		"toolExecutionFailed": "فشل تنفيذ الأداة"
+	}
+}

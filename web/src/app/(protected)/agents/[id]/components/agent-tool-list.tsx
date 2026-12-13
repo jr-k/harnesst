@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { ChevronsUpDown, Plus } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { Tooltip } from "react-tooltip";
 import { MCPServer } from "@/types/mcp-servers";
 import { ToolDiscoveryMode, ToolStatus } from "@/types/agents";
@@ -91,6 +92,8 @@ export default function AgentToolList({
 	resourceKind = "all",
 	query = "",
 }: AgentToolListProps) {
+	const t = useTranslations("agents.toolList");
+	const locale = useLocale();
 	const defaultsOverridden = mode === "agent" && toolDiscoveryMode === "lazy";
 	const [allMCPServers, setAllMCPServers] = useState<MCPServer[]>([]);
 	const [allSandboxes, setAllSandboxes] = useState<Sandbox[]>([]);
@@ -262,7 +265,7 @@ export default function AgentToolList({
 				<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 					<div className="flex items-center gap-2.5">
 						<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-							MCP Servers{" "}
+							{t("mcpServers")}{" "}
 							<span className="tracking-normal text-meta dark:text-panel-dim">
 								{enabledServers.length}
 							</span>
@@ -272,7 +275,7 @@ export default function AgentToolList({
 								<span className="h-3 w-px bg-border" aria-hidden="true" />
 								<button
 									type="button"
-									className="flex cursor-pointer items-center gap-1 text-[11.5px] font-medium text-meta transition-colors hover:text-foreground dark:text-panel-dim dark:hover:text-foreground"
+									className="flex cursor-pointer items-center gap-1 whitespace-nowrap text-[11.5px] font-medium text-meta transition-colors hover:text-foreground dark:text-panel-dim dark:hover:text-foreground"
 									onClick={() => {
 										setExpandedServerIds(
 											allServersExpanded
@@ -282,7 +285,7 @@ export default function AgentToolList({
 									}}
 								>
 									<ChevronsUpDown className="size-3" />
-									{allServersExpanded ? "Collapse all" : "Expand all"}
+									{allServersExpanded ? t("collapseAll") : t("expandAll")}
 								</button>
 							</>
 						)}
@@ -290,13 +293,13 @@ export default function AgentToolList({
 					{!readOnly && (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
+							className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 							onClick={() => {
 								openResourceDialog("mcp");
 							}}
 						>
 							<Plus className="size-3" />
-							Add server
+							{t("addServer")}
 						</button>
 					)}
 				</div>
@@ -347,8 +350,8 @@ export default function AgentToolList({
 				) : (
 					<div className="rounded-[10px] border border-dashed border-input px-4 py-6 text-center text-[13px] text-meta dark:text-panel-dim">
 						{enabledServers.length > 0
-							? `No MCP servers match “${query.trim()}”`
-							: "No MCP servers enabled"}
+							? t("noServersMatch", { query: query.trim() })
+							: t("noServers")}
 					</div>
 				)}
 			</section>}
@@ -356,7 +359,7 @@ export default function AgentToolList({
 			{resourceKind !== "mcp" && <section>
 				<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 					<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-						Sandboxes{" "}
+						{t("sandboxes")}{" "}
 						<span className="tracking-normal text-meta dark:text-panel-dim">
 							{enabledSandboxes.length}
 						</span>
@@ -364,13 +367,13 @@ export default function AgentToolList({
 					{!readOnly && enabledSandboxes.length === 0 && (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
+							className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 							onClick={() => {
 								openResourceDialog("sandbox");
 							}}
 						>
 							<Plus className="size-3" />
-							Add sandbox
+							{t("addSandbox")}
 						</button>
 					)}
 				</div>
@@ -408,8 +411,8 @@ export default function AgentToolList({
 				) : (
 					<div className="rounded-[10px] border border-dashed border-input px-4 py-6 text-center text-[13px] text-meta dark:text-panel-dim">
 						{enabledSandboxes.length > 0
-							? `No sandboxes match “${query.trim()}”`
-							: "No sandbox enabled"}
+							? t("noSandboxesMatch", { query: query.trim() })
+							: t("noSandbox")}
 					</div>
 				)}
 			</section>}
@@ -419,20 +422,20 @@ export default function AgentToolList({
 				onOpenChange={(open) => {
 					if (!open) setSandboxToRemove(null);
 				}}
-				title="Turn off code execution?"
-				description={
-					<>
-						This leaves {scriptSkillNames.length} enabled skill
-						{scriptSkillNames.length === 1 ? "" : "s"} without{" "}
-						{scriptSkillNames.length === 1 ? "its" : "their"} scripts:{" "}
+				title={t("turnOffCodeExecution.title")}
+				description={t.rich("turnOffCodeExecution.description", {
+					count: scriptSkillNames.length,
+					names: new Intl.ListFormat(locale, {
+						style: "long",
+						type: "conjunction",
+					}).format(scriptSkillNames),
+					strong: (chunks) => (
 						<span className="text-[12px] font-semibold text-foreground dark:text-foreground">
-							{scriptSkillNames.join(", ")}
+							{chunks}
 						</span>
-						. {scriptSkillNames.length === 1 ? "It stays" : "They stay"}{" "}
-						enabled, the instructions keep applying, the scripts are skipped.
-					</>
-				}
-				confirmLabel="Turn off"
+					),
+				})}
+				confirmLabel={t("turnOffCodeExecution.confirm")}
 				destructive
 				onConfirm={() => {
 					if (sandboxToRemove) handleRemoveSandbox(sandboxToRemove);

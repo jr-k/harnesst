@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "บทสนทนา",
+		"agents": "เอเจนต์",
+		"triggers": "ทริกเกอร์",
+		"mcpServers": "เซิร์ฟเวอร์ MCP",
+		"skills": "สกิล",
+		"usage": "การใช้งาน",
+		"users": "ผู้ใช้"
+	},
+	"pageTitles": {
+		"newAgent": "เอเจนต์ใหม่",
+		"agentThreads": "บทสนทนาของเอเจนต์",
+		"agent": "เอเจนต์",
+		"agents": "เอเจนต์",
+		"newTrigger": "ทริกเกอร์ใหม่",
+		"triggers": "ทริกเกอร์",
+		"addMcpServer": "เพิ่มเซิร์ฟเวอร์ MCP",
+		"mcpServers": "เซิร์ฟเวอร์ MCP",
+		"skills": "สกิล",
+		"usage": "การใช้งาน",
+		"users": "ผู้ใช้",
+		"projects": "โปรเจกต์",
+		"notifications": "การแจ้งเตือน",
+		"settings": "การตั้งค่า"
+	},
+	"account": {
+		"home": "หน้าแรก",
+		"user": "ผู้ใช้",
+		"profile": "โปรไฟล์",
+		"about": "เกี่ยวกับ",
+		"logOut": "ออกจากระบบ",
+		"workspace": "เวิร์กสเปซ"
+	},
+	"theme": {
+		"label": "ธีม",
+		"light": "สว่าง",
+		"system": "ระบบ",
+		"dark": "มืด"
+	},
+	"rail": {
+		"main": "หลัก",
+		"conversations": "บทสนทนา",
+		"hideConversations": "ซ่อนบทสนทนา",
+		"noAgentTitle": "ยังไม่มีเอเจนต์ให้แชทด้วย",
+		"noAgentCreate": "สร้างเอเจนต์เพื่อเริ่มบทสนทนา",
+		"noAgentAsk": "ขอให้ผู้แก้ไขเวิร์กสเปซสร้างเอเจนต์",
+		"createAgent": "สร้างเอเจนต์"
+	},
+	"titleBar": {
+		"forward": "ไปข้างหน้า",
+		"hideConversations": "ซ่อนบทสนทนา",
+		"showConversations": "แสดงบทสนทนา"
+	},
+	"supervision": {
+		"fallbackIdentity": "ผู้ใช้นี้",
+		"message": "กำลังกำกับดูแล {identity}<muted> ด้วยสิทธิ์ของผู้ใช้นี้</muted>",
+		"exitError": "ไม่สามารถออกจากการกำกับดูแลได้",
+		"exiting": "กำลังออก…",
+		"exit": "ออกจากการกำกับดูแล"
+	},
+	"subpage": {
+		"unsaved": "ยังไม่บันทึก",
+		"readOnly": "อ่านอย่างเดียว"
+	},
+	"workspacePage": {
+		"workspaceFallback": "เวิร์กสเปซ"
+	},
+	"noWorkspace": {
+		"openError": "ไม่สามารถเปิดเวิร์กสเปซได้ โปรดลองอีกครั้ง",
+		"chooseTitle": "เลือกเวิร์กสเปซ",
+		"createTitle": "สร้างเวิร์กสเปซ",
+		"chooseDescription": "เลือกเวิร์กสเปซที่คุณต้องการเปิด",
+		"createDescription": "คุณยังไม่ได้เป็นสมาชิกของเวิร์กสเปซใด สร้างเวิร์กสเปซเพื่อเริ่มเพิ่มเอเจนต์ ผู้คน และการผสานรวม",
+		"signOut": "ออกจากระบบ",
+		"createWorkspace": "สร้างเวิร์กสเปซ"
+	},
+	"thread": {
+		"untitled": "บทสนทนาไม่มีชื่อ",
+		"updateError": "ไม่สามารถอัปเดตบทสนทนาได้",
+		"markRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+		"markUnread": "ทำเครื่องหมายว่ายังไม่อ่าน",
+		"markComplete": "ทำเครื่องหมายว่าเสร็จสิ้น",
+		"reopen": "เปิดอีกครั้ง",
+		"move": "ย้ายบทสนทนา",
+		"delete": "ลบบทสนทนา",
+		"running": "กำลังทำงาน",
+		"completed": "เสร็จสิ้น",
+		"open": "เปิดอยู่"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "ไม่มีข้อมูลค่าใช้จ่าย",
+			"unavailableDescription": "ไม่ได้เก็บข้อมูลการใช้โทเค็นหรือราคาในแค็ตตาล็อกสำหรับการเรียกเหล่านี้ การเรียกโมเดลที่รองรับครั้งใหม่จะรวมข้อมูลการใช้งานโดยอัตโนมัติ",
+			"input": "อินพุต",
+			"cachedInput": "อินพุตที่แคช",
+			"cacheWrite": "เขียนแคช",
+			"output": "เอาต์พุต",
+			"tokens": "โทเค็น",
+			"cost": "ค่าใช้จ่าย",
+			"total": "รวม",
+			"partial": "{unpriced} จาก{total, plural, other {การเรียก # ครั้ง}}ไม่มีราคาหรือข้อมูลการใช้งาน ยอดรวมย่อยนี้ครอบคลุมเฉพาะการเรียกที่มีราคา",
+			"unavailableLabel": "ไม่พร้อมใช้งาน",
+			"noCalls": "ยังไม่มีการบันทึกการเรียกโมเดล",
+			"estimated": "ประมาณตามราคา API การสมัครใช้งาน {name} ของคุณครอบคลุมการเรียกเหล่านี้"
+		},
+		"quota": {
+			"unavailableTitle": "ไม่มีข้อมูลโควตา",
+			"unavailableDescription": "{name} ไม่ได้รายงานการใช้งานการสมัครใช้งานของคุณ โปรดลองอีกครั้งในอีกสักครู่",
+			"plan": "แผน {plan}",
+			"subscription": "การสมัครใช้งาน",
+			"noLimit": "ไม่มีการรายงานขีดจำกัดการใช้งานสำหรับแผนนี้",
+			"limitReached": "ถึงขีดจำกัดการใช้งานแล้ว {name} จะปฏิเสธคำขอใหม่จนกว่าขีดจำกัดจะรีเซ็ต",
+			"resetsNow": "รีเซ็ตตอนนี้",
+			"resetsInMinutes": "รีเซ็ตในอีก {minutes} นาที",
+			"resetsInHours": "รีเซ็ตในอีก {hours} ชม. {minutes} นาที",
+			"resetsAt": "รีเซ็ต {date}"
+		},
+		"usage": {
+			"viewLabel": "มุมมองการใช้งาน",
+			"cost": "ค่าใช้จ่าย",
+			"quota": "โควตา",
+			"modelAria": "โมเดล {name}",
+			"quotaAria": "{window} ใช้ไป {percent}",
+			"costAria": "ค่าใช้จ่าย {cost}",
+			"modelHint": "โมเดลที่ใช้ในบทสนทนานี้",
+			"mobileTitleWithQuota": "โมเดล ค่าใช้จ่าย และโควตา",
+			"mobileTitle": "โมเดลและค่าใช้จ่าย"
+		},
+		"project": {
+			"ariaLabel": "โปรเจกต์ {label}",
+			"openPage": "เปิดหน้าโปรเจกต์",
+			"openContext": "เปิดบริบท",
+			"openInstructions": "เปิดคำสั่ง",
+			"openAria": "เปิดโปรเจกต์ {label}",
+			"open": "เปิดโปรเจกต์"
+		},
+		"actions": {
+			"move": "ย้าย",
+			"moveToAnother": "ย้ายไปยังโปรเจกต์อื่น",
+			"moveToProject": "ย้ายไปยังโปรเจกต์",
+			"moveHintAnother": "จัดเก็บบทสนทนานี้ในโปรเจกต์อื่น",
+			"moveHint": "จัดเก็บบทสนทนานี้ในโปรเจกต์",
+			"renameHint": "ตั้งชื่อใหม่ให้บทสนทนานี้",
+			"renameAria": "เปลี่ยนชื่อบทสนทนา",
+			"deleteHint": "ลบบทสนทนานี้และประวัติ"
+		},
+		"mobile": {
+			"title": "ชื่อ",
+			"project": "โปรเจกต์",
+			"noProject": "ไม่มีโปรเจกต์",
+			"move": "ย้าย",
+			"openOptions": "เปิดตัวเลือกบทสนทนา",
+			"optionsTitle": "ตัวเลือกบทสนทนา",
+			"optionsDescription": "จัดการบทสนทนานี้และการตั้งค่าการแชร์",
+			"notifications": "การแจ้งเตือน"
+		},
+		"memory": {
+			"enabledAria": "เปิดใช้ความจำสำหรับบทสนทนานี้",
+			"disabledAria": "ปิดใช้ความจำสำหรับบทสนทนานี้",
+			"on": "เปิดความจำ",
+			"off": "ปิดความจำ",
+			"onHint": "เอเจนต์สามารถเรียกคืนและบันทึกความจำในบทสนทนานี้",
+			"offHint": "เอเจนต์จะไม่เรียกคืนหรือบันทึกความจำที่นี่",
+			"settings": "การตั้งค่าความจำ",
+			"settingsHint": "ตรวจสอบและจัดการสิ่งที่เอเจนต์จดจำ",
+			"settingsAria": "เปิดการตั้งค่าความจำ"
+		},
+		"notifications": {
+			"off": "ปิดการแจ้งเตือนสำหรับบทสนทนานี้",
+			"blocked": "เปิดการแจ้งเตือนสำหรับบทสนทนานี้ แต่เบราว์เซอร์นี้บล็อกไว้",
+			"browserOff": "เปิดการแจ้งเตือนสำหรับบทสนทนานี้ แต่ไม่ได้เปิดในเบราว์เซอร์นี้",
+			"notConfigured": "เปิดการแจ้งเตือนสำหรับบทสนทนานี้ แต่ยังไม่ได้กำหนดค่าพุชบนเซิร์ฟเวอร์นี้",
+			"on": "เปิดการแจ้งเตือนสำหรับบทสนทนานี้",
+			"switchAria": "การแจ้งเตือนสำหรับบทสนทนานี้",
+			"toggleOn": "เปิดการแจ้งเตือน",
+			"toggleOff": "ปิดการแจ้งเตือน",
+			"settings": "การตั้งค่าการแจ้งเตือน",
+			"settingsHint": "ค่าเริ่มต้นสำหรับบทสนทนาใหม่"
+		},
+		"agentHint": "เปิดการตั้งค่าเอเจนต์",
+		"noAccess": "ไม่มีสิทธิ์เข้าถึง",
+		"startedByTrigger": "{agent} / เริ่มโดยทริกเกอร์"
+	},
+	"tabs": {
+		"closeCompleted": "ปิดแท็บที่เสร็จสิ้น",
+		"closeAll": "ปิดแท็บทั้งหมด",
+		"closeTab": "ปิดแท็บ",
+		"closeOthers": "ปิดแท็บอื่น",
+		"closeLeft": "ปิดแท็บทางซ้าย",
+		"closeRight": "ปิดแท็บทางขวา",
+		"unread": "ยังไม่อ่าน",
+		"sheetTitle": "แท็บที่เปิดอยู่",
+		"conversationCount": "{count, plural, other {# บทสนทนา}}",
+		"closeCompletedShort": "ปิดที่เสร็จสิ้น",
+		"closeCompletedCount": "ปิดที่เสร็จสิ้น ({count})",
+		"closeOthersShort": "ปิดอื่นๆ",
+		"closeAllShort": "ปิดทั้งหมด",
+		"closeNamed": "ปิด {title}",
+		"showAll": "{count, plural, other {แสดงแท็บที่เปิดอยู่ทั้งหมด # แท็บ}}",
+		"openConversations": "บทสนทนาที่เปิดอยู่",
+		"newConversation": "บทสนทนาใหม่",
+		"options": "ตัวเลือกแท็บ"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "ตัวกรองเธรด",
+			"sourceName": "ตัวกรองแหล่งที่มาของเธรด",
+			"projectName": "ตัวกรองโปรเจกต์ของเธรด",
+			"completion": {
+				"mixed": {
+					"label": "ทั้งหมด",
+					"description": "แสดงบทสนทนาที่เปิดอยู่และที่เสร็จสิ้น"
+				},
+				"uncompleted": {
+					"label": "ยังไม่เสร็จ",
+					"description": "แสดงเฉพาะบทสนทนาที่เปิดอยู่"
+				},
+				"completed": {
+					"label": "เสร็จสิ้น",
+					"description": "แสดงเฉพาะบทสนทนาที่เสร็จสิ้น"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "เธรดทั้งหมด",
+					"description": "แสดงบทสนทนาและการเรียกใช้ทริกเกอร์"
+				},
+				"conversations": {
+					"label": "บทสนทนา",
+					"description": "แสดงเฉพาะบทสนทนา"
+				},
+				"triggers": {
+					"label": "การเรียกใช้ทริกเกอร์",
+					"description": "แสดงเฉพาะการเรียกใช้ทริกเกอร์"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "เธรดทั้งหมด",
+					"description": "แสดงเธรดทั้งที่มีและไม่มีโปรเจกต์"
+				},
+				"inProject": {
+					"label": "อยู่ในโปรเจกต์",
+					"description": "แสดงเฉพาะเธรดที่อยู่ในโปรเจกต์"
+				},
+				"noProject": {
+					"label": "ไม่มีโปรเจกต์",
+					"description": "แสดงเฉพาะเธรดที่ไม่มีโปรเจกต์"
+				}
+			}
+		},
+		"now": "ตอนนี้",
+		"today": "วันนี้",
+		"yesterday": "เมื่อวาน",
+		"lastWeek": "7 วันที่ผ่านมา",
+		"earlier": "ก่อนหน้านี้",
+		"showMore": "แสดงเพิ่มเติม",
+		"showMoreCount": "แสดงอีก {count}",
+		"searchAria": "ค้นหาบทสนทนา",
+		"clearSearch": "ล้างการค้นหา",
+		"newConversation": "บทสนทนาใหม่",
+		"bulkOptions": "ตัวเลือกแบบกลุ่ม",
+		"bulkOptionsAria": "ตัวเลือกแบบกลุ่มสำหรับ{count, plural, other {บทสนทนาที่เลือก # รายการ}}",
+		"deleteSelected": "ลบ{count, plural, other {บทสนทนาที่เลือก # รายการ}}",
+		"viewLabel": "มุมมองแถบด้านข้าง",
+		"threads": "เธรด",
+		"projects": "โปรเจกต์",
+		"unreadCount": "ยังไม่อ่าน {count}",
+		"recentThreads": "เธรดล่าสุด",
+		"viewAll": "ดูเธรดทั้งหมด",
+		"archivedAgent": "เอเจนต์ที่เก็บถาวร",
+		"lastRunFailed": "การเรียกใช้ล่าสุดล้มเหลว",
+		"slackThread": "เธรดเริ่มใน Slack",
+		"conversationCompleted": "บทสนทนาเสร็จสิ้น",
+		"conversationOpen": "บทสนทนาเปิดอยู่",
+		"select": "เลือก {title}",
+		"startedByTrigger": "เริ่มโดยทริกเกอร์",
+		"moreOptions": "ตัวเลือกเพิ่มเติม",
+		"noMatch": "ไม่มีบทสนทนาที่ตรงกับการค้นหานี้",
+		"bulkDelete": {
+			"title": "ลบบทสนทนาที่เลือกหรือไม่",
+			"description": "ข้อความและประวัติการเรียกใช้จะถูกลบอย่างถาวร การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+			"agentNote": "เอเจนต์: {name}",
+			"failed": "ลบไม่สำเร็จ"
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "การมองเห็นแบบส่วนตัว",
+			"workspace": "การมองเห็นระดับเวิร์กสเปซ",
+			"teams": "การมองเห็นระดับทีม",
+			"teamsNamed": "การมองเห็นระดับทีม: {teams}"
+		},
+		"deleteProject": {
+			"title": "ลบ {name} หรือไม่",
+			"description": "บทสนทนาและทริกเกอร์จะถูกแยกออกจากโปรเจกต์นี้ การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+			"confirm": "ลบโปรเจกต์",
+			"error": "ไม่สามารถลบโปรเจกต์ได้"
+		},
+		"deleteFolder": {
+			"title": "ลบ {name} หรือไม่",
+			"description": "บทสนทนา ทริกเกอร์ และโฟลเดอร์ย่อยจะย้ายขึ้นไปหนึ่งระดับ",
+			"confirm": "ลบโฟลเดอร์",
+			"error": "ไม่สามารถลบโฟลเดอร์ได้"
+		},
+		"deleteThread": {
+			"title": "ลบบทสนทนานี้หรือไม่",
+			"description": "ข้อความและประวัติการเรียกใช้จะถูกลบอย่างถาวร การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+			"error": "ไม่สามารถลบบทสนทนาได้"
+		},
+		"empty": "ยังไม่มีโปรเจกต์",
+		"createProject": "สร้างโปรเจกต์",
+		"newProject": "โปรเจกต์ใหม่",
+		"collapse": "ยุบ {name}",
+		"expand": "ขยาย {name}",
+		"moreOptions": "ตัวเลือกเพิ่มเติมสำหรับ {name}",
+		"newConversation": "บทสนทนาใหม่",
+		"newFolder": "โฟลเดอร์ใหม่",
+		"editProject": "แก้ไขโปรเจกต์",
+		"renameOrMove": "เปลี่ยนชื่อหรือย้าย",
+		"changeColor": "เปลี่ยนสี",
+		"folderColorError": "ไม่สามารถบันทึกสีโฟลเดอร์ได้",
+		"moveTrigger": "ย้ายทริกเกอร์"
+	},
+	"completion": {
+		"reopenAria": "เปิดบทสนทนาอีกครั้ง",
+		"completeAria": "ทำเครื่องหมายบทสนทนาว่าเสร็จสิ้น",
+		"completeTitle": "ทำเครื่องหมายว่าเสร็จสิ้น"
+	},
+	"placement": {
+		"project": "โปรเจกต์",
+		"folder": "โฟลเดอร์",
+		"noProject": "ไม่มีโปรเจกต์",
+		"projectRoot": "รากของโปรเจกต์",
+		"searchProjects": "ค้นหาโปรเจกต์",
+		"searchFolders": "ค้นหาโฟลเดอร์",
+		"move": "ย้าย",
+		"moving": "กำลังย้าย…",
+		"trigger": {
+			"title": "ย้ายทริกเกอร์",
+			"description": "เลือกโปรเจกต์และโฟลเดอร์สำหรับ {name}",
+			"descriptionFallback": "เลือกโปรเจกต์และโฟลเดอร์สำหรับทริกเกอร์นี้",
+			"error": "ไม่สามารถย้ายทริกเกอร์ได้"
+		},
+		"thread": {
+			"title": "ย้ายบทสนทนา",
+			"titleBulk": "ย้าย{count, plural, other {บทสนทนา # รายการ}}",
+			"description": "เลือกโปรเจกต์และโฟลเดอร์สำหรับ {title}",
+			"descriptionFallback": "เลือกโปรเจกต์และโฟลเดอร์สำหรับบทสนทนานี้",
+			"descriptionBulk": "เลือกโปรเจกต์และโฟลเดอร์สำหรับบทสนทนาที่เลือก",
+			"error": "ไม่สามารถย้ายบทสนทนาได้",
+			"partialError": "ไม่สามารถย้าย {failed} จาก{total, plural, other {บทสนทนา # รายการ}}ได้"
+		}
+	},
+	"folderDialog": {
+		"editTitle": "แก้ไขโฟลเดอร์",
+		"createTitle": "สร้างโฟลเดอร์",
+		"description": "เลือกชื่อ สี และตำแหน่งของโฟลเดอร์นี้",
+		"color": "สี",
+		"defaultColor": "สีเริ่มต้น",
+		"customColor": "สีโฟลเดอร์กำหนดเอง",
+		"parent": "โฟลเดอร์หลัก",
+		"saveError": "ไม่สามารถบันทึกโฟลเดอร์ได้",
+		"create": "สร้างโฟลเดอร์"
+	},
+	"projectDialog": {
+		"editTitle": "แก้ไขโปรเจกต์",
+		"createTitle": "สร้างโปรเจกต์",
+		"description": "จัดกลุ่มบทสนทนา ทริกเกอร์ และโฟลเดอร์ไว้ในพื้นที่ที่ใช้ร่วมกัน",
+		"nameAndIcon": "ชื่อและไอคอน",
+		"chooseEmoji": "เลือกอีโมจิของโปรเจกต์",
+		"namePlaceholder": "ชื่อโปรเจกต์",
+		"clearEmoji": "ล้างอีโมจิของโปรเจกต์",
+		"useFolderIcon": "ใช้ไอคอนโฟลเดอร์",
+		"descriptionPlaceholder": "อธิบายโปรเจกต์ จุดประสงค์ และเป้าหมาย",
+		"saveError": "ไม่สามารถบันทึกโปรเจกต์ได้",
+		"create": "สร้างโปรเจกต์"
+	},
+	"workspaceSwitcher": {
+		"switchError": "ไม่สามารถสลับเวิร์กสเปซได้ โปรดลองอีกครั้ง",
+		"ariaLabel": "เวิร์กสเปซ: {name}",
+		"loading": "กำลังโหลด",
+		"unavailable": "เวิร์กสเปซไม่พร้อมใช้งาน",
+		"searchPlaceholder": "ค้นหาเวิร์กสเปซ…",
+		"searchAria": "ค้นหาเวิร์กสเปซ",
+		"retry": "ลองโหลดเวิร์กสเปซอีกครั้ง",
+		"add": "เพิ่มเวิร์กสเปซ",
+		"edit": "แก้ไข {name}",
+		"empty": "ไม่พบเวิร์กสเปซ"
+	},
+	"workspaceForm": {
+		"nameRequired": "ป้อนชื่อเวิร์กสเปซ",
+		"preview": "ตัวอย่าง",
+		"emojiAndColor": "อีโมจิและสี",
+		"chooseEmoji": "เลือกอีโมจิของเวิร์กสเปซ",
+		"clearEmojiAria": "ล้างอีโมจิของเวิร์กสเปซ",
+		"clearEmoji": "ล้างอีโมจิ",
+		"color": "สีของเวิร์กสเปซ",
+		"clearColor": "ล้างสี {color}",
+		"useColor": "ใช้สี {color}",
+		"customColor": "สีกำหนดเอง",
+		"customColorAria": "สีเวิร์กสเปซกำหนดเอง",
+		"image": "รูปภาพเวิร์กสเปซ",
+		"createTitle": "สร้างเวิร์กสเปซ",
+		"createDescription": "สร้างพื้นที่แยกสำหรับเอเจนต์ ผู้คน และการผสานรวม",
+		"createError": "ไม่สามารถสร้างเวิร์กสเปซได้",
+		"editTitle": "แก้ไขเวิร์กสเปซ",
+		"editDescription": "อัปเดตลักษณะที่เวิร์กสเปซนี้แสดงต่อสมาชิก",
+		"updateError": "ไม่สามารถอัปเดตเวิร์กสเปซได้",
+		"lastWorkspace": "คุณไม่สามารถลบเวิร์กสเปซสุดท้ายของคุณได้",
+		"delete": "ลบเวิร์กสเปซ",
+		"deleteTitle": "ลบเวิร์กสเปซหรือไม่",
+		"deleteDescription": "การดำเนินการนี้จะลบ <strong>{name}</strong> อย่างถาวร รวมถึงเอเจนต์ เธรด การเรียกใช้ สกิล เซิร์ฟเวอร์ MCP การเป็นสมาชิกของผู้ใช้ และการตั้งค่าทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+		"deleteConfirm": "พิมพ์ <mono>{name}</mono> เพื่อยืนยัน",
+		"deleteError": "ไม่สามารถลบเวิร์กสเปซได้"
+	},
+	"about": {
+		"description": "เว็บไคลเอนต์โอเพนซอร์สสำหรับสร้างและเรียกใช้ผู้ช่วย AI ที่ขับเคลื่อนด้วย MCP",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend ไม่พร้อมใช้งาน",
+		"license": "อนุญาตภายใต้ AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "เปลี่ยนชื่อบทสนทนา",
+		"description": "ตั้งชื่อใหม่ให้บทสนทนานี้",
+		"label": "ชื่อ",
+		"placeholder": "ชื่อบทสนทนา",
+		"error": "ไม่สามารถเปลี่ยนชื่อบทสนทนาได้"
+	},
+	"bulkMenu": {
+		"updateError": "ไม่สามารถอัปเดตบทสนทนาได้",
+		"partialError": "ไม่สามารถอัปเดต {failed} จาก{total, plural, other {บทสนทนา # รายการ}}ได้",
+		"moveToProject": "ย้ายไปยังโปรเจกต์…",
+		"withCount": "{label} ({count})"
+	}
+}

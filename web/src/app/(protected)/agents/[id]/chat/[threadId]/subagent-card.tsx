@@ -2,6 +2,7 @@
 
 import { Fragment, memo, useMemo, useState } from "react";
 import { Loader2, XCircleIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { isAIMessage } from "@langchain/core/messages";
 import type { BaseMessage } from "@langchain/core/messages";
 import type { AnyStream, SubagentDiscoverySnapshot } from "@langchain/react";
@@ -46,11 +47,13 @@ import {
 import { type DescribeTool, ToolStep, type ToolStepProps } from "./tool-step";
 import { ElicitationForm } from "./elicitation-form";
 
-const formatElapsed = (ms: number) => {
-  if (ms < 1000) return `${Math.round(ms)}ms`;
+type SubagentT = ReturnType<typeof useTranslations<"chat.subagent">>;
+
+const formatElapsed = (ms: number, t: SubagentT) => {
+  if (ms < 1000) return t("elapsed.milliseconds", { ms: Math.round(ms) });
   const s = Math.round(ms / 1000);
-  if (s < 60) return `${s}s`;
-  return `${Math.floor(s / 60)}m ${s % 60}s`;
+  if (s < 60) return t("elapsed.seconds", { seconds: s });
+  return t("elapsed.minutes", { minutes: Math.floor(s / 60), seconds: s % 60 });
 };
 
 /** The subagent's own conversation as a nested rail: ✦ italic lines for its
@@ -206,6 +209,7 @@ export const SubAgentCard = memo(function SubAgentCard({
   modelUnavailable,
   readOnly,
 }: SubAgentCardProps) {
+  const t = useTranslations("chat.subagent");
   const { status, startedAt, completedAt } = subagent;
   // Scoped projections that keep flowing across a HITL pause (the SDK's own
   // end at the first terminal lifecycle — see the hook module).
@@ -289,7 +293,7 @@ export const SubAgentCard = memo(function SubAgentCard({
           />
         </span>
       }
-      title={`Ask ${agent?.name ?? subagent.name.replaceAll("_", " ")}`}
+      title={t("ask", { name: agent?.name ?? subagent.name.replaceAll("_", " ") })}
       summary={subagent.taskInput}
       lockOpen={autoOpen || (isInterrupted && awaitingDecision)}
       onOpenChange={() => {
@@ -306,12 +310,12 @@ export const SubAgentCard = memo(function SubAgentCard({
           <XCircleIcon className="size-3.5 text-destructive" />
         ) : elapsed != null ? (
           <span className="font-mono text-[10.5px] text-meta dark:text-panel-dim">
-            {formatElapsed(elapsed)}
+            {formatElapsed(elapsed, t)}
           </span>
         ) : undefined
       }
     >
-      <ChainBand label="Task" text={subagent.taskInput}>
+      <ChainBand label={t("task")} text={subagent.taskInput}>
         {todos.length > 0 && <TodoList todos={todos} className="mb-3" />}
         <SubAgentConversation
           messages={messages}
@@ -330,7 +334,7 @@ export const SubAgentCard = memo(function SubAgentCard({
           inputDisabled={resumeInFlight || modelUnavailable || readOnly}
         />
         {isError && subagent.error != null && (
-          <StepSection label="Error" error className="mt-2">
+          <StepSection label={t("error")} error className="mt-2">
             <StepCode value={subagent.error} />
           </StepSection>
         )}
@@ -347,6 +351,7 @@ export const SubAgentProgress = memo(function SubAgentProgress({
 }: {
   subagents: SubagentDiscoverySnapshot[];
 }) {
+  const t = useTranslations("chat.subagent");
   const total = subagents.length;
   if (total <= 1) return null;
   const completed = subagents.filter(isDone).length;
@@ -360,10 +365,11 @@ export const SubAgentProgress = memo(function SubAgentProgress({
         />
       </div>
       <span>
-        <span className="font-mono">
-          {completed}/{total}
-        </span>{" "}
-        complete
+        {t.rich("progress", {
+          completed,
+          total,
+          count: (chunks) => <span className="font-mono">{chunks}</span>,
+        })}
       </span>
     </div>
   );
@@ -376,6 +382,7 @@ export const SynthesisIndicator = memo(function SynthesisIndicator({
   subagents: SubagentDiscoverySnapshot[];
   isCoordinatorStreaming: boolean;
 }) {
+  const t = useTranslations("chat.subagent");
   if (
     !isCoordinatorStreaming ||
     subagents.length === 0 ||
@@ -390,7 +397,7 @@ export const SynthesisIndicator = memo(function SynthesisIndicator({
       )}
     >
       <Loader size={12} className="animate-spin" />
-      Synthesizing results…
+      {t("synthesizing")}
     </div>
   );
 });

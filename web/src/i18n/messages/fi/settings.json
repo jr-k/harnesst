@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Kieli",
+		"title": "Käyttöliittymän kieli",
+		"description": "Valikot, painikkeet ja viestit näkyvät tällä kielellä kaikilla laitteilla, joille kirjaudut.",
+		"error": "Kieltä ei voitu tallentaa."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Yleiset",
+			"appearance": "Ulkoasu",
+			"notifications": "Ilmoitukset",
+			"keyboard": "Näppäimistö",
+			"computer": "Tietokone",
+			"profile": "Profiili",
+			"security": "Suojaus",
+			"connectedAccounts": "Yhdistetyt tilit",
+			"memories": "Muistit",
+			"threads": "Keskustelut",
+			"tokens": "Käyttötunnukset",
+			"advanced": "Lisäasetukset",
+			"about": "Tietoja",
+			"models": "Mallit",
+			"sandboxes": "Hiekkalaatikot",
+			"authentication": "Tunnistautuminen",
+			"messaging": "Viestintä",
+			"observability": "Havainnoitavuus",
+			"branding": "Brändäys"
+		},
+		"shortLabels": {
+			"appearance": "Teema",
+			"notifications": "Ilmoitukset",
+			"keyboard": "Näppäimet",
+			"connectedAccounts": "Tilit",
+			"tokens": "Tunnukset",
+			"authentication": "Kirjautuminen",
+			"observability": "Jäljitys"
+		},
+		"groups": {
+			"account": "Tili",
+			"app": "Sovellus",
+			"ai": "Tekoäly",
+			"access": "Käyttöoikeudet",
+			"integrations": "Integraatiot",
+			"workspace": "Työtila"
+		},
+		"keywords": {
+			"general": "lähetä pikanäppäin enter agentti vaiheet päättely ulkoiset linkit käyttöönotto onboarding",
+			"appearance": "teema tumma vaalea järjestelmä",
+			"notifications": "selain push ääni vastaus ilmoitus",
+			"keyboard": "pikanäppäimet näppäinoikotiet hotkeys",
+			"computer": "hyväksyntä salli estä komentotulkki komennot tiedostot järjestelmä",
+			"profile": "nimi sähköposti kuva avatar aktiivisuus tilastot tokenit putki",
+			"security": "salasana kaksivaiheinen 2fa todennus varakoodit",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude tilaus mcp oauth",
+			"memories": "muisti",
+			"threads": "keskustelut arkisto",
+			"tokens": "api henkilökohtainen käyttötunnus pat kehittäjä",
+			"advanced": "ympäristömuuttujat env vaihe raja rekursio aikakatkaisu kesto säilytys lokit virheenkorjaus debug palvelin",
+			"about": "versio lisenssi github",
+			"models": "llm palveluntarjoaja api-avain openai anthropic ollama oletus nopea",
+			"sandboxes": "koodin suoritus daytona opensandbox",
+			"authentication": "google oauth 2fa kaksivaiheinen",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse jäljitys traces",
+			"branding": "nimi logo ulkoasu merkki"
+		}
+	},
+	"nav": {
+		"scope": "Asetusten laajuus",
+		"personal": "Henkilökohtaiset",
+		"workspace": "Työtila",
+		"yourSettings": "Omat asetuksesi",
+		"workspaceSettings": "Työtilan asetukset",
+		"workspaceScope": "Koskee kaikkia tämän työtilan jäseniä.",
+		"personalScope": "Vaikuttaa vain tiliisi ja tähän selaimeen.",
+		"search": "Hae asetuksista",
+		"clearSearch": "Tyhjennä haku",
+		"noMatch": "Mikään asetus ei vastaa hakua."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Kopioi uusi tunnuksesi nyt, et näe sitä enää uudelleen.",
+			"copyFailed": "Kopiointi epäonnistui, valitse yllä oleva tunnus ja kopioi se manuaalisesti.",
+			"copied": "Kopioitu!"
+		},
+		"descriptions": {
+			"keyboard": "Pikanäppäimet, jotka toimivat kaikkialla sovelluksessa.",
+			"computerDesktop": "Mitä agentit voivat tehdä tällä tietokoneella sisäänrakennetun Computer-palvelimen kautta: komentotulkin komentoja ja tiedostoja.",
+			"computerWeb": "Mitä agentit voivat tehdä omilla tietokoneillasi, jotka on yhdistetty Harnesst-työpöytäsovelluksella: komentotulkin komentoja ja tiedostoja.",
+			"memories": "Henkilökohtaisia tietoja, jotka avustajasi voivat muistaa keskustelusta toiseen.",
+			"threads": "Etsi ja hallitse keskusteluja, jotka olet aloittanut tässä työtilassa.",
+			"tokens": "Todenna ulkoiset palvelut API:a vasten: n8n, invoke-päätepiste, skriptit. Tunnukset toimivat sinun nimissäsi.",
+			"advanced": "Ympäristömuuttujat, joilla paikallinen palvelin käynnistyy. Muutokset tulevat voimaan uudelleenkäynnistyksen jälkeen.",
+			"models": "Valitse, mitä palveluntarjoajia ja malleja tämä työtila voi käyttää ja mikä niistä vastaa oletuksena.",
+			"sandboxes": "Suoritusympäristöt, joissa agentit suorittavat koodia.",
+			"authentication": "Tämän työtilan kirjautumistavat ja suojausvaatimukset.",
+			"messaging": "Anna agenttien vastata Slackissa, Telegramissa ja WhatsAppissa.",
+			"observability": "Lähetä agenttien jäljitykset, kustannukset ja generoinnit Langfuseen.",
+			"branding": "Nimi, logo ja Android-ilmoitusmerkki, jotka kaikki jäsenet näkevät."
+		},
+		"notice": {
+			"addApiKey": "Lisää alle palveluntarjoajan {provider} API-avain, jotta keskustelut voidaan laskuttaa työtilalta.",
+			"connectSubscription": "Yhdistä alle {provider}-tilauksesi, jotta keskustelusi voidaan laskuttaa omasta tilauksestasi.",
+			"backToConversation": "Takaisin keskusteluun",
+			"dismiss": "Sulje"
+		},
+		"revoke": {
+			"title": "Peruutetaanko ”{name}”?",
+			"description": "Kaikki tätä tunnusta käyttävät palvelut menettävät pääsyn välittömästi.",
+			"confirm": "Peruuta tunnus",
+			"label": "Peruuta {name}"
+		},
+		"tokens": {
+			"token": "Tunnus",
+			"created": "Luotu",
+			"emptyTitle": "Ei vielä henkilökohtaisia käyttötunnuksia.",
+			"emptyDescription": "Luo tunnus ulkoisten palvelujen todentamiseen.",
+			"adminOnly": "Henkilökohtaisia käyttötunnuksia hallitsevat työtilan järjestelmänvalvojat."
+		},
+		"trail": {
+			"workspace": "työtila",
+			"settings": "asetukset"
+		},
+		"forbidden": {
+			"title": "Riittämättömät oikeudet",
+			"message": "Sinulla ei ole lupaa suorittaa tätä toimintoa."
+		},
+		"apiDocumentation": "API-dokumentaatio",
+		"generateToken": "Luo tunnus",
+		"tabBar": {
+			"workspace": "Asetusosiot",
+			"personal": "Profiiliosiot"
+		}
+	},
+	"copyLink": {
+		"label": "Kopioi {command}"
+	},
+	"createToken": {
+		"title": "Luo tunnus",
+		"description": "Tunnus toimii sinun nimissäsi. Näet sen vain kerran, joten tallenna se palveluun, joka sitä tarvitsee.",
+		"namePlaceholder": "esim. n8n-integraatio",
+		"submit": "Luo tunnus",
+		"error": "Tapahtui virhe"
+	},
+	"general": {
+		"saveChoiceError": "Tätä valintaa ei voitu tallentaa.",
+		"conversations": {
+			"section": "Keskustelut",
+			"agent": {
+				"title": "Uusien keskustelujen agentti",
+				"description": "Agentti, jolla uusi keskustelu avautuu. Ilman aiempaa keskustelua käytetään oletusagenttia.",
+				"default": "Oletusagentti",
+				"lastUsed": "Viimeksi käytetty agentti"
+			},
+			"sendShortcut": {
+				"title": "Lähetyksen pikanäppäin",
+				"description": "Valitse näppäimet, joilla viesti lähetetään tässä selaimessa. Shift+Enter lisää aina uuden rivin.",
+				"enter": "Lähetä Enterillä",
+				"modEnter": "Lähetä {mod}Enterillä"
+			},
+			"expandSteps": {
+				"title": "Laajenna agentin vaiheet",
+				"description": "Avaa jokaisen vastauksen päättely- ja työkaluvaiheet oletuksena tässä selaimessa. Vaiheet pysyvät näkyvissä agentin työskennellessä."
+			},
+			"externalLinks": {
+				"title": "Vahvista ennen ulkoisten linkkien avaamista",
+				"description": "Tavallinen napsautus vastausten linkkeihin näyttää turvavahvistuksen. {mod}napsautus avaa ne suoraan uudessa välilehdessä."
+			}
+		},
+		"onboarding": {
+			"section": "Käyttöönotto",
+			"title": "Asetusten esittely",
+			"description": "Käy asetusvalinnat uudelleen läpi. Nykyiset valintasi eivät muutu.",
+			"opening": "Avataan…",
+			"viewAgain": "Näytä uudelleen",
+			"resetError": "Asetusten käyttöönottoa ei voitu nollata."
+		}
+	},
+	"appearance": {
+		"colors": "Värit",
+		"theme": {
+			"title": "Teema",
+			"description": "Vaaleat tai tummat värit. Järjestelmä noudattaa laitteesi asetusta.",
+			"light": "Vaalea",
+			"system": "Järjestelmä",
+			"dark": "Tumma"
+		},
+		"workspace": "Työtila",
+		"branding": {
+			"title": "Brändäys",
+			"description": "Nimi ja logo, jotka kaikki jäsenet näkevät, tällä hetkellä {appName}.",
+			"edit": "Muokkaa brändäystä"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Tarkistetaan ilmoitusten tilaa…",
+			"unsupported": "Tämä selain ei tue Web Push -ilmoituksia.",
+			"notConfigured": "Selaimen ilmoituksia ei ole määritetty tässä asennuksessa.",
+			"denied": "Lupa on estetty. Salli ilmoitukset selaimesi sivustoasetuksista ja yritä uudelleen.",
+			"disabled": "Saat järjestelmäilmoituksen, kun vastaus on valmis, vaikka tämä välilehti olisi taustalla.",
+			"enabled": "Järjestelmäilmoitukset ovat käytössä tässä selaimessa.",
+			"error": "Ilmoitusten tilaa ei voitu tarkistaa."
+		},
+		"about": {
+			"title": "Mistä sinulle ilmoitetaan",
+			"descriptionDesktop": "Valitse, milloin {appName} ilmoittaa sinulle, kun olet toisessa sovelluksessa.",
+			"descriptionWeb": "Valitse, milloin {appName} tavoittaa sinut aktiivisen välilehden ulkopuolella."
+		},
+		"newConversations": {
+			"title": "Ilmoita uusista keskusteluista oletuksena",
+			"description": "Jokainen keskustelu alkaa tällä asetuksella, minkä jälkeen sillä on oma kytkin keskustelun otsikossa. Jo aloitetut keskustelut säilyttävät omansa."
+		},
+		"thisApp": "Tämä sovellus",
+		"thisBrowser": "Tämä selain",
+		"system": "Järjestelmäilmoitukset",
+		"desktopDescription": "{appName} näyttää ne, kun sovellus on auki, myös taustalla. Jos niitä ei näy, salli ilmoitukset sovellukselle {appName} järjestelmäasetuksista.",
+		"sounds": {
+			"section": "Äänet",
+			"title": "Toista ääni, kun vastaus on valmis",
+			"description": "Lyhyt ääni, kun agentti on vastannut. Tallennetaan tähän selaimeen."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Tätä valintaa ei voitu tallentaa.",
+		"approvals": {
+			"section": "Hyväksynnät",
+			"title": "Salli kaikki Computer-toiminnot",
+			"descriptionDesktop": "Agentit suorittavat komentotulkin komentoja ja muuttavat tiedostoja tällä tietokoneella kysymättä ensin. Tiedostojen ja kansioiden lukeminen ei koskaan kysy.",
+			"descriptionWeb": "Agentit suorittavat komentotulkin komentoja ja muuttavat tiedostoja tietokoneillasi kysymättä ensin. Tiedostojen ja kansioiden lukeminen ei koskaan kysy."
+		},
+		"computers": {
+			"section": "Tietokoneet",
+			"description": "Avaa tämä palvelin Harnesst-työpöytäsovelluksessa, niin agenttisi voivat suorittaa komentoja ja käsitellä tiedostoja kyseisellä tietokoneella sovelluksen ollessa auki.",
+			"turnedOff": "Järjestelmänvalvoja on poistanut yhdistetyt tietokoneet käytöstä tässä työtilassa, joten sen agentit eivät voi käyttää niitä.",
+			"loading": "Ladataan tietokoneitasi…",
+			"emptyTitle": "Ei vielä yhdistettyä tietokonetta",
+			"emptyDescription": "Asenna Harnesst-työpöytäsovellus, valitse Yhdistä palvelimeen ja anna tämän palvelimen osoite.",
+			"getApp": "Hanki sovellus",
+			"online": "Verkossa",
+			"offline": "Ei verkossa",
+			"lastSeen": "Nähty viimeksi {date}",
+			"sudoTitle": "Järjestelmänvalvojan oikeudet: {name}",
+			"loadError": "Tietokoneitasi ei voitu ladata.",
+			"removeError": "Tätä tietokonetta ei voitu poistaa."
+		},
+		"sudo": {
+			"title": "Järjestelmänvalvojan oikeudet",
+			"password": "Istunnon salasana sudoa varten",
+			"unsupported": "Ei saatavilla tässä järjestelmässä. Windows pyytää järjestelmänvalvojan hyväksyntää omassa ikkunassaan.",
+			"savedHere": "Tallennettu, joten sudo-komennon hyväksyminen ei enää kysy sitä. Se tallennetaan salattuna tälle tietokoneelle ja piilotetaan komentojen tulosteesta.",
+			"savedOn": "Tallennettu, joten sudo-komennon hyväksyminen ei enää kysy sitä. Se tallennetaan salattuna tietokoneelle {computer} ja piilotetaan komentojen tulosteesta.",
+			"notSavedHere": "Ilman sitä jokainen sudo-komento kysyy salasanaa, kun hyväksyt sen. Se tarkistetaan sudolla ennen tallennusta ja tallennetaan sitten salattuna tälle tietokoneelle.",
+			"notSavedOn": "Ilman sitä jokainen sudo-komento kysyy salasanaa, kun hyväksyt sen. Se tarkistetaan sudolla ennen tallennusta ja tallennetaan sitten salattuna tietokoneelle {computer}.",
+			"addPassword": "Lisää salasana",
+			"placeholder": "Tietokoneen istunnon salasana",
+			"checking": "Tarkistetaan…",
+			"loadError": "Tätä asetusta ei voitu ladata.",
+			"saveChoiceError": "Tätä valintaa ei voitu tallentaa.",
+			"saveError": "Salasanaa ei voitu tallentaa.",
+			"autoApprove": {
+				"title": "Käytä sudoa kysymättä",
+				"descriptionSaved": "Komennot suoritetaan järjestelmänvalvojana tallennetulla salasanalla pyytämättä sinulta hyväksyntää.",
+				"descriptionNotSaved": "Tallenna ensin istunnon salasana. Siihen asti jokainen sudo-komento pyytää hyväksyntääsi."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Siirry",
+			"description": "Pidä {mod} painettuna hetken nähdäksesi nämä numerot vasemmassa palkissa."
+		},
+		"window": {
+			"section": "Ikkuna",
+			"toggleSidebar": "Näytä tai piilota sivupalkki"
+		},
+		"composer": {
+			"section": "Kirjoituskenttä",
+			"send": "Lähetä viesti",
+			"sendDescription": "Muuta sitä kohdassa Yleiset.",
+			"newLine": "Lisää uusi rivi"
+		},
+		"lists": {
+			"section": "Luettelot ja editorit",
+			"search": "Hae nykyisestä luettelosta",
+			"saveFile": "Tallenna projektitiedosto"
+		}
+	},
+	"about": {
+		"versions": "Sovelluksen {appName} versiot",
+		"webApp": {
+			"title": "Verkkosovellus",
+			"description": "Käyttöliittymä, jota käytät nyt."
+		},
+		"server": {
+			"title": "Palvelin",
+			"description": "Taustapalvelu, johon tämä sovellus on yhdistetty.",
+			"unavailable": "Ei saatavilla"
+		},
+		"openSource": {
+			"section": "Avoin lähdekoodi",
+			"sourceCode": "Lähdekoodi",
+			"description": "Harnesst on avoimen lähdekoodin verkkoasiakas MCP-pohjaisille tekoälyavustajille.",
+			"license": "Lisenssi"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Päivitä Harnesst muuttaaksesi näitä asetuksia täällä.",
+		"saveError": "Harnesst ei voinut tallentaa näitä asetuksia.",
+		"restartError": "Harnesst ei voinut käynnistää paikallista palvelinta uudelleen.",
+		"banner": {
+			"unsaved": "Tallentamattomia muutoksia",
+			"unsavedDescription": "Tallennetut asetukset tulevat voimaan, kun paikallinen palvelin käynnistyy seuraavan kerran.",
+			"restartTitle": "Käynnistä paikallinen palvelin uudelleen ottaaksesi muutokset käyttöön",
+			"restartDescription": "Käynnissä olevat keskustelut keskeytyvät. Sovellus avautuu uudelleen tälle sivulle.",
+			"notSaved": "Ei tallennettu",
+			"discard": "Hylkää",
+			"restart": "Käynnistä uudelleen nyt",
+			"restarting": "Käynnistetään uudelleen…"
+		},
+		"sections": {
+			"agents": "Agentit",
+			"runs": "Suoritukset",
+			"triggers": "Laukaisimet",
+			"diagnostics": "Vianmääritys"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Vaiheiden raja",
+				"description": "Vaiheet, jotka agentti voi ottaa yhdellä vuorolla, noin puolet niistä työkalukutsuja. Rajan jälkeen agentti pysähtyy ja pyytää sinua jatkamaan."
+			},
+			"maxDuration": {
+				"title": "Suorituksen enimmäiskesto",
+				"description": "Suoritus, joka on yhä käynnissä tämän jälkeen, pysäytetään. 0 tarkoittaa, ettei rajaa ole."
+			},
+			"runHistory": {
+				"title": "Suoritushistoria",
+				"description": "Kuinka kauan päättyneet suoritukset säilytetään."
+			},
+			"checkInterval": {
+				"title": "Tarkistusväli",
+				"description": "Kuinka usein ajastetut laukaisimet tarkistetaan: laukaisin voi laueta enintään tämän verran myöhässä."
+			},
+			"logLevel": {
+				"title": "Palvelimen lokitaso",
+				"description": "Kuinka paljon paikallinen palvelin kirjoittaa tiedostoon backend.log."
+			}
+		},
+		"units": {
+			"steps": "vaihetta",
+			"seconds": "s",
+			"days": "päivää"
+		},
+		"defaultOption": "Oletus ({value})",
+		"errors": {
+			"oneOf": "Jokin seuraavista: {options}.",
+			"wholeNumber": "Anna kokonaisluku.",
+			"atLeast": "Vähintään {min}.",
+			"nameVariable": "Anna muuttujalle nimi.",
+			"keyPattern": "Vain isoja kirjaimia, numeroita ja alaviivoja.",
+			"knownKey": "Aseta se yllä olevassa osiossa.",
+			"duplicate": "Lueteltu kahdesti."
+		},
+		"other": {
+			"title": "Muut muuttujat",
+			"description": "Mikä tahansa muu asetus, jonka palvelin lukee ympäristöstään. Tyhjät arvot ohitetaan.",
+			"add": "Lisää muuttuja",
+			"empty": "Ei muita muuttujia.",
+			"namePlaceholder": "NIMI",
+			"nameLabel": "Muuttujan nimi",
+			"valuePlaceholder": "arvo",
+			"valueOf": "Muuttujan {name} arvo",
+			"valueOfVariable": "Muuttujan arvo",
+			"remove": "Poista {name}",
+			"removeVariable": "Poista muuttuja"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Ei yhdistetty",
+		"connected": "Yhdistetty",
+		"connectedAs": "Yhdistetty tilillä {email}",
+		"plan": "{plan}-tilaus",
+		"connect": "Yhdistä",
+		"starting": "Käynnistetään…",
+		"connecting": "Yhdistetään…",
+		"disconnect": "Katkaise yhteys",
+		"disconnectChatgpt": {
+			"title": "Katkaistaanko ChatGPT-tilauksesi yhteys?",
+			"description": "Keskustelusi ja laukaisimesi käyttävät jälleen työtilan OpenAI-API-avainta. OpenAI-mallit eivät ole käytettävissäsi, jos työtilalla ei ole avainta."
+		},
+		"disconnectClaude": {
+			"title": "Katkaistaanko Claude-tilauksesi yhteys?",
+			"description": "Keskustelusi ja laukaisimesi käyttävät jälleen työtilan Anthropic-API-avainta. Claude-mallit eivät ole käytettävissäsi, jos työtilalla ei ole avainta."
+		},
+		"chatgptInstructions": "Avaa OpenAI:n kirjautumissivu, kirjaudu ChatGPT-tililläsi ja anna koodi <code>{userCode}</code>. Koodi vanhenee klo {time}.",
+		"openSignIn": "Avaa kirjautumissivu",
+		"waiting": "Odotetaan hyväksyntää",
+		"claudeInstructions": "Kirjaudu Claude-tililläsi. Kun olet hyväksynyt pääsyn, Anthropic näyttää koodin. Liitä se tähän. Kirjautuminen vanhenee klo {time}.",
+		"openAnthropic": "Avaa Anthropic",
+		"pasteCode": "Liitä koodi",
+		"finish": "Viimeistele yhteys",
+		"errors": {
+			"load": "Tilauksiasi ei voitu ladata.",
+			"codeExpired": "Kirjautumiskoodi vanheni. Aloita alusta saadaksesi uuden.",
+			"chatgptFailed": "ChatGPT-kirjautuminen epäonnistui.",
+			"chatgptStart": "ChatGPT-kirjautumista ei voitu aloittaa.",
+			"claudeStart": "Claude-kirjautumista ei voitu aloittaa.",
+			"claudeFinish": "Claude-kirjautumista ei voitu viimeistellä.",
+			"disconnect": "Tilauksesi yhteyttä ei voitu katkaista."
+		}
+	},
+	"overview": {
+		"noneYet": "Ei vielä",
+		"heatmap": {
+			"day": "{tokens} tokenia / {count, plural, one {{calls} mallikutsu} other {{calls} mallikutsua}} {date}",
+			"noActivity": "Ei aktiivisuutta {date}",
+			"less": "Vähemmän",
+			"more": "Enemmän"
+		},
+		"stats": {
+			"tokens": "Tokenit",
+			"overAYear": "Vuoden aikana",
+			"recordDay": "Ennätyspäivä",
+			"noActivity": "Ei aktiivisuutta",
+			"modelCalls": "Mallikutsut",
+			"currentStreak": "Nykyinen putki",
+			"longestStreak": "Pisin putki",
+			"days": "{count, plural, one {# päivä} other {# päivää}}",
+			"since": "Alkaen {date}",
+			"startOne": "Aloita tänään",
+			"range": "{start}–{end}"
+		},
+		"activity": {
+			"title": "Aktiivisuus",
+			"description": "{count, plural, one {# aktiivinen päivä} other {# aktiivista päivää}} viimeisen vuoden aikana, tokeneina päivässä.",
+			"loadError": "Aktiivisuuttasi ei voitu ladata."
+		},
+		"summary": {
+			"title": "Yleiskatsaus",
+			"topProvider": "Käytetyin palveluntarjoaja",
+			"topModel": "Käytetyin malli",
+			"mostActiveDay": "Aktiivisin päivä",
+			"spend": "Kulut"
+		},
+		"agents": {
+			"title": "Käytetyimmät agentit",
+			"empty": "Keskustele agentin kanssa nähdäksesi sen tässä."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Tallenna varakoodisi",
+			"description": "Kukin koodi toimii kerran. Tallenna ne turvalliseen paikkaan ennen tämän paneelin sulkemista.",
+			"copyAll": "Kopioi kaikki",
+			"done": "Olen tallentanut nämä koodit",
+			"fileTitle": "Sovelluksen {appName} varakoodit",
+			"fileNote": "Kutakin koodia voi käyttää kerran."
+		},
+		"identity": {
+			"title": "Henkilötiedot",
+			"description": "Nimesi ja avatarisi näkyvät muille työtilan jäsenille.",
+			"photo": "Profiilikuva",
+			"firstName": "Etunimi",
+			"lastName": "Sukunimi",
+			"email": "Sähköposti",
+			"save": "Tallenna profiili",
+			"updated": "Profiili päivitetty.",
+			"updateError": "Profiiliasi ei voitu päivittää."
+		},
+		"header": {
+			"fallbackName": "Profiili",
+			"edit": "Muokkaa profiilia",
+			"roles": {
+				"admin": "Järjestelmänvalvoja",
+				"editor": "Muokkaaja",
+				"member": "Jäsen"
+			}
+		},
+		"messaging": {
+			"title": "Viestintäidentiteetit",
+			"description": "Katso, miten viestipalvelut tunnistavat sinut, kun lähetät viestin agentille.",
+			"notLinked": "Ei linkitetty",
+			"linkedAs": "Linkitetty nimellä {name}",
+			"slackLinked": "Linkitetty {count, plural, one {# Slack-työtilassa} other {# Slack-työtilassa}}",
+			"telegramUser": "Telegram-käyttäjä",
+			"whatsAppUser": "WhatsApp-käyttäjä",
+			"link": "Linkitä {provider}",
+			"open": "Avaa {provider}",
+			"unlink": "Poista linkitys",
+			"generating": "Luodaan…",
+			"check": "Tarkista yhteys",
+			"checking": "Tarkistetaan…",
+			"slackInstructions": "Lähetä <code>{command}</code> yksityisviestinä mille tahansa tähän työtilaan yhdistetylle Slack-botille. Koodi vanhenee 10 minuutissa ja sitä voi käyttää vain kerran.",
+			"telegramInstructions": "Lähetä <code>{command}</code> yksityisessä keskustelussa botin kanssa. Koodi vanhenee 10 minuutissa ja sitä voi käyttää vain kerran.",
+			"whatsAppInstructions": "Lähetä <code>{command}</code> agentin WhatsApp-numeroon. Koodi vanhenee 10 minuutissa ja sitä voi käyttää vain kerran.",
+			"errors": {
+				"load": "Joitakin yhdistettyjä tilejä ei voitu ladata.",
+				"code": "Linkityskoodia palvelulle {provider} ei voitu luoda.",
+				"unlink": "Palvelun {provider} linkitystä ei voitu poistaa."
+			}
+		},
+		"subscriptions": {
+			"title": "Mallitilaukset",
+			"description": "Suorita malleja omalla ChatGPT- tai Claude-tilauksellasi työtilan API-avaimen sijaan. Vain keskustelusi ja laukaisimesi käyttävät sitä.",
+			"turnedOff": "Tilaukset on poistettu käytöstä tässä työtilassa. Yhdistetty tilaus pysyy linkitettynä tiliisi, mutta sitä ei käytetä täällä."
+		},
+		"mcp": {
+			"title": "Työkalut",
+			"description": "Hallitse henkilökohtaisia yhteyksiäsi tämän työtilan työkaluihin.",
+			"rowTitle": "Henkilökohtaiset MCP-yhteydet",
+			"rowDescription": "Katkaise tiliesi yhteys vaikuttamatta muihin käyttäjiin tai työtilan jaettuihin tunnistetietoihin.",
+			"disconnectAll": "Katkaise kaikki",
+			"disconnecting": "Katkaistaan…",
+			"error": "MCP-tiliesi yhteyttä ei voitu katkaista.",
+			"confirm": {
+				"title": "Katkaistaanko kaikkien MCP-tiliesi yhteys?",
+				"description": "Vain henkilökohtaisten OAuth-tiliesi yhteys tässä työtilassa katkaistaan. Muut käyttäjät, API-avaimet, palvelutilit ja jaetut integraatiot säilyvät.",
+				"confirm": "Katkaise kaikkien tilieni yhteys"
+			}
+		},
+		"password": {
+			"title": "Salasana",
+			"description": "Käytä vähintään 8 merkkiä. Pelkkää Googlea käyttävät tilit voivat asettaa salasanan tässä.",
+			"current": "Nykyinen salasana",
+			"currentPlaceholder": "Jätä tyhjäksi, jos sinulla ei ole salasanaa",
+			"new": "Uusi salasana",
+			"confirm": "Vahvista salasana",
+			"update": "Päivitä salasana",
+			"updating": "Päivitetään…",
+			"updated": "Salasana päivitetty.",
+			"errors": {
+				"tooShort": "Uudessa salasanassa on oltava vähintään 8 merkkiä.",
+				"mismatch": "Uudet salasanat eivät täsmää.",
+				"update": "Salasanaasi ei voitu päivittää."
+			}
+		},
+		"twoFactor": {
+			"title": "Kaksivaiheinen tunnistautuminen",
+			"description": "Vaadi todennussovelluksen koodi aina, kun kirjaudut sisään.",
+			"qrAlt": "QR-koodi todennussovellustasi varten",
+			"scanTitle": "Skannaa tämä QR-koodi",
+			"scanDescription": "Avaa todennussovellus, lisää tili ja anna sitten sen näyttämä 6-numeroinen koodi.",
+			"manualKey": "Manuaalisen määrityksen avain",
+			"code": "Todennuskoodi",
+			"verify": "Vahvista ja ota käyttöön",
+			"enabled": "Kaksivaiheinen tunnistautuminen on käytössä",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> varakoodi} other {<number>#</number> varakoodia}}",
+			"passwordPlaceholder": "Jos tililläsi on salasana",
+			"totpOrBackup": "TOTP- tai varakoodi",
+			"regenerate": "Luo uudet varakoodit",
+			"required": "Työtilasi vaatii tämän",
+			"disable": "Poista 2FA käytöstä",
+			"apps": "Käytä mitä tahansa TOTP-yhteensopivaa sovellusta, kuten 1Passwordia, Google Authenticatoria, Authya tai Microsoft Authenticatoria.",
+			"setup": "Määritä todennussovellus",
+			"errors": {
+				"start": "Kaksivaiheisen tunnistautumisen määritystä ei voitu aloittaa.",
+				"invalidCode": "Todennuskoodi on virheellinen.",
+				"disable": "Kaksivaiheista tunnistautumista ei voitu poistaa käytöstä.",
+				"regenerate": "Uusia varakoodeja ei voitu luoda."
+			}
+		},
+		"sections": {
+			"security": "Hallitse salasanaasi ja kaksivaiheista tunnistautumista.",
+			"connectedAccounts": "Hallitse viestintäidentiteettejä, mallitilauksia ja henkilökohtaisia MCP-yhteyksiä.",
+			"connectedAccountsDesktop": "Hallitse mallitilauksia ja henkilökohtaisia MCP-yhteyksiä."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Uusi muisti",
+			"editTitle": "Muokkaa muistia",
+			"description": "Lyhyt, pysyvä tieto, jota avustajasi voivat käyttää tarvittaessa.",
+			"category": "Luokka",
+			"title": "Otsikko",
+			"titlePlaceholder": "Kotiosoite",
+			"content": "Tieto",
+			"contentPlaceholder": "Mannerheimintie 7, 00100 Helsinki"
+		},
+		"autoCapture": {
+			"title": "Automaattinen tallennus",
+			"description": "Anna keskustelujen muistaa tietoja sinusta. Salasanoilta, tunnistautumissalaisuuksilta tai maksukorttien numeroilta näyttävä sisältö hylätään.",
+			"label": "Salli muistien automaattinen tallennus"
+		},
+		"accountWide": "Muistit koskevat koko tiliä, ja niitä voi aina muokata täällä.",
+		"count": "{count, plural, one {# muisti} other {# muistia}}",
+		"search": "Hae muisteistasi",
+		"searchPlaceholder": "Hae muisteistasi…",
+		"collapseAll": "Tiivistä kaikki",
+		"expandAll": "Laajenna kaikki",
+		"addCategory": "Luokka",
+		"addMemory": "Muisti",
+		"addFirst": "Lisää ensimmäinen muisti",
+		"moveUp": "Siirrä ylös",
+		"moveDown": "Siirrä alas",
+		"updated": "Päivitetty {date}",
+		"source": {
+			"conversation": "Keskustelu",
+			"manual": "Manuaalinen"
+		},
+		"empty": {
+			"none": "Ei tallennettuja muisteja",
+			"noneDescription": "Luo ensin luokka ja lisää sitten tietoja, jotka haluat muistaa myöhemmin.",
+			"noResults": "Muisteja ei löytynyt",
+			"noResultsDescription": "Kokeile toista hakusanaa."
+		},
+		"category": {
+			"newTitle": "Uusi luokka",
+			"renameTitle": "Nimeä luokka uudelleen",
+			"description": "Ryhmittele tiedot aiheittain: koti, työ, mieltymykset, ihmiset…",
+			"nameLabel": "Luokan nimi",
+			"namePlaceholder": "Koti"
+		},
+		"deleteCategory": {
+			"title": "Poistetaanko ”{name}”?",
+			"description": "Tämä luokka ja sen {count, plural, one {# muisti} other {# muistia}} poistetaan pysyvästi.",
+			"emptyDescription": "Tämä tyhjä luokka poistetaan pysyvästi.",
+			"confirm": "Poista luokka"
+		},
+		"deleteMemory": {
+			"title": "Poistetaanko ”{name}”?",
+			"description": "Tämä muisti ei ole enää käytettävissä keskusteluissasi.",
+			"confirm": "Poista muisti"
+		},
+		"errors": {
+			"load": "Muistejasi ei voitu ladata kokonaan juuri nyt.",
+			"saveCategory": "Luokkaa ei voitu tallentaa.",
+			"saveMemory": "Muistia ei voitu tallentaa.",
+			"deleteCategory": "Luokkaa ei voitu poistaa.",
+			"deleteMemory": "Muistia ei voitu poistaa.",
+			"reorder": "Luokkien järjestystä ei voitu tallentaa.",
+			"preference": "Asetusta ei voitu tallentaa."
+		}
+	},
+	"threads": {
+		"untitled": "Nimetön keskustelu",
+		"archivedAgent": "Arkistoitu agentti",
+		"unknownAgent": "Tuntematon agentti",
+		"selectAll": "Valitse kaikki",
+		"selectAllLabel": "Valitse kaikki keskustelut",
+		"select": "Valitse {name}",
+		"columns": {
+			"conversation": "Keskustelu",
+			"source": "Lähde",
+			"created": "Luotu",
+			"complete": "Valmis",
+			"read": "Luettu"
+		},
+		"markRead": "Merkitse luetuksi",
+		"markUnread": "Merkitse lukemattomaksi",
+		"markReadLabel": "Merkitse keskustelu luetuksi",
+		"markUnreadLabel": "Merkitse keskustelu lukemattomaksi",
+		"filtersTitle": "Suodattimet",
+		"filtersCount": "Suodattimet ({count})",
+		"searchPlaceholder": "Hae keskusteluja tai agentteja…",
+		"clearSearch": "Tyhjennä haku",
+		"from": "Alkaen",
+		"to": "Asti",
+		"filters": {
+			"read": {
+				"ariaLabel": "Lukutila",
+				"search": "Hae lukutiloja…",
+				"all": {
+					"label": "Kaikki lukutilat",
+					"description": "Luetut ja lukemattomat keskustelut",
+					"keywords": "kaikki sekalaiset"
+				},
+				"unread": {
+					"label": "Lukematon",
+					"description": "Vaatii huomiotasi",
+					"keywords": "uusi näkemätön"
+				},
+				"read": {
+					"label": "Luettu",
+					"description": "Jo nähty",
+					"keywords": "nähty avattu"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Valmiustila",
+				"search": "Hae valmiustiloja…",
+				"all": {
+					"label": "Kaikki valmiustilat",
+					"description": "Avoimet ja valmiit keskustelut",
+					"keywords": "kaikki sekalaiset"
+				},
+				"uncompleted": {
+					"label": "Keskeneräinen",
+					"description": "Yhä aktiivinen",
+					"keywords": "avoin aktiivinen"
+				},
+				"completed": {
+					"label": "Valmis",
+					"description": "Päättyneet keskustelut",
+					"keywords": "valmis suljettu"
+				}
+			},
+			"source": {
+				"ariaLabel": "Keskustelun lähde",
+				"search": "Hae lähteitä…",
+				"all": {
+					"label": "Kaikki lähteet",
+					"description": "Kaikki keskustelukanavat",
+					"keywords": "kaikki sekalaiset"
+				},
+				"web": {
+					"label": "Verkko",
+					"description": "Harnesstissa aloitetut keskustelut"
+				},
+				"channel": "Keskustelut kanavasta {channel}",
+				"api": {
+					"description": "Ohjelmalliset keskustelut"
+				},
+				"trigger": {
+					"label": "Laukaisin",
+					"description": "Ajastetut keskustelut"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Joukkotoiminnot",
+			"optionsLabel": "Joukkotoiminnot: {count, plural, one {# valittu keskustelu} other {# valittua keskustelua}}",
+			"deleteTitle": "Poistetaanko valitut keskustelut?",
+			"deleteDescription": "Niiden viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota.",
+			"agentNote": "Agentti: {name}"
+		},
+		"empty": {
+			"filtered": "Mikään keskustelu ei vastaa näitä suodattimia.",
+			"none": "Ei vielä keskusteluja."
+		},
+		"itemLabel": "{count, plural, one {keskustelu} other {keskustelua}}",
+		"errors": {
+			"load": "Keskusteluja ei voitu ladata.",
+			"update": "Keskustelua ei voitu päivittää.",
+			"delete": "Poisto epäonnistui."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Lisää hiekkalaatikko",
+		"editTitle": "Muokkaa hiekkalaatikkoa",
+		"addDescription": "Rekisteröi suoritusympäristö, jossa agentit voivat suorittaa koodia.",
+		"editDescription": "Päivitä, missä tämä hiekkalaatikko toimii. Agentit ottavat muutoksen käyttöön seuraavassa suorituksessaan.",
+		"provider": "Palveluntarjoaja",
+		"icon": "Hiekkalaatikon kuvake",
+		"namePlaceholder": "esim. Datalaboratorio",
+		"descriptionLabel": "Kuvaus (valinnainen)",
+		"descriptionPlaceholder": "Mihin tätä hiekkalaatikkoa käytetään",
+		"urlLabels": {
+			"domain": "Verkkotunnus",
+			"gatewayUrl": "Yhdyskäytävän URL",
+			"apiUrl": "API-URL"
+		},
+		"secretLabels": {
+			"apiKey": "API-avain",
+			"gatewaySecret": "Yhdyskäytävän salaisuus"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, jätä tyhjäksi säilyttääksesi",
+			"saved": "Tallennettu, jätä tyhjäksi säilyttääksesi",
+			"required": "Pakollinen"
+		},
+		"fields": {
+			"defaultPackages": "Oletuspaketit",
+			"timeout": "Aikakatkaisu (sekuntia)",
+			"defaultImage": "Oletuslevykuva",
+			"volumeMounts": "Taltioliitokset (valinnainen)",
+			"useServerProxy": "Käytä palvelimen välityspalvelinta",
+			"gcsBucket": "GCS-säilö (valinnainen)",
+			"snapshotPrefix": "Tilannevedosten etuliite",
+			"allowEgress": "Salli lähtevä verkkoliikenne",
+			"region": "Alue",
+			"snapshot": "Tilannevedos (valinnainen)",
+			"autoStop": "Automaattinen pysäytys (min)"
+		},
+		"test": {
+			"button": "Testaa yhteys",
+			"testing": "Testataan…",
+			"success": "Yhteys onnistui.",
+			"unreachable": "Hiekkalaatikon palveluntarjoajaan ei saatu yhteyttä.",
+			"failed": "Hiekkalaatikon yhteyden testaus epäonnistui."
+		},
+		"imageWarning": "{name} tallennettiin, mutta sen kuvaa ei voitu päivittää.",
+		"errors": {
+			"generic": "Jokin meni vikaan. Yritä uudelleen."
+		}
+	},
+	"sandboxes": {
+		"title": "Suoritusympäristöt",
+		"description": "Rekisteröi OpenSandbox-virtuaalikoneita, Cloud Run -yhdyskäytäviä tai Daytona-työtiloja ja liitä sitten yksi agenttiin, jotta se voi suorittaa koodia.",
+		"add": "Lisää hiekkalaatikko",
+		"loadError": "Hiekkalaatikoita ei voitu ladata.",
+		"empty": "Ei vielä hiekkalaatikoita. Lisää yksi, jotta agentit voivat suorittaa koodia.",
+		"edit": "Muokkaa hiekkalaatikkoa",
+		"editLabel": "Muokkaa {name}",
+		"delete": {
+			"title": "Poistetaanko ”{name}”?",
+			"description": "Tämän hiekkalaatikon määritys poistetaan työtilasta pysyvästi.",
+			"confirm": "Poista hiekkalaatikko",
+			"label": "Poista {name}",
+			"error": "Hiekkalaatikkoa ei voitu poistaa."
+		},
+		"inUse": {
+			"resource": "Hiekkalaatikko",
+			"consequence": "koodin suorituksen"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Ulkoasu tallennettu.",
+		"saveError": "Instanssin ulkoasua ei voitu tallentaa.",
+		"preview": "Esikatselu",
+		"identity": "Identiteetti",
+		"appName": "Sovelluksen nimi",
+		"appNameDescription": "Sivun otsikko ja sivupalkin brändi. Jätä tyhjäksi käyttääksesi nimeä {name}.",
+		"logo": "Sovelluksen logo",
+		"badge": "Android-ilmoitusmerkki",
+		"badgeHint": "JPEG, PNG tai WebP. Kuvake muunnetaan valkoiseksi 96×96-siluetiksi."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Tunnistautumisasetukset tallennettu.",
+			"googleEnabled": "Google-tunnistautuminen otettu käyttöön.",
+			"googleDisabled": "Google-tunnistautuminen poistettu käytöstä.",
+			"twoFactorRequired": "Kaksivaiheinen tunnistautuminen on nyt pakollinen.",
+			"twoFactorNotRequired": "Kaksivaiheinen tunnistautuminen ei ole enää pakollinen.",
+			"removed": "Google OAuth -tunnistetiedot poistettu."
+		},
+		"errors": {
+			"save": "Tunnistautumisasetuksia ei voitu tallentaa.",
+			"update": "Tunnistautumisasetuksia ei voitu päivittää.",
+			"twoFactor": "Kaksivaiheisen tunnistautumisen vaatimusta ei voitu päivittää.",
+			"remove": "Google OAuth -tunnistetietoja ei voitu poistaa."
+		},
+		"remove": {
+			"title": "Poistetaanko Google OAuth -tunnistetiedot?",
+			"description": "Google-kirjautuminen poistetaan käytöstä, kunnes uudet tunnistetiedot on määritetty.",
+			"confirm": "Poista tunnistetiedot"
+		},
+		"security": "Suojaus",
+		"twoFactor": {
+			"title": "Vaadi kaksivaiheinen tunnistautuminen",
+			"description": "Jäsenten, joilla ei ole todennussovellusta, on määritettävä sellainen ennen kuin he voivat käyttää tätä työtilaa.",
+			"label": "Pakota 2FA kaikille käyttäjille"
+		},
+		"methods": {
+			"title": "Kirjautumistavat",
+			"description": "Salasanakirjautuminen on aina käytettävissä, ellei pelkkä Google-tunnistautuminen ole päällä."
+		},
+		"google": {
+			"configured": "Määritetty, asiakastunnuksen loppu {last4}",
+			"notConfigured": "Ei määritetty",
+			"label": "Ota Google-tunnistautuminen käyttöön",
+			"clientId": "Asiakastunnus",
+			"clientSecret": "Asiakkaan salaisuus",
+			"keepCurrent": "Jätä tyhjäksi säilyttääksesi nykyisen",
+			"redirectUri": "Valtuutettu uudelleenohjaus-URI"
+		},
+		"exclusive": {
+			"title": "Pelkkä Google-tunnistautuminen",
+			"description": "Poistaa käytöstä salasanakirjautumisen ja kutsujen hyväksymisen salasanalla.",
+			"label": "Vaadi pelkkä Google-tunnistautuminen"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Jäsenten tietokoneet",
+		"allow": "Salli yhdistetyt tietokoneet",
+		"description": "Jäsenet, jotka avaavat tämän palvelimen Harnesst-työpöytäsovelluksessa, voivat antaa agenttien suorittaa komentoja ja käsitellä tiedostoja omalla tietokoneellaan. Kukin jäsen tavoittaa vain omansa.",
+		"error": "Tätä asetusta ei voitu päivittää."
+	},
+	"workspaceModelAccess": {
+		"title": "Maksutavat",
+		"description": "Miten malleista voi maksaa tässä työtilassa. Kun maksutapa poistetaan käytöstä, sen avaimet ja yhdistetyt tilaukset säilyvät, niitä ei vain käytetä.",
+		"error": "Maksutapoja ei voitu päivittää.",
+		"apiKeys": {
+			"title": "Työtilan API-avaimet",
+			"description": "Palveluntarjoajien API-avaimet ja Ollama, työtilan maksamina.",
+			"label": "Salli työtilan API-avaimet"
+		},
+		"subscriptions": {
+			"title": "Jäsenten tilaukset",
+			"description": "Kukin jäsen suorittaa malleja omalla Claude- tai ChatGPT-tilauksellaan.",
+			"label": "Salli jäsenten tilaukset"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Sivukanavat",
+		"description": "Ota kukin kanava käyttöön työtilassa ja määritä sitten sen botti siihen kuuluvan agentin asetuksista.",
+		"loadError": "Kanavan {channel} asetuksia ei voitu ladata.",
+		"updateError": "Kanavan {channel} asetuksia ei voitu päivittää.",
+		"botsEnabled": "Käytössä agenttikohtaisille boteille",
+		"botsDisabled": "Pois käytöstä kaikilta agenttiboteilta",
+		"numbersEnabled": "Käytössä agenttikohtaisille puhelinnumeroille",
+		"numbersDisabled": "Pois käytöstä kaikilta agenttien puhelinnumeroilta",
+		"enableSlack": "Ota Slack-ilmoitukset käyttöön",
+		"enableTelegram": "Ota Telegram-sivukanavat käyttöön",
+		"enableWhatsApp": "Ota WhatsApp-sivukanavat käyttöön"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Havainnoitavuusasetukset tallennettu.",
+			"enabled": "Havainnoitavuus otettu käyttöön.",
+			"disabled": "Havainnoitavuus poistettu käytöstä."
+		},
+		"errors": {
+			"save": "Havainnoitavuusasetuksia ei voitu tallentaa.",
+			"update": "Havainnoitavuusasetuksia ei voitu päivittää."
+		},
+		"sendTraces": "Lähetä jäljitykset Langfuseen",
+		"configured": "Määritetty, julkisen avaimen loppu {last4}",
+		"notConfigured": "Ei määritetty",
+		"baseUrl": "Perus-URL",
+		"publicKey": "Julkinen avain",
+		"secretKey": "Salainen avain",
+		"keepCurrent": "Jätä tyhjäksi säilyttääksesi nykyisen",
+		"timeout": "Aikakatkaisu sekunteina"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# lisätty}}",
+			"removed": "{count, plural, other {# poistettu}}",
+			"noChanges": "ei muutoksia",
+			"synced": "Luettelo synkronoitu, {changes} ({count, plural, one {# malli} other {# mallia}}).",
+			"title": "Luettelo",
+			"rowTitle": "Malliluettelo",
+			"description": "Hae uusin luettelo kunkin palveluntarjoajan malleista, hinnoista ja ominaisuuksista.",
+			"syncing": "Synkronoidaan…",
+			"sync": "Synkronoi luettelo"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Vain jäsenten tilaukset",
+			"connectedTo": "Yhdistetty osoitteeseen {url}",
+			"endpointMissing": "Päätepistettä ei ole määritetty",
+			"keyEndingIn": "API-avaimen loppu {last4}",
+			"keyConfigured": "API-avain määritetty",
+			"environment": "Asennusympäristön avain",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "Ei API-avainta, vain jäsenten tilaukset",
+			"noKey": "Ei API-avainta"
+		},
+		"status": {
+			"keySaved": "Palveluntarjoajan {provider} API-avain tallennettu.",
+			"usesEnvironment": "{provider} käyttää nyt asennusympäristön avainta.",
+			"usesAdc": "{provider} käyttää nyt Google Application Default Credentials -tunnistetietoja.",
+			"keyRemoved": "Palveluntarjoajan {provider} API-avain poistettu.",
+			"ollamaConnected": "Ollama yhdistetty. {discovered, plural, one {# malli löydetty} other {# mallia löydetty}}, {available, plural, one {# tukee työkaluja} other {# tukee työkaluja}}.",
+			"ollamaRefreshed": "Ollama päivitetty. {discovered, plural, one {# malli löytyi} other {# mallia löytyi}}, {available, plural, one {# tukee työkaluja} other {# tukee työkaluja}}.",
+			"ollamaDisconnected": "Ollaman yhteys katkaistu.",
+			"syncedNotRefreshed": "{summary} Alla olevaa luetteloa ei voitu päivittää, lataa sivu uudelleen."
+		},
+		"errors": {
+			"syncOnMount": "Luettelon synkronointi epäonnistui. Näytetään nykyinen luettelo.",
+			"sync": "Luettelon synkronointi epäonnistui. Yritä uudelleen.",
+			"keySave": "Palveluntarjoajan {provider} API-avainta ei voitu tallentaa.",
+			"keyRemove": "Palveluntarjoajan {provider} API-avainta ei voitu poistaa.",
+			"ollamaConnect": "Ollamaan ei saatu yhteyttä. Tarkista, että URL-osoite on tavoitettavissa taustapalvelusta.",
+			"ollamaRefresh": "Ollaman malleja ei voitu päivittää.",
+			"ollamaDisconnect": "Ollaman yhteyttä ei voitu katkaista.",
+			"modelUpdate": "Mallia {name} ei voitu päivittää. Yritä uudelleen.",
+			"defaultUpdate": "Oletusmallia ei voitu päivittää. Yritä uudelleen.",
+			"quickUpdate": "Pikamallia ei voitu päivittää. Yritä uudelleen."
+		},
+		"defaults": {
+			"title": "Oletukset",
+			"description": "Käytetään aina, kun keskustelu, laukaisin tai Slack-viesti ei valitse mallia.",
+			"defaultModel": "Oletusmalli",
+			"defaultModelDescription": "Uudet keskustelut ja Slack-keskustelut alkavat tällä mallilla.",
+			"automatic": "Automaattinen",
+			"quickModel": "Pikamalli",
+			"quickModelDescription": "Suorittaa lyhyitä välivaiheita, kuten työkalujen valintaa.",
+			"sameAsConversation": "Sama kuin keskustelussa"
+		},
+		"providers": {
+			"title": "Palveluntarjoajat",
+			"description": "Yhdistä palveluntarjoaja ja ota sitten käyttöön mallit, joita jäsenet voivat valita keskusteluissa ja laukaisimissa. Uudet luettelon mallit ovat aluksi pois käytöstä.",
+			"descriptionSubscriptions": "API-avaimet on poistettu käytöstä tässä työtilassa: käyttöön otetut mallit toimivat kunkin jäsenen omalla Claude- tai ChatGPT-tilauksella. Uudet luettelon mallit ovat aluksi pois käytöstä.",
+			"loadError": "Työtilan malleja ei voitu ladata.",
+			"empty": "Mallien palveluntarjoajia ei ole saatavilla.",
+			"noModels": "Ei malleja",
+			"enabledCount": "{enabled}/{total} käytössä"
+		},
+		"subscriptionNote": "Jäsenet voivat myös suorittaa käyttöön otettuja malleja omalla {plan}-tilauksellaan, joka yhdistetään heidän profiilistaan.",
+		"ollama": {
+			"baseUrl": "Ollaman perus-URL",
+			"connecting": "Yhdistetään…",
+			"connectAndRefresh": "Yhdistä ja päivitä",
+			"connect": "Yhdistä",
+			"disconnect": "Katkaise yhteys",
+			"hint": "Käytä osoitetta <mono>localhost:11434</mono>, kun taustapalvelu toimii isäntäkoneella, <mono>host.docker.internal:11434</mono> Dockerista tai mitä tahansa URL-osoitetta, jonka taustapalvelu tavoittaa."
+		},
+		"key": {
+			"replacePlaceholder": "Uusi API-avain nykyisen tilalle",
+			"label": "Palveluntarjoajan {provider} API-avain",
+			"save": "Tallenna avain",
+			"replace": "Vaihda avain"
+		},
+		"search": "Hae palveluntarjoajan {provider} malleja",
+		"models": {
+			"noMatch": "Mikään malli ei vastaa hakua.",
+			"empty": "Tälle palveluntarjoajalle ei ole saatavilla malleja.",
+			"notFoundOnOllama": "Ei löydy Ollamasta",
+			"deprecated": "Ei enää tuettu",
+			"noTools": "Ei työkalutukea",
+			"multimodal": "Multimodaalinen",
+			"structuredOutput": "Jäsennelty tuloste",
+			"default": "Oletus",
+			"quick": "Pika",
+			"enableLabel": "Ota käyttöön {name} ({id})"
+		}
+	}
+}

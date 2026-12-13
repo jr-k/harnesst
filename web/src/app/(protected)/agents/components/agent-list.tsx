@@ -8,6 +8,7 @@ import {
 	Plus,
 	Search,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	BulkConfirmDialog,
 	type BulkFailure,
@@ -61,7 +62,7 @@ function EmptyState({
 				<ActionButton
 					href={action.href}
 					onClick={action.onClick}
-					className="flex items-center gap-1.5 px-5.5 py-2.5 rounded-full border-[1.5px] border-hairline dark:border-white/10 bg-white dark:bg-transparent font-[family-name:var(--font-dm-sans)] text-[13.5px] font-semibold text-ink dark:text-foreground cursor-pointer transition-all hover:bg-hover dark:hover:bg-white/5 hover:-translate-y-0.5"
+					className="flex items-center gap-1.5 whitespace-nowrap px-5.5 py-2.5 rounded-full border-[1.5px] border-hairline dark:border-white/10 bg-white dark:bg-transparent font-[family-name:var(--font-dm-sans)] text-[13.5px] font-semibold text-ink dark:text-foreground cursor-pointer transition-all hover:bg-hover dark:hover:bg-white/5 hover:-translate-y-0.5"
 				>
 					{action.icon}
 					{action.label}
@@ -222,6 +223,8 @@ export default function AgentList({
 	onCreateAgent,
 	createAgentHref,
 }: AgentListProps) {
+	const t = useTranslations("agents.list");
+	const tc = useTranslations("common");
 	const archived = view === "archived";
 	// Live views read the shared store (already fetched by the sidebar), so
 	// visiting the page never re-requests the list. Archived agents aren't in
@@ -305,7 +308,7 @@ export default function AgentList({
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel={archived ? "Delete permanently" : "Archive"}
+				actionLabel={archived ? t("deletePermanently") : t("archive")}
 				actionIcon={
 					archived ? undefined : <Archive className="size-3.5" />
 				}
@@ -318,21 +321,19 @@ export default function AgentList({
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
 				title={
-					archived
-						? "Permanently delete selected agents?"
-						: "Archive selected agents?"
+					archived ? t("bulkDelete.title") : t("bulkArchive.title")
 				}
 				description={
 					archived
-						? "This permanently removes the agents, their tool connections, and every chat thread that used them."
-						: "Archived agents stop being available for chat and automations, but can be restored later."
+						? t("bulkDelete.description")
+						: t("bulkArchive.description")
 				}
 				items={selectedAgents.map((agent) => ({
 					id: agent.id,
 					name: agent.name,
 				}))}
-				confirmLabel={archived ? "Delete" : "Archive"}
-				busyLabel={archived ? "Deleting…" : "Archiving…"}
+				confirmLabel={archived ? tc("delete") : t("archive")}
+				busyLabel={archived ? tc("deleting") : t("archiving")}
 				onConfirm={async (items) => {
 					const action = archived ? permanentlyDeleteAgent : archiveAgent;
 					const results = await Promise.allSettled(
@@ -348,7 +349,7 @@ export default function AgentList({
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Action failed."),
+								message: getApiErrorMessage(result.reason, t("actionFailed")),
 							});
 					});
 					if (archived && succeeded.length > 0) {
@@ -381,8 +382,8 @@ export default function AgentList({
 	if (archived && agents.length === 0) {
 		return (
 			<EmptyState
-				title="No archived agents"
-				subtitle="Agents you archive show up here, where they can be restored or deleted permanently."
+				title={t("empty.archived.title")}
+				subtitle={t("empty.archived.subtitle")}
 			/>
 		);
 	}
@@ -391,12 +392,12 @@ export default function AgentList({
 	if (agents.length === 0) {
 		return (
 			<EmptyState
-				title="Create your first agent"
-				subtitle="Agents help your team automate tasks and access your data tools."
+				title={t("empty.none.title")}
+				subtitle={t("empty.none.subtitle")}
 				action={
 					onCreateAgent
 						? {
-								label: "Create an agent",
+								label: t("empty.none.action"),
 								icon: <Plus className="size-[15px]" />,
 								href: createAgentHref,
 								onClick: onCreateAgent,
@@ -411,12 +412,12 @@ export default function AgentList({
 	if (search && visible.length === 0) {
 		return (
 			<EmptyState
-				title="No agents found"
-				subtitle="Try adjusting your search to find what you're looking for."
+				title={t("empty.search.title")}
+				subtitle={t("empty.search.subtitle")}
 				action={
 					onClearSearch
 						? {
-								label: "Clear search",
+								label: t("empty.search.action"),
 								icon: <Search className="size-[15px]" />,
 								onClick: onClearSearch,
 							}
@@ -429,8 +430,8 @@ export default function AgentList({
 	if (visible.length === 0) {
 		return (
 			<EmptyState
-				title="No agents match this filter"
-				subtitle="Choose another visibility filter."
+				title={t("empty.filter.title")}
+				subtitle={t("empty.filter.subtitle")}
 			/>
 		);
 	}
@@ -482,7 +483,7 @@ export default function AgentList({
 				(groupTree.groups.length > 0 ? (
 					<AgentSection
 						node={{
-							name: "Default",
+							name: t("defaultGroup"),
 							path: "__ungrouped__",
 							depth: 0,
 							items: ungroupedAgents,

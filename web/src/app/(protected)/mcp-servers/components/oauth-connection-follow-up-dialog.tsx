@@ -1,6 +1,7 @@
 "use client";
 
 import { RefreshCw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -26,15 +27,13 @@ export function OAuthConnectionFollowUpDialog({
 	isVerifying,
 	message,
 }: OAuthConnectionFollowUpDialogProps) {
+	const t = useTranslations("mcpServers.oauthFollowUp");
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Finished authorizing?</DialogTitle>
-					<DialogDescription>
-						Once you&apos;ve completed OAuth in the other window, refresh here
-						to verify the connection and load the available tools.
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 				{message && (
 					<p
@@ -53,7 +52,7 @@ export function OAuthConnectionFollowUpDialog({
 						}}
 						disabled={isVerifying}
 					>
-						Not yet
+						{t("notYet")}
 					</DialogButton>
 					<DialogButton
 						className="w-full sm:w-auto"
@@ -63,7 +62,7 @@ export function OAuthConnectionFollowUpDialog({
 						<RefreshCw
 							className={`size-3.5 ${isVerifying ? "animate-spin" : ""}`}
 						/>
-						{isVerifying ? "Verifying…" : "Refresh to verify connection"}
+						{isVerifying ? t("verifying") : t("verify")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

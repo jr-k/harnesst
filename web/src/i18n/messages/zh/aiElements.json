@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "模型拒绝了回复"
+	},
+	"error": {
+		"dismiss": "关闭错误提示"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, other {个任务}}"
+	},
+	"loader": {
+		"title": "加载中"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider} 标志"
+	},
+	"message": {
+		"externalLink": {
+			"title": "打开外部链接？",
+			"description": "此链接指向外部网站：",
+			"confirm": "打开链接"
+		}
+	},
+	"contextFileLinks": {
+		"open": "打开 {path}"
+	},
+	"streamdown": {
+		"close": "关闭",
+		"copied": "已复制",
+		"copyCode": "复制代码",
+		"copyLink": "复制链接",
+		"copyTable": "复制表格",
+		"copyTableAsCsv": "将表格复制为 CSV",
+		"copyTableAsMarkdown": "将表格复制为 Markdown",
+		"copyTableAsTsv": "将表格复制为 TSV",
+		"downloadDiagram": "下载图表",
+		"downloadDiagramAsMmd": "将图表下载为 MMD",
+		"downloadDiagramAsPng": "将图表下载为 PNG",
+		"downloadDiagramAsSvg": "将图表下载为 SVG",
+		"downloadFile": "下载文件",
+		"downloadImage": "下载图片",
+		"downloadTable": "下载表格",
+		"downloadTableAsCsv": "将表格下载为 CSV",
+		"downloadTableAsMarkdown": "将表格下载为 Markdown",
+		"errorMermaid": "无法渲染 Mermaid 图表",
+		"exitFullscreen": "退出全屏",
+		"externalLinkWarning": "你即将访问一个外部网站。",
+		"imageNotAvailable": "图片不可用",
+		"mermaidAriaLabel": "Mermaid 图表",
+		"openExternalLink": "打开外部链接？",
+		"openLink": "打开链接",
+		"resetView": "重置缩放和平移",
+		"viewFullscreen": "全屏查看",
+		"zoomIn": "放大",
+		"zoomOut": "缩小"
+	},
+	"markdownTable": {
+		"download": "下载表格",
+		"downloadAs": "将表格下载为 {format}",
+		"viewFullscreen": "全屏查看",
+		"exitFullscreen": "退出全屏"
+	},
+	"attachments": {
+		"source": "来源",
+		"image": "图片",
+		"attachment": "附件",
+		"attachmentPreview": "附件预览"
+	},
+	"chainOfThought": {
+		"working": "工作中",
+		"worked": "已完成",
+		"toolCalls": "{count, plural, other {<n>#</n> 次工具调用}}",
+		"subagents": "{count, plural, other {<n>#</n> 个子智能体}}",
+		"thinking": "思考中…",
+		"reasoning": "推理中",
+		"reasoned": "已推理",
+		"needsApproval": "需要审批",
+		"needsInput": "需要输入"
+	},
+	"threadMap": {
+		"rank": "第 <n>{rank}</n> 条提示词，共 {total} 条",
+		"responseTime": "响应时间：{duration}",
+		"showMap": "显示提示词导航",
+		"mapLabel": "对话提示词导航",
+		"goToPrompt": "跳转到第 {number} 条提示词：{text}",
+		"withAttachments": "带附件的提示词"
+	},
+	"promptInput": {
+		"removeAttachment": "移除附件",
+		"attachmentsUnsupported": "此模型不支持附件",
+		"uploadFiles": "上传文件",
+		"placeholder": "有什么可以帮你？",
+		"errors": {
+			"noneAccepted": "没有符合可接受类型的文件。",
+			"allTooLarge": "所有文件都超出了大小上限。",
+			"tooMany": "文件过多，部分文件未被添加。",
+			"someNotAccepted": "部分文件不符合可接受的类型。",
+			"someTooLarge": "部分文件超出了大小上限。"
+		}
+	}
+}

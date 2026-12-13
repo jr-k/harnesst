@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Impossible de démarrer la conversation. Réessayez.",
+		"chooseAgentLabel": "Choisir un agent. Balayez vers le haut pour l’agent suivant ou vers le bas pour l’agent précédent. Agent actuel : {name}",
+		"swipeHint": "Balayez vers le haut ou le bas pour changer d’agent",
+		"loadingAgent": "Chargement de l’agent",
+		"prompt": "Posez-moi une question pour commencer"
+	},
+	"readiness": {
+		"sandboxUnavailable": "La sandbox de cet agent n’est pas disponible pour le moment.",
+		"toolsNotConfigured": "Certains outils MCP ne sont pas configurés."
+	},
+	"selectAgent": {
+		"title": "Discuter avec un agent",
+		"description": "Sélectionnez un agent pour démarrer une conversation",
+		"searchPlaceholder": "Rechercher un agent…",
+		"empty": "Aucun agent trouvé."
+	},
+	"contextGauge": {
+		"title": "Fenêtre de contexte",
+		"tokens": "{count, plural, one {{value} jeton} other {{value} jetons}}",
+		"tokensOfWindow": "{used} / {window} jetons",
+		"tokensOfWindowPercent": "{used} / {window} jetons ({percent})",
+		"usageBySource": "Utilisation de la fenêtre de contexte par source",
+		"segments": {
+			"system": "Prompt système",
+			"tools": "Définitions des outils",
+			"messages": "Conversation"
+		},
+		"toolsLoaded": "{loaded} outils chargés sur {available}",
+		"toolsLoadedWithMode": "{loaded} outils chargés sur {available} / mode {mode}",
+		"systemHint": "Instructions, contexte des serveurs MCP, compétences et harnais",
+		"harnessFootprint": "<strong>Empreinte du harnais : {tokens} jetons</strong> ({percent} de la dernière requête), renvoyée à chaque appel au modèle.",
+		"hiddenTools": "Charger tous les outils ajouterait environ {tokens} jetons.",
+		"reasoning": "Raisonnement (dernière réponse)",
+		"effort": "Effort : {effort}",
+		"output": "Sortie (dernière réponse)",
+		"cached": "Lu depuis le cache",
+		"nearLimit": "Cette conversation approche de la limite du modèle. Les messages les plus anciens seront résumés automatiquement pour libérer de la place.",
+		"measured": "Dernière requête au modèle, telle que rapportée par le fournisseur. La répartition par source est estimée.",
+		"estimated": "Estimation : le fournisseur n’a rapporté aucune utilisation pour la dernière requête.",
+		"unknownWindow": "La fenêtre de contexte de ce modèle est inconnue."
+	},
+	"promptQueue": {
+		"moved": "Prompt déplacé en position {position} sur {total}.",
+		"queued": "{count, plural, one {# prompt en file d’attente} other {# prompts en file d’attente}}",
+		"runsInOrder": "Exécutés dans l’ordre",
+		"reorderHint": "Faites glisser pour réordonner. Utilisez les touches Arrow Up ou Arrow Down depuis cette poignée.",
+		"reorderLabel": "Réordonner le prompt en file d’attente {position}",
+		"attachment": "Pièce jointe",
+		"attachments": "{count, plural, one {# pièce jointe} other {# pièces jointes}}",
+		"sendNowBlocked": "Traitez l’approbation en attente avant d’envoyer ce prompt.",
+		"sendNowHint": "Arrêter la réponse en cours et envoyer ce prompt ensuite.",
+		"sendNowLabel": "Envoyer maintenant le prompt en file d’attente",
+		"sendNow": "Envoyer maintenant",
+		"editLabel": "Modifier le prompt en file d’attente",
+		"removeLabel": "Retirer le prompt de la file d’attente"
+	},
+	"skillMenu": {
+		"label": "Compétences",
+		"loading": "Chargement des compétences…",
+		"noMatch": "Aucune compétence ne correspond à « {query} ».",
+		"empty": "Aucune compétence dans cet espace de travail pour le moment.",
+		"sections": {
+			"agent": "Cet agent",
+			"library": "Bibliothèque"
+		}
+	},
+	"toolModes": {
+		"noTools": "Aucun outil",
+		"eager": "Immédiat",
+		"lazy": "À la demande",
+		"precision": "Précision",
+		"forceAll": "Tout forcer"
+	},
+	"resources": {
+		"title": "Ressources de la conversation",
+		"description": "Choisissez les serveurs MCP, compétences, sandbox et sous-agents que cette conversation peut utiliser.",
+		"search": {
+			"servers": "Rechercher des serveurs MCP…",
+			"skills": "Rechercher des compétences…",
+			"sandboxes": "Rechercher des sandbox…",
+			"subagents": "Rechercher des sous-agents…"
+		},
+		"modeOverride": "Le mode {mode} remplace ces sélections.",
+		"modeDetail": {
+			"lazy": "Toutes les ressources associées sont disponibles et les serveurs MCP sont choisis automatiquement pour chaque prompt. Passez en mode {eager} ou {precision} pour les choisir.",
+			"noTools": "Aucun serveur MCP, compétence, sandbox ou sous-agent n’est disponible. Passez en mode {eager} ou {precision} pour les choisir.",
+			"forceAll": "Toutes les ressources associées et tous les outils MCP autorisés sont disponibles. Passez en mode {eager} ou {precision} pour les choisir."
+		},
+		"connectTimeout": "La connexion à {name} a expiré.",
+		"connectError": "Impossible de connecter {name}.",
+		"tabs": {
+			"servers": "Serveurs MCP",
+			"skills": "Compétences",
+			"sandbox": "Sandbox",
+			"agents": "Agents",
+			"subagents": "Sous-agents"
+		},
+		"connectAccount": "Connectez votre compte pour l’utiliser ici",
+		"waiting": "En attente…",
+		"connect": "Connecter",
+		"disableForConversation": "Désactiver {name} pour cette conversation",
+		"enableForConversation": "Activer {name} pour cette conversation",
+		"resourceWarning": "{warning} L’agent peut tout de même répondre sans cette ressource.",
+		"checkAgain": "Vérifier à nouveau",
+		"clearSearch": "Effacer la recherche de ressources",
+		"loading": "Chargement des ressources…",
+		"all": {
+			"servers": "Tous les serveurs MCP",
+			"skills": "Toutes les compétences",
+			"sandboxes": "Toutes les sandbox",
+			"subagents": "Tous les sous-agents"
+		},
+		"needsConnection": "Connexion requise",
+		"connected": "Connecté",
+		"empty": {
+			"servers": {
+				"title": "Aucun serveur MCP",
+				"description": "Cet agent n’a aucun serveur MCP activé."
+			},
+			"skills": {
+				"title": "Aucune compétence",
+				"description": "Cet agent n’a aucune compétence activée."
+			},
+			"sandboxes": {
+				"title": "Aucune sandbox",
+				"description": "Cet agent n’a aucune sandbox activée."
+			},
+			"subagents": {
+				"title": "Aucun sous-agent",
+				"description": "Cet agent n’a aucun sous-agent activé."
+			}
+		},
+		"serverConnected": "{name} connecté",
+		"serverConnectedFallback": "Serveur connecté",
+		"enabledCount": "<strong>{enabled}</strong> sur {total} activés",
+		"noMatches": "Aucun résultat",
+		"noMatchesDescription": "Aucune ressource ne correspond à « {query} »."
+	},
+	"composer": {
+		"billing": {
+			"label": "Facturation",
+			"groupLabel": "Identifiants qui paient cette conversation",
+			"apiKey": "Clé API",
+			"account": "Compte",
+			"noApiKeyAdmin": "L’espace de travail n’a pas de clé API {provider}. Ajoutez-en une dans les paramètres de l’espace de travail.",
+			"noApiKey": "L’espace de travail n’a pas de clé API {provider}. Demandez à un admin de l’espace de travail d’en ajouter une.",
+			"noSubscription": "Vous n’avez pas connecté d’abonnement {subscription}. Connectez-le dans les paramètres de votre compte.",
+			"billedToApiKey": "Les jetons sont facturés sur la clé API de l’espace de travail.",
+			"billedToSubscription": "Les jetons sont facturés sur votre abonnement {subscription}.",
+			"notSetUp": "(non configuré)",
+			"active": "(actif)",
+			"askAdminForApiKey": "Demandez à un admin de l’espace de travail d’ajouter une clé API {provider}."
+		},
+		"codeMode": {
+			"short": "Code",
+			"label": "Mode code",
+			"turnOff": "Désactiver le mode code pour cette conversation",
+			"turnOn": "Activer le mode code pour cette conversation",
+			"needsSandbox": "Le mode code nécessite la sandbox de l’agent, désactivée dans cette conversation",
+			"hint": "Mode code : l’agent exécute ses outils MCP depuis des scripts dans sa sandbox"
+		},
+		"effortAuto": "Auto",
+		"effort": {
+			"label": "Raisonnement",
+			"section": "Effort de raisonnement",
+			"default": "Par défaut ({effort})"
+		},
+		"imagesUnavailable": "Les images ne sont pas disponibles pour ce modèle et cet agent.",
+		"errors": {
+			"statsLoad": "Impossible de charger les statistiques de la conversation.",
+			"modelChange": "Impossible de changer le modèle de la conversation.",
+			"effortChange": "Impossible de changer l’effort de raisonnement.",
+			"codeModeChange": "Impossible de changer le mode code.",
+			"billingChange": "Impossible de changer le compte de facturation.",
+			"queueUpdate": "Impossible de mettre à jour le prompt en file d’attente.",
+			"queueReconnect": "Reconnectez le serveur MCP de l’agent avant de mettre ce prompt en file d’attente.",
+			"queueAdd": "Impossible d’ajouter le prompt à la file d’attente.",
+			"send": "Impossible d’envoyer le message.",
+			"fileSupportPending": "La prise en charge des fichiers est en cours de vérification. Réessayez dans un instant.",
+			"modelsLoading": "Les modèles sont en cours de chargement. Réessayez dans un instant.",
+			"editWithAttachments": "Envoyez ou retirez les pièces jointes actuelles avant de modifier.",
+			"queueEditStart": "Ce prompt en file d’attente ne peut plus être modifié.",
+			"queueEditClose": "Impossible de fermer la modification du prompt en file d’attente.",
+			"queueRemove": "Impossible de retirer le prompt de la file d’attente.",
+			"queueSendNow": "Impossible d’envoyer maintenant le prompt en file d’attente.",
+			"queueReorder": "Impossible de réordonner la file d’attente des prompts."
+		},
+		"connect": "Connecter",
+		"toolMode": {
+			"label": "Mode des outils",
+			"agentDefault": "Par défaut de l’agent",
+			"agentDefaultWithMode": "Par défaut de l’agent ({mode})",
+			"changed": "Mode des outils défini sur {mode} pour le prochain message.",
+			"usesSelections": "Utilise les ressources sélectionnées",
+			"overridesSelections": "Remplace les ressources sélectionnées",
+			"current": "Mode des outils : {mode}",
+			"currentDefault": "Mode des outils : {mode} (par défaut de l’agent)",
+			"descriptions": {
+				"agentDefault": "suivre la configuration de l’agent",
+				"eager": "charger tous les outils des serveurs MCP activés",
+				"precision": "trouver les outils pertinents des serveurs MCP activés",
+				"noTools": "désactiver toutes les ressources de la conversation",
+				"lazy": "activer toutes les ressources, choisir les MCP par prompt",
+				"forceAll": "activer toutes les ressources, charger tous les outils MCP"
+			}
+		},
+		"noModel": {
+			"title": "Aucun modèle n’est configuré pour cet espace de travail",
+			"descriptionAdmin": "Activez un fournisseur de modèles dans les paramètres pour commencer à discuter.",
+			"description": "Demandez à un admin de l’espace de travail d’activer un fournisseur de modèles.",
+			"action": "Configurer les modèles",
+			"banner": "Aucun modèle n’est configuré pour cet espace de travail.",
+			"bannerAdmin": "Activez un fournisseur de modèles pour commencer à discuter."
+		},
+		"queueStarted": "Ce prompt a démarré, il ne peut donc plus être modifié.",
+		"editing": {
+			"title": "Modification du prompt en file d’attente",
+			"hint": "Envoyez pour enregistrer",
+			"cancel": "Annuler la modification du prompt en file d’attente",
+			"attachmentsLocked": "Les pièces jointes ne peuvent pas être modifiées pendant la modification d’un prompt en file d’attente"
+		},
+		"removeSkill": "Retirer la compétence {name}",
+		"placeholder": {
+			"reply": "Répondre à {name}…",
+			"default": "Posez votre question…"
+		},
+		"options": {
+			"open": "Ouvrir les options de discussion",
+			"title": "Options de discussion",
+			"close": "Fermer les options de discussion"
+		},
+		"addFiles": "Ajouter des fichiers",
+		"stats": {
+			"title": "Statistiques de la conversation",
+			"description": "Utilisation rapportée par le fournisseur pour les réponses du modèle enregistrées dans cette conversation. Les appels de routage internes ne sont pas inclus.",
+			"loading": "Chargement des dernières statistiques…",
+			"totalTokens": "Jetons au total",
+			"inputTokens": "Jetons en entrée",
+			"outputTokens": "Jetons en sortie",
+			"contextLoading": "Chargement du contexte",
+			"contextLoadingHint": "L’entrée initiale correspond à la première requête au modèle. L’entrée ultérieure est la somme de toutes les requêtes suivantes, y compris le contexte renvoyé.",
+			"initialInput": "Entrée initiale",
+			"laterInput": "Entrée ultérieure",
+			"inputAfterTools": "Entrée après les outils",
+			"toolsCounting": "<strong>Comptage des outils :</strong> les schémas des outils font partie de l’entrée du modèle, les arguments des appels d’outils sont une sortie du modèle, et les résultats des outils deviennent une entrée du modèle lors d’un appel ultérieur. L’exécution des outils elle-même ne consomme pas de jetons du modèle. Les fournisseurs ne donnent pas de répartition exacte des jetons par source.",
+			"inputByCall": "Entrée du modèle par appel",
+			"inputByCallHint": "Chaque ligne correspond au contexte complet envoyé pour cet appel, et pas seulement aux nouveaux jetons ajoutés depuis l’appel précédent.",
+			"messages": "Messages",
+			"yourMessages": "Vos messages",
+			"assistantMessages": "Messages de l’assistant",
+			"modelCalls": "Appels au modèle",
+			"toolCalls": "Appels d’outils",
+			"cachedInputTokens": "Jetons d’entrée en cache",
+			"reasoningTokens": "Jetons de raisonnement",
+			"noUsage": "L’utilisation des jetons n’est pas disponible pour les réponses de cette conversation.",
+			"notAvailable": "N/D",
+			"phases": {
+				"initial": "Chargement initial",
+				"followUp": "Suite",
+				"afterTools": "Après les résultats des outils"
+			},
+			"call": "Appel {number}",
+			"callInput": "{tokens} en entrée",
+			"callOutput": "{output} en sortie / {total} au total"
+		},
+		"contextUsage": "Utilisation de la fenêtre de contexte",
+		"context": "Contexte",
+		"model": {
+			"label": "Modèle",
+			"select": "Choisir un modèle",
+			"dialogTitle": "Choisir un modèle",
+			"dialogDescription": "Choisissez le modèle utilisé pour cette discussion",
+			"search": "Rechercher des modèles…",
+			"empty": "Aucun modèle trouvé.",
+			"configure": "Configurer les modèles"
+		},
+		"readOnly": "Cette conversation est en lecture seule",
+		"waitForRun": "Attendez la fin de l’exécution en cours",
+		"reopening": "Réouverture…",
+		"reopen": "Rouvrir la conversation",
+		"stopping": "Arrêt de la réponse en cours",
+		"stop": "Arrêter la réponse en cours",
+		"resourcesButton": {
+			"label": "Ressources",
+			"reviewLabel": "Examiner les ressources de l’agent indisponibles",
+			"viewLabel": "Voir les ressources connectées",
+			"reviewTitle": "Certaines ressources de l’agent sont indisponibles",
+			"viewTitle": "Voir les ressources de l’agent",
+			"connect": "Connecter"
+		}
+	},
+	"thread": {
+		"thisConversation": "cette conversation",
+		"untitled": "Conversation sans titre",
+		"errors": {
+			"resourcesUpdate": "Impossible de mettre à jour les ressources de la conversation.",
+			"memoriesUpdate": "Impossible de mettre à jour les mémoires de la conversation.",
+			"complete": "Impossible de terminer la conversation.",
+			"reopen": "Impossible de rouvrir la conversation.",
+			"readState": "Impossible de mettre à jour l’état de lecture.",
+			"delete": "Impossible de supprimer la conversation.",
+			"retryInitial": "Impossible de relancer le message d’origine.",
+			"send": "Impossible d’envoyer le message.",
+			"load": "Impossible de charger cette conversation."
+		},
+		"completion": {
+			"ownerOnly": "Seul le propriétaire de la conversation peut modifier son état",
+			"waitForPrompts": "Attendez la fin des prompts en cours et en file d’attente",
+			"reopenConversation": "Rouvrir la conversation",
+			"completeConversation": "Terminer la conversation",
+			"markCompleted": "Marquer la conversation comme terminée",
+			"reopen": "Rouvrir",
+			"complete": "Terminer"
+		},
+		"delete": {
+			"title": "Supprimer cette conversation ?",
+			"description": "Les messages et l’historique des exécutions seront supprimés définitivement. Cette action est irréversible.",
+			"confirm": "Supprimer la conversation"
+		},
+		"read": {
+			"markRead": "Marquer comme lue",
+			"markUnread": "Marquer comme non lue",
+			"markConversationRead": "Marquer la conversation comme lue",
+			"markConversationUnread": "Marquer la conversation comme non lue",
+			"markAsRead": "Marquer comme lue",
+			"markAsUnread": "Marquer comme non lue"
+		},
+		"mobile": {
+			"state": "État de la conversation",
+			"complete": "Terminée",
+			"inProgress": "En cours",
+			"read": "Lue",
+			"unread": "Non lue",
+			"context": "Contexte",
+			"memories": "Mémoires",
+			"disableMemories": "Désactiver les mémoires pour cette conversation",
+			"enableMemories": "Activer les mémoires pour cette conversation",
+			"memoriesOn": "Cet agent peut utiliser votre contexte enregistré dans cette conversation.",
+			"memoriesOff": "Le contexte enregistré n’est pas utilisé dans cette conversation.",
+			"manageMemories": "Gérer les mémoires enregistrées"
+		},
+		"modelUnavailableWithId": "Le modèle utilisé par cette conversation ({model}) n’est plus disponible dans cet espace de travail. Choisissez un autre modèle ci-dessous, ou demandez à un admin de l’espace de travail de le rétablir.",
+		"modelUnavailable": "Le modèle utilisé par cette conversation n’est plus disponible dans cet espace de travail. Choisissez un autre modèle ci-dessous, ou demandez à un admin de l’espace de travail de le rétablir.",
+		"checkAgain": "Vérifier à nouveau",
+		"readOnly": {
+			"admin": "Vous consultez en tant qu’admin : cette conversation appartient à un autre utilisateur et est en lecture seule.",
+			"project": "Cette conversation est partagée via son projet et est en lecture seule.",
+			"archived": "L’agent lié à cette conversation a été archivé. Cette conversation est conservée en lecture seule pour que vous puissiez relire vos anciens messages."
+		}
+	},
+	"conversation": {
+		"historyError": "Impossible de charger l’historique de la conversation.",
+		"retryHistory": "Recharger l’historique",
+		"empty": {
+			"firstResponseFailed": "La première réponse a échoué avant l’enregistrement des messages.",
+			"firstMessageNotSaved": "Le premier message de cette conversation n’a pas été enregistré.",
+			"noMessages": "Cette conversation ne contient aucun message enregistré."
+		},
+		"retryOriginal": "Relancer le message d’origine",
+		"sources": "Sources",
+		"promptSent": "Prompt envoyé : {time}",
+		"responseTime": "Temps de réponse : {duration}",
+		"invokedSkill": "Compétence {name} invoquée",
+		"sendingQueued": "Envoi du message en file d’attente",
+		"sideChannel": {
+			"fallback": "Canal annexe",
+			"context": "contexte",
+			"messages": "{count, plural, one {# message} other {# messages}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Impossible d’envoyer la réponse.",
+		"openLink": "Ouvrir le lien",
+		"submit": "Envoyer",
+		"decline": "Refuser",
+		"cancelTool": "Annuler l’outil"
+	},
+	"sudo": {
+		"notConnectedHint": "Cet ordinateur n’est pas connecté. Ouvrez l’application Harnesst sur cet ordinateur, puis réessayez.",
+		"notConnected": "Cet ordinateur n’est pas connecté.",
+		"loadError": "Impossible de charger les paramètres sudo.",
+		"sendError": "Impossible d’envoyer la réponse.",
+		"enterPassword": "Saisissez le mot de passe de la session de cet ordinateur pour que cette commande puisse utiliser sudo.",
+		"savedPassword": "Le mot de passe de session enregistré répond à sudo pour cette commande.",
+		"checking": "Vérification des paramètres sudo…",
+		"passwordLabel": "Mot de passe de session",
+		"saveHint": "Toujours approuver enregistre ce mot de passe, chiffré, sur cet ordinateur, pour que les prochaines commandes sudo s’exécutent sans le demander. Vous pouvez le supprimer dans Paramètres, Ordinateur.",
+		"approve": "Approuver",
+		"alwaysApprove": "Toujours approuver",
+		"deny": "Refuser"
+	},
+	"share": {
+		"title": "Partager la conversation",
+		"short": "Partager",
+		"description": "Publiez un instantané en lecture seule. Les messages ajoutés ensuite n’apparaîtront pas dans la version partagée.",
+		"loadError": "Impossible de charger l’état du partage",
+		"published": "Conversation publiée",
+		"publishError": "Impossible de publier la conversation",
+		"linkCopied": "Lien public copié",
+		"copyError": "Impossible de copier le lien public",
+		"removed": "Publication supprimée",
+		"menu": {
+			"active": "Un instantané en lecture seule est actif. Ouvrez-le pour copier ou révoquer le lien.",
+			"inactive": "Publiez un instantané en lecture seule et envoyez son lien privé."
+		},
+		"status": {
+			"checking": "Vérification de l’état du partage",
+			"active": "Partage actif",
+			"private": "Conversation privée"
+		},
+		"hint": {
+			"disabled": "Disponible lorsque la conversation contient des messages et que l’agent est inactif",
+			"enabled": "Publier un instantané en lecture seule avec un lien privé"
+		},
+		"anyoneCanView": "Toute personne disposant du lien peut voir cet instantané",
+		"viewersCannot": "Elle ne peut pas envoyer de messages, approuver des outils ni interagir avec l’agent.",
+		"publicLink": "Lien public de la conversation",
+		"linkStaysActive": "Le lien reste actif jusqu’à ce que vous arrêtiez le partage.",
+		"stopSharing": "Arrêter le partage",
+		"copyLink": "Copier le lien",
+		"publishing": "Publication…",
+		"publish": "Publier l’instantané",
+		"confirm": {
+			"title": "Arrêter le partage de cette conversation ?",
+			"description": "Le lien public cessera de fonctionner immédiatement."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} ms",
+			"seconds": "{seconds} s",
+			"minutes": "{minutes} min {seconds} s"
+		},
+		"ask": "Demander à {name}",
+		"task": "Tâche",
+		"error": "Erreur",
+		"progress": "<count>{completed}/{total}</count> terminés",
+		"synthesizing": "Synthèse des résultats…"
+	},
+	"tools": {
+		"codeExecution": "Exécution de code",
+		"webSearch": "Recherche web",
+		"errors": {
+			"allowAllComputer": "Impossible d’autoriser toutes les actions de Computer.",
+			"alwaysAllow": "Impossible de toujours autoriser cet outil.",
+			"loadOutput": "Impossible de charger la sortie de l’outil."
+		},
+		"sections": {
+			"parameters": "Paramètres",
+			"denied": "Refusé",
+			"yourAnswer": "Votre réponse",
+			"error": "Erreur",
+			"result": "Résultat"
+		},
+		"deniedDetail": "Refusé par l’utilisateur, l’outil n’a pas été exécuté.",
+		"approve": "Approuver",
+		"deny": "Refuser",
+		"customAnswer": "Réponse personnalisée",
+		"customAnswerHint": "Répondre à la place de l’outil, pour affiner la demande",
+		"customAnswerPlaceholder": "Indiquez à l’agent quoi faire à la place, ou comment affiner cet appel",
+		"sendAnswer": "Envoyer la réponse",
+		"alwaysAllow": "Toujours autoriser",
+		"alwaysAllowHint": "Ne plus demander avant l’exécution de {tool} pour cet agent",
+		"allowing": "Autorisation…",
+		"allowAllComputer": "Autoriser toutes les actions de Computer",
+		"approvalSettings": "Paramètres d’approbation",
+		"showBrowser": "Afficher le navigateur",
+		"output": {
+			"loading": "Chargement de la sortie complète ({size})…",
+			"preview": "Affichage des {shown} premiers sur {total}.",
+			"retry": "Réessayer",
+			"millionChars": "{value} M caractères",
+			"thousandChars": "{value} k caractères",
+			"chars": "{count, plural, one {# caractère} other {# caractères}}"
+		}
+	}
+}

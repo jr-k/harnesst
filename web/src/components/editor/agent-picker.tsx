@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CheckIcon, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -27,6 +28,7 @@ interface AgentPickerProps {
  * dialog as the chat's agent selector.
  */
 export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
+	const t = useTranslations("editor.agentPicker");
 	const agents = useAgentsStore((state) => state.agents);
 	const fetchAgents = useAgentsStore((state) => state.fetchAgents);
 	const [open, setOpen] = useState(false);
@@ -73,7 +75,7 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 				</div>
 			) : (
 				<span className="text-[14px] font-medium text-meta dark:text-panel-dim">
-					Select an agent
+					{t("title")}
 				</span>
 			)}
 			{!disabled && (
@@ -99,16 +101,16 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 			>
 				{/* Header */}
 				<div className="px-6 pt-6">
-					<DialogTitle>Select an agent</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 					<DialogDescription className="mt-1.5">
-						Runs execute with this agent&apos;s tools
+						{t("description")}
 					</DialogDescription>
 				</div>
 
 				{/* Search */}
 				<div className="px-6 pt-4 pb-1">
 					<SearchBar
-						placeholder="Search for an agent..."
+						placeholder={t("search")}
 						value={search}
 						onChange={setSearch}
 					/>
@@ -162,7 +164,7 @@ export function AgentPicker({ value, onChange, disabled }: AgentPickerProps) {
 					})}
 					{selectableAgents.length === 0 && (
 						<p className="text-center text-[13px] text-meta dark:text-panel-dim font-medium py-8">
-							No agents found.
+							{t("empty")}
 						</p>
 					)}
 				</div>

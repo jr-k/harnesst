@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import EmojiPicker, { Theme } from "emoji-picker-react";
+import EmojiPicker, { Categories, Theme } from "emoji-picker-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
 import {
@@ -32,6 +33,19 @@ export function EmojiPickerPopover({
 	children: ReactNode;
 }) {
 	const { resolvedTheme } = useTheme();
+	const t = useTranslations("ui.emojiPicker");
+	const categories = [
+		{ category: Categories.SUGGESTED, name: t("categories.suggested") },
+		{ category: Categories.CUSTOM, name: t("categories.custom") },
+		{ category: Categories.SMILEYS_PEOPLE, name: t("categories.smileysPeople") },
+		{ category: Categories.ANIMALS_NATURE, name: t("categories.animalsNature") },
+		{ category: Categories.FOOD_DRINK, name: t("categories.foodDrink") },
+		{ category: Categories.TRAVEL_PLACES, name: t("categories.travelPlaces") },
+		{ category: Categories.ACTIVITIES, name: t("categories.activities") },
+		{ category: Categories.OBJECTS, name: t("categories.objects") },
+		{ category: Categories.SYMBOLS, name: t("categories.symbols") },
+		{ category: Categories.FLAGS, name: t("categories.flags") },
+	];
 
 	return (
 		<Popover open={open} onOpenChange={onOpenChange}>
@@ -54,6 +68,9 @@ export function EmojiPickerPopover({
 					}}
 					theme={resolvedTheme === "dark" ? Theme.DARK : Theme.LIGHT}
 					skinTonesDisabled
+					searchPlaceholder={t("search")}
+					searchClearButtonLabel={t("clear")}
+					categories={categories}
 					previewConfig={{ showPreview: false }}
 					style={{ border: "none", borderRadius: 0 }}
 				/>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import * as agentsApi from "@/lib/api/resources/agents";
 import { getDefaultModel } from "@/lib/utils/get-default-model";
 import { useModelsStore } from "@/stores/models-store";
@@ -25,6 +26,7 @@ export interface TriggerDefaultModel {
 export function useTriggerDefaultModel(
 	agentId: string | null,
 ): TriggerDefaultModel {
+	const t = useTranslations("triggers.defaultModel");
 	const models = useModelsStore((state) => state.models);
 	const [agentDefaults, setAgentDefaults] =
 		useState<AgentModelDefaults | null>(null);
@@ -57,7 +59,7 @@ export function useTriggerDefaultModel(
 	if (agentModel) {
 		const effort = current?.reasoningEffort ?? null;
 		return {
-			label: "Agent default",
+			label: t("agent"),
 			modelId: agentModel.id,
 			reasoningEffort:
 				effort && agentModel.reasoningEffortLevels.includes(effort)
@@ -66,7 +68,7 @@ export function useTriggerDefaultModel(
 		};
 	}
 	return {
-		label: "Workspace default",
+		label: t("workspace"),
 		modelId: getDefaultModel(models) ?? null,
 		reasoningEffort: null,
 	};

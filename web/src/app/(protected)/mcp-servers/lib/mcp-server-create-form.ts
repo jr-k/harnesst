@@ -7,6 +7,7 @@ import {
 	usesUserCredentials,
 } from "@/types/mcp-servers";
 import type { ResourceVisibility } from "@/types/visibility";
+import { getTranslator } from "@/i18n/translator";
 import {
 	buildProviderCredentialsJson,
 	EMPTY_SERVICE_CREDENTIAL_FIELDS,
@@ -55,36 +56,35 @@ export function validateMCPServerCreateForm(
 	form: MCPServerCreateFormValues,
 	officialServer: OfficialMCPServer | null,
 ): MCPServerCreateFormErrors {
+	const t = getTranslator("mcpServers.validation");
 	const errors: MCPServerCreateFormErrors = {};
 	const oauthClientId = form.oauthClientId.trim();
 	const oauthClientSecret = form.oauthClientSecret.trim();
 
-	if (!form.name.trim()) errors.name = "Name is required.";
-	if (!form.url.trim()) errors.url = "Server address is required.";
+	if (!form.name.trim()) errors.name = t("nameRequired");
+	if (!form.url.trim()) errors.url = t("urlRequired");
 	if (
 		officialServer?.requiresUrlConfiguration &&
 		form.url.trim() === officialServer.url
 	) {
-		errors.url = "Replace the example address with your MCP server URL.";
+		errors.url = t("replaceExampleUrl");
 	}
 	if (form.visibility === "teams" && (form.teamIds?.length ?? 0) === 0) {
-		errors.teamIds = "Select at least one team.";
+		errors.teamIds = t("teamRequired");
 	}
 
 	const personal = usesUserCredentials(form);
 
 	// The backend rejects shared api_key servers without a key — catch it inline.
 	if (form.authType === "api_key" && !personal && !form.apiKey.trim()) {
-		errors.apiKey = "API key is required.";
+		errors.apiKey = t("apiKeyRequired");
 	}
 
 	if (form.authType === "oauth2" && oauthClientSecret && !oauthClientId) {
-		errors.oauthClientId =
-			"Client ID is required when providing a Client Secret.";
+		errors.oauthClientId = t("clientIdRequiredWithSecret");
 	}
 	if (form.authType === "oauth2" && oauthClientId && !oauthClientSecret) {
-		errors.oauthClientSecret =
-			"Client Secret is required when providing a Client ID.";
+		errors.oauthClientSecret = t("clientSecretRequiredWithId");
 	}
 	if (form.authType === "service_identity") {
 		const provider =
@@ -103,7 +103,7 @@ export function validateMCPServerCreateForm(
 			validatePersonalHeaderNames(headers.map((header) => header.name)) ??
 			(headers.some((header) => header.value.trim()) &&
 			headers.some((header) => !header.value.trim())
-				? "Fill in every value, or leave them all empty to connect later."
+				? t("headerValuesAllOrNone")
 				: undefined);
 		if (headerError) errors.serviceHeaders = headerError;
 	} else if (form.authType === "custom_http") {
@@ -118,10 +118,10 @@ export function validateMCPServerCreateForm(
 		requiresStaticOAuthCredentials(officialServer)
 	) {
 		if (!oauthClientId) {
-			errors.oauthClientId = "Client ID is required.";
+			errors.oauthClientId = t("oauthClientIdRequired");
 		}
 		if (!oauthClientSecret) {
-			errors.oauthClientSecret = "Client Secret is required.";
+			errors.oauthClientSecret = t("oauthClientSecretRequired");
 		}
 	}
 
@@ -215,16 +215,17 @@ export function buildServiceCredentialsPayload(
 export function validateServiceHeaders(
 	headers: { name: string; value: string }[] | undefined,
 ): string | undefined {
-	if (!headers || headers.length === 0) return "Add at least one HTTP header.";
+	const t = getTranslator("mcpServers.validation");
+	if (!headers || headers.length === 0) return t("headerRequired");
 	if (headers.some((header) => !header.name.trim())) {
-		return "Every HTTP header needs a name.";
+		return t("headerNameRequired");
 	}
 	if (headers.some((header) => !header.value.trim())) {
-		return "Every HTTP header needs a value.";
+		return t("headerValueRequired");
 	}
 	const names = headers.map((header) => header.name.trim().toLowerCase());
 	if (new Set(names).size !== names.length) {
-		return "HTTP header names must be unique.";
+		return t("headerNamesUnique");
 	}
 	return undefined;
 }
@@ -232,12 +233,13 @@ export function validateServiceHeaders(
 export function validatePersonalHeaderNames(
 	names: string[] | undefined,
 ): string | undefined {
+	const t = getTranslator("mcpServers.validation");
 	const cleaned = (names ?? []).map((name) => name.trim());
-	if (cleaned.length === 0) return "Add at least one HTTP header.";
-	if (cleaned.some((name) => !name)) return "Every HTTP header needs a name.";
+	if (cleaned.length === 0) return t("headerRequired");
+	if (cleaned.some((name) => !name)) return t("headerNameRequired");
 	const lowered = cleaned.map((name) => name.toLowerCase());
 	if (new Set(lowered).size !== lowered.length) {
-		return "HTTP header names must be unique.";
+		return t("headerNamesUnique");
 	}
 	return undefined;
 }

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Agent } from "@/types/agents";
 import { useAgentsStore } from "@/stores/agents-store";
 import {
@@ -37,6 +38,7 @@ function AgentCandidateCard({
 	disabled,
 	disabledReason,
 }: AgentCandidateCardProps) {
+	const t = useTranslations("agents.addSubagent");
 	return (
 		<div
 			className={`flex items-center justify-between rounded-[10px] border border-hairline bg-canvas px-4 py-3 transition-colors dark:bg-white/5 ${
@@ -77,7 +79,7 @@ function AgentCandidateCard({
 					onAdd(candidate.id);
 				}}
 				disabled={disabled}
-				aria-label={`Add ${candidate.name}`}
+				aria-label={t("add", { name: candidate.name })}
 			>
 				<Plus className="size-3.5" />
 			</button>
@@ -92,6 +94,7 @@ export default function AddAgentSubagentDialog({
 	currentSubagentIds,
 	onAdd,
 }: AddAgentSubagentDialogProps) {
+	const t = useTranslations("agents.addSubagent");
 	const allAgents = useAgentsStore((state) => state.agents);
 	const [search, setSearch] = useState("");
 
@@ -118,7 +121,7 @@ export default function AddAgentSubagentDialog({
 				return {
 					agent: a,
 					disabled,
-					disabledReason: disabled ? "Has subagents of its own" : undefined,
+					disabledReason: disabled ? t("hasOwnSubagents") : undefined,
 				};
 			})
 			.sort((a, b) => {
@@ -126,7 +129,7 @@ export default function AddAgentSubagentDialog({
 				if (a.disabled !== b.disabled) return a.disabled ? 1 : -1;
 				return a.agent.name.localeCompare(b.agent.name);
 			});
-	}, [allAgents, supervisorId, alreadyBoundIds]);
+	}, [allAgents, supervisorId, alreadyBoundIds, t]);
 
 	// Display list, narrowed by the search term (display only).
 	const candidates = useMemo(() => {
@@ -154,11 +157,11 @@ export default function AddAgentSubagentDialog({
 				onKeyDown={handleKeyboardListNavigation}
 			>
 				<DialogHeader>
-					<DialogTitle>Add subagent</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 				</DialogHeader>
 				<div className="flex flex-col gap-4 overflow-y-auto">
 					<SearchBar
-						placeholder="Search agents..."
+						placeholder={t("searchPlaceholder")}
 						value={search}
 						onChange={setSearch}
 					/>
@@ -177,7 +180,7 @@ export default function AddAgentSubagentDialog({
 					) : (
 						<div className="text-center py-8 text-muted-foreground">
 							<p className="text-sm">
-								No agents available to add as subagents.
+								{t("empty")}
 							</p>
 						</div>
 					)}

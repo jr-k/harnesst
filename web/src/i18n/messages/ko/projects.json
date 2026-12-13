@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "프로젝트를 사용할 수 없음",
+		"description": "이 프로젝트가 삭제되었거나, 다른 워크스페이스에 속해 있거나, 더 이상 공유되지 않아요.",
+		"returnToWorkspace": "워크스페이스로 돌아가기"
+	},
+	"error": {
+		"title": "프로젝트를 불러올 수 없음",
+		"description": "다시 불러와 보세요. 문제가 계속되면 워크스페이스로 돌아가세요.",
+		"returnToWorkspace": "워크스페이스로 돌아가기"
+	},
+	"panelActions": {
+		"unsavedChanges": "저장하지 않은 변경 사항",
+		"discard": "취소"
+	},
+	"markdown": {
+		"imageOmitted": "[이미지 생략됨]",
+		"preview": "미리 보기",
+		"edit": "편집",
+		"source": "소스",
+		"emptyEditable": "{label} 두 번 클릭해 편집하세요."
+	},
+	"folderDialog": {
+		"saveFailed": "폴더를 저장하지 못했어요.",
+		"moveTitle": "폴더 이름 변경 또는 이동",
+		"createTitle": "새 컨텍스트 폴더",
+		"moveDescription": "폴더 안의 파일과 하위 폴더도 함께 이동해요. 다른 폴더로 옮기려면 /를 사용하세요.",
+		"createDescription": "/를 사용해 폴더를 중첩하세요. 예: specs/backend.",
+		"pathLabel": "폴더 경로",
+		"moveSubmit": "폴더 이동",
+		"createSubmit": "폴더 만들기"
+	},
+	"list": {
+		"title": "프로젝트",
+		"intro": "대화, 트리거, 공유 컨텍스트를 프로젝트별로 묶어요. 프로젝트를 드래그해 목록과 사이드바에서의 위치를 바꾸세요.",
+		"searchPlaceholder": "프로젝트 검색…",
+		"newProject": "새 프로젝트",
+		"createProject": "프로젝트 만들기",
+		"editProject": "프로젝트 편집",
+		"deleteProject": "프로젝트 삭제",
+		"deleteFailed": "프로젝트를 삭제하지 못했어요.",
+		"deleteConfirm": {
+			"title": "{name}을(를) 삭제할까요?",
+			"description": "대화와 트리거가 이 프로젝트에서 분리돼요. 이 작업은 되돌릴 수 없어요."
+		},
+		"empty": {
+			"title": "아직 프로젝트가 없어요",
+			"description": "프로젝트는 관련된 대화, 트리거, 컨텍스트 파일을 한곳에 모아 둬요."
+		},
+		"noMatch": "검색과 일치하는 프로젝트가 없어요.",
+		"counts": "{conversations, plural, other {대화 #개}}",
+		"countsWithTriggers": "{conversations, plural, other {대화 #개}} / {triggers, plural, other {트리거 #개}}",
+		"visibility": {
+			"personal": "개인",
+			"teams": "팀",
+			"workspace": "워크스페이스"
+		},
+		"moreOptions": "{name} 옵션 더 보기"
+	},
+	"dnd": {
+		"moveFailed": "이 항목을 이동하지 못했어요."
+	},
+	"sidePanel": {
+		"loadFailed": "이 프로젝트를 불러오지 못했어요.",
+		"noFiles": "이 프로젝트에는 아직 컨텍스트 파일이 없어요.",
+		"searchPlaceholder": "파일 검색",
+		"searchLabel": "컨텍스트 파일 검색",
+		"noMatch": "검색과 일치하는 파일이 없어요.",
+		"contextTitle": "컨텍스트",
+		"instructionsTitle": "지침",
+		"unavailable": "사용할 수 없음",
+		"loading": "불러오는 중",
+		"contextMeta": "{name} / {count, plural, other {파일 #개}}",
+		"discardConfirm": {
+			"title": "변경 사항을 버릴까요?",
+			"description": "프로젝트 지침에 저장하지 않은 변경 사항이 있어요.",
+			"confirm": "버리기"
+		},
+		"openInProject": "프로젝트에서 열기"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "할 일 목록",
+		"table": "표"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} 완료",
+		"rowCount": "{count, plural, other {#행}}",
+		"loadFailed": "이 파일을 불러오지 못했어요.",
+		"contextFile": "컨텍스트 파일",
+		"unavailable": "사용할 수 없음",
+		"loading": "불러오는 중",
+		"openInProject": "프로젝트에서 열기",
+		"empty": "이 파일은 비어 있어요."
+	},
+	"instructions": {
+		"saved": "시스템 프롬프트를 저장했어요.",
+		"conflict": "프로젝트가 다른 곳에서 변경되었어요. 초안을 버리기 전에 최신 버전을 확인하세요.",
+		"reloadFailed": "최신 프로젝트를 불러오지 못했어요.",
+		"saveFailed": "시스템 프롬프트를 저장하지 못했어요.",
+		"title": "프로젝트 지침",
+		"description": "각 에이전트의 지침에 더해, 이 프로젝트의 모든 대화와 트리거에 적용돼요.",
+		"changedElsewhere": "시스템 프롬프트가 다른 곳에서 변경되었어요. 초안은 보존돼요.",
+		"discardAndReload": "초안 버리고 다시 불러오기",
+		"empty": "아직 지침이 없어요.",
+		"placeholder": "프로젝트, 목표, 제약 조건, 작업 규칙을 설명하세요.",
+		"stats": "Markdown / {count, plural, other {#자}} /",
+		"saveHint": "<key>⌘</key> <key>S</key>를 눌러 저장",
+		"readOnly": "이 프로젝트에 대한 읽기 전용 권한이 있어요."
+	},
+	"tabs": {
+		"explorer": "탐색기",
+		"instructions": "지침",
+		"context": "컨텍스트",
+		"unsavedChanges": "저장하지 않은 변경 사항"
+	},
+	"dateEditor": {
+		"pickLabel": "{label} 날짜 선택",
+		"typeLabel": "{label} 날짜 입력",
+		"placeholder": "YYYY-MM-DD 또는 DD/MM/YYYY",
+		"invalid": "올바른 날짜가 아니에요.",
+		"previousMonth": "이전 달",
+		"nextMonth": "다음 달",
+		"today": "오늘"
+	},
+	"columnTypes": {
+		"text": "텍스트",
+		"number": "숫자",
+		"percent": "백분율",
+		"date": "날짜",
+		"checkbox": "체크박스",
+		"url": "링크",
+		"relation": "관계",
+		"markdownRef": "Markdown 참조",
+		"todoListRef": "할 일 목록 참조",
+		"todoItemRef": "할 일 항목 참조"
+	},
+	"tableErrors": {
+		"cellTooLong": "표 셀에는 최대 {max, number}자까지 입력할 수 있어요",
+		"tooManyLinks": "참조 셀에는 최대 {max, number}개 항목까지 연결할 수 있어요",
+		"invalidValue": "“{value}”은(는) “{column}” 열({type})에 유효하지 않아요",
+		"onlyRelationLinks": "표에 연결할 수 있는 것은 관계 열뿐이에요. “{column}”은(는) 연결할 수 없어요",
+		"relationNeedsTarget": "관계 열 “{column}”에는 연결할 표가 필요해요",
+		"columnNameRequired": "열 이름이 필요해요",
+		"columnNameTooLong": "열 이름은 최대 {max, number}자까지 입력할 수 있어요",
+		"columnNameTaken": "“{name}”(이)라는 이름의 열이 이미 있어요",
+		"columnNotFound": "“{column}” 열을 찾을 수 없어요",
+		"rowNotFound": "“{row}” 행을 찾을 수 없어요",
+		"tooManyColumns": "표에는 최대 {max, number}개 열까지 만들 수 있어요",
+		"columnIdTaken": "열 ID {id}은(는) 이미 사용 중이에요",
+		"cannotRetarget": "“{column}” 열을 해당 표에 연결할 수 없어요: “{value}”이(가) 맞지 않아요",
+		"cannotConvert": "“{column}” 열을 {type} 유형으로 바꿀 수 없어요: “{value}”이(가) 맞지 않아요",
+		"tooManyRows": "표에는 최대 {max, number}개 행까지 만들 수 있어요"
+	},
+	"table": {
+		"editCell": "{column} 편집",
+		"openLinkHint": "{url} (Cmd 또는 Ctrl + 클릭으로 열기)",
+		"missingTable": "없는 표",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, =1 {이 행을 삭제할까요?} other {#개 행을 삭제할까요?}}",
+			"description": "해당 셀이 표에서 삭제돼요."
+		},
+		"deleteRows": "{count, plural, =1 {행 삭제} other {#개 행 삭제}}",
+		"deleteColumnConfirm": {
+			"title": "{column} 열을 삭제할까요?",
+			"description": "{count, plural, other {값이 있는 셀 #개가 삭제돼요.}}"
+		},
+		"deleteColumn": "열 삭제",
+		"sortAscending": "오름차순 정렬",
+		"sortDescending": "내림차순 정렬",
+		"clearSort": "정렬 해제",
+		"editFilter": "필터 편집",
+		"filter": "필터",
+		"clearFilter": "필터 해제",
+		"insertColumnLeft": "왼쪽에 열 삽입",
+		"insertColumnRight": "오른쪽에 열 삽입",
+		"moveLeft": "왼쪽으로 이동",
+		"moveRight": "오른쪽으로 이동",
+		"type": "유형",
+		"relationToTable": "표와의 관계",
+		"thisTable": "{path} (이 표)",
+		"noTables": "이 프로젝트에 아직 표가 없어요",
+		"deleteAboveConfirm": "{count, plural, =1 {위의 행을 삭제할까요?} other {위의 #개 행을 삭제할까요?}}",
+		"deleteBelowConfirm": "{count, plural, =1 {아래의 행을 삭제할까요?} other {아래의 #개 행을 삭제할까요?}}",
+		"insertRowAbove": "위에 행 삽입",
+		"insertRowBelow": "아래에 행 삽입",
+		"moveUp": "위로 이동",
+		"moveDown": "아래로 이동",
+		"deleteRowsAbove": "{count, plural, =1 {위의 행 삭제} other {위의 #개 행 삭제}}",
+		"deleteRowsBelow": "{count, plural, =1 {아래의 행 삭제} other {아래의 #개 행 삭제}}",
+		"empty": {
+			"title": "아직 열이 없어요",
+			"description": "열을 추가하거나, 스프레드시트에서 셀을 붙여넣거나, 에이전트가 프로젝트 도구로 이 표를 채우게 하세요."
+		},
+		"addColumn": "열 추가",
+		"gridLabel": "표",
+		"uncheckAllRows": "모든 행 선택 해제",
+		"checkAllRows": "모든 행 체크",
+		"columnName": "열 이름",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} ({target}와(과)의 관계)",
+		"relationColumnNoTarget": "{column} (관계: 열 메뉴에서 표를 선택하세요)",
+		"filtered": "필터링됨",
+		"sortedAscendingLabel": "{column} 기준 오름차순 정렬됨, 내림차순 정렬",
+		"sortedDescendingLabel": "{column} 기준 내림차순 정렬됨, 정렬 해제",
+		"sortedAscendingHint": "오름차순 정렬됨. 클릭하면 내림차순으로 정렬해요",
+		"sortedDescendingHint": "내림차순 정렬됨. 클릭하면 정렬을 해제해요",
+		"columnActions": "{column} 열 작업",
+		"clearFilters": "필터 해제",
+		"filterColumn": "{column} 필터",
+		"checked": "체크됨",
+		"unchecked": "체크 안 됨",
+		"checkRow": "{row}행 체크",
+		"selectRow": "{row}행 선택",
+		"rowActions": "{row}행 작업",
+		"newRow": "새 행",
+		"noRows": "아직 행이 없어요.",
+		"noMatch": "필터와 일치하는 행이 없어요.",
+		"checkedRows": "체크된 행",
+		"rowsChecked": "{count, plural, other {#개 행 체크됨}}",
+		"uncheck": "체크 해제"
+	},
+	"relations": {
+		"searchMarkdown": "Markdown 파일 검색",
+		"searchTodoLists": "할 일 목록 검색",
+		"searchTodoItems": "할 일 항목 검색",
+		"searchAll": "파일, 할 일, 행 검색",
+		"searchRowsOf": "{table}의 행 검색",
+		"searchRows": "행 검색",
+		"loading": "불러오는 중",
+		"missing": "이 항목은 더 이상 존재하지 않아요",
+		"remove": "{label} 제거",
+		"removeLink": "링크 제거",
+		"linkTo": "{column}에 연결",
+		"searchFailed": "검색에 실패했어요.",
+		"searching": "검색 중",
+		"noMatch": "일치하는 항목이 없어요."
+	},
+	"todos": {
+		"comment": "댓글",
+		"commentPlaceholder": "댓글 추가 (Enter로 저장, Esc로 건너뛰기)",
+		"reorderHint": "드래그해서 순서를 바꾸세요. 이 핸들에서 위쪽 화살표나 아래쪽 화살표 키를 사용할 수도 있어요.",
+		"reorder": "{text} 순서 변경",
+		"complete": "{text} 완료",
+		"reopenItem": "{text} 다시 열기",
+		"todoText": "할 일 내용",
+		"edit": "편집",
+		"abandoned": "포기함",
+		"editComment": "댓글 편집",
+		"commentOn": "{text}에 댓글 달기",
+		"addComment": "댓글 추가",
+		"abandonItem": "{text} 포기",
+		"reopen": "다시 열기",
+		"abandonHint": "포기: 기록은 남기지만 하지 않을 항목",
+		"deleteItem": "{text} 삭제",
+		"abandonedAt": "{date}에 포기함",
+		"doneAt": "{date}에 완료함",
+		"progress": "{done}/{total} 완료",
+		"progressWithAbandoned": "{done}/{total} 완료 / {abandoned}개 포기",
+		"newTodo": "새 할 일",
+		"newTodoPlaceholder": "할 일을 입력하고 Enter를 누르세요",
+		"addTodo": "할 일 추가",
+		"nothingLeft": "남은 할 일이 없어요.",
+		"closedSection": "완료 및 포기",
+		"empty": {
+			"title": "아직 할 일이 없어요",
+			"description": "여기에 항목을 추가하거나, 에이전트가 프로젝트 도구로 이 목록을 채우게 하세요."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "{name} 옵션 더 보기",
+			"newFile": "새 파일",
+			"newTodoList": "새 할 일 목록",
+			"newTable": "새 표",
+			"newSubfolder": "새 하위 폴더",
+			"renameOrMove": "이름 변경 또는 이동",
+			"changeColor": "색상 변경",
+			"deleteFolder": "폴더 삭제",
+			"label": "컨텍스트 파일"
+		},
+		"kindFilters": {
+			"all": "모든 파일",
+			"markdown": "Markdown 파일",
+			"todo": "할 일 목록",
+			"table": "표"
+		},
+		"loadFailed": "컨텍스트 파일을 불러오지 못했어요.",
+		"discardConfirm": {
+			"title": "컨텍스트 파일 변경 사항을 버릴까요?",
+			"description": "이 컨텍스트 파일에서 저장하지 않은 변경 사항이 사라져요.",
+			"confirm": "변경 사항 버리기",
+			"cancel": "계속 편집"
+		},
+		"saved": "컨텍스트 파일을 저장했어요.",
+		"created": "컨텍스트 파일을 만들었어요.",
+		"saveConflict": "이 파일이 다른 곳에서 변경되었어요. 어떻게 할지 선택할 때까지 초안은 보존돼요.",
+		"reloadFailed": "최신 컨텍스트 파일을 불러오지 못했어요.",
+		"saveFailed": "컨텍스트 파일을 저장하지 못했어요.",
+		"deleteFileConfirm": {
+			"title": "{path}을(를) 삭제할까요?",
+			"description": "이 컨텍스트 파일이 영구적으로 삭제돼요."
+		},
+		"deleteFile": "파일 삭제",
+		"deleted": "컨텍스트 파일을 삭제했어요.",
+		"deleteConflict": "이 파일이 다른 곳에서 변경되었어요. 삭제하기 전에 최신 버전을 확인하세요.",
+		"deleteFailed": "컨텍스트 파일을 삭제하지 못했어요.",
+		"todoErrors": {
+			"add": "할 일을 추가하지 못했어요.",
+			"update": "할 일을 업데이트하지 못했어요.",
+			"comment": "댓글을 저장하지 못했어요.",
+			"move": "할 일을 이동하지 못했어요.",
+			"delete": "할 일을 삭제하지 못했어요."
+		},
+		"tableUpdateFailed": "표를 업데이트하지 못했어요.",
+		"deleteFolderConfirm": {
+			"title": "{name}을(를) 삭제할까요?",
+			"filesAndFolders": "폴더 안의 {files, plural, other {파일 #개}}와 {folders, plural, other {하위 폴더 #개}}가 영구 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"files": "폴더 안의 {files, plural, other {파일 #개}}가 영구 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"folders": "폴더 안의 {folders, plural, other {하위 폴더 #개}}가 영구 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"empty": "이 빈 폴더가 삭제돼요."
+		},
+		"folderDeleted": "{name}을(를) 삭제했어요.",
+		"folderDeleteFailed": "폴더를 삭제하지 못했어요.",
+		"saveBeforeMove": "이 파일을 이동하기 전에 변경 사항을 저장하거나 버리세요.",
+		"fileMoveFailed": "파일을 이동하지 못했어요.",
+		"folderMoveFailed": "폴더를 이동하지 못했어요.",
+		"refreshFailed": "프로젝트 컨텍스트를 새로 고치지 못했어요.",
+		"collapseAllFolders": "모든 폴더 접기",
+		"expandAllFolders": "모든 폴더 펼치기",
+		"collapseAll": "모두 접기",
+		"expandAll": "모두 펼치기",
+		"refresh": "컨텍스트 새로 고침",
+		"newItem": "새 컨텍스트 항목",
+		"newFolder": "새 폴더",
+		"files": "파일",
+		"searchPlaceholder": "파일 검색",
+		"searchLabel": "컨텍스트 파일 검색",
+		"clearSearch": "검색 지우기",
+		"filterByType": "유형별 필터: {kind}",
+		"showing": "{kind, select, markdown {Markdown 파일 표시 중} todo {할 일 목록 표시 중} table {표 표시 중} other {모든 파일 표시 중}}",
+		"show": "표시",
+		"noFiles": "컨텍스트 파일 없음",
+		"noMatch": "일치하는 파일 없음",
+		"clearFilters": "필터 해제",
+		"folderColorFailed": "폴더 색상을 저장하지 못했어요.",
+		"rowCount": "{count, plural, other {#행}}",
+		"columnCount": "{count, plural, other {#열}}",
+		"revision": "리비전 {revision}",
+		"resize": "컨텍스트 파일 크기 조정",
+		"remoteChanged": "이 파일이 다른 곳에서 변경되었어요. 초안은 보존돼요.",
+		"remoteDeleted": "이 파일이 다른 곳에서 삭제되었어요. 초안은 보존돼요.",
+		"discardAndReload": "초안 버리고 다시 불러오기",
+		"discardDraft": "초안 버리기",
+		"keepAsNew": "새 파일로 보관",
+		"pathLabel": "컨텍스트 파일 경로",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "이 파일은 비어 있어요.",
+		"contentLabel": "컨텍스트 파일 내용",
+		"contentPlaceholder": "# 프로젝트 컨텍스트",
+		"emptyTitle": "아직 컨텍스트가 없어요",
+		"selectTitle": "컨텍스트 파일을 선택하세요",
+		"emptyDescription": "Markdown 파일, 할 일 목록, 표는 에이전트에게 지속적인 프로젝트 지식을 제공해요.",
+		"drawerDescription": "에이전트와 공유되는 Markdown 파일, 할 일 목록, 표예요.",
+		"contextFile": "컨텍스트 파일"
+	},
+	"detail": {
+		"untitledConversation": "제목 없는 대화",
+		"identity": {
+			"nameSaveFailed": "프로젝트 이름을 저장하지 못했어요.",
+			"iconSaveFailed": "프로젝트 아이콘을 저장하지 못했어요.",
+			"changeEmoji": "프로젝트 이모지 변경",
+			"useFolderIcon": "폴더 아이콘 사용",
+			"name": "프로젝트 이름",
+			"saving": "프로젝트 정보 저장 중"
+		},
+		"description": {
+			"saveFailed": "프로젝트 설명을 저장하지 못했어요.",
+			"fallback": "이 프로젝트 최상위 수준의 폴더, 대화, 트리거",
+			"label": "프로젝트 설명",
+			"placeholder": "프로젝트 설명 추가",
+			"saving": "프로젝트 설명 저장 중"
+		},
+		"view": {
+			"directory": "디렉터리 보기",
+			"split": "분할 트리 보기"
+		},
+		"moreOptions": "{name} 옵션 더 보기",
+		"menu": {
+			"newFolder": "새 폴더",
+			"renameOrMove": "이름 변경 또는 이동",
+			"changeColor": "색상 변경",
+			"emptyFolder": "폴더 비우기",
+			"deleteFolder": "폴더 삭제",
+			"markRead": "읽음으로 표시",
+			"markUnread": "읽지 않음으로 표시",
+			"markComplete": "완료로 표시",
+			"reopen": "다시 열기",
+			"moveConversation": "대화 이동 또는 분리",
+			"rename": "이름 변경",
+			"deleteConversation": "대화 삭제",
+			"moveTrigger": "트리거 이동 또는 분리"
+		},
+		"select": "{title} 선택",
+		"triggerActive": "활성",
+		"triggerPaused": "일시 중지됨",
+		"collapse": "{name} 접기",
+		"expand": "{name} 펼치기",
+		"treeLabel": "프로젝트 콘텐츠",
+		"noAgent": "먼저 에이전트를 만들거나 접근 권한을 요청하세요.",
+		"deleteFolderConfirm": {
+			"title": "{name}을(를) 삭제할까요?",
+			"description": "폴더 안의 대화, 트리거, 하위 폴더는 한 단계 위로 이동해요."
+		},
+		"folderDeleteFailed": "폴더를 삭제하지 못했어요.",
+		"counts": {
+			"conversations": "{count, plural, other {대화 #개}}",
+			"triggers": "{count, plural, other {트리거 #개}}",
+			"folders": "{count, plural, other {폴더 #개}}"
+		},
+		"alreadyEmpty": "{name}은(는) 이미 비어 있어요.",
+		"emptyFolderConfirm": {
+			"title": "{name}을(를) 비울까요?",
+			"description": "하위 폴더의 모든 항목을 포함해 폴더 안의 {summary}이(가) 영구 삭제돼요. 폴더 자체는 남아 있어요. 이 작업은 되돌릴 수 없어요."
+		},
+		"folderEmptied": "{name}을(를) 비웠어요.",
+		"folderEmptyFailed": "폴더를 비우지 못했어요.",
+		"deleteProjectConfirm": {
+			"title": "{name}을(를) 삭제할까요?",
+			"description": "대화와 트리거가 이 프로젝트에서 분리돼요. 이 작업은 되돌릴 수 없어요."
+		},
+		"deleteProject": "프로젝트 삭제",
+		"projectDeleteFailed": "프로젝트를 삭제하지 못했어요.",
+		"conversationUpdateFailed": "대화를 업데이트하지 못했어요.",
+		"unknownAgent": "알 수 없는 에이전트",
+		"completed": "완료됨",
+		"folderColorFailed": "폴더 색상을 저장하지 못했어요.",
+		"bulkOptions": "일괄 옵션",
+		"bulkOptionsLabel": "{count, plural, other {선택한 대화 #개에 대한 일괄 옵션}}",
+		"empty": {
+			"searchTitle": "프로젝트 리소스를 찾을 수 없음",
+			"folderTitle": "이 폴더는 비어 있어요",
+			"projectTitle": "이 프로젝트에 아직 아무것도 없어요",
+			"searchDescription": "다른 폴더, 대화, 트리거 이름으로 검색해 보세요.",
+			"description": "대화를 시작하거나 폴더를 만들어 프로젝트 작업을 정리하세요."
+		},
+		"newConversation": "새 대화",
+		"sections": {
+			"folders": "폴더",
+			"conversations": "대화",
+			"triggers": "트리거"
+		},
+		"accessLost": {
+			"title": "프로젝트 접근 권한이 변경됨",
+			"description": "이 프로젝트가 삭제되었거나 현재 워크스페이스에서 더 이상 사용할 수 없어요.",
+			"returnToWorkspace": "워크스페이스로 돌아가기"
+		},
+		"breadcrumb": {
+			"workspace": "워크스페이스",
+			"projects": "프로젝트"
+		},
+		"readOnly": "이 프로젝트를 볼 수는 있지만 변경할 수는 없어요.",
+		"newShort": "새로 만들기",
+		"tree": {
+			"title": "프로젝트 트리",
+			"description": "이 프로젝트의 폴더와 대화를 살펴보세요.",
+			"open": "프로젝트 트리 열기"
+		},
+		"backTo": "{name}(으)로 돌아가기",
+		"searchResults": "검색 결과",
+		"allContent": "모든 콘텐츠",
+		"resultsFor": "“{query}”에 대한 {count, plural, other {결과 #개}}",
+		"inPath": "{path}에 있음",
+		"searchPlaceholder": "이 프로젝트 검색",
+		"searchLabel": "폴더, 대화, 트리거 검색",
+		"deleteConversationsConfirm": {
+			"one": "이 대화를 삭제할까요?",
+			"selected": "선택한 대화를 삭제할까요?",
+			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요."
+		},
+		"deleteFailed": "삭제에 실패했어요."
+	}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -37,11 +38,13 @@ export default function ConfirmDialog({
 	title,
 	description,
 	confirmLabel,
-	cancelLabel = "Cancel",
+	cancelLabel,
 	destructive = false,
 	onConfirm,
-	errorMessage = "Something went wrong. Please try again.",
+	errorMessage,
 }: ConfirmDialogProps) {
+	const t = useTranslations("ui");
+	const tc = useTranslations("common");
 	const [isBusy, setIsBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -59,7 +62,7 @@ export default function ConfirmDialog({
 			await onConfirm();
 			onOpenChange(false);
 		} catch {
-			setError(errorMessage);
+			setError(errorMessage ?? t("confirm.error"));
 		} finally {
 			setIsBusy(false);
 		}
@@ -84,7 +87,7 @@ export default function ConfirmDialog({
 							onOpenChange(false);
 						}}
 					>
-						{cancelLabel}
+						{cancelLabel ?? tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						variant={destructive ? "destructive" : "primary"}
@@ -93,7 +96,7 @@ export default function ConfirmDialog({
 							void handleConfirm();
 						}}
 					>
-						{isBusy ? "Working…" : confirmLabel}
+						{isBusy ? t("working") : confirmLabel}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

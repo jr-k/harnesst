@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Impossibile salvare la visibilità del progetto.",
+		"saving": "Salvataggio della visibilità del progetto"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agente",
+			"project": "Progetto",
+			"trigger": "Trigger",
+			"mcpServer": "Server MCP",
+			"skill": "Skill"
+		},
+		"roles": {
+			"target": "Richiesta",
+			"required": "Obbligatorio",
+			"suggested": "Suggerimento"
+		},
+		"cannotManage": "Non puoi modificare questo elemento da solo.",
+		"applyFailed": "Impossibile applicare le modifiche di accesso.",
+		"title": "Controlla le modifiche di accesso",
+		"description": "Cambiare chi può accedere a <strong>{name}</strong> influisce sulle risorse collegate.",
+		"descriptionWithSummary": "Cambiare chi può accedere a <strong>{name}</strong> influisce sulle risorse collegate: {summary}.",
+		"descriptionFallback": "Questa modifica influisce sulle risorse collegate.",
+		"summaryBoth": "{required, plural, one {# modifica obbligatoria} other {# modifiche obbligatorie}} e {suggested, plural, one {# suggerimento} other {# suggerimenti}}",
+		"summaryRequired": "{required, plural, one {# modifica obbligatoria} other {# modifiche obbligatorie}}",
+		"summarySuggested": "{suggested, plural, one {# suggerimento} other {# suggerimenti}}",
+		"blocked": "Questa modifica non può ancora essere applicata.",
+		"optionalHint": "I suggerimenti sono facoltativi: puoi modificare solo {name} e condividere il resto in seguito.",
+		"optionalHintFallback": "I suggerimenti sono facoltativi: puoi modificare solo la risorsa richiesta e condividere il resto in seguito.",
+		"onlyThis": "{kind, select, agent {Solo questo agente} project {Solo questo progetto} trigger {Solo questo trigger} mcpServer {Solo questo server MCP} other {Solo questa skill}}",
+		"skipSuggestions": "Salta i suggerimenti",
+		"applying": "Applicazione…",
+		"apply": "Applica {count, plural, one {# modifica} other {# modifiche}}"
+	}
+}

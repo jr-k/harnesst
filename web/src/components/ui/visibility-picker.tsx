@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { useTranslations } from "next-intl";
 import { Building2, Check, ChevronDown, LockKeyhole, Search, Users } from "lucide-react";
 import {
 	Tooltip,
@@ -24,9 +25,9 @@ interface VisibilityPickerProps {
 }
 
 const OPTIONS = [
-	{ value: "personal", label: "Personal", description: "Only you and workspace admins", Icon: LockKeyhole },
-	{ value: "workspace", label: "Workspace", description: "Every workspace member", Icon: Building2 },
-	{ value: "teams", label: "Teams", description: "Members of selected teams", Icon: Users },
+	{ value: "personal", Icon: LockKeyhole },
+	{ value: "workspace", Icon: Building2 },
+	{ value: "teams", Icon: Users },
 ] as const;
 
 export function VisibilityPicker(props: VisibilityPickerProps) {
@@ -42,6 +43,7 @@ function VisibilityPickerControl({
 	compact = false,
 	onOpenChange,
 }: VisibilityPickerProps) {
+	const t = useTranslations("ui.visibility");
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
@@ -90,7 +92,7 @@ function VisibilityPickerControl({
 		<div className={cn(compact && "inline-block")}>
 			{!compact && (
 				<label className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-					Visibility
+					{t("label")}
 				</label>
 			)}
 			<DropdownMenuPrimitive.Root
@@ -120,7 +122,7 @@ function VisibilityPickerControl({
 								compact ? "text-[11.5px]" : "text-[12.5px]",
 							)}
 						>
-							{selected.label}
+							{t(selected.value)}
 						</span>
 						{visibility === "teams" && selectedTeams.length > 0 && (
 							<Tooltip>
@@ -180,7 +182,7 @@ function VisibilityPickerControl({
 						)}
 					>
 						<div role="listbox" className="p-1.5">
-						{OPTIONS.map(({ value, label, description, Icon }) => (
+						{OPTIONS.map(({ value, Icon }) => (
 							<DropdownMenuPrimitive.Item
 								key={value}
 								role="option"
@@ -193,8 +195,8 @@ function VisibilityPickerControl({
 							>
 								<Icon className="size-4 text-meta" />
 								<span className="min-w-0 flex-1">
-									<span className="block text-[12.5px] font-semibold text-foreground">{label}</span>
-									<span className="block text-[10.5px] text-meta">{description}</span>
+									<span className="block text-[12.5px] font-semibold text-foreground">{t(value)}</span>
+									<span className="block text-[10.5px] text-meta">{t(`picker.${value}`)}</span>
 								</span>
 								{visibility === value && <Check className="size-3.5 text-brand" />}
 							</DropdownMenuPrimitive.Item>
@@ -212,7 +214,7 @@ function VisibilityPickerControl({
 									onKeyDown={(event) => {
 										event.stopPropagation();
 									}}
-									placeholder="Search teams…"
+									placeholder={t("searchTeams")}
 									className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12px] outline-none focus:border-brand"
 								/>
 							</div>
@@ -248,7 +250,7 @@ function VisibilityPickerControl({
 									);
 								})}
 								{filtered.length === 0 && (
-									<p className="px-3 py-4 text-center text-[12px] text-meta">No teams found</p>
+									<p className="px-3 py-4 text-center text-[12px] text-meta">{t("noTeams")}</p>
 								)}
 							</div>
 						</div>
@@ -257,7 +259,7 @@ function VisibilityPickerControl({
 				</DropdownMenuPrimitive.Portal>
 			</DropdownMenuPrimitive.Root>
 			{visibility === "teams" && teamIds.length === 0 && (
-				<p className="mt-1.5 text-[11px] text-destructive">Select at least one team.</p>
+				<p className="mt-1.5 text-[11px] text-destructive">{t("selectAtLeastOneTeam")}</p>
 			)}
 		</div>
 	);

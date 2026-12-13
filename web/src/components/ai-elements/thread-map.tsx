@@ -11,6 +11,7 @@ import {
 import type { BaseMessage } from "@langchain/core/messages";
 import { isHumanMessage } from "@langchain/core/messages";
 import { CalendarIcon, Clock3Icon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import {
 	HoverCard,
@@ -39,14 +40,20 @@ type PromptMarker = {
 };
 
 function PromptPreviewRank({ rank, total }: { rank: number; total: number }) {
+	const t = useTranslations("aiElements.threadMap");
 	return (
 		<div className="text-[10.5px] font-medium leading-4 tabular-nums text-meta">
-			Prompt <span className="text-foreground/80">{rank}</span> of {total}
+			{t.rich("rank", {
+				rank,
+				total,
+				n: (chunks) => <span className="text-foreground/80">{chunks}</span>,
+			})}
 		</div>
 	);
 }
 
 function PromptPreviewTiming({ timing }: { timing?: PromptTiming }) {
+	const t = useTranslations("aiElements.threadMap");
 	const sentAt = timing ? formatPromptSentAt(timing.promptedAt) : null;
 	const responseTime =
 		timing?.durationMs != null ? formatDuration(timing.durationMs) : null;
@@ -62,7 +69,7 @@ function PromptPreviewTiming({ timing }: { timing?: PromptTiming }) {
 			{responseTime && (
 				<span
 					className="inline-flex items-center gap-1"
-					title={`Response time: ${responseTime}`}
+					title={t("responseTime", { duration: responseTime })}
 				>
 					<Clock3Icon aria-hidden="true" className="size-2.5" />
 					{responseTime}
@@ -121,6 +128,7 @@ type PromptScrubberProps = {
  *  whole map, fitted to the available height so a finger can scrub through
  *  every prompt without scrolling the map itself. */
 function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
+	const t = useTranslations("aiElements.threadMap");
 	const [open, setOpen] = useState(false);
 	const [scrubIndex, setScrubIndex] = useState<number | null>(null);
 	const rootRef = useRef<HTMLDivElement | null>(null);
@@ -226,7 +234,7 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 		>
 			<button
 				type="button"
-				aria-label="Show prompt map"
+				aria-label={t("showMap")}
 				aria-expanded={open}
 				onClick={(event) => {
 					// Pointer gestures are handled above; only keyboard clicks land here.
@@ -243,7 +251,7 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 				/>
 			</button>
 			<nav
-				aria-label="Conversation prompt map"
+				aria-label={t("mapLabel")}
 				aria-hidden={!open}
 				className={cn(
 					"absolute right-2 top-1/2 -translate-y-1/2 rounded-lg border border-hairline bg-card/95 px-1.5 py-3 shadow-raised backdrop-blur-md transition-[opacity,translate] duration-150 ease-out",
@@ -272,7 +280,10 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 								key={`${prompt.anchorId}-${prompt.index}`}
 								type="button"
 								tabIndex={open ? 0 : -1}
-								aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
+								aria-label={t("goToPrompt", {
+									number: promptIndex + 1,
+									text: prompt.text,
+								})}
 								aria-current={
 									promptIndex === activeIndex ? "location" : undefined
 								}
@@ -331,6 +342,7 @@ export const ThreadMap = memo(function ThreadMap({
 	messages,
 	timings,
 }: ThreadMapProps) {
+	const t = useTranslations("aiElements.threadMap");
 	const [activeAnchorId, setActiveAnchorId] = useState<string | null>(null);
 	const activeAnchorIdRef = useRef<string | null>(null);
 	const markerListRef = useRef<HTMLDivElement | null>(null);
@@ -346,12 +358,12 @@ export const ThreadMap = memo(function ThreadMap({
 					{
 						anchorId: threadMapAnchor(messageIndex),
 						index: messageIndex,
-						text: text.trim() || "Prompt with attachments",
+						text: text.trim() || t("withAttachments"),
 						timing: timings?.get(messageIndex),
 					},
 				];
 			}),
-		[messages, timings],
+		[messages, timings, t],
 	);
 	const promptSignature = prompts.map((prompt) => prompt.anchorId).join("\0");
 	const [canScrollUp, setCanScrollUp] = useState(false);
@@ -568,7 +580,7 @@ export const ThreadMap = memo(function ThreadMap({
 		<>
 			<PromptScrubber prompts={prompts} activeAnchorId={activeAnchorId} />
 			<nav
-				aria-label="Conversation prompt map"
+				aria-label={t("mapLabel")}
 				className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 lg:block xl:right-5"
 			>
 				<div
@@ -613,7 +625,10 @@ export const ThreadMap = memo(function ThreadMap({
 											data-prompt-anchor={prompt.anchorId}
 											data-active={isActive ? "true" : "false"}
 											aria-current={isActive ? "location" : undefined}
-											aria-label={`Go to prompt ${promptIndex + 1}: ${prompt.text}`}
+											aria-label={t("goToPrompt", {
+												number: rank,
+												text: prompt.text,
+											})}
 											onClick={() => {
 												jumpToPrompt(prompt.anchorId);
 											}}

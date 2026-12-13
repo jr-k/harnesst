@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "प्रोजेक्ट की दृश्यता सहेजी नहीं जा सकी।",
+		"saving": "प्रोजेक्ट की दृश्यता सहेजी जा रही है"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "एजेंट",
+			"project": "प्रोजेक्ट",
+			"trigger": "ट्रिगर",
+			"mcpServer": "MCP सर्वर",
+			"skill": "स्किल"
+		},
+		"roles": {
+			"target": "अनुरोधित",
+			"required": "ज़रूरी",
+			"suggested": "सुझाया गया"
+		},
+		"cannotManage": "आप इसे खुद नहीं बदल सकते।",
+		"applyFailed": "पहुँच में बदलाव लागू नहीं किए जा सके।",
+		"title": "पहुँच में बदलावों की समीक्षा करें",
+		"description": "<strong>{name}</strong> तक किसकी पहुँच है, यह बदलने से इससे जुड़े संसाधनों पर असर पड़ता है।",
+		"descriptionWithSummary": "<strong>{name}</strong> तक किसकी पहुँच है, यह बदलने से इससे जुड़े संसाधनों पर असर पड़ता है: {summary}।",
+		"descriptionFallback": "इस बदलाव का असर जुड़े हुए संसाधनों पर पड़ता है।",
+		"summaryBoth": "{required, plural, one {# ज़रूरी बदलाव} other {# ज़रूरी बदलाव}} और {suggested, plural, one {# सुझाव} other {# सुझाव}}",
+		"summaryRequired": "{required, plural, one {# ज़रूरी बदलाव} other {# ज़रूरी बदलाव}}",
+		"summarySuggested": "{suggested, plural, one {# सुझाव} other {# सुझाव}}",
+		"blocked": "यह बदलाव अभी लागू नहीं किया जा सकता।",
+		"optionalHint": "सुझाव वैकल्पिक हैं: आप केवल {name} को बदल सकते हैं और बाकी को बाद में शेयर कर सकते हैं।",
+		"optionalHintFallback": "सुझाव वैकल्पिक हैं: आप केवल अनुरोधित संसाधन को बदल सकते हैं और बाकी को बाद में शेयर कर सकते हैं।",
+		"onlyThis": "{kind, select, agent {केवल यह एजेंट} project {केवल यह प्रोजेक्ट} trigger {केवल यह ट्रिगर} mcpServer {केवल यह MCP सर्वर} other {केवल यह स्किल}}",
+		"skipSuggestions": "सुझाव छोड़ें",
+		"applying": "लागू किया जा रहा है…",
+		"apply": "{count, plural, one {# बदलाव लागू करें} other {# बदलाव लागू करें}}"
+	}
+}

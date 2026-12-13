@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projekt nicht verfügbar",
+		"description": "Dieses Projekt wurde entfernt, gehört zu einem anderen Arbeitsbereich oder wird nicht mehr mit dir geteilt.",
+		"returnToWorkspace": "Zurück zum Arbeitsbereich"
+	},
+	"error": {
+		"title": "Projekt konnte nicht geladen werden",
+		"description": "Versuche es erneut. Wenn das Problem weiterhin besteht, kehre zum Arbeitsbereich zurück.",
+		"returnToWorkspace": "Zurück zum Arbeitsbereich"
+	},
+	"panelActions": {
+		"unsavedChanges": "Ungespeicherte Änderungen",
+		"discard": "Verwerfen"
+	},
+	"markdown": {
+		"imageOmitted": "[Bild ausgelassen]",
+		"preview": "Vorschau",
+		"edit": "Bearbeiten",
+		"source": "Quelltext",
+		"emptyEditable": "{label} Doppelklicke zum Bearbeiten."
+	},
+	"folderDialog": {
+		"saveFailed": "Der Ordner konnte nicht gespeichert werden.",
+		"moveTitle": "Ordner umbenennen oder verschieben",
+		"createTitle": "Neuer Kontextordner",
+		"moveDescription": "Seine Dateien und Unterordner werden mitverschoben. Verwende /, um ihn in einen anderen Ordner zu verschieben.",
+		"createDescription": "Verwende /, um Ordner zu verschachteln, zum Beispiel specs/backend.",
+		"pathLabel": "Ordnerpfad",
+		"moveSubmit": "Ordner verschieben",
+		"createSubmit": "Ordner erstellen"
+	},
+	"list": {
+		"title": "Projekte",
+		"intro": "Unterhaltungen, Trigger und gemeinsamer Kontext, nach Projekt gruppiert. Ziehe ein Projekt, um seine Position in deiner Liste und in der Seitenleiste zu ändern.",
+		"searchPlaceholder": "Projekte durchsuchen…",
+		"newProject": "Neues Projekt",
+		"createProject": "Projekt erstellen",
+		"editProject": "Projekt bearbeiten",
+		"deleteProject": "Projekt löschen",
+		"deleteFailed": "Das Projekt konnte nicht gelöscht werden.",
+		"deleteConfirm": {
+			"title": "{name} löschen?",
+			"description": "Unterhaltungen und Trigger werden von diesem Projekt gelöst. Dies kann nicht rückgängig gemacht werden."
+		},
+		"empty": {
+			"title": "Noch keine Projekte",
+			"description": "Ein Projekt hält zusammengehörige Unterhaltungen, Trigger und Kontextdateien zusammen."
+		},
+		"noMatch": "Kein Projekt entspricht dieser Suche.",
+		"counts": "{conversations, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+		"countsWithTriggers": "{conversations, plural, one {# Unterhaltung} other {# Unterhaltungen}} / {triggers, plural, one {# Trigger} other {# Trigger}}",
+		"visibility": {
+			"personal": "Persönlich",
+			"teams": "Teams",
+			"workspace": "Arbeitsbereich"
+		},
+		"moreOptions": "Weitere Optionen für {name}"
+	},
+	"dnd": {
+		"moveFailed": "Dieses Element konnte nicht verschoben werden."
+	},
+	"sidePanel": {
+		"loadFailed": "Dieses Projekt konnte nicht geladen werden.",
+		"noFiles": "Dieses Projekt hat noch keine Kontextdateien.",
+		"searchPlaceholder": "Dateien durchsuchen",
+		"searchLabel": "Kontextdateien durchsuchen",
+		"noMatch": "Keine Datei entspricht dieser Suche.",
+		"contextTitle": "Kontext",
+		"instructionsTitle": "Anweisungen",
+		"unavailable": "Nicht verfügbar",
+		"loading": "Wird geladen",
+		"contextMeta": "{name} / {count, plural, one {# Datei} other {# Dateien}}",
+		"discardConfirm": {
+			"title": "Änderungen verwerfen?",
+			"description": "Die Projektanweisungen enthalten ungespeicherte Änderungen.",
+			"confirm": "Verwerfen"
+		},
+		"openInProject": "Im Projekt öffnen"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Aufgabenliste",
+		"table": "Tabelle"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} erledigt",
+		"rowCount": "{count, plural, one {# Zeile} other {# Zeilen}}",
+		"loadFailed": "Diese Datei konnte nicht geladen werden.",
+		"contextFile": "Kontextdatei",
+		"unavailable": "Nicht verfügbar",
+		"loading": "Wird geladen",
+		"openInProject": "Im Projekt öffnen",
+		"empty": "Diese Datei ist leer."
+	},
+	"instructions": {
+		"saved": "System-Prompt gespeichert.",
+		"conflict": "Das Projekt wurde an anderer Stelle geändert. Sieh dir die neueste Version an, bevor du deinen Entwurf verwirfst.",
+		"reloadFailed": "Die neueste Version des Projekts konnte nicht geladen werden.",
+		"saveFailed": "Der System-Prompt konnte nicht gespeichert werden.",
+		"title": "Projektanweisungen",
+		"description": "Gelten für jede Unterhaltung und jeden Trigger in diesem Projekt, zusätzlich zu den Anweisungen des jeweiligen Agenten.",
+		"changedElsewhere": "Der System-Prompt wurde an anderer Stelle geändert. Dein Entwurf bleibt erhalten.",
+		"discardAndReload": "Entwurf verwerfen und neu laden",
+		"empty": "Noch keine Anweisungen.",
+		"placeholder": "Beschreibe das Projekt, seine Ziele, Einschränkungen und Arbeitsweisen.",
+		"stats": "Markdown / {count, plural, one {# Zeichen} other {# Zeichen}} /",
+		"saveHint": "Drücke <key>⌘</key> <key>S</key> zum Speichern",
+		"readOnly": "Du hast nur Lesezugriff auf dieses Projekt."
+	},
+	"tabs": {
+		"explorer": "Explorer",
+		"instructions": "Anweisungen",
+		"context": "Kontext",
+		"unsavedChanges": "Ungespeicherte Änderungen"
+	},
+	"dateEditor": {
+		"pickLabel": "Datum für {label} auswählen",
+		"typeLabel": "Datum für {label} eingeben",
+		"placeholder": "JJJJ-MM-TT oder TT/MM/JJJJ",
+		"invalid": "Das ist kein Datum.",
+		"previousMonth": "Vorheriger Monat",
+		"nextMonth": "Nächster Monat",
+		"today": "Heute"
+	},
+	"columnTypes": {
+		"text": "Text",
+		"number": "Zahl",
+		"percent": "Prozent",
+		"date": "Datum",
+		"checkbox": "Kontrollkästchen",
+		"url": "Link",
+		"relation": "Relation",
+		"markdownRef": "Markdown-Verweis",
+		"todoListRef": "Aufgabenlisten-Verweis",
+		"todoItemRef": "Aufgaben-Verweis"
+	},
+	"tableErrors": {
+		"cellTooLong": "Eine Tabellenzelle darf höchstens {max, number} Zeichen enthalten",
+		"tooManyLinks": "Eine Verweiszelle darf höchstens {max, number} Elemente verknüpfen",
+		"invalidValue": "„{value}“ ist in der Spalte „{column}“ ({type}) nicht gültig",
+		"onlyRelationLinks": "Nur eine Relationsspalte verknüpft mit einer Tabelle, nicht „{column}“",
+		"relationNeedsTarget": "Die Relationsspalte „{column}“ braucht die Tabelle, mit der sie verknüpft ist",
+		"columnNameRequired": "Eine Spalte braucht einen Namen",
+		"columnNameTooLong": "Ein Spaltenname darf höchstens {max, number} Zeichen enthalten",
+		"columnNameTaken": "Es gibt bereits eine Spalte namens „{name}“",
+		"columnNotFound": "Spalte „{column}“ nicht gefunden",
+		"rowNotFound": "Zeile „{row}“ nicht gefunden",
+		"tooManyColumns": "Eine Tabelle darf höchstens {max, number} Spalten enthalten",
+		"columnIdTaken": "Die Spalten-ID {id} wird bereits verwendet",
+		"cannotRetarget": "Die Spalte „{column}“ kann nicht mit dieser Tabelle verknüpft werden: „{value}“ passt nicht",
+		"cannotConvert": "Die Spalte „{column}“ kann nicht in den Typ {type} geändert werden: „{value}“ passt nicht",
+		"tooManyRows": "Eine Tabelle darf höchstens {max, number} Zeilen enthalten"
+	},
+	"table": {
+		"editCell": "{column} bearbeiten",
+		"openLinkHint": "{url} (Cmd oder Strg + Klick zum Öffnen)",
+		"missingTable": "eine fehlende Tabelle",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Diese Zeile löschen?} other {# Zeilen löschen?}}",
+			"description": "Ihre Zellen werden aus der Tabelle entfernt."
+		},
+		"deleteRows": "{count, plural, one {Zeile löschen} other {# Zeilen löschen}}",
+		"deleteColumnConfirm": {
+			"title": "Spalte {column} löschen?",
+			"description": "{count, plural, one {Ihre # ausgefüllte Zelle wird entfernt.} other {Ihre # ausgefüllten Zellen werden entfernt.}}"
+		},
+		"deleteColumn": "Spalte löschen",
+		"sortAscending": "Aufsteigend sortieren",
+		"sortDescending": "Absteigend sortieren",
+		"clearSort": "Sortierung aufheben",
+		"editFilter": "Filter bearbeiten",
+		"filter": "Filtern",
+		"clearFilter": "Filter entfernen",
+		"insertColumnLeft": "Spalte links einfügen",
+		"insertColumnRight": "Spalte rechts einfügen",
+		"moveLeft": "Nach links verschieben",
+		"moveRight": "Nach rechts verschieben",
+		"type": "Typ",
+		"relationToTable": "Relation zu einer Tabelle",
+		"thisTable": "{path} (diese Tabelle)",
+		"noTables": "Noch keine Tabelle in diesem Projekt",
+		"deleteAboveConfirm": "{count, plural, one {Die Zeile darüber löschen?} other {Die # Zeilen darüber löschen?}}",
+		"deleteBelowConfirm": "{count, plural, one {Die Zeile darunter löschen?} other {Die # Zeilen darunter löschen?}}",
+		"insertRowAbove": "Zeile darüber einfügen",
+		"insertRowBelow": "Zeile darunter einfügen",
+		"moveUp": "Nach oben",
+		"moveDown": "Nach unten",
+		"deleteRowsAbove": "{count, plural, one {Zeile darüber löschen} other {# Zeilen darüber löschen}}",
+		"deleteRowsBelow": "{count, plural, one {Zeile darunter löschen} other {# Zeilen darunter löschen}}",
+		"empty": {
+			"title": "Noch keine Spalten",
+			"description": "Füge eine Spalte hinzu, füge Zellen aus einer Tabellenkalkulation ein oder lass den Agenten diese Tabelle über die Projekt-Tools füllen."
+		},
+		"addColumn": "Spalte hinzufügen",
+		"gridLabel": "Tabelle",
+		"uncheckAllRows": "Haken bei allen Zeilen entfernen",
+		"checkAllRows": "Alle Zeilen anhaken",
+		"columnName": "Spaltenname",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (Relation zu {target})",
+		"relationColumnNoTarget": "{column} (Relation: wähle ihre Tabelle im Spaltenmenü)",
+		"filtered": "Gefiltert",
+		"sortedAscendingLabel": "Aufsteigend nach {column} sortiert, absteigend sortieren",
+		"sortedDescendingLabel": "Absteigend nach {column} sortiert, Sortierung aufheben",
+		"sortedAscendingHint": "Aufsteigend sortiert. Klicke, um absteigend zu sortieren",
+		"sortedDescendingHint": "Absteigend sortiert. Klicke, um die Sortierung aufzuheben",
+		"columnActions": "Aktionen für Spalte {column}",
+		"clearFilters": "Filter entfernen",
+		"filterColumn": "{column} filtern",
+		"checked": "Angehakt",
+		"unchecked": "Nicht angehakt",
+		"checkRow": "Zeile {row} anhaken",
+		"selectRow": "Zeile {row} auswählen",
+		"rowActions": "Aktionen für Zeile {row}",
+		"newRow": "Neue Zeile",
+		"noRows": "Noch keine Zeilen.",
+		"noMatch": "Keine Zeile entspricht diesen Filtern.",
+		"checkedRows": "Angehakte Zeilen",
+		"rowsChecked": "{count, plural, one {# Zeile angehakt} other {# Zeilen angehakt}}",
+		"uncheck": "Haken entfernen"
+	},
+	"relations": {
+		"searchMarkdown": "Markdown-Dateien durchsuchen",
+		"searchTodoLists": "Aufgabenlisten durchsuchen",
+		"searchTodoItems": "Aufgaben durchsuchen",
+		"searchAll": "Dateien, Aufgaben und Zeilen durchsuchen",
+		"searchRowsOf": "Zeilen von {table} durchsuchen",
+		"searchRows": "Zeilen durchsuchen",
+		"loading": "Wird geladen",
+		"missing": "Dieses Element existiert nicht mehr",
+		"remove": "{label} entfernen",
+		"removeLink": "Verknüpfung entfernen",
+		"linkTo": "Mit {column} verknüpfen",
+		"searchFailed": "Die Suche ist fehlgeschlagen.",
+		"searching": "Suche läuft",
+		"noMatch": "Keine Treffer."
+	},
+	"todos": {
+		"comment": "Kommentar",
+		"commentPlaceholder": "Kommentar hinzufügen (Enter zum Speichern, Esc zum Überspringen)",
+		"reorderHint": "Ziehe, um die Reihenfolge zu ändern. Verwende an diesem Griff Pfeil nach oben oder Pfeil nach unten.",
+		"reorder": "{text} verschieben",
+		"complete": "{text} erledigen",
+		"reopenItem": "{text} wieder öffnen",
+		"todoText": "Aufgabentext",
+		"edit": "Bearbeiten",
+		"abandoned": "Aufgegeben",
+		"editComment": "Kommentar bearbeiten",
+		"commentOn": "{text} kommentieren",
+		"addComment": "Kommentar hinzufügen",
+		"abandonItem": "{text} aufgeben",
+		"reopen": "Wieder öffnen",
+		"abandonHint": "Aufgeben: notiert, wird aber nicht erledigt",
+		"deleteItem": "{text} löschen",
+		"abandonedAt": "Aufgegeben am {date}",
+		"doneAt": "Erledigt am {date}",
+		"progress": "{done}/{total} erledigt",
+		"progressWithAbandoned": "{done}/{total} erledigt / {abandoned} aufgegeben",
+		"newTodo": "Neue Aufgabe",
+		"newTodoPlaceholder": "Aufgabe hinzufügen und Enter drücken",
+		"addTodo": "Aufgabe hinzufügen",
+		"nothingLeft": "Nichts mehr zu tun.",
+		"closedSection": "Erledigt und aufgegeben",
+		"empty": {
+			"title": "Noch keine Aufgaben",
+			"description": "Füge hier Einträge hinzu oder lass den Agenten diese Liste über die Projekt-Tools füllen."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Weitere Optionen für {name}",
+			"newFile": "Neue Datei",
+			"newTodoList": "Neue Aufgabenliste",
+			"newTable": "Neue Tabelle",
+			"newSubfolder": "Neuer Unterordner",
+			"renameOrMove": "Umbenennen oder verschieben",
+			"changeColor": "Farbe ändern",
+			"deleteFolder": "Ordner löschen",
+			"label": "Kontextdateien"
+		},
+		"kindFilters": {
+			"all": "Alle Dateien",
+			"markdown": "Markdown-Dateien",
+			"todo": "Aufgabenlisten",
+			"table": "Tabellen"
+		},
+		"loadFailed": "Die Kontextdatei konnte nicht geladen werden.",
+		"discardConfirm": {
+			"title": "Änderungen an der Kontextdatei verwerfen?",
+			"description": "Deine ungespeicherten Änderungen an dieser Kontextdatei gehen verloren.",
+			"confirm": "Änderungen verwerfen",
+			"cancel": "Weiter bearbeiten"
+		},
+		"saved": "Kontextdatei gespeichert.",
+		"created": "Kontextdatei erstellt.",
+		"saveConflict": "Diese Datei wurde an anderer Stelle geändert. Dein Entwurf bleibt erhalten, bis du entscheidest, was passieren soll.",
+		"reloadFailed": "Die neueste Version der Kontextdatei konnte nicht geladen werden.",
+		"saveFailed": "Die Kontextdatei konnte nicht gespeichert werden.",
+		"deleteFileConfirm": {
+			"title": "{path} löschen?",
+			"description": "Diese Kontextdatei wird dauerhaft entfernt."
+		},
+		"deleteFile": "Datei löschen",
+		"deleted": "Kontextdatei gelöscht.",
+		"deleteConflict": "Diese Datei wurde an anderer Stelle geändert. Sieh dir die neueste Version an, bevor du sie löschst.",
+		"deleteFailed": "Die Kontextdatei konnte nicht gelöscht werden.",
+		"todoErrors": {
+			"add": "Die Aufgabe konnte nicht hinzugefügt werden.",
+			"update": "Die Aufgabe konnte nicht aktualisiert werden.",
+			"comment": "Der Kommentar konnte nicht gespeichert werden.",
+			"move": "Die Aufgabe konnte nicht verschoben werden.",
+			"delete": "Die Aufgabe konnte nicht gelöscht werden."
+		},
+		"tableUpdateFailed": "Die Tabelle konnte nicht aktualisiert werden.",
+		"deleteFolderConfirm": {
+			"title": "{name} löschen?",
+			"filesAndFolders": "Dadurch werden {files, plural, one {# Datei} other {# Dateien}} und {folders, plural, one {# Unterordner} other {# Unterordner}} darin dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+			"files": "Dadurch werden {files, plural, one {# Datei} other {# Dateien}} darin dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+			"folders": "Dadurch werden {folders, plural, one {# Unterordner} other {# Unterordner}} darin dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+			"empty": "Dieser leere Ordner wird entfernt."
+		},
+		"folderDeleted": "{name} wurde gelöscht.",
+		"folderDeleteFailed": "Der Ordner konnte nicht gelöscht werden.",
+		"saveBeforeMove": "Speichere oder verwirf deine Änderungen, bevor du diese Datei verschiebst.",
+		"fileMoveFailed": "Die Datei konnte nicht verschoben werden.",
+		"folderMoveFailed": "Der Ordner konnte nicht verschoben werden.",
+		"refreshFailed": "Der Projektkontext konnte nicht aktualisiert werden.",
+		"collapseAllFolders": "Alle Ordner einklappen",
+		"expandAllFolders": "Alle Ordner ausklappen",
+		"collapseAll": "Alle einklappen",
+		"expandAll": "Alle ausklappen",
+		"refresh": "Kontext aktualisieren",
+		"newItem": "Neues Kontextelement",
+		"newFolder": "Neuer Ordner",
+		"files": "Dateien",
+		"searchPlaceholder": "Dateien durchsuchen",
+		"searchLabel": "Kontextdateien durchsuchen",
+		"clearSearch": "Suche löschen",
+		"filterByType": "Nach Typ filtern: {kind}",
+		"showing": "{kind, select, markdown {Markdown-Dateien werden angezeigt} todo {Aufgabenlisten werden angezeigt} table {Tabellen werden angezeigt} other {Alle Dateien werden angezeigt}}",
+		"show": "Anzeigen",
+		"noFiles": "Keine Kontextdateien",
+		"noMatch": "Keine passenden Dateien",
+		"clearFilters": "Filter entfernen",
+		"folderColorFailed": "Die Ordnerfarbe konnte nicht gespeichert werden.",
+		"rowCount": "{count, plural, one {# Zeile} other {# Zeilen}}",
+		"columnCount": "{count, plural, one {# Spalte} other {# Spalten}}",
+		"revision": "Revision {revision}",
+		"resize": "Größe der Kontextdateien ändern",
+		"remoteChanged": "Diese Datei wurde an anderer Stelle geändert. Dein Entwurf bleibt erhalten.",
+		"remoteDeleted": "Diese Datei wurde an anderer Stelle gelöscht. Dein Entwurf bleibt erhalten.",
+		"discardAndReload": "Entwurf verwerfen und neu laden",
+		"discardDraft": "Entwurf verwerfen",
+		"keepAsNew": "Als neue Datei behalten",
+		"pathLabel": "Pfad der Kontextdatei",
+		"pathPlaceholder": "ordner/kontext.md",
+		"emptyFile": "Diese Datei ist leer.",
+		"contentLabel": "Inhalt der Kontextdatei",
+		"contentPlaceholder": "# Projektkontext",
+		"emptyTitle": "Noch kein Kontext",
+		"selectTitle": "Wähle eine Kontextdatei",
+		"emptyDescription": "Markdown-Dateien, Aufgabenlisten und Tabellen geben dem Agenten dauerhaftes Wissen über das Projekt.",
+		"drawerDescription": "Mit dem Agenten geteilte Markdown-Dateien, Aufgabenlisten und Tabellen.",
+		"contextFile": "Kontextdatei"
+	},
+	"detail": {
+		"untitledConversation": "Unbenannte Unterhaltung",
+		"identity": {
+			"nameSaveFailed": "Der Projektname konnte nicht gespeichert werden.",
+			"iconSaveFailed": "Das Projektsymbol konnte nicht gespeichert werden.",
+			"changeEmoji": "Projekt-Emoji ändern",
+			"useFolderIcon": "Ordnersymbol verwenden",
+			"name": "Projektname",
+			"saving": "Projektidentität wird gespeichert"
+		},
+		"description": {
+			"saveFailed": "Die Projektbeschreibung konnte nicht gespeichert werden.",
+			"fallback": "Ordner, Unterhaltungen und Trigger auf der obersten Ebene dieses Projekts",
+			"label": "Projektbeschreibung",
+			"placeholder": "Projektbeschreibung hinzufügen",
+			"saving": "Projektbeschreibung wird gespeichert"
+		},
+		"view": {
+			"directory": "Verzeichnisansicht",
+			"split": "Geteilte Baumansicht"
+		},
+		"moreOptions": "Weitere Optionen für {name}",
+		"menu": {
+			"newFolder": "Neuer Ordner",
+			"renameOrMove": "Umbenennen oder verschieben",
+			"changeColor": "Farbe ändern",
+			"emptyFolder": "Ordner leeren",
+			"deleteFolder": "Ordner löschen",
+			"markRead": "Als gelesen markieren",
+			"markUnread": "Als ungelesen markieren",
+			"markComplete": "Als abgeschlossen markieren",
+			"reopen": "Wieder öffnen",
+			"moveConversation": "Unterhaltung verschieben oder lösen",
+			"rename": "Umbenennen",
+			"deleteConversation": "Unterhaltung löschen",
+			"moveTrigger": "Trigger verschieben oder lösen"
+		},
+		"select": "{title} auswählen",
+		"triggerActive": "Aktiv",
+		"triggerPaused": "Pausiert",
+		"collapse": "{name} einklappen",
+		"expand": "{name} ausklappen",
+		"treeLabel": "Projektinhalt",
+		"noAgent": "Erstelle zuerst einen Agenten oder fordere Zugriff auf einen an.",
+		"deleteFolderConfirm": {
+			"title": "{name} löschen?",
+			"description": "Seine Unterhaltungen, Trigger und Unterordner rücken eine Ebene nach oben."
+		},
+		"folderDeleteFailed": "Der Ordner konnte nicht gelöscht werden.",
+		"counts": {
+			"conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+			"triggers": "{count, plural, one {# Trigger} other {# Trigger}}",
+			"folders": "{count, plural, one {# Ordner} other {# Ordner}}"
+		},
+		"alreadyEmpty": "{name} ist bereits leer.",
+		"emptyFolderConfirm": {
+			"title": "{name} leeren?",
+			"description": "Dadurch werden {summary} darin dauerhaft gelöscht, einschließlich des gesamten Inhalts der Unterordner. Der Ordner selbst bleibt erhalten. Dies kann nicht rückgängig gemacht werden."
+		},
+		"folderEmptied": "{name} wurde geleert.",
+		"folderEmptyFailed": "Der Ordner konnte nicht geleert werden.",
+		"deleteProjectConfirm": {
+			"title": "{name} löschen?",
+			"description": "Unterhaltungen und Trigger werden von diesem Projekt gelöst. Dies kann nicht rückgängig gemacht werden."
+		},
+		"deleteProject": "Projekt löschen",
+		"projectDeleteFailed": "Das Projekt konnte nicht gelöscht werden.",
+		"conversationUpdateFailed": "Die Unterhaltung konnte nicht aktualisiert werden.",
+		"unknownAgent": "Unbekannter Agent",
+		"completed": "Abgeschlossen",
+		"folderColorFailed": "Die Ordnerfarbe konnte nicht gespeichert werden.",
+		"bulkOptions": "Sammelaktionen",
+		"bulkOptionsLabel": "{count, plural, one {Sammelaktionen für # ausgewählte Unterhaltung} other {Sammelaktionen für # ausgewählte Unterhaltungen}}",
+		"empty": {
+			"searchTitle": "Keine Projektinhalte gefunden",
+			"folderTitle": "Dieser Ordner ist leer",
+			"projectTitle": "Noch nichts in diesem Projekt",
+			"searchDescription": "Versuche einen anderen Ordner-, Unterhaltungs- oder Triggernamen.",
+			"description": "Starte eine Unterhaltung oder erstelle einen Ordner, um die Projektarbeit zu organisieren."
+		},
+		"newConversation": "Neue Unterhaltung",
+		"sections": {
+			"folders": "Ordner",
+			"conversations": "Unterhaltungen",
+			"triggers": "Trigger"
+		},
+		"accessLost": {
+			"title": "Projektzugriff hat sich geändert",
+			"description": "Dieses Projekt wurde entfernt oder ist im aktuellen Arbeitsbereich nicht mehr verfügbar.",
+			"returnToWorkspace": "Zurück zum Arbeitsbereich"
+		},
+		"breadcrumb": {
+			"workspace": "Arbeitsbereich",
+			"projects": "Projekte"
+		},
+		"readOnly": "Du kannst dieses Projekt ansehen, aber nicht ändern.",
+		"newShort": "Neu",
+		"tree": {
+			"title": "Projektbaum",
+			"description": "Durchsuche die Ordner und Unterhaltungen dieses Projekts.",
+			"open": "Projektbaum öffnen"
+		},
+		"backTo": "Zurück zu {name}",
+		"searchResults": "Suchergebnisse",
+		"allContent": "Alle Inhalte",
+		"resultsFor": "{count, plural, one {# Ergebnis} other {# Ergebnisse}} für „{query}“",
+		"inPath": "In {path}",
+		"searchPlaceholder": "Dieses Projekt durchsuchen",
+		"searchLabel": "Ordner, Unterhaltungen und Trigger durchsuchen",
+		"deleteConversationsConfirm": {
+			"one": "Diese Unterhaltung löschen?",
+			"selected": "Ausgewählte Unterhaltungen löschen?",
+			"description": "Nachrichten und Ausführungsverlauf werden dauerhaft entfernt. Dies kann nicht rückgängig gemacht werden."
+		},
+		"deleteFailed": "Löschen fehlgeschlagen."
+	}
+}

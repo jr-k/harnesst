@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Model odmówił odpowiedzi"
+	},
+	"error": {
+		"dismiss": "Zamknij błąd"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {zadanie} few {zadania} many {zadań} other {zadania}}"
+	},
+	"loader": {
+		"title": "Wczytywanie"
+	},
+	"modelSelector": {
+		"logoAlt": "Logo {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Otworzyć link zewnętrzny?",
+			"description": "Ten link prowadzi do zewnętrznej strony:",
+			"confirm": "Otwórz link"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Otwórz {path}"
+	},
+	"streamdown": {
+		"close": "Zamknij",
+		"copied": "Skopiowano",
+		"copyCode": "Kopiuj kod",
+		"copyLink": "Kopiuj link",
+		"copyTable": "Kopiuj tabelę",
+		"copyTableAsCsv": "Kopiuj tabelę jako CSV",
+		"copyTableAsMarkdown": "Kopiuj tabelę jako Markdown",
+		"copyTableAsTsv": "Kopiuj tabelę jako TSV",
+		"downloadDiagram": "Pobierz diagram",
+		"downloadDiagramAsMmd": "Pobierz diagram jako MMD",
+		"downloadDiagramAsPng": "Pobierz diagram jako PNG",
+		"downloadDiagramAsSvg": "Pobierz diagram jako SVG",
+		"downloadFile": "Pobierz plik",
+		"downloadImage": "Pobierz obraz",
+		"downloadTable": "Pobierz tabelę",
+		"downloadTableAsCsv": "Pobierz tabelę jako CSV",
+		"downloadTableAsMarkdown": "Pobierz tabelę jako Markdown",
+		"errorMermaid": "Nie udało się wyrenderować wykresu Mermaid",
+		"exitFullscreen": "Zamknij pełny ekran",
+		"externalLinkWarning": "Za chwilę przejdziesz do zewnętrznej strony.",
+		"imageNotAvailable": "Obraz niedostępny",
+		"mermaidAriaLabel": "Wykres Mermaid",
+		"openExternalLink": "Otworzyć link zewnętrzny?",
+		"openLink": "Otwórz link",
+		"resetView": "Resetuj powiększenie i przesunięcie",
+		"viewFullscreen": "Pełny ekran",
+		"zoomIn": "Powiększ",
+		"zoomOut": "Pomniejsz"
+	},
+	"markdownTable": {
+		"download": "Pobierz tabelę",
+		"downloadAs": "Pobierz tabelę jako {format}",
+		"viewFullscreen": "Pełny ekran",
+		"exitFullscreen": "Zamknij pełny ekran"
+	},
+	"attachments": {
+		"source": "Źródło",
+		"image": "Obraz",
+		"attachment": "Załącznik",
+		"attachmentPreview": "Podgląd załącznika"
+	},
+	"chainOfThought": {
+		"working": "W toku",
+		"worked": "Zakończono",
+		"toolCalls": "{count, plural, one {<n>#</n> wywołanie narzędzia} few {<n>#</n> wywołania narzędzi} many {<n>#</n> wywołań narzędzi} other {<n>#</n> wywołania narzędzia}}",
+		"subagents": "{count, plural, one {<n>#</n> subagent} few {<n>#</n> subagenty} many {<n>#</n> subagentów} other {<n>#</n> subagenta}}",
+		"thinking": "Myślenie…",
+		"reasoning": "Rozumowanie",
+		"reasoned": "Rozumowanie zakończone",
+		"needsApproval": "Wymaga zatwierdzenia",
+		"needsInput": "Wymaga odpowiedzi"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> z {total}",
+		"responseTime": "Czas odpowiedzi: {duration}",
+		"showMap": "Pokaż mapę promptów",
+		"mapLabel": "Mapa promptów rozmowy",
+		"goToPrompt": "Przejdź do promptu {number}: {text}",
+		"withAttachments": "Prompt z załącznikami"
+	},
+	"promptInput": {
+		"removeAttachment": "Usuń załącznik",
+		"attachmentsUnsupported": "Ten model nie obsługuje załączników",
+		"uploadFiles": "Prześlij pliki",
+		"placeholder": "W czym mogę pomóc?",
+		"errors": {
+			"noneAccepted": "Żaden plik nie ma akceptowanego typu.",
+			"allTooLarge": "Wszystkie pliki przekraczają maksymalny rozmiar.",
+			"tooMany": "Za dużo plików. Niektóre nie zostały dodane.",
+			"someNotAccepted": "Niektóre pliki nie mają akceptowanego typu.",
+			"someTooLarge": "Niektóre pliki przekraczają maksymalny rozmiar."
+		}
+	}
+}

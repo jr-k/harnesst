@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { TriangleAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Agent } from "@/types/agents";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -20,6 +21,8 @@ export default function ArchivedAgentDialog({
 	onClose,
 	onRemoved,
 }: ArchivedAgentDialogProps) {
+	const t = useTranslations("agents.archivedDialog");
+	const tc = useTranslations("common");
 	const [confirmingDelete, setConfirmingDelete] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const restoreAgent = useAgentsStore((state) => state.restoreAgent);
@@ -35,7 +38,7 @@ export default function ArchivedAgentDialog({
 			onClose();
 		} catch (error) {
 			console.error("Error restoring agent:", error);
-			toast.error("Failed to restore agent. Please try again.");
+			toast.error(t("restoreError"));
 			setBusy(false);
 		}
 	};
@@ -48,7 +51,7 @@ export default function ArchivedAgentDialog({
 			onClose();
 		} catch (error) {
 			console.error("Error deleting agent:", error);
-			toast.error("Failed to delete agent. Please try again.");
+			toast.error(t("deleteError"));
 			setBusy(false);
 		}
 	};
@@ -56,7 +59,7 @@ export default function ArchivedAgentDialog({
 	return (
 		<AgentDialogShell
 			agent={agent}
-			subtitle="Archived"
+			subtitle={t("subtitle")}
 			onClose={onClose}
 			closeDisabled={busy}
 		>
@@ -64,10 +67,7 @@ export default function ArchivedAgentDialog({
 				<>
 					<div className="mb-5 flex items-start gap-2.5 rounded-[10px] bg-[#FBEFED] px-4 py-3 text-[13px] leading-[1.55] text-[#B04A3A] dark:bg-[#B04A3A]/10">
 						<TriangleAlert className="mt-0.5 size-4 shrink-0" />
-						<span>
-							This permanently deletes the agent, its tool connections, and
-							every chat thread that used it. This cannot be undone.
-						</span>
+						<span>{t("deleteWarning")}</span>
 					</div>
 					<div className="flex justify-end gap-2">
 						<DialogButton
@@ -77,7 +77,7 @@ export default function ArchivedAgentDialog({
 								setConfirmingDelete(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton
 							variant="destructive"
@@ -86,25 +86,24 @@ export default function ArchivedAgentDialog({
 								void handleDelete();
 							}}
 						>
-							{busy ? "Deleting…" : "Delete permanently"}
+							{busy ? tc("deleting") : t("deletePermanently")}
 						</DialogButton>
 					</div>
 				</>
 			) : (
 				<>
 					<p className="mb-5 text-[13.5px] leading-[1.6] text-body dark:text-panel-body">
-						Restore this agent to make it available again, or delete it
-						permanently to remove it and all of its chat history.
+						{t("intro")}
 					</p>
 					<div className="flex justify-end gap-2">
 						<button
 							disabled={busy}
-							className="cursor-pointer rounded-[7px] border border-input px-[18px] py-2 text-[13px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-[#B04A3A]/10"
+							className="cursor-pointer whitespace-nowrap rounded-[7px] border border-input px-[18px] py-2 text-[13px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-[#B04A3A]/10"
 							onClick={() => {
 								setConfirmingDelete(true);
 							}}
 						>
-							Delete permanently
+							{t("deletePermanently")}
 						</button>
 						<DialogButton
 							disabled={busy}
@@ -112,7 +111,7 @@ export default function ArchivedAgentDialog({
 								void handleRestore();
 							}}
 						>
-							{busy ? "Restoring…" : "Restore"}
+							{busy ? t("restoring") : t("restore")}
 						</DialogButton>
 					</div>
 				</>

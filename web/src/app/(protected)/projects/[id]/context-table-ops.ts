@@ -1,5 +1,7 @@
 import { nanoid } from "nanoid";
 
+import { getTranslator } from "@/i18n/translator";
+
 import type {
 	ProjectTable,
 	ProjectTableCellValue,
@@ -22,6 +24,25 @@ const FILE_REF = new RegExp(`^file:${UUID}$`);
 const TODO_REF = new RegExp(`^todo:${UUID}:[A-Za-z0-9_-]{1,40}$`);
 const ROW_REF = new RegExp(`^row:(${UUID}):[A-Za-z0-9_-]{1,40}$`);
 const ROW_ID = /^[A-Za-z0-9_-]{1,40}$/;
+
+/** Message key of each column type's display name. */
+export const COLUMN_TYPE_KEYS = {
+	text: "text",
+	number: "number",
+	percent: "percent",
+	date: "date",
+	checkbox: "checkbox",
+	url: "url",
+	relation: "relation",
+	markdown_ref: "markdownRef",
+	todo_list_ref: "todoListRef",
+	todo_item_ref: "todoItemRef",
+} as const satisfies Record<ProjectTableColumnType, string>;
+
+const tableErrors = () => getTranslator("projects.tableErrors");
+
+const columnTypeLabel = (type: ProjectTableColumnType) =>
+	getTranslator("projects.columnTypes")(COLUMN_TYPE_KEYS[type]);
 
 export const REFERENCE_TYPES: ReadonlySet<ProjectTableColumnType> = new Set([
 	"relation",
@@ -122,9 +143,7 @@ function parseUrl(text: string): string | null {
 
 function checkLength(text: string): string {
 	if (text.length > MAX_CELL_TEXT) {
-		throw new TableError(
-			`A table cell can contain at most ${MAX_CELL_TEXT.toLocaleString("en-US")} characters`,
-		);
+		throw new TableError(tableErrors()("cellTooLong", { max: MAX_CELL_TEXT }));
 	}
 	return text;
 }
@@ -168,7 +187,7 @@ function parseReferences(
 		if (!result.includes(ref)) result.push(ref);
 	}
 	if (result.length > MAX_CELL_LINKS) {
-		throw new TableError(`A reference cell can link at most ${MAX_CELL_LINKS} items`);
+		throw new TableError(tableErrors()("tooManyLinks", { max: MAX_CELL_LINKS }));
 	}
 	return result.length ? result : null;
 }
@@ -238,7 +257,11 @@ export function coerceCell(
 	} catch (error) {
 		if (error instanceof TableError && error.message) throw error;
 		throw new TableError(
-			`"${describe(value)}" is not a valid ${column.type} for the column "${column.name}"`,
+			tableErrors()("invalidValue", {
+				value: describe(value),
+				type: columnTypeLabel(column.type),
+				column: column.name,
+			}),
 		);
 	}
 }
@@ -250,12 +273,12 @@ function columnTarget(
 ): string | null {
 	if (type !== "relation") {
 		if (target !== undefined) {
-			throw new TableError(`Only a relation column links to a table, not "${name}"`);
+			throw new TableError(tableErrors()("onlyRelationLinks", { column: name }));
 		}
 		return null;
 	}
 	if (target === undefined) {
-		throw new TableError(`The relation column "${name}" needs the table it links to`);
+		throw new TableError(tableErrors()("relationNeedsTarget", { column: name }));
 	}
 	return target;
 }
@@ -266,13 +289,13 @@ function cleanName(
 	skip: string | null,
 ): string {
 	const cleaned = name.split(/\s+/).filter(Boolean).join(" ");
-	if (!cleaned) throw new TableError("A column needs a name");
+	if (!cleaned) throw new TableError(tableErrors()("columnNameRequired"));
 	if (cleaned.length > 100) {
-		throw new TableError("A column name can contain at most 100 characters");
+		throw new TableError(tableErrors()("columnNameTooLong", { max: 100 }));
 	}
 	const key = cleaned.toLocaleLowerCase();
 	if (columns.some((column) => column.name.toLocaleLowerCase() === key && column.id !== skip)) {
-		throw new TableError(`A column is already named "${cleaned}"`);
+		throw new TableError(tableErrors()("columnNameTaken", { name: cleaned }));
 	}
 	return cleaned;
 }
@@ -285,12 +308,12 @@ export function columnIndex(columns: ProjectTableColumn[], ref: string): number 
 		(column) => column.name.toLocaleLowerCase() === key,
 	);
 	if (byName >= 0) return byName;
-	throw new TableError(`Column "${ref}" not found`);
+	throw new TableError(tableErrors()("columnNotFound", { column: ref }));
 }
 
 function rowIndex(rows: ProjectTableRow[], rowId: string): number {
 	const index = rows.findIndex((row) => row.id === rowId);
-	if (index < 0) throw new TableError(`Row "${rowId}" not found`);
+	if (index < 0) throw new TableError(tableErrors()("rowNotFound", { row: rowId }));
 	return index;
 }
 
@@ -321,11 +344,11 @@ export function applyTableOperations(
 		switch (op.op) {
 			case "add_column": {
 				if (columns.length >= MAX_TABLE_COLUMNS) {
-					throw new TableError(`A table can contain at most ${MAX_TABLE_COLUMNS} columns`);
+					throw new TableError(tableErrors()("tooManyColumns", { max: MAX_TABLE_COLUMNS }));
 				}
 				const id = op.id ?? newTableId();
 				if (columns.some((column) => column.id === id)) {
-					throw new TableError(`The column id ${id} is already used`);
+					throw new TableError(tableErrors()("columnIdTaken", { id }));
 				}
 				const index =
 					op.beforeColumn == null ? columns.length : columnIndex(columns, op.beforeColumn);
@@ -361,10 +384,17 @@ export function applyTableOperations(
 						converted.set(row.id, coerceValue(value, type, target));
 					} catch (error) {
 						if (error instanceof TableError && error.message) throw error;
-						const becoming =
-							type === column.type ? "link to that table" : `become ${type}`;
 						throw new TableError(
-							`The column "${column.name}" cannot ${becoming}: "${describe(value)}" does not fit`,
+							type === column.type
+								? tableErrors()("cannotRetarget", {
+										column: column.name,
+										value: describe(value),
+									})
+								: tableErrors()("cannotConvert", {
+										column: column.name,
+										type: columnTypeLabel(type),
+										value: describe(value),
+									}),
 						);
 					}
 				}
@@ -389,9 +419,7 @@ export function applyTableOperations(
 			}
 			case "add_rows": {
 				if (rows.length + op.rows.length > MAX_TABLE_ROWS) {
-					throw new TableError(
-						`A table can contain at most ${MAX_TABLE_ROWS.toLocaleString("en-US")} rows`,
-					);
+					throw new TableError(tableErrors()("tooManyRows", { max: MAX_TABLE_ROWS }));
 				}
 				const index = op.beforeRowId == null ? rows.length : rowIndex(rows, op.beforeRowId);
 				const added = op.rows.map((entry) => {
@@ -409,7 +437,7 @@ export function applyTableOperations(
 				const byId = new Map(rows.map((row) => [row.id, row]));
 				for (const update of op.updates) {
 					const row = byId.get(update.rowId);
-					if (!row) throw new TableError(`Row "${update.rowId}" not found`);
+					if (!row) throw new TableError(tableErrors()("rowNotFound", { row: update.rowId }));
 					const column = columns[columnIndex(columns, update.column)];
 					setCell(row, column.id, coerceCell(update.value, column));
 				}

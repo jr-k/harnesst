@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Модель отказалась отвечать"
+	},
+	"error": {
+		"dismiss": "Скрыть ошибку"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {задача} few {задачи} many {задач} other {задачи}}"
+	},
+	"loader": {
+		"title": "Загрузка"
+	},
+	"modelSelector": {
+		"logoAlt": "Логотип {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Открыть внешнюю ссылку?",
+			"description": "Эта ссылка ведёт на внешний сайт:",
+			"confirm": "Открыть ссылку"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Открыть {path}"
+	},
+	"streamdown": {
+		"close": "Закрыть",
+		"copied": "Скопировано",
+		"copyCode": "Скопировать код",
+		"copyLink": "Скопировать ссылку",
+		"copyTable": "Скопировать таблицу",
+		"copyTableAsCsv": "Скопировать таблицу как CSV",
+		"copyTableAsMarkdown": "Скопировать таблицу как Markdown",
+		"copyTableAsTsv": "Скопировать таблицу как TSV",
+		"downloadDiagram": "Скачать диаграмму",
+		"downloadDiagramAsMmd": "Скачать диаграмму как MMD",
+		"downloadDiagramAsPng": "Скачать диаграмму как PNG",
+		"downloadDiagramAsSvg": "Скачать диаграмму как SVG",
+		"downloadFile": "Скачать файл",
+		"downloadImage": "Скачать изображение",
+		"downloadTable": "Скачать таблицу",
+		"downloadTableAsCsv": "Скачать таблицу как CSV",
+		"downloadTableAsMarkdown": "Скачать таблицу как Markdown",
+		"errorMermaid": "Не удалось отобразить диаграмму Mermaid",
+		"exitFullscreen": "Выйти из полноэкранного режима",
+		"externalLinkWarning": "Вы собираетесь перейти на внешний сайт.",
+		"imageNotAvailable": "Изображение недоступно",
+		"mermaidAriaLabel": "Диаграмма Mermaid",
+		"openExternalLink": "Открыть внешнюю ссылку?",
+		"openLink": "Открыть ссылку",
+		"resetView": "Сбросить масштаб и положение",
+		"viewFullscreen": "Открыть на весь экран",
+		"zoomIn": "Увеличить",
+		"zoomOut": "Уменьшить"
+	},
+	"markdownTable": {
+		"download": "Скачать таблицу",
+		"downloadAs": "Скачать таблицу как {format}",
+		"viewFullscreen": "Открыть на весь экран",
+		"exitFullscreen": "Выйти из полноэкранного режима"
+	},
+	"attachments": {
+		"source": "Источник",
+		"image": "Изображение",
+		"attachment": "Вложение",
+		"attachmentPreview": "Предпросмотр вложения"
+	},
+	"chainOfThought": {
+		"working": "В работе",
+		"worked": "Готово",
+		"toolCalls": "{count, plural, one {<n>#</n> вызов инструмента} few {<n>#</n> вызова инструментов} many {<n>#</n> вызовов инструментов} other {<n>#</n> вызова инструментов}}",
+		"subagents": "{count, plural, one {<n>#</n> субагент} few {<n>#</n> субагента} many {<n>#</n> субагентов} other {<n>#</n> субагента}}",
+		"thinking": "Размышляет…",
+		"reasoning": "Рассуждает",
+		"reasoned": "Рассуждение завершено",
+		"needsApproval": "Требуется подтверждение",
+		"needsInput": "Требуется ввод"
+	},
+	"threadMap": {
+		"rank": "Запрос <n>{rank}</n> из {total}",
+		"responseTime": "Время ответа: {duration}",
+		"showMap": "Показать карту запросов",
+		"mapLabel": "Карта запросов диалога",
+		"goToPrompt": "Перейти к запросу {number}: {text}",
+		"withAttachments": "Запрос с вложениями"
+	},
+	"promptInput": {
+		"removeAttachment": "Удалить вложение",
+		"attachmentsUnsupported": "Эта модель не поддерживает вложения",
+		"uploadFiles": "Загрузить файлы",
+		"placeholder": "Чем я могу помочь?",
+		"errors": {
+			"noneAccepted": "Ни один файл не соответствует допустимым типам.",
+			"allTooLarge": "Все файлы превышают максимальный размер.",
+			"tooMany": "Слишком много файлов. Некоторые не были добавлены.",
+			"someNotAccepted": "Некоторые файлы не соответствуют допустимым типам.",
+			"someTooLarge": "Некоторые файлы превышают максимальный размер."
+		}
+	}
+}

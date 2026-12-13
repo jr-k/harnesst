@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import AgentList from "@/app/(protected)/agents/components/agent-list";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { ResourceScopeFilterDropdown } from "@/components/ui/resource-scope-filter";
@@ -22,6 +23,7 @@ import type { Agent } from "@/types/agents";
 const VIEW_MODE_STORAGE_KEY = "agents:view-mode";
 
 export default function AgentsPage() {
+	const t = useTranslations("agents.page");
 	const user = useUserStore((state) => state.user);
 	const [errorDialogOpen, setErrorDialogOpen] = useState(false);
 	// Members can't create agents: they get the explanation dialog instead of a link.
@@ -58,18 +60,18 @@ export default function AgentsPage() {
 	return (
 		<WorkspacePage
 			slug="agents"
-			title="Agents"
-			intro="Assistants connected to your team's tools. Chat with them, or let triggers run them on a schedule."
+			title={t("title")}
+			intro={t("intro")}
 			fillHeight={viewMode === "table"}
 			search={{
-				placeholder: "Search agents…",
+				placeholder: t("searchPlaceholder"),
 				value: search,
 				onChange: setSearch,
 			}}
 			actions={
 				<WorkspaceTopBarButton
-					aria-label="New agent"
-					title="New agent"
+					aria-label={t("newAgent")}
+					title={t("newAgent")}
 					className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
 					// Until /auth/me resolves the role check can't run — a click
 					// would silently no-op, so keep the button disabled.
@@ -78,17 +80,17 @@ export default function AgentsPage() {
 					onClick={handleCreateAgentClick}
 				>
 					<Plus className="size-3.5" />
-					<span className="hidden lg:inline">New agent</span>
+					<span className="hidden whitespace-nowrap lg:inline">{t("newAgent")}</span>
 				</WorkspaceTopBarButton>
 			}
 			headerRight={
 				<div className="flex w-full min-w-0 items-center gap-3">
 					<UnderlineTabs
 						tabs={[
-							{ key: "active", label: "Active", count: activeAgents.length },
+							{ key: "active", label: t("tabs.active"), count: activeAgents.length },
 							{
 								key: "archived",
-								label: "Archived",
+								label: t("tabs.archived"),
 								count: archivedAgents?.length,
 							},
 						]}
@@ -116,8 +118,8 @@ export default function AgentsPage() {
 			<ForbiddenErrorDialog
 				open={errorDialogOpen}
 				onOpenChange={setErrorDialogOpen}
-				title="Insufficient privileges"
-				message="You need at least editor permissions to create agents."
+				title={t("forbidden.title")}
+				message={t("forbidden.message")}
 			/>
 			<AgentList
 				key={view === "archived" ? "archived" : "active"}

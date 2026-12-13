@@ -1,0 +1,13 @@
+{
+	"appDescription": "Platform for building AI-powered assistants",
+	"manifestDescription": "Build and use MCP-powered AI assistants.",
+	"resourceInUse": {
+		"title": "{resource} assigned to agents",
+		"description": "“{name}” is still enabled on {count, plural, one {this agent} other {these # agents}}.",
+		"detachNote": "“{name}” will be detached automatically. The affected {count, plural, one {agent} other {agents}} will lose {consequence}. Threads are unaffected.",
+		"acknowledgeLabel": "Confirm detach and delete",
+		"acknowledge": "I understand that <strong>{name}</strong> will be removed from {count, plural, one {# agent} other {# agents}} and deleted permanently.",
+		"confirm": "Detach from {count, plural, one {# agent} other {# agents}} & delete",
+		"deleteFailed": "Could not delete “{name}”. Please try again."
+	}
+}

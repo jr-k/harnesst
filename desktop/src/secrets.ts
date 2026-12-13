@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { safeStorage } from "electron";
+import { t } from "./i18n";
 import { dataDir } from "./paths";
 
 /**
@@ -45,9 +46,7 @@ export async function readSealed<T>(file: string): Promise<T | null> {
 	const raw = Buffer.from(sealed.data, "base64");
 	if (!sealed.protected) return JSON.parse(raw.toString("utf8")) as T;
 	if (!(await safeStorage.isAsyncEncryptionAvailable())) {
-		throw new Error(
-			"The system keychain is unavailable, so Harnesst cannot read its encryption keys. Unlock or restore the keychain, then restart Harnesst.",
-		);
+		throw new Error(t("start.keychain"));
 	}
 	const { result, shouldReEncrypt } = await safeStorage.decryptStringAsync(raw);
 	const value = JSON.parse(result) as T;

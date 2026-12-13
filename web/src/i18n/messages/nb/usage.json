@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Uken som starter {date}",
+		"range": "{start} til {end}"
+	},
+	"channels": {
+		"web": "Nettchat",
+		"schedule": "Planlagte utløsere",
+		"webhook": "Webhook-utløsere",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Slettede utløsere"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Siste 7 dager",
+			"last30Days": "Siste 30 dager",
+			"last90Days": "Siste 90 dager",
+			"thisMonth": "Denne måneden",
+			"lastMonth": "Forrige måned",
+			"thisYear": "Dette året",
+			"allTime": "Hele perioden"
+		},
+		"summary": "{range} / {count, plural, one {# dag} other {# dager}}",
+		"pickEnd": "Velg en sluttdato",
+		"pickStart": "Velg en startdato"
+	},
+	"granularity": {
+		"day": "Daglig",
+		"week": "Ukentlig",
+		"month": "Månedlig"
+	},
+	"chart": {
+		"average": "Snitt {value}",
+		"inProgress": "Pågår",
+		"timesAverage": "{ratio, number}x snittet",
+		"shareOfAverage": "{share, number, percent} av snittet"
+	},
+	"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# modellkall} other {# modellkall}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Kanaler} agent {Agenter} project {Prosjekter} trigger {Utløsere} user {Brukere} model {Modeller} vendor {Leverandører} workspace {Arbeidsområder} mcp {MCP-servere} skill {Ferdigheter} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Kanal} agent {Agent} project {Prosjekt} trigger {Utløser} user {Bruker} model {Modell} vendor {Leverandør} workspace {Arbeidsområde} mcp {MCP-server} skill {Ferdighet} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Hvor pengene går",
+		"byToolHint": "Kostnaden for hvert modellkall fordeles likt mellom verktøyene det kalte.",
+		"selectHint": "Velg en rad for å fokusere hele siden på den.",
+		"rankedHint": "Rangert etter kostnad i den valgte perioden.",
+		"emptyTriggers": "Ingen utløser kjørte en modell i denne perioden.",
+		"empty": "Ingenting å bryte ned i denne perioden.",
+		"columns": {
+			"share": "Andel av forbruket",
+			"tokens": "Tokens",
+			"toolCalls": "Verktøykall",
+			"modelCalls": "Modellkall",
+			"calls": "Kall",
+			"cost": "Kostnad",
+			"change": "Endring"
+		},
+		"notPriced": "Ikke priset",
+		"new": "Ny",
+		"showFewer": "Vis færre",
+		"showAll": "Vis alle {count}"
+	},
+	"rising": {
+		"title": "Største økninger",
+		"comparedWith": "Sammenlignet med {days, plural, one {forrige dag} other {de forrige # dagene}}.",
+		"empty": "Ingen agent, utløser, prosjekt eller bruker skiller seg ut sammenlignet med forrige periode.",
+		"detail": "{dimension, select, agent {Agent} trigger {Utløser} project {Prosjekt} user {Bruker} other {{dimension}}} / {previous} deretter {current}"
+	},
+	"filter": {
+		"button": "Filter",
+		"searchLabel": "Søk i prosjekter, leverandører, modeller, brukere, agenter og utløsere",
+		"searchPlaceholder": "Prosjekt, leverandør, modell, bruker …",
+		"searching": "Søker …",
+		"failed": "Søket kunne ikke lastes inn.",
+		"noMatch": "Ingenting med forbruk samsvarer.",
+		"noUsage": "Ingen bruk registrert ennå."
+	},
+	"kpis": {
+		"spend": "Forbruk",
+		"previousSpend": "<money></money> i løpet av {days, plural, one {forrige dag} other {de forrige # dagene}}",
+		"perDay": "{amount} per dag i snitt",
+		"tokens": "Tokens",
+		"modelCalls": "Modellkall",
+		"perCall": "{amount} og {tokens} tokens per kall",
+		"unpricedCalls": "{count, plural, one {# kall til en modell uten pris} other {# kall til modeller uten pris}}",
+		"noCalls": "Ingen modellkall i denne perioden",
+		"dailyAverage": "Daglig snitt",
+		"setBudget": "Angi et månedsbudsjett",
+		"overDays": "Over {count, plural, one {# dag} other {# dager}}",
+		"monthlyBudget": "Månedsbudsjett",
+		"overBudget": "Over budsjett",
+		"onTrackToExceed": "På vei til å overskride",
+		"onTrack": "I rute",
+		"ofBudget": "av {amount}",
+		"used": "{percent} brukt",
+		"projected": "Forventet {amount}"
+	},
+	"settings": {
+		"loadFailed": "Kunne ikke laste inn bruksinnstillingene.",
+		"saved": "Bruksinnstillingene er lagret",
+		"saveFailed": "Kunne ikke lagre bruksinnstillingene.",
+		"title": "Bruksinnstillinger",
+		"description": "Modellprisene er i amerikanske dollar. Kostnadene vises i arbeidsområdets valuta med kursen nedenfor, og sammenlignes med månedsbudsjettet.",
+		"currency": "Valuta",
+		"rate": "1 USD i {currency}",
+		"budget": "Månedsbudsjett ({currency})",
+		"noBudget": "Intet budsjett",
+		"budgetHint": "Brukssiden advarer når denne måneden ligger an til å overskride det. La stå tomt for intet budsjett."
+	},
+	"scopes": {
+		"personal": "Min bruk",
+		"workspace": "Arbeidsområde",
+		"instance": "Alle arbeidsområder"
+	},
+	"page": {
+		"loadFailed": "Kunne ikke laste inn bruken.",
+		"title": "Bruk",
+		"introPersonal": "Tokens og estimert kostnad for modellkallene dine, fra chatter, utløsere og integrasjoner.",
+		"intro": "Tokens og estimert kostnad for hvert modellkall, etter kanal, agent, prosjekt og utløser. Se hva som faktisk forbruker mest, og hold budsjettet under kontroll.",
+		"currencyAndBudget": "Valuta og budsjett",
+		"scope": "Omfang",
+		"interval": "Intervall",
+		"clearAll": "Fjern alle",
+		"backfilling": "Importerer bruk fra tidligere samtaler. Totalene fra før registreringen startet kan fortsatt øke.",
+		"spendOverTime": "Forbruk over tid",
+		"tokensOverTime": "Tokens over tid",
+		"chartMetric": "Diagrammets måltall",
+		"metricCost": "Kostnad",
+		"metricTokens": "Tokens",
+		"emptyTitle": "Ingen modellkall i denne perioden",
+		"emptyDescription": "Bruken vises her så snart en agent svarer i en chat, en utløser kjører eller noen snakker med den fra Slack.",
+		"footnote": {
+			"costs": "Kostnadene er estimater basert på modellprisene i katalogen.",
+			"costsConverted": "Kostnadene er estimater basert på modellprisene i katalogen, omregnet med 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Kall til modeller uten katalogpris teller tokens, men ikke kostnad.",
+			"trackingStarted": "Bruken har blitt registrert direkte siden {date}; tidligere bruk ble gjenoppbygd fra samtalehistorikken."
+		},
+		"unknownFilter": "{dimension, select, agent {Ukjent agent} project {Ukjent prosjekt} trigger {Ukjent utløser} user {Ukjent bruker} channel {Ukjent kanal} model {Ukjent modell} vendor {Ukjent leverandør} other {Ukjent}}",
+		"activeFilter": "{dimension, select, agent {Agent} project {Prosjekt} trigger {Utløser} user {Bruker} channel {Kanal} model {Modell} vendor {Leverandør} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Fjern agentfilteret} project {Fjern prosjektfilteret} trigger {Fjern utløserfilteret} user {Fjern brukerfilteret} channel {Fjern kanalfilteret} model {Fjern modellfilteret} vendor {Fjern leverandørfilteret} other {Fjern filteret}}",
+		"chartHintCost": "{granularity, select, day {Daglige totaler.} week {Ukentlige totaler.} other {Månedlige totaler.}} Søylene er delt etter kanal; prikker markerer perioder over det dobbelte av snittet.",
+		"chartHintTokens": "{granularity, select, day {Daglige totaler.} week {Ukentlige totaler.} other {Månedlige totaler.}} Prikker markerer perioder over det dobbelte av snittet."
+	},
+	"topSpenders": {
+		"title": "Største forbrukere",
+		"description": "Agenter, utløsere og prosjekter med høyest forbruk.",
+		"empty": "Ingen forbruk registrert ennå.",
+		"detail": "{dimension, select, agent {Agent} trigger {Utløser} project {Prosjekt} other {{dimension}}} / {share} av forbruket"
+	},
+	"badge": {
+		"atLeast": "Minst: noen kall brukte en modell uten katalogpris",
+		"tokenSegments": {
+			"input": "Inndata",
+			"cacheRead": "Bufret",
+			"cacheCreation": "Skriving til buffer",
+			"output": "Utdata"
+		},
+		"splitPeriods": {
+			"month": "Måned",
+			"year": "År",
+			"allTime": "Hele perioden"
+		},
+		"spendByVendor": "Forbruk etter leverandør",
+		"model": "Modell",
+		"noCalls": "Ingen modellkall i denne perioden.",
+		"topModels": "Topp {shown} av {count} modeller",
+		"byModel": "Etter modell",
+		"lastMonth": "Forrige måned",
+		"thisYear": "Dette året",
+		"allTime": "Hele perioden",
+		"yourUsage": "Din bruk",
+		"workspace": "Arbeidsområde",
+		"thisMonth": "Denne måneden",
+		"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# modellkall} other {# modellkall}}",
+		"onPace": "Ligger an til {amount} denne måneden",
+		"tokens": "{tokens} tokens",
+		"unpriced": "{unpriced} av {count, plural, one {# kall} other {# kall}} brukte en modell uten katalogpris; tokens telles, men ikke kostnaden.",
+		"viewOverTime": "Vis bruk over tid",
+		"noUsage": "Ingen bruk ennå",
+		"perMonthShort": "/mnd",
+		"thisMonthSuffix": "denne måneden",
+		"ariaLabel": "{title}: bruk og kostnad"
+	}
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	Dialog,
@@ -14,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { AgentMultiPicker } from "@/components/editor/agent-multi-picker";
 import type { AttachedResource } from "@/components/editor/add-to-agents-dialog";
+import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { audienceContains } from "@/lib/audience";
 import {
@@ -25,13 +27,13 @@ import { useAgentsStore } from "@/stores/agents-store";
 import { useSkillsStore } from "@/stores/skills-store";
 import { canConfigureAgent, type Agent } from "@/types/agents";
 
-const DESCRIPTION: Record<AttachableResource, (name: string) => string> = {
-	mcpServer: (name) => `The agents you pick can use the tools of ${name}.`,
-	skill: (name) => `The agents you pick can follow ${name}.`,
-};
+const DESCRIPTION_KEY = {
+	mcpServer: "descriptionMcpServer",
+	skill: "descriptionSkill",
+} as const satisfies Record<AttachableResource, string>;
 
 export const pluralAgents = (count: number) =>
-	`${count} agent${count === 1 ? "" : "s"}`;
+	getTranslator("editor")("agentCount", { count });
 
 export interface AgentOperation {
 	agentId: string;
@@ -49,6 +51,7 @@ export async function settleAgentOperations(
 	operations: AgentOperation[],
 	agents: Agent[],
 ): Promise<{ changed: AgentOperation[]; failed: AgentFailure[] }> {
+	const t = getTranslator("editor");
 	const results = await Promise.allSettled(
 		operations.map((operation) => operation.run()),
 	);
@@ -63,8 +66,11 @@ export async function settleAgentOperations(
 				agentId: operation.agentId,
 				name:
 					agents.find((agent) => agent.id === operation.agentId)?.name ??
-					"Agent",
-				message: getApiErrorMessage(result.reason, "Could not update it."),
+					t("agentFallback"),
+				message: getApiErrorMessage(
+					result.reason,
+					t("manageAgents.updateFailed"),
+				),
 			},
 		];
 	});
@@ -105,6 +111,9 @@ export function ManageAgentsDialog({
 	onSubmit,
 	children,
 }: ManageAgentsDialogProps) {
+	const t = useTranslations("editor.manageAgents");
+	const te = useTranslations("editor");
+	const tc = useTranslations("common");
 	return (
 		<Dialog
 			open={open}
@@ -121,7 +130,7 @@ export function ManageAgentsDialog({
 				<div className="flex flex-col gap-4">
 					<div>
 						<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-							Agents
+							{te("agents")}
 						</span>
 						<AgentMultiPicker
 							agents={candidates}
@@ -131,7 +140,7 @@ export function ManageAgentsDialog({
 						/>
 						{lockedCount > 0 && (
 							<p className="mt-1.5 text-[12px] text-meta dark:text-panel-dim">
-								Also used by {pluralAgents(lockedCount)} you cannot configure.
+								{t("lockedNote", { count: lockedCount })}
 							</p>
 						)}
 					</div>
@@ -141,7 +150,7 @@ export function ManageAgentsDialog({
 					{failures.length > 0 && (
 						<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[12.5px] text-destructive">
 							<p className="font-semibold">
-								Not updated on {pluralAgents(failures.length)}:
+								{t("notUpdated", { count: failures.length })}
 							</p>
 							<ul className="mt-1 space-y-0.5">
 								{failures.map((failure) => (
@@ -162,10 +171,14 @@ export function ManageAgentsDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton disabled={isSubmitting || !canSave} onClick={onSubmit}>
-						{isSubmitting ? "Saving…" : failures.length > 0 ? "Retry" : "Save"}
+						{isSubmitting
+							? tc("saving")
+							: failures.length > 0
+								? tc("retry")
+								: tc("save")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>
@@ -192,6 +205,7 @@ export function ManageAgentsButton({
 	boundAgentIds,
 	onChanged,
 }: ManageAgentsButtonProps) {
+	const t = useTranslations("editor.manageAgents");
 	const agents = useAgentsStore((state) => state.agents);
 	const isInitialized = useAgentsStore((state) => state.isInitialized);
 	const fetchAgents = useAgentsStore((state) => state.fetchAgents);
@@ -269,11 +283,14 @@ export function ManageAgentsButton({
 		if (changed.length > 0) {
 			const added = changed.filter((op) => toAttach.includes(op.agentId)).length;
 			const removed = changed.length - added;
-			const parts = [
-				added > 0 ? `added to ${pluralAgents(added)}` : null,
-				removed > 0 ? `removed from ${pluralAgents(removed)}` : null,
-			].filter(Boolean);
-			toast.success(`${resource.name} ${parts.join(" and ")}.`);
+			const name = resource.name;
+			toast.success(
+				added > 0 && removed > 0
+					? t("changedBoth", { name, added, removed })
+					: added > 0
+						? t("changedAdded", { name, added })
+						: t("changedRemoved", { name, removed }),
+			);
 			onChanged();
 		}
 		if (failed.length === 0) {
@@ -291,13 +308,13 @@ export function ManageAgentsButton({
 				onClick={openDialog}
 			>
 				{boundAgentIds.length === 0 && <Plus className="size-3" />}
-				{boundAgentIds.length === 0 ? "Add to agents" : "Manage agents"}
+				{boundAgentIds.length === 0 ? t("add") : t("manage")}
 			</button>
 			<ManageAgentsDialog
 				open={open}
 				onOpenChange={setOpen}
-				title={`Agents using ${resource.name}`}
-				description={DESCRIPTION[kind](resource.name)}
+				title={t("title", { name: resource.name })}
+				description={t(DESCRIPTION_KEY[kind], { name: resource.name })}
 				candidates={candidates}
 				value={selectedIds}
 				onChange={(ids) => {

@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "エージェントのアイコンを描画できませんでした。"
+	},
+	"apiErrors": {
+		"network": "ネットワークエラー",
+		"requestFailed": "リクエストが失敗しました（ステータス {status}）"
+	},
+	"artifacts": {
+		"attachFailed": "{filename}を添付できませんでした。",
+		"attachFailedWithDetail": "{filename}を添付できませんでした: {detail}",
+		"gone": "このファイルは利用できなくなりました。",
+		"imageFailed": "この画像を読み込めませんでした。",
+		"imageForbidden": "この画像にアクセスする権限がありません。",
+		"listFailed": "会話のファイルを読み込めませんでした。",
+		"saveFailed": "変更を保存できませんでした。",
+		"unavailable": "このファイルは現在利用できません。しばらくしてからもう一度お試しください。"
+	},
+	"attachments": {
+		"textTooLarge": "「{filename}」は大きすぎるため、テキストとして送信できません。添付するテキストファイルは、1つのメッセージにつき最大{max, number}文字までです。これより大きなファイルには、サンドボックスのあるエージェントが必要です。",
+		"tooManyFiles": "1つのメッセージに添付できるファイルは最大{max, plural, other {#件}}です。"
+	},
+	"lastRun": {
+		"failed": "前回の実行に失敗しました。",
+		"timeout": "前回の実行は制限時間を超えました。"
+	},
+	"projectDnd": {
+		"conversation": "会話"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "この会話のモデルは、このワークスペースで利用できなくなりました。",
+		"sandboxUnavailable": "このエージェントのサンドボックスは現在利用できません。",
+		"staleInterrupt": "この承認は別の場所ですでに処理されています。"
+	},
+	"reasoningEffort": {
+		"high": "高",
+		"low": "低",
+		"max": "最大",
+		"medium": "中",
+		"minimal": "最小",
+		"none": "オフ",
+		"xhigh": "最高"
+	},
+	"roles": {
+		"admin": "管理者",
+		"editor": "編集者",
+		"member": "メンバー",
+		"owner": "オーナー"
+	},
+	"runErrors": {
+		"accessDenied": "このモデルにはアクセスできません",
+		"apiKeyRejected": "モデルプロバイダーに API キーが拒否されました",
+		"contextWindowExceeded": "この会話はモデルが扱うには長すぎます",
+		"notFound": "このモデルは利用できなくなりました",
+		"overloaded": "モデルプロバイダーが過負荷状態です",
+		"providerError": "モデルプロバイダーが応答できませんでした",
+		"rateLimited": "モデルプロバイダーによりリクエストが制限されています",
+		"unknown": "エラーが発生しました。",
+		"unreachable": "モデルプロバイダーに接続できませんでした"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "この共有ファイルは利用できません。",
+		"unavailable": "この共有された会話は利用できません。"
+	},
+	"threadMessages": {
+		"toolOutputFailed": "ツールの出力を読み込めませんでした（{status}）。"
+	},
+	"threadTabs": {
+		"untitled": "無題の会話"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours}時間{minutes}分",
+			"minutes": "{minutes}分{seconds}秒",
+			"seconds": "{seconds}秒"
+		},
+		"imageFilename": "画像.{extension}",
+		"refusal": "モデルはこのリクエストへの応答を拒否しました。",
+		"toolExecutionFailed": "ツールの実行に失敗しました"
+	}
+}

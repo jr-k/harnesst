@@ -2,6 +2,7 @@
 
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Agent } from "@/types/agents";
 import { agentColorBackground } from "@/lib/colors";
 import { AgentGlyph } from "@/components/ui/botmoji";
@@ -21,6 +22,7 @@ export default function AgentDialogShell({
 	closeDisabled = false,
 	children,
 }: AgentDialogShellProps) {
+	const tc = useTranslations("common");
 	const color = agent.color || "#9E9E9E";
 	const close = () => {
 		if (!closeDisabled) onClose();
@@ -61,7 +63,7 @@ export default function AgentDialogShell({
 					</div>
 					<button
 						onClick={close}
-						aria-label="Close"
+						aria-label={tc("close")}
 						className="flex size-7 shrink-0 cursor-pointer items-center justify-center self-start rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-ink dark:hover:bg-white/10 dark:hover:text-panel-button"
 					>
 						<X className="size-4" />

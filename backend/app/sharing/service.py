@@ -555,7 +555,9 @@ class SharingService:
                 inherited_from_project = True
         node = await planner.node(key)
         if node is None:
-            raise NotFoundError(f"{_KIND_LABELS[request.kind].capitalize()} not found")
+            label = _KIND_LABELS[request.kind]
+            label = label[:1].upper() + label[1:]
+            raise NotFoundError(f"{label} not found")
         note = (
             f"This trigger inherits its access from project '{node.name}', so "
             "the project is shared instead."

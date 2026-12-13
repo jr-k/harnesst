@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "대화",
+		"agents": "에이전트",
+		"triggers": "트리거",
+		"mcpServers": "MCP 서버",
+		"skills": "스킬",
+		"usage": "사용량",
+		"users": "사용자"
+	},
+	"pageTitles": {
+		"newAgent": "새 에이전트",
+		"agentThreads": "에이전트 대화",
+		"agent": "에이전트",
+		"agents": "에이전트",
+		"newTrigger": "새 트리거",
+		"triggers": "트리거",
+		"addMcpServer": "MCP 서버 추가",
+		"mcpServers": "MCP 서버",
+		"skills": "스킬",
+		"usage": "사용량",
+		"users": "사용자",
+		"projects": "프로젝트",
+		"notifications": "알림",
+		"settings": "설정"
+	},
+	"account": {
+		"home": "홈",
+		"user": "사용자",
+		"profile": "프로필",
+		"about": "정보",
+		"logOut": "로그아웃",
+		"workspace": "워크스페이스"
+	},
+	"theme": {
+		"label": "테마",
+		"light": "라이트",
+		"system": "시스템",
+		"dark": "다크"
+	},
+	"rail": {
+		"main": "메인",
+		"conversations": "대화",
+		"hideConversations": "대화 숨기기",
+		"noAgentTitle": "아직 대화할 에이전트가 없어요",
+		"noAgentCreate": "에이전트를 만들어 대화를 시작하세요.",
+		"noAgentAsk": "워크스페이스 편집자에게 에이전트를 만들어 달라고 요청하세요.",
+		"createAgent": "에이전트 만들기"
+	},
+	"titleBar": {
+		"forward": "앞으로",
+		"hideConversations": "대화 숨기기",
+		"showConversations": "대화 표시"
+	},
+	"supervision": {
+		"fallbackIdentity": "이 사용자",
+		"message": "{identity} 감독 중<muted> (이 사용자의 권한 사용)</muted>",
+		"exitError": "감독을 종료할 수 없어요.",
+		"exiting": "종료 중…",
+		"exit": "감독 종료"
+	},
+	"subpage": {
+		"unsaved": "저장 안 됨",
+		"readOnly": "읽기 전용"
+	},
+	"workspacePage": {
+		"workspaceFallback": "워크스페이스"
+	},
+	"noWorkspace": {
+		"openError": "워크스페이스를 열 수 없어요. 다시 시도하세요.",
+		"chooseTitle": "워크스페이스 선택",
+		"createTitle": "워크스페이스 만들기",
+		"chooseDescription": "열려는 워크스페이스를 선택하세요.",
+		"createDescription": "아직 어떤 워크스페이스의 멤버도 아니에요. 워크스페이스를 만들어 에이전트, 사람, 통합을 추가해 보세요.",
+		"signOut": "로그아웃",
+		"createWorkspace": "워크스페이스 만들기"
+	},
+	"thread": {
+		"untitled": "제목 없는 대화",
+		"updateError": "대화를 업데이트할 수 없어요.",
+		"markRead": "읽음으로 표시",
+		"markUnread": "읽지 않음으로 표시",
+		"markComplete": "완료로 표시",
+		"reopen": "다시 열기",
+		"move": "대화 이동",
+		"delete": "대화 삭제",
+		"running": "실행 중",
+		"completed": "완료됨",
+		"open": "열림"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "비용 정보 없음",
+			"unavailableDescription": "이 호출들의 토큰 사용량이나 카탈로그 가격이 보관되지 않았어요. 앞으로 호환되는 모델 호출에는 사용량이 자동으로 포함돼요.",
+			"input": "입력",
+			"cachedInput": "캐시된 입력",
+			"cacheWrite": "캐시 쓰기",
+			"output": "출력",
+			"tokens": "토큰",
+			"cost": "비용",
+			"total": "합계",
+			"partial": "{total, plural, other {호출 #건}} 중 {unpriced}건은 가격이나 사용량 정보가 없어요. 이 소계는 가격이 있는 호출만 포함해요.",
+			"unavailableLabel": "정보 없음",
+			"noCalls": "아직 기록된 모델 호출이 없어요.",
+			"estimated": "API 가격 기준 추정치예요. 이 호출들은 {name} 구독에 포함돼요."
+		},
+		"quota": {
+			"unavailableTitle": "할당량 정보 없음",
+			"unavailableDescription": "{name}에서 구독 사용량을 보고하지 않았어요. 잠시 후 다시 시도하세요.",
+			"plan": "{plan} 플랜",
+			"subscription": "구독",
+			"noLimit": "이 플랜에 보고된 사용량 한도가 없어요.",
+			"limitReached": "사용량 한도에 도달했어요. 한도가 초기화될 때까지 {name}에서 새 요청을 거부해요.",
+			"resetsNow": "지금 초기화",
+			"resetsInMinutes": "{minutes}분 후 초기화",
+			"resetsInHours": "{hours}시간 {minutes}분 후 초기화",
+			"resetsAt": "{date} 초기화"
+		},
+		"usage": {
+			"viewLabel": "사용량 보기",
+			"cost": "비용",
+			"quota": "할당량",
+			"modelAria": "모델 {name}",
+			"quotaAria": "{window} {percent} 사용",
+			"costAria": "비용 {cost}",
+			"modelHint": "이 대화에서 사용한 모델",
+			"mobileTitleWithQuota": "모델, 비용, 할당량",
+			"mobileTitle": "모델 및 비용"
+		},
+		"project": {
+			"ariaLabel": "프로젝트 {label}",
+			"openPage": "프로젝트 페이지 열기",
+			"openContext": "컨텍스트 열기",
+			"openInstructions": "지침 열기",
+			"openAria": "프로젝트 {label} 열기",
+			"open": "프로젝트 열기"
+		},
+		"actions": {
+			"move": "이동",
+			"moveToAnother": "다른 프로젝트로 이동",
+			"moveToProject": "프로젝트로 이동",
+			"moveHintAnother": "이 대화를 다른 프로젝트에 넣어요",
+			"moveHint": "이 대화를 프로젝트에 넣어요",
+			"renameHint": "이 대화에 새 제목을 지정해요",
+			"renameAria": "대화 이름 바꾸기",
+			"deleteHint": "이 대화와 기록을 삭제해요"
+		},
+		"mobile": {
+			"title": "제목",
+			"project": "프로젝트",
+			"noProject": "프로젝트 없음",
+			"move": "이동",
+			"openOptions": "대화 옵션 열기",
+			"optionsTitle": "대화 옵션",
+			"optionsDescription": "이 대화와 공유 설정을 관리하세요.",
+			"notifications": "알림"
+		},
+		"memory": {
+			"enabledAria": "이 대화에서 메모리 사용",
+			"disabledAria": "이 대화에서 메모리 사용 안 함",
+			"on": "메모리 켜짐",
+			"off": "메모리 꺼짐",
+			"onHint": "에이전트가 이 대화에서 메모리를 불러오고 저장할 수 있어요",
+			"offHint": "에이전트가 여기서는 메모리를 불러오거나 저장하지 않아요",
+			"settings": "메모리 설정",
+			"settingsHint": "에이전트가 기억하는 내용을 검토하고 관리하세요",
+			"settingsAria": "메모리 설정 열기"
+		},
+		"notifications": {
+			"off": "이 대화의 알림이 꺼져 있어요",
+			"blocked": "이 대화의 알림이 켜져 있지만 이 브라우저에서 차단하고 있어요",
+			"browserOff": "이 대화의 알림이 켜져 있지만 이 브라우저에서는 꺼져 있어요",
+			"notConfigured": "이 대화의 알림이 켜져 있지만 이 서버에 푸시가 설정되어 있지 않아요",
+			"on": "이 대화의 알림이 켜져 있어요",
+			"switchAria": "이 대화의 알림",
+			"toggleOn": "알림 켜짐",
+			"toggleOff": "알림 꺼짐",
+			"settings": "알림 설정",
+			"settingsHint": "새 대화의 기본값"
+		},
+		"agentHint": "에이전트 설정 열기",
+		"noAccess": "접근 권한 없음",
+		"startedByTrigger": "{agent} / 트리거로 시작됨"
+	},
+	"tabs": {
+		"closeCompleted": "완료된 탭 닫기",
+		"closeAll": "모든 탭 닫기",
+		"closeTab": "탭 닫기",
+		"closeOthers": "다른 탭 닫기",
+		"closeLeft": "왼쪽 탭 닫기",
+		"closeRight": "오른쪽 탭 닫기",
+		"unread": "읽지 않음",
+		"sheetTitle": "열린 탭",
+		"conversationCount": "{count, plural, other {대화 #개}}",
+		"closeCompletedShort": "완료된 탭 닫기",
+		"closeCompletedCount": "완료된 탭 닫기 ({count})",
+		"closeOthersShort": "다른 탭 닫기",
+		"closeAllShort": "모두 닫기",
+		"closeNamed": "{title} 닫기",
+		"showAll": "{count, plural, =1 {열린 탭 #개 표시} other {열린 탭 #개 모두 표시}}",
+		"openConversations": "열린 대화",
+		"newConversation": "새 대화",
+		"options": "탭 옵션"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "대화 필터",
+			"sourceName": "대화 출처 필터",
+			"projectName": "대화 프로젝트 필터",
+			"completion": {
+				"mixed": {
+					"label": "전체",
+					"description": "열린 대화와 완료된 대화 표시 중"
+				},
+				"uncompleted": {
+					"label": "미완료",
+					"description": "열린 대화만 표시 중"
+				},
+				"completed": {
+					"label": "완료됨",
+					"description": "완료된 대화만 표시 중"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "모든 대화",
+					"description": "대화와 트리거 실행 표시 중"
+				},
+				"conversations": {
+					"label": "대화",
+					"description": "대화만 표시 중"
+				},
+				"triggers": {
+					"label": "트리거 실행",
+					"description": "트리거 실행만 표시 중"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "모든 대화",
+					"description": "프로젝트 유무와 관계없이 대화 표시 중"
+				},
+				"inProject": {
+					"label": "프로젝트에 있음",
+					"description": "프로젝트에 속한 대화만 표시 중"
+				},
+				"noProject": {
+					"label": "프로젝트 없음",
+					"description": "프로젝트가 없는 대화만 표시 중"
+				}
+			}
+		},
+		"now": "방금",
+		"today": "오늘",
+		"yesterday": "어제",
+		"lastWeek": "지난 7일",
+		"earlier": "이전",
+		"showMore": "더 보기",
+		"showMoreCount": "{count}개 더 보기",
+		"searchAria": "대화 검색",
+		"clearSearch": "검색 지우기",
+		"newConversation": "새 대화",
+		"bulkOptions": "일괄 옵션",
+		"bulkOptionsAria": "{count, plural, other {선택한 대화 #개}}에 대한 일괄 옵션",
+		"deleteSelected": "{count, plural, other {선택한 대화 #개}} 삭제",
+		"viewLabel": "사이드바 보기",
+		"threads": "대화",
+		"projects": "프로젝트",
+		"unreadCount": "읽지 않음 {count}개",
+		"recentThreads": "최근 대화",
+		"viewAll": "모든 대화 보기",
+		"archivedAgent": "보관된 에이전트",
+		"lastRunFailed": "마지막 실행 실패",
+		"slackThread": "Slack에서 시작된 대화",
+		"conversationCompleted": "완료된 대화",
+		"conversationOpen": "열린 대화",
+		"select": "{title} 선택",
+		"startedByTrigger": "트리거로 시작됨",
+		"moreOptions": "옵션 더 보기",
+		"noMatch": "이 검색과 일치하는 대화가 없어요.",
+		"bulkDelete": {
+			"title": "선택한 대화를 삭제할까요?",
+			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"agentNote": "에이전트: {name}",
+			"failed": "삭제하지 못했어요."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "개인 공개",
+			"workspace": "워크스페이스 공개",
+			"teams": "팀 공개",
+			"teamsNamed": "팀 공개: {teams}"
+		},
+		"deleteProject": {
+			"title": "{name}을(를) 삭제할까요?",
+			"description": "대화와 트리거가 이 프로젝트에서 분리돼요. 이 작업은 되돌릴 수 없어요.",
+			"confirm": "프로젝트 삭제",
+			"error": "프로젝트를 삭제할 수 없어요."
+		},
+		"deleteFolder": {
+			"title": "{name}을(를) 삭제할까요?",
+			"description": "폴더 안의 대화, 트리거, 하위 폴더는 한 단계 위로 이동해요.",
+			"confirm": "폴더 삭제",
+			"error": "폴더를 삭제할 수 없어요."
+		},
+		"deleteThread": {
+			"title": "이 대화를 삭제할까요?",
+			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"error": "대화를 삭제할 수 없어요."
+		},
+		"empty": "아직 프로젝트가 없어요",
+		"createProject": "프로젝트 만들기",
+		"newProject": "새 프로젝트",
+		"collapse": "{name} 접기",
+		"expand": "{name} 펼치기",
+		"moreOptions": "{name} 옵션 더 보기",
+		"newConversation": "새 대화",
+		"newFolder": "새 폴더",
+		"editProject": "프로젝트 편집",
+		"renameOrMove": "이름 바꾸기 또는 이동",
+		"changeColor": "색상 변경",
+		"folderColorError": "폴더 색상을 저장할 수 없어요.",
+		"moveTrigger": "트리거 이동"
+	},
+	"completion": {
+		"reopenAria": "대화 다시 열기",
+		"completeAria": "대화를 완료로 표시",
+		"completeTitle": "완료로 표시"
+	},
+	"placement": {
+		"project": "프로젝트",
+		"folder": "폴더",
+		"noProject": "프로젝트 없음",
+		"projectRoot": "프로젝트 루트",
+		"searchProjects": "프로젝트 검색",
+		"searchFolders": "폴더 검색",
+		"move": "이동",
+		"moving": "이동 중…",
+		"trigger": {
+			"title": "트리거 이동",
+			"description": "{name}의 프로젝트와 폴더를 선택하세요.",
+			"descriptionFallback": "이 트리거의 프로젝트와 폴더를 선택하세요.",
+			"error": "트리거를 이동할 수 없어요."
+		},
+		"thread": {
+			"title": "대화 이동",
+			"titleBulk": "{count, plural, other {대화 #개}} 이동",
+			"description": "{title}의 프로젝트와 폴더를 선택하세요.",
+			"descriptionFallback": "이 대화의 프로젝트와 폴더를 선택하세요.",
+			"descriptionBulk": "선택한 대화의 프로젝트와 폴더를 선택하세요.",
+			"error": "대화를 이동할 수 없어요.",
+			"partialError": "{total, plural, other {대화 #개}} 중 {failed}개를 이동할 수 없어요."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "폴더 편집",
+		"createTitle": "폴더 만들기",
+		"description": "이 폴더의 이름, 색상, 위치를 선택하세요.",
+		"color": "색상",
+		"defaultColor": "기본 색상",
+		"customColor": "사용자 지정 폴더 색상",
+		"parent": "상위 폴더",
+		"saveError": "폴더를 저장할 수 없어요.",
+		"create": "폴더 만들기"
+	},
+	"projectDialog": {
+		"editTitle": "프로젝트 편집",
+		"createTitle": "프로젝트 만들기",
+		"description": "대화, 트리거, 폴더를 하나의 공유 공간에 모아 보세요.",
+		"nameAndIcon": "이름 및 아이콘",
+		"chooseEmoji": "프로젝트 이모지 선택",
+		"namePlaceholder": "프로젝트 이름",
+		"clearEmoji": "프로젝트 이모지 지우기",
+		"useFolderIcon": "폴더 아이콘 사용",
+		"descriptionPlaceholder": "프로젝트와 그 목적, 목표를 설명하세요.",
+		"saveError": "프로젝트를 저장할 수 없어요.",
+		"create": "프로젝트 만들기"
+	},
+	"workspaceSwitcher": {
+		"switchError": "워크스페이스를 전환할 수 없어요. 다시 시도하세요.",
+		"ariaLabel": "워크스페이스: {name}",
+		"loading": "불러오는 중",
+		"unavailable": "워크스페이스를 사용할 수 없음",
+		"searchPlaceholder": "워크스페이스 검색…",
+		"searchAria": "워크스페이스 검색",
+		"retry": "워크스페이스 다시 불러오기",
+		"add": "워크스페이스 추가",
+		"edit": "{name} 편집",
+		"empty": "워크스페이스를 찾을 수 없어요."
+	},
+	"workspaceForm": {
+		"nameRequired": "워크스페이스 이름을 입력하세요.",
+		"preview": "미리 보기",
+		"emojiAndColor": "이모지 및 색상",
+		"chooseEmoji": "워크스페이스 이모지 선택",
+		"clearEmojiAria": "워크스페이스 이모지 지우기",
+		"clearEmoji": "이모지 지우기",
+		"color": "워크스페이스 색상",
+		"clearColor": "색상 {color} 지우기",
+		"useColor": "색상 {color} 사용",
+		"customColor": "사용자 지정 색상",
+		"customColorAria": "사용자 지정 워크스페이스 색상",
+		"image": "워크스페이스 이미지",
+		"createTitle": "워크스페이스 만들기",
+		"createDescription": "에이전트, 사람, 통합을 위한 별도의 공간을 만드세요.",
+		"createError": "워크스페이스를 만들 수 없어요.",
+		"editTitle": "워크스페이스 편집",
+		"editDescription": "멤버에게 이 워크스페이스가 표시되는 방식을 업데이트하세요.",
+		"updateError": "워크스페이스를 업데이트할 수 없어요.",
+		"lastWorkspace": "마지막 워크스페이스는 삭제할 수 없어요",
+		"delete": "워크스페이스 삭제",
+		"deleteTitle": "워크스페이스를 삭제할까요?",
+		"deleteDescription": "<strong>{name}</strong>과(와) 그 안의 모든 에이전트, 대화, 실행, 스킬, MCP 서버, 사용자 멤버십, 설정이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+		"deleteConfirm": "확인하려면 <mono>{name}</mono>을(를) 입력하세요",
+		"deleteError": "워크스페이스를 삭제할 수 없어요."
+	},
+	"about": {
+		"description": "MCP 기반 AI 어시스턴트를 만들고 실행하기 위한 오픈 소스 웹 클라이언트예요.",
+		"frontend": "프런트엔드 v{version}",
+		"backend": "백엔드 v{version}",
+		"backendLoading": "백엔드 …",
+		"backendUnavailable": "백엔드를 사용할 수 없음",
+		"license": "AGPL-3.0-or-later 라이선스"
+	},
+	"renameThread": {
+		"title": "대화 이름 바꾸기",
+		"description": "이 대화에 새 제목을 지정하세요",
+		"label": "제목",
+		"placeholder": "대화 제목",
+		"error": "대화 이름을 바꿀 수 없어요."
+	},
+	"bulkMenu": {
+		"updateError": "대화를 업데이트할 수 없어요.",
+		"partialError": "{total, plural, other {대화 #개}} 중 {failed}개를 업데이트할 수 없어요.",
+		"moveToProject": "프로젝트로 이동…",
+		"withCount": "{label} ({count})"
+	}
+}

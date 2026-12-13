@@ -1,0 +1,157 @@
+{
+	"loading": "読み込み中",
+	"working": "処理中…",
+	"searchPlaceholder": "検索…",
+	"alert": {
+		"dismiss": "閉じる"
+	},
+	"agentIcon": {
+		"failed": "アイコンを生成できませんでした。",
+		"downloadJpg": "JPG をダウンロード",
+		"downloadPng": "PNG をダウンロード",
+		"title": "{name}のアイコン",
+		"fallbackName": "エージェント",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "選択した項目",
+		"searchLabel": "{label}を検索",
+		"searching": "検索中…",
+		"failed": "検索結果を読み込めませんでした。",
+		"noResults": "結果が見つかりません。"
+	},
+	"bulk": {
+		"selectAllCount": "{count, plural, other {#件の項目}}をすべて選択",
+		"selectAll": "すべて選択",
+		"unselectAll": "すべて選択解除",
+		"selectedCount": "{count}件を選択中"
+	},
+	"bulkConfirm": {
+		"actionFailed": "操作を完了できませんでした。",
+		"protected": "{count, plural, other {選択した項目のうち#件は保護されているため、変更されません。}}",
+		"acknowledge": "破壊的な一括操作を確認",
+		"failures": "{count, plural, other {#件の項目を処理できませんでした。}}",
+		"confirmWithCount": "{label}（{count}）"
+	},
+	"confirm": {
+		"error": "問題が発生しました。もう一度お試しください。"
+	},
+	"colors": {
+		"color": "色 {color}",
+		"custom": "カスタムカラー"
+	},
+	"folderColor": {
+		"title": "フォルダーの色",
+		"custom": "フォルダーのカスタムカラー",
+		"default": "デフォルトの色"
+	},
+	"dataTable": {
+		"empty": "結果がありません。",
+		"sortBy": "{label}で並べ替え",
+		"sortedAscending": "{label}、昇順",
+		"sortedDescending": "{label}、降順",
+		"previousPage": "前のページ",
+		"nextPage": "次のページ",
+		"page": "{page}ページ",
+		"range": "<mono>{total}</mono>件中 <mono>{start}–{end}</mono>件",
+		"rangeWithLabel": "{itemLabel} <mono>{total}</mono>件中 <mono>{start}–{end}</mono>件"
+	},
+	"dropdown": {
+		"moreActions": "その他の操作"
+	},
+	"emojiPicker": {
+		"search": "検索",
+		"clear": "クリア",
+		"categories": {
+			"suggested": "よく使う絵文字",
+			"custom": "カスタム絵文字",
+			"smileysPeople": "スマイリーと人",
+			"animalsNature": "動物と自然",
+			"foodDrink": "食べ物と飲み物",
+			"travelPlaces": "旅行と場所",
+			"activities": "アクティビティ",
+			"objects": "物",
+			"symbols": "記号",
+			"flags": "旗"
+		}
+	},
+	"groups": {
+		"defaultGroup": "デフォルト",
+		"collapseAll": "すべて折りたたむ",
+		"expandAll": "すべて展開"
+	},
+	"groupPicker": {
+		"label": "グループ",
+		"optional": "（任意）",
+		"placeholder": "グループ名",
+		"clear": "グループをクリア",
+		"search": "グループを検索または作成…",
+		"create": "「{name}」を作成",
+		"empty": "グループ名を入力してください"
+	},
+	"imageUpload": {
+		"label": "画像",
+		"hint": "JPEG、PNG、WebP（512×512 に切り抜かれます）",
+		"replace": "置き換える"
+	},
+	"calendar": {
+		"previousMonth": "前の月",
+		"nextMonth": "次の月"
+	},
+	"searchSelect": {
+		"noMatch": "一致するフィルターがありません"
+	},
+	"select": {
+		"noOptions": "選択肢がありません"
+	},
+	"sidebar": {
+		"title": "サイドバー",
+		"description": "モバイル用のサイドバーを表示します。",
+		"resize": "サイドバーのサイズを変更",
+		"close": "サイドバーを閉じる",
+		"toggle": "サイドバーの表示を切り替え"
+	},
+	"threadSource": {
+		"web": "アプリ内",
+		"api": "外部",
+		"trigger": "トリガー",
+		"initiatedFrom": "{source}から開始された会話"
+	},
+	"threadBadge": {
+		"new": "新規",
+		"awaitingApproval": "あなたの承認待ち"
+	},
+	"toolState": {
+		"alwaysAllow": "常に許可",
+		"needsApproval": "承認が必要",
+		"disabled": "無効"
+	},
+	"viewToggle": {
+		"table": "テーブル表示",
+		"cards": "カード表示"
+	},
+	"visibility": {
+		"label": "公開範囲",
+		"personal": "個人",
+		"workspace": "ワークスペース",
+		"teams": "チーム",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "公開するチーム",
+		"selectedTeam": "選択したチーム",
+		"searchTeams": "チームを検索…",
+		"noTeams": "チームが見つかりません",
+		"selectAtLeastOneTeam": "チームを1つ以上選択してください。",
+		"picker": {
+			"personal": "自分とワークスペースの管理者のみ",
+			"workspace": "ワークスペースのすべてのメンバー",
+			"teams": "選択したチームのメンバー"
+		},
+		"filter": {
+			"all": "すべて",
+			"allDescription": "すべての公開範囲",
+			"personal": "オーナーとワークスペースの管理者のみ",
+			"workspace": "ワークスペースのすべてのメンバーに公開",
+			"teams": "選択したチームに公開"
+		}
+	}
+}

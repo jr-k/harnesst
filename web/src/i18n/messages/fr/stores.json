@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Impossible de vérifier l’état des notifications.",
+		"disableFailed": "Impossible de désactiver les notifications du navigateur.",
+		"enableFailed": "Impossible d’activer les notifications du navigateur."
+	},
+	"workspaces": {
+		"loadFailed": "Impossible de charger les espaces de travail."
+	}
+}

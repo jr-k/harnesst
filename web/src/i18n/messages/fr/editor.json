@@ -1,0 +1,61 @@
+{
+	"agents": "Agents",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} other {# agents}}",
+	"effort": {
+		"label": "Effort de raisonnement",
+		"default": "Par défaut ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Utilisé par"
+	},
+	"agentPicker": {
+		"title": "Sélectionner un agent",
+		"description": "Les exécutions utilisent les outils de cet agent",
+		"search": "Rechercher un agent...",
+		"empty": "Aucun agent trouvé."
+	},
+	"multiPicker": {
+		"placeholder": "Sélectionner des agents",
+		"search": "Rechercher des agents",
+		"empty": "Aucun agent trouvé",
+		"selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+		"selectMatches": "Sélectionner les résultats",
+		"selectAll": "Tout sélectionner"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Les agents choisis pourront utiliser les outils de {name}. Vous pourrez modifier ce choix plus tard depuis chaque agent.",
+		"descriptionSkill": "Les agents choisis pourront suivre {name}. Vous pourrez modifier ce choix plus tard depuis chaque agent.",
+		"addFailed": "Impossible de l’ajouter.",
+		"added": "{name} ajouté à {count, plural, one {# agent} other {# agents}}.",
+		"title": "Ajouter {name} à des agents\u00a0?",
+		"notAdded": "Non ajouté à {count, plural, one {# agent} other {# agents}}\u00a0:",
+		"notNow": "Pas maintenant",
+		"adding": "Ajout…",
+		"submit": "Ajouter aux agents",
+		"submitCount": "Ajouter à {count, plural, one {# agent} other {# agents}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Les agents choisis peuvent utiliser les outils de {name}.",
+		"descriptionSkill": "Les agents choisis peuvent suivre {name}.",
+		"updateFailed": "Impossible de le mettre à jour.",
+		"lockedNote": "Également utilisé par {count, plural, one {# agent que vous ne pouvez pas configurer} other {# agents que vous ne pouvez pas configurer}}.",
+		"notUpdated": "Non mis à jour sur {count, plural, one {# agent} other {# agents}}\u00a0:",
+		"changedAdded": "{name} ajouté à {added, plural, one {# agent} other {# agents}}.",
+		"changedRemoved": "{name} retiré de {removed, plural, one {# agent} other {# agents}}.",
+		"changedBoth": "{name} ajouté à {added, plural, one {# agent} other {# agents}} et retiré de {removed, plural, one {# agent} other {# agents}}.",
+		"add": "Ajouter aux agents",
+		"manage": "Gérer les agents",
+		"title": "Agents utilisant {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Sélectionner un modèle",
+		"unavailable": "<name>{model}</name><muted>, indisponible</muted>",
+		"title": "Sélectionner un modèle",
+		"description": "Choisissez le modèle qui exécute les instructions",
+		"search": "Rechercher des modèles...",
+		"currently": "Actuellement {name}",
+		"empty": "Aucun modèle trouvé."
+	}
+}

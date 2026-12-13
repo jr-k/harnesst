@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Could not start the conversation. Try again.",
+		"chooseAgentLabel": "Choose agent. Swipe up for the next agent or down for the previous agent. Current agent: {name}",
+		"swipeHint": "Swipe up or down to switch agents",
+		"loadingAgent": "Loading agent",
+		"prompt": "Ask me anything to begin"
+	},
+	"readiness": {
+		"sandboxUnavailable": "This agent's sandbox is not available right now.",
+		"toolsNotConfigured": "Some MCP tools are not configured."
+	},
+	"selectAgent": {
+		"title": "Chat with an agent",
+		"description": "Select an agent to start a conversation",
+		"searchPlaceholder": "Search for an agent…",
+		"empty": "No agents found."
+	},
+	"contextGauge": {
+		"title": "Context window",
+		"tokens": "{count, plural, one {{value} token} other {{value} tokens}}",
+		"tokensOfWindow": "{used} / {window} tokens",
+		"tokensOfWindowPercent": "{used} / {window} tokens ({percent})",
+		"usageBySource": "Context window usage by source",
+		"segments": {
+			"system": "System prompt",
+			"tools": "Tool definitions",
+			"messages": "Conversation"
+		},
+		"toolsLoaded": "{loaded} of {available} tools loaded",
+		"toolsLoadedWithMode": "{loaded} of {available} tools loaded / {mode} mode",
+		"systemHint": "Instructions, MCP server context, skills and harness",
+		"harnessFootprint": "<strong>Harness footprint: {tokens} tokens</strong> ({percent} of the last request), sent again with every model call.",
+		"hiddenTools": "Loading every tool would add about {tokens} tokens.",
+		"reasoning": "Reasoning (last answer)",
+		"effort": "Effort: {effort}",
+		"output": "Output (last answer)",
+		"cached": "Read from cache",
+		"nearLimit": "This conversation is close to the model's limit. Older messages will be summarized automatically to make room.",
+		"measured": "Last model request, as reported by the provider. The split by source is estimated.",
+		"estimated": "Estimated: the provider reported no usage for the last request.",
+		"unknownWindow": "The context window of this model is unknown."
+	},
+	"promptQueue": {
+		"moved": "Moved prompt to position {position} of {total}.",
+		"queued": "{count, plural, one {# prompt queued} other {# prompts queued}}",
+		"runsInOrder": "Runs in order",
+		"reorderHint": "Drag to reorder. Use Arrow Up or Arrow Down from this handle.",
+		"reorderLabel": "Reorder queued prompt {position}",
+		"attachment": "Attachment",
+		"attachments": "{count, plural, one {# attachment} other {# attachments}}",
+		"sendNowBlocked": "Resolve the pending approval before sending this prompt.",
+		"sendNowHint": "Stop the current response and send this prompt next.",
+		"sendNowLabel": "Send queued prompt now",
+		"sendNow": "Send now",
+		"editLabel": "Edit queued prompt",
+		"removeLabel": "Remove queued prompt"
+	},
+	"skillMenu": {
+		"label": "Skills",
+		"loading": "Loading skills…",
+		"noMatch": "No skill matches \"{query}\".",
+		"empty": "No skill in this workspace yet.",
+		"sections": {
+			"agent": "This agent",
+			"library": "Library"
+		}
+	},
+	"toolModes": {
+		"noTools": "No tools",
+		"eager": "Eager",
+		"lazy": "Lazy",
+		"precision": "Precision",
+		"forceAll": "Force all"
+	},
+	"resources": {
+		"title": "Conversation resources",
+		"description": "Choose which MCP servers, skills, sandboxes and subagents this conversation can use.",
+		"search": {
+			"servers": "Search MCP servers…",
+			"skills": "Search skills…",
+			"sandboxes": "Search sandboxes…",
+			"subagents": "Search subagents…"
+		},
+		"modeOverride": "{mode} overrides these selections.",
+		"modeDetail": {
+			"lazy": "All attached resources are available, and MCP servers are chosen automatically for each prompt. Switch to {eager} or {precision} to choose them.",
+			"noTools": "No MCP server, skill, sandbox, or subagent is available. Switch to {eager} or {precision} to choose them.",
+			"forceAll": "Every attached resource and allowed MCP tool is available. Switch to {eager} or {precision} to choose them."
+		},
+		"connectTimeout": "Connection to {name} timed out.",
+		"connectError": "Could not connect {name}.",
+		"tabs": {
+			"servers": "MCP servers",
+			"skills": "Skills",
+			"sandbox": "Sandbox",
+			"agents": "Agents",
+			"subagents": "Subagents"
+		},
+		"connectAccount": "Connect your account to use it here",
+		"waiting": "Waiting…",
+		"connect": "Connect",
+		"disableForConversation": "Disable {name} for this conversation",
+		"enableForConversation": "Enable {name} for this conversation",
+		"resourceWarning": "{warning} The agent can still answer without this resource.",
+		"checkAgain": "Check again",
+		"clearSearch": "Clear resource search",
+		"loading": "Loading resources…",
+		"all": {
+			"servers": "All MCP servers",
+			"skills": "All skills",
+			"sandboxes": "All sandboxes",
+			"subagents": "All subagents"
+		},
+		"needsConnection": "Needs connection",
+		"connected": "Connected",
+		"empty": {
+			"servers": {
+				"title": "No MCP servers",
+				"description": "This agent has no MCP server enabled."
+			},
+			"skills": {
+				"title": "No skills",
+				"description": "This agent has no skill enabled."
+			},
+			"sandboxes": {
+				"title": "No sandboxes",
+				"description": "This agent has no sandbox enabled."
+			},
+			"subagents": {
+				"title": "No subagents",
+				"description": "This agent has no subagent enabled."
+			}
+		},
+		"serverConnected": "{name} connected",
+		"serverConnectedFallback": "Server connected",
+		"enabledCount": "<strong>{enabled}</strong> of {total} enabled",
+		"noMatches": "No matches",
+		"noMatchesDescription": "No resources match \"{query}\"."
+	},
+	"composer": {
+		"billing": {
+			"label": "Billing",
+			"groupLabel": "Which credential pays for this conversation",
+			"apiKey": "API key",
+			"account": "Account",
+			"noApiKeyAdmin": "The workspace has no {provider} API key. Add one in the workspace settings.",
+			"noApiKey": "The workspace has no {provider} API key. Ask a workspace admin to add one.",
+			"noSubscription": "You have not connected a {subscription} subscription. Connect it in your account settings.",
+			"billedToApiKey": "Tokens are billed to the workspace API key.",
+			"billedToSubscription": "Tokens are billed to your {subscription} subscription.",
+			"notSetUp": "(not set up)",
+			"active": "(active)",
+			"askAdminForApiKey": "Ask a workspace admin to add an {provider} API key."
+		},
+		"codeMode": {
+			"short": "Code",
+			"label": "Code mode",
+			"turnOff": "Turn code mode off for this conversation",
+			"turnOn": "Turn code mode on for this conversation",
+			"needsSandbox": "Code mode needs the agent's sandbox, which is off in this conversation",
+			"hint": "Code mode: the agent runs its MCP tools from scripts in its sandbox"
+		},
+		"effortAuto": "Auto",
+		"effort": {
+			"label": "Reasoning",
+			"section": "Reasoning effort",
+			"default": "Default ({effort})"
+		},
+		"imagesUnavailable": "Images are unavailable for this model and agent.",
+		"errors": {
+			"statsLoad": "Conversation stats could not be loaded.",
+			"modelChange": "The conversation model could not be changed.",
+			"effortChange": "The reasoning effort could not be changed.",
+			"codeModeChange": "Code mode could not be changed.",
+			"billingChange": "The billing account could not be changed.",
+			"queueUpdate": "The queued prompt could not be updated.",
+			"queueReconnect": "Reconnect the agent's MCP server before queueing this prompt.",
+			"queueAdd": "The prompt could not be added to the queue.",
+			"send": "The message could not be sent.",
+			"fileSupportPending": "File support is still being checked. Try again in a moment.",
+			"modelsLoading": "Models are still loading. Try again in a moment.",
+			"editWithAttachments": "Send or remove the current attachments before editing.",
+			"queueEditStart": "This queued prompt can no longer be edited.",
+			"queueEditClose": "The queued prompt edit could not be closed.",
+			"queueRemove": "The queued prompt could not be removed.",
+			"queueSendNow": "The queued prompt could not be sent now.",
+			"queueReorder": "The prompt queue could not be reordered."
+		},
+		"connect": "Connect",
+		"toolMode": {
+			"label": "Tool mode",
+			"agentDefault": "Agent default",
+			"agentDefaultWithMode": "Agent default ({mode})",
+			"changed": "Tool mode set to {mode} for the next message.",
+			"usesSelections": "Uses resource selections",
+			"overridesSelections": "Overrides resource selections",
+			"current": "Tool mode: {mode}",
+			"currentDefault": "Tool mode: {mode} (agent default)",
+			"descriptions": {
+				"agentDefault": "follow agent configuration",
+				"eager": "load every tool from enabled MCP servers",
+				"precision": "find relevant tools from enabled MCP servers",
+				"noTools": "disable every conversation resource",
+				"lazy": "enable all resources; choose MCPs per prompt",
+				"forceAll": "enable all resources; load every MCP tool"
+			}
+		},
+		"noModel": {
+			"title": "No model is set up for this workspace",
+			"descriptionAdmin": "Enable a model provider in Settings to start chatting.",
+			"description": "Ask a workspace admin to enable a model provider.",
+			"action": "Set up models",
+			"banner": "No model is set up for this workspace.",
+			"bannerAdmin": "Enable a model provider to start chatting."
+		},
+		"queueStarted": "That prompt has started, so it can no longer be edited.",
+		"editing": {
+			"title": "Editing queued prompt",
+			"hint": "Submit to save",
+			"cancel": "Cancel queued prompt editing",
+			"attachmentsLocked": "Attachments cannot be changed while editing a queued prompt"
+		},
+		"removeSkill": "Remove the {name} skill",
+		"placeholder": {
+			"reply": "Reply to {name}…",
+			"default": "Ask anything…"
+		},
+		"options": {
+			"open": "Open chat options",
+			"title": "Chat options",
+			"close": "Close chat options"
+		},
+		"addFiles": "Add files",
+		"stats": {
+			"title": "Conversation stats",
+			"description": "Provider-reported usage from model responses stored in this thread. Internal routing calls are not included.",
+			"loading": "Loading latest stats…",
+			"totalTokens": "Total tokens",
+			"inputTokens": "Input tokens",
+			"outputTokens": "Output tokens",
+			"contextLoading": "Context loading",
+			"contextLoadingHint": "Initial input is the first model request. Later input is the sum of every subsequent request, including context sent again.",
+			"initialInput": "Initial input",
+			"laterInput": "Later input",
+			"inputAfterTools": "Input after tools",
+			"toolsCounting": "<strong>How tools are counted:</strong> tool schemas are part of model input, tool-call arguments are model output, and tool results become model input on a later call. Tool execution itself does not use model tokens. Providers do not report an exact token breakdown by source.",
+			"inputByCall": "Model input by call",
+			"inputByCallHint": "Each row is the full context sent for that call, not only the new tokens added since the previous call.",
+			"messages": "Messages",
+			"yourMessages": "Your messages",
+			"assistantMessages": "Assistant messages",
+			"modelCalls": "Model calls",
+			"toolCalls": "Tool calls",
+			"cachedInputTokens": "Cached input tokens",
+			"reasoningTokens": "Reasoning tokens",
+			"noUsage": "Token usage is not available for the responses in this conversation.",
+			"notAvailable": "N/A",
+			"phases": {
+				"initial": "Initial load",
+				"followUp": "Follow-up",
+				"afterTools": "After tool results"
+			},
+			"call": "Call {number}",
+			"callInput": "{tokens} in",
+			"callOutput": "{output} out / {total} total"
+		},
+		"contextUsage": "Context window usage",
+		"context": "Context",
+		"model": {
+			"label": "Model",
+			"select": "Select model",
+			"dialogTitle": "Select a model",
+			"dialogDescription": "Choose the model powering this chat",
+			"search": "Search models…",
+			"empty": "No models found.",
+			"configure": "Configure models"
+		},
+		"readOnly": "This conversation is read-only",
+		"waitForRun": "Wait for the current run to finish",
+		"reopening": "Reopening…",
+		"reopen": "Reopen conversation",
+		"stopping": "Stopping current response",
+		"stop": "Stop current response",
+		"resourcesButton": {
+			"label": "Resources",
+			"reviewLabel": "Review unavailable agent resources",
+			"viewLabel": "View connected resources",
+			"reviewTitle": "Some agent resources are unavailable",
+			"viewTitle": "View agent resources",
+			"connect": "Connect"
+		}
+	},
+	"thread": {
+		"thisConversation": "this conversation",
+		"untitled": "Untitled conversation",
+		"errors": {
+			"resourcesUpdate": "Conversation resources could not be updated.",
+			"memoriesUpdate": "Conversation memories could not be updated.",
+			"complete": "The conversation could not be completed.",
+			"reopen": "The conversation could not be reopened.",
+			"readState": "The read state could not be updated.",
+			"delete": "The conversation could not be deleted.",
+			"retryInitial": "The original message could not be retried.",
+			"send": "The message could not be sent.",
+			"load": "This conversation could not be loaded."
+		},
+		"completion": {
+			"ownerOnly": "Only the conversation owner can change completion",
+			"waitForPrompts": "Wait for active and queued prompts to finish",
+			"reopenConversation": "Reopen conversation",
+			"completeConversation": "Complete conversation",
+			"markCompleted": "Mark conversation as completed",
+			"reopen": "Reopen",
+			"complete": "Complete"
+		},
+		"delete": {
+			"title": "Delete this conversation?",
+			"description": "Messages and run history will be removed permanently. This cannot be undone.",
+			"confirm": "Delete conversation"
+		},
+		"read": {
+			"markRead": "Mark read",
+			"markUnread": "Mark unread",
+			"markConversationRead": "Mark conversation as read",
+			"markConversationUnread": "Mark conversation as unread",
+			"markAsRead": "Mark as read",
+			"markAsUnread": "Mark as unread"
+		},
+		"mobile": {
+			"state": "Conversation state",
+			"complete": "Complete",
+			"inProgress": "In progress",
+			"read": "Read",
+			"unread": "Unread",
+			"context": "Context",
+			"memories": "Memories",
+			"disableMemories": "Disable memories for this conversation",
+			"enableMemories": "Enable memories for this conversation",
+			"memoriesOn": "This agent can use your saved context in this conversation.",
+			"memoriesOff": "Saved context is not used in this conversation.",
+			"manageMemories": "Manage saved memories"
+		},
+		"modelUnavailableWithId": "The model used by this conversation ({model}) is no longer available in this workspace. Choose another model below, or ask a workspace admin to restore it.",
+		"modelUnavailable": "The model used by this conversation is no longer available in this workspace. Choose another model below, or ask a workspace admin to restore it.",
+		"checkAgain": "Check again",
+		"readOnly": {
+			"admin": "Viewing as admin, this conversation belongs to another user and is read-only.",
+			"project": "This conversation is shared through its project and is read-only.",
+			"archived": "The agent linked to this conversation has been archived. This thread is preserved as read-only so you can still review your past messages."
+		}
+	},
+	"conversation": {
+		"historyError": "Conversation history could not be loaded.",
+		"retryHistory": "Retry loading history",
+		"empty": {
+			"firstResponseFailed": "The first response failed before any messages were saved.",
+			"firstMessageNotSaved": "This conversation's first message was not saved.",
+			"noMessages": "This conversation has no saved messages."
+		},
+		"retryOriginal": "Retry original message",
+		"sources": "Sources",
+		"promptSent": "Prompt sent: {time}",
+		"responseTime": "Response time: {duration}",
+		"invokedSkill": "Invoked the {name} skill",
+		"sendingQueued": "Sending queued message",
+		"sideChannel": {
+			"fallback": "Side channel",
+			"context": "context",
+			"messages": "{count, plural, one {# message} other {# messages}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "The response could not be sent.",
+		"openLink": "Open link",
+		"submit": "Submit",
+		"decline": "Decline",
+		"cancelTool": "Cancel tool"
+	},
+	"sudo": {
+		"notConnectedHint": "This computer is not connected. Open the Harnesst app on it, then try again.",
+		"notConnected": "This computer is not connected.",
+		"loadError": "Could not load the sudo settings.",
+		"sendError": "The answer could not be sent.",
+		"enterPassword": "Enter the password of this computer's session to let this command use sudo.",
+		"savedPassword": "The saved session password answers sudo for this command.",
+		"checking": "Checking the sudo settings…",
+		"passwordLabel": "Session password",
+		"saveHint": "Always approve saves this password, encrypted, on this computer, so later sudo commands run without asking. You can remove it in Settings, Computer.",
+		"approve": "Approve",
+		"alwaysApprove": "Always approve",
+		"deny": "Deny"
+	},
+	"share": {
+		"title": "Share conversation",
+		"short": "Share",
+		"description": "Publish a read-only snapshot. New messages added later will not appear in the shared version.",
+		"loadError": "Could not load sharing status",
+		"published": "Conversation published",
+		"publishError": "Could not publish conversation",
+		"linkCopied": "Public link copied",
+		"copyError": "Could not copy the public link",
+		"removed": "Publication removed",
+		"menu": {
+			"active": "A read-only snapshot is active. Open it to copy or revoke the link.",
+			"inactive": "Publish a read-only snapshot and send its private link."
+		},
+		"status": {
+			"checking": "Checking sharing status",
+			"active": "Sharing active",
+			"private": "Conversation private"
+		},
+		"hint": {
+			"disabled": "Available once the conversation has messages and the agent is idle",
+			"enabled": "Publish a read-only snapshot with a private link"
+		},
+		"anyoneCanView": "Anyone with the link can view this snapshot",
+		"viewersCannot": "They cannot send messages, approve tools, or interact with the agent.",
+		"publicLink": "Public conversation link",
+		"linkStaysActive": "The link stays active until you stop sharing it.",
+		"stopSharing": "Stop sharing",
+		"copyLink": "Copy link",
+		"publishing": "Publishing…",
+		"publish": "Publish snapshot",
+		"confirm": {
+			"title": "Stop sharing this conversation?",
+			"description": "The public link will stop working immediately."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms}ms",
+			"seconds": "{seconds}s",
+			"minutes": "{minutes}m {seconds}s"
+		},
+		"ask": "Ask {name}",
+		"task": "Task",
+		"error": "Error",
+		"progress": "<count>{completed}/{total}</count> complete",
+		"synthesizing": "Synthesizing results…"
+	},
+	"tools": {
+		"codeExecution": "Code execution",
+		"webSearch": "Web search",
+		"errors": {
+			"allowAllComputer": "Could not allow all Computer actions.",
+			"alwaysAllow": "Could not always allow this tool.",
+			"loadOutput": "Could not load the tool output."
+		},
+		"sections": {
+			"parameters": "Parameters",
+			"denied": "Denied",
+			"yourAnswer": "Your answer",
+			"error": "Error",
+			"result": "Result"
+		},
+		"deniedDetail": "Denied by the user, the tool was not executed.",
+		"approve": "Approve",
+		"deny": "Deny",
+		"customAnswer": "Custom answer",
+		"customAnswerHint": "Answer in place of the tool, to refine the request",
+		"customAnswerPlaceholder": "Tell the agent what to do instead, or how to refine this call",
+		"sendAnswer": "Send answer",
+		"alwaysAllow": "Always allow",
+		"alwaysAllowHint": "Stop asking before {tool} runs for this agent",
+		"allowing": "Allowing…",
+		"allowAllComputer": "Allow all Computer actions",
+		"approvalSettings": "Approval settings",
+		"showBrowser": "Show the browser",
+		"output": {
+			"loading": "Loading the full output ({size})…",
+			"preview": "Showing the first {shown} of {total}.",
+			"retry": "Retry",
+			"millionChars": "{value} M chars",
+			"thousandChars": "{value} K chars",
+			"chars": "{count, plural, one {# char} other {# chars}}"
+		}
+	}
+}

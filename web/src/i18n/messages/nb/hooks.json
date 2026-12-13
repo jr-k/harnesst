@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Statusen til agentens ressurser kunne ikke kontrolleres."
+	},
+	"deleteMcpServer": {
+		"confirm": "Slett server",
+		"description": "Denne MCP-serveren fjernes permanent fra arbeidsområdet.",
+		"title": "Vil du slette «{name}»?"
+	},
+	"notifications": {
+		"subscribeFailed": "Denne nettleseren kunne ikke abonnere på varsler.",
+		"updateFailed": "Varslene kunne ikke oppdateres."
+	},
+	"openAgentEditor": {
+		"forbidden": "Du har ikke tillatelse til å konfigurere denne agenten. Be agentens eier eller en administrator for arbeidsområdet om redaktørtilgang."
+	},
+	"unsavedChanges": {
+		"confirm": "Forkast endringer",
+		"description": "Endringene dine går tapt hvis du forlater denne siden.",
+		"title": "Vil du forkaste ulagrede endringer?"
+	}
+}

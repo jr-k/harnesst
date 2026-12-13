@@ -2,6 +2,7 @@
 
 import { type ComponentProps, useState } from "react";
 import { ExternalLinkIcon, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
@@ -41,6 +42,8 @@ function SchemaForm({
   respond,
   disabled = false,
 }: ElicitationProps) {
+  const t = useTranslations("chat.elicitation");
+  const tc = useTranslations("common");
   const [values, setValues] = useState<FormValues>(
     () =>
       new Map(
@@ -71,7 +74,7 @@ function SchemaForm({
       setError(
         reason instanceof Error
           ? reason.message
-          : "The response could not be sent.",
+          : t("sendError"),
       );
     } finally {
       setSubmitting(false);
@@ -108,7 +111,7 @@ function SchemaForm({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm text-brand underline"
             >
-              Open link <ExternalLinkIcon className="size-3" />
+              {t("openLink")} <ExternalLinkIcon className="size-3" />
             </a>
           ) : (
             <div className="max-w-md space-y-4">
@@ -147,8 +150,8 @@ function SchemaForm({
         >
           {submitting && <Loader2 className="size-3 animate-spin" />}
           {interrupt.requests.every((request) => request.mode === "url")
-            ? "Done"
-            : "Submit"}
+            ? tc("done")
+            : t("submit")}
         </button>
         <button
           type="button"
@@ -158,7 +161,7 @@ function SchemaForm({
           }}
           className="shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Decline
+          {t("decline")}
         </button>
         <button
           type="button"
@@ -168,7 +171,7 @@ function SchemaForm({
           }}
           className="shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Cancel tool
+          {t("cancelTool")}
         </button>
       </div>
     </form>
@@ -190,6 +193,7 @@ function FieldInput({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
+  const tc = useTranslations("common");
   const title = field.title ?? name;
   const choices = elicitationChoices(field);
   if (choices) {
@@ -230,7 +234,7 @@ function FieldInput({
               onChange(true);
             }}
           >
-            Yes
+            {tc("yes")}
           </Chip>
           <Chip
             on={value === false}
@@ -240,7 +244,7 @@ function FieldInput({
               onChange(false);
             }}
           >
-            No
+            {tc("no")}
           </Chip>
         </div>
       </div>

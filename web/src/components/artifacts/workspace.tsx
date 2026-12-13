@@ -21,6 +21,7 @@ import {
   Loader2,
   X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -50,6 +51,7 @@ import {
   slidesExportUrl,
 } from "@/lib/api/resources/artifacts";
 import { getAuthProviders } from "@/lib/api/resources/auth";
+import { getTranslator } from "@/i18n/translator";
 import type { Artifact } from "@/lib/api/resources/artifacts";
 import { useConversationBrowser } from "@/hooks/use-conversation-browser";
 import { BrowserPanel } from "./browser-panel";
@@ -181,16 +183,15 @@ function entryMeta(entry: Entry, withTime = false): string {
   return entry.kind === "file" ? meta(entry.item, withTime) : entry.app.serverName;
 }
 
-const FIDELITY =
-  "Preview may differ from the original. Download for full fidelity.";
-
 function DownloadLink({ item, icon }: { item: Artifact; icon?: boolean }) {
+  const t = useTranslations("artifacts.workspace");
+  const tc = useTranslations("common");
   return icon ? (
     <a
       href={contentUrl(item)}
       download={item.filename}
-      title="Download"
-      aria-label={`Download ${item.title}`}
+      title={tc("download")}
+      aria-label={t("downloadItem", { title: item.title })}
       onClick={(event) => {
         event.stopPropagation();
       }}
@@ -202,11 +203,11 @@ function DownloadLink({ item, icon }: { item: Artifact; icon?: boolean }) {
     <a
       href={contentUrl(item)}
       download={item.filename}
-      title={FIDELITY}
-      className="inline-flex flex-none items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-2 text-[13px] font-semibold text-background hover:bg-foreground/90"
+      title={t("fidelity")}
+      className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap rounded-lg bg-foreground px-3.5 py-2 text-[13px] font-semibold text-background hover:bg-foreground/90"
     >
       <Download className="size-3.5" />
-      Download
+      {tc("download")}
     </a>
   );
 }
@@ -234,6 +235,8 @@ function canCopyContent(item: Artifact): boolean {
 }
 
 function CopyArtifactButton({ item }: { item: Artifact }) {
+  const t = useTranslations("artifacts.workspace");
+  const tc = useTranslations("common");
   const [status, setStatus] = useState<"idle" | "copying" | "copied">("idle");
   const resetTimer = useRef<number | undefined>(undefined);
 
@@ -259,7 +262,7 @@ function CopyArtifactButton({ item }: { item: Artifact }) {
       }, 1600);
     } catch {
       setStatus("idle");
-      toast.error("Could not copy the artifact content");
+      toast.error(t("copyFailed"));
     }
   };
 
@@ -267,8 +270,8 @@ function CopyArtifactButton({ item }: { item: Artifact }) {
   return (
     <button
       type="button"
-      aria-label={copied ? "Artifact content copied" : "Copy artifact content"}
-      title={copied ? "Copied" : "Copy content"}
+      aria-label={copied ? t("contentCopied") : t("copyContent")}
+      title={copied ? tc("copied") : t("copyContentTitle")}
       disabled={status === "copying"}
       onClick={() => {
         void copy();
@@ -305,6 +308,7 @@ function useGoogleEnabled(): boolean {
 }
 
 function SlidesExportLink({ item }: { item: Artifact }) {
+  const t = useTranslations("artifacts.workspace");
   const enabled = useGoogleEnabled();
   if (!enabled) return null;
   return (
@@ -312,9 +316,9 @@ function SlidesExportLink({ item }: { item: Artifact }) {
       href={slidesExportUrl(item)}
       target="_blank"
       rel="noopener noreferrer"
-      title="Open a copy in Google Slides"
-      aria-label={`Open ${item.title} in Google Slides`}
-      className="inline-flex flex-none items-center gap-1.5 rounded-lg border border-hairline px-3.5 py-2 text-[13px] font-semibold text-ink hover:bg-hairline @max-[440px]/panel:px-2.5"
+      title={t("slidesTitle")}
+      aria-label={t("slidesLabel", { title: item.title })}
+      className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap rounded-lg border border-hairline px-3.5 py-2 text-[13px] font-semibold text-ink hover:bg-hairline @max-[440px]/panel:px-2.5"
     >
       <Image
         unoptimized
@@ -339,6 +343,7 @@ function Card({
   selected: boolean;
   onOpen: () => void;
 }) {
+  const tc = useTranslations("common");
   return (
     <button
       type="button"
@@ -359,8 +364,8 @@ function Card({
           {entryMeta(entry)}
         </span>
       </span>
-      <span className="flex-none rounded-full bg-hover px-2 py-1 text-[11px] font-semibold text-foreground dark:bg-white/[0.06] dark:text-foreground">
-        Open
+      <span className="flex-none whitespace-nowrap rounded-full bg-hover px-2 py-1 text-[11px] font-semibold text-foreground dark:bg-white/[0.06] dark:text-foreground">
+        {tc("open")}
       </span>
     </button>
   );
@@ -385,13 +390,14 @@ export function ArtifactCards({ toolCallId }: { toolCallId: string }) {
 /** An image gallery returned by `show_images`, read through the thread's
  *  authorized artifact routes. */
 export function GallerySlot({ gallery }: { gallery: ImageGalleryData }) {
+  const t = useTranslations("artifacts.workspace");
   const { threadId } = useContext(ArtifactContext);
   const load = useCallback(
     (imageId: string, signal: AbortSignal) => {
-      if (!threadId) return Promise.reject(new Error("No conversation"));
+      if (!threadId) return Promise.reject(new Error(t("noConversation")));
       return readGalleryImage(threadId, imageId, signal);
     },
-    [threadId],
+    [threadId, t],
   );
   return <ImageGallery gallery={gallery} load={load} />;
 }
@@ -419,6 +425,7 @@ export function AppSlot({
   toolCallId: string;
   app: SlotApp;
 }) {
+  const t = useTranslations("artifacts.workspace");
   const { openAppId, openApp, registerApp, unregisterApp } =
     useContext(ArtifactContext);
   useEffect(() => {
@@ -449,8 +456,8 @@ export function AppSlot({
         </span>
         <button
           type="button"
-          title="Open in panel"
-          aria-label={`Open ${title} in panel`}
+          title={t("openInPanel")}
+          aria-label={t("openNamedInPanel", { title })}
           onClick={() => {
             openApp(toolCallId);
           }}
@@ -479,6 +486,8 @@ function Preview({
   artifact: Artifact;
   onSave?: (bytes: Uint8Array) => Promise<void>;
 }) {
+  const t = useTranslations("artifacts.workspace");
+  const tc = useTranslations("common");
   const [bytes, setBytes] = useState<ArrayBuffer>();
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
@@ -489,7 +498,9 @@ function Preview({
       .catch((cause: unknown) => {
         if (!controller.signal.aborted)
           setError(
-            cause instanceof Error ? cause.message : "Could not open file.",
+            cause instanceof Error
+              ? cause.message
+              : getTranslator("artifacts.workspace")("openFailed"),
           );
       });
     return () => {
@@ -511,22 +522,23 @@ function Preview({
             setAttempt((x) => x + 1);
           }}
         >
-          Retry
+          {tc("retry")}
         </Button>
       </div>
     );
   return bytes ? (
     <ArtifactViewer artifact={artifact} bytes={bytes} onSave={onSave} />
   ) : (
-    <Loading label="Loading file…" />
+    <Loading label={t("loadingFile")} />
   );
 }
 
 function CloseButton({ onClose }: { onClose: () => void }) {
+  const t = useTranslations("artifacts.workspace");
   return (
     <button
       type="button"
-      aria-label="Close artifact viewer"
+      aria-label={t("closeViewer")}
       onClick={onClose}
       className="flex size-8 flex-none items-center justify-center rounded-lg text-subtle hover:bg-hover"
     >
@@ -544,10 +556,11 @@ function FileList({
   onOpen: (entry: Entry) => void;
   onClose: () => void;
 }) {
+  const t = useTranslations("artifacts.workspace");
   return (
     <>
       <header className="flex items-center gap-2.5 border-b border-hairline py-3 pl-5 pr-3">
-        <h2 className="text-[14.5px] font-bold">Artifacts in this thread</h2>
+        <h2 className="text-[14.5px] font-bold">{t("listTitle")}</h2>
         <span className="flex-1 font-mono text-[11px] text-label">
           {entries.length}
         </span>
@@ -589,7 +602,7 @@ function FileList({
       {entries.some((entry) => entry.kind === "file" && entry.item.temporary) && (
         <p className="flex items-center gap-1.5 border-t border-hairline px-5 py-2.5 text-[11.5px] text-label">
           <span className="size-1.5 rounded-full bg-warning" />
-          Files are temporary. Download the ones you want to keep.
+          {t("temporaryNote")}
         </p>
       )}
     </>
@@ -608,6 +621,7 @@ function ResizeHandle({
   width?: number;
   onResize: (width: number) => void;
 }) {
+  const t = useTranslations("artifacts.workspace");
   const resize = (next: number) => {
     const total = container.current?.getBoundingClientRect().width ?? 0;
     onResize(Math.round(Math.min(Math.max(next, MIN_PANEL), total - MIN_CHAT)));
@@ -618,7 +632,7 @@ function ResizeHandle({
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize file panel"
+      aria-label={t("resizePanel")}
       aria-valuenow={Math.round(current())}
       tabIndex={0}
       onPointerDown={(event) => {
@@ -665,6 +679,7 @@ export function ArtifactWorkspace({
   order?: string[];
   children: ReactNode;
 }) {
+  const t = useTranslations("artifacts.workspace");
   const [items, setItems] = useState<Artifact[]>([]);
   const [selected, setSelected] = useState<Artifact>();
   // Mutually exclusive with `selected`: the panel shows a file or an app.
@@ -837,7 +852,9 @@ export function ArtifactWorkspace({
       } catch (cause) {
         if (!controller.signal.aborted)
           setError(
-            cause instanceof Error ? cause.message : "Could not load files.",
+            cause instanceof Error
+              ? cause.message
+              : getTranslator("artifacts.workspace")("loadFailed"),
           );
       } finally {
         fetching = false;
@@ -912,16 +929,16 @@ export function ArtifactWorkspace({
           {browser && (
             <ChatHeaderActions>
               <HeaderTip
-                label="Browser"
+                label={t("browser")}
                 hint={
                   browser.handOver
-                    ? "The agent is waiting for you"
-                    : "The agent's browser for this thread"
+                    ? t("browserWaiting")
+                    : t("browserHint")
                 }
               >
                 <button
                   type="button"
-                  aria-label="Browser"
+                  aria-label={t("browser")}
                   aria-pressed={showingBrowser}
                   onClick={() => {
                     if (showingBrowser) close();
@@ -946,21 +963,21 @@ export function ArtifactWorkspace({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-[30px] rounded-full"
+                  className="h-[30px] whitespace-nowrap rounded-full"
                   onClick={() => {
                     setAttempt((x) => x + 1);
                   }}
                 >
-                  Retry loading artifacts
+                  {t("retryLoading")}
                 </Button>
               ) : (
                 <HeaderTip
-                  label="Artifacts"
-                  hint={`${entries.length} ${entries.length === 1 ? "artifact" : "artifacts"} in this thread`}
+                  label={t("artifacts")}
+                  hint={t("artifactsHint", { count: entries.length })}
                 >
                   <button
                     type="button"
-                    aria-label={`Artifacts (${entries.length})`}
+                    aria-label={t("artifactsCount", { count: entries.length })}
                     aria-pressed={listOpen && !currentKey}
                     onClick={() => {
                       const showing = listOpen && !currentKey;
@@ -987,7 +1004,7 @@ export function ArtifactWorkspace({
         </div>
         {(selected || app || listOpen || showingBrowser || projectPanel) && (
           <aside
-            aria-label="Artifact viewer"
+            aria-label={t("viewer")}
             style={
               { "--panel-w": width ? `${width}px` : "50%" } as CSSProperties
             }
@@ -1037,7 +1054,7 @@ export function ArtifactWorkspace({
                   {listOpen ? (
                     <button
                       type="button"
-                      aria-label="Back to artifacts"
+                      aria-label={t("backToList")}
                       onClick={() => {
                         setSelected(undefined);
                         setOpenAppId(undefined);
@@ -1057,13 +1074,14 @@ export function ArtifactWorkspace({
                       {selected ? meta(selected) : app?.serverName}
                       {listOpen &&
                         position >= 0 &&
-                        ` / ${position + 1} of ${newestFirst.length} artifacts`}
+                        ` / ${t("position", {
+                          position: position + 1,
+                          total: newestFirst.length,
+                        })}`}
                       {selected?.temporary && (
                         <>
                           {" / "}
-                          <span className="text-warning">
-                            temporary: download to keep
-                          </span>
+                          <span className="text-warning">{t("temporary")}</span>
                         </>
                       )}
                     </p>

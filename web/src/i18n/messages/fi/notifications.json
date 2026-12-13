@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Tämä ilmoituslinkki on puutteellinen.",
+		"noWorkspaceAccess": "Sinulla ei ole enää pääsyä tähän työtilaan.",
+		"switchFailed": "Ilmoituksen työtilaan ei voitu vaihtaa.",
+		"errorTitle": "Keskustelua ei voitu avata",
+		"opening": "Avataan keskustelua…"
+	}
+}

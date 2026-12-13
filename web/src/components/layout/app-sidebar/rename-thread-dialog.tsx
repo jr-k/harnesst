@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	Dialog,
@@ -32,6 +33,8 @@ export function RenameThreadDialog({
 	onOpenChange,
 	onRenamed,
 }: RenameThreadDialogProps) {
+	const t = useTranslations("layout.renameThread");
+	const tc = useTranslations("common");
 	const renameThread = useThreadsStore((state) => state.renameThread);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
 	const [title, setTitle] = useState("");
@@ -57,9 +60,7 @@ export function RenameThreadDialog({
 			onOpenChange(false);
 			void refreshTree().catch(() => {});
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be renamed."),
-			);
+			toast.error(getApiErrorMessage(error, t("error")));
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -69,10 +70,8 @@ export function RenameThreadDialog({
 		<Dialog open={thread !== null} onOpenChange={onOpenChange}>
 			<DialogContent className="sm:max-w-[560px]">
 				<DialogHeader>
-					<DialogTitle>Rename conversation</DialogTitle>
-					<DialogDescription>
-						Give this conversation a new title
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 
 				<form
@@ -86,14 +85,14 @@ export function RenameThreadDialog({
 							htmlFor="thread-title"
 							className="text-[13px] font-semibold text-ink dark:text-panel-button"
 						>
-							Title
+							{t("label")}
 						</label>
 						<input
 							id="thread-title"
 							type="text"
 							autoFocus
 							maxLength={255}
-							placeholder="Conversation title"
+							placeholder={t("placeholder")}
 							value={title}
 							onChange={(e) => {
 								setTitle(e.target.value);
@@ -109,10 +108,10 @@ export function RenameThreadDialog({
 								onOpenChange(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton type="submit" disabled={isSubmitting || !title.trim()}>
-							{isSubmitting ? "Saving…" : "Save"}
+							{isSubmitting ? tc("saving") : tc("save")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

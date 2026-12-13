@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Administratör} editor {Redaktör} member {Medlem} other {{role}}}",
+		"owner": "Ägare"
+	},
+	"roleFilters": {
+		"all": "Alla",
+		"admin": "Administratörer",
+		"editor": "Redaktörer",
+		"member": "Medlemmar"
+	},
+	"deleteTeam": {
+		"title": "Vill du ta bort ”{name}”?",
+		"descriptionWithMembers": "{count, plural, one {# medlem tas bort från teamet} other {# medlemmar tas bort från teamet}} och teamets agentkopplingar tas bort.",
+		"description": "Teamets agentkopplingar tas bort. Det går inte att ångra.",
+		"confirm": "Ta bort team"
+	},
+	"removeUser": {
+		"title": "Vill du ta bort {name}?",
+		"titleFallback": "Vill du ta bort den här användaren?",
+		"description": "Användaren förlorar åtkomsten till den här arbetsytan och dess delade resurser.",
+		"confirm": "Ta bort användare",
+		"ariaLabel": "Ta bort {name}"
+	},
+	"disconnectMcp": {
+		"title": "Vill du koppla från MCP-kontona för {name}?",
+		"titleFallback": "Vill du koppla från den här användarens MCP-konton?",
+		"description": "Användarens personliga konton på alla MCP-servrar i den här arbetsytan kopplas från, och de måste anslutas igen innan de kan användas. Delade inloggningsuppgifter och andra användare påverkas inte.",
+		"confirm": "Koppla från konton",
+		"menuItem": "Koppla från MCP-konton",
+		"summaryTitle": "MCP-konton för {name}",
+		"summaryTitleFallback": "Användarens MCP-konton"
+	},
+	"supervise": {
+		"title": "Vill du övervaka som {name}?",
+		"titleFallback": "Vill du övervaka som den här användaren?",
+		"description": "Du agerar med den här användarens behörigheter i {workspace}. En orange banner visas tills du avslutar övervakningen.",
+		"confirm": "Starta övervakning",
+		"inWorkspace": "Övervaka i {workspace}",
+		"asUser": "Övervaka som användare"
+	},
+	"noAccess": "Ingen åtkomst",
+	"permissions": {
+		"allowCreateWorkspaces": "Tillåt {name} att skapa arbetsytor",
+		"allowDeleteConversations": "Tillåt {name} att ta bort konversationer",
+		"allowed": "Tillåtet"
+	},
+	"userFallback": "användare",
+	"userFallbackTitle": "Användare",
+	"teams": {
+		"noTeam": "Inget team",
+		"newTeam": "Nytt team",
+		"empty": "Inga team än. Skapa ett för att gruppera medlemmar.",
+		"noMatch": "Inget team matchar sökningen.",
+		"changeColorOf": "Ändra färg på {name}",
+		"changeColor": "Ändra färg",
+		"viewMembers": "Visa medlemmar",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {medlem} other {medlemmar}}",
+		"agents": "Agenter",
+		"deleteNamed": "Ta bort {name}",
+		"editNameAndColor": "Redigera namn och färg"
+	},
+	"lastPrompt": {
+		"justNow": "Nyss",
+		"never": "Aldrig",
+		"running": "Prompten körs"
+	},
+	"actionsFor": "Åtgärder för {name}",
+	"unnamed": "Namnlös",
+	"you": "Du",
+	"columns": {
+		"email": "E-post",
+		"lastPrompt": "Senaste prompt",
+		"thisMonth": "Den här månaden",
+		"workspaces": "Arbetsytor",
+		"role": "Roll",
+		"createWorkspaces": "Skapa arbetsytor",
+		"deleteConversations": "Ta bort konversationer",
+		"team": "Team"
+	},
+	"viewWorkspaces": "Visa arbetsytor för {name}",
+	"page": {
+		"title": "Användare",
+		"introOwner": "Övervaka användare i hela instansen och granska deras åtkomst till arbetsytor.",
+		"intro": "Hantera vilka som finns i din arbetsyta och vad de kan göra.",
+		"searchTeams": "Sök team…",
+		"searchUsers": "Sök användare…",
+		"inviteUser": "Bjud in användare"
+	},
+	"workspacesDialog": {
+		"title": "Arbetsytor för {name}",
+		"count": "{count, plural, one {# arbetsyta} other {# arbetsytor}}"
+	},
+	"forbidden": {
+		"title": "Otillräcklig behörighet",
+		"message": "Du har inte behörighet att utföra den här åtgärden."
+	},
+	"tabs": {
+		"users": "Användare",
+		"teams": "Team"
+	},
+	"teamFilter": {
+		"active": "Teamfilter: {name}",
+		"label": "Filtrera efter team",
+		"all": "Alla team",
+		"clear": "Rensa filtret {name}",
+		"clearFallback": "Rensa teamfilter"
+	},
+	"empty": {
+		"filtered": "Inga användare matchar dina filter.",
+		"instance": "Inga användare i den här instansen.",
+		"workspace": "Inga medlemmar i den här arbetsytan."
+	},
+	"itemLabel": "{count, plural, one {användare} other {användare}}",
+	"invites": {
+		"title": "Väntande inbjudningar",
+		"invitedBy": "Inbjuden {time} av {name}",
+		"roleInvite": "{role, select, admin {Inbjudan som administratör} editor {Inbjudan som redaktör} member {Inbjudan som medlem} other {Inbjudan som {role}}}",
+		"copied": "Kopierat!",
+		"copyLink": "Kopiera länk",
+		"revoke": "Återkalla"
+	},
+	"teamDialog": {
+		"editTitle": "Redigera team",
+		"newTitle": "Nytt team",
+		"description": "Gruppera medlemmar så att de delar en uppsättning agenter",
+		"namePlaceholder": "t.ex. Marknadsföring",
+		"color": "Färg",
+		"colorOption": "Färg {color}",
+		"customColor": "Anpassad färg",
+		"customTeamColor": "Anpassad teamfärg",
+		"hexColor": "Hexfärg",
+		"create": "Skapa team"
+	},
+	"inviteDialog": {
+		"title": "Bjud in en medlem",
+		"description": "Bjud in någon till en arbetsyta och tilldela eventuellt ett team.",
+		"shareLink": "Dela den här länken med <strong>{email}</strong> för att bjuda in personen till arbetsytan.",
+		"inviteLink": "Inbjudningslänk",
+		"copied": "Kopierat!",
+		"email": "E-post",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "Arbetsyta",
+		"role": "Roll",
+		"team": "Team <optional>(Valfritt)</optional>",
+		"noTeam": "Inget team",
+		"create": "Skapa inbjudan"
+	},
+	"teamAgents": {
+		"title": "Agenter för {team}",
+		"titleFallback": "Agenter för det här teamet",
+		"description": "Medlemmar i det här teamet kan använda de agenter du väljer.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agent} other {# agenter}} tillagda, {removed} borttagna.",
+		"toastAdded": "{count, plural, one {# agent har lagts till} other {# agenter har lagts till}} i {team}.",
+		"toastRemoved": "{count, plural, one {# agent har tagits bort} other {# agenter har tagits bort}} från {team}.",
+		"narrowed": "{count, plural, one {{names} är i dag synlig för hela arbetsytan. När den har lagts till kan bara medlemmar i {team} se den.} other {{names} är i dag synliga för hela arbetsytan. När de har lagts till kan bara medlemmar i {team} se dem.}}",
+		"orphaned": "{count, plural, one {{names} har inget annat team. Vem ska kunna se den framöver?} other {{names} har inget annat team. Vem ska kunna se dem framöver?}}",
+		"fallbacks": {
+			"personal": "Personlig",
+			"personalHint": "Endast ägaren",
+			"workspace": "Arbetsyta",
+			"workspaceHint": "Alla medlemmar"
+		}
+	}
+}

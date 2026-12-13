@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Język",
+		"title": "Język interfejsu",
+		"description": "Menu, przyciski i komunikaty są wyświetlane w tym języku na każdym urządzeniu, na którym się logujesz.",
+		"error": "Nie udało się zapisać języka."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Ogólne",
+			"appearance": "Wygląd",
+			"notifications": "Powiadomienia",
+			"keyboard": "Klawiatura",
+			"computer": "Computer",
+			"profile": "Profil",
+			"security": "Bezpieczeństwo",
+			"connectedAccounts": "Połączone konta",
+			"memories": "Wspomnienia",
+			"threads": "Rozmowy",
+			"tokens": "Tokeny dostępu",
+			"advanced": "Zaawansowane",
+			"about": "Informacje",
+			"models": "Modele",
+			"sandboxes": "Piaskownice",
+			"authentication": "Uwierzytelnianie",
+			"messaging": "Komunikatory",
+			"observability": "Monitorowanie",
+			"branding": "Marka"
+		},
+		"shortLabels": {
+			"appearance": "Motyw",
+			"notifications": "Alerty",
+			"keyboard": "Skróty",
+			"connectedAccounts": "Konta",
+			"tokens": "Tokeny",
+			"authentication": "Logowanie",
+			"observability": "Śledzenie"
+		},
+		"groups": {
+			"account": "Konto",
+			"app": "Aplikacja",
+			"ai": "AI",
+			"access": "Dostęp",
+			"integrations": "Integracje",
+			"workspace": "Obszar roboczy"
+		},
+		"keywords": {
+			"general": "wysyłanie skrót enter agent kroki rozumowanie linki zewnętrzne wprowadzenie",
+			"appearance": "motyw ciemny jasny systemowy",
+			"notifications": "przeglądarka push dźwięk odpowiedź",
+			"keyboard": "skróty klawiszowe",
+			"computer": "zatwierdzanie zezwalaj odmawiaj powłoka polecenia pliki system",
+			"profile": "imię nazwisko email zdjęcie awatar aktywność statystyki tokeny seria",
+			"security": "hasło dwuskładnikowe 2fa uwierzytelniacz kody zapasowe",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude subskrypcja mcp oauth",
+			"memories": "pamięć wspomnienia",
+			"threads": "rozmowy archiwum",
+			"tokens": "api osobisty token dostępu pat programista",
+			"advanced": "zmienne środowiskowe env limit kroków rekurencja limit czasu czas trwania przechowywanie logi debugowanie serwer",
+			"about": "wersja licencja github",
+			"models": "llm dostawca klucz api openai anthropic ollama domyślny szybki",
+			"sandboxes": "wykonywanie kodu daytona opensandbox",
+			"authentication": "google oauth 2fa dwuskładnikowe",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse ślady",
+			"branding": "nazwa logo wygląd plakietka"
+		}
+	},
+	"nav": {
+		"scope": "Zakres ustawień",
+		"personal": "Osobiste",
+		"workspace": "Obszar roboczy",
+		"yourSettings": "Twoje ustawienia",
+		"workspaceSettings": "Ustawienia obszaru roboczego",
+		"workspaceScope": "Dotyczy wszystkich członków tego obszaru roboczego.",
+		"personalScope": "Dotyczy tylko Twojego konta i tej przeglądarki.",
+		"search": "Szukaj w ustawieniach",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"noMatch": "Brak pasujących ustawień."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Skopiuj nowy token teraz, później nie będzie można go już zobaczyć.",
+			"copyFailed": "Nie udało się skopiować. Zaznacz token powyżej i skopiuj go ręcznie.",
+			"copied": "Skopiowano!"
+		},
+		"descriptions": {
+			"keyboard": "Skróty dostępne w całej aplikacji.",
+			"computerDesktop": "Co agenci mogą robić na tym komputerze przez wbudowany serwer Computer: polecenia powłoki i pliki.",
+			"computerWeb": "Co agenci mogą robić na Twoich komputerach połączonych przez aplikację desktopową Harnesst: polecenia powłoki i pliki.",
+			"memories": "Informacje osobiste, które asystenci mogą przywołać w różnych rozmowach.",
+			"threads": "Znajduj rozmowy rozpoczęte przez Ciebie w tym obszarze roboczym i zarządzaj nimi.",
+			"tokens": "Uwierzytelniaj usługi zewnętrzne w API: n8n, endpoint invoke, skrypty. Tokeny działają w Twoim imieniu.",
+			"advanced": "Zmienne środowiskowe, z którymi uruchamia się lokalny serwer. Zmiany zaczną obowiązywać po jego ponownym uruchomieniu.",
+			"models": "Wybierz dostawców i modele dostępne w tym obszarze roboczym oraz model, który odpowiada domyślnie.",
+			"sandboxes": "Środowiska wykonawcze, w których agenci uruchamiają kod.",
+			"authentication": "Metody logowania i wymagania bezpieczeństwa dla tego obszaru roboczego.",
+			"messaging": "Pozwól agentom odpowiadać w Slacku, Telegramie i WhatsAppie.",
+			"observability": "Wysyłaj ślady agentów, koszty i generacje do Langfuse.",
+			"branding": "Nazwa, logo i plakietka powiadomień Androida widoczne dla każdego członka."
+		},
+		"notice": {
+			"addApiKey": "Dodaj poniżej klucz API {provider}, aby koszty rozmów obciążały obszar roboczy.",
+			"connectSubscription": "Połącz poniżej swoją subskrypcję {provider}, aby koszty rozmów obciążały Twój własny plan.",
+			"backToConversation": "Wróć do rozmowy",
+			"dismiss": "Zamknij"
+		},
+		"revoke": {
+			"title": "Unieważnić „{name}”?",
+			"description": "Wszystkie usługi korzystające z tego tokena natychmiast stracą dostęp.",
+			"confirm": "Unieważnij token",
+			"label": "Unieważnij {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Utworzono",
+			"emptyTitle": "Nie masz jeszcze osobistych tokenów dostępu.",
+			"emptyDescription": "Wygeneruj token, aby uwierzytelniać usługi zewnętrzne.",
+			"adminOnly": "Osobistymi tokenami dostępu zarządzają administratorzy obszaru roboczego."
+		},
+		"trail": {
+			"workspace": "obszar roboczy",
+			"settings": "ustawienia"
+		},
+		"forbidden": {
+			"title": "Niewystarczające uprawnienia",
+			"message": "Nie masz uprawnień do wykonania tej czynności."
+		},
+		"apiDocumentation": "Dokumentacja API",
+		"generateToken": "Wygeneruj token",
+		"tabBar": {
+			"workspace": "Sekcje ustawień",
+			"personal": "Sekcje profilu"
+		}
+	},
+	"copyLink": {
+		"label": "Kopiuj {command}"
+	},
+	"createToken": {
+		"title": "Wygeneruj token",
+		"description": "Token działa w Twoim imieniu. Zobaczysz go tylko raz, więc zapisz go w usłudze, która go potrzebuje.",
+		"namePlaceholder": "np. integracja n8n",
+		"submit": "Utwórz token",
+		"error": "Wystąpił błąd"
+	},
+	"general": {
+		"saveChoiceError": "Nie udało się zapisać tego wyboru.",
+		"conversations": {
+			"section": "Rozmowy",
+			"agent": {
+				"title": "Agent dla nowych rozmów",
+				"description": "Agent, z którym otwiera się nowa rozmowa. Jeśli nie ma wcześniejszej rozmowy, używany jest agent domyślny.",
+				"default": "Agent domyślny",
+				"lastUsed": "Ostatnio używany agent"
+			},
+			"sendShortcut": {
+				"title": "Skrót wysyłania",
+				"description": "Wybierz klawisze, które wysyłają wiadomość w tej przeglądarce. Shift+Enter zawsze dodaje nowy wiersz.",
+				"enter": "Enter wysyła",
+				"modEnter": "{mod}Enter wysyła"
+			},
+			"expandSteps": {
+				"title": "Rozwijaj kroki agenta",
+				"description": "Domyślnie otwieraj kroki rozumowania i narzędzi każdej odpowiedzi w tej przeglądarce. Kroki są widoczne, dopóki agent pracuje."
+			},
+			"externalLinks": {
+				"title": "Potwierdzaj otwieranie linków zewnętrznych",
+				"description": "Zwykłe kliknięcie linku w odpowiedzi wyświetla potwierdzenie bezpieczeństwa. {mod}kliknięcie otwiera go od razu w nowej karcie."
+			}
+		},
+		"onboarding": {
+			"section": "Wprowadzenie",
+			"title": "Przewodnik po preferencjach",
+			"description": "Przejdź ponownie przez wybór preferencji. Obecne ustawienia pozostaną bez zmian.",
+			"opening": "Otwieranie…",
+			"viewAgain": "Zobacz ponownie",
+			"resetError": "Nie udało się zresetować wprowadzenia do preferencji."
+		}
+	},
+	"appearance": {
+		"colors": "Kolory",
+		"theme": {
+			"title": "Motyw",
+			"description": "Jasne lub ciemne kolory. Opcja Systemowy stosuje ustawienie urządzenia.",
+			"light": "Jasny",
+			"system": "Systemowy",
+			"dark": "Ciemny"
+		},
+		"workspace": "Obszar roboczy",
+		"branding": {
+			"title": "Marka",
+			"description": "Nazwa i logo widoczne dla każdego członka, obecnie {appName}.",
+			"edit": "Edytuj markę"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Sprawdzanie stanu powiadomień…",
+			"unsupported": "Ta przeglądarka nie obsługuje powiadomień Web Push.",
+			"notConfigured": "Powiadomienia przeglądarki nie są skonfigurowane w tym wdrożeniu.",
+			"denied": "Uprawnienie jest zablokowane. Zezwól na powiadomienia w ustawieniach witryny w przeglądarce i spróbuj ponownie.",
+			"disabled": "Otrzymuj powiadomienie systemowe, gdy odpowiedź jest gotowa, nawet gdy ta karta działa w tle.",
+			"enabled": "Powiadomienia systemowe są włączone w tej przeglądarce.",
+			"error": "Nie udało się sprawdzić stanu powiadomień."
+		},
+		"about": {
+			"title": "O czym otrzymujesz powiadomienia",
+			"descriptionDesktop": "Wybierz, kiedy {appName} ma Cię powiadamiać, gdy korzystasz z innej aplikacji.",
+			"descriptionWeb": "Wybierz, kiedy {appName} ma Cię powiadamiać poza aktywną kartą."
+		},
+		"newConversations": {
+			"title": "Domyślnie powiadamiaj o nowych rozmowach",
+			"description": "Każda rozmowa zaczyna z tym ustawieniem, a potem ma własny przełącznik w nagłówku. Rozmowy już rozpoczęte zachowują swoje ustawienie."
+		},
+		"thisApp": "Ta aplikacja",
+		"thisBrowser": "Ta przeglądarka",
+		"system": "Powiadomienia systemowe",
+		"desktopDescription": "{appName} wyświetla je, gdy aplikacja jest otwarta, także w tle. Jeśli się nie pojawiają, zezwól na powiadomienia dla {appName} w ustawieniach systemu.",
+		"sounds": {
+			"section": "Dźwięki",
+			"title": "Odtwarzaj dźwięk, gdy odpowiedź jest gotowa",
+			"description": "Krótki dźwięk, gdy agent skończy odpowiadać. Zapisywane w tej przeglądarce."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Nie udało się zapisać tego wyboru.",
+		"approvals": {
+			"section": "Zatwierdzenia",
+			"title": "Zezwalaj na wszystkie działania Computer",
+			"descriptionDesktop": "Agenci uruchamiają polecenia powłoki i zmieniają pliki na tym komputerze bez pytania. Odczyt plików i folderów nigdy nie wymaga zgody.",
+			"descriptionWeb": "Agenci uruchamiają polecenia powłoki i zmieniają pliki na Twoich komputerach bez pytania. Odczyt plików i folderów nigdy nie wymaga zgody."
+		},
+		"computers": {
+			"section": "Komputery",
+			"description": "Otwórz ten serwer w aplikacji desktopowej Harnesst, a Twoi agenci będą mogli uruchamiać polecenia i pracować na plikach na tym komputerze, dopóki aplikacja jest otwarta.",
+			"turnedOff": "Administrator wyłączył połączone komputery w tym obszarze roboczym, więc jego agenci nie mogą z nich korzystać.",
+			"loading": "Wczytywanie Twoich komputerów…",
+			"emptyTitle": "Brak połączonych komputerów",
+			"emptyDescription": "Zainstaluj aplikację desktopową Harnesst, wybierz Połącz z serwerem i wpisz adres tego serwera.",
+			"getApp": "Pobierz aplikację",
+			"online": "Online",
+			"offline": "Offline",
+			"lastSeen": "Ostatnio widziany {date}",
+			"sudoTitle": "Dostęp administratora na {name}",
+			"loadError": "Nie udało się wczytać Twoich komputerów.",
+			"removeError": "Nie udało się usunąć tego komputera."
+		},
+		"sudo": {
+			"title": "Dostęp administratora",
+			"password": "Hasło sesji dla sudo",
+			"unsupported": "Niedostępne w tym systemie. Windows prosi o zgodę administratora we własnym oknie dialogowym.",
+			"savedHere": "Zapisane, więc zatwierdzenie polecenia sudo nie wymaga już jego podawania. Jest przechowywane w postaci zaszyfrowanej na tym komputerze i ukryte w wynikach poleceń.",
+			"savedOn": "Zapisane, więc zatwierdzenie polecenia sudo nie wymaga już jego podawania. Jest przechowywane w postaci zaszyfrowanej na {computer} i ukryte w wynikach poleceń.",
+			"notSavedHere": "Bez niego każde polecenie sudo prosi o hasło przy zatwierdzaniu. Przed zapisaniem jest sprawdzane przez sudo, a potem przechowywane w postaci zaszyfrowanej na tym komputerze.",
+			"notSavedOn": "Bez niego każde polecenie sudo prosi o hasło przy zatwierdzaniu. Przed zapisaniem jest sprawdzane przez sudo, a potem przechowywane w postaci zaszyfrowanej na {computer}.",
+			"addPassword": "Dodaj hasło",
+			"placeholder": "Hasło sesji komputera",
+			"checking": "Sprawdzanie…",
+			"loadError": "Nie udało się wczytać tego ustawienia.",
+			"saveChoiceError": "Nie udało się zapisać tego wyboru.",
+			"saveError": "Nie udało się zapisać hasła.",
+			"autoApprove": {
+				"title": "Używaj sudo bez pytania",
+				"descriptionSaved": "Polecenia są uruchamiane jako administrator z zapisanym hasłem, bez proszenia Cię o zatwierdzenie.",
+				"descriptionNotSaved": "Najpierw zapisz hasło sesji. Do tego czasu każde polecenie sudo wymaga Twojego zatwierdzenia."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Przejdź do",
+			"description": "Przytrzymaj chwilę {mod}, aby zobaczyć te numery na lewym pasku."
+		},
+		"window": {
+			"section": "Okno",
+			"toggleSidebar": "Pokaż lub ukryj pasek boczny"
+		},
+		"composer": {
+			"section": "Edytor wiadomości",
+			"send": "Wyślij wiadomość",
+			"sendDescription": "Zmień to w sekcji Ogólne.",
+			"newLine": "Dodaj nowy wiersz"
+		},
+		"lists": {
+			"section": "Listy i edytory",
+			"search": "Przeszukaj bieżącą listę",
+			"saveFile": "Zapisz plik projektu"
+		}
+	},
+	"about": {
+		"versions": "Wersje {appName}",
+		"webApp": {
+			"title": "Aplikacja internetowa",
+			"description": "Interfejs, którego teraz używasz."
+		},
+		"server": {
+			"title": "Serwer",
+			"description": "Backend, z którym połączona jest ta aplikacja.",
+			"unavailable": "Niedostępny"
+		},
+		"openSource": {
+			"section": "Open source",
+			"sourceCode": "Kod źródłowy",
+			"description": "Harnesst to otwartoźródłowy klient internetowy dla asystentów AI opartych na MCP.",
+			"license": "Licencja"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Zaktualizuj Harnesst, aby zmieniać te ustawienia tutaj.",
+		"saveError": "Harnesst nie mógł zapisać tych ustawień.",
+		"restartError": "Harnesst nie mógł ponownie uruchomić lokalnego serwera.",
+		"banner": {
+			"unsaved": "Niezapisane zmiany",
+			"unsavedDescription": "Zapisane ustawienia zaczną obowiązywać przy następnym uruchomieniu lokalnego serwera.",
+			"restartTitle": "Uruchom ponownie lokalny serwer, aby zastosować zmiany",
+			"restartDescription": "Trwające rozmowy zostaną przerwane. Aplikacja otworzy się ponownie na tej stronie.",
+			"notSaved": "Nie zapisano",
+			"discard": "Odrzuć",
+			"restart": "Uruchom ponownie teraz",
+			"restarting": "Ponowne uruchamianie…"
+		},
+		"sections": {
+			"agents": "Agenci",
+			"runs": "Uruchomienia",
+			"triggers": "Wyzwalacze",
+			"diagnostics": "Diagnostyka"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Limit kroków",
+				"description": "Liczba kroków, które agent może wykonać w jednej turze, z czego mniej więcej połowa to wywołania narzędzi. Po jej przekroczeniu agent zatrzymuje się i prosi o kontynuację."
+			},
+			"maxDuration": {
+				"title": "Maksymalny czas uruchomienia",
+				"description": "Uruchomienie, które trwa dłużej, zostaje zatrzymane. 0 oznacza brak limitu."
+			},
+			"runHistory": {
+				"title": "Historia uruchomień",
+				"description": "Jak długo przechowywane są zakończone uruchomienia."
+			},
+			"checkInterval": {
+				"title": "Interwał sprawdzania",
+				"description": "Jak często sprawdzane są zaplanowane wyzwalacze: wyzwalacz może uruchomić się z takim opóźnieniem."
+			},
+			"logLevel": {
+				"title": "Poziom logów serwera",
+				"description": "Ile informacji lokalny serwer zapisuje w backend.log."
+			}
+		},
+		"units": {
+			"steps": "kroków",
+			"seconds": "s",
+			"days": "dni"
+		},
+		"defaultOption": "Domyślnie ({value})",
+		"errors": {
+			"oneOf": "Jedna z wartości: {options}.",
+			"wholeNumber": "Wpisz liczbę całkowitą.",
+			"atLeast": "Co najmniej {min}.",
+			"nameVariable": "Nazwij zmienną.",
+			"keyPattern": "Tylko wielkie litery, cyfry i podkreślenia.",
+			"knownKey": "Ustaw ją w odpowiedniej sekcji powyżej.",
+			"duplicate": "Podano dwukrotnie."
+		},
+		"other": {
+			"title": "Inne zmienne",
+			"description": "Dowolne inne ustawienie, które serwer odczytuje ze swojego środowiska. Puste wartości są ignorowane.",
+			"add": "Dodaj zmienną",
+			"empty": "Brak innych zmiennych.",
+			"namePlaceholder": "NAZWA",
+			"nameLabel": "Nazwa zmiennej",
+			"valuePlaceholder": "wartość",
+			"valueOf": "Wartość {name}",
+			"valueOfVariable": "Wartość zmiennej",
+			"remove": "Usuń {name}",
+			"removeVariable": "Usuń zmienną"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Nie połączono",
+		"connected": "Połączono",
+		"connectedAs": "Połączono jako {email}",
+		"plan": "Plan {plan}",
+		"connect": "Połącz",
+		"starting": "Uruchamianie…",
+		"connecting": "Łączenie…",
+		"disconnect": "Rozłącz",
+		"disconnectChatgpt": {
+			"title": "Odłączyć subskrypcję ChatGPT?",
+			"description": "Twoje rozmowy i wyzwalacze znów będą korzystać z klucza API OpenAI obszaru roboczego. Jeśli obszar roboczy go nie ma, modele OpenAI przestaną być dla Ciebie dostępne."
+		},
+		"disconnectClaude": {
+			"title": "Odłączyć subskrypcję Claude?",
+			"description": "Twoje rozmowy i wyzwalacze znów będą korzystać z klucza API Anthropic obszaru roboczego. Jeśli obszar roboczy go nie ma, modele Claude przestaną być dla Ciebie dostępne."
+		},
+		"chatgptInstructions": "Otwórz stronę logowania OpenAI, zaloguj się na konto ChatGPT i wpisz <code>{userCode}</code>. Kod wygasa o {time}.",
+		"openSignIn": "Otwórz stronę logowania",
+		"waiting": "Oczekiwanie na zatwierdzenie",
+		"claudeInstructions": "Zaloguj się na konto Claude. Po zatwierdzeniu dostępu Anthropic wyświetli kod. Wklej go tutaj. Logowanie wygasa o {time}.",
+		"openAnthropic": "Otwórz Anthropic",
+		"pasteCode": "Wklej kod",
+		"finish": "Dokończ łączenie",
+		"errors": {
+			"load": "Nie udało się wczytać Twoich subskrypcji.",
+			"codeExpired": "Kod logowania wygasł. Zacznij od nowa, aby otrzymać nowy.",
+			"chatgptFailed": "Logowanie do ChatGPT nie powiodło się.",
+			"chatgptStart": "Nie udało się rozpocząć logowania do ChatGPT.",
+			"claudeStart": "Nie udało się rozpocząć logowania do Claude.",
+			"claudeFinish": "Nie udało się dokończyć logowania do Claude.",
+			"disconnect": "Nie udało się odłączyć subskrypcji."
+		}
+	},
+	"overview": {
+		"noneYet": "Jeszcze brak",
+		"heatmap": {
+			"day": "Tokeny: {tokens} / {count, plural, one {{calls} wywołanie modelu} few {{calls} wywołania modelu} many {{calls} wywołań modelu} other {{calls} wywołania modelu}} / {date}",
+			"noActivity": "Brak aktywności: {date}",
+			"less": "Mniej",
+			"more": "Więcej"
+		},
+		"stats": {
+			"tokens": "Tokeny",
+			"overAYear": "W ciągu roku",
+			"recordDay": "Rekordowy dzień",
+			"noActivity": "Brak aktywności",
+			"modelCalls": "Wywołania modeli",
+			"currentStreak": "Obecna seria",
+			"longestStreak": "Najdłuższa seria",
+			"days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+			"since": "Od {date}",
+			"startOne": "Zacznij dzisiaj",
+			"range": "{start} do {end}"
+		},
+		"activity": {
+			"title": "Aktywność",
+			"description": "{count, plural, one {# aktywny dzień} few {# aktywne dni} many {# aktywnych dni} other {# aktywnego dnia}} w ostatnim roku, w tokenach dziennie.",
+			"loadError": "Nie udało się wczytać Twojej aktywności."
+		},
+		"summary": {
+			"title": "Przegląd",
+			"topProvider": "Główny dostawca",
+			"topModel": "Główny model",
+			"mostActiveDay": "Najbardziej aktywny dzień",
+			"spend": "Wydatki"
+		},
+		"agents": {
+			"title": "Najczęściej używani agenci",
+			"empty": "Porozmawiaj z agentem, aby pojawił się tutaj."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Zapisz kody zapasowe",
+			"description": "Każdy kod działa tylko raz. Przechowuj je w bezpiecznym miejscu, zanim zamkniesz ten panel.",
+			"copyAll": "Kopiuj wszystkie",
+			"done": "Kody są zapisane",
+			"fileTitle": "Kody zapasowe {appName}",
+			"fileNote": "Każdego kodu można użyć tylko raz."
+		},
+		"identity": {
+			"title": "Dane osobowe",
+			"description": "Twoje imię i nazwisko oraz awatar są widoczne dla innych członków obszaru roboczego.",
+			"photo": "Zdjęcie profilowe",
+			"firstName": "Imię",
+			"lastName": "Nazwisko",
+			"email": "Email",
+			"save": "Zapisz profil",
+			"updated": "Profil zaktualizowany.",
+			"updateError": "Nie udało się zaktualizować profilu."
+		},
+		"header": {
+			"fallbackName": "Profil",
+			"edit": "Edytuj profil",
+			"roles": {
+				"admin": "Administrator",
+				"editor": "Edytor",
+				"member": "Członek"
+			}
+		},
+		"messaging": {
+			"title": "Tożsamości w komunikatorach",
+			"description": "Zobacz, jak komunikatory Cię identyfikują, gdy piszesz do agenta.",
+			"notLinked": "Nie powiązano",
+			"linkedAs": "Powiązano jako {name}",
+			"slackLinked": "Powiązano w {count, plural, one {# obszarze roboczym Slack} few {# obszarach roboczych Slack} many {# obszarach roboczych Slack} other {# obszaru roboczego Slack}}",
+			"telegramUser": "Użytkownik Telegrama",
+			"whatsAppUser": "Użytkownik WhatsAppa",
+			"link": "Powiąż {provider}",
+			"open": "Otwórz {provider}",
+			"unlink": "Odłącz",
+			"generating": "Generowanie…",
+			"check": "Sprawdź połączenie",
+			"checking": "Sprawdzanie…",
+			"slackInstructions": "Wyślij <code>{command}</code> w wiadomości bezpośredniej do dowolnego bota Slack połączonego z tym obszarem roboczym. Kod wygasa po 10 minutach i można go użyć tylko raz.",
+			"telegramInstructions": "Wyślij <code>{command}</code> w prywatnym czacie z botem. Kod wygasa po 10 minutach i można go użyć tylko raz.",
+			"whatsAppInstructions": "Wyślij <code>{command}</code> na numer WhatsApp agenta. Kod wygasa po 10 minutach i można go użyć tylko raz.",
+			"errors": {
+				"load": "Nie udało się wczytać niektórych połączonych kont.",
+				"code": "Nie udało się utworzyć kodu powiązania {provider}.",
+				"unlink": "Nie udało się odłączyć {provider}."
+			}
+		},
+		"subscriptions": {
+			"title": "Subskrypcje modeli",
+			"description": "Uruchamiaj modele w ramach własnego planu ChatGPT lub Claude zamiast klucza API obszaru roboczego. Korzystają z niego tylko Twoje rozmowy i wyzwalacze.",
+			"turnedOff": "Subskrypcje są wyłączone w tym obszarze roboczym. Połączony plan pozostaje powiązany z Twoim kontem, ale nie jest tu używany."
+		},
+		"mcp": {
+			"title": "Narzędzia",
+			"description": "Zarządzaj osobistymi połączeniami z narzędziami w tym obszarze roboczym.",
+			"rowTitle": "Osobiste połączenia MCP",
+			"rowDescription": "Odłącz swoje konta bez wpływu na innych użytkowników i wspólne dane uwierzytelniające obszaru roboczego.",
+			"disconnectAll": "Odłącz wszystkie",
+			"disconnecting": "Odłączanie…",
+			"error": "Nie udało się odłączyć Twoich kont MCP.",
+			"confirm": {
+				"title": "Odłączyć wszystkie Twoje konta MCP?",
+				"description": "Zostaną odłączone tylko Twoje osobiste konta OAuth w tym obszarze roboczym. Inni użytkownicy, klucze API, konta usług i wspólne integracje pozostaną bez zmian.",
+				"confirm": "Odłącz wszystkie moje konta"
+			}
+		},
+		"password": {
+			"title": "Hasło",
+			"description": "Użyj co najmniej 8 znaków. Konta logujące się tylko przez Google mogą tu ustawić hasło.",
+			"current": "Obecne hasło",
+			"currentPlaceholder": "Zostaw puste, jeśli go nie masz",
+			"new": "Nowe hasło",
+			"confirm": "Potwierdź hasło",
+			"update": "Zmień hasło",
+			"updating": "Zmienianie…",
+			"updated": "Hasło zmienione.",
+			"errors": {
+				"tooShort": "Nowe hasło musi mieć co najmniej 8 znaków.",
+				"mismatch": "Nowe hasła nie są zgodne.",
+				"update": "Nie udało się zmienić hasła."
+			}
+		},
+		"twoFactor": {
+			"title": "Uwierzytelnianie dwuskładnikowe",
+			"description": "Wymagaj kodu z aplikacji uwierzytelniającej przy każdym logowaniu.",
+			"qrAlt": "Kod QR dla aplikacji uwierzytelniającej",
+			"scanTitle": "Zeskanuj ten kod QR",
+			"scanDescription": "Otwórz aplikację uwierzytelniającą, dodaj konto, a następnie wpisz wyświetlony 6-cyfrowy kod.",
+			"manualKey": "Klucz do ręcznej konfiguracji",
+			"code": "Kod uwierzytelniający",
+			"verify": "Zweryfikuj i włącz",
+			"enabled": "Uwierzytelnianie dwuskładnikowe jest włączone",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> kod zapasowy} few {<number>#</number> kody zapasowe} many {<number>#</number> kodów zapasowych} other {<number>#</number> kodu zapasowego}}",
+			"passwordPlaceholder": "Jeśli Twoje konto je ma",
+			"totpOrBackup": "Kod TOTP lub zapasowy",
+			"regenerate": "Wygeneruj nowe kody zapasowe",
+			"required": "Wymagane przez Twój obszar roboczy",
+			"disable": "Wyłącz 2FA",
+			"apps": "Użyj dowolnej aplikacji zgodnej z TOTP, np. 1Password, Google Authenticator, Authy lub Microsoft Authenticator.",
+			"setup": "Skonfiguruj aplikację uwierzytelniającą",
+			"errors": {
+				"start": "Nie udało się rozpocząć konfiguracji uwierzytelniania dwuskładnikowego.",
+				"invalidCode": "Kod uwierzytelniający jest nieprawidłowy.",
+				"disable": "Nie udało się wyłączyć uwierzytelniania dwuskładnikowego.",
+				"regenerate": "Nie udało się wygenerować nowych kodów zapasowych."
+			}
+		},
+		"sections": {
+			"security": "Zarządzaj hasłem i uwierzytelnianiem dwuskładnikowym.",
+			"connectedAccounts": "Zarządzaj tożsamościami w komunikatorach, subskrypcjami modeli i osobistymi połączeniami MCP.",
+			"connectedAccountsDesktop": "Zarządzaj subskrypcjami modeli i osobistymi połączeniami MCP."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Nowe wspomnienie",
+			"editTitle": "Edytuj wspomnienie",
+			"description": "Krótka, trwała informacja, z której asystenci mogą skorzystać, gdy będzie przydatna.",
+			"category": "Kategoria",
+			"title": "Tytuł",
+			"titlePlaceholder": "Adres domowy",
+			"content": "Informacja",
+			"contentPlaceholder": "ul. Galileusza 7, Villeurbanne"
+		},
+		"autoCapture": {
+			"title": "Automatyczne zapamiętywanie",
+			"description": "Pozwól rozmowom zapamiętywać informacje o Tobie. Treści przypominające hasła, sekrety uwierzytelniania lub numery kart płatniczych są odrzucane.",
+			"label": "Zezwalaj na automatyczne zapamiętywanie"
+		},
+		"accountWide": "Wspomnienia obowiązują w całym koncie i zawsze można je tu edytować.",
+		"count": "{count, plural, one {# wspomnienie} few {# wspomnienia} many {# wspomnień} other {# wspomnienia}}",
+		"search": "Przeszukaj wspomnienia",
+		"searchPlaceholder": "Przeszukaj wspomnienia…",
+		"collapseAll": "Zwiń wszystko",
+		"expandAll": "Rozwiń wszystko",
+		"addCategory": "Kategoria",
+		"addMemory": "Wspomnienie",
+		"addFirst": "Dodaj pierwsze wspomnienie",
+		"moveUp": "Przenieś w górę",
+		"moveDown": "Przenieś w dół",
+		"updated": "Zaktualizowano {date}",
+		"source": {
+			"conversation": "Rozmowa",
+			"manual": "Ręcznie"
+		},
+		"empty": {
+			"none": "Brak zapisanych wspomnień",
+			"noneDescription": "Najpierw utwórz kategorię, a potem dodaj informacje, które chcesz później przywołać.",
+			"noResults": "Nie znaleziono wspomnień",
+			"noResultsDescription": "Spróbuj innego wyszukiwanego hasła."
+		},
+		"category": {
+			"newTitle": "Nowa kategoria",
+			"renameTitle": "Zmień nazwę kategorii",
+			"description": "Grupuj informacje według tematu: dom, praca, preferencje, osoby…",
+			"nameLabel": "Nazwa kategorii",
+			"namePlaceholder": "Dom"
+		},
+		"deleteCategory": {
+			"title": "Usunąć „{name}”?",
+			"description": "Ta kategoria i {count, plural, one {# wspomnienie w niej} few {# wspomnienia w niej} many {# wspomnień w niej} other {# wspomnienia w niej}} zostaną trwale usunięte.",
+			"emptyDescription": "Ta pusta kategoria zostanie trwale usunięta.",
+			"confirm": "Usuń kategorię"
+		},
+		"deleteMemory": {
+			"title": "Usunąć „{name}”?",
+			"description": "To wspomnienie nie będzie już dostępne w Twoich rozmowach.",
+			"confirm": "Usuń wspomnienie"
+		},
+		"errors": {
+			"load": "Nie udało się teraz w pełni wczytać Twoich wspomnień.",
+			"saveCategory": "Nie udało się zapisać kategorii.",
+			"saveMemory": "Nie udało się zapisać wspomnienia.",
+			"deleteCategory": "Nie udało się usunąć kategorii.",
+			"deleteMemory": "Nie udało się usunąć wspomnienia.",
+			"reorder": "Nie udało się zapisać kolejności kategorii.",
+			"preference": "Nie udało się zapisać preferencji."
+		}
+	},
+	"threads": {
+		"untitled": "Rozmowa bez tytułu",
+		"archivedAgent": "Zarchiwizowany agent",
+		"unknownAgent": "Nieznany agent",
+		"selectAll": "Zaznacz wszystko",
+		"selectAllLabel": "Zaznacz wszystkie rozmowy",
+		"select": "Zaznacz {name}",
+		"columns": {
+			"conversation": "Rozmowa",
+			"source": "Źródło",
+			"created": "Utworzono",
+			"complete": "Zakończona",
+			"read": "Przeczytana"
+		},
+		"markRead": "Oznacz jako przeczytane",
+		"markUnread": "Oznacz jako nieprzeczytane",
+		"markReadLabel": "Oznacz rozmowę jako przeczytaną",
+		"markUnreadLabel": "Oznacz rozmowę jako nieprzeczytaną",
+		"filtersTitle": "Filtry",
+		"filtersCount": "Filtry ({count})",
+		"searchPlaceholder": "Szukaj rozmów lub agentów…",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"from": "Od",
+		"to": "Do",
+		"filters": {
+			"read": {
+				"ariaLabel": "Stan przeczytania",
+				"search": "Szukaj stanów przeczytania…",
+				"all": {
+					"label": "Wszystkie stany przeczytania",
+					"description": "Przeczytane i nieprzeczytane rozmowy",
+					"keywords": "dowolne mieszane"
+				},
+				"unread": {
+					"label": "Nieprzeczytane",
+					"description": "Wymagają Twojej uwagi",
+					"keywords": "nowe niewidziane"
+				},
+				"read": {
+					"label": "Przeczytane",
+					"description": "Już widziane",
+					"keywords": "widziane otwarte"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Stan zakończenia",
+				"search": "Szukaj stanów zakończenia…",
+				"all": {
+					"label": "Wszystkie stany zakończenia",
+					"description": "Otwarte i zakończone rozmowy",
+					"keywords": "dowolne mieszane"
+				},
+				"uncompleted": {
+					"label": "Niezakończone",
+					"description": "Nadal aktywne",
+					"keywords": "otwarte aktywne"
+				},
+				"completed": {
+					"label": "Zakończone",
+					"description": "Zakończone rozmowy",
+					"keywords": "gotowe zamknięte"
+				}
+			},
+			"source": {
+				"ariaLabel": "Źródło rozmowy",
+				"search": "Szukaj źródeł…",
+				"all": {
+					"label": "Wszystkie źródła",
+					"description": "Każdy kanał rozmów",
+					"keywords": "dowolne mieszane"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Rozmowy rozpoczęte w Harnesst"
+				},
+				"channel": "Rozmowy: {channel}",
+				"api": {
+					"description": "Rozmowy programowe"
+				},
+				"trigger": {
+					"label": "Wyzwalacz",
+					"description": "Zaplanowane rozmowy"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Opcje zbiorcze",
+			"optionsLabel": "Opcje zbiorcze dla {count, plural, one {# zaznaczonej rozmowy} few {# zaznaczonych rozmów} many {# zaznaczonych rozmów} other {# zaznaczonej rozmowy}}",
+			"deleteTitle": "Usunąć zaznaczone rozmowy?",
+			"deleteDescription": "Ich wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+			"agentNote": "Agent: {name}"
+		},
+		"empty": {
+			"filtered": "Żadna rozmowa nie pasuje do tych filtrów.",
+			"none": "Brak rozmów."
+		},
+		"itemLabel": "{count, plural, one {rozmowa} few {rozmowy} many {rozmów} other {rozmowy}}",
+		"errors": {
+			"load": "Nie udało się wczytać rozmów.",
+			"update": "Nie udało się zaktualizować rozmowy.",
+			"delete": "Usuwanie nie powiodło się."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Dodaj piaskownicę",
+		"editTitle": "Edytuj piaskownicę",
+		"addDescription": "Zarejestruj środowisko wykonawcze, w którym agenci mogą uruchamiać kod.",
+		"editDescription": "Zmień miejsce działania tej piaskownicy. Agenci uwzględnią zmianę przy następnym uruchomieniu.",
+		"provider": "Dostawca",
+		"icon": "Ikona piaskownicy",
+		"namePlaceholder": "np. Laboratorium danych",
+		"descriptionLabel": "Opis (opcjonalnie)",
+		"descriptionPlaceholder": "Do czego służy ta piaskownica",
+		"urlLabels": {
+			"domain": "Domena",
+			"gatewayUrl": "URL bramy",
+			"apiUrl": "URL API"
+		},
+		"secretLabels": {
+			"apiKey": "Klucz API",
+			"gatewaySecret": "Sekret bramy"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, zostaw puste, aby zachować",
+			"saved": "Zapisano, zostaw puste, aby zachować",
+			"required": "Wymagane"
+		},
+		"fields": {
+			"defaultPackages": "Domyślne pakiety",
+			"timeout": "Limit czasu (sekundy)",
+			"defaultImage": "Domyślny obraz",
+			"volumeMounts": "Montowane woluminy (opcjonalnie)",
+			"useServerProxy": "Użyj proxy serwera",
+			"gcsBucket": "Zasobnik GCS (opcjonalnie)",
+			"snapshotPrefix": "Prefiks migawki",
+			"allowEgress": "Zezwalaj na ruch wychodzący",
+			"region": "Region",
+			"snapshot": "Migawka (opcjonalnie)",
+			"autoStop": "Autozatrzymanie (min)"
+		},
+		"test": {
+			"button": "Testuj połączenie",
+			"testing": "Testowanie…",
+			"success": "Połączenie udane.",
+			"unreachable": "Nie udało się połączyć z dostawcą piaskownicy.",
+			"failed": "Nie udało się przetestować połączenia z piaskownicą."
+		},
+		"imageWarning": "Zapisano {name}, ale nie udało się zaktualizować obrazu.",
+		"errors": {
+			"generic": "Coś poszło nie tak. Spróbuj ponownie."
+		}
+	},
+	"sandboxes": {
+		"title": "Środowiska wykonawcze",
+		"description": "Zarejestruj maszyny wirtualne OpenSandbox, bramy Cloud Run lub obszary robocze Daytona, a potem przypisz jedno z nich do agenta, aby mógł uruchamiać kod.",
+		"add": "Dodaj piaskownicę",
+		"loadError": "Nie udało się wczytać piaskownic.",
+		"empty": "Brak piaskownic. Dodaj jedną, aby agenci mogli wykonywać kod.",
+		"edit": "Edytuj piaskownicę",
+		"editLabel": "Edytuj {name}",
+		"delete": {
+			"title": "Usunąć „{name}”?",
+			"description": "Ta konfiguracja piaskownicy zostanie trwale usunięta z obszaru roboczego.",
+			"confirm": "Usuń piaskownicę",
+			"label": "Usuń {name}",
+			"error": "Nie udało się usunąć piaskownicy."
+		},
+		"inUse": {
+			"resource": "Piaskownica",
+			"consequence": "wykonywanie kodu"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Wygląd zapisany.",
+		"saveError": "Nie udało się zapisać wyglądu instancji.",
+		"preview": "Podgląd",
+		"identity": "Tożsamość",
+		"appName": "Nazwa aplikacji",
+		"appNameDescription": "Tytuł strony i nazwa na pasku bocznym. Zostaw puste, aby użyć {name}.",
+		"logo": "Logo aplikacji",
+		"badge": "Plakietka powiadomień Androida",
+		"badgeHint": "JPEG, PNG lub WebP. Ikona zostanie przekształcona w białą sylwetkę 96×96."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Ustawienia uwierzytelniania zapisane.",
+			"googleEnabled": "Uwierzytelnianie Google włączone.",
+			"googleDisabled": "Uwierzytelnianie Google wyłączone.",
+			"twoFactorRequired": "Uwierzytelnianie dwuskładnikowe jest teraz wymagane.",
+			"twoFactorNotRequired": "Uwierzytelnianie dwuskładnikowe nie jest już wymagane.",
+			"removed": "Dane uwierzytelniające Google OAuth usunięte."
+		},
+		"errors": {
+			"save": "Nie udało się zapisać ustawień uwierzytelniania.",
+			"update": "Nie udało się zaktualizować ustawień uwierzytelniania.",
+			"twoFactor": "Nie udało się zmienić wymogu uwierzytelniania dwuskładnikowego.",
+			"remove": "Nie udało się usunąć danych uwierzytelniających Google OAuth."
+		},
+		"remove": {
+			"title": "Usunąć dane uwierzytelniające Google OAuth?",
+			"description": "Logowanie przez Google będzie wyłączone do czasu skonfigurowania nowych danych uwierzytelniających.",
+			"confirm": "Usuń dane uwierzytelniające"
+		},
+		"security": "Bezpieczeństwo",
+		"twoFactor": {
+			"title": "Wymagaj uwierzytelniania dwuskładnikowego",
+			"description": "Członkowie bez aplikacji uwierzytelniającej muszą ją skonfigurować, zanim będą mogli korzystać z tego obszaru roboczego.",
+			"label": "Wymuś 2FA dla wszystkich użytkowników"
+		},
+		"methods": {
+			"title": "Metody logowania",
+			"description": "Logowanie hasłem jest zawsze dostępne, chyba że włączono uwierzytelnianie wyłącznie przez Google."
+		},
+		"google": {
+			"configured": "Skonfigurowano, identyfikator klienta kończy się na {last4}",
+			"notConfigured": "Nie skonfigurowano",
+			"label": "Włącz uwierzytelnianie Google",
+			"clientId": "Identyfikator klienta",
+			"clientSecret": "Sekret klienta",
+			"keepCurrent": "Zostaw puste, aby zachować obecny",
+			"redirectUri": "Autoryzowany URI przekierowania"
+		},
+		"exclusive": {
+			"title": "Uwierzytelnianie wyłącznie przez Google",
+			"description": "Wyłącza logowanie hasłem i akceptowanie zaproszeń za pomocą hasła.",
+			"label": "Wymagaj uwierzytelniania wyłącznie przez Google"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Komputery członków",
+		"allow": "Zezwalaj na połączone komputery",
+		"description": "Członkowie, którzy otworzą ten serwer w aplikacji desktopowej Harnesst, mogą pozwolić agentom uruchamiać polecenia i pracować na plikach na własnym komputerze. Każdy członek ma dostęp tylko do swojego.",
+		"error": "Nie udało się zaktualizować tego ustawienia."
+	},
+	"workspaceModelAccess": {
+		"title": "Metody rozliczeń",
+		"description": "Jak można płacić za modele w tym obszarze roboczym. Wyłączenie metody zachowuje jej klucze i połączone plany, po prostu nie są używane.",
+		"error": "Nie udało się zaktualizować metod rozliczeń.",
+		"apiKeys": {
+			"title": "Klucze API obszaru roboczego",
+			"description": "Klucze API dostawców i Ollama, opłacane przez obszar roboczy.",
+			"label": "Zezwalaj na klucze API obszaru roboczego"
+		},
+		"subscriptions": {
+			"title": "Subskrypcje członków",
+			"description": "Każdy członek uruchamia modele w ramach własnego planu Claude lub ChatGPT.",
+			"label": "Zezwalaj na subskrypcje członków"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Kanały dodatkowe",
+		"description": "Włącz każdy kanał dla obszaru roboczego, a potem skonfiguruj jego bota w agencie, do którego należy.",
+		"loadError": "Nie udało się wczytać ustawień {channel}.",
+		"updateError": "Nie udało się zaktualizować ustawień {channel}.",
+		"botsEnabled": "Włączone dla botów poszczególnych agentów",
+		"botsDisabled": "Wyłączone dla wszystkich botów agentów",
+		"numbersEnabled": "Włączone dla numerów telefonów poszczególnych agentów",
+		"numbersDisabled": "Wyłączone dla wszystkich numerów telefonów agentów",
+		"enableSlack": "Włącz powiadomienia Slack",
+		"enableTelegram": "Włącz kanały dodatkowe Telegram",
+		"enableWhatsApp": "Włącz kanały dodatkowe WhatsApp"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Ustawienia monitorowania zapisane.",
+			"enabled": "Monitorowanie włączone.",
+			"disabled": "Monitorowanie wyłączone."
+		},
+		"errors": {
+			"save": "Nie udało się zapisać ustawień monitorowania.",
+			"update": "Nie udało się zaktualizować ustawień monitorowania."
+		},
+		"sendTraces": "Wysyłaj ślady do Langfuse",
+		"configured": "Skonfigurowano, klucz publiczny kończy się na {last4}",
+		"notConfigured": "Nie skonfigurowano",
+		"baseUrl": "Bazowy URL",
+		"publicKey": "Klucz publiczny",
+		"secretKey": "Klucz tajny",
+		"keepCurrent": "Zostaw puste, aby zachować obecny",
+		"timeout": "Limit czasu w sekundach"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, one {# dodany} few {# dodane} many {# dodanych} other {# dodanego}}",
+			"removed": "{count, plural, one {# usunięty} few {# usunięte} many {# usuniętych} other {# usuniętego}}",
+			"noChanges": "brak zmian",
+			"synced": "Katalog zsynchronizowany, {changes} ({count, plural, one {# model} few {# modele} many {# modeli} other {# modelu}}).",
+			"title": "Katalog",
+			"rowTitle": "Katalog modeli",
+			"description": "Pobierz najnowszą listę modeli, cen i możliwości każdego dostawcy.",
+			"syncing": "Synchronizowanie…",
+			"sync": "Synchronizuj katalog"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Tylko subskrypcje członków",
+			"connectedTo": "Połączono z {url}",
+			"endpointMissing": "Endpoint nie jest skonfigurowany",
+			"keyEndingIn": "Klucz API kończący się na {last4}",
+			"keyConfigured": "Klucz API skonfigurowany",
+			"environment": "Klucz ze środowiska wdrożenia",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "Brak klucza API, tylko subskrypcje członków",
+			"noKey": "Brak klucza API"
+		},
+		"status": {
+			"keySaved": "Klucz API {provider} zapisany.",
+			"usesEnvironment": "{provider} używa teraz klucza ze środowiska wdrożenia.",
+			"usesAdc": "{provider} używa teraz Google Application Default Credentials.",
+			"keyRemoved": "Klucz API {provider} usunięty.",
+			"ollamaConnected": "Połączono z Ollama. {discovered, plural, one {Wykryto # model} few {Wykryto # modele} many {Wykryto # modeli} other {Wykryto # modelu}}, {available, plural, one {# obsługuje narzędzia} few {# obsługują narzędzia} many {# obsługuje narzędzia} other {# obsługuje narzędzia}}.",
+			"ollamaRefreshed": "Odświeżono Ollama. {discovered, plural, one {Znaleziono # model} few {Znaleziono # modele} many {Znaleziono # modeli} other {Znaleziono # modelu}}, {available, plural, one {# obsługuje narzędzia} few {# obsługują narzędzia} many {# obsługuje narzędzia} other {# obsługuje narzędzia}}.",
+			"ollamaDisconnected": "Odłączono Ollama.",
+			"syncedNotRefreshed": "{summary} Nie udało się odświeżyć poniższej listy, przeładuj stronę."
+		},
+		"errors": {
+			"syncOnMount": "Synchronizacja katalogu nie powiodła się. Wyświetlany jest dotychczasowy katalog.",
+			"sync": "Synchronizacja katalogu nie powiodła się. Spróbuj ponownie.",
+			"keySave": "Nie udało się zapisać klucza API {provider}.",
+			"keyRemove": "Nie udało się usunąć klucza API {provider}.",
+			"ollamaConnect": "Nie udało się połączyć z Ollama. Sprawdź, czy URL jest osiągalny z backendu.",
+			"ollamaRefresh": "Nie udało się odświeżyć modeli z Ollama.",
+			"ollamaDisconnect": "Nie udało się odłączyć Ollama.",
+			"modelUpdate": "Nie udało się zaktualizować {name}. Spróbuj ponownie.",
+			"defaultUpdate": "Nie udało się zmienić modelu domyślnego. Spróbuj ponownie.",
+			"quickUpdate": "Nie udało się zmienić szybkiego modelu. Spróbuj ponownie."
+		},
+		"defaults": {
+			"title": "Ustawienia domyślne",
+			"description": "Używane zawsze, gdy czat, wyzwalacz lub wiadomość ze Slacka nie wskazuje modelu.",
+			"defaultModel": "Model domyślny",
+			"defaultModelDescription": "Nowe czaty i rozmowy w Slacku zaczynają się od niego.",
+			"automatic": "Automatycznie",
+			"quickModel": "Szybki model",
+			"quickModelDescription": "Wykonuje krótkie kroki pośrednie, np. wybór narzędzi.",
+			"sameAsConversation": "Taki sam jak w rozmowie"
+		},
+		"providers": {
+			"title": "Dostawcy",
+			"description": "Połącz dostawcę, a potem włącz modele, które członkowie mogą wybierać w czatach i wyzwalaczach. Nowe modele z katalogu są domyślnie wyłączone.",
+			"descriptionSubscriptions": "Klucze API są wyłączone w tym obszarze roboczym: włączone modele działają w ramach własnej subskrypcji Claude lub ChatGPT każdego członka. Nowe modele z katalogu są domyślnie wyłączone.",
+			"loadError": "Nie udało się wczytać modeli obszaru roboczego.",
+			"empty": "Brak dostępnych dostawców modeli.",
+			"noModels": "Brak modeli",
+			"enabledCount": "Włączone: {enabled} z {total}"
+		},
+		"subscriptionNote": "Członkowie mogą też uruchamiać włączone modele w ramach własnej subskrypcji {plan}, połączonej w profilu.",
+		"ollama": {
+			"baseUrl": "Bazowy URL Ollama",
+			"connecting": "Łączenie…",
+			"connectAndRefresh": "Połącz i odśwież",
+			"connect": "Połącz",
+			"disconnect": "Odłącz",
+			"hint": "Użyj <mono>localhost:11434</mono>, gdy backend działa na hoście, <mono>host.docker.internal:11434</mono> z Dockera lub dowolnego URL osiągalnego dla backendu."
+		},
+		"key": {
+			"replacePlaceholder": "Nowy klucz API zastępujący obecny",
+			"label": "Klucz API {provider}",
+			"save": "Zapisz klucz",
+			"replace": "Zastąp klucz"
+		},
+		"search": "Szukaj modeli {provider}",
+		"models": {
+			"noMatch": "Żaden model nie pasuje do wyszukiwania.",
+			"empty": "Brak dostępnych modeli dla tego dostawcy.",
+			"notFoundOnOllama": "Nie znaleziono w Ollama",
+			"deprecated": "Nie jest już obsługiwany",
+			"noTools": "Brak obsługi narzędzi",
+			"multimodal": "Multimodalny",
+			"structuredOutput": "Ustrukturyzowane dane wyjściowe",
+			"default": "Domyślny",
+			"quick": "Szybki",
+			"enableLabel": "Włącz {name} ({id})"
+		}
+	}
+}

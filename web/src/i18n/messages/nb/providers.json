@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Laster inn arbeidsområdet",
+		"loading": "Laster inn arbeidsområdet …"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Autorisasjons-URL-en er ugyldig.",
+		"missingSignIn": "Denne serveren mangler den separate påloggingssiden som kreves for manuell OAuth.",
+		"allowPopups": "Tillat popup-vinduer for dette nettstedet og prøv igjen.",
+		"clipboardEmpty": "Utklippstavlen er tom.",
+		"clipboardFailed": "Kunne ikke lese utklippstavlen. Lim inn hele adressen i feltet i stedet.",
+		"pasteAddress": "Lim inn hele adressen fra nettleseren din.",
+		"finishFailed": "Kunne ikke fullføre tilkoblingen. Start autorisasjonen på nytt og prøv igjen.",
+		"connected": "{name} er tilkoblet.",
+		"refreshFailed": "Tilkoblet, men denne siden kunne ikke oppdateres automatisk.",
+		"title": "Koble til {name}",
+		"titleFallback": "Koble til MCP-serveren",
+		"description": "Logg på først, start deretter autorisasjonen og returner omdirigeringsadressen.",
+		"stepsLabel": "Trinn for OAuth-tilkobling",
+		"stepsTitle": "Tilkoblingstrinn",
+		"steps": {
+			"signIn": "Logg på tjenesten",
+			"redirect": "Hent omdirigeringsadressen",
+			"callback": "Lim inn tilbakekallingsadressen"
+		},
+		"signIn": {
+			"title": "Logg på {name}",
+			"titleFallback": "Logg på tjenesten",
+			"body": "Åpne tjenesten og fullfør påloggingen først. Dette trinnet starter ikke OAuth og omdirigerer deg ikke til 127.0.0.1.",
+			"open": "Åpne {name}",
+			"openFallback": "Åpne tjenesten"
+		},
+		"redirect": {
+			"title": "Hent omdirigeringsadressen",
+			"body": "Start autorisasjonen nå. Tjenesten åpnes igjen og omdirigerer nettleseren til 127.0.0.1 etter godkjenning.",
+			"note": "Nettleseren kan melde at den ikke får koblet til. Dette er forventet. Hold den siden åpen så du kan kopiere hele adressen.",
+			"button": "Hent omdirigeringsadresse"
+		},
+		"callback": {
+			"title": "Lim inn tilbakekallingsadressen",
+			"body": "Kopier hele 127.0.0.1-adressen fra nettleserens adresselinje, og lim den inn nedenfor.",
+			"paste": "Lim inn adresse fra utklippstavlen",
+			"label": "Tilbakekallingsadresse",
+			"sensitive": "Tilbakekallingsadressen er sensitiv og midlertidig. Ikke del den."
+		}
+	},
+	"onboarding": {
+		"title": "Tilpass opplevelsen din",
+		"description": "{steps, select, two {To raske valg} other {Tre raske valg}} for å få {appName} til å fungere slik du foretrekker.",
+		"stepsLabel": "Trinn for innstillingene",
+		"skip": "Hopp over for nå",
+		"finish": "Fullfør",
+		"saveFailed": "Kunne ikke lagre fremdriften. Prøv igjen.",
+		"webPush": {
+			"loading": "Kontrollerer varslingsstatusen …",
+			"unsupported": "Denne nettleseren støtter ikke Web Push-varsler.",
+			"notConfigured": "Nettleservarsler er ikke konfigurert for denne installasjonen.",
+			"denied": "Tillatelsen er blokkert. Tillat varsler i nettleserinnstillingene først.",
+			"disabled": "Få et systemvarsel når en agent er ferdig, selv i bakgrunnen.",
+			"enabled": "Systemvarsler er aktivert i denne nettleseren.",
+			"error": "Kunne ikke kontrollere varslingsstatusen."
+		},
+		"notifications": {
+			"title": "Nettleservarsler",
+			"description": "La {appName} si fra når et svar er klart, selv når du jobber i en annen fane eller app.",
+			"settingTitle": "Varsle meg når en agent er ferdig",
+			"settingDescription": "Denne tillatelsen gjelder denne nettleseren og kan endres senere."
+		},
+		"sound": {
+			"title": "Svarlyd",
+			"description": "Bruk en kort lyd som et diskret signal om at det gjeldende svaret er ferdig.",
+			"settingTitle": "Spill av en lyd når et svar er klart",
+			"settingDescription": "Nyttig når et langvarig svar er åpent i bakgrunnen."
+		},
+		"links": {
+			"title": "Eksterne lenker",
+			"description": "Velg om lenker fra assistenten skal be om en sikkerhetsbekreftelse før du forlater appen.",
+			"settingTitle": "Bekreft før eksterne lenker åpnes",
+			"settingDescription": "Ctrl/Cmd+klikk kan fortsatt åpne en lenke direkte i en ny fane."
+		}
+	}
+}

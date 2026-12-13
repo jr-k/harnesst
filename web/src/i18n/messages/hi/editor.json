@@ -1,0 +1,61 @@
+{
+	"agents": "एजेंट",
+	"agentFallback": "एजेंट",
+	"agentCount": "{count, plural, one {# एजेंट} other {# एजेंट}}",
+	"effort": {
+		"label": "रीज़निंग प्रयास",
+		"default": "डिफ़ॉल्ट ({level})",
+		"auto": "ऑटो"
+	},
+	"usedBy": {
+		"title": "इनके द्वारा उपयोग"
+	},
+	"agentPicker": {
+		"title": "एजेंट चुनें",
+		"description": "रन इस एजेंट के टूल के साथ चलते हैं",
+		"search": "एजेंट खोजें...",
+		"empty": "कोई एजेंट नहीं मिला।"
+	},
+	"multiPicker": {
+		"placeholder": "एजेंट चुनें",
+		"search": "एजेंट खोजें",
+		"empty": "कोई एजेंट नहीं मिला",
+		"selected": "{count} चुने गए",
+		"selectMatches": "मेल खाने वाले चुनें",
+		"selectAll": "सभी चुनें"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "आपके चुने हुए एजेंट {name} के टूल का उपयोग कर सकते हैं। आप इसे बाद में हर एजेंट से बदल सकते हैं।",
+		"descriptionSkill": "आपके चुने हुए एजेंट {name} का पालन कर सकते हैं। आप इसे बाद में हर एजेंट से बदल सकते हैं।",
+		"addFailed": "इसे जोड़ा नहीं जा सका।",
+		"added": "{name} को {count, plural, one {# एजेंट} other {# एजेंट}} में जोड़ा गया।",
+		"title": "{name} को एजेंट में जोड़ें?",
+		"notAdded": "{count, plural, one {# एजेंट} other {# एजेंट}} में नहीं जोड़ा गया:",
+		"notNow": "अभी नहीं",
+		"adding": "जोड़ रहे हैं…",
+		"submit": "एजेंट में जोड़ें",
+		"submitCount": "{count, plural, one {# एजेंट में जोड़ें} other {# एजेंट में जोड़ें}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "आपके चुने हुए एजेंट {name} के टूल का उपयोग कर सकते हैं।",
+		"descriptionSkill": "आपके चुने हुए एजेंट {name} का पालन कर सकते हैं।",
+		"updateFailed": "इसे अपडेट नहीं किया जा सका।",
+		"lockedNote": "{count, plural, one {# ऐसे एजेंट} other {# ऐसे एजेंट}} द्वारा भी उपयोग किया जाता है जिन्हें आप कॉन्फ़िगर नहीं कर सकते।",
+		"notUpdated": "{count, plural, one {# एजेंट} other {# एजेंट}} पर अपडेट नहीं हुआ:",
+		"changedAdded": "{name} को {added, plural, one {# एजेंट} other {# एजेंट}} में जोड़ा गया।",
+		"changedRemoved": "{name} को {removed, plural, one {# एजेंट} other {# एजेंट}} से हटाया गया।",
+		"changedBoth": "{name} को {added, plural, one {# एजेंट} other {# एजेंट}} में जोड़ा गया और {removed, plural, one {# एजेंट} other {# एजेंट}} से हटाया गया।",
+		"add": "एजेंट में जोड़ें",
+		"manage": "एजेंट प्रबंधित करें",
+		"title": "{name} का उपयोग करने वाले एजेंट"
+	},
+	"modelPicker": {
+		"placeholder": "मॉडल चुनें",
+		"unavailable": "<name>{model}</name><muted>, उपलब्ध नहीं</muted>",
+		"title": "मॉडल चुनें",
+		"description": "निर्देश चलाने वाला मॉडल चुनें",
+		"search": "मॉडल खोजें...",
+		"currently": "अभी {name}",
+		"empty": "कोई मॉडल नहीं मिला।"
+	}
+}

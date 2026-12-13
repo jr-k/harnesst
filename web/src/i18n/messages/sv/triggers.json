@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "arbetsyta",
+		"triggers": "utlösare",
+		"new": "ny"
+	},
+	"status": {
+		"active": "Aktiv",
+		"paused": "Pausad"
+	},
+	"actions": {
+		"new": "Ny utlösare",
+		"runNow": "Kör nu",
+		"pause": "Pausa",
+		"resume": "Återuppta",
+		"duplicate": "Duplicera"
+	},
+	"tabs": {
+		"frequency": "Frekvens",
+		"webhook": "Webhook",
+		"mcp": "MCP-servrar",
+		"skills": "Färdigheter",
+		"subagents": "Underagenter",
+		"sandbox": "Sandlåda"
+	},
+	"options": {
+		"pushNotifications": "Push-aviseringar",
+		"runOnce": "Kör en gång",
+		"autoComplete": "Slutför automatiskt"
+	},
+	"deleteDialog": {
+		"title": "Vill du ta bort den här utlösaren?",
+		"description": "Dess konfiguration tas bort permanent. Befintlig körningshistorik påverkas inte.",
+		"confirm": "Ta bort utlösare"
+	},
+	"errors": {
+		"update": "Utlösaren kunde inte uppdateras.",
+		"run": "Utlösaren kunde inte köras.",
+		"delete": "Utlösaren kunde inte tas bort.",
+		"updateRetry": "Utlösaren kunde inte uppdateras. Försök igen.",
+		"runRetry": "Utlösaren kunde inte köras. Försök igen.",
+		"deleteRetry": "Utlösaren kunde inte tas bort. Försök igen."
+	},
+	"selectTrigger": "Välj {name}",
+	"unknownAgent": "Okänd agent",
+	"modelUnavailable": "Modellen är inte tillgänglig",
+	"page": {
+		"title": "Utlösare",
+		"intro": "Kör agenter automatiskt enligt ett schema eller från en extern webhook.",
+		"searchPlaceholder": "Sök utlösare…"
+	},
+	"new": {
+		"heading": "Hur ska den starta?",
+		"intro": "Välj den händelse som startar agenten. Utlösartypen kan inte ändras efter att den har skapats.",
+		"schedule": {
+			"title": "Schema",
+			"description": "Kör en agent automatiskt enligt ett återkommande kalenderschema."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Exponera en unik URL och kör en agent varje gång den tar emot en POST."
+		}
+	},
+	"editor": {
+		"create": "Skapa utlösare",
+		"saveError": "Utlösaren kunde inte sparas.",
+		"discard": {
+			"title": "Vill du ignorera osparade ändringar?",
+			"description": "Dina ändringar av utlösaren går förlorade och kan inte återställas.",
+			"confirm": "Ignorera ändringar"
+		},
+		"name": {
+			"label": "Utlösarens namn",
+			"placeholder": "Vad gör den här utlösaren?"
+		},
+		"project": {
+			"label": "Projekt",
+			"placeholder": "Sök projekt",
+			"none": "Inget projekt",
+			"inherited": "Åtkomsten ärvs från {project}.",
+			"inheritedManage": "Åtkomsten ärvs från {project}. Om du ändrar den här delas hela projektet."
+		},
+		"folder": {
+			"label": "Mapp",
+			"placeholder": "Sök mappar",
+			"root": "Projektets rot"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Meddela utlösarens ägare när en körning är klar, misslyckas eller kräver svar.",
+		"runOnceWebhookDescription": "Pausa den här utlösaren efter dess första webhook-anrop, för en engångsåtgärd. Körningen och historiken behålls, och du kan återuppta den senare.",
+		"runOnceScheduleDescription": "Pausa den här utlösaren så snart den utlöses, för en engångspåminnelse. Körningen och historiken behålls, och du kan återuppta den senare.",
+		"autoCompleteDescription": "Markera varje körnings konversation som slutförd så snart den lyckas. Misslyckade körningar och körningar som väntar på ett godkännande förblir öppna.",
+		"instructions": {
+			"label": "Instruktioner",
+			"placeholder": "Meddelandet som skickas till agenten vid varje körning…"
+		},
+		"webhook": {
+			"title": "En unik URL genereras",
+			"description": "Varje POST startar en ny konversation. Du kan kopiera endpointen när utlösaren har skapats.",
+			"overrides": "Valfria åsidosättningar i POST",
+			"fallback": "Utelämnade värden faller tillbaka på den här utlösarens konfiguration."
+		}
+	},
+	"detail": {
+		"starting": "Startar…",
+		"copyError": "Webhook-URL:en kunde inte kopieras.",
+		"ranOnce": "Körd en gång, nu pausad",
+		"listeningOnce": "Lyssnar efter en POST-begäran",
+		"listening": "Lyssnar efter POST-begäranden",
+		"webhookDisabled": "Webhook inaktiverad",
+		"runsOnceAt": "Körs en gång <mono>{when}</mono>",
+		"nextRunAt": "Nästa körning <mono>{when}</mono>",
+		"nextRunPending": "Nästa körning väntar",
+		"noScheduledRuns": "Inga schemalagda körningar",
+		"modelUnavailable": "Modellen som den här utlösaren använder ({model}) är inte längre tillgänglig i den här arbetsytan, så utlösaren kan inte köras. Välj en annan modell under Redigera eller be en administratör för arbetsytan att aktivera den igen.",
+		"noModel": "Det finns ingen tillgänglig modell i den här arbetsytan, så den här utlösaren kan inte köras. Be en administratör för arbetsytan att aktivera en.",
+		"agent": "Agent",
+		"settings": "Inställningar",
+		"instructions": "Instruktioner",
+		"runHistory": "Körningshistorik",
+		"runHistoryHint": "Senaste 30 dagarna",
+		"webhook": {
+			"addParam": "Lägg till <code>{param}</code> i länken",
+			"waitOn": "Anrop till den här länken förblir öppna tills körningen är klar och returnerar agentens svar. Bara den kopierade länken ändras, inte utlösaren.",
+			"waitOff": "Anrop till den här länken returneras direkt medan körningen fortsätter i bakgrunden. Bara den kopierade länken ändras, inte utlösaren.",
+			"appendOn": "Instruktioner som skickas i begäran läggs till efter den här utlösarens instruktioner. Bara den kopierade länken ändras, inte utlösaren.",
+			"appendOff": "Instruktioner som skickas i begäran ersätter den här utlösarens instruktioner. Bara den kopierade länken ändras, inte utlösaren.",
+			"payload": "Skicka JSON med valfria <code>agent_id</code>, <code>model_id</code> och <code>instructions</code>. Utelämnade fält använder standardvärdena som visas här."
+		}
+	},
+	"summary": {
+		"title": "Vad den här utlösaren gör",
+		"theAgent": "agenten",
+		"schedule": "{schedule} startar {agent} en ny konversation och kör de här instruktionerna på egen hand.",
+		"cron": "Enligt schemat {cron} startar {agent} en ny konversation och kör de här instruktionerna på egen hand.",
+		"webhook": "När den här webhooken tar emot en POST startar {agent} en ny konversation med de här standardvärdena och eventuella åsidosättningar."
+	},
+	"list": {
+		"noProject": "Inget projekt",
+		"projectNotVisible": "Projektet är inte synligt",
+		"optionState": "{label}: {enabled, select, true {på} other {av}}",
+		"on": "På",
+		"off": "Av",
+		"copyName": "Kopia av {name}",
+		"duplicated": "Duplicerad som ”{name}” och pausad.",
+		"duplicateError": "Utlösaren kunde inte dupliceras.",
+		"selectAllTriggers": "Välj alla utlösare",
+		"selectAll": "Välj alla",
+		"columns": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"frequency": "Frekvens",
+			"nextRun": "Nästa körning",
+			"visibility": "Synlighet",
+			"options": "Alternativ",
+			"usage": "Den här månaden"
+		},
+		"onRequest": "På begäran",
+		"bulkDelete": {
+			"title": "Vill du ta bort de valda utlösarna?",
+			"description": "Deras konfigurationer tas bort permanent. Befintlig körningshistorik påverkas inte.",
+			"failed": "Borttagningen misslyckades."
+		},
+		"empty": {
+			"title": "Inga utlösare än",
+			"description": "Kör en agent enligt ett schema eller från en extern webhook."
+		},
+		"noMatch": "Ingen utlösare matchar ”{search}”.",
+		"clearSearch": "Rensa sökning",
+		"noScopeMatch": "Ingen utlösare matchar det här synlighetsfiltret.",
+		"noActive": "Inga aktiva utlösare.",
+		"noPaused": "Inga pausade utlösare."
+	},
+	"card": {
+		"options": "Utlösaralternativ",
+		"runOnceHint": "Den här utlösaren pausar sig själv så snart den utlöses.",
+		"autoComplete": "Slutförs automatiskt",
+		"autoCompleteHint": "Varje körnings konversation markeras som slutförd när den lyckas.",
+		"modelUnavailableHint": "Modellen som den här utlösaren använder ({model}) är inte längre tillgänglig, så den kan inte köras.",
+		"noModelHint": "Det finns ingen tillgänglig modell i den här arbetsytan, så den här utlösaren kan inte köras."
+	},
+	"resources": {
+		"noAgentTitle": "Välj en agent först",
+		"noAgentDescription": "Dess tillåtna verktyg, sandlåda, färdigheter och underagenter visas här.",
+		"loading": "Läser in agentens resurser…",
+		"loadError": "Den här agentens resurser kunde inte läsas in.",
+		"search": {
+			"mcp": "Sök MCP-servrar och verktyg",
+			"skills": "Sök färdigheter",
+			"subagents": "Sök underagenter",
+			"sandbox": "Sök sandlådor"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Kopplat projekt",
+		"group": "Grupp",
+		"project": "Projekt"
+	},
+	"nextRuns": {
+		"title": "Nästa körningar",
+		"error": "Det här schemat kan inte beräknas.",
+		"empty": "Välj ett schema för att se kommande körningar."
+	},
+	"runHistory": {
+		"empty": "Inga körningar än.",
+		"running": "Körs",
+		"failed": "Misslyckades"
+	},
+	"timezone": {
+		"searchLabel": "Sök tidszoner",
+		"searchPlaceholder": "Sök tidszon…",
+		"empty": "Ingen tidszon hittades."
+	},
+	"defaultModel": {
+		"agent": "Agentens standard",
+		"workspace": "Arbetsytans standard"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Varje dag",
+			"weekdays": "Vardagar (mån–fre)",
+			"weekly": "En gång i veckan",
+			"biweekly": "Varannan vecka",
+			"monthly": "En gång i månaden",
+			"custom": "Anpassat…",
+			"raw": "Anpassad cron"
+		},
+		"at": "kl.",
+		"openTimePicker": "Öppna tidsväljaren",
+		"on": "På",
+		"onDay": "På dag",
+		"repeatEvery": "Upprepa var",
+		"units": {
+			"day": "{count, plural, one {dag} other {dagar}}",
+			"week": "{count, plural, one {vecka} other {veckor}}",
+			"days": "dagar",
+			"weeks": "veckor"
+		},
+		"onDays": "På dagarna",
+		"editAsCustom": "Redigera som anpassat",
+		"timezone": "Tidszon",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, one {#:a} other {#:e}}",
+		"daily": "Varje dag",
+		"weekdays": "Vardagar",
+		"weekly": "Varje {day}",
+		"biweekly": "Varannan vecka, {day}",
+		"monthly": "Varje månad den {day, selectordinal, one {#:a} other {#:e}}",
+		"everyNDays": "{count, plural, one {Varje dag} other {Var #:e dag}}",
+		"weeklyOn": "Varje vecka på {days}",
+		"biweeklyOn": "Varannan vecka på {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} kl. {time}",
+		"today": "I dag, {time}",
+		"tomorrow": "I morgon, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

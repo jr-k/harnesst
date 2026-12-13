@@ -1,0 +1,13 @@
+{
+	"appDescription": "Platform til at bygge AI-drevne assistenter",
+	"manifestDescription": "Byg og brug MCP-drevne AI-assistenter.",
+	"resourceInUse": {
+		"title": "{resource} tildelt agenter",
+		"description": "“{name}” er stadig aktiveret på {count, plural, one {denne agent} other {disse # agenter}}.",
+		"detachNote": "“{name}” frakobles automatisk. {count, plural, one {Den berørte agent} other {De berørte agenter}} mister {consequence}. Samtaler påvirkes ikke.",
+		"acknowledgeLabel": "Bekræft frakobling og sletning",
+		"acknowledge": "Jeg forstår, at <strong>{name}</strong> fjernes fra {count, plural, one {# agent} other {# agenter}} og slettes permanent.",
+		"confirm": "Frakobl fra {count, plural, one {# agent} other {# agenter}} og slet",
+		"deleteFailed": "“{name}” kunne ikke slettes. Prøv igen."
+	}
+}

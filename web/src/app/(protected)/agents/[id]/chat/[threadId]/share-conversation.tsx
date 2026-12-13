@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { ChatHeaderActions, HeaderTip } from "@/components/layout/chat-header";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import {
@@ -43,6 +44,8 @@ export function ShareConversation({
 	disabled: boolean;
 	variant?: "header" | "menu";
 }) {
+	const t = useTranslations("chat.share");
+	const tc = useTranslations("common");
 	const [open, setOpen] = useState(false);
 	const [share, setShare] = useState<ConversationShare | null | undefined>();
 	const [busy, setBusy] = useState(false);
@@ -65,7 +68,7 @@ export function ShareConversation({
 				if (active) {
 					setShare(null);
 					toast.error(
-						getApiErrorMessage(error, "Could not load sharing status"),
+						getApiErrorMessage(error, t("loadError")),
 					);
 				}
 			},
@@ -73,16 +76,16 @@ export function ShareConversation({
 		return () => {
 			active = false;
 		};
-	}, [open, share, threadId, variant]);
+	}, [open, share, t, threadId, variant]);
 
 	const publish = async () => {
 		setBusy(true);
 		try {
 			const value = await createConversationShare(threadId);
 			setShare(value);
-			toast.success("Conversation published");
+			toast.success(t("published"));
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "Could not publish conversation"));
+			toast.error(getApiErrorMessage(error, t("publishError")));
 		} finally {
 			setBusy(false);
 		}
@@ -93,9 +96,9 @@ export function ShareConversation({
 		try {
 			await navigator.clipboard.writeText(publicUrl(share));
 			setCopied(true);
-			toast.success("Public link copied");
+			toast.success(t("linkCopied"));
 		} catch {
-			toast.error("Could not copy the public link");
+			toast.error(t("copyError"));
 		}
 	};
 
@@ -103,7 +106,7 @@ export function ShareConversation({
 		await deleteConversationShare(threadId);
 		setShare(null);
 		setConfirmRevoke(false);
-		toast.success("Publication removed");
+		toast.success(t("removed"));
 	};
 
 	const trigger =
@@ -126,21 +129,21 @@ export function ShareConversation({
 					<span>
 						<span className="flex items-center gap-2.5 text-[15px] font-semibold text-sidebar-foreground">
 							<Share2 className="size-[18px] text-sidebar-active-icon" />
-							Share conversation
+							{t("title")}
 						</span>
 						<span className="mt-3 block max-w-[255px] text-[13.5px] leading-5 text-sidebar-muted">
 							{share
-								? "A read-only snapshot is active. Open it to copy or revoke the link."
-								: "Publish a read-only snapshot and send its private link."}
+								? t("menu.active")
+								: t("menu.inactive")}
 						</span>
 					</span>
 					<span
 						title={
 							share === undefined
-								? "Checking sharing status"
+								? t("status.checking")
 								: share
-									? "Sharing active"
-									: "Conversation private"
+									? t("status.active")
+									: t("status.private")
 						}
 						className={`flex size-9 shrink-0 items-center justify-center rounded-full border ${
 							share === undefined
@@ -162,17 +165,13 @@ export function ShareConversation({
 			</button>
 		) : (
 			<HeaderTip
-				label="Share"
-				hint={
-					disabled
-						? "Available once the conversation has messages and the agent is idle"
-						: "Publish a read-only snapshot with a private link"
-				}
+				label={t("short")}
+				hint={disabled ? t("hint.disabled") : t("hint.enabled")}
 			>
 				<span className="inline-flex">
 					<button
 						type="button"
-						aria-label="Share conversation"
+						aria-label={t("title")}
 						disabled={disabled}
 						onClick={() => {
 							setOpen(true);
@@ -196,10 +195,9 @@ export function ShareConversation({
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Share conversation</DialogTitle>
+						<DialogTitle>{t("title")}</DialogTitle>
 						<DialogDescription>
-							Publish a read-only snapshot. New messages added later will not
-							appear in the shared version.
+							{t("description")}
 						</DialogDescription>
 					</DialogHeader>
 
@@ -213,11 +211,10 @@ export function ShareConversation({
 								</span>
 								<div>
 									<p className="text-[13px] font-semibold text-foreground">
-										Anyone with the link can view this snapshot
+										{t("anyoneCanView")}
 									</p>
 									<p className="mt-1 text-[12px] leading-5 text-subtle">
-										They cannot send messages, approve tools, or interact with
-										the agent.
+										{t("viewersCannot")}
 									</p>
 								</div>
 							</div>
@@ -228,7 +225,7 @@ export function ShareConversation({
 								<input
 									readOnly
 									value={publicUrl(share)}
-									aria-label="Public conversation link"
+									aria-label={t("publicLink")}
 									className="min-w-0 flex-1 bg-transparent px-1 font-mono text-[11.5px] text-foreground outline-none dark:text-panel-button"
 								/>
 								<button
@@ -236,18 +233,18 @@ export function ShareConversation({
 									onClick={() => {
 										void copy();
 									}}
-									className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background"
+									className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 text-[12px] font-semibold text-background"
 								>
 									{copied ? (
 										<Check className="size-3.5" />
 									) : (
 										<Copy className="size-3.5" />
 									)}
-									{copied ? "Copied" : "Copy"}
+									{copied ? tc("copied") : tc("copy")}
 								</button>
 							</div>
 							<p className="text-[12px] leading-5 text-subtle">
-								The link stays active until you stop sharing it.
+								{t("linkStaysActive")}
 							</p>
 						</div>
 					)}
@@ -261,7 +258,7 @@ export function ShareConversation({
 										setConfirmRevoke(true);
 									}}
 								>
-									Stop sharing
+									{t("stopSharing")}
 								</DialogButton>
 								<DialogButton
 									variant="primary"
@@ -269,7 +266,7 @@ export function ShareConversation({
 										void copy();
 									}}
 								>
-									Copy link
+									{t("copyLink")}
 								</DialogButton>
 							</>
 						) : (
@@ -280,7 +277,7 @@ export function ShareConversation({
 									void publish();
 								}}
 							>
-								{busy ? "Publishing…" : "Publish snapshot"}
+								{busy ? t("publishing") : t("publish")}
 							</DialogButton>
 						)}
 					</DialogFooter>
@@ -290,9 +287,9 @@ export function ShareConversation({
 			<ConfirmDialog
 				open={confirmRevoke}
 				onOpenChange={setConfirmRevoke}
-				title="Stop sharing this conversation?"
-				description="The public link will stop working immediately."
-				confirmLabel="Stop sharing"
+				title={t("confirm.title")}
+				description={t("confirm.description")}
+				confirmLabel={t("stopSharing")}
 				destructive
 				onConfirm={revoke}
 			/>

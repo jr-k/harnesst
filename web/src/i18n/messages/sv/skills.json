@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "arbetsyta",
+		"skills": "färdigheter",
+		"new": "ny"
+	},
+	"delete": {
+		"title": "Vill du ta bort den här färdigheten?",
+		"confirm": "Ta bort färdighet",
+		"error": "Färdigheten kunde inte tas bort.",
+		"retryError": "Färdigheten kunde inte tas bort. Försök igen."
+	},
+	"forbidden": {
+		"title": "Otillräcklig behörighet",
+		"message": "Endast en redaktör kan lägga till en färdighet i biblioteket. Alla färdigheter som redan finns där kan du använda."
+	},
+	"validation": {
+		"nameRequired": "Ett namn krävs",
+		"tooLong": "Högst {max} tecken",
+		"nameFormat": "Endast gemener, siffror och enkla bindestreck (t.ex. web-research)",
+		"descriptionRequired": "En beskrivning krävs",
+		"instructionsRequired": "Instruktioner krävs"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} kB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "nyss",
+		"minutes": "för {count} min sedan",
+		"hours": "för {count} h sedan",
+		"days": "för {count} d sedan"
+	},
+	"page": {
+		"title": "Färdigheter",
+		"introLibrary": "Procedurer som alla agenter i arbetsytan kan få: en SKILL.md som anger när den ska användas och vad som ska göras. Färdigheter med skript och referenser kommer från ett anslutet repository.",
+		"introSources": "Repositories som arbetsytan synkroniserar färdigheter från. Varje synkronisering uppdaterar deras färdigheter.",
+		"searchPlaceholder": "Sök färdigheter…",
+		"loadError": "Färdigheterna kunde inte läsas in.",
+		"loadSourcesError": "Färdighetskällorna kunde inte läsas in.",
+		"tabs": {
+			"library": "Bibliotek",
+			"sources": "Källor"
+		},
+		"connectRepository": "Anslut repository",
+		"newSkill": "Ny färdighet",
+		"noSources": {
+			"title": "Inget repository anslutet",
+			"description": "Samla företagets färdigheter i ett git-repository, offentligt eller privat, där de granskas och versionshanteras. Anslut det så blir varje <mono>{path}</mono> tillgänglig i biblioteket, fäst vid sitt innehåll; en synkronisering hämtar ändringar uppströms.",
+			"adminHint": "En administratör för arbetsytan kan ansluta ett."
+		},
+		"empty": {
+			"title": "Ditt bibliotek är tomt",
+			"description": "En färdighet är en SKILL.md (namn, när den ska användas, stegen) som alla agenter i arbetsytan kan få. Skriv en här eller anslut ett repository för att hämta färdigheter med skript och referenser, som granskas och versionshanteras där; de kräver en agent som kör kod.",
+			"editorHint": "En redaktör kan lägga till en. Alla färdigheter i biblioteket kan du använda när de väl finns där.",
+			"write": "Skriv en färdighet",
+			"connect": "Anslut ett repository"
+		},
+		"noScopeMatch": "Ingen färdighet matchar det här synlighetsfiltret."
+	},
+	"editor": {
+		"loadError": "Färdigheten kunde inte läsas in.",
+		"imageUploadFailed": "Färdigheten skapades, men dess bild kunde inte laddas upp.",
+		"saveError": "Färdigheten kunde inte sparas.",
+		"discard": {
+			"title": "Vill du förkasta osparade ändringar?",
+			"description": "Dina ändringar i färdigheten går förlorade och kan inte återställas.",
+			"confirm": "Förkasta ändringar"
+		},
+		"writtenHere": "En färdighet som skrivs här är en enda SKILL.md och körs på alla agenter.",
+		"scriptsFromRepository": "Skript och referensfiler kommer från ett <link>anslutet repository</link>, där de granskas och versionshanteras.",
+		"readOnly": {
+			"detached": "Från ett repository som inte längre är anslutet. Anslut det igen för att ändra färdigheten",
+			"detachedPath": "Från ett repository som inte längre är anslutet, {path}. Anslut det igen för att ändra färdigheten",
+			"synced": "Synkroniserad från {source}, redigeras i repositoryt, inte här",
+			"syncedPath": "Synkroniserad från {source}, {path}, redigeras i repositoryt, inte här",
+			"aRepository": "ett repository"
+		},
+		"discardButton": "Förkasta",
+		"create": "Skapa färdighet",
+		"identity": {
+			"change": "Ändra färdighetens identitet",
+			"image": "Färdighetens bild",
+			"useColor": "Använd färgen {color}",
+			"customColor": "Anpassad färg",
+			"customSkillColor": "Anpassad färg för färdigheten"
+		},
+		"untitled": "namnlös",
+		"lockedYaml": "Den här SKILL.md använder YAML som redigeraren inte kan skriva om säkert (ett vikt värde eller ett värde på flera rader). Exportera den och förvara den i ett anslutet repository.",
+		"namePlaceholder": "fardighetens-namn",
+		"descriptionPlaceholder": "Vad färdigheten gör och när den ska användas, så avgör agenter om de ska välja den",
+		"detachedNotice": "<link>{repo}</link> är inte längre anslutet. Färdigheten fortsätter att köras, fäst vid <mono>{revision}</mono>. Anslut <mono>{url}</mono> igen för att ändra den, så fästs färdigheten om i stället för att importeras en gång till. Det går fortfarande att ta bort den från biblioteket.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> är inte längre anslutet. Färdigheten fortsätter att köras, fäst vid <mono>{revision}</mono>. Anslut repositoryt igen för att ändra den, så fästs färdigheten om i stället för att importeras en gång till. Det går fortfarande att ta bort den från biblioteket.",
+		"itsRepository": "Dess repository",
+		"itsRepositoryLower": "dess repository",
+		"missingUpstream": "Finns inte längre i <link>{repo}</link> sedan senaste synkroniseringen. Den fortsätter att fungera, fäst vid <mono>{revision}</mono>.",
+		"scriptsNotice": "Färdigheten kräver en agent med kodkörning. {count, plural, one {Dess # skript körs bara där} other {Dess # skript körs bara där}}, instruktionerna gäller för alla agenter.",
+		"instructions": "Instruktioner",
+		"instructionsHint": "markdown; namn, beskrivning och den här texten utgör SKILL.md",
+		"noInstructions": "Inga instruktioner",
+		"bodyPlaceholder": "Proceduren som agenten följer när den väljer den här färdigheten…"
+	},
+	"deleteDescription": {
+		"repoFallback": "dess repository",
+		"base": "<skill>{name}</skill> är inte aktiverad på någon agent. Om du tar bort den försvinner SKILL.md och dess filer för alla; konversationer som redan använt den påverkas inte.",
+		"detached": "Inget synkroniserar den längre, så detta är permanent.",
+		"sourced": "<strong>Den finns fortfarande i {repo}, så nästa synkronisering hämtar tillbaka den</strong> som en ny färdighet utan aktiverade agenter. Ta först bort den från repositoryt eller koppla från repositoryt för att ta bort den för gott."
+	},
+	"files": {
+		"heading": "Filer",
+		"empty": "Inga stödfiler, färdigheten körs på alla agenter.",
+		"script": "Skript",
+		"binary": "Binär fil, {size}.",
+		"disconnected": "frånkopplat",
+		"repository": "repository"
+	},
+	"inUse": {
+		"resource": "Färdighet",
+		"consequence": "åtkomst till den här proceduren"
+	},
+	"requirement": {
+		"title": "Färdigheten kör {count, plural, one {# skript} other {# skript}}. Instruktionerna gäller för alla agenter, men skripten körs bara på en agent med kodkörning.",
+		"label": "Kodkörning"
+	},
+	"usedBy": {
+		"empty": "Inte aktiverad på någon agent än."
+	},
+	"sourceStatus": {
+		"synced": "Synkroniserad",
+		"needsToken": "Kräver en token",
+		"empty": "Tom",
+		"unreachable": "Nås inte",
+		"notFound": "Hittades inte",
+		"invalid": "Ogiltig",
+		"neverSynced": "Aldrig synkroniserad"
+	},
+	"table": {
+		"openAgent": "Öppna agenten {name}",
+		"openSkill": "Öppna {name}",
+		"selectAll": "Välj alla",
+		"selectAllAria": "Välj alla färdigheter",
+		"unselectAll": "Avmarkera alla färdigheter",
+		"selectOne": "Välj {name}",
+		"goneUpstream": "Borta uppströms",
+		"goneUpstreamTitle": "Den senaste synkroniseringen hittade inte längre färdigheten i dess repository. Den fortsätter att fungera som fäst.",
+		"columns": {
+			"source": "Källa",
+			"visibility": "Synlighet",
+			"requires": "Kräver",
+			"usedBy": "Används av",
+			"updated": "Uppdaterad"
+		},
+		"instructionsOnly": "Endast instruktioner",
+		"instructionsOnlyTitle": "Endast instruktioner, färdigheten körs på alla agenter.",
+		"noMatch": "Ingen färdighet matchar ”{search}”.",
+		"clearSearch": "Rensa sökning",
+		"noSkills": "Inga färdigheter än.",
+		"updatedAgo": "Uppdaterad {time}",
+		"duplicate": {
+			"action": "Duplicera",
+			"hasFiles": "Färdigheter med filer från ett repository kan inte dupliceras som fristående färdigheter.",
+			"success": "Duplicerad som ”{name}”.",
+			"noName": "Inget ledigt färdighetsnamn hittades.",
+			"error": "Färdigheten kunde inte dupliceras."
+		},
+		"bulk": {
+			"verifyFailed": "Dess agentkopplingar kunde inte verifieras.",
+			"willDetach": "Kopplas från {count, plural, one {# agent} other {# agenter}}.",
+			"title": "Vill du ta bort de valda färdigheterna?",
+			"description": "De valda färdigheterna tas bort permanent. Agentkopplingar tas bort automatiskt.",
+			"acknowledgement": "Jag förstår att färdigheterna tas bort från alla agenter som använder dem och raderas permanent.",
+			"deleteFailed": "Borttagningen misslyckades."
+		},
+		"source": {
+			"inApp": "i appen",
+			"inAppTitle": "Skriven i {appName}, redigera den här",
+			"aRepository": "ett repository",
+			"repository": "repository",
+			"disconnected": "frånkopplat",
+			"detachedTitle": "Från {source}, som inte längre är anslutet{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes { vid {revision}} other {}}. Anslut det igen för att ändra färdigheten",
+			"syncedTitle": "Synkroniserad från {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes { vid {revision}} other {}}, redigeras där, inte här"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Ny",
+			"updated": "Uppdaterad",
+			"unchanged": "Oförändrad",
+			"gone": "Borta",
+			"skipped": "Hoppades över"
+		},
+		"syncNote": {
+			"new": "läggs till i biblioteket",
+			"updated": "uppdaterar biblioteket",
+			"gone": "fortsätter att fungera, fäst",
+			"skipped": "importeras inte"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Inget har ändrats.} one {# färdighet påverkas.} other {# färdigheter påverkas.}}",
+			"firstSync": "Första synkroniseringen, vid <to>{toRevision}</to>.",
+			"footer": "Agenter får nya och uppdaterade färdigheter vid nästa körning; en färdighet som försvunnit uppströms fortsätter att fungera i sin fästa version."
+		},
+		"outcome": {
+			"new": "{count} nya",
+			"updated": "{count} uppdaterade",
+			"gone": "{count} borta",
+			"skipped": "{count} överhoppade",
+			"warned": "{count} med varningar",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Repositoryt kunde inte läsas.",
+			"title": "Vill du synkronisera repositoryt?",
+			"action": "Synkronisera",
+			"error": "Synkroniseringen misslyckades.",
+			"buttonTitle": "Läs repositoryt igen och se vad som skulle ändras",
+			"reading": "Läser…"
+		},
+		"selectAll": "Välj alla",
+		"selectAllAria": "Välj alla repositories",
+		"selectOne": "Välj {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Status",
+			"skills": "Färdigheter",
+			"lastSync": "Senaste synkronisering"
+		},
+		"notAvailable": "Inte tillgänglig",
+		"empty": "Inget repository anslutet än.",
+		"disconnect": {
+			"action": "Koppla från",
+			"title": "Vill du koppla från repositoryt?",
+			"description": "<source>{name}</source> slutar synkroniseras. {count, plural, one {Dess # färdighet finns kvar} other {Dess # färdigheter finns kvar}} i biblioteket, inklusive filer och skript, och körs fortfarande, frysta vid den commit de är fästa vid. Innehållet kan inte redigeras någonstans förrän du ansluter <strong>samma URL</strong> igen, vilket fäster om exakt samma färdigheter och behåller agenterna som använder dem. Namnen förblir upptagna under tiden, så att ett annat repository inte i tysthet kan ta över något av dem.",
+			"error": "Repositoryt kunde inte kopplas från. Försök igen.",
+			"bulkTitle": "Vill du koppla från de valda repositories?",
+			"bulkDescription": "Deras färdigheter finns kvar i biblioteket, frysta vid sina nuvarande revisioner, men synkroniseras inte längre.",
+			"bulkNote": "{count, plural, one {# färdighet förblir tillgänglig.} other {# färdigheter förblir tillgängliga.}}",
+			"busy": "Kopplar från…",
+			"refreshError": "Repositories kopplades från, men färdighetsbiblioteket kunde inte uppdateras.",
+			"failed": "Frånkopplingen misslyckades."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Värd",
+			"detected": "identifierad",
+			"github": "github.com eller GitHub Enterprise på din egen domän.",
+			"gitlab": "gitlab.com eller en GitLab-instans på din egen domän."
+		},
+		"preview": {
+			"noSkillFound": "Ingen färdighet hittades i repositoryt",
+			"readyToImport": "{count, plural, one {# färdighet redo att importeras} other {# färdigheter redo att importeras}}",
+			"lookedForErrors": "{appName} letade efter <mono>{layout}</mono>, en kategorimapp en nivå längre ned eller en <mono>SKILL.md</mono> i roten. Varje SKILL.md som hittades har ett fel nedan.",
+			"lookedForEmpty": "{appName} letade efter <mono>{layout}</mono>, en kategorimapp en nivå längre ned eller en <mono>SKILL.md</mono> i roten. Det går ändå bra att ansluta om du snart ska pusha en."
+		},
+		"import": {
+			"title": "{count, plural, one {Vill du importera # färdighet från repositoryt?} other {Vill du importera # färdigheter från repositoryt?}}",
+			"from": "Från <source>{name}</source> vid <rev>{revision}</rev>. Färdiga färdigheter fästs vid den commit som lästes när du ansluter, fram till nästa synkronisering.",
+			"skipped": "{count, plural, one {# färdighet hoppas över: {names}. Rätta den i repositoryt och synkronisera igen.} other {# färdigheter hoppas över: {names}. Rätta dem i repositoryt och synkronisera igen.}}",
+			"nothingYet": "Inget att importera än. Det går bra att ansluta nu, synkronisera när du har pushat en färdighet."
+		},
+		"urlError": "Klistra in repositoryts fullständiga webbadress som börjar med https://, till exempel {example}",
+		"readError": "Repositoryt kunde inte läsas.",
+		"connectError": "Repositoryt kunde inte anslutas.",
+		"forbidden": "Endast en administratör för arbetsytan kan ansluta ett färdighetsrepository.",
+		"connect": "Anslut repository",
+		"trail": "anslut repository",
+		"connecting": "Ansluter…",
+		"reading": "Läser…",
+		"back": "‹ Källor",
+		"title": "Anslut ett repository",
+		"intro": "Varje färdighetsmapp som innehåller en <mono>SKILL.md</mono> blir tillgänglig i biblioteket, fäst vid sitt innehåll. Varje synkronisering hämtar ändringar uppströms; inget här redigeras från appen.",
+		"urlLabel": "Repositoryts adress",
+		"urlHint": "Offentligt eller privat. Strukturen följer Agent Skills-konventionen: <mono>{layout}</mono>, kategorier en nivå djupt eller en <mono>SKILL.md</mono> i roten.",
+		"apiLabel": "Vilket API servern använder",
+		"unsupported": "{host} stöds inte, {appName} läser endast GitHub och GitLab",
+		"sayWhich": "ange vilket, domänen är varken github.com eller gitlab.com",
+		"refLabel": "Gren eller tagg",
+		"refHint": "Löses upp till en commit vid varje synkronisering. En tagg fäster hela repositoryt; en gren flyttar sig och varje synkronisering följer den.",
+		"folderLabel": "Mapp <hint>valfritt</hint>",
+		"folderHint": "Leta bara i den här mappen i repositoryt.",
+		"tokenLabel": "Åtkomsttoken <hint>krävs för ett privat repository</hint>",
+		"tokenPlaceholder": "Krävs för ett privat repository",
+		"hideToken": "Dölj token",
+		"showToken": "Visa token",
+		"tokenHint": "En detaljerad token med läsbehörighet till repositoryts innehåll (GitHub) eller en projekttoken med <mono>read_repository</mono> (GitLab). Krypteras i vila och skickas bara till värden.",
+		"previewTitle": "Förhandsgranska innan du ansluter",
+		"previewDescription": "Läser repositoryt en gång och listar vad som skulle importeras. Inget sparas.",
+		"previewAction": "Förhandsgranska"
+	}
+}

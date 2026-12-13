@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Trigger } from "@/types/triggers";
 import { useProjectsStore } from "@/stores/projects-store";
 import { getProjectFolderPath } from "@/lib/project-folders";
@@ -45,6 +46,9 @@ function ToggleState({ label, enabled }: { label: string; enabled: boolean }) {
 export default function TriggerSettingsSummary({
 	trigger,
 }: TriggerSettingsSummaryProps) {
+	const t = useTranslations("triggers.settingsSummary");
+	const tt = useTranslations("triggers");
+	const tc = useTranslations("common");
 	const projects = useProjectsStore((state) => state.projects);
 	const projectTree = useProjectsStore((state) => state.tree);
 	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
@@ -64,7 +68,7 @@ export default function TriggerSettingsSummary({
 					? project.emoji
 						? `${project.emoji} ${project.name}`
 						: project.name
-					: "Linked project",
+					: t("linkedProject"),
 				folder ? getProjectFolderPath(folder, folders) : null,
 			]
 				.filter(Boolean)
@@ -73,12 +77,12 @@ export default function TriggerSettingsSummary({
 
 	return (
 		<div className="flex flex-col divide-y divide-hairline rounded-[10px] border border-border bg-card dark:divide-white/5">
-			<SettingRow label="Group">
+			<SettingRow label={t("group")}>
 				{trigger.group ?? (
-					<span className="text-meta dark:text-panel-dim">None</span>
+					<span className="text-meta dark:text-panel-dim">{tc("none")}</span>
 				)}
 			</SettingRow>
-			<SettingRow label="Project">
+			<SettingRow label={t("project")}>
 				{projectLabel && trigger.projectId ? (
 					<Link
 						href={
@@ -91,21 +95,21 @@ export default function TriggerSettingsSummary({
 						{projectLabel}
 					</Link>
 				) : (
-					<span className="text-meta dark:text-panel-dim">None</span>
+					<span className="text-meta dark:text-panel-dim">{tc("none")}</span>
 				)}
 			</SettingRow>
-			<SettingRow label="Push notifications">
+			<SettingRow label={tt("options.pushNotifications")}>
 				<ToggleState
-					label="Push notifications"
+					label={tt("options.pushNotifications")}
 					enabled={trigger.notificationsEnabled}
 				/>
 			</SettingRow>
-			<SettingRow label="Run once">
-				<ToggleState label="Run once" enabled={trigger.runOnce} />
+			<SettingRow label={tt("options.runOnce")}>
+				<ToggleState label={tt("options.runOnce")} enabled={trigger.runOnce} />
 			</SettingRow>
-			<SettingRow label="Complete automatically">
+			<SettingRow label={tt("options.autoComplete")}>
 				<ToggleState
-					label="Complete automatically"
+					label={tt("options.autoComplete")}
 					enabled={trigger.autoComplete}
 				/>
 			</SettingRow>

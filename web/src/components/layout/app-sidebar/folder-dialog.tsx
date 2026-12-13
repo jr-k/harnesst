@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { ColorSwatches } from "@/components/ui/color-swatches";
@@ -56,6 +57,9 @@ export function FolderDialog({
 	folder: ProjectFolder | null;
 	initialParentId: string | null;
 }) {
+	const t = useTranslations("layout.folderDialog");
+	const tPlacement = useTranslations("layout.placement");
+	const tc = useTranslations("common");
 	const createFolder = useProjectsStore((state) => state.createFolder);
 	const updateFolder = useProjectsStore((state) => state.updateFolder);
 	const [name, setName] = useState("");
@@ -109,7 +113,7 @@ export function FolderDialog({
 			}
 			onOpenChange(false);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "The folder could not be saved."));
+			toast.error(getApiErrorMessage(error, t("saveError")));
 		} finally {
 			setSaving(false);
 		}
@@ -119,14 +123,12 @@ export function FolderDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>{folder ? "Edit folder" : "Create folder"}</DialogTitle>
-					<DialogDescription>
-						Choose a name, a color and where this folder belongs.
-					</DialogDescription>
+					<DialogTitle>{folder ? t("editTitle") : t("createTitle")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 				<label className="block">
 					<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-						Name
+						{tc("name")}
 					</span>
 					<span className="relative block">
 						<FolderIcon
@@ -147,7 +149,7 @@ export function FolderDialog({
 				<div>
 					<div className="mb-1.5 flex items-center justify-between">
 						<span className="text-[11px] font-semibold text-label dark:text-muted-foreground">
-							Color
+							{t("color")}
 						</span>
 						<button
 							type="button"
@@ -155,26 +157,26 @@ export function FolderDialog({
 							onClick={() => {
 								setColor(null);
 							}}
-							className="cursor-pointer text-[11.5px] font-medium text-meta transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-40 disabled:hover:text-meta"
+							className="cursor-pointer whitespace-nowrap text-[11.5px] font-medium text-meta transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-40 disabled:hover:text-meta"
 						>
-							Default color
+							{t("defaultColor")}
 						</button>
 					</div>
 					<ColorSwatches
 						colors={AGENT_COLORS}
 						value={color ?? ""}
 						onChange={setColor}
-						label="Custom folder color"
+						label={t("customColor")}
 						shape="square"
 						className="justify-start"
 					/>
 				</div>
 				<AsyncSearchSelect
-					label="Parent folder"
+					label={t("parent")}
 					value={parentId}
 					selectedOption={selectedParentOption}
-					placeholder="Search folders"
-					emptyValueLabel="Project root"
+					placeholder={tPlacement("searchFolders")}
+					emptyValueLabel={tPlacement("projectRoot")}
 					disabled={!project}
 					loadOptions={loadParentOptions}
 					onChange={(nextParentId) => {
@@ -188,7 +190,7 @@ export function FolderDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={!name.trim() || saving}
@@ -196,7 +198,11 @@ export function FolderDialog({
 							void save();
 						}}
 					>
-						{saving ? "Saving…" : folder ? "Save changes" : "Create folder"}
+						{saving
+							? tc("saving")
+							: folder
+								? tc("saveChanges")
+								: t("create")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

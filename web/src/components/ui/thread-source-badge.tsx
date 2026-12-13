@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AlarmClock, Globe, Plug } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import type { ThreadSource } from "@/types/threads";
@@ -7,10 +8,12 @@ import type { ThreadSource } from "@/types/threads";
 const SLACK_ICON_SRC =
 	"https://cdn.harnesst.run/assets/icons/slack.png";
 
-function getLabel(source: ThreadSource): string {
+type T = ReturnType<typeof useTranslations<"ui.threadSource">>;
+
+function getLabel(source: ThreadSource, t: T): string {
 	switch (source) {
 		case "web":
-			return "In-app";
+			return t("web");
 		case "slack":
 			return "Slack";
 		case "telegram":
@@ -18,9 +21,9 @@ function getLabel(source: ThreadSource): string {
 		case "whatsapp":
 			return "WhatsApp";
 		case "api":
-			return "External";
+			return t("api");
 		case "trigger":
-			return "Trigger";
+			return t("trigger");
 	}
 }
 
@@ -35,7 +38,8 @@ export function ThreadSourceBadge({
 	withLabel = true,
 	className = "",
 }: ThreadSourceBadgeProps) {
-	const label = getLabel(source);
+	const t = useTranslations("ui.threadSource");
+	const label = getLabel(source, t);
 	const icon =
 		source === "slack" ? (
 			<Image
@@ -59,7 +63,7 @@ export function ThreadSourceBadge({
 	return (
 		<span
 			className={`inline-flex items-center gap-1.5 text-[12px] font-medium text-label dark:text-muted-foreground ${className}`}
-			title={`Thread initiated from ${label}`}
+			title={t("initiatedFrom", { source: label })}
 		>
 			{icon}
 			{withLabel && <span>{label}</span>}

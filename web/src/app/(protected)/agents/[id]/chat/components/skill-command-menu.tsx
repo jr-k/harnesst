@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { SkillAvatar } from "@/components/ui/skill-avatar";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as skillsApi from "@/lib/api/resources/skills";
@@ -214,6 +215,7 @@ export function SkillCommandMenu({
 	onActiveIndexChange: (index: number) => void;
 	onPick: (command: SkillCommand) => void;
 }) {
+	const t = useTranslations("chat.skillMenu");
 	const listRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -241,7 +243,7 @@ export function SkillCommandMenu({
 			ref={listRef}
 			role="listbox"
 			id="skill-command-menu"
-			aria-label="Skills"
+			aria-label={t("label")}
 			className="max-h-80 overflow-y-auto overscroll-contain rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
 			// Keeps the focus, and so the caret, in the textarea.
 			onMouseDown={(event) => {
@@ -253,12 +255,12 @@ export function SkillCommandMenu({
 					{loading ? (
 						<>
 							<Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
-							Loading skills…
+							{t("loading")}
 						</>
 					) : query ? (
-						`No skill matches "${query}".`
+						t("noMatch", { query })
 					) : (
-						"No skill in this workspace yet."
+						t("empty")
 					)}
 				</div>
 			) : (
@@ -268,7 +270,11 @@ export function SkillCommandMenu({
 							key={`section-${row.label}`}
 							className="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground first:pt-1"
 						>
-							{row.label}
+							{row.label === AGENT_SECTION
+								? t("sections.agent")
+								: row.label === LIBRARY_SECTION
+									? t("sections.library")
+									: row.label}
 						</div>
 					) : (
 						<div

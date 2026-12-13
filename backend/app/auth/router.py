@@ -35,6 +35,8 @@ from app.auth.settings import TWO_FACTOR_CHALLENGE_COOKIE, auth_settings
 from app.auth.two_factor import create_scoped_token
 from app.auth.utils import attach_auth_cookie
 from app.exceptions import NoInviteError
+from app.i18n import translate
+from app.i18n.dependencies import request_language
 from app.invites.service import InviteService, get_invite_service
 from app.users.models import UserDB
 from app.users.schemas import CurrentUserResponse, SupervisionInfo
@@ -197,10 +199,14 @@ async def signin(
 async def forgot_password(
     data: ForgotPasswordRequest,
     service: AuthService = Depends(get_auth_service),
+    language: str = Depends(request_language),
 ) -> AuthMessageResponse:
-    await service.request_password_reset(data)
+    await service.request_password_reset(data, language)
     return AuthMessageResponse(
-        message="If an account exists for this email, a reset link has been sent"
+        message=translate(
+            language,
+            "If an account exists for this email, a reset link has been sent",
+        )
     )
 
 
@@ -208,9 +214,12 @@ async def forgot_password(
 async def reset_password(
     data: ResetPasswordRequest,
     service: AuthService = Depends(get_auth_service),
+    language: str = Depends(request_language),
 ) -> AuthMessageResponse:
     await service.reset_password(data)
-    return AuthMessageResponse(message="Password reset successfully")
+    return AuthMessageResponse(
+        message=translate(language, "Password reset successfully")
+    )
 
 
 @router.post("/signin/two-factor", response_model=CurrentUserResponse)

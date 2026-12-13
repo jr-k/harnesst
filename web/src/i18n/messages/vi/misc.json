@@ -1,0 +1,13 @@
+{
+	"appDescription": "Nền tảng xây dựng trợ lý AI",
+	"manifestDescription": "Xây dựng và sử dụng trợ lý AI chạy bằng MCP.",
+	"resourceInUse": {
+		"title": "{resource} đã được gán cho tác tử",
+		"description": "“{name}” vẫn đang được bật trên {count, plural, other {# tác tử này}}.",
+		"detachNote": "“{name}” sẽ được tự động gỡ. {count, plural, other {Các tác tử}} bị ảnh hưởng sẽ mất {consequence}. Các cuộc trò chuyện không bị ảnh hưởng.",
+		"acknowledgeLabel": "Xác nhận gỡ và xóa",
+		"acknowledge": "Tôi hiểu rằng <strong>{name}</strong> sẽ bị gỡ khỏi {count, plural, other {# tác tử}} và bị xóa vĩnh viễn.",
+		"confirm": "Gỡ khỏi {count, plural, other {# tác tử}} và xóa",
+		"deleteFailed": "Không thể xóa “{name}”. Vui lòng thử lại."
+	}
+}

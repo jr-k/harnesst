@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "تعذّر التحقق من حالة موارد الوكيل."
+	},
+	"deleteMcpServer": {
+		"confirm": "حذف الخادم",
+		"description": "سيُزال خادم MCP هذا من مساحة العمل نهائيًا.",
+		"title": "حذف «{name}»؟"
+	},
+	"notifications": {
+		"subscribeFailed": "تعذّر اشتراك هذا المتصفح في الإشعارات.",
+		"updateFailed": "تعذّر تحديث الإشعارات."
+	},
+	"openAgentEditor": {
+		"forbidden": "ليس لديك إذن بتهيئة هذا الوكيل. اطلب من مالك الوكيل أو من أحد مسؤولي مساحة العمل منحك صلاحية التحرير."
+	},
+	"unsavedChanges": {
+		"confirm": "تجاهل التغييرات",
+		"description": "ستفقد تغييراتك إذا غادرت هذه الصفحة.",
+		"title": "تجاهل التغييرات غير المحفوظة؟"
+	}
+}

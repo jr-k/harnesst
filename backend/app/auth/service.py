@@ -166,7 +166,10 @@ class AuthService:
             )
         return self.build_jwt_for_user(user, remember_me=data.remember_me)
 
-    async def request_password_reset(self, data: ForgotPasswordRequest) -> None:
+    async def request_password_reset(
+        self, data: ForgotPasswordRequest, language: str
+    ) -> None:
+        """`language` is the requester's, used when the account has none."""
         if not password_reset_mailer.configured:
             raise DomainValidationError("Password reset email is not configured")
 
@@ -195,7 +198,9 @@ class AuthService:
         # delivered link never points at data that a later commit failed to save.
         await self.db.commit()
         try:
-            await password_reset_mailer.send(user.email, raw_token)
+            await password_reset_mailer.send(
+                user.email, raw_token, user.language or language
+            )
         except Exception:
             # The public response must not disclose whether the account exists.
             # Operators still get the delivery failure with the affected user id.

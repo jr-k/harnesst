@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Model yanıt vermeyi reddetti"
+	},
+	"error": {
+		"dismiss": "Hatayı kapat"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {görev} other {görev}}"
+	},
+	"loader": {
+		"title": "Yükleniyor"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider} logosu"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Harici bağlantı açılsın mı?",
+			"description": "Bu bağlantı harici bir web sitesine gidiyor:",
+			"confirm": "Bağlantıyı aç"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Aç: {path}"
+	},
+	"streamdown": {
+		"close": "Kapat",
+		"copied": "Kopyalandı",
+		"copyCode": "Kodu kopyala",
+		"copyLink": "Bağlantıyı kopyala",
+		"copyTable": "Tabloyu kopyala",
+		"copyTableAsCsv": "Tabloyu CSV olarak kopyala",
+		"copyTableAsMarkdown": "Tabloyu Markdown olarak kopyala",
+		"copyTableAsTsv": "Tabloyu TSV olarak kopyala",
+		"downloadDiagram": "Diyagramı indir",
+		"downloadDiagramAsMmd": "Diyagramı MMD olarak indir",
+		"downloadDiagramAsPng": "Diyagramı PNG olarak indir",
+		"downloadDiagramAsSvg": "Diyagramı SVG olarak indir",
+		"downloadFile": "Dosyayı indir",
+		"downloadImage": "Görseli indir",
+		"downloadTable": "Tabloyu indir",
+		"downloadTableAsCsv": "Tabloyu CSV olarak indir",
+		"downloadTableAsMarkdown": "Tabloyu Markdown olarak indir",
+		"errorMermaid": "Mermaid grafiği oluşturulamadı",
+		"exitFullscreen": "Tam ekrandan çık",
+		"externalLinkWarning": "Harici bir web sitesini ziyaret etmek üzeresiniz.",
+		"imageNotAvailable": "Görsel kullanılamıyor",
+		"mermaidAriaLabel": "Mermaid grafiği",
+		"openExternalLink": "Harici bağlantı açılsın mı?",
+		"openLink": "Bağlantıyı aç",
+		"resetView": "Yakınlaştırmayı ve kaydırmayı sıfırla",
+		"viewFullscreen": "Tam ekran görüntüle",
+		"zoomIn": "Yakınlaştır",
+		"zoomOut": "Uzaklaştır"
+	},
+	"markdownTable": {
+		"download": "Tabloyu indir",
+		"downloadAs": "Tabloyu {format} olarak indir",
+		"viewFullscreen": "Tam ekran görüntüle",
+		"exitFullscreen": "Tam ekrandan çık"
+	},
+	"attachments": {
+		"source": "Kaynak",
+		"image": "Görsel",
+		"attachment": "Ek",
+		"attachmentPreview": "Ek önizlemesi"
+	},
+	"chainOfThought": {
+		"working": "Çalışıyor",
+		"worked": "Çalıştı",
+		"toolCalls": "{count, plural, one {<n>#</n> araç çağrısı} other {<n>#</n> araç çağrısı}}",
+		"subagents": "{count, plural, one {<n>#</n> alt ajan} other {<n>#</n> alt ajan}}",
+		"thinking": "Düşünüyor…",
+		"reasoning": "Akıl yürütüyor",
+		"reasoned": "Akıl yürüttü",
+		"needsApproval": "Onay gerekiyor",
+		"needsInput": "Girdi gerekiyor"
+	},
+	"threadMap": {
+		"rank": "İstem <n>{rank}</n> / {total}",
+		"responseTime": "Yanıt süresi: {duration}",
+		"showMap": "İstem haritasını göster",
+		"mapLabel": "Sohbet istem haritası",
+		"goToPrompt": "{number}. isteme git: {text}",
+		"withAttachments": "Ekli istem"
+	},
+	"promptInput": {
+		"removeAttachment": "Eki kaldır",
+		"attachmentsUnsupported": "Bu model ekleri desteklemiyor",
+		"uploadFiles": "Dosya yükle",
+		"placeholder": "Size nasıl yardımcı olabilirim?",
+		"errors": {
+			"noneAccepted": "Hiçbir dosya kabul edilen türlerle eşleşmiyor.",
+			"allTooLarge": "Tüm dosyalar azami boyutu aşıyor.",
+			"tooMany": "Çok fazla dosya var. Bazıları eklenmedi.",
+			"someNotAccepted": "Bazı dosyalar kabul edilen türlerle eşleşmiyor.",
+			"someTooLarge": "Bazı dosyalar azami boyutu aşıyor."
+		}
+	}
+}

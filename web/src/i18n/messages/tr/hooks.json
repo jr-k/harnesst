@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Ajan kaynaklarının durumu kontrol edilemedi."
+	},
+	"deleteMcpServer": {
+		"confirm": "Sunucuyu sil",
+		"description": "Bu MCP sunucusu çalışma alanından kalıcı olarak kaldırılacak.",
+		"title": "“{name}” silinsin mi?"
+	},
+	"notifications": {
+		"subscribeFailed": "Bu tarayıcı bildirimlere abone edilemedi.",
+		"updateFailed": "Bildirimler güncellenemedi."
+	},
+	"openAgentEditor": {
+		"forbidden": "Bu ajanı yapılandırma izniniz yok. Ajanın sahibinden veya bir çalışma alanı yöneticisinden size düzenleyici erişimi vermesini isteyin."
+	},
+	"unsavedChanges": {
+		"confirm": "Değişiklikleri at",
+		"description": "Bu sayfadan ayrılırsanız değişiklikleriniz kaybolacak.",
+		"title": "Kaydedilmemiş değişiklikler atılsın mı?"
+	}
+}

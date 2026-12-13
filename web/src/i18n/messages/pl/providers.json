@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Ładowanie obszaru roboczego",
+		"loading": "Ładowanie obszaru roboczego…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Adres URL autoryzacji jest nieprawidłowy.",
+		"missingSignIn": "Na tym serwerze brakuje osobnej strony logowania wymaganej do ręcznej autoryzacji OAuth.",
+		"allowPopups": "Zezwól na wyskakujące okienka dla tej witryny i spróbuj ponownie.",
+		"clipboardEmpty": "Schowek jest pusty.",
+		"clipboardFailed": "Nie udało się odczytać schowka. Wklej pełny adres bezpośrednio w polu.",
+		"pasteAddress": "Wklej pełny adres z przeglądarki.",
+		"finishFailed": "Nie udało się dokończyć połączenia. Rozpocznij autoryzację od nowa i spróbuj ponownie.",
+		"connected": "Połączono z {name}.",
+		"refreshFailed": "Połączono, ale nie udało się automatycznie odświeżyć tej strony.",
+		"title": "Połącz z {name}",
+		"titleFallback": "Połącz z serwerem MCP",
+		"description": "Najpierw się zaloguj, potem rozpocznij autoryzację i przekaż adres przekierowania.",
+		"stepsLabel": "Kroki połączenia OAuth",
+		"stepsTitle": "Kroki połączenia",
+		"steps": {
+			"signIn": "Zaloguj się do usługi",
+			"redirect": "Uzyskaj adres przekierowania",
+			"callback": "Wklej adres zwrotny"
+		},
+		"signIn": {
+			"title": "Zaloguj się do {name}",
+			"titleFallback": "Zaloguj się do usługi",
+			"body": "Najpierw otwórz usługę i dokończ logowanie. Ten krok nie uruchamia OAuth i nie przekieruje Cię na 127.0.0.1.",
+			"open": "Otwórz {name}",
+			"openFallback": "Otwórz usługę"
+		},
+		"redirect": {
+			"title": "Uzyskaj adres przekierowania",
+			"body": "Teraz rozpocznij autoryzację. Usługa otworzy się ponownie i po zatwierdzeniu przekieruje przeglądarkę na 127.0.0.1.",
+			"note": "Przeglądarka może zgłosić, że nie może się połączyć. To normalne. Nie zamykaj tej strony, aby móc skopiować jej pełny adres.",
+			"button": "Uzyskaj adres przekierowania"
+		},
+		"callback": {
+			"title": "Wklej adres zwrotny",
+			"body": "Skopiuj pełny adres 127.0.0.1 z paska adresu przeglądarki i wklej go poniżej.",
+			"paste": "Wklej adres ze schowka",
+			"label": "Adres zwrotny",
+			"sensitive": "Adres zwrotny jest poufny i tymczasowy. Nie udostępniaj go."
+		}
+	},
+	"onboarding": {
+		"title": "Dostosuj swoje środowisko",
+		"description": "{steps, select, two {Dwa szybkie wybory} other {Trzy szybkie wybory}}, aby {appName} działał tak, jak lubisz.",
+		"stepsLabel": "Kroki konfiguracji preferencji",
+		"skip": "Pomiń na razie",
+		"finish": "Zakończ",
+		"saveFailed": "Nie udało się zapisać postępu konfiguracji. Spróbuj ponownie.",
+		"webPush": {
+			"loading": "Sprawdzanie stanu powiadomień…",
+			"unsupported": "Ta przeglądarka nie obsługuje powiadomień Web Push.",
+			"notConfigured": "Powiadomienia przeglądarki nie są skonfigurowane w tym wdrożeniu.",
+			"denied": "Uprawnienie jest zablokowane. Najpierw zezwól na powiadomienia w ustawieniach przeglądarki.",
+			"disabled": "Otrzymuj powiadomienie systemowe, gdy agent skończy pracę, nawet w tle.",
+			"enabled": "Powiadomienia systemowe są włączone w tej przeglądarce.",
+			"error": "Nie udało się sprawdzić stanu powiadomień."
+		},
+		"notifications": {
+			"title": "Powiadomienia przeglądarki",
+			"description": "Pozwól, aby {appName} informował Cię o gotowej odpowiedzi, nawet gdy pracujesz w innej karcie lub aplikacji.",
+			"settingTitle": "Powiadamiaj mnie, gdy agent skończy pracę",
+			"settingDescription": "To uprawnienie dotyczy tej przeglądarki i można je później zmienić."
+		},
+		"sound": {
+			"title": "Dźwięk odpowiedzi",
+			"description": "Krótki dźwięk dyskretnie zasygnalizuje, że bieżąca odpowiedź jest gotowa.",
+			"settingTitle": "Odtwarzaj dźwięk, gdy odpowiedź jest gotowa",
+			"settingDescription": "Przydatne, gdy długa odpowiedź generuje się w tle."
+		},
+		"links": {
+			"title": "Linki zewnętrzne",
+			"description": "Zdecyduj, czy przed opuszczeniem aplikacji przez link asystenta ma się pojawiać potwierdzenie bezpieczeństwa.",
+			"settingTitle": "Potwierdzaj przed otwarciem linków zewnętrznych",
+			"settingDescription": "Ctrl/Cmd+kliknięcie nadal otwiera link bezpośrednio w nowej karcie."
+		}
+	}
+}

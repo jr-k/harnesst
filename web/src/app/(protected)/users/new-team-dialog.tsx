@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
 	Dialog,
@@ -32,6 +33,8 @@ export default function NewTeamDialog({
 	onTeamCreated,
 	onTeamUpdated,
 }: NewTeamDialogProps) {
+	const t = useTranslations("users.teamDialog");
+	const tc = useTranslations("common");
 	const isEdit = !!team;
 	const [name, setName] = useState(team?.name ?? "");
 	const [color, setColorState] = useState<string>(
@@ -60,7 +63,7 @@ export default function NewTeamDialog({
 			}
 			onOpenChange(false);
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, tc("somethingWentWrong")));
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -70,10 +73,8 @@ export default function NewTeamDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="sm:max-w-[560px]">
 				<DialogHeader>
-					<DialogTitle>{isEdit ? "Edit team" : "New team"}</DialogTitle>
-					<DialogDescription>
-						Group members so they share a set of agents
-					</DialogDescription>
+					<DialogTitle>{isEdit ? t("editTitle") : t("newTitle")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 
 				<form
@@ -93,13 +94,13 @@ export default function NewTeamDialog({
 							htmlFor="team-name"
 							className="text-[13px] font-semibold text-ink dark:text-panel-button"
 						>
-							Name
+							{tc("name")}
 						</label>
 						<input
 							id="team-name"
 							type="text"
 							autoFocus
-							placeholder="e.g. Marketing"
+							placeholder={t("namePlaceholder")}
 							value={name}
 							onChange={(e) => {
 								setName(e.target.value);
@@ -110,14 +111,14 @@ export default function NewTeamDialog({
 
 					<div className="flex flex-col gap-2.5">
 						<span className="text-[13px] font-semibold text-ink dark:text-panel-button">
-							Color
+							{t("color")}
 						</span>
 						<div className="flex flex-wrap items-center gap-2.5">
 							{AGENT_COLORS.map((c) => (
 								<button
 									key={c}
 									type="button"
-									aria-label={`Color ${c}`}
+									aria-label={t("colorOption", { color: c })}
 									aria-pressed={color === c}
 									title={c}
 									onClick={() => {
@@ -132,7 +133,7 @@ export default function NewTeamDialog({
 								/>
 							))}
 							<label
-								title="Custom color"
+								title={t("customColor")}
 								className={`relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110 ${
 									isCustomColor
 										? "ring-2 ring-brand ring-offset-2 dark:ring-offset-card"
@@ -146,7 +147,7 @@ export default function NewTeamDialog({
 								<input
 									type="color"
 									value={color}
-									aria-label="Custom team color"
+									aria-label={t("customTeamColor")}
 									onChange={(event) => {
 										setColor(event.target.value.toUpperCase());
 									}}
@@ -155,7 +156,7 @@ export default function NewTeamDialog({
 							</label>
 							<input
 								type="text"
-								aria-label="Hex color"
+								aria-label={t("hexColor")}
 								spellCheck={false}
 								maxLength={7}
 								value={hexDraft}
@@ -180,10 +181,10 @@ export default function NewTeamDialog({
 								onOpenChange(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton type="submit" disabled={isSubmitting || !name.trim()}>
-							{isSubmitting ? "Saving…" : isEdit ? "Save" : "Create team"}
+							{isSubmitting ? tc("saving") : isEdit ? tc("save") : t("create")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

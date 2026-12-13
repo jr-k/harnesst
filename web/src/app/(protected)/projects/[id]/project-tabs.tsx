@@ -7,6 +7,7 @@ import {
 	Files,
 	ScrollText,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { SegmentedTabs } from "@/components/ui/segmented-tabs";
@@ -37,6 +38,7 @@ export function SystemPromptPanel({
 	/** In a side panel, whose header already names it. */
 	compact?: boolean;
 }) {
+	const t = useTranslations("projects.instructions");
 	const updateConfig = useProjectsStore((state) => state.updateProjectConfig);
 	const refreshDetail = useProjectsStore(
 		(state) => state.refreshProjectDetail,
@@ -104,12 +106,10 @@ export function SystemPromptPanel({
 			setDraft(updated.systemPrompt);
 			setRevision(updated.revision);
 			setRemote(null);
-			toast.success("System prompt saved.");
+			toast.success(t("saved"));
 		} catch (error) {
 			if (toApiError(error).status === 409) {
-				toast.error(
-					"The project changed elsewhere. Review the latest version before discarding your draft.",
-				);
+				toast.error(t("conflict"));
 				try {
 					const fresh = await refreshDetail(detail.id);
 					setRemote({
@@ -117,11 +117,11 @@ export function SystemPromptPanel({
 						revision: fresh.revision,
 					});
 				} catch {
-					toast.error("The latest project could not be loaded.");
+					toast.error(t("reloadFailed"));
 				}
 			} else {
 				toast.error(
-					getApiErrorMessage(error, "The system prompt could not be saved."),
+					getApiErrorMessage(error, t("saveFailed")),
 				);
 			}
 		} finally {
@@ -141,7 +141,7 @@ export function SystemPromptPanel({
 					<div className="min-w-0 flex-1">
 						{!compact && (
 							<h2 className="text-[14px] font-semibold text-foreground">
-								Project instructions
+								{t("title")}
 							</h2>
 						)}
 						<p
@@ -150,8 +150,7 @@ export function SystemPromptPanel({
 								!compact && "mt-0.5",
 							)}
 						>
-							Applied to every conversation and trigger in this project, on
-							top of the instructions of each agent.
+							{t("description")}
 						</p>
 					</div>
 					<ModeToggle
@@ -164,7 +163,7 @@ export function SystemPromptPanel({
 					<div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 						<CircleAlert className="size-3.5 shrink-0 text-warning" />
 						<p className="min-w-0 flex-1 text-[12px] leading-4 text-warning">
-							The system prompt changed elsewhere. Your draft is preserved.
+							{t("changedElsewhere")}
 						</p>
 						<button
 							type="button"
@@ -176,7 +175,7 @@ export function SystemPromptPanel({
 							}}
 							className="cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline"
 						>
-							Discard draft and reload
+							{t("discardAndReload")}
 						</button>
 					</div>
 				)}
@@ -185,7 +184,7 @@ export function SystemPromptPanel({
 						<MarkdownPreview
 							content={draft}
 							canManage={detail.canManage}
-							emptyLabel="No instructions yet."
+							emptyLabel={t("empty")}
 							onEdit={() => {
 								setMode("edit");
 							}}
@@ -204,8 +203,8 @@ export function SystemPromptPanel({
 									void save();
 								}
 							}}
-							aria-label="Project instructions"
-							placeholder="Describe the project, its goals, constraints, and working conventions."
+							aria-label={t("title")}
+							placeholder={t("placeholder")}
 							className={cn(editorFieldClass, "min-h-0 flex-1 px-5 py-4")}
 						/>
 					)}
@@ -216,9 +215,11 @@ export function SystemPromptPanel({
 							disabled={false}
 							hint={
 								<>
-									Markdown / {draft.length.toLocaleString()} characters /{" "}
+									{t("stats", { count: draft.length })}{" "}
 									<span className="max-sm:hidden">
-										Press <Kbd>⌘</Kbd> <Kbd>S</Kbd> to save
+										{t.rich("saveHint", {
+											key: (chunks) => <Kbd>{chunks}</Kbd>,
+										})}
 									</span>
 								</>
 							}
@@ -238,7 +239,7 @@ export function SystemPromptPanel({
 						/>
 					) : (
 						<p className="border-t border-hairline px-4 py-2.5 text-[11.5px] text-meta dark:border-white/[0.06] dark:text-panel-dim">
-							You have read-only access to this project.
+							{t("readOnly")}
 						</p>
 					)}
 				</div>
@@ -267,6 +268,7 @@ export function ProjectTabs({
 	trailing?: ReactNode;
 	explorer: ReactNode;
 }) {
+	const t = useTranslations("projects.tabs");
 	const [dirtyPanels, setDirtyPanels] = useState({
 		prompt: false,
 		context: false,
@@ -311,22 +313,22 @@ export function ProjectTabs({
 					tabs={[
 						{
 							key: "explorer",
-							label: "Explorer",
+							label: t("explorer"),
 							icon: FolderTree,
 							count: detail.threads.length,
 						},
 						{
 							key: "prompt",
-							label: "Instructions",
+							label: t("instructions"),
 							icon: ScrollText,
-							alert: dirtyPanels.prompt ? "Unsaved changes" : undefined,
+							alert: dirtyPanels.prompt ? t("unsavedChanges") : undefined,
 						},
 						{
 							key: "context",
-							label: "Context",
+							label: t("context"),
 							icon: Files,
 							count: detail.contextFiles.length,
-							alert: dirtyPanels.context ? "Unsaved changes" : undefined,
+							alert: dirtyPanels.context ? t("unsavedChanges") : undefined,
 						},
 					]}
 				/>

@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Projektin näkyvyyttä ei voitu tallentaa.",
+		"saving": "Tallennetaan projektin näkyvyyttä"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agentti",
+			"project": "Projekti",
+			"trigger": "Laukaisin",
+			"mcpServer": "MCP-palvelin",
+			"skill": "Taito"
+		},
+		"roles": {
+			"target": "Pyydetty",
+			"required": "Pakollinen",
+			"suggested": "Ehdotettu"
+		},
+		"cannotManage": "Et voi muuttaa tätä itse.",
+		"applyFailed": "Käyttöoikeuksien muutoksia ei voitu ottaa käyttöön.",
+		"title": "Tarkista käyttöoikeuksien muutokset",
+		"description": "Kun muutat sitä, kenellä on pääsy kohteeseen <strong>{name}</strong>, muutos vaikuttaa siihen linkitettyihin resursseihin.",
+		"descriptionWithSummary": "Kun muutat sitä, kenellä on pääsy kohteeseen <strong>{name}</strong>, muutos vaikuttaa siihen linkitettyihin resursseihin: {summary}.",
+		"descriptionFallback": "Tämä muutos vaikuttaa linkitettyihin resursseihin.",
+		"summaryBoth": "{required, plural, one {# pakollinen muutos} other {# pakollista muutosta}} ja {suggested, plural, one {# ehdotus} other {# ehdotusta}}",
+		"summaryRequired": "{required, plural, one {# pakollinen muutos} other {# pakollista muutosta}}",
+		"summarySuggested": "{suggested, plural, one {# ehdotus} other {# ehdotusta}}",
+		"blocked": "Tätä muutosta ei voi vielä ottaa käyttöön.",
+		"optionalHint": "Ehdotukset ovat valinnaisia: voit muuttaa vain kohteen {name} ja jakaa loput myöhemmin.",
+		"optionalHintFallback": "Ehdotukset ovat valinnaisia: voit muuttaa vain pyydetyn resurssin ja jakaa loput myöhemmin.",
+		"onlyThis": "{kind, select, agent {Vain tämä agentti} project {Vain tämä projekti} trigger {Vain tämä laukaisin} mcpServer {Vain tämä MCP-palvelin} other {Vain tämä taito}}",
+		"skipSuggestions": "Ohita ehdotukset",
+		"applying": "Otetaan käyttöön…",
+		"apply": "Ota käyttöön {count, plural, one {# muutos} other {# muutosta}}"
+	}
+}

@@ -19,6 +19,7 @@ import {
 	Webhook,
 	type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import TriggerCard from "@/app/(protected)/triggers/components/trigger-card";
 import {
@@ -73,10 +74,12 @@ interface TriggerListProps {
 	onClearSearch: () => void;
 }
 
-function triggerFrequency(trigger: Trigger): string {
+type TriggersT = ReturnType<typeof useTranslations<"triggers">>;
+
+function triggerFrequency(trigger: Trigger, t: TriggersT): string {
 	return trigger.triggerType === "schedule"
 		? describeSchedule(parseCronExpression(trigger.cronExpression))
-		: "Webhook";
+		: t("tabs.webhook");
 }
 
 interface TriggerPlacement {
@@ -111,10 +114,11 @@ function TriggerProjectCell({
 	trigger: Trigger;
 	projects: ProjectTree[];
 }) {
+	const t = useTranslations("triggers.list");
 	if (!trigger.projectId) {
 		return (
 			<span className="text-[11.5px] text-ghost dark:text-panel-dim">
-				No project
+				{t("noProject")}
 			</span>
 		);
 	}
@@ -122,7 +126,7 @@ function TriggerProjectCell({
 	if (!placement) {
 		return (
 			<span className="text-[11.5px] text-meta dark:text-panel-dim">
-				Project not visible
+				{t("projectNotVisible")}
 			</span>
 		);
 	}
@@ -154,23 +158,27 @@ function TriggerProjectCell({
 	);
 }
 
-function triggerOptions(trigger: Trigger): [string, LucideIcon, boolean][] {
+function triggerOptions(
+	trigger: Trigger,
+	t: TriggersT,
+): [string, LucideIcon, boolean][] {
 	return [
-		["Push notifications", Bell, trigger.notificationsEnabled],
-		["Run once", Repeat1, trigger.runOnce],
-		["Complete automatically", CircleCheck, trigger.autoComplete],
+		[t("options.pushNotifications"), Bell, trigger.notificationsEnabled],
+		[t("options.runOnce"), Repeat1, trigger.runOnce],
+		[t("options.autoComplete"), CircleCheck, trigger.autoComplete],
 	];
 }
 
 function TriggerOptionIcons({ trigger }: { trigger: Trigger }) {
+	const t = useTranslations("triggers");
 	return (
 		<div className="flex items-center gap-2.5">
-			{triggerOptions(trigger).map(([label, Icon, enabled]) => (
+			{triggerOptions(trigger, t).map(([label, Icon, enabled]) => (
 				<Tooltip key={label} delayDuration={250}>
 					<TooltipTrigger asChild>
 						<span
 							role="img"
-							aria-label={`${label}: ${enabled ? "on" : "off"}`}
+							aria-label={t("list.optionState", { label, enabled: String(enabled) })}
 							className="flex shrink-0"
 						>
 							<Icon
@@ -189,7 +197,9 @@ function TriggerOptionIcons({ trigger }: { trigger: Trigger }) {
 						className="px-2 py-1 text-[10.5px] font-medium shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
 					>
 						{label}
-						<span className="ml-1.5 opacity-60">{enabled ? "On" : "Off"}</span>
+						<span className="ml-1.5 opacity-60">
+							{enabled ? t("list.on") : t("list.off")}
+						</span>
 					</TooltipContent>
 				</Tooltip>
 			))}
@@ -206,6 +216,9 @@ export default function TriggerList({
 	filterTeamIds,
 	onClearSearch,
 }: TriggerListProps) {
+	const t = useTranslations("triggers.list");
+	const tt = useTranslations("triggers");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const triggers = useTriggersStore((state) => state.triggers);
 	const isInitialized = useTriggersStore((state) => state.isInitialized);
@@ -241,7 +254,7 @@ export default function TriggerList({
 			trigger.instructions,
 			trigger.group,
 			trigger.timezone,
-			triggerFrequency(trigger),
+			triggerFrequency(trigger, tt),
 			agentName,
 			placement?.project,
 			placement?.folder,
@@ -266,10 +279,9 @@ export default function TriggerList({
 	const handleDelete = async (id: string) => {
 		if (
 			!(await confirmDialog({
-				title: "Delete this trigger?",
-				description:
-					"Its configuration will be removed permanently. Existing run history is unaffected.",
-				confirmLabel: "Delete trigger",
+				title: tt("deleteDialog.title"),
+				description: tt("deleteDialog.description"),
+				confirmLabel: tt("deleteDialog.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -277,7 +289,7 @@ export default function TriggerList({
 		}
 		deleteTrigger(id).catch((error) => {
 			console.error("Error deleting trigger:", error);
-			toast.error("Failed to delete trigger. Please try again.");
+			toast.error(tt("errors.deleteRetry"));
 		});
 	};
 
@@ -285,7 +297,7 @@ export default function TriggerList({
 		if (!canCreate) return;
 		try {
 			const base = {
-				name: `${trigger.name} copy`,
+				name: t("copyName", { name: trigger.name }),
 				group: trigger.group,
 				instructions: trigger.instructions,
 				agentId: trigger.agentId,
@@ -309,19 +321,17 @@ export default function TriggerList({
 							...base,
 							triggerType: "webhook",
 						});
-			toast.success(`Duplicated as “${created.name}” and paused.`);
+			toast.success(t("duplicated", { name: created.name }));
 			router.push(`/triggers/${created.id}`);
 		} catch (error: unknown) {
-			toast.error(
-				getApiErrorMessage(error, "Could not duplicate the trigger."),
-			);
+			toast.error(getApiErrorMessage(error, t("duplicateError")));
 		}
 	};
 
 	const handleRunNow = (trigger: Trigger) => {
 		runTrigger(trigger).catch((error: unknown) => {
 			console.error("Error running trigger:", error);
-			toast.error("Failed to run the trigger. Please try again.");
+			toast.error(tt("errors.runRetry"));
 		});
 	};
 
@@ -329,7 +339,7 @@ export default function TriggerList({
 		updateTrigger(trigger.id, { isActive: !trigger.isActive }).catch(
 			(error: unknown) => {
 				console.error("Error updating trigger:", error);
-				toast.error("Failed to update trigger. Please try again.");
+				toast.error(tt("errors.updateRetry"));
 			},
 		);
 	};
@@ -343,28 +353,28 @@ export default function TriggerList({
 				<span className="flex items-center gap-2.5">
 					<Checkbox
 						checked={false}
-						aria-label="Select all triggers"
+						aria-label={t("selectAllTriggers")}
 						onCheckedChange={selection.toggleAll}
 					/>
 					<button
 						type="button"
 						onClick={selection.toggleAll}
-						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand"
+						className="cursor-pointer whitespace-nowrap text-[12px]! font-semibold text-foreground hover:text-brand"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
 			sortValue: (trigger) => trigger.name,
-			sortLabel: "Name",
+			sortLabel: tc("name"),
 			cell: (trigger) => (
 				<div className="flex min-w-0 items-center gap-2.5">
 					<SelectableLeading
 						selected={selection.isSelected(trigger.id)}
 						selectionMode={selection.selectionMode}
 						disabled={!trigger.canManage}
-						label={`Select ${trigger.name}`}
+						label={tt("selectTrigger", { name: trigger.name })}
 						onToggle={(shiftKey) => {
 							selection.toggle(trigger.id, shiftKey);
 						}}
@@ -384,7 +394,7 @@ export default function TriggerList({
 							{!trigger.modelAvailable && (
 								<TriangleAlert
 									className="size-3.5 shrink-0 text-warning"
-									aria-label="Model unavailable"
+									aria-label={tt("modelUnavailable")}
 								/>
 							)}
 						</div>
@@ -397,7 +407,7 @@ export default function TriggerList({
 		},
 		{
 			key: "agent",
-			header: "Agent",
+			header: t("columns.agent"),
 			width: "170px",
 			sortValue: (trigger) =>
 				agents.find((candidate) => candidate.id === trigger.agentId)?.name,
@@ -414,7 +424,7 @@ export default function TriggerList({
 							size="xs"
 						/>
 						<span className="truncate text-[12px] font-medium text-subtle dark:text-muted-foreground">
-							{agent?.name ?? "Unknown agent"}
+							{agent?.name ?? tt("unknownAgent")}
 						</span>
 					</div>
 				);
@@ -422,7 +432,7 @@ export default function TriggerList({
 		},
 		{
 			key: "project",
-			header: "Project",
+			header: t("columns.project"),
 			width: "170px",
 			sortValue: (trigger) => triggerPlacement(trigger, projects)?.project,
 			cell: (trigger) => (
@@ -431,9 +441,9 @@ export default function TriggerList({
 		},
 		{
 			key: "frequency",
-			header: "Frequency",
+			header: t("columns.frequency"),
 			width: "180px",
-			sortValue: triggerFrequency,
+			sortValue: (trigger) => triggerFrequency(trigger, tt),
 			cell: (trigger) => (
 				<div className="flex min-w-0 items-center gap-2 text-[11.5px] text-subtle dark:text-muted-foreground">
 					{trigger.triggerType === "schedule" ? (
@@ -441,13 +451,13 @@ export default function TriggerList({
 					) : (
 						<Webhook className="size-3.5 shrink-0 text-meta" />
 					)}
-					<span className="truncate">{triggerFrequency(trigger)}</span>
+					<span className="truncate">{triggerFrequency(trigger, tt)}</span>
 				</div>
 			),
 		},
 		{
 			key: "nextRun",
-			header: "Next run",
+			header: t("columns.nextRun"),
 			width: "160px",
 			sortValue: (trigger) =>
 				trigger.triggerType === "schedule" && trigger.nextRunAt
@@ -457,17 +467,17 @@ export default function TriggerList({
 				<span className="font-mono text-[11px] text-meta dark:text-panel-dim">
 					{trigger.triggerType === "webhook"
 						? trigger.isActive
-							? "On request"
-							: "Paused"
+							? t("onRequest")
+							: tt("status.paused")
 						: trigger.nextRunAt
 							? formatRunAt(trigger.nextRunAt, trigger.timezone)
-							: "Paused"}
+							: tt("status.paused")}
 				</span>
 			),
 		},
 		{
 			key: "visibility",
-			header: "Visibility",
+			header: t("columns.visibility"),
 			width: "120px",
 			sortValue: (trigger) => trigger.visibility,
 			cell: (trigger) => (
@@ -479,13 +489,13 @@ export default function TriggerList({
 		},
 		{
 			key: "options",
-			header: "Options",
+			header: t("columns.options"),
 			width: "84px",
 			cell: (trigger) => <TriggerOptionIcons trigger={trigger} />,
 		},
 		{
 			key: "usage",
-			header: "This month",
+			header: t("columns.usage"),
 			width: "140px",
 			hideBelowLg: true,
 			cell: (trigger) => (
@@ -517,20 +527,22 @@ export default function TriggerList({
 								: `/triggers/${trigger.id}`
 						}
 					>
-						{trigger.canManage ? "Edit" : "Open"}
+						{trigger.canManage ? tc("edit") : tc("open")}
 					</RowActionLink>
 					{trigger.canManage && (
 						<DropdownMenu
 							items={[
 								{
-									label: "Run now",
+									label: tt("actions.runNow"),
 									icon: <Play />,
 									onClick: () => {
 										handleRunNow(trigger);
 									},
 								},
 								{
-									label: trigger.isActive ? "Pause" : "Resume",
+									label: trigger.isActive
+										? tt("actions.pause")
+										: tt("actions.resume"),
 									icon: trigger.isActive ? <Pause /> : <Play />,
 									onClick: () => {
 										handleToggleActive(trigger);
@@ -539,7 +551,7 @@ export default function TriggerList({
 								...(canCreate
 									? [
 											{
-												label: "Duplicate",
+												label: tt("actions.duplicate"),
 												icon: <Copy />,
 												onClick: () => {
 													void handleDuplicate(trigger);
@@ -549,7 +561,7 @@ export default function TriggerList({
 									: []),
 								{ separator: true as const },
 								{
-									label: "Delete",
+									label: tc("delete"),
 									icon: <Trash2 />,
 									destructive: true,
 									onClick: () => {
@@ -573,7 +585,7 @@ export default function TriggerList({
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel="Delete"
+				actionLabel={tc("delete")}
 				onAction={() => {
 					setBulkOpen(true);
 				}}
@@ -582,14 +594,14 @@ export default function TriggerList({
 			<BulkConfirmDialog
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
-				title="Delete selected triggers?"
-				description="Their configurations will be removed permanently. Existing run history is unaffected."
+				title={t("bulkDelete.title")}
+				description={t("bulkDelete.description")}
 				items={selectedTriggers.map((trigger) => ({
 					id: trigger.id,
 					name: trigger.name,
 				}))}
-				confirmLabel="Delete"
-				busyLabel="Deleting…"
+				confirmLabel={tc("delete")}
+				busyLabel={tc("deleting")}
 				onConfirm={async (items) => {
 					const results = await Promise.allSettled(
 						items.map((item) => deleteTrigger(item.id)),
@@ -604,7 +616,10 @@ export default function TriggerList({
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Delete failed."),
+								message: getApiErrorMessage(
+									result.reason,
+									t("bulkDelete.failed"),
+								),
 							});
 					});
 					selection.remove(succeeded);
@@ -638,10 +653,10 @@ export default function TriggerList({
 				</div>
 				<div className="text-center">
 					<p className="font-[family-name:var(--font-jakarta-sans)] text-[16px] font-bold text-ink dark:text-foreground">
-						No triggers yet
+						{t("empty.title")}
 					</p>
 					<p className="mt-1 font-[family-name:var(--font-dm-sans)] text-[13.5px] text-label dark:text-muted-foreground">
-						Run an agent from a schedule or an external webhook.
+						{t("empty.description")}
 					</p>
 				</div>
 				{canCreate && (
@@ -650,7 +665,7 @@ export default function TriggerList({
 						className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-[7px] text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90"
 					>
 						<Plus className="size-4" />
-						New trigger
+						{tt("actions.new")}
 					</Link>
 				)}
 			</div>
@@ -662,21 +677,21 @@ export default function TriggerList({
 			<div className="py-16 text-center font-[family-name:var(--font-dm-sans)] text-[13.5px] text-meta dark:text-muted-foreground">
 				{query ? (
 					<>
-						No trigger matches “{search}”.{" "}
+						{t("noMatch", { search })}{" "}
 						<button
 							type="button"
 							onClick={onClearSearch}
-							className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
+							className="cursor-pointer whitespace-nowrap font-semibold text-brand hover:underline dark:text-panel-terminal"
 						>
-							Clear search
+							{t("clearSearch")}
 						</button>
 					</>
 				) : scope !== "all" ? (
-					"No trigger matches this visibility filter."
+					t("noScopeMatch")
 				) : view === "active" ? (
-					"No active triggers."
+					t("noActive")
 				) : (
-					"No paused triggers."
+					t("noPaused")
 				)}
 			</div>
 		);

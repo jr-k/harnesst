@@ -7,6 +7,7 @@ import type {
 import { isAIMessage, isToolMessage } from "@langchain/core/messages";
 import type { AssembledToolCall, ToolCallStatus } from "@langchain/react";
 import { parseToolPayload } from "@langchain/langgraph-sdk/stream";
+import { getTranslator } from "@/i18n/translator";
 import { extractToolErrorText } from "@/lib/utils/tool-content";
 
 /** Where an MCP-app tool renders: the app resource and the server that owns it. */
@@ -111,7 +112,8 @@ function toView(
       status === "error"
         ? result
           ? extractToolErrorText(result.content)
-          : (handle?.error ?? "Tool execution failed")
+          : (handle?.error ??
+            getTranslator("lib.transcript")("toolExecutionFailed"))
         : undefined,
     artifact: (result?.artifact ?? wrapped?.artifact) as
       | Record<string, unknown>

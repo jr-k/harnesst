@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "LLM を接続",
+		"description": "支払い方法を選んでプロバイダーを接続し、ワークスペースで使用できるモデルを選択してください。認証情報は暗号化してから保存されます。",
+		"howYouPay": "支払い方法",
+		"howPaidAria": "モデルの支払い方法",
+		"billing": {
+			"apiKey": "API キー",
+			"apiKeyDescription": "プロバイダーにトークン単位で支払うか、Ollama のエンドポイントを指定します。",
+			"subscription": "サブスクリプション",
+			"subscriptionDescription": "ご自身の Claude または ChatGPT のプランでサインインします。"
+		},
+		"yourPlan": "あなたのプラン",
+		"planDescriptionDesktop": "プランのモデルはすぐに有効になり、下で細かく調整できます。",
+		"planDescription": "このプランはあなた自身の会話とトリガーを実行し、プランのモデルはすぐに有効になります。他のメンバーはワークスペースの API キーを使うか、プロフィールから自分のプランを接続します。",
+		"enablingModels": "プランのモデルを有効にしています…",
+		"footerKeys": "キーは後から<strong>設定 → モデル</strong>で追加・置き換えできます",
+		"footerSubscriptions": "サブスクリプションは後から<strong>プロフィール → 接続済みのアカウント</strong>で管理できます",
+		"continueToAgents": "エージェントへ進む",
+		"openingAgents": "エージェントを開いています…"
+	}
+}

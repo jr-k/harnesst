@@ -1,6 +1,7 @@
 import axios from "axios";
 import snakecaseKeys from "snakecase-keys";
 
+import { getActiveLocale } from "@/i18n/translator";
 import { toApiError } from "@/lib/api/errors";
 import { ensureSignedIn } from "@/lib/api/session";
 
@@ -92,6 +93,8 @@ api.interceptors.request.use((config) => {
 	if (config.params && typeof config.params === "object") {
 		config.params = snakecaseKeys(config.params, { deep: true });
 	}
+	// Server messages (validation errors and the like) come back in it.
+	if (!isServer) config.headers.set("Accept-Language", getActiveLocale());
 	return config;
 });
 

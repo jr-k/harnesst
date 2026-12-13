@@ -1,8 +1,9 @@
 "use client";
 
 import { Gauge } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Money, TokenBar, TrendChip } from "@/components/usage/usage-badge";
-import { formatCount, formatMoney, formatTokens } from "@/lib/usage/format";
+import { formatCount, formatMoney, formatPercent, formatTokens } from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import type { UsageBudget, UsageTotals } from "@/types/usage";
 
@@ -46,7 +47,6 @@ export function UsageKpis({
 	currency,
 	days,
 	compare,
-	previousLabel,
 	budget,
 	canManage,
 	onSetBudget,
@@ -57,30 +57,31 @@ export function UsageKpis({
 	days: number;
 	/** False for all time: there is no previous period. */
 	compare: boolean;
-	previousLabel: string;
 	budget: UsageBudget | null;
 	canManage: boolean;
 	onSetBudget: () => void;
 }) {
+	const t = useTranslations("usage.kpis");
 	const perCall = totals.calls ? totals.cost / totals.calls : 0;
 	return (
 		<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 			<Kpi
-				label="Spend"
+				label={t("spend")}
 				value={<Money totals={totals} currency={currency} />}
 				current={compare ? totals.cost : undefined}
 				previous={compare ? previousTotals.cost : undefined}
 			>
 				{compare ? (
-					<>
-						<Money totals={previousTotals} currency={currency} /> over {previousLabel}
-					</>
+					t.rich("previousSpend", {
+						days,
+						money: () => <Money totals={previousTotals} currency={currency} />,
+					})
 				) : (
-					<>{formatMoney(totals.cost / Math.max(days, 1), currency)} per day on average</>
+					t("perDay", { amount: formatMoney(totals.cost / Math.max(days, 1), currency) })
 				)}
 			</Kpi>
 			<Kpi
-				label="Tokens"
+				label={t("tokens")}
 				value={formatTokens(totals.tokens.total)}
 				current={compare ? totals.tokens.total : undefined}
 				previous={compare ? previousTotals.tokens.total : undefined}
@@ -88,43 +89,45 @@ export function UsageKpis({
 				<TokenBar totals={totals} />
 			</Kpi>
 			<Kpi
-				label="Model calls"
+				label={t("modelCalls")}
 				value={formatCount(totals.calls)}
 				current={compare ? totals.calls : undefined}
 				previous={compare ? previousTotals.calls : undefined}
 			>
 				{totals.calls > 0 ? (
 					<>
-						{formatMoney(perCall, currency)} and{" "}
-						{formatTokens(Math.round(totals.tokens.total / totals.calls))} tokens per call
+						{t("perCall", {
+							amount: formatMoney(perCall, currency),
+							tokens: formatTokens(Math.round(totals.tokens.total / totals.calls)),
+						})}
 						{totals.unpricedCalls > 0 && (
 							<span className="block">
-								{formatCount(totals.unpricedCalls)} calls on models without a price
+								{t("unpricedCalls", { count: totals.unpricedCalls })}
 							</span>
 						)}
 					</>
 				) : (
-					"No model calls in this period"
+					t("noCalls")
 				)}
 			</Kpi>
 			{budget ? (
 				<BudgetCard budget={budget} currency={currency} />
 			) : (
 				<Kpi
-					label="Daily average"
+					label={t("dailyAverage")}
 					value={formatMoney(totals.cost / Math.max(days, 1), currency)}
 				>
 					{canManage ? (
 						<button
 							type="button"
-							className="flex cursor-pointer items-center gap-1.5 font-semibold text-brand hover:underline dark:text-panel-terminal"
+							className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap font-semibold text-brand hover:underline dark:text-panel-terminal"
 							onClick={onSetBudget}
 						>
 							<Gauge className="size-3.5" />
-							Set a monthly budget
+							{t("setBudget")}
 						</button>
 					) : (
-						`Over ${days} ${days === 1 ? "day" : "days"}`
+						t("overDays", { count: days })
 					)}
 				</Kpi>
 			)}
@@ -133,6 +136,7 @@ export function UsageKpis({
 }
 
 function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: string }) {
+	const t = useTranslations("usage.kpis");
 	const used = budget.monthToDate / budget.monthly;
 	const projected = budget.projected / budget.monthly;
 	const tone = used >= 1 ? "over" : projected > 1 ? "risk" : "ok";
@@ -145,16 +149,18 @@ function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: strin
 	return (
 		<div className={CARD}>
 			<div className="flex items-center justify-between gap-2">
-				<span className="text-[12.5px] font-medium text-meta dark:text-panel-dim">Monthly budget</span>
+				<span className="text-[12.5px] font-medium text-meta dark:text-panel-dim">
+					{t("monthlyBudget")}
+				</span>
 				<span
 					className={cn(
-						"rounded-full px-2 py-px text-[10.5px] font-semibold",
+						"shrink-0 whitespace-nowrap rounded-full px-2 py-px text-[10.5px] font-semibold",
 						tone === "over" && "bg-[#B04A3A]/10 text-[#B04A3A] dark:text-red-300",
 						tone === "risk" && "bg-warning-bg text-warning dark:bg-amber-950/40 dark:text-amber-300",
 						tone === "ok" && "bg-success-bg text-success dark:bg-emerald-950/40 dark:text-emerald-300",
 					)}
 				>
-					{tone === "over" ? "Over budget" : tone === "risk" ? "On track to exceed" : "On track"}
+					{tone === "over" ? t("overBudget") : tone === "risk" ? t("onTrackToExceed") : t("onTrack")}
 				</span>
 			</div>
 			<div className="mt-1.5 flex items-baseline gap-1.5">
@@ -162,7 +168,7 @@ function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: strin
 					{formatMoney(budget.monthToDate, currency)}
 				</span>
 				<span className="text-[13px] tabular-nums text-meta">
-					of {formatMoney(budget.monthly, currency)}
+					{t("ofBudget", { amount: formatMoney(budget.monthly, currency) })}
 				</span>
 			</div>
 			<div className="mt-auto pt-3">
@@ -177,8 +183,8 @@ function BudgetCard({ budget, currency }: { budget: UsageBudget; currency: strin
 					/>
 				</div>
 				<div className="mt-2 flex justify-between text-[12px] tabular-nums text-meta dark:text-panel-dim">
-					<span>{Math.round(used * 100)}% used</span>
-					<span>Projected {formatMoney(budget.projected, currency)}</span>
+					<span>{t("used", { percent: formatPercent(used) })}</span>
+					<span>{t("projected", { amount: formatMoney(budget.projected, currency) })}</span>
 				</div>
 			</div>
 		</div>

@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Rozmowy",
+		"agents": "Agenci",
+		"triggers": "Wyzwalacze",
+		"mcpServers": "Serwery MCP",
+		"skills": "Umiejętności",
+		"usage": "Użycie",
+		"users": "Użytkownicy"
+	},
+	"pageTitles": {
+		"newAgent": "Nowy agent",
+		"agentThreads": "Rozmowy agenta",
+		"agent": "Agent",
+		"agents": "Agenci",
+		"newTrigger": "Nowy wyzwalacz",
+		"triggers": "Wyzwalacze",
+		"addMcpServer": "Dodaj serwer MCP",
+		"mcpServers": "Serwery MCP",
+		"skills": "Umiejętności",
+		"usage": "Użycie",
+		"users": "Użytkownicy",
+		"projects": "Projekty",
+		"notifications": "Powiadomienia",
+		"settings": "Ustawienia"
+	},
+	"account": {
+		"home": "Strona główna",
+		"user": "Użytkownik",
+		"profile": "Profil",
+		"about": "Informacje",
+		"logOut": "Wyloguj się",
+		"workspace": "Obszar roboczy"
+	},
+	"theme": {
+		"label": "Motyw",
+		"light": "Jasny",
+		"system": "Systemowy",
+		"dark": "Ciemny"
+	},
+	"rail": {
+		"main": "Główne",
+		"conversations": "Rozmowy",
+		"hideConversations": "Ukryj rozmowy",
+		"noAgentTitle": "Nie ma jeszcze agenta do rozmowy",
+		"noAgentCreate": "Utwórz agenta, aby rozpocząć rozmowę.",
+		"noAgentAsk": "Poproś edytora obszaru roboczego o utworzenie agenta.",
+		"createAgent": "Utwórz agenta"
+	},
+	"titleBar": {
+		"forward": "Dalej",
+		"hideConversations": "Ukryj rozmowy",
+		"showConversations": "Pokaż rozmowy"
+	},
+	"supervision": {
+		"fallbackIdentity": "ten użytkownik",
+		"message": "Nadzorujesz: {identity}<muted> z uprawnieniami tego użytkownika</muted>",
+		"exitError": "Nie udało się zakończyć nadzoru.",
+		"exiting": "Kończenie…",
+		"exit": "Zakończ nadzór"
+	},
+	"subpage": {
+		"unsaved": "Niezapisane",
+		"readOnly": "Tylko do odczytu"
+	},
+	"workspacePage": {
+		"workspaceFallback": "obszar roboczy"
+	},
+	"noWorkspace": {
+		"openError": "Nie udało się otworzyć obszaru roboczego. Spróbuj ponownie.",
+		"chooseTitle": "Wybierz obszar roboczy",
+		"createTitle": "Utwórz obszar roboczy",
+		"chooseDescription": "Wybierz obszar roboczy, który chcesz otworzyć.",
+		"createDescription": "Nie należysz jeszcze do żadnego obszaru roboczego. Utwórz go, aby zacząć dodawać agentów, osoby i integracje.",
+		"signOut": "Wyloguj się",
+		"createWorkspace": "Utwórz obszar roboczy"
+	},
+	"thread": {
+		"untitled": "Rozmowa bez tytułu",
+		"updateError": "Nie udało się zaktualizować rozmowy.",
+		"markRead": "Oznacz jako przeczytaną",
+		"markUnread": "Oznacz jako nieprzeczytaną",
+		"markComplete": "Oznacz jako zakończoną",
+		"reopen": "Otwórz ponownie",
+		"move": "Przenieś rozmowę",
+		"delete": "Usuń rozmowę",
+		"running": "W toku",
+		"completed": "Zakończona",
+		"open": "Otwarta"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Koszt niedostępny",
+			"unavailableDescription": "Dla tych wywołań nie zachowano użycia tokenów ani cen z katalogu. Nowe wywołania zgodnych modeli będą automatycznie zawierać dane o użyciu.",
+			"input": "Wejście",
+			"cachedInput": "Wejście z pamięci podręcznej",
+			"cacheWrite": "Zapis do pamięci podręcznej",
+			"output": "Wyjście",
+			"tokens": "Tokeny",
+			"cost": "Koszt",
+			"total": "Razem",
+			"partial": "{unpriced} z {total, plural, one {# wywołania} few {# wywołań} many {# wywołań} other {# wywołania}} nie ma ceny ani danych o użyciu; ta suma częściowa obejmuje tylko wycenione wywołania.",
+			"unavailableLabel": "Niedostępne",
+			"noCalls": "Nie zarejestrowano jeszcze żadnych wywołań modelu.",
+			"estimated": "Szacunek według cen API. Twoja subskrypcja {name} pokrywa te wywołania."
+		},
+		"quota": {
+			"unavailableTitle": "Limit niedostępny",
+			"unavailableDescription": "{name} nie przekazał danych o użyciu Twojej subskrypcji. Spróbuj ponownie za chwilę.",
+			"plan": "Plan {plan}",
+			"subscription": "Subskrypcja",
+			"noLimit": "Dla tego planu nie zgłoszono limitu użycia.",
+			"limitReached": "Osiągnięto limit użycia. {name} odrzuca nowe żądania do czasu zresetowania limitu.",
+			"resetsNow": "Reset za chwilę",
+			"resetsInMinutes": "Reset za {minutes} min",
+			"resetsInHours": "Reset za {hours} godz. {minutes} min",
+			"resetsAt": "Reset: {date}"
+		},
+		"usage": {
+			"viewLabel": "Widok użycia",
+			"cost": "Koszt",
+			"quota": "Limit",
+			"modelAria": "Model {name}",
+			"quotaAria": "{window}: wykorzystano {percent}",
+			"costAria": "koszt {cost}",
+			"modelHint": "Model używany w tej rozmowie",
+			"mobileTitleWithQuota": "Model, koszt i limit",
+			"mobileTitle": "Model i koszt"
+		},
+		"project": {
+			"ariaLabel": "Projekt {label}",
+			"openPage": "Otwórz stronę projektu",
+			"openContext": "Otwórz kontekst",
+			"openInstructions": "Otwórz instrukcje",
+			"openAria": "Otwórz projekt {label}",
+			"open": "Otwórz projekt"
+		},
+		"actions": {
+			"move": "Przenieś",
+			"moveToAnother": "Przenieś do innego projektu",
+			"moveToProject": "Przenieś do projektu",
+			"moveHintAnother": "Umieść tę rozmowę w innym projekcie",
+			"moveHint": "Umieść tę rozmowę w projekcie",
+			"renameHint": "Nadaj tej rozmowie nowy tytuł",
+			"renameAria": "Zmień nazwę rozmowy",
+			"deleteHint": "Usuń tę rozmowę i jej historię"
+		},
+		"mobile": {
+			"title": "Tytuł",
+			"project": "Projekt",
+			"noProject": "Brak projektu",
+			"move": "Przenieś",
+			"openOptions": "Otwórz opcje rozmowy",
+			"optionsTitle": "Opcje rozmowy",
+			"optionsDescription": "Zarządzaj tą rozmową i jej ustawieniami udostępniania.",
+			"notifications": "Powiadomienia"
+		},
+		"memory": {
+			"enabledAria": "Pamięć włączona dla tej rozmowy",
+			"disabledAria": "Pamięć wyłączona dla tej rozmowy",
+			"on": "Pamięć włączona",
+			"off": "Pamięć wyłączona",
+			"onHint": "Agent może przywoływać i zapisywać wspomnienia w tej rozmowie",
+			"offHint": "Agent nie przywołuje ani nie zapisuje tu wspomnień",
+			"settings": "Ustawienia pamięci",
+			"settingsHint": "Przeglądaj i zarządzaj tym, co pamięta agent",
+			"settingsAria": "Otwórz ustawienia pamięci"
+		},
+		"notifications": {
+			"off": "Powiadomienia dla tej rozmowy są wyłączone",
+			"blocked": "Powiadomienia dla tej rozmowy są włączone, ale ta przeglądarka je blokuje",
+			"browserOff": "Powiadomienia dla tej rozmowy są włączone, ale nie w tej przeglądarce",
+			"notConfigured": "Powiadomienia dla tej rozmowy są włączone, ale powiadomienia push nie są skonfigurowane na tym serwerze",
+			"on": "Powiadomienia dla tej rozmowy są włączone",
+			"switchAria": "Powiadomienia dla tej rozmowy",
+			"toggleOn": "Powiadomienia włączone",
+			"toggleOff": "Powiadomienia wyłączone",
+			"settings": "Ustawienia powiadomień",
+			"settingsHint": "Domyślne dla nowych rozmów"
+		},
+		"agentHint": "Otwórz ustawienia agenta",
+		"noAccess": "Brak dostępu",
+		"startedByTrigger": "{agent} / Uruchomiona przez wyzwalacz"
+	},
+	"tabs": {
+		"closeCompleted": "Zamknij zakończone karty",
+		"closeAll": "Zamknij wszystkie karty",
+		"closeTab": "Zamknij kartę",
+		"closeOthers": "Zamknij pozostałe karty",
+		"closeLeft": "Zamknij karty po lewej",
+		"closeRight": "Zamknij karty po prawej",
+		"unread": "Nieprzeczytana",
+		"sheetTitle": "Otwarte karty",
+		"conversationCount": "{count, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}}",
+		"closeCompletedShort": "Zamknij zakończone",
+		"closeCompletedCount": "Zamknij zakończone ({count})",
+		"closeOthersShort": "Zamknij pozostałe",
+		"closeAllShort": "Zamknij wszystkie",
+		"closeNamed": "Zamknij {title}",
+		"showAll": "{count, plural, one {Pokaż # otwartą kartę} few {Pokaż wszystkie # otwarte karty} many {Pokaż wszystkie # otwartych kart} other {Pokaż wszystkie # otwartej karty}}",
+		"openConversations": "Otwarte rozmowy",
+		"newConversation": "Nowa rozmowa",
+		"options": "Opcje kart"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Filtr rozmów",
+			"sourceName": "Filtr źródła rozmów",
+			"projectName": "Filtr projektu rozmów",
+			"completion": {
+				"mixed": {
+					"label": "Wszystkie",
+					"description": "Wyświetlane są otwarte i zakończone rozmowy"
+				},
+				"uncompleted": {
+					"label": "Niezakończone",
+					"description": "Wyświetlane są tylko otwarte rozmowy"
+				},
+				"completed": {
+					"label": "Zakończone",
+					"description": "Wyświetlane są tylko zakończone rozmowy"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Wszystkie",
+					"description": "Wyświetlane są rozmowy i uruchomienia wyzwalaczy"
+				},
+				"conversations": {
+					"label": "Rozmowy",
+					"description": "Wyświetlane są tylko rozmowy"
+				},
+				"triggers": {
+					"label": "Uruchomienia wyzwalaczy",
+					"description": "Wyświetlane są tylko uruchomienia wyzwalaczy"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Wszystkie",
+					"description": "Wyświetlane są rozmowy z projektem i bez projektu"
+				},
+				"inProject": {
+					"label": "W projekcie",
+					"description": "Wyświetlane są tylko rozmowy należące do projektu"
+				},
+				"noProject": {
+					"label": "Bez projektu",
+					"description": "Wyświetlane są tylko rozmowy bez projektu"
+				}
+			}
+		},
+		"now": "teraz",
+		"today": "Dzisiaj",
+		"yesterday": "Wczoraj",
+		"lastWeek": "Ostatnie 7 dni",
+		"earlier": "Wcześniej",
+		"showMore": "Pokaż więcej",
+		"showMoreCount": "Pokaż jeszcze {count}",
+		"searchAria": "Szukaj rozmów",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"newConversation": "Nowa rozmowa",
+		"bulkOptions": "Działania zbiorcze",
+		"bulkOptionsAria": "Działania zbiorcze dla {count, plural, one {# zaznaczonej rozmowy} few {# zaznaczonych rozmów} many {# zaznaczonych rozmów} other {# zaznaczonej rozmowy}}",
+		"deleteSelected": "Usuń {count, plural, one {# zaznaczoną rozmowę} few {# zaznaczone rozmowy} many {# zaznaczonych rozmów} other {# zaznaczonej rozmowy}}",
+		"viewLabel": "Widok paska bocznego",
+		"threads": "Rozmowy",
+		"projects": "Projekty",
+		"unreadCount": "Nieprzeczytane: {count}",
+		"recentThreads": "Ostatnie rozmowy",
+		"viewAll": "Wyświetl wszystkie rozmowy",
+		"archivedAgent": "Zarchiwizowany agent",
+		"lastRunFailed": "Ostatnie uruchomienie nie powiodło się",
+		"slackThread": "Rozmowa rozpoczęta w Slacku",
+		"conversationCompleted": "Rozmowa zakończona",
+		"conversationOpen": "Rozmowa otwarta",
+		"select": "Zaznacz {title}",
+		"startedByTrigger": "Uruchomiona przez wyzwalacz",
+		"moreOptions": "Więcej opcji",
+		"noMatch": "Żadna rozmowa nie pasuje do tego wyszukiwania.",
+		"bulkDelete": {
+			"title": "Usunąć zaznaczone rozmowy?",
+			"description": "Ich wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+			"agentNote": "Agent: {name}",
+			"failed": "Usuwanie nie powiodło się."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Widoczność osobista",
+			"workspace": "Widoczny w obszarze roboczym",
+			"teams": "Widoczny dla zespołów",
+			"teamsNamed": "Widoczny dla zespołów: {teams}"
+		},
+		"deleteProject": {
+			"title": "Usunąć {name}?",
+			"description": "Rozmowy i wyzwalacze zostaną odłączone od tego projektu. Tej operacji nie można cofnąć.",
+			"confirm": "Usuń projekt",
+			"error": "Nie udało się usunąć projektu."
+		},
+		"deleteFolder": {
+			"title": "Usunąć {name}?",
+			"description": "Jego rozmowy, wyzwalacze i podfoldery zostaną przeniesione o jeden poziom wyżej.",
+			"confirm": "Usuń folder",
+			"error": "Nie udało się usunąć folderu."
+		},
+		"deleteThread": {
+			"title": "Usunąć tę rozmowę?",
+			"description": "Wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć.",
+			"error": "Nie udało się usunąć rozmowy."
+		},
+		"empty": "Nie ma jeszcze projektów",
+		"createProject": "Utwórz projekt",
+		"newProject": "Nowy projekt",
+		"collapse": "Zwiń {name}",
+		"expand": "Rozwiń {name}",
+		"moreOptions": "Więcej opcji dla {name}",
+		"newConversation": "Nowa rozmowa",
+		"newFolder": "Nowy folder",
+		"editProject": "Edytuj projekt",
+		"renameOrMove": "Zmień nazwę lub przenieś",
+		"changeColor": "Zmień kolor",
+		"folderColorError": "Nie udało się zapisać koloru folderu.",
+		"moveTrigger": "Przenieś wyzwalacz"
+	},
+	"completion": {
+		"reopenAria": "Otwórz rozmowę ponownie",
+		"completeAria": "Oznacz rozmowę jako zakończoną",
+		"completeTitle": "Oznacz jako zakończoną"
+	},
+	"placement": {
+		"project": "Projekt",
+		"folder": "Folder",
+		"noProject": "Brak projektu",
+		"projectRoot": "Katalog główny projektu",
+		"searchProjects": "Szukaj projektów",
+		"searchFolders": "Szukaj folderów",
+		"move": "Przenieś",
+		"moving": "Przenoszenie…",
+		"trigger": {
+			"title": "Przenieś wyzwalacz",
+			"description": "Wybierz projekt i folder dla: {name}.",
+			"descriptionFallback": "Wybierz projekt i folder dla tego wyzwalacza.",
+			"error": "Nie udało się przenieść wyzwalacza."
+		},
+		"thread": {
+			"title": "Przenieś rozmowę",
+			"titleBulk": "Przenieś {count, plural, one {# rozmowę} few {# rozmowy} many {# rozmów} other {# rozmowy}}",
+			"description": "Wybierz projekt i folder dla: {title}.",
+			"descriptionFallback": "Wybierz projekt i folder dla tej rozmowy.",
+			"descriptionBulk": "Wybierz projekt i folder dla zaznaczonych rozmów.",
+			"error": "Nie udało się przenieść rozmowy.",
+			"partialError": "Nie udało się przenieść {failed} z {total, plural, one {# rozmowy} few {# rozmów} many {# rozmów} other {# rozmowy}}."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Edytuj folder",
+		"createTitle": "Utwórz folder",
+		"description": "Wybierz nazwę, kolor i miejsce tego folderu.",
+		"color": "Kolor",
+		"defaultColor": "Kolor domyślny",
+		"customColor": "Własny kolor folderu",
+		"parent": "Folder nadrzędny",
+		"saveError": "Nie udało się zapisać folderu.",
+		"create": "Utwórz folder"
+	},
+	"projectDialog": {
+		"editTitle": "Edytuj projekt",
+		"createTitle": "Utwórz projekt",
+		"description": "Zgrupuj rozmowy, wyzwalacze i foldery we wspólnej przestrzeni.",
+		"nameAndIcon": "Nazwa i ikona",
+		"chooseEmoji": "Wybierz emoji projektu",
+		"namePlaceholder": "Nazwa projektu",
+		"clearEmoji": "Usuń emoji projektu",
+		"useFolderIcon": "Użyj ikony folderu",
+		"descriptionPlaceholder": "Opisz projekt, jego przeznaczenie i cele.",
+		"saveError": "Nie udało się zapisać projektu.",
+		"create": "Utwórz projekt"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Nie udało się przełączyć obszaru roboczego. Spróbuj ponownie.",
+		"ariaLabel": "Obszar roboczy: {name}",
+		"loading": "Ładowanie",
+		"unavailable": "Obszar roboczy niedostępny",
+		"searchPlaceholder": "Szukaj obszarów roboczych…",
+		"searchAria": "Szukaj obszarów roboczych",
+		"retry": "Ponów ładowanie obszarów roboczych",
+		"add": "Dodaj obszar roboczy",
+		"edit": "Edytuj {name}",
+		"empty": "Nie znaleziono obszaru roboczego."
+	},
+	"workspaceForm": {
+		"nameRequired": "Wpisz nazwę obszaru roboczego.",
+		"preview": "Podgląd",
+		"emojiAndColor": "Emoji i kolor",
+		"chooseEmoji": "Wybierz emoji obszaru roboczego",
+		"clearEmojiAria": "Usuń emoji obszaru roboczego",
+		"clearEmoji": "Usuń emoji",
+		"color": "Kolor obszaru roboczego",
+		"clearColor": "Usuń kolor {color}",
+		"useColor": "Użyj koloru {color}",
+		"customColor": "Własny kolor",
+		"customColorAria": "Własny kolor obszaru roboczego",
+		"image": "Obraz obszaru roboczego",
+		"createTitle": "Utwórz obszar roboczy",
+		"createDescription": "Utwórz osobną przestrzeń dla agentów, osób i integracji.",
+		"createError": "Nie udało się utworzyć obszaru roboczego.",
+		"editTitle": "Edytuj obszar roboczy",
+		"editDescription": "Zmień wygląd tego obszaru roboczego dla jego członków.",
+		"updateError": "Nie udało się zaktualizować obszaru roboczego.",
+		"lastWorkspace": "Nie możesz usunąć swojego ostatniego obszaru roboczego",
+		"delete": "Usuń obszar roboczy",
+		"deleteTitle": "Usunąć obszar roboczy?",
+		"deleteDescription": "Spowoduje to trwałe usunięcie <strong>{name}</strong> wraz ze wszystkimi agentami, rozmowami, uruchomieniami, umiejętnościami, serwerami MCP, członkostwami użytkowników i ustawieniami. Tej operacji nie można cofnąć.",
+		"deleteConfirm": "Wpisz <mono>{name}</mono>, aby potwierdzić",
+		"deleteError": "Nie udało się usunąć obszaru roboczego."
+	},
+	"about": {
+		"description": "Webowy klient open source do tworzenia i uruchamiania asystentów AI opartych na MCP.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend niedostępny",
+		"license": "Licencja AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Zmień nazwę rozmowy",
+		"description": "Nadaj tej rozmowie nowy tytuł",
+		"label": "Tytuł",
+		"placeholder": "Tytuł rozmowy",
+		"error": "Nie udało się zmienić nazwy rozmowy."
+	},
+	"bulkMenu": {
+		"updateError": "Nie udało się zaktualizować rozmów.",
+		"partialError": "Nie udało się zaktualizować {failed} z {total, plural, one {# rozmowy} few {# rozmów} many {# rozmów} other {# rozmowy}}.",
+		"moveToProject": "Przenieś do projektu…",
+		"withCount": "{label} ({count})"
+	}
+}

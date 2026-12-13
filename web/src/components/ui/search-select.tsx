@@ -2,6 +2,7 @@
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	useMemo,
 	useRef,
@@ -38,6 +39,7 @@ export function SearchSelect({
 	active = false,
 	className,
 }: SearchSelectProps) {
+	const t = useTranslations("ui.searchSelect");
 	const inputRef = useRef<HTMLInputElement>(null);
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
@@ -182,7 +184,7 @@ export function SearchSelect({
 							<div className="px-3 py-7 text-center">
 								<Search className="mx-auto mb-2 size-4 text-meta" />
 								<p className="text-[11.5px] font-medium text-meta">
-									No matching filter
+									{t("noMatch")}
 								</p>
 							</div>
 						)}

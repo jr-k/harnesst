@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Caricamento dello spazio di lavoro",
+		"loading": "Caricamento dello spazio di lavoro…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "L’URL di autorizzazione non è valido.",
+		"missingSignIn": "A questo server manca la pagina di accesso separata richiesta per l’OAuth manuale.",
+		"allowPopups": "Consenti i pop-up per questo sito, poi riprova.",
+		"clipboardEmpty": "Gli appunti sono vuoti.",
+		"clipboardFailed": "Impossibile leggere gli appunti. Incolla l’indirizzo completo nel campo.",
+		"pasteAddress": "Incolla l’indirizzo completo dal browser.",
+		"finishFailed": "Impossibile completare la connessione. Riavvia l’autorizzazione e riprova.",
+		"connected": "{name} è connesso.",
+		"refreshFailed": "Connesso, ma non è stato possibile aggiornare automaticamente questa pagina.",
+		"title": "Connetti {name}",
+		"titleFallback": "Connetti il server MCP",
+		"description": "Prima accedi, poi avvia l’autorizzazione e riporta l’indirizzo di reindirizzamento.",
+		"stepsLabel": "Passaggi di connessione OAuth",
+		"stepsTitle": "Passaggi di connessione",
+		"steps": {
+			"signIn": "Accedi al servizio",
+			"redirect": "Ottieni l’indirizzo di reindirizzamento",
+			"callback": "Incolla l’indirizzo di ritorno"
+		},
+		"signIn": {
+			"title": "Accedi a {name}",
+			"titleFallback": "Accedi al servizio",
+			"body": "Apri il servizio e completa prima l’accesso. Questo passaggio non avvia l’OAuth e non ti reindirizza a 127.0.0.1.",
+			"open": "Apri {name}",
+			"openFallback": "Apri il servizio"
+		},
+		"redirect": {
+			"title": "Ottieni l’indirizzo di reindirizzamento",
+			"body": "Ora avvia l’autorizzazione. Il servizio si riapre e, dopo l’approvazione, reindirizza il browser a 127.0.0.1.",
+			"note": "Il browser potrebbe segnalare che non riesce a connettersi. È normale. Tieni aperta quella pagina per poterne copiare l’indirizzo completo.",
+			"button": "Ottieni indirizzo di reindirizzamento"
+		},
+		"callback": {
+			"title": "Incolla l’indirizzo di ritorno",
+			"body": "Copia l’indirizzo 127.0.0.1 completo dalla barra degli indirizzi del browser, poi incollalo qui sotto.",
+			"paste": "Incolla indirizzo dagli appunti",
+			"label": "Indirizzo di ritorno",
+			"sensitive": "L’indirizzo di ritorno è riservato e temporaneo. Non condividerlo."
+		}
+	},
+	"onboarding": {
+		"title": "Personalizza la tua esperienza",
+		"description": "{steps, select, two {Due scelte rapide} other {Tre scelte rapide}} per far funzionare {appName} come preferisci.",
+		"stepsLabel": "Passaggi di configurazione delle preferenze",
+		"skip": "Salta per ora",
+		"finish": "Fine",
+		"saveFailed": "Impossibile salvare i tuoi progressi. Riprova.",
+		"webPush": {
+			"loading": "Verifica dello stato delle notifiche…",
+			"unsupported": "Questo browser non supporta le notifiche Web Push.",
+			"notConfigured": "Le notifiche del browser non sono configurate in questa installazione.",
+			"denied": "L’autorizzazione è bloccata. Prima consenti le notifiche nelle impostazioni del browser.",
+			"disabled": "Ricevi una notifica di sistema quando un agente termina, anche in background.",
+			"enabled": "Le notifiche di sistema sono attive su questo browser.",
+			"error": "Impossibile verificare lo stato delle notifiche."
+		},
+		"notifications": {
+			"title": "Notifiche del browser",
+			"description": "Lascia che {appName} ti avvisi quando una risposta è pronta, anche se stai lavorando in un’altra scheda o app.",
+			"settingTitle": "Avvisami quando un agente termina",
+			"settingDescription": "Questa autorizzazione vale per questo browser e puoi modificarla in seguito."
+		},
+		"sound": {
+			"title": "Suono di risposta",
+			"description": "Un suono breve e discreto segnala che la risposta in corso è terminata.",
+			"settingTitle": "Riproduci un suono quando una risposta è pronta",
+			"settingDescription": "Utile quando una risposta lunga è aperta in background."
+		},
+		"links": {
+			"title": "Link esterni",
+			"description": "Scegli se i link dell’assistente chiedono una conferma di sicurezza prima di uscire dall’app.",
+			"settingTitle": "Chiedi conferma prima di aprire link esterni",
+			"settingDescription": "Ctrl/Cmd+clic apre comunque un link direttamente in una nuova scheda."
+		}
+	}
+}

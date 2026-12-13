@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, MinusCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -24,8 +25,10 @@ export function DisconnectSummaryDialog({
 	open,
 	onOpenChange,
 	summary,
-	title = "MCP account disconnect report",
+	title,
 }: DisconnectSummaryDialogProps) {
+	const t = useTranslations("mcpServers.disconnectSummary");
+	const tc = useTranslations("common");
 	if (!summary) return null;
 
 	const providerWarnings = summary.disconnected.filter(
@@ -37,10 +40,8 @@ export function DisconnectSummaryDialog({
 			<DialogContent className="overflow-hidden p-0 sm:max-w-[560px]">
 				<div className="border-b border-border px-6 pb-5 pt-6 dark:border-white/10">
 					<DialogHeader>
-						<DialogTitle>{title}</DialogTitle>
-						<DialogDescription>
-							Other users and shared workspace credentials were left unchanged.
-						</DialogDescription>
+						<DialogTitle>{title ?? t("title")}</DialogTitle>
+						<DialogDescription>{t("description")}</DialogDescription>
 					</DialogHeader>
 				</div>
 
@@ -56,10 +57,9 @@ export function DisconnectSummaryDialog({
 									{item.serverName}
 								</p>
 								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-									Personal account disconnected.
 									{item.providerRevocation === "unsupported"
-										? " The provider does not advertise remote revocation."
-										: null}
+										? t("disconnectedNoRevocation")
+										: t("disconnected")}
 								</p>
 								{item.warning && (
 									<p className="mt-1 text-[11.5px] leading-[1.45] text-warning">
@@ -69,9 +69,9 @@ export function DisconnectSummaryDialog({
 							</div>
 							<Link
 								href={`/mcp-servers/${item.serverId}`}
-								className="shrink-0 text-[12px] font-semibold text-brand hover:underline"
+								className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline"
 							>
-								Reconnect
+								{t("reconnect")}
 							</Link>
 						</div>
 					))}
@@ -97,24 +97,20 @@ export function DisconnectSummaryDialog({
 						<div className="flex items-start gap-3 rounded-[9px] bg-hover px-3.5 py-3 dark:bg-white/5">
 							<MinusCircle className="mt-0.5 size-4 shrink-0 text-meta" />
 							<p className="text-[12px] leading-[1.5] text-body dark:text-panel-body">
-								{summary.alreadyAbsent.length} personal connection
-								{summary.alreadyAbsent.length === 1 ? " was" : "s were"} already
-								absent.
+								{t("alreadyAbsent", { count: summary.alreadyAbsent.length })}
 							</p>
 						</div>
 					)}
 
 					{summary.unaffectedShared.length > 0 && (
 						<div className="rounded-[9px] bg-hover px-3.5 py-3 text-[12px] leading-[1.5] text-foreground dark:bg-white/[0.06] dark:text-foreground">
-							{summary.unaffectedShared.length} shared integration
-							{summary.unaffectedShared.length === 1 ? " was" : "s were"} preserved.
+							{t("sharedPreserved", { count: summary.unaffectedShared.length })}
 						</div>
 					)}
 
 					{providerWarnings.length > 0 && (
 						<p className="text-[11.5px] leading-[1.5] text-meta dark:text-panel-dim">
-							Local access is removed for every disconnected account. Provider
-							warnings only mean remote revocation could not be confirmed.
+							{t("providerWarningsNote")}
 						</p>
 					)}
 				</div>
@@ -125,7 +121,7 @@ export function DisconnectSummaryDialog({
 							onOpenChange(false);
 						}}
 					>
-						Close
+						{tc("close")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

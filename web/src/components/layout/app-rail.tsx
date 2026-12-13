@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
 	Info,
 	LogOut,
@@ -182,6 +183,10 @@ function RailLink({
 
 /** Desktop window rail: brand, sections, workspace and account. */
 export function AppRail() {
+	const tNav = useTranslations("layout.nav");
+	const t = useTranslations("layout.rail");
+	const tAccount = useTranslations("layout.account");
+	const tc = useTranslations("common");
 	const pathname = usePathname();
 	const router = useRouter();
 	const { open, setOpen } = useSidebar();
@@ -224,13 +229,11 @@ export function AppRail() {
 			navigateTo(`/agents/${agent.id}/chat`);
 			return;
 		}
-		toast.info("No agent to chat with yet", {
-			description: canCreateAgents
-				? "Create an agent to start a conversation."
-				: "Ask a workspace editor to create an agent.",
+		toast.info(t("noAgentTitle"), {
+			description: canCreateAgents ? t("noAgentCreate") : t("noAgentAsk"),
 			action: canCreateAgents
 				? {
-						label: "Create agent",
+						label: t("createAgent"),
 						onClick: () => {
 							navigateTo("/agents/new");
 						},
@@ -270,12 +273,12 @@ export function AppRail() {
 
 	return (
 		<nav
-			aria-label="Main"
+			aria-label={t("main")}
 			className="hidden w-[60px] shrink-0 flex-col items-center gap-1 pt-2 pb-3 md:flex"
 		>
 			<Link
 				href="/"
-				aria-label="Home"
+				aria-label={tAccount("home")}
 				title={appearance.appName}
 				className="mb-2 flex size-9 shrink-0 items-center justify-center rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
 			>
@@ -294,12 +297,12 @@ export function AppRail() {
 			</Link>
 
 			<RailTip
-				label={isChat && open ? "Hide conversations" : "Conversations"}
+				label={isChat && open ? t("hideConversations") : t("conversations")}
 				shortcut={0}
 			>
 				<button
 					type="button"
-					aria-label="Conversations"
+					aria-label={t("conversations")}
 					aria-pressed={isChat}
 					onClick={openConversations}
 					className={railItemClass(isChat)}
@@ -312,7 +315,7 @@ export function AppRail() {
 				<RailLink
 					key={item.href}
 					href={item.href}
-					label={item.title}
+					label={tNav(item.titleKey)}
 					icon={item.icon}
 					active={isNavItemActive(item, pathname)}
 					shortcut={index + 1}
@@ -324,7 +327,7 @@ export function AppRail() {
 				<WorkspaceSwitcher compact />
 				<RailLink
 					href="/settings"
-					label="Settings"
+					label={tc("settings")}
 					icon={Settings}
 					active={pathname.startsWith("/settings")}
 				/>
@@ -332,8 +335,8 @@ export function AppRail() {
 					trigger={
 						<button
 							type="button"
-							aria-label={user?.name || "User"}
-							title={user?.name || "User"}
+							aria-label={user?.name || tAccount("user")}
+							title={user?.name || tAccount("user")}
 							className="flex size-9 cursor-pointer items-center justify-center rounded-full outline-none transition-shadow hover:ring-2 hover:ring-chrome-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:ring-2 data-[state=open]:ring-chrome-accent"
 						>
 							<UserAvatar
@@ -352,21 +355,21 @@ export function AppRail() {
 					className="min-w-56"
 					items={[
 						{
-							label: "Profile",
+							label: tAccount("profile"),
 							icon: <UserRound />,
 							onClick: () => {
 								navigateTo("/settings?tab=profile&section=information");
 							},
 						},
 						{
-							label: "Settings",
+							label: tc("settings"),
 							icon: <Settings />,
 							onClick: () => {
 								navigateTo("/settings");
 							},
 						},
 						{
-							label: "About",
+							label: tAccount("about"),
 							icon: <Info />,
 							onClick: () => {
 								setAboutOpen(true);
@@ -379,7 +382,7 @@ export function AppRail() {
 							: [
 									{ separator: true as const },
 									{
-										label: "Log out",
+										label: tAccount("logOut"),
 										icon: <LogOut />,
 										destructive: true,
 										onClick: () => {

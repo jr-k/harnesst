@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Der Benachrichtigungsstatus konnte nicht geprüft werden.",
+		"disableFailed": "Browser-Benachrichtigungen konnten nicht deaktiviert werden.",
+		"enableFailed": "Browser-Benachrichtigungen konnten nicht aktiviert werden."
+	},
+	"workspaces": {
+		"loadFailed": "Die Arbeitsbereiche konnten nicht geladen werden."
+	}
+}

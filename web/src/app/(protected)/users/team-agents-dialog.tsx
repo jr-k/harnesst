@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Building2, LockKeyhole } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	ManageAgentsDialog,
-	pluralAgents,
 	settleAgentOperations,
 	type AgentFailure,
 } from "@/components/editor/manage-agents-dialog";
@@ -18,20 +18,23 @@ import type { ResourceVisibility } from "@/types/visibility";
 
 type FallbackVisibility = Extract<ResourceVisibility, "personal" | "workspace">;
 
-const FALLBACKS: {
+const FALLBACKS = [
+	{ value: "personal", labelKey: "fallbacks.personal", hintKey: "fallbacks.personalHint", Icon: LockKeyhole },
+	{ value: "workspace", labelKey: "fallbacks.workspace", hintKey: "fallbacks.workspaceHint", Icon: Building2 },
+] as const satisfies readonly {
 	value: FallbackVisibility;
-	label: string;
-	hint: string;
+	labelKey: string;
+	hintKey: string;
 	Icon: typeof LockKeyhole;
-}[] = [
-	{ value: "personal", label: "Personal", hint: "Only the owner", Icon: LockKeyhole },
-	{ value: "workspace", label: "Workspace", hint: "Every member", Icon: Building2 },
-];
+}[];
 
 const isInTeam = (agent: Agent, teamId: string) =>
 	agent.visibility === "teams" && agent.teamIds.includes(teamId);
 
-const names = (agents: Agent[]) => agents.map((agent) => agent.name).join(", ");
+const names = (agents: Agent[], locale: string) =>
+	new Intl.ListFormat(locale, { type: "conjunction" }).format(
+		agents.map((agent) => agent.name),
+	);
 
 /** The agents the viewer can configure, to list in the picker. */
 export function useConfigurableAgents(): Agent[] {
@@ -66,6 +69,8 @@ export function TeamAgentsDialog({
 	team: Team | null;
 	onOpenChange: (open: boolean) => void;
 }) {
+	const t = useTranslations("users.teamAgents");
+	const locale = useLocale();
 	const agents = useAgentsStore((state) => state.agents);
 	const refreshAgent = useAgentsStore((state) => state.refreshAgent);
 	const candidates = useConfigurableAgents();
@@ -138,10 +143,10 @@ export function TeamAgentsDialog({
 			const removed = changed.length - added;
 			toast.success(
 				added > 0 && removed > 0
-					? `${team.name}: ${pluralAgents(added)} added, ${removed} removed.`
+					? t("toastAddedAndRemoved", { team: team.name, added, removed })
 					: added > 0
-						? `${pluralAgents(added)} added to ${team.name}.`
-						: `${pluralAgents(removed)} removed from ${team.name}.`,
+						? t("toastAdded", { team: team.name, count: added })
+						: t("toastRemoved", { team: team.name, count: removed }),
 			);
 		}
 		if (failed.length === 0) {
@@ -155,8 +160,8 @@ export function TeamAgentsDialog({
 		<ManageAgentsDialog
 			open={team !== null}
 			onOpenChange={onOpenChange}
-			title={`Agents of ${shown?.name ?? "this team"}`}
-			description="Members of this team can use the agents you pick."
+			title={shown ? t("title", { team: shown.name }) : t("titleFallback")}
+			description={t("description")}
 			candidates={candidates}
 			value={selectedIds}
 			onChange={(ids) => {
@@ -173,19 +178,20 @@ export function TeamAgentsDialog({
 		>
 			{narrowed.length > 0 && (
 				<div className="rounded-[10px] bg-warning/10 px-4 py-3 text-[12.5px] text-foreground">
-					{names(narrowed)} {narrowed.length === 1 ? "is" : "are"} visible to the
-					whole workspace today. Once added, only members of {shown?.name} will see{" "}
-					{narrowed.length === 1 ? "it" : "them"}.
+					{t("narrowed", {
+						names: names(narrowed, locale),
+						count: narrowed.length,
+						team: shown?.name ?? "",
+					})}
 				</div>
 			)}
 			{orphaned.length > 0 && (
 				<div>
 					<p className="mb-2 text-[12.5px] text-foreground">
-						{names(orphaned)} {orphaned.length === 1 ? "has" : "have"} no other
-						team. Who should see {orphaned.length === 1 ? "it" : "them"} next?
+						{t("orphaned", { names: names(orphaned, locale), count: orphaned.length })}
 					</p>
 					<div className="grid grid-cols-2 gap-2">
-						{FALLBACKS.map(({ value, label, hint, Icon }) => (
+						{FALLBACKS.map(({ value, labelKey, hintKey, Icon }) => (
 							<button
 								key={value}
 								type="button"
@@ -204,10 +210,10 @@ export function TeamAgentsDialog({
 								<Icon className="size-4 shrink-0 text-meta" />
 								<span className="min-w-0">
 									<span className="block text-[12.5px] font-semibold text-foreground">
-										{label}
+										{t(labelKey)}
 									</span>
 									<span className="block text-[11.5px] text-meta dark:text-panel-dim">
-										{hint}
+										{t(hintKey)}
 									</span>
 								</span>
 							</button>

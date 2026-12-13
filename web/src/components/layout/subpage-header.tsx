@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Lock } from "lucide-react";
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
@@ -72,9 +73,10 @@ export function SubpageHeader({
 
 /** Amber UNSAVED chip for explicit-save editors (matches the agent editor). */
 export function UnsavedBadge() {
+	const t = useTranslations("layout.subpage");
 	return (
-		<span className="rounded-md bg-warning-bg px-2 py-0.5 text-[11.5px] font-medium text-warning">
-			Unsaved
+		<span className="whitespace-nowrap rounded-md bg-warning-bg px-2 py-0.5 text-[11.5px] font-medium text-warning">
+			{t("unsaved")}
 		</span>
 	);
 }
@@ -85,13 +87,14 @@ export function UnsavedBadge() {
  * place of an action rather than offering one.
  */
 export function HeaderReadOnly({ title }: { title?: string }) {
+	const t = useTranslations("layout.subpage");
 	return (
 		<span
 			title={title}
-			className="flex h-8 cursor-default items-center gap-1.5 rounded-md border border-input bg-card px-3 text-[13px] font-medium text-meta dark:bg-white/[0.03] dark:text-panel-dim"
+			className="flex h-8 shrink-0 cursor-default items-center gap-1.5 whitespace-nowrap rounded-md border border-input bg-card px-3 text-[13px] font-medium text-meta dark:bg-white/[0.03] dark:text-panel-dim"
 		>
 			<Lock className="size-3.5" />
-			Read-only
+			{t("readOnly")}
 		</span>
 	);
 }

@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Keskustelut",
+		"agents": "Agentit",
+		"triggers": "Laukaisimet",
+		"mcpServers": "MCP-palvelimet",
+		"skills": "Taidot",
+		"usage": "Käyttö",
+		"users": "Käyttäjät"
+	},
+	"pageTitles": {
+		"newAgent": "Uusi agentti",
+		"agentThreads": "Agentin keskustelut",
+		"agent": "Agentti",
+		"agents": "Agentit",
+		"newTrigger": "Uusi laukaisin",
+		"triggers": "Laukaisimet",
+		"addMcpServer": "Lisää MCP-palvelin",
+		"mcpServers": "MCP-palvelimet",
+		"skills": "Taidot",
+		"usage": "Käyttö",
+		"users": "Käyttäjät",
+		"projects": "Projektit",
+		"notifications": "Ilmoitukset",
+		"settings": "Asetukset"
+	},
+	"account": {
+		"home": "Etusivu",
+		"user": "Käyttäjä",
+		"profile": "Profiili",
+		"about": "Tietoja",
+		"logOut": "Kirjaudu ulos",
+		"workspace": "Työtila"
+	},
+	"theme": {
+		"label": "Teema",
+		"light": "Vaalea",
+		"system": "Järjestelmä",
+		"dark": "Tumma"
+	},
+	"rail": {
+		"main": "Päävalikko",
+		"conversations": "Keskustelut",
+		"hideConversations": "Piilota keskustelut",
+		"noAgentTitle": "Ei vielä agenttia, jonka kanssa keskustella",
+		"noAgentCreate": "Luo agentti aloittaaksesi keskustelun.",
+		"noAgentAsk": "Pyydä työtilan muokkaajaa luomaan agentti.",
+		"createAgent": "Luo agentti"
+	},
+	"titleBar": {
+		"forward": "Eteenpäin",
+		"hideConversations": "Piilota keskustelut",
+		"showConversations": "Näytä keskustelut"
+	},
+	"supervision": {
+		"fallbackIdentity": "tämä käyttäjä",
+		"message": "Valvotaan: {identity}<muted> tämän käyttäjän oikeuksilla</muted>",
+		"exitError": "Valvonnasta ei voitu poistua.",
+		"exiting": "Poistutaan…",
+		"exit": "Lopeta valvonta"
+	},
+	"subpage": {
+		"unsaved": "Tallentamaton",
+		"readOnly": "Vain luku"
+	},
+	"workspacePage": {
+		"workspaceFallback": "työtila"
+	},
+	"noWorkspace": {
+		"openError": "Työtilaa ei voitu avata. Yritä uudelleen.",
+		"chooseTitle": "Valitse työtila",
+		"createTitle": "Luo työtila",
+		"chooseDescription": "Valitse työtila, jonka haluat avata.",
+		"createDescription": "Et ole vielä minkään työtilan jäsen. Luo työtila, jotta voit lisätä agentteja, ihmisiä ja integraatioita.",
+		"signOut": "Kirjaudu ulos",
+		"createWorkspace": "Luo työtila"
+	},
+	"thread": {
+		"untitled": "Nimetön keskustelu",
+		"updateError": "Keskustelua ei voitu päivittää.",
+		"markRead": "Merkitse luetuksi",
+		"markUnread": "Merkitse lukemattomaksi",
+		"markComplete": "Merkitse valmiiksi",
+		"reopen": "Avaa uudelleen",
+		"move": "Siirrä keskustelu",
+		"delete": "Poista keskustelu",
+		"running": "Käynnissä",
+		"completed": "Valmis",
+		"open": "Avoin"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Kustannus ei ole saatavilla",
+			"unavailableDescription": "Näiden kutsujen tokenien käyttöä tai luettelohintoja ei tallennettu. Uudet yhteensopivat mallikutsut sisältävät käyttötiedot automaattisesti.",
+			"input": "Syöte",
+			"cachedInput": "Välimuistissa oleva syöte",
+			"cacheWrite": "Välimuistiin kirjoitus",
+			"output": "Tuloste",
+			"tokens": "Tokenit",
+			"cost": "Kustannus",
+			"total": "Yhteensä",
+			"partial": "{unpriced}/{total, plural, one {# kutsu} other {# kutsua}} ilman hintaa tai käyttötietoja; tämä välisumma kattaa vain hinnoitellut kutsut.",
+			"unavailableLabel": "Ei saatavilla",
+			"noCalls": "Mallikutsuja ei ole vielä kirjattu.",
+			"estimated": "Arvioitu API-hinnoilla. {name}-tilauksesi kattaa nämä kutsut."
+		},
+		"quota": {
+			"unavailableTitle": "Kiintiö ei ole saatavilla",
+			"unavailableDescription": "{name} ei ilmoittanut tilauksesi käyttöä. Yritä hetken kuluttua uudelleen.",
+			"plan": "{plan}-tilaus",
+			"subscription": "Tilaus",
+			"noLimit": "Tälle tilaukselle ei ole ilmoitettu käyttörajaa.",
+			"limitReached": "Käyttöraja on saavutettu. {name} hylkää uudet pyynnöt, kunnes raja nollautuu.",
+			"resetsNow": "Nollautuu nyt",
+			"resetsInMinutes": "Nollautuu {minutes} minuutin kuluttua",
+			"resetsInHours": "Nollautuu {hours} h {minutes} min kuluttua",
+			"resetsAt": "Nollautuu {date}"
+		},
+		"usage": {
+			"viewLabel": "Käyttönäkymä",
+			"cost": "Kustannus",
+			"quota": "Kiintiö",
+			"modelAria": "Malli {name}",
+			"quotaAria": "{window} {percent} käytetty",
+			"costAria": "kustannus {cost}",
+			"modelHint": "Tässä keskustelussa käytetty malli",
+			"mobileTitleWithQuota": "Malli, kustannus ja kiintiö",
+			"mobileTitle": "Malli ja kustannus"
+		},
+		"project": {
+			"ariaLabel": "Projekti {label}",
+			"openPage": "Avaa projektisivu",
+			"openContext": "Avaa konteksti",
+			"openInstructions": "Avaa ohjeet",
+			"openAria": "Avaa projekti {label}",
+			"open": "Avaa projekti"
+		},
+		"actions": {
+			"move": "Siirrä",
+			"moveToAnother": "Siirrä toiseen projektiin",
+			"moveToProject": "Siirrä projektiin",
+			"moveHintAnother": "Arkistoi tämä keskustelu toiseen projektiin",
+			"moveHint": "Arkistoi tämä keskustelu projektiin",
+			"renameHint": "Anna tälle keskustelulle uusi otsikko",
+			"renameAria": "Nimeä keskustelu uudelleen",
+			"deleteHint": "Poista tämä keskustelu ja sen historia"
+		},
+		"mobile": {
+			"title": "Otsikko",
+			"project": "Projekti",
+			"noProject": "Ei projektia",
+			"move": "Siirrä",
+			"openOptions": "Avaa keskustelun asetukset",
+			"optionsTitle": "Keskustelun asetukset",
+			"optionsDescription": "Hallitse tätä keskustelua ja sen jakoasetuksia.",
+			"notifications": "Ilmoitukset"
+		},
+		"memory": {
+			"enabledAria": "Muistit käytössä tässä keskustelussa",
+			"disabledAria": "Muistit pois käytöstä tässä keskustelussa",
+			"on": "Muistit käytössä",
+			"off": "Muistit pois käytöstä",
+			"onHint": "Agentti voi palauttaa ja tallentaa muisteja tässä keskustelussa",
+			"offHint": "Agentti ei palauta eikä tallenna muisteja täällä",
+			"settings": "Muistiasetukset",
+			"settingsHint": "Tarkista ja hallitse, mitä agentti muistaa",
+			"settingsAria": "Avaa muistiasetukset"
+		},
+		"notifications": {
+			"off": "Ilmoitukset ovat pois päältä tässä keskustelussa",
+			"blocked": "Ilmoitukset ovat päällä tässä keskustelussa, mutta tämä selain estää ne",
+			"browserOff": "Ilmoitukset ovat päällä tässä keskustelussa, mutta eivät tässä selaimessa",
+			"notConfigured": "Ilmoitukset ovat päällä tässä keskustelussa, mutta push-ilmoituksia ei ole määritetty tällä palvelimella",
+			"on": "Ilmoitukset ovat päällä tässä keskustelussa",
+			"switchAria": "Tämän keskustelun ilmoitukset",
+			"toggleOn": "Ilmoitukset päällä",
+			"toggleOff": "Ilmoitukset pois",
+			"settings": "Ilmoitusasetukset",
+			"settingsHint": "Oletus uusille keskusteluille"
+		},
+		"agentHint": "Avaa agentin asetukset",
+		"noAccess": "Ei pääsyä",
+		"startedByTrigger": "{agent} / Laukaisimen aloittama"
+	},
+	"tabs": {
+		"closeCompleted": "Sulje valmiit välilehdet",
+		"closeAll": "Sulje kaikki välilehdet",
+		"closeTab": "Sulje välilehti",
+		"closeOthers": "Sulje muut välilehdet",
+		"closeLeft": "Sulje välilehdet vasemmalta",
+		"closeRight": "Sulje välilehdet oikealta",
+		"unread": "Lukematon",
+		"sheetTitle": "Avoimet välilehdet",
+		"conversationCount": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+		"closeCompletedShort": "Sulje valmiit",
+		"closeCompletedCount": "Sulje valmiit ({count})",
+		"closeOthersShort": "Sulje muut",
+		"closeAllShort": "Sulje kaikki",
+		"closeNamed": "Sulje {title}",
+		"showAll": "{count, plural, one {Näytä # avoin välilehti} other {Näytä kaikki # avointa välilehteä}}",
+		"openConversations": "Avoimet keskustelut",
+		"newConversation": "Uusi keskustelu",
+		"options": "Välilehden asetukset"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Keskustelusuodatin",
+			"sourceName": "Keskustelun lähteen suodatin",
+			"projectName": "Keskustelun projektin suodatin",
+			"completion": {
+				"mixed": {
+					"label": "Kaikki",
+					"description": "Näytetään avoimet ja valmiit keskustelut"
+				},
+				"uncompleted": {
+					"label": "Keskeneräiset",
+					"description": "Näytetään vain avoimet keskustelut"
+				},
+				"completed": {
+					"label": "Valmiit",
+					"description": "Näytetään vain valmiit keskustelut"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Kaikki keskustelut",
+					"description": "Näytetään keskustelut ja laukaisinsuoritukset"
+				},
+				"conversations": {
+					"label": "Keskustelut",
+					"description": "Näytetään vain keskustelut"
+				},
+				"triggers": {
+					"label": "Laukaisinsuoritukset",
+					"description": "Näytetään vain laukaisinsuoritukset"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Kaikki keskustelut",
+					"description": "Näytetään keskustelut projektin kanssa ja ilman"
+				},
+				"inProject": {
+					"label": "Projektissa",
+					"description": "Näytetään vain projektiin kuuluvat keskustelut"
+				},
+				"noProject": {
+					"label": "Ei projektia",
+					"description": "Näytetään vain keskustelut ilman projektia"
+				}
+			}
+		},
+		"now": "nyt",
+		"today": "Tänään",
+		"yesterday": "Eilen",
+		"lastWeek": "Viimeiset 7 päivää",
+		"earlier": "Aiemmin",
+		"showMore": "Näytä lisää",
+		"showMoreCount": "Näytä {count} lisää",
+		"searchAria": "Hae keskusteluja",
+		"clearSearch": "Tyhjennä haku",
+		"newConversation": "Uusi keskustelu",
+		"bulkOptions": "Joukkotoiminnot",
+		"bulkOptionsAria": "Joukkotoiminnot: {count, plural, one {# valittu keskustelu} other {# valittua keskustelua}}",
+		"deleteSelected": "Poista {count, plural, one {# valittu keskustelu} other {# valittua keskustelua}}",
+		"viewLabel": "Sivupalkin näkymä",
+		"threads": "Keskustelut",
+		"projects": "Projektit",
+		"unreadCount": "{count} lukematonta",
+		"recentThreads": "Viimeisimmät keskustelut",
+		"viewAll": "Näytä kaikki keskustelut",
+		"archivedAgent": "Arkistoitu agentti",
+		"lastRunFailed": "Viimeisin suoritus epäonnistui",
+		"slackThread": "Keskustelu aloitettu Slackissa",
+		"conversationCompleted": "Keskustelu valmis",
+		"conversationOpen": "Keskustelu avoinna",
+		"select": "Valitse {title}",
+		"startedByTrigger": "Laukaisimen aloittama",
+		"moreOptions": "Lisää vaihtoehtoja",
+		"noMatch": "Mikään keskustelu ei vastaa hakua.",
+		"bulkDelete": {
+			"title": "Poistetaanko valitut keskustelut?",
+			"description": "Niiden viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota.",
+			"agentNote": "Agentti: {name}",
+			"failed": "Poisto epäonnistui."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Henkilökohtainen näkyvyys",
+			"workspace": "Työtilan näkyvyys",
+			"teams": "Tiimien näkyvyys",
+			"teamsNamed": "Tiimien näkyvyys: {teams}"
+		},
+		"deleteProject": {
+			"title": "Poistetaanko {name}?",
+			"description": "Keskustelut ja laukaisimet irrotetaan tästä projektista. Tätä ei voi kumota.",
+			"confirm": "Poista projekti",
+			"error": "Projektia ei voitu poistaa."
+		},
+		"deleteFolder": {
+			"title": "Poistetaanko {name}?",
+			"description": "Sen keskustelut, laukaisimet ja alikansiot siirtyvät yhden tason ylöspäin.",
+			"confirm": "Poista kansio",
+			"error": "Kansiota ei voitu poistaa."
+		},
+		"deleteThread": {
+			"title": "Poistetaanko tämä keskustelu?",
+			"description": "Viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota.",
+			"error": "Keskustelua ei voitu poistaa."
+		},
+		"empty": "Ei vielä projekteja",
+		"createProject": "Luo projekti",
+		"newProject": "Uusi projekti",
+		"collapse": "Tiivistä {name}",
+		"expand": "Laajenna {name}",
+		"moreOptions": "Lisää vaihtoehtoja: {name}",
+		"newConversation": "Uusi keskustelu",
+		"newFolder": "Uusi kansio",
+		"editProject": "Muokkaa projektia",
+		"renameOrMove": "Nimeä uudelleen tai siirrä",
+		"changeColor": "Muuta väriä",
+		"folderColorError": "Kansion väriä ei voitu tallentaa.",
+		"moveTrigger": "Siirrä laukaisin"
+	},
+	"completion": {
+		"reopenAria": "Avaa keskustelu uudelleen",
+		"completeAria": "Merkitse keskustelu valmiiksi",
+		"completeTitle": "Merkitse valmiiksi"
+	},
+	"placement": {
+		"project": "Projekti",
+		"folder": "Kansio",
+		"noProject": "Ei projektia",
+		"projectRoot": "Projektin juuri",
+		"searchProjects": "Hae projekteja",
+		"searchFolders": "Hae kansioita",
+		"move": "Siirrä",
+		"moving": "Siirretään…",
+		"trigger": {
+			"title": "Siirrä laukaisin",
+			"description": "Valitse projekti ja kansio kohteelle {name}.",
+			"descriptionFallback": "Valitse projekti ja kansio tälle laukaisimelle.",
+			"error": "Laukaisinta ei voitu siirtää."
+		},
+		"thread": {
+			"title": "Siirrä keskustelu",
+			"titleBulk": "Siirrä {count, plural, one {# keskustelu} other {# keskustelua}}",
+			"description": "Valitse projekti ja kansio kohteelle {title}.",
+			"descriptionFallback": "Valitse projekti ja kansio tälle keskustelulle.",
+			"descriptionBulk": "Valitse projekti ja kansio valituille keskusteluille.",
+			"error": "Keskustelua ei voitu siirtää.",
+			"partialError": "{failed}/{total, plural, one {# keskustelu} other {# keskustelua}} ei voitu siirtää."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Muokkaa kansiota",
+		"createTitle": "Luo kansio",
+		"description": "Valitse nimi, väri ja kansion sijainti.",
+		"color": "Väri",
+		"defaultColor": "Oletusväri",
+		"customColor": "Mukautettu kansion väri",
+		"parent": "Yläkansio",
+		"saveError": "Kansiota ei voitu tallentaa.",
+		"create": "Luo kansio"
+	},
+	"projectDialog": {
+		"editTitle": "Muokkaa projektia",
+		"createTitle": "Luo projekti",
+		"description": "Kokoa keskustelut, laukaisimet ja kansiot yhteen jaettuun tilaan.",
+		"nameAndIcon": "Nimi ja kuvake",
+		"chooseEmoji": "Valitse projektin emoji",
+		"namePlaceholder": "Projektin nimi",
+		"clearEmoji": "Poista projektin emoji",
+		"useFolderIcon": "Käytä kansiokuvaketta",
+		"descriptionPlaceholder": "Kuvaile projektia, sen tarkoitusta ja tavoitteita.",
+		"saveError": "Projektia ei voitu tallentaa.",
+		"create": "Luo projekti"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Työtilaa ei voitu vaihtaa. Yritä uudelleen.",
+		"ariaLabel": "Työtila: {name}",
+		"loading": "Ladataan",
+		"unavailable": "Työtila ei ole saatavilla",
+		"searchPlaceholder": "Hae työtiloja…",
+		"searchAria": "Hae työtiloja",
+		"retry": "Yritä ladata työtilat uudelleen",
+		"add": "Lisää työtila",
+		"edit": "Muokkaa {name}",
+		"empty": "Työtilaa ei löytynyt."
+	},
+	"workspaceForm": {
+		"nameRequired": "Anna työtilalle nimi.",
+		"preview": "Esikatselu",
+		"emojiAndColor": "Emoji ja väri",
+		"chooseEmoji": "Valitse työtilan emoji",
+		"clearEmojiAria": "Poista työtilan emoji",
+		"clearEmoji": "Poista emoji",
+		"color": "Työtilan väri",
+		"clearColor": "Poista väri {color}",
+		"useColor": "Käytä väriä {color}",
+		"customColor": "Mukautettu väri",
+		"customColorAria": "Mukautettu työtilan väri",
+		"image": "Työtilan kuva",
+		"createTitle": "Luo työtila",
+		"createDescription": "Luo erillinen tila agenteille, ihmisille ja integraatioille.",
+		"createError": "Työtilaa ei voitu luoda.",
+		"editTitle": "Muokkaa työtilaa",
+		"editDescription": "Päivitä, miltä tämä työtila näyttää jäsenilleen.",
+		"updateError": "Työtilaa ei voitu päivittää.",
+		"lastWorkspace": "Et voi poistaa viimeistä työtilaasi",
+		"delete": "Poista työtila",
+		"deleteTitle": "Poistetaanko työtila?",
+		"deleteDescription": "Tämä poistaa pysyvästi työtilan <strong>{name}</strong> sekä kaikki sen agentit, keskustelut, suoritukset, taidot, MCP-palvelimet, käyttäjien jäsenyydet ja asetukset. Tätä toimintoa ei voi kumota.",
+		"deleteConfirm": "Kirjoita <mono>{name}</mono> vahvistaaksesi",
+		"deleteError": "Työtilaa ei voitu poistaa."
+	},
+	"about": {
+		"description": "Avoimen lähdekoodin verkkoasiakas MCP-pohjaisten tekoälyavustajien rakentamiseen ja suorittamiseen.",
+		"frontend": "Käyttöliittymä v{version}",
+		"backend": "Taustapalvelu v{version}",
+		"backendLoading": "Taustapalvelu…",
+		"backendUnavailable": "Taustapalvelu ei ole saatavilla",
+		"license": "Lisenssi: AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Nimeä keskustelu uudelleen",
+		"description": "Anna tälle keskustelulle uusi otsikko",
+		"label": "Otsikko",
+		"placeholder": "Keskustelun otsikko",
+		"error": "Keskustelua ei voitu nimetä uudelleen."
+	},
+	"bulkMenu": {
+		"updateError": "Keskusteluja ei voitu päivittää.",
+		"partialError": "{failed}/{total, plural, one {# keskustelu} other {# keskustelua}} ei voitu päivittää.",
+		"moveToProject": "Siirrä projektiin…",
+		"withCount": "{label} ({count})"
+	}
+}

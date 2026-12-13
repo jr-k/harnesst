@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Database, Loader2, Plus, RefreshCw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { SearchBar } from "@/components/ui/search-bar";
@@ -25,14 +26,20 @@ import {
 	type AttachedResource,
 } from "@/components/editor/add-to-agents-dialog";
 
-function syncSummary(result: MCPCatalogSyncResult): string {
+type T = ReturnType<typeof useTranslations<"mcpServers.add">>;
+
+function syncSummary(result: MCPCatalogSyncResult, t: T): string {
 	const changes = [
-		result.added.length > 0 && `${result.added.length} added`,
-		result.removed.length > 0 && `${result.removed.length} removed`,
+		result.added.length > 0 && t("syncAdded", { count: result.added.length }),
+		result.removed.length > 0 &&
+			t("syncRemoved", { count: result.removed.length }),
 	]
 		.filter(Boolean)
 		.join(", ");
-	return `Catalog synced, ${changes || "no changes"} (${result.serverCount} servers).`;
+	return t("syncSummary", {
+		changes: changes || t("syncNoChanges"),
+		count: result.serverCount,
+	});
 }
 
 function CatalogCard({
@@ -49,6 +56,7 @@ function CatalogCard({
 	disabled: boolean;
 	onAdd: () => void;
 }) {
+	const t = useTranslations("mcpServers.add");
 	return (
 		<div className="flex flex-col gap-3 rounded-[14px] border border-border bg-card p-[17px] transition-[border-color,box-shadow] hover:border-input hover:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.08)]">
 			<div className="flex min-w-0 items-center gap-3">
@@ -71,26 +79,26 @@ function CatalogCard({
 			{/* min-h reserves the full 5 clamped lines (7.5em = 5 × 1.5 line-height)
 			    so every card matches the tallest possible description. */}
 			<p className="m-0 min-h-[7.5em] flex-1 text-[12.5px] leading-[1.5] text-subtle line-clamp-5 dark:text-panel-body">
-				{server.description || "No description provided."}
+				{server.description || t("noDescription")}
 			</p>
 			<div className="flex items-center gap-3">
 				{configuredCount > 0 && (
-					<span className="inline-flex items-center gap-1.5 rounded-[7px] bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-meta dark:bg-white/10 dark:text-panel-dim">
-						{configuredCount} configured
+					<span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-hover px-[13px] py-1.5 text-[12.5px] font-semibold text-meta dark:bg-white/10 dark:text-panel-dim">
+						{t("configured", { count: configuredCount })}
 					</span>
 				)}
 				<button
 					type="button"
 					disabled={disabled}
 					onClick={onAdd}
-					className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-[15px] py-1.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
+					className="ml-auto inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-[15px] py-1.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
 				>
 					{isPending && <Loader2 className="size-3 animate-spin" />}
 					{isPending
-						? "Adding…"
+						? t("adding")
 						: configuredCount > 0
-							? "Add another"
-							: "Add"}
+							? t("addAnother")
+							: t("add")}
 				</button>
 			</div>
 		</div>
@@ -98,6 +106,8 @@ function CatalogCard({
 }
 
 export default function AddMCPServerPage() {
+	const t = useTranslations("mcpServers.add");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const user = useUserStore((state) => state.user);
 	const createMcpServer = useMcpServersStore((state) => state.createMcpServer);
@@ -154,7 +164,7 @@ export default function AddMCPServerPage() {
 		setSyncStatus(null);
 		try {
 			const result = await mcpServersApi.syncMcpCatalog();
-			const summary = syncSummary(result);
+			const summary = syncSummary(result, t);
 			try {
 				const catalog = await mcpServersApi.listOfficialMcpServers();
 				setOfficialServers(catalog);
@@ -162,7 +172,7 @@ export default function AddMCPServerPage() {
 			} catch {
 				setSyncStatus({
 					kind: "info",
-					text: `${summary} The catalog list could not be refreshed; reload the page.`,
+					text: t("syncRefreshFailed", { summary }),
 				});
 			}
 		} catch (error: unknown) {
@@ -171,10 +181,7 @@ export default function AddMCPServerPage() {
 			} else {
 				setSyncStatus({
 					kind: "error",
-					text: getApiErrorMessage(
-						error,
-						"Catalog sync failed. Please retry.",
-					),
+					text: getApiErrorMessage(error, t("syncFailed")),
 				});
 			}
 		} finally {
@@ -218,7 +225,7 @@ export default function AddMCPServerPage() {
 				next.set(server.url, (next.get(server.url) ?? 0) + 1);
 				return next;
 			});
-			toast.success(`${server.name} added to the workspace`);
+			toast.success(t("added", { name: server.name }));
 			setCreated({
 				id: created.id,
 				name: created.name,
@@ -230,7 +237,7 @@ export default function AddMCPServerPage() {
 			if (error instanceof Object && "status" in error && error.status === 403) {
 				setForbiddenOpen(true);
 			} else {
-				setSubmitError(getApiErrorMessage(error, "Failed to add MCP server."));
+				setSubmitError(getApiErrorMessage(error, t("addError")));
 			}
 		} finally {
 			setPendingUrl(null);
@@ -249,8 +256,8 @@ export default function AddMCPServerPage() {
 				{user?.role === "admin" && (
 					<HeaderButton
 						accent
-						aria-label="Sync catalog"
-						title="Sync catalog"
+						aria-label={t("syncCatalog")}
+						title={t("syncCatalog")}
 						disabled={isSyncing}
 						onClick={() => {
 							void handleSyncCatalog();
@@ -261,27 +268,26 @@ export default function AddMCPServerPage() {
 								isSyncing ? "size-[13px] animate-spin" : "size-[13px]"
 							}
 						/>
-						Sync catalog
+						{t("syncCatalog")}
 					</HeaderButton>
 				)}
 				<HeaderButton href="/mcp-servers">
-					Cancel
+					{tc("cancel")}
 				</HeaderButton>
 			</SubpageHeader>
 
 			<div className="min-h-0 flex-1 overflow-y-auto px-4 py-8 sm:px-9 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				<div className="mx-auto max-w-[1080px]">
 					<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
-						Add an MCP server
+						{t("title")}
 					</h1>
 					<p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-body dark:text-panel-body text-pretty">
-						Pick a server from the official catalog, endpoint and auth come
-						pre-configured, or connect your own.
+						{t("intro")}
 					</p>
 
 					<div className="mt-6 flex flex-col gap-3.5 md:flex-row md:items-start">
 						<SearchBar
-							placeholder="Search the catalog…"
+							placeholder={t("searchPlaceholder")}
 							value={searchQuery}
 							onChange={setSearchQuery}
 							className="w-full md:max-w-[420px] [&_input]:h-10"
@@ -294,7 +300,7 @@ export default function AddMCPServerPage() {
 								<Database className="size-[14px]" />
 							</span>
 							<span className="min-w-0 flex-1 truncate text-[13px] font-bold tracking-[-0.01em] text-foreground">
-								Connect a database
+								{t("connectDatabase")}
 							</span>
 							<ChevronRight className="size-4 text-meta transition-colors group-hover:text-foreground" />
 						</Link>
@@ -306,7 +312,7 @@ export default function AddMCPServerPage() {
 								<Plus className="size-[14px]" />
 							</span>
 							<span className="min-w-0 flex-1 truncate text-[13px] font-bold tracking-[-0.01em] text-foreground">
-								Add a custom server
+								{t("addCustom")}
 							</span>
 							<ChevronRight className="size-4 text-meta transition-colors group-hover:text-foreground" />
 						</Link>
@@ -360,8 +366,8 @@ export default function AddMCPServerPage() {
 							) : (
 								<div className="mt-[22px] rounded-[14px] border border-dashed border-input px-5 py-10 text-center text-[14px] font-medium text-faint dark:border-white/15 dark:text-muted-foreground">
 									{officialServers.length === 0
-										? "The official catalog is unavailable right now."
-										: "No catalog servers match your search."}
+										? t("catalogUnavailable")
+										: t("noSearchMatch")}
 								</div>
 							)}
 						</>
@@ -373,8 +379,8 @@ export default function AddMCPServerPage() {
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="Insufficient privileges"
-				message="You need admin permissions to add MCP servers."
+				title={t("forbiddenTitle")}
+				message={t("forbiddenMessage")}
 			/>
 			{created && (
 				<AddToAgentsDialog

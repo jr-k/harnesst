@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import type { Thread } from "@/types/threads";
 import type { ThreadTab } from "@/types/thread-tabs";
 
@@ -22,5 +23,5 @@ export function threadTabFromThread(thread: Thread): ThreadTab {
 }
 
 export function threadTabTitle(tab: ThreadTab): string {
-	return tab.title ?? "Untitled conversation";
+	return tab.title ?? getTranslator("lib.threadTabs")("untitled");
 }

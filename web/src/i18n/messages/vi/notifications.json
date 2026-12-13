@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Liên kết thông báo này không đầy đủ.",
+		"noWorkspaceAccess": "Bạn không còn quyền truy cập không gian làm việc này.",
+		"switchFailed": "Không thể chuyển sang không gian làm việc của thông báo.",
+		"errorTitle": "Không thể mở cuộc trò chuyện",
+		"opening": "Đang mở cuộc trò chuyện…"
+	}
+}

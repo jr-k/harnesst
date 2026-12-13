@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from app.i18n import translate
+
 
 def _quote_lines(lines: list[str]) -> str:
     """Join entries as a Slack blockquote, prefixing *every physical line*.
@@ -79,21 +81,24 @@ def format_tool_streamer_label(tool_name: str) -> str:
     return f"\n> *{escape_mrkdwn(prefix)}* › `{escape_mrkdwn(suffix)}`\n"
 
 
-def build_connect_prompt_blocks(connect_url: str, app_name: str) -> list[dict]:
+def build_connect_prompt_blocks(
+    connect_url: str, app_name: str, language: str | None
+) -> list[dict]:
     """Blocks telling the user to (re)connect the agent's MCP servers on
     the configured instance. Used by handler readiness checks and the delivery
     consumer's fallback for an unexpected OAuth failure."""
-    escaped_name = escape_mrkdwn(app_name)
     return [
         {
             "type": "section",
             "text": {
                 "type": "mrkdwn",
-                "text": (
+                "text": translate(
+                    language,
                     "I can't run this request yet because one or more MCP servers "
-                    f"used by this agent are not connected for your {escaped_name} "
-                    f"account. Connect the required servers in {escaped_name}, then "
-                    "try again."
+                    "used by this agent are not connected for your {app_name} "
+                    "account. Connect the required servers in {app_name}, then "
+                    "try again.",
+                    app_name=escape_mrkdwn(app_name),
                 ),
             },
         },
@@ -104,7 +109,9 @@ def build_connect_prompt_blocks(connect_url: str, app_name: str) -> list[dict]:
                     "type": "button",
                     "text": {
                         "type": "plain_text",
-                        "text": f"Connect on {app_name}",
+                        "text": translate(
+                            language, "Connect on {app_name}", app_name=app_name
+                        ),
                     },
                     "url": connect_url,
                     "style": "primary",
@@ -119,6 +126,7 @@ def build_tool_approval_blocks(
     tool_input: dict,
     interrupt_id: str | None = None,
     subagent: str | None = None,
+    language: str | None = None,
 ) -> list[dict]:
     """Build Block Kit blocks for a tool approval request with Approve/Reject buttons.
 
@@ -140,14 +148,14 @@ def build_tool_approval_blocks(
         "elements": [
             {
                 "type": "button",
-                "text": {"type": "plain_text", "text": "Approve"},
+                "text": {"type": "plain_text", "text": translate(language, "Approve")},
                 "style": "primary",
                 "action_id": "tool_approve",
                 "value": tool_call_id,
             },
             {
                 "type": "button",
-                "text": {"type": "plain_text", "text": "Reject"},
+                "text": {"type": "plain_text", "text": translate(language, "Reject")},
                 "style": "danger",
                 "action_id": "tool_reject",
                 "value": tool_call_id,
@@ -164,7 +172,11 @@ def build_tool_approval_blocks(
                 "elements": [
                     {
                         "type": "mrkdwn",
-                        "text": f"Requested by subagent *{escape_mrkdwn(subagent)}*",
+                        "text": translate(
+                            language,
+                            "Requested by subagent *{subagent}*",
+                            subagent=escape_mrkdwn(subagent),
+                        ),
                     }
                 ],
             }

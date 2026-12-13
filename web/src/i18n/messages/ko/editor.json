@@ -1,0 +1,61 @@
+{
+	"agents": "에이전트",
+	"agentFallback": "에이전트",
+	"agentCount": "{count, plural, other {에이전트 #개}}",
+	"effort": {
+		"label": "추론 강도",
+		"default": "기본값 ({level})",
+		"auto": "자동"
+	},
+	"usedBy": {
+		"title": "사용 중인 곳"
+	},
+	"agentPicker": {
+		"title": "에이전트 선택",
+		"description": "이 에이전트의 도구로 실행돼요",
+		"search": "에이전트 검색...",
+		"empty": "에이전트가 없어요."
+	},
+	"multiPicker": {
+		"placeholder": "에이전트 선택",
+		"search": "에이전트 검색",
+		"empty": "에이전트가 없어요",
+		"selected": "{count}개 선택됨",
+		"selectMatches": "검색 결과 선택",
+		"selectAll": "모두 선택"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "선택한 에이전트는 {name}의 도구를 사용할 수 있어요. 나중에 각 에이전트에서 변경할 수 있어요.",
+		"descriptionSkill": "선택한 에이전트는 {name}을(를) 따를 수 있어요. 나중에 각 에이전트에서 변경할 수 있어요.",
+		"addFailed": "추가할 수 없어요.",
+		"added": "{name}을(를) {count, plural, other {에이전트 #개}}에 추가했어요.",
+		"title": "{name}을(를) 에이전트에 추가할까요?",
+		"notAdded": "{count, plural, other {에이전트 #개}}에 추가하지 못했어요:",
+		"notNow": "나중에",
+		"adding": "추가하는 중…",
+		"submit": "에이전트에 추가",
+		"submitCount": "{count, plural, other {에이전트 #개}}에 추가"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "선택한 에이전트는 {name}의 도구를 사용할 수 있어요.",
+		"descriptionSkill": "선택한 에이전트는 {name}을(를) 따를 수 있어요.",
+		"updateFailed": "업데이트할 수 없어요.",
+		"lockedNote": "내가 구성할 수 없는 {count, plural, other {에이전트 #개}}에서도 사용 중이에요.",
+		"notUpdated": "{count, plural, other {에이전트 #개}}에서 업데이트하지 못했어요:",
+		"changedAdded": "{name}을(를) {added, plural, other {에이전트 #개}}에 추가했어요.",
+		"changedRemoved": "{name}을(를) {removed, plural, other {에이전트 #개}}에서 제거했어요.",
+		"changedBoth": "{name}을(를) {added, plural, other {에이전트 #개}}에 추가하고 {removed, plural, other {에이전트 #개}}에서 제거했어요.",
+		"add": "에이전트에 추가",
+		"manage": "에이전트 관리",
+		"title": "{name}을(를) 사용하는 에이전트"
+	},
+	"modelPicker": {
+		"placeholder": "모델 선택",
+		"unavailable": "<name>{model}</name><muted>, 사용할 수 없음</muted>",
+		"title": "모델 선택",
+		"description": "지침을 실행할 모델을 선택하세요",
+		"search": "모델 검색...",
+		"currently": "현재 {name}",
+		"empty": "모델이 없어요."
+	}
+}

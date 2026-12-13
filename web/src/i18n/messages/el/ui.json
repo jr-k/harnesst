@@ -1,0 +1,157 @@
+{
+	"loading": "Φόρτωση",
+	"working": "Επεξεργασία…",
+	"searchPlaceholder": "Αναζήτηση…",
+	"alert": {
+		"dismiss": "Απόρριψη"
+	},
+	"agentIcon": {
+		"failed": "Δεν ήταν δυνατή η δημιουργία του εικονιδίου.",
+		"downloadJpg": "Λήψη JPG",
+		"downloadPng": "Λήψη PNG",
+		"title": "Εικονίδιο {name}",
+		"fallbackName": "Πράκτορας",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Επιλεγμένο στοιχείο",
+		"searchLabel": "Αναζήτηση: {label}",
+		"searching": "Αναζήτηση…",
+		"failed": "Δεν ήταν δυνατή η φόρτωση της αναζήτησης.",
+		"noResults": "Δεν βρέθηκαν αποτελέσματα."
+	},
+	"bulk": {
+		"selectAllCount": "{count, plural, one {Επιλογή # στοιχείου} other {Επιλογή και των # στοιχείων}}",
+		"selectAll": "Επιλογή όλων",
+		"unselectAll": "Αποεπιλογή όλων",
+		"selectedCount": "{count} επιλεγμένα"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας.",
+		"protected": "{count, plural, one {# επιλεγμένο στοιχείο είναι προστατευμένο και δεν θα τροποποιηθεί.} other {# επιλεγμένα στοιχεία είναι προστατευμένα και δεν θα τροποποιηθούν.}}",
+		"acknowledge": "Επιβεβαίωση μαζικής ενέργειας διαγραφής",
+		"failures": "{count, plural, one {Δεν ήταν δυνατή η επεξεργασία # στοιχείου.} other {Δεν ήταν δυνατή η επεξεργασία # στοιχείων.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Κάτι πήγε στραβά. Δοκιμάστε ξανά."
+	},
+	"colors": {
+		"color": "Χρώμα {color}",
+		"custom": "Προσαρμοσμένο χρώμα"
+	},
+	"folderColor": {
+		"title": "Χρώμα φακέλου",
+		"custom": "Προσαρμοσμένο χρώμα φακέλου",
+		"default": "Προεπιλεγμένο χρώμα"
+	},
+	"dataTable": {
+		"empty": "Δεν υπάρχουν αποτελέσματα.",
+		"sortBy": "Ταξινόμηση κατά {label}",
+		"sortedAscending": "{label}, αύξουσα ταξινόμηση",
+		"sortedDescending": "{label}, φθίνουσα ταξινόμηση",
+		"previousPage": "Προηγούμενη σελίδα",
+		"nextPage": "Επόμενη σελίδα",
+		"page": "Σελίδα {page}",
+		"range": "<mono>{start}–{end}</mono> από <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> από <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Περισσότερες ενέργειες"
+	},
+	"emojiPicker": {
+		"search": "Αναζήτηση",
+		"clear": "Απαλοιφή",
+		"categories": {
+			"suggested": "Συχνά χρησιμοποιούμενα",
+			"custom": "Προσαρμοσμένα emoji",
+			"smileysPeople": "Φατσούλες και άνθρωποι",
+			"animalsNature": "Ζώα και φύση",
+			"foodDrink": "Φαγητό και ποτό",
+			"travelPlaces": "Ταξίδια και μέρη",
+			"activities": "Δραστηριότητες",
+			"objects": "Αντικείμενα",
+			"symbols": "Σύμβολα",
+			"flags": "Σημαίες"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Προεπιλογή",
+		"collapseAll": "Σύμπτυξη όλων",
+		"expandAll": "Ανάπτυξη όλων"
+	},
+	"groupPicker": {
+		"label": "Κατηγορία",
+		"optional": "(Προαιρετικό)",
+		"placeholder": "Όνομα κατηγορίας",
+		"clear": "Απαλοιφή κατηγορίας",
+		"search": "Αναζήτηση ή δημιουργία κατηγορίας…",
+		"create": "Δημιουργία «{name}»",
+		"empty": "Πληκτρολογήστε όνομα κατηγορίας"
+	},
+	"imageUpload": {
+		"label": "Εικόνα",
+		"hint": "JPEG, PNG ή WebP, με περικοπή σε 512×512",
+		"replace": "Αντικατάσταση"
+	},
+	"calendar": {
+		"previousMonth": "Προηγούμενος μήνας",
+		"nextMonth": "Επόμενος μήνας"
+	},
+	"searchSelect": {
+		"noMatch": "Κανένα φίλτρο δεν ταιριάζει"
+	},
+	"select": {
+		"noOptions": "Δεν υπάρχουν επιλογές"
+	},
+	"sidebar": {
+		"title": "Πλαϊνή στήλη",
+		"description": "Εμφανίζει την πλαϊνή στήλη για κινητά.",
+		"resize": "Αλλαγή μεγέθους πλαϊνής στήλης",
+		"close": "Κλείσιμο πλαϊνής στήλης",
+		"toggle": "Εναλλαγή πλαϊνής στήλης"
+	},
+	"threadSource": {
+		"web": "Στην εφαρμογή",
+		"api": "Εξωτερική",
+		"trigger": "Έναυσμα",
+		"initiatedFrom": "Η συνομιλία ξεκίνησε από: {source}"
+	},
+	"threadBadge": {
+		"new": "Νέα",
+		"awaitingApproval": "Αναμένει την έγκρισή σας"
+	},
+	"toolState": {
+		"alwaysAllow": "Πάντα επιτρέπεται",
+		"needsApproval": "Απαιτεί έγκριση",
+		"disabled": "Απενεργοποιημένο"
+	},
+	"viewToggle": {
+		"table": "Προβολή πίνακα",
+		"cards": "Προβολή καρτών"
+	},
+	"visibility": {
+		"label": "Ορατότητα",
+		"personal": "Προσωπικό",
+		"workspace": "Χώρος εργασίας",
+		"teams": "Ομάδες",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Ορατό σε ομάδες",
+		"selectedTeam": "Επιλεγμένη ομάδα",
+		"searchTeams": "Αναζήτηση ομάδων…",
+		"noTeams": "Δεν βρέθηκαν ομάδες",
+		"selectAtLeastOneTeam": "Επιλέξτε τουλάχιστον μία ομάδα.",
+		"picker": {
+			"personal": "Μόνο εσείς και οι διαχειριστές του χώρου εργασίας",
+			"workspace": "Κάθε μέλος του χώρου εργασίας",
+			"teams": "Μέλη των επιλεγμένων ομάδων"
+		},
+		"filter": {
+			"all": "Όλα",
+			"allDescription": "Κάθε ορατότητα",
+			"personal": "Μόνο κάτοχοι και διαχειριστές του χώρου εργασίας",
+			"workspace": "Ορατό σε κάθε μέλος του χώρου εργασίας",
+			"teams": "Ορατό στις επιλεγμένες ομάδες"
+		}
+	}
+}

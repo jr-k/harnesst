@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Malli kieltäytyi vastaamasta"
+	},
+	"error": {
+		"dismiss": "Sulje virheilmoitus"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {tehtävä} other {tehtävää}}"
+	},
+	"loader": {
+		"title": "Ladataan"
+	},
+	"modelSelector": {
+		"logoAlt": "Palveluntarjoajan {provider} logo"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Avataanko ulkoinen linkki?",
+			"description": "Tämä linkki johtaa ulkoiselle verkkosivustolle:",
+			"confirm": "Avaa linkki"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Avaa {path}"
+	},
+	"streamdown": {
+		"close": "Sulje",
+		"copied": "Kopioitu",
+		"copyCode": "Kopioi koodi",
+		"copyLink": "Kopioi linkki",
+		"copyTable": "Kopioi taulukko",
+		"copyTableAsCsv": "Kopioi taulukko CSV-muodossa",
+		"copyTableAsMarkdown": "Kopioi taulukko Markdown-muodossa",
+		"copyTableAsTsv": "Kopioi taulukko TSV-muodossa",
+		"downloadDiagram": "Lataa kaavio",
+		"downloadDiagramAsMmd": "Lataa kaavio MMD-muodossa",
+		"downloadDiagramAsPng": "Lataa kaavio PNG-muodossa",
+		"downloadDiagramAsSvg": "Lataa kaavio SVG-muodossa",
+		"downloadFile": "Lataa tiedosto",
+		"downloadImage": "Lataa kuva",
+		"downloadTable": "Lataa taulukko",
+		"downloadTableAsCsv": "Lataa taulukko CSV-muodossa",
+		"downloadTableAsMarkdown": "Lataa taulukko Markdown-muodossa",
+		"errorMermaid": "Mermaid-kaavion piirtäminen epäonnistui",
+		"exitFullscreen": "Poistu koko näytöstä",
+		"externalLinkWarning": "Olet siirtymässä ulkoiselle verkkosivustolle.",
+		"imageNotAvailable": "Kuva ei ole saatavilla",
+		"mermaidAriaLabel": "Mermaid-kaavio",
+		"openExternalLink": "Avataanko ulkoinen linkki?",
+		"openLink": "Avaa linkki",
+		"resetView": "Palauta zoomaus ja panorointi",
+		"viewFullscreen": "Näytä koko näytössä",
+		"zoomIn": "Lähennä",
+		"zoomOut": "Loitonna"
+	},
+	"markdownTable": {
+		"download": "Lataa taulukko",
+		"downloadAs": "Lataa taulukko {format}-muodossa",
+		"viewFullscreen": "Näytä koko näytössä",
+		"exitFullscreen": "Poistu koko näytöstä"
+	},
+	"attachments": {
+		"source": "Lähde",
+		"image": "Kuva",
+		"attachment": "Liite",
+		"attachmentPreview": "Liitteen esikatselu"
+	},
+	"chainOfThought": {
+		"working": "Työskentelee",
+		"worked": "Valmis",
+		"toolCalls": "{count, plural, one {<n>#</n> työkalukutsu} other {<n>#</n> työkalukutsua}}",
+		"subagents": "{count, plural, one {<n>#</n> aliagentti} other {<n>#</n> aliagenttia}}",
+		"thinking": "Ajattelee…",
+		"reasoning": "Päättelee",
+		"reasoned": "Päätteli",
+		"needsApproval": "Vaatii hyväksynnän",
+		"needsInput": "Vaatii vastauksen"
+	},
+	"threadMap": {
+		"rank": "Kehote <n>{rank}</n>/{total}",
+		"responseTime": "Vastausaika: {duration}",
+		"showMap": "Näytä kehotekartta",
+		"mapLabel": "Keskustelun kehotekartta",
+		"goToPrompt": "Siirry kehotteeseen {number}: {text}",
+		"withAttachments": "Kehote liitteineen"
+	},
+	"promptInput": {
+		"removeAttachment": "Poista liite",
+		"attachmentsUnsupported": "Tämä malli ei tue liitteitä",
+		"uploadFiles": "Lähetä tiedostoja",
+		"placeholder": "Miten voin auttaa?",
+		"errors": {
+			"noneAccepted": "Mikään tiedosto ei vastaa hyväksyttyjä tyyppejä.",
+			"allTooLarge": "Kaikki tiedostot ylittävät enimmäiskoon.",
+			"tooMany": "Liikaa tiedostoja. Osaa ei lisätty.",
+			"someNotAccepted": "Osa tiedostoista ei vastaa hyväksyttyjä tyyppejä.",
+			"someTooLarge": "Osa tiedostoista ylittää enimmäiskoon."
+		}
+	}
+}

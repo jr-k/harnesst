@@ -1,6 +1,7 @@
 "use client";
 
 import { LayoutGrid, List } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 export type ViewMode = "table" | "cards";
@@ -13,9 +14,10 @@ interface ViewToggleProps {
 
 /** Harnesst ☰/▦ view toggle: bordered 6px segments, active on the tint. */
 export function ViewToggle({ value, onChange, className }: ViewToggleProps) {
+	const t = useTranslations("ui.viewToggle");
 	const segments: { mode: ViewMode; icon: React.ReactNode; label: string }[] = [
-		{ mode: "table", icon: <List className="size-[13px]" />, label: "Table view" },
-		{ mode: "cards", icon: <LayoutGrid className="size-[13px]" />, label: "Card view" },
+		{ mode: "table", icon: <List className="size-[13px]" />, label: t("table") },
+		{ mode: "cards", icon: <LayoutGrid className="size-[13px]" />, label: t("cards") },
 	];
 
 	return (

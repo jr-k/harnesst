@@ -38,6 +38,7 @@ import {
 	type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
 import { PersonalCredentialsDialog } from "@/app/(protected)/mcp-servers/components/personal-credentials-dialog";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
@@ -81,6 +82,8 @@ export function ConnectServersDialog({
 	resourceSettingsSaving = false,
 	resourceWarning = null,
 }: ConnectServersDialogProps) {
+	const t = useTranslations("chat.resources");
+	const tModes = useTranslations("chat.toolModes");
 	const { startAuthorization } = useMcpOAuth();
 	const [activeTab, setActiveTab] = useState<ResourceTab>("servers");
 	const [resources, setResources] = useState<AgentResources | null>(null);
@@ -157,12 +160,12 @@ export function ConnectServersDialog({
 					: filteredSubagents.length;
 	const searchPlaceholder =
 		activeTab === "servers"
-			? "Search MCP servers…"
+			? t("search.servers")
 			: activeTab === "skills"
-				? "Search skills…"
+				? t("search.skills")
 				: activeTab === "sandboxes"
-					? "Search sandboxes…"
-					: "Search subagents…";
+					? t("search.sandboxes")
+					: t("search.subagents");
 	const disabledServerIds = useMemo(
 		() => new Set(resourceSettings.disabledMcpServerIds),
 		[resourceSettings.disabledMcpServerIds],
@@ -225,21 +228,27 @@ export function ConnectServersDialog({
 	const modeNotice =
 		toolMode === "lazy"
 			? {
-					label: "Lazy overrides these selections.",
-					detail:
-						"All attached resources are available, and MCP servers are chosen automatically for each prompt. Switch to Eager or Precision to choose them.",
+					label: t("modeOverride", { mode: tModes("lazy") }),
+					detail: t("modeDetail.lazy", {
+						eager: tModes("eager"),
+						precision: tModes("precision"),
+					}),
 				}
 			: toolMode === "no_tools"
 				? {
-						label: "No tools overrides these selections.",
-						detail:
-							"No MCP server, skill, sandbox, or subagent is available. Switch to Eager or Precision to choose them.",
+						label: t("modeOverride", { mode: tModes("noTools") }),
+						detail: t("modeDetail.noTools", {
+							eager: tModes("eager"),
+							precision: tModes("precision"),
+						}),
 					}
 				: toolMode === "force_all"
 					? {
-							label: "Force all overrides these selections.",
-							detail:
-								"Every attached resource and allowed MCP tool is available. Switch to Eager or Precision to choose them.",
+							label: t("modeOverride", { mode: tModes("forceAll") }),
+							detail: t("modeDetail.forceAll", {
+								eager: tModes("eager"),
+								precision: tModes("precision"),
+							}),
 						}
 					: null;
 
@@ -374,16 +383,16 @@ export function ConnectServersDialog({
 				timeoutRef.current = setTimeout(() => {
 					clearPolling();
 					setConnectingId(null);
-					toast.error(`Connection to ${server.name} timed out.`);
+					toast.error(t("connectTimeout", { name: server.name }));
 				}, result.oauthRedirectMode === "loopback_manual" ? 600000 : 60000);
 			} catch (error: unknown) {
 				if (popup && !popup.closed) popup.close();
 				console.error("Failed to connect:", error);
 				setConnectingId(null);
-				toast.error(`Could not connect ${server.name}.`);
+				toast.error(t("connectError", { name: server.name }));
 			}
 		},
-		[clearPolling, markConnected, startAuthorization],
+		[clearPolling, markConnected, startAuthorization, t],
 	);
 
 	const setResourceEnabled = (
@@ -469,25 +478,25 @@ export function ConnectServersDialog({
 	const resourceTabs = [
 		{
 			key: "servers" as const,
-			label: isMobile ? "MCP" : "MCP servers",
+			label: isMobile ? "MCP" : t("tabs.servers"),
 			icon: PlugIcon,
 			count: `${enabledServerCount}/${servers.length}`,
 		},
 		{
 			key: "skills" as const,
-			label: "Skills",
+			label: t("tabs.skills"),
 			icon: SparklesIcon,
 			count: `${enabledSkillCount}/${skills.length}`,
 		},
 		{
 			key: "sandboxes" as const,
-			label: "Sandbox",
+			label: t("tabs.sandbox"),
 			icon: BoxIcon,
 			count: `${enabledSandboxCount}/${sandboxes.length}`,
 		},
 		{
 			key: "subagents" as const,
-			label: isMobile ? "Agents" : "Subagents",
+			label: isMobile ? t("tabs.agents") : t("tabs.subagents"),
 			icon: GitForkIcon,
 			count: `${enabledSubagentCount}/${subagents.length}`,
 		},
@@ -519,7 +528,7 @@ export function ConnectServersDialog({
 				}
 				title={server.name}
 				description={
-					isDisconnected ? "Connect your account to use it here" : undefined
+					isDisconnected ? t("connectAccount") : undefined
 				}
 				trailing={
 					isDisconnected ? (
@@ -529,14 +538,14 @@ export function ConnectServersDialog({
 							onClick={() => {
 								void handleConnect(server);
 							}}
-							className="inline-flex h-8 min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-foreground px-3 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
+							className="inline-flex h-8 min-w-[92px] shrink-0 cursor-pointer items-center whitespace-nowrap justify-center gap-1.5 rounded-[8px] bg-foreground px-3 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
 						>
 							{isConnecting ? (
 								<LoaderIcon className="size-3.5 animate-spin" />
 							) : (
 								<PlugIcon className="size-3.5" />
 							)}
-							{isConnecting ? "Waiting…" : "Connect"}
+							{isConnecting ? t("waiting") : t("connect")}
 						</button>
 					) : (
 						<>
@@ -553,7 +562,7 @@ export function ConnectServersDialog({
 										event.shiftKey,
 									);
 								}}
-								aria-label={`${isEnabled ? "Disable" : "Enable"} ${server.name} for this conversation`}
+								aria-label={t(isEnabled ? "disableForConversation" : "enableForConversation", { name: server.name })}
 							/>
 						</>
 					)
@@ -570,10 +579,9 @@ export function ConnectServersDialog({
 		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogContent className="flex h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden! p-0 sm:h-[min(640px,calc(100dvh-4rem))] sm:max-w-[840px]">
 				<DialogHeader className="shrink-0 gap-1 px-5 pt-5 pr-12">
-					<DialogTitle>Conversation resources</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 					<DialogDescription className="text-[12.5px]">
-						Choose which MCP servers, skills, sandboxes and subagents this
-						conversation can use.
+						{t("description")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -586,15 +594,14 @@ export function ConnectServersDialog({
 									title={resourceWarning}
 									className="line-clamp-2 min-w-0 flex-1 text-[12px] leading-[1.45] text-warning dark:text-amber-400"
 								>
-									{resourceWarning} The agent can still answer without this
-									resource.
+									{t("resourceWarning", { warning: resourceWarning })}
 								</p>
 								<button
 									type="button"
 									onClick={onConnectionChange}
 									className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline dark:text-amber-400"
 								>
-									Check again
+									{t("checkAgain")}
 								</button>
 							</div>
 						)}
@@ -657,7 +664,7 @@ export function ConnectServersDialog({
 										onClick={() => {
 											setSearchQuery("");
 										}}
-										aria-label="Clear resource search"
+										aria-label={t("clearSearch")}
 										className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/8 dark:hover:text-panel-button"
 									>
 										<XIcon className="size-3.5" />
@@ -677,7 +684,7 @@ export function ConnectServersDialog({
 					{isLoadingResources ? (
 						<div className="flex min-h-[220px] items-center justify-center gap-2 text-[13px] text-meta dark:text-panel-dim">
 							<LoaderIcon className="size-4 animate-spin" />
-							Loading resources…
+							{t("loading")}
 						</div>
 					) : activeTab === "servers" ? (
 						servers.length > 0 ? (
@@ -696,7 +703,7 @@ export function ConnectServersDialog({
 											}
 											disabled={resourceSettingsSaving}
 											locked={selectionsLocked}
-											label="All MCP servers"
+											label={t("all.servers")}
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("servers", checked);
 											}}
@@ -705,13 +712,13 @@ export function ConnectServersDialog({
 								>
 									{disconnectedServerRows.length > 0 && (
 										<>
-											<ResourceGroupLabel>Needs connection</ResourceGroupLabel>
+											<ResourceGroupLabel>{t("needsConnection")}</ResourceGroupLabel>
 											<SettingsGroup>
 												{disconnectedServerRows.map(renderServer)}
 											</SettingsGroup>
 											{connectedServerRows.length > 0 && (
 												<ResourceGroupLabel className="mt-5">
-													Connected
+													{t("connected")}
 												</ResourceGroupLabel>
 											)}
 										</>
@@ -728,8 +735,8 @@ export function ConnectServersDialog({
 						) : (
 							<EmptyState
 								icon={PlugIcon}
-								title="No MCP servers"
-								description="This agent has no MCP server enabled."
+								title={t("empty.servers.title")}
+								description={t("empty.servers.description")}
 							/>
 						)
 					) : activeTab === "skills" ? (
@@ -749,7 +756,7 @@ export function ConnectServersDialog({
 											}
 											disabled={resourceSettingsSaving}
 											locked={selectionsLocked}
-											label="All skills"
+											label={t("all.skills")}
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("skills", checked);
 											}}
@@ -789,7 +796,7 @@ export function ConnectServersDialog({
 																	event.shiftKey,
 																);
 															}}
-															aria-label={`${isEnabled ? "Disable" : "Enable"} ${skill.name} for this conversation`}
+															aria-label={t(isEnabled ? "disableForConversation" : "enableForConversation", { name: skill.name })}
 														/>
 													}
 												/>
@@ -803,8 +810,8 @@ export function ConnectServersDialog({
 						) : (
 							<EmptyState
 								icon={SparklesIcon}
-								title="No skills"
-								description="This agent has no skill enabled."
+								title={t("empty.skills.title")}
+								description={t("empty.skills.description")}
 							/>
 						)
 					) : activeTab === "sandboxes" ? (
@@ -824,7 +831,7 @@ export function ConnectServersDialog({
 											}
 											disabled={resourceSettingsSaving}
 											locked={selectionsLocked}
-											label="All sandboxes"
+											label={t("all.sandboxes")}
 											onCheckedChange={(checked) => {
 												setAllResourcesEnabled("sandboxes", checked);
 											}}
@@ -865,7 +872,7 @@ export function ConnectServersDialog({
 																		event.shiftKey,
 																	);
 																}}
-																aria-label={`${isEnabled ? "Disable" : "Enable"} ${sandbox.name} for this conversation`}
+																aria-label={t(isEnabled ? "disableForConversation" : "enableForConversation", { name: sandbox.name })}
 															/>
 														</>
 													}
@@ -880,8 +887,8 @@ export function ConnectServersDialog({
 						) : (
 							<EmptyState
 								icon={BoxIcon}
-								title="No sandboxes"
-								description="This agent has no sandbox enabled."
+								title={t("empty.sandboxes.title")}
+								description={t("empty.sandboxes.description")}
 							/>
 						)
 					) : subagents.length > 0 ? (
@@ -900,7 +907,7 @@ export function ConnectServersDialog({
 										}
 										disabled={resourceSettingsSaving}
 										locked={selectionsLocked}
-										label="All subagents"
+										label={t("all.subagents")}
 										onCheckedChange={(checked) => {
 											setAllResourcesEnabled("subagents", checked);
 										}}
@@ -941,7 +948,7 @@ export function ConnectServersDialog({
 																	event.shiftKey,
 																);
 															}}
-															aria-label={`${isEnabled ? "Disable" : "Enable"} ${subagent.name} for this conversation`}
+															aria-label={t(isEnabled ? "disableForConversation" : "enableForConversation", { name: subagent.name })}
 														/>
 													</>
 												}
@@ -956,8 +963,8 @@ export function ConnectServersDialog({
 					) : (
 						<EmptyState
 							icon={GitForkIcon}
-							title="No subagents"
-							description="This agent has no subagent enabled."
+							title={t("empty.subagents.title")}
+							description={t("empty.subagents.description")}
 						/>
 					)}
 				</div>
@@ -969,7 +976,11 @@ export function ConnectServersDialog({
 				}}
 				onSaved={(serverId) => {
 					setCredentialsServer(null);
-					toast.success(`${credentialsServer?.name ?? "Server"} connected`);
+					toast.success(
+						credentialsServer
+							? t("serverConnected", { name: credentialsServer.name })
+							: t("serverConnectedFallback"),
+					);
 					markConnected(serverId);
 				}}
 			/>
@@ -988,14 +999,20 @@ function ResourceList({
 	allToggle: ReactNode;
 	children: ReactNode;
 }) {
+	const t = useTranslations("chat.resources");
 	return (
 		<>
 			<div className="mb-2.5 flex items-center gap-3 px-0.5">
 				<p className="min-w-0 flex-1 text-[12.5px] text-subtle dark:text-panel-body">
-					<span className="font-medium text-foreground tabular-nums">
-						{enabled}
-					</span>{" "}
-					of {total} enabled
+					{t.rich("enabledCount", {
+						enabled,
+						total,
+						strong: (chunks) => (
+							<span className="font-medium text-foreground tabular-nums">
+								{chunks}
+							</span>
+						),
+					})}
 				</p>
 				{allToggle}
 			</div>
@@ -1092,9 +1109,10 @@ function ResourceAllToggle({
 	label: string;
 	onCheckedChange: (checked: boolean) => void;
 }) {
+	const t = useTranslations("chat.resources");
 	return (
 		<div className="flex shrink-0 items-center gap-2 pr-3.5">
-			<span className="text-[12px] font-medium text-subtle dark:text-panel-body">
+			<span className="whitespace-nowrap text-[12px] font-medium text-subtle dark:text-panel-body">
 				{label}
 			</span>
 			<Checkbox
@@ -1102,27 +1120,32 @@ function ResourceAllToggle({
 				disabled={locked}
 				aria-disabled={disabled}
 				onCheckedChange={onCheckedChange}
-				aria-label={`${checked === true ? "Disable" : "Enable"} ${label.toLowerCase()} for this conversation`}
+				aria-label={t(
+					checked === true ? "disableForConversation" : "enableForConversation",
+					{ name: label },
+				)}
 			/>
 		</div>
 	);
 }
 
 function ConnectionStatusBadge() {
+	const t = useTranslations("chat.resources");
 	return (
 		<span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium text-success max-sm:hidden dark:text-emerald-400">
 			<span className="size-1.5 rounded-full bg-success dark:bg-emerald-400" />
-			Connected
+			{t("connected")}
 		</span>
 	);
 }
 
 function SearchEmptyState({ query }: { query: string }) {
+	const t = useTranslations("chat.resources");
 	return (
 		<EmptyState
 			icon={SearchIcon}
-			title="No matches"
-			description={`No resources match "${query.trim()}".`}
+			title={t("noMatches")}
+			description={t("noMatchesDescription", { query: query.trim() })}
 		/>
 	);
 }

@@ -5,6 +5,7 @@ import { type BackendEnv, savedBackendEnv } from "./backend-env";
 import { type Ports, readConfig } from "./config";
 import { dataDir, runtimePath } from "./paths";
 import { browserHost } from "./browser";
+import { t } from "./i18n";
 import { DATABASE_NAME, DATABASE_USER } from "./postgres";
 import { delay, openLog, pipeTo, waitForHttp } from "./processes";
 import type { LocalSecrets } from "./secrets";
@@ -65,7 +66,7 @@ export class Backend {
 			DATABASE_FILES_STORAGE_PATH: path.join(dataDir, "databases"),
 			DESKTOP_ENABLED: "true",
 			DESKTOP_BOOTSTRAP_TOKEN: this.bootstrapToken,
-			DESKTOP_OWNER_NAME: os.userInfo().username || "Local user",
+			DESKTOP_OWNER_NAME: os.userInfo().username || t("start.ownerName"),
 			...browserHost.env(),
 		};
 		this.exitReason = null;
@@ -79,11 +80,13 @@ export class Backend {
 		this.child = child;
 		pipeTo(log, child.stdout, child.stderr);
 		child.once("error", (error) => {
-			this.exitReason = `The server could not be launched: ${error.message}`;
+			this.exitReason = t("start.serverLaunch", { reason: error.message });
 		});
 		child.once("exit", (code, signal) => {
 			this.child = null;
-			this.exitReason ??= `The server stopped (${signal ?? `exit code ${code}`}). See backend.log.`;
+			this.exitReason ??= signal
+				? t("start.serverSignal", { signal })
+				: t("start.serverExit", { code: String(code) });
 			if (!this.stopping) this.onUnexpectedExit(this.exitReason);
 		});
 		await waitForHttp(`${this.origin}/health`, STARTUP_TIMEOUT_MS, () => this.exitReason);

@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "连接 LLM",
+		"description": "选择付费方式，连接提供商，然后挑选工作区可以使用的模型。凭据在存储前会被加密。",
+		"howYouPay": "付费方式",
+		"howPaidAria": "模型的付费方式",
+		"billing": {
+			"apiKey": "API 密钥",
+			"apiKeyDescription": "按 token 向提供商付费，或指向一个 Ollama 端点。",
+			"subscription": "订阅",
+			"subscriptionDescription": "使用你自己的 Claude 或 ChatGPT 套餐登录。"
+		},
+		"yourPlan": "你的套餐",
+		"planDescriptionDesktop": "其模型会立即为你启用，你可以在下方进一步调整。",
+		"planDescription": "它用于运行你自己的对话和触发器，其模型会立即启用。其他成员使用工作区 API 密钥，或在个人资料中连接自己的套餐。",
+		"enablingModels": "正在启用你的套餐中的模型…",
+		"footerKeys": "之后可以在<strong>设置 → 模型</strong>中添加或替换密钥",
+		"footerSubscriptions": "之后可以在<strong>个人资料 → 关联账号</strong>中管理订阅",
+		"continueToAgents": "继续前往智能体",
+		"openingAgents": "正在打开智能体…"
+	}
+}

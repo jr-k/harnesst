@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import {
@@ -44,6 +45,8 @@ export function ThreadPlacementDialog({
 	threads?: ThreadPlacementTarget[];
 	onMoved?: () => void;
 }) {
+	const t = useTranslations("layout.placement");
+	const tc = useTranslations("common");
 	const projects = useProjectsStore((state) => state.tree);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
 	const setThreadPlacement = useThreadsStore((state) => state.setThreadPlacement);
@@ -131,14 +134,14 @@ export function ThreadPlacementDialog({
 				onOpenChange(false);
 			} else if (targets.length === 1) {
 				toast.error(
-					getApiErrorMessage(
-						failures[0]?.reason,
-						"The conversation could not be moved.",
-					),
+					getApiErrorMessage(failures[0]?.reason, t("thread.error")),
 				);
 			} else {
 				toast.error(
-					`${failures.length} of ${targets.length} conversations could not be moved.`,
+					t("thread.partialError", {
+						failed: failures.length,
+						total: targets.length,
+					}),
 				);
 			}
 		} finally {
@@ -153,21 +156,25 @@ export function ThreadPlacementDialog({
 			<DialogContent>
 				<DialogHeader>
 					<DialogTitle>
-						{bulk ? `Move ${targets.length} conversations` : "Move conversation"}
+						{bulk
+							? t("thread.titleBulk", { count: targets.length })
+							: t("thread.title")}
 					</DialogTitle>
 					<DialogDescription className="truncate">
 						{bulk
-							? "Choose a project and folder for the selected conversations."
-							: `Choose a project and folder for ${targets[0]?.title ?? "this conversation"}.`}
+							? t("thread.descriptionBulk")
+							: targets[0]?.title
+								? t("thread.description", { title: targets[0].title })
+								: t("thread.descriptionFallback")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid gap-3 sm:grid-cols-2">
 					<AsyncSearchSelect
-						label="Project"
+						label={t("project")}
 						value={projectId}
 						selectedOption={selectedProjectOption}
-						placeholder="Search projects"
-						emptyValueLabel="No project"
+						placeholder={t("searchProjects")}
+						emptyValueLabel={t("noProject")}
 						loadOptions={loadProjectOptions}
 						onChange={(nextProjectId) => {
 							setProjectId(nextProjectId);
@@ -175,11 +182,11 @@ export function ThreadPlacementDialog({
 						}}
 					/>
 					<AsyncSearchSelect
-						label="Folder"
+						label={t("folder")}
 						value={folderId}
 						selectedOption={selectedFolderOption}
-						placeholder="Search folders"
-						emptyValueLabel="Project root"
+						placeholder={t("searchFolders")}
+						emptyValueLabel={t("projectRoot")}
 						disabled={projectId === null}
 						loadOptions={loadFolderOptions}
 						onChange={(nextFolderId) => {
@@ -194,7 +201,7 @@ export function ThreadPlacementDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={targets.length === 0 || saving}
@@ -202,7 +209,7 @@ export function ThreadPlacementDialog({
 							void save();
 						}}
 					>
-						{saving ? "Moving…" : "Move"}
+						{saving ? t("moving") : t("move")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Copy, Pencil, PencilLine, Trash2, Unplug } from "lucide-react";
 import { toast } from "sonner";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -80,8 +81,10 @@ function UsedByAvatars({
 	agents: BoundAgent[];
 	interactive?: boolean;
 }) {
+	const t = useTranslations("skills.table");
+	const tc = useTranslations("common");
 	if (agents.length === 0) {
-		return <span className="text-[11px] text-ghost dark:text-panel-dim">None</span>;
+		return <span className="text-[11px] text-ghost dark:text-panel-dim">{tc("none")}</span>;
 	}
 	const shown = agents.slice(0, 4);
 	const rest = agents.length - shown.length;
@@ -113,7 +116,7 @@ function UsedByAvatars({
 						<TooltipTrigger asChild>
 							<Link
 								href={`/agents/${agent.id}`}
-								aria-label={`Open agent ${agent.name}`}
+								aria-label={t("openAgent", { name: agent.name })}
 								onClick={(event) => {
 									event.stopPropagation();
 								}}
@@ -170,12 +173,19 @@ function UsedByAvatars({
  * nowhere until it is connected again.
  */
 function SourceCell({ skill }: { skill: SkillSummary }) {
+	const t = useTranslations("skills.table.source");
 	const appName = useAppearanceStore((state) => state.appearance.appName);
+	const origin = {
+		hasPath: skill.sourcePath ? "yes" : "no",
+		path: skill.sourcePath ?? "",
+		hasRevision: skill.sourceRevision ? "yes" : "no",
+		revision: shortRevision(skill.sourceRevision),
+	};
 	if (!isSourced(skill)) {
 		return (
-			<span className="flex min-w-0 items-center gap-1.5" title={`Written in ${appName}, edit it here`}>
+			<span className="flex min-w-0 items-center gap-1.5" title={t("inAppTitle", { appName })}>
 				<PencilLine className="size-3.5 shrink-0 text-meta dark:text-panel-dim" />
-				<span className="truncate text-[11px] text-meta dark:text-panel-dim">in-app</span>
+				<span className="truncate text-[11px] text-meta dark:text-panel-dim">{t("inApp")}</span>
 			</span>
 		);
 	}
@@ -188,20 +198,19 @@ function SourceCell({ skill }: { skill: SkillSummary }) {
 		return (
 			<span
 				className="flex min-w-0 items-center gap-1.5"
-				title={`From ${skill.sourceUrl ?? "a repository"}, which is no longer connected${
-					skill.sourcePath ? `, ${skill.sourcePath}` : ""
-				}${
-					skill.sourceRevision ? ` at ${shortRevision(skill.sourceRevision)}` : ""
-				}, connect it again to change this skill`}
+				title={t("detachedTitle", {
+					...origin,
+					source: skill.sourceUrl ?? t("aRepository"),
+				})}
 			>
 				<Unplug className="size-3.5 shrink-0 text-meta dark:text-panel-dim" />
 				<span className="min-w-0">
 					<span className="block truncate text-[11px] text-meta dark:text-panel-dim">
-						{repo || "disconnected"}
+						{repo || t("disconnected")}
 					</span>
 					<span className="block truncate text-[10px] text-meta dark:text-panel-dim">
 						{repo ? (
-							"disconnected"
+							t("disconnected")
 						) : (
 							<span className="font-mono">{shortRevision(skill.sourceRevision)}</span>
 						)}
@@ -213,14 +222,15 @@ function SourceCell({ skill }: { skill: SkillSummary }) {
 	return (
 		<span
 			className="flex min-w-0 items-center gap-2"
-			title={`Synced from ${skill.sourceName ?? "a repository"}${
-				skill.sourcePath ? `, ${skill.sourcePath}` : ""
-			}${skill.sourceRevision ? ` at ${shortRevision(skill.sourceRevision)}` : ""}, edited there, not here`}
+			title={t("syncedTitle", {
+				...origin,
+				source: skill.sourceName ?? t("aRepository"),
+			})}
 		>
 			<SourceHostTile kind={skill.sourceKind ?? "github"} size={20} />
 			<span className="min-w-0">
 				<span className="block truncate text-[11px] text-foreground">
-					{skill.sourceName ?? "repository"}
+					{skill.sourceName ?? t("repository")}
 				</span>
 				{skill.sourceRevision && (
 					<span className="block truncate font-mono text-[10px] text-meta dark:text-panel-dim">
@@ -240,6 +250,9 @@ export default function SkillTable({
 	onClearSearch,
 	onDelete,
 }: SkillTableProps) {
+	const t = useTranslations("skills.table");
+	const ts = useTranslations("skills");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const groupTree = buildGroupTree(skills);
 	const deleteSkill = useSkillsStore((state) => state.deleteSkill);
@@ -273,7 +286,7 @@ export default function SkillTable({
 					return {
 						id: skill.id,
 						name: skill.name,
-						blockedReason: "Could not verify its agent assignments.",
+						blockedReason: t("bulk.verifyFailed"),
 					};
 				}
 				const count = result.value.length;
@@ -281,10 +294,7 @@ export default function SkillTable({
 				return {
 					id: skill.id,
 					name: skill.name,
-					note:
-						count > 0
-							? `Will be detached from ${count} agent${count === 1 ? "" : "s"}.`
-							: undefined,
+					note: count > 0 ? t("bulk.willDetach", { count }) : undefined,
 				};
 			}),
 		);
@@ -296,9 +306,7 @@ export default function SkillTable({
 		try {
 			const full = await getSkill(skill.id);
 			if (full.files.length > 0) {
-				toast.error(
-					"Skills with repository files cannot be duplicated as standalone skills.",
-				);
+				toast.error(t("duplicate.hasFiles"));
 				return;
 			}
 			const names = new Set(workspaceSkills.map((candidate) => candidate.name));
@@ -327,7 +335,7 @@ export default function SkillTable({
 						visibility: full.visibility,
 						teamIds: full.teamIds,
 					});
-					toast.success(`Duplicated as “${created.name}”.`);
+					toast.success(t("duplicate.success", { name: created.name }));
 					router.push(`/skills/${created.id}?edit=1`);
 					return;
 				} catch (error: unknown) {
@@ -335,9 +343,9 @@ export default function SkillTable({
 					names.add(copyName);
 				}
 			}
-			throw new Error("Could not find an available skill name.");
+			throw new Error(t("duplicate.noName"));
 		} catch (error: unknown) {
-			toast.error(getApiErrorMessage(error, "Could not duplicate the skill."));
+			toast.error(getApiErrorMessage(error, t("duplicate.error")));
 		}
 	};
 
@@ -350,7 +358,7 @@ export default function SkillTable({
 						? "indeterminate"
 						: false
 			}
-			aria-label={selection.allSelected ? "Unselect all skills" : "Select all skills"}
+			aria-label={selection.allSelected ? t("unselectAll") : t("selectAllAria")}
 			onCheckedChange={selection.toggleAll}
 		/>
 	) : null;
@@ -368,20 +376,20 @@ export default function SkillTable({
 						onClick={selection.toggleAll}
 						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(220px, 1.5fr)",
 			sortValue: (skill) => skill.name,
-			sortLabel: "Name",
+			sortLabel: tc("name"),
 			cell: (skill) => (
 				<div className="flex min-w-0 items-center gap-2.5">
 					<SelectableLeading
 						selected={selection.isSelected(skill.id)}
 						selectionMode={selection.selectionMode}
 						disabled={!skill.canManage}
-						label={`Select ${skill.name}`}
+						label={t("selectOne", { name: skill.name })}
 						onToggle={(shiftKey) => {
 							selection.toggle(skill.id, shiftKey);
 						}}
@@ -403,10 +411,10 @@ export default function SkillTable({
 							</span>
 							{skill.missingUpstream && (
 								<span
-									title="The last sync no longer found this skill in its repository. It keeps working as pinned."
+									title={t("goneUpstreamTitle")}
 									className="shrink-0 rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10"
 								>
-									Gone upstream
+									{t("goneUpstream")}
 								</span>
 							)}
 						</div>
@@ -419,7 +427,7 @@ export default function SkillTable({
 		},
 		{
 			key: "source",
-			header: "Source",
+			header: t("columns.source"),
 			width: "200px",
 			mobileWidth: "auto",
 			sortValue: (skill) =>
@@ -428,7 +436,7 @@ export default function SkillTable({
 		},
 		{
 			key: "visibility",
-			header: "Visibility",
+			header: t("columns.visibility"),
 			width: "120px",
 			sortValue: (skill) => skill.visibility,
 			cell: (skill) => (
@@ -440,7 +448,7 @@ export default function SkillTable({
 		},
 		{
 			key: "requires",
-			header: "Requires",
+			header: t("columns.requires"),
 			width: "128px",
 			// The constraint, not a boolean. Almost every skill runs anywhere, so
 			// a `false` column would be a column of "no" with the answer hidden
@@ -453,23 +461,23 @@ export default function SkillTable({
 					<SkillRequirementChip scriptCount={skill.scriptCount} />
 				) : (
 					<span
-						title="Instructions only, this skill runs on any agent."
+						title={t("instructionsOnlyTitle")}
 						className="text-[11px] text-ghost dark:text-panel-dim"
 					>
-						None
+						{tc("none")}
 					</span>
 				),
 		},
 		{
 			key: "used",
-			header: "Used by",
+			header: t("columns.usedBy"),
 			width: "110px",
 			sortValue: (skill) => skill.agents.length,
 			cell: (skill) => <UsedByAvatars agents={skill.agents} interactive />,
 		},
 		{
 			key: "updated",
-			header: "Updated",
+			header: t("columns.updated"),
 			width: "100px",
 			sortValue: (skill) => new Date(skill.updatedAt),
 			cell: (skill) => (
@@ -489,7 +497,7 @@ export default function SkillTable({
 					...(skill.fileCount === 0 && canEdit
 						? [
 								{
-									label: "Duplicate",
+									label: t("duplicate.action"),
 									icon: <Copy />,
 									onClick: () => {
 										void duplicateSkill(skill);
@@ -501,7 +509,7 @@ export default function SkillTable({
 						? [
 								...(skill.fileCount === 0 ? [{ separator: true as const }] : []),
 								{
-									label: "Delete skill",
+									label: ts("delete.confirm"),
 									icon: <Trash2 />,
 									destructive: true,
 									onClick: () => {
@@ -522,7 +530,7 @@ export default function SkillTable({
 						<RowActionLink
 							href={`/skills/${skill.id}${canEdit ? "?edit=1" : ""}`}
 						>
-							{canEdit ? "Edit" : "Open"}
+							{canEdit ? tc("edit") : tc("open")}
 						</RowActionLink>
 						{menuItems.length > 0 && <DropdownMenu items={menuItems} />}
 					</div>
@@ -531,25 +539,35 @@ export default function SkillTable({
 		},
 	];
 
+	const emptyMessage = search ? (
+		<span>
+			{t("noMatch", { search })}{" "}
+			<button
+				type="button"
+				onClick={onClearSearch}
+				className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
+			>
+				{t("clearSearch")}
+			</button>
+		</span>
+	) : (
+		t("noSkills")
+	);
+
+	const bulkConfirmCopy = {
+		title: t("bulk.title"),
+		description: t("bulk.description"),
+		confirmLabel: tc("delete"),
+		busyLabel: tc("deleting"),
+		acknowledgement: bulkDetachesAgents ? t("bulk.acknowledgement") : undefined,
+	};
+
 	if (mode === "cards") {
 		if (isLoading) return <ContentLoader />;
 		if (skills.length === 0) {
 			return (
 				<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
-					{search ? (
-						<span>
-							No skill matches “{search}”.{" "}
-							<button
-								type="button"
-								onClick={onClearSearch}
-								className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
-							>
-								Clear search
-							</button>
-						</span>
-					) : (
-						"No skills yet."
-					)}
+					{emptyMessage}
 				</div>
 			);
 		}
@@ -563,7 +581,7 @@ export default function SkillTable({
 					someSelected={selection.someSelected}
 					onToggleAll={selection.toggleAll}
 					onClear={selection.clear}
-					actionLabel="Delete"
+					actionLabel={tc("delete")}
 					onAction={() => {
 						void prepareBulkDelete();
 					}}
@@ -606,7 +624,7 @@ export default function SkillTable({
 								skill.canManage ? LONG_PRESS_TARGET_CLASS : ""
 							}`}
 						>
-							<span className="sr-only">Open {skill.name}</span>
+							<span className="sr-only">{t("openSkill", { name: skill.name })}</span>
 						</Link>
 						<div className="pointer-events-none flex min-w-0 flex-wrap items-start justify-between gap-2">
 							<div className="flex min-w-[120px] flex-1 items-start gap-2.5">
@@ -614,7 +632,7 @@ export default function SkillTable({
 									selected={selection.isSelected(skill.id)}
 									selectionMode={selection.selectionMode}
 									disabled={!skill.canManage}
-									label={`Select ${skill.name}`}
+									label={t("selectOne", { name: skill.name })}
 									onToggle={(shiftKey) => {
 										selection.toggle(skill.id, shiftKey);
 									}}
@@ -641,7 +659,7 @@ export default function SkillTable({
 							<div className="ml-auto flex max-w-full shrink-0 flex-wrap justify-end gap-1">
 								{skill.missingUpstream && (
 									<span className="rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10">
-										Gone upstream
+										{t("goneUpstream")}
 									</span>
 								)}
 							</div>
@@ -655,7 +673,7 @@ export default function SkillTable({
 									<SkillRequirementChip scriptCount={skill.scriptCount} />
 								) : (
 									<span className="text-[11px] text-ghost dark:text-panel-dim">
-										Instructions only
+										{t("instructionsOnly")}
 									</span>
 								)}
 							</div>
@@ -663,13 +681,13 @@ export default function SkillTable({
 						</div>
 						<div className="relative z-10 mt-3 flex items-center justify-between">
 							<span className="pointer-events-none font-mono text-[10.5px] text-meta dark:text-panel-dim">
-								Updated {relativeTime(skill.updatedAt)}
+								{t("updatedAgo", { time: relativeTime(skill.updatedAt) })}
 							</span>
 							<DropdownMenu
 								items={[
 									{
 										label:
-											skill.canEdit || skill.canManage ? "Edit" : "Open",
+											skill.canEdit || skill.canManage ? tc("edit") : tc("open"),
 										icon: <Pencil />,
 										href: `/skills/${skill.id}${
 											skill.canEdit || skill.canManage ? "?edit=1" : ""
@@ -679,7 +697,7 @@ export default function SkillTable({
 									(skill.canEdit || skill.canManage)
 										? [
 												{
-													label: "Duplicate",
+													label: t("duplicate.action"),
 													icon: <Copy />,
 													onClick: () => {
 														void duplicateSkill(skill);
@@ -691,7 +709,7 @@ export default function SkillTable({
 										? [
 												{ separator: true as const },
 												{
-													label: "Delete skill",
+													label: ts("delete.confirm"),
 													icon: <Trash2 />,
 													destructive: true,
 													onClick: () => {
@@ -709,16 +727,8 @@ export default function SkillTable({
 				<BulkConfirmDialog
 					open={bulkOpen}
 					onOpenChange={setBulkOpen}
-					title="Delete selected skills?"
-					description="The selected skills will be removed permanently. Agent assignments will be detached automatically."
+					{...bulkConfirmCopy}
 					items={bulkItems}
-					confirmLabel="Delete"
-					busyLabel="Deleting…"
-					acknowledgement={
-						bulkDetachesAgents
-							? "I understand that these skills will be removed from every agent using them and deleted permanently."
-							: undefined
-					}
 					onConfirm={async (items) => {
 						const results = await Promise.allSettled(
 							items.map((item) =>
@@ -735,7 +745,7 @@ export default function SkillTable({
 								failures.push({
 									id: item.id,
 									name: item.name,
-									message: getApiErrorMessage(result.reason, "Delete failed."),
+									message: getApiErrorMessage(result.reason, t("bulk.deleteFailed")),
 								});
 						});
 						succeeded.forEach(removeSkillBinding);
@@ -756,7 +766,7 @@ export default function SkillTable({
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel="Delete"
+				actionLabel={tc("delete")}
 				onAction={() => {
 					void prepareBulkDelete();
 				}}
@@ -782,36 +792,13 @@ export default function SkillTable({
 				onRowClick={(skill) => {
 					router.push(`/skills/${skill.id}`);
 				}}
-				emptyMessage={
-					search ? (
-						<span>
-							No skill matches “{search}”.{" "}
-							<button
-								type="button"
-								onClick={onClearSearch}
-								className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
-							>
-								Clear search
-							</button>
-						</span>
-					) : (
-						"No skills yet."
-					)
-				}
+				emptyMessage={emptyMessage}
 			/>
 			<BulkConfirmDialog
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
-				title="Delete selected skills?"
-				description="The selected skills will be removed permanently. Agent assignments will be detached automatically."
+				{...bulkConfirmCopy}
 				items={bulkItems}
-				confirmLabel="Delete"
-				busyLabel="Deleting…"
-				acknowledgement={
-					bulkDetachesAgents
-						? "I understand that these skills will be removed from every agent using them and deleted permanently."
-						: undefined
-				}
 				onConfirm={async (items) => {
 					const results = await Promise.allSettled(
 						items.map((item) =>
@@ -828,7 +815,7 @@ export default function SkillTable({
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Delete failed."),
+								message: getApiErrorMessage(result.reason, t("bulk.deleteFailed")),
 							});
 					});
 					succeeded.forEach(removeSkillBinding);

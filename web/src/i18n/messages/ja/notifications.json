@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "この通知のリンクは不完全です。",
+		"noWorkspaceAccess": "このワークスペースにはアクセスできなくなりました。",
+		"switchFailed": "通知のワークスペースに切り替えられませんでした。",
+		"errorTitle": "会話を開けませんでした",
+		"opening": "会話を開いています…"
+	}
+}

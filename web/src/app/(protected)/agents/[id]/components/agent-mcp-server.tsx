@@ -15,6 +15,8 @@ import {
 } from "@/types/mcp-servers";
 import { ToolStatus } from "@/types/agents";
 import { ChevronRight, Settings } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { getTranslator } from "@/i18n/translator";
 import AgentMCPTool from "./agent-mcp-tool";
 import MCPToolsDialog from "./mcp-tools-dialog";
 import MCPServerDefaultsDialog from "./mcp-server-defaults-dialog";
@@ -87,6 +89,7 @@ function ProgressiveToolList({
 	onStatusChange,
 	onAllStatusChange,
 }: ProgressiveToolListProps) {
+	const t = useTranslations("agents.mcpServer");
 	const [visibleToolCount, setVisibleToolCount] = useState(
 		TOOL_RENDER_BATCH_SIZE,
 	);
@@ -119,11 +122,11 @@ function ProgressiveToolList({
 			{mode === "agent" && !readOnly && (
 				<div className="flex items-center gap-3 border-b border-hover bg-hover/35 px-4 py-2.5 dark:border-white/5 dark:bg-white/[0.025]">
 					<div className="min-w-0 flex-1">
-						<p className="text-[10.5px] font-semibold tracking-[0.08em] text-label dark:text-muted-foreground">
-							ALL TOOLS
+						<p className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
+							{t("allTools")}
 						</p>
 						<p className="mt-0.5 text-[11.5px] text-muted-foreground">
-							Apply one approval policy to every tool
+							{t("allToolsDescription")}
 						</p>
 					</div>
 					<ThreeStateToggle value={allStatus} onChange={onAllStatusChange} />
@@ -149,8 +152,7 @@ function ProgressiveToolList({
 			))}
 			{remainingToolCount > 0 && (
 				<div className="border-t border-hover px-4 py-2 text-center text-[11px] text-meta dark:border-white/5 dark:text-panel-dim">
-					{remainingToolCount} more tool
-					{remainingToolCount === 1 ? "" : "s"}. Scroll to load
+					{t("moreTools", { count: remainingToolCount })}
 				</div>
 			)}
 		</div>
@@ -168,14 +170,16 @@ function TriggerEnabledRow({
 	disabled: boolean;
 	onDefaultEnabledChange?: (enabled: boolean) => void;
 }) {
+	const tShared = useTranslations("agents.common");
+	const t = useTranslations("agents.mcpServer");
 	return (
 		<div className="flex items-center gap-3 border-b border-hover bg-hover px-4 py-3 dark:border-white/5 dark:bg-white/5">
 			<div className="min-w-0 flex-1">
 				<p className="text-[12.5px] font-semibold text-foreground">
-					This trigger
+					{tShared("thisTrigger")}
 				</p>
 				<p className="mt-0.5 text-[11.5px] text-muted-foreground">
-					Allow this MCP server during automated runs
+					{t("allowDuringRuns")}
 				</p>
 			</div>
 			<Switch
@@ -184,7 +188,7 @@ function TriggerEnabledRow({
 				onCheckedChange={(checked) => {
 					onDefaultEnabledChange?.(checked);
 				}}
-				aria-label={`Allow ${serverName} for this trigger`}
+				aria-label={tShared("allowForTrigger", { name: serverName })}
 			/>
 		</div>
 	);
@@ -210,6 +214,9 @@ export default function AgentMCPServer({
 	onToolsPersisted,
 	onRemove,
 }: AgentMCPServerProps) {
+	const t = useTranslations("agents.mcpServer");
+	const tShared = useTranslations("agents.common");
+	const tc = useTranslations("common");
 	const { startAuthorization } = useMcpOAuth();
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const defaultToggleDisabled =
@@ -464,13 +471,14 @@ export default function AgentMCPServer({
 		} catch (error: unknown) {
 			if (oauthPopup && !oauthPopup.closed) oauthPopup.close();
 			console.error("Failed to fetch tools:", error);
+			const tError = getTranslator("agents.mcpServer.requestFailed");
 			setTools([]);
 			setToolsError({
 				status: "error",
 				code: "request_failed",
-				title: "Tools could not be loaded",
-				detail: "Harnesst could not complete the tools request.",
-				action: "Check the server status and try again.",
+				title: tError("title"),
+				detail: tError("detail"),
+				action: tError("action"),
 				retryable: true,
 			});
 			setToolsUnavailable(true);
@@ -556,8 +564,8 @@ export default function AgentMCPServer({
 					{showSettings && (
 						<button
 							type="button"
-							aria-label={`${server.name} settings`}
-							title="Settings"
+							aria-label={t("settingsAria", { name: server.name })}
+							title={tc("settings")}
 							className="flex size-6 cursor-pointer items-center justify-center rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-foreground"
 							onClick={(event) => {
 								event.stopPropagation();
@@ -569,16 +577,16 @@ export default function AgentMCPServer({
 					)}
 					{!isCheckingConnection &&
 						(toolsUnavailable ? (
-							<span className="rounded-[4px] bg-[#FBEFED] px-2 py-0.5 text-[9.5px] font-semibold text-[#B04A3A]">
-								Unavailable
+							<span className="whitespace-nowrap rounded-[4px] bg-[#FBEFED] px-2 py-0.5 text-[9.5px] font-semibold text-[#B04A3A]">
+								{t("status.unavailable")}
 							</span>
 						) : isConnected ? (
-							<span className="rounded-[4px] bg-success-bg px-2 py-0.5 text-[9.5px] font-semibold text-success dark:bg-emerald-950 dark:text-emerald-300">
-								Connected
+							<span className="whitespace-nowrap rounded-[4px] bg-success-bg px-2 py-0.5 text-[9.5px] font-semibold text-success dark:bg-emerald-950 dark:text-emerald-300">
+								{t("status.connected")}
 							</span>
 						) : (
-							<span className="rounded-[4px] bg-[#FBEFED] px-2 py-0.5 text-[9.5px] font-semibold text-[#B04A3A]">
-								Not connected
+							<span className="whitespace-nowrap rounded-[4px] bg-[#FBEFED] px-2 py-0.5 text-[9.5px] font-semibold text-[#B04A3A]">
+								{t("status.notConnected")}
 							</span>
 						))}
 					<button
@@ -588,7 +596,7 @@ export default function AgentMCPServer({
 							handleToggleExpand();
 						}}
 						aria-expanded={isExpanded}
-						aria-label={isExpanded ? "Collapse" : "Expand"}
+						aria-label={isExpanded ? tShared("collapse") : tShared("expand")}
 						className="cursor-pointer rounded-[6px]"
 					>
 						<ChevronRight
@@ -630,21 +638,21 @@ export default function AgentMCPServer({
 									void fetchTools();
 								}}
 							>
-								{toolsError.retryable ? "Try again" : "Check again"}
+								{toolsError.retryable ? tc("retry") : t("checkAgain")}
 							</button>
 						</div>
 					) : !isConnected &&
 					  !isCheckingConnection ? (
 						<div className="p-6 text-center">
 							<p className="mb-1 text-[13.5px] font-semibold text-foreground">
-								Connect your account
+								{t("connect.title")}
 							</p>
 							<p className="mb-4 text-xs text-muted-foreground">
 								{usesUserCredentials(server)
 									? server.authType === "api_key"
-										? "This server needs your own API key."
-										: "This server needs your own HTTP header values."
-									: "This server requires authentication."}
+										? t("connect.apiKey")
+										: t("connect.headers")
+									: t("connect.auth")}
 							</p>
 							<button
 								className="cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
@@ -652,21 +660,20 @@ export default function AgentMCPServer({
 									void handleConnect();
 								}}
 							>
-								Connect
+								{t("connect.button")}
 							</button>
 						</div>
 					) : isLoading || isCheckingConnection ? (
 						<div className="px-4 py-3 text-[13px] text-muted-foreground">
-							Loading tools…
+							{t("loadingTools")}
 						</div>
 					) : toolsUnavailable ? (
 						<div className="p-6 text-center">
 							<p className="mb-1 text-[13.5px] font-semibold text-foreground">
-								Server temporarily unavailable
+								{t("unavailable.title")}
 							</p>
 							<p className="mb-4 text-xs text-muted-foreground">
-								The agent can still respond, but this server&apos;s tools
-								will be skipped.
+								{t("unavailable.description")}
 							</p>
 							<button
 								className="cursor-pointer rounded-[7px] border border-input bg-background px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover"
@@ -674,7 +681,7 @@ export default function AgentMCPServer({
 									void fetchTools();
 								}}
 							>
-								Retry
+								{tc("retry")}
 							</button>
 						</div>
 					) : configurableTools.length > 0 ? (
@@ -698,7 +705,7 @@ export default function AgentMCPServer({
 						/>
 					) : (
 						<div className="px-4 py-3 text-[13px] text-muted-foreground">
-							No enabled tools available
+							{t("noTools")}
 						</div>
 					)}
 					{mode === "agent" && (hasTools || !readOnly) && (
@@ -714,7 +721,7 @@ export default function AgentMCPServer({
 										setDetailsOpen(true);
 									}}
 								>
-									See full descriptions
+									{t("seeDescriptions")}
 								</button>
 							)}
 							{!readOnly && (
@@ -724,7 +731,7 @@ export default function AgentMCPServer({
 										onRemove?.();
 									}}
 								>
-									Disable {server.name}
+									{t("disable", { name: server.name })}
 								</button>
 							)}
 						</div>

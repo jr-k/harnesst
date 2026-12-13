@@ -2,6 +2,7 @@
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronsUpDown, Loader2, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -36,6 +37,7 @@ export function AsyncSearchSelect({
 	loadOptions,
 	onChange,
 }: AsyncSearchSelectProps) {
+	const t = useTranslations("ui.asyncSearch");
 	const searchRef = useRef<HTMLInputElement>(null);
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
@@ -79,7 +81,7 @@ export function AsyncSearchSelect({
 	const selectedLabel =
 		value === null
 			? emptyValueLabel
-			: (selectedOption?.label ?? "Selected item");
+			: (selectedOption?.label ?? t("selectedItem"));
 
 	return (
 		<label className="block min-w-0">
@@ -128,7 +130,7 @@ export function AsyncSearchSelect({
 									onKeyDown={(event) => {
 										event.stopPropagation();
 									}}
-									aria-label={`Search ${label.toLocaleLowerCase()}`}
+									aria-label={t("searchLabel", { label })}
 									placeholder={placeholder}
 									className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-brand"
 								/>
@@ -181,17 +183,17 @@ export function AsyncSearchSelect({
 							{loading && (
 								<div className="flex items-center justify-center gap-2 px-3 py-6 text-[11.5px] text-meta">
 									<Loader2 className="size-3.5 animate-spin" />
-									Searching…
+									{t("searching")}
 								</div>
 							)}
 							{!loading && failed && (
 								<p className="px-3 py-6 text-center text-[11.5px] text-destructive">
-									Search could not be loaded.
+									{t("failed")}
 								</p>
 							)}
 							{!loading && !failed && options.length === 0 && (
 								<p className="px-3 py-6 text-center text-[11.5px] text-meta">
-									No results found.
+									{t("noResults")}
 								</p>
 							)}
 						</div>

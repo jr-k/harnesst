@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Thêm tác tử con",
+		"add": "Thêm {name}",
+		"hasOwnSubagents": "Có tác tử con riêng",
+		"searchPlaceholder": "Tìm tác tử…",
+		"empty": "Không có tác tử nào có thể thêm làm tác tử con."
+	},
+	"addTool": {
+		"add": "Thêm {name}",
+		"sandboxes": "Sandbox",
+		"mcpServers": "Máy chủ MCP",
+		"loadError": "Không thể tải các máy chủ MCP của không gian làm việc.",
+		"loadErrorRetry": "{error} Hãy đóng và mở lại hộp thoại này để thử lại.",
+		"noServers": "Không tìm thấy máy chủ MCP nào. Hãy bắt đầu bằng cách thêm một máy chủ MCP vào không gian làm việc.",
+		"addMcpServer": "Thêm máy chủ MCP",
+		"allEnabled": "Mọi máy chủ của không gian làm việc đều đã được bật cho tác tử này.",
+		"addSandbox": "Thêm sandbox",
+		"addTool": "Thêm công cụ",
+		"descriptions": {
+			"mcp": "Kết nối công cụ từ một máy chủ MCP của không gian làm việc.",
+			"sandbox": "Cung cấp cho tác tử này một môi trường thực thi mã cô lập.",
+			"all": "Mở rộng khả năng của tác tử."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Đã lưu trữ",
+		"intro": "Khôi phục tác tử này để dùng lại, hoặc xóa vĩnh viễn để gỡ bỏ nó cùng toàn bộ lịch sử trò chuyện.",
+		"deleteWarning": "Thao tác này xóa vĩnh viễn tác tử, các kết nối công cụ của nó và mọi luồng trò chuyện đã dùng nó. Không thể hoàn tác.",
+		"deletePermanently": "Xóa vĩnh viễn",
+		"restore": "Khôi phục",
+		"restoring": "Đang khôi phục…",
+		"restoreError": "Không khôi phục được tác tử. Vui lòng thử lại.",
+		"deleteError": "Không xóa được tác tử. Vui lòng thử lại."
+	},
+	"card": {
+		"select": "Chọn {name}",
+		"defaultAgent": "Tác tử mặc định",
+		"byOwner": "bởi {name}",
+		"noAccess": "Không có quyền truy cập",
+		"options": "Tùy chọn tác tử",
+		"duplicate": "Nhân bản",
+		"noDescription": "Chưa có mô tả.",
+		"noAccessMessage": "Bạn không có quyền xem tác tử này. Hãy nhờ chủ sở hữu tác tử hoặc quản trị viên không gian làm việc cấp quyền cho bạn."
+	},
+	"channelDialog": {
+		"backAria": "Quay lại cấu hình",
+		"required": "Bắt buộc",
+		"tokenConfigured": "Đã cấu hình token",
+		"keepCurrent": "Để trống để giữ giá trị hiện tại",
+		"discoveryOverride": "Cách công cụ MCP đến được mô hình cho kết nối này, ghi đè cài đặt của chính tác tử.",
+		"discovery": "Cách công cụ MCP đến được mô hình cho kết nối này.",
+		"acceptDescription": "Quyền của tác tử được kiểm tra ở mỗi tin nhắn.",
+		"callouts": {
+			"title": "Hiện thông báo công cụ",
+			"description": "Hiển thị tên công cụ trong khi tác tử làm việc. Tắt để chỉ giữ phản hồi dạng văn bản."
+		},
+		"harnesstLink": {
+			"title": "Hiện liên kết Harnesst",
+			"description": "Thêm “Xem trong Harnesst” vào các phản hồi thành công."
+		},
+		"workspaceDisabled": "{provider} đang bị tắt cho không gian làm việc này. Quản trị viên cần bật nó trong Cài đặt / Tích hợp / Nhắn tin.",
+		"disconnect": "Ngắt kết nối",
+		"saveConnection": "Lưu kết nối"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Chủ động",
+			"lazy": "Lười",
+			"precision": "Chính xác",
+			"allCapabilities": "Bật mọi khả năng"
+		},
+		"descriptions": {
+			"eager": "Tải mọi lược đồ MCP",
+			"lazy": "Chọn máy chủ theo từng lời nhắc",
+			"precision": "Truy xuất công cụ một cách thích ứng",
+			"allCapabilities": "Bắt buộc mọi tài nguyên đã cấu hình",
+			"forceAll": "Bắt buộc tất cả"
+		}
+	},
+	"common": {
+		"collapse": "Thu gọn",
+		"expand": "Mở rộng",
+		"thisTrigger": "Trình kích hoạt này",
+		"newConversations": "Cuộc trò chuyện mới",
+		"lazyEnablesIt": "Chế độ Lười bật nó trong mọi cuộc trò chuyện",
+		"allowForTrigger": "Cho phép {name} cho trình kích hoạt này",
+		"enableByDefaultAria": "Bật {name} mặc định trong các cuộc trò chuyện mới"
+	},
+	"duplicate": {
+		"copyName": "{name} bản sao",
+		"success": "Đã nhân bản thành “{name}”.",
+		"imageNotCopied": "Đã nhân bản thành “{name}”, nhưng không thể sao chép hình ảnh của nó.",
+		"error": "Không thể nhân bản tác tử."
+	},
+	"editor": {
+		"breadcrumb": "tác tử",
+		"unsaved": "Chưa lưu",
+		"testInChat": "Thử trong cuộc trò chuyện",
+		"testInChatTitle": "Mở cuộc trò chuyện thật với cấu hình đã lưu gần nhất",
+		"discardButton": "Hủy",
+		"createAgent": "Tạo tác tử",
+		"tabs": {
+			"instructions": "Hướng dẫn",
+			"versions": "Phiên bản",
+			"versionsAlert": "Hướng dẫn khác với phiên bản production trên Langfuse",
+			"options": "Tùy chọn",
+			"permissions": "Quyền",
+			"more": "Thêm"
+		},
+		"capabilityTabs": {
+			"mcp": "Máy chủ MCP",
+			"skills": "Kỹ năng",
+			"subagents": "Tác tử con",
+			"slack": "Kênh phụ",
+			"sandbox": "Sandbox"
+		},
+		"capabilitySearch": {
+			"mcp": "Tìm máy chủ MCP và công cụ",
+			"skills": "Tìm kỹ năng",
+			"subagents": "Tìm tác tử con",
+			"slack": "Tìm kênh phụ",
+			"sandbox": "Tìm sandbox"
+		},
+		"toasts": {
+			"promoteFailed": "Đã lưu, nhưng không thể đưa phiên bản Langfuse lên production.",
+			"imageUploadFailed": "Đã tạo tác tử, nhưng không thể tải lên hình ảnh của nó.",
+			"defaultCleared": "{name} không còn là tác tử mặc định.",
+			"defaultSet": "{name} giờ là tác tử mặc định."
+		},
+		"errors": {
+			"save": "Không lưu được tác tử.",
+			"archive": "Không lưu trữ được tác tử.",
+			"defaultAgent": "Không thể cập nhật tác tử mặc định."
+		},
+		"discard": {
+			"title": "Hủy các thay đổi chưa lưu?",
+			"description": "Các chỉnh sửa của bạn sẽ bị mất và không thể khôi phục.",
+			"confirm": "Hủy thay đổi",
+			"subagentDescription": "Mở tác tử con sẽ rời khỏi trang này và hủy các chỉnh sửa của bạn.",
+			"leave": "Hủy và rời đi"
+		},
+		"archive": {
+			"title": "Lưu trữ tác tử này?",
+			"description": "Tác tử sẽ không còn khả dụng cho các cuộc trò chuyện mới. Bạn có thể khôi phục nó sau từ danh sách tác tử đã lưu trữ.",
+			"confirm": "Lưu trữ tác tử"
+		},
+		"duplicate": {
+			"title": "Nhân bản tác tử đã lưu?",
+			"description": "Các chỉnh sửa chưa lưu của bạn không nằm trong cấu hình đã lưu. Nhân bản sẽ rời bản nháp này và sao chép phiên bản đã lưu gần nhất.",
+			"confirm": "Nhân bản phiên bản đã lưu"
+		},
+		"default": {
+			"removeTitle": "Bỏ làm mặc định của không gian làm việc",
+			"setTitle": "Đặt làm mặc định của không gian làm việc",
+			"setting": "Đang đặt…",
+			"remove": "Bỏ mặc định",
+			"set": "Đặt mặc định"
+		},
+		"menu": {
+			"threadHistory": "Xem lịch sử luồng",
+			"duplicate": "Nhân bản"
+		},
+		"identity": {
+			"change": "Thay đổi nhận diện tác tử",
+			"changeTitle": "Thay đổi nhận diện"
+		},
+		"fields": {
+			"namePlaceholder": "Tên tác tử",
+			"optional": "(Tùy chọn)",
+			"descriptionPlaceholder": "Mô tả tác tử này làm gì"
+		},
+		"instructions": {
+			"empty": "Không có hướng dẫn",
+			"placeholder": "Nhập hướng dẫn cho tác tử của bạn…",
+			"langfuseHint": "Các hướng dẫn này khác với phiên bản production trên Langfuse. Xem tab <link>Phiên bản</link>."
+		},
+		"options": {
+			"conversationDefaults": "Mặc định của cuộc trò chuyện",
+			"conversationDefaultsDescription": "Tự động áp dụng khi một cuộc trò chuyện bắt đầu với tác tử này.",
+			"defaultModel": "Mô hình mặc định",
+			"defaultModelReadDescription": "Dùng cho các cuộc trò chuyện mới.",
+			"defaultModelDescription": "Được chọn sẵn khi một cuộc trò chuyện bắt đầu với tác tử này.",
+			"reasoningEffort": "Mức độ suy luận",
+			"reasoningEffortReadDescription": "Kiểm soát mức độ suy luận sâu của mô hình.",
+			"reasoningEffortDescription": "Áp dụng cùng mô hình mặc định của tác tử.",
+			"effortDefault": "Mặc định ({effort})",
+			"effortAuto": "Tự động",
+			"workspaceDefault": "Mặc định của không gian làm việc",
+			"useWorkspaceDefault": "Dùng mặc định của không gian làm việc",
+			"webSearch": "Tìm kiếm web",
+			"webSearchReadDescription": "Tìm kiếm gốc từ nhà cung cấp mô hình đã chọn.",
+			"webSearchDescription": "Dùng tính năng tìm kiếm gốc của nhà cung cấp mô hình đã chọn khi có. Không cần máy chủ MCP.",
+			"webSearchAria": "Bật tìm kiếm web gốc",
+			"codeMode": "Chế độ mã",
+			"codeModeReadDescription": "Công cụ MCP có thể gọi từ script trong sandbox.",
+			"codeModeDescription": "Cho phép tác tử gọi công cụ MCP từ script trong sandbox, để nối chuỗi các lệnh gọi và xử lý kết quả lớn. Các công cụ cần phê duyệt vẫn được gọi trực tiếp.",
+			"codeModeAria": "Bật chế độ mã",
+			"codeModeNeedsSandboxAria": "Chế độ mã cần một sandbox",
+			"needsSandbox": "Cần một sandbox",
+			"needsSandboxDescription": "Chế độ mã chạy công cụ MCP từ script, và script cần một nơi để chạy. Hãy thêm sandbox trong tab Sandbox để bật nó.",
+			"browser": "Trình duyệt",
+			"browserReadDescription": "Một trình duyệt bên cạnh cuộc trò chuyện trong ứng dụng desktop.",
+			"browserDescription": "Mở một trình duyệt bên cạnh cuộc trò chuyện trong ứng dụng desktop, để duyệt web, điền biểu mẫu và hướng dẫn bạn từng bước. Chỉ khi ứng dụng desktop đang mở.",
+			"browserAria": "Bật trình duyệt"
+		},
+		"toolDiscovery": {
+			"title": "Khám phá công cụ bằng AI",
+			"readDescription": "Tải lược đồ công cụ phù hợp khi cần.",
+			"description": "Tìm các công cụ MCP phù hợp trước khi tải đầy đủ lược đồ của chúng. Mọi công cụ đã bật vẫn có thể được tìm thấy.",
+			"modes": {
+				"disabled": "Chủ động",
+				"lazy": "Lười",
+				"local": "Chính xác"
+			},
+			"descriptions": {
+				"disabled": "tải mọi lược đồ MCP",
+				"lazy": "chọn máy chủ theo từng lời nhắc",
+				"local": "truy xuất công cụ một cách thích ứng"
+			}
+		}
+	},
+	"identity": {
+		"change": "Thay đổi nhận diện tác tử",
+		"type": "Kiểu nhận diện",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Hình ảnh"
+		},
+		"customFurColor": "Màu lông tùy chỉnh",
+		"shape": "Hình dạng {shape}",
+		"customAgentColor": "Màu tác tử tùy chỉnh",
+		"image": "Hình ảnh tác tử"
+	},
+	"langfuse": {
+		"loadingVersions": "Đang tải phiên bản…",
+		"publishedNotice": "Đã xuất bản v{version} với nhãn {label}. Phiên bản production hiển thị ở đây không thay đổi.",
+		"adminsOnly": "Chỉ quản trị viên không gian làm việc mới có thể xuất bản lên Langfuse.",
+		"noVersions": "Chưa có phiên bản Langfuse nào. Hãy lưu tác tử, rồi xuất bản hướng dẫn của nó từ tab này.",
+		"version": "Phiên bản Langfuse",
+		"selectVersion": "Chọn một phiên bản",
+		"noCommitMessage": "Không có thông điệp commit",
+		"pickedNoticeAdmin": "Khi bạn lưu, <strong>v{version}</strong> sẽ trở thành phiên bản production trên Langfuse.",
+		"pickedNoticeMember": "Khi bạn lưu, <strong>v{version}</strong> sẽ trở thành hướng dẫn của tác tử này. Phiên bản production trên Langfuse không thay đổi.",
+		"replace": {
+			"title": "Thay thế các chỉnh sửa chưa lưu?",
+			"description": "Tải v{version} sẽ thay thế hướng dẫn hiện tại. Các thay đổi chưa lưu của bạn sẽ bị mất.",
+			"confirm": "Thay thế"
+		},
+		"manageTitle": "Quản lý hướng dẫn tác tử với Langfuse",
+		"manageDescription": "Xuất bản hướng dẫn đã lưu dưới dạng lời nhắc production. Langfuse giữ lịch sử phiên bản cho các bên sử dụng bên ngoài.",
+		"firstVersionPlaceholder": "Xuất bản phiên bản đầu tiên của {name}",
+		"diverged": "Lời nhắc production trên Langfuse và hướng dẫn của tác tử đã khác nhau.",
+		"commitMessagePlaceholder": "Thông điệp commit (tùy chọn)"
+	},
+	"langfusePublish": {
+		"title": "Xuất bản lên Langfuse",
+		"description": "Xem lại nhãn và cấu hình công khai trước khi xuất bản hướng dẫn đã lưu thành một phiên bản lời nhắc mới.",
+		"commitMessage": "Thông điệp commit",
+		"label": "Nhãn",
+		"publicConfig": "Cấu hình công khai",
+		"publicConfigWarning": "Cấu hình này hiển thị với mọi người dùng có quyền truy cập dự án Langfuse. Đừng đưa vào thông tin xác thực, token hay bí mật. Các URL chứa thông tin xác thực, tham số truy vấn hoặc fragment sẽ bị từ chối.",
+		"publish": "Xuất bản",
+		"publishing": "Đang xuất bản…",
+		"reachError": "Không kết nối được tới Langfuse",
+		"publishError": "Không xuất bản được lên Langfuse"
+	},
+	"list": {
+		"deletePermanently": "Xóa vĩnh viễn",
+		"archive": "Lưu trữ",
+		"archiving": "Đang lưu trữ…",
+		"actionFailed": "Thao tác thất bại.",
+		"bulkDelete": {
+			"title": "Xóa vĩnh viễn các tác tử đã chọn?",
+			"description": "Thao tác này xóa vĩnh viễn các tác tử, kết nối công cụ của chúng và mọi luồng trò chuyện đã dùng chúng."
+		},
+		"bulkArchive": {
+			"title": "Lưu trữ các tác tử đã chọn?",
+			"description": "Tác tử đã lưu trữ sẽ không còn khả dụng cho trò chuyện và tự động hóa, nhưng có thể được khôi phục sau."
+		},
+		"empty": {
+			"archived": {
+				"title": "Không có tác tử nào đã lưu trữ",
+				"subtitle": "Các tác tử bạn lưu trữ sẽ xuất hiện ở đây, nơi bạn có thể khôi phục hoặc xóa vĩnh viễn chúng."
+			},
+			"none": {
+				"title": "Tạo tác tử đầu tiên của bạn",
+				"subtitle": "Tác tử giúp nhóm của bạn tự động hóa công việc và truy cập các công cụ dữ liệu.",
+				"action": "Tạo một tác tử"
+			},
+			"search": {
+				"title": "Không tìm thấy tác tử nào",
+				"subtitle": "Hãy thử điều chỉnh tìm kiếm để tìm thứ bạn cần.",
+				"action": "Xóa tìm kiếm"
+			},
+			"filter": {
+				"title": "Không có tác tử nào khớp với bộ lọc này",
+				"subtitle": "Hãy chọn một bộ lọc hiển thị khác."
+			}
+		},
+		"defaultGroup": "Mặc định"
+	},
+	"mcpServer": {
+		"allTools": "Tất cả công cụ",
+		"allToolsDescription": "Áp dụng một chính sách phê duyệt cho mọi công cụ",
+		"moreTools": "{count, plural, other {Còn # công cụ. Cuộn để tải}}",
+		"allowDuringRuns": "Cho phép máy chủ MCP này trong các lần chạy tự động",
+		"settingsAria": "Cài đặt {name}",
+		"requestFailed": {
+			"title": "Không thể tải công cụ",
+			"detail": "Harnesst không thể hoàn tất yêu cầu lấy công cụ.",
+			"action": "Hãy kiểm tra trạng thái máy chủ và thử lại."
+		},
+		"status": {
+			"unavailable": "Không khả dụng",
+			"connected": "Đã kết nối",
+			"notConnected": "Chưa kết nối"
+		},
+		"checkAgain": "Kiểm tra lại",
+		"connect": {
+			"title": "Kết nối tài khoản của bạn",
+			"apiKey": "Máy chủ này cần khóa API của riêng bạn.",
+			"headers": "Máy chủ này cần giá trị header HTTP của riêng bạn.",
+			"auth": "Máy chủ này yêu cầu xác thực.",
+			"button": "Kết nối"
+		},
+		"loadingTools": "Đang tải công cụ…",
+		"unavailable": {
+			"title": "Máy chủ tạm thời không khả dụng",
+			"description": "Tác tử vẫn có thể phản hồi, nhưng các công cụ của máy chủ này sẽ bị bỏ qua."
+		},
+		"noTools": "Không có công cụ nào được bật",
+		"seeDescriptions": "Xem mô tả đầy đủ",
+		"disable": "Tắt {name}"
+	},
+	"page": {
+		"title": "Tác tử",
+		"intro": "Các trợ lý được kết nối với công cụ của nhóm bạn. Trò chuyện với chúng, hoặc để trình kích hoạt chạy chúng theo lịch.",
+		"searchPlaceholder": "Tìm tác tử…",
+		"newAgent": "Tác tử mới",
+		"tabs": {
+			"active": "Đang hoạt động",
+			"archived": "Đã lưu trữ"
+		},
+		"forbidden": {
+			"title": "Không đủ quyền",
+			"message": "Bạn cần ít nhất quyền biên tập viên để tạo tác tử."
+		}
+	},
+	"permissions": {
+		"save": "Lưu quyền",
+		"searchPlaceholder": "Tìm người dùng theo tên hoặc email…",
+		"unnamed": "Chưa đặt tên",
+		"noUsers": "Không tìm thấy người dùng nào.",
+		"remove": "Gỡ {name}",
+		"user": "người dùng",
+		"empty": "Chưa đặt quyền nào. Hãy tìm người dùng để thêm."
+	},
+	"roles": {
+		"owner": "Chủ sở hữu",
+		"admin": "Quản trị viên",
+		"editor": "Biên tập viên",
+		"member": "Thành viên"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Cho phép sandbox này trong các lần chạy tự động",
+		"enableByDefault": "Bật sandbox này theo mặc định",
+		"disable": "Tắt {name}",
+		"tools": {
+			"execute": "Chạy lệnh shell trong môi trường",
+			"ls": "Liệt kê tệp trong một thư mục kèm siêu dữ liệu (kích thước, thời gian sửa đổi)",
+			"read_file": "Đọc nội dung tệp kèm số dòng, hỗ trợ offset/limit cho tệp lớn",
+			"write_file": "Tạo tệp mới",
+			"edit_file": "Thay thế chính xác chuỗi trong tệp (có chế độ thay thế toàn bộ)",
+			"glob": "Tìm tệp khớp với mẫu (ví dụ: **/*.py)",
+			"grep": "Tìm nội dung tệp với nhiều chế độ đầu ra (chỉ tệp, nội dung kèm ngữ cảnh, hoặc số lượng)"
+		}
+	},
+	"serverDefaults": {
+		"title": "Cài đặt {name}",
+		"description": "Cách máy chủ này khởi động trong các cuộc trò chuyện mới.",
+		"enabledInNew": "Bật trong các cuộc trò chuyện mới",
+		"lazyOverride": "Chế độ Lười bật nó trong mọi cuộc trò chuyện.",
+		"perConversation": "Người dùng vẫn có thể bật hoặc tắt nó trong từng cuộc trò chuyện.",
+		"explanation": "Chế độ khám phá công cụ của tác tử này dùng các lựa chọn tài nguyên (Chủ động hoặc Chính xác): mô hình chỉ thấy công cụ của các máy chủ MCP được bật trong cuộc trò chuyện. Tắt mục này sẽ giữ {name} ngoài các cuộc trò chuyện mới cho tới khi có người bật nó.",
+		"lazyExplanation": "Ở chế độ Lười, mọi máy chủ đều được bật và một bộ định tuyến chọn các máy chủ phù hợp cho mỗi tin nhắn, nên cài đặt này không có tác dụng. Điều tương tự áp dụng cho cuộc trò chuyện được chuyển sang Lười hoặc Bắt buộc tất cả."
+	},
+	"sideChannels": {
+		"title": "Kênh phụ",
+		"add": "Thêm kênh phụ",
+		"intro": "Cho phép mọi người điều khiển tác tử này từ các cuộc trò chuyện bên ngoài.",
+		"checking": "Đang kiểm tra kết nối…",
+		"empty": "Chưa cấu hình kênh phụ nào",
+		"noMatch": "Không có kênh phụ nào khớp với “{query}”",
+		"configure": "Cấu hình",
+		"pickerDescription": "Chọn nơi mọi người có thể trò chuyện với tác tử này.",
+		"providers": {
+			"slack": "Cài đặt một bot riêng trong không gian làm việc Slack.",
+			"telegram": "Kết nối một bot BotFather cho tin nhắn trực tiếp và nhóm.",
+			"whatsApp": "Kết nối một ứng dụng Meta riêng và số điện thoại Cloud API."
+		},
+		"slackWorkspace": "Không gian làm việc Slack",
+		"telegramBot": "Bot Telegram",
+		"status": {
+			"workspaceDisabled": "Không gian làm việc đã tắt",
+			"connected": "Đã kết nối",
+			"paused": "Tạm dừng"
+		},
+		"errors": {
+			"load": "Không thể tải một số kết nối kênh phụ.",
+			"saveSlack": "Không thể lưu kết nối Slack.",
+			"telegramPhoto": "Bot đã được kết nối, nhưng không thể đặt ảnh hồ sơ của nó.",
+			"saveTelegram": "Không thể lưu kết nối Telegram.",
+			"saveWhatsApp": "Không thể lưu kết nối WhatsApp.",
+			"disconnectSlack": "Không thể ngắt kết nối bot Slack.",
+			"disconnectTelegram": "Không thể ngắt kết nối bot Telegram.",
+			"disconnectWhatsApp": "Không thể ngắt kết nối WhatsApp."
+		},
+		"disconnect": {
+			"title": "Ngắt kết nối {name}?",
+			"confirm": "Ngắt kết nối",
+			"slackFallback": "không gian làm việc Slack này",
+			"telegramFallback": "bot Telegram này",
+			"whatsAppFallback": "số WhatsApp này",
+			"slackDescription": "Tin nhắn Slack mới sẽ không còn đến được tác tử. Các luồng {appName} hiện có vẫn khả dụng.",
+			"telegramDescription": "Tin nhắn Telegram mới sẽ không còn đến được tác tử. Các luồng {appName} hiện có vẫn khả dụng.",
+			"whatsAppDescription": "Tin nhắn WhatsApp mới sẽ không còn đến được tác tử. Các luồng {appName} hiện có vẫn khả dụng."
+		}
+	},
+	"skills": {
+		"title": "Kỹ năng",
+		"unknownSkill": "kỹ năng không xác định",
+		"add": "Thêm kỹ năng",
+		"addNamed": "Thêm {name}",
+		"allowDuringRuns": "Cho phép kỹ năng này trong các lần chạy tự động",
+		"enableByDefault": "Bật kỹ năng này theo mặc định",
+		"scriptsInactive": "{count, plural, other {# script của nó sẽ không chạy ở đây}}, tác tử này không chạy mã. Hướng dẫn vẫn được áp dụng.",
+		"turnOnCodeExecution": "Bật thực thi mã",
+		"view": "Xem kỹ năng",
+		"disable": "Tắt {name}",
+		"noMatch": "Không có kỹ năng nào khớp với “{query}”",
+		"empty": "Chưa bật kỹ năng nào",
+		"dialogDescription": "Bất kỳ kỹ năng nào trong không gian làm việc. Hướng dẫn áp dụng cho mọi tác tử; script chỉ chạy trên tác tử có khả năng thực thi mã.",
+		"searchPlaceholder": "Tìm kỹ năng…",
+		"scriptsWontRun": "script sẽ không chạy ở đây, tác tử này không chạy mã",
+		"noSkills": "Không gian làm việc chưa có kỹ năng nào. <link>Viết một kỹ năng</link>.",
+		"allEnabled": "Mọi kỹ năng đều đã được bật."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Các bước thiết lập Slack cho tác tử",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "Thủ công"
+			},
+			"setup": "Thiết lập",
+			"sameEmail": "Thành viên Slack và {appName} phải dùng cùng một địa chỉ email.",
+			"icon": {
+				"title": "Đặt biểu tượng ứng dụng",
+				"p1": "Manifest của Slack không thể chứa biểu tượng, vì vậy hãy tải biểu tượng của tác tử lên một lần. Tải nó xuống bên dưới, rồi mở <strong>Settings → Basic Information</strong>, cuộn tới <strong>Display Information</strong> và tải lên tại <strong>App icon & Preview</strong>.",
+				"p2": "Slack nhận ảnh vuông từ 512 đến 2000 px, nên tệp này dùng được ngay. Slack lưu biểu tượng ngay lập tức và hiển thị nó trên mọi tin nhắn bot đã gửi."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Áp dụng manifest Agent",
+					"p1": "Với ứng dụng mới, hãy mở <link>Slack API Apps</link>, chọn <strong>Create New App → From a manifest</strong>, rồi chọn không gian làm việc của bạn. Với ứng dụng có sẵn, hãy mở <strong>Settings → App Manifest</strong>. Dán JSON này và áp dụng thay đổi. Nó bật <strong>Agent view</strong> hiện tại của Slack, giúp bot này có trong menu Agents thay vì chỉ hoạt động như một ứng dụng thông thường.",
+					"copyLabel": "Manifest ứng dụng Slack",
+					"p2": "Manifest cố ý chỉ cấp quyền qua <strong>Bot Token Scopes</strong>. Kênh phụ này dùng bot token <code>xoxb-</code> và không dùng <strong>User Token Scopes</strong>.",
+					"p3": "Nó bao gồm <code>groups:history</code>, cho phép tác tử đọc các tin nhắn trước đó của một luồng trong kênh riêng tư. Nếu ứng dụng của bạn được cài đặt trước khi thêm scope này, hãy áp dụng lại manifest và cài đặt lại ứng dụng."
+				},
+				"install": {
+					"title": "Cài đặt ứng dụng",
+					"p1": "Slack thường yêu cầu bạn cài đặt ứng dụng ngay sau khi áp dụng manifest, nên có thể việc này đã xong. Nếu bạn đã bỏ qua hoặc cần cài đặt lại, hãy mở <strong>OAuth & Permissions</strong> và nhấp <strong>Install to Workspace</strong> hoặc <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "Sao chép thông tin xác thực",
+					"p1": "Trong <strong>OAuth & Permissions</strong>, sao chép <strong>Bot User OAuth Token</strong> bắt đầu bằng <code>xoxb-</code>. Đừng dùng user token <code>xoxp-</code>.",
+					"p2": "Sau đó mở <strong>Settings → Basic Information</strong>. Tại <strong>App Credentials</strong>, nhấp <strong>Show</strong> bên cạnh <strong>Signing Secret</strong> và sao chép nó."
+				},
+				"verify": {
+					"title": "Lưu và xác minh",
+					"p1": "Quay lại biểu mẫu cấu hình, dán cả hai thông tin xác thực, bật bot và lưu.",
+					"p2": "Sau đó quay lại <strong>Event Subscriptions</strong> trong Slack và nhấp <strong>Retry</strong> nếu Request URL chưa được xác minh. Manifest đã cấu hình sẵn các sự kiện bot, tương tác, quyền và tắt Socket Mode."
+				},
+				"pin": {
+					"title": "Mở hoặc ghim tác tử",
+					"p1": "Mở menu <strong>Agents</strong> gần góc trên bên phải của Slack, chọn bot này, rồi giữ hoặc ghim nó khi Slack đề xuất. Giờ nó sẽ mở như một tác tử riêng trong tab Messages.",
+					"p2": "Bạn cũng có thể mời nó vào một kênh công khai và nhắc đến nó kèm yêu cầu. Các phản hồi vẫn hiển thị với kênh trong khi {appName} kiểm tra người gửi có được dùng tác tử này không."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Tạo ứng dụng Slack",
+					"p1": "Mở <link>Slack API Apps</link>, chọn <strong>Create New App → From scratch</strong>, rồi chọn không gian làm việc Slack của bạn."
+				},
+				"socket": {
+					"title": "Tắt Socket Mode",
+					"p1": "Mở <strong>Settings → Socket Mode</strong> và tắt nó. {appName} dùng URL callback HTTP công khai; Slack ẩn các trường Request URL khi Socket Mode đang bật."
+				},
+				"agent": {
+					"title": "Bật trải nghiệm Agent",
+					"p1": "Mở <strong>Features → Agents</strong> và bật tính năng Agent. Thêm một mô tả ngắn cho tác tử. Chọn <strong>Agent messaging experience</strong> hiện tại, không phải trải nghiệm Assistant cũ. Đây là điều giúp bot xuất hiện trong menu Agents của Slack.",
+					"p2": "Sau đó mở <strong>Features → App Home</strong>. Bật <strong>Messages Tab</strong>, cho phép người dùng gửi tin nhắn từ đó, và để tab Home ở trạng thái tắt."
+				},
+				"scopes": {
+					"title": "Thêm quyền cho bot",
+					"p1": "Trong <strong>OAuth & Permissions</strong>, thêm các <strong>Bot Token Scopes</strong> sau:",
+					"p2": "Đừng thêm chúng vào <strong>User Token Scopes</strong>. Harnesst dùng bot token <code>xoxb-</code>, không phải user token <code>xoxp-</code>.",
+					"p3": "Các scope lịch sử cho phép tác tử đọc các tin nhắn trước đó của luồng mà nó được nhắc đến. <code>groups:history</code> áp dụng cho kênh riêng tư: không có nó, tác tử chỉ thấy tin nhắn nhắc đến nó ở đó. Các scope đọc kênh cho phép tác tử tìm kênh phù hợp nhất từ một tên gần đúng trước khi đăng. Scope ghi công khai cho phép tác tử đăng trong kênh công khai. Kênh riêng tư vẫn cần lời mời. Các scope reaction cho phép nó hiểu các reaction hiện có, xác nhận lượt nhắc và thêm reaction emoji theo yêu cầu."
+				},
+				"install": {
+					"title": "Cài đặt và sao chép thông tin xác thực",
+					"p1": "Cài đặt hoặc cài đặt lại ứng dụng từ <strong>OAuth & Permissions</strong> và sao chép <strong>Bot User OAuth Token</strong> bắt đầu bằng <code>xoxb-</code>, không phải user token <code>xoxp-</code>.",
+					"p2": "Trong <strong>Settings → Basic Information → App Credentials</strong>, nhấp <strong>Show</strong> bên cạnh <strong>Signing Secret</strong> và sao chép nó."
+				},
+				"events": {
+					"title": "Đăng ký sự kiện bot",
+					"p1": "Trong <strong>Event Subscriptions</strong>, bật sự kiện và dán URL bên dưới. Tại <strong>Subscribe to bot events</strong>, nhấp <strong>Add Bot User Event</strong> và thêm <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> và <code>message.mpim</code>. Đừng dùng <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "URL yêu cầu sự kiện"
+				},
+				"interactivity": {
+					"title": "Bật tương tác",
+					"p1": "Trong <strong>Interactivity & Shortcuts</strong>, bật tương tác và dán URL này vào <strong>Request URL</strong>. Nếu không thấy trường này, hãy tắt Socket Mode trước.",
+					"copyLabel": "URL yêu cầu tương tác"
+				},
+				"shortcut": {
+					"title": "Thêm lối tắt tin nhắn",
+					"p1": "Vẫn trong <strong>Interactivity & Shortcuts</strong>, nhấp <strong>Create New Shortcut</strong> và chọn <strong>On messages</strong>.",
+					"p2": "Đặt tên là <strong>Ask agent about message</strong>, callback ID là <code>agent_message_shortcut</code>, và mô tả là <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "Cài đặt lại và thử nghiệm",
+					"p1": "Cài đặt lại ứng dụng để Slack cấp scope Agent mới. Quay lại đây và lưu token <code>xoxb-</code> cùng Signing Secret.",
+					"p2": "Mở menu <strong>Agents</strong> của Slack gần góc trên bên phải, chọn bot này và ghim hoặc giữ nó ở đó. Bạn cũng có thể mời nó vào một kênh và nhắc đến nó."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Tạo bot Slack",
+				"configured": "Kết nối Slack",
+				"new": "Thêm kênh phụ Slack"
+			},
+			"descriptions": {
+				"guide": "Một ứng dụng Slack đưa tác tử này vào menu Agents của Slack.",
+				"configured": "Đã kết nối với {name}.",
+				"fallback": "một không gian làm việc Slack",
+				"new": "Cung cấp cho tác tử này nhận diện riêng trong một không gian làm việc Slack."
+			},
+			"workspaceDisabled": "Slack đang bị tắt cho không gian làm việc. Bạn có thể chuẩn bị bot này ngay, nhưng quản trị viên cần bật Slack trước khi nó có thể trả lời.",
+			"install": {
+				"review": "Xem lại cài đặt Slack",
+				"title": "Cài đặt trong Slack",
+				"description": "Tạo ứng dụng Slack, cài đặt nó trong không gian làm việc và cấu hình các URL callback."
+			},
+			"credentials": {
+				"title": "Thêm thông tin xác thực Slack",
+				"description": "Sao chép cả hai giá trị từ ứng dụng Slack bạn vừa tạo.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Khám phá công cụ trong Slack",
+			"accept": "Chấp nhận yêu cầu từ Slack",
+			"mention": {
+				"title": "Yêu cầu @nhắc đến trong luồng kênh",
+				"description": "Bỏ qua các phản hồi trong kênh không nhắc đến bot này. Tin nhắn trực tiếp luôn được chấp nhận."
+			},
+			"thinking": {
+				"title": "Hiện tin nhắn đang xử lý",
+				"description": "Đăng một tin nhắn tạm thời “Đang xử lý…” trong khi tác tử chuẩn bị phản hồi."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Tác tử con",
+		"unknownAgent": "Tác tử không xác định",
+		"isSubagent": "Tác tử này đã được dùng làm tác tử con, nó không thể có tác tử con.",
+		"add": "Thêm tác tử con",
+		"allowDuringRuns": "Cho phép tác tử con này trong các lần chạy tự động",
+		"enableByDefault": "Bật tác tử con này theo mặc định",
+		"open": "Mở tác tử con",
+		"disable": "Tắt {name}",
+		"noMatch": "Không có tác tử con nào khớp với “{query}”",
+		"empty": "Chưa cấu hình tác tử con nào"
+	},
+	"table": {
+		"selectAllAgents": "Chọn tất cả tác tử",
+		"selectAll": "Chọn tất cả",
+		"columns": {
+			"mcpServers": "Máy chủ MCP",
+			"subagents": "Tác tử con",
+			"visibility": "Chế độ hiển thị",
+			"owner": "Chủ sở hữu",
+			"access": "Quyền truy cập",
+			"thisMonth": "Tháng này"
+		},
+		"openMcpServer": "Mở máy chủ MCP {name}",
+		"openAgent": "Mở tác tử {name}",
+		"chat": "Trò chuyện",
+		"empty": "Không có tác tử nào ở đây."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Các bước thiết lập bot Telegram",
+			"heading": "Thiết lập BotFather",
+			"footer": "Mỗi bot Telegram chỉ được kết nối với tác tử này.",
+			"open": {
+				"title": "Mở BotFather",
+				"p1": "Mở <link>@BotFather trong Telegram</link>. BotFather là bot chính thức của Telegram để tạo và quản lý các bot khác.",
+				"p2": "Xác nhận rằng tài khoản có huy hiệu đã xác minh và tên người dùng <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "Tạo bot mới",
+				"p1": "Gửi lệnh <code>/newbot</code> tới BotFather.",
+				"p2": "BotFather sẽ hỏi tên hiển thị trước, sau đó là một tên người dùng duy nhất."
+			},
+			"identity": {
+				"title": "Chọn nhận diện cho bot",
+				"p1": "Chọn một tên hiển thị dễ nhận biết cho tác tử. Đây là tên mọi người sẽ thấy trong các cuộc trò chuyện.",
+				"p2": "Sau đó chọn một tên người dùng duy nhất kết thúc bằng <code>bot</code>, ví dụ <code>acme_support_bot</code>.",
+				"p3": "Bỏ qua ảnh hồ sơ: khi lưu kết nối, biểu tượng của tác tử sẽ được đặt cho bot. Nếu muốn tự đặt, hãy gửi <code>/setuserpic</code> tới BotFather kèm tệp này."
+			},
+			"token": {
+				"title": "Sao chép bot token",
+				"p1": "BotFather sẽ trả về một bot token tương tự <code>123456:ABC-DEF1234...</code>. Hãy sao chép toàn bộ giá trị.",
+				"p2": "Giữ token này bí mật. Bất kỳ ai có nó đều có thể điều khiển bot. Harnesst lưu nó ở dạng mã hóa."
+			},
+			"groups": {
+				"title": "Bật ngữ cảnh nhóm",
+				"p1": "Nếu tác tử sẽ được dùng trong nhóm, hãy gửi <code>/setprivacy</code> tới BotFather, chọn bot này, rồi chọn <strong>Disable</strong>.",
+				"p2": "Điều này cho phép bot giữ ngữ cảnh nhóm trong 30 ngày. Lượt nhắc và chủ đề diễn đàn vẫn được hỗ trợ."
+			},
+			"save": {
+				"title": "Dán và lưu",
+				"p1": "Quay lại cửa sổ trước, dán token vào <strong>Bot token</strong> và lưu kết nối.",
+				"p2": "Sau khi lưu, hãy thêm bot vào các nhóm Telegram nơi tác tử này cần có mặt."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Tạo bot Telegram",
+				"configured": "Kết nối Telegram",
+				"new": "Thêm kênh phụ Telegram"
+			},
+			"descriptions": {
+				"guide": "Tạo một bot riêng bằng BotFather chính thức của Telegram.",
+				"configured": "Đã kết nối với @{name}.",
+				"fallback": "Bot Telegram",
+				"new": "Cung cấp cho tác tử này nhận diện riêng trên Telegram."
+			},
+			"setup": {
+				"review": "Xem lại thiết lập BotFather",
+				"start": "Thiết lập với BotFather",
+				"description": "Tạo bot, chọn tên người dùng và sao chép token của nó."
+			},
+			"credentials": {
+				"title": "Thêm thông tin xác thực Telegram",
+				"description": "Sao chép token từ bot BotFather bạn vừa tạo.",
+				"openBot": "Mở bot",
+				"botToken": "Bot token"
+			},
+			"photo": {
+				"title": "Ảnh hồ sơ",
+				"replace": "Thay ảnh Telegram của bot bằng biểu tượng của tác tử.",
+				"useOnSave": "Dùng biểu tượng của tác tử làm ảnh của bot sau khi lưu.",
+				"apply": "Áp dụng biểu tượng",
+				"switchAria": "Dùng biểu tượng của tác tử làm ảnh hồ sơ",
+				"updated": "Đã cập nhật ảnh hồ sơ trên Telegram.",
+				"failed": "Không thể đặt ảnh hồ sơ."
+			},
+			"discoveryTitle": "Khám phá công cụ trong Telegram",
+			"accept": "Chấp nhận yêu cầu từ Telegram",
+			"mention": {
+				"title": "Yêu cầu @nhắc đến trong nhóm",
+				"description": "Chỉ lượt nhắc mới bắt đầu một lần chạy. Các tin nhắn khác vẫn khả dụng làm ngữ cảnh."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Cuộc trò chuyện không có tiêu đề",
+		"unknownUser": "Người dùng không xác định",
+		"loadError": "Không thể tải các cuộc trò chuyện.",
+		"columns": {
+			"conversation": "Cuộc trò chuyện",
+			"user": "Người dùng",
+			"source": "Nguồn",
+			"created": "Ngày tạo"
+		},
+		"breadcrumbAgents": "tác tử",
+		"breadcrumbAgent": "tác tử",
+		"title": "Lịch sử luồng",
+		"intro": "Mọi cuộc trò chuyện với tác tử này trong không gian làm việc, mới nhất trước.",
+		"backTo": "Quay lại {name}",
+		"forbidden": {
+			"title": "Không đủ quyền",
+			"message": "Bạn không có quyền xem các luồng của tác tử này."
+		},
+		"retry": "Thử lại",
+		"empty": "Chưa có cuộc trò chuyện nào với tác tử này.",
+		"itemLabel": "{count, plural, other {luồng}}"
+	},
+	"tool": {
+		"accept": "Chấp nhận",
+		"reject": "Từ chối",
+		"acceptForTrigger": "Chấp nhận {name} cho trình kích hoạt này",
+		"rejectForTrigger": "Từ chối {name} cho trình kích hoạt này"
+	},
+	"toolList": {
+		"mcpServers": "Máy chủ MCP",
+		"collapseAll": "Thu gọn tất cả",
+		"expandAll": "Mở rộng tất cả",
+		"addServer": "Thêm máy chủ",
+		"noServersMatch": "Không có máy chủ MCP nào khớp với “{query}”",
+		"noServers": "Chưa bật máy chủ MCP nào",
+		"sandboxes": "Sandbox",
+		"addSandbox": "Thêm sandbox",
+		"noSandboxesMatch": "Không có sandbox nào khớp với “{query}”",
+		"noSandbox": "Chưa bật sandbox nào",
+		"turnOffCodeExecution": {
+			"title": "Tắt thực thi mã?",
+			"confirm": "Tắt",
+			"description": "{count, plural, other {Thao tác này khiến # kỹ năng đang bật không còn script: <strong>{names}</strong>. Chúng vẫn được bật, hướng dẫn vẫn được áp dụng, còn script bị bỏ qua.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "Máy chủ MCP {name}",
+		"subtitle": "Danh sách mọi công cụ khả dụng trong máy chủ MCP.",
+		"status": {
+			"always_allow": "Luôn cho phép",
+			"needs_approval": "Cần phê duyệt",
+			"disabled": "Đã tắt"
+		},
+		"noDescription": "Chưa có mô tả.",
+		"copyFailed": "Sao chép thất bại",
+		"copyMarkdown": "Sao chép dạng Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (tạm dừng)",
+		"empty": "Chưa có trình kích hoạt nào chạy tác tử này."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "Các bước thiết lập WhatsApp",
+			"heading": "Thiết lập Meta Cloud API",
+			"footer": "Mỗi số WhatsApp chỉ được kết nối với tác tử này.",
+			"app": {
+				"title": "Tạo ứng dụng Meta",
+				"p1": "Mở <link>Meta for Developers</link>, tạo một ứng dụng doanh nghiệp, rồi thêm sản phẩm <strong>WhatsApp</strong>.",
+				"p2": "Dùng một ứng dụng Meta và số điện thoại riêng cho tác tử này để nhận diện và vòng đời webhook của nó được tách biệt."
+			},
+			"phone": {
+				"title": "Kết nối số điện thoại",
+				"p1": "Trong <strong>WhatsApp / API Setup</strong>, thêm hoặc chọn số điện thoại mà tác tử này sẽ dùng.",
+				"p2": "Sao chép <strong>Phone number ID</strong> và <strong>WhatsApp Business Account ID</strong>. Đây là các mã định danh dạng số, không phải số điện thoại hiển thị."
+			},
+			"token": {
+				"title": "Tạo token vĩnh viễn",
+				"p1": "Trong Meta Business Settings, tạo một system user và cấp cho nó quyền truy cập ứng dụng và tài khoản WhatsApp. Tạo một access token vĩnh viễn với <code>whatsapp_business_messaging</code> và <code>whatsapp_business_management</code>.",
+				"p2": "Đừng dùng token tạm thời từ trang API Setup cho kết nối production."
+			},
+			"webhook": {
+				"title": "Cấu hình webhook",
+				"p1": "Trong <strong>WhatsApp / Configuration</strong>, chọn <strong>Edit</strong> tại mục Webhook và nhập các giá trị này.",
+				"callbackUrl": "URL callback",
+				"verifyToken": "Verify token",
+				"saveFirst": "Hãy lưu kết nối trước, rồi mở lại hướng dẫn này để sao chép URL callback và verify token riêng của kết nối.",
+				"p2": "Sau khi Meta xác minh callback, hãy đăng ký WhatsApp Business Account với trường <code>messages</code>."
+			},
+			"secret": {
+				"title": "Sao chép app secret",
+				"p1": "Mở <strong>App settings / Basic</strong>, hiện <strong>App secret</strong> và sao chép nó. Harnesst dùng nó để xác minh rằng các yêu cầu webhook đến từ Meta.",
+				"p2": "Giữ bí mật app secret và access token. Cả hai đều được lưu ở dạng mã hóa và không bao giờ được API trả về."
+			},
+			"test": {
+				"title": "Lưu và thử nghiệm",
+				"p1": "Quay lại biểu mẫu cấu hình và nhập access token, app secret, business account ID và phone number ID.",
+				"p2": "Bật kết nối, lưu nó, rồi gửi một tin nhắn WhatsApp tới số đã kết nối. Meta có thể yêu cầu một mẫu đã được phê duyệt khi tác tử bắt đầu cuộc trò chuyện ngoài khung 24 giờ chăm sóc khách hàng."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Kết nối Meta Cloud API",
+				"configured": "Kết nối WhatsApp",
+				"new": "Thêm kênh phụ WhatsApp"
+			},
+			"descriptions": {
+				"guide": "Cung cấp cho tác tử này một ứng dụng Meta và số điện thoại riêng.",
+				"configured": "Đã kết nối với {name}.",
+				"fallback": "một số WhatsApp",
+				"new": "Nhận và trả lời tin nhắn qua WhatsApp Cloud API."
+			},
+			"setup": {
+				"review": "Xem lại thiết lập Meta",
+				"start": "Thiết lập Meta Cloud API",
+				"description": "Tạo ứng dụng, kết nối một số và cấu hình webhook của nó."
+			},
+			"credentials": {
+				"title": "Thêm thông tin xác thực Meta",
+				"description": "Dùng các mã định danh và thông tin xác thực vĩnh viễn cho ứng dụng này.",
+				"businessAccountId": "Business account ID",
+				"phoneNumberId": "Phone number ID",
+				"accessToken": "Access token",
+				"accessTokenPlaceholder": "Access token vĩnh viễn",
+				"appSecret": "App secret",
+				"appSecretPlaceholder": "App secret của Meta",
+				"verifiedIdentity": "Nhận diện đã xác minh: <value>{identity}</value>"
+			},
+			"discoveryTitle": "Khám phá công cụ trong WhatsApp",
+			"accept": "Chấp nhận yêu cầu từ WhatsApp",
+			"typing": {
+				"title": "Hiện chỉ báo đang nhập",
+				"description": "Hiển thị hoạt động trong khi tác tử chuẩn bị phản hồi."
+			},
+			"calloutsDescription": "Gửi cập nhật ngắn trong khi tác tử dùng công cụ."
+		}
+	}
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	ArrowLeft,
 	ArrowUpRight,
@@ -47,25 +48,15 @@ interface Props {
 	onDisconnect?: () => Promise<void>;
 }
 
-const discoveryOptions: Array<{
+const discoveryOptions = [
+	{ value: "disabled", key: "eager" },
+	{ value: "lazy", key: "lazy" },
+	{ value: "local", key: "precision" },
+	{ value: "all_capabilities", key: "allCapabilities" },
+] as const satisfies ReadonlyArray<{
 	value: TelegramToolDiscoveryMode;
-	label: string;
-	description: string;
-}> = [
-	{ value: "disabled", label: "Eager", description: "Load every MCP schema" },
-	{ value: "lazy", label: "Lazy", description: "Choose servers per prompt" },
-	{ value: "local", label: "Precision", description: "Retrieve tools adaptively" },
-	{
-		value: "all_capabilities",
-		label: "Enable all capabilities",
-		description: "Force all configured resources",
-	},
-];
-
-const telegramToolDiscoveryLabel = (
-	mode: TelegramToolDiscoveryMode,
-): string =>
-	discoveryOptions.find((option) => option.value === mode)?.label ?? mode;
+	key: string;
+}>;
 
 function AgentTelegramSetupGuide({
 	agentIcon,
@@ -74,117 +65,80 @@ function AgentTelegramSetupGuide({
 	agentIcon: AgentIconSource;
 	onDone: () => void;
 }) {
+	const t = useTranslations("agents.telegram.guide");
+	const tc = useTranslations("common");
 	const [activeStep, setActiveStep] = useState(0);
 	const badgeClass =
 		"rounded-[4px] border border-border bg-background px-1.5 py-0.5 font-mono text-[11.5px] text-foreground dark:border-white/10";
+	const rich = {
+		strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
+		code: (chunks: ReactNode) => <code className={badgeClass}>{chunks}</code>,
+		link: (chunks: ReactNode) => (
+			<a
+				href="https://t.me/BotFather"
+				target="_blank"
+				rel="noreferrer"
+				className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+			>
+				{chunks}
+				<ArrowUpRight className="size-3" />
+			</a>
+		),
+	};
 	const steps = [
 		{
-			title: "Open BotFather",
+			title: t("open.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Open{" "}
-						<a
-							href="https://t.me/BotFather"
-							target="_blank"
-							rel="noreferrer"
-							className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
-						>
-							@BotFather in Telegram
-							<ArrowUpRight className="size-3" />
-						</a>
-						. BotFather is Telegram&apos;s official bot for creating and
-						managing other bots.
-					</p>
-					<p>
-						Confirm that the account has the verified badge and the username{" "}
-						<code className={badgeClass}>@BotFather</code>.
-					</p>
+					<p>{t.rich("open.p1", rich)}</p>
+					<p>{t.rich("open.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Create a new bot",
+			title: t("newBot.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Send the <code className={badgeClass}>/newbot</code> command to
-						BotFather.
-					</p>
-					<p>
-						BotFather will ask for a display name first, followed by a unique
-						username.
-					</p>
+					<p>{t.rich("newBot.p1", rich)}</p>
+					<p>{t("newBot.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Choose its identity",
+			title: t("identity.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Choose a recognizable display name for the agent. This is the name
-						people will see in conversations.
-					</p>
-					<p>
-						Then choose a unique username ending with{" "}
-						<code className={badgeClass}>bot</code>, for example{" "}
-						<code className={badgeClass}>acme_support_bot</code>.
-					</p>
-					<p>
-						Skip the profile photo: saving the connection sets the
-						agent&apos;s icon on the bot. To set it yourself instead, send{" "}
-						<code className={badgeClass}>/setuserpic</code> to BotFather with
-						this file.
-					</p>
+					<p>{t("identity.p1")}</p>
+					<p>{t.rich("identity.p2", rich)}</p>
+					<p>{t.rich("identity.p3", rich)}</p>
 					<AgentIconDownloadTile agent={agentIcon} format="jpeg" />
 				</div>
 			),
 		},
 		{
-			title: "Copy the bot token",
+			title: t("token.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						BotFather will return a bot token similar to{" "}
-						<code className={badgeClass}>123456:ABC-DEF1234...</code>. Copy the
-						entire value.
-					</p>
-					<p>
-						Keep this token private. Anyone who has it can control the bot.
-						Harnesst stores it encrypted.
-					</p>
+					<p>{t.rich("token.p1", rich)}</p>
+					<p>{t("token.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Enable group context",
+			title: t("groups.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						If the agent will be used in groups, send{" "}
-						<code className={badgeClass}>/setprivacy</code> to BotFather,
-						select this bot, then choose <strong>Disable</strong>.
-					</p>
-					<p>
-						This lets the bot retain group context for 30 days. Mentions and
-						forum topics remain supported.
-					</p>
+					<p>{t.rich("groups.p1", rich)}</p>
+					<p>{t("groups.p2")}</p>
 				</div>
 			),
 		},
 		{
-			title: "Paste and save",
+			title: t("save.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Return to the previous window, paste the token into{" "}
-						<strong>Bot token</strong>, and save the connection.
-					</p>
-					<p>
-						After saving, add the bot to any Telegram groups where this agent
-						should be available.
-					</p>
+					<p>{t.rich("save.p1", rich)}</p>
+					<p>{t("save.p2")}</p>
 				</div>
 			),
 		},
@@ -195,11 +149,11 @@ function AgentTelegramSetupGuide({
 	return (
 		<div className="grid min-h-[380px] grid-cols-[158px_minmax(0,1fr)] sm:grid-cols-[220px_minmax(0,1fr)]">
 			<nav
-				aria-label="Telegram bot setup steps"
+				aria-label={t("navLabel")}
 				className="border-r border-border bg-card/45 py-4 dark:border-white/10 dark:bg-white/[0.025]"
 			>
 				<p className="mb-2 px-4 text-[10.5px] font-semibold text-meta sm:px-5">
-					BotFather setup
+					{t("heading")}
 				</p>
 				<ol>
 					{steps.map((candidate, index) => (
@@ -249,9 +203,10 @@ function AgentTelegramSetupGuide({
 
 				<div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-4 dark:border-white/10">
 					<p className="max-w-[260px] text-[11px] leading-[1.45] text-meta">
-						Each Telegram bot is connected to this agent only.
+						{t("footer")}
 					</p>
 					<DialogButton
+						className="shrink-0 whitespace-nowrap"
 						onClick={() => {
 							if (isLastStep) {
 								onDone();
@@ -260,7 +215,7 @@ function AgentTelegramSetupGuide({
 							setActiveStep((current) => current + 1);
 						}}
 					>
-						{isLastStep ? "Done" : "Next"}
+						{isLastStep ? tc("done") : tc("next")}
 					</DialogButton>
 				</div>
 			</section>
@@ -278,6 +233,10 @@ export default function AgentTelegramBotDialog({
 	onSave,
 	onDisconnect,
 }: Props) {
+	const t = useTranslations("agents.telegram.dialog");
+	const tch = useTranslations("agents.channelDialog");
+	const td = useTranslations("agents.channelDiscovery");
+	const tc = useTranslations("common");
 	const [view, setView] = useState<"configuration" | "guide">("configuration");
 	const [token, setToken] = useState("");
 	const [applyIcon, setApplyIcon] = useState(true);
@@ -294,6 +253,13 @@ export default function AgentTelegramBotDialog({
 	);
 	const [toolDiscoveryMode, setToolDiscoveryMode] =
 		useState<TelegramToolDiscoveryMode>(settings.toolDiscoveryMode);
+
+	const discoveryOption = discoveryOptions.find(
+		(option) => option.value === toolDiscoveryMode,
+	);
+	const discoveryLabel = discoveryOption
+		? td(`labels.${discoveryOption.key}`)
+		: toolDiscoveryMode;
 
 	const submit = () => {
 		void onSave(
@@ -317,11 +283,9 @@ export default function AgentTelegramBotDialog({
 				botId,
 				await agentIconFile(agentIcon, "jpeg"),
 			);
-			toast.success("Profile photo updated on Telegram.");
+			toast.success(t("photo.updated"));
 		} catch (error: unknown) {
-			toast.error(
-				getApiErrorMessage(error, "The profile photo could not be set."),
-			);
+			toast.error(getApiErrorMessage(error, t("photo.failed")));
 		} finally {
 			setApplyingIcon(false);
 		}
@@ -351,7 +315,7 @@ export default function AgentTelegramBotDialog({
 									setView("configuration");
 								}}
 								className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-subtle transition-colors hover:text-foreground"
-								aria-label="Back to configuration"
+								aria-label={tch("backAria")}
 							>
 								<ArrowLeft className="size-4" />
 							</button>
@@ -363,17 +327,22 @@ export default function AgentTelegramBotDialog({
 						<div className="min-w-0">
 							<DialogTitle>
 								{view === "guide"
-									? "Create the Telegram bot"
+									? t("titles.guide")
 									: settings.isConfigured
-										? "Telegram connection"
-										: "Add Telegram side-channel"}
+										? t("titles.configured")
+										: t("titles.new")}
 							</DialogTitle>
 							<DialogDescription className="mt-0.5">
 								{view === "guide"
-									? "Create a dedicated bot with Telegram’s official BotFather."
+									? t("descriptions.guide")
 									: settings.isConfigured
-										? `Connected to @${settings.botUsername ?? settings.botName ?? "Telegram bot"}.`
-										: "Give this agent its own identity on Telegram."}
+										? t("descriptions.configured", {
+												name:
+													settings.botUsername ??
+													settings.botName ??
+													t("descriptions.fallback"),
+											})
+										: t("descriptions.new")}
 							</DialogDescription>
 						</div>
 					</div>
@@ -384,8 +353,7 @@ export default function AgentTelegramBotDialog({
 						<div className="max-h-[68vh] space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
 							{!settings.workspaceEnabled && (
 								<p className="rounded-[8px] border border-amber-300/60 bg-amber-50 px-3 py-2 text-[11.5px] text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-									Telegram is disabled for this workspace. An administrator
-									must enable it in Settings / Integrations / Messaging.
+									{tch("workspaceDisabled", { provider: "Telegram" })}
 								</p>
 							)}
 
@@ -400,17 +368,17 @@ export default function AgentTelegramBotDialog({
 									<span className="flex items-center gap-2">
 										<span className="block text-[12.5px] font-semibold text-foreground">
 											{settings.isConfigured
-												? "Review the BotFather setup"
-												: "Set up with BotFather"}
+												? t("setup.review")
+												: t("setup.start")}
 										</span>
 										{!settings.isConfigured && (
-											<span className="rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
-												Required
+											<span className="whitespace-nowrap rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
+												{tch("required")}
 											</span>
 										)}
 									</span>
 									<span className="mt-0.5 block text-[10.5px] text-subtle dark:text-panel-body">
-										Create the bot, choose its username, and copy its token.
+										{t("setup.description")}
 									</span>
 								</span>
 								<PackageOpen className="size-4 shrink-0 text-brand dark:text-panel-terminal" />
@@ -420,10 +388,10 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-start justify-between gap-4">
 									<div>
 										<p className="text-[12px] font-semibold text-foreground">
-											Add the Telegram credentials
+											{t("credentials.title")}
 										</p>
 										<p className="text-[10.5px] text-meta">
-											Copy the token from the BotFather bot you just created.
+											{t("credentials.description")}
 										</p>
 									</div>
 									{settings.deepLinkUrl && (
@@ -431,16 +399,16 @@ export default function AgentTelegramBotDialog({
 											href={settings.deepLinkUrl}
 											target="_blank"
 											rel="noreferrer"
-											className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand hover:underline"
+											className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-brand hover:underline"
 										>
-											Open bot
+											{t("credentials.openBot")}
 											<ArrowUpRight className="size-3" />
 										</a>
 									)}
 								</div>
 								<label className="block">
 									<span className="mb-1.5 block text-[11px] font-semibold text-label">
-										Bot token
+										{t("credentials.botToken")}
 									</span>
 									<Input
 										type="password"
@@ -453,7 +421,7 @@ export default function AgentTelegramBotDialog({
 											settings.isConfigured
 												? settings.botTokenLast4
 													? `****${settings.botTokenLast4}`
-													: "Token configured"
+													: tch("tokenConfigured")
 												: "123456:ABC-DEF1234..."
 										}
 									/>
@@ -471,17 +439,18 @@ export default function AgentTelegramBotDialog({
 								/>
 								<div className="min-w-0 flex-1">
 									<p className="text-[12.5px] font-semibold text-foreground">
-										Profile photo
+										{t("photo.title")}
 									</p>
 									<p className="mt-0.5 text-[10.5px] text-meta">
 										{settings.isConfigured
-											? "Replace the bot’s Telegram photo with the agent’s icon."
-											: "Use the agent’s icon as the bot’s photo once saved."}
+											? t("photo.replace")
+											: t("photo.useOnSave")}
 									</p>
 								</div>
 								{settings.id ? (
 									<DialogButton
 										variant="outline"
+										className="shrink-0 whitespace-nowrap"
 										disabled={applyingIcon || saving}
 										onClick={() => {
 											if (settings.id) void applyIconNow(settings.id);
@@ -490,13 +459,13 @@ export default function AgentTelegramBotDialog({
 										{applyingIcon ? (
 											<Loader2 className="size-3.5 animate-spin" />
 										) : null}
-										Apply icon
+										{t("photo.apply")}
 									</DialogButton>
 								) : (
 									<Switch
 										checked={applyIcon}
 										onCheckedChange={setApplyIcon}
-										aria-label="Use the agent’s icon as profile photo"
+										aria-label={t("photo.switchAria")}
 										className="cursor-pointer data-[state=checked]:bg-foreground"
 									/>
 								)}
@@ -506,19 +475,18 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 px-3.5 py-3">
 									<div className="min-w-0">
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Tool discovery in Telegram
+											{t("discoveryTitle")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											How MCP tools reach the model for this connection,
-											overriding the agent’s own setting.
+											{tch("discoveryOverride")}
 										</p>
 									</div>
 									<DropdownMenu
 										align="end"
 										itemClassName="py-[9px]"
 										items={discoveryOptions.map((option) => ({
-											label: option.label,
-											description: option.description,
+											label: td(`labels.${option.key}`),
+											description: td(`descriptions.${option.key}`),
 											active: toolDiscoveryMode === option.value,
 											onClick: () => {
 												setToolDiscoveryMode(option.value);
@@ -529,7 +497,7 @@ export default function AgentTelegramBotDialog({
 												type="button"
 												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
-												{telegramToolDiscoveryLabel(toolDiscoveryMode)}
+												{discoveryLabel}
 											</button>
 										}
 									/>
@@ -537,10 +505,10 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Accept Telegram requests
+											{t("accept")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Agent permissions are checked on every message.
+											{tch("acceptDescription")}
 										</p>
 									</div>
 									<Switch
@@ -553,11 +521,10 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Require @mention in groups
+											{t("mention.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Only mentions start a run. Other messages remain
-											available as context.
+											{t("mention.description")}
 										</p>
 									</div>
 									<Switch
@@ -569,11 +536,10 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show tool callouts
+											{tch("callouts.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Display tool names while the agent works. Turn off to
-											keep only the textual response.
+											{tch("callouts.description")}
 										</p>
 									</div>
 									<Switch
@@ -585,10 +551,10 @@ export default function AgentTelegramBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show Harnesst link
+											{tch("harnesstLink.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Include “View in Harnesst” with successful responses.
+											{tch("harnesstLink.description")}
 										</p>
 									</div>
 									<Switch
@@ -614,28 +580,30 @@ export default function AgentTelegramBotDialog({
 										void onDisconnect();
 									}}
 									disabled={saving}
-									className="mr-auto"
+									className="mr-auto shrink-0 whitespace-nowrap"
 								>
 									<Unplug className="size-3.5" />
-									Disconnect
+									{tch("disconnect")}
 								</DialogButton>
 							)}
 							<DialogButton
 								variant="outline"
+								className="shrink-0 whitespace-nowrap"
 								onClick={() => {
 									handleOpenChange(false);
 								}}
 								disabled={saving}
 							>
-								Cancel
+								{tc("cancel")}
 							</DialogButton>
 							<DialogButton
+								className="shrink-0 whitespace-nowrap"
 								onClick={submit}
 								disabled={
 									saving || (!settings.isConfigured && !token.trim())
 								}
 							>
-								{saving ? "Saving…" : "Save connection"}
+								{saving ? tc("saving") : tch("saveConnection")}
 							</DialogButton>
 						</DialogFooter>
 					</>

@@ -12,13 +12,14 @@ import {
 	Search,
 	User,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { VendorMark } from "@/components/usage/usage-badge";
 import { searchUsageFilterOptions } from "@/lib/api/resources/usage";
 import { formatMoney } from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import type { UsageFilterOption, UsageScope } from "@/types/usage";
-import { DIMENSION_LABELS, type FilterDimension } from "./usage-breakdown";
+import type { FilterDimension } from "./usage-breakdown";
 
 const SEARCH_DELAY_MS = 300;
 
@@ -41,6 +42,7 @@ export function UsageFilterSearch({
 	activeFilters: Partial<Record<FilterDimension, string>>;
 	onSelect: (dimension: FilterDimension, key: string) => void;
 }) {
+	const t = useTranslations("usage");
 	const searchRef = useRef<HTMLInputElement>(null);
 	const listRef = useRef<HTMLDivElement>(null);
 	const [open, setOpen] = useState(false);
@@ -105,7 +107,7 @@ export function UsageFilterSearch({
 					className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[8px] border border-input px-3 py-[7px] text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover data-[state=open]:border-border-hover dark:border-white/10"
 				>
 					<ListFilter className="size-3.5 text-meta" />
-					Filter
+					{t("filter.button")}
 					<ChevronDown className="size-3.5 text-meta" />
 				</button>
 			</DropdownMenuPrimitive.Trigger>
@@ -141,8 +143,8 @@ export function UsageFilterSearch({
 									}
 									if (event.key !== "Escape") event.stopPropagation();
 								}}
-								aria-label="Search projects, vendors, models, users, agents and triggers"
-								placeholder="Project, vendor, model, user…"
+								aria-label={t("filter.searchLabel")}
+								placeholder={t("filter.searchPlaceholder")}
 								className="h-9 w-full rounded-[7px] border border-input bg-background pl-8 pr-3 text-[12.5px] text-foreground outline-none placeholder:text-meta focus:border-brand"
 							/>
 						</div>
@@ -164,7 +166,7 @@ export function UsageFilterSearch({
 								<Fragment key={`${option.dimension}-${option.key}`}>
 									{firstOfGroup && (
 										<DropdownMenuPrimitive.Label className="px-2.5 pb-1 pt-2 text-[11px] font-semibold text-meta dark:text-panel-dim">
-											{DIMENSION_LABELS[dimension].tab}
+											{t("dimensions.tab", { dimension })}
 										</DropdownMenuPrimitive.Label>
 									)}
 									<DropdownMenuPrimitive.Item
@@ -195,17 +197,17 @@ export function UsageFilterSearch({
 						{loading && options.length === 0 && (
 							<div className="flex items-center justify-center gap-2 px-3 py-6 text-[11.5px] text-meta">
 								<Loader2 className="size-3.5 animate-spin" />
-								Searching…
+								{t("filter.searching")}
 							</div>
 						)}
 						{!loading && failed && (
 							<p className="px-3 py-6 text-center text-[11.5px] text-destructive">
-								Search could not be loaded.
+								{t("filter.failed")}
 							</p>
 						)}
 						{!loading && !failed && options.length === 0 && (
 							<p className="px-3 py-6 text-center text-[11.5px] text-meta">
-								{query.trim() ? "Nothing with usage matches." : "No usage recorded yet."}
+								{query.trim() ? t("filter.noMatch") : t("filter.noUsage")}
 							</p>
 						)}
 					</div>

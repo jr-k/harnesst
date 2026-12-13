@@ -14,6 +14,7 @@ import {
 	WebContentsView,
 } from "electron";
 import { installPageAgent } from "./browser-page";
+import { type MessageKey, type MessageParams, t } from "./i18n";
 import { delay } from "./processes";
 
 /**
@@ -71,6 +72,20 @@ interface Target {
 }
 
 class ActionError extends Error {}
+
+/** An address that cannot be opened: in English for the agent, `localized` for the user. */
+class UrlError extends ActionError {
+	constructor(
+		private readonly key: MessageKey,
+		private readonly params: MessageParams = {},
+	) {
+		super(t(key, params, "en"));
+	}
+
+	get localized(): string {
+		return t(this.key, this.params);
+	}
+}
 
 interface Key {
 	key: string;
@@ -136,16 +151,16 @@ function keyFor(name: string): Key {
 
 function normalizeUrl(value: string): string {
 	const text = value.trim();
-	if (!text) throw new ActionError("The URL is empty.");
+	if (!text) throw new UrlError("browser.urlEmpty");
 	const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(text) ? text : `https://${text}`;
 	let url: URL;
 	try {
 		url = new URL(withScheme);
 	} catch {
-		throw new ActionError(`Not a valid URL: ${value}`);
+		throw new UrlError("browser.urlInvalid", { url: value });
 	}
 	if (!["http:", "https:"].includes(url.protocol) && url.href !== "about:blank") {
-		throw new ActionError("Only http and https pages can be opened.");
+		throw new UrlError("browser.urlScheme");
 	}
 	return url.href;
 }
@@ -592,7 +607,7 @@ export class BrowserHost {
 	private notifyHandOver(browser: ConversationBrowser, message: string): void {
 		const window = this.window;
 		if (!Notification.isSupported() || (window?.isFocused() && browser.visible)) return;
-		const notification = new Notification({ title: "Your turn in the browser", body: message });
+		const notification = new Notification({ title: t("browser.handOverTitle"), body: message });
 		notification.on("click", () => {
 			if (!window || window.isDestroyed()) return;
 			window.show();
@@ -671,7 +686,7 @@ export class BrowserHost {
 					await browser.page("clearHighlights");
 					return { text: "Highlights cleared." };
 				case "hand_over": {
-					const message = text(params.message) || "Your turn: hand the browser back when you are done.";
+					const message = text(params.message) || t("browser.handOverDefault");
 					const seconds = Number(params.timeout_seconds) || 900;
 					this.notifyHandOver(browser, message);
 					return { text: await browser.waitForUser(message, seconds * 1000) };
@@ -777,7 +792,7 @@ export class BrowserHost {
 					try {
 						void contents.loadURL(normalizeUrl(String(arg ?? ""))).catch(() => undefined);
 					} catch (error) {
-						return { error: errorMessage(error) };
+						return { error: error instanceof UrlError ? error.localized : errorMessage(error) };
 					}
 					break;
 				case "take_over":

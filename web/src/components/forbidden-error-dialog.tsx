@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -23,6 +24,7 @@ export default function ForbiddenErrorDialog({
 	title,
 	message,
 }: ForbiddenErrorDialogProps) {
+	const tc = useTranslations("common");
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
@@ -37,7 +39,7 @@ export default function ForbiddenErrorDialog({
 							onOpenChange(false);
 						}}
 					>
-						Close
+						{tc("close")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

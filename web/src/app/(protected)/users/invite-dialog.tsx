@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -11,7 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { Select, type SelectOption } from "@/components/ui/select";
+import { Select } from "@/components/ui/select";
 import * as invitesApi from "@/lib/api/resources/invites";
 import * as teamsApi from "@/lib/api/resources/teams";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -21,11 +22,7 @@ import type { Invite, Team, WorkspaceRole as Role } from "@/types/users";
 const fieldClass =
 	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const labelClass = "text-[13px] font-semibold text-ink dark:text-panel-button";
-const ROLE_OPTIONS: SelectOption<Role>[] = [
-	{ value: "member", label: "Member" },
-	{ value: "editor", label: "Editor" },
-	{ value: "admin", label: "Admin" },
-];
+const ROLES: Role[] = ["member", "editor", "admin"];
 
 interface InviteDialogProps {
 	open: boolean;
@@ -38,6 +35,9 @@ export default function InviteDialog({
 	onOpenChange,
 	onInviteCreated,
 }: InviteDialogProps) {
+	const t = useTranslations("users.inviteDialog");
+	const tu = useTranslations("users");
+	const tc = useTranslations("common");
 	const workspaces = useWorkspacesStore((state) => state.workspaces);
 	const activeWorkspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
 	const adminWorkspaces = useMemo(
@@ -83,7 +83,7 @@ export default function InviteDialog({
 			setInviteUrl(invite.inviteUrl);
 			onInviteCreated?.(invite);
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, tc("somethingWentWrong")));
 		} finally {
 			setIsLoading(false);
 		}
@@ -117,24 +117,23 @@ export default function InviteDialog({
 		>
 			<DialogContent className="sm:max-w-[440px]">
 				<DialogHeader>
-					<DialogTitle>Invite a member</DialogTitle>
-					<DialogDescription>
-						Invite someone to a workspace and optionally assign a team.
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 
 				{inviteUrl ? (
 					<div className="flex flex-col gap-5">
 						<p className="text-[13px] leading-5 text-label dark:text-panel-body">
-							Share this link with{" "}
-							<span className="font-semibold text-foreground">
-								{email}
-							</span>{" "}
-							to invite them to the workspace.
+							{t.rich("shareLink", {
+								email,
+								strong: (chunks) => (
+									<span className="font-semibold text-foreground">{chunks}</span>
+								),
+							})}
 						</p>
 						<div className="flex items-center gap-2">
 							<input
-								aria-label="Invite link"
+								aria-label={t("inviteLink")}
 								readOnly
 								value={inviteUrl}
 								className={`${fieldClass} min-w-0 flex-1 truncate font-mono text-[12px]`}
@@ -149,11 +148,11 @@ export default function InviteDialog({
 								) : (
 									<Copy className="size-3.5" />
 								)}
-								{copied ? "Copied!" : "Copy"}
+								{copied ? t("copied") : tc("copy")}
 							</DialogButton>
 						</div>
 						<DialogFooter>
-							<DialogButton onClick={handleClose}>Done</DialogButton>
+							<DialogButton onClick={handleClose}>{tc("done")}</DialogButton>
 						</DialogFooter>
 					</div>
 				) : (
@@ -170,12 +169,12 @@ export default function InviteDialog({
 						{/* Email */}
 						<div className="flex flex-col gap-[7px]">
 							<label htmlFor="invite-email" className={labelClass}>
-								Email
+								{t("email")}
 							</label>
 							<input
 								id="invite-email"
 								type="email"
-								placeholder="colleague@example.com"
+								placeholder={t("emailPlaceholder")}
 								value={email}
 								onChange={(e) => { setEmail(e.target.value); }}
 								required
@@ -186,7 +185,7 @@ export default function InviteDialog({
 						{/* Workspace */}
 						<div className="flex flex-col gap-[7px]">
 							<label htmlFor="invite-workspace" className={labelClass}>
-								Workspace
+								{t("workspace")}
 							</label>
 							<Select
 								id="invite-workspace"
@@ -206,12 +205,12 @@ export default function InviteDialog({
 						{/* Role */}
 						<div className="flex flex-col gap-[7px]">
 							<label htmlFor="invite-role" className={labelClass}>
-								Role
+								{t("role")}
 							</label>
 							<Select<Role>
 								id="invite-role"
 								value={role}
-								options={ROLE_OPTIONS}
+								options={ROLES.map((value) => ({ value, label: tu("roles.label", { role: value }) }))}
 								onChange={setRole}
 							/>
 						</div>
@@ -219,15 +218,18 @@ export default function InviteDialog({
 						{/* Team */}
 						<div className="flex flex-col gap-[7px]">
 							<label htmlFor="invite-team" className={labelClass}>
-								Team{" "}
-								<span className="font-normal text-meta">(Optional)</span>
+								{t.rich("team", {
+									optional: (chunks) => (
+										<span className="font-normal text-meta">{chunks}</span>
+									),
+								})}
 							</label>
 							<Select
 								id="invite-team"
 								value={teamId}
 								options={[
-									{ value: "", label: "No team" },
-									...teams.map((t) => ({ value: t.id, label: t.name })),
+									{ value: "", label: t("noTeam") },
+									...teams.map((team) => ({ value: team.id, label: team.name })),
 								]}
 								onChange={setTeamId}
 							/>
@@ -239,13 +241,13 @@ export default function InviteDialog({
 								disabled={isLoading}
 								onClick={handleClose}
 							>
-								Cancel
+								{tc("cancel")}
 							</DialogButton>
 							<DialogButton
 								type="submit"
 								disabled={isLoading || !email.trim() || !selectedWorkspaceId}
 							>
-								{isLoading ? "Creating…" : "Create invite"}
+								{isLoading ? tc("creating") : t("create")}
 							</DialogButton>
 						</DialogFooter>
 					</form>

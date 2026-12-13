@@ -1,0 +1,55 @@
+{
+	"metaTitle": "공유된 대화",
+	"unavailableTitle": "대화를 사용할 수 없음",
+	"unavailableDescription": "이 링크가 올바르지 않거나 게시가 삭제됐어요.",
+	"published": "{date}에 게시됨",
+	"memoriesOn": "메모리 켜짐",
+	"memoriesOff": "메모리 꺼짐",
+	"activitySummary": "메시지 {messages, plural, other {#개}}, 도구 호출 {tools, plural, other {#회}}",
+	"messageCount": "메시지 {count, plural, other {#개}}",
+	"callCount": "/ 호출 {count, plural, other {#회}}",
+	"readOnly": "읽기 전용",
+	"reasoning": "추론",
+	"promptSent": "프롬프트 전송: {date}",
+	"responseTime": "응답 시간: {duration}",
+	"codeExecution": "코드 실행",
+	"webSearch": "웹 검색",
+	"imageUnavailable": "이 공유 이미지를 사용할 수 없어요.",
+	"downloadFile": "{filename} 다운로드",
+	"fileSizeUnavailable": "{size} / 사용할 수 없음",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "완료됨",
+		"failed": "실패",
+		"incomplete": "미완료",
+		"truncated": "미리보기를 표시하고 있어요. 원래 결과는 {count, plural, other {#자}}예요."
+	},
+	"activity": {
+		"title": "대화 활동",
+		"yourMessages": "내 메시지",
+		"assistantMessages": "어시스턴트 메시지",
+		"completedToolCalls": "완료된 도구 호출",
+		"failedToolCalls": "실패한 도구 호출",
+		"incompleteToolCalls": "미완료 도구 호출",
+		"explanation": "도구 호출은 MCP 서버나 샌드박스에 요청한 작업 하나를 뜻해요."
+	},
+	"cost": {
+		"unavailable": "비용 정보 없음",
+		"details": "비용 세부 정보",
+		"modelCalls": "모델 호출",
+		"tokens": "토큰",
+		"cost": "비용",
+		"total": "합계",
+		"knownSubtotal": "확인된 소계",
+		"input": "입력",
+		"cachedInput": "캐시된 입력",
+		"cacheWrite": "캐시 쓰기",
+		"output": "출력",
+		"incompleteSubtotal": "모델 호출 {total, plural, other {#회}} 중 {unpriced}회는 가격이나 사용량 정보가 없어요. 이 소계는 가격이 있는 호출만 포함해요.",
+		"incompleteTotal": "모델 호출 {total, plural, other {#회}} 중 {unpriced}회는 보관된 가격이나 사용량 정보가 없어요."
+	}
+}

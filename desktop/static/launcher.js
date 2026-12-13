@@ -3,17 +3,39 @@
 const desktop = window.harnesstDesktop;
 
 const LOCAL_STEPS = [
-	["database", "Starting the database"],
-	["server", "Starting the server"],
-	["interface", "Starting the interface"],
-	["session", "Opening your workspace"],
+	["database", "start.database"],
+	["server", "start.server"],
+	["interface", "start.interface"],
+	["session", "start.session"],
 ];
 
 const UPDATE_STEPS = [
-	["server", "Stopping the server"],
-	["database", "Stopping the database"],
-	["install", "Installing the update"],
+	["server", "update.server"],
+	["database", "update.database"],
+	["install", "update.install"],
 ];
+
+let messages = {};
+let current = null;
+
+function t(key, params = {}) {
+	return (messages[key] ?? key).replace(/\{(\w+)\}/g, (match, name) => String(params[name] ?? match));
+}
+
+function applyLocale(locale) {
+	messages = locale.messages;
+	document.documentElement.lang = locale.language;
+	document.documentElement.dir = locale.direction;
+	for (const element of document.querySelectorAll("[data-i18n]")) {
+		element.textContent = t(element.dataset.i18n);
+	}
+	for (const element of document.querySelectorAll("[data-i18n-label]")) {
+		element.setAttribute("aria-label", t(element.dataset.i18nLabel));
+	}
+	syncMode();
+	// The choose view keeps what the user entered; the others are redrawn in the new language.
+	if (current && current.view !== "choose") render(current);
+}
 
 const views = {
 	choose: document.getElementById("choose"),
@@ -45,7 +67,7 @@ function setMode(mode) {
 function syncMode() {
 	const remote = selectedMode() === "remote";
 	document.getElementById("server").hidden = !remote;
-	submitButton.textContent = remote ? "Connect" : "Run locally";
+	submitButton.textContent = t(remote ? "connect" : "runLocally");
 }
 
 function setRemoteError(message) {
@@ -87,17 +109,16 @@ function renderSteps(steps, current) {
 		item.classList.toggle("active", position === index);
 		item.classList.toggle("done", position < index);
 	});
-	setStepLabel(steps[index]?.[1] ?? "");
+	setStepLabel(index >= 0 ? t(steps[index][1]) : "");
 }
 
 function updateHint(update) {
 	if (!update) return "";
-	return update.installed
-		? `Updated to Harnesst ${update.version}.`
-		: `Harnesst ${update.version} could not be installed. It will be offered again.`;
+	return t(update.installed ? "updated" : "updateFailed", { version: update.version });
 }
 
 function render(state) {
+	current = state;
 	if (state.view === "choose") {
 		show("choose");
 		if (state.serverUrl && !serverInput.value) serverInput.value = state.serverUrl;
@@ -110,28 +131,21 @@ function render(state) {
 	if (state.view === "starting") {
 		show("starting");
 		const remote = state.step === "remote";
-		document.getElementById("starting-title").textContent = remote
-			? "Connecting to your server"
-			: "Starting Harnesst";
+		document.getElementById("starting-title").textContent = t(remote ? "connecting" : "starting");
 		document.getElementById("steps").hidden = remote;
 		document.getElementById("starting-hint").textContent =
-			updateHint(state.update) ||
-			(!remote && state.firstLaunch
-				? "The first launch prepares the database and can take a minute."
-				: "");
+			updateHint(state.update) || (!remote && state.firstLaunch ? t("firstLaunch") : "");
 		if (remote) setStepLabel(state.serverUrl ?? "");
 		else renderSteps(LOCAL_STEPS, state.step);
 		return;
 	}
 	if (state.view === "updating") {
 		show("starting");
-		document.getElementById("starting-title").textContent = `Updating to Harnesst ${state.version}`;
+		document.getElementById("starting-title").textContent = t("updating", { version: state.version });
 		document.getElementById("steps").hidden = !state.local;
-		document.getElementById("starting-hint").textContent = state.reopens
-			? "Harnesst closes, installs the update and reopens by itself in a minute or two."
-			: "The update is still being installed. Open Harnesst again in a few minutes.";
+		document.getElementById("starting-hint").textContent = t(state.reopens ? "updateReopens" : "updatePending");
 		if (state.local) renderSteps(UPDATE_STEPS, state.step);
-		else setStepLabel(UPDATE_STEPS[2][1]);
+		else setStepLabel(t(UPDATE_STEPS[2][1]));
 		return;
 	}
 	show("failed");
@@ -155,7 +169,7 @@ form.addEventListener("submit", (event) => {
 		return;
 	}
 	if (!serverInput.value.trim()) {
-		setRemoteError("Enter the address of your Harnesst server.");
+		setRemoteError(t("serverRequired"));
 		serverInput.focus();
 		return;
 	}
@@ -234,6 +248,9 @@ document.getElementById("waves").append(
 	),
 );
 
-syncMode();
-desktop.onState(render);
-void desktop.getState().then(render);
+desktop.onLocale(applyLocale);
+void desktop.getLocale().then((locale) => {
+	applyLocale(locale);
+	desktop.onState(render);
+	void desktop.getState().then(render);
+});

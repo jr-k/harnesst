@@ -1,0 +1,13 @@
+{
+	"appDescription": "Plataforma para crear asistentes impulsados por IA",
+	"manifestDescription": "Crea y usa asistentes de IA basados en MCP.",
+	"resourceInUse": {
+		"title": "{resource} en uso por agentes",
+		"description": "{count, plural, one {Este agente todavía usa} other {Estos # agentes todavía usan}} «{name}».",
+		"detachNote": "«{name}» se desvinculará automáticamente. {count, plural, one {El agente afectado perderá} other {Los agentes afectados perderán}} {consequence}. Las conversaciones no se ven afectadas.",
+		"acknowledgeLabel": "Confirmar desvinculación y eliminación",
+		"acknowledge": "Entiendo que <strong>{name}</strong> se quitará de {count, plural, one {# agente} other {# agentes}} y se eliminará de forma permanente.",
+		"confirm": "Desvincular de {count, plural, one {# agente} other {# agentes}} y eliminar",
+		"deleteFailed": "No se pudo eliminar «{name}». Inténtalo de nuevo."
+	}
+}

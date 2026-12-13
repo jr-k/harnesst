@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { Check, CreditCard, KeyRound, Loader2, type LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ModelSubscriptions } from "@/app/(protected)/settings/model-subscriptions";
 import {
 	SettingsGroup,
@@ -21,22 +22,24 @@ import type { ModelSubscription } from "@/types/models";
 
 type Billing = "key" | "subscription";
 
-const BILLING_OPTIONS: {
+type BillingOption = {
 	key: Billing;
-	label: string;
-	description: string;
+	labelKey: "apiKey" | "subscription";
+	descriptionKey: "apiKeyDescription" | "subscriptionDescription";
 	icon: LucideIcon;
-}[] = [
+};
+
+const BILLING_OPTIONS: BillingOption[] = [
 	{
 		key: "key",
-		label: "API key",
-		description: "Pay a provider per token, or point to an Ollama endpoint.",
+		labelKey: "apiKey",
+		descriptionKey: "apiKeyDescription",
 		icon: KeyRound,
 	},
 	{
 		key: "subscription",
-		label: "Subscription",
-		description: "Sign in with your own Claude or ChatGPT plan.",
+		labelKey: "subscription",
+		descriptionKey: "subscriptionDescription",
 		icon: CreditCard,
 	},
 ];
@@ -69,10 +72,11 @@ function ModelSetup({
 	onForbidden,
 }: {
 	billing: Billing;
-	billingOptions: typeof BILLING_OPTIONS;
+	billingOptions: BillingOption[];
 	onBillingChange: (billing: Billing) => void;
 	onForbidden: () => void;
 }) {
+	const t = useTranslations("onboarding.models");
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	const [, setProvider] = useQueryParamState("provider");
 	const [reloadKey, setReloadKey] = useState(0);
@@ -95,9 +99,9 @@ function ModelSetup({
 	return (
 		<>
 			{billingOptions.length > 1 && (
-				<SettingsSection title="How you pay" bare className="mb-6">
+				<SettingsSection title={t("howYouPay")} bare className="mb-6">
 					<SettingsGroup>
-						<div role="radiogroup" aria-label="How models are paid">
+						<div role="radiogroup" aria-label={t("howPaidAria")}>
 							{billingOptions.map((option) => {
 								const Icon = option.icon;
 								const active = billing === option.key;
@@ -122,10 +126,10 @@ function ModelSetup({
 										</SettingsIconTile>
 										<span className="min-w-0 flex-1">
 											<span className="block text-[13.5px] font-medium text-foreground">
-												{option.label}
+												{t(`billing.${option.labelKey}`)}
 											</span>
 											<span className="mt-0.5 block text-[12.5px] leading-[1.45] text-subtle dark:text-panel-body">
-												{option.description}
+												{t(`billing.${option.descriptionKey}`)}
 											</span>
 										</span>
 										<span
@@ -149,11 +153,11 @@ function ModelSetup({
 
 			{billing === "subscription" && (
 				<SettingsSection
-					title="Your plan"
+					title={t("yourPlan")}
 					description={
 						isDesktop
-							? "Its models are enabled for you right away, and you can fine-tune them below."
-							: "It runs your own conversations and triggers, and its models are enabled right away. Other members use the workspace API key or connect their own plan from their profile."
+							? t("planDescriptionDesktop")
+							: t("planDescription")
 					}
 					bare
 					className="mb-6"
@@ -166,7 +170,7 @@ function ModelSetup({
 					{enabling && (
 						<p className="mt-3 flex items-center gap-2 text-[12px] text-subtle dark:text-panel-body">
 							<Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-							Enabling the models of your plan…
+							{t("enablingModels")}
 						</p>
 					)}
 				</SettingsSection>
@@ -185,6 +189,8 @@ function ModelSetup({
 }
 
 export default function ModelOnboardingPage() {
+	const t = useTranslations("onboarding.models");
+	const tc = useTranslations("common");
 	const [isContinuing, setIsContinuing] = useState(false);
 	const [chosenBilling, setBilling] = useState<Billing>("key");
 	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
@@ -205,29 +211,21 @@ export default function ModelOnboardingPage() {
 		<SupervisionPageFrame>
 			<AuthShell
 				wide
-				title="Connect an LLM"
-				description="Choose how you pay, connect a provider, then pick the models your workspace can use. Credentials are encrypted before they are stored."
+				title={t("title")}
+				description={t("description")}
 				footer={
-					billing === "key" ? (
-						<>
-							You can add or replace keys later in{" "}
-							<span className="font-semibold text-foreground">Settings → Models</span>
-						</>
-					) : (
-						<>
-							You can manage your subscriptions later in{" "}
-							<span className="font-semibold text-foreground">
-								Profile → Connected accounts
-							</span>
-						</>
-					)
+					t.rich(billing === "key" ? "footerKeys" : "footerSubscriptions", {
+						strong: (chunks) => (
+							<span className="font-semibold text-foreground">{chunks}</span>
+						),
+					})
 				}
 			>
 				<Suspense
 					fallback={
 						<div className="flex items-center justify-center gap-2 px-4 py-12 text-[14px] font-medium text-faint dark:text-muted-foreground">
 							<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-							<span>Loading…</span>
+							<span>{tc("loading")}</span>
 						</div>
 					}
 				>
@@ -244,12 +242,12 @@ export default function ModelOnboardingPage() {
 					disabled={isContinuing}
 					aria-busy={isContinuing}
 					onClick={continueToAgents}
-					className="mt-2 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-foreground text-center text-[14px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
+					className="mt-2 flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-foreground text-center text-[14px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60"
 				>
 					{isContinuing && (
 						<Loader2 className="size-4 animate-spin" aria-hidden="true" />
 					)}
-					{isContinuing ? "Opening agents…" : "Continue to agents"}
+					{isContinuing ? t("openingAgents") : t("continueToAgents")}
 				</button>
 			</AuthShell>
 		</SupervisionPageFrame>

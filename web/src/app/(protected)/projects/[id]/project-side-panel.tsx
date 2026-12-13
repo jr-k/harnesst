@@ -11,6 +11,7 @@ import {
 	Search,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
@@ -25,10 +26,10 @@ export type ProjectPanelView = "context" | "instructions";
 
 const VIEWS: Record<
 	ProjectPanelView,
-	{ title: string; icon: LucideIcon; tab: string }
+	{ icon: LucideIcon; tab: string }
 > = {
-	context: { title: "Context", icon: Files, tab: "context" },
-	instructions: { title: "Instructions", icon: ScrollText, tab: "prompt" },
+	context: { icon: Files, tab: "context" },
+	instructions: { icon: ScrollText, tab: "prompt" },
 };
 
 const noop = () => undefined;
@@ -36,6 +37,7 @@ const noop = () => undefined;
 function useProjectDetail(projectId: string) {
 	const detail = useProjectsStore((state) => state.detailsById[projectId]);
 	const fetchDetail = useProjectsStore((state) => state.fetchProjectDetail);
+	const t = useTranslations("projects.sidePanel");
 	const [error, setError] = useState<string | null>(null);
 	useEffect(() => {
 		let cancelled = false;
@@ -45,13 +47,13 @@ function useProjectDetail(projectId: string) {
 			})
 			.catch((cause: unknown) => {
 				if (!cancelled) {
-					setError(getApiErrorMessage(cause, "This project could not be loaded."));
+					setError(getApiErrorMessage(cause, t("loadFailed")));
 				}
 			});
 		return () => {
 			cancelled = true;
 		};
-	}, [fetchDetail, projectId]);
+	}, [fetchDetail, projectId, t]);
 	return { detail, error };
 }
 
@@ -62,6 +64,7 @@ function ContextBrowser({
 	detail: ProjectDetail;
 	onOpenFile: (fileId: string) => void;
 }) {
+	const t = useTranslations("projects.sidePanel");
 	const [query, setQuery] = useState("");
 	const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
 	const needle = query.trim().toLocaleLowerCase();
@@ -78,7 +81,7 @@ function ContextBrowser({
 	if (detail.contextFiles.length === 0 && detail.contextFolders.length === 0) {
 		return (
 			<p className="p-6 text-center text-[12.5px] text-meta">
-				This project has no context files yet.
+				{t("noFiles")}
 			</p>
 		);
 	}
@@ -92,8 +95,8 @@ function ContextBrowser({
 						onChange={(event) => {
 							setQuery(event.target.value);
 						}}
-						placeholder="Search files"
-						aria-label="Search context files"
+						placeholder={t("searchPlaceholder")}
+						aria-label={t("searchLabel")}
 						className="min-w-0 flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-meta"
 					/>
 				</label>
@@ -101,7 +104,7 @@ function ContextBrowser({
 			<div className="min-h-0 flex-1 overflow-y-auto p-2">
 				{empty ? (
 					<p className="p-4 text-center text-[12.5px] text-meta">
-						No file matches this search.
+						{t("noMatch")}
 					</p>
 				) : (
 					<ContextTreeView
@@ -143,25 +146,28 @@ export function ProjectSidePanel({
 	onClose: () => void;
 }) {
 	const { detail, error } = useProjectDetail(projectId);
+	const t = useTranslations("projects.sidePanel");
+	const tc = useTranslations("common");
 	const confirm = useConfirmDialog();
 	const [dirty, setDirty] = useState(false);
 	useUnsavedChangesWarning(view === "instructions" && dirty);
-	const { title, icon: Icon, tab } = VIEWS[view];
+	const { icon: Icon, tab } = VIEWS[view];
+	const title = view === "context" ? t("contextTitle") : t("instructionsTitle");
 	const files = detail?.contextFiles.length ?? 0;
 	const meta = !detail
 		? error
-			? "Unavailable"
-			: "Loading"
+			? t("unavailable")
+			: t("loading")
 		: view === "context"
-			? `${detail.name} / ${files} file${files === 1 ? "" : "s"}`
+			? t("contextMeta", { name: detail.name, count: files })
 			: detail.name;
 
 	const close = async () => {
 		if (view === "instructions" && dirty) {
 			const discard = await confirm({
-				title: "Discard your changes?",
-				description: "The project instructions have unsaved changes.",
-				confirmLabel: "Discard",
+				title: t("discardConfirm.title"),
+				description: t("discardConfirm.description"),
+				confirmLabel: t("discardConfirm.confirm"),
 				destructive: true,
 			});
 			if (!discard) return;
@@ -180,14 +186,14 @@ export function ProjectSidePanel({
 				</div>
 				<Link
 					href={`/projects/${projectId}?tab=${tab}`}
-					className="flex h-8 flex-none cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-[12px] font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.04]"
+					className="flex h-8 flex-none cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-card px-2.5 text-[12px] font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.04]"
 				>
 					<ArrowUpRight className="size-3.5" />
-					Open in project
+					{t("openInProject")}
 				</Link>
 				<button
 					type="button"
-					aria-label="Close"
+					aria-label={tc("close")}
 					onClick={() => {
 						void close();
 					}}

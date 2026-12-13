@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Delad konversation",
+	"unavailableTitle": "Konversationen är inte tillgänglig",
+	"unavailableDescription": "Länken är ogiltig eller så har publiceringen tagits bort.",
+	"published": "Publicerad {date}",
+	"memoriesOn": "Minnen på",
+	"memoriesOff": "Minnen av",
+	"activitySummary": "{messages, plural, one {# meddelande} other {# meddelanden}} och {tools, plural, one {# verktygsanrop} other {# verktygsanrop}}",
+	"messageCount": "{count, plural, one {# meddelande} other {# meddelanden}}",
+	"callCount": "/ {count, plural, one {# anrop} other {# anrop}}",
+	"readOnly": "Skrivskyddad",
+	"reasoning": "Resonemang",
+	"promptSent": "Prompt skickad: {date}",
+	"responseTime": "Svarstid: {duration}",
+	"codeExecution": "Kodkörning",
+	"webSearch": "Webbsökning",
+	"imageUnavailable": "Den här delade bilden är inte tillgänglig.",
+	"downloadFile": "Ladda ned {filename}",
+	"fileSizeUnavailable": "{size} / Inte tillgänglig",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Slutfört",
+		"failed": "Misslyckades",
+		"incomplete": "Ofullständigt",
+		"truncated": "Visar en förhandsgranskning. Det ursprungliga resultatet innehåller {count, plural, one {# tecken} other {# tecken}}."
+	},
+	"activity": {
+		"title": "Aktivitet i konversationen",
+		"yourMessages": "Dina meddelanden",
+		"assistantMessages": "Assistentens meddelanden",
+		"completedToolCalls": "Slutförda verktygsanrop",
+		"failedToolCalls": "Misslyckade verktygsanrop",
+		"incompleteToolCalls": "Ofullständiga verktygsanrop",
+		"explanation": "Ett verktygsanrop är en åtgärd som begärs från en MCP-server eller sandlådan."
+	},
+	"cost": {
+		"unavailable": "Kostnad inte tillgänglig",
+		"details": "Kostnadsinformation",
+		"modelCalls": "Modellanrop",
+		"tokens": "Tokens",
+		"cost": "Kostnad",
+		"total": "Totalt",
+		"knownSubtotal": "Känd delsumma",
+		"input": "Indata",
+		"cachedInput": "Cachelagrad indata",
+		"cacheWrite": "Cacheskrivning",
+		"output": "Utdata",
+		"incompleteSubtotal": "{unpriced} av {total, plural, one {# modellanrop} other {# modellanrop}} saknar pris eller användning. Den här delsumman omfattar endast anrop med pris.",
+		"incompleteTotal": "{unpriced} av {total, plural, one {# modellanrop} other {# modellanrop}} saknar sparat pris eller användning."
+	}
+}

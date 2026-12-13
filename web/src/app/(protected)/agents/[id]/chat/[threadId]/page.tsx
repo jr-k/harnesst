@@ -27,6 +27,7 @@ import {
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { useAgentReadiness } from "@/hooks/use-agent-readiness";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
@@ -89,6 +90,9 @@ const EMPTY_RESOURCE_SETTINGS: ThreadResourceSettings = {
  * what is visual — the banners, the composer and the header sync.
  */
 const ChatPage = () => {
+  const t = useTranslations("chat.thread");
+  const tReadiness = useTranslations("chat.readiness");
+  const tc = useTranslations("common");
   const params = useParams();
   const agentId = params.id as string;
   const threadId = params.threadId as string;
@@ -502,10 +506,7 @@ const ChatPage = () => {
     } catch (error) {
       setResourceSettingsOverride({ threadId, settings: previous });
       toast.error(
-        getApiErrorMessage(
-          error,
-          "Conversation resources could not be updated.",
-        ),
+        getApiErrorMessage(error, t("errors.resourcesUpdate")),
       );
     } finally {
       setResourceSettingsSaving(false);
@@ -520,11 +521,11 @@ const ChatPage = () => {
   const placementTarget = useMemo(
     () => ({
       id: threadId,
-      title: thread?.firstMessageContent?.trim() || "this conversation",
+      title: thread?.firstMessageContent?.trim() || t("thisConversation"),
       projectId,
       folderId,
     }),
-    [folderId, projectId, thread?.firstMessageContent, threadId],
+    [folderId, projectId, t, thread?.firstMessageContent, threadId],
   );
   const renameTarget = useMemo(
     () =>
@@ -556,10 +557,7 @@ const ChatPage = () => {
     } catch (error) {
       setMemoryOverride({ threadId, enabled: previous });
       toast.error(
-        getApiErrorMessage(
-          error,
-          "Conversation memories could not be updated.",
-        ),
+        getApiErrorMessage(error, t("errors.memoriesUpdate")),
       );
     } finally {
       setMemorySaving(false);
@@ -582,9 +580,7 @@ const ChatPage = () => {
       toast.error(
         getApiErrorMessage(
           error,
-          `The conversation could not be ${
-            nextCompleted ? "completed" : "reopened"
-          }.`,
+          nextCompleted ? t("errors.complete") : t("errors.reopen"),
         ),
       );
     } finally {
@@ -610,7 +606,7 @@ const ChatPage = () => {
       manuallyUnreadOnPage.current = previousManualState;
       setReadOverride(null);
       toast.error(
-        getApiErrorMessage(error, "The read state could not be updated."),
+        getApiErrorMessage(error, t("errors.readState")),
       );
     } finally {
       setReadSaving(false);
@@ -655,10 +651,9 @@ const ChatPage = () => {
   const resourceWarning =
     meta.sandboxUnavailable ??
     (agentStatus === "sandbox_unavailable"
-      ? (agentStatusDetail ??
-        "This agent's sandbox is not available right now.")
+      ? (agentStatusDetail ?? tReadiness("sandboxUnavailable"))
       : agentStatus === "not_configured"
-        ? "Some MCP tools are not configured."
+        ? tReadiness("toolsNotConfigured")
         : agentStatus === "disconnected" &&
             disconnectedMcpServers.length === 0
           ? agentStatusDetail
@@ -708,21 +703,20 @@ const ChatPage = () => {
     promptQueue.items.length > 0;
   const completionTooltip =
     meta.viewerRole !== null
-      ? "Only the conversation owner can change completion"
+      ? t("completion.ownerOnly")
       : completionActionDisabled
-        ? "Wait for active and queued prompts to finish"
+        ? t("completion.waitForPrompts")
         : completed
-          ? "Reopen conversation"
-          : "Mark conversation as completed";
+          ? t("completion.reopenConversation")
+          : t("completion.markCompleted");
 
   // The owner, or a workspace admin reading someone else's conversation.
   const canDelete = canDeleteThreads && meta.viewerRole !== "viewer";
   const deleteConversation = async () => {
     const accepted = await confirm({
-      title: "Delete this conversation?",
-      description:
-        "Messages and run history will be removed permanently. This cannot be undone.",
-      confirmLabel: "Delete conversation",
+      title: t("delete.title"),
+      description: t("delete.description"),
+      confirmLabel: t("delete.confirm"),
       destructive: true,
     });
     if (!accepted) return;
@@ -732,7 +726,7 @@ const ChatPage = () => {
     } catch (error) {
       setDeleting(false);
       toast.error(
-        getApiErrorMessage(error, "The conversation could not be deleted."),
+        getApiErrorMessage(error, t("errors.delete")),
       );
       return;
     }
@@ -763,14 +757,16 @@ const ChatPage = () => {
       {meta.status === "ready" && thread && (
         <ChatHeaderLeadingActions>
           <HeaderTip
-            label={completed ? "Reopen" : "Complete"}
+            label={completed ? t("completion.reopen") : t("completion.complete")}
             hint={completionTooltip}
           >
             <span className="inline-flex">
               <button
                 type="button"
                 aria-label={
-                  completed ? "Reopen conversation" : "Complete conversation"
+                  completed
+                    ? t("completion.reopenConversation")
+                    : t("completion.completeConversation")
                 }
                 aria-pressed={completed}
                 disabled={completionActionDisabled || completionSaving}
@@ -791,16 +787,16 @@ const ChatPage = () => {
           </HeaderTip>
           {!completed && (
             <HeaderTip
-              label={isUnread ? "Mark read" : "Mark unread"}
+              label={isUnread ? t("read.markRead") : t("read.markUnread")}
               hint={
                 isUnread
-                  ? "Mark conversation as read"
-                  : "Mark conversation as unread"
+                  ? t("read.markConversationRead")
+                  : t("read.markConversationUnread")
               }
             >
               <button
                 type="button"
-                aria-label={isUnread ? "Mark as read" : "Mark as unread"}
+                aria-label={isUnread ? t("read.markAsRead") : t("read.markAsUnread")}
                 aria-pressed={isUnread}
                 disabled={readSaving}
                 onClick={() => {
@@ -868,7 +864,7 @@ const ChatPage = () => {
           <section>
             <div className="mb-2 px-1">
               <h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-                Conversation state
+                {t("mobile.state")}
               </h2>
             </div>
             <div className="overflow-hidden rounded-[12px] border border-sidebar-border bg-card">
@@ -879,13 +875,21 @@ const ChatPage = () => {
                   ) : (
                     <CircleCheck className="size-[18px] shrink-0 text-sidebar-muted" />
                   )}
-                  {completed ? "Complete" : "In progress"}
+                  {completed ? t("mobile.complete") : t("mobile.inProgress")}
                 </span>
                 <button
                   type="button"
                   aria-pressed={completed}
-                  aria-label={completed ? "Reopen conversation" : "Complete conversation"}
-                  title={completed ? "Reopen conversation" : "Complete conversation"}
+                  aria-label={
+                    completed
+                      ? t("completion.reopenConversation")
+                      : t("completion.completeConversation")
+                  }
+                  title={
+                    completed
+                      ? t("completion.reopenConversation")
+                      : t("completion.completeConversation")
+                  }
                   disabled={completionActionDisabled || completionSaving}
                   onClick={() => {
                     void updateCompletion(!completed);
@@ -923,7 +927,7 @@ const ChatPage = () => {
                       ) : (
                         <MailOpen className="size-4" />
                       )}
-                      Read
+                      {t("mobile.read")}
                     </button>
                     <button
                       type="button"
@@ -943,7 +947,7 @@ const ChatPage = () => {
                       ) : (
                         <Mail className="size-4" />
                       )}
-                      Unread
+                      {t("mobile.unread")}
                     </button>
                   </div>
                 </div>
@@ -957,7 +961,7 @@ const ChatPage = () => {
           {(meta.viewerRole === null || canDelete) && (
             <ChatMobileTitleRow
               title={
-                thread?.firstMessageContent?.trim() || "Untitled conversation"
+                thread?.firstMessageContent?.trim() || t("untitled")
               }
               onRename={
                 meta.viewerRole === null
@@ -983,7 +987,7 @@ const ChatPage = () => {
           <section className="mt-6">
             <div className="mb-2 px-1">
               <h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-                Context
+                {t("mobile.context")}
               </h2>
             </div>
             <div className="rounded-[12px] border border-sidebar-border bg-card px-4 py-4">
@@ -994,7 +998,7 @@ const ChatPage = () => {
                   <Brain className="size-[18px] shrink-0 text-sidebar-active-icon" />
                 )}
                 <span className="min-w-0 flex-1 text-[15px] font-semibold text-sidebar-foreground">
-                  Memories
+                  {t("mobile.memories")}
                 </span>
                 <Switch
                   className="h-6 w-11 [&_[data-slot=switch-thumb]]:size-5 [&[data-state=checked]_[data-slot=switch-thumb]]:translate-x-5"
@@ -1002,8 +1006,8 @@ const ChatPage = () => {
                   disabled={memoryActionDisabled || memorySaving}
                   aria-label={
                     memoriesEnabled
-                      ? "Disable memories for this conversation"
-                      : "Enable memories for this conversation"
+                      ? t("mobile.disableMemories")
+                      : t("mobile.enableMemories")
                   }
                   onCheckedChange={(enabled) => {
                     void updateMemoriesEnabled(enabled);
@@ -1012,14 +1016,14 @@ const ChatPage = () => {
               </div>
               <p className="mt-3 text-[13.5px] leading-5 text-sidebar-muted">
                 {memoriesEnabled
-                  ? "This agent can use your saved context in this conversation."
-                  : "Saved context is not used in this conversation."}
+                  ? t("mobile.memoriesOn")
+                  : t("mobile.memoriesOff")}
               </p>
               <Link
                 href="/settings?tab=profile&section=memories"
                 className="mt-4 flex min-h-11 touch-manipulation items-center justify-between border-t border-sidebar-border pt-3 text-[14px] font-semibold text-sidebar-foreground transition-colors hover:text-sidebar-active-icon"
               >
-                Manage saved memories
+                {t("mobile.manageMemories")}
                 <ChevronRight className="size-4" />
               </Link>
             </div>
@@ -1111,7 +1115,7 @@ const ChatPage = () => {
                       toast.error(
                         getApiErrorMessage(
                           error,
-                          "The original message could not be retried.",
+                          t("errors.retryInitial"),
                         ),
                       );
                     });
@@ -1126,7 +1130,7 @@ const ChatPage = () => {
                       toast.error(
                         getApiErrorMessage(
                           error,
-                          "The message could not be sent.",
+                          t("errors.send"),
                         ),
                       );
                     });
@@ -1153,20 +1157,19 @@ const ChatPage = () => {
                 <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 px-4 py-3">
                   <CircleSlash className="size-5 shrink-0 text-muted-foreground" />
                   <p className="flex-1 text-sm text-muted-foreground">
-                    The model used by this conversation
-                    {thread?.modelId ? ` (${thread.modelId})` : ""} is no longer
-                    available in this workspace. Choose another model below, or
-                    ask a workspace admin to restore it.
+                    {thread?.modelId
+                      ? t("modelUnavailableWithId", { model: thread.modelId })
+                      : t("modelUnavailable")}
                   </p>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="shrink-0 cursor-pointer"
+                    className="shrink-0 cursor-pointer whitespace-nowrap"
                     onClick={() => {
                       void actions.recheckModel();
                     }}
                   >
-                    Check again
+                    {t("checkAgain")}
                   </Button>
                 </div>
               </div>
@@ -1178,7 +1181,7 @@ const ChatPage = () => {
                 <p className="flex-1 text-sm text-destructive">
                   {getApiErrorMessage(
                     openError,
-                    "This conversation could not be loaded.",
+                    t("errors.load"),
                   )}
                 </p>
                 <Button
@@ -1187,7 +1190,7 @@ const ChatPage = () => {
                   className="shrink-0 cursor-pointer"
                   onClick={actions.reopen}
                 >
-                  Retry
+                  {tc("retry")}
                 </Button>
               </div>
             </div>
@@ -1197,8 +1200,8 @@ const ChatPage = () => {
                 <ShieldCheck className="size-5 shrink-0 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
                   {meta.viewerRole === "admin"
-                    ? "Viewing as admin, this conversation belongs to another user and is read-only."
-                    : "This conversation is shared through its project and is read-only."}
+                    ? t("readOnly.admin")
+                    : t("readOnly.project")}
                 </p>
               </div>
             </div>
@@ -1207,9 +1210,7 @@ const ChatPage = () => {
               <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 px-4 py-3">
                 <ArchiveIcon className="size-5 shrink-0 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
-                  The agent linked to this conversation has been archived. This
-                  thread is preserved as read-only so you can still review your
-                  past messages.
+                  {t("readOnly.archived")}
                 </p>
               </div>
             </div>

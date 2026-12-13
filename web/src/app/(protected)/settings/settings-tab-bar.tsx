@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
 	Activity,
 	Bell,
@@ -26,108 +27,140 @@ import {
 import { isDesktop } from "@/lib/desktop";
 import { cn } from "@/lib/utils";
 
+export type TabLabelKey =
+	| "general"
+	| "appearance"
+	| "notifications"
+	| "keyboard"
+	| "computer"
+	| "profile"
+	| "security"
+	| "connectedAccounts"
+	| "memories"
+	| "threads"
+	| "tokens"
+	| "advanced"
+	| "about"
+	| "models"
+	| "sandboxes"
+	| "authentication"
+	| "messaging"
+	| "observability"
+	| "branding";
+
+export type TabShortLabelKey =
+	| "appearance"
+	| "notifications"
+	| "keyboard"
+	| "connectedAccounts"
+	| "tokens"
+	| "authentication"
+	| "observability";
+
+export type TabGroupKey = "account" | "app" | "ai" | "access" | "integrations" | "workspace";
+
 export interface TabDefinition {
 	key: string;
-	label: string;
-	shortLabel?: string;
+	labelKey: TabLabelKey;
+	shortLabelKey?: TabShortLabelKey;
 	icon: LucideIcon;
 	/** Nav group heading; the first group has none. */
-	group?: string;
-	/** Extra words the settings search matches. */
+	groupKey?: TabGroupKey;
+	/** Extra words the settings search matches, besides the translated ones. */
 	keywords?: string;
 }
 
 export const PROFILE_TABS: TabDefinition[] = [
 	{
 		key: "general",
-		label: "General",
+		labelKey: "general",
 		icon: SlidersHorizontal,
 		keywords: "send shortcut enter agent steps reasoning external links onboarding",
 	},
 	{
 		key: "appearance",
-		label: "Appearance",
-		shortLabel: "Theme",
+		labelKey: "appearance",
+		shortLabelKey: "appearance",
 		icon: Palette,
 		keywords: "theme dark light system",
 	},
 	{
 		key: "notifications",
-		label: "Notifications",
-		shortLabel: "Alerts",
+		labelKey: "notifications",
+		shortLabelKey: "notifications",
 		icon: Bell,
 		keywords: "browser push sound response",
 	},
 	{
 		key: "keyboard",
-		label: "Keyboard",
-		shortLabel: "Keys",
+		labelKey: "keyboard",
+		shortLabelKey: "keyboard",
 		icon: Keyboard,
 		keywords: "shortcuts hotkeys",
 	},
 	{
 		key: "computer",
-		label: "Computer",
+		labelKey: "computer",
 		icon: Monitor,
 		keywords: "approval allow deny shell commands files system",
 	},
 	{
 		key: "information",
-		label: "Profile",
+		labelKey: "profile",
 		icon: UserRound,
-		group: "Account",
+		groupKey: "account",
 		keywords: "name email photo avatar activity stats tokens streak",
 	},
 	{
 		key: "security",
-		label: "Security",
+		labelKey: "security",
 		icon: ShieldCheck,
-		group: "Account",
+		groupKey: "account",
 		keywords: "password two-factor 2fa authenticator backup codes",
 	},
 	{
 		key: "connected-accounts",
-		label: "Connected accounts",
-		shortLabel: "Accounts",
+		labelKey: "connectedAccounts",
+		shortLabelKey: "connectedAccounts",
 		icon: Link2,
-		group: "Account",
+		groupKey: "account",
 		keywords: "slack telegram whatsapp chatgpt claude subscription mcp oauth",
 	},
 	{
 		key: "memories",
-		label: "Memories",
+		labelKey: "memories",
 		icon: Brain,
-		group: "Account",
+		groupKey: "account",
 		keywords: "memory",
 	},
 	{
 		key: "threads",
-		label: "Threads",
+		labelKey: "threads",
 		icon: MessagesSquare,
-		group: "Account",
+		groupKey: "account",
 		keywords: "conversations archive",
 	},
 	{
 		key: "tokens",
-		label: "Access tokens",
-		shortLabel: "Tokens",
+		labelKey: "tokens",
+		shortLabelKey: "tokens",
 		icon: KeyRound,
-		group: "Account",
+		groupKey: "account",
 		keywords: "api personal access token pat developer",
 	},
 	{
 		key: "advanced",
-		label: "Advanced",
+		labelKey: "advanced",
 		icon: Wrench,
-		group: "App",
+		groupKey: "app",
 		keywords:
 			"environment variables env step limit recursion timeout duration retention logs debug server",
 	},
 	{
 		key: "about",
-		label: "About",
+		labelKey: "about",
 		icon: Info,
-		group: "App",
+		groupKey: "app",
 		keywords: "version license github",
 	},
 ];
@@ -135,46 +168,46 @@ export const PROFILE_TABS: TabDefinition[] = [
 export const ADMIN_TABS: TabDefinition[] = [
 	{
 		key: "models",
-		label: "Models",
+		labelKey: "models",
 		icon: Cpu,
-		group: "AI",
+		groupKey: "ai",
 		keywords: "llm provider api key openai anthropic ollama default quick",
 	},
 	{
 		key: "sandboxes",
-		label: "Sandboxes",
+		labelKey: "sandboxes",
 		icon: Container,
-		group: "AI",
+		groupKey: "ai",
 		keywords: "code execution daytona opensandbox",
 	},
 	{
 		key: "authentication",
-		label: "Authentication",
-		shortLabel: "Sign-in",
+		labelKey: "authentication",
+		shortLabelKey: "authentication",
 		icon: LockKeyhole,
-		group: "Access",
+		groupKey: "access",
 		keywords: "google oauth 2fa two-factor",
 	},
 	{
 		key: "messaging",
-		label: "Messaging",
+		labelKey: "messaging",
 		icon: MessageCircle,
-		group: "Integrations",
+		groupKey: "integrations",
 		keywords: "slack telegram whatsapp",
 	},
 	{
 		key: "observability",
-		label: "Observability",
-		shortLabel: "Tracing",
+		labelKey: "observability",
+		shortLabelKey: "observability",
 		icon: Activity,
-		group: "Integrations",
+		groupKey: "integrations",
 		keywords: "langfuse traces",
 	},
 	{
 		key: "appearance",
-		label: "Branding",
+		labelKey: "branding",
 		icon: SwatchBook,
-		group: "Workspace",
+		groupKey: "workspace",
 		keywords: "name logo appearance badge",
 	},
 ];
@@ -202,10 +235,10 @@ export function settingsTabBarItems({
 }): SettingsTabBarItem[] {
 	if (tab === "profile") {
 		return PROFILE_TABS.filter(({ key }) => isSettingsTabAvailable(key)).map(
-			({ key, label, shortLabel, icon }) => ({
+			({ key, labelKey, shortLabelKey, icon }) => ({
 				key,
-				label,
-				shortLabel,
+				labelKey,
+				shortLabelKey,
 				icon,
 				href: `/settings?tab=profile&section=${key}`,
 				active: profileSection === key,
@@ -214,10 +247,10 @@ export function settingsTabBarItems({
 	}
 	if (!isAdmin) return [];
 	return ADMIN_TABS.filter(({ key }) => isSettingsTabAvailable(key)).map(
-		({ key, label, shortLabel, icon }) => ({
+		({ key, labelKey, shortLabelKey, icon }) => ({
 			key,
-			label,
-			shortLabel,
+			labelKey,
+			shortLabelKey,
 			icon,
 			href: `/settings?tab=${key}`,
 			active: tab === key,
@@ -227,10 +260,10 @@ export function settingsTabBarItems({
 
 export interface SettingsTabBarItem {
 	key: string;
-	/** Full section name, read by screen readers instead of `shortLabel`. */
-	label: string;
-	/** Compact caption under the icon; defaults to `label`. */
-	shortLabel?: string;
+	/** Full section name, read by screen readers instead of `shortLabelKey`. */
+	labelKey: TabLabelKey;
+	/** Compact caption under the icon; defaults to `labelKey`. */
+	shortLabelKey?: TabShortLabelKey;
 	icon: LucideIcon;
 	href: string;
 	active: boolean;
@@ -250,6 +283,7 @@ export function SettingsTabBar({
 	label: string;
 	items: SettingsTabBarItem[];
 }) {
+	const t = useTranslations("settings.tabs");
 	if (items.length === 0) return null;
 	return (
 		<nav
@@ -258,7 +292,7 @@ export function SettingsTabBar({
 			className="shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
 		>
 			<ul className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-				{items.map(({ key, label: itemLabel, shortLabel, icon: Icon, href, active }) => (
+				{items.map(({ key, labelKey, shortLabelKey, icon: Icon, href, active }) => (
 					<li key={key} className="min-w-[68px] flex-1">
 						<Link
 							href={href}
@@ -295,9 +329,9 @@ export function SettingsTabBar({
 									active ? "font-semibold" : "font-medium",
 								)}
 							>
-								{shortLabel ?? itemLabel}
+								{shortLabelKey ? t(`shortLabels.${shortLabelKey}`) : t(`labels.${labelKey}`)}
 							</span>
-							<span className="sr-only">{itemLabel}</span>
+							<span className="sr-only">{t(`labels.${labelKey}`)}</span>
 						</Link>
 					</li>
 				))}

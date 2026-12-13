@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Activity } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Switch } from "@/components/ui/switch";
 import { isApiError } from "@/lib/api/errors";
 import * as observabilityApi from "@/lib/api/resources/observability";
@@ -20,6 +21,8 @@ interface Props {
 }
 
 export default function WorkspaceObservability({ onForbidden }: Props) {
+	const t = useTranslations("settings.workspaceObservability");
+	const tc = useTranslations("common");
 	const [settings, setSettings] =
 		useState<WorkspaceObservabilitySettings | null>(null);
 	const [enabled, setEnabled] = useState(false);
@@ -69,13 +72,13 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 			setSettings(updated);
 			setPublicKey("");
 			setSecretKey("");
-			setStatus("Observability settings saved.");
+			setStatus(t("status.saved"));
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) onForbidden();
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not save observability settings.",
+					: t("errors.save"),
 			);
 		} finally {
 			setSaving(false);
@@ -96,7 +99,7 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 			});
 			setSettings(updated);
 			setStatus(
-				checked ? "Observability enabled." : "Observability disabled.",
+				checked ? t("status.enabled") : t("status.disabled"),
 			);
 		} catch (error: unknown) {
 			setEnabled(!checked);
@@ -104,7 +107,7 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not update observability settings.",
+					: t("errors.update"),
 			);
 		} finally {
 			setSaving(false);
@@ -119,15 +122,15 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 						<Activity className="size-4" />
 					</SettingsIconTile>
 				}
-				title="Send traces to Langfuse"
+				title={t("sendTraces")}
 				description={
 					settings.isConfigured
-						? `Configured, public key ending in ${settings.publicKeyLast4}`
-						: "Not configured"
+						? t("configured", { last4: settings.publicKeyLast4 ?? "" })
+						: t("notConfigured")
 				}
 				control={
 					<Switch
-						aria-label="Send traces to Langfuse"
+						aria-label={t("sendTraces")}
 						checked={enabled}
 						disabled={saving}
 						onCheckedChange={(checked) => {
@@ -139,7 +142,7 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 			{enabled && (
 				<div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
 					<label className="block sm:col-span-2">
-						<span className={settingsLabelClass}>Base URL</span>
+						<span className={settingsLabelClass}>{t("baseUrl")}</span>
 						<input
 							type="url"
 							value={baseUrl}
@@ -150,31 +153,31 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 						/>
 					</label>
 					<label className="block">
-						<span className={settingsLabelClass}>Public key</span>
+						<span className={settingsLabelClass}>{t("publicKey")}</span>
 						<input
 							type="password"
 							value={publicKey}
 							onChange={(event) => {
 								setPublicKey(event.target.value);
 							}}
-							placeholder={settings.isConfigured ? "Leave blank to keep current" : ""}
+							placeholder={settings.isConfigured ? t("keepCurrent") : ""}
 							className={settingsInputClass}
 						/>
 					</label>
 					<label className="block">
-						<span className={settingsLabelClass}>Secret key</span>
+						<span className={settingsLabelClass}>{t("secretKey")}</span>
 						<input
 							type="password"
 							value={secretKey}
 							onChange={(event) => {
 								setSecretKey(event.target.value);
 							}}
-							placeholder={settings.isConfigured ? "Leave blank to keep current" : ""}
+							placeholder={settings.isConfigured ? t("keepCurrent") : ""}
 							className={settingsInputClass}
 						/>
 					</label>
 					<label className="block">
-						<span className={settingsLabelClass}>Timeout in seconds</span>
+						<span className={settingsLabelClass}>{t("timeout")}</span>
 						<input
 							type="number"
 							min={1}
@@ -202,7 +205,7 @@ export default function WorkspaceObservability({ onForbidden }: Props) {
 							}}
 							className={settingsPrimaryButtonClass}
 						>
-							{saving ? "Saving…" : "Save changes"}
+							{saving ? tc("saving") : tc("saveChanges")}
 						</button>
 					)}
 				</div>

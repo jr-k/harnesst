@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Bildirim durumu kontrol edilemedi.",
+		"disableFailed": "Tarayıcı bildirimleri devre dışı bırakılamadı.",
+		"enableFailed": "Tarayıcı bildirimleri etkinleştirilemedi."
+	},
+	"workspaces": {
+		"loadFailed": "Çalışma alanları yüklenemedi."
+	}
+}

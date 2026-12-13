@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Folder, Plus, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { handleKeyboardListNavigation } from "@/lib/keyboard-list-navigation";
 import { normalizeGroup } from "@/lib/groups";
 import { compareLabels } from "@/lib/sort-labels";
@@ -14,6 +15,7 @@ interface GroupPickerProps {
 }
 
 export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
+	const t = useTranslations("ui.groupPicker");
 	const rootRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +75,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 			}}
 		>
 			<label className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-				Group <span className="font-normal text-meta">(Optional)</span>
+				{t("label")} <span className="font-normal text-meta">{t("optional")}</span>
 			</label>
 			<div
 				className={cn(
@@ -106,7 +108,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 								: "text-meta dark:text-panel-dim",
 						)}
 					>
-						{value || "Group name"}
+						{value || t("placeholder")}
 					</span>
 					<ChevronDown
 						className={cn(
@@ -118,7 +120,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 				{value && (
 					<button
 						type="button"
-						aria-label="Clear group"
+						aria-label={t("clear")}
 						onClick={() => {
 							onChange("");
 							setQuery("");
@@ -137,7 +139,7 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 							ref={inputRef}
 							value={query}
 							maxLength={255}
-							placeholder="Search or create group…"
+							placeholder={t("search")}
 							onChange={(event) => {
 								setQuery(event.target.value);
 								setActiveIndex(0);
@@ -222,12 +224,14 @@ export function GroupPicker({ value, groups, onChange }: GroupPickerProps) {
 								)}
 							>
 								<Plus className="size-4 shrink-0" />
-								<span className="truncate">Create “{normalizedQuery}”</span>
+								<span className="truncate">
+									{t("create", { name: normalizedQuery })}
+								</span>
 							</button>
 						)}
 						{filtered.length === 0 && !canCreate && (
 							<p className="px-3 py-4 text-center text-[12px] text-meta">
-								Type a group name
+								{t("empty")}
 							</p>
 						)}
 					</div>

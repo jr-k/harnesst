@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { LoaderCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { Agent } from "@/types/agents";
 import { canConfigureAgent } from "@/types/agents";
 import * as agentsApi from "@/lib/api/resources/agents";
@@ -15,12 +16,7 @@ import { fromAgent } from "@/app/(protected)/agents/lib/agent-form";
 export type TriggerResourceKind = "mcp" | "skills" | "subagents" | "sandbox";
 export type TriggerRightTab = "frequency" | TriggerResourceKind;
 
-const SEARCH_PLACEHOLDERS: Record<TriggerResourceKind, string> = {
-	mcp: "Search MCP servers and tools",
-	skills: "Search skills",
-	subagents: "Search subagents",
-	sandbox: "Search sandboxes",
-};
+type TriggersT = ReturnType<typeof useTranslations<"triggers">>;
 
 export interface TriggerAgentState {
 	agentId: string | null;
@@ -67,13 +63,18 @@ export function useTriggerAgent(agentId: string | null): TriggerAgentState {
 /** One tab per resource type, counted like the agent page's capability tabs. */
 export function triggerResourceTabs(
 	agent: Agent | null,
+	t: TriggersT,
 ): UnderlineTab<TriggerResourceKind>[] {
 	const form = agent ? fromAgent(agent) : null;
 	return [
-		{ key: "mcp", label: "MCP servers", count: form?.mcpServers.length },
-		{ key: "skills", label: "Skills", count: form?.skillIds.length },
-		{ key: "subagents", label: "Subagents", count: form?.subagentIds.length },
-		{ key: "sandbox", label: "Sandbox", count: form?.sandboxes.length },
+		{ key: "mcp", label: t("tabs.mcp"), count: form?.mcpServers.length },
+		{ key: "skills", label: t("tabs.skills"), count: form?.skillIds.length },
+		{
+			key: "subagents",
+			label: t("tabs.subagents"),
+			count: form?.subagentIds.length,
+		},
+		{ key: "sandbox", label: t("tabs.sandbox"), count: form?.sandboxes.length },
 	];
 }
 
@@ -118,6 +119,7 @@ export default function TriggerResources({
 	onDisabledSubagentIdsChange,
 	onDisabledMcpToolsChange,
 }: TriggerResourcesProps) {
+	const t = useTranslations("triggers.resources");
 	const { agentId, agent, isLoading, failed } = agentState;
 	const agentForm = useMemo(() => (agent ? fromAgent(agent) : null), [agent]);
 	const [search, setSearch] = useState<{
@@ -170,10 +172,10 @@ export default function TriggerResources({
 		return (
 			<div className="flex min-h-[280px] flex-col items-center justify-center rounded-xl border border-dashed border-input/80 px-6 text-center">
 				<p className="mt-3 text-[13px] font-semibold text-foreground">
-					Select an agent first
+					{t("noAgentTitle")}
 				</p>
 				<p className="mt-1 max-w-[260px] text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-					Its allowed tools, sandbox, skills and subagents will appear here.
+					{t("noAgentDescription")}
 				</p>
 			</div>
 		);
@@ -183,7 +185,7 @@ export default function TriggerResources({
 		return (
 			<div className="flex min-h-[280px] items-center justify-center gap-2 text-[12.5px] text-meta dark:text-panel-dim">
 				<LoaderCircle className="size-4 animate-spin" />
-				Loading agent resources…
+				{t("loading")}
 			</div>
 		);
 	}
@@ -191,7 +193,7 @@ export default function TriggerResources({
 	if (failed) {
 		return (
 			<div className="rounded-[10px] bg-destructive/10 px-4 py-3 text-[12.5px] font-medium text-destructive">
-				Could not load this agent&apos;s resources.
+				{t("loadError")}
 			</div>
 		);
 	}
@@ -293,7 +295,7 @@ export default function TriggerResources({
 		<>
 			{itemCount > 0 && (
 				<SearchBar
-					placeholder={SEARCH_PLACEHOLDERS[kind]}
+					placeholder={t(`search.${kind}`)}
 					value={query}
 					onChange={(next) => {
 						setSearch({ kind, query: next });

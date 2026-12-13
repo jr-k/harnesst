@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { UsedByList, agentUsedByItem } from "@/components/editor/used-by-list";
 import { ManageAgentsButton } from "@/components/editor/manage-agents-dialog";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
@@ -9,6 +10,7 @@ import type { MCPServer } from "@/types/mcp-servers";
 
 /** The agents the server is bound to, among those the viewer can see. */
 export function MCPServerUsedBy({ server }: { server: MCPServer }) {
+	const t = useTranslations("mcpServers.usedBy");
 	const serverId = server.id;
 	const [loaded, setLoaded] = useState<{
 		serverId: string;
@@ -47,7 +49,7 @@ export function MCPServerUsedBy({ server }: { server: MCPServer }) {
 			className="mt-[30px]"
 			loading={agents === null}
 			items={(agents ?? []).map(agentUsedByItem)}
-			emptyText="Not bound to any agent yet."
+			emptyText={t("empty")}
 			action={
 				agents !== null && (
 					<ManageAgentsButton

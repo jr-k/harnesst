@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "ワークスペース",
+		"triggers": "トリガー",
+		"new": "新規"
+	},
+	"status": {
+		"active": "有効",
+		"paused": "一時停止中"
+	},
+	"actions": {
+		"new": "新しいトリガー",
+		"runNow": "今すぐ実行",
+		"pause": "一時停止",
+		"resume": "再開",
+		"duplicate": "複製"
+	},
+	"tabs": {
+		"frequency": "頻度",
+		"webhook": "Webhook",
+		"mcp": "MCP サーバー",
+		"skills": "スキル",
+		"subagents": "サブエージェント",
+		"sandbox": "サンドボックス"
+	},
+	"options": {
+		"pushNotifications": "プッシュ通知",
+		"runOnce": "1回だけ実行",
+		"autoComplete": "自動的に完了"
+	},
+	"deleteDialog": {
+		"title": "このトリガーを削除しますか？",
+		"description": "設定は完全に削除されます。既存の実行履歴には影響しません。",
+		"confirm": "トリガーを削除"
+	},
+	"errors": {
+		"update": "トリガーを更新できませんでした。",
+		"run": "トリガーを実行できませんでした。",
+		"delete": "トリガーを削除できませんでした。",
+		"updateRetry": "トリガーを更新できませんでした。もう一度お試しください。",
+		"runRetry": "トリガーを実行できませんでした。もう一度お試しください。",
+		"deleteRetry": "トリガーを削除できませんでした。もう一度お試しください。"
+	},
+	"selectTrigger": "{name}を選択",
+	"unknownAgent": "不明なエージェント",
+	"modelUnavailable": "モデルを利用できません",
+	"page": {
+		"title": "トリガー",
+		"intro": "スケジュールや外部の Webhook でエージェントを自動実行します。",
+		"searchPlaceholder": "トリガーを検索…"
+	},
+	"new": {
+		"heading": "どのように開始しますか？",
+		"intro": "エージェントを起動するイベントを選択してください。トリガーの種類は作成後に変更できません。",
+		"schedule": {
+			"title": "スケジュール",
+			"description": "定期的なカレンダーのスケジュールでエージェントを自動実行します。"
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "固有の URL を公開し、POST を受信するたびにエージェントを実行します。"
+		}
+	},
+	"editor": {
+		"create": "トリガーを作成",
+		"saveError": "トリガーを保存できませんでした。",
+		"discard": {
+			"title": "保存していない変更を破棄しますか？",
+			"description": "トリガーの編集内容は失われ、復元できません。",
+			"confirm": "変更を破棄"
+		},
+		"name": {
+			"label": "トリガー名",
+			"placeholder": "このトリガーは何をしますか？"
+		},
+		"project": {
+			"label": "プロジェクト",
+			"placeholder": "プロジェクトを検索",
+			"none": "プロジェクトなし",
+			"inherited": "アクセス権は{project}から継承されます。",
+			"inheritedManage": "アクセス権は{project}から継承されます。ここで変更すると、プロジェクト全体が共有されます。"
+		},
+		"folder": {
+			"label": "フォルダー",
+			"placeholder": "フォルダーを検索",
+			"root": "プロジェクトのルート"
+		},
+		"agent": "エージェント",
+		"pushNotificationsDescription": "実行が完了したとき、失敗したとき、または入力が必要なときに、トリガーのオーナーに通知します。",
+		"runOnceWebhookDescription": "最初の Webhook 呼び出しの後にこのトリガーを一時停止します。1回限りの操作に便利です。実行と履歴は保持され、後から再開できます。",
+		"runOnceScheduleDescription": "起動した時点でこのトリガーを一時停止します。1回限りのリマインダーに便利です。実行と履歴は保持され、後から再開できます。",
+		"autoCompleteDescription": "各実行の会話を、成功した時点で完了にします。失敗した実行や承認待ちの実行は未完了のままです。",
+		"instructions": {
+			"label": "指示",
+			"placeholder": "実行のたびにエージェントに送信するメッセージ…"
+		},
+		"webhook": {
+			"title": "固有の URL が生成されます",
+			"description": "POST のたびに新しい会話が開始されます。エンドポイントはトリガーの作成後にコピーできます。",
+			"overrides": "POST で上書きできる項目（任意）",
+			"fallback": "省略した値には、このトリガーの設定が使われます。"
+		}
+	},
+	"detail": {
+		"starting": "開始中…",
+		"copyError": "Webhook の URL をコピーできませんでした。",
+		"ranOnce": "1回実行済み、現在は一時停止中",
+		"listeningOnce": "POST リクエストを1回待機中",
+		"listening": "POST リクエストを待機中",
+		"webhookDisabled": "Webhook は無効です",
+		"runsOnceAt": "<mono>{when}</mono>に1回実行",
+		"nextRunAt": "次回の実行: <mono>{when}</mono>",
+		"nextRunPending": "次回の実行は未定",
+		"noScheduledRuns": "予定された実行はありません",
+		"modelUnavailable": "このトリガーが使用するモデル（{model}）はこのワークスペースで利用できなくなったため、このトリガーは実行できません。「編集」で別のモデルを選択するか、ワークスペースの管理者に再度有効にするよう依頼してください。",
+		"noModel": "このワークスペースで利用できるモデルがないため、このトリガーは実行できません。ワークスペースの管理者にモデルを有効にするよう依頼してください。",
+		"agent": "エージェント",
+		"settings": "設定",
+		"instructions": "指示",
+		"runHistory": "実行履歴",
+		"runHistoryHint": "過去30日間",
+		"webhook": {
+			"addParam": "リンクに<code>{param}</code>を追加",
+			"waitOn": "このリンクへの呼び出しは実行が終わるまで接続を維持し、エージェントの回答を返します。変わるのはコピーしたリンクだけで、トリガーは変わりません。",
+			"waitOff": "このリンクへの呼び出しはすぐに応答し、実行はバックグラウンドで続きます。変わるのはコピーしたリンクだけで、トリガーは変わりません。",
+			"appendOn": "リクエストで送信された指示は、このトリガーの指示の後に追加されます。変わるのはコピーしたリンクだけで、トリガーは変わりません。",
+			"appendOff": "リクエストで送信された指示は、このトリガーの指示を置き換えます。変わるのはコピーしたリンクだけで、トリガーは変わりません。",
+			"payload": "任意の<code>agent_id</code>、<code>model_id</code>、<code>instructions</code>を含む JSON を送信します。省略したフィールドには、ここに表示されているデフォルト値が使われます。"
+		}
+	},
+	"summary": {
+		"title": "このトリガーの動作",
+		"theAgent": "エージェント",
+		"schedule": "{schedule}、{agent}が新しい会話を開始し、これらの指示を自動で実行します。",
+		"cron": "スケジュール {cron} に従って、{agent}が新しい会話を開始し、これらの指示を自動で実行します。",
+		"webhook": "この Webhook が POST を受信すると、{agent}が新しい会話を開始し、これらのデフォルト値と指定された上書き値を使って実行します。"
+	},
+	"list": {
+		"noProject": "プロジェクトなし",
+		"projectNotVisible": "表示できないプロジェクト",
+		"optionState": "{label}: {enabled, select, true {オン} other {オフ}}",
+		"on": "オン",
+		"off": "オフ",
+		"copyName": "{name}のコピー",
+		"duplicated": "「{name}」として複製し、一時停止しました。",
+		"duplicateError": "トリガーを複製できませんでした。",
+		"selectAllTriggers": "すべてのトリガーを選択",
+		"selectAll": "すべて選択",
+		"columns": {
+			"agent": "エージェント",
+			"project": "プロジェクト",
+			"frequency": "頻度",
+			"nextRun": "次回の実行",
+			"visibility": "公開範囲",
+			"options": "オプション",
+			"usage": "今月"
+		},
+		"onRequest": "リクエスト時",
+		"bulkDelete": {
+			"title": "選択したトリガーを削除しますか？",
+			"description": "設定は完全に削除されます。既存の実行履歴には影響しません。",
+			"failed": "削除に失敗しました。"
+		},
+		"empty": {
+			"title": "トリガーはまだありません",
+			"description": "スケジュールや外部の Webhook からエージェントを実行します。"
+		},
+		"noMatch": "「{search}」に一致するトリガーはありません。",
+		"clearSearch": "検索をクリア",
+		"noScopeMatch": "この公開範囲フィルターに一致するトリガーはありません。",
+		"noActive": "有効なトリガーはありません。",
+		"noPaused": "一時停止中のトリガーはありません。"
+	},
+	"card": {
+		"options": "トリガーのオプション",
+		"runOnceHint": "このトリガーは起動した時点で自動的に一時停止します。",
+		"autoComplete": "自動的に完了",
+		"autoCompleteHint": "各実行の会話は、成功すると完了になります。",
+		"modelUnavailableHint": "このトリガーが使用するモデル（{model}）は利用できなくなったため、実行できません。",
+		"noModelHint": "このワークスペースで利用できるモデルがないため、このトリガーは実行できません。"
+	},
+	"resources": {
+		"noAgentTitle": "まずエージェントを選択してください",
+		"noAgentDescription": "許可されたツール、サンドボックス、スキル、サブエージェントがここに表示されます。",
+		"loading": "エージェントのリソースを読み込み中…",
+		"loadError": "このエージェントのリソースを読み込めませんでした。",
+		"search": {
+			"mcp": "MCP サーバーとツールを検索",
+			"skills": "スキルを検索",
+			"subagents": "サブエージェントを検索",
+			"sandbox": "サンドボックスを検索"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "リンクされたプロジェクト",
+		"group": "グループ",
+		"project": "プロジェクト"
+	},
+	"nextRuns": {
+		"title": "次回の実行",
+		"error": "このスケジュールは計算できません。",
+		"empty": "スケジュールを選ぶと、今後の実行をプレビューできます。"
+	},
+	"runHistory": {
+		"empty": "実行はまだありません。",
+		"running": "実行中",
+		"failed": "失敗"
+	},
+	"timezone": {
+		"searchLabel": "タイムゾーンを検索",
+		"searchPlaceholder": "タイムゾーンを検索…",
+		"empty": "タイムゾーンが見つかりません。"
+	},
+	"defaultModel": {
+		"agent": "エージェントのデフォルト",
+		"workspace": "ワークスペースのデフォルト"
+	},
+	"builder": {
+		"presets": {
+			"daily": "毎日",
+			"weekdays": "平日（月〜金）",
+			"weekly": "週に1回",
+			"biweekly": "2週間ごと",
+			"monthly": "月に1回",
+			"custom": "カスタム…",
+			"raw": "カスタム cron"
+		},
+		"at": "時刻",
+		"openTimePicker": "時刻の選択を開く",
+		"on": "曜日",
+		"onDay": "日付",
+		"repeatEvery": "繰り返しの間隔",
+		"units": {
+			"day": "{count, plural, other {日ごと}}",
+			"week": "{count, plural, other {週間ごと}}",
+			"days": "日ごと",
+			"weeks": "週間ごと"
+		},
+		"onDays": "曜日",
+		"editAsCustom": "カスタムとして編集",
+		"timezone": "タイムゾーン",
+		"summary": "{schedule}、<mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#日}}",
+		"daily": "毎日",
+		"weekdays": "平日",
+		"weekly": "毎週{day}",
+		"biweekly": "2週間ごとの{day}",
+		"monthly": "毎月{day, selectordinal, other {#日}}",
+		"everyNDays": "{count, plural, =1 {毎日} other {#日ごと}}",
+		"weeklyOn": "毎週{days}",
+		"biweeklyOn": "2週間ごとの{days}",
+		"withTime": "{recurrence}、{time}",
+		"atTime": "{recurrence} {time}",
+		"today": "今日 {time}",
+		"tomorrow": "明日 {time}",
+		"dayAtTime": "{day} {time}"
+	}
+}

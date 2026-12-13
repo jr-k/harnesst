@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projektet er ikke tilgængeligt",
+		"description": "Dette projekt er fjernet, hører til et andet arbejdsområde eller deles ikke længere med dig.",
+		"returnToWorkspace": "Tilbage til arbejdsområdet"
+	},
+	"error": {
+		"title": "Projektet kunne ikke indlæses",
+		"description": "Prøv at indlæse det igen. Hvis problemet fortsætter, så gå tilbage til arbejdsområdet.",
+		"returnToWorkspace": "Tilbage til arbejdsområdet"
+	},
+	"panelActions": {
+		"unsavedChanges": "Ikke-gemte ændringer",
+		"discard": "Kassér"
+	},
+	"markdown": {
+		"imageOmitted": "[Billede udeladt]",
+		"preview": "Forhåndsvisning",
+		"edit": "Rediger",
+		"source": "Kilde",
+		"emptyEditable": "{label} Dobbeltklik for at redigere."
+	},
+	"folderDialog": {
+		"saveFailed": "Mappen kunne ikke gemmes.",
+		"moveTitle": "Omdøb eller flyt mappe",
+		"createTitle": "Ny kontekstmappe",
+		"moveDescription": "Dens filer og undermapper følger med. Brug / for at flytte den ind i en anden mappe.",
+		"createDescription": "Brug / til at indlejre mapper, f.eks. specs/backend.",
+		"pathLabel": "Mappesti",
+		"moveSubmit": "Flyt mappe",
+		"createSubmit": "Opret mappe"
+	},
+	"list": {
+		"title": "Projekter",
+		"intro": "Samtaler, triggere og delt kontekst samlet efter projekt. Træk et projekt for at ændre dets placering på din liste og i sidepanelet.",
+		"searchPlaceholder": "Søg i projekter…",
+		"newProject": "Nyt projekt",
+		"createProject": "Opret projekt",
+		"editProject": "Rediger projekt",
+		"deleteProject": "Slet projekt",
+		"deleteFailed": "Projektet kunne ikke slettes.",
+		"deleteConfirm": {
+			"title": "Vil du slette {name}?",
+			"description": "Samtaler og triggere frakobles dette projekt. Det kan ikke fortrydes."
+		},
+		"empty": {
+			"title": "Ingen projekter endnu",
+			"description": "Et projekt samler relaterede samtaler, triggere og kontekstfiler."
+		},
+		"noMatch": "Intet projekt matcher denne søgning.",
+		"counts": "{conversations, plural, one {# samtale} other {# samtaler}}",
+		"countsWithTriggers": "{conversations, plural, one {# samtale} other {# samtaler}} / {triggers, plural, one {# trigger} other {# triggere}}",
+		"visibility": {
+			"personal": "Personlig",
+			"teams": "Teams",
+			"workspace": "Arbejdsområde"
+		},
+		"moreOptions": "Flere valgmuligheder for {name}"
+	},
+	"dnd": {
+		"moveFailed": "Dette element kunne ikke flyttes."
+	},
+	"sidePanel": {
+		"loadFailed": "Dette projekt kunne ikke indlæses.",
+		"noFiles": "Dette projekt har endnu ingen kontekstfiler.",
+		"searchPlaceholder": "Søg i filer",
+		"searchLabel": "Søg i kontekstfiler",
+		"noMatch": "Ingen fil matcher denne søgning.",
+		"contextTitle": "Kontekst",
+		"instructionsTitle": "Instruktioner",
+		"unavailable": "Ikke tilgængelig",
+		"loading": "Indlæser",
+		"contextMeta": "{name} / {count, plural, one {# fil} other {# filer}}",
+		"discardConfirm": {
+			"title": "Vil du kassere dine ændringer?",
+			"description": "Projektets instruktioner har ikke-gemte ændringer.",
+			"confirm": "Kassér"
+		},
+		"openInProject": "Åbn i projekt"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Opgaveliste",
+		"table": "Tabel"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} udført",
+		"rowCount": "{count, plural, one {# række} other {# rækker}}",
+		"loadFailed": "Denne fil kunne ikke indlæses.",
+		"contextFile": "Kontekstfil",
+		"unavailable": "Ikke tilgængelig",
+		"loading": "Indlæser",
+		"openInProject": "Åbn i projekt",
+		"empty": "Denne fil er tom."
+	},
+	"instructions": {
+		"saved": "Systemprompten er gemt.",
+		"conflict": "Projektet er ændret et andet sted. Gennemgå den nyeste version, før du kasserer dit udkast.",
+		"reloadFailed": "Den nyeste version af projektet kunne ikke indlæses.",
+		"saveFailed": "Systemprompten kunne ikke gemmes.",
+		"title": "Projektets instruktioner",
+		"description": "Anvendes på alle samtaler og triggere i dette projekt, oven i hver agents instruktioner.",
+		"changedElsewhere": "Systemprompten er ændret et andet sted. Dit udkast er bevaret.",
+		"discardAndReload": "Kassér udkast og genindlæs",
+		"empty": "Ingen instruktioner endnu.",
+		"placeholder": "Beskriv projektet, dets mål, begrænsninger og arbejdskonventioner.",
+		"stats": "Markdown / {count, plural, one {# tegn} other {# tegn}} /",
+		"saveHint": "Tryk på <key>⌘</key> <key>S</key> for at gemme",
+		"readOnly": "Du har skrivebeskyttet adgang til dette projekt."
+	},
+	"tabs": {
+		"explorer": "Stifinder",
+		"instructions": "Instruktioner",
+		"context": "Kontekst",
+		"unsavedChanges": "Ikke-gemte ændringer"
+	},
+	"dateEditor": {
+		"pickLabel": "Vælg en dato for {label}",
+		"typeLabel": "Skriv en dato for {label}",
+		"placeholder": "ÅÅÅÅ-MM-DD eller DD/MM/ÅÅÅÅ",
+		"invalid": "Dette er ikke en dato.",
+		"previousMonth": "Forrige måned",
+		"nextMonth": "Næste måned",
+		"today": "I dag"
+	},
+	"columnTypes": {
+		"text": "Tekst",
+		"number": "Tal",
+		"percent": "Procent",
+		"date": "Dato",
+		"checkbox": "Afkrydsningsfelt",
+		"url": "Link",
+		"relation": "Relation",
+		"markdownRef": "Markdown-reference",
+		"todoListRef": "Reference til opgaveliste",
+		"todoItemRef": "Reference til opgave"
+	},
+	"tableErrors": {
+		"cellTooLong": "En tabelcelle kan højst indeholde {max, number} tegn",
+		"tooManyLinks": "En referencecelle kan højst linke til {max, number} elementer",
+		"invalidValue": "“{value}” er ikke gyldig i kolonnen “{column}” ({type})",
+		"onlyRelationLinks": "Kun en relationskolonne kan linke til en tabel, ikke “{column}”",
+		"relationNeedsTarget": "Relationskolonnen “{column}” skal have den tabel, den linker til",
+		"columnNameRequired": "En kolonne skal have et navn",
+		"columnNameTooLong": "Et kolonnenavn kan højst indeholde {max, number} tegn",
+		"columnNameTaken": "Der findes allerede en kolonne med navnet “{name}”",
+		"columnNotFound": "Kolonnen “{column}” blev ikke fundet",
+		"rowNotFound": "Rækken “{row}” blev ikke fundet",
+		"tooManyColumns": "En tabel kan højst indeholde {max, number} kolonner",
+		"columnIdTaken": "Kolonne-id’et {id} er allerede i brug",
+		"cannotRetarget": "Kolonnen “{column}” kan ikke linke til den tabel: “{value}” passer ikke",
+		"cannotConvert": "Kolonnen “{column}” kan ikke ændres til typen {type}: “{value}” passer ikke",
+		"tooManyRows": "En tabel kan højst indeholde {max, number} rækker"
+	},
+	"table": {
+		"editCell": "Rediger {column}",
+		"openLinkHint": "{url} (Cmd eller Ctrl + klik for at åbne)",
+		"missingTable": "en manglende tabel",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Vil du slette denne række?} other {Vil du slette # rækker?}}",
+			"description": "Deres celler fjernes fra tabellen."
+		},
+		"deleteRows": "{count, plural, one {Slet række} other {Slet # rækker}}",
+		"deleteColumnConfirm": {
+			"title": "Vil du slette kolonnen {column}?",
+			"description": "{count, plural, one {Dens # udfyldte celle fjernes.} other {Dens # udfyldte celler fjernes.}}"
+		},
+		"deleteColumn": "Slet kolonne",
+		"sortAscending": "Sortér stigende",
+		"sortDescending": "Sortér faldende",
+		"clearSort": "Ryd sortering",
+		"editFilter": "Rediger filter",
+		"filter": "Filtrer",
+		"clearFilter": "Ryd filter",
+		"insertColumnLeft": "Indsæt kolonne til venstre",
+		"insertColumnRight": "Indsæt kolonne til højre",
+		"moveLeft": "Flyt til venstre",
+		"moveRight": "Flyt til højre",
+		"type": "Type",
+		"relationToTable": "Relation til en tabel",
+		"thisTable": "{path} (denne tabel)",
+		"noTables": "Ingen tabel i dette projekt endnu",
+		"deleteAboveConfirm": "{count, plural, one {Vil du slette rækken ovenfor?} other {Vil du slette de # rækker ovenfor?}}",
+		"deleteBelowConfirm": "{count, plural, one {Vil du slette rækken nedenfor?} other {Vil du slette de # rækker nedenfor?}}",
+		"insertRowAbove": "Indsæt række ovenfor",
+		"insertRowBelow": "Indsæt række nedenfor",
+		"moveUp": "Flyt op",
+		"moveDown": "Flyt ned",
+		"deleteRowsAbove": "{count, plural, one {Slet rækken ovenfor} other {Slet # rækker ovenfor}}",
+		"deleteRowsBelow": "{count, plural, one {Slet rækken nedenfor} other {Slet # rækker nedenfor}}",
+		"empty": {
+			"title": "Ingen kolonner endnu",
+			"description": "Tilføj en kolonne, indsæt celler fra et regneark, eller lad agenten udfylde tabellen via projektværktøjerne."
+		},
+		"addColumn": "Tilføj kolonne",
+		"gridLabel": "Tabel",
+		"uncheckAllRows": "Fjern markering fra alle rækker",
+		"checkAllRows": "Markér alle rækker",
+		"columnName": "Kolonnenavn",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relation til {target})",
+		"relationColumnNoTarget": "{column} (relation: vælg tabellen i kolonnemenuen)",
+		"filtered": "Filtreret",
+		"sortedAscendingLabel": "Sorteret stigende efter {column}, sortér faldende",
+		"sortedDescendingLabel": "Sorteret faldende efter {column}, ryd sortering",
+		"sortedAscendingHint": "Sorteret stigende. Klik for at sortere faldende",
+		"sortedDescendingHint": "Sorteret faldende. Klik for at rydde",
+		"columnActions": "Handlinger for kolonnen {column}",
+		"clearFilters": "Ryd filtre",
+		"filterColumn": "Filtrer {column}",
+		"checked": "Markeret",
+		"unchecked": "Ikke markeret",
+		"checkRow": "Markér række {row}",
+		"selectRow": "Vælg række {row}",
+		"rowActions": "Handlinger for række {row}",
+		"newRow": "Ny række",
+		"noRows": "Ingen rækker endnu.",
+		"noMatch": "Ingen række matcher disse filtre.",
+		"checkedRows": "Markerede rækker",
+		"rowsChecked": "{count, plural, one {# række markeret} other {# rækker markeret}}",
+		"uncheck": "Fjern markering"
+	},
+	"relations": {
+		"searchMarkdown": "Søg i Markdown-filer",
+		"searchTodoLists": "Søg i opgavelister",
+		"searchTodoItems": "Søg i opgaver",
+		"searchAll": "Søg i filer, opgaver og rækker",
+		"searchRowsOf": "Søg i rækker i {table}",
+		"searchRows": "Søg i rækker",
+		"loading": "Indlæser",
+		"missing": "Dette element findes ikke længere",
+		"remove": "Fjern {label}",
+		"removeLink": "Fjern link",
+		"linkTo": "Link til {column}",
+		"searchFailed": "Søgningen mislykkedes.",
+		"searching": "Søger",
+		"noMatch": "Intet matcher."
+	},
+	"todos": {
+		"comment": "Kommentar",
+		"commentPlaceholder": "Tilføj en kommentar (Enter for at gemme, Esc for at springe over)",
+		"reorderHint": "Træk for at ændre rækkefølgen. Brug pil op eller pil ned fra dette håndtag.",
+		"reorder": "Flyt {text}",
+		"complete": "Fuldfør {text}",
+		"reopenItem": "Genåbn {text}",
+		"todoText": "Opgavetekst",
+		"edit": "Rediger",
+		"abandoned": "Opgivet",
+		"editComment": "Rediger kommentar",
+		"commentOn": "Kommenter {text}",
+		"addComment": "Tilføj en kommentar",
+		"abandonItem": "Opgiv {text}",
+		"reopen": "Genåbn",
+		"abandonHint": "Opgiv: noteret, men bliver ikke udført",
+		"deleteItem": "Slet {text}",
+		"abandonedAt": "Opgivet {date}",
+		"doneAt": "Udført {date}",
+		"progress": "{done}/{total} udført",
+		"progressWithAbandoned": "{done}/{total} udført / {abandoned} opgivet",
+		"newTodo": "Ny opgave",
+		"newTodoPlaceholder": "Tilføj en opgave, og tryk på Enter",
+		"addTodo": "Tilføj opgave",
+		"nothingLeft": "Intet tilbage at gøre.",
+		"closedSection": "Udført og opgivet",
+		"empty": {
+			"title": "Ingen opgaver endnu",
+			"description": "Tilføj elementer her, eller lad agenten udfylde listen via projektværktøjerne."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Flere valgmuligheder for {name}",
+			"newFile": "Ny fil",
+			"newTodoList": "Ny opgaveliste",
+			"newTable": "Ny tabel",
+			"newSubfolder": "Ny undermappe",
+			"renameOrMove": "Omdøb eller flyt",
+			"changeColor": "Skift farve",
+			"deleteFolder": "Slet mappe",
+			"label": "Kontekstfiler"
+		},
+		"kindFilters": {
+			"all": "Alle filer",
+			"markdown": "Markdown-filer",
+			"todo": "Opgavelister",
+			"table": "Tabeller"
+		},
+		"loadFailed": "Kontekstfilen kunne ikke indlæses.",
+		"discardConfirm": {
+			"title": "Vil du kassere ændringerne i kontekstfilen?",
+			"description": "Dine ikke-gemte ændringer i denne kontekstfil går tabt.",
+			"confirm": "Kassér ændringer",
+			"cancel": "Fortsæt redigering"
+		},
+		"saved": "Kontekstfilen er gemt.",
+		"created": "Kontekstfilen er oprettet.",
+		"saveConflict": "Denne fil er ændret et andet sted. Dit udkast bevares, indtil du vælger, hvad du vil gøre.",
+		"reloadFailed": "Den nyeste version af kontekstfilen kunne ikke indlæses.",
+		"saveFailed": "Kontekstfilen kunne ikke gemmes.",
+		"deleteFileConfirm": {
+			"title": "Vil du slette {path}?",
+			"description": "Denne kontekstfil fjernes permanent."
+		},
+		"deleteFile": "Slet fil",
+		"deleted": "Kontekstfilen er slettet.",
+		"deleteConflict": "Denne fil er ændret et andet sted. Gennemgå den nyeste version, før du sletter den.",
+		"deleteFailed": "Kontekstfilen kunne ikke slettes.",
+		"todoErrors": {
+			"add": "Opgaven kunne ikke tilføjes.",
+			"update": "Opgaven kunne ikke opdateres.",
+			"comment": "Kommentaren kunne ikke gemmes.",
+			"move": "Opgaven kunne ikke flyttes.",
+			"delete": "Opgaven kunne ikke slettes."
+		},
+		"tableUpdateFailed": "Tabellen kunne ikke opdateres.",
+		"deleteFolderConfirm": {
+			"title": "Vil du slette {name}?",
+			"filesAndFolders": "Dette sletter permanent {files, plural, one {# fil} other {# filer}} og {folders, plural, one {# undermappe} other {# undermapper}} i mappen. Det kan ikke fortrydes.",
+			"files": "Dette sletter permanent {files, plural, one {# fil} other {# filer}} i mappen. Det kan ikke fortrydes.",
+			"folders": "Dette sletter permanent {folders, plural, one {# undermappe} other {# undermapper}} i mappen. Det kan ikke fortrydes.",
+			"empty": "Denne tomme mappe fjernes."
+		},
+		"folderDeleted": "{name} er slettet.",
+		"folderDeleteFailed": "Mappen kunne ikke slettes.",
+		"saveBeforeMove": "Gem eller kassér dine ændringer, før du flytter denne fil.",
+		"fileMoveFailed": "Filen kunne ikke flyttes.",
+		"folderMoveFailed": "Mappen kunne ikke flyttes.",
+		"refreshFailed": "Projektets kontekst kunne ikke opdateres.",
+		"collapseAllFolders": "Skjul alle mapper",
+		"expandAllFolders": "Udvid alle mapper",
+		"collapseAll": "Skjul alle",
+		"expandAll": "Udvid alle",
+		"refresh": "Opdater kontekst",
+		"newItem": "Nyt kontekstelement",
+		"newFolder": "Ny mappe",
+		"files": "Filer",
+		"searchPlaceholder": "Søg i filer",
+		"searchLabel": "Søg i kontekstfiler",
+		"clearSearch": "Ryd søgning",
+		"filterByType": "Filtrer efter type: {kind}",
+		"showing": "{kind, select, markdown {Viser Markdown-filer} todo {Viser opgavelister} table {Viser tabeller} other {Viser alle filer}}",
+		"show": "Vis",
+		"noFiles": "Ingen kontekstfiler",
+		"noMatch": "Ingen matchende filer",
+		"clearFilters": "Ryd filtre",
+		"folderColorFailed": "Mappens farve kunne ikke gemmes.",
+		"rowCount": "{count, plural, one {# række} other {# rækker}}",
+		"columnCount": "{count, plural, one {# kolonne} other {# kolonner}}",
+		"revision": "revision {revision}",
+		"resize": "Tilpas størrelsen på kontekstfiler",
+		"remoteChanged": "Denne fil er ændret et andet sted. Dit udkast er bevaret.",
+		"remoteDeleted": "Denne fil er slettet et andet sted. Dit udkast er bevaret.",
+		"discardAndReload": "Kassér udkast og genindlæs",
+		"discardDraft": "Kassér udkast",
+		"keepAsNew": "Behold som ny fil",
+		"pathLabel": "Sti til kontekstfil",
+		"pathPlaceholder": "mappe/kontekst.md",
+		"emptyFile": "Denne fil er tom.",
+		"contentLabel": "Kontekstfilens indhold",
+		"contentPlaceholder": "# Projektkontekst",
+		"emptyTitle": "Ingen kontekst endnu",
+		"selectTitle": "Vælg en kontekstfil",
+		"emptyDescription": "Markdown-filer, opgavelister og tabeller giver agenten varig viden om projektet.",
+		"drawerDescription": "Markdown-filer, opgavelister og tabeller, der deles med agenten.",
+		"contextFile": "Kontekstfil"
+	},
+	"detail": {
+		"untitledConversation": "Samtale uden titel",
+		"identity": {
+			"nameSaveFailed": "Projektets navn kunne ikke gemmes.",
+			"iconSaveFailed": "Projektets ikon kunne ikke gemmes.",
+			"changeEmoji": "Skift projektets emoji",
+			"useFolderIcon": "Brug mappeikon",
+			"name": "Projektnavn",
+			"saving": "Gemmer projektets identitet"
+		},
+		"description": {
+			"saveFailed": "Projektets beskrivelse kunne ikke gemmes.",
+			"fallback": "Mapper, samtaler og triggere på øverste niveau i dette projekt",
+			"label": "Projektbeskrivelse",
+			"placeholder": "Tilføj en projektbeskrivelse",
+			"saving": "Gemmer projektets beskrivelse"
+		},
+		"view": {
+			"directory": "Mappevisning",
+			"split": "Opdelt trævisning"
+		},
+		"moreOptions": "Flere valgmuligheder for {name}",
+		"menu": {
+			"newFolder": "Ny mappe",
+			"renameOrMove": "Omdøb eller flyt",
+			"changeColor": "Skift farve",
+			"emptyFolder": "Tøm mappe",
+			"deleteFolder": "Slet mappe",
+			"markRead": "Markér som læst",
+			"markUnread": "Markér som ulæst",
+			"markComplete": "Markér som fuldført",
+			"reopen": "Genåbn",
+			"moveConversation": "Flyt eller frakobl samtale",
+			"rename": "Omdøb",
+			"deleteConversation": "Slet samtale",
+			"moveTrigger": "Flyt eller frakobl trigger"
+		},
+		"select": "Vælg {title}",
+		"triggerActive": "Aktiv",
+		"triggerPaused": "Sat på pause",
+		"collapse": "Skjul {name}",
+		"expand": "Udvid {name}",
+		"treeLabel": "Projektets indhold",
+		"noAgent": "Opret en agent, eller anmod om adgang til en, først.",
+		"deleteFolderConfirm": {
+			"title": "Vil du slette {name}?",
+			"description": "Mappens samtaler, triggere og undermapper flyttes ét niveau op."
+		},
+		"folderDeleteFailed": "Mappen kunne ikke slettes.",
+		"counts": {
+			"conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+			"triggers": "{count, plural, one {# trigger} other {# triggere}}",
+			"folders": "{count, plural, one {# mappe} other {# mapper}}"
+		},
+		"alreadyEmpty": "{name} er allerede tom.",
+		"emptyFolderConfirm": {
+			"title": "Vil du tømme {name}?",
+			"description": "Dette sletter permanent {summary} i mappen, inklusive alt i undermapper. Selve mappen bevares. Det kan ikke fortrydes."
+		},
+		"folderEmptied": "{name} er tømt.",
+		"folderEmptyFailed": "Mappen kunne ikke tømmes.",
+		"deleteProjectConfirm": {
+			"title": "Vil du slette {name}?",
+			"description": "Samtaler og triggere frakobles dette projekt. Det kan ikke fortrydes."
+		},
+		"deleteProject": "Slet projekt",
+		"projectDeleteFailed": "Projektet kunne ikke slettes.",
+		"conversationUpdateFailed": "Samtalen kunne ikke opdateres.",
+		"unknownAgent": "Ukendt agent",
+		"completed": "Fuldført",
+		"folderColorFailed": "Mappens farve kunne ikke gemmes.",
+		"bulkOptions": "Massehandlinger",
+		"bulkOptionsLabel": "{count, plural, one {Massehandlinger for # valgt samtale} other {Massehandlinger for # valgte samtaler}}",
+		"empty": {
+			"searchTitle": "Ingen projektressourcer fundet",
+			"folderTitle": "Denne mappe er tom",
+			"projectTitle": "Intet i dette projekt endnu",
+			"searchDescription": "Prøv et andet navn på en mappe, samtale eller trigger.",
+			"description": "Start en samtale, eller opret en mappe for at organisere projektarbejdet."
+		},
+		"newConversation": "Ny samtale",
+		"sections": {
+			"folders": "Mapper",
+			"conversations": "Samtaler",
+			"triggers": "Triggere"
+		},
+		"accessLost": {
+			"title": "Adgangen til projektet er ændret",
+			"description": "Dette projekt er fjernet eller er ikke længere tilgængeligt i det aktuelle arbejdsområde.",
+			"returnToWorkspace": "Tilbage til arbejdsområdet"
+		},
+		"breadcrumb": {
+			"workspace": "arbejdsområde",
+			"projects": "projekter"
+		},
+		"readOnly": "Du kan se dette projekt, men ikke ændre det.",
+		"newShort": "Ny",
+		"tree": {
+			"title": "Projekttræ",
+			"description": "Gennemse mapperne og samtalerne i dette projekt.",
+			"open": "Åbn projekttræ"
+		},
+		"backTo": "Tilbage til {name}",
+		"searchResults": "Søgeresultater",
+		"allContent": "Alt indhold",
+		"resultsFor": "{count, plural, one {# resultat} other {# resultater}} for “{query}”",
+		"inPath": "I {path}",
+		"searchPlaceholder": "Søg i dette projekt",
+		"searchLabel": "Søg i mapper, samtaler og triggere",
+		"deleteConversationsConfirm": {
+			"one": "Vil du slette denne samtale?",
+			"selected": "Vil du slette de valgte samtaler?",
+			"description": "Beskeder og kørselshistorik fjernes permanent. Det kan ikke fortrydes."
+		},
+		"deleteFailed": "Sletningen mislykkedes."
+	}
+}

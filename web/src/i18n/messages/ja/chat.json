@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "会話を開始できませんでした。もう一度お試しください。",
+		"chooseAgentLabel": "エージェントを選択します。上にスワイプすると次のエージェント、下にスワイプすると前のエージェントに切り替わります。現在のエージェント: {name}",
+		"swipeHint": "上下にスワイプしてエージェントを切り替え",
+		"loadingAgent": "エージェントを読み込み中",
+		"prompt": "何でも聞いてください"
+	},
+	"readiness": {
+		"sandboxUnavailable": "このエージェントのサンドボックスは現在利用できません。",
+		"toolsNotConfigured": "一部の MCP ツールが設定されていません。"
+	},
+	"selectAgent": {
+		"title": "エージェントとチャット",
+		"description": "会話を始めるエージェントを選択してください",
+		"searchPlaceholder": "エージェントを検索…",
+		"empty": "エージェントが見つかりません。"
+	},
+	"contextGauge": {
+		"title": "コンテキストウィンドウ",
+		"tokens": "{count, plural, other {{value} トークン}}",
+		"tokensOfWindow": "{used} / {window} トークン",
+		"tokensOfWindowPercent": "{used} / {window} トークン（{percent}）",
+		"usageBySource": "ソース別のコンテキストウィンドウ使用量",
+		"segments": {
+			"system": "システムプロンプト",
+			"tools": "ツール定義",
+			"messages": "会話"
+		},
+		"toolsLoaded": "{available} 個中 {loaded} 個のツールを読み込み済み",
+		"toolsLoadedWithMode": "{available} 個中 {loaded} 個のツールを読み込み済み / {mode} モード",
+		"systemHint": "指示、MCP サーバーのコンテキスト、スキル、ハーネス",
+		"harnessFootprint": "<strong>ハーネスの使用量: {tokens} トークン</strong>（直近のリクエストの {percent}）。モデルを呼び出すたびに再送信されます。",
+		"hiddenTools": "すべてのツールを読み込むと、約 {tokens} トークン増えます。",
+		"reasoning": "推論（直近の回答）",
+		"effort": "推論レベル: {effort}",
+		"output": "出力（直近の回答）",
+		"cached": "キャッシュから読み込み",
+		"nearLimit": "この会話はモデルの上限に近づいています。容量を確保するため、古いメッセージは自動的に要約されます。",
+		"measured": "プロバイダーが報告した直近のモデルリクエストです。ソース別の内訳は推定値です。",
+		"estimated": "推定値: プロバイダーは直近のリクエストの使用量を報告していません。",
+		"unknownWindow": "このモデルのコンテキストウィンドウは不明です。"
+	},
+	"promptQueue": {
+		"moved": "プロンプトを {total} 件中 {position} 番目に移動しました。",
+		"queued": "{count, plural, other {# 件のプロンプトが待機中}}",
+		"runsInOrder": "順番に実行されます",
+		"reorderHint": "ドラッグして並べ替えます。このハンドルから上矢印キーまたは下矢印キーでも移動できます。",
+		"reorderLabel": "待機中のプロンプト {position} を並べ替え",
+		"attachment": "添付ファイル",
+		"attachments": "{count, plural, other {# 件の添付ファイル}}",
+		"sendNowBlocked": "このプロンプトを送信する前に、保留中の承認を処理してください。",
+		"sendNowHint": "現在の応答を停止し、次にこのプロンプトを送信します。",
+		"sendNowLabel": "待機中のプロンプトを今すぐ送信",
+		"sendNow": "今すぐ送信",
+		"editLabel": "待機中のプロンプトを編集",
+		"removeLabel": "待機中のプロンプトを削除"
+	},
+	"skillMenu": {
+		"label": "スキル",
+		"loading": "スキルを読み込み中…",
+		"noMatch": "「{query}」に一致するスキルはありません。",
+		"empty": "このワークスペースにはまだスキルがありません。",
+		"sections": {
+			"agent": "このエージェント",
+			"library": "ライブラリ"
+		}
+	},
+	"toolModes": {
+		"noTools": "ツールなし",
+		"eager": "即時",
+		"lazy": "オンデマンド",
+		"precision": "精密",
+		"forceAll": "すべて強制"
+	},
+	"resources": {
+		"title": "会話のリソース",
+		"description": "この会話で使用できる MCP サーバー、スキル、サンドボックス、サブエージェントを選択します。",
+		"search": {
+			"servers": "MCP サーバーを検索…",
+			"skills": "スキルを検索…",
+			"sandboxes": "サンドボックスを検索…",
+			"subagents": "サブエージェントを検索…"
+		},
+		"modeOverride": "{mode} モードでは、これらの選択は無視されます。",
+		"modeDetail": {
+			"lazy": "接続されたすべてのリソースを使用でき、MCP サーバーはプロンプトごとに自動で選ばれます。手動で選ぶには {eager} または {precision} に切り替えてください。",
+			"noTools": "MCP サーバー、スキル、サンドボックス、サブエージェントはいずれも使用できません。選択するには {eager} または {precision} に切り替えてください。",
+			"forceAll": "接続されたすべてのリソースと許可されたすべての MCP ツールを使用できます。手動で選ぶには {eager} または {precision} に切り替えてください。"
+		},
+		"connectTimeout": "{name} への接続がタイムアウトしました。",
+		"connectError": "{name} に接続できませんでした。",
+		"tabs": {
+			"servers": "MCP サーバー",
+			"skills": "スキル",
+			"sandbox": "サンドボックス",
+			"agents": "エージェント",
+			"subagents": "サブエージェント"
+		},
+		"connectAccount": "ここで使用するにはアカウントを接続してください",
+		"waiting": "待機中…",
+		"connect": "接続",
+		"disableForConversation": "この会話で {name} を無効にする",
+		"enableForConversation": "この会話で {name} を有効にする",
+		"resourceWarning": "{warning} このリソースがなくても、エージェントは回答できます。",
+		"checkAgain": "再確認",
+		"clearSearch": "リソースの検索をクリア",
+		"loading": "リソースを読み込み中…",
+		"all": {
+			"servers": "すべての MCP サーバー",
+			"skills": "すべてのスキル",
+			"sandboxes": "すべてのサンドボックス",
+			"subagents": "すべてのサブエージェント"
+		},
+		"needsConnection": "接続が必要",
+		"connected": "接続済み",
+		"empty": {
+			"servers": {
+				"title": "MCP サーバーがありません",
+				"description": "このエージェントで有効な MCP サーバーはありません。"
+			},
+			"skills": {
+				"title": "スキルがありません",
+				"description": "このエージェントで有効なスキルはありません。"
+			},
+			"sandboxes": {
+				"title": "サンドボックスがありません",
+				"description": "このエージェントで有効なサンドボックスはありません。"
+			},
+			"subagents": {
+				"title": "サブエージェントがありません",
+				"description": "このエージェントで有効なサブエージェントはありません。"
+			}
+		},
+		"serverConnected": "{name} に接続しました",
+		"serverConnectedFallback": "サーバーに接続しました",
+		"enabledCount": "{total} 件中 <strong>{enabled}</strong> 件が有効",
+		"noMatches": "一致する項目がありません",
+		"noMatchesDescription": "「{query}」に一致するリソースはありません。"
+	},
+	"composer": {
+		"billing": {
+			"label": "課金",
+			"groupLabel": "この会話の料金を支払う認証情報",
+			"apiKey": "API キー",
+			"account": "アカウント",
+			"noApiKeyAdmin": "ワークスペースに {provider} の API キーがありません。ワークスペースの設定で追加してください。",
+			"noApiKey": "ワークスペースに {provider} の API キーがありません。ワークスペースの管理者に追加を依頼してください。",
+			"noSubscription": "{subscription} のサブスクリプションが接続されていません。アカウント設定で接続してください。",
+			"billedToApiKey": "トークンはワークスペースの API キーに課金されます。",
+			"billedToSubscription": "トークンはあなたの {subscription} のサブスクリプションに課金されます。",
+			"notSetUp": "（未設定）",
+			"active": "（使用中）",
+			"askAdminForApiKey": "ワークスペースの管理者に {provider} の API キーの追加を依頼してください。"
+		},
+		"codeMode": {
+			"short": "コード",
+			"label": "コードモード",
+			"turnOff": "この会話でコードモードをオフにする",
+			"turnOn": "この会話でコードモードをオンにする",
+			"needsSandbox": "コードモードにはエージェントのサンドボックスが必要ですが、この会話ではオフになっています",
+			"hint": "コードモード: エージェントはサンドボックス内のスクリプトから MCP ツールを実行します"
+		},
+		"effortAuto": "自動",
+		"effort": {
+			"label": "推論",
+			"section": "推論レベル",
+			"default": "デフォルト（{effort}）"
+		},
+		"imagesUnavailable": "このモデルとエージェントでは画像を使用できません。",
+		"errors": {
+			"statsLoad": "会話の統計を読み込めませんでした。",
+			"modelChange": "会話のモデルを変更できませんでした。",
+			"effortChange": "推論レベルを変更できませんでした。",
+			"codeModeChange": "コードモードを変更できませんでした。",
+			"billingChange": "課金アカウントを変更できませんでした。",
+			"queueUpdate": "待機中のプロンプトを更新できませんでした。",
+			"queueReconnect": "このプロンプトを待機列に追加する前に、エージェントの MCP サーバーに再接続してください。",
+			"queueAdd": "プロンプトを待機列に追加できませんでした。",
+			"send": "メッセージを送信できませんでした。",
+			"fileSupportPending": "ファイルへの対応状況を確認中です。しばらくしてからもう一度お試しください。",
+			"modelsLoading": "モデルを読み込み中です。しばらくしてからもう一度お試しください。",
+			"editWithAttachments": "編集する前に、現在の添付ファイルを送信または削除してください。",
+			"queueEditStart": "この待機中のプロンプトは編集できなくなりました。",
+			"queueEditClose": "待機中のプロンプトの編集を終了できませんでした。",
+			"queueRemove": "待機中のプロンプトを削除できませんでした。",
+			"queueSendNow": "待機中のプロンプトを今すぐ送信できませんでした。",
+			"queueReorder": "プロンプトの待機列を並べ替えられませんでした。"
+		},
+		"connect": "接続",
+		"toolMode": {
+			"label": "ツールモード",
+			"agentDefault": "エージェントのデフォルト",
+			"agentDefaultWithMode": "エージェントのデフォルト（{mode}）",
+			"changed": "次のメッセージのツールモードを {mode} に設定しました。",
+			"usesSelections": "リソースの選択を使用",
+			"overridesSelections": "リソースの選択を無視",
+			"current": "ツールモード: {mode}",
+			"currentDefault": "ツールモード: {mode}（エージェントのデフォルト）",
+			"descriptions": {
+				"agentDefault": "エージェントの設定に従う",
+				"eager": "有効な MCP サーバーのツールをすべて読み込む",
+				"precision": "有効な MCP サーバーから関連するツールを探す",
+				"noTools": "会話のリソースをすべて無効にする",
+				"lazy": "すべてのリソースを有効にし、MCP をプロンプトごとに選ぶ",
+				"forceAll": "すべてのリソースを有効にし、MCP ツールをすべて読み込む"
+			}
+		},
+		"noModel": {
+			"title": "このワークスペースにはモデルが設定されていません",
+			"descriptionAdmin": "チャットを始めるには、設定でモデルプロバイダーを有効にしてください。",
+			"description": "ワークスペースの管理者にモデルプロバイダーの有効化を依頼してください。",
+			"action": "モデルを設定",
+			"banner": "このワークスペースにはモデルが設定されていません。",
+			"bannerAdmin": "チャットを始めるには、モデルプロバイダーを有効にしてください。"
+		},
+		"queueStarted": "このプロンプトはすでに開始されたため、編集できません。",
+		"editing": {
+			"title": "待機中のプロンプトを編集中",
+			"hint": "送信して保存",
+			"cancel": "待機中のプロンプトの編集をキャンセル",
+			"attachmentsLocked": "待機中のプロンプトの編集中は添付ファイルを変更できません"
+		},
+		"removeSkill": "スキル {name} を削除",
+		"placeholder": {
+			"reply": "{name} に返信…",
+			"default": "何でも聞いてください…"
+		},
+		"options": {
+			"open": "チャットのオプションを開く",
+			"title": "チャットのオプション",
+			"close": "チャットのオプションを閉じる"
+		},
+		"addFiles": "ファイルを追加",
+		"stats": {
+			"title": "会話の統計",
+			"description": "この会話に保存されたモデルの応答から、プロバイダーが報告した使用量です。内部のルーティング呼び出しは含まれません。",
+			"loading": "最新の統計を読み込み中…",
+			"totalTokens": "合計トークン",
+			"inputTokens": "入力トークン",
+			"outputTokens": "出力トークン",
+			"contextLoading": "コンテキストの読み込み",
+			"contextLoadingHint": "初回入力は最初のモデルリクエストです。以降の入力は、その後のすべてのリクエストの合計で、再送信されたコンテキストも含みます。",
+			"initialInput": "初回入力",
+			"laterInput": "以降の入力",
+			"inputAfterTools": "ツール実行後の入力",
+			"toolsCounting": "<strong>ツールの数え方:</strong> ツールのスキーマはモデルの入力に、ツール呼び出しの引数はモデルの出力に含まれ、ツールの結果は次の呼び出しでモデルの入力になります。ツールの実行自体はモデルのトークンを使用しません。プロバイダーはソース別の正確なトークン内訳を報告しません。",
+			"inputByCall": "呼び出しごとのモデル入力",
+			"inputByCallHint": "各行はその呼び出しで送信されたコンテキスト全体で、前回の呼び出し以降に追加されたトークンだけではありません。",
+			"messages": "メッセージ",
+			"yourMessages": "あなたのメッセージ",
+			"assistantMessages": "アシスタントのメッセージ",
+			"modelCalls": "モデル呼び出し",
+			"toolCalls": "ツール呼び出し",
+			"cachedInputTokens": "キャッシュされた入力トークン",
+			"reasoningTokens": "推論トークン",
+			"noUsage": "この会話の応答ではトークン使用量を取得できません。",
+			"notAvailable": "なし",
+			"phases": {
+				"initial": "初回読み込み",
+				"followUp": "フォローアップ",
+				"afterTools": "ツールの結果の後"
+			},
+			"call": "呼び出し {number}",
+			"callInput": "入力 {tokens}",
+			"callOutput": "出力 {output} / 合計 {total}"
+		},
+		"contextUsage": "コンテキストウィンドウの使用量",
+		"context": "コンテキスト",
+		"model": {
+			"label": "モデル",
+			"select": "モデルを選択",
+			"dialogTitle": "モデルを選択",
+			"dialogDescription": "このチャットで使用するモデルを選択します",
+			"search": "モデルを検索…",
+			"empty": "モデルが見つかりません。",
+			"configure": "モデルを設定"
+		},
+		"readOnly": "この会話は読み取り専用です",
+		"waitForRun": "現在の実行が終わるまでお待ちください",
+		"reopening": "再開中…",
+		"reopen": "会話を再開",
+		"stopping": "現在の応答を停止中",
+		"stop": "現在の応答を停止",
+		"resourcesButton": {
+			"label": "リソース",
+			"reviewLabel": "利用できないエージェントのリソースを確認",
+			"viewLabel": "接続済みのリソースを表示",
+			"reviewTitle": "一部のエージェントのリソースが利用できません",
+			"viewTitle": "エージェントのリソースを表示",
+			"connect": "接続"
+		}
+	},
+	"thread": {
+		"thisConversation": "この会話",
+		"untitled": "無題の会話",
+		"errors": {
+			"resourcesUpdate": "会話のリソースを更新できませんでした。",
+			"memoriesUpdate": "会話のメモリを更新できませんでした。",
+			"complete": "会話を完了にできませんでした。",
+			"reopen": "会話を再開できませんでした。",
+			"readState": "既読状態を更新できませんでした。",
+			"delete": "会話を削除できませんでした。",
+			"retryInitial": "最初のメッセージを再試行できませんでした。",
+			"send": "メッセージを送信できませんでした。",
+			"load": "この会話を読み込めませんでした。"
+		},
+		"completion": {
+			"ownerOnly": "完了状態を変更できるのは会話のオーナーだけです",
+			"waitForPrompts": "実行中および待機中のプロンプトが終わるまでお待ちください",
+			"reopenConversation": "会話を再開",
+			"completeConversation": "会話を完了",
+			"markCompleted": "会話を完了にする",
+			"reopen": "再開",
+			"complete": "完了"
+		},
+		"delete": {
+			"title": "この会話を削除しますか？",
+			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。",
+			"confirm": "会話を削除"
+		},
+		"read": {
+			"markRead": "既読にする",
+			"markUnread": "未読にする",
+			"markConversationRead": "会話を既読にする",
+			"markConversationUnread": "会話を未読にする",
+			"markAsRead": "既読にする",
+			"markAsUnread": "未読にする"
+		},
+		"mobile": {
+			"state": "会話の状態",
+			"complete": "完了",
+			"inProgress": "進行中",
+			"read": "既読",
+			"unread": "未読",
+			"context": "コンテキスト",
+			"memories": "メモリ",
+			"disableMemories": "この会話でメモリを無効にする",
+			"enableMemories": "この会話でメモリを有効にする",
+			"memoriesOn": "このエージェントは、この会話で保存済みのコンテキストを使用できます。",
+			"memoriesOff": "この会話では保存済みのコンテキストを使用しません。",
+			"manageMemories": "保存済みのメモリを管理"
+		},
+		"modelUnavailableWithId": "この会話で使用しているモデル（{model}）は、このワークスペースでは利用できなくなりました。下で別のモデルを選ぶか、ワークスペースの管理者に復元を依頼してください。",
+		"modelUnavailable": "この会話で使用しているモデルは、このワークスペースでは利用できなくなりました。下で別のモデルを選ぶか、ワークスペースの管理者に復元を依頼してください。",
+		"checkAgain": "再確認",
+		"readOnly": {
+			"admin": "管理者として表示しています。この会話は別のユーザーのもので、読み取り専用です。",
+			"project": "この会話はプロジェクトを通じて共有されており、読み取り専用です。",
+			"archived": "この会話に紐づくエージェントはアーカイブされました。過去のメッセージを確認できるよう、この会話は読み取り専用で保存されています。"
+		}
+	},
+	"conversation": {
+		"historyError": "会話の履歴を読み込めませんでした。",
+		"retryHistory": "履歴の読み込みを再試行",
+		"empty": {
+			"firstResponseFailed": "メッセージが保存される前に、最初の応答が失敗しました。",
+			"firstMessageNotSaved": "この会話の最初のメッセージは保存されませんでした。",
+			"noMessages": "この会話には保存されたメッセージがありません。"
+		},
+		"retryOriginal": "最初のメッセージを再試行",
+		"sources": "ソース",
+		"promptSent": "プロンプト送信: {time}",
+		"responseTime": "応答時間: {duration}",
+		"invokedSkill": "スキル {name} を呼び出しました",
+		"sendingQueued": "待機中のメッセージを送信中",
+		"sideChannel": {
+			"fallback": "サイドチャネル",
+			"context": "コンテキスト",
+			"messages": "{count, plural, other {# 件のメッセージ}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "回答を送信できませんでした。",
+		"openLink": "リンクを開く",
+		"submit": "送信",
+		"decline": "辞退",
+		"cancelTool": "ツールをキャンセル"
+	},
+	"sudo": {
+		"notConnectedHint": "このコンピューターは接続されていません。このコンピューターで Harnesst アプリを開いてから、もう一度お試しください。",
+		"notConnected": "このコンピューターは接続されていません。",
+		"loadError": "sudo の設定を読み込めませんでした。",
+		"sendError": "回答を送信できませんでした。",
+		"enterPassword": "このコマンドで sudo を使用できるよう、このコンピューターのセッションのパスワードを入力してください。",
+		"savedPassword": "このコマンドの sudo には、保存済みのセッションパスワードが使われます。",
+		"checking": "sudo の設定を確認中…",
+		"passwordLabel": "セッションのパスワード",
+		"saveHint": "「常に承認」を選ぶと、このパスワードが暗号化されてこのコンピューターに保存され、以降の sudo コマンドは確認なしで実行されます。設定の「Computer」で削除できます。",
+		"approve": "承認",
+		"alwaysApprove": "常に承認",
+		"deny": "拒否"
+	},
+	"share": {
+		"title": "会話を共有",
+		"short": "共有",
+		"description": "読み取り専用のスナップショットを公開します。後から追加されたメッセージは共有版には表示されません。",
+		"loadError": "共有状態を読み込めませんでした",
+		"published": "会話を公開しました",
+		"publishError": "会話を公開できませんでした",
+		"linkCopied": "公開リンクをコピーしました",
+		"copyError": "公開リンクをコピーできませんでした",
+		"removed": "公開を取り消しました",
+		"menu": {
+			"active": "読み取り専用のスナップショットが公開中です。開くとリンクのコピーや取り消しができます。",
+			"inactive": "読み取り専用のスナップショットを公開し、非公開リンクを送ります。"
+		},
+		"status": {
+			"checking": "共有状態を確認中",
+			"active": "共有中",
+			"private": "非公開の会話"
+		},
+		"hint": {
+			"disabled": "会話にメッセージがあり、エージェントが待機中のときに利用できます",
+			"enabled": "読み取り専用のスナップショットを非公開リンクで公開します"
+		},
+		"anyoneCanView": "リンクを知っている人は誰でもこのスナップショットを閲覧できます",
+		"viewersCannot": "閲覧者はメッセージの送信、ツールの承認、エージェントとのやり取りはできません。",
+		"publicLink": "会話の公開リンク",
+		"linkStaysActive": "共有を停止するまで、リンクは有効なままです。",
+		"stopSharing": "共有を停止",
+		"copyLink": "リンクをコピー",
+		"publishing": "公開中…",
+		"publish": "スナップショットを公開",
+		"confirm": {
+			"title": "この会話の共有を停止しますか？",
+			"description": "公開リンクはすぐに使えなくなります。"
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms}ms",
+			"seconds": "{seconds}秒",
+			"minutes": "{minutes}分 {seconds}秒"
+		},
+		"ask": "{name} に質問",
+		"task": "タスク",
+		"error": "エラー",
+		"progress": "<count>{completed}/{total}</count> 完了",
+		"synthesizing": "結果をまとめています…"
+	},
+	"tools": {
+		"codeExecution": "コード実行",
+		"webSearch": "ウェブ検索",
+		"errors": {
+			"allowAllComputer": "Computer のすべての操作を許可できませんでした。",
+			"alwaysAllow": "このツールを常に許可できませんでした。",
+			"loadOutput": "ツールの出力を読み込めませんでした。"
+		},
+		"sections": {
+			"parameters": "パラメーター",
+			"denied": "拒否",
+			"yourAnswer": "あなたの回答",
+			"error": "エラー",
+			"result": "結果"
+		},
+		"deniedDetail": "ユーザーが拒否したため、ツールは実行されませんでした。",
+		"approve": "承認",
+		"deny": "拒否",
+		"customAnswer": "カスタム回答",
+		"customAnswerHint": "ツールの代わりに回答して、リクエストを調整します",
+		"customAnswerPlaceholder": "代わりに何をすべきか、またはこの呼び出しをどう調整するかをエージェントに伝えてください",
+		"sendAnswer": "回答を送信",
+		"alwaysAllow": "常に許可",
+		"alwaysAllowHint": "このエージェントで {tool} を実行する前に確認しない",
+		"allowing": "許可中…",
+		"allowAllComputer": "Computer のすべての操作を許可",
+		"approvalSettings": "承認の設定",
+		"showBrowser": "ブラウザーを表示",
+		"output": {
+			"loading": "出力全体を読み込み中（{size}）…",
+			"preview": "{total} のうち最初の {shown} を表示しています。",
+			"retry": "再試行",
+			"millionChars": "{value}M 文字",
+			"thousandChars": "{value}K 文字",
+			"chars": "{count, plural, other {# 文字}}"
+		}
+	}
+}

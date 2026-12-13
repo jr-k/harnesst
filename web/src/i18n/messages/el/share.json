@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Κοινόχρηστη συνομιλία",
+	"unavailableTitle": "Μη διαθέσιμη συνομιλία",
+	"unavailableDescription": "Αυτός ο σύνδεσμος δεν είναι έγκυρος ή η δημοσίευση έχει αφαιρεθεί.",
+	"published": "Δημοσιεύτηκε {date}",
+	"memoriesOn": "Μνήμη ενεργή",
+	"memoriesOff": "Μνήμη ανενεργή",
+	"activitySummary": "{messages, plural, one {# μήνυμα} other {# μηνύματα}} και {tools, plural, one {# κλήση εργαλείου} other {# κλήσεις εργαλείων}}",
+	"messageCount": "{count, plural, one {# μήνυμα} other {# μηνύματα}}",
+	"callCount": "/ {count, plural, one {# κλήση} other {# κλήσεις}}",
+	"readOnly": "Μόνο ανάγνωση",
+	"reasoning": "Συλλογισμός",
+	"promptSent": "Αποστολή μηνύματος: {date}",
+	"responseTime": "Χρόνος απόκρισης: {duration}",
+	"codeExecution": "Εκτέλεση κώδικα",
+	"webSearch": "Αναζήτηση στον ιστό",
+	"imageUnavailable": "Αυτή η κοινόχρηστη εικόνα δεν είναι διαθέσιμη.",
+	"downloadFile": "Λήψη {filename}",
+	"fileSizeUnavailable": "{size} / Μη διαθέσιμο",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Ολοκληρώθηκε",
+		"failed": "Απέτυχε",
+		"incomplete": "Ημιτελής",
+		"truncated": "Εμφανίζεται προεπισκόπηση. Το αρχικό αποτέλεσμα περιέχει {count, plural, one {# χαρακτήρα} other {# χαρακτήρες}}."
+	},
+	"activity": {
+		"title": "Δραστηριότητα συνομιλίας",
+		"yourMessages": "Τα μηνύματά σας",
+		"assistantMessages": "Μηνύματα βοηθού",
+		"completedToolCalls": "Ολοκληρωμένες κλήσεις εργαλείων",
+		"failedToolCalls": "Αποτυχημένες κλήσεις εργαλείων",
+		"incompleteToolCalls": "Ημιτελείς κλήσεις εργαλείων",
+		"explanation": "Μια κλήση εργαλείου είναι μια ενέργεια που ζητείται από έναν διακομιστή MCP ή από το sandbox."
+	},
+	"cost": {
+		"unavailable": "Μη διαθέσιμο κόστος",
+		"details": "Λεπτομέρειες κόστους",
+		"modelCalls": "Κλήσεις μοντέλων",
+		"tokens": "Tokens",
+		"cost": "Κόστος",
+		"total": "Σύνολο",
+		"knownSubtotal": "Γνωστό μερικό σύνολο",
+		"input": "Είσοδος",
+		"cachedInput": "Είσοδος από cache",
+		"cacheWrite": "Εγγραφή στην cache",
+		"output": "Έξοδος",
+		"incompleteSubtotal": "{unpriced} από {total, plural, one {# κλήση μοντέλου} other {# κλήσεις μοντέλων}} δεν έχουν τιμή ή χρήση. Αυτό το μερικό σύνολο καλύπτει μόνο τις τιμολογημένες κλήσεις.",
+		"incompleteTotal": "{unpriced} από {total, plural, one {# κλήση μοντέλου} other {# κλήσεις μοντέλων}} δεν έχουν διατηρημένη τιμή ή χρήση."
+	}
+}

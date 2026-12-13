@@ -1,0 +1,61 @@
+{
+	"agents": "智能体",
+	"agentFallback": "智能体",
+	"agentCount": "{count, plural, other {# 个智能体}}",
+	"effort": {
+		"label": "推理强度",
+		"default": "默认（{level}）",
+		"auto": "自动"
+	},
+	"usedBy": {
+		"title": "使用者"
+	},
+	"agentPicker": {
+		"title": "选择智能体",
+		"description": "运行时使用此智能体的工具",
+		"search": "搜索智能体…",
+		"empty": "未找到智能体。"
+	},
+	"multiPicker": {
+		"placeholder": "选择智能体",
+		"search": "搜索智能体",
+		"empty": "未找到智能体",
+		"selected": "已选 {count} 个",
+		"selectMatches": "选择匹配项",
+		"selectAll": "全选"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "你选择的智能体可以使用 {name} 的工具。之后可以在各个智能体中更改。",
+		"descriptionSkill": "你选择的智能体可以遵循 {name}。之后可以在各个智能体中更改。",
+		"addFailed": "无法添加。",
+		"added": "已将 {name} 添加到 {count, plural, other {# 个智能体}}。",
+		"title": "将 {name} 添加到智能体？",
+		"notAdded": "未能添加到 {count, plural, other {# 个智能体}}：",
+		"notNow": "暂不",
+		"adding": "正在添加…",
+		"submit": "添加到智能体",
+		"submitCount": "添加到 {count, plural, other {# 个智能体}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "你选择的智能体可以使用 {name} 的工具。",
+		"descriptionSkill": "你选择的智能体可以遵循 {name}。",
+		"updateFailed": "无法更新。",
+		"lockedNote": "另有 {count, plural, other {# 个你无法配置的智能体}}也在使用。",
+		"notUpdated": "未能在 {count, plural, other {# 个智能体}}上更新：",
+		"changedAdded": "已将 {name} 添加到 {added, plural, other {# 个智能体}}。",
+		"changedRemoved": "已将 {name} 从 {removed, plural, other {# 个智能体}}中移除。",
+		"changedBoth": "已将 {name} 添加到 {added, plural, other {# 个智能体}}，并从 {removed, plural, other {# 个智能体}}中移除。",
+		"add": "添加到智能体",
+		"manage": "管理智能体",
+		"title": "使用 {name} 的智能体"
+	},
+	"modelPicker": {
+		"placeholder": "选择模型",
+		"unavailable": "<name>{model}</name><muted>（不可用）</muted>",
+		"title": "选择模型",
+		"description": "选择执行指令的模型",
+		"search": "搜索模型…",
+		"currently": "当前：{name}",
+		"empty": "未找到模型。"
+	}
+}

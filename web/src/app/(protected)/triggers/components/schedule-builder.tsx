@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { ChevronDown, Clock, Repeat } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import {
 	describeSchedule,
@@ -10,8 +11,8 @@ import {
 	ordinal,
 	Schedule,
 	Weekday,
-	WEEKDAY_CHIP_LABELS,
 	WEEKDAY_CHIP_ORDER,
+	weekdayName,
 } from "@/lib/triggers/schedule";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import TimezonePicker from "@/app/(protected)/triggers/components/timezone-picker";
@@ -25,20 +26,19 @@ interface ScheduleBuilderProps {
 	bare?: boolean;
 }
 
-const PRESETS: { kind: Exclude<Schedule["kind"], "raw">; label: string }[] = [
-	{ kind: "daily", label: "Every day" },
-	{ kind: "weekdays", label: "Weekdays (Mon–Fri)" },
-	{ kind: "weekly", label: "Once a week" },
-	{ kind: "biweekly", label: "Every two weeks" },
-	{ kind: "monthly", label: "Once a month" },
-	{ kind: "custom", label: "Custom…" },
-];
+type BuilderT = ReturnType<typeof useTranslations<"triggers.builder">>;
 
-function presetLabel(schedule: Schedule): string {
-	if (schedule.kind === "raw") {
-		return "Custom cron";
-	}
-	return PRESETS.find((preset) => preset.kind === schedule.kind)?.label ?? "";
+const PRESETS = [
+	"daily",
+	"weekdays",
+	"weekly",
+	"biweekly",
+	"monthly",
+	"custom",
+] as const satisfies readonly Exclude<Schedule["kind"], "raw">[];
+
+function presetLabel(schedule: Schedule, t: BuilderT): string {
+	return t(`presets.${schedule.kind}`);
 }
 
 function withKind(
@@ -78,6 +78,8 @@ function DayChips({
 					<button
 						key={day}
 						type="button"
+						aria-label={weekdayName(day)}
+						aria-pressed={isSelected}
 						onClick={() => {
 							onToggle(day);
 						}}
@@ -88,7 +90,7 @@ function DayChips({
 								: "bg-card text-subtle dark:bg-transparent dark:text-white/60 border border-input dark:border-white/10 hover:border-border-hover",
 						)}
 					>
-						{WEEKDAY_CHIP_LABELS[day]}
+						{weekdayName(day, "narrow")}
 					</button>
 				);
 			})}
@@ -105,9 +107,10 @@ const fieldClassName =
  * squeezed by the same width and lines up under the preset dropdown above.
  */
 function TimeBlockGhost({ time }: { time: string }) {
+	const t = useTranslations("triggers.builder");
 	return (
 		<div aria-hidden className="invisible flex items-center gap-3">
-			<span className="shrink-0 text-[14px] font-medium">at</span>
+			<span className="shrink-0 text-[14px] font-medium">{t("at")}</span>
 			<div className="flex items-center shrink-0 h-11 rounded-lg border border-input text-[14px] font-medium">
 				<span className="flex items-center gap-1.5 pl-3.5 pr-3">
 					<Clock className="size-[15px] shrink-0" />
@@ -129,6 +132,7 @@ export default function ScheduleBuilder({
 	onTimezoneChange,
 	bare,
 }: ScheduleBuilderProps) {
+	const t = useTranslations("triggers.builder");
 	const time = value.kind === "raw" ? null : value.time;
 	const timeInputRef = useRef<HTMLInputElement>(null);
 
@@ -158,22 +162,22 @@ export default function ScheduleBuilder({
 					className="min-w-[240px]"
 					trigger={
 						<button type="button" className={cn(fieldClassName, "flex-1")}>
-							{presetLabel(value)}
+							{presetLabel(value, t)}
 							<ChevronDown className="size-[18px] shrink-0 text-faint" />
 						</button>
 					}
-					items={PRESETS.map((preset) => ({
-						label: preset.label,
-						active: value.kind === preset.kind,
+					items={PRESETS.map((kind) => ({
+						label: t(`presets.${kind}`),
+						active: value.kind === kind,
 						onClick: () => {
-							onChange(withKind(value, preset.kind));
+							onChange(withKind(value, kind));
 						},
 					}))}
 				/>
 				{time !== null && (
 					<>
 						<span className="shrink-0 text-[14px] font-medium text-subtle dark:text-muted-foreground">
-							at
+							{t("at")}
 						</span>
 						<div className="flex items-center shrink-0 h-11 rounded-lg overflow-hidden border border-input dark:border-white/10 bg-card dark:bg-transparent text-[14px] font-medium text-foreground transition-colors">
 							<label className="flex items-center gap-1.5 pl-3.5 pr-3 cursor-pointer">
@@ -192,7 +196,7 @@ export default function ScheduleBuilder({
 							<span className="w-px self-stretch shrink-0 bg-input dark:bg-white/10" />
 							<button
 								type="button"
-								aria-label="Open time picker"
+								aria-label={t("openTimePicker")}
 								onClick={() => {
 									timeInputRef.current?.showPicker();
 								}}
@@ -209,7 +213,7 @@ export default function ScheduleBuilder({
 			{singleDay !== null && (
 				<div className="flex flex-col gap-2.5">
 					<span className="text-[12.5px] font-semibold text-subtle dark:text-muted-foreground">
-						On
+						{t("on")}
 					</span>
 					<DayChips
 						selected={[singleDay]}
@@ -224,7 +228,7 @@ export default function ScheduleBuilder({
 			{value.kind === "monthly" && (
 				<div className="flex flex-col gap-2.5">
 					<span className="text-[12.5px] font-semibold text-subtle dark:text-muted-foreground">
-						On day
+						{t("onDay")}
 					</span>
 					<div className="flex items-center gap-3">
 						<DropdownMenu
@@ -263,7 +267,7 @@ export default function ScheduleBuilder({
 					<div className="h-px shrink-0 bg-hairline dark:bg-white/5" />
 					<div className="flex items-center gap-2.5">
 						<span className="shrink-0 text-[14px] font-medium text-body dark:text-white/80">
-							Repeat every
+							{t("repeatEvery")}
 						</span>
 						<input
 							type="number"
@@ -283,17 +287,13 @@ export default function ScheduleBuilder({
 									className={cn(fieldClassName, "flex-1 h-[42px]")}
 								>
 									{value.unit === "day"
-										? value.interval === 1
-											? "day"
-											: "days"
-										: value.interval === 1
-											? "week"
-											: "weeks"}
+										? t("units.day", { count: value.interval })
+										: t("units.week", { count: value.interval })}
 									<ChevronDown className="size-[16px] shrink-0 text-faint" />
 								</button>
 							}
 							items={(["day", "week"] as const).map((unit) => ({
-								label: unit === "day" ? "days" : "weeks",
+								label: unit === "day" ? t("units.days") : t("units.weeks"),
 								active: value.unit === unit,
 								onClick: () => {
 									onChange({
@@ -312,7 +312,7 @@ export default function ScheduleBuilder({
 					{value.unit === "week" && (
 						<div className="flex flex-col gap-2.5">
 							<span className="text-[12.5px] font-semibold text-subtle dark:text-muted-foreground">
-								On days
+								{t("onDays")}
 							</span>
 							<DayChips
 								selected={value.days}
@@ -341,14 +341,14 @@ export default function ScheduleBuilder({
 						}}
 						className="shrink-0 text-[13px] font-semibold text-brand dark:text-panel-terminal cursor-pointer hover:underline"
 					>
-						Edit as custom
+						{t("editAsCustom")}
 					</button>
 				</div>
 			)}
 
 			<div className="flex flex-col gap-2.5">
 				<span className="text-[12.5px] font-semibold text-subtle dark:text-muted-foreground">
-					Timezone
+					{t("timezone")}
 				</span>
 				<TimezonePicker value={timezone} onChange={onTimezoneChange} />
 			</div>
@@ -358,7 +358,11 @@ export default function ScheduleBuilder({
 				<div className="flex items-center gap-2.5 rounded-lg bg-hover dark:bg-white/5 px-3.5 py-3">
 					<Repeat className="size-[15px] shrink-0 text-brand dark:text-panel-terminal" />
 					<span className="text-[12px] text-body dark:text-white/70">
-						{describeSchedule(value)}, <span className="font-mono">{timezone}</span>
+						{t.rich("summary", {
+							schedule: describeSchedule(value),
+							timezone,
+							mono: (chunks) => <span className="font-mono">{chunks}</span>,
+						})}
 					</span>
 				</div>
 			)}

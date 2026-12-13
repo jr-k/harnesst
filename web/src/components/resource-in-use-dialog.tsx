@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -39,6 +40,8 @@ export default function ResourceInUseDialog({
 	consequence,
 	onConfirm,
 }: ResourceInUseDialogProps) {
+	const t = useTranslations("misc.resourceInUse");
+	const tc = useTranslations("common");
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [acknowledged, setAcknowledged] = useState(false);
@@ -60,7 +63,7 @@ export default function ResourceInUseDialog({
 			await onConfirm();
 			handleOpenChange(false);
 		} catch {
-			setError(`Could not delete the ${resourceLabel.toLowerCase()}. Please try again.`);
+			setError(t("deleteFailed", { name: resourceName ?? resourceLabel }));
 		} finally {
 			setIsDeleting(false);
 		}
@@ -72,10 +75,9 @@ export default function ResourceInUseDialog({
 		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogContent className="sm:max-w-[480px]">
 				<DialogHeader>
-					<DialogTitle>{resourceLabel} assigned to agents</DialogTitle>
+					<DialogTitle>{t("title", { resource: resourceLabel })}</DialogTitle>
 					<DialogDescription>
-						&ldquo;{resourceName}&rdquo; is still enabled on{" "}
-						{agents.length === 1 ? "this agent" : `these ${agents.length} agents`}.
+						{t("description", { name: resourceName, count: agents.length })}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -109,14 +111,17 @@ export default function ResourceInUseDialog({
 				</div>
 
 				<p className="text-[13px] leading-[1.55] text-subtle dark:text-panel-body">
-					The {resourceLabel.toLowerCase()} will be detached automatically. The affected{" "}
-					{agents.length === 1 ? "agent" : "agents"} will lose {consequence}. Threads are unaffected.
+					{t("detachNote", {
+						name: resourceName,
+						count: agents.length,
+						consequence,
+					})}
 				</p>
 
 				<div className="flex items-start gap-3 rounded-[10px] border border-[#B04A3A]/20 bg-[#FBEFED]/70 px-3.5 py-3 dark:border-[#B04A3A]/25 dark:bg-[#B04A3A]/10">
 					<Checkbox
 						checked={acknowledged}
-						aria-label="Confirm detach and delete"
+						aria-label={t("acknowledgeLabel")}
 						onCheckedChange={setAcknowledged}
 						className="mt-0.5 border-[#B04A3A]/45"
 					/>
@@ -127,9 +132,11 @@ export default function ResourceInUseDialog({
 						}}
 						className="cursor-pointer text-left text-[12.5px] leading-[1.5] text-[#86392F] dark:text-[#E7A69D]"
 					>
-						I understand that <span className="font-semibold">{resourceName}</span> will be
-						removed from {agents.length === 1 ? "1 agent" : `${agents.length} agents`} and
-						deleted permanently.
+						{t.rich("acknowledge", {
+							name: resourceName,
+							count: agents.length,
+							strong: (chunks) => <span className="font-semibold">{chunks}</span>,
+						})}
 					</button>
 				</div>
 
@@ -140,7 +147,7 @@ export default function ResourceInUseDialog({
 							handleOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<button
 						type="button"
@@ -148,11 +155,9 @@ export default function ResourceInUseDialog({
 						onClick={() => {
 							void handleConfirm();
 						}}
-						className="inline-flex cursor-pointer items-center justify-center rounded-[7px] bg-[#B04A3A] px-4 py-2 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-50"
+						className="inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-[7px] bg-[#B04A3A] px-4 py-2 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-50"
 					>
-						{isDeleting
-							? "Removing…"
-							: `Detach from ${agents.length === 1 ? "1 agent" : `${agents.length} agents`} & delete`}
+						{isDeleting ? tc("removing") : t("confirm", { count: agents.length })}
 					</button>
 				</DialogFooter>
 			</DialogContent>

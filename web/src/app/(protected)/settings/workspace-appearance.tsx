@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { ImageUpload, ImageFilePreview } from "@/components/ui/image-upload";
 import * as appearanceApi from "@/lib/api/resources/appearance";
 import { isApiError } from "@/lib/api/errors";
@@ -22,6 +23,8 @@ function AppearanceForm({
 	appearance,
 	onForbidden,
 }: InstanceAppearanceProps & { appearance: InstanceAppearance }) {
+	const t = useTranslations("settings.workspaceAppearance");
+	const tc = useTranslations("common");
 	const setAppearance = useAppearanceStore((state) => state.setAppearance);
 	const [appName, setAppName] = useState(appearance.appName);
 	const [logoFile, setLogoFile] = useState<File | null>(null);
@@ -84,7 +87,7 @@ function AppearanceForm({
 			setLogoRemoved(false);
 			setNotificationBadgeFile(null);
 			setNotificationBadgeRemoved(false);
-			setStatus({ kind: "success", text: "Appearance saved." });
+			setStatus({ kind: "success", text: t("saved") });
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) {
 				onForbidden();
@@ -94,7 +97,7 @@ function AppearanceForm({
 					text:
 						isApiError(error) && error.detail
 							? error.detail
-							: "Could not save the instance appearance.",
+							: t("saveError"),
 				});
 			}
 		} finally {
@@ -104,7 +107,7 @@ function AppearanceForm({
 
 	return (
 		<div>
-			<SettingsSection title="Preview" bare>
+			<SettingsSection title={t("preview")} bare>
 				<SettingsGroup className="bg-hover/40 p-4 dark:bg-white/[0.02]">
 					<div className="flex h-14 items-center gap-3 rounded-[10px] border border-border bg-background px-3.5 dark:border-white/10">
 						<div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[7px]">
@@ -129,10 +132,10 @@ function AppearanceForm({
 				</SettingsGroup>
 			</SettingsSection>
 
-			<SettingsSection title="Identity">
+			<SettingsSection title={t("identity")}>
 				<SettingsRow
-					title="Application name"
-					description={`Page title and sidebar brand. Leave empty to use ${DEFAULT_APP_NAME}.`}
+					title={t("appName")}
+					description={t("appNameDescription", { name: DEFAULT_APP_NAME })}
 					htmlFor="instance-app-name"
 					control={
 						<input
@@ -154,7 +157,7 @@ function AppearanceForm({
 						file={logoFile}
 						removed={logoRemoved}
 						disabled={isSaving}
-						label="Application logo"
+						label={t("logo")}
 						onFileChange={(file) => {
 							setLogoFile(file);
 							setLogoRemoved(false);
@@ -171,9 +174,9 @@ function AppearanceForm({
 						file={notificationBadgeFile}
 						removed={notificationBadgeRemoved}
 						disabled={isSaving}
-						label="Android notification badge"
+						label={t("badge")}
 						accept="image/jpeg,image/png,image/webp"
-						hint="JPEG, PNG or WebP. The icon is converted to a white 96×96 silhouette."
+						hint={t("badgeHint")}
 						previewContainerClassName="bg-panel dark:bg-panel"
 						previewImageClassName="object-contain p-1 brightness-0 invert"
 						onFileChange={(file) => {
@@ -202,7 +205,7 @@ function AppearanceForm({
 						}}
 						className={settingsPrimaryButtonClass}
 					>
-						{isSaving ? "Saving…" : "Save changes"}
+						{isSaving ? tc("saving") : tc("saveChanges")}
 					</button>
 				</div>
 			</SettingsSection>

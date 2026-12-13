@@ -1,0 +1,55 @@
+{
+	"metaTitle": "共享的对话",
+	"unavailableTitle": "对话不可用",
+	"unavailableDescription": "此链接无效，或该发布内容已被移除。",
+	"published": "发布于 {date}",
+	"memoriesOn": "记忆已开启",
+	"memoriesOff": "记忆已关闭",
+	"activitySummary": "{messages, plural, other {# 条消息}}和{tools, plural, other {# 次工具调用}}",
+	"messageCount": "{count, plural, other {# 条消息}}",
+	"callCount": "/ {count, plural, other {# 次调用}}",
+	"readOnly": "只读",
+	"reasoning": "推理",
+	"promptSent": "提示发送时间：{date}",
+	"responseTime": "响应时间：{duration}",
+	"codeExecution": "代码执行",
+	"webSearch": "网页搜索",
+	"imageUnavailable": "此共享图片不可用。",
+	"downloadFile": "下载 {filename}",
+	"fileSizeUnavailable": "{size} / 不可用",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "已完成",
+		"failed": "失败",
+		"incomplete": "未完成",
+		"truncated": "正在显示预览。原始结果包含 {count, plural, other {# 个字符}}。"
+	},
+	"activity": {
+		"title": "对话活动",
+		"yourMessages": "你的消息",
+		"assistantMessages": "助手消息",
+		"completedToolCalls": "已完成的工具调用",
+		"failedToolCalls": "失败的工具调用",
+		"incompleteToolCalls": "未完成的工具调用",
+		"explanation": "一次工具调用是向 MCP 服务器或沙盒请求的一项操作。"
+	},
+	"cost": {
+		"unavailable": "费用不可用",
+		"details": "费用明细",
+		"modelCalls": "模型调用",
+		"tokens": "Token",
+		"cost": "费用",
+		"total": "合计",
+		"knownSubtotal": "已知小计",
+		"input": "输入",
+		"cachedInput": "缓存输入",
+		"cacheWrite": "缓存写入",
+		"output": "输出",
+		"incompleteSubtotal": "{total, plural, other {# 次模型调用}}中有 {unpriced} 次没有价格或用量。此小计仅包含已计价的调用。",
+		"incompleteTotal": "{total, plural, other {# 次模型调用}}中有 {unpriced} 次未保留价格或用量。"
+	}
+}

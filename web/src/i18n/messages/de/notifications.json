@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Dieser Benachrichtigungslink ist unvollständig.",
+		"noWorkspaceAccess": "Du hast keinen Zugriff mehr auf diesen Arbeitsbereich.",
+		"switchFailed": "Wechsel zum Arbeitsbereich der Benachrichtigung fehlgeschlagen.",
+		"errorTitle": "Unterhaltung konnte nicht geöffnet werden",
+		"opening": "Unterhaltung wird geöffnet…"
+	}
+}

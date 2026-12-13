@@ -3,6 +3,7 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import type { MCPServerUrlOption } from "@/types/mcp-servers";
@@ -26,6 +27,7 @@ export function MCPServerUrlField({
 	inputClassName,
 	invalid = false,
 }: MCPServerUrlFieldProps) {
+	const t = useTranslations("mcpServers.urlField");
 	const [forceCustom, setForceCustom] = useState(false);
 	const selectedOption = options.find((option) => option.url === value);
 	const custom = options.length === 0 || forceCustom || !selectedOption;
@@ -53,7 +55,7 @@ export function MCPServerUrlField({
 					<button
 						id={custom ? `${id}-selector` : id}
 						type="button"
-						aria-label="Choose MCP server endpoint"
+						aria-label={t("choose")}
 						className={cn(
 							"group flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border bg-card px-3.5 py-2.5 text-left outline-none transition-[border-color,box-shadow,background-color] hover:border-border-hover focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:bg-card",
 							invalid ? "border-destructive" : "border-input",
@@ -61,10 +63,10 @@ export function MCPServerUrlField({
 					>
 						<span className="min-w-0 flex-1">
 							<span className="block text-[12.5px] font-semibold text-foreground">
-								{custom ? "Custom URL" : selectedOption?.label}
+								{custom ? t("custom") : selectedOption?.label}
 							</span>
 							<span className="mt-0.5 block truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">
-								{custom ? value || "Enter another endpoint" : selectedOption?.url}
+								{custom ? value || t("enterAnother") : selectedOption?.url}
 							</span>
 						</span>
 						<ChevronDown className="size-4 shrink-0 text-meta transition-transform group-data-[state=open]:rotate-180" />
@@ -121,10 +123,10 @@ export function MCPServerUrlField({
 						>
 							<span className="min-w-0 flex-1">
 								<span className="block text-[12.5px] font-semibold">
-									Custom URL
+									{t("custom")}
 								</span>
 								<span className="mt-0.5 block text-[10.5px] text-meta">
-									Enter another Streamable HTTP endpoint
+									{t("customDescription")}
 								</span>
 							</span>
 							{custom && (

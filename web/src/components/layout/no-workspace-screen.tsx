@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
 
@@ -12,6 +13,7 @@ import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 
 export function NoWorkspaceScreen() {
+	const t = useTranslations("layout.noWorkspace");
 	const user = useUserStore((state) => state.user);
 	const logout = useUserStore((state) => state.logout);
 	const workspaces = useWorkspacesStore((state) => state.workspaces);
@@ -30,18 +32,18 @@ export function NoWorkspaceScreen() {
 			window.location.assign("/");
 		} catch {
 			setSelectingId(null);
-			toast.error("Could not open the workspace. Please try again.");
+			toast.error(t("openError"));
 		}
 	};
 
 	return (
 		<>
 			<AuthShell
-				title={workspaces.length > 0 ? "Choose a workspace" : "Create a workspace"}
+				title={workspaces.length > 0 ? t("chooseTitle") : t("createTitle")}
 				description={
 					workspaces.length > 0
-						? "Pick the workspace you want to open."
-						: "You are not a member of any workspace yet. Create one to start adding agents, people and integrations."
+						? t("chooseDescription")
+						: t("createDescription")
 				}
 				footer={
 					isDesktop ? undefined : (
@@ -52,7 +54,7 @@ export function NoWorkspaceScreen() {
 							}}
 							className="cursor-pointer font-semibold text-foreground hover:underline"
 						>
-							Sign out
+							{t("signOut")}
 						</button>
 					)
 				}
@@ -95,7 +97,7 @@ export function NoWorkspaceScreen() {
 						className="flex w-fit shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background hover:opacity-90 disabled:cursor-default disabled:opacity-50"
 					>
 						<Plus className="size-3.5" />
-						Create workspace
+						{t("createWorkspace")}
 					</button>
 				)}
 			</AuthShell>

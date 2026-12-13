@@ -29,6 +29,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import {
 	type ChatHeaderProject,
 	useChatHeaderStore,
@@ -65,7 +66,7 @@ import { FadingText } from "@/components/ui/fading-text";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
-	AGENT_EDITOR_FORBIDDEN_MESSAGE,
+	agentEditorForbiddenMessage,
 	useOpenAgentEditor,
 } from "@/hooks/use-open-agent-editor";
 import {
@@ -122,43 +123,51 @@ export function HeaderTip({
 }
 
 /** Pill amount: two decimals, or less than one cent. */
-export function formatPillCost(amount: string): string {
+export function formatPillCost(amount: string, locale: string): string {
 	const value = Number(amount);
-	return value > 0 && value < 0.01 ? "<\u20090.01$" : `${value.toFixed(2)}$`;
+	const format = (number: number) =>
+		number.toLocaleString(locale, {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2,
+		});
+	return value > 0 && value < 0.01
+		? `<\u2009${format(0.01)}$`
+		: `${format(value)}$`;
 }
 
 /** Hover amount: retain useful precision for small per-token totals. */
-export function formatExactCost(amount: string): string {
-	return `${Number(amount).toLocaleString("en-US", {
+export function formatExactCost(amount: string, locale: string): string {
+	return `${Number(amount).toLocaleString(locale, {
 		maximumFractionDigits: 10,
 	})}$`;
 }
 
 function CostBreakdown({ cost }: { cost: ThreadCost }) {
+	const t = useTranslations("layout.chatHeader.cost");
+	const locale = useLocale();
 	if (cost.unpricedCallCount === cost.callCount) {
 		return (
 			<div className="text-[12px]">
-				<p className="font-semibold text-foreground">Cost unavailable</p>
+				<p className="font-semibold text-foreground">{t("unavailableTitle")}</p>
 				<p className="mt-1 leading-5 text-meta">
-					Token usage or catalog pricing was not retained for these calls. New
-					compatible model calls will include usage automatically.
+					{t("unavailableDescription")}
 				</p>
 			</div>
 		);
 	}
 	const rows = [
-		["Input", cost.usageDetails.input, cost.costDetails.input],
+		["input", cost.usageDetails.input, cost.costDetails.input],
 		[
-			"Cached input",
+			"cachedInput",
 			cost.usageDetails.inputCacheRead,
 			cost.costDetails.inputCacheRead,
 		],
 		[
-			"Cache write",
+			"cacheWrite",
 			cost.usageDetails.inputCacheCreation,
 			cost.costDetails.inputCacheCreation,
 		],
-		["Output", cost.usageDetails.output, cost.costDetails.output],
+		["output", cost.usageDetails.output, cost.costDetails.output],
 	] as const;
 	return (
 		<div className="text-[12px]">
@@ -166,37 +175,39 @@ function CostBreakdown({ cost }: { cost: ThreadCost }) {
 				<thead>
 					<tr className="text-meta">
 						<th className="pb-1 text-left font-medium" />
-						<th className="pb-1 text-right font-medium">Tokens</th>
-						<th className="pb-1 pl-4 text-right font-medium">Cost</th>
+						<th className="pb-1 text-right font-medium">{t("tokens")}</th>
+						<th className="pb-1 pl-4 text-right font-medium">{t("cost")}</th>
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map(([label, tokens, amount]) => (
-						<tr key={label}>
-							<td className="py-0.5 text-subtle">{label}</td>
+					{rows.map(([labelKey, tokens, amount]) => (
+						<tr key={labelKey}>
+							<td className="py-0.5 text-subtle">{t(labelKey)}</td>
 							<td className="py-0.5 text-right">
-								{tokens.toLocaleString("en-US")}
+								{tokens.toLocaleString(locale)}
 							</td>
 							<td className="py-0.5 pl-4 text-right font-mono">
-								{formatExactCost(amount)}
+								{formatExactCost(amount, locale)}
 							</td>
 						</tr>
 					))}
 					<tr className="border-t border-border font-semibold">
-						<td className="pt-1.5">Total</td>
+						<td className="pt-1.5">{t("total")}</td>
 						<td className="pt-1.5 text-right">
-							{cost.usageDetails.total.toLocaleString("en-US")}
+							{cost.usageDetails.total.toLocaleString(locale)}
 						</td>
 						<td className="pt-1.5 pl-4 text-right font-mono">
-							{formatExactCost(cost.costDetails.total)}
+							{formatExactCost(cost.costDetails.total, locale)}
 						</td>
 					</tr>
 				</tbody>
 			</table>
 			{!cost.complete && (
 				<p className="mt-2 text-meta">
-					{cost.unpricedCallCount} of {cost.callCount} calls have no price or
-					usage; this subtotal covers priced calls only.
+					{t("partial", {
+						unpriced: cost.unpricedCallCount,
+						total: cost.callCount,
+					})}
 				</p>
 			)}
 		</div>
@@ -224,23 +235,39 @@ function billedSubscription(
 	return null;
 }
 
-function formatQuotaPercent(value: number): string {
-	if (value > 0 && value < 1) return "<1%";
-	if (value > 99 && value < 100) return ">99%";
-	return `${Math.round(value)}%`;
+function formatQuotaPercent(value: number, locale: string): string {
+	const format = (percent: number) =>
+		new Intl.NumberFormat(locale, {
+			style: "percent",
+			maximumFractionDigits: 0,
+		}).format(percent / 100);
+	if (value > 0 && value < 1) return `<${format(1)}`;
+	if (value > 99 && value < 100) return `>${format(99)}`;
+	return format(Math.round(value));
 }
 
-function formatQuotaReset(iso: string, now = Date.now()): string {
+type QuotaT = ReturnType<typeof useTranslations<"layout.chatHeader.quota">>;
+
+function formatQuotaReset(
+	iso: string,
+	t: QuotaT,
+	locale: string,
+	now = Date.now(),
+): string {
 	const minutes = Math.round((new Date(iso).getTime() - now) / 60_000);
-	if (minutes <= 0) return "Resets now";
-	if (minutes < 60) return `Resets in ${minutes} min`;
+	if (minutes <= 0) return t("resetsNow");
+	if (minutes < 60) return t("resetsInMinutes", { minutes });
 	const hours = Math.floor(minutes / 60);
-	if (hours < 24) return `Resets in ${hours} h ${minutes % 60} min`;
-	return `Resets ${new Date(iso).toLocaleString("en-US", {
-		weekday: "short",
-		hour: "numeric",
-		minute: "2-digit",
-	})}`;
+	if (hours < 24) {
+		return t("resetsInHours", { hours, minutes: minutes % 60 });
+	}
+	return t("resetsAt", {
+		date: new Date(iso).toLocaleString(locale, {
+			weekday: "short",
+			hour: "numeric",
+			minute: "2-digit",
+		}),
+	});
 }
 
 function quotaTone(percent: number) {
@@ -290,6 +317,7 @@ function QuotaRings({ windows }: { windows: SubscriptionQuotaWindow[] }) {
 
 /** Rings plus each window's percentage, e.g. "12% / 40%". */
 function QuotaGauge({ windows }: { windows: SubscriptionQuotaWindow[] }) {
+	const locale = useLocale();
 	return (
 		<span className="flex flex-none items-center gap-1.5 tabular-nums">
 			<QuotaRings windows={windows} />
@@ -298,7 +326,7 @@ function QuotaGauge({ windows }: { windows: SubscriptionQuotaWindow[] }) {
 					<span key={window.label}>
 						{index > 0 && <span className="text-meta"> / </span>}
 						<span className={quotaTone(window.usedPercent).text}>
-							{formatQuotaPercent(window.usedPercent)}
+							{formatQuotaPercent(window.usedPercent, locale)}
 						</span>
 					</span>
 				))}
@@ -378,6 +406,8 @@ function useHeaderModelCost() {
 	const model = useModelsStore((state) =>
 		state.models.find((candidate) => candidate.id === modelId),
 	);
+	const t = useTranslations("layout.chatHeader.cost");
+	const locale = useLocale();
 	// Quotas belong to the viewer's own subscription: never shown on
 	// someone else's thread.
 	const provider =
@@ -392,8 +422,8 @@ function useHeaderModelCost() {
 	const costLabel = !showCost
 		? null
 		: cost.unpricedCallCount === cost.callCount
-			? "Unavailable"
-			: `${cost.complete ? "" : "≥"}${formatPillCost(cost.knownCost)}`;
+			? t("unavailableLabel")
+			: `${cost.complete ? "" : "≥"}${formatPillCost(cost.knownCost, locale)}`;
 	return {
 		modelId,
 		model,
@@ -405,6 +435,8 @@ function useHeaderModelCost() {
 }
 
 function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
+	const t = useTranslations("layout.chatHeader.quota");
+	const locale = useLocale();
 	const name = SUBSCRIPTION_NAMES[quota.provider];
 	if (quota.loading) {
 		return (
@@ -419,17 +451,18 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 	if (!usage?.available) {
 		return (
 			<div className="text-[12px]">
-				<p className="font-semibold text-foreground">Quota unavailable</p>
+				<p className="font-semibold text-foreground">{t("unavailableTitle")}</p>
 				<p className="mt-1 leading-5 text-meta">
-					{name} did not report the usage of your subscription. Try again in a
-					moment.
+					{t("unavailableDescription", { name })}
 				</p>
 			</div>
 		);
 	}
 	const plan = usage.planType
-		? `${usage.planType.charAt(0).toUpperCase()}${usage.planType.slice(1).replaceAll("_", " ")} plan`
-		: "Subscription";
+		? t("plan", {
+				plan: `${usage.planType.charAt(0).toUpperCase()}${usage.planType.slice(1).replaceAll("_", " ")}`,
+			})
+		: t("subscription");
 	return (
 		<div className="text-[12px]">
 			<p className="text-meta">
@@ -437,7 +470,7 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 			</p>
 			{usage.windows.length === 0 ? (
 				<p className="mt-2 leading-5 text-meta">
-					No usage limit reported for this plan.
+					{t("noLimit")}
 				</p>
 			) : (
 				<ul className="mt-2.5 space-y-3">
@@ -453,7 +486,7 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 											tone.text,
 										)}
 									>
-										{formatQuotaPercent(window.usedPercent)}
+										{formatQuotaPercent(window.usedPercent, locale)}
 									</span>
 								</div>
 								<div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-hairline dark:bg-white/10">
@@ -464,7 +497,7 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 								</div>
 								{window.resetsAt && (
 									<p className="mt-1 text-[11px] text-meta">
-										{formatQuotaReset(window.resetsAt)}
+										{formatQuotaReset(window.resetsAt, t, locale)}
 									</p>
 								)}
 							</li>
@@ -474,18 +507,14 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 			)}
 			{usage.limitReached && (
 				<p className="mt-3 rounded-[8px] bg-warning-bg px-3 py-2 leading-[1.5] text-warning">
-					Usage limit reached. {name} refuses new requests until the limit
-					resets.
+					{t("limitReached", { name })}
 				</p>
 			)}
 		</div>
 	);
 }
 
-const USAGE_VIEWS = [
-	{ key: "cost", label: "Cost" },
-	{ key: "quota", label: "Quota" },
-] as const;
+const USAGE_VIEWS = ["cost", "quota"] as const;
 
 /** Cost alone on an API key; Cost and Quota side by side on a subscription. */
 function ModelUsageDetails({
@@ -495,29 +524,29 @@ function ModelUsageDetails({
 	cost: ThreadCost | null;
 	quota: HeaderQuota | null;
 }) {
+	const t = useTranslations("layout.chatHeader");
 	const [view, setView] = useState<"cost" | "quota">("quota");
 	const costView = cost ? (
 		<>
 			<CostBreakdown cost={cost} />
 			{quota && (
 				<p className="mt-2 text-[12px] leading-5 text-meta">
-					Estimated at API prices. Your {SUBSCRIPTION_NAMES[quota.provider]}{" "}
-					subscription covers these calls.
+					{t("cost.estimated", { name: SUBSCRIPTION_NAMES[quota.provider] })}
 				</p>
 			)}
 		</>
 	) : (
-		<p className="text-[12px] leading-5 text-meta">No model calls recorded yet.</p>
+		<p className="text-[12px] leading-5 text-meta">{t("cost.noCalls")}</p>
 	);
 	if (!quota) return costView;
 	return (
 		<>
 			<div
 				role="tablist"
-				aria-label="Usage view"
+				aria-label={t("usage.viewLabel")}
 				className="mb-3 grid grid-cols-2 rounded-[6px] bg-hover p-0.5 dark:bg-white/5"
 			>
-				{USAGE_VIEWS.map(({ key, label }) => (
+				{USAGE_VIEWS.map((key) => (
 					<button
 						key={key}
 						type="button"
@@ -533,7 +562,7 @@ function ModelUsageDetails({
 							setView(key);
 						}}
 					>
-						{label}
+						{t(`usage.${key}`)}
 					</button>
 				))}
 			</div>
@@ -545,6 +574,8 @@ function ModelUsageDetails({
 function ModelCostPill() {
 	const { modelId, model, cost, costLabel, quota, refreshQuota } =
 		useHeaderModelCost();
+	const t = useTranslations("layout.chatHeader.usage");
+	const locale = useLocale();
 	if (!modelId) return null;
 
 	const showCost = cost !== null;
@@ -552,11 +583,14 @@ function ModelCostPill() {
 	const showDetails = showCost || rings.length > 0;
 	const name = model?.name ?? modelId;
 	const ariaParts = [
-		`Model ${name}`,
-		...rings.map(
-			(window) => `${window.label} ${formatQuotaPercent(window.usedPercent)} used`,
+		t("modelAria", { name }),
+		...rings.map((window) =>
+			t("quotaAria", {
+				window: window.label,
+				percent: formatQuotaPercent(window.usedPercent, locale),
+			}),
 		),
-		showCost && `cost ${costLabel}`,
+		showCost && t("costAria", { cost: costLabel ?? "" }),
 	].filter(Boolean);
 	const pill = (
 		<span
@@ -601,7 +635,7 @@ function ModelCostPill() {
 			</HoverCardContent>
 		</HoverCard>
 	) : (
-		<HeaderTip label={name} hint="Model used in this conversation">
+		<HeaderTip label={name} hint={t("modelHint")}>
 			{pill}
 		</HeaderTip>
 	);
@@ -609,13 +643,14 @@ function ModelCostPill() {
 
 function ChatMobileModelCost() {
 	const { modelId, model, cost, costLabel, quota } = useHeaderModelCost();
+	const t = useTranslations("layout.chatHeader.usage");
 	if (!modelId) return null;
 	const rings = quota?.rings ?? [];
 	return (
 		<section className="mb-6">
 			<div className="mb-2 px-1">
 				<h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-					{quota ? "Model, cost and quota" : "Model and cost"}
+					{quota ? t("mobileTitleWithQuota") : t("mobileTitle")}
 				</h2>
 			</div>
 			<div className="overflow-hidden rounded-[12px] border border-sidebar-border bg-card">
@@ -695,6 +730,7 @@ function ProjectGlyph({
  * beside a title; `standalone` (no title yet) shows it everywhere.
  */
 function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
+	const t = useTranslations("layout.chatHeader.project");
 	const project = useChatHeaderStore((state) => state.project);
 	const openPanel = useChatHeaderStore((state) => state.openProjectPanel);
 	if (!project) return null;
@@ -728,7 +764,7 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					trigger={
 						<button
 							type="button"
-							aria-label={`Project ${label}`}
+							aria-label={t("ariaLabel", { label })}
 							className={chipClass}
 						>
 							{chipContent}
@@ -736,20 +772,20 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					}
 					items={[
 						{
-							label: "Open project page",
+							label: t("openPage"),
 							icon: <ArrowUpRight />,
 							href: project.href,
 						},
 						{ separator: true },
 						{
-							label: "Open context",
+							label: t("openContext"),
 							icon: <Files />,
 							onClick: () => {
 								openPanel("context");
 							},
 						},
 						{
-							label: "Open instructions",
+							label: t("openInstructions"),
 							icon: <ScrollText />,
 							onClick: () => {
 								openPanel("instructions");
@@ -762,14 +798,14 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					<TooltipTrigger asChild>
 						<Link
 							href={project.href}
-							aria-label={`Open project ${label}`}
+							aria-label={t("openAria", { label })}
 							className={chipClass}
 						>
 							{chipContent}
 						</Link>
 					</TooltipTrigger>
 					<TooltipContent side="bottom" sideOffset={7}>
-						Open project
+						{t("open")}
 					</TooltipContent>
 				</Tooltip>
 			)}
@@ -783,12 +819,13 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 }
 
 export function ChatMoveToProjectButton({ onMove }: { onMove: () => void }) {
+	const t = useTranslations("layout.chatHeader.actions");
 	const inProject = useChatHeaderStore((state) => state.project !== null);
-	const label = inProject ? "Move to another project" : "Move to project";
+	const label = inProject ? t("moveToAnother") : t("moveToProject");
 	return (
 		<HeaderTip
-			label="Move"
-			hint={inProject ? "File this conversation in another project" : "File this conversation in a project"}
+			label={t("move")}
+			hint={inProject ? t("moveHintAnother") : t("moveHint")}
 		>
 			<button
 				type="button"
@@ -803,11 +840,13 @@ export function ChatMoveToProjectButton({ onMove }: { onMove: () => void }) {
 }
 
 export function ChatRenameButton({ onRename }: { onRename: () => void }) {
+	const t = useTranslations("layout.chatHeader.actions");
+	const tc = useTranslations("common");
 	return (
-		<HeaderTip label="Rename" hint="Give this conversation a new title">
+		<HeaderTip label={tc("rename")} hint={t("renameHint")}>
 			<button
 				type="button"
-				aria-label="Rename conversation"
+				aria-label={t("renameAria")}
 				onClick={onRename}
 				className={headerIconButtonClass()}
 			>
@@ -824,11 +863,13 @@ export function ChatDeleteButton({
 	onDelete: () => void;
 	deleting: boolean;
 }) {
+	const t = useTranslations("layout");
+	const tc = useTranslations("common");
 	return (
-		<HeaderTip label="Delete" hint="Delete this conversation and its history">
+		<HeaderTip label={tc("delete")} hint={t("chatHeader.actions.deleteHint")}>
 			<button
 				type="button"
-				aria-label="Delete conversation"
+				aria-label={t("thread.delete")}
 				disabled={deleting}
 				onClick={onDelete}
 				className={cn(
@@ -858,12 +899,14 @@ export function ChatMobileTitleRow({
 	/** Unset when the viewer may not delete this conversation. */
 	onDelete?: () => void;
 }) {
+	const t = useTranslations("layout");
+	const tc = useTranslations("common");
 	const close = useContext(MobileActionsCloseContext);
 	return (
 		<section className="mt-6">
 			<div className="mb-2 px-1">
 				<h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-					Title
+					{t("chatHeader.mobile.title")}
 				</h2>
 			</div>
 			<div className="flex min-h-14 items-center justify-between gap-4 rounded-[12px] border border-sidebar-border bg-card px-4 py-2.5">
@@ -874,7 +917,7 @@ export function ChatMobileTitleRow({
 					{onDelete && (
 						<button
 							type="button"
-							aria-label="Delete conversation"
+							aria-label={t("thread.delete")}
 							onClick={() => {
 								close();
 								onDelete();
@@ -891,9 +934,9 @@ export function ChatMobileTitleRow({
 								close();
 								onRename();
 							}}
-							className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
+							className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center whitespace-nowrap rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
 						>
-							Rename
+							{tc("rename")}
 						</button>
 					)}
 				</div>
@@ -903,13 +946,14 @@ export function ChatMobileTitleRow({
 }
 
 export function ChatMobileProjectRow({ onMove }: { onMove: () => void }) {
+	const t = useTranslations("layout.chatHeader.mobile");
 	const close = useContext(MobileActionsCloseContext);
 	const project = useChatHeaderStore((state) => state.project);
 	return (
 		<section className="mt-6">
 			<div className="mb-2 px-1">
 				<h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
-					Project
+					{t("project")}
 				</h2>
 			</div>
 			<div className="flex min-h-14 items-center justify-between gap-4 rounded-[12px] border border-sidebar-border bg-card px-4 py-2.5">
@@ -932,7 +976,7 @@ export function ChatMobileProjectRow({ onMove }: { onMove: () => void }) {
 				) : (
 					<span className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold text-sidebar-muted">
 						<Folder className="size-[18px] shrink-0" />
-						No project
+						{t("noProject")}
 					</span>
 				)}
 				<button
@@ -941,9 +985,9 @@ export function ChatMobileProjectRow({ onMove }: { onMove: () => void }) {
 						close();
 						onMove();
 					}}
-					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
+					className="flex h-10 shrink-0 touch-manipulation cursor-pointer items-center whitespace-nowrap rounded-[8px] bg-foreground px-3.5 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] hover:bg-foreground/90 active:scale-[0.98]"
 				>
-					Move
+					{t("move")}
 				</button>
 			</div>
 		</section>
@@ -988,6 +1032,7 @@ export function ChatMobileActionsSheet({
 }: {
 	children: ReactNode;
 }) {
+	const t = useTranslations("layout.chatHeader.mobile");
 	const [open, setOpen] = useState(false);
 	const { isMobile } = useSidebar();
 	const openMobileActions = useCallback(() => {
@@ -1016,7 +1061,7 @@ export function ChatMobileActionsSheet({
 				<button
 					type="button"
 					onClick={openMobileActions}
-					aria-label="Open conversation options"
+					aria-label={t("openOptions")}
 					className="flex size-9 cursor-pointer items-center justify-center rounded-lg border border-sidebar-border bg-sidebar text-sidebar-muted shadow-raised transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
 				>
 					<MoreHorizontal className="size-4.5" />
@@ -1031,9 +1076,9 @@ export function ChatMobileActionsSheet({
 				style={contentStyle}
 			>
 				<SheetHeader className="border-b border-sidebar-border px-5 py-5 pr-12">
-					<SheetTitle className="text-[18px]">Conversation options</SheetTitle>
+					<SheetTitle className="text-[18px]">{t("optionsTitle")}</SheetTitle>
 					<SheetDescription className="text-[14px] leading-5">
-						Manage this conversation and its sharing settings.
+						{t("optionsDescription")}
 					</SheetDescription>
 				</SheetHeader>
 				<div className="overflow-y-auto p-5">
@@ -1058,9 +1103,8 @@ export function ChatMemoryToggle({
 	saving?: boolean;
 	onChange: (enabled: boolean) => void;
 }) {
-	const label = enabled
-		? "Memories enabled for this conversation"
-		: "Memories disabled for this conversation";
+	const t = useTranslations("layout.chatHeader.memory");
+	const label = enabled ? t("enabledAria") : t("disabledAria");
 	return (
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
@@ -1070,12 +1114,8 @@ export function ChatMemoryToggle({
 			}`}
 		>
 			<HeaderTip
-				label={enabled ? "Memories on" : "Memories off"}
-				hint={
-					enabled
-						? "The agent can recall and save memories in this conversation"
-						: "The agent neither recalls nor saves memories here"
-				}
+				label={enabled ? t("on") : t("off")}
+				hint={enabled ? t("onHint") : t("offHint")}
 			>
 				<button
 					type="button"
@@ -1094,10 +1134,10 @@ export function ChatMemoryToggle({
 					)}
 				</button>
 			</HeaderTip>
-			<HeaderTip label="Memory settings" hint="Review and manage what the agent remembers">
+			<HeaderTip label={t("settings")} hint={t("settingsHint")}>
 				<Link
 					href="/settings?tab=profile&section=memories"
-					aria-label="Open memory settings"
+					aria-label={t("settingsAria")}
 					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-current/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
 				>
 					<Settings2 className="size-3" />
@@ -1107,21 +1147,22 @@ export function ChatMemoryToggle({
 	);
 }
 
+type NotificationsT = ReturnType<
+	typeof useTranslations<"layout.chatHeader.notifications">
+>;
+
 function threadNotificationsLabel(
+	t: NotificationsT,
 	enabled: boolean,
 	webPushState: WebPushState,
 ): string {
-	if (!enabled) return "Notifications are off for this conversation";
-	if (webPushState === "denied") {
-		return "Notifications are on for this conversation, but this browser blocks them";
-	}
+	if (!enabled) return t("off");
+	if (webPushState === "denied") return t("blocked");
 	if (webPushState === "disabled" || webPushState === "unsupported") {
-		return "Notifications are on for this conversation, but not on this browser";
+		return t("browserOff");
 	}
-	if (webPushState === "not-configured") {
-		return "Notifications are on for this conversation, but push is not configured on this server";
-	}
-	return "Notifications are on for this conversation";
+	if (webPushState === "not-configured") return t("notConfigured");
+	return t("on");
 }
 
 export function ChatMobileNotificationsRow({
@@ -1129,6 +1170,8 @@ export function ChatMobileNotificationsRow({
 }: {
 	notifications: ThreadNotifications;
 }) {
+	const t = useTranslations("layout.chatHeader");
+	const tNotifications = useTranslations("layout.chatHeader.notifications");
 	return (
 		<div className="border-t border-sidebar-border px-4 py-3">
 			<div className="flex min-h-10 items-center justify-between gap-4">
@@ -1140,20 +1183,20 @@ export function ChatMobileNotificationsRow({
 					) : (
 						<BellOff className="size-[18px] shrink-0 text-sidebar-muted" />
 					)}
-					Notifications
+					{t("mobile.notifications")}
 				</span>
 				<Switch
 					className="h-6 w-11 [&_[data-slot=switch-thumb]]:size-5 [&[data-state=checked]_[data-slot=switch-thumb]]:translate-x-5"
 					checked={enabled}
 					disabled={saving}
-					aria-label="Notifications for this conversation"
+					aria-label={t("notifications.switchAria")}
 					onCheckedChange={(checked) => {
 						void setEnabled(checked);
 					}}
 				/>
 			</div>
 			<p className="mt-1 text-[13px] leading-5 text-sidebar-muted">
-				{threadNotificationsLabel(enabled, webPushState)}.
+				{threadNotificationsLabel(tNotifications, enabled, webPushState)}.
 			</p>
 		</div>
 	);
@@ -1164,7 +1207,8 @@ export function ChatNotificationsToggle({
 }: {
 	notifications: ThreadNotifications;
 }) {
-	const label = threadNotificationsLabel(enabled, webPushState);
+	const t = useTranslations("layout.chatHeader.notifications");
+	const label = threadNotificationsLabel(t, enabled, webPushState);
 	return (
 		<div
 			className={`flex h-[30px] items-center overflow-hidden rounded-full border text-[11.5px] font-semibold transition-colors ${
@@ -1173,11 +1217,11 @@ export function ChatNotificationsToggle({
 					: "border-border bg-card text-meta dark:bg-white/5"
 			}`}
 		>
-			<HeaderTip label={enabled ? "Notifications on" : "Notifications off"} hint={label}>
+			<HeaderTip label={enabled ? t("toggleOn") : t("toggleOff")} hint={label}>
 				<button
 					type="button"
 					role="switch"
-					aria-label="Notifications for this conversation"
+					aria-label={t("switchAria")}
 					aria-checked={enabled}
 					disabled={saving}
 					onClick={() => {
@@ -1194,10 +1238,10 @@ export function ChatNotificationsToggle({
 					)}
 				</button>
 			</HeaderTip>
-			<HeaderTip label="Notification settings" hint="Default for new conversations">
+			<HeaderTip label={t("settings")} hint={t("settingsHint")}>
 				<Link
 					href="/settings?tab=profile&section=preferences"
-					aria-label="Default for new conversations"
+					aria-label={t("settingsHint")}
 					className="flex h-full w-6 items-center justify-center border-l border-current/15 opacity-65 transition-colors hover:bg-current/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none"
 				>
 					<Settings2 className="size-3" />
@@ -1263,6 +1307,7 @@ export function ChatTitleBarActions() {
 		triggerId,
 		triggerName,
 	} = useChatHeaderStore();
+	const t = useTranslations("layout.chatHeader");
 	const { openAgentEditor, forbiddenOpen, setForbiddenOpen } =
 		useOpenAgentEditor();
 	const chipClass =
@@ -1291,7 +1336,7 @@ export function ChatTitleBarActions() {
 			) : (
 				agentName &&
 				agentId && (
-					<HeaderTip label={agentName} hint="Open the agent settings">
+					<HeaderTip label={agentName} hint={t("agentHint")}>
 						<button
 							type="button"
 							onClick={() => {
@@ -1319,8 +1364,8 @@ export function ChatTitleBarActions() {
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="No access"
-				message={AGENT_EDITOR_FORBIDDEN_MESSAGE}
+				title={t("noAccess")}
+				message={agentEditorForbiddenMessage()}
 			/>
 		</div>
 	);
@@ -1343,6 +1388,7 @@ export function ChatHeader() {
 		triggerName,
 		triggerRunAt,
 	} = useChatHeaderStore();
+	const t = useTranslations("layout.chatHeader");
 	const { openAgentEditor, forbiddenOpen, setForbiddenOpen } =
 		useOpenAgentEditor();
 
@@ -1352,7 +1398,7 @@ export function ChatHeader() {
 				<ProjectCrumb />
 				{agentName ? (
 					<span
-						title={`${agentName} / Started by a trigger`}
+						title={t("startedByTrigger", { agent: agentName })}
 						className="relative flex shrink-0"
 					>
 						<AgentAvatar
@@ -1440,8 +1486,8 @@ export function ChatHeader() {
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="No access"
-				message={AGENT_EDITOR_FORBIDDEN_MESSAGE}
+				title={t("noAccess")}
+				message={agentEditorForbiddenMessage()}
 			/>
 		</HeaderBar>
 	);

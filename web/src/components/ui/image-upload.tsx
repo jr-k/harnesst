@@ -1,6 +1,7 @@
 "use client";
 
 import { ImagePlus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -46,16 +47,18 @@ export function ImageUpload({
 	removed = false,
 	onFileChange,
 	onRemove,
-	label = "Image",
+	label,
 	disabled = false,
 	removable = true,
 	previewShape = "rounded",
 	accept = "image/jpeg,image/png,image/webp",
-	hint = "JPEG, PNG or WebP, cropped to 512×512",
+	hint,
 	previewContainerClassName,
 	previewImageClassName,
 	className,
 }: ImageUploadProps) {
+	const t = useTranslations("ui.imageUpload");
+	const tc = useTranslations("common");
 	const inputId = useId();
 	const source = !removed ? currentUrl : null;
 
@@ -94,9 +97,11 @@ export function ImageUpload({
 				)}
 			</div>
 			<div className="flex min-w-0 flex-col gap-1.5">
-				<span className="text-[13px] font-semibold text-foreground">{label}</span>
+				<span className="text-[13px] font-semibold text-foreground">
+					{label ?? t("label")}
+				</span>
 				<span className="text-[11.5px] text-meta dark:text-panel-dim">
-					{hint}
+					{hint === undefined ? t("hint") : hint}
 				</span>
 				<div className="flex items-center gap-2">
 					<label
@@ -106,7 +111,7 @@ export function ImageUpload({
 							disabled && "pointer-events-none opacity-50",
 						)}
 					>
-						{file || source ? "Replace" : "Upload"}
+						{file || source ? t("replace") : tc("upload")}
 					</label>
 					<input
 						id={inputId}
@@ -127,7 +132,7 @@ export function ImageUpload({
 							className="flex cursor-pointer items-center gap-1 rounded-[7px] px-2 py-1.5 text-[12px] font-semibold text-destructive transition-colors hover:bg-destructive/10 disabled:pointer-events-none disabled:opacity-50"
 						>
 							<Trash2 className="size-3" />
-							Remove
+							{tc("remove")}
 						</button>
 					)}
 				</div>

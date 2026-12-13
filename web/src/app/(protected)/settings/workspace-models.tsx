@@ -9,6 +9,7 @@ import {
 	Sparkles,
 	Trash2,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
@@ -16,6 +17,7 @@ import { useModelAccess } from "@/hooks/use-model-access";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import * as modelsApi from "@/lib/api/resources/models";
 import { isApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { useModelsStore } from "@/stores/models-store";
 import type {
 	ManagedModel,
@@ -53,14 +55,21 @@ function apiErrorDetail(error: unknown): string | null {
 	return isApiError(error) ? error.detail : null;
 }
 
-function syncSummary(result: WhitelistSyncResult): string {
+type T = ReturnType<typeof useTranslations<"settings.workspaceModels">>;
+
+function syncSummary(result: WhitelistSyncResult, t: T, locale: string): string {
 	const changes = [
-		result.added.length > 0 && `${result.added.length} added`,
-		result.removed.length > 0 && `${result.removed.length} removed`,
-	]
-		.filter(Boolean)
-		.join(", ");
-	return `Catalog synced, ${changes || "no changes"} (${result.modelCount} models).`;
+		result.added.length > 0 && t("catalog.added", { count: result.added.length }),
+		result.removed.length > 0 &&
+			t("catalog.removed", { count: result.removed.length }),
+	].filter((change): change is string => Boolean(change));
+	return t("catalog.synced", {
+		changes:
+			changes.length > 0
+				? new Intl.ListFormat(locale, { type: "conjunction" }).format(changes)
+				: t("catalog.noChanges"),
+		count: result.modelCount,
+	});
 }
 
 function orderManagedModels(models: ManagedModel[]): ManagedModel[] {
@@ -105,23 +114,28 @@ function StatusDot({ on }: { on: boolean }) {
 
 function credentialSummary(
 	provider: ModelProviderConfig,
+	t: T,
 	apiKeysEnabled = true,
 ): string {
-	if (!apiKeysEnabled) return "Member subscriptions only";
+	if (!apiKeysEnabled) return t("credentials.subscriptionsOnly");
 	if (provider.configurationType === "base_url") {
-		return provider.baseUrl ? `Connected to ${provider.baseUrl}` : "Endpoint not configured";
+		return provider.baseUrl
+			? t("credentials.connectedTo", { url: provider.baseUrl })
+			: t("credentials.endpointMissing");
 	}
 	switch (provider.source) {
 		case "database":
-			return provider.last4 ? `API key ending in ${provider.last4}` : "API key configured";
+			return provider.last4
+				? t("credentials.keyEndingIn", { last4: provider.last4 })
+				: t("credentials.keyConfigured");
 		case "environment":
-			return "Deployment environment key";
+			return t("credentials.environment");
 		case "adc":
-			return "Google Application Default Credentials";
+			return t("credentials.adc");
 		default:
 			return provider.supportsSubscription
-				? "No API key, member subscriptions only"
-				: "No API key";
+				? t("credentials.noKeySubscriptions")
+				: t("credentials.noKey");
 	}
 }
 
@@ -164,6 +178,9 @@ export default function WorkspaceModels({
 	showQuickModel = true,
 	providersFirst = false,
 }: WorkspaceModelsProps) {
+	const t = useTranslations("settings.workspaceModels");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
 	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
 	const [models, setModels] = useState<ManagedModel[]>([]);
@@ -270,7 +287,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						"Catalog sync failed. The existing catalog is shown instead.",
+						getTranslator("settings.workspaceModels")("errors.syncOnMount"),
 				});
 			} finally {
 				setIsSyncing(false);
@@ -393,7 +410,7 @@ export default function WorkspaceModels({
 			setKeyEditorProvider(null);
 			setStatus({
 				kind: "info",
-				text: `${providerLabel(provider.name)} API key saved.`,
+				text: t("status.keySaved", { provider: providerLabel(provider.name) }),
 			});
 			await refreshModels().catch(() => {});
 		} catch (error: unknown) {
@@ -404,7 +421,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						`Could not save the ${providerLabel(provider.name)} API key.`,
+						t("errors.keySave", { provider: providerLabel(provider.name) }),
 				});
 			}
 		} finally {
@@ -437,10 +454,10 @@ export default function WorkspaceModels({
 				kind: "info",
 				text:
 					updated.source === "environment"
-						? `${providerLabel(provider.name)} now uses the deployment environment key.`
+						? t("status.usesEnvironment", { provider: providerLabel(provider.name) })
 						: updated.source === "adc"
-							? `${providerLabel(provider.name)} now uses Google Application Default Credentials.`
-						: `${providerLabel(provider.name)} API key removed.`,
+							? t("status.usesAdc", { provider: providerLabel(provider.name) })
+						: t("status.keyRemoved", { provider: providerLabel(provider.name) }),
 			});
 			await refreshModels().catch(() => {});
 		} catch (error: unknown) {
@@ -451,7 +468,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						`Could not remove the ${providerLabel(provider.name)} API key.`,
+						t("errors.keyRemove", { provider: providerLabel(provider.name) }),
 				});
 			}
 		} finally {
@@ -481,7 +498,10 @@ export default function WorkspaceModels({
 			await refreshManagedModels();
 			setStatus({
 				kind: "info",
-				text: `Ollama connected. ${result.discoveredCount} models discovered, ${result.availableCount} support tools.`,
+				text: t("status.ollamaConnected", {
+					discovered: result.discoveredCount,
+					available: result.availableCount,
+				}),
 			});
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) {
@@ -491,7 +511,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						"Could not connect to Ollama. Check that the URL is reachable from the backend.",
+						t("errors.ollamaConnect"),
 				});
 			}
 		} finally {
@@ -512,7 +532,10 @@ export default function WorkspaceModels({
 			await refreshManagedModels();
 			setStatus({
 				kind: "info",
-				text: `Ollama refreshed. ${result.discoveredCount} models found, ${result.availableCount} support tools.`,
+				text: t("status.ollamaRefreshed", {
+					discovered: result.discoveredCount,
+					available: result.availableCount,
+				}),
 			});
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) {
@@ -522,7 +545,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						"Could not refresh models from Ollama.",
+						t("errors.ollamaRefresh"),
 				});
 			}
 		} finally {
@@ -545,14 +568,14 @@ export default function WorkspaceModels({
 				current.filter((model) => model.provider !== "ollama"),
 			);
 			await refreshModels().catch(() => {});
-			setStatus({ kind: "info", text: "Ollama disconnected." });
+			setStatus({ kind: "info", text: t("status.ollamaDisconnected") });
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) {
 				onForbidden();
 			} else {
 				setStatus({
 					kind: "error",
-					text: apiErrorDetail(error) ?? "Could not disconnect Ollama.",
+					text: apiErrorDetail(error) ?? t("errors.ollamaDisconnect"),
 				});
 			}
 		} finally {
@@ -624,7 +647,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						`Could not update ${model.displayName}. Please retry.`,
+						t("errors.modelUpdate", { name: model.displayName }),
 				});
 			}
 		} finally {
@@ -673,7 +696,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						`Could not update the default model. Please retry.`,
+						t("errors.defaultUpdate"),
 				});
 			}
 		} finally {
@@ -718,7 +741,7 @@ export default function WorkspaceModels({
 					kind: "error",
 					text:
 						apiErrorDetail(error) ??
-						`Could not update the quick model. Please retry.`,
+						t("errors.quickUpdate"),
 				});
 			}
 		} finally {
@@ -736,14 +759,14 @@ export default function WorkspaceModels({
 		setStatus(null);
 		let summary: string;
 		try {
-			summary = syncSummary(await modelsApi.syncWhitelist());
+			summary = syncSummary(await modelsApi.syncWhitelist(), t, locale);
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) {
 				onForbidden();
 			} else {
 				setStatus({
 					kind: "error",
-					text: apiErrorDetail(error) ?? "Catalog sync failed. Please retry.",
+					text: apiErrorDetail(error) ?? t("errors.sync"),
 				});
 			}
 			setIsSyncing(false);
@@ -758,7 +781,7 @@ export default function WorkspaceModels({
 		} catch {
 			setStatus({
 				kind: "info",
-				text: `${summary} The list below could not be refreshed, reload the page.`,
+				text: t("status.syncedNotRefreshed", { summary }),
 			});
 		} finally {
 			setIsSyncing(false);
@@ -809,20 +832,20 @@ export default function WorkspaceModels({
 
 	const defaultsSection = (
 		<SettingsSection
-			title="Defaults"
-			description="Used whenever a chat, trigger or Slack message does not pick a model."
+			title={t("defaults.title")}
+			description={t("defaults.description")}
 		>
 			<SettingsRow
 				icon={roleIcon(defaultModel)}
-				title="Default model"
-				description="New chats and Slack conversations start with it."
+				title={t("defaults.defaultModel")}
+				description={t("defaults.defaultModelDescription")}
 				control={
 					<SettingsSelect
-						aria-label="Default model"
+						aria-label={t("defaults.defaultModel")}
 						className="w-[220px] max-sm:w-full"
 						value={defaultModel ? `${defaultModel.provider}/${defaultModel.modelId}` : ""}
 						disabled={isLoading || isSyncing || isDefaultUpdating}
-						options={roleOptions(defaultModel, "Automatic")}
+						options={roleOptions(defaultModel, t("defaults.automatic"))}
 						onChange={(key) => {
 							chooseRole(key, defaultModel, handleSetDefault);
 						}}
@@ -832,15 +855,15 @@ export default function WorkspaceModels({
 			{showQuickModel && (
 				<SettingsRow
 					icon={roleIcon(quickModel)}
-					title="Quick model"
-					description="Runs short intermediate steps, such as picking tools."
+					title={t("defaults.quickModel")}
+					description={t("defaults.quickModelDescription")}
 					control={
 						<SettingsSelect
-							aria-label="Quick model"
+							aria-label={t("defaults.quickModel")}
 							className="w-[220px] max-sm:w-full"
 							value={quickModel ? `${quickModel.provider}/${quickModel.modelId}` : ""}
 							disabled={isLoading || isSyncing || isQuickUpdating}
-							options={roleOptions(quickModel, "Same as the conversation")}
+							options={roleOptions(quickModel, t("defaults.sameAsConversation"))}
 							onChange={(key) => {
 								chooseRole(key, quickModel, handleSetQuick);
 							}}
@@ -869,11 +892,11 @@ export default function WorkspaceModels({
 			{!providersFirst && defaultsSection}
 
 			<SettingsSection
-				title="Providers"
+				title={t("providers.title")}
 				description={
 					apiKeysEnabled
-						? "Connect a provider, then enable the models members can pick in chats and triggers. New catalog models start disabled."
-						: "API keys are turned off for this workspace: enabled models run on each member's own Claude or ChatGPT subscription. New catalog models start disabled."
+						? t("providers.description")
+						: t("providers.descriptionSubscriptions")
 				}
 				bare
 			>
@@ -881,12 +904,12 @@ export default function WorkspaceModels({
 					{isLoading ? (
 						<div className="flex items-center justify-center gap-2 px-4 py-12 text-[13px] font-medium text-meta dark:text-panel-dim">
 							<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-							<span>Loading…</span>
+							<span>{tc("loading")}</span>
 						</div>
 					) : loadFailed ? (
 						<div className="px-4 py-12 text-center">
 							<p className="mb-3 text-[13px] font-medium text-meta dark:text-panel-dim">
-								Could not load the workspace models.
+								{t("providers.loadError")}
 							</p>
 							<button
 								type="button"
@@ -895,12 +918,12 @@ export default function WorkspaceModels({
 									void loadManaged();
 								}}
 							>
-								Retry
+								{tc("retry")}
 							</button>
 						</div>
 					) : providerGroups.length === 0 ? (
 						<div className="px-4 py-12 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
-							No model providers are available.
+							{t("providers.empty")}
 						</div>
 					) : (
 						providerGroups.map(({ provider, enabledCount, totalCount }) => {
@@ -933,13 +956,16 @@ export default function WorkspaceModels({
 												<StatusDot on={provider.isConfigured} />
 											</span>
 											<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
-												{credentialSummary(provider, apiKeysEnabled)}
+												{credentialSummary(provider, t, apiKeysEnabled)}
 											</span>
 										</span>
 										<span className="hidden shrink-0 text-[12px] text-meta tabular-nums sm:block dark:text-panel-dim">
 											{totalCount === 0
-												? "No models"
-												: `${enabledCount} of ${totalCount} enabled`}
+												? t("providers.noModels")
+												: t("providers.enabledCount", {
+														enabled: enabledCount,
+														total: totalCount,
+													})}
 										</span>
 										<ChevronRight
 											aria-hidden
@@ -957,10 +983,10 @@ export default function WorkspaceModels({
 			{providersFirst && defaultsSection}
 
 			{showSyncControl && (
-				<SettingsSection title="Catalog">
+				<SettingsSection title={t("catalog.title")}>
 					<SettingsRow
-						title="Model catalog"
-						description="Fetch the latest list of models, prices and capabilities for every provider."
+						title={t("catalog.rowTitle")}
+						description={t("catalog.description")}
 						control={
 							<button
 								type="button"
@@ -971,7 +997,7 @@ export default function WorkspaceModels({
 								className={settingsButtonClass}
 							>
 								<RefreshCw className={isSyncing ? "animate-spin" : undefined} />
-								{isSyncing ? "Syncing…" : "Sync catalog"}
+								{isSyncing ? t("catalog.syncing") : t("catalog.sync")}
 							</button>
 						}
 					/>
@@ -986,9 +1012,9 @@ export default function WorkspaceModels({
 		const showsKeySummary =
 			provider.configurationType !== "base_url" && !isEditingKey && provider.isConfigured;
 		const subscriptionNote = provider.supportsSubscription
-			? `Members can also run enabled models on their own ${
-					provider.name === "anthropic" ? "Claude" : "ChatGPT"
-				} subscription, connected from their profile.`
+			? t("subscriptionNote", {
+					plan: provider.name === "anthropic" ? "Claude" : "ChatGPT",
+				})
 			: null;
 		return (
 			<div className="bg-hover/30 dark:bg-black/10">
@@ -1009,7 +1035,7 @@ export default function WorkspaceModels({
 										setOllamaUrlDraft(event.target.value);
 									}}
 									placeholder="http://localhost:11434"
-									aria-label="Ollama base URL"
+									aria-label={t("ollama.baseUrl")}
 									disabled={pending}
 									className={`h-8 flex-1 font-mono text-[12px] ${settingsInputClass}`}
 								/>
@@ -1020,10 +1046,10 @@ export default function WorkspaceModels({
 										className={settingsPrimaryButtonClass}
 									>
 										{pending
-											? "Connecting…"
+											? t("ollama.connecting")
 											: provider.isConfigured
-												? "Connect and refresh"
-												: "Connect"}
+												? t("ollama.connectAndRefresh")
+												: t("ollama.connect")}
 									</button>
 									{provider.isConfigured && (
 										<>
@@ -1036,7 +1062,7 @@ export default function WorkspaceModels({
 												className={settingsButtonClass}
 											>
 												<RefreshCw />
-												Refresh
+												{tc("refresh")}
 											</button>
 											<button
 												type="button"
@@ -1046,17 +1072,16 @@ export default function WorkspaceModels({
 												}}
 												className={settingsDangerButtonClass}
 											>
-												Disconnect
+												{t("ollama.disconnect")}
 											</button>
 										</>
 									)}
 								</div>
 							</form>
 							<p className="mt-2 text-[12px] leading-relaxed text-meta dark:text-panel-dim">
-								Use <span className="font-mono">localhost:11434</span> when the
-								backend runs on the host,{" "}
-								<span className="font-mono">host.docker.internal:11434</span> from
-								Docker, or any URL the backend can reach.
+								{t.rich("ollama.hint", {
+									mono: (chunks) => <span className="font-mono">{chunks}</span>,
+								})}
 							</p>
 						</div>
 					) : isEditingKey || !provider.isConfigured ? (
@@ -1086,10 +1111,10 @@ export default function WorkspaceModels({
 								}}
 								placeholder={
 									provider.isConfigured
-										? "New API key to replace the current one"
-										: `${providerLabel(provider.name)} API key`
+										? t("key.replacePlaceholder")
+										: t("key.label", { provider: providerLabel(provider.name) })
 								}
-								aria-label={`${providerLabel(provider.name)} API key`}
+								aria-label={t("key.label", { provider: providerLabel(provider.name) })}
 								disabled={pending}
 								className={`h-8 flex-1 font-mono text-[12px] placeholder:font-sans ${settingsInputClass}`}
 							/>
@@ -1099,7 +1124,7 @@ export default function WorkspaceModels({
 									disabled={pending || !keyDrafts[provider.name]?.trim()}
 									className={settingsPrimaryButtonClass}
 								>
-									{pending ? "Saving…" : "Save key"}
+									{pending ? tc("saving") : t("key.save")}
 								</button>
 								{isEditingKey && (
 									<button
@@ -1107,7 +1132,7 @@ export default function WorkspaceModels({
 										onClick={closeKeyEditor}
 										className={settingsButtonClass}
 									>
-										Cancel
+										{tc("cancel")}
 									</button>
 								)}
 							</div>
@@ -1117,7 +1142,7 @@ export default function WorkspaceModels({
 							<div className="min-w-0 flex-1">
 								<p className="flex min-w-0 items-center gap-2 text-[12.5px] text-foreground">
 									<KeyRound aria-hidden className="size-3.5 shrink-0 text-meta" />
-									<span className="truncate">{credentialSummary(provider)}</span>
+									<span className="truncate">{credentialSummary(provider, t)}</span>
 								</p>
 								{subscriptionNote && (
 									<p className="mt-1 text-[12px] leading-[1.45] text-meta text-pretty dark:text-panel-dim">
@@ -1133,7 +1158,7 @@ export default function WorkspaceModels({
 									}}
 									className={settingsButtonClass}
 								>
-									Replace key
+									{t("key.replace")}
 								</button>
 								{provider.source === "database" && (
 									<button
@@ -1145,7 +1170,7 @@ export default function WorkspaceModels({
 										className={settingsDangerButtonClass}
 									>
 										<Trash2 />
-										Remove
+										{tc("remove")}
 									</button>
 								)}
 							</div>
@@ -1167,7 +1192,7 @@ export default function WorkspaceModels({
 						<SearchBar
 							value={searchQuery}
 							onChange={setSearchQuery}
-							placeholder={`Search ${providerLabel(provider.name)} models`}
+							placeholder={t("search", { provider: providerLabel(provider.name) })}
 						/>
 					</div>
 				)}
@@ -1175,8 +1200,8 @@ export default function WorkspaceModels({
 				{visibleModels.length === 0 ? (
 					<div className="border-t border-hairline px-4 py-8 text-center text-[12.5px] text-meta dark:border-white/[0.05] dark:text-panel-dim">
 						{searchQuery.trim()
-							? "No models match your search."
-							: "No models available for this provider."}
+							? t("models.noMatch")
+							: t("models.empty")}
 					</div>
 				) : (
 					<ul>
@@ -1184,14 +1209,14 @@ export default function WorkspaceModels({
 							const key = `${model.provider}/${model.modelId}`;
 							const warning = model.deprecated
 								? model.provider === "ollama"
-									? "Not found on Ollama"
-									: "No longer supported"
+									? t("models.notFoundOnOllama")
+									: t("models.deprecated")
 								: !model.supportsTools && model.isAvailable
-									? "No tool support"
+									? t("models.noTools")
 									: null;
 							const capabilities = [
-								model.multimodal && "Multimodal",
-								model.supportsStructuredOutput && "Structured output",
+								model.multimodal && t("models.multimodal"),
+								model.supportsStructuredOutput && t("models.structuredOutput"),
 							].filter(Boolean);
 							return (
 								<li
@@ -1209,8 +1234,8 @@ export default function WorkspaceModels({
 											>
 												{model.displayName}
 											</span>
-											{model.isDefault && <RolePill>Default</RolePill>}
-											{showQuickModel && model.isQuick && <RolePill>Quick</RolePill>}
+											{model.isDefault && <RolePill>{t("models.default")}</RolePill>}
+											{showQuickModel && model.isQuick && <RolePill>{t("models.quick")}</RolePill>}
 										</div>
 										<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
 											<span className="font-mono">{model.modelId}</span>
@@ -1222,7 +1247,7 @@ export default function WorkspaceModels({
 									</div>
 									<Switch
 										checked={model.isEnabled}
-										aria-label={`Enable ${model.displayName} (${model.modelId})`}
+										aria-label={t("models.enableLabel", { name: model.displayName, id: model.modelId })}
 										disabled={
 											pendingKeys.has(key) ||
 											isSyncing ||

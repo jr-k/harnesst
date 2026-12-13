@@ -20,6 +20,7 @@ import type { FileUIPart } from "./attachments";
 import { PaperclipIcon, XIcon } from "lucide-react";
 import { FileIcon } from "@/components/artifacts/file-type-icon";
 import { nanoid } from "nanoid";
+import { useTranslations } from "next-intl";
 import {
 	type ChangeEvent,
 	type ChangeEventHandler,
@@ -417,6 +418,9 @@ export function PromptInputAttachment({
 	className,
 	...props
 }: PromptInputAttachmentProps) {
+	const t = useTranslations("aiElements.attachments");
+	const tp = useTranslations("aiElements.promptInput");
+	const tc = useTranslations("common");
 	const attachments = usePromptInputAttachments();
 
 	const filename = data.filename || "";
@@ -425,7 +429,7 @@ export function PromptInputAttachment({
 		data.mediaType?.startsWith("image/") && data.url ? "image" : "file";
 	const isImage = mediaType === "image";
 
-	const attachmentLabel = filename || (isImage ? "Image" : "Attachment");
+	const attachmentLabel = filename || (isImage ? t("image") : t("attachment"));
 
 	return (
 		<PromptInputHoverCard>
@@ -442,7 +446,7 @@ export function PromptInputAttachment({
 						<div className="absolute inset-0 flex size-5 items-center justify-center overflow-hidden rounded bg-background transition-opacity group-hover:opacity-0">
 							{isImage ? (
 								<Image
-									alt={filename || "attachment"}
+									alt={filename || t("attachment")}
 									className="size-5 object-cover"
 									height={20}
 									src={data.url}
@@ -456,7 +460,7 @@ export function PromptInputAttachment({
 							)}
 						</div>
 						<Button
-							aria-label="Remove attachment"
+							aria-label={tp("removeAttachment")}
 							className="absolute inset-0 size-5 cursor-pointer rounded p-0 opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 [&>svg]:size-2.5"
 							onClick={(e) => {
 								e.stopPropagation();
@@ -466,7 +470,7 @@ export function PromptInputAttachment({
 							variant="ghost"
 						>
 							<XIcon />
-							<span className="sr-only">Remove</span>
+							<span className="sr-only">{tc("remove")}</span>
 						</Button>
 					</div>
 
@@ -478,7 +482,7 @@ export function PromptInputAttachment({
 					{isImage && (
 						<div className="flex max-h-96 w-96 items-center justify-center overflow-hidden rounded-md border">
 							<Image
-								alt={filename || "attachment preview"}
+								alt={filename || t("attachmentPreview")}
 								className="max-h-full max-w-full object-contain"
 								height={384}
 								src={data.url}
@@ -489,7 +493,7 @@ export function PromptInputAttachment({
 					<div className="flex items-center gap-2.5">
 						<div className="min-w-0 flex-1 space-y-1 px-0.5">
 							<h4 className="truncate font-semibold text-sm leading-none">
-								{filename || (isImage ? "Image" : "Attachment")}
+								{attachmentLabel}
 							</h4>
 							{data.mediaType && (
 								<p className="truncate font-mono text-muted-foreground text-xs">
@@ -600,7 +604,7 @@ export const PromptInput = ({
 	accept,
 	multiple,
 	disableAttachments,
-	attachmentsDisabledMessage = "This model does not support attachments",
+	attachmentsDisabledMessage,
 	globalDrop,
 	syncHiddenInput,
 	maxFiles,
@@ -610,6 +614,7 @@ export const PromptInput = ({
 	children,
 	...props
 }: PromptInputProps) => {
+	const t = useTranslations("aiElements.promptInput");
 	// Try to use a provider controller if present
 	const controller = useOptionalPromptInputController();
 	const usingProvider = !!controller;
@@ -658,7 +663,7 @@ export const PromptInput = ({
 			if (incoming.length && accepted.length === 0) {
 				onError?.({
 					code: "accept",
-					message: "No files match the accepted types.",
+					message: t("errors.noneAccepted"),
 				});
 				return;
 			}
@@ -668,7 +673,7 @@ export const PromptInput = ({
 			if (accepted.length > 0 && sized.length === 0) {
 				onError?.({
 					code: "max_file_size",
-					message: "All files exceed the maximum size.",
+					message: t("errors.allTooLarge"),
 				});
 				return;
 			}
@@ -683,7 +688,7 @@ export const PromptInput = ({
 				if (typeof capacity === "number" && sized.length > capacity) {
 					onError?.({
 						code: "max_files",
-						message: "Too many files. Some were not added.",
+						message: t("errors.tooMany"),
 					});
 				}
 				const next: (FileUIPart & { id: string })[] = [];
@@ -699,7 +704,7 @@ export const PromptInput = ({
 				return prev.concat(next);
 			});
 		},
-		[matchesAccept, maxFiles, maxFileSize, onError],
+		[matchesAccept, maxFiles, maxFileSize, onError, t],
 	);
 
 	const addFiles = usingProvider
@@ -709,7 +714,7 @@ export const PromptInput = ({
 				if (accepted.length !== incoming.length) {
 					onError?.({
 						code: "accept",
-						message: "Some files do not match the accepted types.",
+						message: t("errors.someNotAccepted"),
 					});
 				}
 				const sized = accepted.filter(
@@ -718,7 +723,7 @@ export const PromptInput = ({
 				if (sized.length !== accepted.length) {
 					onError?.({
 						code: "max_file_size",
-						message: "Some files exceed the maximum size.",
+						message: t("errors.someTooLarge"),
 					});
 				}
 				const capacity =
@@ -729,7 +734,7 @@ export const PromptInput = ({
 				if (capped.length !== sized.length) {
 					onError?.({
 						code: "max_files",
-						message: "Too many files. Some were not added.",
+						message: t("errors.tooMany"),
 					});
 				}
 				if (capped.length > 0) controller.attachments.add(capped);
@@ -1000,12 +1005,12 @@ export const PromptInput = ({
 			<AttachmentsDisabledContext.Provider value={!!disableAttachments}>
 			<input
 				accept={accept}
-				aria-label="Upload files"
+				aria-label={t("uploadFiles")}
 				className="hidden"
 				multiple={multiple}
 				onChange={handleChange}
 				ref={inputRef}
-				title="Upload files"
+				title={t("uploadFiles")}
 				type="file"
 			/>
 			<form
@@ -1036,7 +1041,7 @@ export const PromptInput = ({
 						>
 							{disableAttachments && (
 								<span className="rounded-[4px] border border-destructive/30 bg-card px-3 py-1.5 text-[13px] font-medium text-destructive shadow-sm">
-									{attachmentsDisabledMessage}
+									{attachmentsDisabledMessage ?? t("attachmentsUnsupported")}
 								</span>
 							)}
 						</div>
@@ -1098,9 +1103,10 @@ export const PromptInputTextarea = ({
 	onChange,
 	onKeyDown,
 	className,
-	placeholder = "How can I help you?",
+	placeholder,
 	...props
 }: PromptInputTextareaProps) => {
+	const t = useTranslations("aiElements.promptInput");
 	const controller = useOptionalPromptInputController();
 	const attachments = usePromptInputAttachments();
 	const attachmentsDisabled = useContext(AttachmentsDisabledContext);
@@ -1200,7 +1206,7 @@ export const PromptInputTextarea = ({
 			onCompositionStart={() => { setIsComposing(true); }}
 			onKeyDown={handleKeyDown}
 			onPaste={handlePaste}
-			placeholder={placeholder}
+			placeholder={placeholder ?? t("placeholder")}
 			{...props}
 			{...controlledProps}
 		/>

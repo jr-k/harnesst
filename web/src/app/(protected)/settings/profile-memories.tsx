@@ -15,6 +15,7 @@ import {
 	Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import {
@@ -35,6 +36,7 @@ import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { SettingsGroup, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as memoriesApi from "@/lib/api/resources/memories";
 import type {
 	Memory,
@@ -57,8 +59,8 @@ type MemoryDraft = {
 
 const emptyLibrary: MemoryLibrary = { categories: [], total: 0 };
 
-function updatedLabel(value: string): string {
-	return new Intl.DateTimeFormat("en-US", {
+function updatedLabel(value: string, locale: string): string {
+	return new Intl.DateTimeFormat(locale, {
 		day: "numeric",
 		month: "short",
 		year: "numeric",
@@ -80,6 +82,8 @@ function MemoryEditor({
 	onChange: (draft: MemoryDraft) => void;
 	onSave: () => void;
 }) {
+	const t = useTranslations("settings.memories.editor");
+	const tc = useTranslations("common");
 	if (!draft) return null;
 	const editing = draft.id !== null;
 	return (
@@ -92,16 +96,16 @@ function MemoryEditor({
 			<DialogContent>
 				<DialogHeader>
 					<DialogTitle>
-						{editing ? "Edit memory" : "New memory"}
+						{editing ? t("editTitle") : t("newTitle")}
 					</DialogTitle>
 					<DialogDescription>
-						A short, durable fact your assistants can reuse when relevant.
+						{t("description")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid gap-4">
 					<label>
 						<span className="mb-1.5 block text-[10px] font-semibold text-subtle">
-							Category
+							{t("category")}
 						</span>
 						<Select
 							value={draft.categoryId}
@@ -117,13 +121,13 @@ function MemoryEditor({
 					</label>
 					<label>
 						<span className="mb-1.5 block text-[10px] font-semibold text-subtle">
-							Title
+							{t("title")}
 						</span>
 						<input
 							value={draft.title}
 							disabled={busy}
 							maxLength={200}
-							placeholder="Home address"
+							placeholder={t("titlePlaceholder")}
 							onChange={(event) => {
 								onChange({ ...draft, title: event.target.value });
 							}}
@@ -132,14 +136,14 @@ function MemoryEditor({
 					</label>
 					<label>
 						<span className="mb-1.5 block text-[10px] font-semibold text-subtle">
-							Information
+							{t("content")}
 						</span>
 						<textarea
 							value={draft.content}
 							disabled={busy}
 							maxLength={10_000}
 							rows={5}
-							placeholder="7 Galilee Street, Villeurbanne"
+							placeholder={t("contentPlaceholder")}
 							onChange={(event) => {
 								onChange({ ...draft, content: event.target.value });
 							}}
@@ -155,7 +159,7 @@ function MemoryEditor({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={
@@ -166,7 +170,7 @@ function MemoryEditor({
 						}
 						onClick={onSave}
 					>
-						{busy ? "Saving…" : editing ? "Save" : "Add"}
+						{busy ? tc("saving") : editing ? tc("save") : tc("add")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>
@@ -175,6 +179,9 @@ function MemoryEditor({
 }
 
 export default function ProfileMemories() {
+	const t = useTranslations("settings.memories");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const confirmDialog = useConfirmDialog();
 	const [library, setLibrary] = useState<MemoryLibrary>(emptyLibrary);
 	const [autoCapture, setAutoCapture] = useState(false);
@@ -226,7 +233,7 @@ export default function ProfileMemories() {
 			setError(
 				getApiErrorMessage(
 					reason,
-					"Your memories could not be fully loaded right now.",
+					getTranslator("settings.memories")("errors.load"),
 				),
 			);
 		}
@@ -238,24 +245,24 @@ export default function ProfileMemories() {
 	}, []);
 
 	const filteredCategories = useMemo(() => {
-		const term = query.trim().toLocaleLowerCase("en-US");
+		const term = query.trim().toLocaleLowerCase(locale);
 		if (!term) return library.categories;
 		return library.categories
 			.map((category) => {
-				if (category.name.toLocaleLowerCase("en-US").includes(term)) {
+				if (category.name.toLocaleLowerCase(locale).includes(term)) {
 					return category;
 				}
 				return {
 					...category,
 					memories: category.memories.filter((memory) =>
 						[memory.title, memory.content, memory.key].some((value) =>
-							value.toLocaleLowerCase("en-US").includes(term),
+							value.toLocaleLowerCase(locale).includes(term),
 						),
 					),
 				};
 			})
 			.filter((category) => category.memories.length > 0);
-	}, [library.categories, query]);
+	}, [library.categories, query, locale]);
 	const allCategoriesOpen =
 		library.categories.length > 0 &&
 		library.categories.every((category) => openCategories.has(category.id));
@@ -276,7 +283,7 @@ export default function ProfileMemories() {
 			await load();
 		} catch (caught: unknown) {
 			toast.error(
-				getApiErrorMessage(caught, "The category could not be saved."),
+				getApiErrorMessage(caught, t("errors.saveCategory")),
 			);
 		} finally {
 			setSaving(false);
@@ -308,7 +315,7 @@ export default function ProfileMemories() {
 			await load();
 		} catch (caught: unknown) {
 			toast.error(
-				getApiErrorMessage(caught, "The memory could not be saved."),
+				getApiErrorMessage(caught, t("errors.saveMemory")),
 			);
 		} finally {
 			setSaving(false);
@@ -317,12 +324,12 @@ export default function ProfileMemories() {
 
 	const deleteCategory = async (category: MemoryCategoryGroup) => {
 		const confirmed = await confirmDialog({
-			title: `Delete “${category.name}”?`,
+			title: t("deleteCategory.title", { name: category.name }),
 			description:
 				category.memoryCount > 0
-					? `This category and its ${category.memoryCount} ${category.memoryCount === 1 ? "memory" : "memories"} will be permanently deleted.`
-					: "This empty category will be permanently deleted.",
-			confirmLabel: "Delete category",
+					? t("deleteCategory.description", { count: category.memoryCount })
+					: t("deleteCategory.emptyDescription"),
+			confirmLabel: t("deleteCategory.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -331,16 +338,16 @@ export default function ProfileMemories() {
 			await load();
 		} catch (caught: unknown) {
 			toast.error(
-				getApiErrorMessage(caught, "The category could not be deleted."),
+				getApiErrorMessage(caught, t("errors.deleteCategory")),
 			);
 		}
 	};
 
 	const deleteMemory = async (memory: Memory) => {
 		const confirmed = await confirmDialog({
-			title: `Delete “${memory.title}”?`,
-			description: "This memory will no longer be available in your conversations.",
-			confirmLabel: "Delete memory",
+			title: t("deleteMemory.title", { name: memory.title }),
+			description: t("deleteMemory.description"),
+			confirmLabel: t("deleteMemory.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -349,7 +356,7 @@ export default function ProfileMemories() {
 			await load();
 		} catch (caught: unknown) {
 			toast.error(
-				getApiErrorMessage(caught, "The memory could not be deleted."),
+				getApiErrorMessage(caught, t("errors.deleteMemory")),
 			);
 		}
 	};
@@ -383,7 +390,7 @@ export default function ProfileMemories() {
 			toast.error(
 				getApiErrorMessage(
 					caught,
-					"The category order could not be saved.",
+					t("errors.reorder"),
 				),
 			);
 		} finally {
@@ -404,7 +411,7 @@ export default function ProfileMemories() {
 			toast.error(
 				getApiErrorMessage(
 					caught,
-					"The preference could not be saved.",
+					t("errors.preference"),
 				),
 			);
 		} finally {
@@ -416,8 +423,8 @@ export default function ProfileMemories() {
 		<div className="flex flex-col gap-4">
 			<SettingsGroup>
 				<SettingsRow
-					title="Automatic capture"
-					description="Let conversations remember information about you. Content resembling passwords, authentication secrets or payment card numbers is rejected."
+					title={t("autoCapture.title")}
+					description={t("autoCapture.description")}
 					control={
 						<Switch
 							checked={autoCapture}
@@ -425,17 +432,17 @@ export default function ProfileMemories() {
 							onCheckedChange={(checked) => {
 								void updateAutoCapture(checked);
 							}}
-							aria-label="Allow automatic memory capture"
+							aria-label={t("autoCapture.label")}
 						/>
 					}
 				/>
 				<div className="flex items-center gap-2 px-4 py-2.5 text-[12px] text-meta dark:text-panel-dim">
 					<Brain className="size-3.5" />
 					<span className="min-w-0 flex-1">
-						Memories are account-wide and can always be edited here.
+						{t("accountWide")}
 					</span>
 					<span className="tabular-nums">
-						{library.total} {library.total === 1 ? "memory" : "memories"}
+						{t("count", { count: library.total })}
 					</span>
 				</div>
 			</SettingsGroup>
@@ -446,11 +453,11 @@ export default function ProfileMemories() {
 						<Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-meta" />
 						<input
 							value={query}
-							aria-label="Search your memories"
+							aria-label={t("search")}
 							onChange={(event) => {
 								setQuery(event.target.value);
 							}}
-							placeholder="Search your memories…"
+							placeholder={t("searchPlaceholder")}
 							className={`${inputClass} pl-9`}
 						/>
 					</label>
@@ -466,24 +473,24 @@ export default function ProfileMemories() {
 										),
 							);
 						}}
-						className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-input px-3.5 py-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-default disabled:opacity-40"
+						className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input px-3.5 py-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-default disabled:opacity-40"
 					>
 						<ChevronsDown
 							className={`size-3.5 transition-transform ${
 								allCategoriesOpen ? "rotate-180" : ""
 							}`}
 						/>
-						{allCategoriesOpen ? "Collapse all" : "Expand all"}
+						{allCategoriesOpen ? t("collapseAll") : t("expandAll")}
 					</button>
 					<button
 						type="button"
 						onClick={() => {
 							setCategoryDraft({ id: null, name: "" });
 						}}
-						className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-input px-3.5 py-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover"
+						className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input px-3.5 py-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover"
 					>
 						<Plus className="size-3.5" />
-						Category
+						{t("addCategory")}
 					</button>
 					<button
 						type="button"
@@ -498,10 +505,10 @@ export default function ProfileMemories() {
 								content: "",
 							});
 						}}
-						className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[7px] bg-foreground px-3.5 py-2.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
+						className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3.5 py-2.5 text-[12.5px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
 					>
 						<Plus className="size-3.5" />
-						Memory
+						{t("addMemory")}
 					</button>
 				</div>
 
@@ -516,7 +523,7 @@ export default function ProfileMemories() {
 							}}
 							className="ml-2 cursor-pointer font-semibold underline underline-offset-2"
 						>
-							Retry
+							{tc("retry")}
 						</button>
 					</div>
 				)}
@@ -533,12 +540,12 @@ export default function ProfileMemories() {
 								<Database className="size-4" />
 							</span>
 							<p className="mt-3 text-[13px] font-semibold text-foreground">
-								{query ? "No memories found" : "No memories saved"}
+								{query ? t("empty.noResults") : t("empty.none")}
 							</p>
 							<p className="mt-1 max-w-sm text-[12px] leading-5 text-subtle">
 								{query
-									? "Try another search term."
-									: "Create a category first, then add information you want to recall later."}
+									? t("empty.noResultsDescription")
+									: t("empty.noneDescription")}
 							</p>
 						</div>
 					) : (
@@ -574,7 +581,7 @@ export default function ProfileMemories() {
 										<div className="flex shrink-0 items-center">
 											<button
 												type="button"
-												title="Move up"
+												title={t("moveUp")}
 												disabled={
 													reorderSaving || index === 0 || Boolean(query)
 												}
@@ -587,7 +594,7 @@ export default function ProfileMemories() {
 											</button>
 											<button
 												type="button"
-												title="Move down"
+												title={t("moveDown")}
 												disabled={
 													reorderSaving ||
 													index === filteredCategories.length - 1 ||
@@ -602,7 +609,7 @@ export default function ProfileMemories() {
 											</button>
 											<button
 												type="button"
-												title="Rename"
+												title={tc("rename")}
 												onClick={() => {
 													setCategoryDraft({
 														id: category.id,
@@ -615,7 +622,7 @@ export default function ProfileMemories() {
 											</button>
 											<button
 												type="button"
-												title="Delete"
+												title={tc("delete")}
 												onClick={() => {
 													void deleteCategory(category);
 												}}
@@ -640,7 +647,7 @@ export default function ProfileMemories() {
 												className="flex w-full cursor-pointer items-center justify-center gap-1.5 px-4 py-7 text-[12px] font-medium text-meta transition-colors hover:bg-hover/40 hover:text-foreground dark:hover:bg-white/5"
 											>
 												<Plus className="size-3.5" />
-												Add the first memory
+												{t("addFirst")}
 											</button>
 										) : (
 											<div className="divide-y divide-border">
@@ -662,8 +669,8 @@ export default function ProfileMemories() {
 																	}`}
 																>
 																	{memory.source === "assistant"
-																		? "Conversation"
-																		: "Manual"}
+																		? t("source.conversation")
+																		: t("source.manual")}
 																</span>
 															</div>
 															<p className="mt-1 whitespace-pre-wrap text-[12.5px] leading-5 text-subtle dark:text-panel-body">
@@ -671,13 +678,15 @@ export default function ProfileMemories() {
 															</p>
 															<div className="mt-2 flex items-center gap-1.5 font-mono text-[9.5px] text-meta">
 																<Clock3 className="size-3" />
-																Updated {updatedLabel(memory.updatedAt)}
+																{t("updated", {
+																	date: updatedLabel(memory.updatedAt, locale),
+																})}
 															</div>
 														</div>
 														<div className="flex shrink-0 items-center opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
 															<button
 																type="button"
-																title="Edit"
+																title={tc("edit")}
 																onClick={() => {
 																	setMemoryDraft({
 																		id: memory.id,
@@ -692,7 +701,7 @@ export default function ProfileMemories() {
 															</button>
 															<button
 																type="button"
-																title="Delete"
+																title={tc("delete")}
 																onClick={() => {
 																	void deleteMemory(memory);
 																}}
@@ -722,21 +731,19 @@ export default function ProfileMemories() {
 				<DialogContent>
 					<DialogHeader>
 						<DialogTitle>
-							{categoryDraft?.id
-								? "Rename category"
-								: "New category"}
+							{categoryDraft?.id ? t("category.renameTitle") : t("category.newTitle")}
 						</DialogTitle>
 						<DialogDescription>
-							Group information by topic: home, work, preferences, people…
+							{t("category.description")}
 						</DialogDescription>
 					</DialogHeader>
 					<input
 						autoFocus
 						value={categoryDraft?.name ?? ""}
-						aria-label="Category name"
+						aria-label={t("category.nameLabel")}
 						disabled={saving}
 						maxLength={100}
-						placeholder="Home"
+						placeholder={t("category.namePlaceholder")}
 						onChange={(event) => {
 							setCategoryDraft((current) =>
 								current ? { ...current, name: event.target.value } : current,
@@ -758,7 +765,7 @@ export default function ProfileMemories() {
 								setCategoryDraft(null);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton
 							disabled={saving || !categoryDraft?.name.trim()}
@@ -766,7 +773,7 @@ export default function ProfileMemories() {
 								void saveCategory();
 							}}
 						>
-							{saving ? "Saving…" : "Save"}
+							{saving ? tc("saving") : tc("save")}
 						</DialogButton>
 					</DialogFooter>
 				</DialogContent>

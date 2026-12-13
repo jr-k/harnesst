@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 interface SearchBarProps {
@@ -11,13 +12,14 @@ interface SearchBarProps {
 }
 
 export function SearchBar({
-	placeholder = "Search...",
+	placeholder,
 	value,
 	onChange,
 	className = "",
 	hint,
 	focusOnModK = false,
 }: SearchBarProps) {
+	const t = useTranslations("ui");
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
@@ -48,7 +50,7 @@ export function SearchBar({
 			<input
 				ref={inputRef}
 				type="text"
-				placeholder={placeholder}
+				placeholder={placeholder ?? t("searchPlaceholder")}
 				value={value}
 				onChange={(e) => {
 					onChange(e.target.value);

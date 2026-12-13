@@ -1,0 +1,13 @@
+{
+	"appDescription": "Platforma do tworzenia asystentów opartych na AI",
+	"manifestDescription": "Twórz asystentów AI opartych na MCP i korzystaj z nich.",
+	"resourceInUse": {
+		"title": "{resource}: przypisano do agentów",
+		"description": "Element „{name}” jest nadal włączony {count, plural, one {w tym agencie} few {w tych # agentach} many {w tych # agentach} other {w tych # agentach}}.",
+		"detachNote": "Element „{name}” zostanie automatycznie odłączony. {count, plural, one {Ten agent straci} few {Ci agenci stracą} many {Ci agenci stracą} other {Ci agenci stracą}} {consequence}. Rozmowy pozostaną bez zmian.",
+		"acknowledgeLabel": "Potwierdź odłączenie i usunięcie",
+		"acknowledge": "Rozumiem, że element <strong>{name}</strong> zostanie odłączony od {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}} i trwale usunięty.",
+		"confirm": "Odłącz od {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}} i usuń",
+		"deleteFailed": "Nie udało się usunąć „{name}”. Spróbuj ponownie."
+	}
+}

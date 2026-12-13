@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "ไม่สามารถบันทึกการมองเห็นของโปรเจกต์ได้",
+		"saving": "กำลังบันทึกการมองเห็นของโปรเจกต์"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "เอเจนต์",
+			"project": "โปรเจกต์",
+			"trigger": "ทริกเกอร์",
+			"mcpServer": "เซิร์ฟเวอร์ MCP",
+			"skill": "สกิล"
+		},
+		"roles": {
+			"target": "ที่ร้องขอ",
+			"required": "จำเป็น",
+			"suggested": "แนะนำ"
+		},
+		"cannotManage": "คุณไม่สามารถเปลี่ยนรายการนี้ด้วยตนเองได้",
+		"applyFailed": "ไม่สามารถใช้การเปลี่ยนแปลงสิทธิ์การเข้าถึงได้",
+		"title": "ตรวจสอบการเปลี่ยนแปลงสิทธิ์การเข้าถึง",
+		"description": "การเปลี่ยนผู้ที่เข้าถึง <strong>{name}</strong> ได้จะส่งผลต่อทรัพยากรที่เชื่อมโยงอยู่",
+		"descriptionWithSummary": "การเปลี่ยนผู้ที่เข้าถึง <strong>{name}</strong> ได้จะส่งผลต่อทรัพยากรที่เชื่อมโยงอยู่: {summary}",
+		"descriptionFallback": "การเปลี่ยนแปลงนี้ส่งผลต่อทรัพยากรที่เชื่อมโยงอยู่",
+		"summaryBoth": "{required, plural, other {การเปลี่ยนแปลงที่จำเป็น # รายการ}} และ{suggested, plural, other {คำแนะนำ # รายการ}}",
+		"summaryRequired": "{required, plural, other {การเปลี่ยนแปลงที่จำเป็น # รายการ}}",
+		"summarySuggested": "{suggested, plural, other {คำแนะนำ # รายการ}}",
+		"blocked": "ยังไม่สามารถใช้การเปลี่ยนแปลงนี้ได้",
+		"optionalHint": "คำแนะนำเป็นตัวเลือก: คุณสามารถเปลี่ยนเฉพาะ {name} และแชร์ส่วนที่เหลือภายหลังได้",
+		"optionalHintFallback": "คำแนะนำเป็นตัวเลือก: คุณสามารถเปลี่ยนเฉพาะทรัพยากรที่ร้องขอและแชร์ส่วนที่เหลือภายหลังได้",
+		"onlyThis": "{kind, select, agent {เฉพาะเอเจนต์นี้} project {เฉพาะโปรเจกต์นี้} trigger {เฉพาะทริกเกอร์นี้} mcpServer {เฉพาะเซิร์ฟเวอร์ MCP นี้} other {เฉพาะสกิลนี้}}",
+		"skipSuggestions": "ข้ามคำแนะนำ",
+		"applying": "กำลังใช้…",
+		"apply": "ใช้{count, plural, other {การเปลี่ยนแปลง # รายการ}}"
+	}
+}

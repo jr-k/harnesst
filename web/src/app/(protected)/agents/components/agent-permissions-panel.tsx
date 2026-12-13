@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Trash2, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as usersApi from "@/lib/api/resources/users";
 import { SearchBar } from "@/components/ui/search-bar";
@@ -23,12 +24,6 @@ interface AgentPermissionsPanelProps {
 	ownerId: string;
 }
 
-const PERMISSION_LABELS: Record<PermissionLevel, string> = {
-	admin: "Admin",
-	editor: "Editor",
-	member: "Member",
-};
-
 /**
  * The Permissions editor tab: explicit user grants for this agent. Team access
  * is the agent's visibility scope and is edited with the main config.
@@ -39,6 +34,9 @@ export default function AgentPermissionsPanel({
 	agentId,
 	ownerId,
 }: AgentPermissionsPanelProps) {
+	const t = useTranslations("agents.permissions");
+	const tRoles = useTranslations("agents.roles");
+	const tc = useTranslations("common");
 	const [allUsers, setAllUsers] = useState<User[]>([]);
 	const [permissions, setPermissions] = useState<PermissionRow[]>([]);
 	const [savedSnapshot, setSavedSnapshot] = useState<string>("");
@@ -142,9 +140,9 @@ export default function AgentPermissionsPanel({
 						onClick={() => {
 							void handleSave();
 						}}
-						className="shrink-0 cursor-pointer rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+						className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
 					>
-						{isSaving ? "Saving…" : "Save permissions"}
+						{isSaving ? tc("saving") : t("save")}
 					</button>
 				)}
 			</div>
@@ -163,7 +161,7 @@ export default function AgentPermissionsPanel({
 						}}
 					>
 						<SearchBar
-							placeholder="Search users by name or email…"
+							placeholder={t("searchPlaceholder")}
 							value={search}
 							onChange={setSearch}
 						/>
@@ -193,7 +191,7 @@ export default function AgentPermissionsPanel({
 										/>
 										<span className="min-w-0 flex-1">
 											<span className="block truncate text-[13.5px] font-semibold text-foreground">
-												{user.name || "Unnamed"}
+												{user.name || t("unnamed")}
 											</span>
 											<span className="block truncate font-mono text-[11px] text-meta dark:text-panel-dim">
 												{user.email}
@@ -206,7 +204,7 @@ export default function AgentPermissionsPanel({
 
 						{search.trim() && searchResults.length === 0 && !isLoading && (
 							<div className="absolute left-0 right-0 top-full z-10 mt-2 rounded-[10px] border border-border bg-popover py-4 text-center text-[13px] text-meta shadow-composer dark:text-panel-dim">
-								No users found.
+								{t("noUsers")}
 							</div>
 						)}
 					</div>
@@ -224,14 +222,14 @@ export default function AgentPermissionsPanel({
 								/>
 								<span className="min-w-0 flex-1">
 									<span className="block truncate text-[13.5px] font-semibold text-foreground">
-										{owner.name || "Unnamed"}
+										{owner.name || t("unnamed")}
 									</span>
 									<span className="block truncate font-mono text-[11px] text-meta dark:text-panel-dim">
 										{owner.email}
 									</span>
 								</span>
 								<span className="rounded-[4px] bg-success-bg px-2 py-0.5 text-[9.5px] font-semibold text-success">
-									Owner
+									{tRoles("owner")}
 								</span>
 							</div>
 						)}
@@ -251,7 +249,7 @@ export default function AgentPermissionsPanel({
 								/>
 								<span className="min-w-0 flex-1">
 									<span className="block truncate text-[13.5px] font-semibold text-foreground">
-										{user.name || "Unnamed"}
+										{user.name || t("unnamed")}
 									</span>
 									<span className="block truncate font-mono text-[11px] text-meta dark:text-panel-dim">
 										{user.email}
@@ -259,19 +257,19 @@ export default function AgentPermissionsPanel({
 								</span>
 								<DropdownMenu
 									trigger={
-										<button className="flex w-[96px] cursor-pointer items-center justify-between gap-1 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover">
-											<span>{PERMISSION_LABELS[user.permission]}</span>
+										<button className="flex min-w-[96px] cursor-pointer items-center whitespace-nowrap justify-between gap-1 rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover">
+											<span>{tRoles(user.permission)}</span>
 											<ChevronDown className="size-3.5 shrink-0 text-meta" />
 										</button>
 									}
 									items={[
-										{ label: "Admin", onClick: () => { updatePermission(user.id, "admin"); }, active: user.permission === "admin" },
-										{ label: "Editor", onClick: () => { updatePermission(user.id, "editor"); }, active: user.permission === "editor" },
-										{ label: "Member", onClick: () => { updatePermission(user.id, "member"); }, active: user.permission === "member" },
+										{ label: tRoles("admin"), onClick: () => { updatePermission(user.id, "admin"); }, active: user.permission === "admin" },
+										{ label: tRoles("editor"), onClick: () => { updatePermission(user.id, "editor"); }, active: user.permission === "editor" },
+										{ label: tRoles("member"), onClick: () => { updatePermission(user.id, "member"); }, active: user.permission === "member" },
 									]}
 								/>
 								<button
-									aria-label={`Remove ${user.name ?? "user"}`}
+									aria-label={t("remove", { name: user.name ?? t("user") })}
 									className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-all hover:bg-hover hover:text-foreground md:opacity-0 md:group-hover:opacity-100 dark:text-panel-dim dark:hover:bg-white/10"
 									onClick={() => { removeUser(user.id); }}
 								>
@@ -282,7 +280,7 @@ export default function AgentPermissionsPanel({
 
 						{!owner && permittedUsers.length === 0 && !isLoading && (
 							<div className="px-4 py-10 text-center text-[13px] text-meta dark:text-panel-dim">
-								No permissions set. Search for users to add.
+								{t("empty")}
 							</div>
 						)}
 					</div>

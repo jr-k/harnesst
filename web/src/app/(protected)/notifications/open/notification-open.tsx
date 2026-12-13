@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircle, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -15,6 +16,7 @@ export default function NotificationOpen({
 	agentId: string | null;
 	threadId: string | null;
 }) {
+	const t = useTranslations("notifications.open");
 	const router = useRouter();
 	const activeWorkspaceId = useWorkspacesStore(
 		(state) => state.activeWorkspaceId,
@@ -26,9 +28,9 @@ export default function NotificationOpen({
 	const [navigationError, setNavigationError] = useState<string | null>(null);
 	const validationError =
 		!workspaceId || !agentId || !threadId
-			? "This notification link is incomplete."
+			? t("incompleteLink")
 			: !workspaces.some((workspace) => workspace.id === workspaceId)
-				? "You no longer have access to this workspace."
+				? t("noWorkspaceAccess")
 				: null;
 	const error = validationError ?? navigationError;
 
@@ -44,13 +46,14 @@ export default function NotificationOpen({
 				window.location.replace(destination);
 			})
 			.catch(() => {
-				setNavigationError("Could not switch to the notification workspace.");
+				setNavigationError(t("switchFailed"));
 			});
 	}, [
 		activeWorkspaceId,
 		agentId,
 		router,
 		selectWorkspace,
+		t,
 		threadId,
 		validationError,
 		workspaceId,
@@ -65,7 +68,7 @@ export default function NotificationOpen({
 							<AlertCircle className="size-5" aria-hidden="true" />
 						</span>
 						<p className="mt-4 text-[14px] font-semibold text-foreground">
-							Could not open the conversation
+							{t("errorTitle")}
 						</p>
 						<p className="mt-1.5 text-[12.5px] leading-5 text-subtle">
 							{error}
@@ -78,7 +81,7 @@ export default function NotificationOpen({
 							aria-hidden="true"
 						/>
 						<p className="mt-3 text-[12.5px] font-medium text-subtle">
-							Opening the conversation…
+							{t("opening")}
 						</p>
 					</>
 				)}

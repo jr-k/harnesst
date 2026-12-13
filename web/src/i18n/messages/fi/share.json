@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Jaettu keskustelu",
+	"unavailableTitle": "Keskustelu ei ole saatavilla",
+	"unavailableDescription": "Tämä linkki on virheellinen tai julkaisu on poistettu.",
+	"published": "Julkaistu {date}",
+	"memoriesOn": "Muistit käytössä",
+	"memoriesOff": "Muistit pois käytöstä",
+	"activitySummary": "{messages, plural, one {# viesti} other {# viestiä}} ja {tools, plural, one {# työkalukutsu} other {# työkalukutsua}}",
+	"messageCount": "{count, plural, one {# viesti} other {# viestiä}}",
+	"callCount": "/ {count, plural, one {# kutsu} other {# kutsua}}",
+	"readOnly": "Vain luku",
+	"reasoning": "Päättely",
+	"promptSent": "Kehote lähetetty: {date}",
+	"responseTime": "Vastausaika: {duration}",
+	"codeExecution": "Koodin suoritus",
+	"webSearch": "Verkkohaku",
+	"imageUnavailable": "Tämä jaettu kuva ei ole saatavilla.",
+	"downloadFile": "Lataa {filename}",
+	"fileSizeUnavailable": "{size} / Ei saatavilla",
+	"units": {
+		"bytes": "{size} t",
+		"kilobytes": "{size} kt",
+		"megabytes": "{size} Mt"
+	},
+	"toolCall": {
+		"completed": "Valmis",
+		"failed": "Epäonnistui",
+		"incomplete": "Kesken",
+		"truncated": "Näytetään esikatselu. Alkuperäinen tulos sisältää {count, plural, one {# merkin} other {# merkkiä}}."
+	},
+	"activity": {
+		"title": "Keskustelun aktiivisuus",
+		"yourMessages": "Omat viestisi",
+		"assistantMessages": "Avustajan viestit",
+		"completedToolCalls": "Valmiit työkalukutsut",
+		"failedToolCalls": "Epäonnistuneet työkalukutsut",
+		"incompleteToolCalls": "Keskeneräiset työkalukutsut",
+		"explanation": "Työkalukutsu on yksi MCP-palvelimelta tai hiekkalaatikolta pyydetty toiminto."
+	},
+	"cost": {
+		"unavailable": "Kustannus ei ole saatavilla",
+		"details": "Kustannuserittely",
+		"modelCalls": "Mallikutsut",
+		"tokens": "Tokenit",
+		"cost": "Kustannus",
+		"total": "Yhteensä",
+		"knownSubtotal": "Tunnettu välisumma",
+		"input": "Syöte",
+		"cachedInput": "Välimuistissa oleva syöte",
+		"cacheWrite": "Välimuistiin kirjoitus",
+		"output": "Tuloste",
+		"incompleteSubtotal": "{unpriced}/{total, plural, one {# mallikutsu} other {# mallikutsua}} ilman hintaa tai käyttötietoja. Tämä välisumma kattaa vain hinnoitellut kutsut.",
+		"incompleteTotal": "{unpriced}/{total, plural, one {# mallikutsu} other {# mallikutsua}} ilman tallennettua hintaa tai käyttötietoja."
+	}
+}

@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Conversación compartida",
+	"unavailableTitle": "Conversación no disponible",
+	"unavailableDescription": "Este enlace no es válido o la publicación se ha retirado.",
+	"published": "Publicada el {date}",
+	"memoriesOn": "Memoria activada",
+	"memoriesOff": "Memoria desactivada",
+	"activitySummary": "{messages, plural, one {# mensaje} other {# mensajes}} y {tools, plural, one {# llamada a herramienta} other {# llamadas a herramientas}}",
+	"messageCount": "{count, plural, one {# mensaje} other {# mensajes}}",
+	"callCount": "/ {count, plural, one {# llamada} other {# llamadas}}",
+	"readOnly": "Solo lectura",
+	"reasoning": "Razonamiento",
+	"promptSent": "Prompt enviado: {date}",
+	"responseTime": "Tiempo de respuesta: {duration}",
+	"codeExecution": "Ejecución de código",
+	"webSearch": "Búsqueda web",
+	"imageUnavailable": "Esta imagen compartida no está disponible.",
+	"downloadFile": "Descargar {filename}",
+	"fileSizeUnavailable": "{size} / No disponible",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Completada",
+		"failed": "Fallida",
+		"incomplete": "Incompleta",
+		"truncated": "Se muestra una vista previa. El resultado original contiene {count, plural, one {# carácter} other {# caracteres}}."
+	},
+	"activity": {
+		"title": "Actividad de la conversación",
+		"yourMessages": "Tus mensajes",
+		"assistantMessages": "Mensajes del asistente",
+		"completedToolCalls": "Llamadas a herramientas completadas",
+		"failedToolCalls": "Llamadas a herramientas fallidas",
+		"incompleteToolCalls": "Llamadas a herramientas incompletas",
+		"explanation": "Una llamada a herramienta es una acción solicitada a un servidor MCP o al sandbox."
+	},
+	"cost": {
+		"unavailable": "Coste no disponible",
+		"details": "Detalle del coste",
+		"modelCalls": "Llamadas al modelo",
+		"tokens": "Tokens",
+		"cost": "Coste",
+		"total": "Total",
+		"knownSubtotal": "Subtotal conocido",
+		"input": "Entrada",
+		"cachedInput": "Entrada en caché",
+		"cacheWrite": "Escritura en caché",
+		"output": "Salida",
+		"incompleteSubtotal": "De {total, plural, one {# llamada al modelo} other {# llamadas al modelo}}, {unpriced, plural, one {# no tiene} other {# no tienen}} precio ni uso. Este subtotal solo cubre las llamadas con precio.",
+		"incompleteTotal": "De {total, plural, one {# llamada al modelo} other {# llamadas al modelo}}, {unpriced, plural, one {# no tiene} other {# no tienen}} precio ni uso registrados."
+	}
+}

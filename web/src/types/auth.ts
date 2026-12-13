@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 import type { WorkspaceRole } from "@/types/users";
 
 /** Which agent a new conversation opens with. */
@@ -27,6 +28,8 @@ export interface CurrentUser {
 	/** Desktop only: Computer actions run without asking for approval. */
 	autoApproveComputerTools: boolean;
 	timezone: string | null;
+	/** Interface language; null follows the browser. */
+	language: Locale | null;
 	supervision: {
 		actorId: string;
 		actorName: string | null;

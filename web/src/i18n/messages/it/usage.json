@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Settimana del {date}",
+		"range": "Dal {start} al {end}"
+	},
+	"channels": {
+		"web": "Chat web",
+		"schedule": "Trigger pianificati",
+		"webhook": "Trigger webhook",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Trigger eliminati"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Ultimi 7 giorni",
+			"last30Days": "Ultimi 30 giorni",
+			"last90Days": "Ultimi 90 giorni",
+			"thisMonth": "Questo mese",
+			"lastMonth": "Mese scorso",
+			"thisYear": "Quest’anno",
+			"allTime": "Da sempre"
+		},
+		"summary": "{range} / {count, plural, one {# giorno} other {# giorni}}",
+		"pickEnd": "Scegli una data di fine",
+		"pickStart": "Scegli una data di inizio"
+	},
+	"granularity": {
+		"day": "Giornaliero",
+		"week": "Settimanale",
+		"month": "Mensile"
+	},
+	"chart": {
+		"average": "Media {value}",
+		"inProgress": "In corso",
+		"timesAverage": "{ratio, number}x la media",
+		"shareOfAverage": "{share, number, percent} della media"
+	},
+	"tokensAndCalls": "{tokens} token / {calls, plural, one {# chiamata al modello} other {# chiamate al modello}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Canali} agent {Agenti} project {Progetti} trigger {Trigger} user {Utenti} model {Modelli} vendor {Fornitori} workspace {Spazi di lavoro} mcp {Server MCP} skill {Skill} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Canale} agent {Agente} project {Progetto} trigger {Trigger} user {Utente} model {Modello} vendor {Fornitore} workspace {Spazio di lavoro} mcp {Server MCP} skill {Skill} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Dove va la spesa",
+		"byToolHint": "Il costo di ogni chiamata al modello è diviso in parti uguali tra gli strumenti che ha chiamato.",
+		"selectHint": "Seleziona una riga per concentrare tutta la pagina su di essa.",
+		"rankedHint": "Ordinato per costo nel periodo selezionato.",
+		"emptyTriggers": "Nessun trigger ha usato un modello in questo periodo.",
+		"empty": "Niente da suddividere in questo periodo.",
+		"columns": {
+			"share": "Quota della spesa",
+			"tokens": "Token",
+			"toolCalls": "Chiamate agli strumenti",
+			"modelCalls": "Chiamate al modello",
+			"calls": "Chiamate",
+			"cost": "Costo",
+			"change": "Variazione"
+		},
+		"notPriced": "Senza prezzo",
+		"new": "Nuovo",
+		"showFewer": "Mostra meno",
+		"showAll": "Mostra tutti ({count})"
+	},
+	"rising": {
+		"title": "Aumenti maggiori",
+		"comparedWith": "Rispetto {days, plural, one {al giorno precedente} other {ai # giorni precedenti}}.",
+		"empty": "Nessun agente, trigger, progetto o utente spicca rispetto al periodo precedente.",
+		"detail": "{dimension, select, agent {Agente} trigger {Trigger} project {Progetto} user {Utente} other {{dimension}}} / da {previous} a {current}"
+	},
+	"filter": {
+		"button": "Filtra",
+		"searchLabel": "Cerca progetti, fornitori, modelli, utenti, agenti e trigger",
+		"searchPlaceholder": "Progetto, fornitore, modello, utente…",
+		"searching": "Ricerca…",
+		"failed": "Impossibile caricare la ricerca.",
+		"noMatch": "Nessun risultato con utilizzo.",
+		"noUsage": "Nessun utilizzo registrato finora."
+	},
+	"kpis": {
+		"spend": "Spesa",
+		"previousSpend": "<money></money> {days, plural, one {nel giorno precedente} other {nei # giorni precedenti}}",
+		"perDay": "{amount} al giorno in media",
+		"tokens": "Token",
+		"modelCalls": "Chiamate al modello",
+		"perCall": "{amount} e {tokens} token per chiamata",
+		"unpricedCalls": "{count, plural, one {# chiamata a un modello senza prezzo} other {# chiamate a modelli senza prezzo}}",
+		"noCalls": "Nessuna chiamata al modello in questo periodo",
+		"dailyAverage": "Media giornaliera",
+		"setBudget": "Imposta un budget mensile",
+		"overDays": "In {count, plural, one {# giorno} other {# giorni}}",
+		"monthlyBudget": "Budget mensile",
+		"overBudget": "Budget superato",
+		"onTrackToExceed": "Rischio di superamento",
+		"onTrack": "In linea",
+		"ofBudget": "su {amount}",
+		"used": "{percent} usato",
+		"projected": "Previsione: {amount}"
+	},
+	"settings": {
+		"loadFailed": "Impossibile caricare le impostazioni di utilizzo.",
+		"saved": "Impostazioni di utilizzo salvate",
+		"saveFailed": "Impossibile salvare le impostazioni di utilizzo.",
+		"title": "Impostazioni di utilizzo",
+		"description": "I prezzi dei modelli sono in dollari statunitensi. I costi sono mostrati nella valuta dello spazio di lavoro con il tasso qui sotto e confrontati con il budget mensile.",
+		"currency": "Valuta",
+		"rate": "1 USD in {currency}",
+		"budget": "Budget mensile ({currency})",
+		"noBudget": "Nessun budget",
+		"budgetHint": "La pagina di utilizzo ti avvisa quando il mese in corso rischia di superarlo. Lascia vuoto per non impostare un budget."
+	},
+	"scopes": {
+		"personal": "Il mio utilizzo",
+		"workspace": "Spazio di lavoro",
+		"instance": "Tutti gli spazi di lavoro"
+	},
+	"page": {
+		"loadFailed": "Impossibile caricare l’utilizzo.",
+		"title": "Utilizzo",
+		"introPersonal": "Token e costo stimato delle tue chiamate al modello, da chat, trigger e integrazioni.",
+		"intro": "Token e costo stimato di ogni chiamata al modello, per canale, agente, progetto e trigger. Individua cosa consuma davvero e tieni sotto controllo il budget.",
+		"currencyAndBudget": "Valuta e budget",
+		"scope": "Ambito",
+		"interval": "Intervallo",
+		"clearAll": "Cancella tutto",
+		"backfilling": "Importazione dell’utilizzo dalle conversazioni passate. I totali precedenti all’inizio del monitoraggio possono ancora aumentare.",
+		"spendOverTime": "Spesa nel tempo",
+		"tokensOverTime": "Token nel tempo",
+		"chartMetric": "Metrica del grafico",
+		"metricCost": "Costo",
+		"metricTokens": "Token",
+		"emptyTitle": "Nessuna chiamata al modello in questo periodo",
+		"emptyDescription": "L’utilizzo compare qui non appena un agente risponde in una chat, un trigger viene eseguito o qualcuno gli scrive da Slack.",
+		"footnote": {
+			"costs": "I costi sono stime basate sui prezzi dei modelli del catalogo.",
+			"costsConverted": "I costi sono stime basate sui prezzi dei modelli del catalogo, convertite a 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Le chiamate a modelli senza prezzo nel catalogo contano i loro token, ma non il loro costo.",
+			"trackingStarted": "L’utilizzo è registrato in tempo reale dal {date}; quello precedente è stato ricostruito dalla cronologia delle conversazioni."
+		},
+		"unknownFilter": "{dimension, select, agent {Agente sconosciuto} project {Progetto sconosciuto} trigger {Trigger sconosciuto} user {Utente sconosciuto} channel {Canale sconosciuto} model {Modello sconosciuto} vendor {Fornitore sconosciuto} other {Sconosciuto}}",
+		"activeFilter": "{dimension, select, agent {Agente} project {Progetto} trigger {Trigger} user {Utente} channel {Canale} model {Modello} vendor {Fornitore} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Rimuovi il filtro agente} project {Rimuovi il filtro progetto} trigger {Rimuovi il filtro trigger} user {Rimuovi il filtro utente} channel {Rimuovi il filtro canale} model {Rimuovi il filtro modello} vendor {Rimuovi il filtro fornitore} other {Rimuovi il filtro}}",
+		"chartHintCost": "{granularity, select, day {Totali giornalieri.} week {Totali settimanali.} other {Totali mensili.}} Le barre sono suddivise per canale; i punti segnalano i periodi oltre il doppio della media.",
+		"chartHintTokens": "{granularity, select, day {Totali giornalieri.} week {Totali settimanali.} other {Totali mensili.}} I punti segnalano i periodi oltre il doppio della media."
+	},
+	"topSpenders": {
+		"title": "Maggiori consumatori",
+		"description": "Agenti, trigger e progetti con la spesa più alta.",
+		"empty": "Nessuna spesa registrata finora.",
+		"detail": "{dimension, select, agent {Agente} trigger {Trigger} project {Progetto} other {{dimension}}} / {share} della spesa"
+	},
+	"badge": {
+		"atLeast": "Almeno: alcune chiamate hanno usato un modello senza prezzo nel catalogo",
+		"tokenSegments": {
+			"input": "Input",
+			"cacheRead": "In cache",
+			"cacheCreation": "Scrittura in cache",
+			"output": "Output"
+		},
+		"splitPeriods": {
+			"month": "Mese",
+			"year": "Anno",
+			"allTime": "Totale"
+		},
+		"spendByVendor": "Spesa per fornitore",
+		"model": "Modello",
+		"noCalls": "Nessuna chiamata al modello in questo periodo.",
+		"topModels": "I primi {shown} di {count} modelli",
+		"byModel": "Per modello",
+		"lastMonth": "Mese scorso",
+		"thisYear": "Quest’anno",
+		"allTime": "Da sempre",
+		"yourUsage": "Il tuo utilizzo",
+		"workspace": "Spazio di lavoro",
+		"thisMonth": "Questo mese",
+		"tokensAndCalls": "{tokens} token / {calls, plural, one {# chiamata al modello} other {# chiamate al modello}}",
+		"onPace": "A questo ritmo, {amount} questo mese",
+		"tokens": "{tokens} token",
+		"unpriced": "Chiamate a un modello senza prezzo nel catalogo: {unpriced} su {count, number}. I loro token sono contati, ma non il loro costo.",
+		"viewOverTime": "Vedi l’utilizzo nel tempo",
+		"noUsage": "Nessun utilizzo",
+		"perMonthShort": "/mese",
+		"thisMonthSuffix": "questo mese",
+		"ariaLabel": "{title}: utilizzo e costo"
+	}
+}

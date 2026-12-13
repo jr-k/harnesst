@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { getUsageReport } from "@/lib/api/resources/usage";
 import {
 	formatCount,
 	formatMoney,
+	formatPercent,
 	formatTokens,
 	isoDate,
 	parseIsoDate,
@@ -32,8 +34,8 @@ function daysBetween(from: Date, to: Date): number {
 	return Math.round((to.getTime() - from.getTime()) / DAY_MS);
 }
 
-function formatDay(value: string, withYear = true): string {
-	return parseIsoDate(value).toLocaleDateString(undefined, {
+function formatDay(value: string, locale: string, withYear = true): string {
+	return parseIsoDate(value).toLocaleDateString(locale, {
 		month: "short",
 		day: "numeric",
 		...(withYear ? { year: "numeric" } : {}),
@@ -137,6 +139,8 @@ function ActivityHeatmap({
 	series: UsageSeriesPoint[];
 	start: Date;
 }) {
+	const t = useTranslations("settings.overview.heatmap");
+	const locale = useLocale();
 	const byDate = useMemo(
 		() => new Map(series.map((point) => [point.start, point])),
 		[series],
@@ -157,8 +161,11 @@ function ActivityHeatmap({
 		if (week === 0 ? first.getDate() > 21 : previous?.getMonth() === first.getMonth()) {
 			return null;
 		}
-		return first.toLocaleDateString(undefined, { month: "short" });
+		return first.toLocaleDateString(locale, { month: "short" });
 	});
+	// 2024-01-01 is a Monday.
+	const weekdayLabel = (day: number) =>
+		new Date(2024, 0, day).toLocaleDateString(locale, { weekday: "short" });
 
 	return (
 		<div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -175,7 +182,7 @@ function ActivityHeatmap({
 				</div>
 				<div className="flex gap-[3px]">
 					<div className="grid w-8 shrink-0 grid-rows-7 gap-[3px] text-[10px] text-meta dark:text-panel-dim">
-						{["Mon", "", "Wed", "", "Fri", "", ""].map((label, index) => (
+						{[weekdayLabel(1), "", weekdayLabel(3), "", weekdayLabel(5), "", ""].map((label, index) => (
 							<span key={index} className="flex items-center leading-none">
 								{label}
 							</span>
@@ -196,8 +203,13 @@ function ActivityHeatmap({
 									const point = byDate.get(key);
 									const level = levelOf(point, thresholds);
 									const label = point
-										? `${formatTokens(point.tokens)} tokens / ${formatCount(point.calls)} model calls on ${formatDay(key)}`
-										: `No activity on ${formatDay(key)}`;
+										? t("day", {
+												tokens: formatTokens(point.tokens),
+												calls: formatCount(point.calls),
+												count: point.calls,
+												date: formatDay(key, locale),
+											})
+										: t("noActivity", { date: formatDay(key, locale) });
 									return (
 										<span
 											key={key}
@@ -215,11 +227,11 @@ function ActivityHeatmap({
 					</div>
 				</div>
 				<div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-meta dark:text-panel-dim">
-					Less
+					{t("less")}
 					{LEVEL_CLASSES.map((levelClass) => (
 						<span key={levelClass} className={cn("size-[11px] rounded-[3px]", levelClass)} />
 					))}
-					More
+					{t("more")}
 				</div>
 			</div>
 		</div>
@@ -250,6 +262,8 @@ function OverviewRow({
 
 /** Personal activity over the last year: totals, streaks, heatmap and favorites. */
 export function ProfileOverview() {
+	const t = useTranslations("settings.overview");
+	const locale = useLocale();
 	const agents = useAgentsStore((state) => state.agents);
 	const [report, setReport] = useState<UsageReport | null>(null);
 	const [failed, setFailed] = useState(false);
@@ -293,16 +307,16 @@ export function ProfileOverview() {
 			...streaks(series),
 			busiestWeekday:
 				weekdayTotals[busiestWeekday] > 0
-					? busiestWeekdayDate.toLocaleDateString(undefined, { weekday: "long" })
+					? busiestWeekdayDate.toLocaleDateString(locale, { weekday: "long" })
 					: null,
 		};
-	}, [report]);
+	}, [report, locale]);
 
 	if (failed) {
 		return (
-			<SettingsSection title="Activity">
+			<SettingsSection title={t("activity.title")}>
 				<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-					Your activity could not be loaded.
+					{t("activity.loadError")}
 				</div>
 			</SettingsSection>
 		);
@@ -335,39 +349,46 @@ export function ProfileOverview() {
 		<>
 			<div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-5">
 				<StatCard
-					label="Tokens"
+					label={t("stats.tokens")}
 					value={formatTokens(report.totals.tokens.total)}
-					detail="Over a year"
+					detail={t("stats.overAYear")}
 				/>
 				<StatCard
-					label="Record day"
-					value={record ? formatTokens(record.tokens) : "None yet"}
-					detail={record ? formatDay(record.start) : "No activity"}
+					label={t("stats.recordDay")}
+					value={record ? formatTokens(record.tokens) : t("noneYet")}
+					detail={record ? formatDay(record.start, locale) : t("stats.noActivity")}
 				/>
 				<StatCard
-					label="Model calls"
+					label={t("stats.modelCalls")}
 					value={formatTokens(report.totals.calls)}
-					detail="Over a year"
+					detail={t("stats.overAYear")}
 				/>
 				<StatCard
-					label="Current streak"
-					value={`${current.length} ${current.length === 1 ? "day" : "days"}`}
-					detail={current.start ? `Since ${formatDay(current.start, false)}` : "Start one today"}
+					label={t("stats.currentStreak")}
+					value={t("stats.days", { count: current.length })}
+					detail={
+						current.start
+							? t("stats.since", { date: formatDay(current.start, locale, false) })
+							: t("stats.startOne")
+					}
 				/>
 				<StatCard
-					label="Longest streak"
-					value={`${longest.length} ${longest.length === 1 ? "day" : "days"}`}
+					label={t("stats.longestStreak")}
+					value={t("stats.days", { count: longest.length })}
 					detail={
 						longest.start && longest.end
-							? `${formatDay(longest.start, false)} to ${formatDay(longest.end, false)}`
-							: "No activity"
+							? t("stats.range", {
+									start: formatDay(longest.start, locale, false),
+									end: formatDay(longest.end, locale, false),
+								})
+							: t("stats.noActivity")
 					}
 				/>
 			</div>
 
 			<SettingsSection
-				title="Activity"
-				description={`${stats.activeDays} active ${stats.activeDays === 1 ? "day" : "days"} over the last year, in tokens per day.`}
+				title={t("activity.title")}
+				description={t("activity.description", { count: stats.activeDays })}
 			>
 				<div className="px-4 pt-4 pb-3.5">
 					<ActivityHeatmap series={report.series} start={range.start} />
@@ -375,9 +396,9 @@ export function ProfileOverview() {
 			</SettingsSection>
 
 			<div className="mb-8 grid gap-6 md:grid-cols-2">
-				<SettingsSection title="Overview" className="mb-0">
+				<SettingsSection title={t("summary.title")} className="mb-0">
 					<OverviewRow
-						label="Top provider"
+						label={t("summary.topProvider")}
 						icon={
 							topVendor?.vendor ? (
 								<ModelSelectorLogo provider={topVendor.vendor} className="size-3.5" />
@@ -385,25 +406,28 @@ export function ProfileOverview() {
 						}
 						value={
 							topVendor
-								? `${topVendor.label} / ${Math.round(topVendor.share * 100)}%`
-								: "None yet"
+								? `${topVendor.label} / ${formatPercent(topVendor.share)}`
+								: t("noneYet")
 						}
 					/>
-					<OverviewRow label="Top model" value={topModel?.label ?? "None yet"} />
 					<OverviewRow
-						label="Most active day"
-						value={stats.busiestWeekday ?? "None yet"}
+						label={t("summary.topModel")}
+						value={topModel?.label ?? t("noneYet")}
 					/>
 					<OverviewRow
-						label="Spend"
+						label={t("summary.mostActiveDay")}
+						value={stats.busiestWeekday ?? t("noneYet")}
+					/>
+					<OverviewRow
+						label={t("summary.spend")}
 						value={formatMoney(report.totals.cost, report.currency.code)}
 					/>
 				</SettingsSection>
-				<SettingsSection title="Most used agents" className="mb-0" bare>
+				<SettingsSection title={t("agents.title")} className="mb-0" bare>
 					<SettingsGroup>
 						{topAgents.length === 0 ? (
 							<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-								Chat with an agent to see it here.
+								{t("agents.empty")}
 							</div>
 						) : (
 							topAgents.map((row) => {

@@ -7,6 +7,7 @@
  * round-tripped safely (folded scalars, nested mappings…) is edited raw.
  */
 
+import { getActiveLocale, getTranslator } from "@/i18n/translator";
 import type { SkillFile } from "@/types/skills";
 import {
 	SKILL_DESCRIPTION_MAX,
@@ -124,18 +125,20 @@ function unquote(raw: string): string | null {
 }
 
 export function skillNameError(name: string): string | null {
-	if (!name) return "A name is required";
-	if (name.length > SKILL_NAME_MAX) return `At most ${SKILL_NAME_MAX} characters`;
+	const t = getTranslator("skills.validation");
+	if (!name) return t("nameRequired");
+	if (name.length > SKILL_NAME_MAX) return t("tooLong", { max: SKILL_NAME_MAX });
 	if (!isValidSkillName(name)) {
-		return "Lowercase letters, digits and single hyphens only (e.g. web-research)";
+		return t("nameFormat");
 	}
 	return null;
 }
 
 export function skillDescriptionError(description: string): string | null {
-	if (!description.trim()) return "A description is required";
+	const t = getTranslator("skills.validation");
+	if (!description.trim()) return t("descriptionRequired");
 	if (description.length > SKILL_DESCRIPTION_MAX) {
-		return `At most ${SKILL_DESCRIPTION_MAX} characters`;
+		return t("tooLong", { max: SKILL_DESCRIPTION_MAX });
 	}
 	return null;
 }
@@ -150,7 +153,12 @@ export function skillFileSize(file: SkillFile): number {
 }
 
 export function formatBytes(size: number): string {
-	if (size < 1024) return `${size} B`;
-	if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-	return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+	const t = getTranslator("skills.bytes");
+	if (size < 1024) return t("b", { size });
+	const oneDecimal = new Intl.NumberFormat(getActiveLocale(), {
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1,
+	});
+	if (size < 1024 * 1024) return t("kb", { size: oneDecimal.format(size / 1024) });
+	return t("mb", { size: oneDecimal.format(size / (1024 * 1024)) });
 }

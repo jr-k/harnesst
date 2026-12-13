@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Folder, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -29,6 +30,8 @@ export function ProjectDialog({
 	onOpenChange: (open: boolean) => void;
 	project: Project | null;
 }) {
+	const t = useTranslations("layout.projectDialog");
+	const tc = useTranslations("common");
 	const createProject = useProjectsStore((state) => state.createProject);
 	const updateProject = useProjectsStore((state) => state.updateProject);
 	const [name, setName] = useState("");
@@ -71,7 +74,7 @@ export function ProjectDialog({
 			}
 			onOpenChange(false);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "The project could not be saved."));
+			toast.error(getApiErrorMessage(error, t("saveError")));
 		} finally {
 			setSaving(false);
 		}
@@ -81,28 +84,26 @@ export function ProjectDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>{project ? "Edit project" : "Create project"}</DialogTitle>
-					<DialogDescription>
-						Group conversations, triggers, and folders in one shared space.
-					</DialogDescription>
+					<DialogTitle>{project ? t("editTitle") : t("createTitle")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 				<div>
 					<label
 						htmlFor="project-name"
 						className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground"
 					>
-						Name and icon
+						{t("nameAndIcon")}
 					</label>
 					<div className="flex items-center gap-2">
 						<EmojiPickerPopover
 							open={pickerOpen}
 							onOpenChange={setPickerOpen}
 							onSelect={setEmoji}
-							label="Choose project emoji"
+							label={t("chooseEmoji")}
 						>
 							<button
 								type="button"
-								aria-label="Choose project emoji"
+								aria-label={t("chooseEmoji")}
 								onKeyDown={(event) => {
 									if (
 										event.key !== "ArrowDown" &&
@@ -132,14 +133,14 @@ export function ProjectDialog({
 									void save();
 								}
 							}}
-							placeholder="Project name"
+							placeholder={t("namePlaceholder")}
 							className="h-10 min-w-0 flex-1 rounded-[9px] border border-input bg-card px-3 text-[13.5px] font-medium text-foreground outline-none focus:border-brand"
 						/>
 						{emoji && (
 							<button
 								type="button"
-								aria-label="Clear project emoji"
-								title="Use folder icon"
+								aria-label={t("clearEmoji")}
+								title={t("useFolderIcon")}
 								onClick={() => {
 									setEmoji(null);
 								}}
@@ -152,7 +153,7 @@ export function ProjectDialog({
 				</div>
 				<label className="block">
 					<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-						Description
+						{tc("description")}
 					</span>
 					<textarea
 						maxLength={4_000}
@@ -160,7 +161,7 @@ export function ProjectDialog({
 						onChange={(event) => {
 							setDescription(event.target.value);
 						}}
-						placeholder="Describe the project, its purpose, and its goals."
+						placeholder={t("descriptionPlaceholder")}
 						className="min-h-24 w-full resize-y rounded-[9px] border border-input bg-card px-3 py-2.5 text-[13px] leading-5 text-foreground outline-none placeholder:text-meta focus:border-brand"
 					/>
 				</label>
@@ -179,7 +180,7 @@ export function ProjectDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={!canSave || saving}
@@ -187,7 +188,11 @@ export function ProjectDialog({
 							void save();
 						}}
 					>
-						{saving ? "Saving…" : project ? "Save changes" : "Create project"}
+						{saving
+							? tc("saving")
+							: project
+								? tc("saveChanges")
+								: t("create")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

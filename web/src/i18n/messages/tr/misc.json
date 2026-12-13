@@ -1,0 +1,13 @@
+{
+	"appDescription": "Yapay zekâ destekli asistanlar oluşturma platformu",
+	"manifestDescription": "MCP destekli yapay zekâ asistanları oluşturun ve kullanın.",
+	"resourceInUse": {
+		"title": "{resource} ajanlara atanmış",
+		"description": "“{name}” hâlâ {count, plural, one {bu ajanda} other {bu # ajanda}} etkin.",
+		"detachNote": "“{name}” otomatik olarak ayrılacak. Etkilenen {count, plural, one {ajan} other {ajanlar}} şunu kaybedecek: {consequence}. Sohbetler etkilenmez.",
+		"acknowledgeLabel": "Ayırmayı ve silmeyi onayla",
+		"acknowledge": "<strong>{name}</strong> öğesinin {count, plural, one {# ajandan} other {# ajandan}} kaldırılacağını ve kalıcı olarak silineceğini anlıyorum.",
+		"confirm": "{count, plural, one {# ajandan} other {# ajandan}} ayır ve sil",
+		"deleteFailed": "“{name}” silinemedi. Lütfen tekrar deneyin."
+	}
+}

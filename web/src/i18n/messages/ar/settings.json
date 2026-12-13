@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "اللغة",
+		"title": "لغة الواجهة",
+		"description": "تظهر القوائم والأزرار والرسائل بهذه اللغة على كل جهاز تسجّل الدخول منه.",
+		"error": "تعذّر حفظ اللغة."
+	},
+	"tabs": {
+		"labels": {
+			"general": "عام",
+			"appearance": "المظهر",
+			"notifications": "الإشعارات",
+			"keyboard": "لوحة المفاتيح",
+			"computer": "الكمبيوتر",
+			"profile": "الملف الشخصي",
+			"security": "الأمان",
+			"connectedAccounts": "الحسابات المرتبطة",
+			"memories": "الذكريات",
+			"threads": "المحادثات",
+			"tokens": "رموز الوصول",
+			"advanced": "متقدم",
+			"about": "حول",
+			"models": "النماذج",
+			"sandboxes": "البيئات المعزولة",
+			"authentication": "المصادقة",
+			"messaging": "المراسلة",
+			"observability": "المراقبة",
+			"branding": "الهوية البصرية"
+		},
+		"shortLabels": {
+			"appearance": "السمة",
+			"notifications": "التنبيهات",
+			"keyboard": "المفاتيح",
+			"connectedAccounts": "الحسابات",
+			"tokens": "الرموز",
+			"authentication": "الدخول",
+			"observability": "التتبع"
+		},
+		"groups": {
+			"account": "الحساب",
+			"app": "التطبيق",
+			"ai": "الذكاء الاصطناعي",
+			"access": "الوصول",
+			"integrations": "التكاملات",
+			"workspace": "مساحة العمل"
+		},
+		"keywords": {
+			"general": "إرسال اختصار إدخال وكيل خطوات تفكير روابط خارجية تعريف send shortcut enter agent steps reasoning external links onboarding",
+			"appearance": "سمة داكن فاتح نظام theme dark light system",
+			"notifications": "متصفح إشعارات صوت رد browser push sound response",
+			"keyboard": "اختصارات مفاتيح shortcuts hotkeys",
+			"computer": "موافقة سماح رفض أوامر ملفات نظام approval allow deny shell commands files system",
+			"profile": "اسم بريد صورة نشاط إحصائيات رموز سلسلة name email photo avatar activity stats tokens streak",
+			"security": "كلمة المرور مصادقة ثنائية تطبيق المصادقة رموز احتياطية password two-factor 2fa authenticator backup codes",
+			"connectedAccounts": "اشتراك slack telegram whatsapp chatgpt claude subscription mcp oauth",
+			"memories": "ذاكرة ذكريات memory",
+			"threads": "محادثات أرشيف conversations archive",
+			"tokens": "رمز وصول شخصي مطور api personal access token pat developer",
+			"advanced": "متغيرات البيئة حد الخطوات مهلة مدة احتفاظ سجلات تصحيح خادم environment variables env step limit recursion timeout duration retention logs debug server",
+			"about": "إصدار ترخيص version license github",
+			"models": "مزوّد مفتاح افتراضي سريع llm provider api key openai anthropic ollama default quick",
+			"sandboxes": "تنفيذ التعليمات البرمجية بيئة معزولة code execution daytona opensandbox",
+			"authentication": "مصادقة ثنائية تسجيل الدخول google oauth 2fa two-factor",
+			"messaging": "مراسلة slack telegram whatsapp",
+			"observability": "تتبع مراقبة langfuse traces",
+			"branding": "اسم شعار مظهر شارة name logo appearance badge"
+		}
+	},
+	"nav": {
+		"scope": "نطاق الإعدادات",
+		"personal": "شخصي",
+		"workspace": "مساحة العمل",
+		"yourSettings": "إعداداتك",
+		"workspaceSettings": "إعدادات مساحة العمل",
+		"workspaceScope": "تنطبق على كل أعضاء مساحة العمل هذه.",
+		"personalScope": "تؤثر في حسابك وهذا المتصفح فقط.",
+		"search": "البحث في الإعدادات",
+		"clearSearch": "مسح البحث",
+		"noMatch": "لا توجد إعدادات مطابقة."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "انسخ رمزك الجديد الآن، فلن تتمكن من رؤيته مرة أخرى.",
+			"copyFailed": "فشل النسخ، حدّد الرمز أعلاه وانسخه يدويًا.",
+			"copied": "تم النسخ!"
+		},
+		"descriptions": {
+			"keyboard": "اختصارات متاحة في كل مكان من التطبيق.",
+			"computerDesktop": "ما يمكن للوكلاء فعله على هذا الكمبيوتر عبر خادم Computer المدمج: أوامر shell والملفات.",
+			"computerWeb": "ما يمكن للوكلاء فعله على أجهزة الكمبيوتر الخاصة بك، المتصلة عبر تطبيق Harnesst لسطح المكتب: أوامر shell والملفات.",
+			"memories": "معلومات شخصية يمكن لمساعديك تذكّرها عبر المحادثات.",
+			"threads": "ابحث عن المحادثات التي بدأتها في مساحة العمل هذه وأدِرها.",
+			"tokens": "صادِق الخدمات الخارجية مع واجهة API: n8n، ونقطة نهاية الاستدعاء، والنصوص البرمجية. تعمل الرموز باسمك.",
+			"advanced": "متغيرات البيئة التي يبدأ بها الخادم المحلي. تُطبَّق التغييرات عند إعادة تشغيله.",
+			"models": "اختر المزوّدين والنماذج التي يمكن لمساحة العمل هذه استخدامها، والنموذج الذي يجيب افتراضيًا.",
+			"sandboxes": "بيئات التنفيذ التي يشغّل فيها الوكلاء التعليمات البرمجية.",
+			"authentication": "طرق تسجيل الدخول ومتطلبات الأمان لمساحة العمل هذه.",
+			"messaging": "اسمح للوكلاء بالرد من Slack وTelegram وWhatsApp.",
+			"observability": "أرسل تتبعات الوكلاء وتكاليفهم ومخرجات التوليد إلى Langfuse.",
+			"branding": "الاسم والشعار وشارة إشعارات Android التي يراها كل الأعضاء."
+		},
+		"notice": {
+			"addApiKey": "أضف مفتاح API لـ {provider} أدناه حتى تُحتسب تكلفة المحادثات على مساحة العمل.",
+			"connectSubscription": "اربط اشتراك {provider} الخاص بك أدناه حتى تُحتسب تكلفة محادثاتك على خطتك الخاصة.",
+			"backToConversation": "العودة إلى المحادثة",
+			"dismiss": "إغلاق"
+		},
+		"revoke": {
+			"title": "هل تريد إبطال «{name}»؟",
+			"description": "ستفقد أي خدمة تستخدم هذا الرمز وصولها فورًا.",
+			"confirm": "إبطال الرمز",
+			"label": "إبطال {name}"
+		},
+		"tokens": {
+			"token": "الرمز",
+			"created": "تاريخ الإنشاء",
+			"emptyTitle": "لا توجد رموز وصول شخصية بعد.",
+			"emptyDescription": "أنشئ رمزًا لمصادقة الخدمات الخارجية.",
+			"adminOnly": "يدير مسؤولو مساحة العمل رموز الوصول الشخصية."
+		},
+		"trail": {
+			"workspace": "مساحة العمل",
+			"settings": "الإعدادات"
+		},
+		"forbidden": {
+			"title": "صلاحيات غير كافية",
+			"message": "غير مسموح لك بتنفيذ هذا الإجراء."
+		},
+		"apiDocumentation": "توثيق API",
+		"generateToken": "إنشاء رمز",
+		"tabBar": {
+			"workspace": "أقسام الإعدادات",
+			"personal": "أقسام الملف الشخصي"
+		}
+	},
+	"copyLink": {
+		"label": "نسخ {command}"
+	},
+	"createToken": {
+		"title": "إنشاء رمز",
+		"description": "يعمل الرمز باسمك. ستراه مرة واحدة فقط، فاحفظه في الخدمة التي تحتاج إليه.",
+		"namePlaceholder": "مثال: تكامل n8n",
+		"submit": "إنشاء الرمز",
+		"error": "حدث خطأ"
+	},
+	"general": {
+		"saveChoiceError": "تعذّر حفظ هذا الاختيار.",
+		"conversations": {
+			"section": "المحادثات",
+			"agent": {
+				"title": "الوكيل للمحادثات الجديدة",
+				"description": "الوكيل الذي تبدأ به المحادثة الجديدة. إن لم تكن هناك محادثة سابقة، يُستخدم الوكيل الافتراضي.",
+				"default": "الوكيل الافتراضي",
+				"lastUsed": "آخر وكيل مستخدم"
+			},
+			"sendShortcut": {
+				"title": "اختصار الإرسال",
+				"description": "اختر المفاتيح التي ترسل رسالة في هذا المتصفح. يضيف Shift+Enter سطرًا جديدًا دائمًا.",
+				"enter": "Enter للإرسال",
+				"modEnter": "{mod}Enter للإرسال"
+			},
+			"expandSteps": {
+				"title": "توسيع خطوات الوكيل",
+				"description": "فتح خطوات التفكير والأدوات لكل إجابة افتراضيًا في هذا المتصفح. تظل الخطوات ظاهرة أثناء عمل الوكيل."
+			},
+			"externalLinks": {
+				"title": "التأكيد قبل فتح الروابط الخارجية",
+				"description": "يعرض النقر العادي على الروابط في الإجابات تأكيدًا أمنيًا. أما {mod}النقر فيفتحها مباشرةً في علامة تبويب جديدة."
+			}
+		},
+		"onboarding": {
+			"section": "التعريف بالتطبيق",
+			"title": "جولة التفضيلات",
+			"description": "استعرض خيارات التفضيلات مرة أخرى. تبقى اختياراتك الحالية دون تغيير.",
+			"opening": "جارٍ الفتح…",
+			"viewAgain": "عرض مرة أخرى",
+			"resetError": "تعذّرت إعادة تعيين جولة التفضيلات."
+		}
+	},
+	"appearance": {
+		"colors": "الألوان",
+		"theme": {
+			"title": "السمة",
+			"description": "ألوان فاتحة أو داكنة. خيار «النظام» يتبع إعداد جهازك.",
+			"light": "فاتح",
+			"system": "النظام",
+			"dark": "داكن"
+		},
+		"workspace": "مساحة العمل",
+		"branding": {
+			"title": "الهوية البصرية",
+			"description": "الاسم والشعار اللذان يراهما كل الأعضاء، حاليًا {appName}.",
+			"edit": "تعديل الهوية البصرية"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "جارٍ التحقق من حالة الإشعارات…",
+			"unsupported": "لا يدعم هذا المتصفح إشعارات Web Push.",
+			"notConfigured": "إشعارات المتصفح غير مهيأة في هذا النشر.",
+			"denied": "الإذن محظور. اسمح بالإشعارات في إعدادات الموقع في متصفحك، ثم حاول مرة أخرى.",
+			"disabled": "احصل على إشعار من النظام عندما يصبح الرد جاهزًا، حتى عندما تكون علامة التبويب هذه في الخلفية.",
+			"enabled": "إشعارات النظام مفعّلة في هذا المتصفح.",
+			"error": "تعذّر التحقق من حالة الإشعارات."
+		},
+		"about": {
+			"title": "ما تُشعَر به",
+			"descriptionDesktop": "اختر متى يُشعرك {appName} وأنت في تطبيق آخر.",
+			"descriptionWeb": "اختر متى يتواصل معك {appName} خارج علامة التبويب النشطة."
+		},
+		"newConversations": {
+			"title": "تفعيل الإشعارات للمحادثات الجديدة افتراضيًا",
+			"description": "تبدأ كل محادثة بهذا الإعداد، ثم يصبح لها مفتاحها الخاص في رأس المحادثة. تحتفظ المحادثات التي بدأت بالفعل بإعدادها."
+		},
+		"thisApp": "هذا التطبيق",
+		"thisBrowser": "هذا المتصفح",
+		"system": "إشعارات النظام",
+		"desktopDescription": "يعرضها {appName} ما دام التطبيق مفتوحًا، حتى في الخلفية. إن لم يظهر أي منها، فاسمح بالإشعارات لـ {appName} في إعدادات النظام.",
+		"sounds": {
+			"section": "الأصوات",
+			"title": "تشغيل صوت عندما يصبح الرد جاهزًا",
+			"description": "صوت قصير عندما ينتهي الوكيل من الإجابة. يُحفظ في هذا المتصفح."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "تعذّر حفظ هذا الاختيار.",
+		"approvals": {
+			"section": "الموافقات",
+			"title": "السماح بكل إجراءات Computer",
+			"descriptionDesktop": "يشغّل الوكلاء أوامر shell ويغيّرون الملفات على هذا الكمبيوتر دون أن يسألوا أولًا. ولا تتطلب قراءة الملفات والمجلدات أي سؤال أبدًا.",
+			"descriptionWeb": "يشغّل الوكلاء أوامر shell ويغيّرون الملفات على أجهزة الكمبيوتر الخاصة بك دون أن يسألوا أولًا. ولا تتطلب قراءة الملفات والمجلدات أي سؤال أبدًا."
+		},
+		"computers": {
+			"section": "أجهزة الكمبيوتر",
+			"description": "افتح هذا الخادم في تطبيق Harnesst لسطح المكتب، وسيتمكن وكلاؤك من تشغيل الأوامر والعمل على الملفات في ذلك الكمبيوتر ما دام التطبيق مفتوحًا.",
+			"turnedOff": "أوقف أحد المسؤولين أجهزة الكمبيوتر المتصلة في مساحة العمل هذه، لذا لا يمكن لوكلائها استخدامها.",
+			"loading": "جارٍ تحميل أجهزة الكمبيوتر الخاصة بك…",
+			"emptyTitle": "لا يوجد كمبيوتر متصل بعد",
+			"emptyDescription": "ثبّت تطبيق Harnesst لسطح المكتب، واختر «الاتصال بخادم»، ثم أدخل عنوان هذا الخادم.",
+			"getApp": "تنزيل التطبيق",
+			"online": "متصل",
+			"offline": "غير متصل",
+			"lastSeen": "آخر ظهور {date}",
+			"sudoTitle": "صلاحيات المسؤول على {name}",
+			"loadError": "تعذّر تحميل أجهزة الكمبيوتر الخاصة بك.",
+			"removeError": "تعذّرت إزالة هذا الكمبيوتر."
+		},
+		"sudo": {
+			"title": "صلاحيات المسؤول",
+			"password": "كلمة مرور الجلسة لـ sudo",
+			"unsupported": "غير متاح على هذا النظام. يطلب Windows موافقة المسؤول في مربع الحوار الخاص به.",
+			"savedHere": "محفوظة، لذا لم تعد الموافقة على أمر sudo تطلبها. تُخزَّن مشفّرة على هذا الكمبيوتر وتُخفى من مخرجات الأوامر.",
+			"savedOn": "محفوظة، لذا لم تعد الموافقة على أمر sudo تطلبها. تُخزَّن مشفّرة على {computer} وتُخفى من مخرجات الأوامر.",
+			"notSavedHere": "من دونها، يطلب كل أمر sudo كلمة المرور عند موافقتك عليه. يُتحقق منها عبر sudo قبل حفظها، ثم تُخزَّن مشفّرة على هذا الكمبيوتر.",
+			"notSavedOn": "من دونها، يطلب كل أمر sudo كلمة المرور عند موافقتك عليه. يُتحقق منها عبر sudo قبل حفظها، ثم تُخزَّن مشفّرة على {computer}.",
+			"addPassword": "إضافة كلمة المرور",
+			"placeholder": "كلمة مرور جلسة الكمبيوتر",
+			"checking": "جارٍ التحقق…",
+			"loadError": "تعذّر تحميل هذا الإعداد.",
+			"saveChoiceError": "تعذّر حفظ هذا الاختيار.",
+			"saveError": "تعذّر حفظ كلمة المرور.",
+			"autoApprove": {
+				"title": "استخدام sudo دون سؤال",
+				"descriptionSaved": "تُشغَّل الأوامر بصلاحيات المسؤول باستخدام كلمة المرور المحفوظة، دون أن يُطلب منك الموافقة عليها.",
+				"descriptionNotSaved": "احفظ كلمة مرور الجلسة أولًا. وحتى ذلك الحين، يطلب كل أمر sudo موافقتك."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "الانتقال إلى",
+			"description": "اضغط مطولًا على {mod} لرؤية هذه الأرقام في الشريط الجانبي."
+		},
+		"window": {
+			"section": "النافذة",
+			"toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه"
+		},
+		"composer": {
+			"section": "مربع الكتابة",
+			"send": "إرسال الرسالة",
+			"sendDescription": "يمكن تغييره في «عام».",
+			"newLine": "إضافة سطر جديد"
+		},
+		"lists": {
+			"section": "القوائم والمحررات",
+			"search": "البحث في القائمة الحالية",
+			"saveFile": "حفظ ملف مشروع"
+		}
+	},
+	"about": {
+		"versions": "إصدارات {appName}",
+		"webApp": {
+			"title": "تطبيق الويب",
+			"description": "الواجهة التي تستخدمها الآن."
+		},
+		"server": {
+			"title": "الخادم",
+			"description": "الخادم الخلفي المتصل به هذا التطبيق.",
+			"unavailable": "غير متاح"
+		},
+		"openSource": {
+			"section": "مفتوح المصدر",
+			"sourceCode": "الشيفرة المصدرية",
+			"description": "Harnesst عميل ويب مفتوح المصدر لمساعدي الذكاء الاصطناعي المدعومين بـ MCP.",
+			"license": "الترخيص"
+		}
+	},
+	"advanced": {
+		"updateRequired": "حدّث Harnesst لتغيير هذه الإعدادات من هنا.",
+		"saveError": "تعذّر على Harnesst حفظ هذه الإعدادات.",
+		"restartError": "تعذّر على Harnesst إعادة تشغيل الخادم المحلي.",
+		"banner": {
+			"unsaved": "تغييرات غير محفوظة",
+			"unsavedDescription": "تُطبَّق الإعدادات المحفوظة في المرة التالية التي يبدأ فيها الخادم المحلي.",
+			"restartTitle": "أعد تشغيل الخادم المحلي لتطبيق تغييراتك",
+			"restartDescription": "ستنقطع المحادثات الجارية. ويُعاد فتح التطبيق على هذه الصفحة.",
+			"notSaved": "غير محفوظ",
+			"discard": "تجاهل",
+			"restart": "إعادة التشغيل الآن",
+			"restarting": "جارٍ إعادة التشغيل…"
+		},
+		"sections": {
+			"agents": "الوكلاء",
+			"runs": "عمليات التشغيل",
+			"triggers": "المُشغِّلات",
+			"diagnostics": "التشخيص"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "حد الخطوات",
+				"description": "عدد الخطوات التي يمكن للوكيل اتخاذها في دور واحد، نحو نصفها استدعاءات أدوات. عند تجاوزه، يتوقف الوكيل ويطلب منك المتابعة."
+			},
+			"maxDuration": {
+				"title": "الحد الأقصى لمدة التشغيل",
+				"description": "يُوقَف التشغيل الذي يستمر بعد هذه المدة. القيمة 0 تعني بلا حد."
+			},
+			"runHistory": {
+				"title": "سجل عمليات التشغيل",
+				"description": "مدة الاحتفاظ بعمليات التشغيل المنتهية."
+			},
+			"checkInterval": {
+				"title": "فاصل التحقق",
+				"description": "عدد مرات التحقق من المُشغِّلات المجدولة: قد يتأخر تنفيذ أحدها بما يصل إلى هذه المدة."
+			},
+			"logLevel": {
+				"title": "مستوى سجل الخادم",
+				"description": "مقدار ما يكتبه الخادم المحلي في backend.log."
+			}
+		},
+		"units": {
+			"steps": "خطوات",
+			"seconds": "ث",
+			"days": "أيام"
+		},
+		"defaultOption": "افتراضي ({value})",
+		"errors": {
+			"oneOf": "إحدى القيم: {options}.",
+			"wholeNumber": "أدخل عددًا صحيحًا.",
+			"atLeast": "{min} على الأقل.",
+			"nameVariable": "سمِّ المتغير.",
+			"keyPattern": "أحرف لاتينية كبيرة وأرقام وشرطات سفلية فقط.",
+			"knownKey": "عيّنه في القسم الخاص به أعلاه.",
+			"duplicate": "مُدرج مرتين."
+		},
+		"other": {
+			"title": "متغيرات أخرى",
+			"description": "أي إعداد آخر يقرؤه الخادم من بيئته. تُتجاهل القيم الفارغة.",
+			"add": "إضافة متغير",
+			"empty": "لا توجد متغيرات أخرى.",
+			"namePlaceholder": "NAME",
+			"nameLabel": "اسم المتغير",
+			"valuePlaceholder": "value",
+			"valueOf": "قيمة {name}",
+			"valueOfVariable": "قيمة المتغير",
+			"remove": "إزالة {name}",
+			"removeVariable": "إزالة المتغير"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "غير مرتبط",
+		"connected": "مرتبط",
+		"connectedAs": "مرتبط باسم {email}",
+		"plan": "خطة {plan}",
+		"connect": "ربط",
+		"starting": "جارٍ البدء…",
+		"connecting": "جارٍ الربط…",
+		"disconnect": "فصل",
+		"disconnectChatgpt": {
+			"title": "هل تريد فصل اشتراك ChatGPT الخاص بك؟",
+			"description": "ستعود محادثاتك ومُشغِّلاتك إلى استخدام مفتاح OpenAI API الخاص بمساحة العمل. وستصبح نماذج OpenAI غير متاحة لك إن لم يكن لدى مساحة العمل مفتاح."
+		},
+		"disconnectClaude": {
+			"title": "هل تريد فصل اشتراك Claude الخاص بك؟",
+			"description": "ستعود محادثاتك ومُشغِّلاتك إلى استخدام مفتاح Anthropic API الخاص بمساحة العمل. وستصبح نماذج Claude غير متاحة لك إن لم يكن لدى مساحة العمل مفتاح."
+		},
+		"chatgptInstructions": "افتح صفحة تسجيل الدخول إلى OpenAI، وسجّل الدخول بحساب ChatGPT الخاص بك، وأدخل <code>{userCode}</code>. تنتهي صلاحية الرمز في {time}.",
+		"openSignIn": "فتح صفحة تسجيل الدخول",
+		"waiting": "في انتظار الموافقة",
+		"claudeInstructions": "سجّل الدخول بحساب Claude الخاص بك. بعد موافقتك على الوصول، تعرض Anthropic رمزًا. الصقه هنا. تنتهي صلاحية تسجيل الدخول في {time}.",
+		"openAnthropic": "فتح Anthropic",
+		"pasteCode": "الصق الرمز",
+		"finish": "إتمام الربط",
+		"errors": {
+			"load": "تعذّر تحميل اشتراكاتك.",
+			"codeExpired": "انتهت صلاحية رمز تسجيل الدخول. ابدأ من جديد للحصول على رمز جديد.",
+			"chatgptFailed": "فشل تسجيل الدخول إلى ChatGPT.",
+			"chatgptStart": "تعذّر بدء تسجيل الدخول إلى ChatGPT.",
+			"claudeStart": "تعذّر بدء تسجيل الدخول إلى Claude.",
+			"claudeFinish": "تعذّر إتمام تسجيل الدخول إلى Claude.",
+			"disconnect": "تعذّر فصل اشتراكك."
+		}
+	},
+	"overview": {
+		"noneYet": "لا شيء بعد",
+		"heatmap": {
+			"day": "{tokens} رمز / {count, plural, zero {{calls} استدعاء للنموذج} one {{calls} استدعاء للنموذج} two {{calls} استدعاءان للنموذج} few {{calls} استدعاءات للنموذج} many {{calls} استدعاءً للنموذج} other {{calls} استدعاء للنموذج}} في {date}",
+			"noActivity": "لا نشاط في {date}",
+			"less": "أقل",
+			"more": "أكثر"
+		},
+		"stats": {
+			"tokens": "الرموز",
+			"overAYear": "على مدى عام",
+			"recordDay": "اليوم القياسي",
+			"noActivity": "لا نشاط",
+			"modelCalls": "استدعاءات النماذج",
+			"currentStreak": "السلسلة الحالية",
+			"longestStreak": "أطول سلسلة",
+			"days": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+			"since": "منذ {date}",
+			"startOne": "ابدأ سلسلة اليوم",
+			"range": "من {start} إلى {end}"
+		},
+		"activity": {
+			"title": "النشاط",
+			"description": "{count, plural, zero {لا أيام نشاط} one {يوم نشاط واحد} two {يوما نشاط} few {# أيام نشاط} many {# يوم نشاط} other {# يوم نشاط}} خلال العام الماضي، بعدد الرموز في اليوم.",
+			"loadError": "تعذّر تحميل نشاطك."
+		},
+		"summary": {
+			"title": "نظرة عامة",
+			"topProvider": "المزوّد الأكثر استخدامًا",
+			"topModel": "النموذج الأكثر استخدامًا",
+			"mostActiveDay": "اليوم الأكثر نشاطًا",
+			"spend": "الإنفاق"
+		},
+		"agents": {
+			"title": "الوكلاء الأكثر استخدامًا",
+			"empty": "تحدّث مع وكيل لتراه هنا."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "احفظ رموزك الاحتياطية",
+			"description": "يصلح كل رمز لمرة واحدة. احفظها في مكان آمن قبل إغلاق هذه اللوحة.",
+			"copyAll": "نسخ الكل",
+			"done": "لقد حفظت هذه الرموز",
+			"fileTitle": "الرموز الاحتياطية لـ {appName}",
+			"fileNote": "يمكن استخدام كل رمز مرة واحدة."
+		},
+		"identity": {
+			"title": "البيانات الشخصية",
+			"description": "يظهر اسمك وصورتك الرمزية لأعضاء مساحة العمل الآخرين.",
+			"photo": "صورة الملف الشخصي",
+			"firstName": "الاسم الأول",
+			"lastName": "اسم العائلة",
+			"email": "البريد الإلكتروني",
+			"save": "حفظ الملف الشخصي",
+			"updated": "تم تحديث الملف الشخصي.",
+			"updateError": "تعذّر تحديث ملفك الشخصي."
+		},
+		"header": {
+			"fallbackName": "الملف الشخصي",
+			"edit": "تعديل الملف الشخصي",
+			"roles": {
+				"admin": "مسؤول",
+				"editor": "محرر",
+				"member": "عضو"
+			}
+		},
+		"messaging": {
+			"title": "هويات المراسلة",
+			"description": "اطّلع على كيفية تعرّف مزوّدي المراسلة عليك عندما تراسل وكيلًا.",
+			"notLinked": "غير مرتبط",
+			"linkedAs": "مرتبط باسم {name}",
+			"slackLinked": "{count, plural, zero {غير مرتبط بأي مساحة عمل Slack} one {مرتبط بمساحة عمل Slack واحدة} two {مرتبط بمساحتي عمل Slack} few {مرتبط بـ # مساحات عمل Slack} many {مرتبط بـ # مساحة عمل Slack} other {مرتبط بـ # مساحة عمل Slack}}",
+			"telegramUser": "مستخدم Telegram",
+			"whatsAppUser": "مستخدم WhatsApp",
+			"link": "ربط {provider}",
+			"open": "فتح {provider}",
+			"unlink": "إلغاء الربط",
+			"generating": "جارٍ الإنشاء…",
+			"check": "التحقق من الاتصال",
+			"checking": "جارٍ التحقق…",
+			"slackInstructions": "أرسل <code>{command}</code> في رسالة مباشرة إلى أي روبوت Slack متصل بمساحة العمل هذه. تنتهي صلاحية الرمز خلال 10 دقائق ولا يمكن استخدامه إلا مرة واحدة.",
+			"telegramInstructions": "أرسل <code>{command}</code> في محادثة خاصة مع الروبوت. تنتهي صلاحية الرمز خلال 10 دقائق ولا يمكن استخدامه إلا مرة واحدة.",
+			"whatsAppInstructions": "أرسل <code>{command}</code> إلى رقم WhatsApp الخاص بالوكيل. تنتهي صلاحية الرمز خلال 10 دقائق ولا يمكن استخدامه إلا مرة واحدة.",
+			"errors": {
+				"load": "تعذّر تحميل بعض الحسابات المرتبطة.",
+				"code": "تعذّر إنشاء رمز ربط لـ {provider}.",
+				"unlink": "تعذّر إلغاء ربط {provider}."
+			}
+		},
+		"subscriptions": {
+			"title": "اشتراكات النماذج",
+			"description": "شغّل النماذج على خطة ChatGPT أو Claude الخاصة بك بدلًا من مفتاح API الخاص بمساحة العمل. لا تستخدمها إلا محادثاتك ومُشغِّلاتك.",
+			"turnedOff": "الاشتراكات معطّلة في مساحة العمل هذه. تبقى الخطة المرتبطة مرتبطة بحسابك لكنها لا تُستخدم هنا."
+		},
+		"mcp": {
+			"title": "الأدوات",
+			"description": "أدِر اتصالاتك الشخصية بالأدوات في مساحة العمل هذه.",
+			"rowTitle": "اتصالات MCP الشخصية",
+			"rowDescription": "افصل حساباتك دون التأثير في المستخدمين الآخرين أو بيانات الاعتماد المشتركة لمساحة العمل.",
+			"disconnectAll": "فصل الكل",
+			"disconnecting": "جارٍ الفصل…",
+			"error": "تعذّر فصل حسابات MCP الخاصة بك.",
+			"confirm": {
+				"title": "هل تريد فصل كل حسابات MCP الخاصة بك؟",
+				"description": "لن تُفصل إلا حسابات OAuth الشخصية الخاصة بك في مساحة العمل هذه. وسيُحتفظ بالمستخدمين الآخرين ومفاتيح API وحسابات الخدمة والتكاملات المشتركة.",
+				"confirm": "فصل كل حساباتي"
+			}
+		},
+		"password": {
+			"title": "كلمة المرور",
+			"description": "استخدم 8 أحرف على الأقل. يمكن للحسابات المرتبطة بـ Google فقط تعيين كلمة مرور هنا.",
+			"current": "كلمة المرور الحالية",
+			"currentPlaceholder": "اتركها فارغة إن لم تكن لديك كلمة مرور",
+			"new": "كلمة المرور الجديدة",
+			"confirm": "تأكيد كلمة المرور",
+			"update": "تحديث كلمة المرور",
+			"updating": "جارٍ التحديث…",
+			"updated": "تم تحديث كلمة المرور.",
+			"errors": {
+				"tooShort": "يجب أن تحتوي كلمة المرور الجديدة على 8 أحرف على الأقل.",
+				"mismatch": "كلمتا المرور الجديدتان غير متطابقتين.",
+				"update": "تعذّر تحديث كلمة المرور."
+			}
+		},
+		"twoFactor": {
+			"title": "المصادقة الثنائية",
+			"description": "اطلب رمزًا من تطبيق مصادقة في كل مرة تسجّل فيها الدخول.",
+			"qrAlt": "رمز QR لتطبيق المصادقة",
+			"scanTitle": "امسح رمز QR هذا",
+			"scanDescription": "افتح تطبيق المصادقة، وأضف حسابًا، ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه.",
+			"manualKey": "مفتاح الإعداد اليدوي",
+			"code": "رمز المصادقة",
+			"verify": "التحقق والتفعيل",
+			"enabled": "المصادقة الثنائية مفعّلة",
+			"backupCodesRemaining": "{count, plural, zero {<number>#</number> رمز احتياطي} one {<number>#</number> رمز احتياطي} two {<number>#</number> رمزان احتياطيان} few {<number>#</number> رموز احتياطية} many {<number>#</number> رمزًا احتياطيًا} other {<number>#</number> رمز احتياطي}}",
+			"passwordPlaceholder": "إن كانت لحسابك كلمة مرور",
+			"totpOrBackup": "رمز TOTP أو رمز احتياطي",
+			"regenerate": "إعادة إنشاء الرموز الاحتياطية",
+			"required": "مطلوبة من مساحة عملك",
+			"disable": "تعطيل المصادقة الثنائية",
+			"apps": "استخدم أي تطبيق متوافق مع TOTP، مثل 1Password أو Google Authenticator أو Authy أو Microsoft Authenticator.",
+			"setup": "إعداد تطبيق المصادقة",
+			"errors": {
+				"start": "تعذّر بدء إعداد المصادقة الثنائية.",
+				"invalidCode": "رمز المصادقة غير صالح.",
+				"disable": "تعذّر تعطيل المصادقة الثنائية.",
+				"regenerate": "تعذّرت إعادة إنشاء الرموز الاحتياطية."
+			}
+		},
+		"sections": {
+			"security": "أدِر كلمة المرور والمصادقة الثنائية.",
+			"connectedAccounts": "أدِر هويات المراسلة واشتراكات النماذج واتصالات MCP الشخصية.",
+			"connectedAccountsDesktop": "أدِر اشتراكات النماذج واتصالات MCP الشخصية."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "ذكرى جديدة",
+			"editTitle": "تعديل الذكرى",
+			"description": "معلومة قصيرة ودائمة يمكن لمساعديك إعادة استخدامها عند الحاجة.",
+			"category": "الفئة",
+			"title": "العنوان",
+			"titlePlaceholder": "عنوان المنزل",
+			"content": "المعلومة",
+			"contentPlaceholder": "7 شارع الجليل، فيلوربان"
+		},
+		"autoCapture": {
+			"title": "الحفظ التلقائي",
+			"description": "اسمح للمحادثات بتذكّر معلومات عنك. يُرفض أي محتوى يشبه كلمات المرور أو أسرار المصادقة أو أرقام بطاقات الدفع.",
+			"label": "السماح بالحفظ التلقائي للذكريات"
+		},
+		"accountWide": "الذكريات على مستوى الحساب بأكمله، ويمكن تعديلها هنا دائمًا.",
+		"count": "{count, plural, zero {لا ذكريات} one {ذكرى واحدة} two {ذكريان} few {# ذكريات} many {# ذكرى} other {# ذكرى}}",
+		"search": "البحث في ذكرياتك",
+		"searchPlaceholder": "ابحث في ذكرياتك…",
+		"collapseAll": "طي الكل",
+		"expandAll": "توسيع الكل",
+		"addCategory": "فئة",
+		"addMemory": "ذكرى",
+		"addFirst": "إضافة أول ذكرى",
+		"moveUp": "نقل لأعلى",
+		"moveDown": "نقل لأسفل",
+		"updated": "حُدّثت {date}",
+		"source": {
+			"conversation": "محادثة",
+			"manual": "يدوي"
+		},
+		"empty": {
+			"none": "لا توجد ذكريات محفوظة",
+			"noneDescription": "أنشئ فئة أولًا، ثم أضف المعلومات التي تريد تذكّرها لاحقًا.",
+			"noResults": "لم يُعثر على ذكريات",
+			"noResultsDescription": "جرّب كلمة بحث أخرى."
+		},
+		"category": {
+			"newTitle": "فئة جديدة",
+			"renameTitle": "إعادة تسمية الفئة",
+			"description": "جمّع المعلومات حسب الموضوع: المنزل، العمل، التفضيلات، الأشخاص…",
+			"nameLabel": "اسم الفئة",
+			"namePlaceholder": "المنزل"
+		},
+		"deleteCategory": {
+			"title": "هل تريد حذف «{name}»؟",
+			"description": "ستُحذف هذه الفئة {count, plural, zero {نهائيًا} one {وذكراها الوحيدة نهائيًا} two {وذكرياها نهائيًا} few {وذكرياتها الـ# نهائيًا} many {وذكرياتها الـ# نهائيًا} other {وذكرياتها الـ# نهائيًا}}.",
+			"emptyDescription": "ستُحذف هذه الفئة الفارغة نهائيًا.",
+			"confirm": "حذف الفئة"
+		},
+		"deleteMemory": {
+			"title": "هل تريد حذف «{name}»؟",
+			"description": "لن تعود هذه الذكرى متاحة في محادثاتك.",
+			"confirm": "حذف الذكرى"
+		},
+		"errors": {
+			"load": "تعذّر تحميل ذكرياتك بالكامل حاليًا.",
+			"saveCategory": "تعذّر حفظ الفئة.",
+			"saveMemory": "تعذّر حفظ الذكرى.",
+			"deleteCategory": "تعذّر حذف الفئة.",
+			"deleteMemory": "تعذّر حذف الذكرى.",
+			"reorder": "تعذّر حفظ ترتيب الفئات.",
+			"preference": "تعذّر حفظ التفضيل."
+		}
+	},
+	"threads": {
+		"untitled": "محادثة بلا عنوان",
+		"archivedAgent": "وكيل مؤرشف",
+		"unknownAgent": "وكيل غير معروف",
+		"selectAll": "تحديد الكل",
+		"selectAllLabel": "تحديد كل المحادثات",
+		"select": "تحديد {name}",
+		"columns": {
+			"conversation": "المحادثة",
+			"source": "المصدر",
+			"created": "تاريخ الإنشاء",
+			"complete": "مكتملة",
+			"read": "مقروءة"
+		},
+		"markRead": "تعليم كمقروءة",
+		"markUnread": "تعليم كغير مقروءة",
+		"markReadLabel": "تعليم المحادثة كمقروءة",
+		"markUnreadLabel": "تعليم المحادثة كغير مقروءة",
+		"filtersTitle": "عوامل التصفية",
+		"filtersCount": "عوامل التصفية ({count})",
+		"searchPlaceholder": "ابحث في المحادثات أو الوكلاء…",
+		"clearSearch": "مسح البحث",
+		"from": "من",
+		"to": "إلى",
+		"filters": {
+			"read": {
+				"ariaLabel": "حالة القراءة",
+				"search": "ابحث في حالات القراءة…",
+				"all": {
+					"label": "كل حالات القراءة",
+					"description": "المحادثات المقروءة وغير المقروءة",
+					"keywords": "أي مختلط any mixed"
+				},
+				"unread": {
+					"label": "غير مقروءة",
+					"description": "تحتاج إلى انتباهك",
+					"keywords": "جديدة لم تُشاهد new unseen"
+				},
+				"read": {
+					"label": "مقروءة",
+					"description": "شوهدت بالفعل",
+					"keywords": "شوهدت مفتوحة seen opened"
+				}
+			},
+			"completion": {
+				"ariaLabel": "حالة الإكمال",
+				"search": "ابحث في حالات الإكمال…",
+				"all": {
+					"label": "كل حالات الإكمال",
+					"description": "المحادثات المفتوحة والمكتملة",
+					"keywords": "أي مختلط any mixed"
+				},
+				"uncompleted": {
+					"label": "غير مكتملة",
+					"description": "لا تزال نشطة",
+					"keywords": "مفتوحة نشطة open active"
+				},
+				"completed": {
+					"label": "مكتملة",
+					"description": "محادثات منتهية",
+					"keywords": "منتهية مغلقة done closed"
+				}
+			},
+			"source": {
+				"ariaLabel": "مصدر المحادثة",
+				"search": "ابحث في المصادر…",
+				"all": {
+					"label": "كل المصادر",
+					"description": "كل قنوات المحادثة",
+					"keywords": "أي مختلط any mixed"
+				},
+				"web": {
+					"label": "الويب",
+					"description": "محادثات بدأت في Harnesst"
+				},
+				"channel": "محادثات {channel}",
+				"api": {
+					"description": "محادثات برمجية"
+				},
+				"trigger": {
+					"label": "مُشغِّل",
+					"description": "محادثات مجدولة"
+				}
+			}
+		},
+		"bulk": {
+			"options": "خيارات جماعية",
+			"optionsLabel": "{count, plural, zero {خيارات جماعية لمحادثات محددة} one {خيارات جماعية لمحادثة واحدة محددة} two {خيارات جماعية لمحادثتين محددتين} few {خيارات جماعية لـ # محادثات محددة} many {خيارات جماعية لـ # محادثة محددة} other {خيارات جماعية لـ # محادثة محددة}}",
+			"deleteTitle": "هل تريد حذف المحادثات المحددة؟",
+			"deleteDescription": "ستُحذف رسائلها وسجل عمليات تشغيلها نهائيًا. لا يمكن التراجع عن ذلك.",
+			"agentNote": "الوكيل: {name}"
+		},
+		"empty": {
+			"filtered": "لا توجد محادثة تطابق عوامل التصفية هذه.",
+			"none": "لا توجد محادثات بعد."
+		},
+		"itemLabel": "{count, plural, zero {محادثة} one {محادثة} two {محادثة} few {محادثات} many {محادثة} other {محادثة}}",
+		"errors": {
+			"load": "تعذّر تحميل المحادثات.",
+			"update": "تعذّر تحديث المحادثة.",
+			"delete": "فشل الحذف."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "إضافة بيئة معزولة",
+		"editTitle": "تعديل البيئة المعزولة",
+		"addDescription": "سجّل بيئة تنفيذ يمكن للوكلاء تشغيل التعليمات البرمجية فيها.",
+		"editDescription": "حدّث مكان تشغيل هذه البيئة المعزولة. يعتمد الوكلاء التغيير في تشغيلهم التالي.",
+		"provider": "المزوّد",
+		"icon": "أيقونة البيئة المعزولة",
+		"namePlaceholder": "مثال: مختبر البيانات",
+		"descriptionLabel": "الوصف (اختياري)",
+		"descriptionPlaceholder": "الغرض من هذه البيئة المعزولة",
+		"urlLabels": {
+			"domain": "النطاق",
+			"gatewayUrl": "عنوان URL للبوابة",
+			"apiUrl": "عنوان URL لـ API"
+		},
+		"secretLabels": {
+			"apiKey": "مفتاح API",
+			"gatewaySecret": "سر البوابة"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}، اتركه فارغًا للإبقاء عليه",
+			"saved": "محفوظ، اتركه فارغًا للإبقاء عليه",
+			"required": "مطلوب"
+		},
+		"fields": {
+			"defaultPackages": "الحزم الافتراضية",
+			"timeout": "المهلة (بالثواني)",
+			"defaultImage": "الصورة الافتراضية",
+			"volumeMounts": "تحميل وحدات التخزين (اختياري)",
+			"useServerProxy": "استخدام وكيل الخادم",
+			"gcsBucket": "حاوية GCS (اختياري)",
+			"snapshotPrefix": "بادئة اللقطة",
+			"allowEgress": "السماح بحركة الشبكة الصادرة",
+			"region": "المنطقة",
+			"snapshot": "اللقطة (اختياري)",
+			"autoStop": "الإيقاف التلقائي (دقيقة)"
+		},
+		"test": {
+			"button": "اختبار الاتصال",
+			"testing": "جارٍ الاختبار…",
+			"success": "نجح الاتصال.",
+			"unreachable": "تعذّر الاتصال بمزوّد البيئة المعزولة.",
+			"failed": "تعذّر اختبار اتصال البيئة المعزولة."
+		},
+		"imageWarning": "حُفظ {name}، لكن تعذّر تحديث صورته.",
+		"errors": {
+			"generic": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+		}
+	},
+	"sandboxes": {
+		"title": "بيئات التنفيذ",
+		"description": "سجّل أجهزة OpenSandbox الافتراضية أو بوابات Cloud Run أو مساحات عمل Daytona، ثم اربط إحداها بوكيل ليتمكن من تشغيل التعليمات البرمجية.",
+		"add": "إضافة بيئة معزولة",
+		"loadError": "تعذّر تحميل البيئات المعزولة.",
+		"empty": "لا توجد بيئات معزولة بعد. أضف واحدة لتمكين الوكلاء من تنفيذ التعليمات البرمجية.",
+		"edit": "تعديل البيئة المعزولة",
+		"editLabel": "تعديل {name}",
+		"delete": {
+			"title": "هل تريد حذف «{name}»؟",
+			"description": "ستُزال إعدادات هذه البيئة المعزولة من مساحة العمل نهائيًا.",
+			"confirm": "حذف البيئة المعزولة",
+			"label": "حذف {name}",
+			"error": "تعذّر حذف البيئة المعزولة."
+		},
+		"inUse": {
+			"resource": "البيئة المعزولة",
+			"consequence": "القدرة على تنفيذ التعليمات البرمجية"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "تم حفظ المظهر.",
+		"saveError": "تعذّر حفظ مظهر النسخة.",
+		"preview": "معاينة",
+		"identity": "الهوية",
+		"appName": "اسم التطبيق",
+		"appNameDescription": "عنوان الصفحة واسم العلامة في الشريط الجانبي. اتركه فارغًا لاستخدام {name}.",
+		"logo": "شعار التطبيق",
+		"badge": "شارة إشعارات Android",
+		"badgeHint": "JPEG أو PNG أو WebP. تُحوَّل الأيقونة إلى صورة ظلية بيضاء بحجم 96×96."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "تم حفظ إعدادات المصادقة.",
+			"googleEnabled": "تم تفعيل المصادقة عبر Google.",
+			"googleDisabled": "تم تعطيل المصادقة عبر Google.",
+			"twoFactorRequired": "أصبحت المصادقة الثنائية مطلوبة الآن.",
+			"twoFactorNotRequired": "لم تعد المصادقة الثنائية مطلوبة.",
+			"removed": "تمت إزالة بيانات اعتماد Google OAuth."
+		},
+		"errors": {
+			"save": "تعذّر حفظ إعدادات المصادقة.",
+			"update": "تعذّر تحديث إعدادات المصادقة.",
+			"twoFactor": "تعذّر تحديث اشتراط المصادقة الثنائية.",
+			"remove": "تعذّرت إزالة بيانات اعتماد Google OAuth."
+		},
+		"remove": {
+			"title": "هل تريد إزالة بيانات اعتماد Google OAuth؟",
+			"description": "سيُعطَّل تسجيل الدخول عبر Google حتى تتم تهيئة بيانات اعتماد جديدة.",
+			"confirm": "إزالة بيانات الاعتماد"
+		},
+		"security": "الأمان",
+		"twoFactor": {
+			"title": "اشتراط المصادقة الثنائية",
+			"description": "يجب على الأعضاء الذين ليس لديهم تطبيق مصادقة إعداد واحد قبل أن يتمكنوا من استخدام مساحة العمل هذه.",
+			"label": "فرض المصادقة الثنائية على كل المستخدمين"
+		},
+		"methods": {
+			"title": "طرق تسجيل الدخول",
+			"description": "تسجيل الدخول بكلمة المرور متاح دائمًا ما لم تكن المصادقة عبر Google فقط مفعّلة."
+		},
+		"google": {
+			"configured": "مهيأ، معرّف العميل ينتهي بـ {last4}",
+			"notConfigured": "غير مهيأ",
+			"label": "تفعيل المصادقة عبر Google",
+			"clientId": "معرّف العميل (Client ID)",
+			"clientSecret": "سر العميل",
+			"keepCurrent": "اتركه فارغًا للإبقاء على القيمة الحالية",
+			"redirectUri": "عنوان URI لإعادة التوجيه المصرّح به"
+		},
+		"exclusive": {
+			"title": "المصادقة عبر Google فقط",
+			"description": "يعطّل تسجيل الدخول بكلمة المرور وقبول الدعوات بكلمة المرور.",
+			"label": "اشتراط المصادقة عبر Google فقط"
+		}
+	},
+	"workspaceComputers": {
+		"title": "أجهزة كمبيوتر الأعضاء",
+		"allow": "السماح بأجهزة الكمبيوتر المتصلة",
+		"description": "يمكن للأعضاء الذين يفتحون هذا الخادم في تطبيق Harnesst لسطح المكتب السماح للوكلاء بتشغيل الأوامر والعمل على الملفات في أجهزتهم. ولا يصل كل عضو إلا إلى جهازه.",
+		"error": "تعذّر تحديث هذا الإعداد."
+	},
+	"workspaceModelAccess": {
+		"title": "طرق الدفع",
+		"description": "كيف يمكن الدفع مقابل النماذج في مساحة العمل هذه. يؤدي تعطيل طريقة إلى الإبقاء على مفاتيحها وخططها المرتبطة، لكنها لا تُستخدم.",
+		"error": "تعذّر تحديث طرق الدفع.",
+		"apiKeys": {
+			"title": "مفاتيح API لمساحة العمل",
+			"description": "مفاتيح API للمزوّدين وOllama، وتدفع مساحة العمل تكلفتها.",
+			"label": "السماح بمفاتيح API لمساحة العمل"
+		},
+		"subscriptions": {
+			"title": "اشتراكات الأعضاء",
+			"description": "يشغّل كل عضو النماذج على خطة Claude أو ChatGPT الخاصة به.",
+			"label": "السماح باشتراكات الأعضاء"
+		}
+	},
+	"workspaceChannels": {
+		"title": "القنوات الجانبية",
+		"description": "فعّل كل قناة لمساحة العمل، ثم هيّئ الروبوت الخاص بها من الوكيل الذي ينتمي إليه.",
+		"loadError": "تعذّر تحميل إعدادات {channel}.",
+		"updateError": "تعذّر تحديث إعدادات {channel}.",
+		"botsEnabled": "مفعّلة لروبوتات الوكلاء",
+		"botsDisabled": "معطّلة لكل روبوتات الوكلاء",
+		"numbersEnabled": "مفعّلة لأرقام هواتف الوكلاء",
+		"numbersDisabled": "معطّلة لكل أرقام هواتف الوكلاء",
+		"enableSlack": "تفعيل إشعارات Slack",
+		"enableTelegram": "تفعيل قنوات Telegram الجانبية",
+		"enableWhatsApp": "تفعيل قنوات WhatsApp الجانبية"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "تم حفظ إعدادات المراقبة.",
+			"enabled": "تم تفعيل المراقبة.",
+			"disabled": "تم تعطيل المراقبة."
+		},
+		"errors": {
+			"save": "تعذّر حفظ إعدادات المراقبة.",
+			"update": "تعذّر تحديث إعدادات المراقبة."
+		},
+		"sendTraces": "إرسال التتبعات إلى Langfuse",
+		"configured": "مهيأ، المفتاح العام ينتهي بـ {last4}",
+		"notConfigured": "غير مهيأ",
+		"baseUrl": "عنوان URL الأساسي",
+		"publicKey": "المفتاح العام",
+		"secretKey": "المفتاح السري",
+		"keepCurrent": "اتركه فارغًا للإبقاء على القيمة الحالية",
+		"timeout": "المهلة بالثواني"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, zero {لا إضافات} one {إضافة واحدة} two {إضافتان} few {# إضافات} many {# إضافة} other {# إضافة}}",
+			"removed": "{count, plural, zero {لا إزالات} one {إزالة واحدة} two {إزالتان} few {# إزالات} many {# إزالة} other {# إزالة}}",
+			"noChanges": "لا تغييرات",
+			"synced": "تمت مزامنة الكتالوج، {changes} ({count, plural, zero {لا نماذج} one {نموذج واحد} two {نموذجان} few {# نماذج} many {# نموذجًا} other {# نموذج}}).",
+			"title": "الكتالوج",
+			"rowTitle": "كتالوج النماذج",
+			"description": "اجلب أحدث قائمة بالنماذج وأسعارها وقدراتها لكل مزوّد.",
+			"syncing": "جارٍ المزامنة…",
+			"sync": "مزامنة الكتالوج"
+		},
+		"credentials": {
+			"subscriptionsOnly": "اشتراكات الأعضاء فقط",
+			"connectedTo": "متصل بـ {url}",
+			"endpointMissing": "نقطة النهاية غير مهيأة",
+			"keyEndingIn": "مفتاح API ينتهي بـ {last4}",
+			"keyConfigured": "مفتاح API مهيأ",
+			"environment": "مفتاح من بيئة النشر",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "لا يوجد مفتاح API، اشتراكات الأعضاء فقط",
+			"noKey": "لا يوجد مفتاح API"
+		},
+		"status": {
+			"keySaved": "تم حفظ مفتاح API لـ {provider}.",
+			"usesEnvironment": "يستخدم {provider} الآن المفتاح من بيئة النشر.",
+			"usesAdc": "يستخدم {provider} الآن Google Application Default Credentials.",
+			"keyRemoved": "تمت إزالة مفتاح API لـ {provider}.",
+			"ollamaConnected": "تم الاتصال بـ Ollama. {discovered, plural, zero {لم يُكتشف أي نموذج} one {اكتُشف نموذج واحد} two {اكتُشف نموذجان} few {اكتُشفت # نماذج} many {اكتُشف # نموذجًا} other {اكتُشف # نموذج}}، {available, plural, zero {لا يدعم أي منها الأدوات} one {يدعم واحد منها الأدوات} two {يدعم اثنان منها الأدوات} few {تدعم # منها الأدوات} many {يدعم # منها الأدوات} other {يدعم # منها الأدوات}}.",
+			"ollamaRefreshed": "تم تحديث Ollama. {discovered, plural, zero {لم يُعثر على أي نموذج} one {عُثر على نموذج واحد} two {عُثر على نموذجين} few {عُثر على # نماذج} many {عُثر على # نموذجًا} other {عُثر على # نموذج}}، {available, plural, zero {لا يدعم أي منها الأدوات} one {يدعم واحد منها الأدوات} two {يدعم اثنان منها الأدوات} few {تدعم # منها الأدوات} many {يدعم # منها الأدوات} other {يدعم # منها الأدوات}}.",
+			"ollamaDisconnected": "تم فصل Ollama.",
+			"syncedNotRefreshed": "{summary} تعذّر تحديث القائمة أدناه، أعد تحميل الصفحة."
+		},
+		"errors": {
+			"syncOnMount": "فشلت مزامنة الكتالوج. يُعرض الكتالوج الحالي بدلًا من ذلك.",
+			"sync": "فشلت مزامنة الكتالوج. يُرجى المحاولة مرة أخرى.",
+			"keySave": "تعذّر حفظ مفتاح API لـ {provider}.",
+			"keyRemove": "تعذّرت إزالة مفتاح API لـ {provider}.",
+			"ollamaConnect": "تعذّر الاتصال بـ Ollama. تحقق من إمكانية الوصول إلى عنوان URL من الخادم الخلفي.",
+			"ollamaRefresh": "تعذّر تحديث النماذج من Ollama.",
+			"ollamaDisconnect": "تعذّر فصل Ollama.",
+			"modelUpdate": "تعذّر تحديث {name}. يُرجى المحاولة مرة أخرى.",
+			"defaultUpdate": "تعذّر تحديث النموذج الافتراضي. يُرجى المحاولة مرة أخرى.",
+			"quickUpdate": "تعذّر تحديث النموذج السريع. يُرجى المحاولة مرة أخرى."
+		},
+		"defaults": {
+			"title": "الإعدادات الافتراضية",
+			"description": "تُستخدم كلما لم تختر محادثة أو مُشغِّل أو رسالة Slack نموذجًا.",
+			"defaultModel": "النموذج الافتراضي",
+			"defaultModelDescription": "تبدأ به المحادثات الجديدة ومحادثات Slack.",
+			"automatic": "تلقائي",
+			"quickModel": "النموذج السريع",
+			"quickModelDescription": "ينفّذ الخطوات الوسيطة القصيرة، مثل اختيار الأدوات.",
+			"sameAsConversation": "نفس نموذج المحادثة"
+		},
+		"providers": {
+			"title": "المزوّدون",
+			"description": "اربط مزوّدًا، ثم فعّل النماذج التي يمكن للأعضاء اختيارها في المحادثات والمُشغِّلات. تبدأ النماذج الجديدة في الكتالوج معطّلة.",
+			"descriptionSubscriptions": "مفاتيح API معطّلة في مساحة العمل هذه: تعمل النماذج المفعّلة على اشتراك Claude أو ChatGPT الخاص بكل عضو. تبدأ النماذج الجديدة في الكتالوج معطّلة.",
+			"loadError": "تعذّر تحميل نماذج مساحة العمل.",
+			"empty": "لا يتوفر أي مزوّد نماذج.",
+			"noModels": "لا توجد نماذج",
+			"enabledCount": "{enabled} من {total} مفعّلة"
+		},
+		"subscriptionNote": "يمكن للأعضاء أيضًا تشغيل النماذج المفعّلة على اشتراك {plan} الخاص بهم، المرتبط من ملفهم الشخصي.",
+		"ollama": {
+			"baseUrl": "عنوان URL الأساسي لـ Ollama",
+			"connecting": "جارٍ الاتصال…",
+			"connectAndRefresh": "الاتصال والتحديث",
+			"connect": "اتصال",
+			"disconnect": "فصل",
+			"hint": "استخدم <mono>localhost:11434</mono> عندما يعمل الخادم الخلفي على الجهاز المضيف، أو <mono>host.docker.internal:11434</mono> من Docker، أو أي عنوان URL يمكن للخادم الخلفي الوصول إليه."
+		},
+		"key": {
+			"replacePlaceholder": "مفتاح API جديد ليحل محل المفتاح الحالي",
+			"label": "مفتاح API لـ {provider}",
+			"save": "حفظ المفتاح",
+			"replace": "استبدال المفتاح"
+		},
+		"search": "البحث في نماذج {provider}",
+		"models": {
+			"noMatch": "لا توجد نماذج تطابق بحثك.",
+			"empty": "لا توجد نماذج متاحة لهذا المزوّد.",
+			"notFoundOnOllama": "غير موجود على Ollama",
+			"deprecated": "لم يعد مدعومًا",
+			"noTools": "لا يدعم الأدوات",
+			"multimodal": "متعدد الوسائط",
+			"structuredOutput": "مخرجات منظَّمة",
+			"default": "افتراضي",
+			"quick": "سريع",
+			"enableLabel": "تفعيل {name} ({id})"
+		}
+	}
+}

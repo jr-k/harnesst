@@ -12,6 +12,7 @@ import {
 	Server,
 	type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -39,36 +40,25 @@ import type {
  */
 export type ScopeChangeOutcome = "proceed" | "applied" | "cancelled";
 
-const KIND_META: Record<ScopeResourceKind, { label: string; Icon: LucideIcon }> = {
-	agent: { label: "Agent", Icon: Bot },
-	project: { label: "Project", Icon: Folder },
-	trigger: { label: "Trigger", Icon: AlarmClock },
-	mcp_server: { label: "MCP server", Icon: Server },
-	skill: { label: "Skill", Icon: ScrollText },
+type KindKey = "agent" | "project" | "trigger" | "mcpServer" | "skill";
+
+const KIND_META: Record<ScopeResourceKind, { key: KindKey; Icon: LucideIcon }> = {
+	agent: { key: "agent", Icon: Bot },
+	project: { key: "project", Icon: Folder },
+	trigger: { key: "trigger", Icon: AlarmClock },
+	mcp_server: { key: "mcpServer", Icon: Server },
+	skill: { key: "skill", Icon: ScrollText },
 };
 
-const ROLE_META: Record<ScopeChangeRole, { label: string; className: string }> = {
-	target: {
-		label: "Requested",
-		className: "bg-hover text-foreground dark:bg-white/10 dark:text-foreground",
-	},
-	required: {
-		label: "Required",
-		className: "bg-warning-bg text-warning",
-	},
-	suggested: {
-		label: "Suggested",
-		className: "bg-hover text-subtle dark:bg-white/10 dark:text-panel-body",
-	},
+const ROLE_CLASS: Record<ScopeChangeRole, string> = {
+	target: "bg-hover text-foreground dark:bg-white/10 dark:text-foreground",
+	required: "bg-warning-bg text-warning",
+	suggested: "bg-hover text-subtle dark:bg-white/10 dark:text-panel-body",
 };
-
-function plural(count: number, word: string): string {
-	return `${count} ${word}${count === 1 ? "" : "s"}`;
-}
 
 function PlanRow({ item }: { item: ScopePlanItem }) {
-	const { label, Icon } = KIND_META[item.kind];
-	const role = ROLE_META[item.role];
+	const t = useTranslations("sharing.scopePlan");
+	const { key, Icon } = KIND_META[item.kind];
 	return (
 		<div
 			className="flex items-start gap-2.5 border-b border-hairline py-2.5 pr-3 last:border-b-0 dark:border-white/5"
@@ -80,14 +70,14 @@ function PlanRow({ item }: { item: ScopePlanItem }) {
 					<span className="truncate text-[12.5px] font-semibold text-foreground">
 						{item.name}
 					</span>
-					<span className="shrink-0 text-[11px] text-meta">{label}</span>
+					<span className="shrink-0 text-[11px] text-meta">{t(`kinds.${key}`)}</span>
 					<span
 						className={cn(
 							"ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold",
-							role.className,
+							ROLE_CLASS[item.role],
 						)}
 					>
-						{role.label}
+						{t(`roles.${item.role}`)}
 					</span>
 				</div>
 				<div className="flex flex-wrap items-center gap-1.5">
@@ -111,7 +101,7 @@ function PlanRow({ item }: { item: ScopePlanItem }) {
 				{!item.canManage && (
 					<p className="flex items-center gap-1 text-[11px] leading-[1.4] text-warning">
 						<AlertTriangle className="size-3 shrink-0" />
-						You cannot change this one yourself.
+						{t("cannotManage")}
 					</p>
 				)}
 			</div>
@@ -125,6 +115,8 @@ interface ScopePlanDialogProps {
 }
 
 function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
+	const t = useTranslations("sharing.scopePlan");
+	const tc = useTranslations("common");
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const target = plan.items.find((item) => item.role === "target");
@@ -142,17 +134,21 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 			await sharingApi.applyScopeChanges(changes);
 			onResolve("applied");
 		} catch (err) {
-			setError(getApiErrorMessage(err, "The access changes could not be applied."));
+			setError(getApiErrorMessage(err, t("applyFailed")));
 			setBusy(false);
 		}
 	};
 
-	const summary = [
-		requiredCount > 0 && plural(requiredCount, "required change"),
-		suggestedCount > 0 && plural(suggestedCount, "suggestion"),
-	]
-		.filter(Boolean)
-		.join(" and ");
+	const counts = { required: requiredCount, suggested: suggestedCount };
+	const summary =
+		requiredCount > 0 && suggestedCount > 0
+			? t("summaryBoth", counts)
+			: requiredCount > 0
+				? t("summaryRequired", counts)
+				: suggestedCount > 0
+					? t("summarySuggested", counts)
+					: null;
+	const strong = (chunks: React.ReactNode) => <strong>{chunks}</strong>;
 
 	return (
 		<Dialog
@@ -164,17 +160,17 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 			<DialogContent className="overflow-hidden p-0 sm:max-w-[600px]">
 				<div className="border-b border-border bg-gradient-to-b from-hover to-card px-6 pb-5 pt-6 dark:border-white/10 dark:from-white/[0.04] dark:to-card">
 					<DialogHeader>
-						<DialogTitle>Review access changes</DialogTitle>
+						<DialogTitle>{t("title")}</DialogTitle>
 						<DialogDescription>
-							{target ? (
-								<>
-									Changing who can access <strong>{target.name}</strong>{" "}
-									affects the resources it is linked to
-									{summary ? `: ${summary}.` : "."}
-								</>
-							) : (
-								"This change affects linked resources."
-							)}
+							{target
+								? summary
+									? t.rich("descriptionWithSummary", {
+											name: target.name,
+											summary,
+											strong,
+										})
+									: t.rich("description", { name: target.name, strong })
+								: t("descriptionFallback")}
 						</DialogDescription>
 					</DialogHeader>
 				</div>
@@ -193,7 +189,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 					</div>
 					{blocked && (
 						<div className="rounded-[9px] bg-[#FBEFED] px-3.5 py-2.5 text-[12px] leading-[1.45] text-[#B04A3A] dark:bg-[#B04A3A]/10">
-							<p className="font-semibold">This change cannot be applied yet.</p>
+							<p className="font-semibold">{t("blocked")}</p>
 							<ul className="mt-1 list-disc space-y-1 pl-4">
 								{plan.blockers.map((blocker) => (
 									<li key={blocker}>{blocker}</li>
@@ -203,8 +199,9 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 					)}
 					{targetOnlyAllowed && (
 						<p className="text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-							The suggestions are optional: you can change only{" "}
-							{target?.name ?? "the requested resource"} and share the rest later.
+							{target
+								? t("optionalHint", { name: target.name })
+								: t("optionalHintFallback")}
 						</p>
 					)}
 					{error && (
@@ -214,7 +211,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 					)}
 				</div>
 
-				<DialogFooter className="border-t border-border px-6 py-4 dark:border-white/10">
+				<DialogFooter className="flex-wrap border-t border-border px-6 py-4 dark:border-white/10">
 					<DialogButton
 						variant="outline"
 						disabled={busy}
@@ -222,7 +219,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 							onResolve("cancelled");
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					{targetOnlyAllowed && target && (
 						<DialogButton
@@ -232,7 +229,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 								onResolve("proceed");
 							}}
 						>
-							Only this {KIND_META[target.kind].label.toLowerCase()}
+							{t("onlyThis", { kind: KIND_META[target.kind].key })}
 						</DialogButton>
 					)}
 					{requiredOnlyAllowed && (
@@ -243,7 +240,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 								void apply(plan.minimal);
 							}}
 						>
-							Skip suggestions
+							{t("skipSuggestions")}
 						</DialogButton>
 					)}
 					{!blocked && (
@@ -253,7 +250,7 @@ function ScopePlanDialog({ plan, onResolve }: ScopePlanDialogProps) {
 								void apply(allChanges);
 							}}
 						>
-							{busy ? "Applying…" : `Apply ${plural(allChanges.length, "change")}`}
+							{busy ? t("applying") : t("apply", { count: allChanges.length })}
 						</DialogButton>
 					)}
 				</DialogFooter>

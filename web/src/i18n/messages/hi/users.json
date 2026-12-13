@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {एडमिन} editor {संपादक} member {सदस्य} other {{role}}}",
+		"owner": "स्वामी"
+	},
+	"roleFilters": {
+		"all": "सभी",
+		"admin": "एडमिन",
+		"editor": "संपादक",
+		"member": "सदस्य"
+	},
+	"deleteTeam": {
+		"title": "“{name}” हटाएँ?",
+		"descriptionWithMembers": "{count, plural, one {# सदस्य को टीम से हटा दिया जाएगा} other {# सदस्यों को टीम से हटा दिया जाएगा}} और टीम के एजेंट लिंक हटा दिए जाएँगे।",
+		"description": "टीम के एजेंट लिंक हटा दिए जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।",
+		"confirm": "टीम हटाएँ"
+	},
+	"removeUser": {
+		"title": "{name} को हटाएँ?",
+		"titleFallback": "इस उपयोगकर्ता को हटाएँ?",
+		"description": "वे इस वर्कस्पेस और इसके साझा संसाधनों तक पहुँच खो देंगे।",
+		"confirm": "उपयोगकर्ता हटाएँ",
+		"ariaLabel": "{name} को हटाएँ"
+	},
+	"disconnectMcp": {
+		"title": "{name} के MCP खाते डिस्कनेक्ट करें?",
+		"titleFallback": "इस उपयोगकर्ता के MCP खाते डिस्कनेक्ट करें?",
+		"description": "इस वर्कस्पेस के हर MCP सर्वर पर उनके व्यक्तिगत खाते डिस्कनेक्ट हो जाएँगे, और उनका उपयोग करने से पहले उन्हें फिर से कनेक्ट करना होगा। साझा क्रेडेंशियल और अन्य उपयोगकर्ताओं पर कोई असर नहीं पड़ेगा।",
+		"confirm": "खाते डिस्कनेक्ट करें",
+		"menuItem": "MCP खाते डिस्कनेक्ट करें",
+		"summaryTitle": "{name} के MCP खाते",
+		"summaryTitleFallback": "उपयोगकर्ता के MCP खाते"
+	},
+	"supervise": {
+		"title": "{name} के रूप में निगरानी करें?",
+		"titleFallback": "इस उपयोगकर्ता के रूप में निगरानी करें?",
+		"description": "आप {workspace} में इस उपयोगकर्ता की अनुमतियों के साथ काम करेंगे। निगरानी से बाहर निकलने तक एक नारंगी बैनर दिखाई देता रहेगा।",
+		"confirm": "निगरानी शुरू करें",
+		"inWorkspace": "{workspace} में निगरानी करें",
+		"asUser": "उपयोगकर्ता के रूप में निगरानी करें"
+	},
+	"noAccess": "पहुँच नहीं",
+	"permissions": {
+		"allowCreateWorkspaces": "{name} को वर्कस्पेस बनाने की अनुमति दें",
+		"allowDeleteConversations": "{name} को बातचीत हटाने की अनुमति दें",
+		"allowed": "अनुमति है"
+	},
+	"userFallback": "उपयोगकर्ता",
+	"userFallbackTitle": "उपयोगकर्ता",
+	"teams": {
+		"noTeam": "कोई टीम नहीं",
+		"newTeam": "नई टीम",
+		"empty": "अभी तक कोई टीम नहीं। सदस्यों को समूहित करने के लिए एक टीम बनाएँ।",
+		"noMatch": "कोई भी टीम इस खोज से मेल नहीं खाती।",
+		"changeColorOf": "{name} का रंग बदलें",
+		"changeColor": "रंग बदलें",
+		"viewMembers": "सदस्य देखें",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {सदस्य} other {सदस्य}}",
+		"agents": "एजेंट",
+		"deleteNamed": "{name} हटाएँ",
+		"editNameAndColor": "नाम और रंग संपादित करें"
+	},
+	"lastPrompt": {
+		"justNow": "अभी-अभी",
+		"never": "कभी नहीं",
+		"running": "प्रॉम्प्ट चल रहा है"
+	},
+	"actionsFor": "{name} के लिए कार्रवाइयाँ",
+	"unnamed": "बिना नाम",
+	"you": "आप",
+	"columns": {
+		"email": "ईमेल",
+		"lastPrompt": "आखिरी प्रॉम्प्ट",
+		"thisMonth": "इस महीने",
+		"workspaces": "वर्कस्पेस",
+		"role": "भूमिका",
+		"createWorkspaces": "वर्कस्पेस बनाना",
+		"deleteConversations": "बातचीत हटाना",
+		"team": "टीम"
+	},
+	"viewWorkspaces": "{name} के वर्कस्पेस देखें",
+	"page": {
+		"title": "उपयोगकर्ता",
+		"introOwner": "पूरे इंस्टेंस में उपयोगकर्ताओं की निगरानी करें और उनकी वर्कस्पेस पहुँच की समीक्षा करें।",
+		"intro": "प्रबंधित करें कि आपके वर्कस्पेस में कौन है और वे क्या कर सकते हैं।",
+		"searchTeams": "टीम खोजें…",
+		"searchUsers": "उपयोगकर्ता खोजें…",
+		"inviteUser": "उपयोगकर्ता को आमंत्रित करें"
+	},
+	"workspacesDialog": {
+		"title": "{name} के वर्कस्पेस",
+		"count": "{count, plural, one {# वर्कस्पेस} other {# वर्कस्पेस}}"
+	},
+	"forbidden": {
+		"title": "पर्याप्त अधिकार नहीं",
+		"message": "आपको यह कार्रवाई करने की अनुमति नहीं है।"
+	},
+	"tabs": {
+		"users": "उपयोगकर्ता",
+		"teams": "टीमें"
+	},
+	"teamFilter": {
+		"active": "टीम फ़िल्टर: {name}",
+		"label": "टीम के अनुसार फ़िल्टर करें",
+		"all": "सभी टीमें",
+		"clear": "{name} फ़िल्टर साफ़ करें",
+		"clearFallback": "टीम फ़िल्टर साफ़ करें"
+	},
+	"empty": {
+		"filtered": "कोई भी उपयोगकर्ता आपके फ़िल्टर से मेल नहीं खाता।",
+		"instance": "इस इंस्टेंस में कोई उपयोगकर्ता नहीं।",
+		"workspace": "इस वर्कस्पेस में कोई सदस्य नहीं।"
+	},
+	"itemLabel": "{count, plural, one {उपयोगकर्ता} other {उपयोगकर्ता}}",
+	"invites": {
+		"title": "लंबित आमंत्रण",
+		"invitedBy": "{name} द्वारा {time} आमंत्रित",
+		"roleInvite": "{role, select, admin {एडमिन आमंत्रण} editor {संपादक आमंत्रण} member {सदस्य आमंत्रण} other {{role} आमंत्रण}}",
+		"copied": "कॉपी हो गया!",
+		"copyLink": "लिंक कॉपी करें",
+		"revoke": "रद्द करें"
+	},
+	"teamDialog": {
+		"editTitle": "टीम संपादित करें",
+		"newTitle": "नई टीम",
+		"description": "सदस्यों को समूहित करें ताकि वे एजेंट का एक सेट साझा करें",
+		"namePlaceholder": "जैसे, मार्केटिंग",
+		"color": "रंग",
+		"colorOption": "रंग {color}",
+		"customColor": "कस्टम रंग",
+		"customTeamColor": "कस्टम टीम रंग",
+		"hexColor": "Hex रंग",
+		"create": "टीम बनाएँ"
+	},
+	"inviteDialog": {
+		"title": "सदस्य को आमंत्रित करें",
+		"description": "किसी को वर्कस्पेस में आमंत्रित करें और चाहें तो एक टीम असाइन करें।",
+		"shareLink": "<strong>{email}</strong> को वर्कस्पेस में आमंत्रित करने के लिए यह लिंक उनके साथ शेयर करें।",
+		"inviteLink": "आमंत्रण लिंक",
+		"copied": "कॉपी हो गया!",
+		"email": "ईमेल",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "वर्कस्पेस",
+		"role": "भूमिका",
+		"team": "टीम <optional>(वैकल्पिक)</optional>",
+		"noTeam": "कोई टीम नहीं",
+		"create": "आमंत्रण बनाएँ"
+	},
+	"teamAgents": {
+		"title": "{team} के एजेंट",
+		"titleFallback": "इस टीम के एजेंट",
+		"description": "इस टीम के सदस्य आपके चुने हुए एजेंट का उपयोग कर सकते हैं।",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# एजेंट} other {# एजेंट}} जोड़े गए, {removed} हटाए गए।",
+		"toastAdded": "{team} में {count, plural, one {# एजेंट जोड़ा गया} other {# एजेंट जोड़े गए}}।",
+		"toastRemoved": "{team} से {count, plural, one {# एजेंट हटाया गया} other {# एजेंट हटाए गए}}।",
+		"narrowed": "{count, plural, one {{names} अभी पूरे वर्कस्पेस को दिखाई देता है। जोड़ने के बाद केवल {team} के सदस्य इसे देख पाएँगे।} other {{names} अभी पूरे वर्कस्पेस को दिखाई देते हैं। जोड़ने के बाद केवल {team} के सदस्य इन्हें देख पाएँगे।}}",
+		"orphaned": "{count, plural, one {{names} किसी और टीम में नहीं है। अब इसे कौन देखे?} other {{names} किसी और टीम में नहीं हैं। अब इन्हें कौन देखे?}}",
+		"fallbacks": {
+			"personal": "व्यक्तिगत",
+			"personalHint": "केवल स्वामी",
+			"workspace": "वर्कस्पेस",
+			"workspaceHint": "हर सदस्य"
+		}
+	}
+}

@@ -67,13 +67,15 @@ class WhatsAppOutboundGateway:
         self._track(message_id)
         return message_id
 
-    async def send_approval(self, body: str, token: str) -> str:
+    async def send_approval(self, body: str, token: str, language: str | None) -> str:
         await self.ensure_available()
         if self.recipient_type != "individual":
             raise DomainValidationError(
                 "Interactive WhatsApp approvals are unavailable in groups"
             )
-        message_id = await self.client.send_approval(self.recipient_id, body, token)
+        message_id = await self.client.send_approval(
+            self.recipient_id, body, token, language
+        )
         self._track(message_id)
         return message_id
 

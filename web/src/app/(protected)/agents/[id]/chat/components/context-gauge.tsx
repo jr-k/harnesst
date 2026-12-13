@@ -2,6 +2,7 @@
 
 import type { BaseMessage } from "@langchain/core/messages";
 import { isAIMessage } from "@langchain/core/messages";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 // Written by the backend's ContextFootprintMiddleware on every model answer:
@@ -66,25 +67,31 @@ export function contextUsage(
 	return null;
 }
 
-const compact = new Intl.NumberFormat("en-US", {
-	notation: "compact",
-	maximumFractionDigits: 1,
-});
-const exact = new Intl.NumberFormat("en-US");
+export const formatCompactTokens = (value: number, locale: string) =>
+	new Intl.NumberFormat(locale, {
+		notation: "compact",
+		maximumFractionDigits: 1,
+	}).format(value);
 
-export const formatCompactTokens = (value: number) => compact.format(value);
+const formatExact = (value: number, locale: string) =>
+	new Intl.NumberFormat(locale).format(value);
 
-const formatPercent = (value: number) =>
-	value > 0 && value < 1
-		? "<1%"
+const formatPercent = (value: number, locale: string) => {
+	const percent = new Intl.NumberFormat(locale, {
+		style: "percent",
+		maximumFractionDigits: 0,
+	});
+	return value > 0 && value < 1
+		? `<${percent.format(0.01)}`
 		: value > 99 && value < 100
-			? ">99%"
-			: `${Math.round(value)}%`;
+			? `>${percent.format(0.99)}`
+			: percent.format(Math.round(value) / 100);
+};
 
-export const contextGaugeLabel = (usage: ContextUsage) =>
+export const contextGaugeLabel = (usage: ContextUsage, locale: string) =>
 	usage.percent === null
-		? formatCompactTokens(usage.input_tokens)
-		: formatPercent(usage.percent);
+		? formatCompactTokens(usage.input_tokens, locale)
+		: formatPercent(usage.percent, locale);
 
 export const ContextRing = ({
 	percent,
@@ -130,17 +137,14 @@ export const ContextRing = ({
 const SEGMENTS = [
 	{
 		key: "system",
-		label: "System prompt",
 		className: "bg-primary",
 	},
 	{
 		key: "tools",
-		label: "Tool definitions",
 		className: "bg-primary/55 dark:bg-panel-terminal/55",
 	},
 	{
 		key: "messages",
-		label: "Conversation",
 		className: "bg-brand/35 dark:bg-panel-terminal/35",
 	},
 ] as const;
@@ -156,6 +160,8 @@ export const ContextUsagePanel = ({
 	effortLabel?: string;
 	toolModeLabel?: string;
 }) => {
+	const t = useTranslations("chat.contextGauge");
+	const locale = useLocale();
 	const total = usage.contextWindow ?? usage.input_tokens;
 	const share = (value: number) =>
 		total > 0 ? `${Math.max(0, (value / total) * 100)}%` : "0%";
@@ -166,7 +172,7 @@ export const ContextUsagePanel = ({
 		<div className="w-[340px] max-w-[calc(100vw-2rem)] p-4">
 			<div className="flex items-baseline justify-between gap-3">
 				<h3 className="text-[13px] font-semibold text-foreground">
-					Context window
+					{t("title")}
 				</h3>
 				{modelName && (
 					<span className="truncate text-[11.5px] text-meta dark:text-panel-dim">
@@ -175,21 +181,24 @@ export const ContextUsagePanel = ({
 				)}
 			</div>
 			<p className="mt-1 font-mono text-[12px] text-body dark:text-panel-body">
-				{exact.format(usage.input_tokens)}
-				{usage.contextWindow !== null && (
-					<>
-						{" "}
-						/ {exact.format(usage.contextWindow)} tokens
-						{usage.percent !== null && ` (${formatPercent(usage.percent)})`}
-					</>
-				)}
-				{usage.contextWindow === null && " tokens"}
+				{usage.contextWindow === null
+					? t("tokens", { count: usage.input_tokens, value: formatExact(usage.input_tokens, locale) })
+					: usage.percent === null
+						? t("tokensOfWindow", {
+								used: formatExact(usage.input_tokens, locale),
+								window: formatExact(usage.contextWindow, locale),
+							})
+						: t("tokensOfWindowPercent", {
+								used: formatExact(usage.input_tokens, locale),
+								window: formatExact(usage.contextWindow, locale),
+								percent: formatPercent(usage.percent, locale),
+							})}
 			</p>
 
 			<div
 				className="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-hover dark:bg-white/10"
 				role="img"
-				aria-label="Context window usage by source"
+				aria-label={t("usageBySource")}
 			>
 				{SEGMENTS.map((segment) => (
 					<div
@@ -205,13 +214,22 @@ export const ContextUsagePanel = ({
 					<UsageRow
 						key={segment.key}
 						swatch={segment.className}
-						label={segment.label}
+						label={t(`segments.${segment.key}`)}
 						value={usage[segment.key]}
 						hint={
 							segment.key === "tools"
-								? toolsHint(usage, toolModeLabel)
+								? toolModeLabel
+									? t("toolsLoadedWithMode", {
+											loaded: usage.tools_loaded,
+											available: usage.tools_available,
+											mode: toolModeLabel,
+										})
+									: t("toolsLoaded", {
+											loaded: usage.tools_loaded,
+											available: usage.tools_available,
+										})
 								: segment.key === "system"
-									? "Instructions, MCP server context, skills and harness"
+									? t("systemHint")
 									: undefined
 						}
 					/>
@@ -219,53 +237,49 @@ export const ContextUsagePanel = ({
 			</div>
 
 			<div className="mt-3 rounded-[8px] bg-hover px-3 py-2.5 text-[11.5px] leading-[1.5] text-meta dark:bg-white/5 dark:text-panel-dim">
-				<span className="font-semibold text-body dark:text-panel-body">
-					Harness footprint: {exact.format(usage.harness)} tokens
-				</span>{" "}
-				({formatPercent(harnessShare)} of the last request), sent again with
-				every model call.
+				{t.rich("harnessFootprint", {
+					tokens: formatExact(usage.harness, locale),
+					percent: formatPercent(harnessShare, locale),
+					strong: (chunks) => (
+						<span className="font-semibold text-body dark:text-panel-body">
+							{chunks}
+						</span>
+					),
+				})}
 				{usage.tools_hidden > 0 && (
 					<>
 						{" "}
-						Loading every tool would add about{" "}
-						{formatCompactTokens(usage.tools_hidden)} tokens.
+						{t("hiddenTools", {
+							tokens: formatCompactTokens(usage.tools_hidden, locale),
+						})}
 					</>
 				)}
 			</div>
 
 			<div className="mt-3 flex flex-col gap-1.5 border-t border-hairline pt-3 dark:border-white/5">
 				<UsageRow
-					label="Reasoning (last answer)"
+					label={t("reasoning")}
 					value={usage.reasoningTokens}
-					hint={effortLabel ? `Effort: ${effortLabel}` : undefined}
+					hint={effortLabel ? t("effort", { effort: effortLabel }) : undefined}
 				/>
-				<UsageRow label="Output (last answer)" value={usage.outputTokens} />
+				<UsageRow label={t("output")} value={usage.outputTokens} />
 				{usage.cachedTokens > 0 && (
-					<UsageRow label="Read from cache" value={usage.cachedTokens} />
+					<UsageRow label={t("cached")} value={usage.cachedTokens} />
 				)}
 			</div>
 
 			{usage.percent !== null && usage.percent >= WARNING_PERCENT && (
 				<p className="mt-3 rounded-[8px] bg-warning-bg px-3 py-2 text-[11.5px] leading-[1.5] text-warning">
-					This conversation is close to the model&apos;s limit. Older messages
-					will be summarized automatically to make room.
+					{t("nearLimit")}
 				</p>
 			)}
 
 			<p className="mt-3 text-[10.5px] leading-[1.5] text-meta dark:text-panel-dim">
-				{usage.measured
-					? "Last model request, as reported by the provider. The split by source is estimated."
-					: "Estimated: the provider reported no usage for the last request."}
-				{usage.contextWindow === null &&
-					" The context window of this model is unknown."}
+				{usage.measured ? t("measured") : t("estimated")}
+				{usage.contextWindow === null && ` ${t("unknownWindow")}`}
 			</p>
 		</div>
 	);
-};
-
-const toolsHint = (usage: ContextUsage, toolModeLabel?: string) => {
-	const loaded = `${usage.tools_loaded} of ${usage.tools_available} tools loaded`;
-	return toolModeLabel ? `${loaded} / ${toolModeLabel} mode` : loaded;
 };
 
 const UsageRow = ({
@@ -296,7 +310,12 @@ const UsageRow = ({
 			</div>
 		</div>
 		<span className="shrink-0 font-mono text-[12px] font-semibold text-foreground">
-			{exact.format(value)}
+			<FormattedNumber value={value} />
 		</span>
 	</div>
 );
+
+const FormattedNumber = ({ value }: { value: number }) => {
+	const locale = useLocale();
+	return formatExact(value, locale);
+};

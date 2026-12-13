@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import { compareFolders, compareThreads } from "@/lib/project-folders";
 import type {
 	Project,
@@ -35,7 +36,7 @@ export const dragItemLabel = (item: ProjectDragItem) =>
 		? item.project.name
 		: item.kind === "folder"
 			? item.folder.name
-			: (item.thread.title ?? "Conversation");
+			: (item.thread.title ?? getTranslator("lib.projectDnd")("conversation"));
 
 export type ProjectDrop =
 	| { type: "order"; projectIds: string[] }

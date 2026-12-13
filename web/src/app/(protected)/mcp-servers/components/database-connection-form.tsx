@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { AddToAgentsDialog } from "@/components/editor/add-to-agents-dialog";
@@ -28,6 +29,7 @@ import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { groupOptions } from "@/lib/groups";
 import {
 	createDatabaseConnection,
@@ -103,26 +105,39 @@ const INPUT_CLASS =
 	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-not-allowed disabled:opacity-60";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 
-function formatFileSize(size: number): string {
-	if (size < 1024 * 1024) return `${Math.max(1, Math.round(size / 1024))} KB`;
-	return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+type T = ReturnType<typeof useTranslations<"mcpServers.database">>;
+
+function formatFileSize(size: number, locale: string): string {
+	if (size < 1024 * 1024) {
+		return new Intl.NumberFormat(locale, {
+			style: "unit",
+			unit: "kilobyte",
+			maximumFractionDigits: 0,
+		}).format(Math.max(1, Math.round(size / 1024)));
+	}
+	return new Intl.NumberFormat(locale, {
+		style: "unit",
+		unit: "megabyte",
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1,
+	}).format(size / (1024 * 1024));
 }
 
 const STATUS_STYLES = {
 	pending: {
-		label: "Pending",
+		labelKey: "statusPending",
 		icon: RefreshCw,
 		className:
 			"bg-warning-bg text-warning dark:bg-warning/10",
 	},
 	ready: {
-		label: "Ready",
+		labelKey: "statusReady",
 		icon: CheckCircle2,
 		className:
 			"bg-success-bg text-success dark:bg-success/10",
 	},
 	error: {
-		label: "Error",
+		labelKey: "statusError",
 		icon: AlertCircle,
 		className:
 			"bg-destructive/10 text-destructive",
@@ -176,6 +191,7 @@ function initialState(connection?: DatabaseConnection): FormState {
 function statusPanel(
 	connection: DatabaseConnection,
 	pollingError: string | null,
+	t: T,
 ) {
 	const status = STATUS_STYLES[connection.status];
 	const StatusIcon = status.icon;
@@ -189,15 +205,14 @@ function statusPanel(
 				<StatusIcon
 					className={`size-4 ${connection.status === "pending" ? "animate-spin" : ""}`}
 				/>
-				{status.label}
+				{t(status.labelKey)}
 			</div>
 			<p className="mt-1 pl-6 text-[12.5px] leading-5 opacity-80">
 				{connection.status === "ready"
-					? "The connection is ready and its tools are available to agents."
+					? t("statusReadyDescription")
 					: connection.status === "pending"
-						? "The database connection is being configured."
-						: (connection.lastError ??
-							"The database connection could not be configured.")}
+						? t("statusPendingDescription")
+						: (connection.lastError ?? t("statusErrorDescription"))}
 			</p>
 			{pollingError ? (
 				<p className="mt-2 pl-6 text-[12.5px] font-medium">{pollingError}</p>
@@ -209,6 +224,10 @@ function statusPanel(
 export function DatabaseConnectionForm({
 	connection: initialConnection,
 }: DatabaseConnectionFormProps) {
+	const t = useTranslations("mcpServers.database");
+	const tTable = useTranslations("mcpServers.table");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const router = useRouter();
 	const confirmDialog = useConfirmDialog();
 	const refreshMcpServers = useMcpServersStore(
@@ -297,15 +316,13 @@ export function DatabaseConnectionForm({
 				consecutiveFailures += 1;
 				if (consecutiveFailures >= 3) {
 					setPollingError(
-						"Could not refresh the connection status. Retrying automatically.",
+						getTranslator("mcpServers.database")("pollingRetry"),
 					);
 				}
 			}
 
 			if (attempts >= 30) {
-				setPollingError(
-					"The connection is taking longer than expected. Status checks will continue.",
-				);
+				setPollingError(getTranslator("mcpServers.database")("pollingSlow"));
 			}
 			timeout = window.setTimeout(() => {
 				void poll();
@@ -333,7 +350,7 @@ export function DatabaseConnectionForm({
 	const selectSQLiteFile = (file: File | undefined) => {
 		if (!file) return;
 		if (!/\.(db|sqlite|sqlite3)$/i.test(file.name)) {
-			toast.error("Choose a .db, .sqlite, or .sqlite3 file");
+			toast.error(t("invalidFile"));
 			return;
 		}
 		setSQLiteFile(file);
@@ -370,10 +387,9 @@ export function DatabaseConnectionForm({
 		if (
 			!readonly &&
 			!(await confirmDialog({
-				title: "Enable database writes?",
-				description:
-					"Agents using this connection will be able to run INSERT, UPDATE, DELETE, and other write statements against the database.",
-				confirmLabel: "Enable writes",
+				title: t("enableWritesTitle"),
+				description: t("enableWritesDescription"),
+				confirmLabel: t("enableWritesConfirm"),
 				destructive: true,
 			}))
 		) {
@@ -384,7 +400,7 @@ export function DatabaseConnectionForm({
 
 	const refreshServerList = () => {
 		void refreshMcpServers().catch(() => {
-			toast.warning("The MCP server list could not be refreshed.");
+			toast.warning(t("listRefreshFailed"));
 		});
 	};
 
@@ -510,16 +526,16 @@ export function DatabaseConnectionForm({
 
 			if (isEditing) {
 				await saveExistingConnection(connection, payload);
-				toast.success("Database connection updated");
+				toast.success(t("updated"));
 			} else {
 				const created = await createDatabaseConnection(payload);
-				toast.success(`${created.name} added to the workspace`);
+				toast.success(t("added", { name: created.name }));
 				refreshServerList();
 				setCreated(created);
 			}
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "Could not save the database connection"),
+				getApiErrorMessage(error, t("saveError")),
 			);
 		} finally {
 			setSaving(false);
@@ -541,14 +557,12 @@ export function DatabaseConnectionForm({
 			setPollingError(null);
 			setPollRevision((current) => current + 1);
 			toast.success(
-				databaseChanged
-					? "Changes saved; retrying connection"
-					: "Reconciliation requested",
+				databaseChanged ? t("retryingAfterSave") : t("reconcileRequested"),
 			);
 			router.refresh();
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "Could not save and retry the connection"),
+				getApiErrorMessage(error, t("retryError")),
 			);
 		} finally {
 			setReconciling(false);
@@ -558,7 +572,7 @@ export function DatabaseConnectionForm({
 	const performDelete = async (detachAgents: boolean) => {
 		if (!connection) return;
 		await deleteDatabaseConnection(connection.id, { detachAgents });
-		toast.success("Database connection deleted");
+		toast.success(t("deleted"));
 		router.push("/mcp-servers");
 		refreshServerList();
 	};
@@ -567,10 +581,9 @@ export function DatabaseConnectionForm({
 		if (!connection) return;
 		if (
 			!(await confirmDialog({
-				title: `Delete “${connection.name}”?`,
-				description:
-					"The database connection and its managed MCP server will be removed permanently.",
-				confirmLabel: "Delete connection",
+				title: tTable("deleteDatabaseTitle", { name: connection.name }),
+				description: tTable("deleteDatabaseDescription"),
+				confirmLabel: tTable("deleteDatabaseConfirm"),
 				destructive: true,
 			}))
 		)
@@ -582,10 +595,9 @@ export function DatabaseConnectionForm({
 			if (
 				toApiError(error).status === 400 &&
 				(await confirmDialog({
-					title: "Detach agents and delete?",
-					description:
-						"This connection is still attached to one or more agents. It must be detached before the database connection can be deleted.",
-					confirmLabel: "Detach and delete",
+					title: tTable("detachTitle"),
+					description: t("detachDescription"),
+					confirmLabel: tTable("detachConfirm"),
 					destructive: true,
 				}))
 			) {
@@ -593,10 +605,10 @@ export function DatabaseConnectionForm({
 					await performDelete(true);
 					return;
 				} catch {
-					toast.error("Could not delete the database connection");
+					toast.error(t("deleteError"));
 				}
 			} else {
-				toast.error("Could not delete the database connection");
+				toast.error(t("deleteError"));
 			}
 		} finally {
 			setDeleting(false);
@@ -627,7 +639,7 @@ export function DatabaseConnectionForm({
 				]}
 			>
 				<HeaderButton disabled={mutating} href={cancelHref}>
-					Cancel
+					{tc("cancel")}
 				</HeaderButton>
 				{connection?.status === "error" ? (
 					<HeaderButton
@@ -642,7 +654,7 @@ export function DatabaseConnectionForm({
 						) : (
 							<RefreshCw className="size-3.5" />
 						)}
-						Retry
+						{t("retry")}
 					</HeaderButton>
 				) : null}
 				<HeaderPrimaryButton
@@ -651,10 +663,10 @@ export function DatabaseConnectionForm({
 					disabled={mutating || !canSave}
 				>
 					{saving
-						? "Saving…"
+						? tc("saving")
 						: isEditing
-							? "Save changes"
-							: "Connect database"}
+							? tc("saveChanges")
+							: t("submit")}
 				</HeaderPrimaryButton>
 			</SubpageHeader>
 
@@ -673,28 +685,27 @@ export function DatabaseConnectionForm({
 									? connection.imageRevision
 									: undefined
 							}
-							name={form.name || "Database"}
+							name={form.name || t("fallbackName")}
 							size={52}
 						/>
 						<div className="min-w-0 flex-1">
 							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">
-								{isEditing ? connection.name : "Connect a database"}
+								{isEditing ? connection.name : t("title")}
 							</h1>
 							<p className="mt-1.5 max-w-2xl text-[13.5px] leading-[1.6] text-body dark:text-panel-body">
-								A private database connection exposed to agents as a managed
-								MCP server.
+								{t("intro")}
 							</p>
 						</div>
 					</div>
 
 					{connection ? (
 						<div className="mt-6">
-							{statusPanel(connection, pollingError)}
+							{statusPanel(connection, pollingError, t)}
 						</div>
 					) : null}
 
 					<div className="mt-8 flex min-w-0 flex-col gap-7">
-								<EditorSection label="Connection name">
+								<EditorSection label={t("name")}>
 									<input
 										id="database-name"
 										required
@@ -703,12 +714,12 @@ export function DatabaseConnectionForm({
 										onChange={(event) => {
 											updateField("name", event.target.value);
 										}}
-										placeholder="Production analytics"
+										placeholder={t("namePlaceholder")}
 										className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 									/>
 								</EditorSection>
 
-								<EditorSection label="Description" hint="Optional">
+								<EditorSection label={tc("description")} hint={tc("optional")}>
 									<textarea
 										id="database-description"
 										rows={3}
@@ -716,13 +727,13 @@ export function DatabaseConnectionForm({
 										onChange={(event) => {
 											updateField("description", event.target.value);
 										}}
-										placeholder="What agents should use this database for"
+										placeholder={t("descriptionPlaceholder")}
 										className={`${INPUT_CLASS} resize-none leading-[1.55]`}
 									/>
 								</EditorSection>
 
 								{connection ? (
-									<EditorSection label="Logo">
+									<EditorSection label={t("logo")}>
 										<ImageUpload
 											currentUrl={
 												connection.imageRevision && !removeImage
@@ -746,7 +757,7 @@ export function DatabaseConnectionForm({
 													setRemoveImage(true);
 												}
 											}}
-											label="Database logo"
+											label={t("logoLabel")}
 											disabled={mutating}
 											removable={
 												Boolean(connection.imageRevision) && !removeImage
@@ -776,7 +787,7 @@ export function DatabaseConnectionForm({
 									}}
 								/>
 
-								<EditorSection label="Query guardrails">
+								<EditorSection label={t("guardrails")}>
 									<div className="overflow-hidden rounded-[10px] border border-border bg-card">
 										<div className="flex items-center justify-between gap-4 p-5">
 											<div className="flex min-w-0 gap-3">
@@ -785,11 +796,10 @@ export function DatabaseConnectionForm({
 														htmlFor="database-readonly"
 														className="text-[13px] font-semibold text-foreground"
 													>
-														Read-only mode
+														{t("readonly")}
 													</label>
 													<p className="mt-0.5 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-														Block write statements before they reach the
-														database.
+														{t("readonlyDescription")}
 													</p>
 												</div>
 											</div>
@@ -813,7 +823,7 @@ export function DatabaseConnectionForm({
 													htmlFor="database-max-rows"
 													className={LABEL_CLASS}
 												>
-													Maximum rows
+													{t("maxRows")}
 												</label>
 												<input
 													id="database-max-rows"
@@ -834,7 +844,7 @@ export function DatabaseConnectionForm({
 													htmlFor="database-connect-timeout"
 													className={LABEL_CLASS}
 												>
-													Connect (s)
+													{t("connectTimeout")}
 												</label>
 												<input
 													id="database-connect-timeout"
@@ -858,7 +868,7 @@ export function DatabaseConnectionForm({
 													htmlFor="database-query-timeout"
 													className={LABEL_CLASS}
 												>
-													Query (s)
+													{t("queryTimeout")}
 												</label>
 												<input
 													id="database-query-timeout"
@@ -881,10 +891,10 @@ export function DatabaseConnectionForm({
 									<div className="flex items-center justify-between gap-4 border-t border-hairline pt-5 dark:border-white/5">
 										<div>
 											<p className="text-[12.5px] font-semibold text-foreground">
-												Delete connection
+												{tTable("deleteDatabaseConfirm")}
 											</p>
 											<p className="mt-0.5 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-												Removes the managed MCP server too.
+												{t("deleteDescription")}
 											</p>
 										</div>
 										<button
@@ -893,14 +903,14 @@ export function DatabaseConnectionForm({
 											onClick={() => {
 												void handleDelete();
 											}}
-											className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-destructive/25 bg-card px-3.5 py-2 text-[12.5px] font-semibold text-destructive transition-colors hover:bg-destructive/5 disabled:cursor-not-allowed disabled:opacity-50"
+											className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-destructive/25 bg-card px-3.5 py-2 text-[12.5px] font-semibold text-destructive transition-colors hover:bg-destructive/5 disabled:cursor-not-allowed disabled:opacity-50"
 										>
 											{deleting ? (
 												<Loader2 className="size-3.5 animate-spin" />
 											) : (
 												<Trash2 className="size-3.5" />
 											)}
-											Delete
+											{tc("delete")}
 										</button>
 									</div>
 								) : null}
@@ -908,13 +918,13 @@ export function DatabaseConnectionForm({
 				</div>
 
 				<div className="flex min-w-0 shrink-0 flex-col gap-7 bg-sidebar p-7 md:min-h-0 md:flex-1 md:shrink md:overflow-y-auto dark:bg-white/[0.02] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-								<EditorSection label="Connection details">
+								<EditorSection label={t("details")}>
 									<div className="grid gap-[18px] rounded-[10px] border border-border bg-card p-5 sm:grid-cols-2">
 										<div
 											className={`flex flex-col gap-[7px] ${isSQLite ? "sm:col-span-2" : ""}`}
 										>
 											<label htmlFor="database-engine" className={LABEL_CLASS}>
-												Engine
+												{t("engine")}
 											</label>
 											<Select<DatabaseEngine>
 												id="database-engine"
@@ -932,7 +942,7 @@ export function DatabaseConnectionForm({
 										</div>
 										{isSQLite ? (
 											<div className="flex flex-col gap-[7px] sm:col-span-2">
-												<span className={LABEL_CLASS}>Database file</span>
+												<span className={LABEL_CLASS}>{t("file")}</span>
 												<label
 													htmlFor="database-sqlite-file"
 													onDragOver={(event) => {
@@ -953,17 +963,20 @@ export function DatabaseConnectionForm({
 													</div>
 													<div className="min-w-0 flex-1">
 														<p className="truncate text-[13px] font-semibold text-foreground">
-															{sqliteFileName ??
-																"Drop a SQLite database here"}
+															{sqliteFileName ?? t("dropFile")}
 														</p>
 														<p className="mt-0.5 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
 															{sqliteFileName
-																? `${sqliteFileSize ? formatFileSize(sqliteFileSize) : "SQLite database"}. Click to replace`
-																: ".db, .sqlite, or .sqlite3"}
+																? t("fileReplaceHint", {
+																		size: sqliteFileSize
+																			? formatFileSize(sqliteFileSize, locale)
+																			: t("sqliteDatabase"),
+																	})
+																: t("fileTypes")}
 														</p>
 													</div>
-													<span className="rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors group-hover:border-border group-hover:text-brand dark:text-panel-body">
-														{sqliteFileName ? "Replace" : "Choose file"}
+													<span className="shrink-0 whitespace-nowrap rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors group-hover:border-border group-hover:text-brand dark:text-panel-body">
+														{sqliteFileName ? t("replaceFile") : t("chooseFile")}
 													</span>
 													<input
 														id="database-sqlite-file"
@@ -978,17 +991,16 @@ export function DatabaseConnectionForm({
 												</label>
 												<div className="flex flex-wrap items-center justify-between gap-2">
 													<span className="text-[11px] leading-5 text-meta dark:text-panel-dim">
-														The file is uploaded securely when you save this
-														connection.
+														{t("fileUploadHint")}
 													</span>
 													{canDownloadSQLite && connection ? (
 														<a
 															href={sqliteFileDownloadUrl(connection.id)}
 															download
-															className="inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors hover:border-border hover:text-brand dark:text-panel-body"
+															className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-body transition-colors hover:border-border hover:text-brand dark:text-panel-body"
 														>
 															<Download className="size-3.5" aria-hidden="true" />
-															Download saved file
+															{t("downloadFile")}
 														</a>
 													) : null}
 												</div>
@@ -998,7 +1010,7 @@ export function DatabaseConnectionForm({
 													<dl className="grid gap-2 rounded-lg border border-hairline bg-sidebar/40 px-3.5 py-3 text-[11px] dark:border-white/5 dark:bg-white/2">
 														<div className="grid min-w-0 gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:items-baseline">
 															<dt className="font-semibold text-meta dark:text-panel-dim">
-																Stored filename
+																{t("storedFilename")}
 															</dt>
 															<dd className="truncate font-mono text-body dark:text-panel-body">
 																{connection.sqliteStoredName}
@@ -1006,7 +1018,7 @@ export function DatabaseConnectionForm({
 														</div>
 														<div className="grid min-w-0 gap-1 sm:grid-cols-[110px_minmax(0,1fr)] sm:items-baseline">
 															<dt className="font-semibold text-meta dark:text-panel-dim">
-																Connector path
+																{t("connectorPath")}
 															</dt>
 															<dd className="truncate font-mono text-body dark:text-panel-body">
 																{connection.sqliteRuntimePath}
@@ -1022,7 +1034,7 @@ export function DatabaseConnectionForm({
 														htmlFor="database-port"
 														className={LABEL_CLASS}
 													>
-														Port
+														{t("port")}
 													</label>
 													<input
 														id="database-port"
@@ -1045,7 +1057,7 @@ export function DatabaseConnectionForm({
 														htmlFor="database-host"
 														className={LABEL_CLASS}
 													>
-														Host
+														{t("host")}
 													</label>
 													<input
 														id="database-host"
@@ -1058,7 +1070,7 @@ export function DatabaseConnectionForm({
 														className={MONO_INPUT_CLASS}
 													/>
 													<span className="text-[11px] leading-5 text-meta dark:text-panel-dim">
-														Must be reachable from the Harnesst deployment.
+														{t("hostHint")}
 													</span>
 												</div>
 												<div className="flex flex-col gap-[7px]">
@@ -1066,7 +1078,7 @@ export function DatabaseConnectionForm({
 														htmlFor="database-database"
 														className={LABEL_CLASS}
 													>
-														Database
+														{t("database")}
 													</label>
 													<input
 														id="database-database"
@@ -1084,7 +1096,7 @@ export function DatabaseConnectionForm({
 														htmlFor="database-ssl"
 														className={LABEL_CLASS}
 													>
-														SSL mode
+														{t("sslMode")}
 													</label>
 													<input
 														id="database-ssl"
@@ -1102,11 +1114,11 @@ export function DatabaseConnectionForm({
 								</EditorSection>
 
 								{!isSQLite ? (
-								<EditorSection label="Credentials">
+								<EditorSection label={t("credentials")}>
 									<div className="flex flex-col gap-[18px] rounded-[10px] border border-border bg-card p-5">
 										<div className="flex flex-col gap-[7px]">
 											<label htmlFor="database-username" className={LABEL_CLASS}>
-												Username
+												{t("username")}
 											</label>
 											<input
 												id="database-username"
@@ -1121,11 +1133,11 @@ export function DatabaseConnectionForm({
 										</div>
 										<div className="flex flex-col gap-[7px]">
 											<label htmlFor="database-password" className={LABEL_CLASS}>
-												Password
+												{t("password")}
 												{hasReusablePassword ? (
 													<span className="font-normal text-meta dark:text-panel-dim">
 														{" "}
-														leave blank to keep
+														{t("passwordKeep")}
 													</span>
 												) : null}
 											</label>
@@ -1142,7 +1154,7 @@ export function DatabaseConnectionForm({
 											/>
 										</div>
 										<p className="text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-											Credentials are encrypted at rest and never shown again.
+											{t("credentialsHint")}
 										</p>
 									</div>
 								</EditorSection>

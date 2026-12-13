@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Ajan simgesi çizilemedi."
+	},
+	"apiErrors": {
+		"network": "Ağ hatası",
+		"requestFailed": "İstek {status} durum koduyla başarısız oldu"
+	},
+	"artifacts": {
+		"attachFailed": "{filename} eklenemedi.",
+		"attachFailedWithDetail": "{filename} eklenemedi: {detail}",
+		"gone": "Bu dosya artık mevcut değil.",
+		"imageFailed": "Bu görsel yüklenemedi.",
+		"imageForbidden": "Bu görsele erişiminiz yok.",
+		"listFailed": "Sohbet dosyaları yüklenemedi.",
+		"saveFailed": "Değişiklikleriniz kaydedilemedi.",
+		"unavailable": "Bu dosya şu anda kullanılamıyor. Biraz sonra tekrar deneyin."
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}” metin olarak gönderilemeyecek kadar büyük: eklenen metin dosyaları mesaj başına en fazla {max, number} karakter içerebilir. Daha büyük dosyalar için sandbox’ı olan bir ajan gerekir.",
+		"tooManyFiles": "Bir mesaj en fazla {max, plural, one {# dosya} other {# dosya}} içerebilir."
+	},
+	"lastRun": {
+		"failed": "Son çalıştırma başarısız oldu.",
+		"timeout": "Son çalıştırma süre sınırını aştı."
+	},
+	"projectDnd": {
+		"conversation": "Sohbet"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Bu sohbetin modeli artık bu çalışma alanında kullanılamıyor.",
+		"sandboxUnavailable": "Bu ajanın sandbox’ı şu anda kullanılamıyor.",
+		"staleInterrupt": "Bu onay başka bir yerde zaten işlendi."
+	},
+	"reasoningEffort": {
+		"high": "Yüksek",
+		"low": "Düşük",
+		"max": "Maksimum",
+		"medium": "Orta",
+		"minimal": "Minimum",
+		"none": "Kapalı",
+		"xhigh": "Çok yüksek"
+	},
+	"roles": {
+		"admin": "Yönetici",
+		"editor": "Düzenleyici",
+		"member": "Üye",
+		"owner": "Sahip"
+	},
+	"runErrors": {
+		"accessDenied": "Bu modele erişilemiyor",
+		"apiKeyRejected": "Model sağlayıcısı API anahtarını reddetti",
+		"contextWindowExceeded": "Bu sohbet model için çok uzun",
+		"notFound": "Bu model artık kullanılamıyor",
+		"overloaded": "Model sağlayıcısı aşırı yüklü",
+		"providerError": "Model sağlayıcısı yanıt veremedi",
+		"rateLimited": "Model sağlayıcısı istekleri sınırlandırıyor",
+		"unknown": "Bir hata oluştu.",
+		"unreachable": "Model sağlayıcısına ulaşılamadı"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Bu paylaşılan dosya kullanılamıyor.",
+		"unavailable": "Bu paylaşılan sohbet kullanılamıyor."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Araç çıktısı yüklenemedi ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Adsız sohbet"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} sa {minutes} dk",
+			"minutes": "{minutes} dk {seconds} sn",
+			"seconds": "{seconds} sn"
+		},
+		"imageFilename": "Görsel.{extension}",
+		"refusal": "Model bu isteğe yanıt vermeyi reddetti.",
+		"toolExecutionFailed": "Araç yürütülemedi"
+	}
+}

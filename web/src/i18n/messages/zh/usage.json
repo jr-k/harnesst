@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "{date} 当周",
+		"range": "{start} 至 {end}"
+	},
+	"channels": {
+		"web": "网页对话",
+		"schedule": "计划触发器",
+		"webhook": "Webhook 触发器",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "已删除的触发器"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "最近 7 天",
+			"last30Days": "最近 30 天",
+			"last90Days": "最近 90 天",
+			"thisMonth": "本月",
+			"lastMonth": "上月",
+			"thisYear": "今年",
+			"allTime": "全部时间"
+		},
+		"summary": "{range} / {count, plural, other {# 天}}",
+		"pickEnd": "选择结束日期",
+		"pickStart": "选择开始日期"
+	},
+	"granularity": {
+		"day": "按天",
+		"week": "按周",
+		"month": "按月"
+	},
+	"chart": {
+		"average": "平均 {value}",
+		"inProgress": "进行中",
+		"timesAverage": "平均值的 {ratio, number} 倍",
+		"shareOfAverage": "平均值的 {share, number, percent}"
+	},
+	"tokensAndCalls": "{tokens} 个 token / {calls, plural, other {# 次模型调用}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {渠道} agent {智能体} project {项目} trigger {触发器} user {用户} model {模型} vendor {厂商} workspace {工作区} mcp {MCP 服务器} skill {技能} other {{dimension}}}",
+		"singular": "{dimension, select, channel {渠道} agent {智能体} project {项目} trigger {触发器} user {用户} model {模型} vendor {厂商} workspace {工作区} mcp {MCP 服务器} skill {技能} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "支出去向",
+		"byToolHint": "每次模型调用的费用在其调用的工具之间平均分摊。",
+		"selectHint": "选择一行，即可让整个页面聚焦于该项。",
+		"rankedHint": "按所选时间段内的费用排序。",
+		"emptyTriggers": "此时间段内没有触发器调用模型。",
+		"empty": "此时间段内没有可细分的数据。",
+		"columns": {
+			"share": "支出占比",
+			"tokens": "Token",
+			"toolCalls": "工具调用",
+			"modelCalls": "模型调用",
+			"calls": "调用",
+			"cost": "费用",
+			"change": "变化"
+		},
+		"notPriced": "未计价",
+		"new": "新增",
+		"showFewer": "收起",
+		"showAll": "显示全部 {count} 项"
+	},
+	"rising": {
+		"title": "增长最多",
+		"comparedWith": "与{days, plural, =1 {前一天} other {前 # 天}}相比。",
+		"empty": "与上一时间段相比，没有突出的智能体、触发器、项目或用户。",
+		"detail": "{dimension, select, agent {智能体} trigger {触发器} project {项目} user {用户} other {{dimension}}} / 从 {previous} 到 {current}"
+	},
+	"filter": {
+		"button": "筛选",
+		"searchLabel": "搜索项目、厂商、模型、用户、智能体和触发器",
+		"searchPlaceholder": "项目、厂商、模型、用户…",
+		"searching": "正在搜索…",
+		"failed": "无法加载搜索结果。",
+		"noMatch": "没有匹配且有用量的项。",
+		"noUsage": "尚未记录任何用量。"
+	},
+	"kpis": {
+		"spend": "支出",
+		"previousSpend": "{days, plural, =1 {前一天} other {前 # 天}}为 <money></money>",
+		"perDay": "平均每天 {amount}",
+		"tokens": "Token",
+		"modelCalls": "模型调用",
+		"perCall": "每次调用 {amount}，{tokens} 个 token",
+		"unpricedCalls": "{count, plural, other {# 次调用使用了无价格的模型}}",
+		"noCalls": "此时间段内没有模型调用",
+		"dailyAverage": "日均",
+		"setBudget": "设置月度预算",
+		"overDays": "共 {count, plural, other {# 天}}",
+		"monthlyBudget": "月度预算",
+		"overBudget": "超出预算",
+		"onTrackToExceed": "预计将超出",
+		"onTrack": "符合预期",
+		"ofBudget": "共 {amount}",
+		"used": "已用 {percent}",
+		"projected": "预计 {amount}"
+	},
+	"settings": {
+		"loadFailed": "加载用量设置失败。",
+		"saved": "用量设置已保存",
+		"saveFailed": "保存用量设置失败。",
+		"title": "用量设置",
+		"description": "模型价格以美元计。费用按下方汇率以工作区货币显示，并与月度预算进行比较。",
+		"currency": "货币",
+		"rate": "1 USD 兑换 {currency}",
+		"budget": "月度预算（{currency}）",
+		"noBudget": "无预算",
+		"budgetHint": "当本月预计超出预算时，用量页面会发出提醒。留空表示不设预算。"
+	},
+	"scopes": {
+		"personal": "我的用量",
+		"workspace": "工作区",
+		"instance": "所有工作区"
+	},
+	"page": {
+		"loadFailed": "加载用量失败。",
+		"title": "用量",
+		"introPersonal": "你在对话、触发器和集成中模型调用的 token 数和估算费用。",
+		"intro": "按渠道、智能体、项目和触发器查看每次模型调用的 token 数和估算费用。找出真正的消耗来源，控制好预算。",
+		"currencyAndBudget": "货币和预算",
+		"scope": "范围",
+		"interval": "间隔",
+		"clearAll": "全部清除",
+		"backfilling": "正在从过去的对话中导入用量。开始统计之前的总量可能还会增加。",
+		"spendOverTime": "支出趋势",
+		"tokensOverTime": "Token 趋势",
+		"chartMetric": "图表指标",
+		"metricCost": "费用",
+		"metricTokens": "Token",
+		"emptyTitle": "此时间段内没有模型调用",
+		"emptyDescription": "只要智能体在对话中回答、触发器运行或有人通过 Slack 与其交流，用量就会显示在这里。",
+		"footnote": {
+			"costs": "费用根据目录中的模型价格估算。",
+			"costsConverted": "费用根据目录中的模型价格估算，按 1 USD = {rate, number, ::.######} {currency} 换算。",
+			"unpriced": "使用目录中无价格模型的调用只计 token，不计费用。",
+			"trackingStarted": "自 {date} 起实时记录用量；更早的用量根据对话历史重建。"
+		},
+		"unknownFilter": "{dimension, select, agent {未知智能体} project {未知项目} trigger {未知触发器} user {未知用户} channel {未知渠道} model {未知模型} vendor {未知厂商} other {未知}}",
+		"activeFilter": "{dimension, select, agent {智能体} project {项目} trigger {触发器} user {用户} channel {渠道} model {模型} vendor {厂商} other {{dimension}}}：{label}",
+		"removeFilter": "{dimension, select, agent {移除智能体筛选} project {移除项目筛选} trigger {移除触发器筛选} user {移除用户筛选} channel {移除渠道筛选} model {移除模型筛选} vendor {移除厂商筛选} other {移除筛选}}",
+		"chartHintCost": "{granularity, select, day {每日合计。} week {每周合计。} other {每月合计。}}柱状图按渠道拆分；圆点标记超过平均值两倍的时间段。",
+		"chartHintTokens": "{granularity, select, day {每日合计。} week {每周合计。} other {每月合计。}}圆点标记超过平均值两倍的时间段。"
+	},
+	"topSpenders": {
+		"title": "消耗最多",
+		"description": "支出最高的智能体、触发器和项目。",
+		"empty": "尚未记录任何支出。",
+		"detail": "{dimension, select, agent {智能体} trigger {触发器} project {项目} other {{dimension}}} / 占支出的 {share}"
+	},
+	"badge": {
+		"atLeast": "至少：部分调用使用了目录中无价格的模型",
+		"tokenSegments": {
+			"input": "输入",
+			"cacheRead": "缓存",
+			"cacheCreation": "缓存写入",
+			"output": "输出"
+		},
+		"splitPeriods": {
+			"month": "月",
+			"year": "年",
+			"allTime": "全部时间"
+		},
+		"spendByVendor": "按厂商的支出",
+		"model": "模型",
+		"noCalls": "此时间段内没有模型调用。",
+		"topModels": "{count} 个模型中的前 {shown} 个",
+		"byModel": "按模型",
+		"lastMonth": "上月",
+		"thisYear": "今年",
+		"allTime": "全部时间",
+		"yourUsage": "你的用量",
+		"workspace": "工作区",
+		"thisMonth": "本月",
+		"tokensAndCalls": "{tokens} 个 token / {calls, plural, other {# 次模型调用}}",
+		"onPace": "按当前进度，本月预计 {amount}",
+		"tokens": "{tokens} 个 token",
+		"unpriced": "{count, plural, other {# 次调用}}中有 {unpriced} 次使用了目录中无价格的模型；其 token 已计入，但费用未计入。",
+		"viewOverTime": "查看用量趋势",
+		"noUsage": "暂无用量",
+		"perMonthShort": "/月",
+		"thisMonthSuffix": "本月",
+		"ariaLabel": "{title}：用量和费用"
+	}
+}

@@ -2,6 +2,7 @@
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Fragment, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export function Select<T extends string>({
 	options,
 	onChange,
 	disabled,
-	placeholder = "Select",
+	placeholder,
 	size = "md",
 	className,
 	contentClassName,
@@ -57,6 +58,8 @@ export function Select<T extends string>({
 	id?: string;
 	"aria-label"?: string;
 }) {
+	const t = useTranslations("ui.select");
+	const tc = useTranslations("common");
 	const contentRef = useRef<HTMLDivElement>(null);
 	const [open, setOpen] = useState(false);
 	const selected = options.find((option) => option.value === value);
@@ -94,7 +97,7 @@ export function Select<T extends string>({
 							!selected && "font-normal text-meta dark:text-panel-dim",
 						)}
 					>
-						{selected?.label ?? placeholder}
+						{selected?.label ?? placeholder ?? tc("select")}
 					</span>
 					<ChevronDown
 						aria-hidden
@@ -122,7 +125,7 @@ export function Select<T extends string>({
 				>
 					{options.length === 0 ? (
 						<p className="px-2.5 py-2 text-[12.5px] text-meta dark:text-panel-dim">
-							No options
+							{t("noOptions")}
 						</p>
 					) : (
 						<DropdownMenuPrimitive.RadioGroup

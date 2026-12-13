@@ -1,7 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { CHANNEL_META, CHANNEL_ORDER, CHART_PALETTE, formatBucket, formatCount, formatMoney, formatTokens } from "@/lib/usage/format";
+import { CHANNEL_META, CHANNEL_ORDER, CHART_PALETTE, formatBucket, formatMoney, formatPercent, formatTokens } from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import type { UsageChannel, UsageGranularity, UsageSeriesPoint } from "@/types/usage";
 
@@ -39,6 +40,7 @@ export function UsageChart({
 	/** The range ends today, so its last bucket is still filling up. */
 	lastInProgress: boolean;
 }) {
+	const t = useTranslations("usage.chart");
 	const [hovered, setHovered] = useState<number | null>(null);
 
 	const { ceiling, average, channels } = useMemo(() => {
@@ -96,7 +98,7 @@ export function UsageChart({
 							style={{ bottom: `${(average / ceiling) * 100}%` }}
 						>
 							<span className="absolute -top-[9px] right-0 rounded-[3px] bg-canvas px-1 text-[10px] font-semibold text-[#A8662C] dark:bg-card dark:text-amber-300">
-								Avg {format(average)}
+								{t("average", { value: format(average) })}
 							</span>
 						</div>
 					)}
@@ -218,6 +220,7 @@ function ChartTooltip({
 	position: number;
 	partial: boolean;
 }) {
+	const t = useTranslations("usage");
 	const value = valueOf(point, metric);
 	const ratio = average > 0 ? value / average : null;
 	const parts = channels
@@ -239,7 +242,11 @@ function ChartTooltip({
 				<span className="font-semibold text-foreground">
 					{formatBucket(point.start, granularity, "long")}
 				</span>
-				{partial && <span className="text-[10.5px] text-meta">In progress</span>}
+				{partial && (
+					<span className="shrink-0 whitespace-nowrap text-[10.5px] text-meta">
+						{t("chart.inProgress")}
+					</span>
+				)}
 			</div>
 			<div className="mt-1.5 flex items-baseline gap-2">
 				<span className="font-display text-[20px] font-semibold tabular-nums text-foreground">
@@ -253,13 +260,16 @@ function ChartTooltip({
 						)}
 					>
 						{ratio >= 1
-							? `${ratio.toFixed(1)}x average`
-							: `${Math.round(ratio * 100)}% of average`}
+							? t("chart.timesAverage", { ratio: Math.round(ratio * 10) / 10 })
+							: t("chart.shareOfAverage", { share: ratio })}
 					</span>
 				)}
 			</div>
 			<div className="mt-0.5 text-[11px] text-meta">
-				{formatTokens(point.tokens)} tokens / {formatCount(point.calls)} model calls
+				{t("tokensAndCalls", {
+					tokens: formatTokens(point.tokens),
+					calls: point.calls,
+				})}
 			</div>
 			{parts.length > 0 && (
 				<div className="mt-2.5 space-y-1 border-t border-border pt-2">
@@ -270,7 +280,7 @@ function ChartTooltip({
 								style={{ backgroundColor: CHANNEL_META[channel].color }}
 							/>
 							<span className="truncate text-subtle dark:text-panel-body">
-								{CHANNEL_META[channel].label}
+								{t(CHANNEL_META[channel].labelKey)}
 							</span>
 							<span className="ml-auto font-mono tabular-nums text-foreground">
 								{formatMoney(cost, currency)}
@@ -290,6 +300,7 @@ export function ChannelLegend({
 	rows: { channel: UsageChannel; cost: number; share: number }[];
 	currency: string;
 }) {
+	const t = useTranslations("usage");
 	return (
 		<div className="flex flex-wrap gap-x-4 gap-y-1.5">
 			{rows.map(({ channel, cost, share }) => (
@@ -298,11 +309,11 @@ export function ChannelLegend({
 						className="size-2 rounded-[2px]"
 						style={{ backgroundColor: CHANNEL_META[channel].color }}
 					/>
-					{CHANNEL_META[channel].label}
+					{t(CHANNEL_META[channel].labelKey)}
 					<span className="font-mono tabular-nums text-foreground">
 						{formatMoney(cost, currency)}
 					</span>
-					<span className="tabular-nums text-meta">{Math.round(share * 100)}%</span>
+					<span className="tabular-nums text-meta">{formatPercent(share)}</span>
 				</span>
 			))}
 		</div>

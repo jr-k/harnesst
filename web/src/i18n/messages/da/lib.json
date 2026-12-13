@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Agentikonet kunne ikke tegnes."
+	},
+	"apiErrors": {
+		"network": "Netværksfejl",
+		"requestFailed": "Anmodningen mislykkedes med status {status}"
+	},
+	"artifacts": {
+		"attachFailed": "{filename} kunne ikke vedhæftes.",
+		"attachFailedWithDetail": "{filename} kunne ikke vedhæftes: {detail}",
+		"gone": "Denne fil er ikke længere tilgængelig.",
+		"imageFailed": "Dette billede kunne ikke indlæses.",
+		"imageForbidden": "Du har ikke adgang til dette billede.",
+		"listFailed": "Samtalens filer kunne ikke indlæses.",
+		"saveFailed": "Dine ændringer kunne ikke gemmes.",
+		"unavailable": "Denne fil er ikke tilgængelig lige nu. Prøv igen om et øjeblik."
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}” er for stor til at blive sendt som tekst: vedhæftede tekstfiler må højst indeholde {max, number} tegn pr. besked. Større filer kræver en agent med en sandbox.",
+		"tooManyFiles": "En besked kan højst indeholde {max, plural, one {# fil} other {# filer}}."
+	},
+	"lastRun": {
+		"failed": "Den seneste kørsel mislykkedes.",
+		"timeout": "Den seneste kørsel overskred tidsgrænsen."
+	},
+	"projectDnd": {
+		"conversation": "Samtale"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Denne samtales model er ikke længere tilgængelig i dette arbejdsområde.",
+		"sandboxUnavailable": "Denne agents sandbox er ikke tilgængelig lige nu.",
+		"staleInterrupt": "Denne godkendelse er allerede håndteret et andet sted."
+	},
+	"reasoningEffort": {
+		"high": "Høj",
+		"low": "Lav",
+		"max": "Maks.",
+		"medium": "Middel",
+		"minimal": "Minimal",
+		"none": "Fra",
+		"xhigh": "Ekstra høj"
+	},
+	"roles": {
+		"admin": "Administrator",
+		"editor": "Redaktør",
+		"member": "Medlem",
+		"owner": "Ejer"
+	},
+	"runErrors": {
+		"accessDenied": "Denne model er ikke tilgængelig",
+		"apiKeyRejected": "Modeludbyderen afviste API-nøglen",
+		"contextWindowExceeded": "Denne samtale er for lang til modellen",
+		"notFound": "Denne model er ikke længere tilgængelig",
+		"overloaded": "Modeludbyderen er overbelastet",
+		"providerError": "Modeludbyderen svarede ikke",
+		"rateLimited": "Modeludbyderen begrænser antallet af anmodninger",
+		"unknown": "Der opstod en fejl.",
+		"unreachable": "Modeludbyderen kunne ikke nås"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Denne delte fil er ikke tilgængelig.",
+		"unavailable": "Denne delte samtale er ikke tilgængelig."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Værktøjets output kunne ikke indlæses ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Samtale uden titel"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} t {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Billede.{extension}",
+		"refusal": "Modellen afviste at svare på denne anmodning.",
+		"toolExecutionFailed": "Værktøjet kunne ikke udføres"
+	}
+}

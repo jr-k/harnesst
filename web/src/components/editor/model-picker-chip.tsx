@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CheckIcon, ChevronDown, TriangleAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Model } from "@/types/models";
 import { useModelsStore } from "@/stores/models-store";
@@ -48,9 +49,10 @@ export function ModelPickerChip({
 	disabled,
 	unavailableLabel,
 	unavailable,
-	emptyLabel = "Select model",
+	emptyLabel,
 	defaultOption,
 }: ModelPickerChipProps) {
+	const t = useTranslations("editor.modelPicker");
 	const models = useModelsStore((state) => state.models);
 	const isCatalogLoaded = useModelsStore((state) => state.isInitialized);
 	const fetchModels = useModelsStore((state) => state.fetchModels);
@@ -120,8 +122,11 @@ export function ModelPickerChip({
 				// a blank "Select model" would read as "not set".
 				<span className="inline-flex items-center gap-1.5 text-warning dark:text-amber-400">
 					<TriangleAlert className="size-3 shrink-0" />
-					<span className="truncate">{unavailableLabel ?? value}</span>
-					<span className="font-normal">, unavailable</span>
+					{t.rich("unavailable", {
+						model: unavailableLabel ?? value,
+						name: (chunks) => <span className="truncate">{chunks}</span>,
+						muted: (chunks) => <span className="font-normal">{chunks}</span>,
+					})}
 				</span>
 			) : value ? (
 				<span className="truncate">{unavailableLabel ?? value}</span>
@@ -144,7 +149,9 @@ export function ModelPickerChip({
 					</span>
 				</>
 			) : (
-				<span className="text-meta dark:text-white/40">{emptyLabel}</span>
+				<span className="text-meta dark:text-white/40">
+					{emptyLabel ?? t("placeholder")}
+				</span>
 			)}
 			{!disabled && (
 				<ChevronDown className="size-[15px] shrink-0 text-faint" />
@@ -168,15 +175,15 @@ export function ModelPickerChip({
 				onKeyDown={handleKeyboardListNavigation}
 			>
 				<div className="px-6 pt-6 pb-4">
-					<DialogTitle>Select a model</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 					<DialogDescription className="mt-1.5">
-						Choose the model running the instructions
+						{t("description")}
 					</DialogDescription>
 				</div>
 
 				<div className="px-6 pb-3">
 					<SearchBar
-						placeholder="Search models..."
+						placeholder={t("search")}
 						value={search}
 						onChange={setSearch}
 					/>
@@ -214,7 +221,7 @@ export function ModelPickerChip({
 									<span className="truncate">{defaultOption.label}</span>
 									{defaultModel && (
 										<span className="truncate text-[12px] font-normal text-meta dark:text-panel-dim">
-											Currently {defaultModel.name}
+											{t("currently", { name: defaultModel.name })}
 										</span>
 									)}
 								</span>
@@ -229,7 +236,7 @@ export function ModelPickerChip({
 					)}
 					{!hasResults && !(defaultOption?.onSelect && defaultMatchesSearch) ? (
 						<div className="px-4 py-8 text-center text-[13px] text-faint dark:text-muted-foreground">
-							No models found.
+							{t("empty")}
 						</div>
 					) : (
 						Object.entries(groupedModels).map(([chefName, chefModels]) => (

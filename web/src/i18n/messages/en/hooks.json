@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Agent resource status could not be checked."
+	},
+	"deleteMcpServer": {
+		"confirm": "Delete server",
+		"description": "This MCP server will be removed from the workspace permanently.",
+		"title": "Delete “{name}”?"
+	},
+	"notifications": {
+		"subscribeFailed": "This browser could not be subscribed to notifications.",
+		"updateFailed": "Notifications could not be updated."
+	},
+	"openAgentEditor": {
+		"forbidden": "You don't have permission to configure this agent. Ask the agent's owner or a workspace admin to grant you editor access."
+	},
+	"unsavedChanges": {
+		"confirm": "Discard changes",
+		"description": "Your changes will be lost if you leave this page.",
+		"title": "Discard unsaved changes?"
+	}
+}

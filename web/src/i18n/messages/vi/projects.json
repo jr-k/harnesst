@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Dự án không khả dụng",
+		"description": "Dự án này đã bị xóa, thuộc về một không gian làm việc khác, hoặc không còn được chia sẻ với bạn.",
+		"returnToWorkspace": "Quay lại không gian làm việc"
+	},
+	"error": {
+		"title": "Không thể tải dự án",
+		"description": "Hãy thử tải lại. Nếu vẫn gặp sự cố, hãy quay lại không gian làm việc.",
+		"returnToWorkspace": "Quay lại không gian làm việc"
+	},
+	"panelActions": {
+		"unsavedChanges": "Thay đổi chưa lưu",
+		"discard": "Hủy"
+	},
+	"markdown": {
+		"imageOmitted": "[Đã lược bỏ hình ảnh]",
+		"preview": "Xem trước",
+		"edit": "Chỉnh sửa",
+		"source": "Nguồn",
+		"emptyEditable": "{label} Nhấp đúp để chỉnh sửa."
+	},
+	"folderDialog": {
+		"saveFailed": "Không thể lưu thư mục.",
+		"moveTitle": "Đổi tên hoặc di chuyển thư mục",
+		"createTitle": "Thư mục ngữ cảnh mới",
+		"moveDescription": "Các tệp và thư mục con sẽ đi theo nó. Dùng / để chuyển nó vào thư mục khác.",
+		"createDescription": "Dùng / để lồng thư mục, ví dụ specs/backend.",
+		"pathLabel": "Đường dẫn thư mục",
+		"moveSubmit": "Di chuyển thư mục",
+		"createSubmit": "Tạo thư mục"
+	},
+	"list": {
+		"title": "Dự án",
+		"intro": "Cuộc trò chuyện, trình kích hoạt và ngữ cảnh chung được nhóm theo dự án. Kéo một dự án để đổi vị trí của nó trong danh sách và thanh bên.",
+		"searchPlaceholder": "Tìm dự án…",
+		"newProject": "Dự án mới",
+		"createProject": "Tạo dự án",
+		"editProject": "Chỉnh sửa dự án",
+		"deleteProject": "Xóa dự án",
+		"deleteFailed": "Không thể xóa dự án.",
+		"deleteConfirm": {
+			"title": "Xóa {name}?",
+			"description": "Các cuộc trò chuyện và trình kích hoạt sẽ được tách khỏi dự án này. Không thể hoàn tác."
+		},
+		"empty": {
+			"title": "Chưa có dự án nào",
+			"description": "Một dự án giữ các cuộc trò chuyện, trình kích hoạt và tệp ngữ cảnh liên quan ở cùng một nơi."
+		},
+		"noMatch": "Không có dự án nào khớp với tìm kiếm này.",
+		"counts": "{conversations, plural, other {# cuộc trò chuyện}}",
+		"countsWithTriggers": "{conversations, plural, other {# cuộc trò chuyện}} / {triggers, plural, other {# trình kích hoạt}}",
+		"visibility": {
+			"personal": "Cá nhân",
+			"teams": "Nhóm",
+			"workspace": "Không gian làm việc"
+		},
+		"moreOptions": "Tùy chọn khác cho {name}"
+	},
+	"dnd": {
+		"moveFailed": "Không thể di chuyển mục này."
+	},
+	"sidePanel": {
+		"loadFailed": "Không thể tải dự án này.",
+		"noFiles": "Dự án này chưa có tệp ngữ cảnh nào.",
+		"searchPlaceholder": "Tìm tệp",
+		"searchLabel": "Tìm tệp ngữ cảnh",
+		"noMatch": "Không có tệp nào khớp với tìm kiếm này.",
+		"contextTitle": "Ngữ cảnh",
+		"instructionsTitle": "Hướng dẫn",
+		"unavailable": "Không khả dụng",
+		"loading": "Đang tải",
+		"contextMeta": "{name} / {count, plural, other {# tệp}}",
+		"discardConfirm": {
+			"title": "Hủy các thay đổi của bạn?",
+			"description": "Hướng dẫn dự án có thay đổi chưa lưu.",
+			"confirm": "Hủy"
+		},
+		"openInProject": "Mở trong dự án"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Danh sách việc cần làm",
+		"table": "Bảng"
+	},
+	"fileViewer": {
+		"todoProgress": "Đã xong {done}/{total}",
+		"rowCount": "{count, plural, other {# hàng}}",
+		"loadFailed": "Không thể tải tệp này.",
+		"contextFile": "Tệp ngữ cảnh",
+		"unavailable": "Không khả dụng",
+		"loading": "Đang tải",
+		"openInProject": "Mở trong dự án",
+		"empty": "Tệp này trống."
+	},
+	"instructions": {
+		"saved": "Đã lưu lời nhắc hệ thống.",
+		"conflict": "Dự án đã thay đổi ở nơi khác. Hãy xem phiên bản mới nhất trước khi hủy bản nháp của bạn.",
+		"reloadFailed": "Không thể tải phiên bản mới nhất của dự án.",
+		"saveFailed": "Không thể lưu lời nhắc hệ thống.",
+		"title": "Hướng dẫn dự án",
+		"description": "Áp dụng cho mọi cuộc trò chuyện và trình kích hoạt trong dự án này, bổ sung cho hướng dẫn của từng tác tử.",
+		"changedElsewhere": "Lời nhắc hệ thống đã thay đổi ở nơi khác. Bản nháp của bạn được giữ lại.",
+		"discardAndReload": "Hủy bản nháp và tải lại",
+		"empty": "Chưa có hướng dẫn.",
+		"placeholder": "Mô tả dự án, mục tiêu, ràng buộc và quy ước làm việc của nó.",
+		"stats": "Markdown / {count, plural, other {# ký tự}} /",
+		"saveHint": "Nhấn <key>⌘</key> <key>S</key> để lưu",
+		"readOnly": "Bạn chỉ có quyền đọc dự án này."
+	},
+	"tabs": {
+		"explorer": "Trình duyệt",
+		"instructions": "Hướng dẫn",
+		"context": "Ngữ cảnh",
+		"unsavedChanges": "Thay đổi chưa lưu"
+	},
+	"dateEditor": {
+		"pickLabel": "Chọn ngày cho {label}",
+		"typeLabel": "Nhập ngày cho {label}",
+		"placeholder": "YYYY-MM-DD hoặc DD/MM/YYYY",
+		"invalid": "Đây không phải là ngày.",
+		"previousMonth": "Tháng trước",
+		"nextMonth": "Tháng sau",
+		"today": "Hôm nay"
+	},
+	"columnTypes": {
+		"text": "Văn bản",
+		"number": "Số",
+		"percent": "Phần trăm",
+		"date": "Ngày",
+		"checkbox": "Hộp kiểm",
+		"url": "Liên kết",
+		"relation": "Quan hệ",
+		"markdownRef": "Tham chiếu Markdown",
+		"todoListRef": "Tham chiếu danh sách việc cần làm",
+		"todoItemRef": "Tham chiếu việc cần làm"
+	},
+	"tableErrors": {
+		"cellTooLong": "Một ô của bảng chỉ có thể chứa tối đa {max, number} ký tự",
+		"tooManyLinks": "Một ô tham chiếu chỉ có thể liên kết tối đa {max, number} mục",
+		"invalidValue": "“{value}” không hợp lệ trong cột “{column}” ({type})",
+		"onlyRelationLinks": "Chỉ cột quan hệ mới liên kết tới một bảng, không phải “{column}”",
+		"relationNeedsTarget": "Cột quan hệ “{column}” cần bảng mà nó liên kết tới",
+		"columnNameRequired": "Một cột cần có tên",
+		"columnNameTooLong": "Tên cột chỉ có thể chứa tối đa {max, number} ký tự",
+		"columnNameTaken": "Đã có một cột tên “{name}”",
+		"columnNotFound": "Không tìm thấy cột “{column}”",
+		"rowNotFound": "Không tìm thấy hàng “{row}”",
+		"tooManyColumns": "Một bảng chỉ có thể chứa tối đa {max, number} cột",
+		"columnIdTaken": "ID cột {id} đã được dùng",
+		"cannotRetarget": "Cột “{column}” không thể liên kết tới bảng đó: “{value}” không phù hợp",
+		"cannotConvert": "Cột “{column}” không thể đổi sang kiểu {type}: “{value}” không phù hợp",
+		"tooManyRows": "Một bảng chỉ có thể chứa tối đa {max, number} hàng"
+	},
+	"table": {
+		"editCell": "Chỉnh sửa {column}",
+		"openLinkHint": "{url} (Cmd hoặc Ctrl + nhấp để mở)",
+		"missingTable": "một bảng không còn tồn tại",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, other {Xóa # hàng?}}",
+			"description": "Các ô của chúng sẽ bị xóa khỏi bảng."
+		},
+		"deleteRows": "{count, plural, other {Xóa # hàng}}",
+		"deleteColumnConfirm": {
+			"title": "Xóa cột {column}?",
+			"description": "{count, plural, other {# ô đã điền của nó sẽ bị xóa.}}"
+		},
+		"deleteColumn": "Xóa cột",
+		"sortAscending": "Sắp xếp tăng dần",
+		"sortDescending": "Sắp xếp giảm dần",
+		"clearSort": "Bỏ sắp xếp",
+		"editFilter": "Chỉnh sửa bộ lọc",
+		"filter": "Lọc",
+		"clearFilter": "Xóa bộ lọc",
+		"insertColumnLeft": "Chèn cột bên trái",
+		"insertColumnRight": "Chèn cột bên phải",
+		"moveLeft": "Chuyển sang trái",
+		"moveRight": "Chuyển sang phải",
+		"type": "Kiểu",
+		"relationToTable": "Quan hệ tới một bảng",
+		"thisTable": "{path} (bảng này)",
+		"noTables": "Dự án này chưa có bảng nào",
+		"deleteAboveConfirm": "{count, plural, other {Xóa # hàng phía trên?}}",
+		"deleteBelowConfirm": "{count, plural, other {Xóa # hàng phía dưới?}}",
+		"insertRowAbove": "Chèn hàng phía trên",
+		"insertRowBelow": "Chèn hàng phía dưới",
+		"moveUp": "Chuyển lên",
+		"moveDown": "Chuyển xuống",
+		"deleteRowsAbove": "{count, plural, other {Xóa # hàng phía trên}}",
+		"deleteRowsBelow": "{count, plural, other {Xóa # hàng phía dưới}}",
+		"empty": {
+			"title": "Chưa có cột nào",
+			"description": "Thêm một cột, dán các ô từ bảng tính, hoặc để tác tử điền bảng này qua các công cụ của dự án."
+		},
+		"addColumn": "Thêm cột",
+		"gridLabel": "Bảng",
+		"uncheckAllRows": "Bỏ đánh dấu tất cả hàng",
+		"checkAllRows": "Đánh dấu tất cả hàng",
+		"columnName": "Tên cột",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (quan hệ tới {target})",
+		"relationColumnNoTarget": "{column} (quan hệ: chọn bảng của nó trong menu cột)",
+		"filtered": "Đã lọc",
+		"sortedAscendingLabel": "Đã sắp xếp tăng dần theo {column}, sắp xếp giảm dần",
+		"sortedDescendingLabel": "Đã sắp xếp giảm dần theo {column}, bỏ sắp xếp",
+		"sortedAscendingHint": "Đã sắp xếp tăng dần. Nhấp để sắp xếp giảm dần",
+		"sortedDescendingHint": "Đã sắp xếp giảm dần. Nhấp để bỏ",
+		"columnActions": "Thao tác cột {column}",
+		"clearFilters": "Xóa bộ lọc",
+		"filterColumn": "Lọc {column}",
+		"checked": "Đã đánh dấu",
+		"unchecked": "Chưa đánh dấu",
+		"checkRow": "Đánh dấu hàng {row}",
+		"selectRow": "Chọn hàng {row}",
+		"rowActions": "Thao tác hàng {row}",
+		"newRow": "Hàng mới",
+		"noRows": "Chưa có hàng nào.",
+		"noMatch": "Không có hàng nào khớp với các bộ lọc này.",
+		"checkedRows": "Hàng đã đánh dấu",
+		"rowsChecked": "{count, plural, other {Đã đánh dấu # hàng}}",
+		"uncheck": "Bỏ đánh dấu"
+	},
+	"relations": {
+		"searchMarkdown": "Tìm tệp Markdown",
+		"searchTodoLists": "Tìm danh sách việc cần làm",
+		"searchTodoItems": "Tìm việc cần làm",
+		"searchAll": "Tìm tệp, việc cần làm và hàng",
+		"searchRowsOf": "Tìm hàng của {table}",
+		"searchRows": "Tìm hàng",
+		"loading": "Đang tải",
+		"missing": "Mục này không còn tồn tại",
+		"remove": "Gỡ {label}",
+		"removeLink": "Gỡ liên kết",
+		"linkTo": "Liên kết tới {column}",
+		"searchFailed": "Tìm kiếm thất bại.",
+		"searching": "Đang tìm",
+		"noMatch": "Không có kết quả phù hợp."
+	},
+	"todos": {
+		"comment": "Bình luận",
+		"commentPlaceholder": "Thêm bình luận (Enter để lưu, Esc để bỏ qua)",
+		"reorderHint": "Kéo để sắp xếp lại. Dùng phím mũi tên lên hoặc xuống từ tay cầm này.",
+		"reorder": "Sắp xếp lại {text}",
+		"complete": "Hoàn tất {text}",
+		"reopenItem": "Mở lại {text}",
+		"todoText": "Nội dung việc cần làm",
+		"edit": "Chỉnh sửa",
+		"abandoned": "Đã bỏ",
+		"editComment": "Chỉnh sửa bình luận",
+		"commentOn": "Bình luận về {text}",
+		"addComment": "Thêm bình luận",
+		"abandonItem": "Bỏ {text}",
+		"reopen": "Mở lại",
+		"abandonHint": "Bỏ: đã ghi nhận, nhưng sẽ không làm",
+		"deleteItem": "Xóa {text}",
+		"abandonedAt": "Đã bỏ {date}",
+		"doneAt": "Đã xong {date}",
+		"progress": "Đã xong {done}/{total}",
+		"progressWithAbandoned": "Đã xong {done}/{total} / {abandoned} đã bỏ",
+		"newTodo": "Việc cần làm mới",
+		"newTodoPlaceholder": "Thêm việc cần làm rồi nhấn Enter",
+		"addTodo": "Thêm việc cần làm",
+		"nothingLeft": "Không còn việc gì cần làm.",
+		"closedSection": "Đã xong và đã bỏ",
+		"empty": {
+			"title": "Chưa có việc cần làm nào",
+			"description": "Thêm mục ở đây, hoặc để tác tử điền danh sách này qua các công cụ của dự án."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Tùy chọn khác cho {name}",
+			"newFile": "Tệp mới",
+			"newTodoList": "Danh sách việc cần làm mới",
+			"newTable": "Bảng mới",
+			"newSubfolder": "Thư mục con mới",
+			"renameOrMove": "Đổi tên hoặc di chuyển",
+			"changeColor": "Đổi màu",
+			"deleteFolder": "Xóa thư mục",
+			"label": "Tệp ngữ cảnh"
+		},
+		"kindFilters": {
+			"all": "Tất cả tệp",
+			"markdown": "Tệp Markdown",
+			"todo": "Danh sách việc cần làm",
+			"table": "Bảng"
+		},
+		"loadFailed": "Không thể tải tệp ngữ cảnh.",
+		"discardConfirm": {
+			"title": "Hủy thay đổi tệp ngữ cảnh?",
+			"description": "Các thay đổi chưa lưu của bạn trên tệp ngữ cảnh này sẽ bị mất.",
+			"confirm": "Hủy thay đổi",
+			"cancel": "Tiếp tục chỉnh sửa"
+		},
+		"saved": "Đã lưu tệp ngữ cảnh.",
+		"created": "Đã tạo tệp ngữ cảnh.",
+		"saveConflict": "Tệp này đã thay đổi ở nơi khác. Bản nháp của bạn được giữ lại cho tới khi bạn chọn cách xử lý.",
+		"reloadFailed": "Không thể tải phiên bản mới nhất của tệp ngữ cảnh.",
+		"saveFailed": "Không thể lưu tệp ngữ cảnh.",
+		"deleteFileConfirm": {
+			"title": "Xóa {path}?",
+			"description": "Tệp ngữ cảnh này sẽ bị xóa vĩnh viễn."
+		},
+		"deleteFile": "Xóa tệp",
+		"deleted": "Đã xóa tệp ngữ cảnh.",
+		"deleteConflict": "Tệp này đã thay đổi ở nơi khác. Hãy xem phiên bản mới nhất trước khi xóa.",
+		"deleteFailed": "Không thể xóa tệp ngữ cảnh.",
+		"todoErrors": {
+			"add": "Không thể thêm việc cần làm.",
+			"update": "Không thể cập nhật việc cần làm.",
+			"comment": "Không thể lưu bình luận.",
+			"move": "Không thể di chuyển việc cần làm.",
+			"delete": "Không thể xóa việc cần làm."
+		},
+		"tableUpdateFailed": "Không thể cập nhật bảng.",
+		"deleteFolderConfirm": {
+			"title": "Xóa {name}?",
+			"filesAndFolders": "Thao tác này xóa vĩnh viễn {files, plural, other {# tệp}} và {folders, plural, other {# thư mục con}} bên trong. Không thể hoàn tác.",
+			"files": "Thao tác này xóa vĩnh viễn {files, plural, other {# tệp}} bên trong. Không thể hoàn tác.",
+			"folders": "Thao tác này xóa vĩnh viễn {folders, plural, other {# thư mục con}} bên trong. Không thể hoàn tác.",
+			"empty": "Thư mục trống này sẽ bị xóa."
+		},
+		"folderDeleted": "Đã xóa {name}.",
+		"folderDeleteFailed": "Không thể xóa thư mục.",
+		"saveBeforeMove": "Hãy lưu hoặc hủy thay đổi trước khi di chuyển tệp này.",
+		"fileMoveFailed": "Không thể di chuyển tệp.",
+		"folderMoveFailed": "Không thể di chuyển thư mục.",
+		"refreshFailed": "Không thể làm mới ngữ cảnh dự án.",
+		"collapseAllFolders": "Thu gọn tất cả thư mục",
+		"expandAllFolders": "Mở rộng tất cả thư mục",
+		"collapseAll": "Thu gọn tất cả",
+		"expandAll": "Mở rộng tất cả",
+		"refresh": "Làm mới ngữ cảnh",
+		"newItem": "Mục ngữ cảnh mới",
+		"newFolder": "Thư mục mới",
+		"files": "Tệp",
+		"searchPlaceholder": "Tìm tệp",
+		"searchLabel": "Tìm tệp ngữ cảnh",
+		"clearSearch": "Xóa tìm kiếm",
+		"filterByType": "Lọc theo loại: {kind}",
+		"showing": "{kind, select, markdown {Đang hiện tệp Markdown} todo {Đang hiện danh sách việc cần làm} table {Đang hiện bảng} other {Đang hiện tất cả tệp}}",
+		"show": "Hiện",
+		"noFiles": "Không có tệp ngữ cảnh",
+		"noMatch": "Không có tệp phù hợp",
+		"clearFilters": "Xóa bộ lọc",
+		"folderColorFailed": "Không thể lưu màu thư mục.",
+		"rowCount": "{count, plural, other {# hàng}}",
+		"columnCount": "{count, plural, other {# cột}}",
+		"revision": "phiên bản {revision}",
+		"resize": "Đổi kích thước tệp ngữ cảnh",
+		"remoteChanged": "Tệp này đã thay đổi ở nơi khác. Bản nháp của bạn được giữ lại.",
+		"remoteDeleted": "Tệp này đã bị xóa ở nơi khác. Bản nháp của bạn được giữ lại.",
+		"discardAndReload": "Hủy bản nháp và tải lại",
+		"discardDraft": "Hủy bản nháp",
+		"keepAsNew": "Giữ thành tệp mới",
+		"pathLabel": "Đường dẫn tệp ngữ cảnh",
+		"pathPlaceholder": "thu-muc/ngu-canh.md",
+		"emptyFile": "Tệp này trống.",
+		"contentLabel": "Nội dung tệp ngữ cảnh",
+		"contentPlaceholder": "# Ngữ cảnh dự án",
+		"emptyTitle": "Chưa có ngữ cảnh",
+		"selectTitle": "Chọn một tệp ngữ cảnh",
+		"emptyDescription": "Tệp Markdown, danh sách việc cần làm và bảng cung cấp cho tác tử kiến thức lâu dài về dự án.",
+		"drawerDescription": "Tệp Markdown, danh sách việc cần làm và bảng được chia sẻ với tác tử.",
+		"contextFile": "Tệp ngữ cảnh"
+	},
+	"detail": {
+		"untitledConversation": "Cuộc trò chuyện không có tiêu đề",
+		"identity": {
+			"nameSaveFailed": "Không thể lưu tên dự án.",
+			"iconSaveFailed": "Không thể lưu biểu tượng dự án.",
+			"changeEmoji": "Đổi emoji dự án",
+			"useFolderIcon": "Dùng biểu tượng thư mục",
+			"name": "Tên dự án",
+			"saving": "Đang lưu nhận diện dự án"
+		},
+		"description": {
+			"saveFailed": "Không thể lưu mô tả dự án.",
+			"fallback": "Thư mục, cuộc trò chuyện và trình kích hoạt ở cấp cao nhất của dự án này",
+			"label": "Mô tả dự án",
+			"placeholder": "Thêm mô tả dự án",
+			"saving": "Đang lưu mô tả dự án"
+		},
+		"view": {
+			"directory": "Chế độ xem thư mục",
+			"split": "Chế độ xem cây tách đôi"
+		},
+		"moreOptions": "Tùy chọn khác cho {name}",
+		"menu": {
+			"newFolder": "Thư mục mới",
+			"renameOrMove": "Đổi tên hoặc di chuyển",
+			"changeColor": "Đổi màu",
+			"emptyFolder": "Làm trống thư mục",
+			"deleteFolder": "Xóa thư mục",
+			"markRead": "Đánh dấu đã đọc",
+			"markUnread": "Đánh dấu chưa đọc",
+			"markComplete": "Đánh dấu hoàn tất",
+			"reopen": "Mở lại",
+			"moveConversation": "Di chuyển hoặc tách cuộc trò chuyện",
+			"rename": "Đổi tên",
+			"deleteConversation": "Xóa cuộc trò chuyện",
+			"moveTrigger": "Di chuyển hoặc tách trình kích hoạt"
+		},
+		"select": "Chọn {title}",
+		"triggerActive": "Đang hoạt động",
+		"triggerPaused": "Tạm dừng",
+		"collapse": "Thu gọn {name}",
+		"expand": "Mở rộng {name}",
+		"treeLabel": "Nội dung dự án",
+		"noAgent": "Hãy tạo hoặc yêu cầu quyền truy cập một tác tử trước.",
+		"deleteFolderConfirm": {
+			"title": "Xóa {name}?",
+			"description": "Các cuộc trò chuyện, trình kích hoạt và thư mục con của nó sẽ được chuyển lên một cấp."
+		},
+		"folderDeleteFailed": "Không thể xóa thư mục.",
+		"counts": {
+			"conversations": "{count, plural, other {# cuộc trò chuyện}}",
+			"triggers": "{count, plural, other {# trình kích hoạt}}",
+			"folders": "{count, plural, other {# thư mục}}"
+		},
+		"alreadyEmpty": "{name} đã trống.",
+		"emptyFolderConfirm": {
+			"title": "Làm trống {name}?",
+			"description": "Thao tác này xóa vĩnh viễn {summary} bên trong, bao gồm mọi thứ trong các thư mục con. Bản thân thư mục vẫn được giữ. Không thể hoàn tác."
+		},
+		"folderEmptied": "Đã làm trống {name}.",
+		"folderEmptyFailed": "Không thể làm trống thư mục.",
+		"deleteProjectConfirm": {
+			"title": "Xóa {name}?",
+			"description": "Các cuộc trò chuyện và trình kích hoạt sẽ được tách khỏi dự án này. Không thể hoàn tác."
+		},
+		"deleteProject": "Xóa dự án",
+		"projectDeleteFailed": "Không thể xóa dự án.",
+		"conversationUpdateFailed": "Không thể cập nhật cuộc trò chuyện.",
+		"unknownAgent": "Tác tử không xác định",
+		"completed": "Đã hoàn tất",
+		"folderColorFailed": "Không thể lưu màu thư mục.",
+		"bulkOptions": "Tùy chọn hàng loạt",
+		"bulkOptionsLabel": "{count, plural, other {Tùy chọn hàng loạt cho # cuộc trò chuyện đã chọn}}",
+		"empty": {
+			"searchTitle": "Không tìm thấy tài nguyên dự án nào",
+			"folderTitle": "Thư mục này trống",
+			"projectTitle": "Dự án này chưa có gì",
+			"searchDescription": "Hãy thử tên thư mục, cuộc trò chuyện hoặc trình kích hoạt khác.",
+			"description": "Bắt đầu một cuộc trò chuyện hoặc tạo một thư mục để sắp xếp công việc của dự án."
+		},
+		"newConversation": "Cuộc trò chuyện mới",
+		"sections": {
+			"folders": "Thư mục",
+			"conversations": "Cuộc trò chuyện",
+			"triggers": "Trình kích hoạt"
+		},
+		"accessLost": {
+			"title": "Quyền truy cập dự án đã thay đổi",
+			"description": "Dự án này đã bị xóa hoặc không còn khả dụng trong không gian làm việc hiện tại.",
+			"returnToWorkspace": "Quay lại không gian làm việc"
+		},
+		"breadcrumb": {
+			"workspace": "không gian làm việc",
+			"projects": "dự án"
+		},
+		"readOnly": "Bạn có thể xem dự án này nhưng không thể thay đổi nó.",
+		"newShort": "Mới",
+		"tree": {
+			"title": "Cây dự án",
+			"description": "Duyệt các thư mục và cuộc trò chuyện của dự án này.",
+			"open": "Mở cây dự án"
+		},
+		"backTo": "Quay lại {name}",
+		"searchResults": "Kết quả tìm kiếm",
+		"allContent": "Tất cả nội dung",
+		"resultsFor": "{count, plural, other {# kết quả}} cho “{query}”",
+		"inPath": "Trong {path}",
+		"searchPlaceholder": "Tìm trong dự án này",
+		"searchLabel": "Tìm thư mục, cuộc trò chuyện và trình kích hoạt",
+		"deleteConversationsConfirm": {
+			"one": "Xóa cuộc trò chuyện này?",
+			"selected": "Xóa các cuộc trò chuyện đã chọn?",
+			"description": "Tin nhắn và lịch sử chạy sẽ bị xóa vĩnh viễn. Không thể hoàn tác."
+		},
+		"deleteFailed": "Xóa thất bại."
+	}
+}

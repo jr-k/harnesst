@@ -2,6 +2,7 @@ import { spawn, type SpawnOptions } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { Readable } from "node:stream";
+import { t } from "./i18n";
 import { logsDir } from "./paths";
 
 const MAX_LOG_BYTES = 10 * 1024 * 1024;
@@ -99,5 +100,5 @@ export async function waitForHttp(
 		}
 		await delay(300);
 	}
-	throw new Error(`Timed out waiting for ${url}`);
+	throw new Error(t("start.timeout", { url }));
 }

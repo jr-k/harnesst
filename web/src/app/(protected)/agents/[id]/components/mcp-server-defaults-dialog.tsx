@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MCPServer } from "@/types/mcp-servers";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
 import {
@@ -38,6 +39,9 @@ export default function MCPServerDefaultsDialog({
 	overridden = false,
 	onEnabledByDefaultChange,
 }: MCPServerDefaultsDialogProps) {
+	const t = useTranslations("agents.serverDefaults");
+	const tc = useTranslations("common");
+	const tShared = useTranslations("agents.common");
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="gap-0 p-0 sm:max-w-[480px]">
@@ -51,10 +55,10 @@ export default function MCPServerDefaultsDialog({
 					/>
 					<div className="flex min-w-0 flex-col gap-0.5">
 						<DialogTitle className="text-[18px]">
-							{server.name} settings
+							{t("title", { name: server.name })}
 						</DialogTitle>
 						<DialogDescription className="text-[12px]">
-							How this server starts in new conversations.
+							{t("description")}
 						</DialogDescription>
 					</div>
 				</DialogHeader>
@@ -63,12 +67,10 @@ export default function MCPServerDefaultsDialog({
 					<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
 						<div className="min-w-0 flex-1">
 							<p className="text-[13px] font-semibold text-foreground">
-								Enabled in new conversations
+								{t("enabledInNew")}
 							</p>
 							<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-								{overridden
-									? "Lazy mode enables it in every conversation."
-									: "Users can still turn it on or off in each conversation."}
+								{overridden ? t("lazyOverride") : t("perConversation")}
 							</p>
 						</div>
 						<Switch
@@ -77,22 +79,13 @@ export default function MCPServerDefaultsDialog({
 							onCheckedChange={(checked) => {
 								onEnabledByDefaultChange?.(checked);
 							}}
-							aria-label={`Enable ${server.name} by default in new conversations`}
+							aria-label={tShared("enableByDefaultAria", { name: server.name })}
 						/>
 					</div>
 
 					<div className="flex flex-col gap-2 text-[12.5px] leading-[1.55] text-muted-foreground">
-						<p>
-							This agent&apos;s tool discovery uses resource selections (Eager
-							or Precision): the model only sees the tools of the MCP servers
-							enabled in the conversation. Turning this off keeps{" "}
-							{server.name} out of new conversations until someone enables it.
-						</p>
-						<p>
-							In Lazy mode, every server is enabled and a router picks the
-							relevant ones for each message, so this setting has no effect.
-							The same goes for a conversation switched to Lazy or Force all.
-						</p>
+						<p>{t("explanation", { name: server.name })}</p>
+						<p>{t("lazyExplanation")}</p>
 					</div>
 				</div>
 
@@ -102,7 +95,7 @@ export default function MCPServerDefaultsDialog({
 							onOpenChange(false);
 						}}
 					>
-						Done
+						{tc("done")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

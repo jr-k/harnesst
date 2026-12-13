@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "添加子智能体",
+		"add": "添加 {name}",
+		"hasOwnSubagents": "自身也有子智能体",
+		"searchPlaceholder": "搜索智能体…",
+		"empty": "没有可添加为子智能体的智能体。"
+	},
+	"addTool": {
+		"add": "添加 {name}",
+		"sandboxes": "沙盒",
+		"mcpServers": "MCP 服务器",
+		"loadError": "无法加载工作区的 MCP 服务器。",
+		"loadErrorRetry": "{error} 关闭并重新打开此对话框后重试。",
+		"noServers": "未找到 MCP 服务器。请先向工作区添加一个 MCP 服务器。",
+		"addMcpServer": "添加 MCP 服务器",
+		"allEnabled": "工作区的所有服务器都已为此智能体启用。",
+		"addSandbox": "添加沙盒",
+		"addTool": "添加工具",
+		"descriptions": {
+			"mcp": "接入工作区 MCP 服务器中的工具。",
+			"sandbox": "为此智能体提供一个隔离的代码执行环境。",
+			"all": "扩展智能体的能力。"
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "已归档",
+		"intro": "恢复此智能体即可重新使用，或将其永久删除，同时清除它的全部聊天记录。",
+		"deleteWarning": "这会永久删除此智能体、它的工具连接以及所有使用过它的对话。此操作无法撤销。",
+		"deletePermanently": "永久删除",
+		"restore": "恢复",
+		"restoring": "正在恢复…",
+		"restoreError": "恢复智能体失败，请重试。",
+		"deleteError": "删除智能体失败，请重试。"
+	},
+	"card": {
+		"select": "选择 {name}",
+		"defaultAgent": "默认智能体",
+		"byOwner": "创建者：{name}",
+		"noAccess": "无权访问",
+		"options": "智能体选项",
+		"duplicate": "创建副本",
+		"noDescription": "暂无描述。",
+		"noAccessMessage": "你没有查看此智能体的权限。请联系智能体的所有者或工作区管理员为你授权。"
+	},
+	"channelDialog": {
+		"backAria": "返回配置",
+		"required": "必填",
+		"tokenConfigured": "令牌已配置",
+		"keepCurrent": "留空则保留当前值",
+		"discoveryOverride": "此连接中 MCP 工具如何提供给模型，覆盖智能体自身的设置。",
+		"discovery": "此连接中 MCP 工具如何提供给模型。",
+		"acceptDescription": "每条消息都会检查智能体权限。",
+		"callouts": {
+			"title": "显示工具提示",
+			"description": "在智能体工作时显示工具名称。关闭后只保留文字回复。"
+		},
+		"harnesstLink": {
+			"title": "显示 Harnesst 链接",
+			"description": "在成功的回复中附带“在 Harnesst 中查看”。"
+		},
+		"workspaceDisabled": "此工作区已禁用 {provider}。需要管理员在“设置 / 集成 / 消息”中启用。",
+		"disconnect": "断开连接",
+		"saveConnection": "保存连接"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "预加载",
+			"lazy": "按需",
+			"precision": "精准",
+			"allCapabilities": "启用全部能力"
+		},
+		"descriptions": {
+			"eager": "加载所有 MCP schema",
+			"lazy": "每次提示时选择服务器",
+			"precision": "自适应检索工具",
+			"allCapabilities": "强制使用所有已配置的资源",
+			"forceAll": "强制全部"
+		}
+	},
+	"common": {
+		"collapse": "收起",
+		"expand": "展开",
+		"thisTrigger": "此触发器",
+		"newConversations": "新对话",
+		"lazyEnablesIt": "按需模式会在每个对话中启用它",
+		"allowForTrigger": "允许此触发器使用 {name}",
+		"enableByDefaultAria": "在新对话中默认启用 {name}"
+	},
+	"duplicate": {
+		"copyName": "{name} 副本",
+		"success": "已创建副本“{name}”。",
+		"imageNotCopied": "已创建副本“{name}”，但未能复制其图片。",
+		"error": "无法创建智能体副本。"
+	},
+	"editor": {
+		"breadcrumb": "智能体",
+		"unsaved": "未保存",
+		"testInChat": "在聊天中测试",
+		"testInChatTitle": "使用最近保存的配置打开真实聊天",
+		"discardButton": "放弃",
+		"createAgent": "创建智能体",
+		"tabs": {
+			"instructions": "指令",
+			"versions": "版本",
+			"versionsAlert": "指令与 Langfuse 生产版本不一致",
+			"options": "选项",
+			"permissions": "权限",
+			"more": "更多"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP 服务器",
+			"skills": "技能",
+			"subagents": "子智能体",
+			"slack": "外部渠道",
+			"sandbox": "沙盒"
+		},
+		"capabilitySearch": {
+			"mcp": "搜索 MCP 服务器和工具",
+			"skills": "搜索技能",
+			"subagents": "搜索子智能体",
+			"slack": "搜索外部渠道",
+			"sandbox": "搜索沙盒"
+		},
+		"toasts": {
+			"promoteFailed": "已保存，但未能将 Langfuse 版本设为生产版本。",
+			"imageUploadFailed": "智能体已创建，但未能上传其图片。",
+			"defaultCleared": "{name} 已不再是默认智能体。",
+			"defaultSet": "{name} 现在是默认智能体。"
+		},
+		"errors": {
+			"save": "保存智能体失败。",
+			"archive": "归档智能体失败。",
+			"defaultAgent": "无法更新默认智能体。"
+		},
+		"discard": {
+			"title": "放弃未保存的更改？",
+			"description": "你的编辑将会丢失，且无法恢复。",
+			"confirm": "放弃更改",
+			"subagentDescription": "打开子智能体将离开此页面并放弃你的编辑。",
+			"leave": "放弃并离开"
+		},
+		"archive": {
+			"title": "归档此智能体？",
+			"description": "此智能体将无法用于新的聊天。之后可在已归档智能体视图中恢复。",
+			"confirm": "归档智能体"
+		},
+		"duplicate": {
+			"title": "为已保存的智能体创建副本？",
+			"description": "未保存的编辑不属于已保存的配置。创建副本将离开此草稿，并复制最近保存的版本。",
+			"confirm": "复制已保存版本"
+		},
+		"default": {
+			"removeTitle": "取消工作区默认",
+			"setTitle": "设为工作区默认",
+			"setting": "正在设置…",
+			"remove": "取消默认",
+			"set": "设为默认"
+		},
+		"menu": {
+			"threadHistory": "查看对话历史",
+			"duplicate": "创建副本"
+		},
+		"identity": {
+			"change": "更改智能体形象",
+			"changeTitle": "更改形象"
+		},
+		"fields": {
+			"namePlaceholder": "智能体名称",
+			"optional": "（可选）",
+			"descriptionPlaceholder": "描述此智能体的用途"
+		},
+		"instructions": {
+			"empty": "暂无指令",
+			"placeholder": "输入智能体的指令…",
+			"langfuseHint": "这些指令与 Langfuse 生产版本不一致。请查看<link>版本</link>标签页。"
+		},
+		"options": {
+			"conversationDefaults": "对话默认设置",
+			"conversationDefaultsDescription": "与此智能体开始对话时自动应用。",
+			"defaultModel": "默认模型",
+			"defaultModelReadDescription": "用于新对话。",
+			"defaultModelDescription": "与此智能体开始对话时预先选中。",
+			"reasoningEffort": "推理强度",
+			"reasoningEffortReadDescription": "控制模型推理的深度。",
+			"reasoningEffortDescription": "与智能体的默认模型一起应用。",
+			"effortDefault": "默认（{effort}）",
+			"effortAuto": "自动",
+			"workspaceDefault": "工作区默认",
+			"useWorkspaceDefault": "使用工作区默认",
+			"webSearch": "网页搜索",
+			"webSearchReadDescription": "所选模型提供商的原生搜索。",
+			"webSearchDescription": "在可用时使用所选模型提供商的原生搜索。无需 MCP 服务器。",
+			"webSearchAria": "启用原生网页搜索",
+			"codeMode": "代码模式",
+			"codeModeReadDescription": "可在沙盒脚本中调用 MCP 工具。",
+			"codeModeDescription": "让智能体在沙盒脚本中调用其 MCP 工具，以串联调用并处理大量结果。需要审批的工具仍保持直接调用。",
+			"codeModeAria": "启用代码模式",
+			"codeModeNeedsSandboxAria": "代码模式需要沙盒",
+			"needsSandbox": "需要沙盒",
+			"needsSandboxDescription": "代码模式通过脚本运行 MCP 工具，而脚本需要一个运行环境。在“沙盒”标签页中添加沙盒即可开启。",
+			"browser": "浏览器",
+			"browserReadDescription": "在桌面应用中，于对话旁显示一个浏览器。",
+			"browserDescription": "在桌面应用中，于对话旁打开一个浏览器，用于浏览网页、填写表单并一步步引导你。仅在桌面应用打开时可用。",
+			"browserAria": "启用浏览器"
+		},
+		"toolDiscovery": {
+			"title": "AI 工具发现",
+			"readDescription": "按需加载相关的工具 schema。",
+			"description": "在加载完整 schema 之前先找出相关的 MCP 工具。所有已启用的工具仍可被发现。",
+			"modes": {
+				"disabled": "预加载",
+				"lazy": "按需",
+				"local": "精准"
+			},
+			"descriptions": {
+				"disabled": "加载所有 MCP schema",
+				"lazy": "每次提示时选择服务器",
+				"local": "自适应检索工具"
+			}
+		}
+	},
+	"identity": {
+		"change": "更改智能体形象",
+		"type": "形象类型",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "表情符号",
+			"image": "图片"
+		},
+		"customFurColor": "自定义毛色",
+		"shape": "形状 {shape}",
+		"customAgentColor": "自定义智能体颜色",
+		"image": "智能体图片"
+	},
+	"langfuse": {
+		"loadingVersions": "正在加载版本…",
+		"publishedNotice": "已发布 v{version}，标签为 {label}。此处显示的生产版本保持不变。",
+		"adminsOnly": "只有工作区管理员可以发布到 Langfuse。",
+		"noVersions": "还没有 Langfuse 版本。请先保存智能体，然后在此标签页发布其指令。",
+		"version": "Langfuse 版本",
+		"selectVersion": "选择版本",
+		"noCommitMessage": "无提交说明",
+		"pickedNoticeAdmin": "保存后，<strong>v{version}</strong> 将成为 Langfuse 中的生产版本。",
+		"pickedNoticeMember": "保存后，<strong>v{version}</strong> 将成为此智能体的指令。Langfuse 生产版本保持不变。",
+		"replace": {
+			"title": "替换未保存的编辑？",
+			"description": "加载 v{version} 将替换当前指令。未保存的更改将会丢失。",
+			"confirm": "替换"
+		},
+		"manageTitle": "使用 Langfuse 管理智能体指令",
+		"manageDescription": "将已保存的指令发布为生产提示词。Langfuse 会为外部使用方保留版本历史。",
+		"firstVersionPlaceholder": "发布 {name} 的第一个版本",
+		"diverged": "Langfuse 生产提示词与智能体指令已不一致。",
+		"commitMessagePlaceholder": "提交说明（可选）"
+	},
+	"langfusePublish": {
+		"title": "发布到 Langfuse",
+		"description": "在将已保存的指令发布为新的提示词版本之前，请检查标签和公开配置。",
+		"commitMessage": "提交说明",
+		"label": "标签",
+		"publicConfig": "公开配置",
+		"publicConfigWarning": "所有能访问该 Langfuse 项目的用户都能看到此配置。请勿包含凭据、令牌或密钥。包含凭据、查询参数或片段的 URL 将被拒绝。",
+		"publish": "发布",
+		"publishing": "正在发布…",
+		"reachError": "无法连接 Langfuse",
+		"publishError": "发布到 Langfuse 失败"
+	},
+	"list": {
+		"deletePermanently": "永久删除",
+		"archive": "归档",
+		"archiving": "正在归档…",
+		"actionFailed": "操作失败。",
+		"bulkDelete": {
+			"title": "永久删除所选智能体？",
+			"description": "这会永久删除这些智能体、它们的工具连接以及所有使用过它们的对话。"
+		},
+		"bulkArchive": {
+			"title": "归档所选智能体？",
+			"description": "已归档的智能体将无法用于聊天和自动化，但之后可以恢复。"
+		},
+		"empty": {
+			"archived": {
+				"title": "没有已归档的智能体",
+				"subtitle": "你归档的智能体会显示在这里，可以恢复或永久删除。"
+			},
+			"none": {
+				"title": "创建你的第一个智能体",
+				"subtitle": "智能体可以帮助团队自动完成任务，并访问你的数据工具。",
+				"action": "创建智能体"
+			},
+			"search": {
+				"title": "未找到智能体",
+				"subtitle": "试试调整搜索条件。",
+				"action": "清除搜索"
+			},
+			"filter": {
+				"title": "没有符合此筛选条件的智能体",
+				"subtitle": "请选择其他可见性筛选条件。"
+			}
+		},
+		"defaultGroup": "默认"
+	},
+	"mcpServer": {
+		"allTools": "所有工具",
+		"allToolsDescription": "为所有工具应用同一审批策略",
+		"moreTools": "{count, plural, other {还有 # 个工具，滚动以加载}}",
+		"allowDuringRuns": "允许在自动运行中使用此 MCP 服务器",
+		"settingsAria": "{name} 设置",
+		"requestFailed": {
+			"title": "无法加载工具",
+			"detail": "Harnesst 无法完成工具请求。",
+			"action": "请检查服务器状态后重试。"
+		},
+		"status": {
+			"unavailable": "不可用",
+			"connected": "已连接",
+			"notConnected": "未连接"
+		},
+		"checkAgain": "重新检查",
+		"connect": {
+			"title": "连接你的账号",
+			"apiKey": "此服务器需要你自己的 API 密钥。",
+			"headers": "此服务器需要你自己的 HTTP 请求头值。",
+			"auth": "此服务器需要身份验证。",
+			"button": "连接"
+		},
+		"loadingTools": "正在加载工具…",
+		"unavailable": {
+			"title": "服务器暂时不可用",
+			"description": "智能体仍可回复，但会跳过此服务器的工具。"
+		},
+		"noTools": "没有可用的已启用工具",
+		"seeDescriptions": "查看完整描述",
+		"disable": "停用 {name}"
+	},
+	"page": {
+		"title": "智能体",
+		"intro": "连接团队工具的助手。可以与它们聊天，也可以让触发器按计划运行它们。",
+		"searchPlaceholder": "搜索智能体…",
+		"newAgent": "新建智能体",
+		"tabs": {
+			"active": "使用中",
+			"archived": "已归档"
+		},
+		"forbidden": {
+			"title": "权限不足",
+			"message": "至少需要编辑者权限才能创建智能体。"
+		}
+	},
+	"permissions": {
+		"save": "保存权限",
+		"searchPlaceholder": "按姓名或邮箱搜索用户…",
+		"unnamed": "未命名",
+		"noUsers": "未找到用户。",
+		"remove": "移除 {name}",
+		"user": "用户",
+		"empty": "尚未设置权限。搜索用户以添加。"
+	},
+	"roles": {
+		"owner": "所有者",
+		"admin": "管理员",
+		"editor": "编辑者",
+		"member": "成员"
+	},
+	"sandbox": {
+		"allowDuringRuns": "允许在自动运行中使用此沙盒",
+		"enableByDefault": "默认启用此沙盒",
+		"disable": "停用 {name}",
+		"tools": {
+			"execute": "在环境中运行 shell 命令",
+			"ls": "列出目录中的文件及其元数据（大小、修改时间）",
+			"read_file": "读取带行号的文件内容，支持对大文件使用 offset/limit",
+			"write_file": "创建新文件",
+			"edit_file": "在文件中执行精确的字符串替换（支持全局替换模式）",
+			"glob": "查找匹配模式的文件（例如 **/*.py）",
+			"grep": "搜索文件内容，支持多种输出模式（仅文件、带上下文的内容或计数）"
+		}
+	},
+	"serverDefaults": {
+		"title": "{name} 设置",
+		"description": "此服务器在新对话中的初始状态。",
+		"enabledInNew": "在新对话中启用",
+		"lazyOverride": "按需模式会在每个对话中启用它。",
+		"perConversation": "用户仍可在每个对话中开启或关闭它。",
+		"explanation": "此智能体的工具发现使用资源选择（预加载或精准）：模型只能看到对话中已启用的 MCP 服务器的工具。关闭此项后，在有人启用之前，{name} 不会出现在新对话中。",
+		"lazyExplanation": "在按需模式下，所有服务器都会启用，并由路由器为每条消息挑选相关的服务器，因此此设置不起作用。切换到按需或强制全部的对话也是如此。"
+	},
+	"sideChannels": {
+		"title": "外部渠道",
+		"add": "添加外部渠道",
+		"intro": "让用户在外部对话中使用此智能体。",
+		"checking": "正在检查连接…",
+		"empty": "尚未配置外部渠道",
+		"noMatch": "没有与“{query}”匹配的外部渠道",
+		"configure": "配置",
+		"pickerDescription": "选择用户可以在哪里与此智能体对话。",
+		"providers": {
+			"slack": "在 Slack 工作区中安装一个专用机器人。",
+			"telegram": "接入一个 BotFather 机器人，用于私聊和群组。",
+			"whatsApp": "接入一个专用 Meta 应用和 Cloud API 电话号码。"
+		},
+		"slackWorkspace": "Slack 工作区",
+		"telegramBot": "Telegram 机器人",
+		"status": {
+			"workspaceDisabled": "工作区已禁用",
+			"connected": "已连接",
+			"paused": "已暂停"
+		},
+		"errors": {
+			"load": "部分外部渠道连接无法加载。",
+			"saveSlack": "无法保存 Slack 连接。",
+			"telegramPhoto": "机器人已连接，但无法设置其头像。",
+			"saveTelegram": "无法保存 Telegram 连接。",
+			"saveWhatsApp": "无法保存 WhatsApp 连接。",
+			"disconnectSlack": "无法断开 Slack 机器人。",
+			"disconnectTelegram": "无法断开 Telegram 机器人。",
+			"disconnectWhatsApp": "无法断开 WhatsApp。"
+		},
+		"disconnect": {
+			"title": "断开 {name}？",
+			"confirm": "断开连接",
+			"slackFallback": "此 Slack 工作区",
+			"telegramFallback": "此 Telegram 机器人",
+			"whatsAppFallback": "此 WhatsApp 号码",
+			"slackDescription": "新的 Slack 消息将不再发送给智能体。现有的 {appName} 对话仍然可用。",
+			"telegramDescription": "新的 Telegram 消息将不再发送给智能体。现有的 {appName} 对话仍然可用。",
+			"whatsAppDescription": "新的 WhatsApp 消息将不再发送给智能体。现有的 {appName} 对话仍然可用。"
+		}
+	},
+	"skills": {
+		"title": "技能",
+		"unknownSkill": "未知技能",
+		"add": "添加技能",
+		"addNamed": "添加 {name}",
+		"allowDuringRuns": "允许在自动运行中使用此技能",
+		"enableByDefault": "默认启用此技能",
+		"scriptsInactive": "{count, plural, other {它的 # 个脚本不会在此运行}}，因为此智能体不运行代码。指令仍然生效。",
+		"turnOnCodeExecution": "开启代码执行",
+		"view": "查看技能",
+		"disable": "停用 {name}",
+		"noMatch": "没有与“{query}”匹配的技能",
+		"empty": "尚未启用技能",
+		"dialogDescription": "工作区中的任意技能。指令适用于所有智能体；脚本只在可执行代码的智能体上运行。",
+		"searchPlaceholder": "搜索技能…",
+		"scriptsWontRun": "脚本不会在此运行，因为此智能体不运行代码",
+		"noSkills": "工作区中还没有技能。<link>编写一个</link>。",
+		"allEnabled": "所有技能均已启用。"
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "智能体 Slack 设置步骤",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "手动"
+			},
+			"setup": "设置",
+			"sameEmail": "Slack 和 {appName} 的成员必须使用相同的邮箱地址。",
+			"icon": {
+				"title": "设置应用图标",
+				"p1": "Slack manifest 无法包含图标，因此需要手动上传一次智能体图标。请在下方下载，然后打开 <strong>Settings → Basic Information</strong>，滚动到 <strong>Display Information</strong>，在 <strong>App icon & Preview</strong> 下上传。",
+				"p2": "Slack 接受 512 到 2000 px 的正方形图片，此文件可以直接使用。Slack 会立即保存图标，并显示在机器人已发布的每条消息上。"
+			},
+			"manifest": {
+				"apply": {
+					"title": "应用 Agent manifest",
+					"p1": "如果是新应用，请打开 <link>Slack API Apps</link>，选择 <strong>Create New App → From a manifest</strong>，然后选择你的工作区。如果是已有应用，请打开 <strong>Settings → App Manifest</strong>。粘贴此 JSON 并应用更改。它会启用 Slack 当前的 <strong>Agent view</strong>，让此机器人出现在 Agents 菜单中，而不只是作为普通应用。",
+					"copyLabel": "Slack 应用 manifest",
+					"p2": "此 manifest 有意仅通过 <strong>Bot Token Scopes</strong> 授予权限。此外部渠道使用 <code>xoxb-</code> 机器人令牌，不使用 <strong>User Token Scopes</strong>。",
+					"p3": "其中包含 <code>groups:history</code>，让智能体可以读取私有频道中某个话题的早前消息。如果你的应用是在添加此 scope 之前安装的，请重新应用 manifest 并重新安装应用。"
+				},
+				"install": {
+					"title": "安装应用",
+					"p1": "应用 manifest 后，Slack 通常会立即提示你安装应用，所以这一步可能已经完成。如果你跳过了或需要重新安装，请打开 <strong>OAuth & Permissions</strong>，点击 <strong>Install to Workspace</strong> 或 <strong>Reinstall to Workspace</strong>。"
+				},
+				"credentials": {
+					"title": "复制凭据",
+					"p1": "在 <strong>OAuth & Permissions</strong> 中，复制以 <code>xoxb-</code> 开头的 <strong>Bot User OAuth Token</strong>。不要使用 <code>xoxp-</code> 用户令牌。",
+					"p2": "然后打开 <strong>Settings → Basic Information</strong>。在 <strong>App Credentials</strong> 下，点击 <strong>Signing Secret</strong> 旁的 <strong>Show</strong> 并复制。"
+				},
+				"verify": {
+					"title": "保存并验证",
+					"p1": "回到配置表单，粘贴这两项凭据，启用机器人并保存。",
+					"p2": "然后回到 Slack 的 <strong>Event Subscriptions</strong>，如果 Request URL 尚未验证，点击 <strong>Retry</strong>。manifest 已配置好机器人事件、交互和权限，并禁用了 Socket Mode。"
+				},
+				"pin": {
+					"title": "打开或固定智能体",
+					"p1": "打开 Slack 右上角附近的 <strong>Agents</strong> 菜单，选择此机器人，并在 Slack 提示时保留或固定它。它现在会作为专用智能体在 Messages 标签页中打开。",
+					"p2": "你也可以将它邀请到公开频道，并在提出请求时提及它。回复对频道内所有人可见，同时 {appName} 会检查发送者是否可以使用此智能体。"
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "创建 Slack 应用",
+					"p1": "打开 <link>Slack API Apps</link>，选择 <strong>Create New App → From scratch</strong>，然后选择你的 Slack 工作区。"
+				},
+				"socket": {
+					"title": "禁用 Socket Mode",
+					"p1": "打开 <strong>Settings → Socket Mode</strong> 并将其关闭。{appName} 使用公开的 HTTP 回调 URL；启用 Socket Mode 时，Slack 会隐藏 Request URL 字段。"
+				},
+				"agent": {
+					"title": "启用 Agent 体验",
+					"p1": "打开 <strong>Features → Agents</strong> 并启用 Agent 功能。添加一段简短的智能体描述。选择当前的 <strong>Agent messaging experience</strong>，而不是旧版的 Assistant 体验。这样机器人才会出现在 Slack 的 Agents 菜单中。",
+					"p2": "然后打开 <strong>Features → App Home</strong>。启用 <strong>Messages Tab</strong>，允许用户从中发送消息，并保持 Home 标签页为禁用状态。"
+				},
+				"scopes": {
+					"title": "添加机器人权限",
+					"p1": "在 <strong>OAuth & Permissions</strong> 中，添加以下 <strong>Bot Token Scopes</strong>：",
+					"p2": "不要将它们添加到 <strong>User Token Scopes</strong> 下。Harnesst 使用 <code>xoxb-</code> 机器人令牌，而不是 <code>xoxp-</code> 用户令牌。",
+					"p3": "history 类 scope 让智能体可以读取它被提及的话题中的早前消息。<code>groups:history</code> 适用于私有频道：没有它，智能体在私有频道中只能看到提及它的那条消息。频道读取类 scope 让智能体在发布前能根据近似名称找到最合适的频道。公开写入 scope 让智能体可以在公开频道中发布。私有频道仍需邀请。reactions 类 scope 让它能理解已有的表情回应、确认收到提及，并按要求添加表情回应。"
+				},
+				"install": {
+					"title": "安装并复制凭据",
+					"p1": "在 <strong>OAuth & Permissions</strong> 中安装或重新安装应用，并复制以 <code>xoxb-</code> 开头的 <strong>Bot User OAuth Token</strong>，而不是 <code>xoxp-</code> 用户令牌。",
+					"p2": "在 <strong>Settings → Basic Information → App Credentials</strong> 中，点击 <strong>Signing Secret</strong> 旁的 <strong>Show</strong> 并复制。"
+				},
+				"events": {
+					"title": "订阅机器人事件",
+					"p1": "在 <strong>Event Subscriptions</strong> 中启用事件，并粘贴下面的 URL。在 <strong>Subscribe to bot events</strong> 下，点击 <strong>Add Bot User Event</strong>，添加 <code>app_mention</code>、<code>message.channels</code>、<code>message.groups</code>、<code>message.im</code> 和 <code>message.mpim</code>。不要使用 <strong>Subscribe to events on behalf of users</strong>。",
+					"copyLabel": "事件请求 URL"
+				},
+				"interactivity": {
+					"title": "启用交互",
+					"p1": "在 <strong>Interactivity & Shortcuts</strong> 中启用交互，并将此 URL 粘贴到 <strong>Request URL</strong>。如果找不到该字段，请先禁用 Socket Mode。",
+					"copyLabel": "交互请求 URL"
+				},
+				"shortcut": {
+					"title": "添加消息快捷方式",
+					"p1": "仍在 <strong>Interactivity & Shortcuts</strong> 中，点击 <strong>Create New Shortcut</strong> 并选择 <strong>On messages</strong>。",
+					"p2": "将名称设为 <strong>Ask agent about message</strong>，callback ID 设为 <code>agent_message_shortcut</code>，描述设为 <strong>Use this message as context for the agent</strong>。"
+				},
+				"test": {
+					"title": "重新安装并测试",
+					"p1": "重新安装应用，让 Slack 授予新的 Agent scope。回到这里，保存 <code>xoxb-</code> 令牌和 Signing Secret。",
+					"p2": "打开 Slack 右上角附近的 <strong>Agents</strong> 菜单，选择此机器人，并将其固定或保留在那里。你也可以将它邀请到频道并提及它。"
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "创建 Slack 机器人",
+				"configured": "Slack 连接",
+				"new": "添加 Slack 外部渠道"
+			},
+			"descriptions": {
+				"guide": "一个 Slack 应用即可让此智能体出现在 Slack 的 Agents 菜单中。",
+				"configured": "已连接到 {name}。",
+				"fallback": "一个 Slack 工作区",
+				"new": "让此智能体在 Slack 工作区中拥有自己的身份。"
+			},
+			"workspaceDisabled": "此工作区已禁用 Slack。你现在可以先准备好此机器人，但需要管理员启用 Slack 后它才能回复。",
+			"install": {
+				"review": "查看 Slack 安装步骤",
+				"title": "在 Slack 中安装",
+				"description": "创建 Slack 应用，将其安装到你的工作区，并配置回调 URL。"
+			},
+			"credentials": {
+				"title": "添加 Slack 凭据",
+				"description": "从刚刚创建的 Slack 应用中复制这两个值。",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Slack 中的工具发现",
+			"accept": "接受 Slack 请求",
+			"mention": {
+				"title": "在频道话题中需要 @提及",
+				"description": "忽略未提及此机器人的频道回复。私信始终会被接受。"
+			},
+			"thinking": {
+				"title": "显示思考中消息",
+				"description": "在智能体准备回复时，发布一条临时的“正在处理…”消息。"
+			}
+		}
+	},
+	"subagents": {
+		"title": "子智能体",
+		"unknownAgent": "未知智能体",
+		"isSubagent": "此智能体已被用作子智能体，不能再拥有子智能体。",
+		"add": "添加子智能体",
+		"allowDuringRuns": "允许在自动运行中使用此子智能体",
+		"enableByDefault": "默认启用此子智能体",
+		"open": "打开子智能体",
+		"disable": "停用 {name}",
+		"noMatch": "没有与“{query}”匹配的子智能体",
+		"empty": "尚未配置子智能体"
+	},
+	"table": {
+		"selectAllAgents": "选择所有智能体",
+		"selectAll": "全选",
+		"columns": {
+			"mcpServers": "MCP 服务器",
+			"subagents": "子智能体",
+			"visibility": "可见性",
+			"owner": "所有者",
+			"access": "访问权限",
+			"thisMonth": "本月"
+		},
+		"openMcpServer": "打开 MCP 服务器 {name}",
+		"openAgent": "打开智能体 {name}",
+		"chat": "聊天",
+		"empty": "这里还没有智能体。"
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram 机器人设置步骤",
+			"heading": "BotFather 设置",
+			"footer": "每个 Telegram 机器人只连接到此智能体。",
+			"open": {
+				"title": "打开 BotFather",
+				"p1": "打开 <link>Telegram 中的 @BotFather</link>。BotFather 是 Telegram 官方用于创建和管理其他机器人的机器人。",
+				"p2": "确认该账号带有认证标识，且用户名为 <code>@BotFather</code>。"
+			},
+			"newBot": {
+				"title": "创建新机器人",
+				"p1": "向 BotFather 发送 <code>/newbot</code> 命令。",
+				"p2": "BotFather 会先询问显示名称，然后询问唯一的用户名。"
+			},
+			"identity": {
+				"title": "设置它的身份",
+				"p1": "为智能体选择一个易于识别的显示名称。用户会在对话中看到这个名称。",
+				"p2": "然后选择一个以 <code>bot</code> 结尾的唯一用户名，例如 <code>acme_support_bot</code>。",
+				"p3": "跳过头像设置：保存连接时会将智能体图标设为机器人头像。如果想自己设置，请向 BotFather 发送 <code>/setuserpic</code> 并附上此文件。"
+			},
+			"token": {
+				"title": "复制机器人令牌",
+				"p1": "BotFather 会返回一个类似 <code>123456:ABC-DEF1234...</code> 的机器人令牌。请复制完整内容。",
+				"p2": "请妥善保管此令牌。任何持有它的人都能控制该机器人。Harnesst 会加密存储它。"
+			},
+			"groups": {
+				"title": "启用群组上下文",
+				"p1": "如果要在群组中使用此智能体，请向 BotFather 发送 <code>/setprivacy</code>，选择此机器人，然后选择 <strong>Disable</strong>。",
+				"p2": "这样机器人可以保留 30 天的群组上下文。提及和论坛话题仍然受支持。"
+			},
+			"save": {
+				"title": "粘贴并保存",
+				"p1": "回到上一个窗口，将令牌粘贴到<strong>机器人令牌</strong>中，然后保存连接。",
+				"p2": "保存后，将机器人添加到需要使用此智能体的 Telegram 群组中。"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "创建 Telegram 机器人",
+				"configured": "Telegram 连接",
+				"new": "添加 Telegram 外部渠道"
+			},
+			"descriptions": {
+				"guide": "使用 Telegram 官方的 BotFather 创建一个专用机器人。",
+				"configured": "已连接到 @{name}。",
+				"fallback": "Telegram 机器人",
+				"new": "让此智能体在 Telegram 上拥有自己的身份。"
+			},
+			"setup": {
+				"review": "查看 BotFather 设置步骤",
+				"start": "使用 BotFather 设置",
+				"description": "创建机器人，选择用户名，并复制其令牌。"
+			},
+			"credentials": {
+				"title": "添加 Telegram 凭据",
+				"description": "复制你刚创建的 BotFather 机器人的令牌。",
+				"openBot": "打开机器人",
+				"botToken": "机器人令牌"
+			},
+			"photo": {
+				"title": "头像",
+				"replace": "用智能体图标替换机器人的 Telegram 头像。",
+				"useOnSave": "保存后使用智能体图标作为机器人头像。",
+				"apply": "应用图标",
+				"switchAria": "使用智能体图标作为头像",
+				"updated": "Telegram 头像已更新。",
+				"failed": "无法设置头像。"
+			},
+			"discoveryTitle": "Telegram 中的工具发现",
+			"accept": "接受 Telegram 请求",
+			"mention": {
+				"title": "在群组中需要 @提及",
+				"description": "只有提及才会启动运行。其他消息仍可作为上下文。"
+			}
+		}
+	},
+	"threads": {
+		"untitled": "未命名对话",
+		"unknownUser": "未知用户",
+		"loadError": "无法加载对话。",
+		"columns": {
+			"conversation": "对话",
+			"user": "用户",
+			"source": "来源",
+			"created": "创建时间"
+		},
+		"breadcrumbAgents": "智能体",
+		"breadcrumbAgent": "智能体",
+		"title": "对话历史",
+		"intro": "工作区内与此智能体的所有对话，按时间倒序排列。",
+		"backTo": "返回 {name}",
+		"forbidden": {
+			"title": "权限不足",
+			"message": "你没有查看此智能体对话的权限。"
+		},
+		"retry": "重试",
+		"empty": "还没有与此智能体的对话。",
+		"itemLabel": "{count, plural, other {个对话}}"
+	},
+	"tool": {
+		"accept": "允许",
+		"reject": "拒绝",
+		"acceptForTrigger": "允许此触发器使用 {name}",
+		"rejectForTrigger": "拒绝此触发器使用 {name}"
+	},
+	"toolList": {
+		"mcpServers": "MCP 服务器",
+		"collapseAll": "全部收起",
+		"expandAll": "全部展开",
+		"addServer": "添加服务器",
+		"noServersMatch": "没有与“{query}”匹配的 MCP 服务器",
+		"noServers": "尚未启用 MCP 服务器",
+		"sandboxes": "沙盒",
+		"addSandbox": "添加沙盒",
+		"noSandboxesMatch": "没有与“{query}”匹配的沙盒",
+		"noSandbox": "尚未启用沙盒",
+		"turnOffCodeExecution": {
+			"title": "关闭代码执行？",
+			"confirm": "关闭",
+			"description": "{count, plural, other {这会让 # 个已启用的技能无法使用脚本：<strong>{names}</strong>。它们仍保持启用，指令继续生效，脚本将被跳过。}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "{name} MCP 服务器",
+		"subtitle": "此 MCP 服务器中所有可用工具的列表。",
+		"status": {
+			"always_allow": "始终允许",
+			"needs_approval": "需要审批",
+			"disabled": "已停用"
+		},
+		"noDescription": "暂无描述。",
+		"copyFailed": "复制失败",
+		"copyMarkdown": "复制为 Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind}（已暂停）",
+		"empty": "还没有运行此智能体的触发器。"
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp 设置步骤",
+			"heading": "Meta Cloud API 设置",
+			"footer": "每个 WhatsApp 号码只连接到此智能体。",
+			"app": {
+				"title": "创建 Meta 应用",
+				"p1": "打开 <link>Meta for Developers</link>，创建一个商务应用，然后添加 <strong>WhatsApp</strong> 产品。",
+				"p2": "为此智能体使用专用的 Meta 应用和电话号码，使其身份和 webhook 生命周期保持独立。"
+			},
+			"phone": {
+				"title": "连接电话号码",
+				"p1": "在 <strong>WhatsApp / API Setup</strong> 中，添加或选择此智能体要使用的电话号码。",
+				"p2": "复制 <strong>Phone number ID</strong> 和 <strong>WhatsApp Business Account ID</strong>。它们是数字标识符，而不是显示的电话号码。"
+			},
+			"token": {
+				"title": "创建永久令牌",
+				"p1": "在 Meta Business Settings 中创建一个系统用户，并授予其对该应用和 WhatsApp 账号的访问权限。生成一个包含 <code>whatsapp_business_messaging</code> 和 <code>whatsapp_business_management</code> 权限的永久访问令牌。",
+				"p2": "生产环境的连接不要使用 API Setup 页面中的临时令牌。"
+			},
+			"webhook": {
+				"title": "配置 webhook",
+				"p1": "在 <strong>WhatsApp / Configuration</strong> 中，点击 Webhook 下的 <strong>Edit</strong>，并填写以下值。",
+				"callbackUrl": "回调 URL",
+				"verifyToken": "验证令牌",
+				"saveFirst": "请先保存连接，然后重新打开本指南，复制此连接专用的回调 URL 和验证令牌。",
+				"p2": "Meta 验证回调后，为 WhatsApp Business Account 订阅 <code>messages</code> 字段。"
+			},
+			"secret": {
+				"title": "复制应用密钥",
+				"p1": "打开 <strong>App settings / Basic</strong>，显示并复制 <strong>App secret</strong>。Harnesst 用它来验证 webhook 请求是否来自 Meta。",
+				"p2": "请妥善保管应用密钥和访问令牌。两者都会加密存储，API 永远不会返回它们。"
+			},
+			"test": {
+				"title": "保存并测试",
+				"p1": "回到配置表单，填写访问令牌、应用密钥、商务账号 ID 和电话号码 ID。",
+				"p2": "启用连接并保存，然后向已连接的号码发送一条 WhatsApp 消息。当智能体在 24 小时客服窗口之外发起对话时，Meta 可能要求使用已获批准的模板。"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "连接 Meta Cloud API",
+				"configured": "WhatsApp 连接",
+				"new": "添加 WhatsApp 外部渠道"
+			},
+			"descriptions": {
+				"guide": "为此智能体配备专用的 Meta 应用和电话号码。",
+				"configured": "已连接到 {name}。",
+				"fallback": "一个 WhatsApp 号码",
+				"new": "通过 WhatsApp Cloud API 接收和回复消息。"
+			},
+			"setup": {
+				"review": "查看 Meta 设置步骤",
+				"start": "设置 Meta Cloud API",
+				"description": "创建应用，连接号码，并配置 webhook。"
+			},
+			"credentials": {
+				"title": "添加 Meta 凭据",
+				"description": "使用此应用的标识符和永久凭据。",
+				"businessAccountId": "商务账号 ID",
+				"phoneNumberId": "电话号码 ID",
+				"accessToken": "访问令牌",
+				"accessTokenPlaceholder": "永久访问令牌",
+				"appSecret": "应用密钥",
+				"appSecretPlaceholder": "Meta 应用密钥",
+				"verifiedIdentity": "已验证身份：<value>{identity}</value>"
+			},
+			"discoveryTitle": "WhatsApp 中的工具发现",
+			"accept": "接受 WhatsApp 请求",
+			"typing": {
+				"title": "显示正在输入",
+				"description": "在智能体准备回复时显示活动状态。"
+			},
+			"calloutsDescription": "智能体使用工具时发送简短的进度更新。"
+		}
+	}
+}

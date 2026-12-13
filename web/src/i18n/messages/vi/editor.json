@@ -1,0 +1,61 @@
+{
+	"agents": "Tác tử",
+	"agentFallback": "Tác tử",
+	"agentCount": "{count, plural, other {# tác tử}}",
+	"effort": {
+		"label": "Mức độ suy luận",
+		"default": "Mặc định ({level})",
+		"auto": "Tự động"
+	},
+	"usedBy": {
+		"title": "Được dùng bởi"
+	},
+	"agentPicker": {
+		"title": "Chọn một tác tử",
+		"description": "Các lần chạy sẽ dùng công cụ của tác tử này",
+		"search": "Tìm tác tử...",
+		"empty": "Không tìm thấy tác tử nào."
+	},
+	"multiPicker": {
+		"placeholder": "Chọn tác tử",
+		"search": "Tìm tác tử",
+		"empty": "Không tìm thấy tác tử nào",
+		"selected": "Đã chọn {count}",
+		"selectMatches": "Chọn các kết quả khớp",
+		"selectAll": "Chọn tất cả"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Các tác tử bạn chọn có thể dùng công cụ của {name}. Bạn có thể thay đổi điều này sau trong từng tác tử.",
+		"descriptionSkill": "Các tác tử bạn chọn có thể làm theo {name}. Bạn có thể thay đổi điều này sau trong từng tác tử.",
+		"addFailed": "Không thể thêm.",
+		"added": "Đã thêm {name} vào {count, plural, other {# tác tử}}.",
+		"title": "Thêm {name} vào tác tử?",
+		"notAdded": "Chưa thêm vào {count, plural, other {# tác tử}}:",
+		"notNow": "Để sau",
+		"adding": "Đang thêm…",
+		"submit": "Thêm vào tác tử",
+		"submitCount": "Thêm vào {count, plural, other {# tác tử}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Các tác tử bạn chọn có thể dùng công cụ của {name}.",
+		"descriptionSkill": "Các tác tử bạn chọn có thể làm theo {name}.",
+		"updateFailed": "Không thể cập nhật.",
+		"lockedNote": "Cũng đang được dùng bởi {count, plural, other {# tác tử}} mà bạn không thể cấu hình.",
+		"notUpdated": "Chưa cập nhật trên {count, plural, other {# tác tử}}:",
+		"changedAdded": "Đã thêm {name} vào {added, plural, other {# tác tử}}.",
+		"changedRemoved": "Đã gỡ {name} khỏi {removed, plural, other {# tác tử}}.",
+		"changedBoth": "Đã thêm {name} vào {added, plural, other {# tác tử}} và gỡ khỏi {removed, plural, other {# tác tử}}.",
+		"add": "Thêm vào tác tử",
+		"manage": "Quản lý tác tử",
+		"title": "Tác tử đang dùng {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Chọn mô hình",
+		"unavailable": "<name>{model}</name><muted>, không khả dụng</muted>",
+		"title": "Chọn một mô hình",
+		"description": "Chọn mô hình thực hiện các hướng dẫn",
+		"search": "Tìm mô hình...",
+		"currently": "Hiện tại: {name}",
+		"empty": "Không tìm thấy mô hình nào."
+	}
+}

@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Samtalen kunne ikke startes. Prøv igen.",
+		"chooseAgentLabel": "Vælg agent. Stryg op for den næste agent eller ned for den forrige agent. Aktuel agent: {name}",
+		"swipeHint": "Stryg op eller ned for at skifte agent",
+		"loadingAgent": "Indlæser agent",
+		"prompt": "Spørg mig om hvad som helst for at begynde"
+	},
+	"readiness": {
+		"sandboxUnavailable": "Denne agents sandbox er ikke tilgængelig lige nu.",
+		"toolsNotConfigured": "Nogle MCP-værktøjer er ikke konfigureret."
+	},
+	"selectAgent": {
+		"title": "Chat med en agent",
+		"description": "Vælg en agent for at starte en samtale",
+		"searchPlaceholder": "Søg efter en agent…",
+		"empty": "Ingen agenter fundet."
+	},
+	"contextGauge": {
+		"title": "Kontekstvindue",
+		"tokens": "{count, plural, one {{value} token} other {{value} tokens}}",
+		"tokensOfWindow": "{used} / {window} tokens",
+		"tokensOfWindowPercent": "{used} / {window} tokens ({percent})",
+		"usageBySource": "Brug af kontekstvinduet efter kilde",
+		"segments": {
+			"system": "Systemprompt",
+			"tools": "Værktøjsdefinitioner",
+			"messages": "Samtale"
+		},
+		"toolsLoaded": "{loaded} af {available} værktøjer indlæst",
+		"toolsLoadedWithMode": "{loaded} af {available} værktøjer indlæst / tilstanden {mode}",
+		"systemHint": "Instruktioner, kontekst fra MCP-servere, færdigheder og harness",
+		"harnessFootprint": "<strong>Harnessets fodaftryk: {tokens} tokens</strong> ({percent} af den seneste anmodning), sendt igen ved hvert modelkald.",
+		"hiddenTools": "Hvis alle værktøjer blev indlæst, ville det tilføje omkring {tokens} tokens.",
+		"reasoning": "Ræsonnement (seneste svar)",
+		"effort": "Indsats: {effort}",
+		"output": "Output (seneste svar)",
+		"cached": "Læst fra cache",
+		"nearLimit": "Denne samtale er tæt på modellens grænse. Ældre beskeder opsummeres automatisk for at gøre plads.",
+		"measured": "Seneste modelanmodning, som rapporteret af udbyderen. Opdelingen efter kilde er anslået.",
+		"estimated": "Anslået: udbyderen rapporterede intet forbrug for den seneste anmodning.",
+		"unknownWindow": "Denne models kontekstvindue er ukendt."
+	},
+	"promptQueue": {
+		"moved": "Prompten er flyttet til position {position} af {total}.",
+		"queued": "{count, plural, one {# prompt i kø} other {# prompter i kø}}",
+		"runsInOrder": "Kører i rækkefølge",
+		"reorderHint": "Træk for at ændre rækkefølgen. Brug pil op eller pil ned fra dette håndtag.",
+		"reorderLabel": "Flyt prompt {position} i køen",
+		"attachment": "Vedhæftet fil",
+		"attachments": "{count, plural, one {# vedhæftet fil} other {# vedhæftede filer}}",
+		"sendNowBlocked": "Håndter den ventende godkendelse, før du sender denne prompt.",
+		"sendNowHint": "Stop det aktuelle svar, og send denne prompt som den næste.",
+		"sendNowLabel": "Send prompten i køen nu",
+		"sendNow": "Send nu",
+		"editLabel": "Rediger prompten i køen",
+		"removeLabel": "Fjern prompten fra køen"
+	},
+	"skillMenu": {
+		"label": "Færdigheder",
+		"loading": "Indlæser færdigheder…",
+		"noMatch": "Ingen færdighed matcher “{query}”.",
+		"empty": "Ingen færdigheder i dette arbejdsområde endnu.",
+		"sections": {
+			"agent": "Denne agent",
+			"library": "Bibliotek"
+		}
+	},
+	"toolModes": {
+		"noTools": "Ingen værktøjer",
+		"eager": "Ivrig",
+		"lazy": "Doven",
+		"precision": "Præcision",
+		"forceAll": "Gennemtving alle"
+	},
+	"resources": {
+		"title": "Samtalens ressourcer",
+		"description": "Vælg, hvilke MCP-servere, færdigheder, sandboxes og underagenter denne samtale kan bruge.",
+		"search": {
+			"servers": "Søg i MCP-servere…",
+			"skills": "Søg i færdigheder…",
+			"sandboxes": "Søg i sandboxes…",
+			"subagents": "Søg i underagenter…"
+		},
+		"modeOverride": "{mode} tilsidesætter disse valg.",
+		"modeDetail": {
+			"lazy": "Alle tilknyttede ressourcer er tilgængelige, og MCP-servere vælges automatisk for hver prompt. Skift til {eager} eller {precision} for at vælge dem.",
+			"noTools": "Ingen MCP-server, færdighed, sandbox eller underagent er tilgængelig. Skift til {eager} eller {precision} for at vælge dem.",
+			"forceAll": "Alle tilknyttede ressourcer og tilladte MCP-værktøjer er tilgængelige. Skift til {eager} eller {precision} for at vælge dem."
+		},
+		"connectTimeout": "Forbindelsen til {name} fik timeout.",
+		"connectError": "{name} kunne ikke tilsluttes.",
+		"tabs": {
+			"servers": "MCP-servere",
+			"skills": "Færdigheder",
+			"sandbox": "Sandbox",
+			"agents": "Agenter",
+			"subagents": "Underagenter"
+		},
+		"connectAccount": "Tilslut din konto for at bruge den her",
+		"waiting": "Venter…",
+		"connect": "Tilslut",
+		"disableForConversation": "Deaktiver {name} for denne samtale",
+		"enableForConversation": "Aktiver {name} for denne samtale",
+		"resourceWarning": "{warning} Agenten kan stadig svare uden denne ressource.",
+		"checkAgain": "Kontrollér igen",
+		"clearSearch": "Ryd ressourcesøgning",
+		"loading": "Indlæser ressourcer…",
+		"all": {
+			"servers": "Alle MCP-servere",
+			"skills": "Alle færdigheder",
+			"sandboxes": "Alle sandboxes",
+			"subagents": "Alle underagenter"
+		},
+		"needsConnection": "Kræver forbindelse",
+		"connected": "Tilsluttet",
+		"empty": {
+			"servers": {
+				"title": "Ingen MCP-servere",
+				"description": "Denne agent har ingen aktiveret MCP-server."
+			},
+			"skills": {
+				"title": "Ingen færdigheder",
+				"description": "Denne agent har ingen aktiveret færdighed."
+			},
+			"sandboxes": {
+				"title": "Ingen sandboxes",
+				"description": "Denne agent har ingen aktiveret sandbox."
+			},
+			"subagents": {
+				"title": "Ingen underagenter",
+				"description": "Denne agent har ingen aktiveret underagent."
+			}
+		},
+		"serverConnected": "{name} er tilsluttet",
+		"serverConnectedFallback": "Serveren er tilsluttet",
+		"enabledCount": "<strong>{enabled}</strong> af {total} aktiveret",
+		"noMatches": "Ingen resultater",
+		"noMatchesDescription": "Ingen ressourcer matcher “{query}”."
+	},
+	"composer": {
+		"billing": {
+			"label": "Fakturering",
+			"groupLabel": "Hvilke legitimationsoplysninger der betaler for denne samtale",
+			"apiKey": "API-nøgle",
+			"account": "Konto",
+			"noApiKeyAdmin": "Arbejdsområdet har ingen API-nøgle til {provider}. Tilføj en i arbejdsområdets indstillinger.",
+			"noApiKey": "Arbejdsområdet har ingen API-nøgle til {provider}. Bed en administrator af arbejdsområdet om at tilføje en.",
+			"noSubscription": "Du har ikke tilsluttet et {subscription}-abonnement. Tilslut det i dine kontoindstillinger.",
+			"billedToApiKey": "Tokens faktureres til arbejdsområdets API-nøgle.",
+			"billedToSubscription": "Tokens faktureres til dit {subscription}-abonnement.",
+			"notSetUp": "(ikke konfigureret)",
+			"active": "(aktiv)",
+			"askAdminForApiKey": "Bed en administrator af arbejdsområdet om at tilføje en API-nøgle til {provider}."
+		},
+		"codeMode": {
+			"short": "Kode",
+			"label": "Kodetilstand",
+			"turnOff": "Slå kodetilstand fra for denne samtale",
+			"turnOn": "Slå kodetilstand til for denne samtale",
+			"needsSandbox": "Kodetilstand kræver agentens sandbox, som er slået fra i denne samtale",
+			"hint": "Kodetilstand: agenten kører sine MCP-værktøjer fra scripts i sin sandbox"
+		},
+		"effortAuto": "Auto",
+		"effort": {
+			"label": "Ræsonnement",
+			"section": "Ræsonneringsindsats",
+			"default": "Standard ({effort})"
+		},
+		"imagesUnavailable": "Billeder er ikke tilgængelige for denne model og agent.",
+		"errors": {
+			"statsLoad": "Samtalens statistik kunne ikke indlæses.",
+			"modelChange": "Samtalens model kunne ikke ændres.",
+			"effortChange": "Ræsonneringsindsatsen kunne ikke ændres.",
+			"codeModeChange": "Kodetilstanden kunne ikke ændres.",
+			"billingChange": "Faktureringskontoen kunne ikke ændres.",
+			"queueUpdate": "Prompten i køen kunne ikke opdateres.",
+			"queueReconnect": "Tilslut agentens MCP-server igen, før du sætter denne prompt i kø.",
+			"queueAdd": "Prompten kunne ikke føjes til køen.",
+			"send": "Beskeden kunne ikke sendes.",
+			"fileSupportPending": "Understøttelse af filer kontrolleres stadig. Prøv igen om et øjeblik.",
+			"modelsLoading": "Modellerne indlæses stadig. Prøv igen om et øjeblik.",
+			"editWithAttachments": "Send eller fjern de aktuelle vedhæftede filer, før du redigerer.",
+			"queueEditStart": "Denne prompt i køen kan ikke længere redigeres.",
+			"queueEditClose": "Redigeringen af prompten i køen kunne ikke lukkes.",
+			"queueRemove": "Prompten i køen kunne ikke fjernes.",
+			"queueSendNow": "Prompten i køen kunne ikke sendes nu.",
+			"queueReorder": "Rækkefølgen i promptkøen kunne ikke ændres."
+		},
+		"connect": "Tilslut",
+		"toolMode": {
+			"label": "Værktøjstilstand",
+			"agentDefault": "Agentens standard",
+			"agentDefaultWithMode": "Agentens standard ({mode})",
+			"changed": "Værktøjstilstanden er sat til {mode} for den næste besked.",
+			"usesSelections": "Bruger ressourcevalgene",
+			"overridesSelections": "Tilsidesætter ressourcevalgene",
+			"current": "Værktøjstilstand: {mode}",
+			"currentDefault": "Værktøjstilstand: {mode} (agentens standard)",
+			"descriptions": {
+				"agentDefault": "følg agentens konfiguration",
+				"eager": "indlæs alle værktøjer fra aktiverede MCP-servere",
+				"precision": "find relevante værktøjer fra aktiverede MCP-servere",
+				"noTools": "deaktiver alle samtalens ressourcer",
+				"lazy": "aktiver alle ressourcer, vælg MCP’er pr. prompt",
+				"forceAll": "aktiver alle ressourcer, indlæs alle MCP-værktøjer"
+			}
+		},
+		"noModel": {
+			"title": "Der er ikke konfigureret nogen model til dette arbejdsområde",
+			"descriptionAdmin": "Aktiver en modeludbyder under Indstillinger for at begynde at chatte.",
+			"description": "Bed en administrator af arbejdsområdet om at aktivere en modeludbyder.",
+			"action": "Konfigurer modeller",
+			"banner": "Der er ikke konfigureret nogen model til dette arbejdsområde.",
+			"bannerAdmin": "Aktiver en modeludbyder for at begynde at chatte."
+		},
+		"queueStarted": "Den prompt er startet, så den kan ikke længere redigeres.",
+		"editing": {
+			"title": "Redigerer prompt i køen",
+			"hint": "Send for at gemme",
+			"cancel": "Annuller redigering af prompten i køen",
+			"attachmentsLocked": "Vedhæftede filer kan ikke ændres, mens du redigerer en prompt i køen"
+		},
+		"removeSkill": "Fjern færdigheden {name}",
+		"placeholder": {
+			"reply": "Svar {name}…",
+			"default": "Spørg om hvad som helst…"
+		},
+		"options": {
+			"open": "Åbn chatindstillinger",
+			"title": "Chatindstillinger",
+			"close": "Luk chatindstillinger"
+		},
+		"addFiles": "Tilføj filer",
+		"stats": {
+			"title": "Samtalens statistik",
+			"description": "Forbrug rapporteret af udbyderen fra modelsvar gemt i denne samtale. Interne routingkald er ikke medtaget.",
+			"loading": "Indlæser seneste statistik…",
+			"totalTokens": "Tokens i alt",
+			"inputTokens": "Inputtokens",
+			"outputTokens": "Outputtokens",
+			"contextLoading": "Indlæsning af kontekst",
+			"contextLoadingHint": "Indledende input er den første modelanmodning. Senere input er summen af alle efterfølgende anmodninger, inklusive kontekst, der sendes igen.",
+			"initialInput": "Indledende input",
+			"laterInput": "Senere input",
+			"inputAfterTools": "Input efter værktøjer",
+			"toolsCounting": "<strong>Sådan tælles værktøjer:</strong> værktøjsskemaer er en del af modellens input, argumenter til værktøjskald er modellens output, og værktøjsresultater bliver modellens input i et senere kald. Selve udførelsen af værktøjer bruger ikke modeltokens. Udbydere rapporterer ikke en nøjagtig opdeling af tokens efter kilde.",
+			"inputByCall": "Modelinput pr. kald",
+			"inputByCallHint": "Hver række er hele den kontekst, der blev sendt i det kald, ikke kun de nye tokens, der er tilføjet siden det forrige kald.",
+			"messages": "Beskeder",
+			"yourMessages": "Dine beskeder",
+			"assistantMessages": "Assistentens beskeder",
+			"modelCalls": "Modelkald",
+			"toolCalls": "Værktøjskald",
+			"cachedInputTokens": "Cachede inputtokens",
+			"reasoningTokens": "Ræsonnementstokens",
+			"noUsage": "Tokenforbrug er ikke tilgængeligt for svarene i denne samtale.",
+			"notAvailable": "I/T",
+			"phases": {
+				"initial": "Indledende indlæsning",
+				"followUp": "Opfølgning",
+				"afterTools": "Efter værktøjsresultater"
+			},
+			"call": "Kald {number}",
+			"callInput": "{tokens} ind",
+			"callOutput": "{output} ud / {total} i alt"
+		},
+		"contextUsage": "Brug af kontekstvinduet",
+		"context": "Kontekst",
+		"model": {
+			"label": "Model",
+			"select": "Vælg model",
+			"dialogTitle": "Vælg en model",
+			"dialogDescription": "Vælg den model, der driver denne chat",
+			"search": "Søg i modeller…",
+			"empty": "Ingen modeller fundet.",
+			"configure": "Konfigurer modeller"
+		},
+		"readOnly": "Denne samtale er skrivebeskyttet",
+		"waitForRun": "Vent, til den aktuelle kørsel er færdig",
+		"reopening": "Genåbner…",
+		"reopen": "Genåbn samtale",
+		"stopping": "Stopper det aktuelle svar",
+		"stop": "Stop det aktuelle svar",
+		"resourcesButton": {
+			"label": "Ressourcer",
+			"reviewLabel": "Gennemgå agentressourcer, der ikke er tilgængelige",
+			"viewLabel": "Vis tilsluttede ressourcer",
+			"reviewTitle": "Nogle af agentens ressourcer er ikke tilgængelige",
+			"viewTitle": "Vis agentens ressourcer",
+			"connect": "Tilslut"
+		}
+	},
+	"thread": {
+		"thisConversation": "denne samtale",
+		"untitled": "Samtale uden titel",
+		"errors": {
+			"resourcesUpdate": "Samtalens ressourcer kunne ikke opdateres.",
+			"memoriesUpdate": "Samtalens hukommelse kunne ikke opdateres.",
+			"complete": "Samtalen kunne ikke fuldføres.",
+			"reopen": "Samtalen kunne ikke genåbnes.",
+			"readState": "Læsestatus kunne ikke opdateres.",
+			"delete": "Samtalen kunne ikke slettes.",
+			"retryInitial": "Den oprindelige besked kunne ikke sendes igen.",
+			"send": "Beskeden kunne ikke sendes.",
+			"load": "Denne samtale kunne ikke indlæses."
+		},
+		"completion": {
+			"ownerOnly": "Kun samtalens ejer kan ændre fuldførelsesstatus",
+			"waitForPrompts": "Vent, til aktive prompter og prompter i kø er færdige",
+			"reopenConversation": "Genåbn samtale",
+			"completeConversation": "Fuldfør samtale",
+			"markCompleted": "Markér samtale som fuldført",
+			"reopen": "Genåbn",
+			"complete": "Fuldfør"
+		},
+		"delete": {
+			"title": "Vil du slette denne samtale?",
+			"description": "Beskeder og kørselshistorik fjernes permanent. Det kan ikke fortrydes.",
+			"confirm": "Slet samtale"
+		},
+		"read": {
+			"markRead": "Markér som læst",
+			"markUnread": "Markér som ulæst",
+			"markConversationRead": "Markér samtale som læst",
+			"markConversationUnread": "Markér samtale som ulæst",
+			"markAsRead": "Markér som læst",
+			"markAsUnread": "Markér som ulæst"
+		},
+		"mobile": {
+			"state": "Samtalens status",
+			"complete": "Fuldført",
+			"inProgress": "I gang",
+			"read": "Læst",
+			"unread": "Ulæst",
+			"context": "Kontekst",
+			"memories": "Hukommelse",
+			"disableMemories": "Deaktiver hukommelse for denne samtale",
+			"enableMemories": "Aktiver hukommelse for denne samtale",
+			"memoriesOn": "Denne agent kan bruge din gemte kontekst i denne samtale.",
+			"memoriesOff": "Gemt kontekst bruges ikke i denne samtale.",
+			"manageMemories": "Administrer gemte minder"
+		},
+		"modelUnavailableWithId": "Modellen, som denne samtale bruger ({model}), er ikke længere tilgængelig i dette arbejdsområde. Vælg en anden model nedenfor, eller bed en administrator af arbejdsområdet om at gendanne den.",
+		"modelUnavailable": "Modellen, som denne samtale bruger, er ikke længere tilgængelig i dette arbejdsområde. Vælg en anden model nedenfor, eller bed en administrator af arbejdsområdet om at gendanne den.",
+		"checkAgain": "Kontrollér igen",
+		"readOnly": {
+			"admin": "Du ser som administrator. Denne samtale tilhører en anden bruger og er skrivebeskyttet.",
+			"project": "Denne samtale deles via sit projekt og er skrivebeskyttet.",
+			"archived": "Agenten, der er knyttet til denne samtale, er arkiveret. Samtalen bevares skrivebeskyttet, så du stadig kan gennemse dine tidligere beskeder."
+		}
+	},
+	"conversation": {
+		"historyError": "Samtalens historik kunne ikke indlæses.",
+		"retryHistory": "Prøv at indlæse historikken igen",
+		"empty": {
+			"firstResponseFailed": "Det første svar mislykkedes, før der blev gemt nogen beskeder.",
+			"firstMessageNotSaved": "Denne samtales første besked blev ikke gemt.",
+			"noMessages": "Denne samtale har ingen gemte beskeder."
+		},
+		"retryOriginal": "Send den oprindelige besked igen",
+		"sources": "Kilder",
+		"promptSent": "Prompt sendt: {time}",
+		"responseTime": "Svartid: {duration}",
+		"invokedSkill": "Brugte færdigheden {name}",
+		"sendingQueued": "Sender besked fra køen",
+		"sideChannel": {
+			"fallback": "Sidekanal",
+			"context": "kontekst",
+			"messages": "{count, plural, one {# besked} other {# beskeder}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Svaret kunne ikke sendes.",
+		"openLink": "Åbn link",
+		"submit": "Send",
+		"decline": "Afvis",
+		"cancelTool": "Annuller værktøj"
+	},
+	"sudo": {
+		"notConnectedHint": "Denne computer er ikke tilsluttet. Åbn Harnesst-appen på den, og prøv igen.",
+		"notConnected": "Denne computer er ikke tilsluttet.",
+		"loadError": "Sudo-indstillingerne kunne ikke indlæses.",
+		"sendError": "Svaret kunne ikke sendes.",
+		"enterPassword": "Indtast adgangskoden til denne computers session, så denne kommando kan bruge sudo.",
+		"savedPassword": "Den gemte sessionsadgangskode besvarer sudo for denne kommando.",
+		"checking": "Kontrollerer sudo-indstillingerne…",
+		"passwordLabel": "Sessionsadgangskode",
+		"saveHint": "Godkend altid gemmer denne adgangskode krypteret på denne computer, så senere sudo-kommandoer kører uden at spørge. Du kan fjerne den under Indstillinger, Computer.",
+		"approve": "Godkend",
+		"alwaysApprove": "Godkend altid",
+		"deny": "Afvis"
+	},
+	"share": {
+		"title": "Del samtale",
+		"short": "Del",
+		"description": "Udgiv et skrivebeskyttet øjebliksbillede. Nye beskeder, der tilføjes senere, vises ikke i den delte version.",
+		"loadError": "Delingsstatus kunne ikke indlæses",
+		"published": "Samtalen er udgivet",
+		"publishError": "Samtalen kunne ikke udgives",
+		"linkCopied": "Det offentlige link er kopieret",
+		"copyError": "Det offentlige link kunne ikke kopieres",
+		"removed": "Udgivelsen er fjernet",
+		"menu": {
+			"active": "Et skrivebeskyttet øjebliksbillede er aktivt. Åbn det for at kopiere eller tilbagekalde linket.",
+			"inactive": "Udgiv et skrivebeskyttet øjebliksbillede, og send dets private link."
+		},
+		"status": {
+			"checking": "Kontrollerer delingsstatus",
+			"active": "Deling aktiv",
+			"private": "Samtalen er privat"
+		},
+		"hint": {
+			"disabled": "Tilgængelig, når samtalen har beskeder, og agenten er inaktiv",
+			"enabled": "Udgiv et skrivebeskyttet øjebliksbillede med et privat link"
+		},
+		"anyoneCanView": "Alle med linket kan se dette øjebliksbillede",
+		"viewersCannot": "De kan ikke sende beskeder, godkende værktøjer eller interagere med agenten.",
+		"publicLink": "Offentligt link til samtalen",
+		"linkStaysActive": "Linket forbliver aktivt, indtil du stopper delingen.",
+		"stopSharing": "Stop deling",
+		"copyLink": "Kopiér link",
+		"publishing": "Udgiver…",
+		"publish": "Udgiv øjebliksbillede",
+		"confirm": {
+			"title": "Vil du stoppe med at dele denne samtale?",
+			"description": "Det offentlige link holder straks op med at virke."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} ms",
+			"seconds": "{seconds} s",
+			"minutes": "{minutes} m {seconds} s"
+		},
+		"ask": "Spørg {name}",
+		"task": "Opgave",
+		"error": "Fejl",
+		"progress": "<count>{completed}/{total}</count> fuldført",
+		"synthesizing": "Sammenfatter resultater…"
+	},
+	"tools": {
+		"codeExecution": "Kodekørsel",
+		"webSearch": "Websøgning",
+		"errors": {
+			"allowAllComputer": "Alle Computer-handlinger kunne ikke tillades.",
+			"alwaysAllow": "Dette værktøj kunne ikke tillades altid.",
+			"loadOutput": "Værktøjets output kunne ikke indlæses."
+		},
+		"sections": {
+			"parameters": "Parametre",
+			"denied": "Afvist",
+			"yourAnswer": "Dit svar",
+			"error": "Fejl",
+			"result": "Resultat"
+		},
+		"deniedDetail": "Afvist af brugeren, værktøjet blev ikke udført.",
+		"approve": "Godkend",
+		"deny": "Afvis",
+		"customAnswer": "Eget svar",
+		"customAnswerHint": "Svar i stedet for værktøjet for at præcisere anmodningen",
+		"customAnswerPlaceholder": "Fortæl agenten, hvad den skal gøre i stedet, eller hvordan dette kald skal præciseres",
+		"sendAnswer": "Send svar",
+		"alwaysAllow": "Tillad altid",
+		"alwaysAllowHint": "Spørg ikke længere, før {tool} kører for denne agent",
+		"allowing": "Tillader…",
+		"allowAllComputer": "Tillad alle Computer-handlinger",
+		"approvalSettings": "Godkendelsesindstillinger",
+		"showBrowser": "Vis browseren",
+		"output": {
+			"loading": "Indlæser hele outputtet ({size})…",
+			"preview": "Viser de første {shown} af {total}.",
+			"retry": "Prøv igen",
+			"millionChars": "{value} mio. tegn",
+			"thousandChars": "{value} tusind tegn",
+			"chars": "{count, plural, one {# tegn} other {# tegn}}"
+		}
+	}
+}

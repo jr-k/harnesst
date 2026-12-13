@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy, Download, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as authApi from "@/lib/api/resources/auth";
@@ -14,6 +15,8 @@ const inputClass =
 	"w-full rounded-md border border-input bg-canvas px-4 py-3 text-[14px] font-medium text-ink outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:bg-card dark:text-lin dark:focus:shadow-[0_0_0_3px_rgba(255,255,255,0.08)]";
 
 export default function RequiredTwoFactorSetupPage() {
+	const t = useTranslations("auth.twoFactor");
+	const tc = useTranslations("common");
 	const setUser = useUserStore((state) => state.setUser);
 	const logout = useUserStore((state) => state.logout);
 	const appName = useAppearanceStore((state) => state.appearance.appName);
@@ -55,7 +58,7 @@ export default function RequiredTwoFactorSetupPage() {
 			setSetup(await usersApi.beginTwoFactorSetup(currentPassword || null));
 			setCode("");
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not start 2FA setup."));
+			setError(getApiErrorMessage(caught, t("startError")));
 		} finally {
 			setBusy(false);
 		}
@@ -80,7 +83,7 @@ export default function RequiredTwoFactorSetupPage() {
 			setCode("");
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "The authentication code is invalid."),
+				getApiErrorMessage(caught, t("invalidCode")),
 			);
 		} finally {
 			setBusy(false);
@@ -93,7 +96,7 @@ export default function RequiredTwoFactorSetupPage() {
 			await navigator.clipboard.writeText(backupCodes.join("\n"));
 			setCopied(true);
 		} catch {
-			setError("Could not copy the backup codes.");
+			setError(t("copyError"));
 		}
 	};
 
@@ -103,8 +106,8 @@ export default function RequiredTwoFactorSetupPage() {
 			appName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") ||
 			"app";
 		const content = [
-			`${appName} backup codes`,
-			"Each code can be used once.",
+			t("backupFileTitle", { appName }),
+			t("backupFileNote"),
 			"",
 			...backupCodes,
 			"",
@@ -123,7 +126,7 @@ export default function RequiredTwoFactorSetupPage() {
 		return (
 			<div
 				role="status"
-				aria-label="Checking account security"
+				aria-label={t("checking")}
 				className="flex min-h-svh items-center justify-center bg-background"
 			>
 				<Loader2 className="size-6 animate-spin text-brand" aria-hidden="true" />
@@ -134,8 +137,8 @@ export default function RequiredTwoFactorSetupPage() {
 	return (
 		<AuthShell
 			wide
-			title="Secure your account"
-			description="Your workspace requires two-factor authentication. Set up an authenticator app before continuing."
+			title={t("title")}
+			description={t("description")}
 			footer={
 				<button
 					type="button"
@@ -144,7 +147,7 @@ export default function RequiredTwoFactorSetupPage() {
 					}}
 					className="cursor-pointer font-semibold text-foreground hover:underline"
 				>
-					Sign out
+					{t("signOut")}
 				</button>
 			}
 		>
@@ -152,11 +155,10 @@ export default function RequiredTwoFactorSetupPage() {
 				<div className="mb-5 flex items-start gap-3">
 					<div>
 						<h2 className="text-[14px] font-semibold text-foreground">
-							Authenticator app
+							{t("appTitle")}
 						</h2>
 						<p className="mt-0.5 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Use any TOTP-compatible app, such as 1Password, Google
-							Authenticator, Authy, or Microsoft Authenticator.
+							{t("appDescription")}
 						</p>
 					</div>
 				</div>
@@ -164,8 +166,7 @@ export default function RequiredTwoFactorSetupPage() {
 				{backupCodes ? (
 					<div>
 						<div className="rounded-[9px] border border-amber-300/70 bg-amber-50 px-4 py-3 text-[12.5px] leading-5 text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
-							Save these backup codes now. Each code can be used once if you
-							lose access to your authenticator.
+							{t("saveCodesNotice")}
 						</div>
 						<div className="mt-4 grid grid-cols-2 gap-2 rounded-[9px] border border-input bg-hover p-4 font-mono text-[12.5px] text-foreground dark:bg-white/5">
 							{backupCodes.map((backupCode) => (
@@ -179,7 +180,7 @@ export default function RequiredTwoFactorSetupPage() {
 								className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] border border-input px-3.5 py-2 text-[12px] font-semibold text-foreground hover:border-border-hover"
 							>
 								<Download className="size-3.5" aria-hidden="true" />
-								Download codes
+								{t("downloadCodes")}
 							</button>
 							<button
 								type="button"
@@ -193,7 +194,7 @@ export default function RequiredTwoFactorSetupPage() {
 								) : (
 									<Copy className="size-3.5" aria-hidden="true" />
 								)}
-								{copied ? "Copied" : "Copy codes"}
+								{copied ? tc("copied") : t("copyCodes")}
 							</button>
 							<button
 								type="button"
@@ -202,7 +203,7 @@ export default function RequiredTwoFactorSetupPage() {
 								}}
 								className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
-								I saved my codes. Continue
+								{t("savedContinue")}
 							</button>
 						</div>
 					</div>
@@ -213,21 +214,20 @@ export default function RequiredTwoFactorSetupPage() {
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
 								src={setup.qrCodeDataUrl}
-								alt="QR code for your authenticator app"
+								alt={t("qrAlt")}
 								className="size-[156px]"
 							/>
 						</div>
 						<div>
 							<p className="text-[13px] font-semibold text-foreground">
-								Scan this QR code
+								{t("scanTitle")}
 							</p>
 							<p className="mt-1 text-[12px] leading-5 text-subtle dark:text-panel-body">
-								Add the account in your authenticator, then enter its 6-digit
-								code.
+								{t("scanDescription")}
 							</p>
 							<div className="mt-3 rounded-[7px] bg-hover px-3 py-2 dark:bg-white/5">
 								<span className="block text-[9.5px] text-meta">
-									Manual setup key
+									{t("manualKey")}
 								</span>
 								<code className="mt-1 block break-all font-mono text-[11.5px] text-foreground">
 									{setup.secret}
@@ -235,7 +235,7 @@ export default function RequiredTwoFactorSetupPage() {
 							</div>
 							<label className="mt-3 block">
 								<span className="mb-1.5 block text-[10.5px] font-semibold text-label">
-									Authentication code
+									{t("codeLabel")}
 								</span>
 								<input
 									inputMode="numeric"
@@ -256,7 +256,7 @@ export default function RequiredTwoFactorSetupPage() {
 								onClick={() => {
 									void confirmSetup();
 								}}
-								className="mt-3 flex cursor-pointer items-center gap-2 rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
+								className="mt-3 flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
 							>
 								{busy && (
 									<Loader2
@@ -264,7 +264,7 @@ export default function RequiredTwoFactorSetupPage() {
 										aria-hidden="true"
 									/>
 								)}
-								Verify and enable 2FA
+								{t("verifyEnable")}
 							</button>
 						</div>
 					</div>
@@ -272,7 +272,7 @@ export default function RequiredTwoFactorSetupPage() {
 					<div>
 						<label className="block max-w-sm">
 							<span className="mb-1.5 block text-[10.5px] font-semibold text-label">
-								Current password
+								{t("currentPassword")}
 							</span>
 							<input
 								type="password"
@@ -281,7 +281,7 @@ export default function RequiredTwoFactorSetupPage() {
 								onChange={(event) => {
 									setCurrentPassword(event.target.value);
 								}}
-								placeholder="Leave blank for OAuth-only accounts"
+								placeholder={t("currentPasswordPlaceholder")}
 								className={inputClass}
 							/>
 						</label>
@@ -291,7 +291,7 @@ export default function RequiredTwoFactorSetupPage() {
 							onClick={() => {
 								void beginSetup();
 							}}
-							className="mt-4 flex cursor-pointer items-center gap-2 rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
+							className="mt-4 flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2.5 text-[12.5px] font-semibold text-background disabled:cursor-default disabled:opacity-50"
 						>
 							{busy && (
 								<Loader2
@@ -299,7 +299,7 @@ export default function RequiredTwoFactorSetupPage() {
 									aria-hidden="true"
 								/>
 							)}
-							Set up authenticator app
+							{t("setUp")}
 						</button>
 					</div>
 				)}

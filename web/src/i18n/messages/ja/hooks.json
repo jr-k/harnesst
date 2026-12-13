@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "エージェントのリソースの状態を確認できませんでした。"
+	},
+	"deleteMcpServer": {
+		"confirm": "サーバーを削除",
+		"description": "この MCP サーバーはワークスペースから完全に削除されます。",
+		"title": "「{name}」を削除しますか？"
+	},
+	"notifications": {
+		"subscribeFailed": "このブラウザーで通知を購読できませんでした。",
+		"updateFailed": "通知を更新できませんでした。"
+	},
+	"openAgentEditor": {
+		"forbidden": "このエージェントを設定する権限がありません。エージェントのオーナーまたはワークスペースの管理者に、編集者のアクセス権の付与を依頼してください。"
+	},
+	"unsavedChanges": {
+		"confirm": "変更を破棄",
+		"description": "このページを離れると、変更内容は失われます。",
+		"title": "保存していない変更を破棄しますか？"
+	}
+}

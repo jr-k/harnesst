@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Ladataan työtilaa",
+		"loading": "Ladataan työtilaa…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Valtuutuksen URL-osoite on virheellinen.",
+		"missingSignIn": "Tältä palvelimelta puuttuu manuaalisen OAuthin vaatima erillinen kirjautumissivu.",
+		"allowPopups": "Salli ponnahdusikkunat tälle sivustolle ja yritä uudelleen.",
+		"clipboardEmpty": "Leikepöytä on tyhjä.",
+		"clipboardFailed": "Leikepöytää ei voitu lukea. Liitä koko osoite kenttään sen sijaan.",
+		"pasteAddress": "Liitä koko osoite selaimestasi.",
+		"finishFailed": "Yhteyttä ei voitu viimeistellä. Aloita valtuutus alusta ja yritä uudelleen.",
+		"connected": "{name} on yhdistetty.",
+		"refreshFailed": "Yhdistetty, mutta tätä sivua ei voitu päivittää automaattisesti.",
+		"title": "Yhdistä {name}",
+		"titleFallback": "Yhdistä MCP-palvelin",
+		"description": "Kirjaudu ensin sisään, aloita sitten valtuutus ja palauta uudelleenohjausosoite.",
+		"stepsLabel": "OAuth-yhteyden vaiheet",
+		"stepsTitle": "Yhteyden vaiheet",
+		"steps": {
+			"signIn": "Kirjaudu palveluun",
+			"redirect": "Hae uudelleenohjausosoite",
+			"callback": "Liitä paluuosoite"
+		},
+		"signIn": {
+			"title": "Kirjaudu palveluun {name}",
+			"titleFallback": "Kirjaudu palveluun",
+			"body": "Avaa palvelu ja kirjaudu ensin sisään. Tämä vaihe ei aloita OAuthia eikä ohjaa sinua osoitteeseen 127.0.0.1.",
+			"open": "Avaa {name}",
+			"openFallback": "Avaa palvelu"
+		},
+		"redirect": {
+			"title": "Hae uudelleenohjausosoite",
+			"body": "Aloita nyt valtuutus. Palvelu avautuu uudelleen ja ohjaa hyväksynnän jälkeen selaimen osoitteeseen 127.0.0.1.",
+			"note": "Selain voi ilmoittaa, ettei se saa yhteyttä. Tämä on odotettua. Pidä sivu auki, jotta voit kopioida sen koko osoitteen.",
+			"button": "Hae uudelleenohjausosoite"
+		},
+		"callback": {
+			"title": "Liitä paluuosoite",
+			"body": "Kopioi koko 127.0.0.1-osoite selaimen osoiteriviltä ja liitä se alle.",
+			"paste": "Liitä osoite leikepöydältä",
+			"label": "Paluuosoite",
+			"sensitive": "Paluuosoite on arkaluonteinen ja väliaikainen. Älä jaa sitä."
+		}
+	},
+	"onboarding": {
+		"title": "Määritä käyttökokemuksesi",
+		"description": "{steps, select, two {Kaksi nopeaa valintaa} other {Kolme nopeaa valintaa}}, jotta {appName} toimii haluamallasi tavalla.",
+		"stepsLabel": "Asetusten käyttöönoton vaiheet",
+		"skip": "Ohita toistaiseksi",
+		"finish": "Valmis",
+		"saveFailed": "Edistymistäsi ei voitu tallentaa. Yritä uudelleen.",
+		"webPush": {
+			"loading": "Tarkistetaan ilmoitusten tilaa…",
+			"unsupported": "Tämä selain ei tue Web Push -ilmoituksia.",
+			"notConfigured": "Selaimen ilmoituksia ei ole määritetty tässä asennuksessa.",
+			"denied": "Lupa on estetty. Salli ilmoitukset ensin selaimesi asetuksista.",
+			"disabled": "Saat järjestelmäilmoituksen, kun agentti on valmis, myös taustalla.",
+			"enabled": "Järjestelmäilmoitukset ovat käytössä tässä selaimessa.",
+			"error": "Ilmoitusten tilaa ei voitu tarkistaa."
+		},
+		"notifications": {
+			"title": "Selaimen ilmoitukset",
+			"description": "Anna sovelluksen {appName} kertoa, kun vastaus on valmis, vaikka työskentelisit toisessa välilehdessä tai sovelluksessa.",
+			"settingTitle": "Ilmoita, kun agentti on valmis",
+			"settingDescription": "Tämä lupa koskee tätä selainta, ja voit muuttaa sitä myöhemmin."
+		},
+		"sound": {
+			"title": "Vastausääni",
+			"description": "Käytä lyhyttä ääntä hienovaraisena merkkinä siitä, että vastaus on valmis.",
+			"settingTitle": "Toista ääni, kun vastaus on valmis",
+			"settingDescription": "Hyödyllinen, kun pitkä vastaus on auki taustalla."
+		},
+		"links": {
+			"title": "Ulkoiset linkit",
+			"description": "Valitse, kysytäänkö avustajan linkeistä turvavahvistus ennen sovelluksesta poistumista.",
+			"settingTitle": "Vahvista ennen ulkoisten linkkien avaamista",
+			"settingDescription": "Ctrl/Cmd+napsautus avaa linkin silti suoraan uudessa välilehdessä."
+		}
+	}
+}

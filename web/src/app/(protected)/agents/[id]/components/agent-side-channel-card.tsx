@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Settings2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { SlackLogo } from "@/components/slack-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
@@ -68,6 +69,8 @@ export default function AgentSideChannelCard({
 	onCountChange,
 	query = "",
 }: Props) {
+	const t = useTranslations("agents.sideChannels");
+	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const [slackConnections, setSlackConnections] = useState<
@@ -141,14 +144,11 @@ export default function AgentSideChannelCard({
 		const failed = results.find((result) => result.status === "rejected");
 		if (failed?.status === "rejected") {
 			setLoadError(
-				getApiErrorMessage(
-					failed.reason,
-					"Some side-channel connections could not be loaded.",
-				),
+				getApiErrorMessage(failed.reason, t("errors.load")),
 			);
 		}
 		setLoading(false);
-	}, [agentId]);
+	}, [agentId, t]);
 
 	useEffect(() => {
 		const timeoutId = window.setTimeout(() => {
@@ -200,7 +200,7 @@ export default function AgentSideChannelCard({
 			setSelectedSlack(null);
 		} catch (error: unknown) {
 			setSaveError(
-				getApiErrorMessage(error, "Could not save the Slack connection."),
+				getApiErrorMessage(error, t("errors.saveSlack")),
 			);
 		} finally {
 			setSaving(false);
@@ -231,10 +231,7 @@ export default function AgentSideChannelCard({
 					);
 				} catch (error: unknown) {
 					toast.error(
-						getApiErrorMessage(
-							error,
-							"The bot is connected, but its profile photo could not be set.",
-						),
+						getApiErrorMessage(error, t("errors.telegramPhoto")),
 					);
 				}
 			}
@@ -249,7 +246,7 @@ export default function AgentSideChannelCard({
 			setSelectedTelegram(null);
 		} catch (error: unknown) {
 			setSaveError(
-				getApiErrorMessage(error, "Could not save the Telegram connection."),
+				getApiErrorMessage(error, t("errors.saveTelegram")),
 			);
 		} finally {
 			setSaving(false);
@@ -279,7 +276,7 @@ export default function AgentSideChannelCard({
 			setSelectedWhatsApp(null);
 		} catch (error: unknown) {
 			setSaveError(
-				getApiErrorMessage(error, "Could not save the WhatsApp connection."),
+				getApiErrorMessage(error, t("errors.saveWhatsApp")),
 			);
 		} finally {
 			setSaving(false);
@@ -290,9 +287,11 @@ export default function AgentSideChannelCard({
 		if (
 			!connection.id ||
 			!(await confirmDialog({
-				title: `Disconnect ${connection.slackTeamName ?? "this Slack workspace"}?`,
-				description: `New Slack messages will stop reaching the agent. Existing ${appName} threads remain available.`,
-				confirmLabel: "Disconnect",
+				title: t("disconnect.title", {
+					name: connection.slackTeamName ?? t("disconnect.slackFallback"),
+				}),
+				description: t("disconnect.slackDescription", { appName }),
+				confirmLabel: t("disconnect.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -308,7 +307,7 @@ export default function AgentSideChannelCard({
 			setSelectedSlack(null);
 		} catch (error: unknown) {
 			setLoadError(
-				getApiErrorMessage(error, "Could not disconnect the Slack bot."),
+				getApiErrorMessage(error, t("errors.disconnectSlack")),
 			);
 		} finally {
 			setSaving(false);
@@ -321,9 +320,13 @@ export default function AgentSideChannelCard({
 		if (
 			!connection.id ||
 			!(await confirmDialog({
-				title: `Disconnect @${connection.botUsername ?? "this Telegram bot"}?`,
-				description: `New Telegram messages will stop reaching the agent. Existing ${appName} threads remain available.`,
-				confirmLabel: "Disconnect",
+				title: t("disconnect.title", {
+					name: connection.botUsername
+						? `@${connection.botUsername}`
+						: t("disconnect.telegramFallback"),
+				}),
+				description: t("disconnect.telegramDescription", { appName }),
+				confirmLabel: t("disconnect.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -339,7 +342,7 @@ export default function AgentSideChannelCard({
 			setSelectedTelegram(null);
 		} catch (error: unknown) {
 			setLoadError(
-				getApiErrorMessage(error, "Could not disconnect the Telegram bot."),
+				getApiErrorMessage(error, t("errors.disconnectTelegram")),
 			);
 		} finally {
 			setSaving(false);
@@ -350,9 +353,12 @@ export default function AgentSideChannelCard({
 		if (
 			!connection.id ||
 			!(await confirmDialog({
-				title: `Disconnect ${connection.displayPhoneNumber ?? "this WhatsApp number"}?`,
-				description: `New WhatsApp messages will stop reaching the agent. Existing ${appName} threads remain available.`,
-				confirmLabel: "Disconnect",
+				title: t("disconnect.title", {
+					name:
+						connection.displayPhoneNumber ?? t("disconnect.whatsAppFallback"),
+				}),
+				description: t("disconnect.whatsAppDescription", { appName }),
+				confirmLabel: t("disconnect.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -368,7 +374,7 @@ export default function AgentSideChannelCard({
 			setSelectedWhatsApp(null);
 		} catch (error: unknown) {
 			setLoadError(
-				getApiErrorMessage(error, "Could not disconnect WhatsApp."),
+				getApiErrorMessage(error, t("errors.disconnectWhatsApp")),
 			);
 		} finally {
 			setSaving(false);
@@ -382,12 +388,12 @@ export default function AgentSideChannelCard({
 	const sortedConnections: SideChannelConnection[] = [
 		...slackConnections.map((connection) => ({
 			kind: "slack" as const,
-			name: connection.slackTeamName ?? "Slack workspace",
+			name: connection.slackTeamName ?? t("slackWorkspace"),
 			connection,
 		})),
 		...telegramConnections.map((connection) => ({
 			kind: "telegram" as const,
-			name: connection.botUsername ?? "Telegram bot",
+			name: connection.botUsername ?? t("telegramBot"),
 			connection,
 		})),
 		...whatsAppConnections.map((connection) => ({
@@ -416,10 +422,10 @@ export default function AgentSideChannelCard({
 		enabled: boolean;
 	}) =>
 		!connection.workspaceEnabled
-			? "Workspace disabled"
+			? t("status.workspaceDisabled")
 			: connection.enabled
-				? "Connected"
-				: "Paused";
+				? t("status.connected")
+				: t("status.paused");
 
 	const canAdd = Boolean(slackSetup || telegramSetup || whatsAppSetup);
 
@@ -427,7 +433,7 @@ export default function AgentSideChannelCard({
 		<section className="mt-8">
 			<div className="mb-2 flex items-center justify-between gap-4">
 				<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-					Side channels{" "}
+					{t("title")}{" "}
 					<span className="text-meta dark:text-panel-dim">
 						{totalConnections}
 					</span>
@@ -441,12 +447,12 @@ export default function AgentSideChannelCard({
 						className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 					>
 						<Plus className="size-3" />
-						Add side-channel
+						{t("add")}
 					</button>
 				)}
 			</div>
 			<p className="mb-3 text-[12px] leading-5 text-meta">
-				Let people operate this agent from external conversations.
+				{t("intro")}
 			</p>
 
 			<div
@@ -458,15 +464,15 @@ export default function AgentSideChannelCard({
 			>
 				{loading ? (
 					<div className="px-3.5 py-4 text-[11px] text-meta">
-						Checking connections…
+						{t("checking")}
 					</div>
 				) : totalConnections === 0 ? (
 					<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-						No side channels configured
+						{t("empty")}
 					</div>
 				) : visibleConnections.length === 0 ? (
 					<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-						No side channels match “{query.trim()}”
+						{t("noMatch", { query: query.trim() })}
 					</div>
 				) : (
 					<>
@@ -522,7 +528,7 @@ export default function AgentSideChannelCard({
 											className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-input bg-background px-2.5 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:border-border-hover"
 										>
 											<Settings2 className="size-3" />
-											Configure
+											{t("configure")}
 										</button>
 									)}
 								</div>
@@ -540,7 +546,7 @@ export default function AgentSideChannelCard({
 							}}
 							className="mt-1 cursor-pointer whitespace-nowrap text-[10.5px] font-semibold text-brand hover:underline"
 						>
-							Retry
+							{tc("retry")}
 						</button>
 					</div>
 				)}
@@ -552,16 +558,16 @@ export default function AgentSideChannelCard({
 					onKeyDown={handleKeyboardListNavigation}
 				>
 					<DialogHeader className="border-b border-border px-5 py-4 pr-14 dark:border-white/10">
-						<DialogTitle>Add side-channel</DialogTitle>
+						<DialogTitle>{t("add")}</DialogTitle>
 						<DialogDescription className="mt-0.5">
-							Choose where people can talk to this agent.
+							{t("pickerDescription")}
 						</DialogDescription>
 					</DialogHeader>
 					<div className="space-y-2.5 p-5">
 						{slackSetup && (
 							<ProviderOption
 								label="Slack"
-								description="Install a dedicated bot in a Slack workspace."
+								description={t("providers.slack")}
 								icon={<SlackLogo className="size-10 shadow-none" />}
 								onClick={() => {
 									setPickerOpen(false);
@@ -572,7 +578,7 @@ export default function AgentSideChannelCard({
 						{telegramSetup && (
 							<ProviderOption
 								label="Telegram"
-								description="Connect a BotFather bot for direct messages and groups."
+								description={t("providers.telegram")}
 								icon={
 									<span className="flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
 										<TelegramLogo className="size-[62%]" />
@@ -587,7 +593,7 @@ export default function AgentSideChannelCard({
 						{whatsAppSetup && (
 							<ProviderOption
 								label="WhatsApp"
-								description="Connect a dedicated Meta app and Cloud API phone number."
+								description={t("providers.whatsApp")}
 								icon={
 									<span className="flex size-10 shrink-0 items-center justify-center rounded-[8px] border border-border bg-background shadow-sm dark:border-white/10">
 										<WhatsAppLogo className="size-[62%]" />

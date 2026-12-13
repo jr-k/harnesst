@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { LogOut } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,6 +14,7 @@ export function SupervisionBanner({
 }: {
 	loadSession?: boolean;
 }) {
+	const t = useTranslations("layout.supervision");
 	const user = useUserStore((state) => state.user);
 	const setUser = useUserStore((state) => state.setUser);
 	const [leaving, setLeaving] = useState(false);
@@ -35,7 +37,7 @@ export function SupervisionBanner({
 
 	if (!user?.supervision) return null;
 
-	const identity = user.name || user.email || "this user";
+	const identity = user.name || user.email || t("fallbackIdentity");
 
 	const exitSupervision = async () => {
 		if (leaving) return;
@@ -46,7 +48,7 @@ export function SupervisionBanner({
 		} catch (error) {
 			setLeaving(false);
 			toast.error(
-				getApiErrorMessage(error, "Could not exit supervision."),
+				getApiErrorMessage(error, t("exitError")),
 			);
 		}
 	};
@@ -58,11 +60,14 @@ export function SupervisionBanner({
 		>
 			<span className="size-2 shrink-0 rounded-full bg-orange-500" />
 			<p className="min-w-0 flex-1 truncate text-[12px] font-semibold sm:text-[13px]">
-				Supervising {identity}
-				<span className="hidden font-normal text-orange-800/80 dark:text-orange-200/75 sm:inline">
-					{" "}
-					with this user&apos;s permissions
-				</span>
+				{t.rich("message", {
+					identity,
+					muted: (chunks) => (
+						<span className="hidden font-normal text-orange-800/80 dark:text-orange-200/75 sm:inline">
+							{chunks}
+						</span>
+					),
+				})}
 			</p>
 			<button
 				type="button"
@@ -73,7 +78,7 @@ export function SupervisionBanner({
 				className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-orange-500/35 bg-orange-50 px-3 py-1.5 text-[11.5px] font-semibold text-orange-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-orange-900 dark:text-orange-50 dark:hover:bg-orange-800"
 			>
 				<LogOut className="size-3.5" />
-				{leaving ? "Exiting…" : "Exit supervision"}
+				{leaving ? t("exiting") : t("exit")}
 			</button>
 		</div>
 	);

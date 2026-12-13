@@ -12,6 +12,8 @@
  * the next-runs preview endpoint is the ground truth shown to users.
  */
 
+import { getActiveLocale, getTranslator } from "@/i18n/translator";
+
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6; // cron numbering: 0 = Sunday
 
 export type Schedule =
@@ -43,35 +45,19 @@ export const MONTHLY_DAY_MAX = 28;
 /** Chips render Monday-first. */
 export const WEEKDAY_CHIP_ORDER: Weekday[] = [1, 2, 3, 4, 5, 6, 0];
 
-const WEEKDAY_NAMES: Record<Weekday, string> = {
-	0: "Sunday",
-	1: "Monday",
-	2: "Tuesday",
-	3: "Wednesday",
-	4: "Thursday",
-	5: "Friday",
-	6: "Saturday",
-};
-
-const WEEKDAY_SHORT_NAMES: Record<Weekday, string> = {
-	0: "Sun",
-	1: "Mon",
-	2: "Tue",
-	3: "Wed",
-	4: "Thu",
-	5: "Fri",
-	6: "Sat",
-};
-
-export const WEEKDAY_CHIP_LABELS: Record<Weekday, string> = {
-	0: "S",
-	1: "M",
-	2: "T",
-	3: "W",
-	4: "T",
-	5: "F",
-	6: "S",
-};
+/**
+ * Weekday name in the interface language: "Monday", "Mon" or "M" in
+ * English. 1 January 2023 was a Sunday, so day N falls on the (N+1)th.
+ */
+export function weekdayName(
+	day: Weekday,
+	width: "long" | "short" | "narrow" = "long",
+): string {
+	return new Intl.DateTimeFormat(getActiveLocale(), {
+		timeZone: "UTC",
+		weekday: width,
+	}).format(new Date(Date.UTC(2023, 0, 1 + day)));
+}
 
 function timeToParts(time: string): { minute: number; hour: number } | null {
 	const match = /^(\d{1,2}):(\d{2})$/.exec(time);
@@ -279,56 +265,61 @@ function formatTime(time: string): string {
 
 function shortDayList(days: Weekday[]): string {
 	return sortDays(days)
-		.map((day) => WEEKDAY_SHORT_NAMES[day])
+		.map((day) => weekdayName(day, "short"))
 		.join(", ");
 }
 
 /** 1 -> "1st", 2 -> "2nd", 11 -> "11th", 22 -> "22nd", etc. */
 export function ordinal(n: number): string {
-	const lastTwo = n % 100;
-	if (lastTwo >= 11 && lastTwo <= 13) {
-		return `${n}th`;
-	}
-	switch (n % 10) {
-		case 1:
-			return `${n}st`;
-		case 2:
-			return `${n}nd`;
-		case 3:
-			return `${n}rd`;
-		default:
-			return `${n}th`;
+	return getTranslator("triggers.schedule")("ordinal", { n });
+}
+
+/** When a non-raw schedule fires, without the time: "Every two weeks on Monday". */
+function describeRecurrence(schedule: Exclude<Schedule, { kind: "raw" }>): string {
+	const t = getTranslator("triggers.schedule");
+	switch (schedule.kind) {
+		case "daily":
+			return t("daily");
+		case "weekdays":
+			return t("weekdays");
+		case "weekly":
+			return t("weekly", { day: weekdayName(schedule.day) });
+		case "biweekly":
+			return t("biweekly", { day: weekdayName(schedule.day) });
+		case "monthly":
+			return t("monthly", { day: schedule.day });
+		case "custom": {
+			if (schedule.unit === "day") {
+				return t("everyNDays", { count: schedule.interval });
+			}
+			const days = shortDayList(schedule.days);
+			return schedule.interval === 2
+				? t("biweeklyOn", { days })
+				: t("weeklyOn", { days });
+		}
 	}
 }
 
 /** Human summary, e.g. "Every day, 9:00" or "Every two weeks on Monday, 9:30". */
 export function describeSchedule(schedule: Schedule): string {
-	switch (schedule.kind) {
-		case "daily":
-			return `Every day, ${formatTime(schedule.time)}`;
-		case "weekdays":
-			return `Weekdays, ${formatTime(schedule.time)}`;
-		case "weekly":
-			return `Every ${WEEKDAY_NAMES[schedule.day]}, ${formatTime(schedule.time)}`;
-		case "biweekly":
-			return `Every two weeks on ${WEEKDAY_NAMES[schedule.day]}, ${formatTime(schedule.time)}`;
-		case "monthly":
-			return `Monthly on the ${ordinal(schedule.day)}, ${formatTime(schedule.time)}`;
-		case "custom": {
-			const time = formatTime(schedule.time);
-			if (schedule.unit === "day") {
-				return schedule.interval === 1
-					? `Every day, ${time}`
-					: `Every ${schedule.interval} days, ${time}`;
-			}
-			const days = shortDayList(schedule.days);
-			return schedule.interval === 2
-				? `Every two weeks on ${days}, ${time}`
-				: `Every week on ${days}, ${time}`;
-		}
-		case "raw":
-			return schedule.cronExpression;
+	if (schedule.kind === "raw") {
+		return schedule.cronExpression;
 	}
+	return getTranslator("triggers.schedule")("withTime", {
+		recurrence: describeRecurrence(schedule),
+		time: formatTime(schedule.time),
+	});
+}
+
+/** The summary as read in a sentence, e.g. "Every day at 9:00". */
+export function describeScheduleAt(schedule: Schedule): string {
+	if (schedule.kind === "raw") {
+		return schedule.cronExpression;
+	}
+	return getTranslator("triggers.schedule")("atTime", {
+		recurrence: describeRecurrence(schedule),
+		time: formatTime(schedule.time),
+	});
 }
 
 /**
@@ -343,26 +334,28 @@ export function formatRunAt(iso: string, timezone: string): string {
 		month: "2-digit",
 		day: "2-digit",
 	});
-	const time = new Intl.DateTimeFormat("en-GB", {
+	const locale = getActiveLocale();
+	const t = getTranslator("triggers.schedule");
+	const time = new Intl.DateTimeFormat(locale, {
 		timeZone: timezone,
 		hour: "2-digit",
 		minute: "2-digit",
+		hourCycle: "h23",
 	}).format(date);
 
 	const now = new Date();
 	const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-	let dayLabel: string;
 	if (dayKey.format(date) === dayKey.format(now)) {
-		dayLabel = "Today";
-	} else if (dayKey.format(date) === dayKey.format(tomorrow)) {
-		dayLabel = "Tomorrow";
-	} else {
-		dayLabel = new Intl.DateTimeFormat("en-GB", {
-			timeZone: timezone,
-			weekday: "long",
-			day: "numeric",
-			month: "long",
-		}).format(date);
+		return t("today", { time });
 	}
-	return `${dayLabel}, ${time}`;
+	if (dayKey.format(date) === dayKey.format(tomorrow)) {
+		return t("tomorrow", { time });
+	}
+	const day = new Intl.DateTimeFormat(locale, {
+		timeZone: timezone,
+		weekday: "long",
+		day: "numeric",
+		month: "long",
+	}).format(date);
+	return t("dayAtTime", { day, time });
 }

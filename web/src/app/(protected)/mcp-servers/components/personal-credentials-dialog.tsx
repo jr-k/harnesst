@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { KeyRound } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -67,6 +68,8 @@ function PersonalCredentialsForm({
 	onCancel: () => void;
 	onSaved: (serverId: string) => void;
 }) {
+	const t = useTranslations("mcpServers.personalCredentials");
+	const tc = useTranslations("common");
 	const isApiKey = server.authType === "api_key";
 	const headerNames = server.personalHeaderNames ?? [];
 	const [apiKey, setApiKey] = useState("");
@@ -99,7 +102,7 @@ function PersonalCredentialsForm({
 			onSaved(server.id);
 		} catch (err: unknown) {
 			setError(
-				getApiErrorMessage(err, `Could not connect to ${server.name}.`),
+				getApiErrorMessage(err, t("connectError", { name: server.name })),
 			);
 		} finally {
 			setIsSaving(false);
@@ -115,11 +118,9 @@ function PersonalCredentialsForm({
 			}}
 		>
 			<DialogHeader>
-				<DialogTitle>Connect {server.name}</DialogTitle>
+				<DialogTitle>{t("title", { name: server.name })}</DialogTitle>
 				<DialogDescription>
-					{isApiKey
-						? "This server uses a personal API key. Enter yours, it is encrypted and only used for your conversations."
-						: "This server uses personal HTTP headers. Enter your own values, they are encrypted and only used for your conversations."}
+					{isApiKey ? t("apiKeyDescription") : t("headersDescription")}
 				</DialogDescription>
 			</DialogHeader>
 
@@ -127,13 +128,13 @@ function PersonalCredentialsForm({
 				{isApiKey ? (
 					<label className="flex flex-col gap-[7px]">
 						<span className="text-[13px] font-semibold text-foreground">
-							API key
+							{t("apiKeyLabel")}
 						</span>
 						<input
 							type="password"
 							autoFocus
 							autoComplete="off"
-							placeholder="Enter your Bearer API key"
+							placeholder={t("apiKeyPlaceholder")}
 							value={apiKey}
 							onChange={(event) => {
 								setApiKey(event.target.value);
@@ -152,7 +153,7 @@ function PersonalCredentialsForm({
 								type="password"
 								autoFocus={index === 0}
 								autoComplete="off"
-								placeholder="Value"
+								placeholder={t("valuePlaceholder")}
 								value={headerValues[index] ?? ""}
 								onChange={(event) => {
 									const next = event.target.value;
@@ -186,7 +187,7 @@ function PersonalCredentialsForm({
 					onClick={onCancel}
 					disabled={isSaving}
 				>
-					Cancel
+					{tc("cancel")}
 				</DialogButton>
 				<DialogButton
 					type="submit"
@@ -194,7 +195,7 @@ function PersonalCredentialsForm({
 					disabled={!isComplete || isSaving}
 				>
 					<KeyRound className="size-3.5" />
-					{isSaving ? "Checking…" : "Connect"}
+					{isSaving ? t("checking") : t("connect")}
 				</DialogButton>
 			</DialogFooter>
 		</form>

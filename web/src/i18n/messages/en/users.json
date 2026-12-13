@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Admin} editor {Editor} member {Member} other {{role}}}",
+		"owner": "Owner"
+	},
+	"roleFilters": {
+		"all": "All",
+		"admin": "Admins",
+		"editor": "Editors",
+		"member": "Members"
+	},
+	"deleteTeam": {
+		"title": "Delete “{name}”?",
+		"descriptionWithMembers": "{count, plural, one {# member will be unassigned} other {# members will be unassigned}} and the team’s agent links will be removed.",
+		"description": "The team’s agent links will be removed. This action cannot be undone.",
+		"confirm": "Delete team"
+	},
+	"removeUser": {
+		"title": "Remove {name}?",
+		"titleFallback": "Remove this user?",
+		"description": "They will lose access to this workspace and its shared resources.",
+		"confirm": "Remove user",
+		"ariaLabel": "Remove {name}"
+	},
+	"disconnectMcp": {
+		"title": "Disconnect {name}'s MCP accounts?",
+		"titleFallback": "Disconnect this user's MCP accounts?",
+		"description": "Their personal accounts on every MCP server of this workspace are disconnected, and they will need to reconnect before using them. Shared credentials and other users are not affected.",
+		"confirm": "Disconnect accounts",
+		"menuItem": "Disconnect MCP accounts",
+		"summaryTitle": "{name}'s MCP accounts",
+		"summaryTitleFallback": "User's MCP accounts"
+	},
+	"supervise": {
+		"title": "Supervise as {name}?",
+		"titleFallback": "Supervise as this user?",
+		"description": "You will act with this user’s permissions in {workspace}. An orange banner will remain visible until you exit supervision.",
+		"confirm": "Start supervision",
+		"inWorkspace": "Supervise in {workspace}",
+		"asUser": "Supervise as user"
+	},
+	"noAccess": "No access",
+	"permissions": {
+		"allowCreateWorkspaces": "Allow {name} to create workspaces",
+		"allowDeleteConversations": "Allow {name} to delete conversations",
+		"allowed": "Allowed"
+	},
+	"userFallback": "user",
+	"userFallbackTitle": "User",
+	"teams": {
+		"noTeam": "No team",
+		"newTeam": "New team",
+		"empty": "No teams yet. Create one to group members.",
+		"noMatch": "No team matches this search.",
+		"changeColorOf": "Change the color of {name}",
+		"changeColor": "Change color",
+		"viewMembers": "View members",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {member} other {members}}",
+		"agents": "Agents",
+		"deleteNamed": "Delete {name}",
+		"editNameAndColor": "Edit name and color"
+	},
+	"lastPrompt": {
+		"justNow": "Just now",
+		"never": "Never",
+		"running": "Prompt is running"
+	},
+	"actionsFor": "Actions for {name}",
+	"unnamed": "Unnamed",
+	"you": "You",
+	"columns": {
+		"email": "Email",
+		"lastPrompt": "Last prompt",
+		"thisMonth": "This month",
+		"workspaces": "Workspaces",
+		"role": "Role",
+		"createWorkspaces": "Create workspaces",
+		"deleteConversations": "Delete conversations",
+		"team": "Team"
+	},
+	"viewWorkspaces": "View workspaces for {name}",
+	"page": {
+		"title": "Users",
+		"introOwner": "Supervise users across the instance and review their workspace access.",
+		"intro": "Manage who's in your workspace and what they can do.",
+		"searchTeams": "Search teams…",
+		"searchUsers": "Search users…",
+		"inviteUser": "Invite user"
+	},
+	"workspacesDialog": {
+		"title": "{name} workspaces",
+		"count": "{count, plural, one {# workspace} other {# workspaces}}"
+	},
+	"forbidden": {
+		"title": "Insufficient privileges",
+		"message": "You are not allowed to perform this action."
+	},
+	"tabs": {
+		"users": "Users",
+		"teams": "Teams"
+	},
+	"teamFilter": {
+		"active": "Team filter: {name}",
+		"label": "Filter by team",
+		"all": "All teams",
+		"clear": "Clear {name} filter",
+		"clearFallback": "Clear team filter"
+	},
+	"empty": {
+		"filtered": "No users match your filters.",
+		"instance": "No users in this instance.",
+		"workspace": "No members in this workspace."
+	},
+	"itemLabel": "{count, plural, one {user} other {users}}",
+	"invites": {
+		"title": "Pending invites",
+		"invitedBy": "Invited {time}, by {name}",
+		"roleInvite": "{role, select, admin {Admin invite} editor {Editor invite} member {Member invite} other {{role} invite}}",
+		"copied": "Copied!",
+		"copyLink": "Copy link",
+		"revoke": "Revoke"
+	},
+	"teamDialog": {
+		"editTitle": "Edit team",
+		"newTitle": "New team",
+		"description": "Group members so they share a set of agents",
+		"namePlaceholder": "e.g. Marketing",
+		"color": "Color",
+		"colorOption": "Color {color}",
+		"customColor": "Custom color",
+		"customTeamColor": "Custom team color",
+		"hexColor": "Hex color",
+		"create": "Create team"
+	},
+	"inviteDialog": {
+		"title": "Invite a member",
+		"description": "Invite someone to a workspace and optionally assign a team.",
+		"shareLink": "Share this link with <strong>{email}</strong> to invite them to the workspace.",
+		"inviteLink": "Invite link",
+		"copied": "Copied!",
+		"email": "Email",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "Workspace",
+		"role": "Role",
+		"team": "Team <optional>(Optional)</optional>",
+		"noTeam": "No team",
+		"create": "Create invite"
+	},
+	"teamAgents": {
+		"title": "Agents of {team}",
+		"titleFallback": "Agents of this team",
+		"description": "Members of this team can use the agents you pick.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agent} other {# agents}} added, {removed} removed.",
+		"toastAdded": "{count, plural, one {# agent} other {# agents}} added to {team}.",
+		"toastRemoved": "{count, plural, one {# agent} other {# agents}} removed from {team}.",
+		"narrowed": "{count, plural, one {{names} is visible to the whole workspace today. Once added, only members of {team} will see it.} other {{names} are visible to the whole workspace today. Once added, only members of {team} will see them.}}",
+		"orphaned": "{count, plural, one {{names} has no other team. Who should see it next?} other {{names} have no other team. Who should see them next?}}",
+		"fallbacks": {
+			"personal": "Personal",
+			"personalHint": "Only the owner",
+			"workspace": "Workspace",
+			"workspaceHint": "Every member"
+		}
+	}
+}

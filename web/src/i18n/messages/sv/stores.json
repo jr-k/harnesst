@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Aviseringsstatus kunde inte kontrolleras.",
+		"disableFailed": "Webbläsaraviseringar kunde inte inaktiveras.",
+		"enableFailed": "Webbläsaraviseringar kunde inte aktiveras."
+	},
+	"workspaces": {
+		"loadFailed": "Arbetsytorna kunde inte läsas in."
+	}
+}

@@ -1,0 +1,157 @@
+{
+	"loading": "Загрузка",
+	"working": "Выполнение…",
+	"searchPlaceholder": "Поиск…",
+	"alert": {
+		"dismiss": "Закрыть"
+	},
+	"agentIcon": {
+		"failed": "Не удалось создать значок.",
+		"downloadJpg": "Скачать JPG",
+		"downloadPng": "Скачать PNG",
+		"title": "Значок {name}",
+		"fallbackName": "Агент",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Выбранный элемент",
+		"searchLabel": "Поиск: {label}",
+		"searching": "Поиск…",
+		"failed": "Не удалось загрузить результаты поиска.",
+		"noResults": "Ничего не найдено."
+	},
+	"bulk": {
+		"selectAllCount": "Выбрать {count, plural, one {# элемент} few {все # элемента} many {все # элементов} other {все # элемента}}",
+		"selectAll": "Выбрать все",
+		"unselectAll": "Снять выбор",
+		"selectedCount": "Выбрано: {count}"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Не удалось выполнить действие.",
+		"protected": "{count, plural, one {# выбранный элемент защищён и не будет изменён.} few {# выбранных элемента защищены и не будут изменены.} many {# выбранных элементов защищены и не будут изменены.} other {# выбранного элемента защищены и не будут изменены.}}",
+		"acknowledge": "Подтвердить необратимое групповое действие",
+		"failures": "{count, plural, one {Не удалось обработать # элемент.} few {Не удалось обработать # элемента.} many {Не удалось обработать # элементов.} other {Не удалось обработать # элемента.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Что-то пошло не так. Попробуйте ещё раз."
+	},
+	"colors": {
+		"color": "Цвет {color}",
+		"custom": "Свой цвет"
+	},
+	"folderColor": {
+		"title": "Цвет папки",
+		"custom": "Свой цвет папки",
+		"default": "Цвет по умолчанию"
+	},
+	"dataTable": {
+		"empty": "Нет результатов.",
+		"sortBy": "Сортировать по: {label}",
+		"sortedAscending": "{label}, по возрастанию",
+		"sortedDescending": "{label}, по убыванию",
+		"previousPage": "Предыдущая страница",
+		"nextPage": "Следующая страница",
+		"page": "Страница {page}",
+		"range": "<mono>{start}–{end}</mono> из <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> из <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Другие действия"
+	},
+	"emojiPicker": {
+		"search": "Поиск",
+		"clear": "Очистить",
+		"categories": {
+			"suggested": "Часто используемые",
+			"custom": "Свои эмодзи",
+			"smileysPeople": "Смайлики и люди",
+			"animalsNature": "Животные и природа",
+			"foodDrink": "Еда и напитки",
+			"travelPlaces": "Путешествия и места",
+			"activities": "Занятия",
+			"objects": "Предметы",
+			"symbols": "Символы",
+			"flags": "Флаги"
+		}
+	},
+	"groups": {
+		"defaultGroup": "По умолчанию",
+		"collapseAll": "Свернуть все",
+		"expandAll": "Развернуть все"
+	},
+	"groupPicker": {
+		"label": "Группа",
+		"optional": "(необязательно)",
+		"placeholder": "Название группы",
+		"clear": "Убрать группу",
+		"search": "Найдите или создайте группу…",
+		"create": "Создать «{name}»",
+		"empty": "Введите название группы"
+	},
+	"imageUpload": {
+		"label": "Изображение",
+		"hint": "JPEG, PNG или WebP, обрезается до 512×512",
+		"replace": "Заменить"
+	},
+	"calendar": {
+		"previousMonth": "Предыдущий месяц",
+		"nextMonth": "Следующий месяц"
+	},
+	"searchSelect": {
+		"noMatch": "Подходящих фильтров нет"
+	},
+	"select": {
+		"noOptions": "Нет вариантов"
+	},
+	"sidebar": {
+		"title": "Боковая панель",
+		"description": "Показывает мобильную боковую панель.",
+		"resize": "Изменить ширину боковой панели",
+		"close": "Закрыть боковую панель",
+		"toggle": "Показать или скрыть боковую панель"
+	},
+	"threadSource": {
+		"web": "В приложении",
+		"api": "Внешний",
+		"trigger": "Триггер",
+		"initiatedFrom": "Диалог начат из источника: {source}"
+	},
+	"threadBadge": {
+		"new": "Новый",
+		"awaitingApproval": "Ожидает вашего подтверждения"
+	},
+	"toolState": {
+		"alwaysAllow": "Всегда разрешать",
+		"needsApproval": "Требует подтверждения",
+		"disabled": "Отключён"
+	},
+	"viewToggle": {
+		"table": "Таблица",
+		"cards": "Карточки"
+	},
+	"visibility": {
+		"label": "Видимость",
+		"personal": "Личная",
+		"workspace": "Рабочее пространство",
+		"teams": "Команды",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Видно командам",
+		"selectedTeam": "Выбранная команда",
+		"searchTeams": "Поиск команд…",
+		"noTeams": "Команды не найдены",
+		"selectAtLeastOneTeam": "Выберите хотя бы одну команду.",
+		"picker": {
+			"personal": "Только вы и администраторы рабочего пространства",
+			"workspace": "Все участники рабочего пространства",
+			"teams": "Участники выбранных команд"
+		},
+		"filter": {
+			"all": "Все",
+			"allDescription": "Любая видимость",
+			"personal": "Только владельцы и администраторы рабочего пространства",
+			"workspace": "Видно всем участникам рабочего пространства",
+			"teams": "Видно выбранным командам"
+		}
+	}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { AlertCircle, Check, ChevronsUpDown, Loader2, Pencil, Plus, RefreshCw, Search } from "lucide-react";
 import { toast } from "sonner";
@@ -17,6 +18,9 @@ import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 
 export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
+	const t = useTranslations("layout.workspaceSwitcher");
+	const tAccount = useTranslations("layout.account");
+	const tc = useTranslations("common");
 	const user = useUserStore((state) => state.user);
 	const workspaces = useWorkspacesStore((state) => state.workspaces);
 	const activeWorkspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
@@ -57,7 +61,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 			window.location.assign(destination);
 		} catch {
 			cancelPreparedNavigation();
-			toast.error("Could not switch workspace. Please try again.");
+			toast.error(t("switchError"));
 		}
 	};
 
@@ -76,8 +80,8 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 					{compact ? (
 						<button
 							type="button"
-							aria-label={`Workspace: ${active?.name ?? "Loading"}`}
-							title={active?.name ?? "Workspace"}
+							aria-label={t("ariaLabel", { name: active?.name ?? t("loading") })}
+							title={active?.name ?? tAccount("workspace")}
 							disabled={isSwitching}
 							className="relative flex size-9 cursor-pointer items-center justify-center rounded-[10px] outline-none transition-[box-shadow,opacity] hover:ring-2 hover:ring-chrome-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:ring-2 data-[state=open]:ring-chrome-accent disabled:cursor-wait disabled:opacity-60"
 						>
@@ -103,7 +107,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 					) : (
 					<button
 						type="button"
-						aria-label={`Workspace: ${active?.name ?? "Loading"}`}
+						aria-label={t("ariaLabel", { name: active?.name ?? t("loading") })}
 						disabled={isSwitching}
 						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[8px] bg-sidebar-accent/85 px-2 text-left outline-none transition-colors hover:bg-sidebar-hover focus-visible:bg-sidebar-hover disabled:cursor-wait group-data-[collapsible=icon]:size-[38px] group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
 					>
@@ -117,7 +121,12 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 							className="bg-primary text-primary-foreground"
 						/>
 						<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-							{active?.name ?? (error ? "Workspace unavailable" : isInitialized ? "Workspace" : "Loading…")}
+							{active?.name ??
+								(error
+									? t("unavailable")
+									: isInitialized
+										? tAccount("workspace")
+										: tc("loading"))}
 						</span>
 						{isSwitching || isLoading ? (
 							<Loader2 className="size-3.5 animate-spin text-sidebar-muted group-data-[collapsible=icon]:hidden" />
@@ -153,8 +162,8 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 										}
 										if (event.key.length === 1) event.stopPropagation();
 									}}
-									placeholder="Search workspaces…"
-									aria-label="Search workspaces"
+									placeholder={t("searchPlaceholder")}
+									aria-label={t("searchAria")}
 									className="min-w-0 flex-1 bg-transparent text-[12.5px] text-foreground outline-none placeholder:text-faint"
 								/>
 							</div>
@@ -166,7 +175,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 								className="mx-1 flex cursor-pointer select-none items-center gap-2 rounded-[7px] px-2.5 py-2 text-[12.5px] font-semibold text-destructive outline-none focus:bg-hover disabled:opacity-50 dark:focus:bg-white/5"
 							>
 								<RefreshCw className="size-3.5" />
-								Retry loading workspaces
+								{t("retry")}
 							</DropdownMenuPrimitive.Item>
 						)}
 						{(user?.isInstanceOwner ||
@@ -177,7 +186,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 								className="mx-1 flex cursor-pointer select-none items-center gap-2 rounded-[7px] px-2.5 py-2 text-[12.5px] font-semibold text-brand outline-none focus:bg-hover dark:text-panel-terminal dark:focus:bg-white/5"
 							>
 								<Plus className="size-3.5" />
-								Add workspace
+								{t("add")}
 							</DropdownMenuPrimitive.Item>
 						)}
 						<DropdownMenuPrimitive.Separator className="mx-2 my-1 h-px bg-hairline dark:bg-white/10" />
@@ -205,8 +214,8 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 									</DropdownMenuPrimitive.Item>
 									{workspace.role === "admin" && (
 										<DropdownMenuPrimitive.Item
-											aria-label={`Edit ${workspace.name}`}
-											title={`Edit ${workspace.name}`}
+											aria-label={t("edit", { name: workspace.name })}
+											title={t("edit", { name: workspace.name })}
 											onSelect={() => {
 												edit(workspace.id);
 											}}
@@ -219,7 +228,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
 							))}
 							{filtered.length === 0 && (
 								<p className="px-3 py-6 text-center text-[12px] text-meta dark:text-panel-dim">
-									No workspace found.
+									{t("empty")}
 								</p>
 							)}
 						</div>

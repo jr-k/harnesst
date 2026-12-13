@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Indlæser arbejdsområde",
+		"loading": "Indlæser arbejdsområde…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Godkendelses-URL’en er ugyldig.",
+		"missingSignIn": "Denne server mangler den separate loginside, som manuel OAuth kræver.",
+		"allowPopups": "Tillad pop op-vinduer for dette websted, og prøv igen.",
+		"clipboardEmpty": "Udklipsholderen er tom.",
+		"clipboardFailed": "Udklipsholderen kunne ikke læses. Indsæt i stedet hele adressen i feltet.",
+		"pasteAddress": "Indsæt hele adressen fra din browser.",
+		"finishFailed": "Forbindelsen kunne ikke fuldføres. Start godkendelsen igen, og prøv igen.",
+		"connected": "{name} er tilsluttet.",
+		"refreshFailed": "Tilsluttet, men denne side kunne ikke opdateres automatisk.",
+		"title": "Tilslut {name}",
+		"titleFallback": "Tilslut MCP-serveren",
+		"description": "Log først ind, start derefter godkendelsen, og indsæt omdirigeringsadressen.",
+		"stepsLabel": "Trin til OAuth-forbindelse",
+		"stepsTitle": "Trin til forbindelse",
+		"steps": {
+			"signIn": "Log ind på tjenesten",
+			"redirect": "Hent omdirigeringsadressen",
+			"callback": "Indsæt callback-adressen"
+		},
+		"signIn": {
+			"title": "Log ind på {name}",
+			"titleFallback": "Log ind på tjenesten",
+			"body": "Åbn tjenesten, og fuldfør først login. Dette trin starter ikke OAuth og omdirigerer dig ikke til 127.0.0.1.",
+			"open": "Åbn {name}",
+			"openFallback": "Åbn tjenesten"
+		},
+		"redirect": {
+			"title": "Hent omdirigeringsadressen",
+			"body": "Start nu godkendelsen. Tjenesten åbner igen og omdirigerer efter godkendelse browseren til 127.0.0.1.",
+			"note": "Browseren melder måske, at den ikke kan oprette forbindelse. Det er forventet. Hold siden åben, så du kan kopiere hele adressen.",
+			"button": "Hent omdirigeringsadresse"
+		},
+		"callback": {
+			"title": "Indsæt callback-adressen",
+			"body": "Kopiér hele 127.0.0.1-adressen fra browserens adresselinje, og indsæt den nedenfor.",
+			"paste": "Indsæt adresse fra udklipsholderen",
+			"label": "Callback-adresse",
+			"sensitive": "Callback-adressen er følsom og midlertidig. Del den ikke."
+		}
+	},
+	"onboarding": {
+		"title": "Tilpas din oplevelse",
+		"description": "{steps, select, two {To hurtige valg} other {Tre hurtige valg}}, så {appName} fungerer, som du foretrækker.",
+		"stepsLabel": "Trin til opsætning af præferencer",
+		"skip": "Spring over for nu",
+		"finish": "Afslut",
+		"saveFailed": "Din opsætning kunne ikke gemmes. Prøv igen.",
+		"webPush": {
+			"loading": "Kontrollerer notifikationsstatus…",
+			"unsupported": "Denne browser understøtter ikke Web Push-notifikationer.",
+			"notConfigured": "Browsernotifikationer er ikke konfigureret på denne installation.",
+			"denied": "Tilladelsen er blokeret. Tillad først notifikationer i dine browserindstillinger.",
+			"disabled": "Få en systemnotifikation, når en agent er færdig, også i baggrunden.",
+			"enabled": "Systemnotifikationer er aktiveret i denne browser.",
+			"error": "Notifikationsstatus kunne ikke kontrolleres."
+		},
+		"notifications": {
+			"title": "Browsernotifikationer",
+			"description": "Lad {appName} give dig besked, når et svar er klar, også når du arbejder i en anden fane eller app.",
+			"settingTitle": "Giv mig besked, når en agent er færdig",
+			"settingDescription": "Denne tilladelse hører til denne browser og kan ændres senere."
+		},
+		"sound": {
+			"title": "Svarlyd",
+			"description": "Brug en kort lyd som et diskret signal om, at det aktuelle svar er færdigt.",
+			"settingTitle": "Afspil en lyd, når et svar er klar",
+			"settingDescription": "Nyttigt, når et langvarigt svar er åbent i baggrunden."
+		},
+		"links": {
+			"title": "Eksterne links",
+			"description": "Vælg, om assistentens links skal kræve en sikkerhedsbekræftelse, før du forlader appen.",
+			"settingTitle": "Bekræft, før eksterne links åbnes",
+			"settingDescription": "Ctrl/Cmd+klik kan stadig åbne et link direkte i en ny fane."
+		}
+	}
+}

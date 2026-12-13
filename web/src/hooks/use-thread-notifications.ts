@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
+import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useUserStore } from "@/stores/user-store";
@@ -50,7 +51,7 @@ export function useThreadNotifications(thread: Thread | null): ThreadNotificatio
 						toast.error(
 							getApiErrorMessage(
 								error,
-								"This browser could not be subscribed to notifications.",
+								getTranslator("hooks")("notifications.subscribeFailed"),
 							),
 						);
 					});
@@ -67,7 +68,10 @@ export function useThreadNotifications(thread: Thread | null): ThreadNotificatio
 			} catch (error) {
 				setOverride({ threadId, enabled: previous });
 				toast.error(
-					getApiErrorMessage(error, "Notifications could not be updated."),
+					getApiErrorMessage(
+						error,
+						getTranslator("hooks")("notifications.updateFailed"),
+					),
 				);
 			} finally {
 				setSaving(false);

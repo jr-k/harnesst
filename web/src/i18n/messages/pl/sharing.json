@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Nie udało się zapisać widoczności projektu.",
+		"saving": "Zapisywanie widoczności projektu"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"trigger": "Wyzwalacz",
+			"mcpServer": "Serwer MCP",
+			"skill": "Umiejętność"
+		},
+		"roles": {
+			"target": "Żądana",
+			"required": "Wymagana",
+			"suggested": "Sugerowana"
+		},
+		"cannotManage": "Nie możesz samodzielnie tego zmienić.",
+		"applyFailed": "Nie udało się zastosować zmian dostępu.",
+		"title": "Przejrzyj zmiany dostępu",
+		"description": "Zmiana tego, kto ma dostęp do <strong>{name}</strong>, wpływa na powiązane zasoby.",
+		"descriptionWithSummary": "Zmiana tego, kto ma dostęp do <strong>{name}</strong>, wpływa na powiązane zasoby: {summary}.",
+		"descriptionFallback": "Ta zmiana wpływa na powiązane zasoby.",
+		"summaryBoth": "{required, plural, one {# wymagana zmiana} few {# wymagane zmiany} many {# wymaganych zmian} other {# wymaganej zmiany}} i {suggested, plural, one {# sugestia} few {# sugestie} many {# sugestii} other {# sugestii}}",
+		"summaryRequired": "{required, plural, one {# wymagana zmiana} few {# wymagane zmiany} many {# wymaganych zmian} other {# wymaganej zmiany}}",
+		"summarySuggested": "{suggested, plural, one {# sugestia} few {# sugestie} many {# sugestii} other {# sugestii}}",
+		"blocked": "Tej zmiany nie można jeszcze zastosować.",
+		"optionalHint": "Sugestie są opcjonalne: możesz zmienić tylko {name}, a resztę udostępnić później.",
+		"optionalHintFallback": "Sugestie są opcjonalne: możesz zmienić tylko żądany zasób, a resztę udostępnić później.",
+		"onlyThis": "{kind, select, agent {Tylko ten agent} project {Tylko ten projekt} trigger {Tylko ten wyzwalacz} mcpServer {Tylko ten serwer MCP} other {Tylko ta umiejętność}}",
+		"skipSuggestions": "Pomiń sugestie",
+		"applying": "Stosowanie…",
+		"apply": "Zastosuj {count, plural, one {# zmianę} few {# zmiany} many {# zmian} other {# zmiany}}"
+	}
+}

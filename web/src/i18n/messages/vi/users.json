@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Quản trị viên} editor {Biên tập viên} member {Thành viên} other {{role}}}",
+		"owner": "Chủ sở hữu"
+	},
+	"roleFilters": {
+		"all": "Tất cả",
+		"admin": "Quản trị viên",
+		"editor": "Biên tập viên",
+		"member": "Thành viên"
+	},
+	"deleteTeam": {
+		"title": "Xóa “{name}”?",
+		"descriptionWithMembers": "{count, plural, other {# thành viên sẽ bị gỡ khỏi nhóm}} và các liên kết tác tử của nhóm sẽ bị xóa.",
+		"description": "Các liên kết tác tử của nhóm sẽ bị xóa. Không thể hoàn tác thao tác này.",
+		"confirm": "Xóa nhóm"
+	},
+	"removeUser": {
+		"title": "Xóa {name}?",
+		"titleFallback": "Xóa người dùng này?",
+		"description": "Họ sẽ mất quyền truy cập không gian làm việc này và các tài nguyên được chia sẻ trong đó.",
+		"confirm": "Xóa người dùng",
+		"ariaLabel": "Xóa {name}"
+	},
+	"disconnectMcp": {
+		"title": "Ngắt kết nối các tài khoản MCP của {name}?",
+		"titleFallback": "Ngắt kết nối các tài khoản MCP của người dùng này?",
+		"description": "Các tài khoản cá nhân của họ trên mọi máy chủ MCP của không gian làm việc này sẽ bị ngắt kết nối, và họ sẽ cần kết nối lại trước khi sử dụng. Thông tin xác thực dùng chung và những người dùng khác không bị ảnh hưởng.",
+		"confirm": "Ngắt kết nối tài khoản",
+		"menuItem": "Ngắt kết nối tài khoản MCP",
+		"summaryTitle": "Tài khoản MCP của {name}",
+		"summaryTitleFallback": "Tài khoản MCP của người dùng"
+	},
+	"supervise": {
+		"title": "Giám sát với tư cách {name}?",
+		"titleFallback": "Giám sát với tư cách người dùng này?",
+		"description": "Bạn sẽ hành động với quyền của người dùng này trong {workspace}. Một biểu ngữ màu cam sẽ hiển thị cho tới khi bạn thoát chế độ giám sát.",
+		"confirm": "Bắt đầu giám sát",
+		"inWorkspace": "Giám sát trong {workspace}",
+		"asUser": "Giám sát với tư cách người dùng"
+	},
+	"noAccess": "Không có quyền truy cập",
+	"permissions": {
+		"allowCreateWorkspaces": "Cho phép {name} tạo không gian làm việc",
+		"allowDeleteConversations": "Cho phép {name} xóa cuộc trò chuyện",
+		"allowed": "Được phép"
+	},
+	"userFallback": "người dùng",
+	"userFallbackTitle": "Người dùng",
+	"teams": {
+		"noTeam": "Không có nhóm",
+		"newTeam": "Nhóm mới",
+		"empty": "Chưa có nhóm nào. Hãy tạo một nhóm để gom các thành viên.",
+		"noMatch": "Không có nhóm nào khớp với tìm kiếm này.",
+		"changeColorOf": "Đổi màu của {name}",
+		"changeColor": "Đổi màu",
+		"viewMembers": "Xem thành viên",
+		"memberCount": "<mono>{count}</mono> {count, plural, other {thành viên}}",
+		"agents": "Tác tử",
+		"deleteNamed": "Xóa {name}",
+		"editNameAndColor": "Sửa tên và màu"
+	},
+	"lastPrompt": {
+		"justNow": "Vừa xong",
+		"never": "Chưa bao giờ",
+		"running": "Lời nhắc đang chạy"
+	},
+	"actionsFor": "Thao tác cho {name}",
+	"unnamed": "Chưa đặt tên",
+	"you": "Bạn",
+	"columns": {
+		"email": "Email",
+		"lastPrompt": "Lời nhắc gần nhất",
+		"thisMonth": "Tháng này",
+		"workspaces": "Không gian làm việc",
+		"role": "Vai trò",
+		"createWorkspaces": "Tạo không gian làm việc",
+		"deleteConversations": "Xóa cuộc trò chuyện",
+		"team": "Nhóm"
+	},
+	"viewWorkspaces": "Xem không gian làm việc của {name}",
+	"page": {
+		"title": "Người dùng",
+		"introOwner": "Giám sát người dùng trên toàn phiên bản và xem lại quyền truy cập không gian làm việc của họ.",
+		"intro": "Quản lý ai có trong không gian làm việc của bạn và họ có thể làm gì.",
+		"searchTeams": "Tìm nhóm…",
+		"searchUsers": "Tìm người dùng…",
+		"inviteUser": "Mời người dùng"
+	},
+	"workspacesDialog": {
+		"title": "Không gian làm việc của {name}",
+		"count": "{count, plural, other {# không gian làm việc}}"
+	},
+	"forbidden": {
+		"title": "Không đủ quyền",
+		"message": "Bạn không được phép thực hiện thao tác này."
+	},
+	"tabs": {
+		"users": "Người dùng",
+		"teams": "Nhóm"
+	},
+	"teamFilter": {
+		"active": "Bộ lọc nhóm: {name}",
+		"label": "Lọc theo nhóm",
+		"all": "Tất cả nhóm",
+		"clear": "Xóa bộ lọc {name}",
+		"clearFallback": "Xóa bộ lọc nhóm"
+	},
+	"empty": {
+		"filtered": "Không có người dùng nào khớp với bộ lọc của bạn.",
+		"instance": "Không có người dùng nào trong phiên bản này.",
+		"workspace": "Không có thành viên nào trong không gian làm việc này."
+	},
+	"itemLabel": "{count, plural, other {người dùng}}",
+	"invites": {
+		"title": "Lời mời đang chờ",
+		"invitedBy": "Được mời {time}, bởi {name}",
+		"roleInvite": "{role, select, admin {Lời mời quản trị viên} editor {Lời mời biên tập viên} member {Lời mời thành viên} other {Lời mời {role}}}",
+		"copied": "Đã sao chép!",
+		"copyLink": "Sao chép liên kết",
+		"revoke": "Thu hồi"
+	},
+	"teamDialog": {
+		"editTitle": "Sửa nhóm",
+		"newTitle": "Nhóm mới",
+		"description": "Gom các thành viên để họ dùng chung một tập tác tử",
+		"namePlaceholder": "ví dụ: Marketing",
+		"color": "Màu",
+		"colorOption": "Màu {color}",
+		"customColor": "Màu tùy chỉnh",
+		"customTeamColor": "Màu nhóm tùy chỉnh",
+		"hexColor": "Màu hex",
+		"create": "Tạo nhóm"
+	},
+	"inviteDialog": {
+		"title": "Mời một thành viên",
+		"description": "Mời ai đó vào một không gian làm việc và tùy chọn gán nhóm.",
+		"shareLink": "Chia sẻ liên kết này với <strong>{email}</strong> để mời họ vào không gian làm việc.",
+		"inviteLink": "Liên kết mời",
+		"copied": "Đã sao chép!",
+		"email": "Email",
+		"emailPlaceholder": "dongnghiep@example.com",
+		"workspace": "Không gian làm việc",
+		"role": "Vai trò",
+		"team": "Nhóm <optional>(Tùy chọn)</optional>",
+		"noTeam": "Không có nhóm",
+		"create": "Tạo lời mời"
+	},
+	"teamAgents": {
+		"title": "Tác tử của {team}",
+		"titleFallback": "Tác tử của nhóm này",
+		"description": "Thành viên của nhóm này có thể dùng các tác tử bạn chọn.",
+		"toastAddedAndRemoved": "{team}: đã thêm {added, plural, other {# tác tử}}, đã gỡ {removed}.",
+		"toastAdded": "Đã thêm {count, plural, other {# tác tử}} vào {team}.",
+		"toastRemoved": "Đã gỡ {count, plural, other {# tác tử}} khỏi {team}.",
+		"narrowed": "{count, plural, other {{names} hiện hiển thị với toàn bộ không gian làm việc. Sau khi thêm, chỉ thành viên của {team} mới thấy.}}",
+		"orphaned": "{count, plural, other {{names} không thuộc nhóm nào khác. Tiếp theo ai sẽ được thấy?}}",
+		"fallbacks": {
+			"personal": "Cá nhân",
+			"personalHint": "Chỉ chủ sở hữu",
+			"workspace": "Không gian làm việc",
+			"workspaceHint": "Mọi thành viên"
+		}
+	}
+}

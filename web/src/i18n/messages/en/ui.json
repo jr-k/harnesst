@@ -1,0 +1,157 @@
+{
+	"loading": "Loading",
+	"working": "Working…",
+	"searchPlaceholder": "Search…",
+	"alert": {
+		"dismiss": "Dismiss"
+	},
+	"agentIcon": {
+		"failed": "The icon could not be generated.",
+		"downloadJpg": "Download JPG",
+		"downloadPng": "Download PNG",
+		"title": "{name} icon",
+		"fallbackName": "Agent",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Selected item",
+		"searchLabel": "Search {label}",
+		"searching": "Searching…",
+		"failed": "Search could not be loaded.",
+		"noResults": "No results found."
+	},
+	"bulk": {
+		"selectAllCount": "Select all {count, plural, one {# item} other {# items}}",
+		"selectAll": "Select all",
+		"unselectAll": "Unselect all",
+		"selectedCount": "{count} selected"
+	},
+	"bulkConfirm": {
+		"actionFailed": "The action could not be completed.",
+		"protected": "{count, plural, one {# selected item is protected and will be left untouched.} other {# selected items are protected and will be left untouched.}}",
+		"acknowledge": "Confirm destructive bulk action",
+		"failures": "{count, plural, one {# item could not be processed.} other {# items could not be processed.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Something went wrong. Please try again."
+	},
+	"colors": {
+		"color": "Color {color}",
+		"custom": "Custom color"
+	},
+	"folderColor": {
+		"title": "Folder color",
+		"custom": "Custom folder color",
+		"default": "Default color"
+	},
+	"dataTable": {
+		"empty": "No results.",
+		"sortBy": "Sort by {label}",
+		"sortedAscending": "{label}, sorted ascending",
+		"sortedDescending": "{label}, sorted descending",
+		"previousPage": "Previous page",
+		"nextPage": "Next page",
+		"page": "Page {page}",
+		"range": "<mono>{start}–{end}</mono> of <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> of <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "More actions"
+	},
+	"emojiPicker": {
+		"search": "Search",
+		"clear": "Clear",
+		"categories": {
+			"suggested": "Frequently used",
+			"custom": "Custom emojis",
+			"smileysPeople": "Smileys & people",
+			"animalsNature": "Animals & nature",
+			"foodDrink": "Food & drink",
+			"travelPlaces": "Travel & places",
+			"activities": "Activities",
+			"objects": "Objects",
+			"symbols": "Symbols",
+			"flags": "Flags"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Default",
+		"collapseAll": "Collapse all",
+		"expandAll": "Expand all"
+	},
+	"groupPicker": {
+		"label": "Group",
+		"optional": "(Optional)",
+		"placeholder": "Group name",
+		"clear": "Clear group",
+		"search": "Search or create group…",
+		"create": "Create “{name}”",
+		"empty": "Type a group name"
+	},
+	"imageUpload": {
+		"label": "Image",
+		"hint": "JPEG, PNG or WebP, cropped to 512×512",
+		"replace": "Replace"
+	},
+	"calendar": {
+		"previousMonth": "Previous month",
+		"nextMonth": "Next month"
+	},
+	"searchSelect": {
+		"noMatch": "No matching filter"
+	},
+	"select": {
+		"noOptions": "No options"
+	},
+	"sidebar": {
+		"title": "Sidebar",
+		"description": "Displays the mobile sidebar.",
+		"resize": "Resize sidebar",
+		"close": "Close sidebar",
+		"toggle": "Toggle sidebar"
+	},
+	"threadSource": {
+		"web": "In-app",
+		"api": "External",
+		"trigger": "Trigger",
+		"initiatedFrom": "Thread initiated from {source}"
+	},
+	"threadBadge": {
+		"new": "New",
+		"awaitingApproval": "Waiting for your approval"
+	},
+	"toolState": {
+		"alwaysAllow": "Always allow",
+		"needsApproval": "Needs approval",
+		"disabled": "Disabled"
+	},
+	"viewToggle": {
+		"table": "Table view",
+		"cards": "Card view"
+	},
+	"visibility": {
+		"label": "Visibility",
+		"personal": "Personal",
+		"workspace": "Workspace",
+		"teams": "Teams",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Visible to teams",
+		"selectedTeam": "Selected team",
+		"searchTeams": "Search teams…",
+		"noTeams": "No teams found",
+		"selectAtLeastOneTeam": "Select at least one team.",
+		"picker": {
+			"personal": "Only you and workspace admins",
+			"workspace": "Every workspace member",
+			"teams": "Members of selected teams"
+		},
+		"filter": {
+			"all": "All",
+			"allDescription": "Every visibility",
+			"personal": "Only owners and workspace admins",
+			"workspace": "Visible to every workspace member",
+			"teams": "Visible to selected teams"
+		}
+	}
+}
