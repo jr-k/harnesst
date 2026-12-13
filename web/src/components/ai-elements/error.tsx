@@ -3,6 +3,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { AlertTriangle, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ErrorProps {
 	children: React.ReactNode;
@@ -11,6 +12,7 @@ interface ErrorProps {
 }
 
 const Error = ({ children, className, onDismiss }: ErrorProps) => {
+	const t = useTranslations("aiElements.error");
 	return (
 		<div
 			className={cn(
@@ -26,7 +28,7 @@ const Error = ({ children, className, onDismiss }: ErrorProps) => {
 				<button
 					onClick={onDismiss}
 					className="flex-shrink-0 text-destructive/60 hover:text-destructive transition-colors"
-					aria-label="Dismiss error"
+					aria-label={t("dismiss")}
 				>
 					<X className="h-4 w-4" />
 				</button>

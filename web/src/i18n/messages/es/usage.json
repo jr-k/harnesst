@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Semana del {date}",
+		"range": "Del {start} al {end}"
+	},
+	"channels": {
+		"web": "Chat web",
+		"schedule": "Disparadores programados",
+		"webhook": "Disparadores webhook",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Disparadores eliminados"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "Últimos 7 días",
+			"last30Days": "Últimos 30 días",
+			"last90Days": "Últimos 90 días",
+			"thisMonth": "Este mes",
+			"lastMonth": "Mes pasado",
+			"thisYear": "Este año",
+			"allTime": "Todo el periodo"
+		},
+		"summary": "{range} / {count, plural, one {# día} other {# días}}",
+		"pickEnd": "Elige una fecha de fin",
+		"pickStart": "Elige una fecha de inicio"
+	},
+	"granularity": {
+		"day": "Diario",
+		"week": "Semanal",
+		"month": "Mensual"
+	},
+	"chart": {
+		"average": "Media {value}",
+		"inProgress": "En curso",
+		"timesAverage": "{ratio, number}x la media",
+		"shareOfAverage": "{share, number, percent} de la media"
+	},
+	"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# llamada al modelo} other {# llamadas al modelo}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Canales} agent {Agentes} project {Proyectos} trigger {Disparadores} user {Usuarios} model {Modelos} vendor {Proveedores} workspace {Espacios de trabajo} mcp {Servidores MCP} skill {Habilidades} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Canal} agent {Agente} project {Proyecto} trigger {Disparador} user {Usuario} model {Modelo} vendor {Proveedor} workspace {Espacio de trabajo} mcp {Servidor MCP} skill {Habilidad} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "En qué se va el gasto",
+		"byToolHint": "El coste de cada llamada al modelo se reparte a partes iguales entre las herramientas que llamó.",
+		"selectHint": "Selecciona una fila para centrar toda la página en ella.",
+		"rankedHint": "Ordenado por coste en el periodo seleccionado.",
+		"emptyTriggers": "Ningún disparador usó un modelo en este periodo.",
+		"empty": "Nada que desglosar en este periodo.",
+		"columns": {
+			"share": "Parte del gasto",
+			"tokens": "Tokens",
+			"toolCalls": "Llamadas a herramientas",
+			"modelCalls": "Llamadas al modelo",
+			"calls": "Llamadas",
+			"cost": "Coste",
+			"change": "Variación"
+		},
+		"notPriced": "Sin precio",
+		"new": "Nuevo",
+		"showFewer": "Mostrar menos",
+		"showAll": "Mostrar todo ({count})"
+	},
+	"rising": {
+		"title": "Mayores aumentos",
+		"comparedWith": "Comparado con {days, plural, one {el día anterior} other {los # días anteriores}}.",
+		"empty": "Ningún agente, disparador, proyecto o usuario destaca frente al periodo anterior.",
+		"detail": "{dimension, select, agent {Agente} trigger {Disparador} project {Proyecto} user {Usuario} other {{dimension}}} / de {previous} a {current}"
+	},
+	"filter": {
+		"button": "Filtrar",
+		"searchLabel": "Buscar proyectos, proveedores, modelos, usuarios, agentes y disparadores",
+		"searchPlaceholder": "Proyecto, proveedor, modelo, usuario…",
+		"searching": "Buscando…",
+		"failed": "No se pudo cargar la búsqueda.",
+		"noMatch": "Nada con uso coincide.",
+		"noUsage": "Aún no hay uso registrado."
+	},
+	"kpis": {
+		"spend": "Gasto",
+		"previousSpend": "<money></money> en {days, plural, one {el día anterior} other {los # días anteriores}}",
+		"perDay": "{amount} al día de media",
+		"tokens": "Tokens",
+		"modelCalls": "Llamadas al modelo",
+		"perCall": "{amount} y {tokens} tokens por llamada",
+		"unpricedCalls": "{count, plural, one {# llamada a un modelo sin precio} other {# llamadas a modelos sin precio}}",
+		"noCalls": "No hay llamadas al modelo en este periodo",
+		"dailyAverage": "Media diaria",
+		"setBudget": "Definir un presupuesto mensual",
+		"overDays": "En {count, plural, one {# día} other {# días}}",
+		"monthlyBudget": "Presupuesto mensual",
+		"overBudget": "Presupuesto superado",
+		"onTrackToExceed": "En camino de superarlo",
+		"onTrack": "Dentro de lo previsto",
+		"ofBudget": "de {amount}",
+		"used": "{percent} usado",
+		"projected": "Previsión: {amount}"
+	},
+	"settings": {
+		"loadFailed": "No se pudo cargar la configuración de uso.",
+		"saved": "Configuración de uso guardada",
+		"saveFailed": "No se pudo guardar la configuración de uso.",
+		"title": "Configuración de uso",
+		"description": "Los precios de los modelos están en dólares estadounidenses. Los costes se muestran en la moneda del espacio de trabajo con el tipo de cambio de abajo y se comparan con el presupuesto mensual.",
+		"currency": "Moneda",
+		"rate": "1 USD en {currency}",
+		"budget": "Presupuesto mensual ({currency})",
+		"noBudget": "Sin presupuesto",
+		"budgetHint": "La página de uso te avisa cuando este mes va camino de superarlo. Déjalo vacío para no fijar presupuesto."
+	},
+	"scopes": {
+		"personal": "Mi uso",
+		"workspace": "Espacio de trabajo",
+		"instance": "Todos los espacios de trabajo"
+	},
+	"page": {
+		"loadFailed": "No se pudo cargar el uso.",
+		"title": "Uso",
+		"introPersonal": "Tokens y coste estimado de tus llamadas al modelo, desde chats, disparadores e integraciones.",
+		"intro": "Tokens y coste estimado de cada llamada al modelo, por canal, agente, proyecto y disparador. Detecta lo que de verdad consume y mantén el presupuesto bajo control.",
+		"currencyAndBudget": "Moneda y presupuesto",
+		"scope": "Ámbito",
+		"interval": "Intervalo",
+		"clearAll": "Borrar todo",
+		"backfilling": "Importando el uso de conversaciones anteriores. Los totales previos al inicio del seguimiento aún pueden aumentar.",
+		"spendOverTime": "Gasto a lo largo del tiempo",
+		"tokensOverTime": "Tokens a lo largo del tiempo",
+		"chartMetric": "Métrica del gráfico",
+		"metricCost": "Coste",
+		"metricTokens": "Tokens",
+		"emptyTitle": "No hay llamadas al modelo en este periodo",
+		"emptyDescription": "El uso aparece aquí en cuanto un agente responde en un chat, se ejecuta un disparador o alguien le habla desde Slack.",
+		"footnote": {
+			"costs": "Los costes son estimaciones basadas en los precios de los modelos del catálogo.",
+			"costsConverted": "Los costes son estimaciones basadas en los precios de los modelos del catálogo, convertidas a 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Las llamadas a modelos sin precio en el catálogo cuentan sus tokens, pero no su coste.",
+			"trackingStarted": "El uso se registra en directo desde el {date}; el uso anterior se reconstruyó a partir del historial de conversaciones."
+		},
+		"unknownFilter": "{dimension, select, agent {Agente desconocido} project {Proyecto desconocido} trigger {Disparador desconocido} user {Usuario desconocido} channel {Canal desconocido} model {Modelo desconocido} vendor {Proveedor desconocido} other {Desconocido}}",
+		"activeFilter": "{dimension, select, agent {Agente} project {Proyecto} trigger {Disparador} user {Usuario} channel {Canal} model {Modelo} vendor {Proveedor} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Quitar el filtro de agente} project {Quitar el filtro de proyecto} trigger {Quitar el filtro de disparador} user {Quitar el filtro de usuario} channel {Quitar el filtro de canal} model {Quitar el filtro de modelo} vendor {Quitar el filtro de proveedor} other {Quitar el filtro}}",
+		"chartHintCost": "{granularity, select, day {Totales diarios.} week {Totales semanales.} other {Totales mensuales.}} Las barras se dividen por canal; los puntos marcan los periodos por encima del doble de la media.",
+		"chartHintTokens": "{granularity, select, day {Totales diarios.} week {Totales semanales.} other {Totales mensuales.}} Los puntos marcan los periodos por encima del doble de la media."
+	},
+	"topSpenders": {
+		"title": "Mayores consumidores",
+		"description": "Agentes, disparadores y proyectos con mayor gasto.",
+		"empty": "Aún no hay gasto registrado.",
+		"detail": "{dimension, select, agent {Agente} trigger {Disparador} project {Proyecto} other {{dimension}}} / {share} del gasto"
+	},
+	"badge": {
+		"atLeast": "Como mínimo: algunas llamadas usaron un modelo sin precio en el catálogo",
+		"tokenSegments": {
+			"input": "Entrada",
+			"cacheRead": "En caché",
+			"cacheCreation": "Escritura en caché",
+			"output": "Salida"
+		},
+		"splitPeriods": {
+			"month": "Mes",
+			"year": "Año",
+			"allTime": "Total"
+		},
+		"spendByVendor": "Gasto por proveedor",
+		"model": "Modelo",
+		"noCalls": "No hay llamadas al modelo en este periodo.",
+		"topModels": "Los {shown} principales de {count} modelos",
+		"byModel": "Por modelo",
+		"lastMonth": "Mes pasado",
+		"thisYear": "Este año",
+		"allTime": "Todo el periodo",
+		"yourUsage": "Tu uso",
+		"workspace": "Espacio de trabajo",
+		"thisMonth": "Este mes",
+		"tokensAndCalls": "{tokens} tokens / {calls, plural, one {# llamada al modelo} other {# llamadas al modelo}}",
+		"onPace": "Al ritmo actual, {amount} este mes",
+		"tokens": "{tokens} tokens",
+		"unpriced": "Llamadas a un modelo sin precio en el catálogo: {unpriced} de {count, number}. Sus tokens se cuentan, pero no su coste.",
+		"viewOverTime": "Ver el uso a lo largo del tiempo",
+		"noUsage": "Aún sin uso",
+		"perMonthShort": "/mes",
+		"thisMonthSuffix": "este mes",
+		"ariaLabel": "{title}: uso y coste"
+	}
+}

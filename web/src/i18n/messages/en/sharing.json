@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "The project visibility could not be saved.",
+		"saving": "Saving project visibility"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Project",
+			"trigger": "Trigger",
+			"mcpServer": "MCP server",
+			"skill": "Skill"
+		},
+		"roles": {
+			"target": "Requested",
+			"required": "Required",
+			"suggested": "Suggested"
+		},
+		"cannotManage": "You cannot change this one yourself.",
+		"applyFailed": "The access changes could not be applied.",
+		"title": "Review access changes",
+		"description": "Changing who can access <strong>{name}</strong> affects the resources it is linked to.",
+		"descriptionWithSummary": "Changing who can access <strong>{name}</strong> affects the resources it is linked to: {summary}.",
+		"descriptionFallback": "This change affects linked resources.",
+		"summaryBoth": "{required, plural, one {# required change} other {# required changes}} and {suggested, plural, one {# suggestion} other {# suggestions}}",
+		"summaryRequired": "{required, plural, one {# required change} other {# required changes}}",
+		"summarySuggested": "{suggested, plural, one {# suggestion} other {# suggestions}}",
+		"blocked": "This change cannot be applied yet.",
+		"optionalHint": "The suggestions are optional: you can change only {name} and share the rest later.",
+		"optionalHintFallback": "The suggestions are optional: you can change only the requested resource and share the rest later.",
+		"onlyThis": "{kind, select, agent {Only this agent} project {Only this project} trigger {Only this trigger} mcpServer {Only this MCP server} other {Only this skill}}",
+		"skipSuggestions": "Skip suggestions",
+		"applying": "Applying…",
+		"apply": "Apply {count, plural, one {# change} other {# changes}}"
+	}
+}

@@ -9,20 +9,36 @@ import {
 } from "lucide-react";
 import { isDesktop } from "@/lib/desktop";
 
+export type NavTitleKey =
+	| "agents"
+	| "triggers"
+	| "mcpServers"
+	| "skills"
+	| "usage"
+	| "users";
+
 export interface NavItem {
-	title: string;
+	/** Message key in `layout.nav`. */
+	titleKey: NavTitleKey;
 	href: string;
 	icon: LucideIcon;
 	match?: "prefix";
 }
 
 export const navItems: NavItem[] = [
-	{ title: "Agents", href: "/agents", icon: Bot },
-	{ title: "Triggers", href: "/triggers", icon: AlarmClock, match: "prefix" },
-	{ title: "MCP servers", href: "/mcp-servers", icon: Server, match: "prefix" },
-	{ title: "Skills", href: "/skills", icon: ScrollText, match: "prefix" },
-	{ title: "Usage", href: "/usage", icon: ChartColumn },
-	...(isDesktop ? [] : [{ title: "Users", href: "/users", icon: Users }]),
+	{ titleKey: "agents", href: "/agents", icon: Bot },
+	{ titleKey: "triggers", href: "/triggers", icon: AlarmClock, match: "prefix" },
+	{
+		titleKey: "mcpServers",
+		href: "/mcp-servers",
+		icon: Server,
+		match: "prefix",
+	},
+	{ titleKey: "skills", href: "/skills", icon: ScrollText, match: "prefix" },
+	{ titleKey: "usage", href: "/usage", icon: ChartColumn },
+	...(isDesktop
+		? []
+		: [{ titleKey: "users" as const, href: "/users", icon: Users }]),
 ];
 
 export const CHAT_ROUTE = /^\/agents\/[^/]+\/chat(\/|$)/;
@@ -48,23 +64,26 @@ export function chatRouteAgentId(pathname: string): string | null {
 	return match ? decodeURIComponent(match[1]) : null;
 }
 
-const PAGE_TITLES: [RegExp, string][] = [
-	[/^\/agents\/new$/, "New agent"],
-	[/^\/agents\/[^/]+\/threads$/, "Agent threads"],
-	[/^\/agents\/[^/]+$/, "Agent"],
-	[/^\/agents$/, "Agents"],
-	[/^\/triggers\/new$/, "New trigger"],
-	[/^\/triggers/, "Triggers"],
-	[/^\/mcp-servers\/add/, "Add MCP server"],
-	[/^\/mcp-servers/, "MCP servers"],
-	[/^\/skills/, "Skills"],
-	[/^\/usage/, "Usage"],
-	[/^\/users/, "Users"],
-	[/^\/projects/, "Projects"],
-	[/^\/notifications/, "Notifications"],
-	[/^\/settings/, "Settings"],
-];
+const PAGE_TITLES = [
+	[/^\/agents\/new$/, "newAgent"],
+	[/^\/agents\/[^/]+\/threads$/, "agentThreads"],
+	[/^\/agents\/[^/]+$/, "agent"],
+	[/^\/agents$/, "agents"],
+	[/^\/triggers\/new$/, "newTrigger"],
+	[/^\/triggers/, "triggers"],
+	[/^\/mcp-servers\/add/, "addMcpServer"],
+	[/^\/mcp-servers/, "mcpServers"],
+	[/^\/skills/, "skills"],
+	[/^\/usage/, "usage"],
+	[/^\/users/, "users"],
+	[/^\/projects/, "projects"],
+	[/^\/notifications/, "notifications"],
+	[/^\/settings/, "settings"],
+] as const;
 
-export function pageTitle(pathname: string): string | null {
+export type PageTitleKey = (typeof PAGE_TITLES)[number][1];
+
+/** Message key in `layout.pageTitles`. */
+export function pageTitle(pathname: string): PageTitleKey | null {
 	return PAGE_TITLES.find(([pattern]) => pattern.test(pathname))?.[1] ?? null;
 }

@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Projektets synlighed kunne ikke gemmes.",
+		"saving": "Gemmer projektets synlighed"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"trigger": "Trigger",
+			"mcpServer": "MCP-server",
+			"skill": "Færdighed"
+		},
+		"roles": {
+			"target": "Anmodet",
+			"required": "Påkrævet",
+			"suggested": "Foreslået"
+		},
+		"cannotManage": "Du kan ikke selv ændre denne.",
+		"applyFailed": "Adgangsændringerne kunne ikke anvendes.",
+		"title": "Gennemgå adgangsændringer",
+		"description": "En ændring af, hvem der har adgang til <strong>{name}</strong>, påvirker de ressourcer, den er knyttet til.",
+		"descriptionWithSummary": "En ændring af, hvem der har adgang til <strong>{name}</strong>, påvirker de ressourcer, den er knyttet til: {summary}.",
+		"descriptionFallback": "Denne ændring påvirker tilknyttede ressourcer.",
+		"summaryBoth": "{required, plural, one {# påkrævet ændring} other {# påkrævede ændringer}} og {suggested, plural, one {# forslag} other {# forslag}}",
+		"summaryRequired": "{required, plural, one {# påkrævet ændring} other {# påkrævede ændringer}}",
+		"summarySuggested": "{suggested, plural, one {# forslag} other {# forslag}}",
+		"blocked": "Denne ændring kan ikke anvendes endnu.",
+		"optionalHint": "Forslagene er valgfrie: du kan nøjes med at ændre {name} og dele resten senere.",
+		"optionalHintFallback": "Forslagene er valgfrie: du kan nøjes med at ændre den anmodede ressource og dele resten senere.",
+		"onlyThis": "{kind, select, agent {Kun denne agent} project {Kun dette projekt} trigger {Kun denne trigger} mcpServer {Kun denne MCP-server} other {Kun denne færdighed}}",
+		"skipSuggestions": "Spring forslag over",
+		"applying": "Anvender…",
+		"apply": "Anvend {count, plural, one {# ændring} other {# ændringer}}"
+	}
+}

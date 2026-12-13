@@ -1,0 +1,61 @@
+{
+	"agents": "Agenter",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} other {# agenter}}",
+	"effort": {
+		"label": "Resonemangsnivå",
+		"default": "Standard ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Används av"
+	},
+	"agentPicker": {
+		"title": "Välj en agent",
+		"description": "Körningar utförs med den här agentens verktyg",
+		"search": "Sök efter en agent...",
+		"empty": "Inga agenter hittades."
+	},
+	"multiPicker": {
+		"placeholder": "Välj agenter",
+		"search": "Sök agenter",
+		"empty": "Inga agenter hittades",
+		"selected": "{count} valda",
+		"selectMatches": "Välj träffar",
+		"selectAll": "Välj alla"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "De agenter du väljer kan använda verktygen i {name}. Du kan ändra det senare från varje agent.",
+		"descriptionSkill": "De agenter du väljer kan följa {name}. Du kan ändra det senare från varje agent.",
+		"addFailed": "Den kunde inte läggas till.",
+		"added": "{name} har lagts till i {count, plural, one {# agent} other {# agenter}}.",
+		"title": "Vill du lägga till {name} i agenter?",
+		"notAdded": "Inte tillagd i {count, plural, one {# agent} other {# agenter}}:",
+		"notNow": "Inte nu",
+		"adding": "Lägger till…",
+		"submit": "Lägg till i agenter",
+		"submitCount": "Lägg till i {count, plural, one {# agent} other {# agenter}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "De agenter du väljer kan använda verktygen i {name}.",
+		"descriptionSkill": "De agenter du väljer kan följa {name}.",
+		"updateFailed": "Den kunde inte uppdateras.",
+		"lockedNote": "Används även av {count, plural, one {# agent} other {# agenter}} som du inte kan konfigurera.",
+		"notUpdated": "Inte uppdaterad på {count, plural, one {# agent} other {# agenter}}:",
+		"changedAdded": "{name} har lagts till i {added, plural, one {# agent} other {# agenter}}.",
+		"changedRemoved": "{name} har tagits bort från {removed, plural, one {# agent} other {# agenter}}.",
+		"changedBoth": "{name} har lagts till i {added, plural, one {# agent} other {# agenter}} och tagits bort från {removed, plural, one {# agent} other {# agenter}}.",
+		"add": "Lägg till i agenter",
+		"manage": "Hantera agenter",
+		"title": "Agenter som använder {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Välj modell",
+		"unavailable": "<name>{model}</name><muted>, inte tillgänglig</muted>",
+		"title": "Välj en modell",
+		"description": "Välj den modell som utför instruktionerna",
+		"search": "Sök modeller...",
+		"currently": "Just nu {name}",
+		"empty": "Inga modeller hittades."
+	}
+}

@@ -2,6 +2,7 @@
  * User resource — `/users`. Workspace membership, roles and team assignment.
  * Plain functions over the axios client; failures reject with `ApiError`.
  */
+import type { Locale } from "@/i18n/config";
 import { api } from "@/lib/api/client";
 import type { Paginated } from "@/types/api";
 import type { CurrentUser, NewConversationAgent } from "@/types/auth";
@@ -124,6 +125,14 @@ export async function saveThreadTabs(
 		{ tabs },
 		keepalive ? { adapter: "fetch", fetchOptions: { keepalive: true } } : undefined,
 	);
+}
+
+export async function setLanguage(language: Locale): Promise<Locale | null> {
+	const response = await api.put<{ language: Locale | null }>(
+		"/users/me/language",
+		{ language },
+	);
+	return response.data.language;
 }
 
 export async function setTimezone(timezone: string): Promise<string> {

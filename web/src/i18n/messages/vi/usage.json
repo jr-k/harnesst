@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "Tuần của {date}",
+		"range": "{start} đến {end}"
+	},
+	"channels": {
+		"web": "Trò chuyện trên web",
+		"schedule": "Trình kích hoạt theo lịch",
+		"webhook": "Trình kích hoạt webhook",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "Trình kích hoạt đã xóa"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "7 ngày qua",
+			"last30Days": "30 ngày qua",
+			"last90Days": "90 ngày qua",
+			"thisMonth": "Tháng này",
+			"lastMonth": "Tháng trước",
+			"thisYear": "Năm nay",
+			"allTime": "Toàn bộ thời gian"
+		},
+		"summary": "{range} / {count, plural, other {# ngày}}",
+		"pickEnd": "Chọn ngày kết thúc",
+		"pickStart": "Chọn ngày bắt đầu"
+	},
+	"granularity": {
+		"day": "Hằng ngày",
+		"week": "Hằng tuần",
+		"month": "Hằng tháng"
+	},
+	"chart": {
+		"average": "TB {value}",
+		"inProgress": "Đang diễn ra",
+		"timesAverage": "Gấp {ratio, number} lần trung bình",
+		"shareOfAverage": "{share, number, percent} của mức trung bình"
+	},
+	"tokensAndCalls": "{tokens} token / {calls, plural, other {# lệnh gọi mô hình}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {Kênh} agent {Tác tử} project {Dự án} trigger {Trình kích hoạt} user {Người dùng} model {Mô hình} vendor {Nhà cung cấp} workspace {Không gian làm việc} mcp {Máy chủ MCP} skill {Kỹ năng} other {{dimension}}}",
+		"singular": "{dimension, select, channel {Kênh} agent {Tác tử} project {Dự án} trigger {Trình kích hoạt} user {Người dùng} model {Mô hình} vendor {Nhà cung cấp} workspace {Không gian làm việc} mcp {Máy chủ MCP} skill {Kỹ năng} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "Chi phí đi về đâu",
+		"byToolHint": "Chi phí của mỗi lệnh gọi mô hình được chia đều cho các công cụ mà nó đã gọi.",
+		"selectHint": "Chọn một hàng để tập trung toàn bộ trang vào hàng đó.",
+		"rankedHint": "Xếp hạng theo chi phí trong khoảng thời gian đã chọn.",
+		"emptyTriggers": "Không có trình kích hoạt nào chạy mô hình trong khoảng thời gian này.",
+		"empty": "Không có gì để phân tích trong khoảng thời gian này.",
+		"columns": {
+			"share": "Tỷ lệ chi phí",
+			"tokens": "Token",
+			"toolCalls": "Lệnh gọi công cụ",
+			"modelCalls": "Lệnh gọi mô hình",
+			"calls": "Lệnh gọi",
+			"cost": "Chi phí",
+			"change": "Thay đổi"
+		},
+		"notPriced": "Chưa có giá",
+		"new": "Mới",
+		"showFewer": "Hiện ít hơn",
+		"showAll": "Hiện tất cả {count}"
+	},
+	"rising": {
+		"title": "Mức tăng lớn nhất",
+		"comparedWith": "So với {days, plural, other {# ngày}} trước đó.",
+		"empty": "Không có tác tử, trình kích hoạt, dự án hay người dùng nào nổi bật so với kỳ trước.",
+		"detail": "{dimension, select, agent {Tác tử} trigger {Trình kích hoạt} project {Dự án} user {Người dùng} other {{dimension}}} / {previous} rồi {current}"
+	},
+	"filter": {
+		"button": "Lọc",
+		"searchLabel": "Tìm dự án, nhà cung cấp, mô hình, người dùng, tác tử và trình kích hoạt",
+		"searchPlaceholder": "Dự án, nhà cung cấp, mô hình, người dùng…",
+		"searching": "Đang tìm…",
+		"failed": "Không thể tải kết quả tìm kiếm.",
+		"noMatch": "Không có mục nào có dữ liệu sử dụng khớp.",
+		"noUsage": "Chưa ghi nhận dữ liệu sử dụng nào."
+	},
+	"kpis": {
+		"spend": "Chi phí",
+		"previousSpend": "<money></money> trong {days, plural, other {# ngày}} trước đó",
+		"perDay": "Trung bình {amount} mỗi ngày",
+		"tokens": "Token",
+		"modelCalls": "Lệnh gọi mô hình",
+		"perCall": "{amount} và {tokens} token mỗi lệnh gọi",
+		"unpricedCalls": "{count, plural, other {# lệnh gọi trên mô hình chưa có giá}}",
+		"noCalls": "Không có lệnh gọi mô hình nào trong khoảng thời gian này",
+		"dailyAverage": "Trung bình hằng ngày",
+		"setBudget": "Đặt ngân sách hằng tháng",
+		"overDays": "Trong {count, plural, other {# ngày}}",
+		"monthlyBudget": "Ngân sách hằng tháng",
+		"overBudget": "Vượt ngân sách",
+		"onTrackToExceed": "Có khả năng vượt",
+		"onTrack": "Đúng tiến độ",
+		"ofBudget": "trên {amount}",
+		"used": "Đã dùng {percent}",
+		"projected": "Dự kiến {amount}"
+	},
+	"settings": {
+		"loadFailed": "Không thể tải cài đặt sử dụng.",
+		"saved": "Đã lưu cài đặt sử dụng",
+		"saveFailed": "Không thể lưu cài đặt sử dụng.",
+		"title": "Cài đặt sử dụng",
+		"description": "Giá mô hình tính bằng đô la Mỹ. Chi phí được hiển thị theo đơn vị tiền tệ của không gian làm việc với tỷ giá bên dưới, và được so sánh với ngân sách hằng tháng.",
+		"currency": "Tiền tệ",
+		"rate": "1 USD tính bằng {currency}",
+		"budget": "Ngân sách hằng tháng ({currency})",
+		"noBudget": "Không có ngân sách",
+		"budgetHint": "Trang sử dụng sẽ cảnh báo khi tháng này có khả năng vượt ngân sách. Để trống nếu không đặt ngân sách."
+	},
+	"scopes": {
+		"personal": "Mức sử dụng của tôi",
+		"workspace": "Không gian làm việc",
+		"instance": "Tất cả không gian làm việc"
+	},
+	"page": {
+		"loadFailed": "Không thể tải dữ liệu sử dụng.",
+		"title": "Mức sử dụng",
+		"introPersonal": "Token và chi phí ước tính của các lệnh gọi mô hình của bạn, từ trò chuyện, trình kích hoạt và tích hợp.",
+		"intro": "Token và chi phí ước tính của mọi lệnh gọi mô hình, theo kênh, tác tử, dự án và trình kích hoạt. Tìm ra thứ thực sự tiêu tốn và giữ ngân sách trong tầm kiểm soát.",
+		"currencyAndBudget": "Tiền tệ và ngân sách",
+		"scope": "Phạm vi",
+		"interval": "Khoảng thời gian",
+		"clearAll": "Xóa tất cả",
+		"backfilling": "Đang nhập dữ liệu sử dụng từ các cuộc trò chuyện trước. Tổng số trước khi bắt đầu theo dõi vẫn có thể tăng.",
+		"spendOverTime": "Chi phí theo thời gian",
+		"tokensOverTime": "Token theo thời gian",
+		"chartMetric": "Chỉ số biểu đồ",
+		"metricCost": "Chi phí",
+		"metricTokens": "Token",
+		"emptyTitle": "Không có lệnh gọi mô hình nào trong khoảng thời gian này",
+		"emptyDescription": "Dữ liệu sử dụng sẽ xuất hiện ở đây ngay khi một tác tử trả lời trong cuộc trò chuyện, một trình kích hoạt chạy hoặc ai đó trò chuyện với nó từ Slack.",
+		"footnote": {
+			"costs": "Chi phí là ước tính dựa trên giá mô hình trong danh mục.",
+			"costsConverted": "Chi phí là ước tính dựa trên giá mô hình trong danh mục, quy đổi theo tỷ giá 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "Lệnh gọi trên mô hình chưa có giá trong danh mục được tính token nhưng không tính chi phí.",
+			"trackingStarted": "Dữ liệu sử dụng được ghi nhận trực tiếp từ {date}; dữ liệu trước đó được dựng lại từ lịch sử trò chuyện."
+		},
+		"unknownFilter": "{dimension, select, agent {Tác tử không xác định} project {Dự án không xác định} trigger {Trình kích hoạt không xác định} user {Người dùng không xác định} channel {Kênh không xác định} model {Mô hình không xác định} vendor {Nhà cung cấp không xác định} other {Không xác định}}",
+		"activeFilter": "{dimension, select, agent {Tác tử} project {Dự án} trigger {Trình kích hoạt} user {Người dùng} channel {Kênh} model {Mô hình} vendor {Nhà cung cấp} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {Xóa bộ lọc tác tử} project {Xóa bộ lọc dự án} trigger {Xóa bộ lọc trình kích hoạt} user {Xóa bộ lọc người dùng} channel {Xóa bộ lọc kênh} model {Xóa bộ lọc mô hình} vendor {Xóa bộ lọc nhà cung cấp} other {Xóa bộ lọc}}",
+		"chartHintCost": "{granularity, select, day {Tổng theo ngày.} week {Tổng theo tuần.} other {Tổng theo tháng.}} Các cột được chia theo kênh; dấu chấm đánh dấu các kỳ cao hơn gấp đôi mức trung bình.",
+		"chartHintTokens": "{granularity, select, day {Tổng theo ngày.} week {Tổng theo tuần.} other {Tổng theo tháng.}} Dấu chấm đánh dấu các kỳ cao hơn gấp đôi mức trung bình."
+	},
+	"topSpenders": {
+		"title": "Tiêu thụ nhiều nhất",
+		"description": "Các tác tử, trình kích hoạt và dự án có chi phí cao nhất.",
+		"empty": "Chưa ghi nhận chi phí nào.",
+		"detail": "{dimension, select, agent {Tác tử} trigger {Trình kích hoạt} project {Dự án} other {{dimension}}} / {share} tổng chi phí"
+	},
+	"badge": {
+		"atLeast": "Tối thiểu: một số lệnh gọi dùng mô hình chưa có giá trong danh mục",
+		"tokenSegments": {
+			"input": "Đầu vào",
+			"cacheRead": "Từ bộ nhớ đệm",
+			"cacheCreation": "Ghi bộ nhớ đệm",
+			"output": "Đầu ra"
+		},
+		"splitPeriods": {
+			"month": "Tháng",
+			"year": "Năm",
+			"allTime": "Toàn bộ thời gian"
+		},
+		"spendByVendor": "Chi phí theo nhà cung cấp",
+		"model": "Mô hình",
+		"noCalls": "Không có lệnh gọi mô hình nào trong khoảng thời gian này.",
+		"topModels": "Top {shown} trên {count} mô hình",
+		"byModel": "Theo mô hình",
+		"lastMonth": "Tháng trước",
+		"thisYear": "Năm nay",
+		"allTime": "Toàn bộ thời gian",
+		"yourUsage": "Mức sử dụng của bạn",
+		"workspace": "Không gian làm việc",
+		"thisMonth": "Tháng này",
+		"tokensAndCalls": "{tokens} token / {calls, plural, other {# lệnh gọi mô hình}}",
+		"onPace": "Dự kiến {amount} trong tháng này",
+		"tokens": "{tokens} token",
+		"unpriced": "{unpriced} trên {count, plural, other {# lệnh gọi}} đã dùng mô hình chưa có giá trong danh mục; token của chúng được tính nhưng chi phí thì không.",
+		"viewOverTime": "Xem mức sử dụng theo thời gian",
+		"noUsage": "Chưa có dữ liệu sử dụng",
+		"perMonthShort": "/tháng",
+		"thisMonthSuffix": "tháng này",
+		"ariaLabel": "{title}: mức sử dụng và chi phí"
+	}
+}

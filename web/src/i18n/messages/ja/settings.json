@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "言語",
+		"title": "表示言語",
+		"description": "サインインするすべてのデバイスで、メニュー、ボタン、メッセージがこの言語で表示されます。",
+		"error": "言語を保存できませんでした。"
+	},
+	"tabs": {
+		"labels": {
+			"general": "一般",
+			"appearance": "外観",
+			"notifications": "通知",
+			"keyboard": "キーボード",
+			"computer": "コンピューター",
+			"profile": "プロフィール",
+			"security": "セキュリティ",
+			"connectedAccounts": "接続済みのアカウント",
+			"memories": "メモリ",
+			"threads": "会話",
+			"tokens": "アクセストークン",
+			"advanced": "詳細設定",
+			"about": "情報",
+			"models": "モデル",
+			"sandboxes": "サンドボックス",
+			"authentication": "認証",
+			"messaging": "メッセージング",
+			"observability": "オブザーバビリティ",
+			"branding": "ブランディング"
+		},
+		"shortLabels": {
+			"appearance": "テーマ",
+			"notifications": "通知",
+			"keyboard": "キー",
+			"connectedAccounts": "アカウント",
+			"tokens": "トークン",
+			"authentication": "サインイン",
+			"observability": "トレース"
+		},
+		"groups": {
+			"account": "アカウント",
+			"app": "アプリ",
+			"ai": "AI",
+			"access": "アクセス",
+			"integrations": "連携",
+			"workspace": "ワークスペース"
+		},
+		"keywords": {
+			"general": "送信 ショートカット エンター Enter エージェント ステップ 推論 外部リンク オンボーディング",
+			"appearance": "テーマ ダーク ライト システム",
+			"notifications": "ブラウザー プッシュ 通知 サウンド 音 応答",
+			"keyboard": "ショートカット ホットキー キー",
+			"computer": "承認 許可 拒否 シェル コマンド ファイル システム",
+			"profile": "名前 メール 写真 アバター アクティビティ 統計 トークン 連続記録",
+			"security": "パスワード 二要素 2fa 認証アプリ バックアップコード",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude サブスクリプション mcp oauth",
+			"memories": "メモリ 記憶",
+			"threads": "会話 アーカイブ スレッド",
+			"tokens": "api 個人用 アクセス トークン pat 開発者",
+			"advanced": "環境変数 env ステップ 上限 再帰 タイムアウト 実行時間 保持期間 ログ デバッグ サーバー",
+			"about": "バージョン ライセンス github",
+			"models": "llm プロバイダー api キー openai anthropic ollama 既定 クイック",
+			"sandboxes": "コード実行 daytona opensandbox",
+			"authentication": "google oauth 2fa 二要素 サインイン",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse トレース",
+			"branding": "名前 ロゴ 外観 バッジ"
+		}
+	},
+	"nav": {
+		"scope": "設定の範囲",
+		"personal": "個人",
+		"workspace": "ワークスペース",
+		"yourSettings": "あなたの設定",
+		"workspaceSettings": "ワークスペースの設定",
+		"workspaceScope": "このワークスペースのすべてのメンバーに適用されます。",
+		"personalScope": "あなたのアカウントとこのブラウザーにのみ適用されます。",
+		"search": "設定を検索",
+		"clearSearch": "検索をクリア",
+		"noMatch": "一致する設定はありません。"
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "新しいトークンを今すぐコピーしてください。二度と表示されません。",
+			"copyFailed": "コピーできませんでした。上のトークンを選択して手動でコピーしてください。",
+			"copied": "コピーしました！"
+		},
+		"descriptions": {
+			"keyboard": "アプリ内のどこでも使えるショートカットです。",
+			"computerDesktop": "組み込みの Computer サーバーを通じて、エージェントがこのコンピューターでできること（シェルコマンドとファイル）です。",
+			"computerWeb": "Harnesst デスクトップアプリで接続したあなたのコンピューターで、エージェントができること（シェルコマンドとファイル）です。",
+			"memories": "アシスタントが会話をまたいで思い出せる個人情報です。",
+			"threads": "このワークスペースで開始した会話を検索、管理します。",
+			"tokens": "外部サービス（n8n、invoke エンドポイント、スクリプトなど）を API に対して認証します。トークンはあなたとして動作します。",
+			"advanced": "ローカルサーバーの起動時に使われる環境変数です。変更はサーバーの再起動時に適用されます。",
+			"models": "このワークスペースで使用できるプロバイダーとモデル、および既定で応答するモデルを選択します。",
+			"sandboxes": "エージェントがコードを実行する実行バックエンドです。",
+			"authentication": "このワークスペースのサインイン方法とセキュリティ要件です。",
+			"messaging": "エージェントが Slack、Telegram、WhatsApp から応答できるようにします。",
+			"observability": "エージェントのトレース、コスト、生成内容を Langfuse に送信します。",
+			"branding": "すべてのメンバーに表示される名前、ロゴ、Android の通知バッジです。"
+		},
+		"notice": {
+			"addApiKey": "会話の料金をワークスペースに請求できるよう、以下で {provider} の API キーを追加してください。",
+			"connectSubscription": "会話の料金をご自身のプランに請求できるよう、以下で {provider} のサブスクリプションを接続してください。",
+			"backToConversation": "会話に戻る",
+			"dismiss": "閉じる"
+		},
+		"revoke": {
+			"title": "「{name}」を取り消しますか？",
+			"description": "このトークンを使用しているサービスは、すぐにアクセスできなくなります。",
+			"confirm": "トークンを取り消す",
+			"label": "{name} を取り消す"
+		},
+		"tokens": {
+			"token": "トークン",
+			"created": "作成日時",
+			"emptyTitle": "個人用アクセストークンはまだありません。",
+			"emptyDescription": "外部サービスを認証するためのトークンを生成してください。",
+			"adminOnly": "個人用アクセストークンはワークスペースの管理者が管理します。"
+		},
+		"trail": {
+			"workspace": "ワークスペース",
+			"settings": "設定"
+		},
+		"forbidden": {
+			"title": "権限が不足しています",
+			"message": "この操作を実行する権限がありません。"
+		},
+		"apiDocumentation": "API ドキュメント",
+		"generateToken": "トークンを生成",
+		"tabBar": {
+			"workspace": "設定のセクション",
+			"personal": "プロフィールのセクション"
+		}
+	},
+	"copyLink": {
+		"label": "{command} をコピー"
+	},
+	"createToken": {
+		"title": "トークンを生成",
+		"description": "トークンはあなたとして動作します。表示されるのは一度だけなので、必要なサービスに保存してください。",
+		"namePlaceholder": "例: n8n 連携",
+		"submit": "トークンを作成",
+		"error": "エラーが発生しました"
+	},
+	"general": {
+		"saveChoiceError": "この選択を保存できませんでした。",
+		"conversations": {
+			"section": "会話",
+			"agent": {
+				"title": "新しい会話のエージェント",
+				"description": "新しい会話を開いたときのエージェントです。以前の会話がない場合は、既定のエージェントが使用されます。",
+				"default": "既定のエージェント",
+				"lastUsed": "最後に使用したエージェント"
+			},
+			"sendShortcut": {
+				"title": "送信のショートカット",
+				"description": "このブラウザーでメッセージを送信するキーを選択します。Shift+Enter では常に改行されます。",
+				"enter": "Enter で送信",
+				"modEnter": "{mod}Enter で送信"
+			},
+			"expandSteps": {
+				"title": "エージェントのステップを展開",
+				"description": "このブラウザーで、すべての回答の推論とツールのステップを既定で展開します。エージェントの作業中はステップが表示されたままになります。"
+			},
+			"externalLinks": {
+				"title": "外部リンクを開く前に確認",
+				"description": "回答内のリンクを通常どおりクリックすると、安全確認が表示されます。{mod}クリックすると新しいタブで直接開きます。"
+			}
+		},
+		"onboarding": {
+			"section": "オンボーディング",
+			"title": "設定ツアー",
+			"description": "設定の選択をもう一度確認します。現在の選択内容は変更されません。",
+			"opening": "開いています…",
+			"viewAgain": "もう一度見る",
+			"resetError": "設定のオンボーディングをリセットできませんでした。"
+		}
+	},
+	"appearance": {
+		"colors": "色",
+		"theme": {
+			"title": "テーマ",
+			"description": "ライトまたはダークの配色です。「システム」はデバイスの設定に従います。",
+			"light": "ライト",
+			"system": "システム",
+			"dark": "ダーク"
+		},
+		"workspace": "ワークスペース",
+		"branding": {
+			"title": "ブランディング",
+			"description": "すべてのメンバーに表示される名前とロゴです。現在は {appName} です。",
+			"edit": "ブランディングを編集"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "通知の状態を確認しています…",
+			"unsupported": "このブラウザーは Web Push 通知に対応していません。",
+			"notConfigured": "このデプロイではブラウザー通知が設定されていません。",
+			"denied": "許可がブロックされています。ブラウザーのサイト設定で通知を許可してから、もう一度お試しください。",
+			"disabled": "応答の準備ができたときに、このタブがバックグラウンドにあってもシステム通知を受け取れます。",
+			"enabled": "このブラウザーではシステム通知が有効です。",
+			"error": "通知の状態を確認できませんでした。"
+		},
+		"about": {
+			"title": "通知の対象",
+			"descriptionDesktop": "別のアプリを使用しているときに {appName} から通知を受け取るタイミングを選択します。",
+			"descriptionWeb": "アクティブなタブ以外で {appName} から通知を受け取るタイミングを選択します。"
+		},
+		"newConversations": {
+			"title": "新しい会話を既定で通知",
+			"description": "各会話はこの設定で開始され、その後は会話のヘッダーで個別に切り替えられます。すでに開始されている会話の設定は維持されます。"
+		},
+		"thisApp": "このアプリ",
+		"thisBrowser": "このブラウザー",
+		"system": "システム通知",
+		"desktopDescription": "{appName} は、アプリが開いている間（バックグラウンドでも）通知を表示します。表示されない場合は、システム設定で {appName} の通知を許可してください。",
+		"sounds": {
+			"section": "サウンド",
+			"title": "応答の準備ができたらサウンドを再生",
+			"description": "エージェントが回答を終えたときに短いサウンドを鳴らします。このブラウザーに保存されます。"
+		}
+	},
+	"computer": {
+		"saveChoiceError": "この選択を保存できませんでした。",
+		"approvals": {
+			"section": "承認",
+			"title": "Computer のすべての操作を許可",
+			"descriptionDesktop": "エージェントは確認なしで、このコンピューター上でシェルコマンドを実行し、ファイルを変更します。ファイルやフォルダーの読み取りでは確認されません。",
+			"descriptionWeb": "エージェントは確認なしで、あなたのコンピューター上でシェルコマンドを実行し、ファイルを変更します。ファイルやフォルダーの読み取りでは確認されません。"
+		},
+		"computers": {
+			"section": "コンピューター",
+			"description": "Harnesst デスクトップアプリでこのサーバーを開くと、アプリが開いている間、エージェントがそのコンピューターでコマンドを実行し、ファイルを操作できるようになります。",
+			"turnedOff": "管理者がこのワークスペースで接続済みのコンピューターを無効にしているため、エージェントは使用できません。",
+			"loading": "コンピューターを読み込んでいます…",
+			"emptyTitle": "接続済みのコンピューターはまだありません",
+			"emptyDescription": "Harnesst デスクトップアプリをインストールし、「サーバーに接続」を選択して、このサーバーのアドレスを入力してください。",
+			"getApp": "アプリを入手",
+			"online": "オンライン",
+			"offline": "オフライン",
+			"lastSeen": "最終接続: {date}",
+			"sudoTitle": "{name} の管理者権限",
+			"loadError": "コンピューターを読み込めませんでした。",
+			"removeError": "このコンピューターを削除できませんでした。"
+		},
+		"sudo": {
+			"title": "管理者権限",
+			"password": "sudo 用のセッションパスワード",
+			"unsupported": "このシステムでは利用できません。Windows では独自のダイアログで管理者の承認を求めます。",
+			"savedHere": "保存済みのため、sudo コマンドを承認するときにパスワードを求められません。このコンピューターに暗号化して保存され、コマンドの出力には表示されません。",
+			"savedOn": "保存済みのため、sudo コマンドを承認するときにパスワードを求められません。{computer} に暗号化して保存され、コマンドの出力には表示されません。",
+			"notSavedHere": "保存しない場合、sudo コマンドを承認するたびにパスワードを求められます。保存前に sudo で確認され、このコンピューターに暗号化して保存されます。",
+			"notSavedOn": "保存しない場合、sudo コマンドを承認するたびにパスワードを求められます。保存前に sudo で確認され、{computer} に暗号化して保存されます。",
+			"addPassword": "パスワードを追加",
+			"placeholder": "コンピューターのセッションパスワード",
+			"checking": "確認中…",
+			"loadError": "この設定を読み込めませんでした。",
+			"saveChoiceError": "この選択を保存できませんでした。",
+			"saveError": "パスワードを保存できませんでした。",
+			"autoApprove": {
+				"title": "確認なしで sudo を使用",
+				"descriptionSaved": "保存済みのパスワードで、承認を求めずにコマンドを管理者として実行します。",
+				"descriptionNotSaved": "先にセッションパスワードを保存してください。それまでは、sudo コマンドごとに承認を求められます。"
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "移動",
+			"description": "{mod} を少し長押しすると、左側のレールにこれらの番号が表示されます。"
+		},
+		"window": {
+			"section": "ウィンドウ",
+			"toggleSidebar": "サイドバーの表示と非表示を切り替え"
+		},
+		"composer": {
+			"section": "入力欄",
+			"send": "メッセージを送信",
+			"sendDescription": "「一般」で変更できます。",
+			"newLine": "改行を追加"
+		},
+		"lists": {
+			"section": "リストとエディター",
+			"search": "現在のリストを検索",
+			"saveFile": "プロジェクトのファイルを保存"
+		}
+	},
+	"about": {
+		"versions": "{appName} のバージョン",
+		"webApp": {
+			"title": "Web アプリ",
+			"description": "現在使用しているインターフェースです。"
+		},
+		"server": {
+			"title": "サーバー",
+			"description": "このアプリが接続しているバックエンドです。",
+			"unavailable": "利用不可"
+		},
+		"openSource": {
+			"section": "オープンソース",
+			"sourceCode": "ソースコード",
+			"description": "Harnesst は、MCP を活用した AI アシスタントのためのオープンソースの Web クライアントです。",
+			"license": "ライセンス"
+		}
+	},
+	"advanced": {
+		"updateRequired": "ここでこれらの設定を変更するには、Harnesst をアップデートしてください。",
+		"saveError": "Harnesst はこれらの設定を保存できませんでした。",
+		"restartError": "Harnesst はローカルサーバーを再起動できませんでした。",
+		"banner": {
+			"unsaved": "保存されていない変更",
+			"unsavedDescription": "保存した設定は、次回ローカルサーバーの起動時に適用されます。",
+			"restartTitle": "変更を適用するにはローカルサーバーを再起動してください",
+			"restartDescription": "実行中の会話は中断されます。アプリはこのページで再度開きます。",
+			"notSaved": "未保存",
+			"discard": "破棄",
+			"restart": "今すぐ再起動",
+			"restarting": "再起動中…"
+		},
+		"sections": {
+			"agents": "エージェント",
+			"runs": "実行",
+			"triggers": "トリガー",
+			"diagnostics": "診断"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "ステップの上限",
+				"description": "エージェントが 1 回のターンで実行できるステップ数です（その約半分がツール呼び出し）。上限を超えると、エージェントは停止して続行するか確認します。"
+			},
+			"maxDuration": {
+				"title": "実行の最大時間",
+				"description": "この時間を過ぎても続いている実行は停止されます。0 は無制限です。"
+			},
+			"runHistory": {
+				"title": "実行履歴",
+				"description": "完了した実行を保持する期間です。"
+			},
+			"checkInterval": {
+				"title": "確認の間隔",
+				"description": "スケジュールされたトリガーを確認する頻度です。トリガーの起動は最大でこの時間だけ遅れることがあります。"
+			},
+			"logLevel": {
+				"title": "サーバーのログレベル",
+				"description": "ローカルサーバーが backend.log に書き込む情報量です。"
+			}
+		},
+		"units": {
+			"steps": "ステップ",
+			"seconds": "秒",
+			"days": "日"
+		},
+		"defaultOption": "既定（{value}）",
+		"errors": {
+			"oneOf": "{options} のいずれかを指定してください。",
+			"wholeNumber": "整数を入力してください。",
+			"atLeast": "{min} 以上を指定してください。",
+			"nameVariable": "変数名を入力してください。",
+			"keyPattern": "大文字、数字、アンダースコアのみ使用できます。",
+			"knownKey": "上の該当するセクションで設定してください。",
+			"duplicate": "重複しています。"
+		},
+		"other": {
+			"title": "その他の変数",
+			"description": "サーバーが環境から読み取るその他の設定です。空の値は無視されます。",
+			"add": "変数を追加",
+			"empty": "その他の変数はありません。",
+			"namePlaceholder": "NAME",
+			"nameLabel": "変数名",
+			"valuePlaceholder": "値",
+			"valueOf": "{name} の値",
+			"valueOfVariable": "変数の値",
+			"remove": "{name} を削除",
+			"removeVariable": "変数を削除"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "未接続",
+		"connected": "接続済み",
+		"connectedAs": "{email} として接続済み",
+		"plan": "{plan} プラン",
+		"connect": "接続",
+		"starting": "開始しています…",
+		"connecting": "接続中…",
+		"disconnect": "接続解除",
+		"disconnectChatgpt": {
+			"title": "ChatGPT のサブスクリプションの接続を解除しますか？",
+			"description": "あなたの会話とトリガーでは、再びワークスペースの OpenAI API キーが使用されます。ワークスペースにキーがない場合、OpenAI のモデルは使用できなくなります。"
+		},
+		"disconnectClaude": {
+			"title": "Claude のサブスクリプションの接続を解除しますか？",
+			"description": "あなたの会話とトリガーでは、再びワークスペースの Anthropic API キーが使用されます。ワークスペースにキーがない場合、Claude のモデルは使用できなくなります。"
+		},
+		"chatgptInstructions": "OpenAI のサインインページを開き、ChatGPT アカウントでログインして <code>{userCode}</code> を入力してください。このコードは {time} に期限切れになります。",
+		"openSignIn": "サインインページを開く",
+		"waiting": "承認を待っています",
+		"claudeInstructions": "Claude アカウントでサインインしてください。アクセスを承認すると、Anthropic にコードが表示されます。それをここに貼り付けてください。サインインは {time} に期限切れになります。",
+		"openAnthropic": "Anthropic を開く",
+		"pasteCode": "コードを貼り付け",
+		"finish": "接続を完了",
+		"errors": {
+			"load": "サブスクリプションを読み込めませんでした。",
+			"codeExpired": "サインインコードの有効期限が切れました。もう一度開始して新しいコードを取得してください。",
+			"chatgptFailed": "ChatGPT へのサインインに失敗しました。",
+			"chatgptStart": "ChatGPT へのサインインを開始できませんでした。",
+			"claudeStart": "Claude へのサインインを開始できませんでした。",
+			"claudeFinish": "Claude へのサインインを完了できませんでした。",
+			"disconnect": "サブスクリプションの接続を解除できませんでした。"
+		}
+	},
+	"overview": {
+		"noneYet": "まだありません",
+		"heatmap": {
+			"day": "{date}: {tokens} トークン / {count, plural, other {モデル呼び出し {calls} 回}}",
+			"noActivity": "{date} のアクティビティはありません",
+			"less": "少",
+			"more": "多"
+		},
+		"stats": {
+			"tokens": "トークン",
+			"overAYear": "過去 1 年間",
+			"recordDay": "最多の日",
+			"noActivity": "アクティビティなし",
+			"modelCalls": "モデル呼び出し",
+			"currentStreak": "現在の連続日数",
+			"longestStreak": "最長の連続日数",
+			"days": "{count, plural, other {# 日}}",
+			"since": "{date} から",
+			"startOne": "今日から始めましょう",
+			"range": "{start}〜{end}"
+		},
+		"activity": {
+			"title": "アクティビティ",
+			"description": "過去 1 年間で {count, plural, other {# 日間アクティブ}}（1 日あたりのトークン数）。",
+			"loadError": "アクティビティを読み込めませんでした。"
+		},
+		"summary": {
+			"title": "概要",
+			"topProvider": "最も使用したプロバイダー",
+			"topModel": "最も使用したモデル",
+			"mostActiveDay": "最もアクティブな曜日",
+			"spend": "利用額"
+		},
+		"agents": {
+			"title": "よく使うエージェント",
+			"empty": "エージェントとチャットすると、ここに表示されます。"
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "バックアップコードを保存してください",
+			"description": "各コードは 1 回だけ使用できます。このパネルを閉じる前に、安全な場所に保管してください。",
+			"copyAll": "すべてコピー",
+			"done": "コードを保存しました",
+			"fileTitle": "{appName} のバックアップコード",
+			"fileNote": "各コードは 1 回だけ使用できます。"
+		},
+		"identity": {
+			"title": "個人情報",
+			"description": "名前とアバターは、ワークスペースの他のメンバーに表示されます。",
+			"photo": "プロフィール写真",
+			"firstName": "名",
+			"lastName": "姓",
+			"email": "メールアドレス",
+			"save": "プロフィールを保存",
+			"updated": "プロフィールを更新しました。",
+			"updateError": "プロフィールを更新できませんでした。"
+		},
+		"header": {
+			"fallbackName": "プロフィール",
+			"edit": "プロフィールを編集",
+			"roles": {
+				"admin": "管理者",
+				"editor": "編集者",
+				"member": "メンバー"
+			}
+		},
+		"messaging": {
+			"title": "メッセージングの ID",
+			"description": "エージェントにメッセージを送るとき、各メッセージングサービスがあなたをどう識別しているかを確認できます。",
+			"notLinked": "未リンク",
+			"linkedAs": "{name} としてリンク済み",
+			"slackLinked": "{count, plural, other {# 個の Slack ワークスペース}}でリンク済み",
+			"telegramUser": "Telegram ユーザー",
+			"whatsAppUser": "WhatsApp ユーザー",
+			"link": "{provider} をリンク",
+			"open": "{provider} を開く",
+			"unlink": "リンクを解除",
+			"generating": "生成中…",
+			"check": "接続を確認",
+			"checking": "確認中…",
+			"slackInstructions": "このワークスペースに接続されている任意の Slack ボットに、ダイレクトメッセージで <code>{command}</code> を送信してください。コードの有効期限は 10 分で、1 回だけ使用できます。",
+			"telegramInstructions": "ボットとのプライベートチャットで <code>{command}</code> を送信してください。コードの有効期限は 10 分で、1 回だけ使用できます。",
+			"whatsAppInstructions": "エージェントの WhatsApp 番号に <code>{command}</code> を送信してください。コードの有効期限は 10 分で、1 回だけ使用できます。",
+			"errors": {
+				"load": "一部の接続済みアカウントを読み込めませんでした。",
+				"code": "{provider} のリンクコードを作成できませんでした。",
+				"unlink": "{provider} のリンクを解除できませんでした。"
+			}
+		},
+		"subscriptions": {
+			"title": "モデルのサブスクリプション",
+			"description": "ワークスペースの API キーの代わりに、ご自身の ChatGPT または Claude のプランでモデルを実行します。使用されるのはあなたの会話とトリガーのみです。",
+			"turnedOff": "このワークスペースではサブスクリプションが無効になっています。接続済みのプランはアカウントにリンクされたままですが、ここでは使用されません。"
+		},
+		"mcp": {
+			"title": "ツール",
+			"description": "このワークスペースのツールへの個人接続を管理します。",
+			"rowTitle": "個人の MCP 接続",
+			"rowDescription": "他のユーザーやワークスペースの共有認証情報に影響を与えずに、あなたのアカウントの接続を解除します。",
+			"disconnectAll": "すべて接続解除",
+			"disconnecting": "接続を解除しています…",
+			"error": "MCP アカウントの接続を解除できませんでした。",
+			"confirm": {
+				"title": "すべての MCP アカウントの接続を解除しますか？",
+				"description": "このワークスペースでのあなたの個人 OAuth アカウントのみ接続が解除されます。他のユーザー、API キー、サービスアカウント、共有連携は維持されます。",
+				"confirm": "すべてのアカウントの接続を解除"
+			}
+		},
+		"password": {
+			"title": "パスワード",
+			"description": "8 文字以上を使用してください。Google のみのアカウントでも、ここでパスワードを設定できます。",
+			"current": "現在のパスワード",
+			"currentPlaceholder": "パスワードがない場合は空欄のままにしてください",
+			"new": "新しいパスワード",
+			"confirm": "パスワードの確認",
+			"update": "パスワードを更新",
+			"updating": "更新中…",
+			"updated": "パスワードを更新しました。",
+			"errors": {
+				"tooShort": "新しいパスワードは 8 文字以上にしてください。",
+				"mismatch": "新しいパスワードが一致しません。",
+				"update": "パスワードを更新できませんでした。"
+			}
+		},
+		"twoFactor": {
+			"title": "二要素認証",
+			"description": "サインインのたびに、認証アプリのコードを要求します。",
+			"qrAlt": "認証アプリ用の QR コード",
+			"scanTitle": "この QR コードをスキャン",
+			"scanDescription": "認証アプリを開いてアカウントを追加し、表示された 6 桁のコードを入力してください。",
+			"manualKey": "手動設定用のキー",
+			"code": "認証コード",
+			"verify": "確認して有効化",
+			"enabled": "二要素認証は有効です",
+			"backupCodesRemaining": "{count, plural, other {バックアップコード <number>#</number> 個}}",
+			"passwordPlaceholder": "アカウントにパスワードがある場合",
+			"totpOrBackup": "TOTP またはバックアップコード",
+			"regenerate": "バックアップコードを再生成",
+			"required": "ワークスペースで必須",
+			"disable": "2FA を無効化",
+			"apps": "1Password、Google Authenticator、Authy、Microsoft Authenticator など、TOTP に対応した任意のアプリを使用できます。",
+			"setup": "認証アプリを設定",
+			"errors": {
+				"start": "二要素認証の設定を開始できませんでした。",
+				"invalidCode": "認証コードが無効です。",
+				"disable": "二要素認証を無効にできませんでした。",
+				"regenerate": "バックアップコードを再生成できませんでした。"
+			}
+		},
+		"sections": {
+			"security": "パスワードと二要素認証を管理します。",
+			"connectedAccounts": "メッセージングの ID、モデルのサブスクリプション、個人の MCP 接続を管理します。",
+			"connectedAccountsDesktop": "モデルのサブスクリプションと個人の MCP 接続を管理します。"
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "新しいメモリ",
+			"editTitle": "メモリを編集",
+			"description": "アシスタントが必要に応じて再利用できる、短く永続的な事実です。",
+			"category": "カテゴリ",
+			"title": "タイトル",
+			"titlePlaceholder": "自宅の住所",
+			"content": "情報",
+			"contentPlaceholder": "東京都渋谷区神南 1-2-3"
+		},
+		"autoCapture": {
+			"title": "自動記録",
+			"description": "会話からあなたに関する情報を記憶できるようにします。パスワード、認証用のシークレット、クレジットカード番号に似た内容は拒否されます。",
+			"label": "メモリの自動記録を許可"
+		},
+		"accountWide": "メモリはアカウント全体で共通で、いつでもここで編集できます。",
+		"count": "{count, plural, other {# 件のメモリ}}",
+		"search": "メモリを検索",
+		"searchPlaceholder": "メモリを検索…",
+		"collapseAll": "すべて折りたたむ",
+		"expandAll": "すべて展開",
+		"addCategory": "カテゴリ",
+		"addMemory": "メモリ",
+		"addFirst": "最初のメモリを追加",
+		"moveUp": "上へ移動",
+		"moveDown": "下へ移動",
+		"updated": "更新: {date}",
+		"source": {
+			"conversation": "会話",
+			"manual": "手動"
+		},
+		"empty": {
+			"none": "保存されたメモリはありません",
+			"noneDescription": "まずカテゴリを作成してから、後で思い出したい情報を追加してください。",
+			"noResults": "メモリが見つかりません",
+			"noResultsDescription": "別の検索語をお試しください。"
+		},
+		"category": {
+			"newTitle": "新しいカテゴリ",
+			"renameTitle": "カテゴリ名を変更",
+			"description": "情報をトピックごとにまとめます: 自宅、仕事、好み、人物…",
+			"nameLabel": "カテゴリ名",
+			"namePlaceholder": "自宅"
+		},
+		"deleteCategory": {
+			"title": "「{name}」を削除しますか？",
+			"description": "このカテゴリと {count, plural, other {# 件のメモリ}}は完全に削除されます。",
+			"emptyDescription": "この空のカテゴリは完全に削除されます。",
+			"confirm": "カテゴリを削除"
+		},
+		"deleteMemory": {
+			"title": "「{name}」を削除しますか？",
+			"description": "このメモリは会話で利用できなくなります。",
+			"confirm": "メモリを削除"
+		},
+		"errors": {
+			"load": "現在、メモリをすべて読み込むことができませんでした。",
+			"saveCategory": "カテゴリを保存できませんでした。",
+			"saveMemory": "メモリを保存できませんでした。",
+			"deleteCategory": "カテゴリを削除できませんでした。",
+			"deleteMemory": "メモリを削除できませんでした。",
+			"reorder": "カテゴリの順序を保存できませんでした。",
+			"preference": "設定を保存できませんでした。"
+		}
+	},
+	"threads": {
+		"untitled": "無題の会話",
+		"archivedAgent": "アーカイブ済みのエージェント",
+		"unknownAgent": "不明なエージェント",
+		"selectAll": "すべて選択",
+		"selectAllLabel": "すべての会話を選択",
+		"select": "{name} を選択",
+		"columns": {
+			"conversation": "会話",
+			"source": "ソース",
+			"created": "作成日時",
+			"complete": "完了",
+			"read": "既読"
+		},
+		"markRead": "既読にする",
+		"markUnread": "未読にする",
+		"markReadLabel": "会話を既読にする",
+		"markUnreadLabel": "会話を未読にする",
+		"filtersTitle": "フィルター",
+		"filtersCount": "フィルター（{count}）",
+		"searchPlaceholder": "会話またはエージェントを検索…",
+		"clearSearch": "検索をクリア",
+		"from": "開始日",
+		"to": "終了日",
+		"filters": {
+			"read": {
+				"ariaLabel": "既読状態",
+				"search": "既読状態を検索…",
+				"all": {
+					"label": "すべての既読状態",
+					"description": "既読と未読の会話",
+					"keywords": "すべて 混在"
+				},
+				"unread": {
+					"label": "未読",
+					"description": "確認が必要",
+					"keywords": "新着 未確認"
+				},
+				"read": {
+					"label": "既読",
+					"description": "確認済み",
+					"keywords": "確認済み 開封済み"
+				}
+			},
+			"completion": {
+				"ariaLabel": "完了状態",
+				"search": "完了状態を検索…",
+				"all": {
+					"label": "すべての完了状態",
+					"description": "進行中と完了済みの会話",
+					"keywords": "すべて 混在"
+				},
+				"uncompleted": {
+					"label": "未完了",
+					"description": "まだ進行中",
+					"keywords": "進行中 アクティブ"
+				},
+				"completed": {
+					"label": "完了済み",
+					"description": "終了した会話",
+					"keywords": "完了 終了"
+				}
+			},
+			"source": {
+				"ariaLabel": "会話のソース",
+				"search": "ソースを検索…",
+				"all": {
+					"label": "すべてのソース",
+					"description": "すべての会話チャネル",
+					"keywords": "すべて 混在"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Harnesst で開始した会話"
+				},
+				"channel": "{channel} の会話",
+				"api": {
+					"description": "プログラムからの会話"
+				},
+				"trigger": {
+					"label": "トリガー",
+					"description": "スケジュールされた会話"
+				}
+			}
+		},
+		"bulk": {
+			"options": "一括操作",
+			"optionsLabel": "{count, plural, other {選択した # 件の会話}}の一括操作",
+			"deleteTitle": "選択した会話を削除しますか？",
+			"deleteDescription": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。",
+			"agentNote": "エージェント: {name}"
+		},
+		"empty": {
+			"filtered": "これらのフィルターに一致する会話はありません。",
+			"none": "会話はまだありません。"
+		},
+		"itemLabel": "{count, plural, other {会話}}",
+		"errors": {
+			"load": "会話を読み込めませんでした。",
+			"update": "会話を更新できませんでした。",
+			"delete": "削除に失敗しました。"
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "サンドボックスを追加",
+		"editTitle": "サンドボックスを編集",
+		"addDescription": "エージェントがコードを実行できる実行バックエンドを登録します。",
+		"editDescription": "このサンドボックスの実行場所を更新します。エージェントには次回の実行から反映されます。",
+		"provider": "プロバイダー",
+		"icon": "サンドボックスのアイコン",
+		"namePlaceholder": "例: データラボ",
+		"descriptionLabel": "説明（任意）",
+		"descriptionPlaceholder": "このサンドボックスの用途",
+		"urlLabels": {
+			"domain": "ドメイン",
+			"gatewayUrl": "ゲートウェイ URL",
+			"apiUrl": "API URL"
+		},
+		"secretLabels": {
+			"apiKey": "API キー",
+			"gatewaySecret": "ゲートウェイのシークレット"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}（維持する場合は空欄）",
+			"saved": "保存済み（維持する場合は空欄）",
+			"required": "必須"
+		},
+		"fields": {
+			"defaultPackages": "既定のパッケージ",
+			"timeout": "タイムアウト（秒）",
+			"defaultImage": "既定のイメージ",
+			"volumeMounts": "ボリュームマウント（任意）",
+			"useServerProxy": "サーバープロキシを使用",
+			"gcsBucket": "GCS バケット（任意）",
+			"snapshotPrefix": "スナップショットのプレフィックス",
+			"allowEgress": "ネットワークの外向き通信を許可",
+			"region": "リージョン",
+			"snapshot": "スナップショット（任意）",
+			"autoStop": "自動停止（分）"
+		},
+		"test": {
+			"button": "接続をテスト",
+			"testing": "テスト中…",
+			"success": "接続に成功しました。",
+			"unreachable": "サンドボックスのプロバイダーに接続できませんでした。",
+			"failed": "サンドボックスの接続をテストできませんでした。"
+		},
+		"imageWarning": "{name} は保存されましたが、画像を更新できませんでした。",
+		"errors": {
+			"generic": "問題が発生しました。もう一度お試しください。"
+		}
+	},
+	"sandboxes": {
+		"title": "実行バックエンド",
+		"description": "OpenSandbox の VM、Cloud Run ゲートウェイ、Daytona ワークスペースを登録し、エージェントに割り当てるとコードを実行できるようになります。",
+		"add": "サンドボックスを追加",
+		"loadError": "サンドボックスを読み込めませんでした。",
+		"empty": "サンドボックスはまだありません。追加すると、エージェントがコードを実行できるようになります。",
+		"edit": "サンドボックスを編集",
+		"editLabel": "{name} を編集",
+		"delete": {
+			"title": "「{name}」を削除しますか？",
+			"description": "このサンドボックスの設定はワークスペースから完全に削除されます。",
+			"confirm": "サンドボックスを削除",
+			"label": "{name} を削除",
+			"error": "サンドボックスを削除できませんでした。"
+		},
+		"inUse": {
+			"resource": "サンドボックス",
+			"consequence": "コード実行"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "外観を保存しました。",
+		"saveError": "インスタンスの外観を保存できませんでした。",
+		"preview": "プレビュー",
+		"identity": "アイデンティティ",
+		"appName": "アプリケーション名",
+		"appNameDescription": "ページのタイトルとサイドバーのブランド名です。空欄の場合は {name} が使用されます。",
+		"logo": "アプリケーションのロゴ",
+		"badge": "Android の通知バッジ",
+		"badgeHint": "JPEG、PNG、または WebP。アイコンは 96×96 の白いシルエットに変換されます。"
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "認証設定を保存しました。",
+			"googleEnabled": "Google 認証を有効にしました。",
+			"googleDisabled": "Google 認証を無効にしました。",
+			"twoFactorRequired": "二要素認証が必須になりました。",
+			"twoFactorNotRequired": "二要素認証は必須ではなくなりました。",
+			"removed": "Google OAuth の認証情報を削除しました。"
+		},
+		"errors": {
+			"save": "認証設定を保存できませんでした。",
+			"update": "認証設定を更新できませんでした。",
+			"twoFactor": "二要素認証の要件を更新できませんでした。",
+			"remove": "Google OAuth の認証情報を削除できませんでした。"
+		},
+		"remove": {
+			"title": "Google OAuth の認証情報を削除しますか？",
+			"description": "新しい認証情報が設定されるまで、Google でのサインインは無効になります。",
+			"confirm": "認証情報を削除"
+		},
+		"security": "セキュリティ",
+		"twoFactor": {
+			"title": "二要素認証を必須にする",
+			"description": "認証アプリを設定していないメンバーは、このワークスペースを使用する前に設定する必要があります。",
+			"label": "すべてのユーザーに 2FA を必須にする"
+		},
+		"methods": {
+			"title": "サインイン方法",
+			"description": "Google のみの認証が有効でない限り、パスワードでのサインインは常に利用できます。"
+		},
+		"google": {
+			"configured": "設定済み（クライアント ID の末尾: {last4}）",
+			"notConfigured": "未設定",
+			"label": "Google 認証を有効にする",
+			"clientId": "クライアント ID",
+			"clientSecret": "クライアントシークレット",
+			"keepCurrent": "現在の値を維持する場合は空欄のままにしてください",
+			"redirectUri": "承認済みのリダイレクト URI"
+		},
+		"exclusive": {
+			"title": "Google のみの認証",
+			"description": "パスワードでのサインインと、パスワードによる招待の承諾を無効にします。",
+			"label": "Google のみの認証を必須にする"
+		}
+	},
+	"workspaceComputers": {
+		"title": "メンバーのコンピューター",
+		"allow": "接続済みのコンピューターを許可",
+		"description": "Harnesst デスクトップアプリでこのサーバーを開いたメンバーは、自分のコンピューター上でエージェントにコマンドの実行やファイルの操作を許可できます。各メンバーがアクセスできるのは自分のコンピューターのみです。",
+		"error": "この設定を更新できませんでした。"
+	},
+	"workspaceModelAccess": {
+		"title": "支払い方法",
+		"description": "このワークスペースでモデルの料金を支払う方法です。方法を無効にしても、キーや接続済みのプランは保持され、使用されなくなるだけです。",
+		"error": "支払い方法を更新できませんでした。",
+		"apiKeys": {
+			"title": "ワークスペースの API キー",
+			"description": "プロバイダーの API キーと Ollama。料金はワークスペースが支払います。",
+			"label": "ワークスペースの API キーを許可"
+		},
+		"subscriptions": {
+			"title": "メンバーのサブスクリプション",
+			"description": "各メンバーが、自分の Claude または ChatGPT のプランでモデルを実行します。",
+			"label": "メンバーのサブスクリプションを許可"
+		}
+	},
+	"workspaceChannels": {
+		"title": "サイドチャネル",
+		"description": "ワークスペースで各チャネルを有効にしてから、ボットが属するエージェントでそのボットを設定してください。",
+		"loadError": "{channel} の設定を読み込めませんでした。",
+		"updateError": "{channel} の設定を更新できませんでした。",
+		"botsEnabled": "エージェント固有のボットで有効",
+		"botsDisabled": "すべてのエージェントのボットで無効",
+		"numbersEnabled": "エージェント固有の電話番号で有効",
+		"numbersDisabled": "すべてのエージェントの電話番号で無効",
+		"enableSlack": "Slack 通知を有効にする",
+		"enableTelegram": "Telegram のサイドチャネルを有効にする",
+		"enableWhatsApp": "WhatsApp のサイドチャネルを有効にする"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "オブザーバビリティの設定を保存しました。",
+			"enabled": "オブザーバビリティを有効にしました。",
+			"disabled": "オブザーバビリティを無効にしました。"
+		},
+		"errors": {
+			"save": "オブザーバビリティの設定を保存できませんでした。",
+			"update": "オブザーバビリティの設定を更新できませんでした。"
+		},
+		"sendTraces": "トレースを Langfuse に送信",
+		"configured": "設定済み（公開鍵の末尾: {last4}）",
+		"notConfigured": "未設定",
+		"baseUrl": "ベース URL",
+		"publicKey": "公開鍵",
+		"secretKey": "秘密鍵",
+		"keepCurrent": "現在の値を維持する場合は空欄のままにしてください",
+		"timeout": "タイムアウト（秒）"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# 件追加}}",
+			"removed": "{count, plural, other {# 件削除}}",
+			"noChanges": "変更なし",
+			"synced": "カタログを同期しました。{changes}（{count, plural, other {# 個のモデル}}）。",
+			"title": "カタログ",
+			"rowTitle": "モデルカタログ",
+			"description": "すべてのプロバイダーについて、モデル、料金、機能の最新の一覧を取得します。",
+			"syncing": "同期中…",
+			"sync": "カタログを同期"
+		},
+		"credentials": {
+			"subscriptionsOnly": "メンバーのサブスクリプションのみ",
+			"connectedTo": "{url} に接続済み",
+			"endpointMissing": "エンドポイントが設定されていません",
+			"keyEndingIn": "API キーの末尾: {last4}",
+			"keyConfigured": "API キー設定済み",
+			"environment": "デプロイ環境のキー",
+			"adc": "Google アプリケーションのデフォルト認証情報",
+			"noKeySubscriptions": "API キーなし、メンバーのサブスクリプションのみ",
+			"noKey": "API キーなし"
+		},
+		"status": {
+			"keySaved": "{provider} の API キーを保存しました。",
+			"usesEnvironment": "{provider} はデプロイ環境のキーを使用するようになりました。",
+			"usesAdc": "{provider} は Google アプリケーションのデフォルト認証情報を使用するようになりました。",
+			"keyRemoved": "{provider} の API キーを削除しました。",
+			"ollamaConnected": "Ollama に接続しました。{discovered, plural, other {# 個のモデルを検出}}し、そのうち {available, plural, other {# 個がツールに対応しています}}。",
+			"ollamaRefreshed": "Ollama を更新しました。{discovered, plural, other {# 個のモデルが見つかり}}、そのうち {available, plural, other {# 個がツールに対応しています}}。",
+			"ollamaDisconnected": "Ollama の接続を解除しました。",
+			"syncedNotRefreshed": "{summary} 以下の一覧を更新できませんでした。ページを再読み込みしてください。"
+		},
+		"errors": {
+			"syncOnMount": "カタログを同期できませんでした。既存のカタログを表示しています。",
+			"sync": "カタログを同期できませんでした。もう一度お試しください。",
+			"keySave": "{provider} の API キーを保存できませんでした。",
+			"keyRemove": "{provider} の API キーを削除できませんでした。",
+			"ollamaConnect": "Ollama に接続できませんでした。バックエンドからその URL に到達できるか確認してください。",
+			"ollamaRefresh": "Ollama からモデルを更新できませんでした。",
+			"ollamaDisconnect": "Ollama の接続を解除できませんでした。",
+			"modelUpdate": "{name} を更新できませんでした。もう一度お試しください。",
+			"defaultUpdate": "既定のモデルを更新できませんでした。もう一度お試しください。",
+			"quickUpdate": "クイックモデルを更新できませんでした。もう一度お試しください。"
+		},
+		"defaults": {
+			"title": "既定値",
+			"description": "チャット、トリガー、Slack メッセージでモデルが選択されていない場合に使用されます。",
+			"defaultModel": "既定のモデル",
+			"defaultModelDescription": "新しいチャットと Slack の会話はこのモデルで開始されます。",
+			"automatic": "自動",
+			"quickModel": "クイックモデル",
+			"quickModelDescription": "ツールの選択など、短い中間ステップを実行します。",
+			"sameAsConversation": "会話と同じ"
+		},
+		"providers": {
+			"title": "プロバイダー",
+			"description": "プロバイダーを接続してから、メンバーがチャットやトリガーで選択できるモデルを有効にしてください。カタログの新しいモデルは無効の状態で追加されます。",
+			"descriptionSubscriptions": "このワークスペースでは API キーが無効になっています。有効なモデルは、各メンバー自身の Claude または ChatGPT のサブスクリプションで実行されます。カタログの新しいモデルは無効の状態で追加されます。",
+			"loadError": "ワークスペースのモデルを読み込めませんでした。",
+			"empty": "利用できるモデルプロバイダーはありません。",
+			"noModels": "モデルなし",
+			"enabledCount": "{total} 個中 {enabled} 個が有効"
+		},
+		"subscriptionNote": "メンバーは、プロフィールから接続した自分の {plan} サブスクリプションで、有効なモデルを実行することもできます。",
+		"ollama": {
+			"baseUrl": "Ollama のベース URL",
+			"connecting": "接続中…",
+			"connectAndRefresh": "接続して更新",
+			"connect": "接続",
+			"disconnect": "接続解除",
+			"hint": "バックエンドがホスト上で動作している場合は <mono>localhost:11434</mono>、Docker からは <mono>host.docker.internal:11434</mono>、またはバックエンドから到達できる任意の URL を使用してください。"
+		},
+		"key": {
+			"replacePlaceholder": "現在のキーを置き換える新しい API キー",
+			"label": "{provider} の API キー",
+			"save": "キーを保存",
+			"replace": "キーを置き換え"
+		},
+		"search": "{provider} のモデルを検索",
+		"models": {
+			"noMatch": "検索に一致するモデルはありません。",
+			"empty": "このプロバイダーで利用できるモデルはありません。",
+			"notFoundOnOllama": "Ollama に見つかりません",
+			"deprecated": "サポート終了",
+			"noTools": "ツール非対応",
+			"multimodal": "マルチモーダル",
+			"structuredOutput": "構造化出力",
+			"default": "既定",
+			"quick": "クイック",
+			"enableLabel": "{name}（{id}）を有効化"
+		}
+	}
+}

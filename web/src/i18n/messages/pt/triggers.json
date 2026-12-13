@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "espaço de trabalho",
+		"triggers": "gatilhos",
+		"new": "novo"
+	},
+	"status": {
+		"active": "Ativo",
+		"paused": "Pausado"
+	},
+	"actions": {
+		"new": "Novo gatilho",
+		"runNow": "Executar agora",
+		"pause": "Pausar",
+		"resume": "Retomar",
+		"duplicate": "Duplicar"
+	},
+	"tabs": {
+		"frequency": "Frequência",
+		"webhook": "Webhook",
+		"mcp": "Servidores MCP",
+		"skills": "Skills",
+		"subagents": "Subagentes",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Notificações push",
+		"runOnce": "Executar uma vez",
+		"autoComplete": "Concluir automaticamente"
+	},
+	"deleteDialog": {
+		"title": "Excluir este gatilho?",
+		"description": "A configuração dele será removida permanentemente. O histórico de execuções existente não é afetado.",
+		"confirm": "Excluir gatilho"
+	},
+	"errors": {
+		"update": "Falha ao atualizar o gatilho.",
+		"run": "Falha ao executar o gatilho.",
+		"delete": "Falha ao excluir o gatilho.",
+		"updateRetry": "Falha ao atualizar o gatilho. Tente novamente.",
+		"runRetry": "Falha ao executar o gatilho. Tente novamente.",
+		"deleteRetry": "Falha ao excluir o gatilho. Tente novamente."
+	},
+	"selectTrigger": "Selecionar {name}",
+	"unknownAgent": "Agente desconhecido",
+	"modelUnavailable": "Modelo indisponível",
+	"page": {
+		"title": "Gatilhos",
+		"intro": "Execute agentes automaticamente com uma programação ou a partir de um webhook externo.",
+		"searchPlaceholder": "Pesquisar gatilhos…"
+	},
+	"new": {
+		"heading": "Como ele deve começar?",
+		"intro": "Escolha o evento que inicia o agente. O tipo de gatilho não pode ser alterado depois da criação.",
+		"schedule": {
+			"title": "Programação",
+			"description": "Execute um agente automaticamente seguindo uma programação recorrente."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Exponha uma URL exclusiva e execute um agente sempre que ela receber um POST."
+		}
+	},
+	"editor": {
+		"create": "Criar gatilho",
+		"saveError": "Falha ao salvar o gatilho.",
+		"discard": {
+			"title": "Descartar as alterações não salvas?",
+			"description": "As edições do gatilho serão perdidas e não poderão ser recuperadas.",
+			"confirm": "Descartar alterações"
+		},
+		"name": {
+			"label": "Nome do gatilho",
+			"placeholder": "O que este gatilho faz?"
+		},
+		"project": {
+			"label": "Projeto",
+			"placeholder": "Pesquisar projetos",
+			"none": "Nenhum projeto",
+			"inherited": "O acesso é herdado de {project}.",
+			"inheritedManage": "O acesso é herdado de {project}. Alterá-lo aqui compartilha o projeto inteiro."
+		},
+		"folder": {
+			"label": "Pasta",
+			"placeholder": "Pesquisar pastas",
+			"root": "Raiz do projeto"
+		},
+		"agent": "Agente",
+		"pushNotificationsDescription": "Notifica o proprietário do gatilho quando uma execução termina, falha ou precisa de uma resposta.",
+		"runOnceWebhookDescription": "Pausa este gatilho após a primeira chamada do webhook, para uma ação pontual. A execução e o histórico são mantidos, e você pode retomá-lo depois.",
+		"runOnceScheduleDescription": "Pausa este gatilho assim que ele é disparado, para um lembrete pontual. A execução e o histórico são mantidos, e você pode retomá-lo depois.",
+		"autoCompleteDescription": "Marca a conversa de cada execução como concluída assim que ela é bem-sucedida. Execuções com falha e execuções aguardando aprovação ficam abertas.",
+		"instructions": {
+			"label": "Instruções",
+			"placeholder": "A mensagem enviada ao agente em cada execução…"
+		},
+		"webhook": {
+			"title": "Uma URL exclusiva será gerada",
+			"description": "Cada POST inicia uma nova conversa. Você pode copiar o endpoint depois de criar o gatilho.",
+			"overrides": "Substituições opcionais no POST",
+			"fallback": "Qualquer valor omitido usa a configuração deste gatilho."
+		}
+	},
+	"detail": {
+		"starting": "Iniciando…",
+		"copyError": "Não foi possível copiar a URL do webhook.",
+		"ranOnce": "Executado uma vez, agora pausado",
+		"listeningOnce": "Aguardando uma solicitação POST",
+		"listening": "Aguardando solicitações POST",
+		"webhookDisabled": "Webhook desativado",
+		"runsOnceAt": "Executa uma vez <mono>{when}</mono>",
+		"nextRunAt": "Próxima execução <mono>{when}</mono>",
+		"nextRunPending": "Próxima execução pendente",
+		"noScheduledRuns": "Nenhuma execução programada",
+		"modelUnavailable": "O modelo usado por este gatilho ({model}) não está mais disponível neste espaço de trabalho, então este gatilho não pode ser executado. Escolha outro modelo em Editar ou peça a um administrador do espaço de trabalho para reativá-lo.",
+		"noModel": "Nenhum modelo está disponível neste espaço de trabalho, então este gatilho não pode ser executado. Peça a um administrador do espaço de trabalho para ativar um.",
+		"agent": "Agente",
+		"settings": "Configurações",
+		"instructions": "Instruções",
+		"runHistory": "Histórico de execuções",
+		"runHistoryHint": "Últimos 30 dias",
+		"webhook": {
+			"addParam": "Adicionar <code>{param}</code> ao link",
+			"waitOn": "As chamadas a este link ficam abertas até a execução terminar e retornam a resposta do agente. Só o link copiado muda, não o gatilho.",
+			"waitOff": "As chamadas a este link retornam imediatamente enquanto a execução continua em segundo plano. Só o link copiado muda, não o gatilho.",
+			"appendOn": "As instruções enviadas na solicitação são adicionadas depois das instruções deste gatilho. Só o link copiado muda, não o gatilho.",
+			"appendOff": "As instruções enviadas na solicitação substituem as instruções deste gatilho. Só o link copiado muda, não o gatilho.",
+			"payload": "Envie um JSON com <code>agent_id</code>, <code>model_id</code> e <code>instructions</code> opcionais. Os campos omitidos usam os padrões mostrados aqui."
+		}
+	},
+	"summary": {
+		"title": "O que este gatilho faz",
+		"theAgent": "o agente",
+		"schedule": "{schedule}, {agent} inicia uma nova conversa e executa estas instruções por conta própria.",
+		"cron": "Na programação {cron}, {agent} inicia uma nova conversa e executa estas instruções por conta própria.",
+		"webhook": "Quando este webhook recebe um POST, {agent} inicia uma nova conversa usando estes padrões e as substituições enviadas."
+	},
+	"list": {
+		"noProject": "Nenhum projeto",
+		"projectNotVisible": "Projeto não visível",
+		"optionState": "{label}: {enabled, select, true {ativado} other {desativado}}",
+		"on": "Ativado",
+		"off": "Desativado",
+		"copyName": "{name} (cópia)",
+		"duplicated": "Duplicado como “{name}” e pausado.",
+		"duplicateError": "Não foi possível duplicar o gatilho.",
+		"selectAllTriggers": "Selecionar todos os gatilhos",
+		"selectAll": "Selecionar tudo",
+		"columns": {
+			"agent": "Agente",
+			"project": "Projeto",
+			"frequency": "Frequência",
+			"nextRun": "Próxima execução",
+			"visibility": "Visibilidade",
+			"options": "Opções",
+			"usage": "Este mês"
+		},
+		"onRequest": "Sob demanda",
+		"bulkDelete": {
+			"title": "Excluir os gatilhos selecionados?",
+			"description": "As configurações deles serão removidas permanentemente. O histórico de execuções existente não é afetado.",
+			"failed": "Falha ao excluir."
+		},
+		"empty": {
+			"title": "Nenhum gatilho ainda",
+			"description": "Execute um agente com uma programação ou a partir de um webhook externo."
+		},
+		"noMatch": "Nenhum gatilho corresponde a “{search}”.",
+		"clearSearch": "Limpar pesquisa",
+		"noScopeMatch": "Nenhum gatilho corresponde a este filtro de visibilidade.",
+		"noActive": "Nenhum gatilho ativo.",
+		"noPaused": "Nenhum gatilho pausado."
+	},
+	"card": {
+		"options": "Opções do gatilho",
+		"runOnceHint": "Este gatilho se pausa assim que é disparado.",
+		"autoComplete": "Conclui automaticamente",
+		"autoCompleteHint": "A conversa de cada execução é marcada como concluída assim que ela é bem-sucedida.",
+		"modelUnavailableHint": "O modelo usado por este gatilho ({model}) não está mais disponível, então ele não pode ser executado.",
+		"noModelHint": "Nenhum modelo está disponível neste espaço de trabalho, então este gatilho não pode ser executado."
+	},
+	"resources": {
+		"noAgentTitle": "Selecione um agente primeiro",
+		"noAgentDescription": "As ferramentas permitidas, o sandbox, as skills e os subagentes dele vão aparecer aqui.",
+		"loading": "Carregando os recursos do agente…",
+		"loadError": "Não foi possível carregar os recursos deste agente.",
+		"search": {
+			"mcp": "Pesquisar servidores MCP e ferramentas",
+			"skills": "Pesquisar skills",
+			"subagents": "Pesquisar subagentes",
+			"sandbox": "Pesquisar sandboxes"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Projeto vinculado",
+		"group": "Grupo",
+		"project": "Projeto"
+	},
+	"nextRuns": {
+		"title": "Próximas execuções",
+		"error": "Não é possível calcular esta programação.",
+		"empty": "Escolha uma programação para ver as próximas execuções."
+	},
+	"runHistory": {
+		"empty": "Nenhuma execução ainda.",
+		"running": "Em execução",
+		"failed": "Falhou"
+	},
+	"timezone": {
+		"searchLabel": "Pesquisar fusos horários",
+		"searchPlaceholder": "Pesquisar fuso horário…",
+		"empty": "Nenhum fuso horário encontrado."
+	},
+	"defaultModel": {
+		"agent": "Padrão do agente",
+		"workspace": "Padrão do espaço de trabalho"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Todos os dias",
+			"weekdays": "Dias úteis (seg. a sex.)",
+			"weekly": "Uma vez por semana",
+			"biweekly": "A cada duas semanas",
+			"monthly": "Uma vez por mês",
+			"custom": "Personalizado…",
+			"raw": "Cron personalizado"
+		},
+		"at": "às",
+		"openTimePicker": "Abrir o seletor de horário",
+		"on": "Em",
+		"onDay": "No dia",
+		"repeatEvery": "Repetir a cada",
+		"units": {
+			"day": "{count, plural, one {dia} other {dias}}",
+			"week": "{count, plural, one {semana} other {semanas}}",
+			"days": "dias",
+			"weeks": "semanas"
+		},
+		"onDays": "Nos dias",
+		"editAsCustom": "Editar como personalizado",
+		"timezone": "Fuso horário",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, =1 {#º} other {#}}",
+		"daily": "Todos os dias",
+		"weekdays": "Dias úteis",
+		"weekly": "Toda semana, {day}",
+		"biweekly": "A cada duas semanas, {day}",
+		"monthly": "Todo mês no dia {day, selectordinal, =1 {#º} other {#}}",
+		"everyNDays": "{count, plural, one {Todos os dias} other {A cada # dias}}",
+		"weeklyOn": "Toda semana: {days}",
+		"biweeklyOn": "A cada duas semanas: {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} às {time}",
+		"today": "Hoje, {time}",
+		"tomorrow": "Amanhã, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

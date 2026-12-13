@@ -1,0 +1,61 @@
+{
+	"agents": "Ajanlar",
+	"agentFallback": "Ajan",
+	"agentCount": "{count, plural, one {# ajan} other {# ajan}}",
+	"effort": {
+		"label": "Akıl yürütme düzeyi",
+		"default": "Varsayılan ({level})",
+		"auto": "Otomatik"
+	},
+	"usedBy": {
+		"title": "Kullananlar"
+	},
+	"agentPicker": {
+		"title": "Bir ajan seçin",
+		"description": "Çalıştırmalar bu ajanın araçlarıyla yürütülür",
+		"search": "Bir ajan arayın…",
+		"empty": "Ajan bulunamadı."
+	},
+	"multiPicker": {
+		"placeholder": "Ajanları seç",
+		"search": "Ajanlarda ara",
+		"empty": "Ajan bulunamadı",
+		"selected": "{count} seçili",
+		"selectMatches": "Eşleşenleri seç",
+		"selectAll": "Tümünü seç"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Seçtiğiniz ajanlar {name} sunucusunun araçlarını kullanabilir. Bunu daha sonra her ajanın ayarlarından değiştirebilirsiniz.",
+		"descriptionSkill": "Seçtiğiniz ajanlar {name} becerisini uygulayabilir. Bunu daha sonra her ajanın ayarlarından değiştirebilirsiniz.",
+		"addFailed": "Eklenemedi.",
+		"added": "{name}, {count, plural, one {# ajana} other {# ajana}} eklendi.",
+		"title": "{name} ajanlara eklensin mi?",
+		"notAdded": "{count, plural, one {# ajana} other {# ajana}} eklenemedi:",
+		"notNow": "Şimdi değil",
+		"adding": "Ekleniyor…",
+		"submit": "Ajanlara ekle",
+		"submitCount": "{count, plural, one {# ajana ekle} other {# ajana ekle}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Seçtiğiniz ajanlar {name} sunucusunun araçlarını kullanabilir.",
+		"descriptionSkill": "Seçtiğiniz ajanlar {name} becerisini uygulayabilir.",
+		"updateFailed": "Güncellenemedi.",
+		"lockedNote": "Yapılandıramadığınız {count, plural, one {# ajan} other {# ajan}} tarafından da kullanılıyor.",
+		"notUpdated": "{count, plural, one {# ajanda} other {# ajanda}} güncellenemedi:",
+		"changedAdded": "{name}, {added, plural, one {# ajana} other {# ajana}} eklendi.",
+		"changedRemoved": "{name}, {removed, plural, one {# ajandan} other {# ajandan}} kaldırıldı.",
+		"changedBoth": "{name}, {added, plural, one {# ajana} other {# ajana}} eklendi ve {removed, plural, one {# ajandan} other {# ajandan}} kaldırıldı.",
+		"add": "Ajanlara ekle",
+		"manage": "Ajanları yönet",
+		"title": "{name} kullanan ajanlar"
+	},
+	"modelPicker": {
+		"placeholder": "Model seç",
+		"unavailable": "<name>{model}</name><muted>, kullanılamıyor</muted>",
+		"title": "Bir model seçin",
+		"description": "Talimatları çalıştıracak modeli seçin",
+		"search": "Modellerde ara…",
+		"currently": "Şu anki: {name}",
+		"empty": "Model bulunamadı."
+	}
+}

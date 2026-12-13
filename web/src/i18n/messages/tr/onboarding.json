@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Bir LLM bağlayın",
+		"description": "Nasıl ödeyeceğinizi seçin, bir sağlayıcı bağlayın, ardından çalışma alanınızın kullanabileceği modelleri seçin. Kimlik bilgileri saklanmadan önce şifrelenir.",
+		"howYouPay": "Nasıl ödersiniz",
+		"howPaidAria": "Modellerin ödeme şekli",
+		"billing": {
+			"apiKey": "API anahtarı",
+			"apiKeyDescription": "Bir sağlayıcıya token başına ödeyin veya bir Ollama uç noktası belirtin.",
+			"subscription": "Abonelik",
+			"subscriptionDescription": "Kendi Claude veya ChatGPT planınızla oturum açın."
+		},
+		"yourPlan": "Planınız",
+		"planDescriptionDesktop": "Planınızın modelleri sizin için hemen etkinleştirilir, bunlara aşağıda ince ayar yapabilirsiniz.",
+		"planDescription": "Planınız kendi sohbetlerinizi ve tetikleyicilerinizi çalıştırır, modelleri de hemen etkinleştirilir. Diğer üyeler çalışma alanının API anahtarını kullanır veya profillerinden kendi planlarını bağlar.",
+		"enablingModels": "Planınızın modelleri etkinleştiriliyor…",
+		"footerKeys": "Anahtarları daha sonra <strong>Ayarlar → Modeller</strong> bölümünden ekleyebilir veya değiştirebilirsiniz",
+		"footerSubscriptions": "Aboneliklerinizi daha sonra <strong>Profil → Bağlı hesaplar</strong> bölümünden yönetebilirsiniz",
+		"continueToAgents": "Ajanlara devam et",
+		"openingAgents": "Ajanlar açılıyor…"
+	}
+}

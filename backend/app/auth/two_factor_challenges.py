@@ -47,8 +47,11 @@ async def record_challenge_attempt(user_id: UUID, jti: str) -> None:
         raise InvalidCredentialsError("Invalid or expired two-factor challenge")
     if user_attempts > _MAX_USER_ATTEMPTS:
         minutes = max(1, math.ceil(user_ttl / 60))
-        unit = "minute" if minutes == 1 else "minutes"
-        raise TooManyAttemptsError(f"Too many attempts. Try again in {minutes} {unit}.")
+        if minutes == 1:
+            raise TooManyAttemptsError("Too many attempts. Try again in 1 minute.")
+        raise TooManyAttemptsError(
+            f"Too many attempts. Try again in {minutes} minutes."
+        )
     if challenge_attempts > _MAX_CHALLENGE_ATTEMPTS:
         raise TooManyAttemptsError("Too many attempts. Sign in again to continue.")
 

@@ -2,6 +2,7 @@
 
 import { Building2, Search, UserRound, X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { WorkspaceAvatar } from "@/components/ui/workspace-avatar";
 import { cn } from "@/lib/utils";
@@ -9,8 +10,17 @@ import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 import type { TabDefinition } from "./settings-tab-bar";
 
-function matches(tab: TabDefinition, query: string): boolean {
-	const haystack = `${tab.label} ${tab.group ?? ""} ${tab.keywords ?? ""}`.toLocaleLowerCase();
+type TabsT = ReturnType<typeof useTranslations<"settings.tabs">>;
+
+function matches(tab: TabDefinition, query: string, t: TabsT): boolean {
+	const haystack = [
+		t(`labels.${tab.labelKey}`),
+		tab.groupKey ? t(`groups.${tab.groupKey}`) : "",
+		t(`keywords.${tab.labelKey}`),
+		tab.keywords ?? "",
+	]
+		.join(" ")
+		.toLocaleLowerCase();
 	return query
 		.toLocaleLowerCase()
 		.split(/\s+/)
@@ -39,6 +49,8 @@ export function SettingsNav({
 	onSwitchScope: () => void;
 	canSwitchScope: boolean;
 }) {
+	const t = useTranslations("settings.nav");
+	const tTabs = useTranslations("settings.tabs");
 	const [query, setQuery] = useState("");
 	const user = useUserStore((state) => state.user);
 	const workspace = useWorkspacesStore((state) =>
@@ -47,18 +59,18 @@ export function SettingsNav({
 
 	const groups = useMemo(() => {
 		const visible = query.trim()
-			? tabs.filter((tab) => matches(tab, query.trim()))
+			? tabs.filter((tab) => matches(tab, query.trim(), tTabs))
 			: tabs;
-		const ordered: { label: string | undefined; tabs: TabDefinition[] }[] = [];
+		const ordered: { groupKey: TabDefinition["groupKey"]; tabs: TabDefinition[] }[] = [];
 		for (const tab of visible) {
 			const last = ordered.at(-1);
-			if (last && last.label === tab.group) last.tabs.push(tab);
-			else ordered.push({ label: tab.group, tabs: [tab] });
+			if (last && last.groupKey === tab.groupKey) last.tabs.push(tab);
+			else ordered.push({ groupKey: tab.groupKey, tabs: [tab] });
 		}
 		return ordered;
-	}, [tabs, query]);
+	}, [tabs, query, tTabs]);
 
-	const workspaceName = workspace?.name ?? "Workspace";
+	const workspaceName = workspace?.name ?? t("workspace");
 
 	return (
 		<aside className="hidden w-[248px] shrink-0 flex-col border-r border-border bg-sidebar/40 lg:flex dark:border-white/[0.06] dark:bg-white/[0.012]">
@@ -66,7 +78,7 @@ export function SettingsNav({
 				{canSwitchScope && (
 					<div
 						role="tablist"
-						aria-label="Settings scope"
+						aria-label={t("scope")}
 						className="mb-4 grid grid-cols-2 rounded-[9px] border border-input bg-hover/60 p-0.5 dark:border-white/10 dark:bg-white/[0.04]"
 					>
 						{(["personal", "workspace"] as const).map((value) => {
@@ -93,7 +105,7 @@ export function SettingsNav({
 										<Building2 aria-hidden className="size-3.5 shrink-0" />
 									)}
 									<span className="truncate">
-										{value === "personal" ? "Personal" : "Workspace"}
+										{value === "personal" ? t("personal") : t("workspace")}
 									</span>
 								</button>
 							);
@@ -122,13 +134,13 @@ export function SettingsNav({
 						/>
 					)}
 					<h1 className="min-w-0 truncate font-display text-[17px] font-semibold text-foreground">
-						{scope === "workspace" ? workspaceName : "Your settings"}
+						{scope === "workspace" ? workspaceName : t("yourSettings")}
 					</h1>
 				</div>
 				<p className="mt-1.5 px-1 text-[12px] leading-[1.45] text-meta dark:text-panel-dim">
 					{scope === "workspace"
-						? "Applies to every member of this workspace."
-						: "Only affects your account and this browser."}
+						? t("workspaceScope")
+						: t("personalScope")}
 				</p>
 				<div className="relative mt-4">
 					<Search
@@ -148,14 +160,14 @@ export function SettingsNav({
 								if (first) onSelect(first.key);
 							}
 						}}
-						placeholder="Search settings"
-						aria-label="Search settings"
+						placeholder={t("search")}
+						aria-label={t("search")}
 						className="h-8 w-full rounded-[8px] border border-transparent bg-hover pr-7 pl-8 text-[12.5px] text-foreground outline-none transition-colors placeholder:text-meta focus:border-brand/60 dark:bg-white/[0.06] dark:placeholder:text-panel-dim [&::-webkit-search-cancel-button]:hidden"
 					/>
 					{query && (
 						<button
 							type="button"
-							aria-label="Clear search"
+							aria-label={t("clearSearch")}
 							onClick={() => {
 								setQuery("");
 							}}
@@ -168,23 +180,23 @@ export function SettingsNav({
 			</div>
 
 			<nav
-				aria-label={scope === "workspace" ? "Workspace settings" : "Your settings"}
+				aria-label={scope === "workspace" ? t("workspaceSettings") : t("yourSettings")}
 				className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 			>
 				{groups.length === 0 && (
 					<p className="px-2.5 py-2 text-[12.5px] text-meta dark:text-panel-dim">
-						No settings match.
+						{t("noMatch")}
 					</p>
 				)}
 				{groups.map((group) => (
-					<div key={group.label ?? "main"} className="mb-4 last:mb-0">
-						{group.label && (
+					<div key={group.groupKey ?? "main"} className="mb-4 last:mb-0">
+						{group.groupKey && (
 							<p className="mb-1 px-2.5 text-[12px] font-medium text-meta dark:text-panel-dim">
-								{group.label}
+								{tTabs(`groups.${group.groupKey}`)}
 							</p>
 						)}
 						<ul className="flex flex-col gap-px">
-							{group.tabs.map(({ key, label, icon: Icon }) => {
+							{group.tabs.map(({ key, labelKey, icon: Icon }) => {
 								const active = key === activeKey;
 								const count = counts?.[key];
 								return (
@@ -212,7 +224,7 @@ export function SettingsNav({
 														: "text-meta dark:text-panel-dim",
 												)}
 											/>
-											<span className="min-w-0 flex-1 truncate">{label}</span>
+											<span className="min-w-0 flex-1 truncate">{tTabs(`labels.${labelKey}`)}</span>
 											{count !== undefined && count !== null && (
 												<span className="font-mono text-[10.5px] text-meta dark:text-panel-dim">
 													{count}

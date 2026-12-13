@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { SkillSourceStatus } from "@/types/skills";
 
@@ -8,22 +9,31 @@ import type { SkillSourceStatus } from "@/types/skills";
  * apart by type, the badge by copy. An empty repository used to read as
  * UNREACHABLE, which pointed at the network instead of at the repository.
  */
-function badgeFor(status: SkillSourceStatus | null): { label: string; className: string } {
+type BadgeLabel =
+	| "synced"
+	| "needsToken"
+	| "empty"
+	| "unreachable"
+	| "notFound"
+	| "invalid"
+	| "neverSynced";
+
+function badgeFor(status: SkillSourceStatus | null): { labelKey: BadgeLabel; className: string } {
 	switch (status) {
 		case "ok":
-			return { label: "Synced", className: "bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300" };
+			return { labelKey: "synced", className: "bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300" };
 		case "auth":
-			return { label: "Needs a token", className: "bg-warning-bg text-warning" };
+			return { labelKey: "needsToken", className: "bg-warning-bg text-warning" };
 		case "empty":
-			return { label: "Empty", className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body" };
+			return { labelKey: "empty", className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body" };
 		case "unavailable":
-			return { label: "Unreachable", className: "bg-warning-bg text-warning" };
+			return { labelKey: "unreachable", className: "bg-warning-bg text-warning" };
 		case "not_found":
-			return { label: "Not found", className: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15" };
+			return { labelKey: "notFound", className: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15" };
 		case "invalid":
-			return { label: "Invalid", className: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15" };
+			return { labelKey: "invalid", className: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15" };
 		case null:
-			return { label: "Never synced", className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body" };
+			return { labelKey: "neverSynced", className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body" };
 	}
 }
 
@@ -36,6 +46,7 @@ export function SourceStatusBadge({
 	title?: string | null;
 	className?: string;
 }) {
+	const t = useTranslations("skills.sourceStatus");
 	const badge = badgeFor(status);
 	return (
 		<span
@@ -46,7 +57,7 @@ export function SourceStatusBadge({
 				className,
 			)}
 		>
-			{badge.label}
+			{t(badge.labelKey)}
 		</span>
 	);
 }

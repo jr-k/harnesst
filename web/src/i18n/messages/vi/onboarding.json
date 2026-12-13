@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Kết nối một LLM",
+		"description": "Chọn cách thanh toán, kết nối một nhà cung cấp, rồi chọn các mô hình mà không gian làm việc của bạn có thể dùng. Thông tin xác thực được mã hóa trước khi lưu.",
+		"howYouPay": "Cách bạn thanh toán",
+		"howPaidAria": "Cách thanh toán cho mô hình",
+		"billing": {
+			"apiKey": "Khóa API",
+			"apiKeyDescription": "Trả tiền cho nhà cung cấp theo token, hoặc trỏ tới một điểm cuối Ollama.",
+			"subscription": "Gói đăng ký",
+			"subscriptionDescription": "Đăng nhập bằng gói Claude hoặc ChatGPT của riêng bạn."
+		},
+		"yourPlan": "Gói của bạn",
+		"planDescriptionDesktop": "Các mô hình của gói được bật cho bạn ngay lập tức, và bạn có thể tinh chỉnh chúng bên dưới.",
+		"planDescription": "Gói này chạy các cuộc trò chuyện và trình kích hoạt của riêng bạn, và các mô hình của gói được bật ngay. Các thành viên khác dùng khóa API của không gian làm việc hoặc kết nối gói riêng từ hồ sơ của họ.",
+		"enablingModels": "Đang bật các mô hình trong gói của bạn…",
+		"footerKeys": "Bạn có thể thêm hoặc thay khóa sau trong <strong>Cài đặt → Mô hình</strong>",
+		"footerSubscriptions": "Bạn có thể quản lý các gói đăng ký sau trong <strong>Hồ sơ → Tài khoản đã kết nối</strong>",
+		"continueToAgents": "Tiếp tục tới tác tử",
+		"openingAgents": "Đang mở tác tử…"
+	}
+}

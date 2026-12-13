@@ -9,6 +9,7 @@ from app.artifacts.service import ArtifactService
 from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
 from app.exceptions import DomainValidationError
+from app.i18n import translate
 from app.integrations.channels.protocol import ChannelProtocolAdapter
 from app.integrations.whatsapp.client import WhatsAppAPIError, WhatsAppClient
 from app.integrations.whatsapp.db_models import (
@@ -30,6 +31,7 @@ from app.runtime.runs.models import RunDB
 from app.runtime.runs.service import RunService
 from app.runtime.runs.state import RunStatus, is_mcp_reauth_error
 from app.threads.repository import ThreadRepository
+from app.users.repository import UserRepository
 
 
 logger = logging.getLogger(__name__)
@@ -72,12 +74,15 @@ class WhatsAppRunConsumer(DeliveryConsumer):
         self.delivery = cast(WhatsAppDelivery, record.delivery or {})
         self.redis = redis
         self.show_harnesst_link = True
+        self.language: str | None = None
 
     async def _config(self):
         async with AsyncSessionLocal() as db:
             config = await WhatsAppConnectionService(db).get_runtime(
                 UUID(self.delivery["whatsapp_connection_id"])
             )
+            user = await UserRepository(db).get(self.record.user_id)
+        self.language = user.language if user is not None else None
         if config is not None:
             self.show_harnesst_link = config.show_harnesst_link
         return config
@@ -95,13 +100,16 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             record = await RunService(self.redis).get(self.record.id)
             final = text.strip()
             if record.status is RunStatus.interrupted and not final:
-                final = "Approval required."
+                final = translate(self.language, "Approval required.")
             elif record.status is RunStatus.cancelled and not final:
-                final = "Stopped."
+                final = translate(self.language, "Stopped.")
             elif record.status in {RunStatus.error, RunStatus.timeout} and not final:
-                final = "Sorry, something went wrong while generating a response."
+                final = translate(
+                    self.language,
+                    "Sorry, something went wrong while generating a response.",
+                )
             elif not final:
-                final = "Done."
+                final = translate(self.language, "Done.")
             chunks = [
                 final[offset : offset + WHATSAPP_TEXT_CHUNK]
                 for offset in range(0, len(final), WHATSAPP_TEXT_CHUNK)
@@ -123,7 +131,11 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             } and is_mcp_reauth_error(record.error):
                 await self._send_text(
                     config,
-                    "Reconnect this agent's MCP servers in Harnesst, then try again.",
+                    translate(
+                        self.language,
+                        "Reconnect this agent's MCP servers in Harnesst, then try "
+                        "again.",
+                    ),
                 )
             cursor.completed = True
             await self._save_cursor(cursor)
@@ -136,8 +148,11 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             try:
                 await self._send_text(
                     config,
-                    "Sorry, I could not deliver the complete response. "
-                    "Open the conversation in Harnesst to continue.",
+                    translate(
+                        self.language,
+                        "Sorry, I could not deliver the complete response. "
+                        "Open the conversation in Harnesst to continue.",
+                    ),
                 )
             except Exception:
                 logger.exception(
@@ -146,7 +161,8 @@ class WhatsAppRunConsumer(DeliveryConsumer):
 
     async def _stream(self, config) -> tuple[str, ChannelProtocolAdapter]:
         adapter = ChannelProtocolAdapter(
-            show_tool_callouts=self.delivery.get("show_tool_callouts", True)
+            show_tool_callouts=self.delivery.get("show_tool_callouts", True),
+            language=self.language,
         )
         text = ""
         last_typing = time.monotonic()
@@ -158,7 +174,9 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             if _is_failed_terminal(event):
                 error = (event["params"]["data"] or {}).get("error")
                 if error and not is_mcp_reauth_error(str(error)):
-                    text += "\n\nError: The run could not be completed."
+                    text += "\n\n" + translate(
+                        self.language, "Error: The run could not be completed."
+                    )
             else:
                 text += "".join(adapter.texts(event))
             now = time.monotonic()
@@ -233,8 +251,11 @@ class WhatsAppRunConsumer(DeliveryConsumer):
         if failed:
             await self._send_text(
                 config,
-                "A generated file could not be attached here. "
-                "Open the conversation in Harnesst to download it.",
+                translate(
+                    self.language,
+                    "A generated file could not be attached here. "
+                    "Open the conversation in Harnesst to download it.",
+                ),
             )
 
     async def _post_approvals(self, config) -> None:
@@ -246,10 +267,16 @@ class WhatsAppRunConsumer(DeliveryConsumer):
         if scope is None:
             return
         if is_elicitation(scope.interrupt.value):
-            tool_name = scope.interrupt.value.get("tool_name") or "An MCP tool"
+            tool_name = scope.interrupt.value.get("tool_name") or translate(
+                self.language, "An MCP tool"
+            )
             await self._send_text(
                 config,
-                f"{tool_name} needs more information. Answer in Harnesst.",
+                translate(
+                    self.language,
+                    "{tool_name} needs more information. Answer in Harnesst.",
+                    tool_name=tool_name,
+                ),
             )
             await self._post_harnesst_link(config, elicitation=True)
             return
@@ -288,8 +315,7 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             for request, row in zip(requests, rows, strict=True):
                 if row.message_id is not None or row.decision is not None:
                     continue
-                subagent = f" for {scope.subagent_type}" if scope.subagent_type else ""
-                details = str(request.get("input") or "")
+                details = str(request.get("input") or "")[:900]
                 gateway = WhatsAppOutboundGateway(
                     db,
                     config,
@@ -297,9 +323,24 @@ class WhatsAppRunConsumer(DeliveryConsumer):
                     recipient_type=self.delivery["recipient_type"],
                 )
                 if self.delivery["recipient_type"] == "individual":
+                    prompt = (
+                        translate(
+                            self.language,
+                            "Approve {tool_name} for {subagent}?\n{details}",
+                            tool_name=request["tool_name"],
+                            subagent=scope.subagent_type,
+                            details=details,
+                        )
+                        if scope.subagent_type
+                        else translate(
+                            self.language,
+                            "Approve {tool_name}?\n{details}",
+                            tool_name=request["tool_name"],
+                            details=details,
+                        )
+                    )
                     row.message_id = await gateway.send_approval(
-                        f"Approve {request['tool_name']}{subagent}?\n{details[:900]}",
-                        row.token,
+                        prompt, row.token, self.language
                     )
                 else:
                     await self._post_harnesst_link(config, approval=True)
@@ -322,18 +363,15 @@ class WhatsAppRunConsumer(DeliveryConsumer):
             )
         if thread is None:
             return
-        prefix = (
-            "Approve in Harnesst"
+        url = f"{auth_settings.FRONTEND_URL}/agents/{thread.agent_id}/chat/{thread.id}"
+        text = (
+            translate(self.language, "Approve in Harnesst: {url}", url=url)
             if approval
-            else "Answer in Harnesst"
+            else translate(self.language, "Answer in Harnesst: {url}", url=url)
             if elicitation
-            else "View in Harnesst"
+            else translate(self.language, "View in Harnesst: {url}", url=url)
         )
-        await self._send_text(
-            config,
-            f"{prefix}: {auth_settings.FRONTEND_URL}/agents/"
-            f"{thread.agent_id}/chat/{thread.id}",
-        )
+        await self._send_text(config, text)
 
     async def _cursor(self) -> WhatsAppDeliveryCursorDB:
         async with AsyncSessionLocal() as db:

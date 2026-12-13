@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Legg til underagent",
+		"add": "Legg til {name}",
+		"hasOwnSubagents": "Har egne underagenter",
+		"searchPlaceholder": "Søk i agenter …",
+		"empty": "Ingen agenter kan legges til som underagenter."
+	},
+	"addTool": {
+		"add": "Legg til {name}",
+		"sandboxes": "Sandkasser",
+		"mcpServers": "MCP-servere",
+		"loadError": "Arbeidsområdets MCP-servere kunne ikke lastes inn.",
+		"loadErrorRetry": "{error} Lukk og åpne dialogboksen igjen for å prøve på nytt.",
+		"noServers": "Fant ingen MCP-servere. Begynn med å legge til en MCP-server i arbeidsområdet.",
+		"addMcpServer": "Legg til MCP-server",
+		"allEnabled": "Alle servere i arbeidsområdet er allerede aktivert for denne agenten.",
+		"addSandbox": "Legg til sandkasse",
+		"addTool": "Legg til verktøy",
+		"descriptions": {
+			"mcp": "Koble til verktøy fra en MCP-server i arbeidsområdet.",
+			"sandbox": "Gi agenten et isolert miljø for kodekjøring.",
+			"all": "Utvid agentens evner."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Arkivert",
+		"intro": "Gjenopprett agenten for å gjøre den tilgjengelig igjen, eller slett den permanent sammen med hele chatthistorikken.",
+		"deleteWarning": "Dette sletter permanent agenten, verktøytilkoblingene og alle samtaler som har brukt den. Dette kan ikke angres.",
+		"deletePermanently": "Slett permanent",
+		"restore": "Gjenopprett",
+		"restoring": "Gjenoppretter …",
+		"restoreError": "Agenten kunne ikke gjenopprettes. Prøv igjen.",
+		"deleteError": "Agenten kunne ikke slettes. Prøv igjen."
+	},
+	"card": {
+		"select": "Velg {name}",
+		"defaultAgent": "Standardagent",
+		"byOwner": "av {name}",
+		"noAccess": "Ingen tilgang",
+		"options": "Agentalternativer",
+		"duplicate": "Dupliser",
+		"noDescription": "Ingen beskrivelse oppgitt.",
+		"noAccessMessage": "Du har ikke tillatelse til å se denne agenten. Be agentens eier eller en administrator for arbeidsområdet om tilgang."
+	},
+	"channelDialog": {
+		"backAria": "Tilbake til konfigurasjonen",
+		"required": "Påkrevd",
+		"tokenConfigured": "Token konfigurert",
+		"keepCurrent": "La stå tomt for å beholde gjeldende",
+		"discoveryOverride": "Hvordan MCP-verktøy når modellen for denne tilkoblingen, noe som overstyrer agentens egen innstilling.",
+		"discovery": "Hvordan MCP-verktøy når modellen for denne tilkoblingen.",
+		"acceptDescription": "Agentens tillatelser kontrolleres ved hver melding.",
+		"callouts": {
+			"title": "Vis verktøymeldinger",
+			"description": "Vis verktøynavn mens agenten jobber. Slå av for å bare beholde tekstsvaret."
+		},
+		"harnesstLink": {
+			"title": "Vis Harnesst-lenke",
+			"description": "Ta med «Vis i Harnesst» i vellykkede svar."
+		},
+		"workspaceDisabled": "{provider} er deaktivert for arbeidsområdet. En administrator må aktivere det i Innstillinger / Integrasjoner / Meldinger.",
+		"disconnect": "Koble fra",
+		"saveConnection": "Lagre tilkobling"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Ivrig",
+			"lazy": "Lat",
+			"precision": "Presisjon",
+			"allCapabilities": "Aktiver alle evner"
+		},
+		"descriptions": {
+			"eager": "Last inn alle MCP-skjemaer",
+			"lazy": "Velg servere per prompt",
+			"precision": "Hent verktøy adaptivt",
+			"allCapabilities": "Tving alle konfigurerte ressurser",
+			"forceAll": "Tving alle"
+		}
+	},
+	"common": {
+		"collapse": "Skjul",
+		"expand": "Vis",
+		"thisTrigger": "Denne utløseren",
+		"newConversations": "Nye samtaler",
+		"lazyEnablesIt": "Lat modus aktiverer den i alle samtaler",
+		"allowForTrigger": "Tillat {name} for denne utløseren",
+		"enableByDefaultAria": "Aktiver {name} som standard i nye samtaler"
+	},
+	"duplicate": {
+		"copyName": "{name} kopi",
+		"success": "Duplisert som «{name}».",
+		"imageNotCopied": "Duplisert som «{name}», men bildet kunne ikke kopieres.",
+		"error": "Agenten kunne ikke dupliseres."
+	},
+	"editor": {
+		"breadcrumb": "agenter",
+		"unsaved": "Ikke lagret",
+		"testInChat": "Test i chat",
+		"testInChatTitle": "Åpner den ekte chatten med den sist lagrede konfigurasjonen",
+		"discardButton": "Forkast",
+		"createAgent": "Opprett agent",
+		"tabs": {
+			"instructions": "Instruksjoner",
+			"versions": "Versjoner",
+			"versionsAlert": "Instruksjonene avviker fra produksjonsversjonen i Langfuse",
+			"options": "Alternativer",
+			"permissions": "Tillatelser",
+			"more": "Mer"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP-servere",
+			"skills": "Ferdigheter",
+			"subagents": "Underagenter",
+			"slack": "Sidekanaler",
+			"sandbox": "Sandkasse"
+		},
+		"capabilitySearch": {
+			"mcp": "Søk i MCP-servere og verktøy",
+			"skills": "Søk i ferdigheter",
+			"subagents": "Søk i underagenter",
+			"slack": "Søk i sidekanaler",
+			"sandbox": "Søk i sandkasser"
+		},
+		"toasts": {
+			"promoteFailed": "Lagret, men Langfuse-versjonen kunne ikke forfremmes.",
+			"imageUploadFailed": "Agenten ble opprettet, men bildet kunne ikke lastes opp.",
+			"defaultCleared": "{name} er ikke lenger standardagent.",
+			"defaultSet": "{name} er nå standardagent."
+		},
+		"errors": {
+			"save": "Agenten kunne ikke lagres.",
+			"archive": "Agenten kunne ikke arkiveres.",
+			"defaultAgent": "Standardagenten kunne ikke oppdateres."
+		},
+		"discard": {
+			"title": "Vil du forkaste ulagrede endringer?",
+			"description": "Endringene dine går tapt og kan ikke gjenopprettes.",
+			"confirm": "Forkast endringer",
+			"subagentDescription": "Hvis du åpner underagenten, forlater du siden og endringene dine forkastes.",
+			"leave": "Forkast og forlat"
+		},
+		"archive": {
+			"title": "Vil du arkivere denne agenten?",
+			"description": "Agenten er ikke lenger tilgjengelig for nye chatter. Du kan gjenopprette den senere fra visningen med arkiverte agenter.",
+			"confirm": "Arkiver agent"
+		},
+		"duplicate": {
+			"title": "Vil du duplisere den lagrede agenten?",
+			"description": "De ulagrede endringene dine er ikke en del av den lagrede konfigurasjonen. Hvis du dupliserer, forlater du utkastet og kopierer den sist lagrede versjonen.",
+			"confirm": "Dupliser lagret versjon"
+		},
+		"default": {
+			"removeTitle": "Fjern som standard for arbeidsområdet",
+			"setTitle": "Angi som standard for arbeidsområdet",
+			"setting": "Angir …",
+			"remove": "Fjern standard",
+			"set": "Angi som standard"
+		},
+		"menu": {
+			"threadHistory": "Vis samtalehistorikk",
+			"duplicate": "Dupliser"
+		},
+		"identity": {
+			"change": "Endre agentens identitet",
+			"changeTitle": "Endre identitet"
+		},
+		"fields": {
+			"namePlaceholder": "Agentnavn",
+			"optional": "(Valgfritt)",
+			"descriptionPlaceholder": "Beskriv hva agenten gjør"
+		},
+		"instructions": {
+			"empty": "Ingen instruksjoner",
+			"placeholder": "Skriv inn instruksjoner for agenten din …",
+			"langfuseHint": "Disse instruksjonene avviker fra produksjonsversjonen i Langfuse. Se fanen <link>Versjoner</link>."
+		},
+		"options": {
+			"conversationDefaults": "Standardverdier for samtaler",
+			"conversationDefaultsDescription": "Brukes automatisk når en samtale starter med denne agenten.",
+			"defaultModel": "Standardmodell",
+			"defaultModelReadDescription": "Brukes for nye samtaler.",
+			"defaultModelDescription": "Forhåndsvalgt når en samtale starter med denne agenten.",
+			"reasoningEffort": "Resonneringsinnsats",
+			"reasoningEffortReadDescription": "Styrer hvor dypt modellen resonnerer.",
+			"reasoningEffortDescription": "Brukes med agentens standardmodell.",
+			"effortDefault": "Standard ({effort})",
+			"effortAuto": "Auto",
+			"workspaceDefault": "Arbeidsområdets standard",
+			"useWorkspaceDefault": "Bruk arbeidsområdets standard",
+			"webSearch": "Nettsøk",
+			"webSearchReadDescription": "Innebygd søk fra den valgte modelleverandøren.",
+			"webSearchDescription": "Bruker den valgte modelleverandørens innebygde søk når det er tilgjengelig. Ingen MCP-server kreves.",
+			"webSearchAria": "Aktiver innebygd nettsøk",
+			"codeMode": "Kodemodus",
+			"codeModeReadDescription": "MCP-verktøy som kan kalles fra skript i sandkassen.",
+			"codeModeDescription": "Lar agenten kalle MCP-verktøyene sine fra skript i sandkassen, for å kjede kall og behandle store resultater. Verktøy som krever godkjenning, forblir direkte kall.",
+			"codeModeAria": "Aktiver kodemodus",
+			"codeModeNeedsSandboxAria": "Kodemodus krever en sandkasse",
+			"needsSandbox": "Krever en sandkasse",
+			"needsSandboxDescription": "Kodemodus kjører MCP-verktøyene dine fra skript, og skript trenger et sted å kjøre. Legg til en sandkasse i fanen Sandkasse for å slå det på.",
+			"browser": "Nettleser",
+			"browserReadDescription": "En nettleser ved siden av samtalen i skrivebordsappen.",
+			"browserDescription": "Åpner en nettleser ved siden av samtalen i skrivebordsappen for å surfe, fylle ut skjemaer og veilede deg trinn for trinn. Bare mens skrivebordsappen er åpen.",
+			"browserAria": "Aktiver nettleseren"
+		},
+		"toolDiscovery": {
+			"title": "AI-basert verktøyoppdagelse",
+			"readDescription": "Laster inn relevante verktøyskjemaer ved behov.",
+			"description": "Finner relevante MCP-verktøy før de fullstendige skjemaene lastes inn. Alle aktiverte verktøy forblir søkbare.",
+			"modes": {
+				"disabled": "Ivrig",
+				"lazy": "Lat",
+				"local": "Presisjon"
+			},
+			"descriptions": {
+				"disabled": "last inn alle MCP-skjemaer",
+				"lazy": "velg servere per prompt",
+				"local": "hent verktøy adaptivt"
+			}
+		}
+	},
+	"identity": {
+		"change": "Endre agentens identitet",
+		"type": "Identitetstype",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Bilde"
+		},
+		"customFurColor": "Egendefinert pelsfarge",
+		"shape": "Form {shape}",
+		"customAgentColor": "Egendefinert agentfarge",
+		"image": "Agentens bilde"
+	},
+	"langfuse": {
+		"loadingVersions": "Laster inn versjoner …",
+		"publishedNotice": "v{version} er publisert med etiketten {label}. Produksjonsversjonen som vises her, er uendret.",
+		"adminsOnly": "Bare administratorer for arbeidsområdet kan publisere til Langfuse.",
+		"noVersions": "Ingen Langfuse-versjoner ennå. Lagre agenten, og publiser deretter instruksjonene fra denne fanen.",
+		"version": "Langfuse-versjon",
+		"selectVersion": "Velg en versjon",
+		"noCommitMessage": "Ingen commit-melding",
+		"pickedNoticeAdmin": "Når du lagrer, blir <strong>v{version}</strong> produksjonsversjonen i Langfuse.",
+		"pickedNoticeMember": "Når du lagrer, blir <strong>v{version}</strong> agentens instruksjoner. Produksjonsversjonen i Langfuse forblir uendret.",
+		"replace": {
+			"title": "Vil du erstatte de ulagrede endringene dine?",
+			"description": "Hvis du laster inn v{version}, erstattes de gjeldende instruksjonene. De ulagrede endringene dine går tapt.",
+			"confirm": "Erstatt"
+		},
+		"manageTitle": "Administrer agentens instruksjoner med Langfuse",
+		"manageDescription": "Publiser de lagrede instruksjonene som en produksjonsprompt. Langfuse tar vare på versjonshistorikken for eksterne brukere.",
+		"firstVersionPlaceholder": "Publiser første versjon av {name}",
+		"diverged": "Produksjonsprompten i Langfuse og agentens instruksjoner har sklidd fra hverandre.",
+		"commitMessagePlaceholder": "Commit-melding (valgfritt)"
+	},
+	"langfusePublish": {
+		"title": "Publiser til Langfuse",
+		"description": "Se gjennom etiketten og den offentlige konfigurasjonen før du publiserer de lagrede instruksjonene som en ny promptversjon.",
+		"commitMessage": "Commit-melding",
+		"label": "Etikett",
+		"publicConfig": "Offentlig konfigurasjon",
+		"publicConfigWarning": "Denne konfigurasjonen er synlig for alle brukere med tilgang til Langfuse-prosjektet. Ikke ta med legitimasjon, tokens eller hemmeligheter. URL-er med legitimasjon, spørreparametere eller fragmenter avvises.",
+		"publish": "Publiser",
+		"publishing": "Publiserer …",
+		"reachError": "Kunne ikke nå Langfuse",
+		"publishError": "Publiseringen til Langfuse mislyktes"
+	},
+	"list": {
+		"deletePermanently": "Slett permanent",
+		"archive": "Arkiver",
+		"archiving": "Arkiverer …",
+		"actionFailed": "Handlingen mislyktes.",
+		"bulkDelete": {
+			"title": "Vil du slette de valgte agentene permanent?",
+			"description": "Dette fjerner permanent agentene, verktøytilkoblingene og alle samtaler som har brukt dem."
+		},
+		"bulkArchive": {
+			"title": "Vil du arkivere de valgte agentene?",
+			"description": "Arkiverte agenter er ikke lenger tilgjengelige for chat og automatiseringer, men kan gjenopprettes senere."
+		},
+		"empty": {
+			"archived": {
+				"title": "Ingen arkiverte agenter",
+				"subtitle": "Agenter du arkiverer, vises her, der de kan gjenopprettes eller slettes permanent."
+			},
+			"none": {
+				"title": "Opprett din første agent",
+				"subtitle": "Agenter hjelper teamet ditt med å automatisere oppgaver og få tilgang til dataverktøyene deres.",
+				"action": "Opprett en agent"
+			},
+			"search": {
+				"title": "Fant ingen agenter",
+				"subtitle": "Prøv å justere søket for å finne det du leter etter.",
+				"action": "Tøm søket"
+			},
+			"filter": {
+				"title": "Ingen agenter samsvarer med dette filteret",
+				"subtitle": "Velg et annet synlighetsfilter."
+			}
+		},
+		"defaultGroup": "Standard"
+	},
+	"mcpServer": {
+		"allTools": "Alle verktøy",
+		"allToolsDescription": "Bruk én godkjenningspolicy på alle verktøy",
+		"moreTools": "{count, plural, one {# verktøy til. Rull for å laste inn} other {# verktøy til. Rull for å laste inn}}",
+		"allowDuringRuns": "Tillat denne MCP-serveren under automatiserte kjøringer",
+		"settingsAria": "Innstillinger for {name}",
+		"requestFailed": {
+			"title": "Verktøyene kunne ikke lastes inn",
+			"detail": "Harnesst kunne ikke fullføre verktøyforespørselen.",
+			"action": "Sjekk serverstatusen og prøv igjen."
+		},
+		"status": {
+			"unavailable": "Ikke tilgjengelig",
+			"connected": "Tilkoblet",
+			"notConnected": "Ikke tilkoblet"
+		},
+		"checkAgain": "Sjekk igjen",
+		"connect": {
+			"title": "Koble til kontoen din",
+			"apiKey": "Serveren trenger din egen API-nøkkel.",
+			"headers": "Serveren trenger dine egne verdier for HTTP-hoder.",
+			"auth": "Serveren krever autentisering.",
+			"button": "Koble til"
+		},
+		"loadingTools": "Laster inn verktøy …",
+		"unavailable": {
+			"title": "Serveren er midlertidig utilgjengelig",
+			"description": "Agenten kan fortsatt svare, men serverens verktøy hoppes over."
+		},
+		"noTools": "Ingen aktiverte verktøy tilgjengelig",
+		"seeDescriptions": "Se fullstendige beskrivelser",
+		"disable": "Deaktiver {name}"
+	},
+	"page": {
+		"title": "Agenter",
+		"intro": "Assistenter koblet til teamets verktøy. Chat med dem, eller la utløsere kjøre dem etter en tidsplan.",
+		"searchPlaceholder": "Søk i agenter …",
+		"newAgent": "Ny agent",
+		"tabs": {
+			"active": "Aktive",
+			"archived": "Arkiverte"
+		},
+		"forbidden": {
+			"title": "Utilstrekkelige rettigheter",
+			"message": "Du trenger minst redaktørrettigheter for å opprette agenter."
+		}
+	},
+	"permissions": {
+		"save": "Lagre tillatelser",
+		"searchPlaceholder": "Søk etter brukere med navn eller e-post …",
+		"unnamed": "Uten navn",
+		"noUsers": "Fant ingen brukere.",
+		"remove": "Fjern {name}",
+		"user": "bruker",
+		"empty": "Ingen tillatelser angitt. Søk etter brukere for å legge dem til."
+	},
+	"roles": {
+		"owner": "Eier",
+		"admin": "Administrator",
+		"editor": "Redaktør",
+		"member": "Medlem"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Tillat denne sandkassen under automatiserte kjøringer",
+		"enableByDefault": "Aktiver denne sandkassen som standard",
+		"disable": "Deaktiver {name}",
+		"tools": {
+			"execute": "Kjør skallkommandoer i miljøet",
+			"ls": "Vis filer i en katalog med metadata (størrelse, endringstid)",
+			"read_file": "Les filinnhold med linjenumre, støtter offset/limit for store filer",
+			"write_file": "Opprett nye filer",
+			"edit_file": "Utfør nøyaktige strengerstatninger i filer (med modus for global erstatning)",
+			"glob": "Finn filer som samsvarer med mønstre (f.eks. **/*.py)",
+			"grep": "Søk i filinnhold med flere utdatamoduser (bare filer, innhold med kontekst eller antall)"
+		}
+	},
+	"serverDefaults": {
+		"title": "Innstillinger for {name}",
+		"description": "Hvordan denne serveren starter i nye samtaler.",
+		"enabledInNew": "Aktivert i nye samtaler",
+		"lazyOverride": "Lat modus aktiverer den i alle samtaler.",
+		"perConversation": "Brukere kan fortsatt slå den på eller av i hver samtale.",
+		"explanation": "Agentens verktøyoppdagelse bruker ressursvalg (Ivrig eller Presisjon): modellen ser bare verktøyene fra MCP-serverne som er aktivert i samtalen. Hvis du slår av dette, holdes {name} utenfor nye samtaler til noen aktiverer den.",
+		"lazyExplanation": "I lat modus er alle servere aktivert, og en ruter velger de relevante for hver melding, så denne innstillingen har ingen effekt. Det samme gjelder en samtale som er byttet til Lat eller Tving alle."
+	},
+	"sideChannels": {
+		"title": "Sidekanaler",
+		"add": "Legg til sidekanal",
+		"intro": "La folk bruke denne agenten fra eksterne samtaler.",
+		"checking": "Kontrollerer tilkoblinger …",
+		"empty": "Ingen sidekanaler konfigurert",
+		"noMatch": "Ingen sidekanaler samsvarer med «{query}»",
+		"configure": "Konfigurer",
+		"pickerDescription": "Velg hvor folk kan snakke med denne agenten.",
+		"providers": {
+			"slack": "Installer en dedikert bot i et Slack-arbeidsområde.",
+			"telegram": "Koble til en BotFather-bot for direktemeldinger og grupper.",
+			"whatsApp": "Koble til en dedikert Meta-app og et telefonnummer for Cloud API."
+		},
+		"slackWorkspace": "Slack-arbeidsområde",
+		"telegramBot": "Telegram-bot",
+		"status": {
+			"workspaceDisabled": "Deaktivert i arbeidsområdet",
+			"connected": "Tilkoblet",
+			"paused": "Satt på pause"
+		},
+		"errors": {
+			"load": "Noen sidekanaltilkoblinger kunne ikke lastes inn.",
+			"saveSlack": "Slack-tilkoblingen kunne ikke lagres.",
+			"telegramPhoto": "Boten er tilkoblet, men profilbildet kunne ikke angis.",
+			"saveTelegram": "Telegram-tilkoblingen kunne ikke lagres.",
+			"saveWhatsApp": "WhatsApp-tilkoblingen kunne ikke lagres.",
+			"disconnectSlack": "Slack-boten kunne ikke kobles fra.",
+			"disconnectTelegram": "Telegram-boten kunne ikke kobles fra.",
+			"disconnectWhatsApp": "WhatsApp kunne ikke kobles fra."
+		},
+		"disconnect": {
+			"title": "Vil du koble fra {name}?",
+			"confirm": "Koble fra",
+			"slackFallback": "dette Slack-arbeidsområdet",
+			"telegramFallback": "denne Telegram-boten",
+			"whatsAppFallback": "dette WhatsApp-nummeret",
+			"slackDescription": "Nye Slack-meldinger når ikke lenger agenten. Eksisterende samtaler i {appName} forblir tilgjengelige.",
+			"telegramDescription": "Nye Telegram-meldinger når ikke lenger agenten. Eksisterende samtaler i {appName} forblir tilgjengelige.",
+			"whatsAppDescription": "Nye WhatsApp-meldinger når ikke lenger agenten. Eksisterende samtaler i {appName} forblir tilgjengelige."
+		}
+	},
+	"skills": {
+		"title": "Ferdigheter",
+		"unknownSkill": "ukjent ferdighet",
+		"add": "Legg til ferdighet",
+		"addNamed": "Legg til {name}",
+		"allowDuringRuns": "Tillat denne ferdigheten under automatiserte kjøringer",
+		"enableByDefault": "Aktiver denne ferdigheten som standard",
+		"scriptsInactive": "{count, plural, one {Det # skriptet kjører ikke her} other {De # skriptene kjører ikke her}}, denne agenten kjører ikke kode. Instruksjonene gjelder fortsatt.",
+		"turnOnCodeExecution": "Slå på kodekjøring",
+		"view": "Vis ferdighet",
+		"disable": "Deaktiver {name}",
+		"noMatch": "Ingen ferdigheter samsvarer med «{query}»",
+		"empty": "Ingen ferdigheter aktivert",
+		"dialogDescription": "Hvilken som helst ferdighet i arbeidsområdet. Instruksjonene gjelder for alle agenter; skript kjører bare på agenter med kodekjøring.",
+		"searchPlaceholder": "Søk i ferdigheter …",
+		"scriptsWontRun": "skript kjører ikke her, denne agenten kjører ikke kode",
+		"noSkills": "Ingen ferdigheter i arbeidsområdet ennå. <link>Skriv en</link>.",
+		"allEnabled": "Alle ferdigheter er allerede aktivert."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Trinn for å konfigurere agenten i Slack",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "Manuelt"
+			},
+			"setup": "Oppsett",
+			"sameEmail": "Medlemmer i Slack og {appName} må bruke samme e-postadresse.",
+			"icon": {
+				"title": "Angi appikonet",
+				"p1": "Slack-manifester kan ikke inneholde et ikon, så last opp agentens ikon én gang. Last det ned nedenfor, åpne deretter <strong>Settings → Basic Information</strong>, rull til <strong>Display Information</strong> og last det opp under <strong>App icon & Preview</strong>.",
+				"p2": "Slack godtar kvadratiske bilder fra 512 til 2000 px, så denne filen passer som den er. Slack lagrer ikonet med en gang og viser det på alle meldinger boten allerede har publisert."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Bruk agentmanifestet",
+					"p1": "For en ny app åpner du <link>Slack API Apps</link>, velger <strong>Create New App → From a manifest</strong> og velger deretter arbeidsområdet ditt. For en eksisterende app åpner du <strong>Settings → App Manifest</strong>. Lim inn denne JSON-en og bruk endringene. Den aktiverer Slacks gjeldende <strong>Agent view</strong>, som gjør boten tilgjengelig fra agentmenyen i stedet for at den bare oppfører seg som en vanlig app.",
+					"copyLabel": "Slack-appens manifest",
+					"p2": "Manifestet gir med vilje tillatelser bare via <strong>Bot Token Scopes</strong>. Denne sidekanalen bruker bottokenet <code>xoxb-</code> og bruker ikke <strong>User Token Scopes</strong>.",
+					"p3": "Det inkluderer <code>groups:history</code>, som lar agenten lese tidligere meldinger i en tråd i en privat kanal. Hvis appen ble installert før dette omfanget ble lagt til, bruker du manifestet på nytt og installerer appen på nytt."
+				},
+				"install": {
+					"title": "Installer appen",
+					"p1": "Slack ber deg vanligvis installere appen rett etter at manifestet er brukt, så dette kan allerede være gjort. Hvis du hoppet over det eller må installere på nytt, åpner du <strong>OAuth & Permissions</strong> og klikker <strong>Install to Workspace</strong> eller <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "Kopier legitimasjonen",
+					"p1": "I <strong>OAuth & Permissions</strong> kopierer du <strong>Bot User OAuth Token</strong> som begynner med <code>xoxb-</code>. Ikke bruk brukertokenet <code>xoxp-</code>.",
+					"p2": "Åpne deretter <strong>Settings → Basic Information</strong>. Under <strong>App Credentials</strong> klikker du <strong>Show</strong> ved siden av <strong>Signing Secret</strong> og kopierer den."
+				},
+				"verify": {
+					"title": "Lagre og bekreft",
+					"p1": "Gå tilbake til konfigurasjonsskjemaet, lim inn begge verdiene, aktiver boten og lagre.",
+					"p2": "Gå deretter tilbake til <strong>Event Subscriptions</strong> i Slack og klikk <strong>Retry</strong> hvis Request URL ikke er bekreftet ennå. Manifestet konfigurerer allerede bothendelser, interaktivitet og tillatelser, og deaktiverer Socket Mode."
+				},
+				"pin": {
+					"title": "Åpne eller fest agenten",
+					"p1": "Åpne menyen <strong>Agents</strong> øverst til høyre i Slack, velg denne boten, og behold eller fest den når Slack tilbyr det. Den åpnes nå som en dedikert agent i fanen Meldinger.",
+					"p2": "Du kan også invitere den til en offentlig kanal og nevne den med en forespørsel. Svarene forblir synlige i kanalen mens {appName} kontrollerer at avsenderen kan bruke denne agenten."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Opprett Slack-appen",
+					"p1": "Åpne <link>Slack API Apps</link>, velg <strong>Create New App → From scratch</strong>, og velg deretter Slack-arbeidsområdet ditt."
+				},
+				"socket": {
+					"title": "Deaktiver Socket Mode",
+					"p1": "Åpne <strong>Settings → Socket Mode</strong> og slå det av. {appName} bruker offentlige HTTP-tilbakekallings-URL-er; Slack skjuler feltene for Request URL mens Socket Mode er aktivert."
+				},
+				"agent": {
+					"title": "Aktiver agentopplevelsen",
+					"p1": "Åpne <strong>Features → Agents</strong> og aktiver agentfunksjonen. Legg til en kort beskrivelse av agenten. Velg den gjeldende <strong>Agent messaging experience</strong>, ikke den eldre Assistant-opplevelsen. Det er dette som gjør at boten vises i Slacks agentmeny.",
+					"p2": "Åpne deretter <strong>Features → App Home</strong>. Aktiver <strong>Messages Tab</strong>, la brukere sende meldinger derfra, og la fanen Home være deaktivert."
+				},
+				"scopes": {
+					"title": "Legg til bottillatelser",
+					"p1": "I <strong>OAuth & Permissions</strong> legger du til disse <strong>Bot Token Scopes</strong>:",
+					"p2": "Ikke legg dem til under <strong>User Token Scopes</strong>. Harnesst bruker bottokenet <code>xoxb-</code>, ikke et brukertoken <code>xoxp-</code>.",
+					"p3": "Historikkomfangene lar agenten lese tidligere meldinger i tråden der den nevnes. <code>groups:history</code> dekker private kanaler: uten det ser agenten bare meldingen som nevner den der. Leseomfangene for kanaler lar agenten finne riktig kanal ut fra et omtrentlig navn før den publiserer. Det offentlige skriveomfanget lar agenten publisere i offentlige kanaler. Private kanaler krever fortsatt en invitasjon. Reaksjonsomfangene lar den forstå eksisterende reaksjoner, bekrefte omtaler og legge til ønskede emoji-reaksjoner."
+				},
+				"install": {
+					"title": "Installer og kopier legitimasjonen",
+					"p1": "Installer eller installer appen på nytt fra <strong>OAuth & Permissions</strong> og kopier <strong>Bot User OAuth Token</strong> som begynner med <code>xoxb-</code>, ikke brukertokenet <code>xoxp-</code>.",
+					"p2": "I <strong>Settings → Basic Information → App Credentials</strong> klikker du <strong>Show</strong> ved siden av <strong>Signing Secret</strong> og kopierer den."
+				},
+				"events": {
+					"title": "Abonner på bothendelser",
+					"p1": "I <strong>Event Subscriptions</strong> aktiverer du hendelser og limer inn URL-en nedenfor. Under <strong>Subscribe to bot events</strong> klikker du <strong>Add Bot User Event</strong> og legger til <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> og <code>message.mpim</code>. Ikke bruk <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "Request URL for hendelser"
+				},
+				"interactivity": {
+					"title": "Aktiver interaktivitet",
+					"p1": "I <strong>Interactivity & Shortcuts</strong> aktiverer du interaktivitet og limer inn denne URL-en i <strong>Request URL</strong>. Hvis feltet mangler, deaktiverer du Socket Mode først.",
+					"copyLabel": "Request URL for interaksjoner"
+				},
+				"shortcut": {
+					"title": "Legg til meldingssnarveien",
+					"p1": "Fortsatt under <strong>Interactivity & Shortcuts</strong> klikker du <strong>Create New Shortcut</strong> og velger <strong>On messages</strong>.",
+					"p2": "Angi navnet <strong>Ask agent about message</strong>, tilbakekallings-ID-en <code>agent_message_shortcut</code> og beskrivelsen <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "Installer på nytt og test",
+					"p1": "Installer appen på nytt slik at Slack gir det nye agentomfanget. Kom tilbake hit og lagre tokenet <code>xoxb-</code> og Signing Secret.",
+					"p2": "Åpne Slacks meny <strong>Agents</strong> øverst til høyre, velg denne boten, og fest eller behold den der. Du kan også invitere den til en kanal og nevne den."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Opprett Slack-boten",
+				"configured": "Slack-tilkobling",
+				"new": "Legg til Slack-sidekanal"
+			},
+			"descriptions": {
+				"guide": "Én Slack-app eksponerer denne agenten i Slacks agentmeny.",
+				"configured": "Koblet til {name}.",
+				"fallback": "et Slack-arbeidsområde",
+				"new": "Gi denne agenten sin egen identitet i et Slack-arbeidsområde."
+			},
+			"workspaceDisabled": "Slack er deaktivert for arbeidsområdet. Du kan forberede denne boten nå, men en administrator må aktivere Slack før den kan svare.",
+			"install": {
+				"review": "Se gjennom Slack-installasjonen",
+				"title": "Installer i Slack",
+				"description": "Opprett Slack-appen, installer den i arbeidsområdet ditt og konfigurer tilbakekallings-URL-ene."
+			},
+			"credentials": {
+				"title": "Legg til Slack-legitimasjonen",
+				"description": "Kopier begge verdiene fra Slack-appen du nettopp opprettet.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signeringshemmelighet"
+			},
+			"discoveryTitle": "Verktøyoppdagelse i Slack",
+			"accept": "Godta Slack-forespørsler",
+			"mention": {
+				"title": "Krev @omtale i kanaltråder",
+				"description": "Ignorer kanalsvar som ikke nevner denne boten. Direktemeldinger godtas alltid."
+			},
+			"thinking": {
+				"title": "Vis tenkemelding",
+				"description": "Publiser en midlertidig «Jobber med saken …»-melding mens agenten forbereder svaret."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Underagenter",
+		"unknownAgent": "Ukjent agent",
+		"isSubagent": "Denne agenten brukes allerede som underagent og kan ikke ha egne underagenter.",
+		"add": "Legg til underagent",
+		"allowDuringRuns": "Tillat denne underagenten under automatiserte kjøringer",
+		"enableByDefault": "Aktiver denne underagenten som standard",
+		"open": "Åpne underagent",
+		"disable": "Deaktiver {name}",
+		"noMatch": "Ingen underagenter samsvarer med «{query}»",
+		"empty": "Ingen underagenter konfigurert"
+	},
+	"table": {
+		"selectAllAgents": "Velg alle agenter",
+		"selectAll": "Velg alle",
+		"columns": {
+			"mcpServers": "MCP-servere",
+			"subagents": "Underagenter",
+			"visibility": "Synlighet",
+			"owner": "Eier",
+			"access": "Tilgang",
+			"thisMonth": "Denne måneden"
+		},
+		"openMcpServer": "Åpne MCP-serveren {name}",
+		"openAgent": "Åpne agenten {name}",
+		"chat": "Chat",
+		"empty": "Ingen agenter her."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Trinn for å konfigurere Telegram-boten",
+			"heading": "Oppsett med BotFather",
+			"footer": "Hver Telegram-bot er bare koblet til denne agenten.",
+			"open": {
+				"title": "Åpne BotFather",
+				"p1": "Åpne <link>@BotFather i Telegram</link>. BotFather er Telegrams offisielle bot for å opprette og administrere andre boter.",
+				"p2": "Kontroller at kontoen har bekreftelsesmerket og brukernavnet <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "Opprett en ny bot",
+				"p1": "Send kommandoen <code>/newbot</code> til BotFather.",
+				"p2": "BotFather ber først om et visningsnavn og deretter om et unikt brukernavn."
+			},
+			"identity": {
+				"title": "Velg identiteten",
+				"p1": "Velg et gjenkjennelig visningsnavn for agenten. Det er navnet folk ser i samtaler.",
+				"p2": "Velg deretter et unikt brukernavn som slutter på <code>bot</code>, for eksempel <code>acme_support_bot</code>.",
+				"p3": "Hopp over profilbildet: når tilkoblingen lagres, brukes agentens ikon på boten. Hvis du heller vil angi det selv, sender du <code>/setuserpic</code> til BotFather med denne filen."
+			},
+			"token": {
+				"title": "Kopier bottokenet",
+				"p1": "BotFather returnerer et bottoken som ligner på <code>123456:ABC-DEF1234...</code>. Kopier hele verdien.",
+				"p2": "Hold dette tokenet privat. Alle som har det, kan styre boten. Harnesst lagrer det kryptert."
+			},
+			"groups": {
+				"title": "Aktiver gruppekontekst",
+				"p1": "Hvis agenten skal brukes i grupper, sender du <code>/setprivacy</code> til BotFather, velger denne boten og deretter <strong>Disable</strong>.",
+				"p2": "Dette lar boten beholde gruppekontekst i 30 dager. Omtaler og forumemner støttes fortsatt."
+			},
+			"save": {
+				"title": "Lim inn og lagre",
+				"p1": "Gå tilbake til forrige vindu, lim inn tokenet i <strong>Bottoken</strong> og lagre tilkoblingen.",
+				"p2": "Etter lagring legger du til boten i Telegram-gruppene der denne agenten skal være tilgjengelig."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Opprett Telegram-boten",
+				"configured": "Telegram-tilkobling",
+				"new": "Legg til Telegram-sidekanal"
+			},
+			"descriptions": {
+				"guide": "Opprett en dedikert bot med Telegrams offisielle BotFather.",
+				"configured": "Koblet til @{name}.",
+				"fallback": "Telegram-bot",
+				"new": "Gi denne agenten sin egen identitet på Telegram."
+			},
+			"setup": {
+				"review": "Se gjennom oppsettet med BotFather",
+				"start": "Konfigurer med BotFather",
+				"description": "Opprett boten, velg brukernavnet og kopier tokenet."
+			},
+			"credentials": {
+				"title": "Legg til Telegram-legitimasjonen",
+				"description": "Kopier tokenet fra BotFather-boten du nettopp opprettet.",
+				"openBot": "Åpne bot",
+				"botToken": "Bottoken"
+			},
+			"photo": {
+				"title": "Profilbilde",
+				"replace": "Erstatt botens Telegram-bilde med agentens ikon.",
+				"useOnSave": "Bruk agentens ikon som botens bilde når du lagrer.",
+				"apply": "Bruk ikon",
+				"switchAria": "Bruk agentens ikon som profilbilde",
+				"updated": "Profilbildet er oppdatert på Telegram.",
+				"failed": "Profilbildet kunne ikke angis."
+			},
+			"discoveryTitle": "Verktøyoppdagelse i Telegram",
+			"accept": "Godta Telegram-forespørsler",
+			"mention": {
+				"title": "Krev @omtale i grupper",
+				"description": "Bare omtaler starter en kjøring. Andre meldinger forblir tilgjengelige som kontekst."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Samtale uten tittel",
+		"unknownUser": "Ukjent bruker",
+		"loadError": "Samtalene kunne ikke lastes inn.",
+		"columns": {
+			"conversation": "Samtale",
+			"user": "Bruker",
+			"source": "Kilde",
+			"created": "Opprettet"
+		},
+		"breadcrumbAgents": "agenter",
+		"breadcrumbAgent": "agent",
+		"title": "Samtalehistorikk",
+		"intro": "Alle samtaler med denne agenten i arbeidsområdet, nyeste først.",
+		"backTo": "Tilbake til {name}",
+		"forbidden": {
+			"title": "Utilstrekkelige rettigheter",
+			"message": "Du har ikke tillatelse til å se samtalene til denne agenten."
+		},
+		"retry": "Prøv igjen",
+		"empty": "Ingen samtaler med denne agenten ennå.",
+		"itemLabel": "{count, plural, one {samtale} other {samtaler}}"
+	},
+	"tool": {
+		"accept": "Godta",
+		"reject": "Avvis",
+		"acceptForTrigger": "Godta {name} for denne utløseren",
+		"rejectForTrigger": "Avvis {name} for denne utløseren"
+	},
+	"toolList": {
+		"mcpServers": "MCP-servere",
+		"collapseAll": "Skjul alle",
+		"expandAll": "Vis alle",
+		"addServer": "Legg til server",
+		"noServersMatch": "Ingen MCP-servere samsvarer med «{query}»",
+		"noServers": "Ingen MCP-servere aktivert",
+		"sandboxes": "Sandkasser",
+		"addSandbox": "Legg til sandkasse",
+		"noSandboxesMatch": "Ingen sandkasser samsvarer med «{query}»",
+		"noSandbox": "Ingen sandkasse aktivert",
+		"turnOffCodeExecution": {
+			"title": "Vil du slå av kodekjøring?",
+			"confirm": "Slå av",
+			"description": "{count, plural, one {Dette etterlater # aktivert ferdighet uten skriptene sine: <strong>{names}</strong>. Den forblir aktivert, instruksjonene gjelder fortsatt, og skriptene hoppes over.} other {Dette etterlater # aktiverte ferdigheter uten skriptene sine: <strong>{names}</strong>. De forblir aktivert, instruksjonene gjelder fortsatt, og skriptene hoppes over.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "MCP-serveren {name}",
+		"subtitle": "Liste over alle verktøy som er tilgjengelige i MCP-serveren.",
+		"status": {
+			"always_allow": "Alltid tillatt",
+			"needs_approval": "Krever godkjenning",
+			"disabled": "Deaktivert"
+		},
+		"noDescription": "Ingen beskrivelse oppgitt.",
+		"copyFailed": "Kopieringen mislyktes",
+		"copyMarkdown": "Kopier som Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (satt på pause)",
+		"empty": "Ingen utløser kjører denne agenten ennå."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "Trinn for å konfigurere WhatsApp",
+			"heading": "Oppsett av Meta Cloud API",
+			"footer": "Hvert WhatsApp-nummer er bare koblet til denne agenten.",
+			"app": {
+				"title": "Opprett en Meta-app",
+				"p1": "Åpne <link>Meta for Developers</link>, opprett en bedriftsapp og legg deretter til produktet <strong>WhatsApp</strong>.",
+				"p2": "Bruk en dedikert Meta-app og et dedikert telefonnummer for denne agenten, slik at identiteten og webhookens livssyklus forblir isolert."
+			},
+			"phone": {
+				"title": "Koble til telefonnummeret",
+				"p1": "I <strong>WhatsApp / API Setup</strong> legger du til eller velger telefonnummeret denne agenten skal bruke.",
+				"p2": "Kopier <strong>Phone number ID</strong> og <strong>WhatsApp Business Account ID</strong>. Dette er numeriske identifikatorer, ikke telefonnummeret som vises."
+			},
+			"token": {
+				"title": "Opprett et permanent token",
+				"p1": "I Meta Business Settings oppretter du en systembruker og gir den tilgang til appen og WhatsApp-kontoen. Generer et permanent tilgangstoken med <code>whatsapp_business_messaging</code> og <code>whatsapp_business_management</code>.",
+				"p2": "Ikke bruk det midlertidige tokenet fra siden API Setup for en produksjonstilkobling."
+			},
+			"webhook": {
+				"title": "Konfigurer webhooken",
+				"p1": "I <strong>WhatsApp / Configuration</strong> velger du <strong>Edit</strong> under Webhook og angir disse verdiene.",
+				"callbackUrl": "Tilbakekallings-URL",
+				"verifyToken": "Bekreftelsestoken",
+				"saveFirst": "Lagre tilkoblingen først, og åpne deretter denne veiledningen igjen for å kopiere tilkoblingens tilbakekallings-URL og bekreftelsestoken.",
+				"p2": "Når Meta har bekreftet tilbakekallingen, abonnerer du WhatsApp Business-kontoen på feltet <code>messages</code>."
+			},
+			"secret": {
+				"title": "Kopier apphemmeligheten",
+				"p1": "Åpne <strong>App settings / Basic</strong>, vis <strong>App secret</strong> og kopier den. Harnesst bruker den til å bekrefte at webhook-forespørsler kommer fra Meta.",
+				"p2": "Hold apphemmeligheten og tilgangstokenet private. Begge lagres kryptert og returneres aldri av API-et."
+			},
+			"test": {
+				"title": "Lagre og test",
+				"p1": "Gå tilbake til konfigurasjonsskjemaet og skriv inn tilgangstokenet, apphemmeligheten, bedriftskontoens ID og telefonnummer-ID-en.",
+				"p2": "Aktiver tilkoblingen, lagre den og send deretter en WhatsApp-melding til det tilkoblede nummeret. Meta kan kreve en godkjent mal når agenten starter en samtale utenfor kundeservicevinduet på 24 timer."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Koble til Meta Cloud API",
+				"configured": "WhatsApp-tilkobling",
+				"new": "Legg til WhatsApp-sidekanal"
+			},
+			"descriptions": {
+				"guide": "Gi denne agenten en dedikert Meta-app og et dedikert telefonnummer.",
+				"configured": "Koblet til {name}.",
+				"fallback": "et WhatsApp-nummer",
+				"new": "Motta og svar på meldinger via WhatsApp Cloud API."
+			},
+			"setup": {
+				"review": "Se gjennom Meta-oppsettet",
+				"start": "Konfigurer Meta Cloud API",
+				"description": "Opprett appen, koble til et nummer og konfigurer webhooken."
+			},
+			"credentials": {
+				"title": "Legg til Meta-legitimasjonen",
+				"description": "Bruk identifikatorene og den permanente legitimasjonen for denne appen.",
+				"businessAccountId": "Bedriftskontoens ID",
+				"phoneNumberId": "Telefonnummer-ID",
+				"accessToken": "Tilgangstoken",
+				"accessTokenPlaceholder": "Permanent tilgangstoken",
+				"appSecret": "Apphemmelighet",
+				"appSecretPlaceholder": "Meta-appens hemmelighet",
+				"verifiedIdentity": "Bekreftet identitet: <value>{identity}</value>"
+			},
+			"discoveryTitle": "Verktøyoppdagelse i WhatsApp",
+			"accept": "Godta WhatsApp-forespørsler",
+			"typing": {
+				"title": "Vis skriveindikator",
+				"description": "Vis aktivitet mens agenten forbereder svaret."
+			},
+			"calloutsDescription": "Send korte oppdateringer mens agenten bruker verktøy."
+		}
+	}
+}

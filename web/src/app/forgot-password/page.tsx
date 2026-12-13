@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AuthShell } from "@/components/auth/auth-shell";
 import {
 	AuthErrorAlert,
@@ -13,6 +14,8 @@ import { requestPasswordReset } from "@/lib/api/resources/auth";
 
 
 export default function ForgotPasswordPage() {
+	const t = useTranslations("auth.forgotPassword");
+	const tf = useTranslations("auth.fields");
 	const [email, setEmail] = useState("");
 	const [error, setError] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
@@ -27,7 +30,7 @@ export default function ForgotPasswordPage() {
 			setIsSent(true);
 		} catch (err: unknown) {
 			setError(
-				getApiErrorMessage(err, "We could not send a password reset email"),
+				getApiErrorMessage(err, t("sendError")),
 			);
 		} finally {
 			setIsLoading(false);
@@ -36,14 +39,14 @@ export default function ForgotPasswordPage() {
 
 	return (
 		<AuthShell
-			title="Reset your password"
-			description="Enter your email and we will send you a secure link to choose a new password."
+			title={t("title")}
+			description={t("description")}
 			footer={
 				<Link
 					href="/auth"
 					className="whitespace-nowrap font-semibold text-brand hover:text-foreground"
 				>
-					Back to sign in
+					{t("backToSignIn")}
 				</Link>
 			}
 		>
@@ -54,8 +57,10 @@ export default function ForgotPasswordPage() {
 					role="status"
 					className="rounded-md border border-border bg-hover p-4 text-sm leading-6 text-ink"
 				>
-					If an account exists for <strong>{email}</strong>, a reset link is
-					on its way. Check your inbox and spam folder.
+					{t.rich("sent", {
+						email,
+						strong: (chunks) => <strong>{chunks}</strong>,
+					})}
 				</div>
 			) : (
 				<form
@@ -66,10 +71,10 @@ export default function ForgotPasswordPage() {
 				>
 					<AuthField
 						id="email"
-						label="Email"
+						label={tf("email")}
 						type="email"
 						autoComplete="email"
-						placeholder="you@example.com"
+						placeholder={tf("emailPlaceholder")}
 						value={email}
 						onChange={(event) => {
 							setEmail(event.target.value);
@@ -77,7 +82,7 @@ export default function ForgotPasswordPage() {
 						required
 					/>
 					<AuthSubmitButton disabled={isLoading}>
-						{isLoading ? "Sending link…" : "Send reset link"}
+						{isLoading ? t("sending") : t("send")}
 					</AuthSubmitButton>
 				</form>
 			)}

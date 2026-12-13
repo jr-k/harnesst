@@ -1,0 +1,157 @@
+{
+	"loading": "加载中",
+	"working": "处理中…",
+	"searchPlaceholder": "搜索…",
+	"alert": {
+		"dismiss": "关闭"
+	},
+	"agentIcon": {
+		"failed": "无法生成图标。",
+		"downloadJpg": "下载 JPG",
+		"downloadPng": "下载 PNG",
+		"title": "{name} 图标",
+		"fallbackName": "智能体",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "已选项",
+		"searchLabel": "搜索{label}",
+		"searching": "正在搜索…",
+		"failed": "无法加载搜索结果。",
+		"noResults": "未找到结果。"
+	},
+	"bulk": {
+		"selectAllCount": "全选 {count, plural, other {# 项}}",
+		"selectAll": "全选",
+		"unselectAll": "取消全选",
+		"selectedCount": "已选 {count} 项"
+	},
+	"bulkConfirm": {
+		"actionFailed": "无法完成此操作。",
+		"protected": "{count, plural, other {所选的 # 项受保护，将保持不变。}}",
+		"acknowledge": "确认执行破坏性批量操作",
+		"failures": "{count, plural, other {# 项无法处理。}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "出了点问题，请重试。"
+	},
+	"colors": {
+		"color": "颜色 {color}",
+		"custom": "自定义颜色"
+	},
+	"folderColor": {
+		"title": "文件夹颜色",
+		"custom": "自定义文件夹颜色",
+		"default": "默认颜色"
+	},
+	"dataTable": {
+		"empty": "没有结果。",
+		"sortBy": "按{label}排序",
+		"sortedAscending": "{label}，升序排列",
+		"sortedDescending": "{label}，降序排列",
+		"previousPage": "上一页",
+		"nextPage": "下一页",
+		"page": "第 {page} 页",
+		"range": "第 <mono>{start}–{end}</mono> 项，共 <mono>{total}</mono> 项",
+		"rangeWithLabel": "第 <mono>{start}–{end}</mono> 项，共 <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "更多操作"
+	},
+	"emojiPicker": {
+		"search": "搜索",
+		"clear": "清除",
+		"categories": {
+			"suggested": "常用",
+			"custom": "自定义表情",
+			"smileysPeople": "笑脸和人物",
+			"animalsNature": "动物和自然",
+			"foodDrink": "食物和饮料",
+			"travelPlaces": "旅行和地点",
+			"activities": "活动",
+			"objects": "物品",
+			"symbols": "符号",
+			"flags": "旗帜"
+		}
+	},
+	"groups": {
+		"defaultGroup": "默认",
+		"collapseAll": "全部收起",
+		"expandAll": "全部展开"
+	},
+	"groupPicker": {
+		"label": "分组",
+		"optional": "（可选）",
+		"placeholder": "分组名称",
+		"clear": "清除分组",
+		"search": "搜索或创建分组…",
+		"create": "创建“{name}”",
+		"empty": "输入分组名称"
+	},
+	"imageUpload": {
+		"label": "图片",
+		"hint": "JPEG、PNG 或 WebP，将裁剪为 512×512",
+		"replace": "替换"
+	},
+	"calendar": {
+		"previousMonth": "上个月",
+		"nextMonth": "下个月"
+	},
+	"searchSelect": {
+		"noMatch": "没有匹配的筛选项"
+	},
+	"select": {
+		"noOptions": "没有选项"
+	},
+	"sidebar": {
+		"title": "侧边栏",
+		"description": "显示移动端侧边栏。",
+		"resize": "调整侧边栏大小",
+		"close": "关闭侧边栏",
+		"toggle": "切换侧边栏"
+	},
+	"threadSource": {
+		"web": "应用内",
+		"api": "外部",
+		"trigger": "触发器",
+		"initiatedFrom": "对话发起自 {source}"
+	},
+	"threadBadge": {
+		"new": "新",
+		"awaitingApproval": "等待你的审批"
+	},
+	"toolState": {
+		"alwaysAllow": "始终允许",
+		"needsApproval": "需要审批",
+		"disabled": "已停用"
+	},
+	"viewToggle": {
+		"table": "表格视图",
+		"cards": "卡片视图"
+	},
+	"visibility": {
+		"label": "可见性",
+		"personal": "个人",
+		"workspace": "工作区",
+		"teams": "团队",
+		"withTeams": "{label}：{teams}",
+		"visibleToTeams": "对团队可见",
+		"selectedTeam": "已选团队",
+		"searchTeams": "搜索团队…",
+		"noTeams": "未找到团队",
+		"selectAtLeastOneTeam": "请至少选择一个团队。",
+		"picker": {
+			"personal": "仅你和工作区管理员",
+			"workspace": "所有工作区成员",
+			"teams": "所选团队的成员"
+		},
+		"filter": {
+			"all": "全部",
+			"allDescription": "所有可见性",
+			"personal": "仅所有者和工作区管理员",
+			"workspace": "对所有工作区成员可见",
+			"teams": "对所选团队可见"
+		}
+	}
+}

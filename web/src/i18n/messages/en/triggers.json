@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "workspace",
+		"triggers": "triggers",
+		"new": "new"
+	},
+	"status": {
+		"active": "Active",
+		"paused": "Paused"
+	},
+	"actions": {
+		"new": "New trigger",
+		"runNow": "Run now",
+		"pause": "Pause",
+		"resume": "Resume",
+		"duplicate": "Duplicate"
+	},
+	"tabs": {
+		"frequency": "Frequency",
+		"webhook": "Webhook",
+		"mcp": "MCP servers",
+		"skills": "Skills",
+		"subagents": "Subagents",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Push notifications",
+		"runOnce": "Run once",
+		"autoComplete": "Complete automatically"
+	},
+	"deleteDialog": {
+		"title": "Delete this trigger?",
+		"description": "Its configuration will be removed permanently. Existing run history is unaffected.",
+		"confirm": "Delete trigger"
+	},
+	"errors": {
+		"update": "Failed to update the trigger.",
+		"run": "Failed to run the trigger.",
+		"delete": "Failed to delete the trigger.",
+		"updateRetry": "Failed to update the trigger. Please try again.",
+		"runRetry": "Failed to run the trigger. Please try again.",
+		"deleteRetry": "Failed to delete the trigger. Please try again."
+	},
+	"selectTrigger": "Select {name}",
+	"unknownAgent": "Unknown agent",
+	"modelUnavailable": "Model unavailable",
+	"page": {
+		"title": "Triggers",
+		"intro": "Run agents automatically on a schedule or from an external webhook.",
+		"searchPlaceholder": "Search triggers…"
+	},
+	"new": {
+		"heading": "How should it start?",
+		"intro": "Choose the event that launches the agent. The trigger type cannot be changed after creation.",
+		"schedule": {
+			"title": "Schedule",
+			"description": "Run an agent automatically on a recurring calendar schedule."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Expose a unique URL and run an agent whenever it receives a POST."
+		}
+	},
+	"editor": {
+		"create": "Create trigger",
+		"saveError": "Failed to save the trigger.",
+		"discard": {
+			"title": "Discard unsaved changes?",
+			"description": "Your trigger edits will be lost and cannot be recovered.",
+			"confirm": "Discard changes"
+		},
+		"name": {
+			"label": "Trigger name",
+			"placeholder": "What does this trigger do?"
+		},
+		"project": {
+			"label": "Project",
+			"placeholder": "Search projects",
+			"none": "No project",
+			"inherited": "Access is inherited from {project}.",
+			"inheritedManage": "Access is inherited from {project}. Changing it here shares the whole project."
+		},
+		"folder": {
+			"label": "Folder",
+			"placeholder": "Search folders",
+			"root": "Project root"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Notify the trigger owner when a run finishes, fails or needs input.",
+		"runOnceWebhookDescription": "Pause this trigger after its first webhook call, for a one-off action. Its run and history are kept, and you can resume it later.",
+		"runOnceScheduleDescription": "Pause this trigger as soon as it fires, for a one-off reminder. Its run and history are kept, and you can resume it later.",
+		"autoCompleteDescription": "Mark each run's conversation as completed as soon as it succeeds. Failed runs and runs waiting for an approval stay open.",
+		"instructions": {
+			"label": "Instructions",
+			"placeholder": "The message sent to the agent on every run…"
+		},
+		"webhook": {
+			"title": "A unique URL will be generated",
+			"description": "Each POST starts a fresh thread. You can copy the endpoint after creating the trigger.",
+			"overrides": "Optional POST overrides",
+			"fallback": "Any omitted value falls back to this trigger's configuration."
+		}
+	},
+	"detail": {
+		"starting": "Starting…",
+		"copyError": "Could not copy the webhook URL.",
+		"ranOnce": "Ran once, now paused",
+		"listeningOnce": "Listening for one POST request",
+		"listening": "Listening for POST requests",
+		"webhookDisabled": "Webhook disabled",
+		"runsOnceAt": "Runs once <mono>{when}</mono>",
+		"nextRunAt": "Next run <mono>{when}</mono>",
+		"nextRunPending": "Next run pending",
+		"noScheduledRuns": "No scheduled runs",
+		"modelUnavailable": "The model used by this trigger ({model}) is no longer available in this workspace, so this trigger cannot run. Choose another model in Edit, or ask a workspace admin to re-enable it.",
+		"noModel": "No model is available in this workspace, so this trigger cannot run. Ask a workspace admin to enable one.",
+		"agent": "Agent",
+		"settings": "Settings",
+		"instructions": "Instructions",
+		"runHistory": "Run history",
+		"runHistoryHint": "Last 30 days",
+		"webhook": {
+			"addParam": "Add <code>{param}</code> to the link",
+			"waitOn": "Calls to this link stay open until the run finishes and return the agent's answer. Only the copied link changes, not the trigger.",
+			"waitOff": "Calls to this link return immediately while the run continues in the background. Only the copied link changes, not the trigger.",
+			"appendOn": "Instructions sent in the request are added after this trigger's instructions. Only the copied link changes, not the trigger.",
+			"appendOff": "Instructions sent in the request replace this trigger's instructions. Only the copied link changes, not the trigger.",
+			"payload": "Send JSON with optional <code>agent_id</code>, <code>model_id</code>, and <code>instructions</code>. Omitted fields use the defaults shown here."
+		}
+	},
+	"summary": {
+		"title": "What this trigger does",
+		"theAgent": "the agent",
+		"schedule": "{schedule}, {agent} starts a fresh thread and runs these instructions on its own.",
+		"cron": "On the schedule {cron}, {agent} starts a fresh thread and runs these instructions on its own.",
+		"webhook": "When this webhook receives a POST, {agent} starts a fresh thread using these defaults and any supplied overrides."
+	},
+	"list": {
+		"noProject": "No project",
+		"projectNotVisible": "Project not visible",
+		"optionState": "{label}: {enabled, select, true {on} other {off}}",
+		"on": "On",
+		"off": "Off",
+		"copyName": "{name} copy",
+		"duplicated": "Duplicated as “{name}” and paused.",
+		"duplicateError": "Could not duplicate the trigger.",
+		"selectAllTriggers": "Select all triggers",
+		"selectAll": "Select all",
+		"columns": {
+			"agent": "Agent",
+			"project": "Project",
+			"frequency": "Frequency",
+			"nextRun": "Next run",
+			"visibility": "Visibility",
+			"options": "Options",
+			"usage": "This month"
+		},
+		"onRequest": "On request",
+		"bulkDelete": {
+			"title": "Delete selected triggers?",
+			"description": "Their configurations will be removed permanently. Existing run history is unaffected.",
+			"failed": "Delete failed."
+		},
+		"empty": {
+			"title": "No triggers yet",
+			"description": "Run an agent from a schedule or an external webhook."
+		},
+		"noMatch": "No trigger matches “{search}”.",
+		"clearSearch": "Clear search",
+		"noScopeMatch": "No trigger matches this visibility filter.",
+		"noActive": "No active triggers.",
+		"noPaused": "No paused triggers."
+	},
+	"card": {
+		"options": "Trigger options",
+		"runOnceHint": "This trigger pauses itself as soon as it fires.",
+		"autoComplete": "Completes automatically",
+		"autoCompleteHint": "Each run's conversation is marked as completed once it succeeds.",
+		"modelUnavailableHint": "The model used by this trigger ({model}) is no longer available, so it cannot run.",
+		"noModelHint": "No model is available in this workspace, so this trigger cannot run."
+	},
+	"resources": {
+		"noAgentTitle": "Select an agent first",
+		"noAgentDescription": "Its allowed tools, sandbox, skills and subagents will appear here.",
+		"loading": "Loading agent resources…",
+		"loadError": "Could not load this agent's resources.",
+		"search": {
+			"mcp": "Search MCP servers and tools",
+			"skills": "Search skills",
+			"subagents": "Search subagents",
+			"sandbox": "Search sandboxes"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Linked project",
+		"group": "Group",
+		"project": "Project"
+	},
+	"nextRuns": {
+		"title": "Next runs",
+		"error": "This schedule can't be computed.",
+		"empty": "Pick a schedule to preview upcoming runs."
+	},
+	"runHistory": {
+		"empty": "No runs yet.",
+		"running": "Running",
+		"failed": "Failed"
+	},
+	"timezone": {
+		"searchLabel": "Search timezones",
+		"searchPlaceholder": "Search timezone…",
+		"empty": "No timezone found."
+	},
+	"defaultModel": {
+		"agent": "Agent default",
+		"workspace": "Workspace default"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Every day",
+			"weekdays": "Weekdays (Mon–Fri)",
+			"weekly": "Once a week",
+			"biweekly": "Every two weeks",
+			"monthly": "Once a month",
+			"custom": "Custom…",
+			"raw": "Custom cron"
+		},
+		"at": "at",
+		"openTimePicker": "Open time picker",
+		"on": "On",
+		"onDay": "On day",
+		"repeatEvery": "Repeat every",
+		"units": {
+			"day": "{count, plural, one {day} other {days}}",
+			"week": "{count, plural, one {week} other {weeks}}",
+			"days": "days",
+			"weeks": "weeks"
+		},
+		"onDays": "On days",
+		"editAsCustom": "Edit as custom",
+		"timezone": "Timezone",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+		"daily": "Every day",
+		"weekdays": "Weekdays",
+		"weekly": "Every {day}",
+		"biweekly": "Every two weeks on {day}",
+		"monthly": "Monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+		"everyNDays": "{count, plural, one {Every day} other {Every # days}}",
+		"weeklyOn": "Every week on {days}",
+		"biweeklyOn": "Every two weeks on {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} at {time}",
+		"today": "Today, {time}",
+		"tomorrow": "Tomorrow, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

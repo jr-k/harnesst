@@ -14,6 +14,7 @@ import {
 	PencilIcon,
 	Trash2Icon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import {
 	Collapsible,
@@ -44,6 +45,7 @@ export function PromptQueue({
 	onRemove,
 	onReorder,
 }: PromptQueueProps) {
+	const t = useTranslations("chat.promptQueue");
 	const [open, setOpen] = useState(true);
 	const [draggedId, setDraggedId] = useState<string | null>(null);
 	const [overId, setOverId] = useState<string | null>(null);
@@ -83,7 +85,7 @@ export function PromptQueue({
 			return id;
 		});
 		setAnnouncement((current) => ({
-			message: `Moved prompt to position ${to + 1} of ${items.length}.`,
+			message: t("moved", { position: to + 1, total: items.length }),
 			revision: current.revision + 1,
 		}));
 		void onReorder(reordered);
@@ -101,7 +103,7 @@ export function PromptQueue({
 		const to = ids.indexOf(targetId);
 		ids.splice(to, 0, ids.splice(from, 1)[0]);
 		setAnnouncement((current) => ({
-			message: `Moved prompt to position ${to + 1} of ${items.length}.`,
+			message: t("moved", { position: to + 1, total: items.length }),
 			revision: current.revision + 1,
 		}));
 		setDraggedId(null);
@@ -138,10 +140,10 @@ export function PromptQueue({
 					className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.045]"
 				>
 					<span className="flex-1 text-[12px] font-semibold tracking-[0.01em] text-foreground">
-						{items.length} prompt{items.length > 1 ? "s" : ""} queued
+						{t("queued", { count: items.length })}
 					</span>
 					<span className="text-[11px] text-meta dark:text-panel-dim">
-						Runs in order
+						{t("runsInOrder")}
 					</span>
 					<ChevronDownIcon
 						className={cn(
@@ -194,8 +196,8 @@ export function PromptQueue({
 								<button
 									type="button"
 									disabled={queueBusy}
-									title="Drag to reorder. Use Arrow Up or Arrow Down from this handle."
-									aria-label={`Reorder queued prompt ${index + 1}`}
+									title={t("reorderHint")}
+									aria-label={t("reorderLabel", { position: index + 1 })}
 									onKeyDown={(event) => {
 										handleGripKeyDown(event, item.id);
 									}}
@@ -208,13 +210,12 @@ export function PromptQueue({
 								</span>
 								<div className="min-w-0 flex-1">
 									<p className="truncate text-[12.5px] font-medium text-foreground/85">
-										{item.text || item.attachments[0]?.filename || "Attachment"}
+										{item.text || item.attachments[0]?.filename || t("attachment")}
 									</p>
 									{item.attachments.length > 0 && (
 										<span className="mt-0.5 flex items-center gap-1 text-[10.5px] text-meta dark:text-panel-dim">
 											<PaperclipIcon className="size-3" />
-											{item.attachments.length} attachment
-											{item.attachments.length > 1 ? "s" : ""}
+											{t("attachments", { count: item.attachments.length })}
 										</span>
 									)}
 								</div>
@@ -227,16 +228,16 @@ export function PromptQueue({
 									}
 									title={
 										sendNowDisabled
-											? "Resolve the pending approval before sending this prompt."
-											: "Stop the current response and send this prompt next."
+											? t("sendNowBlocked")
+											: t("sendNowHint")
 									}
 									onClick={() => {
 										void onSendNow(item.id);
 									}}
-									aria-label="Send queued prompt now"
-									className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-[11px] font-semibold text-foreground opacity-80 transition-all hover:bg-hover disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+									aria-label={t("sendNowLabel")}
+									className="shrink-0 cursor-pointer whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold text-foreground opacity-80 transition-all hover:bg-hover disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
 								>
-									Send now
+									{t("sendNow")}
 								</button>
 								<button
 									type="button"
@@ -244,7 +245,7 @@ export function PromptQueue({
 									onClick={() => {
 										onEdit(item);
 									}}
-									aria-label="Edit queued prompt"
+									aria-label={t("editLabel")}
 									className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-meta opacity-70 transition-all hover:bg-sky-500/10 hover:text-sky-600 disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
 								>
 									<PencilIcon className="size-3.5" />
@@ -255,7 +256,7 @@ export function PromptQueue({
 									onClick={() => {
 										void onRemove(item.id);
 									}}
-									aria-label="Remove queued prompt"
+									aria-label={t("removeLabel")}
 									className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-meta opacity-70 transition-all hover:bg-destructive/10 hover:text-destructive disabled:cursor-wait disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
 								>
 									<Trash2Icon className="size-3.5" />

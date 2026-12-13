@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "LLM verbinden",
+		"description": "Wähle, wie du bezahlst, verbinde einen Anbieter und wähle dann die Modelle aus, die dein Arbeitsbereich nutzen darf. Anmeldedaten werden vor dem Speichern verschlüsselt.",
+		"howYouPay": "Wie du bezahlst",
+		"howPaidAria": "Wie Modelle bezahlt werden",
+		"billing": {
+			"apiKey": "API-Schlüssel",
+			"apiKeyDescription": "Bezahle einen Anbieter pro Token oder verweise auf einen Ollama-Endpunkt.",
+			"subscription": "Abonnement",
+			"subscriptionDescription": "Melde dich mit deinem eigenen Claude- oder ChatGPT-Abo an."
+		},
+		"yourPlan": "Dein Abo",
+		"planDescriptionDesktop": "Seine Modelle werden sofort für dich aktiviert, und du kannst sie unten anpassen.",
+		"planDescription": "Es führt deine eigenen Unterhaltungen und Trigger aus, und seine Modelle werden sofort aktiviert. Andere Mitglieder nutzen den API-Schlüssel des Arbeitsbereichs oder verbinden ihr eigenes Abo in ihrem Profil.",
+		"enablingModels": "Modelle deines Abos werden aktiviert…",
+		"footerKeys": "Du kannst Schlüssel später unter <strong>Einstellungen → Modelle</strong> hinzufügen oder ersetzen",
+		"footerSubscriptions": "Du kannst deine Abos später unter <strong>Profil → Verbundene Konten</strong> verwalten",
+		"continueToAgents": "Weiter zu den Agenten",
+		"openingAgents": "Agenten werden geöffnet…"
+	}
+}

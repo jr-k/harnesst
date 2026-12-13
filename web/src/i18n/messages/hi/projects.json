@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "प्रोजेक्ट उपलब्ध नहीं है",
+		"description": "यह प्रोजेक्ट हटा दिया गया है, किसी दूसरे वर्कस्पेस का है, या अब आपके साथ शेयर नहीं है।",
+		"returnToWorkspace": "वर्कस्पेस पर वापस जाएँ"
+	},
+	"error": {
+		"title": "प्रोजेक्ट लोड नहीं हो सका",
+		"description": "इसे फिर से लोड करके देखें। अगर समस्या बनी रहे, तो वर्कस्पेस पर वापस जाएँ।",
+		"returnToWorkspace": "वर्कस्पेस पर वापस जाएँ"
+	},
+	"panelActions": {
+		"unsavedChanges": "बिना सहेजे बदलाव",
+		"discard": "छोड़ें"
+	},
+	"markdown": {
+		"imageOmitted": "[इमेज हटाई गई]",
+		"preview": "प्रीव्यू",
+		"edit": "संपादित करें",
+		"source": "सोर्स",
+		"emptyEditable": "{label} संपादित करने के लिए डबल-क्लिक करें।"
+	},
+	"folderDialog": {
+		"saveFailed": "फ़ोल्डर सहेजा नहीं जा सका।",
+		"moveTitle": "फ़ोल्डर का नाम बदलें या उसे ले जाएँ",
+		"createTitle": "नया कॉन्टेक्स्ट फ़ोल्डर",
+		"moveDescription": "इसकी फ़ाइलें और सब-फ़ोल्डर भी इसके साथ जाते हैं। इसे किसी दूसरे फ़ोल्डर में ले जाने के लिए / का उपयोग करें।",
+		"createDescription": "फ़ोल्डरों को एक-दूसरे के अंदर रखने के लिए / का उपयोग करें, जैसे specs/backend।",
+		"pathLabel": "फ़ोल्डर पाथ",
+		"moveSubmit": "फ़ोल्डर ले जाएँ",
+		"createSubmit": "फ़ोल्डर बनाएँ"
+	},
+	"list": {
+		"title": "प्रोजेक्ट",
+		"intro": "बातचीत, ट्रिगर और साझा कॉन्टेक्स्ट, प्रोजेक्ट के अनुसार समूहित। अपनी सूची और साइडबार में किसी प्रोजेक्ट की जगह बदलने के लिए उसे खींचें।",
+		"searchPlaceholder": "प्रोजेक्ट खोजें…",
+		"newProject": "नया प्रोजेक्ट",
+		"createProject": "प्रोजेक्ट बनाएँ",
+		"editProject": "प्रोजेक्ट संपादित करें",
+		"deleteProject": "प्रोजेक्ट हटाएँ",
+		"deleteFailed": "प्रोजेक्ट हटाया नहीं जा सका।",
+		"deleteConfirm": {
+			"title": "{name} हटाएँ?",
+			"description": "बातचीत और ट्रिगर इस प्रोजेक्ट से अलग कर दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+		},
+		"empty": {
+			"title": "अभी कोई प्रोजेक्ट नहीं",
+			"description": "प्रोजेक्ट से जुड़ी बातचीत, ट्रिगर और कॉन्टेक्स्ट फ़ाइलें एक जगह रहती हैं।"
+		},
+		"noMatch": "इस खोज से कोई प्रोजेक्ट मेल नहीं खाता।",
+		"counts": "{conversations, plural, one {# बातचीत} other {# बातचीत}}",
+		"countsWithTriggers": "{conversations, plural, one {# बातचीत} other {# बातचीत}} / {triggers, plural, one {# ट्रिगर} other {# ट्रिगर}}",
+		"visibility": {
+			"personal": "निजी",
+			"teams": "टीमें",
+			"workspace": "वर्कस्पेस"
+		},
+		"moreOptions": "{name} के लिए और विकल्प"
+	},
+	"dnd": {
+		"moveFailed": "यह आइटम ले जाया नहीं जा सका।"
+	},
+	"sidePanel": {
+		"loadFailed": "यह प्रोजेक्ट लोड नहीं हो सका।",
+		"noFiles": "इस प्रोजेक्ट में अभी कोई कॉन्टेक्स्ट फ़ाइल नहीं है।",
+		"searchPlaceholder": "फ़ाइलें खोजें",
+		"searchLabel": "कॉन्टेक्स्ट फ़ाइलें खोजें",
+		"noMatch": "इस खोज से कोई फ़ाइल मेल नहीं खाती।",
+		"contextTitle": "कॉन्टेक्स्ट",
+		"instructionsTitle": "निर्देश",
+		"unavailable": "उपलब्ध नहीं",
+		"loading": "लोड हो रहा है",
+		"contextMeta": "{name} / {count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+		"discardConfirm": {
+			"title": "अपने बदलाव छोड़ें?",
+			"description": "प्रोजेक्ट निर्देशों में बिना सहेजे बदलाव हैं।",
+			"confirm": "छोड़ें"
+		},
+		"openInProject": "प्रोजेक्ट में खोलें"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "टू-डू सूची",
+		"table": "टेबल"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} पूरे",
+		"rowCount": "{count, plural, one {# पंक्ति} other {# पंक्तियाँ}}",
+		"loadFailed": "यह फ़ाइल लोड नहीं हो सकी।",
+		"contextFile": "कॉन्टेक्स्ट फ़ाइल",
+		"unavailable": "उपलब्ध नहीं",
+		"loading": "लोड हो रहा है",
+		"openInProject": "प्रोजेक्ट में खोलें",
+		"empty": "यह फ़ाइल खाली है।"
+	},
+	"instructions": {
+		"saved": "सिस्टम प्रॉम्प्ट सहेजा गया।",
+		"conflict": "प्रोजेक्ट कहीं और बदला गया है। अपना ड्राफ़्ट छोड़ने से पहले नवीनतम वर्शन देख लें।",
+		"reloadFailed": "नवीनतम प्रोजेक्ट लोड नहीं हो सका।",
+		"saveFailed": "सिस्टम प्रॉम्प्ट सहेजा नहीं जा सका।",
+		"title": "प्रोजेक्ट निर्देश",
+		"description": "इस प्रोजेक्ट की हर बातचीत और हर ट्रिगर पर, हर एजेंट के अपने निर्देशों के अलावा लागू होते हैं।",
+		"changedElsewhere": "सिस्टम प्रॉम्प्ट कहीं और बदला गया है। आपका ड्राफ़्ट सुरक्षित है।",
+		"discardAndReload": "ड्राफ़्ट छोड़ें और फिर से लोड करें",
+		"empty": "अभी कोई निर्देश नहीं।",
+		"placeholder": "प्रोजेक्ट, उसके लक्ष्य, सीमाएँ और काम करने के तरीके बताएँ।",
+		"stats": "Markdown / {count, plural, one {# अक्षर} other {# अक्षर}} /",
+		"saveHint": "सहेजने के लिए <key>⌘</key> <key>S</key> दबाएँ",
+		"readOnly": "इस प्रोजेक्ट पर आपके पास केवल पढ़ने की पहुँच है।"
+	},
+	"tabs": {
+		"explorer": "एक्सप्लोरर",
+		"instructions": "निर्देश",
+		"context": "कॉन्टेक्स्ट",
+		"unsavedChanges": "बिना सहेजे बदलाव"
+	},
+	"dateEditor": {
+		"pickLabel": "{label} के लिए तारीख चुनें",
+		"typeLabel": "{label} के लिए तारीख लिखें",
+		"placeholder": "YYYY-MM-DD या DD/MM/YYYY",
+		"invalid": "यह कोई तारीख नहीं है।",
+		"previousMonth": "पिछला महीना",
+		"nextMonth": "अगला महीना",
+		"today": "आज"
+	},
+	"columnTypes": {
+		"text": "टेक्स्ट",
+		"number": "संख्या",
+		"percent": "प्रतिशत",
+		"date": "तारीख",
+		"checkbox": "चेकबॉक्स",
+		"url": "लिंक",
+		"relation": "संबंध",
+		"markdownRef": "Markdown संदर्भ",
+		"todoListRef": "टू-डू सूची संदर्भ",
+		"todoItemRef": "टू-डू आइटम संदर्भ"
+	},
+	"tableErrors": {
+		"cellTooLong": "टेबल के एक सेल में अधिकतम {max, number} अक्षर हो सकते हैं",
+		"tooManyLinks": "एक संदर्भ सेल अधिकतम {max, number} आइटम से लिंक कर सकता है",
+		"invalidValue": "“{value}” कॉलम “{column}” ({type}) में मान्य नहीं है",
+		"onlyRelationLinks": "केवल संबंध कॉलम ही किसी टेबल से लिंक करता है, “{column}” नहीं",
+		"relationNeedsTarget": "संबंध कॉलम “{column}” के लिए वह टेबल चाहिए जिससे वह लिंक करता है",
+		"columnNameRequired": "कॉलम का नाम होना ज़रूरी है",
+		"columnNameTooLong": "कॉलम के नाम में अधिकतम {max, number} अक्षर हो सकते हैं",
+		"columnNameTaken": "“{name}” नाम का कॉलम पहले से मौजूद है",
+		"columnNotFound": "कॉलम “{column}” नहीं मिला",
+		"rowNotFound": "पंक्ति “{row}” नहीं मिली",
+		"tooManyColumns": "एक टेबल में अधिकतम {max, number} कॉलम हो सकते हैं",
+		"columnIdTaken": "कॉलम id {id} पहले से इस्तेमाल हो रही है",
+		"cannotRetarget": "कॉलम “{column}” उस टेबल से लिंक नहीं कर सकता: “{value}” उसमें फ़िट नहीं होता",
+		"cannotConvert": "कॉलम “{column}” का प्रकार {type} में नहीं बदला जा सकता: “{value}” उसमें फ़िट नहीं होता",
+		"tooManyRows": "एक टेबल में अधिकतम {max, number} पंक्तियाँ हो सकती हैं"
+	},
+	"table": {
+		"editCell": "{column} संपादित करें",
+		"openLinkHint": "{url} (खोलने के लिए Cmd या Ctrl + क्लिक करें)",
+		"missingTable": "एक अनुपलब्ध टेबल",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {यह पंक्ति हटाएँ?} other {# पंक्तियाँ हटाएँ?}}",
+			"description": "उनके सेल टेबल से हटा दिए जाएँगे।"
+		},
+		"deleteRows": "{count, plural, one {पंक्ति हटाएँ} other {# पंक्तियाँ हटाएँ}}",
+		"deleteColumnConfirm": {
+			"title": "कॉलम {column} हटाएँ?",
+			"description": "{count, plural, one {इसका # भरा हुआ सेल हटा दिया जाएगा।} other {इसके # भरे हुए सेल हटा दिए जाएँगे।}}"
+		},
+		"deleteColumn": "कॉलम हटाएँ",
+		"sortAscending": "बढ़ते क्रम में लगाएँ",
+		"sortDescending": "घटते क्रम में लगाएँ",
+		"clearSort": "क्रम हटाएँ",
+		"editFilter": "फ़िल्टर संपादित करें",
+		"filter": "फ़िल्टर",
+		"clearFilter": "फ़िल्टर हटाएँ",
+		"insertColumnLeft": "बाईं ओर कॉलम जोड़ें",
+		"insertColumnRight": "दाईं ओर कॉलम जोड़ें",
+		"moveLeft": "बाईं ओर ले जाएँ",
+		"moveRight": "दाईं ओर ले जाएँ",
+		"type": "प्रकार",
+		"relationToTable": "किसी टेबल से संबंध",
+		"thisTable": "{path} (यह टेबल)",
+		"noTables": "इस प्रोजेक्ट में अभी कोई टेबल नहीं है",
+		"deleteAboveConfirm": "{count, plural, one {ऊपर की पंक्ति हटाएँ?} other {ऊपर की # पंक्तियाँ हटाएँ?}}",
+		"deleteBelowConfirm": "{count, plural, one {नीचे की पंक्ति हटाएँ?} other {नीचे की # पंक्तियाँ हटाएँ?}}",
+		"insertRowAbove": "ऊपर पंक्ति जोड़ें",
+		"insertRowBelow": "नीचे पंक्ति जोड़ें",
+		"moveUp": "ऊपर ले जाएँ",
+		"moveDown": "नीचे ले जाएँ",
+		"deleteRowsAbove": "{count, plural, one {ऊपर की पंक्ति हटाएँ} other {ऊपर की # पंक्तियाँ हटाएँ}}",
+		"deleteRowsBelow": "{count, plural, one {नीचे की पंक्ति हटाएँ} other {नीचे की # पंक्तियाँ हटाएँ}}",
+		"empty": {
+			"title": "अभी कोई कॉलम नहीं",
+			"description": "एक कॉलम जोड़ें, किसी स्प्रेडशीट से सेल पेस्ट करें, या एजेंट को प्रोजेक्ट टूल से यह टेबल भरने दें।"
+		},
+		"addColumn": "कॉलम जोड़ें",
+		"gridLabel": "टेबल",
+		"uncheckAllRows": "सभी पंक्तियों से चेक हटाएँ",
+		"checkAllRows": "सभी पंक्तियाँ चेक करें",
+		"columnName": "कॉलम का नाम",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} ({target} से संबंध)",
+		"relationColumnNoTarget": "{column} (संबंध: कॉलम मेन्यू में इसकी टेबल चुनें)",
+		"filtered": "फ़िल्टर किया गया",
+		"sortedAscendingLabel": "{column} के अनुसार बढ़ते क्रम में, घटते क्रम में लगाएँ",
+		"sortedDescendingLabel": "{column} के अनुसार घटते क्रम में, क्रम हटाएँ",
+		"sortedAscendingHint": "बढ़ते क्रम में। घटते क्रम के लिए क्लिक करें",
+		"sortedDescendingHint": "घटते क्रम में। क्रम हटाने के लिए क्लिक करें",
+		"columnActions": "{column} कॉलम की कार्रवाइयाँ",
+		"clearFilters": "फ़िल्टर हटाएँ",
+		"filterColumn": "{column} फ़िल्टर करें",
+		"checked": "चेक किया गया",
+		"unchecked": "चेक नहीं किया गया",
+		"checkRow": "पंक्ति {row} चेक करें",
+		"selectRow": "पंक्ति {row} चुनें",
+		"rowActions": "पंक्ति {row} की कार्रवाइयाँ",
+		"newRow": "नई पंक्ति",
+		"noRows": "अभी कोई पंक्ति नहीं।",
+		"noMatch": "इन फ़िल्टर से कोई पंक्ति मेल नहीं खाती।",
+		"checkedRows": "चेक की गई पंक्तियाँ",
+		"rowsChecked": "{count, plural, one {# पंक्ति चेक की गई} other {# पंक्तियाँ चेक की गईं}}",
+		"uncheck": "चेक हटाएँ"
+	},
+	"relations": {
+		"searchMarkdown": "Markdown फ़ाइलें खोजें",
+		"searchTodoLists": "टू-डू सूचियाँ खोजें",
+		"searchTodoItems": "टू-डू आइटम खोजें",
+		"searchAll": "फ़ाइलें, टू-डू और पंक्तियाँ खोजें",
+		"searchRowsOf": "{table} की पंक्तियाँ खोजें",
+		"searchRows": "पंक्तियाँ खोजें",
+		"loading": "लोड हो रहा है",
+		"missing": "यह आइटम अब मौजूद नहीं है",
+		"remove": "{label} हटाएँ",
+		"removeLink": "लिंक हटाएँ",
+		"linkTo": "{column} से लिंक करें",
+		"searchFailed": "खोज विफल रही।",
+		"searching": "खोजा जा रहा है",
+		"noMatch": "कुछ भी मेल नहीं खाता।"
+	},
+	"todos": {
+		"comment": "टिप्पणी",
+		"commentPlaceholder": "टिप्पणी जोड़ें (सहेजने के लिए Enter, छोड़ने के लिए Esc)",
+		"reorderHint": "क्रम बदलने के लिए खींचें। इस हैंडल से Arrow Up या Arrow Down का उपयोग करें।",
+		"reorder": "{text} का क्रम बदलें",
+		"complete": "{text} पूरा करें",
+		"reopenItem": "{text} फिर से खोलें",
+		"todoText": "टू-डू का टेक्स्ट",
+		"edit": "संपादित करें",
+		"abandoned": "छोड़ा गया",
+		"editComment": "टिप्पणी संपादित करें",
+		"commentOn": "{text} पर टिप्पणी करें",
+		"addComment": "टिप्पणी जोड़ें",
+		"abandonItem": "{text} छोड़ें",
+		"reopen": "फिर से खोलें",
+		"abandonHint": "छोड़ें: दर्ज रहेगा, लेकिन किया नहीं जाएगा",
+		"deleteItem": "{text} हटाएँ",
+		"abandonedAt": "{date} को छोड़ा गया",
+		"doneAt": "{date} को पूरा हुआ",
+		"progress": "{done}/{total} पूरे",
+		"progressWithAbandoned": "{done}/{total} पूरे / {abandoned} छोड़े गए",
+		"newTodo": "नया टू-डू",
+		"newTodoPlaceholder": "टू-डू जोड़ें और Enter दबाएँ",
+		"addTodo": "टू-डू जोड़ें",
+		"nothingLeft": "करने को कुछ नहीं बचा।",
+		"closedSection": "पूरे और छोड़े गए",
+		"empty": {
+			"title": "अभी कोई टू-डू नहीं",
+			"description": "यहाँ आइटम जोड़ें, या एजेंट को प्रोजेक्ट टूल से यह सूची भरने दें।"
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "{name} के लिए और विकल्प",
+			"newFile": "नई फ़ाइल",
+			"newTodoList": "नई टू-डू सूची",
+			"newTable": "नई टेबल",
+			"newSubfolder": "नया सब-फ़ोल्डर",
+			"renameOrMove": "नाम बदलें या ले जाएँ",
+			"changeColor": "रंग बदलें",
+			"deleteFolder": "फ़ोल्डर हटाएँ",
+			"label": "कॉन्टेक्स्ट फ़ाइलें"
+		},
+		"kindFilters": {
+			"all": "सभी फ़ाइलें",
+			"markdown": "Markdown फ़ाइलें",
+			"todo": "टू-डू सूचियाँ",
+			"table": "टेबल"
+		},
+		"loadFailed": "कॉन्टेक्स्ट फ़ाइल लोड नहीं हो सकी।",
+		"discardConfirm": {
+			"title": "कॉन्टेक्स्ट फ़ाइल के बदलाव छोड़ें?",
+			"description": "इस कॉन्टेक्स्ट फ़ाइल में आपके बिना सहेजे बदलाव खो जाएँगे।",
+			"confirm": "बदलाव छोड़ें",
+			"cancel": "संपादन जारी रखें"
+		},
+		"saved": "कॉन्टेक्स्ट फ़ाइल सहेजी गई।",
+		"created": "कॉन्टेक्स्ट फ़ाइल बनाई गई।",
+		"saveConflict": "यह फ़ाइल कहीं और बदली गई है। जब तक आप तय नहीं करते कि क्या करना है, आपका ड्राफ़्ट सुरक्षित रहेगा।",
+		"reloadFailed": "नवीनतम कॉन्टेक्स्ट फ़ाइल लोड नहीं हो सकी।",
+		"saveFailed": "कॉन्टेक्स्ट फ़ाइल सहेजी नहीं जा सकी।",
+		"deleteFileConfirm": {
+			"title": "{path} हटाएँ?",
+			"description": "यह कॉन्टेक्स्ट फ़ाइल हमेशा के लिए हटा दी जाएगी।"
+		},
+		"deleteFile": "फ़ाइल हटाएँ",
+		"deleted": "कॉन्टेक्स्ट फ़ाइल हटाई गई।",
+		"deleteConflict": "यह फ़ाइल कहीं और बदली गई है। इसे हटाने से पहले नवीनतम वर्शन देख लें।",
+		"deleteFailed": "कॉन्टेक्स्ट फ़ाइल हटाई नहीं जा सकी।",
+		"todoErrors": {
+			"add": "टू-डू जोड़ा नहीं जा सका।",
+			"update": "टू-डू अपडेट नहीं हो सका।",
+			"comment": "टिप्पणी सहेजी नहीं जा सकी।",
+			"move": "टू-डू ले जाया नहीं जा सका।",
+			"delete": "टू-डू हटाया नहीं जा सका।"
+		},
+		"tableUpdateFailed": "टेबल अपडेट नहीं हो सकी।",
+		"deleteFolderConfirm": {
+			"title": "{name} हटाएँ?",
+			"filesAndFolders": "इससे इसके अंदर की {files, plural, one {# फ़ाइल} other {# फ़ाइलें}} और {folders, plural, one {# सब-फ़ोल्डर} other {# सब-फ़ोल्डर}} हमेशा के लिए हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+			"files": "इससे इसके अंदर की {files, plural, one {# फ़ाइल} other {# फ़ाइलें}} हमेशा के लिए हट जाएँगी। इसे पूर्ववत नहीं किया जा सकता।",
+			"folders": "इससे इसके अंदर के {folders, plural, one {# सब-फ़ोल्डर} other {# सब-फ़ोल्डर}} हमेशा के लिए हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+			"empty": "यह खाली फ़ोल्डर हटा दिया जाएगा।"
+		},
+		"folderDeleted": "{name} हटा दिया गया।",
+		"folderDeleteFailed": "फ़ोल्डर हटाया नहीं जा सका।",
+		"saveBeforeMove": "इस फ़ाइल को ले जाने से पहले अपने बदलाव सहेजें या छोड़ें।",
+		"fileMoveFailed": "फ़ाइल ले जाई नहीं जा सकी।",
+		"folderMoveFailed": "फ़ोल्डर ले जाया नहीं जा सका।",
+		"refreshFailed": "प्रोजेक्ट कॉन्टेक्स्ट रीफ़्रेश नहीं हो सका।",
+		"collapseAllFolders": "सभी फ़ोल्डर समेटें",
+		"expandAllFolders": "सभी फ़ोल्डर फैलाएँ",
+		"collapseAll": "सभी समेटें",
+		"expandAll": "सभी फैलाएँ",
+		"refresh": "कॉन्टेक्स्ट रीफ़्रेश करें",
+		"newItem": "नया कॉन्टेक्स्ट आइटम",
+		"newFolder": "नया फ़ोल्डर",
+		"files": "फ़ाइलें",
+		"searchPlaceholder": "फ़ाइलें खोजें",
+		"searchLabel": "कॉन्टेक्स्ट फ़ाइलें खोजें",
+		"clearSearch": "खोज साफ़ करें",
+		"filterByType": "प्रकार के अनुसार फ़िल्टर करें: {kind}",
+		"showing": "{kind, select, markdown {Markdown फ़ाइलें दिख रही हैं} todo {टू-डू सूचियाँ दिख रही हैं} table {टेबल दिख रही हैं} other {सभी फ़ाइलें दिख रही हैं}}",
+		"show": "दिखाएँ",
+		"noFiles": "कोई कॉन्टेक्स्ट फ़ाइल नहीं",
+		"noMatch": "कोई मेल खाती फ़ाइल नहीं",
+		"clearFilters": "फ़िल्टर हटाएँ",
+		"folderColorFailed": "फ़ोल्डर का रंग सहेजा नहीं जा सका।",
+		"rowCount": "{count, plural, one {# पंक्ति} other {# पंक्तियाँ}}",
+		"columnCount": "{count, plural, one {# कॉलम} other {# कॉलम}}",
+		"revision": "संशोधन {revision}",
+		"resize": "कॉन्टेक्स्ट फ़ाइलों का आकार बदलें",
+		"remoteChanged": "यह फ़ाइल कहीं और बदली गई है। आपका ड्राफ़्ट सुरक्षित है।",
+		"remoteDeleted": "यह फ़ाइल कहीं और हटाई गई है। आपका ड्राफ़्ट सुरक्षित है।",
+		"discardAndReload": "ड्राफ़्ट छोड़ें और फिर से लोड करें",
+		"discardDraft": "ड्राफ़्ट छोड़ें",
+		"keepAsNew": "नई फ़ाइल के रूप में रखें",
+		"pathLabel": "कॉन्टेक्स्ट फ़ाइल पाथ",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "यह फ़ाइल खाली है।",
+		"contentLabel": "कॉन्टेक्स्ट फ़ाइल की सामग्री",
+		"contentPlaceholder": "# प्रोजेक्ट कॉन्टेक्स्ट",
+		"emptyTitle": "अभी कोई कॉन्टेक्स्ट नहीं",
+		"selectTitle": "एक कॉन्टेक्स्ट फ़ाइल चुनें",
+		"emptyDescription": "Markdown फ़ाइलें, टू-डू सूचियाँ और टेबल एजेंट को प्रोजेक्ट की स्थायी जानकारी देती हैं।",
+		"drawerDescription": "एजेंट के साथ साझा की गई Markdown फ़ाइलें, टू-डू सूचियाँ और टेबल।",
+		"contextFile": "कॉन्टेक्स्ट फ़ाइल"
+	},
+	"detail": {
+		"untitledConversation": "बिना शीर्षक की बातचीत",
+		"identity": {
+			"nameSaveFailed": "प्रोजेक्ट का नाम सहेजा नहीं जा सका।",
+			"iconSaveFailed": "प्रोजेक्ट का आइकन सहेजा नहीं जा सका।",
+			"changeEmoji": "प्रोजेक्ट का इमोजी बदलें",
+			"useFolderIcon": "फ़ोल्डर आइकन इस्तेमाल करें",
+			"name": "प्रोजेक्ट का नाम",
+			"saving": "प्रोजेक्ट की पहचान सहेजी जा रही है"
+		},
+		"description": {
+			"saveFailed": "प्रोजेक्ट का विवरण सहेजा नहीं जा सका।",
+			"fallback": "इस प्रोजेक्ट के मुख्य स्तर पर फ़ोल्डर, बातचीत और ट्रिगर",
+			"label": "प्रोजेक्ट का विवरण",
+			"placeholder": "प्रोजेक्ट का विवरण जोड़ें",
+			"saving": "प्रोजेक्ट का विवरण सहेजा जा रहा है"
+		},
+		"view": {
+			"directory": "डायरेक्टरी व्यू",
+			"split": "स्प्लिट ट्री व्यू"
+		},
+		"moreOptions": "{name} के लिए और विकल्प",
+		"menu": {
+			"newFolder": "नया फ़ोल्डर",
+			"renameOrMove": "नाम बदलें या ले जाएँ",
+			"changeColor": "रंग बदलें",
+			"emptyFolder": "फ़ोल्डर खाली करें",
+			"deleteFolder": "फ़ोल्डर हटाएँ",
+			"markRead": "पढ़ा हुआ चिह्नित करें",
+			"markUnread": "बिना पढ़ा चिह्नित करें",
+			"markComplete": "पूरा चिह्नित करें",
+			"reopen": "फिर से खोलें",
+			"moveConversation": "बातचीत ले जाएँ या अलग करें",
+			"rename": "नाम बदलें",
+			"deleteConversation": "बातचीत हटाएँ",
+			"moveTrigger": "ट्रिगर ले जाएँ या अलग करें"
+		},
+		"select": "{title} चुनें",
+		"triggerActive": "सक्रिय",
+		"triggerPaused": "रुका हुआ",
+		"collapse": "{name} समेटें",
+		"expand": "{name} फैलाएँ",
+		"treeLabel": "प्रोजेक्ट की सामग्री",
+		"noAgent": "पहले कोई एजेंट बनाएँ या उसकी पहुँच का अनुरोध करें।",
+		"deleteFolderConfirm": {
+			"title": "{name} हटाएँ?",
+			"description": "इसकी बातचीत, ट्रिगर और अंदर के फ़ोल्डर एक स्तर ऊपर चले जाएँगे।"
+		},
+		"folderDeleteFailed": "फ़ोल्डर हटाया नहीं जा सका।",
+		"counts": {
+			"conversations": "{count, plural, one {# बातचीत} other {# बातचीत}}",
+			"triggers": "{count, plural, one {# ट्रिगर} other {# ट्रिगर}}",
+			"folders": "{count, plural, one {# फ़ोल्डर} other {# फ़ोल्डर}}"
+		},
+		"alreadyEmpty": "{name} पहले से खाली है।",
+		"emptyFolderConfirm": {
+			"title": "{name} खाली करें?",
+			"description": "इससे इसके अंदर का सब कुछ ({summary}) हमेशा के लिए हट जाएगा, अंदर के फ़ोल्डरों की हर चीज़ समेत। फ़ोल्डर खुद बना रहेगा। इसे पूर्ववत नहीं किया जा सकता।"
+		},
+		"folderEmptied": "{name} खाली कर दिया गया।",
+		"folderEmptyFailed": "फ़ोल्डर खाली नहीं किया जा सका।",
+		"deleteProjectConfirm": {
+			"title": "{name} हटाएँ?",
+			"description": "बातचीत और ट्रिगर इस प्रोजेक्ट से अलग कर दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+		},
+		"deleteProject": "प्रोजेक्ट हटाएँ",
+		"projectDeleteFailed": "प्रोजेक्ट हटाया नहीं जा सका।",
+		"conversationUpdateFailed": "बातचीत अपडेट नहीं हो सकी।",
+		"unknownAgent": "अज्ञात एजेंट",
+		"completed": "पूरी हुई",
+		"folderColorFailed": "फ़ोल्डर का रंग सहेजा नहीं जा सका।",
+		"bulkOptions": "सामूहिक विकल्प",
+		"bulkOptionsLabel": "{count, plural, one {# चुनी गई बातचीत के लिए सामूहिक विकल्प} other {# चुनी गई बातचीत के लिए सामूहिक विकल्प}}",
+		"empty": {
+			"searchTitle": "प्रोजेक्ट में कुछ नहीं मिला",
+			"folderTitle": "यह फ़ोल्डर खाली है",
+			"projectTitle": "इस प्रोजेक्ट में अभी कुछ नहीं है",
+			"searchDescription": "कोई दूसरा फ़ोल्डर, बातचीत या ट्रिगर का नाम आज़माएँ।",
+			"description": "प्रोजेक्ट का काम व्यवस्थित करने के लिए बातचीत शुरू करें या फ़ोल्डर बनाएँ।"
+		},
+		"newConversation": "नई बातचीत",
+		"sections": {
+			"folders": "फ़ोल्डर",
+			"conversations": "बातचीत",
+			"triggers": "ट्रिगर"
+		},
+		"accessLost": {
+			"title": "प्रोजेक्ट की पहुँच बदल गई है",
+			"description": "यह प्रोजेक्ट हटा दिया गया है या मौजूदा वर्कस्पेस में अब उपलब्ध नहीं है।",
+			"returnToWorkspace": "वर्कस्पेस पर वापस जाएँ"
+		},
+		"breadcrumb": {
+			"workspace": "वर्कस्पेस",
+			"projects": "प्रोजेक्ट"
+		},
+		"readOnly": "आप यह प्रोजेक्ट देख सकते हैं, लेकिन इसमें बदलाव नहीं कर सकते।",
+		"newShort": "नया",
+		"tree": {
+			"title": "प्रोजेक्ट ट्री",
+			"description": "इस प्रोजेक्ट के फ़ोल्डर और बातचीत देखें।",
+			"open": "प्रोजेक्ट ट्री खोलें"
+		},
+		"backTo": "{name} पर वापस जाएँ",
+		"searchResults": "खोज के नतीजे",
+		"allContent": "सारी सामग्री",
+		"resultsFor": "“{query}” के लिए {count, plural, one {# नतीजा} other {# नतीजे}}",
+		"inPath": "{path} में",
+		"searchPlaceholder": "इस प्रोजेक्ट में खोजें",
+		"searchLabel": "फ़ोल्डर, बातचीत और ट्रिगर खोजें",
+		"deleteConversationsConfirm": {
+			"one": "यह बातचीत हटाएँ?",
+			"selected": "चुनी गई बातचीत हटाएँ?",
+			"description": "संदेश और रन का इतिहास हमेशा के लिए हटा दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+		},
+		"deleteFailed": "हटाना विफल रहा।"
+	}
+}

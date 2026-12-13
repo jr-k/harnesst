@@ -1,0 +1,157 @@
+{
+	"loading": "Yükleniyor",
+	"working": "Çalışıyor…",
+	"searchPlaceholder": "Ara…",
+	"alert": {
+		"dismiss": "Kapat"
+	},
+	"agentIcon": {
+		"failed": "Simge oluşturulamadı.",
+		"downloadJpg": "JPG indir",
+		"downloadPng": "PNG indir",
+		"title": "{name} simgesi",
+		"fallbackName": "Ajan",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Seçili öğe",
+		"searchLabel": "Ara: {label}",
+		"searching": "Aranıyor…",
+		"failed": "Arama yüklenemedi.",
+		"noResults": "Sonuç bulunamadı."
+	},
+	"bulk": {
+		"selectAllCount": "{count, plural, one {# öğeyi seç} other {# öğenin tümünü seç}}",
+		"selectAll": "Tümünü seç",
+		"unselectAll": "Tüm seçimleri kaldır",
+		"selectedCount": "{count} seçili"
+	},
+	"bulkConfirm": {
+		"actionFailed": "İşlem tamamlanamadı.",
+		"protected": "{count, plural, one {Seçili # öğe korumalı ve olduğu gibi bırakılacak.} other {Seçili # öğe korumalı ve olduğu gibi bırakılacak.}}",
+		"acknowledge": "Geri alınamaz toplu işlemi onayla",
+		"failures": "{count, plural, one {# öğe işlenemedi.} other {# öğe işlenemedi.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+	},
+	"colors": {
+		"color": "Renk {color}",
+		"custom": "Özel renk"
+	},
+	"folderColor": {
+		"title": "Klasör rengi",
+		"custom": "Özel klasör rengi",
+		"default": "Varsayılan renk"
+	},
+	"dataTable": {
+		"empty": "Sonuç yok.",
+		"sortBy": "Sırala: {label}",
+		"sortedAscending": "{label}, artan sırada",
+		"sortedDescending": "{label}, azalan sırada",
+		"previousPage": "Önceki sayfa",
+		"nextPage": "Sonraki sayfa",
+		"page": "Sayfa {page}",
+		"range": "<mono>{total}</mono> içinden <mono>{start}–{end}</mono>",
+		"rangeWithLabel": "<mono>{total}</mono> {itemLabel} içinden <mono>{start}–{end}</mono>"
+	},
+	"dropdown": {
+		"moreActions": "Diğer işlemler"
+	},
+	"emojiPicker": {
+		"search": "Ara",
+		"clear": "Temizle",
+		"categories": {
+			"suggested": "Sık kullanılanlar",
+			"custom": "Özel emojiler",
+			"smileysPeople": "İfadeler ve insanlar",
+			"animalsNature": "Hayvanlar ve doğa",
+			"foodDrink": "Yiyecek ve içecek",
+			"travelPlaces": "Seyahat ve yerler",
+			"activities": "Etkinlikler",
+			"objects": "Nesneler",
+			"symbols": "Semboller",
+			"flags": "Bayraklar"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Varsayılan",
+		"collapseAll": "Tümünü daralt",
+		"expandAll": "Tümünü genişlet"
+	},
+	"groupPicker": {
+		"label": "Grup",
+		"optional": "(İsteğe bağlı)",
+		"placeholder": "Grup adı",
+		"clear": "Grubu temizle",
+		"search": "Grup ara veya oluştur…",
+		"create": "“{name}” oluştur",
+		"empty": "Bir grup adı yazın"
+	},
+	"imageUpload": {
+		"label": "Görsel",
+		"hint": "JPEG, PNG veya WebP, 512×512 olarak kırpılır",
+		"replace": "Değiştir"
+	},
+	"calendar": {
+		"previousMonth": "Önceki ay",
+		"nextMonth": "Sonraki ay"
+	},
+	"searchSelect": {
+		"noMatch": "Eşleşen filtre yok"
+	},
+	"select": {
+		"noOptions": "Seçenek yok"
+	},
+	"sidebar": {
+		"title": "Kenar çubuğu",
+		"description": "Mobil kenar çubuğunu gösterir.",
+		"resize": "Kenar çubuğunu yeniden boyutlandır",
+		"close": "Kenar çubuğunu kapat",
+		"toggle": "Kenar çubuğunu aç/kapat"
+	},
+	"threadSource": {
+		"web": "Uygulama içi",
+		"api": "Harici",
+		"trigger": "Tetikleyici",
+		"initiatedFrom": "Sohbetin başlatıldığı yer: {source}"
+	},
+	"threadBadge": {
+		"new": "Yeni",
+		"awaitingApproval": "Onayınızı bekliyor"
+	},
+	"toolState": {
+		"alwaysAllow": "Her zaman izin ver",
+		"needsApproval": "Onay gerekir",
+		"disabled": "Devre dışı"
+	},
+	"viewToggle": {
+		"table": "Tablo görünümü",
+		"cards": "Kart görünümü"
+	},
+	"visibility": {
+		"label": "Görünürlük",
+		"personal": "Kişisel",
+		"workspace": "Çalışma alanı",
+		"teams": "Ekipler",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Ekiplere görünür",
+		"selectedTeam": "Seçili ekip",
+		"searchTeams": "Ekiplerde ara…",
+		"noTeams": "Ekip bulunamadı",
+		"selectAtLeastOneTeam": "En az bir ekip seçin.",
+		"picker": {
+			"personal": "Yalnızca siz ve çalışma alanı yöneticileri",
+			"workspace": "Tüm çalışma alanı üyeleri",
+			"teams": "Seçili ekiplerin üyeleri"
+		},
+		"filter": {
+			"all": "Tümü",
+			"allDescription": "Tüm görünürlükler",
+			"personal": "Yalnızca sahipler ve çalışma alanı yöneticileri",
+			"workspace": "Tüm çalışma alanı üyelerine görünür",
+			"teams": "Seçili ekiplere görünür"
+		}
+	}
+}

@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {مسؤول} editor {محرر} member {عضو} other {{role}}}",
+		"owner": "المالك"
+	},
+	"roleFilters": {
+		"all": "الكل",
+		"admin": "المسؤولون",
+		"editor": "المحررون",
+		"member": "الأعضاء"
+	},
+	"deleteTeam": {
+		"title": "حذف «{name}»؟",
+		"descriptionWithMembers": "{count, plural, zero {لن يُلغى تعيين أي عضو} one {سيُلغى تعيين عضو واحد} two {سيُلغى تعيين عضوين} few {سيُلغى تعيين # أعضاء} many {سيُلغى تعيين # عضوًا} other {سيُلغى تعيين # عضو}}، وستُزال روابط الفريق بالوكلاء.",
+		"description": "ستُزال روابط الفريق بالوكلاء. لا يمكن التراجع عن هذا الإجراء.",
+		"confirm": "حذف الفريق"
+	},
+	"removeUser": {
+		"title": "إزالة {name}؟",
+		"titleFallback": "إزالة هذا المستخدم؟",
+		"description": "سيفقد الوصول إلى مساحة العمل هذه ومواردها المشتركة.",
+		"confirm": "إزالة المستخدم",
+		"ariaLabel": "إزالة {name}"
+	},
+	"disconnectMcp": {
+		"title": "فصل حسابات MCP الخاصة بـ{name}؟",
+		"titleFallback": "فصل حسابات MCP الخاصة بهذا المستخدم؟",
+		"description": "تُفصل حساباته الشخصية على كل خوادم MCP في مساحة العمل هذه، وسيحتاج إلى إعادة الاتصال قبل استخدامها. لا تتأثر بيانات الاعتماد المشتركة ولا المستخدمون الآخرون.",
+		"confirm": "فصل الحسابات",
+		"menuItem": "فصل حسابات MCP",
+		"summaryTitle": "حسابات MCP الخاصة بـ{name}",
+		"summaryTitleFallback": "حسابات MCP الخاصة بالمستخدم"
+	},
+	"supervise": {
+		"title": "الإشراف بصفة {name}؟",
+		"titleFallback": "الإشراف بصفة هذا المستخدم؟",
+		"description": "ستتصرف بصلاحيات هذا المستخدم في {workspace}. سيبقى شريط برتقالي ظاهرًا حتى تخرج من وضع الإشراف.",
+		"confirm": "بدء الإشراف",
+		"inWorkspace": "الإشراف في {workspace}",
+		"asUser": "الإشراف بصفة المستخدم"
+	},
+	"noAccess": "لا وصول",
+	"permissions": {
+		"allowCreateWorkspaces": "السماح لـ{name} بإنشاء مساحات عمل",
+		"allowDeleteConversations": "السماح لـ{name} بحذف المحادثات",
+		"allowed": "مسموح"
+	},
+	"userFallback": "المستخدم",
+	"userFallbackTitle": "المستخدم",
+	"teams": {
+		"noTeam": "بلا فريق",
+		"newTeam": "فريق جديد",
+		"empty": "لا توجد فرق بعد. أنشئ فريقًا لتجميع الأعضاء.",
+		"noMatch": "لا يوجد فريق يطابق هذا البحث.",
+		"changeColorOf": "تغيير لون {name}",
+		"changeColor": "تغيير اللون",
+		"viewMembers": "عرض الأعضاء",
+		"memberCount": "<mono>{count}</mono> {count, plural, zero {عضو} one {عضو} two {عضو} few {أعضاء} many {عضوًا} other {عضو}}",
+		"agents": "الوكلاء",
+		"deleteNamed": "حذف {name}",
+		"editNameAndColor": "تعديل الاسم واللون"
+	},
+	"lastPrompt": {
+		"justNow": "الآن",
+		"never": "أبدًا",
+		"running": "الطلب قيد التنفيذ"
+	},
+	"actionsFor": "إجراءات {name}",
+	"unnamed": "بلا اسم",
+	"you": "أنت",
+	"columns": {
+		"email": "البريد الإلكتروني",
+		"lastPrompt": "آخر طلب",
+		"thisMonth": "هذا الشهر",
+		"workspaces": "مساحات العمل",
+		"role": "الدور",
+		"createWorkspaces": "إنشاء مساحات عمل",
+		"deleteConversations": "حذف المحادثات",
+		"team": "الفريق"
+	},
+	"viewWorkspaces": "عرض مساحات العمل الخاصة بـ{name}",
+	"page": {
+		"title": "المستخدمون",
+		"introOwner": "أشرف على المستخدمين في كل أنحاء النسخة وراجع وصولهم إلى مساحات العمل.",
+		"intro": "تحكّم في من ينضم إلى مساحة عملك وما يمكنه فعله.",
+		"searchTeams": "البحث في الفرق…",
+		"searchUsers": "البحث في المستخدمين…",
+		"inviteUser": "دعوة مستخدم"
+	},
+	"workspacesDialog": {
+		"title": "مساحات عمل {name}",
+		"count": "{count, plural, zero {لا مساحات عمل} one {مساحة عمل واحدة} two {مساحتا عمل} few {# مساحات عمل} many {# مساحة عمل} other {# مساحة عمل}}"
+	},
+	"forbidden": {
+		"title": "صلاحيات غير كافية",
+		"message": "غير مسموح لك بتنفيذ هذا الإجراء."
+	},
+	"tabs": {
+		"users": "المستخدمون",
+		"teams": "الفرق"
+	},
+	"teamFilter": {
+		"active": "تصفية حسب الفريق: {name}",
+		"label": "التصفية حسب الفريق",
+		"all": "كل الفرق",
+		"clear": "إزالة عامل تصفية {name}",
+		"clearFallback": "إزالة تصفية الفريق"
+	},
+	"empty": {
+		"filtered": "لا يوجد مستخدمون يطابقون عوامل التصفية.",
+		"instance": "لا يوجد مستخدمون في هذه النسخة.",
+		"workspace": "لا يوجد أعضاء في مساحة العمل هذه."
+	},
+	"itemLabel": "{count, plural, zero {مستخدم} one {مستخدم} two {مستخدم} few {مستخدمين} many {مستخدمًا} other {مستخدم}}",
+	"invites": {
+		"title": "الدعوات المعلّقة",
+		"invitedBy": "دُعي {time}، بواسطة {name}",
+		"roleInvite": "{role, select, admin {دعوة مسؤول} editor {دعوة محرر} member {دعوة عضو} other {دعوة {role}}}",
+		"copied": "تم النسخ!",
+		"copyLink": "نسخ الرابط",
+		"revoke": "إلغاء"
+	},
+	"teamDialog": {
+		"editTitle": "تعديل الفريق",
+		"newTitle": "فريق جديد",
+		"description": "جمّع الأعضاء ليتشاركوا مجموعة من الوكلاء",
+		"namePlaceholder": "مثال: التسويق",
+		"color": "اللون",
+		"colorOption": "اللون {color}",
+		"customColor": "لون مخصص",
+		"customTeamColor": "لون مخصص للفريق",
+		"hexColor": "لون Hex",
+		"create": "إنشاء الفريق"
+	},
+	"inviteDialog": {
+		"title": "دعوة عضو",
+		"description": "ادعُ شخصًا إلى مساحة عمل وعيّن له فريقًا إن أردت.",
+		"shareLink": "شارك هذا الرابط مع <strong>{email}</strong> لدعوته إلى مساحة العمل.",
+		"inviteLink": "رابط الدعوة",
+		"copied": "تم النسخ!",
+		"email": "البريد الإلكتروني",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "مساحة العمل",
+		"role": "الدور",
+		"team": "الفريق <optional>(اختياري)</optional>",
+		"noTeam": "بلا فريق",
+		"create": "إنشاء الدعوة"
+	},
+	"teamAgents": {
+		"title": "وكلاء {team}",
+		"titleFallback": "وكلاء هذا الفريق",
+		"description": "يمكن لأعضاء هذا الفريق استخدام الوكلاء الذين تختارهم.",
+		"toastAddedAndRemoved": "{team}: إضافة {added, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}، وإزالة {removed}.",
+		"toastAdded": "{count, plural, zero {لم يُضف أي وكيل} one {أُضيف وكيل واحد} two {أُضيف وكيلان} few {أُضيف # وكلاء} many {أُضيف # وكيلًا} other {أُضيف # وكيل}} إلى {team}.",
+		"toastRemoved": "{count, plural, zero {لم يُزل أي وكيل} one {أُزيل وكيل واحد} two {أُزيل وكيلان} few {أُزيل # وكلاء} many {أُزيل # وكيلًا} other {أُزيل # وكيل}} من {team}.",
+		"narrowed": "{count, plural, one {{names} مرئي حاليًا لكل مساحة العمل. بعد إضافته، لن يراه إلا أعضاء {team}.} zero {{names} مرئية حاليًا لكل مساحة العمل. بعد إضافتها، لن يراها إلا أعضاء {team}.} two {{names} مرئيان حاليًا لكل مساحة العمل. بعد إضافتهما، لن يراهما إلا أعضاء {team}.} few {{names} مرئية حاليًا لكل مساحة العمل. بعد إضافتها، لن يراها إلا أعضاء {team}.} many {{names} مرئية حاليًا لكل مساحة العمل. بعد إضافتها، لن يراها إلا أعضاء {team}.} other {{names} مرئية حاليًا لكل مساحة العمل. بعد إضافتها، لن يراها إلا أعضاء {team}.}}",
+		"orphaned": "{count, plural, one {ليس لـ{names} أي فريق آخر. من يجب أن يراه بعد ذلك؟} zero {ليس لـ{names} أي فريق آخر. من يجب أن يراها بعد ذلك؟} two {ليس لـ{names} أي فريق آخر. من يجب أن يراهما بعد ذلك؟} few {ليس لـ{names} أي فريق آخر. من يجب أن يراها بعد ذلك؟} many {ليس لـ{names} أي فريق آخر. من يجب أن يراها بعد ذلك؟} other {ليس لـ{names} أي فريق آخر. من يجب أن يراها بعد ذلك؟}}",
+		"fallbacks": {
+			"personal": "شخصي",
+			"personalHint": "المالك فقط",
+			"workspace": "مساحة العمل",
+			"workspaceHint": "كل الأعضاء"
+		}
+	}
+}

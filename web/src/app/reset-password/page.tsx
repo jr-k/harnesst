@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AuthShell } from "@/components/auth/auth-shell";
 import {
 	AuthErrorAlert,
@@ -14,12 +15,13 @@ import { resetPassword } from "@/lib/api/resources/auth";
 
 
 function ResetPasswordContent() {
+	const t = useTranslations("auth.resetPassword");
 	const searchParams = useSearchParams();
 	const token = searchParams.get("token");
 	const [password, setPassword] = useState("");
 	const [confirmation, setConfirmation] = useState("");
 	const [error, setError] = useState<string | null>(
-		token ? null : "This reset link is invalid or incomplete",
+		token ? null : t("incompleteLink"),
 	);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isComplete, setIsComplete] = useState(false);
@@ -28,7 +30,7 @@ function ResetPasswordContent() {
 		event.preventDefault();
 		if (!token) return;
 		if (password !== confirmation) {
-			setError("Passwords do not match");
+			setError(t("mismatch"));
 			return;
 		}
 		setError(null);
@@ -38,10 +40,7 @@ function ResetPasswordContent() {
 			setIsComplete(true);
 		} catch (err: unknown) {
 			setError(
-				getApiErrorMessage(
-					err,
-					"This reset link is invalid or has expired",
-				),
+				getApiErrorMessage(err, t("expiredLink")),
 			);
 		} finally {
 			setIsLoading(false);
@@ -50,18 +49,18 @@ function ResetPasswordContent() {
 
 	return (
 		<AuthShell
-			title={isComplete ? "Password updated" : "Choose a new password"}
+			title={isComplete ? t("doneTitle") : t("title")}
 			description={
 				isComplete
-					? "Your new password is ready to use."
-					: "Use at least 8 characters. Your reset link can only be used once."
+					? t("doneDescription")
+					: t("description")
 			}
 			footer={
 				<Link
 					href="/auth"
 					className="whitespace-nowrap font-semibold text-brand hover:text-foreground"
 				>
-					Back to sign in
+					{t("backToSignIn")}
 				</Link>
 			}
 		>
@@ -72,7 +71,7 @@ function ResetPasswordContent() {
 					href="/auth"
 					className="flex whitespace-nowrap rounded-md bg-foreground p-3.5 text-center text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
 				>
-					<span className="w-full">Sign in with your new password</span>
+					<span className="w-full">{t("signInWithNew")}</span>
 				</Link>
 			) : (
 				<form
@@ -83,7 +82,7 @@ function ResetPasswordContent() {
 				>
 					<AuthField
 						id="password"
-						label="New password"
+						label={t("newPassword")}
 						type="password"
 						autoComplete="new-password"
 						placeholder="••••••••••••"
@@ -96,7 +95,7 @@ function ResetPasswordContent() {
 					/>
 					<AuthField
 						id="password-confirmation"
-						label="Confirm new password"
+						label={t("confirmPassword")}
 						type="password"
 						autoComplete="new-password"
 						placeholder="••••••••••••"
@@ -108,7 +107,7 @@ function ResetPasswordContent() {
 						required
 					/>
 					<AuthSubmitButton disabled={isLoading || !token}>
-						{isLoading ? "Updating password…" : "Update password"}
+						{isLoading ? t("updating") : t("update")}
 					</AuthSubmitButton>
 				</form>
 			)}

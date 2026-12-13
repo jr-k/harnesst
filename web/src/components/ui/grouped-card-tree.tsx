@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ChevronRight, Folder } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { GroupExpansionToggle } from "@/components/ui/group-expansion-toggle";
 import type { GroupNode, GroupTree } from "@/lib/groups";
 import { groupTreeStorageKeys, useGroupExpanded } from "@/lib/group-expansion";
@@ -93,6 +94,7 @@ export function GroupedCardTree<T>({
 	renderItem: (item: T, index: number) => ReactNode;
 	storageKey: string;
 }) {
+	const t = useTranslations("ui.groups");
 	if (tree.groups.length === 0) {
 		return <CardGrid items={tree.ungrouped} renderItem={renderItem} />;
 	}
@@ -113,7 +115,7 @@ export function GroupedCardTree<T>({
 			{tree.ungrouped.length > 0 && (
 				<GroupedCardNode
 					node={{
-						name: "Default",
+						name: t("defaultGroup"),
 						path: "__ungrouped__",
 						depth: 0,
 						items: tree.ungrouped,

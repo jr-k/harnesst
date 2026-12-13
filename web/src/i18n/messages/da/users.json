@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Administrator} editor {Redaktør} member {Medlem} other {{role}}}",
+		"owner": "Ejer"
+	},
+	"roleFilters": {
+		"all": "Alle",
+		"admin": "Administratorer",
+		"editor": "Redaktører",
+		"member": "Medlemmer"
+	},
+	"deleteTeam": {
+		"title": "Vil du slette “{name}”?",
+		"descriptionWithMembers": "{count, plural, one {# medlem fjernes fra teamet} other {# medlemmer fjernes fra teamet}}, og teamets agenttilknytninger fjernes.",
+		"description": "Teamets agenttilknytninger fjernes. Denne handling kan ikke fortrydes.",
+		"confirm": "Slet team"
+	},
+	"removeUser": {
+		"title": "Vil du fjerne {name}?",
+		"titleFallback": "Vil du fjerne denne bruger?",
+		"description": "Brugeren mister adgangen til dette arbejdsområde og dets delte ressourcer.",
+		"confirm": "Fjern bruger",
+		"ariaLabel": "Fjern {name}"
+	},
+	"disconnectMcp": {
+		"title": "Vil du afbryde MCP-kontiene for {name}?",
+		"titleFallback": "Vil du afbryde denne brugers MCP-konti?",
+		"description": "Brugerens personlige konti på alle MCP-servere i dette arbejdsområde afbrydes, og de skal tilsluttes igen, før de kan bruges. Delte legitimationsoplysninger og andre brugere påvirkes ikke.",
+		"confirm": "Afbryd konti",
+		"menuItem": "Afbryd MCP-konti",
+		"summaryTitle": "MCP-konti for {name}",
+		"summaryTitleFallback": "Brugerens MCP-konti"
+	},
+	"supervise": {
+		"title": "Vil du overvåge som {name}?",
+		"titleFallback": "Vil du overvåge som denne bruger?",
+		"description": "Du handler med denne brugers tilladelser i {workspace}. Et orange banner forbliver synligt, indtil du afslutter overvågningen.",
+		"confirm": "Start overvågning",
+		"inWorkspace": "Overvåg i {workspace}",
+		"asUser": "Overvåg som bruger"
+	},
+	"noAccess": "Ingen adgang",
+	"permissions": {
+		"allowCreateWorkspaces": "Tillad {name} at oprette arbejdsområder",
+		"allowDeleteConversations": "Tillad {name} at slette samtaler",
+		"allowed": "Tilladt"
+	},
+	"userFallback": "bruger",
+	"userFallbackTitle": "Bruger",
+	"teams": {
+		"noTeam": "Intet team",
+		"newTeam": "Nyt team",
+		"empty": "Ingen teams endnu. Opret et for at gruppere medlemmer.",
+		"noMatch": "Intet team matcher denne søgning.",
+		"changeColorOf": "Skift farve på {name}",
+		"changeColor": "Skift farve",
+		"viewMembers": "Vis medlemmer",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {medlem} other {medlemmer}}",
+		"agents": "Agenter",
+		"deleteNamed": "Slet {name}",
+		"editNameAndColor": "Rediger navn og farve"
+	},
+	"lastPrompt": {
+		"justNow": "Lige nu",
+		"never": "Aldrig",
+		"running": "Prompten kører"
+	},
+	"actionsFor": "Handlinger for {name}",
+	"unnamed": "Unavngivet",
+	"you": "Dig",
+	"columns": {
+		"email": "E-mail",
+		"lastPrompt": "Seneste prompt",
+		"thisMonth": "Denne måned",
+		"workspaces": "Arbejdsområder",
+		"role": "Rolle",
+		"createWorkspaces": "Opret arbejdsområder",
+		"deleteConversations": "Slet samtaler",
+		"team": "Team"
+	},
+	"viewWorkspaces": "Vis arbejdsområder for {name}",
+	"page": {
+		"title": "Brugere",
+		"introOwner": "Overvåg brugere på tværs af instansen, og gennemgå deres adgang til arbejdsområder.",
+		"intro": "Administrer, hvem der er i dit arbejdsområde, og hvad de kan gøre.",
+		"searchTeams": "Søg i teams…",
+		"searchUsers": "Søg i brugere…",
+		"inviteUser": "Inviter bruger"
+	},
+	"workspacesDialog": {
+		"title": "Arbejdsområder for {name}",
+		"count": "{count, plural, one {# arbejdsområde} other {# arbejdsområder}}"
+	},
+	"forbidden": {
+		"title": "Utilstrækkelige rettigheder",
+		"message": "Du har ikke tilladelse til at udføre denne handling."
+	},
+	"tabs": {
+		"users": "Brugere",
+		"teams": "Teams"
+	},
+	"teamFilter": {
+		"active": "Teamfilter: {name}",
+		"label": "Filtrer efter team",
+		"all": "Alle teams",
+		"clear": "Ryd filteret {name}",
+		"clearFallback": "Ryd teamfilter"
+	},
+	"empty": {
+		"filtered": "Ingen brugere matcher dine filtre.",
+		"instance": "Ingen brugere i denne instans.",
+		"workspace": "Ingen medlemmer i dette arbejdsområde."
+	},
+	"itemLabel": "{count, plural, one {bruger} other {brugere}}",
+	"invites": {
+		"title": "Afventende invitationer",
+		"invitedBy": "Inviteret {time} af {name}",
+		"roleInvite": "{role, select, admin {Invitation som administrator} editor {Invitation som redaktør} member {Invitation som medlem} other {Invitation som {role}}}",
+		"copied": "Kopieret!",
+		"copyLink": "Kopiér link",
+		"revoke": "Tilbagekald"
+	},
+	"teamDialog": {
+		"editTitle": "Rediger team",
+		"newTitle": "Nyt team",
+		"description": "Gruppér medlemmer, så de deler et sæt agenter",
+		"namePlaceholder": "f.eks. Marketing",
+		"color": "Farve",
+		"colorOption": "Farve {color}",
+		"customColor": "Brugerdefineret farve",
+		"customTeamColor": "Brugerdefineret teamfarve",
+		"hexColor": "Hex-farve",
+		"create": "Opret team"
+	},
+	"inviteDialog": {
+		"title": "Inviter et medlem",
+		"description": "Inviter en person til et arbejdsområde, og tildel eventuelt et team.",
+		"shareLink": "Del dette link med <strong>{email}</strong> for at invitere personen til arbejdsområdet.",
+		"inviteLink": "Invitationslink",
+		"copied": "Kopieret!",
+		"email": "E-mail",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "Arbejdsområde",
+		"role": "Rolle",
+		"team": "Team <optional>(Valgfrit)</optional>",
+		"noTeam": "Intet team",
+		"create": "Opret invitation"
+	},
+	"teamAgents": {
+		"title": "Agenter for {team}",
+		"titleFallback": "Agenter for dette team",
+		"description": "Medlemmer af dette team kan bruge de agenter, du vælger.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agent} other {# agenter}} tilføjet, {removed} fjernet.",
+		"toastAdded": "{count, plural, one {# agent} other {# agenter}} tilføjet til {team}.",
+		"toastRemoved": "{count, plural, one {# agent} other {# agenter}} fjernet fra {team}.",
+		"narrowed": "{count, plural, one {{names} er i dag synlig for hele arbejdsområdet. Når den er tilføjet, kan kun medlemmer af {team} se den.} other {{names} er i dag synlige for hele arbejdsområdet. Når de er tilføjet, kan kun medlemmer af {team} se dem.}}",
+		"orphaned": "{count, plural, one {{names} har intet andet team. Hvem skal kunne se den fremover?} other {{names} har intet andet team. Hvem skal kunne se dem fremover?}}",
+		"fallbacks": {
+			"personal": "Personlig",
+			"personalHint": "Kun ejeren",
+			"workspace": "Arbejdsområde",
+			"workspaceHint": "Alle medlemmer"
+		}
+	}
+}

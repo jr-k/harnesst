@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import { API_BASE_URL } from "@/lib/api/client";
 import { ensureSignedIn } from "@/lib/api/session";
 
@@ -103,14 +104,11 @@ export type ProtocolRejection =
 	| { kind: "sandbox_unavailable"; detail: string }
 	| { kind: "stale_interrupt"; detail: string };
 
-const REJECTION_DEFAULTS = new Map<ProtocolRejection["kind"], string>([
-	[
-		"model_unavailable",
-		"This conversation's model is no longer available in this workspace.",
-	],
-	["sandbox_unavailable", "This agent's sandbox is not available right now."],
-	["stale_interrupt", "This approval was already handled elsewhere."],
-]);
+const REJECTION_DEFAULTS = {
+	model_unavailable: "modelUnavailable",
+	sandbox_unavailable: "sandboxUnavailable",
+	stale_interrupt: "staleInterrupt",
+} as const satisfies Record<ProtocolRejection["kind"], string>;
 
 /**
  * Decode the backend's pre-run 409 gates (`ModelUnavailableError`,
@@ -135,7 +133,9 @@ export function decodeProtocolRejection(
 	return {
 		kind: error,
 		detail:
-			typeof detail === "string" ? detail : (REJECTION_DEFAULTS.get(error) ?? ""),
+			typeof detail === "string"
+				? detail
+				: getTranslator("lib.protocolRejections")(REJECTION_DEFAULTS[error]),
 	};
 }
 

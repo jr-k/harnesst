@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "모델이 응답을 거부했어요"
+	},
+	"error": {
+		"dismiss": "오류 닫기"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, other {작업}}"
+	},
+	"loader": {
+		"title": "불러오는 중"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider} 로고"
+	},
+	"message": {
+		"externalLink": {
+			"title": "외부 링크를 열까요?",
+			"description": "이 링크는 외부 웹사이트로 연결돼요:",
+			"confirm": "링크 열기"
+		}
+	},
+	"contextFileLinks": {
+		"open": "{path} 열기"
+	},
+	"streamdown": {
+		"close": "닫기",
+		"copied": "복사됨",
+		"copyCode": "코드 복사",
+		"copyLink": "링크 복사",
+		"copyTable": "표 복사",
+		"copyTableAsCsv": "표를 CSV로 복사",
+		"copyTableAsMarkdown": "표를 Markdown으로 복사",
+		"copyTableAsTsv": "표를 TSV로 복사",
+		"downloadDiagram": "다이어그램 다운로드",
+		"downloadDiagramAsMmd": "다이어그램을 MMD로 다운로드",
+		"downloadDiagramAsPng": "다이어그램을 PNG로 다운로드",
+		"downloadDiagramAsSvg": "다이어그램을 SVG로 다운로드",
+		"downloadFile": "파일 다운로드",
+		"downloadImage": "이미지 다운로드",
+		"downloadTable": "표 다운로드",
+		"downloadTableAsCsv": "표를 CSV로 다운로드",
+		"downloadTableAsMarkdown": "표를 Markdown으로 다운로드",
+		"errorMermaid": "Mermaid 차트를 렌더링하지 못했어요",
+		"exitFullscreen": "전체 화면 종료",
+		"externalLinkWarning": "외부 웹사이트로 이동하려고 해요.",
+		"imageNotAvailable": "이미지를 사용할 수 없음",
+		"mermaidAriaLabel": "Mermaid 차트",
+		"openExternalLink": "외부 링크를 열까요?",
+		"openLink": "링크 열기",
+		"resetView": "확대/축소 및 이동 초기화",
+		"viewFullscreen": "전체 화면으로 보기",
+		"zoomIn": "확대",
+		"zoomOut": "축소"
+	},
+	"markdownTable": {
+		"download": "표 다운로드",
+		"downloadAs": "표를 {format}(으)로 다운로드",
+		"viewFullscreen": "전체 화면으로 보기",
+		"exitFullscreen": "전체 화면 종료"
+	},
+	"attachments": {
+		"source": "출처",
+		"image": "이미지",
+		"attachment": "첨부 파일",
+		"attachmentPreview": "첨부 파일 미리 보기"
+	},
+	"chainOfThought": {
+		"working": "작업 중",
+		"worked": "작업 완료",
+		"toolCalls": "{count, plural, other {도구 호출 <n>#</n>회}}",
+		"subagents": "{count, plural, other {하위 에이전트 <n>#</n>개}}",
+		"thinking": "생각 중…",
+		"reasoning": "추론 중",
+		"reasoned": "추론 완료",
+		"needsApproval": "승인 필요",
+		"needsInput": "입력 필요"
+	},
+	"threadMap": {
+		"rank": "프롬프트 {total}개 중 <n>{rank}</n>번째",
+		"responseTime": "응답 시간: {duration}",
+		"showMap": "프롬프트 맵 표시",
+		"mapLabel": "대화 프롬프트 맵",
+		"goToPrompt": "프롬프트 {number}(으)로 이동: {text}",
+		"withAttachments": "첨부 파일이 있는 프롬프트"
+	},
+	"promptInput": {
+		"removeAttachment": "첨부 파일 제거",
+		"attachmentsUnsupported": "이 모델은 첨부 파일을 지원하지 않아요",
+		"uploadFiles": "파일 업로드",
+		"placeholder": "무엇을 도와드릴까요?",
+		"errors": {
+			"noneAccepted": "허용된 형식과 일치하는 파일이 없어요.",
+			"allTooLarge": "모든 파일이 최대 크기를 초과해요.",
+			"tooMany": "파일이 너무 많아요. 일부 파일은 추가되지 않았어요.",
+			"someNotAccepted": "일부 파일이 허용된 형식과 일치하지 않아요.",
+			"someTooLarge": "일부 파일이 최대 크기를 초과해요."
+		}
+	}
+}

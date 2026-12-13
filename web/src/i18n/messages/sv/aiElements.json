@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Modellen avböjde att svara"
+	},
+	"error": {
+		"dismiss": "Stäng fel"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {uppgift} other {uppgifter}}"
+	},
+	"loader": {
+		"title": "Läser in"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider}-logotyp"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Vill du öppna en extern länk?",
+			"description": "Den här länken leder till en extern webbplats:",
+			"confirm": "Öppna länk"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Öppna {path}"
+	},
+	"streamdown": {
+		"close": "Stäng",
+		"copied": "Kopierat",
+		"copyCode": "Kopiera kod",
+		"copyLink": "Kopiera länk",
+		"copyTable": "Kopiera tabell",
+		"copyTableAsCsv": "Kopiera tabell som CSV",
+		"copyTableAsMarkdown": "Kopiera tabell som Markdown",
+		"copyTableAsTsv": "Kopiera tabell som TSV",
+		"downloadDiagram": "Ladda ned diagram",
+		"downloadDiagramAsMmd": "Ladda ned diagram som MMD",
+		"downloadDiagramAsPng": "Ladda ned diagram som PNG",
+		"downloadDiagramAsSvg": "Ladda ned diagram som SVG",
+		"downloadFile": "Ladda ned fil",
+		"downloadImage": "Ladda ned bild",
+		"downloadTable": "Ladda ned tabell",
+		"downloadTableAsCsv": "Ladda ned tabell som CSV",
+		"downloadTableAsMarkdown": "Ladda ned tabell som Markdown",
+		"errorMermaid": "Mermaid-diagrammet kunde inte visas",
+		"exitFullscreen": "Avsluta helskärm",
+		"externalLinkWarning": "Du är på väg att besöka en extern webbplats.",
+		"imageNotAvailable": "Bilden är inte tillgänglig",
+		"mermaidAriaLabel": "Mermaid-diagram",
+		"openExternalLink": "Vill du öppna en extern länk?",
+		"openLink": "Öppna länk",
+		"resetView": "Återställ zoom och panorering",
+		"viewFullscreen": "Visa i helskärm",
+		"zoomIn": "Zooma in",
+		"zoomOut": "Zooma ut"
+	},
+	"markdownTable": {
+		"download": "Ladda ned tabell",
+		"downloadAs": "Ladda ned tabell som {format}",
+		"viewFullscreen": "Visa i helskärm",
+		"exitFullscreen": "Avsluta helskärm"
+	},
+	"attachments": {
+		"source": "Källa",
+		"image": "Bild",
+		"attachment": "Bilaga",
+		"attachmentPreview": "Förhandsgranskning av bilaga"
+	},
+	"chainOfThought": {
+		"working": "Arbetar",
+		"worked": "Arbetade",
+		"toolCalls": "{count, plural, one {<n>#</n> verktygsanrop} other {<n>#</n> verktygsanrop}}",
+		"subagents": "{count, plural, one {<n>#</n> underagent} other {<n>#</n> underagenter}}",
+		"thinking": "Tänker…",
+		"reasoning": "Resonerar",
+		"reasoned": "Resonerade",
+		"needsApproval": "Kräver godkännande",
+		"needsInput": "Kräver svar"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> av {total}",
+		"responseTime": "Svarstid: {duration}",
+		"showMap": "Visa promptöversikt",
+		"mapLabel": "Konversationens promptöversikt",
+		"goToPrompt": "Gå till prompt {number}: {text}",
+		"withAttachments": "Prompt med bilagor"
+	},
+	"promptInput": {
+		"removeAttachment": "Ta bort bilaga",
+		"attachmentsUnsupported": "Den här modellen stöder inte bilagor",
+		"uploadFiles": "Ladda upp filer",
+		"placeholder": "Hur kan jag hjälpa dig?",
+		"errors": {
+			"noneAccepted": "Inga filer matchar de tillåtna typerna.",
+			"allTooLarge": "Alla filer överskrider maxstorleken.",
+			"tooMany": "För många filer. Vissa lades inte till.",
+			"someNotAccepted": "Vissa filer matchar inte de tillåtna typerna.",
+			"someTooLarge": "Vissa filer överskrider maxstorleken."
+		}
+	}
+}

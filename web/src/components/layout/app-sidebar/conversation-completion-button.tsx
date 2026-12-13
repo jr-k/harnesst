@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -15,12 +16,13 @@ export function ConversationCompletionButton({
 	disabled?: boolean;
 	className?: string;
 }) {
+	const t = useTranslations("layout.completion");
 	return (
 		<button
 			type="button"
 			disabled={disabled}
-			aria-label={completed ? "Reopen conversation" : "Mark conversation as complete"}
-			title={completed ? "Reopen conversation" : "Mark as complete"}
+			aria-label={completed ? t("reopenAria") : t("completeAria")}
+			title={completed ? t("reopenAria") : t("completeTitle")}
 			onClick={(event) => {
 				event.preventDefault();
 				event.stopPropagation();

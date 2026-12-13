@@ -17,10 +17,14 @@ import {
 	isInternalHref,
 	useContextFileRemarkPlugins,
 } from "@/components/ai-elements/context-file-links";
-import { MarkdownTable } from "@/components/ai-elements/markdown-table";
+import {
+	MarkdownTable,
+	useStreamdownTranslations,
+} from "@/components/ai-elements/markdown-table";
 import { selectionClipboard } from "@/lib/rich-clipboard";
 import { useConfirmExternalLinks } from "@/lib/user-preferences";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import type { ComponentProps, HTMLAttributes } from "react";
 import { memo, useCallback, useContext, useState } from "react";
 import {
@@ -149,6 +153,7 @@ function ExternalMessageLink({
 	onClick,
 	...props
 }: MessageLinkProps) {
+	const t = useTranslations("aiElements.message.externalLink");
 	const { linkSafety } = useContext(StreamdownContext);
 	const [confirmationOpen, setConfirmationOpen] = useState(false);
 	const isIncomplete = href === "streamdown:incomplete-link";
@@ -225,16 +230,16 @@ function ExternalMessageLink({
 					<ConfirmDialog
 						open={confirmationOpen}
 						onOpenChange={setConfirmationOpen}
-						title="Open external link?"
+						title={t("title")}
 						description={
 							<>
-								This link leads to an external website:
+								{t("description")}
 								<span className="mt-2 block break-all font-medium text-foreground">
 									{href}
 								</span>
 							</>
 						}
-						confirmLabel="Open link"
+						confirmLabel={t("confirm")}
 						onConfirm={openLink}
 					/>
 				))}
@@ -251,10 +256,12 @@ export const MessageResponse = memo(
 	}: MessageResponseProps) => {
 		const confirmExternalLinks = useConfirmExternalLinks();
 		const { remarkPlugins, key } = useContextFileRemarkPlugins();
+		const translations = useStreamdownTranslations();
 
 		return (
 			<Streamdown
 				key={key}
+				translations={translations}
 				className={cn(
 					"size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
 					className,

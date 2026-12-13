@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Proje görünürlüğü kaydedilemedi.",
+		"saving": "Proje görünürlüğü kaydediliyor"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Ajan",
+			"project": "Proje",
+			"trigger": "Tetikleyici",
+			"mcpServer": "MCP sunucusu",
+			"skill": "Beceri"
+		},
+		"roles": {
+			"target": "İstenen",
+			"required": "Gerekli",
+			"suggested": "Önerilen"
+		},
+		"cannotManage": "Bunu kendiniz değiştiremezsiniz.",
+		"applyFailed": "Erişim değişiklikleri uygulanamadı.",
+		"title": "Erişim değişikliklerini gözden geçirin",
+		"description": "<strong>{name}</strong> öğesine kimlerin erişebileceğini değiştirmek, bağlı olduğu kaynakları da etkiler.",
+		"descriptionWithSummary": "<strong>{name}</strong> öğesine kimlerin erişebileceğini değiştirmek, bağlı olduğu kaynakları da etkiler: {summary}.",
+		"descriptionFallback": "Bu değişiklik bağlı kaynakları etkiler.",
+		"summaryBoth": "{required, plural, one {# gerekli değişiklik} other {# gerekli değişiklik}} ve {suggested, plural, one {# öneri} other {# öneri}}",
+		"summaryRequired": "{required, plural, one {# gerekli değişiklik} other {# gerekli değişiklik}}",
+		"summarySuggested": "{suggested, plural, one {# öneri} other {# öneri}}",
+		"blocked": "Bu değişiklik henüz uygulanamaz.",
+		"optionalHint": "Öneriler isteğe bağlıdır: yalnızca {name} öğesini değiştirip geri kalanını daha sonra paylaşabilirsiniz.",
+		"optionalHintFallback": "Öneriler isteğe bağlıdır: yalnızca istenen kaynağı değiştirip geri kalanını daha sonra paylaşabilirsiniz.",
+		"onlyThis": "{kind, select, agent {Yalnızca bu ajan} project {Yalnızca bu proje} trigger {Yalnızca bu tetikleyici} mcpServer {Yalnızca bu MCP sunucusu} other {Yalnızca bu beceri}}",
+		"skipSuggestions": "Önerileri atla",
+		"applying": "Uygulanıyor…",
+		"apply": "{count, plural, one {# değişikliği uygula} other {# değişikliği uygula}}"
+	}
+}

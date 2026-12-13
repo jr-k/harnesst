@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "ワークスペース",
+		"skills": "スキル",
+		"new": "新規"
+	},
+	"delete": {
+		"title": "このスキルを削除しますか？",
+		"confirm": "スキルを削除",
+		"error": "スキルを削除できませんでした。",
+		"retryError": "スキルを削除できませんでした。もう一度お試しください。"
+	},
+	"forbidden": {
+		"title": "権限が不足しています",
+		"message": "ライブラリにスキルを追加できるのは編集者のみです。ライブラリにあるスキルはすべて自由に使用できます。"
+	},
+	"validation": {
+		"nameRequired": "名前は必須です",
+		"tooLong": "{max} 文字以内で入力してください",
+		"nameFormat": "小文字、数字、単一のハイフンのみ使用できます（例: web-research）",
+		"descriptionRequired": "説明は必須です",
+		"instructionsRequired": "指示は必須です"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "たった今",
+		"minutes": "{count}分前",
+		"hours": "{count}時間前",
+		"days": "{count}日前"
+	},
+	"page": {
+		"title": "スキル",
+		"introLibrary": "ワークスペース内のどのエージェントにも付与できる手順です。いつ使うか、何をするかを記した SKILL.md で構成されます。スクリプトや参照ファイルを含むスキルは、接続したリポジトリから取り込まれます。",
+		"introSources": "ワークスペースがスキルを同期するリポジトリです。同期するたびにスキルが最新の状態になります。",
+		"searchPlaceholder": "スキルを検索…",
+		"loadError": "スキルを読み込めませんでした。",
+		"loadSourcesError": "スキルのソースを読み込めませんでした。",
+		"tabs": {
+			"library": "ライブラリ",
+			"sources": "ソース"
+		},
+		"connectRepository": "リポジトリを接続",
+		"newSkill": "新しいスキル",
+		"noSources": {
+			"title": "接続されたリポジトリはありません",
+			"description": "会社のスキルを 1 つの git リポジトリ（公開でも非公開でも可）にまとめ、そこでレビューとバージョン管理を行えます。接続すると、すべての <mono>{path}</mono> がその内容に固定された状態でライブラリで利用可能になり、同期するとアップストリームの変更が取り込まれます。",
+			"adminHint": "ワークスペースの管理者が接続できます。"
+		},
+		"empty": {
+			"title": "ライブラリは空です",
+			"description": "スキルとは、名前、使うタイミング、手順を記した SKILL.md で、ワークスペース内のどのエージェントにも付与できます。ここで作成するか、リポジトリを接続して、そこでレビューとバージョン管理が行われたスクリプトや参照ファイル付きのスキルを取り込みましょう。後者はコードを実行できるエージェントが必要です。",
+			"editorHint": "編集者が追加できます。ライブラリに追加されたスキルはすべて自由に使用できます。",
+			"write": "スキルを作成",
+			"connect": "リポジトリを接続"
+		},
+		"noScopeMatch": "この公開範囲フィルターに一致するスキルはありません。"
+	},
+	"editor": {
+		"loadError": "このスキルを読み込めませんでした。",
+		"imageUploadFailed": "スキルは作成されましたが、画像をアップロードできませんでした。",
+		"saveError": "スキルを保存できませんでした。",
+		"discard": {
+			"title": "保存されていない変更を破棄しますか？",
+			"description": "スキルへの編集内容は失われ、復元できません。",
+			"confirm": "変更を破棄"
+		},
+		"writtenHere": "ここで作成するスキルは 1 つの SKILL.md で構成され、どのエージェントでも動作します。",
+		"scriptsFromRepository": "スクリプトと参照ファイルは、レビューとバージョン管理が行われる<link>接続済みのリポジトリ</link>から取り込まれます。",
+		"readOnly": {
+			"detached": "接続が解除されたリポジトリのスキルです。変更するには再接続してください",
+			"detachedPath": "接続が解除されたリポジトリ（{path}）のスキルです。変更するには再接続してください",
+			"synced": "{source} から同期されています。ここではなくリポジトリで編集してください",
+			"syncedPath": "{source}（{path}）から同期されています。ここではなくリポジトリで編集してください",
+			"aRepository": "リポジトリ"
+		},
+		"discardButton": "破棄",
+		"create": "スキルを作成",
+		"identity": {
+			"change": "スキルのアイデンティティを変更",
+			"image": "スキルの画像",
+			"useColor": "色 {color} を使用",
+			"customColor": "カスタムカラー",
+			"customSkillColor": "スキルのカスタムカラー"
+		},
+		"untitled": "無題",
+		"lockedYaml": "この SKILL.md には、エディターで安全に書き換えられない YAML（折り返しや複数行の値）が含まれています。エクスポートして、接続済みのリポジトリで管理してください。",
+		"namePlaceholder": "skill-name",
+		"descriptionPlaceholder": "スキルの機能と使うタイミング。エージェントはこれを見てスキルを選びます",
+		"detachedNotice": "<link>{repo}</link> は接続が解除されています。スキルは <mono>{revision}</mono> に固定されたまま動作し続けます。変更するには <mono>{url}</mono> を再接続してください。このスキルは二重にインポートされず、再度固定されます。ライブラリからの削除は引き続き可能です。",
+		"detachedNoticeNoUrl": "<link>{repo}</link> は接続が解除されています。スキルは <mono>{revision}</mono> に固定されたまま動作し続けます。変更するにはリポジトリを再接続してください。このスキルは二重にインポートされず、再度固定されます。ライブラリからの削除は引き続き可能です。",
+		"itsRepository": "元のリポジトリ",
+		"itsRepositoryLower": "元のリポジトリ",
+		"missingUpstream": "前回の同期時点で <link>{repo}</link> に存在しなくなりましたが、<mono>{revision}</mono> に固定されたまま動作し続けます。",
+		"scriptsNotice": "このスキルにはコードを実行できるエージェントが必要です。{count, plural, other {# 個のスクリプトはそこでのみ実行され}}、指示はどのエージェントでも適用されます。",
+		"instructions": "指示",
+		"instructionsHint": "Markdown。名前、説明、このテキストで SKILL.md が構成されます",
+		"noInstructions": "指示がありません",
+		"bodyPlaceholder": "エージェントがこのスキルを選んだときに従う手順…"
+	},
+	"deleteDescription": {
+		"repoFallback": "元のリポジトリ",
+		"base": "<skill>{name}</skill> はどのエージェントでも有効になっていません。削除すると、SKILL.md とそのファイルが全員から削除されます。すでにこのスキルを使用した会話には影響しません。",
+		"detached": "同期元がもうないため、この操作は元に戻せません。",
+		"sourced": "<strong>まだ {repo} にあるため、次回の同期で復活します</strong>（どのエージェントでも有効になっていない新しいスキルとして）。完全に削除するには、先にリポジトリから削除するか、リポジトリの接続を解除してください。"
+	},
+	"files": {
+		"heading": "ファイル",
+		"empty": "補助ファイルはありません。このスキルはどのエージェントでも動作します。",
+		"script": "スクリプト",
+		"binary": "バイナリファイル、{size}。",
+		"disconnected": "接続解除済み",
+		"repository": "リポジトリ"
+	},
+	"inUse": {
+		"resource": "スキル",
+		"consequence": "この手順へのアクセス"
+	},
+	"requirement": {
+		"title": "このスキルは {count, plural, other {# 個のスクリプト}}を実行します。指示はどのエージェントでも適用されますが、スクリプトはコードを実行できるエージェントでのみ動作します。",
+		"label": "コード実行"
+	},
+	"usedBy": {
+		"empty": "まだどのエージェントでも有効になっていません。"
+	},
+	"sourceStatus": {
+		"synced": "同期済み",
+		"needsToken": "トークンが必要",
+		"empty": "空",
+		"unreachable": "接続不可",
+		"notFound": "見つかりません",
+		"invalid": "無効",
+		"neverSynced": "未同期"
+	},
+	"table": {
+		"openAgent": "エージェント {name} を開く",
+		"openSkill": "{name} を開く",
+		"selectAll": "すべて選択",
+		"selectAllAria": "すべてのスキルを選択",
+		"unselectAll": "すべてのスキルの選択を解除",
+		"selectOne": "{name} を選択",
+		"goneUpstream": "アップストリームから削除",
+		"goneUpstreamTitle": "前回の同期で、このスキルがリポジトリに見つかりませんでした。固定されたバージョンで動作し続けます。",
+		"columns": {
+			"source": "ソース",
+			"visibility": "公開範囲",
+			"requires": "必要条件",
+			"usedBy": "使用元",
+			"updated": "更新日時"
+		},
+		"instructionsOnly": "指示のみ",
+		"instructionsOnlyTitle": "指示のみのため、このスキルはどのエージェントでも動作します。",
+		"noMatch": "「{search}」に一致するスキルはありません。",
+		"clearSearch": "検索をクリア",
+		"noSkills": "スキルはまだありません。",
+		"updatedAgo": "更新: {time}",
+		"duplicate": {
+			"action": "複製",
+			"hasFiles": "リポジトリのファイルを含むスキルは、単独のスキルとして複製できません。",
+			"success": "「{name}」として複製しました。",
+			"noName": "使用可能なスキル名が見つかりませんでした。",
+			"error": "スキルを複製できませんでした。"
+		},
+		"bulk": {
+			"verifyFailed": "エージェントへの割り当てを確認できませんでした。",
+			"willDetach": "{count, plural, other {# 個のエージェント}}から切り離されます。",
+			"title": "選択したスキルを削除しますか？",
+			"description": "選択したスキルは完全に削除されます。エージェントへの割り当ては自動的に解除されます。",
+			"acknowledgement": "これらのスキルが、使用しているすべてのエージェントから外され、完全に削除されることを理解しました。",
+			"deleteFailed": "削除に失敗しました。"
+		},
+		"source": {
+			"inApp": "アプリ内",
+			"inAppTitle": "{appName} で作成されました。ここで編集できます",
+			"aRepository": "リポジトリ",
+			"repository": "リポジトリ",
+			"disconnected": "接続解除済み",
+			"detachedTitle": "{source}{hasPath, select, yes {（{path}）} other {}}{hasRevision, select, yes {、{revision} 時点} other {}}から取り込まれましたが、接続が解除されています。このスキルを変更するには再接続してください",
+			"syncedTitle": "{source}{hasPath, select, yes {（{path}）} other {}}{hasRevision, select, yes {、{revision} 時点} other {}}から同期されています。ここではなく同期元で編集してください"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "新規",
+			"updated": "更新",
+			"unchanged": "変更なし",
+			"gone": "削除",
+			"skipped": "スキップ"
+		},
+		"syncNote": {
+			"new": "ライブラリに追加",
+			"updated": "ライブラリを更新",
+			"gone": "固定されたまま動作",
+			"skipped": "インポートされません"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>。{count, plural, =0 {変更はありません。} other {# 個のスキルが影響を受けます。}}",
+			"firstSync": "初回の同期、<to>{toRevision}</to> 時点。",
+			"footer": "新規および更新されたスキルは、エージェントの次回の実行から反映されます。アップストリームから削除されたスキルは、固定されたバージョンで動作し続けます。"
+		},
+		"outcome": {
+			"new": "新規 {count}",
+			"updated": "更新 {count}",
+			"gone": "削除 {count}",
+			"skipped": "スキップ {count}",
+			"warned": "警告 {count}",
+			"line": "{name}（{path}）: {status}"
+		},
+		"sync": {
+			"readError": "リポジトリを読み取れませんでした。",
+			"title": "このリポジトリを同期しますか？",
+			"action": "同期",
+			"error": "同期に失敗しました。",
+			"buttonTitle": "リポジトリを再度読み取り、変更内容を確認します",
+			"reading": "読み取り中…"
+		},
+		"selectAll": "すべて選択",
+		"selectAllAria": "すべてのリポジトリを選択",
+		"selectOne": "{name} を選択",
+		"columns": {
+			"ref": "参照",
+			"status": "ステータス",
+			"skills": "スキル",
+			"lastSync": "最終同期"
+		},
+		"notAvailable": "利用不可",
+		"empty": "接続されたリポジトリはまだありません。",
+		"disconnect": {
+			"action": "接続解除",
+			"title": "このリポジトリの接続を解除しますか？",
+			"description": "<source>{name}</source> の同期が停止します。{count, plural, other {# 個のスキル}}は、ファイルやスクリプトも含めてライブラリに残り、固定されたコミットの状態のまま動作し続けます。<strong>同じ URL</strong> を再接続するまで、その内容はどこからも編集できません。再接続すると同じスキルが再度固定され、それを使うエージェントもそのまま維持されます。その間もスキル名は確保されたままなので、別のリポジトリが知らないうちに引き継ぐことはできません。",
+			"error": "リポジトリの接続を解除できませんでした。もう一度お試しください。",
+			"bulkTitle": "選択したリポジトリの接続を解除しますか？",
+			"bulkDescription": "スキルは現在のリビジョンで固定されたままライブラリに残りますが、同期されなくなります。",
+			"bulkNote": "{count, plural, other {# 個のスキルは引き続き利用できます。}}",
+			"busy": "接続を解除しています…",
+			"refreshError": "リポジトリの接続は解除されましたが、スキルライブラリを更新できませんでした。",
+			"failed": "接続の解除に失敗しました。"
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "ホスト",
+			"detected": "検出済み",
+			"github": "github.com、または独自ドメインの GitHub Enterprise。",
+			"gitlab": "gitlab.com、または独自ドメインの GitLab インスタンス。"
+		},
+		"preview": {
+			"noSkillFound": "このリポジトリにスキルが見つかりません",
+			"readyToImport": "{count, plural, other {# 個のスキルをインポートできます}}",
+			"lookedForErrors": "{appName} は <mono>{layout}</mono>、1 階層下のカテゴリフォルダー、またはルートの <mono>SKILL.md</mono> を探しました。見つかった SKILL.md にはすべて、以下のエラーがあります。",
+			"lookedForEmpty": "{appName} は <mono>{layout}</mono>、1 階層下のカテゴリフォルダー、またはルートの <mono>SKILL.md</mono> を探しました。これからプッシュする予定なら、このまま接続しても問題ありません。"
+		},
+		"import": {
+			"title": "{count, plural, other {このリポジトリから # 個のスキルをインポートしますか？}}",
+			"from": "<source>{name}</source> の <rev>{revision}</rev> から。準備ができたスキルは、次回の同期まで接続時に読み取ったコミットに固定されます。",
+			"skipped": "{count, plural, other {# 個のスキルはスキップされます: {names}。リポジトリで修正してから再度同期してください。}}",
+			"nothingYet": "インポートするものはまだありません。今接続しても問題ありません。スキルをプッシュしたら同期してください。"
+		},
+		"urlError": "https:// で始まるリポジトリの完全な URL を貼り付けてください（例: {example}）",
+		"readError": "リポジトリを読み取れませんでした。",
+		"connectError": "リポジトリを接続できませんでした。",
+		"forbidden": "スキルのリポジトリを接続できるのはワークスペースの管理者のみです。",
+		"connect": "リポジトリを接続",
+		"trail": "リポジトリを接続",
+		"connecting": "接続中…",
+		"reading": "読み取り中…",
+		"back": "‹ ソース",
+		"title": "リポジトリを接続",
+		"intro": "<mono>SKILL.md</mono> を含むスキルフォルダーはすべて、その内容に固定された状態でライブラリで利用可能になります。同期するたびにアップストリームの変更が取り込まれます。ここではアプリから何も編集しません。",
+		"urlLabel": "リポジトリのアドレス",
+		"urlHint": "公開でも非公開でも構いません。構成は Agent Skills の規約に従います: <mono>{layout}</mono>、1 階層下のカテゴリ、またはルートの <mono>SKILL.md</mono>。",
+		"apiLabel": "このサーバーが使用する API",
+		"unsupported": "{host} はサポートされていません。{appName} が読み取れるのは GitHub と GitLab のみです",
+		"sayWhich": "どちらか選択してください。このドメインは github.com でも gitlab.com でもありません",
+		"refLabel": "ブランチまたはタグ",
+		"refHint": "同期のたびにコミットに解決されます。タグはリポジトリ全体を固定します。ブランチは変化し、同期のたびにその最新状態に追従します。",
+		"folderLabel": "フォルダー <hint>任意</hint>",
+		"folderHint": "リポジトリ内のこのフォルダーのみを対象にします。",
+		"tokenLabel": "アクセストークン <hint>非公開リポジトリでは必須</hint>",
+		"tokenPlaceholder": "非公開リポジトリに必要です",
+		"hideToken": "トークンを隠す",
+		"showToken": "トークンを表示",
+		"tokenHint": "リポジトリのコンテンツへの読み取り権限を持つ Fine-grained トークン（GitHub）、または <mono>read_repository</mono> 権限を持つプロジェクトトークン（GitLab）。保存時に暗号化され、ホストにのみ送信されます。",
+		"previewTitle": "接続前にプレビュー",
+		"previewDescription": "リポジトリを 1 回読み取り、インポートされる内容を一覧表示します。何も保存されません。",
+		"previewAction": "プレビュー"
+	}
+}

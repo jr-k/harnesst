@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "대화를 시작하지 못했어요. 다시 시도하세요.",
+		"chooseAgentLabel": "에이전트를 선택하세요. 위로 스와이프하면 다음 에이전트, 아래로 스와이프하면 이전 에이전트로 이동해요. 현재 에이전트: {name}",
+		"swipeHint": "위나 아래로 스와이프해 에이전트 전환",
+		"loadingAgent": "에이전트 불러오는 중",
+		"prompt": "무엇이든 물어보세요"
+	},
+	"readiness": {
+		"sandboxUnavailable": "지금은 이 에이전트의 샌드박스를 사용할 수 없어요.",
+		"toolsNotConfigured": "일부 MCP 도구가 구성되지 않았어요."
+	},
+	"selectAgent": {
+		"title": "에이전트와 채팅",
+		"description": "대화를 시작할 에이전트를 선택하세요",
+		"searchPlaceholder": "에이전트 검색…",
+		"empty": "에이전트를 찾을 수 없어요."
+	},
+	"contextGauge": {
+		"title": "컨텍스트 창",
+		"tokens": "{count, plural, other {토큰 {value}개}}",
+		"tokensOfWindow": "{used} / {window} 토큰",
+		"tokensOfWindowPercent": "{used} / {window} 토큰 ({percent})",
+		"usageBySource": "출처별 컨텍스트 창 사용량",
+		"segments": {
+			"system": "시스템 프롬프트",
+			"tools": "도구 정의",
+			"messages": "대화"
+		},
+		"toolsLoaded": "도구 {available}개 중 {loaded}개 로드됨",
+		"toolsLoadedWithMode": "도구 {available}개 중 {loaded}개 로드됨 / {mode} 모드",
+		"systemHint": "지침, MCP 서버 컨텍스트, 스킬, 하네스",
+		"harnessFootprint": "<strong>하네스 사용량: 토큰 {tokens}개</strong> (마지막 요청의 {percent}), 모델을 호출할 때마다 다시 전송돼요.",
+		"hiddenTools": "모든 도구를 로드하면 약 {tokens}개의 토큰이 추가돼요.",
+		"reasoning": "추론 (마지막 답변)",
+		"effort": "강도: {effort}",
+		"output": "출력 (마지막 답변)",
+		"cached": "캐시에서 읽음",
+		"nearLimit": "이 대화가 모델의 한도에 가까워졌어요. 공간을 확보하기 위해 오래된 메시지가 자동으로 요약돼요.",
+		"measured": "제공업체가 보고한 마지막 모델 요청이에요. 출처별 분할은 추정치예요.",
+		"estimated": "추정치: 제공업체가 마지막 요청의 사용량을 보고하지 않았어요.",
+		"unknownWindow": "이 모델의 컨텍스트 창 크기를 알 수 없어요."
+	},
+	"promptQueue": {
+		"moved": "프롬프트를 {total}개 중 {position}번째 위치로 옮겼어요.",
+		"queued": "{count, plural, other {프롬프트 #개 대기 중}}",
+		"runsInOrder": "순서대로 실행",
+		"reorderHint": "드래그해서 순서를 바꾸세요. 이 핸들에서 위쪽 화살표나 아래쪽 화살표 키를 사용할 수도 있어요.",
+		"reorderLabel": "대기 중인 프롬프트 {position} 순서 변경",
+		"attachment": "첨부 파일",
+		"attachments": "{count, plural, other {첨부 파일 #개}}",
+		"sendNowBlocked": "이 프롬프트를 보내기 전에 대기 중인 승인을 처리하세요.",
+		"sendNowHint": "현재 응답을 중지하고 이 프롬프트를 다음으로 보내요.",
+		"sendNowLabel": "대기 중인 프롬프트 지금 보내기",
+		"sendNow": "지금 보내기",
+		"editLabel": "대기 중인 프롬프트 수정",
+		"removeLabel": "대기 중인 프롬프트 제거"
+	},
+	"skillMenu": {
+		"label": "스킬",
+		"loading": "스킬 불러오는 중…",
+		"noMatch": "“{query}”와(과) 일치하는 스킬이 없어요.",
+		"empty": "이 워크스페이스에 아직 스킬이 없어요.",
+		"sections": {
+			"agent": "이 에이전트",
+			"library": "라이브러리"
+		}
+	},
+	"toolModes": {
+		"noTools": "도구 없음",
+		"eager": "즉시",
+		"lazy": "지연",
+		"precision": "정밀",
+		"forceAll": "모두 강제 사용"
+	},
+	"resources": {
+		"title": "대화 리소스",
+		"description": "이 대화에서 사용할 MCP 서버, 스킬, 샌드박스, 하위 에이전트를 선택하세요.",
+		"search": {
+			"servers": "MCP 서버 검색…",
+			"skills": "스킬 검색…",
+			"sandboxes": "샌드박스 검색…",
+			"subagents": "하위 에이전트 검색…"
+		},
+		"modeOverride": "{mode} 모드가 이 선택보다 우선해요.",
+		"modeDetail": {
+			"lazy": "연결된 모든 리소스를 사용할 수 있으며, MCP 서버는 프롬프트마다 자동으로 선택돼요. 직접 선택하려면 {eager} 또는 {precision}(으)로 전환하세요.",
+			"noTools": "사용할 수 있는 MCP 서버, 스킬, 샌드박스, 하위 에이전트가 없어요. 선택하려면 {eager} 또는 {precision}(으)로 전환하세요.",
+			"forceAll": "연결된 모든 리소스와 허용된 모든 MCP 도구를 사용할 수 있어요. 직접 선택하려면 {eager} 또는 {precision}(으)로 전환하세요."
+		},
+		"connectTimeout": "{name} 연결 시간이 초과됐어요.",
+		"connectError": "{name}을(를) 연결하지 못했어요.",
+		"tabs": {
+			"servers": "MCP 서버",
+			"skills": "스킬",
+			"sandbox": "샌드박스",
+			"agents": "에이전트",
+			"subagents": "하위 에이전트"
+		},
+		"connectAccount": "여기서 사용하려면 계정을 연결하세요",
+		"waiting": "대기 중…",
+		"connect": "연결",
+		"disableForConversation": "이 대화에서 {name} 비활성화",
+		"enableForConversation": "이 대화에서 {name} 활성화",
+		"resourceWarning": "{warning} 에이전트는 이 리소스 없이도 답변할 수 있어요.",
+		"checkAgain": "다시 확인",
+		"clearSearch": "리소스 검색 지우기",
+		"loading": "리소스 불러오는 중…",
+		"all": {
+			"servers": "모든 MCP 서버",
+			"skills": "모든 스킬",
+			"sandboxes": "모든 샌드박스",
+			"subagents": "모든 하위 에이전트"
+		},
+		"needsConnection": "연결 필요",
+		"connected": "연결됨",
+		"empty": {
+			"servers": {
+				"title": "MCP 서버 없음",
+				"description": "이 에이전트에 활성화된 MCP 서버가 없어요."
+			},
+			"skills": {
+				"title": "스킬 없음",
+				"description": "이 에이전트에 활성화된 스킬이 없어요."
+			},
+			"sandboxes": {
+				"title": "샌드박스 없음",
+				"description": "이 에이전트에 활성화된 샌드박스가 없어요."
+			},
+			"subagents": {
+				"title": "하위 에이전트 없음",
+				"description": "이 에이전트에 활성화된 하위 에이전트가 없어요."
+			}
+		},
+		"serverConnected": "{name} 연결됨",
+		"serverConnectedFallback": "서버 연결됨",
+		"enabledCount": "{total}개 중 <strong>{enabled}</strong>개 활성화됨",
+		"noMatches": "일치하는 항목 없음",
+		"noMatchesDescription": "“{query}”와(과) 일치하는 리소스가 없어요."
+	},
+	"composer": {
+		"billing": {
+			"label": "결제",
+			"groupLabel": "이 대화의 비용을 지불할 자격 증명",
+			"apiKey": "API 키",
+			"account": "계정",
+			"noApiKeyAdmin": "워크스페이스에 {provider} API 키가 없어요. 워크스페이스 설정에서 추가하세요.",
+			"noApiKey": "워크스페이스에 {provider} API 키가 없어요. 워크스페이스 관리자에게 추가를 요청하세요.",
+			"noSubscription": "{subscription} 구독을 연결하지 않았어요. 계정 설정에서 연결하세요.",
+			"billedToApiKey": "토큰 비용은 워크스페이스 API 키로 청구돼요.",
+			"billedToSubscription": "토큰 비용은 {subscription} 구독으로 청구돼요.",
+			"notSetUp": "(설정 안 됨)",
+			"active": "(활성)",
+			"askAdminForApiKey": "워크스페이스 관리자에게 {provider} API 키 추가를 요청하세요."
+		},
+		"codeMode": {
+			"short": "코드",
+			"label": "코드 모드",
+			"turnOff": "이 대화에서 코드 모드 끄기",
+			"turnOn": "이 대화에서 코드 모드 켜기",
+			"needsSandbox": "코드 모드에는 에이전트의 샌드박스가 필요하지만 이 대화에서는 꺼져 있어요",
+			"hint": "코드 모드: 에이전트가 샌드박스의 스크립트에서 MCP 도구를 실행해요"
+		},
+		"effortAuto": "자동",
+		"effort": {
+			"label": "추론",
+			"section": "추론 강도",
+			"default": "기본값 ({effort})"
+		},
+		"imagesUnavailable": "이 모델과 에이전트에서는 이미지를 사용할 수 없어요.",
+		"errors": {
+			"statsLoad": "대화 통계를 불러오지 못했어요.",
+			"modelChange": "대화 모델을 변경하지 못했어요.",
+			"effortChange": "추론 강도를 변경하지 못했어요.",
+			"codeModeChange": "코드 모드를 변경하지 못했어요.",
+			"billingChange": "결제 계정을 변경하지 못했어요.",
+			"queueUpdate": "대기 중인 프롬프트를 업데이트하지 못했어요.",
+			"queueReconnect": "이 프롬프트를 대기열에 추가하기 전에 에이전트의 MCP 서버를 다시 연결하세요.",
+			"queueAdd": "프롬프트를 대기열에 추가하지 못했어요.",
+			"send": "메시지를 보내지 못했어요.",
+			"fileSupportPending": "파일 지원 여부를 아직 확인하고 있어요. 잠시 후 다시 시도하세요.",
+			"modelsLoading": "모델을 아직 불러오는 중이에요. 잠시 후 다시 시도하세요.",
+			"editWithAttachments": "수정하기 전에 현재 첨부 파일을 보내거나 제거하세요.",
+			"queueEditStart": "이 대기 중인 프롬프트는 더 이상 수정할 수 없어요.",
+			"queueEditClose": "대기 중인 프롬프트 수정을 닫지 못했어요.",
+			"queueRemove": "대기 중인 프롬프트를 제거하지 못했어요.",
+			"queueSendNow": "대기 중인 프롬프트를 지금 보내지 못했어요.",
+			"queueReorder": "프롬프트 대기열의 순서를 바꾸지 못했어요."
+		},
+		"connect": "연결",
+		"toolMode": {
+			"label": "도구 모드",
+			"agentDefault": "에이전트 기본값",
+			"agentDefaultWithMode": "에이전트 기본값 ({mode})",
+			"changed": "다음 메시지의 도구 모드를 {mode}(으)로 설정했어요.",
+			"usesSelections": "리소스 선택 사용",
+			"overridesSelections": "리소스 선택보다 우선",
+			"current": "도구 모드: {mode}",
+			"currentDefault": "도구 모드: {mode} (에이전트 기본값)",
+			"descriptions": {
+				"agentDefault": "에이전트 구성 따르기",
+				"eager": "활성화된 MCP 서버의 모든 도구 로드",
+				"precision": "활성화된 MCP 서버에서 관련 도구 찾기",
+				"noTools": "모든 대화 리소스 비활성화",
+				"lazy": "모든 리소스 활성화, 프롬프트마다 MCP 선택",
+				"forceAll": "모든 리소스 활성화, 모든 MCP 도구 로드"
+			}
+		},
+		"noModel": {
+			"title": "이 워크스페이스에 설정된 모델이 없어요",
+			"descriptionAdmin": "채팅을 시작하려면 설정에서 모델 제공업체를 활성화하세요.",
+			"description": "워크스페이스 관리자에게 모델 제공업체 활성화를 요청하세요.",
+			"action": "모델 설정",
+			"banner": "이 워크스페이스에 설정된 모델이 없어요.",
+			"bannerAdmin": "채팅을 시작하려면 모델 제공업체를 활성화하세요."
+		},
+		"queueStarted": "이 프롬프트는 이미 시작되어 더 이상 수정할 수 없어요.",
+		"editing": {
+			"title": "대기 중인 프롬프트 수정 중",
+			"hint": "제출해서 저장",
+			"cancel": "대기 중인 프롬프트 수정 취소",
+			"attachmentsLocked": "대기 중인 프롬프트를 수정하는 동안에는 첨부 파일을 변경할 수 없어요"
+		},
+		"removeSkill": "{name} 스킬 제거",
+		"placeholder": {
+			"reply": "{name}에게 답장…",
+			"default": "무엇이든 물어보세요…"
+		},
+		"options": {
+			"open": "채팅 옵션 열기",
+			"title": "채팅 옵션",
+			"close": "채팅 옵션 닫기"
+		},
+		"addFiles": "파일 추가",
+		"stats": {
+			"title": "대화 통계",
+			"description": "이 대화에 저장된 모델 응답에서 제공업체가 보고한 사용량이에요. 내부 라우팅 호출은 포함되지 않아요.",
+			"loading": "최신 통계 불러오는 중…",
+			"totalTokens": "총 토큰",
+			"inputTokens": "입력 토큰",
+			"outputTokens": "출력 토큰",
+			"contextLoading": "컨텍스트 로딩",
+			"contextLoadingHint": "초기 입력은 첫 번째 모델 요청이에요. 이후 입력은 다시 전송된 컨텍스트를 포함해 그 다음 모든 요청의 합계예요.",
+			"initialInput": "초기 입력",
+			"laterInput": "이후 입력",
+			"inputAfterTools": "도구 실행 후 입력",
+			"toolsCounting": "<strong>도구 집계 방식:</strong> 도구 스키마는 모델 입력에 포함되고, 도구 호출 인수는 모델 출력이며, 도구 결과는 이후 호출에서 모델 입력이 돼요. 도구 실행 자체는 모델 토큰을 사용하지 않아요. 제공업체는 출처별 정확한 토큰 내역을 보고하지 않아요.",
+			"inputByCall": "호출별 모델 입력",
+			"inputByCallHint": "각 행은 이전 호출 이후 추가된 새 토큰만이 아니라 해당 호출에 전송된 전체 컨텍스트예요.",
+			"messages": "메시지",
+			"yourMessages": "내 메시지",
+			"assistantMessages": "어시스턴트 메시지",
+			"modelCalls": "모델 호출",
+			"toolCalls": "도구 호출",
+			"cachedInputTokens": "캐시된 입력 토큰",
+			"reasoningTokens": "추론 토큰",
+			"noUsage": "이 대화의 응답에 대한 토큰 사용량을 확인할 수 없어요.",
+			"notAvailable": "해당 없음",
+			"phases": {
+				"initial": "초기 로드",
+				"followUp": "후속",
+				"afterTools": "도구 결과 이후"
+			},
+			"call": "호출 {number}",
+			"callInput": "입력 {tokens}",
+			"callOutput": "출력 {output} / 합계 {total}"
+		},
+		"contextUsage": "컨텍스트 창 사용량",
+		"context": "컨텍스트",
+		"model": {
+			"label": "모델",
+			"select": "모델 선택",
+			"dialogTitle": "모델 선택",
+			"dialogDescription": "이 채팅에 사용할 모델을 선택하세요",
+			"search": "모델 검색…",
+			"empty": "모델을 찾을 수 없어요.",
+			"configure": "모델 구성"
+		},
+		"readOnly": "이 대화는 읽기 전용이에요",
+		"waitForRun": "현재 실행이 끝날 때까지 기다리세요",
+		"reopening": "다시 여는 중…",
+		"reopen": "대화 다시 열기",
+		"stopping": "현재 응답 중지 중",
+		"stop": "현재 응답 중지",
+		"resourcesButton": {
+			"label": "리소스",
+			"reviewLabel": "사용할 수 없는 에이전트 리소스 검토",
+			"viewLabel": "연결된 리소스 보기",
+			"reviewTitle": "일부 에이전트 리소스를 사용할 수 없어요",
+			"viewTitle": "에이전트 리소스 보기",
+			"connect": "연결"
+		}
+	},
+	"thread": {
+		"thisConversation": "이 대화",
+		"untitled": "제목 없는 대화",
+		"errors": {
+			"resourcesUpdate": "대화 리소스를 업데이트하지 못했어요.",
+			"memoriesUpdate": "대화 메모리를 업데이트하지 못했어요.",
+			"complete": "대화를 완료하지 못했어요.",
+			"reopen": "대화를 다시 열지 못했어요.",
+			"readState": "읽음 상태를 업데이트하지 못했어요.",
+			"delete": "대화를 삭제하지 못했어요.",
+			"retryInitial": "원래 메시지를 다시 시도하지 못했어요.",
+			"send": "메시지를 보내지 못했어요.",
+			"load": "이 대화를 불러오지 못했어요."
+		},
+		"completion": {
+			"ownerOnly": "대화 소유자만 완료 상태를 변경할 수 있어요",
+			"waitForPrompts": "실행 중이거나 대기 중인 프롬프트가 끝날 때까지 기다리세요",
+			"reopenConversation": "대화 다시 열기",
+			"completeConversation": "대화 완료",
+			"markCompleted": "대화를 완료로 표시",
+			"reopen": "다시 열기",
+			"complete": "완료"
+		},
+		"delete": {
+			"title": "이 대화를 삭제할까요?",
+			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+			"confirm": "대화 삭제"
+		},
+		"read": {
+			"markRead": "읽음으로 표시",
+			"markUnread": "읽지 않음으로 표시",
+			"markConversationRead": "대화를 읽음으로 표시",
+			"markConversationUnread": "대화를 읽지 않음으로 표시",
+			"markAsRead": "읽음으로 표시",
+			"markAsUnread": "읽지 않음으로 표시"
+		},
+		"mobile": {
+			"state": "대화 상태",
+			"complete": "완료",
+			"inProgress": "진행 중",
+			"read": "읽음",
+			"unread": "읽지 않음",
+			"context": "컨텍스트",
+			"memories": "메모리",
+			"disableMemories": "이 대화에서 메모리 비활성화",
+			"enableMemories": "이 대화에서 메모리 활성화",
+			"memoriesOn": "이 에이전트는 이 대화에서 저장된 컨텍스트를 사용할 수 있어요.",
+			"memoriesOff": "이 대화에서는 저장된 컨텍스트를 사용하지 않아요.",
+			"manageMemories": "저장된 메모리 관리"
+		},
+		"modelUnavailableWithId": "이 대화에서 사용하는 모델({model})을 더 이상 이 워크스페이스에서 사용할 수 없어요. 아래에서 다른 모델을 선택하거나 워크스페이스 관리자에게 복원을 요청하세요.",
+		"modelUnavailable": "이 대화에서 사용하는 모델을 더 이상 이 워크스페이스에서 사용할 수 없어요. 아래에서 다른 모델을 선택하거나 워크스페이스 관리자에게 복원을 요청하세요.",
+		"checkAgain": "다시 확인",
+		"readOnly": {
+			"admin": "관리자로 보는 중이에요. 이 대화는 다른 사용자의 대화이며 읽기 전용이에요.",
+			"project": "이 대화는 프로젝트를 통해 공유되었으며 읽기 전용이에요.",
+			"archived": "이 대화에 연결된 에이전트가 보관되었어요. 지난 메시지를 계속 확인할 수 있도록 이 대화는 읽기 전용으로 보존돼요."
+		}
+	},
+	"conversation": {
+		"historyError": "대화 기록을 불러오지 못했어요.",
+		"retryHistory": "기록 다시 불러오기",
+		"empty": {
+			"firstResponseFailed": "메시지가 저장되기 전에 첫 번째 응답이 실패했어요.",
+			"firstMessageNotSaved": "이 대화의 첫 번째 메시지가 저장되지 않았어요.",
+			"noMessages": "이 대화에는 저장된 메시지가 없어요."
+		},
+		"retryOriginal": "원래 메시지 다시 시도",
+		"sources": "출처",
+		"promptSent": "프롬프트 전송: {time}",
+		"responseTime": "응답 시간: {duration}",
+		"invokedSkill": "{name} 스킬 호출함",
+		"sendingQueued": "대기 중인 메시지 보내는 중",
+		"sideChannel": {
+			"fallback": "외부 채널",
+			"context": "컨텍스트",
+			"messages": "{count, plural, other {메시지 #개}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "응답을 보내지 못했어요.",
+		"openLink": "링크 열기",
+		"submit": "제출",
+		"decline": "거절",
+		"cancelTool": "도구 취소"
+	},
+	"sudo": {
+		"notConnectedHint": "이 컴퓨터가 연결되어 있지 않아요. 해당 컴퓨터에서 Harnesst 앱을 연 다음 다시 시도하세요.",
+		"notConnected": "이 컴퓨터가 연결되어 있지 않아요.",
+		"loadError": "sudo 설정을 불러오지 못했어요.",
+		"sendError": "답변을 보내지 못했어요.",
+		"enterPassword": "이 명령이 sudo를 사용할 수 있도록 이 컴퓨터 세션의 비밀번호를 입력하세요.",
+		"savedPassword": "저장된 세션 비밀번호로 이 명령의 sudo 요청에 응답해요.",
+		"checking": "sudo 설정 확인 중…",
+		"passwordLabel": "세션 비밀번호",
+		"saveHint": "항상 승인을 선택하면 이 비밀번호가 암호화되어 이 컴퓨터에 저장되므로, 이후 sudo 명령은 묻지 않고 실행돼요. 설정의 컴퓨터에서 삭제할 수 있어요.",
+		"approve": "승인",
+		"alwaysApprove": "항상 승인",
+		"deny": "거부"
+	},
+	"share": {
+		"title": "대화 공유",
+		"short": "공유",
+		"description": "읽기 전용 스냅샷을 게시해요. 이후에 추가된 새 메시지는 공유된 버전에 표시되지 않아요.",
+		"loadError": "공유 상태를 불러오지 못했어요",
+		"published": "대화를 게시했어요",
+		"publishError": "대화를 게시하지 못했어요",
+		"linkCopied": "공개 링크를 복사했어요",
+		"copyError": "공개 링크를 복사하지 못했어요",
+		"removed": "게시를 취소했어요",
+		"menu": {
+			"active": "읽기 전용 스냅샷이 활성화되어 있어요. 링크를 복사하거나 취소하려면 여세요.",
+			"inactive": "읽기 전용 스냅샷을 게시하고 비공개 링크를 보내세요."
+		},
+		"status": {
+			"checking": "공유 상태 확인 중",
+			"active": "공유 중",
+			"private": "비공개 대화"
+		},
+		"hint": {
+			"disabled": "대화에 메시지가 있고 에이전트가 유휴 상태일 때 사용할 수 있어요",
+			"enabled": "비공개 링크로 읽기 전용 스냅샷 게시"
+		},
+		"anyoneCanView": "링크가 있는 모든 사람이 이 스냅샷을 볼 수 있어요",
+		"viewersCannot": "메시지를 보내거나, 도구를 승인하거나, 에이전트와 상호작용할 수는 없어요.",
+		"publicLink": "공개 대화 링크",
+		"linkStaysActive": "공유를 중지할 때까지 링크가 활성 상태로 유지돼요.",
+		"stopSharing": "공유 중지",
+		"copyLink": "링크 복사",
+		"publishing": "게시 중…",
+		"publish": "스냅샷 게시",
+		"confirm": {
+			"title": "이 대화의 공유를 중지할까요?",
+			"description": "공개 링크가 즉시 작동하지 않게 돼요."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms}ms",
+			"seconds": "{seconds}초",
+			"minutes": "{minutes}분 {seconds}초"
+		},
+		"ask": "{name}에게 묻기",
+		"task": "작업",
+		"error": "오류",
+		"progress": "<count>{completed}/{total}</count> 완료",
+		"synthesizing": "결과 종합 중…"
+	},
+	"tools": {
+		"codeExecution": "코드 실행",
+		"webSearch": "웹 검색",
+		"errors": {
+			"allowAllComputer": "모든 Computer 작업을 허용하지 못했어요.",
+			"alwaysAllow": "이 도구를 항상 허용하도록 설정하지 못했어요.",
+			"loadOutput": "도구 출력을 불러오지 못했어요."
+		},
+		"sections": {
+			"parameters": "매개변수",
+			"denied": "거부됨",
+			"yourAnswer": "내 답변",
+			"error": "오류",
+			"result": "결과"
+		},
+		"deniedDetail": "사용자가 거부하여 도구가 실행되지 않았어요.",
+		"approve": "승인",
+		"deny": "거부",
+		"customAnswer": "직접 답변",
+		"customAnswerHint": "도구 대신 답변해 요청을 구체화해요",
+		"customAnswerPlaceholder": "에이전트에게 대신 할 일이나 이 호출을 구체화할 방법을 알려 주세요",
+		"sendAnswer": "답변 보내기",
+		"alwaysAllow": "항상 허용",
+		"alwaysAllowHint": "이 에이전트에서 {tool}을(를) 실행하기 전에 더 이상 묻지 않아요",
+		"allowing": "허용 중…",
+		"allowAllComputer": "모든 Computer 작업 허용",
+		"approvalSettings": "승인 설정",
+		"showBrowser": "브라우저 표시",
+		"output": {
+			"loading": "전체 출력 불러오는 중 ({size})…",
+			"preview": "{total} 중 처음 {shown}만 표시하고 있어요.",
+			"retry": "다시 시도",
+			"millionChars": "{value}M자",
+			"thousandChars": "{value}K자",
+			"chars": "{count, plural, other {#자}}"
+		}
+	}
+}

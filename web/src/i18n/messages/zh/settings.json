@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "语言",
+		"title": "界面语言",
+		"description": "在你登录的每台设备上，菜单、按钮和消息都会以此语言显示。",
+		"error": "无法保存语言。"
+	},
+	"tabs": {
+		"labels": {
+			"general": "常规",
+			"appearance": "外观",
+			"notifications": "通知",
+			"keyboard": "键盘",
+			"computer": "电脑",
+			"profile": "个人资料",
+			"security": "安全",
+			"connectedAccounts": "关联账号",
+			"memories": "记忆",
+			"threads": "对话",
+			"tokens": "访问令牌",
+			"advanced": "高级",
+			"about": "关于",
+			"models": "模型",
+			"sandboxes": "沙盒",
+			"authentication": "身份验证",
+			"messaging": "消息",
+			"observability": "可观测性",
+			"branding": "品牌"
+		},
+		"shortLabels": {
+			"appearance": "主题",
+			"notifications": "提醒",
+			"keyboard": "按键",
+			"connectedAccounts": "账号",
+			"tokens": "令牌",
+			"authentication": "登录",
+			"observability": "追踪"
+		},
+		"groups": {
+			"account": "账号",
+			"app": "应用",
+			"ai": "AI",
+			"access": "访问",
+			"integrations": "集成",
+			"workspace": "工作区"
+		},
+		"keywords": {
+			"general": "发送 快捷键 回车 enter 智能体 步骤 推理 外部链接 新手引导",
+			"appearance": "主题 深色 浅色 系统 暗色 亮色",
+			"notifications": "浏览器 推送 push 声音 提示音 回复",
+			"keyboard": "快捷键 热键 按键",
+			"computer": "审批 允许 拒绝 shell 命令 文件 系统 电脑",
+			"profile": "姓名 名字 邮箱 照片 头像 活动 统计 token 连续",
+			"security": "密码 双重验证 两步验证 2fa 验证器 备用码",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude 订阅 mcp oauth",
+			"memories": "记忆 回忆",
+			"threads": "对话 会话 归档",
+			"tokens": "api 个人 访问令牌 token pat 开发者",
+			"advanced": "环境变量 env 步数限制 递归 超时 时长 保留 日志 调试 服务器",
+			"about": "版本 许可证 github",
+			"models": "llm 提供商 api 密钥 openai anthropic ollama 默认 快速",
+			"sandboxes": "代码执行 沙盒 daytona opensandbox",
+			"authentication": "google oauth 2fa 双重验证 两步验证 登录",
+			"messaging": "slack telegram whatsapp 消息",
+			"observability": "langfuse 追踪 trace",
+			"branding": "名称 徽标 logo 外观 角标"
+		}
+	},
+	"nav": {
+		"scope": "设置范围",
+		"personal": "个人",
+		"workspace": "工作区",
+		"yourSettings": "你的设置",
+		"workspaceSettings": "工作区设置",
+		"workspaceScope": "适用于此工作区的所有成员。",
+		"personalScope": "仅影响你的账号和此浏览器。",
+		"search": "搜索设置",
+		"clearSearch": "清除搜索",
+		"noMatch": "没有匹配的设置。"
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "请立即复制你的新令牌，之后将无法再次查看。",
+			"copyFailed": "复制失败，请选中上方的令牌并手动复制。",
+			"copied": "已复制！"
+		},
+		"descriptions": {
+			"keyboard": "在应用中任何位置都可使用的快捷键。",
+			"computerDesktop": "智能体通过内置的 Computer 服务器可以在这台电脑上执行的操作：shell 命令和文件。",
+			"computerWeb": "智能体在你自己的电脑上（通过 Harnesst 桌面应用连接）可以执行的操作：shell 命令和文件。",
+			"memories": "你的助手可以在不同对话中回忆起的个人信息。",
+			"threads": "查找并管理你在此工作区中发起的对话。",
+			"tokens": "让外部服务通过 API 进行身份验证：n8n、invoke 端点、脚本。令牌以你的身份执行操作。",
+			"advanced": "本地服务器启动时使用的环境变量。更改会在服务器重启后生效。",
+			"models": "选择此工作区可以使用的提供商和模型，以及默认使用哪一个回答。",
+			"sandboxes": "智能体运行代码的执行后端。",
+			"authentication": "此工作区的登录方式和安全要求。",
+			"messaging": "让智能体在 Slack、Telegram 和 WhatsApp 中回复。",
+			"observability": "将智能体的追踪、费用和生成内容发送到 Langfuse。",
+			"branding": "所有成员看到的名称、徽标和 Android 通知角标。"
+		},
+		"notice": {
+			"addApiKey": "请在下方添加 {provider} API 密钥，以便对话费用由工作区承担。",
+			"connectSubscription": "请在下方连接你的 {provider} 订阅，以便对话费用计入你自己的套餐。",
+			"backToConversation": "返回对话",
+			"dismiss": "关闭"
+		},
+		"revoke": {
+			"title": "撤销“{name}”？",
+			"description": "使用此令牌的所有服务将立即失去访问权限。",
+			"confirm": "撤销令牌",
+			"label": "撤销 {name}"
+		},
+		"tokens": {
+			"token": "令牌",
+			"created": "创建时间",
+			"emptyTitle": "还没有个人访问令牌。",
+			"emptyDescription": "生成令牌以便外部服务进行身份验证。",
+			"adminOnly": "个人访问令牌由工作区管理员管理。"
+		},
+		"trail": {
+			"workspace": "工作区",
+			"settings": "设置"
+		},
+		"forbidden": {
+			"title": "权限不足",
+			"message": "你无权执行此操作。"
+		},
+		"apiDocumentation": "API 文档",
+		"generateToken": "生成令牌",
+		"tabBar": {
+			"workspace": "设置分区",
+			"personal": "个人资料分区"
+		}
+	},
+	"copyLink": {
+		"label": "复制 {command}"
+	},
+	"createToken": {
+		"title": "生成令牌",
+		"description": "令牌以你的身份执行操作。它只会显示一次，请将其保存在需要它的服务中。",
+		"namePlaceholder": "例如：n8n 集成",
+		"submit": "创建令牌",
+		"error": "发生错误"
+	},
+	"general": {
+		"saveChoiceError": "无法保存此选择。",
+		"conversations": {
+			"section": "对话",
+			"agent": {
+				"title": "新对话使用的智能体",
+				"description": "新对话打开时使用的智能体。如果之前没有对话，则使用默认智能体。",
+				"default": "默认智能体",
+				"lastUsed": "上次使用的智能体"
+			},
+			"sendShortcut": {
+				"title": "发送快捷键",
+				"description": "选择在此浏览器中发送消息的按键。Shift+Enter 始终用于换行。",
+				"enter": "按 Enter 发送",
+				"modEnter": "按 {mod}Enter 发送"
+			},
+			"expandSteps": {
+				"title": "展开智能体步骤",
+				"description": "在此浏览器中默认展开每个回答的推理和工具步骤。智能体工作时，步骤始终可见。"
+			},
+			"externalLinks": {
+				"title": "打开外部链接前确认",
+				"description": "直接点击回答中的链接会显示安全确认。按住 {mod}点击可直接在新标签页中打开。"
+			}
+		},
+		"onboarding": {
+			"section": "新手引导",
+			"title": "偏好设置导览",
+			"description": "重新浏览一遍偏好设置选项。你当前的选择保持不变。",
+			"opening": "正在打开…",
+			"viewAgain": "再次查看",
+			"resetError": "无法重置偏好设置引导。"
+		}
+	},
+	"appearance": {
+		"colors": "颜色",
+		"theme": {
+			"title": "主题",
+			"description": "浅色或深色。“系统”会跟随你设备的设置。",
+			"light": "浅色",
+			"system": "系统",
+			"dark": "深色"
+		},
+		"workspace": "工作区",
+		"branding": {
+			"title": "品牌",
+			"description": "所有成员看到的名称和徽标，当前为 {appName}。",
+			"edit": "编辑品牌"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "正在检查通知状态…",
+			"unsupported": "此浏览器不支持 Web Push 通知。",
+			"notConfigured": "此部署未配置浏览器通知。",
+			"denied": "权限已被阻止。请在浏览器的网站设置中允许通知，然后重试。",
+			"disabled": "回复准备好时收到系统通知，即使此标签页在后台也可以。",
+			"enabled": "此浏览器已启用系统通知。",
+			"error": "无法检查通知状态。"
+		},
+		"about": {
+			"title": "通知内容",
+			"descriptionDesktop": "选择在你使用其他应用时，{appName} 何时通知你。",
+			"descriptionWeb": "选择在你不在当前标签页时，{appName} 何时通知你。"
+		},
+		"newConversations": {
+			"title": "默认通知新对话",
+			"description": "每个对话都以此设置开始，之后可在对话标题栏中单独开关。已开始的对话保留各自的设置。"
+		},
+		"thisApp": "此应用",
+		"thisBrowser": "此浏览器",
+		"system": "系统通知",
+		"desktopDescription": "只要应用处于打开状态（即使在后台），{appName} 就会显示通知。如果没有出现通知，请在系统设置中允许 {appName} 发送通知。",
+		"sounds": {
+			"section": "声音",
+			"title": "回复准备好时播放声音",
+			"description": "智能体回答完毕时播放一段简短的提示音。保存在此浏览器中。"
+		}
+	},
+	"computer": {
+		"saveChoiceError": "无法保存此选择。",
+		"approvals": {
+			"section": "审批",
+			"title": "允许所有 Computer 操作",
+			"descriptionDesktop": "智能体在这台电脑上运行 shell 命令和修改文件时不会事先询问。读取文件和文件夹从不询问。",
+			"descriptionWeb": "智能体在你的电脑上运行 shell 命令和修改文件时不会事先询问。读取文件和文件夹从不询问。"
+		},
+		"computers": {
+			"section": "电脑",
+			"description": "在 Harnesst 桌面应用中打开此服务器后，只要应用处于打开状态，你的智能体就可以在那台电脑上运行命令和处理文件。",
+			"turnedOff": "管理员已在此工作区中关闭已连接的电脑，因此其智能体无法使用它们。",
+			"loading": "正在加载你的电脑…",
+			"emptyTitle": "尚未连接电脑",
+			"emptyDescription": "安装 Harnesst 桌面应用，选择“连接到服务器”，然后输入此服务器的地址。",
+			"getApp": "获取应用",
+			"online": "在线",
+			"offline": "离线",
+			"lastSeen": "上次在线：{date}",
+			"sudoTitle": "{name} 上的管理员权限",
+			"loadError": "无法加载你的电脑。",
+			"removeError": "无法移除这台电脑。"
+		},
+		"sudo": {
+			"title": "管理员权限",
+			"password": "用于 sudo 的会话密码",
+			"unsupported": "此系统不支持。Windows 会在其自己的对话框中请求管理员批准。",
+			"savedHere": "已保存，批准 sudo 命令时不再询问密码。密码加密存储在这台电脑上，并在命令输出中隐藏。",
+			"savedOn": "已保存，批准 sudo 命令时不再询问密码。密码加密存储在 {computer} 上，并在命令输出中隐藏。",
+			"notSavedHere": "如果不保存，每次批准 sudo 命令时都会要求输入密码。保存前会先用 sudo 验证，然后加密存储在这台电脑上。",
+			"notSavedOn": "如果不保存，每次批准 sudo 命令时都会要求输入密码。保存前会先用 sudo 验证，然后加密存储在 {computer} 上。",
+			"addPassword": "添加密码",
+			"placeholder": "电脑的会话密码",
+			"checking": "正在检查…",
+			"loadError": "无法加载此设置。",
+			"saveChoiceError": "无法保存此选择。",
+			"saveError": "无法保存密码。",
+			"autoApprove": {
+				"title": "使用 sudo 时无需询问",
+				"descriptionSaved": "命令会使用已保存的密码以管理员身份运行，无需你批准。",
+				"descriptionNotSaved": "请先保存会话密码。在此之前，每个 sudo 命令都需要你批准。"
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "前往",
+			"description": "按住 {mod} 片刻，即可在左侧栏看到这些数字。"
+		},
+		"window": {
+			"section": "窗口",
+			"toggleSidebar": "显示或隐藏侧边栏"
+		},
+		"composer": {
+			"section": "输入框",
+			"send": "发送消息",
+			"sendDescription": "可在“常规”中更改。",
+			"newLine": "换行"
+		},
+		"lists": {
+			"section": "列表和编辑器",
+			"search": "搜索当前列表",
+			"saveFile": "保存项目文件"
+		}
+	},
+	"about": {
+		"versions": "{appName} 版本",
+		"webApp": {
+			"title": "Web 应用",
+			"description": "你当前正在使用的界面。"
+		},
+		"server": {
+			"title": "服务器",
+			"description": "此应用所连接的后端。",
+			"unavailable": "不可用"
+		},
+		"openSource": {
+			"section": "开源",
+			"sourceCode": "源代码",
+			"description": "Harnesst 是一个开源的 Web 客户端，用于基于 MCP 的 AI 助手。",
+			"license": "许可证"
+		}
+	},
+	"advanced": {
+		"updateRequired": "请更新 Harnesst 后再在这里更改这些设置。",
+		"saveError": "Harnesst 无法保存这些设置。",
+		"restartError": "Harnesst 无法重启本地服务器。",
+		"banner": {
+			"unsaved": "未保存的更改",
+			"unsavedDescription": "已保存的设置会在本地服务器下次启动时生效。",
+			"restartTitle": "重启本地服务器以应用更改",
+			"restartDescription": "正在进行的对话会被中断。应用会重新打开此页面。",
+			"notSaved": "未保存",
+			"discard": "放弃",
+			"restart": "立即重启",
+			"restarting": "正在重启…"
+		},
+		"sections": {
+			"agents": "智能体",
+			"runs": "运行",
+			"triggers": "触发器",
+			"diagnostics": "诊断"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "步数限制",
+				"description": "智能体在一轮中可执行的步数，其中约一半是工具调用。超出后，智能体会停下并请你继续。"
+			},
+			"maxDuration": {
+				"title": "最长运行时间",
+				"description": "超过此时间仍在进行的运行会被停止。0 表示不限制。"
+			},
+			"runHistory": {
+				"title": "运行历史",
+				"description": "已完成的运行保留多长时间。"
+			},
+			"checkInterval": {
+				"title": "检查间隔",
+				"description": "检查定时触发器的频率：触发最多可能延迟这么久。"
+			},
+			"logLevel": {
+				"title": "服务器日志级别",
+				"description": "本地服务器写入 backend.log 的详细程度。"
+			}
+		},
+		"units": {
+			"steps": "步",
+			"seconds": "秒",
+			"days": "天"
+		},
+		"defaultOption": "默认（{value}）",
+		"errors": {
+			"oneOf": "必须是以下之一：{options}。",
+			"wholeNumber": "请输入整数。",
+			"atLeast": "至少为 {min}。",
+			"nameVariable": "请为变量命名。",
+			"keyPattern": "只能使用大写字母、数字和下划线。",
+			"knownKey": "请在上方对应的分区中设置。",
+			"duplicate": "重复列出。"
+		},
+		"other": {
+			"title": "其他变量",
+			"description": "服务器从环境中读取的任何其他设置。空值会被忽略。",
+			"add": "添加变量",
+			"empty": "没有其他变量。",
+			"namePlaceholder": "NAME",
+			"nameLabel": "变量名",
+			"valuePlaceholder": "值",
+			"valueOf": "{name} 的值",
+			"valueOfVariable": "变量的值",
+			"remove": "移除 {name}",
+			"removeVariable": "移除变量"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "未连接",
+		"connected": "已连接",
+		"connectedAs": "已以 {email} 身份连接",
+		"plan": "{plan} 套餐",
+		"connect": "连接",
+		"starting": "正在启动…",
+		"connecting": "正在连接…",
+		"disconnect": "断开连接",
+		"disconnectChatgpt": {
+			"title": "断开你的 ChatGPT 订阅？",
+			"description": "你的对话和触发器将重新使用工作区的 OpenAI API 密钥。如果工作区没有该密钥，你将无法使用 OpenAI 模型。"
+		},
+		"disconnectClaude": {
+			"title": "断开你的 Claude 订阅？",
+			"description": "你的对话和触发器将重新使用工作区的 Anthropic API 密钥。如果工作区没有该密钥，你将无法使用 Claude 模型。"
+		},
+		"chatgptInstructions": "打开 OpenAI 登录页面，使用你的 ChatGPT 账号登录并输入 <code>{userCode}</code>。该代码将于 {time} 过期。",
+		"openSignIn": "打开登录页面",
+		"waiting": "正在等待批准",
+		"claudeInstructions": "使用你的 Claude 账号登录。你批准访问后，Anthropic 会显示一个代码。请将其粘贴到这里。此次登录将于 {time} 过期。",
+		"openAnthropic": "打开 Anthropic",
+		"pasteCode": "粘贴代码",
+		"finish": "完成连接",
+		"errors": {
+			"load": "无法加载你的订阅。",
+			"codeExpired": "登录代码已过期。请重新开始以获取新代码。",
+			"chatgptFailed": "ChatGPT 登录失败。",
+			"chatgptStart": "无法开始 ChatGPT 登录。",
+			"claudeStart": "无法开始 Claude 登录。",
+			"claudeFinish": "无法完成 Claude 登录。",
+			"disconnect": "无法断开你的订阅。"
+		}
+	},
+	"overview": {
+		"noneYet": "暂无",
+		"heatmap": {
+			"day": "{date}：{tokens} 个 Token / {count, plural, other {{calls} 次模型调用}}",
+			"noActivity": "{date} 无活动",
+			"less": "少",
+			"more": "多"
+		},
+		"stats": {
+			"tokens": "Token",
+			"overAYear": "过去一年",
+			"recordDay": "最高纪录日",
+			"noActivity": "无活动",
+			"modelCalls": "模型调用",
+			"currentStreak": "当前连续天数",
+			"longestStreak": "最长连续天数",
+			"days": "{count, plural, other {# 天}}",
+			"since": "自 {date} 起",
+			"startOne": "今天就开始吧",
+			"range": "{start} 至 {end}"
+		},
+		"activity": {
+			"title": "活动",
+			"description": "过去一年中有 {count, plural, other {# 天活跃}}，按每日 Token 数统计。",
+			"loadError": "无法加载你的活动。"
+		},
+		"summary": {
+			"title": "概览",
+			"topProvider": "最常用提供商",
+			"topModel": "最常用模型",
+			"mostActiveDay": "最活跃的一天",
+			"spend": "花费"
+		},
+		"agents": {
+			"title": "最常用的智能体",
+			"empty": "与智能体对话后，它会显示在这里。"
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "保存你的备用码",
+			"description": "每个代码只能使用一次。关闭此面板前，请将它们保存在安全的地方。",
+			"copyAll": "全部复制",
+			"done": "我已保存这些代码",
+			"fileTitle": "{appName} 备用码",
+			"fileNote": "每个代码只能使用一次。"
+		},
+		"identity": {
+			"title": "个人信息",
+			"description": "你的姓名和头像对工作区其他成员可见。",
+			"photo": "头像照片",
+			"firstName": "名",
+			"lastName": "姓",
+			"email": "邮箱",
+			"save": "保存个人资料",
+			"updated": "个人资料已更新。",
+			"updateError": "无法更新你的个人资料。"
+		},
+		"header": {
+			"fallbackName": "个人资料",
+			"edit": "编辑个人资料",
+			"roles": {
+				"admin": "管理员",
+				"editor": "编辑者",
+				"member": "成员"
+			}
+		},
+		"messaging": {
+			"title": "消息身份",
+			"description": "查看你向智能体发消息时，各消息平台如何识别你。",
+			"notLinked": "未关联",
+			"linkedAs": "已关联为 {name}",
+			"slackLinked": "已在 {count, plural, other {# 个 Slack 工作区}}中关联",
+			"telegramUser": "Telegram 用户",
+			"whatsAppUser": "WhatsApp 用户",
+			"link": "关联 {provider}",
+			"open": "打开 {provider}",
+			"unlink": "取消关联",
+			"generating": "正在生成…",
+			"check": "检查连接",
+			"checking": "正在检查…",
+			"slackInstructions": "在与此工作区连接的任意 Slack 机器人的私信中发送 <code>{command}</code>。该代码 10 分钟后过期，且只能使用一次。",
+			"telegramInstructions": "在与机器人的私聊中发送 <code>{command}</code>。该代码 10 分钟后过期，且只能使用一次。",
+			"whatsAppInstructions": "将 <code>{command}</code> 发送到该智能体的 WhatsApp 号码。该代码 10 分钟后过期，且只能使用一次。",
+			"errors": {
+				"load": "部分关联账号无法加载。",
+				"code": "无法创建 {provider} 关联代码。",
+				"unlink": "无法取消关联 {provider}。"
+			}
+		},
+		"subscriptions": {
+			"title": "模型订阅",
+			"description": "使用你自己的 ChatGPT 或 Claude 套餐运行模型，而不是工作区的 API 密钥。只有你的对话和触发器会使用它。",
+			"turnedOff": "此工作区已关闭订阅。已连接的套餐仍会关联到你的账号，但不会在这里使用。"
+		},
+		"mcp": {
+			"title": "工具",
+			"description": "管理你在此工作区中与工具的个人连接。",
+			"rowTitle": "个人 MCP 连接",
+			"rowDescription": "断开你的账号，不影响其他用户或工作区共享凭据。",
+			"disconnectAll": "全部断开",
+			"disconnecting": "正在断开连接…",
+			"error": "断开你的 MCP 账号失败。",
+			"confirm": {
+				"title": "断开你所有的 MCP 账号？",
+				"description": "只会断开你在此工作区中的个人 OAuth 账号。其他用户、API 密钥、服务账号和共享集成都会保留。",
+				"confirm": "断开我的所有账号"
+			}
+		},
+		"password": {
+			"title": "密码",
+			"description": "至少使用 8 个字符。仅使用 Google 登录的账号可以在这里设置密码。",
+			"current": "当前密码",
+			"currentPlaceholder": "如果没有密码，请留空",
+			"new": "新密码",
+			"confirm": "确认密码",
+			"update": "更新密码",
+			"updating": "正在更新…",
+			"updated": "密码已更新。",
+			"errors": {
+				"tooShort": "新密码至少需要 8 个字符。",
+				"mismatch": "两次输入的新密码不一致。",
+				"update": "无法更新你的密码。"
+			}
+		},
+		"twoFactor": {
+			"title": "双重身份验证",
+			"description": "每次登录时都要求输入验证器应用生成的代码。",
+			"qrAlt": "用于验证器应用的二维码",
+			"scanTitle": "扫描此二维码",
+			"scanDescription": "打开你的验证器应用，添加账号，然后输入它显示的 6 位代码。",
+			"manualKey": "手动设置密钥",
+			"code": "验证码",
+			"verify": "验证并启用",
+			"enabled": "已启用双重身份验证",
+			"backupCodesRemaining": "{count, plural, other {<number>#</number> 个备用码}}",
+			"passwordPlaceholder": "如果你的账号设有密码",
+			"totpOrBackup": "TOTP 或备用码",
+			"regenerate": "重新生成备用码",
+			"required": "你的工作区要求启用",
+			"disable": "停用 2FA",
+			"apps": "可使用任何兼容 TOTP 的应用，例如 1Password、Google Authenticator、Authy 或 Microsoft Authenticator。",
+			"setup": "设置验证器应用",
+			"errors": {
+				"start": "无法开始设置双重身份验证。",
+				"invalidCode": "验证码无效。",
+				"disable": "无法停用双重身份验证。",
+				"regenerate": "无法重新生成备用码。"
+			}
+		},
+		"sections": {
+			"security": "管理你的密码和双重身份验证。",
+			"connectedAccounts": "管理消息身份、模型订阅和个人 MCP 连接。",
+			"connectedAccountsDesktop": "管理模型订阅和个人 MCP 连接。"
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "新建记忆",
+			"editTitle": "编辑记忆",
+			"description": "一条简短、长期有效的信息，你的助手可以在相关时复用。",
+			"category": "分类",
+			"title": "标题",
+			"titlePlaceholder": "家庭住址",
+			"content": "信息",
+			"contentPlaceholder": "上海市浦东新区世纪大道 100 号"
+		},
+		"autoCapture": {
+			"title": "自动记录",
+			"description": "允许对话记住关于你的信息。类似密码、身份验证机密或支付卡号的内容会被拒绝。",
+			"label": "允许自动记录记忆"
+		},
+		"accountWide": "记忆适用于整个账号，并且随时可以在这里编辑。",
+		"count": "{count, plural, other {# 条记忆}}",
+		"search": "搜索你的记忆",
+		"searchPlaceholder": "搜索你的记忆…",
+		"collapseAll": "全部折叠",
+		"expandAll": "全部展开",
+		"addCategory": "分类",
+		"addMemory": "记忆",
+		"addFirst": "添加第一条记忆",
+		"moveUp": "上移",
+		"moveDown": "下移",
+		"updated": "更新于 {date}",
+		"source": {
+			"conversation": "对话",
+			"manual": "手动"
+		},
+		"empty": {
+			"none": "没有保存的记忆",
+			"noneDescription": "先创建一个分类，然后添加你希望以后回忆起的信息。",
+			"noResults": "未找到记忆",
+			"noResultsDescription": "请尝试其他搜索词。"
+		},
+		"category": {
+			"newTitle": "新建分类",
+			"renameTitle": "重命名分类",
+			"description": "按主题对信息分组：家庭、工作、偏好、人物…",
+			"nameLabel": "分类名称",
+			"namePlaceholder": "家庭"
+		},
+		"deleteCategory": {
+			"title": "删除“{name}”？",
+			"description": "此分类及其中的 {count, plural, other {# 条记忆}}将被永久删除。",
+			"emptyDescription": "此空分类将被永久删除。",
+			"confirm": "删除分类"
+		},
+		"deleteMemory": {
+			"title": "删除“{name}”？",
+			"description": "此记忆将不再在你的对话中可用。",
+			"confirm": "删除记忆"
+		},
+		"errors": {
+			"load": "暂时无法完整加载你的记忆。",
+			"saveCategory": "无法保存分类。",
+			"saveMemory": "无法保存记忆。",
+			"deleteCategory": "无法删除分类。",
+			"deleteMemory": "无法删除记忆。",
+			"reorder": "无法保存分类顺序。",
+			"preference": "无法保存偏好设置。"
+		}
+	},
+	"threads": {
+		"untitled": "未命名对话",
+		"archivedAgent": "已归档的智能体",
+		"unknownAgent": "未知智能体",
+		"selectAll": "全选",
+		"selectAllLabel": "选择所有对话",
+		"select": "选择 {name}",
+		"columns": {
+			"conversation": "对话",
+			"source": "来源",
+			"created": "创建时间",
+			"complete": "完成",
+			"read": "已读"
+		},
+		"markRead": "标为已读",
+		"markUnread": "标为未读",
+		"markReadLabel": "将对话标为已读",
+		"markUnreadLabel": "将对话标为未读",
+		"filtersTitle": "筛选",
+		"filtersCount": "筛选（{count}）",
+		"searchPlaceholder": "搜索对话或智能体…",
+		"clearSearch": "清除搜索",
+		"from": "从",
+		"to": "到",
+		"filters": {
+			"read": {
+				"ariaLabel": "阅读状态",
+				"search": "搜索阅读状态…",
+				"all": {
+					"label": "所有阅读状态",
+					"description": "已读和未读的对话",
+					"keywords": "任意 全部 混合"
+				},
+				"unread": {
+					"label": "未读",
+					"description": "需要你关注",
+					"keywords": "新 未看"
+				},
+				"read": {
+					"label": "已读",
+					"description": "已查看",
+					"keywords": "已看 已打开"
+				}
+			},
+			"completion": {
+				"ariaLabel": "完成状态",
+				"search": "搜索完成状态…",
+				"all": {
+					"label": "所有完成状态",
+					"description": "进行中和已完成的对话",
+					"keywords": "任意 全部 混合"
+				},
+				"uncompleted": {
+					"label": "未完成",
+					"description": "仍在进行",
+					"keywords": "进行中 活跃 打开"
+				},
+				"completed": {
+					"label": "已完成",
+					"description": "已结束的对话",
+					"keywords": "完成 已关闭 结束"
+				}
+			},
+			"source": {
+				"ariaLabel": "对话来源",
+				"search": "搜索来源…",
+				"all": {
+					"label": "所有来源",
+					"description": "所有对话渠道",
+					"keywords": "任意 全部 混合"
+				},
+				"web": {
+					"label": "Web",
+					"description": "在 Harnesst 中发起的对话"
+				},
+				"channel": "{channel} 对话",
+				"api": {
+					"description": "通过程序发起的对话"
+				},
+				"trigger": {
+					"label": "触发器",
+					"description": "定时对话"
+				}
+			}
+		},
+		"bulk": {
+			"options": "批量操作",
+			"optionsLabel": "对 {count, plural, other {# 个所选对话}}的批量操作",
+			"deleteTitle": "删除所选对话？",
+			"deleteDescription": "它们的消息和运行历史将被永久删除。此操作无法撤销。",
+			"agentNote": "智能体：{name}"
+		},
+		"empty": {
+			"filtered": "没有符合这些筛选条件的对话。",
+			"none": "还没有对话。"
+		},
+		"itemLabel": "{count, plural, other {个对话}}",
+		"errors": {
+			"load": "无法加载对话。",
+			"update": "无法更新对话。",
+			"delete": "删除失败。"
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "添加沙盒",
+		"editTitle": "编辑沙盒",
+		"addDescription": "注册一个供智能体运行代码的执行后端。",
+		"editDescription": "更新此沙盒的运行位置。智能体会在下次运行时使用新设置。",
+		"provider": "提供商",
+		"icon": "沙盒图标",
+		"namePlaceholder": "例如：数据实验室",
+		"descriptionLabel": "描述（可选）",
+		"descriptionPlaceholder": "此沙盒的用途",
+		"urlLabels": {
+			"domain": "域名",
+			"gatewayUrl": "网关 URL",
+			"apiUrl": "API URL"
+		},
+		"secretLabels": {
+			"apiKey": "API 密钥",
+			"gatewaySecret": "网关密钥"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}，留空以保留",
+			"saved": "已保存，留空以保留",
+			"required": "必填"
+		},
+		"fields": {
+			"defaultPackages": "默认软件包",
+			"timeout": "超时（秒）",
+			"defaultImage": "默认镜像",
+			"volumeMounts": "卷挂载（可选）",
+			"useServerProxy": "使用服务器代理",
+			"gcsBucket": "GCS 存储桶（可选）",
+			"snapshotPrefix": "快照前缀",
+			"allowEgress": "允许出站网络访问",
+			"region": "区域",
+			"snapshot": "快照（可选）",
+			"autoStop": "自动停止（分钟）"
+		},
+		"test": {
+			"button": "测试连接",
+			"testing": "正在测试…",
+			"success": "连接成功。",
+			"unreachable": "无法连接到沙盒提供商。",
+			"failed": "测试沙盒连接失败。"
+		},
+		"imageWarning": "{name} 已保存，但无法更新其图片。",
+		"errors": {
+			"generic": "出了点问题，请重试。"
+		}
+	},
+	"sandboxes": {
+		"title": "执行后端",
+		"description": "注册 OpenSandbox 虚拟机、Cloud Run 网关或 Daytona 工作区，然后将其关联到智能体，让智能体可以运行代码。",
+		"add": "添加沙盒",
+		"loadError": "无法加载沙盒。",
+		"empty": "还没有沙盒。添加一个即可让智能体执行代码。",
+		"edit": "编辑沙盒",
+		"editLabel": "编辑 {name}",
+		"delete": {
+			"title": "删除“{name}”？",
+			"description": "此沙盒配置将从工作区中永久删除。",
+			"confirm": "删除沙盒",
+			"label": "删除 {name}",
+			"error": "无法删除沙盒。"
+		},
+		"inUse": {
+			"resource": "沙盒",
+			"consequence": "代码执行能力"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "外观已保存。",
+		"saveError": "无法保存实例外观。",
+		"preview": "预览",
+		"identity": "标识",
+		"appName": "应用名称",
+		"appNameDescription": "页面标题和侧边栏品牌名称。留空则使用 {name}。",
+		"logo": "应用徽标",
+		"badge": "Android 通知角标",
+		"badgeHint": "JPEG、PNG 或 WebP。图标会被转换为 96×96 的白色剪影。"
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "身份验证设置已保存。",
+			"googleEnabled": "已启用 Google 身份验证。",
+			"googleDisabled": "已停用 Google 身份验证。",
+			"twoFactorRequired": "现已要求双重身份验证。",
+			"twoFactorNotRequired": "已不再要求双重身份验证。",
+			"removed": "已移除 Google OAuth 凭据。"
+		},
+		"errors": {
+			"save": "无法保存身份验证设置。",
+			"update": "无法更新身份验证设置。",
+			"twoFactor": "无法更新双重身份验证要求。",
+			"remove": "无法移除 Google OAuth 凭据。"
+		},
+		"remove": {
+			"title": "移除 Google OAuth 凭据？",
+			"description": "在配置新的凭据之前，Google 登录将被停用。",
+			"confirm": "移除凭据"
+		},
+		"security": "安全",
+		"twoFactor": {
+			"title": "要求双重身份验证",
+			"description": "没有验证器应用的成员必须先完成设置，才能使用此工作区。",
+			"label": "对所有用户强制启用 2FA"
+		},
+		"methods": {
+			"title": "登录方式",
+			"description": "除非开启了仅限 Google 身份验证，否则始终可以使用密码登录。"
+		},
+		"google": {
+			"configured": "已配置，Client ID 末尾为 {last4}",
+			"notConfigured": "未配置",
+			"label": "启用 Google 身份验证",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"keepCurrent": "留空以保留当前值",
+			"redirectUri": "授权重定向 URI"
+		},
+		"exclusive": {
+			"title": "仅限 Google 身份验证",
+			"description": "关闭密码登录以及通过密码接受邀请。",
+			"label": "要求仅使用 Google 身份验证"
+		}
+	},
+	"workspaceComputers": {
+		"title": "成员的电脑",
+		"allow": "允许已连接的电脑",
+		"description": "在 Harnesst 桌面应用中打开此服务器的成员，可以让智能体在自己的电脑上运行命令和处理文件。每位成员只能访问自己的电脑。",
+		"error": "无法更新此设置。"
+	},
+	"workspaceModelAccess": {
+		"title": "计费方式",
+		"description": "此工作区中模型的付费方式。关闭某种方式后，其密钥和已连接的套餐会保留，只是不再使用。",
+		"error": "无法更新计费方式。",
+		"apiKeys": {
+			"title": "工作区 API 密钥",
+			"description": "提供商 API 密钥和 Ollama，由工作区付费。",
+			"label": "允许使用工作区 API 密钥"
+		},
+		"subscriptions": {
+			"title": "成员订阅",
+			"description": "每位成员使用自己的 Claude 或 ChatGPT 套餐运行模型。",
+			"label": "允许使用成员订阅"
+		}
+	},
+	"workspaceChannels": {
+		"title": "辅助渠道",
+		"description": "先为工作区开启各个渠道，然后在对应的智能体中配置其机器人。",
+		"loadError": "无法加载 {channel} 设置。",
+		"updateError": "无法更新 {channel} 设置。",
+		"botsEnabled": "已为各智能体专属机器人启用",
+		"botsDisabled": "已为所有智能体机器人停用",
+		"numbersEnabled": "已为各智能体专属电话号码启用",
+		"numbersDisabled": "已为所有智能体电话号码停用",
+		"enableSlack": "启用 Slack 通知",
+		"enableTelegram": "启用 Telegram 辅助渠道",
+		"enableWhatsApp": "启用 WhatsApp 辅助渠道"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "可观测性设置已保存。",
+			"enabled": "已启用可观测性。",
+			"disabled": "已停用可观测性。"
+		},
+		"errors": {
+			"save": "无法保存可观测性设置。",
+			"update": "无法更新可观测性设置。"
+		},
+		"sendTraces": "将追踪数据发送到 Langfuse",
+		"configured": "已配置，公钥末尾为 {last4}",
+		"notConfigured": "未配置",
+		"baseUrl": "基础 URL",
+		"publicKey": "公钥",
+		"secretKey": "私钥",
+		"keepCurrent": "留空以保留当前值",
+		"timeout": "超时（秒）"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {新增 # 个}}",
+			"removed": "{count, plural, other {移除 # 个}}",
+			"noChanges": "无更改",
+			"synced": "目录已同步：{changes}（共 {count, plural, other {# 个模型}}）。",
+			"title": "目录",
+			"rowTitle": "模型目录",
+			"description": "获取所有提供商最新的模型列表、价格和能力。",
+			"syncing": "正在同步…",
+			"sync": "同步目录"
+		},
+		"credentials": {
+			"subscriptionsOnly": "仅限成员订阅",
+			"connectedTo": "已连接到 {url}",
+			"endpointMissing": "未配置端点",
+			"keyEndingIn": "API 密钥末尾为 {last4}",
+			"keyConfigured": "已配置 API 密钥",
+			"environment": "部署环境密钥",
+			"adc": "Google 应用默认凭据",
+			"noKeySubscriptions": "无 API 密钥，仅限成员订阅",
+			"noKey": "无 API 密钥"
+		},
+		"status": {
+			"keySaved": "{provider} API 密钥已保存。",
+			"usesEnvironment": "{provider} 现在使用部署环境密钥。",
+			"usesAdc": "{provider} 现在使用 Google 应用默认凭据。",
+			"keyRemoved": "{provider} API 密钥已移除。",
+			"ollamaConnected": "Ollama 已连接。发现 {discovered, plural, other {# 个模型}}，其中 {available, plural, other {# 个支持工具}}。",
+			"ollamaRefreshed": "Ollama 已刷新。找到 {discovered, plural, other {# 个模型}}，其中 {available, plural, other {# 个支持工具}}。",
+			"ollamaDisconnected": "Ollama 已断开连接。",
+			"syncedNotRefreshed": "{summary} 无法刷新下方列表，请重新加载页面。"
+		},
+		"errors": {
+			"syncOnMount": "目录同步失败，显示的是现有目录。",
+			"sync": "目录同步失败，请重试。",
+			"keySave": "无法保存 {provider} API 密钥。",
+			"keyRemove": "无法移除 {provider} API 密钥。",
+			"ollamaConnect": "无法连接到 Ollama。请检查后端能否访问该 URL。",
+			"ollamaRefresh": "无法从 Ollama 刷新模型。",
+			"ollamaDisconnect": "无法断开 Ollama。",
+			"modelUpdate": "无法更新 {name}，请重试。",
+			"defaultUpdate": "无法更新默认模型，请重试。",
+			"quickUpdate": "无法更新快速模型，请重试。"
+		},
+		"defaults": {
+			"title": "默认设置",
+			"description": "在聊天、触发器或 Slack 消息未选择模型时使用。",
+			"defaultModel": "默认模型",
+			"defaultModelDescription": "新聊天和 Slack 对话会以它开始。",
+			"automatic": "自动",
+			"quickModel": "快速模型",
+			"quickModelDescription": "运行简短的中间步骤，例如选择工具。",
+			"sameAsConversation": "与对话相同"
+		},
+		"providers": {
+			"title": "提供商",
+			"description": "连接提供商，然后启用成员可以在聊天和触发器中选择的模型。目录中的新模型默认处于停用状态。",
+			"descriptionSubscriptions": "此工作区已关闭 API 密钥：已启用的模型使用每位成员自己的 Claude 或 ChatGPT 订阅运行。目录中的新模型默认处于停用状态。",
+			"loadError": "无法加载工作区模型。",
+			"empty": "没有可用的模型提供商。",
+			"noModels": "没有模型",
+			"enabledCount": "已启用 {enabled}/{total}"
+		},
+		"subscriptionNote": "成员也可以使用自己的 {plan} 订阅（在个人资料中连接）运行已启用的模型。",
+		"ollama": {
+			"baseUrl": "Ollama 基础 URL",
+			"connecting": "正在连接…",
+			"connectAndRefresh": "连接并刷新",
+			"connect": "连接",
+			"disconnect": "断开连接",
+			"hint": "后端运行在主机上时使用 <mono>localhost:11434</mono>，在 Docker 中使用 <mono>host.docker.internal:11434</mono>，也可以使用后端能访问的任何 URL。"
+		},
+		"key": {
+			"replacePlaceholder": "用于替换当前密钥的新 API 密钥",
+			"label": "{provider} API 密钥",
+			"save": "保存密钥",
+			"replace": "替换密钥"
+		},
+		"search": "搜索 {provider} 模型",
+		"models": {
+			"noMatch": "没有与你的搜索匹配的模型。",
+			"empty": "此提供商没有可用的模型。",
+			"notFoundOnOllama": "在 Ollama 上未找到",
+			"deprecated": "已不再支持",
+			"noTools": "不支持工具",
+			"multimodal": "多模态",
+			"structuredOutput": "结构化输出",
+			"default": "默认",
+			"quick": "快速",
+			"enableLabel": "启用 {name}（{id}）"
+		}
+	}
+}

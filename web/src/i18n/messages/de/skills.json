@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "Arbeitsbereich",
+		"skills": "Skills",
+		"new": "neu"
+	},
+	"delete": {
+		"title": "Diesen Skill löschen?",
+		"confirm": "Skill löschen",
+		"error": "Der Skill konnte nicht gelöscht werden.",
+		"retryError": "Der Skill konnte nicht gelöscht werden. Bitte versuche es erneut."
+	},
+	"forbidden": {
+		"title": "Unzureichende Berechtigungen",
+		"message": "Nur ein Bearbeiter kann der Bibliothek einen Skill hinzufügen. Alle vorhandenen Skills kannst du nutzen."
+	},
+	"validation": {
+		"nameRequired": "Ein Name ist erforderlich",
+		"tooLong": "Höchstens {max} Zeichen",
+		"nameFormat": "Nur Kleinbuchstaben, Ziffern und einzelne Bindestriche (z. B. web-research)",
+		"descriptionRequired": "Eine Beschreibung ist erforderlich",
+		"instructionsRequired": "Anweisungen sind erforderlich"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "gerade eben",
+		"minutes": "vor {count} Min.",
+		"hours": "vor {count} Std.",
+		"days": "vor {count} T."
+	},
+	"page": {
+		"title": "Skills",
+		"introLibrary": "Abläufe, die du jedem Agent im Arbeitsbereich geben kannst: eine SKILL.md, die sagt, wann sie zu nutzen ist und was zu tun ist. Skills mit Skripten und Referenzen kommen aus einem verbundenen Repository.",
+		"introSources": "Repositorys, aus denen der Arbeitsbereich Skills synchronisiert. Jede Synchronisierung bringt ihre Skills auf den neuesten Stand.",
+		"searchPlaceholder": "Skills suchen…",
+		"loadError": "Die Skills konnten nicht geladen werden.",
+		"loadSourcesError": "Die Skill-Quellen konnten nicht geladen werden.",
+		"tabs": {
+			"library": "Bibliothek",
+			"sources": "Quellen"
+		},
+		"connectRepository": "Repository verbinden",
+		"newSkill": "Neuer Skill",
+		"noSources": {
+			"title": "Kein Repository verbunden",
+			"description": "Bewahre die Skills des Unternehmens in einem einzigen Git-Repository auf, öffentlich oder privat, dort geprüft und versioniert. Verbinde es, und jede <mono>{path}</mono> wird in der Bibliothek verfügbar, fixiert auf ihren Inhalt; eine Synchronisierung holt Änderungen aus dem Upstream.",
+			"adminHint": "Ein Admin des Arbeitsbereichs kann eines verbinden."
+		},
+		"empty": {
+			"title": "Deine Bibliothek ist leer",
+			"description": "Ein Skill ist eine SKILL.md (Name, wann er zu nutzen ist, die Schritte), die du jedem Agent im Arbeitsbereich geben kannst. Schreib hier einen oder verbinde ein Repository, um Skills mit Skripten und Referenzen zu holen, die dort geprüft und versioniert werden; diese brauchen einen Agent, der Code ausführt.",
+			"editorHint": "Ein Bearbeiter kann einen hinzufügen. Jeden Skill in der Bibliothek kannst du nutzen, sobald er dort ist.",
+			"write": "Skill schreiben",
+			"connect": "Repository verbinden"
+		},
+		"noScopeMatch": "Kein Skill passt zu diesem Sichtbarkeitsfilter."
+	},
+	"editor": {
+		"loadError": "Dieser Skill konnte nicht geladen werden.",
+		"imageUploadFailed": "Skill erstellt, aber sein Bild konnte nicht hochgeladen werden.",
+		"saveError": "Der Skill konnte nicht gespeichert werden.",
+		"discard": {
+			"title": "Ungespeicherte Änderungen verwerfen?",
+			"description": "Deine Änderungen am Skill gehen verloren und können nicht wiederhergestellt werden.",
+			"confirm": "Änderungen verwerfen"
+		},
+		"writtenHere": "Ein hier geschriebener Skill ist eine einzelne SKILL.md und läuft auf jedem Agent.",
+		"scriptsFromRepository": "Skripte und Referenzdateien kommen aus einem <link>verbundenen Repository</link>, wo sie geprüft und versioniert werden.",
+		"readOnly": {
+			"detached": "Aus einem Repository, das nicht mehr verbunden ist: verbinde es erneut, um diesen Skill zu ändern",
+			"detachedPath": "Aus einem Repository, das nicht mehr verbunden ist ({path}): verbinde es erneut, um diesen Skill zu ändern",
+			"synced": "Synchronisiert aus {source}, wird im Repository bearbeitet, nicht hier",
+			"syncedPath": "Synchronisiert aus {source} ({path}), wird im Repository bearbeitet, nicht hier",
+			"aRepository": "einem Repository"
+		},
+		"discardButton": "Verwerfen",
+		"create": "Skill erstellen",
+		"identity": {
+			"change": "Identität des Skills ändern",
+			"image": "Bild des Skills",
+			"useColor": "Farbe {color} verwenden",
+			"customColor": "Eigene Farbe",
+			"customSkillColor": "Eigene Farbe für den Skill"
+		},
+		"untitled": "ohne Titel",
+		"lockedYaml": "Diese SKILL.md verwendet YAML, das der Editor nicht sicher umschreiben kann (ein gefalteter oder mehrzeiliger Wert). Exportiere sie und bewahre sie in einem verbundenen Repository auf.",
+		"namePlaceholder": "skill-name",
+		"descriptionPlaceholder": "Was der Skill tut und wann er zu nutzen ist: so entscheiden Agents, ob sie ihn wählen",
+		"detachedNotice": "<link>{repo}</link> ist nicht mehr verbunden. Der Skill läuft weiter, fixiert auf <mono>{revision}</mono>. Verbinde <mono>{url}</mono> erneut, um ihn zu ändern: Dieser Skill wird dann neu fixiert statt ein zweites Mal importiert. Löschen aus der Bibliothek funktioniert weiterhin.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> ist nicht mehr verbunden. Der Skill läuft weiter, fixiert auf <mono>{revision}</mono>. Verbinde das Repository erneut, um ihn zu ändern: Dieser Skill wird dann neu fixiert statt ein zweites Mal importiert. Löschen aus der Bibliothek funktioniert weiterhin.",
+		"itsRepository": "Sein Repository",
+		"itsRepositoryLower": "seinem Repository",
+		"missingUpstream": "Seit der letzten Synchronisierung nicht mehr in <link>{repo}</link>, er läuft weiter, fixiert auf <mono>{revision}</mono>.",
+		"scriptsNotice": "Dieser Skill braucht einen Agent mit Codeausführung. {count, plural, one {Sein Skript läuft} other {Seine # Skripte laufen}} nur dort, die Anweisungen gelten auf jedem Agent.",
+		"instructions": "Anweisungen",
+		"instructionsHint": "Name, Beschreibung und dieser Markdown-Text bilden die SKILL.md",
+		"noInstructions": "Keine Anweisungen",
+		"bodyPlaceholder": "Der Ablauf, dem der Agent folgt, sobald er diesen Skill wählt…"
+	},
+	"deleteDescription": {
+		"repoFallback": "seinem Repository",
+		"base": "<skill>{name}</skill> ist auf keinem Agent aktiviert. Beim Löschen werden die SKILL.md und ihre Dateien für alle entfernt; Unterhaltungen, die ihn bereits genutzt haben, bleiben unverändert.",
+		"detached": "Nichts synchronisiert ihn mehr, das Löschen ist also endgültig.",
+		"sourced": "<strong>Er ist noch in {repo}, die nächste Synchronisierung bringt ihn also zurück</strong>, als neuer Skill ohne aktivierte Agents. Um ihn endgültig zu entfernen, entferne ihn zuerst aus dem Repository oder trenne das Repository."
+	},
+	"files": {
+		"heading": "Dateien",
+		"empty": "Keine zusätzlichen Dateien, dieser Skill läuft auf jedem Agent.",
+		"script": "Skript",
+		"binary": "Binärdatei, {size}.",
+		"disconnected": "getrennt",
+		"repository": "Repository"
+	},
+	"inUse": {
+		"resource": "Skill",
+		"consequence": "den Zugriff auf diesen Ablauf"
+	},
+	"requirement": {
+		"title": "Dieser Skill führt {count, plural, one {# Skript} other {# Skripte}} aus: Seine Anweisungen gelten auf jedem Agent, die Skripte laufen aber nur auf einem mit Codeausführung.",
+		"label": "Codeausführung"
+	},
+	"usedBy": {
+		"empty": "Noch auf keinem Agent aktiviert."
+	},
+	"sourceStatus": {
+		"synced": "Synchronisiert",
+		"needsToken": "Token nötig",
+		"empty": "Leer",
+		"unreachable": "Nicht erreichbar",
+		"notFound": "Nicht gefunden",
+		"invalid": "Ungültig",
+		"neverSynced": "Nie synchronisiert"
+	},
+	"table": {
+		"openAgent": "Agent {name} öffnen",
+		"openSkill": "{name} öffnen",
+		"selectAll": "Alle auswählen",
+		"selectAllAria": "Alle Skills auswählen",
+		"unselectAll": "Auswahl aller Skills aufheben",
+		"selectOne": "{name} auswählen",
+		"goneUpstream": "Im Upstream entfernt",
+		"goneUpstreamTitle": "Die letzte Synchronisierung hat diesen Skill nicht mehr in seinem Repository gefunden. Er läuft in der fixierten Version weiter.",
+		"columns": {
+			"source": "Quelle",
+			"visibility": "Sichtbarkeit",
+			"requires": "Benötigt",
+			"usedBy": "Genutzt von",
+			"updated": "Aktualisiert"
+		},
+		"instructionsOnly": "Nur Anweisungen",
+		"instructionsOnlyTitle": "Nur Anweisungen, dieser Skill läuft auf jedem Agent.",
+		"noMatch": "Kein Skill passt zu „{search}“.",
+		"clearSearch": "Suche löschen",
+		"noSkills": "Noch keine Skills.",
+		"updatedAgo": "Aktualisiert {time}",
+		"duplicate": {
+			"action": "Duplizieren",
+			"hasFiles": "Skills mit Repository-Dateien können nicht als eigenständige Skills dupliziert werden.",
+			"success": "Dupliziert als „{name}“.",
+			"noName": "Es wurde kein freier Skill-Name gefunden.",
+			"error": "Der Skill konnte nicht dupliziert werden."
+		},
+		"bulk": {
+			"verifyFailed": "Die Zuweisungen zu Agents konnten nicht geprüft werden.",
+			"willDetach": "Wird von {count, plural, one {# Agent} other {# Agents}} getrennt.",
+			"title": "Ausgewählte Skills löschen?",
+			"description": "Die ausgewählten Skills werden endgültig entfernt. Zuweisungen zu Agents werden automatisch getrennt.",
+			"acknowledgement": "Mir ist klar, dass diese Skills von allen Agents entfernt werden, die sie nutzen, und endgültig gelöscht werden.",
+			"deleteFailed": "Löschen fehlgeschlagen."
+		},
+		"source": {
+			"inApp": "in der App",
+			"inAppTitle": "In {appName} geschrieben, wird hier bearbeitet",
+			"aRepository": "einem Repository",
+			"repository": "Repository",
+			"disconnected": "getrennt",
+			"detachedTitle": "Aus {source}, nicht mehr verbunden{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, auf {revision}} other {}}: verbinde es erneut, um diesen Skill zu ändern",
+			"syncedTitle": "Synchronisiert aus {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, auf {revision}} other {}}, wird dort bearbeitet, nicht hier"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Neu",
+			"updated": "Aktualisiert",
+			"unchanged": "Unverändert",
+			"gone": "Entfernt",
+			"skipped": "Übersprungen"
+		},
+		"syncNote": {
+			"new": "wird zur Bibliothek hinzugefügt",
+			"updated": "aktualisiert die Bibliothek",
+			"gone": "läuft fixiert weiter",
+			"skipped": "nicht importiert"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Nichts hat sich geändert.} one {# Skill betroffen.} other {# Skills betroffen.}}",
+			"firstSync": "Erste Synchronisierung, auf <to>{toRevision}</to>.",
+			"footer": "Agents übernehmen neue und aktualisierte Skills bei ihrer nächsten Ausführung; ein im Upstream entfernter Skill läuft in seiner fixierten Version weiter."
+		},
+		"outcome": {
+			"new": "{count} neu",
+			"updated": "{count} aktualisiert",
+			"gone": "{count} entfernt",
+			"skipped": "{count} übersprungen",
+			"warned": "{count, plural, one {# mit Warnung} other {# mit Warnungen}}",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Das Repository konnte nicht gelesen werden.",
+			"title": "Dieses Repository synchronisieren?",
+			"action": "Synchronisieren",
+			"error": "Synchronisierung fehlgeschlagen.",
+			"buttonTitle": "Repository erneut lesen und sehen, was sich ändern würde",
+			"reading": "Wird gelesen…"
+		},
+		"selectAll": "Alle auswählen",
+		"selectAllAria": "Alle Repositorys auswählen",
+		"selectOne": "{name} auswählen",
+		"columns": {
+			"ref": "Ref",
+			"status": "Status",
+			"skills": "Skills",
+			"lastSync": "Letzte Sync."
+		},
+		"notAvailable": "Nicht verfügbar",
+		"empty": "Noch kein Repository verbunden.",
+		"disconnect": {
+			"action": "Trennen",
+			"title": "Dieses Repository trennen?",
+			"description": "<source>{name}</source> wird nicht mehr synchronisiert. {count, plural, one {Sein # Skill bleibt} other {Seine # Skills bleiben}} in der Bibliothek, samt Dateien und Skripten, laufen weiter und sind auf dem Commit eingefroren, auf den sie fixiert sind. Ihr Inhalt wird nirgends bearbeitet, bis du <strong>dieselbe URL</strong> erneut verbindest, was genau dieselben Skills neu fixiert und die Agents behält, die sie nutzen. Ihre Namen bleiben so lange belegt, damit kein anderes Repository unbemerkt einen davon übernehmen kann.",
+			"error": "Das Repository konnte nicht getrennt werden. Bitte versuche es erneut.",
+			"bulkTitle": "Ausgewählte Repositorys trennen?",
+			"bulkDescription": "Ihre Skills bleiben in der Bibliothek, eingefroren auf ihrer aktuellen Revision, werden aber nicht mehr synchronisiert.",
+			"bulkNote": "{count, plural, one {# Skill bleibt verfügbar.} other {# Skills bleiben verfügbar.}}",
+			"busy": "Wird getrennt…",
+			"refreshError": "Die Repositorys wurden getrennt, aber die Skill-Bibliothek konnte nicht aktualisiert werden.",
+			"failed": "Trennen fehlgeschlagen."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Host",
+			"detected": "erkannt",
+			"github": "github.com oder GitHub Enterprise auf deiner eigenen Domain.",
+			"gitlab": "gitlab.com oder eine GitLab-Instanz auf deiner eigenen Domain."
+		},
+		"preview": {
+			"noSkillFound": "Kein Skill in diesem Repository gefunden",
+			"readyToImport": "{count, plural, one {# Skill bereit zum Import} other {# Skills bereit zum Import}}",
+			"lookedForErrors": "{appName} hat nach <mono>{layout}</mono>, einem Kategorieordner eine Ebene tiefer oder einer <mono>SKILL.md</mono> im Stammverzeichnis gesucht: Jede gefundene SKILL.md hat unten einen Fehler.",
+			"lookedForEmpty": "{appName} hat nach <mono>{layout}</mono>, einem Kategorieordner eine Ebene tiefer oder einer <mono>SKILL.md</mono> im Stammverzeichnis gesucht. Du kannst trotzdem verbinden, wenn du gleich eine pushen willst."
+		},
+		"import": {
+			"title": "{count, plural, one {# Skill aus diesem Repository importieren?} other {# Skills aus diesem Repository importieren?}}",
+			"from": "Aus <source>{name}</source> auf <rev>{revision}</rev>. Bereite Skills werden bis zur nächsten Synchronisierung auf den beim Verbinden gelesenen Commit fixiert.",
+			"skipped": "{count, plural, one {# Skill wird übersprungen: {names}. Behebe den Fehler im Repository und synchronisiere erneut.} other {# Skills werden übersprungen: {names}. Behebe die Fehler im Repository und synchronisiere erneut.}}",
+			"nothingYet": "Noch nichts zu importieren. Du kannst jetzt verbinden und synchronisieren, sobald du einen Skill gepusht hast."
+		},
+		"urlError": "Füge die vollständige Webadresse des Repositorys ein, beginnend mit https://, zum Beispiel {example}",
+		"readError": "Das Repository konnte nicht gelesen werden.",
+		"connectError": "Das Repository konnte nicht verbunden werden.",
+		"forbidden": "Nur ein Admin des Arbeitsbereichs kann ein Skill-Repository verbinden.",
+		"connect": "Repository verbinden",
+		"trail": "Repository verbinden",
+		"connecting": "Wird verbunden…",
+		"reading": "Wird gelesen…",
+		"back": "‹ Quellen",
+		"title": "Repository verbinden",
+		"intro": "Jeder Skill-Ordner mit einer <mono>SKILL.md</mono> wird in der Bibliothek verfügbar, fixiert auf seinen Inhalt. Jede Synchronisierung holt Änderungen aus dem Upstream; hier wird nichts in der App bearbeitet.",
+		"urlLabel": "Repository-Adresse",
+		"urlHint": "Öffentlich oder privat. Die Struktur folgt der Agent-Skills-Konvention: <mono>{layout}</mono>, Kategorien eine Ebene tief oder eine <mono>SKILL.md</mono> im Stammverzeichnis.",
+		"apiLabel": "Welche API dieser Server spricht",
+		"unsupported": "{host} wird nicht unterstützt, {appName} liest nur GitHub und GitLab",
+		"sayWhich": "wähle eine aus, diese Domain ist weder github.com noch gitlab.com",
+		"refLabel": "Branch oder Tag",
+		"refHint": "Wird bei jeder Synchronisierung in einen Commit aufgelöst. Ein Tag fixiert das ganze Repository; ein Branch bewegt sich, und jede Synchronisierung folgt ihm.",
+		"folderLabel": "Ordner <hint>optional</hint>",
+		"folderHint": "Nur in diesem Ordner des Repositorys suchen.",
+		"tokenLabel": "Zugriffstoken <hint>für ein privates Repository erforderlich</hint>",
+		"tokenPlaceholder": "Für ein privates Repository nötig",
+		"hideToken": "Token verbergen",
+		"showToken": "Token anzeigen",
+		"tokenHint": "Ein Fine-grained Token mit Lesezugriff auf die Inhalte des Repositorys (GitHub) oder ein Projekt-Token mit <mono>read_repository</mono> (GitLab). Verschlüsselt gespeichert, wird nur an den Host gesendet.",
+		"previewTitle": "Vorschau vor dem Verbinden",
+		"previewDescription": "Liest das Repository einmal und listet auf, was importiert würde. Speichert nichts.",
+		"previewAction": "Vorschau"
+	}
+}

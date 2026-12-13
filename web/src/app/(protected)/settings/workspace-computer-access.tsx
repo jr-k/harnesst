@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
@@ -8,6 +9,7 @@ import { SettingsRow, SettingsSection } from "./settings-ui";
 
 /** Admins: whether members' computers, connected from the desktop app, join their runs here. */
 export default function WorkspaceComputerAccess() {
+	const t = useTranslations("settings.workspaceComputers");
 	const hydrate = useWorkspacesStore((state) => state.hydrate);
 	const workspace = useWorkspacesStore((state) =>
 		state.workspaces.find((item) => item.id === state.activeWorkspaceId),
@@ -27,24 +29,24 @@ export default function WorkspaceComputerAccess() {
 		try {
 			await updateWorkspace(workspace.id, { computersEnabled });
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not update this setting."));
+			setError(getApiErrorMessage(caught, t("error")));
 		} finally {
 			setSaving(false);
 		}
 	};
 
 	return (
-		<SettingsSection title="Members' computers" className="mt-8">
+		<SettingsSection title={t("title")} className="mt-8">
 			<SettingsRow
-				title="Allow connected computers"
+				title={t("allow")}
 				description={
 					error ??
-					"Members who open this server in the Harnesst desktop app can let agents run commands and work with files on their own computer. Each member only reaches their own."
+					t("description")
 				}
 				descriptionTone={error ? "error" : "default"}
 				control={
 					<Switch
-						aria-label="Allow connected computers"
+						aria-label={t("allow")}
 						checked={workspace?.computersEnabled ?? true}
 						disabled={!workspace || saving}
 						onCheckedChange={(checked) => {

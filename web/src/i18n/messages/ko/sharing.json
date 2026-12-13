@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "프로젝트 공개 범위를 저장할 수 없어요.",
+		"saving": "프로젝트 공개 범위를 저장하는 중"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "에이전트",
+			"project": "프로젝트",
+			"trigger": "트리거",
+			"mcpServer": "MCP 서버",
+			"skill": "스킬"
+		},
+		"roles": {
+			"target": "요청됨",
+			"required": "필수",
+			"suggested": "제안됨"
+		},
+		"cannotManage": "이 항목은 직접 변경할 수 없어요.",
+		"applyFailed": "접근 권한 변경 사항을 적용할 수 없어요.",
+		"title": "접근 권한 변경 검토",
+		"description": "<strong>{name}</strong>에 접근할 수 있는 사람을 변경하면 연결된 리소스에도 영향을 줘요.",
+		"descriptionWithSummary": "<strong>{name}</strong>에 접근할 수 있는 사람을 변경하면 연결된 리소스에도 영향을 줘요: {summary}.",
+		"descriptionFallback": "이 변경은 연결된 리소스에 영향을 줘요.",
+		"summaryBoth": "필수 변경 {required, plural, other {#개}}, 제안 {suggested, plural, other {#개}}",
+		"summaryRequired": "필수 변경 {required, plural, other {#개}}",
+		"summarySuggested": "제안 {suggested, plural, other {#개}}",
+		"blocked": "이 변경은 아직 적용할 수 없어요.",
+		"optionalHint": "제안은 선택 사항이에요: {name}만 변경하고 나머지는 나중에 공유할 수 있어요.",
+		"optionalHintFallback": "제안은 선택 사항이에요: 요청한 리소스만 변경하고 나머지는 나중에 공유할 수 있어요.",
+		"onlyThis": "{kind, select, agent {이 에이전트만} project {이 프로젝트만} trigger {이 트리거만} mcpServer {이 MCP 서버만} other {이 스킬만}}",
+		"skipSuggestions": "제안 건너뛰기",
+		"applying": "적용하는 중…",
+		"apply": "변경 사항 {count, plural, other {#개}} 적용"
+	}
+}

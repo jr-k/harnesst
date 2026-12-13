@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { Switch } from "@/components/ui/switch";
 import { SettingsIconTile, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage, isApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 
 export default function WorkspaceWhatsApp({
@@ -12,6 +14,7 @@ export default function WorkspaceWhatsApp({
 }: {
 	onForbidden: () => void;
 }) {
+	const t = useTranslations("settings.workspaceChannels");
 	const [enabled, setEnabled] = useState(false);
 	const [loaded, setLoaded] = useState(false);
 	const [saving, setSaving] = useState(false);
@@ -28,7 +31,12 @@ export default function WorkspaceWhatsApp({
 				onForbidden();
 				return;
 			}
-			setError(getApiErrorMessage(loadError, "Could not load WhatsApp settings."));
+			setError(getApiErrorMessage(
+					loadError,
+					getTranslator("settings.workspaceChannels")("loadError", {
+						channel: "WhatsApp",
+					}),
+				));
 		}
 	}, [onForbidden]);
 
@@ -51,7 +59,7 @@ export default function WorkspaceWhatsApp({
 		} catch (updateError: unknown) {
 			setEnabled(!checked);
 			setError(
-				getApiErrorMessage(updateError, "Could not update WhatsApp settings."),
+				getApiErrorMessage(updateError, t("updateError", { channel: "WhatsApp" })),
 			);
 		} finally {
 			setSaving(false);
@@ -70,11 +78,11 @@ export default function WorkspaceWhatsApp({
 				</SettingsIconTile>
 			}
 			title="WhatsApp"
-			description={error ?? (enabled ? "Enabled for agent-specific phone numbers" : "Disabled for all agent phone numbers")}
+			description={error ?? (enabled ? t("numbersEnabled") : t("numbersDisabled"))}
 			descriptionTone={error ? "error" : "default"}
 			control={
 				<Switch
-					aria-label="Enable WhatsApp side channels"
+					aria-label={t("enableWhatsApp")}
 					checked={enabled}
 					disabled={saving}
 					onCheckedChange={(checked) => {

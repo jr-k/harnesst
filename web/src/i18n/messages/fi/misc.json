@@ -1,0 +1,13 @@
+{
+	"appDescription": "Alusta tekoälyavustajien rakentamiseen",
+	"manifestDescription": "Rakenna ja käytä MCP-pohjaisia tekoälyavustajia.",
+	"resourceInUse": {
+		"title": "{resource} on liitetty agentteihin",
+		"description": "”{name}” on yhä käytössä {count, plural, one {tällä agentilla} other {näillä # agentilla}}.",
+		"detachNote": "”{name}” irrotetaan automaattisesti. {count, plural, one {Asianomainen agentti menettää} other {Asianomaiset agentit menettävät}} seuraavan: {consequence}. Keskustelut eivät muutu.",
+		"acknowledgeLabel": "Vahvista irrotus ja poisto",
+		"acknowledge": "Ymmärrän, että <strong>{name}</strong> irrotetaan {count, plural, one {# agentista} other {# agentista}} ja poistetaan pysyvästi.",
+		"confirm": "Irrota {count, plural, one {# agentista} other {# agentista}} ja poista",
+		"deleteFailed": "Kohdetta ”{name}” ei voitu poistaa. Yritä uudelleen."
+	}
+}

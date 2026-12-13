@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Dette notifikationslink er ufuldstændigt.",
+		"noWorkspaceAccess": "Du har ikke længere adgang til dette arbejdsområde.",
+		"switchFailed": "Kunne ikke skifte til notifikationens arbejdsområde.",
+		"errorTitle": "Samtalen kunne ikke åbnes",
+		"opening": "Åbner samtalen…"
+	}
+}

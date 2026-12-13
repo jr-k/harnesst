@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projekt niedostępny",
+		"description": "Ten projekt został usunięty, należy do innego obszaru roboczego lub nie jest już Ci udostępniony.",
+		"returnToWorkspace": "Wróć do obszaru roboczego"
+	},
+	"error": {
+		"title": "Nie udało się wczytać projektu",
+		"description": "Spróbuj wczytać go ponownie. Jeśli problem nie ustąpi, wróć do obszaru roboczego.",
+		"returnToWorkspace": "Wróć do obszaru roboczego"
+	},
+	"panelActions": {
+		"unsavedChanges": "Niezapisane zmiany",
+		"discard": "Odrzuć"
+	},
+	"markdown": {
+		"imageOmitted": "[Pominięto obraz]",
+		"preview": "Podgląd",
+		"edit": "Edytuj",
+		"source": "Źródło",
+		"emptyEditable": "{label} Kliknij dwukrotnie, aby edytować."
+	},
+	"folderDialog": {
+		"saveFailed": "Nie udało się zapisać folderu.",
+		"moveTitle": "Zmień nazwę lub przenieś folder",
+		"createTitle": "Nowy folder kontekstu",
+		"moveDescription": "Jego pliki i podfoldery zostaną przeniesione razem z nim. Użyj /, aby przenieść go do innego folderu.",
+		"createDescription": "Użyj /, aby zagnieździć foldery, na przykład specs/backend.",
+		"pathLabel": "Ścieżka folderu",
+		"moveSubmit": "Przenieś folder",
+		"createSubmit": "Utwórz folder"
+	},
+	"list": {
+		"title": "Projekty",
+		"intro": "Rozmowy, wyzwalacze i wspólny kontekst pogrupowane według projektów. Przeciągnij projekt, aby zmienić jego miejsce na liście i na pasku bocznym.",
+		"searchPlaceholder": "Szukaj projektów…",
+		"newProject": "Nowy projekt",
+		"createProject": "Utwórz projekt",
+		"editProject": "Edytuj projekt",
+		"deleteProject": "Usuń projekt",
+		"deleteFailed": "Nie udało się usunąć projektu.",
+		"deleteConfirm": {
+			"title": "Usunąć {name}?",
+			"description": "Rozmowy i wyzwalacze zostaną odłączone od tego projektu. Tej operacji nie można cofnąć."
+		},
+		"empty": {
+			"title": "Brak projektów",
+			"description": "Projekt łączy powiązane rozmowy, wyzwalacze i pliki kontekstu w jednym miejscu."
+		},
+		"noMatch": "Żaden projekt nie pasuje do wyszukiwania.",
+		"counts": "{conversations, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}}",
+		"countsWithTriggers": "{conversations, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}} / {triggers, plural, one {# wyzwalacz} few {# wyzwalacze} many {# wyzwalaczy} other {# wyzwalacza}}",
+		"visibility": {
+			"personal": "Osobisty",
+			"teams": "Zespoły",
+			"workspace": "Obszar roboczy"
+		},
+		"moreOptions": "Więcej opcji dla {name}"
+	},
+	"dnd": {
+		"moveFailed": "Nie udało się przenieść tego elementu."
+	},
+	"sidePanel": {
+		"loadFailed": "Nie udało się wczytać tego projektu.",
+		"noFiles": "Ten projekt nie ma jeszcze plików kontekstu.",
+		"searchPlaceholder": "Szukaj plików",
+		"searchLabel": "Szukaj plików kontekstu",
+		"noMatch": "Żaden plik nie pasuje do wyszukiwania.",
+		"contextTitle": "Kontekst",
+		"instructionsTitle": "Instrukcje",
+		"unavailable": "Niedostępny",
+		"loading": "Wczytywanie",
+		"contextMeta": "{name} / {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+		"discardConfirm": {
+			"title": "Odrzucić zmiany?",
+			"description": "Instrukcje projektu mają niezapisane zmiany.",
+			"confirm": "Odrzuć"
+		},
+		"openInProject": "Otwórz w projekcie"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Lista zadań",
+		"table": "Tabela"
+	},
+	"fileViewer": {
+		"todoProgress": "Ukończono: {done}/{total}",
+		"rowCount": "{count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+		"loadFailed": "Nie udało się wczytać tego pliku.",
+		"contextFile": "Plik kontekstu",
+		"unavailable": "Niedostępny",
+		"loading": "Wczytywanie",
+		"openInProject": "Otwórz w projekcie",
+		"empty": "Ten plik jest pusty."
+	},
+	"instructions": {
+		"saved": "Zapisano prompt systemowy.",
+		"conflict": "Projekt został zmieniony w innym miejscu. Przejrzyj najnowszą wersję, zanim odrzucisz swój szkic.",
+		"reloadFailed": "Nie udało się wczytać najnowszej wersji projektu.",
+		"saveFailed": "Nie udało się zapisać promptu systemowego.",
+		"title": "Instrukcje projektu",
+		"description": "Stosowane w każdej rozmowie i każdym wyzwalaczu tego projektu, dodatkowo do instrukcji poszczególnych agentów.",
+		"changedElsewhere": "Prompt systemowy został zmieniony w innym miejscu. Twój szkic został zachowany.",
+		"discardAndReload": "Odrzuć szkic i wczytaj ponownie",
+		"empty": "Brak instrukcji.",
+		"placeholder": "Opisz projekt, jego cele, ograniczenia i zasady pracy.",
+		"stats": "Markdown / {count, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}} /",
+		"saveHint": "Naciśnij <key>⌘</key> <key>S</key>, aby zapisać",
+		"readOnly": "Masz dostęp do tego projektu tylko do odczytu."
+	},
+	"tabs": {
+		"explorer": "Eksplorator",
+		"instructions": "Instrukcje",
+		"context": "Kontekst",
+		"unsavedChanges": "Niezapisane zmiany"
+	},
+	"dateEditor": {
+		"pickLabel": "Wybierz datę dla {label}",
+		"typeLabel": "Wpisz datę dla {label}",
+		"placeholder": "RRRR-MM-DD lub DD/MM/RRRR",
+		"invalid": "To nie jest data.",
+		"previousMonth": "Poprzedni miesiąc",
+		"nextMonth": "Następny miesiąc",
+		"today": "Dzisiaj"
+	},
+	"columnTypes": {
+		"text": "Tekst",
+		"number": "Liczba",
+		"percent": "Procent",
+		"date": "Data",
+		"checkbox": "Pole wyboru",
+		"url": "Link",
+		"relation": "Relacja",
+		"markdownRef": "Odwołanie do pliku Markdown",
+		"todoListRef": "Odwołanie do listy zadań",
+		"todoItemRef": "Odwołanie do zadania"
+	},
+	"tableErrors": {
+		"cellTooLong": "Limit znaków w komórce tabeli: {max, number}",
+		"tooManyLinks": "Limit powiązań w komórce odwołania: {max, number}",
+		"invalidValue": "„{value}” nie jest prawidłową wartością w kolumnie „{column}” ({type})",
+		"onlyRelationLinks": "Z tabelą może być powiązana tylko kolumna relacji, a nie „{column}”",
+		"relationNeedsTarget": "Kolumna relacji „{column}” wymaga tabeli, z którą jest powiązana",
+		"columnNameRequired": "Kolumna musi mieć nazwę",
+		"columnNameTooLong": "Limit znaków w nazwie kolumny: {max, number}",
+		"columnNameTaken": "Kolumna o nazwie „{name}” już istnieje",
+		"columnNotFound": "Nie znaleziono kolumny „{column}”",
+		"rowNotFound": "Nie znaleziono wiersza „{row}”",
+		"tooManyColumns": "Limit kolumn w tabeli: {max, number}",
+		"columnIdTaken": "Identyfikator kolumny {id} jest już używany",
+		"cannotRetarget": "Kolumna „{column}” nie może być powiązana z tą tabelą: „{value}” nie pasuje",
+		"cannotConvert": "Kolumny „{column}” nie można zmienić na typ {type}: „{value}” nie pasuje",
+		"tooManyRows": "Limit wierszy w tabeli: {max, number}"
+	},
+	"table": {
+		"editCell": "Edytuj {column}",
+		"openLinkHint": "{url} (Cmd lub Ctrl + kliknięcie, aby otworzyć)",
+		"missingTable": "brakująca tabela",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Usunąć ten wiersz?} few {Usunąć # wiersze?} many {Usunąć # wierszy?} other {Usunąć # wiersza?}}",
+			"description": "Ich komórki zostaną usunięte z tabeli."
+		},
+		"deleteRows": "{count, plural, one {Usuń wiersz} few {Usuń # wiersze} many {Usuń # wierszy} other {Usuń # wiersza}}",
+		"deleteColumnConfirm": {
+			"title": "Usunąć kolumnę {column}?",
+			"description": "{count, plural, one {Zostanie usunięta # wypełniona komórka.} few {Zostaną usunięte # wypełnione komórki.} many {Zostanie usuniętych # wypełnionych komórek.} other {Zostanie usunięte # wypełnionej komórki.}}"
+		},
+		"deleteColumn": "Usuń kolumnę",
+		"sortAscending": "Sortuj rosnąco",
+		"sortDescending": "Sortuj malejąco",
+		"clearSort": "Wyczyść sortowanie",
+		"editFilter": "Edytuj filtr",
+		"filter": "Filtruj",
+		"clearFilter": "Wyczyść filtr",
+		"insertColumnLeft": "Wstaw kolumnę po lewej",
+		"insertColumnRight": "Wstaw kolumnę po prawej",
+		"moveLeft": "Przenieś w lewo",
+		"moveRight": "Przenieś w prawo",
+		"type": "Typ",
+		"relationToTable": "Relacja z tabelą",
+		"thisTable": "{path} (ta tabela)",
+		"noTables": "W tym projekcie nie ma jeszcze tabel",
+		"deleteAboveConfirm": "{count, plural, one {Usunąć wiersz powyżej?} few {Usunąć # wiersze powyżej?} many {Usunąć # wierszy powyżej?} other {Usunąć # wiersza powyżej?}}",
+		"deleteBelowConfirm": "{count, plural, one {Usunąć wiersz poniżej?} few {Usunąć # wiersze poniżej?} many {Usunąć # wierszy poniżej?} other {Usunąć # wiersza poniżej?}}",
+		"insertRowAbove": "Wstaw wiersz powyżej",
+		"insertRowBelow": "Wstaw wiersz poniżej",
+		"moveUp": "Przenieś w górę",
+		"moveDown": "Przenieś w dół",
+		"deleteRowsAbove": "{count, plural, one {Usuń wiersz powyżej} few {Usuń # wiersze powyżej} many {Usuń # wierszy powyżej} other {Usuń # wiersza powyżej}}",
+		"deleteRowsBelow": "{count, plural, one {Usuń wiersz poniżej} few {Usuń # wiersze poniżej} many {Usuń # wierszy poniżej} other {Usuń # wiersza poniżej}}",
+		"empty": {
+			"title": "Brak kolumn",
+			"description": "Dodaj kolumnę, wklej komórki z arkusza kalkulacyjnego lub pozwól agentowi wypełnić tę tabelę za pomocą narzędzi projektu."
+		},
+		"addColumn": "Dodaj kolumnę",
+		"gridLabel": "Tabela",
+		"uncheckAllRows": "Odznacz wszystkie wiersze",
+		"checkAllRows": "Zaznacz wszystkie wiersze",
+		"columnName": "Nazwa kolumny",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relacja: {target})",
+		"relationColumnNoTarget": "{column} (relacja: wybierz jej tabelę w menu kolumny)",
+		"filtered": "Przefiltrowano",
+		"sortedAscendingLabel": "Posortowano rosnąco według {column}, sortuj malejąco",
+		"sortedDescendingLabel": "Posortowano malejąco według {column}, wyczyść sortowanie",
+		"sortedAscendingHint": "Posortowano rosnąco. Kliknij, aby sortować malejąco",
+		"sortedDescendingHint": "Posortowano malejąco. Kliknij, aby wyczyścić",
+		"columnActions": "Działania kolumny {column}",
+		"clearFilters": "Wyczyść filtry",
+		"filterColumn": "Filtruj {column}",
+		"checked": "Zaznaczone",
+		"unchecked": "Niezaznaczone",
+		"checkRow": "Zaznacz wiersz {row}",
+		"selectRow": "Wybierz wiersz {row}",
+		"rowActions": "Działania wiersza {row}",
+		"newRow": "Nowy wiersz",
+		"noRows": "Brak wierszy.",
+		"noMatch": "Żaden wiersz nie pasuje do tych filtrów.",
+		"checkedRows": "Zaznaczone wiersze",
+		"rowsChecked": "{count, plural, one {Zaznaczono # wiersz} few {Zaznaczono # wiersze} many {Zaznaczono # wierszy} other {Zaznaczono # wiersza}}",
+		"uncheck": "Odznacz"
+	},
+	"relations": {
+		"searchMarkdown": "Szukaj plików Markdown",
+		"searchTodoLists": "Szukaj list zadań",
+		"searchTodoItems": "Szukaj zadań",
+		"searchAll": "Szukaj plików, zadań i wierszy",
+		"searchRowsOf": "Szukaj wierszy w {table}",
+		"searchRows": "Szukaj wierszy",
+		"loading": "Wczytywanie",
+		"missing": "Ten element już nie istnieje",
+		"remove": "Usuń {label}",
+		"removeLink": "Usuń powiązanie",
+		"linkTo": "Powiąż z {column}",
+		"searchFailed": "Wyszukiwanie nie powiodło się.",
+		"searching": "Wyszukiwanie",
+		"noMatch": "Brak wyników."
+	},
+	"todos": {
+		"comment": "Komentarz",
+		"commentPlaceholder": "Dodaj komentarz (Enter, aby zapisać, Esc, aby pominąć)",
+		"reorderHint": "Przeciągnij, aby zmienić kolejność. Możesz też użyć strzałki w górę lub w dół na tym uchwycie.",
+		"reorder": "Zmień kolejność: {text}",
+		"complete": "Ukończ: {text}",
+		"reopenItem": "Otwórz ponownie: {text}",
+		"todoText": "Treść zadania",
+		"edit": "Edytuj",
+		"abandoned": "Porzucone",
+		"editComment": "Edytuj komentarz",
+		"commentOn": "Skomentuj: {text}",
+		"addComment": "Dodaj komentarz",
+		"abandonItem": "Porzuć: {text}",
+		"reopen": "Otwórz ponownie",
+		"abandonHint": "Porzuć: odnotowane, ale nie zostanie wykonane",
+		"deleteItem": "Usuń: {text}",
+		"abandonedAt": "Porzucono {date}",
+		"doneAt": "Ukończono {date}",
+		"progress": "Ukończono: {done}/{total}",
+		"progressWithAbandoned": "Ukończono: {done}/{total} / porzucono: {abandoned}",
+		"newTodo": "Nowe zadanie",
+		"newTodoPlaceholder": "Dodaj zadanie i naciśnij Enter",
+		"addTodo": "Dodaj zadanie",
+		"nothingLeft": "Nie ma nic więcej do zrobienia.",
+		"closedSection": "Ukończone i porzucone",
+		"empty": {
+			"title": "Brak zadań",
+			"description": "Dodaj tutaj elementy lub pozwól agentowi wypełnić tę listę za pomocą narzędzi projektu."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Więcej opcji dla {name}",
+			"newFile": "Nowy plik",
+			"newTodoList": "Nowa lista zadań",
+			"newTable": "Nowa tabela",
+			"newSubfolder": "Nowy podfolder",
+			"renameOrMove": "Zmień nazwę lub przenieś",
+			"changeColor": "Zmień kolor",
+			"deleteFolder": "Usuń folder",
+			"label": "Pliki kontekstu"
+		},
+		"kindFilters": {
+			"all": "Wszystkie pliki",
+			"markdown": "Pliki Markdown",
+			"todo": "Listy zadań",
+			"table": "Tabele"
+		},
+		"loadFailed": "Nie udało się wczytać pliku kontekstu.",
+		"discardConfirm": {
+			"title": "Odrzucić zmiany w pliku kontekstu?",
+			"description": "Niezapisane zmiany w tym pliku kontekstu zostaną utracone.",
+			"confirm": "Odrzuć zmiany",
+			"cancel": "Kontynuuj edycję"
+		},
+		"saved": "Zapisano plik kontekstu.",
+		"created": "Utworzono plik kontekstu.",
+		"saveConflict": "Ten plik został zmieniony w innym miejscu. Twój szkic zostanie zachowany, dopóki nie zdecydujesz, co zrobić.",
+		"reloadFailed": "Nie udało się wczytać najnowszej wersji pliku kontekstu.",
+		"saveFailed": "Nie udało się zapisać pliku kontekstu.",
+		"deleteFileConfirm": {
+			"title": "Usunąć {path}?",
+			"description": "Ten plik kontekstu zostanie trwale usunięty."
+		},
+		"deleteFile": "Usuń plik",
+		"deleted": "Usunięto plik kontekstu.",
+		"deleteConflict": "Ten plik został zmieniony w innym miejscu. Przejrzyj najnowszą wersję, zanim go usuniesz.",
+		"deleteFailed": "Nie udało się usunąć pliku kontekstu.",
+		"todoErrors": {
+			"add": "Nie udało się dodać zadania.",
+			"update": "Nie udało się zaktualizować zadania.",
+			"comment": "Nie udało się zapisać komentarza.",
+			"move": "Nie udało się przenieść zadania.",
+			"delete": "Nie udało się usunąć zadania."
+		},
+		"tableUpdateFailed": "Nie udało się zaktualizować tabeli.",
+		"deleteFolderConfirm": {
+			"title": "Usunąć {name}?",
+			"filesAndFolders": "Zawartość folderu zostanie trwale usunięta: {files, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} i {folders, plural, one {# podfolder} few {# podfoldery} many {# podfolderów} other {# podfolderu}}. Tej operacji nie można cofnąć.",
+			"files": "Zawartość folderu zostanie trwale usunięta: {files, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}. Tej operacji nie można cofnąć.",
+			"folders": "Zawartość folderu zostanie trwale usunięta: {folders, plural, one {# podfolder} few {# podfoldery} many {# podfolderów} other {# podfolderu}}. Tej operacji nie można cofnąć.",
+			"empty": "Ten pusty folder zostanie usunięty."
+		},
+		"folderDeleted": "Usunięto {name}.",
+		"folderDeleteFailed": "Nie udało się usunąć folderu.",
+		"saveBeforeMove": "Zapisz lub odrzuć zmiany przed przeniesieniem tego pliku.",
+		"fileMoveFailed": "Nie udało się przenieść pliku.",
+		"folderMoveFailed": "Nie udało się przenieść folderu.",
+		"refreshFailed": "Nie udało się odświeżyć kontekstu projektu.",
+		"collapseAllFolders": "Zwiń wszystkie foldery",
+		"expandAllFolders": "Rozwiń wszystkie foldery",
+		"collapseAll": "Zwiń wszystko",
+		"expandAll": "Rozwiń wszystko",
+		"refresh": "Odśwież kontekst",
+		"newItem": "Nowy element kontekstu",
+		"newFolder": "Nowy folder",
+		"files": "Pliki",
+		"searchPlaceholder": "Szukaj plików",
+		"searchLabel": "Szukaj plików kontekstu",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"filterByType": "Filtruj według typu: {kind}",
+		"showing": "{kind, select, markdown {Wyświetlane: pliki Markdown} todo {Wyświetlane: listy zadań} table {Wyświetlane: tabele} other {Wyświetlane: wszystkie pliki}}",
+		"show": "Pokaż",
+		"noFiles": "Brak plików kontekstu",
+		"noMatch": "Brak pasujących plików",
+		"clearFilters": "Wyczyść filtry",
+		"folderColorFailed": "Nie udało się zapisać koloru folderu.",
+		"rowCount": "{count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+		"columnCount": "{count, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}",
+		"revision": "wersja {revision}",
+		"resize": "Zmień rozmiar panelu plików kontekstu",
+		"remoteChanged": "Ten plik został zmieniony w innym miejscu. Twój szkic został zachowany.",
+		"remoteDeleted": "Ten plik został usunięty w innym miejscu. Twój szkic został zachowany.",
+		"discardAndReload": "Odrzuć szkic i wczytaj ponownie",
+		"discardDraft": "Odrzuć szkic",
+		"keepAsNew": "Zachowaj jako nowy plik",
+		"pathLabel": "Ścieżka pliku kontekstu",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "Ten plik jest pusty.",
+		"contentLabel": "Treść pliku kontekstu",
+		"contentPlaceholder": "# Kontekst projektu",
+		"emptyTitle": "Brak kontekstu",
+		"selectTitle": "Wybierz plik kontekstu",
+		"emptyDescription": "Pliki Markdown, listy zadań i tabele dają agentowi trwałą wiedzę o projekcie.",
+		"drawerDescription": "Pliki Markdown, listy zadań i tabele udostępnione agentowi.",
+		"contextFile": "Plik kontekstu"
+	},
+	"detail": {
+		"untitledConversation": "Rozmowa bez tytułu",
+		"identity": {
+			"nameSaveFailed": "Nie udało się zapisać nazwy projektu.",
+			"iconSaveFailed": "Nie udało się zapisać ikony projektu.",
+			"changeEmoji": "Zmień emoji projektu",
+			"useFolderIcon": "Użyj ikony folderu",
+			"name": "Nazwa projektu",
+			"saving": "Zapisywanie tożsamości projektu"
+		},
+		"description": {
+			"saveFailed": "Nie udało się zapisać opisu projektu.",
+			"fallback": "Foldery, rozmowy i wyzwalacze na najwyższym poziomie tego projektu",
+			"label": "Opis projektu",
+			"placeholder": "Dodaj opis projektu",
+			"saving": "Zapisywanie opisu projektu"
+		},
+		"view": {
+			"directory": "Widok katalogu",
+			"split": "Widok podzielony z drzewem"
+		},
+		"moreOptions": "Więcej opcji dla {name}",
+		"menu": {
+			"newFolder": "Nowy folder",
+			"renameOrMove": "Zmień nazwę lub przenieś",
+			"changeColor": "Zmień kolor",
+			"emptyFolder": "Opróżnij folder",
+			"deleteFolder": "Usuń folder",
+			"markRead": "Oznacz jako przeczytaną",
+			"markUnread": "Oznacz jako nieprzeczytaną",
+			"markComplete": "Oznacz jako zakończoną",
+			"reopen": "Otwórz ponownie",
+			"moveConversation": "Przenieś lub odłącz rozmowę",
+			"rename": "Zmień nazwę",
+			"deleteConversation": "Usuń rozmowę",
+			"moveTrigger": "Przenieś lub odłącz wyzwalacz"
+		},
+		"select": "Zaznacz {title}",
+		"triggerActive": "Aktywny",
+		"triggerPaused": "Wstrzymany",
+		"collapse": "Zwiń {name}",
+		"expand": "Rozwiń {name}",
+		"treeLabel": "Zawartość projektu",
+		"noAgent": "Najpierw utwórz agenta lub poproś o dostęp do niego.",
+		"deleteFolderConfirm": {
+			"title": "Usunąć {name}?",
+			"description": "Jego rozmowy, wyzwalacze i podfoldery zostaną przeniesione o jeden poziom wyżej."
+		},
+		"folderDeleteFailed": "Nie udało się usunąć folderu.",
+		"counts": {
+			"conversations": "{count, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}}",
+			"triggers": "{count, plural, one {# wyzwalacz} few {# wyzwalacze} many {# wyzwalaczy} other {# wyzwalacza}}",
+			"folders": "{count, plural, one {# folder} few {# foldery} many {# folderów} other {# folderu}}"
+		},
+		"alreadyEmpty": "{name} jest już pusty.",
+		"emptyFolderConfirm": {
+			"title": "Opróżnić {name}?",
+			"description": "Zawartość zostanie trwale usunięta, łącznie ze wszystkim w podfolderach: {summary}. Sam folder pozostanie. Tej operacji nie można cofnąć."
+		},
+		"folderEmptied": "Opróżniono {name}.",
+		"folderEmptyFailed": "Nie udało się opróżnić folderu.",
+		"deleteProjectConfirm": {
+			"title": "Usunąć {name}?",
+			"description": "Rozmowy i wyzwalacze zostaną odłączone od tego projektu. Tej operacji nie można cofnąć."
+		},
+		"deleteProject": "Usuń projekt",
+		"projectDeleteFailed": "Nie udało się usunąć projektu.",
+		"conversationUpdateFailed": "Nie udało się zaktualizować rozmowy.",
+		"unknownAgent": "Nieznany agent",
+		"completed": "Zakończona",
+		"folderColorFailed": "Nie udało się zapisać koloru folderu.",
+		"bulkOptions": "Opcje zbiorcze",
+		"bulkOptionsLabel": "{count, plural, one {Opcje zbiorcze dla # zaznaczonej rozmowy} few {Opcje zbiorcze dla # zaznaczonych rozmów} many {Opcje zbiorcze dla # zaznaczonych rozmów} other {Opcje zbiorcze dla # zaznaczonej rozmowy}}",
+		"empty": {
+			"searchTitle": "Nie znaleziono zasobów projektu",
+			"folderTitle": "Ten folder jest pusty",
+			"projectTitle": "Ten projekt jest jeszcze pusty",
+			"searchDescription": "Spróbuj innej nazwy folderu, rozmowy lub wyzwalacza.",
+			"description": "Rozpocznij rozmowę lub utwórz folder, aby uporządkować pracę nad projektem."
+		},
+		"newConversation": "Nowa rozmowa",
+		"sections": {
+			"folders": "Foldery",
+			"conversations": "Rozmowy",
+			"triggers": "Wyzwalacze"
+		},
+		"accessLost": {
+			"title": "Zmienił się dostęp do projektu",
+			"description": "Ten projekt został usunięty lub nie jest już dostępny w bieżącym obszarze roboczym.",
+			"returnToWorkspace": "Wróć do obszaru roboczego"
+		},
+		"breadcrumb": {
+			"workspace": "obszar roboczy",
+			"projects": "projekty"
+		},
+		"readOnly": "Możesz wyświetlać ten projekt, ale nie możesz go zmieniać.",
+		"newShort": "Nowa",
+		"tree": {
+			"title": "Drzewo projektu",
+			"description": "Przeglądaj foldery i rozmowy tego projektu.",
+			"open": "Otwórz drzewo projektu"
+		},
+		"backTo": "Wróć do {name}",
+		"searchResults": "Wyniki wyszukiwania",
+		"allContent": "Cała zawartość",
+		"resultsFor": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} dla „{query}”",
+		"inPath": "W {path}",
+		"searchPlaceholder": "Szukaj w tym projekcie",
+		"searchLabel": "Szukaj folderów, rozmów i wyzwalaczy",
+		"deleteConversationsConfirm": {
+			"one": "Usunąć tę rozmowę?",
+			"selected": "Usunąć zaznaczone rozmowy?",
+			"description": "Wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć."
+		},
+		"deleteFailed": "Usuwanie nie powiodło się."
+	}
+}

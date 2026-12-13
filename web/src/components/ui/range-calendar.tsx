@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /** `YYYY-MM-DD` of a local date. */
@@ -16,9 +17,11 @@ function addMonths(month: Date, count: number): Date {
 }
 
 // 2024-01-01 is a Monday; weeks start on Monday, like the usage buckets.
-const WEEKDAYS = Array.from({ length: 7 }, (_, index) =>
-	new Date(2024, 0, 1 + index).toLocaleDateString(undefined, { weekday: "narrow" }),
-);
+function weekdays(locale: string): string[] {
+	return Array.from({ length: 7 }, (_, index) =>
+		new Date(2024, 0, 1 + index).toLocaleDateString(locale, { weekday: "narrow" }),
+	);
+}
 
 interface RangeCalendarProps {
 	start: string | null;
@@ -41,6 +44,9 @@ export function RangeCalendar({
 	max,
 	months = 2,
 }: RangeCalendarProps) {
+	const t = useTranslations("ui.calendar");
+	const locale = useLocale();
+	const weekdayLabels = weekdays(locale);
 	const [hovered, setHovered] = useState<string | null>(null);
 	const last = new Date(month.getFullYear(), month.getMonth(), 1);
 	const visible = Array.from({ length: months }, (_, index) =>
@@ -58,7 +64,7 @@ export function RangeCalendar({
 		<div className="relative flex gap-6" onMouseLeave={() => { setHovered(null); }}>
 			<button
 				type="button"
-				aria-label="Previous month"
+				aria-label={t("previousMonth")}
 				className="absolute top-0 left-0 flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/10"
 				onClick={() => {
 					onMonthChange(addMonths(last, -1));
@@ -68,7 +74,7 @@ export function RangeCalendar({
 			</button>
 			<button
 				type="button"
-				aria-label="Next month"
+				aria-label={t("nextMonth")}
 				disabled={atMax}
 				className="absolute top-0 right-0 flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-white/10"
 				onClick={() => {
@@ -83,10 +89,10 @@ export function RangeCalendar({
 				return (
 					<div key={toIso(first)} className="w-[224px]">
 						<div className="flex h-7 items-center justify-center text-[13px] font-semibold text-foreground">
-							{first.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
+							{first.toLocaleDateString(locale, { month: "long", year: "numeric" })}
 						</div>
 						<div className="mt-2 grid grid-cols-7 text-center text-[11px] font-medium text-meta dark:text-panel-dim">
-							{WEEKDAYS.map((weekday, index) => (
+							{weekdayLabels.map((weekday, index) => (
 								<span key={index} className="py-1">
 									{weekday}
 								</span>
@@ -125,7 +131,7 @@ export function RangeCalendar({
 												first.getFullYear(),
 												first.getMonth(),
 												dayOfMonth,
-											).toLocaleDateString(undefined, { dateStyle: "full" })}
+											).toLocaleDateString(locale, { dateStyle: "full" })}
 											className={cn(
 												"size-8 cursor-pointer rounded-[8px] text-[12.5px] tabular-nums transition-colors",
 												endpoint

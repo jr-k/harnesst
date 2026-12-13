@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import {
 	ConnectionTestResult,
 	MCPAuthType,
@@ -103,12 +104,10 @@ export function useConnectionTest() {
 		if (data.reachable) {
 			const count = data.toolCount ?? 0;
 			setStatus("success");
-			setMessage(
-				`Connection successful. ${count} tool${count === 1 ? "" : "s"} available.`,
-			);
+			setMessage(getTranslator("mcpServers.connectionTest")("successMessage", { count }));
 		} else {
 			setStatus("error");
-			setMessage(data.error ?? "Could not connect to the server.");
+			setMessage(data.error ?? getTranslator("mcpServers.connectionTest")("connectFailed"));
 		}
 	}, []);
 
@@ -127,9 +126,7 @@ export function useConnectionTest() {
 				popup = window.open("", "_blank", "width=600,height=700");
 				if (!popup) {
 					setStatus("error");
-					setMessage(
-						"Popup blocked. Please allow popups for this site and try again.",
-					);
+					setMessage(getTranslator("mcpServers.connectionTest")("popupBlocked"));
 					return;
 				}
 			}
@@ -156,10 +153,10 @@ export function useConnectionTest() {
 					});
 					if (!started) {
 						setStatus("error");
-						setMessage("Could not open the authorization page.");
+						setMessage(getTranslator("mcpServers.connectionTest")("authorizationPageFailed"));
 						return;
 					}
-					setMessage("Waiting for authentication…");
+					setMessage(getTranslator("mcpServers.connectionTest")("waitingForAuth"));
 					if (data.oauthRedirectMode !== "loopback_manual") {
 						followUpTimerRef.current = setTimeout(() => {
 							if (!isStale()) setOauthFollowUpOpen(true);
@@ -196,7 +193,7 @@ export function useConnectionTest() {
 									if (isStale()) return;
 									setStatus("error");
 									setMessage(
-										getApiErrorMessage(error, "Failed to test connection."),
+										getApiErrorMessage(error, getTranslator("mcpServers.connectionTest")("testFailed")),
 									);
 								}
 							} finally {
@@ -213,7 +210,7 @@ export function useConnectionTest() {
 						// the deadline can't overwrite the timeout result.
 						runRef.current++;
 						setStatus("error");
-						setMessage("Authentication timed out. Please try again.");
+						setMessage(getTranslator("mcpServers.connectionTest")("authTimedOut"));
 					}, data.oauthRedirectMode === "loopback_manual" ? 600000 : 60000);
 					return;
 				}
@@ -224,7 +221,7 @@ export function useConnectionTest() {
 					setMessage(null);
 					setCredentialsServer({
 						id: server.id,
-						name: server.name ?? "this server",
+						name: server.name ?? getTranslator("mcpServers.connectionTest")("thisServer"),
 						authType: server.authType,
 						personalHeaderNames: server.personalHeaderNames,
 					});
@@ -235,7 +232,7 @@ export function useConnectionTest() {
 				popup?.close();
 				if (isStale()) return;
 				setStatus("error");
-				setMessage(getApiErrorMessage(error, "Failed to test connection."));
+				setMessage(getApiErrorMessage(error, getTranslator("mcpServers.connectionTest")("testFailed")));
 			}
 		},
 		[applyResult, clearFollowUpTimer, clearPolling, startAuthorization],
@@ -247,9 +244,7 @@ export function useConnectionTest() {
 				const data = await mcpServersApi.testMcpServerConnection(serverId);
 				if (data.oauthRequired) {
 					setStatus("testing");
-					setMessage(
-						"Authorization has not been detected yet. Finish OAuth, then try again.",
-					);
+					setMessage(getTranslator("mcpServers.connectionTest")("authNotDetected"));
 					return false;
 				}
 
@@ -260,7 +255,7 @@ export function useConnectionTest() {
 				return data.reachable;
 			} catch (error) {
 				setStatus("error");
-				setMessage(getApiErrorMessage(error, "Failed to verify connection."));
+				setMessage(getApiErrorMessage(error, getTranslator("mcpServers.connectionTest")("verifyFailed")));
 				return false;
 			}
 		},
@@ -303,7 +298,7 @@ export function useConnectionTest() {
 			} catch (error) {
 				if (isStale()) return;
 				setStatus("error");
-				setMessage(getApiErrorMessage(error, "Failed to test connection."));
+				setMessage(getApiErrorMessage(error, getTranslator("mcpServers.connectionTest")("testFailed")));
 			}
 		},
 		[applyResult, clearPolling],

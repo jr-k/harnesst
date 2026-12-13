@@ -29,6 +29,7 @@ from app.exceptions import (
     SandboxUnavailableError,
     StaleApprovalError,
 )
+from app.i18n import localize, translate
 from app.integrations.slack.attachments import (
     MAX_SLACK_FILE_BYTES,
     MAX_SLACK_FILES,
@@ -58,6 +59,7 @@ from app.threads.models import ThreadDB, ThreadToolMode
 from app.threads.repository import ThreadRepository
 from app.threads.service import ThreadService
 from app.users.models import UserDB
+from app.users.repository import UserRepository
 
 
 logger = logging.getLogger(__name__)
@@ -304,6 +306,7 @@ def _question_with_files(question: str) -> str:
 async def _load_slack_files(
     client: AsyncWebClient,
     event: SlackEvent,
+    language: str | None,
 ) -> SlackAttachments:
     attachments = await load_slack_attachments(client, event.files)
     if attachments.rejected_names and event.channel:
@@ -311,18 +314,36 @@ async def _load_slack_files(
             escape_mrkdwn(name) for name in attachments.rejected_names[:3]
         )
         remainder = len(attachments.rejected_names) - 3
-        if remainder > 0:
-            labels += f" and {remainder} more"
+        limits = {
+            "max_files": MAX_SLACK_FILES,
+            "max_file_mb": MAX_SLACK_FILE_BYTES // (1024 * 1024),
+            "max_total_mb": MAX_SLACK_FILES_TOTAL_BYTES // (1024 * 1024),
+        }
+        text = (
+            translate(
+                language,
+                "I couldn't read {files} and {count} more. Check the file format, "
+                "the limits ({max_files} files, {max_file_mb} MB each, "
+                "{max_total_mb} MB total), and that the Slack app has the "
+                "`files:read` permission.",
+                files=labels,
+                count=remainder,
+                **limits,
+            )
+            if remainder > 0
+            else translate(
+                language,
+                "I couldn't read {files}. Check the file format, the limits "
+                "({max_files} files, {max_file_mb} MB each, {max_total_mb} MB "
+                "total), and that the Slack app has the `files:read` permission.",
+                files=labels,
+                **limits,
+            )
+        )
         await client.chat_postMessage(
             channel=event.channel,
             thread_ts=event.thread_ts or event.ts,
-            text=(
-                f"I couldn't read {labels}. Check the file format, the limits "
-                f"({MAX_SLACK_FILES} files, "
-                f"{MAX_SLACK_FILE_BYTES // (1024 * 1024)} MB each, "
-                f"{MAX_SLACK_FILES_TOTAL_BYTES // (1024 * 1024)} MB total), "
-                "and that the Slack app has the `files:read` permission."
-            ),
+            text=text,
         )
     return attachments
 
@@ -342,6 +363,7 @@ async def _reject_files_for_text_model(
     model_id: str | None,
     workspace_id: UUID,
     content: str | list[dict],
+    language: str | None,
     db: AsyncSession | None = None,
 ) -> bool:
     has_non_text_attachment = isinstance(content, list) and any(
@@ -366,9 +388,10 @@ async def _reject_files_for_text_model(
     await client.chat_postMessage(
         channel=event.channel,
         thread_ts=event.thread_ts or event.ts,
-        text=(
+        text=translate(
+            language,
             "The model selected for this conversation does not support file "
-            "attachments. Choose a multimodal model in the conversation and try again."
+            "attachments. Choose a multimodal model in the conversation and try again.",
         ),
     )
     return True
@@ -439,14 +462,22 @@ async def _enqueue_slack_run(
 # keyed by the checkpoint's interrupt id via each card's block_id)
 # ---------------------------------------------------------------------------
 
-#: Marker text per decision — presentation only. The machine-readable copy of
+#: Marker emoji per decision — presentation only. The machine-readable copy of
 #: the decision lives in the marker's block_id; nothing reads these emoji back
 #: except the legacy scan over cards posted before the block-id protocol.
 _DECISION_MARKERS = {
-    "approve": ":white_check_mark: Approved",
-    "reject": ":no_entry_sign: Rejected",
-    "stale": ":information_source: Already handled elsewhere",
+    "approve": ":white_check_mark:",
+    "reject": ":no_entry_sign:",
+    "stale": ":information_source:",
 }
+
+
+def _decision_label(decision: str, language: str | None) -> str:
+    if decision == "approve":
+        return translate(language, "Approved")
+    if decision == "reject":
+        return translate(language, "Rejected")
+    return translate(language, "Already handled elsewhere")
 
 
 def _parse_hitl_block_id(
@@ -667,6 +698,8 @@ async def _update_approval_message(
     message_ts: str,
     blocks: list[dict],
     decision: str,
+    *,
+    language: str | None = None,
 ) -> None:
     """Record the decision: drop the buttons and append a status context block.
 
@@ -677,9 +710,12 @@ async def _update_approval_message(
     presentation. A legacy card has no id to carry over — its emoji stays
     load-bearing for the legacy scan until those cards drain.
     """
+    label = _decision_label(decision, language)
     marker: dict = {
         "type": "context",
-        "elements": [{"type": "mrkdwn", "text": _DECISION_MARKERS[decision]}],
+        "elements": [
+            {"type": "mrkdwn", "text": f"{_DECISION_MARKERS[decision]} {label}"}
+        ],
     }
     actions = next((b for b in blocks if b.get("type") == "actions"), None)
     if actions is not None and isinstance(actions.get("block_id"), str):
@@ -693,7 +729,7 @@ async def _update_approval_message(
         channel=channel_id,
         ts=message_ts,
         blocks=updated_blocks,
-        text=_DECISION_MARKERS[decision].split(" ", 1)[1],
+        text=label,
     )
 
 
@@ -758,7 +794,12 @@ async def _is_agent_ready(
 
 
 async def _post_connect_prompt(
-    client: AsyncWebClient, channel: str, thread_ts: str, agent_id
+    client: AsyncWebClient,
+    channel: str,
+    thread_ts: str,
+    agent_id,
+    *,
+    language: str | None,
 ) -> None:
     """Tell the Slack user to reconnect the agent's MCP servers."""
     connect_url = f"{auth_settings.FRONTEND_URL}/agents/{agent_id}/chat"
@@ -766,7 +807,7 @@ async def _post_connect_prompt(
     await client.chat_postMessage(
         channel=channel,
         thread_ts=thread_ts,
-        blocks=build_connect_prompt_blocks(connect_url, app_name),
+        blocks=build_connect_prompt_blocks(connect_url, app_name, language),
     )
 
 
@@ -798,15 +839,30 @@ async def _post_agent_denial(
     )
 
 
-def _link_prompt_text(app_name: str) -> str:
+def _unavailable_text(
+    exc: ModelUnavailableError | SandboxUnavailableError, language: str | None
+) -> str:
+    detail = localize(exc.detail, language)
+    if isinstance(exc, ModelUnavailableError):
+        return translate(
+            language, "{detail} Ask a workspace admin about it.", detail=detail
+        )
+    return translate(language, "{detail} Try again in a moment.", detail=detail)
+
+
+def _link_prompt_text(app_name: str, language: str | None) -> str:
     settings_url = (
         f"{auth_settings.FRONTEND_URL.rstrip('/')}"
         "/settings?tab=profile&amp;section=connected-accounts"
     )
-    return (
-        f"Link your {app_name} account first. Generate a code in "
-        f"<{settings_url}|Profile &gt; Connected accounts>, then send "
-        "`link CODE` to this bot *in a direct message, not in a public channel*."
+    settings_label = escape_mrkdwn(translate(language, "Profile > Connected accounts"))
+    return translate(
+        language,
+        "Link your {app_name} account first. Generate a code in {settings_link}, "
+        "then send `link CODE` to this bot *in a direct message, not in a public "
+        "channel*.",
+        app_name=app_name,
+        settings_link=f"<{settings_url}|{settings_label}>",
     )
 
 
@@ -814,13 +870,14 @@ async def _post_link_prompt(
     client: AsyncWebClient,
     event: SlackEvent,
     app_name: str,
+    language: str | None,
 ) -> None:
     if not event.channel or not event.ts:
         return
     await client.chat_postMessage(
         channel=event.channel,
         thread_ts=event.thread_ts or event.ts,
-        text=_link_prompt_text(app_name),
+        text=_link_prompt_text(app_name, language),
     )
 
 
@@ -888,35 +945,46 @@ async def handle_agent_message(
                 )
                 if config is None:
                     return
-                await SlackIdentityService(db, workspace_id).consume_link_code(
+                identity = await SlackIdentityService(
+                    db, workspace_id
+                ).consume_link_code(
                     slack_team_id=config.slack_team_id,
                     slack_user_id=event.user,
                     code=link_match.group(1),
                 )
+                linked_user = await UserRepository(db).get(identity.user_id)
                 await db.commit()
             await _post_agent_denial(
                 client,
                 event,
-                "Your Slack account is now linked to Harnesst.",
+                translate(
+                    linked_user.language if linked_user is not None else None,
+                    "Your Slack account is now linked to Harnesst.",
+                ),
             )
         except (AlreadyExistsError, DomainValidationError, NotFoundError) as exc:
-            await _post_agent_denial(client, event, str(exc))
+            await _post_agent_denial(client, event, localize(exc.detail, None))
         return
     if not integration_enabled:
         app_name = escape_mrkdwn(await _instance_app_name())
         await _post_agent_denial(
             client,
             event,
-            f"This Slack bot is disabled in {app_name}. "
-            "Ask an agent administrator to enable it.",
+            translate(
+                None,
+                "This Slack bot is disabled in {app_name}. "
+                "Ask an agent administrator to enable it.",
+                app_name=app_name,
+            ),
         )
         return
 
     user = await resolve_user(event.user, workspace_id, slack_bot_id)
     if user is None:
         app_name = escape_mrkdwn(await _instance_app_name())
-        await _post_link_prompt(client, event, app_name)
+        await _post_link_prompt(client, event, app_name, None)
         return
+    language = user.language
 
     raw_question = _agent_question(event.text or "")
     question = _question_with_files(raw_question)
@@ -928,10 +996,10 @@ async def handle_agent_message(
                 await _post_agent_denial(
                     client,
                     event,
-                    "You don't have permission to use this agent.",
+                    translate(language, "You don't have permission to use this agent."),
                 )
                 return
-        attachments = await _load_slack_files(client, event)
+        attachments = await _load_slack_files(client, event, language)
         if not attachments.content_blocks:
             return
     async with AsyncSessionLocal() as db:
@@ -952,7 +1020,7 @@ async def handle_agent_message(
             await _post_agent_denial(
                 client,
                 event,
-                "You don't have permission to use this agent.",
+                translate(language, "You don't have permission to use this agent."),
             )
             return
 
@@ -963,7 +1031,9 @@ async def handle_agent_message(
                 await client.chat_postMessage(
                     channel=event.channel,
                     thread_ts=external_thread_ts,
-                    text="Mention me with a request to start a conversation.",
+                    text=translate(
+                        language, "Mention me with a request to start a conversation."
+                    ),
                 )
                 return
             created = await ThreadService(db, workspace_id).get_or_create(
@@ -989,7 +1059,11 @@ async def handle_agent_message(
                 await _post_agent_denial(
                     client,
                     event,
-                    "Only the person who started this thread can ask the agent to act.",
+                    translate(
+                        language,
+                        "Only the person who started this thread can ask the "
+                        "agent to act.",
+                    ),
                 )
                 return
             thread = await ThreadRepository(db, workspace_id).get(binding.thread_id)
@@ -1002,16 +1076,24 @@ async def handle_agent_message(
                 await _post_agent_denial(
                     client,
                     event,
-                    "I can't continue this conversation because its "
-                    f"{app_name} thread is no longer available. Mention me in "
-                    "a new message to start again.",
+                    translate(
+                        language,
+                        "I can't continue this conversation because its "
+                        "{app_name} thread is no longer available. Mention me in "
+                        "a new message to start again.",
+                        app_name=app_name,
+                    ),
                 )
                 return
             if not raw_question and not event.files:
                 await _post_agent_denial(
                     client,
                     event,
-                    "Add a request to your message so I know what you want me to do.",
+                    translate(
+                        language,
+                        "Add a request to your message so I know what you want "
+                        "me to do.",
+                    ),
                 )
                 return
             thread_id = thread.id
@@ -1025,6 +1107,7 @@ async def handle_agent_message(
                 thread.model_id,
                 workspace_id,
                 preflight_content,
+                language,
                 db,
             ):
                 return
@@ -1037,7 +1120,11 @@ async def handle_agent_message(
             tool_discovery_mode=tool_discovery_mode,
         ):
             await _post_connect_prompt(
-                client, event.channel, external_thread_ts, agent_id
+                client,
+                event.channel,
+                external_thread_ts,
+                agent_id,
+                language=language,
             )
             await db.commit()
             return
@@ -1078,10 +1165,13 @@ async def handle_agent_message(
             await _post_agent_denial(
                 client,
                 event,
-                "I can't read the earlier messages of this thread: this Slack "
-                f"app is missing the `{thread_context.missing_scope}` "
-                "permission. Add it under OAuth & Permissions in the Slack app "
-                "settings, then reinstall the app.",
+                translate(
+                    language,
+                    "I can't read the earlier messages of this thread: this Slack "
+                    "app is missing the `{scope}` permission. Add it under OAuth & "
+                    "Permissions in the Slack app settings, then reinstall the app.",
+                    scope=thread_context.missing_scope,
+                ),
             )
         except Exception:  # noqa: BLE001 — a notice must not block the request
             logger.warning(
@@ -1089,7 +1179,7 @@ async def handle_agent_message(
             )
     if attachments is None:
         attachments = (
-            await _load_slack_files(client, event)
+            await _load_slack_files(client, event, language)
             if event.files
             else SlackAttachments([], [])
         )
@@ -1097,7 +1187,7 @@ async def handle_agent_message(
     if event.files and not raw_question and isinstance(content, str):
         return
     if not attachment_model_checked and await _reject_files_for_text_model(
-        client, event, thread.model_id, workspace_id, content
+        client, event, thread.model_id, workspace_id, content, language
     ):
         return
 
@@ -1124,22 +1214,17 @@ async def handle_agent_message(
             await client.chat_postMessage(
                 channel=event.channel,
                 thread_ts=external_thread_ts,
-                text=(
+                text=translate(
+                    language,
                     "I'm still working on the previous request in this thread. "
-                    "Please wait for it to finish, then try again."
+                    "Please wait for it to finish, then try again.",
                 ),
             )
-    except ModelUnavailableError as exc:
+    except (ModelUnavailableError, SandboxUnavailableError) as exc:
         await client.chat_postMessage(
             channel=event.channel,
             thread_ts=external_thread_ts,
-            text=f"{exc.detail} Ask a workspace admin about it.",
-        )
-    except SandboxUnavailableError as exc:
-        await client.chat_postMessage(
-            channel=event.channel,
-            thread_ts=external_thread_ts,
-            text=f"{exc.detail} Try again in a moment.",
+            text=_unavailable_text(exc, language),
         )
 
 
@@ -1176,21 +1261,26 @@ async def handle_agent_message_shortcut(
     if client is None:
         return
     source_preview = escape_mrkdwn(json.loads(private_metadata)["text"][:700])
+    actor = await resolve_user(payload.user.id, workspace_id, slack_bot_id)
+    language = actor.language if actor is not None else None
     await client.views_open(
         trigger_id=payload.trigger_id,
         view={
             "type": "modal",
             "callback_id": "agent_message_shortcut_submit",
             "private_metadata": private_metadata,
-            "title": {"type": "plain_text", "text": "Ask agent"},
-            "submit": {"type": "plain_text", "text": "Run"},
-            "close": {"type": "plain_text", "text": "Cancel"},
+            "title": {"type": "plain_text", "text": translate(language, "Ask agent")},
+            "submit": {"type": "plain_text", "text": translate(language, "Run")},
+            "close": {"type": "plain_text", "text": translate(language, "Cancel")},
             "blocks": [
                 {
                     "type": "section",
                     "text": {
                         "type": "mrkdwn",
-                        "text": f"*Selected message*\n>{source_preview}",
+                        "text": (
+                            f"*{translate(language, 'Selected message')}*\n"
+                            f">{source_preview}"
+                        ),
                     },
                 },
                 {
@@ -1198,7 +1288,7 @@ async def handle_agent_message_shortcut(
                     "block_id": "shortcut_request",
                     "label": {
                         "type": "plain_text",
-                        "text": "What should the agent do?",
+                        "text": translate(language, "What should the agent do?"),
                     },
                     "element": {
                         "type": "plain_text_input",
@@ -1206,7 +1296,9 @@ async def handle_agent_message_shortcut(
                         "multiline": True,
                         "placeholder": {
                             "type": "plain_text",
-                            "text": "For example: add this to my todo list",
+                            "text": translate(
+                                language, "For example: add this to my todo list"
+                            ),
                         },
                     },
                 },
@@ -1264,15 +1356,18 @@ async def handle_agent_message_shortcut_submission(
         app_name = escape_mrkdwn(await _instance_app_name())
         await client.chat_postMessage(
             channel=dm_channel_id,
-            text=_link_prompt_text(app_name),
+            text=_link_prompt_text(app_name, None),
         )
         return
+    language = actor.language
 
     async with AsyncSessionLocal() as db:
         if not await _can_use_agent(db, workspace_id, agent_id, actor):
             await client.chat_postMessage(
                 channel=dm_channel_id,
-                text="You don't have permission to use this agent.",
+                text=translate(
+                    language, "You don't have permission to use this agent."
+                ),
             )
             return
         created = await ThreadService(db, workspace_id).get_or_create(
@@ -1293,13 +1388,21 @@ async def handle_agent_message_shortcut_submission(
             app_name = await _instance_app_name()
             await client.chat_postMessage(
                 channel=dm_channel_id,
-                blocks=build_connect_prompt_blocks(connect_url, app_name),
-                text=f"Please reconnect this agent's MCP servers on {app_name}.",
+                blocks=build_connect_prompt_blocks(connect_url, app_name, language),
+                text=translate(
+                    language,
+                    "Please reconnect this agent's MCP servers on {app_name}.",
+                    app_name=app_name,
+                ),
             )
             return
         root = await client.chat_postMessage(
             channel=dm_channel_id,
-            text=f"Request from a private Slack message:\n>{instruction}",
+            text=translate(
+                language,
+                "Request from a private Slack message:\n>{instruction}",
+                instruction=instruction,
+            ),
             unfurl_links=False,
             unfurl_media=False,
         )
@@ -1344,19 +1447,15 @@ async def handle_agent_message_shortcut_submission(
             await client.chat_postMessage(
                 channel=dm_channel_id,
                 thread_ts=root_ts,
-                text="This request could not be started. Please try again.",
+                text=translate(
+                    language, "This request could not be started. Please try again."
+                ),
             )
-    except ModelUnavailableError as exc:
+    except (ModelUnavailableError, SandboxUnavailableError) as exc:
         await client.chat_postMessage(
             channel=dm_channel_id,
             thread_ts=root_ts,
-            text=f"{exc.detail} Ask a workspace admin about it.",
-        )
-    except SandboxUnavailableError as exc:
-        await client.chat_postMessage(
-            channel=dm_channel_id,
-            thread_ts=root_ts,
-            text=f"{exc.detail} Try again in a moment.",
+            text=_unavailable_text(exc, language),
         )
 
 
@@ -1426,7 +1525,12 @@ async def handle_interaction(
     if stale:
         if message_ts:
             await _update_approval_message(
-                client, channel_id, message_ts, original_blocks, "stale"
+                client,
+                channel_id,
+                message_ts,
+                original_blocks,
+                "stale",
+                language=actor.language,
             )
         return
 
@@ -1440,10 +1544,12 @@ async def handle_interaction(
         await client.chat_postMessage(
             channel=channel_id,
             thread_ts=thread_ts,
-            text=(
+            text=translate(
+                actor.language,
                 "This approval card predates an update and can't be matched "
                 "to the pending request. Please approve or reject it from "
-                f"{app_name}."
+                "{app_name}.",
+                app_name=app_name,
             ),
         )
         return
@@ -1456,6 +1562,7 @@ async def handle_interaction(
             message_ts,
             original_blocks,
             "approve" if approved else "reject",
+            language=actor.language,
         )
 
     # Check whether the pending batch is fully decided
@@ -1552,7 +1659,9 @@ async def _resume_agent(
             db,
             tool_discovery_mode=tool_discovery_mode,
         ):
-            await _post_connect_prompt(client, channel_id, thread_ts, thread.agent_id)
+            await _post_connect_prompt(
+                client, channel_id, thread_ts, thread.agent_id, language=user.language
+            )
             return
 
     try:
@@ -1575,7 +1684,9 @@ async def _resume_agent(
         await client.chat_postMessage(
             channel=channel_id,
             thread_ts=thread_ts,
-            text="This approval was already handled elsewhere.",
+            text=translate(
+                user.language, "This approval was already handled elsewhere."
+            ),
         )
     except (ModelUnavailableError, SandboxUnavailableError) as exc:
         # The approval buttons stay in the thread and decisions are re-derived
@@ -1584,8 +1695,10 @@ async def _resume_agent(
         await client.chat_postMessage(
             channel=channel_id,
             thread_ts=thread_ts,
-            text=(
-                f"{exc.detail} Once it is available again, click the "
-                "approval button again to resume."
+            text=translate(
+                user.language,
+                "{detail} Once it is available again, click the approval button "
+                "again to resume.",
+                detail=localize(exc.detail, user.language),
             ),
         )

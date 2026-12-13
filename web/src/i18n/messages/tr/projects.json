@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Proje kullanılamıyor",
+		"description": "Bu proje kaldırılmış, başka bir çalışma alanına ait ya da artık sizinle paylaşılmıyor.",
+		"returnToWorkspace": "Çalışma alanına dön"
+	},
+	"error": {
+		"title": "Proje yüklenemedi",
+		"description": "Yeniden yüklemeyi deneyin. Sorun devam ederse çalışma alanına dönün.",
+		"returnToWorkspace": "Çalışma alanına dön"
+	},
+	"panelActions": {
+		"unsavedChanges": "Kaydedilmemiş değişiklikler",
+		"discard": "Vazgeç"
+	},
+	"markdown": {
+		"imageOmitted": "[Görsel çıkarıldı]",
+		"preview": "Önizleme",
+		"edit": "Düzenle",
+		"source": "Kaynak",
+		"emptyEditable": "{label} Düzenlemek için çift tıklayın."
+	},
+	"folderDialog": {
+		"saveFailed": "Klasör kaydedilemedi.",
+		"moveTitle": "Klasörü yeniden adlandır veya taşı",
+		"createTitle": "Yeni bağlam klasörü",
+		"moveDescription": "Dosyaları ve alt klasörleri de onunla birlikte taşınır. Başka bir klasöre taşımak için / kullanın.",
+		"createDescription": "Klasörleri iç içe yerleştirmek için / kullanın, örneğin specs/backend.",
+		"pathLabel": "Klasör yolu",
+		"moveSubmit": "Klasörü taşı",
+		"createSubmit": "Klasör oluştur"
+	},
+	"list": {
+		"title": "Projeler",
+		"intro": "Projelere göre gruplanmış sohbetler, tetikleyiciler ve paylaşılan bağlam. Listenizdeki ve kenar çubuğundaki yerini değiştirmek için bir projeyi sürükleyin.",
+		"searchPlaceholder": "Proje ara…",
+		"newProject": "Yeni proje",
+		"createProject": "Proje oluştur",
+		"editProject": "Projeyi düzenle",
+		"deleteProject": "Projeyi sil",
+		"deleteFailed": "Proje silinemedi.",
+		"deleteConfirm": {
+			"title": "{name} silinsin mi?",
+			"description": "Sohbetler ve tetikleyiciler bu projeden ayrılacak. Bu işlem geri alınamaz."
+		},
+		"empty": {
+			"title": "Henüz proje yok",
+			"description": "Bir proje, ilgili sohbetleri, tetikleyicileri ve bağlam dosyalarını bir arada tutar."
+		},
+		"noMatch": "Bu aramayla eşleşen proje yok.",
+		"counts": "{conversations, plural, one {# sohbet} other {# sohbet}}",
+		"countsWithTriggers": "{conversations, plural, one {# sohbet} other {# sohbet}} / {triggers, plural, one {# tetikleyici} other {# tetikleyici}}",
+		"visibility": {
+			"personal": "Kişisel",
+			"teams": "Ekipler",
+			"workspace": "Çalışma alanı"
+		},
+		"moreOptions": "{name} için diğer seçenekler"
+	},
+	"dnd": {
+		"moveFailed": "Bu öğe taşınamadı."
+	},
+	"sidePanel": {
+		"loadFailed": "Bu proje yüklenemedi.",
+		"noFiles": "Bu projede henüz bağlam dosyası yok.",
+		"searchPlaceholder": "Dosya ara",
+		"searchLabel": "Bağlam dosyalarında ara",
+		"noMatch": "Bu aramayla eşleşen dosya yok.",
+		"contextTitle": "Bağlam",
+		"instructionsTitle": "Talimatlar",
+		"unavailable": "Kullanılamıyor",
+		"loading": "Yükleniyor",
+		"contextMeta": "{name} / {count, plural, one {# dosya} other {# dosya}}",
+		"discardConfirm": {
+			"title": "Değişiklikleriniz atılsın mı?",
+			"description": "Proje talimatlarında kaydedilmemiş değişiklikler var.",
+			"confirm": "At"
+		},
+		"openInProject": "Projede aç"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Yapılacaklar listesi",
+		"table": "Tablo"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} tamamlandı",
+		"rowCount": "{count, plural, one {# satır} other {# satır}}",
+		"loadFailed": "Bu dosya yüklenemedi.",
+		"contextFile": "Bağlam dosyası",
+		"unavailable": "Kullanılamıyor",
+		"loading": "Yükleniyor",
+		"openInProject": "Projede aç",
+		"empty": "Bu dosya boş."
+	},
+	"instructions": {
+		"saved": "Sistem istemi kaydedildi.",
+		"conflict": "Proje başka bir yerde değişti. Taslağınızı atmadan önce en son sürümü gözden geçirin.",
+		"reloadFailed": "Projenin en son sürümü yüklenemedi.",
+		"saveFailed": "Sistem istemi kaydedilemedi.",
+		"title": "Proje talimatları",
+		"description": "Her ajanın kendi talimatlarına ek olarak, bu projedeki tüm sohbetlere ve tetikleyicilere uygulanır.",
+		"changedElsewhere": "Sistem istemi başka bir yerde değişti. Taslağınız korunuyor.",
+		"discardAndReload": "Taslağı at ve yeniden yükle",
+		"empty": "Henüz talimat yok.",
+		"placeholder": "Projeyi, hedeflerini, kısıtlarını ve çalışma kurallarını açıklayın.",
+		"stats": "Markdown / {count, plural, one {# karakter} other {# karakter}} /",
+		"saveHint": "Kaydetmek için <key>⌘</key> <key>S</key> tuşlarına basın",
+		"readOnly": "Bu projeye salt okunur erişiminiz var."
+	},
+	"tabs": {
+		"explorer": "Gezgin",
+		"instructions": "Talimatlar",
+		"context": "Bağlam",
+		"unsavedChanges": "Kaydedilmemiş değişiklikler"
+	},
+	"dateEditor": {
+		"pickLabel": "{label} için tarih seçin",
+		"typeLabel": "{label} için tarih yazın",
+		"placeholder": "YYYY-AA-GG veya GG/AA/YYYY",
+		"invalid": "Bu bir tarih değil.",
+		"previousMonth": "Önceki ay",
+		"nextMonth": "Sonraki ay",
+		"today": "Bugün"
+	},
+	"columnTypes": {
+		"text": "Metin",
+		"number": "Sayı",
+		"percent": "Yüzde",
+		"date": "Tarih",
+		"checkbox": "Onay kutusu",
+		"url": "Bağlantı",
+		"relation": "İlişki",
+		"markdownRef": "Markdown referansı",
+		"todoListRef": "Yapılacaklar listesi referansı",
+		"todoItemRef": "Yapılacak öğesi referansı"
+	},
+	"tableErrors": {
+		"cellTooLong": "Bir tablo hücresi en fazla {max, number} karakter içerebilir",
+		"tooManyLinks": "Bir referans hücresi en fazla {max, number} öğeye bağlanabilir",
+		"invalidValue": "“{value}”, “{column}” sütununda geçerli değil ({type})",
+		"onlyRelationLinks": "Bir tabloya yalnızca ilişki sütunu bağlanabilir, “{column}” bağlanamaz",
+		"relationNeedsTarget": "“{column}” ilişki sütunu, bağlandığı tabloyu gerektirir",
+		"columnNameRequired": "Sütunun bir adı olmalı",
+		"columnNameTooLong": "Bir sütun adı en fazla {max, number} karakter içerebilir",
+		"columnNameTaken": "“{name}” adında bir sütun zaten var",
+		"columnNotFound": "“{column}” sütunu bulunamadı",
+		"rowNotFound": "“{row}” satırı bulunamadı",
+		"tooManyColumns": "Bir tablo en fazla {max, number} sütun içerebilir",
+		"columnIdTaken": "{id} sütun kimliği zaten kullanılıyor",
+		"cannotRetarget": "“{column}” sütunu bu tabloya bağlanamaz: “{value}” uymuyor",
+		"cannotConvert": "“{column}” sütunu {type} türüne dönüştürülemez: “{value}” uymuyor",
+		"tooManyRows": "Bir tablo en fazla {max, number} satır içerebilir"
+	},
+	"table": {
+		"editCell": "Düzenle: {column}",
+		"openLinkHint": "{url} (açmak için Cmd veya Ctrl + tıklama)",
+		"missingTable": "eksik bir tablo",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Bu satır silinsin mi?} other {# satır silinsin mi?}}",
+			"description": "Hücreleri tablodan kaldırılacak."
+		},
+		"deleteRows": "{count, plural, one {Satırı sil} other {# satırı sil}}",
+		"deleteColumnConfirm": {
+			"title": "{column} sütunu silinsin mi?",
+			"description": "{count, plural, one {Dolu # hücre kaldırılacak.} other {Dolu # hücre kaldırılacak.}}"
+		},
+		"deleteColumn": "Sütunu sil",
+		"sortAscending": "Artan sırala",
+		"sortDescending": "Azalan sırala",
+		"clearSort": "Sıralamayı temizle",
+		"editFilter": "Filtreyi düzenle",
+		"filter": "Filtrele",
+		"clearFilter": "Filtreyi temizle",
+		"insertColumnLeft": "Sola sütun ekle",
+		"insertColumnRight": "Sağa sütun ekle",
+		"moveLeft": "Sola taşı",
+		"moveRight": "Sağa taşı",
+		"type": "Tür",
+		"relationToTable": "Bir tabloyla ilişki",
+		"thisTable": "{path} (bu tablo)",
+		"noTables": "Bu projede henüz tablo yok",
+		"deleteAboveConfirm": "{count, plural, one {Üstteki satır silinsin mi?} other {Üstteki # satır silinsin mi?}}",
+		"deleteBelowConfirm": "{count, plural, one {Alttaki satır silinsin mi?} other {Alttaki # satır silinsin mi?}}",
+		"insertRowAbove": "Üste satır ekle",
+		"insertRowBelow": "Alta satır ekle",
+		"moveUp": "Yukarı taşı",
+		"moveDown": "Aşağı taşı",
+		"deleteRowsAbove": "{count, plural, one {Üstteki satırı sil} other {Üstteki # satırı sil}}",
+		"deleteRowsBelow": "{count, plural, one {Alttaki satırı sil} other {Alttaki # satırı sil}}",
+		"empty": {
+			"title": "Henüz sütun yok",
+			"description": "Bir sütun ekleyin, bir elektronik tablodan hücre yapıştırın ya da ajanın bu tabloyu proje araçlarıyla doldurmasına izin verin."
+		},
+		"addColumn": "Sütun ekle",
+		"gridLabel": "Tablo",
+		"uncheckAllRows": "Tüm satırların işaretini kaldır",
+		"checkAllRows": "Tüm satırları işaretle",
+		"columnName": "Sütun adı",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} ({target} ile ilişki)",
+		"relationColumnNoTarget": "{column} (ilişki: tablosunu sütun menüsünden seçin)",
+		"filtered": "Filtrelendi",
+		"sortedAscendingLabel": "{column} sütununa göre artan sıralandı, azalan sırala",
+		"sortedDescendingLabel": "{column} sütununa göre azalan sıralandı, sıralamayı temizle",
+		"sortedAscendingHint": "Artan sıralandı. Azalan sıralamak için tıklayın",
+		"sortedDescendingHint": "Azalan sıralandı. Temizlemek için tıklayın",
+		"columnActions": "{column} sütunu işlemleri",
+		"clearFilters": "Filtreleri temizle",
+		"filterColumn": "Filtrele: {column}",
+		"checked": "İşaretli",
+		"unchecked": "İşaretsiz",
+		"checkRow": "{row}. satırı işaretle",
+		"selectRow": "{row}. satırı seç",
+		"rowActions": "{row}. satır işlemleri",
+		"newRow": "Yeni satır",
+		"noRows": "Henüz satır yok.",
+		"noMatch": "Bu filtrelerle eşleşen satır yok.",
+		"checkedRows": "İşaretli satırlar",
+		"rowsChecked": "{count, plural, one {# satır işaretli} other {# satır işaretli}}",
+		"uncheck": "İşareti kaldır"
+	},
+	"relations": {
+		"searchMarkdown": "Markdown dosyalarında ara",
+		"searchTodoLists": "Yapılacaklar listelerinde ara",
+		"searchTodoItems": "Yapılacak öğelerinde ara",
+		"searchAll": "Dosyalarda, yapılacaklarda ve satırlarda ara",
+		"searchRowsOf": "{table} satırlarında ara",
+		"searchRows": "Satırlarda ara",
+		"loading": "Yükleniyor",
+		"missing": "Bu öğe artık mevcut değil",
+		"remove": "Kaldır: {label}",
+		"removeLink": "Bağlantıyı kaldır",
+		"linkTo": "Bağla: {column}",
+		"searchFailed": "Arama başarısız oldu.",
+		"searching": "Aranıyor",
+		"noMatch": "Eşleşen bir şey yok."
+	},
+	"todos": {
+		"comment": "Yorum",
+		"commentPlaceholder": "Yorum ekleyin (kaydetmek için Enter, atlamak için Esc)",
+		"reorderHint": "Yeniden sıralamak için sürükleyin. Bu tutamaçtan Yukarı veya Aşağı ok tuşlarını kullanın.",
+		"reorder": "Yeniden sırala: {text}",
+		"complete": "Tamamla: {text}",
+		"reopenItem": "Yeniden aç: {text}",
+		"todoText": "Yapılacak metni",
+		"edit": "Düzenle",
+		"abandoned": "Bırakıldı",
+		"editComment": "Yorumu düzenle",
+		"commentOn": "Yorum yap: {text}",
+		"addComment": "Yorum ekle",
+		"abandonItem": "Bırak: {text}",
+		"reopen": "Yeniden aç",
+		"abandonHint": "Bırak: not alındı, ancak yapılmayacak",
+		"deleteItem": "Sil: {text}",
+		"abandonedAt": "{date} tarihinde bırakıldı",
+		"doneAt": "{date} tarihinde tamamlandı",
+		"progress": "{done}/{total} tamamlandı",
+		"progressWithAbandoned": "{done}/{total} tamamlandı / {abandoned} bırakıldı",
+		"newTodo": "Yeni yapılacak",
+		"newTodoPlaceholder": "Bir yapılacak ekleyin ve Enter’a basın",
+		"addTodo": "Yapılacak ekle",
+		"nothingLeft": "Yapılacak bir şey kalmadı.",
+		"closedSection": "Tamamlananlar ve bırakılanlar",
+		"empty": {
+			"title": "Henüz yapılacak yok",
+			"description": "Buraya öğe ekleyin ya da ajanın bu listeyi proje araçlarıyla doldurmasına izin verin."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "{name} için diğer seçenekler",
+			"newFile": "Yeni dosya",
+			"newTodoList": "Yeni yapılacaklar listesi",
+			"newTable": "Yeni tablo",
+			"newSubfolder": "Yeni alt klasör",
+			"renameOrMove": "Yeniden adlandır veya taşı",
+			"changeColor": "Rengi değiştir",
+			"deleteFolder": "Klasörü sil",
+			"label": "Bağlam dosyaları"
+		},
+		"kindFilters": {
+			"all": "Tüm dosyalar",
+			"markdown": "Markdown dosyaları",
+			"todo": "Yapılacaklar listeleri",
+			"table": "Tablolar"
+		},
+		"loadFailed": "Bağlam dosyası yüklenemedi.",
+		"discardConfirm": {
+			"title": "Bağlam dosyasındaki değişiklikler atılsın mı?",
+			"description": "Bu bağlam dosyasında kaydedilmemiş değişiklikleriniz kaybolacak.",
+			"confirm": "Değişiklikleri at",
+			"cancel": "Düzenlemeye devam et"
+		},
+		"saved": "Bağlam dosyası kaydedildi.",
+		"created": "Bağlam dosyası oluşturuldu.",
+		"saveConflict": "Bu dosya başka bir yerde değişti. Ne yapacağınızı seçene kadar taslağınız korunuyor.",
+		"reloadFailed": "Bağlam dosyasının en son sürümü yüklenemedi.",
+		"saveFailed": "Bağlam dosyası kaydedilemedi.",
+		"deleteFileConfirm": {
+			"title": "{path} silinsin mi?",
+			"description": "Bu bağlam dosyası kalıcı olarak kaldırılacak."
+		},
+		"deleteFile": "Dosyayı sil",
+		"deleted": "Bağlam dosyası silindi.",
+		"deleteConflict": "Bu dosya başka bir yerde değişti. Silmeden önce en son sürümü gözden geçirin.",
+		"deleteFailed": "Bağlam dosyası silinemedi.",
+		"todoErrors": {
+			"add": "Yapılacak eklenemedi.",
+			"update": "Yapılacak güncellenemedi.",
+			"comment": "Yorum kaydedilemedi.",
+			"move": "Yapılacak taşınamadı.",
+			"delete": "Yapılacak silinemedi."
+		},
+		"tableUpdateFailed": "Tablo güncellenemedi.",
+		"deleteFolderConfirm": {
+			"title": "{name} silinsin mi?",
+			"filesAndFolders": "Bu işlem içindeki {files, plural, one {# dosyayı} other {# dosyayı}} ve {folders, plural, one {# alt klasörü} other {# alt klasörü}} kalıcı olarak siler. Geri alınamaz.",
+			"files": "Bu işlem içindeki {files, plural, one {# dosyayı} other {# dosyayı}} kalıcı olarak siler. Geri alınamaz.",
+			"folders": "Bu işlem içindeki {folders, plural, one {# alt klasörü} other {# alt klasörü}} kalıcı olarak siler. Geri alınamaz.",
+			"empty": "Bu boş klasör kaldırılacak."
+		},
+		"folderDeleted": "{name} silindi.",
+		"folderDeleteFailed": "Klasör silinemedi.",
+		"saveBeforeMove": "Bu dosyayı taşımadan önce değişikliklerinizi kaydedin veya atın.",
+		"fileMoveFailed": "Dosya taşınamadı.",
+		"folderMoveFailed": "Klasör taşınamadı.",
+		"refreshFailed": "Proje bağlamı yenilenemedi.",
+		"collapseAllFolders": "Tüm klasörleri daralt",
+		"expandAllFolders": "Tüm klasörleri genişlet",
+		"collapseAll": "Tümünü daralt",
+		"expandAll": "Tümünü genişlet",
+		"refresh": "Bağlamı yenile",
+		"newItem": "Yeni bağlam öğesi",
+		"newFolder": "Yeni klasör",
+		"files": "Dosyalar",
+		"searchPlaceholder": "Dosya ara",
+		"searchLabel": "Bağlam dosyalarında ara",
+		"clearSearch": "Aramayı temizle",
+		"filterByType": "Türe göre filtrele: {kind}",
+		"showing": "{kind, select, markdown {Markdown dosyaları gösteriliyor} todo {Yapılacaklar listeleri gösteriliyor} table {Tablolar gösteriliyor} other {Tüm dosyalar gösteriliyor}}",
+		"show": "Göster",
+		"noFiles": "Bağlam dosyası yok",
+		"noMatch": "Eşleşen dosya yok",
+		"clearFilters": "Filtreleri temizle",
+		"folderColorFailed": "Klasör rengi kaydedilemedi.",
+		"rowCount": "{count, plural, one {# satır} other {# satır}}",
+		"columnCount": "{count, plural, one {# sütun} other {# sütun}}",
+		"revision": "revizyon {revision}",
+		"resize": "Bağlam dosyalarını yeniden boyutlandır",
+		"remoteChanged": "Bu dosya başka bir yerde değişti. Taslağınız korunuyor.",
+		"remoteDeleted": "Bu dosya başka bir yerde silindi. Taslağınız korunuyor.",
+		"discardAndReload": "Taslağı at ve yeniden yükle",
+		"discardDraft": "Taslağı at",
+		"keepAsNew": "Yeni dosya olarak sakla",
+		"pathLabel": "Bağlam dosyası yolu",
+		"pathPlaceholder": "klasör/bağlam.md",
+		"emptyFile": "Bu dosya boş.",
+		"contentLabel": "Bağlam dosyası içeriği",
+		"contentPlaceholder": "# Proje bağlamı",
+		"emptyTitle": "Henüz bağlam yok",
+		"selectTitle": "Bir bağlam dosyası seçin",
+		"emptyDescription": "Markdown dosyaları, yapılacaklar listeleri ve tablolar ajana kalıcı proje bilgisi sağlar.",
+		"drawerDescription": "Ajanla paylaşılan Markdown dosyaları, yapılacaklar listeleri ve tablolar.",
+		"contextFile": "Bağlam dosyası"
+	},
+	"detail": {
+		"untitledConversation": "Adsız sohbet",
+		"identity": {
+			"nameSaveFailed": "Proje adı kaydedilemedi.",
+			"iconSaveFailed": "Proje simgesi kaydedilemedi.",
+			"changeEmoji": "Proje emojisini değiştir",
+			"useFolderIcon": "Klasör simgesini kullan",
+			"name": "Proje adı",
+			"saving": "Proje kimliği kaydediliyor"
+		},
+		"description": {
+			"saveFailed": "Proje açıklaması kaydedilemedi.",
+			"fallback": "Bu projenin en üst düzeyindeki klasörler, sohbetler ve tetikleyiciler",
+			"label": "Proje açıklaması",
+			"placeholder": "Proje açıklaması ekleyin",
+			"saving": "Proje açıklaması kaydediliyor"
+		},
+		"view": {
+			"directory": "Dizin görünümü",
+			"split": "Bölünmüş ağaç görünümü"
+		},
+		"moreOptions": "{name} için diğer seçenekler",
+		"menu": {
+			"newFolder": "Yeni klasör",
+			"renameOrMove": "Yeniden adlandır veya taşı",
+			"changeColor": "Rengi değiştir",
+			"emptyFolder": "Klasörü boşalt",
+			"deleteFolder": "Klasörü sil",
+			"markRead": "Okundu olarak işaretle",
+			"markUnread": "Okunmadı olarak işaretle",
+			"markComplete": "Tamamlandı olarak işaretle",
+			"reopen": "Yeniden aç",
+			"moveConversation": "Sohbeti taşı veya ayır",
+			"rename": "Yeniden adlandır",
+			"deleteConversation": "Sohbeti sil",
+			"moveTrigger": "Tetikleyiciyi taşı veya ayır"
+		},
+		"select": "Seç: {title}",
+		"triggerActive": "Etkin",
+		"triggerPaused": "Duraklatıldı",
+		"collapse": "Daralt: {name}",
+		"expand": "Genişlet: {name}",
+		"treeLabel": "Proje içeriği",
+		"noAgent": "Önce bir ajan oluşturun veya bir ajana erişim isteyin.",
+		"deleteFolderConfirm": {
+			"title": "{name} silinsin mi?",
+			"description": "Sohbetleri, tetikleyicileri ve alt klasörleri bir üst düzeye taşınacak."
+		},
+		"folderDeleteFailed": "Klasör silinemedi.",
+		"counts": {
+			"conversations": "{count, plural, one {# sohbet} other {# sohbet}}",
+			"triggers": "{count, plural, one {# tetikleyici} other {# tetikleyici}}",
+			"folders": "{count, plural, one {# klasör} other {# klasör}}"
+		},
+		"alreadyEmpty": "{name} zaten boş.",
+		"emptyFolderConfirm": {
+			"title": "{name} boşaltılsın mı?",
+			"description": "Bu işlem, alt klasörlerdeki her şey dahil, içindeki öğeleri kalıcı olarak siler: {summary}. Klasörün kendisi kalır. Geri alınamaz."
+		},
+		"folderEmptied": "{name} boşaltıldı.",
+		"folderEmptyFailed": "Klasör boşaltılamadı.",
+		"deleteProjectConfirm": {
+			"title": "{name} silinsin mi?",
+			"description": "Sohbetler ve tetikleyiciler bu projeden ayrılacak. Bu işlem geri alınamaz."
+		},
+		"deleteProject": "Projeyi sil",
+		"projectDeleteFailed": "Proje silinemedi.",
+		"conversationUpdateFailed": "Sohbet güncellenemedi.",
+		"unknownAgent": "Bilinmeyen ajan",
+		"completed": "Tamamlandı",
+		"folderColorFailed": "Klasör rengi kaydedilemedi.",
+		"bulkOptions": "Toplu seçenekler",
+		"bulkOptionsLabel": "{count, plural, one {Seçili # sohbet için toplu seçenekler} other {Seçili # sohbet için toplu seçenekler}}",
+		"empty": {
+			"searchTitle": "Proje kaynağı bulunamadı",
+			"folderTitle": "Bu klasör boş",
+			"projectTitle": "Bu projede henüz bir şey yok",
+			"searchDescription": "Başka bir klasör, sohbet veya tetikleyici adı deneyin.",
+			"description": "Proje çalışmasını düzenlemek için bir sohbet başlatın veya bir klasör oluşturun."
+		},
+		"newConversation": "Yeni sohbet",
+		"sections": {
+			"folders": "Klasörler",
+			"conversations": "Sohbetler",
+			"triggers": "Tetikleyiciler"
+		},
+		"accessLost": {
+			"title": "Proje erişimi değişti",
+			"description": "Bu proje kaldırıldı veya artık geçerli çalışma alanında kullanılamıyor.",
+			"returnToWorkspace": "Çalışma alanına dön"
+		},
+		"breadcrumb": {
+			"workspace": "çalışma alanı",
+			"projects": "projeler"
+		},
+		"readOnly": "Bu projeyi görüntüleyebilirsiniz, ancak değiştiremezsiniz.",
+		"newShort": "Yeni",
+		"tree": {
+			"title": "Proje ağacı",
+			"description": "Bu projenin klasörlerine ve sohbetlerine göz atın.",
+			"open": "Proje ağacını aç"
+		},
+		"backTo": "{name} sayfasına dön",
+		"searchResults": "Arama sonuçları",
+		"allContent": "Tüm içerik",
+		"resultsFor": "“{query}” için {count, plural, one {# sonuç} other {# sonuç}}",
+		"inPath": "Konum: {path}",
+		"searchPlaceholder": "Bu projede ara",
+		"searchLabel": "Klasörlerde, sohbetlerde ve tetikleyicilerde ara",
+		"deleteConversationsConfirm": {
+			"one": "Bu sohbet silinsin mi?",
+			"selected": "Seçili sohbetler silinsin mi?",
+			"description": "Mesajlar ve çalıştırma geçmişi kalıcı olarak kaldırılacak. Bu işlem geri alınamaz."
+		},
+		"deleteFailed": "Silme başarısız oldu."
+	}
+}

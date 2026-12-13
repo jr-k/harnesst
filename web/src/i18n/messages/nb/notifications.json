@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Denne varslingslenken er ufullstendig.",
+		"noWorkspaceAccess": "Du har ikke lenger tilgang til dette arbeidsområdet.",
+		"switchFailed": "Kunne ikke bytte til varslingens arbeidsområde.",
+		"errorTitle": "Kunne ikke åpne samtalen",
+		"opening": "Åpner samtalen …"
+	}
+}

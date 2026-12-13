@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Bu bildirim bağlantısı eksik.",
+		"noWorkspaceAccess": "Artık bu çalışma alanına erişiminiz yok.",
+		"switchFailed": "Bildirimin ait olduğu çalışma alanına geçilemedi.",
+		"errorTitle": "Sohbet açılamadı",
+		"opening": "Sohbet açılıyor…"
+	}
+}

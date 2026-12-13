@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	CircleCheck,
@@ -73,6 +74,9 @@ export default function TriggerCard({
 	selectionMode,
 	onToggleSelection,
 }: TriggerCardProps) {
+	const t = useTranslations("triggers.card");
+	const tt = useTranslations("triggers");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const updateTrigger = useTriggersStore((state) => state.updateTrigger);
 	const runTrigger = useRunTrigger();
@@ -83,14 +87,12 @@ export default function TriggerCard({
 	const frequency =
 		trigger.triggerType === "schedule"
 			? describeSchedule(parseCronExpression(trigger.cronExpression))
-			: "Webhook";
+			: tt("tabs.webhook");
 
 	const handleRunNow = () => {
 		runTrigger(trigger).catch((error: unknown) => {
 			console.error("Error running trigger:", error);
-			toast.error(
-				getApiErrorMessage(error, "Failed to run the trigger. Please try again."),
-			);
+			toast.error(getApiErrorMessage(error, tt("errors.runRetry")));
 		});
 	};
 
@@ -98,7 +100,7 @@ export default function TriggerCard({
 		updateTrigger(trigger.id, { isActive: !trigger.isActive }).catch(
 			(error: unknown) => {
 				console.error("Error updating trigger:", error);
-				toast.error("Failed to update trigger. Please try again.");
+				toast.error(tt("errors.updateRetry"));
 			},
 		);
 	};
@@ -135,7 +137,7 @@ export default function TriggerCard({
 					selected={selected}
 					selectionMode={selectionMode}
 					disabled={!trigger.canManage}
-					label={`Select ${trigger.name}`}
+					label={tt("selectTrigger", { name: trigger.name })}
 					onToggle={onToggleSelection}
 					className="size-[18px]"
 				>
@@ -166,29 +168,31 @@ export default function TriggerCard({
 										className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta opacity-100 transition-all hover:bg-hover hover:text-ink md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:bg-hover data-[state=open]:opacity-100 dark:hover:bg-white/10 dark:hover:text-panel-button"
 									>
 										<MoreVertical className="size-[15px]" />
-										<span className="sr-only">Trigger options</span>
+										<span className="sr-only">{t("options")}</span>
 									</button>
 								}
 								items={[
 							{
-								label: "Run now",
+								label: tt("actions.runNow"),
 								icon: <Play />,
 								onClick: handleRunNow,
 							},
 							{
-								label: trigger.isActive ? "Pause" : "Resume",
+								label: trigger.isActive
+									? tt("actions.pause")
+									: tt("actions.resume"),
 								icon: trigger.isActive ? <Pause /> : <Play />,
 								onClick: handleToggleActive,
 							},
 							{
-								label: "Edit",
+								label: tc("edit"),
 								icon: <Pencil />,
 								href: `/triggers/${trigger.id}?edit=1`,
 							},
 							...(canCreate
 								? [
 										{
-											label: "Duplicate",
+											label: tt("actions.duplicate"),
 											icon: <Copy />,
 											onClick: () => {
 												onDuplicate(trigger);
@@ -198,7 +202,7 @@ export default function TriggerCard({
 								: []),
 							{ separator: true as const },
 							{
-								label: "Delete",
+								label: tc("delete"),
 								icon: <Trash2 />,
 								destructive: true,
 								onClick: () => {
@@ -230,7 +234,7 @@ export default function TriggerCard({
 						className="size-5! text-[11px]!"
 					/>
 					<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-semibold text-subtle dark:text-white/80">
-						{agent?.name ?? "Unknown agent"}
+						{agent?.name ?? tt("unknownAgent")}
 					</span>
 				</div>
 				<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
@@ -244,21 +248,21 @@ export default function TriggerCard({
 					</span>
 				</div>
 				{trigger.runOnce && (
-					<BadgeHint hint="This trigger pauses itself as soon as it fires.">
+					<BadgeHint hint={t("runOnceHint")}>
 						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
 							<Repeat1 className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
 							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
-								Run once
+								{tt("options.runOnce")}
 							</span>
 						</div>
 					</BadgeHint>
 				)}
 				{trigger.autoComplete && (
-					<BadgeHint hint="Each run's conversation is marked as completed once it succeeds.">
+					<BadgeHint hint={t("autoCompleteHint")}>
 						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
 							<CircleCheck className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />
 							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:text-white/80">
-								Completes automatically
+								{t("autoComplete")}
 							</span>
 						</div>
 					</BadgeHint>
@@ -267,14 +271,16 @@ export default function TriggerCard({
 					<BadgeHint
 						hint={
 							trigger.modelId
-								? `The model used by this trigger (${trigger.modelDisplayName ?? trigger.modelId}) is no longer available, so it cannot run.`
-								: "No model is available in this workspace, so this trigger cannot run."
+								? t("modelUnavailableHint", {
+										model: trigger.modelDisplayName ?? trigger.modelId,
+									})
+								: t("noModelHint")
 						}
 					>
 						<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-[#F0E4D3] bg-[#FDF6EC] px-3 dark:border-amber-400/20 dark:bg-amber-950/30">
 							<TriangleAlert className="size-[13px] shrink-0 text-[#B4643C] dark:text-amber-400" />
 							<span className="truncate font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-[#B4643C] dark:text-amber-400">
-								Model unavailable
+								{tt("modelUnavailable")}
 							</span>
 						</div>
 					</BadgeHint>

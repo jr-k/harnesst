@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Sohbetler",
+		"agents": "Ajanlar",
+		"triggers": "Tetikleyiciler",
+		"mcpServers": "MCP sunucuları",
+		"skills": "Beceriler",
+		"usage": "Kullanım",
+		"users": "Kullanıcılar"
+	},
+	"pageTitles": {
+		"newAgent": "Yeni ajan",
+		"agentThreads": "Ajan sohbetleri",
+		"agent": "Ajan",
+		"agents": "Ajanlar",
+		"newTrigger": "Yeni tetikleyici",
+		"triggers": "Tetikleyiciler",
+		"addMcpServer": "MCP sunucusu ekle",
+		"mcpServers": "MCP sunucuları",
+		"skills": "Beceriler",
+		"usage": "Kullanım",
+		"users": "Kullanıcılar",
+		"projects": "Projeler",
+		"notifications": "Bildirimler",
+		"settings": "Ayarlar"
+	},
+	"account": {
+		"home": "Ana sayfa",
+		"user": "Kullanıcı",
+		"profile": "Profil",
+		"about": "Hakkında",
+		"logOut": "Oturumu kapat",
+		"workspace": "Çalışma alanı"
+	},
+	"theme": {
+		"label": "Tema",
+		"light": "Açık",
+		"system": "Sistem",
+		"dark": "Koyu"
+	},
+	"rail": {
+		"main": "Ana menü",
+		"conversations": "Sohbetler",
+		"hideConversations": "Sohbetleri gizle",
+		"noAgentTitle": "Henüz sohbet edilecek bir ajan yok",
+		"noAgentCreate": "Sohbet başlatmak için bir ajan oluşturun.",
+		"noAgentAsk": "Bir çalışma alanı düzenleyicisinden ajan oluşturmasını isteyin.",
+		"createAgent": "Ajan oluştur"
+	},
+	"titleBar": {
+		"forward": "İleri",
+		"hideConversations": "Sohbetleri gizle",
+		"showConversations": "Sohbetleri göster"
+	},
+	"supervision": {
+		"fallbackIdentity": "bu kullanıcı",
+		"message": "Denetlenen: {identity}<muted> (bu kullanıcının izinleriyle)</muted>",
+		"exitError": "Denetimden çıkılamadı.",
+		"exiting": "Çıkılıyor…",
+		"exit": "Denetimden çık"
+	},
+	"subpage": {
+		"unsaved": "Kaydedilmedi",
+		"readOnly": "Salt okunur"
+	},
+	"workspacePage": {
+		"workspaceFallback": "çalışma alanı"
+	},
+	"noWorkspace": {
+		"openError": "Çalışma alanı açılamadı. Lütfen tekrar deneyin.",
+		"chooseTitle": "Bir çalışma alanı seçin",
+		"createTitle": "Bir çalışma alanı oluşturun",
+		"chooseDescription": "Açmak istediğiniz çalışma alanını seçin.",
+		"createDescription": "Henüz hiçbir çalışma alanının üyesi değilsiniz. Ajan, kişi ve entegrasyon eklemeye başlamak için bir tane oluşturun.",
+		"signOut": "Oturumu kapat",
+		"createWorkspace": "Çalışma alanı oluştur"
+	},
+	"thread": {
+		"untitled": "Adsız sohbet",
+		"updateError": "Sohbet güncellenemedi.",
+		"markRead": "Okundu olarak işaretle",
+		"markUnread": "Okunmadı olarak işaretle",
+		"markComplete": "Tamamlandı olarak işaretle",
+		"reopen": "Yeniden aç",
+		"move": "Sohbeti taşı",
+		"delete": "Sohbeti sil",
+		"running": "Çalışıyor",
+		"completed": "Tamamlandı",
+		"open": "Açık"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Maliyet kullanılamıyor",
+			"unavailableDescription": "Bu çağrılar için token kullanımı veya katalog fiyatı saklanmadı. Uyumlu modellere yapılan yeni çağrılar kullanımı otomatik olarak içerecek.",
+			"input": "Girdi",
+			"cachedInput": "Önbellekten girdi",
+			"cacheWrite": "Önbelleğe yazma",
+			"output": "Çıktı",
+			"tokens": "Token",
+			"cost": "Maliyet",
+			"total": "Toplam",
+			"partial": "{total, plural, one {# çağrıdan} other {# çağrıdan}} {unpriced} tanesinin fiyatı veya kullanım bilgisi yok; bu ara toplam yalnızca fiyatlandırılmış çağrıları kapsar.",
+			"unavailableLabel": "Kullanılamıyor",
+			"noCalls": "Henüz kaydedilmiş model çağrısı yok.",
+			"estimated": "API fiyatlarıyla tahmin edilmiştir. Bu çağrılar {name} aboneliğinizin kapsamındadır."
+		},
+		"quota": {
+			"unavailableTitle": "Kota kullanılamıyor",
+			"unavailableDescription": "{name}, aboneliğinizin kullanımını bildirmedi. Biraz sonra tekrar deneyin.",
+			"plan": "{plan} planı",
+			"subscription": "Abonelik",
+			"noLimit": "Bu plan için bildirilen bir kullanım sınırı yok.",
+			"limitReached": "Kullanım sınırına ulaşıldı. {name}, sınır sıfırlanana kadar yeni istekleri reddediyor.",
+			"resetsNow": "Şimdi sıfırlanıyor",
+			"resetsInMinutes": "{minutes} dk sonra sıfırlanır",
+			"resetsInHours": "{hours} sa {minutes} dk sonra sıfırlanır",
+			"resetsAt": "Sıfırlanma: {date}"
+		},
+		"usage": {
+			"viewLabel": "Kullanım görünümü",
+			"cost": "Maliyet",
+			"quota": "Kota",
+			"modelAria": "Model {name}",
+			"quotaAria": "{window}: {percent} kullanıldı",
+			"costAria": "maliyet {cost}",
+			"modelHint": "Bu sohbette kullanılan model",
+			"mobileTitleWithQuota": "Model, maliyet ve kota",
+			"mobileTitle": "Model ve maliyet"
+		},
+		"project": {
+			"ariaLabel": "Proje {label}",
+			"openPage": "Proje sayfasını aç",
+			"openContext": "Bağlamı aç",
+			"openInstructions": "Talimatları aç",
+			"openAria": "{label} projesini aç",
+			"open": "Projeyi aç"
+		},
+		"actions": {
+			"move": "Taşı",
+			"moveToAnother": "Başka bir projeye taşı",
+			"moveToProject": "Projeye taşı",
+			"moveHintAnother": "Bu sohbeti başka bir projeye yerleştirin",
+			"moveHint": "Bu sohbeti bir projeye yerleştirin",
+			"renameHint": "Bu sohbete yeni bir başlık verin",
+			"renameAria": "Sohbeti yeniden adlandır",
+			"deleteHint": "Bu sohbeti ve geçmişini silin"
+		},
+		"mobile": {
+			"title": "Başlık",
+			"project": "Proje",
+			"noProject": "Proje yok",
+			"move": "Taşı",
+			"openOptions": "Sohbet seçeneklerini aç",
+			"optionsTitle": "Sohbet seçenekleri",
+			"optionsDescription": "Bu sohbeti ve paylaşım ayarlarını yönetin.",
+			"notifications": "Bildirimler"
+		},
+		"memory": {
+			"enabledAria": "Bu sohbet için bellek açık",
+			"disabledAria": "Bu sohbet için bellek kapalı",
+			"on": "Bellek açık",
+			"off": "Bellek kapalı",
+			"onHint": "Ajan bu sohbette bellekteki bilgileri hatırlayabilir ve belleğe kaydedebilir",
+			"offHint": "Ajan burada bellekteki bilgileri hatırlamaz ve belleğe kaydetmez",
+			"settings": "Bellek ayarları",
+			"settingsHint": "Ajanın neleri hatırladığını inceleyin ve yönetin",
+			"settingsAria": "Bellek ayarlarını aç"
+		},
+		"notifications": {
+			"off": "Bu sohbet için bildirimler kapalı",
+			"blocked": "Bu sohbet için bildirimler açık, ancak bu tarayıcı bildirimleri engelliyor",
+			"browserOff": "Bu sohbet için bildirimler açık, ancak bu tarayıcıda kapalı",
+			"notConfigured": "Bu sohbet için bildirimler açık, ancak bu sunucuda anlık bildirimler yapılandırılmamış",
+			"on": "Bu sohbet için bildirimler açık",
+			"switchAria": "Bu sohbetin bildirimleri",
+			"toggleOn": "Bildirimler açık",
+			"toggleOff": "Bildirimler kapalı",
+			"settings": "Bildirim ayarları",
+			"settingsHint": "Yeni sohbetler için varsayılan"
+		},
+		"agentHint": "Ajan ayarlarını aç",
+		"noAccess": "Erişim yok",
+		"startedByTrigger": "{agent} / Bir tetikleyici tarafından başlatıldı"
+	},
+	"tabs": {
+		"closeCompleted": "Tamamlanan sekmeleri kapat",
+		"closeAll": "Tüm sekmeleri kapat",
+		"closeTab": "Sekmeyi kapat",
+		"closeOthers": "Diğer sekmeleri kapat",
+		"closeLeft": "Soldaki sekmeleri kapat",
+		"closeRight": "Sağdaki sekmeleri kapat",
+		"unread": "Okunmamış",
+		"sheetTitle": "Açık sekmeler",
+		"conversationCount": "{count, plural, one {# sohbet} other {# sohbet}}",
+		"closeCompletedShort": "Tamamlananları kapat",
+		"closeCompletedCount": "Tamamlananları kapat ({count})",
+		"closeOthersShort": "Diğerlerini kapat",
+		"closeAllShort": "Tümünü kapat",
+		"closeNamed": "Kapat: {title}",
+		"showAll": "{count, plural, one {# açık sekmeyi göster} other {# açık sekmenin tümünü göster}}",
+		"openConversations": "Açık sohbetler",
+		"newConversation": "Yeni sohbet",
+		"options": "Sekme seçenekleri"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Sohbet filtresi",
+			"sourceName": "Sohbet kaynağı filtresi",
+			"projectName": "Sohbet projesi filtresi",
+			"completion": {
+				"mixed": {
+					"label": "Karışık",
+					"description": "Açık ve tamamlanmış sohbetler gösteriliyor"
+				},
+				"uncompleted": {
+					"label": "Tamamlanmamış",
+					"description": "Yalnızca açık sohbetler gösteriliyor"
+				},
+				"completed": {
+					"label": "Tamamlanmış",
+					"description": "Yalnızca tamamlanmış sohbetler gösteriliyor"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Tüm sohbetler",
+					"description": "Sohbetler ve tetikleyici çalıştırmaları gösteriliyor"
+				},
+				"conversations": {
+					"label": "Sohbetler",
+					"description": "Yalnızca sohbetler gösteriliyor"
+				},
+				"triggers": {
+					"label": "Tetikleyici çalıştırmaları",
+					"description": "Yalnızca tetikleyici çalıştırmaları gösteriliyor"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Tüm sohbetler",
+					"description": "Projesi olan ve olmayan sohbetler gösteriliyor"
+				},
+				"inProject": {
+					"label": "Bir projede",
+					"description": "Yalnızca bir projeye ait sohbetler gösteriliyor"
+				},
+				"noProject": {
+					"label": "Proje yok",
+					"description": "Yalnızca projesi olmayan sohbetler gösteriliyor"
+				}
+			}
+		},
+		"now": "şimdi",
+		"today": "Bugün",
+		"yesterday": "Dün",
+		"lastWeek": "Son 7 gün",
+		"earlier": "Daha önce",
+		"showMore": "Daha fazla göster",
+		"showMoreCount": "{count} tane daha göster",
+		"searchAria": "Sohbetlerde ara",
+		"clearSearch": "Aramayı temizle",
+		"newConversation": "Yeni sohbet",
+		"bulkOptions": "Toplu seçenekler",
+		"bulkOptionsAria": "{count, plural, one {Seçili # sohbet için toplu seçenekler} other {Seçili # sohbet için toplu seçenekler}}",
+		"deleteSelected": "{count, plural, one {Seçili # sohbeti sil} other {Seçili # sohbeti sil}}",
+		"viewLabel": "Kenar çubuğu görünümü",
+		"threads": "Sohbetler",
+		"projects": "Projeler",
+		"unreadCount": "{count} okunmamış",
+		"recentThreads": "Son sohbetler",
+		"viewAll": "Tüm sohbetleri gör",
+		"archivedAgent": "Arşivlenmiş ajan",
+		"lastRunFailed": "Son çalıştırma başarısız oldu",
+		"slackThread": "Slack’te başlatılan sohbet",
+		"conversationCompleted": "Sohbet tamamlandı",
+		"conversationOpen": "Sohbet açık",
+		"select": "Seç: {title}",
+		"startedByTrigger": "Bir tetikleyici tarafından başlatıldı",
+		"moreOptions": "Diğer seçenekler",
+		"noMatch": "Bu aramayla eşleşen sohbet yok.",
+		"bulkDelete": {
+			"title": "Seçili sohbetler silinsin mi?",
+			"description": "Mesajları ve çalıştırma geçmişleri kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
+			"agentNote": "Ajan: {name}",
+			"failed": "Silme başarısız oldu."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Kişisel görünürlük",
+			"workspace": "Çalışma alanı görünürlüğü",
+			"teams": "Ekip görünürlüğü",
+			"teamsNamed": "Ekip görünürlüğü: {teams}"
+		},
+		"deleteProject": {
+			"title": "{name} silinsin mi?",
+			"description": "Sohbetler ve tetikleyiciler bu projeden ayrılacak. Bu işlem geri alınamaz.",
+			"confirm": "Projeyi sil",
+			"error": "Proje silinemedi."
+		},
+		"deleteFolder": {
+			"title": "{name} silinsin mi?",
+			"description": "İçindeki sohbetler, tetikleyiciler ve alt klasörler bir üst düzeye taşınacak.",
+			"confirm": "Klasörü sil",
+			"error": "Klasör silinemedi."
+		},
+		"deleteThread": {
+			"title": "Bu sohbet silinsin mi?",
+			"description": "Mesajlar ve çalıştırma geçmişi kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
+			"error": "Sohbet silinemedi."
+		},
+		"empty": "Henüz proje yok",
+		"createProject": "Proje oluştur",
+		"newProject": "Yeni proje",
+		"collapse": "Daralt: {name}",
+		"expand": "Genişlet: {name}",
+		"moreOptions": "{name} için diğer seçenekler",
+		"newConversation": "Yeni sohbet",
+		"newFolder": "Yeni klasör",
+		"editProject": "Projeyi düzenle",
+		"renameOrMove": "Yeniden adlandır veya taşı",
+		"changeColor": "Rengi değiştir",
+		"folderColorError": "Klasör rengi kaydedilemedi.",
+		"moveTrigger": "Tetikleyiciyi taşı"
+	},
+	"completion": {
+		"reopenAria": "Sohbeti yeniden aç",
+		"completeAria": "Sohbeti tamamlandı olarak işaretle",
+		"completeTitle": "Tamamlandı olarak işaretle"
+	},
+	"placement": {
+		"project": "Proje",
+		"folder": "Klasör",
+		"noProject": "Proje yok",
+		"projectRoot": "Proje kökü",
+		"searchProjects": "Projelerde ara",
+		"searchFolders": "Klasörlerde ara",
+		"move": "Taşı",
+		"moving": "Taşınıyor…",
+		"trigger": {
+			"title": "Tetikleyiciyi taşı",
+			"description": "{name} için bir proje ve klasör seçin.",
+			"descriptionFallback": "Bu tetikleyici için bir proje ve klasör seçin.",
+			"error": "Tetikleyici taşınamadı."
+		},
+		"thread": {
+			"title": "Sohbeti taşı",
+			"titleBulk": "{count, plural, one {# sohbeti taşı} other {# sohbeti taşı}}",
+			"description": "{title} için bir proje ve klasör seçin.",
+			"descriptionFallback": "Bu sohbet için bir proje ve klasör seçin.",
+			"descriptionBulk": "Seçili sohbetler için bir proje ve klasör seçin.",
+			"error": "Sohbet taşınamadı.",
+			"partialError": "{total, plural, one {# sohbetten} other {# sohbetten}} {failed} tanesi taşınamadı."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Klasörü düzenle",
+		"createTitle": "Klasör oluştur",
+		"description": "Bu klasör için bir ad, bir renk ve bir konum seçin.",
+		"color": "Renk",
+		"defaultColor": "Varsayılan renk",
+		"customColor": "Özel klasör rengi",
+		"parent": "Üst klasör",
+		"saveError": "Klasör kaydedilemedi.",
+		"create": "Klasör oluştur"
+	},
+	"projectDialog": {
+		"editTitle": "Projeyi düzenle",
+		"createTitle": "Proje oluştur",
+		"description": "Sohbetleri, tetikleyicileri ve klasörleri ortak bir alanda toplayın.",
+		"nameAndIcon": "Ad ve simge",
+		"chooseEmoji": "Proje emojisini seç",
+		"namePlaceholder": "Proje adı",
+		"clearEmoji": "Proje emojisini temizle",
+		"useFolderIcon": "Klasör simgesini kullan",
+		"descriptionPlaceholder": "Projeyi, amacını ve hedeflerini açıklayın.",
+		"saveError": "Proje kaydedilemedi.",
+		"create": "Proje oluştur"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Çalışma alanı değiştirilemedi. Lütfen tekrar deneyin.",
+		"ariaLabel": "Çalışma alanı: {name}",
+		"loading": "Yükleniyor",
+		"unavailable": "Çalışma alanı kullanılamıyor",
+		"searchPlaceholder": "Çalışma alanlarında ara…",
+		"searchAria": "Çalışma alanlarında ara",
+		"retry": "Çalışma alanlarını yeniden yükle",
+		"add": "Çalışma alanı ekle",
+		"edit": "Düzenle: {name}",
+		"empty": "Çalışma alanı bulunamadı."
+	},
+	"workspaceForm": {
+		"nameRequired": "Bir çalışma alanı adı girin.",
+		"preview": "Önizleme",
+		"emojiAndColor": "Emoji ve renk",
+		"chooseEmoji": "Çalışma alanı emojisini seç",
+		"clearEmojiAria": "Çalışma alanı emojisini temizle",
+		"clearEmoji": "Emojiyi temizle",
+		"color": "Çalışma alanı rengi",
+		"clearColor": "{color} rengini temizle",
+		"useColor": "{color} rengini kullan",
+		"customColor": "Özel renk",
+		"customColorAria": "Özel çalışma alanı rengi",
+		"image": "Çalışma alanı görseli",
+		"createTitle": "Çalışma alanı oluştur",
+		"createDescription": "Ajanlar, kişiler ve entegrasyonlar için ayrı bir alan oluşturun.",
+		"createError": "Çalışma alanı oluşturulamadı.",
+		"editTitle": "Çalışma alanını düzenle",
+		"editDescription": "Bu çalışma alanının üyelerine nasıl görüneceğini güncelleyin.",
+		"updateError": "Çalışma alanı güncellenemedi.",
+		"lastWorkspace": "Son çalışma alanınızı silemezsiniz",
+		"delete": "Çalışma alanını sil",
+		"deleteTitle": "Çalışma alanı silinsin mi?",
+		"deleteDescription": "Bu işlem <strong>{name}</strong> çalışma alanını ve tüm ajanlarını, sohbetlerini, çalıştırmalarını, becerilerini, MCP sunucularını, kullanıcı üyeliklerini ve ayarlarını kalıcı olarak siler. Bu işlem geri alınamaz.",
+		"deleteConfirm": "Onaylamak için <mono>{name}</mono> yazın",
+		"deleteError": "Çalışma alanı silinemedi."
+	},
+	"about": {
+		"description": "MCP destekli yapay zekâ asistanları oluşturmak ve çalıştırmak için açık kaynaklı bir web istemcisi.",
+		"frontend": "Ön uç v{version}",
+		"backend": "Arka uç v{version}",
+		"backendLoading": "Arka uç …",
+		"backendUnavailable": "Arka uç kullanılamıyor",
+		"license": "AGPL-3.0-or-later lisansı altında lisanslanmıştır"
+	},
+	"renameThread": {
+		"title": "Sohbeti yeniden adlandır",
+		"description": "Bu sohbete yeni bir başlık verin",
+		"label": "Başlık",
+		"placeholder": "Sohbet başlığı",
+		"error": "Sohbet yeniden adlandırılamadı."
+	},
+	"bulkMenu": {
+		"updateError": "Sohbetler güncellenemedi.",
+		"partialError": "{total, plural, one {# sohbetten} other {# sohbetten}} {failed} tanesi güncellenemedi.",
+		"moveToProject": "Projeye taşı…",
+		"withCount": "{label} ({count})"
+	}
+}

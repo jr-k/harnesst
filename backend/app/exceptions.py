@@ -103,7 +103,12 @@ class ModelUnavailableError(DomainError):
 
 class StaleRevisionError(DomainError):
     """An optimistic-concurrency save lost: the client edited from a revision
-    that is no longer current. A 409 the client answers by reloading."""
+    that is no longer current. A 409 the client answers by reloading, told
+    apart from the other 409s by its machine-readable body (the `detail` is
+    translated)."""
+
+    def body(self) -> dict[str, Any]:
+        return {"error": "stale_revision", "detail": self.detail}
 
 
 class SandboxUnavailableError(DomainError):

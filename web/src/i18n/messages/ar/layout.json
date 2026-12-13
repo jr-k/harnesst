@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "المحادثات",
+		"agents": "الوكلاء",
+		"triggers": "المُشغِّلات",
+		"mcpServers": "خوادم MCP",
+		"skills": "المهارات",
+		"usage": "الاستخدام",
+		"users": "المستخدمون"
+	},
+	"pageTitles": {
+		"newAgent": "وكيل جديد",
+		"agentThreads": "محادثات الوكيل",
+		"agent": "الوكيل",
+		"agents": "الوكلاء",
+		"newTrigger": "مُشغِّل جديد",
+		"triggers": "المُشغِّلات",
+		"addMcpServer": "إضافة خادم MCP",
+		"mcpServers": "خوادم MCP",
+		"skills": "المهارات",
+		"usage": "الاستخدام",
+		"users": "المستخدمون",
+		"projects": "المشاريع",
+		"notifications": "الإشعارات",
+		"settings": "الإعدادات"
+	},
+	"account": {
+		"home": "الرئيسية",
+		"user": "المستخدم",
+		"profile": "الملف الشخصي",
+		"about": "حول",
+		"logOut": "تسجيل الخروج",
+		"workspace": "مساحة العمل"
+	},
+	"theme": {
+		"label": "المظهر",
+		"light": "فاتح",
+		"system": "النظام",
+		"dark": "داكن"
+	},
+	"rail": {
+		"main": "التنقل الرئيسي",
+		"conversations": "المحادثات",
+		"hideConversations": "إخفاء المحادثات",
+		"noAgentTitle": "لا يوجد وكيل للمحادثة بعد",
+		"noAgentCreate": "أنشئ وكيلًا لبدء محادثة.",
+		"noAgentAsk": "اطلب من أحد محرري مساحة العمل إنشاء وكيل.",
+		"createAgent": "إنشاء وكيل"
+	},
+	"titleBar": {
+		"forward": "إلى الأمام",
+		"hideConversations": "إخفاء المحادثات",
+		"showConversations": "إظهار المحادثات"
+	},
+	"supervision": {
+		"fallbackIdentity": "هذا المستخدم",
+		"message": "الإشراف على {identity}<muted> بصلاحيات هذا المستخدم</muted>",
+		"exitError": "تعذّر الخروج من وضع الإشراف.",
+		"exiting": "جارٍ الخروج…",
+		"exit": "الخروج من الإشراف"
+	},
+	"subpage": {
+		"unsaved": "غير محفوظ",
+		"readOnly": "للقراءة فقط"
+	},
+	"workspacePage": {
+		"workspaceFallback": "مساحة العمل"
+	},
+	"noWorkspace": {
+		"openError": "تعذّر فتح مساحة العمل. يُرجى المحاولة مرة أخرى.",
+		"chooseTitle": "اختر مساحة عمل",
+		"createTitle": "أنشئ مساحة عمل",
+		"chooseDescription": "اختر مساحة العمل التي تريد فتحها.",
+		"createDescription": "لست عضوًا في أي مساحة عمل بعد. أنشئ واحدة لتبدأ بإضافة الوكلاء والأشخاص والتكاملات.",
+		"signOut": "تسجيل الخروج",
+		"createWorkspace": "إنشاء مساحة عمل"
+	},
+	"thread": {
+		"untitled": "محادثة بلا عنوان",
+		"updateError": "تعذّر تحديث المحادثة.",
+		"markRead": "تعليم كمقروءة",
+		"markUnread": "تعليم كغير مقروءة",
+		"markComplete": "تعليم كمكتملة",
+		"reopen": "إعادة الفتح",
+		"move": "نقل المحادثة",
+		"delete": "حذف المحادثة",
+		"running": "قيد التشغيل",
+		"completed": "مكتملة",
+		"open": "مفتوحة"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "التكلفة غير متاحة",
+			"unavailableDescription": "لم يُحتفظ باستخدام الرموز أو بأسعار الكتالوج لهذه الاستدعاءات. ستتضمن استدعاءات النماذج المتوافقة الجديدة بيانات الاستخدام تلقائيًا.",
+			"input": "المدخلات",
+			"cachedInput": "المدخلات المخزّنة مؤقتًا",
+			"cacheWrite": "الكتابة في ذاكرة التخزين المؤقت",
+			"output": "المخرجات",
+			"tokens": "الرموز",
+			"cost": "التكلفة",
+			"total": "الإجمالي",
+			"partial": "{unpriced} من أصل {total, plural, zero {# استدعاء} one {استدعاء واحد} two {استدعاءين} few {# استدعاءات} many {# استدعاءً} other {# استدعاء}} بلا سعر أو بيانات استخدام؛ لا يشمل هذا المجموع الفرعي إلا الاستدعاءات المسعّرة.",
+			"unavailableLabel": "غير متاحة",
+			"noCalls": "لم تُسجَّل أي استدعاءات للنماذج بعد.",
+			"estimated": "تقدير وفق أسعار API. اشتراكك في {name} يغطي هذه الاستدعاءات."
+		},
+		"quota": {
+			"unavailableTitle": "الحصة غير متاحة",
+			"unavailableDescription": "لم يُبلغ {name} عن استخدام اشتراكك. حاول مرة أخرى بعد قليل.",
+			"plan": "خطة {plan}",
+			"subscription": "الاشتراك",
+			"noLimit": "لم يُبلَّغ عن حد استخدام لهذه الخطة.",
+			"limitReached": "تم بلوغ حد الاستخدام. يرفض {name} الطلبات الجديدة حتى يُعاد تعيين الحد.",
+			"resetsNow": "يُعاد التعيين الآن",
+			"resetsInMinutes": "يُعاد التعيين بعد {minutes} د",
+			"resetsInHours": "يُعاد التعيين بعد {hours} س {minutes} د",
+			"resetsAt": "يُعاد التعيين في {date}"
+		},
+		"usage": {
+			"viewLabel": "عرض الاستخدام",
+			"cost": "التكلفة",
+			"quota": "الحصة",
+			"modelAria": "النموذج {name}",
+			"quotaAria": "{window}: مستخدَم {percent}",
+			"costAria": "التكلفة {cost}",
+			"modelHint": "النموذج المستخدم في هذه المحادثة",
+			"mobileTitleWithQuota": "النموذج والتكلفة والحصة",
+			"mobileTitle": "النموذج والتكلفة"
+		},
+		"project": {
+			"ariaLabel": "المشروع {label}",
+			"openPage": "فتح صفحة المشروع",
+			"openContext": "فتح السياق",
+			"openInstructions": "فتح التعليمات",
+			"openAria": "فتح المشروع {label}",
+			"open": "فتح المشروع"
+		},
+		"actions": {
+			"move": "نقل",
+			"moveToAnother": "نقل إلى مشروع آخر",
+			"moveToProject": "نقل إلى مشروع",
+			"moveHintAnother": "ضع هذه المحادثة في مشروع آخر",
+			"moveHint": "ضع هذه المحادثة في مشروع",
+			"renameHint": "امنح هذه المحادثة عنوانًا جديدًا",
+			"renameAria": "إعادة تسمية المحادثة",
+			"deleteHint": "احذف هذه المحادثة وسجلها"
+		},
+		"mobile": {
+			"title": "العنوان",
+			"project": "المشروع",
+			"noProject": "بلا مشروع",
+			"move": "نقل",
+			"openOptions": "فتح خيارات المحادثة",
+			"optionsTitle": "خيارات المحادثة",
+			"optionsDescription": "أدِر هذه المحادثة وإعدادات مشاركتها.",
+			"notifications": "الإشعارات"
+		},
+		"memory": {
+			"enabledAria": "الذاكرة مفعّلة لهذه المحادثة",
+			"disabledAria": "الذاكرة معطّلة لهذه المحادثة",
+			"on": "الذاكرة مفعّلة",
+			"off": "الذاكرة معطّلة",
+			"onHint": "يمكن للوكيل استرجاع الذكريات وحفظها في هذه المحادثة",
+			"offHint": "لا يسترجع الوكيل الذكريات ولا يحفظها هنا",
+			"settings": "إعدادات الذاكرة",
+			"settingsHint": "راجع ما يتذكره الوكيل وأدِره",
+			"settingsAria": "فتح إعدادات الذاكرة"
+		},
+		"notifications": {
+			"off": "الإشعارات معطّلة لهذه المحادثة",
+			"blocked": "الإشعارات مفعّلة لهذه المحادثة، لكن هذا المتصفح يحظرها",
+			"browserOff": "الإشعارات مفعّلة لهذه المحادثة، لكنها غير مفعّلة على هذا المتصفح",
+			"notConfigured": "الإشعارات مفعّلة لهذه المحادثة، لكن الإشعارات الفورية غير مهيّأة على هذا الخادم",
+			"on": "الإشعارات مفعّلة لهذه المحادثة",
+			"switchAria": "إشعارات هذه المحادثة",
+			"toggleOn": "الإشعارات مفعّلة",
+			"toggleOff": "الإشعارات معطّلة",
+			"settings": "إعدادات الإشعارات",
+			"settingsHint": "الإعداد الافتراضي للمحادثات الجديدة"
+		},
+		"agentHint": "فتح إعدادات الوكيل",
+		"noAccess": "لا وصول",
+		"startedByTrigger": "{agent} / بدأها مُشغِّل"
+	},
+	"tabs": {
+		"closeCompleted": "إغلاق علامات التبويب المكتملة",
+		"closeAll": "إغلاق كل علامات التبويب",
+		"closeTab": "إغلاق علامة التبويب",
+		"closeOthers": "إغلاق علامات التبويب الأخرى",
+		"closeLeft": "إغلاق علامات التبويب على اليسار",
+		"closeRight": "إغلاق علامات التبويب على اليمين",
+		"unread": "غير مقروءة",
+		"sheetTitle": "علامات التبويب المفتوحة",
+		"conversationCount": "{count, plural, zero {لا محادثات} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
+		"closeCompletedShort": "إغلاق المكتملة",
+		"closeCompletedCount": "إغلاق المكتملة ({count})",
+		"closeOthersShort": "إغلاق الأخرى",
+		"closeAllShort": "إغلاق الكل",
+		"closeNamed": "إغلاق {title}",
+		"showAll": "{count, plural, zero {لا علامات تبويب مفتوحة} one {إظهار علامة التبويب المفتوحة} two {إظهار علامتَي التبويب المفتوحتين} few {إظهار علامات التبويب المفتوحة الـ# كلها} many {إظهار علامات التبويب المفتوحة الـ# كلها} other {إظهار علامات التبويب المفتوحة الـ# كلها}}",
+		"openConversations": "المحادثات المفتوحة",
+		"newConversation": "محادثة جديدة",
+		"options": "خيارات علامة التبويب"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "تصفية المحادثات",
+			"sourceName": "تصفية المحادثات حسب المصدر",
+			"projectName": "تصفية المحادثات حسب المشروع",
+			"completion": {
+				"mixed": {
+					"label": "الكل",
+					"description": "عرض المحادثات المفتوحة والمكتملة"
+				},
+				"uncompleted": {
+					"label": "غير المكتملة",
+					"description": "عرض المحادثات المفتوحة فقط"
+				},
+				"completed": {
+					"label": "المكتملة",
+					"description": "عرض المحادثات المكتملة فقط"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "كل المحادثات",
+					"description": "عرض المحادثات وتشغيلات المُشغِّلات"
+				},
+				"conversations": {
+					"label": "المحادثات",
+					"description": "عرض المحادثات فقط"
+				},
+				"triggers": {
+					"label": "تشغيلات المُشغِّلات",
+					"description": "عرض تشغيلات المُشغِّلات فقط"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "كل المحادثات",
+					"description": "عرض المحادثات التابعة لمشروع وغير التابعة"
+				},
+				"inProject": {
+					"label": "ضمن مشروع",
+					"description": "عرض المحادثات التابعة لمشروع فقط"
+				},
+				"noProject": {
+					"label": "بلا مشروع",
+					"description": "عرض المحادثات غير التابعة لأي مشروع فقط"
+				}
+			}
+		},
+		"now": "الآن",
+		"today": "اليوم",
+		"yesterday": "أمس",
+		"lastWeek": "آخر 7 أيام",
+		"earlier": "سابقًا",
+		"showMore": "عرض المزيد",
+		"showMoreCount": "عرض {count} أخرى",
+		"searchAria": "البحث في المحادثات",
+		"clearSearch": "مسح البحث",
+		"newConversation": "محادثة جديدة",
+		"bulkOptions": "خيارات جماعية",
+		"bulkOptionsAria": "خيارات جماعية لـ{count, plural, zero {لا محادثات محددة} one {محادثة واحدة محددة} two {محادثتين محددتين} few {# محادثات محددة} many {# محادثة محددة} other {# محادثة محددة}}",
+		"deleteSelected": "حذف {count, plural, zero {لا محادثات محددة} one {المحادثة المحددة} two {المحادثتين المحددتين} few {# محادثات محددة} many {# محادثة محددة} other {# محادثة محددة}}",
+		"viewLabel": "عرض الشريط الجانبي",
+		"threads": "المحادثات",
+		"projects": "المشاريع",
+		"unreadCount": "{count} غير مقروءة",
+		"recentThreads": "المحادثات الأخيرة",
+		"viewAll": "عرض كل المحادثات",
+		"archivedAgent": "وكيل مؤرشف",
+		"lastRunFailed": "فشل آخر تشغيل",
+		"slackThread": "محادثة بدأت في Slack",
+		"conversationCompleted": "محادثة مكتملة",
+		"conversationOpen": "محادثة مفتوحة",
+		"select": "تحديد {title}",
+		"startedByTrigger": "بدأها مُشغِّل",
+		"moreOptions": "خيارات إضافية",
+		"noMatch": "لا توجد محادثة تطابق هذا البحث.",
+		"bulkDelete": {
+			"title": "حذف المحادثات المحددة؟",
+			"description": "ستُحذف رسائلها وسجل تشغيلاتها نهائيًا. لا يمكن التراجع عن ذلك.",
+			"agentNote": "الوكيل: {name}",
+			"failed": "فشل الحذف."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "ظهور شخصي",
+			"workspace": "ظهور على مستوى مساحة العمل",
+			"teams": "ظهور للفرق",
+			"teamsNamed": "ظهور للفرق: {teams}"
+		},
+		"deleteProject": {
+			"title": "حذف {name}؟",
+			"description": "ستُفصل المحادثات والمُشغِّلات عن هذا المشروع. لا يمكن التراجع عن ذلك.",
+			"confirm": "حذف المشروع",
+			"error": "تعذّر حذف المشروع."
+		},
+		"deleteFolder": {
+			"title": "حذف {name}؟",
+			"description": "ستنتقل محادثاته ومُشغِّلاته ومجلداته الفرعية مستوى واحدًا إلى الأعلى.",
+			"confirm": "حذف المجلد",
+			"error": "تعذّر حذف المجلد."
+		},
+		"deleteThread": {
+			"title": "حذف هذه المحادثة؟",
+			"description": "ستُحذف الرسائل وسجل التشغيلات نهائيًا. لا يمكن التراجع عن ذلك.",
+			"error": "تعذّر حذف المحادثة."
+		},
+		"empty": "لا توجد مشاريع بعد",
+		"createProject": "إنشاء مشروع",
+		"newProject": "مشروع جديد",
+		"collapse": "طي {name}",
+		"expand": "توسيع {name}",
+		"moreOptions": "خيارات إضافية لـ{name}",
+		"newConversation": "محادثة جديدة",
+		"newFolder": "مجلد جديد",
+		"editProject": "تعديل المشروع",
+		"renameOrMove": "إعادة التسمية أو النقل",
+		"changeColor": "تغيير اللون",
+		"folderColorError": "تعذّر حفظ لون المجلد.",
+		"moveTrigger": "نقل المُشغِّل"
+	},
+	"completion": {
+		"reopenAria": "إعادة فتح المحادثة",
+		"completeAria": "تعليم المحادثة كمكتملة",
+		"completeTitle": "تعليم كمكتملة"
+	},
+	"placement": {
+		"project": "المشروع",
+		"folder": "المجلد",
+		"noProject": "بلا مشروع",
+		"projectRoot": "جذر المشروع",
+		"searchProjects": "البحث في المشاريع",
+		"searchFolders": "البحث في المجلدات",
+		"move": "نقل",
+		"moving": "جارٍ النقل…",
+		"trigger": {
+			"title": "نقل المُشغِّل",
+			"description": "اختر مشروعًا ومجلدًا لـ{name}.",
+			"descriptionFallback": "اختر مشروعًا ومجلدًا لهذا المُشغِّل.",
+			"error": "تعذّر نقل المُشغِّل."
+		},
+		"thread": {
+			"title": "نقل المحادثة",
+			"titleBulk": "نقل {count, plural, zero {لا محادثات} one {محادثة واحدة} two {محادثتين} few {# محادثات} many {# محادثة} other {# محادثة}}",
+			"description": "اختر مشروعًا ومجلدًا لـ{title}.",
+			"descriptionFallback": "اختر مشروعًا ومجلدًا لهذه المحادثة.",
+			"descriptionBulk": "اختر مشروعًا ومجلدًا للمحادثات المحددة.",
+			"error": "تعذّر نقل المحادثة.",
+			"partialError": "تعذّر نقل {failed} من أصل {total, plural, zero {# محادثة} one {محادثة واحدة} two {محادثتين} few {# محادثات} many {# محادثة} other {# محادثة}}."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "تعديل المجلد",
+		"createTitle": "إنشاء مجلد",
+		"description": "اختر اسمًا ولونًا والمكان الذي ينتمي إليه هذا المجلد.",
+		"color": "اللون",
+		"defaultColor": "اللون الافتراضي",
+		"customColor": "لون مخصص للمجلد",
+		"parent": "المجلد الأصل",
+		"saveError": "تعذّر حفظ المجلد.",
+		"create": "إنشاء المجلد"
+	},
+	"projectDialog": {
+		"editTitle": "تعديل المشروع",
+		"createTitle": "إنشاء مشروع",
+		"description": "اجمع المحادثات والمُشغِّلات والمجلدات في مساحة مشتركة واحدة.",
+		"nameAndIcon": "الاسم والأيقونة",
+		"chooseEmoji": "اختيار رمز تعبيري للمشروع",
+		"namePlaceholder": "اسم المشروع",
+		"clearEmoji": "إزالة الرمز التعبيري للمشروع",
+		"useFolderIcon": "استخدام أيقونة المجلد",
+		"descriptionPlaceholder": "صِف المشروع والغرض منه وأهدافه.",
+		"saveError": "تعذّر حفظ المشروع.",
+		"create": "إنشاء المشروع"
+	},
+	"workspaceSwitcher": {
+		"switchError": "تعذّر التبديل إلى مساحة العمل. يُرجى المحاولة مرة أخرى.",
+		"ariaLabel": "مساحة العمل: {name}",
+		"loading": "جارٍ التحميل",
+		"unavailable": "مساحة العمل غير متاحة",
+		"searchPlaceholder": "البحث في مساحات العمل…",
+		"searchAria": "البحث في مساحات العمل",
+		"retry": "إعادة محاولة تحميل مساحات العمل",
+		"add": "إضافة مساحة عمل",
+		"edit": "تعديل {name}",
+		"empty": "لم يُعثر على أي مساحة عمل."
+	},
+	"workspaceForm": {
+		"nameRequired": "أدخل اسمًا لمساحة العمل.",
+		"preview": "معاينة",
+		"emojiAndColor": "الرمز التعبيري واللون",
+		"chooseEmoji": "اختيار رمز تعبيري لمساحة العمل",
+		"clearEmojiAria": "إزالة الرمز التعبيري لمساحة العمل",
+		"clearEmoji": "إزالة الرمز التعبيري",
+		"color": "لون مساحة العمل",
+		"clearColor": "إزالة اللون {color}",
+		"useColor": "استخدام اللون {color}",
+		"customColor": "لون مخصص",
+		"customColorAria": "لون مخصص لمساحة العمل",
+		"image": "صورة مساحة العمل",
+		"createTitle": "إنشاء مساحة عمل",
+		"createDescription": "أنشئ مساحة منفصلة للوكلاء والأشخاص والتكاملات.",
+		"createError": "تعذّر إنشاء مساحة العمل.",
+		"editTitle": "تعديل مساحة العمل",
+		"editDescription": "حدّث طريقة ظهور مساحة العمل هذه لأعضائها.",
+		"updateError": "تعذّر تحديث مساحة العمل.",
+		"lastWorkspace": "لا يمكنك حذف آخر مساحة عمل لديك",
+		"delete": "حذف مساحة العمل",
+		"deleteTitle": "حذف مساحة العمل؟",
+		"deleteDescription": "سيؤدي هذا إلى حذف <strong>{name}</strong> نهائيًا مع جميع وكلائها ومحادثاتها وتشغيلاتها ومهاراتها وخوادم MCP وعضويات المستخدمين وإعداداتها. لا يمكن التراجع عن هذا الإجراء.",
+		"deleteConfirm": "اكتب <mono>{name}</mono> للتأكيد",
+		"deleteError": "تعذّر حذف مساحة العمل."
+	},
+	"about": {
+		"description": "عميل ويب مفتوح المصدر لبناء مساعدي الذكاء الاصطناعي المدعومين بـ MCP وتشغيلهم.",
+		"frontend": "الواجهة الأمامية v{version}",
+		"backend": "الواجهة الخلفية v{version}",
+		"backendLoading": "الواجهة الخلفية …",
+		"backendUnavailable": "الواجهة الخلفية غير متاحة",
+		"license": "مرخّص بموجب AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "إعادة تسمية المحادثة",
+		"description": "امنح هذه المحادثة عنوانًا جديدًا",
+		"label": "العنوان",
+		"placeholder": "عنوان المحادثة",
+		"error": "تعذّرت إعادة تسمية المحادثة."
+	},
+	"bulkMenu": {
+		"updateError": "تعذّر تحديث المحادثات.",
+		"partialError": "تعذّر تحديث {failed} من أصل {total, plural, zero {# محادثة} one {محادثة واحدة} two {محادثتين} few {# محادثات} many {# محادثة} other {# محادثة}}.",
+		"moveToProject": "نقل إلى مشروع…",
+		"withCount": "{label} ({count})"
+	}
+}

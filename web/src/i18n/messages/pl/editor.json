@@ -1,0 +1,61 @@
+{
+	"agents": "Agenci",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} few {# agentów} many {# agentów} other {# agenta}}",
+	"effort": {
+		"label": "Poziom rozumowania",
+		"default": "Domyślny ({level})",
+		"auto": "Automatyczny"
+	},
+	"usedBy": {
+		"title": "Używane przez"
+	},
+	"agentPicker": {
+		"title": "Wybierz agenta",
+		"description": "Uruchomienia korzystają z narzędzi tego agenta",
+		"search": "Szukaj agenta...",
+		"empty": "Nie znaleziono agentów."
+	},
+	"multiPicker": {
+		"placeholder": "Wybierz agentów",
+		"search": "Szukaj agentów",
+		"empty": "Nie znaleziono agentów",
+		"selected": "Wybrano: {count}",
+		"selectMatches": "Zaznacz pasujące",
+		"selectAll": "Zaznacz wszystko"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Wybrani agenci będą mogli korzystać z narzędzi {name}. Możesz to później zmienić w ustawieniach każdego agenta.",
+		"descriptionSkill": "Wybrani agenci będą mogli stosować {name}. Możesz to później zmienić w ustawieniach każdego agenta.",
+		"addFailed": "Nie udało się dodać.",
+		"added": "Dodano {name} do {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}.",
+		"title": "Dodać {name} do agentów?",
+		"notAdded": "Nie dodano do {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}:",
+		"notNow": "Nie teraz",
+		"adding": "Dodawanie…",
+		"submit": "Dodaj do agentów",
+		"submitCount": "Dodaj do {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Wybrani agenci mogą korzystać z narzędzi {name}.",
+		"descriptionSkill": "Wybrani agenci mogą stosować {name}.",
+		"updateFailed": "Nie udało się zaktualizować.",
+		"lockedNote": "{count, plural, one {Używane także przez # agenta, którego nie możesz konfigurować.} few {Używane także przez # agentów, których nie możesz konfigurować.} many {Używane także przez # agentów, których nie możesz konfigurować.} other {Używane także przez # agenta, których nie możesz konfigurować.}}",
+		"notUpdated": "Nie zaktualizowano w przypadku {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}:",
+		"changedAdded": "Dodano {name} do {added, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}.",
+		"changedRemoved": "Usunięto {name} z {removed, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}.",
+		"changedBoth": "Dodano {name} do {added, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}} i usunięto z {removed, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}.",
+		"add": "Dodaj do agentów",
+		"manage": "Zarządzaj agentami",
+		"title": "Agenci używający {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Wybierz model",
+		"unavailable": "<name>{model}</name><muted>, niedostępny</muted>",
+		"title": "Wybierz model",
+		"description": "Wybierz model, który wykona instrukcje",
+		"search": "Szukaj modeli...",
+		"currently": "Obecnie {name}",
+		"empty": "Nie znaleziono modeli."
+	}
+}

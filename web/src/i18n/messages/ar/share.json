@@ -1,0 +1,55 @@
+{
+	"metaTitle": "محادثة مشتركة",
+	"unavailableTitle": "المحادثة غير متاحة",
+	"unavailableDescription": "هذا الرابط غير صالح أو أُزيل المنشور.",
+	"published": "نُشرت {date}",
+	"memoriesOn": "الذاكرة مفعّلة",
+	"memoriesOff": "الذاكرة معطّلة",
+	"activitySummary": "{messages, plural, zero {# رسالة} one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}} و{tools, plural, zero {# استدعاء للأدوات} one {استدعاء واحد للأدوات} two {استدعاءان للأدوات} few {# استدعاءات للأدوات} many {# استدعاءً للأدوات} other {# استدعاء للأدوات}}",
+	"messageCount": "{count, plural, zero {# رسالة} one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}}",
+	"callCount": "/ {count, plural, zero {# استدعاء} one {استدعاء واحد} two {استدعاءان} few {# استدعاءات} many {# استدعاءً} other {# استدعاء}}",
+	"readOnly": "للقراءة فقط",
+	"reasoning": "الاستدلال",
+	"promptSent": "أُرسل الطلب: {date}",
+	"responseTime": "زمن الاستجابة: {duration}",
+	"codeExecution": "تنفيذ التعليمات البرمجية",
+	"webSearch": "البحث على الويب",
+	"imageUnavailable": "هذه الصورة المشتركة غير متاحة.",
+	"downloadFile": "تنزيل {filename}",
+	"fileSizeUnavailable": "{size} / غير متاح",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "مكتمل",
+		"failed": "فشل",
+		"incomplete": "غير مكتمل",
+		"truncated": "يُعرض جزء للمعاينة. تحتوي النتيجة الأصلية على {count, plural, zero {# حرف} one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}."
+	},
+	"activity": {
+		"title": "نشاط المحادثة",
+		"yourMessages": "رسائلك",
+		"assistantMessages": "رسائل المساعد",
+		"completedToolCalls": "استدعاءات الأدوات المكتملة",
+		"failedToolCalls": "استدعاءات الأدوات الفاشلة",
+		"incompleteToolCalls": "استدعاءات الأدوات غير المكتملة",
+		"explanation": "استدعاء الأداة هو إجراء واحد مطلوب من خادم MCP أو من البيئة المعزولة."
+	},
+	"cost": {
+		"unavailable": "التكلفة غير متاحة",
+		"details": "تفاصيل التكلفة",
+		"modelCalls": "استدعاءات النماذج",
+		"tokens": "الرموز",
+		"cost": "التكلفة",
+		"total": "الإجمالي",
+		"knownSubtotal": "المجموع الفرعي المعروف",
+		"input": "المدخلات",
+		"cachedInput": "المدخلات المخزّنة مؤقتًا",
+		"cacheWrite": "الكتابة في ذاكرة التخزين المؤقت",
+		"output": "المخرجات",
+		"incompleteSubtotal": "{unpriced} من أصل {total, plural, zero {# استدعاء للنماذج} one {استدعاء واحد للنماذج} two {استدعاءين للنماذج} few {# استدعاءات للنماذج} many {# استدعاءً للنماذج} other {# استدعاء للنماذج}} بلا سعر أو بيانات استخدام. لا يشمل هذا المجموع الفرعي إلا الاستدعاءات المسعّرة.",
+		"incompleteTotal": "{unpriced} من أصل {total, plural, zero {# استدعاء للنماذج} one {استدعاء واحد للنماذج} two {استدعاءين للنماذج} few {# استدعاءات للنماذج} many {# استدعاءً للنماذج} other {# استدعاء للنماذج}} بلا سعر أو بيانات استخدام محفوظة."
+	}
+}

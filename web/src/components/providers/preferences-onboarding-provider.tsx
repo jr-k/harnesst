@@ -8,6 +8,7 @@ import {
 	Volume2,
 	type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	createContext,
 	useCallback,
@@ -74,6 +75,8 @@ export function PreferencesOnboardingProvider({
 }: {
 	children: React.ReactNode;
 }) {
+	const t = useTranslations("providers.onboarding");
+	const tc = useTranslations("common");
 	const user = useUserStore((state) => state.user);
 	const setUser = useUserStore((state) => state.setUser);
 	const appName = useAppearanceStore((state) => state.appearance.appName);
@@ -105,16 +108,13 @@ export function PreferencesOnboardingProvider({
 	}, [onboardingUserId, openOnboarding, shouldOpenAutomatically]);
 
 	const webPushDescription = {
-		loading: "Checking notification status…",
-		unsupported: "This browser does not support Web Push notifications.",
-		"not-configured":
-			"Browser notifications are not configured on this deployment.",
-		denied:
-			"Permission is blocked. Allow notifications in your browser settings first.",
-		disabled:
-			"Receive a system notification when an agent finishes, even in the background.",
-		enabled: "System notifications are enabled on this browser.",
-		error: webPushError ?? "Could not check notification status.",
+		loading: t("webPush.loading"),
+		unsupported: t("webPush.unsupported"),
+		"not-configured": t("webPush.notConfigured"),
+		denied: t("webPush.denied"),
+		disabled: t("webPush.disabled"),
+		enabled: t("webPush.enabled"),
+		error: webPushError ?? t("webPush.error"),
 	}[webPushState];
 	const webPushCanToggle = ![
 		"loading",
@@ -123,12 +123,11 @@ export function PreferencesOnboardingProvider({
 	].includes(webPushState);
 
 	const notificationsStep: OnboardingStep = {
-		title: "Browser notifications",
-		description: `Let ${appName} tell you when an answer is ready, even when you are working in another tab or app.`,
+		title: t("notifications.title"),
+		description: t("notifications.description", { appName }),
 		icon: BellRing,
-		settingTitle: "Notify me when an agent finishes",
-		settingDescription:
-			"This permission belongs to this browser and can be changed later.",
+		settingTitle: t("notifications.settingTitle"),
+		settingDescription: t("notifications.settingDescription"),
 		checked: webPushState === "enabled",
 		disabled: !webPushCanToggle,
 		onCheckedChange: (checked) => {
@@ -143,24 +142,20 @@ export function PreferencesOnboardingProvider({
 	const steps: OnboardingStep[] = [
 		...(desktopShell ? [] : [notificationsStep]),
 		{
-			title: "Response sound",
-			description:
-				"Use a short sound as a quiet cue that the current response has finished.",
+			title: t("sound.title"),
+			description: t("sound.description"),
 			icon: Volume2,
-			settingTitle: "Play a sound when a response is ready",
-			settingDescription:
-				"Useful when a long-running answer is open in the background.",
+			settingTitle: t("sound.settingTitle"),
+			settingDescription: t("sound.settingDescription"),
 			checked: responseSoundEnabled,
 			onCheckedChange: setResponseSoundEnabled,
 		},
 		{
-			title: "External links",
-			description:
-				"Choose whether assistant links pause for a safety confirmation before leaving the app.",
+			title: t("links.title"),
+			description: t("links.description"),
 			icon: ShieldCheck,
-			settingTitle: "Confirm before opening external links",
-			settingDescription:
-				"Ctrl/Cmd+click can still open a link directly in a new tab.",
+			settingTitle: t("links.settingTitle"),
+			settingDescription: t("links.settingDescription"),
 			checked: confirmExternalLinks,
 			onCheckedChange: setConfirmExternalLinks,
 		},
@@ -186,7 +181,7 @@ export function PreferencesOnboardingProvider({
 			}
 			setOpen(false);
 		} catch {
-			setError("Could not save your onboarding progress. Please try again.");
+			setError(t("saveFailed"));
 		} finally {
 			setSaving(false);
 		}
@@ -206,16 +201,18 @@ export function PreferencesOnboardingProvider({
 					className="gap-0 overflow-hidden p-0 sm:max-w-[760px]"
 				>
 					<DialogHeader className="border-b border-border px-5 py-4 pr-14 dark:border-white/10 sm:px-6">
-						<DialogTitle>Set up your experience</DialogTitle>
+						<DialogTitle>{t("title")}</DialogTitle>
 						<DialogDescription className="mt-0.5">
-							{desktopShell ? "Two" : "Three"} quick choices to make {appName} work
-							the way you prefer.
+							{t("description", {
+								steps: desktopShell ? "two" : "three",
+								appName,
+							})}
 						</DialogDescription>
 					</DialogHeader>
 
 					<div className="grid min-h-[430px] grid-cols-[78px_minmax(0,1fr)] sm:grid-cols-[220px_minmax(0,1fr)]">
 						<nav
-							aria-label="Preference onboarding steps"
+							aria-label={t("stepsLabel")}
 							className="border-r border-border bg-card/45 py-3 dark:border-white/10 dark:bg-white/[0.025] sm:py-4"
 						>
 							<ol className="space-y-1">
@@ -331,7 +328,7 @@ export function PreferencesOnboardingProvider({
 									}}
 									className="cursor-pointer text-[12px] font-semibold text-meta transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-50"
 								>
-									Skip for now
+									{t("skip")}
 								</button>
 								<div className="ml-auto flex items-center gap-2">
 									{activeStep > 0 && (
@@ -343,7 +340,7 @@ export function PreferencesOnboardingProvider({
 												setError(null);
 											}}
 										>
-											Back
+											{tc("back")}
 										</DialogButton>
 									)}
 									<DialogButton
@@ -361,7 +358,11 @@ export function PreferencesOnboardingProvider({
 										) : (
 											isLastStep && <Check className="size-3.5" />
 										)}
-										{saving ? "Saving…" : isLastStep ? "Finish" : "Next"}
+										{saving
+											? tc("saving")
+											: isLastStep
+												? t("finish")
+												: tc("next")}
 									</DialogButton>
 								</div>
 							</div>

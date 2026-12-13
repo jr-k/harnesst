@@ -1,0 +1,157 @@
+{
+	"loading": "Đang tải",
+	"working": "Đang làm việc…",
+	"searchPlaceholder": "Tìm kiếm…",
+	"alert": {
+		"dismiss": "Bỏ qua"
+	},
+	"agentIcon": {
+		"failed": "Không thể tạo biểu tượng.",
+		"downloadJpg": "Tải xuống JPG",
+		"downloadPng": "Tải xuống PNG",
+		"title": "Biểu tượng {name}",
+		"fallbackName": "Tác tử",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Mục đã chọn",
+		"searchLabel": "Tìm {label}",
+		"searching": "Đang tìm…",
+		"failed": "Không thể tải kết quả tìm kiếm.",
+		"noResults": "Không tìm thấy kết quả nào."
+	},
+	"bulk": {
+		"selectAllCount": "Chọn tất cả {count, plural, other {# mục}}",
+		"selectAll": "Chọn tất cả",
+		"unselectAll": "Bỏ chọn tất cả",
+		"selectedCount": "Đã chọn {count}"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Không thể hoàn tất thao tác.",
+		"protected": "{count, plural, other {# mục đã chọn được bảo vệ và sẽ được giữ nguyên.}}",
+		"acknowledge": "Xác nhận thao tác hàng loạt không thể hoàn tác",
+		"failures": "{count, plural, other {Không thể xử lý # mục.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Đã xảy ra lỗi. Vui lòng thử lại."
+	},
+	"colors": {
+		"color": "Màu {color}",
+		"custom": "Màu tùy chỉnh"
+	},
+	"folderColor": {
+		"title": "Màu thư mục",
+		"custom": "Màu thư mục tùy chỉnh",
+		"default": "Màu mặc định"
+	},
+	"dataTable": {
+		"empty": "Không có kết quả.",
+		"sortBy": "Sắp xếp theo {label}",
+		"sortedAscending": "{label}, sắp xếp tăng dần",
+		"sortedDescending": "{label}, sắp xếp giảm dần",
+		"previousPage": "Trang trước",
+		"nextPage": "Trang sau",
+		"page": "Trang {page}",
+		"range": "<mono>{start}–{end}</mono> trên <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> trên <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Thêm thao tác"
+	},
+	"emojiPicker": {
+		"search": "Tìm kiếm",
+		"clear": "Xóa",
+		"categories": {
+			"suggested": "Thường dùng",
+			"custom": "Emoji tùy chỉnh",
+			"smileysPeople": "Mặt cười và con người",
+			"animalsNature": "Động vật và thiên nhiên",
+			"foodDrink": "Đồ ăn và thức uống",
+			"travelPlaces": "Du lịch và địa điểm",
+			"activities": "Hoạt động",
+			"objects": "Đồ vật",
+			"symbols": "Biểu tượng",
+			"flags": "Cờ"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Mặc định",
+		"collapseAll": "Thu gọn tất cả",
+		"expandAll": "Mở rộng tất cả"
+	},
+	"groupPicker": {
+		"label": "Nhóm",
+		"optional": "(Tùy chọn)",
+		"placeholder": "Tên nhóm",
+		"clear": "Xóa nhóm",
+		"search": "Tìm hoặc tạo nhóm…",
+		"create": "Tạo “{name}”",
+		"empty": "Nhập tên nhóm"
+	},
+	"imageUpload": {
+		"label": "Hình ảnh",
+		"hint": "JPEG, PNG hoặc WebP, cắt thành 512×512",
+		"replace": "Thay thế"
+	},
+	"calendar": {
+		"previousMonth": "Tháng trước",
+		"nextMonth": "Tháng sau"
+	},
+	"searchSelect": {
+		"noMatch": "Không có bộ lọc phù hợp"
+	},
+	"select": {
+		"noOptions": "Không có lựa chọn"
+	},
+	"sidebar": {
+		"title": "Thanh bên",
+		"description": "Hiển thị thanh bên trên thiết bị di động.",
+		"resize": "Đổi kích thước thanh bên",
+		"close": "Đóng thanh bên",
+		"toggle": "Bật/tắt thanh bên"
+	},
+	"threadSource": {
+		"web": "Trong ứng dụng",
+		"api": "Bên ngoài",
+		"trigger": "Trình kích hoạt",
+		"initiatedFrom": "Cuộc trò chuyện được bắt đầu từ {source}"
+	},
+	"threadBadge": {
+		"new": "Mới",
+		"awaitingApproval": "Đang chờ bạn phê duyệt"
+	},
+	"toolState": {
+		"alwaysAllow": "Luôn cho phép",
+		"needsApproval": "Cần phê duyệt",
+		"disabled": "Đã tắt"
+	},
+	"viewToggle": {
+		"table": "Dạng bảng",
+		"cards": "Dạng thẻ"
+	},
+	"visibility": {
+		"label": "Chế độ hiển thị",
+		"personal": "Cá nhân",
+		"workspace": "Không gian làm việc",
+		"teams": "Nhóm",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Hiển thị với các nhóm",
+		"selectedTeam": "Nhóm đã chọn",
+		"searchTeams": "Tìm nhóm…",
+		"noTeams": "Không tìm thấy nhóm nào",
+		"selectAtLeastOneTeam": "Chọn ít nhất một nhóm.",
+		"picker": {
+			"personal": "Chỉ bạn và quản trị viên không gian làm việc",
+			"workspace": "Mọi thành viên không gian làm việc",
+			"teams": "Thành viên của các nhóm đã chọn"
+		},
+		"filter": {
+			"all": "Tất cả",
+			"allDescription": "Mọi chế độ hiển thị",
+			"personal": "Chỉ chủ sở hữu và quản trị viên không gian làm việc",
+			"workspace": "Hiển thị với mọi thành viên không gian làm việc",
+			"teams": "Hiển thị với các nhóm đã chọn"
+		}
+	}
+}

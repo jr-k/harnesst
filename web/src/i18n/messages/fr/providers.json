@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Chargement de l’espace de travail",
+		"loading": "Chargement de l’espace de travail…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "L’URL d’autorisation n’est pas valide.",
+		"missingSignIn": "Ce serveur n’a pas la page de connexion distincte requise pour l’OAuth manuel.",
+		"allowPopups": "Autorisez les fenêtres pop-up pour ce site, puis réessayez.",
+		"clipboardEmpty": "Le presse-papiers est vide.",
+		"clipboardFailed": "Impossible de lire le presse-papiers. Collez plutôt l’adresse complète dans le champ.",
+		"pasteAddress": "Collez l’adresse complète depuis votre navigateur.",
+		"finishFailed": "Impossible de finaliser la connexion. Relancez l’autorisation et réessayez.",
+		"connected": "{name} est connecté.",
+		"refreshFailed": "Connexion établie, mais cette page n’a pas pu s’actualiser automatiquement.",
+		"title": "Connecter {name}",
+		"titleFallback": "Connecter le serveur MCP",
+		"description": "Connectez-vous d’abord, puis lancez l’autorisation et renvoyez l’adresse de redirection.",
+		"stepsLabel": "Étapes de connexion OAuth",
+		"stepsTitle": "Étapes de connexion",
+		"steps": {
+			"signIn": "Se connecter au service",
+			"redirect": "Obtenir l’adresse de redirection",
+			"callback": "Coller l’adresse de rappel"
+		},
+		"signIn": {
+			"title": "Se connecter à {name}",
+			"titleFallback": "Se connecter au service",
+			"body": "Ouvrez le service et connectez-vous d’abord. Cette étape ne lance pas l’OAuth et ne vous redirige pas vers 127.0.0.1.",
+			"open": "Ouvrir {name}",
+			"openFallback": "Ouvrir le service"
+		},
+		"redirect": {
+			"title": "Obtenir l’adresse de redirection",
+			"body": "Lancez maintenant l’autorisation. Le service s’ouvre à nouveau et, après approbation, redirige le navigateur vers 127.0.0.1.",
+			"note": "Le navigateur peut indiquer qu’il ne parvient pas à se connecter. C’est normal. Gardez cette page ouverte pour pouvoir copier son adresse complète.",
+			"button": "Obtenir l’adresse de redirection"
+		},
+		"callback": {
+			"title": "Coller l’adresse de rappel",
+			"body": "Copiez l’adresse 127.0.0.1 complète depuis la barre d’adresse du navigateur, puis collez-la ci-dessous.",
+			"paste": "Coller l’adresse depuis le presse-papiers",
+			"label": "Adresse de rappel",
+			"sensitive": "L’adresse de rappel est sensible et temporaire. Ne la partagez pas."
+		}
+	},
+	"onboarding": {
+		"title": "Personnalisez votre expérience",
+		"description": "{steps, select, two {Deux choix rapides} other {Trois choix rapides}} pour que {appName} fonctionne comme vous le souhaitez.",
+		"stepsLabel": "Étapes de configuration des préférences",
+		"skip": "Passer pour l’instant",
+		"finish": "Terminer",
+		"saveFailed": "Impossible d’enregistrer votre progression. Veuillez réessayer.",
+		"webPush": {
+			"loading": "Vérification de l’état des notifications…",
+			"unsupported": "Ce navigateur ne prend pas en charge les notifications Web Push.",
+			"notConfigured": "Les notifications du navigateur ne sont pas configurées sur ce déploiement.",
+			"denied": "L’autorisation est bloquée. Autorisez d’abord les notifications dans les paramètres de votre navigateur.",
+			"disabled": "Recevez une notification système quand un agent termine, même en arrière-plan.",
+			"enabled": "Les notifications système sont activées sur ce navigateur.",
+			"error": "Impossible de vérifier l’état des notifications."
+		},
+		"notifications": {
+			"title": "Notifications du navigateur",
+			"description": "Laissez {appName} vous prévenir quand une réponse est prête, même si vous travaillez dans un autre onglet ou une autre app.",
+			"settingTitle": "M’avertir quand un agent termine",
+			"settingDescription": "Cette autorisation est propre à ce navigateur et peut être modifiée plus tard."
+		},
+		"sound": {
+			"title": "Son de réponse",
+			"description": "Un son bref et discret signale que la réponse en cours est terminée.",
+			"settingTitle": "Jouer un son quand une réponse est prête",
+			"settingDescription": "Pratique quand une longue réponse est ouverte en arrière-plan."
+		},
+		"links": {
+			"title": "Liens externes",
+			"description": "Choisissez si les liens de l’assistant demandent une confirmation de sécurité avant de quitter l’app.",
+			"settingTitle": "Confirmer avant d’ouvrir les liens externes",
+			"settingDescription": "Ctrl/Cmd+clic ouvre toujours un lien directement dans un nouvel onglet."
+		}
+	}
+}

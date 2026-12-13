@@ -2,6 +2,7 @@
 
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,8 @@ export default function InviteAcceptPage({
 }: {
 	params: Promise<{ token: string }>;
 }) {
+	const t = useTranslations("auth.invite");
+	const tf = useTranslations("auth.fields");
 	const { token } = use(params);
 	const router = useRouter();
 	const appearance = useAppearanceStore((state) => state.appearance);
@@ -65,7 +68,7 @@ export default function InviteAcceptPage({
 			});
 			router.push(result.twoFactorRequired ? "/auth?two_factor=required" : "/agents");
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, t("genericError")));
 			setIsLoading(false);
 		}
 	};
@@ -87,17 +90,17 @@ export default function InviteAcceptPage({
 									? appearanceLogoUrl(appearance.logoRevision)
 									: "/logo.svg"
 							}
-							alt={`${appearance.appName} logo`}
+							alt={t("logoAlt", { appName: appearance.appName })}
 							width={48}
 							height={48}
 							className="mb-2 size-12 object-contain"
 						/>
-						<span className="text-2xl">Invalid invite</span>
+						<span className="text-2xl">{t("invalidTitle")}</span>
 					</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<p className="text-sm text-muted-foreground text-center">
-						This invite link is invalid or has expired. Please ask your workspace admin for a new invite.
+						{t("invalidDescription")}
 					</p>
 				</CardContent>
 				<CardFooter>
@@ -105,7 +108,7 @@ export default function InviteAcceptPage({
 						className="w-full cursor-pointer"
 						onClick={() => { router.push("/auth"); }}
 					>
-						Go to sign in
+						{t("goToSignIn")}
 					</Button>
 				</CardFooter>
 			</Card>
@@ -124,17 +127,21 @@ export default function InviteAcceptPage({
 								? appearanceLogoUrl(appearance.logoRevision)
 								: "/logo.svg"
 						}
-						alt={`${appearance.appName} logo`}
+						alt={t("logoAlt", { appName: appearance.appName })}
 						width={48}
 						height={48}
 						className="mb-2 size-12 object-contain"
 					/>
-					<span className="text-2xl">Join {appearance.appName}</span>
+					<span className="text-2xl">{t("join", { appName: appearance.appName })}</span>
 				</CardTitle>
 				<p className="text-sm text-muted-foreground mt-2">
-					You&apos;ve been invited to{" "}
-					<span className="font-medium text-foreground">{inviteInfo?.workspaceName}</span>
-					{" "}as <span className="font-medium text-foreground">{inviteInfo?.role}</span>
+					{t.rich("invitedTo", {
+						workspace: inviteInfo?.workspaceName ?? "",
+						role: inviteInfo?.role ?? "",
+						strong: (chunks) => (
+							<span className="font-medium text-foreground">{chunks}</span>
+						),
+					})}
 				</p>
 			</CardHeader>
 
@@ -148,7 +155,7 @@ export default function InviteAcceptPage({
 						)}
 
 						<div className="space-y-2">
-							<Label htmlFor="email">Email</Label>
+							<Label htmlFor="email">{tf("email")}</Label>
 							<Input
 								id="email"
 								type="email"
@@ -160,24 +167,24 @@ export default function InviteAcceptPage({
 
 						<div className="grid gap-4 sm:grid-cols-2">
 							<div className="space-y-2">
-								<Label htmlFor="first-name">First name</Label>
+								<Label htmlFor="first-name">{t("firstName")}</Label>
 								<Input
 									id="first-name"
 									type="text"
 									autoComplete="given-name"
-									placeholder="John"
+									placeholder={t("firstNamePlaceholder")}
 									value={firstName}
 									onChange={(e) => { setFirstName(e.target.value); }}
 									required
 								/>
 							</div>
 							<div className="space-y-2">
-								<Label htmlFor="last-name">Last name</Label>
+								<Label htmlFor="last-name">{t("lastName")}</Label>
 								<Input
 									id="last-name"
 									type="text"
 									autoComplete="family-name"
-									placeholder="Doe"
+									placeholder={t("lastNamePlaceholder")}
 									value={lastName}
 									onChange={(e) => { setLastName(e.target.value); }}
 									required
@@ -186,7 +193,7 @@ export default function InviteAcceptPage({
 						</div>
 
 						<div className="space-y-2">
-							<Label htmlFor="password">Password</Label>
+							<Label htmlFor="password">{tf("password")}</Label>
 							<Input
 								id="password"
 								type="password"
@@ -203,7 +210,7 @@ export default function InviteAcceptPage({
 											: "opacity-0 -translate-y-1 pointer-events-none"
 									}`}
 								>
-									Password must be at least 8 characters
+									{tf("passwordMinLength")}
 								</p>
 							</div>
 						</div>
@@ -218,7 +225,7 @@ export default function InviteAcceptPage({
 							{isLoading && (
 								<Loader2 className="size-4 animate-spin" aria-hidden="true" />
 							)}
-							{isLoading ? "Creating account…" : "Create account"}
+							{isLoading ? t("creatingAccount") : t("createAccount")}
 						</Button>
 
 						{inviteInfo.googleEnabled && (
@@ -229,7 +236,7 @@ export default function InviteAcceptPage({
 									</div>
 									<div className="relative flex justify-center text-xs ">
 										<span className="bg-card px-2 text-muted-foreground">
-											Or continue with
+											{t("orContinueWith")}
 										</span>
 									</div>
 								</div>
@@ -264,7 +271,7 @@ export default function InviteAcceptPage({
 											fill="#EA4335"
 										/>
 									</svg>
-									Sign up with Google
+									{t("signUpWithGoogle")}
 								</Button>
 							</>
 						)}
@@ -304,7 +311,7 @@ export default function InviteAcceptPage({
 								fill="#EA4335"
 							/>
 						</svg>
-						Sign up with Google
+						{t("signUpWithGoogle")}
 					</Button>
 				</CardFooter>
 			)}

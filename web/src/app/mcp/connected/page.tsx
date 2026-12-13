@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { AuthShell } from "@/components/auth/auth-shell";
 
@@ -17,6 +18,7 @@ function closeWindow(onBlocked: () => void) {
 }
 
 function SuccessCard({ serverName }: { serverName: string | null }) {
+	const t = useTranslations("mcpServers.oauthConnected");
 	const [remaining, setRemaining] = useState(AUTO_CLOSE_SECONDS);
 	const [closeBlocked, setCloseBlocked] = useState(false);
 
@@ -43,10 +45,10 @@ function SuccessCard({ serverName }: { serverName: string | null }) {
 				</span>
 				<div className="min-w-0 flex-1">
 					<p className="truncate font-display text-[16px] font-semibold text-foreground">
-						{serverName ?? "MCP server"}
+						{serverName ?? t("fallbackServerName")}
 					</p>
 					<p className="mt-0.5 text-[13px] leading-5 text-body">
-						Your account is connected. Its tools are ready for your agents.
+						{t("successDescription")}
 					</p>
 				</div>
 			</div>
@@ -54,15 +56,15 @@ function SuccessCard({ serverName }: { serverName: string | null }) {
 			<div className="mt-4 border-t border-border pt-4">
 				{closeBlocked ? (
 					<p className="text-[13px] leading-5 text-body">
-						You can close this tab and return to Harnesst.
+						{t("closeTab")}
 					</p>
 				) : (
 					<>
 						<div className="flex items-center justify-between gap-3">
 							<p className="text-[13px] leading-5 text-body" aria-live="polite">
 								{remaining > 0
-									? `This window closes in ${remaining} second${remaining === 1 ? "" : "s"}.`
-									: "Closing this window…"}
+									? t("closesIn", { count: remaining })
+									: t("closing")}
 							</p>
 							<button
 								type="button"
@@ -73,7 +75,7 @@ function SuccessCard({ serverName }: { serverName: string | null }) {
 								}}
 								className="flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-md bg-foreground px-3 text-[12.5px] font-semibold text-background transition-colors hover:bg-foreground/90"
 							>
-								Close now
+								{t("closeNow")}
 							</button>
 						</div>
 						<div className="mt-3 h-1 overflow-hidden rounded-full bg-hover">
@@ -92,6 +94,7 @@ function SuccessCard({ serverName }: { serverName: string | null }) {
 }
 
 function ErrorCard({ message }: { message: string }) {
+	const t = useTranslations("mcpServers.oauthConnected");
 	const [closeBlocked, setCloseBlocked] = useState(false);
 
 	return (
@@ -105,7 +108,7 @@ function ErrorCard({ message }: { message: string }) {
 			</div>
 			{closeBlocked ? (
 				<p className="text-[13px] leading-5 text-body">
-					You can close this tab and return to Harnesst.
+					{t("closeTab")}
 				</p>
 			) : (
 				<button
@@ -117,7 +120,7 @@ function ErrorCard({ message }: { message: string }) {
 					}}
 					className="flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-md bg-foreground px-4 text-[13.5px] font-semibold text-background transition-colors hover:bg-foreground/90"
 				>
-					Close window
+					{t("closeWindow")}
 				</button>
 			)}
 		</>
@@ -125,6 +128,7 @@ function ErrorCard({ message }: { message: string }) {
 }
 
 function ConnectedContent() {
+	const t = useTranslations("mcpServers.oauthConnected");
 	const searchParams = useSearchParams();
 	const error = searchParams.get("error");
 	const serverName = searchParams.get("server");
@@ -132,9 +136,9 @@ function ConnectedContent() {
 	if (error) {
 		return (
 			<AuthShell
-				title="Connection failed"
-				description="The MCP server could not be connected to your account."
-				footer="You can start the connection again from Harnesst."
+				title={t("errorTitle")}
+				description={t("errorDescription")}
+				footer={t("errorFooter")}
 			>
 				<ErrorCard message={error} />
 			</AuthShell>
@@ -143,8 +147,8 @@ function ConnectedContent() {
 
 	return (
 		<AuthShell
-			title="You're all set"
-			description="Authorization succeeded. You can close this window and go back to Harnesst."
+			title={t("successTitle")}
+			description={t("successPageDescription")}
 		>
 			<SuccessCard serverName={serverName} />
 		</AuthShell>

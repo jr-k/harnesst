@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
 	AddToAgentsDialog,
@@ -11,6 +12,7 @@ import SkillEditor from "../components/skill-editor";
 import { useRoleGate } from "../lib/use-role-gate";
 
 export default function NewSkillPage() {
+	const t = useTranslations("skills.forbidden");
 	const router = useRouter();
 	const gate = useRoleGate("editor");
 	const [created, setCreated] = useState<AttachedResource | null>(null);
@@ -27,8 +29,8 @@ export default function NewSkillPage() {
 				onOpenChange={(open) => {
 					if (!open) router.push("/skills");
 				}}
-				title="Insufficient privileges"
-				message="Only an editor can add a skill to the library. Every skill already there is yours to use."
+				title={t("title")}
+				message={t("message")}
 			/>
 		);
 	}

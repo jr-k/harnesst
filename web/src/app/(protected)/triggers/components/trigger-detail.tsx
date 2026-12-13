@@ -8,9 +8,10 @@ import {
 	Play,
 	TriangleAlert,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Trigger } from "@/types/triggers";
 import {
-	describeSchedule,
+	describeScheduleAt,
 	formatRunAt,
 	parseCronExpression,
 } from "@/lib/triggers/schedule";
@@ -60,6 +61,9 @@ export default function TriggerDetail({
 	trigger,
 	startInEdit = false,
 }: TriggerDetailProps) {
+	const t = useTranslations("triggers.detail");
+	const tt = useTranslations("triggers");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const confirmDialog = useConfirmDialog();
 	const upsertTrigger = useTriggersStore((state) => state.upsertTrigger);
@@ -103,7 +107,7 @@ export default function TriggerDetail({
 	const handleToggleActive = (isActive: boolean) => {
 		setError(null);
 		updateTrigger(liveTrigger.id, { isActive }).catch((err: unknown) => {
-			setError(getApiErrorMessage(err, "Failed to update the trigger."));
+			setError(getApiErrorMessage(err, tt("errors.update")));
 		});
 	};
 
@@ -114,7 +118,7 @@ export default function TriggerDetail({
 			// No navigation — the run shows up in the sidebar with a loading dot.
 			await runTrigger(liveTrigger);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to run the trigger."));
+			setError(getApiErrorMessage(err, tt("errors.run")));
 		} finally {
 			setIsRunning(false);
 		}
@@ -123,10 +127,9 @@ export default function TriggerDetail({
 	const handleDelete = async () => {
 		if (
 			!(await confirmDialog({
-				title: "Delete this trigger?",
-				description:
-					"Its configuration will be removed permanently. Existing run history is unaffected.",
-				confirmLabel: "Delete trigger",
+				title: tt("deleteDialog.title"),
+				description: tt("deleteDialog.description"),
+				confirmLabel: tt("deleteDialog.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -137,7 +140,7 @@ export default function TriggerDetail({
 			await deleteTrigger(liveTrigger.id);
 			router.push("/triggers");
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to delete the trigger."));
+			setError(getApiErrorMessage(err, tt("errors.delete")));
 		}
 	};
 
@@ -167,7 +170,7 @@ export default function TriggerDetail({
 				setCopied(false);
 			}, 1800);
 		} catch {
-			setError("Could not copy the webhook URL.");
+			setError(t("copyError"));
 		}
 	};
 
@@ -189,8 +192,8 @@ export default function TriggerDetail({
 		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
 			<SubpageHeader
 				trail={[
-					{ label: "workspace" },
-					{ label: "triggers", href: "/triggers" },
+					{ label: tt("trail.workspace") },
+					{ label: tt("trail.triggers"), href: "/triggers" },
 					{ label: slugify(liveTrigger.name) },
 				]}
 			>
@@ -209,7 +212,7 @@ export default function TriggerDetail({
 					}}
 				>
 					<Play className="size-3" fill="currentColor" />
-					{isRunning ? "Starting…" : "Run now"}
+					{isRunning ? t("starting") : tt("actions.runNow")}
 				</HeaderButton>}
 				{liveTrigger.canManage && <HeaderPrimaryButton
 					href={`/triggers/${liveTrigger.id}?edit=1`}
@@ -217,13 +220,13 @@ export default function TriggerDetail({
 						setMode("edit");
 					})}
 				>
-					Edit
+					{tc("edit")}
 				</HeaderPrimaryButton>}
 				{liveTrigger.canManage && (
 					<DropdownMenu
 						items={[
 							{
-								label: "Delete trigger",
+								label: tt("deleteDialog.confirm"),
 								destructive: true,
 								onClick: () => {
 									void handleDelete();
@@ -252,7 +255,7 @@ export default function TriggerDetail({
 											: "text-meta dark:text-panel-dim"
 									}`}
 								>
-									{liveTrigger.isActive ? "Active" : "Paused"}
+									{liveTrigger.isActive ? tt("status.active") : tt("status.paused")}
 								</span>
 								<span className="size-[3px] rounded-full bg-faint dark:bg-white/20" />
 								<VisibilityBadge
@@ -264,31 +267,31 @@ export default function TriggerDetail({
 									{!liveTrigger.isActive &&
 									liveTrigger.runOnce &&
 									liveTrigger.lastRunAt ? (
-										"Ran once, now paused"
+										t("ranOnce")
 									) : liveTrigger.triggerType === "webhook" ? (
 										liveTrigger.isActive ? (
 											liveTrigger.runOnce ? (
-												"Listening for one POST request"
+												t("listeningOnce")
 											) : (
-												"Listening for POST requests"
+												t("listening")
 											)
 										) : (
-											"Webhook disabled"
+											t("webhookDisabled")
 										)
 									) : liveTrigger.isActive && liveTrigger.nextRunAt ? (
-										<>
-											{liveTrigger.runOnce ? "Runs once" : "Next run"}{" "}
-											<span className="font-mono">
-												{formatRunAt(
-													liveTrigger.nextRunAt,
-													liveTrigger.timezone,
-												)}
-											</span>
-										</>
+										t.rich(liveTrigger.runOnce ? "runsOnceAt" : "nextRunAt", {
+											when: formatRunAt(
+												liveTrigger.nextRunAt,
+												liveTrigger.timezone,
+											),
+											mono: (chunks) => (
+												<span className="font-mono">{chunks}</span>
+											),
+										})
 									) : liveTrigger.isActive ? (
-										"Next run pending"
+										t("nextRunPending")
 									) : (
-										"No scheduled runs"
+										t("noScheduledRuns")
 									)}
 								</span>
 							</>
@@ -300,17 +303,12 @@ export default function TriggerDetail({
 							<TriangleAlert className="mt-0.5 size-4 shrink-0" />
 							{liveTrigger.modelId ? (
 								<span>
-									The model used by this trigger (
-									{liveTrigger.modelDisplayName ?? liveTrigger.modelId}) is no
-									longer available in this workspace, so this trigger cannot
-									run. Choose another model in Edit, or ask a workspace admin
-									to re-enable it.
+									{t("modelUnavailable", {
+										model: liveTrigger.modelDisplayName ?? liveTrigger.modelId,
+									})}
 								</span>
 							) : (
-								<span>
-									No model is available in this workspace, so this trigger
-									cannot run. Ask a workspace admin to enable one.
-								</span>
+								<span>{t("noModel")}</span>
 							)}
 						</div>
 					)}
@@ -323,10 +321,10 @@ export default function TriggerDetail({
 
 					<TriggerSummaryBanner
 						trigger={liveTrigger}
-						agentName={agent?.name ?? "the agent"}
+						agentName={agent?.name}
 					/>
 
-					<EditorSection label="Agent">
+					<EditorSection label={t("agent")}>
 						<AgentPicker
 							value={liveTrigger.agentId}
 							onChange={() => {}}
@@ -334,11 +332,11 @@ export default function TriggerDetail({
 						/>
 					</EditorSection>
 
-					<EditorSection label="Settings">
+					<EditorSection label={t("settings")}>
 						<TriggerSettingsSummary trigger={liveTrigger} />
 					</EditorSection>
 
-					<EditorSection label="Instructions">
+					<EditorSection label={t("instructions")}>
 						<div className="flex flex-col rounded-[10px] border border-border bg-sidebar p-4 dark:bg-white/5">
 							<div className="mb-4 flex shrink-0 flex-wrap items-center gap-2 border-b border-hairline pb-3.5 dark:border-white/5">
 								<ModelPickerChip
@@ -376,10 +374,10 @@ export default function TriggerDetail({
 								key: "frequency",
 								label:
 									liveTrigger.triggerType === "schedule"
-										? "Frequency"
-										: "Webhook",
+										? tt("tabs.frequency")
+										: tt("tabs.webhook"),
 							},
-							...triggerResourceTabs(agentState.agent),
+							...triggerResourceTabs(agentState.agent, tt),
 						]}
 						value={rightTab}
 						onChange={setRightTab}
@@ -404,10 +402,7 @@ export default function TriggerDetail({
 									<div className="overflow-hidden rounded-[10px] border border-border bg-card">
 										<div className="p-5">
 											<p className="text-[15px] font-semibold text-foreground">
-												{describeSchedule(schedule).replace(
-													/, (?=[^,]*$)/,
-													" at ",
-												)}
+												{describeScheduleAt(schedule)}
 											</p>
 											<p className="mt-1 text-[11.5px] text-meta dark:text-panel-dim">
 												{liveTrigger.timezone}
@@ -415,7 +410,7 @@ export default function TriggerDetail({
 										</div>
 										<div className="border-t border-hairline px-4.5 pt-2.5 pb-1.5 dark:border-white/5">
 											<div className="px-0.5 pb-1 text-[10.5px] font-semibold text-meta dark:text-panel-dim">
-												Next runs
+												{tt("nextRuns.title")}
 											</div>
 											<NextRunsCard
 												bare
@@ -448,7 +443,7 @@ export default function TriggerDetail({
 												) : (
 													<Copy className="size-3.5" />
 												)}
-												{copied ? "Copied" : "Copy"}
+												{copied ? tc("copied") : tc("copy")}
 											</button>
 										</div>
 										<label className="flex cursor-pointer items-center gap-3 border-t border-hairline px-4 py-3 dark:border-white/5">
@@ -458,13 +453,15 @@ export default function TriggerDetail({
 											/>
 											<span className="min-w-0">
 												<span className="block text-[12.5px] font-semibold text-foreground">
-													Add <code>?wait=true</code> to the link
+													{t.rich("webhook.addParam", {
+														param: "?wait=true",
+														code: (chunks) => <code>{chunks}</code>,
+													})}
 												</span>
 												<span className="block text-[11.5px] leading-5 text-meta dark:text-panel-dim">
 													{waitForAnswer
-														? "Calls to this link stay open until the run finishes and return the agent's answer."
-														: "Calls to this link return immediately while the run continues in the background."}{" "}
-													Only the copied link changes, not the trigger.
+														? t("webhook.waitOn")
+														: t("webhook.waitOff")}
 												</span>
 											</span>
 										</label>
@@ -475,27 +472,32 @@ export default function TriggerDetail({
 											/>
 											<span className="min-w-0">
 												<span className="block text-[12.5px] font-semibold text-foreground">
-													Add <code>?append=true</code> to the link
+													{t.rich("webhook.addParam", {
+														param: "?append=true",
+														code: (chunks) => <code>{chunks}</code>,
+													})}
 												</span>
 												<span className="block text-[11.5px] leading-5 text-meta dark:text-panel-dim">
 													{appendInstructions
-														? "Instructions sent in the request are added after this trigger's instructions."
-														: "Instructions sent in the request replace this trigger's instructions."}{" "}
-													Only the copied link changes, not the trigger.
+														? t("webhook.appendOn")
+														: t("webhook.appendOff")}
 												</span>
 											</span>
 										</label>
 										<div className="border-t border-hairline px-4 py-3 dark:border-white/5">
 											<p className="text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-												Send JSON with optional <code>agent_id</code>,{" "}
-												<code>model_id</code>, and <code>instructions</code>.
-												Omitted fields use the defaults shown here.
+												{t.rich("webhook.payload", {
+													code: (chunks) => <code>{chunks}</code>,
+												})}
 											</p>
 										</div>
 									</div>
 								) : null}
 
-								<EditorSection label="Run history" hint="Last 30 days">
+								<EditorSection
+									label={t("runHistory")}
+									hint={t("runHistoryHint")}
+								>
 									<RunHistoryCard
 										triggerId={liveTrigger.id}
 										timezone={

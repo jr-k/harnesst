@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "arbejdsområde",
+		"triggers": "triggere",
+		"new": "ny"
+	},
+	"status": {
+		"active": "Aktiv",
+		"paused": "Sat på pause"
+	},
+	"actions": {
+		"new": "Ny trigger",
+		"runNow": "Kør nu",
+		"pause": "Sæt på pause",
+		"resume": "Genoptag",
+		"duplicate": "Dupliker"
+	},
+	"tabs": {
+		"frequency": "Hyppighed",
+		"webhook": "Webhook",
+		"mcp": "MCP-servere",
+		"skills": "Færdigheder",
+		"subagents": "Underagenter",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Push-notifikationer",
+		"runOnce": "Kør én gang",
+		"autoComplete": "Fuldfør automatisk"
+	},
+	"deleteDialog": {
+		"title": "Vil du slette denne trigger?",
+		"description": "Dens konfiguration fjernes permanent. Eksisterende kørselshistorik påvirkes ikke.",
+		"confirm": "Slet trigger"
+	},
+	"errors": {
+		"update": "Triggeren kunne ikke opdateres.",
+		"run": "Triggeren kunne ikke køres.",
+		"delete": "Triggeren kunne ikke slettes.",
+		"updateRetry": "Triggeren kunne ikke opdateres. Prøv igen.",
+		"runRetry": "Triggeren kunne ikke køres. Prøv igen.",
+		"deleteRetry": "Triggeren kunne ikke slettes. Prøv igen."
+	},
+	"selectTrigger": "Vælg {name}",
+	"unknownAgent": "Ukendt agent",
+	"modelUnavailable": "Model ikke tilgængelig",
+	"page": {
+		"title": "Triggere",
+		"intro": "Kør agenter automatisk efter en tidsplan eller fra en ekstern webhook.",
+		"searchPlaceholder": "Søg i triggere…"
+	},
+	"new": {
+		"heading": "Hvordan skal den starte?",
+		"intro": "Vælg den hændelse, der starter agenten. Triggertypen kan ikke ændres efter oprettelsen.",
+		"schedule": {
+			"title": "Tidsplan",
+			"description": "Kør en agent automatisk efter en tilbagevendende kalenderplan."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Udstil en unik URL, og kør en agent, hver gang den modtager en POST."
+		}
+	},
+	"editor": {
+		"create": "Opret trigger",
+		"saveError": "Triggeren kunne ikke gemmes.",
+		"discard": {
+			"title": "Vil du kassere ikke-gemte ændringer?",
+			"description": "Dine ændringer af triggeren går tabt og kan ikke gendannes.",
+			"confirm": "Kassér ændringer"
+		},
+		"name": {
+			"label": "Triggerens navn",
+			"placeholder": "Hvad gør denne trigger?"
+		},
+		"project": {
+			"label": "Projekt",
+			"placeholder": "Søg i projekter",
+			"none": "Intet projekt",
+			"inherited": "Adgangen nedarves fra {project}.",
+			"inheritedManage": "Adgangen nedarves fra {project}. Hvis du ændrer den her, deles hele projektet."
+		},
+		"folder": {
+			"label": "Mappe",
+			"placeholder": "Søg i mapper",
+			"root": "Projektets rod"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Giv triggerens ejer besked, når en kørsel er færdig, mislykkes eller kræver input.",
+		"runOnceWebhookDescription": "Sæt denne trigger på pause efter dens første webhook-kald, til en engangshandling. Kørslen og historikken bevares, og du kan genoptage den senere.",
+		"runOnceScheduleDescription": "Sæt denne trigger på pause, så snart den udløses, til en engangspåmindelse. Kørslen og historikken bevares, og du kan genoptage den senere.",
+		"autoCompleteDescription": "Markér hver kørsels samtale som fuldført, så snart den lykkes. Mislykkede kørsler og kørsler, der venter på en godkendelse, forbliver åbne.",
+		"instructions": {
+			"label": "Instruktioner",
+			"placeholder": "Beskeden, der sendes til agenten ved hver kørsel…"
+		},
+		"webhook": {
+			"title": "Der genereres en unik URL",
+			"description": "Hver POST starter en ny samtale. Du kan kopiere endpointet, når triggeren er oprettet.",
+			"overrides": "Valgfrie tilsidesættelser i POST",
+			"fallback": "Udeladte værdier falder tilbage til denne triggers konfiguration."
+		}
+	},
+	"detail": {
+		"starting": "Starter…",
+		"copyError": "Webhook-URL’en kunne ikke kopieres.",
+		"ranOnce": "Kørt én gang, nu sat på pause",
+		"listeningOnce": "Lytter efter én POST-anmodning",
+		"listening": "Lytter efter POST-anmodninger",
+		"webhookDisabled": "Webhook deaktiveret",
+		"runsOnceAt": "Kører én gang <mono>{when}</mono>",
+		"nextRunAt": "Næste kørsel <mono>{when}</mono>",
+		"nextRunPending": "Næste kørsel afventer",
+		"noScheduledRuns": "Ingen planlagte kørsler",
+		"modelUnavailable": "Modellen, som denne trigger bruger ({model}), er ikke længere tilgængelig i dette arbejdsområde, så triggeren kan ikke køre. Vælg en anden model under Rediger, eller bed en administrator af arbejdsområdet om at aktivere den igen.",
+		"noModel": "Der er ingen tilgængelig model i dette arbejdsområde, så denne trigger kan ikke køre. Bed en administrator af arbejdsområdet om at aktivere en.",
+		"agent": "Agent",
+		"settings": "Indstillinger",
+		"instructions": "Instruktioner",
+		"runHistory": "Kørselshistorik",
+		"runHistoryHint": "Seneste 30 dage",
+		"webhook": {
+			"addParam": "Tilføj <code>{param}</code> til linket",
+			"waitOn": "Kald til dette link forbliver åbne, indtil kørslen er færdig, og returnerer agentens svar. Kun det kopierede link ændres, ikke triggeren.",
+			"waitOff": "Kald til dette link returnerer med det samme, mens kørslen fortsætter i baggrunden. Kun det kopierede link ændres, ikke triggeren.",
+			"appendOn": "Instruktioner, der sendes i anmodningen, tilføjes efter denne triggers instruktioner. Kun det kopierede link ændres, ikke triggeren.",
+			"appendOff": "Instruktioner, der sendes i anmodningen, erstatter denne triggers instruktioner. Kun det kopierede link ændres, ikke triggeren.",
+			"payload": "Send JSON med valgfrie <code>agent_id</code>, <code>model_id</code> og <code>instructions</code>. Udeladte felter bruger standardværdierne vist her."
+		}
+	},
+	"summary": {
+		"title": "Hvad denne trigger gør",
+		"theAgent": "agenten",
+		"schedule": "{schedule} starter {agent} en ny samtale og udfører selv disse instruktioner.",
+		"cron": "Efter tidsplanen {cron} starter {agent} en ny samtale og udfører selv disse instruktioner.",
+		"webhook": "Når denne webhook modtager en POST, starter {agent} en ny samtale med disse standardværdier og eventuelle tilsidesættelser."
+	},
+	"list": {
+		"noProject": "Intet projekt",
+		"projectNotVisible": "Projektet er ikke synligt",
+		"optionState": "{label}: {enabled, select, true {til} other {fra}}",
+		"on": "Til",
+		"off": "Fra",
+		"copyName": "Kopi af {name}",
+		"duplicated": "Duplikeret som “{name}” og sat på pause.",
+		"duplicateError": "Triggeren kunne ikke duplikeres.",
+		"selectAllTriggers": "Vælg alle triggere",
+		"selectAll": "Vælg alle",
+		"columns": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"frequency": "Hyppighed",
+			"nextRun": "Næste kørsel",
+			"visibility": "Synlighed",
+			"options": "Indstillinger",
+			"usage": "Denne måned"
+		},
+		"onRequest": "Efter anmodning",
+		"bulkDelete": {
+			"title": "Vil du slette de valgte triggere?",
+			"description": "Deres konfigurationer fjernes permanent. Eksisterende kørselshistorik påvirkes ikke.",
+			"failed": "Sletningen mislykkedes."
+		},
+		"empty": {
+			"title": "Ingen triggere endnu",
+			"description": "Kør en agent efter en tidsplan eller fra en ekstern webhook."
+		},
+		"noMatch": "Ingen trigger matcher “{search}”.",
+		"clearSearch": "Ryd søgning",
+		"noScopeMatch": "Ingen trigger matcher dette synlighedsfilter.",
+		"noActive": "Ingen aktive triggere.",
+		"noPaused": "Ingen triggere på pause."
+	},
+	"card": {
+		"options": "Triggerindstillinger",
+		"runOnceHint": "Denne trigger sætter sig selv på pause, så snart den udløses.",
+		"autoComplete": "Fuldføres automatisk",
+		"autoCompleteHint": "Hver kørsels samtale markeres som fuldført, når den lykkes.",
+		"modelUnavailableHint": "Modellen, som denne trigger bruger ({model}), er ikke længere tilgængelig, så den kan ikke køre.",
+		"noModelHint": "Der er ingen tilgængelig model i dette arbejdsområde, så denne trigger kan ikke køre."
+	},
+	"resources": {
+		"noAgentTitle": "Vælg først en agent",
+		"noAgentDescription": "Dens tilladte værktøjer, sandbox, færdigheder og underagenter vises her.",
+		"loading": "Indlæser agentens ressourcer…",
+		"loadError": "Denne agents ressourcer kunne ikke indlæses.",
+		"search": {
+			"mcp": "Søg i MCP-servere og værktøjer",
+			"skills": "Søg i færdigheder",
+			"subagents": "Søg i underagenter",
+			"sandbox": "Søg i sandboxes"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Tilknyttet projekt",
+		"group": "Gruppe",
+		"project": "Projekt"
+	},
+	"nextRuns": {
+		"title": "Næste kørsler",
+		"error": "Denne tidsplan kan ikke beregnes.",
+		"empty": "Vælg en tidsplan for at se kommende kørsler."
+	},
+	"runHistory": {
+		"empty": "Ingen kørsler endnu.",
+		"running": "Kører",
+		"failed": "Mislykkedes"
+	},
+	"timezone": {
+		"searchLabel": "Søg i tidszoner",
+		"searchPlaceholder": "Søg efter tidszone…",
+		"empty": "Ingen tidszone fundet."
+	},
+	"defaultModel": {
+		"agent": "Agentens standard",
+		"workspace": "Arbejdsområdets standard"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Hver dag",
+			"weekdays": "Hverdage (man–fre)",
+			"weekly": "Én gang om ugen",
+			"biweekly": "Hver anden uge",
+			"monthly": "Én gang om måneden",
+			"custom": "Brugerdefineret…",
+			"raw": "Brugerdefineret cron"
+		},
+		"at": "kl.",
+		"openTimePicker": "Åbn tidsvælger",
+		"on": "På",
+		"onDay": "På dag",
+		"repeatEvery": "Gentag hver",
+		"units": {
+			"day": "{count, plural, one {dag} other {dage}}",
+			"week": "{count, plural, one {uge} other {uger}}",
+			"days": "dage",
+			"weeks": "uger"
+		},
+		"onDays": "På dagene",
+		"editAsCustom": "Rediger som brugerdefineret",
+		"timezone": "Tidszone",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#.}}",
+		"daily": "Hver dag",
+		"weekdays": "Hverdage",
+		"weekly": "Hver {day}",
+		"biweekly": "Hver anden uge, {day}",
+		"monthly": "Månedligt den {day, selectordinal, other {#.}}",
+		"everyNDays": "{count, plural, one {Hver dag} other {Hver #. dag}}",
+		"weeklyOn": "Hver uge om {days}",
+		"biweeklyOn": "Hver anden uge om {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} kl. {time}",
+		"today": "I dag, {time}",
+		"tomorrow": "I morgen, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

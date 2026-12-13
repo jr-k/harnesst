@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "बातचीत",
+		"agents": "एजेंट",
+		"triggers": "ट्रिगर",
+		"mcpServers": "MCP सर्वर",
+		"skills": "स्किल",
+		"usage": "उपयोग",
+		"users": "उपयोगकर्ता"
+	},
+	"pageTitles": {
+		"newAgent": "नया एजेंट",
+		"agentThreads": "एजेंट की बातचीत",
+		"agent": "एजेंट",
+		"agents": "एजेंट",
+		"newTrigger": "नया ट्रिगर",
+		"triggers": "ट्रिगर",
+		"addMcpServer": "MCP सर्वर जोड़ें",
+		"mcpServers": "MCP सर्वर",
+		"skills": "स्किल",
+		"usage": "उपयोग",
+		"users": "उपयोगकर्ता",
+		"projects": "प्रोजेक्ट",
+		"notifications": "सूचनाएँ",
+		"settings": "सेटिंग्स"
+	},
+	"account": {
+		"home": "होम",
+		"user": "उपयोगकर्ता",
+		"profile": "प्रोफ़ाइल",
+		"about": "परिचय",
+		"logOut": "लॉग आउट करें",
+		"workspace": "वर्कस्पेस"
+	},
+	"theme": {
+		"label": "थीम",
+		"light": "लाइट",
+		"system": "सिस्टम",
+		"dark": "डार्क"
+	},
+	"rail": {
+		"main": "मुख्य",
+		"conversations": "बातचीत",
+		"hideConversations": "बातचीत छिपाएँ",
+		"noAgentTitle": "बातचीत के लिए अभी कोई एजेंट नहीं है",
+		"noAgentCreate": "बातचीत शुरू करने के लिए एक एजेंट बनाएँ।",
+		"noAgentAsk": "किसी वर्कस्पेस संपादक से एजेंट बनाने के लिए कहें।",
+		"createAgent": "एजेंट बनाएँ"
+	},
+	"titleBar": {
+		"forward": "आगे",
+		"hideConversations": "बातचीत छिपाएँ",
+		"showConversations": "बातचीत दिखाएँ"
+	},
+	"supervision": {
+		"fallbackIdentity": "यह उपयोगकर्ता",
+		"message": "{identity} की निगरानी<muted> इस उपयोगकर्ता की अनुमतियों के साथ</muted>",
+		"exitError": "निगरानी से बाहर नहीं निकल सके।",
+		"exiting": "बाहर निकल रहे हैं…",
+		"exit": "निगरानी से बाहर निकलें"
+	},
+	"subpage": {
+		"unsaved": "सहेजा नहीं गया",
+		"readOnly": "केवल पढ़ने के लिए"
+	},
+	"workspacePage": {
+		"workspaceFallback": "वर्कस्पेस"
+	},
+	"noWorkspace": {
+		"openError": "वर्कस्पेस नहीं खुल सका। कृपया फिर से कोशिश करें।",
+		"chooseTitle": "वर्कस्पेस चुनें",
+		"createTitle": "वर्कस्पेस बनाएँ",
+		"chooseDescription": "वह वर्कस्पेस चुनें जिसे आप खोलना चाहते हैं।",
+		"createDescription": "आप अभी किसी भी वर्कस्पेस के सदस्य नहीं हैं। एजेंट, लोग और इंटीग्रेशन जोड़ना शुरू करने के लिए एक वर्कस्पेस बनाएँ।",
+		"signOut": "साइन आउट करें",
+		"createWorkspace": "वर्कस्पेस बनाएँ"
+	},
+	"thread": {
+		"untitled": "बिना शीर्षक की बातचीत",
+		"updateError": "बातचीत अपडेट नहीं हो सकी।",
+		"markRead": "पढ़ी गई के रूप में चिह्नित करें",
+		"markUnread": "अपठित के रूप में चिह्नित करें",
+		"markComplete": "पूर्ण के रूप में चिह्नित करें",
+		"reopen": "फिर से खोलें",
+		"move": "बातचीत ले जाएँ",
+		"delete": "बातचीत हटाएँ",
+		"running": "चल रही है",
+		"completed": "पूर्ण",
+		"open": "खुली"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "लागत उपलब्ध नहीं",
+			"unavailableDescription": "इन कॉल के लिए टोकन उपयोग या कैटलॉग मूल्य सहेजे नहीं गए। नई संगत मॉडल कॉल में उपयोग अपने आप शामिल होगा।",
+			"input": "इनपुट",
+			"cachedInput": "कैश किया गया इनपुट",
+			"cacheWrite": "कैश राइट",
+			"output": "आउटपुट",
+			"tokens": "टोकन",
+			"cost": "लागत",
+			"total": "कुल",
+			"partial": "{total, plural, one {# कॉल} other {# कॉल}} में से {unpriced} का कोई मूल्य या उपयोग नहीं है; यह उप-योग केवल मूल्य वाली कॉल को दर्शाता है।",
+			"unavailableLabel": "उपलब्ध नहीं",
+			"noCalls": "अभी तक कोई मॉडल कॉल दर्ज नहीं हुई।",
+			"estimated": "API मूल्यों पर अनुमानित। आपकी {name} सदस्यता इन कॉल को कवर करती है।"
+		},
+		"quota": {
+			"unavailableTitle": "कोटा उपलब्ध नहीं",
+			"unavailableDescription": "{name} ने आपकी सदस्यता का उपयोग नहीं बताया। थोड़ी देर बाद फिर से कोशिश करें।",
+			"plan": "{plan} प्लान",
+			"subscription": "सदस्यता",
+			"noLimit": "इस प्लान के लिए कोई उपयोग सीमा नहीं बताई गई।",
+			"limitReached": "उपयोग सीमा पूरी हो गई। सीमा रीसेट होने तक {name} नए अनुरोध स्वीकार नहीं करेगा।",
+			"resetsNow": "अभी रीसेट हो रहा है",
+			"resetsInMinutes": "{minutes} मिनट में रीसेट",
+			"resetsInHours": "{hours} घंटे {minutes} मिनट में रीसेट",
+			"resetsAt": "रीसेट: {date}"
+		},
+		"usage": {
+			"viewLabel": "उपयोग दृश्य",
+			"cost": "लागत",
+			"quota": "कोटा",
+			"modelAria": "मॉडल {name}",
+			"quotaAria": "{window}: {percent} उपयोग हुआ",
+			"costAria": "लागत {cost}",
+			"modelHint": "इस बातचीत में उपयोग किया गया मॉडल",
+			"mobileTitleWithQuota": "मॉडल, लागत और कोटा",
+			"mobileTitle": "मॉडल और लागत"
+		},
+		"project": {
+			"ariaLabel": "प्रोजेक्ट {label}",
+			"openPage": "प्रोजेक्ट पेज खोलें",
+			"openContext": "कॉन्टेक्स्ट खोलें",
+			"openInstructions": "निर्देश खोलें",
+			"openAria": "प्रोजेक्ट {label} खोलें",
+			"open": "प्रोजेक्ट खोलें"
+		},
+		"actions": {
+			"move": "ले जाएँ",
+			"moveToAnother": "दूसरे प्रोजेक्ट में ले जाएँ",
+			"moveToProject": "प्रोजेक्ट में ले जाएँ",
+			"moveHintAnother": "इस बातचीत को दूसरे प्रोजेक्ट में रखें",
+			"moveHint": "इस बातचीत को किसी प्रोजेक्ट में रखें",
+			"renameHint": "इस बातचीत को नया शीर्षक दें",
+			"renameAria": "बातचीत का नाम बदलें",
+			"deleteHint": "यह बातचीत और इसका इतिहास हटाएँ"
+		},
+		"mobile": {
+			"title": "शीर्षक",
+			"project": "प्रोजेक्ट",
+			"noProject": "कोई प्रोजेक्ट नहीं",
+			"move": "ले जाएँ",
+			"openOptions": "बातचीत के विकल्प खोलें",
+			"optionsTitle": "बातचीत के विकल्प",
+			"optionsDescription": "इस बातचीत और इसकी शेयरिंग सेटिंग्स को प्रबंधित करें।",
+			"notifications": "सूचनाएँ"
+		},
+		"memory": {
+			"enabledAria": "इस बातचीत के लिए मेमोरी चालू है",
+			"disabledAria": "इस बातचीत के लिए मेमोरी बंद है",
+			"on": "मेमोरी चालू",
+			"off": "मेमोरी बंद",
+			"onHint": "एजेंट इस बातचीत में मेमोरी याद कर सकता है और सहेज सकता है",
+			"offHint": "एजेंट यहाँ न मेमोरी याद करता है, न सहेजता है",
+			"settings": "मेमोरी सेटिंग्स",
+			"settingsHint": "देखें और प्रबंधित करें कि एजेंट को क्या याद है",
+			"settingsAria": "मेमोरी सेटिंग्स खोलें"
+		},
+		"notifications": {
+			"off": "इस बातचीत के लिए सूचनाएँ बंद हैं",
+			"blocked": "इस बातचीत के लिए सूचनाएँ चालू हैं, लेकिन यह ब्राउज़र उन्हें ब्लॉक करता है",
+			"browserOff": "इस बातचीत के लिए सूचनाएँ चालू हैं, लेकिन इस ब्राउज़र पर नहीं",
+			"notConfigured": "इस बातचीत के लिए सूचनाएँ चालू हैं, लेकिन इस सर्वर पर पुश कॉन्फ़िगर नहीं है",
+			"on": "इस बातचीत के लिए सूचनाएँ चालू हैं",
+			"switchAria": "इस बातचीत के लिए सूचनाएँ",
+			"toggleOn": "सूचनाएँ चालू",
+			"toggleOff": "सूचनाएँ बंद",
+			"settings": "सूचना सेटिंग्स",
+			"settingsHint": "नई बातचीत के लिए डिफ़ॉल्ट"
+		},
+		"agentHint": "एजेंट सेटिंग्स खोलें",
+		"noAccess": "पहुँच नहीं",
+		"startedByTrigger": "{agent} / ट्रिगर द्वारा शुरू की गई"
+	},
+	"tabs": {
+		"closeCompleted": "पूर्ण टैब बंद करें",
+		"closeAll": "सभी टैब बंद करें",
+		"closeTab": "टैब बंद करें",
+		"closeOthers": "अन्य टैब बंद करें",
+		"closeLeft": "बाईं ओर के टैब बंद करें",
+		"closeRight": "दाईं ओर के टैब बंद करें",
+		"unread": "अपठित",
+		"sheetTitle": "खुले टैब",
+		"conversationCount": "{count, plural, one {# बातचीत} other {# बातचीत}}",
+		"closeCompletedShort": "पूर्ण बंद करें",
+		"closeCompletedCount": "पूर्ण बंद करें ({count})",
+		"closeOthersShort": "अन्य बंद करें",
+		"closeAllShort": "सभी बंद करें",
+		"closeNamed": "{title} बंद करें",
+		"showAll": "{count, plural, one {# खुला टैब दिखाएँ} other {सभी # खुले टैब दिखाएँ}}",
+		"openConversations": "खुली बातचीत",
+		"newConversation": "नई बातचीत",
+		"options": "टैब विकल्प"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "बातचीत फ़िल्टर",
+			"sourceName": "बातचीत स्रोत फ़िल्टर",
+			"projectName": "बातचीत प्रोजेक्ट फ़िल्टर",
+			"completion": {
+				"mixed": {
+					"label": "सभी",
+					"description": "खुली और पूर्ण बातचीत दिखाई जा रही हैं"
+				},
+				"uncompleted": {
+					"label": "अपूर्ण",
+					"description": "केवल खुली बातचीत दिखाई जा रही हैं"
+				},
+				"completed": {
+					"label": "पूर्ण",
+					"description": "केवल पूर्ण बातचीत दिखाई जा रही हैं"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "सभी बातचीत",
+					"description": "बातचीत और ट्रिगर रन दिखाए जा रहे हैं"
+				},
+				"conversations": {
+					"label": "बातचीत",
+					"description": "केवल बातचीत दिखाई जा रही हैं"
+				},
+				"triggers": {
+					"label": "ट्रिगर रन",
+					"description": "केवल ट्रिगर रन दिखाए जा रहे हैं"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "सभी बातचीत",
+					"description": "प्रोजेक्ट वाली और बिना प्रोजेक्ट वाली बातचीत दिखाई जा रही हैं"
+				},
+				"inProject": {
+					"label": "किसी प्रोजेक्ट में",
+					"description": "केवल किसी प्रोजेक्ट से जुड़ी बातचीत दिखाई जा रही हैं"
+				},
+				"noProject": {
+					"label": "कोई प्रोजेक्ट नहीं",
+					"description": "केवल बिना प्रोजेक्ट वाली बातचीत दिखाई जा रही हैं"
+				}
+			}
+		},
+		"now": "अभी",
+		"today": "आज",
+		"yesterday": "कल",
+		"lastWeek": "पिछले 7 दिन",
+		"earlier": "पहले",
+		"showMore": "और दिखाएँ",
+		"showMoreCount": "{count} और दिखाएँ",
+		"searchAria": "बातचीत खोजें",
+		"clearSearch": "खोज साफ़ करें",
+		"newConversation": "नई बातचीत",
+		"bulkOptions": "बल्क विकल्प",
+		"bulkOptionsAria": "{count, plural, one {# चुनी गई बातचीत} other {# चुनी गई बातचीत}} के लिए बल्क विकल्प",
+		"deleteSelected": "{count, plural, one {# चुनी गई बातचीत हटाएँ} other {# चुनी गई बातचीत हटाएँ}}",
+		"viewLabel": "साइडबार दृश्य",
+		"threads": "बातचीत",
+		"projects": "प्रोजेक्ट",
+		"unreadCount": "{count} अपठित",
+		"recentThreads": "हाल की बातचीत",
+		"viewAll": "सभी बातचीत देखें",
+		"archivedAgent": "संग्रहीत एजेंट",
+		"lastRunFailed": "पिछला रन विफल रहा",
+		"slackThread": "Slack में शुरू की गई बातचीत",
+		"conversationCompleted": "बातचीत पूर्ण",
+		"conversationOpen": "बातचीत खुली है",
+		"select": "{title} चुनें",
+		"startedByTrigger": "ट्रिगर द्वारा शुरू की गई",
+		"moreOptions": "और विकल्प",
+		"noMatch": "कोई भी बातचीत इस खोज से मेल नहीं खाती।",
+		"bulkDelete": {
+			"title": "चुनी गई बातचीत हटाएँ?",
+			"description": "इनके संदेश और रन इतिहास स्थायी रूप से हटा दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+			"agentNote": "एजेंट: {name}",
+			"failed": "हटाना विफल रहा।"
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "व्यक्तिगत दृश्यता",
+			"workspace": "वर्कस्पेस दृश्यता",
+			"teams": "टीम दृश्यता",
+			"teamsNamed": "टीम दृश्यता: {teams}"
+		},
+		"deleteProject": {
+			"title": "{name} हटाएँ?",
+			"description": "बातचीत और ट्रिगर इस प्रोजेक्ट से अलग कर दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+			"confirm": "प्रोजेक्ट हटाएँ",
+			"error": "प्रोजेक्ट हटाया नहीं जा सका।"
+		},
+		"deleteFolder": {
+			"title": "{name} हटाएँ?",
+			"description": "इसकी बातचीत, ट्रिगर और उप-फ़ोल्डर एक स्तर ऊपर चले जाएँगे।",
+			"confirm": "फ़ोल्डर हटाएँ",
+			"error": "फ़ोल्डर हटाया नहीं जा सका।"
+		},
+		"deleteThread": {
+			"title": "यह बातचीत हटाएँ?",
+			"description": "संदेश और रन इतिहास स्थायी रूप से हटा दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+			"error": "बातचीत हटाई नहीं जा सकी।"
+		},
+		"empty": "अभी तक कोई प्रोजेक्ट नहीं",
+		"createProject": "प्रोजेक्ट बनाएँ",
+		"newProject": "नया प्रोजेक्ट",
+		"collapse": "{name} समेटें",
+		"expand": "{name} फैलाएँ",
+		"moreOptions": "{name} के लिए और विकल्प",
+		"newConversation": "नई बातचीत",
+		"newFolder": "नया फ़ोल्डर",
+		"editProject": "प्रोजेक्ट संपादित करें",
+		"renameOrMove": "नाम बदलें या ले जाएँ",
+		"changeColor": "रंग बदलें",
+		"folderColorError": "फ़ोल्डर का रंग सहेजा नहीं जा सका।",
+		"moveTrigger": "ट्रिगर ले जाएँ"
+	},
+	"completion": {
+		"reopenAria": "बातचीत फिर से खोलें",
+		"completeAria": "बातचीत को पूर्ण के रूप में चिह्नित करें",
+		"completeTitle": "पूर्ण के रूप में चिह्नित करें"
+	},
+	"placement": {
+		"project": "प्रोजेक्ट",
+		"folder": "फ़ोल्डर",
+		"noProject": "कोई प्रोजेक्ट नहीं",
+		"projectRoot": "प्रोजेक्ट रूट",
+		"searchProjects": "प्रोजेक्ट खोजें",
+		"searchFolders": "फ़ोल्डर खोजें",
+		"move": "ले जाएँ",
+		"moving": "ले जा रहे हैं…",
+		"trigger": {
+			"title": "ट्रिगर ले जाएँ",
+			"description": "{name} के लिए एक प्रोजेक्ट और फ़ोल्डर चुनें।",
+			"descriptionFallback": "इस ट्रिगर के लिए एक प्रोजेक्ट और फ़ोल्डर चुनें।",
+			"error": "ट्रिगर ले जाया नहीं जा सका।"
+		},
+		"thread": {
+			"title": "बातचीत ले जाएँ",
+			"titleBulk": "{count, plural, one {# बातचीत ले जाएँ} other {# बातचीत ले जाएँ}}",
+			"description": "{title} के लिए एक प्रोजेक्ट और फ़ोल्डर चुनें।",
+			"descriptionFallback": "इस बातचीत के लिए एक प्रोजेक्ट और फ़ोल्डर चुनें।",
+			"descriptionBulk": "चुनी गई बातचीत के लिए एक प्रोजेक्ट और फ़ोल्डर चुनें।",
+			"error": "बातचीत ले जाई नहीं जा सकी।",
+			"partialError": "{total, plural, one {# बातचीत} other {# बातचीत}} में से {failed} ले जाई नहीं जा सकीं।"
+		}
+	},
+	"folderDialog": {
+		"editTitle": "फ़ोल्डर संपादित करें",
+		"createTitle": "फ़ोल्डर बनाएँ",
+		"description": "इस फ़ोल्डर के लिए एक नाम, रंग और स्थान चुनें।",
+		"color": "रंग",
+		"defaultColor": "डिफ़ॉल्ट रंग",
+		"customColor": "कस्टम फ़ोल्डर रंग",
+		"parent": "पैरेंट फ़ोल्डर",
+		"saveError": "फ़ोल्डर सहेजा नहीं जा सका।",
+		"create": "फ़ोल्डर बनाएँ"
+	},
+	"projectDialog": {
+		"editTitle": "प्रोजेक्ट संपादित करें",
+		"createTitle": "प्रोजेक्ट बनाएँ",
+		"description": "बातचीत, ट्रिगर और फ़ोल्डर को एक साझा जगह में समूहित करें।",
+		"nameAndIcon": "नाम और आइकन",
+		"chooseEmoji": "प्रोजेक्ट इमोजी चुनें",
+		"namePlaceholder": "प्रोजेक्ट का नाम",
+		"clearEmoji": "प्रोजेक्ट इमोजी हटाएँ",
+		"useFolderIcon": "फ़ोल्डर आइकन का उपयोग करें",
+		"descriptionPlaceholder": "प्रोजेक्ट, उसका उद्देश्य और उसके लक्ष्यों का वर्णन करें।",
+		"saveError": "प्रोजेक्ट सहेजा नहीं जा सका।",
+		"create": "प्रोजेक्ट बनाएँ"
+	},
+	"workspaceSwitcher": {
+		"switchError": "वर्कस्पेस नहीं बदल सके। कृपया फिर से कोशिश करें।",
+		"ariaLabel": "वर्कस्पेस: {name}",
+		"loading": "लोड हो रहा है",
+		"unavailable": "वर्कस्पेस उपलब्ध नहीं",
+		"searchPlaceholder": "वर्कस्पेस खोजें…",
+		"searchAria": "वर्कस्पेस खोजें",
+		"retry": "वर्कस्पेस फिर से लोड करें",
+		"add": "वर्कस्पेस जोड़ें",
+		"edit": "{name} संपादित करें",
+		"empty": "कोई वर्कस्पेस नहीं मिला।"
+	},
+	"workspaceForm": {
+		"nameRequired": "वर्कस्पेस का नाम दर्ज करें।",
+		"preview": "पूर्वावलोकन",
+		"emojiAndColor": "इमोजी और रंग",
+		"chooseEmoji": "वर्कस्पेस इमोजी चुनें",
+		"clearEmojiAria": "वर्कस्पेस इमोजी हटाएँ",
+		"clearEmoji": "इमोजी हटाएँ",
+		"color": "वर्कस्पेस का रंग",
+		"clearColor": "रंग {color} हटाएँ",
+		"useColor": "रंग {color} का उपयोग करें",
+		"customColor": "कस्टम रंग",
+		"customColorAria": "कस्टम वर्कस्पेस रंग",
+		"image": "वर्कस्पेस की छवि",
+		"createTitle": "वर्कस्पेस बनाएँ",
+		"createDescription": "एजेंट, लोगों और इंटीग्रेशन के लिए एक अलग जगह बनाएँ।",
+		"createError": "वर्कस्पेस नहीं बन सका।",
+		"editTitle": "वर्कस्पेस संपादित करें",
+		"editDescription": "बदलें कि यह वर्कस्पेस अपने सदस्यों को कैसा दिखता है।",
+		"updateError": "वर्कस्पेस अपडेट नहीं हो सका।",
+		"lastWorkspace": "आप अपना आखिरी वर्कस्पेस नहीं हटा सकते",
+		"delete": "वर्कस्पेस हटाएँ",
+		"deleteTitle": "वर्कस्पेस हटाएँ?",
+		"deleteDescription": "यह <strong>{name}</strong> और इसके सभी एजेंट, बातचीत, रन, स्किल, MCP सर्वर, उपयोगकर्ताओं की सदस्यताएँ और सेटिंग्स स्थायी रूप से हटा देगा। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।",
+		"deleteConfirm": "पुष्टि के लिए <mono>{name}</mono> टाइप करें",
+		"deleteError": "वर्कस्पेस हटाया नहीं जा सका।"
+	},
+	"about": {
+		"description": "MCP-संचालित AI असिस्टेंट बनाने और चलाने के लिए एक ओपन-सोर्स वेब क्लाइंट।",
+		"frontend": "फ़्रंटएंड v{version}",
+		"backend": "बैकएंड v{version}",
+		"backendLoading": "बैकएंड …",
+		"backendUnavailable": "बैकएंड उपलब्ध नहीं",
+		"license": "AGPL-3.0-or-later के तहत लाइसेंस प्राप्त"
+	},
+	"renameThread": {
+		"title": "बातचीत का नाम बदलें",
+		"description": "इस बातचीत को नया शीर्षक दें",
+		"label": "शीर्षक",
+		"placeholder": "बातचीत का शीर्षक",
+		"error": "बातचीत का नाम नहीं बदला जा सका।"
+	},
+	"bulkMenu": {
+		"updateError": "बातचीत अपडेट नहीं हो सकीं।",
+		"partialError": "{total, plural, one {# बातचीत} other {# बातचीत}} में से {failed} अपडेट नहीं हो सकीं।",
+		"moveToProject": "प्रोजेक्ट में ले जाएँ…",
+		"withCount": "{label} ({count})"
+	}
+}

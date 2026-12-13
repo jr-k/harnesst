@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface PersonalHeaderNamesFieldProps {
 	names: string[];
@@ -17,29 +18,30 @@ export function PersonalHeaderNamesField({
 	onChange,
 	error,
 	inputClassName,
-	label = "Personal HTTP headers",
+	label,
 }: PersonalHeaderNamesFieldProps) {
+	const t = useTranslations("mcpServers.personalHeaders");
 	return (
 		<div className="flex flex-col gap-3">
 			<div className="flex items-center justify-between gap-3">
 				<span className="text-[13px] font-semibold text-foreground">
-					{label}
+					{label ?? t("label")}
 				</span>
 				<button
 					type="button"
 					onClick={() => {
 						onChange([...names, ""]);
 					}}
-					className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
+					className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 				>
 					<Plus className="size-3.5" />
-					Add header
+					{t("add")}
 				</button>
 			</div>
 			{names.map((name, index) => (
 				<div key={index} className="grid grid-cols-[minmax(0,1fr)_32px] gap-2">
 					<input
-						aria-label={`Personal header ${index + 1} name`}
+						aria-label={t("nameLabel", { index: index + 1 })}
 						placeholder="Authorization"
 						value={name}
 						onChange={(event) => {
@@ -54,7 +56,7 @@ export function PersonalHeaderNamesField({
 					/>
 					<button
 						type="button"
-						aria-label={`Remove personal header ${index + 1}`}
+						aria-label={t("remove", { index: index + 1 })}
 						onClick={() => {
 							onChange(names.filter((_, position) => position !== index));
 						}}

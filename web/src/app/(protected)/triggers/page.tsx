@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import TriggerList from "@/app/(protected)/triggers/components/trigger-list";
 import { ResourceScopeFilterDropdown } from "@/components/ui/resource-scope-filter";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
@@ -17,6 +18,8 @@ import { useTriggersStore } from "@/stores/triggers-store";
 import { useUserStore } from "@/stores/user-store";
 
 export default function TriggersPage() {
+	const t = useTranslations("triggers.page");
+	const tt = useTranslations("triggers");
 	const canCreate = useUserStore(
 		(state) => state.user !== null && state.user.role !== "member",
 	);
@@ -40,32 +43,34 @@ export default function TriggersPage() {
 	return (
 		<WorkspacePage
 			slug="triggers"
-			title="Triggers"
-			intro="Run agents automatically on a schedule or from an external webhook."
+			title={t("title")}
+			intro={t("intro")}
 			fillHeight={viewMode === "table"}
 			fullWidth
 			search={{
-				placeholder: "Search triggers…",
+				placeholder: t("searchPlaceholder"),
 				value: search,
 				onChange: setSearch,
 			}}
 			actions={canCreate ? (
 				<WorkspaceTopBarButton
-					aria-label="New trigger"
-					title="New trigger"
+					aria-label={tt("actions.new")}
+					title={tt("actions.new")}
 					className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
 					href="/triggers/new"
 				>
 					<Plus className="size-3.5" />
-					<span className="hidden lg:inline">New trigger</span>
+					<span className="hidden whitespace-nowrap lg:inline">
+						{tt("actions.new")}
+					</span>
 				</WorkspaceTopBarButton>
 			) : undefined}
 			headerRight={
 				<div className="flex w-full min-w-0 items-center gap-3">
 					<UnderlineTabs
 						tabs={[
-							{ key: "active", label: "Active", count: activeCount },
-							{ key: "paused", label: "Paused", count: pausedCount },
+							{ key: "active", label: tt("status.active"), count: activeCount },
+							{ key: "paused", label: tt("status.paused"), count: pausedCount },
 						]}
 						value={view}
 						onChange={setView}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
 	AlarmClock,
 	Building2,
@@ -104,18 +105,13 @@ function ProjectVisibilityIcon({
 	teamIds: string[];
 	teams: Team[];
 }) {
+	const t = useTranslations("layout.projectsTree.visibility");
 	const Icon =
 		visibility === "personal"
 			? LockKeyhole
 			: visibility === "teams"
 				? Users
 				: Building2;
-	const label =
-		visibility === "personal"
-			? "Personal"
-			: visibility === "teams"
-				? "Teams"
-				: "Workspace";
 	const selectedTeams =
 		visibility === "teams"
 			? teamIds
@@ -126,13 +122,19 @@ function ProjectVisibilityIcon({
 					.sort(compareTeams)
 			: [];
 	const detail =
-		selectedTeams.length > 0
-			? `${label}: ${selectedTeams.map((team) => team.name).join(", ")}`
-			: label;
+		visibility === "personal"
+			? t("personal")
+			: visibility === "teams"
+				? selectedTeams.length > 0
+					? t("teamsNamed", {
+							teams: selectedTeams.map((team) => team.name).join(", "),
+						})
+					: t("teams")
+				: t("workspace");
 	return (
 		<span
-			aria-label={`${detail} visibility`}
-			title={`${detail} visibility`}
+			aria-label={detail}
+			title={detail}
 			className="pointer-events-none absolute right-1 flex size-6 items-center justify-center text-sidebar-muted transition-opacity group-hover/project:opacity-0"
 		>
 			<span className="flex items-center gap-0.5">
@@ -166,6 +168,8 @@ export function ProjectsTree({
 	completionFilter: ThreadCompletionFilter;
 	closeMobile: () => void;
 }) {
+	const t = useTranslations("layout.projectsTree");
+	const tThread = useTranslations("layout.thread");
 	const router = useRouter();
 	const confirm = useConfirmDialog();
 	const workspaceId =
@@ -279,55 +283,46 @@ export function ProjectsTree({
 
 	const removeProject = async (project: ProjectTree) => {
 		const accepted = await confirm({
-			title: `Delete ${project.name}?`,
-			description:
-				"Conversations and triggers will be detached from this project. This cannot be undone.",
-			confirmLabel: "Delete project",
+			title: t("deleteProject.title", { name: project.name }),
+			description: t("deleteProject.description"),
+			confirmLabel: t("deleteProject.confirm"),
 			destructive: true,
 		});
 		if (!accepted) return;
 		try {
 			await deleteProject(project.id);
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The project could not be deleted."),
-			);
+			toast.error(getApiErrorMessage(error, t("deleteProject.error")));
 		}
 	};
 
 	const removeFolder = async (folder: ProjectFolder) => {
 		const accepted = await confirm({
-			title: `Delete ${folder.name}?`,
-			description:
-				"Its conversations, triggers, and child folders will move up one level.",
-			confirmLabel: "Delete folder",
+			title: t("deleteFolder.title", { name: folder.name }),
+			description: t("deleteFolder.description"),
+			confirmLabel: t("deleteFolder.confirm"),
 			destructive: true,
 		});
 		if (!accepted) return;
 		try {
 			await deleteFolder(folder.id);
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The folder could not be deleted."),
-			);
+			toast.error(getApiErrorMessage(error, t("deleteFolder.error")));
 		}
 	};
 
 	const removeThread = async (project: ProjectTree, thread: ProjectThread) => {
 		const accepted = await confirm({
-			title: "Delete this conversation?",
-			description:
-				"Messages and run history will be removed permanently. This cannot be undone.",
-			confirmLabel: "Delete conversation",
+			title: t("deleteThread.title"),
+			description: t("deleteThread.description"),
+			confirmLabel: tThread("delete"),
 			destructive: true,
 		});
 		if (!accepted) return;
 		try {
 			await threadsApi.deleteThread(thread.id);
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be deleted."),
-			);
+			toast.error(getApiErrorMessage(error, t("deleteThread.error")));
 			return;
 		}
 		removeStoredThread(thread.id);
@@ -342,9 +337,7 @@ export function ProjectsTree({
 			await setThreadCompleted(thread.id, thread.completedAt === null);
 			await refreshTree();
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
-			);
+			toast.error(getApiErrorMessage(error, tThread("updateError")));
 		}
 	};
 
@@ -353,7 +346,7 @@ export function ProjectsTree({
 			<div className="px-2 py-8 text-center group-data-[collapsible=icon]:hidden">
 				<Folder className="mx-auto size-5 text-sidebar-muted-highlight" />
 				<p className="mt-2 text-[12px] font-medium text-sidebar-muted">
-					No projects yet
+					{t("empty")}
 				</p>
 				<button
 					type="button"
@@ -364,7 +357,7 @@ export function ProjectsTree({
 					className="mt-3 inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-2.5 py-1.5 text-[11.5px] font-semibold text-sidebar-foreground"
 				>
 					<Plus className="size-3.5" />
-					Create project
+					{t("createProject")}
 				</button>
 				<ProjectDialog
 					open={projectDialogOpen}
@@ -388,7 +381,7 @@ export function ProjectsTree({
 						className="flex h-8 w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] px-2 text-[11.5px] font-semibold text-sidebar-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground"
 					>
 						<Plus className="size-3.5" />
-						New project
+						{t("newProject")}
 					</button>
 				</li>
 				{projects.map((project) => {
@@ -419,7 +412,11 @@ export function ProjectsTree({
 							>
 								<button
 									type="button"
-									aria-label={`${isOpen ? "Collapse" : "Expand"} ${project.name}`}
+									aria-label={
+										isOpen
+											? t("collapse", { name: project.name })
+											: t("expand", { name: project.name })
+									}
 									aria-expanded={isOpen}
 									onClick={() => {
 										toggleExpanded(project.id);
@@ -470,7 +467,7 @@ export function ProjectsTree({
 									trigger={
 										<button
 											type="button"
-											aria-label={`More options for ${project.name}`}
+											aria-label={t("moreOptions", { name: project.name })}
 											className="absolute right-1 z-10 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/project:opacity-100 focus-visible:opacity-100 data-[state=open]:bg-sidebar-accent data-[state=open]:opacity-100"
 										>
 											<MoreVertical className="size-3.5" />
@@ -478,7 +475,7 @@ export function ProjectsTree({
 									}
 									items={[
 										{
-											label: "New conversation",
+											label: t("newConversation"),
 											icon: <SquarePen />,
 											onClick: () => {
 												startConversation(project.id, null);
@@ -487,7 +484,7 @@ export function ProjectsTree({
 										...(project.canManage
 											? [
 													{
-														label: "New folder",
+														label: t("newFolder"),
 														icon: <FolderPlus />,
 														onClick: () => {
 															setFolderDialog({
@@ -498,7 +495,7 @@ export function ProjectsTree({
 														},
 													},
 													{
-														label: "Edit project",
+														label: t("editProject"),
 														icon: <Pencil />,
 														onClick: () => {
 															setEditingProject(project);
@@ -506,7 +503,7 @@ export function ProjectsTree({
 														},
 													},
 													{
-														label: "Delete project",
+														label: t("deleteProject.confirm"),
 														icon: <Trash2 />,
 														destructive: true,
 														onClick: () => {
@@ -639,6 +636,9 @@ function ProjectResources({
 	onDeleteThread?: (thread: ProjectThread) => void;
 	closeMobile: () => void;
 }) {
+	const t = useTranslations("layout.projectsTree");
+	const tThread = useTranslations("layout.thread");
+	const tc = useTranslations("common");
 	const setThreadReadState = useThreadsStore(
 		(state) => state.setThreadReadState,
 	);
@@ -666,15 +666,13 @@ function ProjectResources({
 		try {
 			await setThreadReadState(thread.id, !thread.isUnread);
 		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
-			);
+			toast.error(getApiErrorMessage(error, tThread("updateError")));
 		}
 	};
 
 	const saveFolderColor = (folder: ProjectFolder, color: string | null) => {
 		updateFolder(folder.id, { color }).catch((error: unknown) => {
-			toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+			toast.error(getApiErrorMessage(error, t("folderColorError")));
 		});
 	};
 
@@ -739,7 +737,7 @@ function ProjectResources({
 									trigger={
 										<button
 											type="button"
-											aria-label={`More options for ${folder.name}`}
+											aria-label={t("moreOptions", { name: folder.name })}
 											className="absolute right-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/folder:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
 										>
 											<MoreVertical className="size-3.5" />
@@ -747,7 +745,7 @@ function ProjectResources({
 									}
 									items={[
 										{
-											label: "New conversation",
+											label: t("newConversation"),
 											icon: <SquarePen />,
 											onClick: () => {
 												onStartConversation(project.id, folder.id);
@@ -756,28 +754,28 @@ function ProjectResources({
 										...(project.canManage
 											? [
 													{
-														label: "New folder",
+														label: t("newFolder"),
 														icon: <FolderPlus />,
 														onClick: () => {
 															onCreateFolder(folder.id);
 														},
 													},
 													{
-														label: "Rename or move",
+														label: t("renameOrMove"),
 														icon: <FolderInput />,
 														onClick: () => {
 															onEditFolder(folder);
 														},
 													},
 													{
-														label: "Change color",
+														label: t("changeColor"),
 														icon: <Palette />,
 														onClick: () => {
 															request(folder.id);
 														},
 													},
 													{
-														label: "Delete folder",
+														label: t("deleteFolder.confirm"),
 														icon: <Trash2 />,
 														destructive: true,
 														onClick: () => {
@@ -818,7 +816,7 @@ function ProjectResources({
 			})}
 			{threads.map((thread) => {
 				const owned = thread.canManage;
-				const title = thread.title?.trim() || "Untitled conversation";
+				const title = thread.title?.trim() || tThread("untitled");
 				const active =
 					pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
 				return (
@@ -877,7 +875,7 @@ function ProjectResources({
 								trigger={
 									<button
 										type="button"
-										aria-label={`More options for ${title}`}
+										aria-label={t("moreOptions", { name: title })}
 										className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
 									>
 										<MoreVertical className="size-3.5" />
@@ -888,8 +886,8 @@ function ProjectResources({
 										? [
 												{
 													label: thread.isUnread
-														? "Mark as read"
-														: "Mark as unread",
+														? tThread("markRead")
+														: tThread("markUnread"),
 													icon: thread.isUnread ? <MailOpen /> : <Mail />,
 													onClick: () => {
 														void toggleReadState(thread);
@@ -902,8 +900,8 @@ function ProjectResources({
 												{
 													label:
 														thread.completedAt === null
-															? "Mark as complete"
-															: "Reopen",
+															? tThread("markComplete")
+															: tThread("reopen"),
 													icon:
 														thread.completedAt === null ? (
 															<CircleCheck />
@@ -919,7 +917,7 @@ function ProjectResources({
 									...(owned
 										? [
 												{
-													label: "Move conversation",
+													label: tThread("move"),
 													icon: <FolderInput />,
 													onClick: () => {
 														onMoveThread({
@@ -931,7 +929,7 @@ function ProjectResources({
 													},
 												},
 												{
-													label: "Rename",
+													label: tc("rename"),
 													icon: <Pencil />,
 													onClick: () => {
 														onRenameThread({
@@ -945,7 +943,7 @@ function ProjectResources({
 									...(onDeleteThread && thread.canDelete
 										? [
 												{
-													label: "Delete conversation",
+													label: tThread("delete"),
 													icon: <Trash2 />,
 													destructive: true,
 													onClick: () => {
@@ -977,7 +975,7 @@ function ProjectResources({
 							trigger={
 								<button
 									type="button"
-									aria-label={`More options for ${trigger.name}`}
+									aria-label={t("moreOptions", { name: trigger.name })}
 									className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
 								>
 									<MoreVertical className="size-3.5" />
@@ -985,7 +983,7 @@ function ProjectResources({
 							}
 							items={[
 								{
-									label: "Move trigger",
+									label: t("moveTrigger"),
 									icon: <FolderInput />,
 									onClick: () => {
 										onMoveTrigger({

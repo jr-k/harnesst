@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "此通知链接不完整。",
+		"noWorkspaceAccess": "你已无权访问此工作区。",
+		"switchFailed": "无法切换到通知所属的工作区。",
+		"errorTitle": "无法打开对话",
+		"opening": "正在打开对话…"
+	}
+}

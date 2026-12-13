@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Le modèle a refusé de répondre"
+	},
+	"error": {
+		"dismiss": "Ignorer l’erreur"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {tâche} other {tâches}}"
+	},
+	"loader": {
+		"title": "Chargement"
+	},
+	"modelSelector": {
+		"logoAlt": "Logo {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Ouvrir le lien externe\u00a0?",
+			"description": "Ce lien mène vers un site externe\u00a0:",
+			"confirm": "Ouvrir le lien"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Ouvrir {path}"
+	},
+	"streamdown": {
+		"close": "Fermer",
+		"copied": "Copié",
+		"copyCode": "Copier le code",
+		"copyLink": "Copier le lien",
+		"copyTable": "Copier le tableau",
+		"copyTableAsCsv": "Copier le tableau en CSV",
+		"copyTableAsMarkdown": "Copier le tableau en Markdown",
+		"copyTableAsTsv": "Copier le tableau en TSV",
+		"downloadDiagram": "Télécharger le diagramme",
+		"downloadDiagramAsMmd": "Télécharger le diagramme en MMD",
+		"downloadDiagramAsPng": "Télécharger le diagramme en PNG",
+		"downloadDiagramAsSvg": "Télécharger le diagramme en SVG",
+		"downloadFile": "Télécharger le fichier",
+		"downloadImage": "Télécharger l’image",
+		"downloadTable": "Télécharger le tableau",
+		"downloadTableAsCsv": "Télécharger le tableau en CSV",
+		"downloadTableAsMarkdown": "Télécharger le tableau en Markdown",
+		"errorMermaid": "Impossible d’afficher le graphique Mermaid",
+		"exitFullscreen": "Quitter le plein écran",
+		"externalLinkWarning": "Vous allez ouvrir un site externe.",
+		"imageNotAvailable": "Image indisponible",
+		"mermaidAriaLabel": "Graphique Mermaid",
+		"openExternalLink": "Ouvrir le lien externe\u00a0?",
+		"openLink": "Ouvrir le lien",
+		"resetView": "Réinitialiser le zoom et la position",
+		"viewFullscreen": "Afficher en plein écran",
+		"zoomIn": "Zoom avant",
+		"zoomOut": "Zoom arrière"
+	},
+	"markdownTable": {
+		"download": "Télécharger le tableau",
+		"downloadAs": "Télécharger le tableau en {format}",
+		"viewFullscreen": "Afficher en plein écran",
+		"exitFullscreen": "Quitter le plein écran"
+	},
+	"attachments": {
+		"source": "Source",
+		"image": "Image",
+		"attachment": "Pièce jointe",
+		"attachmentPreview": "Aperçu de la pièce jointe"
+	},
+	"chainOfThought": {
+		"working": "En cours",
+		"worked": "Terminé",
+		"toolCalls": "{count, plural, one {<n>#</n> appel d’outil} other {<n>#</n> appels d’outils}}",
+		"subagents": "{count, plural, one {<n>#</n> sous-agent} other {<n>#</n> sous-agents}}",
+		"thinking": "Réflexion…",
+		"reasoning": "Raisonnement",
+		"reasoned": "Raisonnement terminé",
+		"needsApproval": "Approbation requise",
+		"needsInput": "Réponse requise"
+	},
+	"threadMap": {
+		"rank": "Demande <n>{rank}</n> sur {total}",
+		"responseTime": "Temps de réponse\u00a0: {duration}",
+		"showMap": "Afficher le plan des demandes",
+		"mapLabel": "Plan des demandes de la conversation",
+		"goToPrompt": "Aller à la demande {number}\u00a0: {text}",
+		"withAttachments": "Demande avec pièces jointes"
+	},
+	"promptInput": {
+		"removeAttachment": "Retirer la pièce jointe",
+		"attachmentsUnsupported": "Ce modèle ne prend pas en charge les pièces jointes",
+		"uploadFiles": "Importer des fichiers",
+		"placeholder": "Comment puis-je vous aider\u00a0?",
+		"errors": {
+			"noneAccepted": "Aucun fichier ne correspond aux types acceptés.",
+			"allTooLarge": "Tous les fichiers dépassent la taille maximale.",
+			"tooMany": "Trop de fichiers. Certains n’ont pas été ajoutés.",
+			"someNotAccepted": "Certains fichiers ne correspondent pas aux types acceptés.",
+			"someTooLarge": "Certains fichiers dépassent la taille maximale."
+		}
+	}
+}

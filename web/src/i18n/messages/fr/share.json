@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Conversation partagée",
+	"unavailableTitle": "Conversation indisponible",
+	"unavailableDescription": "Ce lien est invalide ou la publication a été retirée.",
+	"published": "Publiée le {date}",
+	"memoriesOn": "Mémoire activée",
+	"memoriesOff": "Mémoire désactivée",
+	"activitySummary": "{messages, plural, one {# message} other {# messages}} et {tools, plural, one {# appel d’outil} other {# appels d’outils}}",
+	"messageCount": "{count, plural, one {# message} other {# messages}}",
+	"callCount": "/ {count, plural, one {# appel} other {# appels}}",
+	"readOnly": "Lecture seule",
+	"reasoning": "Raisonnement",
+	"promptSent": "Prompt envoyé : {date}",
+	"responseTime": "Temps de réponse : {duration}",
+	"codeExecution": "Exécution de code",
+	"webSearch": "Recherche web",
+	"imageUnavailable": "Cette image partagée est indisponible.",
+	"downloadFile": "Télécharger {filename}",
+	"fileSizeUnavailable": "{size} / Indisponible",
+	"units": {
+		"bytes": "{size} o",
+		"kilobytes": "{size} Ko",
+		"megabytes": "{size} Mo"
+	},
+	"toolCall": {
+		"completed": "Terminé",
+		"failed": "Échec",
+		"incomplete": "Incomplet",
+		"truncated": "Aperçu affiché. Le résultat d’origine contient {count, plural, one {# caractère} other {# caractères}}."
+	},
+	"activity": {
+		"title": "Activité de la conversation",
+		"yourMessages": "Vos messages",
+		"assistantMessages": "Messages de l’assistant",
+		"completedToolCalls": "Appels d’outils terminés",
+		"failedToolCalls": "Appels d’outils en échec",
+		"incompleteToolCalls": "Appels d’outils incomplets",
+		"explanation": "Un appel d’outil est une action demandée à un serveur MCP ou à la sandbox."
+	},
+	"cost": {
+		"unavailable": "Coût indisponible",
+		"details": "Détail du coût",
+		"modelCalls": "Appels au modèle",
+		"tokens": "Jetons",
+		"cost": "Coût",
+		"total": "Total",
+		"knownSubtotal": "Sous-total connu",
+		"input": "Entrée",
+		"cachedInput": "Entrée en cache",
+		"cacheWrite": "Écriture en cache",
+		"output": "Sortie",
+		"incompleteSubtotal": "Sur {total, plural, one {# appel au modèle} other {# appels au modèle}}, {unpriced, plural, one {# n’a} other {# n’ont}} ni prix ni utilisation. Ce sous-total ne couvre que les appels tarifés.",
+		"incompleteTotal": "Sur {total, plural, one {# appel au modèle} other {# appels au modèle}}, {unpriced, plural, one {# n’a} other {# n’ont}} ni prix ni utilisation conservés."
+	}
+}

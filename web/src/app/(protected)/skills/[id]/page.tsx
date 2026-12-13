@@ -5,6 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Skill } from "@/types/skills";
 import { useSkillsStore } from "@/stores/skills-store";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import SkillEditor, {
 	type SkillEditorTab,
 } from "../components/skill-editor";
@@ -42,7 +43,10 @@ export default function SkillPage() {
 				if (current) {
 					setFailed({
 						id,
-						message: getApiErrorMessage(err, "This skill could not be loaded."),
+						message: getApiErrorMessage(
+							err,
+							getTranslator("skills.editor")("loadError"),
+						),
 					});
 				}
 			});

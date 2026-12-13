@@ -2,11 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { History, RotateCw, Settings2, X } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { WorkspacePage } from "@/components/layout/workspace-page";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getUsageReport } from "@/lib/api/resources/usage";
-import { CHANNEL_META, formatMoney, formatRange, isoDate, parseIsoDate } from "@/lib/usage/format";
+import {
+	CHANNEL_META,
+	formatMoney,
+	formatPercent,
+	formatRange,
+	isoDate,
+	parseIsoDate,
+} from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import { useUsageSummariesStore } from "@/stores/usage-summaries-store";
 import { useUserStore } from "@/stores/user-store";
@@ -19,7 +27,6 @@ import type {
 	UsageScope,
 } from "@/types/usage";
 import {
-	DIMENSION_LABELS,
 	type FilterDimension,
 	RisingUsage,
 	UsageBreakdown,
@@ -48,11 +55,12 @@ const FILTER_DIMENSIONS: FilterDimension[] = [
 	"channel",
 ];
 
-const SCOPE_LABELS: Record<UsageScope, string> = {
-	personal: "My usage",
-	workspace: "Workspace",
-	instance: "All workspaces",
-};
+/** Keys of the `usage` namespace. */
+const SCOPE_LABELS = {
+	personal: "scopes.personal",
+	workspace: "scopes.workspace",
+	instance: "scopes.instance",
+} as const satisfies Record<UsageScope, string>;
 
 const PANEL =
 	"rounded-2xl border border-hairline bg-white dark:border-white/10 dark:bg-card";
@@ -127,6 +135,9 @@ function useFilters() {
 }
 
 export default function UsagePage() {
+	const t = useTranslations("usage");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const user = useUserStore((state) => state.user);
 	const workspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
 	const invalidateSummaries = useUsageSummariesStore((state) => state.invalidate);
@@ -188,7 +199,7 @@ export default function UsagePage() {
 			})
 			.catch((caught: unknown) => {
 				if (cancelled) return;
-				setError(getApiErrorMessage(caught, "Failed to load usage."));
+				setError(getApiErrorMessage(caught, t("page.loadFailed")));
 			})
 			.finally(() => {
 				if (!cancelled) setSettledKey(requestKey);
@@ -204,7 +215,6 @@ export default function UsagePage() {
 	const currency = report?.currency.code ?? "EUR";
 	const days = report ? rangeDays(report.start, report.end) : 0;
 	const compare = range.preset !== "all";
-	const previousLabel = `the previous ${days} ${days === 1 ? "day" : "days"}`;
 	const today = isoDate(new Date());
 
 	const activeFilters = FILTER_DIMENSIONS.filter((dimension) => filters[dimension]).map(
@@ -212,12 +222,14 @@ export default function UsagePage() {
 			const id = filters[dimension];
 			const label =
 				dimension === "channel"
-					? (CHANNEL_META[id as UsageChannel]?.label ?? id)
+					? id in CHANNEL_META
+						? t(CHANNEL_META[id as UsageChannel].labelKey)
+						: id
 					: (report?.filterLabels[dimension] ??
 						report?.breakdowns[dimension]?.find((row) => row.key === id)?.label);
 			return {
 				dimension,
-				label: label ?? `Unknown ${DIMENSION_LABELS[dimension].singular.toLowerCase()}`,
+				label: label ?? t("page.unknownFilter", { dimension }),
 			};
 		},
 	);
@@ -233,12 +245,8 @@ export default function UsagePage() {
 	return (
 		<WorkspacePage
 			slug="usage"
-			title="Usage"
-			intro={
-				scope === "personal"
-					? "Tokens and estimated cost of your model calls, from chats, triggers and integrations."
-					: "Tokens and estimated cost of every model call, by channel, agent, project and trigger. Spot what really consumes and keep the budget in check."
-			}
+			title={t("page.title")}
+			intro={scope === "personal" ? t("page.introPersonal") : t("page.intro")}
 			fullWidth
 			actions={
 				isAdmin ? (
@@ -250,7 +258,7 @@ export default function UsagePage() {
 						}}
 					>
 						<Settings2 className="size-3.5" />
-						<span className="hidden sm:inline">Currency and budget</span>
+						<span className="hidden sm:inline">{t("page.currencyAndBudget")}</span>
 					</button>
 				) : undefined
 			}
@@ -264,8 +272,8 @@ export default function UsagePage() {
 					/>
 					{scopeOptions.length > 1 && (
 						<Segmented
-							label="Scope"
-							options={scopeOptions.map((key) => ({ key, label: SCOPE_LABELS[key] }))}
+							label={t("page.scope")}
+							options={scopeOptions.map((key) => ({ key, label: t(SCOPE_LABELS[key]) }))}
 							value={scope}
 							onChange={(key) => {
 								setScopeParam(key === "workspace" ? "" : key);
@@ -281,11 +289,11 @@ export default function UsagePage() {
 						}}
 					/>
 					<Segmented
-						label="Interval"
+						label={t("page.interval")}
 						options={granularities
 							.slice()
 							.sort((a, b) => ["day", "week", "month"].indexOf(a) - ["day", "week", "month"].indexOf(b))
-							.map((key) => ({ key, label: GRANULARITY_LABELS[key] }))}
+							.map((key) => ({ key, label: t(GRANULARITY_LABELS[key]) }))}
 						value={granularity}
 						onChange={(key) => {
 							setIntervalParam(key === granularities[0] ? "" : key);
@@ -307,10 +315,10 @@ export default function UsagePage() {
 								key={filter.dimension}
 								className="flex items-center gap-1 rounded-full border border-border bg-hover py-0.5 pr-1 pl-2.5 font-medium text-foreground dark:border-white/15 dark:bg-white/10 dark:text-foreground"
 							>
-								{DIMENSION_LABELS[filter.dimension].singular}: {filter.label}
+								{t("page.activeFilter", { dimension: filter.dimension, label: filter.label })}
 								<button
 									type="button"
-									aria-label={`Remove ${DIMENSION_LABELS[filter.dimension].singular.toLowerCase()} filter`}
+									aria-label={t("page.removeFilter", { dimension: filter.dimension })}
 									className="flex size-5 cursor-pointer items-center justify-center rounded-full hover:bg-hover"
 									onClick={() => {
 										setFilter[filter.dimension]("");
@@ -328,7 +336,7 @@ export default function UsagePage() {
 									for (const dimension of FILTER_DIMENSIONS) setFilter[dimension]("");
 								}}
 							>
-								Clear all
+								{t("page.clearAll")}
 							</button>
 						)}
 					</div>
@@ -337,8 +345,7 @@ export default function UsagePage() {
 				{report && !report.backfillCompleted && (
 					<div className="flex items-center gap-2.5 rounded-[10px] border border-border bg-hover px-4 py-2.5 text-[13px] text-foreground dark:border-white/10 dark:bg-white/5 dark:text-foreground">
 						<History className="size-4 shrink-0" />
-						Importing usage from past conversations. Totals before tracking
-						started may still grow.
+						{t("page.backfilling")}
 					</div>
 				)}
 
@@ -353,7 +360,7 @@ export default function UsagePage() {
 							}}
 						>
 							<RotateCw className="size-3.5" />
-							Try again
+							{tc("retry")}
 						</button>
 					</div>
 				) : !report ? (
@@ -366,7 +373,6 @@ export default function UsagePage() {
 							currency={currency}
 							days={days}
 							compare={compare}
-							previousLabel={previousLabel}
 							// The budget covers the whole workspace, not a filtered slice.
 							budget={activeFilters.length === 0 ? report.budget : null}
 							canManage={isAdmin && scope === "workspace" && activeFilters.length === 0}
@@ -380,20 +386,19 @@ export default function UsagePage() {
 								<div className="mb-5 flex flex-wrap items-start justify-between gap-3">
 									<div>
 										<h2 className="text-[15px] font-bold text-foreground">
-											{metric === "cost" ? "Spend over time" : "Tokens over time"}
+											{metric === "cost" ? t("page.spendOverTime") : t("page.tokensOverTime")}
 										</h2>
 										<p className="mt-0.5 text-[12.5px] text-meta dark:text-panel-dim">
-											{GRANULARITY_LABELS[granularity]} totals.{" "}
 											{metric === "cost"
-												? "Bars are split by channel; dots mark periods above twice the average."
-												: "Dots mark periods above twice the average."}
+												? t("page.chartHintCost", { granularity })
+												: t("page.chartHintTokens", { granularity })}
 										</p>
 									</div>
 									<Segmented
-										label="Chart metric"
+										label={t("page.chartMetric")}
 										options={[
-											{ key: "cost", label: "Cost" },
-											{ key: "tokens", label: "Tokens" },
+											{ key: "cost", label: t("page.metricCost") },
+											{ key: "tokens", label: t("page.metricTokens") },
 										]}
 										value={metric}
 										onChange={setMetric}
@@ -402,11 +407,10 @@ export default function UsagePage() {
 								{report.totals.calls === 0 ? (
 									<div className="flex h-[232px] flex-col items-center justify-center gap-1 text-center">
 										<p className="text-[14px] font-semibold text-foreground">
-											No model calls in this period
+											{t("page.emptyTitle")}
 										</p>
 										<p className="max-w-[340px] text-[12.5px] text-meta">
-											Usage appears here as soon as an agent answers in a chat,
-											a trigger runs or someone talks to it from Slack.
+											{t("page.emptyDescription")}
 										</p>
 									</div>
 								) : (
@@ -432,7 +436,7 @@ export default function UsagePage() {
 									breakdowns={report.breakdowns}
 									currency={currency}
 									totalCost={report.totals.cost}
-									previousLabel={previousLabel}
+									previousDays={days}
 									onSelect={selectFilter}
 								/>
 							) : (
@@ -453,14 +457,19 @@ export default function UsagePage() {
 						/>
 
 						<p className="max-w-[760px] text-[12px] leading-[1.6] text-meta dark:text-panel-dim">
-							Costs are estimates from catalog model prices
 							{report.currency.code === "USD"
-								? "."
-								: `, converted at 1 USD = ${report.currency.usdRate} ${report.currency.code}.`}{" "}
-							Calls on models without a catalog price count their tokens but
-							not their cost.
+								? t("page.footnote.costs")
+								: t("page.footnote.costsConverted", {
+										rate: report.currency.usdRate,
+										currency: report.currency.code,
+									})}{" "}
+							{t("page.footnote.unpriced")}
 							{report.trackingStartedAt &&
-								` Usage has been recorded live since ${parseIsoDate(report.trackingStartedAt).toLocaleDateString(undefined, { dateStyle: "medium" })}; earlier usage was rebuilt from conversation history.`}
+								` ${t("page.footnote.trackingStarted", {
+									date: parseIsoDate(report.trackingStartedAt).toLocaleDateString(locale, {
+										dateStyle: "medium",
+									}),
+								})}`}
 						</p>
 					</>
 				)}
@@ -488,6 +497,7 @@ function TopSpenders({
 	currency: string;
 	onSelect: (dimension: FilterDimension, key: string) => void;
 }) {
+	const t = useTranslations("usage");
 	const rows = (["agent", "trigger", "project"] as const)
 		.flatMap((dimension) =>
 			(report.breakdowns[dimension] ?? [])
@@ -499,9 +509,9 @@ function TopSpenders({
 
 	return (
 		<section className={cn(PANEL, "p-5")}>
-			<h2 className="text-[15px] font-bold text-foreground">Top consumers</h2>
+			<h2 className="text-[15px] font-bold text-foreground">{t("topSpenders.title")}</h2>
 			<p className="mt-0.5 text-[12.5px] text-meta dark:text-panel-dim">
-				Agents, triggers and projects with the highest spend.
+				{t("topSpenders.description")}
 			</p>
 			<ul className="mt-3 space-y-1">
 				{rows.map(({ dimension, row }) => (
@@ -516,7 +526,7 @@ function TopSpenders({
 							<div className="min-w-0 flex-1">
 								<div className="truncate text-[13px] font-semibold text-foreground">{row.label}</div>
 								<div className="text-[11.5px] text-meta">
-									{DIMENSION_LABELS[dimension].singular} / {Math.round(row.share * 100)}% of spend
+									{t("topSpenders.detail", { dimension, share: formatPercent(row.share) })}
 								</div>
 							</div>
 							<span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-foreground">
@@ -526,7 +536,7 @@ function TopSpenders({
 					</li>
 				))}
 				{rows.length === 0 && (
-					<li className="py-8 text-center text-[12.5px] text-meta">No spend recorded yet.</li>
+					<li className="py-8 text-center text-[12.5px] text-meta">{t("topSpenders.empty")}</li>
 				)}
 			</ul>
 		</section>

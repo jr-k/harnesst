@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Impossibile generare l’icona dell’agente."
+	},
+	"apiErrors": {
+		"network": "Errore di rete",
+		"requestFailed": "Richiesta non riuscita (stato {status})"
+	},
+	"artifacts": {
+		"attachFailed": "Impossibile allegare {filename}.",
+		"attachFailedWithDetail": "Impossibile allegare {filename}: {detail}",
+		"gone": "Questo file non è più disponibile.",
+		"imageFailed": "Impossibile caricare questa immagine.",
+		"imageForbidden": "Non hai accesso a questa immagine.",
+		"listFailed": "Impossibile caricare i file della conversazione.",
+		"saveFailed": "Impossibile salvare le modifiche.",
+		"unavailable": "Questo file non è disponibile al momento. Riprova tra poco."
+	},
+	"attachments": {
+		"textTooLarge": "«{filename}» è troppo grande per essere inviato come testo: i file di testo allegati possono contenere al massimo {max, number} caratteri per messaggio. I file più grandi richiedono un agente con una sandbox.",
+		"tooManyFiles": "Un messaggio può contenere al massimo {max, plural, one {# file} other {# file}}."
+	},
+	"lastRun": {
+		"failed": "L’ultima esecuzione non è riuscita.",
+		"timeout": "L’ultima esecuzione ha superato il limite di tempo."
+	},
+	"projectDnd": {
+		"conversation": "Conversazione"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Il modello di questa conversazione non è più disponibile in questo spazio di lavoro.",
+		"sandboxUnavailable": "La sandbox di questo agente non è disponibile al momento.",
+		"staleInterrupt": "Questa approvazione è già stata gestita altrove."
+	},
+	"reasoningEffort": {
+		"high": "Alto",
+		"low": "Basso",
+		"max": "Max",
+		"medium": "Medio",
+		"minimal": "Minimo",
+		"none": "Disattivato",
+		"xhigh": "Molto alto"
+	},
+	"roles": {
+		"admin": "Amministratore",
+		"editor": "Editor",
+		"member": "Membro",
+		"owner": "Proprietario"
+	},
+	"runErrors": {
+		"accessDenied": "Questo modello non è accessibile",
+		"apiKeyRejected": "Il provider di modelli ha rifiutato la chiave API",
+		"contextWindowExceeded": "Questa conversazione è troppo lunga per il modello",
+		"notFound": "Questo modello non è più disponibile",
+		"overloaded": "Il provider di modelli è sovraccarico",
+		"providerError": "Il provider di modelli non è riuscito a rispondere",
+		"rateLimited": "Il provider di modelli sta limitando le richieste",
+		"unknown": "Si è verificato un errore.",
+		"unreachable": "Il provider di modelli non è raggiungibile"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Questo file condiviso non è disponibile.",
+		"unavailable": "Questa conversazione condivisa non è disponibile."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Impossibile caricare il risultato dello strumento ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Conversazione senza titolo"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Immagine.{extension}",
+		"refusal": "Il modello si è rifiutato di rispondere a questa richiesta.",
+		"toolExecutionFailed": "Esecuzione dello strumento non riuscita"
+	}
+}

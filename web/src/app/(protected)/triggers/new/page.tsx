@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, Webhook } from "lucide-react";
+import { useTranslations } from "next-intl";
 import TriggerEditor from "@/app/(protected)/triggers/components/trigger-editor";
 import { SubpageHeader } from "@/components/layout/subpage-header";
 import { useUserStore } from "@/stores/user-store";
 import { TriggerType } from "@/types/triggers";
 
 export default function NewTriggerPage() {
+	const t = useTranslations("triggers.new");
+	const tt = useTranslations("triggers");
 	const router = useRouter();
 	const currentUser = useUserStore((state) => state.user);
 	const userInitialized = useUserStore((state) => state.isInitialized);
@@ -39,18 +42,16 @@ export default function NewTriggerPage() {
 	const choices = [
 		{
 			type: "schedule" as const,
-			title: "Schedule",
-			description:
-				"Run an agent automatically on a recurring calendar schedule.",
+			title: t("schedule.title"),
+			description: t("schedule.description"),
 			icon: CalendarClock,
 			accent:
 				"bg-hover text-foreground dark:bg-white/[0.06] dark:text-foreground",
 		},
 		{
 			type: "webhook" as const,
-			title: "Webhook",
-			description:
-				"Expose a unique URL and run an agent whenever it receives a POST.",
+			title: t("webhook.title"),
+			description: t("webhook.description"),
 			icon: Webhook,
 			accent:
 				"bg-hover text-foreground dark:bg-white/[0.06] dark:text-foreground",
@@ -61,20 +62,19 @@ export default function NewTriggerPage() {
 		<div className="flex h-svh min-w-0 flex-1 flex-col bg-background animate-in fade-in duration-300">
 			<SubpageHeader
 				trail={[
-					{ label: "workspace" },
-					{ label: "triggers", href: "/triggers" },
-					{ label: "new" },
+					{ label: tt("trail.workspace") },
+					{ label: tt("trail.triggers"), href: "/triggers" },
+					{ label: tt("trail.new") },
 				]}
 			/>
 			<main className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-5 py-12">
 				<div className="w-full max-w-[850px] md:-translate-y-10">
 					<div className="mb-9 max-w-xl">
 						<h1 className="font-[family-name:var(--font-jakarta-sans)] text-[32px] font-bold tracking-[-0.035em] text-foreground">
-							How should it start?
+							{t("heading")}
 						</h1>
 						<p className="mt-3 text-[14px] leading-6 text-meta dark:text-panel-dim">
-							Choose the event that launches the agent. The trigger type
-							cannot be changed after creation.
+							{t("intro")}
 						</p>
 					</div>
 					<div className="grid gap-4 md:grid-cols-2">

@@ -1,0 +1,61 @@
+{
+	"agents": "Агенты",
+	"agentFallback": "Агент",
+	"agentCount": "{count, plural, one {# агент} few {# агента} many {# агентов} other {# агента}}",
+	"effort": {
+		"label": "Глубина рассуждений",
+		"default": "По умолчанию ({level})",
+		"auto": "Авто"
+	},
+	"usedBy": {
+		"title": "Используется"
+	},
+	"agentPicker": {
+		"title": "Выберите агента",
+		"description": "Запуски выполняются с инструментами этого агента",
+		"search": "Поиск агента…",
+		"empty": "Агенты не найдены."
+	},
+	"multiPicker": {
+		"placeholder": "Выберите агентов",
+		"search": "Поиск агентов",
+		"empty": "Агенты не найдены",
+		"selected": "Выбрано: {count}",
+		"selectMatches": "Выбрать найденные",
+		"selectAll": "Выбрать все"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Выбранные агенты смогут использовать инструменты {name}. Позже это можно изменить в настройках каждого агента.",
+		"descriptionSkill": "Выбранные агенты смогут следовать навыку {name}. Позже это можно изменить в настройках каждого агента.",
+		"addFailed": "Не удалось подключить.",
+		"added": "{name} подключён к {count, plural, one {# агенту} few {# агентам} many {# агентам} other {# агента}}.",
+		"title": "Подключить {name} к агентам?",
+		"notAdded": "Не подключено к {count, plural, one {# агенту} few {# агентам} many {# агентам} other {# агента}}:",
+		"notNow": "Не сейчас",
+		"adding": "Подключение…",
+		"submit": "Подключить к агентам",
+		"submitCount": "Подключить к {count, plural, one {# агенту} few {# агентам} many {# агентам} other {# агента}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Выбранные агенты смогут использовать инструменты {name}.",
+		"descriptionSkill": "Выбранные агенты смогут следовать навыку {name}.",
+		"updateFailed": "Не удалось обновить.",
+		"lockedNote": "Также используется в {count, plural, one {# агенте, который} few {# агентах, которые} many {# агентах, которые} other {# агента, которые}} вы не можете настроить.",
+		"notUpdated": "Не обновлено у {count, plural, one {# агента} few {# агентов} many {# агентов} other {# агента}}:",
+		"changedAdded": "{name} подключён к {added, plural, one {# агенту} few {# агентам} many {# агентам} other {# агента}}.",
+		"changedRemoved": "{name} отключён от {removed, plural, one {# агента} few {# агентов} many {# агентов} other {# агента}}.",
+		"changedBoth": "{name} подключён к {added, plural, one {# агенту} few {# агентам} many {# агентам} other {# агента}} и отключён от {removed, plural, one {# агента} few {# агентов} many {# агентов} other {# агента}}.",
+		"add": "Подключить к агентам",
+		"manage": "Управлять агентами",
+		"title": "Агенты, использующие {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Выберите модель",
+		"unavailable": "<name>{model}</name><muted>, недоступна</muted>",
+		"title": "Выберите модель",
+		"description": "Выберите модель, которая будет выполнять инструкции",
+		"search": "Поиск моделей…",
+		"currently": "Сейчас: {name}",
+		"empty": "Модели не найдены."
+	}
+}

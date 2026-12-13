@@ -19,6 +19,7 @@ import {
 	UserMinus,
 	Bot,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import InviteDialog from "./invite-dialog";
@@ -68,7 +69,6 @@ import type {
 	UserPromptActivity,
 	WorkspaceRole,
 } from "@/types/users";
-import { workspaceRoleLabel } from "@/lib/user-role";
 
 type Role = WorkspaceRole;
 type ListedUser = User & {
@@ -76,12 +76,6 @@ type ListedUser = User & {
 };
 
 const PAGE_SIZE = 20;
-
-const ROLE_LABELS: Record<Role, string> = {
-	admin: "Admin",
-	editor: "Editor",
-	member: "Member",
-};
 
 // Only the dot is tinted; the role-control chrome stays neutral (design 13c).
 const ROLE_DOT: Record<Role, string> = {
@@ -95,45 +89,45 @@ const CHIP_CLASS =
 	"inline-flex items-center gap-[7px] rounded-[7px] border border-border bg-card px-2.5 py-[5px] text-[12.5px] font-medium text-foreground cursor-pointer transition-colors hover:border-border-hover dark:border-white/10";
 
 const TEAM_ACTION_CLASS =
-	"inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 text-[12px] font-medium text-subtle transition-colors hover:bg-card hover:text-foreground dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
+	"inline-flex h-[30px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-border px-3 text-[12px] font-medium text-subtle transition-colors hover:bg-card hover:text-foreground dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5";
 
-// Fits the widest role label ("Member") inside the 110px role column.
-const ROLE_CHIP_WIDTH = "w-[106px]";
+// Fits the widest translated role label inside the 154px role column.
+const ROLE_CHIP_WIDTH = "w-[150px]";
 
-const ROLE_FILTERS: { key: "all" | Role; label: string }[] = [
-	{ key: "all", label: "All" },
-	{ key: "admin", label: "Admins" },
-	{ key: "editor", label: "Editors" },
-	{ key: "member", label: "Members" },
-];
+const ROLE_FILTERS = [
+	{ key: "all", labelKey: "roleFilters.all" },
+	{ key: "admin", labelKey: "roleFilters.admin" },
+	{ key: "editor", labelKey: "roleFilters.editor" },
+	{ key: "member", labelKey: "roleFilters.member" },
+] as const satisfies readonly { key: "all" | Role; labelKey: string }[];
 
-function timeAgo(dateStr: string): string {
+function timeAgo(dateStr: string, locale: string): string {
 	const diff = Date.now() - new Date(dateStr).getTime();
 	const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-	if (days === 0) return "today";
-	if (days === 1) return "1 day ago";
-	return `${days} days ago`;
+	return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(-days, "day");
 }
 
-function promptTimeAgo(dateStr: string): string {
+/** Compact elapsed time; null under a minute. */
+function promptTimeAgo(dateStr: string, locale: string): string | null {
 	const elapsedSeconds = Math.max(
 		0,
 		Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000),
 	);
-	if (elapsedSeconds < 60) return "Just now";
+	if (elapsedSeconds < 60) return null;
+	const format = new Intl.RelativeTimeFormat(locale, { style: "narrow" });
 	const minutes = Math.floor(elapsedSeconds / 60);
-	if (minutes < 60) return `${minutes}m ago`;
+	if (minutes < 60) return format.format(-minutes, "minute");
 	const hours = Math.floor(minutes / 60);
-	if (hours < 24) return `${hours}h ago`;
+	if (hours < 24) return format.format(-hours, "hour");
 	const days = Math.floor(hours / 24);
-	if (days < 30) return `${days}d ago`;
+	if (days < 30) return format.format(-days, "day");
 	const months = Math.floor(days / 30);
-	if (months < 12) return `${months}mo ago`;
-	return `${Math.floor(months / 12)}y ago`;
+	if (months < 12) return format.format(-months, "month");
+	return format.format(-Math.floor(months / 12), "year");
 }
 
-function getInviterShortName(name: string | null): string {
-	if (!name) return "Unknown";
+function getInviterShortName(name: string | null): string | null {
+	if (!name) return null;
 	const parts = name.trim().split(" ");
 	if (parts.length >= 2) {
 		return `${parts[0]} ${parts[parts.length - 1][0]}.`;
@@ -142,6 +136,9 @@ function getInviterShortName(name: string | null): string {
 }
 
 export default function UsersPage() {
+	const t = useTranslations("users");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const confirmDialog = useConfirmDialog();
 	const currentUser = useUserStore((state) => state.user);
 	const activeWorkspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
@@ -149,7 +146,7 @@ export default function UsersPage() {
 	const actsAsOwner = isOwner && currentUser.supervision === null;
 	const isAdmin = currentUser?.role === "admin" || actsAsOwner;
 	const [mcpDisconnect, setMcpDisconnect] = useState<{
-		who: string;
+		who: string | null;
 		summary: MCPConnectionDisconnectSummary;
 	} | null>(null);
 	// Per-user usage is a workspace-scope read, which needs the admin role itself.
@@ -516,12 +513,12 @@ export default function UsersPage() {
 	const handleDeleteTeam = async (team: Team) => {
 		const memberCount = team.memberCount;
 		const confirmed = await confirmDialog({
-			title: `Delete “${team.name}”?`,
+			title: t("deleteTeam.title", { name: team.name }),
 			description:
 				memberCount > 0
-					? `${memberCount} member${memberCount === 1 ? "" : "s"} will be unassigned and the team’s agent links will be removed.`
-					: "The team’s agent links will be removed. This action cannot be undone.",
-			confirmLabel: "Delete team",
+					? t("deleteTeam.descriptionWithMembers", { count: memberCount })
+					: t("deleteTeam.description"),
+			confirmLabel: t("deleteTeam.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -551,10 +548,11 @@ export default function UsersPage() {
 
 	const handleRemoveUser = async (userId: string, userName: string | null) => {
 		const confirmed = await confirmDialog({
-			title: `Remove ${userName || "this user"}?`,
-			description:
-				"They will lose access to this workspace and its shared resources.",
-			confirmLabel: "Remove user",
+			title: userName
+				? t("removeUser.title", { name: userName })
+				: t("removeUser.titleFallback"),
+			description: t("removeUser.description"),
+			confirmLabel: t("removeUser.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -593,12 +591,13 @@ export default function UsersPage() {
 	};
 
 	const handleDisconnectMcp = async (user: ListedUser) => {
-		const who = user.name || user.email || "this user";
+		const who = user.name || user.email || null;
 		const confirmed = await confirmDialog({
-			title: `Disconnect ${who}'s MCP accounts?`,
-			description:
-				"Their personal accounts on every MCP server of this workspace are disconnected, and they will need to reconnect before using them. Shared credentials and other users are not affected.",
-			confirmLabel: "Disconnect accounts",
+			title: who
+				? t("disconnectMcp.title", { name: who })
+				: t("disconnectMcp.titleFallback"),
+			description: t("disconnectMcp.description"),
+			confirmLabel: t("disconnectMcp.confirm"),
 			destructive: true,
 		});
 		if (!confirmed) return;
@@ -614,7 +613,7 @@ export default function UsersPage() {
 	};
 
 	const disconnectMcpItem = (user: ListedUser) => ({
-		label: "Disconnect MCP accounts",
+		label: t("disconnectMcp.menuItem"),
 		icon: <Unplug />,
 		destructive: true,
 		onClick: () => {
@@ -626,11 +625,13 @@ export default function UsersPage() {
 		user: ListedUser,
 		membership: InstanceUserMembership,
 	) => {
-		const displayName = user.name || user.email || "this user";
+		const displayName = user.name || user.email || null;
 		const confirmed = await confirmDialog({
-			title: `Supervise as ${displayName}?`,
-			description: `You will act with this user’s permissions in ${membership.workspaceName}. An orange banner will remain visible until you exit supervision.`,
-			confirmLabel: "Start supervision",
+			title: displayName
+				? t("supervise.title", { name: displayName })
+				: t("supervise.titleFallback"),
+			description: t("supervise.description", { workspace: membership.workspaceName }),
+			confirmLabel: t("supervise.confirm"),
 		});
 		if (!confirmed) return;
 		try {
@@ -646,8 +647,8 @@ export default function UsersPage() {
 		(user.memberships ?? []).map((membership) => ({
 			label:
 				(user.memberships?.length ?? 0) > 1
-					? `Supervise in ${membership.workspaceName}`
-					: "Supervise as user",
+					? t("supervise.inWorkspace", { workspace: membership.workspaceName })
+					: t("supervise.asUser"),
 			icon: <Eye />,
 			onClick: () => {
 				void handleSupervise(user, membership);
@@ -658,9 +659,9 @@ export default function UsersPage() {
 		if (user.isInstanceOwner) {
 			return (
 				<span
-					className={`inline-flex ${ROLE_CHIP_WIDTH} items-center justify-center rounded-[7px] border border-transparent bg-amber-500/12 px-2.5 py-[5px] text-[12.5px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200`}
+					className={`inline-flex ${ROLE_CHIP_WIDTH} items-center justify-center whitespace-nowrap rounded-[7px] border border-transparent bg-amber-500/12 px-2.5 py-[5px] text-[12.5px] font-semibold text-amber-800 dark:bg-amber-400/15 dark:text-amber-200`}
 				>
-					Owner
+					{t("roles.owner")}
 				</span>
 			);
 		}
@@ -670,7 +671,7 @@ export default function UsersPage() {
 		if (user.memberships && !activeMembership) {
 			return (
 				<span className="inline-flex px-2.5 py-[5px] text-[12.5px] font-medium text-meta">
-					No access
+					{t("noAccess")}
 				</span>
 			);
 		}
@@ -682,7 +683,7 @@ export default function UsersPage() {
 					className="size-1.5 rounded-full"
 					style={{ background: ROLE_DOT[role] }}
 				/>
-				{ROLE_LABELS[role]}
+				{t("roles.label", { role })}
 			</span>
 		) : (
 			<DropdownMenu
@@ -694,27 +695,27 @@ export default function UsersPage() {
 							className="size-1.5 rounded-full"
 							style={{ background: ROLE_DOT[role] }}
 						/>
-						{ROLE_LABELS[role]}
+						{t("roles.label", { role })}
 						<ChevronDown className="ml-auto size-3.5 text-meta" />
 					</button>
 				}
 				items={[
 					{
-						label: "Admin",
+						label: t("roles.label", { role: "admin" }),
 						onClick: () => {
 							void handleRoleChange(user.id, "admin");
 						},
 						active: role === "admin",
 					},
 					{
-						label: "Editor",
+						label: t("roles.label", { role: "editor" }),
 						onClick: () => {
 							void handleRoleChange(user.id, "editor");
 						},
 						active: role === "editor",
 					},
 					{
-						label: "Member",
+						label: t("roles.label", { role: "member" }),
 						onClick: () => {
 							void handleRoleChange(user.id, "member");
 						},
@@ -741,14 +742,16 @@ export default function UsersPage() {
 				onCheckedChange={(checked) => {
 					void handleWorkspaceCreationChange(user.id, checked);
 				}}
-				aria-label={`Allow ${user.name ?? user.email ?? "user"} to create workspaces`}
+				aria-label={t("permissions.allowCreateWorkspaces", {
+					name: user.name ?? user.email ?? t("userFallback"),
+				})}
 			/>
 			<span className="text-[11px] text-meta">
 				{user.isInstanceOwner
-					? "Owner"
+					? t("roles.owner")
 					: user.canCreateWorkspace
-						? "Allowed"
-						: "No"}
+						? t("permissions.allowed")
+						: tc("no")}
 			</span>
 		</div>
 	);
@@ -768,10 +771,12 @@ export default function UsersPage() {
 				onCheckedChange={(checked) => {
 					void handleThreadDeletionChange(user.id, checked);
 				}}
-				aria-label={`Allow ${user.name ?? user.email ?? "user"} to delete conversations`}
+				aria-label={t("permissions.allowDeleteConversations", {
+					name: user.name ?? user.email ?? t("userFallback"),
+				})}
 			/>
 			<span className="text-[11px] text-meta">
-				{user.canDeleteThreads ? "Allowed" : "No"}
+				{user.canDeleteThreads ? t("permissions.allowed") : tc("no")}
 			</span>
 		</div>
 	);
@@ -789,7 +794,7 @@ export default function UsersPage() {
 				</span>
 			) : (
 				<span className="text-[12.5px] font-medium text-meta dark:text-panel-dim">
-					No team
+					{t("teams.noTeam")}
 				</span>
 			);
 		}
@@ -809,14 +814,14 @@ export default function UsersPage() {
 					) : (
 						<button className="inline-flex cursor-pointer items-center gap-[7px] rounded-[7px] border border-dashed border-input bg-transparent px-2.5 py-[5px] text-[12.5px] font-medium text-meta transition-colors hover:border-border-hover hover:text-subtle dark:border-white/15">
 							<span className="size-1.5 shrink-0 rounded-full border border-faint dark:border-white/20" />
-							No team
+							{t("teams.noTeam")}
 							<ChevronDown className="size-3.5 shrink-0 text-meta" />
 						</button>
 					)
 				}
 				items={[
 					{
-						label: "No team",
+						label: t("teams.noTeam"),
 						icon: (
 							<span className="block size-2 rounded-full border border-border-hover dark:border-white/25" />
 						),
@@ -840,7 +845,7 @@ export default function UsersPage() {
 					})),
 					{ separator: true as const },
 					{
-						label: "New team",
+						label: t("teams.newTeam"),
 						icon: <Plus />,
 						onClick: () => {
 							handleOpenNewTeam(user.id);
@@ -854,7 +859,7 @@ export default function UsersPage() {
 	const renderPromptActivity = (user: ListedUser) => {
 		const activity = promptActivityByUser[user.id];
 		if (!activity) {
-			return <span className="text-[12px] text-meta">Loading…</span>;
+			return <span className="text-[12px] text-meta">{tc("loading")}</span>;
 		}
 		return (
 			<div className="flex items-center gap-1.5">
@@ -862,18 +867,18 @@ export default function UsersPage() {
 					className="font-mono text-[11.5px] text-subtle dark:text-muted-foreground"
 					title={
 						activity.lastPromptAt
-							? new Date(activity.lastPromptAt).toLocaleString()
+							? new Date(activity.lastPromptAt).toLocaleString(locale)
 							: undefined
 					}
 				>
 					{activity.lastPromptAt
-						? promptTimeAgo(activity.lastPromptAt)
-						: "Never"}
+						? (promptTimeAgo(activity.lastPromptAt, locale) ?? t("lastPrompt.justNow"))
+						: t("lastPrompt.never")}
 				</span>
 				{activity.hasActivePrompt && (
 					<Loader2
 						className="size-3.5 shrink-0 animate-spin text-brand motion-reduce:animate-none"
-						aria-label="Prompt is running"
+						aria-label={t("lastPrompt.running")}
 					/>
 				)}
 			</div>
@@ -885,7 +890,7 @@ export default function UsersPage() {
 		const trigger = (
 			<button
 				type="button"
-				aria-label={`Actions for ${user.name || user.email || "user"}`}
+				aria-label={t("actionsFor", { name: user.name || user.email || t("userFallback") })}
 				className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
 			>
 				<MoreVertical className="size-[16px]" />
@@ -911,7 +916,7 @@ export default function UsersPage() {
 					items={[
 						disconnectMcpItem(user),
 						{
-							label: "Remove user",
+							label: t("removeUser.confirm"),
 							icon: <UserMinus />,
 							destructive: true,
 							onClick: () => {
@@ -926,7 +931,7 @@ export default function UsersPage() {
 			return (
 				<button
 					type="button"
-					aria-label={`Remove ${user.name || user.email || "user"}`}
+					aria-label={t("removeUser.ariaLabel", { name: user.name || user.email || t("userFallback") })}
 					className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-ghost opacity-100 transition-all hover:bg-[#FBEFED] hover:text-[#B04A3A] md:opacity-0 md:group-hover:opacity-100 dark:hover:bg-rose-950"
 					onClick={() => { void handleRemoveUser(user.id, user.name); }}
 				>
@@ -940,7 +945,7 @@ export default function UsersPage() {
 	const columns: DataTableColumn<ListedUser>[] = [
 		{
 			key: "name",
-			header: "Name",
+			header: tc("name"),
 			width: "minmax(150px, 1.5fr)",
 			sortable: true,
 			cell: (user) => {
@@ -957,11 +962,11 @@ export default function UsersPage() {
 						<div className="min-w-0 flex-1">
 							<div className="flex min-w-0 items-center gap-2">
 								<span className="truncate text-[13.5px] font-semibold text-foreground">
-									{user.name || "Unnamed"}
+									{user.name || t("unnamed")}
 								</span>
 								{isCurrentUser && (
 									<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
-										You
+										{t("you")}
 									</span>
 								)}
 							</div>
@@ -972,7 +977,7 @@ export default function UsersPage() {
 		},
 		{
 			key: "email",
-			header: "Email",
+			header: t("columns.email"),
 			width: "minmax(130px, 1fr)",
 			sortable: true,
 			cell: (user) => (
@@ -985,7 +990,7 @@ export default function UsersPage() {
 			? [
 					{
 						key: "last-prompt",
-						header: "Last prompt",
+						header: t("columns.lastPrompt"),
 						width: "100px",
 						cell: renderPromptActivity,
 					},
@@ -995,13 +1000,13 @@ export default function UsersPage() {
 			? [
 					{
 						key: "usage",
-						header: "This month",
+						header: t("columns.thisMonth"),
 						width: "90px",
 						cell: (user: ListedUser) => (
 							<UsageBadge
 								dimension="user"
 								id={user.id}
-								title={user.name || user.email || "User"}
+								title={user.name || user.email || t("userFallbackTitle")}
 								variant="pill"
 							/>
 						),
@@ -1012,13 +1017,13 @@ export default function UsersPage() {
 			? [
 					{
 						key: "workspaces",
-						header: "Workspaces",
+						header: t("columns.workspaces"),
 						width: "80px",
 						align: "center" as const,
 						cell: (user: ListedUser) => (
 							<button
 								type="button"
-								aria-label={`View workspaces for ${user.name || user.email || "user"}`}
+								aria-label={t("viewWorkspaces", { name: user.name || user.email || t("userFallback") })}
 								onClick={() => {
 									setWorkspaceListUser(user);
 								}}
@@ -1032,23 +1037,23 @@ export default function UsersPage() {
 			: []),
 		{
 			key: "role",
-			header: "Role",
-			width: "110px",
+			header: t("columns.role"),
+			width: "154px",
 			mobileWidth: "auto",
 			sortable: true,
 			cell: renderRoleControl,
 		},
 		{
 			key: "can-create-workspace",
-			header: "Create workspaces",
-			width: "115px",
+			header: t("columns.createWorkspaces"),
+			width: "135px",
 			mobileWidth: "auto",
 			cell: renderWorkspaceCreationControl,
 		},
 		{
 			key: "can-delete-threads",
-			header: "Delete conversations",
-			width: "125px",
+			header: t("columns.deleteConversations"),
+			width: "145px",
 			mobileWidth: "auto",
 			cell: renderThreadDeletionControl,
 		},
@@ -1056,7 +1061,7 @@ export default function UsersPage() {
 			? [
 					{
 						key: "team",
-						header: "Team",
+						header: t("columns.team"),
 						width: "150px",
 						sortable: true,
 						cell: renderTeamControl,
@@ -1086,21 +1091,17 @@ export default function UsersPage() {
 	return (
 		<WorkspacePage
 			slug="users"
-			title="Users"
-			intro={
-				isOwner
-					? "Supervise users across the instance and review their workspace access."
-					: "Manage who's in your workspace and what they can do."
-			}
+			title={t("page.title")}
+			intro={isOwner ? t("page.introOwner") : t("page.intro")}
 			search={
 				view === "teams"
 					? {
-							placeholder: "Search teams…",
+							placeholder: t("page.searchTeams"),
 							value: teamSearch,
 							onChange: setTeamSearch,
 						}
 					: {
-							placeholder: "Search users…",
+							placeholder: t("page.searchUsers"),
 							value: search,
 							onChange: setSearch,
 						}
@@ -1108,15 +1109,15 @@ export default function UsersPage() {
 			actions={
 				isAdmin ? (
 					<WorkspaceTopBarButton
-						aria-label="Invite user"
-						title="Invite user"
+						aria-label={t("page.inviteUser")}
+						title={t("page.inviteUser")}
 						className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
 						onClick={() => {
 							setInviteDialogOpen(true);
 						}}
 					>
 						<Plus className="size-3.5" />
-						<span className="hidden lg:inline">Invite user</span>
+						<span className="hidden lg:inline">{t("page.inviteUser")}</span>
 					</WorkspaceTopBarButton>
 				) : undefined
 			}
@@ -1130,14 +1131,14 @@ export default function UsersPage() {
 				<DialogContent className="gap-4 sm:max-w-[440px]">
 					<DialogHeader>
 						<DialogTitle>
-							{workspaceListUser?.name ||
-								workspaceListUser?.email ||
-								"User"}{" "}
-							workspaces
+							{t("workspacesDialog.title", {
+								name: workspaceListUser?.name || workspaceListUser?.email || t("userFallbackTitle"),
+							})}
 						</DialogTitle>
 						<DialogDescription>
-							{workspaceListUser?.memberships?.length ?? 0} workspace
-							{workspaceListUser?.memberships?.length === 1 ? "" : "s"}
+							{t("workspacesDialog.count", {
+								count: workspaceListUser?.memberships?.length ?? 0,
+							})}
 						</DialogDescription>
 					</DialogHeader>
 					<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
@@ -1150,7 +1151,7 @@ export default function UsersPage() {
 									{membership.workspaceName}
 								</span>
 								<span className="shrink-0 rounded-full bg-hover px-2.5 py-1 text-[11px] font-medium text-label dark:bg-white/5 dark:text-panel-body">
-									{workspaceRoleLabel(membership.role)}
+									{t("roles.label", { role: membership.role })}
 								</span>
 							</div>
 						))}
@@ -1160,8 +1161,8 @@ export default function UsersPage() {
 			<ForbiddenErrorDialog
 				open={errorDialogOpen}
 				onOpenChange={setErrorDialogOpen}
-				title="Insufficient privileges"
-				message="You are not allowed to perform this action."
+				title={t("forbidden.title")}
+				message={t("forbidden.message")}
 			/>
 			<DisconnectSummaryDialog
 				open={mcpDisconnect !== null}
@@ -1169,7 +1170,11 @@ export default function UsersPage() {
 					if (!open) setMcpDisconnect(null);
 				}}
 				summary={mcpDisconnect?.summary ?? null}
-				title={`${mcpDisconnect?.who ?? "User"}'s MCP accounts`}
+				title={
+					mcpDisconnect?.who
+						? t("disconnectMcp.summaryTitle", { name: mcpDisconnect.who })
+						: t("disconnectMcp.summaryTitleFallback")
+				}
 			/>
 			<TeamAgentsDialog
 				team={agentsTeam}
@@ -1217,13 +1222,13 @@ export default function UsersPage() {
 					tabs={[
 						{
 							key: "users",
-							label: "Users",
+							label: t("tabs.users"),
 							icon: UserRound,
 							count: isOwner ? undefined : roleCounts?.total,
 						},
 						{
 							key: "teams",
-							label: "Teams",
+							label: t("tabs.teams"),
 							icon: Users,
 							count: teams.length,
 						},
@@ -1233,10 +1238,10 @@ export default function UsersPage() {
 					<button
 						type="button"
 						onClick={openCreateTeam}
-						className="ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-semibold text-subtle transition-colors hover:bg-sidebar max-sm:ml-0 dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
+						className="ml-auto inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-semibold text-subtle transition-colors hover:bg-sidebar max-sm:ml-0 dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
 					>
 						<Plus className="size-3.5" />
-						New team
+						{t("teams.newTeam")}
 					</button>
 				)}
 			</div>
@@ -1265,7 +1270,7 @@ export default function UsersPage() {
 											: "inline-flex cursor-pointer items-center gap-[7px] rounded-full border border-border px-[13px] py-1.5 text-[12.5px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-panel-body dark:hover:bg-white/5"
 									}
 								>
-									{filter.label}
+									{t(filter.labelKey)}
 									{count !== undefined && (
 										<span
 											className={`font-mono text-[10.5px] ${active ? "opacity-70" : "text-meta dark:text-panel-dim"}`}
@@ -1291,8 +1296,8 @@ export default function UsersPage() {
 											type="button"
 											aria-label={
 												teamFilterId
-													? `Team filter: ${filteredTeam?.name ?? "Team"}`
-													: "Filter by team"
+													? t("teamFilter.active", { name: filteredTeam?.name ?? t("columns.team") })
+													: t("teamFilter.label")
 											}
 											className={
 												teamFilterId
@@ -1310,13 +1315,13 @@ export default function UsersPage() {
 											) : (
 												<Users className="size-3.5 text-meta" />
 											)}
-											{teamFilterId ? (filteredTeam?.name ?? "Team") : "Team"}
+											{teamFilterId ? (filteredTeam?.name ?? t("columns.team")) : t("columns.team")}
 											<ChevronDown className="size-3.5 opacity-70" />
 										</button>
 									}
 									items={[
 										{
-											label: "All teams",
+											label: t("teamFilter.all"),
 											icon: <Users />,
 											active: !teamFilterId,
 											onClick: () => {
@@ -1344,7 +1349,11 @@ export default function UsersPage() {
 								{teamFilterId && (
 									<button
 										type="button"
-										aria-label={`Clear ${filteredTeam?.name ?? "team"} filter`}
+										aria-label={
+											filteredTeam
+												? t("teamFilter.clear", { name: filteredTeam.name })
+												: t("teamFilter.clearFallback")
+										}
 										onClick={() => {
 											setTeamFilterId("");
 											setOffset(0);
@@ -1377,17 +1386,17 @@ export default function UsersPage() {
 								bleedOnNarrow
 								emptyMessage={
 									debouncedSearch || roleFilter !== "all" || teamFilterId
-										? "No users match your filters."
+										? t("empty.filtered")
 										: isOwner
-											? "No users in this instance."
-											: "No members in this workspace."
+											? t("empty.instance")
+											: t("empty.workspace")
 								}
 								pagination={{
 									total,
 									limit: PAGE_SIZE,
 									offset,
 									onOffsetChange: setOffset,
-									itemLabel: total === 1 ? "user" : "users",
+									itemLabel: t("itemLabel", { count: total }),
 								}}
 							/>
 						) : isLoading && users.length === 0 ? (
@@ -1402,10 +1411,10 @@ export default function UsersPage() {
 						) : users.length === 0 ? (
 							<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
 								{debouncedSearch || roleFilter !== "all" || teamFilterId
-									? "No users match your filters."
+									? t("empty.filtered")
 									: isOwner
-										? "No users in this instance."
-										: "No members in this workspace."}
+										? t("empty.instance")
+										: t("empty.workspace")}
 							</div>
 						) : (
 							<>
@@ -1432,11 +1441,11 @@ export default function UsersPage() {
 													<div className="min-w-0 flex-1">
 														<div className="flex min-w-0 items-center gap-2">
 															<h2 className="truncate text-[13.5px] font-semibold text-foreground">
-																{user.name || "Unnamed"}
+																{user.name || t("unnamed")}
 															</h2>
 															{isCurrentUser && (
 																<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/10 dark:text-foreground">
-																	You
+																	{t("you")}
 																</span>
 															)}
 														</div>
@@ -1451,7 +1460,7 @@ export default function UsersPage() {
 																trigger={
 																	<button
 																		type="button"
-																		aria-label={`Actions for ${user.name || user.email || "user"}`}
+																		aria-label={t("actionsFor", { name: user.name || user.email || t("userFallback") })}
 																		className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover dark:hover:bg-white/10"
 																	>
 																		<MoreVertical className="size-[16px]" />
@@ -1463,7 +1472,7 @@ export default function UsersPage() {
 													{!isOwner && isAdmin && !isCurrentUser && (
 														<button
 															type="button"
-															aria-label={`Remove ${user.name || user.email || "user"}`}
+															aria-label={t("removeUser.ariaLabel", { name: user.name || user.email || t("userFallback") })}
 															className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-ghost transition-colors hover:bg-[#FBEFED] hover:text-[#B04A3A] dark:hover:bg-rose-950"
 															onClick={() => {
 																void handleRemoveUser(user.id, user.name);
@@ -1476,14 +1485,14 @@ export default function UsersPage() {
 												<div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
 													<div className="min-w-0">
 														<p className="mb-1.5 text-[10px] font-semibold text-meta">
-															Role
+															{t("columns.role")}
 														</p>
 														{renderRoleControl(user)}
 													</div>
 													{isAdmin && (
 														<div className="min-w-0">
 															<p className="mb-1.5 text-[10px] font-semibold text-meta">
-																Last prompt
+																{t("columns.lastPrompt")}
 															</p>
 															<div className="flex min-h-[28px] items-center">
 																{renderPromptActivity(user)}
@@ -1493,7 +1502,7 @@ export default function UsersPage() {
 													{!isOwner && (
 														<div className="min-w-0">
 															<p className="mb-1.5 text-[10px] font-semibold text-meta">
-																Team
+																{t("columns.team")}
 															</p>
 															{renderTeamControl(user)}
 														</div>
@@ -1503,13 +1512,13 @@ export default function UsersPage() {
 													<div className="grid grid-cols-2 gap-3 border-t border-hairline pt-3 dark:border-white/5">
 														<div>
 															<p className="mb-1.5 text-[10px] font-semibold text-meta">
-																Create workspaces
+																{t("columns.createWorkspaces")}
 															</p>
 															{renderWorkspaceCreationControl(user)}
 														</div>
 														<div>
 															<p className="mb-1.5 text-[10px] font-semibold text-meta">
-																Delete conversations
+																{t("columns.deleteConversations")}
 															</p>
 															{renderThreadDeletionControl(user)}
 														</div>
@@ -1524,7 +1533,7 @@ export default function UsersPage() {
 									limit={PAGE_SIZE}
 									offset={offset}
 									onOffsetChange={setOffset}
-									itemLabel={total === 1 ? "user" : "users"}
+									itemLabel={t("itemLabel", { count: total })}
 								/>
 							</>
 						)}
@@ -1535,11 +1544,11 @@ export default function UsersPage() {
 			{view === "teams" &&
 				(teams.length === 0 ? (
 					<div className="rounded-[10px] border border-dashed border-input bg-transparent px-[18px] py-8 text-center text-[14px] font-medium text-faint dark:border-white/10 dark:text-muted-foreground">
-						No teams yet. Create one to group members.
+						{t("teams.empty")}
 					</div>
 				) : visibleTeams.length === 0 ? (
 					<div className="rounded-[10px] border border-dashed border-input bg-transparent px-[18px] py-8 text-center text-[14px] font-medium text-faint dark:border-white/10 dark:text-muted-foreground">
-						No team matches this search.
+						{t("teams.noMatch")}
 					</div>
 				) : (
 					<div className="overflow-hidden rounded-[10px] border border-border bg-card dark:border-white/10">
@@ -1551,8 +1560,8 @@ export default function UsersPage() {
 								{isAdmin ? (
 									<button
 										type="button"
-										aria-label={`Change the color of ${team.name}`}
-										title="Change color"
+										aria-label={t("teams.changeColorOf", { name: team.name })}
+										title={t("teams.changeColor")}
 										onClick={() => {
 											openEditTeam(team);
 										}}
@@ -1571,7 +1580,7 @@ export default function UsersPage() {
 								)}
 								<button
 									type="button"
-									title="View members"
+									title={t("teams.viewMembers")}
 									onClick={() => {
 										handleViewTeamMembers(team);
 									}}
@@ -1579,9 +1588,11 @@ export default function UsersPage() {
 								>
 									{team.name}
 								</button>
-								<span className="shrink-0 text-[10.5px] text-meta dark:text-panel-dim">
-									<span className="font-mono">{team.memberCount}</span> member
-									{team.memberCount === 1 ? "" : "s"}
+								<span className="shrink-0 whitespace-nowrap text-[10.5px] text-meta dark:text-panel-dim">
+									{t.rich("teams.memberCount", {
+										count: team.memberCount,
+										mono: (chunks) => <span className="font-mono">{chunks}</span>,
+									})}
 								</span>
 								<div className="hidden shrink-0 items-center gap-1.5 md:flex">
 									<button
@@ -1592,7 +1603,7 @@ export default function UsersPage() {
 										className={TEAM_ACTION_CLASS}
 									>
 										<Users className="size-3.5" />
-										View members
+										{t("teams.viewMembers")}
 									</button>
 									{canManageTeamAgents && (
 										<button
@@ -1603,7 +1614,7 @@ export default function UsersPage() {
 											className={TEAM_ACTION_CLASS}
 										>
 											<Bot className="size-3.5" />
-											Agents
+											{t("teams.agents")}
 										</button>
 									)}
 									{isAdmin && (
@@ -1616,12 +1627,12 @@ export default function UsersPage() {
 												className={TEAM_ACTION_CLASS}
 											>
 												<Pencil className="size-3.5" />
-												Edit
+												{tc("edit")}
 											</button>
 											<button
 												type="button"
-												aria-label={`Delete ${team.name}`}
-												title="Delete team"
+												aria-label={t("teams.deleteNamed", { name: team.name })}
+												title={t("deleteTeam.confirm")}
 												onClick={() => {
 													void handleDeleteTeam(team);
 												}}
@@ -1641,7 +1652,7 @@ export default function UsersPage() {
 										}
 										items={[
 											{
-												label: "View members",
+												label: t("teams.viewMembers"),
 												icon: <Users />,
 												onClick: () => {
 													handleViewTeamMembers(team);
@@ -1650,7 +1661,7 @@ export default function UsersPage() {
 											...(canManageTeamAgents
 												? [
 														{
-															label: "Agents",
+															label: t("teams.agents"),
 															icon: <Bot />,
 															onClick: () => {
 																setAgentsTeam(team);
@@ -1660,14 +1671,14 @@ export default function UsersPage() {
 												: []),
 											{ separator: true },
 											{
-												label: "Edit name and color",
+												label: t("teams.editNameAndColor"),
 												icon: <Pencil />,
 												onClick: () => {
 													openEditTeam(team);
 												},
 											},
 											{
-												label: "Delete",
+												label: tc("delete"),
 												icon: <Trash2 />,
 												destructive: true,
 												onClick: () => {
@@ -1687,7 +1698,7 @@ export default function UsersPage() {
 				<>
 					<div className="flex items-baseline gap-2.5 pt-[22px] pb-3">
 						<span className="text-[14px] font-bold tracking-[-0.01em] text-foreground">
-							Pending invites
+							{t("invites.title")}
 						</span>
 						<span className="font-mono text-[10.5px] text-meta dark:text-panel-dim">
 							{invites.length}
@@ -1711,8 +1722,10 @@ export default function UsersPage() {
 											{invite.email}
 										</div>
 										<div className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
-											Invited {timeAgo(invite.createdAt)}, by{" "}
-											{getInviterShortName(invite.invitedByName)}
+											{t("invites.invitedBy", {
+												time: timeAgo(invite.createdAt, locale),
+												name: getInviterShortName(invite.invitedByName) ?? tc("unknown"),
+											})}
 										</div>
 									</div>
 								</div>
@@ -1720,17 +1733,14 @@ export default function UsersPage() {
 								{/* Status pill */}
 								<span className="inline-flex w-fit items-center gap-1.5 rounded-[4px] bg-warning-bg px-2.5 py-1 text-[11px] font-semibold text-warning dark:bg-amber-950 dark:text-amber-300">
 									<span className="size-[5px] rounded-full bg-warning" />
-									{invite.role in ROLE_LABELS
-										? ROLE_LABELS[invite.role as Role]
-										: invite.role}{" "}
-									invite
+									{t("invites.roleInvite", { role: invite.role })}
 								</span>
 
 								{/* Actions */}
 								<div className="flex items-center gap-1.5">
 									{invite.inviteUrl && (
 										<button
-											className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
+											className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-medium text-subtle transition-colors hover:bg-sidebar dark:border-white/10 dark:text-muted-foreground dark:hover:bg-white/5"
 											onClick={() => { void handleCopyInviteLink(invite); }}
 										>
 											{copiedInviteId === invite.id ? (
@@ -1738,15 +1748,15 @@ export default function UsersPage() {
 											) : (
 												<Copy className="size-3.5" />
 											)}
-											{copiedInviteId === invite.id ? "Copied!" : "Copy link"}
+											{copiedInviteId === invite.id ? t("invites.copied") : t("invites.copyLink")}
 										</button>
 									)}
 									{isAdmin && (
 										<button
-											className="cursor-pointer rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-medium text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:border-white/10 dark:hover:bg-rose-950"
+											className="cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-1.5 text-[12px] font-medium text-[#B04A3A] transition-colors hover:bg-[#FBEFED] dark:border-white/10 dark:hover:bg-rose-950"
 											onClick={() => { void handleDeleteInvite(invite.id); }}
 										>
-											Revoke
+											{t("invites.revoke")}
 										</button>
 									)}
 								</div>

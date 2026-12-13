@@ -1,0 +1,61 @@
+{
+	"agents": "الوكلاء",
+	"agentFallback": "الوكيل",
+	"agentCount": "{count, plural, zero {لا وكلاء} one {وكيل واحد} two {وكيلان} few {# وكلاء} many {# وكيلًا} other {# وكيل}}",
+	"effort": {
+		"label": "مستوى الاستدلال",
+		"default": "افتراضي ({level})",
+		"auto": "تلقائي"
+	},
+	"usedBy": {
+		"title": "مستخدم من قِبل"
+	},
+	"agentPicker": {
+		"title": "اختر وكيلًا",
+		"description": "تُنفَّذ التشغيلات بأدوات هذا الوكيل",
+		"search": "البحث عن وكيل...",
+		"empty": "لم يُعثر على وكلاء."
+	},
+	"multiPicker": {
+		"placeholder": "اختر الوكلاء",
+		"search": "البحث في الوكلاء",
+		"empty": "لم يُعثر على وكلاء",
+		"selected": "{count} محدد",
+		"selectMatches": "تحديد النتائج المطابقة",
+		"selectAll": "تحديد الكل"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "يمكن للوكلاء الذين تختارهم استخدام أدوات {name}. يمكنك تغيير ذلك لاحقًا من كل وكيل.",
+		"descriptionSkill": "يمكن للوكلاء الذين تختارهم اتباع {name}. يمكنك تغيير ذلك لاحقًا من كل وكيل.",
+		"addFailed": "تعذّرت الإضافة.",
+		"added": "أُضيف {name} إلى {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}.",
+		"title": "إضافة {name} إلى الوكلاء؟",
+		"notAdded": "لم تتم الإضافة إلى {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}:",
+		"notNow": "ليس الآن",
+		"adding": "جارٍ الإضافة…",
+		"submit": "إضافة إلى الوكلاء",
+		"submitCount": "إضافة إلى {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "يمكن للوكلاء الذين تختارهم استخدام أدوات {name}.",
+		"descriptionSkill": "يمكن للوكلاء الذين تختارهم اتباع {name}.",
+		"updateFailed": "تعذّر التحديث.",
+		"lockedNote": "يستخدمه أيضًا {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلان} few {# وكلاء} many {# وكيلًا} other {# وكيل}} لا يمكنك تهيئتهم.",
+		"notUpdated": "لم يتم التحديث على {count, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}:",
+		"changedAdded": "أُضيف {name} إلى {added, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}.",
+		"changedRemoved": "أُزيل {name} من {removed, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}.",
+		"changedBoth": "أُضيف {name} إلى {added, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}} وأُزيل من {removed, plural, zero {# وكيل} one {وكيل واحد} two {وكيلين} few {# وكلاء} many {# وكيلًا} other {# وكيل}}.",
+		"add": "إضافة إلى الوكلاء",
+		"manage": "إدارة الوكلاء",
+		"title": "الوكلاء الذين يستخدمون {name}"
+	},
+	"modelPicker": {
+		"placeholder": "اختر نموذجًا",
+		"unavailable": "<name>{model}</name><muted>، غير متاح</muted>",
+		"title": "اختر نموذجًا",
+		"description": "اختر النموذج الذي ينفّذ التعليمات",
+		"search": "البحث في النماذج...",
+		"currently": "الحالي: {name}",
+		"empty": "لم يُعثر على نماذج."
+	}
+}

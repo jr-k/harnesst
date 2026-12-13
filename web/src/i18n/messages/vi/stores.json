@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Không thể kiểm tra trạng thái thông báo.",
+		"disableFailed": "Không thể tắt thông báo trình duyệt.",
+		"enableFailed": "Không thể bật thông báo trình duyệt."
+	},
+	"workspaces": {
+		"loadFailed": "Không thể tải các không gian làm việc."
+	}
+}

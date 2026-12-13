@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Den här aviseringslänken är ofullständig.",
+		"noWorkspaceAccess": "Du har inte längre åtkomst till den här arbetsytan.",
+		"switchFailed": "Kunde inte byta till aviseringens arbetsyta.",
+		"errorTitle": "Konversationen kunde inte öppnas",
+		"opening": "Öppnar konversationen…"
+	}
+}

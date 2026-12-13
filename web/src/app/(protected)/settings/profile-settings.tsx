@@ -10,6 +10,7 @@ import {
 	Unplug,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { DisconnectSummaryDialog } from "@/app/(protected)/mcp-servers/components/disconnect-summary-dialog";
 import { CopyLinkButton } from "@/app/(protected)/settings/copy-link-button";
 import { ModelSubscriptions } from "@/app/(protected)/settings/model-subscriptions";
@@ -21,6 +22,7 @@ import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { ImageUpload } from "@/components/ui/image-upload";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { isDesktop } from "@/lib/desktop";
 import * as notificationsApi from "@/lib/api/resources/notifications";
@@ -104,6 +106,8 @@ function BackupCodes({
 	codes: string[];
 	onDone: () => void;
 }) {
+	const t = useTranslations("settings.profile.backupCodes");
+	const tc = useTranslations("common");
 	const [copied, setCopied] = useState(false);
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 
@@ -120,8 +124,8 @@ function BackupCodes({
 			appName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") ||
 			"app";
 		const content = [
-			`${appName} backup codes`,
-			"Each code can be used once.",
+			t("fileTitle", { appName }),
+			t("fileNote"),
 			"",
 			...codes,
 			"",
@@ -141,10 +145,10 @@ function BackupCodes({
 			<div className="flex items-start justify-between gap-4">
 				<div>
 					<p className="text-[13px] font-semibold text-foreground">
-						Save your backup codes
+						{t("title")}
 					</p>
 					<p className="mt-1 text-[12px] leading-5 text-subtle dark:text-panel-body">
-						Each code works once. Store them somewhere safe before closing this panel.
+						{t("description")}
 					</p>
 				</div>
 				<div className="flex shrink-0 items-center gap-2">
@@ -154,7 +158,7 @@ function BackupCodes({
 						className={settingsButtonClass}
 					>
 						<Download className="size-3.5" />
-						Download
+						{tc("download")}
 					</button>
 					<button
 						type="button"
@@ -164,7 +168,7 @@ function BackupCodes({
 						className={settingsButtonClass}
 					>
 						{copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-						{copied ? "Copied" : "Copy all"}
+						{copied ? tc("copied") : t("copyAll")}
 					</button>
 				</div>
 			</div>
@@ -180,13 +184,15 @@ function BackupCodes({
 				onClick={onDone}
 				className={`mt-4 ${settingsPrimaryButtonClass}`}
 			>
-				I have saved these codes
+				{t("done")}
 			</button>
 		</div>
 	);
 }
 
 function IdentityCard({ user }: { user: CurrentUser }) {
+	const t = useTranslations("settings.profile.identity");
+	const tc = useTranslations("common");
 	const setUser = useUserStore((state) => state.setUser);
 	const [firstName, setFirstName] = useState(user.firstName ?? user.name ?? "");
 	const [lastName, setLastName] = useState(user.lastName ?? "");
@@ -229,9 +235,9 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 			});
 			setImageFile(null);
 			setImageRemoved(false);
-			setSuccess("Profile updated.");
+			setSuccess(t("updated"));
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not update your profile."));
+			setError(getApiErrorMessage(caught, t("updateError")));
 		} finally {
 			setSaving(false);
 		}
@@ -240,8 +246,8 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 	return (
 		<Panel
 			id="personal-details"
-			title="Personal details"
-			description="Your name and avatar are visible to other workspace members."
+			title={t("title")}
+			description={t("description")}
 		>
 			<ImageUpload
 				currentUrl={currentImageUrl}
@@ -255,7 +261,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 					setImageFile(null);
 					setImageRemoved(true);
 				}}
-				label="Profile photo"
+				label={t("photo")}
 				previewShape="circle"
 				removable={Boolean(user.imageRevision)}
 				disabled={saving}
@@ -263,7 +269,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 			/>
 			<div className="grid gap-4 sm:grid-cols-2">
 				<label>
-					<span className={labelClass}>First name</span>
+					<span className={labelClass}>{t("firstName")}</span>
 					<input
 						id="profile-first-name"
 						value={firstName}
@@ -275,7 +281,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 					/>
 				</label>
 				<label>
-					<span className={labelClass}>Last name</span>
+					<span className={labelClass}>{t("lastName")}</span>
 					<input
 						value={lastName}
 						onChange={(event) => {
@@ -287,7 +293,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 				</label>
 			</div>
 			<label className="mt-4 block">
-				<span className={labelClass}>Email</span>
+				<span className={labelClass}>{t("email")}</span>
 				<input value={user.email ?? ""} disabled className={`${inputClass} opacity-60`} />
 			</label>
 			<div className="mt-5 flex items-center justify-between">
@@ -300,7 +306,7 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 					}}
 					className={`ml-auto ${settingsPrimaryButtonClass}`}
 				>
-					{saving ? "Saving…" : "Save profile"}
+					{saving ? tc("saving") : t("save")}
 				</button>
 			</div>
 		</Panel>
@@ -308,13 +314,18 @@ function IdentityCard({ user }: { user: CurrentUser }) {
 }
 
 function ProfileHeader({ user }: { user: CurrentUser }) {
+	const t = useTranslations("settings.profile.header");
 	const editProfile = () => {
 		document
 			.getElementById("personal-details")
 			?.scrollIntoView({ behavior: "smooth", block: "start" });
 		document.getElementById("profile-first-name")?.focus({ preventScroll: true });
 	};
-	const roleLabel = { admin: "Admin", editor: "Editor", member: "Member" }[user.role];
+	const roleLabel = {
+		admin: t("roles.admin"),
+		editor: t("roles.editor"),
+		member: t("roles.member"),
+	}[user.role];
 
 	return (
 		<div className="mb-7 flex flex-wrap items-center gap-4">
@@ -328,7 +339,7 @@ function ProfileHeader({ user }: { user: CurrentUser }) {
 			/>
 			<div className="min-w-0 flex-1">
 				<h1 className="truncate font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground">
-					{user.name || user.email || "Profile"}
+					{user.name || user.email || t("fallbackName")}
 				</h1>
 				<p className="mt-0.5 truncate text-[13px] text-subtle dark:text-panel-body">
 					{[user.email, isDesktop ? null : roleLabel].filter(Boolean).join(" / ")}
@@ -336,13 +347,14 @@ function ProfileHeader({ user }: { user: CurrentUser }) {
 			</div>
 			<button type="button" onClick={editProfile} className={settingsButtonClass}>
 				<Pencil />
-				Edit profile
+				{t("edit")}
 			</button>
 		</div>
 	);
 }
 
 function ConnectedAccountsCard() {
+	const t = useTranslations("settings.profile.messaging");
 	const [slackIdentity, setSlackIdentity] = useState<SlackIdentity | null>(null);
 	const [slackLink, setSlackLink] = useState<SlackLinkCode | null>(null);
 	const [telegramIdentity, setTelegramIdentity] =
@@ -378,7 +390,10 @@ function ConnectedAccountsCard() {
 		const failed = results.find((result) => result.status === "rejected");
 		if (failed?.status === "rejected") {
 			setError(
-				getApiErrorMessage(failed.reason, "Some connected accounts could not be loaded."),
+				getApiErrorMessage(
+					failed.reason,
+					getTranslator("settings.profile.messaging")("errors.load"),
+				),
 			);
 		}
 	}, []);
@@ -399,7 +414,7 @@ function ConnectedAccountsCard() {
 			setSlackLink(await notificationsApi.createSlackLinkCode());
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not create a Slack link code."),
+				getApiErrorMessage(caught, t("errors.code", { provider: "Slack" })),
 			);
 		} finally {
 			setBusy(null);
@@ -414,7 +429,7 @@ function ConnectedAccountsCard() {
 			setSlackIdentity({ linked: false, workspaceCount: 0 });
 			setSlackLink(null);
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not unlink Slack."));
+			setError(getApiErrorMessage(caught, t("errors.unlink", { provider: "Slack" })));
 		} finally {
 			setBusy(null);
 		}
@@ -427,7 +442,7 @@ function ConnectedAccountsCard() {
 			setTelegramLink(await notificationsApi.createTelegramLinkCode());
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not create a Telegram link code."),
+				getApiErrorMessage(caught, t("errors.code", { provider: "Telegram" })),
 			);
 		} finally {
 			setBusy(null);
@@ -446,7 +461,7 @@ function ConnectedAccountsCard() {
 			});
 			setTelegramLink(null);
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not unlink Telegram."));
+			setError(getApiErrorMessage(caught, t("errors.unlink", { provider: "Telegram" })));
 		} finally {
 			setBusy(null);
 		}
@@ -459,7 +474,7 @@ function ConnectedAccountsCard() {
 			setWhatsAppLink(await notificationsApi.createWhatsAppLinkCode());
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Could not create a WhatsApp link code."),
+				getApiErrorMessage(caught, t("errors.code", { provider: "WhatsApp" })),
 			);
 		} finally {
 			setBusy(null);
@@ -478,7 +493,7 @@ function ConnectedAccountsCard() {
 			});
 			setWhatsAppLink(null);
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not unlink WhatsApp."));
+			setError(getApiErrorMessage(caught, t("errors.unlink", { provider: "WhatsApp" })));
 		} finally {
 			setBusy(null);
 		}
@@ -495,11 +510,11 @@ function ConnectedAccountsCard() {
 
 	const linkedName = telegramIdentity?.username
 		? `@${telegramIdentity.username}`
-		: (telegramIdentity?.displayName ?? "Telegram user");
+		: (telegramIdentity?.displayName ?? t("telegramUser"));
 	const whatsAppLinkedName =
 		whatsAppIdentity?.displayName ??
 		whatsAppIdentity?.phoneNumber ??
-		"WhatsApp user";
+		t("whatsAppUser");
 
 	const linkButton = (channel: Channel, label: string, onClick: () => void) => (
 		<button
@@ -508,7 +523,7 @@ function ConnectedAccountsCard() {
 			onClick={onClick}
 			className={settingsButtonClass}
 		>
-			{busy === channel ? "Generating…" : label}
+			{busy === channel ? t("generating") : label}
 		</button>
 	);
 	const unlinkButton = (onClick: () => void) => (
@@ -519,7 +534,7 @@ function ConnectedAccountsCard() {
 			className={settingsDangerButtonClass}
 		>
 			<Unlink />
-			Unlink
+			{t("unlink")}
 		</button>
 	);
 	const checkButton = (channel: Channel) => (
@@ -532,7 +547,7 @@ function ConnectedAccountsCard() {
 			className={settingsButtonClass}
 		>
 			{checking === channel && <Loader2 className="animate-spin" aria-hidden="true" />}
-			{checking === channel ? "Checking…" : "Check connection"}
+			{checking === channel ? t("checking") : t("check")}
 		</button>
 	);
 	const codeClass =
@@ -542,8 +557,8 @@ function ConnectedAccountsCard() {
 
 	return (
 		<SettingsSection
-			title="Messaging identities"
-			description="See how messaging providers identify you when you message an agent."
+			title={t("title")}
+			description={t("description")}
 		>
 			<SettingsRow
 				icon={
@@ -552,15 +567,15 @@ function ConnectedAccountsCard() {
 				title="Slack"
 				description={
 					slackIdentity?.linked
-						? `Linked in ${slackIdentity.workspaceCount} Slack ${slackIdentity.workspaceCount === 1 ? "workspace" : "workspaces"}`
-						: "Not linked"
+						? t("slackLinked", { count: slackIdentity.workspaceCount })
+						: t("notLinked")
 				}
 				control={
 					slackIdentity?.linked
 						? unlinkButton(() => {
 								void unlinkSlack();
 							})
-						: linkButton("slack", "Link Slack", () => {
+						: linkButton("slack", t("link", { provider: "Slack" }), () => {
 								void generateSlackCode();
 							})
 				}
@@ -568,9 +583,10 @@ function ConnectedAccountsCard() {
 				{slackLink && !slackIdentity?.linked && (
 					<div className={instructionsClass}>
 						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Send <code className={codeClass}>link {slackLink.code}</code> in a
-							direct message to any Slack bot connected to this workspace. The
-							code expires in 10 minutes and can only be used once.
+							{t.rich("slackInstructions", {
+								code: (chunks) => <code className={codeClass}>{chunks}</code>,
+								command: `link ${slackLink.code}`,
+							})}
 						</p>
 						<div className="mt-2.5 flex flex-wrap items-center gap-2">
 							<CopyLinkButton command={`link ${slackLink.code}`} />
@@ -586,13 +602,17 @@ function ConnectedAccountsCard() {
 					</SettingsIconTile>
 				}
 				title="Telegram"
-				description={telegramIdentity?.linked ? `Linked as ${linkedName}` : "Not linked"}
+				description={
+					telegramIdentity?.linked
+						? t("linkedAs", { name: linkedName })
+						: t("notLinked")
+				}
 				control={
 					telegramIdentity?.linked
 						? unlinkButton(() => {
 								void unlinkTelegram();
 							})
-						: linkButton("telegram", "Link Telegram", () => {
+						: linkButton("telegram", t("link", { provider: "Telegram" }), () => {
 								void generateTelegramCode();
 							})
 				}
@@ -600,9 +620,10 @@ function ConnectedAccountsCard() {
 				{telegramLink && !telegramIdentity?.linked && (
 					<div className={instructionsClass}>
 						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Send <code className={codeClass}>/link {telegramLink.code}</code> in a
-							private chat with the bot. The code expires in 10 minutes and can
-							only be used once.
+							{t.rich("telegramInstructions", {
+								code: (chunks) => <code className={codeClass}>{chunks}</code>,
+								command: `/link ${telegramLink.code}`,
+							})}
 						</p>
 						<div className="mt-2.5 flex flex-wrap items-center gap-2">
 							{telegramLink.deepLinkUrl && (
@@ -612,7 +633,7 @@ function ConnectedAccountsCard() {
 									rel="noreferrer"
 									className={settingsPrimaryButtonClass}
 								>
-									Open Telegram
+									{t("open", { provider: "Telegram" })}
 								</a>
 							)}
 							<CopyLinkButton command={`/link ${telegramLink.code}`} />
@@ -629,14 +650,16 @@ function ConnectedAccountsCard() {
 				}
 				title="WhatsApp"
 				description={
-					whatsAppIdentity?.linked ? `Linked as ${whatsAppLinkedName}` : "Not linked"
+					whatsAppIdentity?.linked
+						? t("linkedAs", { name: whatsAppLinkedName })
+						: t("notLinked")
 				}
 				control={
 					whatsAppIdentity?.linked
 						? unlinkButton(() => {
 								void unlinkWhatsApp();
 							})
-						: linkButton("whatsapp", "Link WhatsApp", () => {
+						: linkButton("whatsapp", t("link", { provider: "WhatsApp" }), () => {
 								void generateWhatsAppCode();
 							})
 				}
@@ -644,9 +667,10 @@ function ConnectedAccountsCard() {
 				{whatsAppLink && !whatsAppIdentity?.linked && (
 					<div className={instructionsClass}>
 						<p className="text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-							Send <code className={codeClass}>/link {whatsAppLink.code}</code> to
-							the agent&apos;s WhatsApp number. The code expires in 10 minutes and
-							can only be used once.
+							{t.rich("whatsAppInstructions", {
+								code: (chunks) => <code className={codeClass}>{chunks}</code>,
+								command: `/link ${whatsAppLink.code}`,
+							})}
 						</p>
 						<div className="mt-2.5 flex flex-wrap items-center gap-2">
 							{whatsAppLink.deepLinkUrl && (
@@ -656,7 +680,7 @@ function ConnectedAccountsCard() {
 									rel="noreferrer"
 									className={settingsPrimaryButtonClass}
 								>
-									Open WhatsApp
+									{t("open", { provider: "WhatsApp" })}
 								</a>
 							)}
 							<CopyLinkButton command={`/link ${whatsAppLink.code}`} />
@@ -673,15 +697,12 @@ function ConnectedAccountsCard() {
 }
 
 function ModelSubscriptionsCard() {
+	const t = useTranslations("settings.profile.subscriptions");
 	const { subscriptionsEnabled } = useModelAccess();
 	return (
 		<SettingsSection
-			title="Model subscriptions"
-			description={
-				subscriptionsEnabled
-					? "Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it."
-					: "Subscriptions are turned off in this workspace. A connected plan stays linked to your account but is not used here."
-			}
+			title={t("title")}
+			description={subscriptionsEnabled ? t("description") : t("turnedOff")}
 			bare
 		>
 			<ModelSubscriptions />
@@ -690,6 +711,7 @@ function ModelSubscriptionsCard() {
 }
 
 function MCPAccountsCard() {
+	const t = useTranslations("settings.profile.mcp");
 	const confirmDialog = useConfirmDialog();
 	const [isDisconnecting, setIsDisconnecting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -700,10 +722,9 @@ function MCPAccountsCard() {
 	const disconnectAll = async () => {
 		if (
 			!(await confirmDialog({
-				title: "Disconnect all your MCP accounts?",
-				description:
-					"Only your personal OAuth accounts in this workspace will be disconnected. Other users, API keys, service accounts, and shared integrations will be preserved.",
-				confirmLabel: "Disconnect all my accounts",
+				title: t("confirm.title"),
+				description: t("confirm.description"),
+				confirmLabel: t("confirm.confirm"),
 				destructive: true,
 			}))
 		)
@@ -717,7 +738,7 @@ function MCPAccountsCard() {
 			setSummaryOpen(true);
 		} catch (caught: unknown) {
 			setError(
-				getApiErrorMessage(caught, "Failed to disconnect your MCP accounts."),
+				getApiErrorMessage(caught, t("error")),
 			);
 		} finally {
 			setIsDisconnecting(false);
@@ -726,15 +747,12 @@ function MCPAccountsCard() {
 
 	return (
 		<SettingsSection
-			title="Tools"
-			description="Manage your personal connections to tools in this workspace."
+			title={t("title")}
+			description={t("description")}
 		>
 			<SettingsRow
-				title="Personal MCP connections"
-				description={
-					error ??
-					"Disconnect your accounts without affecting other users or shared workspace credentials."
-				}
+				title={t("rowTitle")}
+				description={error ?? t("rowDescription")}
 				descriptionTone={error ? "error" : "default"}
 				control={
 					<button
@@ -746,7 +764,7 @@ function MCPAccountsCard() {
 						className={settingsDangerButtonClass}
 					>
 						<Unplug />
-						{isDisconnecting ? "Disconnecting…" : "Disconnect all"}
+						{isDisconnecting ? t("disconnecting") : t("disconnectAll")}
 					</button>
 				}
 			/>
@@ -760,6 +778,7 @@ function MCPAccountsCard() {
 }
 
 function PasswordCard() {
+	const t = useTranslations("settings.profile.password");
 	const [currentPassword, setCurrentPassword] = useState("");
 	const [newPassword, setNewPassword] = useState("");
 	const [confirmPassword, setConfirmPassword] = useState("");
@@ -771,11 +790,11 @@ function PasswordCard() {
 		setError(null);
 		setSuccess(null);
 		if (newPassword.length < 8) {
-			setError("The new password must contain at least 8 characters.");
+			setError(t("errors.tooShort"));
 			return;
 		}
 		if (newPassword !== confirmPassword) {
-			setError("The new passwords do not match.");
+			setError(t("errors.mismatch"));
 			return;
 		}
 		setSaving(true);
@@ -787,9 +806,9 @@ function PasswordCard() {
 			setCurrentPassword("");
 			setNewPassword("");
 			setConfirmPassword("");
-			setSuccess("Password updated.");
+			setSuccess(t("updated"));
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not update your password."));
+			setError(getApiErrorMessage(caught, t("errors.update")));
 		} finally {
 			setSaving(false);
 		}
@@ -797,12 +816,12 @@ function PasswordCard() {
 
 	return (
 		<Panel
-			title="Password"
-			description="Use at least 8 characters. Google-only accounts can set a password here."
+			title={t("title")}
+			description={t("description")}
 		>
 			<div className="grid gap-4 sm:grid-cols-2">
 				<label className="sm:col-span-2">
-					<span className={labelClass}>Current password</span>
+					<span className={labelClass}>{t("current")}</span>
 					<input
 						type="password"
 						autoComplete="current-password"
@@ -810,12 +829,12 @@ function PasswordCard() {
 						onChange={(event) => {
 							setCurrentPassword(event.target.value);
 						}}
-						placeholder="Leave empty if you do not have one"
+						placeholder={t("currentPlaceholder")}
 						className={inputClass}
 					/>
 				</label>
 				<label>
-					<span className={labelClass}>New password</span>
+					<span className={labelClass}>{t("new")}</span>
 					<input
 						type="password"
 						autoComplete="new-password"
@@ -827,7 +846,7 @@ function PasswordCard() {
 					/>
 				</label>
 				<label>
-					<span className={labelClass}>Confirm password</span>
+					<span className={labelClass}>{t("confirm")}</span>
 					<input
 						type="password"
 						autoComplete="new-password"
@@ -849,7 +868,7 @@ function PasswordCard() {
 					}}
 					className={`ml-auto ${settingsButtonClass}`}
 				>
-					{saving ? "Updating…" : "Update password"}
+					{saving ? t("updating") : t("update")}
 				</button>
 			</div>
 		</Panel>
@@ -857,6 +876,9 @@ function PasswordCard() {
 }
 
 function TwoFactorCard({ user }: { user: CurrentUser }) {
+	const t = useTranslations("settings.profile.twoFactor");
+	const tPassword = useTranslations("settings.profile.password");
+	const tc = useTranslations("common");
 	const setUser = useUserStore((state) => state.setUser);
 	const [status, setStatus] = useState<usersApi.TwoFactorStatus>({
 		enabled: user.twoFactorEnabled,
@@ -885,7 +907,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 			setSetup(await usersApi.beginTwoFactorSetup(currentPassword || null));
 			setCode("");
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not start two-factor setup."));
+			setError(getApiErrorMessage(caught, t("errors.start")));
 		} finally {
 			setBusy(false);
 		}
@@ -904,7 +926,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 			setCurrentPassword("");
 			setCode("");
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "The authentication code is invalid."));
+			setError(getApiErrorMessage(caught, t("errors.invalidCode")));
 		} finally {
 			setBusy(false);
 		}
@@ -923,7 +945,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 			setCurrentPassword("");
 			setCode("");
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not disable two-factor authentication."));
+			setError(getApiErrorMessage(caught, t("errors.disable")));
 		} finally {
 			setBusy(false);
 		}
@@ -942,7 +964,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 			setCurrentPassword("");
 			setCode("");
 		} catch (caught: unknown) {
-			setError(getApiErrorMessage(caught, "Could not regenerate backup codes."));
+			setError(getApiErrorMessage(caught, t("errors.regenerate")));
 		} finally {
 			setBusy(false);
 		}
@@ -950,8 +972,8 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 
 	return (
 		<Panel
-			title="Two-factor authentication"
-			description="Require a code from an authenticator app whenever you sign in."
+			title={t("title")}
+			description={t("description")}
 		>
 
 			{backupCodes ? (
@@ -968,28 +990,27 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 						{/* eslint-disable-next-line @next/next/no-img-element */}
 						<img
 							src={setup.qrCodeDataUrl}
-							alt="QR code for your authenticator app"
+							alt={t("qrAlt")}
 							className="size-[156px]"
 						/>
 					</div>
 					<div>
 						<p className="text-[13px] font-semibold text-foreground">
-							Scan this QR code
+							{t("scanTitle")}
 						</p>
 						<p className="mt-1 text-[12px] leading-5 text-subtle dark:text-panel-body">
-							Open your authenticator app, add an account, then enter the 6-digit
-							code it shows.
+							{t("scanDescription")}
 						</p>
 						<div className="mt-3 rounded-[7px] bg-hover px-3 py-2 dark:bg-white/5">
 							<span className="block text-[9.5px] text-meta">
-								Manual setup key
+								{t("manualKey")}
 							</span>
 							<code className="mt-1 block break-all font-mono text-[11.5px] text-foreground">
 								{setup.secret}
 							</code>
 						</div>
 						<label className="mt-3 block">
-							<span className={labelClass}>Authentication code</span>
+							<span className={labelClass}>{t("code")}</span>
 							<input
 								inputMode="numeric"
 								autoComplete="one-time-code"
@@ -1011,7 +1032,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								}}
 								className={settingsButtonClass}
 							>
-								Cancel
+								{tc("cancel")}
 							</button>
 							<button
 								type="button"
@@ -1021,7 +1042,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								}}
 								className={settingsPrimaryButtonClass}
 							>
-								Verify and enable
+								{t("verify")}
 							</button>
 						</div>
 					</div>
@@ -1032,28 +1053,31 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 						<div className="flex items-center gap-2.5">
 							<span className="size-2 rounded-full bg-emerald-500" />
 							<span className="text-[13px] font-semibold text-foreground">
-								Two-factor authentication is enabled
+								{t("enabled")}
 							</span>
 						</div>
 						<span className="text-[10.5px] text-subtle">
-							<span className="font-mono">{status.backupCodesRemaining}</span> backup codes
+							{t.rich("backupCodesRemaining", {
+								count: status.backupCodesRemaining,
+								number: (chunks) => <span className="font-mono">{chunks}</span>,
+							})}
 						</span>
 					</div>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<label>
-							<span className={labelClass}>Current password</span>
+							<span className={labelClass}>{tPassword("current")}</span>
 							<input
 								type="password"
 								value={currentPassword}
 								onChange={(event) => {
 									setCurrentPassword(event.target.value);
 								}}
-								placeholder="If your account has one"
+								placeholder={t("passwordPlaceholder")}
 								className={inputClass}
 							/>
 						</label>
 						<label>
-							<span className={labelClass}>TOTP or backup code</span>
+							<span className={labelClass}>{t("totpOrBackup")}</span>
 							<input
 								value={code}
 								onChange={(event) => {
@@ -1073,11 +1097,11 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 							}}
 							className={settingsButtonClass}
 						>
-							Regenerate backup codes
+							{t("regenerate")}
 						</button>
 						{user.twoFactorEnforced ? (
 							<span className="self-center text-[11.5px] font-medium text-meta">
-								Required by your workspace
+								{t("required")}
 							</span>
 						) : (
 							<button
@@ -1088,7 +1112,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 								}}
 								className={settingsDangerButtonClass}
 							>
-								Disable 2FA
+								{t("disable")}
 							</button>
 						)}
 					</div>
@@ -1096,18 +1120,17 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 			) : (
 				<div className="flex flex-col gap-4">
 					<div className="rounded-[9px] border border-dashed border-input px-4 py-3 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-						Use any TOTP-compatible app, such as 1Password, Google Authenticator,
-						Authy, or Microsoft Authenticator.
+						{t("apps")}
 					</div>
 					<label className="max-w-sm">
-						<span className={labelClass}>Current password</span>
+						<span className={labelClass}>{tPassword("current")}</span>
 						<input
 							type="password"
 							value={currentPassword}
 							onChange={(event) => {
 								setCurrentPassword(event.target.value);
 							}}
-							placeholder="If your account has one"
+							placeholder={t("passwordPlaceholder")}
 							className={inputClass}
 						/>
 					</label>
@@ -1119,7 +1142,7 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 						}}
 						className={`w-fit ${settingsPrimaryButtonClass}`}
 					>
-						Set up authenticator app
+						{t("setup")}
 					</button>
 				</div>
 			)}
@@ -1130,21 +1153,13 @@ function TwoFactorCard({ user }: { user: CurrentUser }) {
 
 export type ProfileSection = "information" | "security" | "connected-accounts";
 
-const sectionCopy: Record<
-	Exclude<ProfileSection, "information">,
-	{ title: string; description: string }
-> = {
-	security: {
-		title: "Security",
-		description: "Manage your password and two-factor authentication.",
-	},
+const sectionCopy = {
+	security: { titleKey: "security", descriptionKey: "security" },
 	"connected-accounts": {
-		title: "Connected accounts",
-		description: isDesktop
-			? "Manage model subscriptions and personal MCP connections."
-			: "Manage messaging identities, model subscriptions and personal MCP connections.",
+		titleKey: "connectedAccounts",
+		descriptionKey: isDesktop ? "connectedAccountsDesktop" : "connectedAccounts",
 	},
-};
+} as const;
 
 export default function ProfileSettings({
 	user,
@@ -1153,6 +1168,8 @@ export default function ProfileSettings({
 	user: CurrentUser;
 	section: ProfileSection;
 }) {
+	const t = useTranslations("settings.profile.sections");
+	const tTabs = useTranslations("settings.tabs");
 	return (
 		<div>
 			{section === "information" ? (
@@ -1162,8 +1179,8 @@ export default function ProfileSettings({
 				</>
 			) : (
 				<SettingsPageHeader
-					title={sectionCopy[section].title}
-					description={sectionCopy[section].description}
+					title={tTabs(`labels.${sectionCopy[section].titleKey}`)}
+					description={t(sectionCopy[section].descriptionKey)}
 				/>
 			)}
 			<div className={section === "information" ? "" : "hidden"}>

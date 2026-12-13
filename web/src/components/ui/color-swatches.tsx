@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ export function ColorSwatches({
 	shape?: "round" | "square";
 	className?: string;
 }) {
+	const t = useTranslations("ui.colors");
 	const [draft, setDraft] = useState<string | null>(null);
 	const pending = useRef<{
 		color: string;
@@ -62,7 +64,7 @@ export function ColorSwatches({
 				<button
 					key={color}
 					type="button"
-					aria-label={`Color ${color}`}
+					aria-label={t("color", { color })}
 					aria-pressed={shown === color}
 					onClick={() => {
 						if (pending.current) clearTimeout(pending.current.timer);
@@ -80,7 +82,7 @@ export function ColorSwatches({
 				/>
 			))}
 			<label
-				title="Custom color"
+				title={t("custom")}
 				className={cn(
 					"relative size-7 cursor-pointer overflow-hidden bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] transition-transform hover:scale-110",
 					radius,

@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "सब-एजेंट जोड़ें",
+		"add": "{name} जोड़ें",
+		"hasOwnSubagents": "इसके अपने सब-एजेंट हैं",
+		"searchPlaceholder": "एजेंट खोजें…",
+		"empty": "सब-एजेंट के रूप में जोड़ने के लिए कोई एजेंट उपलब्ध नहीं है।"
+	},
+	"addTool": {
+		"add": "{name} जोड़ें",
+		"sandboxes": "सैंडबॉक्स",
+		"mcpServers": "MCP सर्वर",
+		"loadError": "वर्कस्पेस के MCP सर्वर लोड नहीं हो सके।",
+		"loadErrorRetry": "{error} फिर से कोशिश करने के लिए यह डायलॉग बंद करके दोबारा खोलें।",
+		"noServers": "कोई MCP सर्वर नहीं मिला। शुरुआत के लिए अपने वर्कस्पेस में एक MCP सर्वर जोड़ें।",
+		"addMcpServer": "MCP सर्वर जोड़ें",
+		"allEnabled": "वर्कस्पेस के सभी सर्वर इस एजेंट के लिए पहले से चालू हैं।",
+		"addSandbox": "सैंडबॉक्स जोड़ें",
+		"addTool": "टूल जोड़ें",
+		"descriptions": {
+			"mcp": "वर्कस्पेस के किसी MCP सर्वर से टूल कनेक्ट करें।",
+			"sandbox": "इस एजेंट को कोड चलाने के लिए एक अलग, सुरक्षित वातावरण दें।",
+			"all": "अपने एजेंट की क्षमताएँ बढ़ाएँ।"
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "आर्काइव किया गया",
+		"intro": "इस एजेंट को फिर से उपलब्ध कराने के लिए इसे रीस्टोर करें, या इसे और इसकी पूरी चैट हिस्ट्री हटाने के लिए इसे हमेशा के लिए हटाएँ।",
+		"deleteWarning": "इससे एजेंट, उसके टूल कनेक्शन, और उसे इस्तेमाल करने वाली हर बातचीत हमेशा के लिए हट जाएगी। इसे पूर्ववत नहीं किया जा सकता।",
+		"deletePermanently": "हमेशा के लिए हटाएँ",
+		"restore": "रीस्टोर करें",
+		"restoring": "रीस्टोर हो रहा है…",
+		"restoreError": "एजेंट रीस्टोर नहीं हो सका। कृपया फिर से कोशिश करें।",
+		"deleteError": "एजेंट हटाया नहीं जा सका। कृपया फिर से कोशिश करें।"
+	},
+	"card": {
+		"select": "{name} चुनें",
+		"defaultAgent": "डिफ़ॉल्ट एजेंट",
+		"byOwner": "{name} द्वारा",
+		"noAccess": "पहुँच नहीं",
+		"options": "एजेंट विकल्प",
+		"duplicate": "डुप्लिकेट करें",
+		"noDescription": "कोई विवरण नहीं दिया गया।",
+		"noAccessMessage": "आपको यह एजेंट देखने की अनुमति नहीं है। एजेंट के स्वामी या किसी वर्कस्पेस एडमिन से पहुँच देने के लिए कहें।"
+	},
+	"channelDialog": {
+		"backAria": "कॉन्फ़िगरेशन पर वापस जाएँ",
+		"required": "ज़रूरी",
+		"tokenConfigured": "टोकन कॉन्फ़िगर है",
+		"keepCurrent": "मौजूदा मान रखने के लिए खाली छोड़ें",
+		"discoveryOverride": "इस कनेक्शन के लिए MCP टूल मॉडल तक कैसे पहुँचते हैं, एजेंट की अपनी सेटिंग को ओवरराइड करते हुए।",
+		"discovery": "इस कनेक्शन के लिए MCP टूल मॉडल तक कैसे पहुँचते हैं।",
+		"acceptDescription": "हर संदेश पर एजेंट की अनुमतियाँ जाँची जाती हैं।",
+		"callouts": {
+			"title": "टूल कॉलआउट दिखाएँ",
+			"description": "एजेंट के काम करते समय टूल के नाम दिखाएँ। केवल टेक्स्ट जवाब रखने के लिए इसे बंद करें।"
+		},
+		"harnesstLink": {
+			"title": "Harnesst लिंक दिखाएँ",
+			"description": "सफल जवाबों के साथ “Harnesst में देखें” शामिल करें।"
+		},
+		"workspaceDisabled": "इस वर्कस्पेस के लिए {provider} बंद है। किसी एडमिन को इसे सेटिंग्स / इंटीग्रेशन / मैसेजिंग में चालू करना होगा।",
+		"disconnect": "डिस्कनेक्ट करें",
+		"saveConnection": "कनेक्शन सहेजें"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "तुरंत",
+			"lazy": "ज़रूरत पर",
+			"precision": "सटीक",
+			"allCapabilities": "सभी क्षमताएँ चालू करें"
+		},
+		"descriptions": {
+			"eager": "हर MCP स्कीमा लोड करें",
+			"lazy": "हर प्रॉम्प्ट के लिए सर्वर चुनें",
+			"precision": "ज़रूरत के अनुसार टूल खोजें",
+			"allCapabilities": "सभी कॉन्फ़िगर किए गए संसाधन ज़बरन चालू करें",
+			"forceAll": "सब चालू"
+		}
+	},
+	"common": {
+		"collapse": "समेटें",
+		"expand": "फैलाएँ",
+		"thisTrigger": "यह ट्रिगर",
+		"newConversations": "नई बातचीत",
+		"lazyEnablesIt": "ज़रूरत पर मोड इसे हर बातचीत में चालू करता है",
+		"allowForTrigger": "इस ट्रिगर के लिए {name} की अनुमति दें",
+		"enableByDefaultAria": "नई बातचीत में {name} को डिफ़ॉल्ट रूप से चालू करें"
+	},
+	"duplicate": {
+		"copyName": "{name} (कॉपी)",
+		"success": "“{name}” के रूप में डुप्लिकेट किया गया।",
+		"imageNotCopied": "“{name}” के रूप में डुप्लिकेट किया गया, लेकिन इसकी इमेज कॉपी नहीं हो सकी।",
+		"error": "एजेंट डुप्लिकेट नहीं हो सका।"
+	},
+	"editor": {
+		"breadcrumb": "एजेंट",
+		"unsaved": "बिना सहेजा",
+		"testInChat": "चैट में टेस्ट करें",
+		"testInChatTitle": "आखिरी सहेजे गए कॉन्फ़िगरेशन के साथ असली चैट खोलता है",
+		"discardButton": "छोड़ें",
+		"createAgent": "एजेंट बनाएँ",
+		"tabs": {
+			"instructions": "निर्देश",
+			"versions": "वर्शन",
+			"versionsAlert": "निर्देश Langfuse के प्रोडक्शन वर्शन से अलग हैं",
+			"options": "विकल्प",
+			"permissions": "अनुमतियाँ",
+			"more": "और"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP सर्वर",
+			"skills": "स्किल",
+			"subagents": "सब-एजेंट",
+			"slack": "साइड चैनल",
+			"sandbox": "सैंडबॉक्स"
+		},
+		"capabilitySearch": {
+			"mcp": "MCP सर्वर और टूल खोजें",
+			"skills": "स्किल खोजें",
+			"subagents": "सब-एजेंट खोजें",
+			"slack": "साइड चैनल खोजें",
+			"sandbox": "सैंडबॉक्स खोजें"
+		},
+		"toasts": {
+			"promoteFailed": "सहेजा गया, लेकिन Langfuse वर्शन को प्रोडक्शन में नहीं भेजा जा सका।",
+			"imageUploadFailed": "एजेंट बन गया, लेकिन उसकी इमेज अपलोड नहीं हो सकी।",
+			"defaultCleared": "{name} अब डिफ़ॉल्ट एजेंट नहीं है।",
+			"defaultSet": "{name} अब डिफ़ॉल्ट एजेंट है।"
+		},
+		"errors": {
+			"save": "एजेंट सहेजा नहीं जा सका।",
+			"archive": "एजेंट आर्काइव नहीं हो सका।",
+			"defaultAgent": "डिफ़ॉल्ट एजेंट अपडेट नहीं हो सका।"
+		},
+		"discard": {
+			"title": "बिना सहेजे बदलाव छोड़ें?",
+			"description": "आपके बदलाव खो जाएँगे और वापस नहीं लाए जा सकेंगे।",
+			"confirm": "बदलाव छोड़ें",
+			"subagentDescription": "सब-एजेंट खोलने पर आप यह पेज छोड़ देंगे और आपके बदलाव हट जाएँगे।",
+			"leave": "छोड़ें और बाहर जाएँ"
+		},
+		"archive": {
+			"title": "इस एजेंट को आर्काइव करें?",
+			"description": "यह एजेंट नई चैट के लिए उपलब्ध नहीं रहेगा। आप इसे बाद में आर्काइव किए गए एजेंट वाले व्यू से रीस्टोर कर सकते हैं।",
+			"confirm": "एजेंट आर्काइव करें"
+		},
+		"duplicate": {
+			"title": "सहेजे गए एजेंट को डुप्लिकेट करें?",
+			"description": "आपके बिना सहेजे बदलाव सहेजे गए कॉन्फ़िगरेशन का हिस्सा नहीं हैं। डुप्लिकेट करने पर यह ड्राफ़्ट छूट जाएगा और आखिरी सहेजा गया वर्शन कॉपी होगा।",
+			"confirm": "सहेजा गया वर्शन डुप्लिकेट करें"
+		},
+		"default": {
+			"removeTitle": "वर्कस्पेस डिफ़ॉल्ट से हटाएँ",
+			"setTitle": "वर्कस्पेस डिफ़ॉल्ट के रूप में सेट करें",
+			"setting": "सेट हो रहा है…",
+			"remove": "डिफ़ॉल्ट हटाएँ",
+			"set": "डिफ़ॉल्ट बनाएँ"
+		},
+		"menu": {
+			"threadHistory": "बातचीत का इतिहास देखें",
+			"duplicate": "डुप्लिकेट करें"
+		},
+		"identity": {
+			"change": "एजेंट की पहचान बदलें",
+			"changeTitle": "पहचान बदलें"
+		},
+		"fields": {
+			"namePlaceholder": "एजेंट का नाम",
+			"optional": "(वैकल्पिक)",
+			"descriptionPlaceholder": "बताएँ कि यह एजेंट क्या करता है"
+		},
+		"instructions": {
+			"empty": "कोई निर्देश नहीं",
+			"placeholder": "अपने एजेंट के लिए निर्देश लिखें…",
+			"langfuseHint": "ये निर्देश Langfuse के प्रोडक्शन वर्शन से अलग हैं। <link>वर्शन</link> टैब देखें।"
+		},
+		"options": {
+			"conversationDefaults": "बातचीत के डिफ़ॉल्ट",
+			"conversationDefaultsDescription": "इस एजेंट के साथ बातचीत शुरू होने पर अपने-आप लागू होते हैं।",
+			"defaultModel": "डिफ़ॉल्ट मॉडल",
+			"defaultModelReadDescription": "नई बातचीत के लिए इस्तेमाल होता है।",
+			"defaultModelDescription": "इस एजेंट के साथ बातचीत शुरू होने पर पहले से चुना रहता है।",
+			"reasoningEffort": "विचार का स्तर",
+			"reasoningEffortReadDescription": "तय करता है कि मॉडल कितनी गहराई से विचार करे।",
+			"reasoningEffortDescription": "एजेंट के डिफ़ॉल्ट मॉडल के साथ लागू होता है।",
+			"effortDefault": "डिफ़ॉल्ट ({effort})",
+			"effortAuto": "ऑटो",
+			"workspaceDefault": "वर्कस्पेस डिफ़ॉल्ट",
+			"useWorkspaceDefault": "वर्कस्पेस डिफ़ॉल्ट इस्तेमाल करें",
+			"webSearch": "वेब खोज",
+			"webSearchReadDescription": "चुने गए मॉडल प्रदाता की अपनी खोज।",
+			"webSearchDescription": "उपलब्ध होने पर चुने गए मॉडल प्रदाता की अपनी खोज का उपयोग करता है। किसी MCP सर्वर की ज़रूरत नहीं।",
+			"webSearchAria": "नेटिव वेब खोज चालू करें",
+			"codeMode": "कोड मोड",
+			"codeModeReadDescription": "सैंडबॉक्स की स्क्रिप्ट से MCP टूल कॉल किए जा सकते हैं।",
+			"codeModeDescription": "एजेंट को अपने सैंडबॉक्स की स्क्रिप्ट से अपने MCP टूल कॉल करने देता है, ताकि वह कॉल को एक के बाद एक जोड़ सके और बड़े नतीजों को प्रोसेस कर सके। जिन टूल को स्वीकृति चाहिए, वे सीधे कॉल ही रहते हैं।",
+			"codeModeAria": "कोड मोड चालू करें",
+			"codeModeNeedsSandboxAria": "कोड मोड के लिए सैंडबॉक्स चाहिए",
+			"needsSandbox": "सैंडबॉक्स चाहिए",
+			"needsSandboxDescription": "कोड मोड आपके MCP टूल को स्क्रिप्ट से चलाता है, और स्क्रिप्ट को चलने के लिए कोई जगह चाहिए। इसे चालू करने के लिए सैंडबॉक्स टैब में एक सैंडबॉक्स जोड़ें।",
+			"browser": "ब्राउज़र",
+			"browserReadDescription": "डेस्कटॉप ऐप में बातचीत के बगल में एक ब्राउज़र।",
+			"browserDescription": "डेस्कटॉप ऐप में बातचीत के बगल में एक ब्राउज़र खोलता है, ताकि एजेंट ब्राउज़ कर सके, फ़ॉर्म भर सके और आपको कदम-दर-कदम मार्गदर्शन दे सके। केवल तब, जब डेस्कटॉप ऐप खुला हो।",
+			"browserAria": "ब्राउज़र चालू करें"
+		},
+		"toolDiscovery": {
+			"title": "AI टूल डिस्कवरी",
+			"readDescription": "ज़रूरत पड़ने पर प्रासंगिक टूल स्कीमा लोड करता है।",
+			"description": "पूरे स्कीमा लोड करने से पहले प्रासंगिक MCP टूल खोजता है। सभी चालू टूल खोजे जा सकते हैं।",
+			"modes": {
+				"disabled": "तुरंत",
+				"lazy": "ज़रूरत पर",
+				"local": "सटीक"
+			},
+			"descriptions": {
+				"disabled": "हर MCP स्कीमा लोड करें",
+				"lazy": "हर प्रॉम्प्ट के लिए सर्वर चुनें",
+				"local": "ज़रूरत के अनुसार टूल खोजें"
+			}
+		}
+	},
+	"identity": {
+		"change": "एजेंट की पहचान बदलें",
+		"type": "पहचान का प्रकार",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "इमोजी",
+			"image": "इमेज"
+		},
+		"customFurColor": "फ़र का कस्टम रंग",
+		"shape": "आकार {shape}",
+		"customAgentColor": "एजेंट का कस्टम रंग",
+		"image": "एजेंट की इमेज"
+	},
+	"langfuse": {
+		"loadingVersions": "वर्शन लोड हो रहे हैं…",
+		"publishedNotice": "v{version} को {label} लेबल के साथ प्रकाशित किया गया। यहाँ दिखाया गया प्रोडक्शन वर्शन नहीं बदला है।",
+		"adminsOnly": "केवल वर्कस्पेस एडमिन ही Langfuse पर प्रकाशित कर सकते हैं।",
+		"noVersions": "अभी कोई Langfuse वर्शन नहीं है। एजेंट सहेजें, फिर इस टैब से उसके निर्देश प्रकाशित करें।",
+		"version": "Langfuse वर्शन",
+		"selectVersion": "एक वर्शन चुनें",
+		"noCommitMessage": "कोई कमिट संदेश नहीं",
+		"pickedNoticeAdmin": "सहेजने पर <strong>v{version}</strong> Langfuse में प्रोडक्शन वर्शन बन जाएगा।",
+		"pickedNoticeMember": "सहेजने पर <strong>v{version}</strong> इस एजेंट के निर्देश बन जाएगा। Langfuse का प्रोडक्शन वर्शन नहीं बदलेगा।",
+		"replace": {
+			"title": "अपने बिना सहेजे बदलाव बदलें?",
+			"description": "v{version} लोड करने से मौजूदा निर्देश बदल जाएँगे। आपके बिना सहेजे बदलाव खो जाएँगे।",
+			"confirm": "बदलें"
+		},
+		"manageTitle": "Langfuse से एजेंट के निर्देश प्रबंधित करें",
+		"manageDescription": "सहेजे गए निर्देशों को प्रोडक्शन प्रॉम्प्ट के रूप में प्रकाशित करें। Langfuse बाहरी उपयोगकर्ताओं के लिए वर्शन का इतिहास रखता है।",
+		"firstVersionPlaceholder": "{name} का पहला वर्शन प्रकाशित करें",
+		"diverged": "Langfuse का प्रोडक्शन प्रॉम्प्ट और एजेंट के निर्देश अलग-अलग हो गए हैं।",
+		"commitMessagePlaceholder": "कमिट संदेश (वैकल्पिक)"
+	},
+	"langfusePublish": {
+		"title": "Langfuse पर प्रकाशित करें",
+		"description": "सहेजे गए निर्देशों को नए प्रॉम्प्ट वर्शन के रूप में प्रकाशित करने से पहले लेबल और सार्वजनिक कॉन्फ़िग की समीक्षा करें।",
+		"commitMessage": "कमिट संदेश",
+		"label": "लेबल",
+		"publicConfig": "सार्वजनिक कॉन्फ़िग",
+		"publicConfigWarning": "यह कॉन्फ़िग Langfuse प्रोजेक्ट तक पहुँच रखने वाले हर उपयोगकर्ता को दिखता है। इसमें क्रेडेंशियल, टोकन या सीक्रेट शामिल न करें। क्रेडेंशियल, क्वेरी पैरामीटर या फ़्रैगमेंट वाले URL अस्वीकार कर दिए जाते हैं।",
+		"publish": "प्रकाशित करें",
+		"publishing": "प्रकाशित हो रहा है…",
+		"reachError": "Langfuse तक नहीं पहुँचा जा सका",
+		"publishError": "Langfuse पर प्रकाशित नहीं हो सका"
+	},
+	"list": {
+		"deletePermanently": "हमेशा के लिए हटाएँ",
+		"archive": "आर्काइव करें",
+		"archiving": "आर्काइव हो रहा है…",
+		"actionFailed": "कार्रवाई विफल रही।",
+		"bulkDelete": {
+			"title": "चुने गए एजेंट हमेशा के लिए हटाएँ?",
+			"description": "इससे एजेंट, उनके टूल कनेक्शन, और उन्हें इस्तेमाल करने वाली हर बातचीत हमेशा के लिए हट जाएगी।"
+		},
+		"bulkArchive": {
+			"title": "चुने गए एजेंट आर्काइव करें?",
+			"description": "आर्काइव किए गए एजेंट चैट और ऑटोमेशन के लिए उपलब्ध नहीं रहते, लेकिन उन्हें बाद में रीस्टोर किया जा सकता है।"
+		},
+		"empty": {
+			"archived": {
+				"title": "कोई आर्काइव किया गया एजेंट नहीं",
+				"subtitle": "आप जो एजेंट आर्काइव करते हैं, वे यहाँ दिखते हैं, जहाँ उन्हें रीस्टोर या हमेशा के लिए हटाया जा सकता है।"
+			},
+			"none": {
+				"title": "अपना पहला एजेंट बनाएँ",
+				"subtitle": "एजेंट आपकी टीम को काम ऑटोमेट करने और आपके डेटा टूल तक पहुँचने में मदद करते हैं।",
+				"action": "एजेंट बनाएँ"
+			},
+			"search": {
+				"title": "कोई एजेंट नहीं मिला",
+				"subtitle": "जो आप ढूँढ रहे हैं, उसे पाने के लिए अपनी खोज बदलकर देखें।",
+				"action": "खोज साफ़ करें"
+			},
+			"filter": {
+				"title": "इस फ़िल्टर से कोई एजेंट मेल नहीं खाता",
+				"subtitle": "दृश्यता का कोई दूसरा फ़िल्टर चुनें।"
+			}
+		},
+		"defaultGroup": "डिफ़ॉल्ट"
+	},
+	"mcpServer": {
+		"allTools": "सभी टूल",
+		"allToolsDescription": "हर टूल पर एक ही स्वीकृति नीति लागू करें",
+		"moreTools": "{count, plural, one {# और टूल। लोड करने के लिए स्क्रॉल करें} other {# और टूल। लोड करने के लिए स्क्रॉल करें}}",
+		"allowDuringRuns": "ऑटोमेटेड रन के दौरान इस MCP सर्वर की अनुमति दें",
+		"settingsAria": "{name} सेटिंग्स",
+		"requestFailed": {
+			"title": "टूल लोड नहीं हो सके",
+			"detail": "Harnesst टूल का अनुरोध पूरा नहीं कर सका।",
+			"action": "सर्वर की स्थिति जाँचें और फिर से कोशिश करें।"
+		},
+		"status": {
+			"unavailable": "उपलब्ध नहीं",
+			"connected": "कनेक्टेड",
+			"notConnected": "कनेक्ट नहीं है"
+		},
+		"checkAgain": "फिर से जाँचें",
+		"connect": {
+			"title": "अपना अकाउंट कनेक्ट करें",
+			"apiKey": "इस सर्वर को आपकी अपनी API कुंजी चाहिए।",
+			"headers": "इस सर्वर को आपके अपने HTTP हेडर मान चाहिए।",
+			"auth": "इस सर्वर के लिए प्रमाणीकरण ज़रूरी है।",
+			"button": "कनेक्ट करें"
+		},
+		"loadingTools": "टूल लोड हो रहे हैं…",
+		"unavailable": {
+			"title": "सर्वर अस्थायी रूप से उपलब्ध नहीं है",
+			"description": "एजेंट फिर भी जवाब दे सकता है, लेकिन इस सर्वर के टूल छोड़ दिए जाएँगे।"
+		},
+		"noTools": "कोई चालू टूल उपलब्ध नहीं",
+		"seeDescriptions": "पूरे विवरण देखें",
+		"disable": "{name} बंद करें"
+	},
+	"page": {
+		"title": "एजेंट",
+		"intro": "आपकी टीम के टूल से जुड़े असिस्टेंट। उनसे चैट करें, या ट्रिगर से उन्हें तय समय पर चलाएँ।",
+		"searchPlaceholder": "एजेंट खोजें…",
+		"newAgent": "नया एजेंट",
+		"tabs": {
+			"active": "सक्रिय",
+			"archived": "आर्काइव किए गए"
+		},
+		"forbidden": {
+			"title": "पर्याप्त अधिकार नहीं",
+			"message": "एजेंट बनाने के लिए आपके पास कम से कम संपादक की अनुमतियाँ होनी चाहिए।"
+		}
+	},
+	"permissions": {
+		"save": "अनुमतियाँ सहेजें",
+		"searchPlaceholder": "नाम या ईमेल से उपयोगकर्ता खोजें…",
+		"unnamed": "बिना नाम",
+		"noUsers": "कोई उपयोगकर्ता नहीं मिला।",
+		"remove": "{name} को हटाएँ",
+		"user": "उपयोगकर्ता",
+		"empty": "कोई अनुमति सेट नहीं है। जोड़ने के लिए उपयोगकर्ता खोजें।"
+	},
+	"roles": {
+		"owner": "स्वामी",
+		"admin": "एडमिन",
+		"editor": "संपादक",
+		"member": "सदस्य"
+	},
+	"sandbox": {
+		"allowDuringRuns": "ऑटोमेटेड रन के दौरान इस सैंडबॉक्स की अनुमति दें",
+		"enableByDefault": "यह सैंडबॉक्स डिफ़ॉल्ट रूप से चालू करें",
+		"disable": "{name} बंद करें",
+		"tools": {
+			"execute": "वातावरण में शेल कमांड चलाएँ",
+			"ls": "किसी डायरेक्टरी की फ़ाइलें मेटाडेटा (आकार, बदलाव का समय) के साथ सूचीबद्ध करें",
+			"read_file": "लाइन नंबर के साथ फ़ाइल की सामग्री पढ़ें, बड़ी फ़ाइलों के लिए offset/limit सपोर्ट करता है",
+			"write_file": "नई फ़ाइलें बनाएँ",
+			"edit_file": "फ़ाइलों में सटीक स्ट्रिंग बदलें (ग्लोबल रिप्लेस मोड के साथ)",
+			"glob": "पैटर्न से मेल खाती फ़ाइलें खोजें (जैसे **/*.py)",
+			"grep": "कई आउटपुट मोड के साथ फ़ाइलों की सामग्री खोजें (केवल फ़ाइलें, कॉन्टेक्स्ट के साथ सामग्री, या गिनती)"
+		}
+	},
+	"serverDefaults": {
+		"title": "{name} सेटिंग्स",
+		"description": "नई बातचीत में यह सर्वर किस स्थिति में शुरू होता है।",
+		"enabledInNew": "नई बातचीत में चालू",
+		"lazyOverride": "ज़रूरत पर मोड इसे हर बातचीत में चालू करता है।",
+		"perConversation": "उपयोगकर्ता फिर भी हर बातचीत में इसे चालू या बंद कर सकते हैं।",
+		"explanation": "इस एजेंट की टूल डिस्कवरी संसाधनों के चयन (तुरंत या सटीक) का उपयोग करती है: मॉडल केवल उन MCP सर्वरों के टूल देखता है जो बातचीत में चालू हैं। इसे बंद करने पर {name} नई बातचीत से बाहर रहता है, जब तक कोई इसे चालू न करे।",
+		"lazyExplanation": "ज़रूरत पर मोड में हर सर्वर चालू रहता है और एक राउटर हर संदेश के लिए प्रासंगिक सर्वर चुनता है, इसलिए इस सेटिंग का कोई असर नहीं होता। यही बात ज़रूरत पर या सब चालू मोड पर स्विच की गई बातचीत पर भी लागू होती है।"
+	},
+	"sideChannels": {
+		"title": "साइड चैनल",
+		"add": "साइड चैनल जोड़ें",
+		"intro": "लोगों को बाहरी बातचीत से इस एजेंट का उपयोग करने दें।",
+		"checking": "कनेक्शन जाँचे जा रहे हैं…",
+		"empty": "कोई साइड चैनल कॉन्फ़िगर नहीं है",
+		"noMatch": "“{query}” से कोई साइड चैनल मेल नहीं खाता",
+		"configure": "कॉन्फ़िगर करें",
+		"pickerDescription": "चुनें कि लोग इस एजेंट से कहाँ बात कर सकते हैं।",
+		"providers": {
+			"slack": "किसी Slack वर्कस्पेस में एक अलग बॉट इंस्टॉल करें।",
+			"telegram": "डायरेक्ट मैसेज और ग्रुप के लिए एक BotFather बॉट कनेक्ट करें।",
+			"whatsApp": "एक अलग Meta ऐप और Cloud API फ़ोन नंबर कनेक्ट करें।"
+		},
+		"slackWorkspace": "Slack वर्कस्पेस",
+		"telegramBot": "Telegram बॉट",
+		"status": {
+			"workspaceDisabled": "वर्कस्पेस में बंद",
+			"connected": "कनेक्टेड",
+			"paused": "रुका हुआ"
+		},
+		"errors": {
+			"load": "कुछ साइड चैनल कनेक्शन लोड नहीं हो सके।",
+			"saveSlack": "Slack कनेक्शन सहेजा नहीं जा सका।",
+			"telegramPhoto": "बॉट कनेक्ट हो गया है, लेकिन उसकी प्रोफ़ाइल फ़ोटो सेट नहीं हो सकी।",
+			"saveTelegram": "Telegram कनेक्शन सहेजा नहीं जा सका।",
+			"saveWhatsApp": "WhatsApp कनेक्शन सहेजा नहीं जा सका।",
+			"disconnectSlack": "Slack बॉट डिस्कनेक्ट नहीं हो सका।",
+			"disconnectTelegram": "Telegram बॉट डिस्कनेक्ट नहीं हो सका।",
+			"disconnectWhatsApp": "WhatsApp डिस्कनेक्ट नहीं हो सका।"
+		},
+		"disconnect": {
+			"title": "{name} डिस्कनेक्ट करें?",
+			"confirm": "डिस्कनेक्ट करें",
+			"slackFallback": "यह Slack वर्कस्पेस",
+			"telegramFallback": "यह Telegram बॉट",
+			"whatsAppFallback": "यह WhatsApp नंबर",
+			"slackDescription": "नए Slack संदेश एजेंट तक नहीं पहुँचेंगे। {appName} की मौजूदा बातचीत उपलब्ध रहेंगी।",
+			"telegramDescription": "नए Telegram संदेश एजेंट तक नहीं पहुँचेंगे। {appName} की मौजूदा बातचीत उपलब्ध रहेंगी।",
+			"whatsAppDescription": "नए WhatsApp संदेश एजेंट तक नहीं पहुँचेंगे। {appName} की मौजूदा बातचीत उपलब्ध रहेंगी।"
+		}
+	},
+	"skills": {
+		"title": "स्किल",
+		"unknownSkill": "अज्ञात स्किल",
+		"add": "स्किल जोड़ें",
+		"addNamed": "{name} जोड़ें",
+		"allowDuringRuns": "ऑटोमेटेड रन के दौरान इस स्किल की अनुमति दें",
+		"enableByDefault": "यह स्किल डिफ़ॉल्ट रूप से चालू करें",
+		"scriptsInactive": "{count, plural, one {इसकी # स्क्रिप्ट यहाँ नहीं चलेगी} other {इसकी # स्क्रिप्ट यहाँ नहीं चलेंगी}}, क्योंकि यह एजेंट कोड नहीं चलाता। निर्देश फिर भी लागू होते हैं।",
+		"turnOnCodeExecution": "कोड चलाना चालू करें",
+		"view": "स्किल देखें",
+		"disable": "{name} बंद करें",
+		"noMatch": "“{query}” से कोई स्किल मेल नहीं खाती",
+		"empty": "कोई स्किल चालू नहीं है",
+		"dialogDescription": "वर्कस्पेस की कोई भी स्किल। निर्देश हर एजेंट पर लागू होते हैं; स्क्रिप्ट केवल उन एजेंट पर चलती हैं जो कोड चला सकते हैं।",
+		"searchPlaceholder": "स्किल खोजें…",
+		"scriptsWontRun": "स्क्रिप्ट यहाँ नहीं चलेंगी, क्योंकि यह एजेंट कोड नहीं चलाता",
+		"noSkills": "वर्कस्पेस में अभी कोई स्किल नहीं है। <link>एक लिखें</link>।",
+		"allEnabled": "हर स्किल पहले से चालू है।"
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "एजेंट के Slack सेटअप के चरण",
+			"modes": {
+				"manifest": "मैनिफ़ेस्ट",
+				"manual": "मैन्युअल"
+			},
+			"setup": "सेटअप",
+			"sameEmail": "Slack और {appName} के सदस्यों को एक ही ईमेल पता इस्तेमाल करना होगा।",
+			"icon": {
+				"title": "ऐप आइकन सेट करें",
+				"p1": "Slack मैनिफ़ेस्ट में आइकन नहीं जा सकता, इसलिए एजेंट का आइकन एक बार अपलोड करें। इसे नीचे से डाउनलोड करें, फिर <strong>Settings → Basic Information</strong> खोलें, <strong>Display Information</strong> तक स्क्रॉल करें, और इसे <strong>App icon & Preview</strong> में अपलोड करें।",
+				"p2": "Slack 512 से 2000 px तक की वर्गाकार इमेज लेता है, इसलिए यह फ़ाइल जैसी है वैसी ही चलेगी। Slack आइकन तुरंत सहेज लेता है और उसे बॉट के पहले से भेजे गए हर संदेश पर दिखाता है।"
+			},
+			"manifest": {
+				"apply": {
+					"title": "एजेंट मैनिफ़ेस्ट लागू करें",
+					"p1": "नए ऐप के लिए <link>Slack API Apps</link> खोलें, <strong>Create New App → From a manifest</strong> चुनें, फिर अपना वर्कस्पेस चुनें। मौजूदा ऐप के लिए <strong>Settings → App Manifest</strong> खोलें। यह JSON पेस्ट करें और बदलाव लागू करें। इससे Slack का मौजूदा <strong>Agent view</strong> चालू होता है, जिससे यह बॉट केवल एक सामान्य ऐप की तरह काम करने के बजाय Agents मेन्यू से उपलब्ध हो जाता है।",
+					"copyLabel": "Slack ऐप मैनिफ़ेस्ट",
+					"p2": "मैनिफ़ेस्ट जानबूझकर केवल <strong>Bot Token Scopes</strong> के ज़रिए अनुमतियाँ देता है। यह साइड चैनल <code>xoxb-</code> बॉट टोकन का उपयोग करता है और <strong>User Token Scopes</strong> का उपयोग नहीं करता।",
+					"p3": "इसमें <code>groups:history</code> शामिल है, जिससे एजेंट किसी प्राइवेट चैनल में थ्रेड के पहले के संदेश पढ़ सकता है। अगर आपका ऐप यह स्कोप जोड़े जाने से पहले इंस्टॉल हुआ था, तो मैनिफ़ेस्ट फिर से लागू करें और ऐप दोबारा इंस्टॉल करें।"
+				},
+				"install": {
+					"title": "ऐप इंस्टॉल करें",
+					"p1": "मैनिफ़ेस्ट लागू होने के तुरंत बाद Slack आम तौर पर ऐप इंस्टॉल करने के लिए कहता है, इसलिए हो सकता है यह पहले ही हो चुका हो। अगर आपने इसे छोड़ दिया था या दोबारा इंस्टॉल करना है, तो <strong>OAuth & Permissions</strong> खोलें और <strong>Install to Workspace</strong> या <strong>Reinstall to Workspace</strong> पर क्लिक करें।"
+				},
+				"credentials": {
+					"title": "क्रेडेंशियल कॉपी करें",
+					"p1": "<strong>OAuth & Permissions</strong> में <code>xoxb-</code> से शुरू होने वाला <strong>Bot User OAuth Token</strong> कॉपी करें। <code>xoxp-</code> यूज़र टोकन का उपयोग न करें।",
+					"p2": "फिर <strong>Settings → Basic Information</strong> खोलें। <strong>App Credentials</strong> में <strong>Signing Secret</strong> के बगल में <strong>Show</strong> पर क्लिक करें और उसे कॉपी करें।"
+				},
+				"verify": {
+					"title": "सहेजें और सत्यापित करें",
+					"p1": "कॉन्फ़िगरेशन फ़ॉर्म पर वापस जाएँ, दोनों क्रेडेंशियल पेस्ट करें, बॉट चालू करें और सहेजें।",
+					"p2": "फिर Slack में <strong>Event Subscriptions</strong> पर वापस जाएँ और अगर Request URL अभी सत्यापित नहीं हुआ है, तो <strong>Retry</strong> पर क्लिक करें। मैनिफ़ेस्ट पहले से ही बॉट इवेंट, इंटरैक्टिविटी और अनुमतियाँ कॉन्फ़िगर करता है, और Socket Mode बंद करता है।"
+				},
+				"pin": {
+					"title": "एजेंट खोलें या पिन करें",
+					"p1": "Slack में ऊपर दाईं ओर <strong>Agents</strong> मेन्यू खोलें, यह बॉट चुनें, फिर Slack के विकल्प देने पर उसे रखें या पिन करें। अब यह Messages टैब में एक अलग एजेंट के रूप में खुलता है।",
+					"p2": "आप इसे किसी पब्लिक चैनल में आमंत्रित करके अनुरोध के साथ मेंशन भी कर सकते हैं। जवाब चैनल में दिखते रहते हैं, जबकि {appName} जाँचता है कि भेजने वाला यह एजेंट इस्तेमाल कर सकता है या नहीं।"
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Slack ऐप बनाएँ",
+					"p1": "<link>Slack API Apps</link> खोलें, <strong>Create New App → From scratch</strong> चुनें, फिर अपना Slack वर्कस्पेस चुनें।"
+				},
+				"socket": {
+					"title": "Socket Mode बंद करें",
+					"p1": "<strong>Settings → Socket Mode</strong> खोलें और इसे बंद करें। {appName} पब्लिक HTTP कॉलबैक URL का उपयोग करता है; Socket Mode चालू रहने पर Slack, Request URL फ़ील्ड छिपा देता है।"
+				},
+				"agent": {
+					"title": "एजेंट अनुभव चालू करें",
+					"p1": "<strong>Features → Agents</strong> खोलें और Agent फ़ीचर चालू करें। एजेंट का एक छोटा विवरण जोड़ें। पुराने Assistant अनुभव के बजाय मौजूदा <strong>Agent messaging experience</strong> चुनें। इसी से बॉट Slack के Agents मेन्यू में दिखता है।",
+					"p2": "फिर <strong>Features → App Home</strong> खोलें। <strong>Messages Tab</strong> चालू करें, उपयोगकर्ताओं को वहाँ से संदेश भेजने दें, और Home टैब बंद रहने दें।"
+				},
+				"scopes": {
+					"title": "बॉट की अनुमतियाँ जोड़ें",
+					"p1": "<strong>OAuth & Permissions</strong> में ये <strong>Bot Token Scopes</strong> जोड़ें:",
+					"p2": "इन्हें <strong>User Token Scopes</strong> में न जोड़ें। Harnesst <code>xoxb-</code> बॉट टोकन का उपयोग करता है, <code>xoxp-</code> यूज़र टोकन का नहीं।",
+					"p3": "हिस्ट्री स्कोप से एजेंट उस थ्रेड के पहले के संदेश पढ़ सकता है जिसमें उसे मेंशन किया गया है। <code>groups:history</code> प्राइवेट चैनलों के लिए है: इसके बिना एजेंट वहाँ केवल वही संदेश देखता है जिसमें उसे मेंशन किया गया है। चैनल पढ़ने के स्कोप से एजेंट प्रकाशित करने से पहले अनुमानित नाम से सबसे सही चैनल ढूँढ सकता है। पब्लिक लिखने के स्कोप से एजेंट पब्लिक चैनलों में प्रकाशित कर सकता है। प्राइवेट चैनलों के लिए अब भी आमंत्रण ज़रूरी है। रिएक्शन स्कोप से वह मौजूदा रिएक्शन समझ सकता है, मेंशन की पुष्टि कर सकता है, और माँगे गए इमोजी रिएक्शन जोड़ सकता है।"
+				},
+				"install": {
+					"title": "इंस्टॉल करें और क्रेडेंशियल कॉपी करें",
+					"p1": "<strong>OAuth & Permissions</strong> से ऐप इंस्टॉल या दोबारा इंस्टॉल करें और <code>xoxb-</code> से शुरू होने वाला <strong>Bot User OAuth Token</strong> कॉपी करें, <code>xoxp-</code> यूज़र टोकन नहीं।",
+					"p2": "<strong>Settings → Basic Information → App Credentials</strong> में <strong>Signing Secret</strong> के बगल में <strong>Show</strong> पर क्लिक करें और उसे कॉपी करें।"
+				},
+				"events": {
+					"title": "बॉट इवेंट सब्सक्राइब करें",
+					"p1": "<strong>Event Subscriptions</strong> में इवेंट चालू करें और नीचे दिया URL पेस्ट करें। <strong>Subscribe to bot events</strong> में <strong>Add Bot User Event</strong> पर क्लिक करें और <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> और <code>message.mpim</code> जोड़ें। <strong>Subscribe to events on behalf of users</strong> का उपयोग न करें।",
+					"copyLabel": "इवेंट का Request URL"
+				},
+				"interactivity": {
+					"title": "इंटरैक्टिविटी चालू करें",
+					"p1": "<strong>Interactivity & Shortcuts</strong> में इंटरैक्टिविटी चालू करें और यह URL <strong>Request URL</strong> में पेस्ट करें। अगर फ़ील्ड नहीं दिख रहा है, तो पहले Socket Mode बंद करें।",
+					"copyLabel": "इंटरैक्शन का Request URL"
+				},
+				"shortcut": {
+					"title": "मैसेज शॉर्टकट जोड़ें",
+					"p1": "<strong>Interactivity & Shortcuts</strong> में ही <strong>Create New Shortcut</strong> पर क्लिक करें और <strong>On messages</strong> चुनें।",
+					"p2": "नाम <strong>Ask agent about message</strong>, कॉलबैक ID <code>agent_message_shortcut</code>, और विवरण <strong>Use this message as context for the agent</strong> सेट करें।"
+				},
+				"test": {
+					"title": "दोबारा इंस्टॉल करें और टेस्ट करें",
+					"p1": "ऐप दोबारा इंस्टॉल करें ताकि Slack नया Agent स्कोप दे दे। यहाँ वापस आकर <code>xoxb-</code> टोकन और Signing Secret सहेजें।",
+					"p2": "Slack में ऊपर दाईं ओर <strong>Agents</strong> मेन्यू खोलें, यह बॉट चुनें, और उसे वहाँ पिन करें या रखें। आप इसे किसी चैनल में आमंत्रित करके मेंशन भी कर सकते हैं।"
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Slack बॉट बनाएँ",
+				"configured": "Slack कनेक्शन",
+				"new": "Slack साइड चैनल जोड़ें"
+			},
+			"descriptions": {
+				"guide": "एक Slack ऐप इस एजेंट को Slack के Agents मेन्यू में उपलब्ध कराता है।",
+				"configured": "{name} से कनेक्टेड।",
+				"fallback": "एक Slack वर्कस्पेस",
+				"new": "इस एजेंट को किसी Slack वर्कस्पेस में उसकी अपनी पहचान दें।"
+			},
+			"workspaceDisabled": "इस वर्कस्पेस के लिए Slack बंद है। आप यह बॉट अभी तैयार कर सकते हैं, लेकिन इसके जवाब देने से पहले किसी एडमिन को Slack चालू करना होगा।",
+			"install": {
+				"review": "Slack इंस्टॉलेशन की समीक्षा करें",
+				"title": "Slack में इंस्टॉल करें",
+				"description": "Slack ऐप बनाएँ, उसे अपने वर्कस्पेस में इंस्टॉल करें, और उसके कॉलबैक URL कॉन्फ़िगर करें।"
+			},
+			"credentials": {
+				"title": "Slack क्रेडेंशियल जोड़ें",
+				"description": "अभी बनाए गए Slack ऐप से दोनों मान कॉपी करें।",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Slack में टूल डिस्कवरी",
+			"accept": "Slack अनुरोध स्वीकार करें",
+			"mention": {
+				"title": "चैनल थ्रेड में @mention ज़रूरी करें",
+				"description": "उन चैनल जवाबों को अनदेखा करें जिनमें इस बॉट का मेंशन नहीं है। डायरेक्ट मैसेज हमेशा स्वीकार किए जाते हैं।"
+			},
+			"thinking": {
+				"title": "सोचने का संदेश दिखाएँ",
+				"description": "एजेंट के जवाब तैयार करते समय एक अस्थायी “काम चल रहा है…” संदेश भेजें।"
+			}
+		}
+	},
+	"subagents": {
+		"title": "सब-एजेंट",
+		"unknownAgent": "अज्ञात एजेंट",
+		"isSubagent": "यह एजेंट पहले से सब-एजेंट के रूप में इस्तेमाल हो रहा है, इसलिए इसके सब-एजेंट नहीं हो सकते।",
+		"add": "सब-एजेंट जोड़ें",
+		"allowDuringRuns": "ऑटोमेटेड रन के दौरान इस सब-एजेंट की अनुमति दें",
+		"enableByDefault": "यह सब-एजेंट डिफ़ॉल्ट रूप से चालू करें",
+		"open": "सब-एजेंट खोलें",
+		"disable": "{name} बंद करें",
+		"noMatch": "“{query}” से कोई सब-एजेंट मेल नहीं खाता",
+		"empty": "कोई सब-एजेंट कॉन्फ़िगर नहीं है"
+	},
+	"table": {
+		"selectAllAgents": "सभी एजेंट चुनें",
+		"selectAll": "सभी चुनें",
+		"columns": {
+			"mcpServers": "MCP सर्वर",
+			"subagents": "सब-एजेंट",
+			"visibility": "दृश्यता",
+			"owner": "स्वामी",
+			"access": "पहुँच",
+			"thisMonth": "इस महीने"
+		},
+		"openMcpServer": "MCP सर्वर {name} खोलें",
+		"openAgent": "एजेंट {name} खोलें",
+		"chat": "चैट",
+		"empty": "यहाँ कोई एजेंट नहीं है।"
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram बॉट सेटअप के चरण",
+			"heading": "BotFather सेटअप",
+			"footer": "हर Telegram बॉट केवल इसी एजेंट से कनेक्ट होता है।",
+			"open": {
+				"title": "BotFather खोलें",
+				"p1": "<link>Telegram में @BotFather</link> खोलें। BotFather, Telegram का आधिकारिक बॉट है, जिससे दूसरे बॉट बनाए और प्रबंधित किए जाते हैं।",
+				"p2": "पुष्टि करें कि अकाउंट पर वेरिफ़ाइड बैज और यूज़रनेम <code>@BotFather</code> है।"
+			},
+			"newBot": {
+				"title": "नया बॉट बनाएँ",
+				"p1": "BotFather को <code>/newbot</code> कमांड भेजें।",
+				"p2": "BotFather पहले एक डिस्प्ले नाम और फिर एक यूनिक यूज़रनेम माँगेगा।"
+			},
+			"identity": {
+				"title": "इसकी पहचान चुनें",
+				"p1": "एजेंट के लिए आसानी से पहचाना जाने वाला डिस्प्ले नाम चुनें। लोग बातचीत में यही नाम देखेंगे।",
+				"p2": "फिर <code>bot</code> पर खत्म होने वाला एक यूनिक यूज़रनेम चुनें, जैसे <code>acme_support_bot</code>।",
+				"p3": "प्रोफ़ाइल फ़ोटो छोड़ दें: कनेक्शन सहेजने पर एजेंट का आइकन बॉट पर सेट हो जाता है। अगर आप इसे खुद सेट करना चाहते हैं, तो इस फ़ाइल के साथ BotFather को <code>/setuserpic</code> भेजें।"
+			},
+			"token": {
+				"title": "बॉट टोकन कॉपी करें",
+				"p1": "BotFather <code>123456:ABC-DEF1234...</code> जैसा एक बॉट टोकन देगा। पूरा मान कॉपी करें।",
+				"p2": "यह टोकन निजी रखें। जिसके पास भी यह है, वह बॉट को नियंत्रित कर सकता है। Harnesst इसे एन्क्रिप्ट करके सहेजता है।"
+			},
+			"groups": {
+				"title": "ग्रुप कॉन्टेक्स्ट चालू करें",
+				"p1": "अगर एजेंट ग्रुप में इस्तेमाल होगा, तो BotFather को <code>/setprivacy</code> भेजें, यह बॉट चुनें, फिर <strong>Disable</strong> चुनें।",
+				"p2": "इससे बॉट 30 दिनों तक ग्रुप का कॉन्टेक्स्ट रख सकता है। मेंशन और फ़ोरम टॉपिक पहले की तरह सपोर्ट होते हैं।"
+			},
+			"save": {
+				"title": "पेस्ट करें और सहेजें",
+				"p1": "पिछली विंडो पर वापस जाएँ, टोकन को <strong>बॉट टोकन</strong> में पेस्ट करें, और कनेक्शन सहेजें।",
+				"p2": "सहेजने के बाद, बॉट को उन Telegram ग्रुप में जोड़ें जहाँ यह एजेंट उपलब्ध होना चाहिए।"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Telegram बॉट बनाएँ",
+				"configured": "Telegram कनेक्शन",
+				"new": "Telegram साइड चैनल जोड़ें"
+			},
+			"descriptions": {
+				"guide": "Telegram के आधिकारिक BotFather से एक अलग बॉट बनाएँ।",
+				"configured": "@{name} से कनेक्टेड।",
+				"fallback": "Telegram बॉट",
+				"new": "इस एजेंट को Telegram पर उसकी अपनी पहचान दें।"
+			},
+			"setup": {
+				"review": "BotFather सेटअप की समीक्षा करें",
+				"start": "BotFather से सेट अप करें",
+				"description": "बॉट बनाएँ, उसका यूज़रनेम चुनें, और उसका टोकन कॉपी करें।"
+			},
+			"credentials": {
+				"title": "Telegram क्रेडेंशियल जोड़ें",
+				"description": "अभी बनाए गए BotFather बॉट का टोकन कॉपी करें।",
+				"openBot": "बॉट खोलें",
+				"botToken": "बॉट टोकन"
+			},
+			"photo": {
+				"title": "प्रोफ़ाइल फ़ोटो",
+				"replace": "बॉट की Telegram फ़ोटो को एजेंट के आइकन से बदलें।",
+				"useOnSave": "सहेजने के बाद एजेंट के आइकन को बॉट की फ़ोटो के रूप में इस्तेमाल करें।",
+				"apply": "आइकन लागू करें",
+				"switchAria": "एजेंट के आइकन को प्रोफ़ाइल फ़ोटो के रूप में इस्तेमाल करें",
+				"updated": "Telegram पर प्रोफ़ाइल फ़ोटो अपडेट हो गई।",
+				"failed": "प्रोफ़ाइल फ़ोटो सेट नहीं हो सकी।"
+			},
+			"discoveryTitle": "Telegram में टूल डिस्कवरी",
+			"accept": "Telegram अनुरोध स्वीकार करें",
+			"mention": {
+				"title": "ग्रुप में @mention ज़रूरी करें",
+				"description": "केवल मेंशन से ही रन शुरू होता है। बाकी संदेश कॉन्टेक्स्ट के रूप में उपलब्ध रहते हैं।"
+			}
+		}
+	},
+	"threads": {
+		"untitled": "बिना शीर्षक की बातचीत",
+		"unknownUser": "अज्ञात उपयोगकर्ता",
+		"loadError": "बातचीत लोड नहीं हो सकीं।",
+		"columns": {
+			"conversation": "बातचीत",
+			"user": "उपयोगकर्ता",
+			"source": "स्रोत",
+			"created": "बनाई गई"
+		},
+		"breadcrumbAgents": "एजेंट",
+		"breadcrumbAgent": "एजेंट",
+		"title": "बातचीत का इतिहास",
+		"intro": "पूरे वर्कस्पेस में इस एजेंट के साथ हुई हर बातचीत, सबसे नई पहले।",
+		"backTo": "{name} पर वापस जाएँ",
+		"forbidden": {
+			"title": "पर्याप्त अधिकार नहीं",
+			"message": "आपको इस एजेंट की बातचीत देखने की अनुमति नहीं है।"
+		},
+		"retry": "फिर से कोशिश करें",
+		"empty": "इस एजेंट के साथ अभी कोई बातचीत नहीं हुई है।",
+		"itemLabel": "{count, plural, one {बातचीत} other {बातचीत}}"
+	},
+	"tool": {
+		"accept": "स्वीकार करें",
+		"reject": "अस्वीकार करें",
+		"acceptForTrigger": "इस ट्रिगर के लिए {name} स्वीकार करें",
+		"rejectForTrigger": "इस ट्रिगर के लिए {name} अस्वीकार करें"
+	},
+	"toolList": {
+		"mcpServers": "MCP सर्वर",
+		"collapseAll": "सभी समेटें",
+		"expandAll": "सभी फैलाएँ",
+		"addServer": "सर्वर जोड़ें",
+		"noServersMatch": "“{query}” से कोई MCP सर्वर मेल नहीं खाता",
+		"noServers": "कोई MCP सर्वर चालू नहीं है",
+		"sandboxes": "सैंडबॉक्स",
+		"addSandbox": "सैंडबॉक्स जोड़ें",
+		"noSandboxesMatch": "“{query}” से कोई सैंडबॉक्स मेल नहीं खाता",
+		"noSandbox": "कोई सैंडबॉक्स चालू नहीं है",
+		"turnOffCodeExecution": {
+			"title": "कोड चलाना बंद करें?",
+			"confirm": "बंद करें",
+			"description": "{count, plural, one {इससे # चालू स्किल अपनी स्क्रिप्ट के बिना रह जाएगी: <strong>{names}</strong>। वह चालू रहेगी, उसके निर्देश लागू रहेंगे, और स्क्रिप्ट छोड़ दी जाएँगी।} other {इससे # चालू स्किल अपनी स्क्रिप्ट के बिना रह जाएँगी: <strong>{names}</strong>। वे चालू रहेंगी, उनके निर्देश लागू रहेंगे, और स्क्रिप्ट छोड़ दी जाएँगी।}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "{name} MCP सर्वर",
+		"subtitle": "इस MCP सर्वर में उपलब्ध सभी टूल की सूची।",
+		"status": {
+			"always_allow": "हमेशा अनुमति",
+			"needs_approval": "स्वीकृति चाहिए",
+			"disabled": "बंद"
+		},
+		"noDescription": "कोई विवरण नहीं दिया गया।",
+		"copyFailed": "कॉपी नहीं हो सका",
+		"copyMarkdown": "Markdown के रूप में कॉपी करें"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (रुका हुआ)",
+		"empty": "अभी कोई ट्रिगर इस एजेंट को नहीं चलाता।"
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp सेटअप के चरण",
+			"heading": "Meta Cloud API सेटअप",
+			"footer": "हर WhatsApp नंबर केवल इसी एजेंट से कनेक्ट होता है।",
+			"app": {
+				"title": "Meta ऐप बनाएँ",
+				"p1": "<link>Meta for Developers</link> खोलें, एक बिज़नेस ऐप बनाएँ, फिर <strong>WhatsApp</strong> प्रोडक्ट जोड़ें।",
+				"p2": "इस एजेंट के लिए एक अलग Meta ऐप और फ़ोन नंबर इस्तेमाल करें, ताकि इसकी पहचान और webhook का जीवनचक्र अलग रहें।"
+			},
+			"phone": {
+				"title": "फ़ोन नंबर कनेक्ट करें",
+				"p1": "<strong>WhatsApp / API Setup</strong> में वह फ़ोन नंबर जोड़ें या चुनें जिसे यह एजेंट इस्तेमाल करेगा।",
+				"p2": "<strong>Phone number ID</strong> और <strong>WhatsApp Business Account ID</strong> कॉपी करें। ये संख्यात्मक पहचानकर्ता हैं, दिखाया गया फ़ोन नंबर नहीं।"
+			},
+			"token": {
+				"title": "स्थायी टोकन बनाएँ",
+				"p1": "Meta Business Settings में एक सिस्टम यूज़र बनाएँ और उसे ऐप और WhatsApp अकाउंट की पहुँच दें। <code>whatsapp_business_messaging</code> और <code>whatsapp_business_management</code> के साथ एक स्थायी एक्सेस टोकन बनाएँ।",
+				"p2": "प्रोडक्शन कनेक्शन के लिए API Setup पेज के अस्थायी टोकन का उपयोग न करें।"
+			},
+			"webhook": {
+				"title": "Webhook कॉन्फ़िगर करें",
+				"p1": "<strong>WhatsApp / Configuration</strong> में Webhook के नीचे <strong>Edit</strong> चुनें और ये मान डालें।",
+				"callbackUrl": "Callback URL",
+				"verifyToken": "Verify token",
+				"saveFirst": "पहले कनेक्शन सहेजें, फिर इस कनेक्शन का अपना callback URL और verify token कॉपी करने के लिए यह गाइड दोबारा खोलें।",
+				"p2": "Meta के callback सत्यापित करने के बाद, WhatsApp Business Account को <code>messages</code> फ़ील्ड पर सब्सक्राइब करें।"
+			},
+			"secret": {
+				"title": "ऐप सीक्रेट कॉपी करें",
+				"p1": "<strong>App settings / Basic</strong> खोलें, <strong>App secret</strong> दिखाएँ, और उसे कॉपी करें। Harnesst इससे सत्यापित करता है कि webhook अनुरोध Meta से ही आए हैं।",
+				"p2": "ऐप सीक्रेट और एक्सेस टोकन निजी रखें। दोनों एन्क्रिप्ट करके सहेजे जाते हैं और API कभी उन्हें वापस नहीं लौटाता।"
+			},
+			"test": {
+				"title": "सहेजें और टेस्ट करें",
+				"p1": "कॉन्फ़िगरेशन फ़ॉर्म पर वापस जाएँ और एक्सेस टोकन, ऐप सीक्रेट, बिज़नेस अकाउंट ID और फ़ोन नंबर ID डालें।",
+				"p2": "कनेक्शन चालू करें, उसे सहेजें, फिर कनेक्ट किए गए नंबर पर एक WhatsApp संदेश भेजें। जब एजेंट 24 घंटे की ग्राहक सेवा विंडो के बाहर बातचीत शुरू करता है, तो Meta को स्वीकृत टेम्पलेट की ज़रूरत हो सकती है।"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Meta Cloud API कनेक्ट करें",
+				"configured": "WhatsApp कनेक्शन",
+				"new": "WhatsApp साइड चैनल जोड़ें"
+			},
+			"descriptions": {
+				"guide": "इस एजेंट को एक अलग Meta ऐप और फ़ोन नंबर दें।",
+				"configured": "{name} से कनेक्टेड।",
+				"fallback": "एक WhatsApp नंबर",
+				"new": "WhatsApp Cloud API के ज़रिए संदेश पाएँ और उनका जवाब दें।"
+			},
+			"setup": {
+				"review": "Meta सेटअप की समीक्षा करें",
+				"start": "Meta Cloud API सेट अप करें",
+				"description": "ऐप बनाएँ, एक नंबर कनेक्ट करें, और उसका webhook कॉन्फ़िगर करें।"
+			},
+			"credentials": {
+				"title": "Meta क्रेडेंशियल जोड़ें",
+				"description": "इस ऐप के पहचानकर्ता और स्थायी क्रेडेंशियल इस्तेमाल करें।",
+				"businessAccountId": "बिज़नेस अकाउंट ID",
+				"phoneNumberId": "फ़ोन नंबर ID",
+				"accessToken": "एक्सेस टोकन",
+				"accessTokenPlaceholder": "स्थायी एक्सेस टोकन",
+				"appSecret": "ऐप सीक्रेट",
+				"appSecretPlaceholder": "Meta ऐप सीक्रेट",
+				"verifiedIdentity": "सत्यापित पहचान: <value>{identity}</value>"
+			},
+			"discoveryTitle": "WhatsApp में टूल डिस्कवरी",
+			"accept": "WhatsApp अनुरोध स्वीकार करें",
+			"typing": {
+				"title": "टाइपिंग इंडिकेटर दिखाएँ",
+				"description": "एजेंट के जवाब तैयार करते समय गतिविधि दिखाएँ।"
+			},
+			"calloutsDescription": "एजेंट के टूल इस्तेमाल करते समय छोटे अपडेट भेजें।"
+		}
+	}
+}

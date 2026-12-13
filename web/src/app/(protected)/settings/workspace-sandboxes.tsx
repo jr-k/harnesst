@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import ResourceInUseDialog from "@/components/resource-in-use-dialog";
 import { SandboxIcon } from "@/components/sandbox-icon";
@@ -31,6 +32,8 @@ export default function WorkspaceSandboxes({
 	onForbidden,
 	onCountChange,
 }: WorkspaceSandboxesProps) {
+	const t = useTranslations("settings.sandboxes");
+	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
 	const [sandboxes, setSandboxes] = useState<Sandbox[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
@@ -104,10 +107,9 @@ export default function WorkspaceSandboxes({
 			}
 			if (
 				!(await confirmDialog({
-					title: `Delete “${sandbox.name}”?`,
-					description:
-						"This sandbox configuration will be removed from the workspace permanently.",
-					confirmLabel: "Delete sandbox",
+					title: t("delete.title", { name: sandbox.name }),
+					description: t("delete.description"),
+					confirmLabel: t("delete.confirm"),
 					destructive: true,
 				}))
 			)
@@ -119,7 +121,7 @@ export default function WorkspaceSandboxes({
 			if (isForbidden(error)) {
 				onForbidden();
 			} else {
-				setStatus({ kind: "error", text: "Could not delete the sandbox." });
+				setStatus({ kind: "error", text: t("delete.error") });
 			}
 		} finally {
 			setPending(sandbox.id, false);
@@ -164,16 +166,16 @@ export default function WorkspaceSandboxes({
 				onOpenChange={(open) => {
 					if (!open) setDeleteTarget(null);
 				}}
-				resourceLabel="Sandbox"
+				resourceLabel={t("inUse.resource")}
 				resourceName={deleteTarget?.sandbox.name ?? null}
 				agents={deleteTarget?.agents ?? []}
-				consequence="code execution"
+				consequence={t("inUse.consequence")}
 				onConfirm={handleDetachAndDelete}
 			/>
 
 			<SettingsSection
-				title="Execution backends"
-				description="Register OpenSandbox VMs, Cloud Run gateways or Daytona workspaces, then attach one to an agent so it can run code."
+				title={t("title")}
+				description={t("description")}
 				actions={
 					<button
 						type="button"
@@ -184,7 +186,7 @@ export default function WorkspaceSandboxes({
 						className={settingsPrimaryButtonClass}
 					>
 						<Plus />
-						Add sandbox
+						{t("add")}
 					</button>
 				}
 				bare
@@ -203,12 +205,12 @@ export default function WorkspaceSandboxes({
 				<SettingsGroup>
 					{isLoading ? (
 						<div className="px-4 py-12 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
-							Loading…
+							{tc("loading")}
 						</div>
 					) : loadFailed ? (
 						<div className="px-4 py-12 text-center">
 							<p className="mb-3 text-[13px] font-medium text-meta dark:text-panel-dim">
-								Could not load sandboxes.
+								{t("loadError")}
 							</p>
 							<button
 								type="button"
@@ -217,12 +219,12 @@ export default function WorkspaceSandboxes({
 									void loadSandboxes();
 								}}
 							>
-								Retry
+								{tc("retry")}
 							</button>
 						</div>
 					) : sandboxes.length === 0 ? (
 						<div className="px-4 py-12 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
-							No sandboxes yet. Add one to give agents code execution.
+							{t("empty")}
 						</div>
 					) : (
 						sandboxes.map((sandbox) => (
@@ -249,8 +251,8 @@ export default function WorkspaceSandboxes({
 								</div>
 								<button
 									type="button"
-									title="Edit sandbox"
-									aria-label={`Edit ${sandbox.name}`}
+									title={t("edit")}
+									aria-label={t("editLabel", { name: sandbox.name })}
 									onClick={() => {
 										setEditing(sandbox);
 										setDialogOpen(true);
@@ -261,8 +263,8 @@ export default function WorkspaceSandboxes({
 								</button>
 								<button
 									type="button"
-									title="Delete sandbox"
-									aria-label={`Delete ${sandbox.name}`}
+									title={t("delete.confirm")}
+									aria-label={t("delete.label", { name: sandbox.name })}
 									disabled={pendingIds.size > 0 || deleteTarget !== null}
 									onClick={() => {
 										void handleDelete(sandbox);

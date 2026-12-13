@@ -1,0 +1,157 @@
+{
+	"loading": "Laster inn",
+	"working": "Jobber …",
+	"searchPlaceholder": "Søk …",
+	"alert": {
+		"dismiss": "Lukk"
+	},
+	"agentIcon": {
+		"failed": "Ikonet kunne ikke genereres.",
+		"downloadJpg": "Last ned JPG",
+		"downloadPng": "Last ned PNG",
+		"title": "Ikonet til {name}",
+		"fallbackName": "Agent",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Valgt element",
+		"searchLabel": "Søk i {label}",
+		"searching": "Søker …",
+		"failed": "Søket kunne ikke lastes inn.",
+		"noResults": "Fant ingen resultater."
+	},
+	"bulk": {
+		"selectAllCount": "Velg alle {count, plural, one {# element} other {# elementer}}",
+		"selectAll": "Velg alle",
+		"unselectAll": "Fjern alle valg",
+		"selectedCount": "{count} valgt"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Handlingen kunne ikke fullføres.",
+		"protected": "{count, plural, one {# valgt element er beskyttet og forblir urørt.} other {# valgte elementer er beskyttet og forblir urørt.}}",
+		"acknowledge": "Bekreft den destruktive massehandlingen",
+		"failures": "{count, plural, one {# element kunne ikke behandles.} other {# elementer kunne ikke behandles.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Noe gikk galt. Prøv igjen."
+	},
+	"colors": {
+		"color": "Farge {color}",
+		"custom": "Egendefinert farge"
+	},
+	"folderColor": {
+		"title": "Mappefarge",
+		"custom": "Egendefinert mappefarge",
+		"default": "Standardfarge"
+	},
+	"dataTable": {
+		"empty": "Ingen resultater.",
+		"sortBy": "Sorter etter {label}",
+		"sortedAscending": "{label}, sortert stigende",
+		"sortedDescending": "{label}, sortert synkende",
+		"previousPage": "Forrige side",
+		"nextPage": "Neste side",
+		"page": "Side {page}",
+		"range": "<mono>{start}–{end}</mono> av <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> av <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Flere handlinger"
+	},
+	"emojiPicker": {
+		"search": "Søk",
+		"clear": "Tøm",
+		"categories": {
+			"suggested": "Ofte brukt",
+			"custom": "Egendefinerte emojier",
+			"smileysPeople": "Smilefjes og personer",
+			"animalsNature": "Dyr og natur",
+			"foodDrink": "Mat og drikke",
+			"travelPlaces": "Reise og steder",
+			"activities": "Aktiviteter",
+			"objects": "Objekter",
+			"symbols": "Symboler",
+			"flags": "Flagg"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Standard",
+		"collapseAll": "Skjul alle",
+		"expandAll": "Vis alle"
+	},
+	"groupPicker": {
+		"label": "Gruppe",
+		"optional": "(Valgfritt)",
+		"placeholder": "Gruppenavn",
+		"clear": "Fjern gruppe",
+		"search": "Søk etter eller opprett en gruppe …",
+		"create": "Opprett «{name}»",
+		"empty": "Skriv inn et gruppenavn"
+	},
+	"imageUpload": {
+		"label": "Bilde",
+		"hint": "JPEG, PNG eller WebP, beskåret til 512×512",
+		"replace": "Erstatt"
+	},
+	"calendar": {
+		"previousMonth": "Forrige måned",
+		"nextMonth": "Neste måned"
+	},
+	"searchSelect": {
+		"noMatch": "Ingen samsvarende filtre"
+	},
+	"select": {
+		"noOptions": "Ingen alternativer"
+	},
+	"sidebar": {
+		"title": "Sidepanel",
+		"description": "Viser sidepanelet for mobil.",
+		"resize": "Endre størrelse på sidepanelet",
+		"close": "Lukk sidepanelet",
+		"toggle": "Vis/skjul sidepanelet"
+	},
+	"threadSource": {
+		"web": "I appen",
+		"api": "Ekstern",
+		"trigger": "Utløser",
+		"initiatedFrom": "Samtale startet fra {source}"
+	},
+	"threadBadge": {
+		"new": "Ny",
+		"awaitingApproval": "Venter på godkjenningen din"
+	},
+	"toolState": {
+		"alwaysAllow": "Tillat alltid",
+		"needsApproval": "Krever godkjenning",
+		"disabled": "Deaktivert"
+	},
+	"viewToggle": {
+		"table": "Tabellvisning",
+		"cards": "Kortvisning"
+	},
+	"visibility": {
+		"label": "Synlighet",
+		"personal": "Personlig",
+		"workspace": "Arbeidsområde",
+		"teams": "Team",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Synlig for team",
+		"selectedTeam": "Valgt team",
+		"searchTeams": "Søk i team …",
+		"noTeams": "Fant ingen team",
+		"selectAtLeastOneTeam": "Velg minst ett team.",
+		"picker": {
+			"personal": "Bare du og administratorer for arbeidsområdet",
+			"workspace": "Alle medlemmer av arbeidsområdet",
+			"teams": "Medlemmer av valgte team"
+		},
+		"filter": {
+			"all": "Alle",
+			"allDescription": "All synlighet",
+			"personal": "Bare eiere og administratorer for arbeidsområdet",
+			"workspace": "Synlig for alle medlemmer av arbeidsområdet",
+			"teams": "Synlig for valgte team"
+		}
+	}
+}

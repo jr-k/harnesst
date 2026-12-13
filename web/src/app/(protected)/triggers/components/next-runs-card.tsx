@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import * as triggersApi from "@/lib/api/resources/triggers";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { formatRunAt } from "@/lib/triggers/schedule";
 
 interface NextRunsCardProps {
@@ -26,6 +28,7 @@ export default function NextRunsCard({
 	bare,
 	className,
 }: NextRunsCardProps) {
+	const t = useTranslations("triggers.nextRuns");
 	const [runs, setRuns] = useState<string[]>([]);
 	const [error, setError] = useState<string | null>(null);
 	const requestSeqRef = useRef(0);
@@ -52,7 +55,10 @@ export default function NextRunsCard({
 						if (requestSeqRef.current !== seq) return;
 						setRuns([]);
 						setError(
-							getApiErrorMessage(err, "This schedule can't be computed."),
+							getApiErrorMessage(
+								err,
+								getTranslator("triggers.nextRuns")("error"),
+							),
 						);
 					});
 			},
@@ -73,7 +79,7 @@ export default function NextRunsCard({
 		>
 			{!cronExpression && (
 				<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
-					Pick a schedule to preview upcoming runs.
+					{t("empty")}
 				</p>
 			)}
 			{cronExpression && error && (

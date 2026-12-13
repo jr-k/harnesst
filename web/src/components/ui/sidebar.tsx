@@ -4,6 +4,7 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { MenuIcon, PanelLeftIcon, XIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useEdgeSwipe } from "@/hooks/use-edge-swipe";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -270,6 +271,7 @@ function Sidebar({
 		resizing,
 		setResizing,
 	} = useSidebar();
+	const t = useTranslations("ui.sidebar");
 	const resizeStart = React.useRef<{ x: number; width: number } | null>(null);
 	const {
 		contentRef,
@@ -323,8 +325,8 @@ function Sidebar({
 					side={side}
 				>
 					<SheetHeader className="sr-only">
-						<SheetTitle>Sidebar</SheetTitle>
-						<SheetDescription>Displays the mobile sidebar.</SheetDescription>
+						<SheetTitle>{t("title")}</SheetTitle>
+						<SheetDescription>{t("description")}</SheetDescription>
 					</SheetHeader>
 					<div className="flex h-full w-full flex-col">{children}</div>
 				</SheetContent>
@@ -336,7 +338,7 @@ function Sidebar({
 		state === "expanded" && side === "left" ? (
 			<div
 				role="separator"
-				aria-label="Resize sidebar"
+				aria-label={t("resize")}
 				aria-orientation="vertical"
 				aria-valuemin={Math.round(minWidth)}
 				aria-valuemax={Math.round(maxWidth)}
@@ -468,6 +470,7 @@ function SidebarTrigger({
 	...props
 }: React.ComponentProps<typeof Button>) {
 	const { isMobile, openMobile, toggleSidebar } = useSidebar();
+	const t = useTranslations("ui.sidebar");
 
 	return (
 		<Button
@@ -489,7 +492,7 @@ function SidebarTrigger({
 			)}
 			<PanelLeftIcon className="hidden md:block" />
 			<span className="sr-only">
-				{isMobile && openMobile ? "Close sidebar" : "Toggle sidebar"}
+				{isMobile && openMobile ? t("close") : t("toggle")}
 			</span>
 		</Button>
 	);

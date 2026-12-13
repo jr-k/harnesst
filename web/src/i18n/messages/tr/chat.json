@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Sohbet başlatılamadı. Tekrar deneyin.",
+		"chooseAgentLabel": "Ajan seçin. Sonraki ajan için yukarı, önceki ajan için aşağı kaydırın. Geçerli ajan: {name}",
+		"swipeHint": "Ajan değiştirmek için yukarı veya aşağı kaydırın",
+		"loadingAgent": "Ajan yükleniyor",
+		"prompt": "Başlamak için bana her şeyi sorabilirsiniz"
+	},
+	"readiness": {
+		"sandboxUnavailable": "Bu ajanın sandbox’ı şu anda kullanılamıyor.",
+		"toolsNotConfigured": "Bazı MCP araçları yapılandırılmamış."
+	},
+	"selectAgent": {
+		"title": "Bir ajanla sohbet edin",
+		"description": "Sohbet başlatmak için bir ajan seçin",
+		"searchPlaceholder": "Ajan ara…",
+		"empty": "Ajan bulunamadı."
+	},
+	"contextGauge": {
+		"title": "Bağlam penceresi",
+		"tokens": "{count, plural, one {{value} token} other {{value} token}}",
+		"tokensOfWindow": "{used} / {window} token",
+		"tokensOfWindowPercent": "{used} / {window} token ({percent})",
+		"usageBySource": "Kaynağa göre bağlam penceresi kullanımı",
+		"segments": {
+			"system": "Sistem istemi",
+			"tools": "Araç tanımları",
+			"messages": "Sohbet"
+		},
+		"toolsLoaded": "{available} araçtan {loaded} tanesi yüklendi",
+		"toolsLoadedWithMode": "{available} araçtan {loaded} tanesi yüklendi / {mode} modu",
+		"systemHint": "Talimatlar, MCP sunucusu bağlamı, beceriler ve harness",
+		"harnessFootprint": "<strong>Harness yükü: {tokens} token</strong> (son isteğin {percent} kadarı), her model çağrısında yeniden gönderilir.",
+		"hiddenTools": "Tüm araçları yüklemek yaklaşık {tokens} token ekler.",
+		"reasoning": "Akıl yürütme (son yanıt)",
+		"effort": "Düzey: {effort}",
+		"output": "Çıktı (son yanıt)",
+		"cached": "Önbellekten okunan",
+		"nearLimit": "Bu sohbet modelin sınırına yaklaştı. Yer açmak için eski mesajlar otomatik olarak özetlenecek.",
+		"measured": "Sağlayıcının bildirdiği son model isteği. Kaynağa göre dağılım tahminidir.",
+		"estimated": "Tahmini: sağlayıcı son istek için kullanım bildirmedi.",
+		"unknownWindow": "Bu modelin bağlam penceresi bilinmiyor."
+	},
+	"promptQueue": {
+		"moved": "İstem {total} içinde {position}. sıraya taşındı.",
+		"queued": "{count, plural, one {# istem sırada} other {# istem sırada}}",
+		"runsInOrder": "Sırayla çalışır",
+		"reorderHint": "Yeniden sıralamak için sürükleyin. Bu tutamaçtan Yukarı veya Aşağı ok tuşlarını kullanın.",
+		"reorderLabel": "Sıradaki {position}. istemi yeniden sırala",
+		"attachment": "Ek",
+		"attachments": "{count, plural, one {# ek} other {# ek}}",
+		"sendNowBlocked": "Bu istemi göndermeden önce bekleyen onayı sonuçlandırın.",
+		"sendNowHint": "Geçerli yanıtı durdurup bu istemi sıradaki olarak gönderin.",
+		"sendNowLabel": "Sıradaki istemi şimdi gönder",
+		"sendNow": "Şimdi gönder",
+		"editLabel": "Sıradaki istemi düzenle",
+		"removeLabel": "Sıradaki istemi kaldır"
+	},
+	"skillMenu": {
+		"label": "Beceriler",
+		"loading": "Beceriler yükleniyor…",
+		"noMatch": "“{query}” ile eşleşen beceri yok.",
+		"empty": "Bu çalışma alanında henüz beceri yok.",
+		"sections": {
+			"agent": "Bu ajan",
+			"library": "Kitaplık"
+		}
+	},
+	"toolModes": {
+		"noTools": "Araç yok",
+		"eager": "Tam",
+		"lazy": "Ertelenmiş",
+		"precision": "Hassas",
+		"forceAll": "Tümünü zorla"
+	},
+	"resources": {
+		"title": "Sohbet kaynakları",
+		"description": "Bu sohbetin hangi MCP sunucularını, becerileri, sandbox’ları ve alt ajanları kullanabileceğini seçin.",
+		"search": {
+			"servers": "MCP sunucusu ara…",
+			"skills": "Beceri ara…",
+			"sandboxes": "Sandbox ara…",
+			"subagents": "Alt ajan ara…"
+		},
+		"modeOverride": "{mode} modu bu seçimleri geçersiz kılar.",
+		"modeDetail": {
+			"lazy": "Eklenen tüm kaynaklar kullanılabilir ve MCP sunucuları her istem için otomatik olarak seçilir. Bunları seçmek için {eager} veya {precision} moduna geçin.",
+			"noTools": "Hiçbir MCP sunucusu, beceri, sandbox veya alt ajan kullanılamaz. Bunları seçmek için {eager} veya {precision} moduna geçin.",
+			"forceAll": "Eklenen tüm kaynaklar ve izin verilen tüm MCP araçları kullanılabilir. Bunları seçmek için {eager} veya {precision} moduna geçin."
+		},
+		"connectTimeout": "{name} bağlantısı zaman aşımına uğradı.",
+		"connectError": "{name} bağlanamadı.",
+		"tabs": {
+			"servers": "MCP sunucuları",
+			"skills": "Beceriler",
+			"sandbox": "Sandbox",
+			"agents": "Ajanlar",
+			"subagents": "Alt ajanlar"
+		},
+		"connectAccount": "Burada kullanmak için hesabınızı bağlayın",
+		"waiting": "Bekleniyor…",
+		"connect": "Bağlan",
+		"disableForConversation": "Bu sohbet için devre dışı bırak: {name}",
+		"enableForConversation": "Bu sohbet için etkinleştir: {name}",
+		"resourceWarning": "{warning} Ajan bu kaynak olmadan da yanıt verebilir.",
+		"checkAgain": "Tekrar kontrol et",
+		"clearSearch": "Kaynak aramasını temizle",
+		"loading": "Kaynaklar yükleniyor…",
+		"all": {
+			"servers": "Tüm MCP sunucuları",
+			"skills": "Tüm beceriler",
+			"sandboxes": "Tüm sandbox’lar",
+			"subagents": "Tüm alt ajanlar"
+		},
+		"needsConnection": "Bağlantı gerekli",
+		"connected": "Bağlı",
+		"empty": {
+			"servers": {
+				"title": "MCP sunucusu yok",
+				"description": "Bu ajanda etkin MCP sunucusu yok."
+			},
+			"skills": {
+				"title": "Beceri yok",
+				"description": "Bu ajanda etkin beceri yok."
+			},
+			"sandboxes": {
+				"title": "Sandbox yok",
+				"description": "Bu ajanda etkin sandbox yok."
+			},
+			"subagents": {
+				"title": "Alt ajan yok",
+				"description": "Bu ajanda etkin alt ajan yok."
+			}
+		},
+		"serverConnected": "{name} bağlandı",
+		"serverConnectedFallback": "Sunucu bağlandı",
+		"enabledCount": "{total} kaynaktan <strong>{enabled}</strong> tanesi etkin",
+		"noMatches": "Eşleşme yok",
+		"noMatchesDescription": "“{query}” ile eşleşen kaynak yok."
+	},
+	"composer": {
+		"billing": {
+			"label": "Faturalandırma",
+			"groupLabel": "Bu sohbetin ücretini hangi kimlik bilgisi öder",
+			"apiKey": "API anahtarı",
+			"account": "Hesap",
+			"noApiKeyAdmin": "Çalışma alanında {provider} API anahtarı yok. Çalışma alanı ayarlarından bir tane ekleyin.",
+			"noApiKey": "Çalışma alanında {provider} API anahtarı yok. Bir çalışma alanı yöneticisinden eklemesini isteyin.",
+			"noSubscription": "Bir {subscription} aboneliği bağlamadınız. Hesap ayarlarınızdan bağlayın.",
+			"billedToApiKey": "Token’lar çalışma alanının API anahtarına faturalandırılır.",
+			"billedToSubscription": "Token’lar {subscription} aboneliğinize faturalandırılır.",
+			"notSetUp": "(ayarlanmadı)",
+			"active": "(etkin)",
+			"askAdminForApiKey": "Bir çalışma alanı yöneticisinden {provider} API anahtarı eklemesini isteyin."
+		},
+		"codeMode": {
+			"short": "Kod",
+			"label": "Kod modu",
+			"turnOff": "Bu sohbet için kod modunu kapat",
+			"turnOn": "Bu sohbet için kod modunu aç",
+			"needsSandbox": "Kod modu ajanın sandbox’ını gerektirir, ancak sandbox bu sohbette kapalı",
+			"hint": "Kod modu: ajan MCP araçlarını sandbox’ındaki betiklerden çalıştırır"
+		},
+		"effortAuto": "Otomatik",
+		"effort": {
+			"label": "Akıl yürütme",
+			"section": "Akıl yürütme düzeyi",
+			"default": "Varsayılan ({effort})"
+		},
+		"imagesUnavailable": "Bu model ve ajan için görseller kullanılamıyor.",
+		"errors": {
+			"statsLoad": "Sohbet istatistikleri yüklenemedi.",
+			"modelChange": "Sohbet modeli değiştirilemedi.",
+			"effortChange": "Akıl yürütme düzeyi değiştirilemedi.",
+			"codeModeChange": "Kod modu değiştirilemedi.",
+			"billingChange": "Faturalandırma hesabı değiştirilemedi.",
+			"queueUpdate": "Sıradaki istem güncellenemedi.",
+			"queueReconnect": "Bu istemi sıraya eklemeden önce ajanın MCP sunucusunu yeniden bağlayın.",
+			"queueAdd": "İstem sıraya eklenemedi.",
+			"send": "Mesaj gönderilemedi.",
+			"fileSupportPending": "Dosya desteği hâlâ kontrol ediliyor. Biraz sonra tekrar deneyin.",
+			"modelsLoading": "Modeller hâlâ yükleniyor. Biraz sonra tekrar deneyin.",
+			"editWithAttachments": "Düzenlemeden önce mevcut ekleri gönderin veya kaldırın.",
+			"queueEditStart": "Bu sıradaki istem artık düzenlenemez.",
+			"queueEditClose": "Sıradaki istemin düzenlemesi kapatılamadı.",
+			"queueRemove": "Sıradaki istem kaldırılamadı.",
+			"queueSendNow": "Sıradaki istem şimdi gönderilemedi.",
+			"queueReorder": "İstem sırası yeniden düzenlenemedi."
+		},
+		"connect": "Bağlan",
+		"toolMode": {
+			"label": "Araç modu",
+			"agentDefault": "Ajan varsayılanı",
+			"agentDefaultWithMode": "Ajan varsayılanı ({mode})",
+			"changed": "Sonraki mesaj için araç modu {mode} olarak ayarlandı.",
+			"usesSelections": "Kaynak seçimlerini kullanır",
+			"overridesSelections": "Kaynak seçimlerini geçersiz kılar",
+			"current": "Araç modu: {mode}",
+			"currentDefault": "Araç modu: {mode} (ajan varsayılanı)",
+			"descriptions": {
+				"agentDefault": "ajan yapılandırmasını izler",
+				"eager": "etkin MCP sunucularındaki tüm araçları yükler",
+				"precision": "etkin MCP sunucularından ilgili araçları bulur",
+				"noTools": "tüm sohbet kaynaklarını devre dışı bırakır",
+				"lazy": "tüm kaynakları etkinleştirir; MCP’leri her istem için seçer",
+				"forceAll": "tüm kaynakları etkinleştirir; tüm MCP araçlarını yükler"
+			}
+		},
+		"noModel": {
+			"title": "Bu çalışma alanı için ayarlanmış model yok",
+			"descriptionAdmin": "Sohbete başlamak için Ayarlar’dan bir model sağlayıcısını etkinleştirin.",
+			"description": "Bir çalışma alanı yöneticisinden bir model sağlayıcısını etkinleştirmesini isteyin.",
+			"action": "Modelleri ayarla",
+			"banner": "Bu çalışma alanı için ayarlanmış model yok.",
+			"bannerAdmin": "Sohbete başlamak için bir model sağlayıcısını etkinleştirin."
+		},
+		"queueStarted": "Bu istem başladı, bu yüzden artık düzenlenemez.",
+		"editing": {
+			"title": "Sıradaki istem düzenleniyor",
+			"hint": "Kaydetmek için gönderin",
+			"cancel": "Sıradaki istemin düzenlenmesini iptal et",
+			"attachmentsLocked": "Sıradaki bir istem düzenlenirken ekler değiştirilemez"
+		},
+		"removeSkill": "{name} becerisini kaldır",
+		"placeholder": {
+			"reply": "{name} ajanına yanıt verin…",
+			"default": "Her şeyi sorabilirsiniz…"
+		},
+		"options": {
+			"open": "Sohbet seçeneklerini aç",
+			"title": "Sohbet seçenekleri",
+			"close": "Sohbet seçeneklerini kapat"
+		},
+		"addFiles": "Dosya ekle",
+		"stats": {
+			"title": "Sohbet istatistikleri",
+			"description": "Bu sohbette saklanan model yanıtlarından, sağlayıcının bildirdiği kullanım. Dahili yönlendirme çağrıları dahil değildir.",
+			"loading": "Son istatistikler yükleniyor…",
+			"totalTokens": "Toplam token",
+			"inputTokens": "Giriş token’ları",
+			"outputTokens": "Çıkış token’ları",
+			"contextLoading": "Bağlam yükleme",
+			"contextLoadingHint": "İlk giriş, ilk model isteğidir. Sonraki giriş, yeniden gönderilen bağlam dahil sonraki tüm isteklerin toplamıdır.",
+			"initialInput": "İlk giriş",
+			"laterInput": "Sonraki giriş",
+			"inputAfterTools": "Araçlardan sonraki giriş",
+			"toolsCounting": "<strong>Araçlar nasıl sayılır:</strong> araç şemaları model girişinin parçasıdır, araç çağrısı argümanları model çıktısıdır ve araç sonuçları sonraki bir çağrıda model girişi olur. Aracın kendisinin çalışması model token’ı kullanmaz. Sağlayıcılar kaynağa göre kesin bir token dağılımı bildirmez.",
+			"inputByCall": "Çağrıya göre model girişi",
+			"inputByCallHint": "Her satır, yalnızca önceki çağrıdan bu yana eklenen yeni token’ları değil, o çağrı için gönderilen bağlamın tamamını gösterir.",
+			"messages": "Mesajlar",
+			"yourMessages": "Mesajlarınız",
+			"assistantMessages": "Asistan mesajları",
+			"modelCalls": "Model çağrıları",
+			"toolCalls": "Araç çağrıları",
+			"cachedInputTokens": "Önbelleğe alınmış giriş token’ları",
+			"reasoningTokens": "Akıl yürütme token’ları",
+			"noUsage": "Bu sohbetteki yanıtlar için token kullanımı mevcut değil.",
+			"notAvailable": "Yok",
+			"phases": {
+				"initial": "İlk yükleme",
+				"followUp": "Devam",
+				"afterTools": "Araç sonuçlarından sonra"
+			},
+			"call": "Çağrı {number}",
+			"callInput": "{tokens} giriş",
+			"callOutput": "{output} çıkış / {total} toplam"
+		},
+		"contextUsage": "Bağlam penceresi kullanımı",
+		"context": "Bağlam",
+		"model": {
+			"label": "Model",
+			"select": "Model seç",
+			"dialogTitle": "Bir model seçin",
+			"dialogDescription": "Bu sohbeti çalıştıracak modeli seçin",
+			"search": "Model ara…",
+			"empty": "Model bulunamadı.",
+			"configure": "Modelleri yapılandır"
+		},
+		"readOnly": "Bu sohbet salt okunur",
+		"waitForRun": "Geçerli çalıştırmanın bitmesini bekleyin",
+		"reopening": "Yeniden açılıyor…",
+		"reopen": "Sohbeti yeniden aç",
+		"stopping": "Geçerli yanıt durduruluyor",
+		"stop": "Geçerli yanıtı durdur",
+		"resourcesButton": {
+			"label": "Kaynaklar",
+			"reviewLabel": "Kullanılamayan ajan kaynaklarını gözden geçir",
+			"viewLabel": "Bağlı kaynakları görüntüle",
+			"reviewTitle": "Bazı ajan kaynakları kullanılamıyor",
+			"viewTitle": "Ajan kaynaklarını görüntüle",
+			"connect": "Bağlan"
+		}
+	},
+	"thread": {
+		"thisConversation": "bu sohbet",
+		"untitled": "Adsız sohbet",
+		"errors": {
+			"resourcesUpdate": "Sohbet kaynakları güncellenemedi.",
+			"memoriesUpdate": "Sohbet bellekleri güncellenemedi.",
+			"complete": "Sohbet tamamlanamadı.",
+			"reopen": "Sohbet yeniden açılamadı.",
+			"readState": "Okunma durumu güncellenemedi.",
+			"delete": "Sohbet silinemedi.",
+			"retryInitial": "Asıl mesaj yeniden denenemedi.",
+			"send": "Mesaj gönderilemedi.",
+			"load": "Bu sohbet yüklenemedi."
+		},
+		"completion": {
+			"ownerOnly": "Tamamlanma durumunu yalnızca sohbetin sahibi değiştirebilir",
+			"waitForPrompts": "Etkin ve sıradaki istemlerin bitmesini bekleyin",
+			"reopenConversation": "Sohbeti yeniden aç",
+			"completeConversation": "Sohbeti tamamla",
+			"markCompleted": "Sohbeti tamamlandı olarak işaretle",
+			"reopen": "Yeniden aç",
+			"complete": "Tamamla"
+		},
+		"delete": {
+			"title": "Bu sohbet silinsin mi?",
+			"description": "Mesajlar ve çalıştırma geçmişi kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
+			"confirm": "Sohbeti sil"
+		},
+		"read": {
+			"markRead": "Okundu yap",
+			"markUnread": "Okunmadı yap",
+			"markConversationRead": "Sohbeti okundu olarak işaretle",
+			"markConversationUnread": "Sohbeti okunmadı olarak işaretle",
+			"markAsRead": "Okundu olarak işaretle",
+			"markAsUnread": "Okunmadı olarak işaretle"
+		},
+		"mobile": {
+			"state": "Sohbet durumu",
+			"complete": "Tamamlandı",
+			"inProgress": "Devam ediyor",
+			"read": "Okundu",
+			"unread": "Okunmadı",
+			"context": "Bağlam",
+			"memories": "Bellekler",
+			"disableMemories": "Bu sohbet için bellekleri devre dışı bırak",
+			"enableMemories": "Bu sohbet için bellekleri etkinleştir",
+			"memoriesOn": "Bu ajan, bu sohbette kaydedilmiş bağlamınızı kullanabilir.",
+			"memoriesOff": "Kaydedilmiş bağlam bu sohbette kullanılmıyor.",
+			"manageMemories": "Kaydedilmiş bellekleri yönet"
+		},
+		"modelUnavailableWithId": "Bu sohbetin kullandığı model ({model}) artık bu çalışma alanında kullanılamıyor. Aşağıdan başka bir model seçin veya bir çalışma alanı yöneticisinden onu geri getirmesini isteyin.",
+		"modelUnavailable": "Bu sohbetin kullandığı model artık bu çalışma alanında kullanılamıyor. Aşağıdan başka bir model seçin veya bir çalışma alanı yöneticisinden onu geri getirmesini isteyin.",
+		"checkAgain": "Tekrar kontrol et",
+		"readOnly": {
+			"admin": "Yönetici olarak görüntülüyorsunuz; bu sohbet başka bir kullanıcıya ait ve salt okunur.",
+			"project": "Bu sohbet projesi aracılığıyla paylaşılıyor ve salt okunur.",
+			"archived": "Bu sohbete bağlı ajan arşivlendi. Geçmiş mesajlarınızı yine de inceleyebilmeniz için bu sohbet salt okunur olarak korunuyor."
+		}
+	},
+	"conversation": {
+		"historyError": "Sohbet geçmişi yüklenemedi.",
+		"retryHistory": "Geçmişi yüklemeyi tekrar dene",
+		"empty": {
+			"firstResponseFailed": "İlk yanıt, herhangi bir mesaj kaydedilmeden başarısız oldu.",
+			"firstMessageNotSaved": "Bu sohbetin ilk mesajı kaydedilmedi.",
+			"noMessages": "Bu sohbette kaydedilmiş mesaj yok."
+		},
+		"retryOriginal": "Asıl mesajı tekrar dene",
+		"sources": "Kaynaklar",
+		"promptSent": "İstem gönderildi: {time}",
+		"responseTime": "Yanıt süresi: {duration}",
+		"invokedSkill": "{name} becerisi çağrıldı",
+		"sendingQueued": "Sıradaki mesaj gönderiliyor",
+		"sideChannel": {
+			"fallback": "Yan kanal",
+			"context": "bağlam",
+			"messages": "{count, plural, one {# mesaj} other {# mesaj}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Yanıt gönderilemedi.",
+		"openLink": "Bağlantıyı aç",
+		"submit": "Gönder",
+		"decline": "Reddet",
+		"cancelTool": "Aracı iptal et"
+	},
+	"sudo": {
+		"notConnectedHint": "Bu bilgisayar bağlı değil. Üzerinde Harnesst uygulamasını açın, ardından tekrar deneyin.",
+		"notConnected": "Bu bilgisayar bağlı değil.",
+		"loadError": "sudo ayarları yüklenemedi.",
+		"sendError": "Yanıt gönderilemedi.",
+		"enterPassword": "Bu komutun sudo kullanabilmesi için bu bilgisayardaki oturumun parolasını girin.",
+		"savedPassword": "Bu komut için sudo’ya kaydedilmiş oturum parolası yanıt verir.",
+		"checking": "sudo ayarları kontrol ediliyor…",
+		"passwordLabel": "Oturum parolası",
+		"saveHint": "Her zaman onayla, bu parolayı şifrelenmiş olarak bu bilgisayara kaydeder; böylece sonraki sudo komutları sormadan çalışır. Parolayı Ayarlar, Bilgisayar bölümünden kaldırabilirsiniz.",
+		"approve": "Onayla",
+		"alwaysApprove": "Her zaman onayla",
+		"deny": "Reddet"
+	},
+	"share": {
+		"title": "Sohbeti paylaş",
+		"short": "Paylaş",
+		"description": "Salt okunur bir anlık görüntü yayımlayın. Daha sonra eklenen yeni mesajlar paylaşılan sürümde görünmez.",
+		"loadError": "Paylaşım durumu yüklenemedi",
+		"published": "Sohbet yayımlandı",
+		"publishError": "Sohbet yayımlanamadı",
+		"linkCopied": "Herkese açık bağlantı kopyalandı",
+		"copyError": "Herkese açık bağlantı kopyalanamadı",
+		"removed": "Yayın kaldırıldı",
+		"menu": {
+			"active": "Salt okunur bir anlık görüntü etkin. Bağlantıyı kopyalamak veya iptal etmek için açın.",
+			"inactive": "Salt okunur bir anlık görüntü yayımlayın ve özel bağlantısını gönderin."
+		},
+		"status": {
+			"checking": "Paylaşım durumu kontrol ediliyor",
+			"active": "Paylaşım etkin",
+			"private": "Sohbet özel"
+		},
+		"hint": {
+			"disabled": "Sohbette mesajlar olduğunda ve ajan boştayken kullanılabilir",
+			"enabled": "Özel bir bağlantıyla salt okunur bir anlık görüntü yayımlayın"
+		},
+		"anyoneCanView": "Bağlantıya sahip herkes bu anlık görüntüyü görüntüleyebilir",
+		"viewersCannot": "Mesaj gönderemez, araçları onaylayamaz veya ajanla etkileşime giremezler.",
+		"publicLink": "Herkese açık sohbet bağlantısı",
+		"linkStaysActive": "Bağlantı, siz paylaşımı durdurana kadar etkin kalır.",
+		"stopSharing": "Paylaşımı durdur",
+		"copyLink": "Bağlantıyı kopyala",
+		"publishing": "Yayımlanıyor…",
+		"publish": "Anlık görüntüyü yayımla",
+		"confirm": {
+			"title": "Bu sohbetin paylaşımı durdurulsun mu?",
+			"description": "Herkese açık bağlantı hemen çalışmayı durduracak."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} ms",
+			"seconds": "{seconds} sn",
+			"minutes": "{minutes} dk {seconds} sn"
+		},
+		"ask": "{name} ajanına sor",
+		"task": "Görev",
+		"error": "Hata",
+		"progress": "<count>{completed}/{total}</count> tamamlandı",
+		"synthesizing": "Sonuçlar birleştiriliyor…"
+	},
+	"tools": {
+		"codeExecution": "Kod çalıştırma",
+		"webSearch": "Web araması",
+		"errors": {
+			"allowAllComputer": "Tüm Computer eylemlerine izin verilemedi.",
+			"alwaysAllow": "Bu araca her zaman izin verilemedi.",
+			"loadOutput": "Araç çıktısı yüklenemedi."
+		},
+		"sections": {
+			"parameters": "Parametreler",
+			"denied": "Reddedildi",
+			"yourAnswer": "Yanıtınız",
+			"error": "Hata",
+			"result": "Sonuç"
+		},
+		"deniedDetail": "Kullanıcı tarafından reddedildi, araç çalıştırılmadı.",
+		"approve": "Onayla",
+		"deny": "Reddet",
+		"customAnswer": "Özel yanıt",
+		"customAnswerHint": "İsteği iyileştirmek için aracın yerine yanıt verin",
+		"customAnswerPlaceholder": "Ajana bunun yerine ne yapacağını veya bu çağrıyı nasıl iyileştireceğini söyleyin",
+		"sendAnswer": "Yanıtı gönder",
+		"alwaysAllow": "Her zaman izin ver",
+		"alwaysAllowHint": "Bu ajan için {tool} çalışmadan önce sormayı bırak",
+		"allowing": "İzin veriliyor…",
+		"allowAllComputer": "Tüm Computer eylemlerine izin ver",
+		"approvalSettings": "Onay ayarları",
+		"showBrowser": "Tarayıcıyı göster",
+		"output": {
+			"loading": "Tam çıktı yükleniyor ({size})…",
+			"preview": "{total} içinden ilk {shown} gösteriliyor.",
+			"retry": "Tekrar dene",
+			"millionChars": "{value} M karakter",
+			"thousandChars": "{value} B karakter",
+			"chars": "{count, plural, one {# karakter} other {# karakter}}"
+		}
+	}
+}

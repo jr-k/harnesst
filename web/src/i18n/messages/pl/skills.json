@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "obszar roboczy",
+		"skills": "umiejętności",
+		"new": "nowa"
+	},
+	"delete": {
+		"title": "Usunąć tę umiejętność?",
+		"confirm": "Usuń umiejętność",
+		"error": "Nie udało się usunąć umiejętności.",
+		"retryError": "Nie udało się usunąć umiejętności. Spróbuj ponownie."
+	},
+	"forbidden": {
+		"title": "Niewystarczające uprawnienia",
+		"message": "Tylko edytor może dodać umiejętność do biblioteki. Ze wszystkich umiejętności, które już tam są, możesz korzystać."
+	},
+	"validation": {
+		"nameRequired": "Nazwa jest wymagana",
+		"tooLong": "Maksymalnie {max} znaków",
+		"nameFormat": "Tylko małe litery, cyfry i pojedyncze łączniki (np. web-research)",
+		"descriptionRequired": "Opis jest wymagany",
+		"instructionsRequired": "Instrukcje są wymagane"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "przed chwilą",
+		"minutes": "{count} min temu",
+		"hours": "{count} godz. temu",
+		"days": "{count, plural, one {# dzień temu} other {# dni temu}}"
+	},
+	"page": {
+		"title": "Umiejętności",
+		"introLibrary": "Procedury, które można przekazać dowolnemu agentowi w obszarze roboczym: plik SKILL.md opisujący, kiedy go użyć i co zrobić. Umiejętności ze skryptami i materiałami referencyjnymi pochodzą z połączonego repozytorium.",
+		"introSources": "Repozytoria, z których obszar roboczy synchronizuje umiejętności. Każda synchronizacja aktualizuje ich umiejętności.",
+		"searchPlaceholder": "Szukaj umiejętności…",
+		"loadError": "Nie udało się wczytać umiejętności.",
+		"loadSourcesError": "Nie udało się wczytać źródeł umiejętności.",
+		"tabs": {
+			"library": "Biblioteka",
+			"sources": "Źródła"
+		},
+		"connectRepository": "Połącz repozytorium",
+		"newSkill": "Nowa umiejętność",
+		"noSources": {
+			"title": "Brak połączonego repozytorium",
+			"description": "Przechowuj umiejętności firmy w jednym repozytorium git, publicznym lub prywatnym, gdzie są przeglądane i wersjonowane. Połącz je, a każdy plik <mono>{path}</mono> stanie się dostępny w bibliotece, przypięty do swojej zawartości. Synchronizacja pobiera zmiany z repozytorium.",
+			"adminHint": "Administrator obszaru roboczego może je połączyć."
+		},
+		"empty": {
+			"title": "Twoja biblioteka jest pusta",
+			"description": "Umiejętność to plik SKILL.md (nazwa, kiedy jej użyć, kolejne kroki), który można przekazać dowolnemu agentowi w obszarze roboczym. Napisz ją tutaj albo połącz repozytorium, aby dodać umiejętności ze skryptami i materiałami referencyjnymi, przeglądane i wersjonowane w repozytorium. Takie umiejętności wymagają agenta, który uruchamia kod.",
+			"editorHint": "Edytor może ją dodać. Ze wszystkich umiejętności w bibliotece możesz korzystać, gdy tylko się tam znajdą.",
+			"write": "Napisz umiejętność",
+			"connect": "Połącz repozytorium"
+		},
+		"noScopeMatch": "Żadna umiejętność nie pasuje do tego filtra widoczności."
+	},
+	"editor": {
+		"loadError": "Nie udało się wczytać tej umiejętności.",
+		"imageUploadFailed": "Umiejętność została utworzona, ale nie udało się przesłać obrazu.",
+		"saveError": "Nie udało się zapisać umiejętności.",
+		"discard": {
+			"title": "Odrzucić niezapisane zmiany?",
+			"description": "Zmiany w umiejętności zostaną utracone i nie będzie można ich odzyskać.",
+			"confirm": "Odrzuć zmiany"
+		},
+		"writtenHere": "Umiejętność napisana tutaj to jeden plik SKILL.md, działa w każdym agencie.",
+		"scriptsFromRepository": "Skrypty i pliki referencyjne pochodzą z <link>połączonego repozytorium</link>, gdzie są przeglądane i wersjonowane.",
+		"readOnly": {
+			"detached": "Z repozytorium, które nie jest już połączone. Połącz je ponownie, aby zmienić tę umiejętność",
+			"detachedPath": "Z repozytorium, które nie jest już połączone ({path}). Połącz je ponownie, aby zmienić tę umiejętność",
+			"synced": "Synchronizowana z {source}, edytowana w repozytorium, nie tutaj",
+			"syncedPath": "Synchronizowana z {source} ({path}), edytowana w repozytorium, nie tutaj",
+			"aRepository": "repozytorium"
+		},
+		"discardButton": "Odrzuć",
+		"create": "Utwórz umiejętność",
+		"identity": {
+			"change": "Zmień wygląd umiejętności",
+			"image": "Obraz umiejętności",
+			"useColor": "Użyj koloru {color}",
+			"customColor": "Własny kolor",
+			"customSkillColor": "Własny kolor umiejętności"
+		},
+		"untitled": "bez nazwy",
+		"lockedYaml": "Ten plik SKILL.md używa YAML, którego edytor nie może bezpiecznie przepisać (wartość złożona lub wielowierszowa). Wyeksportuj go i przechowuj w połączonym repozytorium.",
+		"namePlaceholder": "nazwa-umiejetnosci",
+		"descriptionPlaceholder": "Co robi umiejętność i kiedy jej użyć. Na tej podstawie agenci decydują, czy ją wybrać",
+		"detachedNotice": "Repozytorium <link>{repo}</link> nie jest już połączone. Umiejętność nadal działa, przypięta do <mono>{revision}</mono>. Połącz ponownie <mono>{url}</mono>, aby ją zmienić: zostanie wtedy ponownie przypięta, a nie zaimportowana drugi raz. Usunięcie jej z biblioteki nadal jest możliwe.",
+		"detachedNoticeNoUrl": "Repozytorium <link>{repo}</link> nie jest już połączone. Umiejętność nadal działa, przypięta do <mono>{revision}</mono>. Połącz ponownie repozytorium, aby ją zmienić: zostanie wtedy ponownie przypięta, a nie zaimportowana drugi raz. Usunięcie jej z biblioteki nadal jest możliwe.",
+		"itsRepository": "Jej repozytorium",
+		"itsRepositoryLower": "jej repozytorium",
+		"missingUpstream": "Od ostatniej synchronizacji nie ma jej już w <link>{repo}</link>. Nadal działa, przypięta do <mono>{revision}</mono>.",
+		"scriptsNotice": "Ta umiejętność wymaga agenta z wykonywaniem kodu. {count, plural, one {Jej # skrypt działa} few {Jej # skrypty działają} many {Jej # skryptów działa} other {Jej # skryptu działa}} tylko tam, a instrukcje sprawdzają się w każdym agencie.",
+		"instructions": "Instrukcje",
+		"instructionsHint": "markdown, nazwa, opis i ten tekst tworzą plik SKILL.md",
+		"noInstructions": "Brak instrukcji",
+		"bodyPlaceholder": "Procedura, którą agent wykonuje po wybraniu tej umiejętności…"
+	},
+	"deleteDescription": {
+		"repoFallback": "jej repozytorium",
+		"base": "Umiejętność <skill>{name}</skill> nie jest włączona w żadnym agencie. Usunięcie jej usuwa plik SKILL.md i jej pliki dla wszystkich. Nie ma to wpływu na rozmowy, które już jej użyły.",
+		"detached": "Nic jej już nie synchronizuje, więc usunięcie jest trwałe.",
+		"sourced": "<strong>Nadal jest w {repo}, więc następna synchronizacja ją przywróci</strong> jako nową umiejętność, niewłączoną w żadnym agencie. Aby usunąć ją na dobre, najpierw usuń ją z repozytorium albo odłącz repozytorium."
+	},
+	"files": {
+		"heading": "Pliki",
+		"empty": "Brak plików pomocniczych, ta umiejętność działa w każdym agencie.",
+		"script": "Skrypt",
+		"binary": "Plik binarny, {size}.",
+		"disconnected": "odłączone",
+		"repository": "repozytorium"
+	},
+	"inUse": {
+		"resource": "Umiejętność",
+		"consequence": "dostęp do tej procedury"
+	},
+	"requirement": {
+		"title": "Ta umiejętność uruchamia {count, plural, one {# skrypt} few {# skrypty} many {# skryptów} other {# skryptu}}. Jej instrukcje działają w każdym agencie, ale skrypty uruchamiają się tylko w agencie z wykonywaniem kodu.",
+		"label": "Wykonywanie kodu"
+	},
+	"usedBy": {
+		"empty": "Nie jest jeszcze włączona w żadnym agencie."
+	},
+	"sourceStatus": {
+		"synced": "Zsynchronizowano",
+		"needsToken": "Wymaga tokena",
+		"empty": "Puste",
+		"unreachable": "Nieosiągalne",
+		"notFound": "Nie znaleziono",
+		"invalid": "Nieprawidłowe",
+		"neverSynced": "Nigdy nie synchronizowano"
+	},
+	"table": {
+		"openAgent": "Otwórz agenta {name}",
+		"openSkill": "Otwórz {name}",
+		"selectAll": "Zaznacz wszystko",
+		"selectAllAria": "Zaznacz wszystkie umiejętności",
+		"unselectAll": "Odznacz wszystkie umiejętności",
+		"selectOne": "Zaznacz {name}",
+		"goneUpstream": "Usunięta w repozytorium",
+		"goneUpstreamTitle": "Ostatnia synchronizacja nie znalazła już tej umiejętności w repozytorium. Nadal działa w przypiętej wersji.",
+		"columns": {
+			"source": "Źródło",
+			"visibility": "Widoczność",
+			"requires": "Wymaga",
+			"usedBy": "Używana przez",
+			"updated": "Zaktualizowano"
+		},
+		"instructionsOnly": "Tylko instrukcje",
+		"instructionsOnlyTitle": "Tylko instrukcje, ta umiejętność działa w każdym agencie.",
+		"noMatch": "Żadna umiejętność nie pasuje do „{search}”.",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"noSkills": "Brak umiejętności.",
+		"updatedAgo": "Zaktualizowano {time}",
+		"duplicate": {
+			"action": "Duplikuj",
+			"hasFiles": "Umiejętności z plikami z repozytorium nie można zduplikować jako samodzielnych umiejętności.",
+			"success": "Zduplikowano jako „{name}”.",
+			"noName": "Nie udało się znaleźć dostępnej nazwy umiejętności.",
+			"error": "Nie udało się zduplikować umiejętności."
+		},
+		"bulk": {
+			"verifyFailed": "Nie udało się zweryfikować jej przypisań do agentów.",
+			"willDetach": "Zostanie odłączona od {count, plural, one {# agenta} few {# agentów} many {# agentów} other {# agenta}}.",
+			"title": "Usunąć zaznaczone umiejętności?",
+			"description": "Zaznaczone umiejętności zostaną trwale usunięte. Przypisania do agentów zostaną automatycznie odłączone.",
+			"acknowledgement": "Rozumiem, że te umiejętności zostaną odłączone od wszystkich agentów, którzy z nich korzystają, i trwale usunięte.",
+			"deleteFailed": "Usuwanie nie powiodło się."
+		},
+		"source": {
+			"inApp": "w aplikacji",
+			"inAppTitle": "Napisana w {appName}, edytuj ją tutaj",
+			"aRepository": "repozytorium",
+			"repository": "repozytorium",
+			"disconnected": "odłączone",
+			"detachedTitle": "Z {source}, które nie jest już połączone{hasPath, select, yes { ({path})} other {}}{hasRevision, select, yes {, wersja {revision}} other {}}. Połącz je ponownie, aby zmienić tę umiejętność",
+			"syncedTitle": "Synchronizowana z {source}{hasPath, select, yes { ({path})} other {}}{hasRevision, select, yes {, wersja {revision}} other {}}, edytowana tam, nie tutaj"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Nowa",
+			"updated": "Zaktualizowana",
+			"unchanged": "Bez zmian",
+			"gone": "Usunięta",
+			"skipped": "Pominięta"
+		},
+		"syncNote": {
+			"new": "dodana do biblioteki",
+			"updated": "zaktualizuje bibliotekę",
+			"gone": "nadal działa, przypięta",
+			"skipped": "nie zaimportowano"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Nic się nie zmieniło.} one {Zmiana dotyczy # umiejętności.} few {Zmiana dotyczy # umiejętności.} many {Zmiana dotyczy # umiejętności.} other {Zmiana dotyczy # umiejętności.}}",
+			"firstSync": "Pierwsza synchronizacja, wersja <to>{toRevision}</to>.",
+			"footer": "Agenci uwzględnią nowe i zaktualizowane umiejętności przy następnym uruchomieniu. Umiejętność usunięta w repozytorium nadal działa w przypiętej wersji."
+		},
+		"outcome": {
+			"new": "nowe: {count}",
+			"updated": "zaktualizowane: {count}",
+			"gone": "usunięte: {count}",
+			"skipped": "pominięte: {count}",
+			"warned": "z ostrzeżeniami: {count}",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Nie udało się odczytać repozytorium.",
+			"title": "Zsynchronizować to repozytorium?",
+			"action": "Synchronizuj",
+			"error": "Synchronizacja nie powiodła się.",
+			"buttonTitle": "Odczytaj repozytorium ponownie i zobacz, co by się zmieniło",
+			"reading": "Odczytywanie…"
+		},
+		"selectAll": "Zaznacz wszystko",
+		"selectAllAria": "Zaznacz wszystkie repozytoria",
+		"selectOne": "Zaznacz {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Stan",
+			"skills": "Umiejętności",
+			"lastSync": "Ostatnia synchronizacja"
+		},
+		"notAvailable": "Niedostępne",
+		"empty": "Brak połączonych repozytoriów.",
+		"disconnect": {
+			"action": "Odłącz",
+			"title": "Odłączyć to repozytorium?",
+			"description": "<source>{name}</source> przestanie się synchronizować. {count, plural, one {Jego # umiejętność pozostanie w bibliotece razem z plikami i skryptami i nadal będzie działać, zamrożona na przypiętym commicie.} few {Jego # umiejętności pozostaną w bibliotece razem z plikami i skryptami i nadal będą działać, zamrożone na przypiętym commicie.} many {Jego # umiejętności pozostanie w bibliotece razem z plikami i skryptami. Nadal będą działać, zamrożone na przypiętym commicie.} other {Jego # umiejętności pozostanie w bibliotece razem z plikami i skryptami. Nadal będą działać, zamrożone na przypiętym commicie.}} Ich treści nie można nigdzie edytować, dopóki ponownie nie połączysz <strong>tego samego URL</strong>, co przypnie dokładnie te same umiejętności i zachowa korzystających z nich agentów. W międzyczasie nazwy pozostają zajęte, więc inne repozytorium nie może po cichu przejąć żadnej z nich.",
+			"error": "Nie udało się odłączyć repozytorium. Spróbuj ponownie.",
+			"bulkTitle": "Odłączyć zaznaczone repozytoria?",
+			"bulkDescription": "Ich umiejętności pozostaną w bibliotece, zamrożone w obecnych wersjach, ale przestaną się synchronizować.",
+			"bulkNote": "{count, plural, one {# umiejętność pozostanie dostępna.} few {# umiejętności pozostaną dostępne.} many {# umiejętności pozostanie dostępnych.} other {# umiejętności pozostanie dostępne.}}",
+			"busy": "Odłączanie…",
+			"refreshError": "Repozytoria zostały odłączone, ale nie udało się odświeżyć biblioteki umiejętności.",
+			"failed": "Odłączanie nie powiodło się."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Host",
+			"detected": "wykryto",
+			"github": "github.com lub GitHub Enterprise we własnej domenie.",
+			"gitlab": "gitlab.com lub instancja GitLab we własnej domenie."
+		},
+		"preview": {
+			"noSkillFound": "Nie znaleziono umiejętności w tym repozytorium",
+			"readyToImport": "{count, plural, one {# umiejętność gotowa do importu} few {# umiejętności gotowe do importu} many {# umiejętności gotowych do importu} other {# umiejętności gotowej do importu}}",
+			"lookedForErrors": "{appName} szukał <mono>{layout}</mono>, folderu kategorii o jeden poziom głębiej lub pliku <mono>SKILL.md</mono> w katalogu głównym. Każdy znaleziony plik SKILL.md zawiera błąd opisany poniżej.",
+			"lookedForEmpty": "{appName} szukał <mono>{layout}</mono>, folderu kategorii o jeden poziom głębiej lub pliku <mono>SKILL.md</mono> w katalogu głównym. Możesz mimo to połączyć repozytorium, jeśli zaraz go wypchniesz."
+		},
+		"import": {
+			"title": "{count, plural, one {Zaimportować # umiejętność z tego repozytorium?} few {Zaimportować # umiejętności z tego repozytorium?} many {Zaimportować # umiejętności z tego repozytorium?} other {Zaimportować # umiejętności z tego repozytorium?}}",
+			"from": "Z <source>{name}</source>, wersja <rev>{revision}</rev>. Gotowe umiejętności są przypinane do commita odczytanego podczas łączenia, aż do następnej synchronizacji.",
+			"skipped": "{count, plural, one {# umiejętność zostanie pominięta: {names}. Popraw ją w repozytorium i zsynchronizuj ponownie.} few {# umiejętności zostaną pominięte: {names}. Popraw je w repozytorium i zsynchronizuj ponownie.} many {# umiejętności zostanie pominiętych: {names}. Popraw je w repozytorium i zsynchronizuj ponownie.} other {# umiejętności zostanie pominięte: {names}. Popraw je w repozytorium i zsynchronizuj ponownie.}}",
+			"nothingYet": "Na razie nie ma nic do zaimportowania. Możesz połączyć repozytorium teraz i zsynchronizować je, gdy wypchniesz umiejętność."
+		},
+		"urlError": "Wklej pełny adres internetowy repozytorium zaczynający się od https://, na przykład {example}",
+		"readError": "Nie udało się odczytać repozytorium.",
+		"connectError": "Nie udało się połączyć repozytorium.",
+		"forbidden": "Tylko administrator obszaru roboczego może połączyć repozytorium umiejętności.",
+		"connect": "Połącz repozytorium",
+		"trail": "połącz repozytorium",
+		"connecting": "Łączenie…",
+		"reading": "Odczytywanie…",
+		"back": "‹ Źródła",
+		"title": "Połącz repozytorium",
+		"intro": "Każdy folder umiejętności zawierający plik <mono>SKILL.md</mono> staje się dostępny w bibliotece, przypięty do swojej zawartości. Każda synchronizacja pobiera zmiany z repozytorium. Niczego nie edytuje się tutaj w aplikacji.",
+		"urlLabel": "Adres repozytorium",
+		"urlHint": "Publiczne lub prywatne. Struktura jest zgodna z konwencją Agent Skills: <mono>{layout}</mono>, kategorie o jeden poziom głębiej lub plik <mono>SKILL.md</mono> w katalogu głównym.",
+		"apiLabel": "Którego API używa ten serwer",
+		"unsupported": "{host} nie jest obsługiwany, {appName} odczytuje tylko GitHub i GitLab",
+		"sayWhich": "wskaż które, ta domena to ani github.com, ani gitlab.com",
+		"refLabel": "Gałąź lub tag",
+		"refHint": "Przy każdej synchronizacji wskazuje konkretny commit. Tag przypina całe repozytorium, gałąź się przesuwa, a każda synchronizacja za nią podąża.",
+		"folderLabel": "Folder <hint>opcjonalnie</hint>",
+		"folderHint": "Szukaj tylko w tym folderze repozytorium.",
+		"tokenLabel": "Token dostępu <hint>wymagany dla prywatnego repozytorium</hint>",
+		"tokenPlaceholder": "Wymagany dla prywatnego repozytorium",
+		"hideToken": "Ukryj token",
+		"showToken": "Pokaż token",
+		"tokenHint": "Token fine-grained z dostępem do odczytu zawartości repozytorium (GitHub) lub token projektu z uprawnieniem <mono>read_repository</mono> (GitLab). Przechowywany w postaci zaszyfrowanej, wysyłany wyłącznie do hosta.",
+		"previewTitle": "Podgląd przed połączeniem",
+		"previewDescription": "Odczytuje repozytorium raz i wyświetla, co zostanie zaimportowane. Niczego nie zapisuje.",
+		"previewAction": "Podgląd"
+	}
+}

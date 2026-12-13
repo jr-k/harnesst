@@ -5,7 +5,9 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { getTranslator } from "@/i18n/translator";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import {
   FileTextIcon,
   GlobeIcon,
@@ -81,12 +83,13 @@ export const getMediaCategory = (
 };
 
 export const getAttachmentLabel = (data: AttachmentData): string => {
+  const t = getTranslator("aiElements.attachments");
   if (data.type === "source-document") {
-    return data.title || data.filename || "Source";
+    return data.title || data.filename || t("source");
   }
 
   const category = getMediaCategory(data);
-  return data.filename || (category === "image" ? "Image" : "Attachment");
+  return data.filename || (category === "image" ? t("image") : t("attachment"));
 };
 
 // ============================================================================
@@ -219,6 +222,7 @@ export const AttachmentPreview = ({
   className,
   ...props
 }: AttachmentPreviewProps) => {
+  const t = useTranslations("aiElements.attachments");
   const { data, mediaCategory, variant } = useAttachmentContext();
 
   const iconSize = variant === "inline" ? "size-3" : "size-4";
@@ -230,7 +234,7 @@ export const AttachmentPreview = ({
   ) =>
     isGrid ? (
       <img
-        alt={filename || "Image"}
+        alt={filename || t("image")}
         className="size-full object-cover"
         height={96}
         src={url}
@@ -238,7 +242,7 @@ export const AttachmentPreview = ({
       />
     ) : (
       <img
-        alt={filename || "Image"}
+        alt={filename || t("image")}
         className="size-full rounded object-cover"
         height={20}
         src={url}

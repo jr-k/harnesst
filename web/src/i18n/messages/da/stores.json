@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Notifikationsstatus kunne ikke kontrolleres.",
+		"disableFailed": "Browsernotifikationer kunne ikke deaktiveres.",
+		"enableFailed": "Browsernotifikationer kunne ikke aktiveres."
+	},
+	"workspaces": {
+		"loadFailed": "Arbejdsområderne kunne ikke indlæses."
+	}
+}

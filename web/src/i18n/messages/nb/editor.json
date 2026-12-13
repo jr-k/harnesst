@@ -1,0 +1,61 @@
+{
+	"agents": "Agenter",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} other {# agenter}}",
+	"effort": {
+		"label": "Resonneringsinnsats",
+		"default": "Standard ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Brukt av"
+	},
+	"agentPicker": {
+		"title": "Velg en agent",
+		"description": "Kjøringer utføres med denne agentens verktøy",
+		"search": "Søk etter en agent …",
+		"empty": "Fant ingen agenter."
+	},
+	"multiPicker": {
+		"placeholder": "Velg agenter",
+		"search": "Søk i agenter",
+		"empty": "Fant ingen agenter",
+		"selected": "{count} valgt",
+		"selectMatches": "Velg treff",
+		"selectAll": "Velg alle"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Agentene du velger, kan bruke verktøyene til {name}. Du kan endre dette senere fra hver agent.",
+		"descriptionSkill": "Agentene du velger, kan følge {name}. Du kan endre dette senere fra hver agent.",
+		"addFailed": "Kunne ikke legge den til.",
+		"added": "{name} lagt til i {count, plural, one {# agent} other {# agenter}}.",
+		"title": "Vil du legge til {name} i agenter?",
+		"notAdded": "Ikke lagt til i {count, plural, one {# agent} other {# agenter}}:",
+		"notNow": "Ikke nå",
+		"adding": "Legger til …",
+		"submit": "Legg til i agenter",
+		"submitCount": "Legg til i {count, plural, one {# agent} other {# agenter}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Agentene du velger, kan bruke verktøyene til {name}.",
+		"descriptionSkill": "Agentene du velger, kan følge {name}.",
+		"updateFailed": "Kunne ikke oppdatere den.",
+		"lockedNote": "Brukes også av {count, plural, one {# agent} other {# agenter}} du ikke kan konfigurere.",
+		"notUpdated": "Ikke oppdatert på {count, plural, one {# agent} other {# agenter}}:",
+		"changedAdded": "{name} lagt til i {added, plural, one {# agent} other {# agenter}}.",
+		"changedRemoved": "{name} fjernet fra {removed, plural, one {# agent} other {# agenter}}.",
+		"changedBoth": "{name} lagt til i {added, plural, one {# agent} other {# agenter}} og fjernet fra {removed, plural, one {# agent} other {# agenter}}.",
+		"add": "Legg til i agenter",
+		"manage": "Administrer agenter",
+		"title": "Agenter som bruker {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Velg modell",
+		"unavailable": "<name>{model}</name><muted>, ikke tilgjengelig</muted>",
+		"title": "Velg en modell",
+		"description": "Velg modellen som kjører instruksjonene",
+		"search": "Søk i modeller …",
+		"currently": "For øyeblikket {name}",
+		"empty": "Fant ingen modeller."
+	}
+}

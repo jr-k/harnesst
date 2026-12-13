@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "이 알림 링크가 완전하지 않아요.",
+		"noWorkspaceAccess": "더 이상 이 워크스페이스에 접근할 수 없어요.",
+		"switchFailed": "알림의 워크스페이스로 전환할 수 없어요.",
+		"errorTitle": "대화를 열 수 없어요",
+		"opening": "대화를 여는 중…"
+	}
+}

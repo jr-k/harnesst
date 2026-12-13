@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Plus, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogContent,
@@ -63,6 +64,8 @@ export default function AgentSkillList({
 	onEnableCodeExecution,
 	query = "",
 }: AgentSkillListProps) {
+	const t = useTranslations("agents.skills");
+	const tShared = useTranslations("agents.common");
 	const skills = useSkillsStore((state) => state.skills);
 	const fetchSkills = useSkillsStore((state) => state.fetchSkills);
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -77,7 +80,7 @@ export default function AgentSkillList({
 		skills.find((s) => s.id === id) ??
 		fallbackSkills.find((s) => s.id === id) ?? {
 			id,
-			name: "unknown skill",
+			name: t("unknownSkill"),
 			description: "",
 			emoji: null,
 			color: null,
@@ -109,7 +112,7 @@ export default function AgentSkillList({
 		<div className="mt-8 flex min-h-0 flex-col">
 			<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 				<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-					Skills{" "}
+					{t("title")}{" "}
 					<span className="tracking-normal text-meta dark:text-panel-dim">
 						{enabled.length}
 					</span>
@@ -117,13 +120,13 @@ export default function AgentSkillList({
 				{!readOnly && (
 					<button
 						type="button"
-						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
+						className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						onClick={() => {
 							setDialogOpen(true);
 						}}
 					>
 						<Plus className="size-3" />
-						Add skill
+						{t("add")}
 					</button>
 				)}
 			</div>
@@ -146,7 +149,7 @@ export default function AgentSkillList({
 								<button
 									type="button"
 									aria-expanded={isExpanded}
-									aria-label={isExpanded ? "Collapse" : "Expand"}
+									aria-label={isExpanded ? tShared("collapse") : tShared("expand")}
 									className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left"
 									onClick={() => {
 										setExpandedIds((current) => {
@@ -193,15 +196,15 @@ export default function AgentSkillList({
 											<div className="min-w-0 flex-1">
 												<p className="text-[12.5px] font-semibold text-foreground">
 													{mode === "trigger"
-														? "This trigger"
-														: "New conversations"}
+														? tShared("thisTrigger")
+														: tShared("newConversations")}
 												</p>
 												<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 													{mode === "trigger"
-														? "Allow this skill during automated runs"
+														? t("allowDuringRuns")
 														: defaultsOverridden
-															? "Lazy mode enables it in every conversation"
-															: "Enable this skill by default"}
+															? tShared("lazyEnablesIt")
+															: t("enableByDefault")}
 												</p>
 											</div>
 											<Switch
@@ -216,25 +219,23 @@ export default function AgentSkillList({
 												}}
 												aria-label={
 													mode === "trigger"
-														? `Allow ${skill.name} for this trigger`
-														: `Enable ${skill.name} by default in new conversations`
+														? tShared("allowForTrigger", { name: skill.name })
+														: tShared("enableByDefaultAria", { name: skill.name })
 												}
 											/>
 										</div>
 										{scriptsInactive && (
 											<div className="mx-4 my-3 flex items-center gap-2.5 rounded-[7px] border border-[#F0DCC2] bg-[#FDF9F0] px-3 py-2 dark:border-[#7A5C1E]/40 dark:bg-[#7A5C1E]/10">
 												<span className="min-w-0 flex-1 text-[11.5px] leading-[1.45] text-[#7A5C1E] dark:text-[#E8C27A]">
-													Its {skill.scriptCount} script
-													{skill.scriptCount === 1 ? "" : "s"} won&apos;t run here,
-													this agent doesn&apos;t run code. Instructions still apply.
+													{t("scriptsInactive", { count: skill.scriptCount })}
 												</span>
 												{!readOnly && onEnableCodeExecution && (
 												<button
 													type="button"
-													className="shrink-0 cursor-pointer rounded-[6px] border border-[#E2C89A] bg-card px-2.5 py-[5px] text-[11.5px] font-semibold text-[#7A5C1E] transition-colors hover:bg-[#FBF3E2] dark:border-[#7A5C1E]/50 dark:text-[#E8C27A] dark:hover:bg-[#7A5C1E]/20"
+													className="shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border border-[#E2C89A] bg-card px-2.5 py-[5px] text-[11.5px] font-semibold text-[#7A5C1E] transition-colors hover:bg-[#FBF3E2] dark:border-[#7A5C1E]/50 dark:text-[#E8C27A] dark:hover:bg-[#7A5C1E]/20"
 													onClick={onEnableCodeExecution}
 												>
-													Turn on code execution
+													{t("turnOnCodeExecution")}
 												</button>
 												)}
 											</div>
@@ -244,7 +245,7 @@ export default function AgentSkillList({
 												href={`/skills/${skill.id}`}
 												className="rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 											>
-												View skill
+												{t("view")}
 											</Link>
 											{!readOnly && (
 												<button
@@ -257,7 +258,7 @@ export default function AgentSkillList({
 													}}
 												>
 													<X className="size-3.5" />
-													Disable {skill.name}
+													{t("disable", { name: skill.name })}
 												</button>
 											)}
 										</div>
@@ -270,8 +271,8 @@ export default function AgentSkillList({
 			) : (
 				<div className="rounded-[10px] border border-dashed border-input px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
 					{enabled.length > 0
-						? `No skills match “${query.trim()}”`
-						: "No skills enabled"}
+						? t("noMatch", { query: query.trim() })
+						: t("empty")}
 				</div>
 			)}
 
@@ -282,15 +283,14 @@ export default function AgentSkillList({
 						onKeyDown={handleKeyboardListNavigation}
 					>
 						<DialogHeader>
-							<DialogTitle>Add skill</DialogTitle>
+							<DialogTitle>{t("add")}</DialogTitle>
 							<DialogDescription>
-								Any skill in the workspace. Instructions apply to every agent;
-								scripts only run on agents with code execution.
+								{t("dialogDescription")}
 							</DialogDescription>
 						</DialogHeader>
 						<div className="flex flex-col gap-4 overflow-y-auto">
 							<SearchBar
-								placeholder="Search skills..."
+								placeholder={t("searchPlaceholder")}
 								value={search}
 								onChange={setSearch}
 							/>
@@ -321,15 +321,14 @@ export default function AgentSkillList({
 												</p>
 												{candidate.scriptCount > 0 && !runsCode && (
 													<p className="mt-0.5 text-[10.5px] text-[#B07A2A]">
-														scripts won&apos;t run here, this agent doesn&apos;t run
-														code
+														{t("scriptsWontRun")}
 													</p>
 												)}
 											</div>
 											<button
 												type="button"
 												data-keyboard-option="true"
-												aria-label={`Add ${candidate.name}`}
+												aria-label={t("addNamed", { name: candidate.name })}
 												className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-input text-label outline-none transition-colors hover:border-border-hover hover:text-ink dark:border-white/10 dark:hover:bg-white/10 dark:hover:text-panel-button"
 												onClick={() => {
 													onChange?.([...skillIds, candidate.id]);
@@ -344,15 +343,18 @@ export default function AgentSkillList({
 							) : (
 								<div className="py-8 text-center text-sm text-muted-foreground">
 									{skills.length === 0 ? (
-										<>
-											No skills in the workspace yet.{" "}
-											<Link href="/skills/new" className="text-brand underline dark:text-panel-terminal">
-												Write one
-											</Link>
-											.
-										</>
+										t.rich("noSkills", {
+											link: (chunks) => (
+												<Link
+													href="/skills/new"
+													className="text-brand underline dark:text-panel-terminal"
+												>
+													{chunks}
+												</Link>
+											),
+										})
 									) : (
-										"Every skill is already enabled."
+										t("allEnabled")
 									)}
 								</div>
 							)}

@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Không thể vẽ biểu tượng tác tử."
+	},
+	"apiErrors": {
+		"network": "Lỗi mạng",
+		"requestFailed": "Yêu cầu thất bại với mã trạng thái {status}"
+	},
+	"artifacts": {
+		"attachFailed": "Không thể đính kèm {filename}.",
+		"attachFailedWithDetail": "Không thể đính kèm {filename}: {detail}",
+		"gone": "Tệp này không còn khả dụng.",
+		"imageFailed": "Không thể tải hình ảnh này.",
+		"imageForbidden": "Bạn không có quyền truy cập hình ảnh này.",
+		"listFailed": "Không thể tải các tệp của cuộc trò chuyện.",
+		"saveFailed": "Không thể lưu các thay đổi của bạn.",
+		"unavailable": "Tệp này hiện không khả dụng. Hãy thử lại sau giây lát."
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}” quá lớn để gửi dưới dạng văn bản: tệp văn bản đính kèm chỉ được chứa tối đa {max, number} ký tự mỗi tin nhắn. Tệp lớn hơn cần một tác tử có sandbox.",
+		"tooManyFiles": "Một tin nhắn chỉ được chứa tối đa {max, plural, other {# tệp}}."
+	},
+	"lastRun": {
+		"failed": "Lần chạy gần nhất đã thất bại.",
+		"timeout": "Lần chạy gần nhất đã vượt quá giới hạn thời gian."
+	},
+	"projectDnd": {
+		"conversation": "Cuộc trò chuyện"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Mô hình của cuộc trò chuyện này không còn khả dụng trong không gian làm việc này.",
+		"sandboxUnavailable": "Sandbox của tác tử này hiện không khả dụng.",
+		"staleInterrupt": "Yêu cầu phê duyệt này đã được xử lý ở nơi khác."
+	},
+	"reasoningEffort": {
+		"high": "Cao",
+		"low": "Thấp",
+		"max": "Tối đa",
+		"medium": "Trung bình",
+		"minimal": "Tối thiểu",
+		"none": "Tắt",
+		"xhigh": "Rất cao"
+	},
+	"roles": {
+		"admin": "Quản trị viên",
+		"editor": "Biên tập viên",
+		"member": "Thành viên",
+		"owner": "Chủ sở hữu"
+	},
+	"runErrors": {
+		"accessDenied": "Không thể truy cập mô hình này",
+		"apiKeyRejected": "Nhà cung cấp mô hình đã từ chối khóa API",
+		"contextWindowExceeded": "Cuộc trò chuyện này quá dài đối với mô hình",
+		"notFound": "Mô hình này không còn khả dụng",
+		"overloaded": "Nhà cung cấp mô hình đang quá tải",
+		"providerError": "Nhà cung cấp mô hình không phản hồi được",
+		"rateLimited": "Nhà cung cấp mô hình đang giới hạn tốc độ yêu cầu",
+		"unknown": "Đã xảy ra lỗi.",
+		"unreachable": "Không thể kết nối tới nhà cung cấp mô hình"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Tệp được chia sẻ này không khả dụng.",
+		"unavailable": "Cuộc trò chuyện được chia sẻ này không khả dụng."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Không thể tải đầu ra của công cụ ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Cuộc trò chuyện không có tiêu đề"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} giờ {minutes} phút",
+			"minutes": "{minutes} phút {seconds} giây",
+			"seconds": "{seconds} giây"
+		},
+		"imageFilename": "HinhAnh.{extension}",
+		"refusal": "Mô hình đã từ chối phản hồi yêu cầu này.",
+		"toolExecutionFailed": "Thực thi công cụ thất bại"
+	}
+}

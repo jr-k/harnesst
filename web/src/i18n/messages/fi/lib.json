@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Agentin kuvaketta ei voitu piirtää."
+	},
+	"apiErrors": {
+		"network": "Verkkovirhe",
+		"requestFailed": "Pyyntö epäonnistui tilakoodilla {status}"
+	},
+	"artifacts": {
+		"attachFailed": "Tiedostoa {filename} ei voitu liittää.",
+		"attachFailedWithDetail": "Tiedostoa {filename} ei voitu liittää: {detail}",
+		"gone": "Tämä tiedosto ei ole enää saatavilla.",
+		"imageFailed": "Tätä kuvaa ei voitu ladata.",
+		"imageForbidden": "Sinulla ei ole pääsyä tähän kuvaan.",
+		"listFailed": "Keskustelun tiedostoja ei voitu ladata.",
+		"saveFailed": "Muutoksiasi ei voitu tallentaa.",
+		"unavailable": "Tämä tiedosto ei ole juuri nyt saatavilla. Yritä hetken kuluttua uudelleen."
+	},
+	"attachments": {
+		"textTooLarge": "”{filename}” on liian suuri lähetettäväksi tekstinä: liitetyt tekstitiedostot voivat sisältää enintään {max, number} merkkiä viestiä kohden. Suuremmat tiedostot vaativat agentin, jolla on hiekkalaatikko.",
+		"tooManyFiles": "Viesti voi sisältää enintään {max, plural, one {# tiedoston} other {# tiedostoa}}."
+	},
+	"lastRun": {
+		"failed": "Viimeisin suoritus epäonnistui.",
+		"timeout": "Viimeisin suoritus ylitti aikarajan."
+	},
+	"projectDnd": {
+		"conversation": "Keskustelu"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Tämän keskustelun malli ei ole enää saatavilla tässä työtilassa.",
+		"sandboxUnavailable": "Tämän agentin hiekkalaatikko ei ole juuri nyt saatavilla.",
+		"staleInterrupt": "Tämä hyväksyntä on jo käsitelty muualla."
+	},
+	"reasoningEffort": {
+		"high": "Korkea",
+		"low": "Matala",
+		"max": "Maksimi",
+		"medium": "Keskitaso",
+		"minimal": "Minimaalinen",
+		"none": "Pois",
+		"xhigh": "Erittäin korkea"
+	},
+	"roles": {
+		"admin": "Järjestelmänvalvoja",
+		"editor": "Muokkaaja",
+		"member": "Jäsen",
+		"owner": "Omistaja"
+	},
+	"runErrors": {
+		"accessDenied": "Tähän malliin ei ole pääsyä",
+		"apiKeyRejected": "Mallin palveluntarjoaja hylkäsi API-avaimen",
+		"contextWindowExceeded": "Tämä keskustelu on liian pitkä mallille",
+		"notFound": "Tämä malli ei ole enää saatavilla",
+		"overloaded": "Mallin palveluntarjoaja on ylikuormittunut",
+		"providerError": "Mallin palveluntarjoaja ei pystynyt vastaamaan",
+		"rateLimited": "Mallin palveluntarjoaja rajoittaa pyyntöjen määrää",
+		"unknown": "Tapahtui virhe.",
+		"unreachable": "Mallin palveluntarjoajaan ei saatu yhteyttä"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Tämä jaettu tiedosto ei ole saatavilla.",
+		"unavailable": "Tämä jaettu keskustelu ei ole saatavilla."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Työkalun tulostetta ei voitu ladata ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Nimetön keskustelu"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Kuva.{extension}",
+		"refusal": "Malli kieltäytyi vastaamasta tähän pyyntöön.",
+		"toolExecutionFailed": "Työkalun suoritus epäonnistui"
+	}
+}

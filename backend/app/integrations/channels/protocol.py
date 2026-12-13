@@ -3,6 +3,7 @@ from typing import Any
 from uuid import UUID
 
 from app.artifacts.keys import artifact_descriptors
+from app.i18n import translate
 
 
 class ChannelProtocolAdapter:
@@ -13,16 +14,22 @@ class ChannelProtocolAdapter:
         *,
         show_tool_callouts: bool = True,
         format_tool: Callable[[str], str] | None = None,
+        language: str | None = None,
     ) -> None:
         self._show_tool_callouts = show_tool_callouts
-        self._format_tool = format_tool or (
-            lambda name: f"\n\nRunning {name.replace('_', ' ')}...\n\n"
-        )
+        self._language = language
+        self._format_tool = format_tool or self._tool_callout
         self._tools_started: set[str] = set()
         self._tools_announced: set[str] = set()
         self._open_role: dict[str, str] = {}
         self.artifact_ids: list[UUID] = []
         self._artifact_ids_seen: set[UUID] = set()
+
+    def _tool_callout(self, name: str) -> str:
+        running = translate(
+            self._language, "Running {tool}...", tool=name.replace("_", " ")
+        )
+        return f"\n\n{running}\n\n"
 
     def texts(self, event: dict[str, Any]) -> list[str]:
         params = event.get("params") or {}

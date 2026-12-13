@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Connect an LLM",
+		"description": "Choose how you pay, connect a provider, then pick the models your workspace can use. Credentials are encrypted before they are stored.",
+		"howYouPay": "How you pay",
+		"howPaidAria": "How models are paid",
+		"billing": {
+			"apiKey": "API key",
+			"apiKeyDescription": "Pay a provider per token, or point to an Ollama endpoint.",
+			"subscription": "Subscription",
+			"subscriptionDescription": "Sign in with your own Claude or ChatGPT plan."
+		},
+		"yourPlan": "Your plan",
+		"planDescriptionDesktop": "Its models are enabled for you right away, and you can fine-tune them below.",
+		"planDescription": "It runs your own conversations and triggers, and its models are enabled right away. Other members use the workspace API key or connect their own plan from their profile.",
+		"enablingModels": "Enabling the models of your plan…",
+		"footerKeys": "You can add or replace keys later in <strong>Settings → Models</strong>",
+		"footerSubscriptions": "You can manage your subscriptions later in <strong>Profile → Connected accounts</strong>",
+		"continueToAgents": "Continue to agents",
+		"openingAgents": "Opening agents…"
+	}
+}

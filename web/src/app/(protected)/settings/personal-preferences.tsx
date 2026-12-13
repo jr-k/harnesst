@@ -9,13 +9,21 @@ import {
 	RotateCcw,
 	Sun,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { navItems } from "@/components/layout/app-navigation";
 import { usePreferencesOnboarding } from "@/components/providers/preferences-onboarding-provider";
 import { Switch } from "@/components/ui/switch";
 import { useAccountNotifications } from "@/hooks/use-account-notifications";
+import {
+	type Locale,
+	localeNames,
+	locales,
+	writeLocaleCookie,
+} from "@/i18n/config";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { computerSudoApi } from "@/lib/api/resources/computers";
 import {
 	type SudoApi,
@@ -72,6 +80,7 @@ function useIsMac(): boolean {
 }
 
 export function GeneralSettings() {
+	const t = useTranslations("settings.general");
 	const user = useUserStore((state) => state.user);
 	const setUser = useUserStore((state) => state.setUser);
 	const setNewConversationAgent = useUserStore(
@@ -100,7 +109,7 @@ export function GeneralSettings() {
 			openOnboarding();
 		} catch (caught) {
 			setError(
-				getApiErrorMessage(caught, "Could not reset the preferences onboarding."),
+				getApiErrorMessage(caught, t("onboarding.resetError")),
 			);
 		} finally {
 			setResetting(false);
@@ -109,80 +118,78 @@ export function GeneralSettings() {
 
 	return (
 		<>
-			<SettingsSection title="Conversations">
+			<LanguageSettings />
+			<SettingsSection title={t("conversations.section")}>
 				<SettingsRow
-					title="Agent for new conversations"
-					description={
-						agentError ??
-						"The agent a new conversation opens with. Without a previous conversation, the default agent is used."
-					}
+					title={t("conversations.agent.title")}
+					description={agentError ?? t("conversations.agent.description")}
 					descriptionTone={agentError ? "error" : "default"}
 					control={
 						<SettingsSelect<NewConversationAgent>
-							aria-label="Agent for new conversations"
+							aria-label={t("conversations.agent.title")}
 							value={user?.newConversationAgent ?? "default"}
 							disabled={user === null}
 							onChange={(value) => {
 								setAgentError(null);
 								setNewConversationAgent(value).catch((caught: unknown) => {
 									setAgentError(
-										getApiErrorMessage(caught, "Could not save this choice."),
+										getApiErrorMessage(caught, t("saveChoiceError")),
 									);
 								});
 							}}
 							options={[
-								{ value: "default", label: "Default agent" },
-								{ value: "last_used", label: "Last used agent" },
+								{ value: "default", label: t("conversations.agent.default") },
+								{ value: "last_used", label: t("conversations.agent.lastUsed") },
 							]}
 						/>
 					}
 				/>
 				<SettingsRow
-					title="Send shortcut"
-					description="Choose the keys that send a message in this browser. Shift+Enter always adds a new line."
+					title={t("conversations.sendShortcut.title")}
+					description={t("conversations.sendShortcut.description")}
 					control={
 						<SettingsSelect<SendShortcut>
-							aria-label="Send shortcut"
+							aria-label={t("conversations.sendShortcut.title")}
 							value={sendShortcut}
 							onChange={setSendShortcut}
 							options={[
-								{ value: "enter", label: "Enter to send" },
-								{ value: "mod-enter", label: `${mod}Enter to send` },
+								{ value: "enter", label: t("conversations.sendShortcut.enter") },
+								{
+									value: "mod-enter",
+									label: t("conversations.sendShortcut.modEnter", { mod }),
+								},
 							]}
 						/>
 					}
 				/>
 				<SettingsRow
-					title="Expand agent steps"
-					description="Open the reasoning and tool steps of every answer by default in this browser. Steps stay visible while the agent works."
+					title={t("conversations.expandSteps.title")}
+					description={t("conversations.expandSteps.description")}
 					control={
 						<Switch
 							checked={agentStepsExpanded}
 							onCheckedChange={setAgentStepsExpanded}
-							aria-label="Expand agent steps"
+							aria-label={t("conversations.expandSteps.title")}
 						/>
 					}
 				/>
 				<SettingsRow
-					title="Confirm before opening external links"
-					description={`Regular clicks on links in answers show a safety confirmation. ${mod}click opens them directly in a new tab.`}
+					title={t("conversations.externalLinks.title")}
+					description={t("conversations.externalLinks.description", { mod })}
 					control={
 						<Switch
 							checked={confirmExternalLinks}
 							onCheckedChange={setConfirmExternalLinks}
-							aria-label="Confirm before opening external links"
+							aria-label={t("conversations.externalLinks.title")}
 						/>
 					}
 				/>
 			</SettingsSection>
 
-			<SettingsSection title="Onboarding">
+			<SettingsSection title={t("onboarding.section")}>
 				<SettingsRow
-					title="Preferences tour"
-					description={
-						error ??
-						"Walk through the preference choices again. Your current choices stay unchanged."
-					}
+					title={t("onboarding.title")}
+					description={error ?? t("onboarding.description")}
 					descriptionTone={error ? "error" : "default"}
 					control={
 						<button
@@ -198,12 +205,60 @@ export function GeneralSettings() {
 							) : (
 								<RotateCcw />
 							)}
-							{resetting ? "Opening…" : "View again"}
+							{resetting ? t("onboarding.opening") : t("onboarding.viewAgain")}
 						</button>
 					}
 				/>
 			</SettingsSection>
 		</>
+	);
+}
+
+function LanguageSettings() {
+	const t = useTranslations("settings.language");
+	const locale = useLocale();
+	const user = useUserStore((state) => state.user);
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	const change = async (language: Locale) => {
+		if (language === locale) return;
+		setSaving(true);
+		setError(null);
+		try {
+			await usersApi.setLanguage(language);
+			writeLocaleCookie(language);
+			// Every message, including those already held by stores, is
+			// re-read in the new language.
+			window.location.reload();
+		} catch (caught) {
+			setError(getApiErrorMessage(caught, t("error")));
+			setSaving(false);
+		}
+	};
+
+	return (
+		<SettingsSection title={t("section")}>
+			<SettingsRow
+				title={t("title")}
+				description={error ?? t("description")}
+				descriptionTone={error ? "error" : "default"}
+				control={
+					<SettingsSelect<Locale>
+						aria-label={t("title")}
+						value={locale}
+						disabled={user === null || saving}
+						onChange={(value) => {
+							void change(value);
+						}}
+						options={locales.map((value) => ({
+							value,
+							label: localeNames[value],
+						}))}
+					/>
+				}
+			/>
+		</SettingsSection>
 	);
 }
 
@@ -215,6 +270,7 @@ export function AppearanceSettings({
 	/** Shown to admins: opens the workspace branding settings. */
 	onOpenBranding?: () => void;
 }) {
+	const t = useTranslations("settings.appearance");
 	const { theme, setTheme } = useTheme();
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const value: ThemeChoice =
@@ -222,36 +278,36 @@ export function AppearanceSettings({
 
 	return (
 		<>
-			<SettingsSection title="Colors">
+			<SettingsSection title={t("colors")}>
 				<SettingsRow
-					title="Theme"
-					description="Light or dark colors. System follows the setting of your device."
+					title={t("theme.title")}
+					description={t("theme.description")}
 					control={
 						<SettingsSegmented<ThemeChoice>
-							aria-label="Theme"
+							aria-label={t("theme.title")}
 							value={value}
 							onChange={setTheme}
 							options={[
-								{ value: "light", label: "Light", icon: <Sun /> },
-								{ value: "system", label: "System", icon: <Monitor /> },
-								{ value: "dark", label: "Dark", icon: <Moon /> },
+								{ value: "light", label: t("theme.light"), icon: <Sun /> },
+								{ value: "system", label: t("theme.system"), icon: <Monitor /> },
+								{ value: "dark", label: t("theme.dark"), icon: <Moon /> },
 							]}
 						/>
 					}
 				/>
 			</SettingsSection>
 			{onOpenBranding && (
-				<SettingsSection title="Workspace">
+				<SettingsSection title={t("workspace")}>
 					<SettingsRow
-						title="Branding"
-						description={`The name and logo every member sees, currently ${appName}.`}
+						title={t("branding.title")}
+						description={t("branding.description", { appName })}
 						control={
 							<button
 								type="button"
 								onClick={onOpenBranding}
 								className={settingsButtonClass}
 							>
-								Edit branding
+								{t("branding.edit")}
 							</button>
 						}
 					/>
@@ -262,6 +318,7 @@ export function AppearanceSettings({
 }
 
 export function NotificationSettings() {
+	const t = useTranslations("settings.notifications");
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const responseSoundEnabled = useResponseSoundEnabled();
 	const webPushState = useWebPushStore((state) => state.state);
@@ -271,16 +328,13 @@ export function NotificationSettings() {
 	const accountNotifications = useAccountNotifications();
 	const desktopShell = useDesktopShell();
 	const webPushDescription = {
-		loading: "Checking notification status…",
-		unsupported: "This browser does not support Web Push notifications.",
-		"not-configured":
-			"Browser notifications are not configured on this deployment.",
-		denied:
-			"Permission is blocked. Allow notifications in your browser site settings, then try again.",
-		disabled:
-			"Get a system notification when a response is ready, even when this tab is in the background.",
-		enabled: "System notifications are enabled on this browser.",
-		error: webPushError ?? "Could not check notification status.",
+		loading: t("webPush.loading"),
+		unsupported: t("webPush.unsupported"),
+		"not-configured": t("webPush.notConfigured"),
+		denied: t("webPush.denied"),
+		disabled: t("webPush.disabled"),
+		enabled: t("webPush.enabled"),
+		error: webPushError ?? t("webPush.error"),
 	}[webPushState];
 	const webPushCanToggle = !["loading", "unsupported", "not-configured"].includes(
 		webPushState,
@@ -289,16 +343,16 @@ export function NotificationSettings() {
 	return (
 		<>
 			<SettingsSection
-				title="What you are notified about"
+				title={t("about.title")}
 				description={
 					desktopShell
-						? `Choose when ${appName} notifies you while you are in another app.`
-						: `Choose when ${appName} reaches you outside the active tab.`
+						? t("about.descriptionDesktop", { appName })
+						: t("about.descriptionWeb", { appName })
 				}
 			>
 					<SettingsRow
-						title="Notify new conversations by default"
-						description="Each conversation starts with this setting, then has its own switch in the conversation header. Conversations already started keep theirs."
+						title={t("newConversations.title")}
+						description={t("newConversations.description")}
 						control={
 							<Switch
 								checked={accountNotifications.enabled}
@@ -306,23 +360,23 @@ export function NotificationSettings() {
 								onCheckedChange={(checked) => {
 									void accountNotifications.setEnabled(checked);
 								}}
-								aria-label="Notify new conversations by default"
+								aria-label={t("newConversations.title")}
 							/>
 						}
 					/>
 			</SettingsSection>
 			{/* Electron has no push service: the app shows them itself. */}
 			{desktopShell ? (
-				<SettingsSection title="This app">
+				<SettingsSection title={t("thisApp")}>
 					<SettingsRow
-						title="System notifications"
-						description={`${appName} shows them while the app is open, even in the background. If none appear, allow notifications for ${appName} in your system settings.`}
+						title={t("system")}
+						description={t("desktopDescription", { appName })}
 					/>
 				</SettingsSection>
 			) : (
-				<SettingsSection title="This browser">
+				<SettingsSection title={t("thisBrowser")}>
 					<SettingsRow
-						title="System notifications"
+						title={t("system")}
 						description={webPushDescription}
 						descriptionTone={
 							webPushState === "error" || webPushState === "denied"
@@ -340,21 +394,21 @@ export function NotificationSettings() {
 										void disableWebPush();
 									}
 								}}
-								aria-label="System notifications"
+								aria-label={t("system")}
 							/>
 						}
 					/>
 				</SettingsSection>
 			)}
-			<SettingsSection title="Sounds">
+			<SettingsSection title={t("sounds.section")}>
 				<SettingsRow
-					title="Play a sound when a response is ready"
-					description="A short sound when an agent finishes answering. Saved on this browser."
+					title={t("sounds.title")}
+					description={t("sounds.description")}
 					control={
 						<Switch
 							checked={responseSoundEnabled}
 							onCheckedChange={setResponseSoundEnabled}
-							aria-label="Play a sound when a response is ready"
+							aria-label={t("sounds.title")}
 						/>
 					}
 				/>
@@ -364,6 +418,7 @@ export function NotificationSettings() {
 }
 
 export function ComputerSettings() {
+	const t = useTranslations("settings.computer");
 	const user = useUserStore((state) => state.user);
 	const setAutoApprove = useUserStore(
 		(state) => state.setAutoApproveComputerTools,
@@ -377,7 +432,7 @@ export function ComputerSettings() {
 		try {
 			await setAutoApprove(checked);
 		} catch (caught) {
-			setError(getApiErrorMessage(caught, "Could not save this choice."));
+			setError(getApiErrorMessage(caught, t("saveChoiceError")));
 		} finally {
 			setSaving(false);
 		}
@@ -386,12 +441,14 @@ export function ComputerSettings() {
 	return (
 		<>
 			{!isDesktop && <ConnectedComputers />}
-			<SettingsSection title="Approvals">
+			<SettingsSection title={t("approvals.section")}>
 				<SettingsRow
-					title="Allow all Computer actions"
+					title={t("approvals.title")}
 					description={
 						error ??
-						`Agents run shell commands and change files on ${isDesktop ? "this computer" : "your computers"} without asking first. Reading files and folders never asks.`
+						(isDesktop
+							? t("approvals.descriptionDesktop")
+							: t("approvals.descriptionWeb"))
 					}
 					descriptionTone={error ? "error" : "default"}
 					control={
@@ -401,7 +458,7 @@ export function ComputerSettings() {
 							onCheckedChange={(checked) => {
 								void toggle(checked);
 							}}
-							aria-label="Allow all Computer actions"
+							aria-label={t("approvals.title")}
 						/>
 					}
 				/>
@@ -418,6 +475,9 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 function ConnectedComputers() {
+	const t = useTranslations("settings.computer.computers");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const computers = useComputersStore((state) => state.computers);
 	const initialized = useComputersStore((state) => state.isInitialized);
 	const refreshComputers = useComputersStore((state) => state.refreshComputers);
@@ -430,7 +490,12 @@ function ConnectedComputers() {
 
 	useEffect(() => {
 		refreshComputers().catch((caught: unknown) => {
-			setError(getApiErrorMessage(caught, "Could not load your computers."));
+			setError(
+				getApiErrorMessage(
+					caught,
+					getTranslator("settings.computer.computers")("loadError"),
+				),
+			);
 		});
 	}, [refreshComputers]);
 
@@ -440,7 +505,7 @@ function ConnectedComputers() {
 		try {
 			await removeComputer(computerId);
 		} catch (caught) {
-			setError(getApiErrorMessage(caught, "Could not remove this computer."));
+			setError(getApiErrorMessage(caught, t("removeError")));
 		} finally {
 			setRemoving(null);
 		}
@@ -451,22 +516,18 @@ function ConnectedComputers() {
 	return (
 		<>
 			<SettingsSection
-				title="Computers"
-				description={
-					turnedOff
-						? "An admin turned connected computers off in this workspace, so its agents cannot use them."
-						: "Open this server in the Harnesst desktop app and your agents can run commands and work with files on that computer, while the app is open."
-				}
+				title={t("section")}
+				description={turnedOff ? t("turnedOff") : t("description")}
 			>
 				{!initialized ? (
 					<SettingsRow
-						title="Loading your computers…"
+						title={t("loading")}
 						control={<Loader2 className="size-4 animate-spin text-meta" />}
 					/>
 				) : computers.length === 0 ? (
 					<SettingsRow
-						title="No computer connected yet"
-						description="Install the Harnesst desktop app, choose Connect to a server and enter this server's address."
+						title={t("emptyTitle")}
+						description={t("emptyDescription")}
 						control={
 							<a
 								href={`${GITHUB_URL}/releases/latest`}
@@ -474,7 +535,7 @@ function ConnectedComputers() {
 								rel="noreferrer"
 								className={settingsButtonClass}
 							>
-								Get the app
+								{t("getApp")}
 							</a>
 						}
 					/>
@@ -482,10 +543,15 @@ function ConnectedComputers() {
 					computers.map((computer) => {
 						const platform = PLATFORM_LABELS[computer.platform] ?? computer.platform;
 						const presence = computer.online
-							? "Online"
+							? t("online")
 							: computer.lastSeenAt
-								? `Last seen ${new Date(computer.lastSeenAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`
-								: "Offline";
+								? t("lastSeen", {
+										date: new Date(computer.lastSeenAt).toLocaleString(locale, {
+											dateStyle: "medium",
+											timeStyle: "short",
+										}),
+									})
+								: t("offline");
 						return (
 							<SettingsRow
 								key={computer.id}
@@ -501,7 +567,7 @@ function ConnectedComputers() {
 										}}
 									>
 										{removing === computer.id && <Loader2 className="animate-spin" />}
-										Remove
+										{tc("remove")}
 									</button>
 								}
 							/>
@@ -516,7 +582,7 @@ function ConnectedComputers() {
 					<SudoPasswordSettings
 						key={computer.id}
 						api={computerSudoApi(computer.id)}
-						title={`Administrator access on ${computer.name}`}
+						title={t("sudoTitle", { name: computer.name })}
 						computerLabel={computer.name}
 						initialStatus={computer.sudo}
 					/>
@@ -527,16 +593,18 @@ function ConnectedComputers() {
 
 function SudoPasswordSettings({
 	api,
-	title = "Administrator access",
-	computerLabel = "this computer",
+	title,
+	computerLabel,
 	initialStatus = null,
 }: {
 	api: SudoApi;
 	title?: string;
-	/** Where the password is kept, as read in a sentence. */
+	/** Name of the computer the password is kept on; this computer when omitted. */
 	computerLabel?: string;
 	initialStatus?: SudoStatus | null;
 }) {
+	const t = useTranslations("settings.computer.sudo");
+	const tc = useTranslations("common");
 	const [status, setStatus] = useState<SudoStatus | null>(initialStatus);
 	const [editing, setEditing] = useState(false);
 	const [password, setPassword] = useState("");
@@ -552,7 +620,12 @@ function SudoPasswordSettings({
 			.getStatus()
 			.then(setStatus)
 			.catch((caught: unknown) => {
-				setError(getApiErrorMessage(caught, "Could not load this setting."));
+				setError(
+					getApiErrorMessage(
+						caught,
+						getTranslator("settings.computer.sudo")("loadError"),
+					),
+				);
 			});
 	}, [api, initialStatus]);
 
@@ -563,7 +636,7 @@ function SudoPasswordSettings({
 			setStatus(await api.setAutoApprove(checked));
 		} catch (caught) {
 			setAutoApproveError(
-				getApiErrorMessage(caught, "Could not save this choice."),
+				getApiErrorMessage(caught, t("saveChoiceError")),
 			);
 		} finally {
 			setBusy(false);
@@ -578,7 +651,7 @@ function SudoPasswordSettings({
 			setEditing(false);
 			setPassword("");
 		} catch (caught) {
-			setError(getApiErrorMessage(caught, "Could not save the password."));
+			setError(getApiErrorMessage(caught, t("saveError")));
 		} finally {
 			setBusy(false);
 		}
@@ -586,15 +659,19 @@ function SudoPasswordSettings({
 
 	const unsupported = status !== null && !status.supported;
 	const description = unsupported
-		? "Not available on this system. Windows asks for administrator approval in its own dialog."
+		? t("unsupported")
 		: status?.saved
-			? `Saved, so approving a sudo command no longer asks for it. It is stored encrypted on ${computerLabel} and hidden from command output.`
-			: `Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on ${computerLabel}.`;
+			? computerLabel
+				? t("savedOn", { computer: computerLabel })
+				: t("savedHere")
+			: computerLabel
+				? t("notSavedOn", { computer: computerLabel })
+				: t("notSavedHere");
 
 	return (
-		<SettingsSection title={title}>
+		<SettingsSection title={title ?? t("title")}>
 			<SettingsRow
-				title="Session password for sudo"
+				title={t("password")}
 				htmlFor={editing ? "sudo-password" : undefined}
 				description={error ?? description}
 				descriptionTone={error ? "error" : "default"}
@@ -610,7 +687,7 @@ function SudoPasswordSettings({
 								setError(null);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</button>
 					) : status.saved ? (
 						<>
@@ -621,7 +698,7 @@ function SudoPasswordSettings({
 									setEditing(true);
 								}}
 							>
-								Change
+								{tc("change")}
 							</button>
 							<button
 								type="button"
@@ -631,7 +708,7 @@ function SudoPasswordSettings({
 									void run(() => api.forgetPassword());
 								}}
 							>
-								Remove
+								{tc("remove")}
 							</button>
 						</>
 					) : (
@@ -642,7 +719,7 @@ function SudoPasswordSettings({
 								setEditing(true);
 							}}
 						>
-							Add password
+							{t("addPassword")}
 						</button>
 					)
 				}
@@ -665,7 +742,7 @@ function SudoPasswordSettings({
 							onChange={(event) => {
 								setPassword(event.target.value);
 							}}
-							placeholder="Session password of the computer"
+							placeholder={t("placeholder")}
 							className={`sm:max-w-[320px] ${settingsInputClass}`}
 						/>
 						<button
@@ -674,19 +751,19 @@ function SudoPasswordSettings({
 							disabled={busy || password.length === 0}
 						>
 							{busy && <Loader2 className="animate-spin" />}
-							{busy ? "Checking…" : "Save"}
+							{busy ? t("checking") : tc("save")}
 						</button>
 					</form>
 				)}
 			</SettingsRow>
 			{status !== null && !unsupported && (
 				<SettingsRow
-					title="Use sudo without asking"
+					title={t("autoApprove.title")}
 					description={
 						autoApproveError ??
 						(status.saved
-							? "Commands run as administrator with the saved password, without asking you to approve them."
-							: "Save the session password first. Until then, each sudo command asks you to approve it.")
+							? t("autoApprove.descriptionSaved")
+							: t("autoApprove.descriptionNotSaved"))
 					}
 					descriptionTone={autoApproveError ? "error" : "default"}
 					control={
@@ -696,7 +773,7 @@ function SudoPasswordSettings({
 							onCheckedChange={(checked) => {
 								void toggleAutoApprove(checked);
 							}}
-							aria-label="Use sudo without asking"
+							aria-label={t("autoApprove.title")}
 						/>
 					}
 				/>
@@ -719,13 +796,18 @@ export function KeyboardSettings() {
 	const isMac = useIsMac();
 	const sendShortcut = useSendShortcut();
 	const mod = isMac ? "⌘" : "Ctrl";
-	const destinations = ["Conversations", ...navItems.map((item) => item.title)];
+	const tNav = useTranslations("layout.nav");
+	const t = useTranslations("settings.keyboard");
+	const destinations = [
+		tNav("conversations"),
+		...navItems.map((item) => tNav(item.titleKey)),
+	];
 
 	return (
 		<>
 			<SettingsSection
-				title="Go to"
-				description={`Hold ${mod} for a moment to see these numbers on the left rail.`}
+				title={t("goTo.title")}
+				description={t("goTo.description", { mod })}
 			>
 				{destinations.slice(0, 9).map((title, index) => (
 					<SettingsRow
@@ -735,32 +817,32 @@ export function KeyboardSettings() {
 					/>
 				))}
 			</SettingsSection>
-			<SettingsSection title="Window">
+			<SettingsSection title={t("window.section")}>
 				<SettingsRow
-					title="Show or hide the sidebar"
+					title={t("window.toggleSidebar")}
 					control={<Keys keys={[mod, "B"]} />}
 				/>
 			</SettingsSection>
-			<SettingsSection title="Composer">
+			<SettingsSection title={t("composer.section")}>
 				<SettingsRow
-					title="Send the message"
-					description="Change it in General."
+					title={t("composer.send")}
+					description={t("composer.sendDescription")}
 					control={
 						<Keys keys={sendShortcut === "mod-enter" ? [mod, "Enter"] : ["Enter"]} />
 					}
 				/>
 				<SettingsRow
-					title="Add a new line"
+					title={t("composer.newLine")}
 					control={<Keys keys={["Shift", "Enter"]} />}
 				/>
 			</SettingsSection>
-			<SettingsSection title="Lists and editors">
+			<SettingsSection title={t("lists.section")}>
 				<SettingsRow
-					title="Search the current list"
+					title={t("lists.search")}
 					control={<Keys keys={[mod, "K"]} />}
 				/>
 				<SettingsRow
-					title="Save a project file"
+					title={t("lists.saveFile")}
 					control={<Keys keys={[mod, "S"]} />}
 				/>
 			</SettingsSection>
@@ -769,6 +851,7 @@ export function KeyboardSettings() {
 }
 
 export function AboutSettings() {
+	const t = useTranslations("settings.about");
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const [backendVersion, setBackendVersion] = useState<string | null>();
 
@@ -788,10 +871,10 @@ export function AboutSettings() {
 
 	return (
 		<>
-			<SettingsSection title={`${appName} versions`}>
+			<SettingsSection title={t("versions", { appName })}>
 				<SettingsRow
-					title="Web app"
-					description="The interface you are using now."
+					title={t("webApp.title")}
+					description={t("webApp.description")}
 					control={
 						<span className="font-mono text-[12px] text-subtle dark:text-panel-body">
 							v{packageJson.version}
@@ -799,23 +882,23 @@ export function AboutSettings() {
 					}
 				/>
 				<SettingsRow
-					title="Server"
-					description="The backend this app is connected to."
+					title={t("server.title")}
+					description={t("server.description")}
 					control={
 						<span className="font-mono text-[12px] text-subtle dark:text-panel-body">
 							{backendVersion === undefined
 								? "…"
 								: backendVersion === null
-									? "Unavailable"
+									? t("server.unavailable")
 									: `v${backendVersion}`}
 						</span>
 					}
 				/>
 			</SettingsSection>
-			<SettingsSection title="Open source">
+			<SettingsSection title={t("openSource.section")}>
 				<SettingsRow
-					title="Source code"
-					description="Harnesst is an open-source web client for MCP-powered AI assistants."
+					title={t("openSource.sourceCode")}
+					description={t("openSource.description")}
 					control={
 						<a
 							href={GITHUB_URL}
@@ -830,7 +913,7 @@ export function AboutSettings() {
 					}
 				/>
 				<SettingsRow
-					title="License"
+					title={t("openSource.license")}
 					control={
 						<span className="text-[12.5px] text-subtle dark:text-panel-body">
 							AGPL-3.0-or-later

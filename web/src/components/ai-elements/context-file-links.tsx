@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FileText, ListChecks, Sheet } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	createContext,
 	useContext,
@@ -227,6 +228,7 @@ export function InternalMessageLink({
 	className,
 	href,
 }: ComponentProps<"a"> & ExtraProps & { href: string }) {
+	const t = useTranslations("aiElements.contextFileLinks");
 	const links = useContext(ContextFileLinksContext);
 	const openContextFile = useContextFilePanel();
 	const file = linkedFile(href, links);
@@ -248,7 +250,7 @@ export function InternalMessageLink({
 	return (
 		<Link
 			href={href}
-			title={`Open ${file.path}`}
+			title={t("open", { path: file.path })}
 			onClick={(event) => {
 				// Cmd, Ctrl, Shift or a middle click still open the project.
 				if (

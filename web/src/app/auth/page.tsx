@@ -3,6 +3,7 @@
 import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import * as authApi from "@/lib/api/resources/auth";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import type { AuthProviders } from "@/types/auth";
@@ -44,6 +45,7 @@ function RememberMeField({
 	checked: boolean;
 	onCheckedChange: (checked: boolean) => void;
 }) {
+	const t = useTranslations("auth.signIn");
 	return (
 		<label className="flex cursor-pointer items-start gap-2.5">
 			<input
@@ -55,7 +57,7 @@ function RememberMeField({
 				className="mt-0.5 size-4 shrink-0 cursor-pointer accent-brand"
 			/>
 			<span className="text-[12.5px] leading-5 text-meta">
-				Remember me on this device
+				{t("rememberMe")}
 			</span>
 		</label>
 	);
@@ -82,6 +84,8 @@ function safeNext(value: string | null): string | null {
 }
 
 function AuthPageContent() {
+	const t = useTranslations("auth.signIn");
+	const tf = useTranslations("auth.fields");
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const returnTo = oauthReturnTo(searchParams.get("returnTo"));
@@ -90,7 +94,7 @@ function AuthPageContent() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(() =>
 		searchParams.get("error") === "no_invite"
-			? "No invite found for your Google account. Please ask your workspace admin for an invite."
+			? t("noInvite")
 			: null,
 	);
 	const [providers, setProviders] = useState<AuthProviders | null>(null);
@@ -136,7 +140,7 @@ function AuthPageContent() {
 			}
 			router.push(destination);
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, t("genericError")));
 		} finally {
 			setIsLoading(false);
 		}
@@ -167,7 +171,7 @@ function AuthPageContent() {
 			// A 429 means this verification step is spent: further codes would
 			// be refused even when valid, so the password step has to run again.
 			if (toApiError(err).status === 429) returnToPasswordStep();
-			setError(getApiErrorMessage(err, "Invalid authentication code"));
+			setError(getApiErrorMessage(err, t("invalidCode")));
 		} finally {
 			setIsLoading(false);
 		}
@@ -189,21 +193,20 @@ function AuthPageContent() {
 		<AuthShell
 			title={
 				twoFactorRequired
-					? "Verify your identity"
-					: "Sign in to your workspace"
+					? t("verifyTitle")
+					: t("title")
 			}
 			description={
 				twoFactorRequired
-					? "Enter a code from your authenticator app or use a backup code."
-					: "Your agents kept working while you were away."
+					? t("verifyDescription")
+					: t("description")
 			}
 			footer={
-				<>
-					No account?{" "}
-					<span className="font-semibold text-foreground">
-						Ask your admin for an invite
-					</span>
-				</>
+				t.rich("footer", {
+					strong: (chunks) => (
+						<span className="font-semibold text-foreground">{chunks}</span>
+					),
+				})
 			}
 		>
 			<AuthErrorAlert error={error} />
@@ -217,7 +220,7 @@ function AuthPageContent() {
 				>
 					<AuthField
 						id="two-factor-code"
-						label="Authentication or backup code"
+						label={t("codeLabel")}
 						type="text"
 						placeholder="000000"
 						value={twoFactorCode}
@@ -227,14 +230,14 @@ function AuthPageContent() {
 						required
 					/>
 					<AuthSubmitButton disabled={isLoading}>
-						{isLoading ? "Verifying…" : "Verify"}
+						{isLoading ? t("verifying") : t("verify")}
 					</AuthSubmitButton>
 					<button
 						type="button"
 						onClick={returnToPasswordStep}
 						className="cursor-pointer text-[12.5px] font-semibold text-meta hover:text-foreground"
 					>
-						Back to sign in
+						{t("backToSignIn")}
 					</button>
 				</form>
 			) : providers?.password && (
@@ -246,9 +249,9 @@ function AuthPageContent() {
 				>
 					<AuthField
 						id="email"
-						label="Email"
+						label={tf("email")}
 						type="email"
-						placeholder="you@example.com"
+						placeholder={tf("emailPlaceholder")}
 						value={email}
 						onChange={(e) => {
 							setEmail(e.target.value);
@@ -258,7 +261,7 @@ function AuthPageContent() {
 
 					<AuthField
 						id="password"
-						label="Password"
+						label={tf("password")}
 						type="password"
 						placeholder="••••••••••••"
 						value={password}
@@ -274,7 +277,7 @@ function AuthPageContent() {
 								href="/forgot-password"
 								className="whitespace-nowrap text-[12.5px] font-semibold text-brand hover:text-foreground"
 							>
-								Forgot your password?
+								{t("forgotPassword")}
 							</Link>
 						</div>
 					)}
@@ -285,7 +288,7 @@ function AuthPageContent() {
 					/>
 
 					<AuthSubmitButton disabled={isLoading}>
-						{isLoading ? "Signing in…" : "Sign in"}
+						{isLoading ? t("signingIn") : t("signIn")}
 					</AuthSubmitButton>
 				</form>
 			)}
@@ -293,7 +296,7 @@ function AuthPageContent() {
 			{!twoFactorRequired && providers?.password && providers.google && (
 				<div className="my-1 flex items-center gap-3">
 					<span className="h-px flex-1 bg-rail" />
-					<span className="text-[10.5px] text-meta">or</span>
+					<span className="text-[10.5px] text-meta">{t("or")}</span>
 					<span className="h-px flex-1 bg-rail" />
 				</div>
 			)}
@@ -312,7 +315,7 @@ function AuthPageContent() {
 					className="flex cursor-pointer items-center justify-center gap-2.5 rounded-md border border-input bg-canvas p-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-border-hover dark:bg-card dark:text-lin"
 				>
 					<GoogleIcon />
-					Continue with Google
+					{t("continueWithGoogle")}
 				</button>
 			)}
 		</AuthShell>

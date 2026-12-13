@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {管理员} editor {编辑者} member {成员} other {{role}}}",
+		"owner": "所有者"
+	},
+	"roleFilters": {
+		"all": "全部",
+		"admin": "管理员",
+		"editor": "编辑者",
+		"member": "成员"
+	},
+	"deleteTeam": {
+		"title": "删除“{name}”？",
+		"descriptionWithMembers": "{count, plural, other {# 名成员将被移出该团队}}，团队与智能体的关联也将被移除。",
+		"description": "团队与智能体的关联将被移除。此操作无法撤销。",
+		"confirm": "删除团队"
+	},
+	"removeUser": {
+		"title": "移除 {name}？",
+		"titleFallback": "移除此用户？",
+		"description": "对方将无法再访问此工作区及其共享资源。",
+		"confirm": "移除用户",
+		"ariaLabel": "移除 {name}"
+	},
+	"disconnectMcp": {
+		"title": "断开 {name} 的 MCP 账户？",
+		"titleFallback": "断开此用户的 MCP 账户？",
+		"description": "将断开对方在此工作区所有 MCP 服务器上的个人账户，对方需要重新连接后才能使用。共享凭据和其他用户不受影响。",
+		"confirm": "断开账户",
+		"menuItem": "断开 MCP 账户",
+		"summaryTitle": "{name} 的 MCP 账户",
+		"summaryTitleFallback": "用户的 MCP 账户"
+	},
+	"supervise": {
+		"title": "以 {name} 的身份监管？",
+		"titleFallback": "以此用户的身份监管？",
+		"description": "你将在 {workspace} 中以此用户的权限进行操作。在你退出监管之前，橙色横幅会一直显示。",
+		"confirm": "开始监管",
+		"inWorkspace": "在 {workspace} 中监管",
+		"asUser": "以用户身份监管"
+	},
+	"noAccess": "无访问权限",
+	"permissions": {
+		"allowCreateWorkspaces": "允许 {name} 创建工作区",
+		"allowDeleteConversations": "允许 {name} 删除对话",
+		"allowed": "已允许"
+	},
+	"userFallback": "用户",
+	"userFallbackTitle": "用户",
+	"teams": {
+		"noTeam": "无团队",
+		"newTeam": "新建团队",
+		"empty": "还没有团队。创建一个团队来对成员分组。",
+		"noMatch": "没有与此搜索匹配的团队。",
+		"changeColorOf": "更改 {name} 的颜色",
+		"changeColor": "更改颜色",
+		"viewMembers": "查看成员",
+		"memberCount": "<mono>{count}</mono> {count, plural, other {名成员}}",
+		"agents": "智能体",
+		"deleteNamed": "删除 {name}",
+		"editNameAndColor": "编辑名称和颜色"
+	},
+	"lastPrompt": {
+		"justNow": "刚刚",
+		"never": "从未",
+		"running": "提示词正在运行"
+	},
+	"actionsFor": "{name} 的操作",
+	"unnamed": "未命名",
+	"you": "你",
+	"columns": {
+		"email": "邮箱",
+		"lastPrompt": "最近提示",
+		"thisMonth": "本月",
+		"workspaces": "工作区",
+		"role": "角色",
+		"createWorkspaces": "创建工作区",
+		"deleteConversations": "删除对话",
+		"team": "团队"
+	},
+	"viewWorkspaces": "查看 {name} 的工作区",
+	"page": {
+		"title": "用户",
+		"introOwner": "监管整个实例中的用户，并查看他们的工作区访问权限。",
+		"intro": "管理谁在你的工作区中以及他们可以做什么。",
+		"searchTeams": "搜索团队…",
+		"searchUsers": "搜索用户…",
+		"inviteUser": "邀请用户"
+	},
+	"workspacesDialog": {
+		"title": "{name} 的工作区",
+		"count": "{count, plural, other {# 个工作区}}"
+	},
+	"forbidden": {
+		"title": "权限不足",
+		"message": "你无权执行此操作。"
+	},
+	"tabs": {
+		"users": "用户",
+		"teams": "团队"
+	},
+	"teamFilter": {
+		"active": "团队筛选：{name}",
+		"label": "按团队筛选",
+		"all": "所有团队",
+		"clear": "清除 {name} 筛选",
+		"clearFallback": "清除团队筛选"
+	},
+	"empty": {
+		"filtered": "没有符合筛选条件的用户。",
+		"instance": "此实例中没有用户。",
+		"workspace": "此工作区中没有成员。"
+	},
+	"itemLabel": "{count, plural, other {位用户}}",
+	"invites": {
+		"title": "待处理的邀请",
+		"invitedBy": "{time}由 {name} 邀请",
+		"roleInvite": "{role, select, admin {管理员邀请} editor {编辑者邀请} member {成员邀请} other {{role} 邀请}}",
+		"copied": "已复制！",
+		"copyLink": "复制链接",
+		"revoke": "撤销"
+	},
+	"teamDialog": {
+		"editTitle": "编辑团队",
+		"newTitle": "新建团队",
+		"description": "对成员分组，让他们共享一组智能体",
+		"namePlaceholder": "例如：市场部",
+		"color": "颜色",
+		"colorOption": "颜色 {color}",
+		"customColor": "自定义颜色",
+		"customTeamColor": "自定义团队颜色",
+		"hexColor": "十六进制颜色",
+		"create": "创建团队"
+	},
+	"inviteDialog": {
+		"title": "邀请成员",
+		"description": "邀请某人加入工作区，并可选择为其分配团队。",
+		"shareLink": "将此链接分享给 <strong>{email}</strong>，邀请对方加入工作区。",
+		"inviteLink": "邀请链接",
+		"copied": "已复制！",
+		"email": "邮箱",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "工作区",
+		"role": "角色",
+		"team": "团队<optional>（可选）</optional>",
+		"noTeam": "无团队",
+		"create": "创建邀请"
+	},
+	"teamAgents": {
+		"title": "{team} 的智能体",
+		"titleFallback": "此团队的智能体",
+		"description": "此团队的成员可以使用你选择的智能体。",
+		"toastAddedAndRemoved": "{team}：已添加 {added, plural, other {# 个智能体}}，已移除 {removed} 个。",
+		"toastAdded": "已向 {team} 添加 {count, plural, other {# 个智能体}}。",
+		"toastRemoved": "已从 {team} 移除 {count, plural, other {# 个智能体}}。",
+		"narrowed": "{count, plural, other {{names} 目前对整个工作区可见。添加后，只有 {team} 的成员才能看到。}}",
+		"orphaned": "{count, plural, other {{names} 没有其他团队。接下来应该让谁看到？}}",
+		"fallbacks": {
+			"personal": "个人",
+			"personalHint": "仅所有者",
+			"workspace": "工作区",
+			"workspaceHint": "所有成员"
+		}
+	}
+}

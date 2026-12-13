@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Language",
+		"title": "Interface language",
+		"description": "Menus, buttons and messages appear in this language on every device you sign in to.",
+		"error": "Could not save the language."
+	},
+	"tabs": {
+		"labels": {
+			"general": "General",
+			"appearance": "Appearance",
+			"notifications": "Notifications",
+			"keyboard": "Keyboard",
+			"computer": "Computer",
+			"profile": "Profile",
+			"security": "Security",
+			"connectedAccounts": "Connected accounts",
+			"memories": "Memories",
+			"threads": "Threads",
+			"tokens": "Access tokens",
+			"advanced": "Advanced",
+			"about": "About",
+			"models": "Models",
+			"sandboxes": "Sandboxes",
+			"authentication": "Authentication",
+			"messaging": "Messaging",
+			"observability": "Observability",
+			"branding": "Branding"
+		},
+		"shortLabels": {
+			"appearance": "Theme",
+			"notifications": "Alerts",
+			"keyboard": "Keys",
+			"connectedAccounts": "Accounts",
+			"tokens": "Tokens",
+			"authentication": "Sign-in",
+			"observability": "Tracing"
+		},
+		"groups": {
+			"account": "Account",
+			"app": "App",
+			"ai": "AI",
+			"access": "Access",
+			"integrations": "Integrations",
+			"workspace": "Workspace"
+		},
+		"keywords": {
+			"general": "send shortcut enter agent steps reasoning external links onboarding",
+			"appearance": "theme dark light system",
+			"notifications": "browser push sound response",
+			"keyboard": "shortcuts hotkeys",
+			"computer": "approval allow deny shell commands files system",
+			"profile": "name email photo avatar activity stats tokens streak",
+			"security": "password two-factor 2fa authenticator backup codes",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude subscription mcp oauth",
+			"memories": "memory",
+			"threads": "conversations archive",
+			"tokens": "api personal access token pat developer",
+			"advanced": "environment variables env step limit recursion timeout duration retention logs debug server",
+			"about": "version license github",
+			"models": "llm provider api key openai anthropic ollama default quick",
+			"sandboxes": "code execution daytona opensandbox",
+			"authentication": "google oauth 2fa two-factor",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse traces",
+			"branding": "name logo appearance badge"
+		}
+	},
+	"nav": {
+		"scope": "Settings scope",
+		"personal": "Personal",
+		"workspace": "Workspace",
+		"yourSettings": "Your settings",
+		"workspaceSettings": "Workspace settings",
+		"workspaceScope": "Applies to every member of this workspace.",
+		"personalScope": "Only affects your account and this browser.",
+		"search": "Search settings",
+		"clearSearch": "Clear search",
+		"noMatch": "No settings match."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Copy your new token now, you won't be able to see it again.",
+			"copyFailed": "Copying failed, select the token above and copy it manually.",
+			"copied": "Copied!"
+		},
+		"descriptions": {
+			"keyboard": "Shortcuts available everywhere in the app.",
+			"computerDesktop": "What agents can do on this computer through the built-in Computer server: shell commands and files.",
+			"computerWeb": "What agents can do on your own computers, connected through the Harnesst desktop app: shell commands and files.",
+			"memories": "Personal information your assistants can recall across conversations.",
+			"threads": "Find and manage the conversations you started in this workspace.",
+			"tokens": "Authenticate external services against the API: n8n, the invoke endpoint, scripts. Tokens act as you.",
+			"advanced": "Environment variables the local server starts with. Changes apply when it restarts.",
+			"models": "Choose which providers and models this workspace can use, and which one answers by default.",
+			"sandboxes": "Execution backends where agents run code.",
+			"authentication": "Sign-in methods and security requirements for this workspace.",
+			"messaging": "Let agents answer from Slack, Telegram and WhatsApp.",
+			"observability": "Send agent traces, costs and generations to Langfuse.",
+			"branding": "The name, logo and Android notification badge every member sees."
+		},
+		"notice": {
+			"addApiKey": "Add an {provider} API key below so conversations can be billed to the workspace.",
+			"connectSubscription": "Connect your {provider} subscription below so your conversations can be billed to your own plan.",
+			"backToConversation": "Back to the conversation",
+			"dismiss": "Dismiss"
+		},
+		"revoke": {
+			"title": "Revoke “{name}”?",
+			"description": "Any services using this token will immediately lose access.",
+			"confirm": "Revoke token",
+			"label": "Revoke {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Created",
+			"emptyTitle": "No personal access tokens yet.",
+			"emptyDescription": "Generate a token to authenticate external services.",
+			"adminOnly": "Personal access tokens are managed by workspace admins."
+		},
+		"trail": {
+			"workspace": "workspace",
+			"settings": "settings"
+		},
+		"forbidden": {
+			"title": "Insufficient privileges",
+			"message": "You are not allowed to perform this action."
+		},
+		"apiDocumentation": "API documentation",
+		"generateToken": "Generate token",
+		"tabBar": {
+			"workspace": "Settings sections",
+			"personal": "Profile sections"
+		}
+	},
+	"copyLink": {
+		"label": "Copy {command}"
+	},
+	"createToken": {
+		"title": "Generate a token",
+		"description": "The token acts as you. You'll see it once, store it in the service that needs it.",
+		"namePlaceholder": "e.g. n8n integration",
+		"submit": "Create token",
+		"error": "An error occurred"
+	},
+	"general": {
+		"saveChoiceError": "Could not save this choice.",
+		"conversations": {
+			"section": "Conversations",
+			"agent": {
+				"title": "Agent for new conversations",
+				"description": "The agent a new conversation opens with. Without a previous conversation, the default agent is used.",
+				"default": "Default agent",
+				"lastUsed": "Last used agent"
+			},
+			"sendShortcut": {
+				"title": "Send shortcut",
+				"description": "Choose the keys that send a message in this browser. Shift+Enter always adds a new line.",
+				"enter": "Enter to send",
+				"modEnter": "{mod}Enter to send"
+			},
+			"expandSteps": {
+				"title": "Expand agent steps",
+				"description": "Open the reasoning and tool steps of every answer by default in this browser. Steps stay visible while the agent works."
+			},
+			"externalLinks": {
+				"title": "Confirm before opening external links",
+				"description": "Regular clicks on links in answers show a safety confirmation. {mod}click opens them directly in a new tab."
+			}
+		},
+		"onboarding": {
+			"section": "Onboarding",
+			"title": "Preferences tour",
+			"description": "Walk through the preference choices again. Your current choices stay unchanged.",
+			"opening": "Opening…",
+			"viewAgain": "View again",
+			"resetError": "Could not reset the preferences onboarding."
+		}
+	},
+	"appearance": {
+		"colors": "Colors",
+		"theme": {
+			"title": "Theme",
+			"description": "Light or dark colors. System follows the setting of your device.",
+			"light": "Light",
+			"system": "System",
+			"dark": "Dark"
+		},
+		"workspace": "Workspace",
+		"branding": {
+			"title": "Branding",
+			"description": "The name and logo every member sees, currently {appName}.",
+			"edit": "Edit branding"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Checking notification status…",
+			"unsupported": "This browser does not support Web Push notifications.",
+			"notConfigured": "Browser notifications are not configured on this deployment.",
+			"denied": "Permission is blocked. Allow notifications in your browser site settings, then try again.",
+			"disabled": "Get a system notification when a response is ready, even when this tab is in the background.",
+			"enabled": "System notifications are enabled on this browser.",
+			"error": "Could not check notification status."
+		},
+		"about": {
+			"title": "What you are notified about",
+			"descriptionDesktop": "Choose when {appName} notifies you while you are in another app.",
+			"descriptionWeb": "Choose when {appName} reaches you outside the active tab."
+		},
+		"newConversations": {
+			"title": "Notify new conversations by default",
+			"description": "Each conversation starts with this setting, then has its own switch in the conversation header. Conversations already started keep theirs."
+		},
+		"thisApp": "This app",
+		"thisBrowser": "This browser",
+		"system": "System notifications",
+		"desktopDescription": "{appName} shows them while the app is open, even in the background. If none appear, allow notifications for {appName} in your system settings.",
+		"sounds": {
+			"section": "Sounds",
+			"title": "Play a sound when a response is ready",
+			"description": "A short sound when an agent finishes answering. Saved on this browser."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Could not save this choice.",
+		"approvals": {
+			"section": "Approvals",
+			"title": "Allow all Computer actions",
+			"descriptionDesktop": "Agents run shell commands and change files on this computer without asking first. Reading files and folders never asks.",
+			"descriptionWeb": "Agents run shell commands and change files on your computers without asking first. Reading files and folders never asks."
+		},
+		"computers": {
+			"section": "Computers",
+			"description": "Open this server in the Harnesst desktop app and your agents can run commands and work with files on that computer, while the app is open.",
+			"turnedOff": "An admin turned connected computers off in this workspace, so its agents cannot use them.",
+			"loading": "Loading your computers…",
+			"emptyTitle": "No computer connected yet",
+			"emptyDescription": "Install the Harnesst desktop app, choose Connect to a server and enter this server's address.",
+			"getApp": "Get the app",
+			"online": "Online",
+			"offline": "Offline",
+			"lastSeen": "Last seen {date}",
+			"sudoTitle": "Administrator access on {name}",
+			"loadError": "Could not load your computers.",
+			"removeError": "Could not remove this computer."
+		},
+		"sudo": {
+			"title": "Administrator access",
+			"password": "Session password for sudo",
+			"unsupported": "Not available on this system. Windows asks for administrator approval in its own dialog.",
+			"savedHere": "Saved, so approving a sudo command no longer asks for it. It is stored encrypted on this computer and hidden from command output.",
+			"savedOn": "Saved, so approving a sudo command no longer asks for it. It is stored encrypted on {computer} and hidden from command output.",
+			"notSavedHere": "Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on this computer.",
+			"notSavedOn": "Without it, each sudo command asks for the password when you approve it. Checked with sudo before it is saved, then stored encrypted on {computer}.",
+			"addPassword": "Add password",
+			"placeholder": "Session password of the computer",
+			"checking": "Checking…",
+			"loadError": "Could not load this setting.",
+			"saveChoiceError": "Could not save this choice.",
+			"saveError": "Could not save the password.",
+			"autoApprove": {
+				"title": "Use sudo without asking",
+				"descriptionSaved": "Commands run as administrator with the saved password, without asking you to approve them.",
+				"descriptionNotSaved": "Save the session password first. Until then, each sudo command asks you to approve it."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Go to",
+			"description": "Hold {mod} for a moment to see these numbers on the left rail."
+		},
+		"window": {
+			"section": "Window",
+			"toggleSidebar": "Show or hide the sidebar"
+		},
+		"composer": {
+			"section": "Composer",
+			"send": "Send the message",
+			"sendDescription": "Change it in General.",
+			"newLine": "Add a new line"
+		},
+		"lists": {
+			"section": "Lists and editors",
+			"search": "Search the current list",
+			"saveFile": "Save a project file"
+		}
+	},
+	"about": {
+		"versions": "{appName} versions",
+		"webApp": {
+			"title": "Web app",
+			"description": "The interface you are using now."
+		},
+		"server": {
+			"title": "Server",
+			"description": "The backend this app is connected to.",
+			"unavailable": "Unavailable"
+		},
+		"openSource": {
+			"section": "Open source",
+			"sourceCode": "Source code",
+			"description": "Harnesst is an open-source web client for MCP-powered AI assistants.",
+			"license": "License"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Update Harnesst to change these settings here.",
+		"saveError": "Harnesst could not save these settings.",
+		"restartError": "Harnesst could not restart the local server.",
+		"banner": {
+			"unsaved": "Unsaved changes",
+			"unsavedDescription": "Saved settings apply the next time the local server starts.",
+			"restartTitle": "Restart the local server to apply your changes",
+			"restartDescription": "Running conversations are interrupted. The app reopens on this page.",
+			"notSaved": "Not saved",
+			"discard": "Discard",
+			"restart": "Restart now",
+			"restarting": "Restarting…"
+		},
+		"sections": {
+			"agents": "Agents",
+			"runs": "Runs",
+			"triggers": "Triggers",
+			"diagnostics": "Diagnostics"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Step limit",
+				"description": "Steps an agent may take in one turn, about half of them tool calls. Past it, the agent stops and asks you to continue."
+			},
+			"maxDuration": {
+				"title": "Maximum run duration",
+				"description": "A run still going after this is stopped. 0 means no limit."
+			},
+			"runHistory": {
+				"title": "Run history",
+				"description": "How long finished runs are kept."
+			},
+			"checkInterval": {
+				"title": "Check interval",
+				"description": "How often scheduled triggers are checked: one may fire up to this late."
+			},
+			"logLevel": {
+				"title": "Server log level",
+				"description": "How much the local server writes to backend.log."
+			}
+		},
+		"units": {
+			"steps": "steps",
+			"seconds": "s",
+			"days": "days"
+		},
+		"defaultOption": "Default ({value})",
+		"errors": {
+			"oneOf": "One of {options}.",
+			"wholeNumber": "Enter a whole number.",
+			"atLeast": "At least {min}.",
+			"nameVariable": "Name the variable.",
+			"keyPattern": "Capital letters, digits and underscores only.",
+			"knownKey": "Set it in its section above.",
+			"duplicate": "Listed twice."
+		},
+		"other": {
+			"title": "Other variables",
+			"description": "Any other setting the server reads from its environment. Empty values are ignored.",
+			"add": "Add variable",
+			"empty": "No other variables.",
+			"namePlaceholder": "NAME",
+			"nameLabel": "Variable name",
+			"valuePlaceholder": "value",
+			"valueOf": "Value of {name}",
+			"valueOfVariable": "Value of the variable",
+			"remove": "Remove {name}",
+			"removeVariable": "Remove variable"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Not connected",
+		"connected": "Connected",
+		"connectedAs": "Connected as {email}",
+		"plan": "{plan} plan",
+		"connect": "Connect",
+		"starting": "Starting…",
+		"connecting": "Connecting…",
+		"disconnect": "Disconnect",
+		"disconnectChatgpt": {
+			"title": "Disconnect your ChatGPT subscription?",
+			"description": "Your conversations and triggers will use the workspace OpenAI API key again. OpenAI models become unavailable to you if the workspace has none."
+		},
+		"disconnectClaude": {
+			"title": "Disconnect your Claude subscription?",
+			"description": "Your conversations and triggers will use the workspace Anthropic API key again. Claude models become unavailable to you if the workspace has none."
+		},
+		"chatgptInstructions": "Open the OpenAI sign-in page, log in with your ChatGPT account and enter <code>{userCode}</code>. The code expires at {time}.",
+		"openSignIn": "Open sign-in page",
+		"waiting": "Waiting for approval",
+		"claudeInstructions": "Sign in with your Claude account. After you approve access, Anthropic shows a code. Paste it here. The sign-in expires at {time}.",
+		"openAnthropic": "Open Anthropic",
+		"pasteCode": "Paste the code",
+		"finish": "Finish connection",
+		"errors": {
+			"load": "Could not load your subscriptions.",
+			"codeExpired": "The sign-in code expired. Start again to get a new one.",
+			"chatgptFailed": "ChatGPT sign-in failed.",
+			"chatgptStart": "Could not start the ChatGPT sign-in.",
+			"claudeStart": "Could not start the Claude sign-in.",
+			"claudeFinish": "Could not finish the Claude sign-in.",
+			"disconnect": "Could not disconnect your subscription."
+		}
+	},
+	"overview": {
+		"noneYet": "None yet",
+		"heatmap": {
+			"day": "{tokens} tokens / {count, plural, one {{calls} model call} other {{calls} model calls}} on {date}",
+			"noActivity": "No activity on {date}",
+			"less": "Less",
+			"more": "More"
+		},
+		"stats": {
+			"tokens": "Tokens",
+			"overAYear": "Over a year",
+			"recordDay": "Record day",
+			"noActivity": "No activity",
+			"modelCalls": "Model calls",
+			"currentStreak": "Current streak",
+			"longestStreak": "Longest streak",
+			"days": "{count, plural, one {# day} other {# days}}",
+			"since": "Since {date}",
+			"startOne": "Start one today",
+			"range": "{start} to {end}"
+		},
+		"activity": {
+			"title": "Activity",
+			"description": "{count, plural, one {# active day} other {# active days}} over the last year, in tokens per day.",
+			"loadError": "Your activity could not be loaded."
+		},
+		"summary": {
+			"title": "Overview",
+			"topProvider": "Top provider",
+			"topModel": "Top model",
+			"mostActiveDay": "Most active day",
+			"spend": "Spend"
+		},
+		"agents": {
+			"title": "Most used agents",
+			"empty": "Chat with an agent to see it here."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Save your backup codes",
+			"description": "Each code works once. Store them somewhere safe before closing this panel.",
+			"copyAll": "Copy all",
+			"done": "I have saved these codes",
+			"fileTitle": "{appName} backup codes",
+			"fileNote": "Each code can be used once."
+		},
+		"identity": {
+			"title": "Personal details",
+			"description": "Your name and avatar are visible to other workspace members.",
+			"photo": "Profile photo",
+			"firstName": "First name",
+			"lastName": "Last name",
+			"email": "Email",
+			"save": "Save profile",
+			"updated": "Profile updated.",
+			"updateError": "Could not update your profile."
+		},
+		"header": {
+			"fallbackName": "Profile",
+			"edit": "Edit profile",
+			"roles": {
+				"admin": "Admin",
+				"editor": "Editor",
+				"member": "Member"
+			}
+		},
+		"messaging": {
+			"title": "Messaging identities",
+			"description": "See how messaging providers identify you when you message an agent.",
+			"notLinked": "Not linked",
+			"linkedAs": "Linked as {name}",
+			"slackLinked": "Linked in {count, plural, one {# Slack workspace} other {# Slack workspaces}}",
+			"telegramUser": "Telegram user",
+			"whatsAppUser": "WhatsApp user",
+			"link": "Link {provider}",
+			"open": "Open {provider}",
+			"unlink": "Unlink",
+			"generating": "Generating…",
+			"check": "Check connection",
+			"checking": "Checking…",
+			"slackInstructions": "Send <code>{command}</code> in a direct message to any Slack bot connected to this workspace. The code expires in 10 minutes and can only be used once.",
+			"telegramInstructions": "Send <code>{command}</code> in a private chat with the bot. The code expires in 10 minutes and can only be used once.",
+			"whatsAppInstructions": "Send <code>{command}</code> to the agent's WhatsApp number. The code expires in 10 minutes and can only be used once.",
+			"errors": {
+				"load": "Some connected accounts could not be loaded.",
+				"code": "Could not create a {provider} link code.",
+				"unlink": "Could not unlink {provider}."
+			}
+		},
+		"subscriptions": {
+			"title": "Model subscriptions",
+			"description": "Run models on your own ChatGPT or Claude plan instead of the workspace API key. Only your conversations and triggers use it.",
+			"turnedOff": "Subscriptions are turned off in this workspace. A connected plan stays linked to your account but is not used here."
+		},
+		"mcp": {
+			"title": "Tools",
+			"description": "Manage your personal connections to tools in this workspace.",
+			"rowTitle": "Personal MCP connections",
+			"rowDescription": "Disconnect your accounts without affecting other users or shared workspace credentials.",
+			"disconnectAll": "Disconnect all",
+			"disconnecting": "Disconnecting…",
+			"error": "Failed to disconnect your MCP accounts.",
+			"confirm": {
+				"title": "Disconnect all your MCP accounts?",
+				"description": "Only your personal OAuth accounts in this workspace will be disconnected. Other users, API keys, service accounts, and shared integrations will be preserved.",
+				"confirm": "Disconnect all my accounts"
+			}
+		},
+		"password": {
+			"title": "Password",
+			"description": "Use at least 8 characters. Google-only accounts can set a password here.",
+			"current": "Current password",
+			"currentPlaceholder": "Leave empty if you do not have one",
+			"new": "New password",
+			"confirm": "Confirm password",
+			"update": "Update password",
+			"updating": "Updating…",
+			"updated": "Password updated.",
+			"errors": {
+				"tooShort": "The new password must contain at least 8 characters.",
+				"mismatch": "The new passwords do not match.",
+				"update": "Could not update your password."
+			}
+		},
+		"twoFactor": {
+			"title": "Two-factor authentication",
+			"description": "Require a code from an authenticator app whenever you sign in.",
+			"qrAlt": "QR code for your authenticator app",
+			"scanTitle": "Scan this QR code",
+			"scanDescription": "Open your authenticator app, add an account, then enter the 6-digit code it shows.",
+			"manualKey": "Manual setup key",
+			"code": "Authentication code",
+			"verify": "Verify and enable",
+			"enabled": "Two-factor authentication is enabled",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> backup code} other {<number>#</number> backup codes}}",
+			"passwordPlaceholder": "If your account has one",
+			"totpOrBackup": "TOTP or backup code",
+			"regenerate": "Regenerate backup codes",
+			"required": "Required by your workspace",
+			"disable": "Disable 2FA",
+			"apps": "Use any TOTP-compatible app, such as 1Password, Google Authenticator, Authy, or Microsoft Authenticator.",
+			"setup": "Set up authenticator app",
+			"errors": {
+				"start": "Could not start two-factor setup.",
+				"invalidCode": "The authentication code is invalid.",
+				"disable": "Could not disable two-factor authentication.",
+				"regenerate": "Could not regenerate backup codes."
+			}
+		},
+		"sections": {
+			"security": "Manage your password and two-factor authentication.",
+			"connectedAccounts": "Manage messaging identities, model subscriptions and personal MCP connections.",
+			"connectedAccountsDesktop": "Manage model subscriptions and personal MCP connections."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "New memory",
+			"editTitle": "Edit memory",
+			"description": "A short, durable fact your assistants can reuse when relevant.",
+			"category": "Category",
+			"title": "Title",
+			"titlePlaceholder": "Home address",
+			"content": "Information",
+			"contentPlaceholder": "7 Galilee Street, Villeurbanne"
+		},
+		"autoCapture": {
+			"title": "Automatic capture",
+			"description": "Let conversations remember information about you. Content resembling passwords, authentication secrets or payment card numbers is rejected.",
+			"label": "Allow automatic memory capture"
+		},
+		"accountWide": "Memories are account-wide and can always be edited here.",
+		"count": "{count, plural, one {# memory} other {# memories}}",
+		"search": "Search your memories",
+		"searchPlaceholder": "Search your memories…",
+		"collapseAll": "Collapse all",
+		"expandAll": "Expand all",
+		"addCategory": "Category",
+		"addMemory": "Memory",
+		"addFirst": "Add the first memory",
+		"moveUp": "Move up",
+		"moveDown": "Move down",
+		"updated": "Updated {date}",
+		"source": {
+			"conversation": "Conversation",
+			"manual": "Manual"
+		},
+		"empty": {
+			"none": "No memories saved",
+			"noneDescription": "Create a category first, then add information you want to recall later.",
+			"noResults": "No memories found",
+			"noResultsDescription": "Try another search term."
+		},
+		"category": {
+			"newTitle": "New category",
+			"renameTitle": "Rename category",
+			"description": "Group information by topic: home, work, preferences, people…",
+			"nameLabel": "Category name",
+			"namePlaceholder": "Home"
+		},
+		"deleteCategory": {
+			"title": "Delete “{name}”?",
+			"description": "This category and its {count, plural, one {# memory} other {# memories}} will be permanently deleted.",
+			"emptyDescription": "This empty category will be permanently deleted.",
+			"confirm": "Delete category"
+		},
+		"deleteMemory": {
+			"title": "Delete “{name}”?",
+			"description": "This memory will no longer be available in your conversations.",
+			"confirm": "Delete memory"
+		},
+		"errors": {
+			"load": "Your memories could not be fully loaded right now.",
+			"saveCategory": "The category could not be saved.",
+			"saveMemory": "The memory could not be saved.",
+			"deleteCategory": "The category could not be deleted.",
+			"deleteMemory": "The memory could not be deleted.",
+			"reorder": "The category order could not be saved.",
+			"preference": "The preference could not be saved."
+		}
+	},
+	"threads": {
+		"untitled": "Untitled conversation",
+		"archivedAgent": "Archived agent",
+		"unknownAgent": "Unknown agent",
+		"selectAll": "Select all",
+		"selectAllLabel": "Select all conversations",
+		"select": "Select {name}",
+		"columns": {
+			"conversation": "Conversation",
+			"source": "Source",
+			"created": "Created",
+			"complete": "Complete",
+			"read": "Read"
+		},
+		"markRead": "Mark as read",
+		"markUnread": "Mark as unread",
+		"markReadLabel": "Mark conversation as read",
+		"markUnreadLabel": "Mark conversation as unread",
+		"filtersTitle": "Filters",
+		"filtersCount": "Filters ({count})",
+		"searchPlaceholder": "Search conversations or agents…",
+		"clearSearch": "Clear search",
+		"from": "From",
+		"to": "To",
+		"filters": {
+			"read": {
+				"ariaLabel": "Read status",
+				"search": "Search read states…",
+				"all": {
+					"label": "All read states",
+					"description": "Read and unread conversations",
+					"keywords": "any mixed"
+				},
+				"unread": {
+					"label": "Unread",
+					"description": "Needs your attention",
+					"keywords": "new unseen"
+				},
+				"read": {
+					"label": "Read",
+					"description": "Already seen",
+					"keywords": "seen opened"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Completion status",
+				"search": "Search completion states…",
+				"all": {
+					"label": "All completion states",
+					"description": "Open and completed conversations",
+					"keywords": "any mixed"
+				},
+				"uncompleted": {
+					"label": "Uncompleted",
+					"description": "Still active",
+					"keywords": "open active"
+				},
+				"completed": {
+					"label": "Completed",
+					"description": "Finished conversations",
+					"keywords": "done closed"
+				}
+			},
+			"source": {
+				"ariaLabel": "Conversation source",
+				"search": "Search sources…",
+				"all": {
+					"label": "All sources",
+					"description": "Every conversation channel",
+					"keywords": "any mixed"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Conversations started in Harnesst"
+				},
+				"channel": "{channel} conversations",
+				"api": {
+					"description": "Programmatic conversations"
+				},
+				"trigger": {
+					"label": "Trigger",
+					"description": "Scheduled conversations"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Bulk options",
+			"optionsLabel": "Bulk options for {count, plural, one {# selected conversation} other {# selected conversations}}",
+			"deleteTitle": "Delete selected conversations?",
+			"deleteDescription": "Their messages and run history will be removed permanently. This cannot be undone.",
+			"agentNote": "Agent: {name}"
+		},
+		"empty": {
+			"filtered": "No conversation matches these filters.",
+			"none": "No conversations yet."
+		},
+		"itemLabel": "{count, plural, one {thread} other {threads}}",
+		"errors": {
+			"load": "Could not load conversations.",
+			"update": "The conversation could not be updated.",
+			"delete": "Delete failed."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Add sandbox",
+		"editTitle": "Edit sandbox",
+		"addDescription": "Register an execution backend agents can run code in.",
+		"editDescription": "Update where this sandbox runs. Agents pick the change up on their next run.",
+		"provider": "Provider",
+		"icon": "Sandbox icon",
+		"namePlaceholder": "e.g. Data lab",
+		"descriptionLabel": "Description (optional)",
+		"descriptionPlaceholder": "What this sandbox is for",
+		"urlLabels": {
+			"domain": "Domain",
+			"gatewayUrl": "Gateway URL",
+			"apiUrl": "API URL"
+		},
+		"secretLabels": {
+			"apiKey": "API key",
+			"gatewaySecret": "Gateway secret"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, leave blank to keep",
+			"saved": "Saved, leave blank to keep",
+			"required": "Required"
+		},
+		"fields": {
+			"defaultPackages": "Default packages",
+			"timeout": "Timeout (seconds)",
+			"defaultImage": "Default image",
+			"volumeMounts": "Volume mounts (optional)",
+			"useServerProxy": "Use server proxy",
+			"gcsBucket": "GCS bucket (optional)",
+			"snapshotPrefix": "Snapshot prefix",
+			"allowEgress": "Allow network egress",
+			"region": "Region",
+			"snapshot": "Snapshot (optional)",
+			"autoStop": "Auto-stop (min)"
+		},
+		"test": {
+			"button": "Test connection",
+			"testing": "Testing…",
+			"success": "Connection successful.",
+			"unreachable": "Could not connect to the sandbox provider.",
+			"failed": "Failed to test the sandbox connection."
+		},
+		"imageWarning": "{name} was saved, but its image could not be updated.",
+		"errors": {
+			"generic": "Something went wrong. Please try again."
+		}
+	},
+	"sandboxes": {
+		"title": "Execution backends",
+		"description": "Register OpenSandbox VMs, Cloud Run gateways or Daytona workspaces, then attach one to an agent so it can run code.",
+		"add": "Add sandbox",
+		"loadError": "Could not load sandboxes.",
+		"empty": "No sandboxes yet. Add one to give agents code execution.",
+		"edit": "Edit sandbox",
+		"editLabel": "Edit {name}",
+		"delete": {
+			"title": "Delete “{name}”?",
+			"description": "This sandbox configuration will be removed from the workspace permanently.",
+			"confirm": "Delete sandbox",
+			"label": "Delete {name}",
+			"error": "Could not delete the sandbox."
+		},
+		"inUse": {
+			"resource": "Sandbox",
+			"consequence": "code execution"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Appearance saved.",
+		"saveError": "Could not save the instance appearance.",
+		"preview": "Preview",
+		"identity": "Identity",
+		"appName": "Application name",
+		"appNameDescription": "Page title and sidebar brand. Leave empty to use {name}.",
+		"logo": "Application logo",
+		"badge": "Android notification badge",
+		"badgeHint": "JPEG, PNG or WebP. The icon is converted to a white 96×96 silhouette."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Authentication settings saved.",
+			"googleEnabled": "Google authentication enabled.",
+			"googleDisabled": "Google authentication disabled.",
+			"twoFactorRequired": "Two-factor authentication is now required.",
+			"twoFactorNotRequired": "Two-factor authentication is no longer required.",
+			"removed": "Google OAuth credentials removed."
+		},
+		"errors": {
+			"save": "Could not save authentication settings.",
+			"update": "Could not update authentication settings.",
+			"twoFactor": "Could not update the two-factor authentication requirement.",
+			"remove": "Could not remove Google OAuth credentials."
+		},
+		"remove": {
+			"title": "Remove Google OAuth credentials?",
+			"description": "Google sign-in will be disabled until new credentials are configured.",
+			"confirm": "Remove credentials"
+		},
+		"security": "Security",
+		"twoFactor": {
+			"title": "Require two-factor authentication",
+			"description": "Members without an authenticator app must set one up before they can use this workspace.",
+			"label": "Enforce 2FA for all users"
+		},
+		"methods": {
+			"title": "Sign-in methods",
+			"description": "Password sign-in is always available unless Google-only authentication is on."
+		},
+		"google": {
+			"configured": "Configured, client ID ending in {last4}",
+			"notConfigured": "Not configured",
+			"label": "Enable Google authentication",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"keepCurrent": "Leave blank to keep current",
+			"redirectUri": "Authorized redirect URI"
+		},
+		"exclusive": {
+			"title": "Google-only authentication",
+			"description": "Turns off password sign-in and invite acceptance by password.",
+			"label": "Require Google-only authentication"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Members' computers",
+		"allow": "Allow connected computers",
+		"description": "Members who open this server in the Harnesst desktop app can let agents run commands and work with files on their own computer. Each member only reaches their own.",
+		"error": "Could not update this setting."
+	},
+	"workspaceModelAccess": {
+		"title": "Billing methods",
+		"description": "How models can be paid for in this workspace. Turning a method off keeps its keys and connected plans, they are just not used.",
+		"error": "Could not update the billing methods.",
+		"apiKeys": {
+			"title": "Workspace API keys",
+			"description": "Provider API keys and Ollama, paid by the workspace.",
+			"label": "Allow workspace API keys"
+		},
+		"subscriptions": {
+			"title": "Member subscriptions",
+			"description": "Each member runs models on their own Claude or ChatGPT plan.",
+			"label": "Allow member subscriptions"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Side channels",
+		"description": "Turn each channel on for the workspace, then configure its bot from the agent it belongs to.",
+		"loadError": "Could not load {channel} settings.",
+		"updateError": "Could not update {channel} settings.",
+		"botsEnabled": "Enabled for agent-specific bots",
+		"botsDisabled": "Disabled for all agent bots",
+		"numbersEnabled": "Enabled for agent-specific phone numbers",
+		"numbersDisabled": "Disabled for all agent phone numbers",
+		"enableSlack": "Enable Slack notifications",
+		"enableTelegram": "Enable Telegram side channels",
+		"enableWhatsApp": "Enable WhatsApp side channels"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Observability settings saved.",
+			"enabled": "Observability enabled.",
+			"disabled": "Observability disabled."
+		},
+		"errors": {
+			"save": "Could not save observability settings.",
+			"update": "Could not update observability settings."
+		},
+		"sendTraces": "Send traces to Langfuse",
+		"configured": "Configured, public key ending in {last4}",
+		"notConfigured": "Not configured",
+		"baseUrl": "Base URL",
+		"publicKey": "Public key",
+		"secretKey": "Secret key",
+		"keepCurrent": "Leave blank to keep current",
+		"timeout": "Timeout in seconds"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# added}}",
+			"removed": "{count, plural, other {# removed}}",
+			"noChanges": "no changes",
+			"synced": "Catalog synced, {changes} ({count, plural, one {# model} other {# models}}).",
+			"title": "Catalog",
+			"rowTitle": "Model catalog",
+			"description": "Fetch the latest list of models, prices and capabilities for every provider.",
+			"syncing": "Syncing…",
+			"sync": "Sync catalog"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Member subscriptions only",
+			"connectedTo": "Connected to {url}",
+			"endpointMissing": "Endpoint not configured",
+			"keyEndingIn": "API key ending in {last4}",
+			"keyConfigured": "API key configured",
+			"environment": "Deployment environment key",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "No API key, member subscriptions only",
+			"noKey": "No API key"
+		},
+		"status": {
+			"keySaved": "{provider} API key saved.",
+			"usesEnvironment": "{provider} now uses the deployment environment key.",
+			"usesAdc": "{provider} now uses Google Application Default Credentials.",
+			"keyRemoved": "{provider} API key removed.",
+			"ollamaConnected": "Ollama connected. {discovered, plural, one {# model discovered} other {# models discovered}}, {available, plural, one {# supports tools} other {# support tools}}.",
+			"ollamaRefreshed": "Ollama refreshed. {discovered, plural, one {# model found} other {# models found}}, {available, plural, one {# supports tools} other {# support tools}}.",
+			"ollamaDisconnected": "Ollama disconnected.",
+			"syncedNotRefreshed": "{summary} The list below could not be refreshed, reload the page."
+		},
+		"errors": {
+			"syncOnMount": "Catalog sync failed. The existing catalog is shown instead.",
+			"sync": "Catalog sync failed. Please retry.",
+			"keySave": "Could not save the {provider} API key.",
+			"keyRemove": "Could not remove the {provider} API key.",
+			"ollamaConnect": "Could not connect to Ollama. Check that the URL is reachable from the backend.",
+			"ollamaRefresh": "Could not refresh models from Ollama.",
+			"ollamaDisconnect": "Could not disconnect Ollama.",
+			"modelUpdate": "Could not update {name}. Please retry.",
+			"defaultUpdate": "Could not update the default model. Please retry.",
+			"quickUpdate": "Could not update the quick model. Please retry."
+		},
+		"defaults": {
+			"title": "Defaults",
+			"description": "Used whenever a chat, trigger or Slack message does not pick a model.",
+			"defaultModel": "Default model",
+			"defaultModelDescription": "New chats and Slack conversations start with it.",
+			"automatic": "Automatic",
+			"quickModel": "Quick model",
+			"quickModelDescription": "Runs short intermediate steps, such as picking tools.",
+			"sameAsConversation": "Same as the conversation"
+		},
+		"providers": {
+			"title": "Providers",
+			"description": "Connect a provider, then enable the models members can pick in chats and triggers. New catalog models start disabled.",
+			"descriptionSubscriptions": "API keys are turned off for this workspace: enabled models run on each member's own Claude or ChatGPT subscription. New catalog models start disabled.",
+			"loadError": "Could not load the workspace models.",
+			"empty": "No model providers are available.",
+			"noModels": "No models",
+			"enabledCount": "{enabled} of {total} enabled"
+		},
+		"subscriptionNote": "Members can also run enabled models on their own {plan} subscription, connected from their profile.",
+		"ollama": {
+			"baseUrl": "Ollama base URL",
+			"connecting": "Connecting…",
+			"connectAndRefresh": "Connect and refresh",
+			"connect": "Connect",
+			"disconnect": "Disconnect",
+			"hint": "Use <mono>localhost:11434</mono> when the backend runs on the host, <mono>host.docker.internal:11434</mono> from Docker, or any URL the backend can reach."
+		},
+		"key": {
+			"replacePlaceholder": "New API key to replace the current one",
+			"label": "{provider} API key",
+			"save": "Save key",
+			"replace": "Replace key"
+		},
+		"search": "Search {provider} models",
+		"models": {
+			"noMatch": "No models match your search.",
+			"empty": "No models available for this provider.",
+			"notFoundOnOllama": "Not found on Ollama",
+			"deprecated": "No longer supported",
+			"noTools": "No tool support",
+			"multimodal": "Multimodal",
+			"structuredOutput": "Structured output",
+			"default": "Default",
+			"quick": "Quick",
+			"enableLabel": "Enable {name} ({id})"
+		}
+	}
+}

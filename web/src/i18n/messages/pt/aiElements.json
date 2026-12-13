@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "O modelo se recusou a responder"
+	},
+	"error": {
+		"dismiss": "Dispensar erro"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {tarefa} other {tarefas}}"
+	},
+	"loader": {
+		"title": "Carregando"
+	},
+	"modelSelector": {
+		"logoAlt": "Logo de {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Abrir link externo?",
+			"description": "Este link leva a um site externo:",
+			"confirm": "Abrir link"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Abrir {path}"
+	},
+	"streamdown": {
+		"close": "Fechar",
+		"copied": "Copiado",
+		"copyCode": "Copiar código",
+		"copyLink": "Copiar link",
+		"copyTable": "Copiar tabela",
+		"copyTableAsCsv": "Copiar tabela como CSV",
+		"copyTableAsMarkdown": "Copiar tabela como Markdown",
+		"copyTableAsTsv": "Copiar tabela como TSV",
+		"downloadDiagram": "Baixar diagrama",
+		"downloadDiagramAsMmd": "Baixar diagrama como MMD",
+		"downloadDiagramAsPng": "Baixar diagrama como PNG",
+		"downloadDiagramAsSvg": "Baixar diagrama como SVG",
+		"downloadFile": "Baixar arquivo",
+		"downloadImage": "Baixar imagem",
+		"downloadTable": "Baixar tabela",
+		"downloadTableAsCsv": "Baixar tabela como CSV",
+		"downloadTableAsMarkdown": "Baixar tabela como Markdown",
+		"errorMermaid": "Não foi possível renderizar o gráfico Mermaid",
+		"exitFullscreen": "Sair da tela cheia",
+		"externalLinkWarning": "Você está prestes a visitar um site externo.",
+		"imageNotAvailable": "Imagem indisponível",
+		"mermaidAriaLabel": "Gráfico Mermaid",
+		"openExternalLink": "Abrir link externo?",
+		"openLink": "Abrir link",
+		"resetView": "Redefinir zoom e posição",
+		"viewFullscreen": "Ver em tela cheia",
+		"zoomIn": "Aumentar zoom",
+		"zoomOut": "Diminuir zoom"
+	},
+	"markdownTable": {
+		"download": "Baixar tabela",
+		"downloadAs": "Baixar tabela como {format}",
+		"viewFullscreen": "Ver em tela cheia",
+		"exitFullscreen": "Sair da tela cheia"
+	},
+	"attachments": {
+		"source": "Fonte",
+		"image": "Imagem",
+		"attachment": "Anexo",
+		"attachmentPreview": "Prévia do anexo"
+	},
+	"chainOfThought": {
+		"working": "Trabalhando",
+		"worked": "Concluído",
+		"toolCalls": "{count, plural, one {<n>#</n> chamada de ferramenta} other {<n>#</n> chamadas de ferramentas}}",
+		"subagents": "{count, plural, one {<n>#</n> subagente} other {<n>#</n> subagentes}}",
+		"thinking": "Pensando…",
+		"reasoning": "Raciocínio",
+		"reasoned": "Raciocínio concluído",
+		"needsApproval": "Requer aprovação",
+		"needsInput": "Requer resposta"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> de {total}",
+		"responseTime": "Tempo de resposta: {duration}",
+		"showMap": "Mostrar mapa de prompts",
+		"mapLabel": "Mapa de prompts da conversa",
+		"goToPrompt": "Ir para o prompt {number}: {text}",
+		"withAttachments": "Prompt com anexos"
+	},
+	"promptInput": {
+		"removeAttachment": "Remover anexo",
+		"attachmentsUnsupported": "Este modelo não aceita anexos",
+		"uploadFiles": "Enviar arquivos",
+		"placeholder": "Como posso ajudar?",
+		"errors": {
+			"noneAccepted": "Nenhum arquivo corresponde aos tipos aceitos.",
+			"allTooLarge": "Todos os arquivos excedem o tamanho máximo.",
+			"tooMany": "Arquivos demais. Alguns não foram adicionados.",
+			"someNotAccepted": "Alguns arquivos não correspondem aos tipos aceitos.",
+			"someTooLarge": "Alguns arquivos excedem o tamanho máximo."
+		}
+	}
+}

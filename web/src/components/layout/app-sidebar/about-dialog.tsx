@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ExternalLink, Github } from "lucide-react";
 
 import {
@@ -24,6 +25,7 @@ interface AboutDialogProps {
 }
 
 export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
+	const t = useTranslations("layout.about");
 	const [backendVersion, setBackendVersion] = useState<string | null>();
 	const appearance = useAppearanceStore((state) => state.appearance);
 
@@ -69,20 +71,18 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
 							{appearance.appName}
 						</DialogTitle>
 						<DialogDescription className="max-w-[340px] text-[13.5px] leading-relaxed">
-							An open-source web client for building and running
-							MCP-powered AI assistants.
+							{t("description")}
 						</DialogDescription>
 						<div className="flex gap-2 pt-2">
 							<span className="rounded-[5px] border border-border bg-hover px-2.5 py-1 font-mono text-[10px] font-semibold text-foreground dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
-								Frontend v{packageJson.version}
+								{t("frontend", { version: packageJson.version })}
 							</span>
 							<span className="rounded-[5px] border border-border bg-hover px-2.5 py-1 font-mono text-[10px] font-semibold text-foreground dark:border-white/10 dark:bg-white/8 dark:text-panel-dim">
-								Backend{" "}
 								{backendVersion === undefined
-									? "…"
+									? t("backendLoading")
 									: backendVersion === null
-										? "unavailable"
-										: `v${backendVersion}`}
+										? t("backendUnavailable")
+										: t("backend", { version: backendVersion })}
 							</span>
 						</div>
 					</DialogHeader>
@@ -100,7 +100,7 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
 						<ExternalLink className="ml-auto size-3.5 text-meta transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 					</a>
 					<p className="mt-3 text-center text-[10.5px] text-meta">
-						Licensed under AGPL-3.0-or-later
+						{t("license")}
 					</p>
 				</div>
 			</DialogContent>

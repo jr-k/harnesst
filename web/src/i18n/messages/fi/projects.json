@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projekti ei ole saatavilla",
+		"description": "Tämä projekti on poistettu, kuuluu toiseen työtilaan tai sitä ei enää jaeta kanssasi.",
+		"returnToWorkspace": "Palaa työtilaan"
+	},
+	"error": {
+		"title": "Projektia ei voitu ladata",
+		"description": "Yritä ladata se uudelleen. Jos ongelma jatkuu, palaa työtilaan.",
+		"returnToWorkspace": "Palaa työtilaan"
+	},
+	"panelActions": {
+		"unsavedChanges": "Tallentamattomia muutoksia",
+		"discard": "Hylkää"
+	},
+	"markdown": {
+		"imageOmitted": "[Kuva jätetty pois]",
+		"preview": "Esikatselu",
+		"edit": "Muokkaa",
+		"source": "Lähdekoodi",
+		"emptyEditable": "{label} Muokkaa kaksoisnapsauttamalla."
+	},
+	"folderDialog": {
+		"saveFailed": "Kansiota ei voitu tallentaa.",
+		"moveTitle": "Nimeä uudelleen tai siirrä kansio",
+		"createTitle": "Uusi kontekstikansio",
+		"moveDescription": "Sen tiedostot ja alikansiot siirtyvät mukana. Siirrä se toiseen kansioon käyttämällä merkkiä /.",
+		"createDescription": "Sisäkkäistä kansioita merkillä /, esimerkiksi specs/backend.",
+		"pathLabel": "Kansion polku",
+		"moveSubmit": "Siirrä kansio",
+		"createSubmit": "Luo kansio"
+	},
+	"list": {
+		"title": "Projektit",
+		"intro": "Keskustelut, laukaisimet ja jaettu konteksti projekteittain ryhmiteltyinä. Vedä projektia muuttaaksesi sen paikkaa listassasi ja sivupalkissa.",
+		"searchPlaceholder": "Hae projekteja…",
+		"newProject": "Uusi projekti",
+		"createProject": "Luo projekti",
+		"editProject": "Muokkaa projektia",
+		"deleteProject": "Poista projekti",
+		"deleteFailed": "Projektia ei voitu poistaa.",
+		"deleteConfirm": {
+			"title": "Poistetaanko {name}?",
+			"description": "Keskustelut ja laukaisimet irrotetaan tästä projektista. Tätä ei voi kumota."
+		},
+		"empty": {
+			"title": "Ei vielä projekteja",
+			"description": "Projekti pitää toisiinsa liittyvät keskustelut, laukaisimet ja kontekstitiedostot yhdessä."
+		},
+		"noMatch": "Mikään projekti ei vastaa tätä hakua.",
+		"counts": "{conversations, plural, one {# keskustelu} other {# keskustelua}}",
+		"countsWithTriggers": "{conversations, plural, one {# keskustelu} other {# keskustelua}} / {triggers, plural, one {# laukaisin} other {# laukaisinta}}",
+		"visibility": {
+			"personal": "Henkilökohtainen",
+			"teams": "Tiimit",
+			"workspace": "Työtila"
+		},
+		"moreOptions": "Lisää vaihtoehtoja: {name}"
+	},
+	"dnd": {
+		"moveFailed": "Tätä kohdetta ei voitu siirtää."
+	},
+	"sidePanel": {
+		"loadFailed": "Tätä projektia ei voitu ladata.",
+		"noFiles": "Tässä projektissa ei ole vielä kontekstitiedostoja.",
+		"searchPlaceholder": "Hae tiedostoja",
+		"searchLabel": "Hae kontekstitiedostoja",
+		"noMatch": "Mikään tiedosto ei vastaa tätä hakua.",
+		"contextTitle": "Konteksti",
+		"instructionsTitle": "Ohjeet",
+		"unavailable": "Ei saatavilla",
+		"loading": "Ladataan",
+		"contextMeta": "{name} / {count, plural, one {# tiedosto} other {# tiedostoa}}",
+		"discardConfirm": {
+			"title": "Hylätäänkö muutoksesi?",
+			"description": "Projektin ohjeissa on tallentamattomia muutoksia.",
+			"confirm": "Hylkää"
+		},
+		"openInProject": "Avaa projektissa"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Tehtävälista",
+		"table": "Taulukko"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} tehty",
+		"rowCount": "{count, plural, one {# rivi} other {# riviä}}",
+		"loadFailed": "Tätä tiedostoa ei voitu ladata.",
+		"contextFile": "Kontekstitiedosto",
+		"unavailable": "Ei saatavilla",
+		"loading": "Ladataan",
+		"openInProject": "Avaa projektissa",
+		"empty": "Tämä tiedosto on tyhjä."
+	},
+	"instructions": {
+		"saved": "Järjestelmäkehote tallennettu.",
+		"conflict": "Projekti muuttui muualla. Tarkista uusin versio ennen kuin hylkäät luonnoksesi.",
+		"reloadFailed": "Uusinta projektia ei voitu ladata.",
+		"saveFailed": "Järjestelmäkehotetta ei voitu tallentaa.",
+		"title": "Projektin ohjeet",
+		"description": "Sovelletaan jokaiseen tämän projektin keskusteluun ja laukaisimeen kunkin agentin omien ohjeiden lisäksi.",
+		"changedElsewhere": "Järjestelmäkehote muuttui muualla. Luonnoksesi on säilytetty.",
+		"discardAndReload": "Hylkää luonnos ja lataa uudelleen",
+		"empty": "Ei vielä ohjeita.",
+		"placeholder": "Kuvaile projekti, sen tavoitteet, rajoitteet ja työskentelykäytännöt.",
+		"stats": "Markdown / {count, plural, one {# merkki} other {# merkkiä}} /",
+		"saveHint": "Tallenna painamalla <key>⌘</key> <key>S</key>",
+		"readOnly": "Sinulla on vain lukuoikeus tähän projektiin."
+	},
+	"tabs": {
+		"explorer": "Selain",
+		"instructions": "Ohjeet",
+		"context": "Konteksti",
+		"unsavedChanges": "Tallentamattomia muutoksia"
+	},
+	"dateEditor": {
+		"pickLabel": "Valitse päivämäärä kentälle {label}",
+		"typeLabel": "Kirjoita päivämäärä kentälle {label}",
+		"placeholder": "VVVV-KK-PP tai PP/KK/VVVV",
+		"invalid": "Tämä ei ole päivämäärä.",
+		"previousMonth": "Edellinen kuukausi",
+		"nextMonth": "Seuraava kuukausi",
+		"today": "Tänään"
+	},
+	"columnTypes": {
+		"text": "Teksti",
+		"number": "Numero",
+		"percent": "Prosentti",
+		"date": "Päivämäärä",
+		"checkbox": "Valintaruutu",
+		"url": "Linkki",
+		"relation": "Relaatio",
+		"markdownRef": "Markdown-viittaus",
+		"todoListRef": "Tehtävälistaviittaus",
+		"todoItemRef": "Tehtäväviittaus"
+	},
+	"tableErrors": {
+		"cellTooLong": "Taulukon solussa voi olla enintään {max, number} merkkiä",
+		"tooManyLinks": "Viittaussolu voi linkittää enintään {max, number} kohdetta",
+		"invalidValue": "”{value}” ei kelpaa sarakkeessa ”{column}” ({type})",
+		"onlyRelationLinks": "Vain relaatiosarake linkittää taulukkoon, ei ”{column}”",
+		"relationNeedsTarget": "Relaatiosarake ”{column}” tarvitsee taulukon, johon se linkittää",
+		"columnNameRequired": "Sarake tarvitsee nimen",
+		"columnNameTooLong": "Sarakkeen nimessä voi olla enintään {max, number} merkkiä",
+		"columnNameTaken": "Sarakkeen nimi ”{name}” on jo käytössä",
+		"columnNotFound": "Saraketta ”{column}” ei löytynyt",
+		"rowNotFound": "Riviä ”{row}” ei löytynyt",
+		"tooManyColumns": "Taulukossa voi olla enintään {max, number} saraketta",
+		"columnIdTaken": "Sarakkeen tunniste {id} on jo käytössä",
+		"cannotRetarget": "Saraketta ”{column}” ei voi linkittää tähän taulukkoon: ”{value}” ei sovi",
+		"cannotConvert": "Saraketta ”{column}” ei voi muuttaa tyypiksi {type}: ”{value}” ei sovi",
+		"tooManyRows": "Taulukossa voi olla enintään {max, number} riviä"
+	},
+	"table": {
+		"editCell": "Muokkaa: {column}",
+		"openLinkHint": "{url} (avaa Cmd- tai Ctrl-napsautuksella)",
+		"missingTable": "puuttuva taulukko",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Poistetaanko tämä rivi?} other {Poistetaanko # riviä?}}",
+			"description": "Niiden solut poistetaan taulukosta."
+		},
+		"deleteRows": "{count, plural, one {Poista rivi} other {Poista # riviä}}",
+		"deleteColumnConfirm": {
+			"title": "Poistetaanko sarake {column}?",
+			"description": "{count, plural, one {Sen # täytetty solu poistetaan.} other {Sen # täytettyä solua poistetaan.}}"
+		},
+		"deleteColumn": "Poista sarake",
+		"sortAscending": "Lajittele nousevasti",
+		"sortDescending": "Lajittele laskevasti",
+		"clearSort": "Poista lajittelu",
+		"editFilter": "Muokkaa suodatinta",
+		"filter": "Suodata",
+		"clearFilter": "Poista suodatin",
+		"insertColumnLeft": "Lisää sarake vasemmalle",
+		"insertColumnRight": "Lisää sarake oikealle",
+		"moveLeft": "Siirrä vasemmalle",
+		"moveRight": "Siirrä oikealle",
+		"type": "Tyyppi",
+		"relationToTable": "Relaatio taulukkoon",
+		"thisTable": "{path} (tämä taulukko)",
+		"noTables": "Tässä projektissa ei ole vielä taulukoita",
+		"deleteAboveConfirm": "{count, plural, one {Poistetaanko yllä oleva rivi?} other {Poistetaanko yllä olevat # riviä?}}",
+		"deleteBelowConfirm": "{count, plural, one {Poistetaanko alla oleva rivi?} other {Poistetaanko alla olevat # riviä?}}",
+		"insertRowAbove": "Lisää rivi yläpuolelle",
+		"insertRowBelow": "Lisää rivi alapuolelle",
+		"moveUp": "Siirrä ylös",
+		"moveDown": "Siirrä alas",
+		"deleteRowsAbove": "{count, plural, one {Poista yllä oleva rivi} other {Poista yllä olevat # riviä}}",
+		"deleteRowsBelow": "{count, plural, one {Poista alla oleva rivi} other {Poista alla olevat # riviä}}",
+		"empty": {
+			"title": "Ei vielä sarakkeita",
+			"description": "Lisää sarake, liitä soluja taulukkolaskentaohjelmasta tai anna agentin täyttää tämä taulukko projektin työkaluilla."
+		},
+		"addColumn": "Lisää sarake",
+		"gridLabel": "Taulukko",
+		"uncheckAllRows": "Poista kaikkien rivien valinta",
+		"checkAllRows": "Valitse kaikki rivit",
+		"columnName": "Sarakkeen nimi",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relaatio taulukkoon {target})",
+		"relationColumnNoTarget": "{column} (relaatio: valitse taulukko sarakevalikosta)",
+		"filtered": "Suodatettu",
+		"sortedAscendingLabel": "Lajiteltu nousevasti sarakkeen {column} mukaan, lajittele laskevasti",
+		"sortedDescendingLabel": "Lajiteltu laskevasti sarakkeen {column} mukaan, poista lajittelu",
+		"sortedAscendingHint": "Lajiteltu nousevasti. Lajittele laskevasti napsauttamalla",
+		"sortedDescendingHint": "Lajiteltu laskevasti. Poista lajittelu napsauttamalla",
+		"columnActions": "Sarakkeen {column} toiminnot",
+		"clearFilters": "Poista suodattimet",
+		"filterColumn": "Suodata {column}",
+		"checked": "Valittu",
+		"unchecked": "Ei valittu",
+		"checkRow": "Valitse rivi {row}",
+		"selectRow": "Valitse rivi {row}",
+		"rowActions": "Rivin {row} toiminnot",
+		"newRow": "Uusi rivi",
+		"noRows": "Ei vielä rivejä.",
+		"noMatch": "Mikään rivi ei vastaa näitä suodattimia.",
+		"checkedRows": "Valitut rivit",
+		"rowsChecked": "{count, plural, one {# rivi valittu} other {# riviä valittu}}",
+		"uncheck": "Poista valinta"
+	},
+	"relations": {
+		"searchMarkdown": "Hae Markdown-tiedostoja",
+		"searchTodoLists": "Hae tehtävälistoja",
+		"searchTodoItems": "Hae tehtäviä",
+		"searchAll": "Hae tiedostoja, tehtäviä ja rivejä",
+		"searchRowsOf": "Hae taulukon {table} rivejä",
+		"searchRows": "Hae rivejä",
+		"loading": "Ladataan",
+		"missing": "Tätä kohdetta ei ole enää olemassa",
+		"remove": "Poista {label}",
+		"removeLink": "Poista linkki",
+		"linkTo": "Linkitä kohteeseen {column}",
+		"searchFailed": "Haku epäonnistui.",
+		"searching": "Haetaan",
+		"noMatch": "Ei osumia."
+	},
+	"todos": {
+		"comment": "Kommentti",
+		"commentPlaceholder": "Lisää kommentti (Enter tallentaa, Esc ohittaa)",
+		"reorderHint": "Järjestä vetämällä. Käytä tästä kahvasta ylä- tai alanuolta.",
+		"reorder": "Järjestä {text}",
+		"complete": "Merkitse tehdyksi: {text}",
+		"reopenItem": "Avaa uudelleen: {text}",
+		"todoText": "Tehtävän teksti",
+		"edit": "Muokkaa",
+		"abandoned": "Hylätty",
+		"editComment": "Muokkaa kommenttia",
+		"commentOn": "Kommentoi: {text}",
+		"addComment": "Lisää kommentti",
+		"abandonItem": "Hylkää {text}",
+		"reopen": "Avaa uudelleen",
+		"abandonHint": "Hylkää: kirjattu, mutta ei tehdä",
+		"deleteItem": "Poista {text}",
+		"abandonedAt": "Hylätty {date}",
+		"doneAt": "Tehty {date}",
+		"progress": "{done}/{total} tehty",
+		"progressWithAbandoned": "{done}/{total} tehty / {abandoned} hylätty",
+		"newTodo": "Uusi tehtävä",
+		"newTodoPlaceholder": "Lisää tehtävä ja paina Enter",
+		"addTodo": "Lisää tehtävä",
+		"nothingLeft": "Ei mitään tehtävää jäljellä.",
+		"closedSection": "Tehdyt ja hylätyt",
+		"empty": {
+			"title": "Ei vielä tehtäviä",
+			"description": "Lisää kohteita tähän tai anna agentin täyttää tämä lista projektin työkaluilla."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Lisää vaihtoehtoja: {name}",
+			"newFile": "Uusi tiedosto",
+			"newTodoList": "Uusi tehtävälista",
+			"newTable": "Uusi taulukko",
+			"newSubfolder": "Uusi alikansio",
+			"renameOrMove": "Nimeä uudelleen tai siirrä",
+			"changeColor": "Vaihda väri",
+			"deleteFolder": "Poista kansio",
+			"label": "Kontekstitiedostot"
+		},
+		"kindFilters": {
+			"all": "Kaikki tiedostot",
+			"markdown": "Markdown-tiedostot",
+			"todo": "Tehtävälistat",
+			"table": "Taulukot"
+		},
+		"loadFailed": "Kontekstitiedostoa ei voitu ladata.",
+		"discardConfirm": {
+			"title": "Hylätäänkö kontekstitiedoston muutokset?",
+			"description": "Tämän kontekstitiedoston tallentamattomat muutokset menetetään.",
+			"confirm": "Hylkää muutokset",
+			"cancel": "Jatka muokkaamista"
+		},
+		"saved": "Kontekstitiedosto tallennettu.",
+		"created": "Kontekstitiedosto luotu.",
+		"saveConflict": "Tämä tiedosto muuttui muualla. Luonnoksesi säilytetään, kunnes päätät, mitä tehdään.",
+		"reloadFailed": "Uusinta kontekstitiedostoa ei voitu ladata.",
+		"saveFailed": "Kontekstitiedostoa ei voitu tallentaa.",
+		"deleteFileConfirm": {
+			"title": "Poistetaanko {path}?",
+			"description": "Tämä kontekstitiedosto poistetaan pysyvästi."
+		},
+		"deleteFile": "Poista tiedosto",
+		"deleted": "Kontekstitiedosto poistettu.",
+		"deleteConflict": "Tämä tiedosto muuttui muualla. Tarkista uusin versio ennen sen poistamista.",
+		"deleteFailed": "Kontekstitiedostoa ei voitu poistaa.",
+		"todoErrors": {
+			"add": "Tehtävää ei voitu lisätä.",
+			"update": "Tehtävää ei voitu päivittää.",
+			"comment": "Kommenttia ei voitu tallentaa.",
+			"move": "Tehtävää ei voitu siirtää.",
+			"delete": "Tehtävää ei voitu poistaa."
+		},
+		"tableUpdateFailed": "Taulukkoa ei voitu päivittää.",
+		"deleteFolderConfirm": {
+			"title": "Poistetaanko {name}?",
+			"filesAndFolders": "Tämä poistaa pysyvästi sen sisältämät {files, plural, one {# tiedoston} other {# tiedostoa}} ja {folders, plural, one {# alikansion} other {# alikansiota}}. Tätä ei voi kumota.",
+			"files": "Tämä poistaa pysyvästi sen sisältämät {files, plural, one {# tiedoston} other {# tiedostoa}}. Tätä ei voi kumota.",
+			"folders": "Tämä poistaa pysyvästi sen sisältämät {folders, plural, one {# alikansion} other {# alikansiota}}. Tätä ei voi kumota.",
+			"empty": "Tämä tyhjä kansio poistetaan."
+		},
+		"folderDeleted": "{name} poistettiin.",
+		"folderDeleteFailed": "Kansiota ei voitu poistaa.",
+		"saveBeforeMove": "Tallenna tai hylkää muutoksesi ennen tämän tiedoston siirtämistä.",
+		"fileMoveFailed": "Tiedostoa ei voitu siirtää.",
+		"folderMoveFailed": "Kansiota ei voitu siirtää.",
+		"refreshFailed": "Projektin kontekstia ei voitu päivittää.",
+		"collapseAllFolders": "Kutista kaikki kansiot",
+		"expandAllFolders": "Laajenna kaikki kansiot",
+		"collapseAll": "Kutista kaikki",
+		"expandAll": "Laajenna kaikki",
+		"refresh": "Päivitä konteksti",
+		"newItem": "Uusi kontekstikohde",
+		"newFolder": "Uusi kansio",
+		"files": "Tiedostot",
+		"searchPlaceholder": "Hae tiedostoja",
+		"searchLabel": "Hae kontekstitiedostoja",
+		"clearSearch": "Tyhjennä haku",
+		"filterByType": "Suodata tyypin mukaan: {kind}",
+		"showing": "{kind, select, markdown {Näytetään Markdown-tiedostot} todo {Näytetään tehtävälistat} table {Näytetään taulukot} other {Näytetään kaikki tiedostot}}",
+		"show": "Näytä",
+		"noFiles": "Ei kontekstitiedostoja",
+		"noMatch": "Ei vastaavia tiedostoja",
+		"clearFilters": "Poista suodattimet",
+		"folderColorFailed": "Kansion väriä ei voitu tallentaa.",
+		"rowCount": "{count, plural, one {# rivi} other {# riviä}}",
+		"columnCount": "{count, plural, one {# sarake} other {# saraketta}}",
+		"revision": "versio {revision}",
+		"resize": "Muuta kontekstitiedostojen kokoa",
+		"remoteChanged": "Tämä tiedosto muuttui muualla. Luonnoksesi on säilytetty.",
+		"remoteDeleted": "Tämä tiedosto poistettiin muualla. Luonnoksesi on säilytetty.",
+		"discardAndReload": "Hylkää luonnos ja lataa uudelleen",
+		"discardDraft": "Hylkää luonnos",
+		"keepAsNew": "Säilytä uutena tiedostona",
+		"pathLabel": "Kontekstitiedoston polku",
+		"pathPlaceholder": "kansio/konteksti.md",
+		"emptyFile": "Tämä tiedosto on tyhjä.",
+		"contentLabel": "Kontekstitiedoston sisältö",
+		"contentPlaceholder": "# Projektin konteksti",
+		"emptyTitle": "Ei vielä kontekstia",
+		"selectTitle": "Valitse kontekstitiedosto",
+		"emptyDescription": "Markdown-tiedostot, tehtävälistat ja taulukot antavat agentille pysyvää tietoa projektista.",
+		"drawerDescription": "Agentin kanssa jaetut Markdown-tiedostot, tehtävälistat ja taulukot.",
+		"contextFile": "Kontekstitiedosto"
+	},
+	"detail": {
+		"untitledConversation": "Nimetön keskustelu",
+		"identity": {
+			"nameSaveFailed": "Projektin nimeä ei voitu tallentaa.",
+			"iconSaveFailed": "Projektin kuvaketta ei voitu tallentaa.",
+			"changeEmoji": "Vaihda projektin emoji",
+			"useFolderIcon": "Käytä kansiokuvaketta",
+			"name": "Projektin nimi",
+			"saving": "Tallennetaan projektin identiteettiä"
+		},
+		"description": {
+			"saveFailed": "Projektin kuvausta ei voitu tallentaa.",
+			"fallback": "Tämän projektin ylimmän tason kansiot, keskustelut ja laukaisimet",
+			"label": "Projektin kuvaus",
+			"placeholder": "Lisää projektin kuvaus",
+			"saving": "Tallennetaan projektin kuvausta"
+		},
+		"view": {
+			"directory": "Hakemistonäkymä",
+			"split": "Jaettu puunäkymä"
+		},
+		"moreOptions": "Lisää vaihtoehtoja: {name}",
+		"menu": {
+			"newFolder": "Uusi kansio",
+			"renameOrMove": "Nimeä uudelleen tai siirrä",
+			"changeColor": "Vaihda väri",
+			"emptyFolder": "Tyhjennä kansio",
+			"deleteFolder": "Poista kansio",
+			"markRead": "Merkitse luetuksi",
+			"markUnread": "Merkitse lukemattomaksi",
+			"markComplete": "Merkitse valmiiksi",
+			"reopen": "Avaa uudelleen",
+			"moveConversation": "Siirrä tai irrota keskustelu",
+			"rename": "Nimeä uudelleen",
+			"deleteConversation": "Poista keskustelu",
+			"moveTrigger": "Siirrä tai irrota laukaisin"
+		},
+		"select": "Valitse {title}",
+		"triggerActive": "Aktiivinen",
+		"triggerPaused": "Keskeytetty",
+		"collapse": "Kutista {name}",
+		"expand": "Laajenna {name}",
+		"treeLabel": "Projektin sisältö",
+		"noAgent": "Luo agentti tai pyydä ensin pääsyä sellaiseen.",
+		"deleteFolderConfirm": {
+			"title": "Poistetaanko {name}?",
+			"description": "Sen keskustelut, laukaisimet ja alikansiot siirtyvät yhden tason ylemmäs."
+		},
+		"folderDeleteFailed": "Kansiota ei voitu poistaa.",
+		"counts": {
+			"conversations": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+			"triggers": "{count, plural, one {# laukaisin} other {# laukaisinta}}",
+			"folders": "{count, plural, one {# kansio} other {# kansiota}}"
+		},
+		"alreadyEmpty": "{name} on jo tyhjä.",
+		"emptyFolderConfirm": {
+			"title": "Tyhjennetäänkö {name}?",
+			"description": "Tämä poistaa pysyvästi sen sisällön ({summary}), mukaan lukien kaiken alikansioissa. Itse kansio säilyy. Tätä ei voi kumota."
+		},
+		"folderEmptied": "{name} tyhjennettiin.",
+		"folderEmptyFailed": "Kansiota ei voitu tyhjentää.",
+		"deleteProjectConfirm": {
+			"title": "Poistetaanko {name}?",
+			"description": "Keskustelut ja laukaisimet irrotetaan tästä projektista. Tätä ei voi kumota."
+		},
+		"deleteProject": "Poista projekti",
+		"projectDeleteFailed": "Projektia ei voitu poistaa.",
+		"conversationUpdateFailed": "Keskustelua ei voitu päivittää.",
+		"unknownAgent": "Tuntematon agentti",
+		"completed": "Valmis",
+		"folderColorFailed": "Kansion väriä ei voitu tallentaa.",
+		"bulkOptions": "Joukkotoiminnot",
+		"bulkOptionsLabel": "{count, plural, one {Joukkotoiminnot # valitulle keskustelulle} other {Joukkotoiminnot # valitulle keskustelulle}}",
+		"empty": {
+			"searchTitle": "Projektin resursseja ei löytynyt",
+			"folderTitle": "Tämä kansio on tyhjä",
+			"projectTitle": "Tässä projektissa ei ole vielä mitään",
+			"searchDescription": "Kokeile toista kansion, keskustelun tai laukaisimen nimeä.",
+			"description": "Aloita keskustelu tai luo kansio järjestääksesi projektin työtä."
+		},
+		"newConversation": "Uusi keskustelu",
+		"sections": {
+			"folders": "Kansiot",
+			"conversations": "Keskustelut",
+			"triggers": "Laukaisimet"
+		},
+		"accessLost": {
+			"title": "Projektin käyttöoikeus muuttui",
+			"description": "Tämä projekti on poistettu tai se ei ole enää saatavilla nykyisessä työtilassa.",
+			"returnToWorkspace": "Palaa työtilaan"
+		},
+		"breadcrumb": {
+			"workspace": "työtila",
+			"projects": "projektit"
+		},
+		"readOnly": "Voit tarkastella tätä projektia, mutta et muuttaa sitä.",
+		"newShort": "Uusi",
+		"tree": {
+			"title": "Projektipuu",
+			"description": "Selaa tämän projektin kansioita ja keskusteluja.",
+			"open": "Avaa projektipuu"
+		},
+		"backTo": "Takaisin: {name}",
+		"searchResults": "Hakutulokset",
+		"allContent": "Kaikki sisältö",
+		"resultsFor": "{count, plural, one {# tulos} other {# tulosta}} haulle ”{query}”",
+		"inPath": "Sijainnissa {path}",
+		"searchPlaceholder": "Hae tästä projektista",
+		"searchLabel": "Hae kansioita, keskusteluja ja laukaisimia",
+		"deleteConversationsConfirm": {
+			"one": "Poistetaanko tämä keskustelu?",
+			"selected": "Poistetaanko valitut keskustelut?",
+			"description": "Viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota."
+		},
+		"deleteFailed": "Poisto epäonnistui."
+	}
+}

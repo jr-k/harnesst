@@ -11,6 +11,7 @@ from app.agents.core.repository import AgentRepository
 from app.appearance.service import InstanceAppearanceService
 from app.database import get_checkpointer, get_db
 from app.exceptions import DomainValidationError
+from app.i18n import translate
 from app.notifications.repository import (
     SlackNotificationSettingsRepository,
     WebPushDeliveryRepository,
@@ -122,7 +123,9 @@ def get_web_push_subscription_service(
     return WebPushSubscriptionService(db)
 
 
-async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
+async def _pending_request_copy(
+    thread: ThreadDB, language: str | None
+) -> tuple[str, str] | None:
     """Title and body naming what a paused run is waiting on, or None when
     the checkpoint cannot tell."""
     try:
@@ -139,7 +142,7 @@ async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
         return None
     value = scope.interrupt.value
     if is_elicitation(value):
-        tool_name = value.get("tool_name") or "An MCP tool"
+        tool_name = value.get("tool_name") or translate(language, "An MCP tool")
         message = next(
             (
                 request["message"]
@@ -149,8 +152,12 @@ async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
             None,
         )
         return (
-            "Input needed",
-            f"{tool_name}: {message}" if message else f"{tool_name} needs your answer.",
+            translate(language, "Input needed"),
+            f"{tool_name}: {message}"
+            if message
+            else translate(
+                language, "{tool_name} needs your answer.", tool_name=tool_name
+            ),
         )
     names = list(
         dict.fromkeys(
@@ -162,11 +169,24 @@ async def _pending_request_copy(thread: ThreadDB) -> tuple[str, str] | None:
     )
     if not names:
         return None
-    subject = names[0] if len(names) == 1 else f"{names[0]} (+{len(names) - 1} more)"
+    subject = (
+        names[0]
+        if len(names) == 1
+        else translate(
+            language, "{name} (+{count} more)", name=names[0], count=len(names) - 1
+        )
+    )
     subagent = scope.subagent_type
     return (
-        "Approval needed",
-        f"Allow {subject} for {subagent}?" if subagent else f"Allow {subject}?",
+        translate(language, "Approval needed"),
+        translate(
+            language,
+            "Allow {subject} for {subagent}?",
+            subject=subject,
+            subagent=subagent,
+        )
+        if subagent
+        else translate(language, "Allow {subject}?", subject=subject),
     )
 
 
@@ -202,18 +222,20 @@ async def stage_run_notifications(
     if copy is None:
         return
     awaiting_user = status == "interrupted"
+    user = await UserRepository(db).get(user_id)
     # The thread's own choice (seeded from the account default, and from the
     # trigger's setting for trigger firings) decides — except for a run paused
     # on the user: it stays stuck until someone answers, so it always notifies.
     if not awaiting_user:
         enabled = thread.notifications_enabled
         if enabled is None:
-            user = await UserRepository(db).get(user_id)
             enabled = user is not None and user.notifications_enabled
         if not enabled:
             return
+    language = user.language if user is not None else None
+    copy = (translate(language, copy[0]), translate(language, copy[1]))
     agent = await AgentRepository(db, thread.workspace_id).get_scoped(thread.agent_id)
-    agent_name = agent.name if agent is not None else "Agent"
+    agent_name = agent.name if agent is not None else translate(language, "Agent")
     query = urlencode(
         {
             "workspaceId": str(thread.workspace_id),
@@ -223,10 +245,10 @@ async def stage_run_notifications(
     )
     title, body = copy
     if awaiting_user:
-        title, body = await _pending_request_copy(thread) or copy
+        title, body = await _pending_request_copy(thread, language) or copy
         title = f"{ATTENTION_MARK} {title} · {agent_name}"
     elif status == "success":
-        title = f"{agent_name} answered"
+        title = translate(language, "{agent_name} answered", agent_name=agent_name)
     else:
         title = f"{agent_name}: {title}"
     appearance = await InstanceAppearanceService(db).get_settings()

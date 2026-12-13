@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 
@@ -25,6 +26,7 @@ export function OAuthCallbackUrl({
 	onOverrideChange,
 	error,
 }: OAuthCallbackUrlProps) {
+	const t = useTranslations("mcpServers.callbackUrl");
 	const inputId = useId();
 	const [defaultUrl, setDefaultUrl] = useState("");
 	const editable = onOverrideChange !== undefined;
@@ -59,10 +61,10 @@ export function OAuthCallbackUrl({
 		void navigator.clipboard
 			.writeText(callbackUrl)
 			.then(() => {
-				toast.success("Callback URL copied");
+				toast.success(t("copied"));
 			})
 			.catch(() => {
-				toast.error("Could not copy the callback URL");
+				toast.error(t("copyFailed"));
 			});
 	};
 
@@ -85,7 +87,7 @@ export function OAuthCallbackUrl({
 					htmlFor={inputId}
 					className="text-[13px] font-semibold text-foreground"
 				>
-					Callback URL
+					{t("label")}
 				</label>
 			)}
 			<div className="relative">
@@ -101,7 +103,7 @@ export function OAuthCallbackUrl({
 					placeholder={
 						isEditingCustom
 							? "https://example.com/api/backend/mcp-servers/oauth/callback"
-							: "Loading callback URL…"
+							: t("loading")
 					}
 					className={`h-10 w-full rounded-lg border bg-background px-3 pr-10 font-mono text-[12px] text-foreground outline-none dark:bg-white/5 ${
 						isEditingCustom
@@ -113,8 +115,8 @@ export function OAuthCallbackUrl({
 					type="button"
 					disabled={!callbackUrl}
 					onClick={handleCopy}
-					aria-label="Copy callback URL"
-					title="Copy callback URL"
+					aria-label={t("copy")}
+					title={t("copy")}
 					className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-meta transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					<Copy className="size-3.5" />
@@ -125,15 +127,15 @@ export function OAuthCallbackUrl({
 			)}
 			<p className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
 				{isEditingCustom
-					? "Use a hostname that reaches this instance, keeping the OAuth callback path. Register this exact URL as an authorized redirect URI in the provider's OAuth application."
+					? t("hintEditing")
 					: isCustom
-						? "Custom callback URL for this server. Register this exact URL as an authorized redirect URI in the provider's OAuth application."
-						: "Register this exact URL as an authorized redirect URI in the provider's OAuth application."}
+						? t("hintCustom")
+						: t("hintDefault")}
 			</p>
 			{editable &&
 				(customizing ? (
 					<button type="button" onClick={useDefault} className={LINK_BUTTON_CLASS}>
-						Use the default URL
+						{t("useDefault")}
 					</button>
 				) : (
 					<button
@@ -142,7 +144,7 @@ export function OAuthCallbackUrl({
 						disabled={!defaultUrl}
 						className={`${LINK_BUTTON_CLASS} disabled:cursor-not-allowed disabled:opacity-50`}
 					>
-						Customize URL
+						{t("customize")}
 					</button>
 				))}
 		</div>

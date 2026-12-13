@@ -25,6 +25,7 @@ from app.artifacts.keys import artifact_descriptors
 from app.artifacts.service import ArtifactService
 from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
+from app.i18n import localize, translate
 from app.integrations.slack.blocks import (
     build_connect_prompt_blocks,
     build_tool_approval_blocks,
@@ -42,6 +43,7 @@ from app.runtime.runs.models import RunDB
 from app.runtime.runs.service import RunService
 from app.runtime.runs.state import RunStatus, is_mcp_reauth_error, is_terminal
 from app.threads.repository import ThreadRepository
+from app.users.repository import UserRepository
 
 
 logger = logging.getLogger(__name__)
@@ -220,6 +222,7 @@ class SlackRunConsumer(DeliveryConsumer):
         self.redis = redis
         self.client = client
         self.app_name = DEFAULT_APP_NAME
+        self.language: str | None = None
         self.show_tool_callouts = True
         self.show_thinking_message = True
         self.show_harnesst_link = True
@@ -275,6 +278,15 @@ class SlackRunConsumer(DeliveryConsumer):
             )
             return DEFAULT_APP_NAME
 
+    async def _resolve_language(self) -> str | None:
+        try:
+            async with AsyncSessionLocal() as db:
+                user = await UserRepository(db).get(self.record.user_id)
+            return user.language if user is not None else None
+        except Exception:  # noqa: BLE001 — a language lookup must not break delivery
+            logger.warning("Could not load the run user's language", exc_info=True)
+            return None
+
     async def run(self) -> None:
         client = await self._resolve_client()
         if client is None:
@@ -285,6 +297,7 @@ class SlackRunConsumer(DeliveryConsumer):
             return
         self.client = client
         self.app_name = await self._resolve_app_name()
+        self.language = await self._resolve_language()
         channel_id = self.delivery["channel_id"]
         thread_ts = self.delivery["thread_ts"]
         logger.info(
@@ -357,20 +370,20 @@ class SlackRunConsumer(DeliveryConsumer):
     async def _post_working_marker(self, channel_id: str, thread_ts: str) -> str | None:
         """Post a temporary progress marker with a link to the conversation."""
         try:
+            text = (
+                f":hourglass_flowing_sand: {translate(self.language, 'Working on it…')}"
+            )
             blocks: list[dict[str, Any]] = [
                 {
                     "type": "section",
-                    "text": {
-                        "type": "mrkdwn",
-                        "text": ":hourglass_flowing_sand: Working on it…",
-                    },
+                    "text": {"type": "mrkdwn", "text": text},
                 }
             ]
             blocks.extend(await self._instance_link_blocks() or [])
             response = await self.slack_client.chat_postMessage(
                 channel=channel_id,
                 thread_ts=thread_ts,
-                text=":hourglass_flowing_sand: Working on it…",
+                text=text,
                 blocks=blocks,
                 unfurl_links=False,
                 unfurl_media=False,
@@ -428,9 +441,16 @@ class SlackRunConsumer(DeliveryConsumer):
                     continue
                 if _is_failed_terminal(event):
                     error = (event["params"]["data"] or {}).get("error")
-                    await streamer.append(
-                        markdown_text=f"**`Error: {error or 'Unknown error'}`**\n\n"
+                    message = translate(
+                        self.language,
+                        "Error: {error}",
+                        error=(
+                            localize(str(error), self.language)
+                            if error
+                            else translate(self.language, "Unknown error")
+                        ),
                     )
+                    await streamer.append(markdown_text=f"**`{message}`**\n\n")
                     continue
                 for text in adapter.texts(event):
                     if not text.startswith("\n> "):  # tool labels aren't answer text
@@ -487,10 +507,12 @@ class SlackRunConsumer(DeliveryConsumer):
                 await self.slack_client.chat_postMessage(
                     channel=channel_id,
                     thread_ts=thread_ts,
-                    text=(
+                    text=translate(
+                        self.language,
                         "I generated a file but couldn't attach it here. Make sure "
                         "this Slack app has the `files:write` permission, or open "
-                        f"the conversation in {escape_mrkdwn(self.app_name)}."
+                        "the conversation in {app_name}.",
+                        app_name=escape_mrkdwn(self.app_name),
                     ),
                 )
             except Exception:
@@ -530,8 +552,14 @@ class SlackRunConsumer(DeliveryConsumer):
             await self.slack_client.chat_postMessage(
                 channel=channel_id,
                 thread_ts=thread_ts,
-                blocks=build_connect_prompt_blocks(connect_url, self.app_name),
-                text=(f"Please reconnect this agent's MCP servers on {self.app_name}."),
+                blocks=build_connect_prompt_blocks(
+                    connect_url, self.app_name, self.language
+                ),
+                text=translate(
+                    self.language,
+                    "Please reconnect this agent's MCP servers on {app_name}.",
+                    app_name=self.app_name,
+                ),
             )
             return True
         except Exception:
@@ -546,9 +574,10 @@ class SlackRunConsumer(DeliveryConsumer):
         await self.slack_client.chat_postMessage(
             channel=channel_id,
             thread_ts=thread_ts,
-            text=(
+            text=translate(
+                self.language,
                 "Sorry, something went wrong while generating a response. "
-                "Please try again."
+                "Please try again.",
             ),
         )
 
@@ -572,13 +601,18 @@ class SlackRunConsumer(DeliveryConsumer):
                 if thread is not None
                 else auth_settings.FRONTEND_URL
             )
-            tool_name = scope.interrupt.value.get("tool_name") or "An MCP tool"
+            tool_name = scope.interrupt.value.get("tool_name") or translate(
+                self.language, "An MCP tool"
+            )
             await self.slack_client.chat_postMessage(
                 channel=channel_id,
                 thread_ts=thread_ts,
-                text=(
-                    f"{tool_name} needs more information. "
-                    f"Answer in {self.app_name}: {link}"
+                text=translate(
+                    self.language,
+                    "{tool_name} needs more information. Answer in {app_name}: {link}",
+                    tool_name=tool_name,
+                    app_name=self.app_name,
+                    link=link,
                 ),
             )
             return
@@ -593,10 +627,22 @@ class SlackRunConsumer(DeliveryConsumer):
                 request["input"],
                 interrupt_id=scope.interrupt.id,
                 subagent=subagent,
+                language=self.language,
             )
-            text = f"Approve {request['tool_name']}?"
-            if subagent:
-                text = f"Approve {request['tool_name']} for {subagent}?"
+            text = (
+                translate(
+                    self.language,
+                    "Approve {tool_name} for {subagent}?",
+                    tool_name=request["tool_name"],
+                    subagent=subagent,
+                )
+                if subagent
+                else translate(
+                    self.language,
+                    "Approve {tool_name}?",
+                    tool_name=request["tool_name"],
+                )
+            )
             await self.slack_client.chat_postMessage(
                 channel=channel_id,
                 thread_ts=thread_ts,
@@ -615,6 +661,11 @@ class SlackRunConsumer(DeliveryConsumer):
         if thread is None:
             return None
         url = f"{auth_settings.FRONTEND_URL}/agents/{thread.agent_id}/chat/{thread.id}"
+        label = translate(
+            self.language,
+            "View in {app_name}",
+            app_name=escape_mrkdwn(self.app_name),
+        )
         return [
             {"type": "divider"},
             {
@@ -622,7 +673,7 @@ class SlackRunConsumer(DeliveryConsumer):
                 "elements": [
                     {
                         "type": "mrkdwn",
-                        "text": f"<{url}|*View in {escape_mrkdwn(self.app_name)}*>",
+                        "text": f"<{url}|*{label}*>",
                     }
                 ],
             },

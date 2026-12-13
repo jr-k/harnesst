@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { CircleAlert, CircleCheck, Eye, EyeOff, Loader2 } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { useRoleGate } from "../../lib/use-role-gate";
@@ -17,15 +18,11 @@ import { SkillRequirementChip } from "../../components/skill-requirement-chip";
 import { SourceHostTile } from "../../components/source-host-tile";
 
 const LABEL_CLASS = "text-[13px] font-semibold text-foreground";
-const OPTIONAL_HINT = <span className="font-normal text-meta dark:text-panel-dim"> optional</span>;
-// The token field is the one thing that makes a private repository work,
-// so the label says so rather than leaving it under "optional".
-const PRIVATE_HINT = (
-	<span className="font-normal text-meta dark:text-panel-dim">
-		{" "}
-		required for a private repository
-	</span>
+const labelHint = (chunks: React.ReactNode) => (
+	<span className="font-normal text-meta dark:text-panel-dim">{chunks}</span>
 );
+const mono = (chunks: React.ReactNode) => <span className="font-mono">{chunks}</span>;
+const SKILL_LAYOUT = "skills/<name>/SKILL.md";
 const INPUT_CLASS =
 	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]";
 const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
@@ -34,10 +31,10 @@ const MONO_INPUT_CLASS = `${INPUT_CLASS} font-mono text-[12.5px] font-normal`;
 // APIs harnesst can read, and the whole list of them. Either can be reached at
 // any hostname (GitHub Enterprise, a self-hosted GitLab), which is why the
 // choice exists at all: `git.acme.com` does not say which API it serves.
-const HOSTS: { value: SkillSourceKind; label: string; description: string }[] = [
-	{ value: "github", label: "GitHub API", description: "github.com, or GitHub Enterprise on your own domain." },
-	{ value: "gitlab", label: "GitLab API", description: "gitlab.com, or a GitLab instance on your own domain." },
-];
+const HOSTS = [
+	{ value: "github", label: "GitHub API", descriptionKey: "github" },
+	{ value: "gitlab", label: "GitLab API", descriptionKey: "gitlab" },
+] as const satisfies readonly { value: SkillSourceKind; label: string; descriptionKey: string }[];
 
 /** github.com / gitlab.com are recognised; anything else needs a choice. */
 function detectKind(url: string): SkillSourceKind | null {
@@ -82,8 +79,9 @@ function unsupportedHost(url: string): string | null {
 }
 
 function HostCards({ value, onChange, detected }: { value: SkillSourceKind; onChange: (v: SkillSourceKind) => void; detected: SkillSourceKind | null }) {
+	const t = useTranslations("skills.newSource.host");
 	return (
-		<div role="radiogroup" aria-label="Host" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+		<div role="radiogroup" aria-label={t("aria")} className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
 			{HOSTS.map((option) => {
 				const selected = option.value === value;
 				return (
@@ -107,11 +105,11 @@ function HostCards({ value, onChange, detected }: { value: SkillSourceKind; onCh
 							</span>
 							<span className="text-[13px] font-semibold text-foreground">{option.label}</span>
 							{detected === option.value && (
-								<span className="ml-auto text-[9.5px] text-meta dark:text-panel-dim">detected</span>
+								<span className="ml-auto text-[9.5px] text-meta dark:text-panel-dim">{t("detected")}</span>
 							)}
 						</span>
 						<span className={`text-[11.5px] leading-[1.45] ${selected ? "text-body dark:text-panel-body" : "text-subtle dark:text-muted-foreground"}`}>
-							{option.description}
+							{t(option.descriptionKey)}
 						</span>
 					</button>
 				);
@@ -131,6 +129,7 @@ function HostCards({ value, onChange, detected }: { value: SkillSourceKind; onCh
  * looked for and where.
  */
 function PreviewPanel({ preview }: { preview: SkillSourcePreview }) {
+	const t = useTranslations("skills.newSource.preview");
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const importable = preview.skills.filter((s) => s.ok).length;
 	const nothingToImport = importable === 0;
@@ -151,19 +150,20 @@ function PreviewPanel({ preview }: { preview: SkillSourcePreview }) {
 				)}
 				<span className="text-[13px] font-medium text-foreground">
 					{nothingToImport
-						? "No skill found in this repository"
-						: `${importable} skill${importable === 1 ? "" : "s"} ready to import`}
+						? t("noSkillFound")
+						: t("readyToImport", { count: importable })}
 				</span>
 				<span className="ml-auto font-mono text-[11px] text-meta dark:text-panel-dim">@ {shortRevision(preview.revision)}</span>
 			</div>
 			{nothingToImport && (
 				<p className="border-b border-hairline px-4 py-2.5 text-[12.5px] leading-[1.5] text-subtle dark:border-white/5 dark:text-muted-foreground">
-					{appName} looked for <span className="font-mono text-[11.5px]">skills/&lt;name&gt;/SKILL.md</span>, a
-					category folder one level deeper, or a <span className="font-mono text-[11.5px]">SKILL.md</span> at
-					the root
-					{preview.skills.length > 0
-						? ", every SKILL.md it did find has an error below."
-						: ". Connecting is still fine if you are about to push one."}
+					{t.rich(preview.skills.length > 0 ? "lookedForErrors" : "lookedForEmpty", {
+						appName,
+						layout: SKILL_LAYOUT,
+						mono: (chunks) => (
+							<span className="font-mono text-[11.5px]">{chunks}</span>
+						),
+					})}
 				</p>
 			)}
 			{preview.skills.map((skill) => (
@@ -203,14 +203,21 @@ function PreviewPanel({ preview }: { preview: SkillSourcePreview }) {
  * thing you confirm against.
  */
 function ImportSummary({ preview }: { preview: SkillSourcePreview }) {
+	const t = useTranslations("skills.newSource.import");
+	const locale = useLocale();
 	const ready = preview.skills.filter((s) => s.ok);
 	const skipped = preview.skills.filter((s) => !s.ok);
 	return (
 		<span className="block">
 			<span className="block">
-				From <span className="font-mono text-[12.5px] font-semibold text-foreground">{preview.name}</span> at{" "}
-				<span className="font-mono text-[12.5px]">{shortRevision(preview.revision)}</span>. Ready skills are pinned to the
-				commit read when you connect, until the next sync.
+				{t.rich("from", {
+					name: preview.name,
+					revision: shortRevision(preview.revision),
+					source: (chunks) => (
+						<span className="font-mono text-[12.5px] font-semibold text-foreground">{chunks}</span>
+					),
+					rev: (chunks) => <span className="font-mono text-[12.5px]">{chunks}</span>,
+				})}
 			</span>
 			{ready.length > 0 && (
 				<span className="mt-3 block overflow-hidden rounded-[8px] border border-border">
@@ -229,15 +236,17 @@ function ImportSummary({ preview }: { preview: SkillSourcePreview }) {
 			)}
 			{skipped.length > 0 && (
 				<span className="mt-2.5 block text-[12.5px] text-warning">
-					{skipped.length} skill{skipped.length === 1 ? "" : "s"} will be skipped, {skipped
-						.map((s) => s.name)
-						.join(", ")}
-					. Fix {skipped.length === 1 ? "it" : "them"} in the repository and sync again.
+					{t("skipped", {
+						count: skipped.length,
+						names: new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(
+							skipped.map((s) => s.name),
+						),
+					})}
 				</span>
 			)}
 			{ready.length === 0 && (
 				<span className="mt-2.5 block text-[12.5px] text-warning">
-					Nothing to import yet. Connecting now is fine, sync once you have pushed a skill.
+					{t("nothingYet")}
 				</span>
 			)}
 		</span>
@@ -250,6 +259,9 @@ function ImportSummary({ preview }: { preview: SkillSourcePreview }) {
  * anything; Connect saves it and runs the first sync.
  */
 export default function NewSkillSourcePage() {
+	const t = useTranslations("skills.newSource");
+	const ts = useTranslations("skills");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const appName = useAppearanceStore((state) => state.appearance.appName);
 	const gate = useRoleGate("admin");
@@ -283,7 +295,7 @@ export default function NewSkillSourcePage() {
 	// been typed: an empty required field is what the disabled button says.
 	const urlError =
 		url.trim().length > 0 && !urlValid
-			? "Paste the repository's full web address, starting with https://, for example https://github.com/acme/skills"
+			? t("urlError", { example: "https://github.com/acme/skills" })
 			: null;
 	const payload = (): SkillSourceCreate => ({
 		url: url.trim(),
@@ -300,7 +312,7 @@ export default function NewSkillSourcePage() {
 			setPreview(await previewSource(payload()));
 		} catch (err) {
 			setPreview(null);
-			setError(getApiErrorMessage(err, "Could not read the repository."));
+			setError(getApiErrorMessage(err, t("readError")));
 		} finally {
 			setBusy(null);
 		}
@@ -323,7 +335,7 @@ export default function NewSkillSourcePage() {
 			setConfirmOpen(true);
 		} catch (err) {
 			setPreview(null);
-			setError(getApiErrorMessage(err, "Could not read the repository."));
+			setError(getApiErrorMessage(err, t("readError")));
 		} finally {
 			setBusy(null);
 		}
@@ -336,7 +348,7 @@ export default function NewSkillSourcePage() {
 			await createSource(payload());
 			router.push("/skills?view=sources");
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Could not connect the repository."));
+			setError(getApiErrorMessage(err, t("connectError")));
 		} finally {
 			setBusy(null);
 		}
@@ -353,8 +365,8 @@ export default function NewSkillSourcePage() {
 				onOpenChange={(open) => {
 					if (!open) router.push("/skills");
 				}}
-				title="Insufficient privileges"
-				message="Only a workspace admin can connect a skill repository."
+				title={ts("forbidden.title")}
+				message={t("forbidden")}
 			/>
 		);
 	}
@@ -365,20 +377,22 @@ export default function NewSkillSourcePage() {
 				<ConfirmDialog
 					open={confirmOpen}
 					onOpenChange={setConfirmOpen}
-					title={
-						importableCount === 1
-							? "Import 1 skill from this repository?"
-							: `Import ${importableCount} skills from this repository?`
-					}
+					title={t("import.title", { count: importableCount })}
 					description={<ImportSummary preview={preview} />}
-					confirmLabel="Connect repository"
+					confirmLabel={t("connect")}
 					onConfirm={handleCreate}
-					errorMessage="Could not connect the repository."
+					errorMessage={t("connectError")}
 				/>
 			)}
-			<SubpageHeader trail={[{ label: "workspace" }, { label: "skills", href: "/skills" }, { label: "connect repository" }]}>
+			<SubpageHeader
+				trail={[
+					{ label: ts("trail.workspace") },
+					{ label: ts("trail.skills"), href: "/skills" },
+					{ label: t("trail") },
+				]}
+			>
 				<HeaderButton disabled={busy !== null} href="/skills?view=sources">
-					Cancel
+					{tc("cancel")}
 				</HeaderButton>
 				<HeaderPrimaryButton
 					disabled={!urlValid || hostUnconfirmed || unsupported !== null || busy !== null}
@@ -387,26 +401,26 @@ export default function NewSkillSourcePage() {
 					}}
 				>
 					{busy === "create"
-						? "Connecting…"
+						? t("connecting")
 						: busy === "preview"
-							? "Reading…"
-							: "Connect repository"}
+							? t("reading")
+							: t("connect")}
 				</HeaderPrimaryButton>
 			</SubpageHeader>
 
 			<div className="flex-1 overflow-y-auto px-4 py-8 sm:px-6 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				<div className="mx-auto max-w-[640px]">
 					<Link href="/skills?view=sources" className="text-[11.5px] text-meta transition-colors hover:text-foreground dark:text-panel-dim">
-						‹ Sources
+						{t("back")}
 					</Link>
 					<div className="mt-4 flex items-start gap-4">
 						<SourceHostTile url={url} kind={effectiveKind} size={38} />
 						<div className="min-w-0">
-							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">Connect a repository</h1>
+							<h1 className="font-display text-[26px] font-semibold tracking-[-0.025em] text-foreground">{t("title")}</h1>
 							<p className="mt-1.5 text-[14px] leading-[1.55] text-body dark:text-panel-body">
-								Every skill folder containing a <span className="font-mono text-[12.5px]">SKILL.md</span> becomes
-								available in the library, pinned to its content. Each sync brings in upstream changes; nothing
-								here is edited from the app.
+								{t.rich("intro", {
+									mono: (chunks) => <span className="font-mono text-[12.5px]">{chunks}</span>,
+								})}
 							</p>
 						</div>
 					</div>
@@ -414,7 +428,7 @@ export default function NewSkillSourcePage() {
 					<div className="mt-8 flex flex-col gap-6">
 						<div className="flex flex-col gap-1.5">
 							<label htmlFor="source-url" className={LABEL_CLASS}>
-								Repository address <span className="text-[#B04A3A]">*</span>
+								{t("urlLabel")} <span className="text-[#B04A3A]">*</span>
 							</label>
 							<input
 								id="source-url"
@@ -432,21 +446,23 @@ export default function NewSkillSourcePage() {
 							{urlError ? (
 								<p className="text-[12px] text-destructive">{urlError}</p>
 							) : (
-								<p className="text-[12px] text-meta dark:text-panel-dim">Public or private. The layout follows the Agent Skills convention: <span className="font-mono">skills/&lt;name&gt;/SKILL.md</span>, categories one level deep, or a root <span className="font-mono">SKILL.md</span>.</p>
+								<p className="text-[12px] text-meta dark:text-panel-dim">
+									{t.rich("urlHint", { layout: SKILL_LAYOUT, mono })}
+								</p>
 							)}
 						</div>
 
 						<div className="flex flex-col gap-2">
 							<span className={LABEL_CLASS}>
-								Which API this server speaks
+								{t("apiLabel")}
 								{unsupported && (
 									<span className="ml-2 font-normal text-destructive">
-										{unsupported} is not supported, {appName} reads GitHub and GitLab only
+										{t("unsupported", { host: unsupported, appName })}
 									</span>
 								)}
 								{!unsupported && hostUnconfirmed && urlValid && (
 									<span className="ml-2 font-normal text-destructive">
-										say which, this domain is neither github.com nor gitlab.com
+										{t("sayWhich")}
 									</span>
 								)}
 							</span>
@@ -464,7 +480,7 @@ export default function NewSkillSourcePage() {
 						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 							<div className="flex flex-col gap-1.5">
 								<label htmlFor="source-ref" className={LABEL_CLASS}>
-									Branch or tag
+									{t("refLabel")}
 								</label>
 								<input
 									id="source-ref"
@@ -477,11 +493,11 @@ export default function NewSkillSourcePage() {
 									}}
 									className={MONO_INPUT_CLASS}
 								/>
-								<p className="text-[12px] text-meta dark:text-panel-dim">Resolved to a commit at every sync. A tag pins the whole repository; a branch moves, and each sync follows it.</p>
+								<p className="text-[12px] text-meta dark:text-panel-dim">{t("refHint")}</p>
 							</div>
 							<div className="flex flex-col gap-1.5">
 								<label htmlFor="source-path" className={LABEL_CLASS}>
-									Folder{OPTIONAL_HINT}
+									{t.rich("folderLabel", { hint: labelHint })}
 								</label>
 								<input
 									id="source-path"
@@ -495,13 +511,13 @@ export default function NewSkillSourcePage() {
 									}}
 									className={MONO_INPUT_CLASS}
 								/>
-								<p className="text-[12px] text-meta dark:text-panel-dim">Only look under this folder of the repository.</p>
+								<p className="text-[12px] text-meta dark:text-panel-dim">{t("folderHint")}</p>
 							</div>
 						</div>
 
 						<div className="flex flex-col gap-1.5">
 							<label htmlFor="source-token" className={LABEL_CLASS}>
-								Access token{PRIVATE_HINT}
+								{t.rich("tokenLabel", { hint: labelHint })}
 							</label>
 							<div className="relative">
 								<input
@@ -510,7 +526,7 @@ export default function NewSkillSourcePage() {
 									value={token}
 									autoComplete="off"
 									spellCheck={false}
-									placeholder="Needed for a private repository"
+									placeholder={t("tokenPlaceholder")}
 									onChange={(e) => {
 										setToken(e.target.value);
 										setPreview(null);
@@ -519,7 +535,7 @@ export default function NewSkillSourcePage() {
 								/>
 								<button
 									type="button"
-									aria-label={showToken ? "Hide token" : "Show token"}
+									aria-label={showToken ? t("hideToken") : t("showToken")}
 									onClick={() => {
 										setShowToken((v) => !v);
 									}}
@@ -529,15 +545,14 @@ export default function NewSkillSourcePage() {
 								</button>
 							</div>
 							<p className="text-[12px] text-meta dark:text-panel-dim">
-								A fine-grained token with read access to the repository&apos;s contents (GitHub) or a project token with{" "}
-								<span className="font-mono">read_repository</span> (GitLab). Encrypted at rest, only ever sent to the host.
+								{t.rich("tokenHint", { mono })}
 							</p>
 						</div>
 
 						<div className="flex items-center gap-3 rounded-[10px] border border-border bg-sidebar px-4 py-3 dark:bg-white/[0.02]">
 							<div className="min-w-0 flex-1">
-								<p className="text-[13px] font-semibold text-foreground">Preview before connecting</p>
-								<p className="text-[12px] text-subtle dark:text-muted-foreground">Reads the repository once and lists what would be imported. Saves nothing.</p>
+								<p className="text-[13px] font-semibold text-foreground">{t("previewTitle")}</p>
+								<p className="text-[12px] text-subtle dark:text-muted-foreground">{t("previewDescription")}</p>
 							</div>
 							<HeaderButton
 								accent
@@ -548,7 +563,7 @@ export default function NewSkillSourcePage() {
 								}}
 							>
 								{busy === "preview" && <Loader2 className="size-3.5 animate-spin" />}
-								Preview
+								{t("previewAction")}
 							</HeaderButton>
 						</div>
 

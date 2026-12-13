@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	ArrowLeft,
 	ArrowUpRight,
@@ -33,36 +34,20 @@ import type {
 	SlackToolDiscoveryMode,
 } from "@/types/agents";
 
-const SLACK_TOOL_DISCOVERY_OPTIONS: ReadonlyArray<{
-	value: SlackToolDiscoveryMode;
-	label: string;
-	description: string;
-}> = [
-	{
-		value: "disabled",
-		label: "Eager",
-		description: "Load every MCP schema",
-	},
-	{
-		value: "lazy",
-		label: "Lazy",
-		description: "Choose servers per prompt",
-	},
-	{
-		value: "local",
-		label: "Precision",
-		description: "Retrieve tools adaptively",
-	},
+const SLACK_TOOL_DISCOVERY_OPTIONS = [
+	{ value: "disabled", labelKey: "eager", descriptionKey: "eager" },
+	{ value: "lazy", labelKey: "lazy", descriptionKey: "lazy" },
+	{ value: "local", labelKey: "precision", descriptionKey: "precision" },
 	{
 		value: "all_capabilities",
-		label: "Enable all capabilities",
-		description: "Force all",
+		labelKey: "allCapabilities",
+		descriptionKey: "forceAll",
 	},
-];
-
-const slackToolDiscoveryLabel = (mode: SlackToolDiscoveryMode): string =>
-	SLACK_TOOL_DISCOVERY_OPTIONS.find((option) => option.value === mode)
-		?.label ?? mode;
+] as const satisfies ReadonlyArray<{
+	value: SlackToolDiscoveryMode;
+	labelKey: string;
+	descriptionKey: string;
+}>;
 
 interface Props {
 	open: boolean;
@@ -95,6 +80,7 @@ function CopyValue({
 	value: string;
 	multiline?: boolean;
 }) {
+	const tc = useTranslations("common");
 	const [copied, setCopied] = useState(false);
 
 	const copy = () => {
@@ -115,10 +101,10 @@ function CopyValue({
 				<button
 					type="button"
 					onClick={copy}
-					className="flex cursor-pointer items-center gap-1.5 rounded-[5px] px-2 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-hover"
+					className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 py-1 text-[12px] font-semibold text-foreground transition-colors hover:bg-hover"
 				>
 					{copied ? <Check className="size-3" /> : <Copy className="size-3" />}
-					{copied ? "Copied" : "Copy"}
+					{copied ? tc("copied") : tc("copy")}
 				</button>
 			</div>
 			{multiline ? (
@@ -150,6 +136,8 @@ function AgentSlackSetupGuide({
 	agentIcon: AgentIconSource;
 	onDone: () => void;
 }) {
+	const t = useTranslations("agents.slack.guide");
+	const tc = useTranslations("common");
 	const [activeStep, setActiveStep] = useState(0);
 	const [setupMode, setSetupMode] = useState<"manifest" | "manual">("manifest");
 	const appName = useAppearanceStore((state) => state.appearance.appName);
@@ -160,134 +148,80 @@ function AgentSlackSetupGuide({
 	const badgeClass =
 		"rounded-[4px] border border-border bg-background px-1.5 py-0.5 text-[11.5px] text-foreground dark:border-white/10";
 
+	const rich = {
+		strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
+		code: (chunks: ReactNode) => <code className={badgeClass}>{chunks}</code>,
+		link: (chunks: ReactNode) => (
+			<a
+				href="https://api.slack.com/apps"
+				target="_blank"
+				rel="noreferrer"
+				className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+			>
+				{chunks}
+				<ArrowUpRight className="size-3" />
+			</a>
+		),
+	};
+
 	const iconStep = {
-		title: "Set the app icon",
+		title: t("icon.title"),
 		body: (
 			<div className="space-y-3">
-				<p>
-					Slack manifests cannot carry an icon, so upload the agent&apos;s icon
-					once. Download it below, then open{" "}
-					<strong>Settings → Basic Information</strong>, scroll to{" "}
-					<strong>Display Information</strong>, and upload it under{" "}
-					<strong>App icon &amp; Preview</strong>.
-				</p>
+				<p>{t.rich("icon.p1", rich)}</p>
 				<AgentIconDownloadTile agent={agentIcon} />
-				<p>
-					Slack takes square images from 512 to 2000 px, so this file fits as
-					is. Slack saves the icon right away and shows it on every message
-					the bot has already posted.
-				</p>
+				<p>{t("icon.p2")}</p>
 			</div>
 		),
 	};
 
 	const manifestSteps = [
 		{
-			title: "Apply the Agent manifest",
+			title: t("manifest.apply.title"),
 			body: (
 				<div>
-					<p>
-						For a new app, open{" "}
-						<a
-							href="https://api.slack.com/apps"
-							target="_blank"
-							rel="noreferrer"
-							className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
-						>
-							Slack API Apps
-							<ArrowUpRight className="size-3" />
-						</a>
-						, choose <strong>Create New App → From a manifest</strong>, then
-						select your workspace. For an existing app, open{" "}
-						<strong>Settings → App Manifest</strong>. Paste this JSON and apply
-						the changes. It enables Slack&apos;s current{" "}
-						<strong>Agent view</strong>, which makes this bot available from
-						the Agents menu instead of behaving like a regular app only.
-					</p>
+					<p>{t.rich("manifest.apply.p1", rich)}</p>
 					<div className="mt-3">
 						<CopyValue
-							label="Slack app manifest"
+							label={t("manifest.apply.copyLabel")}
 							value={manifest}
 							multiline
 						/>
 					</div>
-					<p className="mt-3">
-						The manifest intentionally grants permissions through{" "}
-						<strong>Bot Token Scopes</strong> only. This side channel uses the{" "}
-						<code className={badgeClass}>xoxb-</code> bot token and does not
-						use <strong>User Token Scopes</strong>.
-					</p>
-					<p className="mt-3">
-						It includes <code className={badgeClass}>groups:history</code>,
-						which lets the agent read the earlier messages of a thread in a
-						private channel. If your app was installed before this scope was
-						added, apply the manifest again and reinstall the app.
-					</p>
+					<p className="mt-3">{t.rich("manifest.apply.p2", rich)}</p>
+					<p className="mt-3">{t.rich("manifest.apply.p3", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Install the app",
-			body: (
-				<p>
-					Slack normally asks you to install the app immediately after the
-					manifest is applied, so this may already be done. If you skipped it
-					or need to reinstall, open <strong>OAuth &amp; Permissions</strong>{" "}
-					and click <strong>Install to Workspace</strong> or{" "}
-					<strong>Reinstall to Workspace</strong>.
-				</p>
-			),
+			title: t("manifest.install.title"),
+			body: <p>{t.rich("manifest.install.p1", rich)}</p>,
 		},
 		iconStep,
 		{
-			title: "Copy the credentials",
+			title: t("manifest.credentials.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						In <strong>OAuth &amp; Permissions</strong>, copy the{" "}
-						<strong>Bot User OAuth Token</strong> beginning with{" "}
-						<code className={badgeClass}>xoxb-</code>. Do not use the{" "}
-						<code className={badgeClass}>xoxp-</code> user token.
-					</p>
-					<p>
-						Then open <strong>Settings → Basic Information</strong>. Under{" "}
-						<strong>App Credentials</strong>, click <strong>Show</strong> next
-						to <strong>Signing Secret</strong> and copy it.
-					</p>
+					<p>{t.rich("manifest.credentials.p1", rich)}</p>
+					<p>{t.rich("manifest.credentials.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Save and verify",
+			title: t("manifest.verify.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Return to the configuration form, paste both credentials, enable
-						the bot, and save.
-					</p>
-					<p>
-						Then return to <strong>Event Subscriptions</strong> in Slack and
-						click <strong>Retry</strong> if the Request URL is not yet
-						verified. The manifest already configures the bot events,
-						interactivity, permissions, and disables Socket Mode.
-					</p>
+					<p>{t("manifest.verify.p1")}</p>
+					<p>{t.rich("manifest.verify.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Open or pin the agent",
+			title: t("manifest.pin.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Open the <strong>Agents</strong> menu near the top-right of Slack,
-						select this bot, then keep or pin it when Slack offers the option.
-						It now opens as a dedicated agent in the Messages tab.
-					</p>
-					<p>
-						You can also invite it to a public channel and mention it with a
-						request. Replies remain visible to the channel while {appName}{" "}
-						checks that the sender can use this agent.
-					</p>
+					<p>{t.rich("manifest.pin.p1", rich)}</p>
+					<p>{t("manifest.pin.p2", { appName })}</p>
 				</div>
 			),
 		},
@@ -295,67 +229,29 @@ function AgentSlackSetupGuide({
 
 	const manualSteps = [
 		{
-			title: "Create the Slack app",
-			body: (
-				<p>
-					Open{" "}
-					<a
-						href="https://api.slack.com/apps"
-						target="_blank"
-						rel="noreferrer"
-						className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
-					>
-						Slack API Apps
-						<ArrowUpRight className="size-3" />
-					</a>
-					, choose <strong>Create New App → From scratch</strong>, then select
-					your Slack workspace.
-				</p>
-			),
+			title: t("manual.create.title"),
+			body: <p>{t.rich("manual.create.p1", rich)}</p>,
 		},
 		iconStep,
 		{
-			title: "Disable Socket Mode",
-			body: (
-				<p>
-					Open <strong>Settings → Socket Mode</strong> and turn it off. {appName}
-					uses public HTTP callback URLs; Slack hides the Request URL fields
-					while Socket Mode is enabled.
-				</p>
-			),
+			title: t("manual.socket.title"),
+			body: <p>{t.rich("manual.socket.p1", { ...rich, appName })}</p>,
 		},
 		{
-			title: "Enable the Agent experience",
+			title: t("manual.agent.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Open <strong>Features → Agents</strong> and enable the Agent
-						feature. Add a short agent description. Choose the current{" "}
-						<strong>Agent messaging experience</strong>, not the legacy
-						Assistant experience. This is what makes the bot appear in
-						Slack&apos;s Agents menu.
-					</p>
-					<p>
-						Then open <strong>Features → App Home</strong>. Enable the{" "}
-						<strong>Messages Tab</strong>, allow users to send messages from
-						it, and leave the Home tab disabled.
-					</p>
+					<p>{t.rich("manual.agent.p1", rich)}</p>
+					<p>{t.rich("manual.agent.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Add bot permissions",
+			title: t("manual.scopes.title"),
 			body: (
 				<div>
-					<p>
-						In <strong>OAuth &amp; Permissions</strong>, add these{" "}
-						<strong>Bot Token Scopes</strong>:
-					</p>
-					<p className="mt-2">
-						Do not add them under <strong>User Token Scopes</strong>. Harnesst
-						uses the <code className={badgeClass}>xoxb-</code> bot token, not
-						an <code className={badgeClass}>xoxp-</code> user token.
-					</p>
+					<p>{t.rich("manual.scopes.p1", rich)}</p>
+					<p className="mt-2">{t.rich("manual.scopes.p2", rich)}</p>
 					<div className="mt-2 flex flex-wrap gap-1.5">
 						{scopes.map((scope) => (
 							<code key={scope} className={badgeClass}>
@@ -363,74 +259,41 @@ function AgentSlackSetupGuide({
 							</code>
 						))}
 					</div>
-					<p className="mt-3">
-						The history scopes let the agent read the earlier messages of the
-						thread it is mentioned in.{" "}
-						<code className={badgeClass}>groups:history</code> covers private
-						channels: without it, the agent only sees the message that
-						mentions it there.{" "}
-						The channel read scopes let the agent find the best channel from
-						an approximate name before publishing.{" "}
-						The public write scope lets the agent publish in public channels.
-						Private channels still require an invitation. The reactions scopes
-						let it understand existing reactions, acknowledge mentions, and
-						add requested emoji reactions.
-					</p>
+					<p className="mt-3">{t.rich("manual.scopes.p3", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Install and copy credentials",
+			title: t("manual.install.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Install or reinstall the app from{" "}
-						<strong>OAuth &amp; Permissions</strong> and copy the{" "}
-						<strong>Bot User OAuth Token</strong> beginning with{" "}
-						<code className={badgeClass}>xoxb-</code>, not the{" "}
-						<code className={badgeClass}>xoxp-</code> user token.
-					</p>
-					<p>
-						In <strong>Settings → Basic Information → App Credentials</strong>,
-						click <strong>Show</strong> beside <strong>Signing Secret</strong>{" "}
-						and copy it.
-					</p>
+					<p>{t.rich("manual.install.p1", rich)}</p>
+					<p>{t.rich("manual.install.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Subscribe to bot events",
+			title: t("manual.events.title"),
 			body: (
 				<div>
-					<p>
-						In <strong>Event Subscriptions</strong>, enable events and paste
-						the URL below. Under <strong>Subscribe to bot events</strong>,
-						click <strong>Add Bot User Event</strong> and add{" "}
-						<code className={badgeClass}>app_mention</code>,{" "}
-						<code className={badgeClass}>message.channels</code>, and{" "}
-						<code className={badgeClass}>message.groups</code>,{" "}
-						<code className={badgeClass}>message.im</code>, and{" "}
-						<code className={badgeClass}>message.mpim</code>. Do not use{" "}
-						<strong>Subscribe to events on behalf of users</strong>.
-					</p>
+					<p>{t.rich("manual.events.p1", rich)}</p>
 					<div className="mt-3">
-						<CopyValue label="Events request URL" value={settings.eventsUrl} />
+						<CopyValue
+							label={t("manual.events.copyLabel")}
+							value={settings.eventsUrl}
+						/>
 					</div>
 				</div>
 			),
 		},
 		{
-			title: "Enable interactivity",
+			title: t("manual.interactivity.title"),
 			body: (
 				<div>
-					<p>
-						In <strong>Interactivity &amp; Shortcuts</strong>, enable
-						interactivity and paste this URL into <strong>Request URL</strong>.
-						If the field is missing, disable Socket Mode first.
-					</p>
+					<p>{t.rich("manual.interactivity.p1", rich)}</p>
 					<div className="mt-3">
 						<CopyValue
-							label="Interactions request URL"
+							label={t("manual.interactivity.copyLabel")}
 							value={settings.interactionsUrl}
 						/>
 					</div>
@@ -438,38 +301,20 @@ function AgentSlackSetupGuide({
 			),
 		},
 		{
-			title: "Add the message shortcut",
+			title: t("manual.shortcut.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Still under <strong>Interactivity &amp; Shortcuts</strong>, click{" "}
-						<strong>Create New Shortcut</strong> and choose{" "}
-						<strong>On messages</strong>.
-					</p>
-					<p>
-						Set the name to <strong>Ask agent about message</strong>, the
-						callback ID to{" "}
-						<code className={badgeClass}>agent_message_shortcut</code>, and the
-						description to{" "}
-						<strong>Use this message as context for the agent</strong>.
-					</p>
+					<p>{t.rich("manual.shortcut.p1", rich)}</p>
+					<p>{t.rich("manual.shortcut.p2", rich)}</p>
 				</div>
 			),
 		},
 		{
-			title: "Reinstall and test",
+			title: t("manual.test.title"),
 			body: (
 				<div className="space-y-3">
-					<p>
-						Reinstall the app so Slack grants the new Agent scope. Return here
-						and save the <code className={badgeClass}>xoxb-</code> token and
-						Signing Secret.
-					</p>
-					<p>
-						Open Slack&apos;s <strong>Agents</strong> menu near the top-right,
-						select this bot, and pin or keep it there. You can also invite it
-						to a channel and mention it.
-					</p>
+					<p>{t.rich("manual.test.p1", rich)}</p>
+					<p>{t.rich("manual.test.p2", rich)}</p>
 				</div>
 			),
 		},
@@ -482,7 +327,7 @@ function AgentSlackSetupGuide({
 	return (
 		<div className="grid min-h-[380px] grid-cols-[158px_minmax(0,1fr)] sm:grid-cols-[220px_minmax(0,1fr)]">
 			<nav
-				aria-label="Agent Slack setup steps"
+				aria-label={t("navLabel")}
 				className="border-r border-border bg-card/45 py-4 dark:border-white/10 dark:bg-white/[0.025]"
 			>
 				<div className="mx-3 mb-4 grid grid-cols-2 rounded-[7px] border border-border bg-background p-1 dark:border-white/10 dark:bg-white/5">
@@ -494,18 +339,18 @@ function AgentSlackSetupGuide({
 								setSetupMode(mode);
 								setActiveStep(0);
 							}}
-							className={`cursor-pointer rounded-[5px] px-2 py-1.5 text-[11px] font-semibold capitalize transition-colors ${
+							className={`cursor-pointer truncate whitespace-nowrap rounded-[5px] px-2 py-1.5 text-[11px] font-semibold transition-colors ${
 								setupMode === mode
 									? "bg-card text-foreground shadow-sm"
 									: "text-meta hover:text-foreground"
 							}`}
 						>
-							{mode}
+							{t(`modes.${mode}`)}
 						</button>
 					))}
 				</div>
 				<p className="mb-2 px-4 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-meta sm:px-5">
-					Setup
+					{t("setup")}
 				</p>
 				<ol>
 					{steps.map((candidate, index) => (
@@ -557,9 +402,10 @@ function AgentSlackSetupGuide({
 
 				<div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-4 dark:border-white/10">
 					<p className="max-w-[250px] text-[11px] leading-[1.45] text-meta">
-						Slack and {appName} members must use the same email address.
+						{t("sameEmail", { appName })}
 					</p>
 					<DialogButton
+						className="shrink-0 whitespace-nowrap"
 						onClick={() => {
 							if (isLastStep) {
 								onDone();
@@ -568,7 +414,7 @@ function AgentSlackSetupGuide({
 							setActiveStep((current) => current + 1);
 						}}
 					>
-						{isLastStep ? "Done" : "Next"}
+						{isLastStep ? tc("done") : tc("next")}
 					</DialogButton>
 				</div>
 			</section>
@@ -586,6 +432,10 @@ export default function AgentSlackBotDialog({
 	onSave,
 	onDisconnect,
 }: Props) {
+	const t = useTranslations("agents.slack.dialog");
+	const tch = useTranslations("agents.channelDialog");
+	const td = useTranslations("agents.channelDiscovery");
+	const tc = useTranslations("common");
 	const [view, setView] = useState<"configuration" | "guide">("configuration");
 	const [enabled, setEnabled] = useState(settings.enabled);
 	const [requireMentionInThreads, setRequireMentionInThreads] = useState(
@@ -608,6 +458,13 @@ export default function AgentSlackBotDialog({
 		() => JSON.stringify(settings.manifest, null, 2),
 		[settings.manifest],
 	);
+
+	const discoveryOption = SLACK_TOOL_DISCOVERY_OPTIONS.find(
+		(option) => option.value === toolDiscoveryMode,
+	);
+	const discoveryLabel = discoveryOption
+		? td(`labels.${discoveryOption.labelKey}`)
+		: toolDiscoveryMode;
 
 	const hasNewCredentials = Boolean(botToken.trim() || signingSecret.trim());
 	const credentialsComplete = Boolean(botToken.trim() && signingSecret.trim());
@@ -655,7 +512,7 @@ export default function AgentSlackBotDialog({
 									setView("configuration");
 								}}
 								className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-subtle transition-colors hover:text-foreground"
-								aria-label="Back to configuration"
+								aria-label={tch("backAria")}
 							>
 								<ArrowLeft className="size-4" />
 							</button>
@@ -665,17 +522,21 @@ export default function AgentSlackBotDialog({
 						<div className="min-w-0">
 							<DialogTitle>
 								{view === "guide"
-									? "Create the Slack bot"
+									? t("titles.guide")
 									: settings.isConfigured
-										? "Slack connection"
-										: "Add Slack Side-Channel"}
+										? t("titles.configured")
+										: t("titles.new")}
 							</DialogTitle>
 							<DialogDescription className="mt-0.5">
 								{view === "guide"
-									? "One Slack app exposes this agent in Slack’s Agents menu."
+									? t("descriptions.guide")
 									: settings.isConfigured
-										? `Connected to ${settings.slackTeamName ?? "a Slack workspace"}.`
-										: "Give this agent its own identity in a Slack workspace."}
+										? t("descriptions.configured", {
+												name:
+													settings.slackTeamName ??
+													t("descriptions.fallback"),
+											})
+										: t("descriptions.new")}
 							</DialogDescription>
 						</div>
 					</div>
@@ -686,8 +547,7 @@ export default function AgentSlackBotDialog({
 						<div className="max-h-[68vh] min-w-0 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
 							{!settings.workspaceEnabled && (
 								<div className="rounded-[8px] border border-amber-500/25 bg-amber-500/[0.07] px-3.5 py-3 text-[11.5px] leading-5 text-amber-800 dark:text-amber-200">
-									Slack is disabled for the workspace. You can prepare this
-									bot now, but an admin must enable Slack before it can answer.
+									{t("workspaceDisabled")}
 								</div>
 							)}
 
@@ -702,18 +562,17 @@ export default function AgentSlackBotDialog({
 									<span className="flex items-center gap-2">
 										<span className="block text-[12.5px] font-semibold text-foreground">
 											{settings.isConfigured
-												? "Review the Slack installation"
-												: "Install in Slack"}
+												? t("install.review")
+												: t("install.title")}
 										</span>
 										{!settings.isConfigured && (
-											<span className="rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
-												Required
+											<span className="whitespace-nowrap rounded-full bg-hover px-1.5 py-0.5 text-[9px] font-bold text-foreground dark:bg-white/[0.06] dark:text-foreground">
+												{tch("required")}
 											</span>
 										)}
 									</span>
 									<span className="mt-0.5 block text-[10.5px] text-subtle dark:text-panel-body">
-										Create the Slack app, install it in your workspace, and
-										configure its callback URLs.
+										{t("install.description")}
 									</span>
 								</span>
 								<PackageOpen className="size-4 shrink-0 text-brand dark:text-panel-terminal" />
@@ -722,16 +581,16 @@ export default function AgentSlackBotDialog({
 							<div className="space-y-3">
 								<div>
 									<p className="text-[12px] font-semibold text-foreground">
-										Add the Slack credentials
+										{t("credentials.title")}
 									</p>
 									<p className="text-[10.5px] text-meta">
-										Copy both values from the Slack app you just created.
+										{t("credentials.description")}
 									</p>
 								</div>
 								<div className="grid gap-4 sm:grid-cols-2">
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											Bot User OAuth Token
+											{t("credentials.botToken")}
 										</span>
 										<Input
 											type="password"
@@ -744,14 +603,14 @@ export default function AgentSlackBotDialog({
 												settings.isConfigured
 													? settings.botTokenLast4
 														? `****${settings.botTokenLast4}`
-														: "Token configured"
+														: tch("tokenConfigured")
 													: "xoxb-…"
 											}
 										/>
 									</label>
 									<label className="block">
 										<span className="mb-1.5 block text-[11px] font-semibold text-label">
-											Signing Secret
+											{t("credentials.signingSecret")}
 										</span>
 										<Input
 											type="password"
@@ -762,8 +621,8 @@ export default function AgentSlackBotDialog({
 											}}
 											placeholder={
 												settings.hasSigningSecret
-													? "Leave blank to keep current"
-													: "Signing secret"
+													? tch("keepCurrent")
+													: t("credentials.signingSecretPlaceholder")
 											}
 										/>
 									</label>
@@ -774,19 +633,18 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 px-3.5 py-3">
 									<div className="min-w-0">
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Tool discovery in Slack
+											{t("discoveryTitle")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											How MCP tools reach the model for this connection,
-											overriding the agent’s own setting.
+											{tch("discoveryOverride")}
 										</p>
 									</div>
 									<DropdownMenu
 										align="end"
 										itemClassName="py-[9px]"
 										items={SLACK_TOOL_DISCOVERY_OPTIONS.map((option) => ({
-											label: option.label,
-											description: option.description,
+											label: td(`labels.${option.labelKey}`),
+											description: td(`descriptions.${option.descriptionKey}`),
 											active: toolDiscoveryMode === option.value,
 											onClick: () => {
 												setToolDiscoveryMode(option.value);
@@ -797,7 +655,7 @@ export default function AgentSlackBotDialog({
 												type="button"
 												className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:bg-white/5 dark:hover:bg-white/10"
 											>
-												{slackToolDiscoveryLabel(toolDiscoveryMode)}
+												{discoveryLabel}
 											</button>
 										}
 									/>
@@ -805,10 +663,10 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Accept Slack requests
+											{t("accept")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Agent permissions are checked on every message.
+											{tch("acceptDescription")}
 										</p>
 									</div>
 									<Switch
@@ -820,11 +678,10 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Require @mention in channel threads
+											{t("mention.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Ignore channel replies that do not mention this bot.
-											Direct messages are always accepted.
+											{t("mention.description")}
 										</p>
 									</div>
 									<Switch
@@ -836,11 +693,10 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show tool callouts
+											{tch("callouts.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Display tool names while the agent works. Turn off to
-											keep only the textual response.
+											{tch("callouts.description")}
 										</p>
 									</div>
 									<Switch
@@ -852,11 +708,10 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show thinking message
+											{t("thinking.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Post a temporary “Working on it…” message while the
-											agent prepares its response.
+											{t("thinking.description")}
 										</p>
 									</div>
 									<Switch
@@ -868,10 +723,10 @@ export default function AgentSlackBotDialog({
 								<div className="flex items-center justify-between gap-4 border-t border-hairline px-3.5 py-3">
 									<div>
 										<p className="text-[12.5px] font-semibold text-foreground">
-											Show Harnesst link
+											{tch("harnesstLink.title")}
 										</p>
 										<p className="mt-0.5 text-[10.5px] text-meta">
-											Include “View in Harnesst” with successful responses.
+											{tch("harnesstLink.description")}
 										</p>
 									</div>
 									<Switch
@@ -892,32 +747,34 @@ export default function AgentSlackBotDialog({
 							{onDisconnect && (
 								<DialogButton
 									variant="destructive"
-									className="mr-auto"
+									className="mr-auto shrink-0 whitespace-nowrap"
 									disabled={saving}
 									onClick={() => {
 										void onDisconnect();
 									}}
 								>
 									<Unplug className="size-3.5" />
-									Disconnect
+									{tch("disconnect")}
 								</DialogButton>
 							)}
 							<DialogButton
 								variant="outline"
+								className="shrink-0 whitespace-nowrap"
 								disabled={saving}
 								onClick={() => {
 									handleOpenChange(false);
 								}}
 							>
-								Cancel
+								{tc("cancel")}
 							</DialogButton>
 							<DialogButton
+								className="shrink-0 whitespace-nowrap"
 								disabled={!canSave}
 								onClick={() => {
 									void submit();
 								}}
 							>
-								{saving ? "Saving…" : "Save connection"}
+								{saving ? tc("saving") : tch("saveConnection")}
 							</DialogButton>
 						</DialogFooter>
 					</>

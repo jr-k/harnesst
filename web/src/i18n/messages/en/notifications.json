@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "This notification link is incomplete.",
+		"noWorkspaceAccess": "You no longer have access to this workspace.",
+		"switchFailed": "Could not switch to the notification workspace.",
+		"errorTitle": "Could not open the conversation",
+		"opening": "Opening the conversation…"
+	}
+}

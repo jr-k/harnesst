@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Dil",
+		"title": "Arayüz dili",
+		"description": "Menüler, düğmeler ve mesajlar oturum açtığınız her cihazda bu dilde görünür.",
+		"error": "Dil kaydedilemedi."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Genel",
+			"appearance": "Görünüm",
+			"notifications": "Bildirimler",
+			"keyboard": "Klavye",
+			"computer": "Bilgisayar",
+			"profile": "Profil",
+			"security": "Güvenlik",
+			"connectedAccounts": "Bağlı hesaplar",
+			"memories": "Bellek",
+			"threads": "Sohbetler",
+			"tokens": "Erişim token’ları",
+			"advanced": "Gelişmiş",
+			"about": "Hakkında",
+			"models": "Modeller",
+			"sandboxes": "Sandbox’lar",
+			"authentication": "Kimlik doğrulama",
+			"messaging": "Mesajlaşma",
+			"observability": "Gözlemlenebilirlik",
+			"branding": "Marka"
+		},
+		"shortLabels": {
+			"appearance": "Tema",
+			"notifications": "Uyarılar",
+			"keyboard": "Tuşlar",
+			"connectedAccounts": "Hesaplar",
+			"tokens": "Token’lar",
+			"authentication": "Oturum açma",
+			"observability": "İzleme"
+		},
+		"groups": {
+			"account": "Hesap",
+			"app": "Uygulama",
+			"ai": "Yapay zekâ",
+			"access": "Erişim",
+			"integrations": "Entegrasyonlar",
+			"workspace": "Çalışma alanı"
+		},
+		"keywords": {
+			"general": "gönder kısayol enter ajan adımlar akıl yürütme harici bağlantılar tanıtım",
+			"appearance": "tema koyu açık sistem",
+			"notifications": "tarayıcı push ses yanıt",
+			"keyboard": "kısayollar kısayol tuşları",
+			"computer": "onay izin ver reddet shell komutlar dosyalar sistem",
+			"profile": "ad e-posta fotoğraf avatar etkinlik istatistikler token seri",
+			"security": "parola şifre iki faktörlü 2fa doğrulayıcı yedek kodlar",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude abonelik mcp oauth",
+			"memories": "bellek anı",
+			"threads": "sohbetler arşiv",
+			"tokens": "api kişisel erişim token pat geliştirici",
+			"advanced": "ortam değişkenleri env adım sınırı özyineleme zaman aşımı süre saklama günlükler hata ayıklama sunucu",
+			"about": "sürüm lisans github",
+			"models": "llm sağlayıcı api anahtar openai anthropic ollama varsayılan hızlı",
+			"sandboxes": "kod yürütme daytona opensandbox",
+			"authentication": "google oauth 2fa iki faktörlü",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse izler",
+			"branding": "ad logo görünüm rozet"
+		}
+	},
+	"nav": {
+		"scope": "Ayar kapsamı",
+		"personal": "Kişisel",
+		"workspace": "Çalışma alanı",
+		"yourSettings": "Ayarlarınız",
+		"workspaceSettings": "Çalışma alanı ayarları",
+		"workspaceScope": "Bu çalışma alanının tüm üyeleri için geçerlidir.",
+		"personalScope": "Yalnızca hesabınızı ve bu tarayıcıyı etkiler.",
+		"search": "Ayarlarda ara",
+		"clearSearch": "Aramayı temizle",
+		"noMatch": "Eşleşen ayar yok."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Yeni token’ınızı şimdi kopyalayın, bir daha göremeyeceksiniz.",
+			"copyFailed": "Kopyalanamadı, yukarıdaki token’ı seçip elle kopyalayın.",
+			"copied": "Kopyalandı!"
+		},
+		"descriptions": {
+			"keyboard": "Uygulamanın her yerinde kullanılabilen kısayollar.",
+			"computerDesktop": "Ajanların yerleşik Computer sunucusu aracılığıyla bu bilgisayarda yapabilecekleri: shell komutları ve dosyalar.",
+			"computerWeb": "Ajanların Harnesst masaüstü uygulamasıyla bağlanan kendi bilgisayarlarınızda yapabilecekleri: shell komutları ve dosyalar.",
+			"memories": "Asistanlarınızın sohbetler boyunca hatırlayabileceği kişisel bilgiler.",
+			"threads": "Bu çalışma alanında başlattığınız sohbetleri bulun ve yönetin.",
+			"tokens": "Harici hizmetlerin API’de kimlik doğrulaması için: n8n, invoke uç noktası, betikler. Token’lar sizin adınıza işlem yapar.",
+			"advanced": "Yerel sunucunun başlarken kullandığı ortam değişkenleri. Değişiklikler sunucu yeniden başladığında uygulanır.",
+			"models": "Bu çalışma alanının hangi sağlayıcıları ve modelleri kullanabileceğini ve varsayılan olarak hangisinin yanıt vereceğini seçin.",
+			"sandboxes": "Ajanların kod çalıştırdığı yürütme ortamları.",
+			"authentication": "Bu çalışma alanı için oturum açma yöntemleri ve güvenlik gereksinimleri.",
+			"messaging": "Ajanların Slack, Telegram ve WhatsApp üzerinden yanıt vermesini sağlayın.",
+			"observability": "Ajan izlerini, maliyetlerini ve üretimlerini Langfuse’a gönderin.",
+			"branding": "Tüm üyelerin gördüğü ad, logo ve Android bildirim rozeti."
+		},
+		"notice": {
+			"addApiKey": "Sohbetlerin çalışma alanına faturalandırılabilmesi için aşağıya bir {provider} API anahtarı ekleyin.",
+			"connectSubscription": "Sohbetlerinizin kendi planınıza faturalandırılabilmesi için aşağıdan {provider} aboneliğinizi bağlayın.",
+			"backToConversation": "Sohbete dön",
+			"dismiss": "Kapat"
+		},
+		"revoke": {
+			"title": "“{name}” iptal edilsin mi?",
+			"description": "Bu token’ı kullanan tüm hizmetler erişimini hemen kaybedecek.",
+			"confirm": "Token’ı iptal et",
+			"label": "İptal et: {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Oluşturulma",
+			"emptyTitle": "Henüz kişisel erişim token’ı yok.",
+			"emptyDescription": "Harici hizmetlerin kimlik doğrulaması için bir token oluşturun.",
+			"adminOnly": "Kişisel erişim token’ları çalışma alanı yöneticileri tarafından yönetilir."
+		},
+		"trail": {
+			"workspace": "çalışma alanı",
+			"settings": "ayarlar"
+		},
+		"forbidden": {
+			"title": "Yetersiz yetki",
+			"message": "Bu işlemi yapma izniniz yok."
+		},
+		"apiDocumentation": "API belgeleri",
+		"generateToken": "Token oluştur",
+		"tabBar": {
+			"workspace": "Ayar bölümleri",
+			"personal": "Profil bölümleri"
+		}
+	},
+	"copyLink": {
+		"label": "Kopyala: {command}"
+	},
+	"createToken": {
+		"title": "Token oluştur",
+		"description": "Token sizin adınıza işlem yapar. Yalnızca bir kez göreceksiniz; onu ihtiyaç duyan hizmette saklayın.",
+		"namePlaceholder": "ör. n8n entegrasyonu",
+		"submit": "Token oluştur",
+		"error": "Bir hata oluştu"
+	},
+	"general": {
+		"saveChoiceError": "Bu seçim kaydedilemedi.",
+		"conversations": {
+			"section": "Sohbetler",
+			"agent": {
+				"title": "Yeni sohbetler için ajan",
+				"description": "Yeni bir sohbetin açıldığı ajan. Önceki bir sohbet yoksa varsayılan ajan kullanılır.",
+				"default": "Varsayılan ajan",
+				"lastUsed": "Son kullanılan ajan"
+			},
+			"sendShortcut": {
+				"title": "Gönderme kısayolu",
+				"description": "Bu tarayıcıda mesaj gönderen tuşları seçin. Shift+Enter her zaman yeni satır ekler.",
+				"enter": "Göndermek için Enter",
+				"modEnter": "Göndermek için {mod}Enter"
+			},
+			"expandSteps": {
+				"title": "Ajan adımlarını genişlet",
+				"description": "Bu tarayıcıda her yanıtın akıl yürütme ve araç adımlarını varsayılan olarak açın. Ajan çalışırken adımlar görünür kalır."
+			},
+			"externalLinks": {
+				"title": "Harici bağlantıları açmadan önce onay iste",
+				"description": "Yanıtlardaki bağlantılara normal tıklamalar bir güvenlik onayı gösterir. {mod}tıklama onları doğrudan yeni bir sekmede açar."
+			}
+		},
+		"onboarding": {
+			"section": "Tanıtım",
+			"title": "Tercihler turu",
+			"description": "Tercih seçimlerini yeniden gözden geçirin. Mevcut seçimleriniz değişmez.",
+			"opening": "Açılıyor…",
+			"viewAgain": "Yeniden görüntüle",
+			"resetError": "Tercihler tanıtımı sıfırlanamadı."
+		}
+	},
+	"appearance": {
+		"colors": "Renkler",
+		"theme": {
+			"title": "Tema",
+			"description": "Açık veya koyu renkler. Sistem, cihazınızın ayarını izler.",
+			"light": "Açık",
+			"system": "Sistem",
+			"dark": "Koyu"
+		},
+		"workspace": "Çalışma alanı",
+		"branding": {
+			"title": "Marka",
+			"description": "Tüm üyelerin gördüğü ad ve logo; şu anda {appName}.",
+			"edit": "Markayı düzenle"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Bildirim durumu kontrol ediliyor…",
+			"unsupported": "Bu tarayıcı Web Push bildirimlerini desteklemiyor.",
+			"notConfigured": "Bu dağıtımda tarayıcı bildirimleri yapılandırılmamış.",
+			"denied": "İzin engellendi. Tarayıcınızın site ayarlarından bildirimlere izin verip tekrar deneyin.",
+			"disabled": "Bu sekme arka plandayken bile bir yanıt hazır olduğunda sistem bildirimi alın.",
+			"enabled": "Bu tarayıcıda sistem bildirimleri etkin.",
+			"error": "Bildirim durumu kontrol edilemedi."
+		},
+		"about": {
+			"title": "Neler için bildirim alırsınız",
+			"descriptionDesktop": "Başka bir uygulamadayken {appName} uygulamasının size ne zaman bildirim göndereceğini seçin.",
+			"descriptionWeb": "Etkin sekmenin dışındayken {appName} uygulamasının size ne zaman ulaşacağını seçin."
+		},
+		"newConversations": {
+			"title": "Yeni sohbetlerde varsayılan olarak bildir",
+			"description": "Her sohbet bu ayarla başlar, ardından sohbet başlığında kendi anahtarı olur. Önceden başlamış sohbetler kendi ayarlarını korur."
+		},
+		"thisApp": "Bu uygulama",
+		"thisBrowser": "Bu tarayıcı",
+		"system": "Sistem bildirimleri",
+		"desktopDescription": "{appName} uygulaması açıkken, arka planda bile bildirimleri gösterir. Hiçbiri görünmüyorsa sistem ayarlarınızdan {appName} için bildirimlere izin verin.",
+		"sounds": {
+			"section": "Sesler",
+			"title": "Yanıt hazır olduğunda ses çal",
+			"description": "Bir ajan yanıtını bitirdiğinde kısa bir ses. Bu tarayıcıda kaydedilir."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Bu seçim kaydedilemedi.",
+		"approvals": {
+			"section": "Onaylar",
+			"title": "Tüm Computer eylemlerine izin ver",
+			"descriptionDesktop": "Ajanlar bu bilgisayarda önce sormadan shell komutları çalıştırır ve dosyaları değiştirir. Dosya ve klasörleri okumak için hiçbir zaman sorulmaz.",
+			"descriptionWeb": "Ajanlar bilgisayarlarınızda önce sormadan shell komutları çalıştırır ve dosyaları değiştirir. Dosya ve klasörleri okumak için hiçbir zaman sorulmaz."
+		},
+		"computers": {
+			"section": "Bilgisayarlar",
+			"description": "Bu sunucuyu Harnesst masaüstü uygulamasında açın; uygulama açık olduğu sürece ajanlarınız o bilgisayarda komut çalıştırabilir ve dosyalarla çalışabilir.",
+			"turnedOff": "Bir yönetici bu çalışma alanında bağlı bilgisayarları kapattı, bu nedenle ajanları bunları kullanamaz.",
+			"loading": "Bilgisayarlarınız yükleniyor…",
+			"emptyTitle": "Henüz bağlı bilgisayar yok",
+			"emptyDescription": "Harnesst masaüstü uygulamasını yükleyin, Bir sunucuya bağlan seçeneğini seçin ve bu sunucunun adresini girin.",
+			"getApp": "Uygulamayı edinin",
+			"online": "Çevrimiçi",
+			"offline": "Çevrimdışı",
+			"lastSeen": "Son görülme: {date}",
+			"sudoTitle": "{name} üzerinde yönetici erişimi",
+			"loadError": "Bilgisayarlarınız yüklenemedi.",
+			"removeError": "Bu bilgisayar kaldırılamadı."
+		},
+		"sudo": {
+			"title": "Yönetici erişimi",
+			"password": "sudo için oturum parolası",
+			"unsupported": "Bu sistemde kullanılamaz. Windows yönetici onayını kendi iletişim kutusunda ister.",
+			"savedHere": "Kaydedildi, böylece bir sudo komutunu onaylarken artık parola sorulmaz. Bu bilgisayarda şifreli olarak saklanır ve komut çıktısında gizlenir.",
+			"savedOn": "Kaydedildi, böylece bir sudo komutunu onaylarken artık parola sorulmaz. {computer} bilgisayarında şifreli olarak saklanır ve komut çıktısında gizlenir.",
+			"notSavedHere": "Parola olmadan her sudo komutu, onayladığınızda parolayı sorar. Kaydedilmeden önce sudo ile doğrulanır, ardından bu bilgisayarda şifreli olarak saklanır.",
+			"notSavedOn": "Parola olmadan her sudo komutu, onayladığınızda parolayı sorar. Kaydedilmeden önce sudo ile doğrulanır, ardından {computer} bilgisayarında şifreli olarak saklanır.",
+			"addPassword": "Parola ekle",
+			"placeholder": "Bilgisayarın oturum parolası",
+			"checking": "Kontrol ediliyor…",
+			"loadError": "Bu ayar yüklenemedi.",
+			"saveChoiceError": "Bu seçim kaydedilemedi.",
+			"saveError": "Parola kaydedilemedi.",
+			"autoApprove": {
+				"title": "sudo’yu sormadan kullan",
+				"descriptionSaved": "Komutlar, onaylamanız istenmeden kayıtlı parolayla yönetici olarak çalışır.",
+				"descriptionNotSaved": "Önce oturum parolasını kaydedin. O zamana kadar her sudo komutu onayınızı ister."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Git",
+			"description": "Sol çubukta bu numaraları görmek için {mod} tuşunu kısa bir süre basılı tutun."
+		},
+		"window": {
+			"section": "Pencere",
+			"toggleSidebar": "Kenar çubuğunu göster veya gizle"
+		},
+		"composer": {
+			"section": "Mesaj alanı",
+			"send": "Mesajı gönder",
+			"sendDescription": "Genel bölümünden değiştirin.",
+			"newLine": "Yeni satır ekle"
+		},
+		"lists": {
+			"section": "Listeler ve düzenleyiciler",
+			"search": "Geçerli listede ara",
+			"saveFile": "Proje dosyasını kaydet"
+		}
+	},
+	"about": {
+		"versions": "{appName} sürümleri",
+		"webApp": {
+			"title": "Web uygulaması",
+			"description": "Şu anda kullandığınız arayüz."
+		},
+		"server": {
+			"title": "Sunucu",
+			"description": "Bu uygulamanın bağlı olduğu arka uç.",
+			"unavailable": "Kullanılamıyor"
+		},
+		"openSource": {
+			"section": "Açık kaynak",
+			"sourceCode": "Kaynak kodu",
+			"description": "Harnesst, MCP destekli yapay zekâ asistanları için açık kaynaklı bir web istemcisidir.",
+			"license": "Lisans"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Bu ayarları buradan değiştirmek için Harnesst’i güncelleyin.",
+		"saveError": "Harnesst bu ayarları kaydedemedi.",
+		"restartError": "Harnesst yerel sunucuyu yeniden başlatamadı.",
+		"banner": {
+			"unsaved": "Kaydedilmemiş değişiklikler",
+			"unsavedDescription": "Kaydedilen ayarlar yerel sunucu bir sonraki başladığında uygulanır.",
+			"restartTitle": "Değişikliklerinizi uygulamak için yerel sunucuyu yeniden başlatın",
+			"restartDescription": "Devam eden sohbetler kesilir. Uygulama bu sayfada yeniden açılır.",
+			"notSaved": "Kaydedilmedi",
+			"discard": "Vazgeç",
+			"restart": "Şimdi yeniden başlat",
+			"restarting": "Yeniden başlatılıyor…"
+		},
+		"sections": {
+			"agents": "Ajanlar",
+			"runs": "Çalıştırmalar",
+			"triggers": "Tetikleyiciler",
+			"diagnostics": "Tanılama"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Adım sınırı",
+				"description": "Bir ajanın tek bir turda atabileceği adım sayısı; bunların yaklaşık yarısı araç çağrısıdır. Sınır aşıldığında ajan durur ve devam etmek için size sorar."
+			},
+			"maxDuration": {
+				"title": "En uzun çalıştırma süresi",
+				"description": "Bu süreden sonra hâlâ devam eden bir çalıştırma durdurulur. 0, sınır yok demektir."
+			},
+			"runHistory": {
+				"title": "Çalıştırma geçmişi",
+				"description": "Tamamlanan çalıştırmaların ne kadar süre saklanacağı."
+			},
+			"checkInterval": {
+				"title": "Kontrol aralığı",
+				"description": "Zamanlanmış tetikleyicilerin ne sıklıkla kontrol edildiği: bir tetikleyici en fazla bu kadar gecikmeyle çalışabilir."
+			},
+			"logLevel": {
+				"title": "Sunucu günlük düzeyi",
+				"description": "Yerel sunucunun backend.log dosyasına ne kadar yazdığı."
+			}
+		},
+		"units": {
+			"steps": "adım",
+			"seconds": "sn",
+			"days": "gün"
+		},
+		"defaultOption": "Varsayılan ({value})",
+		"errors": {
+			"oneOf": "Şunlardan biri: {options}.",
+			"wholeNumber": "Bir tam sayı girin.",
+			"atLeast": "En az {min}.",
+			"nameVariable": "Değişkene bir ad verin.",
+			"keyPattern": "Yalnızca büyük harf, rakam ve alt çizgi.",
+			"knownKey": "Bunu yukarıdaki kendi bölümünde ayarlayın.",
+			"duplicate": "İki kez listelenmiş."
+		},
+		"other": {
+			"title": "Diğer değişkenler",
+			"description": "Sunucunun ortamından okuduğu diğer tüm ayarlar. Boş değerler yok sayılır.",
+			"add": "Değişken ekle",
+			"empty": "Başka değişken yok.",
+			"namePlaceholder": "AD",
+			"nameLabel": "Değişken adı",
+			"valuePlaceholder": "değer",
+			"valueOf": "{name} değeri",
+			"valueOfVariable": "Değişkenin değeri",
+			"remove": "Kaldır: {name}",
+			"removeVariable": "Değişkeni kaldır"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Bağlı değil",
+		"connected": "Bağlı",
+		"connectedAs": "{email} olarak bağlı",
+		"plan": "{plan} planı",
+		"connect": "Bağlan",
+		"starting": "Başlatılıyor…",
+		"connecting": "Bağlanıyor…",
+		"disconnect": "Bağlantıyı kes",
+		"disconnectChatgpt": {
+			"title": "ChatGPT aboneliğinizin bağlantısı kesilsin mi?",
+			"description": "Sohbetleriniz ve tetikleyicileriniz yeniden çalışma alanının OpenAI API anahtarını kullanacak. Çalışma alanında anahtar yoksa OpenAI modelleri sizin için kullanılamaz hale gelir."
+		},
+		"disconnectClaude": {
+			"title": "Claude aboneliğinizin bağlantısı kesilsin mi?",
+			"description": "Sohbetleriniz ve tetikleyicileriniz yeniden çalışma alanının Anthropic API anahtarını kullanacak. Çalışma alanında anahtar yoksa Claude modelleri sizin için kullanılamaz hale gelir."
+		},
+		"chatgptInstructions": "OpenAI oturum açma sayfasını açın, ChatGPT hesabınızla giriş yapın ve <code>{userCode}</code> kodunu girin. Kodun geçerlilik sonu: {time}.",
+		"openSignIn": "Oturum açma sayfasını aç",
+		"waiting": "Onay bekleniyor",
+		"claudeInstructions": "Claude hesabınızla oturum açın. Erişimi onayladıktan sonra Anthropic bir kod gösterir. Kodu buraya yapıştırın. Oturum açma işleminin geçerlilik sonu: {time}.",
+		"openAnthropic": "Anthropic’i aç",
+		"pasteCode": "Kodu yapıştırın",
+		"finish": "Bağlantıyı tamamla",
+		"errors": {
+			"load": "Abonelikleriniz yüklenemedi.",
+			"codeExpired": "Oturum açma kodunun süresi doldu. Yeni bir kod almak için yeniden başlayın.",
+			"chatgptFailed": "ChatGPT oturum açma işlemi başarısız oldu.",
+			"chatgptStart": "ChatGPT oturum açma işlemi başlatılamadı.",
+			"claudeStart": "Claude oturum açma işlemi başlatılamadı.",
+			"claudeFinish": "Claude oturum açma işlemi tamamlanamadı.",
+			"disconnect": "Aboneliğinizin bağlantısı kesilemedi."
+		}
+	},
+	"overview": {
+		"noneYet": "Henüz yok",
+		"heatmap": {
+			"day": "{date}: {tokens} token / {count, plural, one {{calls} model çağrısı} other {{calls} model çağrısı}}",
+			"noActivity": "{date}: etkinlik yok",
+			"less": "Az",
+			"more": "Çok"
+		},
+		"stats": {
+			"tokens": "Token",
+			"overAYear": "Bir yılda",
+			"recordDay": "Rekor gün",
+			"noActivity": "Etkinlik yok",
+			"modelCalls": "Model çağrıları",
+			"currentStreak": "Mevcut seri",
+			"longestStreak": "En uzun seri",
+			"days": "{count, plural, one {# gün} other {# gün}}",
+			"since": "{date} tarihinden beri",
+			"startOne": "Bugün bir seri başlatın",
+			"range": "{start} ile {end} arası"
+		},
+		"activity": {
+			"title": "Etkinlik",
+			"description": "Son bir yılda {count, plural, one {# etkin gün} other {# etkin gün}}, günlük token cinsinden.",
+			"loadError": "Etkinliğiniz yüklenemedi."
+		},
+		"summary": {
+			"title": "Genel bakış",
+			"topProvider": "En çok kullanılan sağlayıcı",
+			"topModel": "En çok kullanılan model",
+			"mostActiveDay": "En etkin gün",
+			"spend": "Harcama"
+		},
+		"agents": {
+			"title": "En çok kullanılan ajanlar",
+			"empty": "Burada görmek için bir ajanla sohbet edin."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Yedek kodlarınızı kaydedin",
+			"description": "Her kod bir kez çalışır. Bu paneli kapatmadan önce kodları güvenli bir yerde saklayın.",
+			"copyAll": "Tümünü kopyala",
+			"done": "Bu kodları kaydettim",
+			"fileTitle": "{appName} yedek kodları",
+			"fileNote": "Her kod bir kez kullanılabilir."
+		},
+		"identity": {
+			"title": "Kişisel bilgiler",
+			"description": "Adınız ve avatarınız diğer çalışma alanı üyeleri tarafından görülebilir.",
+			"photo": "Profil fotoğrafı",
+			"firstName": "Ad",
+			"lastName": "Soyad",
+			"email": "E-posta",
+			"save": "Profili kaydet",
+			"updated": "Profil güncellendi.",
+			"updateError": "Profiliniz güncellenemedi."
+		},
+		"header": {
+			"fallbackName": "Profil",
+			"edit": "Profili düzenle",
+			"roles": {
+				"admin": "Yönetici",
+				"editor": "Düzenleyici",
+				"member": "Üye"
+			}
+		},
+		"messaging": {
+			"title": "Mesajlaşma kimlikleri",
+			"description": "Bir ajana mesaj gönderdiğinizde mesajlaşma sağlayıcılarının sizi nasıl tanımladığını görün.",
+			"notLinked": "Bağlı değil",
+			"linkedAs": "{name} olarak bağlı",
+			"slackLinked": "{count, plural, one {# Slack çalışma alanında bağlı} other {# Slack çalışma alanında bağlı}}",
+			"telegramUser": "Telegram kullanıcısı",
+			"whatsAppUser": "WhatsApp kullanıcısı",
+			"link": "{provider} hesabını bağla",
+			"open": "{provider} uygulamasını aç",
+			"unlink": "Bağlantıyı kaldır",
+			"generating": "Oluşturuluyor…",
+			"check": "Bağlantıyı kontrol et",
+			"checking": "Kontrol ediliyor…",
+			"slackInstructions": "Bu çalışma alanına bağlı herhangi bir Slack botuna doğrudan mesajla <code>{command}</code> gönderin. Kodun süresi 10 dakikada dolar ve yalnızca bir kez kullanılabilir.",
+			"telegramInstructions": "Botla özel bir sohbette <code>{command}</code> gönderin. Kodun süresi 10 dakikada dolar ve yalnızca bir kez kullanılabilir.",
+			"whatsAppInstructions": "Ajanın WhatsApp numarasına <code>{command}</code> gönderin. Kodun süresi 10 dakikada dolar ve yalnızca bir kez kullanılabilir.",
+			"errors": {
+				"load": "Bazı bağlı hesaplar yüklenemedi.",
+				"code": "{provider} bağlantı kodu oluşturulamadı.",
+				"unlink": "{provider} bağlantısı kaldırılamadı."
+			}
+		},
+		"subscriptions": {
+			"title": "Model abonelikleri",
+			"description": "Modelleri çalışma alanının API anahtarı yerine kendi ChatGPT veya Claude planınızla çalıştırın. Bunu yalnızca sizin sohbetleriniz ve tetikleyicileriniz kullanır.",
+			"turnedOff": "Bu çalışma alanında abonelikler kapalı. Bağlı bir plan hesabınıza bağlı kalır ancak burada kullanılmaz."
+		},
+		"mcp": {
+			"title": "Araçlar",
+			"description": "Bu çalışma alanındaki araçlara kişisel bağlantılarınızı yönetin.",
+			"rowTitle": "Kişisel MCP bağlantıları",
+			"rowDescription": "Diğer kullanıcıları veya paylaşılan çalışma alanı kimlik bilgilerini etkilemeden hesaplarınızın bağlantısını kesin.",
+			"disconnectAll": "Tümünün bağlantısını kes",
+			"disconnecting": "Bağlantı kesiliyor…",
+			"error": "MCP hesaplarınızın bağlantısı kesilemedi.",
+			"confirm": {
+				"title": "Tüm MCP hesaplarınızın bağlantısı kesilsin mi?",
+				"description": "Yalnızca bu çalışma alanındaki kişisel OAuth hesaplarınızın bağlantısı kesilecek. Diğer kullanıcılar, API anahtarları, hizmet hesapları ve paylaşılan entegrasyonlar korunur.",
+				"confirm": "Tüm hesaplarımın bağlantısını kes"
+			}
+		},
+		"password": {
+			"title": "Parola",
+			"description": "En az 8 karakter kullanın. Yalnızca Google ile giriş yapan hesaplar burada parola belirleyebilir.",
+			"current": "Mevcut parola",
+			"currentPlaceholder": "Parolanız yoksa boş bırakın",
+			"new": "Yeni parola",
+			"confirm": "Parolayı onayla",
+			"update": "Parolayı güncelle",
+			"updating": "Güncelleniyor…",
+			"updated": "Parola güncellendi.",
+			"errors": {
+				"tooShort": "Yeni parola en az 8 karakter içermelidir.",
+				"mismatch": "Yeni parolalar eşleşmiyor.",
+				"update": "Parolanız güncellenemedi."
+			}
+		},
+		"twoFactor": {
+			"title": "İki faktörlü kimlik doğrulama",
+			"description": "Her oturum açışınızda bir doğrulayıcı uygulamadan kod istensin.",
+			"qrAlt": "Doğrulayıcı uygulamanız için QR kodu",
+			"scanTitle": "Bu QR kodunu tarayın",
+			"scanDescription": "Doğrulayıcı uygulamanızı açın, bir hesap ekleyin ve gösterdiği 6 haneli kodu girin.",
+			"manualKey": "Elle kurulum anahtarı",
+			"code": "Doğrulama kodu",
+			"verify": "Doğrula ve etkinleştir",
+			"enabled": "İki faktörlü kimlik doğrulama etkin",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> yedek kod} other {<number>#</number> yedek kod}}",
+			"passwordPlaceholder": "Hesabınızın parolası varsa",
+			"totpOrBackup": "TOTP veya yedek kod",
+			"regenerate": "Yedek kodları yeniden oluştur",
+			"required": "Çalışma alanınız tarafından zorunlu",
+			"disable": "2FA’yı devre dışı bırak",
+			"apps": "1Password, Google Authenticator, Authy veya Microsoft Authenticator gibi TOTP uyumlu herhangi bir uygulamayı kullanın.",
+			"setup": "Doğrulayıcı uygulamayı kur",
+			"errors": {
+				"start": "İki faktörlü kurulum başlatılamadı.",
+				"invalidCode": "Doğrulama kodu geçersiz.",
+				"disable": "İki faktörlü kimlik doğrulama devre dışı bırakılamadı.",
+				"regenerate": "Yedek kodlar yeniden oluşturulamadı."
+			}
+		},
+		"sections": {
+			"security": "Parolanızı ve iki faktörlü kimlik doğrulamayı yönetin.",
+			"connectedAccounts": "Mesajlaşma kimliklerini, model aboneliklerini ve kişisel MCP bağlantılarını yönetin.",
+			"connectedAccountsDesktop": "Model aboneliklerini ve kişisel MCP bağlantılarını yönetin."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Yeni bellek kaydı",
+			"editTitle": "Bellek kaydını düzenle",
+			"description": "Asistanlarınızın gerektiğinde yeniden kullanabileceği kısa ve kalıcı bir bilgi.",
+			"category": "Kategori",
+			"title": "Başlık",
+			"titlePlaceholder": "Ev adresi",
+			"content": "Bilgi",
+			"contentPlaceholder": "7 Galilee Street, Villeurbanne"
+		},
+		"autoCapture": {
+			"title": "Otomatik kaydetme",
+			"description": "Sohbetlerin sizinle ilgili bilgileri hatırlamasına izin verin. Parolalara, kimlik doğrulama sırlarına veya ödeme kartı numaralarına benzeyen içerikler reddedilir.",
+			"label": "Otomatik bellek kaydetmeye izin ver"
+		},
+		"accountWide": "Bellek kayıtları hesap genelindedir ve her zaman buradan düzenlenebilir.",
+		"count": "{count, plural, one {# bellek kaydı} other {# bellek kaydı}}",
+		"search": "Bellek kayıtlarınızda arayın",
+		"searchPlaceholder": "Bellek kayıtlarınızda arayın…",
+		"collapseAll": "Tümünü daralt",
+		"expandAll": "Tümünü genişlet",
+		"addCategory": "Kategori",
+		"addMemory": "Bellek kaydı",
+		"addFirst": "İlk bellek kaydını ekleyin",
+		"moveUp": "Yukarı taşı",
+		"moveDown": "Aşağı taşı",
+		"updated": "Güncellenme: {date}",
+		"source": {
+			"conversation": "Sohbet",
+			"manual": "Elle"
+		},
+		"empty": {
+			"none": "Kayıtlı bellek kaydı yok",
+			"noneDescription": "Önce bir kategori oluşturun, ardından daha sonra hatırlamak istediğiniz bilgileri ekleyin.",
+			"noResults": "Bellek kaydı bulunamadı",
+			"noResultsDescription": "Başka bir arama terimi deneyin."
+		},
+		"category": {
+			"newTitle": "Yeni kategori",
+			"renameTitle": "Kategoriyi yeniden adlandır",
+			"description": "Bilgileri konuya göre gruplayın: ev, iş, tercihler, kişiler…",
+			"nameLabel": "Kategori adı",
+			"namePlaceholder": "Ev"
+		},
+		"deleteCategory": {
+			"title": "“{name}” silinsin mi?",
+			"description": "Bu kategori ve içindeki {count, plural, one {# bellek kaydı} other {# bellek kaydı}} kalıcı olarak silinecek.",
+			"emptyDescription": "Bu boş kategori kalıcı olarak silinecek.",
+			"confirm": "Kategoriyi sil"
+		},
+		"deleteMemory": {
+			"title": "“{name}” silinsin mi?",
+			"description": "Bu bellek kaydı artık sohbetlerinizde kullanılamayacak.",
+			"confirm": "Bellek kaydını sil"
+		},
+		"errors": {
+			"load": "Bellek kayıtlarınız şu anda tam olarak yüklenemedi.",
+			"saveCategory": "Kategori kaydedilemedi.",
+			"saveMemory": "Bellek kaydı kaydedilemedi.",
+			"deleteCategory": "Kategori silinemedi.",
+			"deleteMemory": "Bellek kaydı silinemedi.",
+			"reorder": "Kategori sırası kaydedilemedi.",
+			"preference": "Tercih kaydedilemedi."
+		}
+	},
+	"threads": {
+		"untitled": "Adsız sohbet",
+		"archivedAgent": "Arşivlenmiş ajan",
+		"unknownAgent": "Bilinmeyen ajan",
+		"selectAll": "Tümünü seç",
+		"selectAllLabel": "Tüm sohbetleri seç",
+		"select": "Seç: {name}",
+		"columns": {
+			"conversation": "Sohbet",
+			"source": "Kaynak",
+			"created": "Oluşturulma",
+			"complete": "Tamamlandı",
+			"read": "Okundu"
+		},
+		"markRead": "Okundu olarak işaretle",
+		"markUnread": "Okunmadı olarak işaretle",
+		"markReadLabel": "Sohbeti okundu olarak işaretle",
+		"markUnreadLabel": "Sohbeti okunmadı olarak işaretle",
+		"filtersTitle": "Filtreler",
+		"filtersCount": "Filtreler ({count})",
+		"searchPlaceholder": "Sohbet veya ajan ara…",
+		"clearSearch": "Aramayı temizle",
+		"from": "Başlangıç",
+		"to": "Bitiş",
+		"filters": {
+			"read": {
+				"ariaLabel": "Okunma durumu",
+				"search": "Okunma durumlarında ara…",
+				"all": {
+					"label": "Tüm okunma durumları",
+					"description": "Okunmuş ve okunmamış sohbetler",
+					"keywords": "herhangi karışık"
+				},
+				"unread": {
+					"label": "Okunmadı",
+					"description": "İlginizi bekliyor",
+					"keywords": "yeni görülmemiş"
+				},
+				"read": {
+					"label": "Okundu",
+					"description": "Zaten görüldü",
+					"keywords": "görüldü açıldı"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Tamamlanma durumu",
+				"search": "Tamamlanma durumlarında ara…",
+				"all": {
+					"label": "Tüm tamamlanma durumları",
+					"description": "Açık ve tamamlanmış sohbetler",
+					"keywords": "herhangi karışık"
+				},
+				"uncompleted": {
+					"label": "Tamamlanmadı",
+					"description": "Hâlâ etkin",
+					"keywords": "açık etkin"
+				},
+				"completed": {
+					"label": "Tamamlandı",
+					"description": "Biten sohbetler",
+					"keywords": "bitti kapalı"
+				}
+			},
+			"source": {
+				"ariaLabel": "Sohbet kaynağı",
+				"search": "Kaynaklarda ara…",
+				"all": {
+					"label": "Tüm kaynaklar",
+					"description": "Tüm sohbet kanalları",
+					"keywords": "herhangi karışık"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Harnesst’te başlatılan sohbetler"
+				},
+				"channel": "{channel} sohbetleri",
+				"api": {
+					"description": "Programatik sohbetler"
+				},
+				"trigger": {
+					"label": "Tetikleyici",
+					"description": "Zamanlanmış sohbetler"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Toplu seçenekler",
+			"optionsLabel": "{count, plural, one {# seçili sohbet için toplu seçenekler} other {# seçili sohbet için toplu seçenekler}}",
+			"deleteTitle": "Seçili sohbetler silinsin mi?",
+			"deleteDescription": "Mesajları ve çalıştırma geçmişleri kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
+			"agentNote": "Ajan: {name}"
+		},
+		"empty": {
+			"filtered": "Bu filtrelerle eşleşen sohbet yok.",
+			"none": "Henüz sohbet yok."
+		},
+		"itemLabel": "{count, plural, one {sohbet} other {sohbet}}",
+		"errors": {
+			"load": "Sohbetler yüklenemedi.",
+			"update": "Sohbet güncellenemedi.",
+			"delete": "Silme başarısız oldu."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Sandbox ekle",
+		"editTitle": "Sandbox’ı düzenle",
+		"addDescription": "Ajanların kod çalıştırabileceği bir yürütme ortamı kaydedin.",
+		"editDescription": "Bu sandbox’ın nerede çalıştığını güncelleyin. Ajanlar değişikliği bir sonraki çalıştırmalarında uygular.",
+		"provider": "Sağlayıcı",
+		"icon": "Sandbox simgesi",
+		"namePlaceholder": "ör. Veri laboratuvarı",
+		"descriptionLabel": "Açıklama (isteğe bağlı)",
+		"descriptionPlaceholder": "Bu sandbox’ın ne için kullanıldığı",
+		"urlLabels": {
+			"domain": "Alan adı",
+			"gatewayUrl": "Ağ geçidi URL’si",
+			"apiUrl": "API URL’si"
+		},
+		"secretLabels": {
+			"apiKey": "API anahtarı",
+			"gatewaySecret": "Ağ geçidi gizli anahtarı"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, korumak için boş bırakın",
+			"saved": "Kaydedildi, korumak için boş bırakın",
+			"required": "Gerekli"
+		},
+		"fields": {
+			"defaultPackages": "Varsayılan paketler",
+			"timeout": "Zaman aşımı (saniye)",
+			"defaultImage": "Varsayılan imaj",
+			"volumeMounts": "Birim bağlamaları (isteğe bağlı)",
+			"useServerProxy": "Sunucu proxy’sini kullan",
+			"gcsBucket": "GCS bucket (isteğe bağlı)",
+			"snapshotPrefix": "Anlık görüntü öneki",
+			"allowEgress": "Ağ çıkışına izin ver",
+			"region": "Bölge",
+			"snapshot": "Anlık görüntü (isteğe bağlı)",
+			"autoStop": "Otomatik durdurma (dk)"
+		},
+		"test": {
+			"button": "Bağlantıyı test et",
+			"testing": "Test ediliyor…",
+			"success": "Bağlantı başarılı.",
+			"unreachable": "Sandbox sağlayıcısına bağlanılamadı.",
+			"failed": "Sandbox bağlantısı test edilemedi."
+		},
+		"imageWarning": "{name} kaydedildi ancak görseli güncellenemedi.",
+		"errors": {
+			"generic": "Bir sorun oluştu. Lütfen tekrar deneyin."
+		}
+	},
+	"sandboxes": {
+		"title": "Yürütme ortamları",
+		"description": "OpenSandbox sanal makinelerini, Cloud Run ağ geçitlerini veya Daytona çalışma alanlarını kaydedin, ardından kod çalıştırabilmesi için birini bir ajana bağlayın.",
+		"add": "Sandbox ekle",
+		"loadError": "Sandbox’lar yüklenemedi.",
+		"empty": "Henüz sandbox yok. Ajanlara kod yürütme yeteneği vermek için bir tane ekleyin.",
+		"edit": "Sandbox’ı düzenle",
+		"editLabel": "Düzenle: {name}",
+		"delete": {
+			"title": "“{name}” silinsin mi?",
+			"description": "Bu sandbox yapılandırması çalışma alanından kalıcı olarak kaldırılacak.",
+			"confirm": "Sandbox’ı sil",
+			"label": "Sil: {name}",
+			"error": "Sandbox silinemedi."
+		},
+		"inUse": {
+			"resource": "Sandbox",
+			"consequence": "kod yürütmeyi"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Görünüm kaydedildi.",
+		"saveError": "Örnek görünümü kaydedilemedi.",
+		"preview": "Önizleme",
+		"identity": "Kimlik",
+		"appName": "Uygulama adı",
+		"appNameDescription": "Sayfa başlığı ve kenar çubuğundaki marka. {name} kullanmak için boş bırakın.",
+		"logo": "Uygulama logosu",
+		"badge": "Android bildirim rozeti",
+		"badgeHint": "JPEG, PNG veya WebP. Simge beyaz, 96×96 boyutunda bir siluete dönüştürülür."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Kimlik doğrulama ayarları kaydedildi.",
+			"googleEnabled": "Google kimlik doğrulaması etkinleştirildi.",
+			"googleDisabled": "Google kimlik doğrulaması devre dışı bırakıldı.",
+			"twoFactorRequired": "İki faktörlü kimlik doğrulama artık zorunlu.",
+			"twoFactorNotRequired": "İki faktörlü kimlik doğrulama artık zorunlu değil.",
+			"removed": "Google OAuth kimlik bilgileri kaldırıldı."
+		},
+		"errors": {
+			"save": "Kimlik doğrulama ayarları kaydedilemedi.",
+			"update": "Kimlik doğrulama ayarları güncellenemedi.",
+			"twoFactor": "İki faktörlü kimlik doğrulama gereksinimi güncellenemedi.",
+			"remove": "Google OAuth kimlik bilgileri kaldırılamadı."
+		},
+		"remove": {
+			"title": "Google OAuth kimlik bilgileri kaldırılsın mı?",
+			"description": "Yeni kimlik bilgileri yapılandırılana kadar Google ile oturum açma devre dışı kalacak.",
+			"confirm": "Kimlik bilgilerini kaldır"
+		},
+		"security": "Güvenlik",
+		"twoFactor": {
+			"title": "İki faktörlü kimlik doğrulamayı zorunlu kıl",
+			"description": "Doğrulayıcı uygulaması olmayan üyeler, bu çalışma alanını kullanabilmek için önce bir tane kurmalıdır.",
+			"label": "Tüm kullanıcılar için 2FA’yı zorunlu kıl"
+		},
+		"methods": {
+			"title": "Oturum açma yöntemleri",
+			"description": "Yalnızca Google ile kimlik doğrulama açık olmadığı sürece parolayla oturum açma her zaman kullanılabilir."
+		},
+		"google": {
+			"configured": "Yapılandırıldı, Client ID sonu: {last4}",
+			"notConfigured": "Yapılandırılmadı",
+			"label": "Google kimlik doğrulamasını etkinleştir",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"keepCurrent": "Mevcut değeri korumak için boş bırakın",
+			"redirectUri": "Yetkili yönlendirme URI’si"
+		},
+		"exclusive": {
+			"title": "Yalnızca Google ile kimlik doğrulama",
+			"description": "Parolayla oturum açmayı ve davetlerin parolayla kabul edilmesini kapatır.",
+			"label": "Yalnızca Google ile kimlik doğrulamayı zorunlu kıl"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Üyelerin bilgisayarları",
+		"allow": "Bağlı bilgisayarlara izin ver",
+		"description": "Bu sunucuyu Harnesst masaüstü uygulamasında açan üyeler, ajanların kendi bilgisayarlarında komut çalıştırmasına ve dosyalarla çalışmasına izin verebilir. Her üye yalnızca kendi bilgisayarına erişir.",
+		"error": "Bu ayar güncellenemedi."
+	},
+	"workspaceModelAccess": {
+		"title": "Faturalandırma yöntemleri",
+		"description": "Bu çalışma alanında modellerin nasıl ödenebileceği. Bir yöntemi kapatmak anahtarlarını ve bağlı planlarını korur, yalnızca kullanılmazlar.",
+		"error": "Faturalandırma yöntemleri güncellenemedi.",
+		"apiKeys": {
+			"title": "Çalışma alanı API anahtarları",
+			"description": "Çalışma alanı tarafından ödenen sağlayıcı API anahtarları ve Ollama.",
+			"label": "Çalışma alanı API anahtarlarına izin ver"
+		},
+		"subscriptions": {
+			"title": "Üye abonelikleri",
+			"description": "Her üye modelleri kendi Claude veya ChatGPT planıyla çalıştırır.",
+			"label": "Üye aboneliklerine izin ver"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Yan kanallar",
+		"description": "Her kanalı çalışma alanı için açın, ardından botunu ait olduğu ajandan yapılandırın.",
+		"loadError": "{channel} ayarları yüklenemedi.",
+		"updateError": "{channel} ayarları güncellenemedi.",
+		"botsEnabled": "Ajana özel botlar için etkin",
+		"botsDisabled": "Tüm ajan botları için devre dışı",
+		"numbersEnabled": "Ajana özel telefon numaraları için etkin",
+		"numbersDisabled": "Tüm ajan telefon numaraları için devre dışı",
+		"enableSlack": "Slack bildirimlerini etkinleştir",
+		"enableTelegram": "Telegram yan kanallarını etkinleştir",
+		"enableWhatsApp": "WhatsApp yan kanallarını etkinleştir"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Gözlemlenebilirlik ayarları kaydedildi.",
+			"enabled": "Gözlemlenebilirlik etkinleştirildi.",
+			"disabled": "Gözlemlenebilirlik devre dışı bırakıldı."
+		},
+		"errors": {
+			"save": "Gözlemlenebilirlik ayarları kaydedilemedi.",
+			"update": "Gözlemlenebilirlik ayarları güncellenemedi."
+		},
+		"sendTraces": "İzleri Langfuse’a gönder",
+		"configured": "Yapılandırıldı, genel anahtar sonu: {last4}",
+		"notConfigured": "Yapılandırılmadı",
+		"baseUrl": "Temel URL",
+		"publicKey": "Genel anahtar",
+		"secretKey": "Gizli anahtar",
+		"keepCurrent": "Mevcut değeri korumak için boş bırakın",
+		"timeout": "Saniye cinsinden zaman aşımı"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# eklendi}}",
+			"removed": "{count, plural, other {# kaldırıldı}}",
+			"noChanges": "değişiklik yok",
+			"synced": "Katalog eşitlendi, {changes} ({count, plural, one {# model} other {# model}}).",
+			"title": "Katalog",
+			"rowTitle": "Model kataloğu",
+			"description": "Tüm sağlayıcılar için en güncel model, fiyat ve yetenek listesini alın.",
+			"syncing": "Eşitleniyor…",
+			"sync": "Kataloğu eşitle"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Yalnızca üye abonelikleri",
+			"connectedTo": "Bağlı: {url}",
+			"endpointMissing": "Uç nokta yapılandırılmadı",
+			"keyEndingIn": "API anahtarı sonu: {last4}",
+			"keyConfigured": "API anahtarı yapılandırıldı",
+			"environment": "Dağıtım ortamı anahtarı",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "API anahtarı yok, yalnızca üye abonelikleri",
+			"noKey": "API anahtarı yok"
+		},
+		"status": {
+			"keySaved": "{provider} API anahtarı kaydedildi.",
+			"usesEnvironment": "{provider} artık dağıtım ortamı anahtarını kullanıyor.",
+			"usesAdc": "{provider} artık Google Application Default Credentials kullanıyor.",
+			"keyRemoved": "{provider} API anahtarı kaldırıldı.",
+			"ollamaConnected": "Ollama bağlandı. {discovered, plural, one {# model bulundu} other {# model bulundu}}, {available, plural, one {# tanesi araçları destekliyor} other {# tanesi araçları destekliyor}}.",
+			"ollamaRefreshed": "Ollama yenilendi. {discovered, plural, one {# model bulundu} other {# model bulundu}}, {available, plural, one {# tanesi araçları destekliyor} other {# tanesi araçları destekliyor}}.",
+			"ollamaDisconnected": "Ollama bağlantısı kesildi.",
+			"syncedNotRefreshed": "{summary} Aşağıdaki liste yenilenemedi, sayfayı yeniden yükleyin."
+		},
+		"errors": {
+			"syncOnMount": "Katalog eşitlenemedi. Bunun yerine mevcut katalog gösteriliyor.",
+			"sync": "Katalog eşitlenemedi. Lütfen tekrar deneyin.",
+			"keySave": "{provider} API anahtarı kaydedilemedi.",
+			"keyRemove": "{provider} API anahtarı kaldırılamadı.",
+			"ollamaConnect": "Ollama’ya bağlanılamadı. URL’nin arka uçtan erişilebilir olduğunu kontrol edin.",
+			"ollamaRefresh": "Modeller Ollama’dan yenilenemedi.",
+			"ollamaDisconnect": "Ollama bağlantısı kesilemedi.",
+			"modelUpdate": "{name} güncellenemedi. Lütfen tekrar deneyin.",
+			"defaultUpdate": "Varsayılan model güncellenemedi. Lütfen tekrar deneyin.",
+			"quickUpdate": "Hızlı model güncellenemedi. Lütfen tekrar deneyin."
+		},
+		"defaults": {
+			"title": "Varsayılanlar",
+			"description": "Bir sohbet, tetikleyici veya Slack mesajı model seçmediğinde kullanılır.",
+			"defaultModel": "Varsayılan model",
+			"defaultModelDescription": "Yeni sohbetler ve Slack sohbetleri bu modelle başlar.",
+			"automatic": "Otomatik",
+			"quickModel": "Hızlı model",
+			"quickModelDescription": "Araç seçmek gibi kısa ara adımları çalıştırır.",
+			"sameAsConversation": "Sohbetle aynı"
+		},
+		"providers": {
+			"title": "Sağlayıcılar",
+			"description": "Bir sağlayıcı bağlayın, ardından üyelerin sohbetlerde ve tetikleyicilerde seçebileceği modelleri etkinleştirin. Katalogdaki yeni modeller devre dışı başlar.",
+			"descriptionSubscriptions": "Bu çalışma alanında API anahtarları kapalı: etkin modeller her üyenin kendi Claude veya ChatGPT aboneliğiyle çalışır. Katalogdaki yeni modeller devre dışı başlar.",
+			"loadError": "Çalışma alanı modelleri yüklenemedi.",
+			"empty": "Kullanılabilir model sağlayıcısı yok.",
+			"noModels": "Model yok",
+			"enabledCount": "{enabled}/{total} etkin"
+		},
+		"subscriptionNote": "Üyeler etkin modelleri, profillerinden bağladıkları kendi {plan} abonelikleriyle de çalıştırabilir.",
+		"ollama": {
+			"baseUrl": "Ollama temel URL’si",
+			"connecting": "Bağlanıyor…",
+			"connectAndRefresh": "Bağlan ve yenile",
+			"connect": "Bağlan",
+			"disconnect": "Bağlantıyı kes",
+			"hint": "Arka uç ana makinede çalışıyorsa <mono>localhost:11434</mono>, Docker içinden <mono>host.docker.internal:11434</mono> ya da arka ucun erişebildiği herhangi bir URL’yi kullanın."
+		},
+		"key": {
+			"replacePlaceholder": "Mevcut anahtarın yerine geçecek yeni API anahtarı",
+			"label": "{provider} API anahtarı",
+			"save": "Anahtarı kaydet",
+			"replace": "Anahtarı değiştir"
+		},
+		"search": "{provider} modellerinde ara",
+		"models": {
+			"noMatch": "Aramanızla eşleşen model yok.",
+			"empty": "Bu sağlayıcı için kullanılabilir model yok.",
+			"notFoundOnOllama": "Ollama’da bulunamadı",
+			"deprecated": "Artık desteklenmiyor",
+			"noTools": "Araç desteği yok",
+			"multimodal": "Çok modlu",
+			"structuredOutput": "Yapılandırılmış çıktı",
+			"default": "Varsayılan",
+			"quick": "Hızlı",
+			"enableLabel": "Etkinleştir: {name} ({id})"
+		}
+	}
+}

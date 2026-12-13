@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "espace de travail",
+		"triggers": "déclencheurs",
+		"new": "nouveau"
+	},
+	"status": {
+		"active": "Actif",
+		"paused": "En pause"
+	},
+	"actions": {
+		"new": "Nouveau déclencheur",
+		"runNow": "Exécuter maintenant",
+		"pause": "Mettre en pause",
+		"resume": "Reprendre",
+		"duplicate": "Dupliquer"
+	},
+	"tabs": {
+		"frequency": "Fréquence",
+		"webhook": "Webhook",
+		"mcp": "Serveurs MCP",
+		"skills": "Compétences",
+		"subagents": "Sous-agents",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Notifications push",
+		"runOnce": "Exécuter une seule fois",
+		"autoComplete": "Terminer automatiquement"
+	},
+	"deleteDialog": {
+		"title": "Supprimer ce déclencheur ?",
+		"description": "Sa configuration sera supprimée définitivement. L’historique des exécutions existant n’est pas modifié.",
+		"confirm": "Supprimer le déclencheur"
+	},
+	"errors": {
+		"update": "Impossible de mettre à jour le déclencheur.",
+		"run": "Impossible d’exécuter le déclencheur.",
+		"delete": "Impossible de supprimer le déclencheur.",
+		"updateRetry": "Impossible de mettre à jour le déclencheur. Veuillez réessayer.",
+		"runRetry": "Impossible d’exécuter le déclencheur. Veuillez réessayer.",
+		"deleteRetry": "Impossible de supprimer le déclencheur. Veuillez réessayer."
+	},
+	"selectTrigger": "Sélectionner {name}",
+	"unknownAgent": "Agent inconnu",
+	"modelUnavailable": "Modèle indisponible",
+	"page": {
+		"title": "Déclencheurs",
+		"intro": "Exécutez des agents automatiquement selon une planification ou depuis un webhook externe.",
+		"searchPlaceholder": "Rechercher des déclencheurs…"
+	},
+	"new": {
+		"heading": "Comment doit-il démarrer ?",
+		"intro": "Choisissez l’événement qui lance l’agent. Le type de déclencheur ne peut plus être modifié après la création.",
+		"schedule": {
+			"title": "Planification",
+			"description": "Exécutez un agent automatiquement selon un calendrier récurrent."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Exposez une URL unique et exécutez un agent à chaque requête POST reçue."
+		}
+	},
+	"editor": {
+		"create": "Créer le déclencheur",
+		"saveError": "Impossible d’enregistrer le déclencheur.",
+		"discard": {
+			"title": "Abandonner les modifications non enregistrées ?",
+			"description": "Vos modifications du déclencheur seront perdues définitivement.",
+			"confirm": "Abandonner les modifications"
+		},
+		"name": {
+			"label": "Nom du déclencheur",
+			"placeholder": "Que fait ce déclencheur ?"
+		},
+		"project": {
+			"label": "Projet",
+			"placeholder": "Rechercher des projets",
+			"none": "Aucun projet",
+			"inherited": "L’accès est hérité de {project}.",
+			"inheritedManage": "L’accès est hérité de {project}. Le modifier ici partage tout le projet."
+		},
+		"folder": {
+			"label": "Dossier",
+			"placeholder": "Rechercher des dossiers",
+			"root": "Racine du projet"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Prévenir le propriétaire du déclencheur quand une exécution se termine, échoue ou attend une réponse.",
+		"runOnceWebhookDescription": "Mettre ce déclencheur en pause après son premier appel webhook, pour une action ponctuelle. Son exécution et son historique sont conservés, et vous pourrez le reprendre plus tard.",
+		"runOnceScheduleDescription": "Mettre ce déclencheur en pause dès qu’il se déclenche, pour un rappel ponctuel. Son exécution et son historique sont conservés, et vous pourrez le reprendre plus tard.",
+		"autoCompleteDescription": "Marquer la conversation de chaque exécution comme terminée dès qu’elle réussit. Les exécutions en échec ou en attente d’approbation restent ouvertes.",
+		"instructions": {
+			"label": "Instructions",
+			"placeholder": "Le message envoyé à l’agent à chaque exécution…"
+		},
+		"webhook": {
+			"title": "Une URL unique sera générée",
+			"description": "Chaque requête POST démarre une nouvelle conversation. Vous pourrez copier l’URL après la création du déclencheur.",
+			"overrides": "Paramètres POST facultatifs",
+			"fallback": "Toute valeur omise reprend la configuration de ce déclencheur."
+		}
+	},
+	"detail": {
+		"starting": "Démarrage…",
+		"copyError": "Impossible de copier l’URL du webhook.",
+		"ranOnce": "Exécuté une fois, désormais en pause",
+		"listeningOnce": "En attente d’une requête POST",
+		"listening": "En attente de requêtes POST",
+		"webhookDisabled": "Webhook désactivé",
+		"runsOnceAt": "Exécution unique <mono>{when}</mono>",
+		"nextRunAt": "Prochaine exécution <mono>{when}</mono>",
+		"nextRunPending": "Prochaine exécution en attente",
+		"noScheduledRuns": "Aucune exécution planifiée",
+		"modelUnavailable": "Le modèle utilisé par ce déclencheur ({model}) n’est plus disponible dans cet espace de travail, ce déclencheur ne peut donc pas s’exécuter. Choisissez un autre modèle via Modifier, ou demandez à un admin de l’espace de travail de le réactiver.",
+		"noModel": "Aucun modèle n’est disponible dans cet espace de travail, ce déclencheur ne peut donc pas s’exécuter. Demandez à un admin de l’espace de travail d’en activer un.",
+		"agent": "Agent",
+		"settings": "Paramètres",
+		"instructions": "Instructions",
+		"runHistory": "Historique des exécutions",
+		"runHistoryHint": "30 derniers jours",
+		"webhook": {
+			"addParam": "Ajouter <code>{param}</code> au lien",
+			"waitOn": "Les appels à ce lien restent ouverts jusqu’à la fin de l’exécution et renvoient la réponse de l’agent. Seul le lien copié change, pas le déclencheur.",
+			"waitOff": "Les appels à ce lien répondent immédiatement pendant que l’exécution continue en arrière-plan. Seul le lien copié change, pas le déclencheur.",
+			"appendOn": "Les instructions envoyées dans la requête sont ajoutées après celles de ce déclencheur. Seul le lien copié change, pas le déclencheur.",
+			"appendOff": "Les instructions envoyées dans la requête remplacent celles de ce déclencheur. Seul le lien copié change, pas le déclencheur.",
+			"payload": "Envoyez du JSON avec, en option, <code>agent_id</code>, <code>model_id</code> et <code>instructions</code>. Les champs omis prennent les valeurs par défaut affichées ici."
+		}
+	},
+	"summary": {
+		"title": "Ce que fait ce déclencheur",
+		"theAgent": "l’agent",
+		"schedule": "{schedule}, {agent} démarre une nouvelle conversation et exécute ces instructions en autonomie.",
+		"cron": "Selon la planification {cron}, {agent} démarre une nouvelle conversation et exécute ces instructions en autonomie.",
+		"webhook": "Quand ce webhook reçoit une requête POST, {agent} démarre une nouvelle conversation avec ces valeurs par défaut et les paramètres fournis."
+	},
+	"list": {
+		"noProject": "Aucun projet",
+		"projectNotVisible": "Projet non visible",
+		"optionState": "{label} : {enabled, select, true {activé} other {désactivé}}",
+		"on": "Activé",
+		"off": "Désactivé",
+		"copyName": "{name} (copie)",
+		"duplicated": "Dupliqué sous le nom « {name} » et mis en pause.",
+		"duplicateError": "Impossible de dupliquer le déclencheur.",
+		"selectAllTriggers": "Sélectionner tous les déclencheurs",
+		"selectAll": "Tout sélectionner",
+		"columns": {
+			"agent": "Agent",
+			"project": "Projet",
+			"frequency": "Fréquence",
+			"nextRun": "Prochaine exécution",
+			"visibility": "Visibilité",
+			"options": "Options",
+			"usage": "Ce mois-ci"
+		},
+		"onRequest": "Sur requête",
+		"bulkDelete": {
+			"title": "Supprimer les déclencheurs sélectionnés ?",
+			"description": "Leurs configurations seront supprimées définitivement. L’historique des exécutions existant n’est pas modifié.",
+			"failed": "Échec de la suppression."
+		},
+		"empty": {
+			"title": "Aucun déclencheur pour l’instant",
+			"description": "Exécutez un agent selon une planification ou depuis un webhook externe."
+		},
+		"noMatch": "Aucun déclencheur ne correspond à « {search} ».",
+		"clearSearch": "Effacer la recherche",
+		"noScopeMatch": "Aucun déclencheur ne correspond à ce filtre de visibilité.",
+		"noActive": "Aucun déclencheur actif.",
+		"noPaused": "Aucun déclencheur en pause."
+	},
+	"card": {
+		"options": "Options du déclencheur",
+		"runOnceHint": "Ce déclencheur se met en pause dès qu’il se déclenche.",
+		"autoComplete": "Se termine automatiquement",
+		"autoCompleteHint": "La conversation de chaque exécution est marquée comme terminée dès qu’elle réussit.",
+		"modelUnavailableHint": "Le modèle utilisé par ce déclencheur ({model}) n’est plus disponible, il ne peut donc pas s’exécuter.",
+		"noModelHint": "Aucun modèle n’est disponible dans cet espace de travail, ce déclencheur ne peut donc pas s’exécuter."
+	},
+	"resources": {
+		"noAgentTitle": "Sélectionnez d’abord un agent",
+		"noAgentDescription": "Ses outils autorisés, sa sandbox, ses compétences et ses sous-agents apparaîtront ici.",
+		"loading": "Chargement des ressources de l’agent…",
+		"loadError": "Impossible de charger les ressources de cet agent.",
+		"search": {
+			"mcp": "Rechercher des serveurs MCP et des outils",
+			"skills": "Rechercher des compétences",
+			"subagents": "Rechercher des sous-agents",
+			"sandbox": "Rechercher des sandbox"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Projet lié",
+		"group": "Groupe",
+		"project": "Projet"
+	},
+	"nextRuns": {
+		"title": "Prochaines exécutions",
+		"error": "Impossible de calculer cette planification.",
+		"empty": "Choisissez une planification pour voir les prochaines exécutions."
+	},
+	"runHistory": {
+		"empty": "Aucune exécution pour l’instant.",
+		"running": "En cours",
+		"failed": "Échec"
+	},
+	"timezone": {
+		"searchLabel": "Rechercher des fuseaux horaires",
+		"searchPlaceholder": "Rechercher un fuseau horaire…",
+		"empty": "Aucun fuseau horaire trouvé."
+	},
+	"defaultModel": {
+		"agent": "Par défaut de l’agent",
+		"workspace": "Par défaut de l’espace de travail"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Tous les jours",
+			"weekdays": "En semaine (lun.–ven.)",
+			"weekly": "Une fois par semaine",
+			"biweekly": "Toutes les deux semaines",
+			"monthly": "Une fois par mois",
+			"custom": "Personnalisé…",
+			"raw": "Cron personnalisé"
+		},
+		"at": "à",
+		"openTimePicker": "Ouvrir le sélecteur d’heure",
+		"on": "Le",
+		"onDay": "Le jour",
+		"repeatEvery": "Répéter tous les",
+		"units": {
+			"day": "{count, plural, one {jour} other {jours}}",
+			"week": "{count, plural, one {semaine} other {semaines}}",
+			"days": "jours",
+			"weeks": "semaines"
+		},
+		"onDays": "Les jours",
+		"editAsCustom": "Modifier en personnalisé",
+		"timezone": "Fuseau horaire",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, one {#er} other {#e}}",
+		"daily": "Tous les jours",
+		"weekdays": "En semaine",
+		"weekly": "Chaque {day}",
+		"biweekly": "Toutes les deux semaines le {day}",
+		"monthly": "Tous les mois le {day, selectordinal, one {#er} other {#}}",
+		"everyNDays": "{count, plural, one {Tous les jours} other {Tous les # jours}}",
+		"weeklyOn": "Chaque semaine le {days}",
+		"biweeklyOn": "Toutes les deux semaines le {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} à {time}",
+		"today": "Aujourd’hui, {time}",
+		"tomorrow": "Demain, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

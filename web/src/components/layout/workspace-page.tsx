@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Fragment } from "react";
 
 import { PageContainer } from "@/components/layout/page-container";
@@ -60,6 +61,7 @@ export function WorkspacePage({
 	fullWidth = false,
 	children,
 }: WorkspacePageProps) {
+	const t = useTranslations("layout.workspacePage");
 	const workspaceName = useWorkspacesStore((state) =>
 		state.workspaces.find((workspace) => workspace.id === state.activeWorkspaceId)?.name,
 	);
@@ -72,7 +74,7 @@ export function WorkspacePage({
 						href="/"
 						className="min-w-0 truncate rounded-[3px] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35"
 					>
-						{workspaceName ?? "workspace"}
+						{workspaceName ?? t("workspaceFallback")}
 					</Link>
 					<span className="mx-1.5 shrink-0 text-ghost dark:text-panel-dim">
 						/

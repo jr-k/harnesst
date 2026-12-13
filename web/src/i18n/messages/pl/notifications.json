@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Link w tym powiadomieniu jest niekompletny.",
+		"noWorkspaceAccess": "Nie masz już dostępu do tego obszaru roboczego.",
+		"switchFailed": "Nie udało się przełączyć do obszaru roboczego z powiadomienia.",
+		"errorTitle": "Nie udało się otworzyć rozmowy",
+		"opening": "Otwieranie rozmowy…"
+	}
+}

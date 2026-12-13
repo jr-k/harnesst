@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "Keskustelua ei voitu aloittaa. Yritä uudelleen.",
+		"chooseAgentLabel": "Valitse agentti. Pyyhkäise ylös seuraavaan agenttiin tai alas edelliseen. Nykyinen agentti: {name}",
+		"swipeHint": "Vaihda agenttia pyyhkäisemällä ylös tai alas",
+		"loadingAgent": "Ladataan agenttia",
+		"prompt": "Kysy mitä tahansa aloittaaksesi"
+	},
+	"readiness": {
+		"sandboxUnavailable": "Tämän agentin hiekkalaatikko ei ole juuri nyt käytettävissä.",
+		"toolsNotConfigured": "Joitakin MCP-työkaluja ei ole määritetty."
+	},
+	"selectAgent": {
+		"title": "Keskustele agentin kanssa",
+		"description": "Valitse agentti aloittaaksesi keskustelun",
+		"searchPlaceholder": "Hae agenttia…",
+		"empty": "Agentteja ei löytynyt."
+	},
+	"contextGauge": {
+		"title": "Kontekstiikkuna",
+		"tokens": "{count, plural, one {{value} tokeni} other {{value} tokenia}}",
+		"tokensOfWindow": "{used} / {window} tokenia",
+		"tokensOfWindowPercent": "{used} / {window} tokenia ({percent})",
+		"usageBySource": "Kontekstiikkunan käyttö lähteittäin",
+		"segments": {
+			"system": "Järjestelmäkehote",
+			"tools": "Työkalujen määritelmät",
+			"messages": "Keskustelu"
+		},
+		"toolsLoaded": "{loaded}/{available} työkalua ladattu",
+		"toolsLoadedWithMode": "{loaded}/{available} työkalua ladattu / tila {mode}",
+		"systemHint": "Ohjeet, MCP-palvelinten konteksti, taidot ja valjaat",
+		"harnessFootprint": "<strong>Valjaiden jalanjälki: {tokens} tokenia</strong> ({percent} viimeisimmästä pyynnöstä), lähetetään uudelleen jokaisessa mallikutsussa.",
+		"hiddenTools": "Kaikkien työkalujen lataaminen lisäisi noin {tokens} tokenia.",
+		"reasoning": "Päättely (viimeisin vastaus)",
+		"effort": "Panostus: {effort}",
+		"output": "Tuloste (viimeisin vastaus)",
+		"cached": "Luettu välimuistista",
+		"nearLimit": "Tämä keskustelu on lähellä mallin rajaa. Vanhemmat viestit tiivistetään automaattisesti tilan vapauttamiseksi.",
+		"measured": "Viimeisin mallipyyntö palveluntarjoajan raportoimana. Jako lähteittäin on arvio.",
+		"estimated": "Arvioitu: palveluntarjoaja ei raportoinut käyttöä viimeisimmästä pyynnöstä.",
+		"unknownWindow": "Tämän mallin kontekstiikkunan kokoa ei tiedetä."
+	},
+	"promptQueue": {
+		"moved": "Kehote siirretty sijaan {position}/{total}.",
+		"queued": "{count, plural, one {# kehote jonossa} other {# kehotetta jonossa}}",
+		"runsInOrder": "Suoritetaan järjestyksessä",
+		"reorderHint": "Järjestä vetämällä. Käytä tästä kahvasta ylä- tai alanuolta.",
+		"reorderLabel": "Järjestä jonossa oleva kehote {position}",
+		"attachment": "Liite",
+		"attachments": "{count, plural, one {# liite} other {# liitettä}}",
+		"sendNowBlocked": "Käsittele odottava hyväksyntä ennen tämän kehotteen lähettämistä.",
+		"sendNowHint": "Pysäytä nykyinen vastaus ja lähetä tämä kehote seuraavaksi.",
+		"sendNowLabel": "Lähetä jonossa oleva kehote nyt",
+		"sendNow": "Lähetä nyt",
+		"editLabel": "Muokkaa jonossa olevaa kehotetta",
+		"removeLabel": "Poista jonossa oleva kehote"
+	},
+	"skillMenu": {
+		"label": "Taidot",
+		"loading": "Ladataan taitoja…",
+		"noMatch": "Mikään taito ei vastaa hakua ”{query}”.",
+		"empty": "Tässä työtilassa ei ole vielä taitoja.",
+		"sections": {
+			"agent": "Tämä agentti",
+			"library": "Kirjasto"
+		}
+	},
+	"toolModes": {
+		"noTools": "Ei työkaluja",
+		"eager": "Ennakoiva",
+		"lazy": "Laiska",
+		"precision": "Tarkka",
+		"forceAll": "Pakota kaikki"
+	},
+	"resources": {
+		"title": "Keskustelun resurssit",
+		"description": "Valitse, mitä MCP-palvelimia, taitoja, hiekkalaatikoita ja aliagentteja tämä keskustelu voi käyttää.",
+		"search": {
+			"servers": "Hae MCP-palvelimia…",
+			"skills": "Hae taitoja…",
+			"sandboxes": "Hae hiekkalaatikoita…",
+			"subagents": "Hae aliagentteja…"
+		},
+		"modeOverride": "{mode} ohittaa nämä valinnat.",
+		"modeDetail": {
+			"lazy": "Kaikki liitetyt resurssit ovat käytettävissä, ja MCP-palvelimet valitaan automaattisesti kullekin kehotteelle. Vaihda tilaan {eager} tai {precision} valitaksesi ne itse.",
+			"noTools": "Yksikään MCP-palvelin, taito, hiekkalaatikko tai aliagentti ei ole käytettävissä. Vaihda tilaan {eager} tai {precision} valitaksesi ne.",
+			"forceAll": "Kaikki liitetyt resurssit ja sallitut MCP-työkalut ovat käytettävissä. Vaihda tilaan {eager} tai {precision} valitaksesi ne itse."
+		},
+		"connectTimeout": "Yhteys kohteeseen {name} aikakatkaistiin.",
+		"connectError": "Kohdetta {name} ei voitu yhdistää.",
+		"tabs": {
+			"servers": "MCP-palvelimet",
+			"skills": "Taidot",
+			"sandbox": "Hiekkalaatikko",
+			"agents": "Agentit",
+			"subagents": "Aliagentit"
+		},
+		"connectAccount": "Yhdistä tilisi käyttääksesi sitä täällä",
+		"waiting": "Odotetaan…",
+		"connect": "Yhdistä",
+		"disableForConversation": "Poista {name} käytöstä tässä keskustelussa",
+		"enableForConversation": "Ota {name} käyttöön tässä keskustelussa",
+		"resourceWarning": "{warning} Agentti voi silti vastata ilman tätä resurssia.",
+		"checkAgain": "Tarkista uudelleen",
+		"clearSearch": "Tyhjennä resurssihaku",
+		"loading": "Ladataan resursseja…",
+		"all": {
+			"servers": "Kaikki MCP-palvelimet",
+			"skills": "Kaikki taidot",
+			"sandboxes": "Kaikki hiekkalaatikot",
+			"subagents": "Kaikki aliagentit"
+		},
+		"needsConnection": "Vaatii yhteyden",
+		"connected": "Yhdistetty",
+		"empty": {
+			"servers": {
+				"title": "Ei MCP-palvelimia",
+				"description": "Tällä agentilla ei ole käytössä MCP-palvelimia."
+			},
+			"skills": {
+				"title": "Ei taitoja",
+				"description": "Tällä agentilla ei ole käytössä taitoja."
+			},
+			"sandboxes": {
+				"title": "Ei hiekkalaatikoita",
+				"description": "Tällä agentilla ei ole käytössä hiekkalaatikkoa."
+			},
+			"subagents": {
+				"title": "Ei aliagentteja",
+				"description": "Tällä agentilla ei ole käytössä aliagentteja."
+			}
+		},
+		"serverConnected": "{name} yhdistetty",
+		"serverConnectedFallback": "Palvelin yhdistetty",
+		"enabledCount": "<strong>{enabled}</strong>/{total} käytössä",
+		"noMatches": "Ei osumia",
+		"noMatchesDescription": "Mikään resurssi ei vastaa hakua ”{query}”."
+	},
+	"composer": {
+		"billing": {
+			"label": "Laskutus",
+			"groupLabel": "Mikä tunniste maksaa tämän keskustelun",
+			"apiKey": "API-avain",
+			"account": "Tili",
+			"noApiKeyAdmin": "Työtilalla ei ole palveluntarjoajan {provider} API-avainta. Lisää se työtilan asetuksissa.",
+			"noApiKey": "Työtilalla ei ole palveluntarjoajan {provider} API-avainta. Pyydä työtilan järjestelmänvalvojaa lisäämään se.",
+			"noSubscription": "Et ole yhdistänyt {subscription}-tilausta. Yhdistä se tilisi asetuksissa.",
+			"billedToApiKey": "Tokenit laskutetaan työtilan API-avaimelta.",
+			"billedToSubscription": "Tokenit laskutetaan {subscription}-tilaukseltasi.",
+			"notSetUp": "(ei määritetty)",
+			"active": "(aktiivinen)",
+			"askAdminForApiKey": "Pyydä työtilan järjestelmänvalvojaa lisäämään palveluntarjoajan {provider} API-avain."
+		},
+		"codeMode": {
+			"short": "Koodi",
+			"label": "Kooditila",
+			"turnOff": "Poista kooditila käytöstä tässä keskustelussa",
+			"turnOn": "Ota kooditila käyttöön tässä keskustelussa",
+			"needsSandbox": "Kooditila vaatii agentin hiekkalaatikon, joka on pois käytöstä tässä keskustelussa",
+			"hint": "Kooditila: agentti suorittaa MCP-työkalunsa skripteistä hiekkalaatikossaan"
+		},
+		"effortAuto": "Automaattinen",
+		"effort": {
+			"label": "Päättely",
+			"section": "Päättelyn panostus",
+			"default": "Oletus ({effort})"
+		},
+		"imagesUnavailable": "Kuvat eivät ole käytettävissä tällä mallilla ja agentilla.",
+		"errors": {
+			"statsLoad": "Keskustelun tilastoja ei voitu ladata.",
+			"modelChange": "Keskustelun mallia ei voitu vaihtaa.",
+			"effortChange": "Päättelyn panostusta ei voitu muuttaa.",
+			"codeModeChange": "Kooditilaa ei voitu muuttaa.",
+			"billingChange": "Laskutustiliä ei voitu vaihtaa.",
+			"queueUpdate": "Jonossa olevaa kehotetta ei voitu päivittää.",
+			"queueReconnect": "Yhdistä agentin MCP-palvelin uudelleen ennen tämän kehotteen lisäämistä jonoon.",
+			"queueAdd": "Kehotetta ei voitu lisätä jonoon.",
+			"send": "Viestiä ei voitu lähettää.",
+			"fileSupportPending": "Tiedostotukea tarkistetaan vielä. Yritä hetken kuluttua uudelleen.",
+			"modelsLoading": "Malleja ladataan vielä. Yritä hetken kuluttua uudelleen.",
+			"editWithAttachments": "Lähetä tai poista nykyiset liitteet ennen muokkaamista.",
+			"queueEditStart": "Tätä jonossa olevaa kehotetta ei voi enää muokata.",
+			"queueEditClose": "Jonossa olevan kehotteen muokkausta ei voitu sulkea.",
+			"queueRemove": "Jonossa olevaa kehotetta ei voitu poistaa.",
+			"queueSendNow": "Jonossa olevaa kehotetta ei voitu lähettää nyt.",
+			"queueReorder": "Kehotejonoa ei voitu järjestää uudelleen."
+		},
+		"connect": "Yhdistä",
+		"toolMode": {
+			"label": "Työkalutila",
+			"agentDefault": "Agentin oletus",
+			"agentDefaultWithMode": "Agentin oletus ({mode})",
+			"changed": "Työkalutilaksi asetettu {mode} seuraavalle viestille.",
+			"usesSelections": "Käyttää resurssivalintoja",
+			"overridesSelections": "Ohittaa resurssivalinnat",
+			"current": "Työkalutila: {mode}",
+			"currentDefault": "Työkalutila: {mode} (agentin oletus)",
+			"descriptions": {
+				"agentDefault": "noudata agentin määrityksiä",
+				"eager": "lataa kaikki työkalut käytössä olevista MCP-palvelimista",
+				"precision": "etsi olennaiset työkalut käytössä olevista MCP-palvelimista",
+				"noTools": "poista kaikki keskustelun resurssit käytöstä",
+				"lazy": "ota kaikki resurssit käyttöön; valitse MCP:t kehotekohtaisesti",
+				"forceAll": "ota kaikki resurssit käyttöön; lataa kaikki MCP-työkalut"
+			}
+		},
+		"noModel": {
+			"title": "Tälle työtilalle ei ole määritetty mallia",
+			"descriptionAdmin": "Ota mallipalveluntarjoaja käyttöön asetuksissa aloittaaksesi keskustelun.",
+			"description": "Pyydä työtilan järjestelmänvalvojaa ottamaan mallipalveluntarjoaja käyttöön.",
+			"action": "Määritä mallit",
+			"banner": "Tälle työtilalle ei ole määritetty mallia.",
+			"bannerAdmin": "Ota mallipalveluntarjoaja käyttöön aloittaaksesi keskustelun."
+		},
+		"queueStarted": "Kehote on jo käynnistynyt, joten sitä ei voi enää muokata.",
+		"editing": {
+			"title": "Muokataan jonossa olevaa kehotetta",
+			"hint": "Tallenna lähettämällä",
+			"cancel": "Peruuta jonossa olevan kehotteen muokkaus",
+			"attachmentsLocked": "Liitteitä ei voi muuttaa jonossa olevaa kehotetta muokattaessa"
+		},
+		"removeSkill": "Poista taito {name}",
+		"placeholder": {
+			"reply": "Vastaa agentille {name}…",
+			"default": "Kysy mitä tahansa…"
+		},
+		"options": {
+			"open": "Avaa keskusteluasetukset",
+			"title": "Keskusteluasetukset",
+			"close": "Sulje keskusteluasetukset"
+		},
+		"addFiles": "Lisää tiedostoja",
+		"stats": {
+			"title": "Keskustelun tilastot",
+			"description": "Palveluntarjoajan raportoima käyttö tähän keskusteluun tallennetuista mallivastauksista. Sisäisiä reitityskutsuja ei sisällytetä.",
+			"loading": "Ladataan uusimpia tilastoja…",
+			"totalTokens": "Tokenit yhteensä",
+			"inputTokens": "Syötetokenit",
+			"outputTokens": "Tulostetokenit",
+			"contextLoading": "Kontekstin lataus",
+			"contextLoadingHint": "Alkusyöte on ensimmäinen mallipyyntö. Myöhempi syöte on kaikkien sitä seuraavien pyyntöjen summa, mukaan lukien uudelleen lähetetty konteksti.",
+			"initialInput": "Alkusyöte",
+			"laterInput": "Myöhempi syöte",
+			"inputAfterTools": "Syöte työkalujen jälkeen",
+			"toolsCounting": "<strong>Miten työkalut lasketaan:</strong> työkalujen skeemat ovat osa mallin syötettä, työkalukutsujen argumentit ovat mallin tulostetta, ja työkalujen tuloksista tulee mallin syötettä myöhemmässä kutsussa. Itse työkalun suorittaminen ei kuluta mallin tokeneita. Palveluntarjoajat eivät raportoi tarkkaa tokenijakoa lähteittäin.",
+			"inputByCall": "Mallin syöte kutsuittain",
+			"inputByCallHint": "Jokainen rivi on koko kyseiselle kutsulle lähetetty konteksti, ei vain edellisen kutsun jälkeen lisätyt uudet tokenit.",
+			"messages": "Viestit",
+			"yourMessages": "Sinun viestisi",
+			"assistantMessages": "Avustajan viestit",
+			"modelCalls": "Mallikutsut",
+			"toolCalls": "Työkalukutsut",
+			"cachedInputTokens": "Välimuistissa olevat syötetokenit",
+			"reasoningTokens": "Päättelytokenit",
+			"noUsage": "Tokenien käyttötietoja ei ole saatavilla tämän keskustelun vastauksille.",
+			"notAvailable": "Ei saatavilla",
+			"phases": {
+				"initial": "Alkulataus",
+				"followUp": "Jatko",
+				"afterTools": "Työkalujen tulosten jälkeen"
+			},
+			"call": "Kutsu {number}",
+			"callInput": "{tokens} sisään",
+			"callOutput": "{output} ulos / {total} yhteensä"
+		},
+		"contextUsage": "Kontekstiikkunan käyttö",
+		"context": "Konteksti",
+		"model": {
+			"label": "Malli",
+			"select": "Valitse malli",
+			"dialogTitle": "Valitse malli",
+			"dialogDescription": "Valitse tätä keskustelua käyttävä malli",
+			"search": "Hae malleja…",
+			"empty": "Malleja ei löytynyt.",
+			"configure": "Määritä mallit"
+		},
+		"readOnly": "Tämä keskustelu on vain luku -tilassa",
+		"waitForRun": "Odota nykyisen suorituksen päättymistä",
+		"reopening": "Avataan uudelleen…",
+		"reopen": "Avaa keskustelu uudelleen",
+		"stopping": "Pysäytetään nykyistä vastausta",
+		"stop": "Pysäytä nykyinen vastaus",
+		"resourcesButton": {
+			"label": "Resurssit",
+			"reviewLabel": "Tarkista agentin saavuttamattomat resurssit",
+			"viewLabel": "Näytä yhdistetyt resurssit",
+			"reviewTitle": "Jotkin agentin resurssit eivät ole käytettävissä",
+			"viewTitle": "Näytä agentin resurssit",
+			"connect": "Yhdistä"
+		}
+	},
+	"thread": {
+		"thisConversation": "tämä keskustelu",
+		"untitled": "Nimetön keskustelu",
+		"errors": {
+			"resourcesUpdate": "Keskustelun resursseja ei voitu päivittää.",
+			"memoriesUpdate": "Keskustelun muisteja ei voitu päivittää.",
+			"complete": "Keskustelua ei voitu merkitä valmiiksi.",
+			"reopen": "Keskustelua ei voitu avata uudelleen.",
+			"readState": "Lukutilaa ei voitu päivittää.",
+			"delete": "Keskustelua ei voitu poistaa.",
+			"retryInitial": "Alkuperäistä viestiä ei voitu yrittää uudelleen.",
+			"send": "Viestiä ei voitu lähettää.",
+			"load": "Tätä keskustelua ei voitu ladata."
+		},
+		"completion": {
+			"ownerOnly": "Vain keskustelun omistaja voi muuttaa valmiustilaa",
+			"waitForPrompts": "Odota aktiivisten ja jonossa olevien kehotteiden päättymistä",
+			"reopenConversation": "Avaa keskustelu uudelleen",
+			"completeConversation": "Merkitse keskustelu valmiiksi",
+			"markCompleted": "Merkitse keskustelu valmiiksi",
+			"reopen": "Avaa uudelleen",
+			"complete": "Valmis"
+		},
+		"delete": {
+			"title": "Poistetaanko tämä keskustelu?",
+			"description": "Viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota.",
+			"confirm": "Poista keskustelu"
+		},
+		"read": {
+			"markRead": "Merkitse luetuksi",
+			"markUnread": "Merkitse lukemattomaksi",
+			"markConversationRead": "Merkitse keskustelu luetuksi",
+			"markConversationUnread": "Merkitse keskustelu lukemattomaksi",
+			"markAsRead": "Merkitse luetuksi",
+			"markAsUnread": "Merkitse lukemattomaksi"
+		},
+		"mobile": {
+			"state": "Keskustelun tila",
+			"complete": "Valmis",
+			"inProgress": "Käynnissä",
+			"read": "Luettu",
+			"unread": "Lukematon",
+			"context": "Konteksti",
+			"memories": "Muistit",
+			"disableMemories": "Poista muistit käytöstä tässä keskustelussa",
+			"enableMemories": "Ota muistit käyttöön tässä keskustelussa",
+			"memoriesOn": "Tämä agentti voi käyttää tallennettua kontekstiasi tässä keskustelussa.",
+			"memoriesOff": "Tallennettua kontekstia ei käytetä tässä keskustelussa.",
+			"manageMemories": "Hallitse tallennettuja muisteja"
+		},
+		"modelUnavailableWithId": "Tämän keskustelun käyttämä malli ({model}) ei ole enää saatavilla tässä työtilassa. Valitse alta toinen malli tai pyydä työtilan järjestelmänvalvojaa palauttamaan se.",
+		"modelUnavailable": "Tämän keskustelun käyttämä malli ei ole enää saatavilla tässä työtilassa. Valitse alta toinen malli tai pyydä työtilan järjestelmänvalvojaa palauttamaan se.",
+		"checkAgain": "Tarkista uudelleen",
+		"readOnly": {
+			"admin": "Tarkastelet järjestelmänvalvojana; tämä keskustelu kuuluu toiselle käyttäjälle ja on vain luku -tilassa.",
+			"project": "Tämä keskustelu on jaettu projektinsa kautta ja on vain luku -tilassa.",
+			"archived": "Tähän keskusteluun liitetty agentti on arkistoitu. Keskustelu säilytetään vain luku -tilassa, jotta voit edelleen tarkastella aiempia viestejäsi."
+		}
+	},
+	"conversation": {
+		"historyError": "Keskusteluhistoriaa ei voitu ladata.",
+		"retryHistory": "Yritä ladata historia uudelleen",
+		"empty": {
+			"firstResponseFailed": "Ensimmäinen vastaus epäonnistui ennen kuin yhtään viestiä tallennettiin.",
+			"firstMessageNotSaved": "Tämän keskustelun ensimmäistä viestiä ei tallennettu.",
+			"noMessages": "Tässä keskustelussa ei ole tallennettuja viestejä."
+		},
+		"retryOriginal": "Yritä alkuperäistä viestiä uudelleen",
+		"sources": "Lähteet",
+		"promptSent": "Kehote lähetetty: {time}",
+		"responseTime": "Vastausaika: {duration}",
+		"invokedSkill": "Käytti taitoa {name}",
+		"sendingQueued": "Lähetetään jonossa olevaa viestiä",
+		"sideChannel": {
+			"fallback": "Sivukanava",
+			"context": "konteksti",
+			"messages": "{count, plural, one {# viesti} other {# viestiä}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "Vastausta ei voitu lähettää.",
+		"openLink": "Avaa linkki",
+		"submit": "Lähetä",
+		"decline": "Hylkää",
+		"cancelTool": "Peruuta työkalu"
+	},
+	"sudo": {
+		"notConnectedHint": "Tämä tietokone ei ole yhdistetty. Avaa Harnesst-sovellus siinä ja yritä uudelleen.",
+		"notConnected": "Tämä tietokone ei ole yhdistetty.",
+		"loadError": "Sudo-asetuksia ei voitu ladata.",
+		"sendError": "Vastausta ei voitu lähettää.",
+		"enterPassword": "Anna tämän tietokoneen istunnon salasana, jotta tämä komento voi käyttää sudoa.",
+		"savedPassword": "Tallennettu istunnon salasana vastaa sudolle tämän komennon osalta.",
+		"checking": "Tarkistetaan sudo-asetuksia…",
+		"passwordLabel": "Istunnon salasana",
+		"saveHint": "Hyväksy aina tallentaa tämän salasanan salattuna tälle tietokoneelle, joten myöhemmät sudo-komennot suoritetaan kysymättä. Voit poistaa sen kohdassa Asetukset, Tietokone.",
+		"approve": "Hyväksy",
+		"alwaysApprove": "Hyväksy aina",
+		"deny": "Estä"
+	},
+	"share": {
+		"title": "Jaa keskustelu",
+		"short": "Jaa",
+		"description": "Julkaise vain luku -tilainen tilannekuva. Myöhemmin lisätyt uudet viestit eivät näy jaetussa versiossa.",
+		"loadError": "Jakamisen tilaa ei voitu ladata",
+		"published": "Keskustelu julkaistu",
+		"publishError": "Keskustelua ei voitu julkaista",
+		"linkCopied": "Julkinen linkki kopioitu",
+		"copyError": "Julkista linkkiä ei voitu kopioida",
+		"removed": "Julkaisu poistettu",
+		"menu": {
+			"active": "Vain luku -tilainen tilannekuva on aktiivinen. Avaa se kopioidaksesi tai peruuttaaksesi linkin.",
+			"inactive": "Julkaise vain luku -tilainen tilannekuva ja lähetä sen yksityinen linkki."
+		},
+		"status": {
+			"checking": "Tarkistetaan jakamisen tilaa",
+			"active": "Jakaminen aktiivinen",
+			"private": "Keskustelu yksityinen"
+		},
+		"hint": {
+			"disabled": "Käytettävissä, kun keskustelussa on viestejä ja agentti on joutilaana",
+			"enabled": "Julkaise vain luku -tilainen tilannekuva yksityisellä linkillä"
+		},
+		"anyoneCanView": "Kuka tahansa linkin saanut voi tarkastella tätä tilannekuvaa",
+		"viewersCannot": "He eivät voi lähettää viestejä, hyväksyä työkaluja eivätkä olla vuorovaikutuksessa agentin kanssa.",
+		"publicLink": "Keskustelun julkinen linkki",
+		"linkStaysActive": "Linkki pysyy aktiivisena, kunnes lopetat sen jakamisen.",
+		"stopSharing": "Lopeta jakaminen",
+		"copyLink": "Kopioi linkki",
+		"publishing": "Julkaistaan…",
+		"publish": "Julkaise tilannekuva",
+		"confirm": {
+			"title": "Lopetetaanko tämän keskustelun jakaminen?",
+			"description": "Julkinen linkki lakkaa toimimasta välittömästi."
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} ms",
+			"seconds": "{seconds} s",
+			"minutes": "{minutes} min {seconds} s"
+		},
+		"ask": "Kysy agentilta {name}",
+		"task": "Tehtävä",
+		"error": "Virhe",
+		"progress": "<count>{completed}/{total}</count> valmiina",
+		"synthesizing": "Kootaan tuloksia…"
+	},
+	"tools": {
+		"codeExecution": "Koodin suoritus",
+		"webSearch": "Verkkohaku",
+		"errors": {
+			"allowAllComputer": "Kaikkia tietokonetoimintoja ei voitu sallia.",
+			"alwaysAllow": "Tätä työkalua ei voitu sallia aina.",
+			"loadOutput": "Työkalun tulostetta ei voitu ladata."
+		},
+		"sections": {
+			"parameters": "Parametrit",
+			"denied": "Estetty",
+			"yourAnswer": "Vastauksesi",
+			"error": "Virhe",
+			"result": "Tulos"
+		},
+		"deniedDetail": "Käyttäjä esti, työkalua ei suoritettu.",
+		"approve": "Hyväksy",
+		"deny": "Estä",
+		"customAnswer": "Mukautettu vastaus",
+		"customAnswerHint": "Vastaa työkalun sijaan tarkentaaksesi pyyntöä",
+		"customAnswerPlaceholder": "Kerro agentille, mitä tehdä sen sijaan tai miten tätä kutsua tarkennetaan",
+		"sendAnswer": "Lähetä vastaus",
+		"alwaysAllow": "Salli aina",
+		"alwaysAllowHint": "Lopeta kysyminen ennen kuin {tool} suoritetaan tällä agentilla",
+		"allowing": "Sallitaan…",
+		"allowAllComputer": "Salli kaikki tietokonetoiminnot",
+		"approvalSettings": "Hyväksyntäasetukset",
+		"showBrowser": "Näytä selain",
+		"output": {
+			"loading": "Ladataan koko tulostetta ({size})…",
+			"preview": "Näytetään ensimmäiset {shown}/{total}.",
+			"retry": "Yritä uudelleen",
+			"millionChars": "{value} M merkkiä",
+			"thousandChars": "{value} t. merkkiä",
+			"chars": "{count, plural, one {# merkki} other {# merkkiä}}"
+		}
+	}
+}

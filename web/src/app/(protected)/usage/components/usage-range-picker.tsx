@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CalendarRange, Check, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RangeCalendar } from "@/components/ui/range-calendar";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -24,6 +25,8 @@ export function UsageRangePicker({
 	resolved?: { start: string; end: string };
 	onChange: (range: UsageRange) => void;
 }) {
+	const t = useTranslations("usage");
+	const tc = useTranslations("common");
 	const isMobile = useIsMobile();
 	const [open, setOpen] = useState(false);
 	const [draft, setDraft] = useState<Draft>({ start: null, end: null });
@@ -54,10 +57,13 @@ export function UsageRangePicker({
 
 	const summary =
 		draft.start && draft.end
-			? `${formatRange(draft.start, draft.end)} / ${rangeDays(draft.start, draft.end)} ${rangeDays(draft.start, draft.end) === 1 ? "day" : "days"}`
+			? t("range.summary", {
+					range: formatRange(draft.start, draft.end),
+					count: rangeDays(draft.start, draft.end),
+				})
 			: draft.start
-				? "Pick an end date"
-				: "Pick a start date";
+				? t("range.pickEnd")
+				: t("range.pickStart");
 
 	return (
 		<Popover
@@ -73,12 +79,12 @@ export function UsageRangePicker({
 					className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-[8px] border border-input px-3 py-[7px] text-[12.5px] font-semibold text-foreground transition-colors hover:border-border-hover data-[state=open]:border-border-hover dark:border-white/10"
 				>
 					<CalendarRange className="size-3.5 text-meta" />
-					{rangeLabel(range)}
+					{rangeLabel(range, t)}
 					<ChevronDown className="size-3.5 text-meta" />
 				</button>
 			</PopoverTrigger>
 			<PopoverContent className="flex max-w-[calc(100vw-24px)] flex-col md:flex-row">
-				<div className="flex flex-wrap gap-1 border-b border-hairline p-2 md:w-[150px] md:shrink-0 md:flex-col md:flex-nowrap md:border-r md:border-b-0 dark:border-white/10">
+				<div className="flex flex-wrap gap-1 border-b border-hairline p-2 md:w-[170px] md:shrink-0 md:flex-col md:flex-nowrap md:border-r md:border-b-0 dark:border-white/10">
 					{RANGE_PRESETS.map((option) => {
 						const active = option.key === range.preset;
 						return (
@@ -93,7 +99,7 @@ export function UsageRangePicker({
 									apply({ preset: option.key });
 								}}
 							>
-								<span className="flex-1">{option.label}</span>
+								<span className="flex-1">{t(option.labelKey)}</span>
 								{active && (
 									<Check
 										className="hidden size-3.5 text-brand md:block dark:text-panel-terminal"
@@ -121,24 +127,24 @@ export function UsageRangePicker({
 						<div className="flex items-center gap-2">
 							<button
 								type="button"
-								className="cursor-pointer rounded-[7px] px-3 py-1.5 text-[13px] font-semibold text-meta transition-colors hover:text-foreground"
+								className="cursor-pointer whitespace-nowrap rounded-[7px] px-3 py-1.5 text-[13px] font-semibold text-meta transition-colors hover:text-foreground"
 								onClick={() => {
 									setOpen(false);
 								}}
 							>
-								Cancel
+								{tc("cancel")}
 							</button>
 							<button
 								type="button"
 								disabled={!draft.start || !draft.end}
-								className="cursor-pointer rounded-[7px] bg-foreground px-3 py-1.5 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40 "
+								className="cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-1.5 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40 "
 								onClick={() => {
 									if (draft.start && draft.end) {
 										apply({ preset: "custom", start: draft.start, end: draft.end });
 									}
 								}}
 							>
-								Apply
+								{tc("apply")}
 							</button>
 						</div>
 					</div>

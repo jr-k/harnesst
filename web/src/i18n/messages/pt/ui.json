@@ -1,0 +1,157 @@
+{
+	"loading": "Carregando",
+	"working": "Trabalhando…",
+	"searchPlaceholder": "Pesquisar…",
+	"alert": {
+		"dismiss": "Dispensar"
+	},
+	"agentIcon": {
+		"failed": "Não foi possível gerar o ícone.",
+		"downloadJpg": "Baixar JPG",
+		"downloadPng": "Baixar PNG",
+		"title": "Ícone de {name}",
+		"fallbackName": "Agente",
+		"size": "{format} 1024 × 1024"
+	},
+	"asyncSearch": {
+		"selectedItem": "Item selecionado",
+		"searchLabel": "Pesquisar {label}",
+		"searching": "Pesquisando…",
+		"failed": "Não foi possível carregar a pesquisa.",
+		"noResults": "Nenhum resultado encontrado."
+	},
+	"bulk": {
+		"selectAllCount": "Selecionar {count, plural, one {# item} other {todos os # itens}}",
+		"selectAll": "Selecionar tudo",
+		"unselectAll": "Desmarcar tudo",
+		"selectedCount": "{count} selecionados"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Não foi possível concluir a ação.",
+		"protected": "{count, plural, one {# item selecionado está protegido e não será alterado.} other {# itens selecionados estão protegidos e não serão alterados.}}",
+		"acknowledge": "Confirmar a ação destrutiva em massa",
+		"failures": "{count, plural, one {Não foi possível processar # item.} other {Não foi possível processar # itens.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Algo deu errado. Tente novamente."
+	},
+	"colors": {
+		"color": "Cor {color}",
+		"custom": "Cor personalizada"
+	},
+	"folderColor": {
+		"title": "Cor da pasta",
+		"custom": "Cor personalizada da pasta",
+		"default": "Cor padrão"
+	},
+	"dataTable": {
+		"empty": "Nenhum resultado.",
+		"sortBy": "Ordenar por {label}",
+		"sortedAscending": "{label}, ordem crescente",
+		"sortedDescending": "{label}, ordem decrescente",
+		"previousPage": "Página anterior",
+		"nextPage": "Próxima página",
+		"page": "Página {page}",
+		"range": "<mono>{start}–{end}</mono> de <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> de <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Mais ações"
+	},
+	"emojiPicker": {
+		"search": "Pesquisar",
+		"clear": "Limpar",
+		"categories": {
+			"suggested": "Usados com frequência",
+			"custom": "Emojis personalizados",
+			"smileysPeople": "Carinhas e pessoas",
+			"animalsNature": "Animais e natureza",
+			"foodDrink": "Comidas e bebidas",
+			"travelPlaces": "Viagens e lugares",
+			"activities": "Atividades",
+			"objects": "Objetos",
+			"symbols": "Símbolos",
+			"flags": "Bandeiras"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Padrão",
+		"collapseAll": "Recolher tudo",
+		"expandAll": "Expandir tudo"
+	},
+	"groupPicker": {
+		"label": "Grupo",
+		"optional": "(opcional)",
+		"placeholder": "Nome do grupo",
+		"clear": "Limpar grupo",
+		"search": "Pesquisar ou criar grupo…",
+		"create": "Criar “{name}”",
+		"empty": "Digite o nome de um grupo"
+	},
+	"imageUpload": {
+		"label": "Imagem",
+		"hint": "JPEG, PNG ou WebP, recortada em 512×512",
+		"replace": "Substituir"
+	},
+	"calendar": {
+		"previousMonth": "Mês anterior",
+		"nextMonth": "Próximo mês"
+	},
+	"searchSelect": {
+		"noMatch": "Nenhum filtro correspondente"
+	},
+	"select": {
+		"noOptions": "Nenhuma opção"
+	},
+	"sidebar": {
+		"title": "Barra lateral",
+		"description": "Exibe a barra lateral móvel.",
+		"resize": "Redimensionar a barra lateral",
+		"close": "Fechar a barra lateral",
+		"toggle": "Alternar a barra lateral"
+	},
+	"threadSource": {
+		"web": "No app",
+		"api": "Externa",
+		"trigger": "Gatilho",
+		"initiatedFrom": "Conversa iniciada a partir de: {source}"
+	},
+	"threadBadge": {
+		"new": "Nova",
+		"awaitingApproval": "Aguardando sua aprovação"
+	},
+	"toolState": {
+		"alwaysAllow": "Sempre permitir",
+		"needsApproval": "Requer aprovação",
+		"disabled": "Desativada"
+	},
+	"viewToggle": {
+		"table": "Visualização em tabela",
+		"cards": "Visualização em cartões"
+	},
+	"visibility": {
+		"label": "Visibilidade",
+		"personal": "Pessoal",
+		"workspace": "Espaço de trabalho",
+		"teams": "Equipes",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Visível para equipes",
+		"selectedTeam": "Equipe selecionada",
+		"searchTeams": "Pesquisar equipes…",
+		"noTeams": "Nenhuma equipe encontrada",
+		"selectAtLeastOneTeam": "Selecione pelo menos uma equipe.",
+		"picker": {
+			"personal": "Só você e os administradores do espaço de trabalho",
+			"workspace": "Todos os membros do espaço de trabalho",
+			"teams": "Membros das equipes selecionadas"
+		},
+		"filter": {
+			"all": "Todas",
+			"allDescription": "Todas as visibilidades",
+			"personal": "Só os proprietários e os administradores do espaço de trabalho",
+			"workspace": "Visível para todos os membros do espaço de trabalho",
+			"teams": "Visível para as equipes selecionadas"
+		}
+	}
+}

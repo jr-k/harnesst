@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { Switch } from "@/components/ui/switch";
 import { SettingsIconTile, SettingsRow } from "./settings-ui";
 import { getApiErrorMessage, isApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as notificationsApi from "@/lib/api/resources/notifications";
 
 export default function WorkspaceTelegram({
@@ -12,6 +14,7 @@ export default function WorkspaceTelegram({
 }: {
 	onForbidden: () => void;
 }) {
+	const t = useTranslations("settings.workspaceChannels");
 	const [enabled, setEnabled] = useState(false);
 	const [loaded, setLoaded] = useState(false);
 	const [saving, setSaving] = useState(false);
@@ -27,7 +30,12 @@ export default function WorkspaceTelegram({
 				onForbidden();
 				return;
 			}
-			setError(getApiErrorMessage(loadError, "Could not load Telegram settings."));
+			setError(getApiErrorMessage(
+					loadError,
+					getTranslator("settings.workspaceChannels")("loadError", {
+						channel: "Telegram",
+					}),
+				));
 		}
 	}, [onForbidden]);
 
@@ -50,7 +58,7 @@ export default function WorkspaceTelegram({
 		} catch (updateError: unknown) {
 			setEnabled(!checked);
 			setError(
-				getApiErrorMessage(updateError, "Could not update Telegram settings."),
+				getApiErrorMessage(updateError, t("updateError", { channel: "Telegram" })),
 			);
 		} finally {
 			setSaving(false);
@@ -69,11 +77,11 @@ export default function WorkspaceTelegram({
 				</SettingsIconTile>
 			}
 			title="Telegram"
-			description={error ?? (enabled ? "Enabled for agent-specific bots" : "Disabled for all agent bots")}
+			description={error ?? (enabled ? t("botsEnabled") : t("botsDisabled"))}
 			descriptionTone={error ? "error" : "default"}
 			control={
 				<Switch
-					aria-label="Enable Telegram side channels"
+					aria-label={t("enableTelegram")}
 					checked={enabled}
 					disabled={saving}
 					onCheckedChange={(checked) => {

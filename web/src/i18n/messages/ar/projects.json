@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "المشروع غير متاح",
+		"description": "تمت إزالة هذا المشروع، أو أنه ينتمي إلى مساحة عمل أخرى، أو لم يعد مشتركًا معك.",
+		"returnToWorkspace": "العودة إلى مساحة العمل"
+	},
+	"error": {
+		"title": "تعذّر تحميل المشروع",
+		"description": "حاول تحميله مرة أخرى. إذا استمرت المشكلة، فعد إلى مساحة العمل.",
+		"returnToWorkspace": "العودة إلى مساحة العمل"
+	},
+	"panelActions": {
+		"unsavedChanges": "تغييرات غير محفوظة",
+		"discard": "تجاهل"
+	},
+	"markdown": {
+		"imageOmitted": "[تم حذف الصورة]",
+		"preview": "معاينة",
+		"edit": "تعديل",
+		"source": "المصدر",
+		"emptyEditable": "{label} انقر نقرًا مزدوجًا لتعديله."
+	},
+	"folderDialog": {
+		"saveFailed": "تعذّر حفظ المجلد.",
+		"moveTitle": "إعادة تسمية المجلد أو نقله",
+		"createTitle": "مجلد سياق جديد",
+		"moveDescription": "تنتقل ملفاته ومجلداته الفرعية معه. استخدم / لنقله إلى مجلد آخر.",
+		"createDescription": "استخدم / لتضمين المجلدات بعضها في بعض، مثل specs/backend.",
+		"pathLabel": "مسار المجلد",
+		"moveSubmit": "نقل المجلد",
+		"createSubmit": "إنشاء المجلد"
+	},
+	"list": {
+		"title": "المشاريع",
+		"intro": "المحادثات والمُشغِّلات والسياق المشترك مجمّعة حسب المشروع. اسحب مشروعًا لتغيير موضعه في قائمتك وفي الشريط الجانبي.",
+		"searchPlaceholder": "ابحث في المشاريع…",
+		"newProject": "مشروع جديد",
+		"createProject": "إنشاء مشروع",
+		"editProject": "تعديل المشروع",
+		"deleteProject": "حذف المشروع",
+		"deleteFailed": "تعذّر حذف المشروع.",
+		"deleteConfirm": {
+			"title": "حذف {name}؟",
+			"description": "سيتم فصل المحادثات والمُشغِّلات عن هذا المشروع. لا يمكن التراجع عن ذلك."
+		},
+		"empty": {
+			"title": "لا توجد مشاريع بعد",
+			"description": "يجمع المشروع المحادثات والمُشغِّلات وملفات السياق المرتبطة ببعضها في مكان واحد."
+		},
+		"noMatch": "لا يوجد مشروع يطابق هذا البحث.",
+		"counts": "{conversations, plural, zero {لا توجد محادثات} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
+		"countsWithTriggers": "{conversations, plural, zero {لا توجد محادثات} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}} / {triggers, plural, zero {لا توجد مُشغِّلات} one {مُشغِّل واحد} two {مُشغِّلان} few {# مُشغِّلات} many {# مُشغِّلًا} other {# مُشغِّل}}",
+		"visibility": {
+			"personal": "شخصي",
+			"teams": "الفرق",
+			"workspace": "مساحة العمل"
+		},
+		"moreOptions": "مزيد من الخيارات لـ {name}"
+	},
+	"dnd": {
+		"moveFailed": "تعذّر نقل هذا العنصر."
+	},
+	"sidePanel": {
+		"loadFailed": "تعذّر تحميل هذا المشروع.",
+		"noFiles": "لا يحتوي هذا المشروع على ملفات سياق بعد.",
+		"searchPlaceholder": "ابحث في الملفات",
+		"searchLabel": "البحث في ملفات السياق",
+		"noMatch": "لا يوجد ملف يطابق هذا البحث.",
+		"contextTitle": "السياق",
+		"instructionsTitle": "التعليمات",
+		"unavailable": "غير متاح",
+		"loading": "جارٍ التحميل",
+		"contextMeta": "{name} / {count, plural, zero {لا توجد ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+		"discardConfirm": {
+			"title": "تجاهل تغييراتك؟",
+			"description": "توجد تغييرات غير محفوظة في تعليمات المشروع.",
+			"confirm": "تجاهل"
+		},
+		"openInProject": "فتح في المشروع"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "قائمة مهام",
+		"table": "جدول"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} منجزة",
+		"rowCount": "{count, plural, zero {لا توجد صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}",
+		"loadFailed": "تعذّر تحميل هذا الملف.",
+		"contextFile": "ملف سياق",
+		"unavailable": "غير متاح",
+		"loading": "جارٍ التحميل",
+		"openInProject": "فتح في المشروع",
+		"empty": "هذا الملف فارغ."
+	},
+	"instructions": {
+		"saved": "تم حفظ موجّه النظام.",
+		"conflict": "تغيّر المشروع في مكان آخر. راجع أحدث نسخة قبل تجاهل مسودتك.",
+		"reloadFailed": "تعذّر تحميل أحدث نسخة من المشروع.",
+		"saveFailed": "تعذّر حفظ موجّه النظام.",
+		"title": "تعليمات المشروع",
+		"description": "تُطبَّق على كل محادثة ومُشغِّل في هذا المشروع، بالإضافة إلى تعليمات كل وكيل.",
+		"changedElsewhere": "تغيّر موجّه النظام في مكان آخر. تم الاحتفاظ بمسودتك.",
+		"discardAndReload": "تجاهل المسودة وإعادة التحميل",
+		"empty": "لا توجد تعليمات بعد.",
+		"placeholder": "صِف المشروع وأهدافه وقيوده وأعراف العمل فيه.",
+		"stats": "Markdown / {count, plural, zero {# حرف} one {# حرف} two {# حرفان} few {# أحرف} many {# حرفًا} other {# حرف}} /",
+		"saveHint": "اضغط <key>⌘</key> <key>S</key> للحفظ",
+		"readOnly": "لديك صلاحية القراءة فقط لهذا المشروع."
+	},
+	"tabs": {
+		"explorer": "المستكشف",
+		"instructions": "التعليمات",
+		"context": "السياق",
+		"unsavedChanges": "تغييرات غير محفوظة"
+	},
+	"dateEditor": {
+		"pickLabel": "اختر تاريخًا لـ {label}",
+		"typeLabel": "اكتب تاريخًا لـ {label}",
+		"placeholder": "YYYY-MM-DD أو DD/MM/YYYY",
+		"invalid": "هذا ليس تاريخًا.",
+		"previousMonth": "الشهر السابق",
+		"nextMonth": "الشهر التالي",
+		"today": "اليوم"
+	},
+	"columnTypes": {
+		"text": "نص",
+		"number": "رقم",
+		"percent": "نسبة مئوية",
+		"date": "تاريخ",
+		"checkbox": "خانة اختيار",
+		"url": "رابط",
+		"relation": "علاقة",
+		"markdownRef": "مرجع Markdown",
+		"todoListRef": "مرجع قائمة مهام",
+		"todoItemRef": "مرجع عنصر مهام"
+	},
+	"tableErrors": {
+		"cellTooLong": "يمكن أن تحتوي خلية الجدول على {max, number} حرف كحد أقصى",
+		"tooManyLinks": "يمكن لخلية المرجع أن ترتبط بـ {max, number} عنصر كحد أقصى",
+		"invalidValue": "«{value}» غير صالح في العمود «{column}» ({type})",
+		"onlyRelationLinks": "عمود العلاقة وحده يرتبط بجدول، وليس «{column}»",
+		"relationNeedsTarget": "يحتاج عمود العلاقة «{column}» إلى الجدول الذي يرتبط به",
+		"columnNameRequired": "يحتاج العمود إلى اسم",
+		"columnNameTooLong": "يمكن أن يحتوي اسم العمود على {max, number} حرف كحد أقصى",
+		"columnNameTaken": "يوجد عمود باسم «{name}» بالفعل",
+		"columnNotFound": "لم يتم العثور على العمود «{column}»",
+		"rowNotFound": "لم يتم العثور على الصف «{row}»",
+		"tooManyColumns": "يمكن أن يحتوي الجدول على {max, number} عمود كحد أقصى",
+		"columnIdTaken": "معرّف العمود {id} مستخدم بالفعل",
+		"cannotRetarget": "لا يمكن ربط العمود «{column}» بذلك الجدول: القيمة «{value}» غير متوافقة",
+		"cannotConvert": "لا يمكن تغيير العمود «{column}» إلى النوع {type}: القيمة «{value}» غير متوافقة",
+		"tooManyRows": "يمكن أن يحتوي الجدول على {max, number} صف كحد أقصى"
+	},
+	"table": {
+		"editCell": "تعديل {column}",
+		"openLinkHint": "{url} (Cmd أو Ctrl + نقرة للفتح)",
+		"missingTable": "جدول مفقود",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, zero {حذف # صف؟} one {حذف هذا الصف؟} two {حذف الصفين؟} few {حذف # صفوف؟} many {حذف # صفًا؟} other {حذف # صف؟}}",
+			"description": "ستتم إزالة خلاياها من الجدول."
+		},
+		"deleteRows": "{count, plural, zero {حذف # صف} one {حذف الصف} two {حذف صفين} few {حذف # صفوف} many {حذف # صفًا} other {حذف # صف}}",
+		"deleteColumnConfirm": {
+			"title": "حذف العمود {column}؟",
+			"description": "{count, plural, zero {لا توجد خلايا معبأة لإزالتها.} one {ستتم إزالة خليته المعبأة الوحيدة.} two {ستتم إزالة خليتيه المعبأتين.} few {ستتم إزالة خلاياه المعبأة البالغ عددها #.} many {ستتم إزالة خلاياه المعبأة البالغ عددها #.} other {ستتم إزالة خلاياه المعبأة البالغ عددها #.}}"
+		},
+		"deleteColumn": "حذف العمود",
+		"sortAscending": "ترتيب تصاعدي",
+		"sortDescending": "ترتيب تنازلي",
+		"clearSort": "مسح الترتيب",
+		"editFilter": "تعديل عامل التصفية",
+		"filter": "تصفية",
+		"clearFilter": "مسح عامل التصفية",
+		"insertColumnLeft": "إدراج عمود إلى اليسار",
+		"insertColumnRight": "إدراج عمود إلى اليمين",
+		"moveLeft": "نقل إلى اليسار",
+		"moveRight": "نقل إلى اليمين",
+		"type": "النوع",
+		"relationToTable": "علاقة بجدول",
+		"thisTable": "{path} (هذا الجدول)",
+		"noTables": "لا يوجد جدول في هذا المشروع بعد",
+		"deleteAboveConfirm": "{count, plural, zero {حذف # صف أعلاه؟} one {حذف الصف الموجود أعلاه؟} two {حذف الصفين الموجودين أعلاه؟} few {حذف الصفوف الـ # الموجودة أعلاه؟} many {حذف الـ # صفًا الموجودة أعلاه؟} other {حذف الـ # صف الموجودة أعلاه؟}}",
+		"deleteBelowConfirm": "{count, plural, zero {حذف # صف أدناه؟} one {حذف الصف الموجود أدناه؟} two {حذف الصفين الموجودين أدناه؟} few {حذف الصفوف الـ # الموجودة أدناه؟} many {حذف الـ # صفًا الموجودة أدناه؟} other {حذف الـ # صف الموجودة أدناه؟}}",
+		"insertRowAbove": "إدراج صف أعلاه",
+		"insertRowBelow": "إدراج صف أدناه",
+		"moveUp": "نقل لأعلى",
+		"moveDown": "نقل لأسفل",
+		"deleteRowsAbove": "{count, plural, zero {حذف # صف أعلاه} one {حذف الصف أعلاه} two {حذف الصفين أعلاه} few {حذف # صفوف أعلاه} many {حذف # صفًا أعلاه} other {حذف # صف أعلاه}}",
+		"deleteRowsBelow": "{count, plural, zero {حذف # صف أدناه} one {حذف الصف أدناه} two {حذف الصفين أدناه} few {حذف # صفوف أدناه} many {حذف # صفًا أدناه} other {حذف # صف أدناه}}",
+		"empty": {
+			"title": "لا توجد أعمدة بعد",
+			"description": "أضف عمودًا، أو الصق خلايا من جدول بيانات، أو دع الوكيل يملأ هذا الجدول من خلال أدوات المشروع."
+		},
+		"addColumn": "إضافة عمود",
+		"gridLabel": "جدول",
+		"uncheckAllRows": "إلغاء تحديد كل الصفوف",
+		"checkAllRows": "تحديد كل الصفوف",
+		"columnName": "اسم العمود",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (علاقة بـ {target})",
+		"relationColumnNoTarget": "{column} (علاقة: اختر جدولها من قائمة العمود)",
+		"filtered": "مُصفّى",
+		"sortedAscendingLabel": "مرتب تصاعديًا حسب {column}، رتّب تنازليًا",
+		"sortedDescendingLabel": "مرتب تنازليًا حسب {column}، امسح الترتيب",
+		"sortedAscendingHint": "مرتب تصاعديًا. انقر للترتيب تنازليًا",
+		"sortedDescendingHint": "مرتب تنازليًا. انقر لمسح الترتيب",
+		"columnActions": "إجراءات العمود {column}",
+		"clearFilters": "مسح عوامل التصفية",
+		"filterColumn": "تصفية {column}",
+		"checked": "محدد",
+		"unchecked": "غير محدد",
+		"checkRow": "تحديد الصف {row}",
+		"selectRow": "اختيار الصف {row}",
+		"rowActions": "إجراءات الصف {row}",
+		"newRow": "صف جديد",
+		"noRows": "لا توجد صفوف بعد.",
+		"noMatch": "لا يوجد صف يطابق عوامل التصفية هذه.",
+		"checkedRows": "الصفوف المحددة",
+		"rowsChecked": "{count, plural, zero {لا توجد صفوف محددة} one {صف واحد محدد} two {صفان محددان} few {# صفوف محددة} many {# صفًا محددًا} other {# صف محدد}}",
+		"uncheck": "إلغاء التحديد"
+	},
+	"relations": {
+		"searchMarkdown": "ابحث في ملفات Markdown",
+		"searchTodoLists": "ابحث في قوائم المهام",
+		"searchTodoItems": "ابحث في عناصر المهام",
+		"searchAll": "ابحث في الملفات والمهام والصفوف",
+		"searchRowsOf": "ابحث في صفوف {table}",
+		"searchRows": "ابحث في الصفوف",
+		"loading": "جارٍ التحميل",
+		"missing": "لم يعد هذا العنصر موجودًا",
+		"remove": "إزالة {label}",
+		"removeLink": "إزالة الرابط",
+		"linkTo": "ربط بـ {column}",
+		"searchFailed": "فشل البحث.",
+		"searching": "جارٍ البحث",
+		"noMatch": "لا توجد نتائج مطابقة."
+	},
+	"todos": {
+		"comment": "تعليق",
+		"commentPlaceholder": "أضف تعليقًا (Enter للحفظ، Esc للتخطي)",
+		"reorderHint": "اسحب لإعادة الترتيب. استخدم السهم لأعلى أو السهم لأسفل من هذا المقبض.",
+		"reorder": "إعادة ترتيب {text}",
+		"complete": "إكمال {text}",
+		"reopenItem": "إعادة فتح {text}",
+		"todoText": "نص المهمة",
+		"edit": "تعديل",
+		"abandoned": "متروكة",
+		"editComment": "تعديل التعليق",
+		"commentOn": "التعليق على {text}",
+		"addComment": "إضافة تعليق",
+		"abandonItem": "ترك {text}",
+		"reopen": "إعادة الفتح",
+		"abandonHint": "ترك: مُسجّلة، لكنها لن تُنفَّذ",
+		"deleteItem": "حذف {text}",
+		"abandonedAt": "تُركت في {date}",
+		"doneAt": "أُنجزت في {date}",
+		"progress": "{done}/{total} منجزة",
+		"progressWithAbandoned": "{done}/{total} منجزة / {abandoned} متروكة",
+		"newTodo": "مهمة جديدة",
+		"newTodoPlaceholder": "أضف مهمة واضغط Enter",
+		"addTodo": "إضافة مهمة",
+		"nothingLeft": "لم يتبقَّ شيء لإنجازه.",
+		"closedSection": "المنجزة والمتروكة",
+		"empty": {
+			"title": "لا توجد مهام بعد",
+			"description": "أضف عناصر هنا، أو دع الوكيل يملأ هذه القائمة من خلال أدوات المشروع."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "مزيد من الخيارات لـ {name}",
+			"newFile": "ملف جديد",
+			"newTodoList": "قائمة مهام جديدة",
+			"newTable": "جدول جديد",
+			"newSubfolder": "مجلد فرعي جديد",
+			"renameOrMove": "إعادة التسمية أو النقل",
+			"changeColor": "تغيير اللون",
+			"deleteFolder": "حذف المجلد",
+			"label": "ملفات السياق"
+		},
+		"kindFilters": {
+			"all": "جميع الملفات",
+			"markdown": "ملفات Markdown",
+			"todo": "قوائم المهام",
+			"table": "الجداول"
+		},
+		"loadFailed": "تعذّر تحميل ملف السياق.",
+		"discardConfirm": {
+			"title": "تجاهل تغييرات ملف السياق؟",
+			"description": "ستفقد تغييراتك غير المحفوظة على ملف السياق هذا.",
+			"confirm": "تجاهل التغييرات",
+			"cancel": "متابعة التعديل"
+		},
+		"saved": "تم حفظ ملف السياق.",
+		"created": "تم إنشاء ملف السياق.",
+		"saveConflict": "تغيّر هذا الملف في مكان آخر. تم الاحتفاظ بمسودتك حتى تختار ما تريد فعله.",
+		"reloadFailed": "تعذّر تحميل أحدث نسخة من ملف السياق.",
+		"saveFailed": "تعذّر حفظ ملف السياق.",
+		"deleteFileConfirm": {
+			"title": "حذف {path}؟",
+			"description": "سيُحذف ملف السياق هذا نهائيًا."
+		},
+		"deleteFile": "حذف الملف",
+		"deleted": "تم حذف ملف السياق.",
+		"deleteConflict": "تغيّر هذا الملف في مكان آخر. راجع أحدث نسخة قبل حذفه.",
+		"deleteFailed": "تعذّر حذف ملف السياق.",
+		"todoErrors": {
+			"add": "تعذّرت إضافة المهمة.",
+			"update": "تعذّر تحديث المهمة.",
+			"comment": "تعذّر حفظ التعليق.",
+			"move": "تعذّر نقل المهمة.",
+			"delete": "تعذّر حذف المهمة."
+		},
+		"tableUpdateFailed": "تعذّر تحديث الجدول.",
+		"deleteFolderConfirm": {
+			"title": "حذف {name}؟",
+			"filesAndFolders": "سيؤدي هذا إلى حذف {files, plural, zero {# ملف} one {ملف واحد} two {ملفين} few {# ملفات} many {# ملفًا} other {# ملف}} و{folders, plural, zero {# مجلد فرعي} one {مجلد فرعي واحد} two {مجلدين فرعيين} few {# مجلدات فرعية} many {# مجلدًا فرعيًا} other {# مجلد فرعي}} بداخله نهائيًا. لا يمكن التراجع عن ذلك.",
+			"files": "سيؤدي هذا إلى حذف {files, plural, zero {# ملف} one {ملف واحد} two {ملفين} few {# ملفات} many {# ملفًا} other {# ملف}} بداخله نهائيًا. لا يمكن التراجع عن ذلك.",
+			"folders": "سيؤدي هذا إلى حذف {folders, plural, zero {# مجلد فرعي} one {مجلد فرعي واحد} two {مجلدين فرعيين} few {# مجلدات فرعية} many {# مجلدًا فرعيًا} other {# مجلد فرعي}} بداخله نهائيًا. لا يمكن التراجع عن ذلك.",
+			"empty": "ستتم إزالة هذا المجلد الفارغ."
+		},
+		"folderDeleted": "تم حذف {name}.",
+		"folderDeleteFailed": "تعذّر حذف المجلد.",
+		"saveBeforeMove": "احفظ تغييراتك أو تجاهلها قبل نقل هذا الملف.",
+		"fileMoveFailed": "تعذّر نقل الملف.",
+		"folderMoveFailed": "تعذّر نقل المجلد.",
+		"refreshFailed": "تعذّر تحديث سياق المشروع.",
+		"collapseAllFolders": "طي جميع المجلدات",
+		"expandAllFolders": "توسيع جميع المجلدات",
+		"collapseAll": "طي الكل",
+		"expandAll": "توسيع الكل",
+		"refresh": "تحديث السياق",
+		"newItem": "عنصر سياق جديد",
+		"newFolder": "مجلد جديد",
+		"files": "الملفات",
+		"searchPlaceholder": "ابحث في الملفات",
+		"searchLabel": "البحث في ملفات السياق",
+		"clearSearch": "مسح البحث",
+		"filterByType": "التصفية حسب النوع: {kind}",
+		"showing": "{kind, select, markdown {عرض ملفات Markdown} todo {عرض قوائم المهام} table {عرض الجداول} other {عرض جميع الملفات}}",
+		"show": "عرض",
+		"noFiles": "لا توجد ملفات سياق",
+		"noMatch": "لا توجد ملفات مطابقة",
+		"clearFilters": "مسح عوامل التصفية",
+		"folderColorFailed": "تعذّر حفظ لون المجلد.",
+		"rowCount": "{count, plural, zero {لا توجد صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}",
+		"columnCount": "{count, plural, zero {لا توجد أعمدة} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}",
+		"revision": "المراجعة {revision}",
+		"resize": "تغيير حجم ملفات السياق",
+		"remoteChanged": "تغيّر هذا الملف في مكان آخر. تم الاحتفاظ بمسودتك.",
+		"remoteDeleted": "حُذف هذا الملف في مكان آخر. تم الاحتفاظ بمسودتك.",
+		"discardAndReload": "تجاهل المسودة وإعادة التحميل",
+		"discardDraft": "تجاهل المسودة",
+		"keepAsNew": "الاحتفاظ كملف جديد",
+		"pathLabel": "مسار ملف السياق",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "هذا الملف فارغ.",
+		"contentLabel": "محتوى ملف السياق",
+		"contentPlaceholder": "# سياق المشروع",
+		"emptyTitle": "لا يوجد سياق بعد",
+		"selectTitle": "اختر ملف سياق",
+		"emptyDescription": "تمنح ملفات Markdown وقوائم المهام والجداول الوكيلَ معرفة دائمة بالمشروع.",
+		"drawerDescription": "ملفات Markdown وقوائم المهام والجداول المشتركة مع الوكيل.",
+		"contextFile": "ملف سياق"
+	},
+	"detail": {
+		"untitledConversation": "محادثة بلا عنوان",
+		"identity": {
+			"nameSaveFailed": "تعذّر حفظ اسم المشروع.",
+			"iconSaveFailed": "تعذّر حفظ أيقونة المشروع.",
+			"changeEmoji": "تغيير رمز المشروع التعبيري",
+			"useFolderIcon": "استخدام أيقونة المجلد",
+			"name": "اسم المشروع",
+			"saving": "جارٍ حفظ هوية المشروع"
+		},
+		"description": {
+			"saveFailed": "تعذّر حفظ وصف المشروع.",
+			"fallback": "المجلدات والمحادثات والمُشغِّلات في المستوى الأعلى من هذا المشروع",
+			"label": "وصف المشروع",
+			"placeholder": "أضف وصفًا للمشروع",
+			"saving": "جارٍ حفظ وصف المشروع"
+		},
+		"view": {
+			"directory": "عرض الدليل",
+			"split": "عرض الشجرة المقسّم"
+		},
+		"moreOptions": "مزيد من الخيارات لـ {name}",
+		"menu": {
+			"newFolder": "مجلد جديد",
+			"renameOrMove": "إعادة التسمية أو النقل",
+			"changeColor": "تغيير اللون",
+			"emptyFolder": "إفراغ المجلد",
+			"deleteFolder": "حذف المجلد",
+			"markRead": "تعليم كمقروءة",
+			"markUnread": "تعليم كغير مقروءة",
+			"markComplete": "تعليم كمكتملة",
+			"reopen": "إعادة الفتح",
+			"moveConversation": "نقل المحادثة أو فصلها",
+			"rename": "إعادة التسمية",
+			"deleteConversation": "حذف المحادثة",
+			"moveTrigger": "نقل المُشغِّل أو فصله"
+		},
+		"select": "تحديد {title}",
+		"triggerActive": "نشط",
+		"triggerPaused": "متوقف مؤقتًا",
+		"collapse": "طي {name}",
+		"expand": "توسيع {name}",
+		"treeLabel": "محتوى المشروع",
+		"noAgent": "أنشئ وكيلًا أو اطلب الوصول إلى وكيل أولًا.",
+		"deleteFolderConfirm": {
+			"title": "حذف {name}؟",
+			"description": "ستنتقل محادثاته ومُشغِّلاته ومجلداته الفرعية مستوى واحدًا إلى الأعلى."
+		},
+		"folderDeleteFailed": "تعذّر حذف المجلد.",
+		"counts": {
+			"conversations": "{count, plural, zero {# محادثة} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
+			"triggers": "{count, plural, zero {# مُشغِّل} one {مُشغِّل واحد} two {مُشغِّلان} few {# مُشغِّلات} many {# مُشغِّلًا} other {# مُشغِّل}}",
+			"folders": "{count, plural, zero {# مجلد} one {مجلد واحد} two {مجلدان} few {# مجلدات} many {# مجلدًا} other {# مجلد}}"
+		},
+		"alreadyEmpty": "{name} فارغ بالفعل.",
+		"emptyFolderConfirm": {
+			"title": "إفراغ {name}؟",
+			"description": "سيؤدي هذا إلى حذف {summary} بداخله نهائيًا، بما في ذلك كل محتوى المجلدات الفرعية. سيبقى المجلد نفسه. لا يمكن التراجع عن ذلك."
+		},
+		"folderEmptied": "تم إفراغ {name}.",
+		"folderEmptyFailed": "تعذّر إفراغ المجلد.",
+		"deleteProjectConfirm": {
+			"title": "حذف {name}؟",
+			"description": "سيتم فصل المحادثات والمُشغِّلات عن هذا المشروع. لا يمكن التراجع عن ذلك."
+		},
+		"deleteProject": "حذف المشروع",
+		"projectDeleteFailed": "تعذّر حذف المشروع.",
+		"conversationUpdateFailed": "تعذّر تحديث المحادثة.",
+		"unknownAgent": "وكيل غير معروف",
+		"completed": "مكتملة",
+		"folderColorFailed": "تعذّر حفظ لون المجلد.",
+		"bulkOptions": "خيارات جماعية",
+		"bulkOptionsLabel": "{count, plural, zero {خيارات جماعية لـ # محادثة محددة} one {خيارات جماعية لمحادثة واحدة محددة} two {خيارات جماعية لمحادثتين محددتين} few {خيارات جماعية لـ # محادثات محددة} many {خيارات جماعية لـ # محادثة محددة} other {خيارات جماعية لـ # محادثة محددة}}",
+		"empty": {
+			"searchTitle": "لم يتم العثور على موارد للمشروع",
+			"folderTitle": "هذا المجلد فارغ",
+			"projectTitle": "لا يوجد شيء في هذا المشروع بعد",
+			"searchDescription": "جرّب اسم مجلد أو محادثة أو مُشغِّل آخر.",
+			"description": "ابدأ محادثة أو أنشئ مجلدًا لتنظيم العمل في المشروع."
+		},
+		"newConversation": "محادثة جديدة",
+		"sections": {
+			"folders": "المجلدات",
+			"conversations": "المحادثات",
+			"triggers": "المُشغِّلات"
+		},
+		"accessLost": {
+			"title": "تغيّر الوصول إلى المشروع",
+			"description": "تمت إزالة هذا المشروع أو لم يعد متاحًا في مساحة العمل الحالية.",
+			"returnToWorkspace": "العودة إلى مساحة العمل"
+		},
+		"breadcrumb": {
+			"workspace": "مساحة العمل",
+			"projects": "المشاريع"
+		},
+		"readOnly": "يمكنك عرض هذا المشروع لكن لا يمكنك تغييره.",
+		"newShort": "جديد",
+		"tree": {
+			"title": "شجرة المشروع",
+			"description": "تصفّح مجلدات هذا المشروع ومحادثاته.",
+			"open": "فتح شجرة المشروع"
+		},
+		"backTo": "العودة إلى {name}",
+		"searchResults": "نتائج البحث",
+		"allContent": "كل المحتوى",
+		"resultsFor": "{count, plural, zero {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}} لـ «{query}»",
+		"inPath": "في {path}",
+		"searchPlaceholder": "ابحث في هذا المشروع",
+		"searchLabel": "البحث في المجلدات والمحادثات والمُشغِّلات",
+		"deleteConversationsConfirm": {
+			"one": "حذف هذه المحادثة؟",
+			"selected": "حذف المحادثات المحددة؟",
+			"description": "ستُحذف الرسائل وسجل التشغيل نهائيًا. لا يمكن التراجع عن ذلك."
+		},
+		"deleteFailed": "فشل الحذف."
+	}
+}

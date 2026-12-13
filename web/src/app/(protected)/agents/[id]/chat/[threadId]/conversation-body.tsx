@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import type { BaseMessage } from "@langchain/core/messages";
 import {
   isAIMessage,
@@ -226,6 +227,8 @@ export const ConversationBody = memo(function ConversationBody({
   error,
   rehydratedError,
 }: ConversationBodyProps) {
+  const t = useTranslations("chat.conversation");
+  const tc = useTranslations("common");
   const { mcpServers } = useMcpServersStore();
   const workspaceAgents = useAgentsStore((s) => s.agents);
   const [sandboxIdentity, setSandboxIdentity] = useState<{
@@ -410,7 +413,7 @@ export const ConversationBody = memo(function ConversationBody({
                 {!isLoading && isLast && (
                   <MessageActions>
                     {!modelUnavailable && !readOnly && (
-                      <MessageAction onClick={onRegenerate} label="Retry">
+                      <MessageAction onClick={onRegenerate} label={tc("retry")}>
                         <RefreshCcwIcon className="size-3" />
                       </MessageAction>
                     )}
@@ -418,7 +421,7 @@ export const ConversationBody = memo(function ConversationBody({
                       onClick={() => {
                         void copyMarkdown(text);
                       }}
-                      label="Copy"
+                      label={tc("copy")}
                     >
                       <CopyIcon className="size-3" />
                     </MessageAction>
@@ -435,7 +438,7 @@ export const ConversationBody = memo(function ConversationBody({
                 </Message>
                 {!isLoading && isLast && !modelUnavailable && !readOnly && (
                   <MessageActions>
-                    <MessageAction onClick={onRegenerate} label="Retry">
+                    <MessageAction onClick={onRegenerate} label={tc("retry")}>
                       <RefreshCcwIcon className="size-3" />
                     </MessageAction>
                   </MessageActions>
@@ -449,7 +452,7 @@ export const ConversationBody = memo(function ConversationBody({
       {hydrationError != null && (
         <div className="mx-auto flex w-full max-w-xl flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/10 p-4">
           <p className="text-sm font-medium text-destructive">
-            Conversation history could not be loaded.
+            {t("historyError")}
           </p>
           <p className="text-xs text-destructive">
             {hydrationError instanceof globalThis.Error
@@ -461,7 +464,7 @@ export const ConversationBody = memo(function ConversationBody({
             className="w-fit shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-muted"
             onClick={onRetryHydration}
           >
-            Retry loading history
+            {t("retryHistory")}
           </button>
         </div>
       )}
@@ -470,10 +473,10 @@ export const ConversationBody = memo(function ConversationBody({
         <div className="mx-auto flex w-full max-w-xl flex-col gap-3 rounded-lg border border-border bg-muted/30 p-4">
           <p className="text-sm font-medium text-foreground">
             {canRetryInitial
-              ? "The first response failed before any messages were saved."
+              ? t("empty.firstResponseFailed")
               : emptyPrompt
-                ? "This conversation's first message was not saved."
-                : "This conversation has no saved messages."}
+                ? t("empty.firstMessageNotSaved")
+                : t("empty.noMessages")}
           </p>
           {emptyPrompt && (
             <p className="line-clamp-3 whitespace-pre-wrap text-sm text-muted-foreground">
@@ -491,7 +494,7 @@ export const ConversationBody = memo(function ConversationBody({
               className="w-fit shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-muted"
               onClick={onRetryInitialPrompt}
             >
-              Retry original message
+              {t("retryOriginal")}
             </button>
           )}
         </div>
@@ -577,10 +580,12 @@ function getWebSearchSources(message: BaseMessage): WebSearchSource[] {
   return [...sources.values()];
 }
 
-const WebSearchSources = ({ sources }: { sources: WebSearchSource[] }) => (
+const WebSearchSources = ({ sources }: { sources: WebSearchSource[] }) => {
+  const t = useTranslations("chat.conversation");
+  return (
   <div className="mt-1 flex flex-wrap items-center gap-1.5">
     <span className="mr-0.5 text-[10.5px] font-medium text-meta dark:text-panel-dim">
-      Sources
+      {t("sources")}
     </span>
     {sources.map((source) => (
       <a
@@ -596,7 +601,8 @@ const WebSearchSources = ({ sources }: { sources: WebSearchSource[] }) => (
       </a>
     ))}
   </div>
-);
+  );
+};
 
 /**
  * `todos` is a single graph-state channel, so rendering it globally detaches
@@ -775,10 +781,10 @@ export function promptTimingsByMessageIndex(
   return timings;
 }
 
-function formatPromptTimestamp(value: string): string | null {
+function formatPromptTimestamp(value: string, locale: string): string | null {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return null;
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -794,13 +800,17 @@ const TurnMetadata = ({
   promptedAt?: string;
   durationMs?: number;
 }) => {
-  const promptLabel = promptedAt ? formatPromptTimestamp(promptedAt) : null;
+  const t = useTranslations("chat.conversation");
+  const locale = useLocale();
+  const promptLabel = promptedAt
+    ? formatPromptTimestamp(promptedAt, locale)
+    : null;
   const durationLabel =
     durationMs != null ? formatDuration(durationMs) : null;
   if (!promptLabel && !durationLabel) return null;
   const title = [
-    promptLabel ? `Prompt sent: ${promptLabel}` : null,
-    durationLabel ? `Response time: ${durationLabel}` : null,
+    promptLabel ? t("promptSent", { time: promptLabel }) : null,
+    durationLabel ? t("responseTime", { duration: durationLabel }) : null,
   ]
     .filter(Boolean)
     .join(". ");
@@ -843,6 +853,8 @@ const UserTurn = ({
   promptedAt?: string;
   error?: string;
 }) => {
+  const t = useTranslations("chat.conversation");
+  const tc = useTranslations("common");
   const displayText = message.additional_kwargs?.display_text;
   const { text, context, source } = presentSideChannelMessage(
     typeof displayText === "string" ? displayText : message.text,
@@ -932,7 +944,7 @@ const UserTurn = ({
                           href={attachment.url}
                         >
                           <DownloadIcon className="size-3.5" />
-                          Download
+                          {tc("download")}
                         </a>
                       )}
                     </div>
@@ -952,7 +964,7 @@ const UserTurn = ({
             <span
               key={skill.id}
               className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2 py-0.5 text-xs font-medium text-foreground/80"
-              title={`Invoked the ${skill.name} skill`}
+              title={t("invokedSkill", { name: skill.name })}
             >
               <ScrollTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="truncate">{skill.name}</span>
@@ -1013,11 +1025,12 @@ const RunError = ({ error }: { error: string }) => {
 };
 
 const OptimisticUserTurn = ({ prompt }: { prompt: QueuedPrompt }) => {
+  const t = useTranslations("chat.conversation");
   return (
     <div
       className="flex flex-col gap-2"
       role="status"
-      aria-label="Sending queued message"
+      aria-label={t("sendingQueued")}
     >
       {prompt.attachments.length > 0 && (
         <div className="flex items-center justify-end gap-2">
@@ -1065,7 +1078,9 @@ const SideChannelContextDetails = ({
 }: {
   messages: SideChannelContextMessage[];
   source: string | null;
-}) => (
+}) => {
+  const t = useTranslations("chat.conversation.sideChannel");
+  return (
   <div className="flex justify-end">
     <Collapsible className="group/side-channel-context flex w-fit max-w-[78%] flex-col items-end">
       <CollapsibleTrigger className="ml-auto flex cursor-pointer items-center gap-2 rounded-lg border border-border/70 bg-card px-2.5 py-1.5 text-left text-[11.5px] text-meta shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-border-hover hover:text-foreground dark:bg-panel">
@@ -1085,11 +1100,11 @@ const SideChannelContextDetails = ({
               ? "Telegram"
               : source === "whatsapp"
                 ? "WhatsApp"
-              : (source ?? "Side channel")}
+              : (source ?? t("fallback"))}
         </span>
-        <span className="font-mono text-[10px]">context</span>
+        <span className="font-mono text-[10px]">{t("context")}</span>
         <span className="font-mono text-[10.5px]">
-          {messages.length} message{messages.length === 1 ? "" : "s"}
+          {t("messages", { count: messages.length })}
         </span>
         <ChevronDownIcon className="size-3 shrink-0 -rotate-90 transition-transform duration-200 group-data-[state=open]/side-channel-context:rotate-0" />
       </CollapsibleTrigger>
@@ -1112,7 +1127,8 @@ const SideChannelContextDetails = ({
       </CollapsibleContent>
     </Collapsible>
   </div>
-);
+  );
+};
 
 type ChainProps = {
   steps: ChainStepData[];

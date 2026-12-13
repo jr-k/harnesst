@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Ngôn ngữ",
+		"title": "Ngôn ngữ giao diện",
+		"description": "Menu, nút và thông báo hiển thị bằng ngôn ngữ này trên mọi thiết bị bạn đăng nhập.",
+		"error": "Không thể lưu ngôn ngữ."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Chung",
+			"appearance": "Giao diện",
+			"notifications": "Thông báo",
+			"keyboard": "Bàn phím",
+			"computer": "Máy tính",
+			"profile": "Hồ sơ",
+			"security": "Bảo mật",
+			"connectedAccounts": "Tài khoản đã kết nối",
+			"memories": "Bộ nhớ",
+			"threads": "Luồng",
+			"tokens": "Token truy cập",
+			"advanced": "Nâng cao",
+			"about": "Giới thiệu",
+			"models": "Mô hình",
+			"sandboxes": "Sandbox",
+			"authentication": "Xác thực",
+			"messaging": "Nhắn tin",
+			"observability": "Giám sát",
+			"branding": "Thương hiệu"
+		},
+		"shortLabels": {
+			"appearance": "Giao diện",
+			"notifications": "Thông báo",
+			"keyboard": "Phím",
+			"connectedAccounts": "Tài khoản",
+			"tokens": "Token",
+			"authentication": "Đăng nhập",
+			"observability": "Theo dõi"
+		},
+		"groups": {
+			"account": "Tài khoản",
+			"app": "Ứng dụng",
+			"ai": "AI",
+			"access": "Truy cập",
+			"integrations": "Tích hợp",
+			"workspace": "Không gian làm việc"
+		},
+		"keywords": {
+			"general": "gửi phím tắt enter tác tử bước suy luận liên kết ngoài hướng dẫn ban đầu send shortcut reasoning onboarding",
+			"appearance": "giao diện chủ đề tối sáng hệ thống theme dark light",
+			"notifications": "trình duyệt thông báo đẩy âm thanh phản hồi browser push sound",
+			"keyboard": "phím tắt bàn phím shortcuts hotkeys",
+			"computer": "phê duyệt cho phép từ chối shell lệnh tệp hệ thống approval files",
+			"profile": "tên email ảnh avatar hoạt động thống kê token chuỗi ngày",
+			"security": "mật khẩu xác thực hai yếu tố 2fa authenticator mã dự phòng password",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude gói đăng ký mcp oauth",
+			"memories": "bộ nhớ ký ức memory",
+			"threads": "cuộc trò chuyện lưu trữ luồng conversations",
+			"tokens": "api token truy cập cá nhân pat nhà phát triển developer",
+			"advanced": "biến môi trường env giới hạn bước đệ quy thời gian chờ thời lượng lưu giữ nhật ký gỡ lỗi máy chủ logs debug",
+			"about": "phiên bản giấy phép github version license",
+			"models": "llm nhà cung cấp khóa api openai anthropic ollama mặc định nhanh provider",
+			"sandboxes": "thực thi mã daytona opensandbox code execution",
+			"authentication": "google oauth 2fa xác thực hai yếu tố",
+			"messaging": "slack telegram whatsapp nhắn tin",
+			"observability": "langfuse dấu vết traces giám sát",
+			"branding": "tên logo giao diện huy hiệu thương hiệu"
+		}
+	},
+	"nav": {
+		"scope": "Phạm vi cài đặt",
+		"personal": "Cá nhân",
+		"workspace": "Không gian làm việc",
+		"yourSettings": "Cài đặt của bạn",
+		"workspaceSettings": "Cài đặt không gian làm việc",
+		"workspaceScope": "Áp dụng cho mọi thành viên của không gian làm việc này.",
+		"personalScope": "Chỉ ảnh hưởng tới tài khoản của bạn và trình duyệt này.",
+		"search": "Tìm cài đặt",
+		"clearSearch": "Xóa tìm kiếm",
+		"noMatch": "Không có cài đặt nào phù hợp."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Hãy sao chép token mới ngay bây giờ, bạn sẽ không thể xem lại nó.",
+			"copyFailed": "Sao chép thất bại, hãy chọn token ở trên và sao chép thủ công.",
+			"copied": "Đã sao chép!"
+		},
+		"descriptions": {
+			"keyboard": "Các phím tắt dùng được ở mọi nơi trong ứng dụng.",
+			"computerDesktop": "Những gì tác tử có thể làm trên máy tính này qua máy chủ Máy tính tích hợp: lệnh shell và tệp.",
+			"computerWeb": "Những gì tác tử có thể làm trên các máy tính của bạn, được kết nối qua ứng dụng desktop Harnesst: lệnh shell và tệp.",
+			"memories": "Thông tin cá nhân mà các trợ lý có thể gợi lại xuyên suốt các cuộc trò chuyện.",
+			"threads": "Tìm và quản lý các cuộc trò chuyện bạn đã bắt đầu trong không gian làm việc này.",
+			"tokens": "Xác thực các dịch vụ bên ngoài với API: n8n, điểm cuối invoke, script. Token hoạt động với tư cách của bạn.",
+			"advanced": "Các biến môi trường mà máy chủ cục bộ dùng khi khởi động. Thay đổi được áp dụng khi nó khởi động lại.",
+			"models": "Chọn nhà cung cấp và mô hình mà không gian làm việc này có thể dùng, và mô hình nào trả lời theo mặc định.",
+			"sandboxes": "Các backend thực thi nơi tác tử chạy mã.",
+			"authentication": "Phương thức đăng nhập và yêu cầu bảo mật cho không gian làm việc này.",
+			"messaging": "Cho phép tác tử trả lời từ Slack, Telegram và WhatsApp.",
+			"observability": "Gửi dấu vết, chi phí và nội dung sinh ra của tác tử tới Langfuse.",
+			"branding": "Tên, logo và huy hiệu thông báo Android mà mọi thành viên nhìn thấy."
+		},
+		"notice": {
+			"addApiKey": "Hãy thêm khóa API {provider} bên dưới để các cuộc trò chuyện có thể được tính phí cho không gian làm việc.",
+			"connectSubscription": "Hãy kết nối gói đăng ký {provider} bên dưới để các cuộc trò chuyện của bạn được tính vào gói của riêng bạn.",
+			"backToConversation": "Quay lại cuộc trò chuyện",
+			"dismiss": "Bỏ qua"
+		},
+		"revoke": {
+			"title": "Thu hồi “{name}”?",
+			"description": "Mọi dịch vụ đang dùng token này sẽ mất quyền truy cập ngay lập tức.",
+			"confirm": "Thu hồi token",
+			"label": "Thu hồi {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Ngày tạo",
+			"emptyTitle": "Chưa có token truy cập cá nhân nào.",
+			"emptyDescription": "Tạo một token để xác thực các dịch vụ bên ngoài.",
+			"adminOnly": "Token truy cập cá nhân do quản trị viên không gian làm việc quản lý."
+		},
+		"trail": {
+			"workspace": "không gian làm việc",
+			"settings": "cài đặt"
+		},
+		"forbidden": {
+			"title": "Không đủ quyền",
+			"message": "Bạn không được phép thực hiện thao tác này."
+		},
+		"apiDocumentation": "Tài liệu API",
+		"generateToken": "Tạo token",
+		"tabBar": {
+			"workspace": "Các mục cài đặt",
+			"personal": "Các mục hồ sơ"
+		}
+	},
+	"copyLink": {
+		"label": "Sao chép {command}"
+	},
+	"createToken": {
+		"title": "Tạo một token",
+		"description": "Token hoạt động với tư cách của bạn. Bạn chỉ thấy nó một lần, hãy lưu nó trong dịch vụ cần dùng.",
+		"namePlaceholder": "ví dụ: tích hợp n8n",
+		"submit": "Tạo token",
+		"error": "Đã xảy ra lỗi"
+	},
+	"general": {
+		"saveChoiceError": "Không thể lưu lựa chọn này.",
+		"conversations": {
+			"section": "Cuộc trò chuyện",
+			"agent": {
+				"title": "Tác tử cho cuộc trò chuyện mới",
+				"description": "Tác tử được mở cùng một cuộc trò chuyện mới. Nếu chưa có cuộc trò chuyện trước đó, tác tử mặc định sẽ được dùng.",
+				"default": "Tác tử mặc định",
+				"lastUsed": "Tác tử dùng gần nhất"
+			},
+			"sendShortcut": {
+				"title": "Phím tắt gửi",
+				"description": "Chọn phím để gửi tin nhắn trong trình duyệt này. Shift+Enter luôn thêm một dòng mới.",
+				"enter": "Enter để gửi",
+				"modEnter": "{mod}Enter để gửi"
+			},
+			"expandSteps": {
+				"title": "Mở rộng các bước của tác tử",
+				"description": "Mặc định mở các bước suy luận và công cụ của mọi câu trả lời trong trình duyệt này. Các bước vẫn hiển thị trong khi tác tử làm việc."
+			},
+			"externalLinks": {
+				"title": "Xác nhận trước khi mở liên kết ngoài",
+				"description": "Nhấp thường vào liên kết trong câu trả lời sẽ hiện một xác nhận an toàn. {mod}nhấp sẽ mở trực tiếp trong tab mới."
+			}
+		},
+		"onboarding": {
+			"section": "Hướng dẫn ban đầu",
+			"title": "Giới thiệu tùy chọn",
+			"description": "Xem lại các lựa chọn tùy chọn. Các lựa chọn hiện tại của bạn được giữ nguyên.",
+			"opening": "Đang mở…",
+			"viewAgain": "Xem lại",
+			"resetError": "Không thể đặt lại phần hướng dẫn tùy chọn."
+		}
+	},
+	"appearance": {
+		"colors": "Màu sắc",
+		"theme": {
+			"title": "Giao diện",
+			"description": "Màu sáng hoặc tối. Hệ thống sẽ theo cài đặt của thiết bị.",
+			"light": "Sáng",
+			"system": "Hệ thống",
+			"dark": "Tối"
+		},
+		"workspace": "Không gian làm việc",
+		"branding": {
+			"title": "Thương hiệu",
+			"description": "Tên và logo mà mọi thành viên nhìn thấy, hiện là {appName}.",
+			"edit": "Chỉnh sửa thương hiệu"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Đang kiểm tra trạng thái thông báo…",
+			"unsupported": "Trình duyệt này không hỗ trợ thông báo Web Push.",
+			"notConfigured": "Thông báo trình duyệt chưa được cấu hình trên bản triển khai này.",
+			"denied": "Quyền đang bị chặn. Hãy cho phép thông báo trong cài đặt trang web của trình duyệt, rồi thử lại.",
+			"disabled": "Nhận thông báo hệ thống khi có phản hồi, ngay cả khi tab này ở chế độ nền.",
+			"enabled": "Thông báo hệ thống đã được bật trên trình duyệt này.",
+			"error": "Không thể kiểm tra trạng thái thông báo."
+		},
+		"about": {
+			"title": "Bạn được thông báo về điều gì",
+			"descriptionDesktop": "Chọn khi nào {appName} thông báo cho bạn trong lúc bạn dùng ứng dụng khác.",
+			"descriptionWeb": "Chọn khi nào {appName} liên hệ với bạn bên ngoài tab đang hoạt động."
+		},
+		"newConversations": {
+			"title": "Mặc định thông báo cho cuộc trò chuyện mới",
+			"description": "Mỗi cuộc trò chuyện bắt đầu với cài đặt này, sau đó có công tắc riêng ở phần đầu cuộc trò chuyện. Các cuộc trò chuyện đã bắt đầu giữ nguyên cài đặt của chúng."
+		},
+		"thisApp": "Ứng dụng này",
+		"thisBrowser": "Trình duyệt này",
+		"system": "Thông báo hệ thống",
+		"desktopDescription": "{appName} hiển thị chúng khi ứng dụng đang mở, kể cả ở chế độ nền. Nếu không thấy thông báo nào, hãy cho phép thông báo cho {appName} trong cài đặt hệ thống.",
+		"sounds": {
+			"section": "Âm thanh",
+			"title": "Phát âm thanh khi có phản hồi",
+			"description": "Một âm thanh ngắn khi tác tử trả lời xong. Được lưu trên trình duyệt này."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Không thể lưu lựa chọn này.",
+		"approvals": {
+			"section": "Phê duyệt",
+			"title": "Cho phép mọi thao tác Máy tính",
+			"descriptionDesktop": "Tác tử chạy lệnh shell và thay đổi tệp trên máy tính này mà không hỏi trước. Việc đọc tệp và thư mục không bao giờ cần hỏi.",
+			"descriptionWeb": "Tác tử chạy lệnh shell và thay đổi tệp trên các máy tính của bạn mà không hỏi trước. Việc đọc tệp và thư mục không bao giờ cần hỏi."
+		},
+		"computers": {
+			"section": "Máy tính",
+			"description": "Mở máy chủ này trong ứng dụng desktop Harnesst và tác tử của bạn có thể chạy lệnh và làm việc với tệp trên máy tính đó, trong khi ứng dụng đang mở.",
+			"turnedOff": "Quản trị viên đã tắt máy tính được kết nối trong không gian làm việc này, nên các tác tử của nó không thể dùng chúng.",
+			"loading": "Đang tải các máy tính của bạn…",
+			"emptyTitle": "Chưa kết nối máy tính nào",
+			"emptyDescription": "Cài đặt ứng dụng desktop Harnesst, chọn Kết nối tới máy chủ và nhập địa chỉ của máy chủ này.",
+			"getApp": "Tải ứng dụng",
+			"online": "Trực tuyến",
+			"offline": "Ngoại tuyến",
+			"lastSeen": "Hoạt động lần cuối {date}",
+			"sudoTitle": "Quyền quản trị trên {name}",
+			"loadError": "Không thể tải các máy tính của bạn.",
+			"removeError": "Không thể gỡ máy tính này."
+		},
+		"sudo": {
+			"title": "Quyền quản trị",
+			"password": "Mật khẩu phiên cho sudo",
+			"unsupported": "Không khả dụng trên hệ thống này. Windows yêu cầu phê duyệt quản trị trong hộp thoại riêng của nó.",
+			"savedHere": "Đã lưu, nên việc phê duyệt lệnh sudo sẽ không hỏi mật khẩu nữa. Nó được lưu ở dạng mã hóa trên máy tính này và được ẩn khỏi đầu ra của lệnh.",
+			"savedOn": "Đã lưu, nên việc phê duyệt lệnh sudo sẽ không hỏi mật khẩu nữa. Nó được lưu ở dạng mã hóa trên {computer} và được ẩn khỏi đầu ra của lệnh.",
+			"notSavedHere": "Nếu không có nó, mỗi lệnh sudo sẽ hỏi mật khẩu khi bạn phê duyệt. Được kiểm tra bằng sudo trước khi lưu, sau đó được lưu ở dạng mã hóa trên máy tính này.",
+			"notSavedOn": "Nếu không có nó, mỗi lệnh sudo sẽ hỏi mật khẩu khi bạn phê duyệt. Được kiểm tra bằng sudo trước khi lưu, sau đó được lưu ở dạng mã hóa trên {computer}.",
+			"addPassword": "Thêm mật khẩu",
+			"placeholder": "Mật khẩu phiên của máy tính",
+			"checking": "Đang kiểm tra…",
+			"loadError": "Không thể tải cài đặt này.",
+			"saveChoiceError": "Không thể lưu lựa chọn này.",
+			"saveError": "Không thể lưu mật khẩu.",
+			"autoApprove": {
+				"title": "Dùng sudo mà không cần hỏi",
+				"descriptionSaved": "Các lệnh chạy với quyền quản trị bằng mật khẩu đã lưu, không cần bạn phê duyệt.",
+				"descriptionNotSaved": "Hãy lưu mật khẩu phiên trước. Cho tới lúc đó, mỗi lệnh sudo sẽ yêu cầu bạn phê duyệt."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Đi tới",
+			"description": "Giữ {mod} một lúc để thấy các số này trên thanh bên trái."
+		},
+		"window": {
+			"section": "Cửa sổ",
+			"toggleSidebar": "Hiện hoặc ẩn thanh bên"
+		},
+		"composer": {
+			"section": "Khung soạn thảo",
+			"send": "Gửi tin nhắn",
+			"sendDescription": "Thay đổi trong mục Chung.",
+			"newLine": "Thêm dòng mới"
+		},
+		"lists": {
+			"section": "Danh sách và trình soạn thảo",
+			"search": "Tìm trong danh sách hiện tại",
+			"saveFile": "Lưu tệp dự án"
+		}
+	},
+	"about": {
+		"versions": "Phiên bản {appName}",
+		"webApp": {
+			"title": "Ứng dụng web",
+			"description": "Giao diện bạn đang dùng."
+		},
+		"server": {
+			"title": "Máy chủ",
+			"description": "Backend mà ứng dụng này đang kết nối.",
+			"unavailable": "Không khả dụng"
+		},
+		"openSource": {
+			"section": "Mã nguồn mở",
+			"sourceCode": "Mã nguồn",
+			"description": "Harnesst là một ứng dụng web mã nguồn mở cho các trợ lý AI dựa trên MCP.",
+			"license": "Giấy phép"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Hãy cập nhật Harnesst để thay đổi các cài đặt này tại đây.",
+		"saveError": "Harnesst không thể lưu các cài đặt này.",
+		"restartError": "Harnesst không thể khởi động lại máy chủ cục bộ.",
+		"banner": {
+			"unsaved": "Thay đổi chưa lưu",
+			"unsavedDescription": "Cài đặt đã lưu được áp dụng vào lần khởi động tiếp theo của máy chủ cục bộ.",
+			"restartTitle": "Khởi động lại máy chủ cục bộ để áp dụng thay đổi",
+			"restartDescription": "Các cuộc trò chuyện đang chạy sẽ bị gián đoạn. Ứng dụng sẽ mở lại ở trang này.",
+			"notSaved": "Chưa lưu",
+			"discard": "Hủy",
+			"restart": "Khởi động lại ngay",
+			"restarting": "Đang khởi động lại…"
+		},
+		"sections": {
+			"agents": "Tác tử",
+			"runs": "Lần chạy",
+			"triggers": "Trình kích hoạt",
+			"diagnostics": "Chẩn đoán"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Giới hạn bước",
+				"description": "Số bước một tác tử có thể thực hiện trong một lượt, khoảng một nửa là lệnh gọi công cụ. Vượt quá giới hạn, tác tử sẽ dừng và hỏi bạn có tiếp tục không."
+			},
+			"maxDuration": {
+				"title": "Thời lượng chạy tối đa",
+				"description": "Một lần chạy vẫn còn tiếp diễn sau thời gian này sẽ bị dừng. 0 nghĩa là không giới hạn."
+			},
+			"runHistory": {
+				"title": "Lịch sử chạy",
+				"description": "Thời gian giữ các lần chạy đã kết thúc."
+			},
+			"checkInterval": {
+				"title": "Khoảng thời gian kiểm tra",
+				"description": "Tần suất kiểm tra các trình kích hoạt theo lịch: một trình kích hoạt có thể chạy trễ tối đa bằng khoảng này."
+			},
+			"logLevel": {
+				"title": "Mức nhật ký máy chủ",
+				"description": "Lượng thông tin máy chủ cục bộ ghi vào backend.log."
+			}
+		},
+		"units": {
+			"steps": "bước",
+			"seconds": "giây",
+			"days": "ngày"
+		},
+		"defaultOption": "Mặc định ({value})",
+		"errors": {
+			"oneOf": "Một trong số {options}.",
+			"wholeNumber": "Nhập một số nguyên.",
+			"atLeast": "Ít nhất {min}.",
+			"nameVariable": "Đặt tên cho biến.",
+			"keyPattern": "Chỉ dùng chữ in hoa, chữ số và dấu gạch dưới.",
+			"knownKey": "Hãy đặt nó trong mục tương ứng ở trên.",
+			"duplicate": "Bị liệt kê hai lần."
+		},
+		"other": {
+			"title": "Biến khác",
+			"description": "Bất kỳ cài đặt nào khác mà máy chủ đọc từ môi trường của nó. Giá trị trống sẽ bị bỏ qua.",
+			"add": "Thêm biến",
+			"empty": "Không có biến nào khác.",
+			"namePlaceholder": "TEN",
+			"nameLabel": "Tên biến",
+			"valuePlaceholder": "giá trị",
+			"valueOf": "Giá trị của {name}",
+			"valueOfVariable": "Giá trị của biến",
+			"remove": "Gỡ {name}",
+			"removeVariable": "Gỡ biến"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Chưa kết nối",
+		"connected": "Đã kết nối",
+		"connectedAs": "Đã kết nối với tư cách {email}",
+		"plan": "Gói {plan}",
+		"connect": "Kết nối",
+		"starting": "Đang bắt đầu…",
+		"connecting": "Đang kết nối…",
+		"disconnect": "Ngắt kết nối",
+		"disconnectChatgpt": {
+			"title": "Ngắt kết nối gói đăng ký ChatGPT của bạn?",
+			"description": "Các cuộc trò chuyện và trình kích hoạt của bạn sẽ dùng lại khóa API OpenAI của không gian làm việc. Bạn sẽ không dùng được mô hình OpenAI nếu không gian làm việc không có khóa."
+		},
+		"disconnectClaude": {
+			"title": "Ngắt kết nối gói đăng ký Claude của bạn?",
+			"description": "Các cuộc trò chuyện và trình kích hoạt của bạn sẽ dùng lại khóa API Anthropic của không gian làm việc. Bạn sẽ không dùng được mô hình Claude nếu không gian làm việc không có khóa."
+		},
+		"chatgptInstructions": "Mở trang đăng nhập OpenAI, đăng nhập bằng tài khoản ChatGPT và nhập <code>{userCode}</code>. Mã hết hạn lúc {time}.",
+		"openSignIn": "Mở trang đăng nhập",
+		"waiting": "Đang chờ phê duyệt",
+		"claudeInstructions": "Đăng nhập bằng tài khoản Claude. Sau khi bạn phê duyệt quyền truy cập, Anthropic sẽ hiện một mã. Hãy dán nó vào đây. Phiên đăng nhập hết hạn lúc {time}.",
+		"openAnthropic": "Mở Anthropic",
+		"pasteCode": "Dán mã",
+		"finish": "Hoàn tất kết nối",
+		"errors": {
+			"load": "Không thể tải các gói đăng ký của bạn.",
+			"codeExpired": "Mã đăng nhập đã hết hạn. Hãy bắt đầu lại để nhận mã mới.",
+			"chatgptFailed": "Đăng nhập ChatGPT thất bại.",
+			"chatgptStart": "Không thể bắt đầu đăng nhập ChatGPT.",
+			"claudeStart": "Không thể bắt đầu đăng nhập Claude.",
+			"claudeFinish": "Không thể hoàn tất đăng nhập Claude.",
+			"disconnect": "Không thể ngắt kết nối gói đăng ký của bạn."
+		}
+	},
+	"overview": {
+		"noneYet": "Chưa có",
+		"heatmap": {
+			"day": "{tokens} token / {count, plural, other {{calls} lệnh gọi mô hình}} vào {date}",
+			"noActivity": "Không có hoạt động vào {date}",
+			"less": "Ít hơn",
+			"more": "Nhiều hơn"
+		},
+		"stats": {
+			"tokens": "Token",
+			"overAYear": "Trong một năm",
+			"recordDay": "Ngày kỷ lục",
+			"noActivity": "Không có hoạt động",
+			"modelCalls": "Lệnh gọi mô hình",
+			"currentStreak": "Chuỗi ngày hiện tại",
+			"longestStreak": "Chuỗi ngày dài nhất",
+			"days": "{count, plural, other {# ngày}}",
+			"since": "Từ {date}",
+			"startOne": "Bắt đầu ngay hôm nay",
+			"range": "{start} đến {end}"
+		},
+		"activity": {
+			"title": "Hoạt động",
+			"description": "{count, plural, other {# ngày hoạt động}} trong năm qua, tính theo token mỗi ngày.",
+			"loadError": "Không thể tải hoạt động của bạn."
+		},
+		"summary": {
+			"title": "Tổng quan",
+			"topProvider": "Nhà cung cấp dùng nhiều nhất",
+			"topModel": "Mô hình dùng nhiều nhất",
+			"mostActiveDay": "Ngày hoạt động nhiều nhất",
+			"spend": "Chi tiêu"
+		},
+		"agents": {
+			"title": "Tác tử dùng nhiều nhất",
+			"empty": "Trò chuyện với một tác tử để thấy nó ở đây."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Lưu mã dự phòng của bạn",
+			"description": "Mỗi mã chỉ dùng được một lần. Hãy lưu chúng ở nơi an toàn trước khi đóng bảng này.",
+			"copyAll": "Sao chép tất cả",
+			"done": "Tôi đã lưu các mã này",
+			"fileTitle": "Mã dự phòng {appName}",
+			"fileNote": "Mỗi mã chỉ dùng được một lần."
+		},
+		"identity": {
+			"title": "Thông tin cá nhân",
+			"description": "Tên và ảnh đại diện của bạn hiển thị với các thành viên khác trong không gian làm việc.",
+			"photo": "Ảnh hồ sơ",
+			"firstName": "Tên",
+			"lastName": "Họ",
+			"email": "Email",
+			"save": "Lưu hồ sơ",
+			"updated": "Đã cập nhật hồ sơ.",
+			"updateError": "Không thể cập nhật hồ sơ của bạn."
+		},
+		"header": {
+			"fallbackName": "Hồ sơ",
+			"edit": "Chỉnh sửa hồ sơ",
+			"roles": {
+				"admin": "Quản trị viên",
+				"editor": "Biên tập viên",
+				"member": "Thành viên"
+			}
+		},
+		"messaging": {
+			"title": "Danh tính nhắn tin",
+			"description": "Xem cách các nhà cung cấp dịch vụ nhắn tin nhận diện bạn khi bạn nhắn tin cho tác tử.",
+			"notLinked": "Chưa liên kết",
+			"linkedAs": "Đã liên kết với tư cách {name}",
+			"slackLinked": "Đã liên kết trong {count, plural, other {# không gian làm việc Slack}}",
+			"telegramUser": "Người dùng Telegram",
+			"whatsAppUser": "Người dùng WhatsApp",
+			"link": "Liên kết {provider}",
+			"open": "Mở {provider}",
+			"unlink": "Hủy liên kết",
+			"generating": "Đang tạo…",
+			"check": "Kiểm tra kết nối",
+			"checking": "Đang kiểm tra…",
+			"slackInstructions": "Gửi <code>{command}</code> trong tin nhắn trực tiếp tới bất kỳ bot Slack nào được kết nối với không gian làm việc này. Mã hết hạn sau 10 phút và chỉ dùng được một lần.",
+			"telegramInstructions": "Gửi <code>{command}</code> trong cuộc trò chuyện riêng với bot. Mã hết hạn sau 10 phút và chỉ dùng được một lần.",
+			"whatsAppInstructions": "Gửi <code>{command}</code> tới số WhatsApp của tác tử. Mã hết hạn sau 10 phút và chỉ dùng được một lần.",
+			"errors": {
+				"load": "Không thể tải một số tài khoản đã kết nối.",
+				"code": "Không thể tạo mã liên kết {provider}.",
+				"unlink": "Không thể hủy liên kết {provider}."
+			}
+		},
+		"subscriptions": {
+			"title": "Gói đăng ký mô hình",
+			"description": "Chạy mô hình bằng gói ChatGPT hoặc Claude của riêng bạn thay vì khóa API của không gian làm việc. Chỉ các cuộc trò chuyện và trình kích hoạt của bạn dùng nó.",
+			"turnedOff": "Gói đăng ký đang bị tắt trong không gian làm việc này. Gói đã kết nối vẫn liên kết với tài khoản của bạn nhưng không được dùng ở đây."
+		},
+		"mcp": {
+			"title": "Công cụ",
+			"description": "Quản lý các kết nối cá nhân của bạn tới công cụ trong không gian làm việc này.",
+			"rowTitle": "Kết nối MCP cá nhân",
+			"rowDescription": "Ngắt kết nối tài khoản của bạn mà không ảnh hưởng tới người dùng khác hay thông tin xác thực dùng chung của không gian làm việc.",
+			"disconnectAll": "Ngắt kết nối tất cả",
+			"disconnecting": "Đang ngắt kết nối…",
+			"error": "Không ngắt kết nối được các tài khoản MCP của bạn.",
+			"confirm": {
+				"title": "Ngắt kết nối mọi tài khoản MCP của bạn?",
+				"description": "Chỉ các tài khoản OAuth cá nhân của bạn trong không gian làm việc này bị ngắt kết nối. Người dùng khác, khóa API, tài khoản dịch vụ và tích hợp dùng chung được giữ nguyên.",
+				"confirm": "Ngắt kết nối mọi tài khoản của tôi"
+			}
+		},
+		"password": {
+			"title": "Mật khẩu",
+			"description": "Dùng ít nhất 8 ký tự. Tài khoản chỉ dùng Google có thể đặt mật khẩu tại đây.",
+			"current": "Mật khẩu hiện tại",
+			"currentPlaceholder": "Để trống nếu bạn chưa có",
+			"new": "Mật khẩu mới",
+			"confirm": "Xác nhận mật khẩu",
+			"update": "Cập nhật mật khẩu",
+			"updating": "Đang cập nhật…",
+			"updated": "Đã cập nhật mật khẩu.",
+			"errors": {
+				"tooShort": "Mật khẩu mới phải có ít nhất 8 ký tự.",
+				"mismatch": "Mật khẩu mới không khớp.",
+				"update": "Không thể cập nhật mật khẩu của bạn."
+			}
+		},
+		"twoFactor": {
+			"title": "Xác thực hai yếu tố",
+			"description": "Yêu cầu mã từ ứng dụng xác thực mỗi khi bạn đăng nhập.",
+			"qrAlt": "Mã QR cho ứng dụng xác thực của bạn",
+			"scanTitle": "Quét mã QR này",
+			"scanDescription": "Mở ứng dụng xác thực, thêm một tài khoản, rồi nhập mã 6 chữ số mà nó hiển thị.",
+			"manualKey": "Khóa thiết lập thủ công",
+			"code": "Mã xác thực",
+			"verify": "Xác minh và bật",
+			"enabled": "Xác thực hai yếu tố đã được bật",
+			"backupCodesRemaining": "{count, plural, other {<number>#</number> mã dự phòng}}",
+			"passwordPlaceholder": "Nếu tài khoản của bạn có",
+			"totpOrBackup": "Mã TOTP hoặc mã dự phòng",
+			"regenerate": "Tạo lại mã dự phòng",
+			"required": "Bắt buộc bởi không gian làm việc",
+			"disable": "Tắt 2FA",
+			"apps": "Dùng bất kỳ ứng dụng tương thích TOTP nào, như 1Password, Google Authenticator, Authy hoặc Microsoft Authenticator.",
+			"setup": "Thiết lập ứng dụng xác thực",
+			"errors": {
+				"start": "Không thể bắt đầu thiết lập hai yếu tố.",
+				"invalidCode": "Mã xác thực không hợp lệ.",
+				"disable": "Không thể tắt xác thực hai yếu tố.",
+				"regenerate": "Không thể tạo lại mã dự phòng."
+			}
+		},
+		"sections": {
+			"security": "Quản lý mật khẩu và xác thực hai yếu tố của bạn.",
+			"connectedAccounts": "Quản lý danh tính nhắn tin, gói đăng ký mô hình và kết nối MCP cá nhân.",
+			"connectedAccountsDesktop": "Quản lý gói đăng ký mô hình và kết nối MCP cá nhân."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Ký ức mới",
+			"editTitle": "Chỉnh sửa ký ức",
+			"description": "Một thông tin ngắn, lâu dài mà các trợ lý có thể dùng lại khi phù hợp.",
+			"category": "Danh mục",
+			"title": "Tiêu đề",
+			"titlePlaceholder": "Địa chỉ nhà",
+			"content": "Thông tin",
+			"contentPlaceholder": "7 Galilee Street, Villeurbanne"
+		},
+		"autoCapture": {
+			"title": "Ghi nhận tự động",
+			"description": "Cho phép các cuộc trò chuyện ghi nhớ thông tin về bạn. Nội dung giống mật khẩu, bí mật xác thực hoặc số thẻ thanh toán sẽ bị từ chối.",
+			"label": "Cho phép tự động ghi nhận ký ức"
+		},
+		"accountWide": "Ký ức áp dụng cho toàn bộ tài khoản và luôn có thể chỉnh sửa tại đây.",
+		"count": "{count, plural, other {# ký ức}}",
+		"search": "Tìm ký ức của bạn",
+		"searchPlaceholder": "Tìm ký ức của bạn…",
+		"collapseAll": "Thu gọn tất cả",
+		"expandAll": "Mở rộng tất cả",
+		"addCategory": "Danh mục",
+		"addMemory": "Ký ức",
+		"addFirst": "Thêm ký ức đầu tiên",
+		"moveUp": "Chuyển lên",
+		"moveDown": "Chuyển xuống",
+		"updated": "Cập nhật {date}",
+		"source": {
+			"conversation": "Cuộc trò chuyện",
+			"manual": "Thủ công"
+		},
+		"empty": {
+			"none": "Chưa lưu ký ức nào",
+			"noneDescription": "Hãy tạo một danh mục trước, rồi thêm thông tin bạn muốn gợi lại sau.",
+			"noResults": "Không tìm thấy ký ức nào",
+			"noResultsDescription": "Hãy thử từ khóa tìm kiếm khác."
+		},
+		"category": {
+			"newTitle": "Danh mục mới",
+			"renameTitle": "Đổi tên danh mục",
+			"description": "Nhóm thông tin theo chủ đề: nhà, công việc, sở thích, mọi người…",
+			"nameLabel": "Tên danh mục",
+			"namePlaceholder": "Nhà"
+		},
+		"deleteCategory": {
+			"title": "Xóa “{name}”?",
+			"description": "Danh mục này và {count, plural, other {# ký ức}} của nó sẽ bị xóa vĩnh viễn.",
+			"emptyDescription": "Danh mục trống này sẽ bị xóa vĩnh viễn.",
+			"confirm": "Xóa danh mục"
+		},
+		"deleteMemory": {
+			"title": "Xóa “{name}”?",
+			"description": "Ký ức này sẽ không còn khả dụng trong các cuộc trò chuyện của bạn.",
+			"confirm": "Xóa ký ức"
+		},
+		"errors": {
+			"load": "Hiện không thể tải đầy đủ ký ức của bạn.",
+			"saveCategory": "Không thể lưu danh mục.",
+			"saveMemory": "Không thể lưu ký ức.",
+			"deleteCategory": "Không thể xóa danh mục.",
+			"deleteMemory": "Không thể xóa ký ức.",
+			"reorder": "Không thể lưu thứ tự danh mục.",
+			"preference": "Không thể lưu tùy chọn."
+		}
+	},
+	"threads": {
+		"untitled": "Cuộc trò chuyện không có tiêu đề",
+		"archivedAgent": "Tác tử đã lưu trữ",
+		"unknownAgent": "Tác tử không xác định",
+		"selectAll": "Chọn tất cả",
+		"selectAllLabel": "Chọn tất cả cuộc trò chuyện",
+		"select": "Chọn {name}",
+		"columns": {
+			"conversation": "Cuộc trò chuyện",
+			"source": "Nguồn",
+			"created": "Ngày tạo",
+			"complete": "Hoàn tất",
+			"read": "Đã đọc"
+		},
+		"markRead": "Đánh dấu đã đọc",
+		"markUnread": "Đánh dấu chưa đọc",
+		"markReadLabel": "Đánh dấu cuộc trò chuyện là đã đọc",
+		"markUnreadLabel": "Đánh dấu cuộc trò chuyện là chưa đọc",
+		"filtersTitle": "Bộ lọc",
+		"filtersCount": "Bộ lọc ({count})",
+		"searchPlaceholder": "Tìm cuộc trò chuyện hoặc tác tử…",
+		"clearSearch": "Xóa tìm kiếm",
+		"from": "Từ",
+		"to": "Đến",
+		"filters": {
+			"read": {
+				"ariaLabel": "Trạng thái đã đọc",
+				"search": "Tìm trạng thái đã đọc…",
+				"all": {
+					"label": "Mọi trạng thái đọc",
+					"description": "Cuộc trò chuyện đã đọc và chưa đọc",
+					"keywords": "bất kỳ hỗn hợp"
+				},
+				"unread": {
+					"label": "Chưa đọc",
+					"description": "Cần bạn chú ý",
+					"keywords": "mới chưa xem"
+				},
+				"read": {
+					"label": "Đã đọc",
+					"description": "Đã xem",
+					"keywords": "đã xem đã mở"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Trạng thái hoàn tất",
+				"search": "Tìm trạng thái hoàn tất…",
+				"all": {
+					"label": "Mọi trạng thái hoàn tất",
+					"description": "Cuộc trò chuyện đang mở và đã hoàn tất",
+					"keywords": "bất kỳ hỗn hợp"
+				},
+				"uncompleted": {
+					"label": "Chưa hoàn tất",
+					"description": "Vẫn đang hoạt động",
+					"keywords": "đang mở đang hoạt động"
+				},
+				"completed": {
+					"label": "Đã hoàn tất",
+					"description": "Cuộc trò chuyện đã kết thúc",
+					"keywords": "xong đã đóng"
+				}
+			},
+			"source": {
+				"ariaLabel": "Nguồn cuộc trò chuyện",
+				"search": "Tìm nguồn…",
+				"all": {
+					"label": "Mọi nguồn",
+					"description": "Mọi kênh trò chuyện",
+					"keywords": "bất kỳ hỗn hợp"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Cuộc trò chuyện bắt đầu trong Harnesst"
+				},
+				"channel": "Cuộc trò chuyện {channel}",
+				"api": {
+					"description": "Cuộc trò chuyện qua lập trình"
+				},
+				"trigger": {
+					"label": "Trình kích hoạt",
+					"description": "Cuộc trò chuyện theo lịch"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Tùy chọn hàng loạt",
+			"optionsLabel": "Tùy chọn hàng loạt cho {count, plural, other {# cuộc trò chuyện đã chọn}}",
+			"deleteTitle": "Xóa các cuộc trò chuyện đã chọn?",
+			"deleteDescription": "Tin nhắn và lịch sử chạy của chúng sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+			"agentNote": "Tác tử: {name}"
+		},
+		"empty": {
+			"filtered": "Không có cuộc trò chuyện nào khớp với các bộ lọc này.",
+			"none": "Chưa có cuộc trò chuyện nào."
+		},
+		"itemLabel": "{count, plural, other {luồng}}",
+		"errors": {
+			"load": "Không thể tải các cuộc trò chuyện.",
+			"update": "Không thể cập nhật cuộc trò chuyện.",
+			"delete": "Xóa thất bại."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Thêm sandbox",
+		"editTitle": "Chỉnh sửa sandbox",
+		"addDescription": "Đăng ký một backend thực thi nơi tác tử có thể chạy mã.",
+		"editDescription": "Cập nhật nơi sandbox này chạy. Tác tử sẽ nhận thay đổi ở lần chạy tiếp theo.",
+		"provider": "Nhà cung cấp",
+		"icon": "Biểu tượng sandbox",
+		"namePlaceholder": "ví dụ: Phòng thí nghiệm dữ liệu",
+		"descriptionLabel": "Mô tả (tùy chọn)",
+		"descriptionPlaceholder": "Sandbox này dùng để làm gì",
+		"urlLabels": {
+			"domain": "Tên miền",
+			"gatewayUrl": "URL cổng",
+			"apiUrl": "URL API"
+		},
+		"secretLabels": {
+			"apiKey": "Khóa API",
+			"gatewaySecret": "Bí mật cổng"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, để trống để giữ nguyên",
+			"saved": "Đã lưu, để trống để giữ nguyên",
+			"required": "Bắt buộc"
+		},
+		"fields": {
+			"defaultPackages": "Gói mặc định",
+			"timeout": "Thời gian chờ (giây)",
+			"defaultImage": "Image mặc định",
+			"volumeMounts": "Gắn volume (tùy chọn)",
+			"useServerProxy": "Dùng proxy máy chủ",
+			"gcsBucket": "Bucket GCS (tùy chọn)",
+			"snapshotPrefix": "Tiền tố snapshot",
+			"allowEgress": "Cho phép lưu lượng mạng đi ra",
+			"region": "Khu vực",
+			"snapshot": "Snapshot (tùy chọn)",
+			"autoStop": "Tự động dừng (phút)"
+		},
+		"test": {
+			"button": "Kiểm tra kết nối",
+			"testing": "Đang kiểm tra…",
+			"success": "Kết nối thành công.",
+			"unreachable": "Không thể kết nối tới nhà cung cấp sandbox.",
+			"failed": "Không kiểm tra được kết nối sandbox."
+		},
+		"imageWarning": "Đã lưu {name}, nhưng không thể cập nhật hình ảnh của nó.",
+		"errors": {
+			"generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+		}
+	},
+	"sandboxes": {
+		"title": "Backend thực thi",
+		"description": "Đăng ký VM OpenSandbox, cổng Cloud Run hoặc không gian làm việc Daytona, rồi gắn một backend vào tác tử để nó có thể chạy mã.",
+		"add": "Thêm sandbox",
+		"loadError": "Không thể tải các sandbox.",
+		"empty": "Chưa có sandbox nào. Hãy thêm một sandbox để tác tử có thể thực thi mã.",
+		"edit": "Chỉnh sửa sandbox",
+		"editLabel": "Chỉnh sửa {name}",
+		"delete": {
+			"title": "Xóa “{name}”?",
+			"description": "Cấu hình sandbox này sẽ bị xóa vĩnh viễn khỏi không gian làm việc.",
+			"confirm": "Xóa sandbox",
+			"label": "Xóa {name}",
+			"error": "Không thể xóa sandbox."
+		},
+		"inUse": {
+			"resource": "Sandbox",
+			"consequence": "thực thi mã"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Đã lưu giao diện.",
+		"saveError": "Không thể lưu giao diện của phiên bản.",
+		"preview": "Xem trước",
+		"identity": "Nhận diện",
+		"appName": "Tên ứng dụng",
+		"appNameDescription": "Tiêu đề trang và thương hiệu trên thanh bên. Để trống để dùng {name}.",
+		"logo": "Logo ứng dụng",
+		"badge": "Huy hiệu thông báo Android",
+		"badgeHint": "JPEG, PNG hoặc WebP. Biểu tượng được chuyển thành hình bóng trắng 96×96."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Đã lưu cài đặt xác thực.",
+			"googleEnabled": "Đã bật xác thực Google.",
+			"googleDisabled": "Đã tắt xác thực Google.",
+			"twoFactorRequired": "Xác thực hai yếu tố giờ là bắt buộc.",
+			"twoFactorNotRequired": "Xác thực hai yếu tố không còn bắt buộc.",
+			"removed": "Đã xóa thông tin xác thực Google OAuth."
+		},
+		"errors": {
+			"save": "Không thể lưu cài đặt xác thực.",
+			"update": "Không thể cập nhật cài đặt xác thực.",
+			"twoFactor": "Không thể cập nhật yêu cầu xác thực hai yếu tố.",
+			"remove": "Không thể xóa thông tin xác thực Google OAuth."
+		},
+		"remove": {
+			"title": "Xóa thông tin xác thực Google OAuth?",
+			"description": "Đăng nhập bằng Google sẽ bị tắt cho tới khi cấu hình thông tin xác thực mới.",
+			"confirm": "Xóa thông tin xác thực"
+		},
+		"security": "Bảo mật",
+		"twoFactor": {
+			"title": "Bắt buộc xác thực hai yếu tố",
+			"description": "Thành viên chưa có ứng dụng xác thực phải thiết lập một ứng dụng trước khi có thể dùng không gian làm việc này.",
+			"label": "Bắt buộc 2FA cho mọi người dùng"
+		},
+		"methods": {
+			"title": "Phương thức đăng nhập",
+			"description": "Đăng nhập bằng mật khẩu luôn khả dụng trừ khi bật xác thực chỉ dùng Google."
+		},
+		"google": {
+			"configured": "Đã cấu hình, client ID kết thúc bằng {last4}",
+			"notConfigured": "Chưa cấu hình",
+			"label": "Bật xác thực Google",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"keepCurrent": "Để trống để giữ giá trị hiện tại",
+			"redirectUri": "Redirect URI được ủy quyền"
+		},
+		"exclusive": {
+			"title": "Xác thực chỉ dùng Google",
+			"description": "Tắt đăng nhập bằng mật khẩu và chấp nhận lời mời bằng mật khẩu.",
+			"label": "Bắt buộc xác thực chỉ dùng Google"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Máy tính của thành viên",
+		"allow": "Cho phép máy tính được kết nối",
+		"description": "Thành viên mở máy chủ này trong ứng dụng desktop Harnesst có thể cho phép tác tử chạy lệnh và làm việc với tệp trên máy tính của chính họ. Mỗi thành viên chỉ truy cập được máy tính của mình.",
+		"error": "Không thể cập nhật cài đặt này."
+	},
+	"workspaceModelAccess": {
+		"title": "Phương thức thanh toán",
+		"description": "Cách chi trả cho mô hình trong không gian làm việc này. Tắt một phương thức vẫn giữ các khóa và gói đã kết nối của nó, chúng chỉ không được dùng.",
+		"error": "Không thể cập nhật phương thức thanh toán.",
+		"apiKeys": {
+			"title": "Khóa API của không gian làm việc",
+			"description": "Khóa API của nhà cung cấp và Ollama, do không gian làm việc chi trả.",
+			"label": "Cho phép khóa API của không gian làm việc"
+		},
+		"subscriptions": {
+			"title": "Gói đăng ký của thành viên",
+			"description": "Mỗi thành viên chạy mô hình bằng gói Claude hoặc ChatGPT của riêng họ.",
+			"label": "Cho phép gói đăng ký của thành viên"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Kênh phụ",
+		"description": "Bật từng kênh cho không gian làm việc, rồi cấu hình bot của nó từ tác tử mà nó thuộc về.",
+		"loadError": "Không thể tải cài đặt {channel}.",
+		"updateError": "Không thể cập nhật cài đặt {channel}.",
+		"botsEnabled": "Đã bật cho bot riêng của tác tử",
+		"botsDisabled": "Đã tắt cho mọi bot của tác tử",
+		"numbersEnabled": "Đã bật cho số điện thoại riêng của tác tử",
+		"numbersDisabled": "Đã tắt cho mọi số điện thoại của tác tử",
+		"enableSlack": "Bật thông báo Slack",
+		"enableTelegram": "Bật kênh phụ Telegram",
+		"enableWhatsApp": "Bật kênh phụ WhatsApp"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Đã lưu cài đặt giám sát.",
+			"enabled": "Đã bật giám sát.",
+			"disabled": "Đã tắt giám sát."
+		},
+		"errors": {
+			"save": "Không thể lưu cài đặt giám sát.",
+			"update": "Không thể cập nhật cài đặt giám sát."
+		},
+		"sendTraces": "Gửi dấu vết tới Langfuse",
+		"configured": "Đã cấu hình, public key kết thúc bằng {last4}",
+		"notConfigured": "Chưa cấu hình",
+		"baseUrl": "URL gốc",
+		"publicKey": "Public key",
+		"secretKey": "Secret key",
+		"keepCurrent": "Để trống để giữ giá trị hiện tại",
+		"timeout": "Thời gian chờ tính bằng giây"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# đã thêm}}",
+			"removed": "{count, plural, other {# đã gỡ}}",
+			"noChanges": "không có thay đổi",
+			"synced": "Đã đồng bộ danh mục, {changes} ({count, plural, other {# mô hình}}).",
+			"title": "Danh mục",
+			"rowTitle": "Danh mục mô hình",
+			"description": "Lấy danh sách mới nhất về mô hình, giá và khả năng của mọi nhà cung cấp.",
+			"syncing": "Đang đồng bộ…",
+			"sync": "Đồng bộ danh mục"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Chỉ gói đăng ký của thành viên",
+			"connectedTo": "Đã kết nối với {url}",
+			"endpointMissing": "Chưa cấu hình điểm cuối",
+			"keyEndingIn": "Khóa API kết thúc bằng {last4}",
+			"keyConfigured": "Đã cấu hình khóa API",
+			"environment": "Khóa từ môi trường triển khai",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "Không có khóa API, chỉ gói đăng ký của thành viên",
+			"noKey": "Không có khóa API"
+		},
+		"status": {
+			"keySaved": "Đã lưu khóa API {provider}.",
+			"usesEnvironment": "{provider} giờ dùng khóa từ môi trường triển khai.",
+			"usesAdc": "{provider} giờ dùng Google Application Default Credentials.",
+			"keyRemoved": "Đã xóa khóa API {provider}.",
+			"ollamaConnected": "Đã kết nối Ollama. {discovered, plural, other {Phát hiện # mô hình}}, {available, plural, other {# hỗ trợ công cụ}}.",
+			"ollamaRefreshed": "Đã làm mới Ollama. {discovered, plural, other {Tìm thấy # mô hình}}, {available, plural, other {# hỗ trợ công cụ}}.",
+			"ollamaDisconnected": "Đã ngắt kết nối Ollama.",
+			"syncedNotRefreshed": "{summary} Không thể làm mới danh sách bên dưới, hãy tải lại trang."
+		},
+		"errors": {
+			"syncOnMount": "Đồng bộ danh mục thất bại. Đang hiển thị danh mục hiện có.",
+			"sync": "Đồng bộ danh mục thất bại. Vui lòng thử lại.",
+			"keySave": "Không thể lưu khóa API {provider}.",
+			"keyRemove": "Không thể xóa khóa API {provider}.",
+			"ollamaConnect": "Không thể kết nối tới Ollama. Hãy kiểm tra URL có truy cập được từ backend không.",
+			"ollamaRefresh": "Không thể làm mới mô hình từ Ollama.",
+			"ollamaDisconnect": "Không thể ngắt kết nối Ollama.",
+			"modelUpdate": "Không thể cập nhật {name}. Vui lòng thử lại.",
+			"defaultUpdate": "Không thể cập nhật mô hình mặc định. Vui lòng thử lại.",
+			"quickUpdate": "Không thể cập nhật mô hình nhanh. Vui lòng thử lại."
+		},
+		"defaults": {
+			"title": "Mặc định",
+			"description": "Được dùng mỗi khi cuộc trò chuyện, trình kích hoạt hoặc tin nhắn Slack không chọn mô hình.",
+			"defaultModel": "Mô hình mặc định",
+			"defaultModelDescription": "Các cuộc trò chuyện mới và cuộc trò chuyện Slack bắt đầu với mô hình này.",
+			"automatic": "Tự động",
+			"quickModel": "Mô hình nhanh",
+			"quickModelDescription": "Chạy các bước trung gian ngắn, như chọn công cụ.",
+			"sameAsConversation": "Giống cuộc trò chuyện"
+		},
+		"providers": {
+			"title": "Nhà cung cấp",
+			"description": "Kết nối một nhà cung cấp, rồi bật các mô hình mà thành viên có thể chọn trong cuộc trò chuyện và trình kích hoạt. Mô hình mới trong danh mục mặc định bị tắt.",
+			"descriptionSubscriptions": "Khóa API đang bị tắt cho không gian làm việc này: các mô hình được bật chạy bằng gói Claude hoặc ChatGPT của chính mỗi thành viên. Mô hình mới trong danh mục mặc định bị tắt.",
+			"loadError": "Không thể tải các mô hình của không gian làm việc.",
+			"empty": "Không có nhà cung cấp mô hình nào khả dụng.",
+			"noModels": "Không có mô hình",
+			"enabledCount": "Đã bật {enabled} trên {total}"
+		},
+		"subscriptionNote": "Thành viên cũng có thể chạy các mô hình đã bật bằng gói {plan} của riêng họ, được kết nối từ hồ sơ.",
+		"ollama": {
+			"baseUrl": "URL gốc Ollama",
+			"connecting": "Đang kết nối…",
+			"connectAndRefresh": "Kết nối và làm mới",
+			"connect": "Kết nối",
+			"disconnect": "Ngắt kết nối",
+			"hint": "Dùng <mono>localhost:11434</mono> khi backend chạy trên máy chủ, <mono>host.docker.internal:11434</mono> từ Docker, hoặc bất kỳ URL nào backend có thể truy cập."
+		},
+		"key": {
+			"replacePlaceholder": "Khóa API mới để thay thế khóa hiện tại",
+			"label": "Khóa API {provider}",
+			"save": "Lưu khóa",
+			"replace": "Thay khóa"
+		},
+		"search": "Tìm mô hình {provider}",
+		"models": {
+			"noMatch": "Không có mô hình nào khớp với tìm kiếm của bạn.",
+			"empty": "Nhà cung cấp này không có mô hình nào khả dụng.",
+			"notFoundOnOllama": "Không tìm thấy trên Ollama",
+			"deprecated": "Không còn được hỗ trợ",
+			"noTools": "Không hỗ trợ công cụ",
+			"multimodal": "Đa phương thức",
+			"structuredOutput": "Đầu ra có cấu trúc",
+			"default": "Mặc định",
+			"quick": "Nhanh",
+			"enableLabel": "Bật {name} ({id})"
+		}
+	}
+}

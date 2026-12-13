@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Conversazioni",
+		"agents": "Agenti",
+		"triggers": "Trigger",
+		"mcpServers": "Server MCP",
+		"skills": "Skill",
+		"usage": "Utilizzo",
+		"users": "Utenti"
+	},
+	"pageTitles": {
+		"newAgent": "Nuovo agente",
+		"agentThreads": "Conversazioni dell’agente",
+		"agent": "Agente",
+		"agents": "Agenti",
+		"newTrigger": "Nuovo trigger",
+		"triggers": "Trigger",
+		"addMcpServer": "Aggiungi server MCP",
+		"mcpServers": "Server MCP",
+		"skills": "Skill",
+		"usage": "Utilizzo",
+		"users": "Utenti",
+		"projects": "Progetti",
+		"notifications": "Notifiche",
+		"settings": "Impostazioni"
+	},
+	"account": {
+		"home": "Home",
+		"user": "Utente",
+		"profile": "Profilo",
+		"about": "Informazioni",
+		"logOut": "Esci",
+		"workspace": "Spazio di lavoro"
+	},
+	"theme": {
+		"label": "Tema",
+		"light": "Chiaro",
+		"system": "Sistema",
+		"dark": "Scuro"
+	},
+	"rail": {
+		"main": "Principale",
+		"conversations": "Conversazioni",
+		"hideConversations": "Nascondi conversazioni",
+		"noAgentTitle": "Ancora nessun agente con cui chattare",
+		"noAgentCreate": "Crea un agente per iniziare una conversazione.",
+		"noAgentAsk": "Chiedi a un editor dello spazio di lavoro di creare un agente.",
+		"createAgent": "Crea agente"
+	},
+	"titleBar": {
+		"forward": "Avanti",
+		"hideConversations": "Nascondi conversazioni",
+		"showConversations": "Mostra conversazioni"
+	},
+	"supervision": {
+		"fallbackIdentity": "questo utente",
+		"message": "Supervisione di {identity}<muted> con i permessi di questo utente</muted>",
+		"exitError": "Impossibile uscire dalla supervisione.",
+		"exiting": "Uscita…",
+		"exit": "Esci dalla supervisione"
+	},
+	"subpage": {
+		"unsaved": "Non salvato",
+		"readOnly": "Sola lettura"
+	},
+	"workspacePage": {
+		"workspaceFallback": "spazio di lavoro"
+	},
+	"noWorkspace": {
+		"openError": "Impossibile aprire lo spazio di lavoro. Riprova.",
+		"chooseTitle": "Scegli uno spazio di lavoro",
+		"createTitle": "Crea uno spazio di lavoro",
+		"chooseDescription": "Scegli lo spazio di lavoro da aprire.",
+		"createDescription": "Non sei ancora membro di nessuno spazio di lavoro. Creane uno per iniziare ad aggiungere agenti, persone e integrazioni.",
+		"signOut": "Esci",
+		"createWorkspace": "Crea spazio di lavoro"
+	},
+	"thread": {
+		"untitled": "Conversazione senza titolo",
+		"updateError": "Impossibile aggiornare la conversazione.",
+		"markRead": "Segna come letta",
+		"markUnread": "Segna come non letta",
+		"markComplete": "Segna come completata",
+		"reopen": "Riapri",
+		"move": "Sposta conversazione",
+		"delete": "Elimina conversazione",
+		"running": "In corso",
+		"completed": "Completata",
+		"open": "Aperta"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Costo non disponibile",
+			"unavailableDescription": "L’utilizzo dei token o i prezzi del catalogo non sono stati conservati per queste chiamate. Le nuove chiamate a modelli compatibili includeranno l’utilizzo automaticamente.",
+			"input": "Input",
+			"cachedInput": "Input in cache",
+			"cacheWrite": "Scrittura in cache",
+			"output": "Output",
+			"tokens": "Token",
+			"cost": "Costo",
+			"total": "Totale",
+			"partial": "{unpriced} di {total, plural, one {# chiamata} other {# chiamate}} non hanno prezzo né utilizzo; questo subtotale include solo le chiamate con prezzo.",
+			"unavailableLabel": "Non disponibile",
+			"noCalls": "Nessuna chiamata a modelli registrata finora.",
+			"estimated": "Stima ai prezzi dell’API. Il tuo abbonamento {name} copre queste chiamate."
+		},
+		"quota": {
+			"unavailableTitle": "Quota non disponibile",
+			"unavailableDescription": "{name} non ha comunicato l’utilizzo del tuo abbonamento. Riprova tra un momento.",
+			"plan": "Piano {plan}",
+			"subscription": "Abbonamento",
+			"noLimit": "Nessun limite di utilizzo indicato per questo piano.",
+			"limitReached": "Limite di utilizzo raggiunto. {name} rifiuta nuove richieste finché il limite non si azzera.",
+			"resetsNow": "Si azzera ora",
+			"resetsInMinutes": "Si azzera tra {minutes} min",
+			"resetsInHours": "Si azzera tra {hours} h {minutes} min",
+			"resetsAt": "Si azzera {date}"
+		},
+		"usage": {
+			"viewLabel": "Vista utilizzo",
+			"cost": "Costo",
+			"quota": "Quota",
+			"modelAria": "Modello {name}",
+			"quotaAria": "{window}: {percent} utilizzato",
+			"costAria": "costo {cost}",
+			"modelHint": "Modello usato in questa conversazione",
+			"mobileTitleWithQuota": "Modello, costo e quota",
+			"mobileTitle": "Modello e costo"
+		},
+		"project": {
+			"ariaLabel": "Progetto {label}",
+			"openPage": "Apri la pagina del progetto",
+			"openContext": "Apri contesto",
+			"openInstructions": "Apri istruzioni",
+			"openAria": "Apri il progetto {label}",
+			"open": "Apri progetto"
+		},
+		"actions": {
+			"move": "Sposta",
+			"moveToAnother": "Sposta in un altro progetto",
+			"moveToProject": "Sposta in un progetto",
+			"moveHintAnother": "Archivia questa conversazione in un altro progetto",
+			"moveHint": "Archivia questa conversazione in un progetto",
+			"renameHint": "Dai un nuovo titolo a questa conversazione",
+			"renameAria": "Rinomina conversazione",
+			"deleteHint": "Elimina questa conversazione e la sua cronologia"
+		},
+		"mobile": {
+			"title": "Titolo",
+			"project": "Progetto",
+			"noProject": "Nessun progetto",
+			"move": "Sposta",
+			"openOptions": "Apri le opzioni della conversazione",
+			"optionsTitle": "Opzioni della conversazione",
+			"optionsDescription": "Gestisci questa conversazione e le sue impostazioni di condivisione.",
+			"notifications": "Notifiche"
+		},
+		"memory": {
+			"enabledAria": "Memoria attiva per questa conversazione",
+			"disabledAria": "Memoria disattivata per questa conversazione",
+			"on": "Memoria attiva",
+			"off": "Memoria disattivata",
+			"onHint": "L’agente può richiamare e salvare ricordi in questa conversazione",
+			"offHint": "Qui l’agente non richiama né salva ricordi",
+			"settings": "Impostazioni della memoria",
+			"settingsHint": "Rivedi e gestisci ciò che l’agente ricorda",
+			"settingsAria": "Apri le impostazioni della memoria"
+		},
+		"notifications": {
+			"off": "Le notifiche sono disattivate per questa conversazione",
+			"blocked": "Le notifiche sono attive per questa conversazione, ma questo browser le blocca",
+			"browserOff": "Le notifiche sono attive per questa conversazione, ma non su questo browser",
+			"notConfigured": "Le notifiche sono attive per questa conversazione, ma le notifiche push non sono configurate su questo server",
+			"on": "Le notifiche sono attive per questa conversazione",
+			"switchAria": "Notifiche per questa conversazione",
+			"toggleOn": "Notifiche attive",
+			"toggleOff": "Notifiche disattivate",
+			"settings": "Impostazioni delle notifiche",
+			"settingsHint": "Predefinito per le nuove conversazioni"
+		},
+		"agentHint": "Apri le impostazioni dell’agente",
+		"noAccess": "Nessun accesso",
+		"startedByTrigger": "{agent} / Avviata da un trigger"
+	},
+	"tabs": {
+		"closeCompleted": "Chiudi le schede completate",
+		"closeAll": "Chiudi tutte le schede",
+		"closeTab": "Chiudi scheda",
+		"closeOthers": "Chiudi le altre schede",
+		"closeLeft": "Chiudi le schede a sinistra",
+		"closeRight": "Chiudi le schede a destra",
+		"unread": "Non letta",
+		"sheetTitle": "Schede aperte",
+		"conversationCount": "{count, plural, one {# conversazione} other {# conversazioni}}",
+		"closeCompletedShort": "Chiudi completate",
+		"closeCompletedCount": "Chiudi completate ({count})",
+		"closeOthersShort": "Chiudi le altre",
+		"closeAllShort": "Chiudi tutte",
+		"closeNamed": "Chiudi {title}",
+		"showAll": "{count, plural, one {Mostra # scheda aperta} other {Mostra tutte le # schede aperte}}",
+		"openConversations": "Conversazioni aperte",
+		"newConversation": "Nuova conversazione",
+		"options": "Opzioni delle schede"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Filtro conversazioni",
+			"sourceName": "Filtro per origine",
+			"projectName": "Filtro per progetto",
+			"completion": {
+				"mixed": {
+					"label": "Tutte",
+					"description": "Vengono mostrate le conversazioni aperte e completate"
+				},
+				"uncompleted": {
+					"label": "Non completate",
+					"description": "Vengono mostrate solo le conversazioni aperte"
+				},
+				"completed": {
+					"label": "Completate",
+					"description": "Vengono mostrate solo le conversazioni completate"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Tutto",
+					"description": "Vengono mostrate conversazioni ed esecuzioni dei trigger"
+				},
+				"conversations": {
+					"label": "Conversazioni",
+					"description": "Vengono mostrate solo le conversazioni"
+				},
+				"triggers": {
+					"label": "Esecuzioni dei trigger",
+					"description": "Vengono mostrate solo le esecuzioni dei trigger"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Tutto",
+					"description": "Vengono mostrate le conversazioni con e senza progetto"
+				},
+				"inProject": {
+					"label": "In un progetto",
+					"description": "Vengono mostrate solo le conversazioni che appartengono a un progetto"
+				},
+				"noProject": {
+					"label": "Senza progetto",
+					"description": "Vengono mostrate solo le conversazioni senza progetto"
+				}
+			}
+		},
+		"now": "ora",
+		"today": "Oggi",
+		"yesterday": "Ieri",
+		"lastWeek": "Ultimi 7 giorni",
+		"earlier": "Meno recenti",
+		"showMore": "Mostra altro",
+		"showMoreCount": "Mostra altre {count}",
+		"searchAria": "Cerca conversazioni",
+		"clearSearch": "Cancella ricerca",
+		"newConversation": "Nuova conversazione",
+		"bulkOptions": "Azioni multiple",
+		"bulkOptionsAria": "Azioni multiple per {count, plural, one {# conversazione selezionata} other {# conversazioni selezionate}}",
+		"deleteSelected": "Elimina {count, plural, one {# conversazione selezionata} other {# conversazioni selezionate}}",
+		"viewLabel": "Vista della barra laterale",
+		"threads": "Conversazioni",
+		"projects": "Progetti",
+		"unreadCount": "{count} non lette",
+		"recentThreads": "Conversazioni recenti",
+		"viewAll": "Vedi tutte le conversazioni",
+		"archivedAgent": "Agente archiviato",
+		"lastRunFailed": "L’ultima esecuzione non è riuscita",
+		"slackThread": "Conversazione avviata in Slack",
+		"conversationCompleted": "Conversazione completata",
+		"conversationOpen": "Conversazione aperta",
+		"select": "Seleziona {title}",
+		"startedByTrigger": "Avviata da un trigger",
+		"moreOptions": "Altre opzioni",
+		"noMatch": "Nessuna conversazione corrisponde a questa ricerca.",
+		"bulkDelete": {
+			"title": "Eliminare le conversazioni selezionate?",
+			"description": "I loro messaggi e la cronologia delle esecuzioni verranno rimossi definitivamente. L’operazione non può essere annullata.",
+			"agentNote": "Agente: {name}",
+			"failed": "Eliminazione non riuscita."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Visibilità personale",
+			"workspace": "Visibile nello spazio di lavoro",
+			"teams": "Visibile ai team",
+			"teamsNamed": "Visibile ai team: {teams}"
+		},
+		"deleteProject": {
+			"title": "Eliminare {name}?",
+			"description": "Le conversazioni e i trigger verranno scollegati da questo progetto. L’operazione non può essere annullata.",
+			"confirm": "Elimina progetto",
+			"error": "Impossibile eliminare il progetto."
+		},
+		"deleteFolder": {
+			"title": "Eliminare {name}?",
+			"description": "Le sue conversazioni, i trigger e le sottocartelle saliranno di un livello.",
+			"confirm": "Elimina cartella",
+			"error": "Impossibile eliminare la cartella."
+		},
+		"deleteThread": {
+			"title": "Eliminare questa conversazione?",
+			"description": "I messaggi e la cronologia delle esecuzioni verranno rimossi definitivamente. L’operazione non può essere annullata.",
+			"error": "Impossibile eliminare la conversazione."
+		},
+		"empty": "Ancora nessun progetto",
+		"createProject": "Crea progetto",
+		"newProject": "Nuovo progetto",
+		"collapse": "Comprimi {name}",
+		"expand": "Espandi {name}",
+		"moreOptions": "Altre opzioni per {name}",
+		"newConversation": "Nuova conversazione",
+		"newFolder": "Nuova cartella",
+		"editProject": "Modifica progetto",
+		"renameOrMove": "Rinomina o sposta",
+		"changeColor": "Cambia colore",
+		"folderColorError": "Impossibile salvare il colore della cartella.",
+		"moveTrigger": "Sposta trigger"
+	},
+	"completion": {
+		"reopenAria": "Riapri conversazione",
+		"completeAria": "Segna la conversazione come completata",
+		"completeTitle": "Segna come completata"
+	},
+	"placement": {
+		"project": "Progetto",
+		"folder": "Cartella",
+		"noProject": "Nessun progetto",
+		"projectRoot": "Radice del progetto",
+		"searchProjects": "Cerca progetti",
+		"searchFolders": "Cerca cartelle",
+		"move": "Sposta",
+		"moving": "Spostamento…",
+		"trigger": {
+			"title": "Sposta trigger",
+			"description": "Scegli un progetto e una cartella per {name}.",
+			"descriptionFallback": "Scegli un progetto e una cartella per questo trigger.",
+			"error": "Impossibile spostare il trigger."
+		},
+		"thread": {
+			"title": "Sposta conversazione",
+			"titleBulk": "Sposta {count, plural, one {# conversazione} other {# conversazioni}}",
+			"description": "Scegli un progetto e una cartella per {title}.",
+			"descriptionFallback": "Scegli un progetto e una cartella per questa conversazione.",
+			"descriptionBulk": "Scegli un progetto e una cartella per le conversazioni selezionate.",
+			"error": "Impossibile spostare la conversazione.",
+			"partialError": "Impossibile spostare {failed} di {total, plural, one {# conversazione} other {# conversazioni}}."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Modifica cartella",
+		"createTitle": "Crea cartella",
+		"description": "Scegli un nome, un colore e la posizione di questa cartella.",
+		"color": "Colore",
+		"defaultColor": "Colore predefinito",
+		"customColor": "Colore personalizzato della cartella",
+		"parent": "Cartella superiore",
+		"saveError": "Impossibile salvare la cartella.",
+		"create": "Crea cartella"
+	},
+	"projectDialog": {
+		"editTitle": "Modifica progetto",
+		"createTitle": "Crea progetto",
+		"description": "Raggruppa conversazioni, trigger e cartelle in uno spazio condiviso.",
+		"nameAndIcon": "Nome e icona",
+		"chooseEmoji": "Scegli l’emoji del progetto",
+		"namePlaceholder": "Nome del progetto",
+		"clearEmoji": "Rimuovi l’emoji del progetto",
+		"useFolderIcon": "Usa l’icona della cartella",
+		"descriptionPlaceholder": "Descrivi il progetto, il suo scopo e i suoi obiettivi.",
+		"saveError": "Impossibile salvare il progetto.",
+		"create": "Crea progetto"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Impossibile cambiare spazio di lavoro. Riprova.",
+		"ariaLabel": "Spazio di lavoro: {name}",
+		"loading": "Caricamento",
+		"unavailable": "Spazio di lavoro non disponibile",
+		"searchPlaceholder": "Cerca spazi di lavoro…",
+		"searchAria": "Cerca spazi di lavoro",
+		"retry": "Ricarica gli spazi di lavoro",
+		"add": "Aggiungi spazio di lavoro",
+		"edit": "Modifica {name}",
+		"empty": "Nessuno spazio di lavoro trovato."
+	},
+	"workspaceForm": {
+		"nameRequired": "Inserisci un nome per lo spazio di lavoro.",
+		"preview": "Anteprima",
+		"emojiAndColor": "Emoji e colore",
+		"chooseEmoji": "Scegli l’emoji dello spazio di lavoro",
+		"clearEmojiAria": "Rimuovi l’emoji dello spazio di lavoro",
+		"clearEmoji": "Rimuovi emoji",
+		"color": "Colore dello spazio di lavoro",
+		"clearColor": "Rimuovi il colore {color}",
+		"useColor": "Usa il colore {color}",
+		"customColor": "Colore personalizzato",
+		"customColorAria": "Colore personalizzato dello spazio di lavoro",
+		"image": "Immagine dello spazio di lavoro",
+		"createTitle": "Crea spazio di lavoro",
+		"createDescription": "Crea uno spazio separato per agenti, persone e integrazioni.",
+		"createError": "Impossibile creare lo spazio di lavoro.",
+		"editTitle": "Modifica spazio di lavoro",
+		"editDescription": "Aggiorna l’aspetto di questo spazio di lavoro per i suoi membri.",
+		"updateError": "Impossibile aggiornare lo spazio di lavoro.",
+		"lastWorkspace": "Non puoi eliminare il tuo ultimo spazio di lavoro",
+		"delete": "Elimina spazio di lavoro",
+		"deleteTitle": "Eliminare lo spazio di lavoro?",
+		"deleteDescription": "Verrà eliminato definitivamente <strong>{name}</strong> con tutti i suoi agenti, conversazioni, esecuzioni, skill, server MCP, iscrizioni degli utenti e impostazioni. L’operazione non può essere annullata.",
+		"deleteConfirm": "Digita <mono>{name}</mono> per confermare",
+		"deleteError": "Impossibile eliminare lo spazio di lavoro."
+	},
+	"about": {
+		"description": "Un client web open source per creare ed eseguire assistenti IA basati su MCP.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend non disponibile",
+		"license": "Distribuito con licenza AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Rinomina conversazione",
+		"description": "Dai un nuovo titolo a questa conversazione",
+		"label": "Titolo",
+		"placeholder": "Titolo della conversazione",
+		"error": "Impossibile rinominare la conversazione."
+	},
+	"bulkMenu": {
+		"updateError": "Impossibile aggiornare le conversazioni.",
+		"partialError": "Impossibile aggiornare {failed} di {total, plural, one {# conversazione} other {# conversazioni}}.",
+		"moveToProject": "Sposta in un progetto…",
+		"withCount": "{label} ({count})"
+	}
+}

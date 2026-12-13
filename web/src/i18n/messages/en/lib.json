@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "The agent icon could not be drawn."
+	},
+	"apiErrors": {
+		"network": "Network error",
+		"requestFailed": "Request failed with status {status}"
+	},
+	"artifacts": {
+		"attachFailed": "Could not attach {filename}.",
+		"attachFailedWithDetail": "Could not attach {filename}: {detail}",
+		"gone": "This file is no longer available.",
+		"imageFailed": "This image could not be loaded.",
+		"imageForbidden": "You do not have access to this image.",
+		"listFailed": "Could not load conversation files.",
+		"saveFailed": "Could not save your changes.",
+		"unavailable": "This file is unavailable right now. Retry in a moment."
+	},
+	"attachments": {
+		"textTooLarge": "\"{filename}\" is too large to send as text: attached text files can contain at most {max, number} characters per message. Larger files need an agent with a sandbox.",
+		"tooManyFiles": "A message can contain at most {max, plural, one {# file} other {# files}}."
+	},
+	"lastRun": {
+		"failed": "The last run failed.",
+		"timeout": "The last run exceeded the time limit."
+	},
+	"projectDnd": {
+		"conversation": "Conversation"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "This conversation's model is no longer available in this workspace.",
+		"sandboxUnavailable": "This agent's sandbox is not available right now.",
+		"staleInterrupt": "This approval was already handled elsewhere."
+	},
+	"reasoningEffort": {
+		"high": "High",
+		"low": "Low",
+		"max": "Max",
+		"medium": "Medium",
+		"minimal": "Minimal",
+		"none": "Off",
+		"xhigh": "Extra high"
+	},
+	"roles": {
+		"admin": "Admin",
+		"editor": "Editor",
+		"member": "Member",
+		"owner": "Owner"
+	},
+	"runErrors": {
+		"accessDenied": "This model is not accessible",
+		"apiKeyRejected": "The model provider rejected the API key",
+		"contextWindowExceeded": "This conversation is too long for the model",
+		"notFound": "This model is no longer available",
+		"overloaded": "The model provider is overloaded",
+		"providerError": "The model provider failed to answer",
+		"rateLimited": "The model provider is rate limiting requests",
+		"unknown": "An error occurred.",
+		"unreachable": "The model provider could not be reached"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "This shared file is unavailable.",
+		"unavailable": "This shared conversation is unavailable."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Could not load the tool output ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Untitled conversation"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Image.{extension}",
+		"refusal": "The model declined to respond to this request.",
+		"toolExecutionFailed": "Tool execution failed"
+	}
+}

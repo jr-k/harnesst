@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 
 import { BotmojiStill } from "@/components/ui/botmoji";
+import { getTranslator } from "@/i18n/translator";
 import { agentImageUrl } from "@/lib/api/resources/agents";
 import {
 	type BotmojiShape,
@@ -48,7 +49,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 			resolve(image);
 		};
 		image.onerror = () => {
-			reject(new Error("The agent icon could not be drawn."));
+			reject(new Error(getTranslator("lib.agentIcon")("drawFailed")));
 		};
 		image.src = src;
 	});
@@ -63,7 +64,7 @@ export async function renderAgentIcon(
 	canvas.width = ICON_SIZE;
 	canvas.height = ICON_SIZE;
 	const context = canvas.getContext("2d");
-	if (!context) throw new Error("The agent icon could not be drawn.");
+	if (!context) throw new Error(getTranslator("lib.agentIcon")("drawFailed"));
 
 	const seed = agent.id;
 	const color = botmojiColor(agent.color, seed);
@@ -102,7 +103,7 @@ export async function renderAgentIcon(
 		canvas.toBlob(
 			(blob) => {
 				if (blob) resolve(blob);
-				else reject(new Error("The agent icon could not be drawn."));
+				else reject(new Error(getTranslator("lib.agentIcon")("drawFailed")));
 			},
 			`image/${format}`,
 			0.92,

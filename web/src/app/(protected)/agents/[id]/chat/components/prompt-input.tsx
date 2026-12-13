@@ -54,6 +54,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { useModelAccess } from "@/hooks/use-model-access";
@@ -141,14 +142,14 @@ const MobileOptionLabel = ({ children }: { children: string }) => (
 	</span>
 );
 
-const CREDENTIAL_SOURCE_OPTIONS: {
+const CREDENTIAL_SOURCE_OPTIONS = [
+	{ value: "api_key", labelKey: "apiKey", icon: KeyRoundIcon },
+	{ value: "account", labelKey: "account", icon: UserRoundIcon },
+] as const satisfies readonly {
 	value: ModelCredentialSource;
-	label: string;
+	labelKey: string;
 	icon: typeof KeyRoundIcon;
-}[] = [
-	{ value: "api_key", label: "API key", icon: KeyRoundIcon },
-	{ value: "account", label: "Account", icon: UserRoundIcon },
-];
+}[];
 
 // Two-way switch picking which credential pays for the conversation's
 // tokens. Inside the mobile options sheet it becomes a labelled row. A
@@ -175,6 +176,7 @@ const CredentialSourceSwitch = ({
 	onChange: (source: ModelCredentialSource) => void;
 	onConfigure: (source: ModelCredentialSource) => void;
 }) => {
+	const t = useTranslations("chat.composer.billing");
 	const selectedIndex = CREDENTIAL_SOURCE_OPTIONS.findIndex(
 		(option) => option.value === value,
 	);
@@ -188,10 +190,10 @@ const CredentialSourceSwitch = ({
 			<span className="hidden size-5 shrink-0 items-center justify-center text-subtle max-md:flex dark:text-panel-body">
 				<WalletIcon className="size-[18px]" />
 			</span>
-			<MobileOptionLabel>Billing</MobileOptionLabel>
+			<MobileOptionLabel>{t("label")}</MobileOptionLabel>
 			<div
 				role="radiogroup"
-				aria-label="Which credential pays for this conversation"
+				aria-label={t("groupLabel")}
 				className={cn(
 					"relative grid h-[34px] grid-cols-2 rounded-full p-0.5",
 					"bg-hover dark:bg-white/5",
@@ -208,15 +210,16 @@ const CredentialSourceSwitch = ({
 					const Icon = option.icon;
 					const checked = option.value === value;
 					const unavailable = !available.includes(option.value);
+					const label = t(option.labelKey);
 					const hint = unavailable
 						? option.value === "api_key"
 							? canConfigureApiKey
-								? `The workspace has no ${providerName} API key. Add one in the workspace settings.`
-								: `The workspace has no ${providerName} API key. Ask a workspace admin to add one.`
-							: `You have not connected a ${subscriptionName} subscription. Connect it in your account settings.`
+								? t("noApiKeyAdmin", { provider: providerName })
+								: t("noApiKey", { provider: providerName })
+							: t("noSubscription", { subscription: subscriptionName })
 						: option.value === "api_key"
-							? "Tokens are billed to the workspace API key."
-							: `Tokens are billed to your ${subscriptionName} subscription.`;
+							? t("billedToApiKey")
+							: t("billedToSubscription", { subscription: subscriptionName });
 					return (
 						<Tooltip key={option.value}>
 							<TooltipTrigger asChild>
@@ -224,7 +227,7 @@ const CredentialSourceSwitch = ({
 									type="button"
 									role="radio"
 									aria-checked={checked}
-									aria-label={`${option.label}. ${hint}`}
+									aria-label={`${label}. ${hint}`}
 									disabled={disabled}
 									onClick={() => {
 										if (unavailable) onConfigure(option.value);
@@ -255,12 +258,12 @@ const CredentialSourceSwitch = ({
 								className="max-w-[220px] rounded-[10px] px-3 py-2 text-left"
 							>
 								<p className="text-[12.5px] font-semibold">
-									{option.label}
+									{label}
 									{unavailable ? (
-										<span className="font-normal opacity-60"> (not set up)</span>
+										<span className="font-normal opacity-60"> {t("notSetUp")}</span>
 									) : (
 										checked && (
-											<span className="font-normal opacity-60"> (active)</span>
+											<span className="font-normal opacity-60"> {t("active")}</span>
 										)
 									)}
 								</p>
@@ -290,7 +293,9 @@ const CodeModeSwitch = ({
 	pending: boolean;
 	hint: string;
 	onChange: (enabled: boolean) => void;
-}) => (
+}) => {
+	const t = useTranslations("chat.composer.codeMode");
+	return (
 	<label
 		title={hint}
 		className={cn(
@@ -306,21 +311,18 @@ const CodeModeSwitch = ({
 		) : (
 			<CodeXmlIcon className="size-3.5" />
 		)}
-		<span className="max-md:hidden">Code</span>
-		<MobileOptionLabel>Code mode</MobileOptionLabel>
+		<span className="max-md:hidden">{t("short")}</span>
+		<MobileOptionLabel>{t("label")}</MobileOptionLabel>
 		<Switch
 			checked={enabled}
 			disabled={disabled}
-			aria-label={
-				enabled
-					? "Turn code mode off for this conversation"
-					: "Turn code mode on for this conversation"
-			}
+			aria-label={enabled ? t("turnOff") : t("turnOn")}
 			onCheckedChange={onChange}
 			className="max-md:ml-auto"
 		/>
 	</label>
-);
+	);
+};
 
 // Models whose provider a personal subscription can serve, and where each
 // credential is configured.
@@ -344,13 +346,13 @@ const composerMenuClass =
 
 const STATS_LOADER_MIN_MS = 400;
 const MODEL_SETTINGS_HREF = "/settings?tab=models";
-const THREAD_TOOL_MODE_LABELS: Record<ThreadToolMode, string> = {
-	no_tools: "No tools",
-	eager: "Eager",
-	lazy: "Lazy",
-	precision: "Precision",
-	force_all: "Force all",
-};
+const THREAD_TOOL_MODE_LABEL_KEYS = {
+	no_tools: "noTools",
+	eager: "eager",
+	lazy: "lazy",
+	precision: "precision",
+	force_all: "forceAll",
+} as const satisfies Record<ThreadToolMode, string>;
 const AGENT_DISCOVERY_TO_THREAD_MODE: Record<
 	ToolDiscoveryMode,
 	Exclude<ThreadToolMode, "no_tools" | "force_all">
@@ -471,6 +473,9 @@ const ChatPromptInput = ({
 	conversationMessages,
 	loadLatestConversationMessages,
 }: ChatPromptInputProps) => {
+	const t = useTranslations("chat.composer");
+	const tModes = useTranslations("chat.toolModes");
+	const locale = useLocale();
 	usePromptInputDraft(draftKey);
 	const { startAuthorization } = useMcpOAuth();
 	const [connectDialogOpen, setConnectDialogOpen] = useState(false);
@@ -642,7 +647,7 @@ const ChatPromptInput = ({
 		? effortLabel(validatedEffort)
 		: effortDefault
 			? effortLabel(effortDefault)
-			: "Auto";
+			: t("effortAuto");
 	const credentialSources = selectedModelData?.credentialSources ?? [];
 	const subscriptionTarget = selectedModelData?.providers.includes("openai")
 		? SUBSCRIPTION_TARGETS.openai
@@ -672,9 +677,9 @@ const ChatPromptInput = ({
 			controller.attachments.remove(file.id);
 		}
 		if (unsupported.length > 0) {
-			toast.error("Images are unavailable for this model and agent.");
+			toast.error(t("imagesUnavailable"));
 		}
-	}, [acceptsFiles, controller.attachments, vision]);
+	}, [acceptsFiles, controller.attachments, t, vision]);
 	const enabledDisconnectedServers = useMemo(() => {
 		if (effectiveThreadToolMode === "no_tools") return [];
 		if (
@@ -839,7 +844,7 @@ const ChatPromptInput = ({
 			.catch((error: unknown) => {
 				if (statsRequestRef.current === request) {
 					toast.error(
-						getApiErrorMessage(error, "Conversation stats could not be loaded."),
+						getApiErrorMessage(error, t("errors.statsLoad")),
 					);
 				}
 			})
@@ -894,9 +899,9 @@ const ChatPromptInput = ({
 		onResourceSettingsChange({ ...resourceSettings, toolMode: mode });
 		const label =
 			mode === null
-				? "Agent default"
-				: THREAD_TOOL_MODE_LABELS[mode];
-		toast.success(`Tool mode set to ${label} for the next message.`);
+				? t("toolMode.agentDefault")
+				: tModes(THREAD_TOOL_MODE_LABEL_KEYS[mode]);
+		toast.success(t("toolMode.changed", { mode: label }));
 	};
 
 	const handleModelChange = async (modelId: string) => {
@@ -912,7 +917,7 @@ const ChatPromptInput = ({
 			handleModelSelectorOpenChange(false);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The conversation model could not be changed."),
+				getApiErrorMessage(error, t("errors.modelChange")),
 			);
 		} finally {
 			setModelUpdatePending(false);
@@ -927,7 +932,7 @@ const ChatPromptInput = ({
 			await onEffortChange?.(effort);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The reasoning effort could not be changed."),
+				getApiErrorMessage(error, t("errors.effortChange")),
 			);
 		} finally {
 			setEffortUpdatePending(false);
@@ -941,7 +946,7 @@ const ChatPromptInput = ({
 			await onCodeModeChange?.(enabled);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "Code mode could not be changed."),
+				getApiErrorMessage(error, t("errors.codeModeChange")),
 			);
 		} finally {
 			setCodeModeUpdatePending(false);
@@ -952,7 +957,9 @@ const ChatPromptInput = ({
 		if (!subscriptionTarget) return;
 		if (source === "api_key" && !isAdmin) {
 			toast.info(
-				`Ask a workspace admin to add an ${subscriptionTarget.providerName} API key.`,
+				t("billing.askAdminForApiKey", {
+					provider: subscriptionTarget.providerName,
+				}),
 			);
 			return;
 		}
@@ -982,7 +989,7 @@ const ChatPromptInput = ({
 			await onCredentialSourceChange?.(source);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The billing account could not be changed."),
+				getApiErrorMessage(error, t("errors.billingChange")),
 			);
 		} finally {
 			setCredentialUpdatePending(false);
@@ -1085,10 +1092,7 @@ const ChatPromptInput = ({
 				}
 			} catch (error) {
 				toast.error(
-					getApiErrorMessage(
-						error,
-						"The queued prompt could not be updated.",
-					),
+					getApiErrorMessage(error, t("errors.queueUpdate")),
 				);
 				throw error;
 			} finally {
@@ -1120,10 +1124,10 @@ const ChatPromptInput = ({
 								? "loopback_manual"
 								: "hosted_callback";
 						toast.error(
-							"Reconnect the agent's MCP server before queueing this prompt.",
+							t("errors.queueReconnect"),
 							{
 								action: {
-									label: "Connect",
+									label: t("connect"),
 									onClick: () => {
 										startAuthorization({
 											authUrl,
@@ -1139,10 +1143,7 @@ const ChatPromptInput = ({
 					setConnectDialogOpen(true);
 				}
 				toast.error(
-					getApiErrorMessage(
-						error,
-						"The prompt could not be added to the queue.",
-					),
+					getApiErrorMessage(error, t("errors.queueAdd")),
 				);
 				throw error;
 			}
@@ -1168,7 +1169,7 @@ const ChatPromptInput = ({
 				await enqueue();
 				return;
 			}
-			toast.error(getApiErrorMessage(error, "The message could not be sent."));
+			toast.error(getApiErrorMessage(error, t("errors.send")));
 			throw error;
 		} finally {
 			// `onSubmit` settles once the server has accepted the run (or
@@ -1194,21 +1195,21 @@ const ChatPromptInput = ({
 		const hasAttachments = Boolean("files" in message && message.files?.length);
 		if (!(hasText || hasAttachments)) return;
 		if (hasAttachments && acceptsFiles === null) {
-			toast.error("File support is still being checked. Try again in a moment.");
+			toast.error(t("errors.fileSupportPending"));
 			throw new Error("File support is still being checked");
 		}
 		if (!currentModel && models.length === 0) {
 			if (!modelsInitialized) {
-				toast.error("Models are still loading. Try again in a moment.");
+				toast.error(t("errors.modelsLoading"));
 				throw new Error("Models are still loading");
 			}
-			toast.error("No model is set up for this workspace", {
+			toast.error(t("noModel.title"), {
 				description: isAdmin
-					? "Enable a model provider in Settings to start chatting."
-					: "Ask a workspace admin to enable a model provider.",
+					? t("noModel.descriptionAdmin")
+					: t("noModel.description"),
 				action: isAdmin
 					? {
-							label: "Set up models",
+							label: t("noModel.action"),
 							onClick: () => {
 								router.push(MODEL_SETTINGS_HREF);
 							},
@@ -1244,7 +1245,7 @@ const ChatPromptInput = ({
 
 	const beginEdit = (item: QueuedPrompt) => {
 		if (controller.attachments.files.length > 0) {
-			toast.error("Send or remove the current attachments before editing.");
+			toast.error(t("errors.editWithAttachments"));
 			return;
 		}
 		setBusyId(item.id);
@@ -1270,7 +1271,7 @@ const ChatPromptInput = ({
 				});
 			} catch (error) {
 				toast.error(
-					getApiErrorMessage(error, "This queued prompt can no longer be edited."),
+					getApiErrorMessage(error, t("errors.queueEditStart")),
 				);
 			} finally {
 				setBusyId(null);
@@ -1288,7 +1289,7 @@ const ChatPromptInput = ({
 				finishEditingLocally();
 			} catch (error) {
 				toast.error(
-					getApiErrorMessage(error, "The queued prompt edit could not be closed."),
+					getApiErrorMessage(error, t("errors.queueEditClose")),
 				);
 			} finally {
 				setBusyId(null);
@@ -1319,12 +1320,12 @@ const ChatPromptInput = ({
 			setEditingId(null);
 			setThreadDraft(draftKey, draftRef.current ?? "");
 			draftRef.current = null;
-			toast.info("That prompt has started, so it can no longer be edited.");
+			toast.info(t("queueStarted"));
 		}, 0);
 		return () => {
 			window.clearTimeout(timeoutId);
 		};
-	}, [draftKey, editingId, queuedPrompts, setThreadDraft]);
+	}, [draftKey, editingId, queuedPrompts, setThreadDraft, t]);
 
 	const removeQueued = async (id: string) => {
 		setBusyId(id);
@@ -1333,7 +1334,7 @@ const ChatPromptInput = ({
 			if (editingId === id) finishEditingLocally();
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The queued prompt could not be removed."),
+				getApiErrorMessage(error, t("errors.queueRemove")),
 			);
 		} finally {
 			setBusyId(null);
@@ -1347,7 +1348,7 @@ const ChatPromptInput = ({
 			if (editingId === id) finishEditingLocally();
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The queued prompt could not be sent now."),
+				getApiErrorMessage(error, t("errors.queueSendNow")),
 			);
 		} finally {
 			setBusyId(null);
@@ -1359,7 +1360,7 @@ const ChatPromptInput = ({
 			await onReorderQueued?.(orderedIds);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The prompt queue could not be reordered."),
+				getApiErrorMessage(error, t("errors.queueReorder")),
 			);
 		}
 	};
@@ -1391,11 +1392,11 @@ const ChatPromptInput = ({
 					>
 						<TriangleAlertIcon className="size-3.5 shrink-0" />
 						<span className="min-w-0 flex-1">
-							No model is set up for this workspace.{" "}
+							{t("noModel.banner")}{" "}
 							<span className="text-amber-800/70 dark:text-amber-200/70">
 								{isAdmin
-									? "Enable a model provider to start chatting."
-									: "Ask a workspace admin to enable a model provider."}
+									? t("noModel.bannerAdmin")
+									: t("noModel.description")}
 							</span>
 						</span>
 						{isAdmin && (
@@ -1403,7 +1404,7 @@ const ChatPromptInput = ({
 								href={MODEL_SETTINGS_HREF}
 								className="shrink-0 whitespace-nowrap rounded-md px-2 py-1 font-semibold transition-colors hover:bg-amber-500/15"
 							>
-								Set up models
+								{t("noModel.action")}
 							</Link>
 						)}
 					</div>
@@ -1411,15 +1412,15 @@ const ChatPromptInput = ({
 				{effectiveEditingId && (
 					<div className="mb-2 flex items-center gap-2 rounded-lg border border-sky-400/35 bg-sky-500/[0.07] px-3 py-2 text-[12px] font-medium text-sky-700 dark:text-sky-300">
 						<span className="size-1.5 rounded-full bg-sky-500" />
-						Editing queued prompt
+						{t("editing.title")}
 						<span className="flex-1 text-sky-700/65 dark:text-sky-300/65">
-							Submit to save
+							{t("editing.hint")}
 						</span>
 						<button
 							type="button"
 							onClick={cancelEdit}
 							className="flex size-6 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-sky-500/10"
-							aria-label="Cancel queued prompt editing"
+							aria-label={t("editing.cancel")}
 						>
 							<XIcon className="size-3.5" />
 						</button>
@@ -1429,7 +1430,7 @@ const ChatPromptInput = ({
 				{mobileOptionsOpen && (
 					<button
 						type="button"
-						aria-label="Close chat options"
+						aria-label={t("options.close")}
 						className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px] md:hidden"
 						onClick={() => {
 							setMobileOptionsOpen(false);
@@ -1456,7 +1457,7 @@ const ChatPromptInput = ({
 					inert={completed ? true : undefined}
 					attachmentsDisabledMessage={
 						effectiveEditingId
-							? "Attachments cannot be changed while editing a queued prompt"
+							? t("editing.attachmentsLocked")
 							: undefined
 					}
 					onError={(error) => {
@@ -1507,7 +1508,7 @@ const ChatPromptInput = ({
 								<button
 									type="button"
 									className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-									aria-label={`Remove the ${skill.name} skill`}
+									aria-label={t("removeSkill", { name: skill.name })}
 									onClick={() => {
 										controller.textInput.setInput(
 											removeInvocation(promptText, skill.name),
@@ -1586,7 +1587,9 @@ const ChatPromptInput = ({
 							event.preventDefault();
 							cancelEdit();
 						}}
-						placeholder={agentName ? `Reply to ${agentName}…` : "Ask anything…"}
+						placeholder={
+							agentName ? t("placeholder.reply", { name: agentName }) : t("placeholder.default")
+						}
 						className={cn(
 							// Mobile: 24px lines, so 136px caps the text at five lines.
 							// The placeholder stays on one line: an empty field is sized
@@ -1605,7 +1608,7 @@ const ChatPromptInput = ({
 						type="button"
 						aria-controls="mobile-chat-options"
 						aria-expanded={mobileOptionsOpen}
-						aria-label="Open chat options"
+						aria-label={t("options.open")}
 						onClick={() => {
 							setMobileOptionsOpen((open) => !open);
 						}}
@@ -1620,7 +1623,7 @@ const ChatPromptInput = ({
 					</button>
 					<PromptInputTools
 						id="mobile-chat-options"
-						aria-label="Chat options"
+						aria-label={t("options.title")}
 						aria-modal={mobileOptionsOpen ? true : undefined}
 						role={mobileOptionsOpen ? "dialog" : "toolbar"}
 						className={cn(
@@ -1634,11 +1637,11 @@ const ChatPromptInput = ({
 					>
 						<div className="order-0 flex items-center justify-between py-1 pr-1 pl-2.5 md:hidden">
 							<span className="text-[15px] font-semibold text-foreground">
-								Chat options
+								{t("options.title")}
 							</span>
 							<button
 								type="button"
-								aria-label="Close chat options"
+								aria-label={t("options.close")}
 								onClick={() => {
 									setMobileOptionsOpen(false);
 								}}
@@ -1652,8 +1655,8 @@ const ChatPromptInput = ({
 							onClickCapture={() => {
 								setMobileOptionsOpen(false);
 							}}
-							aria-label="Add files"
-							title="Add files"
+							aria-label={t("addFiles")}
+							title={t("addFiles")}
 							className={cn(
 								composerPillClass,
 								"w-[34px] px-0 text-subtle dark:text-panel-body",
@@ -1662,7 +1665,7 @@ const ChatPromptInput = ({
 							)}
 						>
 							<PaperclipIcon className="size-4" />
-							<MobileOptionLabel>Add files</MobileOptionLabel>
+							<MobileOptionLabel>{t("addFiles")}</MobileOptionLabel>
 						</PromptInputAddAttachmentButton>
 						{conversationStats && (
 							<Dialog
@@ -1671,8 +1674,8 @@ const ChatPromptInput = ({
 							>
 								<DialogTrigger asChild>
 									<PromptInputButton
-										aria-label="Conversation stats"
-										title="Conversation stats"
+										aria-label={t("stats.title")}
+										title={t("stats.title")}
 										className={cn(
 											composerPillClass,
 											"w-[34px] cursor-pointer px-0 text-subtle dark:text-panel-body",
@@ -1681,14 +1684,13 @@ const ChatPromptInput = ({
 										)}
 									>
 										<ChartNoAxesColumnIncreasingIcon className="size-3.5" />
-										<MobileOptionLabel>Conversation stats</MobileOptionLabel>
+										<MobileOptionLabel>{t("stats.title")}</MobileOptionLabel>
 									</PromptInputButton>
 								</DialogTrigger>
 								<DialogContent className="max-h-[85vh] gap-0 overflow-y-auto sm:max-w-[600px]">
-									<DialogTitle>Conversation stats</DialogTitle>
+									<DialogTitle>{t("stats.title")}</DialogTitle>
 									<DialogDescription className="mt-1.5">
-										Provider-reported usage from model responses stored in
-										this thread. Internal routing calls are not included.
+										{t("stats.description")}
 									</DialogDescription>
 
 									{statsLoading ? (
@@ -1697,13 +1699,13 @@ const ChatPromptInput = ({
 											aria-live="polite"
 										>
 											<Loader2 className="size-4 animate-spin" />
-											Loading latest stats…
+											{t("stats.loading")}
 										</div>
 									) : (
 										<>
 											<div className="mt-5 grid grid-cols-3 gap-2.5">
 										<ConversationStat
-											label="Total tokens"
+											label={t("stats.totalTokens")}
 											value={
 												conversationStats.hasUsage
 													? conversationStats.totalTokens
@@ -1712,7 +1714,7 @@ const ChatPromptInput = ({
 											primary
 										/>
 										<ConversationStat
-											label="Input tokens"
+											label={t("stats.inputTokens")}
 											value={
 												conversationStats.hasUsage
 													? conversationStats.inputTokens
@@ -1720,7 +1722,7 @@ const ChatPromptInput = ({
 											}
 										/>
 										<ConversationStat
-											label="Output tokens"
+											label={t("stats.outputTokens")}
 											value={
 												conversationStats.hasUsage
 													? conversationStats.outputTokens
@@ -1733,47 +1735,43 @@ const ChatPromptInput = ({
 										<>
 											<div className="mt-5">
 												<h3 className="text-[12px] font-semibold text-foreground">
-													Context loading
+													{t("stats.contextLoading")}
 												</h3>
 												<p className="mt-1 text-[11.5px] leading-[1.5] text-meta dark:text-panel-dim">
-													Initial input is the first model request. Later input
-													is the sum of every subsequent request, including
-													context sent again.
+													{t("stats.contextLoadingHint")}
 												</p>
 											</div>
 											<div className="mt-3 grid grid-cols-3 gap-2.5">
 												<ConversationStat
-													label="Initial input"
+													label={t("stats.initialInput")}
 													value={conversationStats.initialInputTokens}
 												/>
 												<ConversationStat
-													label="Later input"
+													label={t("stats.laterInput")}
 													value={conversationStats.laterInputTokens}
 												/>
 												<ConversationStat
-													label="Input after tools"
+													label={t("stats.inputAfterTools")}
 													value={conversationStats.afterToolInputTokens}
 												/>
 											</div>
 
 											<div className="mt-4 rounded-[8px] bg-hover px-3 py-2.5 text-[11.5px] leading-[1.55] text-meta dark:bg-white/5 dark:text-panel-dim">
-												<span className="font-semibold text-body dark:text-panel-body">
-													How tools are counted:
-												</span>{" "}
-												tool schemas are part of model input, tool-call arguments
-												are model output, and tool results become model input on a
-												later call. Tool execution itself does not use model
-												tokens. Providers do not report an exact token breakdown
-												by source.
+												{t.rich("stats.toolsCounting", {
+													strong: (chunks) => (
+														<span className="font-semibold text-body dark:text-panel-body">
+															{chunks}
+														</span>
+													),
+												})}
 											</div>
 
 											<div className="mt-5">
 												<h3 className="text-[12px] font-semibold text-foreground">
-													Model input by call
+													{t("stats.inputByCall")}
 												</h3>
 												<p className="mt-1 text-[11.5px] leading-[1.5] text-meta dark:text-panel-dim">
-													Each row is the full context sent for that call, not
-													only the new tokens added since the previous call.
+													{t("stats.inputByCallHint")}
 												</p>
 											</div>
 											<div className="mt-3 max-h-52 overflow-y-auto rounded-[10px] border border-border">
@@ -1790,23 +1788,23 @@ const ChatPromptInput = ({
 
 									<div className="mt-5 overflow-hidden rounded-[10px] border border-border">
 										<ConversationStatRow
-											label="Messages"
+											label={t("stats.messages")}
 											value={conversationStats.messageCount}
 										/>
 										<ConversationStatRow
-											label="Your messages"
+											label={t("stats.yourMessages")}
 											value={conversationStats.userMessages}
 										/>
 										<ConversationStatRow
-											label="Assistant messages"
+											label={t("stats.assistantMessages")}
 											value={conversationStats.assistantMessages}
 										/>
 										<ConversationStatRow
-											label="Model calls"
+											label={t("stats.modelCalls")}
 											value={conversationStats.modelCalls}
 										/>
 										<ConversationStatRow
-											label="Tool calls"
+											label={t("stats.toolCalls")}
 											value={conversationStats.toolCalls}
 											last={
 												conversationStats.cachedInputTokens === 0 &&
@@ -1815,14 +1813,14 @@ const ChatPromptInput = ({
 										/>
 										{conversationStats.cachedInputTokens > 0 && (
 											<ConversationStatRow
-												label="Cached input tokens"
+												label={t("stats.cachedInputTokens")}
 												value={conversationStats.cachedInputTokens}
 												last={conversationStats.reasoningTokens === 0}
 											/>
 										)}
 										{conversationStats.reasoningTokens > 0 && (
 											<ConversationStatRow
-												label="Reasoning tokens"
+												label={t("stats.reasoningTokens")}
 												value={conversationStats.reasoningTokens}
 												last
 											/>
@@ -1831,8 +1829,7 @@ const ChatPromptInput = ({
 
 											{!conversationStats.hasUsage && (
 												<p className="mt-4 rounded-[8px] bg-hover px-3 py-2.5 text-[12px] leading-[1.5] text-meta dark:bg-white/5 dark:text-panel-dim">
-													Token usage is not available for the responses in this
-													conversation.
+													{t("stats.noUsage")}
 												</p>
 											)}
 										</>
@@ -1844,8 +1841,8 @@ const ChatPromptInput = ({
 							<Popover>
 								<PopoverTrigger asChild>
 									<PromptInputButton
-										aria-label="Context window usage"
-										title="Context window usage"
+										aria-label={t("contextUsage")}
+										title={t("contextUsage")}
 										className={cn(
 											composerPillClass,
 											"cursor-pointer px-2.5 text-subtle dark:text-panel-body",
@@ -1854,14 +1851,14 @@ const ChatPromptInput = ({
 										)}
 									>
 										<ContextRing percent={contextWindowUsage.percent} />
-										<MobileOptionLabel>Context</MobileOptionLabel>
+										<MobileOptionLabel>{t("context")}</MobileOptionLabel>
 										<span
 											className={cn(
 												mobileOptionValueClass,
 												"font-mono text-[12px]",
 											)}
 										>
-											{contextGaugeLabel(contextWindowUsage)}
+											{contextGaugeLabel(contextWindowUsage, locale)}
 										</span>
 									</PromptInputButton>
 								</PopoverTrigger>
@@ -1874,7 +1871,7 @@ const ChatPromptInput = ({
 										}
 										toolModeLabel={
 											effectiveThreadToolMode
-												? THREAD_TOOL_MODE_LABELS[effectiveThreadToolMode]
+												? tModes(THREAD_TOOL_MODE_LABEL_KEYS[effectiveThreadToolMode])
 												: undefined
 										}
 									/>
@@ -1905,7 +1902,7 @@ const ChatPromptInput = ({
 								) : (
 									<BoxIcon className="hidden max-md:block" />
 								)}
-								<MobileOptionLabel>Model</MobileOptionLabel>
+								<MobileOptionLabel>{t("model.label")}</MobileOptionLabel>
 								{selectedModelData?.name && (
 									<span className={mobileOptionValueClass}>
 										{selectedModelData.name}
@@ -1932,7 +1929,7 @@ const ChatPromptInput = ({
 												<ModelSelectorLogo
 													provider={selectedModelData.chefSlug}
 												/>
-												<MobileOptionLabel>Model</MobileOptionLabel>
+												<MobileOptionLabel>{t("model.label")}</MobileOptionLabel>
 												<span className={mobileOptionValueClass}>
 													{selectedModelData.name}
 												</span>
@@ -1940,14 +1937,14 @@ const ChatPromptInput = ({
 										) : (
 											<>
 												<BoxIcon className="hidden max-md:block" />
-												<MobileOptionLabel>Model</MobileOptionLabel>
+												<MobileOptionLabel>{t("model.label")}</MobileOptionLabel>
 												<span
 													className={cn(
 														mobileOptionValueClass,
 														"text-meta dark:text-panel-dim",
 													)}
 												>
-													Select model
+													{t("model.select")}
 												</span>
 											</>
 										)}
@@ -1959,15 +1956,15 @@ const ChatPromptInput = ({
 									onKeyDown={handleKeyboardListNavigation}
 								>
 									<div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
-										<DialogTitle>Select a model</DialogTitle>
+										<DialogTitle>{t("model.dialogTitle")}</DialogTitle>
 										<DialogDescription className="mt-1.5">
-											Choose the model powering this chat
+											{t("model.dialogDescription")}
 										</DialogDescription>
 									</div>
 
 									<div className="px-5 pb-3 sm:px-6">
 										<SearchBar
-											placeholder="Search models..."
+											placeholder={t("model.search")}
 											value={modelSearch}
 											onChange={setModelSearch}
 										/>
@@ -1980,11 +1977,11 @@ const ChatPromptInput = ({
 										{noModelAvailable ? (
 											<div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
 												<p>
-													No model is set up for this workspace.
+													{t("noModel.banner")}
 													<br />
 													{isAdmin
-														? "Enable a model provider to start chatting."
-														: "Ask a workspace admin to enable a model provider."}
+														? t("noModel.bannerAdmin")
+														: t("noModel.description")}
 												</p>
 												{isAdmin && (
 													<Link
@@ -1994,13 +1991,13 @@ const ChatPromptInput = ({
 														}}
 														className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
 													>
-														Set up models
+														{t("noModel.action")}
 													</Link>
 												)}
 											</div>
 										) : !hasModelResults ? (
 											<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-												No models found.
+												{t("model.empty")}
 											</div>
 										) : (
 											Object.entries(groupedModels).map(
@@ -2062,7 +2059,7 @@ const ChatPromptInput = ({
 												className="flex items-center gap-3 rounded-lg px-5 py-2.5 text-[13px] font-medium text-meta outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-panel-button dark:focus-visible:bg-white/5"
 											>
 												<CpuIcon className="size-4 shrink-0" />
-												<span className="flex-1">Configure models</span>
+												<span className="flex-1">{t("model.configure")}</span>
 												<ChevronRightIcon className="size-4 shrink-0" />
 											</Link>
 										</div>
@@ -2082,7 +2079,7 @@ const ChatPromptInput = ({
 										)}
 									>
 										<BrainIcon className="size-3.5" />
-										<MobileOptionLabel>Reasoning</MobileOptionLabel>
+										<MobileOptionLabel>{t("effort.label")}</MobileOptionLabel>
 										<span className={mobileOptionValueClass}>
 											{effortLabel(validatedEffort)}
 										</span>
@@ -2094,11 +2091,11 @@ const ChatPromptInput = ({
 										side="top"
 										className={composerMenuClass}
 										items={[
-											{ sectionLabel: "Reasoning effort" },
+											{ sectionLabel: t("effort.section") },
 											{
 												label: effortDefault
-													? `Default (${effortLabel(effortDefault)})`
-													: "Auto",
+													? t("effort.default", { effort: effortLabel(effortDefault) })
+													: t("effortAuto"),
 												active: !validatedEffort,
 												onClick: () => {
 													void handleEffortChange(null);
@@ -2123,7 +2120,7 @@ const ChatPromptInput = ({
 												)}
 											>
 												<BrainIcon className="size-3.5" />
-												<MobileOptionLabel>Reasoning</MobileOptionLabel>
+												<MobileOptionLabel>{t("effort.label")}</MobileOptionLabel>
 												<span className={mobileOptionValueClass}>
 													{effortPillLabel}
 												</span>
@@ -2154,56 +2151,58 @@ const ChatPromptInput = ({
 								className={cn(composerMenuClass, "w-[430px]")}
 								itemClassName="py-[9px]"
 								items={[
-									{ sectionLabel: "Tool mode" },
+									{ sectionLabel: t("toolMode.label") },
 									{
 										label: agentDefaultThreadToolMode
-											? `Agent default (${THREAD_TOOL_MODE_LABELS[agentDefaultThreadToolMode]})`
-											: "Agent default",
-										description: "follow agent configuration",
+											? t("toolMode.agentDefaultWithMode", {
+													mode: tModes(THREAD_TOOL_MODE_LABEL_KEYS[agentDefaultThreadToolMode]),
+												})
+											: t("toolMode.agentDefault"),
+										description: t("toolMode.descriptions.agentDefault"),
 										active: resourceSettings.toolMode === null,
 										onClick: () => {
 											handleToolModeChange(null);
 										},
 									},
 									{ separator: true },
-									{ sectionLabel: "Uses resource selections" },
+									{ sectionLabel: t("toolMode.usesSelections") },
 									{
-										label: "Eager",
-										description: "load every tool from enabled MCP servers",
+										label: tModes("eager"),
+										description: t("toolMode.descriptions.eager"),
 										active: resourceSettings.toolMode === "eager",
 										onClick: () => {
 											handleToolModeChange("eager");
 										},
 									},
 									{
-										label: "Precision",
-										description: "find relevant tools from enabled MCP servers",
+										label: tModes("precision"),
+										description: t("toolMode.descriptions.precision"),
 										active: resourceSettings.toolMode === "precision",
 										onClick: () => {
 											handleToolModeChange("precision");
 										},
 									},
 									{ separator: true },
-									{ sectionLabel: "Overrides resource selections" },
+									{ sectionLabel: t("toolMode.overridesSelections") },
 									{
-										label: "No tools",
-										description: "disable every conversation resource",
+										label: tModes("noTools"),
+										description: t("toolMode.descriptions.noTools"),
 										active: resourceSettings.toolMode === "no_tools",
 										onClick: () => {
 											handleToolModeChange("no_tools");
 										},
 									},
 									{
-										label: "Lazy",
-										description: "enable all resources; choose MCPs per prompt",
+										label: tModes("lazy"),
+										description: t("toolMode.descriptions.lazy"),
 										active: resourceSettings.toolMode === "lazy",
 										onClick: () => {
 											handleToolModeChange("lazy");
 										},
 									},
 									{
-										label: "Force all",
-										description: "enable all resources; load every MCP tool",
+										label: tModes("forceAll"),
+										description: t("toolMode.descriptions.forceAll"),
 										active: resourceSettings.toolMode === "force_all",
 										onClick: () => {
 											handleToolModeChange("force_all");
@@ -2215,17 +2214,21 @@ const ChatPromptInput = ({
 										disabled={
 											resourceSettingsSaving || !canChangeToolMode
 										}
-										aria-label={`Tool mode: ${THREAD_TOOL_MODE_LABELS[effectiveThreadToolMode]}`}
+										aria-label={t("toolMode.current", {
+											mode: tModes(THREAD_TOOL_MODE_LABEL_KEYS[effectiveThreadToolMode]),
+										})}
 										title={
 											canChangeToolMode
-												? `Tool mode: ${THREAD_TOOL_MODE_LABELS[effectiveThreadToolMode]}${
-														resourceSettings.toolMode === null
-															? " (agent default)"
-															: ""
-													}`
+												? resourceSettings.toolMode === null
+													? t("toolMode.currentDefault", {
+															mode: tModes(THREAD_TOOL_MODE_LABEL_KEYS[effectiveThreadToolMode]),
+														})
+													: t("toolMode.current", {
+															mode: tModes(THREAD_TOOL_MODE_LABEL_KEYS[effectiveThreadToolMode]),
+														})
 												: readOnlyModel
-													? "This conversation is read-only"
-													: "Wait for the current run to finish"
+													? t("readOnly")
+													: t("waitForRun")
 										}
 										className={cn(
 											composerPillClass,
@@ -2239,9 +2242,9 @@ const ChatPromptInput = ({
 										) : (
 											<CpuIcon className="size-3.5" />
 										)}
-										<MobileOptionLabel>Tool mode</MobileOptionLabel>
+										<MobileOptionLabel>{t("toolMode.label")}</MobileOptionLabel>
 										<span className={mobileOptionValueClass}>
-											{THREAD_TOOL_MODE_LABELS[effectiveThreadToolMode]}
+											{tModes(THREAD_TOOL_MODE_LABEL_KEYS[effectiveThreadToolMode])}
 										</span>
 										<ChevronRightIcon className={mobileOptionChevronClass} />
 									</PromptInputButton>
@@ -2259,12 +2262,12 @@ const ChatPromptInput = ({
 								pending={codeModeUpdatePending}
 								hint={
 									!codeModeSandboxOn
-										? "Code mode needs the agent's sandbox, which is off in this conversation"
+										? t("codeMode.needsSandbox")
 										: readOnlyModel
-											? "This conversation is read-only"
+											? t("readOnly")
 											: configurationLocked
-												? "Wait for the current run to finish"
-												: "Code mode: the agent runs its MCP tools from scripts in its sandbox"
+												? t("waitForRun")
+												: t("codeMode.hint")
 								}
 								onChange={(enabled) => {
 									void handleCodeModeChange(enabled);
@@ -2299,7 +2302,7 @@ const ChatPromptInput = ({
 							className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-primary-foreground shadow-submit transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
 						>
 							{reopening && <Loader2 className="size-3.5 animate-spin" />}
-							{reopening ? "Reopening…" : "Reopen conversation"}
+							{reopening ? t("reopening") : t("reopen")}
 						</button>
 					</div>
 				)}
@@ -2323,8 +2326,12 @@ const ChatPromptInput = ({
 	);
 };
 
-const formatStat = (value: number | null) =>
-	value === null ? "N/A" : new Intl.NumberFormat("en-US").format(value);
+const useFormatStat = () => {
+	const t = useTranslations("chat.composer.stats");
+	const locale = useLocale();
+	return (value: number | null) =>
+		value === null ? t("notAvailable") : new Intl.NumberFormat(locale).format(value);
+};
 
 const ConversationStat = ({
 	label,
@@ -2334,7 +2341,9 @@ const ConversationStat = ({
 	label: string;
 	value: number | null;
 	primary?: boolean;
-}) => (
+}) => {
+	const formatStat = useFormatStat();
+	return (
 	<div
 		className={cn(
 			"rounded-[10px] border px-3 py-3",
@@ -2355,7 +2364,8 @@ const ConversationStat = ({
 			{label}
 		</div>
 	</div>
-);
+	);
+};
 
 const ConversationStatRow = ({
 	label,
@@ -2365,7 +2375,9 @@ const ConversationStatRow = ({
 	label: string;
 	value: number;
 	last?: boolean;
-}) => (
+}) => {
+	const formatStat = useFormatStat();
+	return (
 	<div
 		className={cn(
 			"flex items-center justify-between px-3.5 py-2.5",
@@ -2379,7 +2391,8 @@ const ConversationStatRow = ({
 			{formatStat(value)}
 		</span>
 	</div>
-);
+	);
+};
 
 const ConversationTokenCallRow = ({
 	call,
@@ -2394,10 +2407,12 @@ const ConversationTokenCallRow = ({
 	};
 	last?: boolean;
 }) => {
+	const t = useTranslations("chat.composer.stats");
+	const formatStat = useFormatStat();
 	const phaseLabel = {
-		initial: "Initial load",
-		"follow-up": "Follow-up",
-		"after-tools": "After tool results",
+		initial: t("phases.initial"),
+		"follow-up": t("phases.followUp"),
+		"after-tools": t("phases.afterTools"),
 	}[call.phase];
 
 	return (
@@ -2409,7 +2424,7 @@ const ConversationTokenCallRow = ({
 		>
 			<div className="min-w-0">
 				<div className="text-[12.5px] font-medium text-body dark:text-panel-body">
-					Call {call.number}
+					{t("call", { number: call.number })}
 				</div>
 				<div className="mt-0.5 text-[10.5px] text-meta dark:text-panel-dim">
 					{phaseLabel}
@@ -2417,10 +2432,13 @@ const ConversationTokenCallRow = ({
 			</div>
 			<div className="shrink-0 text-right">
 				<div className="font-mono text-[12px] font-semibold text-foreground">
-					{formatStat(call.inputTokens)} in
+					{t("callInput", { tokens: formatStat(call.inputTokens) })}
 				</div>
 				<div className="mt-0.5 font-mono text-[10.5px] text-meta dark:text-panel-dim">
-					{formatStat(call.outputTokens)} out / {formatStat(call.totalTokens)} total
+					{t("callOutput", {
+						output: formatStat(call.outputTokens),
+						total: formatStat(call.totalTokens),
+					})}
 				</div>
 			</div>
 		</div>
@@ -2464,12 +2482,14 @@ const StopButton = ({
 }: {
 	stop: () => void;
 	stopping: boolean;
-}) => (
+}) => {
+	const t = useTranslations("chat.composer");
+	return (
 	<button
 		type="button"
 		disabled={stopping}
 		onClick={stop}
-		aria-label={stopping ? "Stopping current response" : "Stop current response"}
+		aria-label={stopping ? t("stopping") : t("stop")}
 		className="flex size-[38px] cursor-pointer items-center justify-center rounded-full border border-input bg-card text-subtle transition-colors hover:border-destructive/35 hover:bg-destructive/8 hover:text-destructive disabled:cursor-wait disabled:border-input disabled:bg-card disabled:text-subtle"
 	>
 		{stopping ? (
@@ -2480,7 +2500,8 @@ const StopButton = ({
 			</svg>
 		)}
 	</button>
-);
+	);
+};
 
 const ConnectButton = ({
 	needsAttention,
@@ -2489,16 +2510,13 @@ const ConnectButton = ({
 	needsAttention: boolean;
 	onClick: () => void;
 }) => {
+	const t = useTranslations("chat.composer.resourcesButton");
 	return (
 		<button
 			type="button"
 			onClick={onClick}
-			aria-label={
-				needsAttention
-					? "Review unavailable agent resources"
-					: "View connected resources"
-			}
-			title={needsAttention ? "Some agent resources are unavailable" : "View agent resources"}
+			aria-label={needsAttention ? t("reviewLabel") : t("viewLabel")}
+			title={needsAttention ? t("reviewTitle") : t("viewTitle")}
 			className={cn(
 				composerPillClass,
 				"flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap",
@@ -2510,10 +2528,10 @@ const ConnectButton = ({
 			)}
 		>
 			<PlugIcon className="size-3.5" />
-			<MobileOptionLabel>Resources</MobileOptionLabel>
+			<MobileOptionLabel>{t("label")}</MobileOptionLabel>
 			{needsAttention && (
 				<span className="max-md:ml-auto max-md:rounded-full max-md:bg-primary max-md:px-2.5 max-md:py-0.5 max-md:text-[12px] max-md:font-semibold max-md:text-primary-foreground">
-					Connect
+					{t("connect")}
 				</span>
 			)}
 		</button>

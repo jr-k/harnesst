@@ -19,6 +19,7 @@ from app.users.schemas import (
     ComputerApprovalPreference,
     CurrentUserResponse,
     InstanceUserResponse,
+    LanguagePreference,
     NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
@@ -215,6 +216,16 @@ async def update_computer_approvals(
 ) -> ComputerApprovalPreference:
     user = await service.update_computer_approvals(current_user, data)
     return ComputerApprovalPreference(auto_approve=user.auto_approve_computer_tools)
+
+
+@router.put("/me/language", response_model=LanguagePreference)
+async def update_language(
+    data: LanguagePreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> LanguagePreference:
+    user = await service.update_language(current_user, data)
+    return LanguagePreference(language=user.language)
 
 
 @router.put("/me/timezone", response_model=TimezonePreference)

@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Nie udało się narysować ikony agenta."
+	},
+	"apiErrors": {
+		"network": "Błąd sieci",
+		"requestFailed": "Żądanie nie powiodło się, kod stanu {status}"
+	},
+	"artifacts": {
+		"attachFailed": "Nie udało się załączyć pliku {filename}.",
+		"attachFailedWithDetail": "Nie udało się załączyć pliku {filename}: {detail}",
+		"gone": "Ten plik nie jest już dostępny.",
+		"imageFailed": "Nie udało się załadować tego obrazu.",
+		"imageForbidden": "Nie masz dostępu do tego obrazu.",
+		"listFailed": "Nie udało się załadować plików rozmowy.",
+		"saveFailed": "Nie udało się zapisać zmian.",
+		"unavailable": "Ten plik jest teraz niedostępny. Spróbuj ponownie za chwilę."
+	},
+	"attachments": {
+		"textTooLarge": "Plik „{filename}” jest zbyt duży, aby wysłać go jako tekst: załączone pliki tekstowe mogą zawierać maksymalnie {max, number} znaków na wiadomość. Większe pliki wymagają agenta z piaskownicą.",
+		"tooManyFiles": "Wiadomość może zawierać maksymalnie {max, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}."
+	},
+	"lastRun": {
+		"failed": "Ostatnie uruchomienie nie powiodło się.",
+		"timeout": "Ostatnie uruchomienie przekroczyło limit czasu."
+	},
+	"projectDnd": {
+		"conversation": "Rozmowa"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Model tej rozmowy nie jest już dostępny w tym obszarze roboczym.",
+		"sandboxUnavailable": "Piaskownica tego agenta jest teraz niedostępna.",
+		"staleInterrupt": "To zatwierdzenie zostało już obsłużone gdzie indziej."
+	},
+	"reasoningEffort": {
+		"high": "Wysoki",
+		"low": "Niski",
+		"max": "Maksymalny",
+		"medium": "Średni",
+		"minimal": "Minimalny",
+		"none": "Wyłączony",
+		"xhigh": "Bardzo wysoki"
+	},
+	"roles": {
+		"admin": "Administrator",
+		"editor": "Edytor",
+		"member": "Członek",
+		"owner": "Właściciel"
+	},
+	"runErrors": {
+		"accessDenied": "Ten model jest niedostępny",
+		"apiKeyRejected": "Dostawca modelu odrzucił klucz API",
+		"contextWindowExceeded": "Ta rozmowa jest za długa dla modelu",
+		"notFound": "Ten model nie jest już dostępny",
+		"overloaded": "Dostawca modelu jest przeciążony",
+		"providerError": "Dostawca modelu nie odpowiedział",
+		"rateLimited": "Dostawca modelu ogranicza liczbę żądań",
+		"unknown": "Wystąpił błąd.",
+		"unreachable": "Nie udało się połączyć z dostawcą modelu"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Ten udostępniony plik jest niedostępny.",
+		"unavailable": "Ta udostępniona rozmowa jest niedostępna."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Nie udało się załadować wyniku narzędzia ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Rozmowa bez tytułu"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} godz. {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Obraz.{extension}",
+		"refusal": "Model odmówił odpowiedzi na to żądanie.",
+		"toolExecutionFailed": "Wykonanie narzędzia nie powiodło się"
+	}
+}

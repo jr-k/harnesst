@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { LOCALE_COOKIE, type Locale, isLocale } from "@/i18n/config";
 import { isDesktop } from "@/lib/desktop";
 
 const PUBLIC_PATHS = [
@@ -53,6 +54,30 @@ function oauthReturnTo(value: string | null): string | null {
 
 function safeNext(value: string | null): string | null {
 	return value && /^\/(?![/\\])[^\t\n\r]*$/.test(value) ? value : null;
+}
+
+/** The signed-in user's chosen language. A supervising admin keeps their own. */
+async function savedLanguage(response: Response): Promise<Locale | null> {
+	try {
+		const user = (await response.json()) as {
+			language?: unknown;
+			supervision?: unknown;
+		};
+		return !user.supervision && isLocale(user.language) ? user.language : null;
+	} catch {
+		return null;
+	}
+}
+
+function withLocale(response: NextResponse, locale: Locale | null): NextResponse {
+	if (locale) {
+		response.cookies.set(LOCALE_COOKIE, locale, {
+			path: "/",
+			maxAge: 60 * 60 * 24 * 365,
+			sameSite: "lax",
+		});
+	}
+	return response;
 }
 
 function authRedirect(request: NextRequest): NextResponse {
@@ -131,6 +156,7 @@ export async function proxy(request: NextRequest) {
 			});
 
 			if (verifyRes.ok) {
+				const language = await savedLanguage(verifyRes);
 				// A signed-in user may still need to accept an invitation to
 				// another workspace. Auth/setup pages are no longer useful once
 				// authenticated, but invite pages must remain reachable.
@@ -139,13 +165,33 @@ export async function proxy(request: NextRequest) {
 						request.nextUrl.searchParams.get("returnTo"),
 					);
 					if (returnTo) {
-						return NextResponse.redirect(new URL(returnTo, request.url));
+						return withLocale(
+							NextResponse.redirect(new URL(returnTo, request.url)),
+							language,
+						);
 					}
 					const next = safeNext(request.nextUrl.searchParams.get("next"));
 					if (next) {
-						return NextResponse.redirect(new URL(next, request.url));
+						return withLocale(
+							NextResponse.redirect(new URL(next, request.url)),
+							language,
+						);
 					}
-					return NextResponse.redirect(new URL("/", request.url));
+					return withLocale(
+						NextResponse.redirect(new URL("/", request.url)),
+						language,
+					);
+				}
+				if (
+					language &&
+					request.cookies.get(LOCALE_COOKIE)?.value !== language
+				) {
+					// Rendered in the saved language from this very request on.
+					request.cookies.set(LOCALE_COOKIE, language);
+					return withLocale(
+						NextResponse.next({ request: { headers: request.headers } }),
+						language,
+					);
 				}
 				return NextResponse.next();
 			}

@@ -41,6 +41,7 @@ from app.users.schemas import (
     ComputerApprovalPreference,
     InstanceUserMembershipResponse,
     InstanceUserResponse,
+    LanguagePreference,
     NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
@@ -184,6 +185,13 @@ class UserService(BaseService[UserDB, UserRepository]):
         self, user: UserDB, data: ComputerApprovalPreference
     ) -> UserDB:
         user.auto_approve_computer_tools = data.auto_approve
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def update_language(self, user: UserDB, data: LanguagePreference) -> UserDB:
+        user.language = data.language
         self.db.add(user)
         await self.db.flush()
         await self.db.refresh(user)

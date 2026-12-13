@@ -37,6 +37,7 @@ import {
 	Trash2,
 	Undo2,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import {
@@ -135,11 +136,14 @@ const viewStorageKey = (workspaceId: string, projectId: string) =>
 
 const PROJECT_TABS: ProjectTab[] = ["explorer", "prompt", "context"];
 
-function titleOf(thread: ProjectThread): string {
-	return thread.title?.trim() || "Untitled conversation";
+type DetailT = ReturnType<typeof useTranslations<"projects.detail">>;
+
+function titleOf(thread: ProjectThread, t: DetailT): string {
+	return thread.title?.trim() || t("untitledConversation");
 }
 
 function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
+	const t = useTranslations("projects.detail.identity");
 	const updateProject = useProjectsStore((state) => state.updateProject);
 	const [name, setName] = useState(project.name);
 	const [emoji, setEmoji] = useState(project.emoji);
@@ -175,7 +179,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 			committedNameRef.current = previous;
 			setName(previous);
 			toast.error(
-				getApiErrorMessage(error, "The project name could not be saved."),
+				getApiErrorMessage(error, t("nameSaveFailed")),
 			);
 		} finally {
 			setPending((value) => Math.max(0, value - 1));
@@ -192,7 +196,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 		} catch (error) {
 			setEmoji(previous);
 			toast.error(
-				getApiErrorMessage(error, "The project icon could not be saved."),
+				getApiErrorMessage(error, t("iconSaveFailed")),
 			);
 		} finally {
 			setPending((value) => Math.max(0, value - 1));
@@ -221,7 +225,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 				onSelect={(next) => {
 					void saveEmoji(next);
 				}}
-				label="Change project emoji"
+				label={t("changeEmoji")}
 				header={
 					emoji && (
 						<button
@@ -232,14 +236,14 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 							className="flex h-9 w-full cursor-pointer items-center gap-2 border-b border-border bg-card px-3 text-left text-[11.5px] font-semibold text-label transition-colors hover:bg-hover dark:hover:bg-white/10"
 						>
 							<Folder className="size-3.5 text-brand" />
-							Use folder icon
+							{t("useFolderIcon")}
 						</button>
 					)
 				}
 			>
 				<button
 					type="button"
-					aria-label="Change project emoji"
+					aria-label={t("changeEmoji")}
 					onPointerDown={(event) => {
 						event.preventDefault();
 					}}
@@ -256,7 +260,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 			<input
 				value={name}
 				maxLength={255}
-				aria-label="Project name"
+				aria-label={t("name")}
 				onChange={(event) => {
 					setName(event.target.value);
 				}}
@@ -278,7 +282,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 			/>
 			{pending > 0 && (
 				<Loader2
-					aria-label="Saving project identity"
+					aria-label={t("saving")}
 					className="size-3.5 shrink-0 animate-spin text-meta"
 				/>
 			)}
@@ -287,6 +291,7 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 }
 
 function ProjectDescription({ project }: { project: ProjectDetail }) {
+	const t = useTranslations("projects.detail.description");
 	const updateProject = useProjectsStore((state) => state.updateProject);
 	const [description, setDescription] = useState(project.description);
 	const [saving, setSaving] = useState(false);
@@ -321,10 +326,7 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 			committedDescriptionRef.current = previous;
 			setDescription(previous);
 			toast.error(
-				getApiErrorMessage(
-					error,
-					"The project description could not be saved.",
-				),
+				getApiErrorMessage(error, t("saveFailed")),
 			);
 		} finally {
 			setSaving(false);
@@ -338,8 +340,7 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 			</p>
 		) : (
 			<p className="mt-0.5 text-[12.5px] leading-5 text-subtle dark:text-panel-body">
-				Folders, conversations, and triggers at the top level of this
-				project
+				{t("fallback")}
 			</p>
 		);
 	}
@@ -351,8 +352,8 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 				rows={1}
 				maxLength={4_000}
 				value={description}
-				aria-label="Project description"
-				placeholder="Add a project description"
+				aria-label={t("label")}
+				placeholder={t("placeholder")}
 				onChange={(event) => {
 					setDescription(event.target.value);
 				}}
@@ -374,7 +375,7 @@ function ProjectDescription({ project }: { project: ProjectDetail }) {
 			/>
 			{saving && (
 				<Loader2
-					aria-label="Saving project description"
+					aria-label={t("saving")}
 					className="absolute right-1 top-1 size-3.5 animate-spin text-meta"
 				/>
 			)}
@@ -389,17 +390,18 @@ function ProjectViewToggle({
 	value: ProjectView;
 	onChange: (value: ProjectView) => void;
 }) {
+	const t = useTranslations("projects.detail.view");
 	return (
 		<div className="inline-flex shrink-0 rounded-[9px] border border-input bg-hover/60 p-0.5 dark:border-white/10 dark:bg-white/[0.04]">
 			{[
 				{
 					value: "directory" as const,
-					label: "Directory view",
+					label: t("directory"),
 					icon: Folder,
 				},
 				{
 					value: "split" as const,
-					label: "Split tree view",
+					label: t("split"),
 					icon: ListTree,
 				},
 			].map((option) => (
@@ -430,11 +432,12 @@ const ResourceMenuButton = forwardRef<
 	HTMLButtonElement,
 	{ label: string } & ComponentPropsWithoutRef<"button">
 >(function ResourceMenuButton({ label, className, ...props }, ref) {
+	const t = useTranslations("projects.detail");
 	return (
 		<button
 			ref={ref}
 			type="button"
-			aria-label={`More options for ${label}`}
+			aria-label={t("moreOptions", { name: label })}
 			className={cn(
 				"flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground data-[state=open]:bg-hover dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10",
 				className,
@@ -454,9 +457,6 @@ const secondaryButtonClass =
 const rowClass =
 	"group flex min-h-[56px] items-center gap-3 px-3 transition-colors hover:bg-hover/50 dark:hover:bg-white/[0.03]";
 
-function pluralize(count: number, noun: string) {
-	return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
 
 type FolderActions = {
 	onCreate: () => void;
@@ -479,15 +479,16 @@ type ThreadActions = {
 function folderMenuItems(
 	actions: FolderActions,
 	onRequestColor: () => void,
+	t: DetailT,
 ): DropdownItem[] {
 	return [
-		{ label: "New folder", icon: <FolderPlus />, onClick: actions.onCreate },
-		{ label: "Rename or move", icon: <FolderInput />, onClick: actions.onEdit },
-		{ label: "Change color", icon: <Palette />, onClick: onRequestColor },
+		{ label: t("menu.newFolder"), icon: <FolderPlus />, onClick: actions.onCreate },
+		{ label: t("menu.renameOrMove"), icon: <FolderInput />, onClick: actions.onEdit },
+		{ label: t("menu.changeColor"), icon: <Palette />, onClick: onRequestColor },
 		...(actions.onEmpty
 			? [
 					{
-						label: "Empty folder",
+						label: t("menu.emptyFolder"),
 						icon: <Eraser />,
 						destructive: true,
 						onClick: actions.onEmpty,
@@ -495,7 +496,7 @@ function folderMenuItems(
 				]
 			: []),
 		{
-			label: "Delete folder",
+			label: t("menu.deleteFolder"),
 			icon: <Trash2 />,
 			destructive: true,
 			onClick: actions.onDelete,
@@ -506,12 +507,13 @@ function folderMenuItems(
 function threadMenuItems(
 	thread: ProjectThread,
 	actions: ThreadActions,
+	t: DetailT,
 ): DropdownItem[] {
 	return [
 		...(thread.completedAt === null
 			? [
 					{
-						label: thread.isUnread ? "Mark as read" : "Mark as unread",
+						label: thread.isUnread ? t("menu.markRead") : t("menu.markUnread"),
 						icon: thread.isUnread ? <MailOpen /> : <Mail />,
 						onClick: actions.onToggleReadState,
 					},
@@ -520,7 +522,8 @@ function threadMenuItems(
 		...(thread.canComplete
 			? [
 					{
-						label: thread.completedAt === null ? "Mark as complete" : "Reopen",
+						label:
+							thread.completedAt === null ? t("menu.markComplete") : t("menu.reopen"),
 						icon: thread.completedAt === null ? <CircleCheck /> : <Undo2 />,
 						onClick: actions.onToggleCompletion,
 					},
@@ -529,17 +532,17 @@ function threadMenuItems(
 		...(thread.canManage
 			? [
 					{
-						label: "Move or detach conversation",
+						label: t("menu.moveConversation"),
 						icon: <FolderInput />,
 						onClick: actions.onMove,
 					},
-					{ label: "Rename", icon: <Pencil />, onClick: actions.onRename },
+					{ label: t("menu.rename"), icon: <Pencil />, onClick: actions.onRename },
 				]
 			: []),
 		...(actions.onDelete
 			? [
 					{
-						label: "Delete conversation",
+						label: t("menu.deleteConversation"),
 						icon: <Trash2 />,
 						destructive: true,
 						onClick: actions.onDelete,
@@ -566,6 +569,7 @@ function FolderRow({
 	drag?: ProjectDragItem | null;
 	drop?: ProjectDropConfig | null;
 }) {
+	const t = useTranslations("projects.detail");
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
 		useFolderColorPicker<true>();
 	return (
@@ -603,9 +607,13 @@ function FolderRow({
 					<DropdownMenu
 						onCloseAutoFocus={onMenuCloseAutoFocus}
 						trigger={<ResourceMenuButton label={folder.name} />}
-						items={folderMenuItems(actions, () => {
-							request(true);
-						})}
+						items={folderMenuItems(
+							actions,
+							() => {
+								request(true);
+							},
+							t,
+						)}
 					/>
 				)}
 			</ProjectDndRow>
@@ -634,7 +642,8 @@ function ThreadRow({
 	drag?: ProjectDragItem | null;
 	drop?: ProjectDropConfig | null;
 }) {
-	const title = titleOf(thread);
+	const t = useTranslations("projects.detail");
+	const title = titleOf(thread, t);
 	return (
 		<ProjectDndRow
 			drag={drag}
@@ -648,7 +657,7 @@ function ThreadRow({
 				selected={selected}
 				selectionMode={selectionMode}
 				disabled={!selectable}
-				label={`Select ${title}`}
+				label={t("select", { title })}
 				onToggle={onToggleSelected}
 				className="size-8"
 			>
@@ -709,7 +718,7 @@ function ThreadRow({
 			</span>
 			<DropdownMenu
 				trigger={<ResourceMenuButton label={title} />}
-				items={threadMenuItems(thread, actions)}
+				items={threadMenuItems(thread, actions, t)}
 			/>
 		</ProjectDndRow>
 	);
@@ -722,6 +731,7 @@ function TriggerRow({
 	trigger: ProjectTrigger;
 	onMove: () => void;
 }) {
+	const t = useTranslations("projects.detail");
 	return (
 		<div className={rowClass}>
 			<SettingsIconTile className="border-warning/20 bg-warning-bg text-warning">
@@ -742,7 +752,7 @@ function TriggerRow({
 							trigger.isActive ? "bg-emerald-500" : "bg-faint",
 						)}
 					/>
-					{trigger.isActive ? "Active" : "Paused"}
+					{trigger.isActive ? t("triggerActive") : t("triggerPaused")}
 				</span>
 			</Link>
 			{trigger.canManage && (
@@ -750,7 +760,7 @@ function TriggerRow({
 					trigger={<ResourceMenuButton label={trigger.name} />}
 					items={[
 						{
-							label: "Move or detach trigger",
+							label: t("menu.moveTrigger"),
 							icon: <FolderInput />,
 							onClick: onMove,
 						},
@@ -786,6 +796,7 @@ function ProjectTreeNavigation({
 	/** Before an action that opens a dialog, on screens where the tree is a drawer. */
 	onCloseDrawer: () => void;
 }) {
+	const t = useTranslations("projects.detail");
 	const normalized = useMemo(() => normalizeProjectTree(detail), [detail]);
 	const treeRef = useRef<HTMLUListElement>(null);
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
@@ -852,7 +863,7 @@ function ProjectTreeNavigation({
 
 	const renderThreads = (parentKey: string, depth: number) =>
 		(normalized.threadsByFolder.get(parentKey) ?? []).map((thread) => {
-			const title = titleOf(thread);
+			const title = titleOf(thread, t);
 			const actions = threadActions(thread);
 			return (
 				<li key={thread.id} role="treeitem" aria-selected={false}>
@@ -929,18 +940,22 @@ function ProjectTreeNavigation({
 								<button
 									type="button"
 									tabIndex={-1}
-									aria-label={`More options for ${title}`}
+									aria-label={t("moreOptions", { name: title })}
 									className={treeMenuButtonClass}
 								>
 									<MoreHorizontal className="size-3.5" />
 								</button>
 							}
-							items={threadMenuItems(thread, {
-								...actions,
-								onMove: leaving(actions.onMove),
-								onRename: leaving(actions.onRename),
-								onDelete: actions.onDelete && leaving(actions.onDelete),
-							})}
+							items={threadMenuItems(
+								thread,
+								{
+									...actions,
+									onMove: leaving(actions.onMove),
+									onRename: leaving(actions.onRename),
+									onDelete: actions.onDelete && leaving(actions.onDelete),
+								},
+								t,
+							)}
 						/>
 					</ProjectDndRow>
 				</li>
@@ -997,7 +1012,11 @@ function ProjectTreeNavigation({
 								<button
 									type="button"
 									tabIndex={-1}
-									aria-label={`${isOpen ? "Collapse" : "Expand"} ${folder.name}`}
+									aria-label={
+										isOpen
+											? t("collapse", { name: folder.name })
+											: t("expand", { name: folder.name })
+									}
 									disabled={children === 0}
 									onClick={() => {
 										onToggle(folder.id);
@@ -1049,7 +1068,7 @@ function ProjectTreeNavigation({
 											<button
 												type="button"
 												tabIndex={-1}
-												aria-label={`More options for ${folder.name}`}
+												aria-label={t("moreOptions", { name: folder.name })}
 												className={treeMenuButtonClass}
 											>
 												<MoreHorizontal className="size-3.5" />
@@ -1066,6 +1085,7 @@ function ProjectTreeNavigation({
 											() => {
 												request(folder.id);
 											},
+											t,
 										)}
 									/>
 								)}
@@ -1086,7 +1106,7 @@ function ProjectTreeNavigation({
 		<ul
 			ref={treeRef}
 			role="tree"
-			aria-label="Project content"
+			aria-label={t("treeLabel")}
 			className="space-y-px"
 		>
 			<li role="treeitem" aria-selected={selectedFolderId === null}>
@@ -1139,6 +1159,9 @@ export default function ProjectDetailView({
 }: {
 	initialDetail: ProjectDetail;
 }) {
+	const t = useTranslations("projects.detail");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const confirm = useConfirmDialog();
@@ -1300,7 +1323,7 @@ export default function ProjectDetailView({
 			: undefined;
 		const agent = lastAgent ?? agents[0];
 		if (!agent) {
-			toast.error("Create or request access to an agent first.");
+			toast.error(t("noAgent"));
 			return;
 		}
 		const params = new URLSearchParams({ projectId: detail.id });
@@ -1312,10 +1335,9 @@ export default function ProjectDetailView({
 
 	const removeFolder = async (folder: ProjectFolder) => {
 		const accepted = await confirm({
-			title: `Delete ${folder.name}?`,
-			description:
-				"Its conversations, triggers, and child folders will move up one level.",
-			confirmLabel: "Delete folder",
+			title: t("deleteFolderConfirm.title", { name: folder.name }),
+			description: t("deleteFolderConfirm.description"),
+			confirmLabel: t("menu.deleteFolder"),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1324,52 +1346,47 @@ export default function ProjectDetailView({
 			await refreshDetail(detail.id);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The folder could not be deleted."),
+				getApiErrorMessage(error, t("folderDeleteFailed")),
 			);
 		}
 	};
 
 	const emptyFolderContent = async (folder: ProjectFolder) => {
 		const count = countProjectFolderContent(folder.id, normalized);
-		const entries: [number, string][] = [
-			[count.threads, "conversation"],
-			[count.triggers, "trigger"],
-			[count.folders, "folder"],
+		const parts = [
+			...(count.threads > 0
+				? [t("counts.conversations", { count: count.threads })]
+				: []),
+			...(count.triggers > 0 ? [t("counts.triggers", { count: count.triggers })] : []),
+			...(count.folders > 0 ? [t("counts.folders", { count: count.folders })] : []),
 		];
-		const parts = entries
-			.filter(([total]) => total > 0)
-			.map(([total, noun]) => `${total} ${noun}${total === 1 ? "" : "s"}`);
 		if (parts.length === 0) {
-			toast.info(`${folder.name} is already empty.`);
+			toast.info(t("alreadyEmpty", { name: folder.name }));
 			return;
 		}
-		const summary =
-			parts.length === 1
-				? parts[0]
-				: `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+		const summary = new Intl.ListFormat(locale, { type: "conjunction" }).format(parts);
 		const accepted = await confirm({
-			title: `Empty ${folder.name}?`,
-			description: `This permanently deletes ${summary} inside it, including everything in child folders. The folder itself stays. This cannot be undone.`,
-			confirmLabel: "Empty folder",
+			title: t("emptyFolderConfirm.title", { name: folder.name }),
+			description: t("emptyFolderConfirm.description", { summary }),
+			confirmLabel: t("menu.emptyFolder"),
 			destructive: true,
 		});
 		if (!accepted) return;
 		try {
 			await emptyFolder(folder.id);
-			toast.success(`${folder.name} was emptied.`);
+			toast.success(t("folderEmptied", { name: folder.name }));
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The folder could not be emptied."),
+				getApiErrorMessage(error, t("folderEmptyFailed")),
 			);
 		}
 	};
 
 	const removeProject = async () => {
 		const accepted = await confirm({
-			title: `Delete ${detail.name}?`,
-			description:
-				"Conversations and triggers will be detached from this project. This cannot be undone.",
-			confirmLabel: "Delete project",
+			title: t("deleteProjectConfirm.title", { name: detail.name }),
+			description: t("deleteProjectConfirm.description"),
+			confirmLabel: t("deleteProject"),
 			destructive: true,
 		});
 		if (!accepted) return;
@@ -1380,7 +1397,7 @@ export default function ProjectDetailView({
 		} catch (error) {
 			cancelPreparedNavigation();
 			toast.error(
-				getApiErrorMessage(error, "The project could not be deleted."),
+				getApiErrorMessage(error, t("projectDeleteFailed")),
 			);
 		}
 	};
@@ -1391,7 +1408,7 @@ export default function ProjectDetailView({
 			await refreshDetail(detail.id);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
+				getApiErrorMessage(error, t("conversationUpdateFailed")),
 			);
 		}
 	};
@@ -1401,7 +1418,7 @@ export default function ProjectDetailView({
 			await setThreadReadState(thread.id, !thread.isUnread);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
+				getApiErrorMessage(error, t("conversationUpdateFailed")),
 			);
 		}
 	};
@@ -1431,7 +1448,7 @@ export default function ProjectDetailView({
 		: [];
 	const searchThreads = needle
 		? detail.threads.filter((thread) =>
-				titleOf(thread).toLocaleLowerCase().includes(needle),
+				titleOf(thread, t).toLocaleLowerCase().includes(needle),
 			)
 		: [];
 	const searchTriggers = needle
@@ -1467,7 +1484,7 @@ export default function ProjectDetailView({
 		count === selectedThreads.length ? label : `${label} (${count})`;
 	const bulkThreads: BulkThread[] = selectedThreads.map((thread) => ({
 		id: thread.id,
-		title: titleOf(thread),
+		title: titleOf(thread, t),
 		completedAt: thread.completedAt,
 		isUnread: thread.isUnread,
 		projectId: detail.id,
@@ -1480,7 +1497,7 @@ export default function ProjectDetailView({
 		...(deletableSelected.length > 0
 			? [
 					{
-						label: withCount("Delete", deletableSelected.length),
+						label: withCount(tc("delete"), deletableSelected.length),
 						icon: <Trash2 />,
 						destructive: true,
 						onClick: () => {
@@ -1495,24 +1512,25 @@ export default function ProjectDetailView({
 	const agentNames = new Map(allAgents.map((agent) => [agent.id, agent.name]));
 	const folderSummary = (folder: ProjectFolder) => {
 		const parts = [
-			pluralize(normalized.foldersByParent.get(folder.id)?.length ?? 0, "folder"),
-			pluralize(
-				normalized.threadsByFolder.get(folder.id)?.length ?? 0,
-				"conversation",
-			),
+			t("counts.folders", {
+				count: normalized.foldersByParent.get(folder.id)?.length ?? 0,
+			}),
+			t("counts.conversations", {
+				count: normalized.threadsByFolder.get(folder.id)?.length ?? 0,
+			}),
 		];
 		const triggerCount = normalized.triggersByFolder.get(folder.id)?.length ?? 0;
-		if (triggerCount > 0) parts.push(pluralize(triggerCount, "trigger"));
+		if (triggerCount > 0) parts.push(t("counts.triggers", { count: triggerCount }));
 		return parts.join(" / ");
 	};
 	const threadMeta = (thread: ProjectThread) =>
 		[
-			agentNames.get(thread.agentId) ?? "Unknown agent",
-			new Date(thread.createdAt).toLocaleDateString(undefined, {
+			agentNames.get(thread.agentId) ?? t("unknownAgent"),
+			new Date(thread.createdAt).toLocaleDateString(locale, {
 				month: "short",
 				day: "numeric",
 			}),
-			...(thread.completedAt ? ["Completed"] : []),
+			...(thread.completedAt ? [t("completed")] : []),
 		].join(" / ");
 
 	const folderActions = (folder: ProjectFolder): FolderActions => ({
@@ -1532,7 +1550,7 @@ export default function ProjectDetailView({
 		},
 		onColor: (color) => {
 			updateFolder(folder.id, { color }).catch((error: unknown) => {
-				toast.error(getApiErrorMessage(error, "The folder color could not be saved."));
+				toast.error(getApiErrorMessage(error, t("folderColorFailed")));
 			});
 		},
 	});
@@ -1553,7 +1571,7 @@ export default function ProjectDetailView({
 		onMove: () => {
 			setMovingThread({
 				id: thread.id,
-				title: titleOf(thread),
+				title: titleOf(thread, t),
 				projectId: detail.id,
 				folderId: thread.folderId,
 			});
@@ -1649,10 +1667,8 @@ export default function ProjectDetailView({
 						trigger={
 							<button
 								type="button"
-								title="Bulk options"
-								aria-label={`Bulk options for ${bulkThreads.length} selected conversation${
-									bulkThreads.length === 1 ? "" : "s"
-								}`}
+								title={t("bulkOptions")}
+								aria-label={t("bulkOptionsLabel", { count: bulkThreads.length })}
 								className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
 							>
 								<MoreHorizontal className="size-3.5" />
@@ -1705,15 +1721,15 @@ export default function ProjectDetailView({
 			</SettingsIconTile>
 			<p className="mt-4 text-[14px] font-semibold text-foreground">
 				{needle
-					? "No project resources found"
+					? t("empty.searchTitle")
 					: selectedFolderId
-						? "This folder is empty"
-						: "Nothing in this project yet"}
+						? t("empty.folderTitle")
+						: t("empty.projectTitle")}
 			</p>
 			<p className="mt-1 max-w-sm text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body">
 				{needle
-					? "Try another folder, conversation, or trigger name."
-					: "Start a conversation or create a folder to organize project work."}
+					? t("empty.searchDescription")
+					: t("empty.description")}
 			</p>
 			{!needle && (
 				<div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -1726,7 +1742,7 @@ export default function ProjectDetailView({
 							className={secondaryButtonClass}
 						>
 							<FolderPlus className="size-3.5" />
-							New folder
+							{t("menu.newFolder")}
 						</button>
 					)}
 					<button
@@ -1737,20 +1753,20 @@ export default function ProjectDetailView({
 						className={primaryButtonClass}
 					>
 						<SquarePen className="size-3.5" />
-						New conversation
+						{t("newConversation")}
 					</button>
 				</div>
 			)}
 		</div>
 	) : (
 		<>
-			{resourceSection("Folders", shownFolders.map(renderFolder))}
+			{resourceSection(t("sections.folders"), shownFolders.map(renderFolder))}
 			{resourceSection(
-				"Conversations",
+				t("sections.conversations"),
 				visibleThreads.map(renderThread),
 				bulkBar && <div className="mb-2">{bulkBar}</div>,
 			)}
-			{resourceSection("Triggers", shownTriggers.map(renderTrigger))}
+			{resourceSection(t("sections.triggers"), shownTriggers.map(renderTrigger))}
 		</>
 	);
 
@@ -1790,17 +1806,16 @@ export default function ProjectDetailView({
 				<div className="fixed inset-0 z-[70] flex items-center justify-center bg-background px-6">
 					<div className="max-w-sm text-center">
 						<h1 className="mt-4 font-display text-[20px] font-semibold text-foreground">
-							Project access changed
+							{t("accessLost.title")}
 						</h1>
 						<p className="mt-2 text-[12.5px] leading-5 text-meta">
-							This project was removed or is no longer available in the current
-							workspace.
+							{t("accessLost.description")}
 						</p>
 						<Link
 							href="/"
 							className="mt-5 inline-flex items-center whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[12.5px] font-semibold text-background"
 						>
-							Return to workspace
+							{t("accessLost.returnToWorkspace")}
 						</Link>
 					</div>
 				</div>
@@ -1815,8 +1830,8 @@ export default function ProjectDetailView({
 			>
 				<SubpageHeader
 					trail={[
-						{ label: "workspace", href: "/" },
-						{ label: "projects", href: "/projects" },
+						{ label: t("breadcrumb.workspace"), href: "/" },
+						{ label: t("breadcrumb.projects"), href: "/projects" },
 						{
 							label: detail.emoji
 								? `${detail.emoji} ${detail.name}`
@@ -1843,7 +1858,7 @@ export default function ProjectDetailView({
 						<DropdownMenu
 							items={[
 								{
-									label: "Delete project",
+									label: t("deleteProject"),
 									icon: <Trash2 />,
 									destructive: true,
 									onClick: () => {
@@ -1853,7 +1868,7 @@ export default function ProjectDetailView({
 							]}
 						/>
 					) : (
-						<HeaderReadOnly title="You can view this project but cannot change it." />
+						<HeaderReadOnly title={t("readOnly")} />
 					)}
 				</SubpageHeader>
 
@@ -1877,8 +1892,8 @@ export default function ProjectDetailView({
 							{detail.canManage && (
 								<button
 									type="button"
-									aria-label="New folder"
-									title="New folder"
+									aria-label={t("menu.newFolder")}
+									title={t("menu.newFolder")}
 									onClick={() => {
 										setFolderDialog({
 											folder: null,
@@ -1898,8 +1913,8 @@ export default function ProjectDetailView({
 								className={primaryButtonClass}
 							>
 								<SquarePen className="size-3.5" />
-								<span className="max-sm:hidden">New conversation</span>
-								<span className="sm:hidden">New</span>
+								<span className="max-sm:hidden">{t("newConversation")}</span>
+								<span className="sm:hidden">{t("newShort")}</span>
 							</button>
 						</>
 					}
@@ -1909,13 +1924,13 @@ export default function ProjectDetailView({
 								<aside className="hidden w-[248px] shrink-0 flex-col border-r border-border bg-sidebar/40 md:flex dark:border-white/[0.06] dark:bg-white/[0.012]">
 									<div className="flex h-11 shrink-0 items-center justify-between gap-2 pr-2.5 pl-4">
 										<span className="text-[12px] font-medium text-meta dark:text-panel-dim">
-											Folders
+											{t("sections.folders")}
 										</span>
 										{detail.canManage && (
 											<button
 												type="button"
-												aria-label="New folder"
-												title="New folder"
+												aria-label={t("menu.newFolder")}
+												title={t("menu.newFolder")}
 												onClick={() => {
 													setFolderDialog({
 														folder: null,
@@ -1938,8 +1953,8 @@ export default function ProjectDetailView({
 								onOpenChange={setTreeOpen}
 								below="md"
 								active={tab === "explorer"}
-								title="Project tree"
-								description="Browse the folders and conversations of this project."
+								title={t("tree.title")}
+								description={t("tree.description")}
 							>
 								{projectTree}
 							</TreeDrawer>
@@ -1965,8 +1980,8 @@ export default function ProjectDetailView({
 														onClick={() => {
 															updateQuery({ folder: parentFolderId });
 														}}
-														aria-label={`Back to ${parentName}`}
-														title={`Back to ${parentName}`}
+														aria-label={t("backTo", { name: parentName })}
+														title={t("backTo", { name: parentName })}
 														className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:border-border-hover hover:text-foreground dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body"
 													>
 														<ArrowLeft className="size-3.5" />
@@ -1976,16 +1991,27 @@ export default function ProjectDetailView({
 											<div className="min-w-0 flex-1">
 												<h2 className="truncate text-[16px] font-semibold text-foreground">
 													{needle
-														? "Search results"
+														? t("searchResults")
 														: selectedFolderId
 															? normalized.foldersById.get(selectedFolderId)?.name
-															: "All content"}
+															: t("allContent")}
 												</h2>
 												{needle || selectedFolderId ? (
 													<p className="mt-0.5 truncate text-[12.5px] text-subtle dark:text-panel-body">
 														{needle
-															? `${pluralize(shownFolders.length + visibleThreads.length + shownTriggers.length, "result")} for "${query.trim()}"`
-															: `In ${[detail.name, ...breadcrumbs.slice(0, -1).map((folder) => folder.name)].join(" / ")}`}
+															? t("resultsFor", {
+																	count:
+																		shownFolders.length +
+																		visibleThreads.length +
+																		shownTriggers.length,
+																	query: query.trim(),
+																})
+															: t("inPath", {
+																	path: [
+																		detail.name,
+																		...breadcrumbs.slice(0, -1).map((folder) => folder.name),
+																	].join(" / "),
+																})}
 													</p>
 												) : (
 													<ProjectDescription project={detail} />
@@ -2003,15 +2029,15 @@ export default function ProjectDetailView({
 													onKeyDown={(event) => {
 														if (event.key === "Escape") setQuery("");
 													}}
-													placeholder="Search this project"
-													aria-label="Search folders, conversations, and triggers"
+													placeholder={t("searchPlaceholder")}
+													aria-label={t("searchLabel")}
 													className="h-8 w-full rounded-[8px] border border-input bg-card pr-3 pl-8 text-[12.5px] text-foreground shadow-raised outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05]"
 												/>
 											</div>
 											<button
 												type="button"
-												aria-label="Open project tree"
-												title="Project tree"
+												aria-label={t("tree.open")}
+												title={t("tree.title")}
 												onClick={() => {
 													setTreeOpen(true);
 												}}
@@ -2063,16 +2089,16 @@ export default function ProjectDetailView({
 					onOpenChange={setBulkDeleteOpen}
 					title={
 						deleteTarget
-							? "Delete this conversation?"
-							: "Delete selected conversations?"
+							? t("deleteConversationsConfirm.one")
+							: t("deleteConversationsConfirm.selected")
 					}
-					description="Messages and run history will be removed permanently. This cannot be undone."
+					description={t("deleteConversationsConfirm.description")}
 					items={threadsToDelete.map((thread) => ({
 						id: thread.id,
-						name: titleOf(thread),
+						name: titleOf(thread, t),
 					}))}
-					confirmLabel="Delete"
-					busyLabel="Deleting…"
+					confirmLabel={tc("delete")}
+					busyLabel={tc("deleting")}
 					onConfirm={async (items) => {
 						const results = await Promise.allSettled(
 							items.map((item) => threadsApi.deleteThread(item.id)),
@@ -2089,7 +2115,7 @@ export default function ProjectDetailView({
 								failures.push({
 									id: item.id,
 									name: item.name,
-									message: getApiErrorMessage(result.reason, "Delete failed."),
+									message: getApiErrorMessage(result.reason, t("deleteFailed")),
 								});
 							}
 						});

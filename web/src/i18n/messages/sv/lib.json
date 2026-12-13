@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Agentikonen kunde inte ritas."
+	},
+	"apiErrors": {
+		"network": "Nätverksfel",
+		"requestFailed": "Begäran misslyckades med status {status}"
+	},
+	"artifacts": {
+		"attachFailed": "{filename} kunde inte bifogas.",
+		"attachFailedWithDetail": "{filename} kunde inte bifogas: {detail}",
+		"gone": "Den här filen är inte längre tillgänglig.",
+		"imageFailed": "Den här bilden kunde inte läsas in.",
+		"imageForbidden": "Du har inte åtkomst till den här bilden.",
+		"listFailed": "Konversationens filer kunde inte läsas in.",
+		"saveFailed": "Dina ändringar kunde inte sparas.",
+		"unavailable": "Den här filen är inte tillgänglig just nu. Försök igen om en stund."
+	},
+	"attachments": {
+		"textTooLarge": "”{filename}” är för stor för att skickas som text: bifogade textfiler får innehålla högst {max, number} tecken per meddelande. Större filer kräver en agent med en sandlåda.",
+		"tooManyFiles": "Ett meddelande får innehålla högst {max, plural, one {# fil} other {# filer}}."
+	},
+	"lastRun": {
+		"failed": "Den senaste körningen misslyckades.",
+		"timeout": "Den senaste körningen överskred tidsgränsen."
+	},
+	"projectDnd": {
+		"conversation": "Konversation"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Den här konversationens modell är inte längre tillgänglig i den här arbetsytan.",
+		"sandboxUnavailable": "Den här agentens sandlåda är inte tillgänglig just nu.",
+		"staleInterrupt": "Det här godkännandet har redan hanterats någon annanstans."
+	},
+	"reasoningEffort": {
+		"high": "Hög",
+		"low": "Låg",
+		"max": "Max",
+		"medium": "Medel",
+		"minimal": "Minimal",
+		"none": "Av",
+		"xhigh": "Extra hög"
+	},
+	"roles": {
+		"admin": "Administratör",
+		"editor": "Redaktör",
+		"member": "Medlem",
+		"owner": "Ägare"
+	},
+	"runErrors": {
+		"accessDenied": "Den här modellen är inte åtkomlig",
+		"apiKeyRejected": "Modelleverantören avvisade API-nyckeln",
+		"contextWindowExceeded": "Den här konversationen är för lång för modellen",
+		"notFound": "Den här modellen är inte längre tillgänglig",
+		"overloaded": "Modelleverantören är överbelastad",
+		"providerError": "Modelleverantören kunde inte svara",
+		"rateLimited": "Modelleverantören begränsar antalet förfrågningar",
+		"unknown": "Ett fel uppstod.",
+		"unreachable": "Modelleverantören kunde inte nås"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Den här delade filen är inte tillgänglig.",
+		"unavailable": "Den här delade konversationen är inte tillgänglig."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Verktygets utdata kunde inte läsas in ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Namnlös konversation"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} h {minutes} min",
+			"minutes": "{minutes} min {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Bild.{extension}",
+		"refusal": "Modellen avböjde att svara på den här begäran.",
+		"toolExecutionFailed": "Verktyget kunde inte köras"
+	}
+}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Eye, EyeOff, Upload } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Select } from "@/components/ui/select";
 import type { ServiceCredentialProvider } from "@/types/mcp-servers";
 import {
@@ -45,6 +46,7 @@ function Field({
 	optional?: boolean;
 	onChange: (value: string) => void;
 }) {
+	const t = useTranslations("mcpServers.serviceIdentity");
 	return (
 		<div className="flex flex-col gap-[7px]">
 			<label className={LABEL_CLASS}>
@@ -52,7 +54,7 @@ function Field({
 				{optional && (
 					<span className="font-normal text-meta dark:text-panel-dim">
 						{" "}
-						optional
+						{t("optional")}
 					</span>
 				)}
 			</label>
@@ -83,6 +85,8 @@ export function ServiceIdentityFields({
 	onGoogleCredentialsChange,
 	onError,
 }: ServiceIdentityFieldsProps) {
+	const t = useTranslations("mcpServers.serviceIdentity");
+	const tp = useTranslations("mcpServers.serviceProviders");
 	const [showSecrets, setShowSecrets] = useState(false);
 	const googleCredentialsInputRef = useRef<HTMLInputElement>(null);
 	const githubPrivateKeyInputRef = useRef<HTMLInputElement>(null);
@@ -108,7 +112,7 @@ export function ServiceIdentityFields({
 			.text()
 			.then(onRead)
 			.catch(() => {
-				onError("Could not read this credential file.");
+				onError(t("readFileError"));
 			});
 	};
 
@@ -116,20 +120,20 @@ export function ServiceIdentityFields({
 		<>
 			<div className="flex flex-col gap-[7px]">
 				<label htmlFor="mcp-service-provider" className={LABEL_CLASS}>
-					Credential provider
+					{t("provider")}
 				</label>
 				<Select<ServiceIdentityProvider>
 					id="mcp-service-provider"
 					value={provider}
 					options={providers.map((entry) => ({
 						value: entry.value,
-						label: entry.label,
+						label: tp(entry.labelKey),
 					}))}
 					onChange={onProviderChange}
 				/>
 				{selected && (
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-						{selected.description}
+						{tp(selected.descriptionKey)}
 					</span>
 				)}
 			</div>
@@ -138,7 +142,7 @@ export function ServiceIdentityFields({
 				<>
 					<div className="flex flex-col gap-[7px]">
 						<span className={LABEL_CLASS}>
-							{replacement ? "Replacement credential file" : "Credential file"}
+							{replacement ? t("replacementFile") : t("file")}
 						</span>
 						<button
 							type="button"
@@ -156,15 +160,15 @@ export function ServiceIdentityFields({
 								<span className="block truncate text-[13px] font-semibold text-foreground">
 									{credentialFileName ??
 										(replacement
-											? "Choose a replacement JSON file"
-											: "Choose a JSON credential file")}
+											? t("chooseReplacementJson")
+											: t("chooseJson"))}
 								</span>
 								<span className="mt-0.5 block text-[11.5px] text-meta dark:text-panel-dim">
 									{credentialFileName
-										? "Ready to encrypt and save"
+										? t("fileReady")
 										: replacement
-											? "Leave empty to keep the stored credential"
-											: "The file stays write-only after upload"}
+											? t("keepStored")
+											: t("writeOnly")}
 								</span>
 							</span>
 						</button>
@@ -183,7 +187,7 @@ export function ServiceIdentityFields({
 						/>
 					</div>
 					<Field
-						label="OAuth scopes"
+						label={t("oauthScopes")}
 						value={scopes}
 						placeholder="https://www.googleapis.com/auth/cloud-platform"
 						onChange={onScopesChange}
@@ -194,7 +198,7 @@ export function ServiceIdentityFields({
 			{provider === "oauth_client_credentials" && (
 				<>
 					<Field
-						label="Token URL"
+						label={t("tokenUrl")}
 						value={fields.tokenUrl}
 						placeholder="https://identity.example.com/oauth/token"
 						onChange={(value) => {
@@ -203,14 +207,14 @@ export function ServiceIdentityFields({
 					/>
 					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<Field
-							label="Client ID"
+							label={t("clientId")}
 							value={fields.clientId}
 							onChange={(value) => {
 								update("clientId", value);
 							}}
 						/>
 						<Field
-							label="Client secret"
+							label={t("clientSecret")}
 							type={showSecrets ? "text" : "password"}
 							value={fields.clientSecret}
 							onChange={(value) => {
@@ -220,7 +224,7 @@ export function ServiceIdentityFields({
 					</div>
 					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<Field
-							label="Audience"
+							label={t("audience")}
 							optional
 							value={fields.audience}
 							onChange={(value) => {
@@ -228,7 +232,7 @@ export function ServiceIdentityFields({
 							}}
 						/>
 						<Field
-							label="Resource"
+							label={t("resource")}
 							optional
 							value={fields.resource}
 							onChange={(value) => {
@@ -238,14 +242,14 @@ export function ServiceIdentityFields({
 					</div>
 					<div className="flex flex-col gap-[7px]">
 						<label htmlFor="mcp-token-endpoint-auth" className={LABEL_CLASS}>
-							Token endpoint authentication
+							{t("tokenEndpointAuth")}
 						</label>
 						<Select
 							id="mcp-token-endpoint-auth"
 							value={fields.tokenEndpointAuthMethod}
 							options={[
-								{ value: "client_secret_basic", label: "Client secret Basic" },
-								{ value: "client_secret_post", label: "Client secret POST" },
+								{ value: "client_secret_basic", label: t("clientSecretBasic") },
+								{ value: "client_secret_post", label: t("clientSecretPost") },
 							]}
 							onChange={(value) => {
 								update("tokenEndpointAuthMethod", value);
@@ -253,7 +257,7 @@ export function ServiceIdentityFields({
 						/>
 					</div>
 					<Field
-						label="OAuth scopes"
+						label={t("oauthScopes")}
 						optional
 						value={scopes}
 						onChange={onScopesChange}
@@ -265,14 +269,14 @@ export function ServiceIdentityFields({
 				<>
 					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<Field
-							label="GitHub App ID"
+							label={t("githubAppId")}
 							value={fields.githubAppId}
 							onChange={(value) => {
 								update("githubAppId", value);
 							}}
 						/>
 						<Field
-							label="Installation ID"
+							label={t("installationId")}
 							value={fields.githubInstallationId}
 							onChange={(value) => {
 								update("githubInstallationId", value);
@@ -280,7 +284,7 @@ export function ServiceIdentityFields({
 						/>
 					</div>
 					<div className="flex flex-col gap-[7px]">
-						<span className={LABEL_CLASS}>Private key</span>
+						<span className={LABEL_CLASS}>{t("privateKey")}</span>
 						<button
 							type="button"
 							onClick={() => {
@@ -291,10 +295,10 @@ export function ServiceIdentityFields({
 							<Upload className="size-4 text-brand" />
 							<span className="truncate text-[13px] font-semibold text-foreground">
 								{fields.githubPrivateKey
-									? "Private key ready to encrypt"
+									? t("privateKeyReady")
 									: replacement
-										? "Choose a replacement .pem file"
-										: "Choose the GitHub App .pem file"}
+										? t("chooseReplacementPem")
+										: t("choosePem")}
 							</span>
 						</button>
 						<input
@@ -318,7 +322,7 @@ export function ServiceIdentityFields({
 				<>
 					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<Field
-							label="AWS region"
+							label={t("awsRegion")}
 							value={fields.awsRegion}
 							placeholder="eu-west-1"
 							onChange={(value) => {
@@ -326,7 +330,7 @@ export function ServiceIdentityFields({
 							}}
 						/>
 						<Field
-							label="AWS service"
+							label={t("awsService")}
 							value={fields.awsService}
 							placeholder="execute-api"
 							onChange={(value) => {
@@ -335,7 +339,7 @@ export function ServiceIdentityFields({
 						/>
 					</div>
 					<Field
-						label="Access key ID"
+						label={t("accessKeyId")}
 						optional
 						value={fields.awsAccessKeyId}
 						onChange={(value) => {
@@ -343,7 +347,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<Field
-						label="Secret access key"
+						label={t("secretAccessKey")}
 						optional
 						type={showSecrets ? "text" : "password"}
 						value={fields.awsSecretAccessKey}
@@ -352,7 +356,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<Field
-						label="Session token"
+						label={t("sessionToken")}
 						optional
 						type={showSecrets ? "text" : "password"}
 						value={fields.awsSessionToken}
@@ -361,8 +365,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-						Leave access keys empty to use Harnesst&apos;s ambient AWS credential
-						chain, including an attached IAM role.
+						{t("awsAmbientHint")}
 					</span>
 				</>
 			)}
@@ -370,7 +373,7 @@ export function ServiceIdentityFields({
 			{provider === "azure_managed_identity" && (
 				<>
 					<Field
-						label="Resource App ID URI"
+						label={t("azureResource")}
 						value={fields.azureResource}
 						placeholder="https://management.azure.com/"
 						onChange={(value) => {
@@ -378,7 +381,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<Field
-						label="User-assigned identity client ID"
+						label={t("azureClientId")}
 						optional
 						value={fields.azureClientId}
 						onChange={(value) => {
@@ -386,8 +389,7 @@ export function ServiceIdentityFields({
 						}}
 					/>
 					<span className="text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-						Leave the client ID empty to use the system-assigned identity
-						attached to the Harnesst deployment.
+						{t("azureSystemHint")}
 					</span>
 				</>
 			)}
@@ -406,7 +408,7 @@ export function ServiceIdentityFields({
 						) : (
 							<Eye className="size-3.5" />
 						)}
-						{showSecrets ? "Hide secrets" : "Show secrets"}
+						{showSecrets ? t("hideSecrets") : t("showSecrets")}
 					</button>
 				)}
 

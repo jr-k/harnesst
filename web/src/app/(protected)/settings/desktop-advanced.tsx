@@ -2,6 +2,7 @@
 
 import { Plus, RotateCw, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	type BackendEnv,
 	type BackendEnvState,
@@ -19,26 +20,29 @@ import {
 	settingsPrimaryButtonClass,
 } from "./settings-ui";
 
+type T = ReturnType<typeof useTranslations<"settings.advanced">>;
+
 interface Field {
 	key: string;
-	title: string;
-	description: string;
+	/** Message id of the title and description. */
+	id: "stepLimit" | "maxDuration" | "runHistory" | "checkInterval" | "logLevel";
 	defaultValue: string;
 	/** Whole number of at least `min`, or one of `options`. */
 	min?: number;
 	options?: string[];
-	unit?: string;
+	unit?: "steps" | "seconds" | "days";
 }
 
-const SECTIONS: { title: string; description?: string; fields: Field[] }[] = [
+const SECTIONS: {
+	id: "agents" | "runs" | "triggers" | "diagnostics";
+	fields: Field[];
+}[] = [
 	{
-		title: "Agents",
+		id: "agents",
 		fields: [
 			{
 				key: "AGENT_RECURSION_LIMIT",
-				title: "Step limit",
-				description:
-					"Steps an agent may take in one turn, about half of them tool calls. Past it, the agent stops and asks you to continue.",
+				id: "stepLimit",
 				defaultValue: "50",
 				min: 3,
 				unit: "steps",
@@ -46,20 +50,18 @@ const SECTIONS: { title: string; description?: string; fields: Field[] }[] = [
 		],
 	},
 	{
-		title: "Runs",
+		id: "runs",
 		fields: [
 			{
 				key: "RUN_MAX_DURATION_SECONDS",
-				title: "Maximum run duration",
-				description: "A run still going after this is stopped. 0 means no limit.",
+				id: "maxDuration",
 				defaultValue: "1800",
 				min: 0,
-				unit: "s",
+				unit: "seconds",
 			},
 			{
 				key: "RUN_RETENTION_DAYS",
-				title: "Run history",
-				description: "How long finished runs are kept.",
+				id: "runHistory",
 				defaultValue: "90",
 				min: 1,
 				unit: "days",
@@ -67,25 +69,23 @@ const SECTIONS: { title: string; description?: string; fields: Field[] }[] = [
 		],
 	},
 	{
-		title: "Triggers",
+		id: "triggers",
 		fields: [
 			{
 				key: "TRIGGER_SCAN_INTERVAL_SECONDS",
-				title: "Check interval",
-				description: "How often scheduled triggers are checked: one may fire up to this late.",
+				id: "checkInterval",
 				defaultValue: "20",
 				min: 1,
-				unit: "s",
+				unit: "seconds",
 			},
 		],
 	},
 	{
-		title: "Diagnostics",
+		id: "diagnostics",
 		fields: [
 			{
 				key: "LOG_LEVEL",
-				title: "Server log level",
-				description: "How much the local server writes to backend.log.",
+				id: "logLevel",
 				defaultValue: "INFO",
 				options: ["DEBUG", "INFO", "WARNING", "ERROR"],
 			},
@@ -107,24 +107,28 @@ interface CustomRow {
 
 let nextRowId = 0;
 
-function fieldError(field: Field, raw: string): string | null {
+function fieldError(field: Field, raw: string, t: T): string | null {
 	const value = raw.trim();
 	if (!value) return null;
 	if (field.options) {
-		return field.options.includes(value) ? null : `One of ${field.options.join(", ")}.`;
+		return field.options.includes(value)
+			? null
+			: t("errors.oneOf", { options: field.options.join(", ") });
 	}
-	if (!/^\d+$/.test(value)) return "Enter a whole number.";
-	if (field.min !== undefined && Number(value) < field.min) return `At least ${field.min}.`;
+	if (!/^\d+$/.test(value)) return t("errors.wholeNumber");
+	if (field.min !== undefined && Number(value) < field.min) {
+		return t("errors.atLeast", { min: field.min });
+	}
 	return null;
 }
 
-function customKeyError(row: CustomRow, rows: CustomRow[]): string | null {
+function customKeyError(row: CustomRow, rows: CustomRow[], t: T): string | null {
 	const key = row.key.trim();
-	if (!key) return row.value.trim() ? "Name the variable." : null;
-	if (!KEY_PATTERN.test(key)) return "Capital letters, digits and underscores only.";
-	if (KNOWN_KEYS.has(key)) return "Set it in its section above.";
+	if (!key) return row.value.trim() ? t("errors.nameVariable") : null;
+	if (!KEY_PATTERN.test(key)) return t("errors.keyPattern");
+	if (KNOWN_KEYS.has(key)) return t("errors.knownKey");
 	if (rows.some((other) => other.id !== row.id && other.key.trim() === key)) {
-		return "Listed twice.";
+		return t("errors.duplicate");
 	}
 	return null;
 }
@@ -158,6 +162,8 @@ function draftEnv(values: BackendEnv, custom: CustomRow[]): BackendEnv {
  * server, grouped by what they tune, plus any other variable by name.
  */
 export default function DesktopAdvancedSettings() {
+	const t = useTranslations("settings.advanced");
+	const tc = useTranslations("common");
 	const shell = useMemo(() => shellSettings(), []);
 	const [state, setState] = useState<BackendEnvState | null | undefined>(undefined);
 	const [values, setValues] = useState<BackendEnv>({});
@@ -202,7 +208,7 @@ export default function DesktopAdvancedSettings() {
 	if (state === null || !shell) {
 		return (
 			<div className="rounded-[12px] border border-dashed border-input px-5 py-8 text-center text-[13px] font-medium text-meta dark:border-white/15 dark:text-panel-dim">
-				Update Harnesst to change these settings here.
+				{t("updateRequired")}
 			</div>
 		);
 	}
@@ -211,22 +217,22 @@ export default function DesktopAdvancedSettings() {
 	const dirty = !sameEnv(draft, state.saved);
 	const pendingRestart = !sameEnv(state.saved, state.applied);
 	const invalid =
-		FIELDS.some((field) => fieldError(field, values[field.key] ?? "")) ||
-		custom.some((row) => customKeyError(row, custom));
+		FIELDS.some((field) => fieldError(field, values[field.key] ?? "", t)) ||
+		custom.some((row) => customKeyError(row, custom, t));
 
 	const save = async () => {
 		setSaving(true);
 		setError(null);
 		try {
 			const result = await shell.save(draft);
-			if (!result) setError("Harnesst could not save these settings.");
+			if (!result) setError(t("saveError"));
 			else if ("error" in result) setError(result.error);
 			else {
 				setState({ ...state, saved: result.saved });
 				load(result.saved);
 			}
 		} catch {
-			setError("Harnesst could not save these settings.");
+			setError(t("saveError"));
 		} finally {
 			setSaving(false);
 		}
@@ -237,11 +243,11 @@ export default function DesktopAdvancedSettings() {
 		setError(null);
 		try {
 			if (!(await shell.restart(RETURN_TO))) {
-				setError("Harnesst could not restart the local server.");
+				setError(t("restartError"));
 				setRestarting(false);
 			}
 		} catch {
-			setError("Harnesst could not restart the local server.");
+			setError(t("restartError"));
 			setRestarting(false);
 		}
 	};
@@ -260,17 +266,17 @@ export default function DesktopAdvancedSettings() {
 					<SettingsRow
 						title={
 							dirty
-								? "Unsaved changes"
+								? t("banner.unsaved")
 								: pendingRestart
-									? "Restart the local server to apply your changes"
-									: "Not saved"
+									? t("banner.restartTitle")
+									: t("banner.notSaved")
 						}
 						description={
 							error ??
 							(dirty
-								? "Saved settings apply the next time the local server starts."
+								? t("banner.unsavedDescription")
 								: pendingRestart
-									? "Running conversations are interrupted. The app reopens on this page."
+									? t("banner.restartDescription")
 									: undefined)
 						}
 						descriptionTone={error ? "error" : "default"}
@@ -286,7 +292,7 @@ export default function DesktopAdvancedSettings() {
 											setError(null);
 										}}
 									>
-										Discard
+										{t("banner.discard")}
 									</button>
 									<button
 										type="button"
@@ -296,7 +302,7 @@ export default function DesktopAdvancedSettings() {
 											void save();
 										}}
 									>
-										{saving ? "Saving…" : "Save"}
+										{saving ? tc("saving") : tc("save")}
 									</button>
 								</>
 							) : pendingRestart ? (
@@ -309,7 +315,7 @@ export default function DesktopAdvancedSettings() {
 									}}
 								>
 									<RotateCw className={cn(restarting && "animate-spin")} />
-									{restarting ? "Restarting…" : "Restart now"}
+									{restarting ? t("banner.restarting") : t("banner.restart")}
 								</button>
 							) : undefined
 						}
@@ -318,24 +324,21 @@ export default function DesktopAdvancedSettings() {
 			)}
 
 			{SECTIONS.map((section) => (
-				<SettingsSection
-					key={section.title}
-					title={section.title}
-					description={section.description}
-				>
+				<SettingsSection key={section.id} title={t(`sections.${section.id}`)}>
 					{section.fields.map((field) => {
 						const id = `advanced-${field.key}`;
 						const value = values[field.key] ?? "";
-						const problem = fieldError(field, value);
+						const problem = fieldError(field, value, t);
+						const title = t(`fields.${field.id}.title`);
 						return (
 							<SettingsRow
 								key={field.key}
 								htmlFor={field.options ? undefined : id}
-								title={field.title}
+								title={title}
 								descriptionTone={problem ? "error" : "default"}
 								description={
 									<>
-										{problem ?? field.description}
+										{problem ?? t(`fields.${field.id}.description`)}
 										<span className="mt-1 block font-mono text-[11px] text-meta dark:text-panel-dim">
 											{field.key}
 										</span>
@@ -345,7 +348,7 @@ export default function DesktopAdvancedSettings() {
 									field.options ? (
 										<SettingsSelect
 											id={id}
-											aria-label={field.title}
+											aria-label={title}
 											value={value || DEFAULT_CHOICE}
 											onChange={(next) => {
 												setValue(field.key, next === DEFAULT_CHOICE ? "" : next);
@@ -353,7 +356,7 @@ export default function DesktopAdvancedSettings() {
 											options={[
 												{
 													value: DEFAULT_CHOICE,
-													label: `Default (${field.defaultValue})`,
+													label: t("defaultOption", { value: field.defaultValue }),
 												},
 												...field.options.map((option) => ({
 													value: option,
@@ -380,8 +383,8 @@ export default function DesktopAdvancedSettings() {
 												)}
 											/>
 											{field.unit && (
-												<span className="w-9 text-[12px] text-meta dark:text-panel-dim">
-													{field.unit}
+												<span className="min-w-9 whitespace-nowrap text-[12px] text-meta dark:text-panel-dim">
+													{t(`units.${field.unit}`)}
 												</span>
 											)}
 										</>
@@ -394,8 +397,8 @@ export default function DesktopAdvancedSettings() {
 			))}
 
 			<SettingsSection
-				title="Other variables"
-				description="Any other setting the server reads from its environment. Empty values are ignored."
+				title={t("other.title")}
+				description={t("other.description")}
 				actions={
 					<button
 						type="button"
@@ -405,25 +408,25 @@ export default function DesktopAdvancedSettings() {
 						}}
 					>
 						<Plus />
-						Add variable
+						{t("other.add")}
 					</button>
 				}
 				bare={custom.length === 0}
 			>
 				{custom.length === 0 ? (
 					<div className="rounded-[12px] border border-dashed border-input px-5 py-6 text-center text-[12.5px] text-meta dark:border-white/15 dark:text-panel-dim">
-						No other variables.
+						{t("other.empty")}
 					</div>
 				) : (
 					custom.map((row) => {
-						const problem = customKeyError(row, custom);
+						const problem = customKeyError(row, custom, t);
 						return (
 							<div key={row.id} className="px-4 py-3">
 								<div className="flex items-center gap-2">
 									<input
 										value={row.key}
-										placeholder="NAME"
-										aria-label="Variable name"
+										placeholder={t("other.namePlaceholder")}
+										aria-label={t("other.nameLabel")}
 										aria-invalid={problem ? true : undefined}
 										spellCheck={false}
 										onChange={(event) => {
@@ -437,8 +440,12 @@ export default function DesktopAdvancedSettings() {
 									/>
 									<input
 										value={row.value}
-										placeholder="value"
-										aria-label={`Value of ${row.key || "the variable"}`}
+										placeholder={t("other.valuePlaceholder")}
+										aria-label={
+											row.key
+												? t("other.valueOf", { name: row.key })
+												: t("other.valueOfVariable")
+										}
 										spellCheck={false}
 										onChange={(event) => {
 											updateRow(row.id, { value: event.target.value });
@@ -447,7 +454,11 @@ export default function DesktopAdvancedSettings() {
 									/>
 									<button
 										type="button"
-										aria-label={`Remove ${row.key || "variable"}`}
+										aria-label={
+											row.key
+												? t("other.remove", { name: row.key })
+												: t("other.removeVariable")
+										}
 										onClick={() => {
 											setCustom((rows) => rows.filter((other) => other.id !== row.id));
 										}}

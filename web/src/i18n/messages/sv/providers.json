@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Läser in arbetsyta",
+		"loading": "Läser in arbetsyta…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Auktoriserings-URL:en är ogiltig.",
+		"missingSignIn": "Den här servern saknar den separata inloggningssida som krävs för manuell OAuth.",
+		"allowPopups": "Tillåt popupfönster för den här webbplatsen och försök sedan igen.",
+		"clipboardEmpty": "Urklipp är tomt.",
+		"clipboardFailed": "Urklipp kunde inte läsas. Klistra in hela adressen i fältet i stället.",
+		"pasteAddress": "Klistra in hela adressen från din webbläsare.",
+		"finishFailed": "Anslutningen kunde inte slutföras. Starta om auktoriseringen och försök igen.",
+		"connected": "{name} är ansluten.",
+		"refreshFailed": "Ansluten, men sidan kunde inte uppdateras automatiskt.",
+		"title": "Anslut {name}",
+		"titleFallback": "Anslut MCP-servern",
+		"description": "Logga in först, starta sedan auktoriseringen och klistra in omdirigeringsadressen.",
+		"stepsLabel": "Steg för OAuth-anslutning",
+		"stepsTitle": "Anslutningssteg",
+		"steps": {
+			"signIn": "Logga in på tjänsten",
+			"redirect": "Hämta omdirigeringsadressen",
+			"callback": "Klistra in callback-adressen"
+		},
+		"signIn": {
+			"title": "Logga in på {name}",
+			"titleFallback": "Logga in på tjänsten",
+			"body": "Öppna tjänsten och slutför inloggningen först. Det här steget startar inte OAuth och omdirigerar dig inte till 127.0.0.1.",
+			"open": "Öppna {name}",
+			"openFallback": "Öppna tjänsten"
+		},
+		"redirect": {
+			"title": "Hämta omdirigeringsadressen",
+			"body": "Starta nu auktoriseringen. Tjänsten öppnas igen och omdirigerar efter godkännandet webbläsaren till 127.0.0.1.",
+			"note": "Webbläsaren kan rapportera att den inte kan ansluta. Det är väntat. Låt sidan vara öppen så att du kan kopiera hela adressen.",
+			"button": "Hämta omdirigeringsadress"
+		},
+		"callback": {
+			"title": "Klistra in callback-adressen",
+			"body": "Kopiera hela 127.0.0.1-adressen från webbläsarens adressfält och klistra in den nedan.",
+			"paste": "Klistra in adress från Urklipp",
+			"label": "Callback-adress",
+			"sensitive": "Callback-adressen är känslig och tillfällig. Dela den inte."
+		}
+	},
+	"onboarding": {
+		"title": "Anpassa din upplevelse",
+		"description": "{steps, select, two {Två snabba val} other {Tre snabba val}} för att få {appName} att fungera som du vill.",
+		"stepsLabel": "Steg för att ställa in inställningar",
+		"skip": "Hoppa över tills vidare",
+		"finish": "Slutför",
+		"saveFailed": "Dina framsteg kunde inte sparas. Försök igen.",
+		"webPush": {
+			"loading": "Kontrollerar aviseringsstatus…",
+			"unsupported": "Den här webbläsaren stöder inte Web Push-aviseringar.",
+			"notConfigured": "Webbläsaraviseringar är inte konfigurerade i den här installationen.",
+			"denied": "Behörigheten är blockerad. Tillåt aviseringar i webbläsarens inställningar först.",
+			"disabled": "Få en systemavisering när en agent är klar, även i bakgrunden.",
+			"enabled": "Systemaviseringar är aktiverade i den här webbläsaren.",
+			"error": "Aviseringsstatus kunde inte kontrolleras."
+		},
+		"notifications": {
+			"title": "Webbläsaraviseringar",
+			"description": "Låt {appName} meddela dig när ett svar är klart, även när du arbetar i en annan flik eller app.",
+			"settingTitle": "Meddela mig när en agent är klar",
+			"settingDescription": "Den här behörigheten hör till den här webbläsaren och kan ändras senare."
+		},
+		"sound": {
+			"title": "Svarsljud",
+			"description": "Använd ett kort ljud som en diskret signal om att det aktuella svaret är klart.",
+			"settingTitle": "Spela upp ett ljud när ett svar är klart",
+			"settingDescription": "Användbart när ett långt svar är öppet i bakgrunden."
+		},
+		"links": {
+			"title": "Externa länkar",
+			"description": "Välj om assistentens länkar ska kräva en säkerhetsbekräftelse innan du lämnar appen.",
+			"settingTitle": "Bekräfta innan externa länkar öppnas",
+			"settingDescription": "Ctrl/Cmd+klick kan fortfarande öppna en länk direkt i en ny flik."
+		}
+	}
+}

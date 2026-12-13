@@ -1,6 +1,13 @@
-import type { Session } from "electron";
+import { session as electronSession, type Session } from "electron";
+import type { Mode } from "./config";
+import { t } from "./i18n";
 
 const BOOTSTRAP_TOKEN_HEADER = "X-Desktop-Bootstrap-Token";
+
+/** The persistent session of the app window in `mode`: its sign-in and the interface's own cookies. */
+export function appSession(mode: Mode): Session {
+	return electronSession.fromPartition(`persist:${mode}`);
+}
 
 interface ParsedCookie {
 	name: string;
@@ -53,7 +60,7 @@ export async function openLocalSession(
 		headers: { [BOOTSTRAP_TOKEN_HEADER]: bootstrapToken },
 	});
 	if (!response.ok) {
-		throw new Error(`The local session could not be opened (HTTP ${response.status}).`);
+		throw new Error(t("start.sessionHttp", { status: response.status }));
 	}
 	for (const header of response.headers.getSetCookie()) {
 		const cookie = parseSetCookie(header);

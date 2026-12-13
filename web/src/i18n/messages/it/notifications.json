@@ -1,0 +1,9 @@
+{
+	"open": {
+		"incompleteLink": "Questo link di notifica è incompleto.",
+		"noWorkspaceAccess": "Non hai più accesso a questo spazio di lavoro.",
+		"switchFailed": "Impossibile passare allo spazio di lavoro della notifica.",
+		"errorTitle": "Impossibile aprire la conversazione",
+		"opening": "Apertura della conversazione…"
+	}
+}

@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "会話",
+		"agents": "エージェント",
+		"triggers": "トリガー",
+		"mcpServers": "MCP サーバー",
+		"skills": "スキル",
+		"usage": "使用状況",
+		"users": "ユーザー"
+	},
+	"pageTitles": {
+		"newAgent": "新しいエージェント",
+		"agentThreads": "エージェントの会話",
+		"agent": "エージェント",
+		"agents": "エージェント",
+		"newTrigger": "新しいトリガー",
+		"triggers": "トリガー",
+		"addMcpServer": "MCP サーバーを追加",
+		"mcpServers": "MCP サーバー",
+		"skills": "スキル",
+		"usage": "使用状況",
+		"users": "ユーザー",
+		"projects": "プロジェクト",
+		"notifications": "通知",
+		"settings": "設定"
+	},
+	"account": {
+		"home": "ホーム",
+		"user": "ユーザー",
+		"profile": "プロフィール",
+		"about": "Harnesst について",
+		"logOut": "ログアウト",
+		"workspace": "ワークスペース"
+	},
+	"theme": {
+		"label": "テーマ",
+		"light": "ライト",
+		"system": "システム",
+		"dark": "ダーク"
+	},
+	"rail": {
+		"main": "メイン",
+		"conversations": "会話",
+		"hideConversations": "会話を非表示",
+		"noAgentTitle": "会話できるエージェントがまだありません",
+		"noAgentCreate": "エージェントを作成して会話を始めましょう。",
+		"noAgentAsk": "ワークスペースの編集者にエージェントの作成を依頼してください。",
+		"createAgent": "エージェントを作成"
+	},
+	"titleBar": {
+		"forward": "進む",
+		"hideConversations": "会話を非表示",
+		"showConversations": "会話を表示"
+	},
+	"supervision": {
+		"fallbackIdentity": "このユーザー",
+		"message": "{identity}を監督中<muted>（このユーザーの権限で操作しています）</muted>",
+		"exitError": "監督を終了できませんでした。",
+		"exiting": "終了中…",
+		"exit": "監督を終了"
+	},
+	"subpage": {
+		"unsaved": "未保存",
+		"readOnly": "読み取り専用"
+	},
+	"workspacePage": {
+		"workspaceFallback": "ワークスペース"
+	},
+	"noWorkspace": {
+		"openError": "ワークスペースを開けませんでした。もう一度お試しください。",
+		"chooseTitle": "ワークスペースを選択",
+		"createTitle": "ワークスペースを作成",
+		"chooseDescription": "開くワークスペースを選んでください。",
+		"createDescription": "まだどのワークスペースにも所属していません。ワークスペースを作成して、エージェント、メンバー、連携の追加を始めましょう。",
+		"signOut": "サインアウト",
+		"createWorkspace": "ワークスペースを作成"
+	},
+	"thread": {
+		"untitled": "無題の会話",
+		"updateError": "会話を更新できませんでした。",
+		"markRead": "既読にする",
+		"markUnread": "未読にする",
+		"markComplete": "完了にする",
+		"reopen": "再開",
+		"move": "会話を移動",
+		"delete": "会話を削除",
+		"running": "実行中",
+		"completed": "完了",
+		"open": "未完了"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "コストを取得できません",
+			"unavailableDescription": "これらの呼び出しについては、トークン使用量またはカタログ価格が記録されていません。今後の対応モデルの呼び出しには、使用量が自動的に含まれます。",
+			"input": "入力",
+			"cachedInput": "キャッシュ済み入力",
+			"cacheWrite": "キャッシュ書き込み",
+			"output": "出力",
+			"tokens": "トークン",
+			"cost": "コスト",
+			"total": "合計",
+			"partial": "{total, plural, other {#件の呼び出し}}のうち{unpriced}件は価格または使用量がありません。この小計には価格のある呼び出しのみが含まれます。",
+			"unavailableLabel": "取得不可",
+			"noCalls": "モデルの呼び出しはまだ記録されていません。",
+			"estimated": "API 価格での見積もりです。これらの呼び出しは {name} のサブスクリプションに含まれます。"
+		},
+		"quota": {
+			"unavailableTitle": "クォータを取得できません",
+			"unavailableDescription": "{name} からサブスクリプションの使用量が報告されませんでした。しばらくしてからもう一度お試しください。",
+			"plan": "{plan} プラン",
+			"subscription": "サブスクリプション",
+			"noLimit": "このプランでは使用量の上限が報告されていません。",
+			"limitReached": "使用量の上限に達しました。上限がリセットされるまで、{name} は新しいリクエストを受け付けません。",
+			"resetsNow": "まもなくリセット",
+			"resetsInMinutes": "{minutes}分後にリセット",
+			"resetsInHours": "{hours}時間{minutes}分後にリセット",
+			"resetsAt": "{date}にリセット"
+		},
+		"usage": {
+			"viewLabel": "使用状況の表示",
+			"cost": "コスト",
+			"quota": "クォータ",
+			"modelAria": "モデル {name}",
+			"quotaAria": "{window}: {percent} 使用済み",
+			"costAria": "コスト {cost}",
+			"modelHint": "この会話で使用しているモデル",
+			"mobileTitleWithQuota": "モデル、コスト、クォータ",
+			"mobileTitle": "モデルとコスト"
+		},
+		"project": {
+			"ariaLabel": "プロジェクト {label}",
+			"openPage": "プロジェクトページを開く",
+			"openContext": "コンテキストを開く",
+			"openInstructions": "指示を開く",
+			"openAria": "プロジェクト {label} を開く",
+			"open": "プロジェクトを開く"
+		},
+		"actions": {
+			"move": "移動",
+			"moveToAnother": "別のプロジェクトに移動",
+			"moveToProject": "プロジェクトに移動",
+			"moveHintAnother": "この会話を別のプロジェクトに整理します",
+			"moveHint": "この会話をプロジェクトに整理します",
+			"renameHint": "この会話に新しいタイトルを付けます",
+			"renameAria": "会話の名前を変更",
+			"deleteHint": "この会話と履歴を削除します"
+		},
+		"mobile": {
+			"title": "タイトル",
+			"project": "プロジェクト",
+			"noProject": "プロジェクトなし",
+			"move": "移動",
+			"openOptions": "会話のオプションを開く",
+			"optionsTitle": "会話のオプション",
+			"optionsDescription": "この会話と共有設定を管理します。",
+			"notifications": "通知"
+		},
+		"memory": {
+			"enabledAria": "この会話ではメモリが有効です",
+			"disabledAria": "この会話ではメモリが無効です",
+			"on": "メモリ オン",
+			"off": "メモリ オフ",
+			"onHint": "この会話では、エージェントがメモリを参照・保存できます",
+			"offHint": "ここでは、エージェントはメモリを参照も保存もしません",
+			"settings": "メモリの設定",
+			"settingsHint": "エージェントが記憶している内容を確認・管理します",
+			"settingsAria": "メモリの設定を開く"
+		},
+		"notifications": {
+			"off": "この会話の通知はオフです",
+			"blocked": "この会話の通知はオンですが、このブラウザーでブロックされています",
+			"browserOff": "この会話の通知はオンですが、このブラウザーではオフです",
+			"notConfigured": "この会話の通知はオンですが、このサーバーではプッシュ通知が設定されていません",
+			"on": "この会話の通知はオンです",
+			"switchAria": "この会話の通知",
+			"toggleOn": "通知オン",
+			"toggleOff": "通知オフ",
+			"settings": "通知の設定",
+			"settingsHint": "新しい会話のデフォルト"
+		},
+		"agentHint": "エージェントの設定を開く",
+		"noAccess": "アクセス権がありません",
+		"startedByTrigger": "{agent} / トリガーにより開始"
+	},
+	"tabs": {
+		"closeCompleted": "完了したタブを閉じる",
+		"closeAll": "すべてのタブを閉じる",
+		"closeTab": "タブを閉じる",
+		"closeOthers": "他のタブを閉じる",
+		"closeLeft": "左側のタブを閉じる",
+		"closeRight": "右側のタブを閉じる",
+		"unread": "未読",
+		"sheetTitle": "開いているタブ",
+		"conversationCount": "{count, plural, other {#件の会話}}",
+		"closeCompletedShort": "完了分を閉じる",
+		"closeCompletedCount": "完了分を閉じる（{count}）",
+		"closeOthersShort": "他を閉じる",
+		"closeAllShort": "すべて閉じる",
+		"closeNamed": "{title}を閉じる",
+		"showAll": "{count, plural, =1 {開いているタブ#件を表示} other {開いているタブ#件をすべて表示}}",
+		"openConversations": "開いている会話",
+		"newConversation": "新しい会話",
+		"options": "タブのオプション"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "会話フィルター",
+			"sourceName": "会話の発生元フィルター",
+			"projectName": "会話のプロジェクトフィルター",
+			"completion": {
+				"mixed": {
+					"label": "すべて",
+					"description": "未完了と完了済みの会話を表示しています"
+				},
+				"uncompleted": {
+					"label": "未完了",
+					"description": "未完了の会話のみを表示しています"
+				},
+				"completed": {
+					"label": "完了済み",
+					"description": "完了済みの会話のみを表示しています"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "すべての会話",
+					"description": "会話とトリガーの実行を表示しています"
+				},
+				"conversations": {
+					"label": "会話",
+					"description": "会話のみを表示しています"
+				},
+				"triggers": {
+					"label": "トリガーの実行",
+					"description": "トリガーの実行のみを表示しています"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "すべての会話",
+					"description": "プロジェクトの有無にかかわらず会話を表示しています"
+				},
+				"inProject": {
+					"label": "プロジェクト内",
+					"description": "プロジェクトに属する会話のみを表示しています"
+				},
+				"noProject": {
+					"label": "プロジェクトなし",
+					"description": "プロジェクトに属さない会話のみを表示しています"
+				}
+			}
+		},
+		"now": "たった今",
+		"today": "今日",
+		"yesterday": "昨日",
+		"lastWeek": "過去7日間",
+		"earlier": "それ以前",
+		"showMore": "さらに表示",
+		"showMoreCount": "さらに{count}件を表示",
+		"searchAria": "会話を検索",
+		"clearSearch": "検索をクリア",
+		"newConversation": "新しい会話",
+		"bulkOptions": "一括操作",
+		"bulkOptionsAria": "{count, plural, other {選択した#件の会話}}の一括操作",
+		"deleteSelected": "{count, plural, other {選択した#件の会話}}を削除",
+		"viewLabel": "サイドバーの表示",
+		"threads": "会話",
+		"projects": "プロジェクト",
+		"unreadCount": "未読{count}件",
+		"recentThreads": "最近の会話",
+		"viewAll": "すべての会話を表示",
+		"archivedAgent": "アーカイブ済みのエージェント",
+		"lastRunFailed": "前回の実行に失敗しました",
+		"slackThread": "Slack で開始された会話",
+		"conversationCompleted": "完了した会話",
+		"conversationOpen": "未完了の会話",
+		"select": "{title}を選択",
+		"startedByTrigger": "トリガーにより開始",
+		"moreOptions": "その他のオプション",
+		"noMatch": "この検索に一致する会話はありません。",
+		"bulkDelete": {
+			"title": "選択した会話を削除しますか？",
+			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。",
+			"agentNote": "エージェント: {name}",
+			"failed": "削除に失敗しました。"
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "個人のみに公開",
+			"workspace": "ワークスペースに公開",
+			"teams": "チームに公開",
+			"teamsNamed": "チームに公開: {teams}"
+		},
+		"deleteProject": {
+			"title": "{name}を削除しますか？",
+			"description": "会話とトリガーはこのプロジェクトから切り離されます。この操作は元に戻せません。",
+			"confirm": "プロジェクトを削除",
+			"error": "プロジェクトを削除できませんでした。"
+		},
+		"deleteFolder": {
+			"title": "{name}を削除しますか？",
+			"description": "フォルダー内の会話、トリガー、子フォルダーは1つ上の階層に移動します。",
+			"confirm": "フォルダーを削除",
+			"error": "フォルダーを削除できませんでした。"
+		},
+		"deleteThread": {
+			"title": "この会話を削除しますか？",
+			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。",
+			"error": "会話を削除できませんでした。"
+		},
+		"empty": "プロジェクトはまだありません",
+		"createProject": "プロジェクトを作成",
+		"newProject": "新しいプロジェクト",
+		"collapse": "{name}を折りたたむ",
+		"expand": "{name}を展開",
+		"moreOptions": "{name}のその他のオプション",
+		"newConversation": "新しい会話",
+		"newFolder": "新しいフォルダー",
+		"editProject": "プロジェクトを編集",
+		"renameOrMove": "名前の変更または移動",
+		"changeColor": "色を変更",
+		"folderColorError": "フォルダーの色を保存できませんでした。",
+		"moveTrigger": "トリガーを移動"
+	},
+	"completion": {
+		"reopenAria": "会話を再開",
+		"completeAria": "会話を完了にする",
+		"completeTitle": "完了にする"
+	},
+	"placement": {
+		"project": "プロジェクト",
+		"folder": "フォルダー",
+		"noProject": "プロジェクトなし",
+		"projectRoot": "プロジェクトのルート",
+		"searchProjects": "プロジェクトを検索",
+		"searchFolders": "フォルダーを検索",
+		"move": "移動",
+		"moving": "移動中…",
+		"trigger": {
+			"title": "トリガーを移動",
+			"description": "{name}の移動先のプロジェクトとフォルダーを選択してください。",
+			"descriptionFallback": "このトリガーの移動先のプロジェクトとフォルダーを選択してください。",
+			"error": "トリガーを移動できませんでした。"
+		},
+		"thread": {
+			"title": "会話を移動",
+			"titleBulk": "{count, plural, other {#件の会話}}を移動",
+			"description": "{title}の移動先のプロジェクトとフォルダーを選択してください。",
+			"descriptionFallback": "この会話の移動先のプロジェクトとフォルダーを選択してください。",
+			"descriptionBulk": "選択した会話の移動先のプロジェクトとフォルダーを選択してください。",
+			"error": "会話を移動できませんでした。",
+			"partialError": "{total, plural, other {#件の会話}}のうち{failed}件を移動できませんでした。"
+		}
+	},
+	"folderDialog": {
+		"editTitle": "フォルダーを編集",
+		"createTitle": "フォルダーを作成",
+		"description": "このフォルダーの名前、色、配置場所を選択してください。",
+		"color": "色",
+		"defaultColor": "デフォルトの色",
+		"customColor": "フォルダーのカスタムカラー",
+		"parent": "親フォルダー",
+		"saveError": "フォルダーを保存できませんでした。",
+		"create": "フォルダーを作成"
+	},
+	"projectDialog": {
+		"editTitle": "プロジェクトを編集",
+		"createTitle": "プロジェクトを作成",
+		"description": "会話、トリガー、フォルダーを1つの共有スペースにまとめます。",
+		"nameAndIcon": "名前とアイコン",
+		"chooseEmoji": "プロジェクトの絵文字を選択",
+		"namePlaceholder": "プロジェクト名",
+		"clearEmoji": "プロジェクトの絵文字を削除",
+		"useFolderIcon": "フォルダーアイコンを使用",
+		"descriptionPlaceholder": "プロジェクトの内容、目的、目標を説明してください。",
+		"saveError": "プロジェクトを保存できませんでした。",
+		"create": "プロジェクトを作成"
+	},
+	"workspaceSwitcher": {
+		"switchError": "ワークスペースを切り替えられませんでした。もう一度お試しください。",
+		"ariaLabel": "ワークスペース: {name}",
+		"loading": "読み込み中",
+		"unavailable": "ワークスペースを利用できません",
+		"searchPlaceholder": "ワークスペースを検索…",
+		"searchAria": "ワークスペースを検索",
+		"retry": "ワークスペースを再読み込み",
+		"add": "ワークスペースを追加",
+		"edit": "{name}を編集",
+		"empty": "ワークスペースが見つかりません。"
+	},
+	"workspaceForm": {
+		"nameRequired": "ワークスペース名を入力してください。",
+		"preview": "プレビュー",
+		"emojiAndColor": "絵文字と色",
+		"chooseEmoji": "ワークスペースの絵文字を選択",
+		"clearEmojiAria": "ワークスペースの絵文字を削除",
+		"clearEmoji": "絵文字を削除",
+		"color": "ワークスペースの色",
+		"clearColor": "色 {color} を削除",
+		"useColor": "色 {color} を使用",
+		"customColor": "カスタムカラー",
+		"customColorAria": "ワークスペースのカスタムカラー",
+		"image": "ワークスペースの画像",
+		"createTitle": "ワークスペースを作成",
+		"createDescription": "エージェント、メンバー、連携のための独立したスペースを作成します。",
+		"createError": "ワークスペースを作成できませんでした。",
+		"editTitle": "ワークスペースを編集",
+		"editDescription": "メンバーに表示されるこのワークスペースの見た目を変更します。",
+		"updateError": "ワークスペースを更新できませんでした。",
+		"lastWorkspace": "最後のワークスペースは削除できません",
+		"delete": "ワークスペースを削除",
+		"deleteTitle": "ワークスペースを削除しますか？",
+		"deleteDescription": "<strong>{name}</strong>と、そのすべてのエージェント、会話、実行、スキル、MCP サーバー、ユーザーのメンバーシップ、設定が完全に削除されます。この操作は元に戻せません。",
+		"deleteConfirm": "確認のため<mono>{name}</mono>と入力してください",
+		"deleteError": "ワークスペースを削除できませんでした。"
+	},
+	"about": {
+		"description": "MCP を活用した AI アシスタントを構築・実行するための、オープンソースの Web クライアントです。",
+		"frontend": "フロントエンド v{version}",
+		"backend": "バックエンド v{version}",
+		"backendLoading": "バックエンド…",
+		"backendUnavailable": "バックエンドを利用できません",
+		"license": "AGPL-3.0-or-later ライセンス"
+	},
+	"renameThread": {
+		"title": "会話の名前を変更",
+		"description": "この会話に新しいタイトルを付けます",
+		"label": "タイトル",
+		"placeholder": "会話のタイトル",
+		"error": "会話の名前を変更できませんでした。"
+	},
+	"bulkMenu": {
+		"updateError": "会話を更新できませんでした。",
+		"partialError": "{total, plural, other {#件の会話}}のうち{failed}件を更新できませんでした。",
+		"moveToProject": "プロジェクトに移動…",
+		"withCount": "{label}（{count}）"
+	}
+}

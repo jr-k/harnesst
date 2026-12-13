@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "رفض النموذج الرد"
+	},
+	"error": {
+		"dismiss": "إغلاق الخطأ"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, zero {مهام} one {مهمة} two {مهمة} few {مهام} many {مهمة} other {مهمة}}"
+	},
+	"loader": {
+		"title": "جارٍ التحميل"
+	},
+	"modelSelector": {
+		"logoAlt": "شعار {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "فتح رابط خارجي؟",
+			"description": "يؤدي هذا الرابط إلى موقع ويب خارجي:",
+			"confirm": "فتح الرابط"
+		}
+	},
+	"contextFileLinks": {
+		"open": "فتح {path}"
+	},
+	"streamdown": {
+		"close": "إغلاق",
+		"copied": "تم النسخ",
+		"copyCode": "نسخ الشيفرة",
+		"copyLink": "نسخ الرابط",
+		"copyTable": "نسخ الجدول",
+		"copyTableAsCsv": "نسخ الجدول بتنسيق CSV",
+		"copyTableAsMarkdown": "نسخ الجدول بتنسيق Markdown",
+		"copyTableAsTsv": "نسخ الجدول بتنسيق TSV",
+		"downloadDiagram": "تنزيل المخطط",
+		"downloadDiagramAsMmd": "تنزيل المخطط بتنسيق MMD",
+		"downloadDiagramAsPng": "تنزيل المخطط بتنسيق PNG",
+		"downloadDiagramAsSvg": "تنزيل المخطط بتنسيق SVG",
+		"downloadFile": "تنزيل الملف",
+		"downloadImage": "تنزيل الصورة",
+		"downloadTable": "تنزيل الجدول",
+		"downloadTableAsCsv": "تنزيل الجدول بتنسيق CSV",
+		"downloadTableAsMarkdown": "تنزيل الجدول بتنسيق Markdown",
+		"errorMermaid": "تعذّر عرض مخطط Mermaid",
+		"exitFullscreen": "الخروج من وضع ملء الشاشة",
+		"externalLinkWarning": "أنت على وشك زيارة موقع ويب خارجي.",
+		"imageNotAvailable": "الصورة غير متاحة",
+		"mermaidAriaLabel": "مخطط Mermaid",
+		"openExternalLink": "فتح رابط خارجي؟",
+		"openLink": "فتح الرابط",
+		"resetView": "إعادة ضبط التكبير والتحريك",
+		"viewFullscreen": "عرض بملء الشاشة",
+		"zoomIn": "تكبير",
+		"zoomOut": "تصغير"
+	},
+	"markdownTable": {
+		"download": "تنزيل الجدول",
+		"downloadAs": "تنزيل الجدول بتنسيق {format}",
+		"viewFullscreen": "عرض بملء الشاشة",
+		"exitFullscreen": "الخروج من وضع ملء الشاشة"
+	},
+	"attachments": {
+		"source": "المصدر",
+		"image": "صورة",
+		"attachment": "مرفق",
+		"attachmentPreview": "معاينة المرفق"
+	},
+	"chainOfThought": {
+		"working": "جارٍ العمل",
+		"worked": "اكتمل العمل",
+		"toolCalls": "{count, plural, zero {<n>#</n> استدعاءات للأدوات} one {<n>#</n> استدعاء أداة} two {<n>#</n> استدعاءان للأدوات} few {<n>#</n> استدعاءات للأدوات} many {<n>#</n> استدعاءً للأدوات} other {<n>#</n> استدعاء للأدوات}}",
+		"subagents": "{count, plural, zero {<n>#</n> وكلاء فرعيين} one {<n>#</n> وكيل فرعي} two {<n>#</n> وكيلان فرعيان} few {<n>#</n> وكلاء فرعيين} many {<n>#</n> وكيلًا فرعيًا} other {<n>#</n> وكيل فرعي}}",
+		"thinking": "جارٍ التفكير…",
+		"reasoning": "الاستدلال",
+		"reasoned": "اكتمل الاستدلال",
+		"needsApproval": "بحاجة إلى موافقة",
+		"needsInput": "بحاجة إلى إدخال"
+	},
+	"threadMap": {
+		"rank": "الطلب <n>{rank}</n> من {total}",
+		"responseTime": "وقت الاستجابة: {duration}",
+		"showMap": "عرض خريطة الطلبات",
+		"mapLabel": "خريطة طلبات المحادثة",
+		"goToPrompt": "الانتقال إلى الطلب {number}: {text}",
+		"withAttachments": "طلب مع مرفقات"
+	},
+	"promptInput": {
+		"removeAttachment": "إزالة المرفق",
+		"attachmentsUnsupported": "لا يدعم هذا النموذج المرفقات",
+		"uploadFiles": "رفع ملفات",
+		"placeholder": "كيف يمكنني مساعدتك؟",
+		"errors": {
+			"noneAccepted": "لا تطابق أي ملفات الأنواع المقبولة.",
+			"allTooLarge": "تتجاوز جميع الملفات الحجم الأقصى.",
+			"tooMany": "عدد الملفات كبير جدًا. لم تتم إضافة بعضها.",
+			"someNotAccepted": "بعض الملفات لا تطابق الأنواع المقبولة.",
+			"someTooLarge": "بعض الملفات تتجاوز الحجم الأقصى."
+		}
+	}
+}

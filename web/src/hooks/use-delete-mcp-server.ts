@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
@@ -28,6 +29,7 @@ export function useDeleteMcpServer({
 }) {
 	const deleteMcpServer = useMcpServersStore((state) => state.deleteMcpServer);
 	const confirmDialog = useConfirmDialog();
+	const t = useTranslations("hooks.deleteMcpServer");
 	const [guard, setGuard] = useState<DeleteGuard | null>(null);
 
 	const requestDelete = async (server: MCPServer): Promise<void> => {
@@ -39,10 +41,9 @@ export function useDeleteMcpServer({
 			}
 			if (
 				!(await confirmDialog({
-					title: `Delete “${server.name}”?`,
-					description:
-						"This MCP server will be removed from the workspace permanently.",
-					confirmLabel: "Delete server",
+					title: t("title", { name: server.name }),
+					description: t("description"),
+					confirmLabel: t("confirm"),
 					destructive: true,
 				}))
 			)

@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "تعذّر حفظ ظهور المشروع.",
+		"saving": "جارٍ حفظ ظهور المشروع"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "وكيل",
+			"project": "مشروع",
+			"trigger": "مُشغِّل",
+			"mcpServer": "خادم MCP",
+			"skill": "مهارة"
+		},
+		"roles": {
+			"target": "مطلوب",
+			"required": "إلزامي",
+			"suggested": "مقترح"
+		},
+		"cannotManage": "لا يمكنك تغيير هذا بنفسك.",
+		"applyFailed": "تعذّر تطبيق تغييرات الوصول.",
+		"title": "مراجعة تغييرات الوصول",
+		"description": "يؤثر تغيير من يمكنه الوصول إلى <strong>{name}</strong> في الموارد المرتبطة به.",
+		"descriptionWithSummary": "يؤثر تغيير من يمكنه الوصول إلى <strong>{name}</strong> في الموارد المرتبطة به: {summary}.",
+		"descriptionFallback": "يؤثر هذا التغيير في الموارد المرتبطة.",
+		"summaryBoth": "{required, plural, zero {# تغيير إلزامي} one {تغيير إلزامي واحد} two {تغييران إلزاميان} few {# تغييرات إلزامية} many {# تغييرًا إلزاميًا} other {# تغيير إلزامي}} و{suggested, plural, zero {# اقتراح} one {اقتراح واحد} two {اقتراحان} few {# اقتراحات} many {# اقتراحًا} other {# اقتراح}}",
+		"summaryRequired": "{required, plural, zero {# تغيير إلزامي} one {تغيير إلزامي واحد} two {تغييران إلزاميان} few {# تغييرات إلزامية} many {# تغييرًا إلزاميًا} other {# تغيير إلزامي}}",
+		"summarySuggested": "{suggested, plural, zero {# اقتراح} one {اقتراح واحد} two {اقتراحان} few {# اقتراحات} many {# اقتراحًا} other {# اقتراح}}",
+		"blocked": "لا يمكن تطبيق هذا التغيير بعد.",
+		"optionalHint": "الاقتراحات اختيارية: يمكنك تغيير {name} فقط ومشاركة البقية لاحقًا.",
+		"optionalHintFallback": "الاقتراحات اختيارية: يمكنك تغيير المورد المطلوب فقط ومشاركة البقية لاحقًا.",
+		"onlyThis": "{kind, select, agent {هذا الوكيل فقط} project {هذا المشروع فقط} trigger {هذا المُشغِّل فقط} mcpServer {خادم MCP هذا فقط} other {هذه المهارة فقط}}",
+		"skipSuggestions": "تخطي الاقتراحات",
+		"applying": "جارٍ التطبيق…",
+		"apply": "تطبيق {count, plural, zero {# تغيير} one {تغيير واحد} two {تغييرين} few {# تغييرات} many {# تغييرًا} other {# تغيير}}"
+	}
+}

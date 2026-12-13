@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { isDetached, isSourced, repoLabel, type SkillSummary } from "@/types/skills";
 
 /**
@@ -14,25 +15,28 @@ import { isDetached, isSourced, repoLabel, type SkillSummary } from "@/types/ski
  * really is the end.
  */
 export function SkillDeleteDescription({ skill }: { skill: SkillSummary | null }) {
+	const t = useTranslations("skills.deleteDescription");
 	if (!skill) return null;
 	// `??` would not do: `repoLabel` returns "" for a missing URL, not null.
-	const repo = skill.sourceName || repoLabel(skill.sourceUrl) || "its repository";
+	const repo = skill.sourceName || repoLabel(skill.sourceUrl) || t("repoFallback");
 	return (
 		<>
-			<span className="text-[12.5px] font-semibold text-foreground">{skill.name}</span>{" "}
-			isn&apos;t enabled on any agent. Deleting it removes the SKILL.md and its files for
-			everyone; threads that already used it are unaffected.
+			{t.rich("base", {
+				name: skill.name,
+				skill: (chunks) => (
+					<span className="text-[12.5px] font-semibold text-foreground">{chunks}</span>
+				),
+			})}
 			{isSourced(skill) &&
 				(isDetached(skill) ? (
-					<> Nothing syncs it any more, so this is permanent.</>
+					<> {t("detached")}</>
 				) : (
 					<>
 						{" "}
-						<span className="font-semibold">
-							It is still in {repo}, so the next sync brings it back
-						</span>{" "}
-						as a new skill with no agents enabled. To remove it for good, remove it from
-						the repository first, or disconnect the repository.
+						{t.rich("sourced", {
+							repo,
+							strong: (chunks) => <span className="font-semibold">{chunks}</span>,
+						})}
 					</>
 				))}
 		</>

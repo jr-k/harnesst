@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Agentin resurssien tilaa ei voitu tarkistaa."
+	},
+	"deleteMcpServer": {
+		"confirm": "Poista palvelin",
+		"description": "Tämä MCP-palvelin poistetaan työtilasta pysyvästi.",
+		"title": "Poistetaanko ”{name}”?"
+	},
+	"notifications": {
+		"subscribeFailed": "Tätä selainta ei voitu tilata ilmoituksille.",
+		"updateFailed": "Ilmoituksia ei voitu päivittää."
+	},
+	"openAgentEditor": {
+		"forbidden": "Sinulla ei ole oikeutta määrittää tätä agenttia. Pyydä agentin omistajalta tai työtilan järjestelmänvalvojalta muokkausoikeutta."
+	},
+	"unsavedChanges": {
+		"confirm": "Hylkää muutokset",
+		"description": "Muutoksesi menetetään, jos poistut tältä sivulta.",
+		"title": "Hylätäänkö tallentamattomat muutokset?"
+	}
+}

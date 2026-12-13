@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "työtila",
+		"triggers": "laukaisimet",
+		"new": "uusi"
+	},
+	"status": {
+		"active": "Aktiivinen",
+		"paused": "Keskeytetty"
+	},
+	"actions": {
+		"new": "Uusi laukaisin",
+		"runNow": "Suorita nyt",
+		"pause": "Keskeytä",
+		"resume": "Jatka",
+		"duplicate": "Monista"
+	},
+	"tabs": {
+		"frequency": "Toistuvuus",
+		"webhook": "Webhook",
+		"mcp": "MCP-palvelimet",
+		"skills": "Taidot",
+		"subagents": "Aliagentit",
+		"sandbox": "Hiekkalaatikko"
+	},
+	"options": {
+		"pushNotifications": "Push-ilmoitukset",
+		"runOnce": "Suorita kerran",
+		"autoComplete": "Merkitse valmiiksi automaattisesti"
+	},
+	"deleteDialog": {
+		"title": "Poistetaanko tämä laukaisin?",
+		"description": "Sen määritys poistetaan pysyvästi. Olemassa oleva suoritushistoria ei muutu.",
+		"confirm": "Poista laukaisin"
+	},
+	"errors": {
+		"update": "Laukaisimen päivittäminen epäonnistui.",
+		"run": "Laukaisimen suorittaminen epäonnistui.",
+		"delete": "Laukaisimen poistaminen epäonnistui.",
+		"updateRetry": "Laukaisimen päivittäminen epäonnistui. Yritä uudelleen.",
+		"runRetry": "Laukaisimen suorittaminen epäonnistui. Yritä uudelleen.",
+		"deleteRetry": "Laukaisimen poistaminen epäonnistui. Yritä uudelleen."
+	},
+	"selectTrigger": "Valitse {name}",
+	"unknownAgent": "Tuntematon agentti",
+	"modelUnavailable": "Malli ei ole saatavilla",
+	"page": {
+		"title": "Laukaisimet",
+		"intro": "Suorita agentteja automaattisesti aikataulun mukaan tai ulkoisesta webhookista.",
+		"searchPlaceholder": "Hae laukaisimia…"
+	},
+	"new": {
+		"heading": "Miten sen pitäisi käynnistyä?",
+		"intro": "Valitse tapahtuma, joka käynnistää agentin. Laukaisimen tyyppiä ei voi muuttaa luomisen jälkeen.",
+		"schedule": {
+			"title": "Aikataulu",
+			"description": "Suorita agentti automaattisesti toistuvan kalenteriaikataulun mukaan."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Tarjoa yksilöllinen URL-osoite ja suorita agentti aina, kun se vastaanottaa POST-pyynnön."
+		}
+	},
+	"editor": {
+		"create": "Luo laukaisin",
+		"saveError": "Laukaisimen tallentaminen epäonnistui.",
+		"discard": {
+			"title": "Hylätäänkö tallentamattomat muutokset?",
+			"description": "Laukaisimen muutokset menetetään, eikä niitä voi palauttaa.",
+			"confirm": "Hylkää muutokset"
+		},
+		"name": {
+			"label": "Laukaisimen nimi",
+			"placeholder": "Mitä tämä laukaisin tekee?"
+		},
+		"project": {
+			"label": "Projekti",
+			"placeholder": "Hae projekteja",
+			"none": "Ei projektia",
+			"inherited": "Pääsy periytyy projektista {project}.",
+			"inheritedManage": "Pääsy periytyy projektista {project}. Jos muutat sitä tässä, koko projekti jaetaan."
+		},
+		"folder": {
+			"label": "Kansio",
+			"placeholder": "Hae kansioita",
+			"root": "Projektin juuri"
+		},
+		"agent": "Agentti",
+		"pushNotificationsDescription": "Ilmoita laukaisimen omistajalle, kun suoritus päättyy, epäonnistuu tai vaatii vastauksen.",
+		"runOnceWebhookDescription": "Keskeytä tämä laukaisin ensimmäisen webhook-kutsun jälkeen kertaluonteista toimintoa varten. Suoritus ja historia säilyvät, ja voit jatkaa sitä myöhemmin.",
+		"runOnceScheduleDescription": "Keskeytä tämä laukaisin heti, kun se laukeaa, kertaluonteista muistutusta varten. Suoritus ja historia säilyvät, ja voit jatkaa sitä myöhemmin.",
+		"autoCompleteDescription": "Merkitse kunkin suorituksen keskustelu valmiiksi heti, kun se onnistuu. Epäonnistuneet suoritukset ja hyväksyntää odottavat suoritukset pysyvät avoimina.",
+		"instructions": {
+			"label": "Ohjeet",
+			"placeholder": "Viesti, joka lähetetään agentille jokaisella suorituskerralla…"
+		},
+		"webhook": {
+			"title": "Yksilöllinen URL-osoite luodaan",
+			"description": "Jokainen POST aloittaa uuden keskustelun. Voit kopioida päätepisteen laukaisimen luomisen jälkeen.",
+			"overrides": "Valinnaiset POST-ohitukset",
+			"fallback": "Puuttuvat arvot otetaan tämän laukaisimen määrityksestä."
+		}
+	},
+	"detail": {
+		"starting": "Käynnistetään…",
+		"copyError": "Webhookin URL-osoitetta ei voitu kopioida.",
+		"ranOnce": "Suoritettu kerran, nyt keskeytetty",
+		"listeningOnce": "Odottaa yhtä POST-pyyntöä",
+		"listening": "Odottaa POST-pyyntöjä",
+		"webhookDisabled": "Webhook pois käytöstä",
+		"runsOnceAt": "Suoritetaan kerran <mono>{when}</mono>",
+		"nextRunAt": "Seuraava suoritus <mono>{when}</mono>",
+		"nextRunPending": "Seuraava suoritus odottaa",
+		"noScheduledRuns": "Ei ajastettuja suorituksia",
+		"modelUnavailable": "Tämän laukaisimen käyttämä malli ({model}) ei ole enää saatavilla tässä työtilassa, joten laukaisinta ei voi suorittaa. Valitse toinen malli kohdassa Muokkaa tai pyydä työtilan järjestelmänvalvojaa ottamaan se uudelleen käyttöön.",
+		"noModel": "Tässä työtilassa ei ole saatavilla yhtään mallia, joten tätä laukaisinta ei voi suorittaa. Pyydä työtilan järjestelmänvalvojaa ottamaan yksi käyttöön.",
+		"agent": "Agentti",
+		"settings": "Asetukset",
+		"instructions": "Ohjeet",
+		"runHistory": "Suoritushistoria",
+		"runHistoryHint": "Viimeiset 30 päivää",
+		"webhook": {
+			"addParam": "Lisää <code>{param}</code> linkkiin",
+			"waitOn": "Tämän linkin kutsut pysyvät auki, kunnes suoritus päättyy, ja palauttavat agentin vastauksen. Vain kopioitu linkki muuttuu, ei laukaisin.",
+			"waitOff": "Tämän linkin kutsut palaavat heti, ja suoritus jatkuu taustalla. Vain kopioitu linkki muuttuu, ei laukaisin.",
+			"appendOn": "Pyynnössä lähetetyt ohjeet lisätään tämän laukaisimen ohjeiden perään. Vain kopioitu linkki muuttuu, ei laukaisin.",
+			"appendOff": "Pyynnössä lähetetyt ohjeet korvaavat tämän laukaisimen ohjeet. Vain kopioitu linkki muuttuu, ei laukaisin.",
+			"payload": "Lähetä JSON, jossa on valinnaiset kentät <code>agent_id</code>, <code>model_id</code> ja <code>instructions</code>. Puuttuvat kentät käyttävät tässä näkyviä oletuksia."
+		}
+	},
+	"summary": {
+		"title": "Mitä tämä laukaisin tekee",
+		"theAgent": "agentti",
+		"schedule": "{schedule}: {agent} aloittaa uuden keskustelun ja suorittaa nämä ohjeet itsenäisesti.",
+		"cron": "Aikataululla {cron}: {agent} aloittaa uuden keskustelun ja suorittaa nämä ohjeet itsenäisesti.",
+		"webhook": "Kun tämä webhook vastaanottaa POST-pyynnön, {agent} aloittaa uuden keskustelun näillä oletuksilla ja mahdollisilla ohituksilla."
+	},
+	"list": {
+		"noProject": "Ei projektia",
+		"projectNotVisible": "Projekti ei ole näkyvissä",
+		"optionState": "{label}: {enabled, select, true {päällä} other {pois}}",
+		"on": "Päällä",
+		"off": "Pois",
+		"copyName": "{name} kopio",
+		"duplicated": "Monistettu nimellä ”{name}” ja keskeytetty.",
+		"duplicateError": "Laukaisinta ei voitu monistaa.",
+		"selectAllTriggers": "Valitse kaikki laukaisimet",
+		"selectAll": "Valitse kaikki",
+		"columns": {
+			"agent": "Agentti",
+			"project": "Projekti",
+			"frequency": "Toistuvuus",
+			"nextRun": "Seuraava suoritus",
+			"visibility": "Näkyvyys",
+			"options": "Asetukset",
+			"usage": "Tämä kuukausi"
+		},
+		"onRequest": "Pyynnöstä",
+		"bulkDelete": {
+			"title": "Poistetaanko valitut laukaisimet?",
+			"description": "Niiden määritykset poistetaan pysyvästi. Olemassa oleva suoritushistoria ei muutu.",
+			"failed": "Poisto epäonnistui."
+		},
+		"empty": {
+			"title": "Ei vielä laukaisimia",
+			"description": "Suorita agentti aikataulun tai ulkoisen webhookin avulla."
+		},
+		"noMatch": "Mikään laukaisin ei vastaa hakua ”{search}”.",
+		"clearSearch": "Tyhjennä haku",
+		"noScopeMatch": "Mikään laukaisin ei vastaa tätä näkyvyyssuodatinta.",
+		"noActive": "Ei aktiivisia laukaisimia.",
+		"noPaused": "Ei keskeytettyjä laukaisimia."
+	},
+	"card": {
+		"options": "Laukaisimen asetukset",
+		"runOnceHint": "Tämä laukaisin keskeyttää itsensä heti, kun se laukeaa.",
+		"autoComplete": "Merkitään valmiiksi automaattisesti",
+		"autoCompleteHint": "Kunkin suorituksen keskustelu merkitään valmiiksi, kun se onnistuu.",
+		"modelUnavailableHint": "Tämän laukaisimen käyttämä malli ({model}) ei ole enää saatavilla, joten sitä ei voi suorittaa.",
+		"noModelHint": "Tässä työtilassa ei ole saatavilla yhtään mallia, joten tätä laukaisinta ei voi suorittaa."
+	},
+	"resources": {
+		"noAgentTitle": "Valitse ensin agentti",
+		"noAgentDescription": "Sen sallitut työkalut, hiekkalaatikko, taidot ja aliagentit näkyvät tässä.",
+		"loading": "Ladataan agentin resursseja…",
+		"loadError": "Tämän agentin resursseja ei voitu ladata.",
+		"search": {
+			"mcp": "Hae MCP-palvelimia ja työkaluja",
+			"skills": "Hae taitoja",
+			"subagents": "Hae aliagentteja",
+			"sandbox": "Hae hiekkalaatikoita"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Linkitetty projekti",
+		"group": "Ryhmä",
+		"project": "Projekti"
+	},
+	"nextRuns": {
+		"title": "Seuraavat suoritukset",
+		"error": "Tätä aikataulua ei voi laskea.",
+		"empty": "Valitse aikataulu nähdäksesi tulevat suoritukset."
+	},
+	"runHistory": {
+		"empty": "Ei vielä suorituksia.",
+		"running": "Käynnissä",
+		"failed": "Epäonnistui"
+	},
+	"timezone": {
+		"searchLabel": "Hae aikavyöhykkeitä",
+		"searchPlaceholder": "Hae aikavyöhykettä…",
+		"empty": "Aikavyöhykettä ei löytynyt."
+	},
+	"defaultModel": {
+		"agent": "Agentin oletus",
+		"workspace": "Työtilan oletus"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Joka päivä",
+			"weekdays": "Arkipäivät (ma–pe)",
+			"weekly": "Kerran viikossa",
+			"biweekly": "Joka toinen viikko",
+			"monthly": "Kerran kuukaudessa",
+			"custom": "Mukautettu…",
+			"raw": "Mukautettu cron"
+		},
+		"at": "klo",
+		"openTimePicker": "Avaa ajanvalitsin",
+		"on": "Päivänä",
+		"onDay": "Päivänä",
+		"repeatEvery": "Toista joka",
+		"units": {
+			"day": "{count, plural, one {päivä} other {päivä}}",
+			"week": "{count, plural, one {viikko} other {viikko}}",
+			"days": "päivä",
+			"weeks": "viikko"
+		},
+		"onDays": "Päivinä",
+		"editAsCustom": "Muokkaa mukautettuna",
+		"timezone": "Aikavyöhyke",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#.}}",
+		"daily": "Joka päivä",
+		"weekdays": "Arkipäivisin",
+		"weekly": "Joka viikko: {day}",
+		"biweekly": "Joka toinen viikko: {day}",
+		"monthly": "Kuukausittain {day, selectordinal, other {#.}} päivä",
+		"everyNDays": "{count, plural, one {Joka päivä} other {Joka #. päivä}}",
+		"weeklyOn": "Joka viikko: {days}",
+		"biweeklyOn": "Joka toinen viikko: {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} klo {time}",
+		"today": "Tänään, {time}",
+		"tomorrow": "Huomenna, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

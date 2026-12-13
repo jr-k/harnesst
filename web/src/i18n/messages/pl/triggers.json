@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "obszar roboczy",
+		"triggers": "wyzwalacze",
+		"new": "nowy"
+	},
+	"status": {
+		"active": "Aktywny",
+		"paused": "Wstrzymany"
+	},
+	"actions": {
+		"new": "Nowy wyzwalacz",
+		"runNow": "Uruchom teraz",
+		"pause": "Wstrzymaj",
+		"resume": "Wznów",
+		"duplicate": "Duplikuj"
+	},
+	"tabs": {
+		"frequency": "Częstotliwość",
+		"webhook": "Webhook",
+		"mcp": "Serwery MCP",
+		"skills": "Umiejętności",
+		"subagents": "Subagenci",
+		"sandbox": "Piaskownica"
+	},
+	"options": {
+		"pushNotifications": "Powiadomienia push",
+		"runOnce": "Uruchom jednorazowo",
+		"autoComplete": "Kończ automatycznie"
+	},
+	"deleteDialog": {
+		"title": "Usunąć ten wyzwalacz?",
+		"description": "Jego konfiguracja zostanie trwale usunięta. Istniejąca historia uruchomień pozostanie bez zmian.",
+		"confirm": "Usuń wyzwalacz"
+	},
+	"errors": {
+		"update": "Nie udało się zaktualizować wyzwalacza.",
+		"run": "Nie udało się uruchomić wyzwalacza.",
+		"delete": "Nie udało się usunąć wyzwalacza.",
+		"updateRetry": "Nie udało się zaktualizować wyzwalacza. Spróbuj ponownie.",
+		"runRetry": "Nie udało się uruchomić wyzwalacza. Spróbuj ponownie.",
+		"deleteRetry": "Nie udało się usunąć wyzwalacza. Spróbuj ponownie."
+	},
+	"selectTrigger": "Zaznacz {name}",
+	"unknownAgent": "Nieznany agent",
+	"modelUnavailable": "Model niedostępny",
+	"page": {
+		"title": "Wyzwalacze",
+		"intro": "Uruchamiaj agentów automatycznie według harmonogramu lub z zewnętrznego webhooka.",
+		"searchPlaceholder": "Szukaj wyzwalaczy…"
+	},
+	"new": {
+		"heading": "Co ma go uruchamiać?",
+		"intro": "Wybierz zdarzenie, które uruchamia agenta. Typu wyzwalacza nie można zmienić po utworzeniu.",
+		"schedule": {
+			"title": "Harmonogram",
+			"description": "Uruchamiaj agenta automatycznie według cyklicznego harmonogramu."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Udostępnij unikalny URL i uruchamiaj agenta za każdym razem, gdy otrzyma żądanie POST."
+		}
+	},
+	"editor": {
+		"create": "Utwórz wyzwalacz",
+		"saveError": "Nie udało się zapisać wyzwalacza.",
+		"discard": {
+			"title": "Odrzucić niezapisane zmiany?",
+			"description": "Zmiany w wyzwalaczu zostaną utracone i nie będzie można ich odzyskać.",
+			"confirm": "Odrzuć zmiany"
+		},
+		"name": {
+			"label": "Nazwa wyzwalacza",
+			"placeholder": "Co robi ten wyzwalacz?"
+		},
+		"project": {
+			"label": "Projekt",
+			"placeholder": "Szukaj projektów",
+			"none": "Brak projektu",
+			"inherited": "Dostęp jest dziedziczony z projektu {project}.",
+			"inheritedManage": "Dostęp jest dziedziczony z projektu {project}. Zmiana w tym miejscu udostępnia cały projekt."
+		},
+		"folder": {
+			"label": "Folder",
+			"placeholder": "Szukaj folderów",
+			"root": "Katalog główny projektu"
+		},
+		"agent": "Agent",
+		"pushNotificationsDescription": "Powiadamiaj właściciela wyzwalacza, gdy uruchomienie się zakończy, nie powiedzie lub będzie wymagać odpowiedzi.",
+		"runOnceWebhookDescription": "Wstrzymaj ten wyzwalacz po pierwszym wywołaniu webhooka, aby wykonać jednorazową akcję. Uruchomienie i historia zostaną zachowane, a wyzwalacz możesz później wznowić.",
+		"runOnceScheduleDescription": "Wstrzymaj ten wyzwalacz zaraz po jego uruchomieniu, aby ustawić jednorazowe przypomnienie. Uruchomienie i historia zostaną zachowane, a wyzwalacz możesz później wznowić.",
+		"autoCompleteDescription": "Oznaczaj rozmowę każdego uruchomienia jako zakończoną, gdy tylko się powiedzie. Nieudane uruchomienia i te oczekujące na zatwierdzenie pozostają otwarte.",
+		"instructions": {
+			"label": "Instrukcje",
+			"placeholder": "Wiadomość wysyłana do agenta przy każdym uruchomieniu…"
+		},
+		"webhook": {
+			"title": "Zostanie wygenerowany unikalny URL",
+			"description": "Każde żądanie POST rozpoczyna nową rozmowę. Adres endpointu możesz skopiować po utworzeniu wyzwalacza.",
+			"overrides": "Opcjonalne nadpisania w żądaniu POST",
+			"fallback": "Każda pominięta wartość zostanie pobrana z konfiguracji tego wyzwalacza."
+		}
+	},
+	"detail": {
+		"starting": "Uruchamianie…",
+		"copyError": "Nie udało się skopiować adresu URL webhooka.",
+		"ranOnce": "Uruchomiony raz, teraz wstrzymany",
+		"listeningOnce": "Oczekuje na jedno żądanie POST",
+		"listening": "Oczekuje na żądania POST",
+		"webhookDisabled": "Webhook wyłączony",
+		"runsOnceAt": "Uruchomi się raz: <mono>{when}</mono>",
+		"nextRunAt": "Następne uruchomienie: <mono>{when}</mono>",
+		"nextRunPending": "Następne uruchomienie oczekuje",
+		"noScheduledRuns": "Brak zaplanowanych uruchomień",
+		"modelUnavailable": "Model używany przez ten wyzwalacz ({model}) nie jest już dostępny w tym obszarze roboczym, więc wyzwalacz nie może się uruchomić. Wybierz inny model w edycji lub poproś administratora obszaru roboczego o ponowne włączenie tego modelu.",
+		"noModel": "W tym obszarze roboczym nie ma dostępnego modelu, więc ten wyzwalacz nie może się uruchomić. Poproś administratora obszaru roboczego o włączenie modelu.",
+		"agent": "Agent",
+		"settings": "Ustawienia",
+		"instructions": "Instrukcje",
+		"runHistory": "Historia uruchomień",
+		"runHistoryHint": "Ostatnie 30 dni",
+		"webhook": {
+			"addParam": "Dodaj <code>{param}</code> do linku",
+			"waitOn": "Wywołania tego linku pozostają otwarte do zakończenia uruchomienia i zwracają odpowiedź agenta. Zmienia się tylko skopiowany link, a nie wyzwalacz.",
+			"waitOff": "Wywołania tego linku zwracają odpowiedź od razu, a uruchomienie trwa w tle. Zmienia się tylko skopiowany link, a nie wyzwalacz.",
+			"appendOn": "Instrukcje wysłane w żądaniu są dodawane po instrukcjach tego wyzwalacza. Zmienia się tylko skopiowany link, a nie wyzwalacz.",
+			"appendOff": "Instrukcje wysłane w żądaniu zastępują instrukcje tego wyzwalacza. Zmienia się tylko skopiowany link, a nie wyzwalacz.",
+			"payload": "Wyślij JSON z opcjonalnymi polami <code>agent_id</code>, <code>model_id</code> i <code>instructions</code>. Pominięte pola przyjmą pokazane tu wartości domyślne."
+		}
+	},
+	"summary": {
+		"title": "Co robi ten wyzwalacz",
+		"theAgent": "agent",
+		"schedule": "{schedule}: {agent} rozpoczyna nową rozmowę i samodzielnie wykonuje te instrukcje.",
+		"cron": "Według harmonogramu {cron}: {agent} rozpoczyna nową rozmowę i samodzielnie wykonuje te instrukcje.",
+		"webhook": "Gdy ten webhook otrzyma żądanie POST, {agent} rozpoczyna nową rozmowę z tymi ustawieniami domyślnymi i przekazanymi nadpisaniami."
+	},
+	"list": {
+		"noProject": "Brak projektu",
+		"projectNotVisible": "Projekt niewidoczny",
+		"optionState": "{label}: {enabled, select, true {włączone} other {wyłączone}}",
+		"on": "Włączone",
+		"off": "Wyłączone",
+		"copyName": "{name} (kopia)",
+		"duplicated": "Zduplikowano jako „{name}” i wstrzymano.",
+		"duplicateError": "Nie udało się zduplikować wyzwalacza.",
+		"selectAllTriggers": "Zaznacz wszystkie wyzwalacze",
+		"selectAll": "Zaznacz wszystko",
+		"columns": {
+			"agent": "Agent",
+			"project": "Projekt",
+			"frequency": "Częstotliwość",
+			"nextRun": "Następne uruchomienie",
+			"visibility": "Widoczność",
+			"options": "Opcje",
+			"usage": "Ten miesiąc"
+		},
+		"onRequest": "Na żądanie",
+		"bulkDelete": {
+			"title": "Usunąć zaznaczone wyzwalacze?",
+			"description": "Ich konfiguracje zostaną trwale usunięte. Istniejąca historia uruchomień pozostanie bez zmian.",
+			"failed": "Usuwanie nie powiodło się."
+		},
+		"empty": {
+			"title": "Nie ma jeszcze wyzwalaczy",
+			"description": "Uruchamiaj agenta według harmonogramu lub z zewnętrznego webhooka."
+		},
+		"noMatch": "Żaden wyzwalacz nie pasuje do „{search}”.",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"noScopeMatch": "Żaden wyzwalacz nie pasuje do tego filtra widoczności.",
+		"noActive": "Brak aktywnych wyzwalaczy.",
+		"noPaused": "Brak wstrzymanych wyzwalaczy."
+	},
+	"card": {
+		"options": "Opcje wyzwalacza",
+		"runOnceHint": "Ten wyzwalacz wstrzymuje się zaraz po uruchomieniu.",
+		"autoComplete": "Kończy się automatycznie",
+		"autoCompleteHint": "Rozmowa każdego uruchomienia jest oznaczana jako zakończona, gdy tylko się powiedzie.",
+		"modelUnavailableHint": "Model używany przez ten wyzwalacz ({model}) nie jest już dostępny, więc wyzwalacz nie może się uruchomić.",
+		"noModelHint": "W tym obszarze roboczym nie ma dostępnego modelu, więc ten wyzwalacz nie może się uruchomić."
+	},
+	"resources": {
+		"noAgentTitle": "Najpierw wybierz agenta",
+		"noAgentDescription": "Tu pojawią się jego dozwolone narzędzia, piaskownica, umiejętności i subagenci.",
+		"loading": "Ładowanie zasobów agenta…",
+		"loadError": "Nie udało się załadować zasobów tego agenta.",
+		"search": {
+			"mcp": "Szukaj serwerów MCP i narzędzi",
+			"skills": "Szukaj umiejętności",
+			"subagents": "Szukaj subagentów",
+			"sandbox": "Szukaj piaskownic"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Powiązany projekt",
+		"group": "Grupa",
+		"project": "Projekt"
+	},
+	"nextRuns": {
+		"title": "Następne uruchomienia",
+		"error": "Nie można obliczyć tego harmonogramu.",
+		"empty": "Wybierz harmonogram, aby zobaczyć nadchodzące uruchomienia."
+	},
+	"runHistory": {
+		"empty": "Nie ma jeszcze uruchomień.",
+		"running": "W toku",
+		"failed": "Niepowodzenie"
+	},
+	"timezone": {
+		"searchLabel": "Szukaj stref czasowych",
+		"searchPlaceholder": "Szukaj strefy czasowej…",
+		"empty": "Nie znaleziono strefy czasowej."
+	},
+	"defaultModel": {
+		"agent": "Domyślny model agenta",
+		"workspace": "Domyślny model obszaru roboczego"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Codziennie",
+			"weekdays": "Dni robocze (pon.–pt.)",
+			"weekly": "Raz w tygodniu",
+			"biweekly": "Co dwa tygodnie",
+			"monthly": "Raz w miesiącu",
+			"custom": "Niestandardowy…",
+			"raw": "Własne wyrażenie cron"
+		},
+		"at": "o",
+		"openTimePicker": "Otwórz wybór godziny",
+		"on": "Dzień",
+		"onDay": "Dzień miesiąca",
+		"repeatEvery": "Powtarzaj co",
+		"units": {
+			"day": "{count, plural, one {dzień} few {dni} many {dni} other {dnia}}",
+			"week": "{count, plural, one {tydzień} few {tygodnie} many {tygodni} other {tygodnia}}",
+			"days": "dni",
+			"weeks": "tygodnie"
+		},
+		"onDays": "Dni",
+		"editAsCustom": "Edytuj jako niestandardowy",
+		"timezone": "Strefa czasowa",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#.}}",
+		"daily": "Codziennie",
+		"weekdays": "W dni robocze",
+		"weekly": "Co tydzień: {day}",
+		"biweekly": "Co dwa tygodnie: {day}",
+		"monthly": "Co miesiąc, {day, selectordinal, other {#.}} dnia",
+		"everyNDays": "{count, plural, one {Codziennie} few {Co # dni} many {Co # dni} other {Co # dnia}}",
+		"weeklyOn": "Co tydzień: {days}",
+		"biweeklyOn": "Co dwa tygodnie: {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} o {time}",
+		"today": "Dzisiaj, {time}",
+		"tomorrow": "Jutro, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

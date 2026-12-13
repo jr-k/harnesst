@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useActiveRunsStore } from "@/stores/active-runs-store";
@@ -27,9 +28,10 @@ function ThreadPill({
 }
 
 export function ThreadUnreadBadge({ className }: { className?: string }) {
+	const t = useTranslations("ui.threadBadge");
 	return (
 		<ThreadPill className={cn("bg-primary text-primary-foreground", className)}>
-			New
+			{t("new")}
 		</ThreadPill>
 	);
 }
@@ -45,6 +47,7 @@ export function ThreadAwaitingBadge({
 	lastRunStatus?: RunTerminalStatus | null;
 	className?: string;
 }) {
+	const t = useTranslations("ui.threadBadge");
 	const running = useActiveRunsStore(
 		(state) =>
 			state.confirmedThreadIds.includes(threadId) ||
@@ -54,8 +57,8 @@ export function ThreadAwaitingBadge({
 	return (
 		<ThreadPill
 			className={cn("bg-warning-bg px-1 text-[10px]", className)}
-			title="Waiting for your approval"
-			aria-label="Waiting for your approval"
+			title={t("awaitingApproval")}
+			aria-label={t("awaitingApproval")}
 		>
 			⚠️
 		</ThreadPill>

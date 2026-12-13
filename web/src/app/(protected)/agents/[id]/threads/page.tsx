@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
@@ -17,6 +18,7 @@ import {
 import { ThreadSourceBadge } from "@/components/ui/thread-source-badge";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
+import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as threadsApi from "@/lib/api/resources/threads";
@@ -34,17 +36,19 @@ function isAccessDenied(error: unknown): boolean {
 	);
 }
 
-function threadTitle(thread: AgentThread): string {
-	return thread.firstMessageContent?.trim() || "Untitled conversation";
+type T = ReturnType<typeof useTranslations<"agents.threads">>;
+
+function threadTitle(thread: AgentThread, t: T): string {
+	return thread.firstMessageContent?.trim() || t("untitled");
 }
 
-function threadAuthor(thread: AgentThread): string {
-	return thread.userName || thread.userEmail || "Unknown user";
+function threadAuthor(thread: AgentThread, t: T): string {
+	return thread.userName || thread.userEmail || t("unknownUser");
 }
 
-function formatDate(value: string): string {
+function formatDate(value: string, locale: string): string {
 	return new Date(value)
-		.toLocaleDateString("en-US", {
+		.toLocaleDateString(locale, {
 			year: "numeric",
 			month: "short",
 			day: "numeric",
@@ -52,8 +56,8 @@ function formatDate(value: string): string {
 		.toLowerCase();
 }
 
-function formatDateTime(value: string): string {
-	return new Date(value).toLocaleString("en-US", {
+function formatDateTime(value: string, locale: string): string {
+	return new Date(value).toLocaleString(locale, {
 		dateStyle: "medium",
 		timeStyle: "short",
 	});
@@ -65,6 +69,8 @@ function formatDateTime(value: string): string {
  * and only pages, so the list is read-only: opening a row is the one action.
  */
 export default function AgentThreadsPage() {
+	const t = useTranslations("agents.threads");
+	const locale = useLocale();
 	const params = useParams();
 	const router = useRouter();
 	const agentId = params.id as string;
@@ -132,7 +138,12 @@ export default function AgentThreadsPage() {
 					setForbiddenOpen(true);
 					return;
 				}
-				setLoadError(getApiErrorMessage(error, "Could not load conversations."));
+				setLoadError(
+					getApiErrorMessage(
+						error,
+						getTranslator("agents.threads")("loadError"),
+					),
+				);
 			})
 			.finally(() => {
 				if (!cancelled) setSettledRequestKey(requestKey);
@@ -156,21 +167,21 @@ export default function AgentThreadsPage() {
 	const columns: DataTableColumn<AgentThread>[] = [
 		{
 			key: "conversation",
-			header: "Conversation",
+			header: t("columns.conversation"),
 			sortable: true,
 			width: "minmax(0, 2fr)",
 			mobileWidth: "minmax(0, 1fr)",
 			cell: (thread) => (
 				<div className="min-w-0">
 					<p
-						title={threadTitle(thread)}
+						title={threadTitle(thread, t)}
 						className="line-clamp-2 break-words text-[12.5px] font-semibold text-foreground lg:line-clamp-1"
 					>
-						{threadTitle(thread)}
+						{threadTitle(thread, t)}
 					</p>
 					<div className="mt-1 flex min-w-0 items-center gap-2 lg:hidden">
 						<span className="min-w-0 truncate text-[11.5px] text-meta dark:text-panel-dim">
-							{threadAuthor(thread)}
+							{threadAuthor(thread, t)}
 						</span>
 						<ThreadSourceBadge source={thread.source} />
 					</div>
@@ -179,7 +190,7 @@ export default function AgentThreadsPage() {
 		},
 		{
 			key: "user",
-			header: "User",
+			header: t("columns.user"),
 			sortable: true,
 			width: "minmax(0, 1fr)",
 			hideBelowLg: true,
@@ -194,7 +205,7 @@ export default function AgentThreadsPage() {
 					/>
 					<div className="min-w-0">
 						<p className="truncate text-[12.5px] font-medium text-foreground">
-							{threadAuthor(thread)}
+							{threadAuthor(thread, t)}
 						</p>
 						{thread.userName && thread.userEmail && (
 							<p className="truncate text-[11px] text-meta dark:text-panel-dim">
@@ -207,7 +218,7 @@ export default function AgentThreadsPage() {
 		},
 		{
 			key: "source",
-			header: "Source",
+			header: t("columns.source"),
 			sortable: true,
 			width: "100px",
 			hideBelowLg: true,
@@ -215,7 +226,7 @@ export default function AgentThreadsPage() {
 		},
 		{
 			key: "created",
-			header: "Created",
+			header: t("columns.created"),
 			sortable: true,
 			width: "110px",
 			mobileWidth: "auto",
@@ -223,10 +234,10 @@ export default function AgentThreadsPage() {
 			cell: (thread) => (
 				<time
 					dateTime={thread.createdAt}
-					title={formatDateTime(thread.createdAt)}
+					title={formatDateTime(thread.createdAt, locale)}
 					className="whitespace-nowrap font-mono text-[11px] text-meta dark:text-panel-dim"
 				>
-					{formatDate(thread.createdAt)}
+					{formatDate(thread.createdAt, locale)}
 				</time>
 			),
 		},
@@ -236,16 +247,19 @@ export default function AgentThreadsPage() {
 		<WorkspacePage
 			slug="threads"
 			parents={[
-				{ label: "agents", href: "/agents" },
-				{ label: agent?.name ?? "agent", href: `/agents/${agentId}` },
+				{ label: t("breadcrumbAgents"), href: "/agents" },
+				{
+					label: agent?.name ?? t("breadcrumbAgent"),
+					href: `/agents/${agentId}`,
+				},
 			]}
-			title="Thread history"
-			intro="Every conversation with this agent across the workspace, newest first."
+			title={t("title")}
+			intro={t("intro")}
 			headerRight={
 				agent && (
 					<Link
 						href={`/agents/${agentId}`}
-						aria-label={`Back to ${agent.name}`}
+						aria-label={t("backTo", { name: agent.name })}
 						className="flex min-h-10 min-w-0 max-w-full items-center gap-2.5 rounded-[9px] border border-border bg-card px-3 py-1.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/35 dark:border-white/10 dark:bg-white/[0.03]"
 					>
 						<AgentAvatar
@@ -269,8 +283,8 @@ export default function AgentThreadsPage() {
 					setForbiddenOpen(open);
 					if (!open) router.push(`/agents/${agentId}`);
 				}}
-				title="Insufficient privileges"
-				message="You don't have permission to view this agent's threads."
+				title={t("forbidden.title")}
+				message={t("forbidden.message")}
 			/>
 
 			{loadError ? (
@@ -287,7 +301,7 @@ export default function AgentThreadsPage() {
 						className="flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[7px] px-2.5 font-semibold transition-colors hover:bg-destructive/10"
 					>
 						<RotateCcw className="size-3.5" />
-						Retry
+						{t("retry")}
 					</button>
 				</div>
 			) : (
@@ -298,14 +312,14 @@ export default function AgentThreadsPage() {
 					isLoading={isLoading}
 					sort={sort}
 					onSortChange={changeSort}
-					emptyMessage="No conversations with this agent yet."
+					emptyMessage={t("empty")}
 					getRowHref={(thread) => `/agents/${agentId}/chat/${thread.id}`}
 					pagination={{
 						total,
 						limit: PAGE_SIZE,
 						offset,
 						onOffsetChange: changePage,
-						itemLabel: total === 1 ? "thread" : "threads",
+						itemLabel: t("itemLabel", { count: total }),
 					}}
 				/>
 			)}

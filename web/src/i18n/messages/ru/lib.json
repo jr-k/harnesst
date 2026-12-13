@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Не удалось нарисовать значок агента."
+	},
+	"apiErrors": {
+		"network": "Ошибка сети",
+		"requestFailed": "Запрос завершился ошибкой с кодом {status}"
+	},
+	"artifacts": {
+		"attachFailed": "Не удалось прикрепить {filename}.",
+		"attachFailedWithDetail": "Не удалось прикрепить {filename}: {detail}",
+		"gone": "Этот файл больше недоступен.",
+		"imageFailed": "Не удалось загрузить это изображение.",
+		"imageForbidden": "У вас нет доступа к этому изображению.",
+		"listFailed": "Не удалось загрузить файлы диалога.",
+		"saveFailed": "Не удалось сохранить изменения.",
+		"unavailable": "Этот файл сейчас недоступен. Повторите попытку чуть позже."
+	},
+	"attachments": {
+		"textTooLarge": "«{filename}» слишком велик для отправки в виде текста: прикреплённые текстовые файлы могут содержать не более {max, number} символов в одном сообщении. Для файлов большего размера нужен агент с песочницей.",
+		"tooManyFiles": "Сообщение может содержать не более {max, plural, one {# файла} few {# файлов} many {# файлов} other {# файла}}."
+	},
+	"lastRun": {
+		"failed": "Последний запуск завершился ошибкой.",
+		"timeout": "Последний запуск превысил лимит времени."
+	},
+	"projectDnd": {
+		"conversation": "Диалог"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Модель этого диалога больше недоступна в этом рабочем пространстве.",
+		"sandboxUnavailable": "Песочница этого агента сейчас недоступна.",
+		"staleInterrupt": "Это подтверждение уже обработано в другом месте."
+	},
+	"reasoningEffort": {
+		"high": "Высокий",
+		"low": "Низкий",
+		"max": "Максимальный",
+		"medium": "Средний",
+		"minimal": "Минимальный",
+		"none": "Выкл.",
+		"xhigh": "Очень высокий"
+	},
+	"roles": {
+		"admin": "Администратор",
+		"editor": "Редактор",
+		"member": "Участник",
+		"owner": "Владелец"
+	},
+	"runErrors": {
+		"accessDenied": "Эта модель недоступна",
+		"apiKeyRejected": "Поставщик модели отклонил ключ API",
+		"contextWindowExceeded": "Этот диалог слишком длинный для модели",
+		"notFound": "Эта модель больше недоступна",
+		"overloaded": "Поставщик модели перегружен",
+		"providerError": "Поставщик модели не смог ответить",
+		"rateLimited": "Поставщик модели ограничивает частоту запросов",
+		"unknown": "Произошла ошибка.",
+		"unreachable": "Не удалось связаться с поставщиком модели"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Этот общий файл недоступен.",
+		"unavailable": "Этот общий диалог недоступен."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Не удалось загрузить результат инструмента ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Диалог без названия"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} ч {minutes} мин",
+			"minutes": "{minutes} мин {seconds} с",
+			"seconds": "{seconds} с"
+		},
+		"imageFilename": "Изображение.{extension}",
+		"refusal": "Модель отказалась отвечать на этот запрос.",
+		"toolExecutionFailed": "Не удалось выполнить инструмент"
+	}
+}

@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import type { ServiceCredentialProvider } from "@/types/mcp-servers";
 
 export type ServiceIdentityProvider = Exclude<
@@ -43,41 +44,41 @@ export const EMPTY_SERVICE_CREDENTIAL_FIELDS: ServiceCredentialFields = {
 	azureClientId: "",
 };
 
-export const SERVICE_IDENTITY_PROVIDERS: {
-	value: ServiceIdentityProvider;
-	label: string;
-	description: string;
-}[] = [
+export const SERVICE_IDENTITY_PROVIDERS = [
 	{
 		value: "google_service_account",
-		label: "Google Service Account",
-		description:
-			"Signed Google credentials with automatically refreshed tokens.",
+		labelKey: "googleServiceAccount",
+		descriptionKey: "googleServiceAccountDescription",
 	},
 	{
 		value: "oauth_client_credentials",
-		label: "OAuth 2.0 Client Credentials",
-		description: "Standard machine-to-machine OAuth token exchange.",
+		labelKey: "oauthClientCredentials",
+		descriptionKey: "oauthClientCredentialsDescription",
 	},
 	{
 		value: "github_app",
-		label: "GitHub App",
-		description:
-			"Short-lived installation tokens minted from an App private key.",
+		labelKey: "githubApp",
+		descriptionKey: "githubAppDescription",
 	},
 	{
 		value: "aws_iam",
-		label: "AWS IAM",
-		description:
-			"AWS Signature Version 4 with explicit or ambient credentials.",
+		labelKey: "awsIam",
+		descriptionKey: "awsIamDescription",
 	},
 	{
 		value: "azure_managed_identity",
-		label: "Azure Managed Identity",
-		description:
-			"Tokens issued to the Azure identity attached to this deployment.",
+		labelKey: "azureManagedIdentity",
+		descriptionKey: "azureManagedIdentityDescription",
 	},
-];
+] as const satisfies readonly {
+	value: ServiceIdentityProvider;
+	labelKey: string;
+	descriptionKey: string;
+}[];
+
+export type ServiceProviderLabelKey =
+	| (typeof SERVICE_IDENTITY_PROVIDERS)[number]["labelKey"]
+	| "customHttp";
 
 const KNOWN_SERVICE_PROVIDERS_BY_URL: Record<
 	string,
@@ -95,12 +96,12 @@ export function knownServiceProvidersForUrl(
 	return KNOWN_SERVICE_PROVIDERS_BY_URL[url];
 }
 
-export function providerLabel(provider: ServiceCredentialProvider): string {
-	if (provider === "custom_http_headers") return "Custom HTTP";
-	return (
-		SERVICE_IDENTITY_PROVIDERS.find((entry) => entry.value === provider)
-			?.label ?? provider
-	);
+export function providerLabelKey(
+	provider: ServiceCredentialProvider,
+): ServiceProviderLabelKey | undefined {
+	if (provider === "custom_http_headers") return "customHttp";
+	return SERVICE_IDENTITY_PROVIDERS.find((entry) => entry.value === provider)
+		?.labelKey;
 }
 
 export function buildProviderCredentialsJson(
@@ -180,38 +181,39 @@ export function validateProviderCredentials(
 	fields: ServiceCredentialFields,
 	googleCredentialsJson: string | undefined,
 ): string | undefined {
+	const t = getTranslator("mcpServers.validation");
 	switch (provider) {
 		case "google_service_account":
 			return googleCredentialsJson?.trim()
 				? undefined
-				: "A Google service account JSON file is required.";
+				: t("googleFileRequired");
 		case "oauth_client_credentials":
-			if (!fields.tokenUrl.trim()) return "Token URL is required.";
-			if (!fields.clientId.trim()) return "Client ID is required.";
-			if (!fields.clientSecret) return "Client secret is required.";
+			if (!fields.tokenUrl.trim()) return t("tokenUrlRequired");
+			if (!fields.clientId.trim()) return t("clientIdRequired");
+			if (!fields.clientSecret) return t("clientSecretRequired");
 			return undefined;
 		case "github_app":
-			if (!fields.githubAppId.trim()) return "GitHub App ID is required.";
+			if (!fields.githubAppId.trim()) return t("githubAppIdRequired");
 			if (!fields.githubInstallationId.trim()) {
-				return "GitHub installation ID is required.";
+				return t("githubInstallationIdRequired");
 			}
 			if (!fields.githubPrivateKey) {
-				return "GitHub App private key is required.";
+				return t("githubPrivateKeyRequired");
 			}
 			return undefined;
 		case "aws_iam":
-			if (!fields.awsRegion.trim()) return "AWS region is required.";
-			if (!fields.awsService.trim()) return "AWS service is required.";
+			if (!fields.awsRegion.trim()) return t("awsRegionRequired");
+			if (!fields.awsService.trim()) return t("awsServiceRequired");
 			if (
 				Boolean(fields.awsAccessKeyId.trim()) !==
 				Boolean(fields.awsSecretAccessKey)
 			) {
-				return "AWS access key ID and secret access key must be provided together.";
+				return t("awsKeysTogether");
 			}
 			return undefined;
 		case "azure_managed_identity":
 			return fields.azureResource.trim()
 				? undefined
-				: "Azure resource App ID URI is required.";
+				: t("azureResourceRequired");
 	}
 }

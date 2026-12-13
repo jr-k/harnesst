@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Järjestelmänvalvoja} editor {Muokkaaja} member {Jäsen} other {{role}}}",
+		"owner": "Omistaja"
+	},
+	"roleFilters": {
+		"all": "Kaikki",
+		"admin": "Järjestelmänvalvojat",
+		"editor": "Muokkaajat",
+		"member": "Jäsenet"
+	},
+	"deleteTeam": {
+		"title": "Poistetaanko ”{name}”?",
+		"descriptionWithMembers": "{count, plural, one {# jäsen poistetaan tiimistä} other {# jäsentä poistetaan tiimistä}}, ja tiimin agenttilinkit poistetaan.",
+		"description": "Tiimin agenttilinkit poistetaan. Tätä toimintoa ei voi kumota.",
+		"confirm": "Poista tiimi"
+	},
+	"removeUser": {
+		"title": "Poistetaanko {name}?",
+		"titleFallback": "Poistetaanko tämä käyttäjä?",
+		"description": "Käyttäjä menettää pääsyn tähän työtilaan ja sen jaettuihin resursseihin.",
+		"confirm": "Poista käyttäjä",
+		"ariaLabel": "Poista {name}"
+	},
+	"disconnectMcp": {
+		"title": "Katkaistaanko käyttäjän {name} MCP-tilien yhteys?",
+		"titleFallback": "Katkaistaanko tämän käyttäjän MCP-tilien yhteys?",
+		"description": "Käyttäjän henkilökohtaiset tilit kaikilla tämän työtilan MCP-palvelimilla katkaistaan, ja hänen on yhdistettävä ne uudelleen ennen käyttöä. Jaetut tunnistetiedot ja muut käyttäjät eivät muutu.",
+		"confirm": "Katkaise tilien yhteys",
+		"menuItem": "Katkaise MCP-tilien yhteys",
+		"summaryTitle": "Käyttäjän {name} MCP-tilit",
+		"summaryTitleFallback": "Käyttäjän MCP-tilit"
+	},
+	"supervise": {
+		"title": "Valvotaanko käyttäjänä {name}?",
+		"titleFallback": "Valvotaanko tänä käyttäjänä?",
+		"description": "Toimit tämän käyttäjän oikeuksilla työtilassa {workspace}. Oranssi palkki pysyy näkyvissä, kunnes lopetat valvonnan.",
+		"confirm": "Aloita valvonta",
+		"inWorkspace": "Valvo työtilassa {workspace}",
+		"asUser": "Valvo käyttäjänä"
+	},
+	"noAccess": "Ei pääsyä",
+	"permissions": {
+		"allowCreateWorkspaces": "Salli käyttäjän {name} luoda työtiloja",
+		"allowDeleteConversations": "Salli käyttäjän {name} poistaa keskusteluja",
+		"allowed": "Sallittu"
+	},
+	"userFallback": "käyttäjä",
+	"userFallbackTitle": "Käyttäjä",
+	"teams": {
+		"noTeam": "Ei tiimiä",
+		"newTeam": "Uusi tiimi",
+		"empty": "Ei vielä tiimejä. Luo tiimi jäsenten ryhmittelyä varten.",
+		"noMatch": "Mikään tiimi ei vastaa hakua.",
+		"changeColorOf": "Muuta kohteen {name} väriä",
+		"changeColor": "Muuta väriä",
+		"viewMembers": "Näytä jäsenet",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {jäsen} other {jäsentä}}",
+		"agents": "Agentit",
+		"deleteNamed": "Poista {name}",
+		"editNameAndColor": "Muokkaa nimeä ja väriä"
+	},
+	"lastPrompt": {
+		"justNow": "Juuri nyt",
+		"never": "Ei koskaan",
+		"running": "Kehote on käynnissä"
+	},
+	"actionsFor": "Toiminnot: {name}",
+	"unnamed": "Nimetön",
+	"you": "Sinä",
+	"columns": {
+		"email": "Sähköposti",
+		"lastPrompt": "Viimeisin kehote",
+		"thisMonth": "Tämä kuukausi",
+		"workspaces": "Työtilat",
+		"role": "Rooli",
+		"createWorkspaces": "Työtilojen luonti",
+		"deleteConversations": "Keskustelujen poisto",
+		"team": "Tiimi"
+	},
+	"viewWorkspaces": "Näytä käyttäjän {name} työtilat",
+	"page": {
+		"title": "Käyttäjät",
+		"introOwner": "Valvo käyttäjiä koko instanssissa ja tarkista heidän pääsynsä työtiloihin.",
+		"intro": "Hallitse, ketkä kuuluvat työtilaasi ja mitä he voivat tehdä.",
+		"searchTeams": "Hae tiimejä…",
+		"searchUsers": "Hae käyttäjiä…",
+		"inviteUser": "Kutsu käyttäjä"
+	},
+	"workspacesDialog": {
+		"title": "Käyttäjän {name} työtilat",
+		"count": "{count, plural, one {# työtila} other {# työtilaa}}"
+	},
+	"forbidden": {
+		"title": "Riittämättömät oikeudet",
+		"message": "Sinulla ei ole lupaa suorittaa tätä toimintoa."
+	},
+	"tabs": {
+		"users": "Käyttäjät",
+		"teams": "Tiimit"
+	},
+	"teamFilter": {
+		"active": "Tiimisuodatin: {name}",
+		"label": "Suodata tiimin mukaan",
+		"all": "Kaikki tiimit",
+		"clear": "Poista suodatin {name}",
+		"clearFallback": "Poista tiimisuodatin"
+	},
+	"empty": {
+		"filtered": "Mikään käyttäjä ei vastaa suodattimia.",
+		"instance": "Tässä instanssissa ei ole käyttäjiä.",
+		"workspace": "Tässä työtilassa ei ole jäseniä."
+	},
+	"itemLabel": "{count, plural, one {käyttäjä} other {käyttäjää}}",
+	"invites": {
+		"title": "Odottavat kutsut",
+		"invitedBy": "Kutsuttu {time}, kutsuja {name}",
+		"roleInvite": "{role, select, admin {Järjestelmänvalvojan kutsu} editor {Muokkaajan kutsu} member {Jäsenen kutsu} other {Kutsu roolissa {role}}}",
+		"copied": "Kopioitu!",
+		"copyLink": "Kopioi linkki",
+		"revoke": "Peruuta"
+	},
+	"teamDialog": {
+		"editTitle": "Muokkaa tiimiä",
+		"newTitle": "Uusi tiimi",
+		"description": "Ryhmittele jäsenet, jotta he jakavat samat agentit",
+		"namePlaceholder": "esim. Markkinointi",
+		"color": "Väri",
+		"colorOption": "Väri {color}",
+		"customColor": "Mukautettu väri",
+		"customTeamColor": "Mukautettu tiimin väri",
+		"hexColor": "Heksaväri",
+		"create": "Luo tiimi"
+	},
+	"inviteDialog": {
+		"title": "Kutsu jäsen",
+		"description": "Kutsu joku työtilaan ja määritä halutessasi tiimi.",
+		"shareLink": "Jaa tämä linkki osoitteeseen <strong>{email}</strong> kutsuaksesi hänet työtilaan.",
+		"inviteLink": "Kutsulinkki",
+		"copied": "Kopioitu!",
+		"email": "Sähköposti",
+		"emailPlaceholder": "kollega@esimerkki.fi",
+		"workspace": "Työtila",
+		"role": "Rooli",
+		"team": "Tiimi <optional>(Valinnainen)</optional>",
+		"noTeam": "Ei tiimiä",
+		"create": "Luo kutsu"
+	},
+	"teamAgents": {
+		"title": "Tiimin {team} agentit",
+		"titleFallback": "Tämän tiimin agentit",
+		"description": "Tämän tiimin jäsenet voivat käyttää valitsemiasi agentteja.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agentti} other {# agenttia}} lisätty, {removed} poistettu.",
+		"toastAdded": "{count, plural, one {# agentti} other {# agenttia}} lisätty tiimiin {team}.",
+		"toastRemoved": "{count, plural, one {# agentti} other {# agenttia}} poistettu tiimistä {team}.",
+		"narrowed": "{count, plural, one {{names} näkyy nyt koko työtilalle. Lisäämisen jälkeen vain tiimin {team} jäsenet näkevät sen.} other {{names} näkyvät nyt koko työtilalle. Lisäämisen jälkeen vain tiimin {team} jäsenet näkevät ne.}}",
+		"orphaned": "{count, plural, one {Kohteella {names} ei ole muuta tiimiä. Kenen pitäisi nähdä se jatkossa?} other {Kohteilla {names} ei ole muuta tiimiä. Kenen pitäisi nähdä ne jatkossa?}}",
+		"fallbacks": {
+			"personal": "Henkilökohtainen",
+			"personalHint": "Vain omistaja",
+			"workspace": "Työtila",
+			"workspaceHint": "Kaikki jäsenet"
+		}
+	}
+}

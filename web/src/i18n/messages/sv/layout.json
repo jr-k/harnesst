@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Konversationer",
+		"agents": "Agenter",
+		"triggers": "Utlösare",
+		"mcpServers": "MCP-servrar",
+		"skills": "Färdigheter",
+		"usage": "Användning",
+		"users": "Användare"
+	},
+	"pageTitles": {
+		"newAgent": "Ny agent",
+		"agentThreads": "Agentens konversationer",
+		"agent": "Agent",
+		"agents": "Agenter",
+		"newTrigger": "Ny utlösare",
+		"triggers": "Utlösare",
+		"addMcpServer": "Lägg till MCP-server",
+		"mcpServers": "MCP-servrar",
+		"skills": "Färdigheter",
+		"usage": "Användning",
+		"users": "Användare",
+		"projects": "Projekt",
+		"notifications": "Aviseringar",
+		"settings": "Inställningar"
+	},
+	"account": {
+		"home": "Hem",
+		"user": "Användare",
+		"profile": "Profil",
+		"about": "Om",
+		"logOut": "Logga ut",
+		"workspace": "Arbetsyta"
+	},
+	"theme": {
+		"label": "Tema",
+		"light": "Ljust",
+		"system": "System",
+		"dark": "Mörkt"
+	},
+	"rail": {
+		"main": "Huvudmeny",
+		"conversations": "Konversationer",
+		"hideConversations": "Dölj konversationer",
+		"noAgentTitle": "Ingen agent att chatta med än",
+		"noAgentCreate": "Skapa en agent för att starta en konversation.",
+		"noAgentAsk": "Be en redaktör i arbetsytan att skapa en agent.",
+		"createAgent": "Skapa agent"
+	},
+	"titleBar": {
+		"forward": "Framåt",
+		"hideConversations": "Dölj konversationer",
+		"showConversations": "Visa konversationer"
+	},
+	"supervision": {
+		"fallbackIdentity": "den här användaren",
+		"message": "Övervakar {identity}<muted> med den här användarens behörigheter</muted>",
+		"exitError": "Övervakningen kunde inte avslutas.",
+		"exiting": "Avslutar…",
+		"exit": "Avsluta övervakning"
+	},
+	"subpage": {
+		"unsaved": "Osparat",
+		"readOnly": "Skrivskyddad"
+	},
+	"workspacePage": {
+		"workspaceFallback": "arbetsyta"
+	},
+	"noWorkspace": {
+		"openError": "Arbetsytan kunde inte öppnas. Försök igen.",
+		"chooseTitle": "Välj en arbetsyta",
+		"createTitle": "Skapa en arbetsyta",
+		"chooseDescription": "Välj den arbetsyta du vill öppna.",
+		"createDescription": "Du är inte medlem i någon arbetsyta än. Skapa en för att börja lägga till agenter, personer och integrationer.",
+		"signOut": "Logga ut",
+		"createWorkspace": "Skapa arbetsyta"
+	},
+	"thread": {
+		"untitled": "Namnlös konversation",
+		"updateError": "Konversationen kunde inte uppdateras.",
+		"markRead": "Markera som läst",
+		"markUnread": "Markera som oläst",
+		"markComplete": "Markera som slutförd",
+		"reopen": "Öppna igen",
+		"move": "Flytta konversation",
+		"delete": "Ta bort konversation",
+		"running": "Körs",
+		"completed": "Slutförd",
+		"open": "Öppen"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Kostnad inte tillgänglig",
+			"unavailableDescription": "Tokenanvändning eller katalogpriser sparades inte för de här anropen. Nya kompatibla modellanrop inkluderar användningen automatiskt.",
+			"input": "Indata",
+			"cachedInput": "Cachelagrad indata",
+			"cacheWrite": "Cacheskrivning",
+			"output": "Utdata",
+			"tokens": "Tokens",
+			"cost": "Kostnad",
+			"total": "Totalt",
+			"partial": "{unpriced} av {total, plural, one {# anrop} other {# anrop}} saknar pris eller användning. Den här delsumman omfattar endast anrop med pris.",
+			"unavailableLabel": "Inte tillgänglig",
+			"noCalls": "Inga modellanrop registrerade än.",
+			"estimated": "Uppskattat utifrån API-priser. Din {name}-prenumeration täcker de här anropen."
+		},
+		"quota": {
+			"unavailableTitle": "Kvot inte tillgänglig",
+			"unavailableDescription": "{name} rapporterade inte användningen av din prenumeration. Försök igen om en stund.",
+			"plan": "{plan}-plan",
+			"subscription": "Prenumeration",
+			"noLimit": "Ingen användningsgräns rapporterad för den här planen.",
+			"limitReached": "Användningsgränsen är nådd. {name} avvisar nya förfrågningar tills gränsen återställs.",
+			"resetsNow": "Återställs nu",
+			"resetsInMinutes": "Återställs om {minutes} min",
+			"resetsInHours": "Återställs om {hours} h {minutes} min",
+			"resetsAt": "Återställs {date}"
+		},
+		"usage": {
+			"viewLabel": "Användningsvy",
+			"cost": "Kostnad",
+			"quota": "Kvot",
+			"modelAria": "Modell {name}",
+			"quotaAria": "{window} {percent} använt",
+			"costAria": "kostnad {cost}",
+			"modelHint": "Modell som används i den här konversationen",
+			"mobileTitleWithQuota": "Modell, kostnad och kvot",
+			"mobileTitle": "Modell och kostnad"
+		},
+		"project": {
+			"ariaLabel": "Projekt {label}",
+			"openPage": "Öppna projektsidan",
+			"openContext": "Öppna kontext",
+			"openInstructions": "Öppna instruktioner",
+			"openAria": "Öppna projektet {label}",
+			"open": "Öppna projekt"
+		},
+		"actions": {
+			"move": "Flytta",
+			"moveToAnother": "Flytta till ett annat projekt",
+			"moveToProject": "Flytta till projekt",
+			"moveHintAnother": "Placera den här konversationen i ett annat projekt",
+			"moveHint": "Placera den här konversationen i ett projekt",
+			"renameHint": "Ge den här konversationen en ny titel",
+			"renameAria": "Byt namn på konversation",
+			"deleteHint": "Ta bort den här konversationen och dess historik"
+		},
+		"mobile": {
+			"title": "Titel",
+			"project": "Projekt",
+			"noProject": "Inget projekt",
+			"move": "Flytta",
+			"openOptions": "Öppna konversationsalternativ",
+			"optionsTitle": "Konversationsalternativ",
+			"optionsDescription": "Hantera den här konversationen och dess delningsinställningar.",
+			"notifications": "Aviseringar"
+		},
+		"memory": {
+			"enabledAria": "Minnen aktiverade för den här konversationen",
+			"disabledAria": "Minnen inaktiverade för den här konversationen",
+			"on": "Minnen på",
+			"off": "Minnen av",
+			"onHint": "Agenten kan hämta och spara minnen i den här konversationen",
+			"offHint": "Agenten varken hämtar eller sparar minnen här",
+			"settings": "Minnesinställningar",
+			"settingsHint": "Granska och hantera vad agenten kommer ihåg",
+			"settingsAria": "Öppna minnesinställningar"
+		},
+		"notifications": {
+			"off": "Aviseringar är avstängda för den här konversationen",
+			"blocked": "Aviseringar är på för den här konversationen, men webbläsaren blockerar dem",
+			"browserOff": "Aviseringar är på för den här konversationen, men inte i den här webbläsaren",
+			"notConfigured": "Aviseringar är på för den här konversationen, men push är inte konfigurerat på den här servern",
+			"on": "Aviseringar är på för den här konversationen",
+			"switchAria": "Aviseringar för den här konversationen",
+			"toggleOn": "Aviseringar på",
+			"toggleOff": "Aviseringar av",
+			"settings": "Aviseringsinställningar",
+			"settingsHint": "Standard för nya konversationer"
+		},
+		"agentHint": "Öppna agentens inställningar",
+		"noAccess": "Ingen åtkomst",
+		"startedByTrigger": "{agent} / Startad av en utlösare"
+	},
+	"tabs": {
+		"closeCompleted": "Stäng slutförda flikar",
+		"closeAll": "Stäng alla flikar",
+		"closeTab": "Stäng flik",
+		"closeOthers": "Stäng andra flikar",
+		"closeLeft": "Stäng flikar till vänster",
+		"closeRight": "Stäng flikar till höger",
+		"unread": "Oläst",
+		"sheetTitle": "Öppna flikar",
+		"conversationCount": "{count, plural, one {# konversation} other {# konversationer}}",
+		"closeCompletedShort": "Stäng slutförda",
+		"closeCompletedCount": "Stäng slutförda ({count})",
+		"closeOthersShort": "Stäng andra",
+		"closeAllShort": "Stäng alla",
+		"closeNamed": "Stäng {title}",
+		"showAll": "{count, plural, one {Visa # öppen flik} other {Visa alla # öppna flikar}}",
+		"openConversations": "Öppna konversationer",
+		"newConversation": "Ny konversation",
+		"options": "Flikalternativ"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Konversationsfilter",
+			"sourceName": "Filter för konversationens källa",
+			"projectName": "Filter för konversationens projekt",
+			"completion": {
+				"mixed": {
+					"label": "Blandat",
+					"description": "Visar öppna och slutförda konversationer"
+				},
+				"uncompleted": {
+					"label": "Ej slutförda",
+					"description": "Visar endast öppna konversationer"
+				},
+				"completed": {
+					"label": "Slutförda",
+					"description": "Visar endast slutförda konversationer"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Alla konversationer",
+					"description": "Visar konversationer och utlösarkörningar"
+				},
+				"conversations": {
+					"label": "Konversationer",
+					"description": "Visar endast konversationer"
+				},
+				"triggers": {
+					"label": "Utlösarkörningar",
+					"description": "Visar endast utlösarkörningar"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Alla konversationer",
+					"description": "Visar konversationer med och utan projekt"
+				},
+				"inProject": {
+					"label": "I ett projekt",
+					"description": "Visar endast konversationer som hör till ett projekt"
+				},
+				"noProject": {
+					"label": "Inget projekt",
+					"description": "Visar endast konversationer utan projekt"
+				}
+			}
+		},
+		"now": "nu",
+		"today": "I dag",
+		"yesterday": "I går",
+		"lastWeek": "Senaste 7 dagarna",
+		"earlier": "Tidigare",
+		"showMore": "Visa fler",
+		"showMoreCount": "Visa {count} till",
+		"searchAria": "Sök konversationer",
+		"clearSearch": "Rensa sökning",
+		"newConversation": "Ny konversation",
+		"bulkOptions": "Massåtgärder",
+		"bulkOptionsAria": "Massåtgärder för {count, plural, one {# vald konversation} other {# valda konversationer}}",
+		"deleteSelected": "Ta bort {count, plural, one {# vald konversation} other {# valda konversationer}}",
+		"viewLabel": "Sidofältets vy",
+		"threads": "Konversationer",
+		"projects": "Projekt",
+		"unreadCount": "{count} olästa",
+		"recentThreads": "Senaste konversationer",
+		"viewAll": "Visa alla konversationer",
+		"archivedAgent": "Arkiverad agent",
+		"lastRunFailed": "Senaste körningen misslyckades",
+		"slackThread": "Konversation startad i Slack",
+		"conversationCompleted": "Konversationen är slutförd",
+		"conversationOpen": "Konversationen är öppen",
+		"select": "Välj {title}",
+		"startedByTrigger": "Startad av en utlösare",
+		"moreOptions": "Fler alternativ",
+		"noMatch": "Ingen konversation matchar sökningen.",
+		"bulkDelete": {
+			"title": "Vill du ta bort de valda konversationerna?",
+			"description": "Deras meddelanden och körningshistorik tas bort permanent. Det går inte att ångra.",
+			"agentNote": "Agent: {name}",
+			"failed": "Borttagningen misslyckades."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Personlig synlighet",
+			"workspace": "Synlighet i arbetsytan",
+			"teams": "Synlighet för team",
+			"teamsNamed": "Synlighet för team: {teams}"
+		},
+		"deleteProject": {
+			"title": "Vill du ta bort {name}?",
+			"description": "Konversationer och utlösare kopplas från det här projektet. Det går inte att ångra.",
+			"confirm": "Ta bort projekt",
+			"error": "Projektet kunde inte tas bort."
+		},
+		"deleteFolder": {
+			"title": "Vill du ta bort {name}?",
+			"description": "Mappens konversationer, utlösare och undermappar flyttas upp en nivå.",
+			"confirm": "Ta bort mapp",
+			"error": "Mappen kunde inte tas bort."
+		},
+		"deleteThread": {
+			"title": "Vill du ta bort den här konversationen?",
+			"description": "Meddelanden och körningshistorik tas bort permanent. Det går inte att ångra.",
+			"error": "Konversationen kunde inte tas bort."
+		},
+		"empty": "Inga projekt än",
+		"createProject": "Skapa projekt",
+		"newProject": "Nytt projekt",
+		"collapse": "Fäll ihop {name}",
+		"expand": "Fäll ut {name}",
+		"moreOptions": "Fler alternativ för {name}",
+		"newConversation": "Ny konversation",
+		"newFolder": "Ny mapp",
+		"editProject": "Redigera projekt",
+		"renameOrMove": "Byt namn eller flytta",
+		"changeColor": "Ändra färg",
+		"folderColorError": "Mappens färg kunde inte sparas.",
+		"moveTrigger": "Flytta utlösare"
+	},
+	"completion": {
+		"reopenAria": "Öppna konversationen igen",
+		"completeAria": "Markera konversationen som slutförd",
+		"completeTitle": "Markera som slutförd"
+	},
+	"placement": {
+		"project": "Projekt",
+		"folder": "Mapp",
+		"noProject": "Inget projekt",
+		"projectRoot": "Projektets rot",
+		"searchProjects": "Sök projekt",
+		"searchFolders": "Sök mappar",
+		"move": "Flytta",
+		"moving": "Flyttar…",
+		"trigger": {
+			"title": "Flytta utlösare",
+			"description": "Välj ett projekt och en mapp för {name}.",
+			"descriptionFallback": "Välj ett projekt och en mapp för den här utlösaren.",
+			"error": "Utlösaren kunde inte flyttas."
+		},
+		"thread": {
+			"title": "Flytta konversation",
+			"titleBulk": "Flytta {count, plural, one {# konversation} other {# konversationer}}",
+			"description": "Välj ett projekt och en mapp för {title}.",
+			"descriptionFallback": "Välj ett projekt och en mapp för den här konversationen.",
+			"descriptionBulk": "Välj ett projekt och en mapp för de valda konversationerna.",
+			"error": "Konversationen kunde inte flyttas.",
+			"partialError": "{failed} av {total, plural, one {# konversation} other {# konversationer}} kunde inte flyttas."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Redigera mapp",
+		"createTitle": "Skapa mapp",
+		"description": "Välj ett namn, en färg och var mappen hör hemma.",
+		"color": "Färg",
+		"defaultColor": "Standardfärg",
+		"customColor": "Anpassad mappfärg",
+		"parent": "Överordnad mapp",
+		"saveError": "Mappen kunde inte sparas.",
+		"create": "Skapa mapp"
+	},
+	"projectDialog": {
+		"editTitle": "Redigera projekt",
+		"createTitle": "Skapa projekt",
+		"description": "Samla konversationer, utlösare och mappar på ett gemensamt ställe.",
+		"nameAndIcon": "Namn och ikon",
+		"chooseEmoji": "Välj projektets emoji",
+		"namePlaceholder": "Projektnamn",
+		"clearEmoji": "Rensa projektets emoji",
+		"useFolderIcon": "Använd mappikon",
+		"descriptionPlaceholder": "Beskriv projektet, dess syfte och mål.",
+		"saveError": "Projektet kunde inte sparas.",
+		"create": "Skapa projekt"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Arbetsytan kunde inte bytas. Försök igen.",
+		"ariaLabel": "Arbetsyta: {name}",
+		"loading": "Läser in",
+		"unavailable": "Arbetsytan är inte tillgänglig",
+		"searchPlaceholder": "Sök arbetsytor…",
+		"searchAria": "Sök arbetsytor",
+		"retry": "Försök läsa in arbetsytor igen",
+		"add": "Lägg till arbetsyta",
+		"edit": "Redigera {name}",
+		"empty": "Ingen arbetsyta hittades."
+	},
+	"workspaceForm": {
+		"nameRequired": "Ange ett namn på arbetsytan.",
+		"preview": "Förhandsgranskning",
+		"emojiAndColor": "Emoji och färg",
+		"chooseEmoji": "Välj arbetsytans emoji",
+		"clearEmojiAria": "Rensa arbetsytans emoji",
+		"clearEmoji": "Rensa emoji",
+		"color": "Arbetsytans färg",
+		"clearColor": "Rensa färgen {color}",
+		"useColor": "Använd färgen {color}",
+		"customColor": "Anpassad färg",
+		"customColorAria": "Anpassad färg för arbetsytan",
+		"image": "Arbetsytans bild",
+		"createTitle": "Skapa arbetsyta",
+		"createDescription": "Skapa ett separat utrymme för agenter, personer och integrationer.",
+		"createError": "Arbetsytan kunde inte skapas.",
+		"editTitle": "Redigera arbetsyta",
+		"editDescription": "Uppdatera hur den här arbetsytan visas för dess medlemmar.",
+		"updateError": "Arbetsytan kunde inte uppdateras.",
+		"lastWorkspace": "Du kan inte ta bort din sista arbetsyta",
+		"delete": "Ta bort arbetsyta",
+		"deleteTitle": "Vill du ta bort arbetsytan?",
+		"deleteDescription": "Detta tar permanent bort <strong>{name}</strong> och alla dess agenter, konversationer, körningar, färdigheter, MCP-servrar, användarnas medlemskap och inställningar. Det går inte att ångra.",
+		"deleteConfirm": "Skriv <mono>{name}</mono> för att bekräfta",
+		"deleteError": "Arbetsytan kunde inte tas bort."
+	},
+	"about": {
+		"description": "En webbklient med öppen källkod för att bygga och köra MCP-drivna AI-assistenter.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend inte tillgänglig",
+		"license": "Licensierad under AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Byt namn på konversation",
+		"description": "Ge den här konversationen en ny titel",
+		"label": "Titel",
+		"placeholder": "Konversationens titel",
+		"error": "Konversationen kunde inte byta namn."
+	},
+	"bulkMenu": {
+		"updateError": "Konversationerna kunde inte uppdateras.",
+		"partialError": "{failed} av {total, plural, one {# konversation} other {# konversationer}} kunde inte uppdateras.",
+		"moveToProject": "Flytta till projekt…",
+		"withCount": "{label} ({count})"
+	}
+}

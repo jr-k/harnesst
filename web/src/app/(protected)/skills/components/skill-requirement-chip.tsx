@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,18 +23,17 @@ export function SkillRequirementChip({
 	scriptCount: number;
 	className?: string;
 }) {
+	const t = useTranslations("skills.requirement");
 	if (scriptCount === 0) return null;
 	return (
 		<span
-			title={`This skill runs ${scriptCount} script${
-				scriptCount === 1 ? "" : "s"
-			}, its instructions apply on any agent, but the scripts only run on one with code execution.`}
+			title={t("title", { count: scriptCount })}
 			className={cn(
 				"shrink-0 whitespace-nowrap rounded-[4px] bg-hover px-1.5 py-px text-[9px] font-semibold text-foreground dark:bg-white/10",
 				className,
 			)}
 		>
-			Code execution
+			{t("label")}
 		</span>
 	);
 }

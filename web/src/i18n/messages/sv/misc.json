@@ -1,0 +1,13 @@
+{
+	"appDescription": "Plattform för att bygga AI-drivna assistenter",
+	"manifestDescription": "Bygg och använd MCP-drivna AI-assistenter.",
+	"resourceInUse": {
+		"title": "{resource} tilldelad till agenter",
+		"description": "”{name}” är fortfarande aktiverad på {count, plural, one {den här agenten} other {dessa # agenter}}.",
+		"detachNote": "”{name}” kopplas från automatiskt. {count, plural, one {Den berörda agenten} other {De berörda agenterna}} förlorar {consequence}. Konversationer påverkas inte.",
+		"acknowledgeLabel": "Bekräfta frånkoppling och borttagning",
+		"acknowledge": "Jag förstår att <strong>{name}</strong> tas bort från {count, plural, one {# agent} other {# agenter}} och raderas permanent.",
+		"confirm": "Koppla från {count, plural, one {# agent} other {# agenter}} och ta bort",
+		"deleteFailed": "”{name}” kunde inte tas bort. Försök igen."
+	}
+}

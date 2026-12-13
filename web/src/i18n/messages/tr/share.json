@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Paylaşılan sohbet",
+	"unavailableTitle": "Sohbet kullanılamıyor",
+	"unavailableDescription": "Bu bağlantı geçersiz veya yayın kaldırılmış.",
+	"published": "Yayınlanma: {date}",
+	"memoriesOn": "Bellek açık",
+	"memoriesOff": "Bellek kapalı",
+	"activitySummary": "{messages, plural, one {# mesaj} other {# mesaj}} ve {tools, plural, one {# araç çağrısı} other {# araç çağrısı}}",
+	"messageCount": "{count, plural, one {# mesaj} other {# mesaj}}",
+	"callCount": "/ {count, plural, one {# çağrı} other {# çağrı}}",
+	"readOnly": "Salt okunur",
+	"reasoning": "Akıl yürütme",
+	"promptSent": "İstem gönderildi: {date}",
+	"responseTime": "Yanıt süresi: {duration}",
+	"codeExecution": "Kod yürütme",
+	"webSearch": "Web araması",
+	"imageUnavailable": "Bu paylaşılan görsel kullanılamıyor.",
+	"downloadFile": "{filename} dosyasını indir",
+	"fileSizeUnavailable": "{size} / Kullanılamıyor",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Tamamlandı",
+		"failed": "Başarısız",
+		"incomplete": "Tamamlanmadı",
+		"truncated": "Önizleme gösteriliyor. Orijinal sonuç {count, plural, one {# karakter} other {# karakter}} içeriyor."
+	},
+	"activity": {
+		"title": "Sohbet etkinliği",
+		"yourMessages": "Mesajlarınız",
+		"assistantMessages": "Asistan mesajları",
+		"completedToolCalls": "Tamamlanan araç çağrıları",
+		"failedToolCalls": "Başarısız araç çağrıları",
+		"incompleteToolCalls": "Tamamlanmamış araç çağrıları",
+		"explanation": "Araç çağrısı, bir MCP sunucusundan veya sandbox’tan istenen tek bir işlemdir."
+	},
+	"cost": {
+		"unavailable": "Maliyet kullanılamıyor",
+		"details": "Maliyet ayrıntıları",
+		"modelCalls": "Model çağrıları",
+		"tokens": "Token",
+		"cost": "Maliyet",
+		"total": "Toplam",
+		"knownSubtotal": "Bilinen ara toplam",
+		"input": "Girdi",
+		"cachedInput": "Önbellekten girdi",
+		"cacheWrite": "Önbelleğe yazma",
+		"output": "Çıktı",
+		"incompleteSubtotal": "{total, plural, one {# model çağrısından} other {# model çağrısından}} {unpriced} tanesinin fiyatı veya kullanım bilgisi yok. Bu ara toplam yalnızca fiyatlandırılmış çağrıları kapsar.",
+		"incompleteTotal": "{total, plural, one {# model çağrısından} other {# model çağrısından}} {unpriced} tanesinin saklanmış fiyatı veya kullanım bilgisi yok."
+	}
+}

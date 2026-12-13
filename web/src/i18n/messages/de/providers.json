@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Arbeitsbereich wird geladen",
+		"loading": "Arbeitsbereich wird geladen…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Die Autorisierungs-URL ist ungültig.",
+		"missingSignIn": "Diesem Server fehlt die separate Anmeldeseite, die für manuelles OAuth erforderlich ist.",
+		"allowPopups": "Erlaube Pop-ups für diese Website und versuche es dann erneut.",
+		"clipboardEmpty": "Die Zwischenablage ist leer.",
+		"clipboardFailed": "Die Zwischenablage konnte nicht gelesen werden. Füge die vollständige Adresse stattdessen in das Feld ein.",
+		"pasteAddress": "Füge die vollständige Adresse aus deinem Browser ein.",
+		"finishFailed": "Die Verbindung konnte nicht abgeschlossen werden. Starte die Autorisierung neu und versuche es erneut.",
+		"connected": "{name} ist verbunden.",
+		"refreshFailed": "Verbunden, aber diese Seite konnte nicht automatisch aktualisiert werden.",
+		"title": "{name} verbinden",
+		"titleFallback": "MCP-Server verbinden",
+		"description": "Melde dich zuerst an, starte dann die Autorisierung und gib die Weiterleitungsadresse zurück.",
+		"stepsLabel": "Schritte der OAuth-Verbindung",
+		"stepsTitle": "Verbindungsschritte",
+		"steps": {
+			"signIn": "Beim Dienst anmelden",
+			"redirect": "Weiterleitungsadresse abrufen",
+			"callback": "Callback-Adresse einfügen"
+		},
+		"signIn": {
+			"title": "Bei {name} anmelden",
+			"titleFallback": "Beim Dienst anmelden",
+			"body": "Öffne den Dienst und schließe zuerst die Anmeldung ab. Dieser Schritt startet kein OAuth und leitet dich nicht zu 127.0.0.1 weiter.",
+			"open": "{name} öffnen",
+			"openFallback": "Dienst öffnen"
+		},
+		"redirect": {
+			"title": "Weiterleitungsadresse abrufen",
+			"body": "Starte jetzt die Autorisierung. Der Dienst öffnet sich erneut und leitet den Browser nach der Freigabe zu 127.0.0.1 weiter.",
+			"note": "Der Browser meldet möglicherweise, dass keine Verbindung möglich ist. Das ist normal. Lass die Seite geöffnet, damit du ihre vollständige Adresse kopieren kannst.",
+			"button": "Weiterleitungsadresse abrufen"
+		},
+		"callback": {
+			"title": "Callback-Adresse einfügen",
+			"body": "Kopiere die vollständige 127.0.0.1-Adresse aus der Adressleiste des Browsers und füge sie unten ein.",
+			"paste": "Adresse aus Zwischenablage einfügen",
+			"label": "Callback-Adresse",
+			"sensitive": "Die Callback-Adresse ist vertraulich und nur vorübergehend gültig. Teile sie nicht."
+		}
+	},
+	"onboarding": {
+		"title": "Richte deine Umgebung ein",
+		"description": "{steps, select, two {Zwei kurze Entscheidungen} other {Drei kurze Entscheidungen}}, damit {appName} so funktioniert, wie du es möchtest.",
+		"stepsLabel": "Schritte zur Einrichtung der Einstellungen",
+		"skip": "Vorerst überspringen",
+		"finish": "Fertig",
+		"saveFailed": "Dein Fortschritt konnte nicht gespeichert werden. Bitte versuche es erneut.",
+		"webPush": {
+			"loading": "Benachrichtigungsstatus wird geprüft…",
+			"unsupported": "Dieser Browser unterstützt keine Web-Push-Benachrichtigungen.",
+			"notConfigured": "Browser-Benachrichtigungen sind in dieser Installation nicht eingerichtet.",
+			"denied": "Die Berechtigung ist blockiert. Erlaube Benachrichtigungen zuerst in deinen Browsereinstellungen.",
+			"disabled": "Erhalte eine Systembenachrichtigung, wenn ein Agent fertig ist, auch im Hintergrund.",
+			"enabled": "Systembenachrichtigungen sind in diesem Browser aktiviert.",
+			"error": "Der Benachrichtigungsstatus konnte nicht geprüft werden."
+		},
+		"notifications": {
+			"title": "Browser-Benachrichtigungen",
+			"description": "Lass dich von {appName} benachrichtigen, wenn eine Antwort bereit ist, auch wenn du in einem anderen Tab oder einer anderen App arbeitest.",
+			"settingTitle": "Benachrichtigen, wenn ein Agent fertig ist",
+			"settingDescription": "Diese Berechtigung gilt für diesen Browser und kann später geändert werden."
+		},
+		"sound": {
+			"title": "Antwortton",
+			"description": "Ein kurzer, dezenter Ton signalisiert, dass die aktuelle Antwort fertig ist.",
+			"settingTitle": "Ton abspielen, wenn eine Antwort bereit ist",
+			"settingDescription": "Praktisch, wenn eine lange Antwort im Hintergrund geöffnet ist."
+		},
+		"links": {
+			"title": "Externe Links",
+			"description": "Lege fest, ob Links des Assistenten vor dem Verlassen der App eine Sicherheitsbestätigung anfordern.",
+			"settingTitle": "Vor dem Öffnen externer Links bestätigen",
+			"settingDescription": "Mit Ctrl/Cmd+Klick öffnest du einen Link weiterhin direkt in einem neuen Tab."
+		}
+	}
+}

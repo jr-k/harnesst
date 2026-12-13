@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import type { Session } from "electron";
 import { browserHost } from "./browser";
+import { t } from "./i18n";
 import { dataDir, runtimePath } from "./paths";
 import { delay, openLog, pipeTo } from "./processes";
 import { readSealed, token, writeSealed } from "./secrets";
@@ -53,7 +54,7 @@ function computerName(): string {
 			// Fall back to the host name.
 		}
 	}
-	return os.hostname().replace(/\.local$/, "") || "Computer";
+	return os.hostname().replace(/\.local$/, "") || t("start.computerName");
 }
 
 /**

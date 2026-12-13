@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "无法检查智能体资源状态。"
+	},
+	"deleteMcpServer": {
+		"confirm": "删除服务器",
+		"description": "此 MCP 服务器将从工作区中永久删除。",
+		"title": "删除“{name}”？"
+	},
+	"notifications": {
+		"subscribeFailed": "此浏览器无法订阅通知。",
+		"updateFailed": "无法更新通知。"
+	},
+	"openAgentEditor": {
+		"forbidden": "你无权配置此智能体。请向智能体的所有者或工作区管理员申请编辑者权限。"
+	},
+	"unsavedChanges": {
+		"confirm": "放弃更改",
+		"description": "如果离开此页面，你的更改将会丢失。",
+		"title": "放弃未保存的更改？"
+	}
+}

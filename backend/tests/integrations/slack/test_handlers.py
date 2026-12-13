@@ -27,7 +27,7 @@ def slack_client(monkeypatch):
 
     async def resolve_actor(_slack_user_id, _workspace_id, _slack_bot_id):
         return SimpleNamespace(
-            id="u1", role=SimpleNamespace(value="member"), team_id=None
+            id="u1", role=SimpleNamespace(value="member"), team_id=None, language=None
         )
 
     async def allow_agent(*_args):
@@ -252,12 +252,12 @@ def _resume_fixture(monkeypatch, *, ready: bool):
     enqueued: list = []
 
     async def _user(_slack_user_id, _workspace_id, _slack_bot_id):
-        return SimpleNamespace(id="u1")
+        return SimpleNamespace(id="u1", language=None)
 
     async def _ready(*_, **__):
         return ready
 
-    async def _prompt(client, channel, thread_ts, agent_id):
+    async def _prompt(client, channel, thread_ts, agent_id, *, language):
         prompts.append(agent_id)
 
     async def _enqueue(**kwargs):
@@ -633,7 +633,7 @@ async def test_stale_click_marks_the_card_and_never_resumes(monkeypatch):
     monkeypatch.setattr(handlers_mod, "_resume_agent", _resume)
     updates: list = []
 
-    async def _update(client, channel_id, message_ts, blocks, decision):
+    async def _update(client, channel_id, message_ts, blocks, decision, *, language):
         updates.append(decision)
 
     monkeypatch.setattr(handlers_mod, "_update_approval_message", _update)
@@ -667,7 +667,7 @@ async def test_click_on_an_older_batch_card_is_stale(monkeypatch):
 
     updates: list = []
 
-    async def _update(client, channel_id, message_ts, blocks, decision):
+    async def _update(client, channel_id, message_ts, blocks, decision, *, language):
         updates.append(decision)
 
     monkeypatch.setattr(handlers_mod, "_pending_hitl_state", _state)

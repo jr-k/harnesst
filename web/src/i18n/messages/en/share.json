@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Shared conversation",
+	"unavailableTitle": "Conversation unavailable",
+	"unavailableDescription": "This link is invalid or the publication has been removed.",
+	"published": "Published {date}",
+	"memoriesOn": "Memories on",
+	"memoriesOff": "Memories off",
+	"activitySummary": "{messages, plural, one {# message} other {# messages}} and {tools, plural, one {# tool call} other {# tool calls}}",
+	"messageCount": "{count, plural, one {# message} other {# messages}}",
+	"callCount": "/ {count, plural, one {# call} other {# calls}}",
+	"readOnly": "Read-only",
+	"reasoning": "Reasoning",
+	"promptSent": "Prompt sent: {date}",
+	"responseTime": "Response time: {duration}",
+	"codeExecution": "Code execution",
+	"webSearch": "Web search",
+	"imageUnavailable": "This shared image is unavailable.",
+	"downloadFile": "Download {filename}",
+	"fileSizeUnavailable": "{size} / Unavailable",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Completed",
+		"failed": "Failed",
+		"incomplete": "Incomplete",
+		"truncated": "Showing a preview. The original result contains {count, plural, one {# character} other {# characters}}."
+	},
+	"activity": {
+		"title": "Conversation activity",
+		"yourMessages": "Your messages",
+		"assistantMessages": "Assistant messages",
+		"completedToolCalls": "Completed tool calls",
+		"failedToolCalls": "Failed tool calls",
+		"incompleteToolCalls": "Incomplete tool calls",
+		"explanation": "A tool call is one action requested from an MCP server or the sandbox."
+	},
+	"cost": {
+		"unavailable": "Cost unavailable",
+		"details": "Cost details",
+		"modelCalls": "Model calls",
+		"tokens": "Tokens",
+		"cost": "Cost",
+		"total": "Total",
+		"knownSubtotal": "Known subtotal",
+		"input": "Input",
+		"cachedInput": "Cached input",
+		"cacheWrite": "Cache write",
+		"output": "Output",
+		"incompleteSubtotal": "{unpriced} of {total, plural, one {# model call} other {# model calls}} have no price or usage. This subtotal covers priced calls only.",
+		"incompleteTotal": "{unpriced} of {total, plural, one {# model call} other {# model calls}} have no retained price or usage."
+	}
+}

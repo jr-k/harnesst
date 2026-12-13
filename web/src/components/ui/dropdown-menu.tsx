@@ -4,6 +4,7 @@ import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import Link from "next/link";
 import { Check, ChevronRight, EllipsisVertical } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	assignMenuShortcuts,
 	handleMenuShortcutKeyDown,
@@ -264,12 +265,13 @@ export function DropdownMenu({
 	onOpenChange,
 	onCloseAutoFocus,
 }: DropdownMenuProps) {
+	const t = useTranslations("ui.dropdown");
 	return (
 		<DropdownMenuPrimitive.Root modal={modal} onOpenChange={onOpenChange}>
 			<DropdownMenuPrimitive.Trigger asChild>
 				{trigger || (
 					<button
-						aria-label="More actions"
+						aria-label={t("moreActions")}
 						className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-ink data-[state=open]:bg-hover data-[state=open]:text-ink dark:hover:bg-white/10 dark:hover:text-panel-button dark:data-[state=open]:bg-white/10 dark:data-[state=open]:text-panel-button"
 					>
 						<EllipsisVertical className="size-[15px]" />

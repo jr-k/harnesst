@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AlertTriangle, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Dialog,
@@ -45,10 +46,13 @@ export function BulkConfirmDialog({
 	description,
 	items,
 	confirmLabel,
-	busyLabel = "Working…",
+	busyLabel,
 	acknowledgement,
 	onConfirm,
 }: BulkConfirmDialogProps) {
+	const t = useTranslations("ui.bulkConfirm");
+	const tu = useTranslations("ui");
+	const tc = useTranslations("common");
 	const [isBusy, setIsBusy] = useState(false);
 	const [failures, setFailures] = useState<BulkFailure[]>([]);
 	const [acknowledged, setAcknowledged] = useState(false);
@@ -83,7 +87,7 @@ export function BulkConfirmDialog({
 				actionable.map((item) => ({
 					id: item.id,
 					name: item.name,
-					message: "The action could not be completed.",
+					message: t("actionFailed"),
 				})),
 			);
 		} finally {
@@ -129,15 +133,14 @@ export function BulkConfirmDialog({
 
 					{blocked.length > 0 && (
 						<div className="rounded-[9px] bg-warning-bg px-3.5 py-2.5 text-[12px] leading-[1.45] text-warning">
-							{blocked.length} selected item{blocked.length === 1 ? " is" : "s are"} protected
-							and will be left untouched.
+							{t("protected", { count: blocked.length })}
 						</div>
 					)}
 					{acknowledgement && failures.length === 0 && (
 						<div className="flex items-start gap-3 rounded-[9px] border border-[#B04A3A]/20 bg-[#FBEFED]/70 px-3.5 py-3 dark:border-[#B04A3A]/25 dark:bg-[#B04A3A]/10">
 							<Checkbox
 								checked={acknowledged}
-								aria-label="Confirm destructive bulk action"
+								aria-label={t("acknowledge")}
 								onCheckedChange={setAcknowledged}
 								className="mt-0.5 border-[#B04A3A]/45"
 							/>
@@ -155,7 +158,7 @@ export function BulkConfirmDialog({
 					{failures.length > 0 && (
 						<div className="rounded-[9px] bg-[#FBEFED] px-3.5 py-2.5 text-[12px] leading-[1.45] text-[#B04A3A] dark:bg-[#B04A3A]/10">
 							<p className="font-semibold">
-								{failures.length} item{failures.length === 1 ? "" : "s"} could not be processed.
+								{t("failures", { count: failures.length })}
 							</p>
 							<ul className="mt-1 space-y-1">
 								{failures.map((failure) => (
@@ -177,7 +180,7 @@ export function BulkConfirmDialog({
 							handleOpenChange(false);
 						}}
 					>
-						{failures.length > 0 ? "Close" : "Cancel"}
+						{failures.length > 0 ? tc("close") : tc("cancel")}
 					</DialogButton>
 					{failures.length === 0 && actionable.length > 0 && (
 						<DialogButton
@@ -187,7 +190,12 @@ export function BulkConfirmDialog({
 								void handleConfirm();
 							}}
 						>
-							{isBusy ? busyLabel : `${confirmLabel} ${actionable.length}`}
+							{isBusy
+								? (busyLabel ?? tu("working"))
+								: t("confirmWithCount", {
+										label: confirmLabel,
+										count: actionable.length,
+									})}
 						</DialogButton>
 					)}
 				</DialogFooter>

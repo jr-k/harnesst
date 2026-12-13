@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "无法绘制智能体图标。"
+	},
+	"apiErrors": {
+		"network": "网络错误",
+		"requestFailed": "请求失败，状态码 {status}"
+	},
+	"artifacts": {
+		"attachFailed": "无法附加 {filename}。",
+		"attachFailedWithDetail": "无法附加 {filename}：{detail}",
+		"gone": "此文件已不可用。",
+		"imageFailed": "无法加载此图片。",
+		"imageForbidden": "你无权访问此图片。",
+		"listFailed": "无法加载对话文件。",
+		"saveFailed": "无法保存你的更改。",
+		"unavailable": "此文件暂时不可用，请稍后重试。"
+	},
+	"attachments": {
+		"textTooLarge": "“{filename}”太大，无法以文本形式发送：每条消息中附加的文本文件最多可包含 {max, number} 个字符。更大的文件需要配有沙盒的智能体。",
+		"tooManyFiles": "一条消息最多可包含 {max, plural, other {# 个文件}}。"
+	},
+	"lastRun": {
+		"failed": "上次运行失败。",
+		"timeout": "上次运行超出了时间限制。"
+	},
+	"projectDnd": {
+		"conversation": "对话"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "此对话的模型在此工作区中已不可用。",
+		"sandboxUnavailable": "此智能体的沙盒暂时不可用。",
+		"staleInterrupt": "此审批已在其他地方处理。"
+	},
+	"reasoningEffort": {
+		"high": "高",
+		"low": "低",
+		"max": "最高",
+		"medium": "中",
+		"minimal": "极低",
+		"none": "关闭",
+		"xhigh": "超高"
+	},
+	"roles": {
+		"admin": "管理员",
+		"editor": "编辑者",
+		"member": "成员",
+		"owner": "所有者"
+	},
+	"runErrors": {
+		"accessDenied": "无法访问此模型",
+		"apiKeyRejected": "模型提供商拒绝了 API 密钥",
+		"contextWindowExceeded": "此对话对模型来说太长了",
+		"notFound": "此模型已不可用",
+		"overloaded": "模型提供商负载过高",
+		"providerError": "模型提供商未能回答",
+		"rateLimited": "模型提供商正在限制请求频率",
+		"unknown": "发生错误。",
+		"unreachable": "无法连接到模型提供商"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "此共享文件不可用。",
+		"unavailable": "此共享对话不可用。"
+	},
+	"threadMessages": {
+		"toolOutputFailed": "无法加载工具输出（{status}）。"
+	},
+	"threadTabs": {
+		"untitled": "未命名对话"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} 小时 {minutes} 分钟",
+			"minutes": "{minutes} 分 {seconds} 秒",
+			"seconds": "{seconds} 秒"
+		},
+		"imageFilename": "图片.{extension}",
+		"refusal": "模型拒绝回应此请求。",
+		"toolExecutionFailed": "工具执行失败"
+	}
+}

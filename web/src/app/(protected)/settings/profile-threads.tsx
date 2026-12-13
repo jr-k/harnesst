@@ -22,6 +22,7 @@ import {
 	X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
@@ -56,6 +57,7 @@ import {
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useRowSelection } from "@/hooks/use-row-selection";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
@@ -65,97 +67,116 @@ import type { Thread, ThreadSource } from "@/types/threads";
 const PAGE_SIZE = 20;
 const READ_FILTERS = ["all", "read", "unread"] as const;
 const COMPLETION_FILTERS = ["all", "completed", "uncompleted"] as const;
-const READ_OPTIONS: SearchSelectOption[] = [
-	{
-		value: "all",
-		label: "All read states",
-		description: "Read and unread conversations",
-		keywords: "any mixed",
-		icon: <Layers3 />,
-	},
-	{
-		value: "unread",
-		label: "Unread",
-		description: "Needs your attention",
-		keywords: "new unseen",
-		icon: <Mail />,
-	},
-	{
-		value: "read",
-		label: "Read",
-		description: "Already seen",
-		keywords: "seen opened",
-		icon: <MailOpen />,
-	},
+const SOURCE_VALUES: readonly ThreadSource[] = [
+	"web",
+	"slack",
+	"telegram",
+	"whatsapp",
+	"api",
+	"trigger",
 ];
-const COMPLETION_OPTIONS: SearchSelectOption[] = [
-	{
-		value: "all",
-		label: "All completion states",
-		description: "Open and completed conversations",
-		keywords: "any mixed",
-		icon: <ListChecks />,
-	},
-	{
-		value: "uncompleted",
-		label: "Uncompleted",
-		description: "Still active",
-		keywords: "open active",
-		icon: <Circle />,
-	},
-	{
-		value: "completed",
-		label: "Completed",
-		description: "Finished conversations",
-		keywords: "done closed",
-		icon: <CircleCheck />,
-	},
-];
-const SOURCE_OPTIONS: SearchSelectOption[] = [
-	{
-		value: "",
-		label: "All sources",
-		description: "Every conversation channel",
-		keywords: "any mixed",
-		icon: <Layers3 />,
-	},
-	{
-		value: "web",
-		label: "Web",
-		description: "Conversations started in Harnesst",
-		icon: <Globe2 />,
-	},
-	{
-		value: "slack",
-		label: "Slack",
-		description: "Slack conversations",
-		icon: <MessageSquare />,
-	},
-	{
-		value: "telegram",
-		label: "Telegram",
-		description: "Telegram conversations",
-		icon: <Send />,
-	},
-	{
-		value: "whatsapp",
-		label: "WhatsApp",
-		description: "WhatsApp conversations",
-		icon: <Phone />,
-	},
-	{
-		value: "api",
-		label: "API",
-		description: "Programmatic conversations",
-		icon: <Braces />,
-	},
-	{
-		value: "trigger",
-		label: "Trigger",
-		description: "Scheduled conversations",
-		icon: <AlarmClock />,
-	},
-];
+
+type FiltersT = ReturnType<typeof useTranslations<"settings.threads.filters">>;
+
+function readOptions(t: FiltersT): SearchSelectOption[] {
+	return [
+		{
+			value: "all",
+			label: t("read.all.label"),
+			description: t("read.all.description"),
+			keywords: t("read.all.keywords"),
+			icon: <Layers3 />,
+		},
+		{
+			value: "unread",
+			label: t("read.unread.label"),
+			description: t("read.unread.description"),
+			keywords: t("read.unread.keywords"),
+			icon: <Mail />,
+		},
+		{
+			value: "read",
+			label: t("read.read.label"),
+			description: t("read.read.description"),
+			keywords: t("read.read.keywords"),
+			icon: <MailOpen />,
+		},
+	];
+}
+
+function completionOptions(t: FiltersT): SearchSelectOption[] {
+	return [
+		{
+			value: "all",
+			label: t("completion.all.label"),
+			description: t("completion.all.description"),
+			keywords: t("completion.all.keywords"),
+			icon: <ListChecks />,
+		},
+		{
+			value: "uncompleted",
+			label: t("completion.uncompleted.label"),
+			description: t("completion.uncompleted.description"),
+			keywords: t("completion.uncompleted.keywords"),
+			icon: <Circle />,
+		},
+		{
+			value: "completed",
+			label: t("completion.completed.label"),
+			description: t("completion.completed.description"),
+			keywords: t("completion.completed.keywords"),
+			icon: <CircleCheck />,
+		},
+	];
+}
+
+function sourceOptions(t: FiltersT): SearchSelectOption[] {
+	return [
+		{
+			value: "",
+			label: t("source.all.label"),
+			description: t("source.all.description"),
+			keywords: t("source.all.keywords"),
+			icon: <Layers3 />,
+		},
+		{
+			value: "web",
+			label: t("source.web.label"),
+			description: t("source.web.description"),
+			icon: <Globe2 />,
+		},
+		{
+			value: "slack",
+			label: "Slack",
+			description: t("source.channel", { channel: "Slack" }),
+			icon: <MessageSquare />,
+		},
+		{
+			value: "telegram",
+			label: "Telegram",
+			description: t("source.channel", { channel: "Telegram" }),
+			icon: <Send />,
+		},
+		{
+			value: "whatsapp",
+			label: "WhatsApp",
+			description: t("source.channel", { channel: "WhatsApp" }),
+			icon: <Phone />,
+		},
+		{
+			value: "api",
+			label: "API",
+			description: t("source.api.description"),
+			icon: <Braces />,
+		},
+		{
+			value: "trigger",
+			label: t("source.trigger.label"),
+			description: t("source.trigger.description"),
+			icon: <AlarmClock />,
+		},
+	];
+}
 
 function localDateBoundary(value: string, nextDay = false): string | undefined {
 	if (!value) return undefined;
@@ -165,9 +186,9 @@ function localDateBoundary(value: string, nextDay = false): string | undefined {
 	return date.toISOString();
 }
 
-function formatDate(value: string): string {
+function formatDate(value: string, locale: string): string {
 	return new Date(value)
-		.toLocaleDateString("en-US", {
+		.toLocaleDateString(locale, {
 			year: "numeric",
 			month: "short",
 			day: "numeric",
@@ -175,11 +196,16 @@ function formatDate(value: string): string {
 		.toLowerCase();
 }
 
-function threadTitle(thread: Thread): string {
-	return thread.firstMessageContent?.trim() || "Untitled conversation";
+function threadTitle(thread: Thread, untitled: string): string {
+	return thread.firstMessageContent?.trim() || untitled;
 }
 
 export default function ProfileThreads() {
+	const t = useTranslations("settings.threads");
+	const tFilters = useTranslations("settings.threads.filters");
+	const tc = useTranslations("common");
+	const locale = useLocale();
+	const untitled = t("untitled");
 	const router = useRouter();
 	const canDeleteThreads = useUserStore(
 		(state) => state.user?.canDeleteThreads === true,
@@ -220,9 +246,7 @@ export default function ProfileThreads() {
 	)
 		? (completionParam as (typeof COMPLETION_FILTERS)[number])
 		: "all";
-	const source = SOURCE_OPTIONS.some(
-		(option) => option.value !== "" && option.value === sourceParam,
-	)
+	const source = SOURCE_VALUES.includes(sourceParam as ThreadSource)
 		? (sourceParam as ThreadSource)
 		: undefined;
 	const parsedOffset = Number.parseInt(offsetParam, 10);
@@ -294,7 +318,7 @@ export default function ProfileThreads() {
 			.catch((error: unknown) => {
 				if (cancelled) return;
 				setLoadError(
-					getApiErrorMessage(error, "Could not load conversations."),
+					getApiErrorMessage(error, getTranslator("settings.threads")("errors.load")),
 				);
 			})
 			.finally(() => {
@@ -338,7 +362,7 @@ export default function ProfileThreads() {
 			}
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
+				getApiErrorMessage(error, t("errors.update")),
 			);
 		} finally {
 			setCompletionSavingIds((current) => {
@@ -367,7 +391,7 @@ export default function ProfileThreads() {
 				current.map((item) => (item.id === thread.id ? thread : item)),
 			);
 			toast.error(
-				getApiErrorMessage(error, "The conversation could not be updated."),
+				getApiErrorMessage(error, t("errors.update")),
 			);
 		} finally {
 			setReadSavingIds((current) => {
@@ -387,7 +411,7 @@ export default function ProfileThreads() {
 				<span className="flex items-center gap-3">
 					<Checkbox
 						checked={false}
-						aria-label="Select all conversations"
+						aria-label={t("selectAllLabel")}
 						onCheckedChange={selection.toggleAll}
 					/>
 					<button
@@ -395,19 +419,19 @@ export default function ProfileThreads() {
 						onClick={selection.toggleAll}
 						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:underline"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(240px, 1fr)",
 			sortable: true,
-			sortLabel: "Conversation",
+			sortLabel: t("columns.conversation"),
 			cell: (thread) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
 						selected={selection.isSelected(thread.id)}
 						selectionMode={selection.selectionMode}
-						label={`Select ${threadTitle(thread)}`}
+						label={t("select", { name: threadTitle(thread, untitled) })}
 						onToggle={(shiftKey) => {
 							selection.toggle(thread.id, shiftKey);
 						}}
@@ -425,7 +449,7 @@ export default function ProfileThreads() {
 					<div className="min-w-0 flex-1">
 						<div className="flex items-center gap-1.5">
 							<p className="min-w-0 truncate text-[12.5px] font-semibold text-foreground">
-								{threadTitle(thread)}
+								{threadTitle(thread, untitled)}
 							</p>
 							{thread.isUnread && <ThreadUnreadBadge />}
 							<ThreadAwaitingBadge
@@ -435,8 +459,8 @@ export default function ProfileThreads() {
 						</div>
 						<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
 							{thread.agentArchived
-								? "Archived agent"
-								: thread.agentName || "Unknown agent"}
+								? t("archivedAgent")
+								: thread.agentName || t("unknownAgent")}
 						</p>
 					</div>
 				</div>
@@ -444,7 +468,7 @@ export default function ProfileThreads() {
 		},
 		{
 			key: "source",
-			header: "Source",
+			header: t("columns.source"),
 			sortable: true,
 			width: "100px",
 			mobileWidth: "auto",
@@ -452,20 +476,20 @@ export default function ProfileThreads() {
 		},
 		{
 			key: "created",
-			header: "Created",
+			header: t("columns.created"),
 			sortable: true,
 			width: "120px",
 			mobileWidth: "auto",
 			align: "right",
 			cell: (thread) => (
 				<span className="font-mono text-[11px] text-meta dark:text-panel-dim">
-					{formatDate(thread.createdAt)}
+					{formatDate(thread.createdAt, locale)}
 				</span>
 			),
 		},
 		{
 			key: "completed",
-			header: "Complete",
+			header: t("columns.complete"),
 			sortable: true,
 			width: "76px",
 			mobileWidth: "auto",
@@ -483,7 +507,7 @@ export default function ProfileThreads() {
 		},
 		{
 			key: "read",
-			header: "Read",
+			header: t("columns.read"),
 			sortable: true,
 			width: "64px",
 			mobileWidth: "auto",
@@ -493,11 +517,9 @@ export default function ProfileThreads() {
 					<button
 						type="button"
 						aria-label={
-							thread.isUnread
-								? "Mark conversation as read"
-								: "Mark conversation as unread"
+							thread.isUnread ? t("markReadLabel") : t("markUnreadLabel")
 						}
-						title={thread.isUnread ? "Mark as read" : "Mark as unread"}
+						title={thread.isUnread ? t("markRead") : t("markUnread")}
 						disabled={readSavingIds.has(thread.id)}
 						onClick={(event) => {
 							event.preventDefault();
@@ -533,7 +555,7 @@ export default function ProfileThreads() {
 					}}
 				>
 					<RowActionLink href={`/agents/${thread.agentId}/chat/${thread.id}`}>
-						Open
+						{tc("open")}
 					</RowActionLink>
 				</div>
 			),
@@ -547,7 +569,9 @@ export default function ProfileThreads() {
 					<div className="flex h-8 shrink-0 items-center gap-1.5 px-1 text-[11px] font-semibold text-subtle">
 						<Filter className="size-3.5" />
 						<span>
-							Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+							{activeFilterCount > 0
+								? t("filtersCount", { count: activeFilterCount })
+								: t("filtersTitle")}
 						</span>
 					</div>
 					<div className="relative min-w-[220px] flex-1">
@@ -555,7 +579,7 @@ export default function ProfileThreads() {
 						<input
 							type="search"
 							value={search}
-							placeholder="Search conversations or agents…"
+							placeholder={t("searchPlaceholder")}
 							onChange={(event) => {
 								setSearch(event.target.value);
 								resetOffset();
@@ -565,7 +589,7 @@ export default function ProfileThreads() {
 						{search && (
 							<button
 								type="button"
-								aria-label="Clear search"
+								aria-label={t("clearSearch")}
 								onClick={() => {
 									setSearch("");
 									resetOffset();
@@ -577,7 +601,7 @@ export default function ProfileThreads() {
 						)}
 					</div>
 					<label className="flex h-8 items-center gap-1.5 rounded-[8px] border border-border bg-card px-2.5 text-[10.5px] text-meta dark:border-white/10">
-						<span>From</span>
+						<span>{t("from")}</span>
 						<input
 							type="date"
 							value={createdFrom}
@@ -589,7 +613,7 @@ export default function ProfileThreads() {
 						/>
 					</label>
 					<label className="flex h-8 items-center gap-1.5 rounded-[8px] border border-border bg-card px-2.5 text-[10.5px] text-meta dark:border-white/10">
-						<span>To</span>
+						<span>{t("to")}</span>
 						<input
 							type="date"
 							value={createdTo}
@@ -604,9 +628,9 @@ export default function ProfileThreads() {
 				<div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-2 dark:border-white/8">
 					<SearchSelect
 						value={readStatus}
-						options={READ_OPTIONS}
-						ariaLabel="Read status"
-						searchPlaceholder="Search read states…"
+						options={readOptions(tFilters)}
+						ariaLabel={tFilters("read.ariaLabel")}
+						searchPlaceholder={tFilters("read.search")}
 						active={readStatus !== "all"}
 						onChange={(value) => {
 							setReadParam(value);
@@ -615,9 +639,9 @@ export default function ProfileThreads() {
 					/>
 					<SearchSelect
 						value={completion}
-						options={COMPLETION_OPTIONS}
-						ariaLabel="Completion status"
-						searchPlaceholder="Search completion states…"
+						options={completionOptions(tFilters)}
+						ariaLabel={tFilters("completion.ariaLabel")}
+						searchPlaceholder={tFilters("completion.search")}
 						active={completion !== "all"}
 						onChange={(value) => {
 							setCompletionParam(value);
@@ -626,9 +650,9 @@ export default function ProfileThreads() {
 					/>
 					<SearchSelect
 						value={source ?? ""}
-						options={SOURCE_OPTIONS}
-						ariaLabel="Conversation source"
-						searchPlaceholder="Search sources…"
+						options={sourceOptions(tFilters)}
+						ariaLabel={tFilters("source.ariaLabel")}
+						searchPlaceholder={tFilters("source.search")}
 						active={source !== undefined}
 						onChange={(value) => {
 							setSourceParam(value);
@@ -650,7 +674,7 @@ export default function ProfileThreads() {
 							className="ml-auto flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[11.5px] font-semibold text-meta transition-colors hover:bg-hover hover:text-foreground"
 						>
 							<RotateCcw className="size-3.5" />
-							Reset
+							{tc("reset")}
 						</button>
 					)}
 				</div>
@@ -676,10 +700,8 @@ export default function ProfileThreads() {
 							trigger={
 								<button
 									type="button"
-									title="Bulk options"
-									aria-label={`Bulk options for ${selectedThreads.length} selected conversation${
-										selectedThreads.length === 1 ? "" : "s"
-									}`}
+									title={t("bulk.options")}
+									aria-label={t("bulk.optionsLabel", { count: selectedThreads.length })}
 									className="inline-flex size-[30px] cursor-pointer items-center justify-center rounded-[7px] border border-border bg-card text-foreground transition-[border-color,transform] hover:border-border-hover active:translate-y-px data-[state=open]:border-border-hover dark:border-white/10 dark:hover:border-white/20"
 								>
 									<MoreHorizontal className="size-3.5" />
@@ -695,7 +717,7 @@ export default function ProfileThreads() {
 					canDeleteThreads
 						? [
 								{
-									label: "Delete",
+									label: tc("delete"),
 									icon: <Trash2 className="size-3.5" />,
 									destructive: true,
 									onClick: () => {
@@ -725,8 +747,8 @@ export default function ProfileThreads() {
 				}}
 				emptyMessage={
 					activeFilterCount > 0
-						? "No conversation matches these filters."
-						: "No conversations yet."
+						? t("empty.filtered")
+						: t("empty.none")
 				}
 				pagination={{
 					total,
@@ -735,22 +757,24 @@ export default function ProfileThreads() {
 					onOffsetChange: (nextOffset) => {
 						setOffsetParam(nextOffset > 0 ? String(nextOffset) : "");
 					},
-					itemLabel: total === 1 ? "thread" : "threads",
+					itemLabel: t("itemLabel", { count: total }),
 				}}
 			/>
 
 			<BulkConfirmDialog
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
-				title="Delete selected conversations?"
-				description="Their messages and run history will be removed permanently. This cannot be undone."
+				title={t("bulk.deleteTitle")}
+				description={t("bulk.deleteDescription")}
 				items={selectedThreads.map((thread) => ({
 					id: thread.id,
-					name: threadTitle(thread),
-					note: thread.agentName ? `Agent: ${thread.agentName}` : undefined,
+					name: threadTitle(thread, untitled),
+					note: thread.agentName
+						? t("bulk.agentNote", { name: thread.agentName })
+						: undefined,
 				}))}
-				confirmLabel="Delete"
-				busyLabel="Deleting…"
+				confirmLabel={tc("delete")}
+				busyLabel={tc("deleting")}
 				onConfirm={async (items) => {
 					const results = await Promise.allSettled(
 						items.map((item) => threadsApi.deleteThread(item.id)),
@@ -767,7 +791,7 @@ export default function ProfileThreads() {
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Delete failed."),
+								message: getApiErrorMessage(result.reason, t("errors.delete")),
 							});
 						}
 					});

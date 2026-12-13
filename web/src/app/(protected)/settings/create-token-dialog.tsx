@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -29,6 +30,8 @@ export default function CreateTokenDialog({
 	onOpenChange,
 	onTokenCreated,
 }: CreateTokenDialogProps) {
+	const t = useTranslations("settings.createToken");
+	const tc = useTranslations("common");
 	const [name, setName] = useState("");
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -43,7 +46,7 @@ export default function CreateTokenDialog({
 			onTokenCreated?.(created, token);
 			handleClose(false);
 		} catch (err: unknown) {
-			setError(getApiErrorMessage(err, "An error occurred"));
+			setError(getApiErrorMessage(err, t("error")));
 		} finally {
 			setIsLoading(false);
 		}
@@ -61,11 +64,8 @@ export default function CreateTokenDialog({
 		<Dialog open={open} onOpenChange={handleClose}>
 			<DialogContent className="sm:max-w-[560px]">
 				<DialogHeader>
-					<DialogTitle>Generate a token</DialogTitle>
-					<DialogDescription>
-						The token acts as you. You&apos;ll see it once, store it in the
-						service that needs it.
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 
 				<form
@@ -85,12 +85,12 @@ export default function CreateTokenDialog({
 							htmlFor="token-name"
 							className="text-[13px] font-semibold text-ink dark:text-panel-button"
 						>
-							Name
+							{tc("name")}
 						</label>
 						<input
 							id="token-name"
 							type="text"
-							placeholder="e.g. n8n integration"
+							placeholder={t("namePlaceholder")}
 							value={name}
 							onChange={(e) => {
 								setName(e.target.value);
@@ -107,10 +107,10 @@ export default function CreateTokenDialog({
 								handleClose(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton type="submit" disabled={isLoading || !name.trim()}>
-							{isLoading ? "Creating…" : "Create token"}
+							{isLoading ? tc("creating") : t("submit")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

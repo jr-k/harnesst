@@ -1,0 +1,13 @@
+{
+	"appDescription": "AI アシスタントを構築するためのプラットフォーム",
+	"manifestDescription": "MCP を活用した AI アシスタントを構築して使用できます。",
+	"resourceInUse": {
+		"title": "エージェントに割り当てられている{resource}",
+		"description": "「{name}」は{count, plural, =1 {このエージェント} other {これら#件のエージェント}}でまだ有効になっています。",
+		"detachNote": "「{name}」は自動的に切り離されます。影響を受ける{count, plural, other {エージェント}}は{consequence}を失います。会話には影響しません。",
+		"acknowledgeLabel": "切り離しと削除を確認",
+		"acknowledge": "<strong>{name}</strong>が{count, plural, other {#件のエージェント}}から削除され、完全に削除されることを理解しました。",
+		"confirm": "{count, plural, other {#件のエージェント}}から切り離して削除",
+		"deleteFailed": "「{name}」を削除できませんでした。もう一度お試しください。"
+	}
+}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -24,6 +25,7 @@ export function AgentIconDownload({
 	label?: string;
 	className?: string;
 }) {
+	const t = useTranslations("ui.agentIcon");
 	const [busy, setBusy] = useState(false);
 	return (
 		<button
@@ -33,7 +35,7 @@ export function AgentIconDownload({
 				setBusy(true);
 				void downloadAgentIcon(agent, format)
 					.catch(() => {
-						toast.error("The icon could not be generated.");
+						toast.error(t("failed"));
 					})
 					.finally(() => {
 						setBusy(false);
@@ -49,7 +51,7 @@ export function AgentIconDownload({
 			) : (
 				<Download className="size-3.5" />
 			)}
-			{label ?? (format === "jpeg" ? "Download JPG" : "Download PNG")}
+			{label ?? (format === "jpeg" ? t("downloadJpg") : t("downloadPng"))}
 		</button>
 	);
 }
@@ -62,6 +64,7 @@ export function AgentIconDownloadTile({
 	agent: AgentIconSource;
 	format?: AgentIconFormat;
 }) {
+	const t = useTranslations("ui.agentIcon");
 	return (
 		<div className="flex items-center gap-3 rounded-[10px] border border-border bg-background p-3 dark:border-white/10">
 			<AgentAvatar
@@ -74,10 +77,10 @@ export function AgentIconDownloadTile({
 			/>
 			<div className="min-w-0 flex-1">
 				<p className="truncate text-[12.5px] font-semibold text-foreground">
-					{agent.name || "Agent"} icon
+					{t("title", { name: agent.name || t("fallbackName") })}
 				</p>
 				<p className="text-[11px] text-meta">
-					1024 × 1024 {format === "jpeg" ? "JPG" : "PNG"}
+					{t("size", { format: format === "jpeg" ? "JPG" : "PNG" })}
 				</p>
 			</div>
 			<AgentIconDownload

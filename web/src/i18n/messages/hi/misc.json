@@ -1,0 +1,13 @@
+{
+	"appDescription": "AI-संचालित असिस्टेंट बनाने का प्लेटफ़ॉर्म",
+	"manifestDescription": "MCP-संचालित AI असिस्टेंट बनाएँ और उपयोग करें।",
+	"resourceInUse": {
+		"title": "{resource} एजेंट द्वारा उपयोग में है",
+		"description": "“{name}” अभी भी {count, plural, one {इस एजेंट} other {इन # एजेंट}} पर चालू है।",
+		"detachNote": "“{name}” अपने आप अलग कर दिया जाएगा। प्रभावित {count, plural, one {एजेंट} other {एजेंट}} के पास अब यह नहीं रहेगा: {consequence}। बातचीत पर कोई असर नहीं पड़ेगा।",
+		"acknowledgeLabel": "अलग करने और हटाने की पुष्टि करें",
+		"acknowledge": "मैं समझता/समझती हूँ कि <strong>{name}</strong> को {count, plural, one {# एजेंट} other {# एजेंट}} से हटा दिया जाएगा और स्थायी रूप से मिटा दिया जाएगा।",
+		"confirm": "{count, plural, one {# एजेंट} other {# एजेंट}} से अलग करें और हटाएँ",
+		"deleteFailed": "“{name}” हटाया नहीं जा सका। कृपया फिर से कोशिश करें।"
+	}
+}

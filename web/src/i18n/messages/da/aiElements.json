@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Modellen afviste at svare"
+	},
+	"error": {
+		"dismiss": "Luk fejl"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, one {opgave} other {opgaver}}"
+	},
+	"loader": {
+		"title": "Indlæser"
+	},
+	"modelSelector": {
+		"logoAlt": "{provider}-logo"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Vil du åbne et eksternt link?",
+			"description": "Dette link fører til et eksternt websted:",
+			"confirm": "Åbn link"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Åbn {path}"
+	},
+	"streamdown": {
+		"close": "Luk",
+		"copied": "Kopieret",
+		"copyCode": "Kopiér kode",
+		"copyLink": "Kopiér link",
+		"copyTable": "Kopiér tabel",
+		"copyTableAsCsv": "Kopiér tabel som CSV",
+		"copyTableAsMarkdown": "Kopiér tabel som Markdown",
+		"copyTableAsTsv": "Kopiér tabel som TSV",
+		"downloadDiagram": "Download diagram",
+		"downloadDiagramAsMmd": "Download diagram som MMD",
+		"downloadDiagramAsPng": "Download diagram som PNG",
+		"downloadDiagramAsSvg": "Download diagram som SVG",
+		"downloadFile": "Download fil",
+		"downloadImage": "Download billede",
+		"downloadTable": "Download tabel",
+		"downloadTableAsCsv": "Download tabel som CSV",
+		"downloadTableAsMarkdown": "Download tabel som Markdown",
+		"errorMermaid": "Mermaid-diagrammet kunne ikke vises",
+		"exitFullscreen": "Afslut fuld skærm",
+		"externalLinkWarning": "Du er ved at besøge et eksternt websted.",
+		"imageNotAvailable": "Billedet er ikke tilgængeligt",
+		"mermaidAriaLabel": "Mermaid-diagram",
+		"openExternalLink": "Vil du åbne et eksternt link?",
+		"openLink": "Åbn link",
+		"resetView": "Nulstil zoom og panorering",
+		"viewFullscreen": "Vis i fuld skærm",
+		"zoomIn": "Zoom ind",
+		"zoomOut": "Zoom ud"
+	},
+	"markdownTable": {
+		"download": "Download tabel",
+		"downloadAs": "Download tabel som {format}",
+		"viewFullscreen": "Vis i fuld skærm",
+		"exitFullscreen": "Afslut fuld skærm"
+	},
+	"attachments": {
+		"source": "Kilde",
+		"image": "Billede",
+		"attachment": "Vedhæftet fil",
+		"attachmentPreview": "Forhåndsvisning af vedhæftet fil"
+	},
+	"chainOfThought": {
+		"working": "Arbejder",
+		"worked": "Arbejdede",
+		"toolCalls": "{count, plural, one {<n>#</n> værktøjskald} other {<n>#</n> værktøjskald}}",
+		"subagents": "{count, plural, one {<n>#</n> underagent} other {<n>#</n> underagenter}}",
+		"thinking": "Tænker…",
+		"reasoning": "Ræsonnerer",
+		"reasoned": "Ræsonnerede",
+		"needsApproval": "Kræver godkendelse",
+		"needsInput": "Kræver input"
+	},
+	"threadMap": {
+		"rank": "Prompt <n>{rank}</n> af {total}",
+		"responseTime": "Svartid: {duration}",
+		"showMap": "Vis promptoversigt",
+		"mapLabel": "Samtalens promptoversigt",
+		"goToPrompt": "Gå til prompt {number}: {text}",
+		"withAttachments": "Prompt med vedhæftede filer"
+	},
+	"promptInput": {
+		"removeAttachment": "Fjern vedhæftet fil",
+		"attachmentsUnsupported": "Denne model understøtter ikke vedhæftede filer",
+		"uploadFiles": "Upload filer",
+		"placeholder": "Hvordan kan jeg hjælpe dig?",
+		"errors": {
+			"noneAccepted": "Ingen filer matcher de tilladte typer.",
+			"allTooLarge": "Alle filer overskrider den maksimale størrelse.",
+			"tooMany": "For mange filer. Nogle blev ikke tilføjet.",
+			"someNotAccepted": "Nogle filer matcher ikke de tilladte typer.",
+			"someTooLarge": "Nogle filer overskrider den maksimale størrelse."
+		}
+	}
+}

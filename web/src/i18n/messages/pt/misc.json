@@ -1,0 +1,13 @@
+{
+	"appDescription": "Plataforma para criar assistentes com IA",
+	"manifestDescription": "Crie e use assistentes de IA com MCP.",
+	"resourceInUse": {
+		"title": "{resource} em uso por agentes",
+		"description": "“{name}” ainda está ativado {count, plural, one {neste agente} other {nestes # agentes}}.",
+		"detachNote": "“{name}” será desvinculado automaticamente. {count, plural, one {O agente afetado perderá} other {Os agentes afetados perderão}} {consequence}. As conversas não são afetadas.",
+		"acknowledgeLabel": "Confirmar a desvinculação e a exclusão",
+		"acknowledge": "Entendo que <strong>{name}</strong> será removido de {count, plural, one {# agente} other {# agentes}} e excluído permanentemente.",
+		"confirm": "Desvincular de {count, plural, one {# agente} other {# agentes}} e excluir",
+		"deleteFailed": "Não foi possível excluir “{name}”. Tente novamente."
+	}
+}

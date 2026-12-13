@@ -1,0 +1,61 @@
+{
+	"agents": "Agenten",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# Agent} other {# Agenten}}",
+	"effort": {
+		"label": "Denkaufwand",
+		"default": "Standard ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Verwendet von"
+	},
+	"agentPicker": {
+		"title": "Agent auswählen",
+		"description": "Ausführungen nutzen die Tools dieses Agenten",
+		"search": "Agent suchen...",
+		"empty": "Keine Agenten gefunden."
+	},
+	"multiPicker": {
+		"placeholder": "Agenten auswählen",
+		"search": "Agenten suchen",
+		"empty": "Keine Agenten gefunden",
+		"selected": "{count} ausgewählt",
+		"selectMatches": "Treffer auswählen",
+		"selectAll": "Alle auswählen"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "Die ausgewählten Agenten können die Tools von {name} nutzen. Du kannst das später bei jedem Agenten ändern.",
+		"descriptionSkill": "Die ausgewählten Agenten können {name} befolgen. Du kannst das später bei jedem Agenten ändern.",
+		"addFailed": "Hinzufügen fehlgeschlagen.",
+		"added": "{name} zu {count, plural, one {# Agenten} other {# Agenten}} hinzugefügt.",
+		"title": "{name} zu Agenten hinzufügen?",
+		"notAdded": "Nicht zu {count, plural, one {# Agenten} other {# Agenten}} hinzugefügt:",
+		"notNow": "Nicht jetzt",
+		"adding": "Wird hinzugefügt…",
+		"submit": "Zu Agenten hinzufügen",
+		"submitCount": "Zu {count, plural, one {# Agenten} other {# Agenten}} hinzufügen"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "Die ausgewählten Agenten können die Tools von {name} nutzen.",
+		"descriptionSkill": "Die ausgewählten Agenten können {name} befolgen.",
+		"updateFailed": "Aktualisierung fehlgeschlagen.",
+		"lockedNote": "{count, plural, one {Wird auch von # Agenten verwendet, den du nicht konfigurieren kannst.} other {Wird auch von # Agenten verwendet, die du nicht konfigurieren kannst.}}",
+		"notUpdated": "Bei {count, plural, one {# Agenten} other {# Agenten}} nicht aktualisiert:",
+		"changedAdded": "{name} zu {added, plural, one {# Agenten} other {# Agenten}} hinzugefügt.",
+		"changedRemoved": "{name} von {removed, plural, one {# Agenten} other {# Agenten}} entfernt.",
+		"changedBoth": "{name} zu {added, plural, one {# Agenten} other {# Agenten}} hinzugefügt und von {removed, plural, one {# Agenten} other {# Agenten}} entfernt.",
+		"add": "Zu Agenten hinzufügen",
+		"manage": "Agenten verwalten",
+		"title": "Agenten mit {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Modell auswählen",
+		"unavailable": "<name>{model}</name><muted>, nicht verfügbar</muted>",
+		"title": "Modell auswählen",
+		"description": "Wähle das Modell, das die Anweisungen ausführt",
+		"search": "Modelle suchen...",
+		"currently": "Aktuell {name}",
+		"empty": "Keine Modelle gefunden."
+	}
+}

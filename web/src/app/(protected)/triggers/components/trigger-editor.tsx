@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Braces } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Trigger, TriggerType } from "@/types/triggers";
 import {
 	buildCronExpression,
@@ -183,6 +184,9 @@ export default function TriggerEditor({
 	initialRightTab = "frequency",
 	onRightTabChange,
 }: TriggerEditorProps) {
+	const t = useTranslations("triggers.editor");
+	const tt = useTranslations("triggers");
+	const tc = useTranslations("common");
 	const createTrigger = useTriggersStore((state) => state.createTrigger);
 	const updateTrigger = useTriggersStore((state) => state.updateTrigger);
 	const triggers = useTriggersStore((state) => state.triggers);
@@ -350,7 +354,7 @@ export default function TriggerEditor({
 			}
 			onSaved(saved);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to save the trigger."));
+			setError(getApiErrorMessage(err, t("saveError")));
 		} finally {
 			setIsSaving(false);
 		}
@@ -360,9 +364,9 @@ export default function TriggerEditor({
 		if (
 			isDirty &&
 			!(await confirmDialog({
-				title: "Discard unsaved changes?",
-				description: "Your trigger edits will be lost and cannot be recovered.",
-				confirmLabel: "Discard changes",
+				title: t("discard.title"),
+				description: t("discard.description"),
+				confirmLabel: t("discard.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -376,9 +380,9 @@ export default function TriggerEditor({
 			{scopePlanDialog}
 			<SubpageHeader
 				trail={[
-					{ label: "workspace" },
-					{ label: "triggers", href: "/triggers" },
-					{ label: trigger ? slugify(trigger.name) : "new" },
+					{ label: tt("trail.workspace") },
+					{ label: tt("trail.triggers"), href: "/triggers" },
+					{ label: trigger ? slugify(trigger.name) : tt("trail.new") },
 				]}
 				badge={isDirty ? <UnsavedBadge /> : undefined}
 			>
@@ -396,7 +400,7 @@ export default function TriggerEditor({
 								}
 							: undefined
 					}
-					saveLabel={trigger ? "Save changes" : "Create trigger"}
+					saveLabel={trigger ? tc("saveChanges") : t("create")}
 				/>
 			</SubpageHeader>
 
@@ -409,7 +413,7 @@ export default function TriggerEditor({
 						</div>
 					)}
 
-					<EditorSection label="Trigger name">
+					<EditorSection label={t("name.label")}>
 						<input
 							type="text"
 							autoFocus={!trigger}
@@ -418,7 +422,7 @@ export default function TriggerEditor({
 							onChange={(e) => {
 								setField("name", e.target.value);
 							}}
-							placeholder="What does this trigger do?"
+							placeholder={t("name.placeholder")}
 							className="w-full rounded-[10px] border border-input bg-card px-3.5 py-3 text-[15px] font-semibold leading-[1.5] text-foreground outline-none transition-[border-color,box-shadow] placeholder:font-medium placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 						/>
 					</EditorSection>
@@ -432,11 +436,11 @@ export default function TriggerEditor({
 					/>
 					<div className="grid gap-3 @md:grid-cols-2">
 						<AsyncSearchSelect
-							label="Project"
+							label={t("project.label")}
 							value={form.projectId}
 							selectedOption={selectedProjectOption}
-							placeholder="Search projects"
-							emptyValueLabel="No project"
+							placeholder={t("project.placeholder")}
+							emptyValueLabel={t("project.none")}
 							loadOptions={loadProjectOptions}
 							onChange={(projectId) => {
 								setForm((current) => ({
@@ -447,11 +451,11 @@ export default function TriggerEditor({
 							}}
 						/>
 						<AsyncSearchSelect
-							label="Folder"
+							label={t("folder.label")}
 							value={form.folderId}
 							selectedOption={selectedFolderOption}
-							placeholder="Search folders"
-							emptyValueLabel="Project root"
+							placeholder={t("folder.placeholder")}
+							emptyValueLabel={t("folder.root")}
 							disabled={form.projectId === null}
 							loadOptions={loadFolderOptions}
 							onChange={(folderId) => {
@@ -462,9 +466,9 @@ export default function TriggerEditor({
 					{isDesktop ? null : selectedProject ? (
 						<div className="flex flex-wrap items-center gap-2 rounded-[8px] bg-hover px-3 py-2 text-[11.5px] leading-5 text-foreground dark:bg-white/5 dark:text-panel-dim">
 							<span>
-								Access is inherited from {selectedProject.name}.
-								{selectedProject.canManage &&
-									" Changing it here shares the whole project."}
+								{selectedProject.canManage
+									? t("project.inheritedManage", { project: selectedProject.name })
+									: t("project.inherited", { project: selectedProject.name })}
 							</span>
 							{selectedProject.canManage ? (
 								<ProjectVisibilityEditor project={selectedProject} />
@@ -490,7 +494,7 @@ export default function TriggerEditor({
 						/>
 					)}
 
-					<EditorSection label="Agent">
+					<EditorSection label={t("agent")}>
 						<AgentPicker
 							value={form.agentId}
 							onChange={(agentId) => {
@@ -510,11 +514,10 @@ export default function TriggerEditor({
 					<div className="flex items-center justify-between gap-6 rounded-[10px] border border-input bg-card px-4 py-3.5">
 						<div>
 							<p className="text-[13px] font-semibold text-foreground">
-								Push notifications
+								{tt("options.pushNotifications")}
 							</p>
 							<p className="mt-0.5 text-[12px] leading-5 text-meta dark:text-panel-dim">
-								Notify the trigger owner when a run finishes, fails or needs
-								input.
+								{t("pushNotificationsDescription")}
 							</p>
 						</div>
 						<Switch
@@ -522,7 +525,7 @@ export default function TriggerEditor({
 							onCheckedChange={(checked) => {
 								setField("notificationsEnabled", checked);
 							}}
-							aria-label="Push notifications"
+							aria-label={tt("options.pushNotifications")}
 							className="shrink-0 cursor-pointer"
 						/>
 					</div>
@@ -530,13 +533,12 @@ export default function TriggerEditor({
 					<div className="flex items-center justify-between gap-6 rounded-[10px] border border-input bg-card px-4 py-3.5">
 						<div>
 							<p className="text-[13px] font-semibold text-foreground">
-								Run once
+								{tt("options.runOnce")}
 							</p>
 							<p className="mt-0.5 text-[12px] leading-5 text-meta dark:text-panel-dim">
 								{type === "webhook"
-									? "Pause this trigger after its first webhook call, for a one-off action."
-									: "Pause this trigger as soon as it fires, for a one-off reminder."}{" "}
-								Its run and history are kept, and you can resume it later.
+									? t("runOnceWebhookDescription")
+									: t("runOnceScheduleDescription")}
 							</p>
 						</div>
 						<Switch
@@ -544,7 +546,7 @@ export default function TriggerEditor({
 							onCheckedChange={(checked) => {
 								setField("runOnce", checked);
 							}}
-							aria-label="Run once"
+							aria-label={tt("options.runOnce")}
 							className="shrink-0 cursor-pointer"
 						/>
 					</div>
@@ -552,12 +554,10 @@ export default function TriggerEditor({
 					<div className="flex items-center justify-between gap-6 rounded-[10px] border border-input bg-card px-4 py-3.5">
 						<div>
 							<p className="text-[13px] font-semibold text-foreground">
-								Complete automatically
+								{tt("options.autoComplete")}
 							</p>
 							<p className="mt-0.5 text-[12px] leading-5 text-meta dark:text-panel-dim">
-								Mark each run&apos;s conversation as completed as soon as it
-								succeeds. Failed runs and runs waiting for an approval stay
-								open.
+								{t("autoCompleteDescription")}
 							</p>
 						</div>
 						<Switch
@@ -565,12 +565,12 @@ export default function TriggerEditor({
 							onCheckedChange={(checked) => {
 								setField("autoComplete", checked);
 							}}
-							aria-label="Complete automatically"
+							aria-label={tt("options.autoComplete")}
 							className="shrink-0 cursor-pointer"
 						/>
 					</div>
 
-					<EditorSection label="Instructions" className="flex-1">
+					<EditorSection label={t("instructions.label")} className="flex-1">
 						<div className="flex min-h-[300px] flex-1 flex-col rounded-[10px] border border-input bg-sidebar p-4 transition-[border-color,box-shadow] focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] dark:bg-white/5">
 							<div className="mb-4 flex shrink-0 flex-wrap items-center gap-2 border-b border-hairline pb-3.5 dark:border-white/5">
 								<ModelPickerChip
@@ -632,7 +632,7 @@ export default function TriggerEditor({
 								onChange={(e) => {
 									setField("instructions", e.target.value);
 								}}
-								placeholder="The message sent to the agent on every run…"
+								placeholder={t("instructions.placeholder")}
 								className="w-full flex-1 resize-none border-none bg-transparent text-[12.5px] leading-[1.7] text-foreground placeholder:text-meta dark:placeholder:text-panel-dim focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 							/>
 						</div>
@@ -645,9 +645,12 @@ export default function TriggerEditor({
 						tabs={[
 							{
 								key: "frequency",
-								label: type === "schedule" ? "Frequency" : "Webhook",
+								label:
+									type === "schedule"
+										? tt("tabs.frequency")
+										: tt("tabs.webhook"),
 							},
-							...triggerResourceTabs(agentState.agent),
+							...triggerResourceTabs(agentState.agent, tt),
 						]}
 						value={rightTab}
 						onChange={(tab) => {
@@ -700,7 +703,7 @@ export default function TriggerEditor({
 								</div>
 								<div className="border-t border-hairline px-4.5 pt-2.5 pb-1.5 dark:border-white/5">
 									<div className="px-0.5 pb-1 text-[10.5px] font-semibold text-meta dark:text-panel-dim">
-										Next runs
+										{tt("nextRuns.title")}
 									</div>
 									<NextRunsCard
 										bare
@@ -714,11 +717,10 @@ export default function TriggerEditor({
 								<div className="flex gap-3.5 p-5">
 									<div>
 										<p className="text-[14px] font-semibold text-foreground">
-											A unique URL will be generated
+											{t("webhook.title")}
 										</p>
 										<p className="mt-1 text-[12.5px] leading-5 text-meta dark:text-panel-dim">
-											Each POST starts a fresh thread. You can copy the endpoint
-											after creating the trigger.
+											{t("webhook.description")}
 										</p>
 									</div>
 								</div>
@@ -726,7 +728,7 @@ export default function TriggerEditor({
 									<div className="mb-3 flex items-center gap-2">
 										<Braces className="size-3.5 text-brand dark:text-panel-terminal" />
 										<span className="text-[11px] font-semibold text-foreground">
-											Optional POST overrides
+											{t("webhook.overrides")}
 										</span>
 									</div>
 									<CodeBlock
@@ -740,8 +742,7 @@ export default function TriggerEditor({
 										className="bg-panel"
 									/>
 									<p className="mt-3 text-[11.5px] leading-5 text-meta dark:text-panel-dim">
-										Any omitted value falls back to this trigger&apos;s
-										configuration.
+										{t("webhook.fallback")}
 									</p>
 								</div>
 							</div>

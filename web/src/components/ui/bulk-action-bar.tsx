@@ -1,6 +1,7 @@
 "use client";
 
 import { Trash2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 
@@ -48,13 +49,15 @@ export function BulkActionBar({
 	showWhenEmpty = false,
 	className,
 }: BulkActionBarProps) {
+	const t = useTranslations("ui.bulk");
+	const tc = useTranslations("common");
 	if (selectedCount === 0) {
 		if (!showWhenEmpty || totalCount === 0) return null;
 		return (
 			<div className={cn("mb-3 flex items-center gap-2 px-1", className)}>
 				<Checkbox
 					checked={false}
-					aria-label={`Select all ${totalCount} items`}
+					aria-label={t("selectAllCount", { count: totalCount })}
 					onCheckedChange={onToggleAll}
 				/>
 				<button
@@ -62,7 +65,7 @@ export function BulkActionBar({
 					onClick={onToggleAll}
 					className="cursor-pointer text-[11.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
 				>
-					Select all
+					{t("selectAll")}
 				</button>
 				<span className="font-mono text-[10.5px] text-ghost">{totalCount}</span>
 			</div>
@@ -84,11 +87,11 @@ export function BulkActionBar({
 		>
 			<Checkbox
 				checked={allSelected ? true : someSelected ? "indeterminate" : false}
-				aria-label={allSelected ? "Unselect all" : "Select all"}
+				aria-label={allSelected ? t("unselectAll") : t("selectAll")}
 				onCheckedChange={onToggleAll}
 			/>
 			<span className="text-[11.5px] font-semibold text-foreground dark:text-foreground">
-				{selectedCount} selected
+				{t("selectedCount", { count: selectedCount })}
 			</span>
 			<button
 				type="button"
@@ -96,7 +99,7 @@ export function BulkActionBar({
 				className="ml-1 inline-flex cursor-pointer items-center gap-1 text-[11.5px] font-medium text-meta transition-colors hover:text-foreground dark:text-panel-dim"
 			>
 				<X className="size-3" />
-				Clear
+				{tc("clear")}
 			</button>
 			<div className="ml-auto flex flex-wrap items-center justify-end gap-2">
 				{menu}

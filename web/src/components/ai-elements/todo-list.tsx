@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import { memo } from "react";
 
 interface Todo {
@@ -13,6 +14,7 @@ interface TodoProgressBarProps {
 }
 
 const TodoProgressBar = memo(({ todos }: TodoProgressBarProps) => {
+	const t = useTranslations("aiElements.todoList");
 	const completed = todos.filter((t) => t.status === "completed").length;
 	const total = todos.length;
 	const pct = total > 0 ? (completed / total) * 100 : 0;
@@ -25,9 +27,7 @@ const TodoProgressBar = memo(({ todos }: TodoProgressBarProps) => {
 					style={{ width: `${pct}%` }}
 				/>
 			</div>
-			<span>
-				{completed}/{total} tasks
-			</span>
+			<span>{t("progress", { completed, total })}</span>
 		</div>
 	);
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { Brain, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { effortLabel } from "@/lib/reasoning-effort";
 import { useModelsStore } from "@/stores/models-store";
@@ -22,6 +23,7 @@ export function EffortPickerChip({
 	onChange,
 	disabled,
 }: EffortPickerChipProps) {
+	const t = useTranslations("editor.effort");
 	const model = useModelsStore((state) =>
 		state.models.find((candidate) => candidate.id === modelId),
 	);
@@ -33,11 +35,10 @@ export function EffortPickerChip({
 
 	if (levels.length === 0 && !effective) return null;
 
-	const label = effective
-		? effortLabel(effective)
-		: modelDefault
-			? `Default (${effortLabel(modelDefault)})`
-			: "Auto";
+	const defaultLabel = modelDefault
+		? t("default", { level: effortLabel(modelDefault) })
+		: t("auto");
+	const label = effective ? effortLabel(effective) : defaultLabel;
 
 	const chip = (
 		<span
@@ -60,11 +61,9 @@ export function EffortPickerChip({
 			align="start"
 			className="[&_[role=menuitem]+[role=menuitem]]:mt-0.5"
 			items={[
-				{ sectionLabel: "Reasoning effort" },
+				{ sectionLabel: t("label") },
 				{
-					label: modelDefault
-						? `Default (${effortLabel(modelDefault)})`
-						: "Auto",
+					label: defaultLabel,
 					active: !effective,
 					onClick: () => {
 						onChange(null);
@@ -79,7 +78,7 @@ export function EffortPickerChip({
 				})),
 			]}
 			trigger={
-				<button type="button" aria-label="Reasoning effort">
+				<button type="button" aria-label={t("label")}>
 					{chip}
 				</button>
 			}

@@ -1,0 +1,61 @@
+{
+	"agents": "Agents",
+	"agentFallback": "Agent",
+	"agentCount": "{count, plural, one {# agent} other {# agents}}",
+	"effort": {
+		"label": "Reasoning effort",
+		"default": "Default ({level})",
+		"auto": "Auto"
+	},
+	"usedBy": {
+		"title": "Used by"
+	},
+	"agentPicker": {
+		"title": "Select an agent",
+		"description": "Runs execute with this agent's tools",
+		"search": "Search for an agent...",
+		"empty": "No agents found."
+	},
+	"multiPicker": {
+		"placeholder": "Select agents",
+		"search": "Search agents",
+		"empty": "No agents found",
+		"selected": "{count} selected",
+		"selectMatches": "Select matches",
+		"selectAll": "Select all"
+	},
+	"addToAgents": {
+		"descriptionMcpServer": "The agents you pick can use the tools of {name}. You can change this later from each agent.",
+		"descriptionSkill": "The agents you pick can follow {name}. You can change this later from each agent.",
+		"addFailed": "Could not add it.",
+		"added": "{name} added to {count, plural, one {# agent} other {# agents}}.",
+		"title": "Add {name} to agents?",
+		"notAdded": "Not added to {count, plural, one {# agent} other {# agents}}:",
+		"notNow": "Not now",
+		"adding": "Adding…",
+		"submit": "Add to agents",
+		"submitCount": "Add to {count, plural, one {# agent} other {# agents}}"
+	},
+	"manageAgents": {
+		"descriptionMcpServer": "The agents you pick can use the tools of {name}.",
+		"descriptionSkill": "The agents you pick can follow {name}.",
+		"updateFailed": "Could not update it.",
+		"lockedNote": "Also used by {count, plural, one {# agent} other {# agents}} you cannot configure.",
+		"notUpdated": "Not updated on {count, plural, one {# agent} other {# agents}}:",
+		"changedAdded": "{name} added to {added, plural, one {# agent} other {# agents}}.",
+		"changedRemoved": "{name} removed from {removed, plural, one {# agent} other {# agents}}.",
+		"changedBoth": "{name} added to {added, plural, one {# agent} other {# agents}} and removed from {removed, plural, one {# agent} other {# agents}}.",
+		"add": "Add to agents",
+		"manage": "Manage agents",
+		"title": "Agents using {name}"
+	},
+	"modelPicker": {
+		"placeholder": "Select model",
+		"unavailable": "<name>{model}</name><muted>, unavailable</muted>",
+		"title": "Select a model",
+		"description": "Choose the model running the instructions",
+		"search": "Search models...",
+		"currently": "Currently {name}",
+		"empty": "No models found."
+	}
+}

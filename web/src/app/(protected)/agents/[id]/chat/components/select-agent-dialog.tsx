@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import {
 	Dialog,
@@ -24,6 +25,7 @@ export function SelectAgentDialog({
 	onOpenChange,
 	onAgentSelect,
 }: SelectAgentDialogProps) {
+	const t = useTranslations("chat.selectAgent");
 	const router = useRouter();
 	const [searchQuery, setSearchQuery] = useState("");
 	const agents = useAgentsStore((state) => state.agents);
@@ -48,16 +50,16 @@ export function SelectAgentDialog({
 			>
 				{/* Header */}
 				<div className="px-6 pt-6">
-					<DialogTitle>Chat with an agent</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 					<DialogDescription className="mt-1.5">
-						Select an agent to start a conversation
+						{t("description")}
 					</DialogDescription>
 				</div>
 
 				{/* Search */}
 				<div className="px-6 pt-4 pb-1">
 					<SearchBar
-						placeholder="Search for an agent..."
+						placeholder={t("searchPlaceholder")}
 						value={searchQuery}
 						onChange={setSearchQuery}
 					/>
@@ -94,7 +96,7 @@ export function SelectAgentDialog({
 					))}
 					{filteredAgents.length === 0 && (
 						<p className="text-center text-[13px] text-meta dark:text-panel-dim font-medium py-8">
-							No agents found.
+							{t("empty")}
 						</p>
 					)}
 				</div>

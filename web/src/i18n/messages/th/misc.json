@@ -1,0 +1,13 @@
+{
+	"appDescription": "แพลตฟอร์มสำหรับสร้างผู้ช่วยที่ขับเคลื่อนด้วย AI",
+	"manifestDescription": "สร้างและใช้งานผู้ช่วย AI ที่ขับเคลื่อนด้วย MCP",
+	"resourceInUse": {
+		"title": "{resource} ถูกกำหนดให้กับเอเจนต์",
+		"description": "“{name}” ยังเปิดใช้อยู่ใน{count, plural, other {เอเจนต์ # รายการนี้}}",
+		"detachNote": "“{name}” จะถูกถอดออกโดยอัตโนมัติ {count, plural, other {เอเจนต์}}ที่ได้รับผลกระทบจะสูญเสีย{consequence} เธรดจะไม่ได้รับผลกระทบ",
+		"acknowledgeLabel": "ยืนยันการถอดออกและลบ",
+		"acknowledge": "ฉันเข้าใจว่า <strong>{name}</strong> จะถูกถอดออกจาก{count, plural, other {เอเจนต์ # รายการ}}และถูกลบอย่างถาวร",
+		"confirm": "ถอดออกจาก{count, plural, other {เอเจนต์ # รายการ}}และลบ",
+		"deleteFailed": "ไม่สามารถลบ “{name}” ได้ โปรดลองอีกครั้ง"
+	}
+}

@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Project unavailable",
+		"description": "This project was removed, belongs to another workspace, or is no longer shared with you.",
+		"returnToWorkspace": "Return to workspace"
+	},
+	"error": {
+		"title": "Project could not be loaded",
+		"description": "Try loading it again. If the problem continues, return to the workspace.",
+		"returnToWorkspace": "Return to workspace"
+	},
+	"panelActions": {
+		"unsavedChanges": "Unsaved changes",
+		"discard": "Discard"
+	},
+	"markdown": {
+		"imageOmitted": "[Image omitted]",
+		"preview": "Preview",
+		"edit": "Edit",
+		"source": "Source",
+		"emptyEditable": "{label} Double-click to edit it."
+	},
+	"folderDialog": {
+		"saveFailed": "The folder could not be saved.",
+		"moveTitle": "Rename or move folder",
+		"createTitle": "New context folder",
+		"moveDescription": "Its files and subfolders follow it. Use / to move it into another folder.",
+		"createDescription": "Use / to nest folders, for example specs/backend.",
+		"pathLabel": "Folder path",
+		"moveSubmit": "Move folder",
+		"createSubmit": "Create folder"
+	},
+	"list": {
+		"title": "Projects",
+		"intro": "Conversations, triggers and shared context grouped by project. Drag a project to change its place in your list and in the sidebar.",
+		"searchPlaceholder": "Search projects…",
+		"newProject": "New project",
+		"createProject": "Create project",
+		"editProject": "Edit project",
+		"deleteProject": "Delete project",
+		"deleteFailed": "The project could not be deleted.",
+		"deleteConfirm": {
+			"title": "Delete {name}?",
+			"description": "Conversations and triggers will be detached from this project. This cannot be undone."
+		},
+		"empty": {
+			"title": "No projects yet",
+			"description": "A project keeps related conversations, triggers and context files together."
+		},
+		"noMatch": "No project matches this search.",
+		"counts": "{conversations, plural, one {# conversation} other {# conversations}}",
+		"countsWithTriggers": "{conversations, plural, one {# conversation} other {# conversations}} / {triggers, plural, one {# trigger} other {# triggers}}",
+		"visibility": {
+			"personal": "Personal",
+			"teams": "Teams",
+			"workspace": "Workspace"
+		},
+		"moreOptions": "More options for {name}"
+	},
+	"dnd": {
+		"moveFailed": "This item could not be moved."
+	},
+	"sidePanel": {
+		"loadFailed": "This project could not be loaded.",
+		"noFiles": "This project has no context files yet.",
+		"searchPlaceholder": "Search files",
+		"searchLabel": "Search context files",
+		"noMatch": "No file matches this search.",
+		"contextTitle": "Context",
+		"instructionsTitle": "Instructions",
+		"unavailable": "Unavailable",
+		"loading": "Loading",
+		"contextMeta": "{name} / {count, plural, one {# file} other {# files}}",
+		"discardConfirm": {
+			"title": "Discard your changes?",
+			"description": "The project instructions have unsaved changes.",
+			"confirm": "Discard"
+		},
+		"openInProject": "Open in project"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Todo list",
+		"table": "Table"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} done",
+		"rowCount": "{count, plural, one {# row} other {# rows}}",
+		"loadFailed": "This file could not be loaded.",
+		"contextFile": "Context file",
+		"unavailable": "Unavailable",
+		"loading": "Loading",
+		"openInProject": "Open in project",
+		"empty": "This file is empty."
+	},
+	"instructions": {
+		"saved": "System prompt saved.",
+		"conflict": "The project changed elsewhere. Review the latest version before discarding your draft.",
+		"reloadFailed": "The latest project could not be loaded.",
+		"saveFailed": "The system prompt could not be saved.",
+		"title": "Project instructions",
+		"description": "Applied to every conversation and trigger in this project, on top of the instructions of each agent.",
+		"changedElsewhere": "The system prompt changed elsewhere. Your draft is preserved.",
+		"discardAndReload": "Discard draft and reload",
+		"empty": "No instructions yet.",
+		"placeholder": "Describe the project, its goals, constraints, and working conventions.",
+		"stats": "Markdown / {count, plural, one {# character} other {# characters}} /",
+		"saveHint": "Press <key>⌘</key> <key>S</key> to save",
+		"readOnly": "You have read-only access to this project."
+	},
+	"tabs": {
+		"explorer": "Explorer",
+		"instructions": "Instructions",
+		"context": "Context",
+		"unsavedChanges": "Unsaved changes"
+	},
+	"dateEditor": {
+		"pickLabel": "Pick a date for {label}",
+		"typeLabel": "Type a date for {label}",
+		"placeholder": "YYYY-MM-DD or DD/MM/YYYY",
+		"invalid": "This is not a date.",
+		"previousMonth": "Previous month",
+		"nextMonth": "Next month",
+		"today": "Today"
+	},
+	"columnTypes": {
+		"text": "Text",
+		"number": "Number",
+		"percent": "Percent",
+		"date": "Date",
+		"checkbox": "Checkbox",
+		"url": "Link",
+		"relation": "Relation",
+		"markdownRef": "Markdown reference",
+		"todoListRef": "Todo list reference",
+		"todoItemRef": "Todo item reference"
+	},
+	"tableErrors": {
+		"cellTooLong": "A table cell can contain at most {max, number} characters",
+		"tooManyLinks": "A reference cell can link at most {max, number} items",
+		"invalidValue": "\"{value}\" is not valid in the column \"{column}\" ({type})",
+		"onlyRelationLinks": "Only a relation column links to a table, not \"{column}\"",
+		"relationNeedsTarget": "The relation column \"{column}\" needs the table it links to",
+		"columnNameRequired": "A column needs a name",
+		"columnNameTooLong": "A column name can contain at most {max, number} characters",
+		"columnNameTaken": "A column is already named \"{name}\"",
+		"columnNotFound": "Column \"{column}\" not found",
+		"rowNotFound": "Row \"{row}\" not found",
+		"tooManyColumns": "A table can contain at most {max, number} columns",
+		"columnIdTaken": "The column id {id} is already used",
+		"cannotRetarget": "The column \"{column}\" cannot link to that table: \"{value}\" does not fit",
+		"cannotConvert": "The column \"{column}\" cannot change to the type {type}: \"{value}\" does not fit",
+		"tooManyRows": "A table can contain at most {max, number} rows"
+	},
+	"table": {
+		"editCell": "Edit {column}",
+		"openLinkHint": "{url} (Cmd or Ctrl + click to open)",
+		"missingTable": "a missing table",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Delete this row?} other {Delete # rows?}}",
+			"description": "Their cells will be removed from the table."
+		},
+		"deleteRows": "{count, plural, one {Delete row} other {Delete # rows}}",
+		"deleteColumnConfirm": {
+			"title": "Delete the column {column}?",
+			"description": "{count, plural, one {Its # filled cell will be removed.} other {Its # filled cells will be removed.}}"
+		},
+		"deleteColumn": "Delete column",
+		"sortAscending": "Sort ascending",
+		"sortDescending": "Sort descending",
+		"clearSort": "Clear sort",
+		"editFilter": "Edit filter",
+		"filter": "Filter",
+		"clearFilter": "Clear filter",
+		"insertColumnLeft": "Insert column left",
+		"insertColumnRight": "Insert column right",
+		"moveLeft": "Move left",
+		"moveRight": "Move right",
+		"type": "Type",
+		"relationToTable": "Relation to a table",
+		"thisTable": "{path} (this table)",
+		"noTables": "No table in this project yet",
+		"deleteAboveConfirm": "{count, plural, one {Delete the row above?} other {Delete the # rows above?}}",
+		"deleteBelowConfirm": "{count, plural, one {Delete the row below?} other {Delete the # rows below?}}",
+		"insertRowAbove": "Insert row above",
+		"insertRowBelow": "Insert row below",
+		"moveUp": "Move up",
+		"moveDown": "Move down",
+		"deleteRowsAbove": "{count, plural, one {Delete row above} other {Delete # rows above}}",
+		"deleteRowsBelow": "{count, plural, one {Delete row below} other {Delete # rows below}}",
+		"empty": {
+			"title": "No columns yet",
+			"description": "Add a column, paste cells from a spreadsheet, or let the agent fill this table through the project tools."
+		},
+		"addColumn": "Add column",
+		"gridLabel": "Table",
+		"uncheckAllRows": "Uncheck all rows",
+		"checkAllRows": "Check all rows",
+		"columnName": "Column name",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relation to {target})",
+		"relationColumnNoTarget": "{column} (relation: choose its table in the column menu)",
+		"filtered": "Filtered",
+		"sortedAscendingLabel": "Sorted ascending by {column}, sort descending",
+		"sortedDescendingLabel": "Sorted descending by {column}, clear sort",
+		"sortedAscendingHint": "Sorted ascending. Click to sort descending",
+		"sortedDescendingHint": "Sorted descending. Click to clear",
+		"columnActions": "{column} column actions",
+		"clearFilters": "Clear filters",
+		"filterColumn": "Filter {column}",
+		"checked": "Checked",
+		"unchecked": "Unchecked",
+		"checkRow": "Check row {row}",
+		"selectRow": "Select row {row}",
+		"rowActions": "Row {row} actions",
+		"newRow": "New row",
+		"noRows": "No rows yet.",
+		"noMatch": "No row matches these filters.",
+		"checkedRows": "Checked rows",
+		"rowsChecked": "{count, plural, one {# row checked} other {# rows checked}}",
+		"uncheck": "Uncheck"
+	},
+	"relations": {
+		"searchMarkdown": "Search Markdown files",
+		"searchTodoLists": "Search todo lists",
+		"searchTodoItems": "Search todo items",
+		"searchAll": "Search files, todos and rows",
+		"searchRowsOf": "Search rows of {table}",
+		"searchRows": "Search rows",
+		"loading": "Loading",
+		"missing": "This item no longer exists",
+		"remove": "Remove {label}",
+		"removeLink": "Remove link",
+		"linkTo": "Link to {column}",
+		"searchFailed": "The search failed.",
+		"searching": "Searching",
+		"noMatch": "Nothing matches."
+	},
+	"todos": {
+		"comment": "Comment",
+		"commentPlaceholder": "Add a comment (Enter to save, Esc to skip)",
+		"reorderHint": "Drag to reorder. Use Arrow Up or Arrow Down from this handle.",
+		"reorder": "Reorder {text}",
+		"complete": "Complete {text}",
+		"reopenItem": "Reopen {text}",
+		"todoText": "Todo text",
+		"edit": "Edit",
+		"abandoned": "Abandoned",
+		"editComment": "Edit comment",
+		"commentOn": "Comment on {text}",
+		"addComment": "Add a comment",
+		"abandonItem": "Abandon {text}",
+		"reopen": "Reopen",
+		"abandonHint": "Abandon: noted, but won't be done",
+		"deleteItem": "Delete {text}",
+		"abandonedAt": "Abandoned {date}",
+		"doneAt": "Done {date}",
+		"progress": "{done}/{total} done",
+		"progressWithAbandoned": "{done}/{total} done / {abandoned} abandoned",
+		"newTodo": "New todo",
+		"newTodoPlaceholder": "Add a todo and press Enter",
+		"addTodo": "Add todo",
+		"nothingLeft": "Nothing left to do.",
+		"closedSection": "Done & abandoned",
+		"empty": {
+			"title": "No todos yet",
+			"description": "Add items here, or let the agent fill this list through the project tools."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "More options for {name}",
+			"newFile": "New file",
+			"newTodoList": "New todo list",
+			"newTable": "New table",
+			"newSubfolder": "New subfolder",
+			"renameOrMove": "Rename or move",
+			"changeColor": "Change color",
+			"deleteFolder": "Delete folder",
+			"label": "Context files"
+		},
+		"kindFilters": {
+			"all": "All files",
+			"markdown": "Markdown files",
+			"todo": "Todo lists",
+			"table": "Tables"
+		},
+		"loadFailed": "The context file could not be loaded.",
+		"discardConfirm": {
+			"title": "Discard context file changes?",
+			"description": "Your unsaved changes to this context file will be lost.",
+			"confirm": "Discard changes",
+			"cancel": "Keep editing"
+		},
+		"saved": "Context file saved.",
+		"created": "Context file created.",
+		"saveConflict": "This file changed elsewhere. Your draft is preserved until you choose what to do.",
+		"reloadFailed": "The latest context file could not be loaded.",
+		"saveFailed": "The context file could not be saved.",
+		"deleteFileConfirm": {
+			"title": "Delete {path}?",
+			"description": "This context file will be removed permanently."
+		},
+		"deleteFile": "Delete file",
+		"deleted": "Context file deleted.",
+		"deleteConflict": "This file changed elsewhere. Review the latest version before deleting it.",
+		"deleteFailed": "The context file could not be deleted.",
+		"todoErrors": {
+			"add": "The todo could not be added.",
+			"update": "The todo could not be updated.",
+			"comment": "The comment could not be saved.",
+			"move": "The todo could not be moved.",
+			"delete": "The todo could not be deleted."
+		},
+		"tableUpdateFailed": "The table could not be updated.",
+		"deleteFolderConfirm": {
+			"title": "Delete {name}?",
+			"filesAndFolders": "This permanently deletes {files, plural, one {# file} other {# files}} and {folders, plural, one {# subfolder} other {# subfolders}} inside it. This cannot be undone.",
+			"files": "This permanently deletes {files, plural, one {# file} other {# files}} inside it. This cannot be undone.",
+			"folders": "This permanently deletes {folders, plural, one {# subfolder} other {# subfolders}} inside it. This cannot be undone.",
+			"empty": "This empty folder will be removed."
+		},
+		"folderDeleted": "{name} was deleted.",
+		"folderDeleteFailed": "The folder could not be deleted.",
+		"saveBeforeMove": "Save or discard your changes before moving this file.",
+		"fileMoveFailed": "The file could not be moved.",
+		"folderMoveFailed": "The folder could not be moved.",
+		"refreshFailed": "The project context could not be refreshed.",
+		"collapseAllFolders": "Collapse all folders",
+		"expandAllFolders": "Expand all folders",
+		"collapseAll": "Collapse all",
+		"expandAll": "Expand all",
+		"refresh": "Refresh context",
+		"newItem": "New context item",
+		"newFolder": "New folder",
+		"files": "Files",
+		"searchPlaceholder": "Search files",
+		"searchLabel": "Search context files",
+		"clearSearch": "Clear search",
+		"filterByType": "Filter by type: {kind}",
+		"showing": "{kind, select, markdown {Showing Markdown files} todo {Showing todo lists} table {Showing tables} other {Showing all files}}",
+		"show": "Show",
+		"noFiles": "No context files",
+		"noMatch": "No matching files",
+		"clearFilters": "Clear filters",
+		"folderColorFailed": "The folder color could not be saved.",
+		"rowCount": "{count, plural, one {# row} other {# rows}}",
+		"columnCount": "{count, plural, one {# column} other {# columns}}",
+		"revision": "revision {revision}",
+		"resize": "Resize context files",
+		"remoteChanged": "This file changed elsewhere. Your draft is preserved.",
+		"remoteDeleted": "This file was deleted elsewhere. Your draft is preserved.",
+		"discardAndReload": "Discard draft and reload",
+		"discardDraft": "Discard draft",
+		"keepAsNew": "Keep as a new file",
+		"pathLabel": "Context file path",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "This file is empty.",
+		"contentLabel": "Context file content",
+		"contentPlaceholder": "# Project context",
+		"emptyTitle": "No context yet",
+		"selectTitle": "Select a context file",
+		"emptyDescription": "Markdown files, todo lists and tables give the agent durable project knowledge.",
+		"drawerDescription": "Markdown files, todo lists and tables shared with the agent.",
+		"contextFile": "Context file"
+	},
+	"detail": {
+		"untitledConversation": "Untitled conversation",
+		"identity": {
+			"nameSaveFailed": "The project name could not be saved.",
+			"iconSaveFailed": "The project icon could not be saved.",
+			"changeEmoji": "Change project emoji",
+			"useFolderIcon": "Use folder icon",
+			"name": "Project name",
+			"saving": "Saving project identity"
+		},
+		"description": {
+			"saveFailed": "The project description could not be saved.",
+			"fallback": "Folders, conversations, and triggers at the top level of this project",
+			"label": "Project description",
+			"placeholder": "Add a project description",
+			"saving": "Saving project description"
+		},
+		"view": {
+			"directory": "Directory view",
+			"split": "Split tree view"
+		},
+		"moreOptions": "More options for {name}",
+		"menu": {
+			"newFolder": "New folder",
+			"renameOrMove": "Rename or move",
+			"changeColor": "Change color",
+			"emptyFolder": "Empty folder",
+			"deleteFolder": "Delete folder",
+			"markRead": "Mark as read",
+			"markUnread": "Mark as unread",
+			"markComplete": "Mark as complete",
+			"reopen": "Reopen",
+			"moveConversation": "Move or detach conversation",
+			"rename": "Rename",
+			"deleteConversation": "Delete conversation",
+			"moveTrigger": "Move or detach trigger"
+		},
+		"select": "Select {title}",
+		"triggerActive": "Active",
+		"triggerPaused": "Paused",
+		"collapse": "Collapse {name}",
+		"expand": "Expand {name}",
+		"treeLabel": "Project content",
+		"noAgent": "Create or request access to an agent first.",
+		"deleteFolderConfirm": {
+			"title": "Delete {name}?",
+			"description": "Its conversations, triggers, and child folders will move up one level."
+		},
+		"folderDeleteFailed": "The folder could not be deleted.",
+		"counts": {
+			"conversations": "{count, plural, one {# conversation} other {# conversations}}",
+			"triggers": "{count, plural, one {# trigger} other {# triggers}}",
+			"folders": "{count, plural, one {# folder} other {# folders}}"
+		},
+		"alreadyEmpty": "{name} is already empty.",
+		"emptyFolderConfirm": {
+			"title": "Empty {name}?",
+			"description": "This permanently deletes {summary} inside it, including everything in child folders. The folder itself stays. This cannot be undone."
+		},
+		"folderEmptied": "{name} was emptied.",
+		"folderEmptyFailed": "The folder could not be emptied.",
+		"deleteProjectConfirm": {
+			"title": "Delete {name}?",
+			"description": "Conversations and triggers will be detached from this project. This cannot be undone."
+		},
+		"deleteProject": "Delete project",
+		"projectDeleteFailed": "The project could not be deleted.",
+		"conversationUpdateFailed": "The conversation could not be updated.",
+		"unknownAgent": "Unknown agent",
+		"completed": "Completed",
+		"folderColorFailed": "The folder color could not be saved.",
+		"bulkOptions": "Bulk options",
+		"bulkOptionsLabel": "{count, plural, one {Bulk options for # selected conversation} other {Bulk options for # selected conversations}}",
+		"empty": {
+			"searchTitle": "No project resources found",
+			"folderTitle": "This folder is empty",
+			"projectTitle": "Nothing in this project yet",
+			"searchDescription": "Try another folder, conversation, or trigger name.",
+			"description": "Start a conversation or create a folder to organize project work."
+		},
+		"newConversation": "New conversation",
+		"sections": {
+			"folders": "Folders",
+			"conversations": "Conversations",
+			"triggers": "Triggers"
+		},
+		"accessLost": {
+			"title": "Project access changed",
+			"description": "This project was removed or is no longer available in the current workspace.",
+			"returnToWorkspace": "Return to workspace"
+		},
+		"breadcrumb": {
+			"workspace": "workspace",
+			"projects": "projects"
+		},
+		"readOnly": "You can view this project but cannot change it.",
+		"newShort": "New",
+		"tree": {
+			"title": "Project tree",
+			"description": "Browse the folders and conversations of this project.",
+			"open": "Open project tree"
+		},
+		"backTo": "Back to {name}",
+		"searchResults": "Search results",
+		"allContent": "All content",
+		"resultsFor": "{count, plural, one {# result} other {# results}} for \"{query}\"",
+		"inPath": "In {path}",
+		"searchPlaceholder": "Search this project",
+		"searchLabel": "Search folders, conversations, and triggers",
+		"deleteConversationsConfirm": {
+			"one": "Delete this conversation?",
+			"selected": "Delete selected conversations?",
+			"description": "Messages and run history will be removed permanently. This cannot be undone."
+		},
+		"deleteFailed": "Delete failed."
+	}
+}

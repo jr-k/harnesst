@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { KeyRound, LogIn, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Switch } from "@/components/ui/switch";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import * as authApi from "@/lib/api/resources/auth";
@@ -23,6 +24,8 @@ interface Props {
 }
 
 export default function WorkspaceAuthentication({ onForbidden }: Props) {
+	const t = useTranslations("settings.workspaceAuth");
+	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
 	const user = useUserStore((state) => state.user);
 	const [settings, setSettings] =
@@ -73,13 +76,13 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setSettings(updated);
 			setClientId("");
 			setClientSecret("");
-			setStatus("Authentication settings saved.");
+			setStatus(t("status.saved"));
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) onForbidden();
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not save authentication settings.",
+					: t("errors.save"),
 			);
 		} finally {
 			setSaving(false);
@@ -100,7 +103,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setSettings(updated);
 			setExclusive(updated.googleExclusive);
 			setStatus(
-				checked ? "Google authentication enabled." : "Google authentication disabled.",
+				checked ? t("status.googleEnabled") : t("status.googleDisabled"),
 			);
 		} catch (error: unknown) {
 			setEnabled(!checked);
@@ -108,7 +111,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not update authentication settings.",
+					: t("errors.update"),
 			);
 		} finally {
 			setSaving(false);
@@ -127,8 +130,8 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setEnforceTwoFactor(updated.enforceTwoFactor);
 			setStatus(
 				checked
-					? "Two-factor authentication is now required."
-					: "Two-factor authentication is no longer required.",
+					? t("status.twoFactorRequired")
+					: t("status.twoFactorNotRequired"),
 			);
 			if (checked && user && !user.twoFactorEnabled) {
 				window.location.assign("/two-factor/setup");
@@ -139,7 +142,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not update the two-factor authentication requirement.",
+					: t("errors.twoFactor"),
 			);
 		} finally {
 			setSaving(false);
@@ -149,10 +152,9 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 	const removeCredentials = async () => {
 		if (
 			!(await confirmDialog({
-				title: "Remove Google OAuth credentials?",
-				description:
-					"Google sign-in will be disabled until new credentials are configured.",
-				confirmLabel: "Remove credentials",
+				title: t("remove.title"),
+				description: t("remove.description"),
+				confirmLabel: t("remove.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -167,13 +169,13 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			setExclusive(false);
 			setClientId("");
 			setClientSecret("");
-			setStatus("Google OAuth credentials removed.");
+			setStatus(t("status.removed"));
 		} catch (error: unknown) {
 			if (isApiError(error) && error.status === 403) onForbidden();
 			setStatus(
 				isApiError(error) && error.detail
 					? error.detail
-					: "Could not remove Google OAuth credentials.",
+					: t("errors.remove"),
 			);
 		} finally {
 			setSaving(false);
@@ -182,18 +184,18 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 
 	return (
 		<div>
-			<SettingsSection title="Security">
+			<SettingsSection title={t("security")}>
 				<SettingsRow
 					icon={
 						<SettingsIconTile>
 							<ShieldCheck className="size-4" />
 						</SettingsIconTile>
 					}
-					title="Require two-factor authentication"
-					description="Members without an authenticator app must set one up before they can use this workspace."
+					title={t("twoFactor.title")}
+					description={t("twoFactor.description")}
 					control={
 						<Switch
-							aria-label="Enforce 2FA for all users"
+							aria-label={t("twoFactor.label")}
 							checked={enforceTwoFactor}
 							disabled={saving}
 							onCheckedChange={(checked) => {
@@ -205,8 +207,8 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			</SettingsSection>
 
 			<SettingsSection
-				title="Sign-in methods"
-				description="Password sign-in is always available unless Google-only authentication is on."
+				title={t("methods.title")}
+				description={t("methods.description")}
 			>
 				<SettingsRow
 					icon={
@@ -217,12 +219,12 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 					title="Google"
 					description={
 						settings.isConfigured
-							? `Configured, client ID ending in ${settings.clientIdLast4}`
-							: "Not configured"
+							? t("google.configured", { last4: settings.clientIdLast4 ?? "" })
+							: t("google.notConfigured")
 					}
 					control={
 						<Switch
-							aria-label="Enable Google authentication"
+							aria-label={t("google.label")}
 							checked={enabled}
 							disabled={saving}
 							onCheckedChange={(checked) => {
@@ -234,20 +236,20 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 				{enabled && (
 					<div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
 						<label className="block">
-							<span className={settingsLabelClass}>Client ID</span>
+							<span className={settingsLabelClass}>{t("google.clientId")}</span>
 							<input
 								value={clientId}
 								onChange={(event) => {
 									setClientId(event.target.value);
 								}}
 								placeholder={
-									settings.isConfigured ? "Leave blank to keep current" : ""
+									settings.isConfigured ? t("google.keepCurrent") : ""
 								}
 								className={settingsInputClass}
 							/>
 						</label>
 						<label className="block">
-							<span className={settingsLabelClass}>Client secret</span>
+							<span className={settingsLabelClass}>{t("google.clientSecret")}</span>
 							<input
 								type="password"
 								value={clientSecret}
@@ -255,13 +257,13 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 									setClientSecret(event.target.value);
 								}}
 								placeholder={
-									settings.isConfigured ? "Leave blank to keep current" : ""
+									settings.isConfigured ? t("google.keepCurrent") : ""
 								}
 								className={settingsInputClass}
 							/>
 						</label>
 						<label className="block sm:col-span-2">
-							<span className={settingsLabelClass}>Authorized redirect URI</span>
+							<span className={settingsLabelClass}>{t("google.redirectUri")}</span>
 							<input
 								readOnly
 								value={settings.callbackUrl}
@@ -277,11 +279,11 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 								<KeyRound className="size-4" />
 							</SettingsIconTile>
 						}
-						title="Google-only authentication"
-						description="Turns off password sign-in and invite acceptance by password."
+						title={t("exclusive.title")}
+						description={t("exclusive.description")}
 						control={
 							<Switch
-								aria-label="Require Google-only authentication"
+								aria-label={t("exclusive.label")}
 								checked={exclusive}
 								onCheckedChange={setExclusive}
 							/>
@@ -302,7 +304,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 								}}
 								className={settingsDangerButtonClass}
 							>
-								Remove credentials
+								{t("remove.confirm")}
 							</button>
 						)}
 						{enabled && (
@@ -314,7 +316,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 								}}
 								className={settingsPrimaryButtonClass}
 							>
-								{saving ? "Saving…" : "Save changes"}
+								{saving ? tc("saving") : tc("saveChanges")}
 							</button>
 						)}
 					</div>

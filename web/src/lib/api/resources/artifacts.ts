@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import { API_BASE_URL } from "@/lib/api/client";
 import { UserFacingError } from "@/lib/api/errors";
 import { protocolFetch } from "@/lib/api/protocol";
@@ -31,10 +32,11 @@ export async function attachFile(
     const body = (await response.json().catch(() => null)) as {
       detail?: string;
     } | null;
+    const t = getTranslator("lib.artifacts");
     throw new UserFacingError(
       response.status < 500 && body?.detail
-        ? `Could not attach ${filename}: ${body.detail}`
-        : `Could not attach ${filename}.`,
+        ? t("attachFailedWithDetail", { filename, detail: body.detail })
+        : t("attachFailed", { filename }),
     );
   }
   return (await response.json()) as Artifact;
@@ -65,7 +67,9 @@ export async function listArtifacts(
       `${API_BASE_URL}/threads/${encodeURIComponent(threadId)}/artifacts${query}`,
       { signal },
     );
-    if (!response.ok) throw new Error("Could not load conversation files.");
+    if (!response.ok) {
+      throw new Error(getTranslator("lib.artifacts")("listFailed"));
+    }
     const page = (await response.json()) as Artifact[];
     items.push(...page);
     if (page.length < 100) return items;
@@ -101,9 +105,10 @@ export async function readArtifact(
       error?: string;
       detail?: string;
     } | null;
+    const t = getTranslator("lib.artifacts");
     if (body?.error === "artifact_gone")
-      throw new Error(body.detail ?? "This file is no longer available.");
-    throw new Error("This file is unavailable right now. Retry in a moment.");
+      throw new Error(body.detail ?? t("gone"));
+    throw new Error(t("unavailable"));
   }
   return response.arrayBuffer();
 }
@@ -120,10 +125,11 @@ export async function readGalleryImage(
     { signal },
   );
   if (!response.ok) {
+    const t = getTranslator("lib.artifacts");
     throw new Error(
       response.status === 403 || response.status === 404
-        ? "You do not have access to this image."
-        : "This image could not be loaded.",
+        ? t("imageForbidden")
+        : t("imageFailed"),
     );
   }
   return new Blob([await response.arrayBuffer()], { type: "image/webp" });
@@ -144,7 +150,8 @@ export async function saveArtifact(
     const body = (await response.json().catch(() => null)) as {
       detail?: string;
     } | null;
-    const message = body?.detail ?? "Could not save your changes.";
+    const message =
+      body?.detail ?? getTranslator("lib.artifacts")("saveFailed");
     if (response.status === 409) throw new ArtifactConflictError(message);
     throw new Error(message);
   }

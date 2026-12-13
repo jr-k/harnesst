@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { CircleCheck, FolderInput, Mail, MailOpen, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -9,6 +10,7 @@ import {
 	ThreadPlacementDialog,
 	type ThreadPlacementTarget,
 } from "@/components/layout/app-sidebar/thread-placement-dialog";
+import { getTranslator } from "@/i18n/translator";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import type { Thread } from "@/types/threads";
@@ -29,7 +31,9 @@ export interface BulkThread {
 export function toBulkThread(thread: Thread): BulkThread {
 	return {
 		id: thread.id,
-		title: thread.firstMessageContent?.trim() || "Untitled conversation",
+		title:
+			thread.firstMessageContent?.trim() ||
+			getTranslator("layout.thread")("untitled"),
 		completedAt: thread.completedAt ?? null,
 		isUnread: thread.isUnread === true,
 		projectId: thread.projectId ?? null,
@@ -59,6 +63,8 @@ export function ThreadBulkMenu({
 	align?: "start" | "end";
 	side?: "bottom" | "right" | "left" | "top";
 }) {
+	const t = useTranslations("layout.bulkMenu");
+	const tThread = useTranslations("layout.thread");
 	const setThreadCompleted = useThreadsStore(
 		(state) => state.setThreadCompleted,
 	);
@@ -84,8 +90,8 @@ export function ThreadBulkMenu({
 			if (failed > 0) {
 				toast.error(
 					failed === targets.length
-						? "The conversations could not be updated."
-						: `${failed} of ${targets.length} conversations could not be updated.`,
+						? t("updateError")
+						: t("partialError", { failed, total: targets.length }),
 				);
 			}
 			void refreshTree();
@@ -96,7 +102,7 @@ export function ThreadBulkMenu({
 	};
 
 	const withCount = (label: string, count: number) =>
-		count === threads.length ? label : `${label} (${count})`;
+		count === threads.length ? label : t("withCount", { label, count });
 	// Completed conversations have no read state.
 	const open = threads.filter((thread) => thread.completedAt === null);
 	const toMarkRead = open.filter((thread) => thread.isUnread);
@@ -111,7 +117,7 @@ export function ThreadBulkMenu({
 		...(toMarkRead.length > 0
 			? [
 					{
-						label: withCount("Mark as read", toMarkRead.length),
+						label: withCount(tThread("markRead"), toMarkRead.length),
 						icon: <MailOpen />,
 						onClick: () => {
 							void run(toMarkRead, (thread) =>
@@ -124,7 +130,7 @@ export function ThreadBulkMenu({
 		...(toMarkUnread.length > 0
 			? [
 					{
-						label: withCount("Mark as unread", toMarkUnread.length),
+						label: withCount(tThread("markUnread"), toMarkUnread.length),
 						icon: <Mail />,
 						onClick: () => {
 							void run(toMarkUnread, (thread) =>
@@ -137,7 +143,7 @@ export function ThreadBulkMenu({
 		...(toComplete.length > 0
 			? [
 					{
-						label: withCount("Mark as complete", toComplete.length),
+						label: withCount(tThread("markComplete"), toComplete.length),
 						icon: <CircleCheck />,
 						onClick: () => {
 							void run(toComplete, (thread) =>
@@ -150,7 +156,7 @@ export function ThreadBulkMenu({
 		...(toReopen.length > 0
 			? [
 					{
-						label: withCount("Reopen", toReopen.length),
+						label: withCount(tThread("reopen"), toReopen.length),
 						icon: <Undo2 />,
 						onClick: () => {
 							void run(toReopen, (thread) =>
@@ -167,7 +173,7 @@ export function ThreadBulkMenu({
 			? [
 					...(stateItems.length > 0 ? [{ separator: true as const }] : []),
 					{
-						label: withCount("Move to project…", toMove.length),
+						label: withCount(t("moveToProject"), toMove.length),
 						icon: <FolderInput />,
 						onClick: () => {
 							setMoveTargets(

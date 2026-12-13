@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "工作区",
+		"skills": "技能",
+		"new": "新建"
+	},
+	"delete": {
+		"title": "删除此技能？",
+		"confirm": "删除技能",
+		"error": "删除技能失败。",
+		"retryError": "无法删除技能，请重试。"
+	},
+	"forbidden": {
+		"title": "权限不足",
+		"message": "只有编辑者可以向库中添加技能。库中已有的技能你都可以使用。"
+	},
+	"validation": {
+		"nameRequired": "名称为必填项",
+		"tooLong": "最多 {max} 个字符",
+		"nameFormat": "只能使用小写字母、数字和单个连字符（例如 web-research）",
+		"descriptionRequired": "描述为必填项",
+		"instructionsRequired": "说明为必填项"
+	},
+	"bytes": {
+		"b": "{size} B",
+		"kb": "{size} KB",
+		"mb": "{size} MB"
+	},
+	"relativeTime": {
+		"justNow": "刚刚",
+		"minutes": "{count} 分钟前",
+		"hours": "{count} 小时前",
+		"days": "{count} 天前"
+	},
+	"page": {
+		"title": "技能",
+		"introLibrary": "可以分配给工作区中任何智能体的流程：一个 SKILL.md，说明何时使用以及要做什么。带有脚本和参考文件的技能来自已连接的仓库。",
+		"introSources": "工作区从中同步技能的仓库。每次同步都会将其中的技能更新到最新。",
+		"searchPlaceholder": "搜索技能…",
+		"loadError": "加载技能失败。",
+		"loadSourcesError": "加载技能来源失败。",
+		"tabs": {
+			"library": "库",
+			"sources": "来源"
+		},
+		"connectRepository": "连接仓库",
+		"newSkill": "新建技能",
+		"noSources": {
+			"title": "未连接任何仓库",
+			"description": "将公司的技能放在一个 git 仓库中（公开或私有均可），在那里审阅并进行版本管理。连接后，每个 <mono>{path}</mono> 都会出现在库中，并固定到其内容；同步会拉取上游的更改。",
+			"adminHint": "工作区管理员可以连接仓库。"
+		},
+		"empty": {
+			"title": "你的库是空的",
+			"description": "技能是一个 SKILL.md，包含名称、使用时机和步骤，可以分配给工作区中的任何智能体。你可以在这里编写一个，也可以连接仓库，引入带有脚本和参考文件的技能（在仓库中审阅并进行版本管理）；这类技能需要能运行代码的智能体。",
+			"editorHint": "编辑者可以添加技能。技能进入库后，你都可以使用。",
+			"write": "编写技能",
+			"connect": "连接仓库"
+		},
+		"noScopeMatch": "没有符合此可见性筛选条件的技能。"
+	},
+	"editor": {
+		"loadError": "无法加载此技能。",
+		"imageUploadFailed": "技能已创建，但无法上传其图片。",
+		"saveError": "保存技能失败。",
+		"discard": {
+			"title": "放弃未保存的更改？",
+			"description": "你对技能的修改将会丢失，且无法恢复。",
+			"confirm": "放弃更改"
+		},
+		"writtenHere": "在这里编写的技能就是一个 SKILL.md，可在任何智能体上运行。",
+		"scriptsFromRepository": "脚本和参考文件来自<link>已连接的仓库</link>，并在那里审阅和进行版本管理。",
+		"readOnly": {
+			"detached": "来自已断开连接的仓库，重新连接后才能修改此技能",
+			"detachedPath": "来自已断开连接的仓库（{path}），重新连接后才能修改此技能",
+			"synced": "从 {source} 同步，请在仓库中编辑，而不是在这里",
+			"syncedPath": "从 {source}（{path}）同步，请在仓库中编辑，而不是在这里",
+			"aRepository": "某个仓库"
+		},
+		"discardButton": "放弃",
+		"create": "创建技能",
+		"identity": {
+			"change": "更改技能标识",
+			"image": "技能图片",
+			"useColor": "使用颜色 {color}",
+			"customColor": "自定义颜色",
+			"customSkillColor": "自定义技能颜色"
+		},
+		"untitled": "未命名",
+		"lockedYaml": "此 SKILL.md 使用了编辑器无法安全改写的 YAML（折叠值或多行值）。请将其导出，并保存在已连接的仓库中。",
+		"namePlaceholder": "skill-name",
+		"descriptionPlaceholder": "技能的作用以及何时使用，智能体据此决定是否选用它",
+		"detachedNotice": "<link>{repo}</link> 已断开连接。此技能仍会继续运行，固定在 <mono>{revision}</mono>；重新连接 <mono>{url}</mono> 后即可修改，此技能会被重新固定，而不会被再次导入。仍然可以将其从库中删除。",
+		"detachedNoticeNoUrl": "<link>{repo}</link> 已断开连接。此技能仍会继续运行，固定在 <mono>{revision}</mono>；重新连接该仓库后即可修改，此技能会被重新固定，而不会被再次导入。仍然可以将其从库中删除。",
+		"itsRepository": "其所在仓库",
+		"itsRepositoryLower": "其所在仓库",
+		"missingUpstream": "上次同步时已不在 <link>{repo}</link> 中，它仍可正常使用，固定在 <mono>{revision}</mono>。",
+		"scriptsNotice": "此技能需要具备代码执行能力的智能体。它的 {count, plural, other {# 个脚本只能在那里运行}}，而说明适用于任何智能体。",
+		"instructions": "说明",
+		"instructionsHint": "Markdown 格式，名称、描述和此文本共同构成 SKILL.md",
+		"noInstructions": "没有说明",
+		"bodyPlaceholder": "智能体选用此技能后要遵循的流程…"
+	},
+	"deleteDescription": {
+		"repoFallback": "其所在仓库",
+		"base": "<skill>{name}</skill> 未在任何智能体上启用。删除后，所有人都将失去此 SKILL.md 及其文件；已经使用过它的对话不受影响。",
+		"detached": "已没有任何来源同步它，因此删除是永久性的。",
+		"sourced": "<strong>它仍在 {repo} 中，下次同步会将其恢复</strong>为一个未在任何智能体上启用的新技能。要彻底移除，请先将其从仓库中删除，或断开该仓库的连接。"
+	},
+	"files": {
+		"heading": "文件",
+		"empty": "没有附带文件，此技能可在任何智能体上运行。",
+		"script": "脚本",
+		"binary": "二进制文件，{size}。",
+		"disconnected": "已断开连接",
+		"repository": "仓库"
+	},
+	"inUse": {
+		"resource": "技能",
+		"consequence": "对此流程的访问"
+	},
+	"requirement": {
+		"title": "此技能会运行 {count, plural, other {# 个脚本}}，其说明适用于任何智能体，但脚本只能在具备代码执行能力的智能体上运行。",
+		"label": "代码执行"
+	},
+	"usedBy": {
+		"empty": "尚未在任何智能体上启用。"
+	},
+	"sourceStatus": {
+		"synced": "已同步",
+		"needsToken": "需要令牌",
+		"empty": "为空",
+		"unreachable": "无法访问",
+		"notFound": "未找到",
+		"invalid": "无效",
+		"neverSynced": "从未同步"
+	},
+	"table": {
+		"openAgent": "打开智能体 {name}",
+		"openSkill": "打开 {name}",
+		"selectAll": "全选",
+		"selectAllAria": "选择所有技能",
+		"unselectAll": "取消选择所有技能",
+		"selectOne": "选择 {name}",
+		"goneUpstream": "上游已移除",
+		"goneUpstreamTitle": "上次同步时在其仓库中已找不到此技能。它仍按固定的版本正常使用。",
+		"columns": {
+			"source": "来源",
+			"visibility": "可见性",
+			"requires": "要求",
+			"usedBy": "使用者",
+			"updated": "更新时间"
+		},
+		"instructionsOnly": "仅说明",
+		"instructionsOnlyTitle": "仅包含说明，此技能可在任何智能体上运行。",
+		"noMatch": "没有与“{search}”匹配的技能。",
+		"clearSearch": "清除搜索",
+		"noSkills": "还没有技能。",
+		"updatedAgo": "{time}更新",
+		"duplicate": {
+			"action": "创建副本",
+			"hasFiles": "带有仓库文件的技能无法复制为独立技能。",
+			"success": "已复制为“{name}”。",
+			"noName": "找不到可用的技能名称。",
+			"error": "无法复制技能。"
+		},
+		"bulk": {
+			"verifyFailed": "无法核实其智能体分配。",
+			"willDetach": "将从 {count, plural, other {# 个智能体}}上解除。",
+			"title": "删除所选技能？",
+			"description": "所选技能将被永久删除。智能体分配会自动解除。",
+			"acknowledgement": "我了解这些技能将从所有使用它们的智能体上移除，并被永久删除。",
+			"deleteFailed": "删除失败。"
+		},
+		"source": {
+			"inApp": "应用内",
+			"inAppTitle": "在 {appName} 中编写，请在这里编辑",
+			"aRepository": "某个仓库",
+			"repository": "仓库",
+			"disconnected": "已断开连接",
+			"detachedTitle": "来自已断开连接的 {source}{hasPath, select, yes {（{path}）} other {}}{hasRevision, select, yes {，版本 {revision}} other {}}，重新连接后才能修改此技能",
+			"syncedTitle": "从 {source}{hasPath, select, yes {（{path}）} other {}}同步{hasRevision, select, yes {，版本 {revision}} other {}}，请在那里编辑，而不是在这里"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "新增",
+			"updated": "已更新",
+			"unchanged": "未更改",
+			"gone": "已移除",
+			"skipped": "已跳过"
+		},
+		"syncNote": {
+			"new": "将添加到库中",
+			"updated": "将更新库",
+			"gone": "仍可使用，已固定",
+			"skipped": "不会导入"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>。{count, plural, =0 {没有任何更改。} other {影响 # 个技能。}}",
+			"firstSync": "首次同步，版本 <to>{toRevision}</to>。",
+			"footer": "智能体会在下次运行时使用新增和更新的技能；上游已移除的技能会继续按固定的版本正常使用。"
+		},
+		"outcome": {
+			"new": "新增 {count} 个",
+			"updated": "更新 {count} 个",
+			"gone": "移除 {count} 个",
+			"skipped": "跳过 {count} 个",
+			"warned": "警告 {count} 个",
+			"line": "{name}（{path}）：{status}"
+		},
+		"sync": {
+			"readError": "无法读取仓库。",
+			"title": "同步此仓库？",
+			"action": "同步",
+			"error": "同步失败。",
+			"buttonTitle": "重新读取仓库，查看会有哪些更改",
+			"reading": "正在读取…"
+		},
+		"selectAll": "全选",
+		"selectAllAria": "选择所有仓库",
+		"selectOne": "选择 {name}",
+		"columns": {
+			"ref": "引用",
+			"status": "状态",
+			"skills": "技能",
+			"lastSync": "上次同步"
+		},
+		"notAvailable": "不可用",
+		"empty": "尚未连接任何仓库。",
+		"disconnect": {
+			"action": "断开连接",
+			"title": "断开此仓库的连接？",
+			"description": "<source>{name}</source> 将停止同步。它的 {count, plural, other {# 个技能会保留}}在库中（包括文件和脚本），仍可运行，并冻结在其固定的提交上。在你再次连接<strong>同一个 URL</strong> 之前，它们的内容无法在任何地方编辑；重新连接后会重新固定这些相同的技能，并保留使用它们的智能体。在此期间，它们的名称仍被占用，因此其他仓库无法悄悄接管。",
+			"error": "无法断开仓库的连接，请重试。",
+			"bulkTitle": "断开所选仓库的连接？",
+			"bulkDescription": "它们的技能会保留在库中，冻结在当前版本，但不再同步。",
+			"bulkNote": "{count, plural, other {# 个技能将保持可用。}}",
+			"busy": "正在断开连接…",
+			"refreshError": "仓库已断开连接，但无法刷新技能库。",
+			"failed": "断开连接失败。"
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "托管平台",
+			"detected": "已检测",
+			"github": "github.com，或你自有域名上的 GitHub Enterprise。",
+			"gitlab": "gitlab.com，或你自有域名上的 GitLab 实例。"
+		},
+		"preview": {
+			"noSkillFound": "在此仓库中未找到技能",
+			"readyToImport": "{count, plural, other {# 个技能可以导入}}",
+			"lookedForErrors": "{appName} 查找了 <mono>{layout}</mono>、更深一层的分类文件夹，以及根目录下的 <mono>SKILL.md</mono>；找到的每个 SKILL.md 都有错误，详见下方。",
+			"lookedForEmpty": "{appName} 查找了 <mono>{layout}</mono>、更深一层的分类文件夹，以及根目录下的 <mono>SKILL.md</mono>。如果你即将推送一个技能，现在连接也没问题。"
+		},
+		"import": {
+			"title": "{count, plural, other {从此仓库导入 # 个技能？}}",
+			"from": "来自 <source>{name}</source>，版本 <rev>{revision}</rev>。可导入的技能会固定在连接时读取的提交上，直到下次同步。",
+			"skipped": "{count, plural, other {将跳过 # 个技能：{names}。请在仓库中修复后再次同步。}}",
+			"nothingYet": "暂时没有可导入的内容。现在连接也没问题，推送技能后再同步即可。"
+		},
+		"urlError": "请粘贴仓库的完整网址，以 https:// 开头，例如 {example}",
+		"readError": "无法读取仓库。",
+		"connectError": "无法连接仓库。",
+		"forbidden": "只有工作区管理员可以连接技能仓库。",
+		"connect": "连接仓库",
+		"trail": "连接仓库",
+		"connecting": "正在连接…",
+		"reading": "正在读取…",
+		"back": "‹ 来源",
+		"title": "连接仓库",
+		"intro": "每个包含 <mono>SKILL.md</mono> 的技能文件夹都会出现在库中，并固定到其内容。每次同步都会拉取上游的更改；这里的内容都不会在应用中编辑。",
+		"urlLabel": "仓库地址",
+		"urlHint": "公开或私有均可。目录结构遵循 Agent Skills 约定：<mono>{layout}</mono>、更深一层的分类，或根目录下的 <mono>SKILL.md</mono>。",
+		"apiLabel": "此服务器使用的 API",
+		"unsupported": "不支持 {host}，{appName} 仅能读取 GitHub 和 GitLab",
+		"sayWhich": "请选择一个，此域名既不是 github.com 也不是 gitlab.com",
+		"refLabel": "分支或标签",
+		"refHint": "每次同步时解析为一个提交。标签会固定整个仓库；分支会变动，每次同步都会跟随它。",
+		"folderLabel": "文件夹 <hint>可选</hint>",
+		"folderHint": "只在仓库的此文件夹下查找。",
+		"tokenLabel": "访问令牌 <hint>私有仓库必填</hint>",
+		"tokenPlaceholder": "私有仓库需要",
+		"hideToken": "隐藏令牌",
+		"showToken": "显示令牌",
+		"tokenHint": "对仓库内容具有读取权限的细粒度令牌（GitHub），或具有 <mono>read_repository</mono> 权限的项目令牌（GitLab）。静态加密存储，只会发送给托管平台。",
+		"previewTitle": "连接前预览",
+		"previewDescription": "读取一次仓库并列出将要导入的内容，不会保存任何内容。",
+		"previewAction": "预览"
+	}
+}

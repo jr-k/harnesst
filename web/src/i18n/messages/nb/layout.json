@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Samtaler",
+		"agents": "Agenter",
+		"triggers": "Utløsere",
+		"mcpServers": "MCP-servere",
+		"skills": "Ferdigheter",
+		"usage": "Bruk",
+		"users": "Brukere"
+	},
+	"pageTitles": {
+		"newAgent": "Ny agent",
+		"agentThreads": "Agentsamtaler",
+		"agent": "Agent",
+		"agents": "Agenter",
+		"newTrigger": "Ny utløser",
+		"triggers": "Utløsere",
+		"addMcpServer": "Legg til MCP-server",
+		"mcpServers": "MCP-servere",
+		"skills": "Ferdigheter",
+		"usage": "Bruk",
+		"users": "Brukere",
+		"projects": "Prosjekter",
+		"notifications": "Varsler",
+		"settings": "Innstillinger"
+	},
+	"account": {
+		"home": "Hjem",
+		"user": "Bruker",
+		"profile": "Profil",
+		"about": "Om",
+		"logOut": "Logg av",
+		"workspace": "Arbeidsområde"
+	},
+	"theme": {
+		"label": "Tema",
+		"light": "Lyst",
+		"system": "System",
+		"dark": "Mørkt"
+	},
+	"rail": {
+		"main": "Hovedmeny",
+		"conversations": "Samtaler",
+		"hideConversations": "Skjul samtaler",
+		"noAgentTitle": "Ingen agent å chatte med ennå",
+		"noAgentCreate": "Opprett en agent for å starte en samtale.",
+		"noAgentAsk": "Be en redaktør i arbeidsområdet om å opprette en agent.",
+		"createAgent": "Opprett agent"
+	},
+	"titleBar": {
+		"forward": "Frem",
+		"hideConversations": "Skjul samtaler",
+		"showConversations": "Vis samtaler"
+	},
+	"supervision": {
+		"fallbackIdentity": "denne brukeren",
+		"message": "Overvåker {identity}<muted> med denne brukerens tillatelser</muted>",
+		"exitError": "Kunne ikke avslutte overvåkingen.",
+		"exiting": "Avslutter …",
+		"exit": "Avslutt overvåking"
+	},
+	"subpage": {
+		"unsaved": "Ikke lagret",
+		"readOnly": "Skrivebeskyttet"
+	},
+	"workspacePage": {
+		"workspaceFallback": "arbeidsområde"
+	},
+	"noWorkspace": {
+		"openError": "Kunne ikke åpne arbeidsområdet. Prøv igjen.",
+		"chooseTitle": "Velg et arbeidsområde",
+		"createTitle": "Opprett et arbeidsområde",
+		"chooseDescription": "Velg arbeidsområdet du vil åpne.",
+		"createDescription": "Du er ikke medlem av noe arbeidsområde ennå. Opprett et for å begynne å legge til agenter, personer og integrasjoner.",
+		"signOut": "Logg av",
+		"createWorkspace": "Opprett arbeidsområde"
+	},
+	"thread": {
+		"untitled": "Samtale uten tittel",
+		"updateError": "Samtalen kunne ikke oppdateres.",
+		"markRead": "Merk som lest",
+		"markUnread": "Merk som ulest",
+		"markComplete": "Merk som fullført",
+		"reopen": "Åpne igjen",
+		"move": "Flytt samtale",
+		"delete": "Slett samtale",
+		"running": "Kjører",
+		"completed": "Fullført",
+		"open": "Åpen"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Kostnaden er ikke tilgjengelig",
+			"unavailableDescription": "Tokenbruk eller katalogpriser ble ikke lagret for disse kallene. Nye kompatible modellkall tar automatisk med bruken.",
+			"input": "Inndata",
+			"cachedInput": "Bufret inndata",
+			"cacheWrite": "Skriving til buffer",
+			"output": "Utdata",
+			"tokens": "Tokens",
+			"cost": "Kostnad",
+			"total": "Totalt",
+			"partial": "{unpriced} av {total, plural, one {# kall} other {# kall}} har ingen pris eller bruk; denne delsummen dekker bare priste kall.",
+			"unavailableLabel": "Ikke tilgjengelig",
+			"noCalls": "Ingen modellkall registrert ennå.",
+			"estimated": "Estimert etter API-priser. {name}-abonnementet ditt dekker disse kallene."
+		},
+		"quota": {
+			"unavailableTitle": "Kvoten er ikke tilgjengelig",
+			"unavailableDescription": "{name} rapporterte ikke bruken av abonnementet ditt. Prøv igjen om et øyeblikk.",
+			"plan": "{plan}-abonnement",
+			"subscription": "Abonnement",
+			"noLimit": "Ingen bruksgrense rapportert for dette abonnementet.",
+			"limitReached": "Bruksgrensen er nådd. {name} avviser nye forespørsler til grensen tilbakestilles.",
+			"resetsNow": "Tilbakestilles nå",
+			"resetsInMinutes": "Tilbakestilles om {minutes} min",
+			"resetsInHours": "Tilbakestilles om {hours} t {minutes} min",
+			"resetsAt": "Tilbakestilles {date}"
+		},
+		"usage": {
+			"viewLabel": "Bruksvisning",
+			"cost": "Kostnad",
+			"quota": "Kvote",
+			"modelAria": "Modell {name}",
+			"quotaAria": "{window} {percent} brukt",
+			"costAria": "kostnad {cost}",
+			"modelHint": "Modell brukt i denne samtalen",
+			"mobileTitleWithQuota": "Modell, kostnad og kvote",
+			"mobileTitle": "Modell og kostnad"
+		},
+		"project": {
+			"ariaLabel": "Prosjekt {label}",
+			"openPage": "Åpne prosjektsiden",
+			"openContext": "Åpne konteksten",
+			"openInstructions": "Åpne instruksjonene",
+			"openAria": "Åpne prosjektet {label}",
+			"open": "Åpne prosjekt"
+		},
+		"actions": {
+			"move": "Flytt",
+			"moveToAnother": "Flytt til et annet prosjekt",
+			"moveToProject": "Flytt til prosjekt",
+			"moveHintAnother": "Plasser denne samtalen i et annet prosjekt",
+			"moveHint": "Plasser denne samtalen i et prosjekt",
+			"renameHint": "Gi denne samtalen en ny tittel",
+			"renameAria": "Gi samtalen nytt navn",
+			"deleteHint": "Slett denne samtalen og historikken"
+		},
+		"mobile": {
+			"title": "Tittel",
+			"project": "Prosjekt",
+			"noProject": "Ingen prosjekt",
+			"move": "Flytt",
+			"openOptions": "Åpne samtalealternativer",
+			"optionsTitle": "Samtalealternativer",
+			"optionsDescription": "Administrer denne samtalen og delingsinnstillingene.",
+			"notifications": "Varsler"
+		},
+		"memory": {
+			"enabledAria": "Minner aktivert for denne samtalen",
+			"disabledAria": "Minner deaktivert for denne samtalen",
+			"on": "Minner på",
+			"off": "Minner av",
+			"onHint": "Agenten kan hente frem og lagre minner i denne samtalen",
+			"offHint": "Agenten verken henter frem eller lagrer minner her",
+			"settings": "Minneinnstillinger",
+			"settingsHint": "Se gjennom og administrer det agenten husker",
+			"settingsAria": "Åpne minneinnstillingene"
+		},
+		"notifications": {
+			"off": "Varsler er av for denne samtalen",
+			"blocked": "Varsler er på for denne samtalen, men denne nettleseren blokkerer dem",
+			"browserOff": "Varsler er på for denne samtalen, men ikke i denne nettleseren",
+			"notConfigured": "Varsler er på for denne samtalen, men push er ikke konfigurert på denne serveren",
+			"on": "Varsler er på for denne samtalen",
+			"switchAria": "Varsler for denne samtalen",
+			"toggleOn": "Varsler på",
+			"toggleOff": "Varsler av",
+			"settings": "Varslingsinnstillinger",
+			"settingsHint": "Standard for nye samtaler"
+		},
+		"agentHint": "Åpne agentinnstillingene",
+		"noAccess": "Ingen tilgang",
+		"startedByTrigger": "{agent} / Startet av en utløser"
+	},
+	"tabs": {
+		"closeCompleted": "Lukk fullførte faner",
+		"closeAll": "Lukk alle faner",
+		"closeTab": "Lukk fane",
+		"closeOthers": "Lukk andre faner",
+		"closeLeft": "Lukk faner til venstre",
+		"closeRight": "Lukk faner til høyre",
+		"unread": "Ulest",
+		"sheetTitle": "Åpne faner",
+		"conversationCount": "{count, plural, one {# samtale} other {# samtaler}}",
+		"closeCompletedShort": "Lukk fullførte",
+		"closeCompletedCount": "Lukk fullførte ({count})",
+		"closeOthersShort": "Lukk andre",
+		"closeAllShort": "Lukk alle",
+		"closeNamed": "Lukk {title}",
+		"showAll": "{count, plural, one {Vis # åpen fane} other {Vis alle # åpne faner}}",
+		"openConversations": "Åpne samtaler",
+		"newConversation": "Ny samtale",
+		"options": "Fanealternativer"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Samtalefilter",
+			"sourceName": "Filter for samtalekilde",
+			"projectName": "Filter for samtaleprosjekt",
+			"completion": {
+				"mixed": {
+					"label": "Blandet",
+					"description": "Viser åpne og fullførte samtaler"
+				},
+				"uncompleted": {
+					"label": "Ikke fullført",
+					"description": "Viser bare åpne samtaler"
+				},
+				"completed": {
+					"label": "Fullført",
+					"description": "Viser bare fullførte samtaler"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Alle samtaler",
+					"description": "Viser samtaler og utløserkjøringer"
+				},
+				"conversations": {
+					"label": "Samtaler",
+					"description": "Viser bare samtaler"
+				},
+				"triggers": {
+					"label": "Utløserkjøringer",
+					"description": "Viser bare utløserkjøringer"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Alle samtaler",
+					"description": "Viser samtaler med og uten prosjekt"
+				},
+				"inProject": {
+					"label": "I et prosjekt",
+					"description": "Viser bare samtaler som hører til et prosjekt"
+				},
+				"noProject": {
+					"label": "Ingen prosjekt",
+					"description": "Viser bare samtaler uten prosjekt"
+				}
+			}
+		},
+		"now": "nå",
+		"today": "I dag",
+		"yesterday": "I går",
+		"lastWeek": "Siste 7 dager",
+		"earlier": "Tidligere",
+		"showMore": "Vis mer",
+		"showMoreCount": "Vis {count} til",
+		"searchAria": "Søk i samtaler",
+		"clearSearch": "Tøm søket",
+		"newConversation": "Ny samtale",
+		"bulkOptions": "Massealternativer",
+		"bulkOptionsAria": "Massealternativer for {count, plural, one {# valgt samtale} other {# valgte samtaler}}",
+		"deleteSelected": "Slett {count, plural, one {# valgt samtale} other {# valgte samtaler}}",
+		"viewLabel": "Sidepanelvisning",
+		"threads": "Samtaler",
+		"projects": "Prosjekter",
+		"unreadCount": "{count} uleste",
+		"recentThreads": "Nylige samtaler",
+		"viewAll": "Vis alle samtaler",
+		"archivedAgent": "Arkivert agent",
+		"lastRunFailed": "Siste kjøring mislyktes",
+		"slackThread": "Samtale startet i Slack",
+		"conversationCompleted": "Samtalen er fullført",
+		"conversationOpen": "Samtalen er åpen",
+		"select": "Velg {title}",
+		"startedByTrigger": "Startet av en utløser",
+		"moreOptions": "Flere alternativer",
+		"noMatch": "Ingen samtaler samsvarer med dette søket.",
+		"bulkDelete": {
+			"title": "Vil du slette de valgte samtalene?",
+			"description": "Meldingene og kjøringshistorikken fjernes permanent. Dette kan ikke angres.",
+			"agentNote": "Agent: {name}",
+			"failed": "Slettingen mislyktes."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Personlig synlighet",
+			"workspace": "Synlighet i arbeidsområdet",
+			"teams": "Synlighet for team",
+			"teamsNamed": "Synlighet for team: {teams}"
+		},
+		"deleteProject": {
+			"title": "Vil du slette {name}?",
+			"description": "Samtaler og utløsere kobles fra dette prosjektet. Dette kan ikke angres.",
+			"confirm": "Slett prosjekt",
+			"error": "Prosjektet kunne ikke slettes."
+		},
+		"deleteFolder": {
+			"title": "Vil du slette {name}?",
+			"description": "Samtalene, utløserne og undermappene flyttes ett nivå opp.",
+			"confirm": "Slett mappe",
+			"error": "Mappen kunne ikke slettes."
+		},
+		"deleteThread": {
+			"title": "Vil du slette denne samtalen?",
+			"description": "Meldingene og kjøringshistorikken fjernes permanent. Dette kan ikke angres.",
+			"error": "Samtalen kunne ikke slettes."
+		},
+		"empty": "Ingen prosjekter ennå",
+		"createProject": "Opprett prosjekt",
+		"newProject": "Nytt prosjekt",
+		"collapse": "Skjul {name}",
+		"expand": "Vis {name}",
+		"moreOptions": "Flere alternativer for {name}",
+		"newConversation": "Ny samtale",
+		"newFolder": "Ny mappe",
+		"editProject": "Rediger prosjekt",
+		"renameOrMove": "Gi nytt navn eller flytt",
+		"changeColor": "Endre farge",
+		"folderColorError": "Mappefargen kunne ikke lagres.",
+		"moveTrigger": "Flytt utløser"
+	},
+	"completion": {
+		"reopenAria": "Åpne samtalen igjen",
+		"completeAria": "Merk samtalen som fullført",
+		"completeTitle": "Merk som fullført"
+	},
+	"placement": {
+		"project": "Prosjekt",
+		"folder": "Mappe",
+		"noProject": "Ingen prosjekt",
+		"projectRoot": "Prosjektets rot",
+		"searchProjects": "Søk i prosjekter",
+		"searchFolders": "Søk i mapper",
+		"move": "Flytt",
+		"moving": "Flytter …",
+		"trigger": {
+			"title": "Flytt utløser",
+			"description": "Velg et prosjekt og en mappe for {name}.",
+			"descriptionFallback": "Velg et prosjekt og en mappe for denne utløseren.",
+			"error": "Utløseren kunne ikke flyttes."
+		},
+		"thread": {
+			"title": "Flytt samtale",
+			"titleBulk": "Flytt {count, plural, one {# samtale} other {# samtaler}}",
+			"description": "Velg et prosjekt og en mappe for {title}.",
+			"descriptionFallback": "Velg et prosjekt og en mappe for denne samtalen.",
+			"descriptionBulk": "Velg et prosjekt og en mappe for de valgte samtalene.",
+			"error": "Samtalen kunne ikke flyttes.",
+			"partialError": "{failed} av {total, plural, one {# samtale} other {# samtaler}} kunne ikke flyttes."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Rediger mappe",
+		"createTitle": "Opprett mappe",
+		"description": "Velg et navn, en farge og hvor denne mappen hører hjemme.",
+		"color": "Farge",
+		"defaultColor": "Standardfarge",
+		"customColor": "Egendefinert mappefarge",
+		"parent": "Overordnet mappe",
+		"saveError": "Mappen kunne ikke lagres.",
+		"create": "Opprett mappe"
+	},
+	"projectDialog": {
+		"editTitle": "Rediger prosjekt",
+		"createTitle": "Opprett prosjekt",
+		"description": "Samle samtaler, utløsere og mapper i ett delt område.",
+		"nameAndIcon": "Navn og ikon",
+		"chooseEmoji": "Velg prosjektets emoji",
+		"namePlaceholder": "Prosjektnavn",
+		"clearEmoji": "Fjern prosjektets emoji",
+		"useFolderIcon": "Bruk mappeikonet",
+		"descriptionPlaceholder": "Beskriv prosjektet, formålet og målene.",
+		"saveError": "Prosjektet kunne ikke lagres.",
+		"create": "Opprett prosjekt"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Kunne ikke bytte arbeidsområde. Prøv igjen.",
+		"ariaLabel": "Arbeidsområde: {name}",
+		"loading": "Laster inn",
+		"unavailable": "Arbeidsområdet er ikke tilgjengelig",
+		"searchPlaceholder": "Søk i arbeidsområder …",
+		"searchAria": "Søk i arbeidsområder",
+		"retry": "Prøv å laste inn arbeidsområdene på nytt",
+		"add": "Legg til arbeidsområde",
+		"edit": "Rediger {name}",
+		"empty": "Fant ingen arbeidsområder."
+	},
+	"workspaceForm": {
+		"nameRequired": "Skriv inn et navn på arbeidsområdet.",
+		"preview": "Forhåndsvisning",
+		"emojiAndColor": "Emoji og farge",
+		"chooseEmoji": "Velg arbeidsområdets emoji",
+		"clearEmojiAria": "Fjern arbeidsområdets emoji",
+		"clearEmoji": "Fjern emoji",
+		"color": "Arbeidsområdets farge",
+		"clearColor": "Fjern fargen {color}",
+		"useColor": "Bruk fargen {color}",
+		"customColor": "Egendefinert farge",
+		"customColorAria": "Egendefinert farge for arbeidsområdet",
+		"image": "Arbeidsområdets bilde",
+		"createTitle": "Opprett arbeidsområde",
+		"createDescription": "Opprett et eget område for agenter, personer og integrasjoner.",
+		"createError": "Kunne ikke opprette arbeidsområdet.",
+		"editTitle": "Rediger arbeidsområde",
+		"editDescription": "Oppdater hvordan dette arbeidsområdet vises for medlemmene.",
+		"updateError": "Kunne ikke oppdatere arbeidsområdet.",
+		"lastWorkspace": "Du kan ikke slette ditt siste arbeidsområde",
+		"delete": "Slett arbeidsområde",
+		"deleteTitle": "Vil du slette arbeidsområdet?",
+		"deleteDescription": "Dette sletter permanent <strong>{name}</strong> og alle agenter, samtaler, kjøringer, ferdigheter, MCP-servere, brukermedlemskap og innstillinger. Denne handlingen kan ikke angres.",
+		"deleteConfirm": "Skriv <mono>{name}</mono> for å bekrefte",
+		"deleteError": "Kunne ikke slette arbeidsområdet."
+	},
+	"about": {
+		"description": "En nettklient med åpen kildekode for å bygge og kjøre AI-assistenter drevet av MCP.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend er ikke tilgjengelig",
+		"license": "Lisensiert under AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Gi samtalen nytt navn",
+		"description": "Gi denne samtalen en ny tittel",
+		"label": "Tittel",
+		"placeholder": "Samtalens tittel",
+		"error": "Samtalen kunne ikke få nytt navn."
+	},
+	"bulkMenu": {
+		"updateError": "Samtalene kunne ikke oppdateres.",
+		"partialError": "{failed} av {total, plural, one {# samtale} other {# samtaler}} kunne ikke oppdateres.",
+		"moveToProject": "Flytt til prosjekt …",
+		"withCount": "{label} ({count})"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"appDescription": "Piattaforma per creare assistenti basati sull’IA",
+	"manifestDescription": "Crea e usa assistenti IA basati su MCP.",
+	"resourceInUse": {
+		"title": "{resource} in uso dagli agenti",
+		"description": "{count, plural, one {Questo agente usa} other {Questi # agenti usano}} ancora “{name}”.",
+		"detachNote": "Il collegamento con “{name}” verrà rimosso automaticamente. {count, plural, one {L’agente interessato perderà} other {Gli agenti interessati perderanno}} {consequence}. Le conversazioni non vengono modificate.",
+		"acknowledgeLabel": "Conferma scollegamento ed eliminazione",
+		"acknowledge": "Ho capito che {count, plural, one {# agente perderà} other {# agenti perderanno}} l’accesso a <strong>{name}</strong> e che l’eliminazione è definitiva.",
+		"confirm": "Scollega da {count, plural, one {# agente} other {# agenti}} ed elimina",
+		"deleteFailed": "Impossibile eliminare “{name}”. Riprova."
+	}
+}

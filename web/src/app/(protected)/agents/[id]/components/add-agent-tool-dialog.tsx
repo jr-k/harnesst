@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { SandboxIcon } from "@/components/sandbox-icon";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
@@ -41,6 +42,7 @@ interface AvailableMCPServerCardProps {
 }
 
 function AvailableMCPServerCard({ server, onAdd }: AvailableMCPServerCardProps) {
+	const t = useTranslations("agents.addTool");
 	return (
 		<div className="flex items-center gap-3 rounded-[10px] border border-hairline bg-canvas px-4 py-3 transition-colors hover:bg-sidebar dark:bg-white/5 dark:hover:bg-white/10">
 			<ServerIconTile
@@ -62,7 +64,7 @@ function AvailableMCPServerCard({ server, onAdd }: AvailableMCPServerCardProps) 
 				onClick={() => {
 					onAdd(server.id);
 				}}
-				aria-label={`Add ${server.name}`}
+				aria-label={t("add", { name: server.name })}
 			>
 				<Plus className="size-3.5" />
 			</button>
@@ -77,6 +79,7 @@ function AvailableSandboxCard({
 	sandbox: Sandbox;
 	onAdd: (sandboxId: string) => void;
 }) {
+	const t = useTranslations("agents.addTool");
 	return (
 		<div className="flex items-center gap-3 rounded-[10px] border border-hairline bg-canvas px-4 py-3 transition-colors hover:bg-sidebar dark:bg-white/5 dark:hover:bg-white/10">
 			<SandboxIcon
@@ -101,7 +104,7 @@ function AvailableSandboxCard({
 				onClick={() => {
 					onAdd(sandbox.id);
 				}}
-				aria-label={`Add ${sandbox.name}`}
+				aria-label={t("add", { name: sandbox.name })}
 			>
 				<Plus className="size-3.5" />
 			</button>
@@ -120,13 +123,14 @@ function SandboxSection({
 	onOpenChange: (open: boolean) => void;
 	onAddSandbox: (sandboxId: string) => void;
 }) {
+	const t = useTranslations("agents.addTool");
 	// One sandbox per agent: once one is attached the section disappears.
 	if (attachedSandboxIds.length > 0 || sandboxes.length === 0) return null;
 
 	return (
 		<div>
 			<h3 className="mb-3 text-[10.5px] font-semibold text-label dark:text-panel-dim">
-				Sandboxes
+				{t("sandboxes")}
 			</h3>
 			<div className="content-start grid md:grid-cols-2 grid-cols-1 gap-x-2.5 gap-y-2">
 				{[...sandboxes]
@@ -155,6 +159,7 @@ function MCPServerSection({
 	onOpenChange: (open: boolean) => void;
 	onAddServer: (serverId: string) => void;
 }) {
+	const t = useTranslations("agents.addTool");
 	const [allServers, setAllServers] = useState<MCPServer[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [loadError, setLoadError] = useState<string | null>(null);
@@ -169,13 +174,13 @@ function MCPServerSection({
 			.catch((error: unknown) => {
 				console.error("Error loading MCP servers:", error);
 				setLoadError(
-					getApiErrorMessage(error, "Could not load the workspace's MCP servers."),
+					getApiErrorMessage(error, t("loadError")),
 				);
 			})
 			.finally(() => {
 				setIsLoading(false);
 			});
-	}, []);
+	}, [t]);
 
 	const availableServers = useMemo(() => {
 		const enabledIds = new Set(attachedServerIds);
@@ -199,7 +204,7 @@ function MCPServerSection({
 		return (
 			<div>
 				<h3 className="mb-3 text-[10.5px] font-semibold text-label dark:text-panel-dim">
-					MCP servers
+					{t("mcpServers")}
 				</h3>
 				<div className="content-start grid md:grid-cols-2 grid-cols-1 gap-x-2.5 gap-y-2">
 					{[0, 1].map((i) => (
@@ -213,11 +218,11 @@ function MCPServerSection({
 	return (
 		<div>
 			<h3 className="mb-3 text-[10.5px] font-semibold text-label dark:text-panel-dim animate-in fade-in duration-300">
-				MCP servers
+				{t("mcpServers")}
 			</h3>
 			{loadError ? (
 				<p className="text-sm text-destructive" role="alert">
-					{loadError} Close and reopen this dialog to try again.
+					{t("loadErrorRetry", { error: loadError })}
 				</p>
 			) : availableServers.length > 0 ? (
 				<div className="content-start grid md:grid-cols-2 grid-cols-1 gap-x-2.5 gap-y-2 animate-in fade-in duration-300">
@@ -239,19 +244,18 @@ function MCPServerSection({
 					{allServers.length === 0 ? (
 						<>
 							<p className="mb-4 text-center text-[13px] text-label dark:text-panel-dim">
-								No MCP servers found. Start by adding a MCP server to your
-								workspace.
+								{t("noServers")}
 							</p>
 							<DialogButton
 								variant="outline"
 								href="/mcp-servers"
 							>
-								Add MCP server
+								{t("addMcpServer")}
 							</DialogButton>
 						</>
 					) : (
 						<p className="text-[13px] text-label dark:text-panel-dim">
-							All workspace servers are already enabled for this agent.
+							{t("allEnabled")}
 						</p>
 					)}
 				</div>
@@ -270,6 +274,7 @@ export default function AddAgentToolDialog({
 	onAddServer,
 	onAddSandbox,
 }: AddAgentToolDialogProps) {
+	const t = useTranslations("agents.addTool");
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
@@ -279,17 +284,17 @@ export default function AddAgentToolDialog({
 				<DialogHeader>
 					<DialogTitle>
 						{resourceKind === "mcp"
-							? "Add MCP server"
+							? t("addMcpServer")
 							: resourceKind === "sandbox"
-								? "Add sandbox"
-								: "Add tool"}
+								? t("addSandbox")
+								: t("addTool")}
 					</DialogTitle>
 					<DialogDescription>
 						{resourceKind === "mcp"
-							? "Connect tools from a workspace MCP server."
+							? t("descriptions.mcp")
 							: resourceKind === "sandbox"
-								? "Give this agent an isolated code execution environment."
-								: "Extend your agent's capabilities."}
+								? t("descriptions.sandbox")
+								: t("descriptions.all")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="overflow-y-auto max-h-[450px] space-y-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Dialog,
 	DialogButton,
@@ -36,6 +37,8 @@ export default function LangfusePublishDialog({
 	messagePlaceholder,
 	onPublished,
 }: LangfusePublishDialogProps) {
+	const t = useTranslations("agents.langfusePublish");
+	const tc = useTranslations("common");
 	const labelId = useId();
 	const [labels, setLabels] = useState<string[] | null>(null);
 	const [commitMessage, setCommitMessage] = useState("");
@@ -61,12 +64,12 @@ export default function LangfusePublishDialog({
 			})
 			.catch((err: unknown) => {
 				if (stale) return;
-				setError(getApiErrorMessage(err, "Failed to reach Langfuse"));
+				setError(getApiErrorMessage(err, t("reachError")));
 			});
 		return () => {
 			stale = true;
 		};
-	}, [agentId, open]);
+	}, [agentId, open, t]);
 
 	const publish = async () => {
 		setIsPublishing(true);
@@ -80,7 +83,7 @@ export default function LangfusePublishDialog({
 			onPublished(version, label);
 			onOpenChange(false);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to publish to Langfuse"));
+			setError(getApiErrorMessage(err, t("publishError")));
 		} finally {
 			setIsPublishing(false);
 		}
@@ -94,10 +97,9 @@ export default function LangfusePublishDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="sm:max-w-[640px]">
 				<DialogHeader>
-					<DialogTitle>Publish to Langfuse</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 					<DialogDescription>
-						Review the label and public config before publishing the saved
-						instructions as a new prompt version.
+						{t("description")}
 					</DialogDescription>
 				</DialogHeader>
 				{error && (
@@ -106,7 +108,7 @@ export default function LangfusePublishDialog({
 					</div>
 				)}
 				<label className="flex flex-col gap-1.5">
-					<span className={fieldLabel}>Commit message</span>
+					<span className={fieldLabel}>{t("commitMessage")}</span>
 					<input
 						type="text"
 						value={commitMessage}
@@ -119,7 +121,7 @@ export default function LangfusePublishDialog({
 				</label>
 				<div className="flex flex-col gap-1.5">
 					<span id={labelId} className={fieldLabel}>
-						Label
+						{t("label")}
 					</span>
 					<DropdownMenu
 						align="start"
@@ -145,7 +147,7 @@ export default function LangfusePublishDialog({
 					/>
 				</div>
 				<label className="flex flex-col gap-1.5">
-					<span className={fieldLabel}>Public config</span>
+					<span className={fieldLabel}>{t("publicConfig")}</span>
 					<Textarea
 						value={configJson}
 						disabled={!labels}
@@ -157,9 +159,7 @@ export default function LangfusePublishDialog({
 					/>
 				</label>
 				<p className="text-[12px] leading-relaxed text-muted-foreground">
-					This config is visible to every user with access to the Langfuse
-					project. Do not include credentials, tokens, or secrets. URLs with
-					credentials, query parameters, or fragments are rejected.
+					{t("publicConfigWarning")}
 				</p>
 				<DialogFooter>
 					<DialogButton
@@ -168,7 +168,7 @@ export default function LangfusePublishDialog({
 							onOpenChange(false);
 						}}
 					>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={!labels || isPublishing}
@@ -176,7 +176,7 @@ export default function LangfusePublishDialog({
 							void publish();
 						}}
 					>
-						{isPublishing ? "Publishing…" : "Publish"}
+						{isPublishing ? t("publishing") : t("publish")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

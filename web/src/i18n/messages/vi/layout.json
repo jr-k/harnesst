@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Cuộc trò chuyện",
+		"agents": "Tác tử",
+		"triggers": "Trình kích hoạt",
+		"mcpServers": "Máy chủ MCP",
+		"skills": "Kỹ năng",
+		"usage": "Mức sử dụng",
+		"users": "Người dùng"
+	},
+	"pageTitles": {
+		"newAgent": "Tác tử mới",
+		"agentThreads": "Cuộc trò chuyện của tác tử",
+		"agent": "Tác tử",
+		"agents": "Tác tử",
+		"newTrigger": "Trình kích hoạt mới",
+		"triggers": "Trình kích hoạt",
+		"addMcpServer": "Thêm máy chủ MCP",
+		"mcpServers": "Máy chủ MCP",
+		"skills": "Kỹ năng",
+		"usage": "Mức sử dụng",
+		"users": "Người dùng",
+		"projects": "Dự án",
+		"notifications": "Thông báo",
+		"settings": "Cài đặt"
+	},
+	"account": {
+		"home": "Trang chủ",
+		"user": "Người dùng",
+		"profile": "Hồ sơ",
+		"about": "Giới thiệu",
+		"logOut": "Đăng xuất",
+		"workspace": "Không gian làm việc"
+	},
+	"theme": {
+		"label": "Giao diện",
+		"light": "Sáng",
+		"system": "Hệ thống",
+		"dark": "Tối"
+	},
+	"rail": {
+		"main": "Chính",
+		"conversations": "Cuộc trò chuyện",
+		"hideConversations": "Ẩn cuộc trò chuyện",
+		"noAgentTitle": "Chưa có tác tử nào để trò chuyện",
+		"noAgentCreate": "Hãy tạo một tác tử để bắt đầu cuộc trò chuyện.",
+		"noAgentAsk": "Hãy nhờ một biên tập viên của không gian làm việc tạo một tác tử.",
+		"createAgent": "Tạo tác tử"
+	},
+	"titleBar": {
+		"forward": "Tiến",
+		"hideConversations": "Ẩn cuộc trò chuyện",
+		"showConversations": "Hiện cuộc trò chuyện"
+	},
+	"supervision": {
+		"fallbackIdentity": "người dùng này",
+		"message": "Đang giám sát {identity}<muted> với quyền của người dùng này</muted>",
+		"exitError": "Không thể thoát chế độ giám sát.",
+		"exiting": "Đang thoát…",
+		"exit": "Thoát giám sát"
+	},
+	"subpage": {
+		"unsaved": "Chưa lưu",
+		"readOnly": "Chỉ đọc"
+	},
+	"workspacePage": {
+		"workspaceFallback": "không gian làm việc"
+	},
+	"noWorkspace": {
+		"openError": "Không thể mở không gian làm việc. Vui lòng thử lại.",
+		"chooseTitle": "Chọn một không gian làm việc",
+		"createTitle": "Tạo một không gian làm việc",
+		"chooseDescription": "Chọn không gian làm việc bạn muốn mở.",
+		"createDescription": "Bạn chưa là thành viên của không gian làm việc nào. Hãy tạo một không gian để bắt đầu thêm tác tử, mọi người và tích hợp.",
+		"signOut": "Đăng xuất",
+		"createWorkspace": "Tạo không gian làm việc"
+	},
+	"thread": {
+		"untitled": "Cuộc trò chuyện không có tiêu đề",
+		"updateError": "Không thể cập nhật cuộc trò chuyện.",
+		"markRead": "Đánh dấu đã đọc",
+		"markUnread": "Đánh dấu chưa đọc",
+		"markComplete": "Đánh dấu hoàn tất",
+		"reopen": "Mở lại",
+		"move": "Di chuyển cuộc trò chuyện",
+		"delete": "Xóa cuộc trò chuyện",
+		"running": "Đang chạy",
+		"completed": "Đã hoàn tất",
+		"open": "Đang mở"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Không có chi phí",
+			"unavailableDescription": "Mức sử dụng token hoặc giá trong danh mục không được lưu cho các lệnh gọi này. Các lệnh gọi mô hình tương thích mới sẽ tự động bao gồm mức sử dụng.",
+			"input": "Đầu vào",
+			"cachedInput": "Đầu vào đã lưu bộ nhớ đệm",
+			"cacheWrite": "Ghi bộ nhớ đệm",
+			"output": "Đầu ra",
+			"tokens": "Token",
+			"cost": "Chi phí",
+			"total": "Tổng",
+			"partial": "{unpriced} trên {total, plural, other {# lệnh gọi}} không có giá hoặc mức sử dụng; tổng phụ này chỉ tính các lệnh gọi có giá.",
+			"unavailableLabel": "Không khả dụng",
+			"noCalls": "Chưa ghi nhận lệnh gọi mô hình nào.",
+			"estimated": "Ước tính theo giá API. Gói đăng ký {name} của bạn chi trả các lệnh gọi này."
+		},
+		"quota": {
+			"unavailableTitle": "Không có hạn mức",
+			"unavailableDescription": "{name} không báo cáo mức sử dụng gói đăng ký của bạn. Hãy thử lại sau giây lát.",
+			"plan": "Gói {plan}",
+			"subscription": "Gói đăng ký",
+			"noLimit": "Không có giới hạn sử dụng nào được báo cáo cho gói này.",
+			"limitReached": "Đã đạt giới hạn sử dụng. {name} từ chối yêu cầu mới cho tới khi giới hạn được đặt lại.",
+			"resetsNow": "Đặt lại ngay",
+			"resetsInMinutes": "Đặt lại sau {minutes} phút",
+			"resetsInHours": "Đặt lại sau {hours} giờ {minutes} phút",
+			"resetsAt": "Đặt lại vào {date}"
+		},
+		"usage": {
+			"viewLabel": "Chế độ xem mức sử dụng",
+			"cost": "Chi phí",
+			"quota": "Hạn mức",
+			"modelAria": "Mô hình {name}",
+			"quotaAria": "{window} đã dùng {percent}",
+			"costAria": "chi phí {cost}",
+			"modelHint": "Mô hình dùng trong cuộc trò chuyện này",
+			"mobileTitleWithQuota": "Mô hình, chi phí và hạn mức",
+			"mobileTitle": "Mô hình và chi phí"
+		},
+		"project": {
+			"ariaLabel": "Dự án {label}",
+			"openPage": "Mở trang dự án",
+			"openContext": "Mở ngữ cảnh",
+			"openInstructions": "Mở hướng dẫn",
+			"openAria": "Mở dự án {label}",
+			"open": "Mở dự án"
+		},
+		"actions": {
+			"move": "Di chuyển",
+			"moveToAnother": "Chuyển sang dự án khác",
+			"moveToProject": "Chuyển vào dự án",
+			"moveHintAnother": "Xếp cuộc trò chuyện này vào một dự án khác",
+			"moveHint": "Xếp cuộc trò chuyện này vào một dự án",
+			"renameHint": "Đặt tiêu đề mới cho cuộc trò chuyện này",
+			"renameAria": "Đổi tên cuộc trò chuyện",
+			"deleteHint": "Xóa cuộc trò chuyện này và lịch sử của nó"
+		},
+		"mobile": {
+			"title": "Tiêu đề",
+			"project": "Dự án",
+			"noProject": "Không có dự án",
+			"move": "Di chuyển",
+			"openOptions": "Mở tùy chọn cuộc trò chuyện",
+			"optionsTitle": "Tùy chọn cuộc trò chuyện",
+			"optionsDescription": "Quản lý cuộc trò chuyện này và cài đặt chia sẻ của nó.",
+			"notifications": "Thông báo"
+		},
+		"memory": {
+			"enabledAria": "Đã bật bộ nhớ cho cuộc trò chuyện này",
+			"disabledAria": "Đã tắt bộ nhớ cho cuộc trò chuyện này",
+			"on": "Bộ nhớ bật",
+			"off": "Bộ nhớ tắt",
+			"onHint": "Tác tử có thể gợi lại và lưu ký ức trong cuộc trò chuyện này",
+			"offHint": "Tác tử không gợi lại cũng không lưu ký ức ở đây",
+			"settings": "Cài đặt bộ nhớ",
+			"settingsHint": "Xem lại và quản lý những gì tác tử ghi nhớ",
+			"settingsAria": "Mở cài đặt bộ nhớ"
+		},
+		"notifications": {
+			"off": "Thông báo đang tắt cho cuộc trò chuyện này",
+			"blocked": "Thông báo đang bật cho cuộc trò chuyện này, nhưng trình duyệt này chặn chúng",
+			"browserOff": "Thông báo đang bật cho cuộc trò chuyện này, nhưng không bật trên trình duyệt này",
+			"notConfigured": "Thông báo đang bật cho cuộc trò chuyện này, nhưng máy chủ này chưa cấu hình thông báo đẩy",
+			"on": "Thông báo đang bật cho cuộc trò chuyện này",
+			"switchAria": "Thông báo cho cuộc trò chuyện này",
+			"toggleOn": "Thông báo bật",
+			"toggleOff": "Thông báo tắt",
+			"settings": "Cài đặt thông báo",
+			"settingsHint": "Mặc định cho cuộc trò chuyện mới"
+		},
+		"agentHint": "Mở cài đặt tác tử",
+		"noAccess": "Không có quyền truy cập",
+		"startedByTrigger": "{agent} / Được khởi động bởi một trình kích hoạt"
+	},
+	"tabs": {
+		"closeCompleted": "Đóng các tab đã hoàn tất",
+		"closeAll": "Đóng tất cả tab",
+		"closeTab": "Đóng tab",
+		"closeOthers": "Đóng các tab khác",
+		"closeLeft": "Đóng các tab bên trái",
+		"closeRight": "Đóng các tab bên phải",
+		"unread": "Chưa đọc",
+		"sheetTitle": "Tab đang mở",
+		"conversationCount": "{count, plural, other {# cuộc trò chuyện}}",
+		"closeCompletedShort": "Đóng tab đã hoàn tất",
+		"closeCompletedCount": "Đóng tab đã hoàn tất ({count})",
+		"closeOthersShort": "Đóng các tab khác",
+		"closeAllShort": "Đóng tất cả",
+		"closeNamed": "Đóng {title}",
+		"showAll": "{count, plural, other {Hiện tất cả # tab đang mở}}",
+		"openConversations": "Cuộc trò chuyện đang mở",
+		"newConversation": "Cuộc trò chuyện mới",
+		"options": "Tùy chọn tab"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Bộ lọc luồng",
+			"sourceName": "Bộ lọc nguồn luồng",
+			"projectName": "Bộ lọc dự án của luồng",
+			"completion": {
+				"mixed": {
+					"label": "Hỗn hợp",
+					"description": "Đang hiện cuộc trò chuyện đang mở và đã hoàn tất"
+				},
+				"uncompleted": {
+					"label": "Chưa hoàn tất",
+					"description": "Chỉ hiện cuộc trò chuyện đang mở"
+				},
+				"completed": {
+					"label": "Đã hoàn tất",
+					"description": "Chỉ hiện cuộc trò chuyện đã hoàn tất"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Tất cả luồng",
+					"description": "Đang hiện cuộc trò chuyện và lần chạy trình kích hoạt"
+				},
+				"conversations": {
+					"label": "Cuộc trò chuyện",
+					"description": "Chỉ hiện cuộc trò chuyện"
+				},
+				"triggers": {
+					"label": "Lần chạy trình kích hoạt",
+					"description": "Chỉ hiện lần chạy trình kích hoạt"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Tất cả luồng",
+					"description": "Đang hiện các luồng có và không có dự án"
+				},
+				"inProject": {
+					"label": "Trong một dự án",
+					"description": "Chỉ hiện các luồng thuộc một dự án"
+				},
+				"noProject": {
+					"label": "Không có dự án",
+					"description": "Chỉ hiện các luồng không có dự án"
+				}
+			}
+		},
+		"now": "bây giờ",
+		"today": "Hôm nay",
+		"yesterday": "Hôm qua",
+		"lastWeek": "7 ngày qua",
+		"earlier": "Trước đó",
+		"showMore": "Hiện thêm",
+		"showMoreCount": "Hiện thêm {count}",
+		"searchAria": "Tìm cuộc trò chuyện",
+		"clearSearch": "Xóa tìm kiếm",
+		"newConversation": "Cuộc trò chuyện mới",
+		"bulkOptions": "Tùy chọn hàng loạt",
+		"bulkOptionsAria": "Tùy chọn hàng loạt cho {count, plural, other {# cuộc trò chuyện đã chọn}}",
+		"deleteSelected": "Xóa {count, plural, other {# cuộc trò chuyện đã chọn}}",
+		"viewLabel": "Chế độ xem thanh bên",
+		"threads": "Luồng",
+		"projects": "Dự án",
+		"unreadCount": "{count} chưa đọc",
+		"recentThreads": "Luồng gần đây",
+		"viewAll": "Xem tất cả luồng",
+		"archivedAgent": "Tác tử đã lưu trữ",
+		"lastRunFailed": "Lần chạy gần nhất thất bại",
+		"slackThread": "Luồng được khởi tạo trong Slack",
+		"conversationCompleted": "Cuộc trò chuyện đã hoàn tất",
+		"conversationOpen": "Cuộc trò chuyện đang mở",
+		"select": "Chọn {title}",
+		"startedByTrigger": "Được khởi động bởi một trình kích hoạt",
+		"moreOptions": "Tùy chọn khác",
+		"noMatch": "Không có cuộc trò chuyện nào khớp với tìm kiếm này.",
+		"bulkDelete": {
+			"title": "Xóa các cuộc trò chuyện đã chọn?",
+			"description": "Tin nhắn và lịch sử chạy của chúng sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+			"agentNote": "Tác tử: {name}",
+			"failed": "Xóa thất bại."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Hiển thị cá nhân",
+			"workspace": "Hiển thị trong không gian làm việc",
+			"teams": "Hiển thị cho nhóm",
+			"teamsNamed": "Hiển thị cho nhóm: {teams}"
+		},
+		"deleteProject": {
+			"title": "Xóa {name}?",
+			"description": "Các cuộc trò chuyện và trình kích hoạt sẽ được tách khỏi dự án này. Không thể hoàn tác.",
+			"confirm": "Xóa dự án",
+			"error": "Không thể xóa dự án."
+		},
+		"deleteFolder": {
+			"title": "Xóa {name}?",
+			"description": "Các cuộc trò chuyện, trình kích hoạt và thư mục con của nó sẽ được chuyển lên một cấp.",
+			"confirm": "Xóa thư mục",
+			"error": "Không thể xóa thư mục."
+		},
+		"deleteThread": {
+			"title": "Xóa cuộc trò chuyện này?",
+			"description": "Tin nhắn và lịch sử chạy sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+			"error": "Không thể xóa cuộc trò chuyện."
+		},
+		"empty": "Chưa có dự án nào",
+		"createProject": "Tạo dự án",
+		"newProject": "Dự án mới",
+		"collapse": "Thu gọn {name}",
+		"expand": "Mở rộng {name}",
+		"moreOptions": "Tùy chọn khác cho {name}",
+		"newConversation": "Cuộc trò chuyện mới",
+		"newFolder": "Thư mục mới",
+		"editProject": "Chỉnh sửa dự án",
+		"renameOrMove": "Đổi tên hoặc di chuyển",
+		"changeColor": "Đổi màu",
+		"folderColorError": "Không thể lưu màu thư mục.",
+		"moveTrigger": "Di chuyển trình kích hoạt"
+	},
+	"completion": {
+		"reopenAria": "Mở lại cuộc trò chuyện",
+		"completeAria": "Đánh dấu cuộc trò chuyện là hoàn tất",
+		"completeTitle": "Đánh dấu hoàn tất"
+	},
+	"placement": {
+		"project": "Dự án",
+		"folder": "Thư mục",
+		"noProject": "Không có dự án",
+		"projectRoot": "Gốc dự án",
+		"searchProjects": "Tìm dự án",
+		"searchFolders": "Tìm thư mục",
+		"move": "Di chuyển",
+		"moving": "Đang di chuyển…",
+		"trigger": {
+			"title": "Di chuyển trình kích hoạt",
+			"description": "Chọn dự án và thư mục cho {name}.",
+			"descriptionFallback": "Chọn dự án và thư mục cho trình kích hoạt này.",
+			"error": "Không thể di chuyển trình kích hoạt."
+		},
+		"thread": {
+			"title": "Di chuyển cuộc trò chuyện",
+			"titleBulk": "Di chuyển {count, plural, other {# cuộc trò chuyện}}",
+			"description": "Chọn dự án và thư mục cho {title}.",
+			"descriptionFallback": "Chọn dự án và thư mục cho cuộc trò chuyện này.",
+			"descriptionBulk": "Chọn dự án và thư mục cho các cuộc trò chuyện đã chọn.",
+			"error": "Không thể di chuyển cuộc trò chuyện.",
+			"partialError": "Không thể di chuyển {failed} trên {total, plural, other {# cuộc trò chuyện}}."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Chỉnh sửa thư mục",
+		"createTitle": "Tạo thư mục",
+		"description": "Chọn tên, màu và vị trí của thư mục này.",
+		"color": "Màu",
+		"defaultColor": "Màu mặc định",
+		"customColor": "Màu thư mục tùy chỉnh",
+		"parent": "Thư mục cha",
+		"saveError": "Không thể lưu thư mục.",
+		"create": "Tạo thư mục"
+	},
+	"projectDialog": {
+		"editTitle": "Chỉnh sửa dự án",
+		"createTitle": "Tạo dự án",
+		"description": "Nhóm cuộc trò chuyện, trình kích hoạt và thư mục trong một không gian chung.",
+		"nameAndIcon": "Tên và biểu tượng",
+		"chooseEmoji": "Chọn emoji cho dự án",
+		"namePlaceholder": "Tên dự án",
+		"clearEmoji": "Xóa emoji dự án",
+		"useFolderIcon": "Dùng biểu tượng thư mục",
+		"descriptionPlaceholder": "Mô tả dự án, mục đích và mục tiêu của nó.",
+		"saveError": "Không thể lưu dự án.",
+		"create": "Tạo dự án"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Không thể chuyển không gian làm việc. Vui lòng thử lại.",
+		"ariaLabel": "Không gian làm việc: {name}",
+		"loading": "Đang tải",
+		"unavailable": "Không gian làm việc không khả dụng",
+		"searchPlaceholder": "Tìm không gian làm việc…",
+		"searchAria": "Tìm không gian làm việc",
+		"retry": "Thử tải lại không gian làm việc",
+		"add": "Thêm không gian làm việc",
+		"edit": "Chỉnh sửa {name}",
+		"empty": "Không tìm thấy không gian làm việc nào."
+	},
+	"workspaceForm": {
+		"nameRequired": "Nhập tên không gian làm việc.",
+		"preview": "Xem trước",
+		"emojiAndColor": "Emoji và màu",
+		"chooseEmoji": "Chọn emoji cho không gian làm việc",
+		"clearEmojiAria": "Xóa emoji không gian làm việc",
+		"clearEmoji": "Xóa emoji",
+		"color": "Màu không gian làm việc",
+		"clearColor": "Xóa màu {color}",
+		"useColor": "Dùng màu {color}",
+		"customColor": "Màu tùy chỉnh",
+		"customColorAria": "Màu tùy chỉnh của không gian làm việc",
+		"image": "Hình ảnh không gian làm việc",
+		"createTitle": "Tạo không gian làm việc",
+		"createDescription": "Tạo một không gian riêng cho tác tử, mọi người và tích hợp.",
+		"createError": "Không thể tạo không gian làm việc.",
+		"editTitle": "Chỉnh sửa không gian làm việc",
+		"editDescription": "Cập nhật cách không gian làm việc này hiển thị với các thành viên.",
+		"updateError": "Không thể cập nhật không gian làm việc.",
+		"lastWorkspace": "Bạn không thể xóa không gian làm việc cuối cùng của mình",
+		"delete": "Xóa không gian làm việc",
+		"deleteTitle": "Xóa không gian làm việc?",
+		"deleteDescription": "Thao tác này xóa vĩnh viễn <strong>{name}</strong> cùng toàn bộ tác tử, luồng, lần chạy, kỹ năng, máy chủ MCP, tư cách thành viên của người dùng và cài đặt. Không thể hoàn tác.",
+		"deleteConfirm": "Nhập <mono>{name}</mono> để xác nhận",
+		"deleteError": "Không thể xóa không gian làm việc."
+	},
+	"about": {
+		"description": "Một ứng dụng web mã nguồn mở để xây dựng và chạy các trợ lý AI dựa trên MCP.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend không khả dụng",
+		"license": "Cấp phép theo AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Đổi tên cuộc trò chuyện",
+		"description": "Đặt tiêu đề mới cho cuộc trò chuyện này",
+		"label": "Tiêu đề",
+		"placeholder": "Tiêu đề cuộc trò chuyện",
+		"error": "Không thể đổi tên cuộc trò chuyện."
+	},
+	"bulkMenu": {
+		"updateError": "Không thể cập nhật các cuộc trò chuyện.",
+		"partialError": "Không thể cập nhật {failed} trên {total, plural, other {# cuộc trò chuyện}}.",
+		"moveToProject": "Chuyển vào dự án…",
+		"withCount": "{label} ({count})"
+	}
+}

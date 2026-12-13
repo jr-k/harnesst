@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
 	MCPAuthType,
 	MCPCredentialScope,
@@ -5,42 +6,45 @@ import {
 } from "@/types/mcp-servers";
 import { cn } from "@/lib/utils";
 
+type T = ReturnType<typeof useTranslations<"mcpServers.authType">>;
+
 // Exhaustive switch (not a keyed lookup) so static analysis can verify the
 // access — the union type guarantees every case is covered.
 function badgeFor(
 	authType: MCPAuthType,
 	personal: boolean,
+	t: T,
 ): { label: string; className: string } {
 	switch (authType) {
 		case "oauth2":
 			return {
-				label: "OAuth 2.0",
+				label: t("oauth"),
 				className:
 					"bg-[#E7F0FA] text-[#2E6FA8] dark:bg-sky-950 dark:text-sky-300",
 			};
 		case "api_key":
 			return {
-				label: personal ? "Personal API key" : "API Key Bearer",
+				label: personal ? t("personalApiKey") : t("apiKeyBearer"),
 				className: personal
 					? "bg-[#E7F0FA] text-[#2E6FA8] dark:bg-sky-950 dark:text-sky-300"
 					: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body",
 			};
 		case "service_identity":
 			return {
-				label: "Service identity",
+				label: t("serviceIdentity"),
 				className:
 					"bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
 			};
 		case "custom_http":
 			return {
-				label: personal ? "Personal HTTP" : "Custom HTTP",
+				label: personal ? t("personalHttp") : t("customHttp"),
 				className: personal
 					? "bg-[#E7F0FA] text-[#2E6FA8] dark:bg-sky-950 dark:text-sky-300"
 					: "bg-[#F3ECE2] text-[#805A2F] dark:bg-amber-950 dark:text-amber-300",
 			};
 		case "none":
 			return {
-				label: "Open",
+				label: t("open"),
 				className:
 					"bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body",
 			};
@@ -58,9 +62,11 @@ export function AuthTypeBadge({
 	credentialScope?: MCPCredentialScope;
 	className?: string;
 }) {
+	const t = useTranslations("mcpServers.authType");
 	const badge = badgeFor(
 		authType,
 		usesUserCredentials({ authType, credentialScope }),
+		t,
 	);
 	return (
 		<span

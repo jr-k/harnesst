@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "ไม่พบโปรเจกต์",
+		"description": "โปรเจกต์นี้ถูกนำออกแล้ว เป็นของเวิร์กสเปซอื่น หรือไม่ได้แชร์กับคุณอีกต่อไป",
+		"returnToWorkspace": "กลับไปที่เวิร์กสเปซ"
+	},
+	"error": {
+		"title": "โหลดโปรเจกต์ไม่ได้",
+		"description": "ลองโหลดอีกครั้ง หากยังพบปัญหา ให้กลับไปที่เวิร์กสเปซ",
+		"returnToWorkspace": "กลับไปที่เวิร์กสเปซ"
+	},
+	"panelActions": {
+		"unsavedChanges": "มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
+		"discard": "ละทิ้ง"
+	},
+	"markdown": {
+		"imageOmitted": "[ละรูปภาพไว้]",
+		"preview": "ตัวอย่าง",
+		"edit": "แก้ไข",
+		"source": "ซอร์ส",
+		"emptyEditable": "{label} ดับเบิลคลิกเพื่อแก้ไข"
+	},
+	"folderDialog": {
+		"saveFailed": "บันทึกโฟลเดอร์ไม่ได้",
+		"moveTitle": "เปลี่ยนชื่อหรือย้ายโฟลเดอร์",
+		"createTitle": "โฟลเดอร์บริบทใหม่",
+		"moveDescription": "ไฟล์และโฟลเดอร์ย่อยจะย้ายตามไปด้วย ใช้ / เพื่อย้ายไปไว้ในโฟลเดอร์อื่น",
+		"createDescription": "ใช้ / เพื่อซ้อนโฟลเดอร์ เช่น specs/backend",
+		"pathLabel": "พาธของโฟลเดอร์",
+		"moveSubmit": "ย้ายโฟลเดอร์",
+		"createSubmit": "สร้างโฟลเดอร์"
+	},
+	"list": {
+		"title": "โปรเจกต์",
+		"intro": "บทสนทนา ทริกเกอร์ และบริบทที่แชร์ จัดกลุ่มตามโปรเจกต์ ลากโปรเจกต์เพื่อเปลี่ยนตำแหน่งในรายการและในแถบด้านข้าง",
+		"searchPlaceholder": "ค้นหาโปรเจกต์…",
+		"newProject": "โปรเจกต์ใหม่",
+		"createProject": "สร้างโปรเจกต์",
+		"editProject": "แก้ไขโปรเจกต์",
+		"deleteProject": "ลบโปรเจกต์",
+		"deleteFailed": "ลบโปรเจกต์ไม่ได้",
+		"deleteConfirm": {
+			"title": "ลบ {name} ไหม",
+			"description": "บทสนทนาและทริกเกอร์จะถูกแยกออกจากโปรเจกต์นี้ และไม่สามารถเลิกทำได้"
+		},
+		"empty": {
+			"title": "ยังไม่มีโปรเจกต์",
+			"description": "โปรเจกต์ช่วยรวบรวมบทสนทนา ทริกเกอร์ และไฟล์บริบทที่เกี่ยวข้องไว้ด้วยกัน"
+		},
+		"noMatch": "ไม่มีโปรเจกต์ที่ตรงกับการค้นหานี้",
+		"counts": "{conversations, plural, other {# บทสนทนา}}",
+		"countsWithTriggers": "{conversations, plural, other {# บทสนทนา}} / {triggers, plural, other {# ทริกเกอร์}}",
+		"visibility": {
+			"personal": "ส่วนตัว",
+			"teams": "ทีม",
+			"workspace": "เวิร์กสเปซ"
+		},
+		"moreOptions": "ตัวเลือกเพิ่มเติมสำหรับ {name}"
+	},
+	"dnd": {
+		"moveFailed": "ย้ายรายการนี้ไม่ได้"
+	},
+	"sidePanel": {
+		"loadFailed": "โหลดโปรเจกต์นี้ไม่ได้",
+		"noFiles": "โปรเจกต์นี้ยังไม่มีไฟล์บริบท",
+		"searchPlaceholder": "ค้นหาไฟล์",
+		"searchLabel": "ค้นหาไฟล์บริบท",
+		"noMatch": "ไม่มีไฟล์ที่ตรงกับการค้นหานี้",
+		"contextTitle": "บริบท",
+		"instructionsTitle": "คำสั่ง",
+		"unavailable": "ใช้งานไม่ได้",
+		"loading": "กำลังโหลด",
+		"contextMeta": "{name} / {count, plural, other {# ไฟล์}}",
+		"discardConfirm": {
+			"title": "ละทิ้งการเปลี่ยนแปลงไหม",
+			"description": "คำสั่งของโปรเจกต์มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
+			"confirm": "ละทิ้ง"
+		},
+		"openInProject": "เปิดในโปรเจกต์"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "รายการสิ่งที่ต้องทำ",
+		"table": "ตาราง"
+	},
+	"fileViewer": {
+		"todoProgress": "เสร็จแล้ว {done}/{total}",
+		"rowCount": "{count, plural, other {# แถว}}",
+		"loadFailed": "โหลดไฟล์นี้ไม่ได้",
+		"contextFile": "ไฟล์บริบท",
+		"unavailable": "ใช้งานไม่ได้",
+		"loading": "กำลังโหลด",
+		"openInProject": "เปิดในโปรเจกต์",
+		"empty": "ไฟล์นี้ว่างเปล่า"
+	},
+	"instructions": {
+		"saved": "บันทึกพรอมต์ระบบแล้ว",
+		"conflict": "โปรเจกต์มีการเปลี่ยนแปลงจากที่อื่น โปรดตรวจสอบเวอร์ชันล่าสุดก่อนละทิ้งฉบับร่างของคุณ",
+		"reloadFailed": "โหลดโปรเจกต์เวอร์ชันล่าสุดไม่ได้",
+		"saveFailed": "บันทึกพรอมต์ระบบไม่ได้",
+		"title": "คำสั่งของโปรเจกต์",
+		"description": "ใช้กับทุกบทสนทนาและทริกเกอร์ในโปรเจกต์นี้ เพิ่มเติมจากคำสั่งของแต่ละเอเจนต์",
+		"changedElsewhere": "พรอมต์ระบบมีการเปลี่ยนแปลงจากที่อื่น ฉบับร่างของคุณยังถูกเก็บไว้",
+		"discardAndReload": "ละทิ้งฉบับร่างและโหลดใหม่",
+		"empty": "ยังไม่มีคำสั่ง",
+		"placeholder": "อธิบายโปรเจกต์ เป้าหมาย ข้อจำกัด และแนวทางการทำงาน",
+		"stats": "Markdown / {count, plural, other {# อักขระ}} /",
+		"saveHint": "กด <key>⌘</key> <key>S</key> เพื่อบันทึก",
+		"readOnly": "คุณมีสิทธิ์อ่านอย่างเดียวในโปรเจกต์นี้"
+	},
+	"tabs": {
+		"explorer": "สำรวจ",
+		"instructions": "คำสั่ง",
+		"context": "บริบท",
+		"unsavedChanges": "มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
+	},
+	"dateEditor": {
+		"pickLabel": "เลือกวันที่สำหรับ {label}",
+		"typeLabel": "พิมพ์วันที่สำหรับ {label}",
+		"placeholder": "YYYY-MM-DD หรือ DD/MM/YYYY",
+		"invalid": "ค่านี้ไม่ใช่วันที่",
+		"previousMonth": "เดือนก่อนหน้า",
+		"nextMonth": "เดือนถัดไป",
+		"today": "วันนี้"
+	},
+	"columnTypes": {
+		"text": "ข้อความ",
+		"number": "ตัวเลข",
+		"percent": "เปอร์เซ็นต์",
+		"date": "วันที่",
+		"checkbox": "ช่องทำเครื่องหมาย",
+		"url": "ลิงก์",
+		"relation": "ความสัมพันธ์",
+		"markdownRef": "การอ้างอิง Markdown",
+		"todoListRef": "การอ้างอิงรายการสิ่งที่ต้องทำ",
+		"todoItemRef": "การอ้างอิงสิ่งที่ต้องทำ"
+	},
+	"tableErrors": {
+		"cellTooLong": "เซลล์ในตารางมีได้ไม่เกิน {max, number} อักขระ",
+		"tooManyLinks": "เซลล์อ้างอิงลิงก์ได้ไม่เกิน {max, number} รายการ",
+		"invalidValue": "“{value}” ไม่ใช่ค่าที่ถูกต้องในคอลัมน์ “{column}” ({type})",
+		"onlyRelationLinks": "มีเพียงคอลัมน์ความสัมพันธ์เท่านั้นที่ลิงก์กับตารางได้ ไม่ใช่ “{column}”",
+		"relationNeedsTarget": "คอลัมน์ความสัมพันธ์ “{column}” ต้องระบุตารางที่ลิงก์ถึง",
+		"columnNameRequired": "คอลัมน์ต้องมีชื่อ",
+		"columnNameTooLong": "ชื่อคอลัมน์มีได้ไม่เกิน {max, number} อักขระ",
+		"columnNameTaken": "มีคอลัมน์ชื่อ “{name}” อยู่แล้ว",
+		"columnNotFound": "ไม่พบคอลัมน์ “{column}”",
+		"rowNotFound": "ไม่พบแถว “{row}”",
+		"tooManyColumns": "ตารางมีได้ไม่เกิน {max, number} คอลัมน์",
+		"columnIdTaken": "รหัสคอลัมน์ {id} ถูกใช้แล้ว",
+		"cannotRetarget": "คอลัมน์ “{column}” ลิงก์กับตารางนั้นไม่ได้: “{value}” ไม่เข้ากัน",
+		"cannotConvert": "คอลัมน์ “{column}” เปลี่ยนเป็นประเภท {type} ไม่ได้: “{value}” ไม่เข้ากัน",
+		"tooManyRows": "ตารางมีได้ไม่เกิน {max, number} แถว"
+	},
+	"table": {
+		"editCell": "แก้ไข {column}",
+		"openLinkHint": "{url} (Cmd หรือ Ctrl + คลิกเพื่อเปิด)",
+		"missingTable": "ตารางที่ไม่มีอยู่แล้ว",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, =1 {ลบแถวนี้ไหม} other {ลบ # แถวไหม}}",
+			"description": "เซลล์ในแถวเหล่านี้จะถูกนำออกจากตาราง"
+		},
+		"deleteRows": "{count, plural, =1 {ลบแถว} other {ลบ # แถว}}",
+		"deleteColumnConfirm": {
+			"title": "ลบคอลัมน์ {column} ไหม",
+			"description": "{count, plural, other {เซลล์ที่มีข้อมูล # เซลล์ในคอลัมน์นี้จะถูกนำออก}}"
+		},
+		"deleteColumn": "ลบคอลัมน์",
+		"sortAscending": "เรียงจากน้อยไปมาก",
+		"sortDescending": "เรียงจากมากไปน้อย",
+		"clearSort": "ล้างการเรียงลำดับ",
+		"editFilter": "แก้ไขตัวกรอง",
+		"filter": "ตัวกรอง",
+		"clearFilter": "ล้างตัวกรอง",
+		"insertColumnLeft": "แทรกคอลัมน์ทางซ้าย",
+		"insertColumnRight": "แทรกคอลัมน์ทางขวา",
+		"moveLeft": "ย้ายไปทางซ้าย",
+		"moveRight": "ย้ายไปทางขวา",
+		"type": "ประเภท",
+		"relationToTable": "ความสัมพันธ์กับตาราง",
+		"thisTable": "{path} (ตารางนี้)",
+		"noTables": "โปรเจกต์นี้ยังไม่มีตาราง",
+		"deleteAboveConfirm": "{count, plural, =1 {ลบแถวด้านบนไหม} other {ลบ # แถวด้านบนไหม}}",
+		"deleteBelowConfirm": "{count, plural, =1 {ลบแถวด้านล่างไหม} other {ลบ # แถวด้านล่างไหม}}",
+		"insertRowAbove": "แทรกแถวด้านบน",
+		"insertRowBelow": "แทรกแถวด้านล่าง",
+		"moveUp": "ย้ายขึ้น",
+		"moveDown": "ย้ายลง",
+		"deleteRowsAbove": "{count, plural, =1 {ลบแถวด้านบน} other {ลบ # แถวด้านบน}}",
+		"deleteRowsBelow": "{count, plural, =1 {ลบแถวด้านล่าง} other {ลบ # แถวด้านล่าง}}",
+		"empty": {
+			"title": "ยังไม่มีคอลัมน์",
+			"description": "เพิ่มคอลัมน์ วางเซลล์จากสเปรดชีต หรือให้เอเจนต์กรอกตารางนี้ผ่านเครื่องมือของโปรเจกต์"
+		},
+		"addColumn": "เพิ่มคอลัมน์",
+		"gridLabel": "ตาราง",
+		"uncheckAllRows": "ยกเลิกการเลือกทุกแถว",
+		"checkAllRows": "เลือกทุกแถว",
+		"columnName": "ชื่อคอลัมน์",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (ความสัมพันธ์กับ {target})",
+		"relationColumnNoTarget": "{column} (ความสัมพันธ์: เลือกตารางในเมนูของคอลัมน์)",
+		"filtered": "กรองแล้ว",
+		"sortedAscendingLabel": "เรียงจากน้อยไปมากตาม {column} เปลี่ยนเป็นเรียงจากมากไปน้อย",
+		"sortedDescendingLabel": "เรียงจากมากไปน้อยตาม {column} ล้างการเรียงลำดับ",
+		"sortedAscendingHint": "เรียงจากน้อยไปมาก คลิกเพื่อเรียงจากมากไปน้อย",
+		"sortedDescendingHint": "เรียงจากมากไปน้อย คลิกเพื่อล้าง",
+		"columnActions": "การดำเนินการของคอลัมน์ {column}",
+		"clearFilters": "ล้างตัวกรอง",
+		"filterColumn": "กรอง {column}",
+		"checked": "เลือกแล้ว",
+		"unchecked": "ไม่ได้เลือก",
+		"checkRow": "เลือกแถว {row}",
+		"selectRow": "เลือกแถว {row}",
+		"rowActions": "การดำเนินการของแถว {row}",
+		"newRow": "แถวใหม่",
+		"noRows": "ยังไม่มีแถว",
+		"noMatch": "ไม่มีแถวที่ตรงกับตัวกรองเหล่านี้",
+		"checkedRows": "แถวที่เลือก",
+		"rowsChecked": "{count, plural, other {เลือกแล้ว # แถว}}",
+		"uncheck": "ยกเลิกการเลือก"
+	},
+	"relations": {
+		"searchMarkdown": "ค้นหาไฟล์ Markdown",
+		"searchTodoLists": "ค้นหารายการสิ่งที่ต้องทำ",
+		"searchTodoItems": "ค้นหาสิ่งที่ต้องทำ",
+		"searchAll": "ค้นหาไฟล์ สิ่งที่ต้องทำ และแถว",
+		"searchRowsOf": "ค้นหาแถวของ {table}",
+		"searchRows": "ค้นหาแถว",
+		"loading": "กำลังโหลด",
+		"missing": "รายการนี้ไม่มีอยู่แล้ว",
+		"remove": "นำ {label} ออก",
+		"removeLink": "นำลิงก์ออก",
+		"linkTo": "ลิงก์ไปยัง {column}",
+		"searchFailed": "การค้นหาล้มเหลว",
+		"searching": "กำลังค้นหา",
+		"noMatch": "ไม่มีรายการที่ตรงกัน"
+	},
+	"todos": {
+		"comment": "ความคิดเห็น",
+		"commentPlaceholder": "เพิ่มความคิดเห็น (Enter เพื่อบันทึก, Esc เพื่อข้าม)",
+		"reorderHint": "ลากเพื่อจัดลำดับใหม่ หรือใช้ปุ่มลูกศรขึ้นหรือลงจากที่จับนี้",
+		"reorder": "จัดลำดับ {text} ใหม่",
+		"complete": "ทำ {text} ให้เสร็จ",
+		"reopenItem": "เปิด {text} อีกครั้ง",
+		"todoText": "ข้อความสิ่งที่ต้องทำ",
+		"edit": "แก้ไข",
+		"abandoned": "ละทิ้งแล้ว",
+		"editComment": "แก้ไขความคิดเห็น",
+		"commentOn": "แสดงความคิดเห็นใน {text}",
+		"addComment": "เพิ่มความคิดเห็น",
+		"abandonItem": "ละทิ้ง {text}",
+		"reopen": "เปิดอีกครั้ง",
+		"abandonHint": "ละทิ้ง: บันทึกไว้แต่จะไม่ทำ",
+		"deleteItem": "ลบ {text}",
+		"abandonedAt": "ละทิ้งเมื่อ {date}",
+		"doneAt": "เสร็จเมื่อ {date}",
+		"progress": "เสร็จแล้ว {done}/{total}",
+		"progressWithAbandoned": "เสร็จแล้ว {done}/{total} / ละทิ้ง {abandoned}",
+		"newTodo": "สิ่งที่ต้องทำใหม่",
+		"newTodoPlaceholder": "เพิ่มสิ่งที่ต้องทำแล้วกด Enter",
+		"addTodo": "เพิ่มสิ่งที่ต้องทำ",
+		"nothingLeft": "ไม่มีสิ่งที่ต้องทำเหลืออยู่",
+		"closedSection": "เสร็จแล้วและละทิ้งแล้ว",
+		"empty": {
+			"title": "ยังไม่มีสิ่งที่ต้องทำ",
+			"description": "เพิ่มรายการที่นี่ หรือให้เอเจนต์กรอกรายการนี้ผ่านเครื่องมือของโปรเจกต์"
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "ตัวเลือกเพิ่มเติมสำหรับ {name}",
+			"newFile": "ไฟล์ใหม่",
+			"newTodoList": "รายการสิ่งที่ต้องทำใหม่",
+			"newTable": "ตารางใหม่",
+			"newSubfolder": "โฟลเดอร์ย่อยใหม่",
+			"renameOrMove": "เปลี่ยนชื่อหรือย้าย",
+			"changeColor": "เปลี่ยนสี",
+			"deleteFolder": "ลบโฟลเดอร์",
+			"label": "ไฟล์บริบท"
+		},
+		"kindFilters": {
+			"all": "ไฟล์ทั้งหมด",
+			"markdown": "ไฟล์ Markdown",
+			"todo": "รายการสิ่งที่ต้องทำ",
+			"table": "ตาราง"
+		},
+		"loadFailed": "โหลดไฟล์บริบทไม่ได้",
+		"discardConfirm": {
+			"title": "ละทิ้งการเปลี่ยนแปลงในไฟล์บริบทไหม",
+			"description": "การเปลี่ยนแปลงที่ยังไม่ได้บันทึกในไฟล์บริบทนี้จะหายไป",
+			"confirm": "ละทิ้งการเปลี่ยนแปลง",
+			"cancel": "แก้ไขต่อ"
+		},
+		"saved": "บันทึกไฟล์บริบทแล้ว",
+		"created": "สร้างไฟล์บริบทแล้ว",
+		"saveConflict": "ไฟล์นี้มีการเปลี่ยนแปลงจากที่อื่น ฉบับร่างของคุณจะถูกเก็บไว้จนกว่าคุณจะเลือกว่าจะทำอย่างไร",
+		"reloadFailed": "โหลดไฟล์บริบทเวอร์ชันล่าสุดไม่ได้",
+		"saveFailed": "บันทึกไฟล์บริบทไม่ได้",
+		"deleteFileConfirm": {
+			"title": "ลบ {path} ไหม",
+			"description": "ไฟล์บริบทนี้จะถูกลบอย่างถาวร"
+		},
+		"deleteFile": "ลบไฟล์",
+		"deleted": "ลบไฟล์บริบทแล้ว",
+		"deleteConflict": "ไฟล์นี้มีการเปลี่ยนแปลงจากที่อื่น โปรดตรวจสอบเวอร์ชันล่าสุดก่อนลบ",
+		"deleteFailed": "ลบไฟล์บริบทไม่ได้",
+		"todoErrors": {
+			"add": "เพิ่มสิ่งที่ต้องทำไม่ได้",
+			"update": "อัปเดตสิ่งที่ต้องทำไม่ได้",
+			"comment": "บันทึกความคิดเห็นไม่ได้",
+			"move": "ย้ายสิ่งที่ต้องทำไม่ได้",
+			"delete": "ลบสิ่งที่ต้องทำไม่ได้"
+		},
+		"tableUpdateFailed": "อัปเดตตารางไม่ได้",
+		"deleteFolderConfirm": {
+			"title": "ลบ {name} ไหม",
+			"filesAndFolders": "การดำเนินการนี้จะลบ {files, plural, other {# ไฟล์}} และ {folders, plural, other {โฟลเดอร์ย่อย # โฟลเดอร์}} ที่อยู่ภายในอย่างถาวร และไม่สามารถเลิกทำได้",
+			"files": "การดำเนินการนี้จะลบ {files, plural, other {# ไฟล์}} ที่อยู่ภายในอย่างถาวร และไม่สามารถเลิกทำได้",
+			"folders": "การดำเนินการนี้จะลบ {folders, plural, other {โฟลเดอร์ย่อย # โฟลเดอร์}} ที่อยู่ภายในอย่างถาวร และไม่สามารถเลิกทำได้",
+			"empty": "โฟลเดอร์ว่างนี้จะถูกนำออก"
+		},
+		"folderDeleted": "ลบ {name} แล้ว",
+		"folderDeleteFailed": "ลบโฟลเดอร์ไม่ได้",
+		"saveBeforeMove": "บันทึกหรือละทิ้งการเปลี่ยนแปลงก่อนย้ายไฟล์นี้",
+		"fileMoveFailed": "ย้ายไฟล์ไม่ได้",
+		"folderMoveFailed": "ย้ายโฟลเดอร์ไม่ได้",
+		"refreshFailed": "รีเฟรชบริบทของโปรเจกต์ไม่ได้",
+		"collapseAllFolders": "ยุบโฟลเดอร์ทั้งหมด",
+		"expandAllFolders": "ขยายโฟลเดอร์ทั้งหมด",
+		"collapseAll": "ยุบทั้งหมด",
+		"expandAll": "ขยายทั้งหมด",
+		"refresh": "รีเฟรชบริบท",
+		"newItem": "รายการบริบทใหม่",
+		"newFolder": "โฟลเดอร์ใหม่",
+		"files": "ไฟล์",
+		"searchPlaceholder": "ค้นหาไฟล์",
+		"searchLabel": "ค้นหาไฟล์บริบท",
+		"clearSearch": "ล้างการค้นหา",
+		"filterByType": "กรองตามประเภท: {kind}",
+		"showing": "{kind, select, markdown {แสดงไฟล์ Markdown} todo {แสดงรายการสิ่งที่ต้องทำ} table {แสดงตาราง} other {แสดงไฟล์ทั้งหมด}}",
+		"show": "แสดง",
+		"noFiles": "ไม่มีไฟล์บริบท",
+		"noMatch": "ไม่มีไฟล์ที่ตรงกัน",
+		"clearFilters": "ล้างตัวกรอง",
+		"folderColorFailed": "บันทึกสีของโฟลเดอร์ไม่ได้",
+		"rowCount": "{count, plural, other {# แถว}}",
+		"columnCount": "{count, plural, other {# คอลัมน์}}",
+		"revision": "เวอร์ชัน {revision}",
+		"resize": "ปรับขนาดไฟล์บริบท",
+		"remoteChanged": "ไฟล์นี้มีการเปลี่ยนแปลงจากที่อื่น ฉบับร่างของคุณยังถูกเก็บไว้",
+		"remoteDeleted": "ไฟล์นี้ถูกลบจากที่อื่น ฉบับร่างของคุณยังถูกเก็บไว้",
+		"discardAndReload": "ละทิ้งฉบับร่างและโหลดใหม่",
+		"discardDraft": "ละทิ้งฉบับร่าง",
+		"keepAsNew": "เก็บเป็นไฟล์ใหม่",
+		"pathLabel": "พาธของไฟล์บริบท",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "ไฟล์นี้ว่างเปล่า",
+		"contentLabel": "เนื้อหาของไฟล์บริบท",
+		"contentPlaceholder": "# บริบทของโปรเจกต์",
+		"emptyTitle": "ยังไม่มีบริบท",
+		"selectTitle": "เลือกไฟล์บริบท",
+		"emptyDescription": "ไฟล์ Markdown รายการสิ่งที่ต้องทำ และตาราง ช่วยให้เอเจนต์มีความรู้เกี่ยวกับโปรเจกต์อย่างต่อเนื่อง",
+		"drawerDescription": "ไฟล์ Markdown รายการสิ่งที่ต้องทำ และตารางที่แชร์กับเอเจนต์",
+		"contextFile": "ไฟล์บริบท"
+	},
+	"detail": {
+		"untitledConversation": "บทสนทนาที่ไม่มีชื่อ",
+		"identity": {
+			"nameSaveFailed": "บันทึกชื่อโปรเจกต์ไม่ได้",
+			"iconSaveFailed": "บันทึกไอคอนโปรเจกต์ไม่ได้",
+			"changeEmoji": "เปลี่ยนอีโมจิของโปรเจกต์",
+			"useFolderIcon": "ใช้ไอคอนโฟลเดอร์",
+			"name": "ชื่อโปรเจกต์",
+			"saving": "กำลังบันทึกข้อมูลระบุตัวตนของโปรเจกต์"
+		},
+		"description": {
+			"saveFailed": "บันทึกคำอธิบายโปรเจกต์ไม่ได้",
+			"fallback": "โฟลเดอร์ บทสนทนา และทริกเกอร์ที่ระดับบนสุดของโปรเจกต์นี้",
+			"label": "คำอธิบายโปรเจกต์",
+			"placeholder": "เพิ่มคำอธิบายโปรเจกต์",
+			"saving": "กำลังบันทึกคำอธิบายโปรเจกต์"
+		},
+		"view": {
+			"directory": "มุมมองไดเรกทอรี",
+			"split": "มุมมองแบบแยกโครงสร้าง"
+		},
+		"moreOptions": "ตัวเลือกเพิ่มเติมสำหรับ {name}",
+		"menu": {
+			"newFolder": "โฟลเดอร์ใหม่",
+			"renameOrMove": "เปลี่ยนชื่อหรือย้าย",
+			"changeColor": "เปลี่ยนสี",
+			"emptyFolder": "ล้างโฟลเดอร์",
+			"deleteFolder": "ลบโฟลเดอร์",
+			"markRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+			"markUnread": "ทำเครื่องหมายว่ายังไม่อ่าน",
+			"markComplete": "ทำเครื่องหมายว่าเสร็จสิ้น",
+			"reopen": "เปิดอีกครั้ง",
+			"moveConversation": "ย้ายหรือแยกบทสนทนา",
+			"rename": "เปลี่ยนชื่อ",
+			"deleteConversation": "ลบบทสนทนา",
+			"moveTrigger": "ย้ายหรือแยกทริกเกอร์"
+		},
+		"select": "เลือก {title}",
+		"triggerActive": "ใช้งานอยู่",
+		"triggerPaused": "หยุดชั่วคราว",
+		"collapse": "ยุบ {name}",
+		"expand": "ขยาย {name}",
+		"treeLabel": "เนื้อหาของโปรเจกต์",
+		"noAgent": "สร้างเอเจนต์หรือขอสิทธิ์เข้าถึงเอเจนต์ก่อน",
+		"deleteFolderConfirm": {
+			"title": "ลบ {name} ไหม",
+			"description": "บทสนทนา ทริกเกอร์ และโฟลเดอร์ย่อยในโฟลเดอร์นี้จะถูกย้ายขึ้นไปหนึ่งระดับ"
+		},
+		"folderDeleteFailed": "ลบโฟลเดอร์ไม่ได้",
+		"counts": {
+			"conversations": "{count, plural, other {# บทสนทนา}}",
+			"triggers": "{count, plural, other {# ทริกเกอร์}}",
+			"folders": "{count, plural, other {# โฟลเดอร์}}"
+		},
+		"alreadyEmpty": "{name} ว่างอยู่แล้ว",
+		"emptyFolderConfirm": {
+			"title": "ล้าง {name} ไหม",
+			"description": "การดำเนินการนี้จะลบ {summary} ที่อยู่ภายในอย่างถาวร รวมถึงทุกอย่างในโฟลเดอร์ย่อย โดยตัวโฟลเดอร์จะยังอยู่ และไม่สามารถเลิกทำได้"
+		},
+		"folderEmptied": "ล้าง {name} แล้ว",
+		"folderEmptyFailed": "ล้างโฟลเดอร์ไม่ได้",
+		"deleteProjectConfirm": {
+			"title": "ลบ {name} ไหม",
+			"description": "บทสนทนาและทริกเกอร์จะถูกแยกออกจากโปรเจกต์นี้ และไม่สามารถเลิกทำได้"
+		},
+		"deleteProject": "ลบโปรเจกต์",
+		"projectDeleteFailed": "ลบโปรเจกต์ไม่ได้",
+		"conversationUpdateFailed": "อัปเดตบทสนทนาไม่ได้",
+		"unknownAgent": "เอเจนต์ที่ไม่รู้จัก",
+		"completed": "เสร็จสิ้น",
+		"folderColorFailed": "บันทึกสีของโฟลเดอร์ไม่ได้",
+		"bulkOptions": "ตัวเลือกแบบกลุ่ม",
+		"bulkOptionsLabel": "{count, plural, other {ตัวเลือกแบบกลุ่มสำหรับบทสนทนาที่เลือก # รายการ}}",
+		"empty": {
+			"searchTitle": "ไม่พบทรัพยากรของโปรเจกต์",
+			"folderTitle": "โฟลเดอร์นี้ว่างเปล่า",
+			"projectTitle": "ยังไม่มีอะไรในโปรเจกต์นี้",
+			"searchDescription": "ลองใช้ชื่อโฟลเดอร์ บทสนทนา หรือทริกเกอร์อื่น",
+			"description": "เริ่มบทสนทนาหรือสร้างโฟลเดอร์เพื่อจัดระเบียบงานในโปรเจกต์"
+		},
+		"newConversation": "บทสนทนาใหม่",
+		"sections": {
+			"folders": "โฟลเดอร์",
+			"conversations": "บทสนทนา",
+			"triggers": "ทริกเกอร์"
+		},
+		"accessLost": {
+			"title": "สิทธิ์เข้าถึงโปรเจกต์เปลี่ยนไป",
+			"description": "โปรเจกต์นี้ถูกนำออกหรือไม่มีในเวิร์กสเปซปัจจุบันอีกต่อไป",
+			"returnToWorkspace": "กลับไปที่เวิร์กสเปซ"
+		},
+		"breadcrumb": {
+			"workspace": "เวิร์กสเปซ",
+			"projects": "โปรเจกต์"
+		},
+		"readOnly": "คุณดูโปรเจกต์นี้ได้แต่เปลี่ยนแปลงไม่ได้",
+		"newShort": "ใหม่",
+		"tree": {
+			"title": "โครงสร้างโปรเจกต์",
+			"description": "เรียกดูโฟลเดอร์และบทสนทนาของโปรเจกต์นี้",
+			"open": "เปิดโครงสร้างโปรเจกต์"
+		},
+		"backTo": "กลับไปที่ {name}",
+		"searchResults": "ผลการค้นหา",
+		"allContent": "เนื้อหาทั้งหมด",
+		"resultsFor": "{count, plural, other {# ผลลัพธ์}}สำหรับ “{query}”",
+		"inPath": "ใน {path}",
+		"searchPlaceholder": "ค้นหาในโปรเจกต์นี้",
+		"searchLabel": "ค้นหาโฟลเดอร์ บทสนทนา และทริกเกอร์",
+		"deleteConversationsConfirm": {
+			"one": "ลบบทสนทนานี้ไหม",
+			"selected": "ลบบทสนทนาที่เลือกไหม",
+			"description": "ข้อความและประวัติการรันจะถูกลบอย่างถาวร และไม่สามารถเลิกทำได้"
+		},
+		"deleteFailed": "ลบไม่สำเร็จ"
+	}
+}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { matchesQuery } from "@/lib/quick-search";
 import { handleKeyboardListNavigation } from "@/lib/keyboard-list-navigation";
@@ -29,9 +30,12 @@ export function AgentMultiPicker({
 	agents,
 	value,
 	onChange,
-	placeholder = "Select agents",
+	placeholder: placeholderProp,
 	disabled,
 }: AgentMultiPickerProps) {
+	const t = useTranslations("editor.multiPicker");
+	const tc = useTranslations("common");
+	const placeholder = placeholderProp ?? t("placeholder");
 	const searchRef = useRef<HTMLInputElement>(null);
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
@@ -136,8 +140,8 @@ export function AgentMultiPicker({
 							onChange={(event) => {
 								setQuery(event.target.value);
 							}}
-							placeholder="Search agents"
-							aria-label="Search agents"
+							placeholder={t("search")}
+							aria-label={t("search")}
 							className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-[12.5px] font-medium text-foreground outline-none transition-colors placeholder:text-meta focus:border-brand dark:placeholder:text-panel-dim"
 						/>
 					</div>
@@ -201,14 +205,14 @@ export function AgentMultiPicker({
 					})}
 					{visible.length === 0 && (
 						<p className="px-3 py-6 text-center text-[12.5px] text-meta dark:text-panel-dim">
-							No agents found
+							{t("empty")}
 						</p>
 					)}
 				</div>
 				{visible.length > 1 && (
 					<div className="flex items-center justify-between border-t border-hairline px-3 py-2 dark:border-white/10">
 						<span className="text-[11.5px] text-meta dark:text-panel-dim">
-							{value.length} selected
+							{t("selected", { count: value.length })}
 						</span>
 						<button
 							type="button"
@@ -216,10 +220,10 @@ export function AgentMultiPicker({
 							className="cursor-pointer whitespace-nowrap text-[11.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						>
 							{allVisibleSelected
-								? "Clear"
+								? tc("clear")
 								: query.trim()
-									? "Select matches"
-									: "Select all"}
+									? t("selectMatches")
+									: t("selectAll")}
 						</button>
 					</div>
 				)}

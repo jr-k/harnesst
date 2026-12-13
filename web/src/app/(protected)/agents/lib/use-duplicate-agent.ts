@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
@@ -9,6 +10,7 @@ import { useAgentsStore } from "@/stores/agents-store";
 
 /** Copies an agent's last saved configuration and image, then opens the copy. */
 export function useDuplicateAgent() {
+	const t = useTranslations("agents.duplicate");
 	const router = useRouter();
 	const createAgent = useAgentsStore((state) => state.createAgent);
 	const updateAgent = useAgentsStore((state) => state.updateAgent);
@@ -18,7 +20,7 @@ export function useDuplicateAgent() {
 			try {
 				const source = await agentsApi.getAgent(agentId);
 				let created = await createAgent({
-					name: `${source.name} copy`,
+					name: t("copyName", { name: source.name }),
 					instructions: source.instructions ?? "",
 					description: source.description ?? null,
 					group: source.group ?? null,
@@ -70,17 +72,15 @@ export function useDuplicateAgent() {
 					}
 				}
 				if (imageCopyFailed) {
-					toast.warning(
-						`Duplicated as “${created.name}”, but its image could not be copied.`,
-					);
+					toast.warning(t("imageNotCopied", { name: created.name }));
 				} else {
-					toast.success(`Duplicated as “${created.name}”.`);
+					toast.success(t("success", { name: created.name }));
 				}
 				router.push(`/agents/${created.id}`);
 			} catch (error: unknown) {
-				toast.error(getApiErrorMessage(error, "Could not duplicate the agent."));
+				toast.error(getApiErrorMessage(error, t("error")));
 			}
 		},
-		[createAgent, router, updateAgent],
+		[createAgent, router, t, updateAgent],
 	);
 }

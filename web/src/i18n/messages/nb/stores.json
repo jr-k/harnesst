@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Kunne ikke kontrollere varslingsstatusen.",
+		"disableFailed": "Kunne ikke deaktivere nettleservarsler.",
+		"enableFailed": "Kunne ikke aktivere nettleservarsler."
+	},
+	"workspaces": {
+		"loadFailed": "Kunne ikke laste inn arbeidsområdene."
+	}
+}

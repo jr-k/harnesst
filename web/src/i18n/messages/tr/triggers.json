@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "çalışma alanı",
+		"triggers": "tetikleyiciler",
+		"new": "yeni"
+	},
+	"status": {
+		"active": "Etkin",
+		"paused": "Duraklatıldı"
+	},
+	"actions": {
+		"new": "Yeni tetikleyici",
+		"runNow": "Şimdi çalıştır",
+		"pause": "Duraklat",
+		"resume": "Sürdür",
+		"duplicate": "Çoğalt"
+	},
+	"tabs": {
+		"frequency": "Sıklık",
+		"webhook": "Webhook",
+		"mcp": "MCP sunucuları",
+		"skills": "Beceriler",
+		"subagents": "Alt ajanlar",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Anlık bildirimler",
+		"runOnce": "Bir kez çalıştır",
+		"autoComplete": "Otomatik olarak tamamla"
+	},
+	"deleteDialog": {
+		"title": "Bu tetikleyici silinsin mi?",
+		"description": "Yapılandırması kalıcı olarak kaldırılacak. Mevcut çalıştırma geçmişi etkilenmez.",
+		"confirm": "Tetikleyiciyi sil"
+	},
+	"errors": {
+		"update": "Tetikleyici güncellenemedi.",
+		"run": "Tetikleyici çalıştırılamadı.",
+		"delete": "Tetikleyici silinemedi.",
+		"updateRetry": "Tetikleyici güncellenemedi. Lütfen tekrar deneyin.",
+		"runRetry": "Tetikleyici çalıştırılamadı. Lütfen tekrar deneyin.",
+		"deleteRetry": "Tetikleyici silinemedi. Lütfen tekrar deneyin."
+	},
+	"selectTrigger": "Seç: {name}",
+	"unknownAgent": "Bilinmeyen ajan",
+	"modelUnavailable": "Model kullanılamıyor",
+	"page": {
+		"title": "Tetikleyiciler",
+		"intro": "Ajanları bir zamanlamaya göre veya harici bir webhook ile otomatik olarak çalıştırın.",
+		"searchPlaceholder": "Tetikleyicilerde ara…"
+	},
+	"new": {
+		"heading": "Nasıl başlasın?",
+		"intro": "Ajanı başlatacak olayı seçin. Tetikleyici türü oluşturulduktan sonra değiştirilemez.",
+		"schedule": {
+			"title": "Zamanlama",
+			"description": "Bir ajanı yinelenen bir takvim zamanlamasıyla otomatik olarak çalıştırın."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Benzersiz bir URL sunun ve bu URL her POST aldığında bir ajan çalıştırın."
+		}
+	},
+	"editor": {
+		"create": "Tetikleyici oluştur",
+		"saveError": "Tetikleyici kaydedilemedi.",
+		"discard": {
+			"title": "Kaydedilmemiş değişiklikler atılsın mı?",
+			"description": "Tetikleyicide yaptığınız düzenlemeler kaybolacak ve geri getirilemeyecek.",
+			"confirm": "Değişiklikleri at"
+		},
+		"name": {
+			"label": "Tetikleyici adı",
+			"placeholder": "Bu tetikleyici ne yapıyor?"
+		},
+		"project": {
+			"label": "Proje",
+			"placeholder": "Projelerde ara",
+			"none": "Proje yok",
+			"inherited": "Erişim {project} projesinden devralınır.",
+			"inheritedManage": "Erişim {project} projesinden devralınır. Burada değiştirmek projenin tamamını paylaşır."
+		},
+		"folder": {
+			"label": "Klasör",
+			"placeholder": "Klasörlerde ara",
+			"root": "Proje kökü"
+		},
+		"agent": "Ajan",
+		"pushNotificationsDescription": "Bir çalıştırma bittiğinde, başarısız olduğunda veya girdi beklediğinde tetikleyicinin sahibine bildirim gönderir.",
+		"runOnceWebhookDescription": "Tek seferlik bir işlem için bu tetikleyiciyi ilk webhook çağrısından sonra duraklatır. Çalıştırması ve geçmişi saklanır, daha sonra sürdürebilirsiniz.",
+		"runOnceScheduleDescription": "Tek seferlik bir hatırlatma için bu tetikleyiciyi tetiklenir tetiklenmez duraklatır. Çalıştırması ve geçmişi saklanır, daha sonra sürdürebilirsiniz.",
+		"autoCompleteDescription": "Her çalıştırmanın sohbetini başarılı olur olmaz tamamlandı olarak işaretler. Başarısız çalıştırmalar ve onay bekleyen çalıştırmalar açık kalır.",
+		"instructions": {
+			"label": "Talimatlar",
+			"placeholder": "Her çalıştırmada ajana gönderilen mesaj…"
+		},
+		"webhook": {
+			"title": "Benzersiz bir URL oluşturulacak",
+			"description": "Her POST yeni bir sohbet başlatır. Uç noktayı tetikleyiciyi oluşturduktan sonra kopyalayabilirsiniz.",
+			"overrides": "İsteğe bağlı POST geçersiz kılmaları",
+			"fallback": "Belirtilmeyen her değer için bu tetikleyicinin yapılandırması kullanılır."
+		}
+	},
+	"detail": {
+		"starting": "Başlatılıyor…",
+		"copyError": "Webhook URL’si kopyalanamadı.",
+		"ranOnce": "Bir kez çalıştı, şimdi duraklatıldı",
+		"listeningOnce": "Tek bir POST isteği bekleniyor",
+		"listening": "POST istekleri bekleniyor",
+		"webhookDisabled": "Webhook devre dışı",
+		"runsOnceAt": "Bir kez çalışacak: <mono>{when}</mono>",
+		"nextRunAt": "Sonraki çalıştırma: <mono>{when}</mono>",
+		"nextRunPending": "Sonraki çalıştırma bekleniyor",
+		"noScheduledRuns": "Zamanlanmış çalıştırma yok",
+		"modelUnavailable": "Bu tetikleyicinin kullandığı model ({model}) artık bu çalışma alanında kullanılamadığından tetikleyici çalışamaz. Düzenle bölümünden başka bir model seçin veya bir çalışma alanı yöneticisinden modeli yeniden etkinleştirmesini isteyin.",
+		"noModel": "Bu çalışma alanında kullanılabilir model olmadığından tetikleyici çalışamaz. Bir çalışma alanı yöneticisinden bir model etkinleştirmesini isteyin.",
+		"agent": "Ajan",
+		"settings": "Ayarlar",
+		"instructions": "Talimatlar",
+		"runHistory": "Çalıştırma geçmişi",
+		"runHistoryHint": "Son 30 gün",
+		"webhook": {
+			"addParam": "Bağlantıya <code>{param}</code> ekle",
+			"waitOn": "Bu bağlantıya yapılan çağrılar çalıştırma bitene kadar açık kalır ve ajanın yanıtını döndürür. Yalnızca kopyalanan bağlantı değişir, tetikleyici değişmez.",
+			"waitOff": "Bu bağlantıya yapılan çağrılar hemen yanıt döndürür, çalıştırma ise arka planda devam eder. Yalnızca kopyalanan bağlantı değişir, tetikleyici değişmez.",
+			"appendOn": "İstekte gönderilen talimatlar bu tetikleyicinin talimatlarının sonuna eklenir. Yalnızca kopyalanan bağlantı değişir, tetikleyici değişmez.",
+			"appendOff": "İstekte gönderilen talimatlar bu tetikleyicinin talimatlarının yerine geçer. Yalnızca kopyalanan bağlantı değişir, tetikleyici değişmez.",
+			"payload": "İsteğe bağlı <code>agent_id</code>, <code>model_id</code> ve <code>instructions</code> alanlarıyla JSON gönderin. Belirtilmeyen alanlar burada gösterilen varsayılanları kullanır."
+		}
+	},
+	"summary": {
+		"title": "Bu tetikleyici ne yapar",
+		"theAgent": "ajan",
+		"schedule": "{schedule}, {agent} yeni bir sohbet başlatır ve bu talimatları kendi başına çalıştırır.",
+		"cron": "{cron} zamanlamasına göre {agent} yeni bir sohbet başlatır ve bu talimatları kendi başına çalıştırır.",
+		"webhook": "Bu webhook bir POST aldığında {agent}, bu varsayılanları ve gönderilen geçersiz kılmaları kullanarak yeni bir sohbet başlatır."
+	},
+	"list": {
+		"noProject": "Proje yok",
+		"projectNotVisible": "Proje görünür değil",
+		"optionState": "{label}: {enabled, select, true {açık} other {kapalı}}",
+		"on": "Açık",
+		"off": "Kapalı",
+		"copyName": "{name} kopyası",
+		"duplicated": "“{name}” olarak çoğaltıldı ve duraklatıldı.",
+		"duplicateError": "Tetikleyici çoğaltılamadı.",
+		"selectAllTriggers": "Tüm tetikleyicileri seç",
+		"selectAll": "Tümünü seç",
+		"columns": {
+			"agent": "Ajan",
+			"project": "Proje",
+			"frequency": "Sıklık",
+			"nextRun": "Sonraki çalıştırma",
+			"visibility": "Görünürlük",
+			"options": "Seçenekler",
+			"usage": "Bu ay"
+		},
+		"onRequest": "İstek üzerine",
+		"bulkDelete": {
+			"title": "Seçili tetikleyiciler silinsin mi?",
+			"description": "Yapılandırmaları kalıcı olarak kaldırılacak. Mevcut çalıştırma geçmişi etkilenmez.",
+			"failed": "Silme başarısız oldu."
+		},
+		"empty": {
+			"title": "Henüz tetikleyici yok",
+			"description": "Bir ajanı bir zamanlamayla veya harici bir webhook ile çalıştırın."
+		},
+		"noMatch": "“{search}” ile eşleşen tetikleyici yok.",
+		"clearSearch": "Aramayı temizle",
+		"noScopeMatch": "Bu görünürlük filtresiyle eşleşen tetikleyici yok.",
+		"noActive": "Etkin tetikleyici yok.",
+		"noPaused": "Duraklatılmış tetikleyici yok."
+	},
+	"card": {
+		"options": "Tetikleyici seçenekleri",
+		"runOnceHint": "Bu tetikleyici tetiklenir tetiklenmez kendini duraklatır.",
+		"autoComplete": "Otomatik olarak tamamlanır",
+		"autoCompleteHint": "Her çalıştırmanın sohbeti başarılı olduğunda tamamlandı olarak işaretlenir.",
+		"modelUnavailableHint": "Bu tetikleyicinin kullandığı model ({model}) artık kullanılamadığından tetikleyici çalışamaz.",
+		"noModelHint": "Bu çalışma alanında kullanılabilir model olmadığından tetikleyici çalışamaz."
+	},
+	"resources": {
+		"noAgentTitle": "Önce bir ajan seçin",
+		"noAgentDescription": "Ajanın izin verilen araçları, sandbox’ı, becerileri ve alt ajanları burada görünecek.",
+		"loading": "Ajan kaynakları yükleniyor…",
+		"loadError": "Bu ajanın kaynakları yüklenemedi.",
+		"search": {
+			"mcp": "MCP sunucularında ve araçlarda ara",
+			"skills": "Becerilerde ara",
+			"subagents": "Alt ajanlarda ara",
+			"sandbox": "Sandbox’larda ara"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Bağlı proje",
+		"group": "Grup",
+		"project": "Proje"
+	},
+	"nextRuns": {
+		"title": "Sonraki çalıştırmalar",
+		"error": "Bu zamanlama hesaplanamıyor.",
+		"empty": "Yaklaşan çalıştırmaları önizlemek için bir zamanlama seçin."
+	},
+	"runHistory": {
+		"empty": "Henüz çalıştırma yok.",
+		"running": "Çalışıyor",
+		"failed": "Başarısız"
+	},
+	"timezone": {
+		"searchLabel": "Saat dilimlerinde ara",
+		"searchPlaceholder": "Saat dilimi ara…",
+		"empty": "Saat dilimi bulunamadı."
+	},
+	"defaultModel": {
+		"agent": "Ajan varsayılanı",
+		"workspace": "Çalışma alanı varsayılanı"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Her gün",
+			"weekdays": "Hafta içi (Pzt–Cum)",
+			"weekly": "Haftada bir",
+			"biweekly": "İki haftada bir",
+			"monthly": "Ayda bir",
+			"custom": "Özel…",
+			"raw": "Özel cron"
+		},
+		"at": "saat",
+		"openTimePicker": "Saat seçiciyi aç",
+		"on": "Gün",
+		"onDay": "Ayın günü",
+		"repeatEvery": "Tekrar aralığı",
+		"units": {
+			"day": "{count, plural, one {gün} other {gün}}",
+			"week": "{count, plural, one {hafta} other {hafta}}",
+			"days": "gün",
+			"weeks": "hafta"
+		},
+		"onDays": "Günler",
+		"editAsCustom": "Özel olarak düzenle",
+		"timezone": "Saat dilimi",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {#.}}",
+		"daily": "Her gün",
+		"weekdays": "Hafta içi",
+		"weekly": "Her {day}",
+		"biweekly": "İki haftada bir {day}",
+		"monthly": "Her ayın {day, selectordinal, other {#.}} günü",
+		"everyNDays": "{count, plural, one {Her gün} other {# günde bir}}",
+		"weeklyOn": "Her hafta {days}",
+		"biweeklyOn": "İki haftada bir {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence}, saat {time}",
+		"today": "Bugün, {time}",
+		"tomorrow": "Yarın, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

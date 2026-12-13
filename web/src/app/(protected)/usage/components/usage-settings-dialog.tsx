@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -27,6 +28,8 @@ export function UsageSettingsDialog({
 	onOpenChange: (open: boolean) => void;
 	onSaved: (settings: UsageSettings) => void;
 }) {
+	const t = useTranslations("usage.settings");
+	const tc = useTranslations("common");
 	const [settings, setSettings] = useState<UsageSettings | null>(null);
 	const [currency, setCurrency] = useState("EUR");
 	const [rate, setRate] = useState("");
@@ -45,12 +48,12 @@ export function UsageSettingsDialog({
 				setBudget(loaded.monthlyBudget === null ? "" : String(loaded.monthlyBudget));
 			})
 			.catch((error: unknown) => {
-				toast.error(getApiErrorMessage(error, "Failed to load usage settings."));
+				toast.error(getApiErrorMessage(error, t("loadFailed")));
 			});
 		return () => {
 			cancelled = true;
 		};
-	}, [open]);
+	}, [open, t]);
 
 	const isUsd = currency === "USD";
 	const parsedRate = isUsd ? 1 : Number(rate.replace(",", "."));
@@ -66,11 +69,11 @@ export function UsageSettingsDialog({
 				usdRate: parsedRate,
 				monthlyBudget: parsedBudget,
 			});
-			toast.success("Usage settings saved");
+			toast.success(t("saved"));
 			onSaved(saved);
 			onOpenChange(false);
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "Failed to save usage settings."));
+			toast.error(getApiErrorMessage(error, t("saveFailed")));
 		} finally {
 			setSaving(false);
 		}
@@ -80,11 +83,8 @@ export function UsageSettingsDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Usage settings</DialogTitle>
-					<DialogDescription>
-						Model prices are in US dollars. Costs are shown in the workspace
-						currency with the rate below, and compared with the monthly budget.
-					</DialogDescription>
+					<DialogTitle>{t("title")}</DialogTitle>
+					<DialogDescription>{t("description")}</DialogDescription>
 				</DialogHeader>
 
 				<form
@@ -96,7 +96,7 @@ export function UsageSettingsDialog({
 				>
 					<div className="grid grid-cols-[120px_minmax(0,1fr)] gap-3">
 						<div className="grid gap-1.5">
-							<Label htmlFor="usage-currency">Currency</Label>
+							<Label htmlFor="usage-currency">{t("currency")}</Label>
 							<Select
 								id="usage-currency"
 								value={currency}
@@ -110,7 +110,7 @@ export function UsageSettingsDialog({
 							/>
 						</div>
 						<div className="grid gap-1.5">
-							<Label htmlFor="usage-rate">1 USD in {currency}</Label>
+							<Label htmlFor="usage-rate">{t("rate", { currency })}</Label>
 							<Input
 								id="usage-rate"
 								inputMode="decimal"
@@ -125,11 +125,11 @@ export function UsageSettingsDialog({
 					</div>
 
 					<div className="grid gap-1.5">
-						<Label htmlFor="usage-budget">Monthly budget ({currency})</Label>
+						<Label htmlFor="usage-budget">{t("budget", { currency })}</Label>
 						<Input
 							id="usage-budget"
 							inputMode="decimal"
-							placeholder="No budget"
+							placeholder={t("noBudget")}
 							value={budget}
 							disabled={!settings}
 							aria-invalid={!budgetValid}
@@ -138,8 +138,7 @@ export function UsageSettingsDialog({
 							}}
 						/>
 						<p className="text-[12px] text-meta dark:text-panel-dim">
-							The usage page warns when this month is on track to exceed it.
-							Leave empty for no budget.
+							{t("budgetHint")}
 						</p>
 					</div>
 
@@ -150,10 +149,10 @@ export function UsageSettingsDialog({
 								onOpenChange(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton type="submit" disabled={!settings || saving || !rateValid || !budgetValid}>
-							{saving ? "Saving…" : "Save"}
+							{saving ? tc("saving") : tc("save")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

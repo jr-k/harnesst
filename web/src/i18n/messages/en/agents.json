@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Add subagent",
+		"add": "Add {name}",
+		"hasOwnSubagents": "Has subagents of its own",
+		"searchPlaceholder": "Search agents…",
+		"empty": "No agents available to add as subagents."
+	},
+	"addTool": {
+		"add": "Add {name}",
+		"sandboxes": "Sandboxes",
+		"mcpServers": "MCP servers",
+		"loadError": "Could not load the workspace's MCP servers.",
+		"loadErrorRetry": "{error} Close and reopen this dialog to try again.",
+		"noServers": "No MCP servers found. Start by adding a MCP server to your workspace.",
+		"addMcpServer": "Add MCP server",
+		"allEnabled": "All workspace servers are already enabled for this agent.",
+		"addSandbox": "Add sandbox",
+		"addTool": "Add tool",
+		"descriptions": {
+			"mcp": "Connect tools from a workspace MCP server.",
+			"sandbox": "Give this agent an isolated code execution environment.",
+			"all": "Extend your agent's capabilities."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Archived",
+		"intro": "Restore this agent to make it available again, or delete it permanently to remove it and all of its chat history.",
+		"deleteWarning": "This permanently deletes the agent, its tool connections, and every chat thread that used it. This cannot be undone.",
+		"deletePermanently": "Delete permanently",
+		"restore": "Restore",
+		"restoring": "Restoring…",
+		"restoreError": "Failed to restore agent. Please try again.",
+		"deleteError": "Failed to delete agent. Please try again."
+	},
+	"card": {
+		"select": "Select {name}",
+		"defaultAgent": "Default agent",
+		"byOwner": "by {name}",
+		"noAccess": "No access",
+		"options": "Agent options",
+		"duplicate": "Duplicate",
+		"noDescription": "No description provided.",
+		"noAccessMessage": "You don't have permission to view this agent. Ask the agent's owner or a workspace admin to grant you access."
+	},
+	"channelDialog": {
+		"backAria": "Back to configuration",
+		"required": "Required",
+		"tokenConfigured": "Token configured",
+		"keepCurrent": "Leave blank to keep current",
+		"discoveryOverride": "How MCP tools reach the model for this connection, overriding the agent’s own setting.",
+		"discovery": "How MCP tools reach the model for this connection.",
+		"acceptDescription": "Agent permissions are checked on every message.",
+		"callouts": {
+			"title": "Show tool callouts",
+			"description": "Display tool names while the agent works. Turn off to keep only the textual response."
+		},
+		"harnesstLink": {
+			"title": "Show Harnesst link",
+			"description": "Include “View in Harnesst” with successful responses."
+		},
+		"workspaceDisabled": "{provider} is disabled for this workspace. An administrator must enable it in Settings / Integrations / Messaging.",
+		"disconnect": "Disconnect",
+		"saveConnection": "Save connection"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Eager",
+			"lazy": "Lazy",
+			"precision": "Precision",
+			"allCapabilities": "Enable all capabilities"
+		},
+		"descriptions": {
+			"eager": "Load every MCP schema",
+			"lazy": "Choose servers per prompt",
+			"precision": "Retrieve tools adaptively",
+			"allCapabilities": "Force all configured resources",
+			"forceAll": "Force all"
+		}
+	},
+	"common": {
+		"collapse": "Collapse",
+		"expand": "Expand",
+		"thisTrigger": "This trigger",
+		"newConversations": "New conversations",
+		"lazyEnablesIt": "Lazy mode enables it in every conversation",
+		"allowForTrigger": "Allow {name} for this trigger",
+		"enableByDefaultAria": "Enable {name} by default in new conversations"
+	},
+	"duplicate": {
+		"copyName": "{name} copy",
+		"success": "Duplicated as “{name}”.",
+		"imageNotCopied": "Duplicated as “{name}”, but its image could not be copied.",
+		"error": "Could not duplicate the agent."
+	},
+	"editor": {
+		"breadcrumb": "agents",
+		"unsaved": "Unsaved",
+		"testInChat": "Test in chat",
+		"testInChatTitle": "Opens the real chat with the last saved configuration",
+		"discardButton": "Discard",
+		"createAgent": "Create agent",
+		"tabs": {
+			"instructions": "Instructions",
+			"versions": "Versions",
+			"versionsAlert": "Instructions differ from the Langfuse production version",
+			"options": "Options",
+			"permissions": "Permissions",
+			"more": "More"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP servers",
+			"skills": "Skills",
+			"subagents": "Subagents",
+			"slack": "Side channels",
+			"sandbox": "Sandbox"
+		},
+		"capabilitySearch": {
+			"mcp": "Search MCP servers and tools",
+			"skills": "Search skills",
+			"subagents": "Search subagents",
+			"slack": "Search side channels",
+			"sandbox": "Search sandboxes"
+		},
+		"toasts": {
+			"promoteFailed": "Saved, but promoting the Langfuse version failed.",
+			"imageUploadFailed": "Agent created, but its image could not be uploaded.",
+			"defaultCleared": "{name} is no longer the default agent.",
+			"defaultSet": "{name} is now the default agent."
+		},
+		"errors": {
+			"save": "Failed to save the agent.",
+			"archive": "Failed to archive the agent.",
+			"defaultAgent": "Could not update the default agent."
+		},
+		"discard": {
+			"title": "Discard unsaved changes?",
+			"description": "Your edits will be lost and cannot be recovered.",
+			"confirm": "Discard changes",
+			"subagentDescription": "Opening the subagent will leave this page and discard your edits.",
+			"leave": "Discard and leave"
+		},
+		"archive": {
+			"title": "Archive this agent?",
+			"description": "The agent will no longer be available for new chats. You can restore it later from the archived agents view.",
+			"confirm": "Archive agent"
+		},
+		"duplicate": {
+			"title": "Duplicate the saved agent?",
+			"description": "Your unsaved edits are not part of the saved configuration. Duplicating will leave this draft and copy the last saved version.",
+			"confirm": "Duplicate saved version"
+		},
+		"default": {
+			"removeTitle": "Remove as workspace default",
+			"setTitle": "Set as workspace default",
+			"setting": "Setting…",
+			"remove": "Remove default",
+			"set": "Set default"
+		},
+		"menu": {
+			"threadHistory": "View thread history",
+			"duplicate": "Duplicate"
+		},
+		"identity": {
+			"change": "Change agent identity",
+			"changeTitle": "Change identity"
+		},
+		"fields": {
+			"namePlaceholder": "Agent name",
+			"optional": "(Optional)",
+			"descriptionPlaceholder": "Describe what this agent does"
+		},
+		"instructions": {
+			"empty": "No instructions",
+			"placeholder": "Enter instructions for your agent…",
+			"langfuseHint": "These instructions differ from the Langfuse production version. See the <link>Versions</link> tab."
+		},
+		"options": {
+			"conversationDefaults": "Conversation defaults",
+			"conversationDefaultsDescription": "Applied automatically when a conversation starts with this agent.",
+			"defaultModel": "Default model",
+			"defaultModelReadDescription": "Used for new conversations.",
+			"defaultModelDescription": "Preselected when a conversation starts with this agent.",
+			"reasoningEffort": "Reasoning effort",
+			"reasoningEffortReadDescription": "Controls how deeply the model reasons.",
+			"reasoningEffortDescription": "Applied with the agent's default model.",
+			"effortDefault": "Default ({effort})",
+			"effortAuto": "Auto",
+			"workspaceDefault": "Workspace default",
+			"useWorkspaceDefault": "Use workspace default",
+			"webSearch": "Web search",
+			"webSearchReadDescription": "Native search from the selected model provider.",
+			"webSearchDescription": "Uses the selected model provider's native search when available. No MCP server required.",
+			"webSearchAria": "Enable native web search",
+			"codeMode": "Code mode",
+			"codeModeReadDescription": "MCP tools callable from scripts in the sandbox.",
+			"codeModeDescription": "Lets the agent call its MCP tools from scripts in its sandbox, to chain calls and process large results. Tools that need approval stay direct calls.",
+			"codeModeAria": "Enable code mode",
+			"codeModeNeedsSandboxAria": "Code mode needs a sandbox",
+			"needsSandbox": "Needs a sandbox",
+			"needsSandboxDescription": "Code mode runs your MCP tools from scripts, and scripts need somewhere to run. Add a sandbox in the Sandbox tab to turn it on.",
+			"browser": "Browser",
+			"browserReadDescription": "A browser next to the conversation in the desktop app.",
+			"browserDescription": "Opens a browser next to the conversation in the desktop app, to browse, fill in forms and guide you step by step. Only while the desktop app is open.",
+			"browserAria": "Enable the browser"
+		},
+		"toolDiscovery": {
+			"title": "AI tool discovery",
+			"readDescription": "Loads relevant tool schemas on demand.",
+			"description": "Finds relevant MCP tools before loading their full schemas. All enabled tools remain discoverable.",
+			"modes": {
+				"disabled": "Eager",
+				"lazy": "Lazy",
+				"local": "Precision"
+			},
+			"descriptions": {
+				"disabled": "load every MCP schema",
+				"lazy": "choose servers per prompt",
+				"local": "retrieve tools adaptively"
+			}
+		}
+	},
+	"identity": {
+		"change": "Change agent identity",
+		"type": "Identity type",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Image"
+		},
+		"customFurColor": "Custom fur color",
+		"shape": "Shape {shape}",
+		"customAgentColor": "Custom agent color",
+		"image": "Agent image"
+	},
+	"langfuse": {
+		"loadingVersions": "Loading versions…",
+		"publishedNotice": "Published v{version} with the {label} label. The production version shown here is unchanged.",
+		"adminsOnly": "Only workspace admins can publish to Langfuse.",
+		"noVersions": "No Langfuse versions yet. Save the agent, then publish its instructions from this tab.",
+		"version": "Langfuse version",
+		"selectVersion": "Select a version",
+		"noCommitMessage": "No commit message",
+		"pickedNoticeAdmin": "When you save, <strong>v{version}</strong> becomes the production version in Langfuse.",
+		"pickedNoticeMember": "When you save, <strong>v{version}</strong> becomes this agent's instructions. Langfuse production stays unchanged.",
+		"replace": {
+			"title": "Replace your unsaved edits?",
+			"description": "Loading v{version} will replace the current instructions. Your unsaved changes will be lost.",
+			"confirm": "Replace"
+		},
+		"manageTitle": "Manage agent instructions with Langfuse",
+		"manageDescription": "Publish the saved instructions as a production prompt. Langfuse keeps the version history for external consumers.",
+		"firstVersionPlaceholder": "Publish first version of {name}",
+		"diverged": "The Langfuse production prompt and the agent instructions have diverged.",
+		"commitMessagePlaceholder": "Commit message (optional)"
+	},
+	"langfusePublish": {
+		"title": "Publish to Langfuse",
+		"description": "Review the label and public config before publishing the saved instructions as a new prompt version.",
+		"commitMessage": "Commit message",
+		"label": "Label",
+		"publicConfig": "Public config",
+		"publicConfigWarning": "This config is visible to every user with access to the Langfuse project. Do not include credentials, tokens, or secrets. URLs with credentials, query parameters, or fragments are rejected.",
+		"publish": "Publish",
+		"publishing": "Publishing…",
+		"reachError": "Failed to reach Langfuse",
+		"publishError": "Failed to publish to Langfuse"
+	},
+	"list": {
+		"deletePermanently": "Delete permanently",
+		"archive": "Archive",
+		"archiving": "Archiving…",
+		"actionFailed": "Action failed.",
+		"bulkDelete": {
+			"title": "Permanently delete selected agents?",
+			"description": "This permanently removes the agents, their tool connections, and every chat thread that used them."
+		},
+		"bulkArchive": {
+			"title": "Archive selected agents?",
+			"description": "Archived agents stop being available for chat and automations, but can be restored later."
+		},
+		"empty": {
+			"archived": {
+				"title": "No archived agents",
+				"subtitle": "Agents you archive show up here, where they can be restored or deleted permanently."
+			},
+			"none": {
+				"title": "Create your first agent",
+				"subtitle": "Agents help your team automate tasks and access your data tools.",
+				"action": "Create an agent"
+			},
+			"search": {
+				"title": "No agents found",
+				"subtitle": "Try adjusting your search to find what you're looking for.",
+				"action": "Clear search"
+			},
+			"filter": {
+				"title": "No agents match this filter",
+				"subtitle": "Choose another visibility filter."
+			}
+		},
+		"defaultGroup": "Default"
+	},
+	"mcpServer": {
+		"allTools": "All tools",
+		"allToolsDescription": "Apply one approval policy to every tool",
+		"moreTools": "{count, plural, one {# more tool. Scroll to load} other {# more tools. Scroll to load}}",
+		"allowDuringRuns": "Allow this MCP server during automated runs",
+		"settingsAria": "{name} settings",
+		"requestFailed": {
+			"title": "Tools could not be loaded",
+			"detail": "Harnesst could not complete the tools request.",
+			"action": "Check the server status and try again."
+		},
+		"status": {
+			"unavailable": "Unavailable",
+			"connected": "Connected",
+			"notConnected": "Not connected"
+		},
+		"checkAgain": "Check again",
+		"connect": {
+			"title": "Connect your account",
+			"apiKey": "This server needs your own API key.",
+			"headers": "This server needs your own HTTP header values.",
+			"auth": "This server requires authentication.",
+			"button": "Connect"
+		},
+		"loadingTools": "Loading tools…",
+		"unavailable": {
+			"title": "Server temporarily unavailable",
+			"description": "The agent can still respond, but this server's tools will be skipped."
+		},
+		"noTools": "No enabled tools available",
+		"seeDescriptions": "See full descriptions",
+		"disable": "Disable {name}"
+	},
+	"page": {
+		"title": "Agents",
+		"intro": "Assistants connected to your team's tools. Chat with them, or let triggers run them on a schedule.",
+		"searchPlaceholder": "Search agents…",
+		"newAgent": "New agent",
+		"tabs": {
+			"active": "Active",
+			"archived": "Archived"
+		},
+		"forbidden": {
+			"title": "Insufficient privileges",
+			"message": "You need at least editor permissions to create agents."
+		}
+	},
+	"permissions": {
+		"save": "Save permissions",
+		"searchPlaceholder": "Search users by name or email…",
+		"unnamed": "Unnamed",
+		"noUsers": "No users found.",
+		"remove": "Remove {name}",
+		"user": "user",
+		"empty": "No permissions set. Search for users to add."
+	},
+	"roles": {
+		"owner": "Owner",
+		"admin": "Admin",
+		"editor": "Editor",
+		"member": "Member"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Allow this sandbox during automated runs",
+		"enableByDefault": "Enable this sandbox by default",
+		"disable": "Disable {name}",
+		"tools": {
+			"execute": "Run shell commands in the environment",
+			"ls": "List files in a directory with metadata (size, modified time)",
+			"read_file": "Read file contents with line numbers, supports offset/limit for large files",
+			"write_file": "Create new files",
+			"edit_file": "Perform exact string replacements in files (with global replace mode)",
+			"glob": "Find files matching patterns (e.g., **/*.py)",
+			"grep": "Search file contents with multiple output modes (files only, content with context, or counts)"
+		}
+	},
+	"serverDefaults": {
+		"title": "{name} settings",
+		"description": "How this server starts in new conversations.",
+		"enabledInNew": "Enabled in new conversations",
+		"lazyOverride": "Lazy mode enables it in every conversation.",
+		"perConversation": "Users can still turn it on or off in each conversation.",
+		"explanation": "This agent's tool discovery uses resource selections (Eager or Precision): the model only sees the tools of the MCP servers enabled in the conversation. Turning this off keeps {name} out of new conversations until someone enables it.",
+		"lazyExplanation": "In Lazy mode, every server is enabled and a router picks the relevant ones for each message, so this setting has no effect. The same goes for a conversation switched to Lazy or Force all."
+	},
+	"sideChannels": {
+		"title": "Side channels",
+		"add": "Add side-channel",
+		"intro": "Let people operate this agent from external conversations.",
+		"checking": "Checking connections…",
+		"empty": "No side channels configured",
+		"noMatch": "No side channels match “{query}”",
+		"configure": "Configure",
+		"pickerDescription": "Choose where people can talk to this agent.",
+		"providers": {
+			"slack": "Install a dedicated bot in a Slack workspace.",
+			"telegram": "Connect a BotFather bot for direct messages and groups.",
+			"whatsApp": "Connect a dedicated Meta app and Cloud API phone number."
+		},
+		"slackWorkspace": "Slack workspace",
+		"telegramBot": "Telegram bot",
+		"status": {
+			"workspaceDisabled": "Workspace disabled",
+			"connected": "Connected",
+			"paused": "Paused"
+		},
+		"errors": {
+			"load": "Some side-channel connections could not be loaded.",
+			"saveSlack": "Could not save the Slack connection.",
+			"telegramPhoto": "The bot is connected, but its profile photo could not be set.",
+			"saveTelegram": "Could not save the Telegram connection.",
+			"saveWhatsApp": "Could not save the WhatsApp connection.",
+			"disconnectSlack": "Could not disconnect the Slack bot.",
+			"disconnectTelegram": "Could not disconnect the Telegram bot.",
+			"disconnectWhatsApp": "Could not disconnect WhatsApp."
+		},
+		"disconnect": {
+			"title": "Disconnect {name}?",
+			"confirm": "Disconnect",
+			"slackFallback": "this Slack workspace",
+			"telegramFallback": "this Telegram bot",
+			"whatsAppFallback": "this WhatsApp number",
+			"slackDescription": "New Slack messages will stop reaching the agent. Existing {appName} threads remain available.",
+			"telegramDescription": "New Telegram messages will stop reaching the agent. Existing {appName} threads remain available.",
+			"whatsAppDescription": "New WhatsApp messages will stop reaching the agent. Existing {appName} threads remain available."
+		}
+	},
+	"skills": {
+		"title": "Skills",
+		"unknownSkill": "unknown skill",
+		"add": "Add skill",
+		"addNamed": "Add {name}",
+		"allowDuringRuns": "Allow this skill during automated runs",
+		"enableByDefault": "Enable this skill by default",
+		"scriptsInactive": "{count, plural, one {Its # script won't run here} other {Its # scripts won't run here}}, this agent doesn't run code. Instructions still apply.",
+		"turnOnCodeExecution": "Turn on code execution",
+		"view": "View skill",
+		"disable": "Disable {name}",
+		"noMatch": "No skills match “{query}”",
+		"empty": "No skills enabled",
+		"dialogDescription": "Any skill in the workspace. Instructions apply to every agent; scripts only run on agents with code execution.",
+		"searchPlaceholder": "Search skills…",
+		"scriptsWontRun": "scripts won't run here, this agent doesn't run code",
+		"noSkills": "No skills in the workspace yet. <link>Write one</link>.",
+		"allEnabled": "Every skill is already enabled."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Agent Slack setup steps",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "Manual"
+			},
+			"setup": "Setup",
+			"sameEmail": "Slack and {appName} members must use the same email address.",
+			"icon": {
+				"title": "Set the app icon",
+				"p1": "Slack manifests cannot carry an icon, so upload the agent's icon once. Download it below, then open <strong>Settings → Basic Information</strong>, scroll to <strong>Display Information</strong>, and upload it under <strong>App icon & Preview</strong>.",
+				"p2": "Slack takes square images from 512 to 2000 px, so this file fits as is. Slack saves the icon right away and shows it on every message the bot has already posted."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Apply the Agent manifest",
+					"p1": "For a new app, open <link>Slack API Apps</link>, choose <strong>Create New App → From a manifest</strong>, then select your workspace. For an existing app, open <strong>Settings → App Manifest</strong>. Paste this JSON and apply the changes. It enables Slack's current <strong>Agent view</strong>, which makes this bot available from the Agents menu instead of behaving like a regular app only.",
+					"copyLabel": "Slack app manifest",
+					"p2": "The manifest intentionally grants permissions through <strong>Bot Token Scopes</strong> only. This side channel uses the <code>xoxb-</code> bot token and does not use <strong>User Token Scopes</strong>.",
+					"p3": "It includes <code>groups:history</code>, which lets the agent read the earlier messages of a thread in a private channel. If your app was installed before this scope was added, apply the manifest again and reinstall the app."
+				},
+				"install": {
+					"title": "Install the app",
+					"p1": "Slack normally asks you to install the app immediately after the manifest is applied, so this may already be done. If you skipped it or need to reinstall, open <strong>OAuth & Permissions</strong> and click <strong>Install to Workspace</strong> or <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "Copy the credentials",
+					"p1": "In <strong>OAuth & Permissions</strong>, copy the <strong>Bot User OAuth Token</strong> beginning with <code>xoxb-</code>. Do not use the <code>xoxp-</code> user token.",
+					"p2": "Then open <strong>Settings → Basic Information</strong>. Under <strong>App Credentials</strong>, click <strong>Show</strong> next to <strong>Signing Secret</strong> and copy it."
+				},
+				"verify": {
+					"title": "Save and verify",
+					"p1": "Return to the configuration form, paste both credentials, enable the bot, and save.",
+					"p2": "Then return to <strong>Event Subscriptions</strong> in Slack and click <strong>Retry</strong> if the Request URL is not yet verified. The manifest already configures the bot events, interactivity, permissions, and disables Socket Mode."
+				},
+				"pin": {
+					"title": "Open or pin the agent",
+					"p1": "Open the <strong>Agents</strong> menu near the top-right of Slack, select this bot, then keep or pin it when Slack offers the option. It now opens as a dedicated agent in the Messages tab.",
+					"p2": "You can also invite it to a public channel and mention it with a request. Replies remain visible to the channel while {appName} checks that the sender can use this agent."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Create the Slack app",
+					"p1": "Open <link>Slack API Apps</link>, choose <strong>Create New App → From scratch</strong>, then select your Slack workspace."
+				},
+				"socket": {
+					"title": "Disable Socket Mode",
+					"p1": "Open <strong>Settings → Socket Mode</strong> and turn it off. {appName} uses public HTTP callback URLs; Slack hides the Request URL fields while Socket Mode is enabled."
+				},
+				"agent": {
+					"title": "Enable the Agent experience",
+					"p1": "Open <strong>Features → Agents</strong> and enable the Agent feature. Add a short agent description. Choose the current <strong>Agent messaging experience</strong>, not the legacy Assistant experience. This is what makes the bot appear in Slack's Agents menu.",
+					"p2": "Then open <strong>Features → App Home</strong>. Enable the <strong>Messages Tab</strong>, allow users to send messages from it, and leave the Home tab disabled."
+				},
+				"scopes": {
+					"title": "Add bot permissions",
+					"p1": "In <strong>OAuth & Permissions</strong>, add these <strong>Bot Token Scopes</strong>:",
+					"p2": "Do not add them under <strong>User Token Scopes</strong>. Harnesst uses the <code>xoxb-</code> bot token, not an <code>xoxp-</code> user token.",
+					"p3": "The history scopes let the agent read the earlier messages of the thread it is mentioned in. <code>groups:history</code> covers private channels: without it, the agent only sees the message that mentions it there. The channel read scopes let the agent find the best channel from an approximate name before publishing. The public write scope lets the agent publish in public channels. Private channels still require an invitation. The reactions scopes let it understand existing reactions, acknowledge mentions, and add requested emoji reactions."
+				},
+				"install": {
+					"title": "Install and copy credentials",
+					"p1": "Install or reinstall the app from <strong>OAuth & Permissions</strong> and copy the <strong>Bot User OAuth Token</strong> beginning with <code>xoxb-</code>, not the <code>xoxp-</code> user token.",
+					"p2": "In <strong>Settings → Basic Information → App Credentials</strong>, click <strong>Show</strong> beside <strong>Signing Secret</strong> and copy it."
+				},
+				"events": {
+					"title": "Subscribe to bot events",
+					"p1": "In <strong>Event Subscriptions</strong>, enable events and paste the URL below. Under <strong>Subscribe to bot events</strong>, click <strong>Add Bot User Event</strong> and add <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code>, and <code>message.mpim</code>. Do not use <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "Events request URL"
+				},
+				"interactivity": {
+					"title": "Enable interactivity",
+					"p1": "In <strong>Interactivity & Shortcuts</strong>, enable interactivity and paste this URL into <strong>Request URL</strong>. If the field is missing, disable Socket Mode first.",
+					"copyLabel": "Interactions request URL"
+				},
+				"shortcut": {
+					"title": "Add the message shortcut",
+					"p1": "Still under <strong>Interactivity & Shortcuts</strong>, click <strong>Create New Shortcut</strong> and choose <strong>On messages</strong>.",
+					"p2": "Set the name to <strong>Ask agent about message</strong>, the callback ID to <code>agent_message_shortcut</code>, and the description to <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "Reinstall and test",
+					"p1": "Reinstall the app so Slack grants the new Agent scope. Return here and save the <code>xoxb-</code> token and Signing Secret.",
+					"p2": "Open Slack's <strong>Agents</strong> menu near the top-right, select this bot, and pin or keep it there. You can also invite it to a channel and mention it."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Create the Slack bot",
+				"configured": "Slack connection",
+				"new": "Add Slack side-channel"
+			},
+			"descriptions": {
+				"guide": "One Slack app exposes this agent in Slack’s Agents menu.",
+				"configured": "Connected to {name}.",
+				"fallback": "a Slack workspace",
+				"new": "Give this agent its own identity in a Slack workspace."
+			},
+			"workspaceDisabled": "Slack is disabled for the workspace. You can prepare this bot now, but an admin must enable Slack before it can answer.",
+			"install": {
+				"review": "Review the Slack installation",
+				"title": "Install in Slack",
+				"description": "Create the Slack app, install it in your workspace, and configure its callback URLs."
+			},
+			"credentials": {
+				"title": "Add the Slack credentials",
+				"description": "Copy both values from the Slack app you just created.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Tool discovery in Slack",
+			"accept": "Accept Slack requests",
+			"mention": {
+				"title": "Require @mention in channel threads",
+				"description": "Ignore channel replies that do not mention this bot. Direct messages are always accepted."
+			},
+			"thinking": {
+				"title": "Show thinking message",
+				"description": "Post a temporary “Working on it…” message while the agent prepares its response."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Subagents",
+		"unknownAgent": "Unknown agent",
+		"isSubagent": "This agent is already used as a subagent, it cannot have subagents.",
+		"add": "Add subagent",
+		"allowDuringRuns": "Allow this subagent during automated runs",
+		"enableByDefault": "Enable this subagent by default",
+		"open": "Open subagent",
+		"disable": "Disable {name}",
+		"noMatch": "No subagents match “{query}”",
+		"empty": "No subagents configured"
+	},
+	"table": {
+		"selectAllAgents": "Select all agents",
+		"selectAll": "Select all",
+		"columns": {
+			"mcpServers": "MCP servers",
+			"subagents": "Subagents",
+			"visibility": "Visibility",
+			"owner": "Owner",
+			"access": "Access",
+			"thisMonth": "This month"
+		},
+		"openMcpServer": "Open MCP server {name}",
+		"openAgent": "Open agent {name}",
+		"chat": "Chat",
+		"empty": "No agents here."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram bot setup steps",
+			"heading": "BotFather setup",
+			"footer": "Each Telegram bot is connected to this agent only.",
+			"open": {
+				"title": "Open BotFather",
+				"p1": "Open <link>@BotFather in Telegram</link>. BotFather is Telegram's official bot for creating and managing other bots.",
+				"p2": "Confirm that the account has the verified badge and the username <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "Create a new bot",
+				"p1": "Send the <code>/newbot</code> command to BotFather.",
+				"p2": "BotFather will ask for a display name first, followed by a unique username."
+			},
+			"identity": {
+				"title": "Choose its identity",
+				"p1": "Choose a recognizable display name for the agent. This is the name people will see in conversations.",
+				"p2": "Then choose a unique username ending with <code>bot</code>, for example <code>acme_support_bot</code>.",
+				"p3": "Skip the profile photo: saving the connection sets the agent's icon on the bot. To set it yourself instead, send <code>/setuserpic</code> to BotFather with this file."
+			},
+			"token": {
+				"title": "Copy the bot token",
+				"p1": "BotFather will return a bot token similar to <code>123456:ABC-DEF1234...</code>. Copy the entire value.",
+				"p2": "Keep this token private. Anyone who has it can control the bot. Harnesst stores it encrypted."
+			},
+			"groups": {
+				"title": "Enable group context",
+				"p1": "If the agent will be used in groups, send <code>/setprivacy</code> to BotFather, select this bot, then choose <strong>Disable</strong>.",
+				"p2": "This lets the bot retain group context for 30 days. Mentions and forum topics remain supported."
+			},
+			"save": {
+				"title": "Paste and save",
+				"p1": "Return to the previous window, paste the token into <strong>Bot token</strong>, and save the connection.",
+				"p2": "After saving, add the bot to any Telegram groups where this agent should be available."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Create the Telegram bot",
+				"configured": "Telegram connection",
+				"new": "Add Telegram side-channel"
+			},
+			"descriptions": {
+				"guide": "Create a dedicated bot with Telegram’s official BotFather.",
+				"configured": "Connected to @{name}.",
+				"fallback": "Telegram bot",
+				"new": "Give this agent its own identity on Telegram."
+			},
+			"setup": {
+				"review": "Review the BotFather setup",
+				"start": "Set up with BotFather",
+				"description": "Create the bot, choose its username, and copy its token."
+			},
+			"credentials": {
+				"title": "Add the Telegram credentials",
+				"description": "Copy the token from the BotFather bot you just created.",
+				"openBot": "Open bot",
+				"botToken": "Bot token"
+			},
+			"photo": {
+				"title": "Profile photo",
+				"replace": "Replace the bot’s Telegram photo with the agent’s icon.",
+				"useOnSave": "Use the agent’s icon as the bot’s photo once saved.",
+				"apply": "Apply icon",
+				"switchAria": "Use the agent’s icon as profile photo",
+				"updated": "Profile photo updated on Telegram.",
+				"failed": "The profile photo could not be set."
+			},
+			"discoveryTitle": "Tool discovery in Telegram",
+			"accept": "Accept Telegram requests",
+			"mention": {
+				"title": "Require @mention in groups",
+				"description": "Only mentions start a run. Other messages remain available as context."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Untitled conversation",
+		"unknownUser": "Unknown user",
+		"loadError": "Could not load conversations.",
+		"columns": {
+			"conversation": "Conversation",
+			"user": "User",
+			"source": "Source",
+			"created": "Created"
+		},
+		"breadcrumbAgents": "agents",
+		"breadcrumbAgent": "agent",
+		"title": "Thread history",
+		"intro": "Every conversation with this agent across the workspace, newest first.",
+		"backTo": "Back to {name}",
+		"forbidden": {
+			"title": "Insufficient privileges",
+			"message": "You don't have permission to view this agent's threads."
+		},
+		"retry": "Retry",
+		"empty": "No conversations with this agent yet.",
+		"itemLabel": "{count, plural, one {thread} other {threads}}"
+	},
+	"tool": {
+		"accept": "Accept",
+		"reject": "Reject",
+		"acceptForTrigger": "Accept {name} for this trigger",
+		"rejectForTrigger": "Reject {name} for this trigger"
+	},
+	"toolList": {
+		"mcpServers": "MCP servers",
+		"collapseAll": "Collapse all",
+		"expandAll": "Expand all",
+		"addServer": "Add server",
+		"noServersMatch": "No MCP servers match “{query}”",
+		"noServers": "No MCP servers enabled",
+		"sandboxes": "Sandboxes",
+		"addSandbox": "Add sandbox",
+		"noSandboxesMatch": "No sandboxes match “{query}”",
+		"noSandbox": "No sandbox enabled",
+		"turnOffCodeExecution": {
+			"title": "Turn off code execution?",
+			"confirm": "Turn off",
+			"description": "{count, plural, one {This leaves # enabled skill without its scripts: <strong>{names}</strong>. It stays enabled, the instructions keep applying, the scripts are skipped.} other {This leaves # enabled skills without their scripts: <strong>{names}</strong>. They stay enabled, the instructions keep applying, the scripts are skipped.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "{name} MCP server",
+		"subtitle": "List of all tools available in the MCP server.",
+		"status": {
+			"always_allow": "Always allowed",
+			"needs_approval": "Needs approval",
+			"disabled": "Disabled"
+		},
+		"noDescription": "No description provided.",
+		"copyFailed": "Copy failed",
+		"copyMarkdown": "Copy as Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (paused)",
+		"empty": "No trigger runs this agent yet."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp setup steps",
+			"heading": "Meta Cloud API setup",
+			"footer": "Each WhatsApp number is connected to this agent only.",
+			"app": {
+				"title": "Create a Meta app",
+				"p1": "Open <link>Meta for Developers</link>, create a business app, then add the <strong>WhatsApp</strong> product.",
+				"p2": "Use a dedicated Meta app and phone number for this agent so its identity and webhook lifecycle remain isolated."
+			},
+			"phone": {
+				"title": "Connect the phone number",
+				"p1": "In <strong>WhatsApp / API Setup</strong>, add or select the phone number this agent will use.",
+				"p2": "Copy the <strong>Phone number ID</strong> and the <strong>WhatsApp Business Account ID</strong>. These are numeric identifiers, not the displayed phone number."
+			},
+			"token": {
+				"title": "Create a permanent token",
+				"p1": "In Meta Business Settings, create a system user and grant it access to the app and WhatsApp account. Generate a permanent access token with <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code>.",
+				"p2": "Do not use the temporary token from the API Setup page for a production connection."
+			},
+			"webhook": {
+				"title": "Configure the webhook",
+				"p1": "In <strong>WhatsApp / Configuration</strong>, choose <strong>Edit</strong> under Webhook and enter these values.",
+				"callbackUrl": "Callback URL",
+				"verifyToken": "Verify token",
+				"saveFirst": "Save the connection first, then reopen this guide to copy the connection-specific callback URL and verify token.",
+				"p2": "After Meta verifies the callback, subscribe the WhatsApp Business Account to the <code>messages</code> field."
+			},
+			"secret": {
+				"title": "Copy the app secret",
+				"p1": "Open <strong>App settings / Basic</strong>, reveal the <strong>App secret</strong>, and copy it. Harnesst uses it to verify that webhook requests came from Meta.",
+				"p2": "Keep the app secret and access token private. Both are stored encrypted and are never returned by the API."
+			},
+			"test": {
+				"title": "Save and test",
+				"p1": "Return to the configuration form and enter the access token, app secret, business account ID, and phone number ID.",
+				"p2": "Enable the connection, save it, then send a WhatsApp message to the connected number. Meta may require an approved template when the agent starts a conversation outside the 24-hour customer service window."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Connect the Meta Cloud API",
+				"configured": "WhatsApp connection",
+				"new": "Add WhatsApp side-channel"
+			},
+			"descriptions": {
+				"guide": "Give this agent a dedicated Meta app and phone number.",
+				"configured": "Connected to {name}.",
+				"fallback": "a WhatsApp number",
+				"new": "Receive and answer messages through the WhatsApp Cloud API."
+			},
+			"setup": {
+				"review": "Review the Meta setup",
+				"start": "Set up the Meta Cloud API",
+				"description": "Create the app, connect a number, and configure its webhook."
+			},
+			"credentials": {
+				"title": "Add the Meta credentials",
+				"description": "Use the identifiers and permanent credentials for this app.",
+				"businessAccountId": "Business account ID",
+				"phoneNumberId": "Phone number ID",
+				"accessToken": "Access token",
+				"accessTokenPlaceholder": "Permanent access token",
+				"appSecret": "App secret",
+				"appSecretPlaceholder": "Meta app secret",
+				"verifiedIdentity": "Verified identity: <value>{identity}</value>"
+			},
+			"discoveryTitle": "Tool discovery in WhatsApp",
+			"accept": "Accept WhatsApp requests",
+			"typing": {
+				"title": "Show typing indicator",
+				"description": "Show activity while the agent prepares its response."
+			},
+			"calloutsDescription": "Send short updates while the agent uses tools."
+		}
+	}
+}

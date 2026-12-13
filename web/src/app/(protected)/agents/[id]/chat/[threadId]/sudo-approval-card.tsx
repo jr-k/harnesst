@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, ShieldAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import {
@@ -75,6 +76,7 @@ export function SudoApprovalCard({
   ) => Promise<void>;
   disabled?: boolean;
 }) {
+  const t = useTranslations("chat.sudo");
   const request = interrupt.requests[0];
   const sudoApi = useSudoApi(interrupt.tool_name);
   const [status, setStatus] = useState<SudoStatus | null>(null);
@@ -90,9 +92,7 @@ export function SudoApprovalCard({
 
   useEffect(() => {
     if (sudoApi === null) {
-      setError(
-        "This computer is not connected. Open the Harnesst app on it, then try again.",
-      );
+      setError(t("notConnectedHint"));
     }
     if (!sudoApi) return;
     setError(null);
@@ -101,10 +101,10 @@ export function SudoApprovalCard({
       .then(setStatus)
       .catch((caught: unknown) => {
         setError(
-          getApiErrorMessage(caught, "Could not load the sudo settings."),
+          getApiErrorMessage(caught, t("loadError")),
         );
       });
-  }, [sudoApi]);
+  }, [sudoApi, t]);
 
   const needsPassword = status !== null && !status.saved;
 
@@ -126,7 +126,7 @@ export function SudoApprovalCard({
         );
       } else {
         const always = choice === "always";
-        if (!sudoApi) throw new Error("This computer is not connected.");
+        if (!sudoApi) throw new Error(t("notConnected"));
         if (needsPassword) {
           if (always) await sudoApi.savePassword(password, true);
           else await sudoApi.givePasswordOnce(password);
@@ -147,7 +147,7 @@ export function SudoApprovalCard({
       }
       setSent(true);
     } catch (caught) {
-      setError(getApiErrorMessage(caught, "The answer could not be sent."));
+      setError(getApiErrorMessage(caught, t("sendError")));
     } finally {
       setPending(null);
     }
@@ -171,10 +171,10 @@ export function SudoApprovalCard({
           <p className="text-sm font-medium">{request.message}</p>
           <p className="text-xs text-muted-foreground">
             {needsPassword
-              ? "Enter the password of this computer's session to let this command use sudo."
+              ? t("enterPassword")
               : status?.saved
-                ? "The saved session password answers sudo for this command."
-                : "Checking the sudo settings…"}
+                ? t("savedPassword")
+                : t("checking")}
           </p>
         </div>
       </div>
@@ -183,8 +183,8 @@ export function SudoApprovalCard({
           <Input
             type="password"
             autoComplete="current-password"
-            aria-label="Session password"
-            placeholder="Session password"
+            aria-label={t("passwordLabel")}
+            placeholder={t("passwordLabel")}
             value={password}
             disabled={off}
             onChange={(event) => {
@@ -193,9 +193,7 @@ export function SudoApprovalCard({
           />
           {showSaveHint && (
             <p className="text-xs text-muted-foreground">
-              Always approve saves this password, encrypted, on this computer,
-              so later sudo commands run without asking. You can remove it in
-              Settings, Computer.
+              {t("saveHint")}
             </p>
           )}
         </div>
@@ -208,7 +206,7 @@ export function SudoApprovalCard({
           className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending === "approve" && <Loader2 className="size-3 animate-spin" />}
-          Approve
+          {t("approve")}
         </button>
         <button
           type="button"
@@ -219,7 +217,7 @@ export function SudoApprovalCard({
           className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending === "always" && <Loader2 className="size-3 animate-spin" />}
-          Always approve
+          {t("alwaysApprove")}
         </button>
         <button
           type="button"
@@ -230,7 +228,7 @@ export function SudoApprovalCard({
           className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending === "deny" && <Loader2 className="size-3 animate-spin" />}
-          Deny
+          {t("deny")}
         </button>
       </div>
     </form>

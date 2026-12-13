@@ -1,0 +1,292 @@
+{
+	"trail": {
+		"workspace": "työtila",
+		"skills": "taidot",
+		"new": "uusi"
+	},
+	"delete": {
+		"title": "Poistetaanko tämä taito?",
+		"confirm": "Poista taito",
+		"error": "Taidon poistaminen epäonnistui.",
+		"retryError": "Taitoa ei voitu poistaa. Yritä uudelleen."
+	},
+	"forbidden": {
+		"title": "Riittämättömät oikeudet",
+		"message": "Vain muokkaaja voi lisätä taidon kirjastoon. Kaikkia siellä jo olevia taitoja voit käyttää vapaasti."
+	},
+	"validation": {
+		"nameRequired": "Nimi on pakollinen",
+		"tooLong": "Enintään {max} merkkiä",
+		"nameFormat": "Vain pieniä kirjaimia, numeroita ja yksittäisiä yhdysmerkkejä (esim. web-research)",
+		"descriptionRequired": "Kuvaus on pakollinen",
+		"instructionsRequired": "Ohjeet ovat pakollisia"
+	},
+	"bytes": {
+		"b": "{size} t",
+		"kb": "{size} kt",
+		"mb": "{size} Mt"
+	},
+	"relativeTime": {
+		"justNow": "juuri nyt",
+		"minutes": "{count} min sitten",
+		"hours": "{count} h sitten",
+		"days": "{count} pv sitten"
+	},
+	"page": {
+		"title": "Taidot",
+		"introLibrary": "Toimintatapoja, joita voidaan antaa mille tahansa työtilan agentille: SKILL.md, joka kertoo, milloin taitoa käytetään ja mitä tehdään. Skriptejä ja viitteitä sisältävät taidot tulevat yhdistetystä repositoriosta.",
+		"introSources": "Repositoriot, joista työtila synkronoi taitoja. Jokainen synkronointi päivittää niiden taidot.",
+		"searchPlaceholder": "Hae taitoja…",
+		"loadError": "Taitojen lataaminen epäonnistui.",
+		"loadSourcesError": "Taitojen lähteiden lataaminen epäonnistui.",
+		"tabs": {
+			"library": "Kirjasto",
+			"sources": "Lähteet"
+		},
+		"connectRepository": "Yhdistä repositorio",
+		"newSkill": "Uusi taito",
+		"noSources": {
+			"title": "Repositoriota ei ole yhdistetty",
+			"description": "Säilytä yrityksen taidot yhdessä git-repositoriossa, julkisessa tai yksityisessä, jossa ne tarkistetaan ja versioidaan. Yhdistä se, niin jokainen <mono>{path}</mono> tulee saataville kirjastoon sisältöönsä kiinnitettynä; synkronointi tuo muutokset lähteestä.",
+			"adminHint": "Työtilan järjestelmänvalvoja voi yhdistää sellaisen."
+		},
+		"empty": {
+			"title": "Kirjastosi on tyhjä",
+			"description": "Taito on SKILL.md, jossa on sen nimi, käyttötilanteet ja vaiheet, ja sen voi antaa mille tahansa työtilan agentille. Kirjoita taito tässä tai yhdistä repositorio tuodaksesi skriptejä ja viitteitä sisältäviä taitoja, jotka tarkistetaan ja versioidaan siellä; ne vaativat koodia suorittavan agentin.",
+			"editorHint": "Muokkaaja voi lisätä sellaisen. Jokainen kirjaston taito on käytettävissäsi, kun se on siellä.",
+			"write": "Kirjoita taito",
+			"connect": "Yhdistä repositorio"
+		},
+		"noScopeMatch": "Mikään taito ei vastaa tätä näkyvyyssuodatinta."
+	},
+	"editor": {
+		"loadError": "Tätä taitoa ei voitu ladata.",
+		"imageUploadFailed": "Taito luotiin, mutta sen kuvaa ei voitu lähettää.",
+		"saveError": "Taidon tallentaminen epäonnistui.",
+		"discard": {
+			"title": "Hylätäänkö tallentamattomat muutokset?",
+			"description": "Taidon muutokset menetetään, eikä niitä voi palauttaa.",
+			"confirm": "Hylkää muutokset"
+		},
+		"writtenHere": "Tässä kirjoitettu taito on yksi SKILL.md, ja se toimii millä tahansa agentilla.",
+		"scriptsFromRepository": "Skriptit ja viitetiedostot tulevat <link>yhdistetystä repositoriosta</link>, jossa ne tarkistetaan ja versioidaan.",
+		"readOnly": {
+			"detached": "Repositoriosta, jota ei ole enää yhdistetty; yhdistä se uudelleen muuttaaksesi tätä taitoa",
+			"detachedPath": "Repositoriosta, jota ei ole enää yhdistetty, {path}; yhdistä se uudelleen muuttaaksesi tätä taitoa",
+			"synced": "Synkronoitu lähteestä {source}, muokataan repositoriossa, ei täällä",
+			"syncedPath": "Synkronoitu lähteestä {source}, {path}, muokataan repositoriossa, ei täällä",
+			"aRepository": "repositorio"
+		},
+		"discardButton": "Hylkää",
+		"create": "Luo taito",
+		"identity": {
+			"change": "Muuta taidon identiteettiä",
+			"image": "Taidon kuva",
+			"useColor": "Käytä väriä {color}",
+			"customColor": "Mukautettu väri",
+			"customSkillColor": "Mukautettu taidon väri"
+		},
+		"untitled": "nimetön",
+		"lockedYaml": "Tämä SKILL.md käyttää YAMLia, jota editori ei voi kirjoittaa turvallisesti uudelleen (taitettu tai monirivinen arvo). Vie se ja säilytä sitä yhdistetyssä repositoriossa.",
+		"namePlaceholder": "taidon-nimi",
+		"descriptionPlaceholder": "Mitä taito tekee ja milloin sitä käytetään, tämän perusteella agentit päättävät valita sen",
+		"detachedNotice": "<link>{repo}</link> ei ole enää yhdistetty. Taito toimii edelleen kiinnitettynä versioon <mono>{revision}</mono>; yhdistä <mono>{url}</mono> uudelleen muuttaaksesi sitä, jolloin tämä taito kiinnitetään uudelleen eikä tuoda toista kertaa. Sen poistaminen kirjastosta toimii edelleen.",
+		"detachedNoticeNoUrl": "<link>{repo}</link> ei ole enää yhdistetty. Taito toimii edelleen kiinnitettynä versioon <mono>{revision}</mono>; yhdistä repositorio uudelleen muuttaaksesi sitä, jolloin tämä taito kiinnitetään uudelleen eikä tuoda toista kertaa. Sen poistaminen kirjastosta toimii edelleen.",
+		"itsRepository": "Sen repositorio",
+		"itsRepositoryLower": "sen repositorio",
+		"missingUpstream": "Ei enää repositoriossa <link>{repo}</link> viimeisimmän synkronoinnin mukaan; se toimii edelleen kiinnitettynä versioon <mono>{revision}</mono>.",
+		"scriptsNotice": "Tämä taito vaatii agentin, joka suorittaa koodia. Sen {count, plural, one {# skripti toimii} other {# skriptiä toimii}} vain siellä, ohjeet pätevät millä tahansa agentilla.",
+		"instructions": "Ohjeet",
+		"instructionsHint": "markdown, nimi, kuvaus ja tämä teksti muodostavat SKILL.md-tiedoston",
+		"noInstructions": "Ei ohjeita",
+		"bodyPlaceholder": "Toimintatapa, jota agentti noudattaa valittuaan tämän taidon…"
+	},
+	"deleteDescription": {
+		"repoFallback": "sen repositorio",
+		"base": "<skill>{name}</skill> ei ole käytössä millään agentilla. Poistaminen poistaa SKILL.md-tiedoston ja sen tiedostot kaikilta; keskustelut, jotka jo käyttivät sitä, eivät muutu.",
+		"detached": "Mikään ei enää synkronoi sitä, joten tämä on pysyvää.",
+		"sourced": "<strong>Se on yhä repositoriossa {repo}, joten seuraava synkronointi tuo sen takaisin</strong> uutena taitona ilman käyttöön otettuja agentteja. Poistaaksesi sen pysyvästi poista se ensin repositoriosta tai katkaise repositorion yhteys."
+	},
+	"files": {
+		"heading": "Tiedostot",
+		"empty": "Ei tukitiedostoja, tämä taito toimii millä tahansa agentilla.",
+		"script": "Skripti",
+		"binary": "Binääritiedosto, {size}.",
+		"disconnected": "yhteys katkaistu",
+		"repository": "repositorio"
+	},
+	"inUse": {
+		"resource": "Taito",
+		"consequence": "pääsyn tähän toimintatapaan"
+	},
+	"requirement": {
+		"title": "Tämä taito suorittaa {count, plural, one {# skriptin} other {# skriptiä}}; sen ohjeet pätevät millä tahansa agentilla, mutta skriptit toimivat vain koodia suorittavalla agentilla.",
+		"label": "Koodin suoritus"
+	},
+	"usedBy": {
+		"empty": "Ei vielä käytössä millään agentilla."
+	},
+	"sourceStatus": {
+		"synced": "Synkronoitu",
+		"needsToken": "Vaatii tunnuksen",
+		"empty": "Tyhjä",
+		"unreachable": "Ei tavoitettavissa",
+		"notFound": "Ei löydy",
+		"invalid": "Virheellinen",
+		"neverSynced": "Ei koskaan synkronoitu"
+	},
+	"table": {
+		"openAgent": "Avaa agentti {name}",
+		"openSkill": "Avaa {name}",
+		"selectAll": "Valitse kaikki",
+		"selectAllAria": "Valitse kaikki taidot",
+		"unselectAll": "Poista kaikkien taitojen valinta",
+		"selectOne": "Valitse {name}",
+		"goneUpstream": "Poistunut lähteestä",
+		"goneUpstreamTitle": "Viimeisin synkronointi ei enää löytänyt tätä taitoa sen repositoriosta. Se toimii edelleen kiinnitettynä.",
+		"columns": {
+			"source": "Lähde",
+			"visibility": "Näkyvyys",
+			"requires": "Vaatii",
+			"usedBy": "Käyttäjät",
+			"updated": "Päivitetty"
+		},
+		"instructionsOnly": "Vain ohjeet",
+		"instructionsOnlyTitle": "Vain ohjeet, tämä taito toimii millä tahansa agentilla.",
+		"noMatch": "Mikään taito ei vastaa hakua ”{search}”.",
+		"clearSearch": "Tyhjennä haku",
+		"noSkills": "Ei vielä taitoja.",
+		"updatedAgo": "Päivitetty {time}",
+		"duplicate": {
+			"action": "Monista",
+			"hasFiles": "Repositoriotiedostoja sisältäviä taitoja ei voi monistaa itsenäisiksi taidoiksi.",
+			"success": "Monistettu nimellä ”{name}”.",
+			"noName": "Vapaata taidon nimeä ei löytynyt.",
+			"error": "Taitoa ei voitu monistaa."
+		},
+		"bulk": {
+			"verifyFailed": "Sen agenttiliitoksia ei voitu tarkistaa.",
+			"willDetach": "Irrotetaan {count, plural, one {# agentista} other {# agentista}}.",
+			"title": "Poistetaanko valitut taidot?",
+			"description": "Valitut taidot poistetaan pysyvästi. Agenttiliitokset irrotetaan automaattisesti.",
+			"acknowledgement": "Ymmärrän, että nämä taidot poistetaan kaikilta niitä käyttäviltä agenteilta ja poistetaan pysyvästi.",
+			"deleteFailed": "Poisto epäonnistui."
+		},
+		"source": {
+			"inApp": "sovelluksessa",
+			"inAppTitle": "Kirjoitettu sovelluksessa {appName}, muokkaa sitä täällä",
+			"aRepository": "repositorio",
+			"repository": "repositorio",
+			"disconnected": "yhteys katkaistu",
+			"detachedTitle": "Lähteestä {source}, jota ei ole enää yhdistetty{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, versio {revision}} other {}}; yhdistä se uudelleen muuttaaksesi tätä taitoa",
+			"syncedTitle": "Synkronoitu lähteestä {source}{hasPath, select, yes {, {path}} other {}}{hasRevision, select, yes {, versio {revision}} other {}}, muokataan siellä, ei täällä"
+		}
+	},
+	"sources": {
+		"syncStatus": {
+			"new": "Uusi",
+			"updated": "Päivitetty",
+			"unchanged": "Ennallaan",
+			"gone": "Poistunut",
+			"skipped": "Ohitettu"
+		},
+		"syncNote": {
+			"new": "lisätty kirjastoon",
+			"updated": "päivittää kirjaston",
+			"gone": "toimii edelleen kiinnitettynä",
+			"skipped": "ei tuotu"
+		},
+		"plan": {
+			"changed": "<from>{fromRevision}</from> → <to>{toRevision}</to>. {count, plural, =0 {Mikään ei ole muuttunut.} one {# taito muuttuu.} other {# taitoa muuttuu.}}",
+			"firstSync": "Ensimmäinen synkronointi, versio <to>{toRevision}</to>.",
+			"footer": "Agentit ottavat uudet ja päivitetyt taidot käyttöön seuraavassa suorituksessaan; lähteestä poistunut taito toimii edelleen kiinnitetyssä versiossaan."
+		},
+		"outcome": {
+			"new": "{count} uutta",
+			"updated": "{count} päivitetty",
+			"gone": "{count} poistunut",
+			"skipped": "{count} ohitettu",
+			"warned": "{count} varoitusta",
+			"line": "{name} ({path}): {status}"
+		},
+		"sync": {
+			"readError": "Repositoriota ei voitu lukea.",
+			"title": "Synkronoidaanko tämä repositorio?",
+			"action": "Synkronoi",
+			"error": "Synkronointi epäonnistui.",
+			"buttonTitle": "Lue repositorio uudelleen ja katso, mikä muuttuisi",
+			"reading": "Luetaan…"
+		},
+		"selectAll": "Valitse kaikki",
+		"selectAllAria": "Valitse kaikki repositoriot",
+		"selectOne": "Valitse {name}",
+		"columns": {
+			"ref": "Ref",
+			"status": "Tila",
+			"skills": "Taidot",
+			"lastSync": "Viimeisin synkronointi"
+		},
+		"notAvailable": "Ei saatavilla",
+		"empty": "Repositoriota ei ole vielä yhdistetty.",
+		"disconnect": {
+			"action": "Katkaise yhteys",
+			"title": "Katkaistaanko tämän repositorion yhteys?",
+			"description": "<source>{name}</source> lakkaa synkronoimasta. Sen {count, plural, one {# taito pysyy} other {# taitoa pysyy}} kirjastossa tiedostoineen ja skripteineen, toiminnassa ja jäädytettynä siihen committiin, johon ne on kiinnitetty. Niiden sisältöä ei muokata missään, ennen kuin yhdistät <strong>saman URL-osoitteen</strong> uudelleen, jolloin samat taidot kiinnitetään uudelleen ja niitä käyttävät agentit säilyvät. Niiden nimet pysyvät sillä välin varattuina, joten toinen repositorio ei voi huomaamatta ottaa niitä haltuunsa.",
+			"error": "Repositorion yhteyttä ei voitu katkaista. Yritä uudelleen.",
+			"bulkTitle": "Katkaistaanko valittujen repositorioiden yhteys?",
+			"bulkDescription": "Niiden taidot pysyvät kirjastossa nykyisiin versioihinsa jäädytettyinä, mutta niitä ei enää synkronoida.",
+			"bulkNote": "{count, plural, one {# taito pysyy saatavilla.} other {# taitoa pysyy saatavilla.}}",
+			"busy": "Katkaistaan…",
+			"refreshError": "Repositorioiden yhteys katkaistiin, mutta taitokirjastoa ei voitu päivittää.",
+			"failed": "Yhteyden katkaisu epäonnistui."
+		}
+	},
+	"newSource": {
+		"host": {
+			"aria": "Isäntä",
+			"detected": "tunnistettu",
+			"github": "github.com tai GitHub Enterprise omassa verkkotunnuksessasi.",
+			"gitlab": "gitlab.com tai GitLab-instanssi omassa verkkotunnuksessasi."
+		},
+		"preview": {
+			"noSkillFound": "Tästä repositoriosta ei löytynyt taitoja",
+			"readyToImport": "{count, plural, one {# taito valmiina tuotavaksi} other {# taitoa valmiina tuotavaksi}}",
+			"lookedForErrors": "{appName} etsi rakennetta <mono>{layout}</mono>, yhtä tasoa syvemmällä olevaa luokkakansiota tai juuressa olevaa <mono>SKILL.md</mono>-tiedostoa; jokaisessa löytyneessä SKILL.md-tiedostossa on alla näkyvä virhe.",
+			"lookedForEmpty": "{appName} etsi rakennetta <mono>{layout}</mono>, yhtä tasoa syvemmällä olevaa luokkakansiota tai juuressa olevaa <mono>SKILL.md</mono>-tiedostoa. Yhdistäminen onnistuu silti, jos olet juuri lisäämässä sellaisen."
+		},
+		"import": {
+			"title": "{count, plural, one {Tuodaanko # taito tästä repositoriosta?} other {Tuodaanko # taitoa tästä repositoriosta?}}",
+			"from": "Lähteestä <source>{name}</source>, versio <rev>{revision}</rev>. Valmiit taidot kiinnitetään yhdistettäessä luettuun committiin seuraavaan synkronointiin asti.",
+			"skipped": "{count, plural, one {# taito ohitetaan: {names}. Korjaa se repositoriossa ja synkronoi uudelleen.} other {# taitoa ohitetaan: {names}. Korjaa ne repositoriossa ja synkronoi uudelleen.}}",
+			"nothingYet": "Ei vielä mitään tuotavaa. Voit yhdistää nyt ja synkronoida, kun olet lisännyt taidon."
+		},
+		"urlError": "Liitä repositorion koko verkko-osoite, joka alkaa https://, esimerkiksi {example}",
+		"readError": "Repositoriota ei voitu lukea.",
+		"connectError": "Repositoriota ei voitu yhdistää.",
+		"forbidden": "Vain työtilan järjestelmänvalvoja voi yhdistää taitorepositorion.",
+		"connect": "Yhdistä repositorio",
+		"trail": "yhdistä repositorio",
+		"connecting": "Yhdistetään…",
+		"reading": "Luetaan…",
+		"back": "‹ Lähteet",
+		"title": "Yhdistä repositorio",
+		"intro": "Jokainen <mono>SKILL.md</mono>-tiedoston sisältävä taitokansio tulee saataville kirjastoon sisältöönsä kiinnitettynä. Jokainen synkronointi tuo muutokset lähteestä; mitään ei muokata täällä sovelluksesta.",
+		"urlLabel": "Repositorion osoite",
+		"urlHint": "Julkinen tai yksityinen. Rakenne noudattaa Agent Skills -käytäntöä: <mono>{layout}</mono>, luokat yhden tason syvyydellä tai juuressa oleva <mono>SKILL.md</mono>.",
+		"apiLabel": "Mitä API:a tämä palvelin käyttää",
+		"unsupported": "{host} ei ole tuettu, {appName} lukee vain GitHubia ja GitLabia",
+		"sayWhich": "kerro kumpi, tämä verkkotunnus ei ole github.com eikä gitlab.com",
+		"refLabel": "Haara tai tagi",
+		"refHint": "Selvitetään commitiksi jokaisessa synkronoinnissa. Tagi kiinnittää koko repositorion; haara liikkuu, ja jokainen synkronointi seuraa sitä.",
+		"folderLabel": "Kansio <hint>valinnainen</hint>",
+		"folderHint": "Etsi vain tästä repositorion kansiosta.",
+		"tokenLabel": "Käyttötunnus <hint>pakollinen yksityiselle repositoriolle</hint>",
+		"tokenPlaceholder": "Tarvitaan yksityiselle repositoriolle",
+		"hideToken": "Piilota tunnus",
+		"showToken": "Näytä tunnus",
+		"tokenHint": "Hienojakoinen tunnus, jolla on lukuoikeus repositorion sisältöön (GitHub), tai projektitunnus oikeudella <mono>read_repository</mono> (GitLab). Salattu tallennettaessa, lähetetään vain isännälle.",
+		"previewTitle": "Esikatsele ennen yhdistämistä",
+		"previewDescription": "Lukee repositorion kerran ja luettelee, mitä tuotaisiin. Ei tallenna mitään.",
+		"previewAction": "Esikatsele"
+	}
+}

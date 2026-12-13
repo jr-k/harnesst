@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { MCPServer, MCPServerTool } from "@/types/mcp-servers";
 import { ToolStatus } from "@/types/agents";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
@@ -15,19 +16,19 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { humanizeToolName } from "@/components/ai-elements/chain-of-thought";
+import { getTranslator } from "@/i18n/translator";
 import { cn } from "@/lib/utils";
 
-const TOOL_STATUS_LABELS = new Map<ToolStatus, string>([
-	["always_allow", "Always allowed"],
-	["needs_approval", "Needs approval"],
-	["disabled", "Disabled"],
-]);
+const TOOL_STATUSES: readonly ToolStatus[] = [
+	"always_allow",
+	"needs_approval",
+	"disabled",
+];
 
 export function toolStatusLabel(status: ToolStatus): string {
-	return TOOL_STATUS_LABELS.get(status) ?? status;
+	const t = getTranslator("agents.toolsDialog");
+	return TOOL_STATUSES.includes(status) ? t(`status.${status}`) : status;
 }
-
-const SUBTITLE = "List of all tools available in the MCP server.";
 
 /**
  * The Markdown the dialog copies: an h1 for the server, the subtitle, then
@@ -39,24 +40,34 @@ export function buildToolsMarkdown(
 	tools: MCPServerTool[],
 	statusFor: (toolName: string) => ToolStatus,
 ): string {
+	const t = getTranslator("agents.toolsDialog");
 	const sections = tools.map((tool) => {
 		const heading = `## ${humanizeToolName(tool.name)} - ${toolStatusLabel(statusFor(tool.name))}`;
 		const description = tool.description?.trim();
 		return description ? `${heading}\n\n${description}` : heading;
 	});
-	return [`# ${serverName} MCP server`, SUBTITLE, ...sections].join("\n\n") + "\n";
+	return (
+		[
+			`# ${t("title", { name: serverName })}`,
+			t("subtitle"),
+			...sections,
+		].join("\n\n") + "\n"
+	);
 }
 
 /**
  * Servers often hard-wrap descriptions at ~80 columns. Blank lines stay
  * paragraph breaks; single newlines collapse so text fills the dialog width.
  */
-function descriptionParagraphs(description: string | null | undefined): string[] {
+function descriptionParagraphs(
+	description: string | null | undefined,
+	fallback: string,
+): string[] {
 	const paragraphs = (description ?? "")
 		.split(/\n\s*\n/)
 		.map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
 		.filter(Boolean);
-	return paragraphs.length > 0 ? paragraphs : ["No description provided."];
+	return paragraphs.length > 0 ? paragraphs : [fallback];
 }
 
 interface MCPToolsDialogProps {
@@ -80,6 +91,8 @@ export default function MCPToolsDialog({
 	tools,
 	statusFor,
 }: MCPToolsDialogProps) {
+	const t = useTranslations("agents.toolsDialog");
+	const tc = useTranslations("common");
 	const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
 		"idle",
 	);
@@ -143,10 +156,10 @@ export default function MCPToolsDialog({
 					/>
 					<div className="flex min-w-0 flex-col gap-0.5">
 						<DialogTitle className="text-[18px]">
-							{server.name} MCP server
+							{t("title", { name: server.name })}
 						</DialogTitle>
 						<DialogDescription className="text-[12px]">
-							{SUBTITLE}
+							{t("subtitle")}
 						</DialogDescription>
 					</div>
 				</DialogHeader>
@@ -185,7 +198,7 @@ export default function MCPToolsDialog({
 												"bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/10",
 										)}
 									>
-										{toolStatusLabel(status)}
+										{t(`status.${status}`)}
 									</span>
 								</div>
 								<div
@@ -196,7 +209,7 @@ export default function MCPToolsDialog({
 											: "text-muted-foreground",
 									)}
 								>
-									{descriptionParagraphs(tool.description).map(
+									{descriptionParagraphs(tool.description, t("noDescription")).map(
 										(paragraph, index) => (
 											<p key={index}>{paragraph}</p>
 										),
@@ -215,17 +228,17 @@ export default function MCPToolsDialog({
 							<Copy className="size-3.5" />
 						)}
 						{copyState === "copied"
-							? "Copied"
+							? tc("copied")
 							: copyState === "failed"
-								? "Copy failed"
-								: "Copy as Markdown"}
+								? t("copyFailed")
+								: t("copyMarkdown")}
 					</DialogButton>
 					<DialogButton
 						onClick={() => {
 							handleOpenChange(false);
 						}}
 					>
-						Close
+						{tc("close")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

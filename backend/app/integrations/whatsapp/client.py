@@ -2,6 +2,7 @@ from typing import Any
 
 import httpx
 
+from app.i18n import translate
 from app.integrations.whatsapp.settings import whatsapp_settings
 
 
@@ -108,7 +109,9 @@ class WhatsAppClient:
             await self.request("POST", f"{self.phone_number_id}/messages", json=payload)
         )
 
-    async def send_approval(self, recipient_id: str, body: str, token: str) -> str:
+    async def send_approval(
+        self, recipient_id: str, body: str, token: str, language: str | None
+    ) -> str:
         payload = {
             "messaging_product": "whatsapp",
             "recipient_type": "individual",
@@ -121,11 +124,17 @@ class WhatsAppClient:
                     "buttons": [
                         {
                             "type": "reply",
-                            "reply": {"id": f"th:{token}:approve", "title": "Approve"},
+                            "reply": {
+                                "id": f"th:{token}:approve",
+                                "title": translate(language, "Approve"),
+                            },
                         },
                         {
                             "type": "reply",
-                            "reply": {"id": f"th:{token}:reject", "title": "Reject"},
+                            "reply": {
+                                "id": f"th:{token}:reject",
+                                "title": translate(language, "Reject"),
+                            },
                         },
                     ]
                 },

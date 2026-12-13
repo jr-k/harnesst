@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { toast } from "sonner";
 
+import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useUserStore } from "@/stores/user-store";
 import { useWebPushStore } from "@/stores/web-push-store";
@@ -29,7 +30,10 @@ export function useAccountNotifications() {
 			]);
 		} catch (error) {
 			toast.error(
-				getApiErrorMessage(error, "Notifications could not be updated."),
+				getApiErrorMessage(
+					error,
+					getTranslator("hooks")("notifications.updateFailed"),
+				),
 			);
 		}
 	}, []);

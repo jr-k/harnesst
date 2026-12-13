@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Coins, TrendingDown, TrendingUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import {
 	HoverCard,
@@ -14,6 +15,7 @@ import {
 	formatChange,
 	formatCount,
 	formatMoney,
+	formatPercent,
 	formatTokens,
 	isPartial,
 	relativeChange,
@@ -48,10 +50,10 @@ const EMPTY_SUMMARY: UsageSummary = {
 };
 
 const TOKEN_SEGMENTS = [
-	{ key: "input", label: "Input", className: "bg-primary" },
-	{ key: "cacheRead", label: "Cached", className: "bg-brand/45" },
-	{ key: "cacheCreation", label: "Cache write", className: "bg-[#C27A3A]" },
-	{ key: "output", label: "Output", className: "bg-success" },
+	{ key: "input", labelKey: "tokenSegments.input", className: "bg-primary" },
+	{ key: "cacheRead", labelKey: "tokenSegments.cacheRead", className: "bg-brand/45" },
+	{ key: "cacheCreation", labelKey: "tokenSegments.cacheCreation", className: "bg-[#C27A3A]" },
+	{ key: "output", labelKey: "tokenSegments.output", className: "bg-success" },
 ] as const;
 
 const DIMENSION_PARAM: Partial<Record<UsageDimension, string>> = {
@@ -67,11 +69,12 @@ export function usageHref(dimension: UsageDimension, id: string): string {
 }
 
 export function Money({ totals, currency }: { totals: UsageTotals; currency: string }) {
+	const t = useTranslations("usage.badge");
 	return (
 		<>
 			{isPartial(totals) && (
 				<span
-					title="At least: some calls used a model without a catalog price"
+					title={t("atLeast")}
 					className="mr-[0.2em] font-normal opacity-50"
 				>
 					≥
@@ -103,6 +106,7 @@ export function TrendChip({ current, previous }: { current: number; previous: nu
 }
 
 export function TokenBar({ totals }: { totals: UsageTotals }) {
+	const t = useTranslations("usage.badge");
 	const total = totals.tokens.total;
 	if (total === 0) return null;
 	return (
@@ -127,7 +131,7 @@ export function TokenBar({ totals }: { totals: UsageTotals }) {
 						className="flex items-center gap-1.5 text-[11px] text-meta"
 					>
 						<span className={cn("size-1.5 rounded-full", segment.className)} />
-						<span>{segment.label}</span>
+						<span>{t(segment.labelKey)}</span>
 						<span className="ml-auto font-mono tabular-nums text-subtle dark:text-panel-body">
 							{formatTokens(totals.tokens[segment.key])}
 						</span>
@@ -150,9 +154,9 @@ export function VendorMark({ vendor }: { vendor: string | null }) {
 const SPLIT_COLORS = CHART_PALETTE;
 
 const SPLIT_PERIODS = [
-	{ key: "month", label: "Month" },
-	{ key: "year", label: "Year" },
-	{ key: "allTime", label: "All time" },
+	{ key: "month", labelKey: "splitPeriods.month" },
+	{ key: "year", labelKey: "splitPeriods.year" },
+	{ key: "allTime", labelKey: "splitPeriods.allTime" },
 ] as const;
 
 type SplitPeriod = (typeof SPLIT_PERIODS)[number]["key"];
@@ -213,7 +217,7 @@ function SplitRows({
 								{split.label}
 							</span>
 							<span className="shrink-0 text-[11px] text-meta tabular-nums">
-								{Math.round(share(totals) * 100)}%
+								{formatPercent(share(totals))}
 							</span>
 							<span className="w-16 shrink-0 text-right font-mono font-medium tabular-nums text-foreground">
 								<Money totals={totals} currency={currency} />
@@ -236,6 +240,7 @@ function SpendSplit({
 	models: UsageSplit[];
 	currency: string;
 }) {
+	const t = useTranslations("usage.badge");
 	const [chosen, setChosen] = useState<SplitPeriod | null>(null);
 	const period =
 		chosen ??
@@ -260,15 +265,15 @@ function SpendSplit({
 		<div className="mt-3 border-t border-border pt-2.5">
 			<div className="flex items-center justify-between gap-2">
 				<span className="text-[11px] text-meta">
-					{withVendors ? "Spend by vendor" : "Model"}
+					{withVendors ? t("spendByVendor") : t("model")}
 				</span>
 				<div className="flex rounded-[6px] bg-hairline p-0.5 dark:bg-white/5">
-					{SPLIT_PERIODS.map(({ key, label }) => (
+					{SPLIT_PERIODS.map(({ key, labelKey }) => (
 						<button
 							key={key}
 							type="button"
 							className={cn(
-								"cursor-pointer rounded-[4px] px-1.5 py-px text-[10.5px] font-semibold transition-colors",
+								"cursor-pointer whitespace-nowrap rounded-[4px] px-1.5 py-px text-[10.5px] font-semibold transition-colors",
 								period === key
 									? "bg-card text-foreground shadow-xs dark:bg-white/10"
 									: "text-meta hover:text-foreground",
@@ -277,20 +282,20 @@ function SpendSplit({
 								setChosen(key);
 							}}
 						>
-							{label}
+							{t(labelKey)}
 						</button>
 					))}
 				</div>
 			</div>
 			{ranked.length === 0 ? (
-				<p className="mt-2 text-meta">No model calls in this period.</p>
+				<p className="mt-2 text-meta">{t("noCalls")}</p>
 			) : withVendors ? (
 				<>
 					<SplitRows splits={shownVendors} period={period} currency={currency} colored />
 					<div className="mt-2.5 text-[11px] text-meta">
 						{ranked.length > MAX_MODELS
-							? `Top ${MAX_MODELS} of ${ranked.length} models`
-							: "By model"}
+							? t("topModels", { shown: MAX_MODELS, count: ranked.length })
+							: t("byModel")}
 					</div>
 					<SplitRows splits={shownModels} period={period} currency={currency} colored={false} />
 				</>
@@ -327,10 +332,11 @@ export function UsageSummaryCard({
 	split?: Pick<UsageSummaryResponse, "vendors" | "models"> | null;
 	splitLoading?: boolean;
 }) {
+	const t = useTranslations("usage.badge");
 	const periods = [
-		["Last month", summary.previousMonth],
-		["This year", summary.year],
-		["All time", summary.allTime],
+		[t("lastMonth"), summary.previousMonth],
+		[t("thisYear"), summary.year],
+		[t("allTime"), summary.allTime],
 	] as const;
 	const unpriced = summary.allTime.unpricedCalls;
 	const elapsed = monthElapsed();
@@ -341,11 +347,11 @@ export function UsageSummaryCard({
 			<div className="flex items-center justify-between gap-3">
 				<span className="truncate font-semibold text-foreground">{title}</span>
 				<span className="shrink-0 rounded-[4px] bg-hover px-1.5 py-px text-[10.5px] font-semibold text-foreground dark:bg-white/10 dark:text-foreground">
-					{scope === "personal" ? "Your usage" : "Workspace"}
+					{scope === "personal" ? t("yourUsage") : t("workspace")}
 				</span>
 			</div>
 
-			<div className="mt-3 text-[11px] text-meta">This month</div>
+			<div className="mt-3 text-[11px] text-meta">{t("thisMonth")}</div>
 			<div className="mt-0.5 flex items-baseline gap-2">
 				<span className="font-display text-[24px] font-semibold tabular-nums text-foreground">
 					<Money totals={summary.month} currency={currency} />
@@ -353,11 +359,13 @@ export function UsageSummaryCard({
 				<TrendChip current={pace} previous={summary.previousMonth.cost} />
 			</div>
 			<div className="mt-0.5 text-[11px] text-meta">
-				{formatTokens(summary.month.tokens.total)} tokens /{" "}
-				{formatCount(summary.month.calls)} model calls
+				{t("tokensAndCalls", {
+					tokens: formatTokens(summary.month.tokens.total),
+					calls: summary.month.calls,
+				})}
 				{pace !== summary.month.cost && summary.month.cost > 0 && (
 					<span className="block">
-						On pace for {formatMoney(pace, currency)} this month
+						{t("onPace", { amount: formatMoney(pace, currency) })}
 					</span>
 				)}
 			</div>
@@ -374,7 +382,7 @@ export function UsageSummaryCard({
 						<tr key={label}>
 							<td className="pt-1.5 text-subtle dark:text-panel-body">{label}</td>
 							<td className="pt-1.5 text-right text-meta">
-								{formatTokens(totals.tokens.total)} tokens
+								{t("tokens", { tokens: formatTokens(totals.tokens.total) })}
 							</td>
 							<td className="pt-1.5 pl-3 text-right font-mono font-medium text-foreground">
 								<Money totals={totals} currency={currency} />
@@ -399,9 +407,10 @@ export function UsageSummaryCard({
 
 			{unpriced > 0 && (
 				<p className="mt-2.5 leading-[1.45] text-meta">
-					{formatCount(unpriced)} of {formatCount(summary.allTime.calls)} calls
-					used a model without a catalog price; their tokens are counted but
-					not their cost.
+					{t("unpriced", {
+						unpriced: formatCount(unpriced),
+						count: summary.allTime.calls,
+					})}
 				</p>
 			)}
 
@@ -410,7 +419,7 @@ export function UsageSummaryCard({
 					href={href}
 					className="mt-3 flex items-center justify-between rounded-[7px] border border-input px-2.5 py-1.5 font-semibold text-foreground transition-colors hover:border-border-hover hover:bg-hover dark:border-white/10 dark:text-foreground dark:hover:bg-white/5"
 				>
-					View usage over time
+					{t("viewOverTime")}
 				</Link>
 			)}
 		</div>
@@ -446,6 +455,7 @@ export function UsageBadge({
 	hideWhenEmpty?: boolean;
 	className?: string;
 }) {
+	const t = useTranslations("usage.badge");
 	const entry = useUsageSummariesStore((state) => state.byDimension[dimension]);
 	const ensure = useUsageSummariesStore((state) => state.ensure);
 	const detail = useUsageSummariesStore(
@@ -465,12 +475,12 @@ export function UsageBadge({
 
 	const currency = data.currency.code;
 	const label = empty ? (
-		"No usage yet"
+		t("noUsage")
 	) : (
 		<>
 			<Money totals={summary.month} currency={currency} />
 			<span className="font-normal text-meta dark:text-panel-dim">
-				{variant === "pill" ? "/mo" : "this month"}
+				{variant === "pill" ? t("perMonthShort") : t("thisMonthSuffix")}
 			</span>
 		</>
 	);
@@ -486,7 +496,7 @@ export function UsageBadge({
 			<HoverCardTrigger asChild>
 				<span
 					tabIndex={0}
-					aria-label={`${title}: usage and cost`}
+					aria-label={t("ariaLabel", { title })}
 					className={cn(
 						VARIANT_CLASS[variant],
 						"cursor-default tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-brand/40",

@@ -10,6 +10,7 @@ from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.auth.settings import auth_settings
 from app.exceptions import DomainError, DomainValidationError
+from app.i18n import localize, negotiate, translate
 from app.integrations.telegram.attachments import load_telegram_attachments
 from app.integrations.telegram.client import TelegramClient
 from app.integrations.telegram.db_models import (
@@ -33,6 +34,7 @@ from app.runtime.runs.service import RunService
 from app.threads.models import ThreadSource
 from app.threads.repository import ThreadRepository
 from app.threads.service import ThreadService
+from app.users.repository import UserRepository
 from app.workspaces.repository import WorkspaceRepository
 
 
@@ -52,15 +54,27 @@ def _display_name(user: dict[str, Any]) -> str | None:
     return name or str(user.get("username") or "").strip() or None
 
 
-def _link_prompt_text() -> str:
+def _sender_language(sender: dict[str, Any]) -> str:
+    """The Telegram client's language, for people not linked to a user yet."""
+    return negotiate(str(sender.get("language_code") or "") or None)
+
+
+async def _user_language(db: AsyncSession, user_id: UUID) -> str | None:
+    user = await UserRepository(db).get(user_id)
+    return user.language if user is not None else None
+
+
+def _link_prompt_text(language: str | None) -> str:
     settings_url = (
         f"{auth_settings.FRONTEND_URL.rstrip('/')}"
         "/settings?tab=profile&section=connected-accounts"
     )
-    return (
+    return translate(
+        language,
         "Link your Harnesst account first. Generate a code in "
-        f"Profile > Connected accounts:\n{settings_url}\n"
-        "Then send /link CODE here."
+        "{settings_path}:\n{settings_url}\nThen send /link CODE here.",
+        settings_path=translate(language, "Profile > Connected accounts"),
+        settings_url=settings_url,
     )
 
 
@@ -273,26 +287,39 @@ async def _handle_message(
         return
     command, argument = _command(text)
     if command in {"/link", "/start"} and argument:
+        sender_language = _sender_language(sender)
         if chat.get("type") != "private":
             await client.send_message(
                 chat_id,
-                "For security, link your account in a private chat with this bot.",
+                translate(
+                    sender_language,
+                    "For security, link your account in a private chat with this bot.",
+                ),
                 message_thread_id=topic,
             )
             return
         try:
-            await TelegramIdentityService(db, config.workspace_id).consume_link_code(
+            linked = await TelegramIdentityService(
+                db, config.workspace_id
+            ).consume_link_code(
                 telegram_user_id=telegram_user_id,
                 username=str(sender.get("username") or "") or None,
                 display_name=_display_name(sender),
                 code=argument,
             )
         except DomainError as exc:
-            await client.send_message(chat_id, str(exc), message_thread_id=topic)
+            await client.send_message(
+                chat_id,
+                localize(exc.detail, sender_language),
+                message_thread_id=topic,
+            )
             return
         await client.send_message(
             chat_id,
-            "Account linked. Send /new to start a conversation.",
+            translate(
+                await _user_language(db, linked.user_id),
+                "Account linked. Send /new to start a conversation.",
+            ),
             message_thread_id=topic,
         )
         return
@@ -302,10 +329,11 @@ async def _handle_message(
     if identity is None:
         await client.send_message(
             chat_id,
-            _link_prompt_text(),
+            _link_prompt_text(_sender_language(sender)),
             message_thread_id=topic,
         )
         return
+    language = await _user_language(db, identity.user_id)
     if command in {"/start", "/new"}:
         try:
             await _select_agent(
@@ -318,11 +346,13 @@ async def _handle_message(
                 agent_id=config.agent_id,
             )
         except DomainError as exc:
-            await client.send_message(chat_id, str(exc), message_thread_id=topic)
+            await client.send_message(
+                chat_id, localize(exc.detail, language), message_thread_id=topic
+            )
             return
         await client.send_message(
             chat_id,
-            "New conversation started. Send a message to begin.",
+            translate(language, "New conversation started. Send a message to begin."),
             message_thread_id=topic,
         )
         return
@@ -340,7 +370,7 @@ async def _handle_message(
     except DomainError:
         await client.send_message(
             chat_id,
-            "You do not have permission to use this agent.",
+            translate(language, "You do not have permission to use this agent."),
             message_thread_id=topic,
         )
         return
@@ -364,7 +394,7 @@ async def _handle_message(
     except DomainError:
         await client.send_message(
             chat_id,
-            "You no longer have permission to use this agent.",
+            translate(language, "You no longer have permission to use this agent."),
             message_thread_id=topic,
         )
         return
@@ -393,9 +423,12 @@ async def _handle_message(
     if rejected_names:
         await client.send_message(
             chat_id,
-            "Some files could not be used: "
-            + ", ".join(rejected_names)
-            + ". Telegram downloads are limited to 20 MB and supported formats.",
+            translate(
+                language,
+                "Some files could not be used: {files}. Telegram downloads are "
+                "limited to 20 MB and supported formats.",
+                files=", ".join(rejected_names),
+            ),
             message_thread_id=topic,
         )
     if attachment_blocks and not await ModelService(
@@ -406,7 +439,11 @@ async def _handle_message(
     ):
         await client.send_message(
             chat_id,
-            "The model selected for this conversation does not support these files.",
+            translate(
+                language,
+                "The model selected for this conversation does not support these "
+                "files.",
+            ),
             message_thread_id=topic,
         )
         return
@@ -464,7 +501,7 @@ async def _handle_message(
     except DomainValidationError:
         await client.send_message(
             chat_id,
-            "This conversation is already processing a request.",
+            translate(language, "This conversation is already processing a request."),
             message_thread_id=topic,
         )
 
@@ -488,8 +525,12 @@ async def _handle_callback(
         config.workspace_id, telegram_user_id
     )
     if identity is None:
-        await client.answer_callback(callback_id, "Link your Harnesst account first")
+        await client.answer_callback(
+            callback_id,
+            translate(_sender_language(sender), "Link your Harnesst account first"),
+        )
         return
+    language = await _user_language(db, identity.user_id)
     try:
         if data.startswith("th:"):
             await handle_approval_callback(
@@ -498,10 +539,13 @@ async def _handle_callback(
                 config=config,
                 identity=identity,
                 client=client,
+                language=language,
             )
             return
     except DomainError, ValueError, KeyError:
         logger.info("Telegram callback is no longer valid", exc_info=True)
-        await client.answer_callback(callback_id, "This action is no longer valid")
+        await client.answer_callback(
+            callback_id, translate(language, "This action is no longer valid")
+        )
         return
     await client.answer_callback(callback_id)

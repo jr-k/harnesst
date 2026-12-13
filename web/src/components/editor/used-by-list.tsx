@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { cn } from "@/lib/utils";
 import type { BoundAgent } from "@/types/agents";
@@ -33,11 +34,12 @@ export function UsedByList({
 	action?: ReactNode;
 	className?: string;
 }) {
+	const t = useTranslations("editor.usedBy");
 	return (
 		<div className={cn("flex flex-col", className)}>
 			<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 				<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-					Used by
+					{t("title")}
 					{!loading && (
 						<span className="ml-1 text-meta dark:text-panel-dim">{items.length}</span>
 					)}

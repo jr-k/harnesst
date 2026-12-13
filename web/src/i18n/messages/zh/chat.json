@@ -1,0 +1,479 @@
+{
+	"starter": {
+		"startError": "无法开始对话，请重试。",
+		"chooseAgentLabel": "选择智能体。向上滑动切换到下一个智能体，向下滑动切换到上一个。当前智能体：{name}",
+		"swipeHint": "上下滑动以切换智能体",
+		"loadingAgent": "正在加载智能体",
+		"prompt": "随便问我点什么来开始吧"
+	},
+	"readiness": {
+		"sandboxUnavailable": "此智能体的沙盒目前不可用。",
+		"toolsNotConfigured": "部分 MCP 工具尚未配置。"
+	},
+	"selectAgent": {
+		"title": "与智能体聊天",
+		"description": "选择一个智能体以开始对话",
+		"searchPlaceholder": "搜索智能体…",
+		"empty": "未找到智能体。"
+	},
+	"contextGauge": {
+		"title": "上下文窗口",
+		"tokens": "{count, plural, other {{value} token}}",
+		"tokensOfWindow": "{used} / {window} token",
+		"tokensOfWindowPercent": "{used} / {window} token（{percent}）",
+		"usageBySource": "按来源划分的上下文窗口用量",
+		"segments": {
+			"system": "系统提示词",
+			"tools": "工具定义",
+			"messages": "对话"
+		},
+		"toolsLoaded": "已加载 {loaded} / {available} 个工具",
+		"toolsLoadedWithMode": "已加载 {loaded} / {available} 个工具 / {mode}模式",
+		"systemHint": "指令、MCP 服务器上下文、技能和运行框架",
+		"harnessFootprint": "<strong>运行框架占用：{tokens} token</strong>（占上一次请求的 {percent}），每次调用模型时都会重新发送。",
+		"hiddenTools": "加载所有工具将增加约 {tokens} token。",
+		"reasoning": "推理（上一个回答）",
+		"effort": "强度：{effort}",
+		"output": "输出（上一个回答）",
+		"cached": "从缓存读取",
+		"nearLimit": "此对话已接近模型的上限。较早的消息将被自动总结以腾出空间。",
+		"measured": "上一次模型请求，由提供商报告。按来源的划分为估算值。",
+		"estimated": "估算值：提供商未报告上一次请求的用量。",
+		"unknownWindow": "此模型的上下文窗口大小未知。"
+	},
+	"promptQueue": {
+		"moved": "已将提示词移至第 {position} 位（共 {total} 个）。",
+		"queued": "{count, plural, other {已排队 # 条提示词}}",
+		"runsInOrder": "按顺序运行",
+		"reorderHint": "拖动以重新排序。也可在此手柄上使用向上或向下方向键。",
+		"reorderLabel": "重新排序排队中的提示词 {position}",
+		"attachment": "附件",
+		"attachments": "{count, plural, other {# 个附件}}",
+		"sendNowBlocked": "请先处理待审批的请求，再发送此提示词。",
+		"sendNowHint": "停止当前回复，并接着发送此提示词。",
+		"sendNowLabel": "立即发送排队中的提示词",
+		"sendNow": "立即发送",
+		"editLabel": "编辑排队中的提示词",
+		"removeLabel": "移除排队中的提示词"
+	},
+	"skillMenu": {
+		"label": "技能",
+		"loading": "正在加载技能…",
+		"noMatch": "没有与“{query}”匹配的技能。",
+		"empty": "此工作区还没有技能。",
+		"sections": {
+			"agent": "此智能体",
+			"library": "技能库"
+		}
+	},
+	"toolModes": {
+		"noTools": "不使用工具",
+		"eager": "预加载",
+		"lazy": "按需",
+		"precision": "精准",
+		"forceAll": "强制全部"
+	},
+	"resources": {
+		"title": "对话资源",
+		"description": "选择此对话可以使用哪些 MCP 服务器、技能、沙盒和子智能体。",
+		"search": {
+			"servers": "搜索 MCP 服务器…",
+			"skills": "搜索技能…",
+			"sandboxes": "搜索沙盒…",
+			"subagents": "搜索子智能体…"
+		},
+		"modeOverride": "{mode}模式会覆盖这些选择。",
+		"modeDetail": {
+			"lazy": "所有已关联的资源均可用，并会为每条提示词自动选择 MCP 服务器。切换到{eager}或{precision}即可手动选择。",
+			"noTools": "没有可用的 MCP 服务器、技能、沙盒或子智能体。切换到{eager}或{precision}即可手动选择。",
+			"forceAll": "所有已关联的资源和允许的 MCP 工具均可用。切换到{eager}或{precision}即可手动选择。"
+		},
+		"connectTimeout": "连接 {name} 超时。",
+		"connectError": "无法连接 {name}。",
+		"tabs": {
+			"servers": "MCP 服务器",
+			"skills": "技能",
+			"sandbox": "沙盒",
+			"agents": "智能体",
+			"subagents": "子智能体"
+		},
+		"connectAccount": "连接你的账号后即可在此使用",
+		"waiting": "等待中…",
+		"connect": "连接",
+		"disableForConversation": "在此对话中停用 {name}",
+		"enableForConversation": "在此对话中启用 {name}",
+		"resourceWarning": "{warning} 没有此资源，智能体仍然可以回答。",
+		"checkAgain": "重新检查",
+		"clearSearch": "清除资源搜索",
+		"loading": "正在加载资源…",
+		"all": {
+			"servers": "所有 MCP 服务器",
+			"skills": "所有技能",
+			"sandboxes": "所有沙盒",
+			"subagents": "所有子智能体"
+		},
+		"needsConnection": "需要连接",
+		"connected": "已连接",
+		"empty": {
+			"servers": {
+				"title": "没有 MCP 服务器",
+				"description": "此智能体未启用 MCP 服务器。"
+			},
+			"skills": {
+				"title": "没有技能",
+				"description": "此智能体未启用技能。"
+			},
+			"sandboxes": {
+				"title": "没有沙盒",
+				"description": "此智能体未启用沙盒。"
+			},
+			"subagents": {
+				"title": "没有子智能体",
+				"description": "此智能体未启用子智能体。"
+			}
+		},
+		"serverConnected": "{name} 已连接",
+		"serverConnectedFallback": "服务器已连接",
+		"enabledCount": "已启用 <strong>{enabled}</strong> / {total}",
+		"noMatches": "无匹配结果",
+		"noMatchesDescription": "没有与“{query}”匹配的资源。"
+	},
+	"composer": {
+		"billing": {
+			"label": "计费",
+			"groupLabel": "此对话使用哪个凭据付费",
+			"apiKey": "API 密钥",
+			"account": "账号",
+			"noApiKeyAdmin": "工作区没有 {provider} API 密钥。请在工作区设置中添加。",
+			"noApiKey": "工作区没有 {provider} API 密钥。请联系工作区管理员添加。",
+			"noSubscription": "你尚未连接 {subscription} 订阅。请在账号设置中连接。",
+			"billedToApiKey": "token 费用计入工作区 API 密钥。",
+			"billedToSubscription": "token 费用计入你的 {subscription} 订阅。",
+			"notSetUp": "（未设置）",
+			"active": "（使用中）",
+			"askAdminForApiKey": "请联系工作区管理员添加 {provider} API 密钥。"
+		},
+		"codeMode": {
+			"short": "代码",
+			"label": "代码模式",
+			"turnOff": "在此对话中关闭代码模式",
+			"turnOn": "在此对话中开启代码模式",
+			"needsSandbox": "代码模式需要智能体的沙盒，但此对话中沙盒已关闭",
+			"hint": "代码模式：智能体在沙盒脚本中运行其 MCP 工具"
+		},
+		"effortAuto": "自动",
+		"effort": {
+			"label": "推理",
+			"section": "推理强度",
+			"default": "默认（{effort}）"
+		},
+		"imagesUnavailable": "此模型和智能体不支持图片。",
+		"errors": {
+			"statsLoad": "无法加载对话统计。",
+			"modelChange": "无法更改对话模型。",
+			"effortChange": "无法更改推理强度。",
+			"codeModeChange": "无法更改代码模式。",
+			"billingChange": "无法更改计费账号。",
+			"queueUpdate": "无法更新排队中的提示词。",
+			"queueReconnect": "请先重新连接智能体的 MCP 服务器，再将此提示词加入队列。",
+			"queueAdd": "无法将提示词加入队列。",
+			"send": "无法发送消息。",
+			"fileSupportPending": "仍在检查文件支持情况，请稍后重试。",
+			"modelsLoading": "模型仍在加载中，请稍后重试。",
+			"editWithAttachments": "编辑前请先发送或移除当前附件。",
+			"queueEditStart": "此排队中的提示词已无法编辑。",
+			"queueEditClose": "无法关闭排队提示词的编辑。",
+			"queueRemove": "无法移除排队中的提示词。",
+			"queueSendNow": "无法立即发送排队中的提示词。",
+			"queueReorder": "无法重新排序提示词队列。"
+		},
+		"connect": "连接",
+		"toolMode": {
+			"label": "工具模式",
+			"agentDefault": "智能体默认",
+			"agentDefaultWithMode": "智能体默认（{mode}）",
+			"changed": "下一条消息的工具模式已设为{mode}。",
+			"usesSelections": "使用资源选择",
+			"overridesSelections": "覆盖资源选择",
+			"current": "工具模式：{mode}",
+			"currentDefault": "工具模式：{mode}（智能体默认）",
+			"descriptions": {
+				"agentDefault": "遵循智能体配置",
+				"eager": "加载已启用 MCP 服务器中的所有工具",
+				"precision": "从已启用的 MCP 服务器中查找相关工具",
+				"noTools": "停用所有对话资源",
+				"lazy": "启用所有资源；每条提示词自动选择 MCP",
+				"forceAll": "启用所有资源；加载所有 MCP 工具"
+			}
+		},
+		"noModel": {
+			"title": "此工作区尚未设置模型",
+			"descriptionAdmin": "在设置中启用一个模型提供商即可开始聊天。",
+			"description": "请联系工作区管理员启用模型提供商。",
+			"action": "设置模型",
+			"banner": "此工作区尚未设置模型。",
+			"bannerAdmin": "启用一个模型提供商即可开始聊天。"
+		},
+		"queueStarted": "该提示词已开始运行，无法再编辑。",
+		"editing": {
+			"title": "正在编辑排队中的提示词",
+			"hint": "提交以保存",
+			"cancel": "取消编辑排队中的提示词",
+			"attachmentsLocked": "编辑排队中的提示词时无法更改附件"
+		},
+		"removeSkill": "移除 {name} 技能",
+		"placeholder": {
+			"reply": "回复 {name}…",
+			"default": "有什么想问的…"
+		},
+		"options": {
+			"open": "打开聊天选项",
+			"title": "聊天选项",
+			"close": "关闭聊天选项"
+		},
+		"addFiles": "添加文件",
+		"stats": {
+			"title": "对话统计",
+			"description": "基于此对话中保存的模型回复、由提供商报告的用量。不包括内部路由调用。",
+			"loading": "正在加载最新统计…",
+			"totalTokens": "总 token 数",
+			"inputTokens": "输入 token",
+			"outputTokens": "输出 token",
+			"contextLoading": "上下文加载",
+			"contextLoadingHint": "初始输入是第一次模型请求。后续输入是之后所有请求的总和，包括重新发送的上下文。",
+			"initialInput": "初始输入",
+			"laterInput": "后续输入",
+			"inputAfterTools": "工具调用后的输入",
+			"toolsCounting": "<strong>工具如何计算：</strong>工具 schema 属于模型输入，工具调用参数属于模型输出，工具结果会在之后的调用中成为模型输入。工具执行本身不消耗模型 token。提供商不会按来源报告精确的 token 明细。",
+			"inputByCall": "每次调用的模型输入",
+			"inputByCallHint": "每一行都是该次调用发送的完整上下文，而不仅是相对上一次调用新增的 token。",
+			"messages": "消息",
+			"yourMessages": "你的消息",
+			"assistantMessages": "助手消息",
+			"modelCalls": "模型调用",
+			"toolCalls": "工具调用",
+			"cachedInputTokens": "缓存输入 token",
+			"reasoningTokens": "推理 token",
+			"noUsage": "此对话中的回复没有可用的 token 用量数据。",
+			"notAvailable": "不适用",
+			"phases": {
+				"initial": "初始加载",
+				"followUp": "后续",
+				"afterTools": "工具结果之后"
+			},
+			"call": "调用 {number}",
+			"callInput": "输入 {tokens}",
+			"callOutput": "输出 {output} / 总计 {total}"
+		},
+		"contextUsage": "上下文窗口用量",
+		"context": "上下文",
+		"model": {
+			"label": "模型",
+			"select": "选择模型",
+			"dialogTitle": "选择模型",
+			"dialogDescription": "选择驱动此聊天的模型",
+			"search": "搜索模型…",
+			"empty": "未找到模型。",
+			"configure": "配置模型"
+		},
+		"readOnly": "此对话为只读",
+		"waitForRun": "请等待当前运行结束",
+		"reopening": "正在重新打开…",
+		"reopen": "重新打开对话",
+		"stopping": "正在停止当前回复",
+		"stop": "停止当前回复",
+		"resourcesButton": {
+			"label": "资源",
+			"reviewLabel": "查看不可用的智能体资源",
+			"viewLabel": "查看已连接的资源",
+			"reviewTitle": "部分智能体资源不可用",
+			"viewTitle": "查看智能体资源",
+			"connect": "连接"
+		}
+	},
+	"thread": {
+		"thisConversation": "此对话",
+		"untitled": "未命名对话",
+		"errors": {
+			"resourcesUpdate": "无法更新对话资源。",
+			"memoriesUpdate": "无法更新对话记忆。",
+			"complete": "无法完成对话。",
+			"reopen": "无法重新打开对话。",
+			"readState": "无法更新已读状态。",
+			"delete": "无法删除对话。",
+			"retryInitial": "无法重试原始消息。",
+			"send": "无法发送消息。",
+			"load": "无法加载此对话。"
+		},
+		"completion": {
+			"ownerOnly": "只有对话所有者可以更改完成状态",
+			"waitForPrompts": "请等待进行中和排队中的提示词完成",
+			"reopenConversation": "重新打开对话",
+			"completeConversation": "完成对话",
+			"markCompleted": "将对话标记为已完成",
+			"reopen": "重新打开",
+			"complete": "完成"
+		},
+		"delete": {
+			"title": "删除此对话？",
+			"description": "消息和运行历史将被永久删除。此操作无法撤销。",
+			"confirm": "删除对话"
+		},
+		"read": {
+			"markRead": "标为已读",
+			"markUnread": "标为未读",
+			"markConversationRead": "将对话标为已读",
+			"markConversationUnread": "将对话标为未读",
+			"markAsRead": "标为已读",
+			"markAsUnread": "标为未读"
+		},
+		"mobile": {
+			"state": "对话状态",
+			"complete": "已完成",
+			"inProgress": "进行中",
+			"read": "已读",
+			"unread": "未读",
+			"context": "上下文",
+			"memories": "记忆",
+			"disableMemories": "在此对话中停用记忆",
+			"enableMemories": "在此对话中启用记忆",
+			"memoriesOn": "此智能体可以在此对话中使用你保存的上下文。",
+			"memoriesOff": "此对话不使用已保存的上下文。",
+			"manageMemories": "管理已保存的记忆"
+		},
+		"modelUnavailableWithId": "此对话使用的模型（{model}）在此工作区中已不可用。请在下方选择其他模型，或联系工作区管理员恢复它。",
+		"modelUnavailable": "此对话使用的模型在此工作区中已不可用。请在下方选择其他模型，或联系工作区管理员恢复它。",
+		"checkAgain": "重新检查",
+		"readOnly": {
+			"admin": "你正以管理员身份查看，此对话属于其他用户，为只读。",
+			"project": "此对话通过其所属项目共享，为只读。",
+			"archived": "与此对话关联的智能体已被归档。此对话以只读方式保留，你仍可查看过去的消息。"
+		}
+	},
+	"conversation": {
+		"historyError": "无法加载对话历史。",
+		"retryHistory": "重新加载历史",
+		"empty": {
+			"firstResponseFailed": "第一次回复在保存任何消息之前就失败了。",
+			"firstMessageNotSaved": "此对话的第一条消息未被保存。",
+			"noMessages": "此对话没有已保存的消息。"
+		},
+		"retryOriginal": "重试原始消息",
+		"sources": "来源",
+		"promptSent": "提示词发送时间：{time}",
+		"responseTime": "响应时间：{duration}",
+		"invokedSkill": "调用了 {name} 技能",
+		"sendingQueued": "正在发送排队中的消息",
+		"sideChannel": {
+			"fallback": "外部渠道",
+			"context": "上下文",
+			"messages": "{count, plural, other {# 条消息}}"
+		}
+	},
+	"elicitation": {
+		"sendError": "无法发送回复。",
+		"openLink": "打开链接",
+		"submit": "提交",
+		"decline": "拒绝",
+		"cancelTool": "取消工具"
+	},
+	"sudo": {
+		"notConnectedHint": "此电脑未连接。请在该电脑上打开 Harnesst 应用，然后重试。",
+		"notConnected": "此电脑未连接。",
+		"loadError": "无法加载 sudo 设置。",
+		"sendError": "无法发送回答。",
+		"enterPassword": "输入此电脑当前会话用户的密码，以允许此命令使用 sudo。",
+		"savedPassword": "已保存的会话密码会为此命令响应 sudo。",
+		"checking": "正在检查 sudo 设置…",
+		"passwordLabel": "会话密码",
+		"saveHint": "选择“始终批准”会将此密码加密保存在此电脑上，之后的 sudo 命令将不再询问。你可以在“设置 / Computer”中删除它。",
+		"approve": "批准",
+		"alwaysApprove": "始终批准",
+		"deny": "拒绝"
+	},
+	"share": {
+		"title": "分享对话",
+		"short": "分享",
+		"description": "发布一个只读快照。之后新增的消息不会出现在分享版本中。",
+		"loadError": "无法加载分享状态",
+		"published": "对话已发布",
+		"publishError": "无法发布对话",
+		"linkCopied": "公开链接已复制",
+		"copyError": "无法复制公开链接",
+		"removed": "已取消发布",
+		"menu": {
+			"active": "只读快照已生效。打开它以复制或撤销链接。",
+			"inactive": "发布一个只读快照并发送其私密链接。"
+		},
+		"status": {
+			"checking": "正在检查分享状态",
+			"active": "分享中",
+			"private": "对话为私密"
+		},
+		"hint": {
+			"disabled": "对话中有消息且智能体空闲时可用",
+			"enabled": "通过私密链接发布一个只读快照"
+		},
+		"anyoneCanView": "任何拥有链接的人都可以查看此快照",
+		"viewersCannot": "他们无法发送消息、批准工具，也无法与智能体互动。",
+		"publicLink": "公开对话链接",
+		"linkStaysActive": "在你停止分享之前，链接将一直有效。",
+		"stopSharing": "停止分享",
+		"copyLink": "复制链接",
+		"publishing": "正在发布…",
+		"publish": "发布快照",
+		"confirm": {
+			"title": "停止分享此对话？",
+			"description": "公开链接将立即失效。"
+		}
+	},
+	"subagent": {
+		"elapsed": {
+			"milliseconds": "{ms} 毫秒",
+			"seconds": "{seconds} 秒",
+			"minutes": "{minutes} 分 {seconds} 秒"
+		},
+		"ask": "询问 {name}",
+		"task": "任务",
+		"error": "错误",
+		"progress": "已完成 <count>{completed}/{total}</count>",
+		"synthesizing": "正在汇总结果…"
+	},
+	"tools": {
+		"codeExecution": "代码执行",
+		"webSearch": "网页搜索",
+		"errors": {
+			"allowAllComputer": "无法允许所有 Computer 操作。",
+			"alwaysAllow": "无法始终允许此工具。",
+			"loadOutput": "无法加载工具输出。"
+		},
+		"sections": {
+			"parameters": "参数",
+			"denied": "已拒绝",
+			"yourAnswer": "你的回答",
+			"error": "错误",
+			"result": "结果"
+		},
+		"deniedDetail": "已被用户拒绝，工具未执行。",
+		"approve": "批准",
+		"deny": "拒绝",
+		"customAnswer": "自定义回答",
+		"customAnswerHint": "代替工具作答，以细化请求",
+		"customAnswerPlaceholder": "告诉智能体改做什么，或如何细化此次调用",
+		"sendAnswer": "发送回答",
+		"alwaysAllow": "始终允许",
+		"alwaysAllowHint": "此智能体运行 {tool} 前不再询问",
+		"allowing": "正在允许…",
+		"allowAllComputer": "允许所有 Computer 操作",
+		"approvalSettings": "审批设置",
+		"showBrowser": "显示浏览器",
+		"output": {
+			"loading": "正在加载完整输出（{size}）…",
+			"preview": "显示前 {shown}，共 {total}。",
+			"retry": "重试",
+			"millionChars": "{value} 百万字符",
+			"thousandChars": "{value} 千字符",
+			"chars": "{count, plural, other {# 个字符}}"
+		}
+	}
+}

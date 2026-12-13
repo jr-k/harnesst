@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "Projektet är inte tillgängligt",
+		"description": "Projektet har tagits bort, hör till en annan arbetsyta eller delas inte längre med dig.",
+		"returnToWorkspace": "Tillbaka till arbetsytan"
+	},
+	"error": {
+		"title": "Projektet kunde inte läsas in",
+		"description": "Försök läsa in det igen. Om problemet kvarstår, gå tillbaka till arbetsytan.",
+		"returnToWorkspace": "Tillbaka till arbetsytan"
+	},
+	"panelActions": {
+		"unsavedChanges": "Osparade ändringar",
+		"discard": "Förkasta"
+	},
+	"markdown": {
+		"imageOmitted": "[Bild utelämnad]",
+		"preview": "Förhandsgranska",
+		"edit": "Redigera",
+		"source": "Källa",
+		"emptyEditable": "{label} Dubbelklicka för att redigera."
+	},
+	"folderDialog": {
+		"saveFailed": "Mappen kunde inte sparas.",
+		"moveTitle": "Byt namn på eller flytta mapp",
+		"createTitle": "Ny kontextmapp",
+		"moveDescription": "Dess filer och undermappar följer med. Använd / för att flytta den till en annan mapp.",
+		"createDescription": "Använd / för att nästla mappar, till exempel specs/backend.",
+		"pathLabel": "Mappens sökväg",
+		"moveSubmit": "Flytta mapp",
+		"createSubmit": "Skapa mapp"
+	},
+	"list": {
+		"title": "Projekt",
+		"intro": "Konversationer, utlösare och delad kontext grupperade per projekt. Dra ett projekt för att ändra dess plats i listan och i sidofältet.",
+		"searchPlaceholder": "Sök projekt…",
+		"newProject": "Nytt projekt",
+		"createProject": "Skapa projekt",
+		"editProject": "Redigera projekt",
+		"deleteProject": "Ta bort projekt",
+		"deleteFailed": "Projektet kunde inte tas bort.",
+		"deleteConfirm": {
+			"title": "Vill du ta bort {name}?",
+			"description": "Konversationer och utlösare kopplas från det här projektet. Det går inte att ångra."
+		},
+		"empty": {
+			"title": "Inga projekt än",
+			"description": "Ett projekt samlar relaterade konversationer, utlösare och kontextfiler."
+		},
+		"noMatch": "Inget projekt matchar sökningen.",
+		"counts": "{conversations, plural, one {# konversation} other {# konversationer}}",
+		"countsWithTriggers": "{conversations, plural, one {# konversation} other {# konversationer}} / {triggers, plural, one {# utlösare} other {# utlösare}}",
+		"visibility": {
+			"personal": "Personlig",
+			"teams": "Team",
+			"workspace": "Arbetsyta"
+		},
+		"moreOptions": "Fler alternativ för {name}"
+	},
+	"dnd": {
+		"moveFailed": "Objektet kunde inte flyttas."
+	},
+	"sidePanel": {
+		"loadFailed": "Projektet kunde inte läsas in.",
+		"noFiles": "Projektet har inga kontextfiler än.",
+		"searchPlaceholder": "Sök filer",
+		"searchLabel": "Sök kontextfiler",
+		"noMatch": "Ingen fil matchar sökningen.",
+		"contextTitle": "Kontext",
+		"instructionsTitle": "Instruktioner",
+		"unavailable": "Inte tillgänglig",
+		"loading": "Läser in",
+		"contextMeta": "{name} / {count, plural, one {# fil} other {# filer}}",
+		"discardConfirm": {
+			"title": "Vill du förkasta ändringarna?",
+			"description": "Projektets instruktioner har osparade ändringar.",
+			"confirm": "Förkasta"
+		},
+		"openInProject": "Öppna i projektet"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "Att göra-lista",
+		"table": "Tabell"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} klara",
+		"rowCount": "{count, plural, one {# rad} other {# rader}}",
+		"loadFailed": "Filen kunde inte läsas in.",
+		"contextFile": "Kontextfil",
+		"unavailable": "Inte tillgänglig",
+		"loading": "Läser in",
+		"openInProject": "Öppna i projektet",
+		"empty": "Filen är tom."
+	},
+	"instructions": {
+		"saved": "Systemprompten har sparats.",
+		"conflict": "Projektet har ändrats någon annanstans. Granska den senaste versionen innan du förkastar ditt utkast.",
+		"reloadFailed": "Den senaste versionen av projektet kunde inte läsas in.",
+		"saveFailed": "Systemprompten kunde inte sparas.",
+		"title": "Projektinstruktioner",
+		"description": "Tillämpas på alla konversationer och utlösare i projektet, utöver varje agents egna instruktioner.",
+		"changedElsewhere": "Systemprompten har ändrats någon annanstans. Ditt utkast finns kvar.",
+		"discardAndReload": "Förkasta utkastet och läs in igen",
+		"empty": "Inga instruktioner än.",
+		"placeholder": "Beskriv projektet, dess mål, begränsningar och arbetssätt.",
+		"stats": "Markdown / {count, plural, one {# tecken} other {# tecken}} /",
+		"saveHint": "Tryck på <key>⌘</key> <key>S</key> för att spara",
+		"readOnly": "Du har läsbehörighet till det här projektet."
+	},
+	"tabs": {
+		"explorer": "Utforskare",
+		"instructions": "Instruktioner",
+		"context": "Kontext",
+		"unsavedChanges": "Osparade ändringar"
+	},
+	"dateEditor": {
+		"pickLabel": "Välj ett datum för {label}",
+		"typeLabel": "Skriv ett datum för {label}",
+		"placeholder": "ÅÅÅÅ-MM-DD eller DD/MM/ÅÅÅÅ",
+		"invalid": "Det här är inget datum.",
+		"previousMonth": "Föregående månad",
+		"nextMonth": "Nästa månad",
+		"today": "I dag"
+	},
+	"columnTypes": {
+		"text": "Text",
+		"number": "Tal",
+		"percent": "Procent",
+		"date": "Datum",
+		"checkbox": "Kryssruta",
+		"url": "Länk",
+		"relation": "Relation",
+		"markdownRef": "Markdown-referens",
+		"todoListRef": "Referens till att göra-lista",
+		"todoItemRef": "Referens till att göra-punkt"
+	},
+	"tableErrors": {
+		"cellTooLong": "En tabellcell får innehålla högst {max, number} tecken",
+		"tooManyLinks": "En referenscell får länka till högst {max, number} objekt",
+		"invalidValue": "”{value}” är inte giltigt i kolumnen ”{column}” ({type})",
+		"onlyRelationLinks": "Endast en relationskolumn kan länka till en tabell, inte ”{column}”",
+		"relationNeedsTarget": "Relationskolumnen ”{column}” behöver tabellen den länkar till",
+		"columnNameRequired": "En kolumn måste ha ett namn",
+		"columnNameTooLong": "Ett kolumnnamn får innehålla högst {max, number} tecken",
+		"columnNameTaken": "Det finns redan en kolumn som heter ”{name}”",
+		"columnNotFound": "Kolumnen ”{column}” hittades inte",
+		"rowNotFound": "Raden ”{row}” hittades inte",
+		"tooManyColumns": "En tabell får innehålla högst {max, number} kolumner",
+		"columnIdTaken": "Kolumn-id:t {id} används redan",
+		"cannotRetarget": "Kolumnen ”{column}” kan inte länka till den tabellen: ”{value}” passar inte",
+		"cannotConvert": "Kolumnen ”{column}” kan inte ändras till typen {type}: ”{value}” passar inte",
+		"tooManyRows": "En tabell får innehålla högst {max, number} rader"
+	},
+	"table": {
+		"editCell": "Redigera {column}",
+		"openLinkHint": "{url} (Cmd eller Ctrl + klick för att öppna)",
+		"missingTable": "en saknad tabell",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, one {Vill du ta bort den här raden?} other {Vill du ta bort # rader?}}",
+			"description": "Deras celler tas bort från tabellen."
+		},
+		"deleteRows": "{count, plural, one {Ta bort rad} other {Ta bort # rader}}",
+		"deleteColumnConfirm": {
+			"title": "Vill du ta bort kolumnen {column}?",
+			"description": "{count, plural, one {Dess # ifyllda cell tas bort.} other {Dess # ifyllda celler tas bort.}}"
+		},
+		"deleteColumn": "Ta bort kolumn",
+		"sortAscending": "Sortera stigande",
+		"sortDescending": "Sortera fallande",
+		"clearSort": "Rensa sortering",
+		"editFilter": "Redigera filter",
+		"filter": "Filtrera",
+		"clearFilter": "Rensa filter",
+		"insertColumnLeft": "Infoga kolumn till vänster",
+		"insertColumnRight": "Infoga kolumn till höger",
+		"moveLeft": "Flytta åt vänster",
+		"moveRight": "Flytta åt höger",
+		"type": "Typ",
+		"relationToTable": "Relation till en tabell",
+		"thisTable": "{path} (den här tabellen)",
+		"noTables": "Ingen tabell i projektet än",
+		"deleteAboveConfirm": "{count, plural, one {Vill du ta bort raden ovanför?} other {Vill du ta bort de # raderna ovanför?}}",
+		"deleteBelowConfirm": "{count, plural, one {Vill du ta bort raden nedanför?} other {Vill du ta bort de # raderna nedanför?}}",
+		"insertRowAbove": "Infoga rad ovanför",
+		"insertRowBelow": "Infoga rad nedanför",
+		"moveUp": "Flytta upp",
+		"moveDown": "Flytta ned",
+		"deleteRowsAbove": "{count, plural, one {Ta bort raden ovanför} other {Ta bort # rader ovanför}}",
+		"deleteRowsBelow": "{count, plural, one {Ta bort raden nedanför} other {Ta bort # rader nedanför}}",
+		"empty": {
+			"title": "Inga kolumner än",
+			"description": "Lägg till en kolumn, klistra in celler från ett kalkylark eller låt agenten fylla tabellen med projektverktygen."
+		},
+		"addColumn": "Lägg till kolumn",
+		"gridLabel": "Tabell",
+		"uncheckAllRows": "Avmarkera alla rader",
+		"checkAllRows": "Markera alla rader",
+		"columnName": "Kolumnnamn",
+		"columnTitle": "{column} ({type})",
+		"relationColumnTitle": "{column} (relation till {target})",
+		"relationColumnNoTarget": "{column} (relation: välj tabell i kolumnmenyn)",
+		"filtered": "Filtrerad",
+		"sortedAscendingLabel": "Sorterad stigande efter {column}, sortera fallande",
+		"sortedDescendingLabel": "Sorterad fallande efter {column}, rensa sortering",
+		"sortedAscendingHint": "Sorterad stigande. Klicka för att sortera fallande",
+		"sortedDescendingHint": "Sorterad fallande. Klicka för att rensa",
+		"columnActions": "Åtgärder för kolumnen {column}",
+		"clearFilters": "Rensa filter",
+		"filterColumn": "Filtrera {column}",
+		"checked": "Markerad",
+		"unchecked": "Avmarkerad",
+		"checkRow": "Markera rad {row}",
+		"selectRow": "Välj rad {row}",
+		"rowActions": "Åtgärder för rad {row}",
+		"newRow": "Ny rad",
+		"noRows": "Inga rader än.",
+		"noMatch": "Ingen rad matchar filtren.",
+		"checkedRows": "Markerade rader",
+		"rowsChecked": "{count, plural, one {# rad markerad} other {# rader markerade}}",
+		"uncheck": "Avmarkera"
+	},
+	"relations": {
+		"searchMarkdown": "Sök Markdown-filer",
+		"searchTodoLists": "Sök att göra-listor",
+		"searchTodoItems": "Sök att göra-punkter",
+		"searchAll": "Sök filer, att göra-punkter och rader",
+		"searchRowsOf": "Sök rader i {table}",
+		"searchRows": "Sök rader",
+		"loading": "Läser in",
+		"missing": "Objektet finns inte längre",
+		"remove": "Ta bort {label}",
+		"removeLink": "Ta bort länk",
+		"linkTo": "Länka till {column}",
+		"searchFailed": "Sökningen misslyckades.",
+		"searching": "Söker",
+		"noMatch": "Inget matchar."
+	},
+	"todos": {
+		"comment": "Kommentar",
+		"commentPlaceholder": "Lägg till en kommentar (Enter för att spara, Esc för att hoppa över)",
+		"reorderHint": "Dra för att ändra ordning. Använd uppåt- eller nedåtpil från handtaget.",
+		"reorder": "Ändra ordning på {text}",
+		"complete": "Slutför {text}",
+		"reopenItem": "Öppna {text} igen",
+		"todoText": "Text för att göra-punkt",
+		"edit": "Redigera",
+		"abandoned": "Övergiven",
+		"editComment": "Redigera kommentar",
+		"commentOn": "Kommentera {text}",
+		"addComment": "Lägg till en kommentar",
+		"abandonItem": "Överge {text}",
+		"reopen": "Öppna igen",
+		"abandonHint": "Överge: noterad, men kommer inte att göras",
+		"deleteItem": "Ta bort {text}",
+		"abandonedAt": "Övergiven {date}",
+		"doneAt": "Klar {date}",
+		"progress": "{done}/{total} klara",
+		"progressWithAbandoned": "{done}/{total} klara / {abandoned} övergivna",
+		"newTodo": "Ny att göra-punkt",
+		"newTodoPlaceholder": "Lägg till en punkt och tryck på Enter",
+		"addTodo": "Lägg till punkt",
+		"nothingLeft": "Inget kvar att göra.",
+		"closedSection": "Klara och övergivna",
+		"empty": {
+			"title": "Inga att göra-punkter än",
+			"description": "Lägg till punkter här eller låt agenten fylla listan med projektverktygen."
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "Fler alternativ för {name}",
+			"newFile": "Ny fil",
+			"newTodoList": "Ny att göra-lista",
+			"newTable": "Ny tabell",
+			"newSubfolder": "Ny undermapp",
+			"renameOrMove": "Byt namn eller flytta",
+			"changeColor": "Ändra färg",
+			"deleteFolder": "Ta bort mapp",
+			"label": "Kontextfiler"
+		},
+		"kindFilters": {
+			"all": "Alla filer",
+			"markdown": "Markdown-filer",
+			"todo": "Att göra-listor",
+			"table": "Tabeller"
+		},
+		"loadFailed": "Kontextfilen kunde inte läsas in.",
+		"discardConfirm": {
+			"title": "Vill du förkasta ändringarna i kontextfilen?",
+			"description": "Dina osparade ändringar i kontextfilen går förlorade.",
+			"confirm": "Förkasta ändringar",
+			"cancel": "Fortsätt redigera"
+		},
+		"saved": "Kontextfilen har sparats.",
+		"created": "Kontextfilen har skapats.",
+		"saveConflict": "Filen har ändrats någon annanstans. Ditt utkast finns kvar tills du väljer vad du vill göra.",
+		"reloadFailed": "Den senaste versionen av kontextfilen kunde inte läsas in.",
+		"saveFailed": "Kontextfilen kunde inte sparas.",
+		"deleteFileConfirm": {
+			"title": "Vill du ta bort {path}?",
+			"description": "Kontextfilen tas bort permanent."
+		},
+		"deleteFile": "Ta bort fil",
+		"deleted": "Kontextfilen har tagits bort.",
+		"deleteConflict": "Filen har ändrats någon annanstans. Granska den senaste versionen innan du tar bort den.",
+		"deleteFailed": "Kontextfilen kunde inte tas bort.",
+		"todoErrors": {
+			"add": "Punkten kunde inte läggas till.",
+			"update": "Punkten kunde inte uppdateras.",
+			"comment": "Kommentaren kunde inte sparas.",
+			"move": "Punkten kunde inte flyttas.",
+			"delete": "Punkten kunde inte tas bort."
+		},
+		"tableUpdateFailed": "Tabellen kunde inte uppdateras.",
+		"deleteFolderConfirm": {
+			"title": "Vill du ta bort {name}?",
+			"filesAndFolders": "Detta tar permanent bort {files, plural, one {# fil} other {# filer}} och {folders, plural, one {# undermapp} other {# undermappar}} i mappen. Det går inte att ångra.",
+			"files": "Detta tar permanent bort {files, plural, one {# fil} other {# filer}} i mappen. Det går inte att ångra.",
+			"folders": "Detta tar permanent bort {folders, plural, one {# undermapp} other {# undermappar}} i mappen. Det går inte att ångra.",
+			"empty": "Den här tomma mappen tas bort."
+		},
+		"folderDeleted": "{name} har tagits bort.",
+		"folderDeleteFailed": "Mappen kunde inte tas bort.",
+		"saveBeforeMove": "Spara eller förkasta dina ändringar innan du flyttar filen.",
+		"fileMoveFailed": "Filen kunde inte flyttas.",
+		"folderMoveFailed": "Mappen kunde inte flyttas.",
+		"refreshFailed": "Projektets kontext kunde inte uppdateras.",
+		"collapseAllFolders": "Fäll ihop alla mappar",
+		"expandAllFolders": "Fäll ut alla mappar",
+		"collapseAll": "Fäll ihop alla",
+		"expandAll": "Fäll ut alla",
+		"refresh": "Uppdatera kontext",
+		"newItem": "Nytt kontextobjekt",
+		"newFolder": "Ny mapp",
+		"files": "Filer",
+		"searchPlaceholder": "Sök filer",
+		"searchLabel": "Sök kontextfiler",
+		"clearSearch": "Rensa sökning",
+		"filterByType": "Filtrera efter typ: {kind}",
+		"showing": "{kind, select, markdown {Visar Markdown-filer} todo {Visar att göra-listor} table {Visar tabeller} other {Visar alla filer}}",
+		"show": "Visa",
+		"noFiles": "Inga kontextfiler",
+		"noMatch": "Inga matchande filer",
+		"clearFilters": "Rensa filter",
+		"folderColorFailed": "Mappens färg kunde inte sparas.",
+		"rowCount": "{count, plural, one {# rad} other {# rader}}",
+		"columnCount": "{count, plural, one {# kolumn} other {# kolumner}}",
+		"revision": "revision {revision}",
+		"resize": "Ändra storlek på kontextfiler",
+		"remoteChanged": "Filen har ändrats någon annanstans. Ditt utkast finns kvar.",
+		"remoteDeleted": "Filen har tagits bort någon annanstans. Ditt utkast finns kvar.",
+		"discardAndReload": "Förkasta utkastet och läs in igen",
+		"discardDraft": "Förkasta utkast",
+		"keepAsNew": "Behåll som ny fil",
+		"pathLabel": "Kontextfilens sökväg",
+		"pathPlaceholder": "mapp/kontext.md",
+		"emptyFile": "Filen är tom.",
+		"contentLabel": "Kontextfilens innehåll",
+		"contentPlaceholder": "# Projektkontext",
+		"emptyTitle": "Ingen kontext än",
+		"selectTitle": "Välj en kontextfil",
+		"emptyDescription": "Markdown-filer, att göra-listor och tabeller ger agenten bestående kunskap om projektet.",
+		"drawerDescription": "Markdown-filer, att göra-listor och tabeller som delas med agenten.",
+		"contextFile": "Kontextfil"
+	},
+	"detail": {
+		"untitledConversation": "Namnlös konversation",
+		"identity": {
+			"nameSaveFailed": "Projektets namn kunde inte sparas.",
+			"iconSaveFailed": "Projektets ikon kunde inte sparas.",
+			"changeEmoji": "Ändra projektets emoji",
+			"useFolderIcon": "Använd mappikon",
+			"name": "Projektnamn",
+			"saving": "Sparar projektets identitet"
+		},
+		"description": {
+			"saveFailed": "Projektets beskrivning kunde inte sparas.",
+			"fallback": "Mappar, konversationer och utlösare på projektets översta nivå",
+			"label": "Projektbeskrivning",
+			"placeholder": "Lägg till en projektbeskrivning",
+			"saving": "Sparar projektets beskrivning"
+		},
+		"view": {
+			"directory": "Katalogvy",
+			"split": "Delad trädvy"
+		},
+		"moreOptions": "Fler alternativ för {name}",
+		"menu": {
+			"newFolder": "Ny mapp",
+			"renameOrMove": "Byt namn eller flytta",
+			"changeColor": "Ändra färg",
+			"emptyFolder": "Töm mapp",
+			"deleteFolder": "Ta bort mapp",
+			"markRead": "Markera som läst",
+			"markUnread": "Markera som oläst",
+			"markComplete": "Markera som slutförd",
+			"reopen": "Öppna igen",
+			"moveConversation": "Flytta eller koppla från konversation",
+			"rename": "Byt namn",
+			"deleteConversation": "Ta bort konversation",
+			"moveTrigger": "Flytta eller koppla från utlösare"
+		},
+		"select": "Välj {title}",
+		"triggerActive": "Aktiv",
+		"triggerPaused": "Pausad",
+		"collapse": "Fäll ihop {name}",
+		"expand": "Fäll ut {name}",
+		"treeLabel": "Projektets innehåll",
+		"noAgent": "Skapa eller begär åtkomst till en agent först.",
+		"deleteFolderConfirm": {
+			"title": "Vill du ta bort {name}?",
+			"description": "Mappens konversationer, utlösare och undermappar flyttas upp en nivå."
+		},
+		"folderDeleteFailed": "Mappen kunde inte tas bort.",
+		"counts": {
+			"conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+			"triggers": "{count, plural, one {# utlösare} other {# utlösare}}",
+			"folders": "{count, plural, one {# mapp} other {# mappar}}"
+		},
+		"alreadyEmpty": "{name} är redan tom.",
+		"emptyFolderConfirm": {
+			"title": "Vill du tömma {name}?",
+			"description": "Detta tar permanent bort {summary} i mappen, inklusive allt i undermapparna. Själva mappen finns kvar. Det går inte att ångra."
+		},
+		"folderEmptied": "{name} har tömts.",
+		"folderEmptyFailed": "Mappen kunde inte tömmas.",
+		"deleteProjectConfirm": {
+			"title": "Vill du ta bort {name}?",
+			"description": "Konversationer och utlösare kopplas från det här projektet. Det går inte att ångra."
+		},
+		"deleteProject": "Ta bort projekt",
+		"projectDeleteFailed": "Projektet kunde inte tas bort.",
+		"conversationUpdateFailed": "Konversationen kunde inte uppdateras.",
+		"unknownAgent": "Okänd agent",
+		"completed": "Slutförd",
+		"folderColorFailed": "Mappens färg kunde inte sparas.",
+		"bulkOptions": "Massåtgärder",
+		"bulkOptionsLabel": "{count, plural, one {Massåtgärder för # vald konversation} other {Massåtgärder för # valda konversationer}}",
+		"empty": {
+			"searchTitle": "Inga projektresurser hittades",
+			"folderTitle": "Mappen är tom",
+			"projectTitle": "Inget i projektet än",
+			"searchDescription": "Prova ett annat namn på en mapp, konversation eller utlösare.",
+			"description": "Starta en konversation eller skapa en mapp för att organisera arbetet i projektet."
+		},
+		"newConversation": "Ny konversation",
+		"sections": {
+			"folders": "Mappar",
+			"conversations": "Konversationer",
+			"triggers": "Utlösare"
+		},
+		"accessLost": {
+			"title": "Åtkomsten till projektet har ändrats",
+			"description": "Projektet har tagits bort eller är inte längre tillgängligt i den aktuella arbetsytan.",
+			"returnToWorkspace": "Tillbaka till arbetsytan"
+		},
+		"breadcrumb": {
+			"workspace": "arbetsyta",
+			"projects": "projekt"
+		},
+		"readOnly": "Du kan visa projektet men inte ändra det.",
+		"newShort": "Ny",
+		"tree": {
+			"title": "Projektträd",
+			"description": "Bläddra bland projektets mappar och konversationer.",
+			"open": "Öppna projektträdet"
+		},
+		"backTo": "Tillbaka till {name}",
+		"searchResults": "Sökresultat",
+		"allContent": "Allt innehåll",
+		"resultsFor": "{count, plural, one {# resultat} other {# resultat}} för ”{query}”",
+		"inPath": "I {path}",
+		"searchPlaceholder": "Sök i projektet",
+		"searchLabel": "Sök mappar, konversationer och utlösare",
+		"deleteConversationsConfirm": {
+			"one": "Vill du ta bort den här konversationen?",
+			"selected": "Vill du ta bort de valda konversationerna?",
+			"description": "Meddelanden och körningshistorik tas bort permanent. Det går inte att ångra."
+		},
+		"deleteFailed": "Borttagningen misslyckades."
+	}
+}

@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "Lisää aliagentti",
+		"add": "Lisää {name}",
+		"hasOwnSubagents": "Sillä on omia aliagentteja",
+		"searchPlaceholder": "Hae agentteja…",
+		"empty": "Aliagenteiksi lisättäviä agentteja ei ole saatavilla."
+	},
+	"addTool": {
+		"add": "Lisää {name}",
+		"sandboxes": "Hiekkalaatikot",
+		"mcpServers": "MCP-palvelimet",
+		"loadError": "Työtilan MCP-palvelimia ei voitu ladata.",
+		"loadErrorRetry": "{error} Sulje ja avaa tämä ikkuna uudelleen yrittääksesi uudelleen.",
+		"noServers": "MCP-palvelimia ei löytynyt. Aloita lisäämällä MCP-palvelin työtilaasi.",
+		"addMcpServer": "Lisää MCP-palvelin",
+		"allEnabled": "Kaikki työtilan palvelimet ovat jo käytössä tällä agentilla.",
+		"addSandbox": "Lisää hiekkalaatikko",
+		"addTool": "Lisää työkalu",
+		"descriptions": {
+			"mcp": "Yhdistä työkaluja työtilan MCP-palvelimesta.",
+			"sandbox": "Anna tälle agentille eristetty koodinsuoritusympäristö.",
+			"all": "Laajenna agenttisi kykyjä."
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "Arkistoitu",
+		"intro": "Palauta tämä agentti, jotta se on taas käytettävissä, tai poista se pysyvästi yhdessä koko keskusteluhistoriansa kanssa.",
+		"deleteWarning": "Tämä poistaa pysyvästi agentin, sen työkaluyhteydet ja jokaisen sitä käyttäneen keskustelun. Tätä ei voi kumota.",
+		"deletePermanently": "Poista pysyvästi",
+		"restore": "Palauta",
+		"restoring": "Palautetaan…",
+		"restoreError": "Agentin palauttaminen epäonnistui. Yritä uudelleen.",
+		"deleteError": "Agentin poistaminen epäonnistui. Yritä uudelleen."
+	},
+	"card": {
+		"select": "Valitse {name}",
+		"defaultAgent": "Oletusagentti",
+		"byOwner": "tekijä {name}",
+		"noAccess": "Ei pääsyä",
+		"options": "Agentin vaihtoehdot",
+		"duplicate": "Monista",
+		"noDescription": "Kuvausta ei ole annettu.",
+		"noAccessMessage": "Sinulla ei ole oikeutta tarkastella tätä agenttia. Pyydä agentin omistajaa tai työtilan järjestelmänvalvojaa myöntämään sinulle pääsy."
+	},
+	"channelDialog": {
+		"backAria": "Takaisin määrityksiin",
+		"required": "Pakollinen",
+		"tokenConfigured": "Tunnus määritetty",
+		"keepCurrent": "Jätä tyhjäksi säilyttääksesi nykyisen",
+		"discoveryOverride": "Miten MCP-työkalut tavoittavat mallin tässä yhteydessä; ohittaa agentin oman asetuksen.",
+		"discovery": "Miten MCP-työkalut tavoittavat mallin tässä yhteydessä.",
+		"acceptDescription": "Agentin oikeudet tarkistetaan jokaisen viestin kohdalla.",
+		"callouts": {
+			"title": "Näytä työkaluilmoitukset",
+			"description": "Näytä työkalujen nimet agentin työskennellessä. Poista käytöstä näyttääksesi vain tekstivastauksen."
+		},
+		"harnesstLink": {
+			"title": "Näytä Harnesst-linkki",
+			"description": "Lisää onnistuneisiin vastauksiin ”Näytä Harnesstissa”."
+		},
+		"workspaceDisabled": "{provider} on poistettu käytöstä tässä työtilassa. Järjestelmänvalvojan on otettava se käyttöön kohdassa Asetukset / Integraatiot / Viestintä.",
+		"disconnect": "Katkaise yhteys",
+		"saveConnection": "Tallenna yhteys"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "Ennakoiva",
+			"lazy": "Laiska",
+			"precision": "Tarkka",
+			"allCapabilities": "Ota kaikki ominaisuudet käyttöön"
+		},
+		"descriptions": {
+			"eager": "Lataa kaikki MCP-skeemat",
+			"lazy": "Valitse palvelimet kehotekohtaisesti",
+			"precision": "Hae työkaluja mukautuvasti",
+			"allCapabilities": "Pakota kaikki määritetyt resurssit",
+			"forceAll": "Pakota kaikki"
+		}
+	},
+	"common": {
+		"collapse": "Kutista",
+		"expand": "Laajenna",
+		"thisTrigger": "Tämä laukaisin",
+		"newConversations": "Uudet keskustelut",
+		"lazyEnablesIt": "Laiska tila ottaa sen käyttöön jokaisessa keskustelussa",
+		"allowForTrigger": "Salli {name} tälle laukaisimelle",
+		"enableByDefaultAria": "Ota {name} oletuksena käyttöön uusissa keskusteluissa"
+	},
+	"duplicate": {
+		"copyName": "{name} (kopio)",
+		"success": "Monistettu nimellä ”{name}”.",
+		"imageNotCopied": "Monistettu nimellä ”{name}”, mutta sen kuvaa ei voitu kopioida.",
+		"error": "Agenttia ei voitu monistaa."
+	},
+	"editor": {
+		"breadcrumb": "agentit",
+		"unsaved": "Tallentamaton",
+		"testInChat": "Testaa keskustelussa",
+		"testInChatTitle": "Avaa varsinaisen keskustelun viimeksi tallennetuilla määrityksillä",
+		"discardButton": "Hylkää",
+		"createAgent": "Luo agentti",
+		"tabs": {
+			"instructions": "Ohjeet",
+			"versions": "Versiot",
+			"versionsAlert": "Ohjeet poikkeavat Langfusen tuotantoversiosta",
+			"options": "Vaihtoehdot",
+			"permissions": "Oikeudet",
+			"more": "Lisää"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP-palvelimet",
+			"skills": "Taidot",
+			"subagents": "Aliagentit",
+			"slack": "Sivukanavat",
+			"sandbox": "Hiekkalaatikko"
+		},
+		"capabilitySearch": {
+			"mcp": "Hae MCP-palvelimia ja työkaluja",
+			"skills": "Hae taitoja",
+			"subagents": "Hae aliagentteja",
+			"slack": "Hae sivukanavia",
+			"sandbox": "Hae hiekkalaatikoita"
+		},
+		"toasts": {
+			"promoteFailed": "Tallennettu, mutta Langfuse-version ylentäminen epäonnistui.",
+			"imageUploadFailed": "Agentti luotiin, mutta sen kuvaa ei voitu lähettää.",
+			"defaultCleared": "{name} ei ole enää oletusagentti.",
+			"defaultSet": "{name} on nyt oletusagentti."
+		},
+		"errors": {
+			"save": "Agentin tallentaminen epäonnistui.",
+			"archive": "Agentin arkistointi epäonnistui.",
+			"defaultAgent": "Oletusagenttia ei voitu päivittää."
+		},
+		"discard": {
+			"title": "Hylätäänkö tallentamattomat muutokset?",
+			"description": "Muutoksesi menetetään, eikä niitä voi palauttaa.",
+			"confirm": "Hylkää muutokset",
+			"subagentDescription": "Aliagentin avaaminen poistuu tältä sivulta ja hylkää muutoksesi.",
+			"leave": "Hylkää ja poistu"
+		},
+		"archive": {
+			"title": "Arkistoidaanko tämä agentti?",
+			"description": "Agentti ei ole enää käytettävissä uusissa keskusteluissa. Voit palauttaa sen myöhemmin arkistoitujen agenttien näkymästä.",
+			"confirm": "Arkistoi agentti"
+		},
+		"duplicate": {
+			"title": "Monistetaanko tallennettu agentti?",
+			"description": "Tallentamattomat muutoksesi eivät kuulu tallennettuihin määrityksiin. Monistaminen poistuu tästä luonnoksesta ja kopioi viimeksi tallennetun version.",
+			"confirm": "Monista tallennettu versio"
+		},
+		"default": {
+			"removeTitle": "Poista työtilan oletuksena",
+			"setTitle": "Aseta työtilan oletukseksi",
+			"setting": "Asetetaan…",
+			"remove": "Poista oletus",
+			"set": "Aseta oletukseksi"
+		},
+		"menu": {
+			"threadHistory": "Näytä keskusteluhistoria",
+			"duplicate": "Monista"
+		},
+		"identity": {
+			"change": "Muuta agentin identiteettiä",
+			"changeTitle": "Muuta identiteettiä"
+		},
+		"fields": {
+			"namePlaceholder": "Agentin nimi",
+			"optional": "(Valinnainen)",
+			"descriptionPlaceholder": "Kuvaile, mitä tämä agentti tekee"
+		},
+		"instructions": {
+			"empty": "Ei ohjeita",
+			"placeholder": "Kirjoita ohjeet agentillesi…",
+			"langfuseHint": "Nämä ohjeet poikkeavat Langfusen tuotantoversiosta. Katso välilehti <link>Versiot</link>."
+		},
+		"options": {
+			"conversationDefaults": "Keskustelujen oletukset",
+			"conversationDefaultsDescription": "Sovelletaan automaattisesti, kun keskustelu aloitetaan tämän agentin kanssa.",
+			"defaultModel": "Oletusmalli",
+			"defaultModelReadDescription": "Käytetään uusissa keskusteluissa.",
+			"defaultModelDescription": "Esivalittu, kun keskustelu aloitetaan tämän agentin kanssa.",
+			"reasoningEffort": "Päättelyn panostus",
+			"reasoningEffortReadDescription": "Määrittää, kuinka syvällisesti malli päättelee.",
+			"reasoningEffortDescription": "Sovelletaan agentin oletusmallin kanssa.",
+			"effortDefault": "Oletus ({effort})",
+			"effortAuto": "Automaattinen",
+			"workspaceDefault": "Työtilan oletus",
+			"useWorkspaceDefault": "Käytä työtilan oletusta",
+			"webSearch": "Verkkohaku",
+			"webSearchReadDescription": "Valitun mallipalveluntarjoajan oma haku.",
+			"webSearchDescription": "Käyttää valitun mallipalveluntarjoajan omaa hakua, kun se on saatavilla. MCP-palvelinta ei tarvita.",
+			"webSearchAria": "Ota oma verkkohaku käyttöön",
+			"codeMode": "Kooditila",
+			"codeModeReadDescription": "MCP-työkaluja voi kutsua hiekkalaatikon skripteistä.",
+			"codeModeDescription": "Antaa agentin kutsua MCP-työkalujaan hiekkalaatikkonsa skripteistä, jotta se voi ketjuttaa kutsuja ja käsitellä suuria tuloksia. Hyväksyntää vaativat työkalut pysyvät suorina kutsuina.",
+			"codeModeAria": "Ota kooditila käyttöön",
+			"codeModeNeedsSandboxAria": "Kooditila vaatii hiekkalaatikon",
+			"needsSandbox": "Vaatii hiekkalaatikon",
+			"needsSandboxDescription": "Kooditila suorittaa MCP-työkalusi skripteistä, ja skriptit tarvitsevat paikan, jossa ne suoritetaan. Lisää hiekkalaatikko Hiekkalaatikko-välilehdellä ottaaksesi sen käyttöön.",
+			"browser": "Selain",
+			"browserReadDescription": "Selain keskustelun vieressä työpöytäsovelluksessa.",
+			"browserDescription": "Avaa selaimen keskustelun viereen työpöytäsovelluksessa selaamista, lomakkeiden täyttämistä ja vaiheittaista opastusta varten. Vain kun työpöytäsovellus on auki.",
+			"browserAria": "Ota selain käyttöön"
+		},
+		"toolDiscovery": {
+			"title": "Tekoälyn työkalujen haku",
+			"readDescription": "Lataa olennaiset työkaluskeemat tarvittaessa.",
+			"description": "Etsii olennaiset MCP-työkalut ennen niiden täydellisten skeemojen lataamista. Kaikki käytössä olevat työkalut pysyvät löydettävissä.",
+			"modes": {
+				"disabled": "Ennakoiva",
+				"lazy": "Laiska",
+				"local": "Tarkka"
+			},
+			"descriptions": {
+				"disabled": "lataa kaikki MCP-skeemat",
+				"lazy": "valitse palvelimet kehotekohtaisesti",
+				"local": "hae työkaluja mukautuvasti"
+			}
+		}
+	},
+	"identity": {
+		"change": "Muuta agentin identiteettiä",
+		"type": "Identiteetin tyyppi",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "Emoji",
+			"image": "Kuva"
+		},
+		"customFurColor": "Mukautettu turkin väri",
+		"shape": "Muoto {shape}",
+		"customAgentColor": "Mukautettu agentin väri",
+		"image": "Agentin kuva"
+	},
+	"langfuse": {
+		"loadingVersions": "Ladataan versioita…",
+		"publishedNotice": "Julkaistu v{version} tunnisteella {label}. Tässä näkyvä tuotantoversio on ennallaan.",
+		"adminsOnly": "Vain työtilan järjestelmänvalvojat voivat julkaista Langfuseen.",
+		"noVersions": "Ei vielä Langfuse-versioita. Tallenna agentti ja julkaise sen ohjeet tältä välilehdeltä.",
+		"version": "Langfuse-versio",
+		"selectVersion": "Valitse versio",
+		"noCommitMessage": "Ei commit-viestiä",
+		"pickedNoticeAdmin": "Kun tallennat, <strong>v{version}</strong> tulee tuotantoversioksi Langfusessa.",
+		"pickedNoticeMember": "Kun tallennat, <strong>v{version}</strong> tulee tämän agentin ohjeiksi. Langfusen tuotantoversio pysyy ennallaan.",
+		"replace": {
+			"title": "Korvataanko tallentamattomat muutoksesi?",
+			"description": "Version v{version} lataaminen korvaa nykyiset ohjeet. Tallentamattomat muutoksesi menetetään.",
+			"confirm": "Korvaa"
+		},
+		"manageTitle": "Hallitse agentin ohjeita Langfusella",
+		"manageDescription": "Julkaise tallennetut ohjeet tuotantokehotteena. Langfuse säilyttää versiohistorian ulkoisia käyttäjiä varten.",
+		"firstVersionPlaceholder": "Julkaise agentin {name} ensimmäinen versio",
+		"diverged": "Langfusen tuotantokehote ja agentin ohjeet ovat eriytyneet.",
+		"commitMessagePlaceholder": "Commit-viesti (valinnainen)"
+	},
+	"langfusePublish": {
+		"title": "Julkaise Langfuseen",
+		"description": "Tarkista tunniste ja julkinen konfiguraatio ennen kuin julkaiset tallennetut ohjeet uutena kehoteversiona.",
+		"commitMessage": "Commit-viesti",
+		"label": "Tunniste",
+		"publicConfig": "Julkinen konfiguraatio",
+		"publicConfigWarning": "Tämä konfiguraatio näkyy jokaiselle käyttäjälle, jolla on pääsy Langfuse-projektiin. Älä sisällytä tunnuksia, tokeneita tai salaisuuksia. Tunnuksia, kyselyparametreja tai fragmentteja sisältävät URL-osoitteet hylätään.",
+		"publish": "Julkaise",
+		"publishing": "Julkaistaan…",
+		"reachError": "Langfuseen ei saatu yhteyttä",
+		"publishError": "Langfuseen julkaiseminen epäonnistui"
+	},
+	"list": {
+		"deletePermanently": "Poista pysyvästi",
+		"archive": "Arkistoi",
+		"archiving": "Arkistoidaan…",
+		"actionFailed": "Toiminto epäonnistui.",
+		"bulkDelete": {
+			"title": "Poistetaanko valitut agentit pysyvästi?",
+			"description": "Tämä poistaa pysyvästi agentit, niiden työkaluyhteydet ja jokaisen niitä käyttäneen keskustelun."
+		},
+		"bulkArchive": {
+			"title": "Arkistoidaanko valitut agentit?",
+			"description": "Arkistoidut agentit eivät ole enää käytettävissä keskusteluissa ja automaatioissa, mutta ne voidaan palauttaa myöhemmin."
+		},
+		"empty": {
+			"archived": {
+				"title": "Ei arkistoituja agentteja",
+				"subtitle": "Arkistoimasi agentit näkyvät täällä, ja ne voidaan palauttaa tai poistaa pysyvästi."
+			},
+			"none": {
+				"title": "Luo ensimmäinen agenttisi",
+				"subtitle": "Agentit auttavat tiimiäsi automatisoimaan tehtäviä ja käyttämään datatyökalujasi.",
+				"action": "Luo agentti"
+			},
+			"search": {
+				"title": "Agentteja ei löytynyt",
+				"subtitle": "Yritä muokata hakuasi löytääksesi etsimäsi.",
+				"action": "Tyhjennä haku"
+			},
+			"filter": {
+				"title": "Mikään agentti ei vastaa tätä suodatinta",
+				"subtitle": "Valitse toinen näkyvyyssuodatin."
+			}
+		},
+		"defaultGroup": "Oletus"
+	},
+	"mcpServer": {
+		"allTools": "Kaikki työkalut",
+		"allToolsDescription": "Sovella yhtä hyväksyntäkäytäntöä kaikkiin työkaluihin",
+		"moreTools": "{count, plural, one {# työkalu lisää. Lataa vierittämällä} other {# työkalua lisää. Lataa vierittämällä}}",
+		"allowDuringRuns": "Salli tämä MCP-palvelin automaattisissa suorituksissa",
+		"settingsAria": "Palvelimen {name} asetukset",
+		"requestFailed": {
+			"title": "Työkaluja ei voitu ladata",
+			"detail": "Harnesst ei voinut suorittaa työkalupyyntöä loppuun.",
+			"action": "Tarkista palvelimen tila ja yritä uudelleen."
+		},
+		"status": {
+			"unavailable": "Ei saatavilla",
+			"connected": "Yhdistetty",
+			"notConnected": "Ei yhdistetty"
+		},
+		"checkAgain": "Tarkista uudelleen",
+		"connect": {
+			"title": "Yhdistä tilisi",
+			"apiKey": "Tämä palvelin tarvitsee oman API-avaimesi.",
+			"headers": "Tämä palvelin tarvitsee omat HTTP-otsakkeiden arvosi.",
+			"auth": "Tämä palvelin vaatii tunnistautumisen.",
+			"button": "Yhdistä"
+		},
+		"loadingTools": "Ladataan työkaluja…",
+		"unavailable": {
+			"title": "Palvelin tilapäisesti poissa käytöstä",
+			"description": "Agentti voi silti vastata, mutta tämän palvelimen työkalut ohitetaan."
+		},
+		"noTools": "Käytössä olevia työkaluja ei ole saatavilla",
+		"seeDescriptions": "Näytä täydet kuvaukset",
+		"disable": "Poista {name} käytöstä"
+	},
+	"page": {
+		"title": "Agentit",
+		"intro": "Tiimisi työkaluihin yhdistetyt avustajat. Keskustele niiden kanssa tai anna laukaisimien suorittaa niitä aikataulun mukaan.",
+		"searchPlaceholder": "Hae agentteja…",
+		"newAgent": "Uusi agentti",
+		"tabs": {
+			"active": "Aktiiviset",
+			"archived": "Arkistoidut"
+		},
+		"forbidden": {
+			"title": "Riittämättömät oikeudet",
+			"message": "Tarvitset vähintään muokkaajan oikeudet luodaksesi agentteja."
+		}
+	},
+	"permissions": {
+		"save": "Tallenna oikeudet",
+		"searchPlaceholder": "Hae käyttäjiä nimellä tai sähköpostilla…",
+		"unnamed": "Nimetön",
+		"noUsers": "Käyttäjiä ei löytynyt.",
+		"remove": "Poista {name}",
+		"user": "käyttäjä",
+		"empty": "Oikeuksia ei ole asetettu. Hae käyttäjiä lisätäksesi."
+	},
+	"roles": {
+		"owner": "Omistaja",
+		"admin": "Järjestelmänvalvoja",
+		"editor": "Muokkaaja",
+		"member": "Jäsen"
+	},
+	"sandbox": {
+		"allowDuringRuns": "Salli tämä hiekkalaatikko automaattisissa suorituksissa",
+		"enableByDefault": "Ota tämä hiekkalaatikko oletuksena käyttöön",
+		"disable": "Poista {name} käytöstä",
+		"tools": {
+			"execute": "Suorita komentotulkin komentoja ympäristössä",
+			"ls": "Luettele hakemiston tiedostot metatietoineen (koko, muokkausaika)",
+			"read_file": "Lue tiedoston sisältö rivinumeroineen, tukee offset/limit-arvoja suurille tiedostoille",
+			"write_file": "Luo uusia tiedostoja",
+			"edit_file": "Tee tarkkoja merkkijonokorvauksia tiedostoissa (myös globaali korvaustila)",
+			"glob": "Etsi hahmoihin täsmääviä tiedostoja (esim. **/*.py)",
+			"grep": "Hae tiedostojen sisällöstä useilla tulostetiloilla (vain tiedostot, sisältö kontekstin kanssa tai määrät)"
+		}
+	},
+	"serverDefaults": {
+		"title": "Palvelimen {name} asetukset",
+		"description": "Miten tämä palvelin käynnistyy uusissa keskusteluissa.",
+		"enabledInNew": "Käytössä uusissa keskusteluissa",
+		"lazyOverride": "Laiska tila ottaa sen käyttöön jokaisessa keskustelussa.",
+		"perConversation": "Käyttäjät voivat silti kytkeä sen päälle tai pois kussakin keskustelussa.",
+		"explanation": "Tämän agentin työkaluhaku käyttää resurssivalintoja (Ennakoiva tai Tarkka): malli näkee vain keskustelussa käytössä olevien MCP-palvelinten työkalut. Tämän poistaminen käytöstä pitää palvelimen {name} poissa uusista keskusteluista, kunnes joku ottaa sen käyttöön.",
+		"lazyExplanation": "Laiskassa tilassa jokainen palvelin on käytössä, ja reititin valitsee olennaiset jokaiselle viestille, joten tällä asetuksella ei ole vaikutusta. Sama pätee keskusteluun, joka on vaihdettu Laiskaan tilaan tai Pakota kaikki -tilaan."
+	},
+	"sideChannels": {
+		"title": "Sivukanavat",
+		"add": "Lisää sivukanava",
+		"intro": "Anna ihmisten käyttää tätä agenttia ulkoisista keskusteluista.",
+		"checking": "Tarkistetaan yhteyksiä…",
+		"empty": "Sivukanavia ei ole määritetty",
+		"noMatch": "Mikään sivukanava ei vastaa hakua ”{query}”",
+		"configure": "Määritä",
+		"pickerDescription": "Valitse, missä ihmiset voivat keskustella tämän agentin kanssa.",
+		"providers": {
+			"slack": "Asenna oma botti Slack-työtilaan.",
+			"telegram": "Yhdistä BotFather-botti yksityisviestejä ja ryhmiä varten.",
+			"whatsApp": "Yhdistä oma Meta-sovellus ja Cloud API -puhelinnumero."
+		},
+		"slackWorkspace": "Slack-työtila",
+		"telegramBot": "Telegram-botti",
+		"status": {
+			"workspaceDisabled": "Poistettu käytöstä työtilassa",
+			"connected": "Yhdistetty",
+			"paused": "Keskeytetty"
+		},
+		"errors": {
+			"load": "Joitakin sivukanavien yhteyksiä ei voitu ladata.",
+			"saveSlack": "Slack-yhteyttä ei voitu tallentaa.",
+			"telegramPhoto": "Botti on yhdistetty, mutta sen profiilikuvaa ei voitu asettaa.",
+			"saveTelegram": "Telegram-yhteyttä ei voitu tallentaa.",
+			"saveWhatsApp": "WhatsApp-yhteyttä ei voitu tallentaa.",
+			"disconnectSlack": "Slack-botin yhteyttä ei voitu katkaista.",
+			"disconnectTelegram": "Telegram-botin yhteyttä ei voitu katkaista.",
+			"disconnectWhatsApp": "WhatsAppin yhteyttä ei voitu katkaista."
+		},
+		"disconnect": {
+			"title": "Katkaistaanko yhteys: {name}?",
+			"confirm": "Katkaise yhteys",
+			"slackFallback": "tämä Slack-työtila",
+			"telegramFallback": "tämä Telegram-botti",
+			"whatsAppFallback": "tämä WhatsApp-numero",
+			"slackDescription": "Uudet Slack-viestit eivät enää tavoita agenttia. Olemassa olevat {appName}-keskustelut pysyvät saatavilla.",
+			"telegramDescription": "Uudet Telegram-viestit eivät enää tavoita agenttia. Olemassa olevat {appName}-keskustelut pysyvät saatavilla.",
+			"whatsAppDescription": "Uudet WhatsApp-viestit eivät enää tavoita agenttia. Olemassa olevat {appName}-keskustelut pysyvät saatavilla."
+		}
+	},
+	"skills": {
+		"title": "Taidot",
+		"unknownSkill": "tuntematon taito",
+		"add": "Lisää taito",
+		"addNamed": "Lisää {name}",
+		"allowDuringRuns": "Salli tämä taito automaattisissa suorituksissa",
+		"enableByDefault": "Ota tämä taito oletuksena käyttöön",
+		"scriptsInactive": "{count, plural, one {Sen # skripti ei toimi täällä} other {Sen # skriptiä ei toimi täällä}}, koska tämä agentti ei suorita koodia. Ohjeet pätevät silti.",
+		"turnOnCodeExecution": "Ota koodin suoritus käyttöön",
+		"view": "Näytä taito",
+		"disable": "Poista {name} käytöstä",
+		"noMatch": "Mikään taito ei vastaa hakua ”{query}”",
+		"empty": "Ei käytössä olevia taitoja",
+		"dialogDescription": "Mikä tahansa työtilan taito. Ohjeet pätevät jokaiseen agenttiin; skriptit toimivat vain agenteilla, joilla on koodin suoritus.",
+		"searchPlaceholder": "Hae taitoja…",
+		"scriptsWontRun": "skriptit eivät toimi täällä, koska tämä agentti ei suorita koodia",
+		"noSkills": "Työtilassa ei ole vielä taitoja. <link>Kirjoita sellainen</link>.",
+		"allEnabled": "Kaikki taidot ovat jo käytössä."
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "Agentin Slack-määrityksen vaiheet",
+			"modes": {
+				"manifest": "Manifesti",
+				"manual": "Manuaalinen"
+			},
+			"setup": "Määritys",
+			"sameEmail": "Slackin ja sovelluksen {appName} jäsenten on käytettävä samaa sähköpostiosoitetta.",
+			"icon": {
+				"title": "Aseta sovelluksen kuvake",
+				"p1": "Slack-manifesti ei voi sisältää kuvaketta, joten lähetä agentin kuvake kerran. Lataa se alta, avaa sitten <strong>Settings → Basic Information</strong>, vieritä kohtaan <strong>Display Information</strong> ja lähetä se kohdassa <strong>App icon & Preview</strong>.",
+				"p2": "Slack hyväksyy neliönmuotoiset kuvat 512–2000 px, joten tämä tiedosto sopii sellaisenaan. Slack tallentaa kuvakkeen heti ja näyttää sen kaikissa botin jo lähettämissä viesteissä."
+			},
+			"manifest": {
+				"apply": {
+					"title": "Ota agentin manifesti käyttöön",
+					"p1": "Uutta sovellusta varten avaa <link>Slack API Apps</link>, valitse <strong>Create New App → From a manifest</strong> ja valitse työtilasi. Olemassa olevaa sovellusta varten avaa <strong>Settings → App Manifest</strong>. Liitä tämä JSON ja ota muutokset käyttöön. Se ottaa käyttöön Slackin nykyisen <strong>Agent view</strong> -näkymän, jolloin botti on saatavilla Agents-valikosta eikä toimi pelkkänä tavallisena sovelluksena.",
+					"copyLabel": "Slack-sovelluksen manifesti",
+					"p2": "Manifesti myöntää oikeudet tarkoituksella vain <strong>Bot Token Scopes</strong> -kautta. Tämä sivukanava käyttää <code>xoxb-</code>-bottitunnusta eikä käytä <strong>User Token Scopes</strong> -oikeuksia.",
+					"p3": "Se sisältää oikeuden <code>groups:history</code>, jonka avulla agentti voi lukea yksityisen kanavan ketjun aiemmat viestit. Jos sovelluksesi asennettiin ennen tämän oikeuden lisäämistä, ota manifesti uudelleen käyttöön ja asenna sovellus uudelleen."
+				},
+				"install": {
+					"title": "Asenna sovellus",
+					"p1": "Slack pyytää yleensä asentamaan sovelluksen heti manifestin käyttöönoton jälkeen, joten tämä voi olla jo tehty. Jos ohitit sen tai tarvitset uudelleenasennuksen, avaa <strong>OAuth & Permissions</strong> ja napsauta <strong>Install to Workspace</strong> tai <strong>Reinstall to Workspace</strong>."
+				},
+				"credentials": {
+					"title": "Kopioi tunnukset",
+					"p1": "Kopioi kohdasta <strong>OAuth & Permissions</strong> <strong>Bot User OAuth Token</strong>, joka alkaa <code>xoxb-</code>. Älä käytä <code>xoxp-</code>-käyttäjätunnusta.",
+					"p2": "Avaa sitten <strong>Settings → Basic Information</strong>. Napsauta kohdassa <strong>App Credentials</strong> <strong>Show</strong> kohdan <strong>Signing Secret</strong> vieressä ja kopioi se."
+				},
+				"verify": {
+					"title": "Tallenna ja vahvista",
+					"p1": "Palaa määrityslomakkeeseen, liitä molemmat tunnukset, ota botti käyttöön ja tallenna.",
+					"p2": "Palaa sitten Slackissa kohtaan <strong>Event Subscriptions</strong> ja napsauta <strong>Retry</strong>, jos Request URL ei ole vielä vahvistettu. Manifesti määrittää jo botin tapahtumat, vuorovaikutteisuuden ja oikeudet sekä poistaa Socket Moden käytöstä."
+				},
+				"pin": {
+					"title": "Avaa tai kiinnitä agentti",
+					"p1": "Avaa <strong>Agents</strong>-valikko Slackin oikeasta yläkulmasta, valitse tämä botti ja säilytä tai kiinnitä se, kun Slack tarjoaa vaihtoehtoa. Se avautuu nyt omana agenttinaan Messages-välilehdellä.",
+					"p2": "Voit myös kutsua sen julkiselle kanavalle ja mainita sen pyynnön yhteydessä. Vastaukset näkyvät kanavalla, kun {appName} tarkistaa, että lähettäjä saa käyttää tätä agenttia."
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Luo Slack-sovellus",
+					"p1": "Avaa <link>Slack API Apps</link>, valitse <strong>Create New App → From scratch</strong> ja valitse Slack-työtilasi."
+				},
+				"socket": {
+					"title": "Poista Socket Mode käytöstä",
+					"p1": "Avaa <strong>Settings → Socket Mode</strong> ja poista se käytöstä. {appName} käyttää julkisia HTTP-callback-osoitteita; Slack piilottaa Request URL -kentät, kun Socket Mode on käytössä."
+				},
+				"agent": {
+					"title": "Ota agenttikokemus käyttöön",
+					"p1": "Avaa <strong>Features → Agents</strong> ja ota Agent-ominaisuus käyttöön. Lisää lyhyt agentin kuvaus. Valitse nykyinen <strong>Agent messaging experience</strong>, ei vanhaa Assistant-kokemusta. Tämä saa botin näkymään Slackin Agents-valikossa.",
+					"p2": "Avaa sitten <strong>Features → App Home</strong>. Ota <strong>Messages Tab</strong> käyttöön, salli käyttäjien lähettää viestejä sieltä ja jätä Home-välilehti pois käytöstä."
+				},
+				"scopes": {
+					"title": "Lisää botin oikeudet",
+					"p1": "Lisää kohdassa <strong>OAuth & Permissions</strong> nämä <strong>Bot Token Scopes</strong>:",
+					"p2": "Älä lisää niitä kohtaan <strong>User Token Scopes</strong>. Harnesst käyttää <code>xoxb-</code>-bottitunnusta, ei <code>xoxp-</code>-käyttäjätunnusta.",
+					"p3": "Historiaoikeuksien avulla agentti voi lukea sen ketjun aiemmat viestit, jossa se mainitaan. <code>groups:history</code> kattaa yksityiset kanavat: ilman sitä agentti näkee siellä vain viestin, jossa se mainitaan. Kanavien lukuoikeuksien avulla agentti voi löytää parhaan kanavan likimääräisen nimen perusteella ennen julkaisemista. Julkinen kirjoitusoikeus antaa agentin julkaista julkisilla kanavilla. Yksityiset kanavat vaativat edelleen kutsun. Reaktio-oikeuksien avulla se ymmärtää olemassa olevat reaktiot, kuittaa maininnat ja lisää pyydettyjä emojireaktioita."
+				},
+				"install": {
+					"title": "Asenna ja kopioi tunnukset",
+					"p1": "Asenna sovellus tai asenna se uudelleen kohdasta <strong>OAuth & Permissions</strong> ja kopioi <strong>Bot User OAuth Token</strong>, joka alkaa <code>xoxb-</code>, ei <code>xoxp-</code>-käyttäjätunnusta.",
+					"p2": "Napsauta kohdassa <strong>Settings → Basic Information → App Credentials</strong> <strong>Show</strong> kohdan <strong>Signing Secret</strong> vieressä ja kopioi se."
+				},
+				"events": {
+					"title": "Tilaa botin tapahtumat",
+					"p1": "Ota tapahtumat käyttöön kohdassa <strong>Event Subscriptions</strong> ja liitä alla oleva URL. Napsauta kohdassa <strong>Subscribe to bot events</strong> <strong>Add Bot User Event</strong> ja lisää <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> ja <code>message.mpim</code>. Älä käytä kohtaa <strong>Subscribe to events on behalf of users</strong>.",
+					"copyLabel": "Tapahtumien Request URL"
+				},
+				"interactivity": {
+					"title": "Ota vuorovaikutteisuus käyttöön",
+					"p1": "Ota vuorovaikutteisuus käyttöön kohdassa <strong>Interactivity & Shortcuts</strong> ja liitä tämä URL kenttään <strong>Request URL</strong>. Jos kenttä puuttuu, poista ensin Socket Mode käytöstä.",
+					"copyLabel": "Vuorovaikutusten Request URL"
+				},
+				"shortcut": {
+					"title": "Lisää viestin pikakomento",
+					"p1": "Napsauta edelleen kohdassa <strong>Interactivity & Shortcuts</strong> <strong>Create New Shortcut</strong> ja valitse <strong>On messages</strong>.",
+					"p2": "Aseta nimeksi <strong>Ask agent about message</strong>, callback ID:ksi <code>agent_message_shortcut</code> ja kuvaukseksi <strong>Use this message as context for the agent</strong>."
+				},
+				"test": {
+					"title": "Asenna uudelleen ja testaa",
+					"p1": "Asenna sovellus uudelleen, jotta Slack myöntää uuden Agent-oikeuden. Palaa tänne ja tallenna <code>xoxb-</code>-tunnus ja Signing Secret.",
+					"p2": "Avaa Slackin <strong>Agents</strong>-valikko oikeasta yläkulmasta, valitse tämä botti ja kiinnitä tai säilytä se siellä. Voit myös kutsua sen kanavalle ja mainita sen."
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Luo Slack-botti",
+				"configured": "Slack-yhteys",
+				"new": "Lisää Slack-sivukanava"
+			},
+			"descriptions": {
+				"guide": "Yksi Slack-sovellus tuo tämän agentin Slackin Agents-valikkoon.",
+				"configured": "Yhdistetty: {name}.",
+				"fallback": "Slack-työtila",
+				"new": "Anna tälle agentille oma identiteetti Slack-työtilassa."
+			},
+			"workspaceDisabled": "Slack on poistettu käytöstä työtilassa. Voit valmistella botin nyt, mutta järjestelmänvalvojan on otettava Slack käyttöön ennen kuin botti voi vastata.",
+			"install": {
+				"review": "Tarkista Slack-asennus",
+				"title": "Asenna Slackiin",
+				"description": "Luo Slack-sovellus, asenna se työtilaasi ja määritä sen callback-osoitteet."
+			},
+			"credentials": {
+				"title": "Lisää Slack-tunnukset",
+				"description": "Kopioi molemmat arvot juuri luomastasi Slack-sovelluksesta.",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Allekirjoitussalaisuus"
+			},
+			"discoveryTitle": "Työkaluhaku Slackissa",
+			"accept": "Hyväksy Slack-pyynnöt",
+			"mention": {
+				"title": "Vaadi @maininta kanavien ketjuissa",
+				"description": "Ohita kanavavastaukset, joissa tätä bottia ei mainita. Yksityisviestit hyväksytään aina."
+			},
+			"thinking": {
+				"title": "Näytä ajatteluviesti",
+				"description": "Lähetä väliaikainen ”Työstetään…”-viesti, kun agentti valmistelee vastaustaan."
+			}
+		}
+	},
+	"subagents": {
+		"title": "Aliagentit",
+		"unknownAgent": "Tuntematon agentti",
+		"isSubagent": "Tätä agenttia käytetään jo aliagenttina, joten sillä ei voi olla aliagentteja.",
+		"add": "Lisää aliagentti",
+		"allowDuringRuns": "Salli tämä aliagentti automaattisissa suorituksissa",
+		"enableByDefault": "Ota tämä aliagentti oletuksena käyttöön",
+		"open": "Avaa aliagentti",
+		"disable": "Poista {name} käytöstä",
+		"noMatch": "Mikään aliagentti ei vastaa hakua ”{query}”",
+		"empty": "Aliagentteja ei ole määritetty"
+	},
+	"table": {
+		"selectAllAgents": "Valitse kaikki agentit",
+		"selectAll": "Valitse kaikki",
+		"columns": {
+			"mcpServers": "MCP-palvelimet",
+			"subagents": "Aliagentit",
+			"visibility": "Näkyvyys",
+			"owner": "Omistaja",
+			"access": "Pääsy",
+			"thisMonth": "Tässä kuussa"
+		},
+		"openMcpServer": "Avaa MCP-palvelin {name}",
+		"openAgent": "Avaa agentti {name}",
+		"chat": "Keskustele",
+		"empty": "Ei agentteja täällä."
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram-botin määrityksen vaiheet",
+			"heading": "BotFather-määritys",
+			"footer": "Jokainen Telegram-botti on yhdistetty vain tähän agenttiin.",
+			"open": {
+				"title": "Avaa BotFather",
+				"p1": "Avaa <link>@BotFather Telegramissa</link>. BotFather on Telegramin virallinen botti muiden bottien luomiseen ja hallintaan.",
+				"p2": "Varmista, että tilillä on vahvistettu merkki ja käyttäjänimi <code>@BotFather</code>."
+			},
+			"newBot": {
+				"title": "Luo uusi botti",
+				"p1": "Lähetä BotFatherille komento <code>/newbot</code>.",
+				"p2": "BotFather kysyy ensin näyttönimeä ja sitten yksilöllistä käyttäjänimeä."
+			},
+			"identity": {
+				"title": "Valitse sen identiteetti",
+				"p1": "Valitse agentille tunnistettava näyttönimi. Tämä on nimi, jonka ihmiset näkevät keskusteluissa.",
+				"p2": "Valitse sitten yksilöllinen käyttäjänimi, joka päättyy <code>bot</code>, esimerkiksi <code>acme_support_bot</code>.",
+				"p3": "Ohita profiilikuva: yhteyden tallentaminen asettaa agentin kuvakkeen botille. Jos haluat asettaa sen itse, lähetä BotFatherille <code>/setuserpic</code> tämän tiedoston kanssa."
+			},
+			"token": {
+				"title": "Kopioi bottitunnus",
+				"p1": "BotFather palauttaa bottitunnuksen, joka muistuttaa muotoa <code>123456:ABC-DEF1234...</code>. Kopioi koko arvo.",
+				"p2": "Pidä tämä tunnus yksityisenä. Kuka tahansa, jolla se on, voi hallita bottia. Harnesst tallentaa sen salattuna."
+			},
+			"groups": {
+				"title": "Ota ryhmäkonteksti käyttöön",
+				"p1": "Jos agenttia käytetään ryhmissä, lähetä BotFatherille <code>/setprivacy</code>, valitse tämä botti ja valitse sitten <strong>Disable</strong>.",
+				"p2": "Näin botti voi säilyttää ryhmäkontekstin 30 päivän ajan. Maininnat ja foorumiaiheet ovat edelleen tuettuja."
+			},
+			"save": {
+				"title": "Liitä ja tallenna",
+				"p1": "Palaa edelliseen ikkunaan, liitä tunnus kenttään <strong>Bottitunnus</strong> ja tallenna yhteys.",
+				"p2": "Tallentamisen jälkeen lisää botti niihin Telegram-ryhmiin, joissa tämän agentin tulee olla käytettävissä."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Luo Telegram-botti",
+				"configured": "Telegram-yhteys",
+				"new": "Lisää Telegram-sivukanava"
+			},
+			"descriptions": {
+				"guide": "Luo oma botti Telegramin virallisella BotFatherilla.",
+				"configured": "Yhdistetty: @{name}.",
+				"fallback": "Telegram-botti",
+				"new": "Anna tälle agentille oma identiteetti Telegramissa."
+			},
+			"setup": {
+				"review": "Tarkista BotFather-määritys",
+				"start": "Määritä BotFatherilla",
+				"description": "Luo botti, valitse sen käyttäjänimi ja kopioi sen tunnus."
+			},
+			"credentials": {
+				"title": "Lisää Telegram-tunnukset",
+				"description": "Kopioi tunnus juuri luomastasi BotFather-botista.",
+				"openBot": "Avaa botti",
+				"botToken": "Bottitunnus"
+			},
+			"photo": {
+				"title": "Profiilikuva",
+				"replace": "Korvaa botin Telegram-kuva agentin kuvakkeella.",
+				"useOnSave": "Käytä agentin kuvaketta botin kuvana tallentamisen jälkeen.",
+				"apply": "Käytä kuvaketta",
+				"switchAria": "Käytä agentin kuvaketta profiilikuvana",
+				"updated": "Profiilikuva päivitetty Telegramissa.",
+				"failed": "Profiilikuvaa ei voitu asettaa."
+			},
+			"discoveryTitle": "Työkaluhaku Telegramissa",
+			"accept": "Hyväksy Telegram-pyynnöt",
+			"mention": {
+				"title": "Vaadi @maininta ryhmissä",
+				"description": "Vain maininnat käynnistävät suorituksen. Muut viestit ovat edelleen käytettävissä kontekstina."
+			}
+		}
+	},
+	"threads": {
+		"untitled": "Nimetön keskustelu",
+		"unknownUser": "Tuntematon käyttäjä",
+		"loadError": "Keskusteluja ei voitu ladata.",
+		"columns": {
+			"conversation": "Keskustelu",
+			"user": "Käyttäjä",
+			"source": "Lähde",
+			"created": "Luotu"
+		},
+		"breadcrumbAgents": "agentit",
+		"breadcrumbAgent": "agentti",
+		"title": "Keskusteluhistoria",
+		"intro": "Kaikki tämän agentin keskustelut koko työtilassa, uusimmat ensin.",
+		"backTo": "Takaisin: {name}",
+		"forbidden": {
+			"title": "Riittämättömät oikeudet",
+			"message": "Sinulla ei ole oikeutta tarkastella tämän agentin keskusteluja."
+		},
+		"retry": "Yritä uudelleen",
+		"empty": "Tämän agentin kanssa ei ole vielä keskusteluja.",
+		"itemLabel": "{count, plural, one {keskustelu} other {keskustelua}}"
+	},
+	"tool": {
+		"accept": "Hyväksy",
+		"reject": "Hylkää",
+		"acceptForTrigger": "Hyväksy {name} tälle laukaisimelle",
+		"rejectForTrigger": "Hylkää {name} tälle laukaisimelle"
+	},
+	"toolList": {
+		"mcpServers": "MCP-palvelimet",
+		"collapseAll": "Kutista kaikki",
+		"expandAll": "Laajenna kaikki",
+		"addServer": "Lisää palvelin",
+		"noServersMatch": "Mikään MCP-palvelin ei vastaa hakua ”{query}”",
+		"noServers": "Ei käytössä olevia MCP-palvelimia",
+		"sandboxes": "Hiekkalaatikot",
+		"addSandbox": "Lisää hiekkalaatikko",
+		"noSandboxesMatch": "Mikään hiekkalaatikko ei vastaa hakua ”{query}”",
+		"noSandbox": "Ei käytössä olevaa hiekkalaatikkoa",
+		"turnOffCodeExecution": {
+			"title": "Poistetaanko koodin suoritus käytöstä?",
+			"confirm": "Poista käytöstä",
+			"description": "{count, plural, one {Tämä jättää # käytössä olevan taidon ilman skriptejään: <strong>{names}</strong>. Se pysyy käytössä, ohjeet pätevät edelleen ja skriptit ohitetaan.} other {Tämä jättää # käytössä olevaa taitoa ilman skriptejään: <strong>{names}</strong>. Ne pysyvät käytössä, ohjeet pätevät edelleen ja skriptit ohitetaan.}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "MCP-palvelin {name}",
+		"subtitle": "Luettelo kaikista MCP-palvelimen tarjoamista työkaluista.",
+		"status": {
+			"always_allow": "Aina sallittu",
+			"needs_approval": "Vaatii hyväksynnän",
+			"disabled": "Pois käytöstä"
+		},
+		"noDescription": "Kuvausta ei ole annettu.",
+		"copyFailed": "Kopiointi epäonnistui",
+		"copyMarkdown": "Kopioi Markdownina"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (keskeytetty)",
+		"empty": "Mikään laukaisin ei vielä suorita tätä agenttia."
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp-määrityksen vaiheet",
+			"heading": "Meta Cloud API -määritys",
+			"footer": "Jokainen WhatsApp-numero on yhdistetty vain tähän agenttiin.",
+			"app": {
+				"title": "Luo Meta-sovellus",
+				"p1": "Avaa <link>Meta for Developers</link>, luo yrityssovellus ja lisää sitten <strong>WhatsApp</strong>-tuote.",
+				"p2": "Käytä tälle agentille omaa Meta-sovellusta ja puhelinnumeroa, jotta sen identiteetti ja webhookin elinkaari pysyvät erillään."
+			},
+			"phone": {
+				"title": "Yhdistä puhelinnumero",
+				"p1": "Lisää tai valitse kohdassa <strong>WhatsApp / API Setup</strong> puhelinnumero, jota tämä agentti käyttää.",
+				"p2": "Kopioi <strong>Phone number ID</strong> ja <strong>WhatsApp Business Account ID</strong>. Nämä ovat numeerisia tunnisteita, eivät näytettävä puhelinnumero."
+			},
+			"token": {
+				"title": "Luo pysyvä tunnus",
+				"p1": "Luo Meta Business Settingsissä järjestelmäkäyttäjä ja anna sille pääsy sovellukseen ja WhatsApp-tiliin. Luo pysyvä käyttötunnus oikeuksilla <code>whatsapp_business_messaging</code> ja <code>whatsapp_business_management</code>.",
+				"p2": "Älä käytä API Setup -sivun väliaikaista tunnusta tuotantoyhteydessä."
+			},
+			"webhook": {
+				"title": "Määritä webhook",
+				"p1": "Valitse kohdassa <strong>WhatsApp / Configuration</strong> Webhookin alta <strong>Edit</strong> ja anna nämä arvot.",
+				"callbackUrl": "Callback-URL",
+				"verifyToken": "Vahvistustunnus",
+				"saveFirst": "Tallenna yhteys ensin ja avaa sitten tämä opas uudelleen kopioidaksesi yhteyskohtaisen callback-URL:n ja vahvistustunnuksen.",
+				"p2": "Kun Meta on vahvistanut callbackin, tilaa WhatsApp Business -tilille kenttä <code>messages</code>."
+			},
+			"secret": {
+				"title": "Kopioi sovelluksen salaisuus",
+				"p1": "Avaa <strong>App settings / Basic</strong>, paljasta <strong>App secret</strong> ja kopioi se. Harnesst käyttää sitä varmistaakseen, että webhook-pyynnöt tulevat Metalta.",
+				"p2": "Pidä sovelluksen salaisuus ja käyttötunnus yksityisinä. Molemmat tallennetaan salattuina, eikä API koskaan palauta niitä."
+			},
+			"test": {
+				"title": "Tallenna ja testaa",
+				"p1": "Palaa määrityslomakkeeseen ja anna käyttötunnus, sovelluksen salaisuus, yritystilin ID ja puhelinnumeron ID.",
+				"p2": "Ota yhteys käyttöön, tallenna se ja lähetä sitten WhatsApp-viesti yhdistettyyn numeroon. Meta voi vaatia hyväksytyn mallipohjan, kun agentti aloittaa keskustelun 24 tunnin asiakaspalveluikkunan ulkopuolella."
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Yhdistä Meta Cloud API",
+				"configured": "WhatsApp-yhteys",
+				"new": "Lisää WhatsApp-sivukanava"
+			},
+			"descriptions": {
+				"guide": "Anna tälle agentille oma Meta-sovellus ja puhelinnumero.",
+				"configured": "Yhdistetty: {name}.",
+				"fallback": "WhatsApp-numero",
+				"new": "Vastaanota ja vastaa viesteihin WhatsApp Cloud API:n kautta."
+			},
+			"setup": {
+				"review": "Tarkista Meta-määritys",
+				"start": "Määritä Meta Cloud API",
+				"description": "Luo sovellus, yhdistä numero ja määritä sen webhook."
+			},
+			"credentials": {
+				"title": "Lisää Meta-tunnukset",
+				"description": "Käytä tämän sovelluksen tunnisteita ja pysyviä tunnuksia.",
+				"businessAccountId": "Yritystilin ID",
+				"phoneNumberId": "Puhelinnumeron ID",
+				"accessToken": "Käyttötunnus",
+				"accessTokenPlaceholder": "Pysyvä käyttötunnus",
+				"appSecret": "Sovelluksen salaisuus",
+				"appSecretPlaceholder": "Meta-sovelluksen salaisuus",
+				"verifiedIdentity": "Vahvistettu identiteetti: <value>{identity}</value>"
+			},
+			"discoveryTitle": "Työkaluhaku WhatsAppissa",
+			"accept": "Hyväksy WhatsApp-pyynnöt",
+			"typing": {
+				"title": "Näytä kirjoitusilmaisin",
+				"description": "Näytä toimintaa, kun agentti valmistelee vastaustaan."
+			},
+			"calloutsDescription": "Lähetä lyhyitä päivityksiä, kun agentti käyttää työkaluja."
+		}
+	}
+}

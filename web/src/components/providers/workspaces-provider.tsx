@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { NoWorkspaceScreen } from "@/components/layout/no-workspace-screen";
@@ -34,17 +35,18 @@ async function bootstrapProtectedApp(hydrate: () => Promise<void>): Promise<void
 }
 
 export function FullPageLoader() {
+	const t = useTranslations("providers.workspaces");
 	return (
 		<div
 			role="status"
 			aria-live="polite"
-			aria-label="Loading workspace"
+			aria-label={t("loadingLabel")}
 			className="fixed inset-0 z-[100] flex min-h-svh items-center justify-center bg-background"
 		>
 			<div className="flex flex-col items-center">
 				<span className="size-10 animate-spin rounded-full border-2 border-brand/15 border-t-brand motion-reduce:animate-none dark:border-white/10 dark:border-t-panel-terminal" />
 				<p className="mt-3 text-[11px] font-medium text-meta dark:text-panel-dim">
-					Loading workspace…
+					{t("loading")}
 				</p>
 			</div>
 		</div>

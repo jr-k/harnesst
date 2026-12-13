@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Udostępniona rozmowa",
+	"unavailableTitle": "Rozmowa niedostępna",
+	"unavailableDescription": "Ten link jest nieprawidłowy lub publikacja została usunięta.",
+	"published": "Opublikowano {date}",
+	"memoriesOn": "Pamięć włączona",
+	"memoriesOff": "Pamięć wyłączona",
+	"activitySummary": "{messages, plural, one {# wiadomość} few {# wiadomości} many {# wiadomości} other {# wiadomości}} i {tools, plural, one {# wywołanie narzędzia} few {# wywołania narzędzi} many {# wywołań narzędzi} other {# wywołania narzędzi}}",
+	"messageCount": "{count, plural, one {# wiadomość} few {# wiadomości} many {# wiadomości} other {# wiadomości}}",
+	"callCount": "/ {count, plural, one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}",
+	"readOnly": "Tylko do odczytu",
+	"reasoning": "Rozumowanie",
+	"promptSent": "Polecenie wysłane: {date}",
+	"responseTime": "Czas odpowiedzi: {duration}",
+	"codeExecution": "Wykonanie kodu",
+	"webSearch": "Wyszukiwanie w sieci",
+	"imageUnavailable": "Ten udostępniony obraz jest niedostępny.",
+	"downloadFile": "Pobierz {filename}",
+	"fileSizeUnavailable": "{size} / Niedostępny",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Zakończone",
+		"failed": "Niepowodzenie",
+		"incomplete": "Niekompletne",
+		"truncated": "Wyświetlany jest podgląd. Oryginalny wynik zawiera {count, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}."
+	},
+	"activity": {
+		"title": "Aktywność w rozmowie",
+		"yourMessages": "Twoje wiadomości",
+		"assistantMessages": "Wiadomości asystenta",
+		"completedToolCalls": "Zakończone wywołania narzędzi",
+		"failedToolCalls": "Nieudane wywołania narzędzi",
+		"incompleteToolCalls": "Niekompletne wywołania narzędzi",
+		"explanation": "Wywołanie narzędzia to jedna czynność zlecona serwerowi MCP lub piaskownicy."
+	},
+	"cost": {
+		"unavailable": "Koszt niedostępny",
+		"details": "Szczegóły kosztów",
+		"modelCalls": "Wywołania modeli",
+		"tokens": "Tokeny",
+		"cost": "Koszt",
+		"total": "Razem",
+		"knownSubtotal": "Znana suma częściowa",
+		"input": "Wejście",
+		"cachedInput": "Wejście z pamięci podręcznej",
+		"cacheWrite": "Zapis do pamięci podręcznej",
+		"output": "Wyjście",
+		"incompleteSubtotal": "{unpriced} z {total, plural, one {# wywołania modelu} few {# wywołań modeli} many {# wywołań modeli} other {# wywołania modelu}} nie ma ceny ani danych o użyciu. Ta suma częściowa obejmuje tylko wycenione wywołania.",
+		"incompleteTotal": "{unpriced} z {total, plural, one {# wywołania modelu} few {# wywołań modeli} many {# wywołań modeli} other {# wywołania modelu}} nie ma zachowanej ceny ani danych o użyciu."
+	}
+}

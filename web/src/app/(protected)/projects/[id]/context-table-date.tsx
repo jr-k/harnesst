@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, type MouseEvent, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -48,9 +49,10 @@ function tryParse(text: string): string | null | undefined {
 }
 
 // 2024-01-01 is a Monday; weeks start on Monday.
-const WEEKDAYS = Array.from({ length: 7 }, (_, index) =>
-	new Date(2024, 0, 1 + index).toLocaleDateString(undefined, { weekday: "narrow" }),
-);
+const weekdays = (locale: string) =>
+	Array.from({ length: 7 }, (_, index) =>
+		new Date(2024, 0, 1 + index).toLocaleDateString(locale, { weekday: "narrow" }),
+	);
 
 const stop = (event: MouseEvent) => {
 	event.stopPropagation();
@@ -73,6 +75,9 @@ export function DateCellEditor({
 	onCommit: (value: string, move: Move | null) => void;
 	onCancel: () => void;
 }) {
+	const t = useTranslations("projects.dateEditor");
+	const tc = useTranslations("common");
+	const locale = useLocale();
 	const initialDate = tryParse(initial) ?? null;
 	const typed = initialDate === null && initial !== "";
 	const [cursor, setCursor] = useState<Day>(() =>
@@ -202,7 +207,7 @@ export function DateCellEditor({
 			<PopoverContent
 				align="start"
 				sideOffset={4}
-				aria-label={`Pick a date for ${label}`}
+				aria-label={t("pickLabel", { label })}
 				onOpenAutoFocus={(event) => {
 					event.preventDefault();
 					if (typed) {
@@ -228,9 +233,9 @@ export function DateCellEditor({
 					<input
 						ref={inputRef}
 						value={text}
-						aria-label={`Type a date for ${label}`}
+						aria-label={t("typeLabel", { label })}
 						aria-invalid={invalid}
-						placeholder="YYYY-MM-DD or DD/MM/YYYY"
+						placeholder={t("placeholder")}
 						onChange={(event) => {
 							const next = event.target.value;
 							setText(next);
@@ -249,14 +254,14 @@ export function DateCellEditor({
 						)}
 					/>
 					{invalid && (
-						<p className="mt-1 text-[11px] text-destructive">This is not a date.</p>
+						<p className="mt-1 text-[11px] text-destructive">{t("invalid")}</p>
 					)}
 				</div>
 				<div
 					ref={gridRef}
 					tabIndex={-1}
 					role="grid"
-					aria-label={first.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
+					aria-label={first.toLocaleDateString(locale, { month: "long", year: "numeric" })}
 					onKeyDown={onGridKeyDown}
 					className="group/cal px-3 pt-2 pb-3 outline-none"
 				>
@@ -264,7 +269,7 @@ export function DateCellEditor({
 						<button
 							type="button"
 							tabIndex={-1}
-							aria-label="Previous month"
+							aria-label={t("previousMonth")}
 							onClick={() => {
 								setView((current) => {
 									const next = shift({ ...current, day: 1 }, { months: -1 });
@@ -276,12 +281,12 @@ export function DateCellEditor({
 							<ChevronLeft className="size-4" />
 						</button>
 						<span className="text-[13px] font-semibold text-foreground">
-							{first.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
+							{first.toLocaleDateString(locale, { month: "long", year: "numeric" })}
 						</span>
 						<button
 							type="button"
 							tabIndex={-1}
-							aria-label="Next month"
+							aria-label={t("nextMonth")}
 							onClick={() => {
 								setView((current) => {
 									const next = shift({ ...current, day: 1 }, { months: 1 });
@@ -294,7 +299,7 @@ export function DateCellEditor({
 						</button>
 					</div>
 					<div className="mt-1.5 grid grid-cols-7 text-center text-[11px] font-medium text-meta dark:text-panel-dim">
-						{WEEKDAYS.map((weekday, index) => (
+						{weekdays(locale).map((weekday, index) => (
 							<span key={index} className="py-1">
 								{weekday}
 							</span>
@@ -317,7 +322,7 @@ export function DateCellEditor({
 									tabIndex={-1}
 									aria-pressed={selected}
 									aria-label={new Date(view.year, view.month, dayOfMonth).toLocaleDateString(
-										undefined,
+										locale,
 										{ dateStyle: "full" },
 									)}
 									onClick={() => {
@@ -351,7 +356,7 @@ export function DateCellEditor({
 						}}
 						className="cursor-pointer whitespace-nowrap rounded-[6px] px-2 py-1 text-[12px] font-medium text-foreground transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
 					>
-						Today
+						{t("today")}
 					</button>
 					{initialDate !== null && (
 						<button
@@ -362,7 +367,7 @@ export function DateCellEditor({
 							}}
 							className="cursor-pointer whitespace-nowrap rounded-[6px] px-2 py-1 text-[12px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/[0.06]"
 						>
-							Clear
+							{tc("clear")}
 						</button>
 					)}
 				</div>

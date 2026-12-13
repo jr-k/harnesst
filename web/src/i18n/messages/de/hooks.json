@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Der Ressourcenstatus des Agents konnte nicht geprüft werden."
+	},
+	"deleteMcpServer": {
+		"confirm": "Server löschen",
+		"description": "Dieser MCP-Server wird dauerhaft aus dem Arbeitsbereich entfernt.",
+		"title": "„{name}“ löschen?"
+	},
+	"notifications": {
+		"subscribeFailed": "Dieser Browser konnte nicht für Benachrichtigungen angemeldet werden.",
+		"updateFailed": "Die Benachrichtigungen konnten nicht aktualisiert werden."
+	},
+	"openAgentEditor": {
+		"forbidden": "Du hast keine Berechtigung, diesen Agent zu konfigurieren. Bitte den Eigentümer des Agents oder einen Admin des Arbeitsbereichs, dir Bearbeiterzugriff zu geben."
+	},
+	"unsavedChanges": {
+		"confirm": "Änderungen verwerfen",
+		"description": "Deine Änderungen gehen verloren, wenn du diese Seite verlässt.",
+		"title": "Ungespeicherte Änderungen verwerfen?"
+	}
+}

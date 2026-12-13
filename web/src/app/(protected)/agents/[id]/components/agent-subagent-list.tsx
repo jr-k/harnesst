@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { ChevronRight, Plus, X, Info } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { SubagentInfo } from "@/types/agents";
 import { useAgentsStore } from "@/stores/agents-store";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
-	AGENT_EDITOR_FORBIDDEN_MESSAGE,
+	agentEditorForbiddenMessage,
 	useOpenAgentEditor,
 } from "@/hooks/use-open-agent-editor";
 import { matchesQuery } from "@/lib/quick-search";
@@ -51,6 +52,9 @@ export default function AgentSubagentList({
 	confirmLeave,
 	query = "",
 }: AgentSubagentListProps) {
+	const t = useTranslations("agents.subagents");
+	const tShared = useTranslations("agents.common");
+	const tCard = useTranslations("agents.card");
 	const allAgents = useAgentsStore((state) => state.agents);
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
@@ -71,7 +75,7 @@ export default function AgentSubagentList({
 		return (
 			fallbackSubagents.find((s) => s.id === id) ?? {
 				id,
-				name: "Unknown agent",
+				name: t("unknownAgent"),
 			}
 		);
 	};
@@ -102,12 +106,12 @@ export default function AgentSubagentList({
 		return (
 			<div className="mt-7 flex flex-col">
 				<span className="mb-3 text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-					Subagents
+					{t("title")}
 				</span>
 				<div className="flex items-start gap-2.5 rounded-[10px] border border-border bg-card px-4 py-3.5">
 					<Info className="mt-0.5 size-4 shrink-0 text-meta dark:text-panel-dim" />
 					<p className="text-[12.5px] text-muted-foreground">
-						This agent is already used as a subagent, it cannot have subagents.
+						{t("isSubagent")}
 					</p>
 				</div>
 			</div>
@@ -118,18 +122,18 @@ export default function AgentSubagentList({
 		<div className="mt-7 flex flex-col">
 			<div className="mb-3 flex min-h-[24px] shrink-0 items-center justify-between">
 				<span className="text-[10.5px] font-semibold text-label dark:text-muted-foreground">
-					Subagents{" "}
+					{t("title")}{" "}
 					<span className="tracking-normal text-meta dark:text-panel-dim">
 						{subagents.length}
 					</span>
 				</span>
 				{!readOnly && (
 					<button
-						className="flex cursor-pointer items-center gap-1 text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
+						className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-brand transition-opacity hover:opacity-80 dark:text-panel-terminal"
 						onClick={() => { setDialogOpen(true); }}
 					>
 						<Plus className="size-3" />
-						Add subagent
+						{t("add")}
 					</button>
 				)}
 			</div>
@@ -150,7 +154,7 @@ export default function AgentSubagentList({
 							<button
 								type="button"
 								aria-expanded={isExpanded}
-								aria-label={isExpanded ? "Collapse" : "Expand"}
+								aria-label={isExpanded ? tShared("collapse") : tShared("expand")}
 								className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
 								onClick={() => {
 									setExpandedIds((current) => {
@@ -177,7 +181,7 @@ export default function AgentSubagentList({
 									<span className="mt-0.5 block truncate text-xs text-muted-foreground">
 										{sub.description || (
 											<span className="text-faint dark:text-panel-dim">
-												No description provided.
+												{tCard("noDescription")}
 											</span>
 										)}
 									</span>
@@ -195,15 +199,15 @@ export default function AgentSubagentList({
 										<div className="min-w-0 flex-1">
 											<p className="text-[12.5px] font-semibold text-foreground">
 												{mode === "trigger"
-													? "This trigger"
-													: "New conversations"}
+													? tShared("thisTrigger")
+													: tShared("newConversations")}
 											</p>
 											<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 												{mode === "trigger"
-													? "Allow this subagent during automated runs"
+													? t("allowDuringRuns")
 													: defaultsOverridden
-														? "Lazy mode enables it in every conversation"
-														: "Enable this subagent by default"}
+														? tShared("lazyEnablesIt")
+														: t("enableByDefault")}
 											</p>
 										</div>
 										<Switch
@@ -218,8 +222,8 @@ export default function AgentSubagentList({
 											}}
 											aria-label={
 												mode === "trigger"
-													? `Allow ${sub.name} for this trigger`
-													: `Enable ${sub.name} by default in new conversations`
+													? tShared("allowForTrigger", { name: sub.name })
+													: tShared("enableByDefaultAria", { name: sub.name })
 											}
 										/>
 									</div>
@@ -231,7 +235,7 @@ export default function AgentSubagentList({
 												handleOpen(sub.id);
 											}}
 										>
-											Open subagent
+											{t("open")}
 										</button>
 										{!readOnly && (
 											<button
@@ -242,7 +246,7 @@ export default function AgentSubagentList({
 												}}
 											>
 												<X className="size-3.5" />
-												Disable {sub.name}
+												{t("disable", { name: sub.name })}
 											</button>
 										)}
 									</div>
@@ -255,8 +259,8 @@ export default function AgentSubagentList({
 			) : (
 				<div className="rounded-[10px] border border-dashed border-input px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
 					{subagents.length > 0
-						? `No subagents match “${query.trim()}”`
-						: "No subagents configured"}
+						? t("noMatch", { query: query.trim() })
+						: t("empty")}
 				</div>
 			)}
 
@@ -273,8 +277,8 @@ export default function AgentSubagentList({
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="No access"
-				message={AGENT_EDITOR_FORBIDDEN_MESSAGE}
+				title={tCard("noAccess")}
+				message={agentEditorForbiddenMessage()}
 			/>
 		</div>
 	);

@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "サブエージェントを追加",
+		"add": "{name} を追加",
+		"hasOwnSubagents": "独自のサブエージェントがあります",
+		"searchPlaceholder": "エージェントを検索…",
+		"empty": "サブエージェントとして追加できるエージェントはありません。"
+	},
+	"addTool": {
+		"add": "{name} を追加",
+		"sandboxes": "サンドボックス",
+		"mcpServers": "MCP サーバー",
+		"loadError": "ワークスペースの MCP サーバーを読み込めませんでした。",
+		"loadErrorRetry": "{error} このダイアログを閉じて開き直し、もう一度お試しください。",
+		"noServers": "MCP サーバーが見つかりません。まずワークスペースに MCP サーバーを追加してください。",
+		"addMcpServer": "MCP サーバーを追加",
+		"allEnabled": "ワークスペースのすべてのサーバーが、このエージェントですでに有効になっています。",
+		"addSandbox": "サンドボックスを追加",
+		"addTool": "ツールを追加",
+		"descriptions": {
+			"mcp": "ワークスペースの MCP サーバーのツールを接続します。",
+			"sandbox": "このエージェントに、隔離されたコード実行環境を用意します。",
+			"all": "エージェントの機能を拡張します。"
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "アーカイブ済み",
+		"intro": "このエージェントを復元して再び使えるようにするか、完全に削除してすべてのチャット履歴とともに消去します。",
+		"deleteWarning": "エージェント、そのツール接続、およびこのエージェントを使ったすべての会話が完全に削除されます。この操作は元に戻せません。",
+		"deletePermanently": "完全に削除",
+		"restore": "復元",
+		"restoring": "復元中…",
+		"restoreError": "エージェントを復元できませんでした。もう一度お試しください。",
+		"deleteError": "エージェントを削除できませんでした。もう一度お試しください。"
+	},
+	"card": {
+		"select": "{name} を選択",
+		"defaultAgent": "デフォルトのエージェント",
+		"byOwner": "作成者: {name}",
+		"noAccess": "アクセス権なし",
+		"options": "エージェントのオプション",
+		"duplicate": "複製",
+		"noDescription": "説明はありません。",
+		"noAccessMessage": "このエージェントを表示する権限がありません。エージェントのオーナーまたはワークスペースの管理者にアクセス権の付与を依頼してください。"
+	},
+	"channelDialog": {
+		"backAria": "設定に戻る",
+		"required": "必須",
+		"tokenConfigured": "トークン設定済み",
+		"keepCurrent": "現在の値を維持する場合は空欄のままにしてください",
+		"discoveryOverride": "この接続で MCP ツールをモデルに渡す方法です。エージェント自体の設定より優先されます。",
+		"discovery": "この接続で MCP ツールをモデルに渡す方法です。",
+		"acceptDescription": "エージェントの権限はメッセージごとに確認されます。",
+		"callouts": {
+			"title": "ツールの通知を表示",
+			"description": "エージェントの作業中にツール名を表示します。オフにすると、テキストの応答だけが残ります。"
+		},
+		"harnesstLink": {
+			"title": "Harnesst へのリンクを表示",
+			"description": "応答が成功したときに「Harnesst で表示」を含めます。"
+		},
+		"workspaceDisabled": "このワークスペースでは {provider} が無効になっています。管理者が「設定 / 連携 / メッセージング」で有効にする必要があります。",
+		"disconnect": "接続を解除",
+		"saveConnection": "接続を保存"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "即時",
+			"lazy": "オンデマンド",
+			"precision": "精密",
+			"allCapabilities": "すべての機能を有効化"
+		},
+		"descriptions": {
+			"eager": "すべての MCP スキーマを読み込む",
+			"lazy": "プロンプトごとにサーバーを選ぶ",
+			"precision": "状況に応じてツールを取得する",
+			"allCapabilities": "設定済みのすべてのリソースを強制する",
+			"forceAll": "すべて強制"
+		}
+	},
+	"common": {
+		"collapse": "折りたたむ",
+		"expand": "展開",
+		"thisTrigger": "このトリガー",
+		"newConversations": "新しい会話",
+		"lazyEnablesIt": "オンデマンドモードでは、すべての会話で有効になります",
+		"allowForTrigger": "このトリガーで {name} を許可",
+		"enableByDefaultAria": "新しい会話で {name} をデフォルトで有効にする"
+	},
+	"duplicate": {
+		"copyName": "{name} のコピー",
+		"success": "「{name}」として複製しました。",
+		"imageNotCopied": "「{name}」として複製しましたが、画像はコピーできませんでした。",
+		"error": "エージェントを複製できませんでした。"
+	},
+	"editor": {
+		"breadcrumb": "エージェント",
+		"unsaved": "未保存",
+		"testInChat": "チャットでテスト",
+		"testInChatTitle": "最後に保存した設定で実際のチャットを開きます",
+		"discardButton": "破棄",
+		"createAgent": "エージェントを作成",
+		"tabs": {
+			"instructions": "指示",
+			"versions": "バージョン",
+			"versionsAlert": "指示が Langfuse の本番バージョンと異なります",
+			"options": "オプション",
+			"permissions": "権限",
+			"more": "その他"
+		},
+		"capabilityTabs": {
+			"mcp": "MCP サーバー",
+			"skills": "スキル",
+			"subagents": "サブエージェント",
+			"slack": "サイドチャネル",
+			"sandbox": "サンドボックス"
+		},
+		"capabilitySearch": {
+			"mcp": "MCP サーバーとツールを検索",
+			"skills": "スキルを検索",
+			"subagents": "サブエージェントを検索",
+			"slack": "サイドチャネルを検索",
+			"sandbox": "サンドボックスを検索"
+		},
+		"toasts": {
+			"promoteFailed": "保存しましたが、Langfuse のバージョンを本番に昇格できませんでした。",
+			"imageUploadFailed": "エージェントを作成しましたが、画像をアップロードできませんでした。",
+			"defaultCleared": "{name} はデフォルトのエージェントではなくなりました。",
+			"defaultSet": "{name} をデフォルトのエージェントに設定しました。"
+		},
+		"errors": {
+			"save": "エージェントを保存できませんでした。",
+			"archive": "エージェントをアーカイブできませんでした。",
+			"defaultAgent": "デフォルトのエージェントを更新できませんでした。"
+		},
+		"discard": {
+			"title": "未保存の変更を破棄しますか？",
+			"description": "編集内容は失われ、復元できません。",
+			"confirm": "変更を破棄",
+			"subagentDescription": "サブエージェントを開くとこのページから移動し、編集内容は破棄されます。",
+			"leave": "破棄して移動"
+		},
+		"archive": {
+			"title": "このエージェントをアーカイブしますか？",
+			"description": "このエージェントは新しいチャットで使えなくなります。後でアーカイブ済みエージェントの一覧から復元できます。",
+			"confirm": "エージェントをアーカイブ"
+		},
+		"duplicate": {
+			"title": "保存済みのエージェントを複製しますか？",
+			"description": "未保存の編集内容は保存済みの設定に含まれていません。複製するとこの下書きから移動し、最後に保存したバージョンがコピーされます。",
+			"confirm": "保存済みバージョンを複製"
+		},
+		"default": {
+			"removeTitle": "ワークスペースのデフォルトから外す",
+			"setTitle": "ワークスペースのデフォルトに設定",
+			"setting": "設定中…",
+			"remove": "デフォルトを解除",
+			"set": "デフォルトに設定"
+		},
+		"menu": {
+			"threadHistory": "会話の履歴を表示",
+			"duplicate": "複製"
+		},
+		"identity": {
+			"change": "エージェントのアイデンティティを変更",
+			"changeTitle": "アイデンティティを変更"
+		},
+		"fields": {
+			"namePlaceholder": "エージェント名",
+			"optional": "（任意）",
+			"descriptionPlaceholder": "このエージェントの役割を説明してください"
+		},
+		"instructions": {
+			"empty": "指示がありません",
+			"placeholder": "エージェントへの指示を入力…",
+			"langfuseHint": "この指示は Langfuse の本番バージョンと異なります。<link>バージョン</link>タブを確認してください。"
+		},
+		"options": {
+			"conversationDefaults": "会話のデフォルト",
+			"conversationDefaultsDescription": "このエージェントとの会話を開始するときに自動で適用されます。",
+			"defaultModel": "デフォルトのモデル",
+			"defaultModelReadDescription": "新しい会話で使用されます。",
+			"defaultModelDescription": "このエージェントとの会話を開始するときにあらかじめ選択されます。",
+			"reasoningEffort": "推論レベル",
+			"reasoningEffortReadDescription": "モデルがどの程度深く推論するかを制御します。",
+			"reasoningEffortDescription": "エージェントのデフォルトのモデルに適用されます。",
+			"effortDefault": "デフォルト（{effort}）",
+			"effortAuto": "自動",
+			"workspaceDefault": "ワークスペースのデフォルト",
+			"useWorkspaceDefault": "ワークスペースのデフォルトを使用",
+			"webSearch": "ウェブ検索",
+			"webSearchReadDescription": "選択したモデルプロバイダーのネイティブ検索です。",
+			"webSearchDescription": "利用可能な場合、選択したモデルプロバイダーのネイティブ検索を使用します。MCP サーバーは不要です。",
+			"webSearchAria": "ネイティブのウェブ検索を有効にする",
+			"codeMode": "コードモード",
+			"codeModeReadDescription": "サンドボックス内のスクリプトから MCP ツールを呼び出せます。",
+			"codeModeDescription": "エージェントがサンドボックス内のスクリプトから MCP ツールを呼び出せるようにし、呼び出しの連結や大きな結果の処理を可能にします。承認が必要なツールは引き続き直接呼び出されます。",
+			"codeModeAria": "コードモードを有効にする",
+			"codeModeNeedsSandboxAria": "コードモードにはサンドボックスが必要です",
+			"needsSandbox": "サンドボックスが必要",
+			"needsSandboxDescription": "コードモードでは MCP ツールをスクリプトから実行するため、スクリプトの実行環境が必要です。有効にするには「サンドボックス」タブでサンドボックスを追加してください。",
+			"browser": "ブラウザー",
+			"browserReadDescription": "デスクトップアプリで会話の横に表示されるブラウザーです。",
+			"browserDescription": "デスクトップアプリで会話の横にブラウザーを開き、閲覧やフォーム入力を行ったり、手順を一つずつ案内したりします。デスクトップアプリが開いている間のみ使用できます。",
+			"browserAria": "ブラウザーを有効にする"
+		},
+		"toolDiscovery": {
+			"title": "AI によるツール検出",
+			"readDescription": "必要に応じて関連するツールのスキーマを読み込みます。",
+			"description": "完全なスキーマを読み込む前に、関連する MCP ツールを探します。有効なツールはすべて引き続き検出可能です。",
+			"modes": {
+				"disabled": "即時",
+				"lazy": "オンデマンド",
+				"local": "精密"
+			},
+			"descriptions": {
+				"disabled": "すべての MCP スキーマを読み込む",
+				"lazy": "プロンプトごとにサーバーを選ぶ",
+				"local": "状況に応じてツールを取得する"
+			}
+		}
+	},
+	"identity": {
+		"change": "エージェントのアイデンティティを変更",
+		"type": "アイデンティティの種類",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "絵文字",
+			"image": "画像"
+		},
+		"customFurColor": "毛の色をカスタマイズ",
+		"shape": "形 {shape}",
+		"customAgentColor": "エージェントの色をカスタマイズ",
+		"image": "エージェントの画像"
+	},
+	"langfuse": {
+		"loadingVersions": "バージョンを読み込み中…",
+		"publishedNotice": "v{version} をラベル {label} で公開しました。ここに表示されている本番バージョンは変更されていません。",
+		"adminsOnly": "Langfuse に公開できるのはワークスペースの管理者だけです。",
+		"noVersions": "Langfuse のバージョンはまだありません。エージェントを保存してから、このタブで指示を公開してください。",
+		"version": "Langfuse のバージョン",
+		"selectVersion": "バージョンを選択",
+		"noCommitMessage": "コミットメッセージなし",
+		"pickedNoticeAdmin": "保存すると、<strong>v{version}</strong> が Langfuse の本番バージョンになります。",
+		"pickedNoticeMember": "保存すると、<strong>v{version}</strong> がこのエージェントの指示になります。Langfuse の本番バージョンは変更されません。",
+		"replace": {
+			"title": "未保存の編集内容を置き換えますか？",
+			"description": "v{version} を読み込むと、現在の指示が置き換えられます。未保存の変更は失われます。",
+			"confirm": "置き換える"
+		},
+		"manageTitle": "エージェントの指示を Langfuse で管理",
+		"manageDescription": "保存済みの指示を本番プロンプトとして公開します。外部から利用できるよう、Langfuse がバージョン履歴を保持します。",
+		"firstVersionPlaceholder": "{name} の最初のバージョンを公開",
+		"diverged": "Langfuse の本番プロンプトとエージェントの指示に差異があります。",
+		"commitMessagePlaceholder": "コミットメッセージ（任意）"
+	},
+	"langfusePublish": {
+		"title": "Langfuse に公開",
+		"description": "保存済みの指示を新しいプロンプトバージョンとして公開する前に、ラベルと公開設定を確認してください。",
+		"commitMessage": "コミットメッセージ",
+		"label": "ラベル",
+		"publicConfig": "公開設定",
+		"publicConfigWarning": "この設定は、Langfuse プロジェクトにアクセスできるすべてのユーザーに表示されます。認証情報、トークン、シークレットは含めないでください。認証情報、クエリパラメーター、フラグメントを含む URL は拒否されます。",
+		"publish": "公開",
+		"publishing": "公開中…",
+		"reachError": "Langfuse に接続できませんでした",
+		"publishError": "Langfuse に公開できませんでした"
+	},
+	"list": {
+		"deletePermanently": "完全に削除",
+		"archive": "アーカイブ",
+		"archiving": "アーカイブ中…",
+		"actionFailed": "操作に失敗しました。",
+		"bulkDelete": {
+			"title": "選択したエージェントを完全に削除しますか？",
+			"description": "エージェント、そのツール接続、およびそれらを使ったすべての会話が完全に削除されます。"
+		},
+		"bulkArchive": {
+			"title": "選択したエージェントをアーカイブしますか？",
+			"description": "アーカイブしたエージェントはチャットや自動化で使えなくなりますが、後で復元できます。"
+		},
+		"empty": {
+			"archived": {
+				"title": "アーカイブ済みのエージェントはありません",
+				"subtitle": "アーカイブしたエージェントはここに表示され、復元または完全な削除ができます。"
+			},
+			"none": {
+				"title": "最初のエージェントを作成しましょう",
+				"subtitle": "エージェントは、チームのタスクの自動化やデータツールへのアクセスを支援します。",
+				"action": "エージェントを作成"
+			},
+			"search": {
+				"title": "エージェントが見つかりません",
+				"subtitle": "検索条件を変えてお試しください。",
+				"action": "検索をクリア"
+			},
+			"filter": {
+				"title": "このフィルターに一致するエージェントはありません",
+				"subtitle": "別の公開範囲フィルターを選択してください。"
+			}
+		},
+		"defaultGroup": "デフォルト"
+	},
+	"mcpServer": {
+		"allTools": "すべてのツール",
+		"allToolsDescription": "すべてのツールに同じ承認ポリシーを適用します",
+		"moreTools": "{count, plural, other {さらに # 個のツールがあります。スクロールして読み込んでください}}",
+		"allowDuringRuns": "自動実行中にこの MCP サーバーを許可",
+		"settingsAria": "{name} の設定",
+		"requestFailed": {
+			"title": "ツールを読み込めませんでした",
+			"detail": "Harnesst はツールのリクエストを完了できませんでした。",
+			"action": "サーバーの状態を確認して、もう一度お試しください。"
+		},
+		"status": {
+			"unavailable": "利用不可",
+			"connected": "接続済み",
+			"notConnected": "未接続"
+		},
+		"checkAgain": "再確認",
+		"connect": {
+			"title": "アカウントを接続",
+			"apiKey": "このサーバーには、ご自身の API キーが必要です。",
+			"headers": "このサーバーには、ご自身の HTTP ヘッダーの値が必要です。",
+			"auth": "このサーバーには認証が必要です。",
+			"button": "接続"
+		},
+		"loadingTools": "ツールを読み込み中…",
+		"unavailable": {
+			"title": "サーバーが一時的に利用できません",
+			"description": "エージェントは応答できますが、このサーバーのツールはスキップされます。"
+		},
+		"noTools": "利用できる有効なツールはありません",
+		"seeDescriptions": "説明をすべて表示",
+		"disable": "{name} を無効にする"
+	},
+	"page": {
+		"title": "エージェント",
+		"intro": "チームのツールに接続されたアシスタントです。チャットで話しかけたり、トリガーでスケジュール実行したりできます。",
+		"searchPlaceholder": "エージェントを検索…",
+		"newAgent": "新しいエージェント",
+		"tabs": {
+			"active": "有効",
+			"archived": "アーカイブ済み"
+		},
+		"forbidden": {
+			"title": "権限が不足しています",
+			"message": "エージェントを作成するには、編集者以上の権限が必要です。"
+		}
+	},
+	"permissions": {
+		"save": "権限を保存",
+		"searchPlaceholder": "名前またはメールアドレスでユーザーを検索…",
+		"unnamed": "名前なし",
+		"noUsers": "ユーザーが見つかりません。",
+		"remove": "{name} を削除",
+		"user": "ユーザー",
+		"empty": "権限が設定されていません。ユーザーを検索して追加してください。"
+	},
+	"roles": {
+		"owner": "オーナー",
+		"admin": "管理者",
+		"editor": "編集者",
+		"member": "メンバー"
+	},
+	"sandbox": {
+		"allowDuringRuns": "自動実行中にこのサンドボックスを許可",
+		"enableByDefault": "このサンドボックスをデフォルトで有効にする",
+		"disable": "{name} を無効にする",
+		"tools": {
+			"execute": "環境内でシェルコマンドを実行します",
+			"ls": "ディレクトリ内のファイルをメタデータ（サイズ、更新日時）付きで一覧表示します",
+			"read_file": "ファイルの内容を行番号付きで読み込みます。大きなファイルには offset/limit を指定できます",
+			"write_file": "新しいファイルを作成します",
+			"edit_file": "ファイル内の文字列を完全一致で置換します（一括置換モードあり）",
+			"glob": "パターンに一致するファイルを検索します（例: **/*.py）",
+			"grep": "ファイルの内容を検索します。出力モードは複数あります（ファイル名のみ、前後の行を含む内容、件数）"
+		}
+	},
+	"serverDefaults": {
+		"title": "{name} の設定",
+		"description": "新しい会話でこのサーバーをどう開始するかを設定します。",
+		"enabledInNew": "新しい会話で有効",
+		"lazyOverride": "オンデマンドモードでは、すべての会話で有効になります。",
+		"perConversation": "ユーザーは会話ごとにオン・オフを切り替えられます。",
+		"explanation": "このエージェントのツール検出はリソースの選択（「即時」または「精密」）を使用します。モデルには、会話で有効な MCP サーバーのツールだけが見えます。これをオフにすると、誰かが有効にするまで {name} は新しい会話に含まれません。",
+		"lazyExplanation": "オンデマンドモードでは、すべてのサーバーが有効になり、ルーターがメッセージごとに関連するサーバーを選ぶため、この設定は効果がありません。「オンデマンド」または「すべて強制」に切り替えた会話も同様です。"
+	},
+	"sideChannels": {
+		"title": "サイドチャネル",
+		"add": "サイドチャネルを追加",
+		"intro": "外部の会話からこのエージェントを操作できるようにします。",
+		"checking": "接続を確認中…",
+		"empty": "サイドチャネルは設定されていません",
+		"noMatch": "「{query}」に一致するサイドチャネルはありません",
+		"configure": "設定",
+		"pickerDescription": "このエージェントと話せる場所を選択します。",
+		"providers": {
+			"slack": "Slack ワークスペースに専用のボットをインストールします。",
+			"telegram": "BotFather のボットを接続して、ダイレクトメッセージやグループで使います。",
+			"whatsApp": "専用の Meta アプリと Cloud API の電話番号を接続します。"
+		},
+		"slackWorkspace": "Slack ワークスペース",
+		"telegramBot": "Telegram ボット",
+		"status": {
+			"workspaceDisabled": "ワークスペースで無効",
+			"connected": "接続済み",
+			"paused": "一時停止中"
+		},
+		"errors": {
+			"load": "一部のサイドチャネルの接続を読み込めませんでした。",
+			"saveSlack": "Slack の接続を保存できませんでした。",
+			"telegramPhoto": "ボットは接続されましたが、プロフィール写真を設定できませんでした。",
+			"saveTelegram": "Telegram の接続を保存できませんでした。",
+			"saveWhatsApp": "WhatsApp の接続を保存できませんでした。",
+			"disconnectSlack": "Slack ボットの接続を解除できませんでした。",
+			"disconnectTelegram": "Telegram ボットの接続を解除できませんでした。",
+			"disconnectWhatsApp": "WhatsApp の接続を解除できませんでした。"
+		},
+		"disconnect": {
+			"title": "{name} の接続を解除しますか？",
+			"confirm": "接続を解除",
+			"slackFallback": "この Slack ワークスペース",
+			"telegramFallback": "この Telegram ボット",
+			"whatsAppFallback": "この WhatsApp 番号",
+			"slackDescription": "新しい Slack メッセージはエージェントに届かなくなります。既存の {appName} の会話は引き続き利用できます。",
+			"telegramDescription": "新しい Telegram メッセージはエージェントに届かなくなります。既存の {appName} の会話は引き続き利用できます。",
+			"whatsAppDescription": "新しい WhatsApp メッセージはエージェントに届かなくなります。既存の {appName} の会話は引き続き利用できます。"
+		}
+	},
+	"skills": {
+		"title": "スキル",
+		"unknownSkill": "不明なスキル",
+		"add": "スキルを追加",
+		"addNamed": "{name} を追加",
+		"allowDuringRuns": "自動実行中にこのスキルを許可",
+		"enableByDefault": "このスキルをデフォルトで有効にする",
+		"scriptsInactive": "このエージェントはコードを実行しないため、{count, plural, other {# 個のスクリプトはここでは実行されません}}。指示は引き続き適用されます。",
+		"turnOnCodeExecution": "コード実行をオンにする",
+		"view": "スキルを表示",
+		"disable": "{name} を無効にする",
+		"noMatch": "「{query}」に一致するスキルはありません",
+		"empty": "有効なスキルはありません",
+		"dialogDescription": "ワークスペース内のすべてのスキルです。指示はすべてのエージェントに適用されますが、スクリプトはコード実行が有効なエージェントでのみ実行されます。",
+		"searchPlaceholder": "スキルを検索…",
+		"scriptsWontRun": "このエージェントはコードを実行しないため、スクリプトはここでは実行されません",
+		"noSkills": "ワークスペースにはまだスキルがありません。<link>作成する</link>。",
+		"allEnabled": "すべてのスキルがすでに有効です。"
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "エージェントの Slack 設定手順",
+			"modes": {
+				"manifest": "マニフェスト",
+				"manual": "手動"
+			},
+			"setup": "セットアップ",
+			"sameEmail": "Slack と {appName} のメンバーは同じメールアドレスを使用する必要があります。",
+			"icon": {
+				"title": "アプリのアイコンを設定",
+				"p1": "Slack のマニフェストにはアイコンを含められないため、エージェントのアイコンを一度だけアップロードします。下からダウンロードし、<strong>Settings → Basic Information</strong> を開いて <strong>Display Information</strong> までスクロールし、<strong>App icon & Preview</strong> にアップロードしてください。",
+				"p2": "Slack は 512〜2000 px の正方形の画像に対応しているため、このファイルはそのまま使えます。Slack はアイコンをすぐに保存し、ボットがすでに投稿したすべてのメッセージにも表示します。"
+			},
+			"manifest": {
+				"apply": {
+					"title": "エージェントのマニフェストを適用",
+					"p1": "新しいアプリの場合は、<link>Slack API Apps</link> を開いて <strong>Create New App → From a manifest</strong> を選び、ワークスペースを選択します。既存のアプリの場合は、<strong>Settings → App Manifest</strong> を開きます。この JSON を貼り付けて変更を適用してください。これにより Slack の現在の <strong>Agent view</strong> が有効になり、このボットは通常のアプリとして動作するだけでなく、Agents メニューから利用できるようになります。",
+					"copyLabel": "Slack アプリのマニフェスト",
+					"p2": "このマニフェストは、意図的に <strong>Bot Token Scopes</strong> だけで権限を付与しています。このサイドチャネルは <code>xoxb-</code> のボットトークンを使用し、<strong>User Token Scopes</strong> は使用しません。",
+					"p3": "<code>groups:history</code> が含まれているため、エージェントはプライベートチャンネルのスレッドで過去のメッセージを読むことができます。このスコープが追加される前にアプリをインストールした場合は、マニフェストを再適用してアプリを再インストールしてください。"
+				},
+				"install": {
+					"title": "アプリをインストール",
+					"p1": "通常、Slack はマニフェストの適用直後にアプリのインストールを求めるため、すでに完了している場合があります。スキップした場合や再インストールが必要な場合は、<strong>OAuth & Permissions</strong> を開いて <strong>Install to Workspace</strong> または <strong>Reinstall to Workspace</strong> をクリックしてください。"
+				},
+				"credentials": {
+					"title": "認証情報をコピー",
+					"p1": "<strong>OAuth & Permissions</strong> で、<code>xoxb-</code> で始まる <strong>Bot User OAuth Token</strong> をコピーします。<code>xoxp-</code> のユーザートークンは使用しないでください。",
+					"p2": "次に <strong>Settings → Basic Information</strong> を開きます。<strong>App Credentials</strong> で <strong>Signing Secret</strong> の横にある <strong>Show</strong> をクリックしてコピーします。"
+				},
+				"verify": {
+					"title": "保存して確認",
+					"p1": "設定フォームに戻り、両方の認証情報を貼り付けてボットを有効にし、保存します。",
+					"p2": "その後 Slack の <strong>Event Subscriptions</strong> に戻り、Request URL がまだ確認されていない場合は <strong>Retry</strong> をクリックします。ボットのイベント、インタラクティビティ、権限はマニフェストで設定済みで、Socket Mode も無効になっています。"
+				},
+				"pin": {
+					"title": "エージェントを開くかピン留めする",
+					"p1": "Slack の右上付近にある <strong>Agents</strong> メニューを開いてこのボットを選択し、表示されたら保持またはピン留めします。これで、メッセージタブで専用のエージェントとして開けるようになります。",
+					"p2": "パブリックチャンネルに招待して、メンションで依頼することもできます。返信はチャンネルに表示され、{appName} は送信者がこのエージェントを使えるかどうかを確認します。"
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "Slack アプリを作成",
+					"p1": "<link>Slack API Apps</link> を開いて <strong>Create New App → From scratch</strong> を選び、Slack ワークスペースを選択します。"
+				},
+				"socket": {
+					"title": "Socket Mode を無効にする",
+					"p1": "<strong>Settings → Socket Mode</strong> を開いてオフにします。{appName} は公開 HTTP のコールバック URL を使用します。Socket Mode が有効な間、Slack は Request URL の欄を表示しません。"
+				},
+				"agent": {
+					"title": "エージェント機能を有効にする",
+					"p1": "<strong>Features → Agents</strong> を開いて Agent 機能を有効にし、エージェントの短い説明を追加します。従来の Assistant エクスペリエンスではなく、現在の <strong>Agent messaging experience</strong> を選んでください。これにより、ボットが Slack の Agents メニューに表示されます。",
+					"p2": "次に <strong>Features → App Home</strong> を開きます。<strong>Messages Tab</strong> を有効にしてユーザーがそこからメッセージを送れるようにし、Home タブは無効のままにします。"
+				},
+				"scopes": {
+					"title": "ボットの権限を追加",
+					"p1": "<strong>OAuth & Permissions</strong> で、次の <strong>Bot Token Scopes</strong> を追加します:",
+					"p2": "<strong>User Token Scopes</strong> には追加しないでください。Harnesst は <code>xoxb-</code> のボットトークンを使用し、<code>xoxp-</code> のユーザートークンは使用しません。",
+					"p3": "履歴のスコープにより、エージェントはメンションされたスレッドの過去のメッセージを読めます。<code>groups:history</code> はプライベートチャンネルを対象とし、これがないとエージェントはそこで自分をメンションしたメッセージしか見られません。チャンネルの読み取りスコープにより、エージェントは投稿前におおよその名前から最適なチャンネルを探せます。パブリックの書き込みスコープにより、エージェントはパブリックチャンネルに投稿できます。プライベートチャンネルには引き続き招待が必要です。リアクションのスコープにより、既存のリアクションの理解、メンションへの応答、依頼された絵文字リアクションの追加ができます。"
+				},
+				"install": {
+					"title": "インストールして認証情報をコピー",
+					"p1": "<strong>OAuth & Permissions</strong> からアプリをインストールまたは再インストールし、<code>xoxp-</code> のユーザートークンではなく、<code>xoxb-</code> で始まる <strong>Bot User OAuth Token</strong> をコピーします。",
+					"p2": "<strong>Settings → Basic Information → App Credentials</strong> で、<strong>Signing Secret</strong> の横にある <strong>Show</strong> をクリックしてコピーします。"
+				},
+				"events": {
+					"title": "ボットのイベントを購読",
+					"p1": "<strong>Event Subscriptions</strong> でイベントを有効にし、下の URL を貼り付けます。<strong>Subscribe to bot events</strong> で <strong>Add Bot User Event</strong> をクリックし、<code>app_mention</code>、<code>message.channels</code>、<code>message.groups</code>、<code>message.im</code>、<code>message.mpim</code> を追加します。<strong>Subscribe to events on behalf of users</strong> は使用しないでください。",
+					"copyLabel": "イベントのリクエスト URL"
+				},
+				"interactivity": {
+					"title": "インタラクティビティを有効にする",
+					"p1": "<strong>Interactivity & Shortcuts</strong> でインタラクティビティを有効にし、この URL を <strong>Request URL</strong> に貼り付けます。欄が表示されない場合は、先に Socket Mode を無効にしてください。",
+					"copyLabel": "インタラクションのリクエスト URL"
+				},
+				"shortcut": {
+					"title": "メッセージショートカットを追加",
+					"p1": "同じく <strong>Interactivity & Shortcuts</strong> で <strong>Create New Shortcut</strong> をクリックし、<strong>On messages</strong> を選びます。",
+					"p2": "名前に <strong>Ask agent about message</strong>、コールバック ID に <code>agent_message_shortcut</code>、説明に <strong>Use this message as context for the agent</strong> を設定します。"
+				},
+				"test": {
+					"title": "再インストールしてテスト",
+					"p1": "Slack が新しい Agent のスコープを付与するよう、アプリを再インストールします。ここに戻り、<code>xoxb-</code> トークンと Signing Secret を保存します。",
+					"p2": "Slack の右上付近にある <strong>Agents</strong> メニューを開き、このボットを選択してピン留めまたは保持します。チャンネルに招待してメンションすることもできます。"
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Slack ボットを作成",
+				"configured": "Slack の接続",
+				"new": "Slack サイドチャネルを追加"
+			},
+			"descriptions": {
+				"guide": "1 つの Slack アプリで、このエージェントを Slack の Agents メニューに表示します。",
+				"configured": "{name} に接続済みです。",
+				"fallback": "Slack ワークスペース",
+				"new": "Slack ワークスペースでこのエージェント専用のアイデンティティを用意します。"
+			},
+			"workspaceDisabled": "このワークスペースでは Slack が無効です。ボットの準備は今すぐできますが、応答できるようにするには管理者が Slack を有効にする必要があります。",
+			"install": {
+				"review": "Slack のインストールを確認",
+				"title": "Slack にインストール",
+				"description": "Slack アプリを作成してワークスペースにインストールし、コールバック URL を設定します。"
+			},
+			"credentials": {
+				"title": "Slack の認証情報を追加",
+				"description": "作成した Slack アプリから両方の値をコピーしてください。",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "Slack でのツール検出",
+			"accept": "Slack からのリクエストを受け付ける",
+			"mention": {
+				"title": "チャンネルのスレッドでは @メンションを必須にする",
+				"description": "このボットをメンションしていないチャンネルの返信は無視します。ダイレクトメッセージは常に受け付けます。"
+			},
+			"thinking": {
+				"title": "処理中のメッセージを表示",
+				"description": "エージェントが応答を準備している間、「Working on it…」のような一時的なメッセージを投稿します。"
+			}
+		}
+	},
+	"subagents": {
+		"title": "サブエージェント",
+		"unknownAgent": "不明なエージェント",
+		"isSubagent": "このエージェントはすでにサブエージェントとして使われているため、サブエージェントを持つことはできません。",
+		"add": "サブエージェントを追加",
+		"allowDuringRuns": "自動実行中にこのサブエージェントを許可",
+		"enableByDefault": "このサブエージェントをデフォルトで有効にする",
+		"open": "サブエージェントを開く",
+		"disable": "{name} を無効にする",
+		"noMatch": "「{query}」に一致するサブエージェントはありません",
+		"empty": "サブエージェントは設定されていません"
+	},
+	"table": {
+		"selectAllAgents": "すべてのエージェントを選択",
+		"selectAll": "すべて選択",
+		"columns": {
+			"mcpServers": "MCP サーバー",
+			"subagents": "サブエージェント",
+			"visibility": "公開範囲",
+			"owner": "オーナー",
+			"access": "アクセス",
+			"thisMonth": "今月"
+		},
+		"openMcpServer": "MCP サーバー {name} を開く",
+		"openAgent": "エージェント {name} を開く",
+		"chat": "チャット",
+		"empty": "エージェントはありません。"
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "Telegram ボットの設定手順",
+			"heading": "BotFather での設定",
+			"footer": "各 Telegram ボットはこのエージェント専用に接続されます。",
+			"open": {
+				"title": "BotFather を開く",
+				"p1": "<link>Telegram の @BotFather</link> を開きます。BotFather は、ボットを作成・管理するための Telegram 公式のボットです。",
+				"p2": "アカウントに認証バッジがあり、ユーザー名が <code>@BotFather</code> であることを確認してください。"
+			},
+			"newBot": {
+				"title": "新しいボットを作成",
+				"p1": "BotFather に <code>/newbot</code> コマンドを送信します。",
+				"p2": "BotFather から、まず表示名、次に一意のユーザー名を尋ねられます。"
+			},
+			"identity": {
+				"title": "アイデンティティを決める",
+				"p1": "エージェントのわかりやすい表示名を決めます。これは会話で相手に表示される名前です。",
+				"p2": "次に、<code>bot</code> で終わる一意のユーザー名を決めます（例: <code>acme_support_bot</code>）。",
+				"p3": "プロフィール写真は設定不要です。接続を保存すると、エージェントのアイコンがボットに設定されます。自分で設定する場合は、BotFather に <code>/setuserpic</code> とこのファイルを送信してください。"
+			},
+			"token": {
+				"title": "ボットトークンをコピー",
+				"p1": "BotFather から <code>123456:ABC-DEF1234...</code> のようなボットトークンが返されます。値全体をコピーしてください。",
+				"p2": "このトークンは外部に漏らさないでください。トークンを持っている人は誰でもボットを操作できます。Harnesst はトークンを暗号化して保存します。"
+			},
+			"groups": {
+				"title": "グループのコンテキストを有効にする",
+				"p1": "エージェントをグループで使う場合は、BotFather に <code>/setprivacy</code> を送信してこのボットを選択し、<strong>Disable</strong> を選びます。",
+				"p2": "これにより、ボットはグループのコンテキストを 30 日間保持できます。メンションとフォーラムのトピックも引き続き利用できます。"
+			},
+			"save": {
+				"title": "貼り付けて保存",
+				"p1": "前のウィンドウに戻り、<strong>ボットトークン</strong>にトークンを貼り付けて、接続を保存します。",
+				"p2": "保存後、このエージェントを使いたい Telegram グループにボットを追加してください。"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Telegram ボットを作成",
+				"configured": "Telegram の接続",
+				"new": "Telegram サイドチャネルを追加"
+			},
+			"descriptions": {
+				"guide": "Telegram 公式の BotFather で専用のボットを作成します。",
+				"configured": "@{name} に接続済みです。",
+				"fallback": "Telegram ボット",
+				"new": "Telegram でこのエージェント専用のアイデンティティを用意します。"
+			},
+			"setup": {
+				"review": "BotFather での設定を確認",
+				"start": "BotFather で設定",
+				"description": "ボットを作成し、ユーザー名を決めて、トークンをコピーします。"
+			},
+			"credentials": {
+				"title": "Telegram の認証情報を追加",
+				"description": "作成した BotFather のボットのトークンをコピーしてください。",
+				"openBot": "ボットを開く",
+				"botToken": "ボットトークン"
+			},
+			"photo": {
+				"title": "プロフィール写真",
+				"replace": "ボットの Telegram の写真をエージェントのアイコンに置き換えます。",
+				"useOnSave": "保存後、エージェントのアイコンをボットの写真として使用します。",
+				"apply": "アイコンを適用",
+				"switchAria": "エージェントのアイコンをプロフィール写真として使用",
+				"updated": "Telegram のプロフィール写真を更新しました。",
+				"failed": "プロフィール写真を設定できませんでした。"
+			},
+			"discoveryTitle": "Telegram でのツール検出",
+			"accept": "Telegram からのリクエストを受け付ける",
+			"mention": {
+				"title": "グループでは @メンションを必須にする",
+				"description": "実行を開始するのはメンションだけです。その他のメッセージはコンテキストとして引き続き利用できます。"
+			}
+		}
+	},
+	"threads": {
+		"untitled": "無題の会話",
+		"unknownUser": "不明なユーザー",
+		"loadError": "会話を読み込めませんでした。",
+		"columns": {
+			"conversation": "会話",
+			"user": "ユーザー",
+			"source": "ソース",
+			"created": "作成日時"
+		},
+		"breadcrumbAgents": "エージェント",
+		"breadcrumbAgent": "エージェント",
+		"title": "会話の履歴",
+		"intro": "ワークスペース全体でのこのエージェントとのすべての会話を、新しい順に表示します。",
+		"backTo": "{name} に戻る",
+		"forbidden": {
+			"title": "権限が不足しています",
+			"message": "このエージェントの会話を表示する権限がありません。"
+		},
+		"retry": "再試行",
+		"empty": "このエージェントとの会話はまだありません。",
+		"itemLabel": "{count, plural, other {会話}}"
+	},
+	"tool": {
+		"accept": "許可",
+		"reject": "拒否",
+		"acceptForTrigger": "このトリガーで {name} を許可",
+		"rejectForTrigger": "このトリガーで {name} を拒否"
+	},
+	"toolList": {
+		"mcpServers": "MCP サーバー",
+		"collapseAll": "すべて折りたたむ",
+		"expandAll": "すべて展開",
+		"addServer": "サーバーを追加",
+		"noServersMatch": "「{query}」に一致する MCP サーバーはありません",
+		"noServers": "有効な MCP サーバーはありません",
+		"sandboxes": "サンドボックス",
+		"addSandbox": "サンドボックスを追加",
+		"noSandboxesMatch": "「{query}」に一致するサンドボックスはありません",
+		"noSandbox": "有効なサンドボックスはありません",
+		"turnOffCodeExecution": {
+			"title": "コード実行をオフにしますか？",
+			"confirm": "オフにする",
+			"description": "{count, plural, other {有効な # 個のスキルがスクリプトなしで動作することになります: <strong>{names}</strong>。スキルは有効なままで指示も引き続き適用されますが、スクリプトはスキップされます。}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "MCP サーバー {name}",
+		"subtitle": "この MCP サーバーで利用できるすべてのツールの一覧です。",
+		"status": {
+			"always_allow": "常に許可",
+			"needs_approval": "承認が必要",
+			"disabled": "無効"
+		},
+		"noDescription": "説明はありません。",
+		"copyFailed": "コピーできませんでした",
+		"copyMarkdown": "Markdown としてコピー"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind}（一時停止中）",
+		"empty": "このエージェントを実行するトリガーはまだありません。"
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "WhatsApp の設定手順",
+			"heading": "Meta Cloud API の設定",
+			"footer": "各 WhatsApp 番号はこのエージェント専用に接続されます。",
+			"app": {
+				"title": "Meta アプリを作成",
+				"p1": "<link>Meta for Developers</link> を開いてビジネスアプリを作成し、<strong>WhatsApp</strong> プロダクトを追加します。",
+				"p2": "アイデンティティと Webhook のライフサイクルを独立させるため、このエージェント専用の Meta アプリと電話番号を使用してください。"
+			},
+			"phone": {
+				"title": "電話番号を接続",
+				"p1": "<strong>WhatsApp / API Setup</strong> で、このエージェントが使う電話番号を追加または選択します。",
+				"p2": "<strong>Phone number ID</strong> と <strong>WhatsApp Business Account ID</strong> をコピーします。これらは数値の識別子で、表示される電話番号ではありません。"
+			},
+			"token": {
+				"title": "永続トークンを作成",
+				"p1": "Meta のビジネス設定でシステムユーザーを作成し、アプリと WhatsApp アカウントへのアクセス権を付与します。<code>whatsapp_business_messaging</code> と <code>whatsapp_business_management</code> を持つ永続アクセストークンを生成します。",
+				"p2": "本番の接続には、API Setup ページの一時トークンを使用しないでください。"
+			},
+			"webhook": {
+				"title": "Webhook を設定",
+				"p1": "<strong>WhatsApp / Configuration</strong> で、Webhook の下にある <strong>Edit</strong> を選び、次の値を入力します。",
+				"callbackUrl": "コールバック URL",
+				"verifyToken": "検証トークン",
+				"saveFirst": "まず接続を保存してから、このガイドを開き直して、この接続専用のコールバック URL と検証トークンをコピーしてください。",
+				"p2": "Meta がコールバックを確認したら、WhatsApp Business Account で <code>messages</code> フィールドを購読します。"
+			},
+			"secret": {
+				"title": "アプリシークレットをコピー",
+				"p1": "<strong>App settings / Basic</strong> を開き、<strong>App secret</strong> を表示してコピーします。Harnesst はこれを使って、Webhook のリクエストが Meta から送られたものであることを確認します。",
+				"p2": "アプリシークレットとアクセストークンは外部に漏らさないでください。どちらも暗号化して保存され、API から返されることはありません。"
+			},
+			"test": {
+				"title": "保存してテスト",
+				"p1": "設定フォームに戻り、アクセストークン、アプリシークレット、ビジネスアカウント ID、電話番号 ID を入力します。",
+				"p2": "接続を有効にして保存し、接続した番号に WhatsApp メッセージを送信します。24 時間のカスタマーサービス期間外にエージェントが会話を始める場合、Meta から承認済みのテンプレートが求められることがあります。"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "Meta Cloud API を接続",
+				"configured": "WhatsApp の接続",
+				"new": "WhatsApp サイドチャネルを追加"
+			},
+			"descriptions": {
+				"guide": "このエージェントに専用の Meta アプリと電話番号を用意します。",
+				"configured": "{name} に接続済みです。",
+				"fallback": "WhatsApp 番号",
+				"new": "WhatsApp Cloud API を通じてメッセージを受信し、返信します。"
+			},
+			"setup": {
+				"review": "Meta の設定を確認",
+				"start": "Meta Cloud API を設定",
+				"description": "アプリを作成し、番号を接続して、Webhook を設定します。"
+			},
+			"credentials": {
+				"title": "Meta の認証情報を追加",
+				"description": "このアプリの識別子と永続的な認証情報を使用してください。",
+				"businessAccountId": "ビジネスアカウント ID",
+				"phoneNumberId": "電話番号 ID",
+				"accessToken": "アクセストークン",
+				"accessTokenPlaceholder": "永続アクセストークン",
+				"appSecret": "アプリシークレット",
+				"appSecretPlaceholder": "Meta アプリシークレット",
+				"verifiedIdentity": "確認済みのアイデンティティ: <value>{identity}</value>"
+			},
+			"discoveryTitle": "WhatsApp でのツール検出",
+			"accept": "WhatsApp からのリクエストを受け付ける",
+			"typing": {
+				"title": "入力中インジケーターを表示",
+				"description": "エージェントが応答を準備している間、処理中であることを表示します。"
+			},
+			"calloutsDescription": "エージェントがツールを使っている間、短い進捗メッセージを送信します。"
+		}
+	}
+}

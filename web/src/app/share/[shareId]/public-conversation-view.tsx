@@ -20,6 +20,7 @@ import {
 	MessageSquare,
 } from "lucide-react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ImageGallery } from "@/components/artifacts/image-gallery";
 import { AgentGlyph } from "@/components/ui/botmoji";
@@ -70,10 +71,20 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 
-function formatBytes(size: number): string {
-	if (size < 1024) return `${size} B`;
-	if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-	return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+type ShareT = ReturnType<typeof useTranslations<"share">>;
+
+function formatBytes(size: number, t: ShareT, locale: string): string {
+	if (size < 1024) return t("units.bytes", { size: String(size) });
+	const oneDecimal = new Intl.NumberFormat(locale, {
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1,
+	});
+	if (size < 1024 * 1024) {
+		return t("units.kilobytes", { size: oneDecimal.format(size / 1024) });
+	}
+	return t("units.megabytes", {
+		size: oneDecimal.format(size / (1024 * 1024)),
+	});
 }
 
 function toolLabel(name: string): string {
@@ -207,10 +218,10 @@ function promptTimingsByMessageIndex(
 	return timings;
 }
 
-function formatPromptTimestamp(value: string): string | null {
+function formatPromptTimestamp(value: string, locale: string): string | null {
 	const date = new Date(value);
 	if (!Number.isFinite(date.getTime())) return null;
-	return new Intl.DateTimeFormat(undefined, {
+	return new Intl.DateTimeFormat(locale, {
 		weekday: "short",
 		day: "numeric",
 		month: "short",
@@ -219,13 +230,19 @@ function formatPromptTimestamp(value: string): string | null {
 	}).format(date);
 }
 
-function formatCost(amount: string): string {
+function formatCost(amount: string, locale: string): string {
 	const value = Number(amount);
-	return value > 0 && value < 0.01 ? "<\u20090.01$" : `${value.toFixed(2)}$`;
+	const cents = new Intl.NumberFormat(locale, {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: 2,
+	});
+	return value > 0 && value < 0.01
+		? `<\u2009${cents.format(0.01)}$`
+		: `${cents.format(value)}$`;
 }
 
-function formatExactCost(amount: string): string {
-	return `${Number(amount).toLocaleString("en-US", {
+function formatExactCost(amount: string, locale: string): string {
+	return `${Number(amount).toLocaleString(locale, {
 		maximumFractionDigits: 10,
 	})}$`;
 }
@@ -233,19 +250,21 @@ function formatExactCost(amount: string): string {
 type PublicConversationCost = NonNullable<PublicConversation["cost"]>;
 
 function PublicCostBreakdown({ cost }: { cost: PublicConversationCost }) {
+	const t = useTranslations("share.cost");
+	const locale = useLocale();
 	const pricedCallCount = cost.call_count - cost.unpriced_call_count;
 	const usage = cost.usage_details;
 	const amounts = cost.cost_details;
 	if (usage && amounts) {
 		const rows = [
-			["Input", usage.input, amounts.input],
-			["Cached input", usage.input_cache_read, amounts.input_cache_read],
+			["input", usage.input, amounts.input],
+			["cachedInput", usage.input_cache_read, amounts.input_cache_read],
 			[
-				"Cache write",
+				"cacheWrite",
 				usage.input_cache_creation,
 				amounts.input_cache_creation,
 			],
-			["Output", usage.output, amounts.output],
+			["output", usage.output, amounts.output],
 		] as const;
 		return (
 			<div className="text-[12px]">
@@ -253,37 +272,39 @@ function PublicCostBreakdown({ cost }: { cost: PublicConversationCost }) {
 					<thead>
 						<tr className="text-meta">
 							<th className="pb-1 text-left font-medium" />
-							<th className="pb-1 text-right font-medium">Tokens</th>
-							<th className="pb-1 pl-4 text-right font-medium">Cost</th>
+							<th className="pb-1 text-right font-medium">{t("tokens")}</th>
+							<th className="pb-1 pl-4 text-right font-medium">{t("cost")}</th>
 						</tr>
 					</thead>
 					<tbody>
 						{rows.map(([label, tokens, amount]) => (
 							<tr key={label}>
-								<td className="py-0.5 text-subtle">{label}</td>
+								<td className="py-0.5 text-subtle">{t(label)}</td>
 								<td className="py-0.5 text-right">
-									{tokens.toLocaleString("en-US")}
+									{tokens.toLocaleString(locale)}
 								</td>
 								<td className="py-0.5 pl-4 text-right font-mono">
-									{formatExactCost(amount)}
+									{formatExactCost(amount, locale)}
 								</td>
 							</tr>
 						))}
 						<tr className="border-t border-border font-semibold">
-							<td className="pt-1.5">Total</td>
+							<td className="pt-1.5">{t("total")}</td>
 							<td className="pt-1.5 text-right">
-								{usage.total.toLocaleString("en-US")}
+								{usage.total.toLocaleString(locale)}
 							</td>
 							<td className="pt-1.5 pl-4 text-right font-mono">
-								{formatExactCost(amounts.total)}
+								{formatExactCost(amounts.total, locale)}
 							</td>
 						</tr>
 					</tbody>
 				</table>
 				{!cost.complete && (
 					<p className="mt-2 text-meta">
-						{cost.unpriced_call_count} of {cost.call_count} model calls have
-						no price or usage. This subtotal covers priced calls only.
+						{t("incompleteSubtotal", {
+							unpriced: cost.unpriced_call_count,
+							total: cost.call_count,
+						})}
 					</p>
 				)}
 			</div>
@@ -292,28 +313,32 @@ function PublicCostBreakdown({ cost }: { cost: PublicConversationCost }) {
 	return (
 		<div className="text-[12px]">
 			<p className="font-semibold text-foreground">
-				{pricedCallCount === 0 ? "Cost unavailable" : "Cost details"}
+				{pricedCallCount === 0 ? t("unavailable") : t("details")}
 			</p>
 			<dl className="mt-2 space-y-1.5 tabular-nums">
 				<div className="flex items-center justify-between gap-6">
-					<dt className="text-subtle">Model calls</dt>
-					<dd>{cost.call_count.toLocaleString("en-US")}</dd>
+					<dt className="text-subtle">{t("modelCalls")}</dt>
+					<dd>{cost.call_count.toLocaleString(locale)}</dd>
 				</div>
 				<div className="flex items-center justify-between gap-6">
-					<dt className="text-subtle">Tokens</dt>
-					<dd>{cost.total_tokens.toLocaleString("en-US")}</dd>
+					<dt className="text-subtle">{t("tokens")}</dt>
+					<dd>{cost.total_tokens.toLocaleString(locale)}</dd>
 				</div>
 				{pricedCallCount > 0 && (
 					<div className="flex items-center justify-between gap-6 border-t border-border pt-1.5 font-semibold">
-						<dt>{cost.complete ? "Total" : "Known subtotal"}</dt>
-						<dd className="font-mono">{formatExactCost(cost.known_cost)}</dd>
+						<dt>{cost.complete ? t("total") : t("knownSubtotal")}</dt>
+						<dd className="font-mono">
+							{formatExactCost(cost.known_cost, locale)}
+						</dd>
 					</div>
 				)}
 			</dl>
 			{!cost.complete && (
 				<p className="mt-2 leading-5 text-meta">
-					{cost.unpriced_call_count} of {cost.call_count} model calls have no
-					retained price or usage.
+					{t("incompleteTotal", {
+						unpriced: cost.unpriced_call_count,
+						total: cost.call_count,
+					})}
 				</p>
 			)}
 		</div>
@@ -329,6 +354,7 @@ function ActivityBreakdown({
 	assistantCount: number;
 	toolCalls: ToolCallView[];
 }) {
+	const t = useTranslations("share.activity");
 	const finishedCount = toolCalls.filter(
 		(call) => call.status === "finished",
 	).length;
@@ -336,35 +362,35 @@ function ActivityBreakdown({
 	const incompleteCount = toolCalls.length - finishedCount - failedCount;
 	return (
 		<div className="text-[12px]">
-			<p className="font-semibold text-foreground">Conversation activity</p>
+			<p className="font-semibold text-foreground">{t("title")}</p>
 			<dl className="mt-2 space-y-1.5 tabular-nums">
 				<div className="flex items-center justify-between gap-8">
-					<dt className="text-subtle">Your messages</dt>
+					<dt className="text-subtle">{t("yourMessages")}</dt>
 					<dd>{humanCount}</dd>
 				</div>
 				<div className="flex items-center justify-between gap-8">
-					<dt className="text-subtle">Assistant messages</dt>
+					<dt className="text-subtle">{t("assistantMessages")}</dt>
 					<dd>{assistantCount}</dd>
 				</div>
 				<div className="flex items-center justify-between gap-8 border-t border-border pt-1.5">
-					<dt className="text-subtle">Completed tool calls</dt>
+					<dt className="text-subtle">{t("completedToolCalls")}</dt>
 					<dd>{finishedCount}</dd>
 				</div>
 				{failedCount > 0 && (
 					<div className="flex items-center justify-between gap-8">
-						<dt className="text-subtle">Failed tool calls</dt>
+						<dt className="text-subtle">{t("failedToolCalls")}</dt>
 						<dd>{failedCount}</dd>
 					</div>
 				)}
 				{incompleteCount > 0 && (
 					<div className="flex items-center justify-between gap-8">
-						<dt className="text-subtle">Incomplete tool calls</dt>
+						<dt className="text-subtle">{t("incompleteToolCalls")}</dt>
 						<dd>{incompleteCount}</dd>
 					</div>
 				)}
 			</dl>
 			<p className="mt-2 leading-5 text-meta">
-				A tool call is one action requested from an MCP server or the sandbox.
+				{t("explanation")}
 			</p>
 		</div>
 	);
@@ -379,6 +405,8 @@ function SharedFile({
 	shareId: string;
 	token: string;
 }) {
+	const t = useTranslations("share");
+	const locale = useLocale();
 	const [imageUrl, setImageUrl] = useState<string | null>(null);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState(false);
@@ -450,8 +478,11 @@ function SharedFile({
 						{artifact.title}
 					</p>
 					<p className="text-[11px] text-meta">
-						{formatBytes(artifact.size)}
-						{error ? " / Unavailable" : ""}
+						{error
+							? t("fileSizeUnavailable", {
+									size: formatBytes(artifact.size, t, locale),
+								})
+							: formatBytes(artifact.size, t, locale)}
 					</p>
 				</div>
 				<button
@@ -461,7 +492,7 @@ function SharedFile({
 						void download();
 					}}
 					className="flex size-8 cursor-pointer items-center justify-center rounded-[7px] border border-input text-subtle transition-colors hover:bg-hover hover:text-foreground disabled:opacity-50"
-					aria-label={`Download ${artifact.filename}`}
+					aria-label={t("downloadFile", { filename: artifact.filename })}
 				>
 					<Download className="size-3.5" />
 				</button>
@@ -484,6 +515,7 @@ function ToolCall({
 	call: ToolCallView;
 	describe: (name: string) => PublicToolIdentity;
 }) {
+	const t = useTranslations("share.toolCall");
 	const result = call.error ?? call.output;
 	const { serverName, toolName, icon, iconKind } = describe(call.name);
 	return (
@@ -501,10 +533,10 @@ function ToolCall({
 				{toolLabel(toolName)}
 				<span className="ml-auto font-normal text-meta dark:text-panel-dim">
 					{call.status === "error"
-						? "Failed"
+						? t("failed")
 						: call.status === "running"
-							? "Incomplete"
-							: "Completed"}
+							? t("incomplete")
+							: t("completed")}
 				</span>
 			</summary>
 			<div className="space-y-2 border-t border-border p-3 dark:border-white/8">
@@ -526,8 +558,7 @@ function ToolCall({
 				)}
 				{call.truncatedChars !== undefined && (
 					<p className="text-[11px] text-meta">
-						Showing a preview. The original result contains{" "}
-						{call.truncatedChars.toLocaleString()} characters.
+						{t("truncated", { count: call.truncatedChars })}
 					</p>
 				)}
 			</div>
@@ -546,6 +577,8 @@ function PublicTranscript({
 	shareId: string;
 	token: string;
 }) {
+	const t = useTranslations("share");
+	const locale = useLocale();
 	const toolCalls = useMemo(() => pairToolCalls(messages), [messages]);
 	const runMetadataByUserTurn = useMemo(
 		() => mapRunMetadataToUserTurns(messages, conversation.runs ?? []),
@@ -581,13 +614,13 @@ function PublicTranscript({
 			}
 			if (isSandboxTool(name)) {
 				return {
-					serverName: "Code execution",
+					serverName: t("codeExecution"),
 					toolName: name,
 				};
 			}
 			if (/^(?:web_search|google_search)(?:_\d+)?$/.test(name)) {
 				return {
-					serverName: "Web search",
+					serverName: t("webSearch"),
 					toolName: "web_search",
 					iconKind: "web",
 				};
@@ -612,7 +645,7 @@ function PublicTranscript({
 				icon: server?.icon_url ?? undefined,
 			};
 		};
-	}, [conversation.tool_servers]);
+	}, [conversation.tool_servers, t]);
 	const artifactsById = useMemo(
 		() => new Map(conversation.artifacts.map((item) => [item.id, item])),
 		[conversation.artifacts],
@@ -621,12 +654,12 @@ function PublicTranscript({
 		async (imageId: string) => {
 			const blob = await getPublicArtifact(shareId, imageId, token).catch(
 				() => {
-					throw new Error("This shared image is unavailable.");
+					throw new Error(t("imageUnavailable"));
 				},
 			);
 			return new Blob([await blob.arrayBuffer()], { type: "image/webp" });
 		},
-		[shareId, token],
+		[shareId, t, token],
 	);
 	const artifactsByToolCall = useMemo(() => {
 		const grouped = new Map<string, PublicConversationArtifact[]>();
@@ -647,15 +680,15 @@ function PublicTranscript({
 				userTurnKey(message, index),
 			);
 			const promptLabel = runMetadata
-				? formatPromptTimestamp(runMetadata.promptedAt)
+				? formatPromptTimestamp(runMetadata.promptedAt, locale)
 				: null;
 			const durationLabel =
 				runMetadata?.durationMs != null
 					? formatDuration(runMetadata.durationMs)
 					: null;
 			const metadataTitle = [
-				promptLabel ? `Prompt sent: ${promptLabel}` : null,
-				durationLabel ? `Response time: ${durationLabel}` : null,
+				promptLabel ? t("promptSent", { date: promptLabel }) : null,
+				durationLabel ? t("responseTime", { duration: durationLabel }) : null,
 			]
 				.filter(Boolean)
 				.join(". ");
@@ -747,7 +780,9 @@ function PublicTranscript({
 			<div key={message.id ?? index} className="py-2">
 				{reasoning && (
 					<details className="mb-3 text-[12px] text-subtle">
-						<summary className="cursor-pointer font-medium">Reasoning</summary>
+						<summary className="cursor-pointer font-medium">
+							{t("reasoning")}
+						</summary>
 						<div className="mt-2 whitespace-pre-wrap border-l border-border pl-3">
 							{reasoning}
 						</div>
@@ -793,6 +828,8 @@ function PublicTranscript({
 }
 
 export function PublicConversationView({ shareId }: { shareId: string }) {
+	const t = useTranslations("share");
+	const locale = useLocale();
 	const [state, setState] = useState<
 		| { status: "loading" }
 		| { status: "error" }
@@ -835,10 +872,10 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 				<div className="max-w-sm text-center">
 					<LockKeyhole className="mx-auto size-8 text-meta" />
 					<h1 className="mt-4 text-[18px] font-semibold text-foreground">
-						Conversation unavailable
+						{t("unavailableTitle")}
 					</h1>
 					<p className="mt-2 text-[13px] leading-5 text-subtle">
-						This link is invalid or the publication has been removed.
+						{t("unavailableDescription")}
 					</p>
 				</div>
 			</main>
@@ -863,11 +900,11 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 	const costLabel =
 		cost && cost.call_count > 0
 			? cost.unpriced_call_count === cost.call_count
-				? "Cost unavailable"
-				: `${cost.complete ? "" : "≥"}${formatCost(cost.known_cost)}`
+				? t("cost.unavailable")
+				: `${cost.complete ? "" : "≥"}${formatCost(cost.known_cost, locale)}`
 			: null;
 	const publishedLabel = conversation.published_at
-		? new Intl.DateTimeFormat(undefined, {
+		? new Intl.DateTimeFormat(locale, {
 				dateStyle: "medium",
 				timeStyle: "short",
 			}).format(new Date(conversation.published_at))
@@ -898,7 +935,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 						</p>
 						{publishedLabel && (
 							<p className="truncate text-[11px] text-meta dark:text-panel-dim">
-								Published {publishedLabel}
+								{t("published", { date: publishedLabel })}
 							</p>
 						)}
 					</div>
@@ -936,19 +973,24 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 							}`}
 						>
 							<Brain className="size-3.5" />
-							Memories {conversation.memories_enabled ? "on" : "off"}
+							{conversation.memories_enabled ? t("memoriesOn") : t("memoriesOff")}
 						</span>
 					)}
 					<HoverCard openDelay={150} closeDelay={100}>
 						<HoverCardTrigger asChild>
 							<span
 								tabIndex={0}
-								aria-label={`${messageCount} messages and ${toolCount} tool calls`}
+								aria-label={t("activitySummary", {
+									messages: messageCount,
+									tools: toolCount,
+								})}
 								className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-2.5 text-[11.5px] font-medium text-subtle outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:border-white/8 dark:text-panel-body"
 							>
 								<MessageSquare className="size-3.5" />
-								{messageCount} messages
-								{toolCount > 0 && <span>/ {toolCount} calls</span>}
+								{t("messageCount", { count: messageCount })}
+								{toolCount > 0 && (
+									<span>{t("callCount", { count: toolCount })}</span>
+								)}
 							</span>
 						</HoverCardTrigger>
 						<HoverCardContent align="end" className="w-72">
@@ -961,7 +1003,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 					</HoverCard>
 					<span className="flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-2.5 text-[11.5px] font-medium text-subtle dark:border-white/8 dark:text-panel-body">
 						<Globe2 className="size-3.5" />
-						Read-only
+						{t("readOnly")}
 					</span>
 				</div>
 			</header>

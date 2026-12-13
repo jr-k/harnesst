@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Building2, LockKeyhole, Users } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
 	Tooltip,
 	TooltipContent,
@@ -62,11 +63,11 @@ function loadTeams(workspaceId: string | null, wanted: Set<string>): Promise<Tea
 function metaFor(visibility: ResourceVisibility) {
 	switch (visibility) {
 		case "personal":
-			return { label: "Personal", Icon: LockKeyhole };
+			return { labelKey: "personal", Icon: LockKeyhole } as const;
 		case "workspace":
-			return { label: "Workspace", Icon: Building2 };
+			return { labelKey: "workspace", Icon: Building2 } as const;
 		case "teams":
-			return { label: "Teams", Icon: Users };
+			return { labelKey: "teams", Icon: Users } as const;
 	}
 	throw new Error("Unsupported resource visibility");
 }
@@ -80,7 +81,9 @@ export function VisibilityBadge({
 	teamIds?: string[];
 	showTeams?: boolean;
 }) {
-	const { label, Icon } = metaFor(visibility);
+	const t = useTranslations("ui.visibility");
+	const { labelKey, Icon } = metaFor(visibility);
+	const label = t(labelKey);
 	const workspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
 	const requestKey =
 		visibility === "teams" ? [...teamIds].sort().join(",") : "";
@@ -119,7 +122,7 @@ export function VisibilityBadge({
 	const teamNames = selectedTeams.flatMap(({ team }) => (team ? [team.name] : []));
 	const text =
 		showTeams && visibility === "teams" && teamNames.length > 0
-			? `${label}: ${teamNames.join(", ")}`
+			? t("withTeams", { label, teams: teamNames.join(", ") })
 			: label;
 	const badge = (
 		<span className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] bg-hover px-2.5 py-1 text-[10.5px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
@@ -150,7 +153,7 @@ export function VisibilityBadge({
 			<TooltipTrigger asChild>{badge}</TooltipTrigger>
 			<TooltipContent sideOffset={6}>
 				<div className="space-y-1.5">
-					<p className="font-semibold">Visible to teams</p>
+					<p className="font-semibold">{t("visibleToTeams")}</p>
 					{selectedTeams.map(({ id, team }) => (
 						<div
 							key={id}
@@ -160,7 +163,7 @@ export function VisibilityBadge({
 								className="size-2 rounded-full"
 								style={{ backgroundColor: team?.color ?? "#78909C" }}
 							/>
-							<span>{team?.name ?? "Selected team"}</span>
+							<span>{team?.name ?? t("selectedTeam")}</span>
 						</div>
 					))}
 				</div>

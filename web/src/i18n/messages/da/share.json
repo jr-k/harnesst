@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Delt samtale",
+	"unavailableTitle": "Samtalen er ikke tilgængelig",
+	"unavailableDescription": "Dette link er ugyldigt, eller udgivelsen er blevet fjernet.",
+	"published": "Udgivet {date}",
+	"memoriesOn": "Hukommelse til",
+	"memoriesOff": "Hukommelse fra",
+	"activitySummary": "{messages, plural, one {# besked} other {# beskeder}} og {tools, plural, one {# værktøjskald} other {# værktøjskald}}",
+	"messageCount": "{count, plural, one {# besked} other {# beskeder}}",
+	"callCount": "/ {count, plural, one {# kald} other {# kald}}",
+	"readOnly": "Skrivebeskyttet",
+	"reasoning": "Ræsonnement",
+	"promptSent": "Prompt sendt: {date}",
+	"responseTime": "Svartid: {duration}",
+	"codeExecution": "Kodekørsel",
+	"webSearch": "Websøgning",
+	"imageUnavailable": "Dette delte billede er ikke tilgængeligt.",
+	"downloadFile": "Download {filename}",
+	"fileSizeUnavailable": "{size} / Ikke tilgængelig",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Fuldført",
+		"failed": "Mislykkedes",
+		"incomplete": "Ufuldstændigt",
+		"truncated": "Viser en forhåndsvisning. Det oprindelige resultat indeholder {count, plural, one {# tegn} other {# tegn}}."
+	},
+	"activity": {
+		"title": "Aktivitet i samtalen",
+		"yourMessages": "Dine beskeder",
+		"assistantMessages": "Assistentens beskeder",
+		"completedToolCalls": "Fuldførte værktøjskald",
+		"failedToolCalls": "Mislykkede værktøjskald",
+		"incompleteToolCalls": "Ufuldstændige værktøjskald",
+		"explanation": "Et værktøjskald er én handling, der anmodes om fra en MCP-server eller sandboxen."
+	},
+	"cost": {
+		"unavailable": "Omkostning ikke tilgængelig",
+		"details": "Omkostningsdetaljer",
+		"modelCalls": "Modelkald",
+		"tokens": "Tokens",
+		"cost": "Omkostning",
+		"total": "I alt",
+		"knownSubtotal": "Kendt subtotal",
+		"input": "Input",
+		"cachedInput": "Cachet input",
+		"cacheWrite": "Cacheskrivning",
+		"output": "Output",
+		"incompleteSubtotal": "{unpriced} af {total, plural, one {# modelkald} other {# modelkald}} har ingen pris eller forbrug. Denne subtotal dækker kun kald med pris.",
+		"incompleteTotal": "{unpriced} af {total, plural, one {# modelkald} other {# modelkald}} har ingen gemt pris eller forbrug."
+	}
+}

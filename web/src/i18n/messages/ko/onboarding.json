@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "LLM 연결",
+		"description": "결제 방식을 고르고 제공업체를 연결한 다음, 워크스페이스에서 사용할 모델을 선택하세요. 자격 증명은 암호화된 후 저장돼요.",
+		"howYouPay": "결제 방식",
+		"howPaidAria": "모델 결제 방식",
+		"billing": {
+			"apiKey": "API 키",
+			"apiKeyDescription": "토큰당 제공업체에 비용을 지불하거나 Ollama 엔드포인트를 지정하세요.",
+			"subscription": "구독",
+			"subscriptionDescription": "내 Claude 또는 ChatGPT 요금제로 로그인하세요."
+		},
+		"yourPlan": "내 요금제",
+		"planDescriptionDesktop": "요금제의 모델이 바로 활성화되며, 아래에서 세부 조정할 수 있어요.",
+		"planDescription": "내 대화와 트리거에 사용되며, 요금제의 모델이 바로 활성화돼요. 다른 멤버는 워크스페이스 API 키를 사용하거나 프로필에서 자신의 요금제를 연결해요.",
+		"enablingModels": "요금제의 모델을 활성화하는 중…",
+		"footerKeys": "나중에 <strong>설정 → 모델</strong>에서 키를 추가하거나 교체할 수 있어요",
+		"footerSubscriptions": "나중에 <strong>프로필 → 연결된 계정</strong>에서 구독을 관리할 수 있어요",
+		"continueToAgents": "에이전트로 계속",
+		"openingAgents": "에이전트를 여는 중…"
+	}
+}

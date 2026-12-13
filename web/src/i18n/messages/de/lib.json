@@ -1,0 +1,81 @@
+{
+	"agentIcon": {
+		"drawFailed": "Das Agent-Symbol konnte nicht erstellt werden."
+	},
+	"apiErrors": {
+		"network": "Netzwerkfehler",
+		"requestFailed": "Anfrage fehlgeschlagen (Status {status})"
+	},
+	"artifacts": {
+		"attachFailed": "{filename} konnte nicht angehängt werden.",
+		"attachFailedWithDetail": "{filename} konnte nicht angehängt werden: {detail}",
+		"gone": "Diese Datei ist nicht mehr verfügbar.",
+		"imageFailed": "Dieses Bild konnte nicht geladen werden.",
+		"imageForbidden": "Du hast keinen Zugriff auf dieses Bild.",
+		"listFailed": "Die Dateien der Unterhaltung konnten nicht geladen werden.",
+		"saveFailed": "Deine Änderungen konnten nicht gespeichert werden.",
+		"unavailable": "Diese Datei ist gerade nicht verfügbar. Versuch es gleich noch einmal."
+	},
+	"attachments": {
+		"textTooLarge": "„{filename}“ ist zu groß, um als Text gesendet zu werden: Angehängte Textdateien dürfen höchstens {max, number} Zeichen pro Nachricht enthalten. Größere Dateien erfordern einen Agent mit Sandbox.",
+		"tooManyFiles": "Eine Nachricht kann höchstens {max, plural, one {# Datei} other {# Dateien}} enthalten."
+	},
+	"lastRun": {
+		"failed": "Die letzte Ausführung ist fehlgeschlagen.",
+		"timeout": "Die letzte Ausführung hat das Zeitlimit überschritten."
+	},
+	"projectDnd": {
+		"conversation": "Unterhaltung"
+	},
+	"protocolRejections": {
+		"modelUnavailable": "Das Modell dieser Unterhaltung ist in diesem Arbeitsbereich nicht mehr verfügbar.",
+		"sandboxUnavailable": "Die Sandbox dieses Agents ist gerade nicht verfügbar.",
+		"staleInterrupt": "Diese Freigabe wurde bereits an anderer Stelle bearbeitet."
+	},
+	"reasoningEffort": {
+		"high": "Hoch",
+		"low": "Niedrig",
+		"max": "Max",
+		"medium": "Mittel",
+		"minimal": "Minimal",
+		"none": "Aus",
+		"xhigh": "Sehr hoch"
+	},
+	"roles": {
+		"admin": "Admin",
+		"editor": "Bearbeiter",
+		"member": "Mitglied",
+		"owner": "Eigentümer"
+	},
+	"runErrors": {
+		"accessDenied": "Dieses Modell ist nicht zugänglich",
+		"apiKeyRejected": "Der Modellanbieter hat den API-Schlüssel abgelehnt",
+		"contextWindowExceeded": "Diese Unterhaltung ist zu lang für das Modell",
+		"notFound": "Dieses Modell ist nicht mehr verfügbar",
+		"overloaded": "Der Modellanbieter ist überlastet",
+		"providerError": "Der Modellanbieter konnte nicht antworten",
+		"rateLimited": "Der Modellanbieter begrenzt die Anfragen",
+		"unknown": "Ein Fehler ist aufgetreten.",
+		"unreachable": "Der Modellanbieter ist nicht erreichbar"
+	},
+	"sharedConversation": {
+		"fileUnavailable": "Diese geteilte Datei ist nicht verfügbar.",
+		"unavailable": "Diese geteilte Unterhaltung ist nicht verfügbar."
+	},
+	"threadMessages": {
+		"toolOutputFailed": "Die Tool-Ausgabe konnte nicht geladen werden ({status})."
+	},
+	"threadTabs": {
+		"untitled": "Unbenannte Unterhaltung"
+	},
+	"transcript": {
+		"duration": {
+			"hours": "{hours} Std. {minutes} Min.",
+			"minutes": "{minutes} Min. {seconds} s",
+			"seconds": "{seconds} s"
+		},
+		"imageFilename": "Bild.{extension}",
+		"refusal": "Das Modell hat die Antwort auf diese Anfrage verweigert.",
+		"toolExecutionFailed": "Tool-Ausführung fehlgeschlagen"
+	}
+}

@@ -1,3 +1,4 @@
+import { getActiveLocale, getTranslator } from "@/i18n/translator";
 import type {
 	UsageChannel,
 	UsageGranularity,
@@ -18,7 +19,7 @@ export function formatMoney(
 		return `< ${formatMoney(0.01, currency)}`;
 	}
 	const compact = !options.precise && Math.abs(amount) >= 10_000;
-	return new Intl.NumberFormat(undefined, {
+	return new Intl.NumberFormat(getActiveLocale(), {
 		style: "currency",
 		currency,
 		notation: compact ? "compact" : "standard",
@@ -29,14 +30,14 @@ export function formatMoney(
 
 /** Token counts: "840", "12.4K", "3.1M". */
 export function formatTokens(count: number): string {
-	return new Intl.NumberFormat(undefined, {
+	return new Intl.NumberFormat(getActiveLocale(), {
 		notation: count >= 10_000 ? "compact" : "standard",
 		maximumFractionDigits: 1,
 	}).format(count);
 }
 
 export function formatCount(count: number): string {
-	return new Intl.NumberFormat().format(count);
+	return new Intl.NumberFormat(getActiveLocale()).format(count);
 }
 
 /** Relative change, or null when there is nothing to compare with. */
@@ -46,8 +47,20 @@ export function relativeChange(current: number, previous: number): number | null
 }
 
 export function formatChange(change: number): string {
-	const percent = Math.round(change * 100);
-	return `${percent > 0 ? "+" : ""}${percent}%`;
+	return new Intl.NumberFormat(getActiveLocale(), {
+		style: "percent",
+		signDisplay: "exceptZero",
+		maximumFractionDigits: 0,
+	}).format(change);
+}
+
+/** A share in [0, 1] as a percentage. */
+export function formatPercent(share: number, fractionDigits = 0): string {
+	return new Intl.NumberFormat(getActiveLocale(), {
+		style: "percent",
+		minimumFractionDigits: fractionDigits,
+		maximumFractionDigits: fractionDigits,
+	}).format(share);
 }
 
 /** A total that leaves unpriced calls out reads as a lower bound. */
@@ -60,16 +73,17 @@ export const CHART_PALETTE = ["#EBC635", "#3B9AE8", "#4CBF6B", "#F0605D", "#A35B
 
 export const CHART_MUTED = "#A3A3A3";
 
-export const CHANNEL_META: Record<UsageChannel, { label: string; color: string }> = {
-	web: { label: "Web chat", color: CHART_PALETTE[0] },
-	schedule: { label: "Scheduled triggers", color: CHART_PALETTE[1] },
-	webhook: { label: "Webhook triggers", color: CHART_PALETTE[2] },
-	slack: { label: "Slack", color: CHART_PALETTE[3] },
-	api: { label: "API", color: CHART_PALETTE[4] },
-	telegram: { label: "Telegram", color: CHART_PALETTE[5] },
-	whatsapp: { label: "WhatsApp", color: CHART_PALETTE[6] },
-	trigger: { label: "Deleted triggers", color: CHART_MUTED },
-};
+/** `labelKey` is a key of the `usage` namespace. */
+export const CHANNEL_META = {
+	web: { labelKey: "channels.web", color: CHART_PALETTE[0] },
+	schedule: { labelKey: "channels.schedule", color: CHART_PALETTE[1] },
+	webhook: { labelKey: "channels.webhook", color: CHART_PALETTE[2] },
+	slack: { labelKey: "channels.slack", color: CHART_PALETTE[3] },
+	api: { labelKey: "channels.api", color: CHART_PALETTE[4] },
+	telegram: { labelKey: "channels.telegram", color: CHART_PALETTE[5] },
+	whatsapp: { labelKey: "channels.whatsapp", color: CHART_PALETTE[6] },
+	trigger: { labelKey: "channels.trigger", color: CHART_MUTED },
+} as const satisfies Record<UsageChannel, { labelKey: string; color: string }>;
 
 export const CHANNEL_ORDER: UsageChannel[] = [
 	"web",
@@ -101,33 +115,39 @@ export function formatBucket(
 	style: "short" | "long" = "short",
 ): string {
 	const date = parseIsoDate(start);
+	const locale = getActiveLocale();
 	if (granularity === "month") {
-		return date.toLocaleDateString(undefined, {
+		return date.toLocaleDateString(locale, {
 			month: style === "long" ? "long" : "short",
 			year: style === "long" ? "numeric" : "2-digit",
 		});
 	}
-	const label = date.toLocaleDateString(undefined, {
+	const label = date.toLocaleDateString(locale, {
 		month: "short",
 		day: "numeric",
 		...(style === "long" ? { year: "numeric" } : {}),
 	});
-	return granularity === "week" && style === "long" ? `Week of ${label}` : label;
+	return granularity === "week" && style === "long"
+		? getTranslator("usage.format")("weekOf", { date: label })
+		: label;
 }
 
 export function formatRange(start: string, end: string): string {
 	const from = parseIsoDate(start);
 	const to = parseIsoDate(end);
 	const sameYear = from.getFullYear() === to.getFullYear();
-	const left = from.toLocaleDateString(undefined, {
+	const locale = getActiveLocale();
+	const left = from.toLocaleDateString(locale, {
 		month: "short",
 		day: "numeric",
 		...(sameYear ? {} : { year: "numeric" }),
 	});
-	const right = to.toLocaleDateString(undefined, {
+	const right = to.toLocaleDateString(locale, {
 		month: "short",
 		day: "numeric",
 		year: "numeric",
 	});
-	return start === end ? right : `${left} to ${right}`;
+	return start === end
+		? right
+		: getTranslator("usage.format")("range", { start: left, end: right });
 }

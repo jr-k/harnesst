@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {관리자} editor {편집자} member {멤버} other {{role}}}",
+		"owner": "소유자"
+	},
+	"roleFilters": {
+		"all": "전체",
+		"admin": "관리자",
+		"editor": "편집자",
+		"member": "멤버"
+	},
+	"deleteTeam": {
+		"title": "“{name}” 팀을 삭제할까요?",
+		"descriptionWithMembers": "{count, plural, other {멤버 #명의 팀 배정이 해제되고}} 팀의 에이전트 연결이 제거돼요.",
+		"description": "팀의 에이전트 연결이 제거돼요. 이 작업은 되돌릴 수 없어요.",
+		"confirm": "팀 삭제"
+	},
+	"removeUser": {
+		"title": "{name} 님을 제거할까요?",
+		"titleFallback": "이 사용자를 제거할까요?",
+		"description": "이 워크스페이스와 공유 리소스에 더 이상 접근할 수 없게 돼요.",
+		"confirm": "사용자 제거",
+		"ariaLabel": "{name} 님 제거"
+	},
+	"disconnectMcp": {
+		"title": "{name} 님의 MCP 계정 연결을 해제할까요?",
+		"titleFallback": "이 사용자의 MCP 계정 연결을 해제할까요?",
+		"description": "이 워크스페이스의 모든 MCP 서버에서 이 사용자의 개인 계정 연결이 해제되며, 다시 사용하려면 재연결해야 해요. 공유 자격 증명과 다른 사용자에게는 영향이 없어요.",
+		"confirm": "계정 연결 해제",
+		"menuItem": "MCP 계정 연결 해제",
+		"summaryTitle": "{name} 님의 MCP 계정",
+		"summaryTitleFallback": "사용자의 MCP 계정"
+	},
+	"supervise": {
+		"title": "{name} 님으로 감독할까요?",
+		"titleFallback": "이 사용자로 감독할까요?",
+		"description": "{workspace}에서 이 사용자의 권한으로 활동하게 돼요. 감독을 종료할 때까지 주황색 배너가 계속 표시돼요.",
+		"confirm": "감독 시작",
+		"inWorkspace": "{workspace}에서 감독",
+		"asUser": "사용자로 감독"
+	},
+	"noAccess": "접근 권한 없음",
+	"permissions": {
+		"allowCreateWorkspaces": "{name} 님의 워크스페이스 생성 허용",
+		"allowDeleteConversations": "{name} 님의 대화 삭제 허용",
+		"allowed": "허용됨"
+	},
+	"userFallback": "사용자",
+	"userFallbackTitle": "사용자",
+	"teams": {
+		"noTeam": "팀 없음",
+		"newTeam": "새 팀",
+		"empty": "아직 팀이 없어요. 팀을 만들어 멤버를 묶어 보세요.",
+		"noMatch": "검색과 일치하는 팀이 없어요.",
+		"changeColorOf": "{name} 색상 변경",
+		"changeColor": "색상 변경",
+		"viewMembers": "멤버 보기",
+		"memberCount": "멤버 <mono>{count}</mono>{count, plural, other {명}}",
+		"agents": "에이전트",
+		"deleteNamed": "{name} 삭제",
+		"editNameAndColor": "이름 및 색상 편집"
+	},
+	"lastPrompt": {
+		"justNow": "방금",
+		"never": "없음",
+		"running": "프롬프트 실행 중"
+	},
+	"actionsFor": "{name} 작업",
+	"unnamed": "이름 없음",
+	"you": "나",
+	"columns": {
+		"email": "이메일",
+		"lastPrompt": "마지막 프롬프트",
+		"thisMonth": "이번 달",
+		"workspaces": "워크스페이스",
+		"role": "역할",
+		"createWorkspaces": "워크스페이스 생성",
+		"deleteConversations": "대화 삭제",
+		"team": "팀"
+	},
+	"viewWorkspaces": "{name} 님의 워크스페이스 보기",
+	"page": {
+		"title": "사용자",
+		"introOwner": "인스턴스 전체의 사용자를 감독하고 워크스페이스 접근 권한을 검토하세요.",
+		"intro": "워크스페이스에 참여할 사람과 그들이 할 수 있는 작업을 관리하세요.",
+		"searchTeams": "팀 검색…",
+		"searchUsers": "사용자 검색…",
+		"inviteUser": "사용자 초대"
+	},
+	"workspacesDialog": {
+		"title": "{name} 님의 워크스페이스",
+		"count": "{count, plural, other {워크스페이스 #개}}"
+	},
+	"forbidden": {
+		"title": "권한 부족",
+		"message": "이 작업을 수행할 권한이 없어요."
+	},
+	"tabs": {
+		"users": "사용자",
+		"teams": "팀"
+	},
+	"teamFilter": {
+		"active": "팀 필터: {name}",
+		"label": "팀으로 필터링",
+		"all": "모든 팀",
+		"clear": "{name} 필터 지우기",
+		"clearFallback": "팀 필터 지우기"
+	},
+	"empty": {
+		"filtered": "필터와 일치하는 사용자가 없어요.",
+		"instance": "이 인스턴스에 사용자가 없어요.",
+		"workspace": "이 워크스페이스에 멤버가 없어요."
+	},
+	"itemLabel": "{count, plural, other {사용자}}",
+	"invites": {
+		"title": "대기 중인 초대",
+		"invitedBy": "{name} 님이 {time} 초대함",
+		"roleInvite": "{role, select, admin {관리자 초대} editor {편집자 초대} member {멤버 초대} other {{role} 초대}}",
+		"copied": "복사됨!",
+		"copyLink": "링크 복사",
+		"revoke": "취소"
+	},
+	"teamDialog": {
+		"editTitle": "팀 편집",
+		"newTitle": "새 팀",
+		"description": "멤버를 묶어 에이전트를 함께 사용하게 하세요",
+		"namePlaceholder": "예: 마케팅",
+		"color": "색상",
+		"colorOption": "색상 {color}",
+		"customColor": "사용자 지정 색상",
+		"customTeamColor": "사용자 지정 팀 색상",
+		"hexColor": "16진수 색상",
+		"create": "팀 만들기"
+	},
+	"inviteDialog": {
+		"title": "멤버 초대",
+		"description": "워크스페이스에 사람을 초대하고 필요하면 팀을 지정하세요.",
+		"shareLink": "<strong>{email}</strong> 님에게 이 링크를 공유해 워크스페이스에 초대하세요.",
+		"inviteLink": "초대 링크",
+		"copied": "복사됨!",
+		"email": "이메일",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "워크스페이스",
+		"role": "역할",
+		"team": "팀 <optional>(선택 사항)</optional>",
+		"noTeam": "팀 없음",
+		"create": "초대 만들기"
+	},
+	"teamAgents": {
+		"title": "{team} 팀의 에이전트",
+		"titleFallback": "이 팀의 에이전트",
+		"description": "이 팀의 멤버는 선택한 에이전트를 사용할 수 있어요.",
+		"toastAddedAndRemoved": "{team}: {added, plural, other {에이전트 #개}} 추가, {removed}개 제거됨.",
+		"toastAdded": "{team}에 {count, plural, other {에이전트 #개}}를 추가했어요.",
+		"toastRemoved": "{team}에서 {count, plural, other {에이전트 #개}}를 제거했어요.",
+		"narrowed": "{count, plural, other {{names}은(는) 현재 워크스페이스 전체에 표시돼요. 추가하면 {team} 팀의 멤버만 볼 수 있어요.}}",
+		"orphaned": "{count, plural, other {{names}은(는) 다른 팀이 없어요. 앞으로 누가 볼 수 있게 할까요?}}",
+		"fallbacks": {
+			"personal": "개인",
+			"personalHint": "소유자만",
+			"workspace": "워크스페이스",
+			"workspaceHint": "모든 멤버"
+		}
+	}
+}

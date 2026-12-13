@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "工作区",
+		"triggers": "触发器",
+		"new": "新建"
+	},
+	"status": {
+		"active": "已启用",
+		"paused": "已暂停"
+	},
+	"actions": {
+		"new": "新建触发器",
+		"runNow": "立即运行",
+		"pause": "暂停",
+		"resume": "恢复",
+		"duplicate": "复制"
+	},
+	"tabs": {
+		"frequency": "频率",
+		"webhook": "Webhook",
+		"mcp": "MCP 服务器",
+		"skills": "技能",
+		"subagents": "子智能体",
+		"sandbox": "沙盒"
+	},
+	"options": {
+		"pushNotifications": "推送通知",
+		"runOnce": "仅运行一次",
+		"autoComplete": "自动完成"
+	},
+	"deleteDialog": {
+		"title": "删除此触发器？",
+		"description": "其配置将被永久删除。现有的运行历史不受影响。",
+		"confirm": "删除触发器"
+	},
+	"errors": {
+		"update": "更新触发器失败。",
+		"run": "运行触发器失败。",
+		"delete": "删除触发器失败。",
+		"updateRetry": "更新触发器失败，请重试。",
+		"runRetry": "运行触发器失败，请重试。",
+		"deleteRetry": "删除触发器失败，请重试。"
+	},
+	"selectTrigger": "选择 {name}",
+	"unknownAgent": "未知智能体",
+	"modelUnavailable": "模型不可用",
+	"page": {
+		"title": "触发器",
+		"intro": "按计划或通过外部 webhook 自动运行智能体。",
+		"searchPlaceholder": "搜索触发器…"
+	},
+	"new": {
+		"heading": "如何启动？",
+		"intro": "选择启动智能体的事件。触发器类型在创建后无法更改。",
+		"schedule": {
+			"title": "计划",
+			"description": "按照周期性日程自动运行智能体。"
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "提供一个唯一 URL，每当它收到 POST 请求时运行智能体。"
+		}
+	},
+	"editor": {
+		"create": "创建触发器",
+		"saveError": "保存触发器失败。",
+		"discard": {
+			"title": "放弃未保存的更改？",
+			"description": "你对触发器的修改将会丢失，且无法恢复。",
+			"confirm": "放弃更改"
+		},
+		"name": {
+			"label": "触发器名称",
+			"placeholder": "这个触发器做什么？"
+		},
+		"project": {
+			"label": "项目",
+			"placeholder": "搜索项目",
+			"none": "无项目",
+			"inherited": "访问权限继承自 {project}。",
+			"inheritedManage": "访问权限继承自 {project}。在此处更改将共享整个项目。"
+		},
+		"folder": {
+			"label": "文件夹",
+			"placeholder": "搜索文件夹",
+			"root": "项目根目录"
+		},
+		"agent": "智能体",
+		"pushNotificationsDescription": "运行完成、失败或需要输入时通知触发器所有者。",
+		"runOnceWebhookDescription": "首次收到 webhook 调用后暂停此触发器，适合一次性操作。其运行和历史记录会保留，之后可以恢复。",
+		"runOnceScheduleDescription": "触发后立即暂停此触发器，适合一次性提醒。其运行和历史记录会保留，之后可以恢复。",
+		"autoCompleteDescription": "每次运行成功后立即将其对话标记为已完成。失败的运行和等待审批的运行保持进行中。",
+		"instructions": {
+			"label": "指令",
+			"placeholder": "每次运行时发送给智能体的消息…"
+		},
+		"webhook": {
+			"title": "将生成一个唯一 URL",
+			"description": "每个 POST 请求都会开启一个新对话。创建触发器后即可复制端点。",
+			"overrides": "可选的 POST 覆盖参数",
+			"fallback": "省略的值将使用此触发器的配置。"
+		}
+	},
+	"detail": {
+		"starting": "正在启动…",
+		"copyError": "无法复制 webhook URL。",
+		"ranOnce": "已运行一次，现已暂停",
+		"listeningOnce": "正在等待一个 POST 请求",
+		"listening": "正在监听 POST 请求",
+		"webhookDisabled": "Webhook 已停用",
+		"runsOnceAt": "将于 <mono>{when}</mono> 运行一次",
+		"nextRunAt": "下次运行：<mono>{when}</mono>",
+		"nextRunPending": "下次运行待定",
+		"noScheduledRuns": "没有计划的运行",
+		"modelUnavailable": "此触发器使用的模型（{model}）在此工作区中已不可用，因此无法运行。请在“编辑”中选择其他模型，或请工作区管理员重新启用该模型。",
+		"noModel": "此工作区中没有可用的模型，因此此触发器无法运行。请工作区管理员启用一个模型。",
+		"agent": "智能体",
+		"settings": "设置",
+		"instructions": "指令",
+		"runHistory": "运行历史",
+		"runHistoryHint": "最近 30 天",
+		"webhook": {
+			"addParam": "在链接中添加 <code>{param}</code>",
+			"waitOn": "对此链接的调用会保持连接直到运行结束，并返回智能体的回答。只会改变复制的链接，不会改变触发器。",
+			"waitOff": "对此链接的调用会立即返回，运行在后台继续。只会改变复制的链接，不会改变触发器。",
+			"appendOn": "请求中发送的指令会追加在此触发器的指令之后。只会改变复制的链接，不会改变触发器。",
+			"appendOff": "请求中发送的指令会替换此触发器的指令。只会改变复制的链接，不会改变触发器。",
+			"payload": "发送 JSON，可选字段为 <code>agent_id</code>、<code>model_id</code> 和 <code>instructions</code>。省略的字段使用此处显示的默认值。"
+		}
+	},
+	"summary": {
+		"title": "此触发器的作用",
+		"theAgent": "智能体",
+		"schedule": "{schedule}，{agent} 会开启一个新对话并自动执行这些指令。",
+		"cron": "按计划 {cron}，{agent} 会开启一个新对话并自动执行这些指令。",
+		"webhook": "此 webhook 收到 POST 请求时，{agent} 会使用这些默认值和请求提供的覆盖参数开启一个新对话。"
+	},
+	"list": {
+		"noProject": "无项目",
+		"projectNotVisible": "项目不可见",
+		"optionState": "{label}：{enabled, select, true {开} other {关}}",
+		"on": "开",
+		"off": "关",
+		"copyName": "{name} 副本",
+		"duplicated": "已复制为“{name}”并暂停。",
+		"duplicateError": "无法复制触发器。",
+		"selectAllTriggers": "选择所有触发器",
+		"selectAll": "全选",
+		"columns": {
+			"agent": "智能体",
+			"project": "项目",
+			"frequency": "频率",
+			"nextRun": "下次运行",
+			"visibility": "可见性",
+			"options": "选项",
+			"usage": "本月"
+		},
+		"onRequest": "按请求",
+		"bulkDelete": {
+			"title": "删除所选触发器？",
+			"description": "它们的配置将被永久删除。现有的运行历史不受影响。",
+			"failed": "删除失败。"
+		},
+		"empty": {
+			"title": "还没有触发器",
+			"description": "按计划或通过外部 webhook 运行智能体。"
+		},
+		"noMatch": "没有与“{search}”匹配的触发器。",
+		"clearSearch": "清除搜索",
+		"noScopeMatch": "没有与此可见性筛选匹配的触发器。",
+		"noActive": "没有已启用的触发器。",
+		"noPaused": "没有已暂停的触发器。"
+	},
+	"card": {
+		"options": "触发器选项",
+		"runOnceHint": "此触发器触发后会立即自行暂停。",
+		"autoComplete": "自动完成",
+		"autoCompleteHint": "每次运行成功后，其对话会被标记为已完成。",
+		"modelUnavailableHint": "此触发器使用的模型（{model}）已不可用，因此无法运行。",
+		"noModelHint": "此工作区中没有可用的模型，因此此触发器无法运行。"
+	},
+	"resources": {
+		"noAgentTitle": "请先选择智能体",
+		"noAgentDescription": "该智能体允许使用的工具、沙盒、技能和子智能体将显示在这里。",
+		"loading": "正在加载智能体资源…",
+		"loadError": "无法加载此智能体的资源。",
+		"search": {
+			"mcp": "搜索 MCP 服务器和工具",
+			"skills": "搜索技能",
+			"subagents": "搜索子智能体",
+			"sandbox": "搜索沙盒"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "关联项目",
+		"group": "分组",
+		"project": "项目"
+	},
+	"nextRuns": {
+		"title": "后续运行",
+		"error": "无法计算此计划。",
+		"empty": "选择一个计划以预览即将进行的运行。"
+	},
+	"runHistory": {
+		"empty": "还没有运行。",
+		"running": "运行中",
+		"failed": "失败"
+	},
+	"timezone": {
+		"searchLabel": "搜索时区",
+		"searchPlaceholder": "搜索时区…",
+		"empty": "未找到时区。"
+	},
+	"defaultModel": {
+		"agent": "智能体默认",
+		"workspace": "工作区默认"
+	},
+	"builder": {
+		"presets": {
+			"daily": "每天",
+			"weekdays": "工作日（周一至周五）",
+			"weekly": "每周一次",
+			"biweekly": "每两周一次",
+			"monthly": "每月一次",
+			"custom": "自定义…",
+			"raw": "自定义 cron"
+		},
+		"at": "时间",
+		"openTimePicker": "打开时间选择器",
+		"on": "星期",
+		"onDay": "日期",
+		"repeatEvery": "重复间隔",
+		"units": {
+			"day": "{count, plural, other {天}}",
+			"week": "{count, plural, other {周}}",
+			"days": "天",
+			"weeks": "周"
+		},
+		"onDays": "星期",
+		"editAsCustom": "改为自定义编辑",
+		"timezone": "时区",
+		"summary": "{schedule}，<mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, other {# 日}}",
+		"daily": "每天",
+		"weekdays": "工作日",
+		"weekly": "每{day}",
+		"biweekly": "每两周的{day}",
+		"monthly": "每月 {day, selectordinal, other {# 日}}",
+		"everyNDays": "{count, plural, =1 {每天} other {每 # 天}}",
+		"weeklyOn": "每周的{days}",
+		"biweeklyOn": "每两周的{days}",
+		"withTime": "{recurrence}，{time}",
+		"atTime": "{recurrence} {time}",
+		"today": "今天 {time}",
+		"tomorrow": "明天 {time}",
+		"dayAtTime": "{day} {time}"
+	}
+}

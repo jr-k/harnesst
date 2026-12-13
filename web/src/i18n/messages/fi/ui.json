@@ -1,0 +1,157 @@
+{
+	"loading": "Ladataan",
+	"working": "Työskentelee…",
+	"searchPlaceholder": "Hae…",
+	"alert": {
+		"dismiss": "Sulje"
+	},
+	"agentIcon": {
+		"failed": "Kuvaketta ei voitu luoda.",
+		"downloadJpg": "Lataa JPG",
+		"downloadPng": "Lataa PNG",
+		"title": "Kohteen {name} kuvake",
+		"fallbackName": "Agentti",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Valittu kohde",
+		"searchLabel": "Hae: {label}",
+		"searching": "Haetaan…",
+		"failed": "Hakua ei voitu ladata.",
+		"noResults": "Tuloksia ei löytynyt."
+	},
+	"bulk": {
+		"selectAllCount": "Valitse kaikki {count, plural, one {# kohde} other {# kohdetta}}",
+		"selectAll": "Valitse kaikki",
+		"unselectAll": "Poista kaikki valinnat",
+		"selectedCount": "{count} valittu"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Toimintoa ei voitu suorittaa.",
+		"protected": "{count, plural, one {# valittu kohde on suojattu, eikä siihen kosketa.} other {# valittua kohdetta on suojattu, eikä niihin kosketa.}}",
+		"acknowledge": "Vahvista peruuttamaton joukkotoiminto",
+		"failures": "{count, plural, one {# kohdetta ei voitu käsitellä.} other {# kohdetta ei voitu käsitellä.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Jokin meni vikaan. Yritä uudelleen."
+	},
+	"colors": {
+		"color": "Väri {color}",
+		"custom": "Mukautettu väri"
+	},
+	"folderColor": {
+		"title": "Kansion väri",
+		"custom": "Mukautettu kansion väri",
+		"default": "Oletusväri"
+	},
+	"dataTable": {
+		"empty": "Ei tuloksia.",
+		"sortBy": "Lajittele: {label}",
+		"sortedAscending": "{label}, nouseva järjestys",
+		"sortedDescending": "{label}, laskeva järjestys",
+		"previousPage": "Edellinen sivu",
+		"nextPage": "Seuraava sivu",
+		"page": "Sivu {page}",
+		"range": "<mono>{start}–{end}</mono>/<mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono>/<mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Lisää toimintoja"
+	},
+	"emojiPicker": {
+		"search": "Hae",
+		"clear": "Tyhjennä",
+		"categories": {
+			"suggested": "Usein käytetyt",
+			"custom": "Mukautetut emojit",
+			"smileysPeople": "Hymiöt ja ihmiset",
+			"animalsNature": "Eläimet ja luonto",
+			"foodDrink": "Ruoka ja juoma",
+			"travelPlaces": "Matkailu ja paikat",
+			"activities": "Toiminta",
+			"objects": "Esineet",
+			"symbols": "Symbolit",
+			"flags": "Liput"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Oletus",
+		"collapseAll": "Tiivistä kaikki",
+		"expandAll": "Laajenna kaikki"
+	},
+	"groupPicker": {
+		"label": "Ryhmä",
+		"optional": "(Valinnainen)",
+		"placeholder": "Ryhmän nimi",
+		"clear": "Tyhjennä ryhmä",
+		"search": "Hae tai luo ryhmä…",
+		"create": "Luo ”{name}”",
+		"empty": "Kirjoita ryhmän nimi"
+	},
+	"imageUpload": {
+		"label": "Kuva",
+		"hint": "JPEG, PNG tai WebP, rajattu kokoon 512×512",
+		"replace": "Korvaa"
+	},
+	"calendar": {
+		"previousMonth": "Edellinen kuukausi",
+		"nextMonth": "Seuraava kuukausi"
+	},
+	"searchSelect": {
+		"noMatch": "Ei vastaavia suodattimia"
+	},
+	"select": {
+		"noOptions": "Ei vaihtoehtoja"
+	},
+	"sidebar": {
+		"title": "Sivupalkki",
+		"description": "Näyttää mobiilin sivupalkin.",
+		"resize": "Muuta sivupalkin kokoa",
+		"close": "Sulje sivupalkki",
+		"toggle": "Näytä tai piilota sivupalkki"
+	},
+	"threadSource": {
+		"web": "Sovelluksessa",
+		"api": "Ulkoinen",
+		"trigger": "Laukaisin",
+		"initiatedFrom": "Keskustelun lähde: {source}"
+	},
+	"threadBadge": {
+		"new": "Uusi",
+		"awaitingApproval": "Odottaa hyväksyntääsi"
+	},
+	"toolState": {
+		"alwaysAllow": "Salli aina",
+		"needsApproval": "Vaatii hyväksynnän",
+		"disabled": "Pois käytöstä"
+	},
+	"viewToggle": {
+		"table": "Taulukkonäkymä",
+		"cards": "Korttinäkymä"
+	},
+	"visibility": {
+		"label": "Näkyvyys",
+		"personal": "Henkilökohtainen",
+		"workspace": "Työtila",
+		"teams": "Tiimit",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Näkyy tiimeille",
+		"selectedTeam": "Valittu tiimi",
+		"searchTeams": "Hae tiimejä…",
+		"noTeams": "Tiimejä ei löytynyt",
+		"selectAtLeastOneTeam": "Valitse vähintään yksi tiimi.",
+		"picker": {
+			"personal": "Vain sinä ja työtilan järjestelmänvalvojat",
+			"workspace": "Kaikki työtilan jäsenet",
+			"teams": "Valittujen tiimien jäsenet"
+		},
+		"filter": {
+			"all": "Kaikki",
+			"allDescription": "Kaikki näkyvyydet",
+			"personal": "Vain omistajat ja työtilan järjestelmänvalvojat",
+			"workspace": "Näkyy kaikille työtilan jäsenille",
+			"teams": "Näkyy valituille tiimeille"
+		}
+	}
+}

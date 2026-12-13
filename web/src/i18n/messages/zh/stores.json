@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "无法检查通知状态。",
+		"disableFailed": "无法停用浏览器通知。",
+		"enableFailed": "无法启用浏览器通知。"
+	},
+	"workspaces": {
+		"loadFailed": "无法加载工作区。"
+	}
+}

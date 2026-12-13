@@ -11,6 +11,7 @@ import {
 	Play,
 	Star,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Agent, ToolDiscoveryMode } from "@/types/agents";
 import AgentToolList from "../[id]/components/agent-tool-list";
@@ -81,20 +82,6 @@ export type CapabilityTab =
 const slugify = (name: string) =>
 	name.trim().toLowerCase().replace(/\s+/g, "-") || "…";
 
-const TOOL_DISCOVERY_LABELS: Record<ToolDiscoveryMode, string> = {
-	disabled: "Eager",
-	lazy: "Lazy",
-	local: "Precision",
-};
-
-const CAPABILITY_SEARCH_PLACEHOLDERS: Record<CapabilityTab, string> = {
-	mcp: "Search MCP servers and tools",
-	skills: "Search skills",
-	subagents: "Search subagents",
-	slack: "Search side channels",
-	sandbox: "Search sandboxes",
-};
-
 interface AgentEditorProps {
 	/** Undefined = create mode (`/agents/new` draft). */
 	agent?: Agent;
@@ -122,6 +109,10 @@ export default function AgentEditor({
 	initialCapabilityTab = "mcp",
 	onCapabilityTabChange,
 }: AgentEditorProps) {
+	const t = useTranslations("agents.editor");
+	const tc = useTranslations("common");
+	const toolDiscoveryLabel = (mode: ToolDiscoveryMode) =>
+		t(`toolDiscovery.modes.${mode}`);
 	const router = useRouter();
 	const confirmDialog = useConfirmDialog();
 	const { requestScopeChange, dialog: scopePlanDialog } = useScopeChangePlanner();
@@ -172,8 +163,10 @@ export default function AgentEditor({
 	const defaultEffortLabel = validatedDefaultEffort
 		? effortLabel(validatedDefaultEffort)
 		: selectedDefaultModel?.reasoningEffortDefault
-			? `Default (${effortLabel(selectedDefaultModel.reasoningEffortDefault)})`
-			: "Auto";
+			? t("options.effortDefault", {
+					effort: effortLabel(selectedDefaultModel.reasoningEffortDefault),
+				})
+			: t("options.effortAuto");
 	const availableGroups = useMemo(
 		() => groupOptions(workspaceAgents),
 		[workspaceAgents],
@@ -312,23 +305,21 @@ export default function AgentEditor({
 	);
 
 	const tabs: { key: EditorTab; label: string; alert?: string }[] = [
-		{ key: "instructions", label: "Instructions" },
+		{ key: "instructions", label: t("tabs.instructions") },
 		...(agent && canEditAgent && langfuseEnabled
 			? [
 					{
 						key: "versions" as const,
-						label: "Versions",
-						alert: showLangfuseHint
-							? "Instructions differ from the Langfuse production version"
-							: undefined,
+						label: t("tabs.versions"),
+						alert: showLangfuseHint ? t("tabs.versionsAlert") : undefined,
 					},
 				]
 			: []),
-		{ key: "options", label: "Options" },
+		{ key: "options", label: t("tabs.options") },
 		...(agent && canManageAgent && !isDesktop
-			? [{ key: "permissions" as const, label: "Permissions" }]
+			? [{ key: "permissions" as const, label: t("tabs.permissions") }]
 			: []),
-		...(split ? [] : [{ key: "more" as const, label: "More" }]),
+		...(split ? [] : [{ key: "more" as const, label: t("tabs.more") }]),
 	];
 	const activeTab = tabs.some((candidate) => candidate.key === tab)
 		? tab
@@ -391,20 +382,17 @@ export default function AgentEditor({
 					.promoteLangfuseVersion(agent.id, langfuseVersion.version)
 					.catch((err: unknown) => {
 						toast.error(
-							getApiErrorMessage(
-								err,
-								"Saved, but promoting the Langfuse version failed.",
-							),
+							getApiErrorMessage(err, t("toasts.promoteFailed")),
 						);
 					});
 			}
 
 			if (imageUploadFailed) {
-				toast.warning("Agent created, but its image could not be uploaded.");
+				toast.warning(t("toasts.imageUploadFailed"));
 			}
 			onSaved(saved);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to save the agent."));
+			setError(getApiErrorMessage(err, t("errors.save")));
 		} finally {
 			setIsSaving(false);
 		}
@@ -414,9 +402,9 @@ export default function AgentEditor({
 		if (
 			isDirty &&
 			!(await confirmDialog({
-				title: "Discard unsaved changes?",
-				description: "Your edits will be lost and cannot be recovered.",
-				confirmLabel: "Discard changes",
+				title: t("discard.title"),
+				description: t("discard.description"),
+				confirmLabel: t("discard.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -429,10 +417,9 @@ export default function AgentEditor({
 		if (!agent) return;
 		if (
 			!(await confirmDialog({
-				title: "Archive this agent?",
-				description:
-					"The agent will no longer be available for new chats. You can restore it later from the archived agents view.",
-				confirmLabel: "Archive agent",
+				title: t("archive.title"),
+				description: t("archive.description"),
+				confirmLabel: t("archive.confirm"),
 				destructive: true,
 			}))
 		) {
@@ -443,7 +430,7 @@ export default function AgentEditor({
 			router.push("/agents");
 		} catch (err) {
 			console.error("Error archiving agent:", err);
-			setError(getApiErrorMessage(err, "Failed to archive the agent."));
+			setError(getApiErrorMessage(err, t("errors.archive")));
 		}
 	};
 
@@ -453,14 +440,14 @@ export default function AgentEditor({
 		try {
 			if (agent.isDefault) {
 				await clearDefaultAgent(agent.id);
-				toast.success(`${agent.name} is no longer the default agent.`);
+				toast.success(t("toasts.defaultCleared", { name: agent.name }));
 			} else {
 				await setDefaultAgent(agent.id);
-				toast.success(`${agent.name} is now the default agent.`);
+				toast.success(t("toasts.defaultSet", { name: agent.name }));
 			}
 		} catch (error: unknown) {
 			toast.error(
-				getApiErrorMessage(error, "Could not update the default agent."),
+				getApiErrorMessage(error, t("errors.defaultAgent")),
 			);
 		} finally {
 			setIsSettingDefault(false);
@@ -472,10 +459,9 @@ export default function AgentEditor({
 		if (
 			isDirty &&
 			!(await confirmDialog({
-				title: "Duplicate the saved agent?",
-				description:
-					"Your unsaved edits are not part of the saved configuration. Duplicating will leave this draft and copy the last saved version.",
-				confirmLabel: "Duplicate saved version",
+				title: t("duplicate.title"),
+				description: t("duplicate.description"),
+				confirmLabel: t("duplicate.confirm"),
 			}))
 		) {
 			return;
@@ -491,23 +477,23 @@ export default function AgentEditor({
 		label: string;
 		count?: number;
 	}[] = [
-		{ key: "mcp", label: "MCP servers", count: form.mcpServers.length },
-		{ key: "skills", label: "Skills", count: form.skillIds.length },
+		{ key: "mcp", label: t("capabilityTabs.mcp"), count: form.mcpServers.length },
+		{ key: "skills", label: t("capabilityTabs.skills"), count: form.skillIds.length },
 		{
 			key: "subagents",
-			label: "Subagents",
+			label: t("capabilityTabs.subagents"),
 			count: form.subagentIds.length,
 		},
 		...(agent
 			? [
 					{
 						key: "slack" as const,
-						label: "Side channels",
+						label: t("capabilityTabs.slack"),
 						count: sideChannelCount,
 					},
 				]
 			: []),
-		{ key: "sandbox", label: "Sandbox", count: form.sandboxes.length },
+		{ key: "sandbox", label: t("capabilityTabs.sandbox"), count: form.sandboxes.length },
 	];
 	const activeCapabilityTab = capabilityTabs.some(
 		(candidate) => candidate.key === capabilityTab,
@@ -578,7 +564,7 @@ export default function AgentEditor({
 			/>
 			{activeCapabilityCount > 0 && (
 				<SearchBar
-					placeholder={CAPABILITY_SEARCH_PLACEHOLDERS[activeCapabilityTab]}
+					placeholder={t(`capabilitySearch.${activeCapabilityTab}`)}
 					value={capabilityQuery}
 					onChange={(query) => {
 						setCapabilitySearch({ tab: activeCapabilityTab, query });
@@ -684,10 +670,9 @@ export default function AgentEditor({
 								!isDirtyRef.current
 									? Promise.resolve(true)
 									: confirmDialog({
-											title: "Discard unsaved changes?",
-											description:
-												"Opening the subagent will leave this page and discard your edits.",
-											confirmLabel: "Discard and leave",
+											title: t("discard.title"),
+											description: t("discard.subagentDescription"),
+											confirmLabel: t("discard.leave"),
 											destructive: true,
 										})
 							}
@@ -709,7 +694,7 @@ export default function AgentEditor({
 			<header className="flex h-[52px] shrink-0 items-center gap-3 border-b border-border pl-14 pr-4 md:px-7">
 				<span className="min-w-0 truncate text-[11.5px] text-meta dark:text-panel-dim">
 					<Link href="/agents" className="transition-colors hover:text-foreground">
-						agents
+						{t("breadcrumb")}
 					</Link>{" "}
 					<span className="text-ghost dark:text-panel-dim">/</span>{" "}
 					<span className="font-medium text-foreground">
@@ -717,8 +702,8 @@ export default function AgentEditor({
 					</span>
 				</span>
 				{isDirty && (
-					<span className="rounded-[4px] bg-warning-bg px-2 py-0.5 text-[10px] font-semibold text-warning">
-						Unsaved
+					<span className="whitespace-nowrap rounded-[4px] bg-warning-bg px-2 py-0.5 text-[10px] font-semibold text-warning">
+						{t("unsaved")}
 					</span>
 				)}
 				<div className="ml-auto flex shrink-0 items-center gap-2">
@@ -737,8 +722,8 @@ export default function AgentEditor({
 							disabled={isSettingDefault}
 							title={
 								agent.isDefault
-									? "Remove as workspace default"
-									: "Set as workspace default"
+									? t("default.removeTitle")
+									: t("default.setTitle")
 							}
 							onClick={() => {
 								void handleToggleDefault();
@@ -757,32 +742,32 @@ export default function AgentEditor({
 							<span className="hidden whitespace-nowrap @5xl/editor:inline">
 								{isSettingDefault
 									? agent.isDefault
-										? "Removing…"
-										: "Setting…"
+										? tc("removing")
+										: t("default.setting")
 									: agent.isDefault
-										? "Remove default"
-										: "Set default"}
+										? t("default.remove")
+										: t("default.set")}
 							</span>
 						</button>
 					)}
 					{agent && (
 						<Link
 							href={`/agents/${agent.id}/chat`}
-							title="Opens the real chat with the last saved configuration"
-							aria-label="Test in chat"
+							title={t("testInChatTitle")}
+							aria-label={t("testInChat")}
 							className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover dark:border-white/10 dark:bg-white/[0.03] dark:text-foreground dark:hover:border-white/20 @2xl/editor:px-4"
 						>
 							<Play className="size-3" fill="currentColor" />
-							<span className="hidden @2xl/editor:inline">Test in chat</span>
+							<span className="hidden @2xl/editor:inline">{t("testInChat")}</span>
 						</Link>
 					)}
 					{readOnly && onEdit && agent && (
 						<Link
 							href={`/agents/${agent.id}?edit=1`}
 							onClick={onPlainClick(onEdit)}
-							className="cursor-pointer rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
+							className="cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
 						>
-							Edit
+							{tc("edit")}
 						</Link>
 					)}
 					{!readOnly && (
@@ -795,7 +780,7 @@ export default function AgentEditor({
 							}}
 								className="cursor-pointer whitespace-nowrap rounded-[7px] border border-input bg-card px-4 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-border-hover disabled:cursor-not-allowed disabled:opacity-50"
 							>
-								{agent ? "Discard" : "Cancel"}
+								{agent ? t("discardButton") : tc("cancel")}
 							</button>
 							<button
 								type="button"
@@ -806,10 +791,10 @@ export default function AgentEditor({
 								className="cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-[18px] py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
 							>
 								{isSaving
-									? "Saving…"
+									? tc("saving")
 									: agent
-										? "Save changes"
-										: "Create agent"}
+										? tc("saveChanges")
+										: t("createAgent")}
 							</button>
 						</>
 					)}
@@ -817,12 +802,12 @@ export default function AgentEditor({
 						<DropdownMenu
 							items={[
 								{
-									label: "View thread history",
+									label: t("menu.threadHistory"),
 									icon: <History />,
 									href: `/agents/${agent.id}/threads`,
 								},
 								{
-									label: "Duplicate",
+									label: t("menu.duplicate"),
 									icon: <Copy />,
 									onClick: () => {
 										void handleDuplicate();
@@ -830,7 +815,7 @@ export default function AgentEditor({
 								},
 								{ separator: true as const },
 								{
-									label: "Archive agent",
+									label: t("archive.confirm"),
 									icon: <ArchiveIcon />,
 									destructive: true,
 									onClick: () => {
@@ -898,8 +883,8 @@ export default function AgentEditor({
 							<button
 								type="button"
 								disabled={readOnly}
-								aria-label={readOnly ? undefined : "Change agent identity"}
-								title={readOnly ? undefined : "Change identity"}
+								aria-label={readOnly ? undefined : t("identity.change")}
+								title={readOnly ? undefined : t("identity.changeTitle")}
 								onKeyDown={(event) => {
 									if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
 									event.preventDefault();
@@ -952,7 +937,7 @@ export default function AgentEditor({
 							<div className="flex w-full min-w-0 flex-1 flex-col gap-4">
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-										Name
+										{tc("name")}
 									</span>
 									<input
 										type="text"
@@ -961,7 +946,7 @@ export default function AgentEditor({
 										onChange={(e) => {
 											setField("name", e.target.value);
 										}}
-										placeholder="Agent name"
+										placeholder={t("fields.namePlaceholder")}
 										className={cn(
 											fieldInputClass,
 											"text-[15px] font-semibold tracking-[-0.01em] text-foreground dark:text-foreground",
@@ -970,8 +955,10 @@ export default function AgentEditor({
 								</label>
 								<label>
 									<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-										Description{" "}
-										<span className="font-normal text-meta">(Optional)</span>
+										{tc("description")}{" "}
+										<span className="font-normal text-meta">
+											{t("fields.optional")}
+										</span>
 									</span>
 									<textarea
 										maxLength={255}
@@ -979,7 +966,7 @@ export default function AgentEditor({
 										onChange={(e) => {
 											setField("description", e.target.value);
 										}}
-										placeholder="Describe what this agent does"
+										placeholder={t("fields.descriptionPlaceholder")}
 										rows={3}
 										className={cn(
 											fieldInputClass,
@@ -1037,7 +1024,7 @@ export default function AgentEditor({
 										</MessageResponse>
 									) : (
 										<p className="text-[13px] text-meta dark:text-panel-dim">
-											No instructions
+											{t("instructions.empty")}
 										</p>
 									)}
 								</div>
@@ -1047,25 +1034,26 @@ export default function AgentEditor({
 									onChange={(e) => {
 										setField("instructions", e.target.value);
 									}}
-									placeholder="Enter instructions for your agent…"
+									placeholder={t("instructions.placeholder")}
 									className="min-h-[300px] w-full flex-1 resize-none rounded-lg border border-input bg-sidebar p-4 text-[12.5px] leading-[1.7] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] [scrollbar-width:thin]"
 								/>
 							))}
 						{activeTab === "instructions" && showLangfuseHint && (
 							<p className="mt-2 text-[12px] text-meta dark:text-panel-dim">
-								These instructions differ from the Langfuse production
-								version. See the{" "}
-								<button
-									type="button"
-									onClick={() => {
-										setTab("versions");
-										onTabChange?.("versions");
-									}}
-									className="cursor-pointer font-semibold text-brand hover:underline"
-								>
-									Versions
-								</button>{" "}
-								tab.
+								{t.rich("instructions.langfuseHint", {
+									link: (chunks) => (
+										<button
+											type="button"
+											onClick={() => {
+												setTab("versions");
+												onTabChange?.("versions");
+											}}
+											className="cursor-pointer font-semibold text-brand hover:underline"
+										>
+											{chunks}
+										</button>
+									),
+								})}
 							</p>
 						)}
 						{activeTab === "versions" && agent && (
@@ -1096,34 +1084,33 @@ export default function AgentEditor({
 							(readOnly ? (
 								<div className="w-full">
 									<h2 className="text-[14px] font-semibold text-foreground">
-										Conversation defaults
+										{t("options.conversationDefaults")}
 									</h2>
 									<p className="mt-1 text-[11.5px] leading-relaxed text-meta dark:text-panel-dim">
-										Applied automatically when a conversation starts with
-										this agent.
+										{t("options.conversationDefaultsDescription")}
 									</p>
 									<dl className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
 										<div className="flex items-center gap-6 px-4 py-3.5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
-													Default model
+													{t("options.defaultModel")}
 													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														Used for new conversations.
+														{t("options.defaultModelReadDescription")}
 													</span>
 												</dt>
 											</div>
 											<dd className="max-w-[55%] truncate rounded-full bg-hover px-3 py-1.5 text-[11.5px] font-semibold text-foreground dark:bg-white/5">
 												{selectedDefaultModel?.name ??
 													form.defaultModelId ??
-													"Workspace default"}
+													t("options.workspaceDefault")}
 											</dd>
 										</div>
 										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
-													Reasoning effort
+													{t("options.reasoningEffort")}
 													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														Controls how deeply the model reasons.
+														{t("options.reasoningEffortReadDescription")}
 													</span>
 												</dt>
 											</div>
@@ -1132,15 +1119,15 @@ export default function AgentEditor({
 													? validatedDefaultEffort
 														? effortLabel(validatedDefaultEffort)
 														: defaultEffortLabel
-													: "Workspace default"}
+													: t("options.workspaceDefault")}
 											</dd>
 										</div>
 										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
-													Web search
+													{t("options.webSearch")}
 													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														Native search from the selected model provider.
+														{t("options.webSearchReadDescription")}
 													</span>
 												</dt>
 											</div>
@@ -1152,15 +1139,15 @@ export default function AgentEditor({
 														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
 												)}
 											>
-												{form.webSearchEnabled ? "Enabled" : "Disabled"}
+												{form.webSearchEnabled ? tc("enabled") : tc("disabled")}
 											</dd>
 										</div>
 										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
-													AI tool discovery
+													{t("toolDiscovery.title")}
 													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														Loads relevant tool schemas on demand.
+														{t("toolDiscovery.readDescription")}
 													</span>
 												</dt>
 											</div>
@@ -1172,16 +1159,16 @@ export default function AgentEditor({
 														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
 												)}
 											>
-												{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
+												{toolDiscoveryLabel(form.toolDiscoveryMode)}
 											</dd>
 										</div>
 										{codeModeVisible && (
 											<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 												<div className="min-w-0 flex-1">
 													<dt className="text-[12.5px] font-semibold text-foreground">
-														Code mode
+														{t("options.codeMode")}
 														<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-															MCP tools callable from scripts in the sandbox.
+															{t("options.codeModeReadDescription")}
 														</span>
 													</dt>
 												</div>
@@ -1193,16 +1180,16 @@ export default function AgentEditor({
 															: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
 													)}
 												>
-													{form.codeModeEnabled ? "Enabled" : "Disabled"}
+													{form.codeModeEnabled ? tc("enabled") : tc("disabled")}
 												</dd>
 											</div>
 										)}
 										<div className="flex items-center gap-6 border-t border-hairline px-4 py-3.5 dark:border-white/5">
 											<div className="min-w-0 flex-1">
 												<dt className="text-[12.5px] font-semibold text-foreground">
-													Browser
+													{t("options.browser")}
 													<span className="mt-0.5 block text-[10.5px] font-normal text-meta dark:text-panel-dim">
-														A browser next to the conversation in the desktop app.
+														{t("options.browserReadDescription")}
 													</span>
 												</dt>
 											</div>
@@ -1214,7 +1201,7 @@ export default function AgentEditor({
 														: "bg-hover text-meta dark:bg-white/5 dark:text-panel-dim",
 												)}
 											>
-												{form.browserEnabled ? "Enabled" : "Disabled"}
+												{form.browserEnabled ? tc("enabled") : tc("disabled")}
 											</dd>
 										</div>
 									</dl>
@@ -1225,17 +1212,17 @@ export default function AgentEditor({
 							<div className="flex flex-col items-start gap-3 px-4 py-3.5 @md:flex-row">
 								<div className="min-w-0 @md:flex-1">
 									<p className="text-[13px] font-semibold text-foreground">
-										Default model
+										{t("options.defaultModel")}
 									</p>
 									<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-										Preselected when a conversation starts with this agent.
+										{t("options.defaultModelDescription")}
 									</p>
 								</div>
 								<div className="flex min-w-0 max-w-full shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 @md:flex-col @md:flex-nowrap @md:items-end">
 									<ModelPickerChip
 										value={form.defaultModelId}
 										disabled={readOnly || !canEditAgent}
-										emptyLabel="Workspace default"
+										emptyLabel={t("options.workspaceDefault")}
 										onChange={(modelId) => {
 											setForm((current) =>
 												current.defaultModelId === modelId
@@ -1260,7 +1247,7 @@ export default function AgentEditor({
 											}}
 											className="cursor-pointer whitespace-nowrap px-1 text-[10.5px] font-medium text-meta transition-colors hover:text-brand dark:text-panel-dim dark:hover:text-panel-terminal"
 										>
-											Use workspace default
+											{t("options.useWorkspaceDefault")}
 										</button>
 									)}
 								</div>
@@ -1268,10 +1255,10 @@ export default function AgentEditor({
 							<div className="flex flex-col items-start gap-3 border-t border-hairline px-4 py-3 dark:border-white/5 @md:flex-row @md:items-center">
 								<div className="min-w-0 @md:flex-1">
 									<p className="text-[12px] font-semibold text-foreground">
-										Reasoning effort
+										{t("options.reasoningEffort")}
 									</p>
 									<p className="mt-0.5 text-[10.5px] text-meta dark:text-panel-dim">
-										Applied with the agent&apos;s default model.
+										{t("options.reasoningEffortDescription")}
 									</p>
 								</div>
 								{form.defaultModelId &&
@@ -1285,8 +1272,12 @@ export default function AgentEditor({
 										items={[
 											{
 												label: selectedDefaultModel?.reasoningEffortDefault
-													? `Default (${effortLabel(selectedDefaultModel.reasoningEffortDefault)})`
-													: "Auto",
+													? t("options.effortDefault", {
+															effort: effortLabel(
+																selectedDefaultModel.reasoningEffortDefault,
+															),
+														})
+													: t("options.effortAuto"),
 												active: !validatedDefaultEffort,
 												onClick: () => {
 													setField("defaultReasoningEffort", null);
@@ -1315,7 +1306,7 @@ export default function AgentEditor({
 											? validatedDefaultEffort
 												? effortLabel(validatedDefaultEffort)
 												: defaultEffortLabel
-											: "Workspace default"}
+											: t("options.workspaceDefault")}
 									</span>
 								)}
 							</div>
@@ -1323,15 +1314,14 @@ export default function AgentEditor({
 						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
 							<div className="min-w-0 flex-1">
 								<p className="text-[13px] font-semibold text-foreground">
-									Web search
+									{t("options.webSearch")}
 								</p>
 								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-									Uses the selected model provider&apos;s native search when
-									available. No MCP server required.
+									{t("options.webSearchDescription")}
 								</p>
 							</div>
 							<Switch
-								aria-label="Enable native web search"
+								aria-label={t("options.webSearchAria")}
 								checked={form.webSearchEnabled}
 								disabled={readOnly || !canEditAgent}
 								onCheckedChange={(checked) => {
@@ -1342,11 +1332,10 @@ export default function AgentEditor({
 						<div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 @md:flex-row @md:items-center">
 							<div className="min-w-0 @md:flex-1">
 								<p className="text-[13px] font-semibold text-foreground">
-									AI tool discovery
+									{t("toolDiscovery.title")}
 								</p>
 								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-									Finds relevant MCP tools before loading their full schemas.
-									All enabled tools remain discoverable.
+									{t("toolDiscovery.description")}
 								</p>
 							</div>
 							<DropdownMenu
@@ -1355,24 +1344,24 @@ export default function AgentEditor({
 								itemClassName="py-[9px]"
 								items={[
 									{
-										label: "Eager",
-										description: "load every MCP schema",
+										label: toolDiscoveryLabel("disabled"),
+										description: t("toolDiscovery.descriptions.disabled"),
 										active: form.toolDiscoveryMode === "disabled",
 										onClick: () => {
 											setField("toolDiscoveryMode", "disabled");
 										},
 									},
 									{
-										label: "Lazy",
-										description: "choose servers per prompt",
+										label: toolDiscoveryLabel("lazy"),
+										description: t("toolDiscovery.descriptions.lazy"),
 										active: form.toolDiscoveryMode === "lazy",
 										onClick: () => {
 											setField("toolDiscoveryMode", "lazy");
 										},
 									},
 									{
-										label: "Precision",
-										description: "retrieve tools adaptively",
+										label: toolDiscoveryLabel("local"),
+										description: t("toolDiscovery.descriptions.local"),
 										active: form.toolDiscoveryMode === "local",
 										onClick: () => {
 											setField("toolDiscoveryMode", "local");
@@ -1385,7 +1374,7 @@ export default function AgentEditor({
 										disabled={readOnly || !canEditAgent}
 										className="inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full bg-hover px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white/5 dark:hover:bg-white/10"
 									>
-										{TOOL_DISCOVERY_LABELS[form.toolDiscoveryMode]}
+										{toolDiscoveryLabel(form.toolDiscoveryMode)}
 									</button>
 								}
 							/>
@@ -1394,12 +1383,10 @@ export default function AgentEditor({
 							<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
 								<div className="min-w-0 flex-1">
 									<p className="text-[13px] font-semibold text-foreground">
-										Code mode
+										{t("options.codeMode")}
 									</p>
 									<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-										Lets the agent call its MCP tools from scripts in its
-										sandbox, to chain calls and process large results. Tools
-										that need approval stay direct calls.
+										{t("options.codeModeDescription")}
 									</p>
 								</div>
 								{form.sandboxes.length === 0 && !form.codeModeEnabled ? (
@@ -1407,7 +1394,7 @@ export default function AgentEditor({
 										<TooltipTrigger asChild>
 											<span
 												tabIndex={0}
-												aria-label="Code mode needs a sandbox"
+												aria-label={t("options.codeModeNeedsSandboxAria")}
 												className="inline-flex cursor-not-allowed rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 											>
 												<Switch
@@ -1426,18 +1413,16 @@ export default function AgentEditor({
 											className="max-w-64 px-3 py-2.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
 										>
 											<p className="text-[12px] font-semibold">
-												Needs a sandbox
+												{t("options.needsSandbox")}
 											</p>
 											<p className="mt-1 text-[11.5px] leading-[1.45] font-normal opacity-75">
-												Code mode runs your MCP tools from scripts, and scripts
-												need somewhere to run. Add a sandbox in the Sandbox tab
-												to turn it on.
+												{t("options.needsSandboxDescription")}
 											</p>
 										</TooltipContent>
 									</Tooltip>
 								) : (
 									<Switch
-										aria-label="Enable code mode"
+										aria-label={t("options.codeModeAria")}
 										checked={form.codeModeEnabled}
 										disabled={readOnly || !canEditAgent}
 										onCheckedChange={(checked) => {
@@ -1450,16 +1435,14 @@ export default function AgentEditor({
 						<div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
 							<div className="min-w-0 flex-1">
 								<p className="text-[13px] font-semibold text-foreground">
-									Browser
+									{t("options.browser")}
 								</p>
 								<p className="mt-0.5 text-[11.5px] leading-[1.45] text-meta dark:text-panel-dim">
-									Opens a browser next to the conversation in the desktop app,
-									to browse, fill in forms and guide you step by step. Only
-									while the desktop app is open.
+									{t("options.browserDescription")}
 								</p>
 							</div>
 							<Switch
-								aria-label="Enable the browser"
+								aria-label={t("options.browserAria")}
 								checked={form.browserEnabled}
 								disabled={readOnly || !canEditAgent}
 								onCheckedChange={(checked) => {

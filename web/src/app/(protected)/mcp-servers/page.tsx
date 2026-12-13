@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import MCPServerTable from "@/app/(protected)/mcp-servers/components/mcp-server-table";
 import {
 	CredentialScopeFilterDropdown,
@@ -20,6 +21,7 @@ import type { ResourceScopeFilter } from "@/lib/resource-scope-filter";
 import { useUserStore } from "@/stores/user-store";
 
 export default function MCPServersPage() {
+	const t = useTranslations("mcpServers.list");
 	const user = useUserStore((state) => state.user);
 	const [search, setSearch] = useQueryParamState("q");
 	const [scopeParam, setScopeParam] = useQueryParamState("scope", "all");
@@ -42,18 +44,18 @@ export default function MCPServersPage() {
 	return (
 		<WorkspacePage
 			slug="mcp-servers"
-			title="MCP servers"
-			intro="Remote Model Context Protocol endpoints wired into your workspace."
+			title={t("title")}
+			intro={t("intro")}
 			fillHeight={viewMode === "table"}
 			search={{
-				placeholder: "Search servers…",
+				placeholder: t("searchPlaceholder"),
 				value: search,
 				onChange: setSearch,
 			}}
 			actions={
 				<WorkspaceTopBarButton
-					aria-label="Add MCP server"
-					title="Add MCP server"
+					aria-label={t("add")}
+					title={t("add")}
 					className="size-9 justify-center p-0 lg:h-auto lg:w-auto lg:px-[18px] lg:py-[9px]"
 					// Until /auth/me resolves the role check can't run, so keep it
 					// disabled rather than letting a click silently do nothing.
@@ -64,7 +66,7 @@ export default function MCPServersPage() {
 					}}
 				>
 					<Plus className="size-3.5" />
-					<span className="hidden lg:inline">Add MCP server</span>
+					<span className="hidden whitespace-nowrap lg:inline">{t("add")}</span>
 				</WorkspaceTopBarButton>
 			}
 			headerRight={
@@ -92,8 +94,8 @@ export default function MCPServersPage() {
 			<ForbiddenErrorDialog
 				open={errorDialogOpen}
 				onOpenChange={setErrorDialogOpen}
-				title="Insufficient privileges"
-				message="You need admin permissions to add MCP servers."
+				title={t("forbiddenTitle")}
+				message={t("forbiddenMessage")}
 			/>
 			<MCPServerTable
 				mode={viewMode}

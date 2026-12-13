@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Cargando el espacio de trabajo",
+		"loading": "Cargando el espacio de trabajo…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "La URL de autorización no es válida.",
+		"missingSignIn": "A este servidor le falta la página de inicio de sesión independiente que requiere el OAuth manual.",
+		"allowPopups": "Permite las ventanas emergentes para este sitio y vuelve a intentarlo.",
+		"clipboardEmpty": "El portapapeles está vacío.",
+		"clipboardFailed": "No se pudo leer el portapapeles. Pega la dirección completa en el campo.",
+		"pasteAddress": "Pega la dirección completa desde tu navegador.",
+		"finishFailed": "No se pudo completar la conexión. Reinicia la autorización y vuelve a intentarlo.",
+		"connected": "{name} está conectado.",
+		"refreshFailed": "Conectado, pero esta página no se pudo actualizar automáticamente.",
+		"title": "Conectar {name}",
+		"titleFallback": "Conectar el servidor MCP",
+		"description": "Primero inicia sesión, luego inicia la autorización y devuelve la dirección de redirección.",
+		"stepsLabel": "Pasos de conexión OAuth",
+		"stepsTitle": "Pasos de conexión",
+		"steps": {
+			"signIn": "Iniciar sesión en el servicio",
+			"redirect": "Obtener la dirección de redirección",
+			"callback": "Pegar la dirección de retorno"
+		},
+		"signIn": {
+			"title": "Iniciar sesión en {name}",
+			"titleFallback": "Iniciar sesión en el servicio",
+			"body": "Abre el servicio e inicia sesión primero. Este paso no inicia OAuth ni te redirige a 127.0.0.1.",
+			"open": "Abrir {name}",
+			"openFallback": "Abrir el servicio"
+		},
+		"redirect": {
+			"title": "Obtener la dirección de redirección",
+			"body": "Ahora inicia la autorización. El servicio se abre de nuevo y, tras la aprobación, redirige el navegador a 127.0.0.1.",
+			"note": "Es posible que el navegador indique que no puede conectarse. Es lo esperado. Mantén esa página abierta para poder copiar su dirección completa.",
+			"button": "Obtener dirección de redirección"
+		},
+		"callback": {
+			"title": "Pegar la dirección de retorno",
+			"body": "Copia la dirección 127.0.0.1 completa de la barra de direcciones del navegador y pégala a continuación.",
+			"paste": "Pegar dirección del portapapeles",
+			"label": "Dirección de retorno",
+			"sensitive": "La dirección de retorno es confidencial y temporal. No la compartas."
+		}
+	},
+	"onboarding": {
+		"title": "Configura tu experiencia",
+		"description": "{steps, select, two {Dos elecciones rápidas} other {Tres elecciones rápidas}} para que {appName} funcione como prefieras.",
+		"stepsLabel": "Pasos de configuración de preferencias",
+		"skip": "Omitir por ahora",
+		"finish": "Finalizar",
+		"saveFailed": "No se pudo guardar tu progreso. Inténtalo de nuevo.",
+		"webPush": {
+			"loading": "Comprobando el estado de las notificaciones…",
+			"unsupported": "Este navegador no admite notificaciones Web Push.",
+			"notConfigured": "Las notificaciones del navegador no están configuradas en esta instalación.",
+			"denied": "El permiso está bloqueado. Primero permite las notificaciones en la configuración del navegador.",
+			"disabled": "Recibe una notificación del sistema cuando un agente termine, incluso en segundo plano.",
+			"enabled": "Las notificaciones del sistema están activadas en este navegador.",
+			"error": "No se pudo comprobar el estado de las notificaciones."
+		},
+		"notifications": {
+			"title": "Notificaciones del navegador",
+			"description": "Deja que {appName} te avise cuando una respuesta esté lista, incluso si trabajas en otra pestaña o app.",
+			"settingTitle": "Avisarme cuando un agente termine",
+			"settingDescription": "Este permiso pertenece a este navegador y puedes cambiarlo más tarde."
+		},
+		"sound": {
+			"title": "Sonido de respuesta",
+			"description": "Un sonido breve y discreto indica que la respuesta actual ha terminado.",
+			"settingTitle": "Reproducir un sonido cuando una respuesta esté lista",
+			"settingDescription": "Útil cuando una respuesta larga está abierta en segundo plano."
+		},
+		"links": {
+			"title": "Enlaces externos",
+			"description": "Elige si los enlaces del asistente piden una confirmación de seguridad antes de salir de la app.",
+			"settingTitle": "Confirmar antes de abrir enlaces externos",
+			"settingDescription": "Ctrl/Cmd+clic sigue abriendo un enlace directamente en una pestaña nueva."
+		}
+	}
+}

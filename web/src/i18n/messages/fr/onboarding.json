@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Connectez un LLM",
+		"description": "Choisissez comment vous payez, connectez un fournisseur, puis sélectionnez les modèles que votre espace de travail peut utiliser. Les identifiants sont chiffrés avant d’être enregistrés.",
+		"howYouPay": "Mode de paiement",
+		"howPaidAria": "Mode de paiement des modèles",
+		"billing": {
+			"apiKey": "Clé API",
+			"apiKeyDescription": "Payez un fournisseur au jeton, ou indiquez un endpoint Ollama.",
+			"subscription": "Abonnement",
+			"subscriptionDescription": "Connectez-vous avec votre propre forfait Claude ou ChatGPT."
+		},
+		"yourPlan": "Votre forfait",
+		"planDescriptionDesktop": "Ses modèles sont activés pour vous immédiatement, et vous pouvez les ajuster ci-dessous.",
+		"planDescription": "Il exécute vos propres conversations et déclencheurs, et ses modèles sont activés immédiatement. Les autres membres utilisent la clé API de l’espace de travail ou connectent leur propre forfait depuis leur profil.",
+		"enablingModels": "Activation des modèles de votre forfait…",
+		"footerKeys": "Vous pourrez ajouter ou remplacer des clés plus tard dans <strong>Paramètres → Modèles</strong>",
+		"footerSubscriptions": "Vous pourrez gérer vos abonnements plus tard dans <strong>Profil → Comptes connectés</strong>",
+		"continueToAgents": "Continuer vers les agents",
+		"openingAgents": "Ouverture des agents…"
+	}
+}

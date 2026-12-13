@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Không thể kiểm tra trạng thái tài nguyên của tác tử."
+	},
+	"deleteMcpServer": {
+		"confirm": "Xóa máy chủ",
+		"description": "Máy chủ MCP này sẽ bị xóa vĩnh viễn khỏi không gian làm việc.",
+		"title": "Xóa “{name}”?"
+	},
+	"notifications": {
+		"subscribeFailed": "Không thể đăng ký nhận thông báo cho trình duyệt này.",
+		"updateFailed": "Không thể cập nhật thông báo."
+	},
+	"openAgentEditor": {
+		"forbidden": "Bạn không có quyền cấu hình tác tử này. Hãy nhờ chủ sở hữu tác tử hoặc quản trị viên không gian làm việc cấp cho bạn quyền biên tập."
+	},
+	"unsavedChanges": {
+		"confirm": "Hủy thay đổi",
+		"description": "Các thay đổi của bạn sẽ bị mất nếu bạn rời trang này.",
+		"title": "Hủy các thay đổi chưa lưu?"
+	}
+}

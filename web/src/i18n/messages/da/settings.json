@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Sprog",
+		"title": "Grænsefladesprog",
+		"description": "Menuer, knapper og meddelelser vises på dette sprog på alle enheder, du logger ind på.",
+		"error": "Sproget kunne ikke gemmes."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Generelt",
+			"appearance": "Udseende",
+			"notifications": "Notifikationer",
+			"keyboard": "Tastatur",
+			"computer": "Computer",
+			"profile": "Profil",
+			"security": "Sikkerhed",
+			"connectedAccounts": "Tilknyttede konti",
+			"memories": "Hukommelse",
+			"threads": "Samtaler",
+			"tokens": "Adgangstokens",
+			"advanced": "Avanceret",
+			"about": "Om",
+			"models": "Modeller",
+			"sandboxes": "Sandboxes",
+			"authentication": "Godkendelse",
+			"messaging": "Beskeder",
+			"observability": "Observerbarhed",
+			"branding": "Branding"
+		},
+		"shortLabels": {
+			"appearance": "Tema",
+			"notifications": "Notifikationer",
+			"keyboard": "Taster",
+			"connectedAccounts": "Konti",
+			"tokens": "Tokens",
+			"authentication": "Login",
+			"observability": "Sporing"
+		},
+		"groups": {
+			"account": "Konto",
+			"app": "App",
+			"ai": "AI",
+			"access": "Adgang",
+			"integrations": "Integrationer",
+			"workspace": "Arbejdsområde"
+		},
+		"keywords": {
+			"general": "send genvej enter agent trin ræsonnement eksterne links introduktion onboarding",
+			"appearance": "tema mørk lys system",
+			"notifications": "browser push lyd svar notifikation",
+			"keyboard": "genveje tastaturgenveje hotkeys",
+			"computer": "godkendelse tillad afvis shell kommandoer filer system",
+			"profile": "navn e-mail foto avatar aktivitet statistik tokens stime",
+			"security": "adgangskode totrinsgodkendelse 2fa authenticator backupkoder",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude abonnement mcp oauth",
+			"memories": "hukommelse erindring",
+			"threads": "samtaler arkiv",
+			"tokens": "api personligt adgangstoken pat udvikler",
+			"advanced": "miljøvariabler env trin grænse rekursion timeout varighed opbevaring logs fejlsøgning debug server",
+			"about": "version licens github",
+			"models": "llm udbyder api-nøgle openai anthropic ollama standard hurtig",
+			"sandboxes": "kodekørsel daytona opensandbox",
+			"authentication": "google oauth 2fa totrinsgodkendelse",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse traces sporing",
+			"branding": "navn logo udseende badge"
+		}
+	},
+	"nav": {
+		"scope": "Indstillingernes omfang",
+		"personal": "Personligt",
+		"workspace": "Arbejdsområde",
+		"yourSettings": "Dine indstillinger",
+		"workspaceSettings": "Indstillinger for arbejdsområdet",
+		"workspaceScope": "Gælder for alle medlemmer af dette arbejdsområde.",
+		"personalScope": "Påvirker kun din konto og denne browser.",
+		"search": "Søg i indstillinger",
+		"clearSearch": "Ryd søgning",
+		"noMatch": "Ingen indstillinger matcher."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Kopiér dit nye token nu. Du kan ikke se det igen.",
+			"copyFailed": "Kopieringen mislykkedes. Markér tokenet ovenfor, og kopiér det manuelt.",
+			"copied": "Kopieret!"
+		},
+		"descriptions": {
+			"keyboard": "Genveje, der er tilgængelige overalt i appen.",
+			"computerDesktop": "Hvad agenter kan gøre på denne computer via den indbyggede Computer-server: shell-kommandoer og filer.",
+			"computerWeb": "Hvad agenter kan gøre på dine egne computere, tilsluttet via Harnesst-desktopappen: shell-kommandoer og filer.",
+			"memories": "Personlige oplysninger, dine assistenter kan huske på tværs af samtaler.",
+			"threads": "Find og administrer de samtaler, du har startet i dette arbejdsområde.",
+			"tokens": "Godkend eksterne tjenester mod API’et: n8n, invoke-endpointet, scripts. Tokens handler som dig.",
+			"advanced": "Miljøvariabler, som den lokale server starter med. Ændringer træder i kraft, når den genstarter.",
+			"models": "Vælg, hvilke udbydere og modeller dette arbejdsområde kan bruge, og hvilken der svarer som standard.",
+			"sandboxes": "Kørselsmiljøer, hvor agenter kører kode.",
+			"authentication": "Loginmetoder og sikkerhedskrav for dette arbejdsområde.",
+			"messaging": "Lad agenter svare fra Slack, Telegram og WhatsApp.",
+			"observability": "Send agenters traces, omkostninger og genereringer til Langfuse.",
+			"branding": "Navnet, logoet og det Android-notifikationsikon, som alle medlemmer ser."
+		},
+		"notice": {
+			"addApiKey": "Tilføj en {provider}-API-nøgle nedenfor, så samtaler kan faktureres til arbejdsområdet.",
+			"connectSubscription": "Tilslut dit {provider}-abonnement nedenfor, så dine samtaler kan faktureres til dit eget abonnement.",
+			"backToConversation": "Tilbage til samtalen",
+			"dismiss": "Luk"
+		},
+		"revoke": {
+			"title": "Vil du tilbagekalde “{name}”?",
+			"description": "Alle tjenester, der bruger dette token, mister straks adgangen.",
+			"confirm": "Tilbagekald token",
+			"label": "Tilbagekald {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Oprettet",
+			"emptyTitle": "Ingen personlige adgangstokens endnu.",
+			"emptyDescription": "Generér et token for at godkende eksterne tjenester.",
+			"adminOnly": "Personlige adgangstokens administreres af arbejdsområdets administratorer."
+		},
+		"trail": {
+			"workspace": "arbejdsområde",
+			"settings": "indstillinger"
+		},
+		"forbidden": {
+			"title": "Utilstrækkelige rettigheder",
+			"message": "Du har ikke tilladelse til at udføre denne handling."
+		},
+		"apiDocumentation": "API-dokumentation",
+		"generateToken": "Generér token",
+		"tabBar": {
+			"workspace": "Indstillingssektioner",
+			"personal": "Profilsektioner"
+		}
+	},
+	"copyLink": {
+		"label": "Kopiér {command}"
+	},
+	"createToken": {
+		"title": "Generér et token",
+		"description": "Tokenet handler som dig. Du ser det kun én gang, så gem det i den tjeneste, der skal bruge det.",
+		"namePlaceholder": "f.eks. n8n-integration",
+		"submit": "Opret token",
+		"error": "Der opstod en fejl"
+	},
+	"general": {
+		"saveChoiceError": "Dette valg kunne ikke gemmes.",
+		"conversations": {
+			"section": "Samtaler",
+			"agent": {
+				"title": "Agent til nye samtaler",
+				"description": "Den agent, en ny samtale åbner med. Uden en tidligere samtale bruges standardagenten.",
+				"default": "Standardagent",
+				"lastUsed": "Senest brugte agent"
+			},
+			"sendShortcut": {
+				"title": "Genvej til afsendelse",
+				"description": "Vælg de taster, der sender en besked i denne browser. Shift+Enter indsætter altid en ny linje.",
+				"enter": "Enter for at sende",
+				"modEnter": "{mod}Enter for at sende"
+			},
+			"expandSteps": {
+				"title": "Udvid agentens trin",
+				"description": "Åbn ræsonnements- og værktøjstrinene i hvert svar som standard i denne browser. Trinene forbliver synlige, mens agenten arbejder."
+			},
+			"externalLinks": {
+				"title": "Bekræft før åbning af eksterne links",
+				"description": "Almindelige klik på links i svar viser en sikkerhedsbekræftelse. {mod}klik åbner dem direkte i en ny fane."
+			}
+		},
+		"onboarding": {
+			"section": "Introduktion",
+			"title": "Rundvisning i præferencer",
+			"description": "Gennemgå præferencevalgene igen. Dine nuværende valg forbliver uændrede.",
+			"opening": "Åbner…",
+			"viewAgain": "Se igen",
+			"resetError": "Introduktionen til præferencer kunne ikke nulstilles."
+		}
+	},
+	"appearance": {
+		"colors": "Farver",
+		"theme": {
+			"title": "Tema",
+			"description": "Lyse eller mørke farver. System følger indstillingen på din enhed.",
+			"light": "Lys",
+			"system": "System",
+			"dark": "Mørk"
+		},
+		"workspace": "Arbejdsområde",
+		"branding": {
+			"title": "Branding",
+			"description": "Navnet og logoet, som alle medlemmer ser, i øjeblikket {appName}.",
+			"edit": "Redigér branding"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Kontrollerer notifikationsstatus…",
+			"unsupported": "Denne browser understøtter ikke Web Push-notifikationer.",
+			"notConfigured": "Browsernotifikationer er ikke konfigureret på denne installation.",
+			"denied": "Tilladelsen er blokeret. Tillad notifikationer i browserens indstillinger for webstedet, og prøv igen.",
+			"disabled": "Få en systemnotifikation, når et svar er klar, også når denne fane er i baggrunden.",
+			"enabled": "Systemnotifikationer er aktiveret i denne browser.",
+			"error": "Notifikationsstatus kunne ikke kontrolleres."
+		},
+		"about": {
+			"title": "Hvad du får besked om",
+			"descriptionDesktop": "Vælg, hvornår {appName} giver dig besked, mens du er i en anden app.",
+			"descriptionWeb": "Vælg, hvornår {appName} giver dig besked uden for den aktive fane."
+		},
+		"newConversations": {
+			"title": "Giv besked om nye samtaler som standard",
+			"description": "Hver samtale starter med denne indstilling og har derefter sin egen kontakt i samtalens overskrift. Samtaler, der allerede er startet, beholder deres."
+		},
+		"thisApp": "Denne app",
+		"thisBrowser": "Denne browser",
+		"system": "Systemnotifikationer",
+		"desktopDescription": "{appName} viser dem, mens appen er åben, også i baggrunden. Hvis der ikke vises nogen, skal du tillade notifikationer for {appName} i dine systemindstillinger.",
+		"sounds": {
+			"section": "Lyde",
+			"title": "Afspil en lyd, når et svar er klar",
+			"description": "En kort lyd, når en agent er færdig med at svare. Gemmes i denne browser."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Dette valg kunne ikke gemmes.",
+		"approvals": {
+			"section": "Godkendelser",
+			"title": "Tillad alle Computer-handlinger",
+			"descriptionDesktop": "Agenter kører shell-kommandoer og ændrer filer på denne computer uden at spørge først. Læsning af filer og mapper spørger aldrig.",
+			"descriptionWeb": "Agenter kører shell-kommandoer og ændrer filer på dine computere uden at spørge først. Læsning af filer og mapper spørger aldrig."
+		},
+		"computers": {
+			"section": "Computere",
+			"description": "Åbn denne server i Harnesst-desktopappen, så kan dine agenter køre kommandoer og arbejde med filer på den computer, mens appen er åben.",
+			"turnedOff": "En administrator har slået tilsluttede computere fra i dette arbejdsområde, så dets agenter kan ikke bruge dem.",
+			"loading": "Indlæser dine computere…",
+			"emptyTitle": "Ingen computer tilsluttet endnu",
+			"emptyDescription": "Installér Harnesst-desktopappen, vælg Forbind til en server, og angiv denne servers adresse.",
+			"getApp": "Hent appen",
+			"online": "Online",
+			"offline": "Offline",
+			"lastSeen": "Sidst set {date}",
+			"sudoTitle": "Administratoradgang på {name}",
+			"loadError": "Dine computere kunne ikke indlæses.",
+			"removeError": "Denne computer kunne ikke fjernes."
+		},
+		"sudo": {
+			"title": "Administratoradgang",
+			"password": "Sessionsadgangskode til sudo",
+			"unsupported": "Ikke tilgængelig på dette system. Windows beder om administratorgodkendelse i sin egen dialogboks.",
+			"savedHere": "Gemt, så godkendelse af en sudo-kommando beder ikke længere om den. Den gemmes krypteret på denne computer og skjules i kommandooutput.",
+			"savedOn": "Gemt, så godkendelse af en sudo-kommando beder ikke længere om den. Den gemmes krypteret på {computer} og skjules i kommandooutput.",
+			"notSavedHere": "Uden den beder hver sudo-kommando om adgangskoden, når du godkender den. Den kontrolleres med sudo, før den gemmes, og gemmes derefter krypteret på denne computer.",
+			"notSavedOn": "Uden den beder hver sudo-kommando om adgangskoden, når du godkender den. Den kontrolleres med sudo, før den gemmes, og gemmes derefter krypteret på {computer}.",
+			"addPassword": "Tilføj adgangskode",
+			"placeholder": "Computerens sessionsadgangskode",
+			"checking": "Kontrollerer…",
+			"loadError": "Denne indstilling kunne ikke indlæses.",
+			"saveChoiceError": "Dette valg kunne ikke gemmes.",
+			"saveError": "Adgangskoden kunne ikke gemmes.",
+			"autoApprove": {
+				"title": "Brug sudo uden at spørge",
+				"descriptionSaved": "Kommandoer kører som administrator med den gemte adgangskode, uden at du bliver bedt om at godkende dem.",
+				"descriptionNotSaved": "Gem først sessionsadgangskoden. Indtil da beder hver sudo-kommando dig om godkendelse."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Gå til",
+			"description": "Hold {mod} nede et øjeblik for at se disse tal i venstre bjælke."
+		},
+		"window": {
+			"section": "Vindue",
+			"toggleSidebar": "Vis eller skjul sidepanelet"
+		},
+		"composer": {
+			"section": "Beskedfelt",
+			"send": "Send beskeden",
+			"sendDescription": "Skift det under Generelt.",
+			"newLine": "Indsæt en ny linje"
+		},
+		"lists": {
+			"section": "Lister og editorer",
+			"search": "Søg i den aktuelle liste",
+			"saveFile": "Gem en projektfil"
+		}
+	},
+	"about": {
+		"versions": "{appName}-versioner",
+		"webApp": {
+			"title": "Webapp",
+			"description": "Den grænseflade, du bruger nu."
+		},
+		"server": {
+			"title": "Server",
+			"description": "Den backend, denne app er forbundet til.",
+			"unavailable": "Utilgængelig"
+		},
+		"openSource": {
+			"section": "Open source",
+			"sourceCode": "Kildekode",
+			"description": "Harnesst er en open source-webklient til AI-assistenter drevet af MCP.",
+			"license": "Licens"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Opdater Harnesst for at ændre disse indstillinger her.",
+		"saveError": "Harnesst kunne ikke gemme disse indstillinger.",
+		"restartError": "Harnesst kunne ikke genstarte den lokale server.",
+		"banner": {
+			"unsaved": "Ændringer, der ikke er gemt",
+			"unsavedDescription": "Gemte indstillinger træder i kraft, næste gang den lokale server starter.",
+			"restartTitle": "Genstart den lokale server for at anvende dine ændringer",
+			"restartDescription": "Igangværende samtaler afbrydes. Appen åbner igen på denne side.",
+			"notSaved": "Ikke gemt",
+			"discard": "Kassér",
+			"restart": "Genstart nu",
+			"restarting": "Genstarter…"
+		},
+		"sections": {
+			"agents": "Agenter",
+			"runs": "Kørsler",
+			"triggers": "Triggere",
+			"diagnostics": "Diagnosticering"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Grænse for trin",
+				"description": "Antal trin, en agent må tage i én tur, cirka halvdelen af dem værktøjskald. Derefter stopper agenten og beder dig om at fortsætte."
+			},
+			"maxDuration": {
+				"title": "Maksimal varighed af kørsel",
+				"description": "En kørsel, der stadig er i gang efter dette, stoppes. 0 betyder ingen grænse."
+			},
+			"runHistory": {
+				"title": "Kørselshistorik",
+				"description": "Hvor længe afsluttede kørsler gemmes."
+			},
+			"checkInterval": {
+				"title": "Kontrolinterval",
+				"description": "Hvor ofte planlagte triggere kontrolleres: en trigger kan udløses op til så meget for sent."
+			},
+			"logLevel": {
+				"title": "Serverens logniveau",
+				"description": "Hvor meget den lokale server skriver til backend.log."
+			}
+		},
+		"units": {
+			"steps": "trin",
+			"seconds": "s",
+			"days": "dage"
+		},
+		"defaultOption": "Standard ({value})",
+		"errors": {
+			"oneOf": "En af {options}.",
+			"wholeNumber": "Angiv et helt tal.",
+			"atLeast": "Mindst {min}.",
+			"nameVariable": "Giv variablen et navn.",
+			"keyPattern": "Kun store bogstaver, tal og understreger.",
+			"knownKey": "Angiv den i dens sektion ovenfor.",
+			"duplicate": "Angivet to gange."
+		},
+		"other": {
+			"title": "Andre variabler",
+			"description": "Enhver anden indstilling, serveren læser fra sit miljø. Tomme værdier ignoreres.",
+			"add": "Tilføj variabel",
+			"empty": "Ingen andre variabler.",
+			"namePlaceholder": "NAVN",
+			"nameLabel": "Variabelnavn",
+			"valuePlaceholder": "værdi",
+			"valueOf": "Værdi af {name}",
+			"valueOfVariable": "Variablens værdi",
+			"remove": "Fjern {name}",
+			"removeVariable": "Fjern variabel"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Ikke tilsluttet",
+		"connected": "Tilsluttet",
+		"connectedAs": "Tilsluttet som {email}",
+		"plan": "{plan}-abonnement",
+		"connect": "Tilslut",
+		"starting": "Starter…",
+		"connecting": "Tilslutter…",
+		"disconnect": "Afbryd forbindelse",
+		"disconnectChatgpt": {
+			"title": "Vil du afbryde dit ChatGPT-abonnement?",
+			"description": "Dine samtaler og triggere bruger igen arbejdsområdets OpenAI-API-nøgle. OpenAI-modeller bliver utilgængelige for dig, hvis arbejdsområdet ikke har en."
+		},
+		"disconnectClaude": {
+			"title": "Vil du afbryde dit Claude-abonnement?",
+			"description": "Dine samtaler og triggere bruger igen arbejdsområdets Anthropic-API-nøgle. Claude-modeller bliver utilgængelige for dig, hvis arbejdsområdet ikke har en."
+		},
+		"chatgptInstructions": "Åbn OpenAI’s loginside, log ind med din ChatGPT-konto, og indtast <code>{userCode}</code>. Koden udløber kl. {time}.",
+		"openSignIn": "Åbn loginsiden",
+		"waiting": "Venter på godkendelse",
+		"claudeInstructions": "Log ind med din Claude-konto. Når du har godkendt adgangen, viser Anthropic en kode. Indsæt den her. Login udløber kl. {time}.",
+		"openAnthropic": "Åbn Anthropic",
+		"pasteCode": "Indsæt koden",
+		"finish": "Fuldfør tilslutning",
+		"errors": {
+			"load": "Dine abonnementer kunne ikke indlæses.",
+			"codeExpired": "Loginkoden er udløbet. Start forfra for at få en ny.",
+			"chatgptFailed": "Login med ChatGPT mislykkedes.",
+			"chatgptStart": "Login med ChatGPT kunne ikke startes.",
+			"claudeStart": "Login med Claude kunne ikke startes.",
+			"claudeFinish": "Login med Claude kunne ikke fuldføres.",
+			"disconnect": "Dit abonnement kunne ikke afbrydes."
+		}
+	},
+	"overview": {
+		"noneYet": "Ingen endnu",
+		"heatmap": {
+			"day": "{tokens} tokens / {count, plural, one {{calls} modelkald} other {{calls} modelkald}} den {date}",
+			"noActivity": "Ingen aktivitet den {date}",
+			"less": "Mindre",
+			"more": "Mere"
+		},
+		"stats": {
+			"tokens": "Tokens",
+			"overAYear": "Over et år",
+			"recordDay": "Rekorddag",
+			"noActivity": "Ingen aktivitet",
+			"modelCalls": "Modelkald",
+			"currentStreak": "Nuværende stime",
+			"longestStreak": "Længste stime",
+			"days": "{count, plural, one {# dag} other {# dage}}",
+			"since": "Siden {date}",
+			"startOne": "Start en i dag",
+			"range": "{start} til {end}"
+		},
+		"activity": {
+			"title": "Aktivitet",
+			"description": "{count, plural, one {# aktiv dag} other {# aktive dage}} det seneste år, i tokens pr. dag.",
+			"loadError": "Din aktivitet kunne ikke indlæses."
+		},
+		"summary": {
+			"title": "Oversigt",
+			"topProvider": "Mest brugte udbyder",
+			"topModel": "Mest brugte model",
+			"mostActiveDay": "Mest aktive dag",
+			"spend": "Forbrug"
+		},
+		"agents": {
+			"title": "Mest brugte agenter",
+			"empty": "Chat med en agent for at se den her."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Gem dine backupkoder",
+			"description": "Hver kode virker én gang. Opbevar dem et sikkert sted, før du lukker dette panel.",
+			"copyAll": "Kopiér alle",
+			"done": "Jeg har gemt disse koder",
+			"fileTitle": "{appName}-backupkoder",
+			"fileNote": "Hver kode kan bruges én gang."
+		},
+		"identity": {
+			"title": "Personlige oplysninger",
+			"description": "Dit navn og din avatar er synlige for andre medlemmer af arbejdsområdet.",
+			"photo": "Profilbillede",
+			"firstName": "Fornavn",
+			"lastName": "Efternavn",
+			"email": "E-mail",
+			"save": "Gem profil",
+			"updated": "Profilen er opdateret.",
+			"updateError": "Din profil kunne ikke opdateres."
+		},
+		"header": {
+			"fallbackName": "Profil",
+			"edit": "Redigér profil",
+			"roles": {
+				"admin": "Administrator",
+				"editor": "Redaktør",
+				"member": "Medlem"
+			}
+		},
+		"messaging": {
+			"title": "Identiteter i beskedtjenester",
+			"description": "Se, hvordan beskedtjenester identificerer dig, når du skriver til en agent.",
+			"notLinked": "Ikke tilknyttet",
+			"linkedAs": "Tilknyttet som {name}",
+			"slackLinked": "Tilknyttet i {count, plural, one {# Slack-arbejdsområde} other {# Slack-arbejdsområder}}",
+			"telegramUser": "Telegram-bruger",
+			"whatsAppUser": "WhatsApp-bruger",
+			"link": "Tilknyt {provider}",
+			"open": "Åbn {provider}",
+			"unlink": "Fjern tilknytning",
+			"generating": "Genererer…",
+			"check": "Kontrollér forbindelse",
+			"checking": "Kontrollerer…",
+			"slackInstructions": "Send <code>{command}</code> i en direkte besked til en hvilken som helst Slack-bot, der er forbundet til dette arbejdsområde. Koden udløber om 10 minutter og kan kun bruges én gang.",
+			"telegramInstructions": "Send <code>{command}</code> i en privat chat med botten. Koden udløber om 10 minutter og kan kun bruges én gang.",
+			"whatsAppInstructions": "Send <code>{command}</code> til agentens WhatsApp-nummer. Koden udløber om 10 minutter og kan kun bruges én gang.",
+			"errors": {
+				"load": "Nogle tilknyttede konti kunne ikke indlæses.",
+				"code": "Der kunne ikke oprettes en tilknytningskode til {provider}.",
+				"unlink": "Tilknytningen til {provider} kunne ikke fjernes."
+			}
+		},
+		"subscriptions": {
+			"title": "Modelabonnementer",
+			"description": "Kør modeller på dit eget ChatGPT- eller Claude-abonnement i stedet for arbejdsområdets API-nøgle. Kun dine samtaler og triggere bruger det.",
+			"turnedOff": "Abonnementer er slået fra i dette arbejdsområde. Et tilsluttet abonnement forbliver knyttet til din konto, men bruges ikke her."
+		},
+		"mcp": {
+			"title": "Værktøjer",
+			"description": "Administrer dine personlige forbindelser til værktøjer i dette arbejdsområde.",
+			"rowTitle": "Personlige MCP-forbindelser",
+			"rowDescription": "Afbryd dine konti uden at påvirke andre brugere eller delte legitimationsoplysninger i arbejdsområdet.",
+			"disconnectAll": "Afbryd alle",
+			"disconnecting": "Afbryder…",
+			"error": "Dine MCP-konti kunne ikke afbrydes.",
+			"confirm": {
+				"title": "Vil du afbryde alle dine MCP-konti?",
+				"description": "Kun dine personlige OAuth-konti i dette arbejdsområde afbrydes. Andre brugere, API-nøgler, tjenestekonti og delte integrationer bevares.",
+				"confirm": "Afbryd alle mine konti"
+			}
+		},
+		"password": {
+			"title": "Adgangskode",
+			"description": "Brug mindst 8 tegn. Konti, der kun bruger Google, kan angive en adgangskode her.",
+			"current": "Nuværende adgangskode",
+			"currentPlaceholder": "Lad feltet være tomt, hvis du ikke har en",
+			"new": "Ny adgangskode",
+			"confirm": "Bekræft adgangskode",
+			"update": "Opdater adgangskode",
+			"updating": "Opdaterer…",
+			"updated": "Adgangskoden er opdateret.",
+			"errors": {
+				"tooShort": "Den nye adgangskode skal indeholde mindst 8 tegn.",
+				"mismatch": "De nye adgangskoder stemmer ikke overens.",
+				"update": "Din adgangskode kunne ikke opdateres."
+			}
+		},
+		"twoFactor": {
+			"title": "Totrinsgodkendelse",
+			"description": "Kræv en kode fra en godkendelsesapp, hver gang du logger ind.",
+			"qrAlt": "QR-kode til din godkendelsesapp",
+			"scanTitle": "Scan denne QR-kode",
+			"scanDescription": "Åbn din godkendelsesapp, tilføj en konto, og indtast den 6-cifrede kode, den viser.",
+			"manualKey": "Nøgle til manuel opsætning",
+			"code": "Godkendelseskode",
+			"verify": "Bekræft og aktivér",
+			"enabled": "Totrinsgodkendelse er aktiveret",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> backupkode} other {<number>#</number> backupkoder}}",
+			"passwordPlaceholder": "Hvis din konto har en",
+			"totpOrBackup": "TOTP- eller backupkode",
+			"regenerate": "Generér nye backupkoder",
+			"required": "Kræves af dit arbejdsområde",
+			"disable": "Deaktiver 2FA",
+			"apps": "Brug en hvilken som helst TOTP-kompatibel app, f.eks. 1Password, Google Authenticator, Authy eller Microsoft Authenticator.",
+			"setup": "Konfigurer godkendelsesapp",
+			"errors": {
+				"start": "Opsætningen af totrinsgodkendelse kunne ikke startes.",
+				"invalidCode": "Godkendelseskoden er ugyldig.",
+				"disable": "Totrinsgodkendelse kunne ikke deaktiveres.",
+				"regenerate": "Der kunne ikke genereres nye backupkoder."
+			}
+		},
+		"sections": {
+			"security": "Administrer din adgangskode og totrinsgodkendelse.",
+			"connectedAccounts": "Administrer identiteter i beskedtjenester, modelabonnementer og personlige MCP-forbindelser.",
+			"connectedAccountsDesktop": "Administrer modelabonnementer og personlige MCP-forbindelser."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Ny erindring",
+			"editTitle": "Redigér erindring",
+			"description": "En kort, varig oplysning, som dine assistenter kan genbruge, når det er relevant.",
+			"category": "Kategori",
+			"title": "Titel",
+			"titlePlaceholder": "Hjemmeadresse",
+			"content": "Oplysning",
+			"contentPlaceholder": "Nørregade 7, 8000 Aarhus C"
+		},
+		"autoCapture": {
+			"title": "Automatisk registrering",
+			"description": "Lad samtaler huske oplysninger om dig. Indhold, der ligner adgangskoder, godkendelseshemmeligheder eller betalingskortnumre, afvises.",
+			"label": "Tillad automatisk registrering af erindringer"
+		},
+		"accountWide": "Erindringer gælder for hele kontoen og kan altid redigeres her.",
+		"count": "{count, plural, one {# erindring} other {# erindringer}}",
+		"search": "Søg i dine erindringer",
+		"searchPlaceholder": "Søg i dine erindringer…",
+		"collapseAll": "Skjul alle",
+		"expandAll": "Udvid alle",
+		"addCategory": "Kategori",
+		"addMemory": "Erindring",
+		"addFirst": "Tilføj den første erindring",
+		"moveUp": "Flyt op",
+		"moveDown": "Flyt ned",
+		"updated": "Opdateret {date}",
+		"source": {
+			"conversation": "Samtale",
+			"manual": "Manuel"
+		},
+		"empty": {
+			"none": "Ingen erindringer gemt",
+			"noneDescription": "Opret først en kategori, og tilføj derefter oplysninger, du vil kunne huske senere.",
+			"noResults": "Ingen erindringer fundet",
+			"noResultsDescription": "Prøv et andet søgeord."
+		},
+		"category": {
+			"newTitle": "Ny kategori",
+			"renameTitle": "Omdøb kategori",
+			"description": "Gruppér oplysninger efter emne: hjem, arbejde, præferencer, personer…",
+			"nameLabel": "Kategoriens navn",
+			"namePlaceholder": "Hjem"
+		},
+		"deleteCategory": {
+			"title": "Vil du slette “{name}”?",
+			"description": "Denne kategori og {count, plural, one {dens # erindring} other {dens # erindringer}} slettes permanent.",
+			"emptyDescription": "Denne tomme kategori slettes permanent.",
+			"confirm": "Slet kategori"
+		},
+		"deleteMemory": {
+			"title": "Vil du slette “{name}”?",
+			"description": "Denne erindring vil ikke længere være tilgængelig i dine samtaler.",
+			"confirm": "Slet erindring"
+		},
+		"errors": {
+			"load": "Dine erindringer kunne ikke indlæses fuldt ud lige nu.",
+			"saveCategory": "Kategorien kunne ikke gemmes.",
+			"saveMemory": "Erindringen kunne ikke gemmes.",
+			"deleteCategory": "Kategorien kunne ikke slettes.",
+			"deleteMemory": "Erindringen kunne ikke slettes.",
+			"reorder": "Kategoriernes rækkefølge kunne ikke gemmes.",
+			"preference": "Præferencen kunne ikke gemmes."
+		}
+	},
+	"threads": {
+		"untitled": "Samtale uden titel",
+		"archivedAgent": "Arkiveret agent",
+		"unknownAgent": "Ukendt agent",
+		"selectAll": "Vælg alle",
+		"selectAllLabel": "Vælg alle samtaler",
+		"select": "Vælg {name}",
+		"columns": {
+			"conversation": "Samtale",
+			"source": "Kilde",
+			"created": "Oprettet",
+			"complete": "Fuldført",
+			"read": "Læst"
+		},
+		"markRead": "Markér som læst",
+		"markUnread": "Markér som ulæst",
+		"markReadLabel": "Markér samtalen som læst",
+		"markUnreadLabel": "Markér samtalen som ulæst",
+		"filtersTitle": "Filtre",
+		"filtersCount": "Filtre ({count})",
+		"searchPlaceholder": "Søg i samtaler eller agenter…",
+		"clearSearch": "Ryd søgning",
+		"from": "Fra",
+		"to": "Til",
+		"filters": {
+			"read": {
+				"ariaLabel": "Læsestatus",
+				"search": "Søg i læsestatusser…",
+				"all": {
+					"label": "Alle læsestatusser",
+					"description": "Læste og ulæste samtaler",
+					"keywords": "alle blandet"
+				},
+				"unread": {
+					"label": "Ulæst",
+					"description": "Kræver din opmærksomhed",
+					"keywords": "ny uset"
+				},
+				"read": {
+					"label": "Læst",
+					"description": "Allerede set",
+					"keywords": "set åbnet"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Fuldførelsesstatus",
+				"search": "Søg i fuldførelsesstatusser…",
+				"all": {
+					"label": "Alle fuldførelsesstatusser",
+					"description": "Åbne og fuldførte samtaler",
+					"keywords": "alle blandet"
+				},
+				"uncompleted": {
+					"label": "Ikke fuldført",
+					"description": "Stadig aktiv",
+					"keywords": "åben aktiv"
+				},
+				"completed": {
+					"label": "Fuldført",
+					"description": "Afsluttede samtaler",
+					"keywords": "færdig lukket"
+				}
+			},
+			"source": {
+				"ariaLabel": "Samtalens kilde",
+				"search": "Søg i kilder…",
+				"all": {
+					"label": "Alle kilder",
+					"description": "Alle samtalekanaler",
+					"keywords": "alle blandet"
+				},
+				"web": {
+					"label": "Web",
+					"description": "Samtaler startet i Harnesst"
+				},
+				"channel": "{channel}-samtaler",
+				"api": {
+					"description": "Programmatiske samtaler"
+				},
+				"trigger": {
+					"label": "Trigger",
+					"description": "Planlagte samtaler"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Massehandlinger",
+			"optionsLabel": "Massehandlinger for {count, plural, one {# valgt samtale} other {# valgte samtaler}}",
+			"deleteTitle": "Vil du slette de valgte samtaler?",
+			"deleteDescription": "Deres beskeder og kørselshistorik fjernes permanent. Dette kan ikke fortrydes.",
+			"agentNote": "Agent: {name}"
+		},
+		"empty": {
+			"filtered": "Ingen samtale matcher disse filtre.",
+			"none": "Ingen samtaler endnu."
+		},
+		"itemLabel": "{count, plural, one {samtale} other {samtaler}}",
+		"errors": {
+			"load": "Samtalerne kunne ikke indlæses.",
+			"update": "Samtalen kunne ikke opdateres.",
+			"delete": "Sletningen mislykkedes."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Tilføj sandbox",
+		"editTitle": "Redigér sandbox",
+		"addDescription": "Registrér et kørselsmiljø, hvor agenter kan køre kode.",
+		"editDescription": "Opdater, hvor denne sandbox kører. Agenter får ændringen ved deres næste kørsel.",
+		"provider": "Udbyder",
+		"icon": "Sandbox-ikon",
+		"namePlaceholder": "f.eks. Datalab",
+		"descriptionLabel": "Beskrivelse (valgfri)",
+		"descriptionPlaceholder": "Hvad denne sandbox skal bruges til",
+		"urlLabels": {
+			"domain": "Domæne",
+			"gatewayUrl": "Gateway-URL",
+			"apiUrl": "API-URL"
+		},
+		"secretLabels": {
+			"apiKey": "API-nøgle",
+			"gatewaySecret": "Gateway-hemmelighed"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, lad feltet være tomt for at beholde",
+			"saved": "Gemt, lad feltet være tomt for at beholde",
+			"required": "Påkrævet"
+		},
+		"fields": {
+			"defaultPackages": "Standardpakker",
+			"timeout": "Timeout (sekunder)",
+			"defaultImage": "Standardimage",
+			"volumeMounts": "Volume mounts (valgfri)",
+			"useServerProxy": "Brug serverproxy",
+			"gcsBucket": "GCS-bucket (valgfri)",
+			"snapshotPrefix": "Snapshot-præfiks",
+			"allowEgress": "Tillad udgående netværkstrafik",
+			"region": "Region",
+			"snapshot": "Snapshot (valgfri)",
+			"autoStop": "Automatisk stop (min.)"
+		},
+		"test": {
+			"button": "Test forbindelse",
+			"testing": "Tester…",
+			"success": "Forbindelsen lykkedes.",
+			"unreachable": "Der kunne ikke oprettes forbindelse til sandbox-udbyderen.",
+			"failed": "Sandbox-forbindelsen kunne ikke testes."
+		},
+		"imageWarning": "{name} blev gemt, men dens billede kunne ikke opdateres.",
+		"errors": {
+			"generic": "Noget gik galt. Prøv igen."
+		}
+	},
+	"sandboxes": {
+		"title": "Kørselsmiljøer",
+		"description": "Registrér OpenSandbox-VM’er, Cloud Run-gateways eller Daytona-arbejdsområder, og knyt derefter et til en agent, så den kan køre kode.",
+		"add": "Tilføj sandbox",
+		"loadError": "Sandboxes kunne ikke indlæses.",
+		"empty": "Ingen sandboxes endnu. Tilføj en for at give agenter kodekørsel.",
+		"edit": "Redigér sandbox",
+		"editLabel": "Redigér {name}",
+		"delete": {
+			"title": "Vil du slette “{name}”?",
+			"description": "Denne sandbox-konfiguration fjernes permanent fra arbejdsområdet.",
+			"confirm": "Slet sandbox",
+			"label": "Slet {name}",
+			"error": "Sandboxen kunne ikke slettes."
+		},
+		"inUse": {
+			"resource": "Sandbox",
+			"consequence": "kodekørsel"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Udseendet er gemt.",
+		"saveError": "Instansens udseende kunne ikke gemmes.",
+		"preview": "Forhåndsvisning",
+		"identity": "Identitet",
+		"appName": "Applikationens navn",
+		"appNameDescription": "Sidens titel og navnet i sidepanelet. Lad feltet være tomt for at bruge {name}.",
+		"logo": "Applikationens logo",
+		"badge": "Android-notifikationsikon",
+		"badgeHint": "JPEG, PNG eller WebP. Ikonet konverteres til en hvid silhuet på 96×96."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Godkendelsesindstillingerne er gemt.",
+			"googleEnabled": "Google-godkendelse er aktiveret.",
+			"googleDisabled": "Google-godkendelse er deaktiveret.",
+			"twoFactorRequired": "Totrinsgodkendelse er nu påkrævet.",
+			"twoFactorNotRequired": "Totrinsgodkendelse er ikke længere påkrævet.",
+			"removed": "Google OAuth-legitimationsoplysningerne er fjernet."
+		},
+		"errors": {
+			"save": "Godkendelsesindstillingerne kunne ikke gemmes.",
+			"update": "Godkendelsesindstillingerne kunne ikke opdateres.",
+			"twoFactor": "Kravet om totrinsgodkendelse kunne ikke opdateres.",
+			"remove": "Google OAuth-legitimationsoplysningerne kunne ikke fjernes."
+		},
+		"remove": {
+			"title": "Vil du fjerne Google OAuth-legitimationsoplysningerne?",
+			"description": "Login med Google deaktiveres, indtil nye legitimationsoplysninger er konfigureret.",
+			"confirm": "Fjern legitimationsoplysninger"
+		},
+		"security": "Sikkerhed",
+		"twoFactor": {
+			"title": "Kræv totrinsgodkendelse",
+			"description": "Medlemmer uden en godkendelsesapp skal konfigurere en, før de kan bruge dette arbejdsområde.",
+			"label": "Gennemtving 2FA for alle brugere"
+		},
+		"methods": {
+			"title": "Loginmetoder",
+			"description": "Login med adgangskode er altid tilgængeligt, medmindre godkendelse kun med Google er slået til."
+		},
+		"google": {
+			"configured": "Konfigureret, client ID slutter på {last4}",
+			"notConfigured": "Ikke konfigureret",
+			"label": "Aktivér Google-godkendelse",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"keepCurrent": "Lad feltet være tomt for at beholde den nuværende",
+			"redirectUri": "Godkendt redirect URI"
+		},
+		"exclusive": {
+			"title": "Godkendelse kun med Google",
+			"description": "Slår login med adgangskode og accept af invitationer med adgangskode fra.",
+			"label": "Kræv godkendelse kun med Google"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Medlemmernes computere",
+		"allow": "Tillad tilsluttede computere",
+		"description": "Medlemmer, der åbner denne server i Harnesst-desktopappen, kan lade agenter køre kommandoer og arbejde med filer på deres egen computer. Hvert medlem når kun sin egen.",
+		"error": "Denne indstilling kunne ikke opdateres."
+	},
+	"workspaceModelAccess": {
+		"title": "Betalingsmetoder",
+		"description": "Hvordan modeller kan betales i dette arbejdsområde. Hvis du slår en metode fra, beholdes dens nøgler og tilsluttede abonnementer, de bruges blot ikke.",
+		"error": "Betalingsmetoderne kunne ikke opdateres.",
+		"apiKeys": {
+			"title": "Arbejdsområdets API-nøgler",
+			"description": "Udbyderes API-nøgler og Ollama, betalt af arbejdsområdet.",
+			"label": "Tillad arbejdsområdets API-nøgler"
+		},
+		"subscriptions": {
+			"title": "Medlemmers abonnementer",
+			"description": "Hvert medlem kører modeller på sit eget Claude- eller ChatGPT-abonnement.",
+			"label": "Tillad medlemmers abonnementer"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Sidekanaler",
+		"description": "Slå hver kanal til for arbejdsområdet, og konfigurer derefter dens bot fra den agent, den hører til.",
+		"loadError": "Indstillingerne for {channel} kunne ikke indlæses.",
+		"updateError": "Indstillingerne for {channel} kunne ikke opdateres.",
+		"botsEnabled": "Aktiveret for agentspecifikke bots",
+		"botsDisabled": "Deaktiveret for alle agentbots",
+		"numbersEnabled": "Aktiveret for agentspecifikke telefonnumre",
+		"numbersDisabled": "Deaktiveret for alle agenters telefonnumre",
+		"enableSlack": "Aktivér Slack-notifikationer",
+		"enableTelegram": "Aktivér Telegram-sidekanaler",
+		"enableWhatsApp": "Aktivér WhatsApp-sidekanaler"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Indstillingerne for observerbarhed er gemt.",
+			"enabled": "Observerbarhed er aktiveret.",
+			"disabled": "Observerbarhed er deaktiveret."
+		},
+		"errors": {
+			"save": "Indstillingerne for observerbarhed kunne ikke gemmes.",
+			"update": "Indstillingerne for observerbarhed kunne ikke opdateres."
+		},
+		"sendTraces": "Send traces til Langfuse",
+		"configured": "Konfigureret, offentlig nøgle slutter på {last4}",
+		"notConfigured": "Ikke konfigureret",
+		"baseUrl": "Basis-URL",
+		"publicKey": "Offentlig nøgle",
+		"secretKey": "Hemmelig nøgle",
+		"keepCurrent": "Lad feltet være tomt for at beholde den nuværende",
+		"timeout": "Timeout i sekunder"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# tilføjet}}",
+			"removed": "{count, plural, other {# fjernet}}",
+			"noChanges": "ingen ændringer",
+			"synced": "Katalog synkroniseret, {changes} ({count, plural, one {# model} other {# modeller}}).",
+			"title": "Katalog",
+			"rowTitle": "Modelkatalog",
+			"description": "Hent den seneste liste over modeller, priser og funktioner for alle udbydere.",
+			"syncing": "Synkroniserer…",
+			"sync": "Synkronisér katalog"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Kun medlemmers abonnementer",
+			"connectedTo": "Forbundet til {url}",
+			"endpointMissing": "Endpoint ikke konfigureret",
+			"keyEndingIn": "API-nøgle slutter på {last4}",
+			"keyConfigured": "API-nøgle konfigureret",
+			"environment": "Nøgle fra installationens miljø",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "Ingen API-nøgle, kun medlemmers abonnementer",
+			"noKey": "Ingen API-nøgle"
+		},
+		"status": {
+			"keySaved": "API-nøglen til {provider} er gemt.",
+			"usesEnvironment": "{provider} bruger nu nøglen fra installationens miljø.",
+			"usesAdc": "{provider} bruger nu Google Application Default Credentials.",
+			"keyRemoved": "API-nøglen til {provider} er fjernet.",
+			"ollamaConnected": "Ollama er forbundet. {discovered, plural, one {# model fundet} other {# modeller fundet}}, {available, plural, one {# understøtter værktøjer} other {# understøtter værktøjer}}.",
+			"ollamaRefreshed": "Ollama er opdateret. {discovered, plural, one {# model fundet} other {# modeller fundet}}, {available, plural, one {# understøtter værktøjer} other {# understøtter værktøjer}}.",
+			"ollamaDisconnected": "Forbindelsen til Ollama er afbrudt.",
+			"syncedNotRefreshed": "{summary} Listen nedenfor kunne ikke opdateres, genindlæs siden."
+		},
+		"errors": {
+			"syncOnMount": "Synkroniseringen af kataloget mislykkedes. Det eksisterende katalog vises i stedet.",
+			"sync": "Synkroniseringen af kataloget mislykkedes. Prøv igen.",
+			"keySave": "API-nøglen til {provider} kunne ikke gemmes.",
+			"keyRemove": "API-nøglen til {provider} kunne ikke fjernes.",
+			"ollamaConnect": "Der kunne ikke oprettes forbindelse til Ollama. Kontrollér, at URL’en kan nås fra backenden.",
+			"ollamaRefresh": "Modellerne fra Ollama kunne ikke opdateres.",
+			"ollamaDisconnect": "Forbindelsen til Ollama kunne ikke afbrydes.",
+			"modelUpdate": "{name} kunne ikke opdateres. Prøv igen.",
+			"defaultUpdate": "Standardmodellen kunne ikke opdateres. Prøv igen.",
+			"quickUpdate": "Den hurtige model kunne ikke opdateres. Prøv igen."
+		},
+		"defaults": {
+			"title": "Standarder",
+			"description": "Bruges, når en chat, en trigger eller en Slack-besked ikke vælger en model.",
+			"defaultModel": "Standardmodel",
+			"defaultModelDescription": "Nye chats og Slack-samtaler starter med den.",
+			"automatic": "Automatisk",
+			"quickModel": "Hurtig model",
+			"quickModelDescription": "Kører korte mellemtrin, f.eks. valg af værktøjer.",
+			"sameAsConversation": "Samme som samtalen"
+		},
+		"providers": {
+			"title": "Udbydere",
+			"description": "Tilslut en udbyder, og aktivér derefter de modeller, medlemmer kan vælge i chats og triggere. Nye modeller i kataloget er deaktiveret fra start.",
+			"descriptionSubscriptions": "API-nøgler er slået fra for dette arbejdsområde: aktiverede modeller kører på hvert medlems eget Claude- eller ChatGPT-abonnement. Nye modeller i kataloget er deaktiveret fra start.",
+			"loadError": "Arbejdsområdets modeller kunne ikke indlæses.",
+			"empty": "Ingen modeludbydere er tilgængelige.",
+			"noModels": "Ingen modeller",
+			"enabledCount": "{enabled} af {total} aktiveret"
+		},
+		"subscriptionNote": "Medlemmer kan også køre aktiverede modeller på deres eget {plan}-abonnement, tilsluttet fra deres profil.",
+		"ollama": {
+			"baseUrl": "Basis-URL til Ollama",
+			"connecting": "Forbinder…",
+			"connectAndRefresh": "Forbind og opdater",
+			"connect": "Forbind",
+			"disconnect": "Afbryd forbindelse",
+			"hint": "Brug <mono>localhost:11434</mono>, når backenden kører på værten, <mono>host.docker.internal:11434</mono> fra Docker, eller en hvilken som helst URL, backenden kan nå."
+		},
+		"key": {
+			"replacePlaceholder": "Ny API-nøgle, der erstatter den nuværende",
+			"label": "API-nøgle til {provider}",
+			"save": "Gem nøgle",
+			"replace": "Erstat nøgle"
+		},
+		"search": "Søg i modeller fra {provider}",
+		"models": {
+			"noMatch": "Ingen modeller matcher din søgning.",
+			"empty": "Ingen modeller tilgængelige for denne udbyder.",
+			"notFoundOnOllama": "Ikke fundet på Ollama",
+			"deprecated": "Understøttes ikke længere",
+			"noTools": "Ingen understøttelse af værktøjer",
+			"multimodal": "Multimodal",
+			"structuredOutput": "Struktureret output",
+			"default": "Standard",
+			"quick": "Hurtig",
+			"enableLabel": "Aktivér {name} ({id})"
+		}
+	}
+}

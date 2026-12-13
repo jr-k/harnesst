@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { AlertCircle, AlertTriangle, CheckCircle, Info, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,7 @@ export function Alert({
 	dismissible = true,
 	className,
 }: AlertProps) {
+	const t = useTranslations("ui.alert");
 	const [visible, setVisible] = useState(true);
 	if (!visible) return null;
 
@@ -79,7 +81,7 @@ export function Alert({
 					onClick={() => {
 						setVisible(false);
 					}}
-					aria-label="Dismiss"
+					aria-label={t("dismiss")}
 					className={cn(
 						"flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[6px] transition-colors",
 						v.dismissHover,

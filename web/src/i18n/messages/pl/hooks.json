@@ -1,0 +1,22 @@
+{
+	"agentConnectionStatus": {
+		"checkFailed": "Nie udało się sprawdzić stanu zasobów agenta."
+	},
+	"deleteMcpServer": {
+		"confirm": "Usuń serwer",
+		"description": "Ten serwer MCP zostanie trwale usunięty z obszaru roboczego.",
+		"title": "Usunąć „{name}”?"
+	},
+	"notifications": {
+		"subscribeFailed": "Nie udało się zasubskrybować powiadomień w tej przeglądarce.",
+		"updateFailed": "Nie udało się zaktualizować powiadomień."
+	},
+	"openAgentEditor": {
+		"forbidden": "Nie masz uprawnień do konfigurowania tego agenta. Poproś właściciela agenta lub administratora obszaru roboczego o przyznanie Ci dostępu edytora."
+	},
+	"unsavedChanges": {
+		"confirm": "Odrzuć zmiany",
+		"description": "Jeśli opuścisz tę stronę, Twoje zmiany zostaną utracone.",
+		"title": "Odrzucić niezapisane zmiany?"
+	}
+}

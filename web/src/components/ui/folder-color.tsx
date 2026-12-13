@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { Folder } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { ColorSwatches } from "@/components/ui/color-swatches";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
@@ -64,16 +65,17 @@ export function FolderColorPopover({
 	/** The row the picker opens from. */
 	children: ReactNode;
 }) {
+	const t = useTranslations("ui.folderColor");
 	return (
 		<Popover open={open} onOpenChange={onOpenChange}>
 			<PopoverAnchor asChild>{children}</PopoverAnchor>
 			<PopoverContent align="start" className="w-[232px] p-3">
-				<p className="mb-3 text-[12px] font-semibold text-foreground">Folder color</p>
+				<p className="mb-3 text-[12px] font-semibold text-foreground">{t("title")}</p>
 				<ColorSwatches
 					colors={AGENT_COLORS}
 					value={color ?? ""}
 					onChange={onChange}
-					label="Custom folder color"
+					label={t("custom")}
 					shape="square"
 				/>
 				<button
@@ -84,7 +86,7 @@ export function FolderColorPopover({
 					}}
 					className="mt-3 w-full cursor-pointer rounded-[7px] border border-input px-2 py-1.5 text-[12px] font-medium text-foreground transition-colors hover:border-border-hover disabled:cursor-default disabled:opacity-40"
 				>
-					Default color
+					{t("default")}
 				</button>
 			</PopoverContent>
 		</Popover>

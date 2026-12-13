@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { requestConfirmDialog } from "@/components/providers/dialog-provider";
+import { getTranslator } from "@/i18n/translator";
 
 let dirtyEditorCount = 0;
 let forcedNavigationAllowed = false;
@@ -18,10 +19,11 @@ export function hasUnsavedChanges(): boolean {
 
 export async function prepareToDiscardUnsavedChanges(): Promise<boolean> {
 	if (!hasUnsavedChanges()) return true;
+	const t = getTranslator("hooks.unsavedChanges");
 	const accepted = await requestConfirmDialog({
-		title: "Discard unsaved changes?",
-		description: "Your changes will be lost if you leave this page.",
-		confirmLabel: "Discard changes",
+		title: t("title"),
+		description: t("description"),
+		confirmLabel: t("confirm"),
 		destructive: true,
 	});
 	if (!accepted) return false;

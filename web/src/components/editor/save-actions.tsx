@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
 	HeaderButton,
 	HeaderPrimaryButton,
@@ -20,8 +21,9 @@ export function SaveActions({
 	canSave = true,
 	onSave,
 	onCancel,
-	saveLabel = "Save changes",
+	saveLabel,
 }: SaveActionsProps) {
+	const tc = useTranslations("common");
 	return (
 		<>
 			{onCancel && (
@@ -31,7 +33,7 @@ export function SaveActions({
 					}}
 					disabled={isSaving}
 				>
-					Cancel
+					{tc("cancel")}
 				</HeaderButton>
 			)}
 			<HeaderPrimaryButton
@@ -40,7 +42,7 @@ export function SaveActions({
 				}}
 				disabled={!isDirty || !canSave || isSaving}
 			>
-				{isSaving ? "Saving…" : saveLabel}
+				{isSaving ? tc("saving") : (saveLabel ?? tc("saveChanges"))}
 			</HeaderPrimaryButton>
 		</>
 	);

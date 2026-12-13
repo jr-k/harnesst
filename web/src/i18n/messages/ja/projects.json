@@ -1,0 +1,483 @@
+{
+	"notFound": {
+		"title": "プロジェクトを利用できません",
+		"description": "このプロジェクトは削除されたか、別のワークスペースに属しているか、共有が解除されています。",
+		"returnToWorkspace": "ワークスペースに戻る"
+	},
+	"error": {
+		"title": "プロジェクトを読み込めませんでした",
+		"description": "もう一度読み込んでください。問題が解決しない場合は、ワークスペースに戻ってください。",
+		"returnToWorkspace": "ワークスペースに戻る"
+	},
+	"panelActions": {
+		"unsavedChanges": "未保存の変更",
+		"discard": "破棄"
+	},
+	"markdown": {
+		"imageOmitted": "[画像は省略されています]",
+		"preview": "プレビュー",
+		"edit": "編集",
+		"source": "ソース",
+		"emptyEditable": "{label} ダブルクリックして編集できます。"
+	},
+	"folderDialog": {
+		"saveFailed": "フォルダーを保存できませんでした。",
+		"moveTitle": "フォルダーの名前変更または移動",
+		"createTitle": "新しいコンテキストフォルダー",
+		"moveDescription": "中のファイルとサブフォルダーも一緒に移動します。別のフォルダーに移動するには / を使います。",
+		"createDescription": "フォルダーを入れ子にするには / を使います（例: specs/backend）。",
+		"pathLabel": "フォルダーのパス",
+		"moveSubmit": "フォルダーを移動",
+		"createSubmit": "フォルダーを作成"
+	},
+	"list": {
+		"title": "プロジェクト",
+		"intro": "会話、トリガー、共有コンテキストをプロジェクトごとにまとめます。プロジェクトをドラッグすると、一覧とサイドバーでの位置を変更できます。",
+		"searchPlaceholder": "プロジェクトを検索…",
+		"newProject": "新しいプロジェクト",
+		"createProject": "プロジェクトを作成",
+		"editProject": "プロジェクトを編集",
+		"deleteProject": "プロジェクトを削除",
+		"deleteFailed": "プロジェクトを削除できませんでした。",
+		"deleteConfirm": {
+			"title": "{name} を削除しますか？",
+			"description": "会話とトリガーはこのプロジェクトから切り離されます。この操作は元に戻せません。"
+		},
+		"empty": {
+			"title": "プロジェクトはまだありません",
+			"description": "プロジェクトでは、関連する会話、トリガー、コンテキストファイルをまとめて管理できます。"
+		},
+		"noMatch": "この検索に一致するプロジェクトはありません。",
+		"counts": "{conversations, plural, other {# 件の会話}}",
+		"countsWithTriggers": "{conversations, plural, other {# 件の会話}} / {triggers, plural, other {# 件のトリガー}}",
+		"visibility": {
+			"personal": "個人",
+			"teams": "チーム",
+			"workspace": "ワークスペース"
+		},
+		"moreOptions": "{name} のその他のオプション"
+	},
+	"dnd": {
+		"moveFailed": "この項目を移動できませんでした。"
+	},
+	"sidePanel": {
+		"loadFailed": "このプロジェクトを読み込めませんでした。",
+		"noFiles": "このプロジェクトにはまだコンテキストファイルがありません。",
+		"searchPlaceholder": "ファイルを検索",
+		"searchLabel": "コンテキストファイルを検索",
+		"noMatch": "この検索に一致するファイルはありません。",
+		"contextTitle": "コンテキスト",
+		"instructionsTitle": "指示",
+		"unavailable": "利用できません",
+		"loading": "読み込み中",
+		"contextMeta": "{name} / {count, plural, other {# 個のファイル}}",
+		"discardConfirm": {
+			"title": "変更を破棄しますか？",
+			"description": "プロジェクトの指示に未保存の変更があります。",
+			"confirm": "破棄"
+		},
+		"openInProject": "プロジェクトで開く"
+	},
+	"kinds": {
+		"markdown": "Markdown",
+		"todo": "ToDo リスト",
+		"table": "表"
+	},
+	"fileViewer": {
+		"todoProgress": "{done}/{total} 完了",
+		"rowCount": "{count, plural, other {# 行}}",
+		"loadFailed": "このファイルを読み込めませんでした。",
+		"contextFile": "コンテキストファイル",
+		"unavailable": "利用できません",
+		"loading": "読み込み中",
+		"openInProject": "プロジェクトで開く",
+		"empty": "このファイルは空です。"
+	},
+	"instructions": {
+		"saved": "システムプロンプトを保存しました。",
+		"conflict": "プロジェクトが別の場所で変更されました。下書きを破棄する前に最新のバージョンを確認してください。",
+		"reloadFailed": "最新のプロジェクトを読み込めませんでした。",
+		"saveFailed": "システムプロンプトを保存できませんでした。",
+		"title": "プロジェクトの指示",
+		"description": "このプロジェクトのすべての会話とトリガーに、各エージェントの指示に加えて適用されます。",
+		"changedElsewhere": "システムプロンプトが別の場所で変更されました。下書きは保持されています。",
+		"discardAndReload": "下書きを破棄して再読み込み",
+		"empty": "指示はまだありません。",
+		"placeholder": "プロジェクトの概要、目標、制約、作業上のルールを記述してください。",
+		"stats": "Markdown / {count, plural, other {# 文字}} /",
+		"saveHint": "<key>⌘</key> <key>S</key> で保存",
+		"readOnly": "このプロジェクトへのアクセス権は読み取り専用です。"
+	},
+	"tabs": {
+		"explorer": "エクスプローラー",
+		"instructions": "指示",
+		"context": "コンテキスト",
+		"unsavedChanges": "未保存の変更"
+	},
+	"dateEditor": {
+		"pickLabel": "{label} の日付を選択",
+		"typeLabel": "{label} の日付を入力",
+		"placeholder": "YYYY-MM-DD または DD/MM/YYYY",
+		"invalid": "日付ではありません。",
+		"previousMonth": "前の月",
+		"nextMonth": "次の月",
+		"today": "今日"
+	},
+	"columnTypes": {
+		"text": "テキスト",
+		"number": "数値",
+		"percent": "パーセント",
+		"date": "日付",
+		"checkbox": "チェックボックス",
+		"url": "リンク",
+		"relation": "リレーション",
+		"markdownRef": "Markdown 参照",
+		"todoListRef": "ToDo リスト参照",
+		"todoItemRef": "ToDo 項目参照"
+	},
+	"tableErrors": {
+		"cellTooLong": "表のセルに入力できるのは最大 {max, number} 文字です",
+		"tooManyLinks": "参照セルにリンクできるのは最大 {max, number} 件です",
+		"invalidValue": "「{value}」は列「{column}」（{type}） では無効です",
+		"onlyRelationLinks": "表にリンクできるのはリレーション列だけです。「{column}」はリンクできません",
+		"relationNeedsTarget": "リレーション列「{column}」にはリンク先の表が必要です",
+		"columnNameRequired": "列には名前が必要です",
+		"columnNameTooLong": "列名に使えるのは最大 {max, number} 文字です",
+		"columnNameTaken": "「{name}」という名前の列はすでにあります",
+		"columnNotFound": "列「{column}」が見つかりません",
+		"rowNotFound": "行「{row}」が見つかりません",
+		"tooManyColumns": "表に追加できる列は最大 {max, number} 列です",
+		"columnIdTaken": "列 ID {id} はすでに使用されています",
+		"cannotRetarget": "列「{column}」をその表にリンクできません: 「{value}」が適合しません",
+		"cannotConvert": "列「{column}」を型 {type} に変更できません: 「{value}」が適合しません",
+		"tooManyRows": "表に追加できる行は最大 {max, number} 行です"
+	},
+	"table": {
+		"editCell": "{column} を編集",
+		"openLinkHint": "{url}（Cmd または Ctrl + クリックで開く）",
+		"missingTable": "存在しない表",
+		"deleteRowsConfirm": {
+			"title": "{count, plural, =1 {この行を削除しますか？} other {# 行を削除しますか？}}",
+			"description": "表からセルが削除されます。"
+		},
+		"deleteRows": "{count, plural, =1 {行を削除} other {# 行を削除}}",
+		"deleteColumnConfirm": {
+			"title": "列 {column} を削除しますか？",
+			"description": "{count, plural, other {入力済みの # 個のセルが削除されます。}}"
+		},
+		"deleteColumn": "列を削除",
+		"sortAscending": "昇順で並べ替え",
+		"sortDescending": "降順で並べ替え",
+		"clearSort": "並べ替えを解除",
+		"editFilter": "フィルターを編集",
+		"filter": "フィルター",
+		"clearFilter": "フィルターを解除",
+		"insertColumnLeft": "左に列を挿入",
+		"insertColumnRight": "右に列を挿入",
+		"moveLeft": "左に移動",
+		"moveRight": "右に移動",
+		"type": "型",
+		"relationToTable": "表へのリレーション",
+		"thisTable": "{path}（この表）",
+		"noTables": "このプロジェクトにはまだ表がありません",
+		"deleteAboveConfirm": "{count, plural, =1 {上の行を削除しますか？} other {上の # 行を削除しますか？}}",
+		"deleteBelowConfirm": "{count, plural, =1 {下の行を削除しますか？} other {下の # 行を削除しますか？}}",
+		"insertRowAbove": "上に行を挿入",
+		"insertRowBelow": "下に行を挿入",
+		"moveUp": "上に移動",
+		"moveDown": "下に移動",
+		"deleteRowsAbove": "{count, plural, =1 {上の行を削除} other {上の # 行を削除}}",
+		"deleteRowsBelow": "{count, plural, =1 {下の行を削除} other {下の # 行を削除}}",
+		"empty": {
+			"title": "列はまだありません",
+			"description": "列を追加するか、スプレッドシートからセルを貼り付けるか、プロジェクトツールを使ってエージェントにこの表を埋めてもらいましょう。"
+		},
+		"addColumn": "列を追加",
+		"gridLabel": "表",
+		"uncheckAllRows": "すべての行のチェックを外す",
+		"checkAllRows": "すべての行をチェック",
+		"columnName": "列名",
+		"columnTitle": "{column}（{type}）",
+		"relationColumnTitle": "{column}（{target} へのリレーション）",
+		"relationColumnNoTarget": "{column}（リレーション: 列メニューで表を選択してください）",
+		"filtered": "フィルター適用中",
+		"sortedAscendingLabel": "{column} で昇順に並べ替え済み。降順で並べ替え",
+		"sortedDescendingLabel": "{column} で降順に並べ替え済み。並べ替えを解除",
+		"sortedAscendingHint": "昇順で並べ替え済み。クリックすると降順になります",
+		"sortedDescendingHint": "降順で並べ替え済み。クリックすると解除されます",
+		"columnActions": "列 {column} の操作",
+		"clearFilters": "フィルターを解除",
+		"filterColumn": "{column} で絞り込み",
+		"checked": "チェック済み",
+		"unchecked": "未チェック",
+		"checkRow": "行 {row} をチェック",
+		"selectRow": "行 {row} を選択",
+		"rowActions": "行 {row} の操作",
+		"newRow": "新しい行",
+		"noRows": "行はまだありません。",
+		"noMatch": "これらのフィルターに一致する行はありません。",
+		"checkedRows": "チェック済みの行",
+		"rowsChecked": "{count, plural, other {# 行をチェック済み}}",
+		"uncheck": "チェックを外す"
+	},
+	"relations": {
+		"searchMarkdown": "Markdown ファイルを検索",
+		"searchTodoLists": "ToDo リストを検索",
+		"searchTodoItems": "ToDo 項目を検索",
+		"searchAll": "ファイル、ToDo、行を検索",
+		"searchRowsOf": "{table} の行を検索",
+		"searchRows": "行を検索",
+		"loading": "読み込み中",
+		"missing": "この項目はもう存在しません",
+		"remove": "{label} を削除",
+		"removeLink": "リンクを削除",
+		"linkTo": "{column} にリンク",
+		"searchFailed": "検索に失敗しました。",
+		"searching": "検索中",
+		"noMatch": "一致するものはありません。"
+	},
+	"todos": {
+		"comment": "コメント",
+		"commentPlaceholder": "コメントを追加（Enter で保存、Esc でスキップ）",
+		"reorderHint": "ドラッグして並べ替えます。このハンドルから上矢印キーまたは下矢印キーでも移動できます。",
+		"reorder": "{text} を並べ替え",
+		"complete": "{text} を完了",
+		"reopenItem": "{text} を再開",
+		"todoText": "ToDo のテキスト",
+		"edit": "編集",
+		"abandoned": "中止",
+		"editComment": "コメントを編集",
+		"commentOn": "{text} にコメント",
+		"addComment": "コメントを追加",
+		"abandonItem": "{text} を中止",
+		"reopen": "再開",
+		"abandonHint": "中止: 記録は残しますが、実施しません",
+		"deleteItem": "{text} を削除",
+		"abandonedAt": "{date} に中止",
+		"doneAt": "{date} に完了",
+		"progress": "{done}/{total} 完了",
+		"progressWithAbandoned": "{done}/{total} 完了 / {abandoned} 件中止",
+		"newTodo": "新しい ToDo",
+		"newTodoPlaceholder": "ToDo を入力して Enter を押してください",
+		"addTodo": "ToDo を追加",
+		"nothingLeft": "残りのタスクはありません。",
+		"closedSection": "完了・中止",
+		"empty": {
+			"title": "ToDo はまだありません",
+			"description": "ここに項目を追加するか、プロジェクトツールを使ってエージェントにこのリストを埋めてもらいましょう。"
+		}
+	},
+	"context": {
+		"tree": {
+			"moreOptions": "{name} のその他のオプション",
+			"newFile": "新しいファイル",
+			"newTodoList": "新しい ToDo リスト",
+			"newTable": "新しい表",
+			"newSubfolder": "新しいサブフォルダー",
+			"renameOrMove": "名前変更または移動",
+			"changeColor": "色を変更",
+			"deleteFolder": "フォルダーを削除",
+			"label": "コンテキストファイル"
+		},
+		"kindFilters": {
+			"all": "すべてのファイル",
+			"markdown": "Markdown ファイル",
+			"todo": "ToDo リスト",
+			"table": "表"
+		},
+		"loadFailed": "コンテキストファイルを読み込めませんでした。",
+		"discardConfirm": {
+			"title": "コンテキストファイルの変更を破棄しますか？",
+			"description": "このコンテキストファイルへの未保存の変更は失われます。",
+			"confirm": "変更を破棄",
+			"cancel": "編集を続ける"
+		},
+		"saved": "コンテキストファイルを保存しました。",
+		"created": "コンテキストファイルを作成しました。",
+		"saveConflict": "このファイルは別の場所で変更されました。対応を選ぶまで、下書きは保持されます。",
+		"reloadFailed": "最新のコンテキストファイルを読み込めませんでした。",
+		"saveFailed": "コンテキストファイルを保存できませんでした。",
+		"deleteFileConfirm": {
+			"title": "{path} を削除しますか？",
+			"description": "このコンテキストファイルは完全に削除されます。"
+		},
+		"deleteFile": "ファイルを削除",
+		"deleted": "コンテキストファイルを削除しました。",
+		"deleteConflict": "このファイルは別の場所で変更されました。削除する前に最新のバージョンを確認してください。",
+		"deleteFailed": "コンテキストファイルを削除できませんでした。",
+		"todoErrors": {
+			"add": "ToDo を追加できませんでした。",
+			"update": "ToDo を更新できませんでした。",
+			"comment": "コメントを保存できませんでした。",
+			"move": "ToDo を移動できませんでした。",
+			"delete": "ToDo を削除できませんでした。"
+		},
+		"tableUpdateFailed": "表を更新できませんでした。",
+		"deleteFolderConfirm": {
+			"title": "{name} を削除しますか？",
+			"filesAndFolders": "中にある {files, plural, other {# 個のファイル}}と{folders, plural, other {# 個のサブフォルダー}}が完全に削除されます。この操作は元に戻せません。",
+			"files": "中にある {files, plural, other {# 個のファイル}}が完全に削除されます。この操作は元に戻せません。",
+			"folders": "中にある {folders, plural, other {# 個のサブフォルダー}}が完全に削除されます。この操作は元に戻せません。",
+			"empty": "この空のフォルダーは削除されます。"
+		},
+		"folderDeleted": "{name} を削除しました。",
+		"folderDeleteFailed": "フォルダーを削除できませんでした。",
+		"saveBeforeMove": "このファイルを移動する前に、変更を保存または破棄してください。",
+		"fileMoveFailed": "ファイルを移動できませんでした。",
+		"folderMoveFailed": "フォルダーを移動できませんでした。",
+		"refreshFailed": "プロジェクトのコンテキストを更新できませんでした。",
+		"collapseAllFolders": "すべてのフォルダーを折りたたむ",
+		"expandAllFolders": "すべてのフォルダーを展開",
+		"collapseAll": "すべて折りたたむ",
+		"expandAll": "すべて展開",
+		"refresh": "コンテキストを更新",
+		"newItem": "新しいコンテキスト項目",
+		"newFolder": "新しいフォルダー",
+		"files": "ファイル",
+		"searchPlaceholder": "ファイルを検索",
+		"searchLabel": "コンテキストファイルを検索",
+		"clearSearch": "検索をクリア",
+		"filterByType": "種類で絞り込み: {kind}",
+		"showing": "{kind, select, markdown {Markdown ファイルを表示中} todo {ToDo リストを表示中} table {表を表示中} other {すべてのファイルを表示中}}",
+		"show": "表示",
+		"noFiles": "コンテキストファイルがありません",
+		"noMatch": "一致するファイルはありません",
+		"clearFilters": "フィルターを解除",
+		"folderColorFailed": "フォルダーの色を保存できませんでした。",
+		"rowCount": "{count, plural, other {# 行}}",
+		"columnCount": "{count, plural, other {# 列}}",
+		"revision": "リビジョン {revision}",
+		"resize": "コンテキストファイルのサイズを変更",
+		"remoteChanged": "このファイルは別の場所で変更されました。下書きは保持されています。",
+		"remoteDeleted": "このファイルは別の場所で削除されました。下書きは保持されています。",
+		"discardAndReload": "下書きを破棄して再読み込み",
+		"discardDraft": "下書きを破棄",
+		"keepAsNew": "新しいファイルとして保存",
+		"pathLabel": "コンテキストファイルのパス",
+		"pathPlaceholder": "folder/context.md",
+		"emptyFile": "このファイルは空です。",
+		"contentLabel": "コンテキストファイルの内容",
+		"contentPlaceholder": "# プロジェクトのコンテキスト",
+		"emptyTitle": "コンテキストはまだありません",
+		"selectTitle": "コンテキストファイルを選択",
+		"emptyDescription": "Markdown ファイル、ToDo リスト、表によって、エージェントはプロジェクトの知識を継続的に参照できます。",
+		"drawerDescription": "エージェントと共有している Markdown ファイル、ToDo リスト、表です。",
+		"contextFile": "コンテキストファイル"
+	},
+	"detail": {
+		"untitledConversation": "無題の会話",
+		"identity": {
+			"nameSaveFailed": "プロジェクト名を保存できませんでした。",
+			"iconSaveFailed": "プロジェクトのアイコンを保存できませんでした。",
+			"changeEmoji": "プロジェクトの絵文字を変更",
+			"useFolderIcon": "フォルダーアイコンを使用",
+			"name": "プロジェクト名",
+			"saving": "プロジェクトの名前とアイコンを保存中"
+		},
+		"description": {
+			"saveFailed": "プロジェクトの説明を保存できませんでした。",
+			"fallback": "このプロジェクトの最上位にあるフォルダー、会話、トリガー",
+			"label": "プロジェクトの説明",
+			"placeholder": "プロジェクトの説明を追加",
+			"saving": "プロジェクトの説明を保存中"
+		},
+		"view": {
+			"directory": "ディレクトリ表示",
+			"split": "分割ツリー表示"
+		},
+		"moreOptions": "{name} のその他のオプション",
+		"menu": {
+			"newFolder": "新しいフォルダー",
+			"renameOrMove": "名前変更または移動",
+			"changeColor": "色を変更",
+			"emptyFolder": "フォルダーを空にする",
+			"deleteFolder": "フォルダーを削除",
+			"markRead": "既読にする",
+			"markUnread": "未読にする",
+			"markComplete": "完了にする",
+			"reopen": "再開",
+			"moveConversation": "会話を移動または切り離す",
+			"rename": "名前を変更",
+			"deleteConversation": "会話を削除",
+			"moveTrigger": "トリガーを移動または切り離す"
+		},
+		"select": "{title} を選択",
+		"triggerActive": "有効",
+		"triggerPaused": "一時停止中",
+		"collapse": "{name} を折りたたむ",
+		"expand": "{name} を展開",
+		"treeLabel": "プロジェクトの内容",
+		"noAgent": "まずエージェントを作成するか、エージェントへのアクセスをリクエストしてください。",
+		"deleteFolderConfirm": {
+			"title": "{name} を削除しますか？",
+			"description": "中の会話、トリガー、子フォルダーは 1 つ上の階層に移動します。"
+		},
+		"folderDeleteFailed": "フォルダーを削除できませんでした。",
+		"counts": {
+			"conversations": "{count, plural, other {# 件の会話}}",
+			"triggers": "{count, plural, other {# 件のトリガー}}",
+			"folders": "{count, plural, other {# 個のフォルダー}}"
+		},
+		"alreadyEmpty": "{name} はすでに空です。",
+		"emptyFolderConfirm": {
+			"title": "{name} を空にしますか？",
+			"description": "子フォルダー内のものも含め、中にある {summary} が完全に削除されます。フォルダー自体は残ります。この操作は元に戻せません。"
+		},
+		"folderEmptied": "{name} を空にしました。",
+		"folderEmptyFailed": "フォルダーを空にできませんでした。",
+		"deleteProjectConfirm": {
+			"title": "{name} を削除しますか？",
+			"description": "会話とトリガーはこのプロジェクトから切り離されます。この操作は元に戻せません。"
+		},
+		"deleteProject": "プロジェクトを削除",
+		"projectDeleteFailed": "プロジェクトを削除できませんでした。",
+		"conversationUpdateFailed": "会話を更新できませんでした。",
+		"unknownAgent": "不明なエージェント",
+		"completed": "完了",
+		"folderColorFailed": "フォルダーの色を保存できませんでした。",
+		"bulkOptions": "一括操作",
+		"bulkOptionsLabel": "{count, plural, other {選択した # 件の会話の一括操作}}",
+		"empty": {
+			"searchTitle": "プロジェクトのリソースが見つかりません",
+			"folderTitle": "このフォルダーは空です",
+			"projectTitle": "このプロジェクトにはまだ何もありません",
+			"searchDescription": "別のフォルダー名、会話名、トリガー名で試してください。",
+			"description": "会話を始めるか、フォルダーを作成してプロジェクトの作業を整理しましょう。"
+		},
+		"newConversation": "新しい会話",
+		"sections": {
+			"folders": "フォルダー",
+			"conversations": "会話",
+			"triggers": "トリガー"
+		},
+		"accessLost": {
+			"title": "プロジェクトへのアクセスが変更されました",
+			"description": "このプロジェクトは削除されたか、現在のワークスペースでは利用できなくなりました。",
+			"returnToWorkspace": "ワークスペースに戻る"
+		},
+		"breadcrumb": {
+			"workspace": "ワークスペース",
+			"projects": "プロジェクト"
+		},
+		"readOnly": "このプロジェクトは閲覧できますが、変更はできません。",
+		"newShort": "新規",
+		"tree": {
+			"title": "プロジェクトツリー",
+			"description": "このプロジェクトのフォルダーと会話を閲覧します。",
+			"open": "プロジェクトツリーを開く"
+		},
+		"backTo": "{name} に戻る",
+		"searchResults": "検索結果",
+		"allContent": "すべての内容",
+		"resultsFor": "「{query}」の検索結果: {count, plural, other {# 件}}",
+		"inPath": "{path} 内",
+		"searchPlaceholder": "このプロジェクトを検索",
+		"searchLabel": "フォルダー、会話、トリガーを検索",
+		"deleteConversationsConfirm": {
+			"one": "この会話を削除しますか？",
+			"selected": "選択した会話を削除しますか？",
+			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。"
+		},
+		"deleteFailed": "削除に失敗しました。"
+	}
+}

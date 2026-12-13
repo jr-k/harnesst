@@ -1,0 +1,260 @@
+{
+	"trail": {
+		"workspace": "không gian làm việc",
+		"triggers": "trình kích hoạt",
+		"new": "mới"
+	},
+	"status": {
+		"active": "Đang hoạt động",
+		"paused": "Đã tạm dừng"
+	},
+	"actions": {
+		"new": "Trình kích hoạt mới",
+		"runNow": "Chạy ngay",
+		"pause": "Tạm dừng",
+		"resume": "Tiếp tục",
+		"duplicate": "Nhân bản"
+	},
+	"tabs": {
+		"frequency": "Tần suất",
+		"webhook": "Webhook",
+		"mcp": "Máy chủ MCP",
+		"skills": "Kỹ năng",
+		"subagents": "Tác tử con",
+		"sandbox": "Sandbox"
+	},
+	"options": {
+		"pushNotifications": "Thông báo đẩy",
+		"runOnce": "Chạy một lần",
+		"autoComplete": "Tự động hoàn tất"
+	},
+	"deleteDialog": {
+		"title": "Xóa trình kích hoạt này?",
+		"description": "Cấu hình của nó sẽ bị xóa vĩnh viễn. Lịch sử chạy hiện có không bị ảnh hưởng.",
+		"confirm": "Xóa trình kích hoạt"
+	},
+	"errors": {
+		"update": "Không thể cập nhật trình kích hoạt.",
+		"run": "Không thể chạy trình kích hoạt.",
+		"delete": "Không thể xóa trình kích hoạt.",
+		"updateRetry": "Không thể cập nhật trình kích hoạt. Vui lòng thử lại.",
+		"runRetry": "Không thể chạy trình kích hoạt. Vui lòng thử lại.",
+		"deleteRetry": "Không thể xóa trình kích hoạt. Vui lòng thử lại."
+	},
+	"selectTrigger": "Chọn {name}",
+	"unknownAgent": "Tác tử không xác định",
+	"modelUnavailable": "Mô hình không khả dụng",
+	"page": {
+		"title": "Trình kích hoạt",
+		"intro": "Tự động chạy tác tử theo lịch hoặc từ một webhook bên ngoài.",
+		"searchPlaceholder": "Tìm trình kích hoạt…"
+	},
+	"new": {
+		"heading": "Nó nên bắt đầu như thế nào?",
+		"intro": "Chọn sự kiện sẽ khởi chạy tác tử. Không thể thay đổi loại trình kích hoạt sau khi tạo.",
+		"schedule": {
+			"title": "Lịch",
+			"description": "Tự động chạy tác tử theo lịch định kỳ."
+		},
+		"webhook": {
+			"title": "Webhook",
+			"description": "Cung cấp một URL duy nhất và chạy tác tử mỗi khi URL đó nhận được yêu cầu POST."
+		}
+	},
+	"editor": {
+		"create": "Tạo trình kích hoạt",
+		"saveError": "Không thể lưu trình kích hoạt.",
+		"discard": {
+			"title": "Hủy các thay đổi chưa lưu?",
+			"description": "Các chỉnh sửa trình kích hoạt của bạn sẽ bị mất và không thể khôi phục.",
+			"confirm": "Hủy thay đổi"
+		},
+		"name": {
+			"label": "Tên trình kích hoạt",
+			"placeholder": "Trình kích hoạt này làm gì?"
+		},
+		"project": {
+			"label": "Dự án",
+			"placeholder": "Tìm dự án",
+			"none": "Không có dự án",
+			"inherited": "Quyền truy cập được kế thừa từ {project}.",
+			"inheritedManage": "Quyền truy cập được kế thừa từ {project}. Thay đổi ở đây sẽ chia sẻ toàn bộ dự án."
+		},
+		"folder": {
+			"label": "Thư mục",
+			"placeholder": "Tìm thư mục",
+			"root": "Thư mục gốc của dự án"
+		},
+		"agent": "Tác tử",
+		"pushNotificationsDescription": "Thông báo cho chủ sở hữu trình kích hoạt khi một lần chạy hoàn tất, thất bại hoặc cần thông tin.",
+		"runOnceWebhookDescription": "Tạm dừng trình kích hoạt này sau lần gọi webhook đầu tiên, cho một hành động một lần. Lần chạy và lịch sử của nó được giữ lại, và bạn có thể tiếp tục nó sau.",
+		"runOnceScheduleDescription": "Tạm dừng trình kích hoạt này ngay khi nó chạy, cho một lời nhắc một lần. Lần chạy và lịch sử của nó được giữ lại, và bạn có thể tiếp tục nó sau.",
+		"autoCompleteDescription": "Đánh dấu cuộc trò chuyện của mỗi lần chạy là đã hoàn tất ngay khi chạy thành công. Các lần chạy thất bại và lần chạy đang chờ phê duyệt vẫn để mở.",
+		"instructions": {
+			"label": "Hướng dẫn",
+			"placeholder": "Tin nhắn gửi tới tác tử ở mỗi lần chạy…"
+		},
+		"webhook": {
+			"title": "Một URL duy nhất sẽ được tạo",
+			"description": "Mỗi yêu cầu POST bắt đầu một cuộc trò chuyện mới. Bạn có thể sao chép điểm cuối sau khi tạo trình kích hoạt.",
+			"overrides": "Giá trị ghi đè POST tùy chọn",
+			"fallback": "Mọi giá trị bị bỏ trống sẽ dùng cấu hình của trình kích hoạt này."
+		}
+	},
+	"detail": {
+		"starting": "Đang khởi chạy…",
+		"copyError": "Không thể sao chép URL webhook.",
+		"ranOnce": "Đã chạy một lần, hiện đang tạm dừng",
+		"listeningOnce": "Đang chờ một yêu cầu POST",
+		"listening": "Đang chờ các yêu cầu POST",
+		"webhookDisabled": "Webhook đã tắt",
+		"runsOnceAt": "Chạy một lần <mono>{when}</mono>",
+		"nextRunAt": "Lần chạy tiếp theo <mono>{when}</mono>",
+		"nextRunPending": "Lần chạy tiếp theo đang chờ",
+		"noScheduledRuns": "Không có lần chạy theo lịch nào",
+		"modelUnavailable": "Mô hình mà trình kích hoạt này dùng ({model}) không còn khả dụng trong không gian làm việc này, nên trình kích hoạt không thể chạy. Hãy chọn mô hình khác trong phần Chỉnh sửa, hoặc nhờ quản trị viên không gian làm việc bật lại mô hình đó.",
+		"noModel": "Không có mô hình nào khả dụng trong không gian làm việc này, nên trình kích hoạt không thể chạy. Hãy nhờ quản trị viên không gian làm việc bật một mô hình.",
+		"agent": "Tác tử",
+		"settings": "Cài đặt",
+		"instructions": "Hướng dẫn",
+		"runHistory": "Lịch sử chạy",
+		"runHistoryHint": "30 ngày qua",
+		"webhook": {
+			"addParam": "Thêm <code>{param}</code> vào liên kết",
+			"waitOn": "Các lệnh gọi tới liên kết này sẽ chờ cho tới khi lần chạy kết thúc và trả về câu trả lời của tác tử. Chỉ liên kết được sao chép thay đổi, trình kích hoạt thì không.",
+			"waitOff": "Các lệnh gọi tới liên kết này trả về ngay trong khi lần chạy tiếp tục ở chế độ nền. Chỉ liên kết được sao chép thay đổi, trình kích hoạt thì không.",
+			"appendOn": "Hướng dẫn gửi trong yêu cầu sẽ được thêm sau hướng dẫn của trình kích hoạt này. Chỉ liên kết được sao chép thay đổi, trình kích hoạt thì không.",
+			"appendOff": "Hướng dẫn gửi trong yêu cầu sẽ thay thế hướng dẫn của trình kích hoạt này. Chỉ liên kết được sao chép thay đổi, trình kích hoạt thì không.",
+			"payload": "Gửi JSON với các trường tùy chọn <code>agent_id</code>, <code>model_id</code> và <code>instructions</code>. Các trường bị bỏ qua sẽ dùng giá trị mặc định hiển thị ở đây."
+		}
+	},
+	"summary": {
+		"title": "Trình kích hoạt này làm gì",
+		"theAgent": "tác tử",
+		"schedule": "{schedule}, {agent} bắt đầu một cuộc trò chuyện mới và tự chạy các hướng dẫn này.",
+		"cron": "Theo lịch {cron}, {agent} bắt đầu một cuộc trò chuyện mới và tự chạy các hướng dẫn này.",
+		"webhook": "Khi webhook này nhận được yêu cầu POST, {agent} bắt đầu một cuộc trò chuyện mới dùng các giá trị mặc định này và mọi giá trị ghi đè được cung cấp."
+	},
+	"list": {
+		"noProject": "Không có dự án",
+		"projectNotVisible": "Dự án không hiển thị",
+		"optionState": "{label}: {enabled, select, true {bật} other {tắt}}",
+		"on": "Bật",
+		"off": "Tắt",
+		"copyName": "Bản sao của {name}",
+		"duplicated": "Đã nhân bản thành “{name}” và tạm dừng.",
+		"duplicateError": "Không thể nhân bản trình kích hoạt.",
+		"selectAllTriggers": "Chọn tất cả trình kích hoạt",
+		"selectAll": "Chọn tất cả",
+		"columns": {
+			"agent": "Tác tử",
+			"project": "Dự án",
+			"frequency": "Tần suất",
+			"nextRun": "Lần chạy tiếp theo",
+			"visibility": "Chế độ hiển thị",
+			"options": "Tùy chọn",
+			"usage": "Tháng này"
+		},
+		"onRequest": "Theo yêu cầu",
+		"bulkDelete": {
+			"title": "Xóa các trình kích hoạt đã chọn?",
+			"description": "Cấu hình của chúng sẽ bị xóa vĩnh viễn. Lịch sử chạy hiện có không bị ảnh hưởng.",
+			"failed": "Xóa thất bại."
+		},
+		"empty": {
+			"title": "Chưa có trình kích hoạt nào",
+			"description": "Chạy tác tử theo lịch hoặc từ một webhook bên ngoài."
+		},
+		"noMatch": "Không có trình kích hoạt nào khớp với “{search}”.",
+		"clearSearch": "Xóa tìm kiếm",
+		"noScopeMatch": "Không có trình kích hoạt nào khớp với bộ lọc hiển thị này.",
+		"noActive": "Không có trình kích hoạt nào đang hoạt động.",
+		"noPaused": "Không có trình kích hoạt nào bị tạm dừng."
+	},
+	"card": {
+		"options": "Tùy chọn trình kích hoạt",
+		"runOnceHint": "Trình kích hoạt này tự tạm dừng ngay khi chạy.",
+		"autoComplete": "Tự động hoàn tất",
+		"autoCompleteHint": "Cuộc trò chuyện của mỗi lần chạy được đánh dấu là đã hoàn tất khi chạy thành công.",
+		"modelUnavailableHint": "Mô hình mà trình kích hoạt này dùng ({model}) không còn khả dụng, nên nó không thể chạy.",
+		"noModelHint": "Không có mô hình nào khả dụng trong không gian làm việc này, nên trình kích hoạt không thể chạy."
+	},
+	"resources": {
+		"noAgentTitle": "Hãy chọn một tác tử trước",
+		"noAgentDescription": "Các công cụ được phép, sandbox, kỹ năng và tác tử con của nó sẽ xuất hiện ở đây.",
+		"loading": "Đang tải tài nguyên của tác tử…",
+		"loadError": "Không thể tải tài nguyên của tác tử này.",
+		"search": {
+			"mcp": "Tìm máy chủ MCP và công cụ",
+			"skills": "Tìm kỹ năng",
+			"subagents": "Tìm tác tử con",
+			"sandbox": "Tìm sandbox"
+		}
+	},
+	"settingsSummary": {
+		"linkedProject": "Dự án được liên kết",
+		"group": "Nhóm",
+		"project": "Dự án"
+	},
+	"nextRuns": {
+		"title": "Các lần chạy tiếp theo",
+		"error": "Không thể tính toán lịch này.",
+		"empty": "Chọn một lịch để xem trước các lần chạy sắp tới."
+	},
+	"runHistory": {
+		"empty": "Chưa có lần chạy nào.",
+		"running": "Đang chạy",
+		"failed": "Thất bại"
+	},
+	"timezone": {
+		"searchLabel": "Tìm múi giờ",
+		"searchPlaceholder": "Tìm múi giờ…",
+		"empty": "Không tìm thấy múi giờ nào."
+	},
+	"defaultModel": {
+		"agent": "Mặc định của tác tử",
+		"workspace": "Mặc định của không gian làm việc"
+	},
+	"builder": {
+		"presets": {
+			"daily": "Mỗi ngày",
+			"weekdays": "Ngày trong tuần (T2–T6)",
+			"weekly": "Mỗi tuần một lần",
+			"biweekly": "Hai tuần một lần",
+			"monthly": "Mỗi tháng một lần",
+			"custom": "Tùy chỉnh…",
+			"raw": "Cron tùy chỉnh"
+		},
+		"at": "lúc",
+		"openTimePicker": "Mở bộ chọn giờ",
+		"on": "Vào",
+		"onDay": "Vào ngày",
+		"repeatEvery": "Lặp lại mỗi",
+		"units": {
+			"day": "{count, plural, other {ngày}}",
+			"week": "{count, plural, other {tuần}}",
+			"days": "ngày",
+			"weeks": "tuần"
+		},
+		"onDays": "Vào các ngày",
+		"editAsCustom": "Chỉnh sửa dạng tùy chỉnh",
+		"timezone": "Múi giờ",
+		"summary": "{schedule}, <mono>{timezone}</mono>"
+	},
+	"schedule": {
+		"ordinal": "{n, selectordinal, one {thứ nhất} other {thứ #}}",
+		"daily": "Mỗi ngày",
+		"weekdays": "Các ngày trong tuần",
+		"weekly": "Mỗi {day}",
+		"biweekly": "Hai tuần một lần vào {day}",
+		"monthly": "Hằng tháng vào ngày {day, selectordinal, other {#}}",
+		"everyNDays": "{count, plural, other {Mỗi # ngày}}",
+		"weeklyOn": "Mỗi tuần vào {days}",
+		"biweeklyOn": "Hai tuần một lần vào {days}",
+		"withTime": "{recurrence}, {time}",
+		"atTime": "{recurrence} lúc {time}",
+		"today": "Hôm nay, {time}",
+		"tomorrow": "Ngày mai, {time}",
+		"dayAtTime": "{day}, {time}"
+	}
+}

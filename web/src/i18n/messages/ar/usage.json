@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "أسبوع {date}",
+		"range": "من {start} إلى {end}"
+	},
+	"channels": {
+		"web": "المحادثة على الويب",
+		"schedule": "المُشغِّلات المجدولة",
+		"webhook": "مُشغِّلات webhook",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "المُشغِّلات المحذوفة"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "آخر 7 أيام",
+			"last30Days": "آخر 30 يومًا",
+			"last90Days": "آخر 90 يومًا",
+			"thisMonth": "هذا الشهر",
+			"lastMonth": "الشهر الماضي",
+			"thisYear": "هذا العام",
+			"allTime": "كل الأوقات"
+		},
+		"summary": "{range} / {count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+		"pickEnd": "اختر تاريخ النهاية",
+		"pickStart": "اختر تاريخ البداية"
+	},
+	"granularity": {
+		"day": "يومي",
+		"week": "أسبوعي",
+		"month": "شهري"
+	},
+	"chart": {
+		"average": "المتوسط {value}",
+		"inProgress": "قيد التقدم",
+		"timesAverage": "{ratio, number} ضعف المتوسط",
+		"shareOfAverage": "{share, number, percent} من المتوسط"
+	},
+	"tokensAndCalls": "{tokens} رمز / {calls, plural, zero {# استدعاء للنماذج} one {استدعاء واحد للنماذج} two {استدعاءان للنماذج} few {# استدعاءات للنماذج} many {# استدعاءً للنماذج} other {# استدعاء للنماذج}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {القنوات} agent {الوكلاء} project {المشاريع} trigger {المُشغِّلات} user {المستخدمون} model {النماذج} vendor {المزوّدون} workspace {مساحات العمل} mcp {خوادم MCP} skill {المهارات} other {{dimension}}}",
+		"singular": "{dimension, select, channel {القناة} agent {الوكيل} project {المشروع} trigger {المُشغِّل} user {المستخدم} model {النموذج} vendor {المزوّد} workspace {مساحة العمل} mcp {خادم MCP} skill {المهارة} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "أين تذهب النفقات",
+		"byToolHint": "تُقسَّم تكلفة كل استدعاء للنموذج بالتساوي بين الأدوات التي استدعاها.",
+		"selectHint": "حدّد صفًا لتركيز الصفحة بأكملها عليه.",
+		"rankedHint": "مرتبة حسب التكلفة خلال الفترة المحددة.",
+		"emptyTriggers": "لم يشغّل أي مُشغِّل نموذجًا في هذه الفترة.",
+		"empty": "لا يوجد ما يُفصَّل في هذه الفترة.",
+		"columns": {
+			"share": "حصة الإنفاق",
+			"tokens": "الرموز",
+			"toolCalls": "استدعاءات الأدوات",
+			"modelCalls": "استدعاءات النماذج",
+			"calls": "الاستدعاءات",
+			"cost": "التكلفة",
+			"change": "التغيّر"
+		},
+		"notPriced": "غير مسعّر",
+		"new": "جديد",
+		"showFewer": "عرض أقل",
+		"showAll": "عرض الكل ({count})"
+	},
+	"rising": {
+		"title": "أكبر الزيادات",
+		"comparedWith": "مقارنةً بـ{days, plural, zero {الأيام الـ# السابقة} one {اليوم السابق} two {اليومين السابقين} few {الأيام الـ# السابقة} many {الأيام الـ# السابقة} other {الأيام الـ# السابقة}}.",
+		"empty": "لا يبرز أي وكيل أو مُشغِّل أو مشروع أو مستخدم مقارنةً بالفترة السابقة.",
+		"detail": "{dimension, select, agent {الوكيل} trigger {المُشغِّل} project {المشروع} user {المستخدم} other {{dimension}}} / {previous} ثم {current}"
+	},
+	"filter": {
+		"button": "تصفية",
+		"searchLabel": "البحث في المشاريع والمزوّدين والنماذج والمستخدمين والوكلاء والمُشغِّلات",
+		"searchPlaceholder": "مشروع، مزوّد، نموذج، مستخدم…",
+		"searching": "جارٍ البحث…",
+		"failed": "تعذّر تحميل البحث.",
+		"noMatch": "لا توجد نتائج مطابقة ذات استخدام.",
+		"noUsage": "لم يُسجَّل أي استخدام بعد."
+	},
+	"kpis": {
+		"spend": "الإنفاق",
+		"previousSpend": "<money></money> خلال {days, plural, zero {الأيام الـ# السابقة} one {اليوم السابق} two {اليومين السابقين} few {الأيام الـ# السابقة} many {الأيام الـ# السابقة} other {الأيام الـ# السابقة}}",
+		"perDay": "{amount} يوميًا في المتوسط",
+		"tokens": "الرموز",
+		"modelCalls": "استدعاءات النماذج",
+		"perCall": "{amount} و{tokens} رمز لكل استدعاء",
+		"unpricedCalls": "{count, plural, zero {لا استدعاءات لنماذج بلا سعر} one {استدعاء واحد لنموذج بلا سعر} two {استدعاءان لنماذج بلا سعر} few {# استدعاءات لنماذج بلا سعر} many {# استدعاءً لنماذج بلا سعر} other {# استدعاء لنماذج بلا سعر}}",
+		"noCalls": "لا توجد استدعاءات للنماذج في هذه الفترة",
+		"dailyAverage": "المتوسط اليومي",
+		"setBudget": "تحديد ميزانية شهرية",
+		"overDays": "على مدى {count, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+		"monthlyBudget": "الميزانية الشهرية",
+		"overBudget": "تجاوز الميزانية",
+		"onTrackToExceed": "في طريقه لتجاوز الميزانية",
+		"onTrack": "ضمن الميزانية",
+		"ofBudget": "من {amount}",
+		"used": "مستخدَم {percent}",
+		"projected": "المتوقع {amount}"
+	},
+	"settings": {
+		"loadFailed": "تعذّر تحميل إعدادات الاستخدام.",
+		"saved": "تم حفظ إعدادات الاستخدام",
+		"saveFailed": "تعذّر حفظ إعدادات الاستخدام.",
+		"title": "إعدادات الاستخدام",
+		"description": "أسعار النماذج بالدولار الأمريكي. تُعرض التكاليف بعملة مساحة العمل وفق سعر الصرف أدناه، وتُقارن بالميزانية الشهرية.",
+		"currency": "العملة",
+		"rate": "1 USD بـ{currency}",
+		"budget": "الميزانية الشهرية ({currency})",
+		"noBudget": "بلا ميزانية",
+		"budgetHint": "تنبّه صفحة الاستخدام عندما يكون هذا الشهر في طريقه لتجاوزها. اتركها فارغة لعدم تحديد ميزانية."
+	},
+	"scopes": {
+		"personal": "استخدامي",
+		"workspace": "مساحة العمل",
+		"instance": "كل مساحات العمل"
+	},
+	"page": {
+		"loadFailed": "تعذّر تحميل الاستخدام.",
+		"title": "الاستخدام",
+		"introPersonal": "الرموز والتكلفة التقديرية لاستدعاءاتك للنماذج، من المحادثات والمُشغِّلات والتكاملات.",
+		"intro": "الرموز والتكلفة التقديرية لكل استدعاء للنماذج، حسب القناة والوكيل والمشروع والمُشغِّل. اكتشف ما يستهلك فعلًا وأبقِ الميزانية تحت السيطرة.",
+		"currencyAndBudget": "العملة والميزانية",
+		"scope": "النطاق",
+		"interval": "الفاصل الزمني",
+		"clearAll": "مسح الكل",
+		"backfilling": "جارٍ استيراد الاستخدام من المحادثات السابقة. قد تزداد الإجماليات السابقة لبدء التتبع.",
+		"spendOverTime": "الإنفاق عبر الزمن",
+		"tokensOverTime": "الرموز عبر الزمن",
+		"chartMetric": "مقياس المخطط",
+		"metricCost": "التكلفة",
+		"metricTokens": "الرموز",
+		"emptyTitle": "لا توجد استدعاءات للنماذج في هذه الفترة",
+		"emptyDescription": "يظهر الاستخدام هنا بمجرد أن يجيب وكيل في محادثة، أو يعمل مُشغِّل، أو يتحدث إليه أحد من Slack.",
+		"footnote": {
+			"costs": "التكاليف تقديرية وفق أسعار النماذج في الكتالوج.",
+			"costsConverted": "التكاليف تقديرية وفق أسعار النماذج في الكتالوج، محوّلة بسعر 1 USD = {rate, number, ::.######} {currency}.",
+			"unpriced": "تُحتسب رموز الاستدعاءات على نماذج بلا سعر في الكتالوج، دون تكلفتها.",
+			"trackingStarted": "يُسجَّل الاستخدام مباشرةً منذ {date}؛ وأُعيد بناء الاستخدام السابق من سجل المحادثات."
+		},
+		"unknownFilter": "{dimension, select, agent {وكيل غير معروف} project {مشروع غير معروف} trigger {مُشغِّل غير معروف} user {مستخدم غير معروف} channel {قناة غير معروفة} model {نموذج غير معروف} vendor {مزوّد غير معروف} other {غير معروف}}",
+		"activeFilter": "{dimension, select, agent {الوكيل} project {المشروع} trigger {المُشغِّل} user {المستخدم} channel {القناة} model {النموذج} vendor {المزوّد} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {إزالة عامل تصفية الوكيل} project {إزالة عامل تصفية المشروع} trigger {إزالة عامل تصفية المُشغِّل} user {إزالة عامل تصفية المستخدم} channel {إزالة عامل تصفية القناة} model {إزالة عامل تصفية النموذج} vendor {إزالة عامل تصفية المزوّد} other {إزالة عامل التصفية}}",
+		"chartHintCost": "{granularity, select, day {إجماليات يومية.} week {إجماليات أسبوعية.} other {إجماليات شهرية.}} الأعمدة مقسّمة حسب القناة؛ والنقاط تشير إلى الفترات التي تتجاوز ضعف المتوسط.",
+		"chartHintTokens": "{granularity, select, day {إجماليات يومية.} week {إجماليات أسبوعية.} other {إجماليات شهرية.}} النقاط تشير إلى الفترات التي تتجاوز ضعف المتوسط."
+	},
+	"topSpenders": {
+		"title": "الأكثر استهلاكًا",
+		"description": "الوكلاء والمُشغِّلات والمشاريع الأعلى إنفاقًا.",
+		"empty": "لم يُسجَّل أي إنفاق بعد.",
+		"detail": "{dimension, select, agent {الوكيل} trigger {المُشغِّل} project {المشروع} other {{dimension}}} / {share} من الإنفاق"
+	},
+	"badge": {
+		"atLeast": "على الأقل: استخدمت بعض الاستدعاءات نموذجًا بلا سعر في الكتالوج",
+		"tokenSegments": {
+			"input": "المدخلات",
+			"cacheRead": "المخزّنة مؤقتًا",
+			"cacheCreation": "الكتابة في ذاكرة التخزين المؤقت",
+			"output": "المخرجات"
+		},
+		"splitPeriods": {
+			"month": "الشهر",
+			"year": "العام",
+			"allTime": "كل الأوقات"
+		},
+		"spendByVendor": "الإنفاق حسب المزوّد",
+		"model": "النموذج",
+		"noCalls": "لا توجد استدعاءات للنماذج في هذه الفترة.",
+		"topModels": "أعلى {shown} من أصل {count} نماذج",
+		"byModel": "حسب النموذج",
+		"lastMonth": "الشهر الماضي",
+		"thisYear": "هذا العام",
+		"allTime": "كل الأوقات",
+		"yourUsage": "استخدامك",
+		"workspace": "مساحة العمل",
+		"thisMonth": "هذا الشهر",
+		"tokensAndCalls": "{tokens} رمز / {calls, plural, zero {# استدعاء للنماذج} one {استدعاء واحد للنماذج} two {استدعاءان للنماذج} few {# استدعاءات للنماذج} many {# استدعاءً للنماذج} other {# استدعاء للنماذج}}",
+		"onPace": "في طريقه إلى {amount} هذا الشهر",
+		"tokens": "{tokens} رمز",
+		"unpriced": "{unpriced} من أصل {count, plural, zero {# استدعاء} one {استدعاء واحد} two {استدعاءين} few {# استدعاءات} many {# استدعاءً} other {# استدعاء}} استخدمت نموذجًا بلا سعر في الكتالوج؛ تُحتسب رموزها دون تكلفتها.",
+		"viewOverTime": "عرض الاستخدام عبر الزمن",
+		"noUsage": "لا يوجد استخدام بعد",
+		"perMonthShort": "/شهر",
+		"thisMonthSuffix": "هذا الشهر",
+		"ariaLabel": "{title}: الاستخدام والتكلفة"
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Ilmoitusten tilaa ei voitu tarkistaa.",
+		"disableFailed": "Selaimen ilmoituksia ei voitu poistaa käytöstä.",
+		"enableFailed": "Selaimen ilmoituksia ei voitu ottaa käyttöön."
+	},
+	"workspaces": {
+		"loadFailed": "Työtiloja ei voitu ladata."
+	}
+}

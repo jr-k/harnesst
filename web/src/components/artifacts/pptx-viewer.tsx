@@ -33,6 +33,8 @@ import {
   Maximize,
   Pencil,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { getTranslator } from "@/i18n/translator";
 import { cn } from "@/lib/utils";
 import {
   fontRendering,
@@ -204,6 +206,8 @@ export function textBoxes(
 }
 
 export default function PptxViewer({ bytes, onSave }: ViewerProps) {
+  const t = useTranslations("artifacts.pptx");
+  const tc = useTranslations("common");
   const [slides, setSlides] = useState<string[]>([]);
   const [selected, setSelected] = useState(0);
   const [error, setError] = useState<string>();
@@ -297,14 +301,12 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
     };
+    const tp = getTranslator("artifacts.pptx");
     loadPresentation(new Uint8Array(bytes))
       .then((presentation) => {
         const deck = getSlides(presentation);
-        if (!deck.length) throw new Error("This presentation has no slides.");
-        if (deck.length > 200)
-          throw new Error(
-            "This deck exceeds the 200-slide preview limit. Download it to view all slides.",
-          );
+        if (!deck.length) throw new Error(tp("noSlides"));
+        if (deck.length > 200) throw new Error(tp("tooManySlides"));
         setTotal(deck.length);
         setLoaded({ presentation, deck });
         const size = getSlideSize(presentation);
@@ -325,9 +327,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
         revokeAll();
         if (active)
           setError(
-            cause instanceof Error
-              ? cause.message
-              : "Could not preview this presentation.",
+            cause instanceof Error ? cause.message : tp("previewFailed"),
           );
       });
     return () => {
@@ -361,7 +361,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
       await onSave(await savePresentation(loaded.presentation));
     } catch (cause) {
       setSaveError(
-        cause instanceof Error ? cause.message : "Could not save your changes.",
+        cause instanceof Error ? cause.message : t("saveFailed"),
       );
       setSaving(false);
     }
@@ -427,7 +427,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
       <Loading
         className="bg-neutral-bg"
         label={
-          total ? `Rendering slide 1 of ${total}…` : "Opening presentation…"
+          total ? t("rendering", { current: 1, total }) : t("opening")
         }
       />
     );
@@ -455,7 +455,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
             }}
           >
             <img
-              alt={`Slide ${selected + 1}`}
+              alt={t("slideAlt", { number: selected + 1 })}
               src={target?.url ?? slides.at(selected)}
               className="h-full w-full rounded bg-white object-contain shadow-[0_1px_2px_rgba(0,0,0,0.08),0_10px_30px_rgba(0,0,0,0.12)]"
             />
@@ -471,7 +471,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                 <textarea
                   key={index}
                   autoFocus
-                  aria-label="Text"
+                  aria-label={t("text")}
                   value={target.text}
                   // A centered or bottom-anchored body grows from that edge.
                   style={{
@@ -508,7 +508,9 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
                 <button
                   key={index}
                   type="button"
-                  aria-label={`Edit text: ${getShapeText(box.shape).slice(0, 60)}`}
+                  aria-label={t("editTextOf", {
+                    text: getShapeText(box.shape).slice(0, 60),
+                  })}
                   onClick={() => {
                     if (!loaded || !slide) return;
                     setTarget({
@@ -537,7 +539,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
         <div className="flex flex-none items-center gap-1 rounded-full border border-border bg-white p-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label={t("previous")}
             disabled={selected === 0}
             className={navButton}
             onClick={() => {
@@ -551,7 +553,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
           </span>
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label={t("next")}
             disabled={selected === count - 1}
             className={navButton}
             onClick={() => {
@@ -564,8 +566,8 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
           {onSave && (
             <button
               type="button"
-              aria-label="Edit text"
-              title="Edit text"
+              aria-label={t("editText")}
+              title={t("editText")}
               aria-pressed={editing}
               className={cn(
                 navButton,
@@ -586,20 +588,20 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
               onClick={() => {
                 void save();
               }}
-              className="flex h-7 items-center gap-1 rounded-full bg-foreground px-2.5 text-[11.5px] font-semibold text-background hover:bg-foreground/90 disabled:opacity-60"
+              className="flex h-7 items-center gap-1 whitespace-nowrap rounded-full bg-foreground px-2.5 text-[11.5px] font-semibold text-background hover:bg-foreground/90 disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="size-3 animate-spin" />
               ) : (
                 <Check className="size-3" />
               )}
-              Save
+              {tc("save")}
             </button>
           )}
           <button
             type="button"
-            aria-label="Full screen"
-            title="Full screen"
+            aria-label={t("fullScreen")}
+            title={t("fullScreen")}
             className={cn(navButton, "text-subtle")}
             onClick={() => {
               // Denied by the browser or an embedding policy: stay inline.
@@ -619,7 +621,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
             <button
               key={url}
               type="button"
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={t("goTo", { number: index + 1 })}
               aria-current={index === selected}
               onClick={() => {
                 setSelected(index);
@@ -651,7 +653,7 @@ export default function PptxViewer({ bytes, onSave }: ViewerProps) {
           {count < total && (
             <div
               role="status"
-              aria-label={`Rendering slide ${count + 1} of ${total}`}
+              aria-label={t("renderingLabel", { current: count + 1, total })}
               className="flex h-[58px] w-[104px] flex-none items-center justify-center rounded border border-dashed border-border text-meta"
             >
               <Loader2 className="size-4 animate-spin text-brand" />

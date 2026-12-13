@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown, Info, Loader2, TriangleAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -67,10 +68,11 @@ function LangfuseLogo() {
 }
 
 function Spinner() {
+	const t = useTranslations("agents.langfuse");
 	return (
 		<div className="flex items-center gap-2 py-6 text-[13px] text-meta dark:text-panel-dim">
 			<Loader2 className="size-4 animate-spin" />
-			Loading versions…
+			{t("loadingVersions")}
 		</div>
 	);
 }
@@ -84,6 +86,8 @@ export default function AgentLangfusePanel({
 	hasUnsavedEdits,
 	onPick,
 }: AgentLangfusePanelProps) {
+	const t = useTranslations("agents.langfuse");
+	const tp = useTranslations("agents.langfusePublish");
 	const [prompt, setPrompt] = useState<langfuseApi.LangfusePrompt | null>(null);
 	const [versions, setVersions] = useState<PromptVersion[] | null>(null);
 	const [publishOpen, setPublishOpen] = useState(false);
@@ -96,7 +100,7 @@ export default function AgentLangfusePanel({
 		const request = ++loadRequest.current;
 		const onError = (err: unknown) => {
 			if (loadRequest.current === request) {
-				setError(getApiErrorMessage(err, "Failed to reach Langfuse"));
+				setError(getApiErrorMessage(err, tp("reachError")));
 			}
 		};
 		if (readOnly) {
@@ -114,7 +118,7 @@ export default function AgentLangfusePanel({
 				}
 			}, onError);
 		}
-	}, [agentId, readOnly]);
+	}, [agentId, readOnly, tp]);
 
 	useEffect(() => {
 		refresh();
@@ -146,7 +150,7 @@ export default function AgentLangfusePanel({
 					}}
 					className="shrink-0 cursor-pointer self-start whitespace-nowrap rounded-[7px] bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-opacity hover:opacity-90"
 				>
-					Publish to Langfuse
+					{tp("title")}
 				</button>
 				<LangfusePublishDialog
 					agentId={agentId}
@@ -158,7 +162,7 @@ export default function AgentLangfusePanel({
 							setPublishNotice(null);
 						} else {
 							setPublishNotice(
-								`Published v${version.version} with the ${label} label. The production version shown here is unchanged.`,
+								t("publishedNotice", { version: version.version, label }),
 							);
 						}
 						refresh();
@@ -167,7 +171,7 @@ export default function AgentLangfusePanel({
 			</>
 		) : (
 			<p className="text-[12.5px] text-meta dark:text-panel-dim">
-				Only workspace admins can publish to Langfuse.
+				{t("adminsOnly")}
 			</p>
 		);
 
@@ -186,14 +190,13 @@ export default function AgentLangfusePanel({
 				{errorBox}
 				{versions.length === 0 ? (
 					<p className="text-[13px] text-meta dark:text-panel-dim">
-						No Langfuse versions yet. Save the agent, then publish its
-						instructions from this tab.
+						{t("noVersions")}
 					</p>
 				) : (
 					<>
 						<span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-foreground">
 							<LangfuseLogo />
-							Langfuse version
+							{t("version")}
 						</span>
 						<DropdownMenu
 							align="start"
@@ -219,7 +222,7 @@ export default function AgentLangfusePanel({
 										</>
 									) : (
 										<span className="flex-1 text-muted-foreground">
-											Select a version
+											{t("selectVersion")}
 										</span>
 									)}
 									<ChevronDown className="size-3.5 shrink-0 text-meta" />
@@ -237,7 +240,7 @@ export default function AgentLangfusePanel({
 										</span>
 										<span className="flex min-w-0 flex-col gap-1">
 											<span className="font-semibold">
-												{version.commitMessage || "No commit message"}
+												{version.commitMessage || t("noCommitMessage")}
 											</span>
 											<VersionMeta version={version} />
 										</span>
@@ -249,17 +252,14 @@ export default function AgentLangfusePanel({
 							<div className="mt-1 flex items-start gap-2.5 rounded-[10px] bg-hover px-4 py-3 text-[13px] text-foreground dark:bg-white/5">
 								<Info className="mt-0.5 size-4 shrink-0 text-brand" />
 								<span>
-									{isWorkspaceAdmin ? (
-										<>
-											When you save, <strong>v{pickedVersion}</strong>{" "}
-											becomes the production version in Langfuse.
-										</>
-									) : (
-										<>
-											When you save, <strong>v{pickedVersion}</strong>{" "}
-											becomes this agent&apos;s instructions. Langfuse production
-											stays unchanged.
-										</>
+									{t.rich(
+										isWorkspaceAdmin
+											? "pickedNoticeAdmin"
+											: "pickedNoticeMember",
+										{
+											version: pickedVersion,
+											strong: (chunks) => <strong>{chunks}</strong>,
+										},
 									)}
 								</span>
 							</div>
@@ -271,9 +271,11 @@ export default function AgentLangfusePanel({
 					onOpenChange={(open) => {
 						if (!open) setPending(null);
 					}}
-					title="Replace your unsaved edits?"
-					description={`Loading v${pending?.version ?? ""} will replace the current instructions. Your unsaved changes will be lost.`}
-					confirmLabel="Replace"
+					title={t("replace.title")}
+					description={t("replace.description", {
+						version: pending?.version ?? "",
+					})}
+					confirmLabel={t("replace.confirm")}
 					onConfirm={() => {
 						if (pending) onPick(pending);
 					}}
@@ -291,13 +293,12 @@ export default function AgentLangfusePanel({
 				{noticeBox}
 				<p className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
 					<LangfuseLogo />
-					Manage agent instructions with Langfuse
+					{t("manageTitle")}
 				</p>
 				<p className="text-[13px] text-muted-foreground">
-					Publish the saved instructions as a production prompt. Langfuse
-					keeps the version history for external consumers.
+					{t("manageDescription")}
 				</p>
-				{publishForm(`Publish first version of ${agentName}`)}
+				{publishForm(t("firstVersionPlaceholder", { name: agentName }))}
 			</div>
 		);
 	}
@@ -310,8 +311,7 @@ export default function AgentLangfusePanel({
 			{prompt.diverged && (
 				<div className="flex items-start gap-2.5 rounded-[10px] bg-warning-bg px-4 py-3 text-[13px] font-medium text-warning dark:bg-amber-950/30 dark:text-amber-400">
 					<TriangleAlert className="mt-0.5 size-4 shrink-0" />
-					The Langfuse production prompt and the agent instructions have
-					diverged.
+					{t("diverged")}
 				</div>
 			)}
 			<div className="flex gap-2.5 rounded-[10px] border border-border bg-card px-4 py-3 text-[13px]">
@@ -320,12 +320,12 @@ export default function AgentLangfusePanel({
 				</span>
 				<span className="flex min-w-0 flex-col gap-1">
 					<span className="font-semibold text-foreground">
-						{production.commitMessage || "No commit message"}
+						{production.commitMessage || t("noCommitMessage")}
 					</span>
 					<VersionMeta version={production} />
 				</span>
 			</div>
-			{publishForm("Commit message (optional)")}
+			{publishForm(t("commitMessagePlaceholder"))}
 		</div>
 	);
 }

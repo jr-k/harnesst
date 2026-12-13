@@ -2,6 +2,7 @@
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, ChevronDown, Layers3, UserRound, UsersRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isPersonalAuth, type MCPServerAuthShape } from "@/types/mcp-servers";
@@ -25,20 +26,20 @@ export function matchesCredentialScope(
 const OPTIONS = [
 	{
 		value: "all",
-		label: "All credentials",
-		description: "Personal and shared servers",
+		labelKey: "all",
+		descriptionKey: "allDescription",
 		Icon: Layers3,
 	},
 	{
 		value: "personal",
-		label: "Personal credentials",
-		description: "Each user connects with their own account or key",
+		labelKey: "personal",
+		descriptionKey: "personalDescription",
 		Icon: UserRound,
 	},
 	{
 		value: "shared",
-		label: "Shared credentials",
-		description: "Configured once by an admin for everyone",
+		labelKey: "shared",
+		descriptionKey: "sharedDescription",
 		Icon: UsersRound,
 	},
 ] as const;
@@ -50,6 +51,7 @@ export function CredentialScopeFilterDropdown({
 	value: CredentialScopeFilter;
 	onChange: (value: CredentialScopeFilter) => void;
 }) {
+	const t = useTranslations("mcpServers.credentialFilter");
 	const [open, setOpen] = useState(false);
 	const selected = OPTIONS.find((option) => option.value === value) ?? OPTIONS[0];
 
@@ -61,7 +63,7 @@ export function CredentialScopeFilterDropdown({
 					className="flex h-8 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[7px] border border-border bg-card px-2.5 text-[12.5px] font-medium text-foreground"
 				>
 					<selected.Icon className="size-3.5 text-meta" />
-					<span>{selected.label}</span>
+					<span>{t(selected.labelKey)}</span>
 					<ChevronDown
 						className={cn(
 							"size-3.5 text-meta transition-transform",
@@ -79,9 +81,9 @@ export function CredentialScopeFilterDropdown({
 					className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[min(300px,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[7px] border border-border bg-card p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.14)] dark:border-white/10"
 				>
 					<p className="px-3 pb-1 pt-1 text-[10.5px] font-semibold text-meta">
-						Credentials
+						{t("heading")}
 					</p>
-					{OPTIONS.map(({ value: optionValue, label, description, Icon }) => (
+					{OPTIONS.map(({ value: optionValue, labelKey, descriptionKey, Icon }) => (
 						<DropdownMenuPrimitive.Item
 							key={optionValue}
 							onSelect={() => {
@@ -92,10 +94,10 @@ export function CredentialScopeFilterDropdown({
 							<Icon className="size-4 shrink-0 text-meta" />
 							<span className="min-w-0 flex-1">
 								<span className="block text-[12.5px] font-semibold text-foreground">
-									{label}
+									{t(labelKey)}
 								</span>
 								<span className="block text-[10.5px] text-meta">
-									{description}
+									{t(descriptionKey)}
 								</span>
 							</span>
 							{value === optionValue && (

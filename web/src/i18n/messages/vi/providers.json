@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Đang tải không gian làm việc",
+		"loading": "Đang tải không gian làm việc…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "URL ủy quyền không hợp lệ.",
+		"missingSignIn": "Máy chủ này thiếu trang đăng nhập riêng cần thiết cho OAuth thủ công.",
+		"allowPopups": "Hãy cho phép cửa sổ bật lên cho trang này rồi thử lại.",
+		"clipboardEmpty": "Bộ nhớ tạm đang trống.",
+		"clipboardFailed": "Không thể đọc bộ nhớ tạm. Hãy dán địa chỉ đầy đủ vào ô bên dưới.",
+		"pasteAddress": "Dán địa chỉ đầy đủ từ trình duyệt của bạn.",
+		"finishFailed": "Không thể hoàn tất kết nối. Hãy bắt đầu lại quá trình ủy quyền và thử lại.",
+		"connected": "Đã kết nối {name}.",
+		"refreshFailed": "Đã kết nối, nhưng trang này không thể tự động làm mới.",
+		"title": "Kết nối {name}",
+		"titleFallback": "Kết nối máy chủ MCP",
+		"description": "Đăng nhập trước, sau đó bắt đầu ủy quyền và gửi lại địa chỉ chuyển hướng.",
+		"stepsLabel": "Các bước kết nối OAuth",
+		"stepsTitle": "Các bước kết nối",
+		"steps": {
+			"signIn": "Đăng nhập vào dịch vụ",
+			"redirect": "Lấy địa chỉ chuyển hướng",
+			"callback": "Dán địa chỉ callback"
+		},
+		"signIn": {
+			"title": "Đăng nhập vào {name}",
+			"titleFallback": "Đăng nhập vào dịch vụ",
+			"body": "Mở dịch vụ và hoàn tất đăng nhập trước. Bước này không bắt đầu OAuth và sẽ không chuyển hướng bạn tới 127.0.0.1.",
+			"open": "Mở {name}",
+			"openFallback": "Mở dịch vụ"
+		},
+		"redirect": {
+			"title": "Lấy địa chỉ chuyển hướng",
+			"body": "Bây giờ hãy bắt đầu ủy quyền. Dịch vụ sẽ mở lại và sau khi được phê duyệt, trình duyệt sẽ được chuyển hướng tới 127.0.0.1.",
+			"note": "Trình duyệt có thể báo không kết nối được. Điều này là bình thường. Hãy giữ trang đó mở để bạn có thể sao chép địa chỉ đầy đủ của nó.",
+			"button": "Lấy địa chỉ chuyển hướng"
+		},
+		"callback": {
+			"title": "Dán địa chỉ callback",
+			"body": "Sao chép địa chỉ 127.0.0.1 đầy đủ từ thanh địa chỉ của trình duyệt, rồi dán vào bên dưới.",
+			"paste": "Dán địa chỉ từ bộ nhớ tạm",
+			"label": "Địa chỉ callback",
+			"sensitive": "Địa chỉ callback là thông tin nhạy cảm và tạm thời. Đừng chia sẻ nó."
+		}
+	},
+	"onboarding": {
+		"title": "Thiết lập trải nghiệm của bạn",
+		"description": "{steps, select, two {Hai lựa chọn nhanh} other {Ba lựa chọn nhanh}} để {appName} hoạt động theo cách bạn muốn.",
+		"stepsLabel": "Các bước thiết lập tùy chọn",
+		"skip": "Bỏ qua lúc này",
+		"finish": "Hoàn tất",
+		"saveFailed": "Không thể lưu tiến trình thiết lập của bạn. Vui lòng thử lại.",
+		"webPush": {
+			"loading": "Đang kiểm tra trạng thái thông báo…",
+			"unsupported": "Trình duyệt này không hỗ trợ thông báo Web Push.",
+			"notConfigured": "Thông báo trình duyệt chưa được cấu hình trên bản triển khai này.",
+			"denied": "Quyền đang bị chặn. Hãy cho phép thông báo trong cài đặt trình duyệt trước.",
+			"disabled": "Nhận thông báo hệ thống khi một tác tử hoàn tất, kể cả khi chạy nền.",
+			"enabled": "Thông báo hệ thống đã được bật trên trình duyệt này.",
+			"error": "Không thể kiểm tra trạng thái thông báo."
+		},
+		"notifications": {
+			"title": "Thông báo trình duyệt",
+			"description": "Cho phép {appName} báo cho bạn khi có câu trả lời, kể cả khi bạn đang làm việc ở thẻ hoặc ứng dụng khác.",
+			"settingTitle": "Thông báo cho tôi khi một tác tử hoàn tất",
+			"settingDescription": "Quyền này thuộc về trình duyệt này và có thể thay đổi sau."
+		},
+		"sound": {
+			"title": "Âm thanh phản hồi",
+			"description": "Dùng một âm thanh ngắn làm tín hiệu nhẹ nhàng rằng phản hồi hiện tại đã xong.",
+			"settingTitle": "Phát âm thanh khi phản hồi sẵn sàng",
+			"settingDescription": "Hữu ích khi một câu trả lời dài đang mở ở chế độ nền."
+		},
+		"links": {
+			"title": "Liên kết bên ngoài",
+			"description": "Chọn xem các liên kết của trợ lý có tạm dừng để xác nhận an toàn trước khi rời ứng dụng hay không.",
+			"settingTitle": "Xác nhận trước khi mở liên kết bên ngoài",
+			"settingDescription": "Ctrl/Cmd+nhấp vẫn có thể mở liên kết trực tiếp trong thẻ mới."
+		}
+	}
+}

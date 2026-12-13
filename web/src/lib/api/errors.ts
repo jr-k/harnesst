@@ -1,4 +1,10 @@
 import { AxiosError } from "axios";
+import { getTranslator } from "@/i18n/translator";
+
+function defaultMessage(status: number | null): string {
+	const t = getTranslator("lib.apiErrors");
+	return status != null ? t("requestFailed", { status }) : t("network");
+}
 
 /**
  * The one error shape the API client rejects with.
@@ -36,14 +42,7 @@ export class ApiError extends Error {
 				? record.detail
 				: null;
 		const code = typeof record?.error === "string" ? record.error : null;
-		super(
-			args.message ??
-				detail ??
-				(args.status != null
-					? `Request failed with status ${args.status}`
-					: "Network error"),
-			options,
-		);
+		super(args.message ?? detail ?? defaultMessage(args.status), options);
 		this.name = "ApiError";
 		this.status = args.status;
 		this.code = code;

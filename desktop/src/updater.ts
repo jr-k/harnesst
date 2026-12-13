@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog, type MenuItemConstructorOptions, type MessageBoxOptions } from "electron";
 import { autoUpdater } from "electron-updater";
+import { t } from "./i18n";
 import { openLog } from "./processes";
 
 // macOS keeps the app running with its window hidden, so a check at launch
@@ -43,11 +44,11 @@ function check(): void {
 async function promptRestart(version: string): Promise<void> {
 	const response = await showMessage({
 		type: "info",
-		buttons: ["Restart now", "Later"],
+		buttons: [t("update.restartNow"), t("update.later")],
 		defaultId: 0,
 		cancelId: 1,
-		message: `Harnesst ${version} is ready to install`,
-		detail: "Restart Harnesst to finish updating. If you choose later, it is installed the next time you quit.",
+		message: t("update.readyTitle", { version }),
+		detail: t("update.readyDetail"),
 	});
 	if (response === 0) await installUpdate();
 }
@@ -99,8 +100,8 @@ export function startUpdater(updaterOptions: UpdaterOptions): void {
 		reportNextResult = false;
 		void showMessage({
 			type: "info",
-			message: `Harnesst ${info.version} is available`,
-			detail: "It is downloading in the background. You will be asked to restart once it is ready.",
+			message: t("update.availableTitle", { version: info.version }),
+			detail: t("update.availableDetail"),
 		});
 	});
 	autoUpdater.on("update-not-available", () => {
@@ -109,8 +110,8 @@ export function startUpdater(updaterOptions: UpdaterOptions): void {
 		reportNextResult = false;
 		void showMessage({
 			type: "info",
-			message: "Harnesst is up to date",
-			detail: `You are running the latest version (${app.getVersion()}).`,
+			message: t("update.upToDateTitle"),
+			detail: t("update.upToDateDetail", { version: app.getVersion() }),
 		});
 	});
 	autoUpdater.on("update-downloaded", (event) => {
@@ -124,7 +125,7 @@ export function startUpdater(updaterOptions: UpdaterOptions): void {
 		reportNextResult = false;
 		void showMessage({
 			type: "warning",
-			message: "Could not check for updates",
+			message: t("update.checkFailed"),
 			detail: error.message,
 		});
 	});
@@ -135,19 +136,19 @@ export function startUpdater(updaterOptions: UpdaterOptions): void {
 export function updateMenuItem(): MenuItemConstructorOptions {
 	switch (status.state) {
 		case "checking":
-			return { label: "Checking for updates…", enabled: false };
+			return { label: t("update.checking"), enabled: false };
 		case "downloading":
-			return { label: `Downloading Harnesst ${status.version}…`, enabled: false };
+			return { label: t("update.downloading", { version: status.version }), enabled: false };
 		case "ready":
 			return {
-				label: `Restart to install Harnesst ${status.version}`,
+				label: t("update.restartToInstall", { version: status.version }),
 				click: () => {
 					void installUpdate();
 				},
 			};
 		case "idle":
 			return {
-				label: "Check for updates…",
+				label: t("update.check"),
 				enabled: app.isPackaged,
 				click: () => {
 					reportNextResult = true;

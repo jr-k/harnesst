@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Koble til en LLM",
+		"description": "Velg hvordan du betaler, koble til en leverandør og velg deretter modellene arbeidsområdet ditt kan bruke. Legitimasjonen krypteres før den lagres.",
+		"howYouPay": "Hvordan du betaler",
+		"howPaidAria": "Hvordan modellene betales",
+		"billing": {
+			"apiKey": "API-nøkkel",
+			"apiKeyDescription": "Betal en leverandør per token, eller pek på et Ollama-endepunkt.",
+			"subscription": "Abonnement",
+			"subscriptionDescription": "Logg på med ditt eget Claude- eller ChatGPT-abonnement."
+		},
+		"yourPlan": "Abonnementet ditt",
+		"planDescriptionDesktop": "Modellene aktiveres for deg med en gang, og du kan finjustere dem nedenfor.",
+		"planDescription": "Det kjører dine egne samtaler og utløsere, og modellene aktiveres med en gang. Andre medlemmer bruker arbeidsområdets API-nøkkel eller kobler til sitt eget abonnement fra profilen sin.",
+		"enablingModels": "Aktiverer modellene i abonnementet ditt …",
+		"footerKeys": "Du kan legge til eller erstatte nøkler senere i <strong>Innstillinger → Modeller</strong>",
+		"footerSubscriptions": "Du kan administrere abonnementene dine senere i <strong>Profil → Tilkoblede kontoer</strong>",
+		"continueToAgents": "Fortsett til agenter",
+		"openingAgents": "Åpner agenter …"
+	}
+}

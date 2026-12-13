@@ -1,0 +1,820 @@
+{
+	"addSubagent": {
+		"title": "เพิ่มเอเจนต์ย่อย",
+		"add": "เพิ่ม {name}",
+		"hasOwnSubagents": "มีเอเจนต์ย่อยของตัวเอง",
+		"searchPlaceholder": "ค้นหาเอเจนต์…",
+		"empty": "ไม่มีเอเจนต์ที่เพิ่มเป็นเอเจนต์ย่อยได้"
+	},
+	"addTool": {
+		"add": "เพิ่ม {name}",
+		"sandboxes": "แซนด์บ็อกซ์",
+		"mcpServers": "เซิร์ฟเวอร์ MCP",
+		"loadError": "โหลดเซิร์ฟเวอร์ MCP ของเวิร์กสเปซไม่ได้",
+		"loadErrorRetry": "{error} ปิดแล้วเปิดกล่องโต้ตอบนี้อีกครั้งเพื่อลองใหม่",
+		"noServers": "ไม่พบเซิร์ฟเวอร์ MCP เริ่มต้นด้วยการเพิ่มเซิร์ฟเวอร์ MCP ลงในเวิร์กสเปซของคุณ",
+		"addMcpServer": "เพิ่มเซิร์ฟเวอร์ MCP",
+		"allEnabled": "เซิร์ฟเวอร์ทั้งหมดของเวิร์กสเปซเปิดใช้สำหรับเอเจนต์นี้แล้ว",
+		"addSandbox": "เพิ่มแซนด์บ็อกซ์",
+		"addTool": "เพิ่มเครื่องมือ",
+		"descriptions": {
+			"mcp": "เชื่อมต่อเครื่องมือจากเซิร์ฟเวอร์ MCP ของเวิร์กสเปซ",
+			"sandbox": "ให้เอเจนต์นี้มีสภาพแวดล้อมแยกสำหรับรันโค้ด",
+			"all": "เพิ่มความสามารถให้เอเจนต์ของคุณ"
+		}
+	},
+	"archivedDialog": {
+		"subtitle": "เก็บถาวรแล้ว",
+		"intro": "กู้คืนเอเจนต์นี้เพื่อให้ใช้งานได้อีกครั้ง หรือลบอย่างถาวรเพื่อนำเอเจนต์และประวัติแชททั้งหมดออก",
+		"deleteWarning": "การดำเนินการนี้จะลบเอเจนต์ การเชื่อมต่อเครื่องมือ และบทสนทนาทั้งหมดที่ใช้เอเจนต์นี้อย่างถาวร และไม่สามารถเลิกทำได้",
+		"deletePermanently": "ลบอย่างถาวร",
+		"restore": "กู้คืน",
+		"restoring": "กำลังกู้คืน…",
+		"restoreError": "กู้คืนเอเจนต์ไม่สำเร็จ โปรดลองอีกครั้ง",
+		"deleteError": "ลบเอเจนต์ไม่สำเร็จ โปรดลองอีกครั้ง"
+	},
+	"card": {
+		"select": "เลือก {name}",
+		"defaultAgent": "เอเจนต์เริ่มต้น",
+		"byOwner": "โดย {name}",
+		"noAccess": "ไม่มีสิทธิ์เข้าถึง",
+		"options": "ตัวเลือกเอเจนต์",
+		"duplicate": "ทำสำเนา",
+		"noDescription": "ไม่มีคำอธิบาย",
+		"noAccessMessage": "คุณไม่มีสิทธิ์ดูเอเจนต์นี้ โปรดขอให้เจ้าของเอเจนต์หรือผู้ดูแลเวิร์กสเปซให้สิทธิ์เข้าถึง"
+	},
+	"channelDialog": {
+		"backAria": "กลับไปที่การกำหนดค่า",
+		"required": "จำเป็น",
+		"tokenConfigured": "ตั้งค่าโทเค็นแล้ว",
+		"keepCurrent": "เว้นว่างไว้เพื่อใช้ค่าปัจจุบัน",
+		"discoveryOverride": "วิธีที่เครื่องมือ MCP ไปถึงโมเดลสำหรับการเชื่อมต่อนี้ โดยแทนที่การตั้งค่าของเอเจนต์",
+		"discovery": "วิธีที่เครื่องมือ MCP ไปถึงโมเดลสำหรับการเชื่อมต่อนี้",
+		"acceptDescription": "ระบบจะตรวจสอบสิทธิ์ของเอเจนต์ทุกครั้งที่มีข้อความ",
+		"callouts": {
+			"title": "แสดงการแจ้งเครื่องมือ",
+			"description": "แสดงชื่อเครื่องมือระหว่างที่เอเจนต์ทำงาน ปิดเพื่อแสดงเฉพาะคำตอบที่เป็นข้อความ"
+		},
+		"harnesstLink": {
+			"title": "แสดงลิงก์ Harnesst",
+			"description": "แนบ “ดูใน Harnesst” ไปกับคำตอบที่สำเร็จ"
+		},
+		"workspaceDisabled": "{provider} ถูกปิดใช้สำหรับเวิร์กสเปซนี้ ผู้ดูแลต้องเปิดใช้ในการตั้งค่า / การผสานรวม / การส่งข้อความ",
+		"disconnect": "ยกเลิกการเชื่อมต่อ",
+		"saveConnection": "บันทึกการเชื่อมต่อ"
+	},
+	"channelDiscovery": {
+		"labels": {
+			"eager": "โหลดล่วงหน้า",
+			"lazy": "โหลดเมื่อจำเป็น",
+			"precision": "แม่นยำ",
+			"allCapabilities": "เปิดใช้ความสามารถทั้งหมด"
+		},
+		"descriptions": {
+			"eager": "โหลดสคีมา MCP ทั้งหมด",
+			"lazy": "เลือกเซิร์ฟเวอร์ตามแต่ละพรอมต์",
+			"precision": "ดึงเครื่องมือแบบปรับตามบริบท",
+			"allCapabilities": "บังคับใช้ทรัพยากรที่กำหนดค่าไว้ทั้งหมด",
+			"forceAll": "บังคับทั้งหมด"
+		}
+	},
+	"common": {
+		"collapse": "ยุบ",
+		"expand": "ขยาย",
+		"thisTrigger": "ทริกเกอร์นี้",
+		"newConversations": "บทสนทนาใหม่",
+		"lazyEnablesIt": "โหมดโหลดเมื่อจำเป็นจะเปิดใช้รายการนี้ในทุกบทสนทนา",
+		"allowForTrigger": "อนุญาต {name} สำหรับทริกเกอร์นี้",
+		"enableByDefaultAria": "เปิดใช้ {name} เป็นค่าเริ่มต้นในบทสนทนาใหม่"
+	},
+	"duplicate": {
+		"copyName": "{name} (สำเนา)",
+		"success": "ทำสำเนาเป็น “{name}” แล้ว",
+		"imageNotCopied": "ทำสำเนาเป็น “{name}” แล้ว แต่คัดลอกรูปภาพไม่ได้",
+		"error": "ทำสำเนาเอเจนต์ไม่ได้"
+	},
+	"editor": {
+		"breadcrumb": "เอเจนต์",
+		"unsaved": "ยังไม่ได้บันทึก",
+		"testInChat": "ทดสอบในแชท",
+		"testInChatTitle": "เปิดแชทจริงด้วยการกำหนดค่าที่บันทึกล่าสุด",
+		"discardButton": "ละทิ้ง",
+		"createAgent": "สร้างเอเจนต์",
+		"tabs": {
+			"instructions": "คำสั่ง",
+			"versions": "เวอร์ชัน",
+			"versionsAlert": "คำสั่งแตกต่างจากเวอร์ชัน production ใน Langfuse",
+			"options": "ตัวเลือก",
+			"permissions": "สิทธิ์",
+			"more": "เพิ่มเติม"
+		},
+		"capabilityTabs": {
+			"mcp": "เซิร์ฟเวอร์ MCP",
+			"skills": "สกิล",
+			"subagents": "เอเจนต์ย่อย",
+			"slack": "ช่องทางเสริม",
+			"sandbox": "แซนด์บ็อกซ์"
+		},
+		"capabilitySearch": {
+			"mcp": "ค้นหาเซิร์ฟเวอร์ MCP และเครื่องมือ",
+			"skills": "ค้นหาสกิล",
+			"subagents": "ค้นหาเอเจนต์ย่อย",
+			"slack": "ค้นหาช่องทางเสริม",
+			"sandbox": "ค้นหาแซนด์บ็อกซ์"
+		},
+		"toasts": {
+			"promoteFailed": "บันทึกแล้ว แต่เลื่อนเวอร์ชัน Langfuse ไม่สำเร็จ",
+			"imageUploadFailed": "สร้างเอเจนต์แล้ว แต่อัปโหลดรูปภาพไม่ได้",
+			"defaultCleared": "{name} ไม่ได้เป็นเอเจนต์เริ่มต้นแล้ว",
+			"defaultSet": "{name} เป็นเอเจนต์เริ่มต้นแล้ว"
+		},
+		"errors": {
+			"save": "บันทึกเอเจนต์ไม่สำเร็จ",
+			"archive": "เก็บถาวรเอเจนต์ไม่สำเร็จ",
+			"defaultAgent": "อัปเดตเอเจนต์เริ่มต้นไม่ได้"
+		},
+		"discard": {
+			"title": "ละทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไหม",
+			"description": "การแก้ไขของคุณจะหายไปและกู้คืนไม่ได้",
+			"confirm": "ละทิ้งการเปลี่ยนแปลง",
+			"subagentDescription": "การเปิดเอเจนต์ย่อยจะออกจากหน้านี้และละทิ้งการแก้ไขของคุณ",
+			"leave": "ละทิ้งและออก"
+		},
+		"archive": {
+			"title": "เก็บถาวรเอเจนต์นี้ไหม",
+			"description": "เอเจนต์จะไม่พร้อมใช้งานสำหรับแชทใหม่อีกต่อไป คุณกู้คืนได้ภายหลังจากมุมมองเอเจนต์ที่เก็บถาวร",
+			"confirm": "เก็บถาวรเอเจนต์"
+		},
+		"duplicate": {
+			"title": "ทำสำเนาเอเจนต์ที่บันทึกไว้ไหม",
+			"description": "การแก้ไขที่ยังไม่ได้บันทึกไม่รวมอยู่ในการกำหนดค่าที่บันทึกไว้ การทำสำเนาจะออกจากฉบับร่างนี้และคัดลอกเวอร์ชันที่บันทึกล่าสุด",
+			"confirm": "ทำสำเนาเวอร์ชันที่บันทึกไว้"
+		},
+		"default": {
+			"removeTitle": "นำออกจากค่าเริ่มต้นของเวิร์กสเปซ",
+			"setTitle": "ตั้งเป็นค่าเริ่มต้นของเวิร์กสเปซ",
+			"setting": "กำลังตั้งค่า…",
+			"remove": "นำค่าเริ่มต้นออก",
+			"set": "ตั้งเป็นค่าเริ่มต้น"
+		},
+		"menu": {
+			"threadHistory": "ดูประวัติบทสนทนา",
+			"duplicate": "ทำสำเนา"
+		},
+		"identity": {
+			"change": "เปลี่ยนตัวตนของเอเจนต์",
+			"changeTitle": "เปลี่ยนตัวตน"
+		},
+		"fields": {
+			"namePlaceholder": "ชื่อเอเจนต์",
+			"optional": "(ไม่บังคับ)",
+			"descriptionPlaceholder": "อธิบายว่าเอเจนต์นี้ทำอะไร"
+		},
+		"instructions": {
+			"empty": "ไม่มีคำสั่ง",
+			"placeholder": "ป้อนคำสั่งสำหรับเอเจนต์ของคุณ…",
+			"langfuseHint": "คำสั่งเหล่านี้แตกต่างจากเวอร์ชัน production ใน Langfuse ดูที่แท็บ <link>เวอร์ชัน</link>"
+		},
+		"options": {
+			"conversationDefaults": "ค่าเริ่มต้นของบทสนทนา",
+			"conversationDefaultsDescription": "ใช้โดยอัตโนมัติเมื่อเริ่มบทสนทนากับเอเจนต์นี้",
+			"defaultModel": "โมเดลเริ่มต้น",
+			"defaultModelReadDescription": "ใช้สำหรับบทสนทนาใหม่",
+			"defaultModelDescription": "เลือกไว้ล่วงหน้าเมื่อเริ่มบทสนทนากับเอเจนต์นี้",
+			"reasoningEffort": "ระดับการให้เหตุผล",
+			"reasoningEffortReadDescription": "ควบคุมว่าโมเดลจะให้เหตุผลลึกเพียงใด",
+			"reasoningEffortDescription": "ใช้กับโมเดลเริ่มต้นของเอเจนต์",
+			"effortDefault": "ค่าเริ่มต้น ({effort})",
+			"effortAuto": "อัตโนมัติ",
+			"workspaceDefault": "ค่าเริ่มต้นของเวิร์กสเปซ",
+			"useWorkspaceDefault": "ใช้ค่าเริ่มต้นของเวิร์กสเปซ",
+			"webSearch": "ค้นหาเว็บ",
+			"webSearchReadDescription": "การค้นหาในตัวของผู้ให้บริการโมเดลที่เลือก",
+			"webSearchDescription": "ใช้การค้นหาในตัวของผู้ให้บริการโมเดลที่เลือกเมื่อมีให้ใช้ ไม่ต้องใช้เซิร์ฟเวอร์ MCP",
+			"webSearchAria": "เปิดใช้การค้นหาเว็บในตัว",
+			"codeMode": "โหมดโค้ด",
+			"codeModeReadDescription": "เรียกเครื่องมือ MCP ได้จากสคริปต์ในแซนด์บ็อกซ์",
+			"codeModeDescription": "ให้เอเจนต์เรียกเครื่องมือ MCP จากสคริปต์ในแซนด์บ็อกซ์ เพื่อเรียกต่อกันเป็นลำดับและประมวลผลผลลัพธ์ขนาดใหญ่ เครื่องมือที่ต้องการการอนุมัติจะยังถูกเรียกโดยตรง",
+			"codeModeAria": "เปิดใช้โหมดโค้ด",
+			"codeModeNeedsSandboxAria": "โหมดโค้ดต้องใช้แซนด์บ็อกซ์",
+			"needsSandbox": "ต้องใช้แซนด์บ็อกซ์",
+			"needsSandboxDescription": "โหมดโค้ดเรียกใช้เครื่องมือ MCP จากสคริปต์ และสคริปต์ต้องมีที่ให้รัน เพิ่มแซนด์บ็อกซ์ในแท็บแซนด์บ็อกซ์เพื่อเปิดใช้",
+			"browser": "เบราว์เซอร์",
+			"browserReadDescription": "เบราว์เซอร์ข้างบทสนทนาในแอปเดสก์ท็อป",
+			"browserDescription": "เปิดเบราว์เซอร์ข้างบทสนทนาในแอปเดสก์ท็อป เพื่อท่องเว็บ กรอกฟอร์ม และแนะนำคุณทีละขั้นตอน ใช้ได้เฉพาะขณะที่แอปเดสก์ท็อปเปิดอยู่",
+			"browserAria": "เปิดใช้เบราว์เซอร์"
+		},
+		"toolDiscovery": {
+			"title": "การค้นหาเครื่องมือด้วย AI",
+			"readDescription": "โหลดสคีมาของเครื่องมือที่เกี่ยวข้องเมื่อต้องการ",
+			"description": "ค้นหาเครื่องมือ MCP ที่เกี่ยวข้องก่อนโหลดสคีมาฉบับเต็ม เครื่องมือที่เปิดใช้ทั้งหมดยังค้นพบได้เสมอ",
+			"modes": {
+				"disabled": "โหลดล่วงหน้า",
+				"lazy": "โหลดเมื่อจำเป็น",
+				"local": "แม่นยำ"
+			},
+			"descriptions": {
+				"disabled": "โหลดสคีมา MCP ทั้งหมด",
+				"lazy": "เลือกเซิร์ฟเวอร์ตามแต่ละพรอมต์",
+				"local": "ดึงเครื่องมือแบบปรับตามบริบท"
+			}
+		}
+	},
+	"identity": {
+		"change": "เปลี่ยนตัวตนของเอเจนต์",
+		"type": "ประเภทตัวตน",
+		"tabs": {
+			"botmoji": "Botmoji",
+			"emoji": "อีโมจิ",
+			"image": "รูปภาพ"
+		},
+		"customFurColor": "สีขนแบบกำหนดเอง",
+		"shape": "รูปทรง {shape}",
+		"customAgentColor": "สีเอเจนต์แบบกำหนดเอง",
+		"image": "รูปภาพเอเจนต์"
+	},
+	"langfuse": {
+		"loadingVersions": "กำลังโหลดเวอร์ชัน…",
+		"publishedNotice": "เผยแพร่ v{version} พร้อมป้ายกำกับ {label} แล้ว เวอร์ชัน production ที่แสดงที่นี่ไม่เปลี่ยนแปลง",
+		"adminsOnly": "เฉพาะผู้ดูแลเวิร์กสเปซเท่านั้นที่เผยแพร่ไปยัง Langfuse ได้",
+		"noVersions": "ยังไม่มีเวอร์ชันใน Langfuse บันทึกเอเจนต์ แล้วเผยแพร่คำสั่งจากแท็บนี้",
+		"version": "เวอร์ชัน Langfuse",
+		"selectVersion": "เลือกเวอร์ชัน",
+		"noCommitMessage": "ไม่มีข้อความคอมมิต",
+		"pickedNoticeAdmin": "เมื่อคุณบันทึก <strong>v{version}</strong> จะเป็นเวอร์ชัน production ใน Langfuse",
+		"pickedNoticeMember": "เมื่อคุณบันทึก <strong>v{version}</strong> จะเป็นคำสั่งของเอเจนต์นี้ ส่วนเวอร์ชัน production ใน Langfuse จะไม่เปลี่ยนแปลง",
+		"replace": {
+			"title": "แทนที่การแก้ไขที่ยังไม่ได้บันทึกไหม",
+			"description": "การโหลด v{version} จะแทนที่คำสั่งปัจจุบัน การเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะหายไป",
+			"confirm": "แทนที่"
+		},
+		"manageTitle": "จัดการคำสั่งของเอเจนต์ด้วย Langfuse",
+		"manageDescription": "เผยแพร่คำสั่งที่บันทึกไว้เป็นพรอมต์ production โดย Langfuse จะเก็บประวัติเวอร์ชันไว้ให้ผู้ใช้ภายนอก",
+		"firstVersionPlaceholder": "เผยแพร่เวอร์ชันแรกของ {name}",
+		"diverged": "พรอมต์ production ใน Langfuse และคำสั่งของเอเจนต์ไม่ตรงกันแล้ว",
+		"commitMessagePlaceholder": "ข้อความคอมมิต (ไม่บังคับ)"
+	},
+	"langfusePublish": {
+		"title": "เผยแพร่ไปยัง Langfuse",
+		"description": "ตรวจสอบป้ายกำกับและการกำหนดค่าสาธารณะก่อนเผยแพร่คำสั่งที่บันทึกไว้เป็นพรอมต์เวอร์ชันใหม่",
+		"commitMessage": "ข้อความคอมมิต",
+		"label": "ป้ายกำกับ",
+		"publicConfig": "การกำหนดค่าสาธารณะ",
+		"publicConfigWarning": "การกำหนดค่านี้มองเห็นได้โดยผู้ใช้ทุกคนที่เข้าถึงโปรเจกต์ Langfuse ได้ อย่าใส่ข้อมูลรับรอง โทเค็น หรือข้อมูลลับ URL ที่มีข้อมูลรับรอง พารามิเตอร์คิวรี หรือแฟรกเมนต์จะถูกปฏิเสธ",
+		"publish": "เผยแพร่",
+		"publishing": "กำลังเผยแพร่…",
+		"reachError": "เชื่อมต่อ Langfuse ไม่สำเร็จ",
+		"publishError": "เผยแพร่ไปยัง Langfuse ไม่สำเร็จ"
+	},
+	"list": {
+		"deletePermanently": "ลบอย่างถาวร",
+		"archive": "เก็บถาวร",
+		"archiving": "กำลังเก็บถาวร…",
+		"actionFailed": "การดำเนินการล้มเหลว",
+		"bulkDelete": {
+			"title": "ลบเอเจนต์ที่เลือกอย่างถาวรไหม",
+			"description": "การดำเนินการนี้จะนำเอเจนต์ การเชื่อมต่อเครื่องมือ และบทสนทนาทั้งหมดที่ใช้เอเจนต์เหล่านั้นออกอย่างถาวร"
+		},
+		"bulkArchive": {
+			"title": "เก็บถาวรเอเจนต์ที่เลือกไหม",
+			"description": "เอเจนต์ที่เก็บถาวรจะใช้กับแชทและระบบอัตโนมัติไม่ได้ แต่กู้คืนได้ภายหลัง"
+		},
+		"empty": {
+			"archived": {
+				"title": "ไม่มีเอเจนต์ที่เก็บถาวร",
+				"subtitle": "เอเจนต์ที่คุณเก็บถาวรจะแสดงที่นี่ ซึ่งคุณกู้คืนหรือลบอย่างถาวรได้"
+			},
+			"none": {
+				"title": "สร้างเอเจนต์แรกของคุณ",
+				"subtitle": "เอเจนต์ช่วยให้ทีมของคุณทำงานอัตโนมัติและเข้าถึงเครื่องมือข้อมูลได้",
+				"action": "สร้างเอเจนต์"
+			},
+			"search": {
+				"title": "ไม่พบเอเจนต์",
+				"subtitle": "ลองปรับคำค้นหาเพื่อหาสิ่งที่คุณต้องการ",
+				"action": "ล้างการค้นหา"
+			},
+			"filter": {
+				"title": "ไม่มีเอเจนต์ที่ตรงกับตัวกรองนี้",
+				"subtitle": "เลือกตัวกรองการมองเห็นอื่น"
+			}
+		},
+		"defaultGroup": "ค่าเริ่มต้น"
+	},
+	"mcpServer": {
+		"allTools": "เครื่องมือทั้งหมด",
+		"allToolsDescription": "ใช้นโยบายการอนุมัติเดียวกับเครื่องมือทุกรายการ",
+		"moreTools": "{count, plural, other {อีก # เครื่องมือ เลื่อนเพื่อโหลด}}",
+		"allowDuringRuns": "อนุญาตเซิร์ฟเวอร์ MCP นี้ระหว่างการรันอัตโนมัติ",
+		"settingsAria": "การตั้งค่า {name}",
+		"requestFailed": {
+			"title": "โหลดเครื่องมือไม่ได้",
+			"detail": "Harnesst ดำเนินการคำขอเครื่องมือไม่สำเร็จ",
+			"action": "ตรวจสอบสถานะเซิร์ฟเวอร์แล้วลองอีกครั้ง"
+		},
+		"status": {
+			"unavailable": "ใช้งานไม่ได้",
+			"connected": "เชื่อมต่อแล้ว",
+			"notConnected": "ไม่ได้เชื่อมต่อ"
+		},
+		"checkAgain": "ตรวจสอบอีกครั้ง",
+		"connect": {
+			"title": "เชื่อมต่อบัญชีของคุณ",
+			"apiKey": "เซิร์ฟเวอร์นี้ต้องใช้ API key ของคุณเอง",
+			"headers": "เซิร์ฟเวอร์นี้ต้องใช้ค่า HTTP header ของคุณเอง",
+			"auth": "เซิร์ฟเวอร์นี้ต้องมีการยืนยันตัวตน",
+			"button": "เชื่อมต่อ"
+		},
+		"loadingTools": "กำลังโหลดเครื่องมือ…",
+		"unavailable": {
+			"title": "เซิร์ฟเวอร์ใช้งานไม่ได้ชั่วคราว",
+			"description": "เอเจนต์ยังตอบได้ แต่จะข้ามเครื่องมือของเซิร์ฟเวอร์นี้"
+		},
+		"noTools": "ไม่มีเครื่องมือที่เปิดใช้",
+		"seeDescriptions": "ดูคำอธิบายฉบับเต็ม",
+		"disable": "ปิดใช้ {name}"
+	},
+	"page": {
+		"title": "เอเจนต์",
+		"intro": "ผู้ช่วยที่เชื่อมต่อกับเครื่องมือของทีมคุณ แชทกับผู้ช่วย หรือให้ทริกเกอร์เรียกใช้ตามกำหนดเวลา",
+		"searchPlaceholder": "ค้นหาเอเจนต์…",
+		"newAgent": "เอเจนต์ใหม่",
+		"tabs": {
+			"active": "ใช้งานอยู่",
+			"archived": "เก็บถาวรแล้ว"
+		},
+		"forbidden": {
+			"title": "สิทธิ์ไม่เพียงพอ",
+			"message": "คุณต้องมีสิทธิ์ผู้แก้ไขขึ้นไปจึงจะสร้างเอเจนต์ได้"
+		}
+	},
+	"permissions": {
+		"save": "บันทึกสิทธิ์",
+		"searchPlaceholder": "ค้นหาผู้ใช้ตามชื่อหรืออีเมล…",
+		"unnamed": "ไม่มีชื่อ",
+		"noUsers": "ไม่พบผู้ใช้",
+		"remove": "นำ {name} ออก",
+		"user": "ผู้ใช้",
+		"empty": "ยังไม่ได้ตั้งสิทธิ์ ค้นหาผู้ใช้เพื่อเพิ่ม"
+	},
+	"roles": {
+		"owner": "เจ้าของ",
+		"admin": "ผู้ดูแล",
+		"editor": "ผู้แก้ไข",
+		"member": "สมาชิก"
+	},
+	"sandbox": {
+		"allowDuringRuns": "อนุญาตแซนด์บ็อกซ์นี้ระหว่างการรันอัตโนมัติ",
+		"enableByDefault": "เปิดใช้แซนด์บ็อกซ์นี้เป็นค่าเริ่มต้น",
+		"disable": "ปิดใช้ {name}",
+		"tools": {
+			"execute": "รันคำสั่ง shell ในสภาพแวดล้อม",
+			"ls": "แสดงรายการไฟล์ในไดเรกทอรีพร้อมข้อมูลเมตา (ขนาด เวลาที่แก้ไข)",
+			"read_file": "อ่านเนื้อหาไฟล์พร้อมหมายเลขบรรทัด รองรับ offset/limit สำหรับไฟล์ขนาดใหญ่",
+			"write_file": "สร้างไฟล์ใหม่",
+			"edit_file": "แทนที่สตริงแบบตรงทุกตัวอักษรในไฟล์ (มีโหมดแทนที่ทั้งหมด)",
+			"glob": "ค้นหาไฟล์ที่ตรงกับรูปแบบ (เช่น **/*.py)",
+			"grep": "ค้นหาเนื้อหาไฟล์ด้วยโหมดผลลัพธ์หลายแบบ (เฉพาะไฟล์ เนื้อหาพร้อมบริบท หรือจำนวน)"
+		}
+	},
+	"serverDefaults": {
+		"title": "การตั้งค่า {name}",
+		"description": "สถานะเริ่มต้นของเซิร์ฟเวอร์นี้ในบทสนทนาใหม่",
+		"enabledInNew": "เปิดใช้ในบทสนทนาใหม่",
+		"lazyOverride": "โหมดโหลดเมื่อจำเป็นจะเปิดใช้เซิร์ฟเวอร์นี้ในทุกบทสนทนา",
+		"perConversation": "ผู้ใช้ยังเปิดหรือปิดได้ในแต่ละบทสนทนา",
+		"explanation": "การค้นหาเครื่องมือของเอเจนต์นี้ใช้ตัวเลือกทรัพยากร (โหลดล่วงหน้าหรือแม่นยำ): โมเดลจะเห็นเฉพาะเครื่องมือของเซิร์ฟเวอร์ MCP ที่เปิดใช้ในบทสนทนา การปิดตัวเลือกนี้จะทำให้ {name} ไม่อยู่ในบทสนทนาใหม่จนกว่าจะมีคนเปิดใช้",
+		"lazyExplanation": "ในโหมดโหลดเมื่อจำเป็น เซิร์ฟเวอร์ทั้งหมดจะเปิดใช้ และตัวกำหนดเส้นทางจะเลือกเซิร์ฟเวอร์ที่เกี่ยวข้องสำหรับแต่ละข้อความ การตั้งค่านี้จึงไม่มีผล เช่นเดียวกับบทสนทนาที่เปลี่ยนเป็นโหมดโหลดเมื่อจำเป็นหรือบังคับทั้งหมด"
+	},
+	"sideChannels": {
+		"title": "ช่องทางเสริม",
+		"add": "เพิ่มช่องทางเสริม",
+		"intro": "ให้ผู้คนสั่งงานเอเจนต์นี้จากบทสนทนาภายนอก",
+		"checking": "กำลังตรวจสอบการเชื่อมต่อ…",
+		"empty": "ยังไม่ได้กำหนดค่าช่องทางเสริม",
+		"noMatch": "ไม่มีช่องทางเสริมที่ตรงกับ “{query}”",
+		"configure": "กำหนดค่า",
+		"pickerDescription": "เลือกช่องทางที่ผู้คนจะพูดคุยกับเอเจนต์นี้ได้",
+		"providers": {
+			"slack": "ติดตั้งบอทเฉพาะในเวิร์กสเปซ Slack",
+			"telegram": "เชื่อมต่อบอทจาก BotFather สำหรับข้อความส่วนตัวและกลุ่ม",
+			"whatsApp": "เชื่อมต่อแอป Meta และหมายเลขโทรศัพท์ Cloud API เฉพาะ"
+		},
+		"slackWorkspace": "เวิร์กสเปซ Slack",
+		"telegramBot": "บอท Telegram",
+		"status": {
+			"workspaceDisabled": "ปิดใช้ในเวิร์กสเปซ",
+			"connected": "เชื่อมต่อแล้ว",
+			"paused": "หยุดชั่วคราว"
+		},
+		"errors": {
+			"load": "โหลดการเชื่อมต่อช่องทางเสริมบางรายการไม่ได้",
+			"saveSlack": "บันทึกการเชื่อมต่อ Slack ไม่ได้",
+			"telegramPhoto": "เชื่อมต่อบอทแล้ว แต่ตั้งรูปโปรไฟล์ไม่ได้",
+			"saveTelegram": "บันทึกการเชื่อมต่อ Telegram ไม่ได้",
+			"saveWhatsApp": "บันทึกการเชื่อมต่อ WhatsApp ไม่ได้",
+			"disconnectSlack": "ยกเลิกการเชื่อมต่อบอท Slack ไม่ได้",
+			"disconnectTelegram": "ยกเลิกการเชื่อมต่อบอท Telegram ไม่ได้",
+			"disconnectWhatsApp": "ยกเลิกการเชื่อมต่อ WhatsApp ไม่ได้"
+		},
+		"disconnect": {
+			"title": "ยกเลิกการเชื่อมต่อ {name} ไหม",
+			"confirm": "ยกเลิกการเชื่อมต่อ",
+			"slackFallback": "เวิร์กสเปซ Slack นี้",
+			"telegramFallback": "บอท Telegram นี้",
+			"whatsAppFallback": "หมายเลข WhatsApp นี้",
+			"slackDescription": "ข้อความใหม่จาก Slack จะไม่ส่งถึงเอเจนต์อีก บทสนทนาที่มีอยู่ใน {appName} ยังคงใช้งานได้",
+			"telegramDescription": "ข้อความใหม่จาก Telegram จะไม่ส่งถึงเอเจนต์อีก บทสนทนาที่มีอยู่ใน {appName} ยังคงใช้งานได้",
+			"whatsAppDescription": "ข้อความใหม่จาก WhatsApp จะไม่ส่งถึงเอเจนต์อีก บทสนทนาที่มีอยู่ใน {appName} ยังคงใช้งานได้"
+		}
+	},
+	"skills": {
+		"title": "สกิล",
+		"unknownSkill": "สกิลที่ไม่รู้จัก",
+		"add": "เพิ่มสกิล",
+		"addNamed": "เพิ่ม {name}",
+		"allowDuringRuns": "อนุญาตสกิลนี้ระหว่างการรันอัตโนมัติ",
+		"enableByDefault": "เปิดใช้สกิลนี้เป็นค่าเริ่มต้น",
+		"scriptsInactive": "{count, plural, other {สคริปต์ # รายการของสกิลนี้จะไม่ทำงานที่นี่}} เพราะเอเจนต์นี้ไม่รันโค้ด แต่คำสั่งยังคงมีผล",
+		"turnOnCodeExecution": "เปิดการรันโค้ด",
+		"view": "ดูสกิล",
+		"disable": "ปิดใช้ {name}",
+		"noMatch": "ไม่มีสกิลที่ตรงกับ “{query}”",
+		"empty": "ไม่มีสกิลที่เปิดใช้",
+		"dialogDescription": "สกิลใดก็ได้ในเวิร์กสเปซ คำสั่งใช้กับทุกเอเจนต์ ส่วนสคริปต์จะรันเฉพาะในเอเจนต์ที่รันโค้ดได้",
+		"searchPlaceholder": "ค้นหาสกิล…",
+		"scriptsWontRun": "สคริปต์จะไม่ทำงานที่นี่ เพราะเอเจนต์นี้ไม่รันโค้ด",
+		"noSkills": "ยังไม่มีสกิลในเวิร์กสเปซ <link>เขียนสกิล</link>",
+		"allEnabled": "เปิดใช้สกิลทั้งหมดแล้ว"
+	},
+	"slack": {
+		"guide": {
+			"navLabel": "ขั้นตอนการตั้งค่า Slack สำหรับเอเจนต์",
+			"modes": {
+				"manifest": "Manifest",
+				"manual": "ตั้งค่าเอง"
+			},
+			"setup": "การตั้งค่า",
+			"sameEmail": "สมาชิก Slack และ {appName} ต้องใช้อีเมลเดียวกัน",
+			"icon": {
+				"title": "ตั้งไอคอนของแอป",
+				"p1": "manifest ของ Slack ใส่ไอคอนไม่ได้ จึงต้องอัปโหลดไอคอนของเอเจนต์หนึ่งครั้ง ดาวน์โหลดไอคอนด้านล่าง แล้วเปิด <strong>Settings → Basic Information</strong> เลื่อนไปที่ <strong>Display Information</strong> และอัปโหลดในส่วน <strong>App icon & Preview</strong>",
+				"p2": "Slack รับรูปภาพสี่เหลี่ยมจัตุรัสขนาด 512 ถึง 2000 px ไฟล์นี้จึงใช้ได้ทันที Slack จะบันทึกไอคอนทันทีและแสดงในทุกข้อความที่บอทเคยโพสต์ไว้"
+			},
+			"manifest": {
+				"apply": {
+					"title": "ใช้ manifest ของเอเจนต์",
+					"p1": "สำหรับแอปใหม่ ให้เปิด <link>Slack API Apps</link> เลือก <strong>Create New App → From a manifest</strong> แล้วเลือกเวิร์กสเปซของคุณ สำหรับแอปที่มีอยู่ ให้เปิด <strong>Settings → App Manifest</strong> วาง JSON นี้แล้วใช้การเปลี่ยนแปลง ซึ่งจะเปิดใช้ <strong>Agent view</strong> ปัจจุบันของ Slack ทำให้บอทนี้ใช้งานได้จากเมนู Agents แทนที่จะทำงานเหมือนแอปทั่วไปเท่านั้น",
+					"copyLabel": "manifest ของแอป Slack",
+					"p2": "manifest นี้ตั้งใจให้สิทธิ์ผ่าน <strong>Bot Token Scopes</strong> เท่านั้น ช่องทางเสริมนี้ใช้โทเค็นบอท <code>xoxb-</code> และไม่ใช้ <strong>User Token Scopes</strong>",
+					"p3": "manifest นี้มี <code>groups:history</code> ซึ่งให้เอเจนต์อ่านข้อความก่อนหน้าในเธรดของช่องส่วนตัวได้ หากติดตั้งแอปไว้ก่อนที่จะเพิ่มสโคปนี้ ให้ใช้ manifest อีกครั้งแล้วติดตั้งแอปใหม่"
+				},
+				"install": {
+					"title": "ติดตั้งแอป",
+					"p1": "โดยปกติ Slack จะขอให้ติดตั้งแอปทันทีหลังใช้ manifest ขั้นตอนนี้จึงอาจเสร็จแล้ว หากคุณข้ามไปหรือต้องติดตั้งใหม่ ให้เปิด <strong>OAuth & Permissions</strong> แล้วคลิก <strong>Install to Workspace</strong> หรือ <strong>Reinstall to Workspace</strong>"
+				},
+				"credentials": {
+					"title": "คัดลอกข้อมูลรับรอง",
+					"p1": "ใน <strong>OAuth & Permissions</strong> ให้คัดลอก <strong>Bot User OAuth Token</strong> ที่ขึ้นต้นด้วย <code>xoxb-</code> อย่าใช้โทเค็นผู้ใช้ <code>xoxp-</code>",
+					"p2": "จากนั้นเปิด <strong>Settings → Basic Information</strong> ในส่วน <strong>App Credentials</strong> ให้คลิก <strong>Show</strong> ข้าง <strong>Signing Secret</strong> แล้วคัดลอก"
+				},
+				"verify": {
+					"title": "บันทึกและยืนยัน",
+					"p1": "กลับไปที่ฟอร์มการกำหนดค่า วางข้อมูลรับรองทั้งสองค่า เปิดใช้บอท แล้วบันทึก",
+					"p2": "จากนั้นกลับไปที่ <strong>Event Subscriptions</strong> ใน Slack แล้วคลิก <strong>Retry</strong> หาก Request URL ยังไม่ได้รับการยืนยัน manifest ได้กำหนดค่าอีเวนต์ของบอท การโต้ตอบ และสิทธิ์ไว้แล้ว รวมถึงปิด Socket Mode"
+				},
+				"pin": {
+					"title": "เปิดหรือปักหมุดเอเจนต์",
+					"p1": "เปิดเมนู <strong>Agents</strong> ใกล้มุมขวาบนของ Slack เลือกบอทนี้ แล้วเก็บไว้หรือปักหมุดเมื่อ Slack เสนอตัวเลือก ตอนนี้บอทจะเปิดเป็นเอเจนต์เฉพาะในแท็บ Messages",
+					"p2": "คุณยังเชิญบอทเข้าช่องสาธารณะแล้วกล่าวถึงพร้อมคำขอได้ด้วย คำตอบจะยังมองเห็นได้ในช่อง ขณะที่ {appName} ตรวจสอบว่าผู้ส่งใช้เอเจนต์นี้ได้"
+				}
+			},
+			"manual": {
+				"create": {
+					"title": "สร้างแอป Slack",
+					"p1": "เปิด <link>Slack API Apps</link> เลือก <strong>Create New App → From scratch</strong> แล้วเลือกเวิร์กสเปซ Slack ของคุณ"
+				},
+				"socket": {
+					"title": "ปิด Socket Mode",
+					"p1": "เปิด <strong>Settings → Socket Mode</strong> แล้วปิด {appName} ใช้ URL callback แบบ HTTP สาธารณะ และ Slack จะซ่อนช่อง Request URL ขณะที่ Socket Mode เปิดอยู่"
+				},
+				"agent": {
+					"title": "เปิดใช้ประสบการณ์ Agent",
+					"p1": "เปิด <strong>Features → Agents</strong> แล้วเปิดใช้ฟีเจอร์ Agent เพิ่มคำอธิบายเอเจนต์สั้นๆ เลือก <strong>Agent messaging experience</strong> ปัจจุบัน ไม่ใช่ประสบการณ์ Assistant แบบเดิม ซึ่งจะทำให้บอทปรากฏในเมนู Agents ของ Slack",
+					"p2": "จากนั้นเปิด <strong>Features → App Home</strong> เปิดใช้ <strong>Messages Tab</strong> อนุญาตให้ผู้ใช้ส่งข้อความจากแท็บนั้น และปิดแท็บ Home ไว้"
+				},
+				"scopes": {
+					"title": "เพิ่มสิทธิ์ของบอท",
+					"p1": "ใน <strong>OAuth & Permissions</strong> ให้เพิ่ม <strong>Bot Token Scopes</strong> ต่อไปนี้:",
+					"p2": "อย่าเพิ่มไว้ใน <strong>User Token Scopes</strong> Harnesst ใช้โทเค็นบอท <code>xoxb-</code> ไม่ใช่โทเค็นผู้ใช้ <code>xoxp-</code>",
+					"p3": "สโคปประวัติช่วยให้เอเจนต์อ่านข้อความก่อนหน้าของเธรดที่มีการกล่าวถึงเอเจนต์ <code>groups:history</code> ครอบคลุมช่องส่วนตัว หากไม่มีสโคปนี้ เอเจนต์จะเห็นเฉพาะข้อความที่กล่าวถึงตนในช่องนั้น สโคปอ่านช่องช่วยให้เอเจนต์หาช่องที่เหมาะสมที่สุดจากชื่อโดยประมาณก่อนเผยแพร่ สโคปเขียนสาธารณะช่วยให้เอเจนต์เผยแพร่ในช่องสาธารณะได้ ส่วนช่องส่วนตัวยังต้องมีการเชิญ สโคปรีแอ็กชันช่วยให้เอเจนต์เข้าใจรีแอ็กชันที่มีอยู่ ตอบรับการกล่าวถึง และเพิ่มรีแอ็กชันอีโมจิตามที่ขอ"
+				},
+				"install": {
+					"title": "ติดตั้งและคัดลอกข้อมูลรับรอง",
+					"p1": "ติดตั้งหรือติดตั้งแอปใหม่จาก <strong>OAuth & Permissions</strong> แล้วคัดลอก <strong>Bot User OAuth Token</strong> ที่ขึ้นต้นด้วย <code>xoxb-</code> ไม่ใช่โทเค็นผู้ใช้ <code>xoxp-</code>",
+					"p2": "ใน <strong>Settings → Basic Information → App Credentials</strong> ให้คลิก <strong>Show</strong> ข้าง <strong>Signing Secret</strong> แล้วคัดลอก"
+				},
+				"events": {
+					"title": "สมัครรับอีเวนต์ของบอท",
+					"p1": "ใน <strong>Event Subscriptions</strong> ให้เปิดใช้อีเวนต์แล้ววาง URL ด้านล่าง ในส่วน <strong>Subscribe to bot events</strong> ให้คลิก <strong>Add Bot User Event</strong> แล้วเพิ่ม <code>app_mention</code>, <code>message.channels</code>, <code>message.groups</code>, <code>message.im</code> และ <code>message.mpim</code> อย่าใช้ <strong>Subscribe to events on behalf of users</strong>",
+					"copyLabel": "URL คำขอสำหรับอีเวนต์"
+				},
+				"interactivity": {
+					"title": "เปิดใช้การโต้ตอบ",
+					"p1": "ใน <strong>Interactivity & Shortcuts</strong> ให้เปิดใช้การโต้ตอบแล้ววาง URL นี้ใน <strong>Request URL</strong> หากไม่มีช่องนี้ ให้ปิด Socket Mode ก่อน",
+					"copyLabel": "URL คำขอสำหรับการโต้ตอบ"
+				},
+				"shortcut": {
+					"title": "เพิ่มทางลัดข้อความ",
+					"p1": "ยังอยู่ใน <strong>Interactivity & Shortcuts</strong> ให้คลิก <strong>Create New Shortcut</strong> แล้วเลือก <strong>On messages</strong>",
+					"p2": "ตั้งชื่อเป็น <strong>Ask agent about message</strong> ตั้ง callback ID เป็น <code>agent_message_shortcut</code> และตั้งคำอธิบายเป็น <strong>Use this message as context for the agent</strong>"
+				},
+				"test": {
+					"title": "ติดตั้งใหม่และทดสอบ",
+					"p1": "ติดตั้งแอปใหม่เพื่อให้ Slack มอบสโคป Agent ใหม่ แล้วกลับมาที่นี่และบันทึกโทเค็น <code>xoxb-</code> และ Signing Secret",
+					"p2": "เปิดเมนู <strong>Agents</strong> ของ Slack ใกล้มุมขวาบน เลือกบอทนี้ แล้วปักหมุดหรือเก็บไว้ที่นั่น คุณยังเชิญบอทเข้าช่องแล้วกล่าวถึงได้ด้วย"
+				}
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "สร้างบอท Slack",
+				"configured": "การเชื่อมต่อ Slack",
+				"new": "เพิ่มช่องทางเสริม Slack"
+			},
+			"descriptions": {
+				"guide": "แอป Slack หนึ่งแอปจะแสดงเอเจนต์นี้ในเมนู Agents ของ Slack",
+				"configured": "เชื่อมต่อกับ {name} แล้ว",
+				"fallback": "เวิร์กสเปซ Slack",
+				"new": "ให้เอเจนต์นี้มีตัวตนของตัวเองในเวิร์กสเปซ Slack"
+			},
+			"workspaceDisabled": "Slack ถูกปิดใช้สำหรับเวิร์กสเปซ คุณเตรียมบอทนี้ไว้ก่อนได้ แต่ผู้ดูแลต้องเปิดใช้ Slack ก่อนบอทจึงจะตอบได้",
+			"install": {
+				"review": "ตรวจสอบการติดตั้ง Slack",
+				"title": "ติดตั้งใน Slack",
+				"description": "สร้างแอป Slack ติดตั้งในเวิร์กสเปซของคุณ และกำหนดค่า URL callback"
+			},
+			"credentials": {
+				"title": "เพิ่มข้อมูลรับรอง Slack",
+				"description": "คัดลอกทั้งสองค่าจากแอป Slack ที่คุณเพิ่งสร้าง",
+				"botToken": "Bot User OAuth Token",
+				"signingSecret": "Signing Secret",
+				"signingSecretPlaceholder": "Signing secret"
+			},
+			"discoveryTitle": "การค้นหาเครื่องมือใน Slack",
+			"accept": "รับคำขอจาก Slack",
+			"mention": {
+				"title": "ต้อง @กล่าวถึง ในเธรดของช่อง",
+				"description": "ละเว้นการตอบกลับในช่องที่ไม่ได้กล่าวถึงบอทนี้ ข้อความส่วนตัวจะได้รับเสมอ"
+			},
+			"thinking": {
+				"title": "แสดงข้อความกำลังคิด",
+				"description": "โพสต์ข้อความชั่วคราว “กำลังดำเนินการ…” ระหว่างที่เอเจนต์เตรียมคำตอบ"
+			}
+		}
+	},
+	"subagents": {
+		"title": "เอเจนต์ย่อย",
+		"unknownAgent": "เอเจนต์ที่ไม่รู้จัก",
+		"isSubagent": "เอเจนต์นี้ถูกใช้เป็นเอเจนต์ย่อยอยู่แล้ว จึงมีเอเจนต์ย่อยไม่ได้",
+		"add": "เพิ่มเอเจนต์ย่อย",
+		"allowDuringRuns": "อนุญาตเอเจนต์ย่อยนี้ระหว่างการรันอัตโนมัติ",
+		"enableByDefault": "เปิดใช้เอเจนต์ย่อยนี้เป็นค่าเริ่มต้น",
+		"open": "เปิดเอเจนต์ย่อย",
+		"disable": "ปิดใช้ {name}",
+		"noMatch": "ไม่มีเอเจนต์ย่อยที่ตรงกับ “{query}”",
+		"empty": "ยังไม่ได้กำหนดค่าเอเจนต์ย่อย"
+	},
+	"table": {
+		"selectAllAgents": "เลือกเอเจนต์ทั้งหมด",
+		"selectAll": "เลือกทั้งหมด",
+		"columns": {
+			"mcpServers": "เซิร์ฟเวอร์ MCP",
+			"subagents": "เอเจนต์ย่อย",
+			"visibility": "การมองเห็น",
+			"owner": "เจ้าของ",
+			"access": "สิทธิ์เข้าถึง",
+			"thisMonth": "เดือนนี้"
+		},
+		"openMcpServer": "เปิดเซิร์ฟเวอร์ MCP {name}",
+		"openAgent": "เปิดเอเจนต์ {name}",
+		"chat": "แชท",
+		"empty": "ไม่มีเอเจนต์ที่นี่"
+	},
+	"telegram": {
+		"guide": {
+			"navLabel": "ขั้นตอนการตั้งค่าบอท Telegram",
+			"heading": "การตั้งค่า BotFather",
+			"footer": "บอท Telegram แต่ละตัวเชื่อมต่อกับเอเจนต์นี้เท่านั้น",
+			"open": {
+				"title": "เปิด BotFather",
+				"p1": "เปิด <link>@BotFather ใน Telegram</link> BotFather คือบอทอย่างเป็นทางการของ Telegram สำหรับสร้างและจัดการบอทอื่นๆ",
+				"p2": "ตรวจสอบว่าบัญชีมีเครื่องหมายยืนยันและชื่อผู้ใช้ <code>@BotFather</code>"
+			},
+			"newBot": {
+				"title": "สร้างบอทใหม่",
+				"p1": "ส่งคำสั่ง <code>/newbot</code> ไปยัง BotFather",
+				"p2": "BotFather จะขอชื่อที่แสดงก่อน แล้วตามด้วยชื่อผู้ใช้ที่ไม่ซ้ำกัน"
+			},
+			"identity": {
+				"title": "เลือกตัวตนของบอท",
+				"p1": "เลือกชื่อที่แสดงที่จดจำได้ง่ายสำหรับเอเจนต์ ชื่อนี้คือชื่อที่ผู้คนจะเห็นในบทสนทนา",
+				"p2": "จากนั้นเลือกชื่อผู้ใช้ที่ไม่ซ้ำกันและลงท้ายด้วย <code>bot</code> เช่น <code>acme_support_bot</code>",
+				"p3": "ข้ามรูปโปรไฟล์ไปได้: การบันทึกการเชื่อมต่อจะตั้งไอคอนของเอเจนต์ให้บอท หากต้องการตั้งเอง ให้ส่ง <code>/setuserpic</code> ไปยัง BotFather พร้อมไฟล์นี้"
+			},
+			"token": {
+				"title": "คัดลอกโทเค็นของบอท",
+				"p1": "BotFather จะส่งโทเค็นของบอทที่มีลักษณะคล้าย <code>123456:ABC-DEF1234...</code> ให้คัดลอกทั้งค่า",
+				"p2": "เก็บโทเค็นนี้เป็นความลับ ทุกคนที่มีโทเค็นนี้จะควบคุมบอทได้ Harnesst จัดเก็บโทเค็นแบบเข้ารหัส"
+			},
+			"groups": {
+				"title": "เปิดใช้บริบทของกลุ่ม",
+				"p1": "หากจะใช้เอเจนต์ในกลุ่ม ให้ส่ง <code>/setprivacy</code> ไปยัง BotFather เลือกบอทนี้ แล้วเลือก <strong>Disable</strong>",
+				"p2": "การตั้งค่านี้ช่วยให้บอทเก็บบริบทของกลุ่มได้ 30 วัน และยังรองรับการกล่าวถึงและหัวข้อในฟอรัม"
+			},
+			"save": {
+				"title": "วางและบันทึก",
+				"p1": "กลับไปที่หน้าต่างก่อนหน้า วางโทเค็นในช่อง <strong>โทเค็นของบอท</strong> แล้วบันทึกการเชื่อมต่อ",
+				"p2": "หลังบันทึกแล้ว ให้เพิ่มบอทลงในกลุ่ม Telegram ที่ต้องการให้ใช้เอเจนต์นี้ได้"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "สร้างบอท Telegram",
+				"configured": "การเชื่อมต่อ Telegram",
+				"new": "เพิ่มช่องทางเสริม Telegram"
+			},
+			"descriptions": {
+				"guide": "สร้างบอทเฉพาะด้วย BotFather ซึ่งเป็นบอทอย่างเป็นทางการของ Telegram",
+				"configured": "เชื่อมต่อกับ @{name} แล้ว",
+				"fallback": "บอท Telegram",
+				"new": "ให้เอเจนต์นี้มีตัวตนของตัวเองบน Telegram"
+			},
+			"setup": {
+				"review": "ตรวจสอบการตั้งค่า BotFather",
+				"start": "ตั้งค่าด้วย BotFather",
+				"description": "สร้างบอท เลือกชื่อผู้ใช้ และคัดลอกโทเค็น"
+			},
+			"credentials": {
+				"title": "เพิ่มข้อมูลรับรอง Telegram",
+				"description": "คัดลอกโทเค็นจากบอท BotFather ที่คุณเพิ่งสร้าง",
+				"openBot": "เปิดบอท",
+				"botToken": "โทเค็นของบอท"
+			},
+			"photo": {
+				"title": "รูปโปรไฟล์",
+				"replace": "แทนที่รูป Telegram ของบอทด้วยไอคอนของเอเจนต์",
+				"useOnSave": "ใช้ไอคอนของเอเจนต์เป็นรูปของบอทเมื่อบันทึก",
+				"apply": "ใช้ไอคอน",
+				"switchAria": "ใช้ไอคอนของเอเจนต์เป็นรูปโปรไฟล์",
+				"updated": "อัปเดตรูปโปรไฟล์บน Telegram แล้ว",
+				"failed": "ตั้งรูปโปรไฟล์ไม่ได้"
+			},
+			"discoveryTitle": "การค้นหาเครื่องมือใน Telegram",
+			"accept": "รับคำขอจาก Telegram",
+			"mention": {
+				"title": "ต้อง @กล่าวถึง ในกลุ่ม",
+				"description": "เฉพาะการกล่าวถึงเท่านั้นที่จะเริ่มการรัน ข้อความอื่นยังใช้เป็นบริบทได้"
+			}
+		}
+	},
+	"threads": {
+		"untitled": "บทสนทนาที่ไม่มีชื่อ",
+		"unknownUser": "ผู้ใช้ที่ไม่รู้จัก",
+		"loadError": "โหลดบทสนทนาไม่ได้",
+		"columns": {
+			"conversation": "บทสนทนา",
+			"user": "ผู้ใช้",
+			"source": "แหล่งที่มา",
+			"created": "สร้างเมื่อ"
+		},
+		"breadcrumbAgents": "เอเจนต์",
+		"breadcrumbAgent": "เอเจนต์",
+		"title": "ประวัติบทสนทนา",
+		"intro": "บทสนทนาทั้งหมดกับเอเจนต์นี้ทั่วทั้งเวิร์กสเปซ เรียงจากใหม่ไปเก่า",
+		"backTo": "กลับไปที่ {name}",
+		"forbidden": {
+			"title": "สิทธิ์ไม่เพียงพอ",
+			"message": "คุณไม่มีสิทธิ์ดูบทสนทนาของเอเจนต์นี้"
+		},
+		"retry": "ลองอีกครั้ง",
+		"empty": "ยังไม่มีบทสนทนากับเอเจนต์นี้",
+		"itemLabel": "{count, plural, other {บทสนทนา}}"
+	},
+	"tool": {
+		"accept": "ยอมรับ",
+		"reject": "ปฏิเสธ",
+		"acceptForTrigger": "ยอมรับ {name} สำหรับทริกเกอร์นี้",
+		"rejectForTrigger": "ปฏิเสธ {name} สำหรับทริกเกอร์นี้"
+	},
+	"toolList": {
+		"mcpServers": "เซิร์ฟเวอร์ MCP",
+		"collapseAll": "ยุบทั้งหมด",
+		"expandAll": "ขยายทั้งหมด",
+		"addServer": "เพิ่มเซิร์ฟเวอร์",
+		"noServersMatch": "ไม่มีเซิร์ฟเวอร์ MCP ที่ตรงกับ “{query}”",
+		"noServers": "ไม่มีเซิร์ฟเวอร์ MCP ที่เปิดใช้",
+		"sandboxes": "แซนด์บ็อกซ์",
+		"addSandbox": "เพิ่มแซนด์บ็อกซ์",
+		"noSandboxesMatch": "ไม่มีแซนด์บ็อกซ์ที่ตรงกับ “{query}”",
+		"noSandbox": "ไม่มีแซนด์บ็อกซ์ที่เปิดใช้",
+		"turnOffCodeExecution": {
+			"title": "ปิดการรันโค้ดไหม",
+			"confirm": "ปิด",
+			"description": "{count, plural, other {การดำเนินการนี้จะทำให้สกิลที่เปิดใช้ # รายการไม่มีสคริปต์: <strong>{names}</strong> สกิลจะยังเปิดใช้อยู่ คำสั่งยังคงมีผล แต่สคริปต์จะถูกข้าม}}"
+		}
+	},
+	"toolsDialog": {
+		"title": "เซิร์ฟเวอร์ MCP {name}",
+		"subtitle": "รายการเครื่องมือทั้งหมดที่มีในเซิร์ฟเวอร์ MCP",
+		"status": {
+			"always_allow": "อนุญาตเสมอ",
+			"needs_approval": "ต้องการการอนุมัติ",
+			"disabled": "ปิดใช้"
+		},
+		"noDescription": "ไม่มีคำอธิบาย",
+		"copyFailed": "คัดลอกไม่สำเร็จ",
+		"copyMarkdown": "คัดลอกเป็น Markdown"
+	},
+	"triggersUsedBy": {
+		"webhook": "Webhook",
+		"paused": "{kind} (หยุดชั่วคราว)",
+		"empty": "ยังไม่มีทริกเกอร์ที่เรียกใช้เอเจนต์นี้"
+	},
+	"whatsApp": {
+		"guide": {
+			"navLabel": "ขั้นตอนการตั้งค่า WhatsApp",
+			"heading": "การตั้งค่า Meta Cloud API",
+			"footer": "หมายเลข WhatsApp แต่ละหมายเลขเชื่อมต่อกับเอเจนต์นี้เท่านั้น",
+			"app": {
+				"title": "สร้างแอป Meta",
+				"p1": "เปิด <link>Meta for Developers</link> สร้างแอปธุรกิจ แล้วเพิ่มผลิตภัณฑ์ <strong>WhatsApp</strong>",
+				"p2": "ใช้แอป Meta และหมายเลขโทรศัพท์เฉพาะสำหรับเอเจนต์นี้ เพื่อให้ตัวตนและวงจรการทำงานของ webhook แยกจากกัน"
+			},
+			"phone": {
+				"title": "เชื่อมต่อหมายเลขโทรศัพท์",
+				"p1": "ใน <strong>WhatsApp / API Setup</strong> ให้เพิ่มหรือเลือกหมายเลขโทรศัพท์ที่เอเจนต์นี้จะใช้",
+				"p2": "คัดลอก <strong>Phone number ID</strong> และ <strong>WhatsApp Business Account ID</strong> ซึ่งเป็นรหัสตัวเลข ไม่ใช่หมายเลขโทรศัพท์ที่แสดง"
+			},
+			"token": {
+				"title": "สร้างโทเค็นถาวร",
+				"p1": "ใน Meta Business Settings ให้สร้างผู้ใช้ระบบและให้สิทธิ์เข้าถึงแอปและบัญชี WhatsApp สร้างโทเค็นการเข้าถึงถาวรที่มี <code>whatsapp_business_messaging</code> และ <code>whatsapp_business_management</code>",
+				"p2": "อย่าใช้โทเค็นชั่วคราวจากหน้า API Setup สำหรับการเชื่อมต่อใน production"
+			},
+			"webhook": {
+				"title": "กำหนดค่า webhook",
+				"p1": "ใน <strong>WhatsApp / Configuration</strong> ให้เลือก <strong>Edit</strong> ในส่วน Webhook แล้วป้อนค่าเหล่านี้",
+				"callbackUrl": "Callback URL",
+				"verifyToken": "Verify token",
+				"saveFirst": "บันทึกการเชื่อมต่อก่อน แล้วเปิดคู่มือนี้อีกครั้งเพื่อคัดลอก callback URL และ verify token ของการเชื่อมต่อนี้",
+				"p2": "หลังจาก Meta ยืนยัน callback แล้ว ให้สมัครรับฟิลด์ <code>messages</code> สำหรับ WhatsApp Business Account"
+			},
+			"secret": {
+				"title": "คัดลอก app secret",
+				"p1": "เปิด <strong>App settings / Basic</strong> แสดง <strong>App secret</strong> แล้วคัดลอก Harnesst ใช้ค่านี้เพื่อยืนยันว่าคำขอ webhook มาจาก Meta",
+				"p2": "เก็บ app secret และโทเค็นการเข้าถึงเป็นความลับ ทั้งสองค่าจัดเก็บแบบเข้ารหัสและ API จะไม่ส่งคืนค่าเหล่านี้"
+			},
+			"test": {
+				"title": "บันทึกและทดสอบ",
+				"p1": "กลับไปที่ฟอร์มการกำหนดค่า แล้วป้อนโทเค็นการเข้าถึง app secret, Business Account ID และ Phone Number ID",
+				"p2": "เปิดใช้การเชื่อมต่อ บันทึก แล้วส่งข้อความ WhatsApp ไปยังหมายเลขที่เชื่อมต่อ Meta อาจกำหนดให้ใช้เทมเพลตที่อนุมัติแล้วเมื่อเอเจนต์เริ่มบทสนทนานอกช่วงเวลาบริการลูกค้า 24 ชั่วโมง"
+			}
+		},
+		"dialog": {
+			"titles": {
+				"guide": "เชื่อมต่อ Meta Cloud API",
+				"configured": "การเชื่อมต่อ WhatsApp",
+				"new": "เพิ่มช่องทางเสริม WhatsApp"
+			},
+			"descriptions": {
+				"guide": "ให้เอเจนต์นี้มีแอป Meta และหมายเลขโทรศัพท์เฉพาะ",
+				"configured": "เชื่อมต่อกับ {name} แล้ว",
+				"fallback": "หมายเลข WhatsApp",
+				"new": "รับและตอบข้อความผ่าน WhatsApp Cloud API"
+			},
+			"setup": {
+				"review": "ตรวจสอบการตั้งค่า Meta",
+				"start": "ตั้งค่า Meta Cloud API",
+				"description": "สร้างแอป เชื่อมต่อหมายเลข และกำหนดค่า webhook"
+			},
+			"credentials": {
+				"title": "เพิ่มข้อมูลรับรอง Meta",
+				"description": "ใช้รหัสและข้อมูลรับรองถาวรของแอปนี้",
+				"businessAccountId": "Business Account ID",
+				"phoneNumberId": "Phone Number ID",
+				"accessToken": "โทเค็นการเข้าถึง",
+				"accessTokenPlaceholder": "โทเค็นการเข้าถึงถาวร",
+				"appSecret": "App secret",
+				"appSecretPlaceholder": "App secret ของ Meta",
+				"verifiedIdentity": "ตัวตนที่ยืนยันแล้ว: <value>{identity}</value>"
+			},
+			"discoveryTitle": "การค้นหาเครื่องมือใน WhatsApp",
+			"accept": "รับคำขอจาก WhatsApp",
+			"typing": {
+				"title": "แสดงสถานะกำลังพิมพ์",
+				"description": "แสดงกิจกรรมระหว่างที่เอเจนต์เตรียมคำตอบ"
+			},
+			"calloutsDescription": "ส่งข้อความอัปเดตสั้นๆ ระหว่างที่เอเจนต์ใช้เครื่องมือ"
+		}
+	}
+}

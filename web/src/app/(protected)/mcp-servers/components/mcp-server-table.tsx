@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
 	BulkConfirmDialog,
@@ -29,6 +30,7 @@ import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useUserStore } from "@/stores/user-store";
 import { isPersonalAuth, MCPServer } from "@/types/mcp-servers";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { deleteDatabaseConnection } from "@/lib/api/resources/database-connections";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { buildGroupTree, flattenGroupTree } from "@/lib/groups";
@@ -69,6 +71,8 @@ function serverEditHref(server: MCPServer): string {
 /** Row-scoped Test button: label reflects the last run, tooltip carries the
  * full result message. */
 function RowTestButton({ server }: { server: MCPServer }) {
+	const t = useTranslations("mcpServers.table");
+	const tTest = useTranslations("mcpServers.connectionTest");
 	const {
 		status,
 		message,
@@ -92,18 +96,18 @@ function RowTestButton({ server }: { server: MCPServer }) {
 		<>
 			<button
 				type="button"
-				title={message ?? "Test the connection as you"}
+				title={message ?? t("testHint")}
 				disabled={status === "testing"}
 				onClick={() => {
 					void runSavedTest(server);
 				}}
-				className={`flex cursor-pointer items-center gap-1 rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold transition-colors hover:bg-sidebar disabled:cursor-default dark:hover:bg-white/5 ${
+				className={`flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold transition-colors hover:bg-sidebar disabled:cursor-default dark:hover:bg-white/5 ${
 					status === "error" ? "text-destructive" : "text-brand"
 				}`}
 			>
 				{status === "success" && <Check className="size-3" />}
 				{status === "error" && <X className="size-3" />}
-				{status === "testing" ? "Testing…" : "Test"}
+				{status === "testing" ? t("testing") : t("test")}
 			</button>
 			<OAuthConnectionFollowUpDialog
 				open={oauthFollowUpOpen}
@@ -112,7 +116,7 @@ function RowTestButton({ server }: { server: MCPServer }) {
 					void handleVerify();
 				}}
 				isVerifying={isVerifying}
-				message={message === "Waiting for authentication…" ? null : message}
+				message={message === tTest("waitingForAuth") ? null : message}
 			/>
 			<PersonalCredentialsDialog
 				server={credentialsServer}
@@ -133,6 +137,9 @@ export default function MCPServerTable({
 	credentialScope,
 	onClearSearch,
 }: MCPServerTableProps) {
+	const t = useTranslations("mcpServers.table");
+	const tInUse = useTranslations("mcpServers.inUse");
+	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
 	const router = useRouter();
 	const isAdmin = useUserStore((state) => state.user?.role === "admin");
@@ -167,7 +174,12 @@ export default function MCPServerTable({
 				await fetchMcpServers();
 				setLoadError(null);
 			} catch (err) {
-				setLoadError(getApiErrorMessage(err, "Failed to load MCP servers."));
+				setLoadError(
+					getApiErrorMessage(
+						err,
+						getTranslator("mcpServers.table")("loadError"),
+					),
+				);
 			} finally {
 				setIsLoading(false);
 			}
@@ -216,21 +228,21 @@ export default function MCPServerTable({
 					return {
 						id: server.id,
 						name: server.name,
-						blockedReason: "Its managed database connection could not be found.",
+						blockedReason: t("blockedMissingDatabase"),
 					};
 				}
 				if (!result) {
 					return {
 						id: server.id,
 						name: server.name,
-						blockedReason: "Could not verify its agent connections.",
+						blockedReason: t("blockedUnverified"),
 					};
 				}
 				if (result.status === "rejected") {
 					return {
 						id: server.id,
 						name: server.name,
-						blockedReason: "Could not verify its agent connections.",
+						blockedReason: t("blockedUnverified"),
 					};
 				}
 				if (result.value.length > 0) {
@@ -238,9 +250,7 @@ export default function MCPServerTable({
 					return {
 						id: server.id,
 						name: server.name,
-						note: `Will be detached from ${result.value.length} agent${
-							result.value.length === 1 ? "" : "s"
-						}.`,
+						note: t("detachNote", { count: result.value.length }),
 					};
 				}
 				return { id: server.id, name: server.name };
@@ -257,7 +267,7 @@ export default function MCPServerTable({
 		confirmDetachAndDelete,
 	} = useDeleteMcpServer({
 		onError: (err) => {
-			setActionError(getApiErrorMessage(err, "Failed to delete MCP server."));
+			setActionError(getApiErrorMessage(err, t("deleteError")));
 		},
 		onForbidden: () => {
 			setForbiddenOpen(true);
@@ -274,10 +284,9 @@ export default function MCPServerTable({
 		if (!server.managedResourceId) return;
 		if (
 			!(await confirmDialog({
-				title: `Delete “${server.name}”?`,
-				description:
-					"The database connection and its managed MCP server will be removed permanently.",
-				confirmLabel: "Delete connection",
+				title: t("deleteDatabaseTitle", { name: server.name }),
+				description: t("deleteDatabaseDescription"),
+				confirmLabel: t("deleteDatabaseConfirm"),
 				destructive: true,
 			}))
 		)
@@ -288,17 +297,14 @@ export default function MCPServerTable({
 			await deleteDatabaseConnection(server.managedResourceId);
 		} catch (error) {
 			if (toApiError(error).status !== 400) {
-				setActionError(
-					getApiErrorMessage(error, "Failed to delete database connection."),
-				);
+				setActionError(getApiErrorMessage(error, t("deleteDatabaseError")));
 				return;
 			}
 			if (
 				!(await confirmDialog({
-					title: "Detach agents and delete?",
-					description:
-						"This connection is still attached to one or more agents. It must be detached before it can be deleted.",
-					confirmLabel: "Detach and delete",
+					title: t("detachTitle"),
+					description: t("detachDescription"),
+					confirmLabel: t("detachConfirm"),
 					destructive: true,
 				}))
 			)
@@ -309,10 +315,7 @@ export default function MCPServerTable({
 				});
 			} catch (detachError) {
 				setActionError(
-					getApiErrorMessage(
-						detachError,
-						"Failed to delete database connection.",
-					),
+					getApiErrorMessage(detachError, t("deleteDatabaseError")),
 				);
 				return;
 			}
@@ -323,10 +326,9 @@ export default function MCPServerTable({
 	const handleReset = async (server: MCPServer) => {
 		if (
 			!(await confirmDialog({
-				title: "Reset all connections?",
-				description:
-					"Every user connection to this MCP server will be revoked. Users will need to authenticate again.",
-				confirmLabel: "Reset connections",
+				title: t("resetTitle"),
+				description: t("resetDescription"),
+				confirmLabel: t("resetConfirm"),
 				destructive: true,
 			}))
 		)
@@ -340,7 +342,7 @@ export default function MCPServerTable({
 				setForbiddenOpen(true);
 			} else {
 				setActionError(
-					getApiErrorMessage(err, "Failed to reset MCP server connections."),
+					getApiErrorMessage(err, t("resetError")),
 				);
 			}
 		}
@@ -350,14 +352,14 @@ export default function MCPServerTable({
 		setActionError(null);
 		try {
 			const created = await duplicateMcpServer(server.id);
-			toast.success(`Duplicated as “${created.name}”.`);
+			toast.success(t("duplicated", { name: created.name }));
 			router.push(`/mcp-servers/${created.id}?edit=1`);
 		} catch (err: unknown) {
 			if (toApiError(err).status === 403) {
 				setForbiddenOpen(true);
 			} else {
 				setActionError(
-					getApiErrorMessage(err, "Could not duplicate the MCP server."),
+					getApiErrorMessage(err, t("duplicateError")),
 				);
 			}
 		}
@@ -367,7 +369,7 @@ export default function MCPServerTable({
 		server.managedBy === "database"
 			? [
 					{
-						label: "Delete database",
+						label: t("deleteDatabase"),
 						destructive: true,
 						onClick: () => {
 							void handleDeleteDatabase(server);
@@ -376,7 +378,7 @@ export default function MCPServerTable({
 				]
 			: [
 					{
-						label: "Duplicate",
+						label: t("duplicate"),
 						onClick: () => {
 							void handleDuplicate(server);
 						},
@@ -384,7 +386,7 @@ export default function MCPServerTable({
 					...(isPersonalAuth(server)
 						? [
 								{
-									label: "Reset connections",
+									label: t("resetConfirm"),
 									onClick: () => {
 										void handleReset(server);
 									},
@@ -392,7 +394,7 @@ export default function MCPServerTable({
 							]
 						: []),
 					{
-						label: "Delete server",
+						label: t("deleteServer"),
 						destructive: true,
 						onClick: () => {
 							void handleDelete(server);
@@ -409,7 +411,7 @@ export default function MCPServerTable({
 				<span className="flex items-center gap-3">
 					<Checkbox
 						checked={false}
-						aria-label="Select all deletable MCP servers"
+						aria-label={t("selectAllLabel")}
 						disabled={selectableServerIds.length === 0}
 						onCheckedChange={selection.toggleAll}
 					/>
@@ -419,20 +421,20 @@ export default function MCPServerTable({
 						onClick={selection.toggleAll}
 						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-35"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(220px, 1.35fr)",
 			sortValue: (server) => server.name,
-			sortLabel: "Name",
+			sortLabel: tc("name"),
 			cell: (server) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
 						selected={selection.isSelected(server.id)}
 						selectionMode={selection.selectionMode}
 						disabled={!isAdmin}
-						label={`Select ${server.name}`}
+						label={t("select", { name: server.name })}
 						onToggle={(shiftKey) => {
 							selection.toggle(server.id, shiftKey);
 						}}
@@ -451,7 +453,7 @@ export default function MCPServerTable({
 							{server.name}
 						</div>
 						<div className="mt-px truncate text-[12px] text-subtle dark:text-muted-foreground">
-							{server.description || "No description provided."}
+							{server.description || t("noDescription")}
 						</div>
 					</div>
 				</div>
@@ -459,23 +461,23 @@ export default function MCPServerTable({
 		},
 		{
 			key: "endpoint",
-			header: "Endpoint",
+			header: t("endpoint"),
 			width: "220px",
 			sortValue: (server) =>
 				server.managedBy === "database"
-					? (server.managedEndpoint ?? "Managed database")
+					? (server.managedEndpoint ?? t("managedDatabase"))
 					: server.url,
 			cell: (server) => (
 				<span className="block truncate font-mono text-[11px] text-subtle dark:text-muted-foreground">
 					{server.managedBy === "database"
-						? (server.managedEndpoint ?? "Managed database")
+						? (server.managedEndpoint ?? t("managedDatabase"))
 						: server.url}
 				</span>
 			),
 		},
 		{
 			key: "auth",
-			header: "Auth",
+			header: t("auth"),
 			width: "110px",
 			mobileWidth: "auto",
 			sortValue: (server) => server.authType,
@@ -486,7 +488,7 @@ export default function MCPServerTable({
 		},
 		{
 			key: "visibility",
-			header: "Visibility",
+			header: t("visibility"),
 			width: "120px",
 			sortValue: (server) => server.visibility ?? "workspace",
 			cell: (server) => (
@@ -513,7 +515,7 @@ export default function MCPServerTable({
 					{isAdmin && (
 						<>
 							<RowActionLink href={serverEditHref(server)}>
-								Edit
+								{tc("edit")}
 							</RowActionLink>
 							<DropdownMenu items={serverMenuItems(server)} />
 						</>
@@ -536,18 +538,18 @@ export default function MCPServerTable({
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="Insufficient privileges"
-				message="You are not allowed to perform this action."
+				title={t("forbiddenTitle")}
+				message={t("forbiddenMessage")}
 			/>
 			<ResourceInUseDialog
 				open={deleteGuard !== null}
 				onOpenChange={(open) => {
 					if (!open) clearDeleteGuard();
 				}}
-				resourceLabel="MCP server"
+				resourceLabel={tInUse("resource")}
 				resourceName={deleteGuard?.server.name ?? null}
 				agents={deleteGuard?.agents ?? []}
-				consequence="access to its tools"
+				consequence={tInUse("consequence")}
 				onConfirm={confirmDetachAndDelete}
 			/>
 			{actionError && (
@@ -558,14 +560,14 @@ export default function MCPServerTable({
 			<BulkConfirmDialog
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
-				title="Delete selected connections?"
-				description="The selected MCP servers and database connections will be removed permanently. Connections used by agents will first be detached from them."
+				title={t("bulkTitle")}
+				description={t("bulkDescription")}
 				items={bulkItems}
-				confirmLabel="Delete"
-				busyLabel="Deleting…"
+				confirmLabel={tc("delete")}
+				busyLabel={tc("deleting")}
 				acknowledgement={
 					bulkDetachIds.size > 0
-						? "I understand that these connections will be removed from every agent using them and deleted permanently."
+						? t("bulkAcknowledgement")
 						: undefined
 				}
 				onConfirm={async (items) => {
@@ -605,7 +607,7 @@ export default function MCPServerTable({
 							failures.push({
 								id: item.id,
 								name: item.name,
-								message: getApiErrorMessage(result.reason, "Delete failed."),
+								message: getApiErrorMessage(result.reason, t("deleteFailed")),
 							});
 						}
 					});
@@ -614,10 +616,7 @@ export default function MCPServerTable({
 							await refreshMcpServers();
 						} catch (error) {
 							setActionError(
-								getApiErrorMessage(
-									error,
-									"Connections were deleted, but the list could not be refreshed.",
-								),
+								getApiErrorMessage(error, t("refreshAfterDeleteError")),
 							);
 						}
 					}
@@ -632,7 +631,7 @@ export default function MCPServerTable({
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel="Delete"
+				actionLabel={tc("delete")}
 				onAction={() => {
 					void prepareBulkDelete();
 				}}
@@ -643,19 +642,19 @@ export default function MCPServerTable({
 					<div className="flex min-h-48 items-center justify-center rounded-[10px] border border-dashed border-border px-6 text-center text-[13px] text-subtle">
 						{search && mcpServers.length > 0 ? (
 							<span>
-								No servers match your search.{" "}
+								{t("noSearchMatch")}{" "}
 								<button
 									type="button"
 									onClick={onClearSearch}
 									className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
-									Clear search
+									{t("clearSearch")}
 								</button>
 							</span>
 						) : filtersActive && mcpServers.length > 0 ? (
-							"No MCP server matches these filters."
+							t("noFilterMatch")
 						) : (
-							"No MCP servers configured. Add one to get started."
+							t("empty")
 						)}
 					</div>
 				) : (
@@ -700,14 +699,14 @@ export default function MCPServerTable({
 										isAdmin ? LONG_PRESS_TARGET_CLASS : ""
 									}`}
 								>
-									<span className="sr-only">Open {server.name}</span>
+									<span className="sr-only">{t("open", { name: server.name })}</span>
 								</Link>
 								<div className="pointer-events-none flex min-w-0 items-center gap-3">
 									<SelectableLeading
 										selected={selection.isSelected(server.id)}
 										selectionMode={selection.selectionMode}
 										disabled={!isAdmin}
-										label={`Select ${server.name}`}
+										label={t("select", { name: server.name })}
 										onToggle={(shiftKey) => {
 											selection.toggle(server.id, shiftKey);
 										}}
@@ -738,11 +737,11 @@ export default function MCPServerTable({
 									</div>
 								</div>
 								<p className="pointer-events-none mt-3 line-clamp-2 min-h-[38px] flex-1 text-[12.5px] leading-[1.5] text-subtle dark:text-muted-foreground">
-									{server.description || "No description provided."}
+									{server.description || t("noDescription")}
 								</p>
 								<p className="pointer-events-none mt-3 truncate border-t border-hairline pt-3 font-mono text-[10.5px] text-meta dark:border-white/5 dark:text-panel-dim">
 									{server.managedBy === "database"
-										? (server.managedEndpoint ?? "Managed database")
+										? (server.managedEndpoint ?? t("managedDatabase"))
 										: server.url}
 								</p>
 								<div className="relative z-10 mt-3 flex flex-wrap items-center justify-end gap-1.5">
@@ -750,7 +749,7 @@ export default function MCPServerTable({
 									{isAdmin && (
 										<>
 											<RowActionLink href={serverEditHref(server)}>
-												Edit
+												{tc("edit")}
 											</RowActionLink>
 											<DropdownMenu items={serverMenuItems(server)} />
 										</>
@@ -787,19 +786,19 @@ export default function MCPServerTable({
 					emptyMessage={
 						search && mcpServers.length > 0 ? (
 							<span>
-								No servers match your search.{" "}
+								{t("noSearchMatch")}{" "}
 								<button
 									type="button"
 									onClick={onClearSearch}
 									className="cursor-pointer font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
-									Clear search
+									{t("clearSearch")}
 								</button>
 							</span>
 						) : filtersActive && mcpServers.length > 0 ? (
-							"No MCP server matches these filters."
+							t("noFilterMatch")
 						) : (
-							"No MCP servers configured. Add one to get started."
+							t("empty")
 						)
 					}
 				/>

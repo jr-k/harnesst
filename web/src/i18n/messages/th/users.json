@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {ผู้ดูแล} editor {ผู้แก้ไข} member {สมาชิก} other {{role}}}",
+		"owner": "เจ้าของ"
+	},
+	"roleFilters": {
+		"all": "ทั้งหมด",
+		"admin": "ผู้ดูแล",
+		"editor": "ผู้แก้ไข",
+		"member": "สมาชิก"
+	},
+	"deleteTeam": {
+		"title": "ลบ “{name}” หรือไม่",
+		"descriptionWithMembers": "{count, plural, other {สมาชิก # คนจะถูกยกเลิกการกำหนดทีม}} และลิงก์เอเจนต์ของทีมจะถูกนำออก",
+		"description": "ลิงก์เอเจนต์ของทีมจะถูกนำออก การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+		"confirm": "ลบทีม"
+	},
+	"removeUser": {
+		"title": "นำ {name} ออกหรือไม่",
+		"titleFallback": "นำผู้ใช้นี้ออกหรือไม่",
+		"description": "ผู้ใช้จะเสียสิทธิ์เข้าถึงเวิร์กสเปซนี้และทรัพยากรที่แชร์ไว้",
+		"confirm": "นำผู้ใช้ออก",
+		"ariaLabel": "นำ {name} ออก"
+	},
+	"disconnectMcp": {
+		"title": "ยกเลิกการเชื่อมต่อบัญชี MCP ของ {name} หรือไม่",
+		"titleFallback": "ยกเลิกการเชื่อมต่อบัญชี MCP ของผู้ใช้นี้หรือไม่",
+		"description": "บัญชีส่วนตัวของผู้ใช้บนเซิร์ฟเวอร์ MCP ทุกตัวในเวิร์กสเปซนี้จะถูกยกเลิกการเชื่อมต่อ และต้องเชื่อมต่อใหม่ก่อนใช้งาน ข้อมูลรับรองที่แชร์และผู้ใช้อื่นจะไม่ได้รับผลกระทบ",
+		"confirm": "ยกเลิกการเชื่อมต่อบัญชี",
+		"menuItem": "ยกเลิกการเชื่อมต่อบัญชี MCP",
+		"summaryTitle": "บัญชี MCP ของ {name}",
+		"summaryTitleFallback": "บัญชี MCP ของผู้ใช้"
+	},
+	"supervise": {
+		"title": "กำกับดูแลในฐานะ {name} หรือไม่",
+		"titleFallback": "กำกับดูแลในฐานะผู้ใช้นี้หรือไม่",
+		"description": "คุณจะดำเนินการด้วยสิทธิ์ของผู้ใช้นี้ใน {workspace} แถบสีส้มจะแสดงอยู่จนกว่าคุณจะออกจากการกำกับดูแล",
+		"confirm": "เริ่มการกำกับดูแล",
+		"inWorkspace": "กำกับดูแลใน {workspace}",
+		"asUser": "กำกับดูแลในฐานะผู้ใช้"
+	},
+	"noAccess": "ไม่มีสิทธิ์เข้าถึง",
+	"permissions": {
+		"allowCreateWorkspaces": "อนุญาตให้ {name} สร้างเวิร์กสเปซ",
+		"allowDeleteConversations": "อนุญาตให้ {name} ลบบทสนทนา",
+		"allowed": "อนุญาต"
+	},
+	"userFallback": "ผู้ใช้",
+	"userFallbackTitle": "ผู้ใช้",
+	"teams": {
+		"noTeam": "ไม่มีทีม",
+		"newTeam": "ทีมใหม่",
+		"empty": "ยังไม่มีทีม สร้างทีมเพื่อจัดกลุ่มสมาชิก",
+		"noMatch": "ไม่มีทีมที่ตรงกับการค้นหานี้",
+		"changeColorOf": "เปลี่ยนสีของ {name}",
+		"changeColor": "เปลี่ยนสี",
+		"viewMembers": "ดูสมาชิก",
+		"memberCount": "สมาชิก <mono>{count}</mono> {count, plural, other {คน}}",
+		"agents": "เอเจนต์",
+		"deleteNamed": "ลบ {name}",
+		"editNameAndColor": "แก้ไขชื่อและสี"
+	},
+	"lastPrompt": {
+		"justNow": "เมื่อสักครู่",
+		"never": "ไม่เคย",
+		"running": "พรอมต์กำลังทำงาน"
+	},
+	"actionsFor": "การดำเนินการสำหรับ {name}",
+	"unnamed": "ไม่มีชื่อ",
+	"you": "คุณ",
+	"columns": {
+		"email": "อีเมล",
+		"lastPrompt": "พรอมต์ล่าสุด",
+		"thisMonth": "เดือนนี้",
+		"workspaces": "เวิร์กสเปซ",
+		"role": "บทบาท",
+		"createWorkspaces": "สร้างเวิร์กสเปซ",
+		"deleteConversations": "ลบบทสนทนา",
+		"team": "ทีม"
+	},
+	"viewWorkspaces": "ดูเวิร์กสเปซของ {name}",
+	"page": {
+		"title": "ผู้ใช้",
+		"introOwner": "กำกับดูแลผู้ใช้ทั่วทั้งอินสแตนซ์และตรวจสอบสิทธิ์เข้าถึงเวิร์กสเปซของพวกเขา",
+		"intro": "จัดการว่าใครอยู่ในเวิร์กสเปซของคุณและทำอะไรได้บ้าง",
+		"searchTeams": "ค้นหาทีม…",
+		"searchUsers": "ค้นหาผู้ใช้…",
+		"inviteUser": "เชิญผู้ใช้"
+	},
+	"workspacesDialog": {
+		"title": "เวิร์กสเปซของ {name}",
+		"count": "{count, plural, other {# เวิร์กสเปซ}}"
+	},
+	"forbidden": {
+		"title": "สิทธิ์ไม่เพียงพอ",
+		"message": "คุณไม่ได้รับอนุญาตให้ดำเนินการนี้"
+	},
+	"tabs": {
+		"users": "ผู้ใช้",
+		"teams": "ทีม"
+	},
+	"teamFilter": {
+		"active": "ตัวกรองทีม: {name}",
+		"label": "กรองตามทีม",
+		"all": "ทุกทีม",
+		"clear": "ล้างตัวกรอง {name}",
+		"clearFallback": "ล้างตัวกรองทีม"
+	},
+	"empty": {
+		"filtered": "ไม่มีผู้ใช้ที่ตรงกับตัวกรองของคุณ",
+		"instance": "ไม่มีผู้ใช้ในอินสแตนซ์นี้",
+		"workspace": "ไม่มีสมาชิกในเวิร์กสเปซนี้"
+	},
+	"itemLabel": "{count, plural, other {ผู้ใช้}}",
+	"invites": {
+		"title": "คำเชิญที่รอดำเนินการ",
+		"invitedBy": "เชิญเมื่อ {time} โดย {name}",
+		"roleInvite": "{role, select, admin {คำเชิญผู้ดูแล} editor {คำเชิญผู้แก้ไข} member {คำเชิญสมาชิก} other {คำเชิญ {role}}}",
+		"copied": "คัดลอกแล้ว!",
+		"copyLink": "คัดลอกลิงก์",
+		"revoke": "เพิกถอน"
+	},
+	"teamDialog": {
+		"editTitle": "แก้ไขทีม",
+		"newTitle": "ทีมใหม่",
+		"description": "จัดกลุ่มสมาชิกเพื่อให้ใช้ชุดเอเจนต์ร่วมกัน",
+		"namePlaceholder": "เช่น การตลาด",
+		"color": "สี",
+		"colorOption": "สี {color}",
+		"customColor": "สีกำหนดเอง",
+		"customTeamColor": "สีทีมกำหนดเอง",
+		"hexColor": "สี Hex",
+		"create": "สร้างทีม"
+	},
+	"inviteDialog": {
+		"title": "เชิญสมาชิก",
+		"description": "เชิญบุคคลเข้าสู่เวิร์กสเปซ และกำหนดทีมได้ตามต้องการ",
+		"shareLink": "แชร์ลิงก์นี้กับ <strong>{email}</strong> เพื่อเชิญเข้าสู่เวิร์กสเปซ",
+		"inviteLink": "ลิงก์คำเชิญ",
+		"copied": "คัดลอกแล้ว!",
+		"email": "อีเมล",
+		"emailPlaceholder": "colleague@example.com",
+		"workspace": "เวิร์กสเปซ",
+		"role": "บทบาท",
+		"team": "ทีม <optional>(ไม่บังคับ)</optional>",
+		"noTeam": "ไม่มีทีม",
+		"create": "สร้างคำเชิญ"
+	},
+	"teamAgents": {
+		"title": "เอเจนต์ของ {team}",
+		"titleFallback": "เอเจนต์ของทีมนี้",
+		"description": "สมาชิกของทีมนี้สามารถใช้เอเจนต์ที่คุณเลือกได้",
+		"toastAddedAndRemoved": "{team}: เพิ่ม{added, plural, other {เอเจนต์ # ตัว}} นำออก {removed} ตัว",
+		"toastAdded": "เพิ่ม{count, plural, other {เอเจนต์ # ตัว}}ไปยัง {team} แล้ว",
+		"toastRemoved": "นำ{count, plural, other {เอเจนต์ # ตัว}}ออกจาก {team} แล้ว",
+		"narrowed": "{count, plural, other {ขณะนี้ {names} มองเห็นได้ทั้งเวิร์กสเปซ เมื่อเพิ่มแล้ว จะมีเพียงสมาชิกของ {team} เท่านั้นที่มองเห็น}}",
+		"orphaned": "{count, plural, other {{names} ไม่มีทีมอื่น ต่อไปใครควรมองเห็น}}",
+		"fallbacks": {
+			"personal": "ส่วนตัว",
+			"personalHint": "เฉพาะเจ้าของ",
+			"workspace": "เวิร์กสเปซ",
+			"workspaceHint": "สมาชิกทุกคน"
+		}
+	}
+}

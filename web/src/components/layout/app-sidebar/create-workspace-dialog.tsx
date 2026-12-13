@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Loader2, SmilePlus, X } from "lucide-react";
 
 import {
@@ -29,6 +30,9 @@ export function CreateWorkspaceDialog({
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
+	const t = useTranslations("layout.workspaceForm");
+	const tAccount = useTranslations("layout.account");
+	const tc = useTranslations("common");
 	const createWorkspace = useWorkspacesStore((state) => state.createWorkspace);
 	const updateWorkspace = useWorkspacesStore((state) => state.updateWorkspace);
 	const setWorkspaceImageRevision = useWorkspacesStore(
@@ -61,7 +65,7 @@ export function CreateWorkspaceDialog({
 		event.preventDefault();
 		const trimmed = name.trim();
 		if (!trimmed) {
-			setError("Enter a workspace name.");
+			setError(t("nameRequired"));
 			return;
 		}
 		setSubmitting(true);
@@ -89,7 +93,7 @@ export function CreateWorkspaceDialog({
 			}
 			window.location.assign(destination);
 		} catch (cause) {
-			setError(getApiErrorMessage(cause, "Could not create the workspace."));
+			setError(getApiErrorMessage(cause, t("createError")));
 			setSubmitting(false);
 		}
 	};
@@ -107,10 +111,8 @@ export function CreateWorkspaceDialog({
 			>
 				<form onSubmit={(event) => { void submit(event); }} className="contents">
 					<DialogHeader>
-						<DialogTitle>Create workspace</DialogTitle>
-						<DialogDescription>
-							Create a separate space for agents, people, and integrations.
-						</DialogDescription>
+						<DialogTitle>{t("createTitle")}</DialogTitle>
+						<DialogDescription>{t("createDescription")}</DialogDescription>
 					</DialogHeader>
 					<div className="flex items-center gap-4">
 						<div className="size-16 overflow-hidden rounded-[14px]">
@@ -127,16 +129,16 @@ export function CreateWorkspaceDialog({
 						</div>
 						<div className="min-w-0">
 							<p className="truncate text-[14px] font-semibold text-foreground">
-								{name.trim() || "Workspace"}
+								{name.trim() || tAccount("workspace")}
 							</p>
 							<p className="mt-1 text-[12px] text-meta dark:text-panel-dim">
-								Preview
+								{t("preview")}
 							</p>
 						</div>
 					</div>
 					<div className="space-y-2">
 						<label htmlFor="workspace-name" className="text-[12px] font-semibold text-label dark:text-panel-dim">
-							Name
+							{tc("name")}
 						</label>
 						<input
 							id="workspace-name"
@@ -150,19 +152,19 @@ export function CreateWorkspaceDialog({
 					</div>
 					<div className="space-y-2">
 						<span className="text-[12px] font-semibold text-label dark:text-panel-dim">
-							Emoji and color
+							{t("emojiAndColor")}
 						</span>
 						<div className="flex items-center gap-2">
 							<EmojiPickerPopover
 								open={pickerOpen}
 								onOpenChange={setPickerOpen}
 								onSelect={setEmoji}
-								label="Choose workspace emoji"
+								label={t("chooseEmoji")}
 							>
 								<button
 									type="button"
 									disabled={submitting}
-									aria-label="Choose workspace emoji"
+									aria-label={t("chooseEmoji")}
 									onKeyDown={(event) => {
 										if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
 										event.preventDefault();
@@ -177,15 +179,15 @@ export function CreateWorkspaceDialog({
 								<button
 									type="button"
 									disabled={submitting}
-									aria-label="Clear workspace emoji"
-									title="Clear emoji"
+									aria-label={t("clearEmojiAria")}
+									title={t("clearEmoji")}
 									onClick={() => { setEmoji(null); }}
 									className="flex size-8 cursor-pointer items-center justify-center rounded-[7px] text-meta outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-50"
 								>
 									<X className="size-3.5" />
 								</button>
 							)}
-							<div className="ml-1 flex flex-wrap gap-2" aria-label="Workspace color">
+							<div className="ml-1 flex flex-wrap gap-2" aria-label={t("color")}>
 								{AGENT_COLORS.map((candidate) => (
 									<button
 										key={candidate}
@@ -193,8 +195,8 @@ export function CreateWorkspaceDialog({
 										disabled={submitting}
 										aria-label={
 											color === candidate
-												? `Clear color ${candidate}`
-												: `Use color ${candidate}`
+												? t("clearColor", { color: candidate })
+												: t("useColor", { color: candidate })
 										}
 										aria-pressed={color === candidate}
 										style={{ backgroundColor: candidate }}
@@ -210,7 +212,7 @@ export function CreateWorkspaceDialog({
 									/>
 								))}
 								<label
-									title="Custom color"
+									title={t("customColor")}
 									className={cn(
 										"relative size-7 cursor-pointer overflow-hidden rounded-full bg-[conic-gradient(#e84393,#e17055,#fdcb6e,#00b894,#0984e3,#6c5ce7,#e84393)] outline-none transition-transform hover:scale-110",
 										color !== null &&
@@ -224,7 +226,7 @@ export function CreateWorkspaceDialog({
 										type="color"
 										value={color ?? AGENT_COLORS[0]}
 										disabled={submitting}
-										aria-label="Custom workspace color"
+										aria-label={t("customColorAria")}
 										onChange={(event) => {
 											setColor(event.target.value.toUpperCase());
 										}}
@@ -239,16 +241,16 @@ export function CreateWorkspaceDialog({
 						disabled={submitting}
 						onFileChange={setImageFile}
 						onRemove={() => { setImageFile(null); }}
-						label="Workspace image"
+						label={t("image")}
 					/>
 					{error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 					<DialogFooter>
 						<DialogButton variant="outline" disabled={submitting} onClick={() => { setOpen(false); }}>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton type="submit" disabled={submitting || !name.trim()}>
 							{submitting && <Loader2 className="size-3.5 animate-spin" />}
-							Create
+							{tc("create")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

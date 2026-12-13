@@ -8,11 +8,13 @@ import {
 	RefreshCw,
 	Wrench,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { Switch } from "@/components/ui/switch";
 import { humanizeToolName } from "@/components/ai-elements/chain-of-thought";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import type {
 	MCPServerTool,
 	MCPToolLoadError,
@@ -43,6 +45,7 @@ export function MCPServerToolsPanel({
 	disabled = false,
 	readOnly = false,
 }: MCPServerToolsPanelProps) {
+	const t = useTranslations("mcpServers.toolsPanel");
 	const { startAuthorization } = useMcpOAuth();
 	const [tools, setTools] = useState<MCPServerTool[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
@@ -85,15 +88,13 @@ export function MCPServerToolsPanel({
 			setAuthSignInUrl(null);
 			setTools(result.tools);
 		} catch (loadError: unknown) {
+			const tp = getTranslator("mcpServers.toolsPanel");
 			setError({
 				status: "error",
 				code: "request_failed",
-				title: "Tools could not be loaded",
-				detail: getApiErrorMessage(
-					loadError,
-					"Harnesst could not reach the MCP server.",
-				),
-				action: "Check your connection and try again.",
+				title: tp("loadErrorTitle"),
+				detail: getApiErrorMessage(loadError, tp("loadErrorDetail")),
+				action: tp("loadErrorAction"),
 				retryable: true,
 			});
 		} finally {
@@ -123,17 +124,17 @@ export function MCPServerToolsPanel({
 				<div>
 					<div className="flex items-center gap-2">
 						<Wrench className="size-3.5 text-brand dark:text-panel-terminal" />
-						<h2 className="text-[13px] font-semibold text-foreground">Tools</h2>
+						<h2 className="text-[13px] font-semibold text-foreground">
+							{t("title")}
+						</h2>
 					</div>
 					<p className="mt-1.5 max-w-md text-[12.5px] leading-[1.5] text-meta dark:text-panel-dim">
-						{readOnly
-							? "Availability across every agent using this server."
-							: "Disabled tools are unavailable to every agent using this server."}
+						{readOnly ? t("descriptionReadOnly") : t("description")}
 					</p>
 				</div>
 				{tools.length > 0 && (
-					<span className="shrink-0 rounded-[4px] bg-hover px-2.5 py-1 text-[10.5px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
-						{enabledCount}/{tools.length} enabled
+					<span className="shrink-0 whitespace-nowrap rounded-[4px] bg-hover px-2.5 py-1 text-[10.5px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
+						{t("enabledCount", { enabled: enabledCount, total: tools.length })}
 					</span>
 				)}
 			</div>
@@ -174,18 +175,18 @@ export function MCPServerToolsPanel({
 							className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-brand hover:opacity-80 dark:text-panel-terminal"
 						>
 							<RefreshCw className="size-3" />
-							{error.retryable ? "Try again" : "Check again"}
+							{error.retryable ? t("tryAgain") : t("checkAgain")}
 						</button>
 					</div>
 				) : needsCredentials ? (
 					<div className="rounded-[12px] border border-dashed border-input p-6 text-center">
 						<p className="text-[13px] font-semibold text-foreground">
-							Connect to list tools
+							{t("connectTitle")}
 						</p>
 						<p className="mt-1.5 text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
 							{credentialsServer?.authType === "api_key"
-								? "This server uses a personal API key. Enter yours to list the tools."
-								: "This server uses personal HTTP headers. Enter your values to list the tools."}
+								? t("apiKeyDescription")
+								: t("headersDescription")}
 						</p>
 						{credentialsServer && (
 							<button
@@ -196,17 +197,17 @@ export function MCPServerToolsPanel({
 								className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
 								<KeyRound className="size-3" />
-								Enter credentials
+								{t("enterCredentials")}
 							</button>
 						)}
 					</div>
 				) : authUrl ? (
 					<div className="rounded-[12px] border border-dashed border-input p-6 text-center">
 						<p className="text-[13px] font-semibold text-foreground">
-							Connect to list tools
+							{t("connectTitle")}
 						</p>
 						<p className="mt-1.5 text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-							Authorize your account, then refresh the list.
+							{t("authorizeDescription")}
 						</p>
 						<div className="mt-4 flex flex-wrap justify-center gap-2">
 							<button
@@ -222,9 +223,9 @@ export function MCPServerToolsPanel({
 										},
 									});
 								}}
-								className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] bg-foreground px-3 py-2 text-[12px] font-semibold text-background hover:opacity-90"
+								className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-foreground px-3 py-2 text-[12px] font-semibold text-background hover:opacity-90"
 							>
-								Authorize
+								{t("authorize")}
 								<ExternalLink className="size-3" />
 							</button>
 							<button
@@ -232,15 +233,15 @@ export function MCPServerToolsPanel({
 								onClick={() => {
 									void loadTools();
 								}}
-								className="cursor-pointer rounded-[7px] border border-input px-3 py-2 text-[12px] font-semibold text-foreground hover:bg-hover dark:hover:bg-white/5"
+								className="cursor-pointer whitespace-nowrap rounded-[7px] border border-input px-3 py-2 text-[12px] font-semibold text-foreground hover:bg-hover dark:hover:bg-white/5"
 							>
-								Refresh tools
+								{t("refresh")}
 							</button>
 						</div>
 					</div>
 				) : tools.length === 0 ? (
 					<div className="rounded-[10px] border border-dashed border-input px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-						This server exposes no tools.
+						{t("empty")}
 					</div>
 				) : (
 					<div className="overflow-hidden rounded-[10px] border border-border bg-card">
@@ -288,7 +289,7 @@ export function MCPServerToolsPanel({
 													enabled ? "bg-success" : "bg-meta"
 												}`}
 											/>
-											{enabled ? "Active" : "Inactive"}
+											{enabled ? t("active") : t("inactive")}
 										</span>
 									) : (
 										<Switch
@@ -297,7 +298,11 @@ export function MCPServerToolsPanel({
 											onCheckedChange={(checked) => {
 												setToolEnabled(tool.name, checked);
 											}}
-											aria-label={`${enabled ? "Disable" : "Enable"} ${tool.name}`}
+											aria-label={
+												enabled
+													? t("disableTool", { name: tool.name })
+													: t("enableTool", { name: tool.name })
+											}
 											className="data-[state=checked]:bg-foreground"
 										/>
 									)}

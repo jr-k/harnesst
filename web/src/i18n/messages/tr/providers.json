@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "Çalışma alanı yükleniyor",
+		"loading": "Çalışma alanı yükleniyor…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "Yetkilendirme URL’si geçersiz.",
+		"missingSignIn": "Bu sunucuda manuel OAuth için gereken ayrı oturum açma sayfası yok.",
+		"allowPopups": "Bu site için açılır pencerelere izin verin ve tekrar deneyin.",
+		"clipboardEmpty": "Pano boş.",
+		"clipboardFailed": "Pano okunamadı. Bunun yerine adresin tamamını alana yapıştırın.",
+		"pasteAddress": "Tarayıcınızdaki adresin tamamını yapıştırın.",
+		"finishFailed": "Bağlantı tamamlanamadı. Yetkilendirmeyi yeniden başlatıp tekrar deneyin.",
+		"connected": "{name} bağlandı.",
+		"refreshFailed": "Bağlandı, ancak bu sayfa otomatik olarak yenilenemedi.",
+		"title": "{name} sunucusuna bağlan",
+		"titleFallback": "MCP sunucusuna bağlan",
+		"description": "Önce oturum açın, ardından yetkilendirmeyi başlatın ve yönlendirme adresini buraya getirin.",
+		"stepsLabel": "OAuth bağlantı adımları",
+		"stepsTitle": "Bağlantı adımları",
+		"steps": {
+			"signIn": "Hizmette oturum açın",
+			"redirect": "Yönlendirme adresini alın",
+			"callback": "Geri çağırma adresini yapıştırın"
+		},
+		"signIn": {
+			"title": "{name} hizmetinde oturum açın",
+			"titleFallback": "Hizmette oturum açın",
+			"body": "Hizmeti açın ve önce oturum açma işlemini tamamlayın. Bu adım OAuth’u başlatmaz ve sizi 127.0.0.1 adresine yönlendirmez.",
+			"open": "{name} hizmetini aç",
+			"openFallback": "Hizmeti aç"
+		},
+		"redirect": {
+			"title": "Yönlendirme adresini alın",
+			"body": "Şimdi yetkilendirmeyi başlatın. Hizmet yeniden açılır ve onaydan sonra tarayıcıyı 127.0.0.1 adresine yönlendirir.",
+			"note": "Tarayıcı bağlanamadığını bildirebilir. Bu beklenen bir durumdur. Adresin tamamını kopyalayabilmek için o sayfayı açık tutun.",
+			"button": "Yönlendirme adresini al"
+		},
+		"callback": {
+			"title": "Geri çağırma adresini yapıştırın",
+			"body": "Tarayıcının adres çubuğundaki 127.0.0.1 adresinin tamamını kopyalayın, ardından aşağıya yapıştırın.",
+			"paste": "Adresi panodan yapıştır",
+			"label": "Geri çağırma adresi",
+			"sensitive": "Geri çağırma adresi hassas ve geçicidir. Kimseyle paylaşmayın."
+		}
+	},
+	"onboarding": {
+		"title": "Deneyiminizi ayarlayın",
+		"description": "{appName} uygulamasını istediğiniz gibi kullanmak için {steps, select, two {iki} other {üç}} hızlı seçim.",
+		"stepsLabel": "Tercih kurulum adımları",
+		"skip": "Şimdilik atla",
+		"finish": "Bitir",
+		"saveFailed": "Kurulum ilerlemeniz kaydedilemedi. Lütfen tekrar deneyin.",
+		"webPush": {
+			"loading": "Bildirim durumu kontrol ediliyor…",
+			"unsupported": "Bu tarayıcı Web Push bildirimlerini desteklemiyor.",
+			"notConfigured": "Bu kurulumda tarayıcı bildirimleri yapılandırılmamış.",
+			"denied": "İzin engellendi. Önce tarayıcı ayarlarınızdan bildirimlere izin verin.",
+			"disabled": "Bir ajan işini bitirdiğinde, arka planda bile olsa sistem bildirimi alın.",
+			"enabled": "Bu tarayıcıda sistem bildirimleri etkin.",
+			"error": "Bildirim durumu kontrol edilemedi."
+		},
+		"notifications": {
+			"title": "Tarayıcı bildirimleri",
+			"description": "Başka bir sekmede veya uygulamada çalışırken bile bir yanıt hazır olduğunda {appName} size haber versin.",
+			"settingTitle": "Bir ajan işini bitirdiğinde bana bildir",
+			"settingDescription": "Bu izin bu tarayıcıya aittir ve daha sonra değiştirilebilir."
+		},
+		"sound": {
+			"title": "Yanıt sesi",
+			"description": "Geçerli yanıtın bittiğini belirten sakin bir işaret olarak kısa bir ses kullanın.",
+			"settingTitle": "Bir yanıt hazır olduğunda ses çal",
+			"settingDescription": "Uzun süren bir yanıt arka planda açıkken kullanışlıdır."
+		},
+		"links": {
+			"title": "Harici bağlantılar",
+			"description": "Asistanın verdiği bağlantıların uygulamadan çıkmadan önce bir güvenlik onayı isteyip istemeyeceğini seçin.",
+			"settingTitle": "Harici bağlantıları açmadan önce onay iste",
+			"settingDescription": "Ctrl/Cmd+tıklama ile bir bağlantıyı yine doğrudan yeni bir sekmede açabilirsiniz."
+		}
+	}
+}

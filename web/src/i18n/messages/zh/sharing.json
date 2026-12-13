@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "无法保存项目可见性。",
+		"saving": "正在保存项目可见性"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "智能体",
+			"project": "项目",
+			"trigger": "触发器",
+			"mcpServer": "MCP 服务器",
+			"skill": "技能"
+		},
+		"roles": {
+			"target": "请求的",
+			"required": "必需",
+			"suggested": "建议"
+		},
+		"cannotManage": "你无法自行更改此项。",
+		"applyFailed": "无法应用访问权限更改。",
+		"title": "查看访问权限更改",
+		"description": "更改 <strong>{name}</strong> 的访问权限会影响与其关联的资源。",
+		"descriptionWithSummary": "更改 <strong>{name}</strong> 的访问权限会影响与其关联的资源：{summary}。",
+		"descriptionFallback": "此更改会影响关联的资源。",
+		"summaryBoth": "{required, plural, other {# 项必需更改}}和{suggested, plural, other {# 项建议}}",
+		"summaryRequired": "{required, plural, other {# 项必需更改}}",
+		"summarySuggested": "{suggested, plural, other {# 项建议}}",
+		"blocked": "此更改暂时无法应用。",
+		"optionalHint": "建议是可选的：你可以只更改 {name}，其余的稍后再共享。",
+		"optionalHintFallback": "建议是可选的：你可以只更改请求的资源，其余的稍后再共享。",
+		"onlyThis": "{kind, select, agent {仅此智能体} project {仅此项目} trigger {仅此触发器} mcpServer {仅此 MCP 服务器} other {仅此技能}}",
+		"skipSuggestions": "跳过建议",
+		"applying": "正在应用…",
+		"apply": "应用 {count, plural, other {# 项更改}}"
+	}
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useScopeChangePlanner } from "@/components/sharing/scope-plan-dialog";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
@@ -32,6 +33,7 @@ export function ProjectVisibilityEditor({
 }: {
 	project: Pick<Project, "id" | "visibility" | "teamIds">;
 }) {
+	const t = useTranslations("sharing.projectVisibility");
 	const updateProject = useProjectsStore((state) => state.updateProject);
 	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 	const refreshProjectDetail = useProjectsStore(
@@ -86,9 +88,7 @@ export function ProjectVisibilityEditor({
 			committedRef.current = next;
 		} catch (error) {
 			resetToCommitted();
-			toast.error(
-				getApiErrorMessage(error, "The project visibility could not be saved."),
-			);
+			toast.error(getApiErrorMessage(error, t("saveFailed")));
 		} finally {
 			setSaving(false);
 		}
@@ -114,7 +114,7 @@ export function ProjectVisibilityEditor({
 			/>
 			{saving && (
 				<Loader2
-					aria-label="Saving project visibility"
+					aria-label={t("saving")}
 					className="size-3.5 animate-spin text-meta"
 				/>
 			)}

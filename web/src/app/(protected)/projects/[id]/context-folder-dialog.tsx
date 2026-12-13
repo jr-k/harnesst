@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -38,6 +39,8 @@ export function ContextFolderDialog({
 	onClose: () => void;
 	onSaved: (path: string) => void;
 }) {
+	const t = useTranslations("projects.folderDialog");
+	const tc = useTranslations("common");
 	const createFolder = useProjectsStore((store) => store.createContextFolder);
 	const moveFolder = useProjectsStore((store) => store.moveContextFolder);
 	const [path, setPath] = useState("");
@@ -63,7 +66,7 @@ export function ContextFolderDialog({
 			onSaved(next);
 			onClose();
 		} catch (error) {
-			toast.error(getApiErrorMessage(error, "The folder could not be saved."));
+			toast.error(getApiErrorMessage(error, t("saveFailed")));
 		} finally {
 			setSaving(false);
 		}
@@ -79,17 +82,17 @@ export function ContextFolderDialog({
 			<DialogContent>
 				<DialogHeader>
 					<DialogTitle>
-						{state?.mode === "move" ? "Rename or move folder" : "New context folder"}
+						{state?.mode === "move" ? t("moveTitle") : t("createTitle")}
 					</DialogTitle>
 					<DialogDescription>
 						{state?.mode === "move"
-							? "Its files and subfolders follow it. Use / to move it into another folder."
-							: "Use / to nest folders, for example specs/backend."}
+							? t("moveDescription")
+							: t("createDescription")}
 					</DialogDescription>
 				</DialogHeader>
 				<label className="block">
 					<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
-						Folder path
+						{t("pathLabel")}
 					</span>
 					<input
 						autoFocus
@@ -110,7 +113,7 @@ export function ContextFolderDialog({
 				</label>
 				<DialogFooter>
 					<DialogButton variant="outline" onClick={onClose}>
-						Cancel
+						{tc("cancel")}
 					</DialogButton>
 					<DialogButton
 						disabled={!next || unchanged || saving}
@@ -119,10 +122,10 @@ export function ContextFolderDialog({
 						}}
 					>
 						{saving
-							? "Saving…"
+							? tc("saving")
 							: state?.mode === "move"
-								? "Move folder"
-								: "Create folder"}
+								? t("moveSubmit")
+								: t("createSubmit")}
 					</DialogButton>
 				</DialogFooter>
 			</DialogContent>

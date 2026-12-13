@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { RefreshCw, Unplug } from "lucide-react";
 import {
 	BulkConfirmDialog,
@@ -35,35 +36,37 @@ interface SkillSourceTableProps {
 	onError: (message: string | null) => void;
 }
 
-const STATUS_COPY = new Map<
-	SkillSyncStatus,
-	{ label: string; className: string; note?: string }
->(Object.entries({
-	new: {
-		label: "New",
-		className: "bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
-		note: "added to the library",
-	},
-	updated: {
-		label: "Updated",
-		className: "bg-warning-bg text-warning",
-		note: "will update the library",
-	},
-	unchanged: { label: "Unchanged", className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body" },
-	gone: {
-		label: "Gone",
-		className: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15",
-		note: "keeps working, pinned",
-	},
-	skipped: {
-		label: "Skipped",
-		className: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body",
+type SourcesT = ReturnType<typeof useTranslations<"skills.sources">>;
+
+const STATUS_CLASS = new Map<SkillSyncStatus, string>(Object.entries({
+	new: "bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300",
+	updated: "bg-warning-bg text-warning",
+	unchanged: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body",
+	gone: "bg-[#FBEFED] text-[#B04A3A] dark:bg-[#B04A3A]/15",
+	skipped: "bg-neutral-bg text-subtle dark:bg-white/10 dark:text-panel-body",
+}) as [SkillSyncStatus, string][]);
+
+function statusLabel(t: SourcesT, status: SkillSyncStatus): string {
+	return t(`syncStatus.${status}`);
+}
+
+function statusNote(t: SourcesT, status: SkillSyncStatus): string {
+	switch (status) {
+		case "new":
+			return t("syncNote.new");
+		case "updated":
+			return t("syncNote.updated");
+		case "gone":
+			return t("syncNote.gone");
 		// Overridden by the entry's own issue, which is the actual reason —
 		// an invalid SKILL.md and a name already taken in the library are not
 		// the same problem and do not have the same fix.
-		note: "not imported",
-	},
-}) as [SkillSyncStatus, { label: string; className: string; note?: string }][]);
+		case "skipped":
+			return t("syncNote.skipped");
+		case "unchanged":
+			return "";
+	}
+}
 
 /** Why a skill was skipped: the first blocking error, else the first issue. */
 function skipReason(issues: SkillIssue[]): string | undefined {
@@ -78,37 +81,41 @@ function skipReason(issues: SkillIssue[]): string | undefined {
  * turn, while a `gone` one keeps working, pinned.
  */
 function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
+	const t = useTranslations("skills.sources");
 	const order: SkillSyncStatus[] = ["new", "updated", "gone", "skipped", "unchanged"];
 	const shown = [...plan.entries].sort(
 		(a, b) => order.indexOf(a.status) - order.indexOf(b.status),
 	);
 	const changing = plan.entries.filter((e) => e.status !== "unchanged").length;
+	const revisionTags = {
+		from: (chunks: React.ReactNode) => (
+			<span className="font-mono text-[12.5px]">{chunks}</span>
+		),
+		to: (chunks: React.ReactNode) => (
+			<span className="font-mono text-[12.5px] font-semibold text-foreground">{chunks}</span>
+		),
+	};
 	return (
 		<span className="block">
 			<span className="block">
-				{plan.currentRevision ? (
-					<>
-						<span className="font-mono text-[12.5px]">{shortRevision(plan.currentRevision)}</span> →{" "}
-						<span className="font-mono text-[12.5px] font-semibold text-foreground">
-							{shortRevision(plan.revision)}
-						</span>
-						. {changing === 0 ? "Nothing has changed." : `${changing} skill${changing === 1 ? "" : "s"} affected.`}
-					</>
-				) : (
-					<>
-						First sync, at{" "}
-						<span className="font-mono text-[12.5px] font-semibold text-foreground">
-							{shortRevision(plan.revision)}
-						</span>
-						.
-					</>
-				)}
+				{plan.currentRevision
+					? t.rich("plan.changed", {
+							...revisionTags,
+							fromRevision: shortRevision(plan.currentRevision),
+							toRevision: shortRevision(plan.revision),
+							count: changing,
+						})
+					: t.rich("plan.firstSync", {
+							...revisionTags,
+							toRevision: shortRevision(plan.revision),
+						})}
 			</span>
 			{shown.length > 0 && (
 				<span className="mt-3 block max-h-[280px] overflow-y-auto overflow-x-hidden rounded-[8px] border border-border [scrollbar-width:thin]">
 					{shown.map((entry) => {
-						const copy = STATUS_COPY.get(entry.status);
-						if (!copy) return null;
+						const className = STATUS_CLASS.get(entry.status);
+						if (className === undefined) return null;
+						const note = statusNote(t, entry.status);
 						return (
 							<span
 								key={`${entry.status}-${entry.name}-${entry.path}`}
@@ -131,17 +138,17 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
 										// in file order, so the error is looked for first — the
 										// name-taken skip is a lone warning and still shows.
 										entry.status === "skipped"
-											? (skipReason(entry.issues) ?? copy.note ?? "")
-											: (copy.note ?? "")
+											? (skipReason(entry.issues) ?? note)
+											: note
 									}
 								</span>
 								<span
 									className={cn(
 										"shrink-0 rounded-[4px] px-1.5 py-px text-[9px] font-semibold ",
-										copy.className,
+										className,
 									)}
 								>
-									{copy.label}
+									{statusLabel(t, entry.status)}
 								</span>
 							</span>
 						);
@@ -149,8 +156,7 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
 				</span>
 			)}
 			<span className="mt-2.5 block text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-				Agents pick up new and updated skills on their next run; a skill gone
-				upstream keeps working at its pinned version.
+				{t("plan.footer")}
 			</span>
 		</span>
 	);
@@ -168,7 +174,8 @@ function SyncPlanSummary({ plan }: { plan: SkillSyncPlan }) {
  * counted and listed. The title names every entry by skill *and* path.
  */
 function LastSyncOutcome({ report }: { report: SkillSourceReportEntry[] }) {
-	const counted: SkillSyncStatus[] = ["new", "updated", "gone", "skipped"];
+	const t = useTranslations("skills.sources");
+	const counted = ["new", "updated", "gone", "skipped"] as const;
 	const parts = counted
 		.map((status) => ({ status, n: report.filter((e) => e.status === status).length }))
 		.filter((part) => part.n > 0);
@@ -184,8 +191,8 @@ function LastSyncOutcome({ report }: { report: SkillSourceReportEntry[] }) {
 		: "text-meta dark:text-panel-dim";
 	const warnings = noted.filter((e) => e.status === "unchanged").length;
 	const summary = [
-		...parts.map((p) => `${p.n} ${STATUS_COPY.get(p.status)?.label.toLowerCase()}`),
-		...(warnings > 0 ? [`${warnings} warned`] : []),
+		...parts.map((p) => t(`outcome.${p.status}`, { count: p.n })),
+		...(warnings > 0 ? [t("outcome.warned", { count: warnings })] : []),
 	].join(", ");
 	return (
 		<span
@@ -196,7 +203,11 @@ function LastSyncOutcome({ report }: { report: SkillSourceReportEntry[] }) {
 			title={noted
 				.map((e) =>
 					[
-						`${e.name} (${e.path}): ${e.status}`,
+						t("outcome.line", {
+							name: e.name,
+							path: e.path,
+							status: statusLabel(t, e.status),
+						}),
 						...e.issues.map((i) => `  ${i.code} ${i.message}`),
 					].join("\n"),
 				)
@@ -219,6 +230,7 @@ function LastSyncOutcome({ report }: { report: SkillSourceReportEntry[] }) {
  * so there is no reason to write before showing it.
  */
 function SyncButton({ source, onError }: { source: SkillSource; onError: (m: string | null) => void }) {
+	const t = useTranslations("skills.sources");
 	const planSync = useSkillsStore((state) => state.planSync);
 	const syncSource = useSkillsStore((state) => state.syncSource);
 	const [busy, setBusy] = useState(false);
@@ -230,7 +242,7 @@ function SyncButton({ source, onError }: { source: SkillSource; onError: (m: str
 		planSync(source.id)
 			.then(setPlan)
 			.catch((err: unknown) => {
-				onError(getApiErrorMessage(err, "Could not read the repository."));
+				onError(getApiErrorMessage(err, t("sync.readError")));
 			})
 			.finally(() => {
 				setBusy(false);
@@ -245,14 +257,14 @@ function SyncButton({ source, onError }: { source: SkillSource; onError: (m: str
 					onOpenChange={(next) => {
 						if (!next) setPlan(null);
 					}}
-					title="Sync this repository?"
+					title={t("sync.title")}
 					description={<SyncPlanSummary plan={plan} />}
-					confirmLabel="Sync"
+					confirmLabel={t("sync.action")}
 					onConfirm={async () => {
 						try {
 							await syncSource(source.id);
 						} catch (err) {
-							onError(getApiErrorMessage(err, "Sync failed."));
+							onError(getApiErrorMessage(err, t("sync.error")));
 						}
 					}}
 				/>
@@ -260,12 +272,12 @@ function SyncButton({ source, onError }: { source: SkillSource; onError: (m: str
 			<button
 				type="button"
 				disabled={busy}
-				title="Read the repository again and see what would change"
+				title={t("sync.buttonTitle")}
 				onClick={open}
-				className="flex cursor-pointer items-center gap-1.5 rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold text-foreground transition-colors hover:bg-sidebar disabled:cursor-default dark:border-white/10 dark:text-foreground dark:hover:bg-white/5"
+				className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-border px-[11px] py-[5px] text-[12px] font-semibold text-foreground transition-colors hover:bg-sidebar disabled:cursor-default dark:border-white/10 dark:text-foreground dark:hover:bg-white/5"
 			>
 				<RefreshCw className={busy ? "size-3 animate-spin" : "size-3"} />
-				{busy ? "Reading…" : "Sync"}
+				{busy ? t("sync.reading") : t("sync.action")}
 			</button>
 		</>
 	);
@@ -277,6 +289,8 @@ function SyncButton({ source, onError }: { source: SkillSource; onError: (m: str
  * skills it contributes, when it last ran. Sync and Disconnect are admin-only.
  */
 export default function SkillSourceTable({ sources, isLoading, canManage, onError }: SkillSourceTableProps) {
+	const t = useTranslations("skills.sources");
+	const tc = useTranslations("common");
 	const deleteSource = useSkillsStore((state) => state.deleteSource);
 	const deleteSources = useSkillsStore((state) => state.deleteSources);
 	const [toDisconnect, setToDisconnect] = useState<SkillSource | null>(null);
@@ -304,7 +318,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 				<span className="flex items-center gap-3">
 					<Checkbox
 						checked={false}
-						aria-label="Select all repositories"
+						aria-label={t("selectAllAria")}
 						disabled={!canManage}
 						onCheckedChange={selection.toggleAll}
 					/>
@@ -314,20 +328,20 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 						onClick={selection.toggleAll}
 						className="cursor-pointer text-[12px]! font-semibold text-foreground hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
 					>
-						Select all
+						{t("selectAll")}
 					</button>
 				</span>
 			),
 			width: "minmax(240px, 1.5fr)",
 			sortValue: (source) => source.name,
-			sortLabel: "Name",
+			sortLabel: tc("name"),
 			cell: (source) => (
 				<div className="flex min-w-0 items-center gap-3">
 					<SelectableLeading
 						selected={selection.isSelected(source.id)}
 						selectionMode={selection.selectionMode}
 						disabled={!canManage}
-						label={`Select ${source.name}`}
+						label={t("selectOne", { name: source.name })}
 						onToggle={(shiftKey) => {
 							selection.toggle(source.id, shiftKey);
 						}}
@@ -347,7 +361,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 		},
 		{
 			key: "ref",
-			header: "Ref",
+			header: t("columns.ref"),
 			width: "150px",
 			sortValue: (source) => source.ref,
 			cell: (source) => (
@@ -361,7 +375,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 		},
 		{
 			key: "status",
-			header: "Status",
+			header: t("columns.status"),
 			width: "150px",
 			mobileWidth: "auto",
 			sortValue: (source) => source.lastStatus,
@@ -374,7 +388,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 		},
 		{
 			key: "skills",
-			header: "Skills",
+			header: t("columns.skills"),
 			width: "80px",
 			sortValue: (source) => source.skillCount,
 			cell: (source) => (
@@ -383,7 +397,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 		},
 		{
 			key: "synced",
-			header: "Last sync",
+			header: t("columns.lastSync"),
 			width: "110px",
 			sortValue: (source) =>
 				source.lastSyncedAt ? new Date(source.lastSyncedAt) : null,
@@ -392,7 +406,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 					{source.lastSyncedAt ? (
 						<span className="font-mono">{relativeTime(source.lastSyncedAt)}</span>
 					) : (
-						"Not available"
+						t("notAvailable")
 					)}
 				</span>
 			),
@@ -414,7 +428,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 						<DropdownMenu
 							items={[
 								{
-									label: "Disconnect",
+									label: t("disconnect.action"),
 									icon: <Unplug />,
 									destructive: true,
 									onClick: () => {
@@ -435,36 +449,34 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 				onOpenChange={(open) => {
 					if (!open) setToDisconnect(null);
 				}}
-				title="Disconnect this repository?"
-				description={
-					<>
-						<span className="text-[12.5px] font-semibold text-foreground">{toDisconnect?.name}</span> stops
-						syncing. Its {toDisconnect?.skillCount ?? 0} skill{toDisconnect?.skillCount === 1 ? "" : "s"} stay in the
-						library, files and scripts included, still running, frozen at the commit they are pinned to. Their
-						content is edited nowhere until you connect <span className="font-semibold">this same URL</span> again,
-						which re-pins the very same skills, keeping the agents that use them. Their names stay taken meanwhile,
-						so another repository cannot quietly take one over.
-					</>
-				}
-				confirmLabel="Disconnect"
+				title={t("disconnect.title")}
+				description={t.rich("disconnect.description", {
+					name: toDisconnect?.name ?? "",
+					count: toDisconnect?.skillCount ?? 0,
+					source: (chunks) => (
+						<span className="text-[12.5px] font-semibold text-foreground">{chunks}</span>
+					),
+					strong: (chunks) => <span className="font-semibold">{chunks}</span>,
+				})}
+				confirmLabel={t("disconnect.action")}
 				destructive
 				onConfirm={async () => {
 					if (toDisconnect) await deleteSource(toDisconnect.id);
 				}}
-				errorMessage="Could not disconnect the repository. Please try again."
+				errorMessage={t("disconnect.error")}
 			/>
 			<BulkConfirmDialog
 				open={bulkOpen}
 				onOpenChange={setBulkOpen}
-				title="Disconnect selected repositories?"
-				description="Their skills stay in the library, frozen at their current revisions, but will no longer sync."
+				title={t("disconnect.bulkTitle")}
+				description={t("disconnect.bulkDescription")}
 				items={selectedSources.map((source) => ({
 					id: source.id,
 					name: source.name,
-					note: `${source.skillCount} skill${source.skillCount === 1 ? "" : "s"} will stay available.`,
+					note: t("disconnect.bulkNote", { count: source.skillCount }),
 				}))}
-				confirmLabel="Disconnect"
-				busyLabel="Disconnecting…"
+				confirmLabel={t("disconnect.action")}
+				busyLabel={t("disconnect.busy")}
 				onConfirm={async (items) => {
 					const { results, refreshError } = await deleteSources(
 						items.map((item) => item.id),
@@ -473,7 +485,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 						onError(
 							getApiErrorMessage(
 								refreshError,
-								"Repositories were disconnected, but the skill library could not be refreshed.",
+								t("disconnect.refreshError"),
 							),
 						);
 					}
@@ -489,7 +501,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 								name: item.name,
 								message: getApiErrorMessage(
 									result.reason,
-									"Disconnect failed.",
+									t("disconnect.failed"),
 								),
 							});
 					});
@@ -504,7 +516,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel="Disconnect"
+				actionLabel={t("disconnect.action")}
 				actionIcon={<Unplug className="size-3.5" />}
 				onAction={() => {
 					setBulkOpen(true);
@@ -524,7 +536,7 @@ export default function SkillSourceTable({ sources, isLoading, canManage, onErro
 				scrollBody
 				minTableWidth="1000px"
 				bleedOnNarrow
-				emptyMessage="No repository connected yet."
+				emptyMessage={t("empty")}
 			/>
 		</>
 	);

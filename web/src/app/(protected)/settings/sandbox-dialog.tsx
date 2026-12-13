@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { SANDBOX_PROVIDER_ICONS } from "@/lib/sandbox-providers";
 import {
@@ -27,9 +28,9 @@ interface ProviderOption {
 	id: SandboxProviderType;
 	label: string;
 	icon: string;
-	secretLabel: string;
+	secretLabelKey: "apiKey" | "gatewaySecret";
 	secretRequired: boolean;
-	urlLabel: string;
+	urlLabelKey: "domain" | "gatewayUrl" | "apiUrl";
 	urlPlaceholder: string;
 	defaultUrl?: string;
 }
@@ -41,27 +42,27 @@ const PROVIDER_OPTIONS: ProviderOption[] = [
 		id: "opensandbox",
 		label: "OpenSandbox",
 		icon: SANDBOX_PROVIDER_ICONS.opensandbox,
-		secretLabel: "API key",
+		secretLabelKey: "apiKey",
 		secretRequired: false,
-		urlLabel: "Domain",
+		urlLabelKey: "domain",
 		urlPlaceholder: "sandbox.example.com",
 	},
 	{
 		id: "cloudrun",
 		label: "Cloud Run",
 		icon: SANDBOX_PROVIDER_ICONS.cloudrun,
-		secretLabel: "Gateway secret",
+		secretLabelKey: "gatewaySecret",
 		secretRequired: true,
-		urlLabel: "Gateway URL",
+		urlLabelKey: "gatewayUrl",
 		urlPlaceholder: "https://sandbox-gateway-xxxx.run.app",
 	},
 	{
 		id: "daytona",
 		label: "Daytona",
 		icon: SANDBOX_PROVIDER_ICONS.daytona,
-		secretLabel: "API key",
+		secretLabelKey: "apiKey",
 		secretRequired: true,
-		urlLabel: "API URL",
+		urlLabelKey: "apiUrl",
 		urlPlaceholder: "https://app.daytona.io/api",
 		defaultUrl: "https://app.daytona.io/api",
 	},
@@ -184,9 +185,6 @@ const buildConfig = (form: SandboxFormState): Record<string, unknown> => {
 	};
 };
 
-const extractDetail = (error: unknown): string =>
-	getApiErrorMessage(error, "Something went wrong. Please try again.");
-
 const inputClass =
 	"w-full rounded-lg border border-input bg-card px-3 py-[9px] text-[13.5px] font-medium text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta dark:placeholder:text-panel-dim focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)]";
 
@@ -249,6 +247,8 @@ export default function SandboxDialog({
 	sandbox,
 	onSaved,
 }: SandboxDialogProps) {
+	const t = useTranslations("settings.sandboxDialog");
+	const tc = useTranslations("common");
 	const [form, setForm] = useState<SandboxFormState>(defaultForm());
 	const [secretHint, setSecretHint] = useState<SandboxSecretHint | null>(null);
 	const [imageFile, setImageFile] = useState<File | null>(null);
@@ -341,14 +341,12 @@ export default function SandboxDialog({
 					saved = { ...saved, imageRevision: null };
 				}
 			} catch {
-				toast.warning(
-					`${saved.name} was saved, but its image could not be updated.`,
-				);
+				toast.warning(t("imageWarning", { name: saved.name }));
 			}
 			onSaved(saved);
 			onOpenChange(false);
 		} catch (err: unknown) {
-			setError(extractDetail(err));
+			setError(getApiErrorMessage(err, t("errors.generic")));
 		} finally {
 			setIsSaving(false);
 		}
@@ -368,15 +366,15 @@ export default function SandboxDialog({
 			});
 			if (result.reachable) {
 				setTestStatus("success");
-				setTestMessage("Connection successful.");
+				setTestMessage(t("test.success"));
 			} else {
 				setTestStatus("error");
-				setTestMessage(result.error ?? "Could not connect to the sandbox provider.");
+				setTestMessage(result.error ?? t("test.unreachable"));
 			}
 		} catch (err: unknown) {
 			setTestStatus("error");
 			setTestMessage(
-				getApiErrorMessage(err, "Failed to test the sandbox connection."),
+				getApiErrorMessage(err, t("test.failed")),
 			);
 		}
 	};
@@ -384,14 +382,14 @@ export default function SandboxDialog({
 	const secretPlaceholder = isEdit
 		? sandbox.hasSecret
 			? secretHint?.last4
-				? `••••••${secretHint.last4}, leave blank to keep`
-				: "Saved, leave blank to keep"
+				? t("secret.savedHint", { last4: secretHint.last4 })
+				: t("secret.saved")
 			: spec.secretRequired
-				? "Required"
-				: "Optional"
+				? t("secret.required")
+				: tc("optional")
 		: spec.secretRequired
-			? "Required"
-			: "Optional";
+			? t("secret.required")
+			: tc("optional");
 
 	const canTest =
 		form.url.trim() !== "" &&
@@ -404,11 +402,9 @@ export default function SandboxDialog({
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className="sm:max-w-[560px]">
 				<DialogHeader>
-					<DialogTitle>{isEdit ? "Edit sandbox" : "Add sandbox"}</DialogTitle>
+					<DialogTitle>{isEdit ? t("editTitle") : t("addTitle")}</DialogTitle>
 					<DialogDescription>
-						{isEdit
-							? "Update where this sandbox runs. Agents pick the change up on their next run."
-							: "Register an execution backend agents can run code in."}
+						{isEdit ? t("editDescription") : t("addDescription")}
 					</DialogDescription>
 				</DialogHeader>
 				<form
@@ -427,7 +423,7 @@ export default function SandboxDialog({
 						<div className="flex flex-col gap-4">
 							<div className="flex flex-col gap-[7px]">
 								<span className="text-[13px] font-semibold text-ink dark:text-panel-button">
-									Provider
+									{t("provider")}
 								</span>
 								<div className="grid grid-cols-3 gap-1.5">
 									{PROVIDER_OPTIONS.map((option) => (
@@ -481,7 +477,7 @@ export default function SandboxDialog({
 										setRemoveImage(true);
 									}
 								}}
-								label="Sandbox icon"
+								label={t("icon")}
 								disabled={isSaving}
 								removable={
 									Boolean(sandbox?.imageRevision) && !removeImage
@@ -489,12 +485,12 @@ export default function SandboxDialog({
 								className="rounded-[12px] border border-hairline bg-sidebar p-3 dark:border-white/5"
 							/>
 
-							<Field id="sandbox-name" label="Name">
+							<Field id="sandbox-name" label={tc("name")}>
 								<input
 									id="sandbox-name"
 									type="text"
 									value={form.name}
-									placeholder="e.g. Data lab"
+									placeholder={t("namePlaceholder")}
 									required
 									onChange={(e) => {
 										setField("name", e.target.value);
@@ -503,12 +499,12 @@ export default function SandboxDialog({
 								/>
 							</Field>
 
-							<Field id="sandbox-description" label="Description (optional)">
+							<Field id="sandbox-description" label={t("descriptionLabel")}>
 								<input
 									id="sandbox-description"
 									type="text"
 									value={form.description}
-									placeholder="What this sandbox is for"
+									placeholder={t("descriptionPlaceholder")}
 									onChange={(e) => {
 										setField("description", e.target.value);
 									}}
@@ -516,7 +512,7 @@ export default function SandboxDialog({
 								/>
 							</Field>
 
-							<Field id="sandbox-url" label={spec.urlLabel}>
+							<Field id="sandbox-url" label={t(`urlLabels.${spec.urlLabelKey}`)}>
 								<input
 									id="sandbox-url"
 									type="text"
@@ -530,7 +526,7 @@ export default function SandboxDialog({
 								/>
 							</Field>
 
-							<Field id="sandbox-secret" label={spec.secretLabel}>
+							<Field id="sandbox-secret" label={t(`secretLabels.${spec.secretLabelKey}`)}>
 								<input
 									id="sandbox-secret"
 									type="password"
@@ -545,7 +541,7 @@ export default function SandboxDialog({
 							</Field>
 
 							<div className="grid grid-cols-2 gap-3">
-								<Field id="sandbox-packages" label="Default packages">
+								<Field id="sandbox-packages" label={t("fields.defaultPackages")}>
 									<input
 										id="sandbox-packages"
 										type="text"
@@ -557,7 +553,7 @@ export default function SandboxDialog({
 										className={inputClass}
 									/>
 								</Field>
-								<Field id="sandbox-timeout" label="Timeout (seconds)">
+								<Field id="sandbox-timeout" label={t("fields.timeout")}>
 									<input
 										id="sandbox-timeout"
 										type="number"
@@ -573,7 +569,7 @@ export default function SandboxDialog({
 
 							{form.provider === "opensandbox" && (
 								<>
-									<Field id="sandbox-image" label="Default image">
+									<Field id="sandbox-image" label={t("fields.defaultImage")}>
 										<input
 											id="sandbox-image"
 											type="text"
@@ -585,7 +581,7 @@ export default function SandboxDialog({
 											className={inputClass}
 										/>
 									</Field>
-									<Field id="sandbox-volumes" label="Volume mounts (optional)">
+									<Field id="sandbox-volumes" label={t("fields.volumeMounts")}>
 										<input
 											id="sandbox-volumes"
 											type="text"
@@ -598,7 +594,7 @@ export default function SandboxDialog({
 										/>
 									</Field>
 									<SwitchRow
-										label="Use server proxy"
+										label={t("fields.useServerProxy")}
 										checked={form.useServerProxy}
 										onCheckedChange={(checked) => {
 											setField("useServerProxy", checked);
@@ -610,7 +606,7 @@ export default function SandboxDialog({
 							{form.provider === "cloudrun" && (
 								<>
 									<div className="grid grid-cols-2 gap-3">
-										<Field id="sandbox-bucket" label="GCS bucket (optional)">
+										<Field id="sandbox-bucket" label={t("fields.gcsBucket")}>
 											<input
 												id="sandbox-bucket"
 												type="text"
@@ -622,7 +618,7 @@ export default function SandboxDialog({
 												className={inputClass}
 											/>
 										</Field>
-										<Field id="sandbox-prefix" label="Snapshot prefix">
+										<Field id="sandbox-prefix" label={t("fields.snapshotPrefix")}>
 											<input
 												id="sandbox-prefix"
 												type="text"
@@ -635,7 +631,7 @@ export default function SandboxDialog({
 										</Field>
 									</div>
 									<SwitchRow
-										label="Allow network egress"
+										label={t("fields.allowEgress")}
 										checked={form.allowEgress}
 										onCheckedChange={(checked) => {
 											setField("allowEgress", checked);
@@ -646,7 +642,7 @@ export default function SandboxDialog({
 
 							{form.provider === "daytona" && (
 								<div className="grid grid-cols-3 gap-3">
-									<Field id="sandbox-target" label="Region">
+									<Field id="sandbox-target" label={t("fields.region")}>
 										<input
 											id="sandbox-target"
 											type="text"
@@ -658,7 +654,7 @@ export default function SandboxDialog({
 											className={inputClass}
 										/>
 									</Field>
-									<Field id="sandbox-snapshot" label="Snapshot (optional)">
+									<Field id="sandbox-snapshot" label={t("fields.snapshot")}>
 										<input
 											id="sandbox-snapshot"
 											type="text"
@@ -669,7 +665,7 @@ export default function SandboxDialog({
 											className={inputClass}
 										/>
 									</Field>
-									<Field id="sandbox-autostop" label="Auto-stop (min)">
+									<Field id="sandbox-autostop" label={t("fields.autoStop")}>
 										<input
 											id="sandbox-autostop"
 											type="number"
@@ -707,7 +703,7 @@ export default function SandboxDialog({
 								void handleTest();
 							}}
 						>
-							{testStatus === "testing" ? "Testing…" : "Test connection"}
+							{testStatus === "testing" ? t("test.testing") : t("test.button")}
 						</DialogButton>
 						<DialogButton
 							variant="outline"
@@ -715,7 +711,7 @@ export default function SandboxDialog({
 								onOpenChange(false);
 							}}
 						>
-							Cancel
+							{tc("cancel")}
 						</DialogButton>
 						<DialogButton
 							type="submit"
@@ -724,10 +720,10 @@ export default function SandboxDialog({
 							}
 						>
 							{isSaving
-								? "Saving…"
+								? tc("saving")
 								: isEdit
-									? "Save changes"
-									: "Add sandbox"}
+									? tc("saveChanges")
+									: t("addTitle")}
 						</DialogButton>
 					</DialogFooter>
 				</form>

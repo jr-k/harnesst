@@ -5,6 +5,8 @@
 // surface via langchain.mcp as a content-block list, so reading the
 // error text means flattening those blocks — not just checking `typeof === "string"`.
 
+import { getTranslator } from "@/i18n/translator";
+
 /**
  * Flatten a ToolMessage `content` (string or content-block list) to plain text.
  * Returns `undefined` when there is no usable text to show.
@@ -31,5 +33,8 @@ export function extractToolMessageText(content: unknown): string | undefined {
  * generic message only when the content has no readable text at all.
  */
 export function extractToolErrorText(content: unknown): string {
-	return extractToolMessageText(content) ?? "Tool execution failed";
+	return (
+		extractToolMessageText(content) ??
+		getTranslator("lib.transcript")("toolExecutionFailed")
+	);
 }

@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Conversations",
+		"agents": "Agents",
+		"triggers": "Triggers",
+		"mcpServers": "MCP servers",
+		"skills": "Skills",
+		"usage": "Usage",
+		"users": "Users"
+	},
+	"pageTitles": {
+		"newAgent": "New agent",
+		"agentThreads": "Agent conversations",
+		"agent": "Agent",
+		"agents": "Agents",
+		"newTrigger": "New trigger",
+		"triggers": "Triggers",
+		"addMcpServer": "Add MCP server",
+		"mcpServers": "MCP servers",
+		"skills": "Skills",
+		"usage": "Usage",
+		"users": "Users",
+		"projects": "Projects",
+		"notifications": "Notifications",
+		"settings": "Settings"
+	},
+	"account": {
+		"home": "Home",
+		"user": "User",
+		"profile": "Profile",
+		"about": "About",
+		"logOut": "Log out",
+		"workspace": "Workspace"
+	},
+	"theme": {
+		"label": "Theme",
+		"light": "Light",
+		"system": "System",
+		"dark": "Dark"
+	},
+	"rail": {
+		"main": "Main",
+		"conversations": "Conversations",
+		"hideConversations": "Hide conversations",
+		"noAgentTitle": "No agent to chat with yet",
+		"noAgentCreate": "Create an agent to start a conversation.",
+		"noAgentAsk": "Ask a workspace editor to create an agent.",
+		"createAgent": "Create agent"
+	},
+	"titleBar": {
+		"forward": "Forward",
+		"hideConversations": "Hide conversations",
+		"showConversations": "Show conversations"
+	},
+	"supervision": {
+		"fallbackIdentity": "this user",
+		"message": "Supervising {identity}<muted> with this user's permissions</muted>",
+		"exitError": "Could not exit supervision.",
+		"exiting": "Exiting…",
+		"exit": "Exit supervision"
+	},
+	"subpage": {
+		"unsaved": "Unsaved",
+		"readOnly": "Read-only"
+	},
+	"workspacePage": {
+		"workspaceFallback": "workspace"
+	},
+	"noWorkspace": {
+		"openError": "Could not open the workspace. Please try again.",
+		"chooseTitle": "Choose a workspace",
+		"createTitle": "Create a workspace",
+		"chooseDescription": "Pick the workspace you want to open.",
+		"createDescription": "You are not a member of any workspace yet. Create one to start adding agents, people and integrations.",
+		"signOut": "Sign out",
+		"createWorkspace": "Create workspace"
+	},
+	"thread": {
+		"untitled": "Untitled conversation",
+		"updateError": "The conversation could not be updated.",
+		"markRead": "Mark as read",
+		"markUnread": "Mark as unread",
+		"markComplete": "Mark as complete",
+		"reopen": "Reopen",
+		"move": "Move conversation",
+		"delete": "Delete conversation",
+		"running": "Running",
+		"completed": "Completed",
+		"open": "Open"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Cost unavailable",
+			"unavailableDescription": "Token usage or catalog pricing was not retained for these calls. New compatible model calls will include usage automatically.",
+			"input": "Input",
+			"cachedInput": "Cached input",
+			"cacheWrite": "Cache write",
+			"output": "Output",
+			"tokens": "Tokens",
+			"cost": "Cost",
+			"total": "Total",
+			"partial": "{unpriced} of {total, plural, one {# call} other {# calls}} have no price or usage; this subtotal covers priced calls only.",
+			"unavailableLabel": "Unavailable",
+			"noCalls": "No model calls recorded yet.",
+			"estimated": "Estimated at API prices. Your {name} subscription covers these calls."
+		},
+		"quota": {
+			"unavailableTitle": "Quota unavailable",
+			"unavailableDescription": "{name} did not report the usage of your subscription. Try again in a moment.",
+			"plan": "{plan} plan",
+			"subscription": "Subscription",
+			"noLimit": "No usage limit reported for this plan.",
+			"limitReached": "Usage limit reached. {name} refuses new requests until the limit resets.",
+			"resetsNow": "Resets now",
+			"resetsInMinutes": "Resets in {minutes} min",
+			"resetsInHours": "Resets in {hours} h {minutes} min",
+			"resetsAt": "Resets {date}"
+		},
+		"usage": {
+			"viewLabel": "Usage view",
+			"cost": "Cost",
+			"quota": "Quota",
+			"modelAria": "Model {name}",
+			"quotaAria": "{window} {percent} used",
+			"costAria": "cost {cost}",
+			"modelHint": "Model used in this conversation",
+			"mobileTitleWithQuota": "Model, cost and quota",
+			"mobileTitle": "Model and cost"
+		},
+		"project": {
+			"ariaLabel": "Project {label}",
+			"openPage": "Open project page",
+			"openContext": "Open context",
+			"openInstructions": "Open instructions",
+			"openAria": "Open project {label}",
+			"open": "Open project"
+		},
+		"actions": {
+			"move": "Move",
+			"moveToAnother": "Move to another project",
+			"moveToProject": "Move to project",
+			"moveHintAnother": "File this conversation in another project",
+			"moveHint": "File this conversation in a project",
+			"renameHint": "Give this conversation a new title",
+			"renameAria": "Rename conversation",
+			"deleteHint": "Delete this conversation and its history"
+		},
+		"mobile": {
+			"title": "Title",
+			"project": "Project",
+			"noProject": "No project",
+			"move": "Move",
+			"openOptions": "Open conversation options",
+			"optionsTitle": "Conversation options",
+			"optionsDescription": "Manage this conversation and its sharing settings.",
+			"notifications": "Notifications"
+		},
+		"memory": {
+			"enabledAria": "Memories enabled for this conversation",
+			"disabledAria": "Memories disabled for this conversation",
+			"on": "Memories on",
+			"off": "Memories off",
+			"onHint": "The agent can recall and save memories in this conversation",
+			"offHint": "The agent neither recalls nor saves memories here",
+			"settings": "Memory settings",
+			"settingsHint": "Review and manage what the agent remembers",
+			"settingsAria": "Open memory settings"
+		},
+		"notifications": {
+			"off": "Notifications are off for this conversation",
+			"blocked": "Notifications are on for this conversation, but this browser blocks them",
+			"browserOff": "Notifications are on for this conversation, but not on this browser",
+			"notConfigured": "Notifications are on for this conversation, but push is not configured on this server",
+			"on": "Notifications are on for this conversation",
+			"switchAria": "Notifications for this conversation",
+			"toggleOn": "Notifications on",
+			"toggleOff": "Notifications off",
+			"settings": "Notification settings",
+			"settingsHint": "Default for new conversations"
+		},
+		"agentHint": "Open the agent settings",
+		"noAccess": "No access",
+		"startedByTrigger": "{agent} / Started by a trigger"
+	},
+	"tabs": {
+		"closeCompleted": "Close completed tabs",
+		"closeAll": "Close all tabs",
+		"closeTab": "Close tab",
+		"closeOthers": "Close other tabs",
+		"closeLeft": "Close tabs to the left",
+		"closeRight": "Close tabs to the right",
+		"unread": "Unread",
+		"sheetTitle": "Open tabs",
+		"conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
+		"closeCompletedShort": "Close completed",
+		"closeCompletedCount": "Close completed ({count})",
+		"closeOthersShort": "Close others",
+		"closeAllShort": "Close all",
+		"closeNamed": "Close {title}",
+		"showAll": "{count, plural, one {Show # open tab} other {Show all # open tabs}}",
+		"openConversations": "Open conversations",
+		"newConversation": "New conversation",
+		"options": "Tab options"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Thread filter",
+			"sourceName": "Thread source filter",
+			"projectName": "Thread project filter",
+			"completion": {
+				"mixed": {
+					"label": "Mixed",
+					"description": "Showing open and completed conversations"
+				},
+				"uncompleted": {
+					"label": "Uncompleted",
+					"description": "Showing open conversations only"
+				},
+				"completed": {
+					"label": "Completed",
+					"description": "Showing completed conversations only"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "All threads",
+					"description": "Showing conversations and trigger runs"
+				},
+				"conversations": {
+					"label": "Conversations",
+					"description": "Showing conversations only"
+				},
+				"triggers": {
+					"label": "Trigger runs",
+					"description": "Showing trigger runs only"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "All threads",
+					"description": "Showing threads with and without a project"
+				},
+				"inProject": {
+					"label": "In a project",
+					"description": "Showing threads that belong to a project only"
+				},
+				"noProject": {
+					"label": "No project",
+					"description": "Showing threads without a project only"
+				}
+			}
+		},
+		"now": "now",
+		"today": "Today",
+		"yesterday": "Yesterday",
+		"lastWeek": "Last 7 days",
+		"earlier": "Earlier",
+		"showMore": "Show more",
+		"showMoreCount": "Show {count} more",
+		"searchAria": "Search conversations",
+		"clearSearch": "Clear search",
+		"newConversation": "New conversation",
+		"bulkOptions": "Bulk options",
+		"bulkOptionsAria": "Bulk options for {count, plural, one {# selected conversation} other {# selected conversations}}",
+		"deleteSelected": "Delete {count, plural, one {# selected conversation} other {# selected conversations}}",
+		"viewLabel": "Sidebar view",
+		"threads": "Threads",
+		"projects": "Projects",
+		"unreadCount": "{count} unread",
+		"recentThreads": "Recent threads",
+		"viewAll": "View all threads",
+		"archivedAgent": "Archived agent",
+		"lastRunFailed": "Last run failed",
+		"slackThread": "Thread initiated in Slack",
+		"conversationCompleted": "Conversation completed",
+		"conversationOpen": "Conversation open",
+		"select": "Select {title}",
+		"startedByTrigger": "Started by a trigger",
+		"moreOptions": "More options",
+		"noMatch": "No conversation matches this search.",
+		"bulkDelete": {
+			"title": "Delete selected conversations?",
+			"description": "Their messages and run history will be removed permanently. This cannot be undone.",
+			"agentNote": "Agent: {name}",
+			"failed": "Delete failed."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Personal visibility",
+			"workspace": "Workspace visibility",
+			"teams": "Teams visibility",
+			"teamsNamed": "Teams visibility: {teams}"
+		},
+		"deleteProject": {
+			"title": "Delete {name}?",
+			"description": "Conversations and triggers will be detached from this project. This cannot be undone.",
+			"confirm": "Delete project",
+			"error": "The project could not be deleted."
+		},
+		"deleteFolder": {
+			"title": "Delete {name}?",
+			"description": "Its conversations, triggers, and child folders will move up one level.",
+			"confirm": "Delete folder",
+			"error": "The folder could not be deleted."
+		},
+		"deleteThread": {
+			"title": "Delete this conversation?",
+			"description": "Messages and run history will be removed permanently. This cannot be undone.",
+			"error": "The conversation could not be deleted."
+		},
+		"empty": "No projects yet",
+		"createProject": "Create project",
+		"newProject": "New project",
+		"collapse": "Collapse {name}",
+		"expand": "Expand {name}",
+		"moreOptions": "More options for {name}",
+		"newConversation": "New conversation",
+		"newFolder": "New folder",
+		"editProject": "Edit project",
+		"renameOrMove": "Rename or move",
+		"changeColor": "Change color",
+		"folderColorError": "The folder color could not be saved.",
+		"moveTrigger": "Move trigger"
+	},
+	"completion": {
+		"reopenAria": "Reopen conversation",
+		"completeAria": "Mark conversation as complete",
+		"completeTitle": "Mark as complete"
+	},
+	"placement": {
+		"project": "Project",
+		"folder": "Folder",
+		"noProject": "No project",
+		"projectRoot": "Project root",
+		"searchProjects": "Search projects",
+		"searchFolders": "Search folders",
+		"move": "Move",
+		"moving": "Moving…",
+		"trigger": {
+			"title": "Move trigger",
+			"description": "Choose a project and folder for {name}.",
+			"descriptionFallback": "Choose a project and folder for this trigger.",
+			"error": "The trigger could not be moved."
+		},
+		"thread": {
+			"title": "Move conversation",
+			"titleBulk": "Move {count, plural, one {# conversation} other {# conversations}}",
+			"description": "Choose a project and folder for {title}.",
+			"descriptionFallback": "Choose a project and folder for this conversation.",
+			"descriptionBulk": "Choose a project and folder for the selected conversations.",
+			"error": "The conversation could not be moved.",
+			"partialError": "{failed} of {total, plural, one {# conversation} other {# conversations}} could not be moved."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Edit folder",
+		"createTitle": "Create folder",
+		"description": "Choose a name, a color and where this folder belongs.",
+		"color": "Color",
+		"defaultColor": "Default color",
+		"customColor": "Custom folder color",
+		"parent": "Parent folder",
+		"saveError": "The folder could not be saved.",
+		"create": "Create folder"
+	},
+	"projectDialog": {
+		"editTitle": "Edit project",
+		"createTitle": "Create project",
+		"description": "Group conversations, triggers, and folders in one shared space.",
+		"nameAndIcon": "Name and icon",
+		"chooseEmoji": "Choose project emoji",
+		"namePlaceholder": "Project name",
+		"clearEmoji": "Clear project emoji",
+		"useFolderIcon": "Use folder icon",
+		"descriptionPlaceholder": "Describe the project, its purpose, and its goals.",
+		"saveError": "The project could not be saved.",
+		"create": "Create project"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Could not switch workspace. Please try again.",
+		"ariaLabel": "Workspace: {name}",
+		"loading": "Loading",
+		"unavailable": "Workspace unavailable",
+		"searchPlaceholder": "Search workspaces…",
+		"searchAria": "Search workspaces",
+		"retry": "Retry loading workspaces",
+		"add": "Add workspace",
+		"edit": "Edit {name}",
+		"empty": "No workspace found."
+	},
+	"workspaceForm": {
+		"nameRequired": "Enter a workspace name.",
+		"preview": "Preview",
+		"emojiAndColor": "Emoji and color",
+		"chooseEmoji": "Choose workspace emoji",
+		"clearEmojiAria": "Clear workspace emoji",
+		"clearEmoji": "Clear emoji",
+		"color": "Workspace color",
+		"clearColor": "Clear color {color}",
+		"useColor": "Use color {color}",
+		"customColor": "Custom color",
+		"customColorAria": "Custom workspace color",
+		"image": "Workspace image",
+		"createTitle": "Create workspace",
+		"createDescription": "Create a separate space for agents, people, and integrations.",
+		"createError": "Could not create the workspace.",
+		"editTitle": "Edit workspace",
+		"editDescription": "Update how this workspace appears to its members.",
+		"updateError": "Could not update the workspace.",
+		"lastWorkspace": "You cannot delete your last workspace",
+		"delete": "Delete workspace",
+		"deleteTitle": "Delete workspace?",
+		"deleteDescription": "This permanently deletes <strong>{name}</strong> and all of its agents, threads, runs, skills, MCP servers, users’ memberships, and settings. This action cannot be undone.",
+		"deleteConfirm": "Type <mono>{name}</mono> to confirm",
+		"deleteError": "Could not delete the workspace."
+	},
+	"about": {
+		"description": "An open-source web client for building and running MCP-powered AI assistants.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend unavailable",
+		"license": "Licensed under AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Rename conversation",
+		"description": "Give this conversation a new title",
+		"label": "Title",
+		"placeholder": "Conversation title",
+		"error": "The conversation could not be renamed."
+	},
+	"bulkMenu": {
+		"updateError": "The conversations could not be updated.",
+		"partialError": "{failed} of {total, plural, one {# conversation} other {# conversations}} could not be updated.",
+		"moveToProject": "Move to project…",
+		"withCount": "{label} ({count})"
+	}
+}

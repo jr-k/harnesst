@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getTranslator } from "@/i18n/translator";
 import * as agentsApi from "@/lib/api/resources/agents";
 import type { AgentReadyStatus as ReadyStatus } from "@/lib/api/resources/agents";
 import type { ThreadResourceSettings } from "@/types/threads";
@@ -61,7 +62,7 @@ export function useAgentConnectionStatus(
 				setAcceptsFiles(false);
 				setDisconnectedServers([]);
 				setStatus("disconnected");
-				setDetail("Agent resource status could not be checked.");
+				setDetail(getTranslator("hooks")("agentConnectionStatus.checkFailed"));
 				setResolvedRequestKey(requestedKey);
 			});
 	}, [agentId, requestKey, resources]);

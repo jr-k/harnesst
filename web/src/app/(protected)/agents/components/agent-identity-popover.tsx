@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import EmojiPicker, { Theme } from "emoji-picker-react";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 
 import { AgentIconDownload } from "@/components/ui/agent-icon-download";
 import { Botmoji } from "@/components/ui/botmoji";
@@ -26,11 +27,7 @@ import { cn } from "@/lib/utils";
 
 type IdentityTab = "botmoji" | "emoji" | "image";
 
-const TABS: { key: IdentityTab; label: string }[] = [
-	{ key: "botmoji", label: "Botmoji" },
-	{ key: "emoji", label: "Emoji" },
-	{ key: "image", label: "Image" },
-];
+const TABS = ["botmoji", "emoji", "image"] as const satisfies readonly IdentityTab[];
 
 export interface AgentIdentityImage {
 	currentUrl: string | null;
@@ -70,6 +67,7 @@ export function AgentIdentityPopover({
 	image: AgentIdentityImage;
 	children: ReactNode;
 }) {
+	const t = useTranslations("agents.identity");
 	const { resolvedTheme } = useTheme();
 	const currentShape = botmojiShape(emoji);
 	const shape = currentShape ?? seededBotmojiShape(seed);
@@ -97,7 +95,7 @@ export function AgentIdentityPopover({
 			<PopoverContent
 				align="start"
 				sideOffset={8}
-				aria-label="Change agent identity"
+				aria-label={t("change")}
 				onOpenAutoFocus={(event) => {
 					event.preventDefault();
 				}}
@@ -106,26 +104,26 @@ export function AgentIdentityPopover({
 				<div className="border-b border-border p-2">
 					<div
 						role="tablist"
-						aria-label="Identity type"
+						aria-label={t("type")}
 						className="grid grid-cols-3 rounded-[9px] bg-hover p-0.5"
 					>
 						{TABS.map((item) => (
 							<button
-								key={item.key}
+								key={item}
 								type="button"
 								role="tab"
-								aria-selected={tab === item.key}
+								aria-selected={tab === item}
 								onClick={() => {
-									setTab(item.key);
+									setTab(item);
 								}}
 								className={cn(
 									"h-7 cursor-pointer rounded-[7px] text-[12.5px] font-semibold transition-colors",
-									tab === item.key
+									tab === item
 										? "bg-popover text-foreground shadow-raised dark:bg-white/10"
 										: "text-meta hover:text-foreground",
 								)}
 							>
-								{item.label}
+								{t(`tabs.${item}`)}
 							</button>
 						))}
 					</div>
@@ -145,7 +143,7 @@ export function AgentIdentityPopover({
 						<ColorSwatches
 							colors={BOTMOJI_COLORS}
 							value={furColor}
-							label="Custom fur color"
+							label={t("customFurColor")}
 							onChange={(next) => {
 								onGlyphChange({ emoji: botmojiCode(shape), color: next });
 							}}
@@ -155,7 +153,7 @@ export function AgentIdentityPopover({
 								<button
 									key={candidate}
 									type="button"
-									aria-label={`Shape ${candidate}`}
+									aria-label={t("shape", { shape: candidate })}
 									aria-pressed={currentShape === candidate}
 									onClick={() => {
 										onGlyphChange({
@@ -211,7 +209,7 @@ export function AgentIdentityPopover({
 							<ColorSwatches
 								colors={AGENT_COLORS}
 								value={color}
-								label="Custom agent color"
+								label={t("customAgentColor")}
 								onChange={onColorChange}
 							/>
 						</div>
@@ -226,7 +224,7 @@ export function AgentIdentityPopover({
 							removed={image.removed}
 							onFileChange={image.onFileChange}
 							onRemove={image.onRemove}
-							label="Agent image"
+							label={t("image")}
 							previewShape="circle"
 						/>
 					</div>

@@ -1,0 +1,55 @@
+{
+	"metaTitle": "Geteilte Unterhaltung",
+	"unavailableTitle": "Unterhaltung nicht verfügbar",
+	"unavailableDescription": "Dieser Link ist ungültig oder die Veröffentlichung wurde entfernt.",
+	"published": "Veröffentlicht am {date}",
+	"memoriesOn": "Erinnerungen an",
+	"memoriesOff": "Erinnerungen aus",
+	"activitySummary": "{messages, plural, one {# Nachricht} other {# Nachrichten}} und {tools, plural, one {# Tool-Aufruf} other {# Tool-Aufrufe}}",
+	"messageCount": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+	"callCount": "/ {count, plural, one {# Aufruf} other {# Aufrufe}}",
+	"readOnly": "Schreibgeschützt",
+	"reasoning": "Denkprozess",
+	"promptSent": "Prompt gesendet: {date}",
+	"responseTime": "Antwortzeit: {duration}",
+	"codeExecution": "Codeausführung",
+	"webSearch": "Websuche",
+	"imageUnavailable": "Dieses geteilte Bild ist nicht verfügbar.",
+	"downloadFile": "{filename} herunterladen",
+	"fileSizeUnavailable": "{size} / Nicht verfügbar",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "Abgeschlossen",
+		"failed": "Fehlgeschlagen",
+		"incomplete": "Unvollständig",
+		"truncated": "Vorschau. Das ursprüngliche Ergebnis enthält {count, plural, one {# Zeichen} other {# Zeichen}}."
+	},
+	"activity": {
+		"title": "Aktivität der Unterhaltung",
+		"yourMessages": "Deine Nachrichten",
+		"assistantMessages": "Nachrichten des Assistenten",
+		"completedToolCalls": "Abgeschlossene Tool-Aufrufe",
+		"failedToolCalls": "Fehlgeschlagene Tool-Aufrufe",
+		"incompleteToolCalls": "Unvollständige Tool-Aufrufe",
+		"explanation": "Ein Tool-Aufruf ist eine Aktion, die bei einem MCP-Server oder der Sandbox angefordert wird."
+	},
+	"cost": {
+		"unavailable": "Kosten nicht verfügbar",
+		"details": "Kostendetails",
+		"modelCalls": "Modellaufrufe",
+		"tokens": "Token",
+		"cost": "Kosten",
+		"total": "Gesamt",
+		"knownSubtotal": "Bekannte Zwischensumme",
+		"input": "Eingabe",
+		"cachedInput": "Eingabe aus dem Cache",
+		"cacheWrite": "Cache-Schreibvorgang",
+		"output": "Ausgabe",
+		"incompleteSubtotal": "Von {total, plural, one {# Modellaufruf} other {# Modellaufrufen}} {unpriced, plural, one {hat # keinen} other {haben # keinen}} Preis und keine Nutzungsdaten. Diese Zwischensumme umfasst nur Aufrufe mit Preis.",
+		"incompleteTotal": "Von {total, plural, one {# Modellaufruf} other {# Modellaufrufen}} {unpriced, plural, one {hat # keinen} other {haben # keinen}} gespeicherten Preis und keine Nutzungsdaten."
+	}
+}

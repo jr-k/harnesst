@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { TriggerThread } from "@/types/triggers";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
@@ -40,6 +41,8 @@ export default function RunHistoryCard({
 	triggerId,
 	timezone,
 }: RunHistoryCardProps) {
+	const t = useTranslations("triggers.runHistory");
+	const tc = useTranslations("common");
 	const runs = useTriggerRunsStore((state) => state.runsByTrigger[triggerId]);
 	const fetchRuns = useTriggerRunsStore((state) => state.fetchRuns);
 	const activeRunThreadIds = useActiveRunThreadIdSet();
@@ -101,12 +104,12 @@ export default function RunHistoryCard({
 		<div className="flex flex-col rounded-[10px] border border-border bg-card px-4.5 py-1.5">
 			{runs === undefined && (
 				<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
-					Loading…
+					{tc("loading")}
 				</p>
 			)}
 			{runs !== undefined && runs.length === 0 && (
 				<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
-					No runs yet.
+					{t("empty")}
 				</p>
 			)}
 			{runs?.map((run) => (
@@ -125,7 +128,7 @@ export default function RunHistoryCard({
 								className="size-[13px] shrink-0 animate-spin text-success"
 							/>
 							<span className="text-[10.5px] font-semibold text-success">
-								Running
+								{t("running")}
 							</span>
 						</span>
 					) : (
@@ -150,7 +153,7 @@ export default function RunHistoryCard({
 									/>
 								</svg>
 								<span className="text-[10.5px] font-semibold text-[#B04A3A]">
-									Failed
+									{t("failed")}
 								</span>
 							</span>
 						)

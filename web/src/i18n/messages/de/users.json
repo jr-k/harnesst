@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Admin} editor {Bearbeiter} member {Mitglied} other {{role}}}",
+		"owner": "Eigentümer"
+	},
+	"roleFilters": {
+		"all": "Alle",
+		"admin": "Admins",
+		"editor": "Bearbeiter",
+		"member": "Mitglieder"
+	},
+	"deleteTeam": {
+		"title": "„{name}“ löschen?",
+		"descriptionWithMembers": "{count, plural, one {# Mitglied wird aus dem Team entfernt} other {# Mitglieder werden aus dem Team entfernt}} und die Verknüpfungen des Teams mit Agents werden gelöscht.",
+		"description": "Die Verknüpfungen des Teams mit Agents werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+		"confirm": "Team löschen"
+	},
+	"removeUser": {
+		"title": "{name} entfernen?",
+		"titleFallback": "Diesen Benutzer entfernen?",
+		"description": "Der Zugriff auf diesen Arbeitsbereich und seine geteilten Ressourcen geht verloren.",
+		"confirm": "Benutzer entfernen",
+		"ariaLabel": "{name} entfernen"
+	},
+	"disconnectMcp": {
+		"title": "MCP-Konten von {name} trennen?",
+		"titleFallback": "MCP-Konten dieses Benutzers trennen?",
+		"description": "Die persönlichen Konten auf allen MCP-Servern dieses Arbeitsbereichs werden getrennt und müssen vor der nächsten Nutzung neu verbunden werden. Geteilte Anmeldedaten und andere Benutzer sind nicht betroffen.",
+		"confirm": "Konten trennen",
+		"menuItem": "MCP-Konten trennen",
+		"summaryTitle": "MCP-Konten von {name}",
+		"summaryTitleFallback": "MCP-Konten des Benutzers"
+	},
+	"supervise": {
+		"title": "Als {name} beaufsichtigen?",
+		"titleFallback": "Als dieser Benutzer beaufsichtigen?",
+		"description": "Du handelst mit den Berechtigungen dieses Benutzers in {workspace}. Ein orangefarbenes Banner bleibt sichtbar, bis du die Aufsicht beendest.",
+		"confirm": "Aufsicht starten",
+		"inWorkspace": "In {workspace} beaufsichtigen",
+		"asUser": "Als Benutzer beaufsichtigen"
+	},
+	"noAccess": "Kein Zugriff",
+	"permissions": {
+		"allowCreateWorkspaces": "{name} erlauben, Arbeitsbereiche zu erstellen",
+		"allowDeleteConversations": "{name} erlauben, Unterhaltungen zu löschen",
+		"allowed": "Erlaubt"
+	},
+	"userFallback": "Benutzer",
+	"userFallbackTitle": "Benutzer",
+	"teams": {
+		"noTeam": "Kein Team",
+		"newTeam": "Neues Team",
+		"empty": "Noch keine Teams. Erstelle eines, um Mitglieder zu gruppieren.",
+		"noMatch": "Kein Team passt zu dieser Suche.",
+		"changeColorOf": "Farbe von {name} ändern",
+		"changeColor": "Farbe ändern",
+		"viewMembers": "Mitglieder ansehen",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {Mitglied} other {Mitglieder}}",
+		"agents": "Agents",
+		"deleteNamed": "{name} löschen",
+		"editNameAndColor": "Name und Farbe bearbeiten"
+	},
+	"lastPrompt": {
+		"justNow": "Gerade eben",
+		"never": "Nie",
+		"running": "Prompt läuft"
+	},
+	"actionsFor": "Aktionen für {name}",
+	"unnamed": "Ohne Namen",
+	"you": "Du",
+	"columns": {
+		"email": "E-Mail",
+		"lastPrompt": "Letzter Prompt",
+		"thisMonth": "Dieser Monat",
+		"workspaces": "Bereiche",
+		"role": "Rolle",
+		"createWorkspaces": "Bereiche erstellen",
+		"deleteConversations": "Unterhaltungen löschen",
+		"team": "Team"
+	},
+	"viewWorkspaces": "Arbeitsbereiche von {name} ansehen",
+	"page": {
+		"title": "Benutzer",
+		"introOwner": "Beaufsichtige Benutzer der gesamten Instanz und prüfe ihren Zugriff auf Arbeitsbereiche.",
+		"intro": "Verwalte, wer in deinem Arbeitsbereich ist und was er tun darf.",
+		"searchTeams": "Teams durchsuchen…",
+		"searchUsers": "Benutzer durchsuchen…",
+		"inviteUser": "Benutzer einladen"
+	},
+	"workspacesDialog": {
+		"title": "Arbeitsbereiche von {name}",
+		"count": "{count, plural, one {# Arbeitsbereich} other {# Arbeitsbereiche}}"
+	},
+	"forbidden": {
+		"title": "Unzureichende Berechtigungen",
+		"message": "Du darfst diese Aktion nicht ausführen."
+	},
+	"tabs": {
+		"users": "Benutzer",
+		"teams": "Teams"
+	},
+	"teamFilter": {
+		"active": "Teamfilter: {name}",
+		"label": "Nach Team filtern",
+		"all": "Alle Teams",
+		"clear": "Filter {name} entfernen",
+		"clearFallback": "Teamfilter entfernen"
+	},
+	"empty": {
+		"filtered": "Keine Benutzer entsprechen deinen Filtern.",
+		"instance": "Keine Benutzer in dieser Instanz.",
+		"workspace": "Keine Mitglieder in diesem Arbeitsbereich."
+	},
+	"itemLabel": "{count, plural, one {Benutzer} other {Benutzer}}",
+	"invites": {
+		"title": "Offene Einladungen",
+		"invitedBy": "Eingeladen {time} von {name}",
+		"roleInvite": "{role, select, admin {Einladung als Admin} editor {Einladung als Bearbeiter} member {Einladung als Mitglied} other {Einladung als {role}}}",
+		"copied": "Kopiert!",
+		"copyLink": "Link kopieren",
+		"revoke": "Widerrufen"
+	},
+	"teamDialog": {
+		"editTitle": "Team bearbeiten",
+		"newTitle": "Neues Team",
+		"description": "Gruppiere Mitglieder, damit sie gemeinsame Agents nutzen",
+		"namePlaceholder": "z. B. Marketing",
+		"color": "Farbe",
+		"colorOption": "Farbe {color}",
+		"customColor": "Eigene Farbe",
+		"customTeamColor": "Eigene Teamfarbe",
+		"hexColor": "Hex-Farbe",
+		"create": "Team erstellen"
+	},
+	"inviteDialog": {
+		"title": "Mitglied einladen",
+		"description": "Lade jemanden in einen Arbeitsbereich ein und weise optional ein Team zu.",
+		"shareLink": "Teile diesen Link mit <strong>{email}</strong>, um die Person in den Arbeitsbereich einzuladen.",
+		"inviteLink": "Einladungslink",
+		"copied": "Kopiert!",
+		"email": "E-Mail",
+		"emailPlaceholder": "kollegin@beispiel.de",
+		"workspace": "Arbeitsbereich",
+		"role": "Rolle",
+		"team": "Team <optional>(optional)</optional>",
+		"noTeam": "Kein Team",
+		"create": "Einladung erstellen"
+	},
+	"teamAgents": {
+		"title": "Agents von {team}",
+		"titleFallback": "Agents dieses Teams",
+		"description": "Mitglieder dieses Teams können die Agents nutzen, die du auswählst.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# Agent hinzugefügt} other {# Agents hinzugefügt}}, {removed} entfernt.",
+		"toastAdded": "{count, plural, one {# Agent zu {team} hinzugefügt} other {# Agents zu {team} hinzugefügt}}.",
+		"toastRemoved": "{count, plural, one {# Agent aus {team} entfernt} other {# Agents aus {team} entfernt}}.",
+		"narrowed": "{count, plural, one {{names} ist heute für den ganzen Arbeitsbereich sichtbar. Nach dem Hinzufügen sehen ihn nur Mitglieder von {team}.} other {{names} sind heute für den ganzen Arbeitsbereich sichtbar. Nach dem Hinzufügen sehen sie nur Mitglieder von {team}.}}",
+		"orphaned": "{count, plural, one {{names} hat kein anderes Team. Wer soll ihn künftig sehen?} other {{names} haben kein anderes Team. Wer soll sie künftig sehen?}}",
+		"fallbacks": {
+			"personal": "Persönlich",
+			"personalHint": "Nur der Eigentümer",
+			"workspace": "Arbeitsbereich",
+			"workspaceHint": "Alle Mitglieder"
+		}
+	}
+}

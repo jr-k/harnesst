@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Loader2, RotateCw, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   type BrowserCommand,
@@ -46,11 +47,13 @@ function displayUrl(url: string): string {
   }
 }
 
-function status(state: ConversationBrowserState): string {
-  if (state.handOver) return "Your turn";
-  if (state.control === "user") return "You have control";
-  if (state.busy) return "Agent is browsing";
-  return "Agent has control";
+type BrowserT = ReturnType<typeof useTranslations<"artifacts.browser">>;
+
+function status(t: BrowserT, state: ConversationBrowserState): string {
+  if (state.handOver) return t("yourTurn");
+  if (state.control === "user") return t("userControl");
+  if (state.busy) return t("agentBrowsing");
+  return t("agentControl");
 }
 
 function ToolbarButton({
@@ -86,6 +89,7 @@ function HandOver({
   message: string;
   onDone: (note: string) => void;
 }) {
+  const t = useTranslations("artifacts.browser");
   const [note, setNote] = useState("");
   return (
     <form
@@ -95,14 +99,14 @@ function HandOver({
         onDone(note);
       }}
     >
-      <p className="text-[13px] font-semibold text-ink">Your turn</p>
+      <p className="text-[13px] font-semibold text-ink">{t("yourTurn")}</p>
       <p className="whitespace-pre-wrap text-[13px] leading-[1.5] text-ink">
         {message}
       </p>
       <div className="flex items-center gap-2">
         <input
-          aria-label="Note for the agent"
-          placeholder="Anything the agent should know (optional)"
+          aria-label={t("noteLabel")}
+          placeholder={t("notePlaceholder")}
           value={note}
           onChange={(event) => {
             setNote(event.target.value);
@@ -111,9 +115,9 @@ function HandOver({
         />
         <button
           type="submit"
-          className="inline-flex h-[32px] flex-none cursor-pointer items-center rounded-lg bg-foreground px-3.5 text-[12.5px] font-semibold text-background hover:bg-foreground/90"
+          className="inline-flex h-[32px] flex-none cursor-pointer items-center whitespace-nowrap rounded-lg bg-foreground px-3.5 text-[12.5px] font-semibold text-background hover:bg-foreground/90"
         >
-          Done, hand back
+          {t("handBackDone")}
         </button>
       </div>
     </form>
@@ -128,6 +132,8 @@ export function BrowserPanel({
   state: ConversationBrowserState;
   onClose: () => void;
 }) {
+  const t = useTranslations("artifacts.browser");
+  const tc = useTranslations("common");
   const { threadId } = state;
   const viewport = useRef<HTMLDivElement>(null);
   const [still, setStill] = useState<string | null>(null);
@@ -204,11 +210,11 @@ export function BrowserPanel({
       <header className="flex items-center gap-2.5 border-b border-hairline py-3 pl-5 pr-3">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 className="truncate text-[14.5px] font-bold">
-            {state.title || "Browser"}
+            {state.title || t("title")}
           </h2>
           <p className="flex items-center gap-1.5 truncate text-[11px] text-label">
             {state.busy && <Loader2 className="size-3 animate-spin" />}
-            {status(state)}
+            {status(t, state)}
           </p>
         </div>
         {!state.handOver && (
@@ -217,15 +223,15 @@ export function BrowserPanel({
             onClick={() => {
               send(handingBack ? "give_back" : "take_over");
             }}
-            className="inline-flex h-[30px] flex-none cursor-pointer items-center rounded-lg border border-hairline px-3 text-[12.5px] font-semibold text-ink hover:bg-hover"
+            className="inline-flex h-[30px] flex-none cursor-pointer items-center whitespace-nowrap rounded-lg border border-hairline px-3 text-[12.5px] font-semibold text-ink hover:bg-hover"
           >
-            {handingBack ? "Hand back to the agent" : "Take over"}
+            {handingBack ? t("handBack") : t("takeOver")}
           </button>
         )}
         <button
           type="button"
-          aria-label="Hide the browser"
-          title="Hide the browser"
+          aria-label={t("hide")}
+          title={t("hide")}
           onClick={onClose}
           className="flex size-8 flex-none items-center justify-center rounded-lg text-subtle hover:bg-hover"
         >
@@ -234,7 +240,7 @@ export function BrowserPanel({
       </header>
       <div className="flex items-center gap-1 border-b border-hairline px-2 py-1.5">
         <ToolbarButton
-          label="Back"
+          label={tc("back")}
           disabled={!state.canGoBack}
           onClick={() => {
             send("back");
@@ -243,7 +249,7 @@ export function BrowserPanel({
           <ArrowLeft className="size-3.5" />
         </ToolbarButton>
         <ToolbarButton
-          label="Forward"
+          label={t("forward")}
           disabled={!state.canGoForward}
           onClick={() => {
             send("forward");
@@ -252,7 +258,7 @@ export function BrowserPanel({
           <ArrowRight className="size-3.5" />
         </ToolbarButton>
         <ToolbarButton
-          label="Reload"
+          label={t("reload")}
           onClick={() => {
             send("reload");
           }}
@@ -273,7 +279,7 @@ export function BrowserPanel({
           }}
         >
           <input
-            aria-label="Address"
+            aria-label={t("address")}
             value={draft ?? displayUrl(state.url)}
             onFocus={(event) => {
               setDraft(state.url);

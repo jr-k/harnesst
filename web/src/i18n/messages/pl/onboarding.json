@@ -1,0 +1,22 @@
+{
+	"models": {
+		"title": "Połącz model LLM",
+		"description": "Wybierz sposób płatności, połącz dostawcę, a następnie wybierz modele dostępne w obszarze roboczym. Dane uwierzytelniające są szyfrowane przed zapisaniem.",
+		"howYouPay": "Sposób płatności",
+		"howPaidAria": "Sposób płatności za modele",
+		"billing": {
+			"apiKey": "Klucz API",
+			"apiKeyDescription": "Płać dostawcy za tokeny lub wskaż endpoint Ollama.",
+			"subscription": "Subskrypcja",
+			"subscriptionDescription": "Zaloguj się własnym planem Claude lub ChatGPT."
+		},
+		"yourPlan": "Twój plan",
+		"planDescriptionDesktop": "Jego modele są od razu włączone, a poniżej możesz je dostosować.",
+		"planDescription": "Obsługuje Twoje własne rozmowy i wyzwalacze, a jego modele są od razu włączone. Pozostali członkowie korzystają z klucza API obszaru roboczego lub łączą własny plan w swoim profilu.",
+		"enablingModels": "Włączanie modeli z Twojego planu…",
+		"footerKeys": "Klucze możesz później dodać lub zastąpić w <strong>Ustawienia → Modele</strong>",
+		"footerSubscriptions": "Subskrypcjami możesz później zarządzać w <strong>Profil → Połączone konta</strong>",
+		"continueToAgents": "Przejdź do agentów",
+		"openingAgents": "Otwieranie agentów…"
+	}
+}

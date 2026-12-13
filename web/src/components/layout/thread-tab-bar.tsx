@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import {
 	ArrowLeftToLine,
@@ -54,8 +55,11 @@ interface TabAction {
 	onSelect: () => void;
 }
 
+type TabsT = ReturnType<typeof useTranslations<"layout.tabs">>;
+
 /** The close actions offered for one tab (or, without one, for the bar). */
 function tabActions(
+	t: TabsT,
 	tabs: ThreadTab[],
 	index: number,
 	close: (threadIds: string[]) => void,
@@ -63,7 +67,7 @@ function tabActions(
 ): TabAction[][] {
 	const ids = tabs.map((tab) => tab.threadId);
 	const closeCompleted: TabAction = {
-		label: "Close completed tabs",
+		label: t("closeCompleted"),
 		icon: <CircleCheck />,
 		disabled: completedIds.length === 0,
 		onSelect: () => {
@@ -71,7 +75,7 @@ function tabActions(
 		},
 	};
 	const closeAll: TabAction = {
-		label: "Close all tabs",
+		label: t("closeAll"),
 		icon: <XCircle />,
 		destructive: true,
 		onSelect: () => {
@@ -82,14 +86,14 @@ function tabActions(
 	return [
 		[
 			{
-				label: "Close tab",
+				label: t("closeTab"),
 				icon: <X />,
 				onSelect: () => {
 					close([ids[index]]);
 				},
 			},
 			{
-				label: "Close other tabs",
+				label: t("closeOthers"),
 				icon: <Layers />,
 				disabled: tabs.length < 2,
 				onSelect: () => {
@@ -97,7 +101,7 @@ function tabActions(
 				},
 			},
 			{
-				label: "Close tabs to the left",
+				label: t("closeLeft"),
 				icon: <ArrowLeftToLine />,
 				disabled: index === 0,
 				onSelect: () => {
@@ -105,7 +109,7 @@ function tabActions(
 				},
 			},
 			{
-				label: "Close tabs to the right",
+				label: t("closeRight"),
 				icon: <ArrowRightToLine />,
 				disabled: index === tabs.length - 1,
 				onSelect: () => {
@@ -183,13 +187,14 @@ function useTabThread(threadId: string) {
 }
 
 function TabUnread({ tab }: { tab: ThreadTab }) {
+	const t = useTranslations("layout.tabs");
 	const thread = useTabThread(tab.threadId);
 	if (!thread?.isUnread) return null;
 	return (
 		<span
 			role="img"
-			aria-label="Unread"
-			title="Unread"
+			aria-label={t("unread")}
+			title={t("unread")}
 			className="size-1.5 shrink-0 rounded-full bg-brand dark:bg-panel-terminal"
 		/>
 	);
@@ -197,6 +202,7 @@ function TabUnread({ tab }: { tab: ThreadTab }) {
 
 /** Running, or whether the conversation is completed, as the sidebar shows it. */
 function TabProgress({ tab }: { tab: ThreadTab }) {
+	const t = useTranslations("layout.thread");
 	const running = useActiveRunsStore((state) =>
 		state.confirmedThreadIds.includes(tab.threadId),
 	);
@@ -204,7 +210,7 @@ function TabProgress({ tab }: { tab: ThreadTab }) {
 	if (running) {
 		return (
 			<LoaderCircle
-				aria-label="Running"
+				aria-label={t("running")}
 				className="size-3 shrink-0 animate-spin text-meta"
 			/>
 		);
@@ -214,8 +220,8 @@ function TabProgress({ tab }: { tab: ThreadTab }) {
 	return (
 		<span
 			role="img"
-			aria-label={completed ? "Completed" : "Open"}
-			title={completed ? "Completed" : "Open"}
+			aria-label={completed ? t("completed") : t("open")}
+			title={completed ? t("completed") : t("open")}
 			className={cn(
 				"flex size-3 shrink-0 items-center justify-center rounded-full border",
 				completed
@@ -266,6 +272,7 @@ function DesktopTab({
 	tabRef: (element: HTMLDivElement | null) => void;
 	frozenWidth: number | null;
 }) {
+	const t = useTranslations("layout.tabs");
 	const [menuOpen, setMenuOpen] = useState(false);
 	const title = threadTabTitle(tab);
 	return (
@@ -324,7 +331,7 @@ function DesktopTab({
 					</span>
 					<button
 						type="button"
-						aria-label={`Close ${title}`}
+						aria-label={t("closeNamed", { title })}
 						onClick={onClose}
 						className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-[6px] text-chrome-muted opacity-0 transition-[opacity,colors] hover:bg-chrome-accent hover:text-chrome-foreground group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
 					>
@@ -354,6 +361,7 @@ function MobileTabsSheet({
 	close: (threadIds: string[]) => void;
 	completedIds: string[];
 }) {
+	const t = useTranslations("layout.tabs");
 	const ids = tabs.map((tab) => tab.threadId);
 	const activeId = activeIndex >= 0 ? ids[activeIndex] : null;
 	return (
@@ -363,9 +371,9 @@ function MobileTabsSheet({
 				className="max-h-[85svh] gap-0 rounded-t-[18px] border-sidebar-border bg-sidebar p-0"
 			>
 				<SheetHeader className="border-b border-sidebar-border px-5 pb-4 pt-5 pr-12">
-					<SheetTitle className="text-[18px]">Open tabs</SheetTitle>
+					<SheetTitle className="text-[18px]">{t("sheetTitle")}</SheetTitle>
 					<SheetDescription className="text-[14px] leading-5">
-						{tabs.length === 1 ? "1 conversation" : `${tabs.length} conversations`}
+						{t("conversationCount", { count: tabs.length })}
 					</SheetDescription>
 				</SheetHeader>
 				<ul className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
@@ -403,7 +411,7 @@ function MobileTabsSheet({
 									</button>
 									<button
 										type="button"
-										aria-label={`Close ${title}`}
+										aria-label={t("closeNamed", { title })}
 										onClick={() => {
 											close([tab.threadId]);
 										}}
@@ -423,11 +431,11 @@ function MobileTabsSheet({
 						onClick={() => {
 							close(completedIds);
 						}}
-						className="col-span-2 h-11 touch-manipulation cursor-pointer rounded-[10px] border border-sidebar-border bg-card text-[14px] font-semibold text-sidebar-foreground transition-[background-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+						className="col-span-2 h-11 touch-manipulation cursor-pointer whitespace-nowrap rounded-[10px] border border-sidebar-border bg-card text-[14px] font-semibold text-sidebar-foreground transition-[background-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
 					>
 						{completedIds.length > 0
-							? `Close completed (${completedIds.length})`
-							: "Close completed"}
+							? t("closeCompletedCount", { count: completedIds.length })
+							: t("closeCompletedShort")}
 					</button>
 					<button
 						type="button"
@@ -435,18 +443,18 @@ function MobileTabsSheet({
 						onClick={() => {
 							close(ids.filter((id) => id !== activeId));
 						}}
-						className="h-11 touch-manipulation cursor-pointer rounded-[10px] border border-sidebar-border bg-card text-[14px] font-semibold text-sidebar-foreground transition-[background-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+						className="h-11 touch-manipulation cursor-pointer whitespace-nowrap rounded-[10px] border border-sidebar-border bg-card px-2 text-[14px] font-semibold text-sidebar-foreground transition-[background-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
 					>
-						Close others
+						{t("closeOthersShort")}
 					</button>
 					<button
 						type="button"
 						onClick={() => {
 							close(ids);
 						}}
-						className="h-11 touch-manipulation cursor-pointer rounded-[10px] bg-foreground text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] active:scale-[0.98]"
+						className="h-11 touch-manipulation cursor-pointer whitespace-nowrap rounded-[10px] bg-foreground px-2 text-[14px] font-semibold text-background shadow-raised transition-[background-color,transform] active:scale-[0.98]"
 					>
-						Close all
+						{t("closeAllShort")}
 					</button>
 				</div>
 			</SheetContent>
@@ -460,6 +468,7 @@ function MobileTabsSheet({
  * adds its tab; the tabs are saved per user and workspace.
  */
 export function ThreadTabBar() {
+	const t = useTranslations("layout.tabs");
 	const pathname = usePathname();
 	const router = useRouter();
 	const { isMobile } = useSidebar();
@@ -656,7 +665,7 @@ export function ThreadTabBar() {
 								{isActive && (
 									<button
 										type="button"
-										aria-label={`Close ${title}`}
+										aria-label={t("closeNamed", { title })}
 										onClick={() => {
 											close([tab.threadId]);
 										}}
@@ -671,7 +680,7 @@ export function ThreadTabBar() {
 				</div>
 				<button
 					type="button"
-					aria-label={`Show all ${tabs.length} open tabs`}
+					aria-label={t("showAll", { count: tabs.length })}
 					onClick={() => {
 						setSheetOpen(true);
 					}}
@@ -702,7 +711,7 @@ export function ThreadTabBar() {
 		<div className="flex h-full min-w-0 flex-1 items-center gap-1">
 			<nav
 				ref={stripRef}
-				aria-label="Open conversations"
+				aria-label={t("openConversations")}
 				onPointerLeave={() => {
 					setFrozenTabWidth(null);
 				}}
@@ -713,7 +722,7 @@ export function ThreadTabBar() {
 						key={tab.threadId}
 						tab={tab}
 						active={index === activeIndex}
-						groups={tabActions(tabs, index, close, completedTabIds)}
+						groups={tabActions(t, tabs, index, close, completedTabIds)}
 						frozenWidth={frozenTabWidth}
 						onClose={() => {
 							const width = tabElements.current
@@ -732,8 +741,8 @@ export function ThreadTabBar() {
 			{newChatAgentId && (
 				<Link
 					href={`/agents/${encodeURIComponent(newChatAgentId)}/chat`}
-					aria-label="New conversation"
-					title="New conversation"
+					aria-label={t("newConversation")}
+					title={t("newConversation")}
 					// Keep the composer focused when it is already the new conversation.
 					onMouseDown={(event) => {
 						event.preventDefault();
@@ -748,15 +757,15 @@ export function ThreadTabBar() {
 					<DropdownMenuPrimitive.Trigger asChild>
 						<button
 							type="button"
-							aria-label="Tab options"
-							title="Tab options"
+							aria-label={t("options")}
+							title={t("options")}
 							className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-chrome-muted transition-colors hover:bg-chrome-accent hover:text-chrome-foreground data-[state=open]:bg-chrome-accent data-[state=open]:text-chrome-foreground"
 						>
 							<MoreHorizontal className="size-4" />
 						</button>
 					</DropdownMenuPrimitive.Trigger>
 					<TabMenuContent
-						groups={tabActions(tabs, activeIndex, close, completedTabIds)}
+						groups={tabActions(t, tabs, activeIndex, close, completedTabIds)}
 					/>
 				</DropdownMenuPrimitive.Root>
 			)}

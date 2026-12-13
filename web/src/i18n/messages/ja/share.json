@@ -1,0 +1,55 @@
+{
+	"metaTitle": "共有された会話",
+	"unavailableTitle": "会話を利用できません",
+	"unavailableDescription": "このリンクは無効か、公開が取り消されています。",
+	"published": "{date}に公開",
+	"memoriesOn": "メモリ オン",
+	"memoriesOff": "メモリ オフ",
+	"activitySummary": "{messages, plural, other {#件のメッセージ}}と{tools, plural, other {#回のツール呼び出し}}",
+	"messageCount": "{count, plural, other {#件のメッセージ}}",
+	"callCount": "/ {count, plural, other {#回の呼び出し}}",
+	"readOnly": "読み取り専用",
+	"reasoning": "推論",
+	"promptSent": "プロンプト送信: {date}",
+	"responseTime": "応答時間: {duration}",
+	"codeExecution": "コード実行",
+	"webSearch": "Web 検索",
+	"imageUnavailable": "この共有画像は利用できません。",
+	"downloadFile": "{filename}をダウンロード",
+	"fileSizeUnavailable": "{size} / 利用不可",
+	"units": {
+		"bytes": "{size} B",
+		"kilobytes": "{size} KB",
+		"megabytes": "{size} MB"
+	},
+	"toolCall": {
+		"completed": "完了",
+		"failed": "失敗",
+		"incomplete": "未完了",
+		"truncated": "プレビューを表示しています。元の結果は{count, plural, other {#文字}}です。"
+	},
+	"activity": {
+		"title": "会話のアクティビティ",
+		"yourMessages": "あなたのメッセージ",
+		"assistantMessages": "アシスタントのメッセージ",
+		"completedToolCalls": "完了したツール呼び出し",
+		"failedToolCalls": "失敗したツール呼び出し",
+		"incompleteToolCalls": "未完了のツール呼び出し",
+		"explanation": "ツール呼び出しとは、MCP サーバーまたはサンドボックスに要求された1つの操作のことです。"
+	},
+	"cost": {
+		"unavailable": "コストを取得できません",
+		"details": "コストの詳細",
+		"modelCalls": "モデル呼び出し",
+		"tokens": "トークン",
+		"cost": "コスト",
+		"total": "合計",
+		"knownSubtotal": "判明分の小計",
+		"input": "入力",
+		"cachedInput": "キャッシュ済み入力",
+		"cacheWrite": "キャッシュ書き込み",
+		"output": "出力",
+		"incompleteSubtotal": "{total, plural, other {#回のモデル呼び出し}}のうち{unpriced}回は価格または使用量がありません。この小計には価格のある呼び出しのみが含まれます。",
+		"incompleteTotal": "{total, plural, other {#回のモデル呼び出し}}のうち{unpriced}回は価格または使用量が記録されていません。"
+	}
+}

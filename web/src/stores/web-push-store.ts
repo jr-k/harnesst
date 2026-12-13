@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { getTranslator } from "@/i18n/translator";
 import * as webPushApi from "@/lib/api/resources/web-push";
 import type {
 	WebPushState,
@@ -125,7 +126,7 @@ export const useWebPushStore = create<WebPushStore>((set) => ({
 			console.error("Could not reconcile Web Push:", error);
 			set({
 				state: "error",
-				error: "Could not check notification status.",
+				error: getTranslator("stores.webPush")("checkFailed"),
 			});
 		}
 	},
@@ -161,7 +162,7 @@ export const useWebPushStore = create<WebPushStore>((set) => ({
 			console.error("Could not enable Web Push:", error);
 			set({
 				state: "error",
-				error: "Could not enable browser notifications.",
+				error: getTranslator("stores.webPush")("enableFailed"),
 			});
 		}
 	},
@@ -189,7 +190,7 @@ export const useWebPushStore = create<WebPushStore>((set) => ({
 			console.error("Could not disable Web Push:", error);
 			set({
 				state: "error",
-				error: "Could not disable browser notifications.",
+				error: getTranslator("stores.webPush")("disableFailed"),
 			});
 		}
 	},

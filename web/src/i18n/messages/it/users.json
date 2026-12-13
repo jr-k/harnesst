@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Amministratore} editor {Editor} member {Membro} other {{role}}}",
+		"owner": "Proprietario"
+	},
+	"roleFilters": {
+		"all": "Tutti",
+		"admin": "Amministratori",
+		"editor": "Editor",
+		"member": "Membri"
+	},
+	"deleteTeam": {
+		"title": "Eliminare “{name}”?",
+		"descriptionWithMembers": "{count, plural, one {# membro verrà rimosso dal team} other {# membri verranno rimossi dal team}} e i collegamenti del team con gli agenti verranno eliminati.",
+		"description": "I collegamenti del team con gli agenti verranno eliminati. Questa azione non può essere annullata.",
+		"confirm": "Elimina team"
+	},
+	"removeUser": {
+		"title": "Rimuovere {name}?",
+		"titleFallback": "Rimuovere questo utente?",
+		"description": "Perderà l’accesso a questo spazio di lavoro e alle sue risorse condivise.",
+		"confirm": "Rimuovi utente",
+		"ariaLabel": "Rimuovi {name}"
+	},
+	"disconnectMcp": {
+		"title": "Disconnettere gli account MCP di {name}?",
+		"titleFallback": "Disconnettere gli account MCP di questo utente?",
+		"description": "I suoi account personali su tutti i server MCP di questo spazio di lavoro vengono disconnessi e dovrà riconnetterli prima di usarli. Le credenziali condivise e gli altri utenti non sono interessati.",
+		"confirm": "Disconnetti account",
+		"menuItem": "Disconnetti account MCP",
+		"summaryTitle": "Account MCP di {name}",
+		"summaryTitleFallback": "Account MCP dell’utente"
+	},
+	"supervise": {
+		"title": "Supervisionare come {name}?",
+		"titleFallback": "Supervisionare come questo utente?",
+		"description": "Agirai con i permessi di questo utente in {workspace}. Un banner arancione resterà visibile finché non esci dalla supervisione.",
+		"confirm": "Avvia supervisione",
+		"inWorkspace": "Supervisiona in {workspace}",
+		"asUser": "Supervisiona come utente"
+	},
+	"noAccess": "Nessun accesso",
+	"permissions": {
+		"allowCreateWorkspaces": "Consenti a {name} di creare spazi di lavoro",
+		"allowDeleteConversations": "Consenti a {name} di eliminare conversazioni",
+		"allowed": "Consentito"
+	},
+	"userFallback": "utente",
+	"userFallbackTitle": "Utente",
+	"teams": {
+		"noTeam": "Nessun team",
+		"newTeam": "Nuovo team",
+		"empty": "Ancora nessun team. Creane uno per raggruppare i membri.",
+		"noMatch": "Nessun team corrisponde a questa ricerca.",
+		"changeColorOf": "Cambia il colore di {name}",
+		"changeColor": "Cambia colore",
+		"viewMembers": "Vedi membri",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {membro} other {membri}}",
+		"agents": "Agenti",
+		"deleteNamed": "Elimina {name}",
+		"editNameAndColor": "Modifica nome e colore"
+	},
+	"lastPrompt": {
+		"justNow": "Proprio ora",
+		"never": "Mai",
+		"running": "Prompt in esecuzione"
+	},
+	"actionsFor": "Azioni per {name}",
+	"unnamed": "Senza nome",
+	"you": "Tu",
+	"columns": {
+		"email": "Email",
+		"lastPrompt": "Ultimo prompt",
+		"thisMonth": "Questo mese",
+		"workspaces": "Spazi",
+		"role": "Ruolo",
+		"createWorkspaces": "Creare spazi",
+		"deleteConversations": "Eliminare conversazioni",
+		"team": "Team"
+	},
+	"viewWorkspaces": "Vedi gli spazi di lavoro di {name}",
+	"page": {
+		"title": "Utenti",
+		"introOwner": "Supervisiona gli utenti di tutta l’istanza e controlla il loro accesso agli spazi di lavoro.",
+		"intro": "Gestisci chi fa parte del tuo spazio di lavoro e cosa può fare.",
+		"searchTeams": "Cerca team…",
+		"searchUsers": "Cerca utenti…",
+		"inviteUser": "Invita utente"
+	},
+	"workspacesDialog": {
+		"title": "Spazi di lavoro di {name}",
+		"count": "{count, plural, one {# spazio di lavoro} other {# spazi di lavoro}}"
+	},
+	"forbidden": {
+		"title": "Privilegi insufficienti",
+		"message": "Non hai il permesso di eseguire questa azione."
+	},
+	"tabs": {
+		"users": "Utenti",
+		"teams": "Team"
+	},
+	"teamFilter": {
+		"active": "Filtro team: {name}",
+		"label": "Filtra per team",
+		"all": "Tutti i team",
+		"clear": "Rimuovi il filtro {name}",
+		"clearFallback": "Rimuovi il filtro team"
+	},
+	"empty": {
+		"filtered": "Nessun utente corrisponde ai filtri.",
+		"instance": "Nessun utente in questa istanza.",
+		"workspace": "Nessun membro in questo spazio di lavoro."
+	},
+	"itemLabel": "{count, plural, one {utente} other {utenti}}",
+	"invites": {
+		"title": "Inviti in sospeso",
+		"invitedBy": "Invitato {time}, da {name}",
+		"roleInvite": "{role, select, admin {Invito amministratore} editor {Invito editor} member {Invito membro} other {Invito {role}}}",
+		"copied": "Copiato!",
+		"copyLink": "Copia link",
+		"revoke": "Revoca"
+	},
+	"teamDialog": {
+		"editTitle": "Modifica team",
+		"newTitle": "Nuovo team",
+		"description": "Raggruppa i membri perché condividano un insieme di agenti",
+		"namePlaceholder": "es. Marketing",
+		"color": "Colore",
+		"colorOption": "Colore {color}",
+		"customColor": "Colore personalizzato",
+		"customTeamColor": "Colore del team personalizzato",
+		"hexColor": "Colore esadecimale",
+		"create": "Crea team"
+	},
+	"inviteDialog": {
+		"title": "Invita un membro",
+		"description": "Invita qualcuno in uno spazio di lavoro e, se vuoi, assegnagli un team.",
+		"shareLink": "Condividi questo link con <strong>{email}</strong> per invitarlo nello spazio di lavoro.",
+		"inviteLink": "Link di invito",
+		"copied": "Copiato!",
+		"email": "Email",
+		"emailPlaceholder": "collega@esempio.com",
+		"workspace": "Spazio di lavoro",
+		"role": "Ruolo",
+		"team": "Team <optional>(facoltativo)</optional>",
+		"noTeam": "Nessun team",
+		"create": "Crea invito"
+	},
+	"teamAgents": {
+		"title": "Agenti di {team}",
+		"titleFallback": "Agenti di questo team",
+		"description": "I membri di questo team possono usare gli agenti che scegli.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# agente aggiunto} other {# agenti aggiunti}}, {removed, plural, one {# rimosso} other {# rimossi}}.",
+		"toastAdded": "{count, plural, one {# agente aggiunto} other {# agenti aggiunti}} a {team}.",
+		"toastRemoved": "{count, plural, one {# agente rimosso} other {# agenti rimossi}} da {team}.",
+		"narrowed": "{count, plural, one {{names} oggi è visibile a tutto lo spazio di lavoro. Una volta aggiunto, lo vedranno solo i membri di {team}.} other {{names} oggi sono visibili a tutto lo spazio di lavoro. Una volta aggiunti, li vedranno solo i membri di {team}.}}",
+		"orphaned": "{count, plural, one {{names} non ha altri team. Chi deve vederlo d’ora in poi?} other {{names} non hanno altri team. Chi deve vederli d’ora in poi?}}",
+		"fallbacks": {
+			"personal": "Personale",
+			"personalHint": "Solo il proprietario",
+			"workspace": "Spazio di lavoro",
+			"workspaceHint": "Tutti i membri"
+		}
+	}
+}

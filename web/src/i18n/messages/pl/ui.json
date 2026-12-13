@@ -1,0 +1,157 @@
+{
+	"loading": "Ładowanie",
+	"working": "Przetwarzanie…",
+	"searchPlaceholder": "Szukaj…",
+	"alert": {
+		"dismiss": "Zamknij"
+	},
+	"agentIcon": {
+		"failed": "Nie udało się wygenerować ikony.",
+		"downloadJpg": "Pobierz JPG",
+		"downloadPng": "Pobierz PNG",
+		"title": "Ikona {name}",
+		"fallbackName": "Agent",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Wybrany element",
+		"searchLabel": "Szukaj: {label}",
+		"searching": "Wyszukiwanie…",
+		"failed": "Nie udało się załadować wyszukiwania.",
+		"noResults": "Nie znaleziono wyników."
+	},
+	"bulk": {
+		"selectAllCount": "Zaznacz {count, plural, one {# element} few {wszystkie # elementy} many {wszystkie # elementów} other {wszystkie # elementu}}",
+		"selectAll": "Zaznacz wszystko",
+		"unselectAll": "Odznacz wszystko",
+		"selectedCount": "Zaznaczono: {count}"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Nie udało się wykonać tej czynności.",
+		"protected": "{count, plural, one {# zaznaczony element jest chroniony i pozostanie bez zmian.} few {# zaznaczone elementy są chronione i pozostaną bez zmian.} many {# zaznaczonych elementów jest chronionych i pozostanie bez zmian.} other {# zaznaczonego elementu jest chronione i pozostanie bez zmian.}}",
+		"acknowledge": "Potwierdź nieodwracalną operację zbiorczą",
+		"failures": "{count, plural, one {Nie udało się przetworzyć # elementu.} few {Nie udało się przetworzyć # elementów.} many {Nie udało się przetworzyć # elementów.} other {Nie udało się przetworzyć # elementu.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Coś poszło nie tak. Spróbuj ponownie."
+	},
+	"colors": {
+		"color": "Kolor {color}",
+		"custom": "Własny kolor"
+	},
+	"folderColor": {
+		"title": "Kolor folderu",
+		"custom": "Własny kolor folderu",
+		"default": "Kolor domyślny"
+	},
+	"dataTable": {
+		"empty": "Brak wyników.",
+		"sortBy": "Sortuj według: {label}",
+		"sortedAscending": "{label}, sortowanie rosnące",
+		"sortedDescending": "{label}, sortowanie malejące",
+		"previousPage": "Poprzednia strona",
+		"nextPage": "Następna strona",
+		"page": "Strona {page}",
+		"range": "<mono>{start}–{end}</mono> z <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> z <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Więcej działań"
+	},
+	"emojiPicker": {
+		"search": "Szukaj",
+		"clear": "Wyczyść",
+		"categories": {
+			"suggested": "Często używane",
+			"custom": "Własne emoji",
+			"smileysPeople": "Buźki i ludzie",
+			"animalsNature": "Zwierzęta i przyroda",
+			"foodDrink": "Jedzenie i napoje",
+			"travelPlaces": "Podróże i miejsca",
+			"activities": "Aktywności",
+			"objects": "Przedmioty",
+			"symbols": "Symbole",
+			"flags": "Flagi"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Domyślna",
+		"collapseAll": "Zwiń wszystko",
+		"expandAll": "Rozwiń wszystko"
+	},
+	"groupPicker": {
+		"label": "Grupa",
+		"optional": "(opcjonalnie)",
+		"placeholder": "Nazwa grupy",
+		"clear": "Wyczyść grupę",
+		"search": "Wyszukaj lub utwórz grupę…",
+		"create": "Utwórz „{name}”",
+		"empty": "Wpisz nazwę grupy"
+	},
+	"imageUpload": {
+		"label": "Obraz",
+		"hint": "JPEG, PNG lub WebP, przycięty do 512×512",
+		"replace": "Zastąp"
+	},
+	"calendar": {
+		"previousMonth": "Poprzedni miesiąc",
+		"nextMonth": "Następny miesiąc"
+	},
+	"searchSelect": {
+		"noMatch": "Brak pasującego filtra"
+	},
+	"select": {
+		"noOptions": "Brak opcji"
+	},
+	"sidebar": {
+		"title": "Pasek boczny",
+		"description": "Wyświetla pasek boczny na urządzeniach mobilnych.",
+		"resize": "Zmień rozmiar paska bocznego",
+		"close": "Zamknij pasek boczny",
+		"toggle": "Przełącz pasek boczny"
+	},
+	"threadSource": {
+		"web": "W aplikacji",
+		"api": "Zewnętrzne",
+		"trigger": "Wyzwalacz",
+		"initiatedFrom": "Rozmowa rozpoczęta z: {source}"
+	},
+	"threadBadge": {
+		"new": "Nowa",
+		"awaitingApproval": "Czeka na Twoje zatwierdzenie"
+	},
+	"toolState": {
+		"alwaysAllow": "Zawsze zezwalaj",
+		"needsApproval": "Wymaga zatwierdzenia",
+		"disabled": "Wyłączone"
+	},
+	"viewToggle": {
+		"table": "Widok tabeli",
+		"cards": "Widok kart"
+	},
+	"visibility": {
+		"label": "Widoczność",
+		"personal": "Osobista",
+		"workspace": "Obszar roboczy",
+		"teams": "Zespoły",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Widoczne dla zespołów",
+		"selectedTeam": "Wybrany zespół",
+		"searchTeams": "Szukaj zespołów…",
+		"noTeams": "Nie znaleziono zespołów",
+		"selectAtLeastOneTeam": "Wybierz co najmniej jeden zespół.",
+		"picker": {
+			"personal": "Tylko Ty i administratorzy obszaru roboczego",
+			"workspace": "Wszyscy członkowie obszaru roboczego",
+			"teams": "Członkowie wybranych zespołów"
+		},
+		"filter": {
+			"all": "Wszystkie",
+			"allDescription": "Każda widoczność",
+			"personal": "Tylko właściciele i administratorzy obszaru roboczego",
+			"workspace": "Widoczne dla wszystkich członków obszaru roboczego",
+			"teams": "Widoczne dla wybranych zespołów"
+		}
+	}
+}

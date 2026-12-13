@@ -11,6 +11,7 @@ import {
 import { toast } from "sonner";
 import { create } from "zustand";
 
+import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import {
 	allowedZones,
@@ -69,7 +70,9 @@ async function performDrop(drop: ProjectDrop) {
 			await projects.refreshProjectDetail(drop.projectId);
 		}
 	} catch (error) {
-		toast.error(getApiErrorMessage(error, "This item could not be moved."));
+		toast.error(
+			getApiErrorMessage(error, getTranslator("projects.dnd")("moveFailed")),
+		);
 	}
 }
 

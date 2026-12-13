@@ -19,12 +19,10 @@
 			<main class="pane">
 				<form id="choose" class="view" hidden novalidate>
 					<img class="mark" src="logo.svg" alt="" width="58" height="48" />
-					<h1>Welcome to Harnesst</h1>
-					<p class="lead">
-						Choose where your agents run. You can switch later from the File menu.
-					</p>
+					<h1 data-i18n="welcome"></h1>
+					<p class="lead" data-i18n="lead"></p>
 
-					<div class="group" role="radiogroup" aria-label="Where Harnesst runs">
+					<div class="group" role="radiogroup" data-i18n-label="modes">
 						<label class="option">
 							<input type="radio" name="mode" value="local" checked />
 							<svg class="pict" viewBox="0 0 44 34" aria-hidden="true">
@@ -42,10 +40,8 @@
 								<path class="body" d="M3 27.5h38l-1.4 2a2 2 0 0 1-1.6.9H6a2 2 0 0 1-1.6-.9z" />
 							</svg>
 							<span class="text">
-								<span class="label">On this computer</span>
-								<span class="description">
-									Agents, conversations and credentials stay on this machine.
-								</span>
+								<span class="label" data-i18n="local"></span>
+								<span class="description" data-i18n="localDescription"></span>
 							</span>
 							<span class="check" aria-hidden="true">
 								<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
@@ -78,10 +74,8 @@
 									<circle class="led" cx="14" cy="25" r="1.8" />
 								</svg>
 								<span class="text">
-									<span class="label">Connect to a server</span>
-									<span class="description">
-										Use a Harnesst server run by you or your company.
-									</span>
+									<span class="label" data-i18n="remote"></span>
+									<span class="description" data-i18n="remoteDescription"></span>
 								</span>
 								<span class="check" aria-hidden="true">
 									<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
@@ -95,14 +89,14 @@
 									autocomplete="url"
 									spellcheck="false"
 									placeholder="https://harnesst.example.com"
-									aria-label="Server address"
+									data-i18n-label="serverAddress"
 								/>
 								<p id="remote-error" class="error" role="alert" hidden></p>
 							</div>
 						</div>
 					</div>
 
-					<button id="submit" type="submit" class="primary wide">Run locally</button>
+					<button id="submit" type="submit" class="primary wide"></button>
 				</form>
 
 				<section id="starting" class="view" hidden>
@@ -113,19 +107,19 @@
 							<span class="disc"><img src="logo.svg" alt="" width="58" height="48" /></span>
 						</div>
 					</div>
-					<h1 id="starting-title">Starting Harnesst</h1>
+					<h1 id="starting-title"></h1>
 					<p class="step-label" id="step-label" aria-live="polite"></p>
 					<ol class="steps" id="steps" aria-hidden="true"></ol>
 					<p class="hint" id="starting-hint"></p>
 				</section>
 
 				<section id="failed" class="view" hidden>
-					<h1>Harnesst could not start</h1>
+					<h1 data-i18n="failed"></h1>
 					<p class="message" id="failed-message"></p>
 					<div class="actions">
-						<button id="retry" type="button" class="primary">Try again</button>
-						<button id="show-logs" type="button" class="secondary">Show logs</button>
-						<button id="change-mode" type="button" class="link">Choose another mode</button>
+						<button id="retry" type="button" class="primary" data-i18n="retry"></button>
+						<button id="show-logs" type="button" class="secondary" data-i18n="showLogs"></button>
+						<button id="change-mode" type="button" class="link" data-i18n="changeMode"></button>
 					</div>
 				</section>
 			</main>
@@ -153,7 +147,7 @@
 				<div class="emblem">
 					<span class="halo"></span>
 					<img src="logo.svg" alt="" width="58" height="48" />
-					<p>Your MCP-powered AI assistants</p>
+					<p data-i18n="tagline"></p>
 				</div>
 			</aside>
 		</div>

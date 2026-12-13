@@ -1,0 +1,101 @@
+{
+	"refusal": {
+		"title": "Mô hình đã từ chối phản hồi"
+	},
+	"error": {
+		"dismiss": "Bỏ qua lỗi"
+	},
+	"todoList": {
+		"progress": "{completed}/{total} {total, plural, other {nhiệm vụ}}"
+	},
+	"loader": {
+		"title": "Đang tải"
+	},
+	"modelSelector": {
+		"logoAlt": "Logo {provider}"
+	},
+	"message": {
+		"externalLink": {
+			"title": "Mở liên kết bên ngoài?",
+			"description": "Liên kết này dẫn tới một trang web bên ngoài:",
+			"confirm": "Mở liên kết"
+		}
+	},
+	"contextFileLinks": {
+		"open": "Mở {path}"
+	},
+	"streamdown": {
+		"close": "Đóng",
+		"copied": "Đã sao chép",
+		"copyCode": "Sao chép mã",
+		"copyLink": "Sao chép liên kết",
+		"copyTable": "Sao chép bảng",
+		"copyTableAsCsv": "Sao chép bảng dạng CSV",
+		"copyTableAsMarkdown": "Sao chép bảng dạng Markdown",
+		"copyTableAsTsv": "Sao chép bảng dạng TSV",
+		"downloadDiagram": "Tải xuống sơ đồ",
+		"downloadDiagramAsMmd": "Tải xuống sơ đồ dạng MMD",
+		"downloadDiagramAsPng": "Tải xuống sơ đồ dạng PNG",
+		"downloadDiagramAsSvg": "Tải xuống sơ đồ dạng SVG",
+		"downloadFile": "Tải xuống tệp",
+		"downloadImage": "Tải xuống hình ảnh",
+		"downloadTable": "Tải xuống bảng",
+		"downloadTableAsCsv": "Tải xuống bảng dạng CSV",
+		"downloadTableAsMarkdown": "Tải xuống bảng dạng Markdown",
+		"errorMermaid": "Không thể hiển thị biểu đồ Mermaid",
+		"exitFullscreen": "Thoát toàn màn hình",
+		"externalLinkWarning": "Bạn sắp truy cập một trang web bên ngoài.",
+		"imageNotAvailable": "Hình ảnh không khả dụng",
+		"mermaidAriaLabel": "Biểu đồ Mermaid",
+		"openExternalLink": "Mở liên kết bên ngoài?",
+		"openLink": "Mở liên kết",
+		"resetView": "Đặt lại thu phóng và vị trí",
+		"viewFullscreen": "Xem toàn màn hình",
+		"zoomIn": "Phóng to",
+		"zoomOut": "Thu nhỏ"
+	},
+	"markdownTable": {
+		"download": "Tải xuống bảng",
+		"downloadAs": "Tải xuống bảng dạng {format}",
+		"viewFullscreen": "Xem toàn màn hình",
+		"exitFullscreen": "Thoát toàn màn hình"
+	},
+	"attachments": {
+		"source": "Nguồn",
+		"image": "Hình ảnh",
+		"attachment": "Tệp đính kèm",
+		"attachmentPreview": "Xem trước tệp đính kèm"
+	},
+	"chainOfThought": {
+		"working": "Đang làm việc",
+		"worked": "Đã làm việc",
+		"toolCalls": "{count, plural, other {<n>#</n> lệnh gọi công cụ}}",
+		"subagents": "{count, plural, other {<n>#</n> tác tử con}}",
+		"thinking": "Đang suy nghĩ…",
+		"reasoning": "Đang suy luận",
+		"reasoned": "Đã suy luận",
+		"needsApproval": "Cần phê duyệt",
+		"needsInput": "Cần thông tin"
+	},
+	"threadMap": {
+		"rank": "Lời nhắc <n>{rank}</n>/{total}",
+		"responseTime": "Thời gian phản hồi: {duration}",
+		"showMap": "Hiện sơ đồ lời nhắc",
+		"mapLabel": "Sơ đồ lời nhắc của cuộc trò chuyện",
+		"goToPrompt": "Đi tới lời nhắc {number}: {text}",
+		"withAttachments": "Lời nhắc có tệp đính kèm"
+	},
+	"promptInput": {
+		"removeAttachment": "Gỡ tệp đính kèm",
+		"attachmentsUnsupported": "Mô hình này không hỗ trợ tệp đính kèm",
+		"uploadFiles": "Tải tệp lên",
+		"placeholder": "Tôi có thể giúp gì cho bạn?",
+		"errors": {
+			"noneAccepted": "Không có tệp nào khớp với các loại được chấp nhận.",
+			"allTooLarge": "Tất cả các tệp đều vượt quá kích thước tối đa.",
+			"tooMany": "Quá nhiều tệp. Một số tệp chưa được thêm.",
+			"someNotAccepted": "Một số tệp không khớp với các loại được chấp nhận.",
+			"someTooLarge": "Một số tệp vượt quá kích thước tối đa."
+		}
+	}
+}

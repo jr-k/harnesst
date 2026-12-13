@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImageOff, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { getActiveLocale, getTranslator } from "@/i18n/translator";
 import {
   Dialog,
   DialogContent,
@@ -66,7 +68,7 @@ function useGalleryImages(load: GalleryLoader) {
               error:
                 error instanceof Error
                   ? error.message
-                  : "This image could not be loaded.",
+                  : getTranslator("artifacts.gallery")("loadFailed"),
             },
           }));
         },
@@ -130,7 +132,7 @@ function formatTakenAt(value: string): string | null {
   const date = new Date(dateOnly ? `${value}T00:00:00` : value);
   if (Number.isNaN(date.getTime())) return null;
   return new Intl.DateTimeFormat(
-    undefined,
+    getActiveLocale(),
     dateOnly
       ? { dateStyle: "long" }
       : { dateStyle: "long", timeStyle: "short" },
@@ -145,8 +147,10 @@ function describeImage(image: GalleryImageData): string | null {
   return parts.length > 0 ? parts.join(" / ") : null;
 }
 
-function altText(image: GalleryImageData, position: number): string {
-  return image.caption ?? describeImage(image) ?? `Image ${position}`;
+type GalleryT = ReturnType<typeof useTranslations<"artifacts.gallery">>;
+
+function altText(t: GalleryT, image: GalleryImageData, position: number): string {
+  return image.caption ?? describeImage(image) ?? t("imageAlt", { position });
 }
 
 function Caption({ image }: { image: GalleryImageData }) {
@@ -173,13 +177,14 @@ function NavButton({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useTranslations("artifacts.gallery");
   const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
   return (
     <button
       type="button"
       disabled={disabled}
       onClick={onClick}
-      aria-label={direction === "previous" ? "Previous image" : "Next image"}
+      aria-label={direction === "previous" ? t("previous") : t("next")}
       className={cn(
         "absolute top-1/2 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-sm transition-opacity hover:bg-card disabled:cursor-default disabled:opacity-35",
         direction === "previous" ? "left-2" : "right-2",
@@ -205,11 +210,13 @@ function Frame({
   onRetry: () => void;
   large?: boolean;
 }) {
+  const t = useTranslations("artifacts.gallery");
+  const tc = useTranslations("common");
   if (!slot) {
     return (
       <div className="flex h-full items-center justify-center text-meta">
         <Loader2 className="size-5 animate-spin" aria-hidden />
-        <span className="sr-only">Loading image {position}</span>
+        <span className="sr-only">{t("loading", { position })}</span>
       </div>
     );
   }
@@ -226,7 +233,7 @@ function Frame({
           onClick={onRetry}
           className="cursor-pointer whitespace-nowrap rounded-[7px] border border-input px-3 py-1 text-[12px] font-medium text-subtle hover:bg-hover hover:text-foreground"
         >
-          Retry
+          {tc("retry")}
         </button>
       </div>
     );
@@ -236,7 +243,7 @@ function Frame({
       unoptimized
       fill
       src={slot.url}
-      alt={altText(image, position)}
+      alt={altText(t, image, position)}
       sizes={large ? "92vw" : "(max-width: 640px) 100vw, 576px"}
       className="object-scale-down"
       draggable={false}
@@ -248,7 +255,7 @@ function Frame({
       onClick={(event) => {
         onOpen(event.timeStamp);
       }}
-      aria-label={`Open image ${position} in full size`}
+      aria-label={t("openFull", { position })}
       className="absolute inset-0 cursor-zoom-in"
     >
       {picture}
@@ -267,6 +274,7 @@ export function ImageGallery({
   gallery: ImageGalleryData;
   load: GalleryLoader;
 }) {
+  const t = useTranslations("artifacts.gallery");
   const { images } = gallery;
   const count = images.length;
   const [index, setIndex] = useState(0);
@@ -303,7 +311,7 @@ export function ImageGallery({
   };
 
   if (!current) return null;
-  const label = gallery.title ?? (multiple ? "Image gallery" : "Image");
+  const label = gallery.title ?? (multiple ? t("gallery") : t("image"));
   const slot = slots[current.id];
   const controls = multiple && (
     <>
@@ -333,7 +341,7 @@ export function ImageGallery({
   return (
     <>
       <section
-        aria-roledescription={multiple ? "carousel" : undefined}
+        aria-roledescription={multiple ? t("carousel") : undefined}
         aria-label={label}
         tabIndex={multiple ? 0 : undefined}
         onKeyDown={onKeyDown}
@@ -370,7 +378,7 @@ export function ImageGallery({
         >
           <DialogTitle className="sr-only">{label}</DialogTitle>
           <DialogDescription className="sr-only">
-            {altText(current, position + 1)}
+            {altText(t, current, position + 1)}
           </DialogDescription>
           <div
             className="relative mt-8 h-[min(78dvh,900px)] touch-pan-y bg-hover"

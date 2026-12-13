@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, MoreVertical, Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Agent, AgentPermission } from "@/types/agents";
 import { agentColorBackground } from "@/lib/colors";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
@@ -32,32 +33,27 @@ interface AgentCardProps {
 
 const ROLE_BADGE_CONFIG: Record<
 	AgentPermission,
-	{ label: string; bg: string; text: string }
+	{ bg: string; text: string }
 > = {
 	owner: {
-		label: "Owner",
 		bg: "bg-hover dark:bg-emerald-950",
 		text: "text-success dark:text-emerald-300",
 	},
 	admin: {
-		label: "Admin",
 		bg: "bg-hover dark:bg-emerald-950",
 		text: "text-success dark:text-emerald-300",
 	},
 	editor: {
-		label: "Editor",
 		bg: "bg-[#f5edda] dark:bg-amber-950",
 		text: "text-[#9a7b3c] dark:text-amber-300",
 	},
 	member: {
-		label: "Member",
 		bg: "bg-hover dark:bg-stone-800",
 		text: "text-label dark:text-stone-400",
 	},
 };
 
 const NO_ACCESS_BADGE = {
-	label: "No access",
 	bg: "bg-[#F3E4E6] dark:bg-rose-950",
 	text: "text-[#A35462] dark:text-rose-300",
 };
@@ -72,6 +68,8 @@ export default function AgentCard({
 	selectionMode = false,
 	onToggleSelection,
 }: AgentCardProps) {
+	const t = useTranslations("agents.card");
+	const tRoles = useTranslations("agents.roles");
 	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const [forbiddenOpen, setForbiddenOpen] = useState(false);
@@ -151,7 +149,7 @@ export default function AgentCard({
 						selected={selected}
 						selectionMode={selectionMode}
 						disabled={!canManage || !onToggleSelection}
-						label={`Select ${agent.name}`}
+						label={t("select", { name: agent.name })}
 						onToggle={(shiftKey) => {
 							onToggleSelection?.(shiftKey);
 						}}
@@ -171,14 +169,14 @@ export default function AgentCard({
 							<span className="truncate">{agent.name}</span>
 							{agent.isDefault && (
 								<Star
-									aria-label="Default agent"
+									aria-label={t("defaultAgent")}
 									className="size-3.5 shrink-0 fill-amber-400 text-amber-500 dark:fill-amber-300 dark:text-amber-300"
 								/>
 							)}
 						</div>
 						{ownerName && (
 							<div className="mt-px truncate text-[11px] text-meta dark:text-muted-foreground">
-								by {ownerName}
+								{t("byOwner", { name: ownerName })}
 							</div>
 						)}
 					</div>
@@ -191,11 +189,14 @@ export default function AgentCard({
 							const badge = agent.currentUserPermission
 								? ROLE_BADGE_CONFIG[agent.currentUserPermission]
 								: NO_ACCESS_BADGE;
+							const badgeLabel = agent.currentUserPermission
+								? tRoles(agent.currentUserPermission)
+								: t("noAccess");
 							return (
 								<span
 									className={`shrink-0 rounded-[4px] px-[9px] py-[3px] text-[10.5px] font-semibold ${badge.bg} ${badge.text}`}
 								>
-									{badge.label}
+									{badgeLabel}
 								</span>
 							);
 						})()}
@@ -221,12 +222,12 @@ export default function AgentCard({
 											className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta opacity-100 transition-all hover:bg-hover hover:text-ink md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:bg-hover data-[state=open]:opacity-100 dark:hover:bg-white/10 dark:hover:text-panel-button"
 										>
 											<MoreVertical className="size-[15px]" />
-											<span className="sr-only">Agent options</span>
+											<span className="sr-only">{t("options")}</span>
 										</button>
 									}
 									items={[
 										{
-											label: "Duplicate",
+											label: t("duplicate"),
 											icon: <Copy />,
 											onClick: () => {
 												void duplicateAgent(agent.id);
@@ -241,7 +242,7 @@ export default function AgentCard({
 
 				{/* Description — 2-line clamp, reserves height so rows align */}
 				<p className="mb-3 min-h-[38px] flex-1 font-[family-name:var(--font-dm-sans)] text-[12.5px] leading-[1.5] text-subtle dark:text-muted-foreground line-clamp-2">
-					{agent.description || "No description provided."}
+					{agent.description || t("noDescription")}
 				</p>
 
 				{/* Meta — MCP server icons (left) · subagents (right) */}
@@ -337,8 +338,8 @@ export default function AgentCard({
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="No access"
-				message="You don't have permission to view this agent. Ask the agent's owner or a workspace admin to grant you access."
+				title={t("noAccess")}
+				message={t("noAccessMessage")}
 			/>
 		</>
 	);

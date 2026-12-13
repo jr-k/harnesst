@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { humanizeToolName } from "@/components/ai-elements/chain-of-thought";
 import { SandboxIcon } from "@/components/sandbox-icon";
 import { Switch } from "@/components/ui/switch";
@@ -11,14 +12,14 @@ import type { Sandbox } from "@/types/sandboxes";
 // The filesystem tools deepagents gives a sandboxed agent. The sandbox
 // itself is opened by the runtime before every run — there is no tool for it.
 const SANDBOX_TOOLS = [
-	{ name: "execute", description: "Run shell commands in the environment" },
-	{ name: "ls", description: "List files in a directory with metadata (size, modified time)" },
-	{ name: "read_file", description: "Read file contents with line numbers, supports offset/limit for large files" },
-	{ name: "write_file", description: "Create new files" },
-	{ name: "edit_file", description: "Perform exact string replacements in files (with global replace mode)" },
-	{ name: "glob", description: "Find files matching patterns (e.g., **/*.py)" },
-	{ name: "grep", description: "Search file contents with multiple output modes (files only, content with context, or counts)" },
-];
+	"execute",
+	"ls",
+	"read_file",
+	"write_file",
+	"edit_file",
+	"glob",
+	"grep",
+] as const;
 
 interface AgentSandboxProps {
 	sandbox: Sandbox;
@@ -45,6 +46,8 @@ export default function AgentSandbox({
 }: AgentSandboxProps) {
 	// Matches the MCP server cards: collapsed on page open.
 	const [isExpanded, setIsExpanded] = useState(false);
+	const t = useTranslations("agents.sandbox");
+	const tShared = useTranslations("agents.common");
 
 	return (
 		<div
@@ -57,7 +60,7 @@ export default function AgentSandbox({
 				onClick={() => {
 					setIsExpanded(!isExpanded);
 				}}
-				aria-label={isExpanded ? "Collapse" : "Expand"}
+				aria-label={isExpanded ? tShared("collapse") : tShared("expand")}
 				aria-expanded={isExpanded}
 				className="flex w-full cursor-pointer items-center gap-2.5 bg-card px-4 py-3 text-left"
 			>
@@ -88,14 +91,14 @@ export default function AgentSandbox({
 					<div className="flex items-center gap-3 border-b border-hover bg-hover px-4 py-3 dark:border-white/5 dark:bg-white/5">
 						<div className="min-w-0 flex-1">
 							<p className="text-[12.5px] font-semibold text-foreground">
-								{mode === "trigger" ? "This trigger" : "New conversations"}
+								{mode === "trigger" ? tShared("thisTrigger") : tShared("newConversations")}
 							</p>
 							<p className="mt-0.5 text-[11.5px] text-muted-foreground">
 								{mode === "trigger"
-									? "Allow this sandbox during automated runs"
+									? t("allowDuringRuns")
 									: defaultsOverridden
-										? "Lazy mode enables it in every conversation"
-										: "Enable this sandbox by default"}
+										? tShared("lazyEnablesIt")
+										: t("enableByDefault")}
 							</p>
 						</div>
 						<Switch
@@ -110,22 +113,22 @@ export default function AgentSandbox({
 							}}
 							aria-label={
 								mode === "trigger"
-									? `Allow ${sandbox.name} for this trigger`
-									: `Enable ${sandbox.name} by default in new conversations`
+									? tShared("allowForTrigger", { name: sandbox.name })
+									: tShared("enableByDefaultAria", { name: sandbox.name })
 							}
 						/>
 					</div>
 					<div className="max-h-80 overflow-y-auto [scrollbar-width:thin]">
 						{SANDBOX_TOOLS.map((tool) => (
 							<div
-								key={tool.name}
+								key={tool}
 								className="border-b border-hover px-4 py-2.5 last:border-b-0 dark:border-white/5"
 							>
 								<span className="block truncate text-[13.5px] font-semibold text-foreground">
-									{humanizeToolName(tool.name)}
+									{humanizeToolName(tool)}
 								</span>
 								<span className="mt-px block text-xs text-muted-foreground">
-									{tool.description}
+									{t(`tools.${tool}`)}
 								</span>
 							</div>
 						))}
@@ -138,7 +141,7 @@ export default function AgentSandbox({
 									onRemove?.();
 								}}
 							>
-								Disable {sandbox.name}
+								{t("disable", { name: sandbox.name })}
 							</button>
 						</div>
 					)}

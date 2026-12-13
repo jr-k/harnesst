@@ -1,0 +1,82 @@
+{
+	"workspaces": {
+		"loadingLabel": "워크스페이스 불러오는 중",
+		"loading": "워크스페이스를 불러오는 중…"
+	},
+	"mcpOAuth": {
+		"invalidUrl": "인증 URL이 올바르지 않아요.",
+		"missingSignIn": "이 서버에는 수동 OAuth에 필요한 별도 로그인 페이지가 없어요.",
+		"allowPopups": "이 사이트의 팝업을 허용한 다음 다시 시도하세요.",
+		"clipboardEmpty": "클립보드가 비어 있어요.",
+		"clipboardFailed": "클립보드를 읽을 수 없어요. 대신 전체 주소를 입력란에 붙여 넣으세요.",
+		"pasteAddress": "브라우저의 전체 주소를 붙여 넣으세요.",
+		"finishFailed": "연결을 완료할 수 없어요. 인증을 다시 시작한 후 다시 시도하세요.",
+		"connected": "{name}이(가) 연결됐어요.",
+		"refreshFailed": "연결됐지만 이 페이지를 자동으로 새로고침할 수 없어요.",
+		"title": "{name} 연결",
+		"titleFallback": "MCP 서버 연결",
+		"description": "먼저 로그인한 다음, 인증을 시작하고 리디렉션 주소를 가져오세요.",
+		"stepsLabel": "OAuth 연결 단계",
+		"stepsTitle": "연결 단계",
+		"steps": {
+			"signIn": "서비스에 로그인",
+			"redirect": "리디렉션 주소 가져오기",
+			"callback": "콜백 주소 붙여 넣기"
+		},
+		"signIn": {
+			"title": "{name}에 로그인",
+			"titleFallback": "서비스에 로그인",
+			"body": "먼저 서비스를 열고 로그인을 완료하세요. 이 단계에서는 OAuth가 시작되지 않으며 127.0.0.1로 리디렉션되지 않아요.",
+			"open": "{name} 열기",
+			"openFallback": "서비스 열기"
+		},
+		"redirect": {
+			"title": "리디렉션 주소 가져오기",
+			"body": "이제 인증을 시작하세요. 서비스가 다시 열리고, 승인하면 브라우저가 127.0.0.1로 리디렉션돼요.",
+			"note": "브라우저에 연결할 수 없다는 메시지가 표시될 수 있어요. 정상적인 동작이에요. 전체 주소를 복사할 수 있도록 해당 페이지를 열어 두세요.",
+			"button": "리디렉션 주소 가져오기"
+		},
+		"callback": {
+			"title": "콜백 주소 붙여 넣기",
+			"body": "브라우저 주소 표시줄에서 127.0.0.1로 시작하는 전체 주소를 복사한 다음 아래에 붙여 넣으세요.",
+			"paste": "클립보드에서 주소 붙여 넣기",
+			"label": "콜백 주소",
+			"sensitive": "콜백 주소는 민감한 임시 정보예요. 공유하지 마세요."
+		}
+	},
+	"onboarding": {
+		"title": "사용 환경 설정",
+		"description": "{appName}을(를) 원하는 방식으로 사용할 수 있도록 {steps, select, two {두 가지} other {세 가지}} 항목만 빠르게 선택하세요.",
+		"stepsLabel": "환경 설정 온보딩 단계",
+		"skip": "나중에 하기",
+		"finish": "완료",
+		"saveFailed": "온보딩 진행 상황을 저장할 수 없어요. 다시 시도해 주세요.",
+		"webPush": {
+			"loading": "알림 상태를 확인하는 중…",
+			"unsupported": "이 브라우저는 웹 푸시 알림을 지원하지 않아요.",
+			"notConfigured": "이 배포 환경에는 브라우저 알림이 구성되어 있지 않아요.",
+			"denied": "권한이 차단되어 있어요. 먼저 브라우저 설정에서 알림을 허용하세요.",
+			"disabled": "에이전트가 작업을 마치면 백그라운드에서도 시스템 알림을 받아요.",
+			"enabled": "이 브라우저에서 시스템 알림이 켜져 있어요.",
+			"error": "알림 상태를 확인할 수 없어요."
+		},
+		"notifications": {
+			"title": "브라우저 알림",
+			"description": "다른 탭이나 앱에서 작업 중일 때도 답변이 준비되면 {appName}이(가) 알려 드려요.",
+			"settingTitle": "에이전트가 작업을 마치면 알림 받기",
+			"settingDescription": "이 권한은 이 브라우저에만 적용되며 나중에 변경할 수 있어요."
+		},
+		"sound": {
+			"title": "응답 알림음",
+			"description": "현재 응답이 끝났음을 짧은 소리로 조용히 알려 드려요.",
+			"settingTitle": "응답이 준비되면 소리 재생",
+			"settingDescription": "오래 걸리는 답변을 백그라운드에 열어 둘 때 유용해요."
+		},
+		"links": {
+			"title": "외부 링크",
+			"description": "어시스턴트가 보낸 링크로 앱을 떠나기 전에 안전 확인을 거칠지 선택하세요.",
+			"settingTitle": "외부 링크를 열기 전에 확인",
+			"settingDescription": "Ctrl/Cmd+클릭하면 여전히 새 탭에서 링크를 바로 열 수 있어요."
+		}
+	}
+}

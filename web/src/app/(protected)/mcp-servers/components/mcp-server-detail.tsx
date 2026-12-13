@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import ResourceInUseDialog from "@/components/resource-in-use-dialog";
@@ -62,19 +63,19 @@ import {
 	EMPTY_SERVICE_CREDENTIAL_FIELDS,
 	hasProviderCredentialInput,
 	knownServiceProvidersForUrl,
-	providerLabel,
+	providerLabelKey,
 	ServiceCredentialFields,
 	ServiceIdentityProvider,
 	validateProviderCredentials,
 } from "../lib/service-credential-providers";
 
-const AUTH_TYPE_LABELS: Record<MCPServer["authType"], string> = {
-	none: "None",
-	api_key: "API Key Bearer",
-	oauth2: "OAuth 2.0",
-	service_identity: "Service identity",
-	custom_http: "Custom HTTP",
-};
+const AUTH_TYPE_LABEL_KEYS = {
+	none: "none",
+	api_key: "apiKey",
+	oauth2: "oauth",
+	service_identity: "serviceIdentity",
+	custom_http: "customHttp",
+} as const satisfies Record<MCPServer["authType"], string>;
 
 const LABEL_CLASS = "text-[13px] font-semibold text-foreground";
 const INPUT_CLASS =
@@ -199,6 +200,13 @@ export default function MCPServerDetail({
 	server: initialServer,
 	initialEdit,
 }: MCPServerDetailProps) {
+	const t = useTranslations("mcpServers.detail");
+	const tv = useTranslations("mcpServers.validation");
+	const tTable = useTranslations("mcpServers.table");
+	const tInUse = useTranslations("mcpServers.inUse");
+	const tTest = useTranslations("mcpServers.connectionTest");
+	const tp = useTranslations("mcpServers.serviceProviders");
+	const tc = useTranslations("common");
 	const router = useRouter();
 	const confirmDialog = useConfirmDialog();
 	const user = useUserStore((state) => state.user);
@@ -457,10 +465,10 @@ export default function MCPServerDetail({
 
 	const handleSave = async () => {
 		const errors: typeof fieldErrors = {};
-		if (!form.name.trim()) errors.name = "Name is required.";
-		if (!form.url.trim()) errors.url = "Server address is required.";
+		if (!form.name.trim()) errors.name = tv("nameRequired");
+		if (!form.url.trim()) errors.url = tv("urlRequired");
 		if (form.visibility === "teams" && form.teamIds.length === 0) {
-			errors.teamIds = "Select at least one team.";
+			errors.teamIds = tv("teamRequired");
 		}
 		// Setting static OAuth credentials on a server without them requires
 		// both fields — one alone would be silently dropped by the backend.
@@ -472,11 +480,9 @@ export default function MCPServerDetail({
 			const id = form.oauthClientId.trim();
 			const secret = form.oauthClientSecret.trim();
 			if (id && !secret) {
-				errors.oauthClientSecret =
-					"Client secret is required when providing a Client ID.";
+				errors.oauthClientSecret = t("clientSecretRequiredWithId");
 			} else if (secret && !id) {
-				errors.oauthClientId =
-					"Client ID is required when providing a client secret.";
+				errors.oauthClientId = t("clientIdRequiredWithSecret");
 			}
 		}
 		if (server.authType === "oauth2" && form.oauthRedirectUri.trim()) {
@@ -490,8 +496,7 @@ export default function MCPServerDetail({
 				valid = false;
 			}
 			if (!valid) {
-				errors.oauthRedirectUri =
-					"Enter an absolute http or https URL, without a fragment.";
+				errors.oauthRedirectUri = t("redirectUriInvalid");
 			}
 		}
 		if (server.authType === "service_identity") {
@@ -639,9 +644,7 @@ export default function MCPServerDetail({
 			) {
 				setForbiddenOpen(true);
 			} else {
-				setSubmitError(
-					getApiErrorMessage(error, "Failed to update MCP server."),
-				);
+				setSubmitError(getApiErrorMessage(error, t("updateError")));
 			}
 		} finally {
 			setIsSubmitting(false);
@@ -658,7 +661,7 @@ export default function MCPServerDetail({
 			router.push("/mcp-servers");
 		},
 		onError: (error) => {
-			setSubmitError(getApiErrorMessage(error, "Failed to delete MCP server."));
+			setSubmitError(getApiErrorMessage(error, tTable("deleteError")));
 			setIsSubmitting(false);
 		},
 		onForbidden: () => {
@@ -681,10 +684,9 @@ export default function MCPServerDetail({
 	const handleReset = async (): Promise<boolean> => {
 		if (
 			!(await confirmDialog({
-				title: "Reset all connections?",
-				description:
-					"Every user connection to this MCP server will be revoked. Users will need to authenticate again.",
-				confirmLabel: "Reset connections",
+				title: tTable("resetTitle"),
+				description: tTable("resetDescription"),
+				confirmLabel: tTable("resetConfirm"),
 				destructive: true,
 			}))
 		)
@@ -702,9 +704,7 @@ export default function MCPServerDetail({
 			) {
 				setForbiddenOpen(true);
 			} else {
-				setSubmitError(
-					getApiErrorMessage(error, "Failed to reset MCP server connections."),
-				);
+				setSubmitError(getApiErrorMessage(error, tTable("resetError")));
 			}
 			return false;
 		} finally {
@@ -716,15 +716,13 @@ export default function MCPServerDetail({
 		setSubmitError(null);
 		try {
 			const created = await duplicateMcpServer(server.id);
-			toast.success(`Duplicated as “${created.name}”.`);
+			toast.success(tTable("duplicated", { name: created.name }));
 			router.push(`/mcp-servers/${created.id}?edit=1`);
 		} catch (error: unknown) {
 			if (toApiError(error).status === 403) {
 				setForbiddenOpen(true);
 			} else {
-				setSubmitError(
-					getApiErrorMessage(error, "Could not duplicate the MCP server."),
-				);
+				setSubmitError(getApiErrorMessage(error, tTable("duplicateError")));
 			}
 		}
 	};
@@ -764,13 +762,13 @@ export default function MCPServerDetail({
 						onClick={() => {
 							setRightPanel(panel);
 						}}
-						className={`cursor-pointer rounded-[6px] px-3 py-1.5 text-[11.5px] font-semibold capitalize transition-colors ${
+						className={`cursor-pointer whitespace-nowrap rounded-[6px] px-3 py-1.5 text-[11.5px] font-semibold transition-colors ${
 							rightPanel === panel
 								? "bg-card text-foreground shadow-sm"
 								: "text-meta hover:text-foreground dark:text-panel-dim"
 						}`}
 					>
-						{panel}
+						{panel === "tools" ? t("panelTools") : t("panelConnections")}
 					</button>
 				))}
 			</div>
@@ -817,12 +815,12 @@ export default function MCPServerDetail({
 					disabled={testStatus === "testing" || busy}
 					onClick={handleTest}
 				>
-					{testStatus === "testing" ? "Testing…" : "Test connection"}
+					{testStatus === "testing" ? t("testing") : t("test")}
 				</HeaderButton>
 				{editing ? (
 					<>
 						<HeaderButton disabled={busy} onClick={cancelEdit}>
-							Cancel
+							{tc("cancel")}
 						</HeaderButton>
 						<HeaderPrimaryButton
 							disabled={
@@ -833,14 +831,14 @@ export default function MCPServerDetail({
 								void handleSave();
 							}}
 						>
-							{isSubmitting ? "Saving…" : "Save changes"}
+							{isSubmitting ? tc("saving") : tc("saveChanges")}
 						</HeaderPrimaryButton>
 					</>
 				) : (
 					isAdmin && (
 						managedDatabaseHref ? (
 							<HeaderButton href={managedDatabaseHref}>
-								Manage database
+								{t("manageDatabase")}
 							</HeaderButton>
 						) : (
 							<>
@@ -848,12 +846,12 @@ export default function MCPServerDetail({
 									href={`/mcp-servers/${server.id}?edit=1`}
 									onClick={onPlainClick(startEdit)}
 								>
-									Edit server
+									{t("editServer")}
 								</HeaderButton>
 								<DropdownMenu
 									items={[
 										{
-											label: "Duplicate",
+											label: tTable("duplicate"),
 											onClick: () => {
 												void handleDuplicate();
 											},
@@ -861,7 +859,7 @@ export default function MCPServerDetail({
 										...(isPersonalAuth(server)
 											? [
 													{
-														label: "Reset connections",
+														label: tTable("resetConfirm"),
 														onClick: () => {
 															void handleReset();
 														},
@@ -869,7 +867,7 @@ export default function MCPServerDetail({
 												]
 											: []),
 										{
-											label: "Delete server",
+											label: tTable("deleteServer"),
 											destructive: true,
 											onClick: () => {
 												void handleDelete();
@@ -905,13 +903,13 @@ export default function MCPServerDetail({
 								/>
 								{isOfficialIcon(server.iconUrl) && (
 									<span className="rounded-[4px] bg-hover px-[9px] py-[3px] text-[11px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
-										Official
+										{t("official")}
 									</span>
 								)}
 							</div>
 							<div className="mt-1 truncate font-mono text-[11.5px] text-meta dark:text-panel-dim">
 								{managedDatabaseHref
-									? (server.managedEndpoint ?? "Managed database")
+									? (server.managedEndpoint ?? tTable("managedDatabase"))
 									: server.url}
 							</div>
 						</div>
@@ -919,8 +917,8 @@ export default function MCPServerDetail({
 
 					<UnderlineTabs
 						tabs={[
-							{ key: "configuration", label: "Configuration" },
-							{ key: "more", label: "More" },
+							{ key: "configuration", label: t("configuration") },
+							{ key: "more", label: tc("more") },
 						]}
 						value={mobileTab}
 						onChange={setMobileTab}
@@ -944,13 +942,13 @@ export default function MCPServerDetail({
 
 					<div className="mb-1.5 mt-[30px]">
 						<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-							Configuration
+							{t("configuration")}
 						</span>
 					</div>
 
 					{!editing ? (
 						<div>
-							<ConfigRow label="Name">
+							<ConfigRow label={tc("name")}>
 								<span className="text-[13.5px] text-foreground">
 									{server.name}
 								</span>
@@ -958,28 +956,28 @@ export default function MCPServerDetail({
 							<ConfigRow
 								label={
 									managedDatabaseHref
-										? "Database endpoint"
-										: "Remote server address"
+										? t("databaseEndpoint")
+										: t("url")
 								}
 							>
 								<span className="break-all font-mono text-[12px] text-foreground">
 									{managedDatabaseHref
-										? (server.managedEndpoint ?? "Managed database")
+										? (server.managedEndpoint ?? tTable("managedDatabase"))
 										: server.url}
 								</span>
 							</ConfigRow>
-							<ConfigRow label="Description">
+							<ConfigRow label={tc("description")}>
 								{server.description ? (
 									<span className="text-[13.5px] leading-[1.55] text-foreground">
 										{server.description}
 									</span>
 								) : (
 									<span className="text-[13.5px] text-meta dark:text-panel-dim">
-										Not available
+										{t("notAvailable")}
 									</span>
 								)}
 							</ConfigRow>
-							<ConfigRow label="Visibility">
+							<ConfigRow label={tTable("visibility")}>
 								<VisibilityBadge
 									visibility={server.visibility ?? "workspace"}
 									teamIds={server.teamIds}
@@ -987,75 +985,75 @@ export default function MCPServerDetail({
 								/>
 							</ConfigRow>
 							<ConfigRow
-								label="Authentication method"
+								label={t("authMethod")}
 								last={
 									server.authType === "none" ||
 									(userEntered && server.authType === "api_key")
 								}
 							>
 								<span className="text-[13.5px] text-foreground">
-									{AUTH_TYPE_LABELS[server.authType]}
+									{t(`authTypes.${AUTH_TYPE_LABEL_KEYS[server.authType]}`)}
 									<span className="text-meta dark:text-panel-dim">
 										{isPersonalAuth(server)
-											? " (personal: each user connects)"
+											? ` ${t("authScopePersonal")}`
 											: server.authType === "none"
 												? ""
-												: " (shared by everyone)"}
+												: ` ${t("authScopeShared")}`}
 									</span>
 								</span>
 							</ConfigRow>
 							{userEntered && server.authType === "custom_http" && (
-								<ConfigRow label="Personal headers" last>
+								<ConfigRow label={t("personalHeaders")} last>
 									<span className="break-all font-mono text-[12px] text-foreground">
 										{(server.personalHeaderNames ?? []).join(", ") ||
-											"Not configured"}
+											t("notConfigured")}
 									</span>
 								</ConfigRow>
 							)}
 							{server.authType === "api_key" && !userEntered && (
-								<ConfigRow label="API Key Bearer" last>
+								<ConfigRow label={t("authTypes.apiKey")} last>
 									<span className="inline-flex items-center gap-2.5">
 										<span className="font-mono text-[12px] text-subtle dark:text-panel-dim">
 											••••••••
 										</span>
 										<span className="text-[12px] text-meta dark:text-panel-dim">
-											write-only
+											{t("writeOnly")}
 										</span>
 									</span>
 								</ConfigRow>
 							)}
 							{isOauth && (
 								<>
-									<ConfigRow label="Callback URL">
+									<ConfigRow label={t("callbackUrl")}>
 										<OAuthCallbackUrl
 											showLabel={false}
 											customUrl={server.oauthRedirectUri}
 										/>
 									</ConfigRow>
-									<ConfigRow label="Client ID">
+									<ConfigRow label={t("clientId")}>
 										{server.oauthClientId ? (
 											<span className="break-all font-mono text-[12px] text-foreground">
 												{server.oauthClientId}
 											</span>
 										) : (
 											<span className="text-[13.5px] text-meta dark:text-panel-dim">
-												Dynamic Client Registration
+												{t("dcr")}
 											</span>
 										)}
 									</ConfigRow>
-									<ConfigRow label="Client secret" last>
+									<ConfigRow label={t("clientSecret")} last>
 										{secretMask ? (
 											<span className="inline-flex items-center gap-2.5">
 												<span className="font-mono text-[12px] text-subtle dark:text-panel-dim">
 													{secretMask}
 												</span>
 												<span className="text-[12px] text-meta dark:text-panel-dim">
-													write-only
+													{t("writeOnly")}
 												</span>
 											</span>
 										) : (
 											<span className="text-[13.5px] text-meta dark:text-panel-dim">
-												Not set, using Dynamic Client Registration
+												{t("secretNotSet")}
 											</span>
 										)}
 									</ConfigRow>
@@ -1065,40 +1063,47 @@ export default function MCPServerDetail({
 								server.authType === "custom_http") &&
 								!userEntered && (
 								<>
-									<ConfigRow label="Credential provider">
+									<ConfigRow label={t("credentialProvider")}>
 										<span className="text-[13.5px] text-foreground">
 											{server.serviceCredentialProvider
-												? providerLabel(server.serviceCredentialProvider)
-												: "Not configured"}
+												? (() => {
+														const key = providerLabelKey(
+															server.serviceCredentialProvider,
+														);
+														return key
+															? tp(key)
+															: server.serviceCredentialProvider;
+													})()
+												: t("notConfigured")}
 										</span>
 									</ConfigRow>
 									<ConfigRow
 										label={
 											server.serviceCredentialProvider === "custom_http_headers"
-												? "Configuration"
-												: "Principal"
+												? t("configuration")
+												: t("principal")
 										}
 									>
 										<span className="break-all font-mono text-[12px] text-foreground">
-											{server.serviceCredentialPrincipal ?? "Not available"}
+											{server.serviceCredentialPrincipal ?? t("notAvailable")}
 										</span>
 									</ConfigRow>
 									{(server.serviceCredentialProvider ===
 										"google_service_account" ||
 										server.serviceCredentialProvider ===
 											"oauth_client_credentials") && (
-										<ConfigRow label="OAuth scopes">
+										<ConfigRow label={t("oauthScopes")}>
 											<span className="break-all font-mono text-[12px] text-foreground">
 												{server.serviceCredentialScopes?.join(", ") ||
-													"Provider default"}
+													t("providerDefault")}
 											</span>
 										</ConfigRow>
 									)}
 									<ConfigRow
 										label={
 											server.serviceCredentialProvider === "custom_http_headers"
-												? "Header values"
-												: "Credential values"
+												? t("headerValues")
+												: t("credentialValues")
 										}
 										last
 									>
@@ -1107,7 +1112,7 @@ export default function MCPServerDetail({
 												••••••••
 											</span>
 											<span className="text-[12px] text-meta dark:text-panel-dim">
-												write-only
+												{t("writeOnly")}
 											</span>
 										</span>
 									</ConfigRow>
@@ -1118,7 +1123,7 @@ export default function MCPServerDetail({
 						<div className="mt-3.5 flex flex-col gap-[18px]">
 							<div className="flex flex-col gap-[7px]">
 								<label htmlFor="mcp-edit-name" className={LABEL_CLASS}>
-									Name
+									{tc("name")}
 								</label>
 								<input
 									id="mcp-edit-name"
@@ -1137,7 +1142,7 @@ export default function MCPServerDetail({
 							</div>
 							<div className="flex flex-col gap-[7px]">
 								<label htmlFor="mcp-edit-url" className={LABEL_CLASS}>
-									Remote server address{" "}
+									{t("url")}{" "}
 									<span className="text-destructive">*</span>
 								</label>
 								<MCPServerUrlField
@@ -1159,7 +1164,7 @@ export default function MCPServerDetail({
 							</div>
 							<div className="flex flex-col gap-[7px]">
 								<label htmlFor="mcp-edit-icon-url" className={LABEL_CLASS}>
-									Icon URL
+									{t("iconUrl")}
 								</label>
 								<input
 									id="mcp-edit-icon-url"
@@ -1198,12 +1203,12 @@ export default function MCPServerDetail({
 										handleFormChange("iconUrl", "");
 									}
 								}}
-								label="Uploaded logo"
+								label={t("uploadedLogo")}
 								className="rounded-[12px] border border-hairline bg-sidebar p-3 dark:border-white/5"
 							/>
 							<div className="flex flex-col gap-[7px]">
 								<label htmlFor="mcp-edit-description" className={LABEL_CLASS}>
-									Description
+									{tc("description")}
 								</label>
 								<textarea
 									id="mcp-edit-description"
@@ -1234,18 +1239,18 @@ export default function MCPServerDetail({
 								}}
 							/>
 							<div className="flex flex-col gap-1">
-								<span className={LABEL_CLASS}>Authentication method</span>
+								<span className={LABEL_CLASS}>{t("authMethod")}</span>
 								<span className="text-[13.5px] text-subtle dark:text-panel-body">
-									{userEntered ? "Personal " : ""}
-									{AUTH_TYPE_LABELS[server.authType]}, can&apos;t be changed
-									after creation
+									{t("authMethodLocked", {
+										method: t(`authTypes.${AUTH_TYPE_LABEL_KEYS[server.authType]}`),
+										personal: userEntered ? "yes" : "no",
+									})}
 								</span>
 							</div>
 
 							{userEntered && server.authType === "api_key" && (
 								<div className="text-[12.5px] leading-[1.55] text-meta dark:text-panel-dim">
-									Each user enters their own API key when they connect. There
-									is no shared key to manage here.
+									{t("personalApiKeyNote")}
 								</div>
 							)}
 
@@ -1267,8 +1272,7 @@ export default function MCPServerDetail({
 										inputClassName={MONO_INPUT_CLASS}
 									/>
 									<span className="text-[12px] text-meta dark:text-panel-dim">
-										Each user fills in their own values. Changing the header
-										names deletes every user&apos;s saved values.
+										{t("personalHeadersNote")}
 									</span>
 								</div>
 							)}
@@ -1276,12 +1280,12 @@ export default function MCPServerDetail({
 							{server.authType === "api_key" && !userEntered && (
 								<div className="flex flex-col gap-[7px]">
 									<label htmlFor="mcp-edit-api-key" className={LABEL_CLASS}>
-										API Key Bearer
+										{t("authTypes.apiKey")}
 									</label>
 									<input
 										id="mcp-edit-api-key"
 										type="password"
-										placeholder="Leave blank to keep the current key"
+										placeholder={t("apiKeyKeepPlaceholder")}
 										value={form.apiKey}
 										onChange={(e) => {
 											handleFormChange("apiKey", e.target.value);
@@ -1295,10 +1299,10 @@ export default function MCPServerDetail({
 								<>
 									<div className="text-[12.5px] leading-[1.55] text-meta dark:text-panel-dim">
 										{resetOauthCredentials
-											? "Static OAuth credentials are marked for removal."
+											? t("oauthResetPending")
 											: hasStoredSecret
-											? "Client ID and secret are configured. Edit the Client ID as needed; leave the secret blank to keep it, or enter a new one to replace it."
-											: "This server uses Dynamic Client Registration. Fill both fields to switch it to static credentials."}
+											? t("oauthConfigured")
+											: t("oauthDcr")}
 									</div>
 									<OAuthCallbackUrl
 										override={form.oauthRedirectUri}
@@ -1309,11 +1313,11 @@ export default function MCPServerDetail({
 									/>
 									<div className="flex flex-col gap-[7px]">
 										<label htmlFor="mcp-edit-client-id" className={LABEL_CLASS}>
-											Client ID
+											{t("clientId")}
 										</label>
 										<input
 											id="mcp-edit-client-id"
-											placeholder="Enter your OAuth client ID"
+											placeholder={t("clientIdPlaceholder")}
 											value={form.oauthClientId}
 											onChange={(e) => {
 												handleFormChange("oauthClientId", e.target.value);
@@ -1333,14 +1337,14 @@ export default function MCPServerDetail({
 											htmlFor="mcp-edit-client-secret"
 											className={LABEL_CLASS}
 										>
-											Client secret
+											{t("clientSecret")}
 										</label>
 										<div className="relative">
 											<input
 												id="mcp-edit-client-secret"
 												type={showSecret ? "text" : "password"}
 												placeholder={
-													secretMask ?? "Enter your OAuth client secret"
+													secretMask ?? t("clientSecretPlaceholder")
 												}
 												value={form.oauthClientSecret}
 												onChange={(e) => {
@@ -1355,7 +1359,7 @@ export default function MCPServerDetail({
 												onClick={() => {
 													setShowSecret((v) => !v);
 												}}
-												aria-label={showSecret ? "Hide secret" : "Show secret"}
+												aria-label={showSecret ? t("hideSecret") : t("showSecret")}
 												className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-meta transition-colors hover:text-subtle dark:text-panel-dim dark:hover:text-foreground"
 											>
 												{showSecret ? (
@@ -1375,9 +1379,7 @@ export default function MCPServerDetail({
 										(resetOauthCredentials ? (
 											<div className="flex flex-col gap-3 rounded-lg border border-destructive/25 bg-destructive/5 px-3.5 py-3 @md:flex-row @md:items-center @md:justify-between">
 												<p className="text-[12.5px] leading-[1.5] text-destructive">
-													Saving will remove the stored Client ID and secret,
-													clear existing OAuth connections, and enable Dynamic
-													Client Registration.
+													{t("oauthResetWarning")}
 												</p>
 												<button
 													type="button"
@@ -1389,9 +1391,9 @@ export default function MCPServerDetail({
 															oauthClientSecret: "",
 														}));
 													}}
-													className="shrink-0 cursor-pointer rounded-md border border-destructive/30 px-3 py-1.5 text-[12px] font-semibold text-destructive transition-colors hover:bg-destructive/10"
+													className="shrink-0 cursor-pointer whitespace-nowrap rounded-md border border-destructive/30 px-3 py-1.5 text-[12px] font-semibold text-destructive transition-colors hover:bg-destructive/10"
 												>
-													Undo reset
+													{t("undoReset")}
 												</button>
 											</div>
 										) : (
@@ -1415,7 +1417,7 @@ export default function MCPServerDetail({
 												className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-md border border-destructive/30 px-3 py-2 text-[12.5px] font-semibold text-destructive transition-colors hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-50"
 											>
 												<RotateCcw className="size-3.5" />
-												Reset to Dynamic Client Registration
+												{t("resetToDcr")}
 											</button>
 										))}
 								</>
@@ -1426,9 +1428,7 @@ export default function MCPServerDetail({
 								!userEntered && (
 								<div className="flex flex-col gap-[18px] rounded-xl border border-border bg-sidebar p-[18px] dark:bg-white/5">
 									<div className="text-[12.5px] leading-[1.55] text-meta dark:text-panel-dim">
-										The stored credential is write-only. Providing a replacement
-										updates it for every user and agent that can access this
-										server.
+										{t("credentialReplaceNote")}
 									</div>
 									{server.authType === "service_identity" && (
 										<ServiceIdentityFields
@@ -1493,7 +1493,7 @@ export default function MCPServerDetail({
 									{server.authType === "custom_http" && (
 										<div className="flex flex-col gap-3">
 											<div className="flex items-center justify-between gap-3">
-												<span className={LABEL_CLASS}>HTTP headers</span>
+												<span className={LABEL_CLASS}>{t("headers")}</span>
 												<button
 													type="button"
 													onClick={() => {
@@ -1508,7 +1508,7 @@ export default function MCPServerDetail({
 													className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 												>
 													<Plus className="size-3.5" />
-													Add header
+													{t("addHeader")}
 												</button>
 											</div>
 											{form.serviceHeaders.map((header, index) => (
@@ -1517,7 +1517,7 @@ export default function MCPServerDetail({
 													className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_32px] gap-2"
 												>
 													<input
-														aria-label={`Header ${index + 1} name`}
+														aria-label={t("headerName", { index: index + 1 })}
 														placeholder="Authorization"
 														value={header.name}
 														onChange={(e) => {
@@ -1530,12 +1530,12 @@ export default function MCPServerDetail({
 														className={MONO_INPUT_CLASS}
 													/>
 													<input
-														aria-label={`Header ${index + 1} value`}
+														aria-label={t("headerValue", { index: index + 1 })}
 														type="password"
 														autoComplete="new-password"
 														placeholder={
 															isStoredHeader(header.name, storedHeaderNames)
-																? "Unchanged"
+																? t("unchanged")
 																: "Bearer ••••••••"
 														}
 														value={header.value}
@@ -1550,7 +1550,7 @@ export default function MCPServerDetail({
 													/>
 													<button
 														type="button"
-														aria-label={`Remove header ${index + 1}`}
+														aria-label={t("removeHeader", { index: index + 1 })}
 														onClick={() => {
 															setForm((current) => ({
 																...current,
@@ -1572,8 +1572,8 @@ export default function MCPServerDetail({
 											)}
 											<span className="text-[12px] text-meta dark:text-panel-dim">
 												{storedHeaderNames.length > 0
-													? "Leave a value empty to keep the stored one, or type a new one to replace it. Removing a row removes that header."
-													: "Every header needs a name and a value."}
+													? t("headersKeepHint")
+													: t("headersRequiredHint")}
 											</span>
 										</div>
 									)}
@@ -1587,21 +1587,21 @@ export default function MCPServerDetail({
 									onClick={() => {
 										void handleDelete();
 									}}
-									className="cursor-pointer rounded-[7px] px-3.5 py-[7px] text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-rose-950"
+									className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] px-3.5 py-[7px] text-[12.5px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-rose-950"
 								>
-									Delete server
+									{tTable("deleteServer")}
 								</button>
 								{isPersonalAuth(server) && (
 									<button
 										type="button"
 										disabled={busy}
-										title="Revokes all user connections, users will need to re-authenticate."
+										title={t("resetHint")}
 										onClick={() => {
 											void handleReset();
 										}}
-										className="cursor-pointer rounded-[7px] px-3.5 py-[7px] text-[12.5px] font-semibold text-subtle transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50 dark:text-panel-body dark:hover:bg-white/10"
+										className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] px-3.5 py-[7px] text-[12.5px] font-semibold text-subtle transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50 dark:text-panel-body dark:hover:bg-white/10"
 									>
-										{isResetting ? "Resetting…" : "Reset connections"}
+										{isResetting ? t("resetting") : tTable("resetConfirm")}
 									</button>
 								)}
 							</div>
@@ -1627,18 +1627,18 @@ export default function MCPServerDetail({
 			<ForbiddenErrorDialog
 				open={forbiddenOpen}
 				onOpenChange={setForbiddenOpen}
-				title="Insufficient privileges"
-				message="You are not allowed to perform this action."
+				title={tTable("forbiddenTitle")}
+				message={tTable("forbiddenMessage")}
 			/>
 			<ResourceInUseDialog
 				open={deleteGuard !== null}
 				onOpenChange={(open) => {
 					if (!open) clearDeleteGuard();
 				}}
-				resourceLabel="MCP server"
+				resourceLabel={tInUse("resource")}
 				resourceName={deleteGuard?.server.name ?? null}
 				agents={deleteGuard?.agents ?? []}
-				consequence="they lose its tools"
+				consequence={tInUse("consequence")}
 				onConfirm={confirmDetachAndDelete}
 			/>
 			<OAuthConnectionFollowUpDialog
@@ -1649,7 +1649,7 @@ export default function MCPServerDetail({
 				}}
 				isVerifying={isOauthVerifying}
 				message={
-					testMessage === "Waiting for authentication…" ? null : testMessage
+					testMessage === tTest("waitingForAuth") ? null : testMessage
 				}
 			/>
 			<ConnectionTestDialog

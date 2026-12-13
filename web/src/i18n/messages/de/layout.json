@@ -1,0 +1,439 @@
+{
+	"nav": {
+		"conversations": "Unterhaltungen",
+		"agents": "Agenten",
+		"triggers": "Trigger",
+		"mcpServers": "MCP-Server",
+		"skills": "Skills",
+		"usage": "Nutzung",
+		"users": "Benutzer"
+	},
+	"pageTitles": {
+		"newAgent": "Neuer Agent",
+		"agentThreads": "Unterhaltungen des Agenten",
+		"agent": "Agent",
+		"agents": "Agenten",
+		"newTrigger": "Neuer Trigger",
+		"triggers": "Trigger",
+		"addMcpServer": "MCP-Server hinzufügen",
+		"mcpServers": "MCP-Server",
+		"skills": "Skills",
+		"usage": "Nutzung",
+		"users": "Benutzer",
+		"projects": "Projekte",
+		"notifications": "Benachrichtigungen",
+		"settings": "Einstellungen"
+	},
+	"account": {
+		"home": "Startseite",
+		"user": "Benutzer",
+		"profile": "Profil",
+		"about": "Über",
+		"logOut": "Abmelden",
+		"workspace": "Arbeitsbereich"
+	},
+	"theme": {
+		"label": "Design",
+		"light": "Hell",
+		"system": "System",
+		"dark": "Dunkel"
+	},
+	"rail": {
+		"main": "Hauptmenü",
+		"conversations": "Unterhaltungen",
+		"hideConversations": "Unterhaltungen ausblenden",
+		"noAgentTitle": "Noch kein Agent zum Chatten",
+		"noAgentCreate": "Erstelle einen Agenten, um eine Unterhaltung zu beginnen.",
+		"noAgentAsk": "Bitte einen Bearbeiter des Arbeitsbereichs, einen Agenten zu erstellen.",
+		"createAgent": "Agent erstellen"
+	},
+	"titleBar": {
+		"forward": "Vorwärts",
+		"hideConversations": "Unterhaltungen ausblenden",
+		"showConversations": "Unterhaltungen einblenden"
+	},
+	"supervision": {
+		"fallbackIdentity": "diesen Benutzer",
+		"message": "Du beaufsichtigst {identity}<muted> mit den Berechtigungen dieses Benutzers</muted>",
+		"exitError": "Die Beaufsichtigung konnte nicht beendet werden.",
+		"exiting": "Wird beendet…",
+		"exit": "Beaufsichtigung beenden"
+	},
+	"subpage": {
+		"unsaved": "Nicht gespeichert",
+		"readOnly": "Schreibgeschützt"
+	},
+	"workspacePage": {
+		"workspaceFallback": "Arbeitsbereich"
+	},
+	"noWorkspace": {
+		"openError": "Der Arbeitsbereich konnte nicht geöffnet werden. Bitte versuche es erneut.",
+		"chooseTitle": "Arbeitsbereich auswählen",
+		"createTitle": "Arbeitsbereich erstellen",
+		"chooseDescription": "Wähle den Arbeitsbereich aus, den du öffnen möchtest.",
+		"createDescription": "Du bist noch in keinem Arbeitsbereich Mitglied. Erstelle einen, um Agenten, Personen und Integrationen hinzuzufügen.",
+		"signOut": "Abmelden",
+		"createWorkspace": "Arbeitsbereich erstellen"
+	},
+	"thread": {
+		"untitled": "Unterhaltung ohne Titel",
+		"updateError": "Die Unterhaltung konnte nicht aktualisiert werden.",
+		"markRead": "Als gelesen markieren",
+		"markUnread": "Als ungelesen markieren",
+		"markComplete": "Als erledigt markieren",
+		"reopen": "Wieder öffnen",
+		"move": "Unterhaltung verschieben",
+		"delete": "Unterhaltung löschen",
+		"running": "Läuft",
+		"completed": "Erledigt",
+		"open": "Offen"
+	},
+	"chatHeader": {
+		"cost": {
+			"unavailableTitle": "Kosten nicht verfügbar",
+			"unavailableDescription": "Für diese Aufrufe wurden weder die Token-Nutzung noch die Katalogpreise gespeichert. Neue Aufrufe kompatibler Modelle enthalten die Nutzung automatisch.",
+			"input": "Eingabe",
+			"cachedInput": "Eingabe aus Cache",
+			"cacheWrite": "Cache-Schreibvorgang",
+			"output": "Ausgabe",
+			"tokens": "Token",
+			"cost": "Kosten",
+			"total": "Gesamt",
+			"partial": "{unpriced} von {total, plural, one {# Aufruf} other {# Aufrufen}} haben weder Preis noch Nutzung; diese Zwischensumme umfasst nur Aufrufe mit Preis.",
+			"unavailableLabel": "Nicht verfügbar",
+			"noCalls": "Noch keine Modellaufrufe erfasst.",
+			"estimated": "Geschätzt zu API-Preisen. Dein {name}-Abonnement deckt diese Aufrufe ab."
+		},
+		"quota": {
+			"unavailableTitle": "Kontingent nicht verfügbar",
+			"unavailableDescription": "{name} hat die Nutzung deines Abonnements nicht übermittelt. Versuche es gleich noch einmal.",
+			"plan": "Tarif {plan}",
+			"subscription": "Abonnement",
+			"noLimit": "Für diesen Tarif ist kein Nutzungslimit angegeben.",
+			"limitReached": "Nutzungslimit erreicht. {name} lehnt neue Anfragen ab, bis das Limit zurückgesetzt wird.",
+			"resetsNow": "Wird jetzt zurückgesetzt",
+			"resetsInMinutes": "Zurücksetzung in {minutes} Min.",
+			"resetsInHours": "Zurücksetzung in {hours} Std. {minutes} Min.",
+			"resetsAt": "Zurücksetzung {date}"
+		},
+		"usage": {
+			"viewLabel": "Nutzungsansicht",
+			"cost": "Kosten",
+			"quota": "Kontingent",
+			"modelAria": "Modell {name}",
+			"quotaAria": "{window}: {percent} genutzt",
+			"costAria": "Kosten {cost}",
+			"modelHint": "In dieser Unterhaltung verwendetes Modell",
+			"mobileTitleWithQuota": "Modell, Kosten und Kontingent",
+			"mobileTitle": "Modell und Kosten"
+		},
+		"project": {
+			"ariaLabel": "Projekt {label}",
+			"openPage": "Projektseite öffnen",
+			"openContext": "Kontext öffnen",
+			"openInstructions": "Anweisungen öffnen",
+			"openAria": "Projekt {label} öffnen",
+			"open": "Projekt öffnen"
+		},
+		"actions": {
+			"move": "Verschieben",
+			"moveToAnother": "In ein anderes Projekt verschieben",
+			"moveToProject": "In ein Projekt verschieben",
+			"moveHintAnother": "Diese Unterhaltung in einem anderen Projekt ablegen",
+			"moveHint": "Diese Unterhaltung in einem Projekt ablegen",
+			"renameHint": "Dieser Unterhaltung einen neuen Titel geben",
+			"renameAria": "Unterhaltung umbenennen",
+			"deleteHint": "Diese Unterhaltung und ihren Verlauf löschen"
+		},
+		"mobile": {
+			"title": "Titel",
+			"project": "Projekt",
+			"noProject": "Kein Projekt",
+			"move": "Verschieben",
+			"openOptions": "Optionen der Unterhaltung öffnen",
+			"optionsTitle": "Optionen der Unterhaltung",
+			"optionsDescription": "Verwalte diese Unterhaltung und ihre Freigabeeinstellungen.",
+			"notifications": "Benachrichtigungen"
+		},
+		"memory": {
+			"enabledAria": "Erinnerungen für diese Unterhaltung aktiviert",
+			"disabledAria": "Erinnerungen für diese Unterhaltung deaktiviert",
+			"on": "Erinnerungen an",
+			"off": "Erinnerungen aus",
+			"onHint": "Der Agent kann in dieser Unterhaltung Erinnerungen abrufen und speichern",
+			"offHint": "Der Agent ruft hier keine Erinnerungen ab und speichert keine",
+			"settings": "Einstellungen für Erinnerungen",
+			"settingsHint": "Prüfe und verwalte, woran sich der Agent erinnert",
+			"settingsAria": "Einstellungen für Erinnerungen öffnen"
+		},
+		"notifications": {
+			"off": "Benachrichtigungen sind für diese Unterhaltung aus",
+			"blocked": "Benachrichtigungen sind für diese Unterhaltung an, aber dieser Browser blockiert sie",
+			"browserOff": "Benachrichtigungen sind für diese Unterhaltung an, aber nicht in diesem Browser",
+			"notConfigured": "Benachrichtigungen sind für diese Unterhaltung an, aber Push ist auf diesem Server nicht eingerichtet",
+			"on": "Benachrichtigungen sind für diese Unterhaltung an",
+			"switchAria": "Benachrichtigungen für diese Unterhaltung",
+			"toggleOn": "Benachrichtigungen an",
+			"toggleOff": "Benachrichtigungen aus",
+			"settings": "Benachrichtigungseinstellungen",
+			"settingsHint": "Standard für neue Unterhaltungen"
+		},
+		"agentHint": "Agent-Einstellungen öffnen",
+		"noAccess": "Kein Zugriff",
+		"startedByTrigger": "{agent} / Von einem Trigger gestartet"
+	},
+	"tabs": {
+		"closeCompleted": "Erledigte Tabs schließen",
+		"closeAll": "Alle Tabs schließen",
+		"closeTab": "Tab schließen",
+		"closeOthers": "Andere Tabs schließen",
+		"closeLeft": "Tabs links schließen",
+		"closeRight": "Tabs rechts schließen",
+		"unread": "Ungelesen",
+		"sheetTitle": "Offene Tabs",
+		"conversationCount": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+		"closeCompletedShort": "Erledigte schließen",
+		"closeCompletedCount": "Erledigte schließen ({count})",
+		"closeOthersShort": "Andere schließen",
+		"closeAllShort": "Alle schließen",
+		"closeNamed": "{title} schließen",
+		"showAll": "{count, plural, one {# offenen Tab anzeigen} other {Alle # offenen Tabs anzeigen}}",
+		"openConversations": "Offene Unterhaltungen",
+		"newConversation": "Neue Unterhaltung",
+		"options": "Tab-Optionen"
+	},
+	"sidebar": {
+		"filters": {
+			"completionName": "Unterhaltungsfilter",
+			"sourceName": "Filter nach Herkunft",
+			"projectName": "Filter nach Projekt",
+			"completion": {
+				"mixed": {
+					"label": "Alle",
+					"description": "Offene und erledigte Unterhaltungen werden angezeigt"
+				},
+				"uncompleted": {
+					"label": "Nicht erledigt",
+					"description": "Nur offene Unterhaltungen werden angezeigt"
+				},
+				"completed": {
+					"label": "Erledigt",
+					"description": "Nur erledigte Unterhaltungen werden angezeigt"
+				}
+			},
+			"source": {
+				"all": {
+					"label": "Alle",
+					"description": "Unterhaltungen und Trigger-Ausführungen werden angezeigt"
+				},
+				"conversations": {
+					"label": "Unterhaltungen",
+					"description": "Nur Unterhaltungen werden angezeigt"
+				},
+				"triggers": {
+					"label": "Trigger-Ausführungen",
+					"description": "Nur Trigger-Ausführungen werden angezeigt"
+				}
+			},
+			"project": {
+				"all": {
+					"label": "Alle",
+					"description": "Unterhaltungen mit und ohne Projekt werden angezeigt"
+				},
+				"inProject": {
+					"label": "In einem Projekt",
+					"description": "Nur Unterhaltungen, die zu einem Projekt gehören, werden angezeigt"
+				},
+				"noProject": {
+					"label": "Ohne Projekt",
+					"description": "Nur Unterhaltungen ohne Projekt werden angezeigt"
+				}
+			}
+		},
+		"now": "jetzt",
+		"today": "Heute",
+		"yesterday": "Gestern",
+		"lastWeek": "Letzte 7 Tage",
+		"earlier": "Älter",
+		"showMore": "Mehr anzeigen",
+		"showMoreCount": "{count} weitere anzeigen",
+		"searchAria": "Unterhaltungen durchsuchen",
+		"clearSearch": "Suche löschen",
+		"newConversation": "Neue Unterhaltung",
+		"bulkOptions": "Sammelaktionen",
+		"bulkOptionsAria": "Sammelaktionen für {count, plural, one {# ausgewählte Unterhaltung} other {# ausgewählte Unterhaltungen}}",
+		"deleteSelected": "{count, plural, one {# ausgewählte Unterhaltung} other {# ausgewählte Unterhaltungen}} löschen",
+		"viewLabel": "Seitenleistenansicht",
+		"threads": "Unterhaltungen",
+		"projects": "Projekte",
+		"unreadCount": "{count} ungelesen",
+		"recentThreads": "Neueste Unterhaltungen",
+		"viewAll": "Alle Unterhaltungen anzeigen",
+		"archivedAgent": "Archivierter Agent",
+		"lastRunFailed": "Letzte Ausführung fehlgeschlagen",
+		"slackThread": "In Slack gestartete Unterhaltung",
+		"conversationCompleted": "Unterhaltung erledigt",
+		"conversationOpen": "Unterhaltung offen",
+		"select": "{title} auswählen",
+		"startedByTrigger": "Von einem Trigger gestartet",
+		"moreOptions": "Weitere Optionen",
+		"noMatch": "Keine Unterhaltung entspricht dieser Suche.",
+		"bulkDelete": {
+			"title": "Ausgewählte Unterhaltungen löschen?",
+			"description": "Ihre Nachrichten und ihr Ausführungsverlauf werden dauerhaft entfernt. Das kann nicht rückgängig gemacht werden.",
+			"agentNote": "Agent: {name}",
+			"failed": "Löschen fehlgeschlagen."
+		}
+	},
+	"projectsTree": {
+		"visibility": {
+			"personal": "Persönliche Sichtbarkeit",
+			"workspace": "Im Arbeitsbereich sichtbar",
+			"teams": "Für Teams sichtbar",
+			"teamsNamed": "Für Teams sichtbar: {teams}"
+		},
+		"deleteProject": {
+			"title": "{name} löschen?",
+			"description": "Unterhaltungen und Trigger werden von diesem Projekt getrennt. Das kann nicht rückgängig gemacht werden.",
+			"confirm": "Projekt löschen",
+			"error": "Das Projekt konnte nicht gelöscht werden."
+		},
+		"deleteFolder": {
+			"title": "{name} löschen?",
+			"description": "Die enthaltenen Unterhaltungen, Trigger und Unterordner rücken eine Ebene nach oben.",
+			"confirm": "Ordner löschen",
+			"error": "Der Ordner konnte nicht gelöscht werden."
+		},
+		"deleteThread": {
+			"title": "Diese Unterhaltung löschen?",
+			"description": "Nachrichten und Ausführungsverlauf werden dauerhaft entfernt. Das kann nicht rückgängig gemacht werden.",
+			"error": "Die Unterhaltung konnte nicht gelöscht werden."
+		},
+		"empty": "Noch keine Projekte",
+		"createProject": "Projekt erstellen",
+		"newProject": "Neues Projekt",
+		"collapse": "{name} einklappen",
+		"expand": "{name} ausklappen",
+		"moreOptions": "Weitere Optionen für {name}",
+		"newConversation": "Neue Unterhaltung",
+		"newFolder": "Neuer Ordner",
+		"editProject": "Projekt bearbeiten",
+		"renameOrMove": "Umbenennen oder verschieben",
+		"changeColor": "Farbe ändern",
+		"folderColorError": "Die Ordnerfarbe konnte nicht gespeichert werden.",
+		"moveTrigger": "Trigger verschieben"
+	},
+	"completion": {
+		"reopenAria": "Unterhaltung wieder öffnen",
+		"completeAria": "Unterhaltung als erledigt markieren",
+		"completeTitle": "Als erledigt markieren"
+	},
+	"placement": {
+		"project": "Projekt",
+		"folder": "Ordner",
+		"noProject": "Kein Projekt",
+		"projectRoot": "Projektstamm",
+		"searchProjects": "Projekte durchsuchen",
+		"searchFolders": "Ordner durchsuchen",
+		"move": "Verschieben",
+		"moving": "Wird verschoben…",
+		"trigger": {
+			"title": "Trigger verschieben",
+			"description": "Wähle ein Projekt und einen Ordner für {name}.",
+			"descriptionFallback": "Wähle ein Projekt und einen Ordner für diesen Trigger.",
+			"error": "Der Trigger konnte nicht verschoben werden."
+		},
+		"thread": {
+			"title": "Unterhaltung verschieben",
+			"titleBulk": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}} verschieben",
+			"description": "Wähle ein Projekt und einen Ordner für {title}.",
+			"descriptionFallback": "Wähle ein Projekt und einen Ordner für diese Unterhaltung.",
+			"descriptionBulk": "Wähle ein Projekt und einen Ordner für die ausgewählten Unterhaltungen.",
+			"error": "Die Unterhaltung konnte nicht verschoben werden.",
+			"partialError": "{failed} von {total, plural, one {# Unterhaltung} other {# Unterhaltungen}} konnten nicht verschoben werden."
+		}
+	},
+	"folderDialog": {
+		"editTitle": "Ordner bearbeiten",
+		"createTitle": "Ordner erstellen",
+		"description": "Wähle einen Namen, eine Farbe und den Ort dieses Ordners.",
+		"color": "Farbe",
+		"defaultColor": "Standardfarbe",
+		"customColor": "Eigene Ordnerfarbe",
+		"parent": "Übergeordneter Ordner",
+		"saveError": "Der Ordner konnte nicht gespeichert werden.",
+		"create": "Ordner erstellen"
+	},
+	"projectDialog": {
+		"editTitle": "Projekt bearbeiten",
+		"createTitle": "Projekt erstellen",
+		"description": "Fasse Unterhaltungen, Trigger und Ordner in einem gemeinsamen Bereich zusammen.",
+		"nameAndIcon": "Name und Symbol",
+		"chooseEmoji": "Projekt-Emoji auswählen",
+		"namePlaceholder": "Projektname",
+		"clearEmoji": "Projekt-Emoji entfernen",
+		"useFolderIcon": "Ordnersymbol verwenden",
+		"descriptionPlaceholder": "Beschreibe das Projekt, seinen Zweck und seine Ziele.",
+		"saveError": "Das Projekt konnte nicht gespeichert werden.",
+		"create": "Projekt erstellen"
+	},
+	"workspaceSwitcher": {
+		"switchError": "Der Arbeitsbereich konnte nicht gewechselt werden. Bitte versuche es erneut.",
+		"ariaLabel": "Arbeitsbereich: {name}",
+		"loading": "Wird geladen",
+		"unavailable": "Arbeitsbereich nicht verfügbar",
+		"searchPlaceholder": "Arbeitsbereiche durchsuchen…",
+		"searchAria": "Arbeitsbereiche durchsuchen",
+		"retry": "Arbeitsbereiche erneut laden",
+		"add": "Arbeitsbereich hinzufügen",
+		"edit": "{name} bearbeiten",
+		"empty": "Kein Arbeitsbereich gefunden."
+	},
+	"workspaceForm": {
+		"nameRequired": "Gib einen Namen für den Arbeitsbereich ein.",
+		"preview": "Vorschau",
+		"emojiAndColor": "Emoji und Farbe",
+		"chooseEmoji": "Emoji für den Arbeitsbereich auswählen",
+		"clearEmojiAria": "Emoji des Arbeitsbereichs entfernen",
+		"clearEmoji": "Emoji entfernen",
+		"color": "Farbe des Arbeitsbereichs",
+		"clearColor": "Farbe {color} entfernen",
+		"useColor": "Farbe {color} verwenden",
+		"customColor": "Eigene Farbe",
+		"customColorAria": "Eigene Farbe für den Arbeitsbereich",
+		"image": "Bild des Arbeitsbereichs",
+		"createTitle": "Arbeitsbereich erstellen",
+		"createDescription": "Erstelle einen eigenen Bereich für Agenten, Personen und Integrationen.",
+		"createError": "Der Arbeitsbereich konnte nicht erstellt werden.",
+		"editTitle": "Arbeitsbereich bearbeiten",
+		"editDescription": "Lege fest, wie dieser Arbeitsbereich für seine Mitglieder aussieht.",
+		"updateError": "Der Arbeitsbereich konnte nicht aktualisiert werden.",
+		"lastWorkspace": "Du kannst deinen letzten Arbeitsbereich nicht löschen",
+		"delete": "Arbeitsbereich löschen",
+		"deleteTitle": "Arbeitsbereich löschen?",
+		"deleteDescription": "Dadurch werden <strong>{name}</strong> und alle zugehörigen Agenten, Unterhaltungen, Ausführungen, Skills, MCP-Server, Mitgliedschaften und Einstellungen dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
+		"deleteConfirm": "Gib <mono>{name}</mono> zur Bestätigung ein",
+		"deleteError": "Der Arbeitsbereich konnte nicht gelöscht werden."
+	},
+	"about": {
+		"description": "Ein Open-Source-Webclient zum Erstellen und Ausführen MCP-basierter KI-Assistenten.",
+		"frontend": "Frontend v{version}",
+		"backend": "Backend v{version}",
+		"backendLoading": "Backend …",
+		"backendUnavailable": "Backend nicht verfügbar",
+		"license": "Lizenziert unter AGPL-3.0-or-later"
+	},
+	"renameThread": {
+		"title": "Unterhaltung umbenennen",
+		"description": "Gib dieser Unterhaltung einen neuen Titel",
+		"label": "Titel",
+		"placeholder": "Titel der Unterhaltung",
+		"error": "Die Unterhaltung konnte nicht umbenannt werden."
+	},
+	"bulkMenu": {
+		"updateError": "Die Unterhaltungen konnten nicht aktualisiert werden.",
+		"partialError": "{failed} von {total, plural, one {# Unterhaltung} other {# Unterhaltungen}} konnten nicht aktualisiert werden.",
+		"moveToProject": "In ein Projekt verschieben…",
+		"withCount": "{label} ({count})"
+	}
+}

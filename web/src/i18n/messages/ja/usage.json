@@ -1,0 +1,188 @@
+{
+	"format": {
+		"weekOf": "{date}の週",
+		"range": "{start}〜{end}"
+	},
+	"channels": {
+		"web": "Web チャット",
+		"schedule": "スケジュールトリガー",
+		"webhook": "Webhook トリガー",
+		"slack": "Slack",
+		"api": "API",
+		"telegram": "Telegram",
+		"whatsapp": "WhatsApp",
+		"trigger": "削除済みのトリガー"
+	},
+	"range": {
+		"presets": {
+			"last7Days": "過去7日間",
+			"last30Days": "過去30日間",
+			"last90Days": "過去90日間",
+			"thisMonth": "今月",
+			"lastMonth": "先月",
+			"thisYear": "今年",
+			"allTime": "全期間"
+		},
+		"summary": "{range} / {count, plural, other {#日間}}",
+		"pickEnd": "終了日を選択",
+		"pickStart": "開始日を選択"
+	},
+	"granularity": {
+		"day": "日別",
+		"week": "週別",
+		"month": "月別"
+	},
+	"chart": {
+		"average": "平均 {value}",
+		"inProgress": "集計中",
+		"timesAverage": "平均の{ratio, number}倍",
+		"shareOfAverage": "平均の{share, number, percent}"
+	},
+	"tokensAndCalls": "{tokens} トークン / {calls, plural, other {モデル呼び出し#回}}",
+	"dimensions": {
+		"tab": "{dimension, select, channel {チャネル} agent {エージェント} project {プロジェクト} trigger {トリガー} user {ユーザー} model {モデル} vendor {ベンダー} workspace {ワークスペース} mcp {MCP サーバー} skill {スキル} other {{dimension}}}",
+		"singular": "{dimension, select, channel {チャネル} agent {エージェント} project {プロジェクト} trigger {トリガー} user {ユーザー} model {モデル} vendor {ベンダー} workspace {ワークスペース} mcp {MCP サーバー} skill {スキル} other {{dimension}}}"
+	},
+	"breakdown": {
+		"title": "費用の内訳",
+		"byToolHint": "各モデル呼び出しのコストは、その呼び出しで使われたツールに均等に配分されます。",
+		"selectHint": "行を選択すると、ページ全体をその項目に絞り込めます。",
+		"rankedHint": "選択した期間のコスト順に並んでいます。",
+		"emptyTriggers": "この期間にモデルを実行したトリガーはありません。",
+		"empty": "この期間には内訳を表示できるデータがありません。",
+		"columns": {
+			"share": "費用の割合",
+			"tokens": "トークン",
+			"toolCalls": "ツール呼び出し",
+			"modelCalls": "モデル呼び出し",
+			"calls": "呼び出し",
+			"cost": "コスト",
+			"change": "増減"
+		},
+		"notPriced": "価格なし",
+		"new": "新規",
+		"showFewer": "表示を減らす",
+		"showAll": "{count}件をすべて表示"
+	},
+	"rising": {
+		"title": "増加が大きい項目",
+		"comparedWith": "{days, plural, =1 {前日} other {直前の#日間}}との比較です。",
+		"empty": "前の期間と比べて目立つエージェント、トリガー、プロジェクト、ユーザーはありません。",
+		"detail": "{dimension, select, agent {エージェント} trigger {トリガー} project {プロジェクト} user {ユーザー} other {{dimension}}} / {previous} から {current}"
+	},
+	"filter": {
+		"button": "フィルター",
+		"searchLabel": "プロジェクト、ベンダー、モデル、ユーザー、エージェント、トリガーを検索",
+		"searchPlaceholder": "プロジェクト、ベンダー、モデル、ユーザー…",
+		"searching": "検索中…",
+		"failed": "検索結果を読み込めませんでした。",
+		"noMatch": "使用実績のある項目で一致するものはありません。",
+		"noUsage": "使用状況はまだ記録されていません。"
+	},
+	"kpis": {
+		"spend": "費用",
+		"previousSpend": "{days, plural, =1 {前日} other {直前の#日間}}は<money></money>",
+		"perDay": "1日あたり平均 {amount}",
+		"tokens": "トークン",
+		"modelCalls": "モデル呼び出し",
+		"perCall": "1回あたり {amount}、{tokens} トークン",
+		"unpricedCalls": "{count, plural, other {価格のないモデルでの呼び出し#回}}",
+		"noCalls": "この期間のモデル呼び出しはありません",
+		"dailyAverage": "1日あたりの平均",
+		"setBudget": "月間予算を設定",
+		"overDays": "{count, plural, other {#日間}}",
+		"monthlyBudget": "月間予算",
+		"overBudget": "予算超過",
+		"onTrackToExceed": "超過の見込み",
+		"onTrack": "予算内の見込み",
+		"ofBudget": "/ {amount}",
+		"used": "{percent} 使用済み",
+		"projected": "見込み {amount}"
+	},
+	"settings": {
+		"loadFailed": "使用状況の設定を読み込めませんでした。",
+		"saved": "使用状況の設定を保存しました",
+		"saveFailed": "使用状況の設定を保存できませんでした。",
+		"title": "使用状況の設定",
+		"description": "モデルの価格は米ドル建てです。コストは下記のレートでワークスペースの通貨に換算して表示され、月間予算と比較されます。",
+		"currency": "通貨",
+		"rate": "1 USD あたりの {currency}",
+		"budget": "月間予算（{currency}）",
+		"noBudget": "予算なし",
+		"budgetHint": "今月の費用が予算を超える見込みになると、使用状況ページに警告が表示されます。予算を設定しない場合は空欄のままにしてください。"
+	},
+	"scopes": {
+		"personal": "自分の使用状況",
+		"workspace": "ワークスペース",
+		"instance": "すべてのワークスペース"
+	},
+	"page": {
+		"loadFailed": "使用状況を読み込めませんでした。",
+		"title": "使用状況",
+		"introPersonal": "チャット、トリガー、連携から行われたあなたのモデル呼び出しのトークン数と推定コストです。",
+		"intro": "すべてのモデル呼び出しのトークン数と推定コストを、チャネル、エージェント、プロジェクト、トリガー別に表示します。実際に何が消費しているかを把握し、予算を管理しましょう。",
+		"currencyAndBudget": "通貨と予算",
+		"scope": "範囲",
+		"interval": "間隔",
+		"clearAll": "すべてクリア",
+		"backfilling": "過去の会話から使用状況を取り込んでいます。記録開始前の合計は、まだ増える可能性があります。",
+		"spendOverTime": "費用の推移",
+		"tokensOverTime": "トークンの推移",
+		"chartMetric": "グラフの指標",
+		"metricCost": "コスト",
+		"metricTokens": "トークン",
+		"emptyTitle": "この期間のモデル呼び出しはありません",
+		"emptyDescription": "エージェントがチャットで回答したとき、トリガーが実行されたとき、または Slack から話しかけられたときに、使用状況がここに表示されます。",
+		"footnote": {
+			"costs": "コストはカタログのモデル価格に基づく推定値です。",
+			"costsConverted": "コストはカタログのモデル価格に基づく推定値で、1 USD = {rate, number, ::.######} {currency} で換算しています。",
+			"unpriced": "カタログ価格のないモデルでの呼び出しは、トークン数はカウントされますが、コストはカウントされません。",
+			"trackingStarted": "使用状況は{date}からリアルタイムで記録されています。それ以前の使用状況は会話履歴から再構築されています。"
+		},
+		"unknownFilter": "{dimension, select, agent {不明なエージェント} project {不明なプロジェクト} trigger {不明なトリガー} user {不明なユーザー} channel {不明なチャネル} model {不明なモデル} vendor {不明なベンダー} other {不明}}",
+		"activeFilter": "{dimension, select, agent {エージェント} project {プロジェクト} trigger {トリガー} user {ユーザー} channel {チャネル} model {モデル} vendor {ベンダー} other {{dimension}}}: {label}",
+		"removeFilter": "{dimension, select, agent {エージェントのフィルターを削除} project {プロジェクトのフィルターを削除} trigger {トリガーのフィルターを削除} user {ユーザーのフィルターを削除} channel {チャネルのフィルターを削除} model {モデルのフィルターを削除} vendor {ベンダーのフィルターを削除} other {フィルターを削除}}",
+		"chartHintCost": "{granularity, select, day {日別の合計です。} week {週別の合計です。} other {月別の合計です。}}棒はチャネル別に分かれています。点は平均の2倍を超えた期間を示します。",
+		"chartHintTokens": "{granularity, select, day {日別の合計です。} week {週別の合計です。} other {月別の合計です。}}点は平均の2倍を超えた期間を示します。"
+	},
+	"topSpenders": {
+		"title": "消費の多い項目",
+		"description": "費用が最も多いエージェント、トリガー、プロジェクトです。",
+		"empty": "費用はまだ記録されていません。",
+		"detail": "{dimension, select, agent {エージェント} trigger {トリガー} project {プロジェクト} other {{dimension}}} / 費用の{share}"
+	},
+	"badge": {
+		"atLeast": "最低額: 一部の呼び出しでカタログ価格のないモデルが使われています",
+		"tokenSegments": {
+			"input": "入力",
+			"cacheRead": "キャッシュ",
+			"cacheCreation": "キャッシュ書き込み",
+			"output": "出力"
+		},
+		"splitPeriods": {
+			"month": "月",
+			"year": "年",
+			"allTime": "全期間"
+		},
+		"spendByVendor": "ベンダー別の費用",
+		"model": "モデル",
+		"noCalls": "この期間のモデル呼び出しはありません。",
+		"topModels": "{count}件のモデルのうち上位{shown}件",
+		"byModel": "モデル別",
+		"lastMonth": "先月",
+		"thisYear": "今年",
+		"allTime": "全期間",
+		"yourUsage": "あなたの使用状況",
+		"workspace": "ワークスペース",
+		"thisMonth": "今月",
+		"tokensAndCalls": "{tokens} トークン / {calls, plural, other {モデル呼び出し#回}}",
+		"onPace": "今月は {amount} になる見込み",
+		"tokens": "{tokens} トークン",
+		"unpriced": "{count, plural, other {#回の呼び出し}}のうち{unpriced}回はカタログ価格のないモデルを使用しています。トークン数はカウントされますが、コストはカウントされません。",
+		"viewOverTime": "使用状況の推移を表示",
+		"noUsage": "使用状況はまだありません",
+		"perMonthShort": "/月",
+		"thisMonthSuffix": "今月",
+		"ariaLabel": "{title}: 使用状況とコスト"
+	}
+}

@@ -1,0 +1,165 @@
+{
+	"roles": {
+		"label": "{role, select, admin {Yönetici} editor {Düzenleyici} member {Üye} other {{role}}}",
+		"owner": "Sahip"
+	},
+	"roleFilters": {
+		"all": "Tümü",
+		"admin": "Yöneticiler",
+		"editor": "Düzenleyiciler",
+		"member": "Üyeler"
+	},
+	"deleteTeam": {
+		"title": "“{name}” silinsin mi?",
+		"descriptionWithMembers": "{count, plural, one {# üyenin ekip ataması kaldırılacak} other {# üyenin ekip ataması kaldırılacak}} ve ekibin ajan bağlantıları silinecek.",
+		"description": "Ekibin ajan bağlantıları silinecek. Bu işlem geri alınamaz.",
+		"confirm": "Ekibi sil"
+	},
+	"removeUser": {
+		"title": "{name} kaldırılsın mı?",
+		"titleFallback": "Bu kullanıcı kaldırılsın mı?",
+		"description": "Bu çalışma alanına ve paylaşılan kaynaklarına erişimini kaybedecek.",
+		"confirm": "Kullanıcıyı kaldır",
+		"ariaLabel": "Kaldır: {name}"
+	},
+	"disconnectMcp": {
+		"title": "{name} kullanıcısının MCP hesaplarının bağlantısı kesilsin mi?",
+		"titleFallback": "Bu kullanıcının MCP hesaplarının bağlantısı kesilsin mi?",
+		"description": "Kullanıcının bu çalışma alanındaki tüm MCP sunucularındaki kişisel hesaplarının bağlantısı kesilir; bunları kullanmadan önce yeniden bağlanması gerekir. Paylaşılan kimlik bilgileri ve diğer kullanıcılar etkilenmez.",
+		"confirm": "Hesapların bağlantısını kes",
+		"menuItem": "MCP hesaplarının bağlantısını kes",
+		"summaryTitle": "{name} kullanıcısının MCP hesapları",
+		"summaryTitleFallback": "Kullanıcının MCP hesapları"
+	},
+	"supervise": {
+		"title": "{name} olarak denetim başlatılsın mı?",
+		"titleFallback": "Bu kullanıcı olarak denetim başlatılsın mı?",
+		"description": "{workspace} çalışma alanında bu kullanıcının izinleriyle işlem yapacaksınız. Denetimden çıkana kadar turuncu bir şerit görünür kalacak.",
+		"confirm": "Denetimi başlat",
+		"inWorkspace": "{workspace} çalışma alanında denetle",
+		"asUser": "Kullanıcı olarak denetle"
+	},
+	"noAccess": "Erişim yok",
+	"permissions": {
+		"allowCreateWorkspaces": "{name} kullanıcısının çalışma alanı oluşturmasına izin ver",
+		"allowDeleteConversations": "{name} kullanıcısının sohbet silmesine izin ver",
+		"allowed": "İzin verildi"
+	},
+	"userFallback": "kullanıcı",
+	"userFallbackTitle": "Kullanıcı",
+	"teams": {
+		"noTeam": "Ekip yok",
+		"newTeam": "Yeni ekip",
+		"empty": "Henüz ekip yok. Üyeleri gruplamak için bir tane oluşturun.",
+		"noMatch": "Bu aramayla eşleşen ekip yok.",
+		"changeColorOf": "{name} ekibinin rengini değiştir",
+		"changeColor": "Rengi değiştir",
+		"viewMembers": "Üyeleri gör",
+		"memberCount": "<mono>{count}</mono> {count, plural, one {üye} other {üye}}",
+		"agents": "Ajanlar",
+		"deleteNamed": "Sil: {name}",
+		"editNameAndColor": "Adı ve rengi düzenle"
+	},
+	"lastPrompt": {
+		"justNow": "Az önce",
+		"never": "Hiçbir zaman",
+		"running": "İstem çalışıyor"
+	},
+	"actionsFor": "{name} için işlemler",
+	"unnamed": "Adsız",
+	"you": "Siz",
+	"columns": {
+		"email": "E-posta",
+		"lastPrompt": "Son istem",
+		"thisMonth": "Bu ay",
+		"workspaces": "Çalışma alanları",
+		"role": "Rol",
+		"createWorkspaces": "Çalışma alanı oluşturma",
+		"deleteConversations": "Sohbet silme",
+		"team": "Ekip"
+	},
+	"viewWorkspaces": "{name} kullanıcısının çalışma alanlarını gör",
+	"page": {
+		"title": "Kullanıcılar",
+		"introOwner": "Kurulumdaki kullanıcıları denetleyin ve çalışma alanı erişimlerini gözden geçirin.",
+		"intro": "Çalışma alanınızda kimlerin olduğunu ve neler yapabileceklerini yönetin.",
+		"searchTeams": "Ekiplerde ara…",
+		"searchUsers": "Kullanıcılarda ara…",
+		"inviteUser": "Kullanıcı davet et"
+	},
+	"workspacesDialog": {
+		"title": "{name} kullanıcısının çalışma alanları",
+		"count": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}"
+	},
+	"forbidden": {
+		"title": "Yetersiz yetki",
+		"message": "Bu işlemi yapma izniniz yok."
+	},
+	"tabs": {
+		"users": "Kullanıcılar",
+		"teams": "Ekipler"
+	},
+	"teamFilter": {
+		"active": "Ekip filtresi: {name}",
+		"label": "Ekibe göre filtrele",
+		"all": "Tüm ekipler",
+		"clear": "{name} filtresini temizle",
+		"clearFallback": "Ekip filtresini temizle"
+	},
+	"empty": {
+		"filtered": "Filtrelerinizle eşleşen kullanıcı yok.",
+		"instance": "Bu kurulumda kullanıcı yok.",
+		"workspace": "Bu çalışma alanında üye yok."
+	},
+	"itemLabel": "{count, plural, one {kullanıcı} other {kullanıcı}}",
+	"invites": {
+		"title": "Bekleyen davetler",
+		"invitedBy": "Davet: {time}, gönderen: {name}",
+		"roleInvite": "{role, select, admin {Yönetici daveti} editor {Düzenleyici daveti} member {Üye daveti} other {{role} daveti}}",
+		"copied": "Kopyalandı!",
+		"copyLink": "Bağlantıyı kopyala",
+		"revoke": "İptal et"
+	},
+	"teamDialog": {
+		"editTitle": "Ekibi düzenle",
+		"newTitle": "Yeni ekip",
+		"description": "Üyeleri aynı ajanları paylaşacak şekilde gruplayın",
+		"namePlaceholder": "ör. Pazarlama",
+		"color": "Renk",
+		"colorOption": "Renk {color}",
+		"customColor": "Özel renk",
+		"customTeamColor": "Özel ekip rengi",
+		"hexColor": "Hex rengi",
+		"create": "Ekip oluştur"
+	},
+	"inviteDialog": {
+		"title": "Bir üye davet edin",
+		"description": "Birini bir çalışma alanına davet edin ve isteğe bağlı olarak bir ekibe atayın.",
+		"shareLink": "<strong>{email}</strong> adresini çalışma alanına davet etmek için bu bağlantıyı paylaşın.",
+		"inviteLink": "Davet bağlantısı",
+		"copied": "Kopyalandı!",
+		"email": "E-posta",
+		"emailPlaceholder": "is.arkadasi@ornek.com",
+		"workspace": "Çalışma alanı",
+		"role": "Rol",
+		"team": "Ekip <optional>(İsteğe bağlı)</optional>",
+		"noTeam": "Ekip yok",
+		"create": "Davet oluştur"
+	},
+	"teamAgents": {
+		"title": "{team} ekibinin ajanları",
+		"titleFallback": "Bu ekibin ajanları",
+		"description": "Bu ekibin üyeleri seçtiğiniz ajanları kullanabilir.",
+		"toastAddedAndRemoved": "{team}: {added, plural, one {# ajan} other {# ajan}} eklendi, {removed} kaldırıldı.",
+		"toastAdded": "{team} ekibine {count, plural, one {# ajan} other {# ajan}} eklendi.",
+		"toastRemoved": "{team} ekibinden {count, plural, one {# ajan} other {# ajan}} kaldırıldı.",
+		"narrowed": "{count, plural, one {{names} şu anda tüm çalışma alanına görünür. Eklendikten sonra onu yalnızca {team} ekibinin üyeleri görecek.} other {{names} şu anda tüm çalışma alanına görünür. Eklendikten sonra bunları yalnızca {team} ekibinin üyeleri görecek.}}",
+		"orphaned": "{count, plural, one {{names} başka bir ekibe ait değil. Bundan sonra onu kimler görsün?} other {{names} başka bir ekibe ait değil. Bundan sonra bunları kimler görsün?}}",
+		"fallbacks": {
+			"personal": "Kişisel",
+			"personalHint": "Yalnızca sahibi",
+			"workspace": "Çalışma alanı",
+			"workspaceHint": "Tüm üyeler"
+		}
+	}
+}

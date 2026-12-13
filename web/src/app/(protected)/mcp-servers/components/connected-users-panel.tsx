@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage } from "@/lib/api/errors";
+import { getTranslator } from "@/i18n/translator";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import {
@@ -18,14 +20,11 @@ import { DisconnectSummaryDialog } from "./disconnect-summary-dialog";
 import { PersonalCredentialsDialog } from "./personal-credentials-dialog";
 
 function StatusBadge({ status }: { status: MCPServerConnection["status"] }) {
+	const t = useTranslations("mcpServers.connectedUsers");
 	const active = status === "active";
 	return (
 		<span
-			title={
-				active
-					? undefined
-					: "Token expired, runs using this connection will fail until the user re-authenticates."
-			}
+			title={active ? undefined : t("expiredHint")}
 			className={`inline-flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-[3px] text-[9.5px] font-semibold ${
 				active
 					? "bg-success-bg text-success dark:bg-emerald-950 dark:text-emerald-300"
@@ -35,7 +34,7 @@ function StatusBadge({ status }: { status: MCPServerConnection["status"] }) {
 			<span
 				className={`size-[5px] rounded-full ${active ? "bg-success" : "bg-warning"}`}
 			/>
-			{active ? "Active" : "Expired"}
+			{active ? t("active") : t("expired")}
 		</span>
 	);
 }
@@ -46,6 +45,7 @@ function CredentialNote({
 }: {
 	authType: Exclude<MCPAuthType, "oauth2">;
 }) {
+	const t = useTranslations("mcpServers.credentialNote");
 	const isApiKey = authType === "api_key";
 	const isServiceIdentity = authType === "service_identity";
 	const isCustomHttp = authType === "custom_http";
@@ -54,21 +54,21 @@ function CredentialNote({
 			<div className="min-w-0">
 				<div className="text-[13.5px] font-semibold text-foreground">
 					{isApiKey
-						? "Workspace credential"
+						? t("apiKeyTitle")
 						: isCustomHttp
-							? "Custom HTTP headers"
+							? t("customHttpTitle")
 							: isServiceIdentity
-								? "Service identity"
-								: "Open endpoint"}
+								? t("serviceIdentityTitle")
+								: t("openTitle")}
 				</div>
 				<div className="mt-1 text-[12.5px] leading-[1.55] text-subtle dark:text-panel-body">
 					{isApiKey
-						? "Everyone uses the single API key configured on this server, there are no per-user connections to manage."
+						? t("apiKeyDescription")
 						: isCustomHttp
-							? "Every request uses the encrypted HTTP headers configured on this server; there are no per-user connections to manage."
+							? t("customHttpDescription")
 							: isServiceIdentity
-								? "Everyone uses the managed service identity configured on this server, while access remains controlled by workspace visibility and agent permissions."
-								: "This server requires no credentials, there are no per-user connections to manage."}
+								? t("serviceIdentityDescription")
+								: t("openDescription")}
 				</div>
 			</div>
 		</div>
@@ -104,6 +104,8 @@ export function ConnectedUsersPanel({
 	onReconnect,
 	connectionRevision,
 }: ConnectedUsersPanelProps) {
+	const t = useTranslations("mcpServers.connectedUsers");
+	const tc = useTranslations("common");
 	const personal = isPersonalAuth({ authType, credentialScope });
 	const userEntered = usesUserCredentials({ authType, credentialScope });
 	const [credentialsOpen, setCredentialsOpen] = useState(false);
@@ -125,7 +127,12 @@ export function ConnectedUsersPanel({
 			setConnections(await mcpServersApi.listMcpServerConnections(serverId));
 			setError(null);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to load connections."));
+			setError(
+				getApiErrorMessage(
+					err,
+					getTranslator("mcpServers.connectedUsers")("loadError"),
+				),
+			);
 		} finally {
 			setIsLoading(false);
 		}
@@ -143,7 +150,12 @@ export function ConnectedUsersPanel({
 			})
 			.catch((err: unknown) => {
 				if (!active) return;
-				setError(getApiErrorMessage(err, "Failed to load connections."));
+				setError(
+					getApiErrorMessage(
+						err,
+						getTranslator("mcpServers.connectedUsers")("loadError"),
+					),
+				);
 			})
 			.finally(() => {
 				if (active) setIsLoading(false);
@@ -167,7 +179,10 @@ export function ConnectedUsersPanel({
 			.catch((err: unknown) => {
 				if (!active) return;
 				setPersonalError(
-					getApiErrorMessage(err, "Failed to load your connection status."),
+					getApiErrorMessage(
+						err,
+						getTranslator("mcpServers.connectedUsers")("statusLoadError"),
+					),
 				);
 			});
 		return () => {
@@ -189,14 +204,14 @@ export function ConnectedUsersPanel({
 		if (
 			!(await confirmDialog({
 				title: userEntered
-					? "Remove your credentials?"
-					: "Disconnect your account?",
+					? t("removeCredentialsTitle")
+					: t("disconnectAccountTitle"),
 				description: userEntered
-					? "Your saved credentials will be deleted. You will need to enter them again before using this MCP server. Other users are not affected."
-					: "You will need to reconnect before using this MCP server again. Other users and shared credentials are not affected.",
+					? t("removeCredentialsDescription")
+					: t("disconnectAccountDescription"),
 				confirmLabel: userEntered
-					? "Remove my credentials"
-					: "Disconnect my account",
+					? t("removeCredentialsConfirm")
+					: t("disconnectAccount"),
 				destructive: true,
 			}))
 		)
@@ -210,22 +225,21 @@ export function ConnectedUsersPanel({
 			if (result.failed.length === 0) setPersonalConnected(false);
 			if (isAdmin) await fetchConnections();
 		} catch (err) {
-			setPersonalError(
-				getApiErrorMessage(err, "Failed to disconnect your account."),
-			);
+			setPersonalError(getApiErrorMessage(err, t("disconnectError")));
 		} finally {
 			setIsDisconnecting(false);
 		}
 	};
 
 	const handleRevoke = async (connection: MCPServerConnection) => {
-		const who = connection.name || connection.email || "this user";
+		const who = connection.name || connection.email;
 		if (
 			!(await confirmDialog({
-				title: `Revoke ${who}’s connection?`,
-				description:
-					"They will need to authenticate again before they can use this MCP server.",
-				confirmLabel: "Revoke connection",
+				title: who
+					? t("revokeTitle", { name: who })
+					: t("revokeTitleUnknown"),
+				description: t("revokeDescription"),
+				confirmLabel: t("revokeConfirm"),
 				destructive: true,
 			}))
 		)
@@ -241,7 +255,7 @@ export function ConnectedUsersPanel({
 			);
 			setError(null);
 		} catch (err) {
-			setError(getApiErrorMessage(err, "Failed to revoke the connection."));
+			setError(getApiErrorMessage(err, t("revokeError")));
 		} finally {
 			setRevokingId(null);
 		}
@@ -253,22 +267,22 @@ export function ConnectedUsersPanel({
 				<div className="flex items-center gap-3">
 					<div className="min-w-0 flex-1">
 						<p className="text-[13.5px] font-semibold text-foreground">
-							Your connection
+							{t("yourConnection")}
 						</p>
 						<p className="mt-0.5 text-[12px] text-meta dark:text-panel-dim">
 							{personalConnected === null
-								? "Checking your account…"
+								? t("checkingAccount")
 								: userEntered
 									? personalConnected
 										? authType === "api_key"
-											? "Your personal API key is saved."
-											: "Your personal header values are saved."
+											? t("apiKeySaved")
+											: t("headersSaved")
 										: authType === "api_key"
-											? "You have not entered your API key yet."
-											: "You have not entered your header values yet."
+											? t("apiKeyMissing")
+											: t("headersMissing")
 									: personalConnected
-										? "Your personal OAuth account is connected."
-										: "No personal account is connected."}
+										? t("oauthConnected")
+										: t("noAccount")}
 						</p>
 					</div>
 					{userEntered && personalConnected !== null && (
@@ -279,11 +293,11 @@ export function ConnectedUsersPanel({
 							}}
 							className={
 								personalConnected
-									? "cursor-pointer rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-foreground transition-colors hover:bg-hover dark:hover:bg-white/5"
-									: "cursor-pointer rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
+									? "shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-foreground transition-colors hover:bg-hover dark:hover:bg-white/5"
+									: "shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
 							}
 						>
-							{personalConnected ? "Replace" : "Connect"}
+							{personalConnected ? t("replace") : t("connect")}
 						</button>
 					)}
 					{!userEntered && personalConnected === false && (
@@ -292,9 +306,9 @@ export function ConnectedUsersPanel({
 							onClick={() => {
 								onReconnect();
 							}}
-							className="cursor-pointer rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
+							className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] bg-foreground px-3 py-[6px] text-[12px] font-semibold text-background transition-colors hover:bg-foreground/90"
 						>
-							Reconnect
+							{t("reconnect")}
 						</button>
 					)}
 					{personalConnected === true && (
@@ -304,13 +318,13 @@ export function ConnectedUsersPanel({
 							onClick={() => {
 								void handlePersonalDisconnect();
 							}}
-							className="cursor-pointer rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
+							className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
 						>
 							{isDisconnecting
-								? "Disconnecting…"
+								? t("disconnecting")
 								: userEntered
-									? "Remove"
-									: "Disconnect my account"}
+									? tc("remove")
+									: t("disconnectAccount")}
 						</button>
 					)}
 				</div>
@@ -325,13 +339,13 @@ export function ConnectedUsersPanel({
 				<div className="mt-5 flex min-h-0 flex-1 flex-col">
 					<div className="mb-3 flex flex-none items-baseline gap-2.5">
 						<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-							Connected users
+							{t("heading")}
 						</span>
 						<span className="text-[10.5px] text-meta dark:text-panel-dim">
 							{isLoading ? (
 								"…"
 							) : error && connections.length === 0 ? (
-								"Not available"
+								t("notAvailable")
 							) : (
 								<span className="font-mono">{connections.length}</span>
 							)}
@@ -340,13 +354,13 @@ export function ConnectedUsersPanel({
 						{connections.length > 0 && (
 							<button
 								type="button"
-								title="Revokes all user connections, users will need to re-authenticate."
+								title={t("resetAllHint")}
 								onClick={() => {
 									void handleResetAll();
 								}}
-								className="cursor-pointer text-[12px] font-semibold text-[#B04A3A] transition-colors hover:text-destructive"
+								className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-[#B04A3A] transition-colors hover:text-destructive"
 							>
-								Reset all connections
+								{t("resetAll")}
 							</button>
 						)}
 					</div>
@@ -360,7 +374,7 @@ export function ConnectedUsersPanel({
 					<div className="min-h-0 overflow-y-auto rounded-[10px] border border-border bg-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 						{isLoading ? (
 							<div className="px-4 py-8 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
-								Loading connections…
+								{t("loading")}
 							</div>
 						) : error && connections.length === 0 ? (
 							<div className="px-4 py-8 text-center">
@@ -372,12 +386,12 @@ export function ConnectedUsersPanel({
 									}}
 									className="cursor-pointer text-[13px] font-semibold text-brand hover:underline dark:text-panel-terminal"
 								>
-									Retry loading connections
+									{t("retry")}
 								</button>
 							</div>
 						) : connections.length === 0 ? (
 							<div className="px-4 py-8 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
-								No one is connected to this server yet.
+								{t("empty")}
 							</div>
 						) : (
 							connections.map((connection) => (
@@ -394,7 +408,7 @@ export function ConnectedUsersPanel({
 									/>
 									<span className="min-w-0 flex-1">
 										<span className="block truncate text-[13.5px] font-semibold text-foreground">
-											{connection.name || "Unknown user"}
+											{connection.name || t("unknownUser")}
 										</span>
 										<span className="mt-px block truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">
 											{connection.email || connection.userId}
@@ -410,16 +424,16 @@ export function ConnectedUsersPanel({
 										title={
 											connection.canRevoke
 												? undefined
-												: "Only the instance owner can revoke an admin's connection."
+												: t("revokeOwnerOnly")
 										}
 										onClick={() => {
 											void handleRevoke(connection);
 										}}
-										className="cursor-pointer rounded-[7px] border border-border px-3 py-[5px] text-[12px] font-medium text-[#B04A3A] transition-colors hover:border-[#F0D5D0] hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
+										className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[5px] text-[12px] font-medium text-[#B04A3A] transition-colors hover:border-[#F0D5D0] hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
 									>
 										{revokingId === connection.userId
-											? "Revoking…"
-											: "Revoke"}
+											? t("revoking")
+											: t("revoke")}
 									</button>
 								</div>
 							))
@@ -432,7 +446,7 @@ export function ConnectedUsersPanel({
 				open={summaryOpen}
 				onOpenChange={setSummaryOpen}
 				summary={disconnectSummary}
-				title="Your MCP account disconnect report"
+				title={t("disconnectReportTitle")}
 			/>
 			{userEntered && (
 				<PersonalCredentialsDialog

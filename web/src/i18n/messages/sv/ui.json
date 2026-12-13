@@ -1,0 +1,157 @@
+{
+	"loading": "Läser in",
+	"working": "Arbetar…",
+	"searchPlaceholder": "Sök…",
+	"alert": {
+		"dismiss": "Stäng"
+	},
+	"agentIcon": {
+		"failed": "Ikonen kunde inte genereras.",
+		"downloadJpg": "Ladda ned JPG",
+		"downloadPng": "Ladda ned PNG",
+		"title": "Ikon för {name}",
+		"fallbackName": "Agent",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "Valt objekt",
+		"searchLabel": "Sök {label}",
+		"searching": "Söker…",
+		"failed": "Sökningen kunde inte läsas in.",
+		"noResults": "Inga resultat hittades."
+	},
+	"bulk": {
+		"selectAllCount": "Välj alla {count, plural, one {# objekt} other {# objekt}}",
+		"selectAll": "Välj alla",
+		"unselectAll": "Avmarkera alla",
+		"selectedCount": "{count} valda"
+	},
+	"bulkConfirm": {
+		"actionFailed": "Åtgärden kunde inte slutföras.",
+		"protected": "{count, plural, one {# valt objekt är skyddat och lämnas orört.} other {# valda objekt är skyddade och lämnas orörda.}}",
+		"acknowledge": "Bekräfta destruktiv massåtgärd",
+		"failures": "{count, plural, one {# objekt kunde inte bearbetas.} other {# objekt kunde inte bearbetas.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "Något gick fel. Försök igen."
+	},
+	"colors": {
+		"color": "Färg {color}",
+		"custom": "Anpassad färg"
+	},
+	"folderColor": {
+		"title": "Mappfärg",
+		"custom": "Anpassad mappfärg",
+		"default": "Standardfärg"
+	},
+	"dataTable": {
+		"empty": "Inga resultat.",
+		"sortBy": "Sortera efter {label}",
+		"sortedAscending": "{label}, sorterat stigande",
+		"sortedDescending": "{label}, sorterat fallande",
+		"previousPage": "Föregående sida",
+		"nextPage": "Nästa sida",
+		"page": "Sida {page}",
+		"range": "<mono>{start}–{end}</mono> av <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> av <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "Fler åtgärder"
+	},
+	"emojiPicker": {
+		"search": "Sök",
+		"clear": "Rensa",
+		"categories": {
+			"suggested": "Används ofta",
+			"custom": "Anpassade emojier",
+			"smileysPeople": "Smileys och personer",
+			"animalsNature": "Djur och natur",
+			"foodDrink": "Mat och dryck",
+			"travelPlaces": "Resor och platser",
+			"activities": "Aktiviteter",
+			"objects": "Objekt",
+			"symbols": "Symboler",
+			"flags": "Flaggor"
+		}
+	},
+	"groups": {
+		"defaultGroup": "Standard",
+		"collapseAll": "Fäll ihop alla",
+		"expandAll": "Fäll ut alla"
+	},
+	"groupPicker": {
+		"label": "Grupp",
+		"optional": "(Valfritt)",
+		"placeholder": "Gruppnamn",
+		"clear": "Rensa grupp",
+		"search": "Sök eller skapa grupp…",
+		"create": "Skapa ”{name}”",
+		"empty": "Skriv ett gruppnamn"
+	},
+	"imageUpload": {
+		"label": "Bild",
+		"hint": "JPEG, PNG eller WebP, beskuren till 512×512",
+		"replace": "Ersätt"
+	},
+	"calendar": {
+		"previousMonth": "Föregående månad",
+		"nextMonth": "Nästa månad"
+	},
+	"searchSelect": {
+		"noMatch": "Inget matchande filter"
+	},
+	"select": {
+		"noOptions": "Inga alternativ"
+	},
+	"sidebar": {
+		"title": "Sidofält",
+		"description": "Visar det mobila sidofältet.",
+		"resize": "Ändra storlek på sidofältet",
+		"close": "Stäng sidofältet",
+		"toggle": "Visa/dölj sidofältet"
+	},
+	"threadSource": {
+		"web": "I appen",
+		"api": "Extern",
+		"trigger": "Utlösare",
+		"initiatedFrom": "Konversation startad från {source}"
+	},
+	"threadBadge": {
+		"new": "Ny",
+		"awaitingApproval": "Väntar på ditt godkännande"
+	},
+	"toolState": {
+		"alwaysAllow": "Tillåt alltid",
+		"needsApproval": "Kräver godkännande",
+		"disabled": "Inaktiverad"
+	},
+	"viewToggle": {
+		"table": "Tabellvy",
+		"cards": "Kortvy"
+	},
+	"visibility": {
+		"label": "Synlighet",
+		"personal": "Personlig",
+		"workspace": "Arbetsyta",
+		"teams": "Team",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "Synlig för team",
+		"selectedTeam": "Valt team",
+		"searchTeams": "Sök team…",
+		"noTeams": "Inga team hittades",
+		"selectAtLeastOneTeam": "Välj minst ett team.",
+		"picker": {
+			"personal": "Endast du och arbetsytans administratörer",
+			"workspace": "Alla medlemmar i arbetsytan",
+			"teams": "Medlemmar i valda team"
+		},
+		"filter": {
+			"all": "Alla",
+			"allDescription": "All synlighet",
+			"personal": "Endast ägare och arbetsytans administratörer",
+			"workspace": "Synlig för alla medlemmar i arbetsytan",
+			"teams": "Synlig för valda team"
+		}
+	}
+}

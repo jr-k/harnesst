@@ -1,3 +1,4 @@
+import { getTranslator } from "@/i18n/translator";
 import type { ModelCredentialSource } from "@/types/models";
 import type { Run } from "@/types/runs";
 import type { Thread, ThreadRead, ViewerRole } from "@/types/threads";
@@ -139,9 +140,8 @@ export function lastRunFailed(thread: Thread): boolean {
 
 /** Generic text for a failed run, when the run record carries none. */
 export function lastRunFallbackMessage(thread: Thread): string {
-	return thread.lastRunStatus === "timeout"
-		? "The last run exceeded the time limit."
-		: "The last run failed.";
+	const t = getTranslator("lib.lastRun");
+	return thread.lastRunStatus === "timeout" ? t("timeout") : t("failed");
 }
 
 /** The error of the run that stamped `lastRunStatus` — newest first, so the

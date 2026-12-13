@@ -1,0 +1,10 @@
+{
+	"webPush": {
+		"checkFailed": "Could not check notification status.",
+		"disableFailed": "Could not disable browser notifications.",
+		"enableFailed": "Could not enable browser notifications."
+	},
+	"workspaces": {
+		"loadFailed": "Could not load workspaces."
+	}
+}

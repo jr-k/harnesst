@@ -22,6 +22,7 @@ import {
 	RotateCcw,
 	X,
 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import type { ProjectTodoStatus } from "@/types/projects";
@@ -40,9 +41,9 @@ export interface TodoListItem {
 
 const MAX_TODO_TEXT = 2_000;
 
-function formatClosedAt(value: string): string {
+function formatClosedAt(value: string, locale: string): string {
 	const date = new Date(value);
-	return date.toLocaleString("en-US", {
+	return date.toLocaleString(locale, {
 		month: "short",
 		day: "numeric",
 		...(date.getFullYear() !== new Date().getFullYear() && { year: "numeric" }),
@@ -121,6 +122,7 @@ function CommentComposer({
 	onSave: (comment: string | null) => void;
 	onCancel: () => void;
 }) {
+	const t = useTranslations("projects.todos");
 	const [value, setValue] = useState(initial);
 	// Escape unmounts the input; the blur that may follow must not save.
 	const settled = useRef(false);
@@ -138,8 +140,8 @@ function CommentComposer({
 			<AutosizeTextarea
 				value={value}
 				maxLength={MAX_TODO_TEXT}
-				aria-label="Comment"
-				placeholder="Add a comment (Enter to save, Esc to skip)"
+				aria-label={t("comment")}
+				placeholder={t("commentPlaceholder")}
 				onValueChange={setValue}
 				onBlur={() => {
 					settle(true);
@@ -185,6 +187,8 @@ function TodoRow({
 	onEdit: (text: string) => void;
 	onDelete: () => void;
 }) {
+	const t = useTranslations("projects.todos");
+	const locale = useLocale();
 	const [draft, setDraft] = useState<string | null>(null);
 	const rowRef = useRef<HTMLLIElement>(null);
 	const editable = canManage && !item.pending;
@@ -236,8 +240,8 @@ function TodoRow({
 				<button
 					type="button"
 					disabled={!draggable}
-					title="Drag to reorder. Use Arrow Up or Arrow Down from this handle."
-					aria-label={`Reorder ${item.text}`}
+					title={t("reorderHint")}
+					aria-label={t("reorder", { text: item.text })}
 					onKeyDown={onGripKeyDown}
 					className="-mx-0.5 mt-0.5 flex h-4 w-3.5 shrink-0 cursor-grab items-center justify-center rounded-[4px] text-ghost opacity-0 transition-opacity max-md:opacity-100 hover:text-subtle focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 active:cursor-grabbing group-hover:opacity-100 disabled:invisible"
 				>
@@ -249,7 +253,9 @@ function TodoRow({
 				role="checkbox"
 				aria-checked={abandoned ? "mixed" : done}
 				aria-label={
-					item.status === "open" ? `Complete ${item.text}` : `Reopen ${item.text}`
+					item.status === "open"
+						? t("complete", { text: item.text })
+						: t("reopenItem", { text: item.text })
 				}
 				disabled={!editable}
 				onClick={() => {
@@ -274,7 +280,7 @@ function TodoRow({
 					<AutosizeTextarea
 						value={draft}
 						maxLength={MAX_TODO_TEXT}
-						aria-label="Todo text"
+						aria-label={t("todoText")}
 						onValueChange={setDraft}
 						onBlur={commit}
 						onKeyDown={(event) => {
@@ -293,7 +299,7 @@ function TodoRow({
 					<button
 						type="button"
 						disabled={!editable}
-						title={editable ? "Edit" : undefined}
+						title={editable ? t("edit") : undefined}
 						onClick={() => {
 							setDraft(item.text);
 						}}
@@ -306,7 +312,7 @@ function TodoRow({
 						{item.text}
 						{abandoned && (
 							<span className="ml-1.5 inline-flex rounded-[4px] bg-hover px-1 align-[1px] text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
-								Abandoned
+								{t("abandoned")}
 							</span>
 						)}
 					</button>
@@ -325,7 +331,7 @@ function TodoRow({
 						<button
 							type="button"
 							disabled={!editable}
-							title={editable ? "Edit comment" : undefined}
+							title={editable ? t("editComment") : undefined}
 							onClick={onComposeStart}
 							className="mt-0.5 flex w-full cursor-text items-start gap-1 text-left text-[11px] leading-4 text-meta transition-colors hover:text-label disabled:cursor-default disabled:hover:text-meta"
 						>
@@ -344,8 +350,8 @@ function TodoRow({
 				item.status !== "open" && (
 				<button
 					type="button"
-					aria-label={`Comment on ${item.text}`}
-					title="Add a comment"
+					aria-label={t("commentOn", { text: item.text })}
+					title={t("addComment")}
 					onClick={onComposeStart}
 					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity max-md:opacity-100 hover:bg-hover hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 dark:hover:bg-white/10"
 				>
@@ -356,9 +362,11 @@ function TodoRow({
 				<button
 					type="button"
 					aria-label={
-						abandoned ? `Reopen ${item.text}` : `Abandon ${item.text}`
+						abandoned
+							? t("reopenItem", { text: item.text })
+							: t("abandonItem", { text: item.text })
 					}
-					title={abandoned ? "Reopen" : "Abandon: noted, but won't be done"}
+					title={abandoned ? t("reopen") : t("abandonHint")}
 					onClick={() => {
 						onStatusChange(abandoned ? "open" : "abandoned");
 					}}
@@ -374,7 +382,7 @@ function TodoRow({
 			{editable && draft === null && (
 				<button
 					type="button"
-					aria-label={`Delete ${item.text}`}
+					aria-label={t("deleteItem", { text: item.text })}
 					onClick={onDelete}
 					className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-meta opacity-0 transition-opacity max-md:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
 				>
@@ -384,13 +392,15 @@ function TodoRow({
 			{item.status !== "open" && item.completedAt && (
 				<time
 					dateTime={item.completedAt}
-					title={new Date(item.completedAt).toLocaleString("en-US", {
+					title={new Date(item.completedAt).toLocaleString(locale, {
 						dateStyle: "medium",
 						timeStyle: "short",
 					})}
 					className="basis-full text-right font-mono text-[9.5px] leading-3 text-faint"
 				>
-					{abandoned ? "Abandoned" : "Done"} {formatClosedAt(item.completedAt)}
+					{abandoned
+						? t("abandonedAt", { date: formatClosedAt(item.completedAt, locale) })
+						: t("doneAt", { date: formatClosedAt(item.completedAt, locale) })}
 				</time>
 			)}
 		</li>
@@ -421,6 +431,7 @@ export function TodoList({
 	onEdit: (item: TodoListItem, text: string) => void;
 	onDelete: (item: TodoListItem) => void;
 }) {
+	const t = useTranslations("projects.todos");
 	const [newText, setNewText] = useState("");
 	const newInputRef = useRef<HTMLInputElement>(null);
 	const [closedOpen, setClosedOpen] = useState(true);
@@ -559,8 +570,9 @@ export function TodoList({
 					/>
 				</div>
 				<span className="shrink-0 font-mono text-[10.5px] text-meta">
-					{done}/{items.length} done
-					{abandoned > 0 && ` · ${abandoned} abandoned`}
+					{abandoned > 0
+						? t("progressWithAbandoned", { done, total: items.length, abandoned })
+						: t("progress", { done, total: items.length })}
 				</span>
 			</div>
 			{canManage && (
@@ -569,8 +581,8 @@ export function TodoList({
 						ref={newInputRef}
 						value={newText}
 						maxLength={MAX_TODO_TEXT}
-						aria-label="New todo"
-						placeholder="Add a todo and press Enter"
+						aria-label={t("newTodo")}
+						placeholder={t("newTodoPlaceholder")}
 						onChange={(event) => {
 							setNewText(event.target.value);
 						}}
@@ -584,7 +596,7 @@ export function TodoList({
 					/>
 					<button
 						type="button"
-						aria-label="Add todo"
+						aria-label={t("addTodo")}
 						disabled={!newText.trim()}
 						onClick={add}
 						className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-foreground text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
@@ -599,7 +611,7 @@ export function TodoList({
 						<ul className="space-y-px">{renderRows(openItems)}</ul>
 					) : (
 						<p className="px-2 py-3 text-[11.5px] text-meta">
-							Nothing left to do.
+							{t("nothingLeft")}
 						</p>
 					)}
 					{closedItems.length > 0 && (
@@ -618,7 +630,7 @@ export function TodoList({
 										!closedOpen && "-rotate-90",
 									)}
 								/>
-								Done & abandoned
+								{t("closedSection")}
 								<span className="font-mono text-[10.5px] font-normal text-meta">
 									{closedItems.length}
 								</span>
@@ -633,11 +645,10 @@ export function TodoList({
 				<div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
 					<ListChecks className="size-7 text-faint" />
 					<p className="mt-3 text-[12.5px] font-semibold text-foreground">
-						No todos yet
+						{t("empty.title")}
 					</p>
 					<p className="mt-1 max-w-56 text-[11px] leading-5 text-meta">
-						Add items here, or let the agent fill this list through the
-						project tools.
+						{t("empty.description")}
 					</p>
 				</div>
 			)}

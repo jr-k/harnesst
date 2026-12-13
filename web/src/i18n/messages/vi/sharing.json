@@ -1,0 +1,36 @@
+{
+	"projectVisibility": {
+		"saveFailed": "Không thể lưu chế độ hiển thị của dự án.",
+		"saving": "Đang lưu chế độ hiển thị của dự án"
+	},
+	"scopePlan": {
+		"kinds": {
+			"agent": "Tác tử",
+			"project": "Dự án",
+			"trigger": "Trình kích hoạt",
+			"mcpServer": "Máy chủ MCP",
+			"skill": "Kỹ năng"
+		},
+		"roles": {
+			"target": "Được yêu cầu",
+			"required": "Bắt buộc",
+			"suggested": "Được đề xuất"
+		},
+		"cannotManage": "Bạn không thể tự thay đổi mục này.",
+		"applyFailed": "Không thể áp dụng các thay đổi quyền truy cập.",
+		"title": "Xem lại các thay đổi quyền truy cập",
+		"description": "Việc thay đổi ai có thể truy cập <strong>{name}</strong> sẽ ảnh hưởng đến các tài nguyên được liên kết với nó.",
+		"descriptionWithSummary": "Việc thay đổi ai có thể truy cập <strong>{name}</strong> sẽ ảnh hưởng đến các tài nguyên được liên kết với nó: {summary}.",
+		"descriptionFallback": "Thay đổi này ảnh hưởng đến các tài nguyên được liên kết.",
+		"summaryBoth": "{required, plural, other {# thay đổi bắt buộc}} và {suggested, plural, other {# đề xuất}}",
+		"summaryRequired": "{required, plural, other {# thay đổi bắt buộc}}",
+		"summarySuggested": "{suggested, plural, other {# đề xuất}}",
+		"blocked": "Chưa thể áp dụng thay đổi này.",
+		"optionalHint": "Các đề xuất là tùy chọn: bạn có thể chỉ thay đổi {name} và chia sẻ phần còn lại sau.",
+		"optionalHintFallback": "Các đề xuất là tùy chọn: bạn có thể chỉ thay đổi tài nguyên được yêu cầu và chia sẻ phần còn lại sau.",
+		"onlyThis": "{kind, select, agent {Chỉ tác tử này} project {Chỉ dự án này} trigger {Chỉ trình kích hoạt này} mcpServer {Chỉ máy chủ MCP này} other {Chỉ kỹ năng này}}",
+		"skipSuggestions": "Bỏ qua đề xuất",
+		"applying": "Đang áp dụng…",
+		"apply": "Áp dụng {count, plural, other {# thay đổi}}"
+	}
+}

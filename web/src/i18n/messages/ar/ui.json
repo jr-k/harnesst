@@ -1,0 +1,157 @@
+{
+	"loading": "جارٍ التحميل",
+	"working": "جارٍ العمل…",
+	"searchPlaceholder": "بحث…",
+	"alert": {
+		"dismiss": "إغلاق"
+	},
+	"agentIcon": {
+		"failed": "تعذّر إنشاء الأيقونة.",
+		"downloadJpg": "تنزيل JPG",
+		"downloadPng": "تنزيل PNG",
+		"title": "أيقونة {name}",
+		"fallbackName": "الوكيل",
+		"size": "1024 × 1024 {format}"
+	},
+	"asyncSearch": {
+		"selectedItem": "العنصر المحدد",
+		"searchLabel": "البحث في {label}",
+		"searching": "جارٍ البحث…",
+		"failed": "تعذّر تحميل البحث.",
+		"noResults": "لم يُعثر على نتائج."
+	},
+	"bulk": {
+		"selectAllCount": "تحديد {count, plural, zero {# عنصر} one {العنصر} two {العنصرين} few {العناصر الـ# كلها} many {العناصر الـ# كلها} other {العناصر الـ# كلها}}",
+		"selectAll": "تحديد الكل",
+		"unselectAll": "إلغاء تحديد الكل",
+		"selectedCount": "{count} محدد"
+	},
+	"bulkConfirm": {
+		"actionFailed": "تعذّر إتمام الإجراء.",
+		"protected": "{count, plural, zero {لا توجد عناصر محمية.} one {عنصر محدد واحد محمي ولن يُمس.} two {عنصران محددان محميان ولن يُمسّا.} few {# عناصر محددة محمية ولن تُمس.} many {# عنصرًا محددًا محميًا ولن تُمس.} other {# عنصر محدد محمي ولن تُمس.}}",
+		"acknowledge": "تأكيد الإجراء الجماعي غير القابل للتراجع",
+		"failures": "{count, plural, zero {لم يتعذّر معالجة أي عنصر.} one {تعذّرت معالجة عنصر واحد.} two {تعذّرت معالجة عنصرين.} few {تعذّرت معالجة # عناصر.} many {تعذّرت معالجة # عنصرًا.} other {تعذّرت معالجة # عنصر.}}",
+		"confirmWithCount": "{label} {count}"
+	},
+	"confirm": {
+		"error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+	},
+	"colors": {
+		"color": "اللون {color}",
+		"custom": "لون مخصص"
+	},
+	"folderColor": {
+		"title": "لون المجلد",
+		"custom": "لون مخصص للمجلد",
+		"default": "اللون الافتراضي"
+	},
+	"dataTable": {
+		"empty": "لا توجد نتائج.",
+		"sortBy": "الترتيب حسب {label}",
+		"sortedAscending": "{label}، ترتيب تصاعدي",
+		"sortedDescending": "{label}، ترتيب تنازلي",
+		"previousPage": "الصفحة السابقة",
+		"nextPage": "الصفحة التالية",
+		"page": "الصفحة {page}",
+		"range": "<mono>{start}–{end}</mono> من <mono>{total}</mono>",
+		"rangeWithLabel": "<mono>{start}–{end}</mono> من <mono>{total}</mono> {itemLabel}"
+	},
+	"dropdown": {
+		"moreActions": "إجراءات إضافية"
+	},
+	"emojiPicker": {
+		"search": "بحث",
+		"clear": "مسح",
+		"categories": {
+			"suggested": "الأكثر استخدامًا",
+			"custom": "رموز تعبيرية مخصصة",
+			"smileysPeople": "الوجوه والأشخاص",
+			"animalsNature": "الحيوانات والطبيعة",
+			"foodDrink": "الطعام والشراب",
+			"travelPlaces": "السفر والأماكن",
+			"activities": "الأنشطة",
+			"objects": "الأشياء",
+			"symbols": "الرموز",
+			"flags": "الأعلام"
+		}
+	},
+	"groups": {
+		"defaultGroup": "افتراضي",
+		"collapseAll": "طي الكل",
+		"expandAll": "توسيع الكل"
+	},
+	"groupPicker": {
+		"label": "المجموعة",
+		"optional": "(اختياري)",
+		"placeholder": "اسم المجموعة",
+		"clear": "إزالة المجموعة",
+		"search": "ابحث عن مجموعة أو أنشئها…",
+		"create": "إنشاء «{name}»",
+		"empty": "اكتب اسم مجموعة"
+	},
+	"imageUpload": {
+		"label": "الصورة",
+		"hint": "JPEG أو PNG أو WebP، تُقص إلى 512×512",
+		"replace": "استبدال"
+	},
+	"calendar": {
+		"previousMonth": "الشهر السابق",
+		"nextMonth": "الشهر التالي"
+	},
+	"searchSelect": {
+		"noMatch": "لا يوجد عامل تصفية مطابق"
+	},
+	"select": {
+		"noOptions": "لا توجد خيارات"
+	},
+	"sidebar": {
+		"title": "الشريط الجانبي",
+		"description": "يعرض الشريط الجانبي على الجوال.",
+		"resize": "تغيير حجم الشريط الجانبي",
+		"close": "إغلاق الشريط الجانبي",
+		"toggle": "إظهار الشريط الجانبي أو إخفاؤه"
+	},
+	"threadSource": {
+		"web": "داخل التطبيق",
+		"api": "خارجي",
+		"trigger": "مُشغِّل",
+		"initiatedFrom": "محادثة بدأت من {source}"
+	},
+	"threadBadge": {
+		"new": "جديد",
+		"awaitingApproval": "بانتظار موافقتك"
+	},
+	"toolState": {
+		"alwaysAllow": "السماح دائمًا",
+		"needsApproval": "تتطلب موافقة",
+		"disabled": "معطّلة"
+	},
+	"viewToggle": {
+		"table": "عرض الجدول",
+		"cards": "عرض البطاقات"
+	},
+	"visibility": {
+		"label": "الظهور",
+		"personal": "شخصي",
+		"workspace": "مساحة العمل",
+		"teams": "الفرق",
+		"withTeams": "{label}: {teams}",
+		"visibleToTeams": "مرئي للفرق",
+		"selectedTeam": "الفريق المحدد",
+		"searchTeams": "البحث في الفرق…",
+		"noTeams": "لم يُعثر على فرق",
+		"selectAtLeastOneTeam": "حدّد فريقًا واحدًا على الأقل.",
+		"picker": {
+			"personal": "أنت ومسؤولو مساحة العمل فقط",
+			"workspace": "كل أعضاء مساحة العمل",
+			"teams": "أعضاء الفرق المحددة"
+		},
+		"filter": {
+			"all": "الكل",
+			"allDescription": "كل مستويات الظهور",
+			"personal": "المالكون ومسؤولو مساحة العمل فقط",
+			"workspace": "مرئي لكل أعضاء مساحة العمل",
+			"teams": "مرئي للفرق المحددة"
+		}
+	}
+}

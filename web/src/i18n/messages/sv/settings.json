@@ -1,0 +1,1009 @@
+{
+	"language": {
+		"section": "Språk",
+		"title": "Gränssnittets språk",
+		"description": "Menyer, knappar och meddelanden visas på det här språket på alla enheter där du loggar in.",
+		"error": "Språket kunde inte sparas."
+	},
+	"tabs": {
+		"labels": {
+			"general": "Allmänt",
+			"appearance": "Utseende",
+			"notifications": "Aviseringar",
+			"keyboard": "Tangentbord",
+			"computer": "Dator",
+			"profile": "Profil",
+			"security": "Säkerhet",
+			"connectedAccounts": "Anslutna konton",
+			"memories": "Minnen",
+			"threads": "Konversationer",
+			"tokens": "Åtkomsttokens",
+			"advanced": "Avancerat",
+			"about": "Om",
+			"models": "Modeller",
+			"sandboxes": "Sandlådor",
+			"authentication": "Autentisering",
+			"messaging": "Meddelanden",
+			"observability": "Observerbarhet",
+			"branding": "Varumärke"
+		},
+		"shortLabels": {
+			"appearance": "Tema",
+			"notifications": "Aviseringar",
+			"keyboard": "Tangenter",
+			"connectedAccounts": "Konton",
+			"tokens": "Tokens",
+			"authentication": "Inloggning",
+			"observability": "Spårning"
+		},
+		"groups": {
+			"account": "Konto",
+			"app": "App",
+			"ai": "AI",
+			"access": "Åtkomst",
+			"integrations": "Integrationer",
+			"workspace": "Arbetsyta"
+		},
+		"keywords": {
+			"general": "skicka genväg enter agent steg resonemang externa länkar introduktion",
+			"appearance": "tema mörkt ljust system",
+			"notifications": "webbläsare push ljud svar",
+			"keyboard": "genvägar kortkommandon snabbtangenter",
+			"computer": "godkännande tillåt neka skal kommandon filer system",
+			"profile": "namn e-post foto avatar aktivitet statistik tokens svit",
+			"security": "lösenord tvåfaktor 2fa autentiserare reservkoder",
+			"connectedAccounts": "slack telegram whatsapp chatgpt claude prenumeration mcp oauth",
+			"memories": "minne",
+			"threads": "konversationer arkiv",
+			"tokens": "api personlig åtkomst token pat utvecklare",
+			"advanced": "miljövariabler env steggräns rekursion tidsgräns varaktighet lagring loggar felsökning server",
+			"about": "version licens github",
+			"models": "llm leverantör api-nyckel openai anthropic ollama standard snabb",
+			"sandboxes": "kodkörning daytona opensandbox",
+			"authentication": "google oauth 2fa tvåfaktor",
+			"messaging": "slack telegram whatsapp",
+			"observability": "langfuse spår",
+			"branding": "namn logotyp utseende märke"
+		}
+	},
+	"nav": {
+		"scope": "Inställningarnas omfattning",
+		"personal": "Personligt",
+		"workspace": "Arbetsyta",
+		"yourSettings": "Dina inställningar",
+		"workspaceSettings": "Arbetsytans inställningar",
+		"workspaceScope": "Gäller alla medlemmar i arbetsytan.",
+		"personalScope": "Påverkar bara ditt konto och den här webbläsaren.",
+		"search": "Sök inställningar",
+		"clearSearch": "Rensa sökning",
+		"noMatch": "Inga inställningar matchar."
+	},
+	"page": {
+		"tokenReveal": {
+			"title": "Kopiera din nya token nu, du kommer inte att kunna se den igen.",
+			"copyFailed": "Kopieringen misslyckades. Markera token ovan och kopiera den manuellt.",
+			"copied": "Kopierad!"
+		},
+		"descriptions": {
+			"keyboard": "Genvägar som är tillgängliga överallt i appen.",
+			"computerDesktop": "Vad agenter kan göra på den här datorn via den inbyggda Dator-servern: skalkommandon och filer.",
+			"computerWeb": "Vad agenter kan göra på dina egna datorer, anslutna via Harnessts skrivbordsapp: skalkommandon och filer.",
+			"memories": "Personlig information som dina assistenter kan minnas mellan konversationer.",
+			"threads": "Hitta och hantera konversationerna du har startat i arbetsytan.",
+			"tokens": "Autentisera externa tjänster mot API:et: n8n, invoke-slutpunkten, skript. Tokens agerar som dig.",
+			"advanced": "Miljövariabler som den lokala servern startar med. Ändringarna gäller när den startas om.",
+			"models": "Välj vilka leverantörer och modeller arbetsytan kan använda och vilken som svarar som standard.",
+			"sandboxes": "Körningsmiljöer där agenter kör kod.",
+			"authentication": "Inloggningsmetoder och säkerhetskrav för arbetsytan.",
+			"messaging": "Låt agenter svara från Slack, Telegram och WhatsApp.",
+			"observability": "Skicka agentspår, kostnader och genereringar till Langfuse.",
+			"branding": "Namnet, logotypen och aviseringsmärket för Android som alla medlemmar ser."
+		},
+		"notice": {
+			"addApiKey": "Lägg till en API-nyckel för {provider} nedan så att konversationer kan faktureras arbetsytan.",
+			"connectSubscription": "Anslut din {provider}-prenumeration nedan så att dina konversationer kan faktureras din egen plan.",
+			"backToConversation": "Tillbaka till konversationen",
+			"dismiss": "Stäng"
+		},
+		"revoke": {
+			"title": "Vill du återkalla ”{name}”?",
+			"description": "Alla tjänster som använder token förlorar omedelbart åtkomst.",
+			"confirm": "Återkalla token",
+			"label": "Återkalla {name}"
+		},
+		"tokens": {
+			"token": "Token",
+			"created": "Skapad",
+			"emptyTitle": "Inga personliga åtkomsttokens än.",
+			"emptyDescription": "Generera en token för att autentisera externa tjänster.",
+			"adminOnly": "Personliga åtkomsttokens hanteras av arbetsytans administratörer."
+		},
+		"trail": {
+			"workspace": "arbetsyta",
+			"settings": "inställningar"
+		},
+		"forbidden": {
+			"title": "Otillräcklig behörighet",
+			"message": "Du har inte behörighet att utföra den här åtgärden."
+		},
+		"apiDocumentation": "API-dokumentation",
+		"generateToken": "Generera token",
+		"tabBar": {
+			"workspace": "Inställningsavsnitt",
+			"personal": "Profilavsnitt"
+		}
+	},
+	"copyLink": {
+		"label": "Kopiera {command}"
+	},
+	"createToken": {
+		"title": "Generera en token",
+		"description": "Token agerar som dig. Du ser den bara en gång, så spara den i tjänsten som behöver den.",
+		"namePlaceholder": "t.ex. n8n-integration",
+		"submit": "Skapa token",
+		"error": "Ett fel uppstod"
+	},
+	"general": {
+		"saveChoiceError": "Valet kunde inte sparas.",
+		"conversations": {
+			"section": "Konversationer",
+			"agent": {
+				"title": "Agent för nya konversationer",
+				"description": "Agenten som en ny konversation öppnas med. Utan en tidigare konversation används standardagenten.",
+				"default": "Standardagent",
+				"lastUsed": "Senast använda agent"
+			},
+			"sendShortcut": {
+				"title": "Genväg för att skicka",
+				"description": "Välj tangenterna som skickar ett meddelande i den här webbläsaren. Shift+Enter lägger alltid till en ny rad.",
+				"enter": "Enter för att skicka",
+				"modEnter": "{mod}Enter för att skicka"
+			},
+			"expandSteps": {
+				"title": "Fäll ut agentens steg",
+				"description": "Öppna resonemangs- och verktygsstegen i varje svar som standard i den här webbläsaren. Stegen förblir synliga medan agenten arbetar."
+			},
+			"externalLinks": {
+				"title": "Bekräfta innan externa länkar öppnas",
+				"description": "Vanliga klick på länkar i svar visar en säkerhetsbekräftelse. {mod}klick öppnar dem direkt i en ny flik."
+			}
+		},
+		"onboarding": {
+			"section": "Introduktion",
+			"title": "Rundtur bland inställningar",
+			"description": "Gå igenom inställningsvalen igen. Dina nuvarande val förblir oförändrade.",
+			"opening": "Öppnar…",
+			"viewAgain": "Visa igen",
+			"resetError": "Introduktionen till inställningarna kunde inte återställas."
+		}
+	},
+	"appearance": {
+		"colors": "Färger",
+		"theme": {
+			"title": "Tema",
+			"description": "Ljusa eller mörka färger. System följer enhetens inställning.",
+			"light": "Ljust",
+			"system": "System",
+			"dark": "Mörkt"
+		},
+		"workspace": "Arbetsyta",
+		"branding": {
+			"title": "Varumärke",
+			"description": "Namnet och logotypen som alla medlemmar ser, för närvarande {appName}.",
+			"edit": "Redigera varumärke"
+		}
+	},
+	"notifications": {
+		"webPush": {
+			"loading": "Kontrollerar aviseringsstatus…",
+			"unsupported": "Webbläsaren stöder inte Web Push-aviseringar.",
+			"notConfigured": "Webbläsaraviseringar är inte konfigurerade i den här driftsättningen.",
+			"denied": "Behörigheten är blockerad. Tillåt aviseringar i webbläsarens webbplatsinställningar och försök igen.",
+			"disabled": "Få en systemavisering när ett svar är klart, även när fliken ligger i bakgrunden.",
+			"enabled": "Systemaviseringar är aktiverade i den här webbläsaren.",
+			"error": "Aviseringsstatusen kunde inte kontrolleras."
+		},
+		"about": {
+			"title": "Vad du får aviseringar om",
+			"descriptionDesktop": "Välj när {appName} ska avisera dig medan du är i en annan app.",
+			"descriptionWeb": "Välj när {appName} ska nå dig utanför den aktiva fliken."
+		},
+		"newConversations": {
+			"title": "Avisera om nya konversationer som standard",
+			"description": "Varje konversation startar med den här inställningen och har sedan en egen växel i konversationens sidhuvud. Konversationer som redan har startat behåller sin."
+		},
+		"thisApp": "Den här appen",
+		"thisBrowser": "Den här webbläsaren",
+		"system": "Systemaviseringar",
+		"desktopDescription": "{appName} visar dem medan appen är öppen, även i bakgrunden. Om inga visas tillåter du aviseringar för {appName} i systeminställningarna.",
+		"sounds": {
+			"section": "Ljud",
+			"title": "Spela upp ett ljud när ett svar är klart",
+			"description": "Ett kort ljud när en agent har svarat klart. Sparas i den här webbläsaren."
+		}
+	},
+	"computer": {
+		"saveChoiceError": "Valet kunde inte sparas.",
+		"approvals": {
+			"section": "Godkännanden",
+			"title": "Tillåt alla Dator-åtgärder",
+			"descriptionDesktop": "Agenter kör skalkommandon och ändrar filer på den här datorn utan att fråga först. Läsning av filer och mappar frågar aldrig.",
+			"descriptionWeb": "Agenter kör skalkommandon och ändrar filer på dina datorer utan att fråga först. Läsning av filer och mappar frågar aldrig."
+		},
+		"computers": {
+			"section": "Datorer",
+			"description": "Öppna den här servern i Harnessts skrivbordsapp så kan dina agenter köra kommandon och arbeta med filer på den datorn medan appen är öppen.",
+			"turnedOff": "En administratör har stängt av anslutna datorer i arbetsytan, så dess agenter kan inte använda dem.",
+			"loading": "Läser in dina datorer…",
+			"emptyTitle": "Ingen dator ansluten än",
+			"emptyDescription": "Installera Harnessts skrivbordsapp, välj Anslut till en server och ange den här serverns adress.",
+			"getApp": "Hämta appen",
+			"online": "Online",
+			"offline": "Offline",
+			"lastSeen": "Senast sedd {date}",
+			"sudoTitle": "Administratörsåtkomst på {name}",
+			"loadError": "Dina datorer kunde inte läsas in.",
+			"removeError": "Datorn kunde inte tas bort."
+		},
+		"sudo": {
+			"title": "Administratörsåtkomst",
+			"password": "Sessionslösenord för sudo",
+			"unsupported": "Inte tillgängligt på det här systemet. Windows ber om administratörsgodkännande i sin egen dialogruta.",
+			"savedHere": "Sparat, så när du godkänner ett sudo-kommando frågas det inte längre efter lösenordet. Det lagras krypterat på den här datorn och döljs i kommandonas utdata.",
+			"savedOn": "Sparat, så när du godkänner ett sudo-kommando frågas det inte längre efter lösenordet. Det lagras krypterat på {computer} och döljs i kommandonas utdata.",
+			"notSavedHere": "Utan det frågar varje sudo-kommando efter lösenordet när du godkänner det. Kontrolleras med sudo innan det sparas och lagras sedan krypterat på den här datorn.",
+			"notSavedOn": "Utan det frågar varje sudo-kommando efter lösenordet när du godkänner det. Kontrolleras med sudo innan det sparas och lagras sedan krypterat på {computer}.",
+			"addPassword": "Lägg till lösenord",
+			"placeholder": "Datorns sessionslösenord",
+			"checking": "Kontrollerar…",
+			"loadError": "Inställningen kunde inte läsas in.",
+			"saveChoiceError": "Valet kunde inte sparas.",
+			"saveError": "Lösenordet kunde inte sparas.",
+			"autoApprove": {
+				"title": "Använd sudo utan att fråga",
+				"descriptionSaved": "Kommandon körs som administratör med det sparade lösenordet, utan att du behöver godkänna dem.",
+				"descriptionNotSaved": "Spara sessionslösenordet först. Fram till dess ber varje sudo-kommando dig att godkänna det."
+			}
+		}
+	},
+	"keyboard": {
+		"goTo": {
+			"title": "Gå till",
+			"description": "Håll ned {mod} en stund för att se de här siffrorna i vänstermenyn."
+		},
+		"window": {
+			"section": "Fönster",
+			"toggleSidebar": "Visa eller dölj sidofältet"
+		},
+		"composer": {
+			"section": "Inmatningsfält",
+			"send": "Skicka meddelandet",
+			"sendDescription": "Ändra det under Allmänt.",
+			"newLine": "Lägg till en ny rad"
+		},
+		"lists": {
+			"section": "Listor och redigerare",
+			"search": "Sök i den aktuella listan",
+			"saveFile": "Spara en projektfil"
+		}
+	},
+	"about": {
+		"versions": "Versioner av {appName}",
+		"webApp": {
+			"title": "Webbapp",
+			"description": "Gränssnittet du använder nu."
+		},
+		"server": {
+			"title": "Server",
+			"description": "Backend som appen är ansluten till.",
+			"unavailable": "Inte tillgänglig"
+		},
+		"openSource": {
+			"section": "Öppen källkod",
+			"sourceCode": "Källkod",
+			"description": "Harnesst är en webbklient med öppen källkod för MCP-drivna AI-assistenter.",
+			"license": "Licens"
+		}
+	},
+	"advanced": {
+		"updateRequired": "Uppdatera Harnesst för att ändra de här inställningarna här.",
+		"saveError": "Harnesst kunde inte spara inställningarna.",
+		"restartError": "Harnesst kunde inte starta om den lokala servern.",
+		"banner": {
+			"unsaved": "Osparade ändringar",
+			"unsavedDescription": "Sparade inställningar gäller nästa gång den lokala servern startar.",
+			"restartTitle": "Starta om den lokala servern för att tillämpa ändringarna",
+			"restartDescription": "Pågående konversationer avbryts. Appen öppnas igen på den här sidan.",
+			"notSaved": "Inte sparat",
+			"discard": "Förkasta",
+			"restart": "Starta om nu",
+			"restarting": "Startar om…"
+		},
+		"sections": {
+			"agents": "Agenter",
+			"runs": "Körningar",
+			"triggers": "Utlösare",
+			"diagnostics": "Diagnostik"
+		},
+		"fields": {
+			"stepLimit": {
+				"title": "Steggräns",
+				"description": "Antal steg en agent får ta under en tur, ungefär hälften av dem verktygsanrop. Därefter stannar agenten och ber dig fortsätta."
+			},
+			"maxDuration": {
+				"title": "Maximal körningstid",
+				"description": "En körning som fortfarande pågår efter detta stoppas. 0 betyder ingen gräns."
+			},
+			"runHistory": {
+				"title": "Körningshistorik",
+				"description": "Hur länge avslutade körningar sparas."
+			},
+			"checkInterval": {
+				"title": "Kontrollintervall",
+				"description": "Hur ofta schemalagda utlösare kontrolleras: en kan utlösas upp till så här sent."
+			},
+			"logLevel": {
+				"title": "Serverns loggnivå",
+				"description": "Hur mycket den lokala servern skriver till backend.log."
+			}
+		},
+		"units": {
+			"steps": "steg",
+			"seconds": "s",
+			"days": "dagar"
+		},
+		"defaultOption": "Standard ({value})",
+		"errors": {
+			"oneOf": "En av {options}.",
+			"wholeNumber": "Ange ett heltal.",
+			"atLeast": "Minst {min}.",
+			"nameVariable": "Ge variabeln ett namn.",
+			"keyPattern": "Endast versaler, siffror och understreck.",
+			"knownKey": "Ange den i dess avsnitt ovan.",
+			"duplicate": "Listad två gånger."
+		},
+		"other": {
+			"title": "Andra variabler",
+			"description": "Alla andra inställningar som servern läser från sin miljö. Tomma värden ignoreras.",
+			"add": "Lägg till variabel",
+			"empty": "Inga andra variabler.",
+			"namePlaceholder": "NAMN",
+			"nameLabel": "Variabelns namn",
+			"valuePlaceholder": "värde",
+			"valueOf": "Värdet för {name}",
+			"valueOfVariable": "Variabelns värde",
+			"remove": "Ta bort {name}",
+			"removeVariable": "Ta bort variabel"
+		}
+	},
+	"subscriptions": {
+		"notConnected": "Inte ansluten",
+		"connected": "Ansluten",
+		"connectedAs": "Ansluten som {email}",
+		"plan": "{plan}-plan",
+		"connect": "Anslut",
+		"starting": "Startar…",
+		"connecting": "Ansluter…",
+		"disconnect": "Koppla från",
+		"disconnectChatgpt": {
+			"title": "Vill du koppla från din ChatGPT-prenumeration?",
+			"description": "Dina konversationer och utlösare använder arbetsytans OpenAI-API-nyckel igen. OpenAI-modeller blir otillgängliga för dig om arbetsytan inte har någon."
+		},
+		"disconnectClaude": {
+			"title": "Vill du koppla från din Claude-prenumeration?",
+			"description": "Dina konversationer och utlösare använder arbetsytans Anthropic-API-nyckel igen. Claude-modeller blir otillgängliga för dig om arbetsytan inte har någon."
+		},
+		"chatgptInstructions": "Öppna OpenAI:s inloggningssida, logga in med ditt ChatGPT-konto och ange <code>{userCode}</code>. Koden går ut kl. {time}.",
+		"openSignIn": "Öppna inloggningssidan",
+		"waiting": "Väntar på godkännande",
+		"claudeInstructions": "Logga in med ditt Claude-konto. När du har godkänt åtkomsten visar Anthropic en kod. Klistra in den här. Inloggningen går ut kl. {time}.",
+		"openAnthropic": "Öppna Anthropic",
+		"pasteCode": "Klistra in koden",
+		"finish": "Slutför anslutningen",
+		"errors": {
+			"load": "Dina prenumerationer kunde inte läsas in.",
+			"codeExpired": "Inloggningskoden har gått ut. Börja om för att få en ny.",
+			"chatgptFailed": "Inloggningen till ChatGPT misslyckades.",
+			"chatgptStart": "Inloggningen till ChatGPT kunde inte startas.",
+			"claudeStart": "Inloggningen till Claude kunde inte startas.",
+			"claudeFinish": "Inloggningen till Claude kunde inte slutföras.",
+			"disconnect": "Din prenumeration kunde inte kopplas från."
+		}
+	},
+	"overview": {
+		"noneYet": "Inget än",
+		"heatmap": {
+			"day": "{tokens} tokens / {count, plural, one {{calls} modellanrop} other {{calls} modellanrop}} den {date}",
+			"noActivity": "Ingen aktivitet den {date}",
+			"less": "Mindre",
+			"more": "Mer"
+		},
+		"stats": {
+			"tokens": "Tokens",
+			"overAYear": "Under ett år",
+			"recordDay": "Rekorddag",
+			"noActivity": "Ingen aktivitet",
+			"modelCalls": "Modellanrop",
+			"currentStreak": "Nuvarande svit",
+			"longestStreak": "Längsta svit",
+			"days": "{count, plural, one {# dag} other {# dagar}}",
+			"since": "Sedan {date}",
+			"startOne": "Starta en i dag",
+			"range": "{start} till {end}"
+		},
+		"activity": {
+			"title": "Aktivitet",
+			"description": "{count, plural, one {# aktiv dag} other {# aktiva dagar}} under det senaste året, i tokens per dag.",
+			"loadError": "Din aktivitet kunde inte läsas in."
+		},
+		"summary": {
+			"title": "Översikt",
+			"topProvider": "Främsta leverantör",
+			"topModel": "Främsta modell",
+			"mostActiveDay": "Mest aktiva dag",
+			"spend": "Utgifter"
+		},
+		"agents": {
+			"title": "Mest använda agenter",
+			"empty": "Chatta med en agent för att se den här."
+		}
+	},
+	"profile": {
+		"backupCodes": {
+			"title": "Spara dina reservkoder",
+			"description": "Varje kod fungerar en gång. Förvara dem på ett säkert ställe innan du stänger panelen.",
+			"copyAll": "Kopiera alla",
+			"done": "Jag har sparat koderna",
+			"fileTitle": "Reservkoder för {appName}",
+			"fileNote": "Varje kod kan användas en gång."
+		},
+		"identity": {
+			"title": "Personuppgifter",
+			"description": "Ditt namn och din avatar är synliga för andra medlemmar i arbetsytan.",
+			"photo": "Profilbild",
+			"firstName": "Förnamn",
+			"lastName": "Efternamn",
+			"email": "E-post",
+			"save": "Spara profil",
+			"updated": "Profilen har uppdaterats.",
+			"updateError": "Din profil kunde inte uppdateras."
+		},
+		"header": {
+			"fallbackName": "Profil",
+			"edit": "Redigera profil",
+			"roles": {
+				"admin": "Administratör",
+				"editor": "Redaktör",
+				"member": "Medlem"
+			}
+		},
+		"messaging": {
+			"title": "Meddelandeidentiteter",
+			"description": "Se hur meddelandeleverantörer identifierar dig när du skriver till en agent.",
+			"notLinked": "Inte länkad",
+			"linkedAs": "Länkad som {name}",
+			"slackLinked": "Länkad i {count, plural, one {# Slack-arbetsyta} other {# Slack-arbetsytor}}",
+			"telegramUser": "Telegram-användare",
+			"whatsAppUser": "WhatsApp-användare",
+			"link": "Länka {provider}",
+			"open": "Öppna {provider}",
+			"unlink": "Ta bort länk",
+			"generating": "Genererar…",
+			"check": "Kontrollera anslutning",
+			"checking": "Kontrollerar…",
+			"slackInstructions": "Skicka <code>{command}</code> i ett direktmeddelande till valfri Slack-bot som är ansluten till arbetsytan. Koden går ut om 10 minuter och kan bara användas en gång.",
+			"telegramInstructions": "Skicka <code>{command}</code> i en privat chatt med boten. Koden går ut om 10 minuter och kan bara användas en gång.",
+			"whatsAppInstructions": "Skicka <code>{command}</code> till agentens WhatsApp-nummer. Koden går ut om 10 minuter och kan bara användas en gång.",
+			"errors": {
+				"load": "Vissa anslutna konton kunde inte läsas in.",
+				"code": "En länkkod för {provider} kunde inte skapas.",
+				"unlink": "Länken till {provider} kunde inte tas bort."
+			}
+		},
+		"subscriptions": {
+			"title": "Modellprenumerationer",
+			"description": "Kör modeller på din egen ChatGPT- eller Claude-plan i stället för arbetsytans API-nyckel. Endast dina konversationer och utlösare använder den.",
+			"turnedOff": "Prenumerationer är avstängda i arbetsytan. En ansluten plan förblir länkad till ditt konto men används inte här."
+		},
+		"mcp": {
+			"title": "Verktyg",
+			"description": "Hantera dina personliga anslutningar till verktyg i arbetsytan.",
+			"rowTitle": "Personliga MCP-anslutningar",
+			"rowDescription": "Koppla från dina konton utan att påverka andra användare eller arbetsytans delade autentiseringsuppgifter.",
+			"disconnectAll": "Koppla från alla",
+			"disconnecting": "Kopplar från…",
+			"error": "Dina MCP-konton kunde inte kopplas från.",
+			"confirm": {
+				"title": "Vill du koppla från alla dina MCP-konton?",
+				"description": "Endast dina personliga OAuth-konton i arbetsytan kopplas från. Andra användare, API-nycklar, tjänstkonton och delade integrationer bevaras.",
+				"confirm": "Koppla från alla mina konton"
+			}
+		},
+		"password": {
+			"title": "Lösenord",
+			"description": "Använd minst 8 tecken. Konton som bara använder Google kan ange ett lösenord här.",
+			"current": "Nuvarande lösenord",
+			"currentPlaceholder": "Lämna tomt om du inte har något",
+			"new": "Nytt lösenord",
+			"confirm": "Bekräfta lösenord",
+			"update": "Uppdatera lösenord",
+			"updating": "Uppdaterar…",
+			"updated": "Lösenordet har uppdaterats.",
+			"errors": {
+				"tooShort": "Det nya lösenordet måste innehålla minst 8 tecken.",
+				"mismatch": "De nya lösenorden matchar inte.",
+				"update": "Ditt lösenord kunde inte uppdateras."
+			}
+		},
+		"twoFactor": {
+			"title": "Tvåfaktorsautentisering",
+			"description": "Kräv en kod från en autentiseringsapp varje gång du loggar in.",
+			"qrAlt": "QR-kod för din autentiseringsapp",
+			"scanTitle": "Skanna QR-koden",
+			"scanDescription": "Öppna din autentiseringsapp, lägg till ett konto och ange sedan den 6-siffriga kod som visas.",
+			"manualKey": "Nyckel för manuell konfiguration",
+			"code": "Autentiseringskod",
+			"verify": "Verifiera och aktivera",
+			"enabled": "Tvåfaktorsautentisering är aktiverad",
+			"backupCodesRemaining": "{count, plural, one {<number>#</number> reservkod} other {<number>#</number> reservkoder}}",
+			"passwordPlaceholder": "Om ditt konto har ett",
+			"totpOrBackup": "TOTP- eller reservkod",
+			"regenerate": "Generera nya reservkoder",
+			"required": "Krävs av din arbetsyta",
+			"disable": "Inaktivera 2FA",
+			"apps": "Använd valfri TOTP-kompatibel app, till exempel 1Password, Google Authenticator, Authy eller Microsoft Authenticator.",
+			"setup": "Konfigurera autentiseringsapp",
+			"errors": {
+				"start": "Konfigurationen av tvåfaktorsautentisering kunde inte startas.",
+				"invalidCode": "Autentiseringskoden är ogiltig.",
+				"disable": "Tvåfaktorsautentiseringen kunde inte inaktiveras.",
+				"regenerate": "Nya reservkoder kunde inte genereras."
+			}
+		},
+		"sections": {
+			"security": "Hantera ditt lösenord och tvåfaktorsautentisering.",
+			"connectedAccounts": "Hantera meddelandeidentiteter, modellprenumerationer och personliga MCP-anslutningar.",
+			"connectedAccountsDesktop": "Hantera modellprenumerationer och personliga MCP-anslutningar."
+		}
+	},
+	"memories": {
+		"editor": {
+			"newTitle": "Nytt minne",
+			"editTitle": "Redigera minne",
+			"description": "Ett kort, bestående faktum som dina assistenter kan återanvända när det är relevant.",
+			"category": "Kategori",
+			"title": "Titel",
+			"titlePlaceholder": "Hemadress",
+			"content": "Information",
+			"contentPlaceholder": "Storgatan 7, Uppsala"
+		},
+		"autoCapture": {
+			"title": "Automatisk insamling",
+			"description": "Låt konversationer komma ihåg information om dig. Innehåll som liknar lösenord, autentiseringshemligheter eller kortnummer avvisas.",
+			"label": "Tillåt automatisk insamling av minnen"
+		},
+		"accountWide": "Minnen gäller hela kontot och kan alltid redigeras här.",
+		"count": "{count, plural, one {# minne} other {# minnen}}",
+		"search": "Sök i dina minnen",
+		"searchPlaceholder": "Sök i dina minnen…",
+		"collapseAll": "Fäll ihop alla",
+		"expandAll": "Fäll ut alla",
+		"addCategory": "Kategori",
+		"addMemory": "Minne",
+		"addFirst": "Lägg till det första minnet",
+		"moveUp": "Flytta upp",
+		"moveDown": "Flytta ned",
+		"updated": "Uppdaterad {date}",
+		"source": {
+			"conversation": "Konversation",
+			"manual": "Manuell"
+		},
+		"empty": {
+			"none": "Inga sparade minnen",
+			"noneDescription": "Skapa först en kategori och lägg sedan till information som du vill minnas senare.",
+			"noResults": "Inga minnen hittades",
+			"noResultsDescription": "Prova ett annat sökord."
+		},
+		"category": {
+			"newTitle": "Ny kategori",
+			"renameTitle": "Byt namn på kategori",
+			"description": "Gruppera information efter ämne: hem, arbete, preferenser, personer…",
+			"nameLabel": "Kategorins namn",
+			"namePlaceholder": "Hem"
+		},
+		"deleteCategory": {
+			"title": "Vill du ta bort ”{name}”?",
+			"description": "Kategorin och dess {count, plural, one {# minne} other {# minnen}} tas bort permanent.",
+			"emptyDescription": "Den här tomma kategorin tas bort permanent.",
+			"confirm": "Ta bort kategori"
+		},
+		"deleteMemory": {
+			"title": "Vill du ta bort ”{name}”?",
+			"description": "Minnet är inte längre tillgängligt i dina konversationer.",
+			"confirm": "Ta bort minne"
+		},
+		"errors": {
+			"load": "Dina minnen kunde inte läsas in helt just nu.",
+			"saveCategory": "Kategorin kunde inte sparas.",
+			"saveMemory": "Minnet kunde inte sparas.",
+			"deleteCategory": "Kategorin kunde inte tas bort.",
+			"deleteMemory": "Minnet kunde inte tas bort.",
+			"reorder": "Kategoriernas ordning kunde inte sparas.",
+			"preference": "Inställningen kunde inte sparas."
+		}
+	},
+	"threads": {
+		"untitled": "Namnlös konversation",
+		"archivedAgent": "Arkiverad agent",
+		"unknownAgent": "Okänd agent",
+		"selectAll": "Välj alla",
+		"selectAllLabel": "Välj alla konversationer",
+		"select": "Välj {name}",
+		"columns": {
+			"conversation": "Konversation",
+			"source": "Källa",
+			"created": "Skapad",
+			"complete": "Slutförd",
+			"read": "Läst"
+		},
+		"markRead": "Markera som läst",
+		"markUnread": "Markera som oläst",
+		"markReadLabel": "Markera konversationen som läst",
+		"markUnreadLabel": "Markera konversationen som oläst",
+		"filtersTitle": "Filter",
+		"filtersCount": "Filter ({count})",
+		"searchPlaceholder": "Sök konversationer eller agenter…",
+		"clearSearch": "Rensa sökning",
+		"from": "Från",
+		"to": "Till",
+		"filters": {
+			"read": {
+				"ariaLabel": "Lässtatus",
+				"search": "Sök lässtatus…",
+				"all": {
+					"label": "All lässtatus",
+					"description": "Lästa och olästa konversationer",
+					"keywords": "alla blandat"
+				},
+				"unread": {
+					"label": "Olästa",
+					"description": "Kräver din uppmärksamhet",
+					"keywords": "nya osedda"
+				},
+				"read": {
+					"label": "Lästa",
+					"description": "Redan sedda",
+					"keywords": "sedda öppnade"
+				}
+			},
+			"completion": {
+				"ariaLabel": "Slutförandestatus",
+				"search": "Sök slutförandestatus…",
+				"all": {
+					"label": "All slutförandestatus",
+					"description": "Öppna och slutförda konversationer",
+					"keywords": "alla blandat"
+				},
+				"uncompleted": {
+					"label": "Ej slutförda",
+					"description": "Fortfarande aktiva",
+					"keywords": "öppna aktiva"
+				},
+				"completed": {
+					"label": "Slutförda",
+					"description": "Avslutade konversationer",
+					"keywords": "klara stängda"
+				}
+			},
+			"source": {
+				"ariaLabel": "Konversationens källa",
+				"search": "Sök källor…",
+				"all": {
+					"label": "Alla källor",
+					"description": "Alla konversationskanaler",
+					"keywords": "alla blandat"
+				},
+				"web": {
+					"label": "Webb",
+					"description": "Konversationer som startats i Harnesst"
+				},
+				"channel": "Konversationer i {channel}",
+				"api": {
+					"description": "Programmatiska konversationer"
+				},
+				"trigger": {
+					"label": "Utlösare",
+					"description": "Schemalagda konversationer"
+				}
+			}
+		},
+		"bulk": {
+			"options": "Massåtgärder",
+			"optionsLabel": "Massåtgärder för {count, plural, one {# vald konversation} other {# valda konversationer}}",
+			"deleteTitle": "Vill du ta bort de valda konversationerna?",
+			"deleteDescription": "Deras meddelanden och körningshistorik tas bort permanent. Det går inte att ångra.",
+			"agentNote": "Agent: {name}"
+		},
+		"empty": {
+			"filtered": "Ingen konversation matchar filtren.",
+			"none": "Inga konversationer än."
+		},
+		"itemLabel": "{count, plural, one {konversation} other {konversationer}}",
+		"errors": {
+			"load": "Konversationerna kunde inte läsas in.",
+			"update": "Konversationen kunde inte uppdateras.",
+			"delete": "Borttagningen misslyckades."
+		}
+	},
+	"sandboxDialog": {
+		"addTitle": "Lägg till sandlåda",
+		"editTitle": "Redigera sandlåda",
+		"addDescription": "Registrera en körningsmiljö där agenter kan köra kod.",
+		"editDescription": "Uppdatera var sandlådan körs. Agenterna får ändringen vid nästa körning.",
+		"provider": "Leverantör",
+		"icon": "Sandlådans ikon",
+		"namePlaceholder": "t.ex. Datalabb",
+		"descriptionLabel": "Beskrivning (valfritt)",
+		"descriptionPlaceholder": "Vad sandlådan är till för",
+		"urlLabels": {
+			"domain": "Domän",
+			"gatewayUrl": "Gatewayens URL",
+			"apiUrl": "API-URL"
+		},
+		"secretLabels": {
+			"apiKey": "API-nyckel",
+			"gatewaySecret": "Gatewayens hemlighet"
+		},
+		"secret": {
+			"savedHint": "••••••{last4}, lämna tomt för att behålla",
+			"saved": "Sparad, lämna tomt för att behålla",
+			"required": "Obligatoriskt"
+		},
+		"fields": {
+			"defaultPackages": "Standardpaket",
+			"timeout": "Tidsgräns (sekunder)",
+			"defaultImage": "Standardavbild",
+			"volumeMounts": "Volymmonteringar (valfritt)",
+			"useServerProxy": "Använd serverns proxy",
+			"gcsBucket": "GCS-bucket (valfritt)",
+			"snapshotPrefix": "Prefix för ögonblicksbilder",
+			"allowEgress": "Tillåt utgående nätverkstrafik",
+			"region": "Region",
+			"snapshot": "Ögonblicksbild (valfritt)",
+			"autoStop": "Automatiskt stopp (min)"
+		},
+		"test": {
+			"button": "Testa anslutningen",
+			"testing": "Testar…",
+			"success": "Anslutningen lyckades.",
+			"unreachable": "Det gick inte att ansluta till sandlådeleverantören.",
+			"failed": "Sandlådans anslutning kunde inte testas."
+		},
+		"imageWarning": "{name} sparades, men dess bild kunde inte uppdateras.",
+		"errors": {
+			"generic": "Något gick fel. Försök igen."
+		}
+	},
+	"sandboxes": {
+		"title": "Körningsmiljöer",
+		"description": "Registrera OpenSandbox-VM:ar, Cloud Run-gatewayer eller Daytona-arbetsytor och koppla sedan en till en agent så att den kan köra kod.",
+		"add": "Lägg till sandlåda",
+		"loadError": "Sandlådorna kunde inte läsas in.",
+		"empty": "Inga sandlådor än. Lägg till en för att ge agenter kodkörning.",
+		"edit": "Redigera sandlåda",
+		"editLabel": "Redigera {name}",
+		"delete": {
+			"title": "Vill du ta bort ”{name}”?",
+			"description": "Sandlådans konfiguration tas bort permanent från arbetsytan.",
+			"confirm": "Ta bort sandlåda",
+			"label": "Ta bort {name}",
+			"error": "Sandlådan kunde inte tas bort."
+		},
+		"inUse": {
+			"resource": "Sandlåda",
+			"consequence": "kodkörning"
+		}
+	},
+	"workspaceAppearance": {
+		"saved": "Utseendet har sparats.",
+		"saveError": "Instansens utseende kunde inte sparas.",
+		"preview": "Förhandsgranskning",
+		"identity": "Identitet",
+		"appName": "Programmets namn",
+		"appNameDescription": "Sidtitel och varumärke i sidofältet. Lämna tomt för att använda {name}.",
+		"logo": "Programmets logotyp",
+		"badge": "Aviseringsmärke för Android",
+		"badgeHint": "JPEG, PNG eller WebP. Ikonen konverteras till en vit siluett på 96×96."
+	},
+	"workspaceAuth": {
+		"status": {
+			"saved": "Autentiseringsinställningarna har sparats.",
+			"googleEnabled": "Google-autentisering har aktiverats.",
+			"googleDisabled": "Google-autentisering har inaktiverats.",
+			"twoFactorRequired": "Tvåfaktorsautentisering krävs nu.",
+			"twoFactorNotRequired": "Tvåfaktorsautentisering krävs inte längre.",
+			"removed": "Google OAuth-uppgifterna har tagits bort."
+		},
+		"errors": {
+			"save": "Autentiseringsinställningarna kunde inte sparas.",
+			"update": "Autentiseringsinställningarna kunde inte uppdateras.",
+			"twoFactor": "Kravet på tvåfaktorsautentisering kunde inte uppdateras.",
+			"remove": "Google OAuth-uppgifterna kunde inte tas bort."
+		},
+		"remove": {
+			"title": "Vill du ta bort Google OAuth-uppgifterna?",
+			"description": "Inloggning med Google inaktiveras tills nya uppgifter har konfigurerats.",
+			"confirm": "Ta bort uppgifter"
+		},
+		"security": "Säkerhet",
+		"twoFactor": {
+			"title": "Kräv tvåfaktorsautentisering",
+			"description": "Medlemmar utan autentiseringsapp måste konfigurera en innan de kan använda arbetsytan.",
+			"label": "Kräv 2FA för alla användare"
+		},
+		"methods": {
+			"title": "Inloggningsmetoder",
+			"description": "Inloggning med lösenord är alltid tillgänglig om inte autentisering endast med Google är aktiverad."
+		},
+		"google": {
+			"configured": "Konfigurerad, Client ID som slutar på {last4}",
+			"notConfigured": "Inte konfigurerad",
+			"label": "Aktivera Google-autentisering",
+			"clientId": "Client ID",
+			"clientSecret": "Klienthemlighet",
+			"keepCurrent": "Lämna tomt för att behålla nuvarande",
+			"redirectUri": "Auktoriserad omdirigerings-URI"
+		},
+		"exclusive": {
+			"title": "Autentisering endast med Google",
+			"description": "Stänger av inloggning med lösenord och accepterande av inbjudningar med lösenord.",
+			"label": "Kräv autentisering endast med Google"
+		}
+	},
+	"workspaceComputers": {
+		"title": "Medlemmarnas datorer",
+		"allow": "Tillåt anslutna datorer",
+		"description": "Medlemmar som öppnar den här servern i Harnessts skrivbordsapp kan låta agenter köra kommandon och arbeta med filer på sin egen dator. Varje medlem når bara sin egen.",
+		"error": "Inställningen kunde inte uppdateras."
+	},
+	"workspaceModelAccess": {
+		"title": "Betalningsmetoder",
+		"description": "Hur modeller kan betalas i arbetsytan. Om du stänger av en metod behålls dess nycklar och anslutna planer, de används bara inte.",
+		"error": "Betalningsmetoderna kunde inte uppdateras.",
+		"apiKeys": {
+			"title": "Arbetsytans API-nycklar",
+			"description": "Leverantörernas API-nycklar och Ollama, betalas av arbetsytan.",
+			"label": "Tillåt arbetsytans API-nycklar"
+		},
+		"subscriptions": {
+			"title": "Medlemmarnas prenumerationer",
+			"description": "Varje medlem kör modeller på sin egen Claude- eller ChatGPT-plan.",
+			"label": "Tillåt medlemmarnas prenumerationer"
+		}
+	},
+	"workspaceChannels": {
+		"title": "Sidokanaler",
+		"description": "Aktivera varje kanal för arbetsytan och konfigurera sedan dess bot från agenten den tillhör.",
+		"loadError": "Inställningarna för {channel} kunde inte läsas in.",
+		"updateError": "Inställningarna för {channel} kunde inte uppdateras.",
+		"botsEnabled": "Aktiverad för agentspecifika botar",
+		"botsDisabled": "Inaktiverad för alla agentbotar",
+		"numbersEnabled": "Aktiverad för agentspecifika telefonnummer",
+		"numbersDisabled": "Inaktiverad för alla agenters telefonnummer",
+		"enableSlack": "Aktivera Slack-aviseringar",
+		"enableTelegram": "Aktivera Telegram-sidokanaler",
+		"enableWhatsApp": "Aktivera WhatsApp-sidokanaler"
+	},
+	"workspaceObservability": {
+		"status": {
+			"saved": "Inställningarna för observerbarhet har sparats.",
+			"enabled": "Observerbarhet har aktiverats.",
+			"disabled": "Observerbarhet har inaktiverats."
+		},
+		"errors": {
+			"save": "Inställningarna för observerbarhet kunde inte sparas.",
+			"update": "Inställningarna för observerbarhet kunde inte uppdateras."
+		},
+		"sendTraces": "Skicka spår till Langfuse",
+		"configured": "Konfigurerad, offentlig nyckel som slutar på {last4}",
+		"notConfigured": "Inte konfigurerad",
+		"baseUrl": "Bas-URL",
+		"publicKey": "Offentlig nyckel",
+		"secretKey": "Hemlig nyckel",
+		"keepCurrent": "Lämna tomt för att behålla nuvarande",
+		"timeout": "Tidsgräns i sekunder"
+	},
+	"workspaceModels": {
+		"catalog": {
+			"added": "{count, plural, other {# tillagda}}",
+			"removed": "{count, plural, other {# borttagna}}",
+			"noChanges": "inga ändringar",
+			"synced": "Katalogen synkroniserad, {changes} ({count, plural, one {# modell} other {# modeller}}).",
+			"title": "Katalog",
+			"rowTitle": "Modellkatalog",
+			"description": "Hämta den senaste listan över modeller, priser och funktioner för alla leverantörer.",
+			"syncing": "Synkroniserar…",
+			"sync": "Synkronisera katalog"
+		},
+		"credentials": {
+			"subscriptionsOnly": "Endast medlemmarnas prenumerationer",
+			"connectedTo": "Ansluten till {url}",
+			"endpointMissing": "Slutpunkten är inte konfigurerad",
+			"keyEndingIn": "API-nyckel som slutar på {last4}",
+			"keyConfigured": "API-nyckel konfigurerad",
+			"environment": "Nyckel från driftsättningens miljö",
+			"adc": "Google Application Default Credentials",
+			"noKeySubscriptions": "Ingen API-nyckel, endast medlemmarnas prenumerationer",
+			"noKey": "Ingen API-nyckel"
+		},
+		"status": {
+			"keySaved": "API-nyckeln för {provider} har sparats.",
+			"usesEnvironment": "{provider} använder nu nyckeln från driftsättningens miljö.",
+			"usesAdc": "{provider} använder nu Google Application Default Credentials.",
+			"keyRemoved": "API-nyckeln för {provider} har tagits bort.",
+			"ollamaConnected": "Ollama är anslutet. {discovered, plural, one {# modell hittades} other {# modeller hittades}}, {available, plural, one {# stöder verktyg} other {# stöder verktyg}}.",
+			"ollamaRefreshed": "Ollama har uppdaterats. {discovered, plural, one {# modell hittades} other {# modeller hittades}}, {available, plural, one {# stöder verktyg} other {# stöder verktyg}}.",
+			"ollamaDisconnected": "Ollama har kopplats från.",
+			"syncedNotRefreshed": "{summary} Listan nedan kunde inte uppdateras, läs in sidan igen."
+		},
+		"errors": {
+			"syncOnMount": "Synkroniseringen av katalogen misslyckades. Den befintliga katalogen visas i stället.",
+			"sync": "Synkroniseringen av katalogen misslyckades. Försök igen.",
+			"keySave": "API-nyckeln för {provider} kunde inte sparas.",
+			"keyRemove": "API-nyckeln för {provider} kunde inte tas bort.",
+			"ollamaConnect": "Det gick inte att ansluta till Ollama. Kontrollera att URL:en kan nås från backend.",
+			"ollamaRefresh": "Modellerna från Ollama kunde inte uppdateras.",
+			"ollamaDisconnect": "Ollama kunde inte kopplas från.",
+			"modelUpdate": "{name} kunde inte uppdateras. Försök igen.",
+			"defaultUpdate": "Standardmodellen kunde inte uppdateras. Försök igen.",
+			"quickUpdate": "Snabbmodellen kunde inte uppdateras. Försök igen."
+		},
+		"defaults": {
+			"title": "Standardvärden",
+			"description": "Används när en chatt, utlösare eller ett Slack-meddelande inte väljer någon modell.",
+			"defaultModel": "Standardmodell",
+			"defaultModelDescription": "Nya chattar och Slack-konversationer startar med den.",
+			"automatic": "Automatiskt",
+			"quickModel": "Snabbmodell",
+			"quickModelDescription": "Kör korta mellansteg, till exempel val av verktyg.",
+			"sameAsConversation": "Samma som konversationen"
+		},
+		"providers": {
+			"title": "Leverantörer",
+			"description": "Anslut en leverantör och aktivera sedan de modeller som medlemmar kan välja i chattar och utlösare. Nya modeller i katalogen är inaktiverade från början.",
+			"descriptionSubscriptions": "API-nycklar är avstängda för arbetsytan: aktiverade modeller körs på varje medlems egen Claude- eller ChatGPT-prenumeration. Nya modeller i katalogen är inaktiverade från början.",
+			"loadError": "Arbetsytans modeller kunde inte läsas in.",
+			"empty": "Inga modelleverantörer är tillgängliga.",
+			"noModels": "Inga modeller",
+			"enabledCount": "{enabled} av {total} aktiverade"
+		},
+		"subscriptionNote": "Medlemmar kan också köra aktiverade modeller på sin egen {plan}-prenumeration, ansluten från deras profil.",
+		"ollama": {
+			"baseUrl": "Ollamas bas-URL",
+			"connecting": "Ansluter…",
+			"connectAndRefresh": "Anslut och uppdatera",
+			"connect": "Anslut",
+			"disconnect": "Koppla från",
+			"hint": "Använd <mono>localhost:11434</mono> när backend körs på värden, <mono>host.docker.internal:11434</mono> från Docker eller valfri URL som backend kan nå."
+		},
+		"key": {
+			"replacePlaceholder": "Ny API-nyckel som ersätter den nuvarande",
+			"label": "API-nyckel för {provider}",
+			"save": "Spara nyckel",
+			"replace": "Ersätt nyckel"
+		},
+		"search": "Sök modeller från {provider}",
+		"models": {
+			"noMatch": "Inga modeller matchar sökningen.",
+			"empty": "Inga modeller är tillgängliga för leverantören.",
+			"notFoundOnOllama": "Hittades inte i Ollama",
+			"deprecated": "Stöds inte längre",
+			"noTools": "Inget verktygsstöd",
+			"multimodal": "Multimodal",
+			"structuredOutput": "Strukturerad utdata",
+			"default": "Standard",
+			"quick": "Snabb",
+			"enableLabel": "Aktivera {name} ({id})"
+		}
+	}
+}

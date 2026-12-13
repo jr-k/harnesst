@@ -4,6 +4,8 @@
  * the next restart of the local server.
  */
 
+import { t } from "./i18n";
+
 const KEY = /^[A-Z_][A-Z0-9_]*$/;
 const MAX_ENTRIES = 100;
 const MAX_VALUE_LENGTH = 4096;
@@ -41,23 +43,21 @@ function isManaged(key: string): boolean {
 /** Checks a set of variables sent by the settings page; empty values are dropped. */
 export function parseBackendEnv(input: unknown): { env: BackendEnv } | { error: string } {
 	if (typeof input !== "object" || input === null || Array.isArray(input)) {
-		return { error: "Invalid settings." };
+		return { error: t("settings.invalid") };
 	}
 	const env: BackendEnv = {};
 	for (const [key, value] of Object.entries(input)) {
-		if (typeof value !== "string") return { error: `${key}: the value must be text.` };
+		if (typeof value !== "string") return { error: t("settings.notText", { key }) };
 		const trimmed = value.trim();
 		if (!trimmed) continue;
-		if (!KEY.test(key)) {
-			return { error: `${key}: use capital letters, digits and underscores, not starting with a digit.` };
-		}
-		if (isManaged(key)) return { error: `${key} is set by Harnesst and cannot be changed.` };
+		if (!KEY.test(key)) return { error: t("settings.badKey", { key }) };
+		if (isManaged(key)) return { error: t("settings.managed", { key }) };
 		if (trimmed.length > MAX_VALUE_LENGTH || /[\0\r\n]/.test(trimmed)) {
-			return { error: `${key}: the value must be a single line under ${MAX_VALUE_LENGTH} characters.` };
+			return { error: t("settings.tooLong", { key, max: MAX_VALUE_LENGTH }) };
 		}
 		env[key] = trimmed;
 	}
-	if (Object.keys(env).length > MAX_ENTRIES) return { error: `At most ${MAX_ENTRIES} variables.` };
+	if (Object.keys(env).length > MAX_ENTRIES) return { error: t("settings.tooMany", { max: MAX_ENTRIES }) };
 	return { env };
 }
 

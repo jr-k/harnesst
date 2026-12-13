@@ -9,6 +9,7 @@ from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.auth.settings import auth_settings
 from app.exceptions import DomainError, DomainValidationError
+from app.i18n import localize, translate
 from app.integrations.whatsapp.attachments import load_whatsapp_attachments
 from app.integrations.whatsapp.client import WhatsAppAPIError, WhatsAppClient
 from app.integrations.whatsapp.db_models import (
@@ -33,6 +34,7 @@ from app.runtime.runs.service import RunService
 from app.threads.models import ThreadSource
 from app.threads.repository import ThreadRepository
 from app.threads.service import ThreadService
+from app.users.repository import UserRepository
 from app.workspaces.repository import WorkspaceRepository
 
 
@@ -40,15 +42,22 @@ logger = logging.getLogger(__name__)
 CONTEXT_RETENTION_DAYS = 30
 
 
-def _link_prompt_text() -> str:
+async def _user_language(db: AsyncSession, user_id: UUID) -> str | None:
+    user = await UserRepository(db).get(user_id)
+    return user.language if user is not None else None
+
+
+def _link_prompt_text(language: str | None) -> str:
     settings_url = (
         f"{auth_settings.FRONTEND_URL.rstrip('/')}"
         "/settings?tab=profile&section=connected-accounts"
     )
-    return (
+    return translate(
+        language,
         "Link your Harnesst account first. Generate a code in "
-        f"Profile > Connected accounts:\n{settings_url}\n"
-        "Then send /link CODE here."
+        "{settings_path}:\n{settings_url}\nThen send /link CODE here.",
+        settings_path=translate(language, "Profile > Connected accounts"),
+        settings_url=settings_url,
     )
 
 
@@ -211,8 +220,9 @@ async def _handle_message(
             config.workspace_id, whatsapp_user_id
         )
         if identity is None:
-            await gateway.send_text(_link_prompt_text())
+            await gateway.send_text(_link_prompt_text(None))
             return
+        language = await _user_language(db, identity.user_id)
         try:
             await handle_approval_reply(
                 db,
@@ -221,35 +231,50 @@ async def _handle_message(
                 identity=identity,
                 chat_id=chat_id,
                 recipient_type=recipient_type,
+                language=language,
             )
         except DomainError:
-            await gateway.send_text("This approval action is no longer valid.")
+            await gateway.send_text(
+                translate(language, "This approval action is no longer valid.")
+            )
         return
     command, argument = _command(text)
     if command in {"/link", "/start"} and argument:
         if group_id:
             await gateway.send_text(
-                "For security, link your account in a private chat with this number."
+                translate(
+                    None,
+                    "For security, link your account in a private chat with this "
+                    "number.",
+                )
             )
             return
         try:
-            await WhatsAppIdentityService(db, config.workspace_id).consume_link_code(
+            linked = await WhatsAppIdentityService(
+                db, config.workspace_id
+            ).consume_link_code(
                 whatsapp_user_id=whatsapp_user_id,
                 phone_number=whatsapp_user_id,
                 display_name=display_name,
                 code=argument,
             )
         except DomainError as exc:
-            await gateway.send_text(str(exc))
+            await gateway.send_text(localize(exc.detail, None))
             return
-        await gateway.send_text("Account linked. Send /new to start a conversation.")
+        await gateway.send_text(
+            translate(
+                await _user_language(db, linked.user_id),
+                "Account linked. Send /new to start a conversation.",
+            )
+        )
         return
     identity = await WhatsAppIdentityRepository(db).get_external(
         config.workspace_id, whatsapp_user_id
     )
     if identity is None:
-        await gateway.send_text(_link_prompt_text())
+        await gateway.send_text(_link_prompt_text(None))
         return
+    language = await _user_language(db, identity.user_id)
     if command in {"/start", "/new"}:
         try:
             await _select_agent(
@@ -260,13 +285,17 @@ async def _handle_message(
                 chat_id=chat_id,
             )
         except DomainError as exc:
-            await gateway.send_text(str(exc))
+            await gateway.send_text(localize(exc.detail, language))
             return
-        await gateway.send_text("New conversation started. Send a message to begin.")
+        await gateway.send_text(
+            translate(language, "New conversation started. Send a message to begin.")
+        )
         return
     message_type = str(message.get("type") or "")
     if not text and message_type not in {"image", "document", "audio", "video"}:
-        await gateway.send_text("This WhatsApp message type is not supported.")
+        await gateway.send_text(
+            translate(language, "This WhatsApp message type is not supported.")
+        )
         return
     try:
         binding = await _ensure_binding(
@@ -277,7 +306,9 @@ async def _handle_message(
             chat_id=chat_id,
         )
     except DomainError:
-        await gateway.send_text("You do not have permission to use this agent.")
+        await gateway.send_text(
+            translate(language, "You do not have permission to use this agent.")
+        )
         return
     thread = await ThreadRepository(db, config.workspace_id).get(binding.thread_id)
     if thread is None:
@@ -297,14 +328,19 @@ async def _handle_message(
             action="use this agent",
         )
     except DomainError:
-        await gateway.send_text("You no longer have permission to use this agent.")
+        await gateway.send_text(
+            translate(language, "You no longer have permission to use this agent.")
+        )
         return
     loaded = await load_whatsapp_attachments(client, message)
     if loaded.rejected_names:
         await gateway.send_text(
-            "Some files could not be used: "
-            + ", ".join(loaded.rejected_names)
-            + ". Check the WhatsApp media limits and supported formats."
+            translate(
+                language,
+                "Some files could not be used: {files}. Check the WhatsApp media "
+                "limits and supported formats.",
+                files=", ".join(loaded.rejected_names),
+            )
         )
     if loaded.content_blocks and not await ModelService(
         db, config.workspace_id
@@ -313,7 +349,11 @@ async def _handle_message(
         documents=any(block.get("type") == "file" for block in loaded.content_blocks),
     ):
         await gateway.send_text(
-            "The model selected for this conversation does not support these files."
+            translate(
+                language,
+                "The model selected for this conversation does not support these "
+                "files.",
+            )
         )
         return
     question = text or "Please review the attached file."
@@ -353,7 +393,9 @@ async def _handle_message(
             delivery=delivery,
         )
     except DomainValidationError:
-        await gateway.send_text("This conversation is already processing a request.")
+        await gateway.send_text(
+            translate(language, "This conversation is already processing a request.")
+        )
 
 
 async def _select_agent(

@@ -1,0 +1,13 @@
+{
+	"appDescription": "Plateforme pour créer des assistants propulsés par l’IA",
+	"manifestDescription": "Créez et utilisez des assistants IA propulsés par MCP.",
+	"resourceInUse": {
+		"title": "{resource} en cours d’utilisation par des agents",
+		"description": "{count, plural, one {Cet agent utilise} other {Ces # agents utilisent}} encore « {name} ».",
+		"detachNote": "Le lien avec « {name} » sera supprimé automatiquement. {count, plural, one {L’agent concerné perdra} other {Les agents concernés perdront}} {consequence}. Les conversations ne sont pas affectées.",
+		"acknowledgeLabel": "Confirmer la dissociation et la suppression",
+		"acknowledge": "Je comprends que {count, plural, one {# agent perdra} other {# agents perdront}} l’accès à <strong>{name}</strong> et que la suppression est définitive.",
+		"confirm": "Dissocier de {count, plural, one {# agent} other {# agents}} et supprimer",
+		"deleteFailed": "Impossible de supprimer « {name} ». Veuillez réessayer."
+	}
+}

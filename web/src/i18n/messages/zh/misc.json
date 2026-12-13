@@ -1,0 +1,13 @@
+{
+	"appDescription": "构建 AI 助手的平台",
+	"manifestDescription": "构建和使用基于 MCP 的 AI 助手。",
+	"resourceInUse": {
+		"title": "{resource} 已分配给智能体",
+		"description": "“{name}”仍在{count, plural, =1 {此智能体} other {这 # 个智能体}}上启用。",
+		"detachNote": "“{name}”将被自动解除关联。受影响的{count, plural, other {智能体}}将失去{consequence}。对话不受影响。",
+		"acknowledgeLabel": "确认解除关联并删除",
+		"acknowledge": "我了解 <strong>{name}</strong> 将从 {count, plural, other {# 个智能体}}中移除并被永久删除。",
+		"confirm": "从 {count, plural, other {# 个智能体}}解除关联并删除",
+		"deleteFailed": "无法删除“{name}”，请重试。"
+	}
+}
