@@ -24,6 +24,7 @@ import base64
 import binascii
 import re
 from typing import Any
+from urllib.parse import urlparse
 
 from langchain_core.messages import ToolMessage
 from langchain_core.messages.content import (
@@ -310,12 +311,28 @@ def _typed_generic_blob(
     return None
 
 
+def _is_pdf_link(url: str, mime_type: str) -> bool:
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        return False
+    if mime_type == "application/pdf":
+        return True
+    return mime_type in _GENERIC_BINARY_MIME_TYPES and parsed.path.lower().endswith(
+        ".pdf"
+    )
+
+
 def normalize_mcp_tool_content(content: Any) -> Any:
-    """Make untyped MCP file blocks safe to send to model providers.
+    """Make MCP file blocks safe to send to model providers.
 
     OpenAI rejects inline ``application/octet-stream`` files before the model
     can respond. Recover PDFs, common images and UTF-8 text by inspecting the
     payload; replace truly opaque binary data with a compact explanation.
+
+    A resource link becomes a ``file`` block with a URL, which Anthropic sends
+    as a URL document: it downloads it and rejects the whole request unless the
+    bytes are a PDF (an Aircall call recording is ``audio/mpeg``). Only http(s)
+    PDF links are kept; any other link is handed to the model as text.
     """
     if not isinstance(content, list):
         return content
@@ -344,6 +361,26 @@ def normalize_mcp_tool_content(content: Any) -> Any:
             continue
         mime_type = block.get("mime_type")
         normalized_mime = mime_type.lower() if isinstance(mime_type, str) else ""
+        url = block.get("url")
+        if isinstance(url, str) and not isinstance(block.get("base64"), str):
+            if _is_pdf_link(url, normalized_mime):
+                normalized.append(block)
+                continue
+            file_type = (
+                mime_type
+                if isinstance(mime_type, str) and mime_type
+                else "unknown type"
+            )
+            normalized.append(
+                create_text_block(
+                    text=(
+                        f"The MCP tool linked a file ({file_type}): {url}. It was "
+                        "not attached because the model can only read PDF "
+                        "documents from a link."
+                    )
+                )
+            )
+            continue
         if normalized_mime not in _GENERIC_BINARY_MIME_TYPES:
             normalized.append(block)
             continue
