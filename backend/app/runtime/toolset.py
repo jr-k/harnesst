@@ -30,6 +30,7 @@ from app.mcp.client.connectivity import (
 from app.mcp.client.exceptions import as_oauth_required
 from app.mcp.client.tools import (
     bound_tool_artifact,
+    lift_root_schema_combinators,
     normalize_mcp_tool_schema,
     sanitize_mcp_property_keys,
 )
@@ -625,6 +626,14 @@ class Toolset:
                             "Removed unresolved references %s from MCP tool schema "
                             "%s/%s",
                             ", ".join(dangling_refs),
+                            server_name,
+                            tool.name,
+                        )
+                    lifted = lift_root_schema_combinators(tool)
+                    if lifted:
+                        logger.info(
+                            "Moved root %s of MCP tool schema %s/%s to its description",
+                            "/".join(lifted),
                             server_name,
                             tool.name,
                         )

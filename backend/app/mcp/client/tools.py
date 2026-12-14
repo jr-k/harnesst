@@ -22,6 +22,7 @@ Two policies, chosen per tool when the toolset is built:
 
 import base64
 import binascii
+import json
 import re
 from typing import Any
 from urllib.parse import urlparse
@@ -62,6 +63,9 @@ _PROPERTY_KEY_OPERATORS = (
 )
 # Keywords whose values are data, not subschemas.
 _SCHEMA_DATA_KEYWORDS = frozenset({"const", "default", "enum", "examples"})
+# Root combinators Anthropic rejects; langchain-anthropic drops the tool instead.
+_ROOT_COMBINATOR_KEYS = ("oneOf", "anyOf")
+_MAX_COMBINATOR_NOTE_CHARS = 1_000
 
 
 def normalize_mcp_tool_schema(tool: BaseTool) -> tuple[bool, tuple[str, ...]]:
@@ -142,6 +146,84 @@ def normalize_mcp_tool_schema(tool: BaseTool) -> tuple[bool, tuple[str, ...]]:
 
     visit(schema)
     return bounds_changed, tuple(sorted(dangling_refs))
+
+
+def lift_root_schema_combinators(tool: BaseTool) -> tuple[str, ...]:
+    """Move a root ``oneOf`` / ``anyOf`` out of an MCP tool's input schema.
+
+    The Anthropic API rejects a root combinator, so langchain-anthropic drops
+    the whole tool from the request with only a warning. Servers use one for
+    cross-field rules ("``name`` to create, ``flow_id`` and
+    ``content_updated_at`` to update"), the fields themselves living under the
+    root ``properties``. The branches' properties are merged into the root,
+    only the fields every branch requires stay required, and the rule moves
+    to the tool description. The MCP server still validates the arguments.
+    Returns the lifted keywords.
+    """
+    schema = getattr(tool, "args_schema", None)
+    if not isinstance(schema, dict):
+        return ()
+
+    def resolve(branch: Any) -> Any:
+        ref = branch.get("$ref") if isinstance(branch, dict) else None
+        if not isinstance(ref, str) or not ref.startswith("#/"):
+            return branch
+        current: Any = schema
+        for component in ref[2:].split("/"):
+            component = component.replace("~1", "/").replace("~0", "~")
+            if not isinstance(current, dict) or component not in current:
+                return branch
+            current = current[component]
+        return current
+
+    lifted: list[str] = []
+    notes: list[str] = []
+    for key in _ROOT_COMBINATOR_KEYS:
+        if key not in schema:
+            continue
+        branches = schema.pop(key)
+        lifted.append(key)
+        if not isinstance(branches, list) or not branches:
+            continue
+        resolved = [resolve(branch) for branch in branches]
+        properties = schema.setdefault("properties", {})
+        required_sets: list[set[str]] = []
+        for branch in resolved:
+            if not isinstance(branch, dict):
+                required_sets.append(set())
+                continue
+            branch_properties = branch.get("properties")
+            if isinstance(branch_properties, dict) and isinstance(properties, dict):
+                for name, subschema in branch_properties.items():
+                    properties.setdefault(name, subschema)
+            branch_required = branch.get("required")
+            required_sets.append(
+                {name for name in branch_required if isinstance(name, str)}
+                if isinstance(branch_required, list)
+                else set()
+            )
+        shared = set.intersection(*required_sets) if required_sets else set()
+        required = schema.get("required")
+        root_required = list(required) if isinstance(required, list) else []
+        root_required.extend(
+            name for name in sorted(shared) if name not in root_required
+        )
+        if root_required:
+            schema["required"] = root_required
+        rule = json.dumps(branches, separators=(",", ":"), ensure_ascii=False)
+        if len(rule) > _MAX_COMBINATOR_NOTE_CHARS:
+            rule = rule[:_MAX_COMBINATOR_NOTE_CHARS] + "…"
+        which = "exactly one" if key == "oneOf" else "at least one"
+        notes.append(
+            f"The arguments must also match {which} of these JSON Schemas: {rule}"
+        )
+
+    if notes:
+        description = (tool.description or "").strip()
+        tool.description = "\n\n".join(
+            [*([description] if description else []), *notes]
+        )
+    return tuple(lifted)
 
 
 def _property_key_candidate(key: str) -> str:
