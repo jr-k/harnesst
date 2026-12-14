@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.54](https://github.com/jr-k/harnesst/compare/v2026.12.53...v2026.12.54) (2026-12-14)
+
+
+### Bug Fixes
+
+* **mcp:** keep tools whose input schema has a root oneOf or anyOf ([38977a4](https://github.com/jr-k/harnesst/commit/38977a4404c36e6b4f5b1a56df8eeae23c240a8d))
+
 ## [2026.12.53](https://github.com/jr-k/harnesst/compare/v2026.12.52...v2026.12.53) (2026-12-14)
 
 
