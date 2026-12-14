@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.53](https://github.com/jr-k/harnesst/compare/v2026.12.52...v2026.12.53) (2026-12-14)
+
+
+### Bug Fixes
+
+* **mcp:** send non-PDF resource links to the model as text ([d50ea85](https://github.com/jr-k/harnesst/commit/d50ea85e3bfa9d1ce436ef96cd7393a9101aca51))
+
 ## [2026.12.52](https://github.com/jr-k/harnesst/compare/v2026.12.51...v2026.12.52) (2026-12-13)
 
 
