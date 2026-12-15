@@ -25,6 +25,12 @@ from app.appearance.service import InstanceAppearanceService
 from app.auth.configuration import WorkspaceAuthenticationService
 from app.auth.schemas import WorkspaceAuthenticationUpdate
 from app.database import get_checkpointer
+from app.database_connections.schemas import (
+    DatabaseConnectionCreate,
+    DatabaseConnectionDuplicate,
+    DatabaseConnectionPatch,
+)
+from app.database_connections.service import DatabaseConnectionService
 from app.exceptions import DomainValidationError, NotFoundError, PermissionDeniedError
 from app.integrations.slack.schemas import AgentSlackBotUpdate
 from app.integrations.slack.service import AgentSlackBotService
@@ -1361,6 +1367,109 @@ def register_management_tools(mcp: MCPServer) -> None:
             await service.delete(server_id)
             await db.commit()
             await service.purge_server_data(server_id)
+            return {"deleted": True}
+
+    # Database connections
+
+    @mcp.tool()
+    async def list_database_connections(ctx: Context) -> list[dict[str, Any]]:
+        """List the workspace's database connections. Each one is served as a
+        managed MCP server (``mcp_server_id``) to bind to agents; ``readonly``
+        false adds a separate write SQL tool next to the read one."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            _user,
+            workspace_id,
+        ):
+            return to_json(
+                await DatabaseConnectionService(db, workspace_id).list_responses()
+            )
+
+    @mcp.tool()
+    async def get_database_connection(
+        connection_id: UUID, ctx: Context
+    ) -> dict[str, Any]:
+        """Read one database connection without exposing its password."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            _user,
+            workspace_id,
+        ):
+            service = DatabaseConnectionService(db, workspace_id)
+            return to_json(
+                await service.to_response(await service.get_scoped(connection_id))
+            )
+
+    @mcp.tool()
+    async def create_database_connection(
+        data: DatabaseConnectionCreate, ctx: Context
+    ) -> dict[str, Any]:
+        """Create a database connection and its managed MCP server. The
+        password is write-only. Set ``readonly`` to false to add a write SQL
+        tool; the database user must hold the matching privileges."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            user,
+            workspace_id,
+        ):
+            return to_json(
+                await DatabaseConnectionService(db, workspace_id).create(data, user)
+            )
+
+    @mcp.tool()
+    async def duplicate_database_connection(
+        connection_id: UUID, data: DatabaseConnectionDuplicate, ctx: Context
+    ) -> dict[str, Any]:
+        """Copy a database connection, stored password included, into a new
+        connection with its own managed MCP server. Omitted fields keep the
+        source's values; set ``readonly`` to false for a write-capable copy."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            user,
+            workspace_id,
+        ):
+            return to_json(
+                await DatabaseConnectionService(db, workspace_id).duplicate(
+                    connection_id, data, user
+                )
+            )
+
+    @mcp.tool()
+    async def update_database_connection(
+        connection_id: UUID, data: DatabaseConnectionPatch, ctx: Context
+    ) -> dict[str, Any]:
+        """Update a database connection; an omitted password keeps the stored
+        one. Changing ``readonly`` adds or removes the write SQL tool."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            _user,
+            workspace_id,
+        ):
+            service = DatabaseConnectionService(db, workspace_id)
+            result = await service.update(connection_id, data)
+            if result.replaced_file is not None:
+                # Commit the new file reference before deleting the old file, a
+                # non-rollbackable filesystem side effect.
+                await db.commit()
+                await service.cleanup_replaced_file(result.replaced_file)
+            return to_json(result.response)
+
+    @mcp.tool()
+    async def delete_database_connection(
+        connection_id: UUID,
+        ctx: Context,
+        detach_agents: bool = False,
+    ) -> dict[str, bool]:
+        """Delete a database connection and its managed MCP server, optionally
+        detaching it from every agent first."""
+        async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
+            db,
+            _user,
+            workspace_id,
+        ):
+            await DatabaseConnectionService(db, workspace_id).delete(
+                connection_id, detach_agents=detach_agents
+            )
             return {"deleted": True}
 
     @mcp.tool()

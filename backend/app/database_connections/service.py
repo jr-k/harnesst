@@ -31,6 +31,7 @@ from app.database_connections.repository import (
 )
 from app.database_connections.schemas import (
     DatabaseConnectionCreate,
+    DatabaseConnectionDuplicate,
     DatabaseConnectionPatch,
     DatabaseConnectionResponse,
     DatabaseConnectorStatusResponse,
@@ -346,6 +347,43 @@ class DatabaseConnectionService(
             await self.repository.set_password(connection.id, data.password)
         await self.db.refresh(connection)
         return await self.to_response(connection)
+
+    async def duplicate(
+        self, connection_id: UUID, data: DatabaseConnectionDuplicate, user: UserDB
+    ) -> DatabaseConnectionResponse:
+        source = await self.get_scoped(connection_id)
+        server = await self.mcp_servers.get_scoped(source.mcp_server_id)
+        overrides = data.model_fields_set
+        return await self.create(
+            DatabaseConnectionCreate(
+                name=data.name,
+                description=(
+                    data.description
+                    if "description" in overrides
+                    else server.description
+                ),
+                group=data.group if "group" in overrides else server.group,
+                engine=source.engine,
+                host=source.host,
+                port=source.port,
+                database=source.database,
+                username=source.username,
+                password=await self.repository.get_password(source.id),
+                sqlite_file_id=source.sqlite_file_id,
+                ssl_mode=source.ssl_mode,
+                connection_timeout=source.connection_timeout,
+                query_timeout=source.query_timeout,
+                readonly=source.readonly if data.readonly is None else data.readonly,
+                max_rows=source.max_rows,
+                visibility=data.visibility or server.visibility,
+                team_ids=(
+                    data.team_ids
+                    if data.team_ids is not None
+                    else await self.mcp_servers.repository.list_team_ids(server.id)
+                ),
+            ),
+            user,
+        )
 
     async def update(
         self, connection_id: UUID, data: DatabaseConnectionPatch

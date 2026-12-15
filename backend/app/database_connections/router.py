@@ -9,6 +9,7 @@ from app.auth.dependencies import require_admin
 from app.database import get_db
 from app.database_connections.schemas import (
     DatabaseConnectionCreate,
+    DatabaseConnectionDuplicate,
     DatabaseConnectionPatch,
     DatabaseConnectionResponse,
     DatabaseConnectorStatusResponse,
@@ -93,6 +94,20 @@ async def download_sqlite_file(
         },
         background=BackgroundTask(download.path.unlink, missing_ok=True),
     )
+
+
+@router.post(
+    "/{connection_id}/duplicate",
+    response_model=DatabaseConnectionResponse,
+    status_code=201,
+)
+async def duplicate_database_connection(
+    connection_id: UUID,
+    data: DatabaseConnectionDuplicate,
+    current_user: UserDB = Depends(require_admin),
+    service: DatabaseConnectionService = Depends(get_database_connection_service),
+) -> DatabaseConnectionResponse:
+    return await service.duplicate(connection_id, data, current_user)
 
 
 @router.patch("/{connection_id}", response_model=DatabaseConnectionResponse)
