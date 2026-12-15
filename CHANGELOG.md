@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.58](https://github.com/jr-k/harnesst/compare/v2026.12.57...v2026.12.58) (2026-12-15)
+
+
+### Features
+
+* **projects:** filter sidebar projects by visibility ([05df1b4](https://github.com/jr-k/harnesst/commit/05df1b43c50a189d694d39f7ab63e0b9e2bf2aa9))
+* **projects:** full-text search across conversations and context ([05df1b4](https://github.com/jr-k/harnesst/commit/05df1b43c50a189d694d39f7ab63e0b9e2bf2aa9))
+* **users:** sort users by last prompt and monthly usage ([05df1b4](https://github.com/jr-k/harnesst/commit/05df1b43c50a189d694d39f7ab63e0b9e2bf2aa9))
+
+
+### Bug Fixes
+
+* **desktop:** keep workspace Harnesst MCP when connected to a computer ([05df1b4](https://github.com/jr-k/harnesst/commit/05df1b43c50a189d694d39f7ab63e0b9e2bf2aa9))
+* **settings:** fix sandbox dialog scroll layout ([05df1b4](https://github.com/jr-k/harnesst/commit/05df1b43c50a189d694d39f7ab63e0b9e2bf2aa9))
+
 ## [2026.12.57](https://github.com/jr-k/harnesst/compare/v2026.12.56...v2026.12.57) (2026-12-15)
 
 
