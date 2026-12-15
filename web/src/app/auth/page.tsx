@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { KeyRound } from "lucide-react";
 import * as authApi from "@/lib/api/resources/auth";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import type { AuthProviders } from "@/types/auth";
@@ -94,7 +95,9 @@ function AuthPageContent() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(() =>
 		searchParams.get("error") === "no_invite"
-			? t("noInvite")
+			? searchParams.get("provider") === "oidc"
+				? t("noInviteSso")
+				: t("noInvite")
 			: null,
 	);
 	const [providers, setProviders] = useState<AuthProviders | null>(null);
@@ -120,6 +123,8 @@ function AuthPageContent() {
 					password: true,
 					passwordReset: false,
 					google: false,
+					oidc: false,
+					oidcName: null,
 					setupRequired: false,
 				});
 			}
@@ -177,8 +182,8 @@ function AuthPageContent() {
 		}
 	};
 
-	const signInWithGoogle = () => {
-		const target = new URL("/api/backend/auth/google", window.location.origin);
+	const signInWith = (provider: "google" | "oidc") => {
+		const target = new URL(`/api/backend/auth/${provider}`, window.location.origin);
 		if (returnTo) target.searchParams.set("return_to", returnTo);
 		else if (next) target.searchParams.set("next", next);
 		if (rememberMe) target.searchParams.set("remember_me", "true");
@@ -188,6 +193,10 @@ function AuthPageContent() {
 	if (providers?.setupRequired) {
 		return null;
 	}
+
+	const hasSso = Boolean(providers?.google || providers?.oidc);
+	const ssoButtonClass =
+		"flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-input bg-canvas p-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-border-hover dark:bg-card dark:text-lin";
 
 	return (
 		<AuthShell
@@ -293,7 +302,7 @@ function AuthPageContent() {
 				</form>
 			)}
 
-			{!twoFactorRequired && providers?.password && providers.google && (
+			{!twoFactorRequired && providers?.password && hasSso && (
 				<div className="my-1 flex items-center gap-3">
 					<span className="h-px flex-1 bg-rail" />
 					<span className="text-[10.5px] text-meta">{t("or")}</span>
@@ -301,18 +310,33 @@ function AuthPageContent() {
 				</div>
 			)}
 
-			{!twoFactorRequired && !providers?.password && providers?.google && (
+			{!twoFactorRequired && !providers?.password && hasSso && (
 				<RememberMeField
 					checked={rememberMe}
 					onCheckedChange={setRememberMe}
 				/>
 			)}
 
+			{!twoFactorRequired && providers?.oidc && (
+				<button
+					type="button"
+					onClick={() => {
+						signInWith("oidc");
+					}}
+					className={ssoButtonClass}
+				>
+					<KeyRound className="size-4 text-meta" aria-hidden="true" />
+					{t("continueWith", { provider: providers.oidcName ?? "SSO" })}
+				</button>
+			)}
+
 			{!twoFactorRequired && providers?.google && (
 				<button
 					type="button"
-					onClick={signInWithGoogle}
-					className="flex cursor-pointer items-center justify-center gap-2.5 rounded-md border border-input bg-canvas p-3 text-[14.5px] font-semibold text-ink transition-colors hover:border-border-hover dark:bg-card dark:text-lin"
+					onClick={() => {
+						signInWith("google");
+					}}
+					className={ssoButtonClass}
 				>
 					<GoogleIcon />
 					{t("continueWithGoogle")}

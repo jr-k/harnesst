@@ -22,7 +22,7 @@ from app.agents.schemas import (
 )
 from app.appearance.schemas import InstanceAppearancePatch
 from app.appearance.service import InstanceAppearanceService
-from app.auth.configuration import WorkspaceAuthenticationService
+from app.auth.configuration import SSOProvider, WorkspaceAuthenticationService
 from app.auth.schemas import WorkspaceAuthenticationUpdate
 from app.database import get_checkpointer
 from app.database_connections.schemas import (
@@ -2000,7 +2000,7 @@ def register_management_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def get_workspace_authentication(ctx: Context) -> dict[str, Any]:
-        """Read Google and password authentication settings for the workspace."""
+        """Read password, Google and OpenID Connect sign-in settings for the workspace."""
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,
@@ -2014,7 +2014,11 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def set_workspace_authentication(
         data: WorkspaceAuthenticationUpdate, ctx: Context
     ) -> dict[str, Any]:
-        """Configure Google authentication with write-only client credentials."""
+        """Configure Google or OpenID Connect (Authentik, Zitadel, Keycloak…) sign-in.
+
+        Client credentials are write-only. The OIDC issuer is checked against
+        its discovery document before it is saved.
+        """
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,
@@ -2025,14 +2029,18 @@ def register_management_tools(mcp: MCPServer) -> None:
             )
 
     @mcp.tool()
-    async def clear_workspace_authentication(ctx: Context) -> dict[str, Any]:
-        """Remove the workspace's Google authentication configuration."""
+    async def clear_workspace_authentication(
+        ctx: Context, provider: SSOProvider = "google"
+    ) -> dict[str, Any]:
+        """Remove the workspace's Google or OpenID Connect sign-in configuration."""
         async with tool_session(ctx, minimum_role=WorkspaceRole.admin) as (
             db,
             _user,
             workspace_id,
         ):
-            return to_json(await WorkspaceAuthenticationService(db).clear(workspace_id))
+            return to_json(
+                await WorkspaceAuthenticationService(db).clear(workspace_id, provider)
+            )
 
     @mcp.tool()
     async def get_observability_settings(ctx: Context) -> dict[str, Any]:

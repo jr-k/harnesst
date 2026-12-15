@@ -822,13 +822,17 @@
 			"googleDisabled": "Google authentication disabled.",
 			"twoFactorRequired": "Two-factor authentication is now required.",
 			"twoFactorNotRequired": "Two-factor authentication is no longer required.",
-			"removed": "Google OAuth credentials removed."
+			"removed": "Google OAuth credentials removed.",
+			"oidcEnabled": "OpenID Connect authentication enabled.",
+			"oidcDisabled": "OpenID Connect authentication disabled.",
+			"oidcRemoved": "OpenID Connect provider removed."
 		},
 		"errors": {
 			"save": "Could not save authentication settings.",
 			"update": "Could not update authentication settings.",
 			"twoFactor": "Could not update the two-factor authentication requirement.",
-			"remove": "Could not remove Google OAuth credentials."
+			"remove": "Could not remove Google OAuth credentials.",
+			"removeOidc": "Could not remove the OpenID Connect provider."
 		},
 		"remove": {
 			"title": "Remove Google OAuth credentials?",
@@ -843,7 +847,8 @@
 		},
 		"methods": {
 			"title": "Sign-in methods",
-			"description": "Password sign-in is always available unless Google-only authentication is on."
+			"description": "Password sign-in is always available unless Google-only authentication is on.",
+			"descriptionSso": "Password sign-in stays available unless single sign-on only is turned on."
 		},
 		"google": {
 			"configured": "Configured, client ID ending in {last4}",
@@ -858,6 +863,35 @@
 			"title": "Google-only authentication",
 			"description": "Turns off password sign-in and invite acceptance by password.",
 			"label": "Require Google-only authentication"
+		},
+		"oidc": {
+			"title": "OpenID Connect",
+			"configured": "Configured, issuer {issuer}",
+			"notConfigured": "Authentik, Zitadel, Keycloak, Okta or any OpenID Connect provider",
+			"label": "Enable OpenID Connect authentication",
+			"displayName": "Button label",
+			"displayNamePlaceholder": "Authentik",
+			"issuer": "Issuer URL",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"scopes": "Scopes",
+			"redirectUri": "Redirect URI",
+			"hint": "Create a confidential web application (authorization code flow) in your provider and register the redirect URI above. The issuer is checked against its /.well-known/openid-configuration document when you save.",
+			"unverified": {
+				"title": "Accept unverified email addresses",
+				"description": "Only for providers that do not send email_verified. Leave off if users can pick an email address the provider has not checked.",
+				"label": "Accept unverified email addresses"
+			}
+		},
+		"removeOidc": {
+			"title": "Remove the OpenID Connect provider?",
+			"description": "Members will not be able to sign in with it until it is configured again.",
+			"confirm": "Remove provider"
+		},
+		"ssoExclusive": {
+			"title": "Single sign-on only",
+			"description": "Turns off password sign-in and invite acceptance by password while a provider is active.",
+			"label": "Require single sign-on"
 		}
 	},
 	"workspaceComputers": {

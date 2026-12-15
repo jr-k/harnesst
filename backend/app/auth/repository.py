@@ -25,57 +25,47 @@ class WorkspaceAuthenticationRepository(BaseRepository[WorkspaceAuthenticationDB
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def get_credentials(self, workspace_id: UUID) -> tuple[str, str] | None:
-        row = await self.get_settings(workspace_id)
-        if (
-            row is None
-            or not row.google_client_id_encrypted
-            or not row.google_client_secret_encrypted
-        ):
+    @staticmethod
+    def google_credentials(row: WorkspaceAuthenticationDB) -> tuple[str, str] | None:
+        if not row.google_client_id_encrypted or not row.google_client_secret_encrypted:
             return None
         return (
             decrypt_value(row.google_client_id_encrypted),
             decrypt_value(row.google_client_secret_encrypted),
         )
 
-    async def save(
-        self,
-        *,
-        workspace_id: UUID,
-        enabled: bool,
-        google_exclusive: bool,
-        enforce_two_factor: bool,
-        client_id: str | None,
-        client_secret: str | None,
-    ) -> WorkspaceAuthenticationDB:
+    @staticmethod
+    def oidc_credentials(row: WorkspaceAuthenticationDB) -> tuple[str, str] | None:
+        if not row.oidc_client_id_encrypted or not row.oidc_client_secret_encrypted:
+            return None
+        return (
+            decrypt_value(row.oidc_client_id_encrypted),
+            decrypt_value(row.oidc_client_secret_encrypted),
+        )
+
+    async def get_or_new(self, workspace_id: UUID) -> WorkspaceAuthenticationDB:
         row = await self.get_settings(workspace_id)
-        if row is None:
-            row = WorkspaceAuthenticationDB(workspace_id=workspace_id)
-        row.enabled = enabled
-        row.google_exclusive = google_exclusive
-        row.enforce_two_factor = enforce_two_factor
-        if client_id is not None:
-            row.google_client_id_encrypted = encrypt_value(client_id)
-        if client_secret is not None:
-            row.google_client_secret_encrypted = encrypt_value(client_secret)
+        return row or WorkspaceAuthenticationDB(workspace_id=workspace_id)
+
+    @staticmethod
+    def set_google_credentials(
+        row: WorkspaceAuthenticationDB, client_id: str, client_secret: str
+    ) -> None:
+        row.google_client_id_encrypted = encrypt_value(client_id)
+        row.google_client_secret_encrypted = encrypt_value(client_secret)
+
+    @staticmethod
+    def set_oidc_credentials(
+        row: WorkspaceAuthenticationDB, client_id: str, client_secret: str
+    ) -> None:
+        row.oidc_client_id_encrypted = encrypt_value(client_id)
+        row.oidc_client_secret_encrypted = encrypt_value(client_secret)
+
+    async def save(self, row: WorkspaceAuthenticationDB) -> WorkspaceAuthenticationDB:
         self.db.add(row)
         await self.db.flush()
         await self.db.refresh(row)
         return row
-
-    async def clear_google_credentials(self, workspace_id: UUID) -> None:
-        row = await self.get_settings(workspace_id)
-        if row is None:
-            return
-        if row.enforce_two_factor:
-            row.enabled = False
-            row.google_exclusive = False
-            row.google_client_id_encrypted = None
-            row.google_client_secret_encrypted = None
-            self.db.add(row)
-        else:
-            await self.db.delete(row)
-        await self.db.flush()
 
 
 class PasswordResetTokenRepository(BaseRepository[PasswordResetTokenDB]):

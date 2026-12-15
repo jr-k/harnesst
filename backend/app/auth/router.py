@@ -1,3 +1,4 @@
+from typing import Any
 from urllib.parse import urlencode, urlsplit
 from uuid import UUID
 
@@ -5,8 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 from app.auth.configuration import (
+    SSOClient,
+    SSOProvider,
     WorkspaceAuthenticationService,
     get_workspace_authentication_service,
+    sso_callback_url,
 )
 from app.auth.dependencies import (
     SupervisionContext,
@@ -14,6 +18,7 @@ from app.auth.dependencies import (
     get_supervision_context,
     require_admin,
 )
+from app.auth.oidc import display_name as oidc_display_name, email_is_verified
 from app.auth.responses import auth_response
 from app.auth.schemas import (
     AuthMessageResponse,
@@ -103,22 +108,21 @@ async def get_auth_providers(
     ),
 ) -> AuthProvidersResponse:
     user_count = await service.count_users()
-    workspace_id = await service.resolve_workspace_id(
+    workspace_id = await service.resolve_signin_workspace_id(
         request.cookies.get(ACTIVE_WORKSPACE_COOKIE)
     )
-    config = (
-        await authentication.get_runtime_config(workspace_id)
-        if workspace_id is not None
-        else None
-    )
+    if workspace_id is None:
+        return AuthProvidersResponse(
+            password_reset=auth_settings.smtp_configured,
+            setup_required=user_count == 0,
+        )
+    oidc = await authentication.get_oidc_config(workspace_id)
     return AuthProvidersResponse(
-        password=(
-            await authentication.password_enabled(workspace_id)
-            if workspace_id is not None
-            else True
-        ),
+        password=await authentication.password_enabled(workspace_id),
         password_reset=auth_settings.smtp_configured,
-        google=config is not None,
+        google=await authentication.get_runtime_config(workspace_id) is not None,
+        oidc=oidc is not None,
+        oidc_name=oidc.display_name if oidc else None,
         setup_required=user_count == 0,
     )
 
@@ -154,7 +158,18 @@ async def delete_workspace_authentication(
         get_workspace_authentication_service
     ),
 ) -> WorkspaceAuthenticationResponse:
-    return await service.clear(workspace_id)
+    return await service.clear(workspace_id, "google")
+
+
+@router.delete("/manage/oidc", response_model=WorkspaceAuthenticationResponse)
+async def delete_workspace_oidc_authentication(
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: WorkspaceAuthenticationService = Depends(
+        get_workspace_authentication_service
+    ),
+) -> WorkspaceAuthenticationResponse:
+    return await service.clear(workspace_id, "oidc")
 
 
 @router.get("/setup/status", response_model=SetupStatusResponse)
@@ -281,6 +296,7 @@ async def get_invite_info(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Invalid or expired invite",
         )
+    oidc = await authentication.get_oidc_config(invite.workspace_id)
     return InviteInfoResponse(
         email=invite.email,
         role=invite.role,
@@ -289,6 +305,8 @@ async def get_invite_info(
         google_enabled=(
             await authentication.get_runtime_config(invite.workspace_id) is not None
         ),
+        oidc_enabled=oidc is not None,
+        oidc_name=oidc.display_name if oidc else None,
     )
 
 
@@ -314,18 +332,24 @@ async def accept_invite(
     return auth_response(user, token, status_code=201)
 
 
-@router.get("/google")
-async def google_login(
+def _sso_not_configured(provider: SSOProvider) -> HTTPException:
+    label = "Google" if provider == "google" else "OpenID Connect"
+    return HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=f"{label} sign-in is not configured",
+    )
+
+
+async def _start_sso(
+    provider: SSOProvider,
     request: Request,
-    invite_token: str | None = None,
-    return_to: str | None = None,
-    next_path: str | None = Query(default=None, alias="next"),
-    remember_me: bool = False,
-    service: AuthService = Depends(get_auth_service),
-    authentication: WorkspaceAuthenticationService = Depends(
-        get_workspace_authentication_service
-    ),
-):
+    invite_token: str | None,
+    return_to: str | None,
+    next_path: str | None,
+    remember_me: bool,
+    service: AuthService,
+    authentication: WorkspaceAuthenticationService,
+) -> Response:
     if invite_token:
         invite = await service.invites.get_by_token(invite_token)
         if invite is None:
@@ -335,20 +359,14 @@ async def google_login(
             )
         workspace_id = invite.workspace_id
     else:
-        workspace_id = await service.resolve_workspace_id(
+        workspace_id = await service.resolve_signin_workspace_id(
             request.cookies.get(ACTIVE_WORKSPACE_COOKIE)
         )
     if workspace_id is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Google OAuth is not configured",
-        )
-    oauth = await authentication.build_oauth(workspace_id)
-    if oauth is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Google OAuth is not configured",
-        )
+        raise _sso_not_configured(provider)
+    sso = await authentication.build_sso_client(workspace_id, provider)
+    if sso is None:
+        raise _sso_not_configured(provider)
     if invite_token:
         request.session["invite_token"] = invite_token
     else:
@@ -366,18 +384,38 @@ async def google_login(
     request.session["remember_me"] = remember_me
     request.session["oauth_workspace_id"] = str(workspace_id)
 
-    client = oauth.create_client("google")
-    return await client.authorize_redirect(request, authentication.callback_url)
+    return await sso.client.authorize_redirect(request, sso_callback_url(provider))
 
 
-@router.get("/google/callback", name="google_callback")
-async def google_callback(
+async def _sso_claims(sso: SSOClient, request: Request) -> dict[str, Any]:
+    try:
+        token_data = await sso.client.authorize_access_token(request)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="OAuth authentication failed",
+        ) from e
+
+    claims = dict(token_data.get("userinfo") or {})
+    # Zitadel and some Keycloak/Authentik setups keep profile claims out of the
+    # ID token; the userinfo endpoint has them (Authlib checks the `sub` matches).
+    if not claims.get("email"):
+        try:
+            claims.update(await sso.client.userinfo(token=token_data))
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Failed to get user info from {sso.display_name}",
+            ) from e
+    return claims
+
+
+async def _finish_sso(
+    provider: SSOProvider,
     request: Request,
-    service: AuthService = Depends(get_auth_service),
-    authentication: WorkspaceAuthenticationService = Depends(
-        get_workspace_authentication_service
-    ),
-):
+    service: AuthService,
+    authentication: WorkspaceAuthenticationService,
+) -> Response:
     workspace_value = request.session.get("oauth_workspace_id")
     if not isinstance(workspace_value, str):
         raise HTTPException(
@@ -390,36 +428,29 @@ async def google_callback(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid OAuth session",
         )
-    oauth = await authentication.build_oauth(workspace_id)
-    if oauth is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Google OAuth is not configured",
-        )
+    sso = await authentication.build_sso_client(workspace_id, provider)
+    if sso is None:
+        raise _sso_not_configured(provider)
 
-    try:
-        client = oauth.create_client("google")
-        token_data = await client.authorize_access_token(request)
-    except Exception as e:
+    claims = await _sso_claims(sso, request)
+    sub_id = claims.get("sub")
+    email = claims.get("email")
+    if (
+        not isinstance(sub_id, str)
+        or not sub_id
+        or not isinstance(email, str)
+        or not email
+    ):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="OAuth authentication failed",
-        ) from e
-
-    userinfo = token_data.get("userinfo")
-    if not userinfo:
+            detail=f"{sso.display_name} did not return an email address",
+        )
+    if not sso.allow_unverified_email and not email_is_verified(claims):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Failed to get user info from Google",
+            detail=f"{sso.display_name} did not return a verified email address",
         )
-
-    google_sub = userinfo.get("sub")
-    email = userinfo.get("email")
-    if not google_sub or not email or userinfo.get("email_verified") is not True:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Google did not return a verified email address",
-        )
+    picture = claims.get("picture")
 
     invite_token = request.session.pop("invite_token", None)
     return_to = _oauth_return_to(request.session.pop("auth_return_to", None))
@@ -429,17 +460,19 @@ async def google_callback(
 
     try:
         user, access_token = await service.oauth_signin_or_link(
-            provider="google",
-            sub_id=google_sub,
+            provider=sso.link_key,
+            sub_id=sub_id,
             email=email,
-            name=userinfo.get("name"),
-            picture_url=userinfo.get("picture"),
+            name=oidc_display_name(claims),
+            picture_url=picture if isinstance(picture, str) else None,
             invite_token=invite_token,
             workspace_id=workspace_id,
             remember_me=remember_me,
         )
     except NoInviteError:
         query = {"error": "no_invite"}
+        if provider != "google":
+            query["provider"] = provider
         if return_to is not None:
             query["returnTo"] = return_to
         elif next_path is not None:
@@ -489,6 +522,76 @@ async def google_callback(
     if user.active_workspace_id is not None:
         set_active_workspace_cookie(response, user.active_workspace_id)
     return response
+
+
+@router.get("/google")
+async def google_login(
+    request: Request,
+    invite_token: str | None = None,
+    return_to: str | None = None,
+    next_path: str | None = Query(default=None, alias="next"),
+    remember_me: bool = False,
+    service: AuthService = Depends(get_auth_service),
+    authentication: WorkspaceAuthenticationService = Depends(
+        get_workspace_authentication_service
+    ),
+) -> Response:
+    return await _start_sso(
+        "google",
+        request,
+        invite_token,
+        return_to,
+        next_path,
+        remember_me,
+        service,
+        authentication,
+    )
+
+
+@router.get("/google/callback", name="google_callback")
+async def google_callback(
+    request: Request,
+    service: AuthService = Depends(get_auth_service),
+    authentication: WorkspaceAuthenticationService = Depends(
+        get_workspace_authentication_service
+    ),
+) -> Response:
+    return await _finish_sso("google", request, service, authentication)
+
+
+@router.get("/oidc")
+async def oidc_login(
+    request: Request,
+    invite_token: str | None = None,
+    return_to: str | None = None,
+    next_path: str | None = Query(default=None, alias="next"),
+    remember_me: bool = False,
+    service: AuthService = Depends(get_auth_service),
+    authentication: WorkspaceAuthenticationService = Depends(
+        get_workspace_authentication_service
+    ),
+) -> Response:
+    return await _start_sso(
+        "oidc",
+        request,
+        invite_token,
+        return_to,
+        next_path,
+        remember_me,
+        service,
+        authentication,
+    )
+
+
+@router.get("/oidc/callback", name="oidc_callback")
+async def oidc_callback(
+    request: Request,
+    service: AuthService = Depends(get_auth_service),
+    authentication: WorkspaceAuthenticationService = Depends(
+        get_workspace_authentication_service
+    ),
+) -> Response:
+    return await _finish_sso("oidc", request, service, authentication)
 
 
 @router.get("/me", response_model=CurrentUserResponse)

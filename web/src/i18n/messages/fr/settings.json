@@ -822,13 +822,17 @@
 			"googleDisabled": "Authentification Google désactivée.",
 			"twoFactorRequired": "L’authentification à deux facteurs est désormais obligatoire.",
 			"twoFactorNotRequired": "L’authentification à deux facteurs n’est plus obligatoire.",
-			"removed": "Identifiants Google OAuth supprimés."
+			"removed": "Identifiants Google OAuth supprimés.",
+			"oidcEnabled": "Authentification OpenID Connect activée.",
+			"oidcDisabled": "Authentification OpenID Connect désactivée.",
+			"oidcRemoved": "Fournisseur OpenID Connect supprimé."
 		},
 		"errors": {
 			"save": "Impossible d’enregistrer les paramètres d’authentification.",
 			"update": "Impossible de mettre à jour les paramètres d’authentification.",
 			"twoFactor": "Impossible de modifier l’obligation d’authentification à deux facteurs.",
-			"remove": "Impossible de supprimer les identifiants Google OAuth."
+			"remove": "Impossible de supprimer les identifiants Google OAuth.",
+			"removeOidc": "Impossible de supprimer le fournisseur OpenID Connect."
 		},
 		"remove": {
 			"title": "Supprimer les identifiants Google OAuth ?",
@@ -843,7 +847,8 @@
 		},
 		"methods": {
 			"title": "Méthodes de connexion",
-			"description": "La connexion par mot de passe reste toujours disponible, sauf si l’authentification exclusivement Google est activée."
+			"description": "La connexion par mot de passe reste toujours disponible, sauf si l’authentification exclusivement Google est activée.",
+			"descriptionSso": "La connexion par mot de passe reste disponible tant que l'authentification unique exclusive n'est pas activée."
 		},
 		"google": {
 			"configured": "Configuré, ID client se terminant par {last4}",
@@ -858,6 +863,35 @@
 			"title": "Authentification exclusivement Google",
 			"description": "Désactive la connexion par mot de passe et l’acceptation des invitations par mot de passe.",
 			"label": "Exiger l’authentification exclusivement Google"
+		},
+		"oidc": {
+			"title": "OpenID Connect",
+			"configured": "Configuré, issuer {issuer}",
+			"notConfigured": "Authentik, Zitadel, Keycloak, Okta ou tout fournisseur OpenID Connect",
+			"label": "Activer l'authentification OpenID Connect",
+			"displayName": "Libellé du bouton",
+			"displayNamePlaceholder": "Authentik",
+			"issuer": "URL de l'issuer",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"scopes": "Scopes",
+			"redirectUri": "URI de redirection",
+			"hint": "Créez une application web confidentielle (flux authorization code) chez votre fournisseur et déclarez l'URI de redirection ci-dessus. L'issuer est vérifié avec son document /.well-known/openid-configuration à l'enregistrement.",
+			"unverified": {
+				"title": "Accepter les adresses e-mail non vérifiées",
+				"description": "Uniquement pour les fournisseurs qui n'envoient pas email_verified. Laissez désactivé si les utilisateurs peuvent choisir une adresse que le fournisseur n'a pas vérifiée.",
+				"label": "Accepter les adresses e-mail non vérifiées"
+			}
+		},
+		"removeOidc": {
+			"title": "Supprimer le fournisseur OpenID Connect ?",
+			"description": "Les membres ne pourront plus se connecter avec lui tant qu'il n'est pas reconfiguré.",
+			"confirm": "Supprimer le fournisseur"
+		},
+		"ssoExclusive": {
+			"title": "Authentification unique exclusive",
+			"description": "Désactive la connexion et l'acceptation d'invitation par mot de passe tant qu'un fournisseur est actif.",
+			"label": "Exiger l'authentification unique"
 		}
 	},
 	"workspaceComputers": {

@@ -81,6 +81,18 @@ class AuthService:
             raise DomainValidationError("Invalid active workspace")
         return workspace_id
 
+    async def resolve_signin_workspace_id(self, value: str | None) -> UUID | None:
+        """Workspace whose sign-in methods an anonymous browser is offered.
+
+        The active-workspace cookie when present, else the instance's only
+        workspace: signing out clears the cookie, and SSO-only members must
+        still find their sign-in button afterwards.
+        """
+        workspace_id = await self.resolve_workspace_id(value)
+        if workspace_id is None:
+            workspace_id = await self.workspaces.get_sole_workspace_id()
+        return workspace_id
+
     async def _ensure_password_auth(self, workspace_id: UUID | None) -> None:
         if workspace_id is not None and not await self.authentication.password_enabled(
             workspace_id

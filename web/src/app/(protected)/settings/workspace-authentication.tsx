@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KeyRound, LogIn, ShieldCheck } from "lucide-react";
+import { Lock, LogIn, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Switch } from "@/components/ui/switch";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -18,6 +18,7 @@ import {
 	settingsLabelClass,
 	settingsPrimaryButtonClass,
 } from "./settings-ui";
+import WorkspaceOidcProvider from "./workspace-oidc-provider";
 
 interface Props {
 	onForbidden: () => void;
@@ -44,7 +45,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			.then((value) => {
 				setSettings(value);
 				setEnabled(value.enabled);
-				setExclusive(value.googleExclusive);
+				setExclusive(value.ssoExclusive);
 				setEnforceTwoFactor(value.enforceTwoFactor);
 			})
 			.catch((error: unknown) => {
@@ -58,6 +59,10 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 		);
 	}
 
+	const ssoActive =
+		(settings.enabled && settings.isConfigured) ||
+		(settings.oidc.enabled && settings.oidc.isConfigured);
+
 	const save = async () => {
 		setSaving(true);
 		setStatus(null);
@@ -65,7 +70,6 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			const replacing = clientId.trim() || clientSecret.trim();
 			const updated = await authApi.updateWorkspaceAuthentication({
 				enabled,
-				googleExclusive: exclusive,
 				...(replacing
 					? {
 							clientId: clientId.trim(),
@@ -74,6 +78,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 					: {}),
 			});
 			setSettings(updated);
+			setExclusive(updated.ssoExclusive);
 			setClientId("");
 			setClientSecret("");
 			setStatus(t("status.saved"));
@@ -98,10 +103,9 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 		try {
 			const updated = await authApi.updateWorkspaceAuthentication({
 				enabled: checked,
-				googleExclusive: checked && exclusive,
 			});
 			setSettings(updated);
-			setExclusive(updated.googleExclusive);
+			setExclusive(updated.ssoExclusive);
 			setStatus(
 				checked ? t("status.googleEnabled") : t("status.googleDisabled"),
 			);
@@ -149,6 +153,30 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 		}
 	};
 
+	const toggleExclusive = async (checked: boolean) => {
+		setExclusive(checked);
+		setStatus(null);
+		setSaving(true);
+		try {
+			const updated = await authApi.updateWorkspaceAuthentication({
+				ssoExclusive: checked,
+			});
+			setSettings(updated);
+			setExclusive(updated.ssoExclusive);
+			setStatus(t("status.saved"));
+		} catch (error: unknown) {
+			setExclusive(!checked);
+			if (isApiError(error) && error.status === 403) onForbidden();
+			setStatus(
+				isApiError(error) && error.detail
+					? error.detail
+					: t("errors.update"),
+			);
+		} finally {
+			setSaving(false);
+		}
+	};
+
 	const removeCredentials = async () => {
 		if (
 			!(await confirmDialog({
@@ -166,7 +194,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 			const updated = await authApi.deleteWorkspaceAuthentication();
 			setSettings(updated);
 			setEnabled(false);
-			setExclusive(false);
+			setExclusive(updated.ssoExclusive);
 			setClientId("");
 			setClientSecret("");
 			setStatus(t("status.removed"));
@@ -208,7 +236,7 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 
 			<SettingsSection
 				title={t("methods.title")}
-				description={t("methods.description")}
+				description={t("methods.descriptionSso")}
 			>
 				<SettingsRow
 					icon={
@@ -272,24 +300,6 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 						</label>
 					</div>
 				)}
-				{enabled && (
-					<SettingsRow
-						icon={
-							<SettingsIconTile>
-								<KeyRound className="size-4" />
-							</SettingsIconTile>
-						}
-						title={t("exclusive.title")}
-						description={t("exclusive.description")}
-						control={
-							<Switch
-								aria-label={t("exclusive.label")}
-								checked={exclusive}
-								onCheckedChange={setExclusive}
-							/>
-						}
-					/>
-				)}
 				{(enabled || settings.isConfigured) && (
 					<div className="flex flex-wrap items-center gap-2 px-4 py-3">
 						<span className="min-w-0 flex-1 text-[12px] text-subtle dark:text-panel-body">
@@ -320,6 +330,35 @@ export default function WorkspaceAuthentication({ onForbidden }: Props) {
 							</button>
 						)}
 					</div>
+				)}
+				<WorkspaceOidcProvider
+					settings={settings}
+					onUpdated={(updated) => {
+						setSettings(updated);
+						setExclusive(updated.ssoExclusive);
+					}}
+					onForbidden={onForbidden}
+				/>
+				{ssoActive && (
+					<SettingsRow
+						icon={
+							<SettingsIconTile>
+								<Lock className="size-4" />
+							</SettingsIconTile>
+						}
+						title={t("ssoExclusive.title")}
+						description={t("ssoExclusive.description")}
+						control={
+							<Switch
+								aria-label={t("ssoExclusive.label")}
+								checked={exclusive}
+								disabled={saving}
+								onCheckedChange={(checked) => {
+									void toggleExclusive(checked);
+								}}
+							/>
+						}
+					/>
 				)}
 			</SettingsSection>
 			{status && !enabled && !settings.isConfigured && (

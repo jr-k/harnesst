@@ -27,6 +27,13 @@ class WorkspaceRepository(BaseRepository[WorkspaceDB]):
         result = await self.db.execute(stmt)
         return [(workspace, membership) for workspace, membership in result.all()]
 
+    async def get_sole_workspace_id(self) -> UUID | None:
+        """The workspace id when the instance has exactly one workspace."""
+        stmt = select(WorkspaceDB.id).limit(2)
+        result = await self.db.execute(stmt)
+        ids = result.scalars().all()
+        return ids[0] if len(ids) == 1 else None
+
     async def get_first_workspace(self) -> WorkspaceDB | None:
         stmt = (
             select(WorkspaceDB)

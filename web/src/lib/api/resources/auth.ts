@@ -1,7 +1,8 @@
 /**
  * Auth resource — `/auth`. Sign-in, first-run setup, invite acceptance, the
- * current user and personal access tokens. The Google OAuth entry point is a
- * browser navigation (`/api/backend/auth/google`), not an API call.
+ * current user and personal access tokens. The Google and OpenID Connect entry
+ * points are browser navigations (`/api/backend/auth/google`,
+ * `/api/backend/auth/oidc`), not API calls.
  */
 import { api } from "@/lib/api/client";
 import type {
@@ -39,6 +40,12 @@ export async function updateWorkspaceAuthentication(
 export async function deleteWorkspaceAuthentication(): Promise<WorkspaceAuthenticationSettings> {
 	const response =
 		await api.delete<WorkspaceAuthenticationSettings>("/auth/manage");
+	return response.data;
+}
+
+export async function deleteWorkspaceOidcAuthentication(): Promise<WorkspaceAuthenticationSettings> {
+	const response =
+		await api.delete<WorkspaceAuthenticationSettings>("/auth/manage/oidc");
 	return response.data;
 }
 

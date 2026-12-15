@@ -15,6 +15,11 @@ class WorkspaceAuthenticationDB(BaseDBModel, table=True):
             "(google_client_secret_encrypted IS NULL)",
             name="ck_workspace_authentication_google_pair",
         ),
+        CheckConstraint(
+            "(oidc_client_id_encrypted IS NULL) = "
+            "(oidc_client_secret_encrypted IS NULL)",
+            name="ck_workspace_authentication_oidc_pair",
+        ),
         UniqueConstraint(
             "workspace_id",
             "key",
@@ -36,7 +41,21 @@ class WorkspaceAuthenticationDB(BaseDBModel, table=True):
     google_client_secret_encrypted: str | None = Field(
         default=None, sa_column=Column(Text, nullable=True)
     )
-    google_exclusive: bool = Field(default=False, nullable=False)
+    oidc_enabled: bool = Field(default=False, nullable=False)
+    oidc_display_name: str | None = Field(
+        default=None, sa_column=Column(Text, nullable=True)
+    )
+    oidc_issuer: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    oidc_scopes: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    oidc_allow_unverified_email: bool = Field(default=False, nullable=False)
+    oidc_client_id_encrypted: str | None = Field(
+        default=None, sa_column=Column(Text, nullable=True)
+    )
+    oidc_client_secret_encrypted: str | None = Field(
+        default=None, sa_column=Column(Text, nullable=True)
+    )
+    # Turns password sign-in off while at least one SSO provider is active.
+    sso_exclusive: bool = Field(default=False, nullable=False)
     enforce_two_factor: bool = Field(default=False, nullable=False)
 
 

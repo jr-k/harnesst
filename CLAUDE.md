@@ -148,8 +148,10 @@ harnesst/
 │   │   ├── auth/                      # JWT + OAuth authentication
 │   │   │   ├── tokens/                # Personal access tokens (PAT) service
 │   │   │   ├── dependencies.py        # get_current_user, require_admin, require_editor
-│   │   │   ├── router.py              # Thin auth endpoints (signin, setup, Google OAuth)
-│   │   │   ├── service.py             # AuthService (signup/signin/invite/Google link-or-create)
+│   │   │   ├── router.py              # Thin auth endpoints (signin, setup, Google + generic OIDC SSO)
+│   │   │   ├── configuration.py       # Per-workspace SSO settings (Google, OIDC issuer/client) → SSOClient
+│   │   │   ├── oidc.py                # OIDC discovery validation + claim normalization (pure)
+│   │   │   ├── service.py             # AuthService (signup/signin/invite/SSO link-or-create)
 │   │   │   └── utils.py               # Password hash, JWT encode/decode
 │   │   ├── integrations/
 │   │   │   ├── langfuse/              # LLM monitoring callback

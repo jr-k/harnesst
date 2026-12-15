@@ -31,6 +31,8 @@ class AuthProvidersResponse(BaseModel):
     password: bool = True
     password_reset: bool = False
     google: bool = False
+    oidc: bool = False
+    oidc_name: str | None = None
     setup_required: bool = False
 
 
@@ -63,6 +65,8 @@ class InviteInfoResponse(BaseModel):
     workspace_name: str
     password_enabled: bool
     google_enabled: bool
+    oidc_enabled: bool
+    oidc_name: str | None = None
 
 
 class InviteAcceptRequest(BaseModel):
@@ -74,19 +78,72 @@ class InviteAcceptRequest(BaseModel):
     last_name: str = Field(min_length=1, max_length=100)
 
 
-class WorkspaceAuthenticationResponse(BaseModel):
+class OIDCAuthenticationResponse(BaseModel):
     enabled: bool
     is_configured: bool
-    google_exclusive: bool
+    display_name: str | None = None
+    issuer: str | None = None
+    scopes: str
+    allow_unverified_email: bool
+    client_id_last4: str | None = None
+    callback_url: str
+
+
+class WorkspaceAuthenticationResponse(BaseModel):
+    """Google fields sit at the top level; the OpenID Connect provider is nested."""
+
+    enabled: bool
+    is_configured: bool
+    sso_exclusive: bool
     enforce_two_factor: bool
     client_id_last4: str | None = None
     client_id_length: int | None = None
     callback_url: str
+    oidc: OIDCAuthenticationResponse
+
+
+class OIDCAuthenticationUpdate(BaseModel):
+    """Generic OpenID Connect provider (Authentik, Zitadel, Keycloak…)."""
+
+    enabled: bool | None = None
+    display_name: str | None = Field(
+        default=None,
+        max_length=80,
+        description="Label of the sign-in button, e.g. 'Authentik'.",
+    )
+    issuer: str | None = Field(
+        default=None,
+        max_length=2048,
+        description=(
+            "Issuer URL, or its /.well-known/openid-configuration URL. "
+            "Validated against the provider's discovery document."
+        ),
+    )
+    scopes: str | None = Field(
+        default=None,
+        max_length=1024,
+        description="Space-separated scopes, must include openid. Empty resets "
+        "to 'openid email profile'.",
+    )
+    allow_unverified_email: bool | None = Field(
+        default=None,
+        description="Accept emails the provider does not mark as verified.",
+    )
+    client_id: str | None = Field(default=None, max_length=2048)
+    client_secret: str | None = Field(default=None, max_length=4096)
 
 
 class WorkspaceAuthenticationUpdate(BaseModel):
-    enabled: bool | None = None
-    google_exclusive: bool | None = None
+    enabled: bool | None = Field(default=None, description="Enable Google sign-in.")
+    sso_exclusive: bool | None = Field(
+        default=None,
+        description="Turn password sign-in off while an SSO provider is active.",
+    )
     enforce_two_factor: bool | None = None
-    client_id: str | None = Field(default=None, max_length=2048)
-    client_secret: str | None = Field(default=None, max_length=4096)
+    client_id: str | None = Field(
+        default=None, max_length=2048, description="Google OAuth client ID."
+    )
+    client_secret: str | None = Field(
+        default=None, max_length=4096, description="Google OAuth client secret."
+    )
+    oidc: OIDCAuthenticationUpdate | None = None

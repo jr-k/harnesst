@@ -45,25 +45,52 @@ export interface AuthProviders {
 	password: boolean;
 	passwordReset: boolean;
 	google: boolean;
+	/** Generic OpenID Connect provider (Authentik, Zitadel, Keycloak…). */
+	oidc: boolean;
+	oidcName: string | null;
 	setupRequired: boolean;
 }
 
+export interface OidcAuthenticationSettings {
+	enabled: boolean;
+	isConfigured: boolean;
+	displayName: string | null;
+	issuer: string | null;
+	scopes: string;
+	allowUnverifiedEmail: boolean;
+	clientIdLast4: string | null;
+	callbackUrl: string;
+}
+
+/** Google fields sit at the top level; the OpenID Connect provider is nested. */
 export interface WorkspaceAuthenticationSettings {
 	enabled: boolean;
 	isConfigured: boolean;
-	googleExclusive: boolean;
+	ssoExclusive: boolean;
 	enforceTwoFactor: boolean;
 	clientIdLast4: string | null;
 	clientIdLength: number | null;
 	callbackUrl: string;
+	oidc: OidcAuthenticationSettings;
+}
+
+export interface OidcAuthenticationUpdate {
+	enabled?: boolean;
+	displayName?: string;
+	issuer?: string;
+	scopes?: string;
+	allowUnverifiedEmail?: boolean;
+	clientId?: string;
+	clientSecret?: string;
 }
 
 export interface WorkspaceAuthenticationUpdate {
 	enabled?: boolean;
-	googleExclusive?: boolean;
+	ssoExclusive?: boolean;
 	enforceTwoFactor?: boolean;
 	clientId?: string;
 	clientSecret?: string;
+	oidc?: OidcAuthenticationUpdate;
 }
 
 export interface SignInResult {
@@ -77,6 +104,8 @@ export interface InviteInfo {
 	workspaceName: string;
 	passwordEnabled: boolean;
 	googleEnabled: boolean;
+	oidcEnabled: boolean;
+	oidcName: string | null;
 }
 
 export interface PersonalAccessToken {
