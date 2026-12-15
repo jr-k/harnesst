@@ -10,6 +10,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import type { BaseMessage } from "@langchain/core/messages";
 import {
   isAIMessage,
@@ -209,6 +210,16 @@ function errorDetail(error: unknown, rehydratedError: string | null) {
     return error instanceof globalThis.Error ? error.message : String(error);
   }
   return rehydratedError;
+}
+
+function copyWithToast(
+  text: string,
+  messages: { copied: string; failed: string },
+) {
+  copyMarkdown(text).then(
+    () => toast.success(messages.copied),
+    () => toast.error(messages.failed),
+  );
 }
 
 function userTurnKey(message: BaseMessage, index: number) {
@@ -454,7 +465,10 @@ export const ConversationBody = memo(function ConversationBody({
                     )}
                     <MessageAction
                       onClick={() => {
-                        void copyMarkdown(text);
+                        copyWithToast(text, {
+                          copied: tc("copied"),
+                          failed: tc("copyFailed"),
+                        });
                       }}
                       label={tc("copy")}
                     >
@@ -835,9 +849,12 @@ function formatPromptTimestamp(value: string, locale: string): string | null {
 const TurnMetadata = ({
   promptedAt,
   durationMs,
+  separated = false,
 }: {
   promptedAt?: string;
   durationMs?: number;
+  /** Turn actions precede it on the same line. */
+  separated?: boolean;
 }) => {
   const t = useTranslations("chat.conversation");
   const locale = useLocale();
@@ -855,10 +872,13 @@ const TurnMetadata = ({
     .join(". ");
   return (
     <div
-      className="ml-auto flex items-center gap-1 pr-0.5 font-mono text-[10px] leading-none tabular-nums text-meta dark:text-panel-dim"
+      className="flex items-center gap-1 pr-0.5 font-mono text-[10px] leading-none tabular-nums text-meta dark:text-panel-dim"
       title={title}
       aria-label={title}
     >
+      {separated && (
+        <span aria-hidden="true" className="mr-1 h-3 w-px bg-current opacity-30" />
+      )}
       {promptLabel && (
         <time dateTime={promptedAt} suppressHydrationWarning>
           {promptLabel}
@@ -930,8 +950,9 @@ const UserTurn = ({
     ...files,
   ];
   const messageId = message.id != null ? String(message.id) : null;
+  const showActions = actions != null && messageId != null && !sending;
   return (
-    <div id={anchorId} className="group/turn flex flex-col gap-2">
+    <div id={anchorId} className="flex flex-col gap-2">
       {attachments.length > 0 && (
         <div className="flex items-center justify-end gap-2">
           {sending && !text && (
@@ -1046,7 +1067,7 @@ const UserTurn = ({
         </Message>
       )}
       <div className="flex items-center justify-end gap-2">
-        {actions && messageId != null && !sending && (
+        {showActions && (
           <UserTurnActions
             messageId={messageId}
             text={text}
@@ -1054,7 +1075,11 @@ const UserTurn = ({
             disabled={actionsDisabled}
           />
         )}
-        <TurnMetadata promptedAt={promptedAt} durationMs={durationMs} />
+        <TurnMetadata
+          promptedAt={promptedAt}
+          durationMs={durationMs}
+          separated={showActions}
+        />
       </div>
       {todos && todos.length > 0 && (
         <TodoList
@@ -1081,7 +1106,7 @@ const UserTurnActions = ({
   const t = useTranslations("chat.conversation.turnActions");
   const tc = useTranslations("common");
   return (
-    <div className="flex items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover/turn:opacity-100 [@media(hover:none)]:opacity-100">
+    <div className="flex items-center">
       <TurnAction
         label={t("fork")}
         hint={t("forkHint")}
@@ -1115,7 +1140,10 @@ const UserTurnActions = ({
       <TurnAction
         label={tc("copy")}
         onClick={() => {
-          void copyMarkdown(text);
+          copyWithToast(text, {
+            copied: tc("copied"),
+            failed: tc("copyFailed"),
+          });
         }}
       >
         <CopyIcon className="size-3" />
@@ -1145,7 +1173,7 @@ const TurnAction = ({
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="cursor-pointer text-meta hover:text-foreground dark:text-panel-dim"
+          className="size-6 cursor-pointer text-meta hover:text-foreground dark:text-panel-dim"
           disabled={disabled}
           onClick={onClick}
           aria-label={label}
