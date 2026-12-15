@@ -139,21 +139,6 @@ function credentialSummary(
 	}
 }
 
-/** Whether a model can be picked as the default or quick model. */
-function isSelectable(
-	model: ManagedModel,
-	provider: ModelProviderConfig | undefined,
-	apiKeysEnabled: boolean,
-) {
-	return (
-		model.isEnabled &&
-		(!!provider?.isConfigured ||
-			(!apiKeysEnabled && !!provider?.supportsSubscription)) &&
-		model.supportsTools &&
-		!model.deprecated
-	);
-}
-
 interface WorkspaceModelsProps {
 	onForbidden: () => void;
 	/** Reports usable models: enabled and backed by configured credentials. */
@@ -182,6 +167,16 @@ export default function WorkspaceModels({
 	const tc = useTranslations("common");
 	const locale = useLocale();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
+	// What the backend accepts as the default or quick model: enabled and paid
+	// for by a workspace key or the admin's own subscription.
+	const availableModels = useModelsStore((state) => state.models);
+	const availableIds = useMemo(
+		() => new Set(availableModels.map((model) => model.id)),
+		[availableModels],
+	);
+	useEffect(() => {
+		void refreshModels().catch(() => {});
+	}, [refreshModels]);
 	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
 	const [models, setModels] = useState<ManagedModel[]>([]);
 	const [storedProviders, setProviders] = useState<ModelProviderConfig[]>([]);
@@ -798,7 +793,8 @@ export default function WorkspaceModels({
 				.filter(
 					(model) =>
 						model.provider === provider.name &&
-						(isSelectable(model, provider, apiKeysEnabled) || model === current),
+						((model.isEnabled && availableIds.has(model.modelId)) ||
+							model === current),
 				)
 				.map((model) => ({
 					value: `${model.provider}/${model.modelId}`,
