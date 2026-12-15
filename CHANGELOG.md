@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.57](https://github.com/jr-k/harnesst/compare/v2026.12.56...v2026.12.57) (2026-12-15)
+
+
+### Features
+
+* **auth:** sign in with any OpenID Connect provider ([f9baa93](https://github.com/jr-k/harnesst/commit/f9baa93b6d363d36643b2027efd700a56b32c62d))
+
 ## [2026.12.56](https://github.com/jr-k/harnesst/compare/v2026.12.55...v2026.12.56) (2026-12-15)
 
 
