@@ -207,6 +207,7 @@
 			"completionName": "Filtro de conversas",
 			"sourceName": "Filtro de origem das conversas",
 			"projectName": "Filtro de projeto das conversas",
+			"visibilityName": "Filtro de visibilidade dos projetos",
 			"completion": {
 				"mixed": {
 					"label": "Todas",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Sem projeto",
 					"description": "Mostrando apenas conversas sem projeto"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Todos os projetos",
+					"description": "Mostrando projetos de todas as visibilidades"
+				},
+				"workspace": {
+					"label": "Espaço de trabalho",
+					"description": "Mostrando apenas projetos do espaço de trabalho"
+				},
+				"teams": {
+					"label": "Equipas",
+					"description": "Mostrando apenas projetos de equipa"
+				},
+				"personal": {
+					"label": "Pessoal",
+					"description": "Mostrando apenas projetos pessoais"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Renomear ou mover",
 		"changeColor": "Alterar cor",
 		"folderColorError": "Não foi possível salvar a cor da pasta.",
-		"moveTrigger": "Mover gatilho"
+		"moveTrigger": "Mover gatilho",
+		"noVisibilityMatch": "Nenhum projeto corresponde a esta visibilidade."
 	},
 	"completion": {
 		"reopenAria": "Reabrir conversa",

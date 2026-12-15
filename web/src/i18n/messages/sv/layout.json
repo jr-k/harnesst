@@ -207,6 +207,7 @@
 			"completionName": "Konversationsfilter",
 			"sourceName": "Filter för konversationens källa",
 			"projectName": "Filter för konversationens projekt",
+			"visibilityName": "Synlighetsfilter för projekt",
 			"completion": {
 				"mixed": {
 					"label": "Blandat",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Inget projekt",
 					"description": "Visar endast konversationer utan projekt"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Alla projekt",
+					"description": "Visar projekt med alla synligheter"
+				},
+				"workspace": {
+					"label": "Arbetsyta",
+					"description": "Visar endast arbetsyteprojekt"
+				},
+				"teams": {
+					"label": "Team",
+					"description": "Visar endast teamprojekt"
+				},
+				"personal": {
+					"label": "Personligt",
+					"description": "Visar endast personliga projekt"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Byt namn eller flytta",
 		"changeColor": "Ändra färg",
 		"folderColorError": "Mappens färg kunde inte sparas.",
-		"moveTrigger": "Flytta utlösare"
+		"moveTrigger": "Flytta utlösare",
+		"noVisibilityMatch": "Inget projekt matchar den här synligheten."
 	},
 	"completion": {
 		"reopenAria": "Öppna konversationen igen",

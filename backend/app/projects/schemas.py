@@ -464,6 +464,53 @@ class ProjectFolderSearchResponse(SQLModel):
     path: str
 
 
+class ProjectSearchKind(StrEnum):
+    conversation = "conversation"
+    context_file = "context_file"
+    folder = "folder"
+    trigger = "trigger"
+    instructions = "instructions"
+
+
+ProjectSearchSource = Literal["title", "message", "content", "instructions"]
+ProjectSearchRole = Literal["user", "assistant"]
+
+
+class ProjectSearchSegment(SQLModel):
+    text: str
+    match: bool = False
+
+
+class ProjectSearchSnippet(SQLModel):
+    """A passage around matches, on one line, cut between words."""
+
+    source: ProjectSearchSource
+    # Who wrote it, for a conversation message.
+    role: ProjectSearchRole | None = None
+    segments: list[ProjectSearchSegment]
+    truncated_start: bool = False
+    truncated_end: bool = False
+
+
+class ProjectSearchHit(SQLModel):
+    kind: ProjectSearchKind
+    # A thread, context file, folder or trigger id; the project id for its
+    # instructions.
+    id: str
+    # Empty for a resource without a title (an untitled conversation, the
+    # project instructions): the client names it.
+    title: list[ProjectSearchSegment] = Field(default_factory=list)
+    snippets: list[ProjectSearchSnippet] = Field(default_factory=list)
+    match_count: int
+
+
+class ProjectSearchResponse(SQLModel):
+    query: str
+    hits: list[ProjectSearchHit]
+    # Matching resources, including those past the limit.
+    total: int
+
+
 class ProjectThreadRow(SQLModel):
     id: str
     agent_id: UUID

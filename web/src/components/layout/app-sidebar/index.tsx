@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import {
 	AlarmClock,
 	AlertCircle,
+	Building2,
 	Check,
 	Circle,
 	CircleCheck,
@@ -25,6 +26,7 @@ import {
 	Undo2,
 	List,
 	UserRound,
+	Users,
 	Info,
 	MessageSquare,
 	MessagesSquare,
@@ -32,6 +34,8 @@ import {
 	FolderInput,
 	Folders,
 	FolderX,
+	Layers,
+	LockKeyhole,
 	Mail,
 	MailOpen,
 	Plus,
@@ -100,8 +104,10 @@ import { userRoleLabel } from "@/lib/user-role";
 import { cn } from "@/lib/utils";
 import {
 	ProjectsTree,
+	type ProjectVisibilityFilter,
 	type ThreadCompletionFilter,
 } from "@/components/layout/app-sidebar/projects-tree";
+import { isDesktop } from "@/lib/desktop";
 import {
 	ThreadPlacementDialog,
 	type ThreadPlacementTarget,
@@ -415,9 +421,30 @@ const THREAD_PROJECT_FILTER_ICON: Record<ThreadProjectFilter, LucideIcon> = {
 	noProject: FolderX,
 };
 
+const NEXT_PROJECT_VISIBILITY_FILTER: Record<
+	ProjectVisibilityFilter,
+	ProjectVisibilityFilter
+> = {
+	all: "workspace",
+	workspace: "teams",
+	teams: "personal",
+	personal: "all",
+};
+
+const PROJECT_VISIBILITY_FILTER_ICON: Record<
+	ProjectVisibilityFilter,
+	LucideIcon
+> = {
+	all: Layers,
+	workspace: Building2,
+	teams: Users,
+	personal: LockKeyhole,
+};
+
 const THREAD_COMPLETION_FILTER_KEY = "harnesst:recent-threads-completion-filter";
 const THREAD_SOURCE_FILTER_KEY = "harnesst:recent-threads-source-filter";
 const THREAD_PROJECT_FILTER_KEY = "harnesst:recent-threads-project-filter";
+const PROJECT_VISIBILITY_FILTER_KEY = "harnesst:projects-visibility-filter";
 
 function parseThreadCompletionFilter(
 	value: string | null,
@@ -437,6 +464,17 @@ function parseThreadProjectFilter(
 	value: string | null,
 ): ThreadProjectFilter | null {
 	return value === "all" || value === "inProject" || value === "noProject"
+		? value
+		: null;
+}
+
+function parseProjectVisibilityFilter(
+	value: string | null,
+): ProjectVisibilityFilter | null {
+	return value === "all" ||
+		value === "workspace" ||
+		value === "teams" ||
+		value === "personal"
 		? value
 		: null;
 }
@@ -484,6 +522,8 @@ export function AppSidebar() {
 		useState<ThreadSourceFilter>("all");
 	const [threadProjectFilter, setThreadProjectFilter] =
 		useState<ThreadProjectFilter>("all");
+	const [projectVisibilityFilter, setProjectVisibilityFilter] =
+		useState<ProjectVisibilityFilter>("all");
 	const [movingThread, setMovingThread] =
 		useState<ThreadPlacementTarget | null>(null);
 	const [threadQuery, setThreadQuery] = useState("");
@@ -621,6 +661,16 @@ export function AppSidebar() {
 		});
 	}, []);
 
+	useEffect(() => {
+		const saved = parseProjectVisibilityFilter(
+			window.localStorage.getItem(PROJECT_VISIBILITY_FILTER_KEY),
+		);
+		if (saved === null) return;
+		queueMicrotask(() => {
+			setProjectVisibilityFilter(saved);
+		});
+	}, []);
+
 	const clearSelection = selection.clear;
 	useEffect(() => {
 		// Fired only in the other tabs, when one of them saves a filter.
@@ -640,6 +690,10 @@ export function AppSidebar() {
 				if (next === null) return;
 				clearSelection();
 				setThreadProjectFilter(next);
+			} else if (event.key === PROJECT_VISIBILITY_FILTER_KEY) {
+				const next = parseProjectVisibilityFilter(event.newValue);
+				if (next === null) return;
+				setProjectVisibilityFilter(next);
 			}
 		};
 		window.addEventListener("storage", handleStorage);
@@ -673,6 +727,12 @@ export function AppSidebar() {
 		selection.clear();
 		setThreadProjectFilter(next);
 		window.localStorage.setItem(THREAD_PROJECT_FILTER_KEY, next);
+	};
+
+	const cycleProjectVisibilityFilter = () => {
+		const next = NEXT_PROJECT_VISIBILITY_FILTER[projectVisibilityFilter];
+		setProjectVisibilityFilter(next);
+		window.localStorage.setItem(PROJECT_VISIBILITY_FILTER_KEY, next);
 	};
 
 	/** Leaves the open conversation for a new chat with its agent when it was
@@ -1333,7 +1393,25 @@ export function AppSidebar() {
 									>
 										{t("projects")}
 									</Link>
-									<div className="ml-auto flex items-center">
+									<div className="ml-auto flex items-center gap-1">
+										{!isDesktop && (
+											<CycleFilterControl
+												name={t("filters.visibilityName")}
+												copy={{
+													label: t(
+														`filters.visibility.${projectVisibilityFilter}.label`,
+													),
+													description: t(
+														`filters.visibility.${projectVisibilityFilter}.description`,
+													),
+												}}
+												icon={
+													PROJECT_VISIBILITY_FILTER_ICON[projectVisibilityFilter]
+												}
+												active={projectVisibilityFilter !== "all"}
+												onChange={cycleProjectVisibilityFilter}
+											/>
+										)}
 										<CycleFilterControl
 											name={t("filters.completionName")}
 											copy={completionFilterCopy}
@@ -1347,6 +1425,9 @@ export function AppSidebar() {
 									<ProjectsTree
 										pathname={pathname}
 										completionFilter={threadCompletionFilter}
+										visibilityFilter={
+											isDesktop ? "all" : projectVisibilityFilter
+										}
 										closeMobile={() => {
 											if (isMobile) setOpenMobile(false);
 										}}

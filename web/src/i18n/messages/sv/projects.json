@@ -441,7 +441,7 @@
 			"searchTitle": "Inga projektresurser hittades",
 			"folderTitle": "Mappen är tom",
 			"projectTitle": "Inget i projektet än",
-			"searchDescription": "Prova ett annat namn på en mapp, konversation eller utlösare.",
+			"searchDescription": "Prova andra ord. Sökningen omfattar konversationer, kontextfiler, instruktioner, mappar och utlösare.",
 			"description": "Starta en konversation eller skapa en mapp för att organisera arbetet i projektet."
 		},
 		"newConversation": "Ny konversation",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# resultat} other {# resultat}} för ”{query}”",
 		"inPath": "I {path}",
 		"searchPlaceholder": "Sök i projektet",
-		"searchLabel": "Sök mappar, konversationer och utlösare",
+		"searchLabel": "Sök i konversationer, kontextfiler, mappar och utlösare",
 		"deleteConversationsConfirm": {
 			"one": "Vill du ta bort den här konversationen?",
 			"selected": "Vill du ta bort de valda konversationerna?",
 			"description": "Meddelanden och körningshistorik tas bort permanent. Det går inte att ångra."
 		},
-		"deleteFailed": "Borttagningen misslyckades."
+		"deleteFailed": "Borttagningen misslyckades.",
+		"search": {
+			"searching": "Söker",
+			"failed": "Sökningen misslyckades.",
+			"retry": "Försök igen",
+			"matches": "{count, plural, one {# träff} other {# träffar}}",
+			"prompt": "Förfrågan",
+			"reply": "Svar",
+			"contextFiles": "Kontextfiler",
+			"instructions": "Instruktioner",
+			"instructionsTitle": "Projektinstruktioner",
+			"notShown": "{count, plural, one {# resultat till visas inte} other {# resultat till visas inte}}"
+		}
 	}
 }

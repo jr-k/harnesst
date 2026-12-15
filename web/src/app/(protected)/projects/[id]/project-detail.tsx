@@ -120,6 +120,10 @@ import {
 	SettingsIconTile,
 	SettingsSection,
 } from "../../settings/settings-ui";
+import {
+	ProjectSearchResults,
+	useProjectSearch,
+} from "./project-search-results";
 import { type ProjectTab, ProjectTabs } from "./project-tabs";
 
 type ProjectView = "directory" | "split";
@@ -1440,24 +1444,16 @@ export default function ProjectDetailView({
 		else params.delete("folder");
 		return `/projects/${detail.id}?${params.toString()}`;
 	};
-	const needle = query.trim().toLocaleLowerCase();
-	const searchFolders = needle
-		? detail.folders.filter((folder) =>
-				folder.name.toLocaleLowerCase().includes(needle),
-			)
-		: [];
-	const searchThreads = needle
-		? detail.threads.filter((thread) =>
-				titleOf(thread, t).toLocaleLowerCase().includes(needle),
-			)
-		: [];
-	const searchTriggers = needle
-		? detail.triggers.filter((trigger) =>
-				trigger.name.toLocaleLowerCase().includes(needle),
-			)
-		: [];
+	const needle = query.trim();
+	const search = useProjectSearch(detail.id, needle, detail);
+	const openContextFile = (fileId: string) => {
+		const params = new URLSearchParams(searchParams.toString());
+		params.set("tab", "context");
+		params.set("file", fileId);
+		router.replace(`?${params.toString()}`, { scroll: false });
+	};
 
-	const visibleThreads = needle ? searchThreads : threads;
+	const visibleThreads = needle ? [] : threads;
 	const isDeletable = (thread: ProjectThread) =>
 		canDeleteThreads && thread.canDelete;
 	// Completed conversations have no read state.
@@ -1705,68 +1701,72 @@ export default function ProjectDetailView({
 				<SettingsGroup>{items}</SettingsGroup>
 			</SettingsSection>
 		);
-	const shownFolders = needle ? searchFolders : folders;
-	const shownTriggers = needle ? searchTriggers : triggers;
 	const isEmptyView =
-		shownFolders.length + visibleThreads.length + shownTriggers.length === 0;
+		folders.length + visibleThreads.length + triggers.length === 0;
 
-	const resourceList = isEmptyView ? (
+	const resourceList = needle ? (
+		<ProjectSearchResults
+			detail={detail}
+			result={search.result}
+			loading={search.loading}
+			failed={search.failed}
+			onRetry={search.retry}
+			onOpenFolder={(folderId) => {
+				setQuery("");
+				updateQuery({ folder: folderId });
+			}}
+			onOpenContextFile={openContextFile}
+			onOpenInstructions={() => {
+				setTab("prompt");
+			}}
+		/>
+	) : isEmptyView ? (
 		<div className="flex min-h-72 flex-col items-center justify-center rounded-[14px] border border-dashed border-border px-6 py-12 text-center dark:border-white/10">
 			<SettingsIconTile className="size-11 rounded-[12px]">
-				{needle ? (
-					<Search className="size-[18px]" />
-				) : (
-					<FolderOpen className="size-[18px]" />
-				)}
+				<FolderOpen className="size-[18px]" />
 			</SettingsIconTile>
 			<p className="mt-4 text-[14px] font-semibold text-foreground">
-				{needle
-					? t("empty.searchTitle")
-					: selectedFolderId
-						? t("empty.folderTitle")
-						: t("empty.projectTitle")}
+				{selectedFolderId
+					? t("empty.folderTitle")
+					: t("empty.projectTitle")}
 			</p>
 			<p className="mt-1 max-w-sm text-[12.5px] leading-5 text-subtle text-pretty dark:text-panel-body">
-				{needle
-					? t("empty.searchDescription")
-					: t("empty.description")}
+				{t("empty.description")}
 			</p>
-			{!needle && (
-				<div className="mt-5 flex flex-wrap justify-center gap-2">
-					{detail.canManage && (
-						<button
-							type="button"
-							onClick={() => {
-								setFolderDialog({ folder: null, parentId: selectedFolderId });
-							}}
-							className={secondaryButtonClass}
-						>
-							<FolderPlus className="size-3.5" />
-							{t("menu.newFolder")}
-						</button>
-					)}
+			<div className="mt-5 flex flex-wrap justify-center gap-2">
+				{detail.canManage && (
 					<button
 						type="button"
 						onClick={() => {
-							startConversation(selectedFolderId);
+							setFolderDialog({ folder: null, parentId: selectedFolderId });
 						}}
-						className={primaryButtonClass}
+						className={secondaryButtonClass}
 					>
-						<SquarePen className="size-3.5" />
-						{t("newConversation")}
+						<FolderPlus className="size-3.5" />
+						{t("menu.newFolder")}
 					</button>
-				</div>
-			)}
+				)}
+				<button
+					type="button"
+					onClick={() => {
+						startConversation(selectedFolderId);
+					}}
+					className={primaryButtonClass}
+				>
+					<SquarePen className="size-3.5" />
+					{t("newConversation")}
+				</button>
+			</div>
 		</div>
 	) : (
 		<>
-			{resourceSection(t("sections.folders"), shownFolders.map(renderFolder))}
+			{resourceSection(t("sections.folders"), folders.map(renderFolder))}
 			{resourceSection(
 				t("sections.conversations"),
 				visibleThreads.map(renderThread),
 				bulkBar && <div className="mb-2">{bulkBar}</div>,
 			)}
-			{resourceSection(t("sections.triggers"), shownTriggers.map(renderTrigger))}
+			{resourceSection(t("sections.triggers"), triggers.map(renderTrigger))}
 		</>
 	);
 
@@ -1999,13 +1999,12 @@ export default function ProjectDetailView({
 												{needle || selectedFolderId ? (
 													<p className="mt-0.5 truncate text-[12.5px] text-subtle dark:text-panel-body">
 														{needle
-															? t("resultsFor", {
-																	count:
-																		shownFolders.length +
-																		visibleThreads.length +
-																		shownTriggers.length,
-																	query: query.trim(),
-																})
+															? search.result && !search.loading
+																? t("resultsFor", {
+																		count: search.result.total,
+																		query: needle,
+																	})
+																: t("search.searching")
 															: t("inPath", {
 																	path: [
 																		detail.name,

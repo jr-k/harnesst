@@ -207,6 +207,7 @@
 			"completionName": "تصفية المحادثات",
 			"sourceName": "تصفية المحادثات حسب المصدر",
 			"projectName": "تصفية المحادثات حسب المشروع",
+			"visibilityName": "عامل تصفية ظهور المشاريع",
 			"completion": {
 				"mixed": {
 					"label": "الكل",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "بلا مشروع",
 					"description": "عرض المحادثات غير التابعة لأي مشروع فقط"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "كل المشاريع",
+					"description": "عرض المشاريع بكل مستويات الظهور"
+				},
+				"workspace": {
+					"label": "مساحة العمل",
+					"description": "عرض مشاريع مساحة العمل فقط"
+				},
+				"teams": {
+					"label": "الفرق",
+					"description": "عرض مشاريع الفرق فقط"
+				},
+				"personal": {
+					"label": "شخصي",
+					"description": "عرض المشاريع الشخصية فقط"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "إعادة التسمية أو النقل",
 		"changeColor": "تغيير اللون",
 		"folderColorError": "تعذّر حفظ لون المجلد.",
-		"moveTrigger": "نقل المُشغِّل"
+		"moveTrigger": "نقل المُشغِّل",
+		"noVisibilityMatch": "لا يوجد مشروع يطابق هذا الظهور."
 	},
 	"completion": {
 		"reopenAria": "إعادة فتح المحادثة",

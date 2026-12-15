@@ -60,6 +60,9 @@ from app.projects.schemas import (
     ProjectOrder,
     ProjectPatch,
     ProjectResponse,
+    ProjectSearchHit,
+    ProjectSearchKind,
+    ProjectSearchResponse,
     ProjectTableOperations,
     ProjectThreadRow,
     ProjectTodoItem,
@@ -70,10 +73,12 @@ from app.projects.schemas import (
     ProjectTreeResponse,
     ProjectTriggerRow,
 )
+from app.projects.search import SearchField, match, parse_terms
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
 from app.service import BaseService
 from app.teams.repository import TeamRepository
+from app.threads.transcripts import load_transcripts
 from app.triggers.models import TriggerDB
 from app.users.models import UserDB, WorkspaceRole
 from app.visibility import (
@@ -660,6 +665,96 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         return links.search(
             await self._link_catalog(project.id), query, limit, kind, file
         )
+
+    async def search_content(
+        self, project_id: UUID, query: str, limit: int, user: UserDB
+    ) -> ProjectSearchResponse:
+        """Every resource of the project whose title or content holds all the
+        query terms, best first, at most ``limit`` of each kind."""
+        project = await self.get_visible(project_id, user)
+        terms = parse_terms(query)
+        if not terms:
+            return ProjectSearchResponse(query=query, hits=[], total=0)
+
+        threads = [
+            thread
+            for thread, _ in await self.repository.list_threads(project.id, user.id)
+        ]
+        transcripts = await load_transcripts(threads)
+        candidates: builtins.list[
+            tuple[ProjectSearchKind, str, str, builtins.list[SearchField]]
+        ] = []
+        for thread in threads:
+            title = (thread.first_message_content or "").strip()
+            candidates.append(
+                (
+                    ProjectSearchKind.conversation,
+                    thread.id,
+                    title,
+                    [
+                        SearchField("message", message.text, message.role)
+                        for message in transcripts.get(thread.id, [])
+                        # The first prompt is already the title.
+                        if message.text != title
+                    ],
+                )
+            )
+        candidates.extend(
+            (
+                ProjectSearchKind.context_file,
+                str(row.id),
+                row.path,
+                [SearchField("content", row.content)],
+            )
+            for row in await self.repository.list_context_files(project.id)
+        )
+        candidates.extend(
+            (ProjectSearchKind.folder, str(folder.id), folder.name, [])
+            for folder in await self.repository.list_folders(project.id)
+        )
+        candidates.extend(
+            (
+                ProjectSearchKind.trigger,
+                str(trigger.id),
+                trigger.name,
+                [SearchField("instructions", trigger.instructions)],
+            )
+            for trigger in await self.repository.list_triggers(project.id)
+        )
+        if project.system_prompt.strip():
+            candidates.append(
+                (
+                    ProjectSearchKind.instructions,
+                    str(project.id),
+                    "",
+                    [SearchField("instructions", project.system_prompt)],
+                )
+            )
+
+        found = [
+            (kind, resource_id, result)
+            for kind, resource_id, title, body in candidates
+            if (result := match(title, body, terms)) is not None
+        ]
+        found.sort(
+            key=lambda item: (item[2].title_match_count == 0, -item[2].match_count)
+        )
+        shown: dict[ProjectSearchKind, int] = {}
+        hits: builtins.list[ProjectSearchHit] = []
+        for kind, resource_id, result in found:
+            shown[kind] = shown.get(kind, 0) + 1
+            if shown[kind] > limit:
+                continue
+            hits.append(
+                ProjectSearchHit(
+                    kind=kind,
+                    id=resource_id,
+                    title=result.title,
+                    snippets=result.snippets,
+                    match_count=result.match_count,
+                )
+            )
+        return ProjectSearchResponse(query=query, hits=hits, total=len(found))
 
     @staticmethod
     def _ensure_file_size(content: str) -> None:

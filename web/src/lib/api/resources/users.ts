@@ -4,6 +4,7 @@
  */
 import type { Locale } from "@/i18n/config";
 import { api } from "@/lib/api/client";
+import { browserTimeZone } from "@/lib/usage/format";
 import type { Paginated } from "@/types/api";
 import type { CurrentUser, NewConversationAgent } from "@/types/auth";
 import type { ThreadTab } from "@/types/thread-tabs";
@@ -24,16 +25,29 @@ export interface UserListParams {
 	search?: string;
 	/** Only members assigned to this team. */
 	teamId?: string;
-	/** Role and team are the user's in the active workspace. */
+	/** Role and team are the user's in the active workspace; "this month"
+	 * is measured in the browser's time zone. */
 	sort?: UserSort;
 	direction?: "asc" | "desc";
 }
 
-export const USER_SORTS = ["name", "email", "role", "team"] as const;
+export const USER_SORTS = [
+	"name",
+	"email",
+	"role",
+	"team",
+	"last_prompt",
+	"usage",
+	"workspaces",
+	"can_create_workspace",
+	"can_delete_threads",
+] as const;
 export type UserSort = (typeof USER_SORTS)[number];
 
 export async function listUsers(params: UserListParams): Promise<Paginated<User>> {
-	const response = await api.get<Paginated<User>>("/users", { params });
+	const response = await api.get<Paginated<User>>("/users", {
+		params: { ...params, tz: browserTimeZone() },
+	});
 	return response.data;
 }
 
@@ -41,7 +55,7 @@ export async function listInstanceUsers(
 	params: UserListParams,
 ): Promise<Paginated<InstanceUser>> {
 	const response = await api.get<Paginated<InstanceUser>>("/users/instance", {
-		params,
+		params: { ...params, tz: browserTimeZone() },
 	});
 	return response.data;
 }

@@ -207,6 +207,7 @@
 			"completionName": "Bộ lọc luồng",
 			"sourceName": "Bộ lọc nguồn luồng",
 			"projectName": "Bộ lọc dự án của luồng",
+			"visibilityName": "Bộ lọc chế độ hiển thị dự án",
 			"completion": {
 				"mixed": {
 					"label": "Hỗn hợp",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Không có dự án",
 					"description": "Chỉ hiện các luồng không có dự án"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Tất cả dự án",
+					"description": "Hiển thị dự án mọi chế độ hiển thị"
+				},
+				"workspace": {
+					"label": "Không gian làm việc",
+					"description": "Chỉ hiển thị dự án không gian làm việc"
+				},
+				"teams": {
+					"label": "Nhóm",
+					"description": "Chỉ hiển thị dự án nhóm"
+				},
+				"personal": {
+					"label": "Cá nhân",
+					"description": "Chỉ hiển thị dự án cá nhân"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Đổi tên hoặc di chuyển",
 		"changeColor": "Đổi màu",
 		"folderColorError": "Không thể lưu màu thư mục.",
-		"moveTrigger": "Di chuyển trình kích hoạt"
+		"moveTrigger": "Di chuyển trình kích hoạt",
+		"noVisibilityMatch": "Không có dự án nào khớp chế độ hiển thị này."
 	},
 	"completion": {
 		"reopenAria": "Mở lại cuộc trò chuyện",

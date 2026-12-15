@@ -441,7 +441,7 @@
 			"searchTitle": "Nenhum recurso do projeto encontrado",
 			"folderTitle": "Esta pasta está vazia",
 			"projectTitle": "Ainda não há nada neste projeto",
-			"searchDescription": "Tente outro nome de pasta, conversa ou gatilho.",
+			"searchDescription": "Tente outras palavras. A pesquisa abrange conversas, arquivos de contexto, instruções, pastas e gatilhos.",
 			"description": "Inicie uma conversa ou crie uma pasta para organizar o trabalho do projeto."
 		},
 		"newConversation": "Nova conversa",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# resultado} other {# resultados}} para “{query}”",
 		"inPath": "Em {path}",
 		"searchPlaceholder": "Pesquisar neste projeto",
-		"searchLabel": "Pesquisar pastas, conversas e gatilhos",
+		"searchLabel": "Pesquisar em conversas, arquivos de contexto, pastas e gatilhos",
 		"deleteConversationsConfirm": {
 			"one": "Excluir esta conversa?",
 			"selected": "Excluir as conversas selecionadas?",
 			"description": "As mensagens e o histórico de execuções serão removidos permanentemente. Esta ação não pode ser desfeita."
 		},
-		"deleteFailed": "Falha ao excluir."
+		"deleteFailed": "Falha ao excluir.",
+		"search": {
+			"searching": "Pesquisando",
+			"failed": "A pesquisa falhou.",
+			"retry": "Tentar novamente",
+			"matches": "{count, plural, one {# ocorrência} other {# ocorrências}}",
+			"prompt": "Pedido",
+			"reply": "Resposta",
+			"contextFiles": "Arquivos de contexto",
+			"instructions": "Instruções",
+			"instructionsTitle": "Instruções do projeto",
+			"notShown": "{count, plural, one {# outro resultado não exibido} other {# outros resultados não exibidos}}"
+		}
 	}
 }

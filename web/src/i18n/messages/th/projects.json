@@ -441,7 +441,7 @@
 			"searchTitle": "ไม่พบทรัพยากรของโปรเจกต์",
 			"folderTitle": "โฟลเดอร์นี้ว่างเปล่า",
 			"projectTitle": "ยังไม่มีอะไรในโปรเจกต์นี้",
-			"searchDescription": "ลองใช้ชื่อโฟลเดอร์ บทสนทนา หรือทริกเกอร์อื่น",
+			"searchDescription": "ลองใช้คำอื่น การค้นหาครอบคลุมบทสนทนา ไฟล์บริบท คำสั่ง โฟลเดอร์ และทริกเกอร์",
 			"description": "เริ่มบทสนทนาหรือสร้างโฟลเดอร์เพื่อจัดระเบียบงานในโปรเจกต์"
 		},
 		"newConversation": "บทสนทนาใหม่",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, other {# ผลลัพธ์}}สำหรับ “{query}”",
 		"inPath": "ใน {path}",
 		"searchPlaceholder": "ค้นหาในโปรเจกต์นี้",
-		"searchLabel": "ค้นหาโฟลเดอร์ บทสนทนา และทริกเกอร์",
+		"searchLabel": "ค้นหาในบทสนทนา ไฟล์บริบท โฟลเดอร์ และทริกเกอร์",
 		"deleteConversationsConfirm": {
 			"one": "ลบบทสนทนานี้ไหม",
 			"selected": "ลบบทสนทนาที่เลือกไหม",
 			"description": "ข้อความและประวัติการรันจะถูกลบอย่างถาวร และไม่สามารถเลิกทำได้"
 		},
-		"deleteFailed": "ลบไม่สำเร็จ"
+		"deleteFailed": "ลบไม่สำเร็จ",
+		"search": {
+			"searching": "กำลังค้นหา",
+			"failed": "การค้นหาล้มเหลว",
+			"retry": "ลองอีกครั้ง",
+			"matches": "{count, plural, other {ตรงกัน # รายการ}}",
+			"prompt": "คำขอ",
+			"reply": "คำตอบ",
+			"contextFiles": "ไฟล์บริบท",
+			"instructions": "คำสั่ง",
+			"instructionsTitle": "คำสั่งของโปรเจกต์",
+			"notShown": "{count, plural, other {มีอีก # ผลลัพธ์ที่ไม่ได้แสดง}}"
+		}
 	}
 }

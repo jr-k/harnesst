@@ -178,7 +178,13 @@ export default function UsersPage() {
 			: teams;
 	}, [teams, teamSearch]);
 	const [sortParam, setSortParam] = useQueryParamState("sort");
-	const sort = parseSortParam(sortParam, usersApi.USER_SORTS);
+	const sort = parseSortParam(
+		sortParam,
+		usersApi.USER_SORTS.filter(
+			(key) =>
+				(key !== "last_prompt" || isAdmin) && (key !== "usage" || canSeeUsage),
+		),
+	);
 	const sortKey = sort?.key as usersApi.UserSort | undefined;
 	const sortDirection = sort?.direction;
 	const roleFilter: "all" | Role =
@@ -989,9 +995,10 @@ export default function UsersPage() {
 		...(isAdmin
 			? [
 					{
-						key: "last-prompt",
+						key: "last_prompt",
 						header: t("columns.lastPrompt"),
 						width: "100px",
+						sortable: true,
 						cell: renderPromptActivity,
 					},
 				]
@@ -1002,6 +1009,7 @@ export default function UsersPage() {
 						key: "usage",
 						header: t("columns.thisMonth"),
 						width: "90px",
+						sortable: true,
 						cell: (user: ListedUser) => (
 							<UsageBadge
 								dimension="user"
@@ -1019,6 +1027,7 @@ export default function UsersPage() {
 						key: "workspaces",
 						header: t("columns.workspaces"),
 						width: "80px",
+						sortable: true,
 						align: "center" as const,
 						cell: (user: ListedUser) => (
 							<button
@@ -1044,17 +1053,19 @@ export default function UsersPage() {
 			cell: renderRoleControl,
 		},
 		{
-			key: "can-create-workspace",
+			key: "can_create_workspace",
 			header: t("columns.createWorkspaces"),
 			width: "135px",
 			mobileWidth: "auto",
+			sortable: true,
 			cell: renderWorkspaceCreationControl,
 		},
 		{
-			key: "can-delete-threads",
+			key: "can_delete_threads",
 			header: t("columns.deleteConversations"),
 			width: "145px",
 			mobileWidth: "auto",
+			sortable: true,
 			cell: renderThreadDeletionControl,
 		},
 		...(!isOwner

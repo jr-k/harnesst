@@ -400,7 +400,7 @@ export default function SandboxDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-[560px]">
+			<DialogContent className="flex flex-col overflow-y-hidden! sm:max-w-[560px]">
 				<DialogHeader>
 					<DialogTitle>{isEdit ? t("editTitle") : t("addTitle")}</DialogTitle>
 					<DialogDescription>
@@ -411,7 +411,7 @@ export default function SandboxDialog({
 					onSubmit={(e) => {
 						void handleSubmit(e);
 					}}
-					className="flex flex-col gap-4"
+					className="flex min-h-0 flex-col gap-4"
 				>
 					{error && (
 						<div className="rounded-[10px] bg-[#FBEFED] px-3.5 py-2.5 text-[13px] font-medium text-[#B04A3A] dark:bg-[#B04A3A]/10">
@@ -419,7 +419,7 @@ export default function SandboxDialog({
 						</div>
 					)}
 
-					<div className="max-h-[60vh] overflow-y-auto pr-1 [scrollbar-width:thin]">
+					<div className="min-h-0 overflow-y-auto pr-1 [scrollbar-width:thin]">
 						<div className="flex flex-col gap-4">
 							<div className="flex flex-col gap-[7px]">
 								<span className="text-[13px] font-semibold text-ink dark:text-panel-button">

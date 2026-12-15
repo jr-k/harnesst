@@ -207,6 +207,7 @@
 			"completionName": "ตัวกรองเธรด",
 			"sourceName": "ตัวกรองแหล่งที่มาของเธรด",
 			"projectName": "ตัวกรองโปรเจกต์ของเธรด",
+			"visibilityName": "ตัวกรองการมองเห็นโปรเจกต์",
 			"completion": {
 				"mixed": {
 					"label": "ทั้งหมด",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "ไม่มีโปรเจกต์",
 					"description": "แสดงเฉพาะเธรดที่ไม่มีโปรเจกต์"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "โปรเจกต์ทั้งหมด",
+					"description": "แสดงโปรเจกต์ทุกการมองเห็น"
+				},
+				"workspace": {
+					"label": "เวิร์กสเปซ",
+					"description": "แสดงเฉพาะโปรเจกต์เวิร์กสเปซ"
+				},
+				"teams": {
+					"label": "ทีม",
+					"description": "แสดงเฉพาะโปรเจกต์ทีม"
+				},
+				"personal": {
+					"label": "ส่วนตัว",
+					"description": "แสดงเฉพาะโปรเจกต์ส่วนตัว"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "เปลี่ยนชื่อหรือย้าย",
 		"changeColor": "เปลี่ยนสี",
 		"folderColorError": "ไม่สามารถบันทึกสีโฟลเดอร์ได้",
-		"moveTrigger": "ย้ายทริกเกอร์"
+		"moveTrigger": "ย้ายทริกเกอร์",
+		"noVisibilityMatch": "ไม่มีโปรเจกต์ที่ตรงกับการมองเห็นนี้"
 	},
 	"completion": {
 		"reopenAria": "เปิดบทสนทนาอีกครั้ง",

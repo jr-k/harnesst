@@ -441,7 +441,7 @@
 			"searchTitle": "No se encontraron recursos del proyecto",
 			"folderTitle": "Esta carpeta está vacía",
 			"projectTitle": "Aún no hay nada en este proyecto",
-			"searchDescription": "Prueba con otro nombre de carpeta, conversación o disparador.",
+			"searchDescription": "Prueba con otras palabras. La búsqueda abarca conversaciones, archivos de contexto, instrucciones, carpetas y disparadores.",
 			"description": "Inicia una conversación o crea una carpeta para organizar el trabajo del proyecto."
 		},
 		"newConversation": "Nueva conversación",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# resultado} other {# resultados}} para «{query}»",
 		"inPath": "En {path}",
 		"searchPlaceholder": "Buscar en este proyecto",
-		"searchLabel": "Buscar carpetas, conversaciones y disparadores",
+		"searchLabel": "Buscar en conversaciones, archivos de contexto, carpetas y disparadores",
 		"deleteConversationsConfirm": {
 			"one": "¿Eliminar esta conversación?",
 			"selected": "¿Eliminar las conversaciones seleccionadas?",
 			"description": "Los mensajes y el historial de ejecuciones se eliminarán de forma permanente. Esta acción no se puede deshacer."
 		},
-		"deleteFailed": "No se pudo eliminar."
+		"deleteFailed": "No se pudo eliminar.",
+		"search": {
+			"searching": "Buscando",
+			"failed": "La búsqueda ha fallado.",
+			"retry": "Reintentar",
+			"matches": "{count, plural, one {# coincidencia} other {# coincidencias}}",
+			"prompt": "Petición",
+			"reply": "Respuesta",
+			"contextFiles": "Archivos de contexto",
+			"instructions": "Instrucciones",
+			"instructionsTitle": "Instrucciones del proyecto",
+			"notShown": "{count, plural, one {# resultado más no mostrado} other {# resultados más no mostrados}}"
+		}
 	}
 }

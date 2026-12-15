@@ -441,7 +441,7 @@
 			"searchTitle": "Proje kaynağı bulunamadı",
 			"folderTitle": "Bu klasör boş",
 			"projectTitle": "Bu projede henüz bir şey yok",
-			"searchDescription": "Başka bir klasör, sohbet veya tetikleyici adı deneyin.",
+			"searchDescription": "Başka kelimeler deneyin. Arama; sohbetleri, bağlam dosyalarını, talimatları, klasörleri ve tetikleyicileri kapsar.",
 			"description": "Proje çalışmasını düzenlemek için bir sohbet başlatın veya bir klasör oluşturun."
 		},
 		"newConversation": "Yeni sohbet",
@@ -472,12 +472,24 @@
 		"resultsFor": "“{query}” için {count, plural, one {# sonuç} other {# sonuç}}",
 		"inPath": "Konum: {path}",
 		"searchPlaceholder": "Bu projede ara",
-		"searchLabel": "Klasörlerde, sohbetlerde ve tetikleyicilerde ara",
+		"searchLabel": "Sohbetlerde, bağlam dosyalarında, klasörlerde ve tetikleyicilerde ara",
 		"deleteConversationsConfirm": {
 			"one": "Bu sohbet silinsin mi?",
 			"selected": "Seçili sohbetler silinsin mi?",
 			"description": "Mesajlar ve çalıştırma geçmişi kalıcı olarak kaldırılacak. Bu işlem geri alınamaz."
 		},
-		"deleteFailed": "Silme başarısız oldu."
+		"deleteFailed": "Silme başarısız oldu.",
+		"search": {
+			"searching": "Aranıyor",
+			"failed": "Arama başarısız oldu.",
+			"retry": "Tekrar dene",
+			"matches": "{count, plural, one {# eşleşme} other {# eşleşme}}",
+			"prompt": "İstek",
+			"reply": "Yanıt",
+			"contextFiles": "Bağlam dosyaları",
+			"instructions": "Talimatlar",
+			"instructionsTitle": "Proje talimatları",
+			"notShown": "{count, plural, one {# sonuç daha gösterilmiyor} other {# sonuç daha gösterilmiyor}}"
+		}
 	}
 }

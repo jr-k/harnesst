@@ -36,6 +36,42 @@ export interface ProjectFolderSearchResult {
 	path: string;
 }
 
+export type ProjectSearchKind =
+	| "conversation"
+	| "context_file"
+	| "folder"
+	| "trigger"
+	| "instructions";
+
+export interface ProjectSearchSegment {
+	text: string;
+	match: boolean;
+}
+
+export interface ProjectSearchSnippet {
+	source: "title" | "message" | "content" | "instructions";
+	role: "user" | "assistant" | null;
+	segments: ProjectSearchSegment[];
+	truncatedStart: boolean;
+	truncatedEnd: boolean;
+}
+
+export interface ProjectSearchHit {
+	kind: ProjectSearchKind;
+	/** The project id for its instructions. */
+	id: string;
+	/** Empty when the resource has no title of its own. */
+	title: ProjectSearchSegment[];
+	snippets: ProjectSearchSnippet[];
+	matchCount: number;
+}
+
+export interface ProjectSearchResult {
+	query: string;
+	hits: ProjectSearchHit[];
+	total: number;
+}
+
 export interface ProjectThread {
 	id: string;
 	agentId: string;

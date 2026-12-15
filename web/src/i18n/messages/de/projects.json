@@ -441,7 +441,7 @@
 			"searchTitle": "Keine Projektinhalte gefunden",
 			"folderTitle": "Dieser Ordner ist leer",
 			"projectTitle": "Noch nichts in diesem Projekt",
-			"searchDescription": "Versuche einen anderen Ordner-, Unterhaltungs- oder Triggernamen.",
+			"searchDescription": "Versuche andere Wörter. Die Suche umfasst Unterhaltungen, Kontextdateien, Anweisungen, Ordner und Trigger.",
 			"description": "Starte eine Unterhaltung oder erstelle einen Ordner, um die Projektarbeit zu organisieren."
 		},
 		"newConversation": "Neue Unterhaltung",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# Ergebnis} other {# Ergebnisse}} für „{query}“",
 		"inPath": "In {path}",
 		"searchPlaceholder": "Dieses Projekt durchsuchen",
-		"searchLabel": "Ordner, Unterhaltungen und Trigger durchsuchen",
+		"searchLabel": "Unterhaltungen, Kontextdateien, Ordner und Trigger durchsuchen",
 		"deleteConversationsConfirm": {
 			"one": "Diese Unterhaltung löschen?",
 			"selected": "Ausgewählte Unterhaltungen löschen?",
 			"description": "Nachrichten und Ausführungsverlauf werden dauerhaft entfernt. Dies kann nicht rückgängig gemacht werden."
 		},
-		"deleteFailed": "Löschen fehlgeschlagen."
+		"deleteFailed": "Löschen fehlgeschlagen.",
+		"search": {
+			"searching": "Suche läuft",
+			"failed": "Die Suche ist fehlgeschlagen.",
+			"retry": "Erneut versuchen",
+			"matches": "{count, plural, one {# Treffer} other {# Treffer}}",
+			"prompt": "Anfrage",
+			"reply": "Antwort",
+			"contextFiles": "Kontextdateien",
+			"instructions": "Anweisungen",
+			"instructionsTitle": "Projektanweisungen",
+			"notShown": "{count, plural, one {# weiteres Ergebnis nicht angezeigt} other {# weitere Ergebnisse nicht angezeigt}}"
+		}
 	}
 }

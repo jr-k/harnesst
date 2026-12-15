@@ -441,7 +441,7 @@
 			"searchTitle": "Projektin resursseja ei löytynyt",
 			"folderTitle": "Tämä kansio on tyhjä",
 			"projectTitle": "Tässä projektissa ei ole vielä mitään",
-			"searchDescription": "Kokeile toista kansion, keskustelun tai laukaisimen nimeä.",
+			"searchDescription": "Kokeile muita sanoja. Haku kattaa keskustelut, kontekstitiedostot, ohjeet, kansiot ja laukaisimet.",
 			"description": "Aloita keskustelu tai luo kansio järjestääksesi projektin työtä."
 		},
 		"newConversation": "Uusi keskustelu",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# tulos} other {# tulosta}} haulle ”{query}”",
 		"inPath": "Sijainnissa {path}",
 		"searchPlaceholder": "Hae tästä projektista",
-		"searchLabel": "Hae kansioita, keskusteluja ja laukaisimia",
+		"searchLabel": "Hae keskusteluista, kontekstitiedostoista, kansioista ja laukaisimista",
 		"deleteConversationsConfirm": {
 			"one": "Poistetaanko tämä keskustelu?",
 			"selected": "Poistetaanko valitut keskustelut?",
 			"description": "Viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota."
 		},
-		"deleteFailed": "Poisto epäonnistui."
+		"deleteFailed": "Poisto epäonnistui.",
+		"search": {
+			"searching": "Haetaan",
+			"failed": "Haku epäonnistui.",
+			"retry": "Yritä uudelleen",
+			"matches": "{count, plural, one {# osuma} other {# osumaa}}",
+			"prompt": "Pyyntö",
+			"reply": "Vastaus",
+			"contextFiles": "Kontekstitiedostot",
+			"instructions": "Ohjeet",
+			"instructionsTitle": "Projektin ohjeet",
+			"notShown": "{count, plural, one {# tulos lisää ei näytetä} other {# tulosta lisää ei näytetä}}"
+		}
 	}
 }

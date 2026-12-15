@@ -90,6 +90,8 @@ function matchesCompletionFilter(
 	return thread.completedAt === null;
 }
 
+export type ProjectVisibilityFilter = "all" | Project["visibility"];
+
 type FolderDialogState = {
 	project: ProjectTree;
 	folder: ProjectFolder | null;
@@ -162,10 +164,12 @@ function ProjectVisibilityIcon({
 export function ProjectsTree({
 	pathname,
 	completionFilter,
+	visibilityFilter,
 	closeMobile,
 }: {
 	pathname: string;
 	completionFilter: ThreadCompletionFilter;
+	visibilityFilter: ProjectVisibilityFilter;
 	closeMobile: () => void;
 }) {
 	const t = useTranslations("layout.projectsTree");
@@ -179,6 +183,10 @@ export function ProjectsTree({
 		() => projects.map((project) => project.id),
 		[projects],
 	);
+	const visibleProjects =
+		visibilityFilter === "all"
+			? projects
+			: projects.filter((project) => project.visibility === visibilityFilter);
 	const isLoading = useProjectsStore((state) => state.isLoading);
 	const deleteProject = useProjectsStore((state) => state.deleteProject);
 	const deleteFolder = useProjectsStore((state) => state.deleteFolder);
@@ -384,7 +392,12 @@ export function ProjectsTree({
 						{t("newProject")}
 					</button>
 				</li>
-				{projects.map((project) => {
+				{visibleProjects.length === 0 && (
+					<li className="px-2 py-6 text-center text-[12px] text-sidebar-muted-highlight group-data-[collapsible=icon]:hidden">
+						{t("noVisibilityMatch")}
+					</li>
+				)}
+				{visibleProjects.map((project) => {
 					const isOpen = expanded.has(project.id);
 					const isActive = activeProjectId === project.id;
 					const count =

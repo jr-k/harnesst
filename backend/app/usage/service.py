@@ -110,6 +110,11 @@ def _midnight(day: date, tz: ZoneInfo) -> datetime:
     return datetime.combine(day, time.min, tzinfo=tz)
 
 
+def month_start(tz: ZoneInfo) -> datetime:
+    """Start of the current month in `tz`, the "this month" of every summary."""
+    return _midnight(datetime.now(tz).date().replace(day=1), tz)
+
+
 def _bucket_start(day: date, granularity: Granularity) -> date:
     if granularity is Granularity.week:
         return day - timedelta(days=day.weekday())
@@ -419,10 +424,10 @@ class UsageService:
     @staticmethod
     def _summary_windows(tz: ZoneInfo) -> dict[str, datetime | None]:
         today = datetime.now(tz).date()
-        month_start = today.replace(day=1)
+        month = month_start(tz)
         return {
-            "month": _midnight(month_start, tz),
-            "since_previous_month": _midnight(_previous_month_start(month_start), tz),
+            "month": month,
+            "since_previous_month": _midnight(_previous_month_start(month.date()), tz),
             "year": _midnight(today.replace(month=1, day=1), tz),
             "all_time": None,
         }

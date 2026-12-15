@@ -434,13 +434,17 @@ class Toolset:
             await scope.load(server_ids)
         mcp_servers = scope.servers(server_ids)
         if builtins:
-            # A workspace row for the instance's own server, or one named like
-            # a built-in, would duplicate or shadow it.
+            # A row named like a built-in would shadow it. Only the desktop's
+            # built-ins include the Harnesst server: a connected computer's
+            # don't, so the workspace row for it must stay.
             builtin_names = {builtin.name for builtin in builtins}
             mcp_servers = [
                 server
                 for server in mcp_servers
-                if server.managed_by != HARNESST_MANAGED_BY
+                if not (
+                    desktop_settings.enabled
+                    and server.managed_by == HARNESST_MANAGED_BY
+                )
                 and server.name not in builtin_names
             ]
 

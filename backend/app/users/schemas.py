@@ -13,7 +13,19 @@ from app.users.models import (
 )
 
 
-UserSort = Literal["name", "email", "role", "team"]
+UserSort = Literal[
+    "name",
+    "email",
+    "role",
+    "team",
+    "last_prompt",
+    "usage",
+    "workspaces",
+    "can_create_workspace",
+    "can_delete_threads",
+]
+# Prompt activity and spend are only shown to admins.
+ADMIN_USER_SORTS: frozenset[UserSort] = frozenset({"last_prompt", "usage"})
 
 
 class UserCreate(SQLModel):

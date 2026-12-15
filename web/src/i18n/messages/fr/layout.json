@@ -207,6 +207,7 @@
 			"completionName": "Filtre des conversations",
 			"sourceName": "Filtre par origine",
 			"projectName": "Filtre par projet",
+			"visibilityName": "Filtre de visibilité des projets",
 			"completion": {
 				"mixed": {
 					"label": "Toutes",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Sans projet",
 					"description": "Seules les conversations sans projet sont affichées"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Tous les projets",
+					"description": "Projets de toutes les visibilités affichés"
+				},
+				"workspace": {
+					"label": "Espace de travail",
+					"description": "Seuls les projets d’espace de travail sont affichés"
+				},
+				"teams": {
+					"label": "Équipes",
+					"description": "Seuls les projets d’équipe sont affichés"
+				},
+				"personal": {
+					"label": "Personnel",
+					"description": "Seuls les projets personnels sont affichés"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Renommer ou déplacer",
 		"changeColor": "Changer la couleur",
 		"folderColorError": "La couleur du dossier n’a pas pu être enregistrée.",
-		"moveTrigger": "Déplacer le déclencheur"
+		"moveTrigger": "Déplacer le déclencheur",
+		"noVisibilityMatch": "Aucun projet ne correspond à cette visibilité."
 	},
 	"completion": {
 		"reopenAria": "Rouvrir la conversation",

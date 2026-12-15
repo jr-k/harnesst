@@ -207,6 +207,7 @@
 			"completionName": "Keskustelusuodatin",
 			"sourceName": "Keskustelun lähteen suodatin",
 			"projectName": "Keskustelun projektin suodatin",
+			"visibilityName": "Projektien näkyvyyssuodatin",
 			"completion": {
 				"mixed": {
 					"label": "Kaikki",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Ei projektia",
 					"description": "Näytetään vain keskustelut ilman projektia"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Kaikki projektit",
+					"description": "Näytetään projektit kaikilla näkyvyyksillä"
+				},
+				"workspace": {
+					"label": "Työtila",
+					"description": "Näytetään vain työtilan projektit"
+				},
+				"teams": {
+					"label": "Tiimit",
+					"description": "Näytetään vain tiimiprojektit"
+				},
+				"personal": {
+					"label": "Henkilökohtainen",
+					"description": "Näytetään vain henkilökohtaiset projektit"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Nimeä uudelleen tai siirrä",
 		"changeColor": "Muuta väriä",
 		"folderColorError": "Kansion väriä ei voitu tallentaa.",
-		"moveTrigger": "Siirrä laukaisin"
+		"moveTrigger": "Siirrä laukaisin",
+		"noVisibilityMatch": "Mikään projekti ei vastaa tätä näkyvyyttä."
 	},
 	"completion": {
 		"reopenAria": "Avaa keskustelu uudelleen",
