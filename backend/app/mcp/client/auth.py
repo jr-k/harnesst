@@ -110,6 +110,10 @@ AUTH_METHOD_POST = "client_secret_post"
 AUTH_METHOD_BASIC = "client_secret_basic"
 AUTH_METHOD_NONE = "none"
 OAUTH_USER_AGENT = "harnesst"
+# httpx's 5 s default is shorter than a slow token endpoint (Figma's has taken
+# 10 s), and an authorization code abandoned mid-exchange cannot be replayed.
+# Stays under the 30 s TTL of the refresh lock held around the request.
+OAUTH_TOKEN_TIMEOUT_SECONDS = 20.0
 
 
 _scope_quirks: ContextVar[tuple[MCPCompatibilityQuirk, ...] | None] = ContextVar(
@@ -623,7 +627,9 @@ class WebOAuthClientProvider(OAuthClientProvider):
         try:
             request = await self._refresh_token()
             request.headers.setdefault("User-Agent", OAUTH_USER_AGENT)
-            async with httpx2.AsyncClient() as client:
+            async with httpx2.AsyncClient(
+                timeout=OAUTH_TOKEN_TIMEOUT_SECONDS
+            ) as client:
                 response = await client.send(request)
             body_error = oauth_error_in_body(response) if response.is_success else None
             if response.is_success and body_error is None:
@@ -1023,7 +1029,9 @@ class WebOAuthClientProvider(OAuthClientProvider):
                     raise OAuthFlowError(
                         "This authorization flow was invalidated by a disconnect"
                     )
-            async with httpx2.AsyncClient() as client:
+            async with httpx2.AsyncClient(
+                timeout=OAUTH_TOKEN_TIMEOUT_SECONDS
+            ) as client:
                 response = await client.send(token_request)
                 await self._handle_token_response(response)
         finally:
