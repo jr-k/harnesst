@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.55](https://github.com/jr-k/harnesst/compare/v2026.12.54...v2026.12.55) (2026-12-15)
+
+
+### Bug Fixes
+
+* **mcp:** give OAuth token requests a 20 s timeout ([5d014f8](https://github.com/jr-k/harnesst/commit/5d014f8a3adbd82211f89f5548d0d3a61aacfb80))
+
 ## [2026.12.54](https://github.com/jr-k/harnesst/compare/v2026.12.53...v2026.12.54) (2026-12-14)
 
 

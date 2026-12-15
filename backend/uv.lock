@@ -393,7 +393,7 @@ wheels = [
 
 [[package]]
 name = "backend"
-version = "2026.12.54"
+version = "2026.12.55"
 source = { virtual = "." }
 dependencies = [
     { name = "aiohttp" },
