@@ -289,6 +289,12 @@
 			"reviewTitle": "Alcune risorse dell’agente non sono disponibili",
 			"viewTitle": "Visualizza le risorse dell’agente",
 			"connect": "Connetti"
+		},
+		"messageEdit": {
+			"title": "Modifica del messaggio",
+			"hint": "Salvando, questo testo viene inviato come ultimo messaggio e la conversazione riparte da qui.",
+			"cancel": "Annulla modifica",
+			"busy": "Attendi la fine della risposta in corso prima di salvare questa modifica."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Impossibile eliminare la conversazione.",
 			"retryInitial": "Impossibile riprovare il messaggio originale.",
 			"send": "Impossibile inviare il messaggio.",
-			"load": "Impossibile caricare questa conversazione."
+			"load": "Impossibile caricare questa conversazione.",
+			"rewind": "Impossibile riportare la conversazione a questo punto.",
+			"undoRewind": "Impossibile annullare il ritorno.",
+			"fork": "Impossibile diramare la conversazione."
 		},
 		"completion": {
 			"ownerOnly": "Solo il proprietario della conversazione può cambiarne il completamento",
@@ -348,6 +357,11 @@
 			"admin": "Stai visualizzando come amministratore: questa conversazione appartiene a un altro utente ed è di sola lettura.",
 			"project": "Questa conversazione è condivisa tramite il suo progetto ed è di sola lettura.",
 			"archived": "L’agente collegato a questa conversazione è stato archiviato. La conversazione è conservata in sola lettura, così puoi ancora rileggere i tuoi messaggi precedenti."
+		},
+		"rewind": {
+			"title": "Tornare a questo messaggio?",
+			"description": "Questo messaggio e tutto ciò che segue verranno rimossi dalla conversazione. Puoi annullare finché non invii un nuovo messaggio. I file modificati dall’agente non vengono ripristinati.",
+			"confirm": "Torna indietro"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Canale secondario",
 			"context": "contesto",
 			"messages": "{count, plural, one {# messaggio} other {# messaggi}}"
+		},
+		"turnActions": {
+			"edit": "Modifica da qui",
+			"editHint": "Salvando, questo testo viene inviato come ultimo messaggio e la conversazione riparte da qui.",
+			"fork": "Dirama da qui",
+			"forkHint": "Apre una nuova conversazione con la cronologia fino a questo punto. Questa resta invariata.",
+			"rewind": "Torna qui",
+			"rewindHint": "Rimuove questo messaggio e tutto ciò che segue, senza eseguire di nuovo il modello.",
+			"rewoundHere": "Tornato a questo punto",
+			"undoRewind": "Annulla il ritorno"
 		}
 	},
 	"elicitation": {

@@ -289,6 +289,12 @@
 			"reviewTitle": "Algunos recursos del agente no están disponibles",
 			"viewTitle": "Ver los recursos del agente",
 			"connect": "Conectar"
+		},
+		"messageEdit": {
+			"title": "Editando mensaje",
+			"hint": "Al guardar, se envía como tu último mensaje y se reinicia desde aquí.",
+			"cancel": "Cancelar edición",
+			"busy": "Espera a que termine la respuesta actual antes de guardar esta edición."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "No se pudo eliminar la conversación.",
 			"retryInitial": "No se pudo reintentar el mensaje original.",
 			"send": "No se pudo enviar el mensaje.",
-			"load": "No se pudo cargar esta conversación."
+			"load": "No se pudo cargar esta conversación.",
+			"rewind": "No se pudo retroceder la conversación.",
+			"undoRewind": "No se pudo deshacer el retroceso.",
+			"fork": "No se pudo bifurcar la conversación."
 		},
 		"completion": {
 			"ownerOnly": "Solo el propietario de la conversación puede cambiar si está completada",
@@ -348,6 +357,11 @@
 			"admin": "Estás viendo como administrador: esta conversación pertenece a otro usuario y es de solo lectura.",
 			"project": "Esta conversación se comparte a través de su proyecto y es de solo lectura.",
 			"archived": "El agente vinculado a esta conversación se ha archivado. La conversación se conserva en modo de solo lectura para que puedas revisar tus mensajes anteriores."
+		},
+		"rewind": {
+			"title": "¿Retroceder hasta este mensaje?",
+			"description": "Este mensaje y todo lo que sigue se eliminarán de la conversación. Puedes deshacerlo hasta que envíes un mensaje nuevo. Los archivos modificados por el agente no se restauran.",
+			"confirm": "Retroceder"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Canal secundario",
 			"context": "contexto",
 			"messages": "{count, plural, one {# mensaje} other {# mensajes}}"
+		},
+		"turnActions": {
+			"edit": "Editar desde aquí",
+			"editHint": "Al guardar, se envía como tu último mensaje y se reinicia desde aquí.",
+			"fork": "Bifurcar desde aquí",
+			"forkHint": "Abre una nueva conversación con el historial hasta este punto. Esta queda sin cambios.",
+			"rewind": "Retroceder hasta aquí",
+			"rewindHint": "Elimina este mensaje y todo lo que sigue, sin volver a ejecutar el modelo.",
+			"rewoundHere": "Retrocedido hasta aquí",
+			"undoRewind": "Deshacer retroceso"
 		}
 	},
 	"elicitation": {

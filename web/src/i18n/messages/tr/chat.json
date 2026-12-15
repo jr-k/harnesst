@@ -289,6 +289,12 @@
 			"reviewTitle": "Bazı ajan kaynakları kullanılamıyor",
 			"viewTitle": "Ajan kaynaklarını görüntüle",
 			"connect": "Bağlan"
+		},
+		"messageEdit": {
+			"title": "Mesaj düzenleniyor",
+			"hint": "Kaydettiğinizde bu, en son mesajınız olarak gönderilir ve sohbet buradan yeniden başlar.",
+			"cancel": "Düzenlemeyi iptal et",
+			"busy": "Bu düzenlemeyi kaydetmeden önce mevcut yanıtın bitmesini bekleyin."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Sohbet silinemedi.",
 			"retryInitial": "Asıl mesaj yeniden denenemedi.",
 			"send": "Mesaj gönderilemedi.",
-			"load": "Bu sohbet yüklenemedi."
+			"load": "Bu sohbet yüklenemedi.",
+			"rewind": "Sohbet geri sarılamadı.",
+			"undoRewind": "Geri sarma geri alınamadı.",
+			"fork": "Sohbet dallandırılamadı."
 		},
 		"completion": {
 			"ownerOnly": "Tamamlanma durumunu yalnızca sohbetin sahibi değiştirebilir",
@@ -348,6 +357,11 @@
 			"admin": "Yönetici olarak görüntülüyorsunuz; bu sohbet başka bir kullanıcıya ait ve salt okunur.",
 			"project": "Bu sohbet projesi aracılığıyla paylaşılıyor ve salt okunur.",
 			"archived": "Bu sohbete bağlı ajan arşivlendi. Geçmiş mesajlarınızı yine de inceleyebilmeniz için bu sohbet salt okunur olarak korunuyor."
+		},
+		"rewind": {
+			"title": "Bu mesaja geri sarılsın mı?",
+			"description": "Bu mesaj ve sonrasındaki her şey sohbetten kaldırılacak. Yeni bir mesaj gönderene kadar bunu geri alabilirsiniz. Ajanın değiştirdiği dosyalar geri yüklenmez.",
+			"confirm": "Geri sar"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Yan kanal",
 			"context": "bağlam",
 			"messages": "{count, plural, one {# mesaj} other {# mesaj}}"
+		},
+		"turnActions": {
+			"edit": "Buradan düzenle",
+			"editHint": "Kaydettiğinizde bu, en son mesajınız olarak gönderilir ve sohbet buradan yeniden başlar.",
+			"fork": "Buradan dallandır",
+			"forkHint": "Bu noktaya kadarki geçmişle yeni bir sohbet açar. Bu sohbet değişmeden kalır.",
+			"rewind": "Buraya geri sar",
+			"rewindHint": "Bu mesajı ve sonrasındaki her şeyi, modeli yeniden çalıştırmadan kaldırır.",
+			"rewoundHere": "Buraya geri sarıldı",
+			"undoRewind": "Geri sarmayı geri al"
 		}
 	},
 	"elicitation": {

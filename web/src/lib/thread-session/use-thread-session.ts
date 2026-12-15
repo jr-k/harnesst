@@ -44,7 +44,7 @@ import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import type { ModelCredentialSource } from "@/types/models";
 import type { Run } from "@/types/runs";
-import type { ThreadRead } from "@/types/threads";
+import type { Thread, ThreadRead } from "@/types/threads";
 
 import { promptMessageToInput } from "./build-content";
 import type { AttachmentReference } from "./build-content";
@@ -112,6 +112,13 @@ export const defaultTransport: ThreadSessionTransport = {
   updateThreadModel: threadsApi.updateThreadModel,
 };
 
+export type SendOptions = {
+  fileStorage?: boolean;
+  /** Send the message in place of this user message: it and everything
+   * after it leave the conversation, and the agent answers the new one. */
+  editMessageId?: string;
+};
+
 export type ThreadSessionOptions = {
   threadId: string;
   agentId: string;
@@ -170,11 +177,14 @@ export type ThreadSession = {
     ) => void;
   };
   actions: {
-    send: (
-      message: PromptInputMessage,
-      options?: { fileStorage?: boolean },
-    ) => Promise<void>;
+    send: (message: PromptInputMessage, options?: SendOptions) => Promise<void>;
     regenerate: () => void;
+    /** Take a user message and everything after it out of the conversation,
+     * without running the agent. */
+    rewindTo: (messageId: string) => Promise<void>;
+    undoRewind: () => Promise<void>;
+    /** A new conversation holding this one up to the answer of `messageId`. */
+    forkFrom: (messageId: string) => Promise<Thread>;
     stop: () => void;
     respond: (
       response: HitlResponse | ElicitationResponse,
@@ -256,6 +266,8 @@ export function useThreadSession({
   const [submittedUserFallback, setSubmittedUserFallback] = useState<{
     threadId: string;
     message: HumanMessage;
+    /** The user message an edit replaces, with everything after it. */
+    replaces?: string;
   } | null>(null);
   const currentThreadId = useRef(threadId);
   currentThreadId.current = threadId;
@@ -485,6 +497,15 @@ export function useThreadSession({
   const messages = useMemo(() => {
     if (submittedUserFallback?.threadId !== threadId) return streamedMessages;
     const fallback = submittedUserFallback.message;
+    const replaced =
+      submittedUserFallback.replaces == null
+        ? -1
+        : streamedMessages.findIndex(
+            (message) => message.id === submittedUserFallback.replaces,
+          );
+    // Until the run's first snapshot drops the edited turn, show the
+    // conversation as the edit leaves it.
+    if (replaced >= 0) return [...streamedMessages.slice(0, replaced), fallback];
     const index = streamedMessages.findIndex(
       (message) => message.id === fallback.id,
     );
@@ -571,10 +592,7 @@ export function useThreadSession({
   }, [stream.error, threadId]);
 
   const send = useCallback(
-    async (
-      message: PromptInputMessage,
-      options?: { fileStorage?: boolean },
-    ) => {
+    async (message: PromptInputMessage, options?: SendOptions) => {
       if (stoppingRef.current === threadId) {
         throw new DOMException(
           "Conversation changed before sending",
@@ -625,10 +643,22 @@ export function useThreadSession({
           resolve: settleRunStart,
         };
         pendingRunStarts.current.set(threadId, pendingStart);
+        const editMessageId = options?.editMessageId;
+        const editedIndex =
+          editMessageId == null
+            ? -1
+            : messages.findIndex((item) => item.id === editMessageId);
         setPendingSubmission({
           threadId,
           sequence,
-          baselineUserMessageCount: renderedUserMessageCount,
+          baselineUserMessageCount:
+            editedIndex >= 0
+              ? messages
+                  .slice(0, editedIndex)
+                  .filter(
+                    (item) => isHumanMessage(item) && item.name !== "host",
+                  ).length
+              : renderedUserMessageCount,
           accepted: false,
         });
         const additional_kwargs = {
@@ -671,6 +701,7 @@ export function useThreadSession({
         setSubmittedUserFallback({
           threadId,
           message: submittedMessage,
+          ...(editMessageId != null ? { replaces: editMessageId } : {}),
         });
         let submissionError: unknown;
         // `submit` settles only once the run has *ended*. The composer must
@@ -695,6 +726,16 @@ export function useThreadSession({
               ],
             },
             {
+              ...(editMessageId != null
+                ? {
+                    config: {
+                      configurable: {
+                        trigger: "edit-message",
+                        message_id: editMessageId,
+                      },
+                    },
+                  }
+                : {}),
               onError: (error) => {
                 submissionError = error;
               },
@@ -762,6 +803,7 @@ export function useThreadSession({
       }
     },
     [
+      messages,
       models,
       renderedUserMessageCount,
       state.meta.thread?.modelId,
@@ -956,6 +998,30 @@ export function useThreadSession({
       throw runsResult.reason;
     }
   }, [rehydrate, streamController, threadId, transport]);
+
+  const rewindTo = useCallback(
+    async (messageId: string) => {
+      userActed();
+      const thread = await threadsApi.rewindThread(threadId, messageId);
+      if (currentThreadId.current !== threadId) return;
+      dispatch({ type: "thread-updated", threadId, thread });
+      await rehydrate();
+    },
+    [rehydrate, threadId, userActed],
+  );
+
+  const undoRewind = useCallback(async () => {
+    userActed();
+    const thread = await threadsApi.undoThreadRewind(threadId);
+    if (currentThreadId.current !== threadId) return;
+    dispatch({ type: "thread-updated", threadId, thread });
+    await rehydrate();
+  }, [rehydrate, threadId, userActed]);
+
+  const forkFrom = useCallback(
+    (messageId: string) => threadsApi.forkThread(threadId, messageId),
+    [threadId],
+  );
 
   const retryInitial = useCallback(async () => {
     userActed();
@@ -1219,6 +1285,9 @@ export function useThreadSession({
     actions: {
       send,
       regenerate,
+      rewindTo,
+      undoRewind,
+      forkFrom,
       stop,
       respond,
       loadLatestMessages,

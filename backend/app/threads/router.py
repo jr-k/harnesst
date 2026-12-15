@@ -36,6 +36,7 @@ from app.threads.schemas import (
     ThreadResponse,
     ThreadSort,
     ThreadStartCreate,
+    ThreadTurnAction,
 )
 from app.threads.service import (
     ThreadService,
@@ -263,6 +264,56 @@ async def update_thread_resources(
     if thread.user_id != current_user.id:
         raise PermissionDeniedError("Not authorized to edit this thread")
     return await service.update_resources(thread_id, data)
+
+
+@router.post("/{thread_id}/rewind")
+async def rewind_thread(
+    thread_id: str,
+    data: ThreadTurnAction,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service_before_response),
+) -> ThreadResponse:
+    """Take a user message and everything after it out of the conversation."""
+    thread = await service.get(thread_id)
+    if thread.user_id != current_user.id:
+        raise PermissionDeniedError("Not authorized to edit this thread")
+    return await service.rewind(thread_id, data.message_id)
+
+
+@router.post("/{thread_id}/rewind/undo")
+async def undo_thread_rewind(
+    thread_id: str,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service_before_response),
+) -> ThreadResponse:
+    thread = await service.get(thread_id)
+    if thread.user_id != current_user.id:
+        raise PermissionDeniedError("Not authorized to edit this thread")
+    return await service.undo_rewind(thread_id)
+
+
+@router.post("/{thread_id}/fork")
+async def fork_thread(
+    thread_id: str,
+    data: ThreadTurnAction,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service_before_response),
+    agent_service: AgentService = Depends(get_agent_service),
+) -> ThreadResponse:
+    """A new conversation holding this one up to the given user message's
+    answer. The source conversation is left as it is."""
+    thread = await service.get(thread_id)
+    if thread.user_id != current_user.id:
+        raise PermissionDeniedError("Not authorized to fork this thread")
+    await agent_service.require_permission(
+        thread.agent_id,
+        at_least=EffectivePermission.member,
+        action="use this agent",
+        user_id=current_user.id,
+        user_role=current_user.role,
+        user_team_id=current_user.team_id,
+    )
+    return await service.fork(thread_id, data.message_id)
 
 
 @router.put("/{thread_id}/placement")

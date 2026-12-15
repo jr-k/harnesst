@@ -289,6 +289,12 @@
 			"reviewTitle": "Vissa agentresurser är inte tillgängliga",
 			"viewTitle": "Visa agentens resurser",
 			"connect": "Anslut"
+		},
+		"messageEdit": {
+			"title": "Redigerar meddelande",
+			"hint": "När du sparar skickas detta som ditt senaste meddelande och samtalet startar om härifrån.",
+			"cancel": "Avbryt redigering",
+			"busy": "Vänta tills det aktuella svaret är klart innan du sparar ändringen."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Konversationen kunde inte tas bort.",
 			"retryInitial": "Det ursprungliga meddelandet kunde inte skickas igen.",
 			"send": "Meddelandet kunde inte skickas.",
-			"load": "Konversationen kunde inte läsas in."
+			"load": "Konversationen kunde inte läsas in.",
+			"rewind": "Konversationen kunde inte spolas tillbaka.",
+			"undoRewind": "Tillbakaspolningen kunde inte ångras.",
+			"fork": "Konversationen kunde inte förgrenas."
 		},
 		"completion": {
 			"ownerOnly": "Endast konversationens ägare kan ändra slutförandet",
@@ -348,6 +357,11 @@
 			"admin": "Du visar som administratör. Konversationen tillhör en annan användare och är skrivskyddad.",
 			"project": "Konversationen delas via sitt projekt och är skrivskyddad.",
 			"archived": "Agenten som är kopplad till konversationen har arkiverats. Konversationen bevaras som skrivskyddad så att du fortfarande kan läsa dina tidigare meddelanden."
+		},
+		"rewind": {
+			"title": "Spola tillbaka till det här meddelandet?",
+			"description": "Det här meddelandet och allt efter det tas bort från konversationen. Du kan ångra tills du skickar ett nytt meddelande. Filer som agenten har ändrat återställs inte.",
+			"confirm": "Spola tillbaka"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Sidokanal",
 			"context": "kontext",
 			"messages": "{count, plural, one {# meddelande} other {# meddelanden}}"
+		},
+		"turnActions": {
+			"edit": "Redigera härifrån",
+			"editHint": "När du sparar skickas detta som ditt senaste meddelande och samtalet startar om härifrån.",
+			"fork": "Förgrena härifrån",
+			"forkHint": "Öppnar en ny konversation med historiken fram till den här punkten. Den här förblir oförändrad.",
+			"rewind": "Spola tillbaka hit",
+			"rewindHint": "Tar bort det här meddelandet och allt efter det, utan att köra modellen igen.",
+			"rewoundHere": "Tillbakaspolad hit",
+			"undoRewind": "Ångra tillbakaspolning"
 		}
 	},
 	"elicitation": {

@@ -289,6 +289,12 @@
 			"reviewTitle": "Einige Ressourcen des Agents sind nicht verfügbar",
 			"viewTitle": "Ressourcen des Agents anzeigen",
 			"connect": "Verbinden"
+		},
+		"messageEdit": {
+			"title": "Nachricht wird bearbeitet",
+			"hint": "Beim Speichern wird dies als neueste Nachricht gesendet und ab hier neu gestartet.",
+			"cancel": "Bearbeitung abbrechen",
+			"busy": "Bitte warten, bis die aktuelle Antwort fertig ist, bevor diese Änderung gespeichert wird."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Die Unterhaltung konnte nicht gelöscht werden.",
 			"retryInitial": "Die ursprüngliche Nachricht konnte nicht erneut gesendet werden.",
 			"send": "Die Nachricht konnte nicht gesendet werden.",
-			"load": "Diese Unterhaltung konnte nicht geladen werden."
+			"load": "Diese Unterhaltung konnte nicht geladen werden.",
+			"rewind": "Die Unterhaltung konnte nicht zurückgespult werden.",
+			"undoRewind": "Das Zurückspulen konnte nicht rückgängig gemacht werden.",
+			"fork": "Die Unterhaltung konnte nicht abgezweigt werden."
 		},
 		"completion": {
 			"ownerOnly": "Nur der Eigentümer der Unterhaltung kann den Abschluss ändern",
@@ -348,6 +357,11 @@
 			"admin": "Ansicht als Admin: Diese Unterhaltung gehört einem anderen Benutzer und ist schreibgeschützt.",
 			"project": "Diese Unterhaltung wird über ihr Projekt geteilt und ist schreibgeschützt.",
 			"archived": "Der mit dieser Unterhaltung verknüpfte Agent wurde archiviert. Die Unterhaltung bleibt schreibgeschützt erhalten, damit du deine früheren Nachrichten weiterhin ansehen kannst."
+		},
+		"rewind": {
+			"title": "Zu dieser Nachricht zurückspulen?",
+			"description": "Diese Nachricht und alles danach werden aus der Unterhaltung entfernt. Das lässt sich rückgängig machen, bis eine neue Nachricht gesendet wird. Vom Agenten geänderte Dateien werden nicht wiederhergestellt.",
+			"confirm": "Zurückspulen"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Nebenkanal",
 			"context": "Kontext",
 			"messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}"
+		},
+		"turnActions": {
+			"edit": "Ab hier bearbeiten",
+			"editHint": "Beim Speichern wird dies als neueste Nachricht gesendet und ab hier neu gestartet.",
+			"fork": "Ab hier abzweigen",
+			"forkHint": "Öffnet eine neue Unterhaltung mit dem Verlauf bis zu diesem Punkt. Diese bleibt unverändert.",
+			"rewind": "Hierher zurückspulen",
+			"rewindHint": "Entfernt diese Nachricht und alles danach, ohne das Modell erneut auszuführen.",
+			"rewoundHere": "Hierher zurückgespult",
+			"undoRewind": "Zurückspulen rückgängig machen"
 		}
 	},
 	"elicitation": {

@@ -470,6 +470,18 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
         await self.db.execute(stmt)
 
+    async def set_rewind_restore(
+        self, thread_id: str, checkpoint_id: str | None
+    ) -> None:
+        stmt = (
+            update(ThreadDB)
+            .where(ThreadDB.id == thread_id)
+            .values(rewind_restore_checkpoint_id=checkpoint_id)
+        )
+        if self.workspace_id is not None:
+            stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
+        await self.db.execute(stmt)
+
     async def clear_sandbox(self, source_id: UUID) -> None:
         """Forget the sandbox of every thread stamped by this sandbox row.
 

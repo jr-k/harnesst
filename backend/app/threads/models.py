@@ -251,6 +251,12 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         default=None,
         sa_column=Column(DateTime(timezone=True), nullable=True),
     )
+    # The conversation's checkpoint before its last rewind, which "Undo
+    # rewind" makes the head again. Cleared by the next run: undoing then
+    # would drop that run's turn.
+    rewind_restore_checkpoint_id: str | None = Field(
+        default=None, sa_column=Column(String, nullable=True)
+    )
 
 
 class ThreadReadStateDB(TimestampMixin, SQLModel, table=True):

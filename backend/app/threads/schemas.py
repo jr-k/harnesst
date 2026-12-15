@@ -168,6 +168,14 @@ class ThreadResponse(ThreadBase):
     disabled_skill_ids: list[UUID] = Field(default_factory=list)
     disabled_sandbox_ids: list[UUID] = Field(default_factory=list)
     disabled_subagent_ids: list[UUID] = Field(default_factory=list)
+    # A rewind can still be undone.
+    can_undo_rewind: bool = False
+
+
+class ThreadTurnAction(BaseModel):
+    """The user message a rewind or fork starts from."""
+
+    message_id: str = PydanticField(min_length=1, max_length=255)
 
 
 class AgentThreadResponse(ThreadResponse):

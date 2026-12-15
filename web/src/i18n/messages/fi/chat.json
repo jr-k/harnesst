@@ -289,6 +289,12 @@
 			"reviewTitle": "Jotkin agentin resurssit eivät ole käytettävissä",
 			"viewTitle": "Näytä agentin resurssit",
 			"connect": "Yhdistä"
+		},
+		"messageEdit": {
+			"title": "Muokataan viestiä",
+			"hint": "Tallennus lähettää tämän viimeisimpänä viestinä ja aloittaa uudelleen tästä kohdasta.",
+			"cancel": "Peruuta muokkaus",
+			"busy": "Odota, että nykyinen vastaus valmistuu, ennen kuin tallennat muokkauksen."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Keskustelua ei voitu poistaa.",
 			"retryInitial": "Alkuperäistä viestiä ei voitu yrittää uudelleen.",
 			"send": "Viestiä ei voitu lähettää.",
-			"load": "Tätä keskustelua ei voitu ladata."
+			"load": "Tätä keskustelua ei voitu ladata.",
+			"rewind": "Keskustelua ei voitu palauttaa tähän kohtaan.",
+			"undoRewind": "Palautusta ei voitu kumota.",
+			"fork": "Keskustelua ei voitu haaroittaa."
 		},
 		"completion": {
 			"ownerOnly": "Vain keskustelun omistaja voi muuttaa valmiustilaa",
@@ -348,6 +357,11 @@
 			"admin": "Tarkastelet järjestelmänvalvojana; tämä keskustelu kuuluu toiselle käyttäjälle ja on vain luku -tilassa.",
 			"project": "Tämä keskustelu on jaettu projektinsa kautta ja on vain luku -tilassa.",
 			"archived": "Tähän keskusteluun liitetty agentti on arkistoitu. Keskustelu säilytetään vain luku -tilassa, jotta voit edelleen tarkastella aiempia viestejäsi."
+		},
+		"rewind": {
+			"title": "Palataanko tähän viestiin?",
+			"description": "Tämä viesti ja kaikki sen jälkeinen poistetaan keskustelusta. Voit kumota tämän, kunnes lähetät uuden viestin. Agentin muuttamia tiedostoja ei palauteta.",
+			"confirm": "Palaa"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Sivukanava",
 			"context": "konteksti",
 			"messages": "{count, plural, one {# viesti} other {# viestiä}}"
+		},
+		"turnActions": {
+			"edit": "Muokkaa tästä eteenpäin",
+			"editHint": "Tallennus lähettää tämän viimeisimpänä viestinä ja aloittaa uudelleen tästä kohdasta.",
+			"fork": "Haaroita tästä",
+			"forkHint": "Avaa uuden keskustelun, jossa on historia tähän kohtaan asti. Tämä keskustelu pysyy ennallaan.",
+			"rewind": "Palaa tähän",
+			"rewindHint": "Poistaa tämän viestin ja kaiken sen jälkeisen ajamatta mallia uudelleen.",
+			"rewoundHere": "Palattu tähän",
+			"undoRewind": "Kumoa palautus"
 		}
 	},
 	"elicitation": {

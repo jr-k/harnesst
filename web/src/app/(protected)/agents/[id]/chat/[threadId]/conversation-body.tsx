@@ -24,10 +24,13 @@ import {
   CopyIcon,
   DownloadIcon,
   ExternalLinkIcon,
+  GitForkIcon,
   MessagesSquareIcon,
   PaperclipIcon,
+  PencilIcon,
   RefreshCcwIcon,
   ScrollTextIcon,
+  Undo2Icon,
 } from "lucide-react";
 import { FileIcon } from "@/components/artifacts/file-type-icon";
 import { SlackLogo } from "@/components/slack-logo";
@@ -72,10 +75,17 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useAgentsStore } from "@/stores/agents-store";
 import * as agentsApi from "@/lib/api/resources/agents";
 import { copyMarkdown } from "@/lib/rich-clipboard";
+import { cn } from "@/lib/utils";
 import { describeRunError } from "@/lib/run-errors";
 import type { HitlDecision, HitlResponse } from "@/hooks/use-hitl-approvals";
 import type { AgentResourceSandbox } from "@/types/agents";
@@ -124,6 +134,13 @@ import { threadMapAnchor } from "@/components/ai-elements/thread-map";
 import { type DescribeTool, ToolStep, useDescribeTool } from "./tool-step";
 import { ElicitationForm } from "./elicitation-form";
 
+export type TurnActions = {
+  /** Puts the message in the composer; sending it restarts from there. */
+  onEdit: (messageId: string, text: string) => void;
+  onFork: (messageId: string) => void;
+  onRewind: (messageId: string) => void;
+};
+
 export type ConversationBodyProps = {
   agentId: string;
   /** The thread's project: mentions of its context files become links. */
@@ -165,6 +182,14 @@ export type ConversationBodyProps = {
   modelUnavailable: boolean;
   readOnly: boolean;
   onRegenerate: () => void;
+  /** Edit / fork / rewind on user turns; absent for a read-only thread. */
+  turnActions: TurnActions | null;
+  /** The user message the composer is currently editing. */
+  editingMessageId: string | null;
+  /** The last rewind can still be undone: marked where the conversation ends. */
+  canUndoRewind: boolean;
+  undoingRewind: boolean;
+  onUndoRewind: () => void;
   /** A claimed queued prompt waiting for its server-authored message event. */
   optimisticPrompt: QueuedPrompt | null;
   /** The title retained by a legacy thread whose first run never persisted. */
@@ -217,6 +242,11 @@ export const ConversationBody = memo(function ConversationBody({
   modelUnavailable,
   readOnly,
   onRegenerate,
+  turnActions,
+  editingMessageId,
+  canUndoRewind,
+  undoingRewind,
+  onUndoRewind,
   optimisticPrompt,
   emptyPrompt,
   canRetryInitial,
@@ -344,6 +374,8 @@ export const ConversationBody = memo(function ConversationBody({
           (message) => isHumanMessage(message) && !isHostNotice(message),
         )
       : -1;
+  // Rewriting history under a live run (or a pending approval) would race it.
+  const turnActionsDisabled = isLoading || isStarting || isInterrupted;
 
   return (
     <ContextFileLinksProvider projectId={projectId}>
@@ -364,6 +396,9 @@ export const ConversationBody = memo(function ConversationBody({
               durationMs={runMetadata?.durationMs}
               promptedAt={runMetadata?.promptedAt}
               error={errorsByUserTurn[userTurnKey(message, index)]}
+              actions={readOnly ? null : turnActions}
+              actionsDisabled={turnActionsDisabled}
+              editing={message.id != null && message.id === editingMessageId}
             />
           );
         }
@@ -448,6 +483,10 @@ export const ConversationBody = memo(function ConversationBody({
           </Fragment>
         );
       })}
+
+      {canUndoRewind && !readOnly && !isLoading && !isStarting && (
+        <RewoundMarker undoing={undoingRewind} onUndo={onUndoRewind} />
+      )}
 
       {hydrationError != null && (
         <div className="mx-auto flex w-full max-w-xl flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/10 p-4">
@@ -844,6 +883,9 @@ const UserTurn = ({
   durationMs,
   promptedAt,
   error,
+  actions,
+  actionsDisabled,
+  editing,
 }: {
   message: BaseMessage;
   anchorId: string;
@@ -852,6 +894,9 @@ const UserTurn = ({
   durationMs?: number;
   promptedAt?: string;
   error?: string;
+  actions: TurnActions | null;
+  actionsDisabled: boolean;
+  editing: boolean;
 }) => {
   const t = useTranslations("chat.conversation");
   const tc = useTranslations("common");
@@ -884,8 +929,9 @@ const UserTurn = ({
     ),
     ...files,
   ];
+  const messageId = message.id != null ? String(message.id) : null;
   return (
-    <div id={anchorId} className="flex flex-col gap-2">
+    <div id={anchorId} className="group/turn flex flex-col gap-2">
       {attachments.length > 0 && (
         <div className="flex items-center justify-end gap-2">
           {sending && !text && (
@@ -989,18 +1035,27 @@ const UserTurn = ({
               />
             )}
             <MessageContent
-              className={
-                sending
-                  ? "group-[.is-user]:ml-0 group-[.is-user]:max-w-full"
-                  : undefined
-              }
+              className={cn(
+                sending && "group-[.is-user]:ml-0 group-[.is-user]:max-w-full",
+                editing && "group-[.is-user]:ring-2 group-[.is-user]:ring-brand/40",
+              )}
             >
               <MessageResponse>{text}</MessageResponse>
             </MessageContent>
           </div>
         </Message>
       )}
-      <TurnMetadata promptedAt={promptedAt} durationMs={durationMs} />
+      <div className="flex items-center justify-end gap-2">
+        {actions && messageId != null && !sending && (
+          <UserTurnActions
+            messageId={messageId}
+            text={text}
+            actions={actions}
+            disabled={actionsDisabled}
+          />
+        )}
+        <TurnMetadata promptedAt={promptedAt} durationMs={durationMs} />
+      </div>
       {todos && todos.length > 0 && (
         <TodoList
           todos={todos}
@@ -1008,6 +1063,125 @@ const UserTurn = ({
         />
       )}
       {error != null && <RunError error={error} />}
+    </div>
+  );
+};
+
+const UserTurnActions = ({
+  messageId,
+  text,
+  actions,
+  disabled,
+}: {
+  messageId: string;
+  text: string;
+  actions: TurnActions;
+  disabled: boolean;
+}) => {
+  const t = useTranslations("chat.conversation.turnActions");
+  const tc = useTranslations("common");
+  return (
+    <div className="flex items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover/turn:opacity-100 [@media(hover:none)]:opacity-100">
+      <TurnAction
+        label={t("fork")}
+        hint={t("forkHint")}
+        disabled={disabled}
+        onClick={() => {
+          actions.onFork(messageId);
+        }}
+      >
+        <GitForkIcon className="size-3" />
+      </TurnAction>
+      <TurnAction
+        label={t("rewind")}
+        hint={t("rewindHint")}
+        disabled={disabled}
+        onClick={() => {
+          actions.onRewind(messageId);
+        }}
+      >
+        <Undo2Icon className="size-3" />
+      </TurnAction>
+      <TurnAction
+        label={t("edit")}
+        hint={t("editHint")}
+        disabled={disabled}
+        onClick={() => {
+          actions.onEdit(messageId, text);
+        }}
+      >
+        <PencilIcon className="size-3" />
+      </TurnAction>
+      <TurnAction
+        label={tc("copy")}
+        onClick={() => {
+          void copyMarkdown(text);
+        }}
+      >
+        <CopyIcon className="size-3" />
+      </TurnAction>
+    </div>
+  );
+};
+
+const TurnAction = ({
+  label,
+  hint,
+  disabled = false,
+  onClick,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) => (
+  <Tooltip>
+    <TooltipTrigger asChild>
+      {/* A disabled button swallows pointer events; the wrapper keeps the tooltip. */}
+      <span className="inline-flex">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="cursor-pointer text-meta hover:text-foreground dark:text-panel-dim"
+          disabled={disabled}
+          onClick={onClick}
+          aria-label={label}
+        >
+          {children}
+        </Button>
+      </span>
+    </TooltipTrigger>
+    <TooltipContent side="bottom" className="max-w-64 text-left">
+      <p>{label}</p>
+      {hint && <p className="font-normal opacity-75">{hint}</p>}
+    </TooltipContent>
+  </Tooltip>
+);
+
+const RewoundMarker = ({
+  undoing,
+  onUndo,
+}: {
+  undoing: boolean;
+  onUndo: () => void;
+}) => {
+  const t = useTranslations("chat.conversation.turnActions");
+  return (
+    <div className="flex items-center gap-3 text-[12px] text-meta dark:text-panel-dim">
+      <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      <span>{t("rewoundHere")}</span>
+      <button
+        type="button"
+        className="cursor-pointer font-medium text-foreground underline-offset-2 hover:underline disabled:cursor-default disabled:opacity-50"
+        disabled={undoing}
+        onClick={onUndo}
+      >
+        {t("undoRewind")}
+      </button>
+      <span aria-hidden="true" className="h-px flex-1 bg-border" />
     </div>
   );
 };

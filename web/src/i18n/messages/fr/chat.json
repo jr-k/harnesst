@@ -289,6 +289,12 @@
 			"reviewTitle": "Certaines ressources de l’agent sont indisponibles",
 			"viewTitle": "Voir les ressources de l’agent",
 			"connect": "Connecter"
+		},
+		"messageEdit": {
+			"title": "Modification du message",
+			"hint": "L’enregistrement envoie ce texte comme dernier message et reprend la conversation à partir d’ici.",
+			"cancel": "Annuler la modification",
+			"busy": "Attendez la fin de la réponse en cours avant d’enregistrer cette modification."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Impossible de supprimer la conversation.",
 			"retryInitial": "Impossible de relancer le message d’origine.",
 			"send": "Impossible d’envoyer le message.",
-			"load": "Impossible de charger cette conversation."
+			"load": "Impossible de charger cette conversation.",
+			"rewind": "Impossible de revenir à ce point de la conversation.",
+			"undoRewind": "Impossible d’annuler le retour.",
+			"fork": "Impossible de dupliquer la conversation."
 		},
 		"completion": {
 			"ownerOnly": "Seul le propriétaire de la conversation peut modifier son état",
@@ -348,6 +357,11 @@
 			"admin": "Vous consultez en tant qu’admin : cette conversation appartient à un autre utilisateur et est en lecture seule.",
 			"project": "Cette conversation est partagée via son projet et est en lecture seule.",
 			"archived": "L’agent lié à cette conversation a été archivé. Cette conversation est conservée en lecture seule pour que vous puissiez relire vos anciens messages."
+		},
+		"rewind": {
+			"title": "Revenir à ce message ?",
+			"description": "Ce message et tout ce qui suit seront retirés de la conversation. Vous pouvez annuler tant que vous n’envoyez pas de nouveau message. Les fichiers modifiés par l’agent ne sont pas restaurés.",
+			"confirm": "Revenir"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Canal annexe",
 			"context": "contexte",
 			"messages": "{count, plural, one {# message} other {# messages}}"
+		},
+		"turnActions": {
+			"edit": "Modifier à partir d’ici",
+			"editHint": "L’enregistrement envoie ce texte comme dernier message et reprend la conversation à partir d’ici.",
+			"fork": "Dupliquer à partir d’ici",
+			"forkHint": "Ouvre une nouvelle conversation avec l’historique jusqu’à ce point. Celle-ci reste inchangée.",
+			"rewind": "Revenir ici",
+			"rewindHint": "Retire ce message et tout ce qui suit, sans relancer le modèle.",
+			"rewoundHere": "Retour à ce point",
+			"undoRewind": "Annuler le retour"
 		}
 	},
 	"elicitation": {

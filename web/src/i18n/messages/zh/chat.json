@@ -289,6 +289,12 @@
 			"reviewTitle": "部分智能体资源不可用",
 			"viewTitle": "查看智能体资源",
 			"connect": "连接"
+		},
+		"messageEdit": {
+			"title": "正在编辑消息",
+			"hint": "保存后，这将作为你的最新消息发送，并从此处重新开始。",
+			"cancel": "取消编辑",
+			"busy": "请等待当前回答完成后再保存此编辑。"
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "无法删除对话。",
 			"retryInitial": "无法重试原始消息。",
 			"send": "无法发送消息。",
-			"load": "无法加载此对话。"
+			"load": "无法加载此对话。",
+			"rewind": "无法回退对话。",
+			"undoRewind": "无法撤销回退。",
+			"fork": "无法分叉对话。"
 		},
 		"completion": {
 			"ownerOnly": "只有对话所有者可以更改完成状态",
@@ -348,6 +357,11 @@
 			"admin": "你正以管理员身份查看，此对话属于其他用户，为只读。",
 			"project": "此对话通过其所属项目共享，为只读。",
 			"archived": "与此对话关联的智能体已被归档。此对话以只读方式保留，你仍可查看过去的消息。"
+		},
+		"rewind": {
+			"title": "回退到此消息？",
+			"description": "此消息及之后的所有内容将从对话中移除。在发送新消息之前，你可以撤销此操作。智能体更改的文件不会被恢复。",
+			"confirm": "回退"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "外部渠道",
 			"context": "上下文",
 			"messages": "{count, plural, other {# 条消息}}"
+		},
+		"turnActions": {
+			"edit": "从此处编辑",
+			"editHint": "保存后，这将作为你的最新消息发送，并从此处重新开始。",
+			"fork": "从此处分叉",
+			"forkHint": "以截至此处的历史记录打开一个新对话。当前对话保持不变。",
+			"rewind": "回退到此处",
+			"rewindHint": "移除此消息及之后的所有内容，不会重新运行模型。",
+			"rewoundHere": "已回退到此处",
+			"undoRewind": "撤销回退"
 		}
 	},
 	"elicitation": {

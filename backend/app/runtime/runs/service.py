@@ -198,6 +198,9 @@ class RunService:
         thread = await self._ensure_runnable_thread(db, thread_id)
         if thread.user_id != UUID(user_id):
             raise NotFoundError("Thread not found")
+        if thread.rewind_restore_checkpoint_id is not None:
+            # Undoing a rewind after this run would drop the run's turn.
+            thread.rewind_restore_checkpoint_id = None
         if command is not None and not _command_prepared:
             command = await self._canonical_command(
                 checkpoint_thread_id(thread.workspace_id, thread_id), command
