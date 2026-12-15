@@ -118,15 +118,19 @@ function jumpToPrompt(anchorId: string) {
 }
 
 const DRAG_THRESHOLD_PX = 6;
+/** A miniature of the map, not one tick per prompt. */
+const KNOB_TICKS = 5;
 
 type PromptScrubberProps = {
 	prompts: PromptMarker[];
 	activeAnchorId: string | null;
 };
 
-/** Touch counterpart of the marker list: a discreet edge knob that opens the
- *  whole map, fitted to the available height so a finger can scrub through
- *  every prompt without scrolling the map itself. */
+/** Counterpart of the marker list when the conversation column is too narrow
+ *  for it to sit beside the messages (mobile, or a split with the artifact
+ *  panel): a discreet edge knob that opens the whole map, fitted to the
+ *  available height so a finger can scrub through every prompt without
+ *  scrolling the map itself. */
 function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 	const t = useTranslations("aiElements.threadMap");
 	const [open, setOpen] = useState(false);
@@ -157,6 +161,10 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 		prompts.findIndex((prompt) => prompt.anchorId === activeAnchorId),
 	);
 	const highlightedIndex = scrubIndex ?? activeIndex;
+	const activeTick =
+		prompts.length > 1
+			? Math.round((activeIndex / (prompts.length - 1)) * (KNOB_TICKS - 1))
+			: 0;
 	const scrubbed = scrubIndex === null ? null : prompts[scrubIndex];
 
 	const close = () => {
@@ -186,7 +194,7 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 	return (
 		<div
 			ref={rootRef}
-			className="pointer-events-none absolute inset-y-0 right-0 z-20 select-none lg:hidden"
+			className="pointer-events-none absolute inset-y-0 right-0 z-20 select-none @min-[66rem]/thread:hidden"
 			onPointerDown={(event) => {
 				// Keeps a mouse drag from selecting the conversation's text.
 				if (event.pointerType === "mouse") event.preventDefault();
@@ -241,14 +249,23 @@ function PromptScrubber({ prompts, activeAnchorId }: PromptScrubberProps) {
 					if (event.detail === 0) setOpen((value) => !value);
 				}}
 				className={cn(
-					"absolute right-0 top-1/2 flex h-20 w-7 -translate-y-1/2 touch-none items-center justify-end pr-1 outline-none transition-opacity duration-150",
+					"group absolute right-0 top-1/2 flex h-20 w-8 -translate-y-1/2 touch-none items-center justify-end pr-2 outline-none transition-opacity duration-150",
 					open ? "pointer-events-none opacity-0" : "pointer-events-auto",
 				)}
 			>
-				<span
-					aria-hidden="true"
-					className="block h-10 w-1 rounded-full bg-meta/35"
-				/>
+				<span aria-hidden="true" className="flex flex-col items-end gap-1.5">
+					{Array.from({ length: KNOB_TICKS }, (_, tick) => (
+						<span
+							key={tick}
+							className={cn(
+								"block rounded-full transition-[width,background-color] duration-75",
+								tick === activeTick
+									? "h-0.5 w-3.5 bg-primary"
+									: "h-px w-2 bg-meta/55 group-hover:w-2.5 group-hover:bg-meta group-focus-visible:bg-meta",
+							)}
+						/>
+					))}
+				</span>
 			</button>
 			<nav
 				aria-label={t("mapLabel")}
@@ -581,7 +598,7 @@ export const ThreadMap = memo(function ThreadMap({
 			<PromptScrubber prompts={prompts} activeAnchorId={activeAnchorId} />
 			<nav
 				aria-label={t("mapLabel")}
-				className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 lg:block xl:right-5"
+				className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 @min-[66rem]/thread:block @min-[70rem]/thread:right-5"
 			>
 				<div
 					ref={markerListRef}

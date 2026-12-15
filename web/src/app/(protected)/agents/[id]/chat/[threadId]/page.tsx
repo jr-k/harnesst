@@ -1127,7 +1127,7 @@ const ChatPage = () => {
         />
       )}
       <div className="h-full flex flex-col w-full overflow-hidden">
-        <div className="h-full relative flex flex-1 flex-col min-h-0 w-full">
+        <div className="@container/thread h-full relative flex flex-1 flex-col min-h-0 w-full">
           <Conversation>
             <ConversationScrollMemory
               storageKey={threadId}

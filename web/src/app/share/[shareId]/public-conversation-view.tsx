@@ -1007,7 +1007,7 @@ export function PublicConversationView({ shareId }: { shareId: string }) {
 					</span>
 				</div>
 			</header>
-			<div className="relative flex min-h-0 flex-1">
+			<div className="@container/thread relative flex min-h-0 flex-1">
 				<Conversation
 					initial={false}
 					showScrollbar

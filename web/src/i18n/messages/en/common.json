@@ -10,6 +10,7 @@
 	"confirm": "Confirm",
 	"continue": "Continue",
 	"copied": "Copied",
+	"copyFailed": "Could not copy",
 	"copy": "Copy",
 	"create": "Create",
 	"creating": "Creating…",
