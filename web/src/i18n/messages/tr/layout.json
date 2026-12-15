@@ -207,6 +207,7 @@
 			"completionName": "Sohbet filtresi",
 			"sourceName": "Sohbet kaynağı filtresi",
 			"projectName": "Sohbet projesi filtresi",
+			"visibilityName": "Proje görünürlük filtresi",
 			"completion": {
 				"mixed": {
 					"label": "Karışık",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Proje yok",
 					"description": "Yalnızca projesi olmayan sohbetler gösteriliyor"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Tüm projeler",
+					"description": "Her görünürlükteki projeler gösteriliyor"
+				},
+				"workspace": {
+					"label": "Çalışma alanı",
+					"description": "Yalnızca çalışma alanı projeleri gösteriliyor"
+				},
+				"teams": {
+					"label": "Ekipler",
+					"description": "Yalnızca ekip projeleri gösteriliyor"
+				},
+				"personal": {
+					"label": "Kişisel",
+					"description": "Yalnızca kişisel projeler gösteriliyor"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Yeniden adlandır veya taşı",
 		"changeColor": "Rengi değiştir",
 		"folderColorError": "Klasör rengi kaydedilemedi.",
-		"moveTrigger": "Tetikleyiciyi taşı"
+		"moveTrigger": "Tetikleyiciyi taşı",
+		"noVisibilityMatch": "Bu görünürlükle eşleşen proje yok."
 	},
 	"completion": {
 		"reopenAria": "Sohbeti yeniden aç",

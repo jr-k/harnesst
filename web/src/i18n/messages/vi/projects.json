@@ -441,7 +441,7 @@
 			"searchTitle": "Không tìm thấy tài nguyên dự án nào",
 			"folderTitle": "Thư mục này trống",
 			"projectTitle": "Dự án này chưa có gì",
-			"searchDescription": "Hãy thử tên thư mục, cuộc trò chuyện hoặc trình kích hoạt khác.",
+			"searchDescription": "Hãy thử từ khác. Tìm kiếm bao gồm cuộc trò chuyện, tệp ngữ cảnh, hướng dẫn, thư mục và trình kích hoạt.",
 			"description": "Bắt đầu một cuộc trò chuyện hoặc tạo một thư mục để sắp xếp công việc của dự án."
 		},
 		"newConversation": "Cuộc trò chuyện mới",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, other {# kết quả}} cho “{query}”",
 		"inPath": "Trong {path}",
 		"searchPlaceholder": "Tìm trong dự án này",
-		"searchLabel": "Tìm thư mục, cuộc trò chuyện và trình kích hoạt",
+		"searchLabel": "Tìm trong cuộc trò chuyện, tệp ngữ cảnh, thư mục và trình kích hoạt",
 		"deleteConversationsConfirm": {
 			"one": "Xóa cuộc trò chuyện này?",
 			"selected": "Xóa các cuộc trò chuyện đã chọn?",
 			"description": "Tin nhắn và lịch sử chạy sẽ bị xóa vĩnh viễn. Không thể hoàn tác."
 		},
-		"deleteFailed": "Xóa thất bại."
+		"deleteFailed": "Xóa thất bại.",
+		"search": {
+			"searching": "Đang tìm kiếm",
+			"failed": "Tìm kiếm thất bại.",
+			"retry": "Thử lại",
+			"matches": "{count, plural, other {# kết quả khớp}}",
+			"prompt": "Yêu cầu",
+			"reply": "Phản hồi",
+			"contextFiles": "Tệp ngữ cảnh",
+			"instructions": "Hướng dẫn",
+			"instructionsTitle": "Hướng dẫn dự án",
+			"notShown": "{count, plural, other {Còn # kết quả không được hiển thị}}"
+		}
 	}
 }

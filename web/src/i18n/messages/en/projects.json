@@ -441,7 +441,7 @@
 			"searchTitle": "No project resources found",
 			"folderTitle": "This folder is empty",
 			"projectTitle": "Nothing in this project yet",
-			"searchDescription": "Try another folder, conversation, or trigger name.",
+			"searchDescription": "Try other words. The search covers conversations, context files, instructions, folders, and triggers.",
 			"description": "Start a conversation or create a folder to organize project work."
 		},
 		"newConversation": "New conversation",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# result} other {# results}} for \"{query}\"",
 		"inPath": "In {path}",
 		"searchPlaceholder": "Search this project",
-		"searchLabel": "Search folders, conversations, and triggers",
+		"searchLabel": "Search conversations, context files, folders, and triggers",
 		"deleteConversationsConfirm": {
 			"one": "Delete this conversation?",
 			"selected": "Delete selected conversations?",
 			"description": "Messages and run history will be removed permanently. This cannot be undone."
 		},
-		"deleteFailed": "Delete failed."
+		"deleteFailed": "Delete failed.",
+		"search": {
+			"searching": "Searching",
+			"failed": "The search failed.",
+			"retry": "Try again",
+			"matches": "{count, plural, one {# match} other {# matches}}",
+			"prompt": "Prompt",
+			"reply": "Reply",
+			"contextFiles": "Context files",
+			"instructions": "Instructions",
+			"instructionsTitle": "Project instructions",
+			"notShown": "{count, plural, one {# more result not shown} other {# more results not shown}}"
+		}
 	}
 }

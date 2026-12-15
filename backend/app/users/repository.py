@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 from uuid import UUID
@@ -14,6 +15,7 @@ from app.repository import BaseRepository
 from app.runtime.runs.models import RunDB
 from app.runtime.runs.state import RunStatus
 from app.teams.models import TeamDB
+from app.usage.models import LLMUsageDB
 from app.users.models import UserDB, UserImageDB, UserTwoFactorDB, WorkspaceRole
 from app.users.schemas import UserSort
 from app.workspaces.models import WorkspaceDB, WorkspaceMembershipDB
@@ -23,9 +25,74 @@ def _escape_like(value: str) -> str:
     return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
+@dataclass(frozen=True)
+class UserSortContext:
+    """What the computed sort columns are measured over. `prompt_workspace_id`
+    None counts prompts in every workspace; spend is always the active
+    workspace's, since `month_start`."""
+
+    workspace_id: UUID
+    prompt_workspace_id: UUID | None
+    month_start: datetime
+
+
+def _sort_column(
+    sort: UserSort,
+    context: UserSortContext,
+    role: ColumnElement[WorkspaceRole],
+    team_name: ColumnElement[str],
+) -> ColumnElement[Any]:
+    match sort:
+        case "name":
+            return func.lower(func.nullif(UserDB.name, ""))
+        case "email":
+            return func.lower(UserDB.email)
+        case "role":
+            return case(
+                (role == WorkspaceRole.admin, 0),
+                (role == WorkspaceRole.editor, 1),
+                (role == WorkspaceRole.member, 2),
+                else_=None,
+            )
+        case "team":
+            return func.lower(team_name)
+        case "last_prompt":
+            prompts = select(func.max(RunDB.created_at)).where(
+                RunDB.user_id == UserDB.id,
+                RunDB.input.is_not(None),
+            )
+            if context.prompt_workspace_id is not None:
+                prompts = prompts.where(
+                    RunDB.workspace_id == context.prompt_workspace_id
+                )
+            return prompts.correlate(UserDB).scalar_subquery()
+        case "usage":
+            spend = select(func.sum(LLMUsageDB.cost_usd)).where(
+                LLMUsageDB.user_id == UserDB.id,
+                LLMUsageDB.workspace_id == context.workspace_id,
+                LLMUsageDB.occurred_at >= context.month_start,
+            )
+            return spend.correlate(UserDB).scalar_subquery()
+        case "workspaces":
+            # Aliased: the workspace list already joins the membership table,
+            # which would otherwise correlate this count to the outer row.
+            membership = aliased(WorkspaceMembershipDB)
+            count = (
+                select(func.count())
+                .select_from(membership)
+                .where(membership.user_id == UserDB.id)
+            )
+            return count.correlate(UserDB).scalar_subquery()
+        case "can_create_workspace":
+            return UserDB.can_create_workspace
+        case "can_delete_threads":
+            return UserDB.can_delete_threads
+
+
 def _user_order(
     sort: UserSort | None,
     direction: SortDirection,
+    context: UserSortContext,
     role: ColumnElement[WorkspaceRole],
     team_name: ColumnElement[str],
 ) -> list[ColumnElement[Any] | UnaryExpression[Any]]:
@@ -34,27 +101,12 @@ def _user_order(
     name = func.lower(func.coalesce(func.nullif(UserDB.name, ""), "Unnamed"))
     email = func.lower(func.coalesce(UserDB.email, ""))
     by_name = [name, email, UserDB.id]
-    match sort:
-        case "name":
-            name_first = [
-                sort_clause(func.lower(func.nullif(UserDB.name, "")), direction),
-                sort_clause(email, direction),
-            ]
-            return [*name_first, UserDB.id]
-        case "email":
-            return [sort_clause(func.lower(UserDB.email), direction), *by_name]
-        case "role":
-            rank = case(
-                (role == WorkspaceRole.admin, 0),
-                (role == WorkspaceRole.editor, 1),
-                (role == WorkspaceRole.member, 2),
-                else_=None,
-            )
-            return [sort_clause(rank, direction), *by_name]
-        case "team":
-            return [sort_clause(func.lower(team_name), direction), *by_name]
-        case None:
-            return by_name
+    if sort is None:
+        return by_name
+    column = sort_clause(_sort_column(sort, context, role, team_name), direction)
+    if sort == "name":
+        return [column, sort_clause(email, direction), UserDB.id]
+    return [column, *by_name]
 
 
 class UserRepository(BaseRepository[UserDB]):
@@ -203,6 +255,8 @@ class UserRepository(BaseRepository[UserDB]):
         self,
         workspace_id: UUID,
         page: PageParams,
+        *,
+        month_start: datetime,
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
@@ -219,8 +273,15 @@ class UserRepository(BaseRepository[UserDB]):
         )
         if sort == "team":
             stmt = stmt.outerjoin(TeamDB, TeamDB.id == WorkspaceMembershipDB.team_id)
+        context = UserSortContext(
+            workspace_id=workspace_id,
+            prompt_workspace_id=workspace_id,
+            month_start=month_start,
+        )
         stmt = stmt.order_by(
-            *_user_order(sort, direction, WorkspaceMembershipDB.role, TeamDB.name)
+            *_user_order(
+                sort, direction, context, WorkspaceMembershipDB.role, TeamDB.name
+            )
         )
         if role is not None:
             stmt = stmt.where(WorkspaceMembershipDB.role == role)
@@ -275,6 +336,7 @@ class UserRepository(BaseRepository[UserDB]):
         page: PageParams,
         *,
         workspace_id: UUID,
+        month_start: datetime,
         role: WorkspaceRole | None = None,
         search: str | None = None,
         team_id: UUID | None = None,
@@ -293,8 +355,13 @@ class UserRepository(BaseRepository[UserDB]):
             )
         if sort == "team":
             stmt = stmt.outerjoin(TeamDB, TeamDB.id == active_membership.team_id)
+        context = UserSortContext(
+            workspace_id=workspace_id,
+            prompt_workspace_id=None,
+            month_start=month_start,
+        )
         stmt = stmt.order_by(
-            *_user_order(sort, direction, active_membership.role, TeamDB.name)
+            *_user_order(sort, direction, context, active_membership.role, TeamDB.name)
         )
         if role is not None or team_id is not None:
             membership_filter = select(WorkspaceMembershipDB.user_id).where(

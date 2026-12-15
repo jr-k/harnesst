@@ -441,7 +441,7 @@
 			"searchTitle": "Ingen projektressourcer fundet",
 			"folderTitle": "Denne mappe er tom",
 			"projectTitle": "Intet i dette projekt endnu",
-			"searchDescription": "Prøv et andet navn på en mappe, samtale eller trigger.",
+			"searchDescription": "Prøv andre ord. Søgningen dækker samtaler, kontekstfiler, instruktioner, mapper og triggere.",
 			"description": "Start en samtale, eller opret en mappe for at organisere projektarbejdet."
 		},
 		"newConversation": "Ny samtale",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# resultat} other {# resultater}} for “{query}”",
 		"inPath": "I {path}",
 		"searchPlaceholder": "Søg i dette projekt",
-		"searchLabel": "Søg i mapper, samtaler og triggere",
+		"searchLabel": "Søg i samtaler, kontekstfiler, mapper og triggere",
 		"deleteConversationsConfirm": {
 			"one": "Vil du slette denne samtale?",
 			"selected": "Vil du slette de valgte samtaler?",
 			"description": "Beskeder og kørselshistorik fjernes permanent. Det kan ikke fortrydes."
 		},
-		"deleteFailed": "Sletningen mislykkedes."
+		"deleteFailed": "Sletningen mislykkedes.",
+		"search": {
+			"searching": "Søger",
+			"failed": "Søgningen mislykkedes.",
+			"retry": "Prøv igen",
+			"matches": "{count, plural, one {# match} other {# match}}",
+			"prompt": "Forespørgsel",
+			"reply": "Svar",
+			"contextFiles": "Kontekstfiler",
+			"instructions": "Instruktioner",
+			"instructionsTitle": "Projektinstruktioner",
+			"notShown": "{count, plural, one {# resultat mere vises ikke} other {# resultater mere vises ikke}}"
+		}
 	}
 }

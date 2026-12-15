@@ -207,6 +207,7 @@
 			"completionName": "대화 필터",
 			"sourceName": "대화 출처 필터",
 			"projectName": "대화 프로젝트 필터",
+			"visibilityName": "프로젝트 공개 범위 필터",
 			"completion": {
 				"mixed": {
 					"label": "전체",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "프로젝트 없음",
 					"description": "프로젝트가 없는 대화만 표시 중"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "모든 프로젝트",
+					"description": "모든 공개 범위의 프로젝트를 표시"
+				},
+				"workspace": {
+					"label": "워크스페이스",
+					"description": "워크스페이스 프로젝트만 표시"
+				},
+				"teams": {
+					"label": "팀",
+					"description": "팀 프로젝트만 표시"
+				},
+				"personal": {
+					"label": "개인",
+					"description": "개인 프로젝트만 표시"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "이름 바꾸기 또는 이동",
 		"changeColor": "색상 변경",
 		"folderColorError": "폴더 색상을 저장할 수 없어요.",
-		"moveTrigger": "트리거 이동"
+		"moveTrigger": "트리거 이동",
+		"noVisibilityMatch": "이 공개 범위와 일치하는 프로젝트가 없습니다."
 	},
 	"completion": {
 		"reopenAria": "대화 다시 열기",

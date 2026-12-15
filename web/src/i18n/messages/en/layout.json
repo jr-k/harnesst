@@ -207,6 +207,7 @@
 			"completionName": "Thread filter",
 			"sourceName": "Thread source filter",
 			"projectName": "Thread project filter",
+			"visibilityName": "Project visibility filter",
 			"completion": {
 				"mixed": {
 					"label": "Mixed",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "No project",
 					"description": "Showing threads without a project only"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "All projects",
+					"description": "Showing projects of every visibility"
+				},
+				"workspace": {
+					"label": "Workspace",
+					"description": "Showing workspace projects only"
+				},
+				"teams": {
+					"label": "Teams",
+					"description": "Showing team projects only"
+				},
+				"personal": {
+					"label": "Personal",
+					"description": "Showing personal projects only"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Rename or move",
 		"changeColor": "Change color",
 		"folderColorError": "The folder color could not be saved.",
-		"moveTrigger": "Move trigger"
+		"moveTrigger": "Move trigger",
+		"noVisibilityMatch": "No project matches this visibility."
 	},
 	"completion": {
 		"reopenAria": "Reopen conversation",

@@ -441,7 +441,7 @@
 			"searchTitle": "Nie znaleziono zasobów projektu",
 			"folderTitle": "Ten folder jest pusty",
 			"projectTitle": "Ten projekt jest jeszcze pusty",
-			"searchDescription": "Spróbuj innej nazwy folderu, rozmowy lub wyzwalacza.",
+			"searchDescription": "Spróbuj innych słów. Wyszukiwanie obejmuje rozmowy, pliki kontekstu, instrukcje, foldery i wyzwalacze.",
 			"description": "Rozpocznij rozmowę lub utwórz folder, aby uporządkować pracę nad projektem."
 		},
 		"newConversation": "Nowa rozmowa",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} dla „{query}”",
 		"inPath": "W {path}",
 		"searchPlaceholder": "Szukaj w tym projekcie",
-		"searchLabel": "Szukaj folderów, rozmów i wyzwalaczy",
+		"searchLabel": "Szukaj w rozmowach, plikach kontekstu, folderach i wyzwalaczach",
 		"deleteConversationsConfirm": {
 			"one": "Usunąć tę rozmowę?",
 			"selected": "Usunąć zaznaczone rozmowy?",
 			"description": "Wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć."
 		},
-		"deleteFailed": "Usuwanie nie powiodło się."
+		"deleteFailed": "Usuwanie nie powiodło się.",
+		"search": {
+			"searching": "Wyszukiwanie",
+			"failed": "Wyszukiwanie nie powiodło się.",
+			"retry": "Spróbuj ponownie",
+			"matches": "{count, plural, one {# dopasowanie} few {# dopasowania} many {# dopasowań} other {# dopasowania}}",
+			"prompt": "Prośba",
+			"reply": "Odpowiedź",
+			"contextFiles": "Pliki kontekstu",
+			"instructions": "Instrukcje",
+			"instructionsTitle": "Instrukcje projektu",
+			"notShown": "{count, plural, one {# kolejny wynik nie jest wyświetlany} few {# kolejne wyniki nie są wyświetlane} many {# kolejnych wyników nie jest wyświetlanych} other {# kolejnego wyniku nie wyświetlono}}"
+		}
 	}
 }

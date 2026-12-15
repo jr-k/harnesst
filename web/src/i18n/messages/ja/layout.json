@@ -207,6 +207,7 @@
 			"completionName": "会話フィルター",
 			"sourceName": "会話の発生元フィルター",
 			"projectName": "会話のプロジェクトフィルター",
+			"visibilityName": "プロジェクトの公開範囲フィルター",
 			"completion": {
 				"mixed": {
 					"label": "すべて",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "プロジェクトなし",
 					"description": "プロジェクトに属さない会話のみを表示しています"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "すべてのプロジェクト",
+					"description": "すべての公開範囲のプロジェクトを表示"
+				},
+				"workspace": {
+					"label": "ワークスペース",
+					"description": "ワークスペースのプロジェクトのみ表示"
+				},
+				"teams": {
+					"label": "チーム",
+					"description": "チームのプロジェクトのみ表示"
+				},
+				"personal": {
+					"label": "個人",
+					"description": "個人のプロジェクトのみ表示"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "名前の変更または移動",
 		"changeColor": "色を変更",
 		"folderColorError": "フォルダーの色を保存できませんでした。",
-		"moveTrigger": "トリガーを移動"
+		"moveTrigger": "トリガーを移動",
+		"noVisibilityMatch": "この公開範囲に一致するプロジェクトはありません。"
 	},
 	"completion": {
 		"reopenAria": "会話を再開",

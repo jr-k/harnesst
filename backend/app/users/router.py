@@ -71,8 +71,9 @@ async def get_users(
     team_id: UUID | None = None,
     sort: UserSort | None = None,
     direction: SortDirection = "asc",
+    tz: str = "UTC",
     page: PageParams = Depends(),
-    _: UserDB = Depends(get_current_user),
+    current_user: UserDB = Depends(get_current_user),
     workspace_id: UUID = Depends(get_active_workspace_id),
     service: UserService = Depends(get_user_service),
 ) -> Page[UserResponse]:
@@ -84,6 +85,8 @@ async def get_users(
         team_id=team_id,
         sort=sort,
         direction=direction,
+        tz=tz,
+        viewer=current_user,
     )
 
 
@@ -107,6 +110,7 @@ async def get_instance_users(
     team_id: UUID | None = None,
     sort: UserSort | None = None,
     direction: SortDirection = "asc",
+    tz: str = "UTC",
     page: PageParams = Depends(),
     _: UserDB = Depends(require_instance_owner),
     workspace_id: UUID = Depends(get_active_workspace_id),
@@ -120,6 +124,7 @@ async def get_instance_users(
         team_id=team_id,
         sort=sort,
         direction=direction,
+        tz=tz,
     )
 
 

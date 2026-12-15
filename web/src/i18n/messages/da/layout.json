@@ -207,6 +207,7 @@
 			"completionName": "Samtalefilter",
 			"sourceName": "Filter for samtalens kilde",
 			"projectName": "Filter for samtalens projekt",
+			"visibilityName": "Synlighedsfilter for projekter",
 			"completion": {
 				"mixed": {
 					"label": "Blandet",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Intet projekt",
 					"description": "Viser kun samtaler uden projekt"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Alle projekter",
+					"description": "Viser projekter med enhver synlighed"
+				},
+				"workspace": {
+					"label": "Arbejdsområde",
+					"description": "Viser kun arbejdsområdeprojekter"
+				},
+				"teams": {
+					"label": "Teams",
+					"description": "Viser kun teamprojekter"
+				},
+				"personal": {
+					"label": "Personlig",
+					"description": "Viser kun personlige projekter"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Omdøb eller flyt",
 		"changeColor": "Skift farve",
 		"folderColorError": "Mappens farve kunne ikke gemmes.",
-		"moveTrigger": "Flyt trigger"
+		"moveTrigger": "Flyt trigger",
+		"noVisibilityMatch": "Intet projekt matcher denne synlighed."
 	},
 	"completion": {
 		"reopenAria": "Genåbn samtale",

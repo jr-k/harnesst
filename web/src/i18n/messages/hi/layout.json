@@ -207,6 +207,7 @@
 			"completionName": "बातचीत फ़िल्टर",
 			"sourceName": "बातचीत स्रोत फ़िल्टर",
 			"projectName": "बातचीत प्रोजेक्ट फ़िल्टर",
+			"visibilityName": "प्रोजेक्ट दृश्यता फ़िल्टर",
 			"completion": {
 				"mixed": {
 					"label": "सभी",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "कोई प्रोजेक्ट नहीं",
 					"description": "केवल बिना प्रोजेक्ट वाली बातचीत दिखाई जा रही हैं"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "सभी प्रोजेक्ट",
+					"description": "हर दृश्यता के प्रोजेक्ट दिखाए जा रहे हैं"
+				},
+				"workspace": {
+					"label": "वर्कस्पेस",
+					"description": "केवल वर्कस्पेस प्रोजेक्ट दिखाए जा रहे हैं"
+				},
+				"teams": {
+					"label": "टीमें",
+					"description": "केवल टीम प्रोजेक्ट दिखाए जा रहे हैं"
+				},
+				"personal": {
+					"label": "व्यक्तिगत",
+					"description": "केवल व्यक्तिगत प्रोजेक्ट दिखाए जा रहे हैं"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "नाम बदलें या ले जाएँ",
 		"changeColor": "रंग बदलें",
 		"folderColorError": "फ़ोल्डर का रंग सहेजा नहीं जा सका।",
-		"moveTrigger": "ट्रिगर ले जाएँ"
+		"moveTrigger": "ट्रिगर ले जाएँ",
+		"noVisibilityMatch": "इस दृश्यता से कोई प्रोजेक्ट मेल नहीं खाता।"
 	},
 	"completion": {
 		"reopenAria": "बातचीत फिर से खोलें",

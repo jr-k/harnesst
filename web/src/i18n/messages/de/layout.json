@@ -207,6 +207,7 @@
 			"completionName": "Unterhaltungsfilter",
 			"sourceName": "Filter nach Herkunft",
 			"projectName": "Filter nach Projekt",
+			"visibilityName": "Sichtbarkeitsfilter für Projekte",
 			"completion": {
 				"mixed": {
 					"label": "Alle",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "Ohne Projekt",
 					"description": "Nur Unterhaltungen ohne Projekt werden angezeigt"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "Alle Projekte",
+					"description": "Projekte jeder Sichtbarkeit werden angezeigt"
+				},
+				"workspace": {
+					"label": "Arbeitsbereich",
+					"description": "Nur Arbeitsbereich-Projekte werden angezeigt"
+				},
+				"teams": {
+					"label": "Teams",
+					"description": "Nur Team-Projekte werden angezeigt"
+				},
+				"personal": {
+					"label": "Persönlich",
+					"description": "Nur persönliche Projekte werden angezeigt"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "Umbenennen oder verschieben",
 		"changeColor": "Farbe ändern",
 		"folderColorError": "Die Ordnerfarbe konnte nicht gespeichert werden.",
-		"moveTrigger": "Trigger verschieben"
+		"moveTrigger": "Trigger verschieben",
+		"noVisibilityMatch": "Kein Projekt entspricht dieser Sichtbarkeit."
 	},
 	"completion": {
 		"reopenAria": "Unterhaltung wieder öffnen",

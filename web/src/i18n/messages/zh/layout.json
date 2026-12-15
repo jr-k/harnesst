@@ -207,6 +207,7 @@
 			"completionName": "对话筛选",
 			"sourceName": "对话来源筛选",
 			"projectName": "对话项目筛选",
+			"visibilityName": "项目可见性筛选",
 			"completion": {
 				"mixed": {
 					"label": "全部",
@@ -247,6 +248,24 @@
 				"noProject": {
 					"label": "无项目",
 					"description": "仅显示不属于任何项目的对话"
+				}
+			},
+			"visibility": {
+				"all": {
+					"label": "全部项目",
+					"description": "显示所有可见性的项目"
+				},
+				"workspace": {
+					"label": "工作区",
+					"description": "仅显示工作区项目"
+				},
+				"teams": {
+					"label": "团队",
+					"description": "仅显示团队项目"
+				},
+				"personal": {
+					"label": "个人",
+					"description": "仅显示个人项目"
 				}
 			}
 		},
@@ -321,7 +340,8 @@
 		"renameOrMove": "重命名或移动",
 		"changeColor": "更改颜色",
 		"folderColorError": "无法保存文件夹颜色。",
-		"moveTrigger": "移动触发器"
+		"moveTrigger": "移动触发器",
+		"noVisibilityMatch": "没有符合此可见性的项目。"
 	},
 	"completion": {
 		"reopenAria": "重新打开对话",

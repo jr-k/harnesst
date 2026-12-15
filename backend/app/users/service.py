@@ -26,6 +26,7 @@ from app.exceptions import (
     DomainValidationError,
     InvalidCredentialsError,
     NotFoundError,
+    PermissionDeniedError,
 )
 from app.memories.service import MemoryService
 from app.pagination import Page, PageParams, SortDirection
@@ -34,9 +35,11 @@ from app.realtime.service import stage_workspace_event
 from app.service import BaseService
 from app.teams.repository import TeamRepository
 from app.triggers.repository import TriggerRepository
+from app.usage.service import month_start, parse_timezone
 from app.users.models import UserDB, UserImageDB, UserTwoFactorDB, WorkspaceRole
 from app.users.repository import UserRepository
 from app.users.schemas import (
+    ADMIN_USER_SORTS,
     BackupCodesResponse,
     ComputerApprovalPreference,
     InstanceUserMembershipResponse,
@@ -380,10 +383,20 @@ class UserService(BaseService[UserDB, UserRepository]):
         team_id: UUID | None = None,
         sort: UserSort | None = None,
         direction: SortDirection = "asc",
+        tz: str = "UTC",
+        viewer: UserDB | None = None,
     ) -> Page[UserResponse]:
+        if (
+            sort in ADMIN_USER_SORTS
+            and viewer is not None
+            and viewer.role != WorkspaceRole.admin
+            and not viewer.is_instance_owner
+        ):
+            raise PermissionDeniedError("Sorting by activity requires the admin role")
         rows, total = await self.repository.list(
             workspace_id,
             page,
+            month_start=month_start(parse_timezone(tz)),
             role=role,
             search=search,
             team_id=team_id,
@@ -428,10 +441,12 @@ class UserService(BaseService[UserDB, UserRepository]):
         team_id: UUID | None = None,
         sort: UserSort | None = None,
         direction: SortDirection = "asc",
+        tz: str = "UTC",
     ) -> Page[InstanceUserResponse]:
         users, total = await self.repository.list_instance_users(
             page,
             workspace_id=workspace_id,
+            month_start=month_start(parse_timezone(tz)),
             role=role,
             search=search,
             team_id=team_id,

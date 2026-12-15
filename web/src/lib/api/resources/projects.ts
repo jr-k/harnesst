@@ -18,6 +18,7 @@ import type {
 	ProjectFolderPatch,
 	ProjectFolderSearchResult,
 	ProjectPatch,
+	ProjectSearchResult,
 	ProjectTableOperation,
 	ProjectTodoItemMove,
 	ProjectTodoItemPatch,
@@ -143,6 +144,19 @@ export async function searchProjectContextLinks(
 	const response = await api.get<ProjectContextLink[]>(
 		`/projects/${projectId}/context-links`,
 		{ params: { query, limit: 30, ...filter }, signal },
+	);
+	return response.data;
+}
+
+/** Titles and content of every resource of the project. */
+export async function searchProject(
+	projectId: string,
+	query: string,
+	signal?: AbortSignal,
+): Promise<ProjectSearchResult> {
+	const response = await api.get<ProjectSearchResult>(
+		`/projects/${projectId}/search`,
+		{ params: { query }, signal },
 	);
 	return response.data;
 }

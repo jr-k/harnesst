@@ -32,6 +32,7 @@ from app.projects.schemas import (
     ProjectOrder,
     ProjectPatch,
     ProjectResponse,
+    ProjectSearchResponse,
     ProjectTableOperations,
     ProjectTodoItemCreate,
     ProjectTodoItemMove,
@@ -299,6 +300,18 @@ async def search_project_context_links(
     return await service.search_context_links(
         project_id, query, limit, user, kind, file
     )
+
+
+@router.get("/{project_id}/search", response_model=ProjectSearchResponse)
+async def search_project(
+    project_id: UUID,
+    query: str = Query(min_length=1, max_length=255),
+    # Per kind of resource.
+    limit: int = Query(default=20, ge=1, le=50),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectSearchResponse:
+    return await service.search_content(project_id, query, limit, user)
 
 
 @router.post(

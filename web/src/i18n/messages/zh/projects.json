@@ -441,7 +441,7 @@
 			"searchTitle": "未找到项目资源",
 			"folderTitle": "此文件夹为空",
 			"projectTitle": "此项目中还没有内容",
-			"searchDescription": "试试其他文件夹、对话或触发器名称。",
+			"searchDescription": "请尝试其他词语。搜索范围包括对话、上下文文件、指令、文件夹和触发器。",
 			"description": "开始一个对话，或创建文件夹来整理项目工作。"
 		},
 		"newConversation": "新对话",
@@ -472,12 +472,24 @@
 		"resultsFor": "“{query}”的 {count, plural, other {# 个结果}}",
 		"inPath": "位于 {path}",
 		"searchPlaceholder": "搜索此项目",
-		"searchLabel": "搜索文件夹、对话和触发器",
+		"searchLabel": "搜索对话、上下文文件、文件夹和触发器",
 		"deleteConversationsConfirm": {
 			"one": "删除此对话？",
 			"selected": "删除所选对话？",
 			"description": "消息和运行历史将被永久删除。此操作无法撤销。"
 		},
-		"deleteFailed": "删除失败。"
+		"deleteFailed": "删除失败。",
+		"search": {
+			"searching": "正在搜索",
+			"failed": "搜索失败。",
+			"retry": "重试",
+			"matches": "{count, plural, other {# 处匹配}}",
+			"prompt": "请求",
+			"reply": "回复",
+			"contextFiles": "上下文文件",
+			"instructions": "指令",
+			"instructionsTitle": "项目指令",
+			"notShown": "{count, plural, other {另有 # 条结果未显示}}"
+		}
 	}
 }

@@ -441,7 +441,7 @@
 			"searchTitle": "Aucune ressource trouvée dans le projet",
 			"folderTitle": "Ce dossier est vide",
 			"projectTitle": "Rien dans ce projet pour l’instant",
-			"searchDescription": "Essayez un autre nom de dossier, de conversation ou de déclencheur.",
+			"searchDescription": "Essayez d’autres mots. La recherche porte sur les conversations, les fichiers de contexte, les instructions, les dossiers et les déclencheurs.",
 			"description": "Démarrez une conversation ou créez un dossier pour organiser le travail du projet."
 		},
 		"newConversation": "Nouvelle conversation",
@@ -472,12 +472,24 @@
 		"resultsFor": "{count, plural, one {# résultat} other {# résultats}} pour « {query} »",
 		"inPath": "Dans {path}",
 		"searchPlaceholder": "Rechercher dans ce projet",
-		"searchLabel": "Rechercher des dossiers, conversations et déclencheurs",
+		"searchLabel": "Rechercher dans les conversations, fichiers de contexte, dossiers et déclencheurs",
 		"deleteConversationsConfirm": {
 			"one": "Supprimer cette conversation ?",
 			"selected": "Supprimer les conversations sélectionnées ?",
 			"description": "Les messages et l’historique des exécutions seront définitivement supprimés. Cette action est irréversible."
 		},
-		"deleteFailed": "Échec de la suppression."
+		"deleteFailed": "Échec de la suppression.",
+		"search": {
+			"searching": "Recherche en cours",
+			"failed": "La recherche a échoué.",
+			"retry": "Réessayer",
+			"matches": "{count, plural, one {# occurrence} other {# occurrences}}",
+			"prompt": "Demande",
+			"reply": "Réponse",
+			"contextFiles": "Fichiers de contexte",
+			"instructions": "Instructions",
+			"instructionsTitle": "Instructions du projet",
+			"notShown": "{count, plural, one {# autre résultat non affiché} other {# autres résultats non affichés}}"
+		}
 	}
 }

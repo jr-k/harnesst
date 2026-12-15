@@ -441,7 +441,7 @@
 			"searchTitle": "プロジェクトのリソースが見つかりません",
 			"folderTitle": "このフォルダーは空です",
 			"projectTitle": "このプロジェクトにはまだ何もありません",
-			"searchDescription": "別のフォルダー名、会話名、トリガー名で試してください。",
+			"searchDescription": "別の語句で試してください。検索対象は会話、コンテキストファイル、指示、フォルダー、トリガーです。",
 			"description": "会話を始めるか、フォルダーを作成してプロジェクトの作業を整理しましょう。"
 		},
 		"newConversation": "新しい会話",
@@ -472,12 +472,24 @@
 		"resultsFor": "「{query}」の検索結果: {count, plural, other {# 件}}",
 		"inPath": "{path} 内",
 		"searchPlaceholder": "このプロジェクトを検索",
-		"searchLabel": "フォルダー、会話、トリガーを検索",
+		"searchLabel": "会話、コンテキストファイル、フォルダー、トリガーを検索",
 		"deleteConversationsConfirm": {
 			"one": "この会話を削除しますか？",
 			"selected": "選択した会話を削除しますか？",
 			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。"
 		},
-		"deleteFailed": "削除に失敗しました。"
+		"deleteFailed": "削除に失敗しました。",
+		"search": {
+			"searching": "検索中",
+			"failed": "検索に失敗しました。",
+			"retry": "再試行",
+			"matches": "{count, plural, other {# 件一致}}",
+			"prompt": "依頼",
+			"reply": "返答",
+			"contextFiles": "コンテキストファイル",
+			"instructions": "指示",
+			"instructionsTitle": "プロジェクトの指示",
+			"notShown": "{count, plural, other {ほかに # 件の結果は表示されていません}}"
+		}
 	}
 }

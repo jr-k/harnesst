@@ -441,7 +441,7 @@
 			"searchTitle": "프로젝트 리소스를 찾을 수 없음",
 			"folderTitle": "이 폴더는 비어 있어요",
 			"projectTitle": "이 프로젝트에 아직 아무것도 없어요",
-			"searchDescription": "다른 폴더, 대화, 트리거 이름으로 검색해 보세요.",
+			"searchDescription": "다른 단어로 검색해 보세요. 대화, 컨텍스트 파일, 지침, 폴더, 트리거를 검색합니다.",
 			"description": "대화를 시작하거나 폴더를 만들어 프로젝트 작업을 정리하세요."
 		},
 		"newConversation": "새 대화",
@@ -472,12 +472,24 @@
 		"resultsFor": "“{query}”에 대한 {count, plural, other {결과 #개}}",
 		"inPath": "{path}에 있음",
 		"searchPlaceholder": "이 프로젝트 검색",
-		"searchLabel": "폴더, 대화, 트리거 검색",
+		"searchLabel": "대화, 컨텍스트 파일, 폴더, 트리거 검색",
 		"deleteConversationsConfirm": {
 			"one": "이 대화를 삭제할까요?",
 			"selected": "선택한 대화를 삭제할까요?",
 			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요."
 		},
-		"deleteFailed": "삭제에 실패했어요."
+		"deleteFailed": "삭제에 실패했어요.",
+		"search": {
+			"searching": "검색 중",
+			"failed": "검색에 실패했습니다.",
+			"retry": "다시 시도",
+			"matches": "{count, plural, other {#개 일치}}",
+			"prompt": "요청",
+			"reply": "응답",
+			"contextFiles": "컨텍스트 파일",
+			"instructions": "지침",
+			"instructionsTitle": "프로젝트 지침",
+			"notShown": "{count, plural, other {표시되지 않은 결과 #개}}"
+		}
 	}
 }
