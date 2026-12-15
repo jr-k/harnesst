@@ -289,6 +289,12 @@
 			"reviewTitle": "Alguns recursos do agente estão indisponíveis",
 			"viewTitle": "Ver recursos do agente",
 			"connect": "Conectar"
+		},
+		"messageEdit": {
+			"title": "Editando mensagem",
+			"hint": "Ao salvar, isto é enviado como sua última mensagem e a conversa recomeça daqui.",
+			"cancel": "Cancelar edição",
+			"busy": "Aguarde a resposta atual terminar antes de salvar esta edição."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Não foi possível excluir a conversa.",
 			"retryInitial": "Não foi possível reenviar a mensagem original.",
 			"send": "Não foi possível enviar a mensagem.",
-			"load": "Não foi possível carregar esta conversa."
+			"load": "Não foi possível carregar esta conversa.",
+			"rewind": "Não foi possível voltar a conversa.",
+			"undoRewind": "Não foi possível desfazer a volta.",
+			"fork": "Não foi possível bifurcar a conversa."
 		},
 		"completion": {
 			"ownerOnly": "Somente o proprietário da conversa pode alterar a conclusão",
@@ -348,6 +357,11 @@
 			"admin": "Você está vendo como administrador: esta conversa pertence a outro usuário e é somente leitura.",
 			"project": "Esta conversa é compartilhada pelo projeto e é somente leitura.",
 			"archived": "O agente vinculado a esta conversa foi arquivado. A conversa foi preservada como somente leitura para que você ainda possa revisar suas mensagens anteriores."
+		},
+		"rewind": {
+			"title": "Voltar até esta mensagem?",
+			"description": "Esta mensagem e tudo o que vem depois serão removidos da conversa. Você pode desfazer até enviar uma nova mensagem. Arquivos alterados pelo agente não são restaurados.",
+			"confirm": "Voltar"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Canal paralelo",
 			"context": "contexto",
 			"messages": "{count, plural, one {# mensagem} other {# mensagens}}"
+		},
+		"turnActions": {
+			"edit": "Editar a partir daqui",
+			"editHint": "Ao salvar, isto é enviado como sua última mensagem e a conversa recomeça daqui.",
+			"fork": "Bifurcar a partir daqui",
+			"forkHint": "Abre uma nova conversa com o histórico até este ponto. Esta permanece inalterada.",
+			"rewind": "Voltar até aqui",
+			"rewindHint": "Remove esta mensagem e tudo o que vem depois, sem executar o modelo novamente.",
+			"rewoundHere": "Voltou até aqui",
+			"undoRewind": "Desfazer volta"
 		}
 	},
 	"elicitation": {

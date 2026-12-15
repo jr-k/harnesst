@@ -318,6 +318,34 @@ export async function updateThreadCodeMode(
 	return response.data;
 }
 
+/** Take a user message and everything after it out of the conversation,
+ * without running the agent. */
+export async function rewindThread(
+	threadId: string,
+	messageId: string,
+): Promise<Thread> {
+	const response = await api.post<Thread>(`/threads/${threadId}/rewind`, {
+		messageId,
+	});
+	return response.data;
+}
+
+export async function undoThreadRewind(threadId: string): Promise<Thread> {
+	const response = await api.post<Thread>(`/threads/${threadId}/rewind/undo`);
+	return response.data;
+}
+
+/** A new conversation holding this one up to the answer of `messageId`. */
+export async function forkThread(
+	threadId: string,
+	messageId: string,
+): Promise<Thread> {
+	const response = await api.post<Thread>(`/threads/${threadId}/fork`, {
+		messageId,
+	});
+	return response.data;
+}
+
 export async function updateThreadNotifications(
 	threadId: string,
 	enabled: boolean,

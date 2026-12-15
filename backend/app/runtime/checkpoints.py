@@ -34,7 +34,11 @@ from typing import Any, NamedTuple, NotRequired
 
 from deepagents.graph import DeepAgentState
 from langchain_core.runnables import RunnableConfig
-from langgraph.checkpoint.base import BaseCheckpointSaver, CheckpointTuple
+from langgraph.checkpoint.base import (
+    BaseCheckpointSaver,
+    CheckpointTuple,
+    empty_checkpoint,
+)
 from langgraph.constants import CONFIG_KEY_CHECKPOINTER
 from langgraph.graph import START, StateGraph
 
@@ -115,6 +119,35 @@ async def get_checkpoint_state(
         {"configurable": {**configurable, CONFIG_KEY_CHECKPOINTER: checkpointer}}
     )
     return CheckpointState(saved=saved, values=dict(snapshot.values))
+
+
+async def copy_as_head(
+    checkpointer: BaseCheckpointSaver, thread_id: str, checkpoint_id: str | None
+) -> None:
+    """Make the root state at ``checkpoint_id`` the thread's conversation,
+    without running anything; ``None`` leaves it empty.
+
+    Readers and the next run take the newest checkpoint, so the state is
+    copied as a new one rather than anything being deleted: the branch it
+    replaces stays in storage and can be made the head again the same way.
+    langgraph's ``__copy__`` files the copy under the original's parent with
+    the same values, which keeps the ``DeltaChannel`` replay intact.
+    """
+    configurable = {"thread_id": thread_id, "checkpoint_ns": ""}
+    if checkpoint_id is None:
+        await checkpointer.aput(
+            {"configurable": configurable},
+            empty_checkpoint(),
+            {"source": "fork", "step": -1, "parents": {}},
+            {},
+        )
+        return
+    reader = _READER.compile(checkpointer=checkpointer)
+    await reader.aupdate_state(
+        {"configurable": {**configurable, "checkpoint_id": checkpoint_id}},
+        None,
+        as_node="__copy__",
+    )
 
 
 async def get_run_checkpoint_state(

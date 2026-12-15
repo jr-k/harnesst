@@ -289,6 +289,12 @@
 			"reviewTitle": "Noen agentressurser er ikke tilgjengelige",
 			"viewTitle": "Vis agentens ressurser",
 			"connect": "Koble til"
+		},
+		"messageEdit": {
+			"title": "Redigerer melding",
+			"hint": "Når du lagrer, sendes dette som siste melding og samtalen starter på nytt herfra.",
+			"cancel": "Avbryt redigering",
+			"busy": "Vent til gjeldende svar er ferdig før du lagrer denne endringen."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Samtalen kunne ikke slettes.",
 			"retryInitial": "Den opprinnelige meldingen kunne ikke sendes på nytt.",
 			"send": "Meldingen kunne ikke sendes.",
-			"load": "Samtalen kunne ikke lastes inn."
+			"load": "Samtalen kunne ikke lastes inn.",
+			"rewind": "Samtalen kunne ikke spoles tilbake.",
+			"undoRewind": "Tilbakespolingen kunne ikke angres.",
+			"fork": "Samtalen kunne ikke forgrenes."
 		},
 		"completion": {
 			"ownerOnly": "Bare samtalens eier kan endre fullføringen",
@@ -348,6 +357,11 @@
 			"admin": "Du ser dette som administrator. Samtalen tilhører en annen bruker og er skrivebeskyttet.",
 			"project": "Samtalen deles via prosjektet og er skrivebeskyttet.",
 			"archived": "Agenten som er knyttet til samtalen, er arkivert. Samtalen bevares som skrivebeskyttet, slik at du fortsatt kan lese de tidligere meldingene dine."
+		},
+		"rewind": {
+			"title": "Spole tilbake til denne meldingen?",
+			"description": "Denne meldingen og alt etter den fjernes fra samtalen. Du kan angre til du sender en ny melding. Filer agenten har endret, gjenopprettes ikke.",
+			"confirm": "Spol tilbake"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Sidekanal",
 			"context": "kontekst",
 			"messages": "{count, plural, one {# melding} other {# meldinger}}"
+		},
+		"turnActions": {
+			"edit": "Rediger herfra",
+			"editHint": "Når du lagrer, sendes dette som siste melding og samtalen starter på nytt herfra.",
+			"fork": "Forgren herfra",
+			"forkHint": "Åpner en ny samtale med historikken frem til dette punktet. Denne forblir uendret.",
+			"rewind": "Spol tilbake hit",
+			"rewindHint": "Fjerner denne meldingen og alt etter den, uten å kjøre modellen på nytt.",
+			"rewoundHere": "Spolt tilbake hit",
+			"undoRewind": "Angre tilbakespoling"
 		}
 	},
 	"elicitation": {

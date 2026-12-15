@@ -289,6 +289,12 @@
 			"reviewTitle": "Nogle af agentens ressourcer er ikke tilgængelige",
 			"viewTitle": "Vis agentens ressourcer",
 			"connect": "Tilslut"
+		},
+		"messageEdit": {
+			"title": "Redigerer besked",
+			"hint": "Når du gemmer, sendes dette som din seneste besked, og samtalen starter forfra herfra.",
+			"cancel": "Annuller redigering",
+			"busy": "Vent, til det aktuelle svar er færdigt, før du gemmer denne ændring."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Samtalen kunne ikke slettes.",
 			"retryInitial": "Den oprindelige besked kunne ikke sendes igen.",
 			"send": "Beskeden kunne ikke sendes.",
-			"load": "Denne samtale kunne ikke indlæses."
+			"load": "Denne samtale kunne ikke indlæses.",
+			"rewind": "Samtalen kunne ikke spoles tilbage.",
+			"undoRewind": "Tilbagespolingen kunne ikke fortrydes.",
+			"fork": "Samtalen kunne ikke forgrenes."
 		},
 		"completion": {
 			"ownerOnly": "Kun samtalens ejer kan ændre fuldførelsesstatus",
@@ -348,6 +357,11 @@
 			"admin": "Du ser som administrator. Denne samtale tilhører en anden bruger og er skrivebeskyttet.",
 			"project": "Denne samtale deles via sit projekt og er skrivebeskyttet.",
 			"archived": "Agenten, der er knyttet til denne samtale, er arkiveret. Samtalen bevares skrivebeskyttet, så du stadig kan gennemse dine tidligere beskeder."
+		},
+		"rewind": {
+			"title": "Spol tilbage til denne besked?",
+			"description": "Denne besked og alt efter den fjernes fra samtalen. Du kan fortryde, indtil du sender en ny besked. Filer, som agenten har ændret, gendannes ikke.",
+			"confirm": "Spol tilbage"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Sidekanal",
 			"context": "kontekst",
 			"messages": "{count, plural, one {# besked} other {# beskeder}}"
+		},
+		"turnActions": {
+			"edit": "Rediger herfra",
+			"editHint": "Når du gemmer, sendes dette som din seneste besked, og samtalen starter forfra herfra.",
+			"fork": "Forgren herfra",
+			"forkHint": "Åbner en ny samtale med historikken frem til dette punkt. Denne forbliver uændret.",
+			"rewind": "Spol tilbage hertil",
+			"rewindHint": "Fjerner denne besked og alt efter den, uden at køre modellen igen.",
+			"rewoundHere": "Spolet tilbage hertil",
+			"undoRewind": "Fortryd tilbagespoling"
 		}
 	},
 	"elicitation": {

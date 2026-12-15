@@ -165,6 +165,18 @@ const ChatPage = () => {
   const removeStoredThread = useThreadsStore((state) => state.removeThread);
   const closeThreadTabs = useThreadTabsStore((state) => state.close);
   const [deleting, setDeleting] = useState(false);
+  const [messageEdit, setMessageEdit] = useState<{
+    threadId: string;
+    id: string;
+    text: string;
+  } | null>(null);
+  // A new turn clears the server's undo point; hide the marker until the
+  // thread is read again.
+  const [rewindDismissedFor, setRewindDismissedFor] = useState<Thread | null>(
+    null,
+  );
+  const [undoingRewind, setUndoingRewind] = useState(false);
+  const [forking, setForking] = useState(false);
 
   const acknowledgeCurrentResponse = () => {
     acknowledgedAssistantId.current =
@@ -736,6 +748,57 @@ const ChatPage = () => {
     if (thread?.projectId) void refreshProjectTree();
   };
 
+  const activeMessageEdit =
+    messageEdit?.threadId === threadId ? messageEdit : null;
+  const canUndoRewind =
+    thread?.canUndoRewind === true && rewindDismissedFor !== thread;
+  const startTurn = () => {
+    acknowledgeCurrentResponse();
+    if (thread?.canUndoRewind) setRewindDismissedFor(thread);
+  };
+
+  const rewindTo = async (messageId: string) => {
+    const accepted = await confirm({
+      title: t("rewind.title"),
+      description: t("rewind.description"),
+      confirmLabel: t("rewind.confirm"),
+    });
+    if (!accepted) return;
+    setMessageEdit(null);
+    try {
+      await actions.rewindTo(messageId);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t("errors.rewind")));
+    }
+  };
+
+  const undoRewind = async () => {
+    if (undoingRewind) return;
+    setUndoingRewind(true);
+    try {
+      await actions.undoRewind();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t("errors.undoRewind")));
+    } finally {
+      setUndoingRewind(false);
+    }
+  };
+
+  const forkFrom = async (messageId: string) => {
+    if (forking) return;
+    setForking(true);
+    try {
+      const fork = await actions.forkFrom(messageId);
+      void refreshThreads();
+      if (fork.projectId) void refreshProjectTree();
+      router.push(`/agents/${fork.agentId}/chat/${fork.id}`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t("errors.fork")));
+    } finally {
+      setForking(false);
+    }
+  };
+
   return (
     <ArtifactWorkspace
       key={threadId}
@@ -1102,8 +1165,25 @@ const ChatPage = () => {
                   meta.agentArchived
                 }
                 onRegenerate={() => {
-                  acknowledgeCurrentResponse();
+                  startTurn();
                   actions.regenerate();
+                }}
+                turnActions={{
+                  onEdit: (id, text) => {
+                    setMessageEdit({ threadId, id, text });
+                  },
+                  onFork: (id) => {
+                    void forkFrom(id);
+                  },
+                  onRewind: (id) => {
+                    void rewindTo(id);
+                  },
+                }}
+                editingMessageId={activeMessageEdit?.id ?? null}
+                canUndoRewind={canUndoRewind}
+                undoingRewind={undoingRewind}
+                onUndoRewind={() => {
+                  void undoRewind();
                 }}
                 optimisticPrompt={visibleOptimisticPrompt}
                 emptyPrompt={thread?.firstMessageContent?.trim() || null}
@@ -1232,10 +1312,21 @@ const ChatPage = () => {
               agentId={agentId}
               draftKey={threadId}
               onSubmit={(message) => {
-                acknowledgeCurrentResponse();
+                startTurn();
                 return actions.send(message, {
                   fileStorage: acceptsFiles === true,
                 });
+              }}
+              messageEdit={activeMessageEdit}
+              onSubmitMessageEdit={(messageId, message) => {
+                startTurn();
+                return actions.send(message, {
+                  fileStorage: acceptsFiles === true,
+                  editMessageId: messageId,
+                });
+              }}
+              onEndMessageEdit={() => {
+                setMessageEdit(null);
               }}
               status={run.isLoading ? "streaming" : "ready"}
               queueMode={run.status === "streaming" && !run.isStopping}

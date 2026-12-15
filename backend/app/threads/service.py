@@ -21,8 +21,11 @@ from app.pagination import Page, PageParams, SortDirection
 from app.projects.service import ProjectService
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
+from app.runtime.checkpoint_repository import CheckpointRepository
+from app.runtime.checkpoints import checkpoint_thread_id, copy_as_head
 from app.runtime.runs.repository import RunRepository
 from app.runtime.runs.service import RunService
+from app.runtime.turns import find_turn
 from app.service import BaseService
 from app.skills.repository import SkillRepository
 from app.threads.models import ThreadDB, ThreadSource, ThreadToolMode
@@ -75,6 +78,7 @@ def _thread_with_agent(
             "agent_image_revision": agent_image_revision,
             "agent_archived": agent_archived,
             "is_unread": is_unread,
+            "can_undo_rewind": thread.rewind_restore_checkpoint_id is not None,
         },
     )
 
@@ -869,6 +873,115 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 kind=WorkspaceEventKind.projects,
             )
         return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def _ensure_idle(self, thread: ThreadDB, action: str) -> None:
+        runs = RunRepository(self.db, self.workspace_id)
+        if (
+            thread.awaiting_input
+            or await runs.get_active_for_thread(thread.id) is not None
+            or await runs.list_queued_prompts(thread.id)
+        ):
+            raise DomainValidationError(
+                f"Wait for the conversation to finish before you {action}."
+            )
+
+    async def rewind(self, thread_id: str, message_id: str) -> ThreadResponse:
+        """Take ``message_id``'s turn and everything after it out of the
+        conversation, without running anything.
+
+        The conversation it replaces stays in the checkpoints, and its head
+        is kept so the rewind can be undone until the next run. The
+        checkpoint write cannot be rolled back, so it goes first: a failure
+        afterwards loses the undo, never the rewind's consistency.
+        """
+        thread = await self._lock_editable(thread_id)
+        await self._ensure_idle(thread, "rewind it")
+        checkpoint_id = checkpoint_thread_id(self.workspace_id, thread_id)
+        async with get_checkpointer() as checkpointer:
+            point = await find_turn(checkpointer, checkpoint_id, message_id)
+            if point is None:
+                raise DomainValidationError(
+                    "This message is no longer part of the conversation."
+                )
+            await copy_as_head(checkpointer, checkpoint_id, point.before)
+        await self.repository.set_rewind_restore(thread_id, point.head)
+        await self._stage_conversation_changed(thread)
+        return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def undo_rewind(self, thread_id: str) -> ThreadResponse:
+        thread = await self._lock_editable(thread_id)
+        if thread.rewind_restore_checkpoint_id is None:
+            raise DomainValidationError("There is no rewind to undo.")
+        await self._ensure_idle(thread, "undo the rewind")
+        async with get_checkpointer() as checkpointer:
+            await copy_as_head(
+                checkpointer,
+                checkpoint_thread_id(self.workspace_id, thread_id),
+                thread.rewind_restore_checkpoint_id,
+            )
+        await self.repository.set_rewind_restore(thread_id, None)
+        await self._stage_conversation_changed(thread)
+        return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def fork(self, thread_id: str, message_id: str) -> ThreadResponse:
+        """A new conversation holding this one up to the end of
+        ``message_id``'s turn, with the same agent and settings. The source
+        is untouched; the fork starts without a sandbox."""
+        source = await self.get(thread_id)
+        source_checkpoint_id = checkpoint_thread_id(self.workspace_id, thread_id)
+        async with get_checkpointer() as checkpointer:
+            point = await find_turn(checkpointer, source_checkpoint_id, message_id)
+        if point is None:
+            raise DomainValidationError(
+                "This message is no longer part of the conversation."
+            )
+        if point.is_last:
+            await self._ensure_idle(source, "fork from its last message")
+        fork = ThreadDB(
+            workspace_id=self.workspace_id,
+            user_id=source.user_id,
+            agent_id=source.agent_id,
+            model_id=source.model_id,
+            reasoning_effort=source.reasoning_effort,
+            credential_source=source.credential_source,
+            first_message_content=source.first_message_content,
+            source=ThreadSource.web,
+            tool_mode=source.tool_mode,
+            memories_enabled=source.memories_enabled,
+            code_mode_enabled=source.code_mode_enabled,
+            project_id=source.project_id,
+            folder_id=source.folder_id,
+            notifications_enabled=source.notifications_enabled,
+            disabled_mcp_server_ids=list(source.disabled_mcp_server_ids),
+            disabled_skill_ids=list(source.disabled_skill_ids),
+            disabled_sandbox_ids=list(source.disabled_sandbox_ids),
+            disabled_subagent_ids=list(source.disabled_subagent_ids),
+            disabled_mcp_tools=dict(source.disabled_mcp_tools),
+        )
+        self.db.add(fork)
+        await self.db.flush()
+        await CheckpointRepository(self.db).copy_branch(
+            source_checkpoint_id,
+            checkpoint_thread_id(self.workspace_id, fork.id),
+            point.after,
+        )
+        await self._stage_conversation_changed(fork)
+        return await self.get_with_agent(fork.id, fork.user_id)
+
+    async def _stage_conversation_changed(self, thread: ThreadDB) -> None:
+        await stage_workspace_event(
+            self.db,
+            workspace_id=self.workspace_id,
+            kind=WorkspaceEventKind.threads,
+            target_user_id=thread.user_id,
+            thread_id=thread.id,
+        )
+        if thread.project_id is not None:
+            await stage_workspace_event(
+                self.db,
+                workspace_id=self.workspace_id,
+                kind=WorkspaceEventKind.projects,
+            )
 
     async def normalize_resource_ids(
         self,

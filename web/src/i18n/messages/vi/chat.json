@@ -289,6 +289,12 @@
 			"reviewTitle": "Một số tài nguyên của tác tử không khả dụng",
 			"viewTitle": "Xem tài nguyên của tác tử",
 			"connect": "Kết nối"
+		},
+		"messageEdit": {
+			"title": "Đang chỉnh sửa tin nhắn",
+			"hint": "Khi lưu, nội dung này được gửi làm tin nhắn mới nhất của bạn và bắt đầu lại từ đây.",
+			"cancel": "Hủy chỉnh sửa",
+			"busy": "Hãy chờ câu trả lời hiện tại hoàn tất trước khi lưu chỉnh sửa này."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Không thể xóa cuộc trò chuyện.",
 			"retryInitial": "Không thể thử lại tin nhắn ban đầu.",
 			"send": "Không thể gửi tin nhắn.",
-			"load": "Không thể tải cuộc trò chuyện này."
+			"load": "Không thể tải cuộc trò chuyện này.",
+			"rewind": "Không thể quay lại cuộc trò chuyện.",
+			"undoRewind": "Không thể hoàn tác việc quay lại.",
+			"fork": "Không thể rẽ nhánh cuộc trò chuyện."
 		},
 		"completion": {
 			"ownerOnly": "Chỉ chủ sở hữu cuộc trò chuyện mới có thể thay đổi trạng thái hoàn tất",
@@ -348,6 +357,11 @@
 			"admin": "Đang xem với tư cách quản trị viên, cuộc trò chuyện này thuộc về người dùng khác và chỉ đọc.",
 			"project": "Cuộc trò chuyện này được chia sẻ qua dự án của nó và chỉ đọc.",
 			"archived": "Tác tử liên kết với cuộc trò chuyện này đã được lưu trữ. Luồng này được giữ ở chế độ chỉ đọc để bạn vẫn có thể xem lại các tin nhắn cũ."
+		},
+		"rewind": {
+			"title": "Quay lại tin nhắn này?",
+			"description": "Tin nhắn này và mọi thứ sau đó sẽ bị xóa khỏi cuộc trò chuyện. Bạn có thể hoàn tác cho đến khi gửi tin nhắn mới. Các tệp do tác tử thay đổi sẽ không được khôi phục.",
+			"confirm": "Quay lại"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Kênh phụ",
 			"context": "ngữ cảnh",
 			"messages": "{count, plural, other {# tin nhắn}}"
+		},
+		"turnActions": {
+			"edit": "Chỉnh sửa từ đây",
+			"editHint": "Khi lưu, nội dung này được gửi làm tin nhắn mới nhất của bạn và bắt đầu lại từ đây.",
+			"fork": "Rẽ nhánh từ đây",
+			"forkHint": "Mở một cuộc trò chuyện mới với lịch sử đến điểm này. Cuộc trò chuyện hiện tại giữ nguyên.",
+			"rewind": "Quay lại đây",
+			"rewindHint": "Xóa tin nhắn này và mọi thứ sau đó, không chạy lại mô hình.",
+			"rewoundHere": "Đã quay lại đây",
+			"undoRewind": "Hoàn tác quay lại"
 		}
 	},
 	"elicitation": {

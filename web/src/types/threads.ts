@@ -58,6 +58,8 @@ export interface Thread {
 	disabledSkillIds?: string[];
 	disabledSandboxIds?: string[];
 	disabledSubagentIds?: string[];
+	/** A rewind can still be undone (until the next run). */
+	canUndoRewind?: boolean;
 	updatedAt?: string;
 }
 

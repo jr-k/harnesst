@@ -36,6 +36,7 @@ import {
 	KeyRoundIcon,
 	Loader2,
 	PaperclipIcon,
+	PencilIcon,
 	PlugIcon,
 	PlusIcon,
 	ScrollTextIcon,
@@ -414,6 +415,13 @@ interface ChatPromptInputProps {
 	onReopen?: () => void;
 	conversationMessages?: BaseMessage[];
 	loadLatestConversationMessages?: () => Promise<BaseMessage[]>;
+	// A sent user message being edited: saving restarts the conversation there.
+	messageEdit?: { id: string; text: string } | null;
+	onSubmitMessageEdit?: (
+		messageId: string,
+		message: PromptInputMessage,
+	) => Promise<void>;
+	onEndMessageEdit?: () => void;
 }
 
 const safeHttpUrl = (value: unknown): string | null => {
@@ -472,6 +480,9 @@ const ChatPromptInput = ({
 	onReopen,
 	conversationMessages,
 	loadLatestConversationMessages,
+	messageEdit = null,
+	onSubmitMessageEdit,
+	onEndMessageEdit,
 }: ChatPromptInputProps) => {
 	const t = useTranslations("chat.composer");
 	const tModes = useTranslations("chat.toolModes");
@@ -527,6 +538,11 @@ const ChatPromptInput = ({
 	const [preparingSubmission, setPreparingSubmission] = useState(false);
 	const configurationLocked = modelChangeDisabled || preparingSubmission;
 	const draftRef = useRef<string | null>(null);
+	// The draft the composer held before a message edit replaced it.
+	const messageEditDraftRef = useRef<string | null>(null);
+	const appliedMessageEditRef = useRef<string | null>(null);
+	const messageEditId = messageEdit?.id ?? null;
+	const messageEditText = messageEdit?.text ?? "";
 	const effectiveEditingId =
 		editingId && queuedPrompts.some((item) => item.id === editingId)
 			? editingId
@@ -1031,10 +1047,46 @@ const ChatPromptInput = ({
 					setThreadDraft(draftKey, draftRef.current);
 					draftRef.current = null;
 				}
+				if (messageEditDraftRef.current !== null) {
+					setThreadDraft(draftKey, messageEditDraftRef.current);
+					messageEditDraftRef.current = null;
+				}
 			};
 		},
 		[draftKey, setThreadDraft],
 	);
+
+	const readDraft = controller.textInput.draftValue;
+	useEffect(() => {
+		if (appliedMessageEditRef.current === messageEditId) return;
+		appliedMessageEditRef.current = messageEditId;
+		if (messageEditId === null) {
+			if (messageEditDraftRef.current !== null) {
+				setThreadDraft(draftKey, messageEditDraftRef.current);
+				messageEditDraftRef.current = null;
+			}
+			return;
+		}
+		messageEditDraftRef.current ??= readDraft(draftKey);
+		setThreadDraft(draftKey, messageEditText);
+		requestAnimationFrame(() => {
+			const textarea = textareaRef.current;
+			if (!textarea) return;
+			textarea.focus();
+			textarea.setSelectionRange(
+				textarea.value.length,
+				textarea.value.length,
+			);
+		});
+	}, [draftKey, messageEditId, messageEditText, readDraft, setThreadDraft]);
+
+	const cancelMessageEdit = () => {
+		if (messageEditDraftRef.current !== null) {
+			setThreadDraft(draftKey, messageEditDraftRef.current);
+			messageEditDraftRef.current = null;
+		}
+		onEndMessageEdit?.();
+	};
 
 	useEffect(() => {
 		setMobileOptionsOpen(false);
@@ -1098,6 +1150,39 @@ const ChatPromptInput = ({
 			} finally {
 				setBusyId(null);
 			}
+			return;
+		}
+		if (messageEditId !== null && onSubmitMessageEdit) {
+			if (!hasText) return;
+			if (queueMode || directRunLockRef.current) {
+				toast.error(t("messageEdit.busy"));
+				throw new Error("A run is active on this conversation");
+			}
+			const submittedDraft = controller.textInput.draftIdentity();
+			const draft = messageEditDraftRef.current;
+			directRunLockRef.current = true;
+			try {
+				await onSubmitMessageEdit(
+					messageEditId,
+					await withInvokedSkills(message),
+				);
+			} catch (error) {
+				toast.error(getApiErrorMessage(error, t("errors.send")));
+				throw error;
+			} finally {
+				directRunLockRef.current = false;
+			}
+			messageEditDraftRef.current = null;
+			const currentDraft = controller.textInput.draftIdentity();
+			if (
+				mountedRef.current &&
+				activeDraftKeyRef.current === draftKey &&
+				currentDraft.key === submittedDraft.key &&
+				currentDraft.revision === submittedDraft.revision
+			) {
+				setThreadDraft(draftKey, draft ?? "");
+			}
+			onEndMessageEdit?.();
 			return;
 		}
 		const sent = await withInvokedSkills(message);
@@ -1426,6 +1511,23 @@ const ChatPromptInput = ({
 						</button>
 					</div>
 				)}
+				{messageEditId !== null && !effectiveEditingId && (
+					<div className="mb-2 flex items-center gap-2 rounded-lg border border-sky-400/35 bg-sky-500/[0.07] px-3 py-2 text-[12px] font-medium text-sky-700 dark:text-sky-300">
+						<PencilIcon className="size-3.5 shrink-0" />
+						{t("messageEdit.title")}
+						<span className="min-w-0 flex-1 truncate text-sky-700/65 dark:text-sky-300/65">
+							{t("messageEdit.hint")}
+						</span>
+						<button
+							type="button"
+							onClick={cancelMessageEdit}
+							className="flex size-6 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-sky-500/10"
+							aria-label={t("messageEdit.cancel")}
+						>
+							<XIcon className="size-3.5" />
+						</button>
+					</div>
+				)}
 				<div className="relative">
 				{mobileOptionsOpen && (
 					<button
@@ -1486,7 +1588,7 @@ const ChatPromptInput = ({
 					"[&>[data-slot=input-group]]:bg-card",
 					"[&>[data-slot=input-group]]:shadow-composer",
 					"[&>[data-slot=input-group]]:transition-colors",
-					effectiveEditingId
+					effectiveEditingId || messageEditId !== null
 						? "[&>[data-slot=input-group]]:border-sky-400/65 [&>[data-slot=input-group]:focus-within]:border-sky-500"
 						: "[&>[data-slot=input-group]:focus-within]:border-brand",
 					// Remove default focus ring
@@ -1583,9 +1685,14 @@ const ChatPromptInput = ({
 							}
 							// Escape leaves edit mode without saving: the lease is
 							// released and the pre-edit draft comes back.
-							if (event.key !== "Escape" || !effectiveEditingId) return;
-							event.preventDefault();
-							cancelEdit();
+							if (event.key !== "Escape") return;
+							if (effectiveEditingId) {
+								event.preventDefault();
+								cancelEdit();
+							} else if (messageEditId !== null) {
+								event.preventDefault();
+								cancelMessageEdit();
+							}
 						}}
 						placeholder={
 							agentName ? t("placeholder.reply", { name: agentName }) : t("placeholder.default")

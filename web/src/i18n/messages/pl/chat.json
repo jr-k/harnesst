@@ -289,6 +289,12 @@
 			"reviewTitle": "Niektóre zasoby agenta są niedostępne",
 			"viewTitle": "Pokaż zasoby agenta",
 			"connect": "Połącz"
+		},
+		"messageEdit": {
+			"title": "Edycja wiadomości",
+			"hint": "Zapisanie wyśle to jako najnowszą wiadomość i uruchomi rozmowę od tego miejsca.",
+			"cancel": "Anuluj edycję",
+			"busy": "Poczekaj na zakończenie bieżącej odpowiedzi przed zapisaniem tej zmiany."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "Nie udało się usunąć rozmowy.",
 			"retryInitial": "Nie udało się ponowić pierwotnej wiadomości.",
 			"send": "Nie udało się wysłać wiadomości.",
-			"load": "Nie udało się wczytać tej rozmowy."
+			"load": "Nie udało się wczytać tej rozmowy.",
+			"rewind": "Nie udało się cofnąć rozmowy.",
+			"undoRewind": "Nie udało się anulować cofnięcia.",
+			"fork": "Nie udało się rozgałęzić rozmowy."
 		},
 		"completion": {
 			"ownerOnly": "Tylko właściciel rozmowy może zmienić jej stan zakończenia",
@@ -348,6 +357,11 @@
 			"admin": "Przeglądasz jako administrator: ta rozmowa należy do innego użytkownika i jest tylko do odczytu.",
 			"project": "Ta rozmowa jest udostępniona w ramach projektu i jest tylko do odczytu.",
 			"archived": "Agent powiązany z tą rozmową został zarchiwizowany. Rozmowa jest zachowana w trybie tylko do odczytu, abyś nadal mógł przejrzeć swoje wcześniejsze wiadomości."
+		},
+		"rewind": {
+			"title": "Cofnąć do tej wiadomości?",
+			"description": "Ta wiadomość i wszystko, co po niej, zostaną usunięte z rozmowy. Możesz to anulować, dopóki nie wyślesz nowej wiadomości. Pliki zmienione przez agenta nie zostaną przywrócone.",
+			"confirm": "Cofnij"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Kanał zewnętrzny",
 			"context": "kontekst",
 			"messages": "{count, plural, one {# wiadomość} few {# wiadomości} many {# wiadomości} other {# wiadomości}}"
+		},
+		"turnActions": {
+			"edit": "Edytuj od tego miejsca",
+			"editHint": "Zapisanie wyśle to jako najnowszą wiadomość i uruchomi rozmowę od tego miejsca.",
+			"fork": "Rozgałęź od tego miejsca",
+			"forkHint": "Otwiera nową rozmowę z historią do tego punktu. Ta rozmowa pozostaje bez zmian.",
+			"rewind": "Cofnij do tego miejsca",
+			"rewindHint": "Usuwa tę wiadomość i wszystko, co po niej, bez ponownego uruchamiania modelu.",
+			"rewoundHere": "Cofnięto do tego miejsca",
+			"undoRewind": "Anuluj cofnięcie"
 		}
 	},
 	"elicitation": {

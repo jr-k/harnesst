@@ -289,6 +289,12 @@
 			"reviewTitle": "Some agent resources are unavailable",
 			"viewTitle": "View agent resources",
 			"connect": "Connect"
+		},
+		"messageEdit": {
+			"title": "Editing message",
+			"hint": "Saving sends this as your latest message and restarts from here.",
+			"cancel": "Cancel editing",
+			"busy": "Wait for the current answer to finish before saving this edit."
 		}
 	},
 	"thread": {
@@ -303,7 +309,10 @@
 			"delete": "The conversation could not be deleted.",
 			"retryInitial": "The original message could not be retried.",
 			"send": "The message could not be sent.",
-			"load": "This conversation could not be loaded."
+			"load": "This conversation could not be loaded.",
+			"rewind": "The conversation could not be rewound.",
+			"undoRewind": "The rewind could not be undone.",
+			"fork": "The conversation could not be forked."
 		},
 		"completion": {
 			"ownerOnly": "Only the conversation owner can change completion",
@@ -348,6 +357,11 @@
 			"admin": "Viewing as admin, this conversation belongs to another user and is read-only.",
 			"project": "This conversation is shared through its project and is read-only.",
 			"archived": "The agent linked to this conversation has been archived. This thread is preserved as read-only so you can still review your past messages."
+		},
+		"rewind": {
+			"title": "Rewind to this message?",
+			"description": "This message and everything after it will be removed from the conversation. You can undo this until you send a new message. Files changed by the agent are not restored.",
+			"confirm": "Rewind"
 		}
 	},
 	"conversation": {
@@ -368,6 +382,16 @@
 			"fallback": "Side channel",
 			"context": "context",
 			"messages": "{count, plural, one {# message} other {# messages}}"
+		},
+		"turnActions": {
+			"edit": "Edit from here",
+			"editHint": "Saving sends this as your latest message and restarts from here.",
+			"fork": "Fork from here",
+			"forkHint": "Opens a new conversation with the history up to this point. This one stays unchanged.",
+			"rewind": "Rewind to here",
+			"rewindHint": "Removes this message and everything after it, without running the model again.",
+			"rewoundHere": "Rewound here",
+			"undoRewind": "Undo rewind"
 		}
 	},
 	"elicitation": {

@@ -31,7 +31,7 @@ def _rename_scope_elements(old: str, new: str) -> None:
     for table in OAUTH_SCOPE_TABLES:
         op.execute(
             sa.text(
-                f"UPDATE {table} SET scopes = ("  # noqa: S608 - constant table names
+                f"UPDATE {table} SET scopes = ("
                 "SELECT jsonb_agg(CASE WHEN scope = :old THEN :new ELSE scope END) "
                 "FROM jsonb_array_elements_text(scopes) AS scope"
                 ") WHERE scopes ? :old"

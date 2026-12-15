@@ -121,6 +121,7 @@ from app.runtime.toolset import (
     Toolset,
     sanitize_tool_name,
 )
+from app.runtime.turns import find_turn, is_host_notice
 from app.sandbox.provider import (
     BaseSandboxProvider,
     DeferredSandbox,
@@ -249,71 +250,6 @@ def message_attachment_ids(messages: object) -> set[str]:
 def input_attachment_ids(agent_input: dict | None) -> set[str]:
     messages = agent_input.get("messages") if isinstance(agent_input, dict) else None
     return message_attachment_ids(messages)
-
-
-@dataclass(frozen=True)
-class RegenerationPoint:
-    """Where a regeneration restarts the thread from, and with what.
-
-    ``checkpoint_id`` is the checkpoint to fork from — the last one *before*
-    the turn being redone. ``None`` means the turn being redone was the
-    thread's first, so there is nothing earlier to fork from and the thread
-    restarts from scratch instead. ``message`` is the user message that
-    opened the turn, re-sent as the fork's input under its original id, and
-    ``notices`` the host notices ahead of it, re-sent with it: the fork drops
-    them, and the run that made them (e.g. placing the files) won't again.
-    """
-
-    checkpoint_id: str | None
-    message: HumanMessage | None
-    notices: tuple[HumanMessage, ...] = ()
-
-
-async def get_regeneration_point(agent, config: dict) -> RegenerationPoint | None:
-    """Where to restart from when regenerating the last answer, or ``None``
-    when the thread has no turn to redo.
-
-    The turn's ``source="input"`` checkpoint is found in one history read; it
-    holds the user's message as a pending write. The fork target is that
-    checkpoint's **parent** — the end of the previous turn — not the input
-    checkpoint itself, and the message is re-sent as fresh input. Forking from
-    the input checkpoint would be the obvious choice and is wrong under
-    ``DeepAgentState``: langgraph copies the loaded checkpoint's pending
-    writes onto the fork checkpoint it creates, and the ``DeltaChannel``
-    replay then sees the user's message twice — once under each — so every
-    later turn (and every reader) shows the question duplicated. The parent
-    has no pending writes, so nothing is copied. Under ``add_messages`` both
-    forks are equivalent, since it forks from stored values, not writes.
-    """
-    async for state in agent.aget_state_history(
-        config, filter={"source": "input"}, limit=1
-    ):
-        # The input snapshot's values are the state *before* the message was
-        # applied (it sits in the snapshot's pending writes), so the turn's
-        # message is read off the thread's latest state instead: its last
-        # human message.
-        latest = await agent.aget_state(config)
-        messages = latest.values.get("messages", [])
-        at = next(
-            (
-                i
-                for i in reversed(range(len(messages)))
-                if isinstance(messages[i], HumanMessage)
-            ),
-            None,
-        )
-        message = None if at is None else messages[at]
-        start = at or 0
-        while start > 0 and _is_host_notice(messages[start - 1]):
-            start -= 1
-        notices = tuple(messages[start:at]) if at is not None else ()
-        parent = state.parent_config
-        return RegenerationPoint(
-            checkpoint_id=parent["configurable"]["checkpoint_id"] if parent else None,
-            message=message,
-            notices=notices,
-        )
-    return None
 
 
 def _append_system_prompt_context(system_prompt, context: str | None):
@@ -1402,7 +1338,6 @@ class Agent:
 
     async def _resolve_config(
         self,
-        agent,
         checkpointer,
         trigger: str | None,
         config_overrides: dict | None,
@@ -1411,41 +1346,55 @@ class Agent:
         """Build the run config, applying overrides and regeneration logic.
 
         Returns the config and the input to run with. Regenerating forks the
-        thread from before its last turn (see `get_regeneration_point`) and
-        re-sends the message that opened it. The client submits *no* input
-        for a regeneration — the documented `submit(null, …)` shape, so it
-        echoes nothing optimistically and the page keeps the question in
-        place while only the answer changes — and the server supplies the
-        message, under its original id, from the turn's input checkpoint. A
-        client that does re-send the message (Slack, older pages) is honoured
-        as-is. When the turn was the thread's first there is no earlier
+        thread from before its last turn (see `find_turn`) and re-sends the
+        message that opened it. The client submits *no* input for a
+        regeneration — the documented `submit(null, …)` shape, so it echoes
+        nothing optimistically and the page keeps the question in place while
+        only the answer changes — and the server supplies the message, under
+        its original id, from the latest state. A client that does re-send the
+        message (Slack, older pages) is honoured as-is. Editing forks from
+        before the turn of `configurable.message_id` instead, and its input
+        is the edited message, which replaces that turn and everything after
+        it. When the turn was the thread's first there is no earlier
         checkpoint: the thread's checkpoints are wiped and the message starts
         it over — the same outcome, with no history to fork from.
         """
         config = self._stream_config
         if config_overrides and config_overrides.get("configurable"):
             config["configurable"].update(config_overrides["configurable"])
+        edited_message_id = config["configurable"].pop("message_id", None)
+        has_input = isinstance(resolved_input, dict) and bool(
+            resolved_input.get("messages")
+        )
+        thread_id = config["configurable"]["thread_id"]
         if trigger == "regenerate-message":
-            point = await get_regeneration_point(agent, config)
-            has_input = isinstance(resolved_input, dict) and bool(
-                resolved_input.get("messages")
-            )
-            if point is None or (not has_input and point.message is None):
+            point = await find_turn(checkpointer, thread_id)
+            if point is None:
                 if not has_input:
                     raise DomainValidationError("Nothing to regenerate on this thread.")
-            else:
-                if not has_input:
-                    resolved_input = {"messages": [point.message]}
-                resolved_input = {
-                    **resolved_input,
-                    "messages": [*point.notices, *resolved_input["messages"]],
-                }
-                if point.checkpoint_id is None:
-                    await checkpointer.adelete_thread(
-                        checkpoint_thread_id(self.thread.workspace_id, self.thread.id)
-                    )
-                else:
-                    config["configurable"]["checkpoint_id"] = point.checkpoint_id
+                return config, resolved_input
+            if not has_input:
+                resolved_input = {"messages": [point.message]}
+            resolved_input = {
+                **resolved_input,
+                "messages": [*point.notices, *resolved_input["messages"]],
+            }
+        elif trigger == "edit-message":
+            if not isinstance(edited_message_id, str) or not has_input:
+                raise DomainValidationError(
+                    "Editing needs the message to edit and its new text."
+                )
+            point = await find_turn(checkpointer, thread_id, edited_message_id)
+            if point is None:
+                raise DomainValidationError(
+                    "This message is no longer part of the conversation."
+                )
+        else:
+            return config, resolved_input
+        if point.before is None:
+            await checkpointer.adelete_thread(thread_id)
+        else:
+            config["configurable"]["checkpoint_id"] = point.before
         return config, resolved_input
 
     @asynccontextmanager
@@ -1515,7 +1464,7 @@ class Agent:
             agent = self._build_agent(checkpointer, output_schema)
             resolved_input = self._resolve_input(agent_input, command)
             config, resolved_input = await self._resolve_config(
-                agent, checkpointer, trigger, config_overrides, resolved_input
+                checkpointer, trigger, config_overrides, resolved_input
             )
             if run_id is not None:
                 # langgraph copies config metadata onto every checkpoint.
@@ -1714,7 +1663,9 @@ class Agent:
         Args:
             agent_input: Graph input dict (e.g. {"messages": [{"type": "human", ...}]}) or None for resume.
             command: LangGraph Command dict (e.g. {"resume": {...}}) for HITL resume.
-            trigger: Optional trigger ("regenerate-message") for regeneration.
+            trigger: Optional trigger: "regenerate-message" redoes the last
+                turn, "edit-message" replaces the turn of
+                `configurable.message_id` with the input.
             config_overrides: Optional config dict with configurable overrides.
             output_schema: Optional JSON Schema; when set, the run produces a
                 `structured_response` in its final state (read via `read_run_result`).
@@ -1806,19 +1757,10 @@ def _with_host_notice(resolved_input, text: str, kind: str):
         message
         for message in resolved_input.get("messages", [])
         if not (
-            _is_host_notice(message)
-            and message.additional_kwargs["host_notice"] == kind
+            is_host_notice(message) and message.additional_kwargs["host_notice"] == kind
         )
     ]
     return {**resolved_input, "messages": [notice, *rest]}
-
-
-def _is_host_notice(message) -> bool:
-    return (
-        isinstance(message, HumanMessage)
-        and message.name == "host"
-        and "host_notice" in message.additional_kwargs
-    )
 
 
 def extract_invoke_result(
