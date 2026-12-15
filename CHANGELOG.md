@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.56](https://github.com/jr-k/harnesst/compare/v2026.12.55...v2026.12.56) (2026-12-15)
+
+
+### Features
+
+* **mcp:** manage and duplicate database connections from the Harnesst MCP server ([57ea5e6](https://github.com/jr-k/harnesst/commit/57ea5e607a9e6e877968ef00aa170a514042b7f4))
+
 ## [2026.12.55](https://github.com/jr-k/harnesst/compare/v2026.12.54...v2026.12.55) (2026-12-15)
 
 
