@@ -1,5 +1,18 @@
 # Changelog
 
+## [2026.12.60](https://github.com/jr-k/harnesst/compare/v2026.12.59...v2026.12.60) (2026-12-15)
+
+
+### Features
+
+* **chat:** confirm message copies with a toast ([3ab6c18](https://github.com/jr-k/harnesst/commit/3ab6c1823bf40c006b0830dcef40b19ee3e2aa6f))
+* **chat:** show turn actions next to the prompt date ([3ab6c18](https://github.com/jr-k/harnesst/commit/3ab6c1823bf40c006b0830dcef40b19ee3e2aa6f))
+
+
+### Bug Fixes
+
+* **chat:** collapse the thread map to an edge knob when the conversation column is narrow ([3ab6c18](https://github.com/jr-k/harnesst/commit/3ab6c1823bf40c006b0830dcef40b19ee3e2aa6f))
+
 ## [2026.12.59](https://github.com/jr-k/harnesst/compare/v2026.12.58...v2026.12.59) (2026-12-15)
 
 
