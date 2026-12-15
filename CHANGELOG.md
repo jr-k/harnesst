@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.59](https://github.com/jr-k/harnesst/compare/v2026.12.58...v2026.12.59) (2026-12-15)
+
+
+### Features
+
+* **threads:** rewind, edit, and fork from a conversation turn ([7431327](https://github.com/jr-k/harnesst/commit/74313272bf313d8c7c4156f38a6d943fc880fe85))
+
+
+### Bug Fixes
+
+* **settings:** offer only models the backend accepts as default or quick model ([#547](https://github.com/jr-k/harnesst/issues/547)) ([7de6d13](https://github.com/jr-k/harnesst/commit/7de6d13dc13a2c94cc55140984701d85a86c2510))
+
 ## [2026.12.58](https://github.com/jr-k/harnesst/compare/v2026.12.57...v2026.12.58) (2026-12-15)
 
 
