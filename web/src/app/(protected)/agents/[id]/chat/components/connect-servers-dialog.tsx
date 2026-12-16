@@ -60,7 +60,7 @@ interface ConnectServersDialogProps {
 	onOpenChange: (open: boolean) => void;
 	agentId: string;
 	disconnectedServers: MCPServer[];
-	onConnectionChange: () => void;
+	onConnectionChange: () => Promise<void>;
 	toolMode: ThreadToolMode | null;
 	resourceSettings: ThreadResourceSettings;
 	onResourceSettingsChange: (settings: ThreadResourceSettings) => void;
@@ -91,6 +91,7 @@ export function ConnectServersDialog({
 	const [loadFailedFor, setLoadFailedFor] = useState<string | null>(null);
 	const [connectedIds, setConnectedIds] = useState<Set<string>>(new Set());
 	const [connectingId, setConnectingId] = useState<string | null>(null);
+	const [checkingAgain, setCheckingAgain] = useState(false);
 	const [credentialsServer, setCredentialsServer] =
 		useState<AgentResourceMCPServer | null>(null);
 	const [searchQuery, setSearchQuery] = useState("");
@@ -303,10 +304,19 @@ export function ConnectServersDialog({
 		(serverId: string) => {
 			setConnectedIds((previous) => new Set(previous).add(serverId));
 			setConnectingId(null);
-			onConnectionChange();
+			void onConnectionChange();
 		},
 		[onConnectionChange],
 	);
+
+	const handleCheckAgain = useCallback(async () => {
+		setCheckingAgain(true);
+		try {
+			await onConnectionChange();
+		} finally {
+			setCheckingAgain(false);
+		}
+	}, [onConnectionChange]);
 
 	const handleConnect = useCallback(
 		async (server: AgentResourceMCPServer) => {
@@ -596,13 +606,23 @@ export function ConnectServersDialog({
 								>
 									{t("resourceWarning", { warning: resourceWarning })}
 								</p>
-								<button
-									type="button"
-									onClick={onConnectionChange}
-									className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline dark:text-amber-400"
-								>
-									{t("checkAgain")}
-								</button>
+								{checkingAgain ? (
+									<LoaderIcon
+										role="status"
+										aria-label={t("checkAgain")}
+										className="size-3.5 shrink-0 animate-spin text-warning dark:text-amber-400"
+									/>
+								) : (
+									<button
+										type="button"
+										onClick={() => {
+											void handleCheckAgain();
+										}}
+										className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-warning underline-offset-2 hover:underline dark:text-amber-400"
+									>
+										{t("checkAgain")}
+									</button>
+								)}
 							</div>
 						)}
 						{modeNotice && (

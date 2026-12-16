@@ -1362,7 +1362,7 @@ const ChatPage = () => {
               resourceWarning={resourceWarning}
               onAllConnected={() => {
                 actions.recheckSandbox();
-                refetchReady();
+                return refetchReady();
               }}
               resourceSettings={resourceSettings}
               onResourceSettingsChange={(settings) => {
@@ -1373,7 +1373,9 @@ const ChatPage = () => {
               loadLatestConversationMessages={actions.loadLatestMessages}
               queuedPrompts={promptQueue.items}
               queueLoading={promptQueue.isLoading}
-              onQueueAuthorizationRequired={refetchReady}
+              onQueueAuthorizationRequired={() => {
+                void refetchReady();
+              }}
               onEnqueue={async (message) => {
                 await promptQueue.enqueue(message, {
                   fileStorage: acceptsFiles === true,

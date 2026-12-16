@@ -13,7 +13,7 @@ interface AgentReadyState {
 	status: AgentReadyStatus;
 	/** Human-readable reason for a resource warning, when available. */
 	detail: string | null;
-	refetch: () => void;
+	refetch: () => Promise<void>;
 }
 
 export function useAgentConnectionStatus(
@@ -25,27 +25,14 @@ export function useAgentConnectionStatus(
 	const [disconnectedServers, setDisconnectedServers] = useState<string[]>([]);
 	const [status, setStatus] = useState<AgentReadyStatus>(null);
 	const [detail, setDetail] = useState<string | null>(null);
-	const [resolvedRequestKey, setResolvedRequestKey] = useState<string | null>(
-		null,
-	);
+	const [resolvedAgentId, setResolvedAgentId] = useState<string | null>(null);
 	const requestIdRef = useRef(0);
-	const requestKey = [
-		agentId ?? "",
-		resources?.toolMode ?? "agent_default",
-		"|",
-		...(resources?.disabledMcpServerIds ?? []),
-		"|",
-		...(resources?.disabledSandboxIds ?? []),
-		"|",
-		...(resources?.disabledSubagentIds ?? []),
-	].join(",");
 
-	const refetch = useCallback(() => {
+	const refetch = useCallback(async () => {
 		const requestedAgentId = agentId;
-		const requestedKey = requestKey;
 		const requestId = ++requestIdRef.current;
 		if (!requestedAgentId) return;
-		agentsApi
+		await agentsApi
 			.getAgentReadiness(requestedAgentId, resources)
 			.then((readiness) => {
 				if (requestId !== requestIdRef.current) return;
@@ -54,7 +41,7 @@ export function useAgentConnectionStatus(
 				setDisconnectedServers(readiness.disconnectedServers);
 				setStatus(readiness.status);
 				setDetail(readiness.detail ?? null);
-				setResolvedRequestKey(requestedKey);
+				setResolvedAgentId(requestedAgentId);
 			})
 			.catch(() => {
 				if (requestId !== requestIdRef.current) return;
@@ -63,24 +50,27 @@ export function useAgentConnectionStatus(
 				setDisconnectedServers([]);
 				setStatus("disconnected");
 				setDetail(getTranslator("hooks")("agentConnectionStatus.checkFailed"));
-				setResolvedRequestKey(requestedKey);
+				setResolvedAgentId(requestedAgentId);
 			});
-	}, [agentId, requestKey, resources]);
+	}, [agentId, resources]);
 
 	useEffect(() => {
-		refetch();
+		void refetch();
 		return () => {
 			requestIdRef.current += 1;
 		};
 	}, [refetch]);
 
-	const belongsToCurrentRequest = resolvedRequestKey === requestKey;
+	// A resource toggle keeps the previous answer on screen until the new one
+	// lands; only switching agents drops it.
+	const belongsToCurrentAgent =
+		agentId !== undefined && resolvedAgentId === agentId;
 	return {
-		ready: belongsToCurrentRequest ? ready : null,
-		acceptsFiles: belongsToCurrentRequest ? acceptsFiles : null,
-		disconnectedServers: belongsToCurrentRequest ? disconnectedServers : [],
-		status: belongsToCurrentRequest ? status : null,
-		detail: belongsToCurrentRequest ? detail : null,
+		ready: belongsToCurrentAgent ? ready : null,
+		acceptsFiles: belongsToCurrentAgent ? acceptsFiles : null,
+		disconnectedServers: belongsToCurrentAgent ? disconnectedServers : [],
+		status: belongsToCurrentAgent ? status : null,
+		detail: belongsToCurrentAgent ? detail : null,
 		refetch,
 	};
 }

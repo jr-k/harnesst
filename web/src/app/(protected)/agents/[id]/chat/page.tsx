@@ -479,9 +479,7 @@ const StarterChatPage = () => {
 						acceptsFiles={acceptsFiles}
 						disconnectedServers={disconnectedMcpServers}
 						resourceWarning={resourceWarning}
-						onAllConnected={() => {
-							refetchReady();
-						}}
+						onAllConnected={refetchReady}
 						resourceSettings={resourceSettings}
 						onResourceSettingsChange={(settings) => {
 							setResourceSettingsState({ agentId, settings });

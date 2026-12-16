@@ -396,7 +396,7 @@ interface ChatPromptInputProps {
 	acceptsFiles?: boolean | null;
 	disconnectedServers?: MCPServer[];
 	resourceWarning?: string | null;
-	onAllConnected?: () => void;
+	onAllConnected?: () => void | Promise<void>;
 	resourceSettings: ThreadResourceSettings;
 	onResourceSettingsChange: (settings: ThreadResourceSettings) => void;
 	resourceSettingsSaving?: boolean;
@@ -2427,7 +2427,9 @@ const ChatPromptInput = ({
 				onOpenChange={setConnectDialogOpen}
 				agentId={agentId}
 				disconnectedServers={disconnectedServers}
-				onConnectionChange={() => onAllConnected?.()}
+				onConnectionChange={async () => {
+					await onAllConnected?.();
+				}}
 				toolMode={effectiveThreadToolMode}
 				resourceSettings={resourceSettings}
 				onResourceSettingsChange={onResourceSettingsChange}
