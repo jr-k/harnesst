@@ -646,7 +646,11 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             raise
 
     async def update(self, thread_id: str, data: ThreadPatch) -> ThreadResponse:
-        thread = await self._lock_editable(thread_id)
+        # Not `_lock_editable`: the title is not part of the read-only
+        # conversation, so a completed thread can still be renamed.
+        thread = await self.repository.lock(thread_id)
+        if thread is None:
+            raise NotFoundError(self.not_found_message)
         await self.repository.update(thread, data)
         if thread.project_id is not None:
             await stage_workspace_event(
