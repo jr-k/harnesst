@@ -125,6 +125,10 @@ interface ProjectsState {
 	/** The user's own order of their projects, shown at once, rolled back on
 	 * failure. */
 	orderProjects: (projectIds: string[]) => Promise<void>;
+	/** Shown at once, rolled back on failure. */
+	setProjectFavorite: (projectId: string, favorite: boolean) => Promise<void>;
+	/** Uploads `file`, or removes the image when null. */
+	setProjectImage: (projectId: string, file: File | null) => Promise<void>;
 }
 
 function inOrder<T extends { id: string }>(items: T[], ids: string[]): T[] {
@@ -153,10 +157,14 @@ const projectFromTree = (project: ProjectTree): Project => ({
 	ownerId: project.ownerId,
 	name: project.name,
 	emoji: project.emoji,
+	color: project.color,
+	imageRevision: project.imageRevision,
+	group: project.group,
 	description: project.description,
 	visibility: project.visibility,
 	teamIds: project.teamIds,
 	canManage: project.canManage,
+	isFavorite: project.isFavorite,
 	createdAt: project.createdAt,
 	updatedAt: project.updatedAt,
 });
@@ -834,6 +842,56 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 		set((state) => ({
 			tree: inOrder(state.tree, ids),
 			projects: inOrder(state.projects, ids),
+		}));
+	},
+	setProjectFavorite: async (projectId, favorite) => {
+		const generation = getWorkspaceGeneration();
+		const apply = (isFavorite: boolean) => {
+			set((state) => ({
+				projects: state.projects.map((item) =>
+					item.id === projectId ? { ...item, isFavorite } : item,
+				),
+				tree: state.tree.map((item) =>
+					item.id === projectId ? { ...item, isFavorite } : item,
+				),
+				detailsById: state.detailsById[projectId]
+					? {
+							...state.detailsById,
+							[projectId]: { ...state.detailsById[projectId], isFavorite },
+						}
+					: state.detailsById,
+			}));
+		};
+		apply(favorite);
+		try {
+			await projectsApi.setProjectFavorite(projectId, favorite);
+		} catch (error) {
+			if (isCurrentWorkspaceGeneration(generation)) apply(!favorite);
+			throw error;
+		}
+	},
+	setProjectImage: async (projectId, file) => {
+		const generation = getWorkspaceGeneration();
+		let imageRevision: string | null = null;
+		if (file) {
+			imageRevision = await projectsApi.uploadProjectImage(projectId, file);
+		} else {
+			await projectsApi.deleteProjectImage(projectId);
+		}
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		set((state) => ({
+			projects: state.projects.map((item) =>
+				item.id === projectId ? { ...item, imageRevision } : item,
+			),
+			tree: state.tree.map((item) =>
+				item.id === projectId ? { ...item, imageRevision } : item,
+			),
+			detailsById: state.detailsById[projectId]
+				? {
+						...state.detailsById,
+						[projectId]: { ...state.detailsById[projectId], imageRevision },
+					}
+				: state.detailsById,
 		}));
 	},
 	deleteFolder: async (id) => {

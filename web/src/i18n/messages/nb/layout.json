@@ -132,6 +132,7 @@
 			"openPage": "Åpne prosjektsiden",
 			"openContext": "Åpne konteksten",
 			"openInstructions": "Åpne instruksjonene",
+			"detach": "Koble fra prosjektet",
 			"openAria": "Åpne prosjektet {label}",
 			"open": "Åpne prosjekt"
 		},
@@ -273,6 +274,7 @@
 		"today": "I dag",
 		"yesterday": "I går",
 		"lastWeek": "Siste 7 dager",
+		"lastMonth": "Siste 30 dager",
 		"earlier": "Tidligere",
 		"showMore": "Vis mer",
 		"showMoreCount": "Vis {count} til",
@@ -341,7 +343,22 @@
 		"changeColor": "Endre farge",
 		"folderColorError": "Mappefargen kunne ikke lagres.",
 		"moveTrigger": "Flytt utløser",
-		"noVisibilityMatch": "Ingen prosjekter matcher denne synligheten."
+		"noVisibilityMatch": "Ingen prosjekter matcher denne synligheten.",
+		"favorites": "Favoritter",
+		"allProjects": "Prosjekter",
+		"addFavorite": "Legg til i favoritter",
+		"removeFavorite": "Fjern fra favoritter",
+		"favoriteError": "Kunne ikke oppdatere favoritter",
+		"access": {
+			"label": "Hvem kan se det",
+			"sectionLabel": "Synlig for",
+			"personal": "Personlig",
+			"workspace": "Arbeidsområde",
+			"teamCount": "{count, plural, one {# team} other {# team}}",
+			"ownerOnly": "Bare eieren",
+			"everyone": "Alle i arbeidsområdet",
+			"manage": "Administrer tilgang"
+		}
 	},
 	"completion": {
 		"reopenAria": "Åpne samtalen igjen",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Bruk mappeikonet",
 		"descriptionPlaceholder": "Beskriv prosjektet, formålet og målene.",
 		"saveError": "Prosjektet kunne ikke lagres.",
-		"create": "Opprett prosjekt"
+		"create": "Opprett prosjekt",
+		"icon": "Ikon",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Farge",
+			"image": "Bilde"
+		},
+		"customColor": "Egendefinert farge",
+		"image": "Prosjektbilde"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Kunne ikke bytte arbeidsområde. Prøv igjen.",

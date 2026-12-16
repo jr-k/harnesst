@@ -55,6 +55,7 @@
 		"overloaded": "Modelleverandøren er overbelastet",
 		"providerError": "Modelleverandøren klarte ikke å svare",
 		"rateLimited": "Modelleverandøren begrenser antall forespørsler",
+		"requestRejected": "Modelleverandøren avviste forespørselen",
 		"unknown": "Det oppstod en feil.",
 		"unreachable": "Modelleverandøren kunne ikke nås"
 	},

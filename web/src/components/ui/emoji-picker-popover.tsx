@@ -11,6 +11,44 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 
+/** The bare picker, for surfaces that bring their own popover. */
+export function EmojiPickerPanel({
+	onSelect,
+}: {
+	onSelect: (emoji: string) => void;
+}) {
+	const { resolvedTheme } = useTheme();
+	const t = useTranslations("ui.emojiPicker");
+	const categories = [
+		{ category: Categories.SUGGESTED, name: t("categories.suggested") },
+		{ category: Categories.CUSTOM, name: t("categories.custom") },
+		{ category: Categories.SMILEYS_PEOPLE, name: t("categories.smileysPeople") },
+		{ category: Categories.ANIMALS_NATURE, name: t("categories.animalsNature") },
+		{ category: Categories.FOOD_DRINK, name: t("categories.foodDrink") },
+		{ category: Categories.TRAVEL_PLACES, name: t("categories.travelPlaces") },
+		{ category: Categories.ACTIVITIES, name: t("categories.activities") },
+		{ category: Categories.OBJECTS, name: t("categories.objects") },
+		{ category: Categories.SYMBOLS, name: t("categories.symbols") },
+		{ category: Categories.FLAGS, name: t("categories.flags") },
+	];
+
+	return (
+		<EmojiPicker
+			autoFocusSearch
+			onEmojiClick={(data) => {
+				onSelect(data.emoji);
+			}}
+			theme={resolvedTheme === "dark" ? Theme.DARK : Theme.LIGHT}
+			skinTonesDisabled
+			searchPlaceholder={t("search")}
+			searchClearButtonLabel={t("clear")}
+			categories={categories}
+			previewConfig={{ showPreview: false }}
+			style={{ border: "none", borderRadius: 0 }}
+		/>
+	);
+}
+
 /**
  * Portaled to the body so a dialog or a scroll container never clips it.
  * Selecting an emoji closes the popover and focus returns to the trigger.
@@ -32,21 +70,6 @@ export function EmojiPickerPopover({
 	footer?: ReactNode;
 	children: ReactNode;
 }) {
-	const { resolvedTheme } = useTheme();
-	const t = useTranslations("ui.emojiPicker");
-	const categories = [
-		{ category: Categories.SUGGESTED, name: t("categories.suggested") },
-		{ category: Categories.CUSTOM, name: t("categories.custom") },
-		{ category: Categories.SMILEYS_PEOPLE, name: t("categories.smileysPeople") },
-		{ category: Categories.ANIMALS_NATURE, name: t("categories.animalsNature") },
-		{ category: Categories.FOOD_DRINK, name: t("categories.foodDrink") },
-		{ category: Categories.TRAVEL_PLACES, name: t("categories.travelPlaces") },
-		{ category: Categories.ACTIVITIES, name: t("categories.activities") },
-		{ category: Categories.OBJECTS, name: t("categories.objects") },
-		{ category: Categories.SYMBOLS, name: t("categories.symbols") },
-		{ category: Categories.FLAGS, name: t("categories.flags") },
-	];
-
 	return (
 		<Popover open={open} onOpenChange={onOpenChange}>
 			<PopoverTrigger asChild>{children}</PopoverTrigger>
@@ -60,19 +83,11 @@ export function EmojiPickerPopover({
 				className="z-[80] w-auto overflow-hidden p-0 shadow-xl"
 			>
 				{header}
-				<EmojiPicker
-					autoFocusSearch
-					onEmojiClick={(data) => {
-						onSelect(data.emoji);
+				<EmojiPickerPanel
+					onSelect={(emoji) => {
+						onSelect(emoji);
 						onOpenChange(false);
 					}}
-					theme={resolvedTheme === "dark" ? Theme.DARK : Theme.LIGHT}
-					skinTonesDisabled
-					searchPlaceholder={t("search")}
-					searchClearButtonLabel={t("clear")}
-					categories={categories}
-					previewConfig={{ showPreview: false }}
-					style={{ border: "none", borderRadius: 0 }}
 				/>
 				{footer}
 			</PopoverContent>

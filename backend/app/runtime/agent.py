@@ -935,6 +935,8 @@ class Agent:
                 rejected = set(
                     thread.disabled_mcp_tools.get(str(binding.mcp_server_id), [])
                 )
+                if binding.tools is None and not rejected:
+                    return binding
                 return binding.model_copy(
                     update={
                         "tools": {

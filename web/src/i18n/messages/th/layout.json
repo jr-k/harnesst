@@ -132,6 +132,7 @@
 			"openPage": "เปิดหน้าโปรเจกต์",
 			"openContext": "เปิดบริบท",
 			"openInstructions": "เปิดคำสั่ง",
+			"detach": "นำออกจากโปรเจกต์",
 			"openAria": "เปิดโปรเจกต์ {label}",
 			"open": "เปิดโปรเจกต์"
 		},
@@ -273,6 +274,7 @@
 		"today": "วันนี้",
 		"yesterday": "เมื่อวาน",
 		"lastWeek": "7 วันที่ผ่านมา",
+		"lastMonth": "30 วันที่ผ่านมา",
 		"earlier": "ก่อนหน้านี้",
 		"showMore": "แสดงเพิ่มเติม",
 		"showMoreCount": "แสดงอีก {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "เปลี่ยนสี",
 		"folderColorError": "ไม่สามารถบันทึกสีโฟลเดอร์ได้",
 		"moveTrigger": "ย้ายทริกเกอร์",
-		"noVisibilityMatch": "ไม่มีโปรเจกต์ที่ตรงกับการมองเห็นนี้"
+		"noVisibilityMatch": "ไม่มีโปรเจกต์ที่ตรงกับการมองเห็นนี้",
+		"favorites": "รายการโปรด",
+		"allProjects": "โปรเจกต์",
+		"addFavorite": "เพิ่มในรายการโปรด",
+		"removeFavorite": "นำออกจากรายการโปรด",
+		"favoriteError": "ไม่สามารถอัปเดตรายการโปรดได้",
+		"access": {
+			"label": "ใครดูได้บ้าง",
+			"sectionLabel": "มองเห็นโดย",
+			"personal": "ส่วนตัว",
+			"workspace": "พื้นที่ทำงาน",
+			"teamCount": "{count, plural, other {# ทีม}}",
+			"ownerOnly": "เจ้าของเท่านั้น",
+			"everyone": "ทุกคนในพื้นที่ทำงาน",
+			"manage": "จัดการสิทธิ์เข้าถึง"
+		}
 	},
 	"completion": {
 		"reopenAria": "เปิดบทสนทนาอีกครั้ง",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "ใช้ไอคอนโฟลเดอร์",
 		"descriptionPlaceholder": "อธิบายโปรเจกต์ จุดประสงค์ และเป้าหมาย",
 		"saveError": "ไม่สามารถบันทึกโปรเจกต์ได้",
-		"create": "สร้างโปรเจกต์"
+		"create": "สร้างโปรเจกต์",
+		"icon": "ไอคอน",
+		"modes": {
+			"emoji": "อีโมจิ",
+			"color": "สี",
+			"image": "รูปภาพ"
+		},
+		"customColor": "สีที่กำหนดเอง",
+		"image": "รูปภาพโปรเจกต์"
 	},
 	"workspaceSwitcher": {
 		"switchError": "ไม่สามารถสลับเวิร์กสเปซได้ โปรดลองอีกครั้ง",

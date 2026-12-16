@@ -55,6 +55,7 @@
 		"overloaded": "Dostawca modelu jest przeciążony",
 		"providerError": "Dostawca modelu nie odpowiedział",
 		"rateLimited": "Dostawca modelu ogranicza liczbę żądań",
+		"requestRejected": "Dostawca modelu odrzucił żądanie",
 		"unknown": "Wystąpił błąd.",
 		"unreachable": "Nie udało się połączyć z dostawcą modelu"
 	},

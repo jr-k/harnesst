@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {Fiyatı olmayan bir modelde # çağrı} other {Fiyatı olmayan modellerde # çağrı}}",
 		"noCalls": "Bu dönemde model çağrısı yok",
 		"dailyAverage": "Günlük ortalama",
-		"setBudget": "Aylık bütçe belirle",
-		"overDays": "{count, plural, one {# gün boyunca} other {# gün boyunca}}",
-		"monthlyBudget": "Aylık bütçe",
-		"overBudget": "Bütçe aşıldı",
-		"onTrackToExceed": "Bütçeyi aşma yolunda",
-		"onTrack": "Bütçe dahilinde",
-		"ofBudget": "/ {amount}",
-		"used": "{percent} kullanıldı",
-		"projected": "Tahmini {amount}"
+		"overDays": "{count, plural, one {# gün boyunca} other {# gün boyunca}}"
 	},
 	"settings": {
 		"loadFailed": "Kullanım ayarları yüklenemedi.",
@@ -106,10 +98,7 @@
 		"title": "Kullanım ayarları",
 		"description": "Model fiyatları ABD doları cinsindendir. Maliyetler aşağıdaki kurla çalışma alanının para biriminde gösterilir ve aylık bütçeyle karşılaştırılır.",
 		"currency": "Para birimi",
-		"rate": "{currency} cinsinden 1 USD",
-		"budget": "Aylık bütçe ({currency})",
-		"noBudget": "Bütçe yok",
-		"budgetHint": "Bu ay bütçeyi aşma yolundaysa kullanım sayfası uyarır. Bütçe istemiyorsanız boş bırakın."
+		"rate": "{currency} cinsinden 1 USD"
 	},
 	"scopes": {
 		"personal": "Kullanımım",
@@ -121,7 +110,6 @@
 		"title": "Kullanım",
 		"introPersonal": "Sohbetlerden, tetikleyicilerden ve entegrasyonlardan gelen model çağrılarınızın token sayısı ve tahmini maliyeti.",
 		"intro": "Kanala, ajana, projeye ve tetikleyiciye göre her model çağrısının token sayısı ve tahmini maliyeti. Gerçekte neyin tükettiğini görün ve bütçeyi kontrol altında tutun.",
-		"currencyAndBudget": "Para birimi ve bütçe",
 		"scope": "Kapsam",
 		"interval": "Aralık",
 		"clearAll": "Tümünü temizle",

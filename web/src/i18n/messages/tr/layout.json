@@ -132,6 +132,7 @@
 			"openPage": "Proje sayfasını aç",
 			"openContext": "Bağlamı aç",
 			"openInstructions": "Talimatları aç",
+			"detach": "Projeden ayır",
 			"openAria": "{label} projesini aç",
 			"open": "Projeyi aç"
 		},
@@ -273,6 +274,7 @@
 		"today": "Bugün",
 		"yesterday": "Dün",
 		"lastWeek": "Son 7 gün",
+		"lastMonth": "Son 30 gün",
 		"earlier": "Daha önce",
 		"showMore": "Daha fazla göster",
 		"showMoreCount": "{count} tane daha göster",
@@ -341,7 +343,22 @@
 		"changeColor": "Rengi değiştir",
 		"folderColorError": "Klasör rengi kaydedilemedi.",
 		"moveTrigger": "Tetikleyiciyi taşı",
-		"noVisibilityMatch": "Bu görünürlükle eşleşen proje yok."
+		"noVisibilityMatch": "Bu görünürlükle eşleşen proje yok.",
+		"favorites": "Favoriler",
+		"allProjects": "Projeler",
+		"addFavorite": "Favorilere ekle",
+		"removeFavorite": "Favorilerden kaldır",
+		"favoriteError": "Favoriler güncellenemedi",
+		"access": {
+			"label": "Kimler görebilir",
+			"sectionLabel": "Görebilenler",
+			"personal": "Kişisel",
+			"workspace": "Çalışma alanı",
+			"teamCount": "{count, plural, one {# ekip} other {# ekip}}",
+			"ownerOnly": "Yalnızca sahibi",
+			"everyone": "Çalışma alanındaki herkes",
+			"manage": "Erişimi yönet"
+		}
 	},
 	"completion": {
 		"reopenAria": "Sohbeti yeniden aç",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Klasör simgesini kullan",
 		"descriptionPlaceholder": "Projeyi, amacını ve hedeflerini açıklayın.",
 		"saveError": "Proje kaydedilemedi.",
-		"create": "Proje oluştur"
+		"create": "Proje oluştur",
+		"icon": "Simge",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Renk",
+			"image": "Görsel"
+		},
+		"customColor": "Özel renk",
+		"image": "Proje görseli"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Çalışma alanı değiştirilemedi. Lütfen tekrar deneyin.",

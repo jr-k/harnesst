@@ -132,6 +132,7 @@
 			"openPage": "Öppna projektsidan",
 			"openContext": "Öppna kontext",
 			"openInstructions": "Öppna instruktioner",
+			"detach": "Koppla loss från projektet",
 			"openAria": "Öppna projektet {label}",
 			"open": "Öppna projekt"
 		},
@@ -273,6 +274,7 @@
 		"today": "I dag",
 		"yesterday": "I går",
 		"lastWeek": "Senaste 7 dagarna",
+		"lastMonth": "Senaste 30 dagarna",
 		"earlier": "Tidigare",
 		"showMore": "Visa fler",
 		"showMoreCount": "Visa {count} till",
@@ -341,7 +343,22 @@
 		"changeColor": "Ändra färg",
 		"folderColorError": "Mappens färg kunde inte sparas.",
 		"moveTrigger": "Flytta utlösare",
-		"noVisibilityMatch": "Inget projekt matchar den här synligheten."
+		"noVisibilityMatch": "Inget projekt matchar den här synligheten.",
+		"favorites": "Favoriter",
+		"allProjects": "Projekt",
+		"addFavorite": "Lägg till i favoriter",
+		"removeFavorite": "Ta bort från favoriter",
+		"favoriteError": "Det gick inte att uppdatera favoriter",
+		"access": {
+			"label": "Vem kan se det",
+			"sectionLabel": "Synlig för",
+			"personal": "Personlig",
+			"workspace": "Arbetsyta",
+			"teamCount": "{count, plural, one {# team} other {# team}}",
+			"ownerOnly": "Endast ägaren",
+			"everyone": "Alla i arbetsytan",
+			"manage": "Hantera åtkomst"
+		}
 	},
 	"completion": {
 		"reopenAria": "Öppna konversationen igen",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Använd mappikon",
 		"descriptionPlaceholder": "Beskriv projektet, dess syfte och mål.",
 		"saveError": "Projektet kunde inte sparas.",
-		"create": "Skapa projekt"
+		"create": "Skapa projekt",
+		"icon": "Ikon",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Färg",
+			"image": "Bild"
+		},
+		"customColor": "Anpassad färg",
+		"image": "Projektbild"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Arbetsytan kunde inte bytas. Försök igen.",

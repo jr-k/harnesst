@@ -22,7 +22,10 @@ import {
 	Palette,
 	Pencil,
 	Plus,
+	Settings2,
 	SquarePen,
+	Star,
+	StarOff,
 	Trash2,
 	Undo2,
 	Users,
@@ -30,7 +33,8 @@ import {
 import { toast } from "sonner";
 
 import { ProjectDndRow } from "@/components/projects/project-dnd-row";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
+import { ProjectGlyph } from "@/components/ui/project-glyph";
 import {
 	FolderColorPopover,
 	FolderIcon,
@@ -51,6 +55,7 @@ import {
 	type ProjectTriggerGroup,
 	TRIGGER_GROUP_PAGE_SIZE,
 } from "@/lib/project-folders";
+import { isDesktop } from "@/lib/desktop";
 import { compareTeams } from "@/lib/teams";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
@@ -193,9 +198,40 @@ export function ProjectsTree({
 		visibilityFilter === "all"
 			? projects
 			: projects.filter((project) => project.visibility === visibilityFilter);
+	const favoriteProjects = visibleProjects.filter(
+		(project) => project.isFavorite,
+	);
+	const otherProjects = visibleProjects.filter(
+		(project) => !project.isFavorite,
+	);
+	// Section labels only once something is pinned; otherwise the list reads
+	// as before.
+	const projectEntries: (
+		| { kind: "label"; label: string }
+		| { kind: "project"; project: ProjectTree }
+	)[] =
+		favoriteProjects.length === 0
+			? otherProjects.map((project) => ({ kind: "project", project }))
+			: [
+					{ kind: "label", label: t("favorites") },
+					...favoriteProjects.map((project) => ({
+						kind: "project" as const,
+						project,
+					})),
+					...(otherProjects.length > 0
+						? [{ kind: "label" as const, label: t("allProjects") }]
+						: []),
+					...otherProjects.map((project) => ({
+						kind: "project" as const,
+						project,
+					})),
+				];
 	const isLoading = useProjectsStore((state) => state.isLoading);
 	const deleteProject = useProjectsStore((state) => state.deleteProject);
 	const deleteFolder = useProjectsStore((state) => state.deleteFolder);
+	const setProjectFavorite = useProjectsStore(
+		(state) => state.setProjectFavorite,
+	);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
 	const recentThreads = useThreadsStore((state) => state.threads);
 	const setThreadCompleted = useThreadsStore(
@@ -310,6 +346,70 @@ export function ProjectsTree({
 		}
 	};
 
+	const toggleFavorite = async (project: ProjectTree) => {
+		try {
+			await setProjectFavorite(project.id, !project.isFavorite);
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, t("favoriteError")));
+		}
+	};
+
+	const accessMenuItem = (project: ProjectTree): DropdownItem => {
+		const projectTeams = project.teamIds
+			.flatMap((teamId) => teams.find((team) => team.id === teamId) ?? [])
+			.sort(compareTeams);
+		const audience: DropdownItem[] =
+			project.visibility === "personal"
+				? [{ label: t("access.ownerOnly"), icon: <LockKeyhole /> }]
+				: project.visibility === "workspace"
+					? [{ label: t("access.everyone"), icon: <Building2 /> }]
+					: projectTeams.length > 0
+						? projectTeams.map((team) => ({
+								label: team.name,
+								icon: <Users />,
+							}))
+						: [
+								{
+									label: t("access.teamCount", {
+										count: project.teamIds.length,
+									}),
+									icon: <Users />,
+								},
+							];
+		return {
+			label: t("access.label"),
+			icon:
+				project.visibility === "personal" ? (
+					<LockKeyhole />
+				) : project.visibility === "teams" ? (
+					<Users />
+				) : (
+					<Building2 />
+				),
+			description:
+				project.visibility === "teams"
+					? t("access.teamCount", { count: project.teamIds.length })
+					: t(`access.${project.visibility}`),
+			submenu: [
+				{ sectionLabel: t("access.sectionLabel") },
+				...audience,
+				...(project.canManage
+					? [
+							{ separator: true as const },
+							{
+								label: t("access.manage"),
+								icon: <Settings2 />,
+								onClick: () => {
+									setEditingProject(project);
+									setProjectDialogOpen(true);
+								},
+							},
+						]
+					: []),
+			],
+		};
+	};
+
 	const removeFolder = async (folder: ProjectFolder) => {
 		const accepted = await confirm({
 			title: t("deleteFolder.title", { name: folder.name }),
@@ -403,7 +503,21 @@ export function ProjectsTree({
 						{t("noVisibilityMatch")}
 					</li>
 				)}
-				{visibleProjects.map((project) => {
+				{projectEntries.map((entry, index) => {
+					if (entry.kind === "label") {
+						return (
+							<li
+								key={`label:${entry.label}`}
+								className={cn(
+									"px-2 pb-1 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:hidden",
+									index === 0 ? "pt-1" : "pt-3",
+								)}
+							>
+								{entry.label}
+							</li>
+						);
+					}
+					const { project } = entry;
 					const isOpen = expanded.has(project.id);
 					const isActive = activeProjectId === project.id;
 					const count =
@@ -453,16 +567,11 @@ export function ProjectsTree({
 									onClick={closeMobile}
 									className="flex min-w-0 flex-1 items-center gap-2 self-stretch pr-9 text-left"
 								>
-									{project.emoji ? (
-										<span
-											aria-hidden
-											className="flex size-4 shrink-0 items-center justify-center text-[14px]"
-										>
-											{project.emoji}
-										</span>
-									) : (
-										<Folder className="size-4 shrink-0 text-sidebar-active-icon" />
-									)}
+									<ProjectGlyph
+										project={project}
+										className="size-4 text-[14px]"
+										folderClassName="text-sidebar-active-icon"
+									/>
 									<span
 										className={cn(
 											"truncate text-[12.5px] text-sidebar-foreground",
@@ -513,6 +622,21 @@ export function ProjectsTree({
 															});
 														},
 													},
+												]
+											: []),
+										{ separator: true },
+										{
+											label: project.isFavorite
+												? t("removeFavorite")
+												: t("addFavorite"),
+											icon: project.isFavorite ? <StarOff /> : <Star />,
+											onClick: () => {
+												void toggleFavorite(project);
+											},
+										},
+										...(isDesktop ? [] : [accessMenuItem(project)]),
+										...(project.canManage
+											? [
 													{
 														label: t("editProject"),
 														icon: <Pencil />,
@@ -521,6 +645,7 @@ export function ProjectsTree({
 															setProjectDialogOpen(true);
 														},
 													},
+													{ separator: true as const },
 													{
 														label: t("deleteProject.confirm"),
 														icon: <Trash2 />,

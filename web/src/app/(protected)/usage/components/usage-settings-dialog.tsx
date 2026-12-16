@@ -33,7 +33,6 @@ export function UsageSettingsDialog({
 	const [settings, setSettings] = useState<UsageSettings | null>(null);
 	const [currency, setCurrency] = useState("EUR");
 	const [rate, setRate] = useState("");
-	const [budget, setBudget] = useState("");
 	const [saving, setSaving] = useState(false);
 
 	useEffect(() => {
@@ -45,7 +44,6 @@ export function UsageSettingsDialog({
 				setSettings(loaded);
 				setCurrency(loaded.currency);
 				setRate(String(loaded.usdRate));
-				setBudget(loaded.monthlyBudget === null ? "" : String(loaded.monthlyBudget));
 			})
 			.catch((error: unknown) => {
 				toast.error(getApiErrorMessage(error, t("loadFailed")));
@@ -57,9 +55,7 @@ export function UsageSettingsDialog({
 
 	const isUsd = currency === "USD";
 	const parsedRate = isUsd ? 1 : Number(rate.replace(",", "."));
-	const parsedBudget = budget.trim() === "" ? null : Number(budget.replace(",", "."));
 	const rateValid = Number.isFinite(parsedRate) && parsedRate > 0;
-	const budgetValid = parsedBudget === null || (Number.isFinite(parsedBudget) && parsedBudget > 0);
 
 	const handleSave = async () => {
 		setSaving(true);
@@ -67,7 +63,6 @@ export function UsageSettingsDialog({
 			const saved = await updateUsageSettings({
 				currency,
 				usdRate: parsedRate,
-				monthlyBudget: parsedBudget,
 			});
 			toast.success(t("saved"));
 			onSaved(saved);
@@ -124,24 +119,6 @@ export function UsageSettingsDialog({
 						</div>
 					</div>
 
-					<div className="grid gap-1.5">
-						<Label htmlFor="usage-budget">{t("budget", { currency })}</Label>
-						<Input
-							id="usage-budget"
-							inputMode="decimal"
-							placeholder={t("noBudget")}
-							value={budget}
-							disabled={!settings}
-							aria-invalid={!budgetValid}
-							onChange={(event) => {
-								setBudget(event.target.value);
-							}}
-						/>
-						<p className="text-[12px] text-meta dark:text-panel-dim">
-							{t("budgetHint")}
-						</p>
-					</div>
-
 					<DialogFooter>
 						<DialogButton
 							variant="outline"
@@ -151,7 +128,7 @@ export function UsageSettingsDialog({
 						>
 							{tc("cancel")}
 						</DialogButton>
-						<DialogButton type="submit" disabled={!settings || saving || !rateValid || !budgetValid}>
+						<DialogButton type="submit" disabled={!settings || saving || !rateValid}>
 							{saving ? tc("saving") : tc("save")}
 						</DialogButton>
 					</DialogFooter>

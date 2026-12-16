@@ -10,6 +10,7 @@ import {
 	Files,
 	Folder,
 	FolderInput,
+	FolderMinus,
 	LoaderCircle,
 	MoreHorizontal,
 	Pencil,
@@ -63,6 +64,7 @@ import type { ThreadCost } from "@/lib/api/resources/thread-costs";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { FadingText } from "@/components/ui/fading-text";
+import { ProjectGlyph } from "@/components/ui/project-glyph";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import {
@@ -692,6 +694,8 @@ export function useChatHeaderProject(
 			id: match.id,
 			name: match.name,
 			emoji: match.emoji,
+			color: match.color,
+			imageRevision: match.imageRevision,
 			folderId: folder?.id ?? null,
 			folderPath: folder ? getProjectFolderPath(folder, match.folders) : null,
 			href: folder
@@ -710,22 +714,6 @@ export function useChatHeaderProject(
 	);
 }
 
-function ProjectGlyph({
-	emoji,
-	className,
-}: {
-	emoji: string | null;
-	className?: string;
-}) {
-	return emoji ? (
-		<span aria-hidden className="shrink-0 leading-none">
-			{emoji}
-		</span>
-	) : (
-		<Folder className={`shrink-0 text-foreground dark:text-foreground ${className ?? ""}`} />
-	);
-}
-
 /**
  * Breadcrumb leading the header title: project, then folder. Desktop only
  * beside a title; `standalone` (no title yet) shows it everywhere.
@@ -734,6 +722,7 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 	const t = useTranslations("layout.chatHeader.project");
 	const project = useChatHeaderStore((state) => state.project);
 	const openPanel = useChatHeaderStore((state) => state.openProjectPanel);
+	const detachProject = useChatHeaderStore((state) => state.detachProject);
 	if (!project) return null;
 	const label = project.folderPath
 		? `${project.name} / ${project.folderPath}`
@@ -742,7 +731,11 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 		"flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:border-border hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 data-[state=open]:text-brand dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal dark:data-[state=open]:text-panel-terminal";
 	const chipContent = (
 		<>
-			<ProjectGlyph emoji={project.emoji} className="size-3.5" />
+			<ProjectGlyph
+				project={project}
+				className="size-3.5"
+				folderClassName="text-foreground dark:text-foreground"
+			/>
 			<span className="truncate">{project.name}</span>
 			{project.folderPath && (
 				<span className="hidden min-w-0 truncate font-medium text-meta lg:inline dark:text-panel-dim">
@@ -792,6 +785,16 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 								openPanel("instructions");
 							},
 						},
+						...(detachProject
+							? [
+									{ separator: true as const },
+									{
+										label: t("detach"),
+										icon: <FolderMinus />,
+										onClick: detachProject,
+									},
+								]
+							: []),
 					]}
 				/>
 			) : (
@@ -964,7 +967,11 @@ export function ChatMobileProjectRow({ onMove }: { onMove: () => void }) {
 						onClick={close}
 						className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold text-sidebar-foreground transition-colors hover:text-sidebar-active-icon"
 					>
-						<ProjectGlyph emoji={project.emoji} className="size-[18px]" />
+						<ProjectGlyph
+							project={project}
+							className="size-[18px]"
+							folderClassName="text-foreground dark:text-foreground"
+						/>
 						<span className="min-w-0">
 							<span className="block truncate">{project.name}</span>
 							{project.folderPath && (

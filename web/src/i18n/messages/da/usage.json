@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# kald til en model uden pris} other {# kald til modeller uden pris}}",
 		"noCalls": "Ingen modelkald i denne periode",
 		"dailyAverage": "Dagligt gennemsnit",
-		"setBudget": "Angiv et månedligt budget",
-		"overDays": "Over {count, plural, one {# dag} other {# dage}}",
-		"monthlyBudget": "Månedligt budget",
-		"overBudget": "Over budget",
-		"onTrackToExceed": "På vej til at overskride",
-		"onTrack": "På rette spor",
-		"ofBudget": "af {amount}",
-		"used": "{percent} brugt",
-		"projected": "Forventet {amount}"
+		"overDays": "Over {count, plural, one {# dag} other {# dage}}"
 	},
 	"settings": {
 		"loadFailed": "Forbrugsindstillingerne kunne ikke indlæses.",
@@ -106,10 +98,7 @@
 		"title": "Forbrugsindstillinger",
 		"description": "Modelpriser er i amerikanske dollar. Omkostninger vises i arbejdsområdets valuta med kursen nedenfor og sammenlignes med det månedlige budget.",
 		"currency": "Valuta",
-		"rate": "1 USD i {currency}",
-		"budget": "Månedligt budget ({currency})",
-		"noBudget": "Intet budget",
-		"budgetHint": "Forbrugssiden advarer, når denne måned er på vej til at overskride det. Lad feltet være tomt for intet budget."
+		"rate": "1 USD i {currency}"
 	},
 	"scopes": {
 		"personal": "Mit forbrug",
@@ -121,7 +110,6 @@
 		"title": "Forbrug",
 		"introPersonal": "Tokens og anslåede omkostninger for dine modelkald fra chats, triggere og integrationer.",
 		"intro": "Tokens og anslåede omkostninger for alle modelkald efter kanal, agent, projekt og trigger. Se, hvad der virkelig bruger ressourcer, og hold budgettet under kontrol.",
-		"currencyAndBudget": "Valuta og budget",
 		"scope": "Omfang",
 		"interval": "Interval",
 		"clearAll": "Ryd alle",

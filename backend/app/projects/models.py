@@ -3,7 +3,7 @@ from typing import Any
 from uuid import UUID
 
 import sqlalchemy as sa
-from sqlalchemy import JSON, Enum as SAEnum, Text
+from sqlalchemy import JSON, Enum as SAEnum, LargeBinary, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Column, Field, SQLModel, UniqueConstraint
 
@@ -20,6 +20,9 @@ class ProjectContextFileKind(StrEnum):
 class ProjectBase(SQLModel):
     name: str = Field(min_length=1, max_length=255, nullable=False)
     emoji: str | None = Field(default=None, max_length=10, nullable=True)
+    # `#RRGGBB`, shown as a dot when the project has neither image nor emoji.
+    color: str | None = Field(default=None, max_length=7, nullable=True)
+    group: str | None = Field(default=None, max_length=255, nullable=True, index=True)
     description: str = Field(
         default="",
         sa_column=Column(Text, nullable=False, server_default=""),
@@ -48,6 +51,24 @@ class ProjectDB(ProjectBase, BaseDBModel, table=True):
         sa_column=Column(Text, nullable=False, server_default=""),
     )
     revision: int = Field(default=1, nullable=False)
+    image_revision: UUID | None = Field(default=None, nullable=True)
+
+
+class ProjectImageDB(BaseDBModel, table=True):
+    __tablename__ = "project_images"
+    __table_args__ = (
+        UniqueConstraint("project_id", name="uq_project_image_project_id"),
+    )
+
+    project_id: UUID = Field(
+        foreign_key="projects.id",
+        ondelete="CASCADE",
+        nullable=False,
+        index=True,
+    )
+    data: bytes = Field(sa_column=Column(LargeBinary, nullable=False))
+    media_type: str = Field(max_length=50, nullable=False)
+    sha256: str = Field(max_length=64, nullable=False)
 
 
 class ProjectTeamDB(TimestampMixin, SQLModel, table=True):
@@ -88,6 +109,26 @@ class ProjectUserPositionDB(TimestampMixin, SQLModel, table=True):
         index=True,
     )
     position: int = Field(nullable=False)
+
+
+class ProjectUserFavoriteDB(TimestampMixin, SQLModel, table=True):
+    """A project a user pinned to the top of their own list."""
+
+    __tablename__ = "project_user_favorites"
+
+    user_id: UUID = Field(
+        foreign_key="users.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+    )
+    project_id: UUID = Field(
+        foreign_key="projects.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+        index=True,
+    )
 
 
 class ProjectFolderDB(BaseDBModel, table=True):

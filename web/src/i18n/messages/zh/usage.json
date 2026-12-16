@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, other {# 次调用使用了无价格的模型}}",
 		"noCalls": "此时间段内没有模型调用",
 		"dailyAverage": "日均",
-		"setBudget": "设置月度预算",
-		"overDays": "共 {count, plural, other {# 天}}",
-		"monthlyBudget": "月度预算",
-		"overBudget": "超出预算",
-		"onTrackToExceed": "预计将超出",
-		"onTrack": "符合预期",
-		"ofBudget": "共 {amount}",
-		"used": "已用 {percent}",
-		"projected": "预计 {amount}"
+		"overDays": "共 {count, plural, other {# 天}}"
 	},
 	"settings": {
 		"loadFailed": "加载用量设置失败。",
@@ -106,10 +98,7 @@
 		"title": "用量设置",
 		"description": "模型价格以美元计。费用按下方汇率以工作区货币显示，并与月度预算进行比较。",
 		"currency": "货币",
-		"rate": "1 USD 兑换 {currency}",
-		"budget": "月度预算（{currency}）",
-		"noBudget": "无预算",
-		"budgetHint": "当本月预计超出预算时，用量页面会发出提醒。留空表示不设预算。"
+		"rate": "1 USD 兑换 {currency}"
 	},
 	"scopes": {
 		"personal": "我的用量",
@@ -121,7 +110,6 @@
 		"title": "用量",
 		"introPersonal": "你在对话、触发器和集成中模型调用的 token 数和估算费用。",
 		"intro": "按渠道、智能体、项目和触发器查看每次模型调用的 token 数和估算费用。找出真正的消耗来源，控制好预算。",
-		"currencyAndBudget": "货币和预算",
 		"scope": "范围",
 		"interval": "间隔",
 		"clearAll": "全部清除",

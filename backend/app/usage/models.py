@@ -121,10 +121,6 @@ class UsageSettingsDB(BaseDBModel, table=True):
     __tablename__ = "workspace_usage_settings"
     __table_args__ = (
         CheckConstraint("usd_rate > 0", name="ck_workspace_usage_settings_rate"),
-        CheckConstraint(
-            "monthly_budget IS NULL OR monthly_budget > 0",
-            name="ck_workspace_usage_settings_budget",
-        ),
     )
 
     workspace_id: UUID = Field(
@@ -133,10 +129,63 @@ class UsageSettingsDB(BaseDBModel, table=True):
     currency: str = Field(sa_column=Column(String(3), nullable=False))
     # Display currency units per USD; catalog prices are USD.
     usd_rate: Decimal = Field(sa_column=Column(Numeric(12, 6), nullable=False))
-    # In the display currency.
-    monthly_budget: Decimal | None = Field(
-        default=None, sa_column=Column(Numeric(14, 2), nullable=True)
+
+
+class BudgetScope(StrEnum):
+    """What a budget caps. `per_user` applies the amount to each user apart."""
+
+    workspace = "workspace"
+    team = "team"
+    user = "user"
+    per_user = "per_user"
+    agent = "agent"
+    project = "project"
+    trigger = "trigger"
+    model = "model"
+    vendor = "vendor"
+    mcp = "mcp"
+    skill = "skill"
+
+
+# Scopes that need no `target`: they cover the whole workspace.
+UNTARGETED_SCOPES = frozenset({BudgetScope.workspace, BudgetScope.per_user})
+
+
+class BudgetPeriod(StrEnum):
+    """Calendar periods in the viewer's timezone; weeks start on Monday."""
+
+    day = "day"
+    week = "week"
+    month = "month"
+    quarter = "quarter"
+    year = "year"
+
+
+class UsageBudgetDB(BaseDBModel, table=True):
+    """A spending cap shown against usage. Budgets inform, they never block."""
+
+    __tablename__ = "usage_budgets"
+    __table_args__ = (
+        CheckConstraint("amount > 0", name="ck_usage_budgets_amount"),
+        CheckConstraint(
+            "(scope IN ('workspace', 'per_user')) = (target IS NULL)",
+            name="ck_usage_budgets_target",
+        ),
     )
+
+    workspace_id: UUID = Field(
+        foreign_key="workspaces.id", ondelete="CASCADE", nullable=False, index=True
+    )
+    name: str | None = Field(default=None, sa_column=Column(String(255), nullable=True))
+    scope: str = Field(sa_column=Column(String(32), nullable=False))
+    # Entity id, model id or vendor slug. No foreign key: a budget on a deleted
+    # entity keeps its history readable until someone removes it.
+    target: str | None = Field(
+        default=None, sa_column=Column(String(255), nullable=True)
+    )
+    period: str = Field(sa_column=Column(String(16), nullable=False))
+    # In the display currency.
+    amount: Decimal = Field(sa_column=Column(Numeric(14, 2), nullable=False))
 
 
 class UsageLedgerStateDB(SQLModel, table=True):

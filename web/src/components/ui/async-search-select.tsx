@@ -20,6 +20,8 @@ interface AsyncSearchSelectProps {
 	placeholder: string;
 	emptyValueLabel: string;
 	disabled?: boolean;
+	/** Keep the label for assistive technology only, when the form shows its own. */
+	hideLabel?: boolean;
 	loadOptions: (
 		query: string,
 		signal: AbortSignal,
@@ -34,6 +36,7 @@ export function AsyncSearchSelect({
 	placeholder,
 	emptyValueLabel,
 	disabled = false,
+	hideLabel = false,
 	loadOptions,
 	onChange,
 }: AsyncSearchSelectProps) {
@@ -85,7 +88,12 @@ export function AsyncSearchSelect({
 
 	return (
 		<label className="block min-w-0">
-			<span className="mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground">
+			<span
+				className={cn(
+					"mb-1.5 block text-[11px] font-semibold text-label dark:text-muted-foreground",
+					hideLabel && "sr-only",
+				)}
+			>
 				{label}
 			</span>
 			<DropdownMenuPrimitive.Root

@@ -132,6 +132,7 @@
 			"openPage": "प्रोजेक्ट पेज खोलें",
 			"openContext": "कॉन्टेक्स्ट खोलें",
 			"openInstructions": "निर्देश खोलें",
+			"detach": "प्रोजेक्ट से अलग करें",
 			"openAria": "प्रोजेक्ट {label} खोलें",
 			"open": "प्रोजेक्ट खोलें"
 		},
@@ -273,6 +274,7 @@
 		"today": "आज",
 		"yesterday": "कल",
 		"lastWeek": "पिछले 7 दिन",
+		"lastMonth": "पिछले 30 दिन",
 		"earlier": "पहले",
 		"showMore": "और दिखाएँ",
 		"showMoreCount": "{count} और दिखाएँ",
@@ -341,7 +343,22 @@
 		"changeColor": "रंग बदलें",
 		"folderColorError": "फ़ोल्डर का रंग सहेजा नहीं जा सका।",
 		"moveTrigger": "ट्रिगर ले जाएँ",
-		"noVisibilityMatch": "इस दृश्यता से कोई प्रोजेक्ट मेल नहीं खाता।"
+		"noVisibilityMatch": "इस दृश्यता से कोई प्रोजेक्ट मेल नहीं खाता।",
+		"favorites": "पसंदीदा",
+		"allProjects": "प्रोजेक्ट",
+		"addFavorite": "पसंदीदा में जोड़ें",
+		"removeFavorite": "पसंदीदा से हटाएँ",
+		"favoriteError": "पसंदीदा अपडेट नहीं हो सके",
+		"access": {
+			"label": "कौन देख सकता है",
+			"sectionLabel": "किसे दिखता है",
+			"personal": "व्यक्तिगत",
+			"workspace": "वर्कस्पेस",
+			"teamCount": "{count, plural, one {# टीम} other {# टीमें}}",
+			"ownerOnly": "केवल स्वामी",
+			"everyone": "वर्कस्पेस में सभी",
+			"manage": "एक्सेस प्रबंधित करें"
+		}
 	},
 	"completion": {
 		"reopenAria": "बातचीत फिर से खोलें",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "फ़ोल्डर आइकन का उपयोग करें",
 		"descriptionPlaceholder": "प्रोजेक्ट, उसका उद्देश्य और उसके लक्ष्यों का वर्णन करें।",
 		"saveError": "प्रोजेक्ट सहेजा नहीं जा सका।",
-		"create": "प्रोजेक्ट बनाएँ"
+		"create": "प्रोजेक्ट बनाएँ",
+		"icon": "आइकन",
+		"modes": {
+			"emoji": "इमोजी",
+			"color": "रंग",
+			"image": "छवि"
+		},
+		"customColor": "कस्टम रंग",
+		"image": "प्रोजेक्ट छवि"
 	},
 	"workspaceSwitcher": {
 		"switchError": "वर्कस्पेस नहीं बदल सके। कृपया फिर से कोशिश करें।",

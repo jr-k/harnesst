@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# kall til en modell uten pris} other {# kall til modeller uten pris}}",
 		"noCalls": "Ingen modellkall i denne perioden",
 		"dailyAverage": "Daglig snitt",
-		"setBudget": "Angi et månedsbudsjett",
-		"overDays": "Over {count, plural, one {# dag} other {# dager}}",
-		"monthlyBudget": "Månedsbudsjett",
-		"overBudget": "Over budsjett",
-		"onTrackToExceed": "På vei til å overskride",
-		"onTrack": "I rute",
-		"ofBudget": "av {amount}",
-		"used": "{percent} brukt",
-		"projected": "Forventet {amount}"
+		"overDays": "Over {count, plural, one {# dag} other {# dager}}"
 	},
 	"settings": {
 		"loadFailed": "Kunne ikke laste inn bruksinnstillingene.",
@@ -106,10 +98,7 @@
 		"title": "Bruksinnstillinger",
 		"description": "Modellprisene er i amerikanske dollar. Kostnadene vises i arbeidsområdets valuta med kursen nedenfor, og sammenlignes med månedsbudsjettet.",
 		"currency": "Valuta",
-		"rate": "1 USD i {currency}",
-		"budget": "Månedsbudsjett ({currency})",
-		"noBudget": "Intet budsjett",
-		"budgetHint": "Brukssiden advarer når denne måneden ligger an til å overskride det. La stå tomt for intet budsjett."
+		"rate": "1 USD i {currency}"
 	},
 	"scopes": {
 		"personal": "Min bruk",
@@ -121,7 +110,6 @@
 		"title": "Bruk",
 		"introPersonal": "Tokens og estimert kostnad for modellkallene dine, fra chatter, utløsere og integrasjoner.",
 		"intro": "Tokens og estimert kostnad for hvert modellkall, etter kanal, agent, prosjekt og utløser. Se hva som faktisk forbruker mest, og hold budsjettet under kontroll.",
-		"currencyAndBudget": "Valuta og budsjett",
 		"scope": "Omfang",
 		"interval": "Intervall",
 		"clearAll": "Fjern alle",

@@ -55,6 +55,7 @@
 		"overloaded": "The model provider is overloaded",
 		"providerError": "The model provider failed to answer",
 		"rateLimited": "The model provider is rate limiting requests",
+		"requestRejected": "The model provider rejected the request",
 		"unknown": "An error occurred.",
 		"unreachable": "The model provider could not be reached"
 	},

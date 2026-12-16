@@ -17,6 +17,7 @@ from langchain_core.exceptions import (
     ModelAuthenticationError,
     ModelConnectionError,
     ModelError,
+    ModelInvalidRequestError,
     ModelNotFoundError,
     ModelPermissionDeniedError,
     ModelRateLimitError,
@@ -87,6 +88,20 @@ def context_overflow_error(text: str) -> str:
     )
 
 
+def _provider_reason(exc: BaseException) -> str | None:
+    """The provider's own sentence from an error body (`{"error": {"message":
+    ...}}` for Anthropic, the inner error object for OpenAI)."""
+    body = getattr(exc, "body", None)
+    if not isinstance(body, dict):
+        return None
+    if isinstance(body.get("error"), dict):
+        body = body["error"]
+    message = body.get("message")
+    if not isinstance(message, str) or not message.strip():
+        return None
+    return message.strip().rstrip(".")
+
+
 def _is_overloaded(exc: BaseException) -> bool:
     status = getattr(exc, "status_code", None)
     return status in (503, 529) or "overloaded" in str(exc).lower()
@@ -137,5 +152,13 @@ def describe_model_error(exc: BaseException) -> str | None:
             return (
                 "Model not found: the provider no longer serves this model. "
                 "Switch to another model."
+            )
+        if isinstance(error, ModelInvalidRequestError):
+            reason = _provider_reason(error)
+            return (
+                "Model request rejected: the provider refused to process this "
+                "conversation. Send your message again, or start a new "
+                "conversation if it keeps failing."
+                + (f" Provider message: {reason}." if reason else "")
             )
     return None

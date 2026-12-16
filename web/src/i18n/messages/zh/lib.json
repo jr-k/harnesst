@@ -55,6 +55,7 @@
 		"overloaded": "模型提供商负载过高",
 		"providerError": "模型提供商未能回答",
 		"rateLimited": "模型提供商正在限制请求频率",
+		"requestRejected": "模型提供商拒绝了该请求",
 		"unknown": "发生错误。",
 		"unreachable": "无法连接到模型提供商"
 	},

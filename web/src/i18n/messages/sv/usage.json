@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# anrop till en modell utan pris} other {# anrop till modeller utan pris}}",
 		"noCalls": "Inga modellanrop under den här perioden",
 		"dailyAverage": "Dagligt snitt",
-		"setBudget": "Ange en månadsbudget",
-		"overDays": "Över {count, plural, one {# dag} other {# dagar}}",
-		"monthlyBudget": "Månadsbudget",
-		"overBudget": "Över budget",
-		"onTrackToExceed": "På väg att överskridas",
-		"onTrack": "Enligt plan",
-		"ofBudget": "av {amount}",
-		"used": "{percent} använt",
-		"projected": "Prognos {amount}"
+		"overDays": "Över {count, plural, one {# dag} other {# dagar}}"
 	},
 	"settings": {
 		"loadFailed": "Användningsinställningarna kunde inte läsas in.",
@@ -106,10 +98,7 @@
 		"title": "Användningsinställningar",
 		"description": "Modellpriser anges i amerikanska dollar. Kostnader visas i arbetsytans valuta med kursen nedan och jämförs med månadsbudgeten.",
 		"currency": "Valuta",
-		"rate": "1 USD i {currency}",
-		"budget": "Månadsbudget ({currency})",
-		"noBudget": "Ingen budget",
-		"budgetHint": "Användningssidan varnar när den här månaden är på väg att överskrida den. Lämna tomt för ingen budget."
+		"rate": "1 USD i {currency}"
 	},
 	"scopes": {
 		"personal": "Min användning",
@@ -121,7 +110,6 @@
 		"title": "Användning",
 		"introPersonal": "Tokens och uppskattad kostnad för dina modellanrop från chattar, utlösare och integrationer.",
 		"intro": "Tokens och uppskattad kostnad för alla modellanrop per kanal, agent, projekt och utlösare. Se vad som verkligen förbrukar och håll budgeten under kontroll.",
-		"currencyAndBudget": "Valuta och budget",
 		"scope": "Omfång",
 		"interval": "Intervall",
 		"clearAll": "Rensa alla",

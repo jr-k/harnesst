@@ -5,7 +5,7 @@ import unicodedata
 from collections.abc import Callable
 from pathlib import PurePosixPath
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import Depends
 from sqlalchemy.exc import IntegrityError
@@ -27,6 +27,7 @@ from app.projects.models import (
     ProjectContextFolderDB,
     ProjectDB,
     ProjectFolderDB,
+    ProjectImageDB,
 )
 from app.projects.repository import ProjectRepository
 from app.projects.runtime import (
@@ -81,6 +82,7 @@ from app.teams.repository import TeamRepository
 from app.threads.transcripts import load_transcripts
 from app.triggers.models import TriggerDB
 from app.users.models import UserDB, WorkspaceRole
+from app.utils.images import ProcessedImage
 from app.visibility import (
     ResourceVisibility,
     audience_contains,
@@ -296,6 +298,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         project: ProjectDB,
         user: UserDB,
         team_ids: list[UUID] | None = None,
+        favorite_ids: set[UUID] | None = None,
     ) -> ProjectResponse:
         return ProjectResponse.model_validate(
             project,
@@ -304,6 +307,9 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 if team_ids is not None
                 else await self._team_ids(project),
                 "can_manage": self._can_manage(project, user),
+                "is_favorite": project.id in favorite_ids
+                if favorite_ids is not None
+                else await self.repository.is_user_favorite(user.id, project.id),
             },
         )
 
@@ -432,8 +438,11 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 user=user,
             )
         ]
+        favorite_ids = await self.repository.list_user_favorite_ids(user.id)
         responses = [
-            await self._response(project, user, team_ids.get(project.id, []))
+            await self._response(
+                project, user, team_ids.get(project.id, []), favorite_ids
+            )
             for project in visible
         ]
         if query:
@@ -502,6 +511,44 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         await self._stage_events()
         return await self.list(user)
 
+    async def set_favorite(
+        self, project_id: UUID, user: UserDB, *, favorite: bool
+    ) -> ProjectResponse:
+        """Pin or unpin a project in the caller's own list."""
+        project = await self.get_visible(project_id, user)
+        await self.repository.set_user_favorite(user.id, project.id, favorite)
+        await self._stage_events()
+        return await self._response(project, user)
+
+    async def get_image(self, project_id: UUID, user: UserDB) -> ProjectImageDB:
+        project = await self.get_visible(project_id, user)
+        image = await self.repository.get_image(project.id)
+        if image is None:
+            raise NotFoundError("Project image not found")
+        return image
+
+    async def set_image(
+        self, project_id: UUID, user: UserDB, image: ProcessedImage
+    ) -> UUID:
+        project = await self.get_visible(project_id, user)
+        self._ensure_can_manage(project, user)
+        revision = uuid4()
+        await self.repository.set_image(
+            project.id,
+            data=image.data,
+            media_type=image.media_type,
+            sha256=image.sha256,
+            revision=revision,
+        )
+        await self._stage_events()
+        return revision
+
+    async def delete_image(self, project_id: UUID, user: UserDB) -> None:
+        project = await self.get_visible(project_id, user)
+        self._ensure_can_manage(project, user)
+        await self.repository.delete_image(project.id)
+        await self._stage_events()
+
     async def get(self, project_id: UUID, user: UserDB) -> ProjectResponse:
         project = await self.get_visible(project_id, user)
         return await self._response(project, user)
@@ -534,6 +581,8 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             owner_id=owner.id,
             name=data.name,
             emoji=data.emoji,
+            color=data.color,
+            group=data.group,
             description=data.description,
             visibility=data.visibility,
         )

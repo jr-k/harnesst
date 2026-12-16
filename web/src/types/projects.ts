@@ -9,10 +9,17 @@ export interface Project {
 	ownerId: string;
 	name: string;
 	emoji: string | null;
+	/** `#RRGGBB`, shown as a dot when there is neither image nor emoji. */
+	color: string | null;
+	/** Set while an image is uploaded; it wins over emoji and color. */
+	imageRevision: string | null;
+	group: string | null;
 	description: string;
 	visibility: ResourceVisibility;
 	teamIds: string[];
 	canManage: boolean;
+	/** Pinned by the current user; each user has their own favorites. */
+	isFavorite: boolean;
 	createdAt: string;
 	updatedAt: string;
 }
@@ -326,6 +333,8 @@ export interface ProjectTodoItemPatch {
 export interface ProjectWrite {
 	name: string;
 	emoji: string | null;
+	color: string | null;
+	group: string | null;
 	description: string;
 	visibility: ResourceVisibility;
 	teamIds: string[];

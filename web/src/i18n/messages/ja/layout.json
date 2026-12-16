@@ -132,6 +132,7 @@
 			"openPage": "プロジェクトページを開く",
 			"openContext": "コンテキストを開く",
 			"openInstructions": "指示を開く",
+			"detach": "プロジェクトから外す",
 			"openAria": "プロジェクト {label} を開く",
 			"open": "プロジェクトを開く"
 		},
@@ -273,6 +274,7 @@
 		"today": "今日",
 		"yesterday": "昨日",
 		"lastWeek": "過去7日間",
+		"lastMonth": "過去30日間",
 		"earlier": "それ以前",
 		"showMore": "さらに表示",
 		"showMoreCount": "さらに{count}件を表示",
@@ -341,7 +343,22 @@
 		"changeColor": "色を変更",
 		"folderColorError": "フォルダーの色を保存できませんでした。",
 		"moveTrigger": "トリガーを移動",
-		"noVisibilityMatch": "この公開範囲に一致するプロジェクトはありません。"
+		"noVisibilityMatch": "この公開範囲に一致するプロジェクトはありません。",
+		"favorites": "お気に入り",
+		"allProjects": "プロジェクト",
+		"addFavorite": "お気に入りに追加",
+		"removeFavorite": "お気に入りから削除",
+		"favoriteError": "お気に入りを更新できませんでした",
+		"access": {
+			"label": "閲覧できる人",
+			"sectionLabel": "表示対象",
+			"personal": "個人",
+			"workspace": "ワークスペース",
+			"teamCount": "{count, plural, other {#チーム}}",
+			"ownerOnly": "オーナーのみ",
+			"everyone": "ワークスペースの全員",
+			"manage": "アクセスを管理"
+		}
 	},
 	"completion": {
 		"reopenAria": "会話を再開",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "フォルダーアイコンを使用",
 		"descriptionPlaceholder": "プロジェクトの内容、目的、目標を説明してください。",
 		"saveError": "プロジェクトを保存できませんでした。",
-		"create": "プロジェクトを作成"
+		"create": "プロジェクトを作成",
+		"icon": "アイコン",
+		"modes": {
+			"emoji": "絵文字",
+			"color": "色",
+			"image": "画像"
+		},
+		"customColor": "カスタムカラー",
+		"image": "プロジェクト画像"
 	},
 	"workspaceSwitcher": {
 		"switchError": "ワークスペースを切り替えられませんでした。もう一度お試しください。",

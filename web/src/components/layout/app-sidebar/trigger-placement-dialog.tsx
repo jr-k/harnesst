@@ -13,6 +13,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { ProjectGlyph } from "@/components/ui/project-glyph";
 import { Select } from "@/components/ui/select";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getProjectFolderPath } from "@/lib/project-folders";
@@ -92,9 +93,10 @@ export function TriggerPlacementDialog({
 								...projects.map((project) => ({
 									value: project.id,
 									label: project.name,
-									icon: project.emoji ? (
-										<span className="text-[13px] leading-none">{project.emoji}</span>
-									) : undefined,
+									icon:
+										project.emoji || project.color || project.imageRevision ? (
+											<ProjectGlyph project={project} className="size-3.5 text-[13px]" />
+										) : undefined,
 								})),
 							]}
 							onChange={(nextProjectId) => {

@@ -132,6 +132,7 @@
 			"openPage": "فتح صفحة المشروع",
 			"openContext": "فتح السياق",
 			"openInstructions": "فتح التعليمات",
+			"detach": "فصل عن المشروع",
 			"openAria": "فتح المشروع {label}",
 			"open": "فتح المشروع"
 		},
@@ -273,6 +274,7 @@
 		"today": "اليوم",
 		"yesterday": "أمس",
 		"lastWeek": "آخر 7 أيام",
+		"lastMonth": "آخر 30 يومًا",
 		"earlier": "سابقًا",
 		"showMore": "عرض المزيد",
 		"showMoreCount": "عرض {count} أخرى",
@@ -341,7 +343,22 @@
 		"changeColor": "تغيير اللون",
 		"folderColorError": "تعذّر حفظ لون المجلد.",
 		"moveTrigger": "نقل المُشغِّل",
-		"noVisibilityMatch": "لا يوجد مشروع يطابق هذا الظهور."
+		"noVisibilityMatch": "لا يوجد مشروع يطابق هذا الظهور.",
+		"favorites": "المفضلة",
+		"allProjects": "المشاريع",
+		"addFavorite": "إضافة إلى المفضلة",
+		"removeFavorite": "إزالة من المفضلة",
+		"favoriteError": "تعذر تحديث المفضلة",
+		"access": {
+			"label": "من يمكنه رؤيته",
+			"sectionLabel": "مرئي لـ",
+			"personal": "شخصي",
+			"workspace": "مساحة العمل",
+			"teamCount": "{count, plural, one {فريق واحد} two {فريقان} few {# فرق} many {# فريقًا} other {# فريق}}",
+			"ownerOnly": "المالك فقط",
+			"everyone": "كل من في مساحة العمل",
+			"manage": "إدارة الوصول"
+		}
 	},
 	"completion": {
 		"reopenAria": "إعادة فتح المحادثة",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "استخدام أيقونة المجلد",
 		"descriptionPlaceholder": "صِف المشروع والغرض منه وأهدافه.",
 		"saveError": "تعذّر حفظ المشروع.",
-		"create": "إنشاء المشروع"
+		"create": "إنشاء المشروع",
+		"icon": "الأيقونة",
+		"modes": {
+			"emoji": "رمز تعبيري",
+			"color": "اللون",
+			"image": "صورة"
+		},
+		"customColor": "لون مخصص",
+		"image": "صورة المشروع"
 	},
 	"workspaceSwitcher": {
 		"switchError": "تعذّر التبديل إلى مساحة العمل. يُرجى المحاولة مرة أخرى.",

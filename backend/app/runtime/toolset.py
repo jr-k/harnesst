@@ -226,9 +226,13 @@ def _assemble_agent_tools(
     """
     agent_tools: list[AgentTool] = []
     for server_name, lc_tools in tools_by_server:
-        # A null map means "never synced" — treat it as no configured tools
-        # rather than letting None.items() blow up the whole agent build.
-        settings = tool_settings.get(server_name) or {}
+        # A null map means "never synced": a personal server bound before its
+        # user connected, or whose first fetch failed. Expose the live tools as
+        # that first sync would have stored them (all `always_allow`) rather
+        # than silently dropping a server the agent shows as bound.
+        settings = tool_settings.get(server_name)
+        never_synced = settings is None
+        settings = settings or {}
         allowed_names = {
             f"{server_name}_{t}"
             for t, status in settings.items()
@@ -253,7 +257,7 @@ def _assemble_agent_tools(
                 continue
             if is_managed and tool.name not in managed_allowed_names:
                 continue
-            if tool.name in allowed_names:
+            if never_synced or tool.name in allowed_names:
                 requires_approval = False
             elif tool.name in approval_names:
                 requires_approval = True

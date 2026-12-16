@@ -539,7 +539,7 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def update_project(
         project_id: UUID, data: ProjectPatch, ctx: Context
     ) -> dict[str, Any]:
-        """Update a managed project's name, emoji, description, or audience."""
+        """Update a managed project's name, emoji, group, description, or audience."""
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).update(project_id, data, user)

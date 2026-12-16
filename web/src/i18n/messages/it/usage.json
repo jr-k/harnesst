@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# chiamata a un modello senza prezzo} other {# chiamate a modelli senza prezzo}}",
 		"noCalls": "Nessuna chiamata al modello in questo periodo",
 		"dailyAverage": "Media giornaliera",
-		"setBudget": "Imposta un budget mensile",
-		"overDays": "In {count, plural, one {# giorno} other {# giorni}}",
-		"monthlyBudget": "Budget mensile",
-		"overBudget": "Budget superato",
-		"onTrackToExceed": "Rischio di superamento",
-		"onTrack": "In linea",
-		"ofBudget": "su {amount}",
-		"used": "{percent} usato",
-		"projected": "Previsione: {amount}"
+		"overDays": "In {count, plural, one {# giorno} other {# giorni}}"
 	},
 	"settings": {
 		"loadFailed": "Impossibile caricare le impostazioni di utilizzo.",
@@ -106,10 +98,7 @@
 		"title": "Impostazioni di utilizzo",
 		"description": "I prezzi dei modelli sono in dollari statunitensi. I costi sono mostrati nella valuta dello spazio di lavoro con il tasso qui sotto e confrontati con il budget mensile.",
 		"currency": "Valuta",
-		"rate": "1 USD in {currency}",
-		"budget": "Budget mensile ({currency})",
-		"noBudget": "Nessun budget",
-		"budgetHint": "La pagina di utilizzo ti avvisa quando il mese in corso rischia di superarlo. Lascia vuoto per non impostare un budget."
+		"rate": "1 USD in {currency}"
 	},
 	"scopes": {
 		"personal": "Il mio utilizzo",
@@ -121,7 +110,6 @@
 		"title": "Utilizzo",
 		"introPersonal": "Token e costo stimato delle tue chiamate al modello, da chat, trigger e integrazioni.",
 		"intro": "Token e costo stimato di ogni chiamata al modello, per canale, agente, progetto e trigger. Individua cosa consuma davvero e tieni sotto controllo il budget.",
-		"currencyAndBudget": "Valuta e budget",
 		"scope": "Ambito",
 		"interval": "Intervallo",
 		"clearAll": "Cancella tutto",

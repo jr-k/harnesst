@@ -93,6 +93,7 @@ const ChatPage = () => {
   const t = useTranslations("chat.thread");
   const tReadiness = useTranslations("chat.readiness");
   const tc = useTranslations("common");
+  const tPlacement = useTranslations("layout.placement");
   const params = useParams();
   const agentId = params.id as string;
   const threadId = params.threadId as string;
@@ -154,6 +155,9 @@ const ChatPage = () => {
     (state) => state.setThreadReadState,
   );
   const refreshThreads = useThreadsStore((state) => state.refreshThreads);
+  const setThreadPlacement = useThreadsStore(
+    (state) => state.setThreadPlacement,
+  );
   const refreshProjectTree = useProjectsStore((state) => state.refreshTree);
   const [moveOpen, setMoveOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
@@ -549,6 +553,33 @@ const ChatPage = () => {
   const openMoveDialog = () => {
     setMoveOpen(true);
   };
+
+  const detachFromProject = async () => {
+    try {
+      await setThreadPlacement(threadId, null, null);
+      await refreshProjectTree();
+      void recheckThreadMetadata();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, tPlacement("thread.error")));
+    }
+  };
+  const detachFromProjectRef = useRef(detachFromProject);
+  useEffect(() => {
+    detachFromProjectRef.current = detachFromProject;
+  });
+  const canDetachProject = meta.viewerRole === null && projectId !== null;
+  const setDetachProject = useChatHeaderStore(
+    (state) => state.setDetachProject,
+  );
+  useEffect(() => {
+    if (!canDetachProject) return;
+    setDetachProject(() => {
+      void detachFromProjectRef.current();
+    });
+    return () => {
+      setDetachProject(null);
+    };
+  }, [canDetachProject, setDetachProject]);
 
   const memoriesEnabled =
     memoryOverride?.threadId === threadId

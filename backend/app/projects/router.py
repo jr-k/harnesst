@@ -1,7 +1,7 @@
 import logging
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, File, Header, Query, Response, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import get_current_user
@@ -42,6 +42,7 @@ from app.projects.schemas import (
 from app.projects.service import ProjectService, get_project_service
 from app.threads.service import ThreadService, get_thread_service
 from app.users.models import UserDB
+from app.utils.images import image_response, process_uploaded_image
 
 
 logger = logging.getLogger(__name__)
@@ -404,6 +405,61 @@ async def delete_project_context_folder(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextTreeChange:
     return await service.delete_context_folder(project_id, path, user)
+
+
+@router.get("/{project_id}/image", response_class=Response)
+async def get_project_image(
+    project_id: UUID,
+    if_none_match: str | None = Header(default=None),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> Response:
+    image = await service.get_image(project_id, user)
+    return image_response(
+        data=image.data,
+        media_type=image.media_type,
+        digest=image.sha256,
+        if_none_match=if_none_match,
+    )
+
+
+@router.put("/{project_id}/image")
+async def set_project_image(
+    project_id: UUID,
+    file: UploadFile = File(...),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> dict[str, UUID]:
+    image = await process_uploaded_image(file)
+    revision = await service.set_image(project_id, user, image)
+    return {"image_revision": revision}
+
+
+@router.delete("/{project_id}/image", status_code=204)
+async def delete_project_image(
+    project_id: UUID,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> None:
+    await service.delete_image(project_id, user)
+
+
+@router.put("/{project_id}/favorite", response_model=ProjectResponse)
+async def favorite_project(
+    project_id: UUID,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectResponse:
+    return await service.set_favorite(project_id, user, favorite=True)
+
+
+@router.delete("/{project_id}/favorite", response_model=ProjectResponse)
+async def unfavorite_project(
+    project_id: UUID,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectResponse:
+    return await service.set_favorite(project_id, user, favorite=False)
 
 
 @router.patch("/{project_id}", response_model=ProjectResponse)

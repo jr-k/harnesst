@@ -27,17 +27,20 @@ from app.mcp.servers.models import MCPServerDB
 from app.projects.models import ProjectDB
 from app.repository import BaseRepository
 from app.skills.models import SkillDB
+from app.teams.models import TeamDB
 from app.threads.models import ThreadDB
 from app.triggers.models import TriggerDB
 from app.usage.models import (
+    BudgetScope,
     LLMUsageDB,
     LLMUsageToolShareDB,
+    UsageBudgetDB,
     UsageChannel,
     UsageLedgerStateDB,
     UsageSettingsDB,
 )
 from app.users.models import UserDB
-from app.workspaces.models import WorkspaceDB
+from app.workspaces.models import WorkspaceDB, WorkspaceMembershipDB
 
 
 class UsageDimension(StrEnum):
@@ -96,6 +99,8 @@ class UsageFilter:
     # A vendor is a set of catalog models, resolved by the service.
     vendor: str | None = None
     vendor_model_ids: tuple[str, ...] = ()
+    # A team is the set of its current members.
+    user_ids: tuple[UUID, ...] | None = None
 
     def conditions(self) -> list[ColumnElement[bool]]:
         pairs = (
@@ -112,6 +117,8 @@ class UsageFilter:
         ]
         if self.vendor is not None:
             conditions.append(col(LLMUsageDB.model_id).in_(self.vendor_model_ids))
+        if self.user_ids is not None:
+            conditions.append(col(LLMUsageDB.user_id).in_(self.user_ids))
         return conditions
 
 
@@ -459,12 +466,7 @@ class UsageSettingsRepository(BaseRepository[UsageSettingsDB]):
         return result.scalar_one_or_none()
 
     async def save(
-        self,
-        workspace_id: UUID,
-        *,
-        currency: str,
-        usd_rate: Decimal,
-        monthly_budget: Decimal | None,
+        self, workspace_id: UUID, *, currency: str, usd_rate: Decimal
     ) -> UsageSettingsDB:
         row = await self.get_for_workspace(workspace_id)
         if row is None:
@@ -474,7 +476,6 @@ class UsageSettingsRepository(BaseRepository[UsageSettingsDB]):
                         workspace_id=workspace_id,
                         currency=currency,
                         usd_rate=usd_rate,
-                        monthly_budget=monthly_budget,
                     )
                     self.db.add(row)
                     await self.db.flush()
@@ -485,11 +486,122 @@ class UsageSettingsRepository(BaseRepository[UsageSettingsDB]):
                     raise
         row.currency = currency
         row.usd_rate = usd_rate
-        row.monthly_budget = monthly_budget
         self.db.add(row)
         await self.db.flush()
         await self.db.refresh(row)
         return row
+
+
+# Entities a budget can target, by scope; users are reached through memberships.
+_BUDGET_ENTITIES: dict[BudgetScope, Any] = {
+    BudgetScope.team: TeamDB,
+    BudgetScope.agent: AgentDB,
+    BudgetScope.project: ProjectDB,
+    BudgetScope.trigger: TriggerDB,
+    BudgetScope.mcp: MCPServerDB,
+    BudgetScope.skill: SkillDB,
+}
+
+
+class UsageBudgetRepository(BaseRepository[UsageBudgetDB]):
+    def __init__(self, db: AsyncSession):
+        super().__init__(UsageBudgetDB, db)
+
+    async def list_for_workspace(self, workspace_id: UUID) -> list[UsageBudgetDB]:
+        stmt = (
+            select(UsageBudgetDB)
+            .where(col(UsageBudgetDB.workspace_id) == workspace_id)
+            .order_by(col(UsageBudgetDB.created_at))
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars())
+
+    async def get_in_workspace(
+        self, budget_id: UUID, workspace_id: UUID
+    ) -> UsageBudgetDB | None:
+        stmt = select(UsageBudgetDB).where(
+            col(UsageBudgetDB.id) == budget_id,
+            col(UsageBudgetDB.workspace_id) == workspace_id,
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def team_member_ids(self, workspace_id: UUID, team_id: UUID) -> list[UUID]:
+        stmt = select(col(WorkspaceMembershipDB.user_id)).where(
+            col(WorkspaceMembershipDB.workspace_id) == workspace_id,
+            col(WorkspaceMembershipDB.team_id) == team_id,
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars())
+
+    async def tool_cost_usd(
+        self,
+        scope: UsageFilter,
+        start: datetime,
+        dimension: UsageDimension,
+        key: UUID,
+    ) -> Decimal:
+        """One MCP server's or skill's weighted share of the cost since `start`."""
+        share = LLMUsageToolShareDB
+        stmt = (
+            select(
+                func.coalesce(func.sum(col(LLMUsageDB.cost_usd) * col(share.weight)), 0)
+            )
+            .select_from(LLMUsageDB)
+            .join(share, col(share.usage_id) == col(LLMUsageDB.id))
+            .where(
+                *scope.conditions(),
+                *_in_range(start, None),
+                col(share.dimension) == dimension.value,
+                col(share.key) == key,
+            )
+        )
+        return Decimal(await self.db.scalar(stmt) or 0)
+
+    async def targets(
+        self,
+        workspace_id: UUID,
+        scope: BudgetScope,
+        query: str = "",
+        ids: Sequence[UUID] | None = None,
+        limit: int = 20,
+    ) -> list[Row]:
+        """(key, label) of the workspace's entities a budget of `scope` can
+        target, by name, filtered by `query` or restricted to `ids`."""
+        entity_id: Any
+        label: Any
+        searched: list[Any]
+        stmt: Select
+        if scope is BudgetScope.user:
+            entity_id = col(UserDB.id)
+            label = func.coalesce(UserDB.name, UserDB.email, "Unnamed user")
+            searched = [col(UserDB.name), col(UserDB.email)]
+            stmt = (
+                select(entity_id.label("key"), label.label("label"))
+                .join(
+                    WorkspaceMembershipDB,
+                    col(WorkspaceMembershipDB.user_id) == entity_id,
+                )
+                .where(col(WorkspaceMembershipDB.workspace_id) == workspace_id)
+            )
+        else:
+            entity = _BUDGET_ENTITIES[scope]
+            entity_id = col(entity.id)
+            label = col(entity.name)
+            searched = [label]
+            stmt = select(entity_id.label("key"), label.label("label")).where(
+                col(entity.workspace_id) == workspace_id
+            )
+        if query:
+            pattern = f"%{_escape_like(query)}%"
+            stmt = stmt.where(
+                or_(*(field.ilike(pattern, escape="\\") for field in searched))
+            )
+        if ids is not None:
+            stmt = stmt.where(entity_id.in_(ids))
+        stmt = stmt.order_by(label).limit(limit)
+        result = await self.db.execute(stmt)
+        return list(result.all())
 
 
 class UsageLedgerStateRepository:

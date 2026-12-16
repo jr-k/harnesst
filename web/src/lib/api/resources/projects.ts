@@ -82,6 +82,39 @@ export async function orderProjects(projectIds: string[]): Promise<Project[]> {
 	return response.data;
 }
 
+export function projectImageUrl(projectId: string, revision: string): string {
+	return `/api/backend/projects/${projectId}/image?v=${encodeURIComponent(revision)}`;
+}
+
+export async function uploadProjectImage(
+	projectId: string,
+	file: File,
+): Promise<string> {
+	const form = new FormData();
+	form.append("file", file);
+	const response = await api.put<{ imageRevision: string }>(
+		`/projects/${projectId}/image`,
+		form,
+	);
+	return response.data.imageRevision;
+}
+
+export async function deleteProjectImage(projectId: string): Promise<void> {
+	await api.delete(`/projects/${projectId}/image`);
+}
+
+/** Pins or unpins the project for the caller only. */
+export async function setProjectFavorite(
+	projectId: string,
+	favorite: boolean,
+): Promise<Project> {
+	const url = `/projects/${projectId}/favorite`;
+	const response = favorite
+		? await api.put<Project>(url)
+		: await api.delete<Project>(url);
+	return response.data;
+}
+
 export async function getProject(projectId: string): Promise<Project> {
 	const response = await api.get<Project>(`/projects/${projectId}`);
 	return response.data;

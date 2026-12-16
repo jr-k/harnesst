@@ -12,7 +12,9 @@ from app.projects.models import (
     ProjectContextFolderDB,
     ProjectDB,
     ProjectFolderDB,
+    ProjectImageDB,
     ProjectTeamDB,
+    ProjectUserFavoriteDB,
     ProjectUserPositionDB,
 )
 from app.repository import BaseRepository
@@ -93,6 +95,95 @@ class ProjectRepository(BaseRepository[ProjectDB]):
             set_={"position": insert_stmt.excluded.position, "updated_at": func.now()},
         )
         await self.db.execute(upsert_stmt)
+
+    async def get_image(self, project_id: UUID) -> ProjectImageDB | None:
+        stmt = select(ProjectImageDB).where(
+            col(ProjectImageDB.project_id) == project_id
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def set_image(
+        self,
+        project_id: UUID,
+        *,
+        data: bytes,
+        media_type: str,
+        sha256: str,
+        revision: UUID,
+    ) -> None:
+        await self.get_for_update(project_id)
+        image = await self.get_image(project_id)
+        if image is None:
+            image = ProjectImageDB(
+                project_id=project_id,
+                data=data,
+                media_type=media_type,
+                sha256=sha256,
+            )
+        else:
+            image.data = data
+            image.media_type = media_type
+            image.sha256 = sha256
+        self.db.add(image)
+        stmt = (
+            update(ProjectDB)
+            .where(col(ProjectDB.id) == project_id)
+            .values(image_revision=revision)
+        )
+        await self.db.execute(stmt)
+        await self.db.flush()
+
+    async def delete_image(self, project_id: UUID) -> None:
+        await self.get_for_update(project_id)
+        delete_stmt = delete(ProjectImageDB).where(
+            col(ProjectImageDB.project_id) == project_id
+        )
+        await self.db.execute(delete_stmt)
+        update_stmt = (
+            update(ProjectDB)
+            .where(col(ProjectDB.id) == project_id)
+            .values(image_revision=None)
+        )
+        await self.db.execute(update_stmt)
+        await self.db.flush()
+
+    async def list_user_favorite_ids(self, user_id: UUID) -> set[UUID]:
+        stmt = (
+            select(ProjectUserFavoriteDB.project_id)
+            .join(ProjectDB, col(ProjectDB.id) == col(ProjectUserFavoriteDB.project_id))
+            .where(
+                col(ProjectUserFavoriteDB.user_id) == user_id,
+                col(ProjectDB.workspace_id) == self.workspace_id,
+            )
+        )
+        result = await self.db.execute(stmt)
+        return set(result.scalars().all())
+
+    async def is_user_favorite(self, user_id: UUID, project_id: UUID) -> bool:
+        stmt = select(ProjectUserFavoriteDB.project_id).where(
+            col(ProjectUserFavoriteDB.user_id) == user_id,
+            col(ProjectUserFavoriteDB.project_id) == project_id,
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none() is not None
+
+    async def set_user_favorite(
+        self, user_id: UUID, project_id: UUID, favorite: bool
+    ) -> None:
+        if favorite:
+            insert_stmt = (
+                pg_insert(ProjectUserFavoriteDB)
+                .values(user_id=user_id, project_id=project_id)
+                .on_conflict_do_nothing(index_elements=["user_id", "project_id"])
+            )
+            await self.db.execute(insert_stmt)
+            return
+        delete_stmt = delete(ProjectUserFavoriteDB).where(
+            col(ProjectUserFavoriteDB.user_id) == user_id,
+            col(ProjectUserFavoriteDB.project_id) == project_id,
+        )
+        await self.db.execute(delete_stmt)
 
     async def list_team_ids(self, project_id: UUID) -> list[UUID]:
         stmt = select(ProjectTeamDB.team_id).where(

@@ -132,6 +132,7 @@
 			"openPage": "Projektseite öffnen",
 			"openContext": "Kontext öffnen",
 			"openInstructions": "Anweisungen öffnen",
+			"detach": "Vom Projekt lösen",
 			"openAria": "Projekt {label} öffnen",
 			"open": "Projekt öffnen"
 		},
@@ -273,6 +274,7 @@
 		"today": "Heute",
 		"yesterday": "Gestern",
 		"lastWeek": "Letzte 7 Tage",
+		"lastMonth": "Letzte 30 Tage",
 		"earlier": "Älter",
 		"showMore": "Mehr anzeigen",
 		"showMoreCount": "{count} weitere anzeigen",
@@ -341,7 +343,22 @@
 		"changeColor": "Farbe ändern",
 		"folderColorError": "Die Ordnerfarbe konnte nicht gespeichert werden.",
 		"moveTrigger": "Trigger verschieben",
-		"noVisibilityMatch": "Kein Projekt entspricht dieser Sichtbarkeit."
+		"noVisibilityMatch": "Kein Projekt entspricht dieser Sichtbarkeit.",
+		"favorites": "Favoriten",
+		"allProjects": "Projekte",
+		"addFavorite": "Zu Favoriten hinzufügen",
+		"removeFavorite": "Aus Favoriten entfernen",
+		"favoriteError": "Favoriten konnten nicht aktualisiert werden",
+		"access": {
+			"label": "Wer es sehen kann",
+			"sectionLabel": "Sichtbar für",
+			"personal": "Persönlich",
+			"workspace": "Arbeitsbereich",
+			"teamCount": "{count, plural, one {# Team} other {# Teams}}",
+			"ownerOnly": "Nur der Eigentümer",
+			"everyone": "Alle im Arbeitsbereich",
+			"manage": "Zugriff verwalten"
+		}
 	},
 	"completion": {
 		"reopenAria": "Unterhaltung wieder öffnen",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Ordnersymbol verwenden",
 		"descriptionPlaceholder": "Beschreibe das Projekt, seinen Zweck und seine Ziele.",
 		"saveError": "Das Projekt konnte nicht gespeichert werden.",
-		"create": "Projekt erstellen"
+		"create": "Projekt erstellen",
+		"icon": "Symbol",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Farbe",
+			"image": "Bild"
+		},
+		"customColor": "Eigene Farbe",
+		"image": "Projektbild"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Der Arbeitsbereich konnte nicht gewechselt werden. Bitte versuche es erneut.",

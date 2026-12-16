@@ -12,6 +12,7 @@ const RUN_ERROR_TITLES = {
 	"Model provider rejected the API key": "apiKeyRejected",
 	"Model access denied": "accessDenied",
 	"Model not found": "notFound",
+	"Model request rejected": "requestRejected",
 } as const;
 
 type RunErrorTitleKey = (typeof RUN_ERROR_TITLES)[keyof typeof RUN_ERROR_TITLES];

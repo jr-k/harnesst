@@ -132,6 +132,7 @@
 			"openPage": "Abrir a página do projeto",
 			"openContext": "Abrir contexto",
 			"openInstructions": "Abrir instruções",
+			"detach": "Desvincular do projeto",
 			"openAria": "Abrir o projeto {label}",
 			"open": "Abrir projeto"
 		},
@@ -273,6 +274,7 @@
 		"today": "Hoje",
 		"yesterday": "Ontem",
 		"lastWeek": "Últimos 7 dias",
+		"lastMonth": "Últimos 30 dias",
 		"earlier": "Anteriores",
 		"showMore": "Mostrar mais",
 		"showMoreCount": "Mostrar mais {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "Alterar cor",
 		"folderColorError": "Não foi possível salvar a cor da pasta.",
 		"moveTrigger": "Mover gatilho",
-		"noVisibilityMatch": "Nenhum projeto corresponde a esta visibilidade."
+		"noVisibilityMatch": "Nenhum projeto corresponde a esta visibilidade.",
+		"favorites": "Favoritos",
+		"allProjects": "Projetos",
+		"addFavorite": "Adicionar aos favoritos",
+		"removeFavorite": "Remover dos favoritos",
+		"favoriteError": "Não foi possível atualizar os favoritos",
+		"access": {
+			"label": "Quem pode ver",
+			"sectionLabel": "Visível para",
+			"personal": "Pessoal",
+			"workspace": "Espaço de trabalho",
+			"teamCount": "{count, plural, one {# equipe} other {# equipes}}",
+			"ownerOnly": "Apenas o proprietário",
+			"everyone": "Todo o espaço de trabalho",
+			"manage": "Gerenciar acesso"
+		}
 	},
 	"completion": {
 		"reopenAria": "Reabrir conversa",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Usar o ícone de pasta",
 		"descriptionPlaceholder": "Descreva o projeto, a finalidade e os objetivos dele.",
 		"saveError": "Não foi possível salvar o projeto.",
-		"create": "Criar projeto"
+		"create": "Criar projeto",
+		"icon": "Ícone",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Cor",
+			"image": "Imagem"
+		},
+		"customColor": "Cor personalizada",
+		"image": "Imagem do projeto"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Não foi possível trocar de espaço de trabalho. Tente novamente.",

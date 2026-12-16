@@ -33,6 +33,7 @@ import {
 } from "./components/usage-breakdown";
 import { type ChartMetric, ChannelLegend, UsageChart } from "./components/usage-chart";
 import { UsageFilterSearch } from "./components/usage-filter-search";
+import { UsageBudgetsPanel } from "./components/usage-budgets";
 import { UsageKpis } from "./components/usage-kpis";
 import { UsageRangePicker } from "./components/usage-range-picker";
 import { UsageSettingsDialog } from "./components/usage-settings-dialog";
@@ -258,7 +259,7 @@ export default function UsagePage() {
 						}}
 					>
 						<Settings2 className="size-3.5" />
-						<span className="hidden sm:inline">{t("page.currencyAndBudget")}</span>
+						<span className="hidden sm:inline">{t("settings.currency")}</span>
 					</button>
 				) : undefined
 			}
@@ -373,13 +374,9 @@ export default function UsagePage() {
 							currency={currency}
 							days={days}
 							compare={compare}
-							// The budget covers the whole workspace, not a filtered slice.
-							budget={activeFilters.length === 0 ? report.budget : null}
-							canManage={isAdmin && scope === "workspace" && activeFilters.length === 0}
-							onSetBudget={() => {
-								setSettingsOpen(true);
-							}}
 						/>
+
+						{isAdmin && scope === "workspace" && <UsageBudgetsPanel reloadKey={reloadKey} />}
 
 						<div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
 							<section className={cn(PANEL, "min-w-0 p-5")}>

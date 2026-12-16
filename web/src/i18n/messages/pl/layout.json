@@ -132,6 +132,7 @@
 			"openPage": "Otwórz stronę projektu",
 			"openContext": "Otwórz kontekst",
 			"openInstructions": "Otwórz instrukcje",
+			"detach": "Odłącz od projektu",
 			"openAria": "Otwórz projekt {label}",
 			"open": "Otwórz projekt"
 		},
@@ -273,6 +274,7 @@
 		"today": "Dzisiaj",
 		"yesterday": "Wczoraj",
 		"lastWeek": "Ostatnie 7 dni",
+		"lastMonth": "Ostatnie 30 dni",
 		"earlier": "Wcześniej",
 		"showMore": "Pokaż więcej",
 		"showMoreCount": "Pokaż jeszcze {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "Zmień kolor",
 		"folderColorError": "Nie udało się zapisać koloru folderu.",
 		"moveTrigger": "Przenieś wyzwalacz",
-		"noVisibilityMatch": "Żaden projekt nie pasuje do tej widoczności."
+		"noVisibilityMatch": "Żaden projekt nie pasuje do tej widoczności.",
+		"favorites": "Ulubione",
+		"allProjects": "Projekty",
+		"addFavorite": "Dodaj do ulubionych",
+		"removeFavorite": "Usuń z ulubionych",
+		"favoriteError": "Nie udało się zaktualizować ulubionych",
+		"access": {
+			"label": "Kto może zobaczyć",
+			"sectionLabel": "Widoczne dla",
+			"personal": "Osobisty",
+			"workspace": "Obszar roboczy",
+			"teamCount": "{count, plural, one {# zespół} few {# zespoły} many {# zespołów} other {# zespołu}}",
+			"ownerOnly": "Tylko właściciel",
+			"everyone": "Cały obszar roboczy",
+			"manage": "Zarządzaj dostępem"
+		}
 	},
 	"completion": {
 		"reopenAria": "Otwórz rozmowę ponownie",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Użyj ikony folderu",
 		"descriptionPlaceholder": "Opisz projekt, jego przeznaczenie i cele.",
 		"saveError": "Nie udało się zapisać projektu.",
-		"create": "Utwórz projekt"
+		"create": "Utwórz projekt",
+		"icon": "Ikona",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Kolor",
+			"image": "Obraz"
+		},
+		"customColor": "Własny kolor",
+		"image": "Obraz projektu"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Nie udało się przełączyć obszaru roboczego. Spróbuj ponownie.",

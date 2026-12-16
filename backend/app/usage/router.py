@@ -4,8 +4,13 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 
 from app.auth.dependencies import get_current_user, require_admin
+from app.usage.budgets import UsageBudgetService, get_usage_budget_service
+from app.usage.models import BudgetScope
 from app.usage.repository import Granularity, UsageDimension
 from app.usage.schemas import (
+    UsageBudgetsResponse,
+    UsageBudgetTargetsResponse,
+    UsageBudgetWrite,
     UsageFilterOptionsResponse,
     UsageReportResponse,
     UsageScope,
@@ -138,3 +143,59 @@ async def update_usage_settings(
     service: UsageService = Depends(get_usage_service),
 ) -> UsageSettingsResponse:
     return await service.update_settings(workspace_id, data)
+
+
+@router.get("/budgets")
+async def list_usage_budgets(
+    tz: str = "UTC",
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UsageBudgetService = Depends(get_usage_budget_service),
+) -> UsageBudgetsResponse:
+    """Every budget with its spend so far in the current period (in `tz`)."""
+    return await service.statuses(workspace_id, tz)
+
+
+@router.get("/budgets/targets")
+async def list_usage_budget_targets(
+    scope: BudgetScope,
+    q: str = Query(default="", max_length=100),
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UsageBudgetService = Depends(get_usage_budget_service),
+) -> UsageBudgetTargetsResponse:
+    """What a budget of `scope` can cap: workspace entities or catalog models."""
+    return await service.targets(workspace_id, scope, q)
+
+
+@router.post("/budgets")
+async def create_usage_budget(
+    data: UsageBudgetWrite,
+    tz: str = "UTC",
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UsageBudgetService = Depends(get_usage_budget_service),
+) -> UsageBudgetsResponse:
+    return await service.create(workspace_id, data, tz)
+
+
+@router.put("/budgets/{budget_id}")
+async def update_usage_budget(
+    budget_id: UUID,
+    data: UsageBudgetWrite,
+    tz: str = "UTC",
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UsageBudgetService = Depends(get_usage_budget_service),
+) -> UsageBudgetsResponse:
+    return await service.update(workspace_id, budget_id, data, tz)
+
+
+@router.delete("/budgets/{budget_id}", status_code=204)
+async def delete_usage_budget(
+    budget_id: UUID,
+    _: UserDB = Depends(require_admin),
+    workspace_id: UUID = Depends(get_active_workspace_id),
+    service: UsageBudgetService = Depends(get_usage_budget_service),
+) -> None:
+    await service.delete(workspace_id, budget_id)

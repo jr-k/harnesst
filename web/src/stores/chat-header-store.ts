@@ -7,6 +7,8 @@ export interface ChatHeaderProject {
   id: string;
   name: string;
   emoji: string | null;
+  color: string | null;
+  imageRevision: string | null;
   folderId: string | null;
   /** Folder path inside the project, e.g. "Specs / Drafts". */
   folderPath: string | null;
@@ -40,6 +42,10 @@ interface ChatHeaderState {
   setOpenProjectPanel: (
     open: ((view: "context" | "instructions") => void) | null,
   ) => void;
+  /** Set by the thread page when the viewer may move the conversation:
+   *  takes it out of its project. */
+  detachProject: (() => void) | null;
+  setDetachProject: (detach: (() => void) | null) => void;
   /** Right-hand slot in the header; chat pages portal actions into it. */
   actionsEl: HTMLElement | null;
   setActionsEl: (element: HTMLElement | null) => void;
@@ -85,6 +91,10 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
   openProjectPanel: null,
   setOpenProjectPanel: (openProjectPanel) => {
     set({ openProjectPanel });
+  },
+  detachProject: null,
+  setDetachProject: (detachProject) => {
+    set({ detachProject });
   },
   actionsEl: null,
   setActionsEl: (actionsEl) => {

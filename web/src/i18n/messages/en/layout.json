@@ -132,6 +132,7 @@
 			"openPage": "Open project page",
 			"openContext": "Open context",
 			"openInstructions": "Open instructions",
+			"detach": "Detach from project",
 			"openAria": "Open project {label}",
 			"open": "Open project"
 		},
@@ -273,6 +274,7 @@
 		"today": "Today",
 		"yesterday": "Yesterday",
 		"lastWeek": "Last 7 days",
+		"lastMonth": "Last 30 days",
 		"earlier": "Earlier",
 		"showMore": "Show more",
 		"showMoreCount": "Show {count} more",
@@ -352,7 +354,22 @@
 		"noVisibilityMatch": "No project matches this visibility.",
 		"triggerFallbackName": "Trigger",
 		"openTrigger": "Open trigger",
-		"showMore": "Show {count} more"
+		"showMore": "Show {count} more",
+		"favorites": "Favorites",
+		"allProjects": "Projects",
+		"addFavorite": "Add to favorites",
+		"removeFavorite": "Remove from favorites",
+		"favoriteError": "Could not update favorites",
+		"access": {
+			"label": "Who can see it",
+			"sectionLabel": "Visible to",
+			"personal": "Personal",
+			"workspace": "Workspace",
+			"teamCount": "{count, plural, one {# team} other {# teams}}",
+			"ownerOnly": "Only the owner",
+			"everyone": "Everyone in the workspace",
+			"manage": "Manage access"
+		}
 	},
 	"completion": {
 		"reopenAria": "Reopen conversation",
@@ -406,7 +423,15 @@
 		"useFolderIcon": "Use folder icon",
 		"descriptionPlaceholder": "Describe the project, its purpose, and its goals.",
 		"saveError": "The project could not be saved.",
-		"create": "Create project"
+		"create": "Create project",
+		"icon": "Icon",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Color",
+			"image": "Image"
+		},
+		"customColor": "Custom color",
+		"image": "Project image"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Could not switch workspace. Please try again.",

@@ -55,6 +55,7 @@
 		"overloaded": "Model sağlayıcısı aşırı yüklü",
 		"providerError": "Model sağlayıcısı yanıt veremedi",
 		"rateLimited": "Model sağlayıcısı istekleri sınırlandırıyor",
+		"requestRejected": "Model sağlayıcısı isteği reddetti",
 		"unknown": "Bir hata oluştu.",
 		"unreachable": "Model sağlayıcısına ulaşılamadı"
 	},

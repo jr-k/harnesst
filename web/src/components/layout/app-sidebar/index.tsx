@@ -187,6 +187,7 @@ function groupThreadsByDay(
 	today: TriggerGroupEntry<Thread>[];
 	yesterday: TriggerGroupEntry<Thread>[];
 	lastWeek: TriggerGroupEntry<Thread>[];
+	lastMonth: TriggerGroupEntry<Thread>[];
 	earlier: TriggerGroupEntry<Thread>[];
 } {
 	const startOfDaysAgo = (days: number) =>
@@ -198,10 +199,12 @@ function groupThreadsByDay(
 	const startOfToday = startOfDaysAgo(0);
 	const startOfYesterday = startOfDaysAgo(1);
 	const startOfLastWeek = startOfDaysAgo(7);
+	const startOfLastMonth = startOfDaysAgo(30);
 	const groups = {
 		today: [] as TriggerGroupEntry<Thread>[],
 		yesterday: [] as TriggerGroupEntry<Thread>[],
 		lastWeek: [] as TriggerGroupEntry<Thread>[],
+		lastMonth: [] as TriggerGroupEntry<Thread>[],
 		earlier: [] as TriggerGroupEntry<Thread>[],
 	};
 	for (const entry of entries) {
@@ -214,6 +217,8 @@ function groupThreadsByDay(
 			groups.yesterday.push(entry);
 		} else if (activityAt >= startOfLastWeek) {
 			groups.lastWeek.push(entry);
+		} else if (activityAt >= startOfLastMonth) {
+			groups.lastMonth.push(entry);
 		} else {
 			groups.earlier.push(entry);
 		}
@@ -463,6 +468,7 @@ const PROJECT_VISIBILITY_FILTER_ICON: Record<
 	personal: LockKeyhole,
 };
 
+const COLLAPSED_THREAD_ROWS = 10;
 const THREAD_COMPLETION_FILTER_KEY = "harnesst:recent-threads-completion-filter";
 const THREAD_SOURCE_FILTER_KEY = "harnesst:recent-threads-source-filter";
 const THREAD_PROJECT_FILTER_KEY = "harnesst:recent-threads-project-filter";
@@ -573,25 +579,42 @@ export function AppSidebar() {
 		groupByTrigger(sortedThreads, "recent", triggerNameOf),
 		activeRunThreadIds,
 	);
-	// Searching looks everywhere, and with nothing recent the list never
-	// opens on an empty space.
-	const showEarlier =
-		showEarlierThreads ||
-		searchNeedle !== "" ||
-		(threadDays.today.length === 0 &&
-			threadDays.yesterday.length === 0 &&
-			threadDays.lastWeek.length === 0);
+	// Searching looks everywhere; otherwise older threads fill the list up to
+	// a screenful before hiding behind "show more".
+	const recentRowCount =
+		threadDays.today.length +
+		threadDays.yesterday.length +
+		threadDays.lastWeek.length;
+	const olderEntries = [...threadDays.lastMonth, ...threadDays.earlier];
+	const shownOlderCount =
+		showEarlierThreads || searchNeedle !== ""
+			? olderEntries.length
+			: Math.min(
+					olderEntries.length,
+					Math.max(0, COLLAPSED_THREAD_ROWS - recentRowCount),
+				);
+	const hiddenEarlier = olderEntries.slice(shownOlderCount);
 	const threadEntries: ThreadListEntry[] = [
 		...threadSection(t("today"), threadDays.today),
 		...threadSection(t("yesterday"), threadDays.yesterday),
 		...threadSection(t("lastWeek"), threadDays.lastWeek),
-		...(showEarlier ? threadSection(t("earlier"), threadDays.earlier) : []),
+		...threadSection(
+			t("lastMonth"),
+			threadDays.lastMonth.slice(0, shownOlderCount),
+		),
+		...threadSection(
+			t("earlier"),
+			threadDays.earlier.slice(
+				0,
+				Math.max(0, shownOlderCount - threadDays.lastMonth.length),
+			),
+		),
 	];
 	// Bundled conversations keep their selection while their group is closed.
 	const visibleThreads = threadEntries.flatMap((entry) =>
 		entry.kind === "label" ? [] : entryThreads(entry),
 	);
-	const earlierThreadCount = threadDays.earlier.reduce(
+	const earlierThreadCount = hiddenEarlier.reduce(
 		(count, entry) => count + entryThreads(entry).length,
 		0,
 	);
@@ -607,7 +630,7 @@ export function AppSidebar() {
 			? null
 			: Math.max(0, matchingThreadTotal - filteredThreads.length)
 		: Math.max(0, total - threads.length);
-	const canRevealEarlier = !showEarlier && threadDays.earlier.length > 0;
+	const canRevealEarlier = hiddenEarlier.length > 0;
 	const canLoadMore = hasMoreThreads && (unloadedThreadCount ?? 0) > 0;
 	const [isRevealingMore, setIsRevealingMore] = useState(false);
 	// Loaded pages are unfiltered, so one may hold no matching thread: keep
@@ -1482,18 +1505,19 @@ export function AppSidebar() {
 									onClick={() => {
 										changeSidebarMode(item.key);
 									}}
+									title={item.label}
 									className={cn(
-										"relative flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+										"relative flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
 										sidebarMode === item.key
 											? "text-sidebar-foreground"
 											: "text-sidebar-muted hover:text-sidebar-foreground",
 									)}
 								>
-									{item.label}
+									<span className="min-w-0 truncate">{item.label}</span>
 									{item.count > 0 && (
 										<span
 											title={t("unreadCount", { count: item.count })}
-											className="flex h-4 min-w-4 items-center justify-center rounded-full bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
+											className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
 										>
 											{item.count}
 										</span>

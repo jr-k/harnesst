@@ -132,6 +132,7 @@
 			"openPage": "Ouvrir la page du projet",
 			"openContext": "Ouvrir le contexte",
 			"openInstructions": "Ouvrir les instructions",
+			"detach": "Détacher du projet",
 			"openAria": "Ouvrir le projet {label}",
 			"open": "Ouvrir le projet"
 		},
@@ -273,6 +274,7 @@
 		"today": "Aujourd’hui",
 		"yesterday": "Hier",
 		"lastWeek": "7 derniers jours",
+		"lastMonth": "30 derniers jours",
 		"earlier": "Plus ancien",
 		"showMore": "Afficher plus",
 		"showMoreCount": "Afficher {count} de plus",
@@ -352,7 +354,22 @@
 		"noVisibilityMatch": "Aucun projet ne correspond à cette visibilité.",
 		"triggerFallbackName": "Déclencheur",
 		"openTrigger": "Ouvrir le déclencheur",
-		"showMore": "Afficher {count} de plus"
+		"showMore": "Afficher {count} de plus",
+		"favorites": "Favoris",
+		"allProjects": "Projets",
+		"addFavorite": "Ajouter aux favoris",
+		"removeFavorite": "Retirer des favoris",
+		"favoriteError": "Impossible de mettre à jour les favoris",
+		"access": {
+			"label": "Qui peut le voir",
+			"sectionLabel": "Visible par",
+			"personal": "Personnel",
+			"workspace": "Espace de travail",
+			"teamCount": "{count, plural, one {# équipe} other {# équipes}}",
+			"ownerOnly": "Seulement le propriétaire",
+			"everyone": "Tout l’espace de travail",
+			"manage": "Gérer l’accès"
+		}
 	},
 	"completion": {
 		"reopenAria": "Rouvrir la conversation",
@@ -406,7 +423,15 @@
 		"useFolderIcon": "Utiliser l’icône de dossier",
 		"descriptionPlaceholder": "Décrivez le projet, sa raison d’être et ses objectifs.",
 		"saveError": "Le projet n’a pas pu être enregistré.",
-		"create": "Créer le projet"
+		"create": "Créer le projet",
+		"icon": "Icône",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Couleur",
+			"image": "Image"
+		},
+		"customColor": "Couleur personnalisée",
+		"image": "Image du projet"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Impossible de changer d’espace de travail. Veuillez réessayer.",

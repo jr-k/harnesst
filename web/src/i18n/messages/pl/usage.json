@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# wywołanie modelu bez ceny} few {# wywołania modeli bez ceny} many {# wywołań modeli bez ceny} other {# wywołania modeli bez ceny}}",
 		"noCalls": "Brak wywołań modeli w tym okresie",
 		"dailyAverage": "Średnia dzienna",
-		"setBudget": "Ustaw miesięczny budżet",
-		"overDays": "W ciągu {count, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
-		"monthlyBudget": "Budżet miesięczny",
-		"overBudget": "Przekroczony budżet",
-		"onTrackToExceed": "Zmierza do przekroczenia",
-		"onTrack": "W normie",
-		"ofBudget": "z {amount}",
-		"used": "Wykorzystano {percent}",
-		"projected": "Prognoza: {amount}"
+		"overDays": "W ciągu {count, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}"
 	},
 	"settings": {
 		"loadFailed": "Nie udało się załadować ustawień użycia.",
@@ -106,10 +98,7 @@
 		"title": "Ustawienia użycia",
 		"description": "Ceny modeli są podane w dolarach amerykańskich. Koszty są wyświetlane w walucie obszaru roboczego według poniższego kursu i porównywane z budżetem miesięcznym.",
 		"currency": "Waluta",
-		"rate": "1 USD w {currency}",
-		"budget": "Budżet miesięczny ({currency})",
-		"noBudget": "Brak budżetu",
-		"budgetHint": "Strona użycia ostrzega, gdy w tym miesiącu budżet może zostać przekroczony. Pozostaw puste, aby nie ustawiać budżetu."
+		"rate": "1 USD w {currency}"
 	},
 	"scopes": {
 		"personal": "Moje użycie",
@@ -121,7 +110,6 @@
 		"title": "Użycie",
 		"introPersonal": "Tokeny i szacowany koszt Twoich wywołań modeli z czatów, wyzwalaczy i integracji.",
 		"intro": "Tokeny i szacowany koszt każdego wywołania modelu według kanału, agenta, projektu i wyzwalacza. Sprawdź, co naprawdę zużywa zasoby, i trzymaj budżet w ryzach.",
-		"currencyAndBudget": "Waluta i budżet",
 		"scope": "Zakres",
 		"interval": "Interwał",
 		"clearAll": "Wyczyść wszystko",

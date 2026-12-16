@@ -55,6 +55,7 @@
 		"overloaded": "Mallin palveluntarjoaja on ylikuormittunut",
 		"providerError": "Mallin palveluntarjoaja ei pystynyt vastaamaan",
 		"rateLimited": "Mallin palveluntarjoaja rajoittaa pyyntöjen määrää",
+		"requestRejected": "Mallin palveluntarjoaja hylkäsi pyynnön",
 		"unknown": "Tapahtui virhe.",
 		"unreachable": "Mallin palveluntarjoajaan ei saatu yhteyttä"
 	},

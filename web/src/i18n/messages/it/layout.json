@@ -132,6 +132,7 @@
 			"openPage": "Apri la pagina del progetto",
 			"openContext": "Apri contesto",
 			"openInstructions": "Apri istruzioni",
+			"detach": "Scollega dal progetto",
 			"openAria": "Apri il progetto {label}",
 			"open": "Apri progetto"
 		},
@@ -273,6 +274,7 @@
 		"today": "Oggi",
 		"yesterday": "Ieri",
 		"lastWeek": "Ultimi 7 giorni",
+		"lastMonth": "Ultimi 30 giorni",
 		"earlier": "Meno recenti",
 		"showMore": "Mostra altro",
 		"showMoreCount": "Mostra altre {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "Cambia colore",
 		"folderColorError": "Impossibile salvare il colore della cartella.",
 		"moveTrigger": "Sposta trigger",
-		"noVisibilityMatch": "Nessun progetto corrisponde a questa visibilità."
+		"noVisibilityMatch": "Nessun progetto corrisponde a questa visibilità.",
+		"favorites": "Preferiti",
+		"allProjects": "Progetti",
+		"addFavorite": "Aggiungi ai preferiti",
+		"removeFavorite": "Rimuovi dai preferiti",
+		"favoriteError": "Impossibile aggiornare i preferiti",
+		"access": {
+			"label": "Chi può vederlo",
+			"sectionLabel": "Visibile a",
+			"personal": "Personale",
+			"workspace": "Spazio di lavoro",
+			"teamCount": "{count, plural, one {# team} other {# team}}",
+			"ownerOnly": "Solo il proprietario",
+			"everyone": "Tutto lo spazio di lavoro",
+			"manage": "Gestisci accesso"
+		}
 	},
 	"completion": {
 		"reopenAria": "Riapri conversazione",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Usa l’icona della cartella",
 		"descriptionPlaceholder": "Descrivi il progetto, il suo scopo e i suoi obiettivi.",
 		"saveError": "Impossibile salvare il progetto.",
-		"create": "Crea progetto"
+		"create": "Crea progetto",
+		"icon": "Icona",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Colore",
+			"image": "Immagine"
+		},
+		"customColor": "Colore personalizzato",
+		"image": "Immagine del progetto"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Impossibile cambiare spazio di lavoro. Riprova.",

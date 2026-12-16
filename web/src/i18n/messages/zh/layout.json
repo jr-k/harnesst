@@ -132,6 +132,7 @@
 			"openPage": "打开项目页面",
 			"openContext": "打开上下文",
 			"openInstructions": "打开指令",
+			"detach": "从项目中移除",
 			"openAria": "打开项目 {label}",
 			"open": "打开项目"
 		},
@@ -273,6 +274,7 @@
 		"today": "今天",
 		"yesterday": "昨天",
 		"lastWeek": "最近 7 天",
+		"lastMonth": "最近 30 天",
 		"earlier": "更早",
 		"showMore": "显示更多",
 		"showMoreCount": "再显示 {count} 个",
@@ -341,7 +343,22 @@
 		"changeColor": "更改颜色",
 		"folderColorError": "无法保存文件夹颜色。",
 		"moveTrigger": "移动触发器",
-		"noVisibilityMatch": "没有符合此可见性的项目。"
+		"noVisibilityMatch": "没有符合此可见性的项目。",
+		"favorites": "收藏",
+		"allProjects": "项目",
+		"addFavorite": "添加到收藏",
+		"removeFavorite": "从收藏中移除",
+		"favoriteError": "无法更新收藏",
+		"access": {
+			"label": "谁可以查看",
+			"sectionLabel": "可见范围",
+			"personal": "个人",
+			"workspace": "工作区",
+			"teamCount": "{count, plural, other {# 个团队}}",
+			"ownerOnly": "仅所有者",
+			"everyone": "工作区中的所有人",
+			"manage": "管理访问权限"
+		}
 	},
 	"completion": {
 		"reopenAria": "重新打开对话",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "使用文件夹图标",
 		"descriptionPlaceholder": "描述项目、用途和目标。",
 		"saveError": "无法保存项目。",
-		"create": "创建项目"
+		"create": "创建项目",
+		"icon": "图标",
+		"modes": {
+			"emoji": "表情",
+			"color": "颜色",
+			"image": "图片"
+		},
+		"customColor": "自定义颜色",
+		"image": "项目图片"
 	},
 	"workspaceSwitcher": {
 		"switchError": "无法切换工作区，请重试。",

@@ -55,6 +55,7 @@
 		"overloaded": "Nhà cung cấp mô hình đang quá tải",
 		"providerError": "Nhà cung cấp mô hình không phản hồi được",
 		"rateLimited": "Nhà cung cấp mô hình đang giới hạn tốc độ yêu cầu",
+		"requestRejected": "Nhà cung cấp mô hình đã từ chối yêu cầu",
 		"unknown": "Đã xảy ra lỗi.",
 		"unreachable": "Không thể kết nối tới nhà cung cấp mô hình"
 	},

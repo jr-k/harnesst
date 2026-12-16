@@ -132,6 +132,7 @@
 			"openPage": "Avaa projektisivu",
 			"openContext": "Avaa konteksti",
 			"openInstructions": "Avaa ohjeet",
+			"detach": "Irrota projektista",
 			"openAria": "Avaa projekti {label}",
 			"open": "Avaa projekti"
 		},
@@ -273,6 +274,7 @@
 		"today": "Tänään",
 		"yesterday": "Eilen",
 		"lastWeek": "Viimeiset 7 päivää",
+		"lastMonth": "Viimeiset 30 päivää",
 		"earlier": "Aiemmin",
 		"showMore": "Näytä lisää",
 		"showMoreCount": "Näytä {count} lisää",
@@ -341,7 +343,22 @@
 		"changeColor": "Muuta väriä",
 		"folderColorError": "Kansion väriä ei voitu tallentaa.",
 		"moveTrigger": "Siirrä laukaisin",
-		"noVisibilityMatch": "Mikään projekti ei vastaa tätä näkyvyyttä."
+		"noVisibilityMatch": "Mikään projekti ei vastaa tätä näkyvyyttä.",
+		"favorites": "Suosikit",
+		"allProjects": "Projektit",
+		"addFavorite": "Lisää suosikkeihin",
+		"removeFavorite": "Poista suosikeista",
+		"favoriteError": "Suosikkeja ei voitu päivittää",
+		"access": {
+			"label": "Kuka voi nähdä",
+			"sectionLabel": "Näkyy",
+			"personal": "Henkilökohtainen",
+			"workspace": "Työtila",
+			"teamCount": "{count, plural, one {# tiimi} other {# tiimiä}}",
+			"ownerOnly": "Vain omistaja",
+			"everyone": "Kaikki työtilassa",
+			"manage": "Hallitse käyttöoikeutta"
+		}
 	},
 	"completion": {
 		"reopenAria": "Avaa keskustelu uudelleen",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Käytä kansiokuvaketta",
 		"descriptionPlaceholder": "Kuvaile projektia, sen tarkoitusta ja tavoitteita.",
 		"saveError": "Projektia ei voitu tallentaa.",
-		"create": "Luo projekti"
+		"create": "Luo projekti",
+		"icon": "Kuvake",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Väri",
+			"image": "Kuva"
+		},
+		"customColor": "Mukautettu väri",
+		"image": "Projektin kuva"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Työtilaa ei voitu vaihtaa. Yritä uudelleen.",

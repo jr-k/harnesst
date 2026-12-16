@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, other {가격이 없는 모델 호출 #회}}",
 		"noCalls": "이 기간에 모델 호출이 없어요",
 		"dailyAverage": "일 평균",
-		"setBudget": "월 예산 설정",
-		"overDays": "{count, plural, other {#일}} 동안",
-		"monthlyBudget": "월 예산",
-		"overBudget": "예산 초과",
-		"onTrackToExceed": "초과 예상",
-		"onTrack": "예산 내",
-		"ofBudget": "{amount} 중",
-		"used": "{percent} 사용",
-		"projected": "예상 {amount}"
+		"overDays": "{count, plural, other {#일}} 동안"
 	},
 	"settings": {
 		"loadFailed": "사용량 설정을 불러오지 못했어요.",
@@ -106,10 +98,7 @@
 		"title": "사용량 설정",
 		"description": "모델 가격은 미국 달러 기준이에요. 비용은 아래 환율로 워크스페이스 통화로 표시되고, 월 예산과 비교돼요.",
 		"currency": "통화",
-		"rate": "1 USD당 {currency}",
-		"budget": "월 예산({currency})",
-		"noBudget": "예산 없음",
-		"budgetHint": "이번 달 사용량이 예산을 초과할 것으로 예상되면 사용량 페이지에 경고가 표시돼요. 예산을 두지 않으려면 비워 두세요."
+		"rate": "1 USD당 {currency}"
 	},
 	"scopes": {
 		"personal": "내 사용량",
@@ -121,7 +110,6 @@
 		"title": "사용량",
 		"introPersonal": "채팅, 트리거, 연동에서 발생한 내 모델 호출의 토큰과 예상 비용이에요.",
 		"intro": "채널, 에이전트, 프로젝트, 트리거별로 모든 모델 호출의 토큰과 예상 비용을 보여 줘요. 실제로 많이 사용하는 항목을 파악하고 예산을 관리하세요.",
-		"currencyAndBudget": "통화 및 예산",
 		"scope": "범위",
 		"interval": "간격",
 		"clearAll": "모두 지우기",

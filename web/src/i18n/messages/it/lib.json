@@ -55,6 +55,7 @@
 		"overloaded": "Il provider di modelli è sovraccarico",
 		"providerError": "Il provider di modelli non è riuscito a rispondere",
 		"rateLimited": "Il provider di modelli sta limitando le richieste",
+		"requestRejected": "Il provider di modelli ha rifiutato la richiesta",
 		"unknown": "Si è verificato un errore.",
 		"unreachable": "Il provider di modelli non è raggiungibile"
 	},

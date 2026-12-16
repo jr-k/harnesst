@@ -22,6 +22,7 @@ import {
 import { chatRouteAgentId } from "@/components/layout/app-navigation";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { MenuShortcut } from "@/components/ui/dropdown-menu";
+import { useEnglishLabel } from "@/i18n/english-labels";
 import {
 	Sheet,
 	SheetContent,
@@ -130,7 +131,8 @@ function TabMenuContent({
 	align?: "start" | "end";
 }) {
 	const actions = groups.flat();
-	const shortcuts = assignMenuShortcuts(actions);
+	const toEnglish = useEnglishLabel();
+	const shortcuts = assignMenuShortcuts(actions, toEnglish);
 	const shortcutFor = (action: TabAction) => shortcuts[actions.indexOf(action)];
 	return (
 		<DropdownMenuPrimitive.Portal>

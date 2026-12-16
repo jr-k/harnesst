@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, other {価格のないモデルでの呼び出し#回}}",
 		"noCalls": "この期間のモデル呼び出しはありません",
 		"dailyAverage": "1日あたりの平均",
-		"setBudget": "月間予算を設定",
-		"overDays": "{count, plural, other {#日間}}",
-		"monthlyBudget": "月間予算",
-		"overBudget": "予算超過",
-		"onTrackToExceed": "超過の見込み",
-		"onTrack": "予算内の見込み",
-		"ofBudget": "/ {amount}",
-		"used": "{percent} 使用済み",
-		"projected": "見込み {amount}"
+		"overDays": "{count, plural, other {#日間}}"
 	},
 	"settings": {
 		"loadFailed": "使用状況の設定を読み込めませんでした。",
@@ -106,10 +98,7 @@
 		"title": "使用状況の設定",
 		"description": "モデルの価格は米ドル建てです。コストは下記のレートでワークスペースの通貨に換算して表示され、月間予算と比較されます。",
 		"currency": "通貨",
-		"rate": "1 USD あたりの {currency}",
-		"budget": "月間予算（{currency}）",
-		"noBudget": "予算なし",
-		"budgetHint": "今月の費用が予算を超える見込みになると、使用状況ページに警告が表示されます。予算を設定しない場合は空欄のままにしてください。"
+		"rate": "1 USD あたりの {currency}"
 	},
 	"scopes": {
 		"personal": "自分の使用状況",
@@ -121,7 +110,6 @@
 		"title": "使用状況",
 		"introPersonal": "チャット、トリガー、連携から行われたあなたのモデル呼び出しのトークン数と推定コストです。",
 		"intro": "すべてのモデル呼び出しのトークン数と推定コストを、チャネル、エージェント、プロジェクト、トリガー別に表示します。実際に何が消費しているかを把握し、予算を管理しましょう。",
-		"currencyAndBudget": "通貨と予算",
 		"scope": "範囲",
 		"interval": "間隔",
 		"clearAll": "すべてクリア",

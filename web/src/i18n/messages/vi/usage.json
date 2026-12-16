@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, other {# lệnh gọi trên mô hình chưa có giá}}",
 		"noCalls": "Không có lệnh gọi mô hình nào trong khoảng thời gian này",
 		"dailyAverage": "Trung bình hằng ngày",
-		"setBudget": "Đặt ngân sách hằng tháng",
-		"overDays": "Trong {count, plural, other {# ngày}}",
-		"monthlyBudget": "Ngân sách hằng tháng",
-		"overBudget": "Vượt ngân sách",
-		"onTrackToExceed": "Có khả năng vượt",
-		"onTrack": "Đúng tiến độ",
-		"ofBudget": "trên {amount}",
-		"used": "Đã dùng {percent}",
-		"projected": "Dự kiến {amount}"
+		"overDays": "Trong {count, plural, other {# ngày}}"
 	},
 	"settings": {
 		"loadFailed": "Không thể tải cài đặt sử dụng.",
@@ -106,10 +98,7 @@
 		"title": "Cài đặt sử dụng",
 		"description": "Giá mô hình tính bằng đô la Mỹ. Chi phí được hiển thị theo đơn vị tiền tệ của không gian làm việc với tỷ giá bên dưới, và được so sánh với ngân sách hằng tháng.",
 		"currency": "Tiền tệ",
-		"rate": "1 USD tính bằng {currency}",
-		"budget": "Ngân sách hằng tháng ({currency})",
-		"noBudget": "Không có ngân sách",
-		"budgetHint": "Trang sử dụng sẽ cảnh báo khi tháng này có khả năng vượt ngân sách. Để trống nếu không đặt ngân sách."
+		"rate": "1 USD tính bằng {currency}"
 	},
 	"scopes": {
 		"personal": "Mức sử dụng của tôi",
@@ -121,7 +110,6 @@
 		"title": "Mức sử dụng",
 		"introPersonal": "Token và chi phí ước tính của các lệnh gọi mô hình của bạn, từ trò chuyện, trình kích hoạt và tích hợp.",
 		"intro": "Token và chi phí ước tính của mọi lệnh gọi mô hình, theo kênh, tác tử, dự án và trình kích hoạt. Tìm ra thứ thực sự tiêu tốn và giữ ngân sách trong tầm kiểm soát.",
-		"currencyAndBudget": "Tiền tệ và ngân sách",
 		"scope": "Phạm vi",
 		"interval": "Khoảng thời gian",
 		"clearAll": "Xóa tất cả",

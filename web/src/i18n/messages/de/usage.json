@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# Aufruf eines Modells ohne Preis} other {# Aufrufe von Modellen ohne Preis}}",
 		"noCalls": "Keine Modellaufrufe in diesem Zeitraum",
 		"dailyAverage": "Tagesdurchschnitt",
-		"setBudget": "Monatsbudget festlegen",
-		"overDays": "Über {count, plural, one {# Tag} other {# Tage}}",
-		"monthlyBudget": "Monatsbudget",
-		"overBudget": "Budget überschritten",
-		"onTrackToExceed": "Überschreitung absehbar",
-		"onTrack": "Im Rahmen",
-		"ofBudget": "von {amount}",
-		"used": "{percent} verbraucht",
-		"projected": "Prognose: {amount}"
+		"overDays": "Über {count, plural, one {# Tag} other {# Tage}}"
 	},
 	"settings": {
 		"loadFailed": "Nutzungseinstellungen konnten nicht geladen werden.",
@@ -106,10 +98,7 @@
 		"title": "Nutzungseinstellungen",
 		"description": "Modellpreise sind in US-Dollar angegeben. Die Kosten werden mit dem unten stehenden Kurs in der Währung des Arbeitsbereichs angezeigt und mit dem Monatsbudget verglichen.",
 		"currency": "Währung",
-		"rate": "1 USD in {currency}",
-		"budget": "Monatsbudget ({currency})",
-		"noBudget": "Kein Budget",
-		"budgetHint": "Die Nutzungsseite warnt dich, wenn dieser Monat das Budget voraussichtlich überschreitet. Leer lassen für kein Budget."
+		"rate": "1 USD in {currency}"
 	},
 	"scopes": {
 		"personal": "Meine Nutzung",
@@ -121,7 +110,6 @@
 		"title": "Nutzung",
 		"introPersonal": "Token und geschätzte Kosten deiner Modellaufrufe aus Chats, Triggern und Integrationen.",
 		"intro": "Token und geschätzte Kosten jedes Modellaufrufs, nach Kanal, Agent, Projekt und Trigger. Erkenne, was wirklich verbraucht, und behalte das Budget im Griff.",
-		"currencyAndBudget": "Währung und Budget",
 		"scope": "Bereich",
 		"interval": "Intervall",
 		"clearAll": "Alle entfernen",

@@ -1,5 +1,4 @@
 import re
-from calendar import monthrange
 from collections.abc import Iterable
 from dataclasses import replace
 from datetime import date, datetime, time, timedelta
@@ -28,7 +27,6 @@ from app.usage.repository import (
 from app.usage.schemas import (
     TokenTotals,
     UsageBreakdownRow,
-    UsageBudget,
     UsageCurrency,
     UsageFilterOption,
     UsageFilterOptionsResponse,
@@ -292,7 +290,7 @@ class UsageService:
         limit: int,
     ) -> UsageFilterOptionsResponse:
         """What the report can be focused on, among things with recorded usage."""
-        _, converter = await self._currency(workspace_id)
+        _, converter = await self.currency(workspace_id)
         needle = query.strip()
         folded = needle.casefold()
         catalog = await _catalog()
@@ -389,14 +387,10 @@ class UsageService:
         row = await self.settings.get_for_workspace(workspace_id)
         if row is None:
             return UsageSettingsResponse(
-                currency=DEFAULT_CURRENCY,
-                usd_rate=float(DEFAULT_USD_RATE),
-                monthly_budget=None,
+                currency=DEFAULT_CURRENCY, usd_rate=float(DEFAULT_USD_RATE)
             )
         return UsageSettingsResponse(
-            currency=row.currency,
-            usd_rate=float(row.usd_rate),
-            monthly_budget=float(row.monthly_budget) if row.monthly_budget else None,
+            currency=row.currency, usd_rate=float(row.usd_rate)
         )
 
     async def update_settings(
@@ -404,14 +398,11 @@ class UsageService:
     ) -> UsageSettingsResponse:
         usd_rate = Decimal(1) if data.currency == "USD" else data.usd_rate
         await self.settings.save(
-            workspace_id,
-            currency=data.currency,
-            usd_rate=usd_rate,
-            monthly_budget=data.monthly_budget,
+            workspace_id, currency=data.currency, usd_rate=usd_rate
         )
         return await self.get_settings(workspace_id)
 
-    async def _currency(self, workspace_id: UUID) -> tuple[UsageCurrency, _Converter]:
+    async def currency(self, workspace_id: UUID) -> tuple[UsageCurrency, _Converter]:
         settings = await self.get_settings(workspace_id)
         rate = Decimal(str(settings.usd_rate))
         return (
@@ -447,7 +438,7 @@ class UsageService:
     async def summary(
         self, scope: UsageScope, usage_filter: UsageFilter, workspace_id: UUID, tz: str
     ) -> UsageSummaryResponse:
-        currency, converter = await self._currency(workspace_id)
+        currency, converter = await self.currency(workspace_id)
         windows = self._summary_windows(parse_timezone(tz))
         rows = await self.repository.windowed_totals(usage_filter, windows)
         summary = self._summary(rows[0], converter)
@@ -499,7 +490,7 @@ class UsageService:
             raise DomainValidationError(
                 "Summaries are available per agent, project, trigger or user"
             )
-        currency, converter = await self._currency(workspace_id)
+        currency, converter = await self.currency(workspace_id)
         rows = await self.repository.windowed_totals(
             usage_filter,
             self._summary_windows(parse_timezone(tz)),
@@ -531,7 +522,7 @@ class UsageService:
         tz: str,
     ) -> UsageReportResponse:
         zone = parse_timezone(tz)
-        currency, converter = await self._currency(workspace_id)
+        currency, converter = await self.currency(workspace_id)
         today = datetime.now(zone).date()
         end = end or today
         if start is None:
@@ -604,7 +595,6 @@ class UsageService:
             previous_totals=previous_totals,
             series=series,
             breakdowns=breakdowns,
-            budget=await self._budget(scope, workspace_id, zone, converter),
             tracking_started_at=(
                 state.tracking_started_at.astimezone(zone).date() if state else None
             ),
@@ -752,36 +742,6 @@ class UsageService:
                 for key in present
             }
         return await self.repository.labels(dimension, present)
-
-    async def _budget(
-        self,
-        scope: UsageScope,
-        workspace_id: UUID,
-        zone: ZoneInfo,
-        converter: _Converter,
-    ) -> UsageBudget | None:
-        if scope is not UsageScope.workspace:
-            return None
-        settings = await self.get_settings(workspace_id)
-        if settings.monthly_budget is None:
-            return None
-        now = datetime.now(zone)
-        month_start = _midnight(now.date().replace(day=1), zone)
-        days = monthrange(now.year, now.month)[1]
-        month_to_date = converter.totals(
-            await self.repository.totals(
-                UsageFilter(workspace_id=workspace_id), month_start, None
-            )
-        ).cost
-        # At least a day elapsed: an hour into the month, one run would
-        # otherwise project a month of spend from almost nothing.
-        elapsed = max((now - month_start).total_seconds(), 86400) / (days * 86400)
-        projected = month_to_date / min(elapsed, 1)
-        return UsageBudget(
-            monthly=settings.monthly_budget,
-            month_to_date=month_to_date,
-            projected=projected,
-        )
 
 
 def get_usage_service(db: AsyncSession = Depends(get_db)) -> UsageService:

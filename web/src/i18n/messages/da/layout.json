@@ -132,6 +132,7 @@
 			"openPage": "Åbn projektsiden",
 			"openContext": "Åbn kontekst",
 			"openInstructions": "Åbn instruktioner",
+			"detach": "Frakobl fra projektet",
 			"openAria": "Åbn projektet {label}",
 			"open": "Åbn projekt"
 		},
@@ -273,6 +274,7 @@
 		"today": "I dag",
 		"yesterday": "I går",
 		"lastWeek": "Seneste 7 dage",
+		"lastMonth": "Seneste 30 dage",
 		"earlier": "Tidligere",
 		"showMore": "Vis flere",
 		"showMoreCount": "Vis {count} mere",
@@ -341,7 +343,22 @@
 		"changeColor": "Skift farve",
 		"folderColorError": "Mappens farve kunne ikke gemmes.",
 		"moveTrigger": "Flyt trigger",
-		"noVisibilityMatch": "Intet projekt matcher denne synlighed."
+		"noVisibilityMatch": "Intet projekt matcher denne synlighed.",
+		"favorites": "Favoritter",
+		"allProjects": "Projekter",
+		"addFavorite": "Føj til favoritter",
+		"removeFavorite": "Fjern fra favoritter",
+		"favoriteError": "Kunne ikke opdatere favoritter",
+		"access": {
+			"label": "Hvem kan se det",
+			"sectionLabel": "Synlig for",
+			"personal": "Personlig",
+			"workspace": "Arbejdsområde",
+			"teamCount": "{count, plural, one {# team} other {# teams}}",
+			"ownerOnly": "Kun ejeren",
+			"everyone": "Alle i arbejdsområdet",
+			"manage": "Administrer adgang"
+		}
 	},
 	"completion": {
 		"reopenAria": "Genåbn samtale",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Brug mappeikon",
 		"descriptionPlaceholder": "Beskriv projektet, dets formål og mål.",
 		"saveError": "Projektet kunne ikke gemmes.",
-		"create": "Opret projekt"
+		"create": "Opret projekt",
+		"icon": "Ikon",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Farve",
+			"image": "Billede"
+		},
+		"customColor": "Brugerdefineret farve",
+		"image": "Projektbillede"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Kunne ikke skifte arbejdsområde. Prøv igen.",

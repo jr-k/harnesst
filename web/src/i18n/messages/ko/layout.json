@@ -132,6 +132,7 @@
 			"openPage": "프로젝트 페이지 열기",
 			"openContext": "컨텍스트 열기",
 			"openInstructions": "지침 열기",
+			"detach": "프로젝트에서 분리",
 			"openAria": "프로젝트 {label} 열기",
 			"open": "프로젝트 열기"
 		},
@@ -273,6 +274,7 @@
 		"today": "오늘",
 		"yesterday": "어제",
 		"lastWeek": "지난 7일",
+		"lastMonth": "지난 30일",
 		"earlier": "이전",
 		"showMore": "더 보기",
 		"showMoreCount": "{count}개 더 보기",
@@ -341,7 +343,22 @@
 		"changeColor": "색상 변경",
 		"folderColorError": "폴더 색상을 저장할 수 없어요.",
 		"moveTrigger": "트리거 이동",
-		"noVisibilityMatch": "이 공개 범위와 일치하는 프로젝트가 없습니다."
+		"noVisibilityMatch": "이 공개 범위와 일치하는 프로젝트가 없습니다.",
+		"favorites": "즐겨찾기",
+		"allProjects": "프로젝트",
+		"addFavorite": "즐겨찾기에 추가",
+		"removeFavorite": "즐겨찾기에서 제거",
+		"favoriteError": "즐겨찾기를 업데이트할 수 없습니다",
+		"access": {
+			"label": "볼 수 있는 사람",
+			"sectionLabel": "표시 대상",
+			"personal": "개인",
+			"workspace": "워크스페이스",
+			"teamCount": "{count, plural, other {팀 #개}}",
+			"ownerOnly": "소유자만",
+			"everyone": "워크스페이스의 모든 사람",
+			"manage": "액세스 관리"
+		}
 	},
 	"completion": {
 		"reopenAria": "대화 다시 열기",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "폴더 아이콘 사용",
 		"descriptionPlaceholder": "프로젝트와 그 목적, 목표를 설명하세요.",
 		"saveError": "프로젝트를 저장할 수 없어요.",
-		"create": "프로젝트 만들기"
+		"create": "프로젝트 만들기",
+		"icon": "아이콘",
+		"modes": {
+			"emoji": "이모지",
+			"color": "색상",
+			"image": "이미지"
+		},
+		"customColor": "사용자 지정 색상",
+		"image": "프로젝트 이미지"
 	},
 	"workspaceSwitcher": {
 		"switchError": "워크스페이스를 전환할 수 없어요. 다시 시도하세요.",

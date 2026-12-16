@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# chamada a um modelo sem preço} other {# chamadas a modelos sem preço}}",
 		"noCalls": "Nenhuma chamada ao modelo neste período",
 		"dailyAverage": "Média diária",
-		"setBudget": "Definir um orçamento mensal",
-		"overDays": "Em {count, plural, one {# dia} other {# dias}}",
-		"monthlyBudget": "Orçamento mensal",
-		"overBudget": "Acima do orçamento",
-		"onTrackToExceed": "A caminho de ultrapassar",
-		"onTrack": "Dentro do previsto",
-		"ofBudget": "de {amount}",
-		"used": "{percent} usado",
-		"projected": "Projeção: {amount}"
+		"overDays": "Em {count, plural, one {# dia} other {# dias}}"
 	},
 	"settings": {
 		"loadFailed": "Falha ao carregar as configurações de uso.",
@@ -106,10 +98,7 @@
 		"title": "Configurações de uso",
 		"description": "Os preços dos modelos estão em dólares americanos. Os custos são exibidos na moeda do espaço de trabalho com a taxa abaixo e comparados ao orçamento mensal.",
 		"currency": "Moeda",
-		"rate": "1 USD em {currency}",
-		"budget": "Orçamento mensal ({currency})",
-		"noBudget": "Sem orçamento",
-		"budgetHint": "A página de uso avisa quando este mês está a caminho de ultrapassá-lo. Deixe em branco para não ter orçamento."
+		"rate": "1 USD em {currency}"
 	},
 	"scopes": {
 		"personal": "Meu uso",
@@ -121,7 +110,6 @@
 		"title": "Uso",
 		"introPersonal": "Tokens e custo estimado das suas chamadas a modelos, em chats, gatilhos e integrações.",
 		"intro": "Tokens e custo estimado de cada chamada a modelo, por canal, agente, projeto e gatilho. Veja o que realmente consome e mantenha o orçamento sob controle.",
-		"currencyAndBudget": "Moeda e orçamento",
 		"scope": "Escopo",
 		"interval": "Intervalo",
 		"clearAll": "Limpar tudo",

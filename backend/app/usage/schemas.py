@@ -1,9 +1,11 @@
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from uuid import UUID
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
+from app.usage.models import UNTARGETED_SCOPES, BudgetPeriod, BudgetScope
 from app.usage.repository import Granularity, UsageDimension
 
 
@@ -97,12 +99,6 @@ class UsageBreakdownRow(BaseModel):
     tool_calls: int | None = None
 
 
-class UsageBudget(BaseModel):
-    monthly: float
-    month_to_date: float
-    projected: float
-
-
 class UsageReportResponse(BaseModel):
     scope: UsageScope
     currency: UsageCurrency
@@ -115,7 +111,6 @@ class UsageReportResponse(BaseModel):
     previous_totals: UsageTotals
     series: list[UsageSeriesPoint]
     breakdowns: dict[UsageDimension, list[UsageBreakdownRow]]
-    budget: UsageBudget | None
     tracking_started_at: date | None
     backfill_completed: bool
     # Display names of the active filters, even those with no usage in range.
@@ -139,7 +134,6 @@ class UsageFilterOptionsResponse(BaseModel):
 class UsageSettingsResponse(BaseModel):
     currency: str
     usd_rate: float
-    monthly_budget: float | None
     supported_currencies: list[str] = Field(
         default_factory=lambda: list(SUPPORTED_CURRENCIES)
     )
@@ -148,9 +142,6 @@ class UsageSettingsResponse(BaseModel):
 class UsageSettingsUpdate(BaseModel):
     currency: str
     usd_rate: Decimal = Field(gt=0, le=10_000, decimal_places=6)
-    monthly_budget: Decimal | None = Field(
-        default=None, gt=0, le=1_000_000_000, decimal_places=2
-    )
 
     @field_validator("currency")
     @classmethod
@@ -161,3 +152,71 @@ class UsageSettingsUpdate(BaseModel):
                 f"Currency must be one of {', '.join(SUPPORTED_CURRENCIES)}"
             )
         return code
+
+
+class UsageBudgetWrite(BaseModel):
+    name: str | None = Field(default=None, max_length=255)
+    scope: BudgetScope
+    # Entity id, model id or vendor slug; none for workspace and per-user budgets.
+    target: str | None = Field(default=None, max_length=255)
+    period: BudgetPeriod
+    # In the display currency.
+    amount: Decimal = Field(gt=0, le=1_000_000_000, decimal_places=2)
+
+    @field_validator("name", "target")
+    @classmethod
+    def _blank_is_none(cls, value: str | None) -> str | None:
+        return (value or "").strip() or None
+
+    @model_validator(mode="after")
+    def _target_matches_scope(self) -> UsageBudgetWrite:
+        if self.scope in UNTARGETED_SCOPES:
+            if self.target is not None:
+                raise ValueError(f"A {self.scope.value} budget takes no target")
+        elif self.target is None:
+            raise ValueError(f"A {self.scope.value} budget needs a target")
+        return self
+
+
+class UsageBudgetMember(BaseModel):
+    key: str
+    label: str
+    spent: float
+
+
+class UsageBudgetStatus(BaseModel):
+    id: UUID
+    name: str | None
+    scope: BudgetScope
+    target: str | None
+    # Null for workspace and per-user budgets, and for a deleted target.
+    target_label: str | None
+    target_missing: bool = False
+    # Vendor slug of model and vendor budgets, for their logo.
+    vendor: str | None = None
+    period: BudgetPeriod
+    amount: float
+    period_start: date
+    # Inclusive.
+    period_end: date
+    # Per-user budgets: the highest spender's spend and projection.
+    spent: float
+    projected: float
+    # Per-user budgets: the biggest spenders of the period.
+    members: list[UsageBudgetMember] = Field(default_factory=list)
+    members_over: int = 0
+
+
+class UsageBudgetsResponse(BaseModel):
+    currency: UsageCurrency
+    budgets: list[UsageBudgetStatus]
+
+
+class UsageBudgetTarget(BaseModel):
+    key: str
+    label: str
+    vendor: str | None = None
+
+
+class UsageBudgetTargetsResponse(BaseModel):
+    options: list[UsageBudgetTarget]

@@ -104,12 +104,6 @@ export interface UsageBreakdownRow {
 	toolCalls?: number | null;
 }
 
-export interface UsageBudget {
-	monthly: number;
-	monthToDate: number;
-	projected: number;
-}
-
 export interface UsageReport {
 	scope: UsageScope;
 	currency: UsageCurrency;
@@ -122,7 +116,6 @@ export interface UsageReport {
 	previousTotals: UsageTotals;
 	series: UsageSeriesPoint[];
 	breakdowns: Partial<Record<UsageDimension, UsageBreakdownRow[]>>;
-	budget: UsageBudget | null;
 	trackingStartedAt: string | null;
 	backfillCompleted: boolean;
 	/** Display names of the active filters, even those without usage in range. */
@@ -165,12 +158,71 @@ export interface UsageSummaryParams {
 export interface UsageSettings {
 	currency: string;
 	usdRate: number;
-	monthlyBudget: number | null;
 	supportedCurrencies: string[];
 }
 
 export interface UsageSettingsUpdate {
 	currency: string;
 	usdRate: number;
-	monthlyBudget: number | null;
+}
+
+/** What a budget caps. `per_user` applies the amount to each user apart. */
+export type UsageBudgetScope =
+	| "workspace"
+	| "per_user"
+	| "team"
+	| "user"
+	| "agent"
+	| "project"
+	| "trigger"
+	| "model"
+	| "vendor"
+	| "mcp"
+	| "skill";
+
+/** Calendar periods in the viewer's timezone; weeks start on Monday. */
+export type UsageBudgetPeriod = "day" | "week" | "month" | "quarter" | "year";
+
+export interface UsageBudgetWrite {
+	name: string | null;
+	scope: UsageBudgetScope;
+	/** Entity id, model id or vendor slug; null for workspace and per-user budgets. */
+	target: string | null;
+	period: UsageBudgetPeriod;
+	amount: number;
+}
+
+export interface UsageBudgetMember {
+	key: string;
+	label: string;
+	spent: number;
+}
+
+export interface UsageBudgetStatus extends UsageBudgetWrite {
+	id: string;
+	/** Null for workspace and per-user budgets, and for a deleted target. */
+	targetLabel: string | null;
+	targetMissing: boolean;
+	/** Vendor slug of model and vendor budgets, for their logo. */
+	vendor: string | null;
+	periodStart: string;
+	/** Inclusive. */
+	periodEnd: string;
+	/** Per-user budgets: the highest spender's spend and projection. */
+	spent: number;
+	projected: number;
+	/** Per-user budgets: the biggest spenders of the period. */
+	members: UsageBudgetMember[];
+	membersOver: number;
+}
+
+export interface UsageBudgets {
+	currency: UsageCurrency;
+	budgets: UsageBudgetStatus[];
+}
+
+export interface UsageBudgetTarget {
+	key: string;
+	label: string;
+	vendor: string | null;
 }

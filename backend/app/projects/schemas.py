@@ -3,7 +3,7 @@ from enum import StrEnum
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, StringConstraints, model_validator
+from pydantic import AfterValidator, StringConstraints, field_validator, model_validator
 from sqlmodel import Field, SQLModel
 
 from app.projects.models import ProjectContextFileKind
@@ -20,20 +20,49 @@ FolderColor = Annotated[
 ]
 
 
+def _normalize_group(value: str | None) -> str | None:
+    if value is None:
+        return None
+    normalized = "/".join(part.strip() for part in value.split("/") if part.strip())
+    if len(normalized) > 255:
+        raise ValueError("group must be at most 255 characters")
+    return normalized or None
+
+
 class ProjectCreate(SQLModel):
     name: str = Field(min_length=1, max_length=255)
     emoji: str | None = Field(default=None, max_length=10)
+    color: FolderColor | None = None
+    group: str | None = Field(
+        default=None,
+        description="Slash-delimited group the project is listed under, e.g. 'Clients/Acme'.",
+    )
     description: str = Field(default="", max_length=4_000)
     visibility: ResourceVisibility = ResourceVisibility.personal
     team_ids: list[UUID] = Field(default_factory=list, exclude=True)
+
+    @field_validator("group")
+    @classmethod
+    def normalize_group(cls, value: str | None) -> str | None:
+        return _normalize_group(value)
 
 
 class ProjectPatch(SQLModel):
     name: str | None = Field(default=None, min_length=1, max_length=255)
     emoji: str | None = Field(default=None, max_length=10)
+    color: FolderColor | None = None
+    group: str | None = Field(
+        default=None,
+        description="Slash-delimited group; an explicit null or empty string ungroups.",
+    )
     description: str | None = Field(default=None, max_length=4_000)
     visibility: ResourceVisibility | None = None
     team_ids: list[UUID] | None = Field(default=None, exclude=True)
+
+    @field_validator("group")
+    @classmethod
+    def normalize_group(cls, value: str | None) -> str | None:
+        return _normalize_group(value)
 
 
 class ProjectResponse(SQLModel):
@@ -42,10 +71,16 @@ class ProjectResponse(SQLModel):
     owner_id: UUID
     name: str
     emoji: str | None = None
+    color: str | None = None
+    # Set while the project has an uploaded image; it wins over emoji and color.
+    image_revision: UUID | None = None
+    group: str | None = None
     description: str
     visibility: ResourceVisibility
     team_ids: list[UUID] = Field(default_factory=list)
     can_manage: bool = False
+    # Pinned by the caller; each user has their own favorites.
+    is_favorite: bool = False
     created_at: datetime
     updated_at: datetime
 

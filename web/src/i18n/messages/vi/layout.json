@@ -132,6 +132,7 @@
 			"openPage": "Mở trang dự án",
 			"openContext": "Mở ngữ cảnh",
 			"openInstructions": "Mở hướng dẫn",
+			"detach": "Gỡ khỏi dự án",
 			"openAria": "Mở dự án {label}",
 			"open": "Mở dự án"
 		},
@@ -273,6 +274,7 @@
 		"today": "Hôm nay",
 		"yesterday": "Hôm qua",
 		"lastWeek": "7 ngày qua",
+		"lastMonth": "30 ngày qua",
 		"earlier": "Trước đó",
 		"showMore": "Hiện thêm",
 		"showMoreCount": "Hiện thêm {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "Đổi màu",
 		"folderColorError": "Không thể lưu màu thư mục.",
 		"moveTrigger": "Di chuyển trình kích hoạt",
-		"noVisibilityMatch": "Không có dự án nào khớp chế độ hiển thị này."
+		"noVisibilityMatch": "Không có dự án nào khớp chế độ hiển thị này.",
+		"favorites": "Yêu thích",
+		"allProjects": "Dự án",
+		"addFavorite": "Thêm vào yêu thích",
+		"removeFavorite": "Bỏ khỏi yêu thích",
+		"favoriteError": "Không thể cập nhật yêu thích",
+		"access": {
+			"label": "Ai có thể xem",
+			"sectionLabel": "Hiển thị với",
+			"personal": "Cá nhân",
+			"workspace": "Không gian làm việc",
+			"teamCount": "{count, plural, other {# nhóm}}",
+			"ownerOnly": "Chỉ chủ sở hữu",
+			"everyone": "Mọi người trong không gian làm việc",
+			"manage": "Quản lý quyền truy cập"
+		}
 	},
 	"completion": {
 		"reopenAria": "Mở lại cuộc trò chuyện",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Dùng biểu tượng thư mục",
 		"descriptionPlaceholder": "Mô tả dự án, mục đích và mục tiêu của nó.",
 		"saveError": "Không thể lưu dự án.",
-		"create": "Tạo dự án"
+		"create": "Tạo dự án",
+		"icon": "Biểu tượng",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Màu",
+			"image": "Hình ảnh"
+		},
+		"customColor": "Màu tùy chỉnh",
+		"image": "Hình ảnh dự án"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Không thể chuyển không gian làm việc. Vui lòng thử lại.",

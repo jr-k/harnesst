@@ -48,6 +48,11 @@ import {
 } from "@/components/layout/subpage-header";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { type BulkAction, BulkActionBar } from "@/components/ui/bulk-action-bar";
+import { ProjectGlyph } from "@/components/ui/project-glyph";
+import {
+	type ProjectIconChoice,
+	ProjectIconPopover,
+} from "@/components/projects/project-icon-popover";
 import {
 	BulkConfirmDialog,
 	type BulkFailure,
@@ -57,7 +62,6 @@ import {
 	type ProjectDropConfig,
 } from "@/components/projects/project-dnd-row";
 import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
-import { EmojiPickerPopover } from "@/components/ui/emoji-picker-popover";
 import {
 	FolderColorPopover,
 	FolderIcon,
@@ -154,8 +158,8 @@ function titleOf(thread: ProjectThread, t: DetailT): string {
 function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 	const t = useTranslations("projects.detail.identity");
 	const updateProject = useProjectsStore((state) => state.updateProject);
+	const setProjectImage = useProjectsStore((state) => state.setProjectImage);
 	const [name, setName] = useState(project.name);
-	const [emoji, setEmoji] = useState(project.emoji);
 	const [pickerOpen, setPickerOpen] = useState(false);
 	const [pending, setPending] = useState(0);
 	const committedNameRef = useRef(project.name);
@@ -163,10 +167,6 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 		setName(project.name);
 		committedNameRef.current = project.name;
 	}, [project.name]);
-
-	useEffect(() => {
-		setEmoji(project.emoji);
-	}, [project.emoji]);
 
 	const saveName = async () => {
 		const next = name.trim();
@@ -195,15 +195,20 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 		}
 	};
 
-	const saveEmoji = async (next: string | null) => {
-		const previous = emoji;
-		setEmoji(next);
-		setPickerOpen(false);
+	// One representation at a time: each choice clears the other two.
+	const saveIcon = async (choice: ProjectIconChoice) => {
 		setPending((value) => value + 1);
 		try {
-			await updateProject(project.id, { emoji: next });
+			if (choice.kind === "image") {
+				await setProjectImage(project.id, choice.file);
+			} else if (project.imageRevision) {
+				await setProjectImage(project.id, null);
+			}
+			await updateProject(project.id, {
+				emoji: choice.kind === "emoji" ? choice.emoji : null,
+				color: choice.kind === "color" ? choice.color : null,
+			});
 		} catch (error) {
-			setEmoji(previous);
 			toast.error(
 				getApiErrorMessage(error, t("iconSaveFailed")),
 			);
@@ -217,9 +222,13 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 			<h1 className="flex min-w-0 items-center gap-2 font-display text-[16px] font-semibold text-foreground">
 				<span
 					aria-hidden
-					className="flex size-8 shrink-0 items-center justify-center rounded-[9px] border border-border bg-card text-[16px] shadow-raised dark:border-white/10 dark:bg-white/[0.04]"
+					className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border bg-card text-[16px] shadow-raised dark:border-white/10 dark:bg-white/[0.04]"
 				>
-					{project.emoji ?? <Folder className="size-4 text-brand" />}
+					<ProjectGlyph
+						project={project}
+						className={project.imageRevision ? "size-full rounded-none" : "size-5"}
+						folderClassName="size-4 text-brand"
+					/>
 				</span>
 				<span className="truncate">{project.name}</span>
 			</h1>
@@ -228,27 +237,13 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 
 	return (
 		<div className="flex min-w-0 items-center gap-1.5">
-			<EmojiPickerPopover
+			<ProjectIconPopover
+				project={project}
 				open={pickerOpen}
 				onOpenChange={setPickerOpen}
-				onSelect={(next) => {
-					void saveEmoji(next);
+				onChoose={(choice) => {
+					void saveIcon(choice);
 				}}
-				label={t("changeEmoji")}
-				header={
-					emoji && (
-						<button
-							type="button"
-							onClick={() => {
-								void saveEmoji(null);
-							}}
-							className="flex h-9 w-full cursor-pointer items-center gap-2 border-b border-border bg-card px-3 text-left text-[11.5px] font-semibold text-label transition-colors hover:bg-hover dark:hover:bg-white/10"
-						>
-							<Folder className="size-3.5 text-brand" />
-							{t("useFolderIcon")}
-						</button>
-					)
-				}
 			>
 				<button
 					type="button"
@@ -261,11 +256,15 @@ function ProjectIdentityHeading({ project }: { project: ProjectDetail }) {
 						event.preventDefault();
 						setPickerOpen(true);
 					}}
-					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-card text-[16px] shadow-raised outline-none transition-colors hover:border-border-hover hover:bg-hover focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
+					className="flex size-8 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[9px] border border-border bg-card text-[16px] shadow-raised outline-none transition-colors hover:border-border-hover hover:bg-hover focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-ring/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
 				>
-					{emoji ?? <Folder className="size-4 text-brand" />}
+					<ProjectGlyph
+						project={project}
+						className={project.imageRevision ? "size-full rounded-none" : "size-5"}
+						folderClassName="size-4 text-brand"
+					/>
 				</button>
-			</EmojiPickerPopover>
+			</ProjectIconPopover>
 			<input
 				value={name}
 				maxLength={255}

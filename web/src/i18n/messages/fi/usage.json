@@ -89,15 +89,7 @@
 		"unpricedCalls": "{count, plural, one {# kutsu malliin, jolla ei ole hintaa} other {# kutsua malleihin, joilla ei ole hintaa}}",
 		"noCalls": "Ei mallikutsuja tällä jaksolla",
 		"dailyAverage": "Päivittäinen keskiarvo",
-		"setBudget": "Aseta kuukausibudjetti",
-		"overDays": "{count, plural, one {# päivän aikana} other {# päivän aikana}}",
-		"monthlyBudget": "Kuukausibudjetti",
-		"overBudget": "Yli budjetin",
-		"onTrackToExceed": "Ylittymässä",
-		"onTrack": "Aikataulussa",
-		"ofBudget": "/ {amount}",
-		"used": "{percent} käytetty",
-		"projected": "Ennuste {amount}"
+		"overDays": "{count, plural, one {# päivän aikana} other {# päivän aikana}}"
 	},
 	"settings": {
 		"loadFailed": "Käyttöasetuksia ei voitu ladata.",
@@ -106,10 +98,7 @@
 		"title": "Käyttöasetukset",
 		"description": "Mallien hinnat ovat Yhdysvaltain dollareina. Kustannukset näytetään työtilan valuuttana alla olevalla kurssilla, ja niitä verrataan kuukausibudjettiin.",
 		"currency": "Valuutta",
-		"rate": "1 USD valuuttana {currency}",
-		"budget": "Kuukausibudjetti ({currency})",
-		"noBudget": "Ei budjettia",
-		"budgetHint": "Käyttösivu varoittaa, kun kuluva kuukausi on ylittämässä budjetin. Jätä tyhjäksi, jos budjettia ei ole."
+		"rate": "1 USD valuuttana {currency}"
 	},
 	"scopes": {
 		"personal": "Oma käyttöni",
@@ -121,7 +110,6 @@
 		"title": "Käyttö",
 		"introPersonal": "Mallikutsujesi tokenit ja arvioidut kustannukset keskusteluista, laukaisimista ja integraatioista.",
 		"intro": "Jokaisen mallikutsun tokenit ja arvioidut kustannukset kanavittain, agenteittain, projekteittain ja laukaisimittain. Näe, mikä todella kuluttaa, ja pidä budjetti hallinnassa.",
-		"currencyAndBudget": "Valuutta ja budjetti",
 		"scope": "Laajuus",
 		"interval": "Väli",
 		"clearAll": "Tyhjennä kaikki",

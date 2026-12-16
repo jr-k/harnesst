@@ -19,10 +19,12 @@ function letterFor(label: string, taken: Set<string>): string | null {
 
 /**
  * One distinct letter per text item, preferring word initials. Destructive
- * items pick first, so "Delete" keeps D next to "Duplicate".
+ * items pick first, so "Delete" keeps D next to "Duplicate". Letters come from
+ * `toSource(label)`, the English text, so they stay the same in every language.
  */
 export function assignMenuShortcuts(
 	items: (ShortcutCandidate | null)[],
+	toSource: (label: string) => string = (label) => label,
 ): (string | null)[] {
 	const taken = new Set<string>();
 	const letters: (string | null)[] = items.map(() => null);
@@ -31,7 +33,7 @@ export function assignMenuShortcuts(
 		.sort((a, b) => Number(!!b.item?.destructive) - Number(!!a.item?.destructive));
 	for (const { item, index } of order) {
 		if (typeof item?.label !== "string") continue;
-		const letter = letterFor(item.label, taken);
+		const letter = letterFor(toSource(item.label), taken);
 		if (!letter) continue;
 		taken.add(letter);
 		letters[index] = letter;

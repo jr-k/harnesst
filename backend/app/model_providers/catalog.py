@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Any
 
+import anthropic
 import google.auth
 from google.auth.exceptions import DefaultCredentialsError
 from langchain_anthropic import ChatAnthropic
@@ -207,6 +208,7 @@ _ANTHROPIC_SERVER_RESULT_TYPES = frozenset(
         "web_fetch_tool_result",
     }
 )
+_UNDECRYPTABLE_MARKER = "Failed to decrypt"
 _FOREIGN_V1_BLOCK_TYPES = frozenset(
     {"server_tool_call", "server_tool_call_chunk", "server_tool_result", "non_standard"}
 )
@@ -329,13 +331,97 @@ def _drop_orphaned_server_blocks(payload_messages: list[dict]) -> list[dict]:
     return sanitized
 
 
+def _replayed_web_search(payload_messages: list[dict]) -> tuple[set[str], set[str]]:
+    """The web search call ids and citation indexes replayed in assistant turns."""
+    calls: set[str] = set()
+    citations: set[str] = set()
+    for message in payload_messages:
+        content = message.get("content")
+        if message.get("role") != "assistant" or not isinstance(content, list):
+            continue
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            block_type = block.get("type")
+            if (
+                block_type == "server_tool_use"
+                and block.get("name") == "web_search"
+                and isinstance(block.get("id"), str)
+            ):
+                calls.add(block["id"])
+            elif block_type == "web_search_tool_result" and isinstance(
+                block.get("tool_use_id"), str
+            ):
+                calls.add(block["tool_use_id"])
+            for citation in block.get("citations") or ():
+                if isinstance(citation, dict) and isinstance(
+                    citation.get("encrypted_index"), str
+                ):
+                    citations.add(citation["encrypted_index"])
+    return calls, citations
+
+
+def _drop_web_search(
+    payload_messages: list[dict], calls: set[str], citations: set[str]
+) -> list[dict]:
+    """Remove the given web search calls, their results and their citations.
+
+    Search results and citations travel encrypted, and only the organization
+    that ran the search can decrypt them. A thread served by a Claude
+    subscription and then by the workspace key (or after a key rotation)
+    replays results the current organization cannot read, and Anthropic
+    rejects every later turn. The answer text written from them is kept.
+    """
+    sanitized: list[dict] = []
+    for message in payload_messages:
+        content = message.get("content")
+        if message.get("role") != "assistant" or not isinstance(content, list):
+            sanitized.append(message)
+            continue
+        kept: list = []
+        for block in content:
+            if not isinstance(block, dict):
+                kept.append(block)
+                continue
+            block_type = block.get("type")
+            if (block_type == "server_tool_use" and block.get("id") in calls) or (
+                block_type == "web_search_tool_result"
+                and block.get("tool_use_id") in calls
+            ):
+                continue
+            cited = block.get("citations")
+            if isinstance(cited, list):
+                remaining = [
+                    citation
+                    for citation in cited
+                    if not (
+                        isinstance(citation, dict)
+                        and citation.get("encrypted_index") in citations
+                    )
+                ]
+                if len(remaining) != len(cited):
+                    block = {k: v for k, v in block.items() if k != "citations"}
+                    if remaining:
+                        block["citations"] = remaining
+            kept.append(block)
+        if kept:
+            sanitized.append({**message, "content": kept})
+    return sanitized
+
+
 class ReplaySafeChatAnthropic(ChatAnthropic):
     """Keep replayed server-tool blocks valid for the Messages API.
 
     Restores nested callers until langchain-ai/langchain#41678 ships, drops
-    server-tool blocks orphaned by history trimming, and drops server-tool
-    blocks produced by another provider.
+    server-tool blocks orphaned by history trimming, drops server-tool
+    blocks produced by another provider, and drops web search results the
+    current organization cannot decrypt.
     """
+
+    # Web search replayed when Anthropic refused to decrypt it; later calls
+    # of the same run leave it out instead of failing first.
+    _undecryptable_calls: set[str] = PrivateAttr(default_factory=set)
+    _undecryptable_citations: set[str] = PrivateAttr(default_factory=set)
 
     def _get_request_payload(
         self,
@@ -369,7 +455,36 @@ class ReplaySafeChatAnthropic(ChatAnthropic):
                     block["caller"] = caller
         if isinstance(payload.get("messages"), list):
             payload["messages"] = _drop_orphaned_server_blocks(payload["messages"])
+            if self._undecryptable_calls or self._undecryptable_citations:
+                payload["messages"] = _drop_web_search(
+                    payload["messages"],
+                    self._undecryptable_calls,
+                    self._undecryptable_citations,
+                )
         return payload
+
+    async def _acreate(self, payload: dict) -> Any:
+        try:
+            return await super()._acreate(payload)
+        except anthropic.BadRequestError as error:
+            messages = payload.get("messages")
+            if _UNDECRYPTABLE_MARKER not in error.message or not isinstance(
+                messages, list
+            ):
+                raise
+            calls, citations = _replayed_web_search(messages)
+            if not calls and not citations:
+                raise
+            logger.warning(
+                "Anthropic could not decrypt %d replayed web searches; "
+                "retrying without them",
+                len(calls),
+            )
+            self._undecryptable_calls |= calls
+            self._undecryptable_citations |= citations
+            return await super()._acreate(
+                {**payload, "messages": _drop_web_search(messages, calls, citations)}
+            )
 
 
 def _anthropic_request_kwargs(

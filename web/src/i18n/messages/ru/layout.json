@@ -132,6 +132,7 @@
 			"openPage": "Открыть страницу проекта",
 			"openContext": "Открыть контекст",
 			"openInstructions": "Открыть инструкции",
+			"detach": "Открепить от проекта",
 			"openAria": "Открыть проект {label}",
 			"open": "Открыть проект"
 		},
@@ -273,6 +274,7 @@
 		"today": "Сегодня",
 		"yesterday": "Вчера",
 		"lastWeek": "Последние 7 дней",
+		"lastMonth": "Последние 30 дней",
 		"earlier": "Ранее",
 		"showMore": "Показать ещё",
 		"showMoreCount": "Показать ещё {count}",
@@ -341,7 +343,22 @@
 		"changeColor": "Изменить цвет",
 		"folderColorError": "Не удалось сохранить цвет папки.",
 		"moveTrigger": "Переместить триггер",
-		"noVisibilityMatch": "Нет проектов с такой видимостью."
+		"noVisibilityMatch": "Нет проектов с такой видимостью.",
+		"favorites": "Избранное",
+		"allProjects": "Проекты",
+		"addFavorite": "Добавить в избранное",
+		"removeFavorite": "Удалить из избранного",
+		"favoriteError": "Не удалось обновить избранное",
+		"access": {
+			"label": "Кто видит",
+			"sectionLabel": "Видно",
+			"personal": "Личный",
+			"workspace": "Рабочее пространство",
+			"teamCount": "{count, plural, one {# команда} few {# команды} many {# команд} other {# команды}}",
+			"ownerOnly": "Только владелец",
+			"everyone": "Всё рабочее пространство",
+			"manage": "Управлять доступом"
+		}
 	},
 	"completion": {
 		"reopenAria": "Открыть диалог снова",
@@ -395,7 +412,15 @@
 		"useFolderIcon": "Использовать значок папки",
 		"descriptionPlaceholder": "Опишите проект, его назначение и цели.",
 		"saveError": "Не удалось сохранить проект.",
-		"create": "Создать проект"
+		"create": "Создать проект",
+		"icon": "Значок",
+		"modes": {
+			"emoji": "Эмодзи",
+			"color": "Цвет",
+			"image": "Изображение"
+		},
+		"customColor": "Свой цвет",
+		"image": "Изображение проекта"
 	},
 	"workspaceSwitcher": {
 		"switchError": "Не удалось сменить рабочее пространство. Попробуйте ещё раз.",

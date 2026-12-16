@@ -5,6 +5,7 @@ import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import Link from "next/link";
 import { Check, ChevronRight, EllipsisVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEnglishLabel } from "@/i18n/english-labels";
 import {
 	assignMenuShortcuts,
 	handleMenuShortcutKeyDown,
@@ -106,8 +107,10 @@ function MenuItems({
 	items: DropdownItem[];
 	itemClassName?: string;
 }) {
+	const toEnglish = useEnglishLabel();
 	const shortcuts = assignMenuShortcuts(
 		items.map((item) => ("label" in item ? item : null)),
+		toEnglish,
 	);
 	return items.map((item, i) => {
 		if ("segmented" in item) {
