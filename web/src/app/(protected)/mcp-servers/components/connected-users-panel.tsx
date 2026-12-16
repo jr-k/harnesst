@@ -447,6 +447,10 @@ export function ConnectedUsersPanel({
 				onOpenChange={setSummaryOpen}
 				summary={disconnectSummary}
 				title={t("disconnectReportTitle")}
+				onReconnect={() => {
+					if (userEntered) setCredentialsOpen(true);
+					else onReconnect();
+				}}
 			/>
 			{userEntered && (
 				<PersonalCredentialsDialog

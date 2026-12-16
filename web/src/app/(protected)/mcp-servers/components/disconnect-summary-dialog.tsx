@@ -19,6 +19,8 @@ interface DisconnectSummaryDialogProps {
 	onOpenChange: (open: boolean) => void;
 	summary: MCPConnectionDisconnectSummary | null;
 	title?: string;
+	/** Reconnects in place instead of linking to the server page. */
+	onReconnect?: (serverId: string) => void;
 }
 
 export function DisconnectSummaryDialog({
@@ -26,6 +28,7 @@ export function DisconnectSummaryDialog({
 	onOpenChange,
 	summary,
 	title,
+	onReconnect,
 }: DisconnectSummaryDialogProps) {
 	const t = useTranslations("mcpServers.disconnectSummary");
 	const tc = useTranslations("common");
@@ -67,12 +70,25 @@ export function DisconnectSummaryDialog({
 									</p>
 								)}
 							</div>
-							<Link
-								href={`/mcp-servers/${item.serverId}`}
-								className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline"
-							>
-								{t("reconnect")}
-							</Link>
+							{onReconnect ? (
+								<button
+									type="button"
+									onClick={() => {
+										onOpenChange(false);
+										onReconnect(item.serverId);
+									}}
+									className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-brand hover:underline"
+								>
+									{t("reconnect")}
+								</button>
+							) : (
+								<Link
+									href={`/mcp-servers/${item.serverId}`}
+									className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-brand hover:underline"
+								>
+									{t("reconnect")}
+								</Link>
+							)}
 						</div>
 					))}
 
