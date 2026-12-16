@@ -1,5 +1,26 @@
 # Changelog
 
+## [2026.12.63](https://github.com/jr-k/harnesst/compare/v2026.12.62...v2026.12.63) (2026-12-16)
+
+
+### Features
+
+* **chat:** detach a conversation from its project from the header ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **projects:** list projects under groups ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **projects:** pin favorite projects at the top of the sidebar ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **projects:** show a project as an emoji, a color dot or an uploaded image ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **sidebar:** fill the recent conversations with older ones up to ten rows and add a Last 30 days section ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **sidebar:** reorganize the project menu and show who can see a project ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **usage:** set several budgets per workspace, user or scope ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+
+
+### Bug Fixes
+
+* **anthropic:** retry without replayed web search results the organization cannot decrypt ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **chat:** explain why the provider rejected a conversation ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **mcp:** expose the tools of a personal server bound before its first sync ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+* **ui:** keep menu keyboard shortcuts on the English labels in every language ([a4ae1a2](https://github.com/jr-k/harnesst/commit/a4ae1a2030ad494556bdd21f9ee98dfd68688af9))
+
 ## [2026.12.62](https://github.com/jr-k/harnesst/compare/v2026.12.61...v2026.12.62) (2026-12-16)
 
 
