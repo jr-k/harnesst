@@ -366,7 +366,14 @@ export function ProjectsTree({
 					: projectTeams.length > 0
 						? projectTeams.map((team) => ({
 								label: team.name,
-								icon: <Users />,
+								icon: (
+									<span className="flex size-[15px] items-center justify-center">
+										<span
+											className="size-2.5 rounded-full"
+											style={{ backgroundColor: team.color ?? "#78909C" }}
+										/>
+									</span>
+								),
 							}))
 						: [
 								{
