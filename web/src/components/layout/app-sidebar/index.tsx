@@ -16,6 +16,7 @@ import {
 	CircleCheck,
 	CircleDashed,
 	ChevronDown,
+	ChevronRight,
 	Loader2,
 	MoreHorizontal,
 	MoreVertical,
@@ -76,6 +77,12 @@ import * as threadsApi from "@/lib/api/resources/threads";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
 import { formatRunAt } from "@/lib/triggers/schedule";
+import {
+	groupByTrigger,
+	TRIGGER_GROUP_PAGE_SIZE,
+	type TriggerGroup,
+	type TriggerGroupEntry,
+} from "@/lib/trigger-groups";
 import { useActiveRunThreadIds } from "@/hooks/use-active-runs";
 import { useRowSelection } from "@/hooks/use-row-selection";
 import { LONG_PRESS_TARGET_CLASS, useLongPress } from "@/hooks/use-long-press";
@@ -155,19 +162,31 @@ function shortTimeAgo(dateStr: string, t: SidebarT, locale: string): string {
 
 type ThreadListEntry =
 	| { kind: "label"; label: string }
-	| { kind: "thread"; thread: Thread };
+	| TriggerGroupEntry<Thread>;
+
+/** A firing is titled `<trigger name> / <fired at>`. */
+function triggerNameOf(thread: Thread): string | null {
+	const title = thread.firstMessageContent?.trim();
+	if (!title) return null;
+	const cut = title.lastIndexOf(" / ");
+	return cut > 0 ? title.slice(0, cut) : title;
+}
+
+function entryThreads(entry: TriggerGroupEntry<Thread>): Thread[] {
+	return entry.kind === "thread" ? [entry.thread] : entry.group.threads;
+}
 
 /** Splits by local day of last activity, keeping the order; a running
- *  thread counts as today. */
+ *  thread counts as today. A trigger group goes with its first thread. */
 function groupThreadsByDay(
-	threads: Thread[],
+	entries: TriggerGroupEntry<Thread>[],
 	activeRunThreadIds: Set<string>,
 	now = new Date(),
 ): {
-	today: Thread[];
-	yesterday: Thread[];
-	lastWeek: Thread[];
-	earlier: Thread[];
+	today: TriggerGroupEntry<Thread>[];
+	yesterday: TriggerGroupEntry<Thread>[];
+	lastWeek: TriggerGroupEntry<Thread>[];
+	earlier: TriggerGroupEntry<Thread>[];
 } {
 	const startOfDaysAgo = (days: number) =>
 		new Date(
@@ -179,21 +198,23 @@ function groupThreadsByDay(
 	const startOfYesterday = startOfDaysAgo(1);
 	const startOfLastWeek = startOfDaysAgo(7);
 	const groups = {
-		today: [] as Thread[],
-		yesterday: [] as Thread[],
-		lastWeek: [] as Thread[],
-		earlier: [] as Thread[],
+		today: [] as TriggerGroupEntry<Thread>[],
+		yesterday: [] as TriggerGroupEntry<Thread>[],
+		lastWeek: [] as TriggerGroupEntry<Thread>[],
+		earlier: [] as TriggerGroupEntry<Thread>[],
 	};
-	for (const thread of threads) {
+	for (const entry of entries) {
+		const [thread] = entryThreads(entry);
+		if (!thread) continue;
 		const activityAt = new Date(thread.updatedAt ?? thread.createdAt).getTime();
 		if (activeRunThreadIds.has(thread.id) || activityAt >= startOfToday) {
-			groups.today.push(thread);
+			groups.today.push(entry);
 		} else if (activityAt >= startOfYesterday) {
-			groups.yesterday.push(thread);
+			groups.yesterday.push(entry);
 		} else if (activityAt >= startOfLastWeek) {
-			groups.lastWeek.push(thread);
+			groups.lastWeek.push(entry);
 		} else {
-			groups.earlier.push(thread);
+			groups.earlier.push(entry);
 		}
 	}
 	return groups;
@@ -300,12 +321,12 @@ function useMatchingThreadTotal(
 	return result.total;
 }
 
-function threadSection(label: string, threads: Thread[]): ThreadListEntry[] {
-	if (threads.length === 0) return [];
-	return [
-		{ kind: "label", label },
-		...threads.map((thread) => ({ kind: "thread" as const, thread })),
-	];
+function threadSection(
+	label: string,
+	entries: TriggerGroupEntry<Thread>[],
+): ThreadListEntry[] {
+	if (entries.length === 0) return [];
+	return [{ kind: "label", label }, ...entries];
 }
 
 function showMoreLabel(count: number | null, t: SidebarT): string {
@@ -528,6 +549,12 @@ export function AppSidebar() {
 		useState<ThreadPlacementTarget | null>(null);
 	const [threadQuery, setThreadQuery] = useState("");
 	const [showEarlierThreads, setShowEarlierThreads] = useState(false);
+	const [openTriggerGroups, setOpenTriggerGroups] = useState<Set<string>>(
+		new Set(),
+	);
+	const [shownByTriggerGroup, setShownByTriggerGroup] = useState<
+		Record<string, number>
+	>({});
 	const searchNeedle = threadQuery.trim().toLowerCase();
 	const unreadCount = threads.filter((thread) => thread.isUnread).length;
 	const threadFilters: ThreadListFilters = {
@@ -541,7 +568,10 @@ export function AppSidebar() {
 	);
 	const activeRunThreadIds = useActiveRunThreadIds(filteredThreads);
 	const sortedThreads = sortRecentThreads(filteredThreads, activeRunThreadIds);
-	const threadDays = groupThreadsByDay(sortedThreads, activeRunThreadIds);
+	const threadDays = groupThreadsByDay(
+		groupByTrigger(sortedThreads, "recent", triggerNameOf),
+		activeRunThreadIds,
+	);
 	// Searching looks everywhere, and with nothing recent the list never
 	// opens on an empty space.
 	const showEarlier =
@@ -556,8 +586,13 @@ export function AppSidebar() {
 		...threadSection(t("lastWeek"), threadDays.lastWeek),
 		...(showEarlier ? threadSection(t("earlier"), threadDays.earlier) : []),
 	];
+	// Bundled conversations keep their selection while their group is closed.
 	const visibleThreads = threadEntries.flatMap((entry) =>
-		entry.kind === "thread" ? [entry.thread] : [],
+		entry.kind === "label" ? [] : entryThreads(entry),
+	);
+	const earlierThreadCount = threadDays.earlier.reduce(
+		(count, entry) => count + entryThreads(entry).length,
+		0,
 	);
 	// The store's total ignores the sidebar filters: with one active, the
 	// server is asked how many threads match them.
@@ -789,6 +824,468 @@ export function AppSidebar() {
 			if (navigated && isMobile) setOpenMobile(false);
 		});
 	};
+	const renderTriggerGroup = (group: TriggerGroup<Thread>, i: number) => {
+		// The first thread leads in sidebar order (running, then unread).
+		const [lead] = group.threads;
+		if (!lead) return null;
+		const latestAt = group.threads.reduce(
+			(latest, thread) =>
+				thread.createdAt > latest ? thread.createdAt : latest,
+			lead.createdAt,
+		);
+		const name = group.name ?? t("triggerGroup.fallbackName");
+		const isOpen = openTriggerGroups.has(group.key);
+		const shown = Math.min(
+			group.threads.length,
+			shownByTriggerGroup[group.key] ?? TRIGGER_GROUP_PAGE_SIZE,
+		);
+		const remaining = group.threads.length - shown;
+		const ids = group.threads.map((thread) => thread.id);
+		const selected = ids.every((id) => selection.isSelected(id));
+		const running = group.threads.some((thread) =>
+			activeRunThreadIds.has(thread.id),
+		);
+		const openCount = group.threads.filter(
+			(thread) => thread.completedAt == null,
+		).length;
+		const awaiting = group.threads.find(
+			(thread) => thread.lastRunStatus === "interrupted",
+		);
+		const meta = [
+			t("triggerGroup.count", { count: group.threads.length }),
+			...(openCount > 0 ? [t("triggerGroup.open", { count: openCount })] : []),
+		].join(" / ");
+		const toggleOpen = () => {
+			setOpenTriggerGroups((current) => {
+				const next = new Set(current);
+				if (next.has(group.key)) next.delete(group.key);
+				else next.add(group.key);
+				return next;
+			});
+		};
+		return [
+			<SidebarMenuItem
+				key={group.key}
+				className="animate-in fade-in duration-300"
+				style={{
+					animationDelay: `${Math.min(i, 10) * 30}ms`,
+					animationFillMode: "both",
+				}}
+			>
+				<SidebarMenuButton
+					asChild
+					tooltip={name}
+					data-selected={(selection.selectionMode && selected) || undefined}
+					className="h-14 rounded-[10px] pr-[6px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[selected=true]:bg-sidebar-accent"
+				>
+					<button
+						type="button"
+						aria-expanded={isOpen}
+						aria-label={
+							isOpen
+								? t("triggerGroup.collapse", { name })
+								: t("triggerGroup.expand", { name })
+						}
+						onClick={() => {
+							if (selection.selectionMode) {
+								selection.setMany(ids, !selected);
+								return;
+							}
+							toggleOpen();
+						}}
+						className="flex w-full cursor-pointer items-center gap-2.5 px-[6px] text-left"
+					>
+						<span className="w-9 shrink-0" aria-hidden />
+						<div className="min-w-0 flex-1">
+							<div className="flex items-center gap-1.5">
+								<span className="truncate text-[13.5px] leading-[1.45] font-semibold text-sidebar-foreground">
+									{name}
+								</span>
+								{group.threads.some((thread) => thread.isUnread) && (
+									<ThreadUnreadBadge />
+								)}
+								{awaiting && (
+									<ThreadAwaitingBadge
+										threadId={awaiting.id}
+										lastRunStatus={awaiting.lastRunStatus}
+									/>
+								)}
+							</div>
+							<span className="block truncate text-[12px] text-sidebar-muted-highlight">
+								{meta}
+							</span>
+						</div>
+						<div className="flex min-w-8 shrink-0 flex-col items-end justify-center gap-1">
+							<span className="font-mono text-[10px] text-sidebar-section-label">
+								{shortTimeAgo(latestAt, t, locale)}
+							</span>
+							{running ? (
+								<Loader2
+									aria-label={tThread("running")}
+									className="size-3 shrink-0 animate-spin text-sidebar-active-icon"
+								/>
+							) : isOpen ? (
+								<ChevronDown className="size-3 shrink-0 text-sidebar-muted" />
+							) : (
+								<ChevronRight className="size-3 shrink-0 text-sidebar-muted" />
+							)}
+						</div>
+					</button>
+				</SidebarMenuButton>
+				<SelectableLeading
+					selected={selected}
+					selectionMode={selection.selectionMode}
+					label={t("triggerGroup.select", { name })}
+					onToggle={() => {
+						selection.setMany(ids, !selected);
+					}}
+					hoverOnSelf
+					className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
+				>
+					<span title={t("startedByTrigger")} className="relative flex size-9">
+						<AgentAvatar
+							agentId={lead.agentId}
+							name={lead.agentName}
+							imageRevision={lead.agentImageRevision}
+							color={lead.agentColor}
+							emoji={lead.agentEmoji}
+							size="sm"
+							className="size-9"
+						/>
+						<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
+							<AlarmClock className="size-[9px]" strokeWidth={2.75} />
+						</span>
+					</span>
+				</SelectableLeading>
+			</SidebarMenuItem>,
+			...(isOpen
+				? group.threads
+						.slice(0, shown)
+						.map((thread, offset) => renderThreadItem(thread, i + offset, true))
+				: []),
+			isOpen && remaining > 0 && (
+				<SidebarMenuItem key={`${group.key}:more`} className="ml-4">
+					<button
+						type="button"
+						onClick={() => {
+							setShownByTriggerGroup((current) => ({
+								...current,
+								[group.key]: shown + TRIGGER_GROUP_PAGE_SIZE,
+							}));
+						}}
+						className="flex h-8 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-[12px] text-sidebar-muted-highlight transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground"
+					>
+						<ChevronDown className="size-3.5" />
+						{t("showMoreCount", {
+							count: Math.min(remaining, TRIGGER_GROUP_PAGE_SIZE),
+						})}
+					</button>
+				</SidebarMenuItem>
+			),
+		];
+	};
+
+	const renderThreadItem = (
+		thread: Thread,
+		i: number,
+		grouped: boolean,
+	) => {
+		const isActive =
+			pathname ===
+			`/agents/${thread.agentId}/chat/${thread.id}`;
+		const isTriggerThread = thread.source === "trigger";
+		// Trigger threads are titled by firing time; the trigger
+		// name (stored as first_message_content) becomes the
+		// subtitle in place of the agent name.
+		const title = isTriggerThread
+			? formatRunAt(
+					thread.createdAt,
+					Intl.DateTimeFormat().resolvedOptions().timeZone,
+				)
+			: (thread.firstMessageContent ??
+				tThread("untitled"));
+		// Inside a trigger group the banner already names the trigger.
+		const subtitle = thread.agentArchived
+			? t("archivedAgent")
+			: isTriggerThread && !grouped
+				? thread.firstMessageContent
+				: thread.agentName;
+		const project = thread.projectId
+			? projectsById.get(thread.projectId)
+			: undefined;
+		const isMenuOpen = openThreadMenuId === thread.id;
+		const trailingMetadataClass = !selection.selectionMode
+			? isMenuOpen
+				? "max-md:mr-6 transition-opacity md:opacity-0"
+				: "max-md:mr-6 transition-opacity md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0"
+			: "";
+		return (
+			<SidebarMenuItem
+				key={thread.id}
+				className={cn("animate-in fade-in duration-300", grouped && "ml-4")}
+				style={{
+					animationDelay: `${Math.min(i, 10) * 30}ms`,
+					animationFillMode: "both",
+				}}
+			>
+				<SidebarMenuButton
+					asChild
+					isActive={isActive}
+					tooltip={title}
+					data-selected={
+						selection.isSelected(thread.id) || undefined
+					}
+					className={`h-14 rounded-[10px] pr-[6px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent ${
+						isMenuOpen ? "bg-sidebar-hover" : ""
+					}`}
+				>
+					<IntentPrefetchLink
+						href={`/agents/${thread.agentId}/chat/${thread.id}`}
+						{...threadLongPress.bind(() => {
+							if (!selection.isSelected(thread.id)) {
+								selection.toggle(thread.id);
+							}
+						})}
+						onClickCapture={threadLongPress.onClickCapture}
+						onClick={(event) => {
+							if (selection.selectionMode) {
+								event.preventDefault();
+								selection.toggle(thread.id, event.shiftKey);
+								return;
+							}
+							if (isMobile) setOpenMobile(false);
+						}}
+						className={cn(
+							"flex items-center gap-2.5 px-[6px]",
+							LONG_PRESS_TARGET_CLASS,
+						)}
+					>
+						<span className="w-9 shrink-0" aria-hidden />
+						<div className="min-w-0 flex-1">
+							<div className="flex items-center gap-1.5">
+								<span
+									className="truncate text-[13.5px] leading-[1.45] font-semibold text-sidebar-foreground"
+								>
+									{title}
+								</span>
+								{thread.isUnread && <ThreadUnreadBadge />}
+								<ThreadAwaitingBadge
+									threadId={thread.id}
+									lastRunStatus={thread.lastRunStatus}
+								/>
+							</div>
+							<div className="flex items-center gap-1.5">
+								<span className="truncate text-[12px] text-sidebar-muted-highlight">
+									{subtitle}
+									{project && (
+										<>
+											<span className="text-sidebar-section-label">
+												{" / "}
+											</span>
+											{project.emoji
+												? `${project.emoji} ${project.name}`
+												: project.name}
+										</>
+									)}
+								</span>
+							</div>
+						</div>
+						<div
+							className={`flex min-w-8 shrink-0 flex-col items-end justify-center gap-1 ${trailingMetadataClass}`}
+						>
+							<span className="font-mono text-[10px] text-sidebar-section-label">
+								{shortTimeAgo(thread.createdAt, t, locale)}
+							</span>
+							<div className="flex items-center gap-[3px]">
+								{!activeRunThreadIds.has(thread.id) &&
+									(thread.lastRunStatus === "error" ||
+										thread.lastRunStatus === "timeout") && (
+										<AlertCircle
+											aria-label={t("lastRunFailed")}
+											className="size-3 shrink-0 text-destructive"
+										>
+											<title>{t("lastRunFailed")}</title>
+										</AlertCircle>
+									)}
+								{thread.source === "slack" && (
+									<Image
+										src="https://cdn.harnesst.run/assets/icons/slack.png"
+										alt="Slack"
+										height={12}
+										width={12}
+										className="size-3 shrink-0"
+										title={t("slackThread")}
+									/>
+								)}
+								{thread.source === "telegram" && (
+									<TelegramLogo className="size-3 shrink-0" />
+								)}
+								{thread.source === "whatsapp" && (
+									<WhatsAppLogo className="size-3 shrink-0" />
+								)}
+								{activeRunThreadIds.has(thread.id) ? (
+									<Loader2
+										aria-label={tThread("running")}
+										className="size-3 shrink-0 animate-spin text-sidebar-active-icon"
+									/>
+								) : (
+									<span
+										aria-label={
+											thread.completedAt
+												? t("conversationCompleted")
+												: t("conversationOpen")
+										}
+										title={
+											thread.completedAt
+												? tThread("completed")
+												: tThread("open")
+										}
+										className={cn(
+											"flex size-3 items-center justify-center rounded-full border",
+											thread.completedAt
+												? "border-emerald-600 bg-emerald-600 text-white"
+												: "border-sidebar-muted-highlight text-transparent",
+										)}
+									>
+										<Check
+											className="size-2"
+											strokeWidth={3}
+										/>
+									</span>
+								)}
+							</div>
+						</div>
+					</IntentPrefetchLink>
+				</SidebarMenuButton>
+				<SelectableLeading
+					selected={selection.isSelected(thread.id)}
+					selectionMode={selection.selectionMode}
+					label={t("select", { title })}
+					onToggle={(shiftKey) => {
+						selection.toggle(thread.id, shiftKey);
+					}}
+					hoverOnSelf
+					className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
+				>
+					<span
+						title={isTriggerThread ? t("startedByTrigger") : undefined}
+						className="relative flex size-9"
+					>
+						<AgentAvatar
+							agentId={thread.agentId}
+							name={thread.agentName}
+							imageRevision={thread.agentImageRevision}
+							color={thread.agentColor}
+							emoji={thread.agentEmoji}
+							size="sm"
+							className="size-9"
+						/>
+						{isTriggerThread && (
+							<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
+								<AlarmClock
+									className="size-[9px]"
+									strokeWidth={2.75}
+								/>
+							</span>
+						)}
+					</span>
+				</SelectableLeading>
+				{!selection.selectionMode && (
+					<DropdownMenu
+						onOpenChange={(open) => {
+							setOpenThreadMenuId((current) =>
+								open
+									? thread.id
+									: current === thread.id
+										? null
+										: current,
+							);
+						}}
+						trigger={
+							<SidebarMenuAction
+								showOnHover
+								className="z-20 cursor-pointer data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+							>
+								<MoreVertical className="size-4" />
+								<span className="sr-only">{t("moreOptions")}</span>
+							</SidebarMenuAction>
+						}
+						side="right"
+						align="start"
+						items={[
+							...(thread.completedAt == null
+								? [
+										{
+											label: thread.isUnread
+												? tThread("markRead")
+												: tThread("markUnread"),
+											icon: thread.isUnread ? (
+												<MailOpen />
+											) : (
+												<Mail />
+											),
+											onClick: () => {
+												void handleThreadReadState(thread);
+											},
+										},
+									]
+								: []),
+							{
+								label:
+									thread.completedAt == null
+										? tThread("markComplete")
+										: tThread("reopen"),
+								icon:
+									thread.completedAt == null ? (
+										<CircleCheck />
+									) : (
+										<Undo2 />
+									),
+								onClick: () => {
+									void handleThreadCompletion(thread);
+								},
+							},
+							{
+								label: tThread("move"),
+								icon: <FolderInput />,
+								onClick: () => {
+									setMovingThread({
+										id: thread.id,
+										title,
+										projectId: thread.projectId ?? null,
+										folderId: thread.folderId ?? null,
+									});
+								},
+							},
+							{
+								label: tc("rename"),
+								icon: <Pencil />,
+								onClick: () => {
+									setRenamingThread({
+										id: thread.id,
+										title: thread.firstMessageContent,
+									});
+								},
+							},
+							...(canDeleteThreads
+								? [
+										{
+											label: tc("delete"),
+											icon: <Trash2 />,
+											destructive: true,
+											onClick: () => {
+												handleDeleteThread(thread.id);
+											},
+										},
+									]
+								: []),
+						]}
+					/>
+				)}
+			</SidebarMenuItem>
+		);
+	};
+
 	return (
 		<>
 			{panelVisible && (
@@ -1050,300 +1547,10 @@ export function AppSidebar() {
 													</li>
 												);
 											}
-											const { thread } = entry;
-											const isActive =
-												pathname ===
-												`/agents/${thread.agentId}/chat/${thread.id}`;
-											const isTriggerThread = thread.source === "trigger";
-											// Trigger threads are titled by firing time; the trigger
-											// name (stored as first_message_content) becomes the
-											// subtitle in place of the agent name.
-											const title = isTriggerThread
-												? formatRunAt(
-														thread.createdAt,
-														Intl.DateTimeFormat().resolvedOptions().timeZone,
-													)
-												: (thread.firstMessageContent ??
-													tThread("untitled"));
-											const subtitle = thread.agentArchived
-												? t("archivedAgent")
-												: isTriggerThread
-													? thread.firstMessageContent
-													: thread.agentName;
-											const project = thread.projectId
-												? projectsById.get(thread.projectId)
-												: undefined;
-											const isMenuOpen = openThreadMenuId === thread.id;
-											const trailingMetadataClass = !selection.selectionMode
-												? isMenuOpen
-													? "max-md:mr-6 transition-opacity md:opacity-0"
-													: "max-md:mr-6 transition-opacity md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0"
-												: "";
-											return (
-												<SidebarMenuItem
-													key={thread.id}
-													className="animate-in fade-in duration-300"
-													style={{
-														animationDelay: `${Math.min(i, 10) * 30}ms`,
-														animationFillMode: "both",
-													}}
-												>
-													<SidebarMenuButton
-														asChild
-														isActive={isActive}
-														tooltip={title}
-														data-selected={
-															selection.isSelected(thread.id) || undefined
-														}
-														className={`h-14 rounded-[10px] pr-[6px]! focus-visible:ring-inset hover:bg-sidebar-hover data-[active=true]:bg-sidebar-accent data-[selected=true]:bg-sidebar-accent ${
-															isMenuOpen ? "bg-sidebar-hover" : ""
-														}`}
-													>
-														<IntentPrefetchLink
-															href={`/agents/${thread.agentId}/chat/${thread.id}`}
-															{...threadLongPress.bind(() => {
-																if (!selection.isSelected(thread.id)) {
-																	selection.toggle(thread.id);
-																}
-															})}
-															onClickCapture={threadLongPress.onClickCapture}
-															onClick={(event) => {
-																if (selection.selectionMode) {
-																	event.preventDefault();
-																	selection.toggle(thread.id, event.shiftKey);
-																	return;
-																}
-																if (isMobile) setOpenMobile(false);
-															}}
-															className={cn(
-																"flex items-center gap-2.5 px-[6px]",
-																LONG_PRESS_TARGET_CLASS,
-															)}
-														>
-															<span className="w-9 shrink-0" aria-hidden />
-															<div className="min-w-0 flex-1">
-																<div className="flex items-center gap-1.5">
-																	<span
-																		className="truncate text-[13.5px] leading-[1.45] font-semibold text-sidebar-foreground"
-																	>
-																		{title}
-																	</span>
-																	{thread.isUnread && <ThreadUnreadBadge />}
-																	<ThreadAwaitingBadge
-																		threadId={thread.id}
-																		lastRunStatus={thread.lastRunStatus}
-																	/>
-																</div>
-																<div className="flex items-center gap-1.5">
-																	<span className="truncate text-[12px] text-sidebar-muted-highlight">
-																		{subtitle}
-																		{project && (
-																			<>
-																				<span className="text-sidebar-section-label">
-																					{" / "}
-																				</span>
-																				{project.emoji
-																					? `${project.emoji} ${project.name}`
-																					: project.name}
-																			</>
-																		)}
-																	</span>
-																</div>
-															</div>
-															<div
-																className={`flex min-w-8 shrink-0 flex-col items-end justify-center gap-1 ${trailingMetadataClass}`}
-															>
-																<span className="font-mono text-[10px] text-sidebar-section-label">
-																	{shortTimeAgo(thread.createdAt, t, locale)}
-																</span>
-																<div className="flex items-center gap-[3px]">
-																	{!activeRunThreadIds.has(thread.id) &&
-																		(thread.lastRunStatus === "error" ||
-																			thread.lastRunStatus === "timeout") && (
-																			<AlertCircle
-																				aria-label={t("lastRunFailed")}
-																				className="size-3 shrink-0 text-destructive"
-																			>
-																				<title>{t("lastRunFailed")}</title>
-																			</AlertCircle>
-																		)}
-																	{thread.source === "slack" && (
-																		<Image
-																			src="https://cdn.harnesst.run/assets/icons/slack.png"
-																			alt="Slack"
-																			height={12}
-																			width={12}
-																			className="size-3 shrink-0"
-																			title={t("slackThread")}
-																		/>
-																	)}
-																	{thread.source === "telegram" && (
-																		<TelegramLogo className="size-3 shrink-0" />
-																	)}
-																	{thread.source === "whatsapp" && (
-																		<WhatsAppLogo className="size-3 shrink-0" />
-																	)}
-																	{activeRunThreadIds.has(thread.id) ? (
-																		<Loader2
-																			aria-label={tThread("running")}
-																			className="size-3 shrink-0 animate-spin text-sidebar-active-icon"
-																		/>
-																	) : (
-																		<span
-																			aria-label={
-																				thread.completedAt
-																					? t("conversationCompleted")
-																					: t("conversationOpen")
-																			}
-																			title={
-																				thread.completedAt
-																					? tThread("completed")
-																					: tThread("open")
-																			}
-																			className={cn(
-																				"flex size-3 items-center justify-center rounded-full border",
-																				thread.completedAt
-																					? "border-emerald-600 bg-emerald-600 text-white"
-																					: "border-sidebar-muted-highlight text-transparent",
-																			)}
-																		>
-																			<Check
-																				className="size-2"
-																				strokeWidth={3}
-																			/>
-																		</span>
-																	)}
-																</div>
-															</div>
-														</IntentPrefetchLink>
-													</SidebarMenuButton>
-													<SelectableLeading
-														selected={selection.isSelected(thread.id)}
-														selectionMode={selection.selectionMode}
-														label={t("select", { title })}
-														onToggle={(shiftKey) => {
-															selection.toggle(thread.id, shiftKey);
-														}}
-														hoverOnSelf
-														className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
-													>
-														<span
-															title={isTriggerThread ? t("startedByTrigger") : undefined}
-															className="relative flex size-9"
-														>
-															<AgentAvatar
-																agentId={thread.agentId}
-																name={thread.agentName}
-																imageRevision={thread.agentImageRevision}
-																color={thread.agentColor}
-																emoji={thread.agentEmoji}
-																size="sm"
-																className="size-9"
-															/>
-															{isTriggerThread && (
-																<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
-																	<AlarmClock
-																		className="size-[9px]"
-																		strokeWidth={2.75}
-																	/>
-																</span>
-															)}
-														</span>
-													</SelectableLeading>
-													{!selection.selectionMode && (
-														<DropdownMenu
-															onOpenChange={(open) => {
-																setOpenThreadMenuId((current) =>
-																	open
-																		? thread.id
-																		: current === thread.id
-																			? null
-																			: current,
-																);
-															}}
-															trigger={
-																<SidebarMenuAction
-																	showOnHover
-																	className="z-20 cursor-pointer data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-																>
-																	<MoreVertical className="size-4" />
-																	<span className="sr-only">{t("moreOptions")}</span>
-																</SidebarMenuAction>
-															}
-															side="right"
-															align="start"
-															items={[
-																...(thread.completedAt == null
-																	? [
-																			{
-																				label: thread.isUnread
-																					? tThread("markRead")
-																					: tThread("markUnread"),
-																				icon: thread.isUnread ? (
-																					<MailOpen />
-																				) : (
-																					<Mail />
-																				),
-																				onClick: () => {
-																					void handleThreadReadState(thread);
-																				},
-																			},
-																		]
-																	: []),
-																{
-																	label:
-																		thread.completedAt == null
-																			? tThread("markComplete")
-																			: tThread("reopen"),
-																	icon:
-																		thread.completedAt == null ? (
-																			<CircleCheck />
-																		) : (
-																			<Undo2 />
-																		),
-																	onClick: () => {
-																		void handleThreadCompletion(thread);
-																	},
-																},
-																{
-																	label: tThread("move"),
-																	icon: <FolderInput />,
-																	onClick: () => {
-																		setMovingThread({
-																			id: thread.id,
-																			title,
-																			projectId: thread.projectId ?? null,
-																			folderId: thread.folderId ?? null,
-																		});
-																	},
-																},
-																{
-																	label: tc("rename"),
-																	icon: <Pencil />,
-																	onClick: () => {
-																		setRenamingThread({
-																			id: thread.id,
-																			title: thread.firstMessageContent,
-																		});
-																	},
-																},
-																...(canDeleteThreads
-																	? [
-																			{
-																				label: tc("delete"),
-																				icon: <Trash2 />,
-																				destructive: true,
-																				onClick: () => {
-																					handleDeleteThread(thread.id);
-																				},
-																			},
-																		]
-																	: []),
-															]}
-														/>
-													)}
-												</SidebarMenuItem>
-											);
+											if (entry.kind === "trigger") {
+												return renderTriggerGroup(entry.group, i);
+											}
+											return renderThreadItem(entry.thread, i, false);
 										})}
 										{searchNeedle && visibleThreads.length === 0 && (
 											<li className="px-3 py-8 text-center text-[12.5px] text-sidebar-muted-highlight">
@@ -1370,7 +1577,7 @@ export function AppSidebar() {
 														? tc("loading")
 														: showMoreLabel(
 																canRevealEarlier
-																	? threadDays.earlier.length +
+																	? earlierThreadCount +
 																			(unloadedThreadCount ?? 0)
 																	: unloadedThreadCount,
 																t,

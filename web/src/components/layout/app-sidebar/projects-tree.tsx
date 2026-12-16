@@ -44,7 +44,13 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
-import { compareFolders, compareThreads } from "@/lib/project-folders";
+import {
+	compareFolders,
+	compareThreads,
+	groupTriggerThreads,
+	type ProjectTriggerGroup,
+	TRIGGER_GROUP_PAGE_SIZE,
+} from "@/lib/project-folders";
 import { compareTeams } from "@/lib/teams";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
@@ -656,6 +662,7 @@ function ProjectResources({
 		(state) => state.setThreadReadState,
 	);
 	const updateFolder = useProjectsStore((state) => state.updateFolder);
+	const [shownByGroup, setShownByGroup] = useState<Record<string, number>>({});
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
 		useFolderColorPicker<string>();
 	const folders = useMemo(
@@ -672,6 +679,10 @@ function ProjectResources({
 				matchesCompletionFilter(thread, completionFilter),
 		)
 		.sort(compareThreads);
+	const threadEntries = groupTriggerThreads(
+		threads,
+		`${project.id}:${folderId ?? "root"}`,
+	);
 	const triggers = project.triggers.filter(
 		(trigger) => trigger.folderId === folderId,
 	);
@@ -687,6 +698,243 @@ function ProjectResources({
 		updateFolder(folder.id, { color }).catch((error: unknown) => {
 			toast.error(getApiErrorMessage(error, t("folderColorError")));
 		});
+	};
+
+	const renderThread = (thread: ProjectThread, grouped = false) => {
+		const owned = thread.canManage;
+		const title = thread.title?.trim() || tThread("untitled");
+		const active =
+			pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
+		return (
+			<li key={thread.id} className="group/resource">
+				<ProjectDndRow
+					drag={
+						owned || project.canManage
+							? { kind: "thread", projectId: project.id, thread }
+							: null
+					}
+					drop={
+						grouped
+							? null
+							: {
+									key: `sidebar:thread:${thread.id}`,
+									target: { kind: "thread", projectId: project.id, thread },
+									project,
+								}
+					}
+					className="rounded-[6px]"
+				>
+					<IntentPrefetchLink
+						href={`/agents/${thread.agentId}/chat/${thread.id}`}
+						onClick={closeMobile}
+						className={cn(
+							"flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] hover:bg-sidebar-hover",
+							active && "bg-sidebar-accent font-semibold",
+						)}
+					>
+						{thread.canComplete ? (
+							<ConversationCompletionButton
+								completed={thread.completedAt !== null}
+								onToggle={() => {
+									onToggleCompletion(thread);
+								}}
+								className="size-4"
+							/>
+						) : (
+							<span
+								className={cn(
+									"flex size-4 shrink-0 items-center justify-center rounded-full border",
+									thread.completedAt
+										? "border-emerald-600 bg-emerald-600 text-white"
+										: "border-sidebar-muted-highlight text-transparent",
+								)}
+							>
+								<Check className="size-2.5" strokeWidth={3} />
+							</span>
+						)}
+						<span className="truncate text-sidebar-foreground">{title}</span>
+						{thread.isUnread && <ThreadUnreadBadge />}
+						<ThreadAwaitingBadge
+							threadId={thread.id}
+							lastRunStatus={thread.lastRunStatus}
+						/>
+					</IntentPrefetchLink>
+					<DropdownMenu
+						side="right"
+						align="start"
+						trigger={
+							<button
+								type="button"
+								aria-label={t("moreOptions", { name: title })}
+								className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+							>
+								<MoreVertical className="size-3.5" />
+							</button>
+						}
+						items={[
+							...(thread.completedAt === null
+								? [
+										{
+											label: thread.isUnread
+												? tThread("markRead")
+												: tThread("markUnread"),
+											icon: thread.isUnread ? <MailOpen /> : <Mail />,
+											onClick: () => {
+												void toggleReadState(thread);
+											},
+										},
+									]
+								: []),
+							...(thread.canComplete
+								? [
+										{
+											label:
+												thread.completedAt === null
+													? tThread("markComplete")
+													: tThread("reopen"),
+											icon:
+												thread.completedAt === null ? (
+													<CircleCheck />
+												) : (
+													<Undo2 />
+												),
+											onClick: () => {
+												onToggleCompletion(thread);
+											},
+										},
+									]
+								: []),
+							...(owned
+								? [
+										{
+											label: tThread("move"),
+											icon: <FolderInput />,
+											onClick: () => {
+												onMoveThread({
+													id: thread.id,
+													title,
+													projectId: project.id,
+													folderId: thread.folderId,
+												});
+											},
+										},
+										{
+											label: tc("rename"),
+											icon: <Pencil />,
+											onClick: () => {
+												onRenameThread({
+													id: thread.id,
+													title: thread.title,
+												});
+											},
+										},
+									]
+								: []),
+							...(onDeleteThread && thread.canDelete
+								? [
+										{
+											label: tThread("delete"),
+											icon: <Trash2 />,
+											destructive: true,
+											onClick: () => {
+												onDeleteThread(thread);
+											},
+										},
+									]
+								: []),
+						]}
+					/>
+				</ProjectDndRow>
+			</li>
+		);
+	};
+
+	const renderTriggerGroup = (group: ProjectTriggerGroup) => {
+		const isOpen = expanded.has(group.key);
+		const name = group.name ?? t("triggerFallbackName");
+		const shown = Math.min(
+			group.threads.length,
+			shownByGroup[group.key] ?? TRIGGER_GROUP_PAGE_SIZE,
+		);
+		const remaining = group.threads.length - shown;
+		return (
+			<li key={group.key}>
+				<div className="group/trigger relative flex h-8 items-center rounded-[6px] hover:bg-sidebar-hover">
+					<button
+						type="button"
+						aria-expanded={isOpen}
+						aria-label={isOpen ? t("collapse", { name }) : t("expand", { name })}
+						onClick={() => {
+							onToggleExpanded(group.key);
+						}}
+						className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch px-1.5 pr-8 text-left"
+					>
+						{isOpen ? (
+							<ChevronDown className="size-3 shrink-0 text-sidebar-muted" />
+						) : (
+							<ChevronRight className="size-3 shrink-0 text-sidebar-muted" />
+						)}
+						<AlarmClock className="size-3.5 shrink-0 text-sidebar-muted-highlight" />
+						<span className="truncate text-[11.5px] font-medium text-sidebar-foreground">
+							{name}
+						</span>
+						{group.threads.some((thread) => thread.isUnread) && (
+							<ThreadUnreadBadge />
+						)}
+						<span className="ml-auto pl-1 font-mono text-[10px] text-sidebar-section-label transition-opacity group-hover/trigger:opacity-0">
+							{group.threads.length}
+						</span>
+					</button>
+					<DropdownMenu
+						side="right"
+						align="start"
+						trigger={
+							<button
+								type="button"
+								aria-label={t("moreOptions", { name })}
+								className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/trigger:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+							>
+								<MoreVertical className="size-3.5" />
+							</button>
+						}
+						items={[
+							{
+								label: t("openTrigger"),
+								icon: <AlarmClock />,
+								href: `/triggers/${group.triggerId}`,
+							},
+						]}
+					/>
+				</div>
+				{isOpen && (
+					<div className="ml-[10px] border-l border-sidebar-border pl-1.5 pt-px">
+						<ul className="flex flex-col gap-px">
+							{group.threads
+								.slice(0, shown)
+								.map((thread) => renderThread(thread, true))}
+							{remaining > 0 && (
+								<li>
+									<button
+										type="button"
+										onClick={() => {
+											setShownByGroup((current) => ({
+												...current,
+												[group.key]: shown + TRIGGER_GROUP_PAGE_SIZE,
+											}));
+										}}
+										className="flex h-7 w-full cursor-pointer items-center whitespace-nowrap rounded-[6px] px-1.5 text-[11px] text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground"
+									>
+										{t("showMore", {
+											count: Math.min(remaining, TRIGGER_GROUP_PAGE_SIZE),
+										})}
+									</button>
+								</li>
+							)}
+						</ul>
+					</div>
+				)}
+			</li>
+		);
 	};
 
 	return (
@@ -827,150 +1075,11 @@ function ProjectResources({
 					</li>
 				);
 			})}
-			{threads.map((thread) => {
-				const owned = thread.canManage;
-				const title = thread.title?.trim() || tThread("untitled");
-				const active =
-					pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
-				return (
-					<li key={thread.id} className="group/resource">
-						<ProjectDndRow
-							drag={
-								owned || project.canManage
-									? { kind: "thread", projectId: project.id, thread }
-									: null
-							}
-							drop={{
-								key: `sidebar:thread:${thread.id}`,
-								target: { kind: "thread", projectId: project.id, thread },
-								project,
-							}}
-							className="rounded-[6px]"
-						>
-							<IntentPrefetchLink
-								href={`/agents/${thread.agentId}/chat/${thread.id}`}
-								onClick={closeMobile}
-								className={cn(
-									"flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] hover:bg-sidebar-hover",
-									active && "bg-sidebar-accent font-semibold",
-								)}
-							>
-								{thread.canComplete ? (
-									<ConversationCompletionButton
-										completed={thread.completedAt !== null}
-										onToggle={() => {
-											onToggleCompletion(thread);
-										}}
-										className="size-4"
-									/>
-								) : (
-									<span
-										className={cn(
-											"flex size-4 shrink-0 items-center justify-center rounded-full border",
-											thread.completedAt
-												? "border-emerald-600 bg-emerald-600 text-white"
-												: "border-sidebar-muted-highlight text-transparent",
-										)}
-									>
-										<Check className="size-2.5" strokeWidth={3} />
-									</span>
-								)}
-								<span className="truncate text-sidebar-foreground">{title}</span>
-								{thread.isUnread && <ThreadUnreadBadge />}
-								<ThreadAwaitingBadge
-									threadId={thread.id}
-									lastRunStatus={thread.lastRunStatus}
-								/>
-							</IntentPrefetchLink>
-							<DropdownMenu
-								side="right"
-								align="start"
-								trigger={
-									<button
-										type="button"
-										aria-label={t("moreOptions", { name: title })}
-										className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
-									>
-										<MoreVertical className="size-3.5" />
-									</button>
-								}
-								items={[
-									...(thread.completedAt === null
-										? [
-												{
-													label: thread.isUnread
-														? tThread("markRead")
-														: tThread("markUnread"),
-													icon: thread.isUnread ? <MailOpen /> : <Mail />,
-													onClick: () => {
-														void toggleReadState(thread);
-													},
-												},
-											]
-										: []),
-									...(thread.canComplete
-										? [
-												{
-													label:
-														thread.completedAt === null
-															? tThread("markComplete")
-															: tThread("reopen"),
-													icon:
-														thread.completedAt === null ? (
-															<CircleCheck />
-														) : (
-															<Undo2 />
-														),
-													onClick: () => {
-														onToggleCompletion(thread);
-													},
-												},
-											]
-										: []),
-									...(owned
-										? [
-												{
-													label: tThread("move"),
-													icon: <FolderInput />,
-													onClick: () => {
-														onMoveThread({
-															id: thread.id,
-															title,
-															projectId: project.id,
-															folderId: thread.folderId,
-														});
-													},
-												},
-												{
-													label: tc("rename"),
-													icon: <Pencil />,
-													onClick: () => {
-														onRenameThread({
-															id: thread.id,
-															title: thread.title,
-														});
-													},
-												},
-											]
-										: []),
-									...(onDeleteThread && thread.canDelete
-										? [
-												{
-													label: tThread("delete"),
-													icon: <Trash2 />,
-													destructive: true,
-													onClick: () => {
-														onDeleteThread(thread);
-													},
-												},
-											]
-										: []),
-								]}
-							/>
-						</ProjectDndRow>
-					</li>
-				);
-			})}
+			{threadEntries.map((entry) =>
+				entry.kind === "thread"
+					? renderThread(entry.thread)
+					: renderTriggerGroup(entry.group),
+			)}
 			{triggers.map((trigger) => (
 				<li key={trigger.id} className="group/resource relative">
 					<Link

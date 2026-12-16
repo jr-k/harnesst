@@ -377,6 +377,8 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                     source=thread.source,
                     completed_at=thread.completed_at,
                     folder_id=thread.folder_id,
+                    trigger_id=thread.trigger_id,
+                    trigger_name=trigger_name,
                     can_manage=thread.user_id == user.id,
                     can_complete=thread.user_id == user.id
                     or user.role == WorkspaceRole.admin,
@@ -387,7 +389,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                     position=thread.project_position,
                     created_at=thread.created_at,
                 )
-                for thread, is_unread in threads
+                for thread, is_unread, trigger_name in threads
             ],
             triggers=[
                 ProjectTriggerRow.model_validate(
@@ -678,7 +680,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
 
         threads = [
             thread
-            for thread, _ in await self.repository.list_threads(project.id, user.id)
+            for thread, _, _ in await self.repository.list_threads(project.id, user.id)
         ]
         transcripts = await load_transcripts(threads)
         candidates: builtins.list[
