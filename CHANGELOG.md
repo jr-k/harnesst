@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.65](https://github.com/jr-k/harnesst/compare/v2026.12.64...v2026.12.65) (2026-12-16)
+
+
+### Features
+
+* **projects:** show team colors in the project access submenu ([b652149](https://github.com/jr-k/harnesst/commit/b652149cf70e06620c4b90fc0d87022e835a7949))
+* **usage:** show target avatars and scope icons in budgets ([3ac6388](https://github.com/jr-k/harnesst/commit/3ac6388eaadf0a757b8b2f459a7b8f4074930977))
+
 ## [2026.12.64](https://github.com/jr-k/harnesst/compare/v2026.12.63...v2026.12.64) (2026-12-16)
 
 
