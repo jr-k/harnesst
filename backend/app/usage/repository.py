@@ -502,6 +502,17 @@ _BUDGET_ENTITIES: dict[BudgetScope, Any] = {
     BudgetScope.skill: SkillDB,
 }
 
+# Columns a target's avatar is drawn from, selected under their own names.
+_BUDGET_APPEARANCE: dict[BudgetScope, tuple[str, ...]] = {
+    BudgetScope.user: ("picture_url", "image_revision"),
+    BudgetScope.team: ("color",),
+    BudgetScope.agent: ("emoji", "color", "image_revision"),
+    BudgetScope.project: ("emoji", "color", "image_revision"),
+    BudgetScope.trigger: (),
+    BudgetScope.mcp: ("icon_url", "image_revision"),
+    BudgetScope.skill: ("emoji", "color", "image_revision"),
+}
+
 
 class UsageBudgetRepository(BaseRepository[UsageBudgetDB]):
     def __init__(self, db: AsyncSession):
@@ -595,18 +606,23 @@ class UsageBudgetRepository(BaseRepository[UsageBudgetDB]):
         ids: Sequence[UUID] | None = None,
         limit: int = 20,
     ) -> list[Row]:
-        """(key, label) of the workspace's entities a budget of `scope` can
-        target, by name, filtered by `query` or restricted to `ids`."""
+        """(key, label, appearance columns) of the workspace's entities a
+        budget of `scope` can target, by name, filtered by `query` or
+        restricted to `ids`."""
         entity_id: Any
         label: Any
         searched: list[Any]
         stmt: Select
+        entity: Any = UserDB if scope is BudgetScope.user else _BUDGET_ENTITIES[scope]
+        appearance: list[Any] = [
+            col(getattr(entity, name)).label(name) for name in _BUDGET_APPEARANCE[scope]
+        ]
         if scope is BudgetScope.user:
             entity_id = col(UserDB.id)
             label = func.coalesce(UserDB.name, UserDB.email, "Unnamed user")
             searched = [col(UserDB.name), col(UserDB.email)]
             stmt = (
-                select(entity_id.label("key"), label.label("label"))
+                select(entity_id.label("key"), label.label("label"), *appearance)
                 .join(
                     WorkspaceMembershipDB,
                     col(WorkspaceMembershipDB.user_id) == entity_id,
@@ -614,13 +630,12 @@ class UsageBudgetRepository(BaseRepository[UsageBudgetDB]):
                 .where(col(WorkspaceMembershipDB.workspace_id) == workspace_id)
             )
         else:
-            entity = _BUDGET_ENTITIES[scope]
             entity_id = col(entity.id)
             label = col(entity.name)
             searched = [label]
-            stmt = select(entity_id.label("key"), label.label("label")).where(
-                col(entity.workspace_id) == workspace_id
-            )
+            stmt = select(
+                entity_id.label("key"), label.label("label"), *appearance
+            ).where(col(entity.workspace_id) == workspace_id)
         if query:
             pattern = f"%{_escape_like(query)}%"
             stmt = stmt.where(

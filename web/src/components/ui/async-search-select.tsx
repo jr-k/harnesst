@@ -3,7 +3,7 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronsUpDown, Loader2, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ export interface AsyncSearchOption {
 	value: string;
 	label: string;
 	description?: string;
+	icon?: ReactNode;
 }
 
 interface AsyncSearchSelectProps {
@@ -112,6 +113,7 @@ export function AsyncSearchSelect({
 						type="button"
 						className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-[9px] border border-input bg-card px-3 text-left outline-none transition-[border-color,box-shadow] hover:border-border-hover focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(227,143,87,0.10)] disabled:cursor-not-allowed disabled:opacity-50"
 					>
+						{value !== null && selectedOption?.icon}
 						<span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreground">
 							{selectedLabel}
 						</span>
@@ -168,11 +170,13 @@ export function AsyncSearchSelect({
 										onChange(option.value, option);
 									}}
 									className={cn(
-										"my-px flex cursor-pointer items-center gap-2 rounded-[7px] px-3 py-2.5 text-foreground outline-none data-[highlighted]:bg-sidebar",
+										"my-px flex cursor-pointer items-center gap-2.5 rounded-[7px] px-3 py-2 text-foreground outline-none data-[highlighted]:bg-sidebar",
+										!option.icon && "py-2.5",
 										value === option.value &&
 											"bg-hover dark:bg-white/5",
 									)}
 								>
+									{option.icon}
 									<span className="min-w-0 flex-1">
 										<span className="block truncate text-[12.5px] font-medium">
 											{option.label}

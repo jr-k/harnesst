@@ -207,6 +207,8 @@ export interface UsageBudgetStatus extends UsageBudgetWrite {
 	targetMissing: boolean;
 	/** Vendor slug of model and vendor budgets, for their logo. */
 	vendor: string | null;
+	/** What the target's avatar is drawn from; null without an entity target. */
+	targetAppearance: UsageBudgetTargetAppearance | null;
 	/** IANA zone of the admin who last saved it; where its periods start. */
 	timezone: string;
 	periodStart: string;
@@ -225,7 +227,16 @@ export interface UsageBudgets {
 	budgets: UsageBudgetStatus[];
 }
 
-export interface UsageBudgetTarget {
+/** Only the columns the target's scope has are set. */
+export interface UsageBudgetTargetAppearance {
+	emoji: string | null;
+	color: string | null;
+	imageRevision: string | null;
+	pictureUrl: string | null;
+	iconUrl: string | null;
+}
+
+export interface UsageBudgetTarget extends UsageBudgetTargetAppearance {
 	key: string;
 	label: string;
 	vendor: string | null;

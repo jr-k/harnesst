@@ -10,6 +10,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends
+from sqlalchemy import Row
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -29,6 +30,7 @@ from app.usage.schemas import (
     UsageBudgetsResponse,
     UsageBudgetStatus,
     UsageBudgetTarget,
+    UsageBudgetTargetAppearance,
     UsageBudgetTargetsResponse,
     UsageBudgetWrite,
 )
@@ -58,6 +60,11 @@ _ENTITY_SCOPES = frozenset(
         BudgetScope.skill,
     }
 )
+
+
+def _target_from_row(row: Row) -> UsageBudgetTarget:
+    """A target from `UsageBudgetRepository.targets`, appearance columns included."""
+    return UsageBudgetTarget.model_validate({**row._mapping, "key": str(row.key)})
 
 
 def _add_months(day: date, months: int) -> date:
@@ -196,11 +203,11 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
         currency, converter = await self.usage.currency(workspace_id)
         catalog = await _catalog()
         budgets = await self.repository.list_for_workspace(workspace_id)
-        labels = await self._entity_labels(workspace_id, budgets)
+        targets = await self._entity_targets(workspace_id, budgets)
         return UsageBudgetsResponse(
             currency=currency,
             budgets=[
-                await self._status(budget, workspace_id, converter, catalog, labels)
+                await self._status(budget, workspace_id, converter, catalog, targets)
                 for budget in budgets
             ],
         )
@@ -236,9 +243,7 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             rows = await self.repository.targets(
                 workspace_id, scope, query=query.strip(), limit=TARGET_LIMIT
             )
-            options = [
-                UsageBudgetTarget(key=str(row.key), label=row.label) for row in rows
-            ]
+            options = [_target_from_row(row) for row in rows]
         return UsageBudgetTargetsResponse(options=options)
 
     # Writes ---------------------------------------------------------------
@@ -306,22 +311,22 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
                 f"No {data.scope.value} with this id in the workspace"
             )
 
-    async def _entity_labels(
+    async def _entity_targets(
         self, workspace_id: UUID, budgets: list[UsageBudgetDB]
-    ) -> dict[tuple[BudgetScope, str], str]:
+    ) -> dict[tuple[BudgetScope, str], UsageBudgetTarget]:
         ids: dict[BudgetScope, list[UUID]] = {}
         for budget in budgets:
             scope = BudgetScope(budget.scope)
             target_id = _uuid(budget.target)
             if scope in _ENTITY_SCOPES and target_id is not None:
                 ids.setdefault(scope, []).append(target_id)
-        labels: dict[tuple[BudgetScope, str], str] = {}
+        targets: dict[tuple[BudgetScope, str], UsageBudgetTarget] = {}
         for scope, scope_ids in ids.items():
             for row in await self.repository.targets(
                 workspace_id, scope, ids=scope_ids, limit=len(scope_ids)
             ):
-                labels[(scope, str(row.key))] = row.label
-        return labels
+                targets[(scope, str(row.key))] = _target_from_row(row)
+        return targets
 
     async def _filter(
         self, workspace_id: UUID, scope: BudgetScope, target: str | None
@@ -389,7 +394,7 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
         workspace_id: UUID,
         converter: _Converter,
         catalog: dict[str, SupportedModel],
-        labels: dict[tuple[BudgetScope, str], str],
+        targets: dict[tuple[BudgetScope, str], UsageBudgetTarget],
     ) -> UsageBudgetStatus:
         scope = BudgetScope(budget.scope)
         amount = float(budget.amount)
@@ -428,6 +433,7 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
         target_label: str | None = None
         vendor: str | None = None
         target_missing = False
+        appearance: UsageBudgetTargetAppearance | None = None
         if scope is BudgetScope.model and budget.target:
             model = catalog.get(budget.target)
             target_label = model.display_name if model else budget.target
@@ -436,8 +442,15 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             target_label = _vendor_label(budget.target, catalog)
             vendor = budget.target
         elif scope in _ENTITY_SCOPES and budget.target:
-            target_label = labels.get((scope, budget.target))
-            target_missing = target_label is None
+            target = targets.get((scope, budget.target))
+            target_missing = target is None
+            if target is not None:
+                target_label = target.label
+                appearance = UsageBudgetTargetAppearance.model_validate(
+                    target.model_dump(
+                        include=set(UsageBudgetTargetAppearance.model_fields)
+                    )
+                )
 
         return UsageBudgetStatus(
             id=budget.id,
@@ -447,6 +460,7 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             target_label=target_label,
             target_missing=target_missing,
             vendor=vendor,
+            target_appearance=appearance,
             period=window.period,
             timezone=budget.timezone,
             amount=amount,
@@ -533,8 +547,9 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             return catalog[budget.target].display_name
         if scope is BudgetScope.vendor and budget.target:
             return _vendor_label(budget.target, catalog)
-        labels = await self._entity_labels(budget.workspace_id, [budget])
-        return labels.get((scope, budget.target or ""), budget.target or "")
+        targets = await self._entity_targets(budget.workspace_id, [budget])
+        target = targets.get((scope, budget.target or ""))
+        return target.label if target else budget.target or ""
 
 
 def get_usage_budget_service(

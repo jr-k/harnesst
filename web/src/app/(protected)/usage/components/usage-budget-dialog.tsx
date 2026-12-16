@@ -30,6 +30,7 @@ import type {
 	UsageBudgets,
 	UsageBudgetStatus,
 } from "@/types/usage";
+import { BudgetScopeIcon, BudgetTargetAvatar } from "./budget-target-avatar";
 
 export const BUDGET_SCOPES: UsageBudgetScope[] = [
 	"workspace",
@@ -79,11 +80,24 @@ export function UsageBudgetDialog({
 		if (!open) return;
 		setName(budget?.name ?? "");
 		setScope(budget?.scope ?? "workspace");
-		setTarget(
-			budget?.target
-				? { value: budget.target, label: budget.targetLabel ?? t("deletedTarget") }
-				: null,
-		);
+		if (budget?.target) {
+			const label = budget.targetLabel ?? t("deletedTarget");
+			setTarget({
+				value: budget.target,
+				label,
+				icon: (
+					<BudgetTargetAvatar
+						scope={budget.scope}
+						targetKey={budget.target}
+						label={label}
+						vendor={budget.vendor}
+						appearance={budget.targetAppearance}
+					/>
+				),
+			});
+		} else {
+			setTarget(null);
+		}
 		setPeriod(budget?.period ?? "month");
 		setAmount(budget ? String(budget.amount) : "");
 		setBlocking(budget?.blocking ?? false);
@@ -94,6 +108,15 @@ export function UsageBudgetDialog({
 			(await searchUsageBudgetTargets(scope, query, signal)).map((option) => ({
 				value: option.key,
 				label: option.label,
+				icon: (
+					<BudgetTargetAvatar
+						scope={scope}
+						targetKey={option.key}
+						label={option.label}
+						vendor={option.vendor}
+						appearance={option}
+					/>
+				),
 			})),
 		[scope],
 	);
@@ -151,6 +174,7 @@ export function UsageBudgetDialog({
 								value: key,
 								label: t("scope", { scope: key }),
 								description: t("scopeHint", { scope: key }),
+								icon: <BudgetScopeIcon scope={key} />,
 							}))}
 							onChange={(next) => {
 								setScope(next);

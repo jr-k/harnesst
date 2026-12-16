@@ -186,6 +186,16 @@ class UsageBudgetMember(BaseModel):
     spent: float
 
 
+class UsageBudgetTargetAppearance(BaseModel):
+    """What the target's avatar is drawn from; only the scope's own columns are set."""
+
+    emoji: str | None = None
+    color: str | None = None
+    image_revision: UUID | None = None
+    picture_url: str | None = None
+    icon_url: str | None = None
+
+
 class UsageBudgetStatus(BaseModel):
     id: UUID
     name: str | None
@@ -196,6 +206,7 @@ class UsageBudgetStatus(BaseModel):
     target_missing: bool = False
     # Vendor slug of model and vendor budgets, for their logo.
     vendor: str | None = None
+    target_appearance: UsageBudgetTargetAppearance | None = None
     period: BudgetPeriod
     timezone: str
     amount: float
@@ -216,7 +227,7 @@ class UsageBudgetsResponse(BaseModel):
     budgets: list[UsageBudgetStatus]
 
 
-class UsageBudgetTarget(BaseModel):
+class UsageBudgetTarget(UsageBudgetTargetAppearance):
     key: str
     label: str
     vendor: str | None = None

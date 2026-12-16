@@ -5,12 +5,12 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
-import { VendorMark } from "@/components/usage/usage-badge";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { deleteUsageBudget, getUsageBudgets } from "@/lib/api/resources/usage";
 import { formatMoney, formatPercent, formatRange } from "@/lib/usage/format";
 import { cn } from "@/lib/utils";
 import type { UsageBudgets, UsageBudgetStatus } from "@/types/usage";
+import { BudgetTargetAvatar } from "./budget-target-avatar";
 import { UsageBudgetDialog, scopeNeedsTarget } from "./usage-budget-dialog";
 
 const PANEL = "rounded-2xl border border-hairline bg-white dark:border-white/10 dark:bg-card";
@@ -170,9 +170,13 @@ export function UsageBudgetsPanel({ reloadKey }: { reloadKey: number }) {
 							>
 								<div className="min-w-0">
 									<div className="flex min-w-0 items-center gap-2">
-										{(budget.scope === "model" || budget.scope === "vendor") && (
-											<VendorMark vendor={budget.vendor} />
-										)}
+										<BudgetTargetAvatar
+											scope={budget.scope}
+											targetKey={budget.target}
+											label={budget.targetLabel ?? title}
+											vendor={budget.vendor}
+											appearance={budget.targetAppearance}
+										/>
 										<span
 											className={cn(
 												"truncate text-[13.5px] font-semibold text-foreground",
