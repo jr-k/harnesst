@@ -1,5 +1,6 @@
 import { getTranslator } from "@/i18n/translator";
 import { API_BASE_URL } from "@/lib/api/client";
+import { UserFacingError } from "@/lib/api/errors";
 import { ensureSignedIn } from "@/lib/api/session";
 
 /**
@@ -102,17 +103,20 @@ export function protocolCommandMethod(init?: RequestInit): string | undefined {
 export type ProtocolRejection =
 	| { kind: "model_unavailable"; detail: string }
 	| { kind: "sandbox_unavailable"; detail: string }
+	| { kind: "budget_exceeded"; detail: string }
 	| { kind: "stale_interrupt"; detail: string };
 
 const REJECTION_DEFAULTS = {
 	model_unavailable: "modelUnavailable",
 	sandbox_unavailable: "sandboxUnavailable",
+	budget_exceeded: "budgetExceeded",
 	stale_interrupt: "staleInterrupt",
 } as const satisfies Record<ProtocolRejection["kind"], string>;
 
 /**
  * Decode the backend's pre-run 409 gates (`ModelUnavailableError`,
- * `SandboxUnavailableError`, `StaleInterruptError` in `app/exceptions.py`)
+ * `SandboxUnavailableError`, `BudgetExceededError`, `StaleInterruptError` in
+ * `app/exceptions.py`)
  * from a response status and
  * body. Anything else — a different status, an unknown `error` key, a
  * non-object body — is `null`: not a gate this client knows how to handle.
@@ -126,6 +130,7 @@ export function decodeProtocolRejection(
 	if (
 		error !== "model_unavailable" &&
 		error !== "sandbox_unavailable" &&
+		error !== "budget_exceeded" &&
 		error !== "stale_interrupt"
 	) {
 		return null;
@@ -141,6 +146,8 @@ export function decodeProtocolRejection(
 
 /** The `Error` the stream stack records for a decoded rejection. */
 export function protocolRejectionError(rejection: ProtocolRejection): Error {
+	// The composer shows it as is: the detail says which budget and until when.
+	if (rejection.kind === "budget_exceeded") return new UserFacingError(rejection.detail);
 	const err = new Error(rejection.detail);
 	err.name =
 		rejection.kind === "model_unavailable"

@@ -5,6 +5,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     CheckConstraint,
     Column,
     DateTime,
@@ -13,6 +14,7 @@ from sqlalchemy import (
     Numeric,
     String,
     UniqueConstraint,
+    false,
 )
 from sqlmodel import Field, SQLModel
 
@@ -162,7 +164,8 @@ class BudgetPeriod(StrEnum):
 
 
 class UsageBudgetDB(BaseDBModel, table=True):
-    """A spending cap shown against usage. Budgets inform, they never block."""
+    """A spending cap shown against usage; a blocking one also refuses new
+    runs it covers once used up for its period."""
 
     __tablename__ = "usage_budgets"
     __table_args__ = (
@@ -184,8 +187,18 @@ class UsageBudgetDB(BaseDBModel, table=True):
         default=None, sa_column=Column(String(255), nullable=True)
     )
     period: str = Field(sa_column=Column(String(16), nullable=False))
+    # Where the period's days start: the zone of the admin who last saved it,
+    # so the page and the run gate agree on when it resets.
+    timezone: str = Field(
+        default="UTC",
+        sa_column=Column(String(64), nullable=False, server_default="UTC"),
+    )
     # In the display currency.
     amount: Decimal = Field(sa_column=Column(Numeric(14, 2), nullable=False))
+    blocking: bool = Field(
+        default=False,
+        sa_column=Column(Boolean, nullable=False, server_default=false()),
+    )
 
 
 class UsageLedgerStateDB(SQLModel, table=True):

@@ -30,6 +30,7 @@
 	"protocolRejections": {
 		"modelUnavailable": "Le modèle de cette conversation n’est plus disponible dans cet espace de travail.",
 		"sandboxUnavailable": "La sandbox de cet agent n’est pas disponible pour le moment.",
+		"budgetExceeded": "Un budget bloquant qui couvre cette conversation est épuisé.",
 		"staleInterrupt": "Cette approbation a déjà été traitée ailleurs."
 	},
 	"reasoningEffort": {

@@ -54,6 +54,7 @@ from app.runtime.runs.state import (
 )
 from app.threads.models import ThreadDB
 from app.threads.repository import ThreadRepository
+from app.usage.budgets import RunScope, UsageBudgetService
 
 
 logger = logging.getLogger(__name__)
@@ -195,7 +196,11 @@ class RunService:
             raise DomainValidationError("Provide either input or command, not both.")
         if input is not None and (validation_error := run_input_content_error(input)):
             raise DomainValidationError(validation_error)
-        thread = await self._ensure_runnable_thread(db, thread_id)
+        # An approval finishes a turn already admitted; refusing it would
+        # strand the thread on its pending interrupt.
+        thread = await self._ensure_runnable_thread(
+            db, thread_id, check_budgets=command is None
+        )
         if thread.user_id != UUID(user_id):
             raise NotFoundError("Thread not found")
         if thread.rewind_restore_checkpoint_id is not None:
@@ -307,12 +312,15 @@ class RunService:
     async def _ensure_runnable_thread(
         db: AsyncSession,
         thread_id: str,
+        *,
+        check_budgets: bool,
     ) -> ThreadDB:
         """The availability gates behind `create`: the thread must exist, its
         current model must resolve (whitelist ∧ provider key ∧ admin-enabled),
-        else ModelUnavailableError. Sandbox availability is deliberately not
-        a launch gate: the provider is opened only if the graph invokes a
-        sandbox operation."""
+        else ModelUnavailableError; with `check_budgets`, no blocking budget
+        covering the run may be used up, else BudgetExceededError. Sandbox
+        availability is deliberately not a launch gate: the provider is opened
+        only if the graph invokes a sandbox operation."""
         thread = await ThreadRepository(db).lock(thread_id)
         if thread is None:
             raise NotFoundError("Thread not found")
@@ -326,6 +334,10 @@ class RunService:
         )
         if spec is None:
             raise NotFoundError("Agent not found")
+        if check_budgets:
+            await UsageBudgetService(db).ensure_within_blocking_budgets(
+                RunScope.for_thread(thread, spec.all_agent_ids)
+            )
         return thread
 
     async def get(self, run_id: str, workspace_id: UUID | None = None) -> RunDB:

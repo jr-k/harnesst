@@ -30,6 +30,7 @@
 	"protocolRejections": {
 		"modelUnavailable": "This conversation's model is no longer available in this workspace.",
 		"sandboxUnavailable": "This agent's sandbox is not available right now.",
+		"budgetExceeded": "A blocking budget covering this conversation is used up.",
 		"staleInterrupt": "This approval was already handled elsewhere."
 	},
 	"reasoningEffort": {

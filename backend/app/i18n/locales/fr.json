@@ -707,5 +707,13 @@
 	"a todo list of this project": "une liste de tâches de ce projet",
 	"a todo item of this project": "une tâche de ce projet",
 	"a context file, todo item or table row of this project": "un fichier de contexte, une tâche ou une ligne de table de ce projet",
-	"link to that table": "être liée à cette table"
+	"link to that table": "être liée à cette table",
+	"The {period} budget “{label}” is used up ({spent} of {amount}). New runs it covers are blocked until {resets_on}.": "Le budget {period} « {label} » est épuisé ({spent} sur {amount}). Les nouvelles exécutions qu’il couvre sont bloquées jusqu’au {resets_on}.",
+	"daily": "quotidien",
+	"weekly": "hebdomadaire",
+	"monthly": "mensuel",
+	"quarterly": "trimestriel",
+	"yearly": "annuel",
+	"Whole workspace": "Tout l’espace de travail",
+	"Each user": "Chaque utilisateur"
 }

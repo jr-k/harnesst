@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.auth.settings import auth_settings
-from app.exceptions import DomainError, DomainValidationError
+from app.exceptions import BudgetExceededError, DomainError, DomainValidationError
 from app.i18n import localize, translate
 from app.integrations.whatsapp.attachments import load_whatsapp_attachments
 from app.integrations.whatsapp.client import WhatsAppAPIError, WhatsAppClient
@@ -392,6 +392,8 @@ async def _handle_message(
             input={"messages": [{"type": "human", "content": content}]},
             delivery=delivery,
         )
+    except BudgetExceededError as exc:
+        await gateway.send_text(localize(exc.detail, language))
     except DomainValidationError:
         await gateway.send_text(
             translate(language, "This conversation is already processing a request.")

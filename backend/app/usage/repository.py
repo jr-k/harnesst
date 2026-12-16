@@ -22,11 +22,11 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import col
 
-from app.agents.models import AgentDB
+from app.agents.models import AgentDB, AgentMCPServerDB
 from app.mcp.servers.models import MCPServerDB
 from app.projects.models import ProjectDB
 from app.repository import BaseRepository
-from app.skills.models import SkillDB
+from app.skills.models import AgentSkillDB, SkillDB
 from app.teams.models import TeamDB
 from app.threads.models import ThreadDB
 from app.triggers.models import TriggerDB
@@ -525,6 +525,35 @@ class UsageBudgetRepository(BaseRepository[UsageBudgetDB]):
         )
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def list_blocking(self, workspace_id: UUID) -> list[UsageBudgetDB]:
+        stmt = select(UsageBudgetDB).where(
+            col(UsageBudgetDB.workspace_id) == workspace_id,
+            col(UsageBudgetDB.blocking).is_(True),
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars())
+
+    async def team_of(self, workspace_id: UUID, user_id: UUID) -> UUID | None:
+        stmt = select(col(WorkspaceMembershipDB.team_id)).where(
+            col(WorkspaceMembershipDB.workspace_id) == workspace_id,
+            col(WorkspaceMembershipDB.user_id) == user_id,
+        )
+        return await self.db.scalar(stmt)
+
+    async def graph_resources(
+        self, agent_ids: Sequence[UUID]
+    ) -> tuple[set[UUID], set[UUID]]:
+        """MCP server ids, then skill ids, bound to any agent of a run graph."""
+        servers_stmt = select(col(AgentMCPServerDB.mcp_server_id)).where(
+            col(AgentMCPServerDB.agent_id).in_(agent_ids)
+        )
+        skills_stmt = select(col(AgentSkillDB.skill_id)).where(
+            col(AgentSkillDB.agent_id).in_(agent_ids)
+        )
+        servers = await self.db.scalars(servers_stmt)
+        skills = await self.db.scalars(skills_stmt)
+        return set(servers), set(skills)
 
     async def team_member_ids(self, workspace_id: UUID, team_id: UUID) -> list[UUID]:
         stmt = select(col(WorkspaceMembershipDB.user_id)).where(

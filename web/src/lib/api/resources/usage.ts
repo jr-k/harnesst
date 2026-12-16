@@ -68,9 +68,7 @@ export async function updateUsageSettings(
 }
 
 export async function getUsageBudgets(): Promise<UsageBudgets> {
-	const response = await api.get<UsageBudgets>("/usage/budgets", {
-		params: { tz: browserTimeZone() },
-	});
+	const response = await api.get<UsageBudgets>("/usage/budgets");
 	return response.data;
 }
 

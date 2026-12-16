@@ -180,7 +180,7 @@ export type UsageBudgetScope =
 	| "mcp"
 	| "skill";
 
-/** Calendar periods in the viewer's timezone; weeks start on Monday. */
+/** Calendar periods in the budget's timezone; weeks start on Monday. */
 export type UsageBudgetPeriod = "day" | "week" | "month" | "quarter" | "year";
 
 export interface UsageBudgetWrite {
@@ -190,6 +190,8 @@ export interface UsageBudgetWrite {
 	target: string | null;
 	period: UsageBudgetPeriod;
 	amount: number;
+	/** Refuse new runs the budget covers once it is used up for the period. */
+	blocking: boolean;
 }
 
 export interface UsageBudgetMember {
@@ -205,6 +207,8 @@ export interface UsageBudgetStatus extends UsageBudgetWrite {
 	targetMissing: boolean;
 	/** Vendor slug of model and vendor budgets, for their logo. */
 	vendor: string | null;
+	/** IANA zone of the admin who last saved it; where its periods start. */
+	timezone: string;
 	periodStart: string;
 	/** Inclusive. */
 	periodEnd: string;

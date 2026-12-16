@@ -1,18 +1,22 @@
-"""Spending budgets: how much of each cap the current period has used.
-
-Budgets inform; nothing reads them on the run path.
+"""Spending budgets: how much of each cap the current period has used, and
+the run-create gate for the blocking ones.
 """
 
+from __future__ import annotations
+
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.exceptions import DomainValidationError, NotFoundError
+from app.exceptions import BudgetExceededError, DomainValidationError, NotFoundError
 from app.model_providers.whitelist import SupportedModel
 from app.service import BaseService
+from app.threads.models import ThreadDB
 from app.usage.models import (
     UNTARGETED_SCOPES,
     BudgetPeriod,
@@ -88,6 +92,90 @@ def _elapsed_fraction(
     return min(elapsed / (end - start).total_seconds(), 1)
 
 
+@dataclass(frozen=True)
+class _Window:
+    period: BudgetPeriod
+    now: datetime
+    start_day: date
+    # First day of the next period.
+    end_day: date
+    start: datetime
+    end: datetime
+
+    @property
+    def elapsed(self) -> float:
+        return _elapsed_fraction(self.period, self.start, self.end, self.now)
+
+
+def _window(budget: UsageBudgetDB) -> _Window:
+    try:
+        zone = parse_timezone(budget.timezone)
+    except DomainValidationError:
+        zone = ZoneInfo("UTC")
+    period = BudgetPeriod(budget.period)
+    now = datetime.now(zone)
+    start_day, end_day = period_bounds(period, now.date())
+    return _Window(
+        period=period,
+        now=now,
+        start_day=start_day,
+        end_day=end_day,
+        start=_midnight(start_day, zone),
+        end=_midnight(end_day, zone),
+    )
+
+
+@dataclass(frozen=True)
+class RunScope:
+    """What a new run would spend on, as the blocking budgets see it."""
+
+    workspace_id: UUID
+    user_id: UUID
+    # The run graph, parent first; usage is recorded under the parent.
+    agent_ids: list[UUID]
+    project_id: UUID | None
+    trigger_id: UUID | None
+    model_id: str | None
+    # Resources the conversation turned off, which the run will not use.
+    excluded_mcp_server_ids: frozenset[UUID] = field(default_factory=frozenset)
+    excluded_skill_ids: frozenset[UUID] = field(default_factory=frozenset)
+
+    @classmethod
+    def for_thread(cls, thread: ThreadDB, graph_agent_ids: list[UUID]) -> RunScope:
+        return cls(
+            workspace_id=thread.workspace_id,
+            user_id=thread.user_id,
+            agent_ids=[
+                agent_id
+                for agent_id in graph_agent_ids
+                if str(agent_id) not in thread.disabled_subagent_ids
+            ],
+            project_id=thread.project_id,
+            trigger_id=thread.trigger_id,
+            model_id=thread.model_id,
+            excluded_mcp_server_ids=frozenset(
+                UUID(server_id) for server_id in thread.disabled_mcp_server_ids
+            ),
+            excluded_skill_ids=frozenset(
+                UUID(skill_id) for skill_id in thread.disabled_skill_ids
+            ),
+        )
+
+
+_PERIOD_ADJECTIVES = {
+    BudgetPeriod.day: "daily",
+    BudgetPeriod.week: "weekly",
+    BudgetPeriod.month: "monthly",
+    BudgetPeriod.quarter: "quarterly",
+    BudgetPeriod.year: "yearly",
+}
+
+_UNTARGETED_LABELS = {
+    BudgetScope.workspace: "Whole workspace",
+    BudgetScope.per_user: "Each user",
+}
+
+
 def _uuid(value: str | None) -> UUID | None:
     try:
         return UUID(value) if value else None
@@ -104,19 +192,15 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
 
     # Reads ----------------------------------------------------------------
 
-    async def statuses(self, workspace_id: UUID, tz: str) -> UsageBudgetsResponse:
-        zone = parse_timezone(tz)
+    async def statuses(self, workspace_id: UUID) -> UsageBudgetsResponse:
         currency, converter = await self.usage.currency(workspace_id)
         catalog = await _catalog()
         budgets = await self.repository.list_for_workspace(workspace_id)
         labels = await self._entity_labels(workspace_id, budgets)
-        now = datetime.now(zone)
         return UsageBudgetsResponse(
             currency=currency,
             budgets=[
-                await self._status(
-                    budget, workspace_id, now, converter, catalog, labels
-                )
+                await self._status(budget, workspace_id, converter, catalog, labels)
                 for budget in budgets
             ],
         )
@@ -163,10 +247,14 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
         self, workspace_id: UUID, data: UsageBudgetWrite, tz: str
     ) -> UsageBudgetsResponse:
         await self._validate_target(workspace_id, data)
-        budget = UsageBudgetDB(workspace_id=workspace_id, **data.model_dump())
+        budget = UsageBudgetDB(
+            workspace_id=workspace_id,
+            timezone=parse_timezone(tz).key,
+            **data.model_dump(),
+        )
         self.db.add(budget)
         await self.db.flush()
-        return await self.statuses(workspace_id, tz)
+        return await self.statuses(workspace_id)
 
     async def update(
         self, workspace_id: UUID, budget_id: UUID, data: UsageBudgetWrite, tz: str
@@ -174,10 +262,12 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
         budget = await self._get_in_workspace(workspace_id, budget_id)
         await self._validate_target(workspace_id, data)
         # A full replacement: an omitted name clears it.
-        budget.sqlmodel_update(data.model_dump())
+        budget.sqlmodel_update(
+            {**data.model_dump(), "timezone": parse_timezone(tz).key}
+        )
         self.db.add(budget)
         await self.db.flush()
-        return await self.statuses(workspace_id, tz)
+        return await self.statuses(workspace_id)
 
     async def delete(self, workspace_id: UUID, budget_id: UUID) -> None:
         budget = await self._get_in_workspace(workspace_id, budget_id)
@@ -258,29 +348,59 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             return UsageFilter(workspace_id=workspace_id, project_id=target_id)
         return UsageFilter(workspace_id=workspace_id, trigger_id=target_id)
 
+    async def _spent(
+        self,
+        budget: UsageBudgetDB,
+        workspace_id: UUID,
+        start: datetime,
+        converter: _Converter,
+        user_id: UUID | None = None,
+    ) -> float:
+        """Spend the budget counts since `start`. For a per-user budget,
+        `user_id`'s own spend."""
+        scope = BudgetScope(budget.scope)
+        if scope is BudgetScope.per_user:
+            usage_filter: UsageFilter | None = UsageFilter(
+                workspace_id=workspace_id, user_id=user_id
+            )
+        elif scope in (BudgetScope.mcp, BudgetScope.skill):
+            target_id = _uuid(budget.target)
+            if target_id is None:
+                return 0.0
+            return converter.money(
+                await self.repository.tool_cost_usd(
+                    UsageFilter(workspace_id=workspace_id),
+                    start,
+                    UsageDimension(scope.value),
+                    target_id,
+                )
+            )
+        else:
+            usage_filter = await self._filter(workspace_id, scope, budget.target)
+        if usage_filter is None:
+            return 0.0
+        return converter.totals(
+            await self.usage.repository.totals(usage_filter, start, None)
+        ).cost
+
     async def _status(
         self,
         budget: UsageBudgetDB,
         workspace_id: UUID,
-        now: datetime,
         converter: _Converter,
         catalog: dict[str, SupportedModel],
         labels: dict[tuple[BudgetScope, str], str],
     ) -> UsageBudgetStatus:
         scope = BudgetScope(budget.scope)
-        period = BudgetPeriod(budget.period)
         amount = float(budget.amount)
-        start_day, end_day = period_bounds(period, now.date())
-        start = _midnight(start_day, now.tzinfo)  # type: ignore[arg-type]
-        end = _midnight(end_day, now.tzinfo)  # type: ignore[arg-type]
-        fraction = _elapsed_fraction(period, start, end, now)
+        window = _window(budget)
 
         members: list[UsageBudgetMember] = []
         members_over = 0
         if scope is BudgetScope.per_user:
             rows = await self.usage.repository.breakdown(
                 UsageFilter(workspace_id=workspace_id),
-                start,
+                window.start,
                 None,
                 UsageDimension.user,
                 PER_USER_LIMIT,
@@ -302,29 +422,8 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
                 )
                 for key, cost in shown
             ]
-        elif scope in (BudgetScope.mcp, BudgetScope.skill):
-            target_id = _uuid(budget.target)
-            spent = (
-                converter.money(
-                    await self.repository.tool_cost_usd(
-                        UsageFilter(workspace_id=workspace_id),
-                        start,
-                        UsageDimension(scope.value),
-                        target_id,
-                    )
-                )
-                if target_id is not None
-                else 0.0
-            )
         else:
-            usage_filter = await self._filter(workspace_id, scope, budget.target)
-            spent = (
-                converter.totals(
-                    await self.usage.repository.totals(usage_filter, start, None)
-                ).cost
-                if usage_filter is not None
-                else 0.0
-            )
+            spent = await self._spent(budget, workspace_id, window.start, converter)
 
         target_label: str | None = None
         vendor: str | None = None
@@ -348,15 +447,94 @@ class UsageBudgetService(BaseService[UsageBudgetDB, UsageBudgetRepository]):
             target_label=target_label,
             target_missing=target_missing,
             vendor=vendor,
-            period=period,
+            period=window.period,
+            timezone=budget.timezone,
             amount=amount,
-            period_start=start_day,
-            period_end=end_day - timedelta(days=1),
+            blocking=budget.blocking,
+            period_start=window.start_day,
+            period_end=window.end_day - timedelta(days=1),
             spent=spent,
-            projected=spent / fraction,
+            projected=spent / window.elapsed,
             members=members,
             members_over=members_over,
         )
+
+    # Run gate -------------------------------------------------------------
+
+    async def ensure_within_blocking_budgets(self, run: RunScope) -> None:
+        """Raise BudgetExceededError when a blocking budget covering `run` is
+        used up for its current period."""
+        budgets = await self.repository.list_blocking(run.workspace_id)
+        if not budgets:
+            return
+        scopes = {BudgetScope(budget.scope) for budget in budgets}
+        catalog = await _catalog()
+        team_id = (
+            await self.repository.team_of(run.workspace_id, run.user_id)
+            if BudgetScope.team in scopes
+            else None
+        )
+        servers: set[UUID] = set()
+        skills: set[UUID] = set()
+        if scopes & {BudgetScope.mcp, BudgetScope.skill}:
+            servers, skills = await self.repository.graph_resources(run.agent_ids)
+            servers -= run.excluded_mcp_server_ids
+            skills -= run.excluded_skill_ids
+        model = catalog.get(run.model_id) if run.model_id else None
+        covered = {
+            BudgetScope.team: str(team_id) if team_id else None,
+            BudgetScope.user: str(run.user_id),
+            BudgetScope.agent: str(run.agent_ids[0]) if run.agent_ids else None,
+            BudgetScope.project: str(run.project_id) if run.project_id else None,
+            BudgetScope.trigger: str(run.trigger_id) if run.trigger_id else None,
+            BudgetScope.model: run.model_id,
+            BudgetScope.vendor: model.chef_slug if model else None,
+        }
+        converter: _Converter | None = None
+        for budget in budgets:
+            scope = BudgetScope(budget.scope)
+            if scope in (BudgetScope.mcp, BudgetScope.skill):
+                target_id = _uuid(budget.target)
+                pool = servers if scope is BudgetScope.mcp else skills
+                if target_id is None or target_id not in pool:
+                    continue
+            elif scope not in UNTARGETED_SCOPES and covered[scope] != budget.target:
+                continue
+            if converter is None:
+                currency, converter = await self.usage.currency(run.workspace_id)
+            window = _window(budget)
+            spent = await self._spent(
+                budget, run.workspace_id, window.start, converter, run.user_id
+            )
+            if spent < float(budget.amount):
+                continue
+            raise BudgetExceededError(
+                str(budget.id),
+                "The {period} budget \u201c{label}\u201d is used up ({spent} of "
+                "{amount}). New runs it covers are blocked until {resets_on}.".format(
+                    period=_PERIOD_ADJECTIVES[window.period],
+                    label=await self._label(budget, catalog),
+                    spent=f"{spent:.2f} {currency.code}",
+                    amount=f"{float(budget.amount):.2f} {currency.code}",
+                    resets_on=window.end_day.isoformat(),
+                ),
+            )
+
+    async def _label(
+        self, budget: UsageBudgetDB, catalog: dict[str, SupportedModel]
+    ) -> str:
+        """The budget's name, else what it covers."""
+        if budget.name:
+            return budget.name
+        scope = BudgetScope(budget.scope)
+        if scope in _UNTARGETED_LABELS:
+            return _UNTARGETED_LABELS[scope]
+        if scope is BudgetScope.model and budget.target in catalog:
+            return catalog[budget.target].display_name
+        if scope is BudgetScope.vendor and budget.target:
+            return _vendor_label(budget.target, catalog)
+        labels = await self._entity_labels(budget.workspace_id, [budget])
+        return labels.get((scope, budget.target or ""), budget.target or "")
 
 
 def get_usage_budget_service(

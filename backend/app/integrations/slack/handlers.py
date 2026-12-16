@@ -22,6 +22,7 @@ from app.auth.settings import auth_settings
 from app.database import AsyncSessionLocal, get_checkpointer
 from app.exceptions import (
     AlreadyExistsError,
+    BudgetExceededError,
     DomainValidationError,
     ModelUnavailableError,
     NotFoundError,
@@ -840,10 +841,11 @@ async def _post_agent_denial(
 
 
 def _unavailable_text(
-    exc: ModelUnavailableError | SandboxUnavailableError, language: str | None
+    exc: ModelUnavailableError | SandboxUnavailableError | BudgetExceededError,
+    language: str | None,
 ) -> str:
     detail = localize(exc.detail, language)
-    if isinstance(exc, ModelUnavailableError):
+    if isinstance(exc, ModelUnavailableError | BudgetExceededError):
         return translate(
             language, "{detail} Ask a workspace admin about it.", detail=detail
         )
@@ -1220,7 +1222,7 @@ async def handle_agent_message(
                     "Please wait for it to finish, then try again.",
                 ),
             )
-    except (ModelUnavailableError, SandboxUnavailableError) as exc:
+    except (ModelUnavailableError, SandboxUnavailableError, BudgetExceededError) as exc:
         await client.chat_postMessage(
             channel=event.channel,
             thread_ts=external_thread_ts,
@@ -1451,7 +1453,7 @@ async def handle_agent_message_shortcut_submission(
                     language, "This request could not be started. Please try again."
                 ),
             )
-    except (ModelUnavailableError, SandboxUnavailableError) as exc:
+    except (ModelUnavailableError, SandboxUnavailableError, BudgetExceededError) as exc:
         await client.chat_postMessage(
             channel=dm_channel_id,
             thread_ts=root_ts,
@@ -1688,7 +1690,7 @@ async def _resume_agent(
                 user.language, "This approval was already handled elsewhere."
             ),
         )
-    except (ModelUnavailableError, SandboxUnavailableError) as exc:
+    except (ModelUnavailableError, SandboxUnavailableError, BudgetExceededError) as exc:
         # The approval buttons stay in the thread and decisions are re-derived
         # from replies on every click, so re-approving after the model (or the
         # sandbox provider) is back retries this resume — say so.

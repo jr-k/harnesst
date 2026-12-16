@@ -77,7 +77,7 @@ export function useProtocolFetch(
               threadId,
               rejection.detail,
             );
-          } else {
+          } else if (rejection.kind === "stale_interrupt") {
             handlersRef.current.onStaleInterrupt?.(threadId);
           }
           throw protocolRejectionError(rejection);

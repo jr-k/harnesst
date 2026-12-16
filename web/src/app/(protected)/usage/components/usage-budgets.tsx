@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Plus, RotateCw, Trash2 } from "lucide-react";
+import { Lock, Pencil, Plus, RotateCw, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -181,12 +181,19 @@ export function UsageBudgetsPanel({ reloadKey }: { reloadKey: number }) {
 										>
 											{title}
 										</span>
+										{budget.blocking && (
+											<Lock
+												className="size-3.5 shrink-0 text-meta dark:text-panel-dim"
+												aria-label={t("blockingTag")}
+											/>
+										)}
 									</div>
 									<div className="mt-0.5 truncate text-[12px] text-meta dark:text-panel-dim">
 										{[
 											budget.name ? subject : null,
 											t("period", { period: budget.period }),
 											formatRange(budget.periodStart, budget.periodEnd),
+											budget.blocking ? t("blockingTag") : null,
 										]
 											.filter(Boolean)
 											.join(" / ")}
@@ -226,8 +233,12 @@ export function UsageBudgetsPanel({ reloadKey }: { reloadKey: number }) {
 									</div>
 									<div className={cn("text-[12px] font-medium", STATUS_CLASS[tone])}>
 										{perUser && budget.membersOver > 0
-											? t("membersOver", { count: budget.membersOver })
-											: t("status", { tone })}
+											? budget.blocking
+												? t("membersBlocked", { count: budget.membersOver })
+												: t("membersOver", { count: budget.membersOver })
+											: budget.blocking && tone === "over"
+												? t("blocked")
+												: t("status", { tone })}
 									</div>
 								</div>
 

@@ -13,6 +13,7 @@ from app.agents.models import EffectivePermission, ToolStatus
 from app.auth.settings import auth_settings
 from app.database import get_db
 from app.exceptions import (
+    BudgetExceededError,
     DomainError,
     DomainValidationError,
     ModelUnavailableError,
@@ -30,7 +31,7 @@ from app.runtime.runs.service import RunService
 from app.runtime.runs.state import RunStatus
 from app.service import BaseService
 from app.teams.repository import TeamRepository
-from app.threads.models import ThreadSource
+from app.threads.models import ThreadDB, ThreadSource
 from app.threads.schemas import ThreadCreate
 from app.threads.service import ThreadService
 from app.triggers.models import TriggerDB, TriggerType
@@ -51,6 +52,7 @@ from app.triggers.schemas import (
     WebhookTriggerResult,
 )
 from app.triggers.settings import trigger_settings
+from app.usage.budgets import RunScope, UsageBudgetService
 from app.users.models import UserDB, WorkspaceRole
 from app.visibility import (
     ResourceVisibility,
@@ -960,6 +962,18 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
                 kind=WorkspaceEventKind.projects,
             )
 
+    async def _ensure_within_budgets(self, thread_id: str) -> None:
+        thread = await self.db.get(ThreadDB, thread_id)
+        if thread is None:
+            raise NotFoundError("Thread not found")
+        spec = await AgentRepository(self.db, thread.workspace_id).get_run_spec(
+            thread.agent_id
+        )
+        graph = spec.all_agent_ids if spec is not None else [thread.agent_id]
+        await UsageBudgetService(self.db).ensure_within_blocking_budgets(
+            RunScope.for_thread(thread, graph)
+        )
+
     async def _create_fire_thread(
         self,
         trigger: TriggerDB,
@@ -1105,12 +1119,26 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
                 )
                 self.db.add(trigger)
                 continue
+            self.db.add(trigger)
+            try:
+                # The gate reads the fire thread (resolved model, resources);
+                # the savepoint drops it when the firing is skipped.
+                async with self.db.begin_nested():
+                    thread = await self._create_fire_thread(trigger)
+                    await self._ensure_within_budgets(thread.id)
+            except BudgetExceededError as exc:
+                # Skipped like an unavailable model: the schedule advances and
+                # the trigger fires again once the budget's period resets.
+                logger.warning(
+                    "Skipping trigger %s: blocking budget %s is used up",
+                    trigger.id,
+                    exc.budget_id,
+                )
+                continue
             trigger.last_run_at = now
             if trigger.run_once:
                 self._consume_run_once(trigger)
                 consumed.append(trigger)
-            self.db.add(trigger)
-            thread = await self._create_fire_thread(trigger)
             launches.append((thread.id, str(trigger.owner_id), trigger.instructions))
         await self._stage_consumed_events(consumed)
         await self.db.commit()  # finish the claim, release the row locks

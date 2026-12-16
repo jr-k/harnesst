@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import {
 	createUsageBudget,
@@ -71,6 +72,7 @@ export function UsageBudgetDialog({
 	const [target, setTarget] = useState<AsyncSearchOption | null>(null);
 	const [period, setPeriod] = useState<UsageBudgetPeriod>("month");
 	const [amount, setAmount] = useState("");
+	const [blocking, setBlocking] = useState(false);
 	const [saving, setSaving] = useState(false);
 
 	useEffect(() => {
@@ -84,6 +86,7 @@ export function UsageBudgetDialog({
 		);
 		setPeriod(budget?.period ?? "month");
 		setAmount(budget ? String(budget.amount) : "");
+		setBlocking(budget?.blocking ?? false);
 	}, [open, budget, t]);
 
 	const loadTargets = useCallback(
@@ -108,6 +111,7 @@ export function UsageBudgetDialog({
 			target: needsTarget ? (target?.value ?? null) : null,
 			period,
 			amount: parsedAmount,
+			blocking,
 		};
 		try {
 			const saved = budget
@@ -217,6 +221,23 @@ export function UsageBudgetDialog({
 						/>
 					</div>
 
+					<label className="flex cursor-pointer items-center justify-between gap-6 rounded-[8px] border border-input px-3.5 py-3">
+						<span>
+							<span className="block text-[13px] font-medium text-foreground">
+								{t("blockingLabel")}
+							</span>
+							<span className="mt-0.5 block text-[12px] leading-5 text-meta dark:text-panel-dim">
+								{t("blockingHint", { scope })}
+							</span>
+						</span>
+						<Switch
+							checked={blocking}
+							onCheckedChange={setBlocking}
+							aria-label={t("blockingLabel")}
+							className="shrink-0"
+						/>
+					</label>
+
 					{valid && (
 						<p className="rounded-[8px] border border-hairline bg-hover px-3 py-2.5 text-[12.5px] leading-[1.55] text-body dark:border-white/10 dark:bg-white/[0.04] dark:text-panel-body">
 							{t("meaning", {
@@ -225,6 +246,7 @@ export function UsageBudgetDialog({
 								scope,
 								target: target?.label ?? "",
 							})}
+							{` ${blocking ? t("meaningBlocking") : t("meaningTracking")}`}
 						</p>
 					)}
 

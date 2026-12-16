@@ -162,6 +162,8 @@ class UsageBudgetWrite(BaseModel):
     period: BudgetPeriod
     # In the display currency.
     amount: Decimal = Field(gt=0, le=1_000_000_000, decimal_places=2)
+    # Refuse new runs the budget covers once it is used up for the period.
+    blocking: bool = False
 
     @field_validator("name", "target")
     @classmethod
@@ -195,7 +197,9 @@ class UsageBudgetStatus(BaseModel):
     # Vendor slug of model and vendor budgets, for their logo.
     vendor: str | None = None
     period: BudgetPeriod
+    timezone: str
     amount: float
+    blocking: bool
     period_start: date
     # Inclusive.
     period_end: date

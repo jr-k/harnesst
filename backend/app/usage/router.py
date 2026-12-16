@@ -147,13 +147,12 @@ async def update_usage_settings(
 
 @router.get("/budgets")
 async def list_usage_budgets(
-    tz: str = "UTC",
     _: UserDB = Depends(require_admin),
     workspace_id: UUID = Depends(get_active_workspace_id),
     service: UsageBudgetService = Depends(get_usage_budget_service),
 ) -> UsageBudgetsResponse:
-    """Every budget with its spend so far in the current period (in `tz`)."""
-    return await service.statuses(workspace_id, tz)
+    """Every budget with its spend so far in its current period."""
+    return await service.statuses(workspace_id)
 
 
 @router.get("/budgets/targets")

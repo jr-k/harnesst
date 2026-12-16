@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.core.service import AgentService
 from app.agents.models import EffectivePermission
 from app.auth.settings import auth_settings
-from app.exceptions import DomainError, DomainValidationError
+from app.exceptions import BudgetExceededError, DomainError, DomainValidationError
 from app.i18n import localize, negotiate, translate
 from app.integrations.telegram.attachments import load_telegram_attachments
 from app.integrations.telegram.client import TelegramClient
@@ -497,6 +497,10 @@ async def _handle_message(
             user_id=str(identity.user_id),
             input={"messages": [{"type": "human", "content": content}]},
             delivery=delivery,
+        )
+    except BudgetExceededError as exc:
+        await client.send_message(
+            chat_id, localize(exc.detail, language), message_thread_id=topic
         )
     except DomainValidationError:
         await client.send_message(

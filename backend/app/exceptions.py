@@ -101,6 +101,23 @@ class ModelUnavailableError(DomainError):
         }
 
 
+class BudgetExceededError(DomainError):
+    """A blocking usage budget that covers the run is used up for its period.
+    Same contract as ModelUnavailableError — a 409 with a machine-readable
+    body, raised by the run-create gate before any stream opens."""
+
+    def __init__(self, budget_id: str, detail: str):
+        self.budget_id = budget_id
+        super().__init__(detail)
+
+    def body(self) -> dict[str, Any]:
+        return {
+            "error": "budget_exceeded",
+            "budget_id": self.budget_id,
+            "detail": self.detail,
+        }
+
+
 class StaleRevisionError(DomainError):
     """An optimistic-concurrency save lost: the client edited from a revision
     that is no longer current. A 409 the client answers by reloading, told
@@ -160,6 +177,7 @@ STATUS: dict[type[DomainError], int] = {
     TooManyAttemptsError: 429,
     ModelUnavailableError: 409,
     SandboxUnavailableError: 409,
+    BudgetExceededError: 409,
     StaleApprovalError: 409,
     StaleRevisionError: 409,
     CodeModeTimeoutError: 504,
