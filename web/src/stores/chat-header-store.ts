@@ -7,6 +7,7 @@ export interface ChatHeaderProject {
   id: string;
   name: string;
   emoji: string | null;
+  folderId: string | null;
   /** Folder path inside the project, e.g. "Specs / Drafts". */
   folderPath: string | null;
   href: string;

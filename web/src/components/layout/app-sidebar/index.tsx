@@ -73,6 +73,7 @@ import { useUserStore } from "@/stores/user-store";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
 import { useProjectsStore } from "@/stores/projects-store";
+import { useChatHeaderStore } from "@/stores/chat-header-store";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
@@ -817,6 +818,26 @@ export function AppSidebar() {
 	const handleLogout = () => {
 		void navigateWithUnsavedChanges(logout);
 	};
+	/** The project (and folder) the user is in: the open project page, or
+	 *  the project of the open conversation. */
+	const newConversationPlacement = () => {
+		const query = new URLSearchParams();
+		const projectPageId = /^\/projects\/([^/]+)$/.exec(pathname)?.[1];
+		if (projectPageId) {
+			query.set("projectId", projectPageId);
+			const folderId = new URLSearchParams(window.location.search).get(
+				"folder",
+			);
+			if (folderId) query.set("folderId", folderId);
+			return query;
+		}
+		const headerProject = useChatHeaderStore.getState().project;
+		if (headerProject) {
+			query.set("projectId", headerProject.id);
+			if (headerProject.folderId) query.set("folderId", headerProject.folderId);
+		}
+		return query;
+	};
 	const navigateTo = (href: string) => {
 		void navigateWithUnsavedChanges(() => {
 			router.push(href);
@@ -1370,7 +1391,11 @@ export function AppSidebar() {
 											user?.newConversationAgent,
 										).then((agent) => {
 											const target = agent ?? agents.at(0);
-											if (target) navigateTo(`/agents/${target.id}/chat`);
+											if (!target) return;
+											const query = newConversationPlacement().toString();
+											navigateTo(
+												`/agents/${target.id}/chat${query ? `?${query}` : ""}`,
+											);
 										});
 									}}
 									disabled={agents.length === 0}

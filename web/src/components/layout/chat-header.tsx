@@ -692,6 +692,7 @@ export function useChatHeaderProject(
 			id: match.id,
 			name: match.name,
 			emoji: match.emoji,
+			folderId: folder?.id ?? null,
 			folderPath: folder ? getProjectFolderPath(folder, match.folders) : null,
 			href: folder
 				? `/projects/${match.id}?folder=${folder.id}`
