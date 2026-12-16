@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.64](https://github.com/jr-k/harnesst/compare/v2026.12.63...v2026.12.64) (2026-12-16)
+
+
+### Features
+
+* **usage:** optionally block runs when a budget is used up ([df262bb](https://github.com/jr-k/harnesst/commit/df262bbd4bd6885882bcd32a2de5c5b71f9b6076))
+
 ## [2026.12.63](https://github.com/jr-k/harnesst/compare/v2026.12.62...v2026.12.63) (2026-12-16)
 
 
