@@ -19,6 +19,7 @@ import AgentSubagentList from "../[id]/components/agent-subagent-list";
 import AgentSkillList from "../[id]/components/agent-skill-list";
 import AgentTriggersUsedBy from "../[id]/components/agent-triggers-used-by";
 import AgentSideChannelCard from "../[id]/components/agent-side-channel-card";
+import { GroupBadge } from "@/components/ui/group-badge";
 import { GroupPicker } from "@/components/ui/group-picker";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
 import { VisibilityBadge } from "@/components/ui/visibility-badge";
@@ -927,11 +928,14 @@ export default function AgentEditor({
 								<p className="w-full truncate py-[2px] text-[13.5px] font-medium text-label dark:text-muted-foreground">
 									{form.description || "\u00A0"}
 								</p>
-								<VisibilityBadge
-									visibility={form.visibility}
-									teamIds={form.teamIds}
-									showTeams
-								/>
+								<div className="flex min-w-0 flex-wrap items-center gap-1.5">
+									<VisibilityBadge
+										visibility={form.visibility}
+										teamIds={form.teamIds}
+										showTeams
+									/>
+									{form.group && <GroupBadge group={form.group} />}
+								</div>
 							</div>
 						) : (
 							<div className="flex w-full min-w-0 flex-1 flex-col gap-4">

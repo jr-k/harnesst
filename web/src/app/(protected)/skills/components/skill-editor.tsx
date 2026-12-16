@@ -18,6 +18,7 @@ import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { onPlainClick } from "@/components/ui/action-button";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { EmojiPickerPopover } from "@/components/ui/emoji-picker-popover";
+import { GroupBadge } from "@/components/ui/group-badge";
 import { GroupPicker } from "@/components/ui/group-picker";
 import { VisibilityBadge } from "@/components/ui/visibility-badge";
 import { VisibilityPicker } from "@/components/ui/visibility-picker";
@@ -679,12 +680,13 @@ export default function SkillEditor({
 						</div>
 					)}
 					{readOnly && skill && (
-						<div className="mt-4">
+						<div className="mt-4 flex min-w-0 flex-wrap items-center gap-1.5">
 							<VisibilityBadge
 								visibility={skill.visibility}
 								teamIds={skill.teamIds}
 								showTeams
 							/>
+							{skill.group && <GroupBadge group={skill.group} />}
 						</div>
 					)}
 

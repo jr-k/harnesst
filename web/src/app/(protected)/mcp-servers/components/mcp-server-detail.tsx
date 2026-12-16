@@ -207,6 +207,7 @@ export default function MCPServerDetail({
 	const tTest = useTranslations("mcpServers.connectionTest");
 	const tp = useTranslations("mcpServers.serviceProviders");
 	const tc = useTranslations("common");
+	const tGroup = useTranslations("ui.groupPicker");
 	const router = useRouter();
 	const confirmDialog = useConfirmDialog();
 	const user = useUserStore((state) => state.user);
@@ -974,6 +975,17 @@ export default function MCPServerDetail({
 								) : (
 									<span className="text-[13.5px] text-meta dark:text-panel-dim">
 										{t("notAvailable")}
+									</span>
+								)}
+							</ConfigRow>
+							<ConfigRow label={tGroup("label")}>
+								{server.group ? (
+									<span className="text-[13.5px] text-foreground">
+										{server.group}
+									</span>
+								) : (
+									<span className="text-[13.5px] text-meta dark:text-panel-dim">
+										{tc("none")}
 									</span>
 								)}
 							</ConfigRow>
