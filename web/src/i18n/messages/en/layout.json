@@ -295,6 +295,14 @@
 		"conversationOpen": "Conversation open",
 		"select": "Select {title}",
 		"startedByTrigger": "Started by a trigger",
+		"triggerGroup": {
+			"fallbackName": "Trigger",
+			"count": "{count, plural, one {# conversation} other {# conversations}}",
+			"open": "{count} open",
+			"select": "Select all conversations of {name}",
+			"expand": "Expand {name}",
+			"collapse": "Collapse {name}"
+		},
 		"moreOptions": "More options",
 		"noMatch": "No conversation matches this search.",
 		"bulkDelete": {
@@ -341,7 +349,10 @@
 		"changeColor": "Change color",
 		"folderColorError": "The folder color could not be saved.",
 		"moveTrigger": "Move trigger",
-		"noVisibilityMatch": "No project matches this visibility."
+		"noVisibilityMatch": "No project matches this visibility.",
+		"triggerFallbackName": "Trigger",
+		"openTrigger": "Open trigger",
+		"showMore": "Show {count} more"
 	},
 	"completion": {
 		"reopenAria": "Reopen conversation",

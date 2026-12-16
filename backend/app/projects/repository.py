@@ -369,7 +369,11 @@ class ProjectRepository(BaseRepository[ProjectDB]):
             ),
         )
         stmt = (
-            select(ThreadDB, is_unread.label("is_unread"))
+            select(
+                ThreadDB,
+                is_unread.label("is_unread"),
+                col(TriggerDB.name).label("trigger_name"),
+            )
             .outerjoin(
                 ThreadReadStateDB,
                 and_(
@@ -377,6 +381,7 @@ class ProjectRepository(BaseRepository[ProjectDB]):
                     col(ThreadReadStateDB.user_id) == viewer_id,
                 ),
             )
+            .outerjoin(TriggerDB, col(TriggerDB.id) == col(ThreadDB.trigger_id))
             .where(
                 col(ThreadDB.workspace_id) == self.workspace_id,
                 col(ThreadDB.project_id) == project_id,

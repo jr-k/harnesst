@@ -295,6 +295,14 @@
 		"conversationOpen": "Conversation ouverte",
 		"select": "Sélectionner {title}",
 		"startedByTrigger": "Lancée par un déclencheur",
+		"triggerGroup": {
+			"fallbackName": "Déclencheur",
+			"count": "{count, plural, one {# conversation} other {# conversations}}",
+			"open": "{count, plural, one {# ouverte} other {# ouvertes}}",
+			"select": "Sélectionner toutes les conversations de {name}",
+			"expand": "Déplier {name}",
+			"collapse": "Replier {name}"
+		},
 		"moreOptions": "Plus d’options",
 		"noMatch": "Aucune conversation ne correspond à cette recherche.",
 		"bulkDelete": {
@@ -341,7 +349,10 @@
 		"changeColor": "Changer la couleur",
 		"folderColorError": "La couleur du dossier n’a pas pu être enregistrée.",
 		"moveTrigger": "Déplacer le déclencheur",
-		"noVisibilityMatch": "Aucun projet ne correspond à cette visibilité."
+		"noVisibilityMatch": "Aucun projet ne correspond à cette visibilité.",
+		"triggerFallbackName": "Déclencheur",
+		"openTrigger": "Ouvrir le déclencheur",
+		"showMore": "Afficher {count} de plus"
 	},
 	"completion": {
 		"reopenAria": "Rouvrir la conversation",

@@ -79,6 +79,9 @@ export interface ProjectThread {
 	source: ThreadSource;
 	completedAt: string | null;
 	folderId: string | null;
+	/** The trigger that fired this conversation; its firings are bundled. */
+	triggerId?: string | null;
+	triggerName?: string | null;
 	/** Owner only: placement and other edits. */
 	canManage: boolean;
 	/** The owner, or a workspace admin. */

@@ -16,12 +16,14 @@ import {
 	Check,
 	CircleCheck,
 	ChevronDown,
+	ChevronLeft,
 	ChevronRight,
 	ArrowLeft,
 	Folder,
 	FolderOpen,
 	FolderInput,
 	FolderPlus,
+	ListChecks,
 	ListTree,
 	Loader2,
 	Mail,
@@ -99,8 +101,11 @@ import {
 import {
 	countProjectFolderContent,
 	getProjectFolderAncestors,
+	groupTriggerThreads,
 	normalizeProjectTree,
 	PROJECT_ROOT,
+	type ProjectTriggerGroup,
+	TRIGGER_GROUP_PAGE_SIZE,
 } from "@/lib/project-folders";
 import type { ProjectDragItem } from "@/lib/project-dnd";
 import { cn } from "@/lib/utils";
@@ -728,6 +733,163 @@ function ThreadRow({
 	);
 }
 
+const pageButtonClass =
+	"flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border border-input bg-card text-subtle transition-colors hover:border-border-hover hover:text-foreground disabled:cursor-default disabled:opacity-40 dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body";
+
+function TriggerGroupRow({
+	group,
+	meta,
+	open,
+	onToggle,
+	page,
+	onPageChange,
+	selectable,
+	selected,
+	selectionMode,
+	onToggleSelected,
+	onSelectAll,
+	renderThread,
+}: {
+	group: ProjectTriggerGroup;
+	meta: string;
+	open: boolean;
+	onToggle: () => void;
+	page: number;
+	onPageChange: (page: number) => void;
+	selectable: boolean;
+	selected: boolean;
+	selectionMode: boolean;
+	onToggleSelected: () => void;
+	onSelectAll: () => void;
+	renderThread: (thread: ProjectThread) => ReactNode;
+}) {
+	const t = useTranslations("projects.detail.triggerGroup");
+	const name = group.name ?? t("fallbackName");
+	const total = group.threads.length;
+	const pageCount = Math.max(1, Math.ceil(total / TRIGGER_GROUP_PAGE_SIZE));
+	const current = Math.min(page, pageCount - 1);
+	const from = current * TRIGGER_GROUP_PAGE_SIZE;
+	const pageThreads = group.threads.slice(from, from + TRIGGER_GROUP_PAGE_SIZE);
+	const unread = group.threads.some((thread) => thread.isUnread);
+	const awaiting = group.threads.find(
+		(thread) => thread.lastRunStatus === "interrupted",
+	);
+	return (
+		<div>
+			<div
+				className={cn(
+					rowClass,
+					selected &&
+						"bg-brand/[0.06] hover:bg-brand/[0.08] dark:bg-panel-terminal/[0.08]",
+				)}
+			>
+				<SelectableLeading
+					selected={selected}
+					selectionMode={selectionMode}
+					disabled={!selectable}
+					label={t("select", { name })}
+					onToggle={onToggleSelected}
+					className="size-8"
+				>
+					<SettingsIconTile className="border-warning/20 bg-warning-bg text-warning">
+						<AlarmClock className="size-4" />
+					</SettingsIconTile>
+				</SelectableLeading>
+				<button
+					type="button"
+					aria-expanded={open}
+					onClick={onToggle}
+					className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 self-stretch py-2.5 text-left"
+				>
+					<span className="min-w-0 flex-1">
+						<span className="flex items-center gap-1.5">
+							<span className="truncate text-[13.5px] font-medium text-foreground">
+								{name}
+							</span>
+							{unread && <ThreadUnreadBadge />}
+							{awaiting && (
+								<ThreadAwaitingBadge
+									threadId={awaiting.id}
+									lastRunStatus={awaiting.lastRunStatus}
+								/>
+							)}
+						</span>
+						<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
+							{meta}
+						</span>
+					</span>
+					{open ? (
+						<ChevronDown className="size-4 shrink-0 text-faint" />
+					) : (
+						<ChevronRight className="size-4 shrink-0 text-faint" />
+					)}
+				</button>
+				<DropdownMenu
+					trigger={<ResourceMenuButton label={name} />}
+					items={[
+						{
+							label: t("openTrigger"),
+							icon: <AlarmClock />,
+							href: `/triggers/${group.triggerId}`,
+						},
+						...(selectable
+							? [
+									{
+										label: t("selectAll"),
+										icon: <ListChecks />,
+										onClick: onSelectAll,
+									},
+								]
+							: []),
+					]}
+				/>
+			</div>
+			{open && (
+				<div className="border-t border-hairline bg-hover/30 dark:border-white/[0.06] dark:bg-white/[0.012]">
+					<div className="ml-7 border-l border-hairline dark:border-white/[0.06] [&>*+*]:border-t [&>*+*]:border-hairline dark:[&>*+*]:border-white/[0.06]">
+						{pageThreads.map(renderThread)}
+					</div>
+					{pageCount > 1 && (
+						<div className="flex items-center justify-end gap-2 border-t border-hairline px-3 py-2 dark:border-white/[0.06]">
+							<span className="font-mono text-[11.5px] text-meta dark:text-panel-dim">
+								{t("range", {
+									from: from + 1,
+									to: from + pageThreads.length,
+									total,
+								})}
+							</span>
+							<button
+								type="button"
+								aria-label={t("previousPage")}
+								title={t("previousPage")}
+								disabled={current === 0}
+								onClick={() => {
+									onPageChange(current - 1);
+								}}
+								className={pageButtonClass}
+							>
+								<ChevronLeft className="size-3.5" />
+							</button>
+							<button
+								type="button"
+								aria-label={t("nextPage")}
+								title={t("nextPage")}
+								disabled={current >= pageCount - 1}
+								onClick={() => {
+									onPageChange(current + 1);
+								}}
+								className={pageButtonClass}
+							>
+								<ChevronRight className="size-3.5" />
+							</button>
+						</div>
+					)}
+				</div>
+			)}
+		</div>
+	);
+}
+
 function TriggerRow({
 	trigger,
 	onMove,
@@ -803,6 +965,7 @@ function ProjectTreeNavigation({
 	const t = useTranslations("projects.detail");
 	const normalized = useMemo(() => normalizeProjectTree(detail), [detail]);
 	const treeRef = useRef<HTMLUListElement>(null);
+	const [shownByGroup, setShownByGroup] = useState<Record<string, number>>({});
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
 		useFolderColorPicker<string>();
 	const leaving = (action: () => void) => () => {
@@ -866,105 +1029,215 @@ function ProjectTreeNavigation({
 		(normalized.threadsByFolder.get(key)?.length ?? 0);
 
 	const renderThreads = (parentKey: string, depth: number) =>
-		(normalized.threadsByFolder.get(parentKey) ?? []).map((thread) => {
-			const title = titleOf(thread, t);
-			const actions = threadActions(thread);
-			return (
-				<li key={thread.id} role="treeitem" aria-selected={false}>
-					<ProjectDndRow
-						drag={
-							thread.canManage || detail.canManage
-								? { kind: "thread", projectId: detail.id, thread }
-								: null
-						}
-						drop={{
-							key: `tree:thread:${thread.id}`,
-							target: { kind: "thread", projectId: detail.id, thread },
-							project: detail,
-						}}
-						lineInset={depth * 12 + 4}
-						className="group flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
-						style={{ paddingLeft: `${depth * 12 + 4}px` }}
-					>
-						<span className="size-6 shrink-0" />
-						{thread.canComplete ? (
-							<ConversationCompletionButton
-								completed={thread.completedAt !== null}
-								onToggle={actions.onToggleCompletion}
-								className="mr-2 size-4"
-							/>
+		groupTriggerThreads(
+			normalized.threadsByFolder.get(parentKey) ?? [],
+			parentKey,
+		).map((entry) =>
+			entry.kind === "thread"
+				? renderThread(entry.thread, parentKey, depth, false)
+				: renderTriggerGroup(entry.group, parentKey, depth),
+		);
+
+	const renderTriggerGroup = (
+		group: ProjectTriggerGroup,
+		parentKey: string,
+		depth: number,
+	) => {
+		const isOpen = expanded.has(group.key);
+		const name = group.name ?? t("triggerGroup.fallbackName");
+		const shown = Math.min(
+			group.threads.length,
+			shownByGroup[group.key] ?? TRIGGER_GROUP_PAGE_SIZE,
+		);
+		const remaining = group.threads.length - shown;
+		return (
+			<li
+				key={group.key}
+				role="treeitem"
+				aria-selected={false}
+				aria-expanded={isOpen}
+			>
+				<button
+					type="button"
+					data-tree-id={group.key}
+					data-tree-parent={parentKey}
+					tabIndex={-1}
+					aria-label={
+						isOpen ? t("collapse", { name }) : t("expand", { name })
+					}
+					onClick={() => {
+						onToggle(group.key);
+					}}
+					onKeyDown={(event) => {
+						handleTreeKey(event, {
+							id: group.key,
+							parentKey,
+							folderId: group.key,
+							hasChildren: true,
+							isOpen,
+						});
+					}}
+					className="flex h-8 w-full cursor-pointer items-center rounded-[8px] pr-2 text-left outline-none transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
+					style={{ paddingLeft: `${depth * 12 + 4}px` }}
+				>
+					<span className="flex size-6 shrink-0 items-center justify-center text-meta">
+						{isOpen ? (
+							<ChevronDown className="size-3.5" />
 						) : (
-							<span
-								className={cn(
-									"mr-2 flex size-4 shrink-0 items-center justify-center rounded-full border",
-									thread.completedAt
-										? "border-emerald-600 bg-emerald-600 text-white"
-										: "border-border text-transparent",
-								)}
-							>
-								<Check className="size-2.5" strokeWidth={3} />
-							</span>
+							<ChevronRight className="size-3.5" />
 						)}
-						<Link
-							href={`/agents/${thread.agentId}/chat/${thread.id}`}
-							prefetch={false}
-							title={title}
-							data-tree-id={thread.id}
-							data-tree-parent={parentKey}
-							tabIndex={-1}
-							onKeyDown={(event) => {
-								handleTreeKey(event, {
-									id: thread.id,
-									parentKey,
-									folderId: null,
-									hasChildren: false,
-									isOpen: false,
-								});
-							}}
-							className="flex min-w-0 flex-1 items-center gap-2 self-stretch pr-1.5 outline-none"
-						>
-							<span
-								className={cn(
-									"truncate text-[12.5px]",
-									thread.completedAt
-										? "text-meta"
-										: "text-subtle dark:text-panel-body",
-								)}
-							>
-								{title}
-							</span>
-							{thread.isUnread && <ThreadUnreadBadge />}
-							<ThreadAwaitingBadge
-								threadId={thread.id}
-								lastRunStatus={thread.lastRunStatus}
-							/>
-						</Link>
-						<DropdownMenu
-							trigger={
+					</span>
+					<AlarmClock className="mr-2 size-3.5 shrink-0 text-warning" />
+					<span className="truncate text-[12.5px] font-medium text-foreground">
+						{name}
+					</span>
+					{group.threads.some((thread) => thread.isUnread) && (
+						<ThreadUnreadBadge className="ml-1.5" />
+					)}
+					<span className="ml-auto pl-2 font-mono text-[10.5px] text-meta dark:text-panel-dim">
+						{group.threads.length}
+					</span>
+				</button>
+				{isOpen && (
+					<ul role="group" className="space-y-px pt-px">
+						{group.threads
+							.slice(0, shown)
+							.map((thread) =>
+								renderThread(thread, group.key, depth + 1, true),
+							)}
+						{remaining > 0 && (
+							<li role="none">
 								<button
 									type="button"
-									tabIndex={-1}
-									aria-label={t("moreOptions", { name: title })}
-									className={treeMenuButtonClass}
+									onClick={() => {
+										setShownByGroup((current) => ({
+											...current,
+											[group.key]: shown + TRIGGER_GROUP_PAGE_SIZE,
+										}));
+									}}
+									className="flex h-7 w-full cursor-pointer items-center rounded-[8px] text-left text-[12px] text-meta transition-colors hover:bg-hover hover:text-foreground dark:hover:bg-white/[0.06]"
+									style={{ paddingLeft: `${(depth + 1) * 12 + 28}px` }}
 								>
-									<MoreHorizontal className="size-3.5" />
+									{t("triggerGroup.showMore", {
+										count: Math.min(remaining, TRIGGER_GROUP_PAGE_SIZE),
+									})}
 								</button>
-							}
-							items={threadMenuItems(
-								thread,
-								{
-									...actions,
-									onMove: leaving(actions.onMove),
-									onRename: leaving(actions.onRename),
-									onDelete: actions.onDelete && leaving(actions.onDelete),
-								},
-								t,
-							)}
+							</li>
+						)}
+					</ul>
+				)}
+			</li>
+		);
+	};
+
+	const renderThread = (
+		thread: ProjectThread,
+		parentKey: string,
+		depth: number,
+		grouped: boolean,
+	) => {
+		const title = titleOf(thread, t);
+		const actions = threadActions(thread);
+		return (
+			<li key={thread.id} role="treeitem" aria-selected={false}>
+				<ProjectDndRow
+					drag={
+						thread.canManage || detail.canManage
+							? { kind: "thread", projectId: detail.id, thread }
+							: null
+					}
+					drop={
+						grouped
+							? null
+							: {
+									key: `tree:thread:${thread.id}`,
+									target: { kind: "thread", projectId: detail.id, thread },
+									project: detail,
+								}
+					}
+					lineInset={depth * 12 + 4}
+					className="group flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]"
+					style={{ paddingLeft: `${depth * 12 + 4}px` }}
+				>
+					<span className="size-6 shrink-0" />
+					{thread.canComplete ? (
+						<ConversationCompletionButton
+							completed={thread.completedAt !== null}
+							onToggle={actions.onToggleCompletion}
+							className="mr-2 size-4"
 						/>
-					</ProjectDndRow>
-				</li>
-			);
-		});
+					) : (
+						<span
+							className={cn(
+								"mr-2 flex size-4 shrink-0 items-center justify-center rounded-full border",
+								thread.completedAt
+									? "border-emerald-600 bg-emerald-600 text-white"
+									: "border-border text-transparent",
+							)}
+						>
+							<Check className="size-2.5" strokeWidth={3} />
+						</span>
+					)}
+					<Link
+						href={`/agents/${thread.agentId}/chat/${thread.id}`}
+						prefetch={false}
+						title={title}
+						data-tree-id={thread.id}
+						data-tree-parent={parentKey}
+						tabIndex={-1}
+						onKeyDown={(event) => {
+							handleTreeKey(event, {
+								id: thread.id,
+								parentKey,
+								folderId: null,
+								hasChildren: false,
+								isOpen: false,
+							});
+						}}
+						className="flex min-w-0 flex-1 items-center gap-2 self-stretch pr-1.5 outline-none"
+					>
+						<span
+							className={cn(
+								"truncate text-[12.5px]",
+								thread.completedAt
+									? "text-meta"
+									: "text-subtle dark:text-panel-body",
+							)}
+						>
+							{title}
+						</span>
+						{thread.isUnread && <ThreadUnreadBadge />}
+						<ThreadAwaitingBadge
+							threadId={thread.id}
+							lastRunStatus={thread.lastRunStatus}
+						/>
+					</Link>
+					<DropdownMenu
+						trigger={
+							<button
+								type="button"
+								tabIndex={-1}
+								aria-label={t("moreOptions", { name: title })}
+								className={treeMenuButtonClass}
+							>
+								<MoreHorizontal className="size-3.5" />
+							</button>
+						}
+						items={threadMenuItems(
+							thread,
+							{
+								...actions,
+								onMove: leaving(actions.onMove),
+								onRename: leaving(actions.onRename),
+								onDelete: actions.onDelete && leaving(actions.onDelete),
+							},
+							t,
+						)}
+					/>
+				</ProjectDndRow>
+			</li>
+		);
+	};
 
 	const renderFolders = (parentId: string | null, depth: number) =>
 		(normalized.foldersByParent.get(parentId ?? PROJECT_ROOT) ?? []).map(
@@ -1231,6 +1504,8 @@ export default function ProjectDetailView({
 			: storedView;
 	const [query, setQuery] = useState("");
 	const [expanded, setExpanded] = useState<Set<string>>(new Set());
+	const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
+	const [groupPages, setGroupPages] = useState<Record<string, number>>({});
 	const [treeOpen, setTreeOpen] = useState(false);
 	const [folderDialog, setFolderDialog] = useState<FolderDialogState>(null);
 	const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
@@ -1454,6 +1729,11 @@ export default function ProjectDetailView({
 	};
 
 	const visibleThreads = needle ? [] : threads;
+	const threadEntries = groupTriggerThreads(visibleThreads, currentKey);
+	// Bundled conversations keep their selection while their group is closed.
+	const orderedThreads = threadEntries.flatMap((entry) =>
+		entry.kind === "thread" ? [entry.thread] : entry.group.threads,
+	);
 	const isDeletable = (thread: ProjectThread) =>
 		canDeleteThreads && thread.canDelete;
 	// Completed conversations have no read state.
@@ -1462,11 +1742,11 @@ export default function ProjectDetailView({
 		thread.canComplete ||
 		thread.canManage ||
 		isDeletable(thread);
-	const selectableThreadIds = visibleThreads
+	const selectableThreadIds = orderedThreads
 		.filter(isSelectable)
 		.map((thread) => thread.id);
 	const selection = useRowSelection({
-		orderedIds: visibleThreads.map((thread) => thread.id),
+		orderedIds: orderedThreads.map((thread) => thread.id),
 		eligibleIds: selectableThreadIds,
 	});
 	const selectedThreads = visibleThreads.filter((thread) =>
@@ -1605,7 +1885,7 @@ export default function ProjectDetailView({
 			actions={folderActions(folder)}
 		/>
 	);
-	const renderThread = (thread: ProjectThread) => (
+	const renderThread = (thread: ProjectThread, grouped = false) => (
 		<ThreadRow
 			key={thread.id}
 			thread={thread}
@@ -1623,7 +1903,7 @@ export default function ProjectDetailView({
 					: null
 			}
 			drop={
-				arranging
+				arranging && !grouped
 					? {
 							key: `view:thread:${thread.id}`,
 							target: { kind: "thread", projectId: detail.id, thread },
@@ -1633,6 +1913,63 @@ export default function ProjectDetailView({
 			}
 		/>
 	);
+	const triggerGroupMeta = (group: ProjectTriggerGroup) => {
+		const unread = group.threads.filter((thread) => thread.isUnread).length;
+		const open = group.threads.filter(
+			(thread) => thread.completedAt === null,
+		).length;
+		const latest = group.threads.reduce(
+			(newest, thread) =>
+				thread.createdAt > newest ? thread.createdAt : newest,
+			"",
+		);
+		return [
+			t("counts.conversations", { count: group.threads.length }),
+			...(unread > 0 ? [t("triggerGroup.unread", { count: unread })] : []),
+			...(open > 0 ? [t("triggerGroup.open", { count: open })] : []),
+			t("triggerGroup.latest", {
+				date: new Date(latest).toLocaleDateString(locale, {
+					month: "short",
+					day: "numeric",
+				}),
+			}),
+		].join(" / ");
+	};
+	const renderTriggerGroup = (group: ProjectTriggerGroup) => {
+		const groupIds = group.threads.filter(isSelectable).map((thread) => thread.id);
+		const groupSelected =
+			groupIds.length > 0 && groupIds.every((id) => selection.isSelected(id));
+		return (
+			<TriggerGroupRow
+				key={group.key}
+				group={group}
+				meta={triggerGroupMeta(group)}
+				open={openGroups.has(group.key)}
+				onToggle={() => {
+					setOpenGroups((current) => {
+						const next = new Set(current);
+						if (next.has(group.key)) next.delete(group.key);
+						else next.add(group.key);
+						return next;
+					});
+				}}
+				page={groupPages[group.key] ?? 0}
+				onPageChange={(page) => {
+					setGroupPages((current) => ({ ...current, [group.key]: page }));
+				}}
+				selectable={groupIds.length > 0}
+				selected={groupSelected}
+				selectionMode={selection.selectionMode}
+				onToggleSelected={() => {
+					selection.setMany(groupIds, !groupSelected);
+				}}
+				onSelectAll={() => {
+					selection.setMany(groupIds, true);
+				}}
+				renderThread={(thread) => renderThread(thread, true)}
+			/>
+		);
+	};
 	const renderTrigger = (trigger: ProjectTrigger) => (
 		<TriggerRow
 			key={trigger.id}
@@ -1684,6 +2021,7 @@ export default function ProjectDetailView({
 		title: string,
 		items: ReactNode[],
 		leading?: ReactNode,
+		count = items.length,
 	) =>
 		items.length > 0 && (
 			<SettingsSection
@@ -1691,7 +2029,7 @@ export default function ProjectDetailView({
 					<span className="flex items-baseline gap-2">
 						{title}
 						<span className="font-mono text-[11.5px] font-normal text-meta dark:text-panel-dim">
-							{items.length}
+							{count}
 						</span>
 					</span>
 				}
@@ -1763,8 +2101,13 @@ export default function ProjectDetailView({
 			{resourceSection(t("sections.folders"), folders.map(renderFolder))}
 			{resourceSection(
 				t("sections.conversations"),
-				visibleThreads.map(renderThread),
+				threadEntries.map((entry) =>
+					entry.kind === "thread"
+						? renderThread(entry.thread)
+						: renderTriggerGroup(entry.group),
+				),
 				bulkBar && <div className="mb-2">{bulkBar}</div>,
+				visibleThreads.length,
 			)}
 			{resourceSection(t("sections.triggers"), triggers.map(renderTrigger))}
 		</>

@@ -518,6 +518,9 @@ class ProjectThreadRow(SQLModel):
     source: ThreadSource
     completed_at: datetime | None = None
     folder_id: UUID | None = None
+    # The trigger that fired this conversation; clients bundle its firings.
+    trigger_id: UUID | None = None
+    trigger_name: str | None = None
     # Owner-only edits; completion and deletion also open to workspace admins.
     can_manage: bool = False
     can_complete: bool = False

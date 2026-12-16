@@ -5,6 +5,11 @@ import type {
 	ProjectTrigger,
 } from "@/types/projects";
 import { compareLabels } from "@/lib/sort-labels";
+import {
+	groupByTrigger,
+	type TriggerGroup,
+	type TriggerGroupEntry,
+} from "@/lib/trigger-groups";
 
 export const PROJECT_ROOT = "__project_root__";
 
@@ -32,6 +37,17 @@ export function compareThreads(left: ProjectThread, right: ProjectThread) {
 		return a - b;
 	}
 	return right.createdAt.localeCompare(left.createdAt);
+}
+
+export { TRIGGER_GROUP_PAGE_SIZE } from "@/lib/trigger-groups";
+
+export type ProjectTriggerGroup = TriggerGroup<ProjectThread>;
+
+export function groupTriggerThreads(
+	threads: ProjectThread[],
+	scope: string,
+): TriggerGroupEntry<ProjectThread>[] {
+	return groupByTrigger(threads, scope, (thread) => thread.triggerName);
 }
 
 export interface NormalizedProjectTree {

@@ -148,6 +148,22 @@ export function useRowSelection({
 		});
 	}, []);
 
+	const setMany = useCallback(
+		(ids: Iterable<string>, selected: boolean) => {
+			anchorId.current = null;
+			setSelectedIds((current) => {
+				const next = new Set(current);
+				for (const id of ids) {
+					if (!eligibleSet.has(id)) continue;
+					if (selected) next.add(id);
+					else next.delete(id);
+				}
+				return next;
+			});
+		},
+		[eligibleSet],
+	);
+
 	return {
 		selectedIds,
 		selectedCount: selectedIds.size,
@@ -158,6 +174,7 @@ export function useRowSelection({
 		toggleAll,
 		clear,
 		remove,
+		setMany,
 		isSelected: (id: string) => selectedIds.has(id),
 	};
 }
