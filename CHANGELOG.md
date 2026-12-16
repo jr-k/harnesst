@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.61](https://github.com/jr-k/harnesst/compare/v2026.12.60...v2026.12.61) (2026-12-16)
+
+
+### Features
+
+* **threads:** bundle trigger firings under one paginated group ([#551](https://github.com/jr-k/harnesst/issues/551)) ([ec37ea4](https://github.com/jr-k/harnesst/commit/ec37ea4e81fe5bee2c9334ee7523b96338a8bef6))
+
 ## [2026.12.60](https://github.com/jr-k/harnesst/compare/v2026.12.59...v2026.12.60) (2026-12-15)
 
 
