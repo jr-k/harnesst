@@ -366,6 +366,8 @@ const AGENT_DISCOVERY_TO_THREAD_MODE: Record<
 interface ChatPromptInputProps {
 	agentId: string;
 	draftKey: string;
+	/** Keep the draft text across page reloads. */
+	persistDraft?: boolean;
 	onSubmit: (message: PromptInputMessage) => void | Promise<void>;
 	status: "submitted" | "streaming" | "ready" | "error";
 	queueMode?: boolean;
@@ -439,6 +441,7 @@ const safeHttpUrl = (value: unknown): string | null => {
 const ChatPromptInput = ({
 	agentId,
 	draftKey,
+	persistDraft = false,
 	onSubmit,
 	status,
 	queueMode = false,
@@ -487,7 +490,11 @@ const ChatPromptInput = ({
 	const t = useTranslations("chat.composer");
 	const tModes = useTranslations("chat.toolModes");
 	const locale = useLocale();
-	usePromptInputDraft(draftKey);
+	const userId = useUserStore((state) => state.user?.id ?? null);
+	usePromptInputDraft(
+		draftKey,
+		persistDraft && userId ? `harnesst:prompt-draft:${userId}:${draftKey}` : null,
+	);
 	const { startAuthorization } = useMcpOAuth();
 	const [connectDialogOpen, setConnectDialogOpen] = useState(false);
 	const [mobileOptionsOpen, setMobileOptionsOpen] = useState(false);

@@ -108,13 +108,41 @@ export const usePromptInputController = () => {
 	return ctx;
 };
 
-/** Select the text draft owned by one conversation before the browser paints. */
-export const usePromptInputDraft = (key: string) => {
+/**
+ * Select the text draft owned by one conversation before the browser paints.
+ * With a `storageKey`, the draft is also kept in localStorage so it survives
+ * a page reload.
+ */
+export const usePromptInputDraft = (
+	key: string,
+	storageKey: string | null = null,
+) => {
 	const controller = usePromptInputController();
-	const activateDraft = controller.textInput.activateDraft;
+	const { activateDraft, setDraft, draftValue, value } = controller.textInput;
 	useLayoutEffect(() => {
 		activateDraft(key);
 	}, [activateDraft, key]);
+	useLayoutEffect(() => {
+		if (!storageKey || draftValue(key)) return;
+		try {
+			const saved = window.localStorage.getItem(storageKey);
+			if (saved) setDraft(key, saved);
+		} catch {
+			// Storage unavailable: the draft only lives in memory.
+		}
+	}, [draftValue, key, setDraft, storageKey]);
+	useEffect(() => {
+		if (!storageKey) return;
+		// `value` can still belong to the previous key for one commit; the
+		// controller's ref is always current.
+		const draft = draftValue(key);
+		try {
+			if (draft) window.localStorage.setItem(storageKey, draft);
+			else window.localStorage.removeItem(storageKey);
+		} catch {
+			// Storage unavailable: the draft only lives in memory.
+		}
+	}, [draftValue, key, storageKey, value]);
 };
 
 // Optional variants (do NOT throw). Useful for dual-mode components.
