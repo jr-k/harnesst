@@ -1839,6 +1839,40 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
             raise NotFoundError("Sandbox not found")
         await self.repository.set_sandbox(agent_id, wanted)
 
+    async def sync_unconfigured_bindings(
+        self,
+        server_id: UUID,
+        *,
+        user_id: UUID,
+        user_role: WorkspaceRole | None = None,
+        user_team_id: UUID | None = None,
+    ) -> None:
+        """Fetch the tools of every binding to `server_id` left without a tool
+        map, on the agents this user can edit.
+
+        A personal server bound before its user connected gets no tool map,
+        and the runtime only exposes the tools that map lists. Called once the
+        user has connected, so the binding stops reading "not configured".
+        """
+        bindings = await self.mcp_server_repository.list_unconfigured_for_server(
+            server_id
+        )
+        for binding in bindings:
+            try:
+                await self.require_permission(
+                    binding.agent_id,
+                    at_least=EffectivePermission.editor,
+                    action="edit this agent's MCP servers",
+                    user_id=user_id,
+                    user_role=user_role,
+                    user_team_id=user_team_id,
+                )
+            except NotFoundError, PermissionDeniedError:
+                continue
+            await self.mcp_server_service.sync_tools(
+                binding.agent_id, server_id, str(user_id)
+            )
+
     async def collect_run_bindings(self, agent_id: UUID) -> list[AgentMCPServerDB]:
         """Every MCP binding a run of this agent touches: the agent's own plus
         each direct subagent's. One level only — matches `Agent.build`, which

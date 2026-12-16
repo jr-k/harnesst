@@ -1,8 +1,8 @@
 from uuid import UUID
 
-from sqlalchemy import delete, or_
+from sqlalchemy import delete, func, or_
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlmodel import select
+from sqlmodel import col, select
 
 from app.agents.core.repository import visible_agent_clause
 from app.agents.models import AgentDB, AgentMCPServerDB
@@ -53,6 +53,19 @@ class AgentMCPServerRepository(BaseRepository[AgentMCPServerDB]):
     async def list_for_server(self, server_id: UUID) -> list[AgentMCPServerDB]:
         stmt = select(AgentMCPServerDB).where(
             AgentMCPServerDB.mcp_server_id == server_id
+        )
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def list_unconfigured_for_server(
+        self, server_id: UUID
+    ) -> list[AgentMCPServerDB]:
+        """Bindings to the server whose tool map was never fetched. The ORM
+        writes `None` as a JSON null, so both nulls mean "never fetched"."""
+        tools = col(AgentMCPServerDB.tools)
+        stmt = select(AgentMCPServerDB).where(
+            AgentMCPServerDB.mcp_server_id == server_id,
+            or_(tools.is_(None), func.jsonb_typeof(tools) == "null"),
         )
         result = await self.db.execute(stmt)
         return list(result.scalars().all())

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, File, Header, Query, UploadFile
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agents.core.service import AgentService, get_agent_service
 from app.agents.mcp_servers.service import (
     AgentMCPServerService,
     get_agent_mcp_server_service,
@@ -54,6 +55,17 @@ def _secure_oauth_response(response: Response) -> None:
     response.headers["Cache-Control"] = "no-store"
     response.headers["Pragma"] = "no-cache"
     response.headers["Referrer-Policy"] = "no-referrer"
+
+
+async def _sync_unconfigured_bindings(
+    agent_service: AgentService, server_id: UUID, user: UserDB
+) -> None:
+    await agent_service.sync_unconfigured_bindings(
+        server_id,
+        user_id=user.id,
+        user_role=user.role,
+        user_team_id=user.team_id,
+    )
 
 
 async def get_mcp_server_dependency(
@@ -367,6 +379,7 @@ async def oauth_callback(
     error: str | None = Query(None, description="Error returned by the OAuth provider"),
     current_user: UserDB = Depends(get_current_user),
     service: MCPServerService = Depends(get_mcp_server_service),
+    agent_service: AgentService = Depends(get_agent_service),
 ) -> RedirectResponse:
     """Lands the provider's redirect in the authorization popup, so failures are
     turned into the result page instead of a JSON error body."""
@@ -380,6 +393,9 @@ async def oauth_callback(
         )
     except DomainError as exc:
         return _oauth_result_redirect({"error": exc.detail})
+    await _sync_unconfigured_bindings(
+        agent_service, UUID(result["server_id"]), current_user
+    )
     return _oauth_result_redirect({"server": result["server_name"]})
 
 
@@ -392,10 +408,14 @@ async def manual_oauth_callback(
     response: Response,
     current_user: UserDB = Depends(get_current_user),
     service: MCPServerService = Depends(get_mcp_server_service),
+    agent_service: AgentService = Depends(get_agent_service),
 ) -> OAuthManualCallbackResponse:
     _secure_oauth_response(response)
     result = await service.handle_manual_oauth_callback(
         payload.callback_url, current_user.id
+    )
+    await _sync_unconfigured_bindings(
+        agent_service, UUID(str(result["server_id"])), current_user
     )
     return OAuthManualCallbackResponse.model_validate(result)
 
@@ -452,12 +472,14 @@ async def set_my_mcp_credentials(
     mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
     current_user: UserDB = Depends(get_current_user),
     service: MCPServerService = Depends(get_mcp_server_service),
+    agent_service: AgentService = Depends(get_agent_service),
 ):
     """Save the caller's own API key or header values for a personal server.
 
     The credentials are checked with a real handshake before they are stored.
     """
     await service.set_my_credentials(mcp_server, current_user, payload)
+    await _sync_unconfigured_bindings(agent_service, mcp_server.id, current_user)
     return {"connected": True}
 
 

@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.agents.core.service import get_agent_service
 from app.agents.mcp_servers.service import get_agent_mcp_server_service
 from app.exceptions import DomainValidationError, NotFoundError
 from app.main import app
@@ -33,6 +34,14 @@ def binding_service():
     app.dependency_overrides[get_agent_mcp_server_service] = lambda: service
     yield service
     app.dependency_overrides.pop(get_agent_mcp_server_service, None)
+
+
+@pytest.fixture
+def agent_service():
+    service = AsyncMock()
+    app.dependency_overrides[get_agent_service] = lambda: service
+    yield service
+    app.dependency_overrides.pop(get_agent_service, None)
 
 
 def test_list_server_agents_is_open_to_members_who_see_the_server(
@@ -186,7 +195,7 @@ def test_disconnect_all_uses_current_user(client, mcp_server_service, current_us
 
 
 def test_manual_oauth_callback_completes_for_current_user(
-    client, mcp_server_service, current_user
+    client, mcp_server_service, agent_service, current_user
 ):
     server_id = uuid4()
     callback_url = (

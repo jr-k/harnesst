@@ -1562,6 +1562,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
         return {
             "status": "success",
             "message": "Authorization code received and published",
+            "server_id": str(server.id),
             "server_name": server.name,
         }
 
