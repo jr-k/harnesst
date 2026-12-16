@@ -1,5 +1,22 @@
 # Changelog
 
+## [2026.12.62](https://github.com/jr-k/harnesst/compare/v2026.12.61...v2026.12.62) (2026-12-16)
+
+
+### Features
+
+* **chat:** keep the new conversation draft across page reloads ([1992a62](https://github.com/jr-k/harnesst/commit/1992a620eda678a7f88ed6244862d25a45afd875))
+* **mcp:** reconnect in place from the disconnect summary ([8899c98](https://github.com/jr-k/harnesst/commit/8899c988b1638badda466a6eeb6ef6000c5cda97))
+* **sidebar:** start new conversations in the current project ([3e4e733](https://github.com/jr-k/harnesst/commit/3e4e733ad2f2e2a6e5d8271cdf1c1deebadc1623))
+* **ui:** show the group on agent, skill and MCP server pages ([6d6838b](https://github.com/jr-k/harnesst/commit/6d6838bf0b18630805afdbb982ea061f5a70414c))
+
+
+### Bug Fixes
+
+* **chat:** show a spinner on Check again and stop the resource warning from flickering ([74ca39a](https://github.com/jr-k/harnesst/commit/74ca39a4e63bb23fb96f1121cc4883dc7e116cf0))
+* **mcp:** fetch the tools of agent bindings once a user connects a personal server ([cd79a88](https://github.com/jr-k/harnesst/commit/cd79a880dcb138bc190b678d47a999d579679371))
+* **threads:** allow renaming a completed conversation ([f533275](https://github.com/jr-k/harnesst/commit/f533275ae4c099acb499377e285e3ae65d6ee280))
+
 ## [2026.12.61](https://github.com/jr-k/harnesst/compare/v2026.12.60...v2026.12.61) (2026-12-16)
 
 
