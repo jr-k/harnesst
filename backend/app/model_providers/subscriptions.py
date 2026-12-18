@@ -163,6 +163,7 @@ async def refresh_subscription(subscription_id: UUID) -> SubscriptionTokens:
             # Another process refreshed while this one waited for the lock.
             return current
         try:
+            fresh: ClaudeTokens | ChatGPTTokens
             if row.provider == SubscriptionProviderType.claude.value:
                 fresh = await claude.refresh_tokens(current.refresh_token)
             else:
