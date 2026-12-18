@@ -1,5 +1,23 @@
 # Changelog
 
+## [2026.12.67](https://github.com/jr-k/harnesst/compare/v2026.12.66...v2026.12.67) (2026-12-18)
+
+
+### Features
+
+* **triggers:** choose the credential that pays for triggers and messaging channels ([023b248](https://github.com/jr-k/harnesst/commit/023b2489baa573f150333313c32b9d8d5082d330))
+* **users:** per-user model access over the workspace setting ([023b248](https://github.com/jr-k/harnesst/commit/023b2489baa573f150333313c32b9d8d5082d330))
+
+
+### Bug Fixes
+
+* **model-providers:** drop undecryptable Anthropic code execution results on replay ([023b248](https://github.com/jr-k/harnesst/commit/023b2489baa573f150333313c32b9d8d5082d330))
+
+
+### Code Refactoring
+
+* **mcp-servers:** rework the personal and connected OAuth account panels ([023b248](https://github.com/jr-k/harnesst/commit/023b2489baa573f150333313c32b9d8d5082d330))
+
 ## [2026.12.66](https://github.com/jr-k/harnesst/compare/v2026.12.65...v2026.12.66) (2026-12-18)
 
 
