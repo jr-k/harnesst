@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import time
+from urllib.parse import urlsplit
 
 from deepagents.backends.protocol import (
     ExecuteResponse,
@@ -41,6 +42,42 @@ class OpenSandbox(BaseSandbox):
     def kill(self) -> None:
         """Terminate the sandbox (create-path cleanup)."""
         self._sandbox.kill()
+
+    def start_background(self, command: str) -> str:
+        """Start `command` without waiting for it, and return its execution
+        id. execd keeps it running; a process a command forks into the
+        background dies with it."""
+        execution = self._sandbox.commands.run(
+            command, opts=RunCommandOpts(background=True)
+        )
+        return str(execution.id)
+
+    def background_running(self, execution_id: str) -> bool:
+        try:
+            status = self._sandbox.commands.get_command_status(execution_id)
+        except Exception:  # noqa: BLE001 — execd forgot it: it is not running
+            return False
+        return bool(status.running)
+
+    def endpoint(self, port: int) -> tuple[str, dict[str, str]]:
+        """Where the server can reach `port` in the sandbox (through
+        OpenSandbox's proxy when it is configured so), and the headers it
+        needs."""
+        endpoint = self._sandbox.get_endpoint(port)
+        url = endpoint.endpoint
+        if "://" not in url:
+            url = f"http://{url}"
+        return url.rstrip("/"), dict(endpoint.headers)
+
+    def upstream_host(self, port: int) -> str:
+        """The `Host` a server on `port` receives: the sandbox's direct
+        address, which OpenSandbox's proxy puts in place of the caller's."""
+        # The SDK's public call only asks for the configured kind of endpoint.
+        direct = self._sandbox._sandbox_service.get_sandbox_endpoint(
+            self._sandbox.id, port, False
+        )
+        url = direct.endpoint
+        return urlsplit(url if "://" in url else f"http://{url}").netloc
 
     def execute(
         self,

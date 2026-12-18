@@ -127,6 +127,8 @@ interface ProjectsState {
 	orderProjects: (projectIds: string[]) => Promise<void>;
 	/** Shown at once, rolled back on failure. */
 	setProjectFavorite: (projectId: string, favorite: boolean) => Promise<void>;
+	/** The caller's own home page, shown at once, rolled back on failure. */
+	setProjectHome: (projectId: string, fileId: string | null) => Promise<void>;
 	/** Uploads `file`, or removes the image when null. */
 	setProjectImage: (projectId: string, file: File | null) => Promise<void>;
 }
@@ -867,6 +869,29 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 			await projectsApi.setProjectFavorite(projectId, favorite);
 		} catch (error) {
 			if (isCurrentWorkspaceGeneration(generation)) apply(!favorite);
+			throw error;
+		}
+	},
+	setProjectHome: async (projectId, fileId) => {
+		const generation = getWorkspaceGeneration();
+		const previous = get().detailsById[projectId]?.homeContextFileId ?? null;
+		const apply = (homeContextFileId: string | null) => {
+			set((state) => {
+				const detail = state.detailsById[projectId];
+				if (!detail) return state;
+				return {
+					detailsById: {
+						...state.detailsById,
+						[projectId]: { ...detail, homeContextFileId },
+					},
+				};
+			});
+		};
+		apply(fileId);
+		try {
+			await projectsApi.setProjectHome(projectId, fileId);
+		} catch (error) {
+			if (isCurrentWorkspaceGeneration(generation)) apply(previous);
 			throw error;
 		}
 	},

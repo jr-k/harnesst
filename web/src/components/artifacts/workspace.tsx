@@ -20,6 +20,7 @@ import {
   Globe,
   Loader2,
   X,
+  CodeXml,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -27,8 +28,13 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
 import { relativeTime } from "@/app/(protected)/skills/lib/relative-time";
-import { ChatHeaderActions, HeaderTip } from "@/components/layout/chat-header";
+import {
+  ChatHeaderActions,
+  HeaderTip,
+  headerIconButtonClass,
+} from "@/components/layout/chat-header";
 import { humanizeToolName } from "@/components/ai-elements/chain-of-thought";
+import { usePromptInputController } from "@/components/ai-elements/prompt-input";
 import { McpAppWidget } from "@/app/(protected)/agents/[id]/chat/components/mcp-app-widget";
 import { ContextFileViewer } from "@/app/(protected)/projects/[id]/context-file-viewer";
 import {
@@ -55,6 +61,11 @@ import { getTranslator } from "@/i18n/translator";
 import type { Artifact } from "@/lib/api/resources/artifacts";
 import { useConversationBrowser } from "@/hooks/use-conversation-browser";
 import { BrowserPanel } from "./browser-panel";
+import {
+  CodePanel,
+  type CodePanelView,
+  parseCodePanelTab,
+} from "@/components/codebases/code-panel";
 
 // MCP apps are thread outputs too: inline by default, and while one is open in
 // the panel (the MCP Apps `fullscreen` display mode) its inline spot is a card.
@@ -63,6 +74,51 @@ import { BrowserPanel } from "./browser-panel";
 type ProjectPanelState =
   | { view: "file"; projectId: string; fileId: string; fromList: boolean }
   | { view: ProjectPanelView; projectId: string };
+
+/** The project or code panel open in a conversation, kept for the browser
+ *  tab's session so a reload reopens it. */
+type SavedPanel = {
+  open: "code" | "project" | null;
+  code: CodePanelView | null;
+  project: ProjectPanelState | null;
+};
+
+const panelStorageKey = (threadId: string) =>
+  `harnesst:conversation-panel:${threadId}`;
+
+const textOrNull = (value: unknown) =>
+  typeof value === "string" ? value : null;
+
+function parseSavedPanel(raw: string | null): SavedPanel | null {
+  let value: Record<string, unknown> | null;
+  try {
+    value = JSON.parse(raw ?? "null") as Record<string, unknown> | null;
+  } catch {
+    return null;
+  }
+  if (!value || typeof value !== "object") return null;
+  const code = value.code as Record<string, unknown> | null | undefined;
+  const project = value.project as Record<string, unknown> | null | undefined;
+  const projectId = textOrNull(project?.projectId);
+  const fileId = textOrNull(project?.fileId);
+  return {
+    open: value.open === "code" || value.open === "project" ? value.open : null,
+    code: code
+      ? {
+          tab: parseCodePanelTab(code.tab),
+          file: textOrNull(code.file),
+          agentFile: textOrNull(code.agentFile),
+        }
+      : null,
+    project: !projectId
+      ? null
+      : project?.view === "file" && fileId
+        ? { view: "file", projectId, fileId, fromList: project.fromList === true }
+        : project?.view === "context" || project?.view === "instructions"
+          ? { view: project.view, projectId }
+          : null,
+  };
+}
 
 const ArtifactContext = createContext<{
   threadId?: string;
@@ -668,6 +724,7 @@ export function ArtifactWorkspace({
   editable = false,
   refreshKey,
   order = [],
+  codebase,
   children,
 }: {
   threadId: string;
@@ -677,6 +734,8 @@ export function ArtifactWorkspace({
   refreshKey: string;
   /** Tool-call ids in transcript order: files and apps are listed by it. */
   order?: string[];
+  /** A codebase conversation: its explorer is one of the panel's views. */
+  codebase?: { id: string; name?: string };
   children: ReactNode;
 }) {
   const t = useTranslations("artifacts.workspace");
@@ -690,6 +749,7 @@ export function ArtifactWorkspace({
   // Set when the user chose what the panel shows: auto-open never replaces it.
   const userPicked = useRef(false);
   const [listOpen, setListOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
   const browser = useConversationBrowser(threadId);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [projectPanel, setProjectPanel] = useState<ProjectPanelState>();
@@ -707,6 +767,7 @@ export function ArtifactWorkspace({
   const open = useCallback((item: Artifact) => {
     userPicked.current = true;
     setListOpen(false);
+    setCodeOpen(false);
     setOpenAppId(undefined);
     setBrowserOpen(false);
     setProjectPanel(undefined);
@@ -715,6 +776,7 @@ export function ArtifactWorkspace({
   const openApp = useCallback((toolCallId: string) => {
     userPicked.current = true;
     setListOpen(false);
+    setCodeOpen(false);
     setSelected(undefined);
     setBrowserOpen(false);
     setProjectPanel(undefined);
@@ -723,6 +785,7 @@ export function ArtifactWorkspace({
   const openBrowser = useCallback(() => {
     browserDismissed.current = false;
     setListOpen(false);
+    setCodeOpen(false);
     setSelected(undefined);
     setOpenAppId(undefined);
     setProjectPanel(undefined);
@@ -731,6 +794,7 @@ export function ArtifactWorkspace({
   const showProjectPanel = useCallback((next: ProjectPanelState) => {
     userPicked.current = true;
     setListOpen(false);
+    setCodeOpen(false);
     setSelected(undefined);
     setOpenAppId(undefined);
     setBrowserOpen(false);
@@ -775,6 +839,7 @@ export function ArtifactWorkspace({
     userPicked.current = false;
     if (browserOpen) browserDismissed.current = true;
     setListOpen(false);
+    setCodeOpen(false);
     setSelected(undefined);
     setOpenAppId(undefined);
     setBrowserOpen(false);
@@ -783,13 +848,83 @@ export function ArtifactWorkspace({
   // From the list: keeps `listOpen`, so the header offers a way back.
   const pick = (entry: Entry) => {
     userPicked.current = true;
+    setCodeOpen(false);
     setBrowserOpen(false);
     setProjectPanel(undefined);
     setSelected(entry.kind === "file" ? entry.item : undefined);
     setOpenAppId(entry.kind === "app" ? entry.key : undefined);
   };
+  const setComposerInput = usePromptInputController().textInput.setInput;
+  const askAgent = (text: string) => {
+    setComposerInput(text);
+    // Below this width the panel covers the conversation and its composer.
+    if ((container.current?.offsetWidth ?? 0) < 680) close();
+    requestAnimationFrame(() => {
+      const input = document.querySelector<HTMLTextAreaElement>(
+        'textarea[name="message"]',
+      );
+      input?.focus();
+      input?.setSelectionRange(input.value.length, input.value.length);
+    });
+  };
   const showingBrowser = browserOpen && browser !== null;
+  const showingCode = codeOpen && codebase !== undefined;
+  // A codebase conversation opens on its explorer, once, where it fits beside
+  // the chat: below that the panel would cover the conversation.
+  const codebaseId = codebase?.id;
+  const codeAutoOpened = useRef(false);
+  const [codeView, setCodeView] = useState<CodePanelView>();
+  const panelRestored = useRef(false);
+  // Before the auto-open below: a restored panel takes its place.
+  useEffect(() => {
+    const saved = parseSavedPanel(
+      window.sessionStorage.getItem(panelStorageKey(threadId)),
+    );
+    if (saved?.open) {
+      userPicked.current = true;
+      codeAutoOpened.current = true;
+    }
+    queueMicrotask(() => {
+      if (saved?.code) setCodeView(saved.code);
+      if (saved?.open === "code") setCodeOpen(true);
+      if (saved?.open === "project" && saved.project) {
+        setProjectPanel(saved.project);
+      }
+      panelRestored.current = true;
+    });
+  }, [threadId]);
+  useEffect(() => {
+    if (!panelRestored.current) return;
+    const saved: SavedPanel = {
+      open: codeOpen ? "code" : projectPanel ? "project" : null,
+      code: codeView ?? null,
+      project: projectPanel ?? null,
+    };
+    window.sessionStorage.setItem(
+      panelStorageKey(threadId),
+      JSON.stringify(saved),
+    );
+  }, [codeOpen, codeView, projectPanel, threadId]);
+  useEffect(() => {
+    if (!codebaseId || codeAutoOpened.current) return;
+    codeAutoOpened.current = true;
+    if (userPicked.current || (container.current?.clientWidth ?? 0) < 680) return;
+    userPicked.current = true;
+    queueMicrotask(() => {
+      setCodeOpen(true);
+    });
+  }, [codebaseId]);
+  const openCode = () => {
+    userPicked.current = true;
+    setListOpen(false);
+    setSelected(undefined);
+    setOpenAppId(undefined);
+    setBrowserOpen(false);
+    setProjectPanel(undefined);
+    setCodeOpen(true);
+  };
   const panelBusy =
+    showingCode ||
     selected !== undefined ||
     openAppId !== undefined ||
     listOpen ||
@@ -808,6 +943,7 @@ export function ArtifactWorkspace({
     if (asking || (browser.busy && !browserDismissed.current && !panelBusy)) {
       if (asking) {
         setListOpen(false);
+        setCodeOpen(false);
         setSelected(undefined);
         setOpenAppId(undefined);
         setProjectPanel(undefined);
@@ -845,6 +981,7 @@ export function ArtifactWorkspace({
         });
         setError(undefined);
         if (fresh.length && !userPicked.current) {
+          setCodeOpen(false);
           setOpenAppId(undefined);
           setProjectPanel(undefined);
           setSelected(fresh[fresh.length - 1]);
@@ -926,6 +1063,24 @@ export function ArtifactWorkspace({
         className="@container/ws relative flex h-full min-w-0"
       >
         <div className="relative flex min-w-0 flex-1 flex-col">
+          {codebase && (
+            <ChatHeaderActions>
+              <HeaderTip label={t("code")} hint={t("codeHint")}>
+                <button
+                  type="button"
+                  aria-label={t("code")}
+                  aria-pressed={showingCode}
+                  onClick={() => {
+                    if (showingCode) close();
+                    else openCode();
+                  }}
+                  className={headerIconButtonClass(showingCode)}
+                >
+                  <CodeXml className="size-3.5" />
+                </button>
+              </HeaderTip>
+            </ChatHeaderActions>
+          )}
           {browser && (
             <ChatHeaderActions>
               <HeaderTip
@@ -944,7 +1099,7 @@ export function ArtifactWorkspace({
                     if (showingBrowser) close();
                     else openBrowser();
                   }}
-                  className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
+                  className={headerIconButtonClass(showingCode)}
                 >
                   {browser.busy ? (
                     <Loader2 className="size-3.5 animate-spin" />
@@ -987,9 +1142,10 @@ export function ArtifactWorkspace({
                       setOpenAppId(undefined);
                       setBrowserOpen(false);
                       setProjectPanel(undefined);
+                      setCodeOpen(false);
                       setListOpen(!showing);
                     }}
-                    className="relative flex size-[30px] cursor-pointer items-center justify-center rounded-full border border-transparent bg-hover text-foreground hover:bg-hover aria-pressed:ring-1 aria-pressed:ring-brand/40 dark:border-white/10 dark:bg-white/[0.06] dark:text-foreground dark:hover:bg-panel-terminal/15"
+                    className={headerIconButtonClass(showingCode)}
                   >
                     <FileText className="size-3.5" />
                     <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 font-mono text-[9.5px] font-semibold leading-none text-background ring-2 ring-background">
@@ -1002,7 +1158,12 @@ export function ArtifactWorkspace({
           )}
           <div className="min-h-0 flex-1">{children}</div>
         </div>
-        {(selected || app || listOpen || showingBrowser || projectPanel) && (
+        {(showingCode ||
+          selected ||
+          app ||
+          listOpen ||
+          showingBrowser ||
+          projectPanel) && (
           <aside
             aria-label={t("viewer")}
             style={
@@ -1015,7 +1176,19 @@ export function ArtifactWorkspace({
               width={width}
               onResize={setWidth}
             />
-            {projectPanel?.view === "file" ? (
+            {showingCode ? (
+              <CodePanel
+                codebaseId={codebase.id}
+                codebaseName={codebase.name}
+                threadId={threadId}
+                running={running}
+                editable={editable}
+                initialView={codeView}
+                onViewChange={setCodeView}
+                onAskAgent={editable ? askAgent : undefined}
+                onClose={close}
+              />
+            ) : projectPanel?.view === "file" ? (
               <ContextFileViewer
                 projectId={projectPanel.projectId}
                 fileId={projectPanel.fileId}

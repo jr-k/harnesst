@@ -139,12 +139,14 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         thread_ids: list[UUID] | None = None,
         project_id: UUID | None = None,
         folder_id: UUID | None = None,
+        codebase_id: UUID | None = None,
         placement: Literal["all", "assigned", "unassigned"] = "all",
         include_api: bool = False,
         read_status: Literal["all", "read", "unread"] = "all",
         completion: Literal["all", "completed", "uncompleted"] = "all",
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
+        has_codebase: bool | None = None,
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: Literal["created", "activity"] = "created",
@@ -196,6 +198,8 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.project_id == project_id)
         if folder_id is not None:
             stmt = stmt.where(ThreadDB.folder_id == folder_id)
+        if codebase_id is not None:
+            stmt = stmt.where(ThreadDB.codebase_id == codebase_id)
         if placement == "assigned":
             stmt = stmt.where(ThreadDB.project_id.is_not(None))
         elif placement == "unassigned":
@@ -212,6 +216,10 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.source == source)
         if exclude_source is not None:
             stmt = stmt.where(ThreadDB.source != exclude_source)
+        if has_codebase is True:
+            stmt = stmt.where(ThreadDB.codebase_id.is_not(None))
+        elif has_codebase is False:
+            stmt = stmt.where(ThreadDB.codebase_id.is_(None))
         if created_from is not None:
             stmt = stmt.where(ThreadDB.created_at >= created_from)
         if created_before is not None:
@@ -317,6 +325,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         disabled_sandbox_ids: list[str],
         disabled_subagent_ids: list[str],
         tool_mode: ThreadToolMode | None,
+        disabled_mcp_account_ids: list[str],
     ) -> None:
         stmt = (
             update(ThreadDB)
@@ -327,6 +336,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
                 disabled_sandbox_ids=disabled_sandbox_ids,
                 disabled_subagent_ids=disabled_subagent_ids,
                 tool_mode=tool_mode,
+                disabled_mcp_account_ids=disabled_mcp_account_ids,
             )
         )
         if self.workspace_id is not None:

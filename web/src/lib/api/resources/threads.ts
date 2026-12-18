@@ -44,11 +44,13 @@ export type ThreadPageParams = PageParams & {
 	q?: string;
 	projectId?: string;
 	folderId?: string;
+	codebaseId?: string;
 	placement?: "all" | "assigned" | "unassigned";
 	readStatus?: "all" | "read" | "unread";
 	completion?: "all" | "completed" | "uncompleted";
 	source?: ThreadSource;
 	excludeSource?: ThreadSource;
+	hasCodebase?: boolean;
 	createdFrom?: string;
 	createdBefore?: string;
 	order?: "created" | "activity";
@@ -205,10 +207,12 @@ export async function startThread(
 				credential_source: payload.credentialSource,
 				project_id: payload.projectId,
 				folder_id: payload.folderId,
+				codebase_id: payload.codebaseId,
 				tool_mode: payload.toolMode,
 				memories_enabled: payload.memoriesEnabled,
 				code_mode_enabled: payload.codeModeEnabled,
 				disabled_mcp_server_ids: payload.disabledMcpServerIds,
+				disabled_mcp_account_ids: payload.disabledMcpAccountIds,
 				disabled_skill_ids: payload.disabledSkillIds,
 				disabled_sandbox_ids: payload.disabledSandboxIds,
 				disabled_subagent_ids: payload.disabledSubagentIds,

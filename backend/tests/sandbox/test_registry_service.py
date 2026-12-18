@@ -22,7 +22,7 @@ def make_row(**overrides) -> SandboxDB:
         "config": {
             "default_packages": ["pandas"],
             "timeout": 900,
-            "default_image": "python:3.12-slim",
+            "default_image": "ghcr.io/jr-k/harnesst-sandbox:latest",
             "volume_mounts": [],
             "use_server_proxy": True,
         },
@@ -67,5 +67,5 @@ async def test_patch_without_config_keeps_stored_config(service):
 
     await service.update(row.id, SandboxPatch(name="Renamed"))
 
-    assert row.config["default_image"] == "python:3.12-slim"
+    assert row.config["default_image"] == "ghcr.io/jr-k/harnesst-sandbox:latest"
     assert row.config["default_packages"] == ["pandas"]

@@ -25,7 +25,9 @@ the two ends of the split plus catalog-managed compatibility policies.
 
 from __future__ import annotations
 
+import base64
 import contextlib
+import json
 import logging
 import secrets
 from collections.abc import AsyncGenerator, Sequence
@@ -970,6 +972,17 @@ class WebOAuthClientProvider(OAuthClientProvider):
                 quirks=self._quirks,
             )
         )
+        if (
+            isinstance(self.context.storage, RedisTokenStorage)
+            and self.context.storage.account_id
+            and self._supports_account_selection(auth_params)
+        ):
+            # Without it, an identity provider silently signs the browser's
+            # current session back in and the new account duplicates the first.
+            prompts = auth_params.get("prompt", "").split()
+            auth_params["prompt"] = " ".join(
+                dict.fromkeys(["select_account", *prompts])
+            )
         if self.context.should_include_resource_param(self.context.protocol_version):
             auth_params["resource"] = self.context.get_resource_url()
         if self.context.client_metadata.scope:
@@ -981,6 +994,17 @@ class WebOAuthClientProvider(OAuthClientProvider):
             redirect_mode=self.redirect_strategy.mode,
             sign_in_url=self.redirect_strategy.sign_in_url,
         )
+
+    def _supports_account_selection(self, auth_params: dict[str, str]) -> bool:
+        """Whether the authorization server understands OpenID Connect's
+        ``prompt=select_account``: a provider policy already sets ``prompt``
+        (Google), or its metadata advertises the value."""
+        if "prompt" in auth_params:
+            return True
+        metadata = self.context.oauth_metadata
+        extra = (metadata.model_extra or {}) if metadata is not None else {}
+        supported = extra.get("prompt_values_supported")
+        return isinstance(supported, list) and "select_account" in supported
 
     async def manual_exchange(
         self,
@@ -1034,6 +1058,7 @@ class WebOAuthClientProvider(OAuthClientProvider):
             ) as client:
                 response = await client.send(token_request)
                 await self._handle_token_response(response)
+            await self._remember_identity(response)
         finally:
             if lock is not None:
                 with contextlib.suppress(LockError):
@@ -1041,3 +1066,42 @@ class WebOAuthClientProvider(OAuthClientProvider):
 
         if consume_state:
             await self.context.storage.delete_verifier(state)
+
+    async def _remember_identity(self, response: httpx2.Response) -> None:
+        """Store who signed in, so a user with several accounts on one server
+        can tell them apart. Best effort: most providers send no ID token."""
+        if not isinstance(self.context.storage, RedisTokenStorage):
+            return
+        identity = identity_from_token_response(response)
+        if identity:
+            await self.context.storage.set_identity(identity)
+
+
+def identity_from_token_response(response: httpx2.Response) -> str | None:
+    """The ``email`` (or a display claim) of an OpenID Connect ``id_token``.
+
+    The token arrived straight from the token endpoint over TLS, which OpenID
+    Connect Core §3.1.3.7 accepts in place of signature validation. It only
+    labels an account and never grants access.
+    """
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    id_token = body.get("id_token") if isinstance(body, dict) else None
+    if not isinstance(id_token, str) or id_token.count(".") != 2:
+        return None
+    payload = id_token.split(".")[1]
+    try:
+        claims = json.loads(
+            base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))
+        )
+    except ValueError:
+        return None
+    if not isinstance(claims, dict):
+        return None
+    for claim in ("email", "preferred_username", "name"):
+        value = claims.get(claim)
+        if isinstance(value, str) and value.strip():
+            return value.strip()[:255]
+    return None

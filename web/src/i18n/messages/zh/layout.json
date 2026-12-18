@@ -232,6 +232,10 @@
 					"label": "对话",
 					"description": "仅显示对话"
 				},
+				"codebases": {
+					"label": "代码",
+					"description": "仅显示代码对话"
+				},
 				"triggers": {
 					"label": "触发器运行",
 					"description": "仅显示触发器运行"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "刚刚",
+		"needsYou": "需要你处理",
 		"today": "今天",
 		"yesterday": "昨天",
 		"lastWeek": "最近 7 天",
@@ -288,7 +293,12 @@
 		"threads": "对话",
 		"projects": "项目",
 		"unreadCount": "{count} 条未读",
-		"recentThreads": "最近的对话",
+		"readTabs": {
+			"label": "阅读状态",
+			"all": "全部",
+			"unread": "未读",
+			"empty": "没有未读对话"
+		},
 		"viewAll": "查看所有对话",
 		"archivedAgent": "已归档的智能体",
 		"lastRunFailed": "上次运行失败",

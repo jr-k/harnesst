@@ -412,7 +412,7 @@ export default function SkillTable({
 							{skill.missingUpstream && (
 								<span
 									title={t("goneUpstreamTitle")}
-									className="shrink-0 rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10"
+									className="shrink-0 whitespace-nowrap rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10"
 								>
 									{t("goneUpstream")}
 								</span>
@@ -437,7 +437,7 @@ export default function SkillTable({
 		{
 			key: "visibility",
 			header: t("columns.visibility"),
-			width: "120px",
+			width: "164px",
 			sortValue: (skill) => skill.visibility,
 			cell: (skill) => (
 				<VisibilityBadge
@@ -658,7 +658,7 @@ export default function SkillTable({
 							</div>
 							<div className="ml-auto flex max-w-full shrink-0 flex-wrap justify-end gap-1">
 								{skill.missingUpstream && (
-									<span className="rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10">
+									<span className="whitespace-nowrap rounded-[4px] bg-neutral-bg px-1.5 py-px text-[9px] font-semibold text-subtle dark:bg-white/10">
 										{t("goneUpstream")}
 									</span>
 								)}

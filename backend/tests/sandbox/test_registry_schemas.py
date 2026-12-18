@@ -16,9 +16,10 @@ def test_opensandbox_defaults_materialize_and_secret_is_optional():
     assert extras == {
         "default_packages": [],
         "timeout": 1800,
-        "default_image": "python:3.12-slim",
+        "default_image": "ghcr.io/jr-k/harnesst-sandbox:latest",
         "volume_mounts": [],
         "use_server_proxy": True,
+        "docker_access": False,
     }
 
 

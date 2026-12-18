@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Billede",
 		"hint": "JPEG, PNG eller WebP, beskåret til 512×512",
-		"replace": "Erstat"
+		"replace": "Erstat",
+		"dropHere": "Slip billedet her"
 	},
 	"calendar": {
 		"previousMonth": "Forrige måned",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Samtale startet fra {source}"
 	},
 	"threadBadge": {
-		"new": "Ny",
-		"awaitingApproval": "Venter på din godkendelse"
+		"new": "Ulæst",
+		"awaitingApproval": "Venter på dit svar"
 	},
 	"toolState": {
 		"alwaysAllow": "Tillad altid",

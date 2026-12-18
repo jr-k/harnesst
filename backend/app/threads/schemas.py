@@ -17,6 +17,7 @@ class ThreadCreate(SQLModel):
     agent_id: UUID
     project_id: UUID | None = None
     folder_id: UUID | None = None
+    codebase_id: UUID | None = None
     model_id: str | None = None
     # Validated against the model's whitelist-declared levels at creation
     # (400 on an undeclared value). None = the model's default.
@@ -33,6 +34,7 @@ class ThreadCreate(SQLModel):
     disabled_sandbox_ids: list[UUID] = Field(default_factory=list)
     disabled_subagent_ids: list[UUID] = Field(default_factory=list)
     disabled_mcp_tools: dict[UUID, list[str]] = Field(default_factory=dict)
+    disabled_mcp_account_ids: list[UUID] = Field(default_factory=list, max_length=200)
 
 
 class ThreadStartCreate(BaseModel):
@@ -136,6 +138,8 @@ class ThreadResourcesPatch(SQLModel):
     disabled_sandbox_ids: list[UUID] = Field(default_factory=list)
     disabled_subagent_ids: list[UUID] = Field(default_factory=list)
     disabled_mcp_tools: dict[UUID, list[str]] = Field(default_factory=dict)
+    # None keeps the stored choice.
+    disabled_mcp_account_ids: list[UUID] | None = Field(default=None, max_length=200)
 
 
 class ThreadResponse(ThreadBase):
@@ -143,6 +147,7 @@ class ThreadResponse(ThreadBase):
     trigger_id: UUID | None = None
     project_id: UUID | None = None
     folder_id: UUID | None = None
+    codebase_id: UUID | None = None
     completed_at: datetime | None = None
     # Outcome of the most recent run; None = no finished run. "busy" is
     # deliberately not a value here — in-flight state comes from the
@@ -168,6 +173,7 @@ class ThreadResponse(ThreadBase):
     disabled_skill_ids: list[UUID] = Field(default_factory=list)
     disabled_sandbox_ids: list[UUID] = Field(default_factory=list)
     disabled_subagent_ids: list[UUID] = Field(default_factory=list)
+    disabled_mcp_account_ids: list[UUID] = Field(default_factory=list)
     # A rewind can still be undone.
     can_undo_rewind: bool = False
 

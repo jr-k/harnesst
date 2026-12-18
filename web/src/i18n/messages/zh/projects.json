@@ -17,8 +17,7 @@
 		"imageOmitted": "[图片已省略]",
 		"preview": "预览",
 		"edit": "编辑",
-		"source": "源码",
-		"emptyEditable": "{label} 双击即可编辑。"
+		"source": "源码"
 	},
 	"folderDialog": {
 		"saveFailed": "无法保存文件夹。",

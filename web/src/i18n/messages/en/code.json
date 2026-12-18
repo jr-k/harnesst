@@ -1,0 +1,456 @@
+{
+	"page": {
+		"slug": "code",
+		"title": "Code",
+		"intro": "Git repositories your agents can read, change and test. Each conversation works on its own branch in a sandbox.",
+		"introDesktop": "Folders on this computer and Git repositories your agents can read, change and test. Every change is checkpointed and can be undone.",
+		"searchPlaceholder": "Search codebases",
+		"add": "Add codebase",
+		"loadError": "Could not load the codebases.",
+		"noMatch": "No codebase matches these filters.",
+		"conversations": "{count, plural, =0 {No conversation} one {# conversation} other {# conversations}}",
+		"empty": {
+			"title": "No codebase yet",
+			"description": "Add a Git repository, then start a conversation on it: the agent explores the code, edits files, runs the tests and shows you the diff.",
+			"descriptionDesktop": "Open a folder from this computer or add a Git repository, then start a conversation on it: the agent explores the code, edits files, runs the tests and shows you the diff."
+		},
+		"delete": {
+			"title": "Delete {name}?",
+			"description": "Its conversations stay, without access to the code. Branches in sandboxes are not pushed anywhere.",
+			"descriptionLocal": "The folder on your computer is not touched. Its conversations stay, without access to the code.",
+			"confirm": "Delete codebase",
+			"error": "Could not delete the codebase."
+		}
+	},
+	"dialog": {
+		"createTitle": "Add a codebase",
+		"editTitle": "Codebase settings",
+		"description": "The agent clones the repository into a sandbox for each conversation and works on its own branch. Nothing is pushed unless you ask.",
+		"descriptionDesktop": "The agent works directly in the folder. Every change is checkpointed so you can roll it back.",
+		"sources": {
+			"local": "Folder on this computer",
+			"git": "Git repository"
+		},
+		"folder": "Folder",
+		"folderPlaceholder": "No folder chosen",
+		"chooseFolder": "Choose",
+		"folderHint": "The agent reads and edits files in place and runs commands in this folder, with your approval.",
+		"gitUrl": "Repository URL",
+		"gitRef": "Branch",
+		"gitRefPlaceholder": "Default branch",
+		"gitToken": "Access token",
+		"gitTokenPlaceholder": "Private repositories only",
+		"gitTokenKept": "Saved token kept",
+		"removeToken": "Remove the saved token",
+		"sandbox": "Sandbox",
+		"agentSandbox": "The agent's sandbox",
+		"sandboxHint": "Where the repository is cloned. By default, the sandbox of the agent you talk to.",
+		"name": "Name",
+		"namePlaceholder": "my-app",
+		"chooseEmoji": "Choose an emoji",
+		"clearEmoji": "Remove the emoji",
+		"descriptionPlaceholder": "What this code does, in one sentence",
+		"instructions": "Instructions for the agent",
+		"instructionsPlaceholder": "Conventions, commands to run the tests, areas not to touch…",
+		"create": "Add codebase",
+		"saveError": "Could not save the codebase.",
+		"nameAndIcon": "Name and icon",
+		"icon": "Icon",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Color",
+			"image": "Image"
+		},
+		"customColor": "Custom color",
+		"image": "Codebase image",
+		"useSourceIcon": "Use the default icon",
+		"sections": {
+			"label": "Sections",
+			"source": {
+				"label": "Source"
+			},
+			"general": {
+				"label": "General",
+				"description": "The codebase’s name, icon, place in the list and who can see it."
+			},
+			"instructions": {
+				"label": "Instructions",
+				"description": "Added to the agent’s instructions in every conversation on this codebase."
+			}
+		}
+	},
+	"explorer": {
+		"filter": "Filter files",
+		"clearFilter": "Clear the filter",
+		"noMatch": "No file matches.",
+		"actions": {
+			"more": "Actions for {name}",
+			"rename": "Rename",
+			"renameLabel": "New name",
+			"copyPath": "Copy path",
+			"pathCopied": "Path copied",
+			"newFileHere": "New file here",
+			"newFolderHere": "New folder here",
+			"delete": "Delete",
+			"deleteFileTitle": "Delete {name}?",
+			"deleteFolderTitle": "Delete the folder {name}?",
+			"deleteFileDescription": "The file will be removed from the working copy.",
+			"deleteFolderDescription": "The folder and everything in it will be removed from the working copy."
+		},
+		"create": {
+			"label": "New file or folder",
+			"file": "New file",
+			"folder": "New folder",
+			"filePlaceholder": "path/to/file.ts",
+			"folderPlaceholder": "path/to/folder",
+			"hint": "Enter to create, Esc to cancel. folder/subfolder/file.txt creates the whole path.",
+			"invalid": "This path is not valid.",
+			"exists": "A file or folder already has this path.",
+			"fileOnPath": "{path} is a file, it cannot contain anything.",
+			"cancel": "Cancel"
+		},
+		"readFailed": "Could not read the file.",
+		"binary": "Binary file, not shown.",
+		"truncated": "The file is too large: only its beginning is shown.",
+		"saved": "File saved.",
+		"saveFailed": "Could not save the file.",
+		"saveHint": "Press <key>⌘</key> <key>S</key> to save",
+		"waitForAgent": "Wait for the agent to finish to save"
+	},
+	"panel": {
+		"title": "Code",
+		"files": "Files",
+		"changes": "Changes",
+		"close": "Close",
+		"checkpoints": "Checkpoints",
+		"restore": "Restore",
+		"restored": "Checkpoint restored.",
+		"restoreFailed": "Could not restore the checkpoint.",
+		"createFailed": "Could not create it.",
+		"createWhileRunning": "Wait for the agent to finish before you change files.",
+		"deleteFailed": "Could not delete it.",
+		"renameFailed": "Could not rename it.",
+		"restoreWhileRunning": "Wait for the agent to finish to restore a checkpoint",
+		"restoreConfirm": {
+			"title": "Restore this checkpoint?",
+			"description": "The files go back to their state at \"{label}\". Changes made since then are lost, but a checkpoint of the current state is kept."
+		},
+		"pickFile": "Choose a file to read it.",
+		"unavailable": "The working copy is not ready yet. It appears once the agent has opened the codebase.",
+		"noChanges": "No change since the start of the conversation.",
+		"noChangesYet": "The agent has not changed anything yet.",
+		"diffTruncated": "The diff is too long: only its beginning is shown.",
+		"status": {
+			"added": "Added",
+			"modified": "Modified",
+			"deleted": "Deleted",
+			"renamed": "Renamed"
+		},
+		"batch": {
+			"mode": {
+				"turns": "By turn",
+				"total": "Total"
+			},
+			"files": "{count, plural, one {# file} other {# files}}",
+			"turnAt": "Turn at {time}",
+			"restore": "Checkpoint restored",
+			"allChanges": "All the conversation's changes",
+			"restoreBefore": "Go back to before this turn",
+			"restoreConfirm": {
+				"title": "Go back to before this turn?",
+				"description": "The changes of this turn and the following ones are undone. A checkpoint of the current state is kept, so you can undo this too."
+			}
+		},
+		"agentFiles": "Context",
+		"preview": "Preview",
+		"preparingCopy": "Preparing this conversation's copy",
+		"preparingCopyHint": "Each conversation works on its own copy of the repository, in an isolated environment. Starting it can take a few seconds.",
+		"branchHint": "This conversation's branch: its changes stay here, without touching the repository or other conversations.",
+		"discardConfirm": {
+			"title": "Discard your changes?",
+			"description": "The open file has unsaved changes.",
+			"confirm": "Discard"
+		}
+	},
+	"ide": {
+		"breadcrumb": "Code",
+		"settings": "Codebase settings",
+		"loadError": "Could not open this codebase.",
+		"backToList": "Back to codebases",
+		"agent": "Agent",
+		"newConversation": "New conversation",
+		"noAgent": "No agent available. Create one to work on this codebase.",
+		"conversations": "Conversations",
+		"noConversations": "No conversation yet. Start one to ask a question or describe a change.",
+		"workingCopy": "Working copy",
+		"exploreConversation": "Explore this conversation's files and changes",
+		"openConversation": "Open the conversation",
+		"running": "Working…",
+		"untitled": "Untitled conversation",
+		"openOnGitHub": "Open on GitHub",
+		"openRepository": "Open repository",
+		"resizeConversations": "Resize the conversations panel",
+		"conversationsHint": "Each one has its own copy of the repository.",
+		"launch": {
+			"action": "Launch the project",
+			"running": "Launching…",
+			"hint": "Copying the repository and starting the preview. This can take a minute.",
+			"conversationTitle": "Project launch",
+			"error": "Could not launch the project.",
+			"previewError": "The repository is ready, but the preview could not start."
+		}
+	},
+	"sidebar": {
+		"add": "Add codebase",
+		"empty": "Add a repository or a folder to work on it with an agent.",
+		"expand": "Expand {name}",
+		"collapse": "Collapse {name}",
+		"newConversation": "New conversation",
+		"showAll": "Show all",
+		"untitled": "Untitled conversation",
+		"moreOptions": "More options for {name}",
+		"copyUrl": "Copy repository URL",
+		"copyPath": "Copy folder path",
+		"openRepository": "Open repository",
+		"edit": "Edit codebase",
+		"favorites": "Favorites",
+		"allCodebases": "Codebases",
+		"addFavorite": "Add to favorites",
+		"removeFavorite": "Remove from favorites",
+		"favoriteError": "Could not update favorites",
+		"conversationBranch": "This conversation works on its own copy of the repository, on the {branch} branch.",
+		"conversationOptions": "More options for {title}",
+		"deleteConversation": {
+			"title": "Delete this conversation?",
+			"description": "The conversation and its history will be deleted. The codebase's folder is not touched.",
+			"descriptionIsolated": "The conversation, its history and its copy of the repository (branch {branch}) will be deleted. Changes that were not pushed will be lost. The original repository is not touched.",
+			"confirm": "Delete conversation",
+			"error": "Could not delete the conversation."
+		}
+	},
+	"agentFiles": {
+		"common": "Common",
+		"commonHint": "Read by both Claude Code and Codex.",
+		"conventionsHint": "Possible conventions for your own harness, not official standards.",
+		"present": "{count, plural, =0 {none} one {# file} other {# files}}",
+		"newPath": "New file path",
+		"markdownOnly": "The file must be a Markdown file (.md).",
+		"pick": "Pick a file to read or edit it, or add some with +.",
+		"back": "Back to the list",
+		"readFailed": "Could not read the file.",
+		"binary": "Binary file, not shown.",
+		"truncated": "This file is too large to edit here: only its beginning is shown.",
+		"empty": "This file is empty.",
+		"saved": "File saved.",
+		"saveFailed": "Could not save the file.",
+		"saveHint": "Press <key>⌘</key> <key>S</key> to save",
+		"waitForAgent": "Wait for the agent to finish to edit files",
+		"discardConfirm": {
+			"title": "Discard your changes?",
+			"description": "The open file has unsaved changes.",
+			"confirm": "Discard"
+		},
+		"items": {
+			"claudeMd": "Project-wide instructions",
+			"claudeLocalMd": "Personal local instructions",
+			"claudeRules": "Scoped rules",
+			"claudeAgents": "Subagent definitions",
+			"claudeCommands": "Custom slash commands",
+			"claudeMemory": "Topic memories",
+			"agentsOverride": "Instructions that take precedence",
+			"memorySummary": "Memory summary",
+			"references": "Extra documentation for skills",
+			"agentsMd": "Instructions shared by agents",
+			"memoryMd": "Persistent memory",
+			"skills": "Skill definition",
+			"system": "System prompt",
+			"soul": "Identity and behavior",
+			"user": "User profile and preferences",
+			"tools": "How to use the tools",
+			"plan": "Execution plan",
+			"tasks": "Task tracking",
+			"context": "Working context",
+			"state": "The agent's current state",
+			"architecture": "Project architecture",
+			"workflow": "Execution procedures",
+			"security": "Security rules",
+			"evals": "Evaluation criteria",
+			"lessons": "Lessons learned from mistakes",
+			"handoff": "Context handoff between agents",
+			"heartbeat": "Periodic tasks and monitoring"
+		},
+		"conventions": "Conventions",
+		"addFiles": "Add files",
+		"emptyTitle": "No context files",
+		"emptyHint": "Add instructions, memory or skills for agents to read in this repository.",
+		"deployed": "{count, plural, one {# file deployed.} other {# files deployed.}}",
+		"deployFailed": "Could not create the files.",
+		"store": {
+			"title": "Add context files",
+			"description": "Pick the files to create in the repository, then deploy them.",
+			"groups": "Categories",
+			"results": "Results",
+			"count": "{count, plural, =0 {No files} one {# file} other {# files}}",
+			"search": "Search files",
+			"empty": "No file matches.",
+			"selected": "{count, plural, =0 {Nothing selected} one {# file to deploy} other {# files to deploy}}",
+			"deploy": "Deploy",
+			"add": "Add",
+			"added": "Added",
+			"installed": "Present",
+			"existing": "{count, plural, one {# present} other {# present}}"
+		}
+	},
+	"pullRequests": {
+		"title": "Pull requests",
+		"empty": "No pull requests for this conversation yet. The ones the agent opens from its branch or mentions show up here.",
+		"untitled": "Pull request",
+		"unreadable": "Details unavailable: private repository or API rate limit reached.",
+		"files": "{count, plural, one {# file} other {# files}}",
+		"state": {
+			"open": "Open",
+			"draft": "Draft",
+			"merged": "Merged",
+			"closed": "Closed"
+		}
+	},
+	"build": {
+		"unavailable": "The working copy is not ready yet. It appears as soon as the agent has opened the codebase.",
+		"configure": "Configure build and preview",
+		"actionFailed": "The action failed.",
+		"reload": "Reload",
+		"openPreview": "Open in a new tab",
+		"previewTitle": "Project preview",
+		"downloadOutput": "Download",
+		"releases": "Published versions",
+		"allReleases": "All releases",
+		"releasesUnavailable": "Releases are read from GitHub or GitLab: this codebase has neither.",
+		"releasesError": "Could not read the releases: {error}",
+		"noReleases": "No release published yet.",
+		"noAssets": "No attached files.",
+		"draft": "Draft",
+		"prerelease": "Pre-release",
+		"config": {
+			"title": "Build and preview",
+			"description": "How to build and preview the conversation’s working copy.",
+			"descriptionDetected": "This configuration is inferred from the repository’s files. Edit it to pin it on the codebase.",
+			"buildCommand": "Build command",
+			"previewCommand": "Preview command",
+			"previewHint": "The server must listen on port $PORT, on 0.0.0.0. Leave empty for a project without a web preview.",
+			"previewPort": "Fixed port",
+			"previewPortPlaceholder": "Automatic ($PORT)",
+			"outputDir": "Output folder",
+			"useDetected": "Use detection",
+			"saved": "Setup saved.",
+			"saveFailed": "Could not save the setup.",
+			"runtime": "Mode",
+			"runtimes": {
+				"dockerfile": "Dockerfile",
+				"compose": "Docker Compose",
+				"commands": "Commands"
+			},
+			"runtimeHints": {
+				"dockerfile": "Builds the repository’s image and runs a container. The preview shows the port it listens on.",
+				"compose": "Builds and starts the Compose file’s services. The preview shows the chosen service; no other port is published.",
+				"commands": "Shell commands run at the root of the working copy."
+			},
+			"dockerfile": "Dockerfile",
+			"dockerContext": "Build context",
+			"composeFile": "Compose file",
+			"composeService": "Previewed service",
+			"composeServicePlaceholder": "Choose a service",
+			"containerPort": "Container port",
+			"containerPortHint": "The port the app listens on inside the container. It is also passed in the PORT variable."
+		},
+		"services": "Services",
+		"serviceState": {
+			"running": "Running",
+			"exited": "Exited",
+			"created": "Created",
+			"restarting": "Restarting",
+			"paused": "Paused",
+			"dead": "Stopped"
+		},
+		"simple": {
+			"live": "Live preview",
+			"updatingAfterRun": "The preview updates once the agent is done",
+			"more": "More options",
+			"start": "Start the preview",
+			"restart": "Restart the preview",
+			"stop": "Stop the preview",
+			"retry": "Try again",
+			"details": "Details",
+			"settings": "Preview settings",
+			"back": "Back to the preview",
+			"seeDetails": "See what is happening",
+			"askFix": "Ask the agent to fix it",
+			"askSetup": "Ask the agent to set it up",
+			"fixPrompt": "The preview does not start. Here are the last lines of its logs:\n\n```\n{log}\n```\n\nFix the problem so the preview works.",
+			"fixPromptNoLog": "The preview does not start. Find out why and fix it.",
+			"setupPrompt": "Set up the project so I can see it in the preview.",
+			"status": {
+				"starting": "Preparing the preview…",
+				"failed": "The preview could not start",
+				"stopped": "Preview stopped",
+				"empty": "No preview yet",
+				"docker": "Docker unavailable"
+			},
+			"title": {
+				"starting": "Preparing the preview",
+				"failed": "The preview could not start",
+				"stopped": "The preview is stopped",
+				"empty": "Nothing to show yet",
+				"docker": "The preview needs Docker"
+			},
+			"hint": {
+				"starting": "Installing and starting the app and its services. The first time can take a few minutes.",
+				"failed": "Something went wrong while starting the app. The agent can fix it.",
+				"stopped": "Start it to see the app as it is now.",
+				"empty": "Ask the agent to build a page or an app: it shows up here."
+			}
+		},
+		"docker": {
+			"title": "Docker unavailable",
+			"sandboxDisabled": "This sandbox has no access to Docker. An admin can turn on Docker access in the sandbox’s settings, then open a new conversation.",
+			"notRunning": "Docker is not responding on this computer. Start Docker Desktop (or your Docker engine), then try again."
+		},
+		"releasesDescription": "Versions published on GitHub or GitLab, with their downloadable files.",
+		"explain": {
+			"missingFile": "The file {file} does not exist in this project. Change how it is launched, or ask the agent to create it.",
+			"noService": "The service {service} is not in the Compose file. Pick another service in the settings.",
+			"portBusy": "The app's port is already used by something else. Try again in a moment.",
+			"commandMissing": "A tool needed to launch it is not installed. The agent can adapt the project."
+		},
+		"how": {
+			"compose": "Docker Compose starts the services described in {file}. The preview shows the {service} service, on port {port}.",
+			"dockerfile": "Docker builds the app from {file}, then runs it. The preview shows port {port}.",
+			"commands": "The project is prepared, then launched with its own commands.",
+			"commandsFramework": "{framework} project: it is prepared, then launched with its own commands.",
+			"nothing": "Nothing is set up to launch this project yet. The agent can prepare it, or you can choose how to launch it."
+		},
+		"details": {
+			"title": "Preview details",
+			"state": {
+				"live": "The preview is live",
+				"starting": "Preparing the preview",
+				"failed": "The preview could not start",
+				"stopped": "The preview is stopped",
+				"empty": "Nothing to show yet",
+				"docker": "The preview needs Docker"
+			},
+			"liveSince": "Started {time}.",
+			"showLog": "Show the log",
+			"hideLog": "Hide the log",
+			"howTitle": "How it is launched",
+			"prepare": "Preparation",
+			"launch": "Launch",
+			"sourceDetected": "Found automatically in the project's files.",
+			"sourceManual": "Chosen by hand.",
+			"change": "Change",
+			"servicesHint": "What the app runs alongside it, such as a database.",
+			"servicePreviewed": "shown",
+			"outputTitle": "Generated files",
+			"outputHint": "The result of the preparation, in the {path} folder."
+		}
+	}
+}

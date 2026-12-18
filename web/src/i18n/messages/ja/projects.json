@@ -17,8 +17,7 @@
 		"imageOmitted": "[画像は省略されています]",
 		"preview": "プレビュー",
 		"edit": "編集",
-		"source": "ソース",
-		"emptyEditable": "{label} ダブルクリックして編集できます。"
+		"source": "ソース"
 	},
 	"folderDialog": {
 		"saveFailed": "フォルダーを保存できませんでした。",

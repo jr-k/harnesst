@@ -7,6 +7,8 @@ transparently wakes a stopped or paused sandbox instead of failing.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from daytona import (
     CreateSandboxFromSnapshotParams,
     Daytona,
@@ -16,7 +18,11 @@ from daytona import (
 from daytona.common.errors import DaytonaNotFoundError
 
 from app.sandbox.daytona.backend import DaytonaSandbox
-from app.sandbox.provider import BaseSandboxProvider, SandboxGoneError
+from app.sandbox.provider import (
+    BaseSandboxProvider,
+    PersistentVolume,
+    SandboxGoneError,
+)
 from app.sandbox.schemas import DaytonaConfig
 
 
@@ -60,9 +66,12 @@ class DaytonaProvider(BaseSandboxProvider):
             None,
         )
 
-    def _create_backend(self, *, timeout_minutes: int) -> DaytonaSandbox:
+    def _create_backend(
+        self, *, timeout_minutes: int, volumes: Sequence[PersistentVolume]
+    ) -> DaytonaSandbox:
         """`timeout_minutes` maps to Daytona's idle auto-stop when it exceeds
-        the configured interval — the sandbox survives at least that long."""
+        the configured interval — the sandbox survives at least that long.
+        `volumes` is ignored: a stopped Daytona sandbox keeps its disk."""
         auto_stop = max(self.config.auto_stop_interval, timeout_minutes)
         sandbox = self._client().create(
             CreateSandboxFromSnapshotParams(

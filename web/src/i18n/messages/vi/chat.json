@@ -274,7 +274,11 @@
 			"dialogDescription": "Chọn mô hình vận hành cuộc trò chuyện này",
 			"search": "Tìm mô hình…",
 			"empty": "Không tìm thấy mô hình nào.",
-			"configure": "Cấu hình mô hình"
+			"configure": "Cấu hình mô hình",
+			"providers": "Nhà cung cấp",
+			"results": "Kết quả",
+			"modelCount": "{count} mô hình",
+			"default": "Mặc định"
 		},
 		"readOnly": "Cuộc trò chuyện này chỉ đọc",
 		"waitForRun": "Hãy chờ lần chạy hiện tại kết thúc",

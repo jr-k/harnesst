@@ -1,38 +1,20 @@
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { Asterisk, MessageCircleQuestionMark } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useActiveRunsStore } from "@/stores/active-runs-store";
 import type { RunTerminalStatus } from "@/types/runs";
 
-function ThreadPill({
-	className,
-	children,
-	...props
-}: {
-	className?: string;
-	children: ReactNode;
-	title?: string;
-	"aria-label"?: string;
-}) {
-	return (
-		<span
-			className={cn(
-				"inline-flex shrink-0 items-center rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none",
-				className,
-			)}
-			{...props}
-		>
-			{children}
-		</span>
-	);
-}
-
 export function ThreadUnreadBadge({ className }: { className?: string }) {
 	const t = useTranslations("ui.threadBadge");
 	return (
-		<ThreadPill className={cn("bg-primary text-primary-foreground", className)}>
-			{t("new")}
-		</ThreadPill>
+		<Asterisk
+			role="img"
+			aria-label={t("new")}
+			className={cn("size-3.5 shrink-0 text-primary", className)}
+			strokeWidth={3.25}
+		>
+			<title>{t("new")}</title>
+		</Asterisk>
 	);
 }
 
@@ -55,12 +37,25 @@ export function ThreadAwaitingBadge({
 	);
 	if (lastRunStatus !== "interrupted" || running) return null;
 	return (
-		<ThreadPill
-			className={cn("bg-warning-bg px-1 text-[10px]", className)}
-			title={t("awaitingApproval")}
+		<MessageCircleQuestionMark
+			role="img"
 			aria-label={t("awaitingApproval")}
+			className={cn("size-3.5 shrink-0 text-orange-500", className)}
+			strokeWidth={2.25}
 		>
-			⚠️
-		</ThreadPill>
+			<title>{t("awaitingApproval")}</title>
+		</MessageCircleQuestionMark>
+	);
+}
+
+/** Pinned to the corner of an avatar, where the trigger clock also goes. */
+export function AwaitingAvatarBadge({ label }: { label: string }) {
+	return (
+		<span
+			title={label}
+			className="absolute -right-1 -bottom-1 flex size-[17px] items-center justify-center rounded-full bg-orange-500 text-white ring-2 ring-sidebar"
+		>
+			<MessageCircleQuestionMark className="size-[11px]" strokeWidth={2.5} />
+		</span>
 	);
 }

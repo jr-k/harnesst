@@ -17,6 +17,7 @@ interface WorkspaceEventsState {
   skillsVersion: number;
   threadsVersion: number;
   projectsVersion: number;
+  codebasesVersion: number;
   runsVersion: number;
   triggerHistoryVersion: number;
   notificationsVersion: number;
@@ -35,6 +36,7 @@ const initialVersions = {
   skillsVersion: 0,
   threadsVersion: 0,
   projectsVersion: 0,
+  codebasesVersion: 0,
   runsVersion: 0,
   triggerHistoryVersion: 0,
   notificationsVersion: 0,
@@ -56,6 +58,7 @@ export const useWorkspaceEventsStore = create<WorkspaceEventsState>((set) => ({
       skillsVersion: state.skillsVersion + 1,
       threadsVersion: state.threadsVersion + 1,
       projectsVersion: state.projectsVersion + 1,
+      codebasesVersion: state.codebasesVersion + 1,
       runsVersion: state.runsVersion + 1,
       triggerHistoryVersion: state.triggerHistoryVersion + 1,
       notificationsVersion: state.notificationsVersion + 1,
@@ -84,10 +87,14 @@ export const useWorkspaceEventsStore = create<WorkspaceEventsState>((set) => ({
         set((state) => ({
           threadsVersion: state.threadsVersion + 1,
           projectsVersion: state.projectsVersion + 1,
+          codebasesVersion: state.codebasesVersion + 1,
         }));
         break;
       case "projects":
         set((state) => ({ projectsVersion: state.projectsVersion + 1 }));
+        break;
+      case "codebases":
+        set((state) => ({ codebasesVersion: state.codebasesVersion + 1 }));
         break;
       case "runs":
         set((state) => ({ runsVersion: state.runsVersion + 1 }));

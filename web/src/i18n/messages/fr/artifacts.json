@@ -21,6 +21,8 @@
 		"browser": "Navigateur",
 		"browserWaiting": "L’agent vous attend",
 		"browserHint": "Le navigateur de l’agent pour cette conversation",
+		"code": "Code",
+		"codeHint": "Fichiers et modifications de la codebase de cette conversation",
 		"retryLoading": "Recharger les artefacts",
 		"artifacts": "Artefacts",
 		"artifactsHint": "{count, plural, one {# artefact} other {# artefacts}} dans cette conversation",

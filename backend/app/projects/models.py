@@ -131,6 +131,33 @@ class ProjectUserFavoriteDB(TimestampMixin, SQLModel, table=True):
     )
 
 
+class ProjectUserHomeDB(TimestampMixin, SQLModel, table=True):
+    """The context file a user opens as a project's home page. Each user picks
+    their own; deleting the file clears it."""
+
+    __tablename__ = "project_user_homes"
+
+    user_id: UUID = Field(
+        foreign_key="users.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+    )
+    project_id: UUID = Field(
+        foreign_key="projects.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+        index=True,
+    )
+    context_file_id: UUID = Field(
+        foreign_key="project_context_files.id",
+        ondelete="CASCADE",
+        nullable=False,
+        index=True,
+    )
+
+
 class ProjectFolderDB(BaseDBModel, table=True):
     __tablename__ = "project_folders"
     __table_args__ = (

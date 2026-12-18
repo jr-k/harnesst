@@ -14,8 +14,10 @@ import {
 /** The bare picker, for surfaces that bring their own popover. */
 export function EmojiPickerPanel({
 	onSelect,
+	height,
 }: {
 	onSelect: (emoji: string) => void;
+	height?: number | string;
 }) {
 	const { resolvedTheme } = useTheme();
 	const t = useTranslations("ui.emojiPicker");
@@ -44,6 +46,7 @@ export function EmojiPickerPanel({
 			searchClearButtonLabel={t("clear")}
 			categories={categories}
 			previewConfig={{ showPreview: false }}
+			height={height}
 			style={{ border: "none", borderRadius: 0 }}
 		/>
 	);
@@ -76,6 +79,7 @@ export function EmojiPickerPopover({
 			<PopoverContent
 				align="start"
 				sideOffset={8}
+				collisionPadding={8}
 				aria-label={label}
 				onOpenAutoFocus={(event) => {
 					event.preventDefault();
@@ -84,6 +88,13 @@ export function EmojiPickerPopover({
 			>
 				{header}
 				<EmojiPickerPanel
+					// Shrinks to the room on the side Radix picked, so a trigger low in a
+					// tall dialog never pushes the search field off screen.
+					height={
+						header || footer
+							? undefined
+							: "min(450px, var(--radix-popover-content-available-height))"
+					}
 					onSelect={(emoji) => {
 						onSelect(emoji);
 						onOpenChange(false);

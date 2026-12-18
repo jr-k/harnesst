@@ -32,6 +32,21 @@ const PUBLIC_MCP_ENDPOINTS = new Set([
 // the verify fetch throw on every request and bounces signed-in users to /auth.
 const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:8000";
 
+// A codebase preview on its own origin, `p--{token}.<the app's host>`: the
+// code an agent wrote never shares the app's origin, cookies or storage.
+const PREVIEW_HOST = /^p--([a-f0-9]{24})\./;
+
+function previewRewrite(request: NextRequest): NextResponse | null {
+	const match = PREVIEW_HOST.exec(request.headers.get("host") ?? "");
+	if (!match) return null;
+	const target = new URL(
+		`${BACKEND_URL}/codebases/previews/${match[1]}${request.nextUrl.pathname}${request.nextUrl.search}`,
+	);
+	const headers = new Headers(request.headers);
+	headers.set("x-harnesst-preview-host", "1");
+	return NextResponse.rewrite(target, { request: { headers } });
+}
+
 function isPathWithin(pathname: string, root: string): boolean {
 	return pathname === root || pathname.startsWith(`${root}/`);
 }
@@ -101,6 +116,8 @@ function authRedirect(request: NextRequest): NextResponse {
 }
 
 export async function proxy(request: NextRequest) {
+	const preview = previewRewrite(request);
+	if (preview) return preview;
 	// The app defines no Server Actions, so a `Next-Action` header only comes
 	// from scanners probing for RSC exploits; each one otherwise logs a
 	// "Server Reference ID did not match" error.
@@ -232,5 +249,10 @@ export const config = {
 		 * - static assets (any path with a file extension, e.g. logo.svg)
 		 */
 		"/((?!api|_next/static|_next/image|.*\\..*).*)",
+		// A preview's every path, its assets and API included.
+		{
+			source: "/:path*",
+			has: [{ type: "host", value: "p--[a-f0-9]{24}\\..*" }],
+		},
 	],
 };

@@ -28,11 +28,13 @@ router = APIRouter(tags=["mcp-apps"])
 
 class MCPAppReadResourceRequest(SQLModel):
     uri: str
+    account_id: UUID | None = None
 
 
 class MCPAppCallToolRequest(SQLModel):
     tool_name: str
     arguments: dict[str, Any] | None = None
+    account_id: UUID | None = None
 
 
 @router.post("/mcp-servers/{server_id}/app/read-resource")
@@ -48,6 +50,7 @@ async def read_mcp_app_resource(
         raise DomainValidationError(
             "Database connections do not expose MCP App resources"
         )
+    await service.require_own_account(mcp_server, current_user, body.account_id)
     # terminate_on_close=False: the resource HTML embeds a sessionToken bound to
     # this MCP session; DELETEing the session would kill the token before the
     # browser uses it. Let the server expire it by TTL instead.
@@ -58,6 +61,7 @@ async def read_mcp_app_resource(
             mcp_server.workspace_id,
             db,
             terminate_on_close=False,
+            account_id=body.account_id,
         ) as client:
             return await client.read_resource_mcp(body.uri)
     except MCPError as exc:
@@ -86,6 +90,7 @@ async def call_mcp_app_tool(
 ):
     mcp_server = await service.get_visible(server_id, current_user)
     ensure_managed_tool_allowed(mcp_server, body.tool_name)
+    await service.require_own_account(mcp_server, current_user, body.account_id)
     # terminate_on_close=False: keep the session alive for the App's follow-up
     # data requests; it expires by the server's TTL.
     try:
@@ -95,6 +100,7 @@ async def call_mcp_app_tool(
             mcp_server.workspace_id,
             db,
             terminate_on_close=False,
+            account_id=body.account_id,
         ) as client:
             return await client.call_tool_mcp(body.tool_name, body.arguments or {})
     except MCPError as exc:

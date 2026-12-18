@@ -56,6 +56,9 @@ const nextConfig: NextConfig = {
 				// signed-in app inside its viewer. The MCP app host and its blank
 				// same-origin child are the only framing exceptions.
 				source: "/((?!(?:sandbox|mcp-app-frame)\\.html$).*)",
+				// A codebase preview (`p--{token}.<host>`, see proxy.ts) is its own
+				// origin, framed by the app's Preview tab.
+				missing: [{ type: "host" as const, value: "p--[a-f0-9]{24}\\..*" }],
 				headers: [
 					{ key: "X-Frame-Options", value: "DENY" },
 					{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" },

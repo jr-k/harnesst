@@ -4,6 +4,7 @@ import path from "node:path";
 import {
 	app,
 	BrowserWindow,
+	dialog,
 	type IpcMainInvokeEvent,
 	ipcMain,
 	Menu,
@@ -446,6 +447,15 @@ function registerSettingsIpc(): void {
 			void restartLocal(returnTo);
 		});
 		return true;
+	});
+	// A local codebase is a folder on this computer, which only the local
+	// server can reach.
+	ipcMain.handle("folders:choose", async (event) => {
+		if (!fromLocalAppPage(event)) return null;
+		const owner = BrowserWindow.fromWebContents(event.sender);
+		const options = { properties: ["openDirectory" as const, "createDirectory" as const] };
+		const result = owner ? await dialog.showOpenDialog(owner, options) : await dialog.showOpenDialog(options);
+		return result.canceled ? null : (result.filePaths[0] ?? null);
 	});
 }
 

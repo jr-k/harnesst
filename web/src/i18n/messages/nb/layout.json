@@ -232,6 +232,10 @@
 					"label": "Samtaler",
 					"description": "Viser bare samtaler"
 				},
+				"codebases": {
+					"label": "Kode",
+					"description": "Viser bare kodesamtaler"
+				},
 				"triggers": {
 					"label": "Utløserkjøringer",
 					"description": "Viser bare utløserkjøringer"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "nå",
+		"needsYou": "Trenger deg",
 		"today": "I dag",
 		"yesterday": "I går",
 		"lastWeek": "Siste 7 dager",
@@ -288,7 +293,12 @@
 		"threads": "Samtaler",
 		"projects": "Prosjekter",
 		"unreadCount": "{count} uleste",
-		"recentThreads": "Nylige samtaler",
+		"readTabs": {
+			"label": "Lesestatus",
+			"all": "Alle",
+			"unread": "Uleste",
+			"empty": "Ingen uleste samtaler"
+		},
 		"viewAll": "Vis alle samtaler",
 		"archivedAgent": "Arkivert agent",
 		"lastRunFailed": "Siste kjøring mislyktes",

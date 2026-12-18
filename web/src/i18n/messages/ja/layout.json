@@ -232,6 +232,10 @@
 					"label": "会話",
 					"description": "会話のみを表示しています"
 				},
+				"codebases": {
+					"label": "コード",
+					"description": "コードの会話のみ表示中"
+				},
 				"triggers": {
 					"label": "トリガーの実行",
 					"description": "トリガーの実行のみを表示しています"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "たった今",
+		"needsYou": "対応が必要",
 		"today": "今日",
 		"yesterday": "昨日",
 		"lastWeek": "過去7日間",
@@ -288,7 +293,12 @@
 		"threads": "会話",
 		"projects": "プロジェクト",
 		"unreadCount": "未読{count}件",
-		"recentThreads": "最近の会話",
+		"readTabs": {
+			"label": "既読状態",
+			"all": "すべて",
+			"unread": "未読",
+			"empty": "未読の会話はありません"
+		},
 		"viewAll": "すべての会話を表示",
 		"archivedAgent": "アーカイブ済みのエージェント",
 		"lastRunFailed": "前回の実行に失敗しました",

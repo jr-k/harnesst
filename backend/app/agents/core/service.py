@@ -47,6 +47,10 @@ from app.agents.schemas import (
     SubagentResponse,
 )
 from app.artifacts.settings import artifact_settings
+from app.codebases.runtime import (
+    CODEBASE_SANDBOX_MISSING,
+    resolve_codebase_run_context,
+)
 from app.database import get_db
 from app.database_connections.models import DATABASE_ENGINE_ICON_URLS
 from app.database_connections.repository import DatabaseConnectionRepository
@@ -58,7 +62,11 @@ from app.exceptions import (
     PermissionDeniedError,
     SandboxUnavailableError,
 )
-from app.mcp.client.connectivity import probe_authorization
+from app.mcp.client.connectivity import (
+    probe_account_authorization,
+    probe_authorization,
+)
+from app.mcp.servers.models import MCPAuthType
 from app.mcp.servers.repository import MCPServerRepository
 from app.mcp.servers.service import MCPServerService, managed_icon_url
 from app.model_providers.service import ModelService
@@ -1899,6 +1907,7 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         force_enable_all_capabilities: bool | None = None,
         force_disable_all_capabilities: bool = False,
         inherit_agent_tool_mode: bool = False,
+        codebase_id: UUID | None = None,
     ) -> dict:
         spec = await self.repository.get_run_spec(agent_id)
         if (
@@ -1944,8 +1953,23 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
             if exclusions
             else []
         )
-        accepts_files = bool(artifact_settings.provider and enabled_sandbox_rows)
         sandbox_error: str | None = None
+        if codebase_id is not None and self.workspace_id is not None:
+            codebase = await resolve_codebase_run_context(
+                self.db, self.workspace_id, codebase_id, UUID(user_id)
+            )
+            # Mirrors `Agent.build`: an agent left without a sandbox borrows
+            # the one the codebase names.
+            if (
+                codebase is not None
+                and codebase.needs_sandbox
+                and not enabled_sandbox_rows
+            ):
+                if codebase.sandbox is None:
+                    sandbox_error = CODEBASE_SANDBOX_MISSING
+                else:
+                    enabled_sandbox_rows = [codebase.sandbox]
+        accepts_files = bool(artifact_settings.provider and enabled_sandbox_rows)
         # A sandbox is an optional capability. Keep probing it for the resource
         # indicator, but never let its outage make the LLM itself unavailable.
         try:
@@ -1988,6 +2012,27 @@ class AgentService(BaseService[AgentDB, AgentRepository]):
         authorized = await probe_authorization(
             servers, user_id, self.workspace_id, repository=self.mcp_servers
         )
+        # A server whose first account is not connected still serves the run
+        # through any additional account that is.
+        unauthorized = {
+            s.id: s
+            for s in servers
+            if s.auth_type == MCPAuthType.oauth2 and not authorized.get(s.id, True)
+        }
+        accounts = (
+            await self.mcp_servers.list_accounts(UUID(user_id), unauthorized)
+            if unauthorized
+            else []
+        )
+        if accounts:
+            account_authorization = await probe_account_authorization(
+                [(unauthorized[a.mcp_server_id], a.id) for a in accounts],
+                user_id,
+                self.workspace_id,
+            )
+            for account in accounts:
+                if account_authorization.get(account.id, True):
+                    authorized[account.mcp_server_id] = True
         disconnected = [
             str(server.id) for server in servers if not authorized.get(server.id, True)
         ]

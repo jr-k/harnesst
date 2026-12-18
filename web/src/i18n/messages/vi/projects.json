@@ -17,8 +17,7 @@
 		"imageOmitted": "[Đã lược bỏ hình ảnh]",
 		"preview": "Xem trước",
 		"edit": "Chỉnh sửa",
-		"source": "Nguồn",
-		"emptyEditable": "{label} Nhấp đúp để chỉnh sửa."
+		"source": "Nguồn"
 	},
 	"folderDialog": {
 		"saveFailed": "Không thể lưu thư mục.",

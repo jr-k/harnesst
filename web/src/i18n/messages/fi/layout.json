@@ -232,6 +232,10 @@
 					"label": "Keskustelut",
 					"description": "Näytetään vain keskustelut"
 				},
+				"codebases": {
+					"label": "Koodi",
+					"description": "Näytetään vain koodikeskustelut"
+				},
 				"triggers": {
 					"label": "Laukaisinsuoritukset",
 					"description": "Näytetään vain laukaisinsuoritukset"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "nyt",
+		"needsYou": "Tarvitsee sinua",
 		"today": "Tänään",
 		"yesterday": "Eilen",
 		"lastWeek": "Viimeiset 7 päivää",
@@ -288,7 +293,12 @@
 		"threads": "Keskustelut",
 		"projects": "Projektit",
 		"unreadCount": "{count} lukematonta",
-		"recentThreads": "Viimeisimmät keskustelut",
+		"readTabs": {
+			"label": "Lukutila",
+			"all": "Kaikki",
+			"unread": "Lukemattomat",
+			"empty": "Ei lukemattomia keskusteluja"
+		},
 		"viewAll": "Näytä kaikki keskustelut",
 		"archivedAgent": "Arkistoitu agentti",
 		"lastRunFailed": "Viimeisin suoritus epäonnistui",

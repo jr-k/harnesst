@@ -7,8 +7,10 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { usePathname } from "next/navigation";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import {
 	AlarmClock,
+	GitBranch,
 	AlertCircle,
 	Building2,
 	Check,
@@ -96,6 +98,7 @@ import {
 } from "@/components/ui/bulk-confirm-dialog";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import {
+	AwaitingAvatarBadge,
 	ThreadAwaitingBadge,
 	ThreadUnreadBadge,
 } from "@/components/ui/thread-unread-badge";
@@ -115,6 +118,15 @@ import {
 	type ProjectVisibilityFilter,
 	type ThreadCompletionFilter,
 } from "@/components/layout/app-sidebar/projects-tree";
+import { CodebasesTree } from "@/components/layout/app-sidebar/codebases-tree";
+import {
+	SidebarModeToggle,
+	type SidebarMode,
+} from "@/components/layout/app-sidebar/sidebar-mode-toggle";
+import {
+	ThreadReadTabs,
+	type ThreadReadFilter,
+} from "@/components/layout/app-sidebar/thread-read-tabs";
 import { isDesktop } from "@/lib/desktop";
 import {
 	ThreadPlacementDialog,
@@ -162,7 +174,7 @@ function shortTimeAgo(dateStr: string, t: SidebarT, locale: string): string {
 }
 
 type ThreadListEntry =
-	| { kind: "label"; label: string }
+	| { kind: "label"; label: string; awaitingCount?: number }
 	| TriggerGroupEntry<Thread>;
 
 /** A firing is titled `<trigger name> / <fired at>`. */
@@ -232,12 +244,23 @@ type ThreadListFilters = {
 	source: ThreadSourceFilter;
 	project: ThreadProjectFilter;
 	completion: ThreadCompletionFilter;
+	read: ThreadReadFilter;
+	/** Stays listed under "unread" once opened, which marks it read. */
+	openThreadId: string | null;
 };
 
 function matchesThreadFilters(
 	thread: Thread,
 	filters: ThreadListFilters,
 ): boolean {
+	if (
+		filters.read === "unread" &&
+		!thread.isUnread &&
+		thread.lastRunStatus !== "interrupted" &&
+		thread.id !== filters.openThreadId
+	) {
+		return false;
+	}
 	if (
 		filters.search &&
 		![thread.firstMessageContent, thread.agentName].some((text) =>
@@ -247,8 +270,13 @@ function matchesThreadFilters(
 		return false;
 	}
 	if (filters.source !== "all") {
-		const isTriggerThread = thread.source === "trigger";
-		if (isTriggerThread !== (filters.source === "triggers")) return false;
+		const kind =
+			thread.source === "trigger"
+				? "triggers"
+				: thread.codebaseId
+					? "codebases"
+					: "conversations";
+		if (kind !== filters.source) return false;
 	}
 	if (filters.project !== "all") {
 		const inProject = thread.projectId != null;
@@ -261,12 +289,22 @@ function matchesThreadFilters(
 
 /** The server-side equivalent of `matchesThreadFilters`. */
 function threadFilterParams(
-	filters: ThreadListFilters,
+	filters: Omit<ThreadListFilters, "openThreadId">,
 ): Omit<threadsApi.ThreadPageParams, "limit" | "offset"> {
 	return {
 		q: filters.search || undefined,
+		readStatus: filters.read,
 		source: filters.source === "triggers" ? "trigger" : undefined,
-		excludeSource: filters.source === "conversations" ? "trigger" : undefined,
+		excludeSource:
+			filters.source === "conversations" || filters.source === "codebases"
+				? "trigger"
+				: undefined,
+		hasCodebase:
+			filters.source === "codebases"
+				? true
+				: filters.source === "conversations"
+					? false
+					: undefined,
 		placement:
 			filters.project === "inProject"
 				? "assigned"
@@ -279,6 +317,7 @@ function threadFilterParams(
 
 function threadFiltersActive(filters: ThreadListFilters): boolean {
 	return (
+		filters.read !== "all" ||
 		filters.search !== "" ||
 		filters.source !== "all" ||
 		filters.project !== "all" ||
@@ -293,9 +332,9 @@ function useMatchingThreadTotal(
 	filters: ThreadListFilters,
 	refreshKey: string,
 ): number | null {
-	const { search, source, project, completion } = filters;
+	const { search, source, project, completion, read } = filters;
 	const active = threadFiltersActive(filters);
-	const filtersKey = [search, source, project, completion].join("\0");
+	const filtersKey = [search, source, project, completion, read].join("\0");
 	const [result, setResult] = useState<{
 		filtersKey: string;
 		total: number;
@@ -306,7 +345,7 @@ function useMatchingThreadTotal(
 		const timer = window.setTimeout(() => {
 			threadsApi
 				.listThreads({
-					...threadFilterParams({ search, source, project, completion }),
+					...threadFilterParams({ search, source, project, completion, read }),
 					limit: 1,
 					offset: 0,
 					order: "activity",
@@ -320,7 +359,7 @@ function useMatchingThreadTotal(
 			cancelled = true;
 			window.clearTimeout(timer);
 		};
-	}, [active, search, source, project, completion, filtersKey, refreshKey]);
+	}, [active, search, source, project, completion, read, filtersKey, refreshKey]);
 	// A list refresh keeps the previous answer until the next one lands, so
 	// the button does not blink; a filter change discards it.
 	if (!active || result?.filtersKey !== filtersKey) return null;
@@ -416,18 +455,20 @@ const THREAD_FILTER_ICON: Record<ThreadCompletionFilter, LucideIcon> = {
 	completed: CircleCheck,
 };
 
-type ThreadSourceFilter = "all" | "conversations" | "triggers";
+type ThreadSourceFilter = "all" | "conversations" | "codebases" | "triggers";
 
 const NEXT_THREAD_SOURCE_FILTER: Record<ThreadSourceFilter, ThreadSourceFilter> =
 	{
 		all: "conversations",
-		conversations: "triggers",
+		conversations: "codebases",
+		codebases: "triggers",
 		triggers: "all",
 	};
 
 const THREAD_SOURCE_FILTER_ICON: Record<ThreadSourceFilter, LucideIcon> = {
 	all: MessagesSquare,
 	conversations: MessageSquare,
+	codebases: GitBranch,
 	triggers: AlarmClock,
 };
 
@@ -472,6 +513,7 @@ const COLLAPSED_THREAD_ROWS = 10;
 const THREAD_COMPLETION_FILTER_KEY = "harnesst:recent-threads-completion-filter";
 const THREAD_SOURCE_FILTER_KEY = "harnesst:recent-threads-source-filter";
 const THREAD_PROJECT_FILTER_KEY = "harnesst:recent-threads-project-filter";
+const THREAD_READ_FILTER_KEY = "harnesst:recent-threads-read-filter";
 const PROJECT_VISIBILITY_FILTER_KEY = "harnesst:projects-visibility-filter";
 
 function parseThreadCompletionFilter(
@@ -483,7 +525,10 @@ function parseThreadCompletionFilter(
 }
 
 function parseThreadSourceFilter(value: string | null): ThreadSourceFilter | null {
-	return value === "all" || value === "conversations" || value === "triggers"
+	return value === "all" ||
+		value === "conversations" ||
+		value === "codebases" ||
+		value === "triggers"
 		? value
 		: null;
 }
@@ -494,6 +539,10 @@ function parseThreadProjectFilter(
 	return value === "all" || value === "inProject" || value === "noProject"
 		? value
 		: null;
+}
+
+function parseThreadReadFilter(value: string | null): ThreadReadFilter | null {
+	return value === "all" || value === "unread" ? value : null;
 }
 
 function parseProjectVisibilityFilter(
@@ -513,6 +562,7 @@ export function AppSidebar() {
 	const tThread = useTranslations("layout.thread");
 	const tAccount = useTranslations("layout.account");
 	const tc = useTranslations("common");
+	const tAwaiting = useTranslations("ui.threadBadge");
 	const locale = useLocale();
 	const router = useRouter();
 	const pathname = usePathname();
@@ -520,6 +570,7 @@ export function AppSidebar() {
 	const {
 		threads,
 		total,
+		isInitialized: threadsInitialized,
 		isLoadingMore,
 		loadMoreThreads,
 		removeThread,
@@ -534,6 +585,7 @@ export function AppSidebar() {
 	const hasMoreThreads = threads.length < total;
 	const { user, logout } = useUserStore();
 	const canDeleteThreads = user?.canDeleteThreads === true;
+	const codebases = useCodebasesStore((state) => state.codebases);
 	const themeMenuItem = useThemeMenuItem();
 	const { isMobile, setOpenMobile } = useSidebar();
 	const [renamingThread, setRenamingThread] =
@@ -541,7 +593,7 @@ export function AppSidebar() {
 	const [openThreadMenuId, setOpenThreadMenuId] = useState<string | null>(null);
 	const [aboutOpen, setAboutOpen] = useState(false);
 	const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
-	const [sidebarMode, setSidebarMode] = useState<"threads" | "projects">(
+	const [sidebarMode, setSidebarMode] = useState<SidebarMode>(
 		"threads",
 	);
 	const [threadCompletionFilter, setThreadCompletionFilter] =
@@ -550,6 +602,8 @@ export function AppSidebar() {
 		useState<ThreadSourceFilter>("all");
 	const [threadProjectFilter, setThreadProjectFilter] =
 		useState<ThreadProjectFilter>("all");
+	const [threadReadFilter, setThreadReadFilter] =
+		useState<ThreadReadFilter>("all");
 	const [projectVisibilityFilter, setProjectVisibilityFilter] =
 		useState<ProjectVisibilityFilter>("all");
 	const [movingThread, setMovingThread] =
@@ -564,24 +618,47 @@ export function AppSidebar() {
 	>({});
 	const searchNeedle = threadQuery.trim().toLowerCase();
 	const unreadCount = threads.filter((thread) => thread.isUnread).length;
+	const openThreadId = /\/chat\/([^/]+)$/.exec(pathname)?.[1] ?? null;
 	const threadFilters: ThreadListFilters = {
 		search: searchNeedle,
 		source: threadSourceFilter,
 		project: threadProjectFilter,
 		completion: threadCompletionFilter,
+		read: threadReadFilter,
+		openThreadId,
 	};
-	const filteredThreads = threads.filter((thread) =>
+	const matchedThreads = threads.filter((thread) =>
 		matchesThreadFilters(thread, threadFilters),
 	);
+	// The open thread only stays under "unread" so the rows around it hold
+	// still. Once nothing else is left there, the list is empty.
+	const filteredThreads =
+		threadReadFilter === "unread" &&
+		matchedThreads.every(
+			(thread) => !thread.isUnread && thread.lastRunStatus !== "interrupted",
+		)
+			? []
+			: matchedThreads;
 	const activeRunThreadIds = useActiveRunThreadIds(filteredThreads);
 	const sortedThreads = sortRecentThreads(filteredThreads, activeRunThreadIds);
+	const isAwaitingUser = (thread: Thread) =>
+		thread.lastRunStatus === "interrupted" &&
+		!activeRunThreadIds.has(thread.id);
+	// Waiting on the user lifts a thread out of its day, and out of its
+	// trigger group, into the section above all others.
+	const awaitingThreads = sortedThreads.filter(isAwaitingUser);
 	const threadDays = groupThreadsByDay(
-		groupByTrigger(sortedThreads, "recent", triggerNameOf),
+		groupByTrigger(
+			sortedThreads.filter((thread) => !isAwaitingUser(thread)),
+			"recent",
+			triggerNameOf,
+		),
 		activeRunThreadIds,
 	);
 	// Searching looks everywhere; otherwise older threads fill the list up to
 	// a screenful before hiding behind "show more".
 	const recentRowCount =
+		awaitingThreads.length +
 		threadDays.today.length +
 		threadDays.yesterday.length +
 		threadDays.lastWeek.length;
@@ -595,6 +672,19 @@ export function AppSidebar() {
 				);
 	const hiddenEarlier = olderEntries.slice(shownOlderCount);
 	const threadEntries: ThreadListEntry[] = [
+		...(awaitingThreads.length > 0
+			? [
+					{
+						kind: "label" as const,
+						label: t("needsYou"),
+						awaitingCount: awaitingThreads.length,
+					},
+					...awaitingThreads.map((thread) => ({
+						kind: "thread" as const,
+						thread,
+					})),
+				]
+			: []),
 		...threadSection(t("today"), threadDays.today),
 		...threadSection(t("yesterday"), threadDays.yesterday),
 		...threadSection(t("lastWeek"), threadDays.lastWeek),
@@ -625,13 +715,33 @@ export function AppSidebar() {
 		threadFilters,
 		`${total}\0${filteredThreads.length}`,
 	);
+	// The open thread kept under "unread" is not part of the server's count.
+	const serverMatchedCount = filteredThreads.filter(
+		(thread) => threadReadFilter === "all" || thread.isUnread,
+	).length;
 	const unloadedThreadCount = filtersActive
 		? matchingThreadTotal == null
 			? null
-			: Math.max(0, matchingThreadTotal - filteredThreads.length)
+			: Math.max(0, matchingThreadTotal - serverMatchedCount)
 		: Math.max(0, total - threads.length);
 	const canRevealEarlier = hiddenEarlier.length > 0;
 	const canLoadMore = hasMoreThreads && (unloadedThreadCount ?? 0) > 0;
+	const threadListEmpty =
+		threadsInitialized &&
+		visibleThreads.length === 0 &&
+		(searchNeedle !== "" || (!canRevealEarlier && !canLoadMore));
+	const threadEmptyState: { icon: LucideIcon; title: string; hint?: string } =
+		searchNeedle
+			? { icon: Search, title: t("noMatch") }
+			: threadReadFilter === "unread"
+				? { icon: MailOpen, title: t("readTabs.empty") }
+				: filtersActive
+					? { icon: MessagesSquare, title: t("noFilterMatch") }
+					: {
+							icon: MessagesSquare,
+							title: t("emptyTitle"),
+							hint: t("emptyHint"),
+						};
 	const [isRevealingMore, setIsRevealingMore] = useState(false);
 	// Loaded pages are unfiltered, so one may hold no matching thread: keep
 	// loading until a match shows up or the server runs out.
@@ -684,9 +794,9 @@ export function AppSidebar() {
 
 	useEffect(() => {
 		const saved = window.localStorage.getItem("harnesst:sidebar-mode");
-		if (saved !== "projects") return;
+		if (saved !== "projects" && saved !== "code") return;
 		queueMicrotask(() => {
-			setSidebarMode("projects");
+			setSidebarMode(saved);
 		});
 	}, []);
 
@@ -721,6 +831,16 @@ export function AppSidebar() {
 	}, []);
 
 	useEffect(() => {
+		const saved = parseThreadReadFilter(
+			window.localStorage.getItem(THREAD_READ_FILTER_KEY),
+		);
+		if (saved === null) return;
+		queueMicrotask(() => {
+			setThreadReadFilter(saved);
+		});
+	}, []);
+
+	useEffect(() => {
 		const saved = parseProjectVisibilityFilter(
 			window.localStorage.getItem(PROJECT_VISIBILITY_FILTER_KEY),
 		);
@@ -749,6 +869,11 @@ export function AppSidebar() {
 				if (next === null) return;
 				clearSelection();
 				setThreadProjectFilter(next);
+			} else if (event.key === THREAD_READ_FILTER_KEY) {
+				const next = parseThreadReadFilter(event.newValue);
+				if (next === null) return;
+				clearSelection();
+				setThreadReadFilter(next);
 			} else if (event.key === PROJECT_VISIBILITY_FILTER_KEY) {
 				const next = parseProjectVisibilityFilter(event.newValue);
 				if (next === null) return;
@@ -761,8 +886,8 @@ export function AppSidebar() {
 		};
 	}, [clearSelection]);
 
-	const changeSidebarMode = (mode: "threads" | "projects") => {
-		if (mode === "projects") selection.clear();
+	const changeSidebarMode = (mode: SidebarMode) => {
+		if (mode !== "threads") selection.clear();
 		setSidebarMode(mode);
 		window.localStorage.setItem("harnesst:sidebar-mode", mode);
 	};
@@ -786,6 +911,13 @@ export function AppSidebar() {
 		selection.clear();
 		setThreadProjectFilter(next);
 		window.localStorage.setItem(THREAD_PROJECT_FILTER_KEY, next);
+	};
+
+	const changeThreadReadFilter = (next: ThreadReadFilter) => {
+		if (next === threadReadFilter) return;
+		selection.clear();
+		setThreadReadFilter(next);
+		window.localStorage.setItem(THREAD_READ_FILTER_KEY, next);
 	};
 
 	const cycleProjectVisibilityFilter = () => {
@@ -841,10 +973,18 @@ export function AppSidebar() {
 	const handleLogout = () => {
 		void navigateWithUnsavedChanges(logout);
 	};
-	/** The project (and folder) the user is in: the open project page, or
-	 *  the project of the open conversation. */
+	/** Where a new conversation goes: the open codebase page, the project
+	 *  (and folder) the user is in, or the codebase or project of the open
+	 *  conversation. */
 	const newConversationPlacement = () => {
 		const query = new URLSearchParams();
+		const codebaseId =
+			/^\/code\/([^/]+)$/.exec(pathname)?.[1] ??
+			useChatHeaderStore.getState().codebaseId;
+		if (codebaseId) {
+			query.set("codebaseId", codebaseId);
+			return query;
+		}
 		const projectPageId = /^\/projects\/([^/]+)$/.exec(pathname)?.[1];
 		if (projectPageId) {
 			query.set("projectId", projectPageId);
@@ -892,9 +1032,6 @@ export function AppSidebar() {
 		const openCount = group.threads.filter(
 			(thread) => thread.completedAt == null,
 		).length;
-		const awaiting = group.threads.find(
-			(thread) => thread.lastRunStatus === "interrupted",
-		);
 		const meta = [
 			t("triggerGroup.count", { count: group.threads.length }),
 			...(openCount > 0 ? [t("triggerGroup.open", { count: openCount })] : []),
@@ -947,12 +1084,6 @@ export function AppSidebar() {
 								</span>
 								{group.threads.some((thread) => thread.isUnread) && (
 									<ThreadUnreadBadge />
-								)}
-								{awaiting && (
-									<ThreadAwaitingBadge
-										threadId={awaiting.id}
-										lastRunStatus={awaiting.lastRunStatus}
-									/>
 								)}
 							</div>
 							<span className="block truncate text-[12px] text-sidebar-muted-highlight">
@@ -1058,6 +1189,7 @@ export function AppSidebar() {
 			? projectsById.get(thread.projectId)
 			: undefined;
 		const isMenuOpen = openThreadMenuId === thread.id;
+		const awaiting = isAwaitingUser(thread);
 		const trailingMetadataClass = !selection.selectionMode
 			? isMenuOpen
 				? "max-md:mr-6 transition-opacity md:opacity-0"
@@ -1113,10 +1245,6 @@ export function AppSidebar() {
 									{title}
 								</span>
 								{thread.isUnread && <ThreadUnreadBadge />}
-								<ThreadAwaitingBadge
-									threadId={thread.id}
-									lastRunStatus={thread.lastRunStatus}
-								/>
 							</div>
 							<div className="flex items-center gap-1.5">
 								<span className="truncate text-[12px] text-sidebar-muted-highlight">
@@ -1172,6 +1300,11 @@ export function AppSidebar() {
 										aria-label={tThread("running")}
 										className="size-3 shrink-0 animate-spin text-sidebar-active-icon"
 									/>
+								) : awaiting ? (
+									<ThreadAwaitingBadge
+										threadId={thread.id}
+										lastRunStatus={thread.lastRunStatus}
+									/>
 								) : (
 									<span
 										aria-label={
@@ -1212,7 +1345,17 @@ export function AppSidebar() {
 					className="absolute left-[6px] top-1/2 z-10 size-9 -translate-y-1/2"
 				>
 					<span
-						title={isTriggerThread ? t("startedByTrigger") : undefined}
+						title={
+							isTriggerThread
+								? t("startedByTrigger")
+								: thread.codebaseId
+									? t("onCodebase", {
+											name:
+												codebases.find((codebase) => codebase.id === thread.codebaseId)
+													?.name ?? t("codebaseFallback"),
+										})
+									: undefined
+						}
 						className="relative flex size-9"
 					>
 						<AgentAvatar
@@ -1224,12 +1367,21 @@ export function AppSidebar() {
 							size="sm"
 							className="size-9"
 						/>
-						{isTriggerThread && (
+						{awaiting ? (
+							<AwaitingAvatarBadge label={tAwaiting("awaitingApproval")} />
+						) : (isTriggerThread || thread.codebaseId) && (
 							<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
-								<AlarmClock
-									className="size-[9px]"
-									strokeWidth={2.75}
-								/>
+								{isTriggerThread ? (
+									<AlarmClock
+										className="size-[9px]"
+										strokeWidth={2.75}
+									/>
+								) : (
+									<GitBranch
+										className="size-[9px]"
+										strokeWidth={2.75}
+									/>
+								)}
 							</span>
 						)}
 					</span>
@@ -1378,7 +1530,7 @@ export function AppSidebar() {
 								value={threadQuery}
 								onChange={(event) => {
 									setThreadQuery(event.target.value);
-									if (sidebarMode === "projects") changeSidebarMode("threads");
+									if (sidebarMode !== "threads") changeSidebarMode("threads");
 								}}
 								onKeyDown={(event) => {
 									if (event.key === "Escape") setThreadQuery("");
@@ -1481,50 +1633,11 @@ export function AppSidebar() {
 					</SidebarGroup>
 
 					<SidebarGroup className="px-3 pt-1 pb-0">
-						<div
-							role="radiogroup"
-							aria-label={t("viewLabel")}
-							className="relative grid h-9 w-full grid-cols-2 rounded-full bg-black/[0.045] p-0.5 dark:bg-white/[0.06]"
-						>
-							<span
-								aria-hidden
-								className={cn(
-									"pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-transform duration-200 ease-out dark:bg-white/[0.12] dark:shadow-none",
-									sidebarMode === "projects" && "translate-x-full",
-								)}
-							/>
-							{[
-								{ key: "threads" as const, label: t("threads"), count: unreadCount },
-								{ key: "projects" as const, label: t("projects"), count: 0 },
-							].map((item) => (
-								<button
-									key={item.key}
-									type="button"
-									role="radio"
-									aria-checked={sidebarMode === item.key}
-									onClick={() => {
-										changeSidebarMode(item.key);
-									}}
-									title={item.label}
-									className={cn(
-										"relative flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
-										sidebarMode === item.key
-											? "text-sidebar-foreground"
-											: "text-sidebar-muted hover:text-sidebar-foreground",
-									)}
-								>
-									<span className="min-w-0 truncate">{item.label}</span>
-									{item.count > 0 && (
-										<span
-											title={t("unreadCount", { count: item.count })}
-											className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-sidebar-accent px-1 text-[10.5px] font-semibold tabular-nums text-sidebar-foreground"
-										>
-											{item.count}
-										</span>
-									)}
-								</button>
-							))}
-						</div>
+						<SidebarModeToggle
+							value={sidebarMode}
+							onChange={changeSidebarMode}
+							unreadCount={sidebarMode === "threads" ? 0 : unreadCount}
+						/>
 					</SidebarGroup>
 
 					<SidebarGroup className="flex-1 min-h-0 overflow-hidden pt-0">
@@ -1533,8 +1646,12 @@ export function AppSidebar() {
 								{/* mt-0 cancels shadcn's collapsed -mt-8 and nowrap keeps the
 						    (invisible) label the same height in the narrow rail, so the
 						 thread rows below don't move when collapsing */}
-								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
-									<span>{t("recentThreads")}</span>
+								<SidebarGroupLabel className="mb-1.5 h-9 items-stretch overflow-hidden whitespace-nowrap rounded-none border-b border-sidebar-border pl-1 pr-[5px] font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
+									<ThreadReadTabs
+										value={threadReadFilter}
+										onChange={changeThreadReadFilter}
+										unreadCount={unreadCount}
+									/>
 									<div className="ml-auto flex items-center gap-1">
 										<CycleFilterControl
 											name={t("filters.sourceName")}
@@ -1588,11 +1705,16 @@ export function AppSidebar() {
 													<li
 														key={`label:${entry.label}`}
 														className={cn(
-															"px-2 pb-1 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:hidden",
+															"flex items-center gap-1.5 px-2 pb-1 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:hidden",
 															i === 0 ? "pt-1" : "pt-3",
 														)}
 													>
 														{entry.label}
+														{entry.awaitingCount != null && (
+															<span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10.5px] font-semibold tabular-nums text-white">
+																{entry.awaitingCount}
+															</span>
+														)}
 													</li>
 												);
 											}
@@ -1601,11 +1723,6 @@ export function AppSidebar() {
 											}
 											return renderThreadItem(entry.thread, i, false);
 										})}
-										{searchNeedle && visibleThreads.length === 0 && (
-											<li className="px-3 py-8 text-center text-[12.5px] text-sidebar-muted-highlight">
-												{t("noMatch")}
-											</li>
-										)}
 										{(canRevealEarlier || canLoadMore) && (
 											<SidebarMenuItem className="group-data-[collapsible=icon]:hidden">
 												<button
@@ -1635,6 +1752,44 @@ export function AppSidebar() {
 											</SidebarMenuItem>
 										)}
 									</SidebarMenu>
+								</SidebarGroupContent>
+								{threadListEmpty && (
+									<div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 pb-16 text-center group-data-[collapsible=icon]:hidden animate-in fade-in">
+										<threadEmptyState.icon
+											className="mb-1 size-6 text-sidebar-muted"
+											strokeWidth={1.5}
+										/>
+										<p className="text-[13px] font-medium text-sidebar-foreground">
+											{threadEmptyState.title}
+										</p>
+										{threadEmptyState.hint && (
+											<p className="max-w-[220px] text-[12px] leading-relaxed text-sidebar-muted-highlight">
+												{threadEmptyState.hint}
+											</p>
+										)}
+									</div>
+								)}
+							</>
+						) : sidebarMode === "code" ? (
+							<>
+								<SidebarGroupLabel className="h-auto overflow-hidden whitespace-nowrap pl-2 pr-[5px] pt-2 pb-1.5 font-sans text-[11.5px] font-medium text-sidebar-section-label group-data-[collapsible=icon]:mt-0">
+									<Link
+										href="/code"
+										onClick={() => {
+											if (isMobile) setOpenMobile(false);
+										}}
+										className="rounded-[3px] transition-colors hover:text-sidebar-foreground"
+									>
+										{t("codebases")}
+									</Link>
+								</SidebarGroupLabel>
+								<SidebarGroupContent className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+									<CodebasesTree
+										pathname={pathname}
+										closeMobile={() => {
+											if (isMobile) setOpenMobile(false);
+										}}
+									/>
 								</SidebarGroupContent>
 							</>
 						) : (

@@ -29,6 +29,10 @@ from app.mcp.servers.schemas import (
     ListToolsResult,
     MCPCatalogSyncResponse,
     MCPConnectionDisconnectSummary,
+    MCPServerAccountAuthorization,
+    MCPServerAccountCreate,
+    MCPServerAccountPatch,
+    MCPServerAccountResponse,
     MCPServerAgentResponse,
     MCPServerConnectionResponse,
     MCPServerCreate,
@@ -138,6 +142,15 @@ async def get_oauth_client_metadata() -> JSONResponse:
 async def get_legacy_oauth_client_metadata() -> JSONResponse:
     """Keep the original CIMD URL valid for authorization flows already open."""
     return _oauth_client_metadata_response(legacy=True)
+
+
+@router.get("/accounts/mine", response_model=list[MCPServerAccountResponse])
+async def list_all_my_mcp_accounts(
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> list[MCPServerAccountResponse]:
+    """The caller's accounts on every server where they added more than one."""
+    return await service.list_all_my_accounts(current_user)
 
 
 @router.delete(
@@ -332,6 +345,73 @@ async def disconnect_my_mcp_connection(
     return await service.disconnect_my_connection(server_id, current_user)
 
 
+@router.get("/{server_id}/accounts", response_model=list[MCPServerAccountResponse])
+async def list_my_mcp_accounts(
+    mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> list[MCPServerAccountResponse]:
+    """The caller's OAuth accounts on this server, the first one included."""
+    return await service.list_my_accounts(mcp_server, current_user)
+
+
+@router.post(
+    "/{server_id}/accounts",
+    response_model=MCPServerAccountAuthorization,
+    status_code=201,
+)
+async def add_mcp_account(
+    payload: MCPServerAccountCreate,
+    mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> MCPServerAccountAuthorization:
+    """Add another OAuth account and return the URL that authorizes it."""
+    return await service.add_account(mcp_server, current_user, payload.label)
+
+
+@router.post(
+    "/{server_id}/accounts/{account_id}/authorize",
+    response_model=MCPServerAccountAuthorization,
+)
+async def authorize_mcp_account(
+    account_id: UUID,
+    mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> MCPServerAccountAuthorization:
+    return await service.authorize_account(mcp_server, current_user, account_id)
+
+
+@router.patch(
+    "/{server_id}/accounts/{account_id}", response_model=MCPServerAccountResponse
+)
+async def rename_mcp_account(
+    account_id: UUID,
+    payload: MCPServerAccountPatch,
+    mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> MCPServerAccountResponse:
+    return await service.rename_account(
+        mcp_server, current_user, account_id, payload.label
+    )
+
+
+@router.delete(
+    "/{server_id}/accounts/{account_id}",
+    response_model=MCPConnectionDisconnectSummary,
+)
+async def remove_mcp_account(
+    account_id: UUID,
+    mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
+    current_user: UserDB = Depends(get_current_user),
+    service: MCPServerService = Depends(get_mcp_server_service),
+) -> MCPConnectionDisconnectSummary:
+    """Revoke an additional account and remove it."""
+    return await service.remove_account(mcp_server, current_user, account_id)
+
+
 @router.get(
     "/{server_id}/connections", response_model=list[MCPServerConnectionResponse]
 )
@@ -448,6 +528,9 @@ async def is_connected(
     refresh: bool = Query(
         True, description="Attempt a token refresh when the stored token is expired"
     ),
+    account_id: UUID | None = Query(
+        None, description="One of the caller's additional OAuth accounts"
+    ),
     mcp_server: MCPServerDB = Depends(get_mcp_server_dependency),
     current_user: UserDB = Depends(get_current_user),
     service: MCPServerService = Depends(get_mcp_server_service),
@@ -461,7 +544,7 @@ async def is_connected(
     ``/test-connection`` to probe the server itself.
     """
     connected = await service.is_connected(
-        mcp_server, str(current_user.id), refresh=refresh
+        mcp_server, str(current_user.id), refresh=refresh, account_id=account_id
     )
     return {"connected": connected}
 

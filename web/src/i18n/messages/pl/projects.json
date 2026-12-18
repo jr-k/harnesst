@@ -17,8 +17,7 @@
 		"imageOmitted": "[Pominięto obraz]",
 		"preview": "Podgląd",
 		"edit": "Edytuj",
-		"source": "Źródło",
-		"emptyEditable": "{label} Kliknij dwukrotnie, aby edytować."
+		"source": "Źródło"
 	},
 	"folderDialog": {
 		"saveFailed": "Nie udało się zapisać folderu.",

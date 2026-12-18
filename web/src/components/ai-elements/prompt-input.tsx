@@ -855,6 +855,8 @@ export const PromptInput = ({
 			}
 		};
 		const onDrop = (e: DragEvent) => {
+			// Another drop zone on the page (e.g. an image upload) took the file.
+			if (e.defaultPrevented) return;
 			if (e.dataTransfer?.types?.includes("Files")) {
 				e.preventDefault();
 			}

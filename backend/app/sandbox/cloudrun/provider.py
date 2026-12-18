@@ -4,11 +4,16 @@ and cross-instance restore from a GCS snapshot."""
 from __future__ import annotations
 
 import uuid
+from collections.abc import Sequence
 
 from app.sandbox.cloudrun.backend import CloudRunSandbox
 from app.sandbox.cloudrun.snapshots import SnapshotStore
 from app.sandbox.cloudrun.transport import GatewayTransport, SandboxTransport
-from app.sandbox.provider import BaseSandboxProvider, SandboxGoneError
+from app.sandbox.provider import (
+    BaseSandboxProvider,
+    PersistentVolume,
+    SandboxGoneError,
+)
 from app.sandbox.schemas import CloudRunConfig
 
 
@@ -25,10 +30,12 @@ class CloudRunProvider(BaseSandboxProvider):
     def _probe(self) -> None:
         self._transport.health()
 
-    def _create_backend(self, *, timeout_minutes: int) -> CloudRunSandbox:
-        """Cloud Run sandboxes have no TTL — `timeout_minutes` is accepted
-        for contract parity and ignored; lifetime is bounded by the host
-        instance, with GCS snapshots covering continuity."""
+    def _create_backend(
+        self, *, timeout_minutes: int, volumes: Sequence[PersistentVolume]
+    ) -> CloudRunSandbox:
+        """Cloud Run sandboxes have no TTL — `timeout_minutes` and `volumes`
+        are accepted for contract parity and ignored; lifetime is bounded by
+        the host instance, with GCS snapshots covering continuity."""
         sandbox_id = f"sbx-{uuid.uuid4().hex[:12]}"
         self._transport.launch(sandbox_id, allow_egress=self.config.allow_egress)
         return self._backend(sandbox_id)

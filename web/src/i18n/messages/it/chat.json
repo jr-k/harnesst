@@ -274,7 +274,11 @@
 			"dialogDescription": "Scegli il modello usato da questa chat",
 			"search": "Cerca modelli…",
 			"empty": "Nessun modello trovato.",
-			"configure": "Configura i modelli"
+			"configure": "Configura i modelli",
+			"providers": "Fornitori",
+			"results": "Risultati",
+			"modelCount": "{count, plural, one {# modello} other {# modelli}}",
+			"default": "Predefinito"
 		},
 		"readOnly": "Questa conversazione è di sola lettura",
 		"waitForRun": "Attendi la fine dell’esecuzione in corso",

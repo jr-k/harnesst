@@ -21,6 +21,7 @@
 		"usage": "Utilisation",
 		"users": "Utilisateurs",
 		"projects": "Projets",
+		"code": "Code",
 		"notifications": "Notifications",
 		"settings": "Paramètres"
 	},
@@ -181,7 +182,11 @@
 		},
 		"agentHint": "Ouvrir les paramètres de l’agent",
 		"noAccess": "Accès refusé",
-		"startedByTrigger": "{agent} / Lancée par un déclencheur"
+		"startedByTrigger": "{agent} / Lancée par un déclencheur",
+		"codebase": {
+			"open": "Ouvrir la codebase",
+			"openAria": "Ouvrir la codebase {name}"
+		}
 	},
 	"tabs": {
 		"closeCompleted": "Fermer les onglets terminés",
@@ -226,11 +231,15 @@
 			"source": {
 				"all": {
 					"label": "Tout",
-					"description": "Conversations et exécutions de déclencheurs affichées"
+					"description": "Conversations, code et exécutions de déclencheurs affichés"
 				},
 				"conversations": {
 					"label": "Conversations",
 					"description": "Seules les conversations sont affichées"
+				},
+				"codebases": {
+					"label": "Code",
+					"description": "Seules les conversations de code sont affichées"
 				},
 				"triggers": {
 					"label": "Exécutions de déclencheurs",
@@ -271,6 +280,7 @@
 			}
 		},
 		"now": "à l’instant",
+		"needsYou": "Besoin de vous",
 		"today": "Aujourd’hui",
 		"yesterday": "Hier",
 		"lastWeek": "7 derniers jours",
@@ -287,8 +297,15 @@
 		"viewLabel": "Vue de la barre latérale",
 		"threads": "Conversations",
 		"projects": "Projets",
+		"code": "Code",
+		"codebases": "Codebases",
 		"unreadCount": "{count} non lues",
-		"recentThreads": "Conversations récentes",
+		"readTabs": {
+			"label": "Statut de lecture",
+			"all": "Tous",
+			"unread": "Non lues",
+			"empty": "Aucune conversation non lue"
+		},
 		"viewAll": "Voir toutes les conversations",
 		"archivedAgent": "Agent archivé",
 		"lastRunFailed": "La dernière exécution a échoué",
@@ -307,12 +324,17 @@
 		},
 		"moreOptions": "Plus d’options",
 		"noMatch": "Aucune conversation ne correspond à cette recherche.",
+		"noFilterMatch": "Aucune conversation ne correspond à ces filtres.",
+		"emptyTitle": "Aucune conversation",
+		"emptyHint": "Démarrez une conversation avec le bouton + pour la retrouver ici.",
 		"bulkDelete": {
 			"title": "Supprimer les conversations sélectionnées ?",
 			"description": "Leurs messages et leur historique d’exécution seront supprimés définitivement. Cette action est irréversible.",
 			"agentNote": "Agent : {name}",
 			"failed": "La suppression a échoué."
-		}
+		},
+		"onCodebase": "Travaille sur la codebase {name}",
+		"codebaseFallback": "une codebase"
 	},
 	"projectsTree": {
 		"visibility": {

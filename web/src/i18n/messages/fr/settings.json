@@ -503,7 +503,12 @@
 		"subscriptions": {
 			"title": "Abonnements aux modèles",
 			"description": "Utilisez les modèles avec votre propre forfait ChatGPT ou Claude au lieu de la clé API de l’espace de travail. Seuls vos conversations et déclencheurs l’utilisent.",
-			"turnedOff": "Les abonnements sont désactivés dans cet espace de travail. Un forfait connecté reste associé à votre compte mais n’est pas utilisé ici."
+			"turnedOff": "Les abonnements sont désactivés dans cet espace de travail. Un forfait connecté reste associé à votre compte mais n’est pas utilisé ici.",
+			"fallback": {
+				"title": "Basculer automatiquement quand une limite est atteinte",
+				"description": "Quand votre forfait atteint sa limite d’utilisation, la conversation continue avec la clé API de l’espace de travail. Quand la clé API n’a plus de crédit, elle continue avec votre forfait.",
+				"error": "Impossible d’enregistrer ce réglage."
+			}
 		},
 		"mcp": {
 			"title": "Outils",
@@ -765,6 +770,8 @@
 			"defaultImage": "Image par défaut",
 			"volumeMounts": "Montages de volumes (facultatif)",
 			"useServerProxy": "Utiliser le proxy du serveur",
+			"dockerAccess": "Accès à Docker",
+			"dockerAccessHint": "Monte le socket Docker de la machine des sandboxes, pour construire et lancer les images des codebases. Les agents contrôlent alors cette machine : à réserver à un serveur de confiance. S'applique aux nouvelles sandboxes.",
 			"gcsBucket": "Bucket GCS (facultatif)",
 			"snapshotPrefix": "Préfixe des snapshots",
 			"allowEgress": "Autoriser le trafic sortant",

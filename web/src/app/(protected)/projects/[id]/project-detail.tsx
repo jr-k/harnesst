@@ -147,7 +147,7 @@ type FolderDialogState = {
 const viewStorageKey = (workspaceId: string, projectId: string) =>
 	`harnesst:project-view:v2:${workspaceId}:${projectId}`;
 
-const PROJECT_TABS: ProjectTab[] = ["explorer", "prompt", "context"];
+const PROJECT_TABS: ProjectTab[] = ["home", "explorer", "prompt", "context"];
 
 type DetailT = ReturnType<typeof useTranslations<"projects.detail">>;
 
@@ -1492,10 +1492,21 @@ export default function ProjectDetailView({
 	const [storedView, setStoredView] = useState<ProjectView>(
 		requestedView === "directory" ? "directory" : "split",
 	);
+	const homeFileId =
+		detail.homeContextFileId &&
+		detail.contextFiles.some((file) => file.id === detail.homeContextFileId)
+			? detail.homeContextFileId
+			: null;
+	// A project with a home page opens on it, unless a link targets a folder.
+	const defaultTab: ProjectTab =
+		homeFileId && !requestedFolderId ? "home" : "explorer";
 	const requestedTab = searchParams.get("tab");
-	const tab: ProjectTab = PROJECT_TABS.includes(requestedTab as ProjectTab)
-		? (requestedTab as ProjectTab)
-		: "explorer";
+	const tab: ProjectTab =
+		requestedTab === "home" && !homeFileId
+			? "explorer"
+			: PROJECT_TABS.includes(requestedTab as ProjectTab)
+				? (requestedTab as ProjectTab)
+				: defaultTab;
 	const requestedContextFileId = searchParams.get("file");
 	const view: ProjectView =
 		requestedView === "directory" || requestedView === "split"
@@ -1584,7 +1595,7 @@ export default function ProjectDetailView({
 
 	const setTab = (next: ProjectTab) => {
 		const params = new URLSearchParams(searchParams.toString());
-		if (next === "explorer") params.delete("tab");
+		if (next === defaultTab) params.delete("tab");
 		else params.set("tab", next);
 		router.replace(`?${params.toString()}`, { scroll: false });
 	};
@@ -1724,6 +1735,12 @@ export default function ProjectDetailView({
 		const params = new URLSearchParams(searchParams.toString());
 		params.set("tab", "context");
 		params.set("file", fileId);
+		router.replace(`?${params.toString()}`, { scroll: false });
+	};
+	const setContextFile = (fileId: string | null) => {
+		const params = new URLSearchParams(searchParams.toString());
+		if (fileId) params.set("file", fileId);
+		else params.delete("file");
 		router.replace(`?${params.toString()}`, { scroll: false });
 	};
 
@@ -2218,7 +2235,10 @@ export default function ProjectDetailView({
 					detail={detail}
 					tab={tab}
 					onTabChange={setTab}
+					homeFileId={homeFileId}
 					contextFileId={requestedContextFileId}
+					onContextFileChange={setContextFile}
+					onOpenContextFile={openContextFile}
 					leading={
 						<>
 							<ProjectIdentityHeading project={detail} />

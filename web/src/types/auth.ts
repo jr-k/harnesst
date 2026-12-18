@@ -27,6 +27,8 @@ export interface CurrentUser {
 	newConversationAgent: NewConversationAgent;
 	/** Desktop only: Computer actions run without asking for approval. */
 	autoApproveComputerTools: boolean;
+	/** Continue a run on the other credential when one runs out of quota. */
+	modelCredentialFallback: boolean;
 	timezone: string | null;
 	/** Interface language; null follows the browser. */
 	language: Locale | null;

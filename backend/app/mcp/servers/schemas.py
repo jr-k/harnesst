@@ -8,6 +8,7 @@ from sqlmodel import Field, SQLModel
 
 from app.mcp.compatibility import OAuthRedirectMode
 from app.mcp.servers.models import (
+    MCP_ACCOUNT_LABEL_MAX_LENGTH,
     MCPAuthType,
     MCPCredentialScope,
     ServiceCredentialProvider,
@@ -390,3 +391,55 @@ class ConnectionTestResult(SQLModel):
     oauth_sign_in_url: str | None = None
     credentials_required: bool = False
     error: str | None = None
+
+
+def _normalize_account_label(value: str) -> str:
+    normalized = " ".join(value.split())
+    if not normalized:
+        raise ValueError("label must not be empty")
+    if len(normalized) > MCP_ACCOUNT_LABEL_MAX_LENGTH:
+        raise ValueError(
+            f"label must be at most {MCP_ACCOUNT_LABEL_MAX_LENGTH} characters"
+        )
+    return normalized
+
+
+class MCPServerAccountCreate(SQLModel):
+    label: str | None = None
+
+    @field_validator("label")
+    @classmethod
+    def _label(cls, value: str | None) -> str | None:
+        return _normalize_account_label(value) if value is not None else None
+
+
+class MCPServerAccountPatch(SQLModel):
+    label: str
+
+    @field_validator("label")
+    @classmethod
+    def _label(cls, value: str) -> str:
+        return _normalize_account_label(value)
+
+
+class MCPServerAccountResponse(SQLModel):
+    """One of the caller's OAuth accounts on a server. The first account has
+    no ``id`` and no ``label``: it is the server's own connection."""
+
+    id: UUID | None = None
+    mcp_server_id: UUID
+    label: str | None = None
+    identity: str | None = None
+    connected: bool
+    # The name its tools carry in a run: ``{server}_{tool}`` for the first
+    # account, ``{server} {label}`` for the others.
+    tool_prefix: str
+
+
+class MCPServerAccountAuthorization(SQLModel):
+    """An account and, unless it is already connected, where to authorize it."""
+
+    account: MCPServerAccountResponse
+    auth_url: str | None = None
+    oauth_redirect_mode: OAuthRedirectMode = OAuthRedirectMode.hosted_callback
+    oauth_sign_in_url: str | None = None

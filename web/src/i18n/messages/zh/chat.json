@@ -274,7 +274,11 @@
 			"dialogDescription": "选择驱动此聊天的模型",
 			"search": "搜索模型…",
 			"empty": "未找到模型。",
-			"configure": "配置模型"
+			"configure": "配置模型",
+			"providers": "提供商",
+			"results": "结果",
+			"modelCount": "{count} 个模型",
+			"default": "默认"
 		},
 		"readOnly": "此对话为只读",
 		"waitForRun": "请等待当前运行结束",

@@ -15,6 +15,7 @@ from app.projects.models import (
     ProjectImageDB,
     ProjectTeamDB,
     ProjectUserFavoriteDB,
+    ProjectUserHomeDB,
     ProjectUserPositionDB,
 )
 from app.repository import BaseRepository
@@ -184,6 +185,38 @@ class ProjectRepository(BaseRepository[ProjectDB]):
             col(ProjectUserFavoriteDB.project_id) == project_id,
         )
         await self.db.execute(delete_stmt)
+
+    async def get_user_home_file_id(
+        self, user_id: UUID, project_id: UUID
+    ) -> UUID | None:
+        stmt = select(ProjectUserHomeDB.context_file_id).where(
+            col(ProjectUserHomeDB.user_id) == user_id,
+            col(ProjectUserHomeDB.project_id) == project_id,
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def set_user_home(
+        self, user_id: UUID, project_id: UUID, context_file_id: UUID | None
+    ) -> None:
+        if context_file_id is None:
+            delete_stmt = delete(ProjectUserHomeDB).where(
+                col(ProjectUserHomeDB.user_id) == user_id,
+                col(ProjectUserHomeDB.project_id) == project_id,
+            )
+            await self.db.execute(delete_stmt)
+            return
+        insert_stmt = pg_insert(ProjectUserHomeDB).values(
+            user_id=user_id, project_id=project_id, context_file_id=context_file_id
+        )
+        upsert_stmt = insert_stmt.on_conflict_do_update(
+            index_elements=["user_id", "project_id"],
+            set_={
+                "context_file_id": insert_stmt.excluded.context_file_id,
+                "updated_at": func.now(),
+            },
+        )
+        await self.db.execute(upsert_stmt)
 
     async def list_team_ids(self, project_id: UUID) -> list[UUID]:
         stmt = select(ProjectTeamDB.team_id).where(

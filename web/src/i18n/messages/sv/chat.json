@@ -274,7 +274,11 @@
 			"dialogDescription": "Välj modellen som driver den här chatten",
 			"search": "Sök modeller…",
 			"empty": "Inga modeller hittades.",
-			"configure": "Konfigurera modeller"
+			"configure": "Konfigurera modeller",
+			"providers": "Leverantörer",
+			"results": "Resultat",
+			"modelCount": "{count, plural, one {# modell} other {# modeller}}",
+			"default": "Standard"
 		},
 		"readOnly": "Konversationen är skrivskyddad",
 		"waitForRun": "Vänta tills den aktuella körningen är klar",

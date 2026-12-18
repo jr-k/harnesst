@@ -19,6 +19,7 @@ interface AgentReadyState {
 export function useAgentConnectionStatus(
 	agentId: string | undefined,
 	resources?: ThreadResourceSettings,
+	codebaseId?: string | null,
 ): AgentReadyState {
 	const [ready, setReady] = useState<boolean | null>(null);
 	const [acceptsFiles, setAcceptsFiles] = useState(false);
@@ -33,7 +34,7 @@ export function useAgentConnectionStatus(
 		const requestId = ++requestIdRef.current;
 		if (!requestedAgentId) return;
 		await agentsApi
-			.getAgentReadiness(requestedAgentId, resources)
+			.getAgentReadiness(requestedAgentId, resources, codebaseId)
 			.then((readiness) => {
 				if (requestId !== requestIdRef.current) return;
 				setReady(readiness.ready);
@@ -52,7 +53,7 @@ export function useAgentConnectionStatus(
 				setDetail(getTranslator("hooks")("agentConnectionStatus.checkFailed"));
 				setResolvedAgentId(requestedAgentId);
 			});
-	}, [agentId, resources]);
+	}, [agentId, resources, codebaseId]);
 
 	useEffect(() => {
 		void refetch();

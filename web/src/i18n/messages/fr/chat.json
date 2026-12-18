@@ -4,7 +4,8 @@
 		"chooseAgentLabel": "Choisir un agent. Balayez vers le haut pour l’agent suivant ou vers le bas pour l’agent précédent. Agent actuel : {name}",
 		"swipeHint": "Balayez vers le haut ou le bas pour changer d’agent",
 		"loadingAgent": "Chargement de l’agent",
-		"prompt": "Posez-moi une question pour commencer"
+		"prompt": "Posez-moi une question pour commencer",
+		"codebasePrompt": "Posez une question sur {name}, ou décrivez une modification"
 	},
 	"readiness": {
 		"sandboxUnavailable": "La sandbox de cet agent n’est pas disponible pour le moment.",
@@ -136,7 +137,9 @@
 		"serverConnectedFallback": "Serveur connecté",
 		"enabledCount": "<strong>{enabled}</strong> sur {total} activés",
 		"noMatches": "Aucun résultat",
-		"noMatchesDescription": "Aucune ressource ne correspond à « {query} »."
+		"noMatchesDescription": "Aucune ressource ne correspond à « {query} ».",
+		"firstAccount": "Compte principal",
+		"accountNotConnected": "Non connecté"
 	},
 	"composer": {
 		"billing": {
@@ -274,7 +277,11 @@
 			"dialogDescription": "Choisissez le modèle utilisé pour cette discussion",
 			"search": "Rechercher des modèles…",
 			"empty": "Aucun modèle trouvé.",
-			"configure": "Configurer les modèles"
+			"configure": "Configurer les modèles",
+			"providers": "Fournisseurs",
+			"results": "Résultats",
+			"modelCount": "{count, plural, =0 {Aucun modèle} one {# modèle} other {# modèles}}",
+			"default": "Par défaut"
 		},
 		"readOnly": "Cette conversation est en lecture seule",
 		"waitForRun": "Attendez la fin de l’exécution en cours",

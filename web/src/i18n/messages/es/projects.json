@@ -17,8 +17,7 @@
 		"imageOmitted": "[Imagen omitida]",
 		"preview": "Vista previa",
 		"edit": "Editar",
-		"source": "Código fuente",
-		"emptyEditable": "{label} Haz doble clic para editarlo."
+		"source": "Código fuente"
 	},
 	"folderDialog": {
 		"saveFailed": "No se pudo guardar la carpeta.",

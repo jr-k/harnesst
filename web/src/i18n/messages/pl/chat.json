@@ -274,7 +274,11 @@
 			"dialogDescription": "Wybierz model obsługujący ten czat",
 			"search": "Szukaj modeli…",
 			"empty": "Nie znaleziono modeli.",
-			"configure": "Konfiguruj modele"
+			"configure": "Konfiguruj modele",
+			"providers": "Dostawcy",
+			"results": "Wyniki",
+			"modelCount": "{count, plural, one {# model} few {# modele} many {# modeli} other {# modelu}}",
+			"default": "Domyślny"
 		},
 		"readOnly": "Ta rozmowa jest tylko do odczytu",
 		"waitForRun": "Poczekaj na zakończenie bieżącego uruchomienia",

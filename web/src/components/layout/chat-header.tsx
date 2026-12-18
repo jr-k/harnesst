@@ -36,6 +36,7 @@ import {
 	useChatHeaderStore,
 } from "@/stores/chat-header-store";
 import { useModelsStore } from "@/stores/models-store";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useUserStore } from "@/stores/user-store";
 import * as modelsApi from "@/lib/api/resources/models";
@@ -49,6 +50,7 @@ import type {
 } from "@/types/models";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
+import { CodebaseGlyph } from "@/components/codebases/codebase-glyph";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import {
 	HoverCard,
@@ -714,6 +716,20 @@ export function useChatHeaderProject(
 	);
 }
 
+/** Publishes the codebase the conversation works on to the header. */
+export function useChatHeaderCodebase(codebaseId: string | null) {
+	const setCodebaseId = useChatHeaderStore((state) => state.setCodebaseId);
+	useEffect(() => {
+		setCodebaseId(codebaseId);
+	}, [codebaseId, setCodebaseId]);
+	useEffect(
+		() => () => {
+			setCodebaseId(null);
+		},
+		[setCodebaseId],
+	);
+}
+
 /**
  * Breadcrumb leading the header title: project, then folder. Desktop only
  * beside a title; `standalone` (no title yet) shows it everywhere.
@@ -813,6 +829,50 @@ function ProjectCrumb({ standalone = false }: { standalone?: boolean }) {
 					</TooltipContent>
 				</Tooltip>
 			)}
+			{!standalone && (
+				<span aria-hidden className="text-ghost dark:text-panel-dim">
+					/
+				</span>
+			)}
+		</span>
+	);
+}
+
+/** The codebase the conversation works on, beside the project crumb. */
+function CodebaseCrumb({ standalone = false }: { standalone?: boolean }) {
+	const t = useTranslations("layout.chatHeader.codebase");
+	const codebaseId = useChatHeaderStore((state) => state.codebaseId);
+	const codebase = useCodebasesStore((state) =>
+		codebaseId ? state.codebases.find((candidate) => candidate.id === codebaseId) : undefined,
+	);
+	const fetchCodebases = useCodebasesStore((state) => state.fetchCodebases);
+	useEffect(() => {
+		if (codebaseId) void fetchCodebases();
+	}, [codebaseId, fetchCodebases]);
+	if (!codebase) return null;
+	return (
+		<span
+			className={
+				standalone
+					? "flex min-w-0 max-w-72 items-center"
+					: "hidden min-w-0 max-w-64 shrink items-center gap-2 md:flex"
+			}
+		>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<Link
+						href={`/code/${codebase.id}`}
+						aria-label={t("openAria", { name: codebase.name })}
+						className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12.5px] font-semibold text-subtle transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:bg-white/5 dark:text-muted-foreground dark:hover:text-panel-terminal"
+					>
+						<CodebaseGlyph codebase={codebase} className="size-3.5" iconClassName="size-3.5" />
+						<span className="truncate">{codebase.name}</span>
+					</Link>
+				</TooltipTrigger>
+				<TooltipContent side="bottom" sideOffset={7}>
+					{t("open")}
+				</TooltipContent>
+			</Tooltip>
 			{!standalone && (
 				<span aria-hidden className="text-ghost dark:text-panel-dim">
 					/
@@ -1326,6 +1386,7 @@ export function ChatTitleBarActions() {
 			<HeaderLeadingActionsSlot />
 			<span className="hidden lg:contents">
 				<ProjectCrumb standalone />
+				<CodebaseCrumb standalone />
 			</span>
 			{triggerName ? (
 				triggerId ? (
@@ -1404,6 +1465,7 @@ export function ChatHeader() {
 		return (
 			<HeaderBar className="text-[14px]">
 				<ProjectCrumb />
+				<CodebaseCrumb />
 				{agentName ? (
 					<span
 						title={t("startedByTrigger", { agent: agentName })}
@@ -1459,6 +1521,7 @@ export function ChatHeader() {
 		return (
 			<HeaderBar>
 				<ProjectCrumb standalone />
+				<CodebaseCrumb standalone />
 			</HeaderBar>
 		);
 	}
@@ -1466,6 +1529,7 @@ export function ChatHeader() {
 	return (
 		<HeaderBar>
 			<ProjectCrumb />
+			<CodebaseCrumb />
 			<AgentAvatar
 				agentId={agentId}
 				name={agentName}

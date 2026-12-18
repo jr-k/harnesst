@@ -232,6 +232,10 @@
 					"label": "Conversas",
 					"description": "Mostrando apenas conversas"
 				},
+				"codebases": {
+					"label": "Código",
+					"description": "Mostrando apenas conversas de código"
+				},
 				"triggers": {
 					"label": "Execuções de gatilhos",
 					"description": "Mostrando apenas execuções de gatilhos"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "agora",
+		"needsYou": "Aguardando você",
 		"today": "Hoje",
 		"yesterday": "Ontem",
 		"lastWeek": "Últimos 7 dias",
@@ -288,7 +293,12 @@
 		"threads": "Conversas",
 		"projects": "Projetos",
 		"unreadCount": "{count} não lidas",
-		"recentThreads": "Conversas recentes",
+		"readTabs": {
+			"label": "Estado de leitura",
+			"all": "Todas",
+			"unread": "Não lidas",
+			"empty": "Nenhuma conversa não lida"
+		},
 		"viewAll": "Ver todas as conversas",
 		"archivedAgent": "Agente arquivado",
 		"lastRunFailed": "A última execução falhou",

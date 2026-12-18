@@ -14,6 +14,8 @@ from app.agents.run_spec import RunSpec
 from app.artifacts.files import decode_text, is_text_mime
 from app.artifacts.service import ArtifactService, attachment_mime
 from app.artifacts.settings import artifact_settings
+from app.codebases.access import is_codebase_visible
+from app.codebases.repository import CodebaseRepository
 from app.database import get_checkpointer, get_db
 from app.exceptions import DomainValidationError, NotFoundError
 from app.model_providers.service import ModelService
@@ -159,12 +161,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         thread_ids: list[UUID] | None = None,
         project_id: UUID | None = None,
         folder_id: UUID | None = None,
+        codebase_id: UUID | None = None,
         placement: ThreadPlacementFilter = "all",
         include_api: bool = False,
         read_status: ThreadReadFilter = "all",
         completion: ThreadCompletionFilter = "all",
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
+        has_codebase: bool | None = None,
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: ThreadOrder = "created",
@@ -192,12 +196,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             thread_ids=thread_ids,
             project_id=project_id,
             folder_id=folder_id,
+            codebase_id=codebase_id,
             placement=placement,
             include_api=include_api,
             read_status=read_status,
             completion=completion,
             source=source,
             exclude_source=exclude_source,
+            has_codebase=has_codebase,
             created_from=created_from,
             created_before=created_before,
             order=order,
@@ -307,6 +313,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             )
         elif data.folder_id is not None and data.project_id is None:
             raise DomainValidationError("A folder requires a project")
+        if data.codebase_id is not None:
+            codebase = await CodebaseRepository(self.db, self.workspace_id).get_scoped(
+                data.codebase_id
+            )
+            if codebase is None or not await is_codebase_visible(
+                self.db, codebase, user_id
+            ):
+                raise NotFoundError("Codebase not found")
         spec = await AgentRepository(self.db, self.workspace_id).get_run_spec(
             data.agent_id
         )
@@ -431,6 +445,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                     "disabled_sandbox_ids",
                     "disabled_subagent_ids",
                     "disabled_mcp_tools",
+                    "disabled_mcp_account_ids",
                 },
             ),
             model_id=model_id,
@@ -448,6 +463,10 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             disabled_sandbox_ids=disabled_sandbox_ids,
             disabled_subagent_ids=disabled_subagent_ids,
             disabled_mcp_tools=disabled_mcp_tools,
+            disabled_mcp_account_ids=[
+                str(account_id)
+                for account_id in dict.fromkeys(data.disabled_mcp_account_ids)
+            ],
         )
         self.db.add(thread)
         await self.db.flush()
@@ -470,6 +489,13 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 self.db,
                 workspace_id=self.workspace_id,
                 kind=WorkspaceEventKind.projects,
+            )
+        if thread.codebase_id is not None:
+            await stage_workspace_event(
+                self.db,
+                workspace_id=self.workspace_id,
+                kind=WorkspaceEventKind.codebases,
+                target_user_id=user_id,
             )
         # Compute (not default) the availability flag: creating a thread on a
         # disabled model is possible via the API, and the schema default
@@ -745,6 +771,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             disabled_sandbox_ids,
             disabled_subagent_ids,
             data.tool_mode,
+            (
+                [
+                    str(account_id)
+                    for account_id in dict.fromkeys(data.disabled_mcp_account_ids)
+                ]
+                if data.disabled_mcp_account_ids is not None
+                else thread.disabled_mcp_account_ids
+            ),
         )
         return await self.get_with_agent(thread_id, thread.user_id)
 
@@ -955,12 +989,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             code_mode_enabled=source.code_mode_enabled,
             project_id=source.project_id,
             folder_id=source.folder_id,
+            codebase_id=source.codebase_id,
             notifications_enabled=source.notifications_enabled,
             disabled_mcp_server_ids=list(source.disabled_mcp_server_ids),
             disabled_skill_ids=list(source.disabled_skill_ids),
             disabled_sandbox_ids=list(source.disabled_sandbox_ids),
             disabled_subagent_ids=list(source.disabled_subagent_ids),
             disabled_mcp_tools=dict(source.disabled_mcp_tools),
+            disabled_mcp_account_ids=list(source.disabled_mcp_account_ids),
         )
         self.db.add(fork)
         await self.db.flush()
@@ -1188,8 +1224,9 @@ def get_thread_service(
 
 
 def get_thread_service_before_response(
-    # A memory toggle is immediately actionable by the next queued run. Close
-    # its transaction before responding so the worker cannot read the old flag.
+    # The next request acts on the result at once (a queued run reads a memory
+    # toggle, the client works in a thread it just created). Close the
+    # transaction before responding so it cannot read the old state.
     db: AsyncSession = Depends(get_db, scope="function"),
     workspace_id: UUID = Depends(get_active_workspace_id),
 ) -> ThreadService:

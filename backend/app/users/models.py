@@ -76,6 +76,9 @@ class UserDB(UserBase, BaseDBModel, table=True):
     computer_sudo_password_encrypted: str | None = Field(default=None, nullable=True)
     # Desktop only: commands use sudo with the saved password without asking.
     auto_approve_computer_sudo: bool = Field(default=False, nullable=False)
+    # A run whose subscription hits its plan limit continues on the workspace
+    # API key, and one whose API key is out of credit on the subscription.
+    model_credential_fallback: bool = Field(default=False, nullable=False)
     new_conversation_agent: NewConversationAgent = Field(
         default=NewConversationAgent.default,
         sa_column=Column(

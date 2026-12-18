@@ -45,6 +45,7 @@ from app.users.schemas import (
     InstanceUserMembershipResponse,
     InstanceUserResponse,
     LanguagePreference,
+    ModelCredentialFallbackPreference,
     NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
@@ -188,6 +189,15 @@ class UserService(BaseService[UserDB, UserRepository]):
         self, user: UserDB, data: ComputerApprovalPreference
     ) -> UserDB:
         user.auto_approve_computer_tools = data.auto_approve
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def update_model_credential_fallback(
+        self, user: UserDB, data: ModelCredentialFallbackPreference
+    ) -> UserDB:
+        user.model_credential_fallback = data.enabled
         self.db.add(user)
         await self.db.flush()
         await self.db.refresh(user)

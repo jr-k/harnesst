@@ -36,6 +36,9 @@ interface ChatHeaderState {
   setCost: (cost: ThreadCost | null) => void;
   project: ChatHeaderProject | null;
   setProject: (project: ChatHeaderProject | null) => void;
+  /** The codebase a conversation works on (or will be created on). */
+  codebaseId: string | null;
+  setCodebaseId: (codebaseId: string | null) => void;
   /** Set by the thread's side panel: shows the project's context or
    *  instructions beside the conversation. */
   openProjectPanel: ((view: "context" | "instructions") => void) | null;
@@ -88,6 +91,10 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
   setProject: (project) => {
     set({ project });
   },
+  codebaseId: null,
+  setCodebaseId: (codebaseId) => {
+    set({ codebaseId });
+  },
   openProjectPanel: null,
   setOpenProjectPanel: (openProjectPanel) => {
     set({ openProjectPanel });
@@ -132,6 +139,7 @@ export const useChatHeaderStore = create<ChatHeaderState>((set) => ({
       triggerRunAt: null,
       cost: null,
       project: null,
+      codebaseId: null,
     });
   },
 }));

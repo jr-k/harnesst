@@ -58,6 +58,7 @@ from app.projects.schemas import (
     ProjectFolderPatch,
     ProjectFolderResponse,
     ProjectFolderSearchResponse,
+    ProjectHome,
     ProjectOrder,
     ProjectPatch,
     ProjectResponse,
@@ -520,6 +521,18 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         await self._stage_events()
         return await self._response(project, user)
 
+    async def set_home(
+        self, project_id: UUID, data: ProjectHome, user: UserDB
+    ) -> ProjectHome:
+        """Set or clear the caller's own home page of a project."""
+        project = await self.get_visible(project_id, user)
+        if data.context_file_id is not None:
+            row = await self.repository.get_context_file(data.context_file_id)
+            if row is None or row.project_id != project.id:
+                raise NotFoundError("Project context file not found")
+        await self.repository.set_user_home(user.id, project.id, data.context_file_id)
+        return ProjectHome(context_file_id=data.context_file_id)
+
     async def get_image(self, project_id: UUID, user: UserDB) -> ProjectImageDB:
         project = await self.get_visible(project_id, user)
         image = await self.repository.get_image(project.id)
@@ -571,6 +584,9 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 ProjectContextFolderResponse.model_validate(folder)
                 for folder in context_folders
             ],
+            home_context_file_id=await self.repository.get_user_home_file_id(
+                user.id, project.id
+            ),
         )
 
     async def create(self, data: ProjectCreate, owner: UserDB) -> ProjectResponse:

@@ -283,6 +283,8 @@ export interface ProjectDetail extends ProjectTree {
 	revision: number;
 	contextFiles: ProjectContextFileSummary[];
 	contextFolders: ProjectContextFolder[];
+	/** The caller's own home page, a context file of this project. */
+	homeContextFileId: string | null;
 }
 
 export interface ProjectConfigUpdate {

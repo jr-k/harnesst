@@ -232,6 +232,10 @@
 					"label": "बातचीत",
 					"description": "केवल बातचीत दिखाई जा रही हैं"
 				},
+				"codebases": {
+					"label": "कोड",
+					"description": "केवल कोड वार्तालाप दिखाए जा रहे हैं"
+				},
 				"triggers": {
 					"label": "ट्रिगर रन",
 					"description": "केवल ट्रिगर रन दिखाए जा रहे हैं"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "अभी",
+		"needsYou": "आपकी ज़रूरत है",
 		"today": "आज",
 		"yesterday": "कल",
 		"lastWeek": "पिछले 7 दिन",
@@ -288,7 +293,12 @@
 		"threads": "बातचीत",
 		"projects": "प्रोजेक्ट",
 		"unreadCount": "{count} अपठित",
-		"recentThreads": "हाल की बातचीत",
+		"readTabs": {
+			"label": "पढ़ने की स्थिति",
+			"all": "सभी",
+			"unread": "अपठित",
+			"empty": "कोई अपठित बातचीत नहीं"
+		},
 		"viewAll": "सभी बातचीत देखें",
 		"archivedAgent": "संग्रहीत एजेंट",
 		"lastRunFailed": "पिछला रन विफल रहा",

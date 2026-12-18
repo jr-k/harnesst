@@ -550,6 +550,7 @@ async def is_ready(
     disabled_subagent_ids: list[UUID] | None = Query(default=None),
     force_enable_all_capabilities: bool | None = Query(default=None),
     tool_mode: ThreadToolMode | None = Query(default=None),
+    codebase_id: UUID | None = Query(default=None),
     current_user: UserDB = Depends(get_current_user),
     service: AgentService = Depends(get_agent_service),
 ):
@@ -566,6 +567,7 @@ async def is_ready(
         ),
         force_disable_all_capabilities=tool_mode is ThreadToolMode.no_tools,
         inherit_agent_tool_mode=tool_mode is None,
+        codebase_id=codebase_id,
     )
 
 

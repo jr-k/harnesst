@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Image",
 		"hint": "JPEG, PNG or WebP, cropped to 512×512",
-		"replace": "Replace"
+		"replace": "Replace",
+		"dropHere": "Drop image here"
 	},
 	"calendar": {
 		"previousMonth": "Previous month",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Thread initiated from {source}"
 	},
 	"threadBadge": {
-		"new": "New",
-		"awaitingApproval": "Waiting for your approval"
+		"new": "Unread",
+		"awaitingApproval": "Waiting for your reply"
 	},
 	"toolState": {
 		"alwaysAllow": "Always allow",

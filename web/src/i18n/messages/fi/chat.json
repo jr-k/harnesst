@@ -274,7 +274,11 @@
 			"dialogDescription": "Valitse tätä keskustelua käyttävä malli",
 			"search": "Hae malleja…",
 			"empty": "Malleja ei löytynyt.",
-			"configure": "Määritä mallit"
+			"configure": "Määritä mallit",
+			"providers": "Palveluntarjoajat",
+			"results": "Tulokset",
+			"modelCount": "{count, plural, one {# malli} other {# mallia}}",
+			"default": "Oletus"
 		},
 		"readOnly": "Tämä keskustelu on vain luku -tilassa",
 		"waitForRun": "Odota nykyisen suorituksen päättymistä",

@@ -107,6 +107,19 @@ jobs:
       registry: ghcr
       version: ${{ needs.release-please.outputs.version }}
 
+  publish-sandbox-github:
+    needs: release-please
+    if: needs.release-please.outputs.released == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-publish.yml
+    secrets: inherit
+    with:
+      component: sandbox
+      registry: ghcr
+      version: ${{ needs.release-please.outputs.version }}
+
   publish-web-github:
     needs: release-please
     if: needs.release-please.outputs.released == 'true'

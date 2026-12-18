@@ -892,6 +892,7 @@ async def test_disconnect_all_processes_harnesst_last(service, mock_repo, monkey
     )
     harnesst.auth_type = MCPAuthType.oauth2
     mock_repo.list_by_ids = AsyncMock(return_value=[regular, harnesst])
+    mock_repo.list_user_accounts = AsyncMock(return_value=[])
     factory = MagicMock()
     factory.list_connected_server_ids = AsyncMock(
         return_value=[str(regular_id), str(harnesst_id)]

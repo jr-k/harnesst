@@ -17,8 +17,7 @@
 		"imageOmitted": "[Image omitted]",
 		"preview": "Preview",
 		"edit": "Edit",
-		"source": "Source",
-		"emptyEditable": "{label} Double-click to edit it."
+		"source": "Source"
 	},
 	"folderDialog": {
 		"saveFailed": "The folder could not be saved.",
@@ -109,10 +108,26 @@
 		"readOnly": "You have read-only access to this project."
 	},
 	"tabs": {
+		"home": "Home",
+		"setHome": "Choose a home page",
 		"explorer": "Explorer",
 		"instructions": "Instructions",
 		"context": "Context",
 		"unsavedChanges": "Unsaved changes"
+	},
+	"home": {
+		"options": "Home page options",
+		"change": "Change home page",
+		"openInContext": "Open in Context",
+		"remove": "Remove home page",
+		"saveFailed": "Couldn't update the home page.",
+		"picker": {
+			"title": "Choose a home page",
+			"description": "This context file opens first when you visit the project. Only you see this choice.",
+			"searchPlaceholder": "Search context files",
+			"noMatch": "No context file matches your search.",
+			"current": "Current home page"
+		}
 	},
 	"dateEditor": {
 		"pickLabel": "Pick a date for {label}",

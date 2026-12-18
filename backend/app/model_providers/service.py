@@ -424,6 +424,28 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             context_window=entry.context_window,
         )
 
+    async def ensure_alternate(
+        self, resolved: ResolvedModel, reasoning_effort: str | None = None
+    ) -> ResolvedModel | None:
+        """The same model paid by the other credential: the workspace key when
+        `resolved` runs on the user's subscription, the subscription when it
+        runs on the key. None when that credential cannot serve it."""
+        other = (
+            ModelCredentialSource.api_key
+            if resolved.subscription is not None
+            else ModelCredentialSource.account
+        )
+        try:
+            alternate = await self.ensure_available(
+                resolved.model_id, reasoning_effort, credential_source=other
+            )
+        except ModelUnavailableError:
+            return None
+        # The choice is clamped: a credential that is missing yields the same one.
+        if (alternate.subscription is None) == (resolved.subscription is None):
+            return None
+        return alternate
+
     @staticmethod
     async def _declared_effort_levels(model_id: str | None) -> list[str]:
         whitelist = await get_whitelist()

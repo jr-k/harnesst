@@ -16,6 +16,8 @@ interface ThreadsState {
 	tabThreads: Thread[];
 	/** Server-side total for the current user; drives hasMoreThreads. */
 	total: number;
+	/** The first page has loaded at least once in this workspace. */
+	isInitialized: boolean;
 	isLoadingMore: boolean;
 	/** Fetch the first page, replacing the current list. */
 	fetchThreads: () => Promise<void>;
@@ -71,6 +73,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 	threads: [],
 	tabThreads: [],
 	total: 0,
+	isInitialized: false,
 	isLoadingMore: false,
 	fetchThreads: async () => {
 		await get().refreshThreads();
@@ -103,7 +106,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					order: "activity",
 				});
 				if (isCurrentWorkspaceGeneration(generation)) {
-					set({ threads: page.items, total: page.total });
+					set({ threads: page.items, total: page.total, isInitialized: true });
 				}
 			} catch (error) {
 				console.error("Error fetching threads:", error);
@@ -130,6 +133,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 							),
 						],
 						total: page.total,
+						isInitialized: true,
 					};
 				});
 			} catch (error) {

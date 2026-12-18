@@ -17,8 +17,7 @@
 		"imageOmitted": "[Imagem omitida]",
 		"preview": "Prévia",
 		"edit": "Editar",
-		"source": "Código-fonte",
-		"emptyEditable": "{label} Clique duas vezes para editar."
+		"source": "Código-fonte"
 	},
 	"folderDialog": {
 		"saveFailed": "Não foi possível salvar a pasta.",

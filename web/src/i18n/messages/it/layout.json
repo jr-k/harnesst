@@ -232,6 +232,10 @@
 					"label": "Conversazioni",
 					"description": "Vengono mostrate solo le conversazioni"
 				},
+				"codebases": {
+					"label": "Codice",
+					"description": "Vengono mostrate solo le conversazioni sul codice"
+				},
 				"triggers": {
 					"label": "Esecuzioni dei trigger",
 					"description": "Vengono mostrate solo le esecuzioni dei trigger"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "ora",
+		"needsYou": "Ti aspettano",
 		"today": "Oggi",
 		"yesterday": "Ieri",
 		"lastWeek": "Ultimi 7 giorni",
@@ -288,7 +293,12 @@
 		"threads": "Conversazioni",
 		"projects": "Progetti",
 		"unreadCount": "{count} non lette",
-		"recentThreads": "Conversazioni recenti",
+		"readTabs": {
+			"label": "Stato di lettura",
+			"all": "Tutte",
+			"unread": "Non lette",
+			"empty": "Nessuna conversazione non letta"
+		},
 		"viewAll": "Vedi tutte le conversazioni",
 		"archivedAgent": "Agente archiviato",
 		"lastRunFailed": "L’ultima esecuzione non è riuscita",

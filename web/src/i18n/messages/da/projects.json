@@ -17,8 +17,7 @@
 		"imageOmitted": "[Billede udeladt]",
 		"preview": "Forhåndsvisning",
 		"edit": "Rediger",
-		"source": "Kilde",
-		"emptyEditable": "{label} Dobbeltklik for at redigere."
+		"source": "Kilde"
 	},
 	"folderDialog": {
 		"saveFailed": "Mappen kunne ikke gemmes.",

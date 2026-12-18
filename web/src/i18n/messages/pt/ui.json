@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Imagem",
 		"hint": "JPEG, PNG ou WebP, recortada em 512×512",
-		"replace": "Substituir"
+		"replace": "Substituir",
+		"dropHere": "Solte a imagem aqui"
 	},
 	"calendar": {
 		"previousMonth": "Mês anterior",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Conversa iniciada a partir de: {source}"
 	},
 	"threadBadge": {
-		"new": "Nova",
-		"awaitingApproval": "Aguardando sua aprovação"
+		"new": "Não lida",
+		"awaitingApproval": "Aguardando sua resposta"
 	},
 	"toolState": {
 		"alwaysAllow": "Sempre permitir",

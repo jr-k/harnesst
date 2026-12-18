@@ -193,6 +193,16 @@ export async function updateComputerApprovals(
 	return response.data.autoApprove;
 }
 
+export async function updateModelCredentialFallback(
+	enabled: boolean,
+): Promise<boolean> {
+	const response = await api.put<{ enabled: boolean }>(
+		"/users/me/model-credential-fallback",
+		{ enabled },
+	);
+	return response.data.enabled;
+}
+
 export async function changePassword(payload: {
 	currentPassword: string | null;
 	newPassword: string;

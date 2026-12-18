@@ -17,8 +17,7 @@
 		"imageOmitted": "[ละรูปภาพไว้]",
 		"preview": "ตัวอย่าง",
 		"edit": "แก้ไข",
-		"source": "ซอร์ส",
-		"emptyEditable": "{label} ดับเบิลคลิกเพื่อแก้ไข"
+		"source": "ซอร์ส"
 	},
 	"folderDialog": {
 		"saveFailed": "บันทึกโฟลเดอร์ไม่ได้",

@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "画像",
 		"hint": "JPEG、PNG、WebP（512×512 に切り抜かれます）",
-		"replace": "置き換える"
+		"replace": "置き換える",
+		"dropHere": "ここに画像をドロップ"
 	},
 	"calendar": {
 		"previousMonth": "前の月",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "{source}から開始された会話"
 	},
 	"threadBadge": {
-		"new": "新規",
-		"awaitingApproval": "あなたの承認待ち"
+		"new": "未読",
+		"awaitingApproval": "あなたの返答待ち"
 	},
 	"toolState": {
 		"alwaysAllow": "常に許可",

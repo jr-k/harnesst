@@ -232,6 +232,10 @@
 					"label": "Rozmowy",
 					"description": "Wyświetlane są tylko rozmowy"
 				},
+				"codebases": {
+					"label": "Kod",
+					"description": "Wyświetlane są tylko rozmowy o kodzie"
+				},
 				"triggers": {
 					"label": "Uruchomienia wyzwalaczy",
 					"description": "Wyświetlane są tylko uruchomienia wyzwalaczy"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "teraz",
+		"needsYou": "Czeka na Ciebie",
 		"today": "Dzisiaj",
 		"yesterday": "Wczoraj",
 		"lastWeek": "Ostatnie 7 dni",
@@ -288,7 +293,12 @@
 		"threads": "Rozmowy",
 		"projects": "Projekty",
 		"unreadCount": "Nieprzeczytane: {count}",
-		"recentThreads": "Ostatnie rozmowy",
+		"readTabs": {
+			"label": "Status przeczytania",
+			"all": "Wszystkie",
+			"unread": "Nieprzeczytane",
+			"empty": "Brak nieprzeczytanych rozmów"
+		},
 		"viewAll": "Wyświetl wszystkie rozmowy",
 		"archivedAgent": "Zarchiwizowany agent",
 		"lastRunFailed": "Ostatnie uruchomienie nie powiodło się",

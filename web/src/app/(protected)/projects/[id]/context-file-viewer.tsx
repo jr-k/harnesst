@@ -237,9 +237,7 @@ export function ContextFileViewer({
 				) : (
 					<MarkdownPreview
 						content={shown.content}
-						canManage={false}
 						emptyLabel={t("fileViewer.empty")}
-						onEdit={noop}
 						className="rounded-none border-0 bg-transparent px-5 py-4"
 					/>
 				)}

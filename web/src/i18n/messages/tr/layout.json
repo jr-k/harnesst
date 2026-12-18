@@ -232,6 +232,10 @@
 					"label": "Sohbetler",
 					"description": "Yalnızca sohbetler gösteriliyor"
 				},
+				"codebases": {
+					"label": "Kod",
+					"description": "Yalnızca kod konuşmaları gösteriliyor"
+				},
 				"triggers": {
 					"label": "Tetikleyici çalıştırmaları",
 					"description": "Yalnızca tetikleyici çalıştırmaları gösteriliyor"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "şimdi",
+		"needsYou": "Sizi bekliyor",
 		"today": "Bugün",
 		"yesterday": "Dün",
 		"lastWeek": "Son 7 gün",
@@ -288,7 +293,12 @@
 		"threads": "Sohbetler",
 		"projects": "Projeler",
 		"unreadCount": "{count} okunmamış",
-		"recentThreads": "Son sohbetler",
+		"readTabs": {
+			"label": "Okunma durumu",
+			"all": "Tümü",
+			"unread": "Okunmamış",
+			"empty": "Okunmamış sohbet yok"
+		},
 		"viewAll": "Tüm sohbetleri gör",
 		"archivedAgent": "Arşivlenmiş ajan",
 		"lastRunFailed": "Son çalıştırma başarısız oldu",

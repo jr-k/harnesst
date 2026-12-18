@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "الصورة",
 		"hint": "JPEG أو PNG أو WebP، تُقص إلى 512×512",
-		"replace": "استبدال"
+		"replace": "استبدال",
+		"dropHere": "أفلت الصورة هنا"
 	},
 	"calendar": {
 		"previousMonth": "الشهر السابق",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "محادثة بدأت من {source}"
 	},
 	"threadBadge": {
-		"new": "جديد",
-		"awaitingApproval": "بانتظار موافقتك"
+		"new": "غير مقروءة",
+		"awaitingApproval": "بانتظار ردك"
 	},
 	"toolState": {
 		"alwaysAllow": "السماح دائمًا",

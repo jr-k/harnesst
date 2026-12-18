@@ -582,8 +582,17 @@ class ProjectTreeResponse(ProjectResponse):
     triggers: list[ProjectTriggerRow] = Field(default_factory=list)
 
 
+class ProjectHome(SQLModel):
+    """The context file the caller opens as the project's home page; null
+    removes it. Each user has their own."""
+
+    context_file_id: UUID | None = None
+
+
 class ProjectDetailResponse(ProjectTreeResponse):
     system_prompt: str
     revision: int
     context_files: list[ProjectContextFileSummary] = Field(default_factory=list)
     context_folders: list[ProjectContextFolderResponse] = Field(default_factory=list)
+    # The caller's own home page, a context file of this project.
+    home_context_file_id: UUID | None = None

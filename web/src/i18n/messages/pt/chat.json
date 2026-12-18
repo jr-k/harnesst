@@ -274,7 +274,11 @@
 			"dialogDescription": "Escolha o modelo que alimenta este chat",
 			"search": "Pesquisar modelos…",
 			"empty": "Nenhum modelo encontrado.",
-			"configure": "Configurar modelos"
+			"configure": "Configurar modelos",
+			"providers": "Fornecedores",
+			"results": "Resultados",
+			"modelCount": "{count, plural, one {# modelo} other {# modelos}}",
+			"default": "Padrão"
 		},
 		"readOnly": "Esta conversa é somente leitura",
 		"waitForRun": "Aguarde o término da execução atual",

@@ -232,6 +232,10 @@
 					"label": "Konversationer",
 					"description": "Visar endast konversationer"
 				},
+				"codebases": {
+					"label": "Kod",
+					"description": "Visar endast kodkonversationer"
+				},
 				"triggers": {
 					"label": "Utlösarkörningar",
 					"description": "Visar endast utlösarkörningar"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "nu",
+		"needsYou": "Behöver dig",
 		"today": "I dag",
 		"yesterday": "I går",
 		"lastWeek": "Senaste 7 dagarna",
@@ -288,7 +293,12 @@
 		"threads": "Konversationer",
 		"projects": "Projekt",
 		"unreadCount": "{count} olästa",
-		"recentThreads": "Senaste konversationer",
+		"readTabs": {
+			"label": "Lässtatus",
+			"all": "Alla",
+			"unread": "Olästa",
+			"empty": "Inga olästa konversationer"
+		},
 		"viewAll": "Visa alla konversationer",
 		"archivedAgent": "Arkiverad agent",
 		"lastRunFailed": "Senaste körningen misslyckades",

@@ -232,6 +232,10 @@
 					"label": "Unterhaltungen",
 					"description": "Nur Unterhaltungen werden angezeigt"
 				},
+				"codebases": {
+					"label": "Code",
+					"description": "Nur Code-Unterhaltungen werden angezeigt"
+				},
 				"triggers": {
 					"label": "Trigger-Ausführungen",
 					"description": "Nur Trigger-Ausführungen werden angezeigt"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "jetzt",
+		"needsYou": "Braucht dich",
 		"today": "Heute",
 		"yesterday": "Gestern",
 		"lastWeek": "Letzte 7 Tage",
@@ -288,7 +293,12 @@
 		"threads": "Unterhaltungen",
 		"projects": "Projekte",
 		"unreadCount": "{count} ungelesen",
-		"recentThreads": "Neueste Unterhaltungen",
+		"readTabs": {
+			"label": "Lesestatus",
+			"all": "Alle",
+			"unread": "Ungelesen",
+			"empty": "Keine ungelesenen Unterhaltungen"
+		},
 		"viewAll": "Alle Unterhaltungen anzeigen",
 		"archivedAgent": "Archivierter Agent",
 		"lastRunFailed": "Letzte Ausführung fehlgeschlagen",

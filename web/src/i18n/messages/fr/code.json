@@ -1,0 +1,456 @@
+{
+	"page": {
+		"slug": "code",
+		"title": "Code",
+		"intro": "Les dépôts Git que vos agents peuvent lire, modifier et tester. Chaque conversation travaille sur sa propre branche, dans une sandbox.",
+		"introDesktop": "Les dossiers de cet ordinateur et les dépôts Git que vos agents peuvent lire, modifier et tester. Chaque modification est sauvegardée et peut être annulée.",
+		"searchPlaceholder": "Rechercher une codebase",
+		"add": "Ajouter une codebase",
+		"loadError": "Impossible de charger les codebases.",
+		"noMatch": "Aucune codebase ne correspond à ces filtres.",
+		"conversations": "{count, plural, =0 {Aucune conversation} one {# conversation} other {# conversations}}",
+		"empty": {
+			"title": "Aucune codebase pour l’instant",
+			"description": "Ajoutez un dépôt Git, puis démarrez une conversation dessus : l’agent explore le code, modifie les fichiers, lance les tests et vous montre le diff.",
+			"descriptionDesktop": "Ouvrez un dossier de cet ordinateur ou ajoutez un dépôt Git, puis démarrez une conversation dessus : l’agent explore le code, modifie les fichiers, lance les tests et vous montre le diff."
+		},
+		"delete": {
+			"title": "Supprimer {name} ?",
+			"description": "Ses conversations sont conservées, sans accès au code. Les branches des sandboxes ne sont poussées nulle part.",
+			"descriptionLocal": "Le dossier sur votre ordinateur n’est pas modifié. Ses conversations sont conservées, sans accès au code.",
+			"confirm": "Supprimer la codebase",
+			"error": "Impossible de supprimer la codebase."
+		}
+	},
+	"dialog": {
+		"createTitle": "Ajouter une codebase",
+		"editTitle": "Réglages de la codebase",
+		"description": "L’agent clone le dépôt dans une sandbox pour chaque conversation et travaille sur sa propre branche. Rien n’est poussé sans votre demande.",
+		"descriptionDesktop": "L’agent travaille directement dans le dossier. Chaque modification est sauvegardée pour que vous puissiez revenir en arrière.",
+		"sources": {
+			"local": "Dossier de cet ordinateur",
+			"git": "Dépôt Git"
+		},
+		"folder": "Dossier",
+		"folderPlaceholder": "Aucun dossier choisi",
+		"chooseFolder": "Choisir",
+		"folderHint": "L’agent lit et modifie les fichiers sur place et lance des commandes dans ce dossier, avec votre accord.",
+		"gitUrl": "URL du dépôt",
+		"gitRef": "Branche",
+		"gitRefPlaceholder": "Branche par défaut",
+		"gitToken": "Jeton d’accès",
+		"gitTokenPlaceholder": "Dépôts privés uniquement",
+		"gitTokenKept": "Jeton enregistré conservé",
+		"removeToken": "Supprimer le jeton enregistré",
+		"sandbox": "Sandbox",
+		"agentSandbox": "La sandbox de l’agent",
+		"sandboxHint": "Où le dépôt est cloné. Par défaut, la sandbox de l’agent avec qui vous parlez.",
+		"name": "Nom",
+		"namePlaceholder": "mon-app",
+		"chooseEmoji": "Choisir un emoji",
+		"clearEmoji": "Retirer l’emoji",
+		"descriptionPlaceholder": "Ce que fait ce code, en une phrase",
+		"instructions": "Instructions pour l’agent",
+		"instructionsPlaceholder": "Conventions, commandes pour lancer les tests, zones à ne pas toucher…",
+		"create": "Ajouter la codebase",
+		"saveError": "Impossible d’enregistrer la codebase.",
+		"nameAndIcon": "Nom et icône",
+		"icon": "Icône",
+		"modes": {
+			"emoji": "Emoji",
+			"color": "Couleur",
+			"image": "Image"
+		},
+		"customColor": "Couleur personnalisée",
+		"image": "Image de la codebase",
+		"useSourceIcon": "Utiliser l’icône par défaut",
+		"sections": {
+			"label": "Sections",
+			"source": {
+				"label": "Source"
+			},
+			"general": {
+				"label": "Général",
+				"description": "Le nom, l’icône, le rangement dans la liste et qui voit cette codebase."
+			},
+			"instructions": {
+				"label": "Instructions",
+				"description": "Ajoutées aux consignes de l’agent dans chaque conversation sur cette codebase."
+			}
+		}
+	},
+	"explorer": {
+		"filter": "Filtrer les fichiers",
+		"clearFilter": "Effacer le filtre",
+		"noMatch": "Aucun fichier ne correspond.",
+		"actions": {
+			"more": "Actions pour {name}",
+			"rename": "Renommer",
+			"renameLabel": "Nouveau nom",
+			"copyPath": "Copier le chemin",
+			"pathCopied": "Chemin copié",
+			"newFileHere": "Nouveau fichier ici",
+			"newFolderHere": "Nouveau dossier ici",
+			"delete": "Supprimer",
+			"deleteFileTitle": "Supprimer {name} ?",
+			"deleteFolderTitle": "Supprimer le dossier {name} ?",
+			"deleteFileDescription": "Le fichier sera supprimé de la copie de travail.",
+			"deleteFolderDescription": "Le dossier et tout ce qu’il contient seront supprimés de la copie de travail."
+		},
+		"create": {
+			"label": "Nouveau fichier ou dossier",
+			"file": "Nouveau fichier",
+			"folder": "Nouveau dossier",
+			"filePlaceholder": "chemin/vers/fichier.ts",
+			"folderPlaceholder": "chemin/vers/dossier",
+			"hint": "Entrée pour créer, Échap pour annuler. dossier/sous-dossier/fichier.txt crée tout le chemin.",
+			"invalid": "Ce chemin n’est pas valide.",
+			"exists": "Un fichier ou dossier porte déjà ce chemin.",
+			"fileOnPath": "{path} est un fichier, il ne peut pas contenir d’autres éléments.",
+			"cancel": "Annuler"
+		},
+		"readFailed": "Impossible de lire le fichier.",
+		"binary": "Fichier binaire, non affiché.",
+		"truncated": "Le fichier est trop volumineux : seul son début est affiché.",
+		"saved": "Fichier enregistré.",
+		"saveFailed": "Impossible d’enregistrer le fichier.",
+		"saveHint": "Appuyez sur <key>⌘</key> <key>S</key> pour enregistrer",
+		"waitForAgent": "Attendez que l’agent ait terminé pour enregistrer"
+	},
+	"panel": {
+		"title": "Code",
+		"files": "Fichiers",
+		"changes": "Modifications",
+		"close": "Fermer",
+		"checkpoints": "Points de sauvegarde",
+		"restore": "Restaurer",
+		"restored": "Point de sauvegarde restauré.",
+		"restoreFailed": "Impossible de restaurer le point de sauvegarde.",
+		"createFailed": "Impossible de le créer.",
+		"createWhileRunning": "Attendez que l’agent ait terminé pour modifier les fichiers.",
+		"deleteFailed": "Impossible de le supprimer.",
+		"renameFailed": "Impossible de le renommer.",
+		"restoreWhileRunning": "Attendez que l’agent ait terminé pour restaurer un point de sauvegarde",
+		"restoreConfirm": {
+			"title": "Restaurer ce point de sauvegarde ?",
+			"description": "Les fichiers reviennent à leur état de « {label} ». Les modifications faites depuis sont perdues, mais l’état actuel est sauvegardé avant."
+		},
+		"pickFile": "Choisissez un fichier pour le lire.",
+		"unavailable": "La copie de travail n’est pas encore prête. Elle apparaît dès que l’agent a ouvert la codebase.",
+		"noChanges": "Aucune modification depuis le début de la conversation.",
+		"noChangesYet": "L’agent n’a encore rien modifié.",
+		"diffTruncated": "Le diff est trop long : seul son début est affiché.",
+		"status": {
+			"added": "Ajouté",
+			"modified": "Modifié",
+			"deleted": "Supprimé",
+			"renamed": "Renommé"
+		},
+		"batch": {
+			"mode": {
+				"turns": "Par tour",
+				"total": "Total"
+			},
+			"files": "{count, plural, one {# fichier} other {# fichiers}}",
+			"turnAt": "Tour de {time}",
+			"restore": "Point de sauvegarde restauré",
+			"allChanges": "Toutes les modifications de la conversation",
+			"restoreBefore": "Revenir à l’état d’avant ce tour",
+			"restoreConfirm": {
+				"title": "Revenir à l’état d’avant ce tour ?",
+				"description": "Les modifications de ce tour et des suivants sont annulées. L’état actuel est sauvegardé avant, vous pourrez donc revenir en arrière."
+			}
+		},
+		"agentFiles": "Contexte",
+		"preview": "Aperçu",
+		"preparingCopy": "Préparation de la copie de cette conversation",
+		"preparingCopyHint": "Chaque conversation travaille sur sa propre copie du dépôt, dans un environnement isolé. Le démarrer peut prendre quelques secondes.",
+		"branchHint": "La branche de cette conversation : ses modifications restent ici, sans toucher au dépôt ni aux autres conversations.",
+		"discardConfirm": {
+			"title": "Abandonner les modifications ?",
+			"description": "Le fichier ouvert a des modifications non enregistrées.",
+			"confirm": "Abandonner"
+		}
+	},
+	"ide": {
+		"breadcrumb": "Code",
+		"settings": "Réglages de la codebase",
+		"loadError": "Impossible d’ouvrir cette codebase.",
+		"backToList": "Retour aux codebases",
+		"agent": "Agent",
+		"newConversation": "Nouvelle conversation",
+		"noAgent": "Aucun agent disponible. Créez-en un pour travailler sur cette codebase.",
+		"conversations": "Conversations",
+		"noConversations": "Aucune conversation pour l’instant. Démarrez-en une pour poser une question ou décrire une modification.",
+		"workingCopy": "Copie de travail",
+		"exploreConversation": "Explorer les fichiers et modifications de cette conversation",
+		"openConversation": "Ouvrir la conversation",
+		"running": "En cours…",
+		"untitled": "Conversation sans titre",
+		"openOnGitHub": "Ouvrir sur GitHub",
+		"openRepository": "Ouvrir le dépôt",
+		"resizeConversations": "Redimensionner le panneau des conversations",
+		"conversationsHint": "Chacune a sa propre copie du dépôt.",
+		"launch": {
+			"action": "Lancer le projet",
+			"running": "Lancement…",
+			"hint": "Copie du dépôt et démarrage de l’aperçu. Cela peut prendre une minute.",
+			"conversationTitle": "Lancement du projet",
+			"error": "Impossible de lancer le projet.",
+			"previewError": "Le dépôt est prêt, mais l’aperçu n’a pas pu démarrer."
+		}
+	},
+	"sidebar": {
+		"add": "Ajouter une codebase",
+		"empty": "Ajoutez un dépôt ou un dossier pour y travailler avec un agent.",
+		"expand": "Déplier {name}",
+		"collapse": "Replier {name}",
+		"newConversation": "Nouvelle conversation",
+		"showAll": "Tout afficher",
+		"untitled": "Conversation sans titre",
+		"moreOptions": "Plus d’options pour {name}",
+		"copyUrl": "Copier l’URL du dépôt",
+		"copyPath": "Copier le chemin du dossier",
+		"openRepository": "Ouvrir le dépôt",
+		"edit": "Modifier la codebase",
+		"favorites": "Favoris",
+		"allCodebases": "Codebases",
+		"addFavorite": "Ajouter aux favoris",
+		"removeFavorite": "Retirer des favoris",
+		"favoriteError": "Impossible de mettre à jour les favoris",
+		"conversationBranch": "Cette conversation travaille sur sa propre copie du dépôt, dans la branche {branch}.",
+		"conversationOptions": "Plus d’options pour {title}",
+		"deleteConversation": {
+			"title": "Supprimer cette conversation ?",
+			"description": "La conversation et son historique seront supprimés. Le dossier de la codebase n’est pas touché.",
+			"descriptionIsolated": "La conversation, son historique et sa copie du dépôt (branche {branch}) seront supprimés. Les modifications qui n’ont pas été poussées seront perdues. Le dépôt d’origine n’est pas touché.",
+			"confirm": "Supprimer la conversation",
+			"error": "Impossible de supprimer la conversation."
+		}
+	},
+	"agentFiles": {
+		"common": "Commun",
+		"commonHint": "Lus par Claude Code et Codex.",
+		"conventionsHint": "Conventions possibles pour votre propre harness, pas des standards officiels.",
+		"present": "{count, plural, =0 {aucun} one {# fichier} other {# fichiers}}",
+		"newPath": "Chemin du nouveau fichier",
+		"markdownOnly": "Le fichier doit être un fichier Markdown (.md).",
+		"pick": "Choisissez un fichier pour le lire ou le modifier, ou ajoutez-en avec +.",
+		"back": "Retour à la liste",
+		"readFailed": "Impossible de lire le fichier.",
+		"binary": "Fichier binaire, non affiché.",
+		"truncated": "Le fichier est trop volumineux pour être modifié ici : seul son début est affiché.",
+		"empty": "Ce fichier est vide.",
+		"saved": "Fichier enregistré.",
+		"saveFailed": "Impossible d’enregistrer le fichier.",
+		"saveHint": "Appuyez sur <key>⌘</key> <key>S</key> pour enregistrer",
+		"waitForAgent": "Attendez que l’agent ait terminé pour modifier les fichiers",
+		"discardConfirm": {
+			"title": "Abandonner les modifications ?",
+			"description": "Le fichier ouvert a des modifications non enregistrées.",
+			"confirm": "Abandonner"
+		},
+		"items": {
+			"claudeMd": "Instructions générales du projet",
+			"claudeLocalMd": "Instructions locales personnelles",
+			"claudeRules": "Règles spécialisées",
+			"claudeAgents": "Définition des sous-agents",
+			"claudeCommands": "Commandes personnalisées",
+			"claudeMemory": "Souvenirs thématiques",
+			"agentsOverride": "Instructions prioritaires",
+			"memorySummary": "Synthèse de la mémoire",
+			"references": "Documentation complémentaire des skills",
+			"agentsMd": "Instructions communes aux agents",
+			"memoryMd": "Mémoire persistante",
+			"skills": "Définition d’une compétence",
+			"system": "Prompt système",
+			"soul": "Identité et comportement",
+			"user": "Profil et préférences utilisateur",
+			"tools": "Utilisation des outils",
+			"plan": "Plan d’exécution",
+			"tasks": "Suivi des tâches",
+			"context": "Contexte de travail",
+			"state": "État courant de l’agent",
+			"architecture": "Architecture du projet",
+			"workflow": "Procédures d’exécution",
+			"security": "Règles de sécurité",
+			"evals": "Critères d’évaluation",
+			"lessons": "Enseignements tirés des erreurs",
+			"handoff": "Transfert de contexte entre agents",
+			"heartbeat": "Tâches périodiques et surveillance"
+		},
+		"conventions": "Conventions",
+		"addFiles": "Ajouter des fichiers",
+		"emptyTitle": "Aucun fichier de contexte",
+		"emptyHint": "Ajoutez des instructions, de la mémoire ou des compétences que les agents liront dans ce dépôt.",
+		"deployed": "{count, plural, one {# fichier déployé.} other {# fichiers déployés.}}",
+		"deployFailed": "Impossible de créer les fichiers.",
+		"store": {
+			"title": "Ajouter des fichiers de contexte",
+			"description": "Choisissez les fichiers à créer dans le dépôt, puis déployez-les.",
+			"groups": "Catégories",
+			"results": "Résultats",
+			"count": "{count, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}",
+			"search": "Rechercher un fichier",
+			"empty": "Aucun fichier ne correspond.",
+			"selected": "{count, plural, =0 {Rien de sélectionné} one {# fichier à déployer} other {# fichiers à déployer}}",
+			"deploy": "Déployer",
+			"add": "Ajouter",
+			"added": "Ajouté",
+			"installed": "Présent",
+			"existing": "{count, plural, one {# présent} other {# présents}}"
+		}
+	},
+	"pullRequests": {
+		"title": "Pull requests",
+		"empty": "Aucune pull request pour cette conversation. Celles que l’agent ouvre depuis sa branche ou qu’il mentionne apparaissent ici.",
+		"untitled": "Pull request",
+		"unreadable": "Détails indisponibles : dépôt privé ou limite de l’API atteinte.",
+		"files": "{count, plural, one {# fichier} other {# fichiers}}",
+		"state": {
+			"open": "Ouverte",
+			"draft": "Brouillon",
+			"merged": "Fusionnée",
+			"closed": "Fermée"
+		}
+	},
+	"build": {
+		"unavailable": "La copie de travail n’est pas encore prête. Elle apparaît dès que l’agent a ouvert la codebase.",
+		"configure": "Configurer le build et l’aperçu",
+		"actionFailed": "L’action a échoué.",
+		"reload": "Recharger",
+		"openPreview": "Ouvrir dans un nouvel onglet",
+		"previewTitle": "Aperçu du projet",
+		"downloadOutput": "Télécharger",
+		"releases": "Versions publiées",
+		"allReleases": "Toutes les releases",
+		"releasesUnavailable": "Les releases sont lues depuis GitHub ou GitLab : cette codebase n’en a pas.",
+		"releasesError": "Impossible de lire les releases : {error}",
+		"noReleases": "Aucune release publiée pour l’instant.",
+		"noAssets": "Aucun fichier joint.",
+		"draft": "Brouillon",
+		"prerelease": "Pré-version",
+		"config": {
+			"title": "Build et aperçu",
+			"description": "Comment construire et prévisualiser la copie de travail de la conversation.",
+			"descriptionDetected": "Cette configuration est déduite des fichiers du dépôt. Modifiez-la pour la fixer sur la codebase.",
+			"buildCommand": "Commande de build",
+			"previewCommand": "Commande d’aperçu",
+			"previewHint": "Le serveur doit écouter sur le port $PORT, sur 0.0.0.0. Laissez vide pour un projet sans aperçu web.",
+			"previewPort": "Port fixe",
+			"previewPortPlaceholder": "Automatique ($PORT)",
+			"outputDir": "Dossier produit",
+			"useDetected": "Utiliser la détection",
+			"saved": "Configuration enregistrée.",
+			"saveFailed": "Impossible d’enregistrer la configuration.",
+			"runtime": "Mode",
+			"runtimes": {
+				"dockerfile": "Dockerfile",
+				"compose": "Docker Compose",
+				"commands": "Commandes"
+			},
+			"runtimeHints": {
+				"dockerfile": "Construit l’image du dépôt et lance un conteneur. L’aperçu affiche le port sur lequel il écoute.",
+				"compose": "Construit et démarre les services du fichier Compose. L’aperçu affiche le service choisi, aucun autre port n’est publié.",
+				"commands": "Commandes shell lancées à la racine de la copie de travail."
+			},
+			"dockerfile": "Dockerfile",
+			"dockerContext": "Contexte de build",
+			"composeFile": "Fichier Compose",
+			"composeService": "Service affiché",
+			"composeServicePlaceholder": "Choisir un service",
+			"containerPort": "Port du conteneur",
+			"containerPortHint": "Le port sur lequel l’application écoute dans le conteneur. Il est aussi passé dans la variable PORT."
+		},
+		"services": "Services",
+		"serviceState": {
+			"running": "En cours",
+			"exited": "Arrêté",
+			"created": "Créé",
+			"restarting": "Redémarre",
+			"paused": "En pause",
+			"dead": "Arrêté"
+		},
+		"simple": {
+			"live": "Aperçu en ligne",
+			"updatingAfterRun": "L’aperçu se mettra à jour quand l’agent aura terminé",
+			"more": "Plus d’options",
+			"start": "Lancer l’aperçu",
+			"restart": "Redémarrer l’aperçu",
+			"stop": "Arrêter l’aperçu",
+			"retry": "Réessayer",
+			"details": "Détails",
+			"settings": "Réglages de l’aperçu",
+			"back": "Revenir à l’aperçu",
+			"seeDetails": "Voir ce qui se passe",
+			"askFix": "Demander à l’agent de corriger",
+			"askSetup": "Demander à l’agent de le préparer",
+			"fixPrompt": "L’aperçu ne démarre pas. Voici la fin de ses journaux :\n\n```\n{log}\n```\n\nCorrige le problème pour que l’aperçu fonctionne.",
+			"fixPromptNoLog": "L’aperçu ne démarre pas. Trouve pourquoi et corrige le problème.",
+			"setupPrompt": "Prépare le projet pour que je puisse le voir dans l’aperçu.",
+			"status": {
+				"starting": "Préparation de l’aperçu…",
+				"failed": "L’aperçu n’a pas pu démarrer",
+				"stopped": "Aperçu arrêté",
+				"empty": "Pas encore d’aperçu",
+				"docker": "Docker indisponible"
+			},
+			"title": {
+				"starting": "Préparation de l’aperçu",
+				"failed": "L’aperçu n’a pas pu démarrer",
+				"stopped": "L’aperçu est arrêté",
+				"empty": "Rien à afficher pour l’instant",
+				"docker": "L’aperçu a besoin de Docker"
+			},
+			"hint": {
+				"starting": "Installation et démarrage de l’application et de ses services. La première fois peut prendre quelques minutes.",
+				"failed": "Un problème est survenu au démarrage de l’application. L’agent peut le corriger.",
+				"stopped": "Lancez-le pour voir l’application telle qu’elle est maintenant.",
+				"empty": "Demandez à l’agent de créer une page ou une application : elle apparaîtra ici."
+			}
+		},
+		"docker": {
+			"title": "Docker indisponible",
+			"sandboxDisabled": "Cette sandbox n’a pas accès à Docker. Un administrateur peut activer l’accès à Docker dans les réglages de la sandbox, puis ouvrir une nouvelle conversation.",
+			"notRunning": "Docker ne répond pas sur cet ordinateur. Lancez Docker Desktop (ou votre moteur Docker), puis réessayez."
+		},
+		"releasesDescription": "Les versions publiées sur GitHub ou GitLab, avec leurs fichiers à télécharger.",
+		"explain": {
+			"missingFile": "Le fichier {file} n’existe pas dans ce projet. Changez le mode de lancement, ou demandez à l’agent de le créer.",
+			"noService": "Le service {service} n’existe pas dans le fichier Compose. Choisissez un autre service dans les réglages.",
+			"portBusy": "Le port de l’application est déjà utilisé par autre chose. Réessayez dans un instant.",
+			"commandMissing": "Un outil nécessaire au lancement n’est pas installé. L’agent peut adapter le projet."
+		},
+		"how": {
+			"compose": "Docker Compose démarre les services décrits dans {file}. L’aperçu affiche le service {service}, sur le port {port}.",
+			"dockerfile": "Docker construit l’application à partir de {file}, puis la lance. L’aperçu affiche le port {port}.",
+			"commands": "Le projet est préparé puis lancé avec ses propres commandes.",
+			"commandsFramework": "Projet {framework} : il est préparé puis lancé avec ses propres commandes.",
+			"nothing": "Rien n’est encore prévu pour lancer ce projet. L’agent peut le préparer, ou vous pouvez choisir comment le lancer."
+		},
+		"details": {
+			"title": "Détails de l’aperçu",
+			"state": {
+				"live": "L’aperçu est en ligne",
+				"starting": "Préparation de l’aperçu",
+				"failed": "L’aperçu n’a pas pu démarrer",
+				"stopped": "L’aperçu est arrêté",
+				"empty": "Rien à afficher pour l’instant",
+				"docker": "L’aperçu a besoin de Docker"
+			},
+			"liveSince": "Lancé {time}.",
+			"showLog": "Afficher le journal",
+			"hideLog": "Masquer le journal",
+			"howTitle": "Comment il est lancé",
+			"prepare": "Préparation",
+			"launch": "Lancement",
+			"sourceDetected": "Réglage trouvé automatiquement dans les fichiers du projet.",
+			"sourceManual": "Réglage choisi à la main.",
+			"change": "Modifier",
+			"servicesHint": "Les éléments que l’application fait tourner à côté d’elle, comme une base de données.",
+			"servicePreviewed": "affiché",
+			"outputTitle": "Fichiers générés",
+			"outputHint": "Le résultat de la préparation, dans le dossier {path}."
+		}
+	}
+}

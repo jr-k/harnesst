@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Hình ảnh",
 		"hint": "JPEG, PNG hoặc WebP, cắt thành 512×512",
-		"replace": "Thay thế"
+		"replace": "Thay thế",
+		"dropHere": "Thả hình ảnh vào đây"
 	},
 	"calendar": {
 		"previousMonth": "Tháng trước",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Cuộc trò chuyện được bắt đầu từ {source}"
 	},
 	"threadBadge": {
-		"new": "Mới",
-		"awaitingApproval": "Đang chờ bạn phê duyệt"
+		"new": "Chưa đọc",
+		"awaitingApproval": "Đang chờ bạn phản hồi"
 	},
 	"toolState": {
 		"alwaysAllow": "Luôn cho phép",

@@ -17,6 +17,7 @@ import {
 	usesUserCredentials,
 } from "@/types/mcp-servers";
 import { DisconnectSummaryDialog } from "./disconnect-summary-dialog";
+import { OAuthAccountsCard } from "./oauth-accounts-card";
 import { PersonalCredentialsDialog } from "./personal-credentials-dialog";
 
 function StatusBadge({ status }: { status: MCPServerConnection["status"] }) {
@@ -166,7 +167,7 @@ export function ConnectedUsersPanel({
 	}, [canView, serverId]);
 
 	useEffect(() => {
-		if (!personal) return;
+		if (!userEntered) return;
 		let active = true;
 		setPersonalConnected(null);
 		void mcpServersApi
@@ -188,7 +189,7 @@ export function ConnectedUsersPanel({
 		return () => {
 			active = false;
 		};
-	}, [personal, connectionRevision, serverId]);
+	}, [userEntered, connectionRevision, serverId]);
 
 	if (!personal && authType !== "oauth2") {
 		return <CredentialNote authType={authType} />;
@@ -263,6 +264,21 @@ export function ConnectedUsersPanel({
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
+			{authType === "oauth2" ? (
+				<OAuthAccountsCard
+					serverId={serverId}
+					serverName={serverName}
+					connectionRevision={connectionRevision}
+					onConnectFirst={onReconnect}
+					onSummary={(summary) => {
+						setDisconnectSummary(summary);
+						setSummaryOpen(true);
+					}}
+					onChanged={() => {
+						if (isAdmin) void fetchConnections();
+					}}
+				/>
+			) : (
 			<div className="rounded-[10px] border border-border bg-card p-4">
 				<div className="flex items-center gap-3">
 					<div className="min-w-0 flex-1">
@@ -334,6 +350,7 @@ export function ConnectedUsersPanel({
 					</p>
 				)}
 			</div>
+			)}
 
 			{isAdmin && (
 				<div className="mt-5 flex min-h-0 flex-1 flex-col">

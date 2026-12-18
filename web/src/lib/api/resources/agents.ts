@@ -214,16 +214,19 @@ export async function permanentlyDeleteAgent(agentId: string): Promise<void> {
 export async function getAgentReadiness(
 	agentId: string,
 	resources?: ThreadResourceSettings,
+	codebaseId?: string | null,
 ): Promise<AgentReadiness> {
-	const params = resources
-		? {
-				disabledMcpServerIds: resources.disabledMcpServerIds,
-				disabledSandboxIds: resources.disabledSandboxIds,
-				disabledSubagentIds: resources.disabledSubagentIds,
-				toolMode: resources.toolMode,
-			}
-		: undefined;
-	const response = resources
+	const params =
+		resources || codebaseId
+			? {
+					disabledMcpServerIds: resources?.disabledMcpServerIds,
+					disabledSandboxIds: resources?.disabledSandboxIds,
+					disabledSubagentIds: resources?.disabledSubagentIds,
+					toolMode: resources?.toolMode,
+					codebaseId: codebaseId ?? undefined,
+				}
+			: undefined;
+	const response = params
 		? await api.get<AgentReadiness>(`/agents/${agentId}/is-ready`, { params })
 		: await api.get<AgentReadiness>(`/agents/${agentId}/is-ready`);
 	return response.data;

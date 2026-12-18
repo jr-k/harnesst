@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Изображение",
 		"hint": "JPEG, PNG или WebP, обрезается до 512×512",
-		"replace": "Заменить"
+		"replace": "Заменить",
+		"dropHere": "Перетащите изображение сюда"
 	},
 	"calendar": {
 		"previousMonth": "Предыдущий месяц",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Диалог начат из источника: {source}"
 	},
 	"threadBadge": {
-		"new": "Новый",
-		"awaitingApproval": "Ожидает вашего подтверждения"
+		"new": "Не прочитано",
+		"awaitingApproval": "Ожидает вашего ответа"
 	},
 	"toolState": {
 		"alwaysAllow": "Всегда разрешать",

@@ -17,8 +17,7 @@
 		"imageOmitted": "[Kuva jätetty pois]",
 		"preview": "Esikatselu",
 		"edit": "Muokkaa",
-		"source": "Lähdekoodi",
-		"emptyEditable": "{label} Muokkaa kaksoisnapsauttamalla."
+		"source": "Lähdekoodi"
 	},
 	"folderDialog": {
 		"saveFailed": "Kansiota ei voitu tallentaa.",

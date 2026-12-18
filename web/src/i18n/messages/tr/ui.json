@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Görsel",
 		"hint": "JPEG, PNG veya WebP, 512×512 olarak kırpılır",
-		"replace": "Değiştir"
+		"replace": "Değiştir",
+		"dropHere": "Görseli buraya bırakın"
 	},
 	"calendar": {
 		"previousMonth": "Önceki ay",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Sohbetin başlatıldığı yer: {source}"
 	},
 	"threadBadge": {
-		"new": "Yeni",
-		"awaitingApproval": "Onayınızı bekliyor"
+		"new": "Okunmamış",
+		"awaitingApproval": "Yanıtınızı bekliyor"
 	},
 	"toolState": {
 		"alwaysAllow": "Her zaman izin ver",

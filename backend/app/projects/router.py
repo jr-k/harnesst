@@ -29,6 +29,7 @@ from app.projects.schemas import (
     ProjectFolderPatch,
     ProjectFolderResponse,
     ProjectFolderSearchResponse,
+    ProjectHome,
     ProjectOrder,
     ProjectPatch,
     ProjectResponse,
@@ -460,6 +461,16 @@ async def unfavorite_project(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectResponse:
     return await service.set_favorite(project_id, user, favorite=False)
+
+
+@router.put("/{project_id}/home", response_model=ProjectHome)
+async def set_project_home(
+    project_id: UUID,
+    data: ProjectHome,
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectHome:
+    return await service.set_home(project_id, data, user)
 
 
 @router.patch("/{project_id}", response_model=ProjectResponse)

@@ -211,7 +211,7 @@ interface DataTableProps<T> {
 }
 
 const HEADER_LABEL_CLASS =
-	"text-[12px] font-medium text-meta dark:text-panel-dim";
+	"whitespace-nowrap text-[12px] font-medium text-meta dark:text-panel-dim";
 const ROW_CLASS =
 	"group border-b border-hairline py-[11px] transition-colors duration-[110ms] last:border-b-0 hover:bg-hover dark:border-white/[0.06] dark:hover:bg-white/[0.03]";
 const PAGER_BUTTON_CLASS =

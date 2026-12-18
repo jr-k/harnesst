@@ -14,6 +14,8 @@ import type {
 	MCPCatalogSyncResult,
 	MCPConnectionDisconnectSummary,
 	MCPServer,
+	MCPServerAccount,
+	MCPServerAccountAuthorization,
 	MCPServerConnection,
 	MCPServerCreate,
 	MCPServerUpdate,
@@ -109,12 +111,79 @@ export async function listMcpServerTools(serverId: string): Promise<ListToolsRes
 	return response.data;
 }
 
-/** Whether the caller's OAuth connection to the server is live. */
-export async function isMcpServerConnected(serverId: string): Promise<boolean> {
-	const response = await api.get<{ connected: boolean }>(
-		`/mcp-servers/${serverId}/is-connected`,
-	);
+/** Whether the caller's OAuth connection to the server (or to one of their
+ * additional accounts on it) is live. */
+export async function isMcpServerConnected(
+	serverId: string,
+	accountId?: string,
+): Promise<boolean> {
+	const url = `/mcp-servers/${serverId}/is-connected`;
+	const response = accountId
+		? await api.get<{ connected: boolean }>(url, { params: { accountId } })
+		: await api.get<{ connected: boolean }>(url);
 	return Boolean(response.data.connected);
+}
+
+/** The caller's OAuth accounts on one server, the first one included. */
+export async function listMyMcpAccounts(
+	serverId: string,
+): Promise<MCPServerAccount[]> {
+	const response = await api.get<MCPServerAccount[]>(
+		`/mcp-servers/${serverId}/accounts`,
+	);
+	return response.data;
+}
+
+/** The caller's accounts on every server where they added more than one. */
+export async function listAllMyMcpAccounts(): Promise<MCPServerAccount[]> {
+	const response = await api.get<MCPServerAccount[]>("/mcp-servers/accounts/mine");
+	return response.data;
+}
+
+/** Add another OAuth account; answers with the URL that authorizes it. */
+export async function addMcpAccount(
+	serverId: string,
+	label?: string,
+): Promise<MCPServerAccountAuthorization> {
+	const response = await api.post<MCPServerAccountAuthorization>(
+		`/mcp-servers/${serverId}/accounts`,
+		{ label: label || null },
+	);
+	return response.data;
+}
+
+/** Reconnect an additional account whose token is gone or expired. */
+export async function authorizeMcpAccount(
+	serverId: string,
+	accountId: string,
+): Promise<MCPServerAccountAuthorization> {
+	const response = await api.post<MCPServerAccountAuthorization>(
+		`/mcp-servers/${serverId}/accounts/${accountId}/authorize`,
+	);
+	return response.data;
+}
+
+export async function renameMcpAccount(
+	serverId: string,
+	accountId: string,
+	label: string,
+): Promise<MCPServerAccount> {
+	const response = await api.patch<MCPServerAccount>(
+		`/mcp-servers/${serverId}/accounts/${accountId}`,
+		{ label },
+	);
+	return response.data;
+}
+
+/** Revoke an additional account and forget it. */
+export async function removeMcpAccount(
+	serverId: string,
+	accountId: string,
+): Promise<MCPConnectionDisconnectSummary> {
+	const response = await api.delete<MCPConnectionDisconnectSummary>(
+		`/mcp-servers/${serverId}/accounts/${accountId}`,
+	);
+	return response.data;
 }
 
 /**

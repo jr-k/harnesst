@@ -2,20 +2,28 @@
 
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import {
+	ArrowUpRight,
 	CircleAlert,
 	FolderTree,
 	Files,
+	House,
+	MoreHorizontal,
+	Replace,
 	ScrollText,
+	X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { SegmentedTabs } from "@/components/ui/segmented-tabs";
+import { useConfirmDialog } from "@/components/providers/dialog-provider";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { type SegmentedTab, SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { useUnsavedChangesWarning } from "@/hooks/use-unsaved-changes-warning";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/utils";
 import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectDetail } from "@/types/projects";
+import { ContextFilePickerDialog } from "./context-file-picker-dialog";
 import { ContextPanel } from "./context-panel";
 import { MarkdownPreview, ModeToggle, type ViewMode } from "./markdown-view";
 import { Kbd } from "../../settings/settings-ui";
@@ -25,7 +33,7 @@ import {
 	PanelActions,
 } from "./panel-actions";
 
-export type ProjectTab = "explorer" | "prompt" | "context";
+export type ProjectTab = "home" | "explorer" | "prompt" | "context";
 type DirtyHandler = (dirty: boolean) => void;
 
 export function SystemPromptPanel({
@@ -183,11 +191,7 @@ export function SystemPromptPanel({
 					{mode === "preview" ? (
 						<MarkdownPreview
 							content={draft}
-							canManage={detail.canManage}
 							emptyLabel={t("empty")}
-							onEdit={() => {
-								setMode("edit");
-							}}
 							className="rounded-none border-0 bg-transparent px-5 py-4"
 						/>
 					) : (
@@ -252,7 +256,10 @@ export function ProjectTabs({
 	detail,
 	tab,
 	onTabChange,
+	homeFileId,
 	contextFileId,
+	onContextFileChange,
+	onOpenContextFile,
 	leading,
 	trailing,
 	explorer,
@@ -260,8 +267,13 @@ export function ProjectTabs({
 	detail: ProjectDetail;
 	tab: ProjectTab;
 	onTabChange: (tab: ProjectTab) => void;
+	/** The caller's home page, when it is still one of the context files. */
+	homeFileId: string | null;
 	/** Context file to open, from the `file` query parameter. */
 	contextFileId: string | null;
+	onContextFileChange: (fileId: string | null) => void;
+	/** Opens a file in the Context tab. */
+	onOpenContextFile: (fileId: string) => void;
 	/** Project identity, left of the tabs in the window toolbar. */
 	leading?: ReactNode;
 	/** Window actions, right of the tabs. */
@@ -269,10 +281,21 @@ export function ProjectTabs({
 	explorer: ReactNode;
 }) {
 	const t = useTranslations("projects.tabs");
+	const th = useTranslations("projects.home");
+	const tc = useTranslations("projects.context.discardConfirm");
+	const confirm = useConfirmDialog();
+	const setProjectHome = useProjectsStore((state) => state.setProjectHome);
+	const [pickerOpen, setPickerOpen] = useState(false);
 	const [dirtyPanels, setDirtyPanels] = useState({
+		home: false,
 		prompt: false,
 		context: false,
 	});
+	const setHomeDirty = useCallback((dirty: boolean) => {
+		setDirtyPanels((current) =>
+			current.home === dirty ? current : { ...current, home: dirty },
+		);
+	}, []);
 	const setPromptDirty = useCallback((dirty: boolean) => {
 		setDirtyPanels((current) =>
 			current.prompt === dirty ? current : { ...current, prompt: dirty },
@@ -286,6 +309,84 @@ export function ProjectTabs({
 	const isDirty = Object.values(dirtyPanels).some(Boolean);
 	useUnsavedChangesWarning(isDirty);
 	const idPrefix = `project-${detail.id}`;
+
+	const confirmLeaveHome = async () =>
+		!dirtyPanels.home ||
+		confirm({
+			title: tc("title"),
+			description: tc("description"),
+			confirmLabel: tc("confirm"),
+			cancelLabel: tc("cancel"),
+			destructive: true,
+		});
+
+	const changeHome = async (fileId: string | null) => {
+		if (fileId === homeFileId) {
+			if (fileId) onTabChange("home");
+			return;
+		}
+		if (!(await confirmLeaveHome())) return;
+		try {
+			await setProjectHome(detail.id, fileId);
+			onTabChange(fileId ? "home" : "explorer");
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, th("saveFailed")));
+		}
+	};
+
+	const homeTab: SegmentedTab<ProjectTab>[] =
+		detail.contextFiles.length > 0
+			? [
+					{
+						key: "home",
+						label: homeFileId ? t("home") : t("setHome"),
+						icon: House,
+						iconOnly: true,
+						divider: true,
+						placeholder: homeFileId === null,
+						alert: dirtyPanels.home ? t("unsavedChanges") : undefined,
+					},
+				]
+			: [];
+
+	const homeActions = homeFileId && (
+		<DropdownMenu
+			trigger={
+				<button
+					type="button"
+					aria-label={th("options")}
+					title={th("options")}
+					className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-input bg-card text-subtle shadow-raised transition-colors hover:border-border-hover hover:text-foreground data-[state=open]:border-border-hover dark:border-white/10 dark:bg-white/[0.05] dark:text-panel-body"
+				>
+					<MoreHorizontal className="size-4" />
+				</button>
+			}
+			items={[
+				{
+					label: th("change"),
+					icon: <Replace />,
+					onClick: () => {
+						setPickerOpen(true);
+					},
+				},
+				{
+					label: th("openInContext"),
+					icon: <ArrowUpRight />,
+					onClick: () => {
+						onOpenContextFile(homeFileId);
+					},
+				},
+				{ separator: true },
+				{
+					label: th("remove"),
+					icon: <X />,
+					onClick: () => {
+						void changeHome(null);
+					},
+				},
+			]}
+		/>
+	);
 
 	// Every tab stays mounted, so switching never drops a draft.
 	const panel = (key: ProjectTab, content: ReactNode) => (
@@ -308,9 +409,13 @@ export function ProjectTabs({
 					className="max-lg:order-last max-lg:flex max-lg:w-full"
 					tabClassName="max-lg:flex-auto max-sm:gap-1.5 max-sm:px-2"
 					value={tab}
-					onChange={onTabChange}
+					onChange={(next) => {
+						if (next === "home" && !homeFileId) setPickerOpen(true);
+						else onTabChange(next);
+					}}
 					idPrefix={idPrefix}
 					tabs={[
+						...homeTab,
 						{
 							key: "explorer",
 							label: t("explorer"),
@@ -336,6 +441,19 @@ export function ProjectTabs({
 					{trailing}
 				</div>
 			</div>
+			{homeFileId &&
+				panel(
+					"home",
+					<ContextPanel
+						key={homeFileId}
+						detail={detail}
+						active={tab === "home"}
+						onDirtyChange={setHomeDirty}
+						homeFileId={homeFileId}
+						homeActions={homeActions}
+						onOpenInContext={onOpenContextFile}
+					/>,
+				)}
 			{panel("explorer", explorer)}
 			{panel(
 				"prompt",
@@ -347,9 +465,20 @@ export function ProjectTabs({
 					detail={detail}
 					active={tab === "context"}
 					requestedFileId={contextFileId}
+					onSelectedFileChange={onContextFileChange}
 					onDirtyChange={setContextDirty}
 				/>,
 			)}
+			<ContextFilePickerDialog
+				open={pickerOpen}
+				onOpenChange={setPickerOpen}
+				files={detail.contextFiles}
+				selectedId={homeFileId}
+				onSelect={(file) => {
+					setPickerOpen(false);
+					void changeHome(file.id);
+				}}
+			/>
 		</div>
 	);
 }

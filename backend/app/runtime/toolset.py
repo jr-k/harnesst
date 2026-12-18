@@ -24,6 +24,8 @@ from app.exceptions import root_cause
 from app.mcp.client.connection import ConnectionSpec, build_client
 from app.mcp.client.connectivity import (
     CredentialCache,
+    oauth_storage,
+    probe_account_authorization,
     probe_authorization,
     resolve_connection,
 )
@@ -34,7 +36,13 @@ from app.mcp.client.tools import (
     normalize_mcp_tool_schema,
     sanitize_mcp_property_keys,
 )
-from app.mcp.servers.models import HARNESST_MANAGED_BY, MCPServerDB
+from app.mcp.servers.models import (
+    HARNESST_MANAGED_BY,
+    MCPAuthType,
+    MCPServerAccountDB,
+    MCPServerDB,
+    account_connection_name,
+)
 from app.mcp.servers.repository import MCPServerRepository
 from app.memories.constants import MEMORY_TOOL_NAMES
 
@@ -134,14 +142,19 @@ def _extract_mcp_app_resource_uri(tool: BaseTool) -> str | None:
     return cleaned if cleaned else None
 
 
-def _build_tool_ui_metadata(tool: BaseTool, server_id: str) -> dict[str, str] | None:
+def _build_tool_ui_metadata(
+    tool: BaseTool, server_id: str, account_id: str | None = None
+) -> dict[str, str] | None:
     resource_uri = _extract_mcp_app_resource_uri(tool)
     if not resource_uri:
         return None
-    return {
+    metadata = {
         "mcp_app_resource_uri": resource_uri,
         "mcp_server_id": server_id,
     }
+    if account_id is not None:
+        metadata["mcp_account_id"] = account_id
+    return metadata
 
 
 @dataclass
@@ -163,7 +176,9 @@ class PreparedToolset:
     here so HITL middleware can be wired at build time.
     """
 
-    connections: dict[str, ConnectionSpec]  # keyed by MCP server name, fixed order
+    # Keyed by connection name, fixed order: the server name, or
+    # `{server} {label}` for a user's additional OAuth account on it.
+    connections: dict[str, ConnectionSpec]
     tool_settings: dict[str, dict]
     server_id_by_name: dict[str, str]
     interrupt_on: dict[str, bool]  # sanitized tool name -> True
@@ -172,6 +187,10 @@ class PreparedToolset:
     managed_allowed_tools: dict[str, set[str]] = field(default_factory=dict)
     server_description_by_name: dict[str, str | None] = field(default_factory=dict)
     server_instructions_by_name: dict[str, str] = field(default_factory=dict)
+    account_id_by_name: dict[str, str] = field(default_factory=dict)
+    # Who each connection signs in as, for servers the user connected several
+    # accounts to: the model has to tell the inboxes apart.
+    account_identity_by_name: dict[str, str] = field(default_factory=dict)
 
     @property
     def server_names(self) -> list[str]:
@@ -196,6 +215,9 @@ class PreparedToolset:
             details = []
             if compact_description:
                 details.append(compact_description)
+            account = self.account_identity_by_name.get(name)
+            if account:
+                details.append(f"Account: {account}.")
             if compact_instructions:
                 details.append(f"Server instructions: {compact_instructions}")
             servers.append(f"- {name}: {' '.join(details)}" if details else f"- {name}")
@@ -215,6 +237,7 @@ def _assemble_agent_tools(
     disabled_tools: dict[str, set[str]],
     managed_allowed_tools: dict[str, set[str]],
     server_id_by_name: dict[str, str],
+    account_id_by_name: dict[str, str] | None = None,
 ) -> list[AgentTool]:
     """Filter -> build UI metadata -> sanitize.
 
@@ -252,6 +275,7 @@ def _assemble_agent_tools(
         }
         is_managed = server_name in managed_allowed_tools
         server_id = server_id_by_name[server_name]
+        account_id = (account_id_by_name or {}).get(server_name)
         for tool in lc_tools:
             if tool.name in globally_disabled_names:
                 continue
@@ -267,7 +291,7 @@ def _assemble_agent_tools(
                 AgentTool(
                     tool=tool,
                     requires_approval=requires_approval,
-                    ui_metadata=_build_tool_ui_metadata(tool, server_id),
+                    ui_metadata=_build_tool_ui_metadata(tool, server_id, account_id),
                 )
             )
 
@@ -289,11 +313,22 @@ class MCPResolutionScope:
     parent's and subagents' sessions are opened concurrently.
     """
 
-    def __init__(self, db: AsyncSession, user_id: str, workspace_id: UUID):
+    def __init__(
+        self,
+        db: AsyncSession,
+        user_id: str,
+        workspace_id: UUID,
+        *,
+        disabled_account_ids: Collection[str] = (),
+    ):
         self._repo = MCPServerRepository(db, workspace_id)
         self._user_id = user_id
         self._workspace_id = workspace_id
         self._rows: dict[UUID, MCPServerDB] = {}
+        self._accounts: dict[UUID, list[MCPServerAccountDB]] = {}
+        # (server id, additional account id or None) left out of the run.
+        self._skipped: set[tuple[UUID, UUID | None]] = set()
+        self._disabled_account_ids = {str(value) for value in disabled_account_ids}
         self._credentials = CredentialCache()
 
     @classmethod
@@ -305,50 +340,103 @@ class MCPResolutionScope:
         workspace_id: UUID,
         *,
         authorized_only: bool = False,
+        disabled_account_ids: Collection[str] = (),
     ) -> MCPResolutionScope:
         """Preload the graph's servers, optionally omitting unauthorized ones.
 
         Runs use ``authorized_only`` so an optional personal binding (OAuth,
         or an API key / headers the user has not entered) cannot prevent the
         agent from answering with its other tools. The authorization probe is
-        user-scoped; no credential is shared.
+        user-scoped; no credential is shared. Each OAuth account is probed on
+        its own, so a server stays in the run while any of them is connected.
+
+        ``disabled_account_ids`` are the conversation's omitted accounts: an
+        additional account's id, or a server's id for its first account.
         """
-        scope = cls(db, user_id, workspace_id)
+        scope = cls(
+            db, user_id, workspace_id, disabled_account_ids=disabled_account_ids
+        )
         await scope.load([b.mcp_server_id for b in bindings])
         if authorized_only:
-            try:
-                authorization = await probe_authorization(
-                    scope._rows.values(),
-                    user_id,
-                    workspace_id,
-                    repository=scope._repo,
-                )
-            except Exception:  # noqa: BLE001 — optional MCP auth must not block the LLM
-                logger.warning(
-                    "Could not probe MCP authorization; resolving servers individually",
-                    exc_info=True,
-                )
-            else:
-                scope._rows = {
-                    server_id: server
-                    for server_id, server in scope._rows.items()
-                    if authorization.get(server_id, True)
-                }
+            await scope._skip_unauthorized()
         return scope
+
+    async def _skip_unauthorized(self) -> None:
+        accounts = [
+            (self._rows[server_id], account.id)
+            for server_id, server_accounts in self._accounts.items()
+            if server_id in self._rows
+            for account in server_accounts
+        ]
+        try:
+            authorization = await probe_authorization(
+                self._rows.values(),
+                self._user_id,
+                self._workspace_id,
+                repository=self._repo,
+            )
+            account_authorization = await probe_account_authorization(
+                accounts, self._user_id, self._workspace_id
+            )
+        except Exception:  # noqa: BLE001 — optional MCP auth must not block the LLM
+            logger.warning(
+                "Could not probe MCP authorization; resolving servers individually",
+                exc_info=True,
+            )
+            return
+        self._skipped.update(
+            (server_id, None)
+            for server_id in self._rows
+            if not authorization.get(server_id, True)
+        )
+        self._skipped.update(
+            (server.id, account_id)
+            for server, account_id in accounts
+            if not account_authorization.get(account_id, True)
+        )
 
     async def load(self, server_ids: Collection[UUID]) -> None:
         missing = [sid for sid in dict.fromkeys(server_ids) if sid not in self._rows]
-        for server in await self._repo.list_by_ids(missing):
+        loaded = await self._repo.list_by_ids(missing)
+        for server in loaded:
             self._rows[server.id] = server
+        oauth_ids = [s.id for s in loaded if s.auth_type == MCPAuthType.oauth2]
+        if not oauth_ids:
+            return
+        for account in await self._repo.list_accounts(UUID(self._user_id), oauth_ids):
+            self._accounts.setdefault(account.mcp_server_id, []).append(account)
+
+    def connections_for(
+        self, server: MCPServerDB
+    ) -> list[tuple[str, MCPServerAccountDB | None]]:
+        """The named connections a run opens on `server`: its first account
+        under the server name, then each additional account."""
+        named: list[tuple[str, MCPServerAccountDB | None]] = []
+        if (server.id, None) not in self._skipped and (
+            str(server.id) not in self._disabled_account_ids
+        ):
+            named.append((server.name, None))
+        for account in self._accounts.get(server.id, []):
+            if (server.id, account.id) in self._skipped or (
+                str(account.id) in self._disabled_account_ids
+            ):
+                continue
+            named.append((account_connection_name(server.name, account.label), account))
+        return named
+
+    def has_accounts(self, server: MCPServerDB) -> bool:
+        return bool(self._accounts.get(server.id))
 
     def servers(self, server_ids: Sequence[UUID]) -> list[MCPServerDB]:
-        """The rows behind `server_ids`, skipping ids with no server left."""
+        """The rows behind `server_ids` with at least one connection left."""
         rows = [
             self._rows[sid] for sid in dict.fromkeys(server_ids) if sid in self._rows
         ]
-        return rows
+        return [server for server in rows if self.connections_for(server)]
 
-    async def connection(self, server: MCPServerDB) -> ConnectionSpec:
+    async def connection(
+        self, server: MCPServerDB, account: MCPServerAccountDB | None = None
+    ) -> ConnectionSpec:
         """This agent's connection spec for `server`, sharing the decrypted key."""
         return await resolve_connection(
             server,
@@ -356,7 +444,27 @@ class MCPResolutionScope:
             self._workspace_id,
             self._repo,
             credentials=self._credentials,
+            account_id=account.id if account is not None else None,
         )
+
+    async def identity(
+        self, server: MCPServerDB, account: MCPServerAccountDB | None
+    ) -> str | None:
+        """Who the account signed in as, when the provider said so."""
+        try:
+            return await oauth_storage(
+                server.id,
+                self._user_id,
+                self._workspace_id,
+                account.id if account is not None else None,
+            ).get_identity()
+        except Exception:  # noqa: BLE001 — a label is never worth failing a run
+            logger.warning(
+                "Could not read the account identity for MCP server %s",
+                server.id,
+                exc_info=True,
+            )
+            return None
 
 
 class Toolset:
@@ -389,6 +497,7 @@ class Toolset:
         apply_ui: bool,
         scope: MCPResolutionScope | None = None,
         browser_thread_id: UUID | None = None,
+        extra_builtins: Sequence[BuiltinServer] = (),
     ) -> PreparedToolset:
         """Build-time phase: DB lookup -> connection specs -> interrupt_on. No network.
 
@@ -407,19 +516,23 @@ class Toolset:
 
         ``browser_thread_id`` is set for an agent with the browser on: the
         desktop app's browser for that conversation joins the built-ins.
+        ``extra_builtins`` are run-bound ones, like a codebase's Code server.
         """
-        builtins: list[BuiltinServer] = (
-            await builtin_servers(
-                user_id,
-                workspace_id,
-                approve_computer_writes=await approve_computer_writes(db, user_id),
-                browser_thread_id=browser_thread_id,
-            )
-            if desktop_settings.enabled
-            else await connected_computer_servers(
-                db, user_id, workspace_id, browser_thread_id=browser_thread_id
-            )
-        )
+        builtins: list[BuiltinServer] = [
+            *(
+                await builtin_servers(
+                    user_id,
+                    workspace_id,
+                    approve_computer_writes=await approve_computer_writes(db, user_id),
+                    browser_thread_id=browser_thread_id,
+                )
+                if desktop_settings.enabled
+                else await connected_computer_servers(
+                    db, user_id, workspace_id, browser_thread_id=browser_thread_id
+                )
+            ),
+            *extra_builtins,
+        ]
         if not agent_mcp_servers and not builtins:
             return PreparedToolset(
                 connections={},
@@ -455,42 +568,63 @@ class Toolset:
         # 2. Resolve each server's connection (auth to Redis/header values — no
         #    live SQL handle is retained, so the specs are safe to use later
         #    during streaming, after the request DB session has closed).
+        #    A user's additional OAuth accounts on a server each get their own
+        #    connection, named `{server} {label}`, under the server's binding.
         connections: dict[str, ConnectionSpec] = {}
+        server_by_name: dict[str, MCPServerDB] = {}
+        account_id_by_name: dict[str, str] = {}
+        account_identity_by_name: dict[str, str] = {}
+        builtin_names = {builtin.name for builtin in builtins}
         for server in mcp_servers:
-            try:
-                connections[server.name] = await scope.connection(server)
-            except Exception:  # noqa: BLE001 — one MCP server is an optional capability
-                logger.warning(
-                    "Omitting MCP server %s while resolving its connection",
-                    server.name,
-                    exc_info=True,
-                )
-
-        mcp_servers = [server for server in mcp_servers if server.name in connections]
+            for name, account in scope.connections_for(server):
+                if name in connections or name in builtin_names:
+                    logger.warning(
+                        "Omitting MCP connection %s: its name is already in use",
+                        name,
+                    )
+                    continue
+                try:
+                    connections[name] = await scope.connection(server, account)
+                except Exception:  # noqa: BLE001 — one MCP server is an optional capability
+                    logger.warning(
+                        "Omitting MCP server %s while resolving its connection",
+                        name,
+                        exc_info=True,
+                    )
+                    continue
+                server_by_name[name] = server
+                if account is not None:
+                    account_id_by_name[name] = str(account.id)
+                if scope.has_accounts(server):
+                    identity = await scope.identity(server, account)
+                    if identity:
+                        account_identity_by_name[name] = identity
 
         # 3. Build tool settings map
-        server_name_by_id = {server.id: server.name for server in mcp_servers}
+        tools_by_server_id = {b.mcp_server_id: b.tools for b in agent_mcp_servers}
         tool_settings = {
-            server_name_by_id[b.mcp_server_id]: b.tools
-            for b in agent_mcp_servers
-            if b.mcp_server_id in server_name_by_id
+            name: tools_by_server_id[server.id]
+            for name, server in server_by_name.items()
+            if server.id in tools_by_server_id
         }
         disabled_tools = {
-            server.name: set(server.disabled_tools) for server in mcp_servers
+            name: set(server.disabled_tools) for name, server in server_by_name.items()
         }
         managed_allowed_tools = {
-            server.name: (
+            name: (
                 allowed_tool_names(server.managed_resource_id)
                 if server.managed_resource_id is not None
                 else set()
             )
-            for server in mcp_servers
+            for name, server in server_by_name.items()
             if server.managed_by == DBHUB_MANAGED_BY
         }
 
-        server_id_by_name = {server.name: str(server.id) for server in mcp_servers}
+        server_id_by_name = {
+            name: str(server.id) for name, server in server_by_name.items()
+        }
         server_description_by_name = {
-            server.name: server.description for server in mcp_servers
+            name: server.description for name, server in server_by_name.items()
         }
         for builtin in builtins:
             connections[builtin.name] = builtin.connection
@@ -525,6 +659,8 @@ class Toolset:
             server_description_by_name=server_description_by_name,
             interrupt_on=interrupt_on,
             apply_ui=apply_ui,
+            account_id_by_name=account_id_by_name,
+            account_identity_by_name=account_identity_by_name,
         )
 
     @classmethod
@@ -669,6 +805,7 @@ class Toolset:
                 prepared.connections.pop(server_name, None)
                 prepared.server_description_by_name.pop(server_name, None)
                 prepared.server_instructions_by_name.pop(server_name, None)
+                prepared.account_identity_by_name.pop(server_name, None)
 
             agent_tools = _assemble_agent_tools(
                 tools_by_server,
@@ -676,6 +813,7 @@ class Toolset:
                 prepared.disabled_tools,
                 prepared.managed_allowed_tools,
                 prepared.server_id_by_name,
+                prepared.account_id_by_name,
             )
             toolset = cls(tools=agent_tools, clients=clients)
             toolset.bound_artifacts(ui=prepared.apply_ui)

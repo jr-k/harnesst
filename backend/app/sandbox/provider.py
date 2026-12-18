@@ -20,8 +20,8 @@ from __future__ import annotations
 import asyncio
 import logging
 from abc import ABC, abstractmethod
-from collections.abc import Awaitable, Callable, Iterable
-from dataclasses import dataclass
+from collections.abc import Awaitable, Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
 
 from deepagents.backends.sandbox import (
@@ -51,6 +51,18 @@ class SandboxGoneError(RuntimeError):
     recover from by creating a fresh sandbox. Anything else (network, quota,
     credentials) propagates and fails the run.
     """
+
+
+@dataclass(frozen=True)
+class PersistentVolume:
+    """A folder that outlives the sandbox: the replacement of an expired
+    sandbox mounts the same volume, so what was written there is still
+    there. Only providers whose sandboxes lose their disk honour it."""
+
+    name: str
+    mount_path: str
+    # Environment of the sandbox that points tools at the volume.
+    env: Mapping[str, str] = field(default_factory=dict)
 
 
 @runtime_checkable
@@ -158,7 +170,10 @@ class DeferredSandbox(BaseSandbox):
 
 
 def open_sandbox(
-    provider: BaseSandboxProvider, sandbox_id: str | None
+    provider: BaseSandboxProvider,
+    sandbox_id: str | None,
+    *,
+    volumes: Sequence[PersistentVolume] = (),
 ) -> SandboxSession:
     """Reconnect the thread's sandbox, or create one.
 
@@ -179,7 +194,9 @@ def open_sandbox(
         except Exception as exc:
             raise provider.unavailable(f"reconnect failed: {_reason(exc)}") from exc
     try:
-        backend = provider.create(timeout_minutes=provider.lifetime_minutes)
+        backend = provider.create(
+            timeout_minutes=provider.lifetime_minutes, volumes=volumes
+        )
     except Exception as exc:
         raise provider.unavailable(f"create failed: {_reason(exc)}") from exc
     return SandboxSession(backend=backend, sandbox_id=backend.id, replaced=replaced)
@@ -241,8 +258,10 @@ class BaseSandboxProvider(ABC):
     def _probe(self) -> None:
         """The cheapest call that proves the provider can serve sandboxes."""
 
-    def create(self, *, timeout_minutes: int) -> BaseSandbox:
-        backend = self._create_backend(timeout_minutes=timeout_minutes)
+    def create(
+        self, *, timeout_minutes: int, volumes: Sequence[PersistentVolume] = ()
+    ) -> BaseSandbox:
+        backend = self._create_backend(timeout_minutes=timeout_minutes, volumes=volumes)
         try:
             # `id` is a metadata lookup on some providers, so it can fail —
             # and it used to be read by `open_sandbox`, outside this boundary,
@@ -260,7 +279,12 @@ class BaseSandboxProvider(ABC):
         return backend
 
     @abstractmethod
-    def _create_backend(self, *, timeout_minutes: int) -> BaseSandbox: ...
+    def _create_backend(
+        self, *, timeout_minutes: int, volumes: Sequence[PersistentVolume]
+    ) -> BaseSandbox: ...
+
+    def destroy(self, backend: BaseSandbox) -> None:
+        self._destroy_backend(backend)
 
     @abstractmethod
     def _destroy_backend(self, backend: BaseSandbox) -> None: ...

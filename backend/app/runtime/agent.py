@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, replace
 from datetime import datetime
+from functools import partial
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -41,12 +42,24 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.repository import AgentRepository
 from app.agents.models import AgentMCPServerDB, ToolDiscoveryMode, ToolStatus
-from app.agents.run_spec import AgentSpec, RunSpec
+from app.agents.run_spec import AgentSpec, RunSpec, SandboxSpec
 from app.artifacts.gallery import show_images_tool
 from app.artifacts.models import ArtifactDB
 from app.artifacts.service import ATTACHMENTS_ROOT, ArtifactService
 from app.artifacts.tool import present_files_tool
+from app.codebases.hosts import bind_host
+from app.codebases.runtime import (
+    CODE_SERVER_NAME,
+    CODEBASE_SANDBOX_MISSING,
+    EDIT_STYLES,
+    CodebaseRunContext,
+    build_host,
+    codebase_volumes,
+    resolve_codebase_run_context,
+)
+from app.computers.runtime import approve_computer_writes
 from app.database import AsyncSessionLocal, get_checkpointer
+from app.desktop.builtin_mcp import BuiltinServer
 from app.exceptions import (
     DomainValidationError,
     NotFoundError,
@@ -92,6 +105,10 @@ from app.runtime.harness import (
 )
 from app.runtime.middleware.approval_denial import ApprovalDenialMiddleware
 from app.runtime.middleware.context_footprint import ContextFootprintMiddleware
+from app.runtime.middleware.credential_fallback import (
+    CredentialFallback,
+    CredentialFallbackMiddleware,
+)
 from app.runtime.middleware.current_date import CurrentDateMiddleware
 from app.runtime.middleware.incomplete_response import IncompleteResponseMiddleware
 from app.runtime.middleware.mcp_content import MCPContentCompatibilityMiddleware
@@ -111,6 +128,7 @@ from app.runtime.middleware.tool_selection import (
     LOCAL_DISCOVERY_STATE_KEY,
     discovery_interrupt_on,
     tool_discovery_middleware,
+    tool_server_name,
 )
 from app.runtime.protocol.emit import ProtocolEmitter
 from app.runtime.settings import agent_settings
@@ -119,12 +137,14 @@ from app.runtime.toolset import (
     MCPResolutionScope,
     PreparedToolset,
     Toolset,
+    sanitize_external_tool_name,
     sanitize_tool_name,
 )
 from app.runtime.turns import find_turn, is_host_notice
 from app.sandbox.provider import (
     BaseSandboxProvider,
     DeferredSandbox,
+    PersistentVolume,
     SandboxSession,
     build_provider,
     open_sandbox,
@@ -145,6 +165,7 @@ from app.skills.schemas import SkillBundle
 from app.threads.models import ThreadDB, ThreadSource, ThreadToolMode
 from app.threads.repository import ThreadRepository
 from app.usage.recorder import UsageAttribution, UsageRecorder
+from app.users.repository import UserRepository
 
 
 logger = logging.getLogger(__name__)
@@ -160,6 +181,14 @@ SANDBOX_REPLACED_NOTICE = (
     "exists and had no snapshot. A new, empty sandbox was created, then the "
     "files listed in a host notice were restored. Anything else written earlier "
     "is gone, so recreate what you need before using it."
+)
+
+SANDBOX_REPLACED_CODEBASE_NOTICE = (
+    "[Host notice] The sandbox used earlier in this conversation had expired "
+    "and was replaced. The codebase working copy (its files, branch, commits "
+    "and checkpoints) was kept. Anything else written outside it is gone, and "
+    "processes or tools installed in the old sandbox must be started or "
+    "installed again."
 )
 
 ATTACHMENTS_PROMPT = (
@@ -408,7 +437,12 @@ def build_runnable(
             ],
             general_purpose_interrupt_on=(
                 discovery_interrupt_on(
-                    general_purpose_interrupt_on, tool_discovery_mode
+                    general_purpose_interrupt_on,
+                    tool_discovery_mode,
+                    frozenset(
+                        t.name for t in general_purpose_tools if isinstance(t, BaseTool)
+                    )
+                    - {t.name for t in discoverable_tools if isinstance(t, BaseTool)},
                 )
             ),
             private_state_keys=private_state_keys,
@@ -497,7 +531,9 @@ def build_agent_middleware(
     recursion_limit: int,
     interrupt_on: dict[str, bool] | None = None,
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled,
+    always_visible: frozenset[str] = frozenset(),
     root: bool = False,
+    credential_fallback: CredentialFallback | None = None,
 ) -> list:
     """The middleware stack every agent gets, parent or subagent.
 
@@ -537,12 +573,23 @@ def build_agent_middleware(
 
     ``root`` — the thread's own agent rather than a subagent; see
     ``ApprovalDenialMiddleware``, which ends the turn on a denied approval.
+
+    ``credential_fallback`` — the run's model on the owner's other credential,
+    when they opted in; ``CredentialFallbackMiddleware`` sits right inside the
+    retry layer so an exhausted quota switches without being retried first.
     """
     checkpointed = interrupt_on is not None
-    resolved_interrupt_on = discovery_interrupt_on(interrupt_on, tool_discovery_mode)
+    resolved_interrupt_on = discovery_interrupt_on(
+        interrupt_on, tool_discovery_mode, always_visible
+    )
     return [
         *([PatchToolCallsMiddleware()] if checkpointed else []),
         ModelRetryMiddleware(retry_on=_retry_model_call, on_failure="error"),
+        *(
+            [CredentialFallbackMiddleware(credential_fallback)]
+            if credential_fallback is not None
+            else []
+        ),
         ToolCallLimitMiddleware(
             run_limit=(recursion_limit - 1) // 2, exit_behavior="end"
         ),
@@ -568,6 +615,7 @@ def build_parent_middleware(
     prepared: PreparedToolset,
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled,
     runtime_tool_interrupt_on: dict[str, bool] | None = None,
+    credential_fallback: CredentialFallback | None = None,
 ) -> list:
     """The parent agent's stack: checkpointed, under our own recursion limit."""
     interrupt_on = {
@@ -579,7 +627,14 @@ def build_parent_middleware(
         recursion_limit=agent_settings.recursion_limit,
         interrupt_on=interrupt_on,
         tool_discovery_mode=tool_discovery_mode,
+        # The Code server's tools are never left for discovery (see
+        # `discoverable_tools` in `build`), so they are never "selected".
+        always_visible=frozenset(
+            sanitize_external_tool_name(f"{CODE_SERVER_NAME}_{name}")
+            for name in prepared.tool_settings.get(CODE_SERVER_NAME) or {}
+        ),
         root=True,
+        credential_fallback=credential_fallback,
     )
 
 
@@ -621,6 +676,7 @@ class ResolvedAgent:
         is_parent: bool = False,
         scope: MCPResolutionScope | None = None,
         thread_id: UUID | None = None,
+        extra_builtins: Sequence[BuiltinServer] = (),
     ) -> ResolvedAgent:
         """Bind one agent's spec to a prepared toolset.
 
@@ -642,6 +698,7 @@ class ResolvedAgent:
             apply_ui=is_parent,
             scope=scope,
             browser_thread_id=thread_id if spec.browser_enabled else None,
+            extra_builtins=extra_builtins,
         )
         return cls(config=spec, prepared=prepared, sandbox=cls._resolve_sandbox(spec))
 
@@ -677,6 +734,7 @@ class ResolvedAgent:
         router_model=None,
         artifact_context: tuple[UUID, str, UUID] | None = None,
         general_purpose: bool = False,
+        credential_fallback: CredentialFallback | None = None,
     ) -> CompiledSubAgent:
         """Compile into a CompiledSubAgent runnable (for subagent use).
 
@@ -727,6 +785,7 @@ class ResolvedAgent:
                 recursion_limit=agent_settings.recursion_limit,
                 interrupt_on=self.prepared.interrupt_on,
                 tool_discovery_mode=self.config.tool_discovery_mode,
+                credential_fallback=credential_fallback,
             ),
             tool_discovery_mode=self.config.tool_discovery_mode,
             router_model=router_model,
@@ -761,17 +820,21 @@ class Agent:
         router_model=None,
         skills: list[SkillBundle] = (),
         project_context: ProjectRunContext | None = None,
+        codebase_context: CodebaseRunContext | None = None,
         tracing: RunTracing | None = None,
         runtime_tools: Sequence[BaseTool] = (),
         runtime_tool_interrupt_on: dict[str, bool] | None = None,
         runtime_instructions: str | None = None,
         usage: UsageRecorder | None = None,
         invoked_skills: Sequence[SkillBundle] = (),
+        credential_fallback: CredentialFallback | None = None,
     ):
         self.thread = thread
         self.agent = agent
         self.model = model
         self.middleware = middleware
+        # `model` on the owner's other credential, for subagent stacks too.
+        self.credential_fallback = credential_fallback
         self.tracing = tracing if tracing is not None else NoOpTracing()
         self.usage = usage
         self.subagents = subagents
@@ -792,6 +855,7 @@ class Agent:
         # unless the thread runs without tools.
         self.invoked_skills = list(invoked_skills)
         self.project_context = project_context
+        self.codebase_context = codebase_context
         # The provider session exists only after the model first uses a sandbox
         # tool (or immediately when this turn attaches files).
         self._sandbox: SandboxSession | None = None
@@ -832,6 +896,11 @@ class Agent:
             (
                 self.project_context.system_context
                 if self.project_context is not None
+                else None
+            ),
+            (
+                self.codebase_context.system_context(str(self.thread.id))
+                if self.codebase_context is not None
                 else None
             ),
             "\n".join(placement),
@@ -891,6 +960,16 @@ class Agent:
         if thread.project_id is not None and project_context is None:
             raise PermissionDeniedError(
                 "Thread owner can no longer access this project"
+            )
+        codebase_context = await resolve_codebase_run_context(
+            db,
+            thread.workspace_id,
+            thread.codebase_id,
+            thread.user_id,
+        )
+        if thread.codebase_id is not None and codebase_context is None:
+            raise PermissionDeniedError(
+                "Thread owner can no longer access this codebase"
             )
 
         # The thread is the runtime source of truth on every surface. Slack and
@@ -982,6 +1061,22 @@ class Agent:
                 if subagent.id not in exclusions.subagent_ids
             ],
         )
+        if (
+            codebase_context is not None
+            and codebase_context.needs_sandbox
+            and not spec.all_sandbox_rows
+        ):
+            # A Git codebase on a server is cloned into the run's sandbox; an
+            # agent without one borrows the sandbox the codebase names.
+            if codebase_context.sandbox is None:
+                raise DomainValidationError(CODEBASE_SANDBOX_MISSING)
+            spec = replace(
+                spec,
+                agent=replace(
+                    spec.agent,
+                    sandbox=SandboxSpec(row=codebase_context.sandbox, tools=None),
+                ),
+            )
 
         # Every MCP server the graph touches, in one query — the parent's and
         # each subagent's (design review §2.2 / P2-6).
@@ -991,11 +1086,10 @@ class Agent:
             user_id,
             thread.workspace_id,
             authorized_only=True,
+            disabled_account_ids=(
+                () if force_enable_resources else thread.disabled_mcp_account_ids
+            ),
         )
-        agent = await ResolvedAgent.resolve(
-            spec.agent, db, user_id, is_parent=True, scope=scope, thread_id=thread.id
-        )
-
         # Backstop for the RunService.create gate: covers the race where the
         # model is disabled between enqueue and worker pickup, and any future
         # path that builds an agent without going through `create`.
@@ -1004,6 +1098,28 @@ class Agent:
             thread.model_id,
             reasoning_effort=thread.reasoning_effort,
             credential_source=thread.credential_source,
+        )
+        code_servers = (
+            [
+                codebase_context.builtin_server(
+                    thread_id=str(thread.id),
+                    workspace_id=thread.workspace_id,
+                    user_id=user_id,
+                    approve_commands=await approve_computer_writes(db, user_id),
+                    edit_style=EDIT_STYLES.get(resolved.provider),
+                )
+            ]
+            if codebase_context is not None and not force_no_tools
+            else []
+        )
+        agent = await ResolvedAgent.resolve(
+            spec.agent,
+            db,
+            user_id,
+            is_parent=True,
+            scope=scope,
+            thread_id=thread.id,
+            extra_builtins=code_servers,
         )
         web_search_enabled = (
             not force_no_tools
@@ -1033,6 +1149,26 @@ class Agent:
             subscription=resolved.subscription,
             session_id=str(thread.id),
         )
+        credential_fallback = None
+        owner = await UserRepository(db).get(thread.user_id)
+        if owner is not None and owner.model_credential_fallback:
+            alternate = await model_service.ensure_alternate(
+                resolved, thread.reasoning_effort
+            )
+            if alternate is not None:
+                credential_fallback = CredentialFallback(
+                    model=ChatModelFactory().create(
+                        alternate.provider,
+                        alternate.runtime_model_id,
+                        alternate.api_key,
+                        reasoning_effort=reasoning_effort,
+                        base_url=alternate.base_url,
+                        context_window=alternate.context_window,
+                        subscription=alternate.subscription,
+                        session_id=str(thread.id),
+                    ),
+                    primary_on_account=resolved.subscription is not None,
+                )
         # The lazy MCP router is one tiny call per prompt. It runs on the
         # workspace quick model when an admin flagged one; otherwise on the
         # thread's model at its least declared effort, so it answers fast.
@@ -1078,6 +1214,7 @@ class Agent:
             agent.prepared,
             agent.config.tool_discovery_mode,
             runtime_tool_interrupt_on,
+            credential_fallback=credential_fallback,
         )
         if thread.memories_enabled:
             preference = await MemoryPreferenceRepository(db).get_for_user(
@@ -1166,11 +1303,13 @@ class Agent:
             router_model=router_model,
             skills=skills,
             project_context=project_context,
+            codebase_context=codebase_context,
             runtime_tools=runtime_tools,
             runtime_tool_interrupt_on=runtime_tool_interrupt_on,
             runtime_instructions=runtime_instructions,
             usage=usage,
             invoked_skills=invoked_skills,
+            credential_fallback=credential_fallback,
         )
 
     def _web_search_tool(self, agent: ResolvedAgent) -> dict | None:
@@ -1225,6 +1364,7 @@ class Agent:
                 web_search_tool=self._web_search_tool(s),
                 router_model=self.router_model,
                 artifact_context=artifact_context,
+                credential_fallback=self.credential_fallback,
             )
             for s in self.subagents
         ]
@@ -1253,6 +1393,7 @@ class Agent:
                     web_search_tool=web_search_tool,
                     router_model=self.router_model,
                     general_purpose=True,
+                    credential_fallback=self.credential_fallback,
                 ),
             )
         can_delegate = sandbox_backend is not None or any(
@@ -1307,7 +1448,13 @@ class Agent:
             tool_discovery_mode=self.agent.config.tool_discovery_mode,
             router_model=self.router_model,
             server_descriptions=self.agent.prepared.server_description_by_name,
-            discoverable_tools=self.agent.live.all,
+            # A codebase conversation is about the codebase: its tools are
+            # never left for discovery to find.
+            discoverable_tools=[
+                tool
+                for tool in self.agent.live.all
+                if tool_server_name(tool) != CODE_SERVER_NAME
+            ],
             general_purpose_interrupt_on=self.agent.prepared.interrupt_on,
             general_purpose_tools=general_purpose_tools,
             artifact_context=artifact_context,
@@ -1463,6 +1610,17 @@ class Agent:
                 # input includes a host notice naming their sandbox paths.
                 if attachment_ids:
                     await self._open_sandbox(checkpointer, attachment_ids)
+            if self.codebase_context is not None:
+                host = build_host(
+                    self.codebase_context.codebase,
+                    scope=str(self.thread.id),
+                    sandbox=(
+                        self._sandbox_backend
+                        if self.codebase_context.needs_sandbox
+                        else None
+                    ),
+                )
+                stack.enter_context(bind_host(str(self.thread.id), host))
             agent = self._build_agent(checkpointer, output_schema)
             resolved_input = self._resolve_input(agent_input, command)
             config, resolved_input = await self._resolve_config(
@@ -1482,7 +1640,11 @@ class Agent:
                 )
             if self._sandbox is not None and self._sandbox.replaced:
                 resolved_input = _with_host_notice(
-                    resolved_input, SANDBOX_REPLACED_NOTICE, "sandbox_replaced"
+                    resolved_input,
+                    SANDBOX_REPLACED_CODEBASE_NOTICE
+                    if self._persistent_volumes()
+                    else SANDBOX_REPLACED_NOTICE,
+                    "sandbox_replaced",
                 )
             if self.invoked_skills:
                 resolved_input = _with_host_notice(
@@ -1556,7 +1718,11 @@ class Agent:
             if self.thread.sandbox_source_id in (None, source.row_id)
             else None
         )
-        session = await asyncio.to_thread(open_sandbox, source.provider, previous)
+        session = await asyncio.to_thread(
+            partial(open_sandbox, volumes=self._persistent_volumes()),
+            source.provider,
+            previous,
+        )
         # Also stamp legacy threads on reconnect: artifact publication requires
         # the workspace sandbox row that issued the provider sandbox id.
         if session.sandbox_id != self.thread.sandbox_id or (
@@ -1597,6 +1763,13 @@ class Agent:
             await db.commit()
         self._sandbox = session
         return session.backend
+
+    def _persistent_volumes(self) -> list[PersistentVolume]:
+        if self.codebase_context is None or not self.codebase_context.needs_sandbox:
+            return []
+        return codebase_volumes(
+            str(self.thread.id), self.codebase_context.codebase.id, self.thread.user_id
+        )
 
     async def _remember_sandbox(self, sandbox_id: str, source_id) -> None:
         """Stamp the sandbox on the thread so the next run reconnects to it.

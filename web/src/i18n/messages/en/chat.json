@@ -4,7 +4,8 @@
 		"chooseAgentLabel": "Choose agent. Swipe up for the next agent or down for the previous agent. Current agent: {name}",
 		"swipeHint": "Swipe up or down to switch agents",
 		"loadingAgent": "Loading agent",
-		"prompt": "Ask me anything to begin"
+		"prompt": "Ask me anything to begin",
+		"codebasePrompt": "Ask anything about {name}, or describe a change"
 	},
 	"readiness": {
 		"sandboxUnavailable": "This agent's sandbox is not available right now.",
@@ -136,7 +137,9 @@
 		"serverConnectedFallback": "Server connected",
 		"enabledCount": "<strong>{enabled}</strong> of {total} enabled",
 		"noMatches": "No matches",
-		"noMatchesDescription": "No resources match \"{query}\"."
+		"noMatchesDescription": "No resources match \"{query}\".",
+		"firstAccount": "Main account",
+		"accountNotConnected": "Not connected"
 	},
 	"composer": {
 		"billing": {
@@ -274,7 +277,11 @@
 			"dialogDescription": "Choose the model powering this chat",
 			"search": "Search models…",
 			"empty": "No models found.",
-			"configure": "Configure models"
+			"configure": "Configure models",
+			"providers": "Providers",
+			"results": "Results",
+			"modelCount": "{count, plural, =0 {No models} one {# model} other {# models}}",
+			"default": "Default"
 		},
 		"readOnly": "This conversation is read-only",
 		"waitForRun": "Wait for the current run to finish",

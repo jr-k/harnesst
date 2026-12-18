@@ -67,6 +67,7 @@ import {
 	ContextFolderDialog,
 	type ContextFolderDialogState,
 } from "./context-folder-dialog";
+import { CONTEXT_KIND_ICONS } from "./context-file-picker-dialog";
 import { ContextFileViewer } from "./context-file-viewer";
 import { TableGrid } from "./context-table";
 import {
@@ -171,6 +172,35 @@ function Highlighted({ text, query }: { text: string; query: string }) {
 		</>
 	);
 }
+function HomeTitle({
+	path,
+	kind,
+}: {
+	path: string;
+	kind: ProjectContextFileKind;
+}) {
+	const { icon: Icon, tone } = CONTEXT_KIND_ICONS[kind];
+	const folder = dirname(path);
+	return (
+		<div className="flex min-w-0 flex-1 items-center gap-2.5">
+			<Icon className={cn("size-[18px] shrink-0", tone)} />
+			<div className="min-w-0">
+				<h2
+					title={path}
+					className="truncate text-[16px] font-semibold text-foreground"
+				>
+					{basename(path).replace(/\.md$/, "")}
+				</h2>
+				{folder && (
+					<p className="truncate text-[12px] text-subtle dark:text-panel-body">
+						{folder}
+					</p>
+				)}
+			</div>
+		</div>
+	);
+}
+
 const SIDEBAR_MIN_WIDTH = 150;
 const SIDEBAR_DEFAULT_WIDTH = 220;
 const EDITOR_MIN_WIDTH = 220;
@@ -590,12 +620,25 @@ export function ContextPanel({
 	detail,
 	active,
 	requestedFileId = null,
+	onSelectedFileChange,
 	onDirtyChange,
+	homeFileId,
+	homeActions,
+	onOpenInContext,
 }: {
 	detail: ProjectDetail;
 	active: boolean;
 	requestedFileId?: string | null;
+	/** The open file changed here: the page keeps it, so a reload reopens it. */
+	onSelectedFileChange?: (fileId: string | null) => void;
 	onDirtyChange: (dirty: boolean) => void;
+	/** Shows this one file as the project's home page, without the file tree;
+	 *  remount with a `key` to show another. */
+	homeFileId?: string;
+	/** Beside the home page's title. */
+	homeActions?: ReactNode;
+	/** A related file opened from the home page, in the Context tab. */
+	onOpenInContext?: (fileId: string) => void;
 }) {
 	const t = useTranslations("projects.context");
 	const tk = useTranslations("projects.kinds");
@@ -618,7 +661,8 @@ export function ContextPanel({
 		(state) => state.refreshProjectDetail,
 	);
 	const [selectedId, setSelectedId] = useState<string | null>(
-		detail.contextFiles.find((file) => file.id === requestedFileId)?.id ??
+		homeFileId ??
+			detail.contextFiles.find((file) => file.id === requestedFileId)?.id ??
 			detail.contextFiles[0]?.id ??
 			null,
 	);
@@ -702,6 +746,13 @@ export function ContextPanel({
 	useEffect(() => {
 		onDirtyChange(dirty);
 	}, [dirty, onDirtyChange]);
+
+	useEffect(
+		() => () => {
+			onDirtyChange(false);
+		},
+		[onDirtyChange],
+	);
 
 	useEffect(() => {
 		const stored = Number.parseFloat(
@@ -788,6 +839,15 @@ export function ContextPanel({
 		});
 	}, [detail.contextFiles, dirty, requestedFileId, selectedId]);
 
+	// Only a change made here is reported: a requested file not yet opened
+	// must not be overwritten by the one it replaces.
+	const reportedFileId = useRef(selectedId);
+	useEffect(() => {
+		if (reportedFileId.current === selectedId) return;
+		reportedFileId.current = selectedId;
+		if (selectedId !== requestedFileId) onSelectedFileChange?.(selectedId);
+	}, [onSelectedFileChange, requestedFileId, selectedId]);
+
 	useEffect(() => {
 		if (!collapsedRestored.current) return;
 		window.localStorage.setItem(
@@ -800,7 +860,8 @@ export function ContextPanel({
 		if (saving || pendingItemOps > 0 || !selectedId || !loaded) return;
 		const summary = detail.contextFiles.find((file) => file.id === selectedId);
 		if (!summary) {
-			if (remoteState?.kind === "deleted") return;
+			// The home page never falls back to another file; its owner hides it.
+			if (homeFileId || remoteState?.kind === "deleted") return;
 			queueMicrotask(() => {
 				if (dirty) {
 					setRemoteState({ kind: "deleted" });
@@ -850,6 +911,7 @@ export function ContextPanel({
 		detail.contextFiles,
 		dirty,
 		getFile,
+		homeFileId,
 		loaded,
 		pendingItemOps,
 		remoteState,
@@ -1729,7 +1791,10 @@ export function ContextPanel({
 					style={
 						{ "--context-sidebar-width": `${sidebarWidth}px` } as CSSProperties
 					}
-					className="relative hidden shrink-0 flex-col border-r border-border bg-sidebar/40 dark:border-white/[0.06] dark:bg-white/[0.012] lg:flex lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)]"
+					className={cn(
+						"relative hidden shrink-0 flex-col border-r border-border bg-sidebar/40 dark:border-white/[0.06] dark:bg-white/[0.012] lg:w-[var(--context-sidebar-width)] lg:min-w-[150px] lg:max-w-[calc(100%_-_220px)]",
+						!homeFileId && "lg:flex",
+					)}
 				>
 					<div className="flex h-11 shrink-0 items-center justify-between gap-2 pr-2.5 pl-4">
 						<span className="text-[12px] font-medium text-meta dark:text-panel-dim">
@@ -1799,7 +1864,14 @@ export function ContextPanel({
 						)}
 					/>
 				</div>
-				<div className="flex min-h-[340px] min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8">
+				<div
+					className={cn(
+						"flex min-h-[340px] min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8",
+						homeFileId &&
+							kind !== "table" &&
+							"sm:px-[max(2rem,calc((100%-960px)/2))]",
+					)}
+				>
 					{remoteState && (
 						<div className="mb-3 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
 							<div className="flex items-start gap-2">
@@ -1876,19 +1948,23 @@ export function ContextPanel({
 					) : editorOpen ? (
 						<div className="contents" onKeyDown={onSaveShortcut}>
 							<div className="flex items-center gap-2">
-								<input
-									value={path}
-									readOnly={!detail.canManage}
-									onChange={(event) => {
-										setPath(event.target.value);
-									}}
-									aria-label={t("pathLabel")}
-									placeholder={t("pathPlaceholder")}
-									className={cn(
-										fieldClass,
-										"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
-									)}
-								/>
+								{homeFileId ? (
+									<HomeTitle path={path} kind={kind} />
+								) : (
+									<input
+										value={path}
+										readOnly={!detail.canManage}
+										onChange={(event) => {
+											setPath(event.target.value);
+										}}
+										aria-label={t("pathLabel")}
+										placeholder={t("pathPlaceholder")}
+										className={cn(
+											fieldClass,
+											"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
+										)}
+									/>
+								)}
 								{kind === "markdown" && (
 									<ModeToggle
 										value={mode}
@@ -1896,19 +1972,25 @@ export function ContextPanel({
 										onChange={setMode}
 									/>
 								)}
-								{loaded && detail.canManage && (
-									<button
-										type="button"
-										aria-label={t("deleteFileConfirm.title", { path: loaded.path })}
-										onClick={() => {
-											void remove();
-										}}
-										className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
-									>
-										<Trash2 className="size-3.5" />
-									</button>
+								{homeFileId ? (
+									homeActions
+								) : (
+									<>
+										{loaded && detail.canManage && (
+											<button
+												type="button"
+												aria-label={t("deleteFileConfirm.title", { path: loaded.path })}
+												onClick={() => {
+													void remove();
+												}}
+												className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
+											>
+												<Trash2 className="size-3.5" />
+											</button>
+										)}
+										{filesButton}
+									</>
 								)}
-								{filesButton}
 							</div>
 							<div
 								className={cn(
@@ -1942,11 +2024,7 @@ export function ContextPanel({
 								) : mode === "preview" ? (
 									<MarkdownPreview
 										content={content}
-										canManage={detail.canManage}
 										emptyLabel={t("emptyFile")}
-										onEdit={() => {
-											setMode("edit");
-										}}
 										className="min-h-[250px] rounded-none border-0 bg-transparent px-5 py-4"
 									/>
 								) : (
@@ -1976,7 +2054,9 @@ export function ContextPanel({
 							<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
 								{t("emptyDescription")}
 							</p>
-							{!isEmpty && <div className="mt-4">{filesButton}</div>}
+							{!isEmpty && !homeFileId && (
+								<div className="mt-4">{filesButton}</div>
+							)}
 							{detail.canManage && isEmpty && (
 								<div className="mt-4 flex gap-2">
 									<button
@@ -2019,7 +2099,7 @@ export function ContextPanel({
 				open={filesOpen}
 				onOpenChange={setFilesOpen}
 				below="lg"
-				active={active}
+				active={active && !homeFileId}
 				title={t("tree.label")}
 				description={t("drawerDescription")}
 				actions={filesActions}
@@ -2058,7 +2138,8 @@ export function ContextPanel({
 							}}
 							onOpenInProject={(fileId) => {
 								setPeek(null);
-								void choose(fileId);
+								if (homeFileId) onOpenInContext?.(fileId);
+								else void choose(fileId);
 							}}
 						/>
 					)}

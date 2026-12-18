@@ -10,6 +10,7 @@ from sqlmodel import select
 from app.agents.models import AgentDB, AgentMCPServerDB
 from app.mcp.servers.models import (
     MCPCredentialScope,
+    MCPServerAccountDB,
     MCPServerAPIKeyDB,
     MCPServerDB,
     MCPServerImageDB,
@@ -571,6 +572,82 @@ class MCPServerRepository(BaseRepository[MCPServerDB]):
         if server_ids is not None:
             stmt = stmt.where(MCPServerUserCredentialDB.mcp_server_id.in_(server_ids))
         return set((await self.db.execute(stmt)).scalars().all())
+
+    async def list_accounts(
+        self, user_id: UUID, server_ids: Collection[UUID]
+    ) -> list[MCPServerAccountDB]:
+        """A user's additional OAuth accounts on ``server_ids``, oldest first."""
+        if not server_ids:
+            return []
+        stmt = (
+            select(MCPServerAccountDB)
+            .where(
+                MCPServerAccountDB.user_id == user_id,
+                MCPServerAccountDB.mcp_server_id.in_(server_ids),
+            )
+            .order_by(MCPServerAccountDB.created_at, MCPServerAccountDB.id)
+        )
+        return list((await self.db.execute(stmt)).scalars().all())
+
+    async def list_user_accounts(self, user_id: UUID) -> list[MCPServerAccountDB]:
+        """Every additional account of a user on this workspace's servers."""
+        stmt = self._scope(
+            select(MCPServerAccountDB)
+            .join(MCPServerDB, MCPServerDB.id == MCPServerAccountDB.mcp_server_id)
+            .where(MCPServerAccountDB.user_id == user_id)
+        )
+        return list((await self.db.execute(stmt)).scalars().all())
+
+    async def get_account(
+        self, account_id: UUID, server_id: UUID, user_id: UUID
+    ) -> MCPServerAccountDB | None:
+        stmt = select(MCPServerAccountDB).where(
+            MCPServerAccountDB.id == account_id,
+            MCPServerAccountDB.mcp_server_id == server_id,
+            MCPServerAccountDB.user_id == user_id,
+        )
+        return (await self.db.execute(stmt)).scalar_one_or_none()
+
+    async def account_label_taken(
+        self,
+        server_id: UUID,
+        user_id: UUID,
+        label: str,
+        *,
+        exclude_id: UUID | None = None,
+    ) -> bool:
+        stmt = select(MCPServerAccountDB.id).where(
+            MCPServerAccountDB.mcp_server_id == server_id,
+            MCPServerAccountDB.user_id == user_id,
+            func.lower(MCPServerAccountDB.label) == label.lower(),
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(MCPServerAccountDB.id != exclude_id)
+        return (await self.db.execute(stmt.limit(1))).first() is not None
+
+    async def create_account(
+        self, server_id: UUID, user_id: UUID, label: str
+    ) -> MCPServerAccountDB:
+        account = MCPServerAccountDB(
+            mcp_server_id=server_id, user_id=user_id, label=label
+        )
+        self.db.add(account)
+        await self.db.flush()
+        await self.db.refresh(account)
+        return account
+
+    async def rename_account(
+        self, account: MCPServerAccountDB, label: str
+    ) -> MCPServerAccountDB:
+        account.label = label
+        self.db.add(account)
+        await self.db.flush()
+        await self.db.refresh(account)
+        return account
+
+    async def delete_account(self, account: MCPServerAccountDB) -> None:
+        await self.db.delete(account)
+        await self.db.flush()
 
     async def count_by_url(self) -> dict[str, int]:
         """Count configured instances per catalog endpoint in this workspace."""

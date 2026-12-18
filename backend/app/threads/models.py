@@ -149,6 +149,15 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         index=True,
         nullable=True,
     )
+    # A codebase conversation: its runs carry the built-in Code server on
+    # this codebase's working copy. Set at creation only.
+    codebase_id: UUID | None = Field(
+        default=None,
+        foreign_key="codebases.id",
+        ondelete="SET NULL",
+        index=True,
+        nullable=True,
+    )
     folder_id: UUID | None = Field(
         default=None,
         foreign_key="project_folders.id",
@@ -208,6 +217,11 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
     )
     disabled_mcp_tools: dict[str, list[str]] = Field(
         default_factory=dict, sa_column=_json_object_column()
+    )
+    # Connected OAuth accounts left out of this conversation: additional
+    # account ids, or a server id for that server's first account.
+    disabled_mcp_account_ids: list[str] = Field(
+        default_factory=list, sa_column=_json_list_column()
     )
     # Terminal status of the thread's most recent run, stamped in the same
     # transaction as the run's terminal update. NULL = no finished run

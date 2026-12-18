@@ -478,7 +478,7 @@ export default function TriggerList({
 		{
 			key: "visibility",
 			header: t("columns.visibility"),
-			width: "120px",
+			width: "164px",
 			sortValue: (trigger) => trigger.visibility,
 			cell: (trigger) => (
 				<VisibilityBadge

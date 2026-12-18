@@ -2,6 +2,7 @@ import { advanceWorkspaceGeneration } from "@/lib/workspace-generation";
 import { useActiveRunsStore } from "@/stores/active-runs-store";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
@@ -21,6 +22,7 @@ export function resetWorkspaceStores(): void {
 		threads: [],
 		tabThreads: [],
 		total: 0,
+		isInitialized: false,
 		isLoadingMore: false,
 	});
 	useProjectsStore.setState({
@@ -33,6 +35,7 @@ export function resetWorkspaceStores(): void {
 		isInitialized: false,
 		isLoading: false,
 	});
+	useCodebasesStore.setState({ codebases: [], isInitialized: false });
 	useMcpServersStore.setState({ mcpServers: [], isInitialized: false });
 	useTriggersStore.setState({ triggers: [], isInitialized: false });
 	useTriggerRunsStore.setState({ runsByTrigger: {} });

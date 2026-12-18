@@ -232,6 +232,10 @@
 					"label": "Cuộc trò chuyện",
 					"description": "Chỉ hiện cuộc trò chuyện"
 				},
+				"codebases": {
+					"label": "Mã",
+					"description": "Chỉ hiển thị các cuộc trò chuyện về mã"
+				},
 				"triggers": {
 					"label": "Lần chạy trình kích hoạt",
 					"description": "Chỉ hiện lần chạy trình kích hoạt"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "bây giờ",
+		"needsYou": "Cần bạn",
 		"today": "Hôm nay",
 		"yesterday": "Hôm qua",
 		"lastWeek": "7 ngày qua",
@@ -288,7 +293,12 @@
 		"threads": "Luồng",
 		"projects": "Dự án",
 		"unreadCount": "{count} chưa đọc",
-		"recentThreads": "Luồng gần đây",
+		"readTabs": {
+			"label": "Trạng thái đọc",
+			"all": "Tất cả",
+			"unread": "Chưa đọc",
+			"empty": "Không có luồng chưa đọc"
+		},
 		"viewAll": "Xem tất cả luồng",
 		"archivedAgent": "Tác tử đã lưu trữ",
 		"lastRunFailed": "Lần chạy gần nhất thất bại",

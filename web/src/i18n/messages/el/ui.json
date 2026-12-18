@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Εικόνα",
 		"hint": "JPEG, PNG ή WebP, με περικοπή σε 512×512",
-		"replace": "Αντικατάσταση"
+		"replace": "Αντικατάσταση",
+		"dropHere": "Αποθέστε την εικόνα εδώ"
 	},
 	"calendar": {
 		"previousMonth": "Προηγούμενος μήνας",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Η συνομιλία ξεκίνησε από: {source}"
 	},
 	"threadBadge": {
-		"new": "Νέα",
-		"awaitingApproval": "Αναμένει την έγκρισή σας"
+		"new": "Μη αναγνωσμένη",
+		"awaitingApproval": "Αναμένει την απάντησή σας"
 	},
 	"toolState": {
 		"alwaysAllow": "Πάντα επιτρέπεται",

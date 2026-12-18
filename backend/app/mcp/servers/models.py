@@ -239,5 +239,38 @@ class MCPServerUserCredentialDB(BaseDBModel, table=True):
     credentials_encrypted: str = Field(sa_column=Column(sa.Text, nullable=False))
 
 
+MCP_ACCOUNT_LABEL_MAX_LENGTH = 40
+
+
+def account_connection_name(server_name: str, label: str) -> str:
+    """The name an additional account's tools and prompt entry carry in a run."""
+    return f"{server_name} {label}"
+
+
+class MCPServerAccountDB(BaseDBModel, table=True):
+    """An additional OAuth account one user connected to one server.
+
+    The user's first connection has no row: it keeps the server-level token
+    storage and the plain server name. Each row gets its own token storage and
+    exposes its tools under ``{server name} {label}``, so ``label`` is unique
+    per user and server.
+    """
+
+    __tablename__ = "mcp_server_accounts"
+    __table_args__ = (
+        sa.UniqueConstraint(
+            "mcp_server_id", "user_id", "label", name="uq_mcp_server_account_label"
+        ),
+    )
+
+    mcp_server_id: UUID = Field(
+        foreign_key="mcp_servers.id", ondelete="CASCADE", nullable=False, index=True
+    )
+    user_id: UUID = Field(
+        foreign_key="users.id", ondelete="CASCADE", nullable=False, index=True
+    )
+    label: str = Field(max_length=MCP_ACCOUNT_LABEL_MAX_LENGTH, nullable=False)
+
+
 # The official server catalog used to live here as `official_mcp_servers`. It is
 # now a CDN-hosted YAML file — see app/mcp/servers/catalog.py.

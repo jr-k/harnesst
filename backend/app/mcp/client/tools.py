@@ -501,6 +501,7 @@ def bound_tool_artifact(tool: BaseTool, ui_metadata: dict | None) -> None:
     for any other."""
     resource_uri = (ui_metadata or {}).get("mcp_app_resource_uri")
     server_id = (ui_metadata or {}).get("mcp_server_id")
+    account_id = (ui_metadata or {}).get("mcp_account_id")
     is_app_tool = bool(resource_uri and server_id)
 
     # Only a `StructuredTool` (what `langchain.mcp` builds) carries a coroutine
@@ -514,6 +515,8 @@ def bound_tool_artifact(tool: BaseTool, ui_metadata: dict | None) -> None:
             stamped = dict(artifact) if isinstance(artifact, dict) else {}
             stamped["mcp_app_resource_uri"] = resource_uri
             stamped["mcp_server_id"] = server_id
+            if account_id:
+                stamped["mcp_account_id"] = account_id
             return stamped
         if isinstance(artifact, dict):
             trimmed = {

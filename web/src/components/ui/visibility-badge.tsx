@@ -125,11 +125,11 @@ export function VisibilityBadge({
 			? t("withTeams", { label, teams: teamNames.join(", ") })
 			: label;
 	const badge = (
-		<span className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] bg-hover px-2.5 py-1 text-[10.5px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
-			<Icon className="size-3" />
-			{text}
+		<span className="inline-flex min-w-0 max-w-full shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-hover px-2.5 py-1 text-[10.5px] font-semibold text-subtle dark:bg-white/10 dark:text-panel-body">
+			<Icon className="size-3 shrink-0" />
+			<span className="truncate">{text}</span>
 			{!showTeams && visibility === "teams" && teamIds.length > 0 && (
-				<span className="flex items-center -space-x-0.5" aria-hidden="true">
+				<span className="flex shrink-0 items-center -space-x-0.5" aria-hidden="true">
 					{selectedTeams.slice(0, 4).map(({ id, team }) => (
 						<span
 							key={id}

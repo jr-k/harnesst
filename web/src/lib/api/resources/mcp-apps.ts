@@ -37,8 +37,15 @@ async function postMcpApp<T>(serverId: string, action: string, body: unknown): P
 }
 
 /** `resources/read` against the server, as the app UI requests it. */
-export function readMcpAppResource(serverId: string, uri: string): Promise<ReadResourceResult> {
-	return postMcpApp<ReadResourceResult>(serverId, "read-resource", { uri });
+export function readMcpAppResource(
+	serverId: string,
+	uri: string,
+	accountId?: string,
+): Promise<ReadResourceResult> {
+	return postMcpApp<ReadResourceResult>(serverId, "read-resource", {
+		uri,
+		account_id: accountId ?? null,
+	});
 }
 
 /** `tools/call` against the server on the app's behalf. The result comes back
@@ -48,7 +55,12 @@ export function callMcpAppTool(
 	serverId: string,
 	toolName: string,
 	args: Record<string, unknown> | null,
+	accountId?: string,
 ): Promise<CallToolResult> {
 	// The backend body is snake_case by hand: no axios conversion on this path.
-	return postMcpApp<CallToolResult>(serverId, "call-tool", { tool_name: toolName, arguments: args });
+	return postMcpApp<CallToolResult>(serverId, "call-tool", {
+		tool_name: toolName,
+		arguments: args,
+		account_id: accountId ?? null,
+	});
 }

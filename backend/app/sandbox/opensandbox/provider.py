@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 from datetime import timedelta
 from pathlib import Path
 
@@ -11,16 +12,24 @@ from opensandbox.config import ConnectionConfigSync
 from opensandbox.exceptions.sandbox import (
     SandboxApiException,
 )
-from opensandbox.models.sandboxes import Host, SandboxFilter, Volume
+from opensandbox.models.sandboxes import PVC, Host, SandboxFilter, Volume
 from opensandbox.sync.manager import SandboxManagerSync
 
 from app.sandbox.opensandbox.backend import OpenSandbox
 from app.sandbox.opensandbox.settings import open_sandbox_settings
-from app.sandbox.provider import BaseSandboxProvider, SandboxGoneError
+from app.sandbox.provider import (
+    BaseSandboxProvider,
+    PersistentVolume,
+    SandboxGoneError,
+)
 from app.sandbox.schemas import OpenSandboxConfig
 
 
 logger = logging.getLogger(__name__)
+
+DOCKER_HOST_DIR = "/var/run"
+# Where a sandbox finds the host's `docker.sock` (app/codebases/docker.py).
+SANDBOX_DOCKER_DIR = "/run/docker-host"
 
 
 class OpenSandboxProvider(BaseSandboxProvider):
@@ -40,13 +49,40 @@ class OpenSandboxProvider(BaseSandboxProvider):
         finally:
             manager.close()
 
-    def _create_backend(self, *, timeout_minutes: int) -> OpenSandbox:
+    def _create_backend(
+        self, *, timeout_minutes: int, volumes: Sequence[PersistentVolume]
+    ) -> OpenSandbox:
+        mounts = _parse_volume_mounts(self.config.volume_mounts)
+        # A named volume (a PVC on Kubernetes) that the server creates on
+        # first use and keeps when the sandbox expires or is deleted.
+        mounts += [
+            Volume(
+                name=f"persist-{index}",
+                pvc=PVC(claim_name=volume.name),
+                mount_path=volume.mount_path,
+            )
+            for index, volume in enumerate(volumes)
+        ]
+        if self.config.docker_access:
+            # OpenSandbox mounts folders only (it creates a missing host path
+            # as one): the socket's folder, which the server must allow in
+            # `storage.allowed_host_paths`. It is on the OpenSandbox server's
+            # machine, not necessarily this one: no existence check.
+            mounts.append(
+                Volume(
+                    name="docker-host",
+                    host=Host(path=DOCKER_HOST_DIR),
+                    mount_path=SANDBOX_DOCKER_DIR,
+                )
+            )
         sandbox = SandboxSync.create(
             self.config.default_image,
             timeout=(
                 timedelta(minutes=timeout_minutes) if timeout_minutes > 0 else None
             ),
-            volumes=_parse_volume_mounts(self.config.volume_mounts) or None,
+            volumes=mounts or None,
+            env={key: value for volume in volumes for key, value in volume.env.items()}
+            or None,
             connection_config=self._connection_config(),
         )
         return OpenSandbox(sandbox=sandbox, timeout=self.config.timeout)

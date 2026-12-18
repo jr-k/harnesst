@@ -57,23 +57,15 @@ export function ModeToggle({
 
 export function MarkdownPreview({
 	content,
-	canManage,
 	emptyLabel,
-	onEdit,
 	className,
 }: {
 	content: string;
-	canManage: boolean;
 	emptyLabel: string;
-	onEdit: () => void;
 	className?: string;
 }) {
-	const t = useTranslations("projects.markdown");
 	return (
 		<div
-			onDoubleClick={() => {
-				if (canManage) onEdit();
-			}}
 			className={cn(
 				"flex-1 overflow-y-auto rounded-[9px] border border-border bg-card px-4 py-3 text-[13px] leading-6 text-foreground",
 				className,
@@ -85,7 +77,7 @@ export function MarkdownPreview({
 				</MessageResponse>
 			) : (
 				<p className="py-8 text-center text-[11.5px] text-meta">
-					{canManage ? t("emptyEditable", { label: emptyLabel }) : emptyLabel}
+					{emptyLabel}
 				</p>
 			)}
 		</div>

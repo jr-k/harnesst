@@ -17,8 +17,7 @@
 		"imageOmitted": "[Bild utelämnad]",
 		"preview": "Förhandsgranska",
 		"edit": "Redigera",
-		"source": "Källa",
-		"emptyEditable": "{label} Dubbelklicka för att redigera."
+		"source": "Källa"
 	},
 	"folderDialog": {
 		"saveFailed": "Mappen kunde inte sparas.",

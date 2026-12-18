@@ -17,8 +17,7 @@
 		"imageOmitted": "[Image omise]",
 		"preview": "Aperçu",
 		"edit": "Modifier",
-		"source": "Source",
-		"emptyEditable": "{label} Double-cliquez pour le modifier."
+		"source": "Source"
 	},
 	"folderDialog": {
 		"saveFailed": "Impossible d’enregistrer le dossier.",
@@ -109,10 +108,26 @@
 		"readOnly": "Vous avez un accès en lecture seule à ce projet."
 	},
 	"tabs": {
+		"home": "Accueil",
+		"setHome": "Choisir une page d'accueil",
 		"explorer": "Explorateur",
 		"instructions": "Instructions",
 		"context": "Contexte",
 		"unsavedChanges": "Modifications non enregistrées"
+	},
+	"home": {
+		"options": "Options de la page d'accueil",
+		"change": "Changer la page d'accueil",
+		"openInContext": "Ouvrir dans Contexte",
+		"remove": "Retirer la page d'accueil",
+		"saveFailed": "Impossible de mettre à jour la page d'accueil.",
+		"picker": {
+			"title": "Choisir une page d'accueil",
+			"description": "Ce fichier de contexte s'ouvre en premier quand vous visitez le projet. Ce choix n'est visible que par vous.",
+			"searchPlaceholder": "Rechercher un fichier de contexte",
+			"noMatch": "Aucun fichier de contexte ne correspond à votre recherche.",
+			"current": "Page d'accueil actuelle"
+		}
 	},
 	"dateEditor": {
 		"pickLabel": "Choisir une date pour {label}",

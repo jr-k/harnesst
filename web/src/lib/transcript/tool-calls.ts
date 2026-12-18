@@ -14,6 +14,8 @@ import { extractToolErrorText } from "@/lib/utils/tool-content";
 export type McpAppToolInfo = {
   resourceUri: string;
   serverId: string;
+  /** The additional OAuth account the tool ran as; absent for the first. */
+  accountId?: string;
 };
 
 export type ToolCallView = {
@@ -175,7 +177,11 @@ export function getToolStepState(
 export function getMcpAppInfo(tc: ToolCallView): McpAppToolInfo | null {
   const resourceUri = tc.artifact?.mcp_app_resource_uri as string | undefined;
   const serverId = tc.artifact?.mcp_server_id as string | undefined;
-  return resourceUri && serverId ? { resourceUri, serverId } : null;
+  const accountId = tc.artifact?.mcp_account_id as string | undefined;
+  if (!resourceUri || !serverId) return null;
+  return accountId
+    ? { resourceUri, serverId, accountId }
+    : { resourceUri, serverId };
 }
 
 export type GalleryImageData = {

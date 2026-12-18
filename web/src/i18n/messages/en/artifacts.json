@@ -21,6 +21,8 @@
 		"browser": "Browser",
 		"browserWaiting": "The agent is waiting for you",
 		"browserHint": "The agent's browser for this thread",
+		"code": "Code",
+		"codeHint": "Files and changes of this conversation's codebase",
 		"retryLoading": "Retry loading artifacts",
 		"artifacts": "Artifacts",
 		"artifactsHint": "{count, plural, one {# artifact} other {# artifacts}} in this thread",

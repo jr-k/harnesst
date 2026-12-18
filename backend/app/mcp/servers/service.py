@@ -19,6 +19,7 @@ from app.database_connections.repository import DatabaseConnectionRepository
 from app.database_connections.tools import DBHUB_MANAGED_BY, filter_managed_tools
 from app.desktop.settings import desktop_settings
 from app.exceptions import (
+    AlreadyExistsError,
     DomainValidationError,
     NotFoundError,
     PermissionDeniedError,
@@ -29,6 +30,7 @@ from app.mcp.client.connectivity import (
     connect_to_server,
     initiate_oauth,
     is_authorized,
+    oauth_storage,
     probe_candidate,
 )
 from app.mcp.client.exceptions import (
@@ -53,9 +55,11 @@ from app.mcp.servers.models import (
     USER_ENTERED_AUTH_TYPES,
     MCPAuthType,
     MCPCredentialScope,
+    MCPServerAccountDB,
     MCPServerDB,
     MCPServerImageDB,
     ServiceCredentialProvider,
+    account_connection_name,
     credential_scope_for,
     is_personal_auth,
     stores_user_credentials,
@@ -71,6 +75,8 @@ from app.mcp.servers.schemas import (
     MCPConnectionDisconnectSummary,
     MCPConnectionReference,
     MCPDisconnectedConnection,
+    MCPServerAccountAuthorization,
+    MCPServerAccountResponse,
     MCPServerConnectionResponse,
     MCPServerCreate,
     MCPServerPatch,
@@ -1112,6 +1118,7 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
         server_name: str,
         user_id: UUID,
         factory: TokenStorageFactory,
+        account_id: UUID | None = None,
     ) -> MCPConnectionDisconnectSummary:
         """Remove one personal OAuth connection without touching server config."""
         if self.workspace_id is None:
@@ -1119,7 +1126,10 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
 
         reference = MCPConnectionReference(server_id=server_id, server_name=server_name)
         storage = factory.get_storage(
-            str(self.workspace_id), str(user_id), str(server_id)
+            str(self.workspace_id),
+            str(user_id),
+            str(server_id),
+            str(account_id) if account_id is not None else None,
         )
         stored = None
         metadata = None
@@ -1226,14 +1236,25 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
         )
 
     async def is_connected(
-        self, server: MCPServerDB, user_id: str, *, refresh: bool = True
+        self,
+        server: MCPServerDB,
+        user_id: str,
+        *,
+        refresh: bool = True,
+        account_id: UUID | None = None,
     ) -> bool:
+        if account_id is not None and (
+            await self.repository.get_account(account_id, server.id, UUID(user_id))
+            is None
+        ):
+            raise NotFoundError("MCP account not found")
         return await is_authorized(
             server,
             user_id,
             server.workspace_id,
             refresh=refresh,
             repository=self.repository,
+            account_id=account_id,
         )
 
     async def probe_candidate(
@@ -1309,6 +1330,186 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             user_id=user.id,
             factory=TokenStorageFactory(),
         )
+
+    # --- Additional OAuth accounts ------------------------------------------
+
+    @staticmethod
+    def _require_oauth(server: MCPServerDB) -> None:
+        if server.auth_type != MCPAuthType.oauth2:
+            raise DomainValidationError(
+                "Only OAuth MCP servers can connect several accounts"
+            )
+
+    async def _account_response(
+        self,
+        server: MCPServerDB,
+        user_id: UUID,
+        account: MCPServerAccountDB | None,
+    ) -> MCPServerAccountResponse:
+        if self.workspace_id is None:
+            raise RuntimeError("workspace_id is required")
+        storage = oauth_storage(
+            server.id,
+            str(user_id),
+            self.workspace_id,
+            account.id if account is not None else None,
+        )
+        stored = await storage.get_stored_token()
+        connected = stored is not None and not (
+            stored.expires_at is not None
+            and stored.expires_at <= datetime.now(UTC)
+            and not stored.token_payload.refresh_token
+        )
+        return MCPServerAccountResponse(
+            id=account.id if account is not None else None,
+            mcp_server_id=server.id,
+            label=account.label if account is not None else None,
+            identity=await storage.get_identity(),
+            connected=connected,
+            tool_prefix=(
+                account_connection_name(server.name, account.label)
+                if account is not None
+                else server.name
+            ),
+        )
+
+    async def _account_or_404(
+        self, server: MCPServerDB, user: UserDB, account_id: UUID
+    ) -> MCPServerAccountDB:
+        account = await self.repository.get_account(account_id, server.id, user.id)
+        if account is None:
+            raise NotFoundError("MCP account not found")
+        return account
+
+    async def require_own_account(
+        self, server: MCPServerDB, user: UserDB, account_id: UUID | None
+    ) -> None:
+        """An MCP app rendered for an additional account calls back as that
+        account, which must still be one of the caller's."""
+        if account_id is not None:
+            await self._account_or_404(server, user, account_id)
+
+    async def _authorize_account(
+        self, server: MCPServerDB, user: UserDB, account: MCPServerAccountDB
+    ) -> MCPServerAccountAuthorization:
+        if self.workspace_id is None:
+            raise RuntimeError("workspace_id is required")
+        response = await self._account_response(server, user.id, account)
+        if response.connected:
+            return MCPServerAccountAuthorization(account=response)
+        try:
+            await initiate_oauth(
+                server,
+                str(user.id),
+                self.workspace_id,
+                self.db,
+                account_id=account.id,
+            )
+        except OAuthAuthorizationRequired as exc:
+            return MCPServerAccountAuthorization(
+                account=response,
+                auth_url=exc.url,
+                oauth_redirect_mode=exc.redirect_mode,
+                oauth_sign_in_url=exc.sign_in_url,
+            )
+        raise DomainValidationError(
+            f"{server.name} did not start an authorization for this account"
+        )
+
+    async def list_my_accounts(
+        self, server: MCPServerDB, user: UserDB
+    ) -> list[MCPServerAccountResponse]:
+        """The caller's first account, then their additional ones."""
+        self._require_oauth(server)
+        accounts = await self.repository.list_accounts(user.id, [server.id])
+        return [
+            await self._account_response(server, user.id, None),
+            *[
+                await self._account_response(server, user.id, account)
+                for account in accounts
+            ],
+        ]
+
+    async def list_all_my_accounts(
+        self, user: UserDB
+    ) -> list[MCPServerAccountResponse]:
+        """Every server where the caller added accounts: its first account,
+        then the additional ones."""
+        accounts = await self.repository.list_user_accounts(user.id)
+        if not accounts:
+            return []
+        servers = {
+            server.id: server
+            for server in await self.repository.list_by_ids(
+                {account.mcp_server_id for account in accounts}
+            )
+            if server.auth_type == MCPAuthType.oauth2
+        }
+        by_server: dict[UUID, list[MCPServerAccountDB]] = {}
+        for account in sorted(accounts, key=lambda a: (a.created_at, a.id)):
+            if account.mcp_server_id in servers:
+                by_server.setdefault(account.mcp_server_id, []).append(account)
+        responses: list[MCPServerAccountResponse] = []
+        for server_id, server_accounts in by_server.items():
+            server = servers[server_id]
+            responses.append(await self._account_response(server, user.id, None))
+            for account in server_accounts:
+                responses.append(await self._account_response(server, user.id, account))
+        return responses
+
+    async def add_account(
+        self, server: MCPServerDB, user: UserDB, label: str | None
+    ) -> MCPServerAccountAuthorization:
+        """Create an additional account and start its authorization."""
+        self._require_oauth(server)
+        if label is None:
+            taken = {
+                account.label.lower()
+                for account in await self.repository.list_accounts(user.id, [server.id])
+            }
+            number = 2
+            while str(number) in taken:
+                number += 1
+            label = str(number)
+        elif await self.repository.account_label_taken(server.id, user.id, label):
+            raise AlreadyExistsError(f"An account named '{label}' already exists")
+        account = await self.repository.create_account(server.id, user.id, label)
+        return await self._authorize_account(server, user, account)
+
+    async def authorize_account(
+        self, server: MCPServerDB, user: UserDB, account_id: UUID
+    ) -> MCPServerAccountAuthorization:
+        """Reconnect an additional account whose token is gone or expired."""
+        self._require_oauth(server)
+        account = await self._account_or_404(server, user, account_id)
+        return await self._authorize_account(server, user, account)
+
+    async def rename_account(
+        self, server: MCPServerDB, user: UserDB, account_id: UUID, label: str
+    ) -> MCPServerAccountResponse:
+        account = await self._account_or_404(server, user, account_id)
+        if await self.repository.account_label_taken(
+            server.id, user.id, label, exclude_id=account.id
+        ):
+            raise AlreadyExistsError(f"An account named '{label}' already exists")
+        account = await self.repository.rename_account(account, label)
+        return await self._account_response(server, user.id, account)
+
+    async def remove_account(
+        self, server: MCPServerDB, user: UserDB, account_id: UUID
+    ) -> MCPConnectionDisconnectSummary:
+        """Revoke an additional account's tokens and forget the account."""
+        account = await self._account_or_404(server, user, account_id)
+        summary = await self._disconnect_personal_connection(
+            server_id=server.id,
+            server_name=account_connection_name(server.name, account.label),
+            user_id=user.id,
+            factory=TokenStorageFactory(),
+            account_id=account.id,
+        )
+        if not summary.failed:
+            await self.repository.delete_account(account)
+        return summary
 
     async def disconnect_all_my_connections(
         self,
@@ -1429,9 +1630,44 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
                 factory=factory,
             )
 
+        accounts = await self.repository.list_user_accounts(user.id)
+        account_servers = (
+            {
+                server.id: server
+                for server in await self.repository.list_by_ids(
+                    {account.mcp_server_id for account in accounts}
+                )
+            }
+            if accounts
+            else {}
+        )
+
+        async def disconnect_account(
+            account: MCPServerAccountDB,
+        ) -> MCPConnectionDisconnectSummary:
+            server = account_servers.get(account.mcp_server_id)
+            return await self._disconnect_personal_connection(
+                server_id=account.mcp_server_id,
+                server_name=(
+                    account_connection_name(server.name, account.label)
+                    if server is not None
+                    else "Unavailable MCP server"
+                ),
+                user_id=user.id,
+                factory=factory,
+                account_id=account.id,
+            )
+
         regular = [candidate for candidate in candidates if not candidate[2]]
         harnesst = [candidate for candidate in candidates if candidate[2]]
         results = list(await asyncio.gather(*(disconnect(item) for item in regular)))
+        account_results = await asyncio.gather(
+            *(disconnect_account(account) for account in accounts)
+        )
+        for account, result in zip(accounts, account_results, strict=True):
+            if not result.failed:
+                await self.repository.delete_account(account)
+        results.extend(account_results)
         # The MCP connection carrying this tool call is revoked only after every
         # other provider has completed, so the operation can return a full report.
         for candidate in harnesst:
@@ -1486,6 +1722,13 @@ class MCPServerService(BaseService[MCPServerDB, MCPServerRepository]):
             mcp_server = await self.repository.get_scoped(state_data.mcp_server_id)
             if not mcp_server:
                 raise NotFoundError("MCP server not found")
+            if state_data.account_id is not None and (
+                await self.repository.get_account(
+                    UUID(state_data.account_id), mcp_server.id, user_id
+                )
+                is None
+            ):
+                raise NotFoundError("MCP account not found")
 
             verifier: str | None = None
             if expected_mode is OAuthRedirectMode.loopback_manual:

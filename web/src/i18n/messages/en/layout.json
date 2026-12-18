@@ -21,6 +21,7 @@
 		"usage": "Usage",
 		"users": "Users",
 		"projects": "Projects",
+		"code": "Code",
 		"notifications": "Notifications",
 		"settings": "Settings"
 	},
@@ -181,7 +182,11 @@
 		},
 		"agentHint": "Open the agent settings",
 		"noAccess": "No access",
-		"startedByTrigger": "{agent} / Started by a trigger"
+		"startedByTrigger": "{agent} / Started by a trigger",
+		"codebase": {
+			"open": "Open the codebase",
+			"openAria": "Open the {name} codebase"
+		}
 	},
 	"tabs": {
 		"closeCompleted": "Close completed tabs",
@@ -226,11 +231,15 @@
 			"source": {
 				"all": {
 					"label": "All threads",
-					"description": "Showing conversations and trigger runs"
+					"description": "Showing conversations, code and trigger runs"
 				},
 				"conversations": {
 					"label": "Conversations",
 					"description": "Showing conversations only"
+				},
+				"codebases": {
+					"label": "Code",
+					"description": "Showing code conversations only"
 				},
 				"triggers": {
 					"label": "Trigger runs",
@@ -271,6 +280,7 @@
 			}
 		},
 		"now": "now",
+		"needsYou": "Needs you",
 		"today": "Today",
 		"yesterday": "Yesterday",
 		"lastWeek": "Last 7 days",
@@ -287,8 +297,15 @@
 		"viewLabel": "Sidebar view",
 		"threads": "Threads",
 		"projects": "Projects",
+		"code": "Code",
+		"codebases": "Codebases",
 		"unreadCount": "{count} unread",
-		"recentThreads": "Recent threads",
+		"readTabs": {
+			"label": "Read status",
+			"all": "All",
+			"unread": "Unread",
+			"empty": "No unread threads"
+		},
 		"viewAll": "View all threads",
 		"archivedAgent": "Archived agent",
 		"lastRunFailed": "Last run failed",
@@ -307,12 +324,17 @@
 		},
 		"moreOptions": "More options",
 		"noMatch": "No conversation matches this search.",
+		"noFilterMatch": "No conversation matches these filters.",
+		"emptyTitle": "No conversations",
+		"emptyHint": "Start a conversation with the + button and it will show up here.",
 		"bulkDelete": {
 			"title": "Delete selected conversations?",
 			"description": "Their messages and run history will be removed permanently. This cannot be undone.",
 			"agentNote": "Agent: {name}",
 			"failed": "Delete failed."
-		}
+		},
+		"onCodebase": "Works on the {name} codebase",
+		"codebaseFallback": "a codebase"
 	},
 	"projectsTree": {
 		"visibility": {

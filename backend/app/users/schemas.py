@@ -119,6 +119,7 @@ class CurrentUserResponse(UserResponse):
     notifications_enabled: bool = True
     new_conversation_agent: NewConversationAgent = NewConversationAgent.default
     auto_approve_computer_tools: bool = False
+    model_credential_fallback: bool = False
     timezone: str | None = None
     language: Language | None = None
     supervision: SupervisionInfo | None = None
@@ -176,6 +177,10 @@ class NewConversationAgentPreference(SQLModel):
 
 class ComputerApprovalPreference(SQLModel):
     auto_approve: bool
+
+
+class ModelCredentialFallbackPreference(SQLModel):
+    enabled: bool
 
 
 class TimezonePreference(SQLModel):

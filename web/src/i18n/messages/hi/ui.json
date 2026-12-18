@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "छवि",
 		"hint": "JPEG, PNG या WebP, 512×512 में क्रॉप की गई",
-		"replace": "बदलें"
+		"replace": "बदलें",
+		"dropHere": "छवि यहाँ छोड़ें"
 	},
 	"calendar": {
 		"previousMonth": "पिछला महीना",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "{source} से शुरू की गई बातचीत"
 	},
 	"threadBadge": {
-		"new": "नया",
-		"awaitingApproval": "आपकी स्वीकृति की प्रतीक्षा में"
+		"new": "अपठित",
+		"awaitingApproval": "आपके जवाब की प्रतीक्षा में"
 	},
 	"toolState": {
 		"alwaysAllow": "हमेशा अनुमति दें",

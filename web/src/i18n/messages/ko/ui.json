@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "이미지",
 		"hint": "JPEG, PNG 또는 WebP, 512×512로 잘림",
-		"replace": "교체"
+		"replace": "교체",
+		"dropHere": "여기에 이미지를 놓으세요"
 	},
 	"calendar": {
 		"previousMonth": "이전 달",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "{source}에서 시작된 대화"
 	},
 	"threadBadge": {
-		"new": "새 대화",
-		"awaitingApproval": "승인 대기 중"
+		"new": "읽지 않음",
+		"awaitingApproval": "응답 대기 중"
 	},
 	"toolState": {
 		"alwaysAllow": "항상 허용",

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { useAgentsStore } from "@/stores/agents-store";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useSkillsStore } from "@/stores/skills-store";
@@ -33,6 +34,18 @@ export function useWorkspaceResourcesSync(): void {
 	const notificationsVersion = useWorkspaceEventsStore(
 		(state) => state.notificationsVersion,
 	);
+	const codebasesVersion = useWorkspaceEventsStore(
+		(state) => state.codebasesVersion,
+	);
+
+	useEffect(() => {
+		if (codebasesVersion === 0) return;
+		const codebases = useCodebasesStore.getState();
+		if (!codebases.isInitialized) return;
+		void codebases.refreshCodebases().catch((error: unknown) => {
+			reportRefreshError("codebases", error);
+		});
+	}, [codebasesVersion]);
 
 	useEffect(() => {
 		if (agentsVersion === 0) return;

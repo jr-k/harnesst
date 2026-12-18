@@ -115,6 +115,18 @@ export async function setProjectFavorite(
 	return response.data;
 }
 
+/** Sets the caller's own home page of the project; null removes it. */
+export async function setProjectHome(
+	projectId: string,
+	contextFileId: string | null,
+): Promise<string | null> {
+	const response = await api.put<{ contextFileId: string | null }>(
+		`/projects/${projectId}/home`,
+		{ contextFileId },
+	);
+	return response.data.contextFileId;
+}
+
 export async function getProject(projectId: string): Promise<Project> {
 	const response = await api.get<Project>(`/projects/${projectId}`);
 	return response.data;

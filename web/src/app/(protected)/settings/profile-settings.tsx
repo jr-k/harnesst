@@ -20,6 +20,7 @@ import { SlackLogo } from "@/components/slack-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { ImageUpload } from "@/components/ui/image-upload";
+import { Switch } from "@/components/ui/switch";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getTranslator } from "@/i18n/translator";
@@ -698,7 +699,24 @@ function ConnectedAccountsCard() {
 
 function ModelSubscriptionsCard() {
 	const t = useTranslations("settings.profile.subscriptions");
-	const { subscriptionsEnabled } = useModelAccess();
+	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
+	const user = useUserStore((state) => state.user);
+	const setFallback = useUserStore((state) => state.setModelCredentialFallback);
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	const toggleFallback = async (checked: boolean) => {
+		setSaving(true);
+		setError(null);
+		try {
+			await setFallback(checked);
+		} catch (caught) {
+			setError(getApiErrorMessage(caught, t("fallback.error")));
+		} finally {
+			setSaving(false);
+		}
+	};
+
 	return (
 		<SettingsSection
 			title={t("title")}
@@ -706,6 +724,25 @@ function ModelSubscriptionsCard() {
 			bare
 		>
 			<ModelSubscriptions />
+			{apiKeysEnabled && subscriptionsEnabled && (
+				<SettingsGroup className="mt-3">
+					<SettingsRow
+						title={t("fallback.title")}
+						description={error ?? t("fallback.description")}
+						descriptionTone={error ? "error" : "default"}
+						control={
+							<Switch
+								checked={user?.modelCredentialFallback ?? false}
+								disabled={user === null || saving}
+								onCheckedChange={(checked) => {
+									void toggleFallback(checked);
+								}}
+								aria-label={t("fallback.title")}
+							/>
+						}
+					/>
+				</SettingsGroup>
+			)}
 		</SettingsSection>
 	);
 }

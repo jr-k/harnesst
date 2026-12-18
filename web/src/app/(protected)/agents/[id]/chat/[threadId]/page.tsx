@@ -54,6 +54,7 @@ import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { threadTabFromThread } from "@/lib/thread-tabs";
 import { useProjectsStore } from "@/stores/projects-store";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import {
   ChatHeaderActions,
@@ -69,6 +70,7 @@ import {
   ChatRenameButton,
   HeaderTip,
   headerIconButtonClass,
+  useChatHeaderCodebase,
   useChatHeaderProject,
 } from "@/components/layout/chat-header";
 import { RenameThreadDialog } from "@/components/layout/app-sidebar/rename-thread-dialog";
@@ -79,6 +81,7 @@ import { useThreadNotifications } from "@/hooks/use-thread-notifications";
 const EMPTY_RESOURCE_SETTINGS: ThreadResourceSettings = {
   toolMode: null,
   disabledMcpServerIds: [],
+  disabledMcpAccountIds: [],
   disabledSkillIds: [],
   disabledSandboxIds: [],
   disabledSubagentIds: [],
@@ -155,6 +158,9 @@ const ChatPage = () => {
     (state) => state.setThreadReadState,
   );
   const refreshThreads = useThreadsStore((state) => state.refreshThreads);
+  const pollRecentThreads = useThreadsStore(
+    (state) => state.pollRecentThreads,
+  );
   const setThreadPlacement = useThreadsStore(
     (state) => state.setThreadPlacement,
   );
@@ -494,6 +500,7 @@ const ChatPage = () => {
           ? {
               toolMode: thread.toolMode ?? null,
               disabledMcpServerIds: thread.disabledMcpServerIds ?? [],
+              disabledMcpAccountIds: thread.disabledMcpAccountIds ?? [],
               disabledSkillIds: thread.disabledSkillIds ?? [],
               disabledSandboxIds: thread.disabledSandboxIds ?? [],
               disabledSubagentIds: thread.disabledSubagentIds ?? [],
@@ -514,6 +521,7 @@ const ChatPage = () => {
         settings: {
           toolMode: updated.toolMode ?? null,
           disabledMcpServerIds: updated.disabledMcpServerIds ?? [],
+          disabledMcpAccountIds: updated.disabledMcpAccountIds ?? [],
           disabledSkillIds: updated.disabledSkillIds ?? [],
           disabledSandboxIds: updated.disabledSandboxIds ?? [],
           disabledSubagentIds: updated.disabledSubagentIds ?? [],
@@ -533,7 +541,20 @@ const ChatPage = () => {
 
   const projectId = thread?.projectId ?? null;
   const folderId = thread?.folderId ?? null;
+  const codebaseId = thread?.codebaseId ?? null;
+  const codebaseName = useCodebasesStore((state) =>
+    codebaseId ? state.codebases.find((item) => item.id === codebaseId)?.name : undefined,
+  );
+  const fetchCodebases = useCodebasesStore((state) => state.fetchCodebases);
+  useEffect(() => {
+    if (codebaseId) void fetchCodebases().catch(() => {});
+  }, [codebaseId, fetchCodebases]);
+  const codebaseRef = useMemo(
+    () => (codebaseId ? { id: codebaseId, name: codebaseName } : undefined),
+    [codebaseId, codebaseName],
+  );
   useChatHeaderProject(projectId, folderId);
+  useChatHeaderCodebase(codebaseId);
   const placementTarget = useMemo(
     () => ({
       id: threadId,
@@ -615,7 +636,7 @@ const ChatPage = () => {
       await setThreadCompleted(threadId, nextCompleted);
       await Promise.allSettled([
         recheckThreadMetadata(),
-        refreshThreads(),
+        pollRecentThreads(),
         refreshProjectTree(),
       ]);
     } catch (error) {
@@ -688,6 +709,7 @@ const ChatPage = () => {
   } = useAgentReadiness(
     meta.agentArchived ? undefined : agentId,
     resourceSettings,
+    codebaseId,
   );
   // Resource failures stay visible on the plug button without replacing or
   // disabling the composer.
@@ -847,6 +869,7 @@ const ChatPage = () => {
       order={transcript.toolCalls.map(
         (toolCall) => toolCall.callId ?? toolCall.id,
       )}
+      codebase={codebaseRef}
     >
       {meta.status === "ready" && thread && (
         <ChatHeaderLeadingActions>

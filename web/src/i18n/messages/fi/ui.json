@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Kuva",
 		"hint": "JPEG, PNG tai WebP, rajattu kokoon 512×512",
-		"replace": "Korvaa"
+		"replace": "Korvaa",
+		"dropHere": "Pudota kuva tähän"
 	},
 	"calendar": {
 		"previousMonth": "Edellinen kuukausi",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Keskustelun lähde: {source}"
 	},
 	"threadBadge": {
-		"new": "Uusi",
-		"awaitingApproval": "Odottaa hyväksyntääsi"
+		"new": "Lukematon",
+		"awaitingApproval": "Odottaa vastaustasi"
 	},
 	"toolState": {
 		"alwaysAllow": "Salli aina",

@@ -29,7 +29,6 @@ import {
 	BoxIcon,
 	BrainIcon,
 	ChartNoAxesColumnIncreasingIcon,
-	CheckIcon,
 	ChevronRightIcon,
 	CodeXmlIcon,
 	CpuIcon,
@@ -56,15 +55,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, type DropdownItem } from "@/components/ui/dropdown-menu";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { useModelAccess } from "@/hooks/use-model-access";
 import { useModelsStore } from "@/stores/models-store";
 import { useUserStore } from "@/stores/user-store";
 import { useChatHeaderStore } from "@/stores/chat-header-store";
-import { Model, type ModelCredentialSource } from "@/types/models";
+import type { ModelCredentialSource } from "@/types/models";
 import { MCPServer } from "@/types/mcp-servers";
 import { ConnectServersDialog } from "./connect-servers-dialog";
+import { ModelPickerPanel } from "./model-picker-panel";
 import {
 	Dialog,
 	DialogContent,
@@ -77,7 +77,6 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { SearchBar } from "@/components/ui/search-bar";
 import { Switch } from "@/components/ui/switch";
 import {
 	Tooltip,
@@ -508,7 +507,6 @@ const ChatPromptInput = ({
 	const agentName = useChatHeaderStore((state) => state.agentName);
 	const [model, setModel] = useState<string | undefined>(undefined);
 	const [modelSelectorOpen, setModelSelectorOpen] = useState(false);
-	const [modelSearch, setModelSearch] = useState("");
 	const [modelUpdatePending, setModelUpdatePending] = useState(false);
 	const [effortUpdatePending, setEffortUpdatePending] = useState(false);
 	const [credentialUpdatePending, setCredentialUpdatePending] = useState(false);
@@ -671,6 +669,25 @@ const ChatPromptInput = ({
 		: effortDefault
 			? effortLabel(effortDefault)
 			: t("effortAuto");
+	const effortMenuItems: DropdownItem[] = [
+		{ sectionLabel: t("effort.section") },
+		{
+			label: effortDefault
+				? t("effort.default", { effort: effortLabel(effortDefault) })
+				: t("effortAuto"),
+			active: !validatedEffort,
+			onClick: () => {
+				void handleEffortChange(null);
+			},
+		},
+		...effortLevels.map((level) => ({
+			label: effortLabel(level),
+			active: validatedEffort === level,
+			onClick: () => {
+				void handleEffortChange(level);
+			},
+		})),
+	];
 	const credentialSources = selectedModelData?.credentialSources ?? [];
 	const subscriptionTarget = selectedModelData?.providers.includes("openai")
 		? SUBSCRIPTION_TARGETS.openai
@@ -937,7 +954,6 @@ const ChatPromptInput = ({
 		try {
 			await onModelChange?.(modelId);
 			setModel(modelId);
-			handleModelSelectorOpenChange(false);
 		} catch (error) {
 			toast.error(
 				getApiErrorMessage(error, t("errors.modelChange")),
@@ -1019,30 +1035,8 @@ const ChatPromptInput = ({
 		}
 	};
 
-	const groupedModels = useMemo(() => {
-		const q = modelSearch.trim().toLowerCase();
-		const filtered = q
-			? models.filter(
-					(m) =>
-						m.name.toLowerCase().includes(q) ||
-						m.chef.toLowerCase().includes(q),
-				)
-			: models;
-		return filtered.reduce(
-			(acc, model) => {
-				acc[model.chef] = acc[model.chef] || [];
-				acc[model.chef].push(model);
-				return acc;
-			},
-			{} as Record<string, Model[]>,
-		);
-	}, [models, modelSearch]);
-
-	const hasModelResults = Object.keys(groupedModels).length > 0;
-
 	const handleModelSelectorOpenChange = (open: boolean) => {
 		setModelSelectorOpen(open);
-		if (!open) setModelSearch("");
 	};
 
 	useLayoutEffect(
@@ -2066,118 +2060,54 @@ const ChatPromptInput = ({
 									</PromptInputButton>
 								</DialogTrigger>
 								<DialogContent
-									className="max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden! p-0 sm:max-w-[400px]"
+									className="max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden! p-0 sm:max-w-[540px]"
 									onKeyDown={handleKeyboardListNavigation}
 								>
-									<div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
-										<DialogTitle>{t("model.dialogTitle")}</DialogTitle>
-										<DialogDescription className="mt-1.5">
-											{t("model.dialogDescription")}
-										</DialogDescription>
-									</div>
-
-									<div className="px-5 pb-3 sm:px-6">
-										<SearchBar
-											placeholder={t("model.search")}
-											value={modelSearch}
-											onChange={setModelSearch}
-										/>
-									</div>
-
-									<div
-										role="listbox"
-										className="max-h-[min(55vh,420px)] overflow-auto px-3 pb-4 [scrollbar-width:none] sm:px-4 sm:pb-5 [&::-webkit-scrollbar]:hidden"
-									>
-										{noModelAvailable ? (
-											<div className="flex flex-col items-center gap-3 px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-												<p>
-													{t("noModel.banner")}
-													<br />
-													{isAdmin
-														? t("noModel.bannerAdmin")
-														: t("noModel.description")}
-												</p>
-												{isAdmin && (
-													<Link
-														href={MODEL_SETTINGS_HREF}
-														onClick={() => {
-															handleModelSelectorOpenChange(false);
-														}}
-														className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-													>
-														{t("noModel.action")}
-													</Link>
-												)}
-											</div>
-										) : !hasModelResults ? (
-											<div className="px-4 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
-												{t("model.empty")}
-											</div>
-										) : (
-											Object.entries(groupedModels).map(
-												([chefName, chefModels]) => (
-													<div key={chefName} className="px-2 pt-2">
-														<div className="px-3 pb-1.5 text-[10px] font-semibold text-meta dark:text-panel-dim">
-															{chefName}
-														</div>
-														<div className="flex flex-col gap-0.5">
-															{chefModels.map((m) => {
-																const isActive = currentModel === m.id;
-																return (
-																	<button
-																		key={m.id}
-																		type="button"
-																		role="option"
-																		data-keyboard-option="true"
-																		aria-selected={isActive}
-																		disabled={
-																			modelUpdatePending || configurationLocked
-																		}
-																		onClick={() => {
-																			void handleModelChange(m.id);
-																		}}
-																		className={cn(
-																			"flex w-full items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors text-left outline-none focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:focus-visible:bg-white/5",
-																			"text-[13.5px] font-medium text-foreground",
-																			isActive
-																				? "bg-hover dark:bg-white/10"
-																				: "hover:bg-hover dark:hover:bg-white/5",
-																		)}
-																	>
-																		<ModelSelectorLogo provider={m.chefSlug} />
-																		<span className="flex-1 truncate">
-																			{m.name}
-																		</span>
-																		{isActive && (
-																			<CheckIcon
-																				className="ml-auto size-4 shrink-0 text-brand"
-																				strokeWidth={3}
-																			/>
-																		)}
-																	</button>
-																);
-															})}
-														</div>
-													</div>
-												),
-											)
-										)}
-									</div>
-									{isAdmin && !noModelAvailable && (
-										<div className="border-t border-hairline px-3 py-2 sm:px-4 dark:border-white/10">
-											<Link
-												href={MODEL_SETTINGS_HREF}
-												onClick={() => {
-													handleModelSelectorOpenChange(false);
-												}}
-												className="flex items-center gap-3 rounded-lg px-5 py-2.5 text-[13px] font-medium text-meta outline-none transition-colors hover:bg-hover hover:text-foreground focus-visible:bg-hover focus-visible:ring-2 focus-visible:ring-brand/35 dark:text-panel-dim dark:hover:bg-white/5 dark:hover:text-panel-button dark:focus-visible:bg-white/5"
-											>
-												<CpuIcon className="size-4 shrink-0" />
-												<span className="flex-1">{t("model.configure")}</span>
-												<ChevronRightIcon className="size-4 shrink-0" />
-											</Link>
-										</div>
-									)}
+									<ModelPickerPanel
+										models={models}
+										currentModel={currentModel}
+										disabled={modelUpdatePending || configurationLocked}
+										onSelect={(modelId) => {
+											void handleModelChange(modelId);
+										}}
+										emptyState={
+											noModelAvailable ? (
+												<div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-8 text-center text-[13px] text-meta dark:text-panel-dim">
+													<p>
+														{t("noModel.banner")}
+														<br />
+														{isAdmin
+															? t("noModel.bannerAdmin")
+															: t("noModel.description")}
+													</p>
+													{isAdmin && (
+														<Link
+															href={MODEL_SETTINGS_HREF}
+															onClick={() => {
+																handleModelSelectorOpenChange(false);
+															}}
+															className="shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-[12.5px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+														>
+															{t("noModel.action")}
+														</Link>
+													)}
+												</div>
+											) : undefined
+										}
+										settingsHref={isAdmin ? MODEL_SETTINGS_HREF : undefined}
+										onNavigate={() => {
+											handleModelSelectorOpenChange(false);
+										}}
+										effort={
+											!readOnlyEffort && effortLevels.length > 0
+												? {
+														label: effortPillLabel,
+														items: effortMenuItems,
+														disabled: configurationLocked || effortUpdatePending,
+													}
+												: null
+										}
+									/>
 								</DialogContent>
 							</Dialog>
 						)}
@@ -2204,25 +2134,7 @@ const ChatPromptInput = ({
 										align="start"
 										side="top"
 										className={composerMenuClass}
-										items={[
-											{ sectionLabel: t("effort.section") },
-											{
-												label: effortDefault
-													? t("effort.default", { effort: effortLabel(effortDefault) })
-													: t("effortAuto"),
-												active: !validatedEffort,
-												onClick: () => {
-													void handleEffortChange(null);
-												},
-											},
-											...effortLevels.map((level) => ({
-												label: effortLabel(level),
-												active: validatedEffort === level,
-												onClick: () => {
-													void handleEffortChange(level);
-												},
-											})),
-										]}
+										items={effortMenuItems}
 										trigger={
 											<PromptInputButton
 												disabled={configurationLocked || effortUpdatePending}

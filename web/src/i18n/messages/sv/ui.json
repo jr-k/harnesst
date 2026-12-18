@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Bild",
 		"hint": "JPEG, PNG eller WebP, beskuren till 512×512",
-		"replace": "Ersätt"
+		"replace": "Ersätt",
+		"dropHere": "Släpp bilden här"
 	},
 	"calendar": {
 		"previousMonth": "Föregående månad",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Konversation startad från {source}"
 	},
 	"threadBadge": {
-		"new": "Ny",
-		"awaitingApproval": "Väntar på ditt godkännande"
+		"new": "Oläst",
+		"awaitingApproval": "Väntar på ditt svar"
 	},
 	"toolState": {
 		"alwaysAllow": "Tillåt alltid",

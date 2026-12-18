@@ -201,7 +201,23 @@ class CredentialCache:
     api_keys: dict[UUID, str | None] = field(default_factory=dict)
     oauth: dict[UUID, StaticClientCredentials | None] = field(default_factory=dict)
     service: dict[UUID, ServiceCredentialConfig | None] = field(default_factory=dict)
-    persisted: set[UUID] = field(default_factory=set)
+    # (server id, additional account id or None): each account has its own storage.
+    persisted: set[tuple[UUID, UUID | None]] = field(default_factory=set)
+
+
+def oauth_storage(
+    server_id: UUID,
+    user_id: str,
+    workspace_id: UUID,
+    account_id: UUID | None = None,
+) -> RedisTokenStorage:
+    """The token storage of the user's first account, or of an additional one."""
+    return TokenStorageFactory().get_storage(
+        str(workspace_id),
+        user_id,
+        str(server_id),
+        str(account_id) if account_id is not None else None,
+    )
 
 
 async def resolve_connection(
@@ -211,6 +227,7 @@ async def resolve_connection(
     repository: MCPServerRepository,
     *,
     credentials: CredentialCache | None = None,
+    account_id: UUID | None = None,
 ) -> ConnectionSpec:
     """Auth type → how the transport authenticates. The single dispatch site.
 
@@ -220,6 +237,9 @@ async def resolve_connection(
     auth type while the other fell through to connecting **unauthenticated**,
     and both formatted a missing API key straight into the header as the
     literal ``Bearer None``. Adding an auth scheme is one ``match`` arm.
+
+    ``account_id`` selects one of the user's additional OAuth accounts; only
+    the ``oauth2`` arm reads it.
     """
     quirks = await get_compatibility_quirks()
     transport_quirks = tuple(
@@ -260,9 +280,7 @@ async def resolve_connection(
             )
 
         case MCPAuthType.oauth2:
-            storage = TokenStorageFactory().get_storage(
-                str(workspace_id), user_id, str(server.id)
-            )
+            storage = oauth_storage(server.id, user_id, workspace_id, account_id)
             memo = credentials.oauth if credentials is not None else None
             if memo is not None and server.id in memo:
                 static = memo[server.id]
@@ -284,10 +302,13 @@ async def resolve_connection(
             # for a dynamically registered (DCR) server — and idempotent, so
             # one write per server per graph is enough (every agent would
             # otherwise write the same bytes again).
-            if credentials is None or server.id not in credentials.persisted:
+            if (
+                credentials is None
+                or (server.id, account_id) not in credentials.persisted
+            ):
                 await provider.persist_client_info()
                 if credentials is not None:
-                    credentials.persisted.add(server.id)
+                    credentials.persisted.add((server.id, account_id))
             return ConnectionSpec(
                 url=server.url,
                 auth=provider,
@@ -361,6 +382,7 @@ async def connect_to_server(
     db: AsyncSession,
     *,
     terminate_on_close: bool = True,
+    account_id: UUID | None = None,
 ) -> AsyncIterator[Client]:
     """Connect to an MCP server for a specific user.
 
@@ -391,6 +413,7 @@ async def connect_to_server(
         user_id,
         workspace_id,
         MCPServerRepository(db, workspace_id),
+        account_id=account_id,
     )
     async with open_client(spec, terminate_on_close=terminate_on_close) as client:
         yield client
@@ -406,6 +429,7 @@ async def is_authorized(
     *,
     refresh: bool = True,
     repository: MCPServerRepository | None = None,
+    account_id: UUID | None = None,
 ) -> bool:
     """Return whether the user holds a usable credential for the server.
 
@@ -431,9 +455,7 @@ async def is_authorized(
     ):
         return True
 
-    storage = TokenStorageFactory().get_storage(
-        str(workspace_id), user_id, str(server.id)
-    )
+    storage = oauth_storage(server.id, user_id, workspace_id, account_id)
     if not refresh:
         return await storage.get_tokens() is not None
 
@@ -460,7 +482,12 @@ _PROBE_CACHE_TTL_SECONDS = 30
 _CACHE_TIMEOUT_SECONDS = 2.0
 
 
-def _probe_cache_key(workspace_id: UUID, user_id: str, server_id: UUID) -> str:
+def _probe_cache_key(
+    workspace_id: UUID,
+    user_id: str,
+    server_id: UUID,
+    account_id: UUID | None = None,
+) -> str:
     """Deliberately shaped `mcp:{user}:{server}:...`, matching `RedisTokenStorage`.
 
     That layout is what `TokenStorageFactory.clear_server_data` /
@@ -469,7 +496,77 @@ def _probe_cache_key(workspace_id: UUID, user_id: str, server_id: UUID) -> str:
     whose URL or auth type just changed — would keep reading as authorized until
     this TTL lapsed, from a cache nothing knows how to invalidate.
     """
-    return f"mcp:{workspace_id}:{user_id}:{server_id}:authprobe"
+    base = f"mcp:{workspace_id}:{user_id}:{server_id}"
+    if account_id is not None:
+        base = f"{base}:{account_id}"
+    return f"{base}:authprobe"
+
+
+async def _probe_credentials(
+    targets: Sequence[tuple[MCPServerDB, UUID | None]],
+    user_id: str,
+    workspace_id: UUID,
+) -> list[bool]:
+    """Probe stored credentials, one per (server, account), behind the cache."""
+    redis = get_redis()
+    keys = [
+        _probe_cache_key(workspace_id, user_id, server.id, account_id)
+        for server, account_id in targets
+    ]
+    try:
+        async with asyncio.timeout(_CACHE_TIMEOUT_SECONDS):
+            cached = await redis.mget(keys)
+    except Exception:  # noqa: BLE001 — a cache outage degrades to probing, never to failing
+        logger.warning("Authorization probe cache read failed", exc_info=True)
+        cached = [None] * len(targets)
+
+    async def _probe(server: MCPServerDB, account_id: UUID | None) -> bool:
+        try:
+            return await is_authorized(
+                server, user_id, workspace_id, account_id=account_id
+            )
+        except Exception:  # noqa: BLE001 — fail-open, see probe_authorization
+            logger.warning(
+                "Authorization probe for MCP server %s failed; treating as authorized",
+                server.id,
+                exc_info=True,
+            )
+            return True
+
+    misses = [index for index, hit in enumerate(cached) if hit != "1"]
+    probed = await asyncio.gather(*(_probe(*targets[index]) for index in misses))
+    results = [True] * len(targets)
+    for index, ok in zip(misses, probed, strict=True):
+        results[index] = ok
+
+    authorized_keys = [
+        keys[index] for index, ok in zip(misses, probed, strict=True) if ok
+    ]
+    if authorized_keys:
+        try:
+            async with asyncio.timeout(_CACHE_TIMEOUT_SECONDS):
+                async with redis.pipeline(transaction=False) as pipe:
+                    for key in authorized_keys:
+                        pipe.set(key, "1", ex=_PROBE_CACHE_TTL_SECONDS)
+                    await pipe.execute()
+        except Exception:  # noqa: BLE001 — a cache outage degrades to probing, never to failing
+            logger.warning("Authorization probe cache write failed", exc_info=True)
+    return results
+
+
+async def probe_account_authorization(
+    accounts: Sequence[tuple[MCPServerDB, UUID]],
+    user_id: str,
+    workspace_id: UUID,
+) -> dict[UUID, bool]:
+    """Whether each additional OAuth account (by id) holds a usable token,
+    with the same cache and fail-open policy as :func:`probe_authorization`."""
+    if not accounts:
+        return {}
+    probed = await _probe_credentials(accounts, user_id, workspace_id)
+    return {
+        account_id: ok for (_, account_id), ok in zip(accounts, probed, strict=True)
+    }
 
 
 async def probe_authorization(
@@ -517,61 +614,22 @@ async def probe_authorization(
     if not unique:
         return results
 
-    redis = get_redis()
-
-    try:
-        async with asyncio.timeout(_CACHE_TIMEOUT_SECONDS):
-            cached = await redis.mget(
-                [_probe_cache_key(workspace_id, user_id, sid) for sid in unique]
-            )
-    except Exception:  # noqa: BLE001 — a cache outage degrades to probing, never to failing
-        logger.warning("Authorization probe cache read failed", exc_info=True)
-        cached = [None] * len(unique)
-
-    to_probe: list[MCPServerDB] = []
-    for (server_id, server), hit in zip(unique.items(), cached, strict=True):
-        if hit == "1":
-            results[server_id] = True
-        else:
-            to_probe.append(server)
-
-    async def _probe(server: MCPServerDB) -> bool:
-        try:
-            return await is_authorized(server, user_id, workspace_id)
-        except Exception:  # noqa: BLE001 — fail-open, see the docstring
-            logger.warning(
-                "Authorization probe for MCP server %s failed; treating as authorized",
-                server.id,
-                exc_info=True,
-            )
-            return True
-
-    probed = await asyncio.gather(*(_probe(server) for server in to_probe))
-    authorized_ids: list[UUID] = []
-    for server, ok in zip(to_probe, probed, strict=True):
+    servers_to_probe = list(unique.values())
+    probed = await _probe_credentials(
+        [(server, None) for server in servers_to_probe], user_id, workspace_id
+    )
+    for server, ok in zip(servers_to_probe, probed, strict=True):
         results[server.id] = ok
-        if ok:
-            authorized_ids.append(server.id)
-
-    if authorized_ids:
-        try:
-            async with asyncio.timeout(_CACHE_TIMEOUT_SECONDS):
-                async with redis.pipeline(transaction=False) as pipe:
-                    for server_id in authorized_ids:
-                        pipe.set(
-                            _probe_cache_key(workspace_id, user_id, server_id),
-                            "1",
-                            ex=_PROBE_CACHE_TTL_SECONDS,
-                        )
-                    await pipe.execute()
-        except Exception:  # noqa: BLE001 — a cache outage degrades to probing, never to failing
-            logger.warning("Authorization probe cache write failed", exc_info=True)
-
     return results
 
 
 async def initiate_oauth(
-    server: MCPServerDB, user_id: str, workspace_id: UUID, db: AsyncSession
+    server: MCPServerDB,
+    user_id: str,
+    workspace_id: UUID,
+    db: AsyncSession,
+    *,
+    account_id: UUID | None = None,
 ) -> None:
     """Build the OAuth provider and start authorization via metadata discovery.
 
@@ -579,9 +637,7 @@ async def initiate_oauth(
     gate (``RunService``) and :func:`test_connection` / ``list_tools`` call this
     to surface an unauthorized server as a 401 before doing any work.
     """
-    storage = TokenStorageFactory().get_storage(
-        str(workspace_id), user_id, str(server.id)
-    )
+    storage = oauth_storage(server.id, user_id, workspace_id, account_id)
     provider = await build_oauth_provider(
         server, storage, MCPServerRepository(db, workspace_id)
     )
@@ -592,7 +648,12 @@ async def initiate_oauth(
 
 
 async def test_connection(
-    server: MCPServerDB, user_id: str, workspace_id: UUID, db: AsyncSession
+    server: MCPServerDB,
+    user_id: str,
+    workspace_id: UUID,
+    db: AsyncSession,
+    *,
+    account_id: UUID | None = None,
 ) -> ConnectionTestResult:
     """End-to-end connectivity test for a *saved* server.
 
@@ -601,10 +662,12 @@ async def test_connection(
     the popup flow, rather than a 401. Any other failure is captured in ``error``.
     """
     if server.auth_type == MCPAuthType.oauth2 and not await is_authorized(
-        server, user_id, workspace_id
+        server, user_id, workspace_id, account_id=account_id
     ):
         try:
-            await initiate_oauth(server, user_id, workspace_id, db)
+            await initiate_oauth(
+                server, user_id, workspace_id, db, account_id=account_id
+            )
         except OAuthAuthorizationRequired as e:
             return ConnectionTestResult(
                 reachable=False,
@@ -617,7 +680,9 @@ async def test_connection(
             return ConnectionTestResult(reachable=False, error=str(e))
 
     try:
-        async with connect_to_server(server, user_id, workspace_id, db) as client:
+        async with connect_to_server(
+            server, user_id, workspace_id, db, account_id=account_id
+        ) as client:
             tools = filter_managed_tools(server, await client.list_tools())
             return ConnectionTestResult(
                 reachable=True,

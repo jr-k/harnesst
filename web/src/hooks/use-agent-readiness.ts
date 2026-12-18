@@ -6,11 +6,12 @@ import type { ThreadResourceSettings } from "@/types/threads";
 export function useAgentReadiness(
 	agentId: string | undefined,
 	resources?: ThreadResourceSettings,
+	codebaseId?: string | null,
 ) {
 	const mcpServers = useMcpServersStore((state) => state.mcpServers);
 	const fetchMcpServers = useMcpServersStore((state) => state.fetchMcpServers);
 	const { ready, acceptsFiles, disconnectedServers, status, detail, refetch } =
-		useAgentConnectionStatus(agentId, resources);
+		useAgentConnectionStatus(agentId, resources, codebaseId);
 
 	useEffect(() => {
 		fetchMcpServers().catch(console.error);

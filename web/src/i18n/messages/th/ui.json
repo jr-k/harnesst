@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "รูปภาพ",
 		"hint": "JPEG, PNG หรือ WebP ครอปเป็น 512×512",
-		"replace": "แทนที่"
+		"replace": "แทนที่",
+		"dropHere": "วางรูปภาพที่นี่"
 	},
 	"calendar": {
 		"previousMonth": "เดือนก่อนหน้า",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "เธรดเริ่มจาก {source}"
 	},
 	"threadBadge": {
-		"new": "ใหม่",
-		"awaitingApproval": "รอการอนุมัติจากคุณ"
+		"new": "ยังไม่อ่าน",
+		"awaitingApproval": "รอการตอบกลับจากคุณ"
 	},
 	"toolState": {
 		"alwaysAllow": "อนุญาตเสมอ",

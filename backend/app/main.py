@@ -24,6 +24,7 @@ from app.auth.settings import auth_settings
 from app.auth.supervision.router import router as supervision_router
 from app.auth.tokens.router import router as tokens_router
 from app.background import registry as background_loops
+from app.codebases.router import router as codebases_router
 from app.computers.router import router as computers_router
 from app.database import close_checkpointer_pool
 from app.database_connections.reconciler import DBHubReconciler
@@ -365,7 +366,9 @@ app.add_middleware(SlidingSessionMiddleware)
 # shuts out DNS rebinding: a page on a hostile domain resolved to 127.0.0.1
 # would otherwise be same-origin with this API. Added last, so it runs first.
 if desktop_settings.enabled:
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "*.localhost"]
+    )
 
 
 @app.get("/health", tags=["health"])
@@ -415,6 +418,7 @@ app.include_router(mcp_servers_router)
 app.include_router(memories_router)
 app.include_router(database_connections_router)
 app.include_router(projects_router)
+app.include_router(codebases_router)
 app.include_router(threads_router)
 app.include_router(conversation_shares_router)
 app.include_router(public_conversation_shares_router)

@@ -30,6 +30,8 @@ export interface Thread {
 	triggerId?: string | null;
 	projectId?: string | null;
 	folderId?: string | null;
+	/** Set on a codebase conversation, whose runs work on that codebase. */
+	codebaseId?: string | null;
 	completedAt?: string | null;
 	isUnread?: boolean;
 	/** Outcome of the most recent run; null = no finished run. In-flight state
@@ -55,6 +57,9 @@ export interface Thread {
 	/** False once the thread's current model is no longer available. */
 	modelAvailable?: boolean;
 	disabledMcpServerIds?: string[];
+	/** Accounts left out of a multi-account server: an additional account's
+	 * id, or the server id for its first account. */
+	disabledMcpAccountIds?: string[];
 	disabledSkillIds?: string[];
 	disabledSandboxIds?: string[];
 	disabledSubagentIds?: string[];
@@ -79,9 +84,10 @@ export interface ThreadCreate {
 	id?: string;
 	agentId: string;
 	/** The starter page resolves the agent/workspace default before calling so
-	 * the selected value is explicit in the newly created conversation. */
-	modelId: string;
-	reasoningEffort: string | null;
+	 * the selected value is explicit in the newly created conversation.
+	 * Omitted, the server applies the agent's defaults. */
+	modelId?: string;
+	reasoningEffort?: string | null;
 	credentialSource?: ModelCredentialSource | null;
 	/** Omitted/null inherits the agent's configured discovery mode. */
 	toolMode?: ThreadToolMode | null;
@@ -90,7 +96,9 @@ export interface ThreadCreate {
 	firstMessageContent?: string;
 	projectId?: string | null;
 	folderId?: string | null;
+	codebaseId?: string | null;
 	disabledMcpServerIds?: string[];
+	disabledMcpAccountIds?: string[];
 	disabledSkillIds?: string[];
 	disabledSandboxIds?: string[];
 	disabledSubagentIds?: string[];
@@ -99,6 +107,7 @@ export interface ThreadCreate {
 export interface ThreadResourceSettings {
 	toolMode: ThreadToolMode | null;
 	disabledMcpServerIds: string[];
+	disabledMcpAccountIds: string[];
 	disabledSkillIds: string[];
 	disabledSandboxIds: string[];
 	disabledSubagentIds: string[];

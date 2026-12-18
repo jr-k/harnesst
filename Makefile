@@ -1,4 +1,4 @@
-.PHONY: dev-stack migrate dev-backend dev-frontend dev build up down reset rebuild desktop-runtime desktop-dev desktop-dist
+.PHONY: dev-stack migrate dev-backend dev-frontend dev build sandbox-image up down reset rebuild desktop-runtime desktop-dev desktop-dist
 
 dev-stack:
 	mkdir -p .runtime/dbhub
@@ -25,8 +25,13 @@ dev-frontend:
 dev:
 	make -j 3 dev-stack dev-backend dev-frontend
 
-build:
+build: sandbox-image
 	docker compose build
+
+# The sandboxes' default image, built on this machine: OpenSandbox only pulls
+# it when the Docker daemon does not already have it.
+sandbox-image:
+	docker build -t ghcr.io/jr-k/harnesst-sandbox:latest backend/sandbox-image
 
 rebuild:
 	docker compose build --no-cache

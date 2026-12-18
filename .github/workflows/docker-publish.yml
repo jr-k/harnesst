@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       component:
-        description: "backend, web or dbhub"
+        description: "backend, web, dbhub or sandbox"
         required: true
         type: string
       registry:
@@ -18,10 +18,10 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: "backend, web or dbhub"
+        description: "backend, web, dbhub or sandbox"
         required: true
         type: choice
-        options: [backend, web, dbhub]
+        options: [backend, web, dbhub, sandbox]
       registry:
         description: "Container registry"
         required: true
@@ -57,7 +57,16 @@ jobs:
             ghcr) image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/harnesst-${component}" ;;
             *) echo "Unsupported registry: $registry" >&2; exit 1 ;;
           esac
+          # DBHub and the sandbox image are versioned with the backend, so
+          # they live inside the backend package path that release-please
+          # watches.
+          case "$component" in
+            dbhub) context=backend/dbhub ;;
+            sandbox) context=backend/sandbox-image ;;
+            *) context="$component" ;;
+          esac
           echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "CONTEXT=$context" >> "$GITHUB_ENV"
           echo "PLATFORM_PAIR=${platform//\//-}" >> "$GITHUB_ENV"
         env:
           component: ${{ inputs.component }}
@@ -86,9 +95,7 @@ jobs:
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
-          # The DBHub image is versioned with the backend, so it lives inside
-          # the backend package path that release-please watches.
-          context: ${{ inputs.component == 'dbhub' && 'backend/dbhub' || inputs.component }}
+          context: ${{ env.CONTEXT }}
           platforms: ${{ matrix.platform }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ inputs.registry }}-${{ inputs.component }}-${{ env.PLATFORM_PAIR }}

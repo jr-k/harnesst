@@ -28,11 +28,19 @@ class SandboxConfigBase(SQLModel):
     timeout: int = Field(default=30 * 60, ge=1)
 
 
+DEFAULT_SANDBOX_IMAGE = "ghcr.io/jr-k/harnesst-sandbox:latest"
+
+
 class OpenSandboxConfig(SandboxConfigBase):
     provider: Literal["opensandbox"] = "opensandbox"
-    default_image: str = "python:3.12-slim"
+    # `backend/sandbox-image`: Git, the Docker CLI and the common toolchains
+    # are already there, so a new sandbox is ready in seconds.
+    default_image: str = DEFAULT_SANDBOX_IMAGE
     volume_mounts: list[str] = []
     use_server_proxy: bool = True
+    # Mounts the Docker socket of the machine running the sandboxes: code in
+    # a sandbox then controls that machine's Docker, i.e. the machine itself.
+    docker_access: bool = False
 
 
 class CloudRunConfig(SandboxConfigBase):

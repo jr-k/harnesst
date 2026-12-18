@@ -2,7 +2,16 @@ import logging
 from datetime import datetime
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, Query, Request, UploadFile
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    File,
+    Form,
+    Query,
+    Request,
+    UploadFile,
+)
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.core.service import AgentService, get_agent_service
 from app.agents.models import EffectivePermission
 from app.auth.dependencies import detect_auth_method, get_current_user
+from app.codebases.runtime import discard_working_copy
 from app.database import get_db
 from app.exceptions import PermissionDeniedError
 from app.pagination import Page, PageParams, SortDirection
@@ -114,11 +124,13 @@ async def get_threads(
     q: str | None = Query(default=None, max_length=255),
     project_id: UUID | None = None,
     folder_id: UUID | None = None,
+    codebase_id: UUID | None = None,
     placement: ThreadPlacementFilter = "all",
     read_status: ThreadReadFilter = "all",
     completion: ThreadCompletionFilter = "all",
     source: ThreadSource | None = None,
     exclude_source: ThreadSource | None = None,
+    has_codebase: bool | None = None,
     created_from: datetime | None = None,
     created_before: datetime | None = None,
     order: ThreadOrder = "created",
@@ -136,11 +148,13 @@ async def get_threads(
         thread_ids=ids,
         project_id=project_id,
         folder_id=folder_id,
+        codebase_id=codebase_id,
         placement=placement,
         read_status=read_status,
         completion=completion,
         source=source,
         exclude_source=exclude_source,
+        has_codebase=has_codebase,
         created_from=created_from,
         created_before=created_before,
         order=order,
@@ -164,7 +178,7 @@ async def create_thread(
     thread_data: ThreadCreate,
     request: Request,
     current_user: UserDB = Depends(get_current_user),
-    service: ThreadService = Depends(get_thread_service),
+    service: ThreadService = Depends(get_thread_service_before_response),
     agent_service: AgentService = Depends(get_agent_service),
 ) -> ThreadResponse:
     source = (
@@ -358,6 +372,7 @@ async def update_thread_read_state(
 @router.delete("/{thread_id}", status_code=204)
 async def delete_thread(
     thread_id: str,
+    background_tasks: BackgroundTasks,
     current_user: UserDB = Depends(get_current_user),
     service: ThreadService = Depends(get_thread_service),
     db: AsyncSession = Depends(get_db),  # dependency-cached: the service's session
@@ -369,6 +384,15 @@ async def delete_thread(
     # any conversation.
     if thread.user_id != current_user.id and current_user.role != WorkspaceRole.admin:
         raise PermissionDeniedError("Not authorized to delete this thread")
+    # Read before the delete: the committed row can no longer be loaded.
+    background_tasks.add_task(
+        discard_working_copy,
+        thread.workspace_id,
+        thread.id,
+        codebase_id=thread.codebase_id,
+        sandbox_id=thread.sandbox_id,
+        sandbox_source_id=thread.sandbox_source_id,
+    )
     await service.delete(thread_id)
     # Commit the row delete BEFORE purging checkpoints — the order
     # `purge_checkpoints` documents, and the reverse of what this endpoint used

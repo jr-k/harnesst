@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "Bild",
 		"hint": "JPEG, PNG oder WebP, auf 512×512 zugeschnitten",
-		"replace": "Ersetzen"
+		"replace": "Ersetzen",
+		"dropHere": "Bild hier ablegen"
 	},
 	"calendar": {
 		"previousMonth": "Vorheriger Monat",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "Unterhaltung gestartet über: {source}"
 	},
 	"threadBadge": {
-		"new": "Neu",
-		"awaitingApproval": "Wartet auf deine Freigabe"
+		"new": "Ungelesen",
+		"awaitingApproval": "Wartet auf deine Antwort"
 	},
 	"toolState": {
 		"alwaysAllow": "Immer erlauben",

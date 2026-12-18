@@ -17,8 +17,7 @@
 		"imageOmitted": "[Immagine omessa]",
 		"preview": "Anteprima",
 		"edit": "Modifica",
-		"source": "Sorgente",
-		"emptyEditable": "{label} Fai doppio clic per modificarlo."
+		"source": "Sorgente"
 	},
 	"folderDialog": {
 		"saveFailed": "Impossibile salvare la cartella.",

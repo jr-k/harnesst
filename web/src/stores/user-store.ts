@@ -14,6 +14,7 @@ interface UserStore {
 	refreshNotifications: () => Promise<void>;
 	setNewConversationAgent: (agent: NewConversationAgent) => Promise<void>;
 	setAutoApproveComputerTools: (autoApprove: boolean) => Promise<void>;
+	setModelCredentialFallback: (enabled: boolean) => Promise<void>;
 	logout: () => Promise<void>;
 	clearUser: () => void;
 }
@@ -131,6 +132,25 @@ export const useUserStore = create<UserStore>((set, get) => {
 			const current = get().user;
 			if (current?.id === user.id) {
 				set({ user: { ...current, autoApproveComputerTools: saved } });
+			}
+		},
+
+		setModelCredentialFallback: async (enabled) => {
+			const user = get().user;
+			if (user === null || user.modelCredentialFallback === enabled) return;
+			const previous = user.modelCredentialFallback;
+			const apply = (value: boolean) => {
+				const current = get().user;
+				if (current?.id === user.id) {
+					set({ user: { ...current, modelCredentialFallback: value } });
+				}
+			};
+			apply(enabled);
+			try {
+				apply(await usersApi.updateModelCredentialFallback(enabled));
+			} catch (error) {
+				apply(previous);
+				throw error;
 			}
 		},
 

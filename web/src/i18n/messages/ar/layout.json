@@ -232,6 +232,10 @@
 					"label": "المحادثات",
 					"description": "عرض المحادثات فقط"
 				},
+				"codebases": {
+					"label": "الكود",
+					"description": "عرض محادثات الكود فقط"
+				},
 				"triggers": {
 					"label": "تشغيلات المُشغِّلات",
 					"description": "عرض تشغيلات المُشغِّلات فقط"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "الآن",
+		"needsYou": "بحاجة إليك",
 		"today": "اليوم",
 		"yesterday": "أمس",
 		"lastWeek": "آخر 7 أيام",
@@ -288,7 +293,12 @@
 		"threads": "المحادثات",
 		"projects": "المشاريع",
 		"unreadCount": "{count} غير مقروءة",
-		"recentThreads": "المحادثات الأخيرة",
+		"readTabs": {
+			"label": "حالة القراءة",
+			"all": "الكل",
+			"unread": "غير مقروءة",
+			"empty": "لا توجد محادثات غير مقروءة"
+		},
 		"viewAll": "عرض كل المحادثات",
 		"archivedAgent": "وكيل مؤرشف",
 		"lastRunFailed": "فشل آخر تشغيل",

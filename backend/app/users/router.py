@@ -20,6 +20,7 @@ from app.users.schemas import (
     CurrentUserResponse,
     InstanceUserResponse,
     LanguagePreference,
+    ModelCredentialFallbackPreference,
     NewConversationAgentPreference,
     NotificationPreference,
     PasswordChange,
@@ -221,6 +222,19 @@ async def update_computer_approvals(
 ) -> ComputerApprovalPreference:
     user = await service.update_computer_approvals(current_user, data)
     return ComputerApprovalPreference(auto_approve=user.auto_approve_computer_tools)
+
+
+@router.put(
+    "/me/model-credential-fallback",
+    response_model=ModelCredentialFallbackPreference,
+)
+async def update_model_credential_fallback(
+    data: ModelCredentialFallbackPreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> ModelCredentialFallbackPreference:
+    user = await service.update_model_credential_fallback(current_user, data)
+    return ModelCredentialFallbackPreference(enabled=user.model_credential_fallback)
 
 
 @router.put("/me/language", response_model=LanguagePreference)

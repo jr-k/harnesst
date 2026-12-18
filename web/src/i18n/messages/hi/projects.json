@@ -17,8 +17,7 @@
 		"imageOmitted": "[इमेज हटाई गई]",
 		"preview": "प्रीव्यू",
 		"edit": "संपादित करें",
-		"source": "सोर्स",
-		"emptyEditable": "{label} संपादित करने के लिए डबल-क्लिक करें।"
+		"source": "सोर्स"
 	},
 	"folderDialog": {
 		"saveFailed": "फ़ोल्डर सहेजा नहीं जा सका।",

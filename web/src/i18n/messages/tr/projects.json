@@ -17,8 +17,7 @@
 		"imageOmitted": "[Görsel çıkarıldı]",
 		"preview": "Önizleme",
 		"edit": "Düzenle",
-		"source": "Kaynak",
-		"emptyEditable": "{label} Düzenlemek için çift tıklayın."
+		"source": "Kaynak"
 	},
 	"folderDialog": {
 		"saveFailed": "Klasör kaydedilemedi.",

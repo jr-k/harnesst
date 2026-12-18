@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,13 @@ export interface SegmentedTab<K extends string> {
 	icon?: LucideIcon;
 	count?: number | string;
 	alert?: string;
+	/** Shows the icon alone; the label names it for assistive tech. */
+	iconOnly?: boolean;
+	/** A vertical rule after the tab, setting it apart from the next ones. */
+	divider?: boolean;
+	/** An empty slot: dimmed, and skipped by the arrow keys. A click still
+	 * calls `onChange`, so the owner can offer to fill it. */
+	placeholder?: boolean;
 }
 
 interface SegmentedTabsProps<K extends string> {
@@ -18,6 +26,9 @@ interface SegmentedTabsProps<K extends string> {
 	className?: string;
 	tabClassName?: string;
 	idPrefix?: string;
+	/** Below 480px of the nearest `@container`, only the active tab keeps its
+	 * label; the others show their icon. */
+	compactInactive?: boolean;
 }
 
 /**
@@ -31,7 +42,9 @@ export function SegmentedTabs<K extends string>({
 	className,
 	tabClassName,
 	idPrefix,
+	compactInactive = false,
 }: SegmentedTabsProps<K>) {
+	const navigable = tabs.filter((tab) => !tab.placeholder);
 	return (
 		<div
 			role="tablist"
@@ -42,11 +55,14 @@ export function SegmentedTabs<K extends string>({
 		>
 			{tabs.map((tab) => {
 				const active = tab.key === value;
-				return (
+				const compact = compactInactive && !active && tab.icon !== undefined;
+				const iconOnly = tab.iconOnly === true && tab.icon !== undefined;
+				const button = (
 					<button
-						key={tab.key}
 						type="button"
 						role="tab"
+						aria-label={compact || iconOnly ? tab.label : undefined}
+						title={compact || iconOnly ? tab.label : undefined}
 						id={idPrefix ? `${idPrefix}-tab-${tab.key}` : undefined}
 						aria-controls={
 							idPrefix ? `${idPrefix}-panel-${tab.key}` : undefined
@@ -65,31 +81,34 @@ export function SegmentedTabs<K extends string>({
 								return;
 							}
 							event.preventDefault();
-							const currentIndex = tabs.findIndex(
+							const currentIndex = navigable.findIndex(
 								(candidate) => candidate.key === tab.key,
 							);
 							const nextIndex =
 								event.key === "Home"
 									? 0
 									: event.key === "End"
-										? tabs.length - 1
+										? navigable.length - 1
 										: event.key === "ArrowRight"
-											? (currentIndex + 1) % tabs.length
-											: (currentIndex - 1 + tabs.length) % tabs.length;
-							const next = tabs[nextIndex];
+											? (currentIndex + 1) % navigable.length
+											: (currentIndex - 1 + navigable.length) %
+												navigable.length;
+							const next = navigable.at(nextIndex);
 							if (!next) return;
 							onChange(next.key);
 							const tablist = event.currentTarget.parentElement;
 							const buttons =
 								tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-							buttons?.item(nextIndex).focus();
+							buttons?.item(tabs.indexOf(next)).focus();
 						}}
 						className={cn(
 							"relative inline-flex h-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[8px] px-4 text-[13px] font-medium outline-none transition-[background-color,color,box-shadow] focus-visible:ring-2 focus-visible:ring-ring/40",
+							compact && "@max-[480px]:shrink-0 @max-[480px]:gap-1.5 @max-[480px]:px-1.5",
 							active
 								? "bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.10),0_0_0_0.5px_rgba(0,0,0,0.06)] dark:bg-white/[0.12] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
 								: "text-subtle hover:bg-card/60 hover:text-foreground dark:text-panel-body dark:hover:bg-white/[0.05]",
 							tabClassName,
+							iconOnly && "shrink-0 px-2.5 max-lg:flex-none",
 						)}
 					>
 						{tab.icon && (
@@ -99,11 +118,17 @@ export function SegmentedTabs<K extends string>({
 									"size-4 shrink-0",
 									active
 										? "text-brand dark:text-panel-terminal"
-										: "text-meta dark:text-panel-dim",
+										: tab.placeholder
+											? "text-faint"
+											: "text-meta dark:text-panel-dim",
 								)}
 							/>
 						)}
-						<span className="truncate">{tab.label}</span>
+						{!iconOnly && (
+							<span className={cn("truncate", compact && "@max-[480px]:hidden")}>
+								{tab.label}
+							</span>
+						)}
 						{tab.count !== undefined && (
 							<span
 								className={cn(
@@ -125,6 +150,17 @@ export function SegmentedTabs<K extends string>({
 							/>
 						)}
 					</button>
+				);
+				return (
+					<Fragment key={tab.key}>
+						{button}
+						{tab.divider && (
+							<span
+								aria-hidden
+								className="mx-1 h-5 w-px shrink-0 bg-border dark:bg-white/10"
+							/>
+						)}
+					</Fragment>
 				);
 			})}
 		</div>

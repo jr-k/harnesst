@@ -42,6 +42,7 @@ class OAuthStateData(BaseModel):
     verifier: str
     redirect_strategy: OAuthRedirectStrategy | None = None
     connection_generation: str | None = None
+    account_id: str | None = None
 
 
 def _decrypt_or_legacy_json(raw: str | bytes) -> str:
@@ -58,7 +59,11 @@ def _decrypt_or_legacy_json(raw: str | bytes) -> str:
 
 
 class RedisTokenStorage(TokenStorage):
-    """Redis-backed token storage keyed by user_id:mcp_server_id."""
+    """Redis-backed token storage keyed by user_id:mcp_server_id.
+
+    An additional account (``account_id``) nests its keys one level below the
+    server's, so every server- or user-wide scan also reaches them.
+    """
 
     def __init__(
         self,
@@ -68,15 +73,18 @@ class RedisTokenStorage(TokenStorage):
         *,
         redis: Redis,
         prefix: str = "mcp",
+        account_id: str | None = None,
     ):
         self.user_id = str(user_id)
         self.mcp_server_id = str(mcp_server_id)
         self.workspace_id = str(workspace_id)
+        self.account_id = str(account_id) if account_id is not None else None
         self.redis = redis
         self._prefix = prefix
 
     def _base(self) -> str:
-        return f"{self._prefix}:{self.workspace_id}:{self.user_id}:{self.mcp_server_id}"
+        base = f"{self._prefix}:{self.workspace_id}:{self.user_id}:{self.mcp_server_id}"
+        return f"{base}:{self.account_id}" if self.account_id else base
 
     def _tokens_key(self) -> str:
         return f"{self._base()}:tokens"
@@ -101,6 +109,9 @@ class RedisTokenStorage(TokenStorage):
 
     def _authorization_probe_key(self) -> str:
         return f"{self._base()}:authprobe"
+
+    def _identity_key(self) -> str:
+        return f"{self._base()}:identity"
 
     @staticmethod
     def _state_key(state: str, prefix: str = "mcp") -> str:
@@ -173,6 +184,15 @@ class RedisTokenStorage(TokenStorage):
         next authorization skips dynamic registration."""
         await self.redis.delete(self._tokens_key())
 
+    async def get_identity(self) -> str | None:
+        """Who the connected account is (usually an email), when the provider
+        said so during authorization."""
+        raw = await self.redis.get(self._identity_key())
+        return decrypt_value(raw) if raw else None
+
+    async def set_identity(self, identity: str) -> None:
+        await self.redis.set(self._identity_key(), encrypt_value(identity))
+
     async def get_connection_generation(self) -> str:
         """Disconnect marker captured by a newly opened authorization flow.
 
@@ -216,6 +236,7 @@ class RedisTokenStorage(TokenStorage):
             self._oauth_metadata_key(),
             self._protected_resource_metadata_key(),
             self._authorization_probe_key(),
+            self._identity_key(),
         )
         return int(await self.redis.delete(*keys))
 
@@ -336,6 +357,7 @@ class RedisTokenStorage(TokenStorage):
             verifier=verifier,
             redirect_strategy=redirect_strategy,
             connection_generation=await self.get_connection_generation(),
+            account_id=self.account_id,
         )
 
         stored = await self.redis.set(
@@ -383,9 +405,19 @@ class TokenStorageFactory:
         self.redis = redis if redis is not None else get_redis()
 
     def get_storage(
-        self, workspace_id: str, user_id: str, mcp_server_id: str
+        self,
+        workspace_id: str,
+        user_id: str,
+        mcp_server_id: str,
+        account_id: str | None = None,
     ) -> RedisTokenStorage:
-        return RedisTokenStorage(user_id, mcp_server_id, workspace_id, redis=self.redis)
+        return RedisTokenStorage(
+            user_id,
+            mcp_server_id,
+            workspace_id,
+            redis=self.redis,
+            account_id=account_id,
+        )
 
     async def get_state_data(self, state: str) -> OAuthStateData | None:
         """Retrieve OAuth state data by state parameter."""
@@ -444,7 +476,10 @@ class TokenStorageFactory:
             return None
 
         storage = self.get_storage(
-            state_data.workspace_id, state_data.user_id, state_data.mcp_server_id
+            state_data.workspace_id,
+            state_data.user_id,
+            state_data.mcp_server_id,
+            state_data.account_id,
         )
         return storage, state_data
 
@@ -517,15 +552,20 @@ class TokenStorageFactory:
     async def list_connected_user_ids(
         self, workspace_id: str, mcp_server_id: str
     ) -> list[str]:
-        """User ids holding stored tokens for an MCP server.
+        """User ids holding stored tokens for an MCP server, on any account.
 
-        Token keys have the shape mcp:{user_id}:{mcp_server_id}:tokens.
+        Token keys have the shape mcp:{workspace}:{user}:{server}:tokens, or
+        mcp:{workspace}:{user}:{server}:{account}:tokens.
         """
-        pattern = f"mcp:{workspace_id}:*:{mcp_server_id}:tokens"
+        patterns = (
+            f"mcp:{workspace_id}:*:{mcp_server_id}:tokens",
+            f"mcp:{workspace_id}:*:{mcp_server_id}:*:tokens",
+        )
         user_ids: list[str] = []
-        async for key in self.redis.scan_iter(match=pattern):
-            value = key.decode() if isinstance(key, bytes) else key
-            parts = value.split(":")
-            if len(parts) == 5:
-                user_ids.append(parts[2])
-        return user_ids
+        for pattern in patterns:
+            async for key in self.redis.scan_iter(match=pattern):
+                value = key.decode() if isinstance(key, bytes) else key
+                parts = value.split(":")
+                if len(parts) in (5, 6) and parts[3] == mcp_server_id:
+                    user_ids.append(parts[2])
+        return list(dict.fromkeys(user_ids))

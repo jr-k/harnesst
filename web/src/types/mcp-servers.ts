@@ -214,6 +214,27 @@ export interface MCPServerConnection {
 	canRevoke: boolean;
 }
 
+/** One of the caller's OAuth accounts on a server. The first account has no
+ * `id` and no `label`: it is the server's own connection. */
+export interface MCPServerAccount {
+	id: string | null;
+	mcpServerId: string;
+	label: string | null;
+	/** The email or username the provider reported when it was authorized. */
+	identity: string | null;
+	connected: boolean;
+	/** What its tools are prefixed with in a run. */
+	toolPrefix: string;
+}
+
+/** An account and, unless it is already connected, where to authorize it. */
+export interface MCPServerAccountAuthorization {
+	account: MCPServerAccount;
+	authUrl: string | null;
+	oauthRedirectMode: OAuthRedirectMode;
+	oauthSignInUrl?: string | null;
+}
+
 export interface MCPConnectionReference {
 	serverId: string;
 	serverName: string;

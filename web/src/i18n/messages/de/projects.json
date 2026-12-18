@@ -17,8 +17,7 @@
 		"imageOmitted": "[Bild ausgelassen]",
 		"preview": "Vorschau",
 		"edit": "Bearbeiten",
-		"source": "Quelltext",
-		"emptyEditable": "{label} Doppelklicke zum Bearbeiten."
+		"source": "Quelltext"
 	},
 	"folderDialog": {
 		"saveFailed": "Der Ordner konnte nicht gespeichert werden.",

@@ -232,6 +232,10 @@
 					"label": "대화",
 					"description": "대화만 표시 중"
 				},
+				"codebases": {
+					"label": "코드",
+					"description": "코드 대화만 표시 중"
+				},
 				"triggers": {
 					"label": "트리거 실행",
 					"description": "트리거 실행만 표시 중"
@@ -271,6 +275,7 @@
 			}
 		},
 		"now": "방금",
+		"needsYou": "확인 필요",
 		"today": "오늘",
 		"yesterday": "어제",
 		"lastWeek": "지난 7일",
@@ -288,7 +293,12 @@
 		"threads": "대화",
 		"projects": "프로젝트",
 		"unreadCount": "읽지 않음 {count}개",
-		"recentThreads": "최근 대화",
+		"readTabs": {
+			"label": "읽음 상태",
+			"all": "전체",
+			"unread": "읽지 않음",
+			"empty": "읽지 않은 대화가 없습니다"
+		},
 		"viewAll": "모든 대화 보기",
 		"archivedAgent": "보관된 에이전트",
 		"lastRunFailed": "마지막 실행 실패",

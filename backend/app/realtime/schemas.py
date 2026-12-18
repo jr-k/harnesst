@@ -4,6 +4,7 @@ from enum import Enum
 class WorkspaceEventKind(str, Enum):
     agents = "agents"
     projects = "projects"
+    codebases = "codebases"
     triggers = "triggers"
     mcp_servers = "mcp_servers"
     skills = "skills"

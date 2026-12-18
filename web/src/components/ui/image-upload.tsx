@@ -1,8 +1,15 @@
 "use client";
 
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Trash2, Upload } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useMemo, type ReactNode } from "react";
+import {
+	useEffect,
+	useId,
+	useMemo,
+	useState,
+	type DragEvent as ReactDragEvent,
+	type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 export function ImageFilePreview({
@@ -22,6 +29,76 @@ export function ImageFilePreview({
 	// Browser-direct request keeps the session cookie; Next's optimizer does not.
 	// eslint-disable-next-line @next/next/no-img-element
 	return <img src={url} alt="" className={cn("size-full object-cover", className)} />;
+}
+
+function hasFiles(event: DragEvent | ReactDragEvent) {
+	return Boolean(event.dataTransfer?.types.includes("Files"));
+}
+
+function matchesAccept(file: File, accept: string) {
+	const patterns = accept
+		.split(",")
+		.map((pattern) => pattern.trim().toLowerCase())
+		.filter(Boolean);
+	if (patterns.length === 0) return true;
+	const name = file.name.toLowerCase();
+	const type = file.type.toLowerCase();
+	return patterns.some((pattern) => {
+		if (pattern.startsWith(".")) return name.endsWith(pattern);
+		if (pattern.endsWith("/*")) return type.startsWith(pattern.slice(0, -1));
+		return type === pattern;
+	});
+}
+
+function useFileDragActive(enabled: boolean) {
+	const [active, setActive] = useState(false);
+
+	useEffect(() => {
+		if (!enabled) return;
+		// dragenter/dragleave fire for every element crossed; count the depth
+		// so the drop zone doesn't flicker while the pointer moves.
+		let depth = 0;
+		const reset = () => {
+			depth = 0;
+			setActive(false);
+		};
+		const onDragEnter = (event: DragEvent) => {
+			if (!hasFiles(event)) return;
+			depth += 1;
+			setActive(true);
+		};
+		const onDragLeave = (event: DragEvent) => {
+			if (!hasFiles(event)) return;
+			depth = Math.max(0, depth - 1);
+			if (depth === 0) setActive(false);
+		};
+		// Runs after every other handler: a drop no zone claimed must not make
+		// the browser navigate to the file and discard the form.
+		const onDragOver = (event: DragEvent) => {
+			if (!hasFiles(event) || event.defaultPrevented) return;
+			event.preventDefault();
+			if (event.dataTransfer) event.dataTransfer.dropEffect = "none";
+		};
+		const onDrop = (event: DragEvent) => {
+			if (hasFiles(event) && !event.defaultPrevented) event.preventDefault();
+			reset();
+		};
+
+		window.addEventListener("dragenter", onDragEnter);
+		window.addEventListener("dragleave", onDragLeave);
+		window.addEventListener("dragover", onDragOver);
+		window.addEventListener("drop", onDrop);
+		window.addEventListener("dragend", reset);
+		return () => {
+			window.removeEventListener("dragenter", onDragEnter);
+			window.removeEventListener("dragleave", onDragLeave);
+			window.removeEventListener("dragover", onDragOver);
+			window.removeEventListener("drop", onDrop);
+			window.removeEventListener("dragend", reset);
+		};
+	}, [enabled]);
+
+	return enabled && active;
 }
 
 interface ImageUploadProps {
@@ -61,9 +138,42 @@ export function ImageUpload({
 	const tc = useTranslations("common");
 	const inputId = useId();
 	const source = !removed ? currentUrl : null;
+	const isDragging = useFileDragActive(!disabled);
+	const [isOver, setIsOver] = useState(false);
 
 	return (
-		<div className={cn("flex items-center gap-3", className)}>
+		<div className={cn("relative flex items-center gap-3 rounded-[10px]", className)}>
+			{isDragging && (
+				<div
+					onDragOver={(event) => {
+						if (!hasFiles(event)) return;
+						event.preventDefault();
+						event.dataTransfer.dropEffect = "copy";
+						setIsOver(true);
+					}}
+					onDragLeave={() => {
+						setIsOver(false);
+					}}
+					onDrop={(event) => {
+						if (!hasFiles(event)) return;
+						event.preventDefault();
+						setIsOver(false);
+						const dropped = Array.from(event.dataTransfer.files).find((candidate) =>
+							matchesAccept(candidate, accept),
+						);
+						if (dropped) onFileChange(dropped);
+					}}
+					className={cn(
+						"absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-[inherit] border-[1.5px] border-dashed bg-card/95 text-[12.5px] font-semibold transition-colors",
+						isOver
+							? "border-solid border-primary text-primary"
+							: "border-input text-meta dark:border-white/20 dark:text-panel-dim",
+					)}
+				>
+					<Upload className="pointer-events-none size-4" />
+					<span className="pointer-events-none">{t("dropHere")}</span>
+				</div>
+			)}
 			<div
 				className={cn(
 					"flex size-16 shrink-0 items-center justify-center overflow-hidden border border-input bg-hover dark:bg-white/5",

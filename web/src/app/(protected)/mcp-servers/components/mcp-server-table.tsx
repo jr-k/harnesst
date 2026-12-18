@@ -489,7 +489,7 @@ export default function MCPServerTable({
 		{
 			key: "visibility",
 			header: t("visibility"),
-			width: "120px",
+			width: "164px",
 			sortValue: (server) => server.visibility ?? "workspace",
 			cell: (server) => (
 				<VisibilityBadge

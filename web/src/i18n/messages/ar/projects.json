@@ -17,8 +17,7 @@
 		"imageOmitted": "[تم حذف الصورة]",
 		"preview": "معاينة",
 		"edit": "تعديل",
-		"source": "المصدر",
-		"emptyEditable": "{label} انقر نقرًا مزدوجًا لتعديله."
+		"source": "المصدر"
 	},
 	"folderDialog": {
 		"saveFailed": "تعذّر حفظ المجلد.",

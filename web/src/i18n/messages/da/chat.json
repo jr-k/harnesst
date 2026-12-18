@@ -274,7 +274,11 @@
 			"dialogDescription": "Vælg den model, der driver denne chat",
 			"search": "Søg i modeller…",
 			"empty": "Ingen modeller fundet.",
-			"configure": "Konfigurer modeller"
+			"configure": "Konfigurer modeller",
+			"providers": "Udbydere",
+			"results": "Resultater",
+			"modelCount": "{count, plural, one {# model} other {# modeller}}",
+			"default": "Standard"
 		},
 		"readOnly": "Denne samtale er skrivebeskyttet",
 		"waitForRun": "Vent, til den aktuelle kørsel er færdig",

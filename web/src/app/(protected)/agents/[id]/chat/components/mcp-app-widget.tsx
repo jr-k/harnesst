@@ -147,6 +147,7 @@ export const McpAppWidget = ({
 	);
 
 	const serverId = appToolInfo.serverId;
+	const accountId = appToolInfo.accountId;
 
 	// toCallToolResult(...) allocates a fresh wrapper, and page.tsx rebuilds
 	// `output` / `structuredContent` on every render (JSON.parse runs per pass
@@ -178,9 +179,9 @@ export const McpAppWidget = ({
 
 	const onReadResource = useCallback(
 		async ({ uri }: { uri: string }) => {
-			return mcpAppsApi.readMcpAppResource(serverId, uri);
+			return mcpAppsApi.readMcpAppResource(serverId, uri, accountId);
 		},
-		[serverId],
+		[accountId, serverId],
 	);
 
 	const onCallTool = useCallback(
@@ -195,6 +196,7 @@ export const McpAppWidget = ({
 				serverId,
 				name,
 				args ?? null,
+				accountId,
 			)) as CallToolResult & Record<string, unknown>;
 
 			if (data.content) {
@@ -211,7 +213,7 @@ export const McpAppWidget = ({
 
 			return data;
 		},
-		[serverId],
+		[accountId, serverId],
 	);
 
 	// Synthetic anchor activation preserves the user-gesture grant across the

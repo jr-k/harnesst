@@ -17,8 +17,7 @@
 		"imageOmitted": "[Bilde utelatt]",
 		"preview": "Forhåndsvis",
 		"edit": "Rediger",
-		"source": "Kilde",
-		"emptyEditable": "{label} Dobbeltklikk for å redigere."
+		"source": "Kilde"
 	},
 	"folderDialog": {
 		"saveFailed": "Mappen kunne ikke lagres.",

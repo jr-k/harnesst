@@ -17,8 +17,7 @@
 		"imageOmitted": "[이미지 생략됨]",
 		"preview": "미리 보기",
 		"edit": "편집",
-		"source": "소스",
-		"emptyEditable": "{label} 두 번 클릭해 편집하세요."
+		"source": "소스"
 	},
 	"folderDialog": {
 		"saveFailed": "폴더를 저장하지 못했어요.",

@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
 	AlarmClock,
-	Building2,
 	Check,
 	CircleCheck,
 	ChevronDown,
@@ -15,20 +14,17 @@ import {
 	Folder,
 	FolderInput,
 	FolderPlus,
-	LockKeyhole,
 	Mail,
 	MailOpen,
 	MoreVertical,
 	Palette,
 	Pencil,
 	Plus,
-	Settings2,
 	SquarePen,
 	Star,
 	StarOff,
 	Trash2,
 	Undo2,
-	Users,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -46,7 +42,6 @@ import {
 } from "@/components/ui/thread-unread-badge";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { getApiErrorMessage } from "@/lib/api/errors";
-import * as teamsApi from "@/lib/api/resources/teams";
 import * as threadsApi from "@/lib/api/resources/threads";
 import {
 	compareFolders,
@@ -56,7 +51,6 @@ import {
 	TRIGGER_GROUP_PAGE_SIZE,
 } from "@/lib/project-folders";
 import { isDesktop } from "@/lib/desktop";
-import { compareTeams } from "@/lib/teams";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -70,10 +64,14 @@ import type {
 	ProjectThread,
 	ProjectTree,
 } from "@/types/projects";
-import type { Team } from "@/types/users";
 import { ConversationCompletionButton } from "./conversation-completion-button";
 import { FolderDialog } from "./folder-dialog";
 import { ProjectDialog } from "./project-dialog";
+import {
+	useAccessMenuItem,
+	useWorkspaceTeams,
+	VisibilityIcon,
+} from "./resource-access";
 import {
 	RenameThreadDialog,
 	type RenameThreadTarget,
@@ -108,69 +106,6 @@ type FolderDialogState = {
 	folder: ProjectFolder | null;
 	parentId: string | null;
 } | null;
-
-function ProjectVisibilityIcon({
-	visibility,
-	teamIds,
-	teams,
-}: {
-	visibility: Project["visibility"];
-	teamIds: string[];
-	teams: Team[];
-}) {
-	const t = useTranslations("layout.projectsTree.visibility");
-	const Icon =
-		visibility === "personal"
-			? LockKeyhole
-			: visibility === "teams"
-				? Users
-				: Building2;
-	const selectedTeams =
-		visibility === "teams"
-			? teamIds
-					.flatMap((teamId) => {
-						const team = teams.find((candidate) => candidate.id === teamId);
-						return team ? [team] : [];
-					})
-					.sort(compareTeams)
-			: [];
-	const detail =
-		visibility === "personal"
-			? t("personal")
-			: visibility === "teams"
-				? selectedTeams.length > 0
-					? t("teamsNamed", {
-							teams: selectedTeams.map((team) => team.name).join(", "),
-						})
-					: t("teams")
-				: t("workspace");
-	return (
-		<span
-			aria-label={detail}
-			title={detail}
-			className="pointer-events-none absolute right-1 flex size-6 items-center justify-center text-sidebar-muted transition-opacity group-hover/project:opacity-0"
-		>
-			<span className="flex items-center gap-0.5">
-				<Icon className="size-3.5" />
-				{visibility === "teams" && teamIds.length > 0 && (
-					<span className="flex -space-x-0.5" aria-hidden="true">
-						{teamIds
-							.map((id) => ({ id, team: teams.find((candidate) => candidate.id === id) }))
-							.sort((a, b) => compareTeams(a.team, b.team))
-							.slice(0, 2)
-							.map(({ id, team }) => (
-								<span
-									key={id}
-									className="size-1.5 rounded-full border border-sidebar"
-									style={{ backgroundColor: team?.color ?? "#78909C" }}
-								/>
-							))}
-					</span>
-				)}
-			</span>
-		</span>
-	);
-}
 
 export function ProjectsTree({
 	pathname,
@@ -259,24 +194,9 @@ export function ProjectsTree({
 		useState<RenameThreadTarget | null>(null);
 	const [movingTrigger, setMovingTrigger] =
 		useState<TriggerPlacementTarget | null>(null);
-	const [teams, setTeams] = useState<Team[]>([]);
+	const teams = useWorkspaceTeams();
+	const accessItem = useAccessMenuItem();
 	const activeProjectId = pathname.match(/^\/projects\/([^/]+)/)?.[1] ?? null;
-
-	useEffect(() => {
-		let cancelled = false;
-		// The active workspace, implicitly: naming it requires workspace admin.
-		void teamsApi
-			.listTeams()
-			.then((nextTeams) => {
-				if (!cancelled) setTeams(nextTeams);
-			})
-			.catch(() => {
-				if (!cancelled) setTeams([]);
-			});
-		return () => {
-			cancelled = true;
-		};
-	}, [workspaceId]);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -354,68 +274,17 @@ export function ProjectsTree({
 		}
 	};
 
-	const accessMenuItem = (project: ProjectTree): DropdownItem => {
-		const projectTeams = project.teamIds
-			.flatMap((teamId) => teams.find((team) => team.id === teamId) ?? [])
-			.sort(compareTeams);
-		const audience: DropdownItem[] =
-			project.visibility === "personal"
-				? [{ label: t("access.ownerOnly"), icon: <LockKeyhole /> }]
-				: project.visibility === "workspace"
-					? [{ label: t("access.everyone"), icon: <Building2 /> }]
-					: projectTeams.length > 0
-						? projectTeams.map((team) => ({
-								label: team.name,
-								icon: (
-									<span className="flex size-[15px] items-center justify-center">
-										<span
-											className="size-2.5 rounded-full"
-											style={{ backgroundColor: team.color ?? "#78909C" }}
-										/>
-									</span>
-								),
-							}))
-						: [
-								{
-									label: t("access.teamCount", {
-										count: project.teamIds.length,
-									}),
-									icon: <Users />,
-								},
-							];
-		return {
-			label: t("access.label"),
-			icon:
-				project.visibility === "personal" ? (
-					<LockKeyhole />
-				) : project.visibility === "teams" ? (
-					<Users />
-				) : (
-					<Building2 />
-				),
-			description:
-				project.visibility === "teams"
-					? t("access.teamCount", { count: project.teamIds.length })
-					: t(`access.${project.visibility}`),
-			submenu: [
-				{ sectionLabel: t("access.sectionLabel") },
-				...audience,
-				...(project.canManage
-					? [
-							{ separator: true as const },
-							{
-								label: t("access.manage"),
-								icon: <Settings2 />,
-								onClick: () => {
-									setEditingProject(project);
-									setProjectDialogOpen(true);
-								},
-							},
-						]
-					: []),
-			],
-		};
-	};
+	const accessMenuItem = (project: ProjectTree): DropdownItem =>
+		accessItem(
+			project,
+			teams,
+			project.canManage
+				? () => {
+						setEditingProject(project);
+						setProjectDialogOpen(true);
+					}
+				: undefined,
+		);
 
 	const removeFolder = async (folder: ProjectFolder) => {
 		const accepted = await confirm({
@@ -591,10 +460,10 @@ export function ProjectsTree({
 										{count}
 									</span>
 								</Link>
-								<ProjectVisibilityIcon
-									visibility={project.visibility}
-									teamIds={project.teamIds}
+								<VisibilityIcon
+									resource={project}
 									teams={teams}
+									className="group-hover/project:opacity-0"
 								/>
 								<DropdownMenu
 									side="right"

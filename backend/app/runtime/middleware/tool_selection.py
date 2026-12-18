@@ -858,16 +858,19 @@ HIDDEN_SCHEMA_MODES: frozenset[ToolDiscoveryMode] = frozenset(
 def discovery_interrupt_on(
     interrupt_on: dict[str, bool] | None,
     mode: ToolDiscoveryMode,
+    always_visible: frozenset[str] = frozenset(),
 ) -> dict[str, bool | InterruptOnConfig] | None:
     """Gate approvals on hidden-schema modes to tools that are visible: a
     call to a hidden tool is answered by the discovery error, so asking the
-    user to approve it first would be noise."""
+    user to approve it first would be noise. `always_visible` names the tools
+    bound outside discovery (the Code server's), never selected yet always
+    callable: their approvals always apply."""
     if interrupt_on is None or mode not in HIDDEN_SCHEMA_MODES:
         return cast(dict[str, bool | InterruptOnConfig] | None, interrupt_on)
 
     def is_discovered(request: ToolCallRequest) -> bool:
-        selected = _selected_tool_names(request.state)
-        return request.tool_call["name"] in selected
+        name = request.tool_call["name"]
+        return name in always_visible or name in _selected_tool_names(request.state)
 
     return {
         name: InterruptOnConfig(

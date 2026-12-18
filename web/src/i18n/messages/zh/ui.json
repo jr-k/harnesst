@@ -92,7 +92,8 @@
 	"imageUpload": {
 		"label": "图片",
 		"hint": "JPEG、PNG 或 WebP，将裁剪为 512×512",
-		"replace": "替换"
+		"replace": "替换",
+		"dropHere": "将图片拖放到此处"
 	},
 	"calendar": {
 		"previousMonth": "上个月",
@@ -118,8 +119,8 @@
 		"initiatedFrom": "对话发起自 {source}"
 	},
 	"threadBadge": {
-		"new": "新",
-		"awaitingApproval": "等待你的审批"
+		"new": "未读",
+		"awaitingApproval": "等待你的回复"
 	},
 	"toolState": {
 		"alwaysAllow": "始终允许",

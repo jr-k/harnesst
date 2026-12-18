@@ -1,4 +1,5 @@
 import { type ChildProcess, spawn } from "node:child_process";
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { type BackendEnv, savedBackendEnv } from "./backend-env";
@@ -13,6 +14,26 @@ import type { LocalSecrets } from "./secrets";
 /** First launch runs every migration, which can take a while on a slow disk. */
 const STARTUP_TIMEOUT_MS = 5 * 60 * 1000;
 const SHUTDOWN_GRACE_MS = 15_000;
+
+/**
+ * Clones of Git codebases and every codebase's checkpoints. Earlier
+ * versions left them in `~/.harnesst/codebases`: moved here once, since a
+ * local folder's checkpoints exist nowhere else.
+ */
+function codebasesDir(log: fs.WriteStream): string {
+	const target = path.join(dataDir, "codebases");
+	const legacy = path.join(os.homedir(), ".harnesst", "codebases");
+	if (!fs.existsSync(target) && fs.existsSync(legacy)) {
+		try {
+			fs.renameSync(legacy, target);
+		} catch (error) {
+			// Another disk: keep using the old folder rather than lose it.
+			log.write(`Could not move ${legacy}: ${String(error)}\n`);
+			return legacy;
+		}
+	}
+	return target;
+}
 
 export class Backend {
 	private child: ChildProcess | null = null;
@@ -64,6 +85,7 @@ export class Backend {
 			BACKEND_ENCRYPTION_SALT: this.secrets.encryptionSalt,
 			ARTIFACT_LOCAL_PATH: path.join(dataDir, "artifacts"),
 			DATABASE_FILES_STORAGE_PATH: path.join(dataDir, "databases"),
+			CODEBASES_LOCAL_PATH: codebasesDir(log),
 			DESKTOP_ENABLED: "true",
 			DESKTOP_BOOTSTRAP_TOKEN: this.bootstrapToken,
 			DESKTOP_OWNER_NAME: os.userInfo().username || t("start.ownerName"),

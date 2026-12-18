@@ -18,7 +18,11 @@ import {
 } from "@/components/ui/dialog";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
-import { usesUserCredentials, type MCPServer } from "@/types/mcp-servers";
+import {
+	usesUserCredentials,
+	type MCPServer,
+	type MCPServerAccount,
+} from "@/types/mcp-servers";
 import type { AgentResourceMCPServer, AgentResources } from "@/types/agents";
 import type {
 	ThreadResourceSettings,
@@ -41,6 +45,7 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { ServerIconTile } from "@/app/(protected)/mcp-servers/components/server-icon-tile";
 import { PersonalCredentialsDialog } from "@/app/(protected)/mcp-servers/components/personal-credentials-dialog";
+import { useAccountAuthorization } from "@/app/(protected)/mcp-servers/lib/use-account-authorization";
 import { useMcpOAuth } from "@/components/providers/mcp-oauth-provider";
 import { SkillAvatar } from "@/components/ui/skill-avatar";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -95,6 +100,12 @@ export function ConnectServersDialog({
 	const [credentialsServer, setCredentialsServer] =
 		useState<AgentResourceMCPServer | null>(null);
 	const [searchQuery, setSearchQuery] = useState("");
+	const [accounts, setAccounts] = useState<MCPServerAccount[]>([]);
+	const {
+		authorize: authorizeAccount,
+		pendingKey: pendingAccountKey,
+		cancel: cancelAccountAuthorization,
+	} = useAccountAuthorization();
 	const isMobile = useIsMobile();
 	const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -171,6 +182,20 @@ export function ConnectServersDialog({
 		() => new Set(resourceSettings.disabledMcpServerIds),
 		[resourceSettings.disabledMcpServerIds],
 	);
+	const disabledAccountIds = useMemo(
+		() => new Set(resourceSettings.disabledMcpAccountIds),
+		[resourceSettings.disabledMcpAccountIds],
+	);
+	const accountsByServer = useMemo(() => {
+		const grouped = new Map<string, MCPServerAccount[]>();
+		for (const account of accounts) {
+			grouped.set(account.mcpServerId, [
+				...(grouped.get(account.mcpServerId) ?? []),
+				account,
+			]);
+		}
+		return grouped;
+	}, [accounts]);
 	const disabledSkillIds = useMemo(
 		() => new Set(resourceSettings.disabledSkillIds),
 		[resourceSettings.disabledSkillIds],
@@ -263,6 +288,7 @@ export function ConnectServersDialog({
 	const handleOpenChange = (nextOpen: boolean) => {
 		if (!nextOpen) {
 			clearPolling();
+			cancelAccountAuthorization();
 			setConnectingId(null);
 			setSearchQuery("");
 			rangeAnchorRef.current = {
@@ -298,15 +324,40 @@ export function ConnectServersDialog({
 		};
 	}, [agentId, open]);
 
+	const loadAccounts = useCallback(async () => {
+		try {
+			setAccounts(await mcpServersApi.listAllMyMcpAccounts());
+		} catch (error: unknown) {
+			console.error("Failed to load MCP accounts:", error);
+		}
+	}, []);
+
+	useEffect(() => {
+		if (!open) return;
+		let active = true;
+		void mcpServersApi
+			.listAllMyMcpAccounts()
+			.then((loaded) => {
+				if (active) setAccounts(loaded);
+			})
+			.catch((error: unknown) => {
+				console.error("Failed to load MCP accounts:", error);
+			});
+		return () => {
+			active = false;
+		};
+	}, [open]);
+
 	useEffect(() => clearPolling, [clearPolling]);
 
 	const markConnected = useCallback(
 		(serverId: string) => {
 			setConnectedIds((previous) => new Set(previous).add(serverId));
 			setConnectingId(null);
+			void loadAccounts();
 			void onConnectionChange();
 		},
-		[onConnectionChange],
+		[loadAccounts, onConnectionChange],
 	);
 
 	const handleCheckAgain = useCallback(async () => {
@@ -455,6 +506,37 @@ export function ConnectServersDialog({
 		});
 	};
 
+	const setAccountEnabled = (accountKey: string, enabled: boolean) => {
+		const disabledIds = new Set(resourceSettings.disabledMcpAccountIds);
+		if (enabled) disabledIds.delete(accountKey);
+		else disabledIds.add(accountKey);
+		onResourceSettingsChange({
+			...resourceSettings,
+			disabledMcpAccountIds: [...disabledIds],
+		});
+	};
+
+	const connectAccount = (
+		server: AgentResourceMCPServer,
+		account: MCPServerAccount,
+	) => {
+		const accountId = account.id;
+		if (!accountId) {
+			void handleConnect(server);
+			return;
+		}
+		void authorizeAccount({
+			key: accountId,
+			serverId: server.id,
+			accountName: account.toolPrefix,
+			start: () => mcpServersApi.authorizeMcpAccount(server.id, accountId),
+			onConnected: () => {
+				toast.success(t("serverConnected", { name: account.toolPrefix }));
+				markConnected(server.id);
+			},
+		});
+	};
+
 	const setAllResourcesEnabled = (type: ResourceTab, enabled: boolean) => {
 		const disabledKey =
 			type === "servers"
@@ -523,7 +605,8 @@ export function ConnectServersDialog({
 		const isEnabled = isServerEnabled(server.id);
 		const isDisconnected = isServerDisconnected(server);
 		const isConnecting = connectingId === server.id;
-		return (
+		const serverAccounts = accountsByServer.get(server.id) ?? [];
+		const row = (
 			<ResourceRow
 				key={server.id}
 				enabled={isDisconnected || isEnabled}
@@ -578,6 +661,64 @@ export function ConnectServersDialog({
 					)
 				}
 			/>
+		);
+		if (isDisconnected || serverAccounts.length < 2) return row;
+		return (
+			<div key={server.id}>
+				{row}
+				{serverAccounts.map((account) => {
+					const accountKey = account.id ?? server.id;
+					const accountEnabled =
+						modeOverride ?? !disabledAccountIds.has(accountKey);
+					const pending =
+						pendingAccountKey === account.id ||
+						(account.id === null && connectingId === server.id);
+					return (
+						<AccountRow
+							key={accountKey}
+							enabled={isEnabled && account.connected && accountEnabled}
+							title={account.label ?? t("firstAccount")}
+							description={
+								account.connected
+									? (account.identity ?? account.toolPrefix)
+									: t("accountNotConnected")
+							}
+							trailing={
+								account.connected ? (
+									<Checkbox
+										checked={accountEnabled}
+										disabled={selectionsLocked || !isEnabled}
+										aria-disabled={resourceSettingsSaving}
+										onCheckedChange={(checked) => {
+											setAccountEnabled(accountKey, checked);
+										}}
+										aria-label={t(
+											accountEnabled
+												? "disableForConversation"
+												: "enableForConversation",
+											{ name: account.toolPrefix },
+										)}
+									/>
+								) : (
+									<button
+										type="button"
+										disabled={
+											pendingAccountKey !== null || connectingId !== null
+										}
+										onClick={() => {
+											connectAccount(server, account);
+										}}
+										className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-border px-2.5 text-[12px] font-medium text-foreground transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-55 dark:border-white/10 dark:hover:bg-white/5"
+									>
+										{pending && <LoaderIcon className="size-3 animate-spin" />}
+										{pending ? t("waiting") : t("connect")}
+									</button>
+								)
+							}
+						/>
+					);
+				})}
+			</div>
 		);
 	};
 	const disconnectedServerRows = filteredServers.filter(isServerDisconnected);
@@ -1111,6 +1252,38 @@ function ResourceRow({
 			) : (
 				<div className={bodyClass}>{body}</div>
 			)}
+			<div className="flex shrink-0 items-center gap-3">{trailing}</div>
+		</div>
+	);
+}
+
+/** One account of a multi-account server, nested under the server's row. */
+function AccountRow({
+	enabled,
+	title,
+	description,
+	trailing,
+}: {
+	enabled: boolean;
+	title: string;
+	description: string;
+	trailing: ReactNode;
+}) {
+	return (
+		<div className="flex min-h-[44px] items-center gap-3 py-2 pr-3.5 pl-[60px]">
+			<span
+				className={cn(
+					"min-w-0 flex-1 transition-opacity",
+					!enabled && "opacity-50",
+				)}
+			>
+				<span className="block truncate text-[12.5px] font-medium text-foreground">
+					{title}
+				</span>
+				<span className="block truncate text-[11.5px] text-subtle dark:text-panel-body">
+					{description}
+				</span>
+			</span>
 			<div className="flex shrink-0 items-center gap-3">{trailing}</div>
 		</div>
 	);

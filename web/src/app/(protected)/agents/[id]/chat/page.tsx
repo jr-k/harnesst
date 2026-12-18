@@ -20,6 +20,7 @@ import { useActiveRunsStore } from "@/stores/active-runs-store";
 import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import { useAgentsStore } from "@/stores/agents-store";
+import { useCodebasesStore } from "@/stores/codebases-store";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { generateUuid } from "@/lib/utils/uuid";
@@ -36,12 +37,14 @@ import { getApiErrorMessage } from "@/lib/api/errors";
 import {
 	ChatHeaderActions,
 	ChatMemoryToggle,
+	useChatHeaderCodebase,
 	useChatHeaderProject,
 } from "@/components/layout/chat-header";
 
 const EMPTY_RESOURCE_SETTINGS: ThreadResourceSettings = {
 	toolMode: null,
 	disabledMcpServerIds: [],
+	disabledMcpAccountIds: [],
 	disabledSkillIds: [],
 	disabledSandboxIds: [],
 	disabledSubagentIds: [],
@@ -59,7 +62,16 @@ const StarterChatPage = () => {
 	const agentId = params.id as string;
 	const projectId = searchParams.get("projectId");
 	const folderId = projectId ? searchParams.get("folderId") : null;
+	const codebaseId = searchParams.get("codebaseId");
 	useChatHeaderProject(projectId, folderId);
+	useChatHeaderCodebase(codebaseId);
+	const codebase = useCodebasesStore((state) =>
+		codebaseId ? state.codebases.find((item) => item.id === codebaseId) : undefined,
+	);
+	const fetchCodebases = useCodebasesStore((state) => state.fetchCodebases);
+	useEffect(() => {
+		if (codebaseId) void fetchCodebases().catch(() => {});
+	}, [codebaseId, fetchCodebases]);
 	const [isCreating, setIsCreating] = useState(false);
 	const [memoriesEnabled, setMemoriesEnabled] = useState(true);
 	const [codeModeEnabled, setCodeModeEnabled] = useState(true);
@@ -115,7 +127,7 @@ const StarterChatPage = () => {
 		detail: statusDetail,
 		disconnectedMcpServers,
 		refetch: refetchReady,
-	} = useAgentReadiness(agentId, resourceSettings);
+	} = useAgentReadiness(agentId, resourceSettings, codebaseId);
 	const resourceWarning =
 		status === "sandbox_unavailable"
 			? (statusDetail ?? tReadiness("sandboxUnavailable"))
@@ -236,6 +248,7 @@ const StarterChatPage = () => {
 					codeModeEnabled,
 					projectId,
 					folderId,
+					codebaseId,
 					...(submittedResourceSettings ?? {}),
 				},
 				message,
@@ -451,7 +464,9 @@ const StarterChatPage = () => {
 						</div>
 					)}
 					<p className="text-lg text-muted-foreground">
-						{t("prompt")}
+						{codebaseId
+							? t("codebasePrompt", { name: codebase?.name ?? "" })
+							: t("prompt")}
 					</p>
 				</div>
 

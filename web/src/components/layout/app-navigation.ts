@@ -44,6 +44,7 @@ export const navItems: NavItem[] = [
 export const CHAT_ROUTE = /^\/agents\/[^/]+\/chat(\/|$)/;
 const CHAT_AGENT_ROUTE = /^\/agents\/([^/]+)\/chat(\/|$)/;
 const PROJECTS_ROUTE = /^\/projects(\/|$)/;
+const CODE_ROUTE = /^\/code(\/|$)/;
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
 	if (item.href === "/agents") {
@@ -56,7 +57,11 @@ export function isNavItemActive(item: NavItem, pathname: string): boolean {
 
 /** Routes that keep the conversation list open beside the page. */
 export function showsThreadPanel(pathname: string): boolean {
-	return CHAT_ROUTE.test(pathname) || PROJECTS_ROUTE.test(pathname);
+	return (
+		CHAT_ROUTE.test(pathname) ||
+		PROJECTS_ROUTE.test(pathname) ||
+		CODE_ROUTE.test(pathname)
+	);
 }
 
 export function chatRouteAgentId(pathname: string): string | null {
@@ -77,6 +82,7 @@ const PAGE_TITLES = [
 	[/^\/usage/, "usage"],
 	[/^\/users/, "users"],
 	[/^\/projects/, "projects"],
+	[/^\/code/, "code"],
 	[/^\/notifications/, "notifications"],
 	[/^\/settings/, "settings"],
 ] as const;

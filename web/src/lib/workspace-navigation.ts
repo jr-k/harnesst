@@ -16,6 +16,7 @@ const DETAIL_ROUTES: Array<{ pattern: RegExp; listing: string }> = [
 		pattern: new RegExp(`^/projects/${UUID_SEGMENT}(?:/|$)`, "i"),
 		listing: "/",
 	},
+	{ pattern: new RegExp(`^/code/${UUID_SEGMENT}(?:/|$)`, "i"), listing: "/code" },
 ];
 
 export function workspaceSwitchDestination(

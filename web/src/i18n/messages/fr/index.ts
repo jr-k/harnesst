@@ -2,6 +2,7 @@ import common from "./common.json";
 import chat from "./chat.json";
 import agents from "./agents.json";
 import projects from "./projects.json";
+import code from "./code.json";
 import settings from "./settings.json";
 import mcpServers from "./mcpServers.json";
 import skills from "./skills.json";
@@ -30,6 +31,7 @@ const messages = {
 	chat,
 	agents,
 	projects,
+	code,
 	settings,
 	mcpServers,
 	skills,

@@ -274,7 +274,11 @@
 			"dialogDescription": "Bu sohbeti çalıştıracak modeli seçin",
 			"search": "Model ara…",
 			"empty": "Model bulunamadı.",
-			"configure": "Modelleri yapılandır"
+			"configure": "Modelleri yapılandır",
+			"providers": "Sağlayıcılar",
+			"results": "Sonuçlar",
+			"modelCount": "{count} model",
+			"default": "Varsayılan"
 		},
 		"readOnly": "Bu sohbet salt okunur",
 		"waitForRun": "Geçerli çalıştırmanın bitmesini bekleyin",

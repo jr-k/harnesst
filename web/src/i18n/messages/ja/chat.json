@@ -274,7 +274,11 @@
 			"dialogDescription": "このチャットで使用するモデルを選択します",
 			"search": "モデルを検索…",
 			"empty": "モデルが見つかりません。",
-			"configure": "モデルを設定"
+			"configure": "モデルを設定",
+			"providers": "プロバイダー",
+			"results": "結果",
+			"modelCount": "{count}個のモデル",
+			"default": "デフォルト"
 		},
 		"readOnly": "この会話は読み取り専用です",
 		"waitForRun": "現在の実行が終わるまでお待ちください",

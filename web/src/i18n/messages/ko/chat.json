@@ -274,7 +274,11 @@
 			"dialogDescription": "이 채팅에 사용할 모델을 선택하세요",
 			"search": "모델 검색…",
 			"empty": "모델을 찾을 수 없어요.",
-			"configure": "모델 구성"
+			"configure": "모델 구성",
+			"providers": "제공업체",
+			"results": "결과",
+			"modelCount": "모델 {count}개",
+			"default": "기본값"
 		},
 		"readOnly": "이 대화는 읽기 전용이에요",
 		"waitForRun": "현재 실행이 끝날 때까지 기다리세요",

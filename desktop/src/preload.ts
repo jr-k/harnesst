@@ -34,6 +34,9 @@ if (location.protocol === "file:") {
 			save: (env: Record<string, string>) => ipcRenderer.invoke("settings:save", env),
 			restart: (returnTo: string) => ipcRenderer.invoke("settings:restart", returnTo),
 		},
+		folders: {
+			choose: () => ipcRenderer.invoke("folders:choose"),
+		},
 		browser: {
 			attach: (threadId: string, rect: unknown) => ipcRenderer.invoke("browser:attach", threadId, rect),
 			state: (threadId: string) => ipcRenderer.invoke("browser:state", threadId),

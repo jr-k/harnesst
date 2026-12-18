@@ -274,7 +274,11 @@
 			"dialogDescription": "Wähle das Modell für diesen Chat",
 			"search": "Modelle suchen…",
 			"empty": "Keine Modelle gefunden.",
-			"configure": "Modelle konfigurieren"
+			"configure": "Modelle konfigurieren",
+			"providers": "Anbieter",
+			"results": "Ergebnisse",
+			"modelCount": "{count, plural, one {# Modell} other {# Modelle}}",
+			"default": "Standard"
 		},
 		"readOnly": "Diese Unterhaltung ist schreibgeschützt",
 		"waitForRun": "Warte, bis die aktuelle Ausführung beendet ist",
