@@ -45,7 +45,10 @@ from app.integrations.slack.db_models import (
     SlackToolDiscoveryMode,
 )
 from app.integrations.slack.models import SlackEvent, SlackInteractionPayload
-from app.integrations.slack.repository import SlackThreadBindingRepository
+from app.integrations.slack.repository import (
+    AgentSlackBotRepository,
+    SlackThreadBindingRepository,
+)
 from app.integrations.slack.service import AgentSlackBotService, SlackIdentityService
 from app.integrations.slack.utils import get_slack_client, resolve_user
 from app.model_providers.service import ModelService
@@ -97,25 +100,94 @@ async def _client_for_bot(
     return await get_slack_client(workspace_id, slack_bot_id)
 
 
-def _format_slack_transcript(messages: list[dict]) -> str | None:
+async def _bot_user_id(slack_bot_id: UUID) -> str | None:
+    """The Slack user id this agent's bot posts as, or None when unknown."""
+    try:
+        async with AsyncSessionLocal() as db:
+            bot = await AgentSlackBotRepository(db).get_runtime(slack_bot_id)
+    except Exception:  # noqa: BLE001 — context enrichment must not block the request
+        logger.warning(
+            "Could not load the Slack bot user id of %s", slack_bot_id, exc_info=True
+        )
+        return None
+    user_id = getattr(bot, "bot_user_id", None)
+    return user_id if isinstance(user_id, str) and user_id else None
+
+
+def _is_bot_message(message: dict) -> bool:
+    return bool(message.get("bot_id")) or message.get("subtype") == "bot_message"
+
+
+def _slack_message_author(message: dict) -> str | None:
+    """Label for a message author: ``user U123`` or ``bot <name>``."""
+    user = message.get("user")
+    if not _is_bot_message(message):
+        return f"user {user}" if isinstance(user, str) and user else None
+    profile = message.get("bot_profile")
+    profile_name = profile.get("name") if isinstance(profile, dict) else None
+    for candidate in (profile_name, message.get("username"), message.get("bot_id")):
+        if isinstance(candidate, str) and candidate.strip():
+            return f"bot {candidate.strip()}"
+    return f"bot {user}" if isinstance(user, str) and user else "bot"
+
+
+def _slack_message_text(message: dict) -> str | None:
+    """Readable text of a message, falling back to its legacy attachments.
+
+    Integrations (alerting tools, webhooks) often leave ``text`` empty and
+    carry their content in attachments.
+    """
+    text = message.get("text")
+    if isinstance(text, str) and text.strip():
+        return text.strip()
+    parts: list[str] = []
+    attachments = message.get("attachments")
+    for attachment in attachments if isinstance(attachments, list) else []:
+        if not isinstance(attachment, dict):
+            continue
+        values = [
+            value.strip()
+            for key in ("pretext", "title", "text")
+            if isinstance(value := attachment.get(key), str) and value.strip()
+        ]
+        if not values:
+            fallback = attachment.get("fallback")
+            if isinstance(fallback, str) and fallback.strip():
+                values = [fallback.strip()]
+        parts.extend(values)
+    return "\n".join(parts) if parts else None
+
+
+def _format_slack_transcript(
+    messages: list[dict],
+    *,
+    excluded_user_id: str | None = None,
+    skip_bots: bool = False,
+) -> str | None:
+    """Format Slack messages as a quoted transcript for the agent.
+
+    Messages from bots and integrations (alerts, n8n, webhooks, a trigger
+    posting through this agent's bot) are kept: a thread is often started by
+    one, and it is then the subject of the request. ``excluded_user_id``
+    drops this agent's own replies, already in the conversation history;
+    ``skip_bots`` drops every bot when that identity is unknown.
+    """
     entries: list[str] = []
     seen: set[str] = set()
     for message in messages:
         ts = message.get("ts")
-        text = message.get("text")
-        user = message.get("user")
-        if (
-            not isinstance(ts, str)
-            or ts in seen
-            or not isinstance(text, str)
-            or not text.strip()
-            or not isinstance(user, str)
-            or message.get("bot_id")
-            or message.get("subtype") == "bot_message"
-        ):
+        if not isinstance(ts, str) or ts in seen:
+            continue
+        if skip_bots and _is_bot_message(message):
+            continue
+        if excluded_user_id is not None and message.get("user") == excluded_user_id:
+            continue
+        author = _slack_message_author(message)
+        text = _slack_message_text(message)
+        if author is None or text is None:
             continue
         seen.add(ts)
-        entries.append(f"[Side-channel user {user}]\n{text.strip()}")
+        entries.append(f"[Side-channel {author}]\n{text}")
 
     if not entries:
         return None
@@ -156,8 +228,10 @@ async def _load_slack_thread_context(
     thread_ts: str,
     current_ts: str,
     oldest_ts: str | None = None,
+    excluded_user_id: str | None = None,
+    skip_bots: bool = False,
 ) -> _SlackThreadContext:
-    """Return unseen human Slack messages before the current request."""
+    """Return unseen Slack messages before the current request."""
     messages: list[dict] = []
     cursor: str | None = None
     try:
@@ -213,7 +287,14 @@ async def _load_slack_thread_context(
     prior_messages = [
         message for message in messages if message.get("ts") != current_ts
     ]
-    return _SlackThreadContext(_format_slack_transcript(prior_messages), True)
+    return _SlackThreadContext(
+        _format_slack_transcript(
+            prior_messages,
+            excluded_user_id=excluded_user_id,
+            skip_bots=skip_bots,
+        ),
+        True,
+    )
 
 
 async def _load_slack_preceding_context(
@@ -222,7 +303,7 @@ async def _load_slack_preceding_context(
     channel_id: str,
     before_ts: str,
 ) -> str | None:
-    """Return up to 50 human channel messages preceding a Slack thread.
+    """Return up to 50 channel messages preceding a Slack thread.
 
     Slack returns channel history newest-first; reverse it so the model receives
     a chronological transcript. This is best-effort enrichment and must never
@@ -1135,18 +1216,27 @@ async def handle_agent_message(
         await db.commit()
 
     potential_context = None
+    own_bot_user_id = None
     if oldest_context_ts is None:
         potential_context = await _load_slack_preceding_context(
             client,
             channel_id=event.channel,
             before_ts=external_thread_ts,
         )
+    else:
+        # Follow-up turn: this agent's replies since the last turn are already
+        # in the conversation history. On a first turn nothing is excluded, so
+        # a root message posted by this bot from another conversation (e.g. a
+        # scheduled trigger) still reaches the agent.
+        own_bot_user_id = await _bot_user_id(slack_bot_id)
     thread_context = await _load_slack_thread_context(
         client,
         channel_id=event.channel,
         thread_ts=external_thread_ts,
         current_ts=event.ts,
         oldest_ts=oldest_context_ts,
+        excluded_user_id=own_bot_user_id,
+        skip_bots=oldest_context_ts is not None and own_bot_user_id is None,
     )
     # Only a reply has earlier thread messages the agent would miss.
     thread_unreadable = not thread_context.loaded and event.thread_ts is not None
