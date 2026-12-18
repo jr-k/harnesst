@@ -16,6 +16,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.outputs import LLMResult
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlmodel import col
 
 from app.database import AsyncSessionLocal
 from app.model_providers.whitelist import SupportedModel, get_whitelist
@@ -78,7 +79,9 @@ async def _channel(db: AsyncSession, thread: ThreadDB) -> UsageChannel:
         return UsageChannel(source.value)
     if thread.trigger_id is None:
         return UsageChannel.trigger
-    stmt = select(TriggerDB.trigger_type).where(TriggerDB.id == thread.trigger_id)
+    stmt = select(col(TriggerDB.trigger_type)).where(
+        col(TriggerDB.id) == thread.trigger_id
+    )
     trigger_type = await db.scalar(stmt)
     if trigger_type is None:
         return UsageChannel.trigger
@@ -131,10 +134,10 @@ class UsageRecorder(AsyncCallbackHandler):
 
     async def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
         messages = [
-            generation.message
+            message
             for generations in response.generations
             for generation in generations
-            if isinstance(getattr(generation, "message", None), AIMessage)
+            if isinstance(message := getattr(generation, "message", None), AIMessage)
         ]
         if not messages:
             return

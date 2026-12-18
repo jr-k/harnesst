@@ -76,6 +76,8 @@ async def _thread_messages(
     )
     async for type_tag, blob, ts in writes:
         occurred_at = _parse_ts(ts) or thread.created_at
+        if occurred_at is None:
+            continue
         for message in await asyncio.to_thread(decode_message_write, type_tag, blob):
             # A message recurs in later writes (compaction rewrites the
             # list): date it by its first write, and keep a copy that still
@@ -179,6 +181,8 @@ class UsageBackfill:
                 yield thread
                 await asyncio.sleep(THREAD_PAUSE_SECONDS)
             last = threads[-1]
+            if last.created_at is None:
+                return
             cursor = (last.created_at, last.id)
 
     async def _tool_owners(self, db: AsyncSession, workspace_id: UUID) -> ToolOwners:
