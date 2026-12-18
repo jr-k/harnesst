@@ -277,39 +277,7 @@ export function MyOAuthAccounts({
 									)}
 								</span>
 							</span>
-							{!account.connected && (
-								<button
-									type="button"
-									disabled={pendingKey !== null}
-									onClick={() => {
-										if (account.id) connectAdditional(account);
-										else onConnectFirst();
-									}}
-									className={PRIMARY_BUTTON}
-								>
-									{pending && <LoaderIcon className="size-3.5 animate-spin" />}
-									{pending ? t("waiting") : t("connect")}
-								</button>
-							)}
-							{account.id === null ? (
-								<>
-									{account.connected && (
-										<button
-											type="button"
-											disabled={busy}
-											onClick={() => {
-												void disconnect(account);
-											}}
-											className={DESTRUCTIVE_BUTTON}
-										>
-											{busy ? t("disconnecting") : t("disconnect")}
-										</button>
-									)}
-									{multiple && (
-										<span aria-hidden className="size-7 shrink-0" />
-									)}
-								</>
-							) : (
+							{account.id !== null && (
 								<DropdownMenu
 									items={[
 										{
@@ -327,6 +295,32 @@ export function MyOAuthAccounts({
 										},
 									]}
 								/>
+							)}
+							{!account.connected && (
+								<button
+									type="button"
+									disabled={pendingKey !== null}
+									onClick={() => {
+										if (account.id) connectAdditional(account);
+										else onConnectFirst();
+									}}
+									className={PRIMARY_BUTTON}
+								>
+									{pending && <LoaderIcon className="size-3.5 animate-spin" />}
+									{pending ? t("waiting") : t("connect")}
+								</button>
+							)}
+							{account.id === null && account.connected && (
+								<button
+									type="button"
+									disabled={busy}
+									onClick={() => {
+										void disconnect(account);
+									}}
+									className={DESTRUCTIVE_BUTTON}
+								>
+									{busy ? t("disconnecting") : t("disconnect")}
+								</button>
 							)}
 						</div>
 					</div>
