@@ -154,5 +154,9 @@
 			"workspace": "Visible par tous les membres de l’espace de travail",
 			"teams": "Visible par les équipes sélectionnées"
 		}
+	},
+	"adminLocked": {
+		"title": "Géré par votre admin",
+		"description": "Demandez à un admin de l’espace de travail de vous ouvrir l’accès {feature}."
 	}
 }

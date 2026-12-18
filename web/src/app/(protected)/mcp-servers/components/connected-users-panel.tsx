@@ -17,8 +17,12 @@ import {
 	usesUserCredentials,
 } from "@/types/mcp-servers";
 import { DisconnectSummaryDialog } from "./disconnect-summary-dialog";
-import { OAuthAccountsCard } from "./oauth-accounts-card";
+import { useUserStore } from "@/stores/user-store";
+import { MyOAuthAccounts } from "./my-oauth-accounts";
 import { PersonalCredentialsDialog } from "./personal-credentials-dialog";
+
+const LIST_CARD =
+	"min-h-0 overflow-y-auto rounded-[10px] border border-border bg-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 function StatusBadge({ status }: { status: MCPServerConnection["status"] }) {
 	const t = useTranslations("mcpServers.connectedUsers");
@@ -92,7 +96,8 @@ interface ConnectedUsersPanelProps {
 /**
  * CONNECTED USERS panel (detail page, personal servers): every user holding a
  * stored OAuth token or their own API key / header values, with status and a
- * per-user Revoke. Admin-only — the backend endpoints are admin-gated.
+ * per-user Revoke. Admin-only — the backend endpoints are admin-gated. On an
+ * OAuth server the caller comes first, their accounts nested under them.
  */
 export function ConnectedUsersPanel({
 	serverId,
@@ -106,7 +111,9 @@ export function ConnectedUsersPanel({
 	connectionRevision,
 }: ConnectedUsersPanelProps) {
 	const t = useTranslations("mcpServers.connectedUsers");
+	const tAccounts = useTranslations("mcpServers.accounts");
 	const tc = useTranslations("common");
+	const currentUser = useUserStore((state) => state.user);
 	const personal = isPersonalAuth({ authType, credentialScope });
 	const userEntered = usesUserCredentials({ authType, credentialScope });
 	const [credentialsOpen, setCredentialsOpen] = useState(false);
@@ -262,23 +269,131 @@ export function ConnectedUsersPanel({
 		}
 	};
 
+	const listHeader = (
+		<div className="mb-3 flex flex-none items-baseline gap-2.5">
+			<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
+				{isAdmin ? t("heading") : tAccounts("title")}
+			</span>
+			{isAdmin && (
+				<span className="text-[10.5px] text-meta dark:text-panel-dim">
+					{isLoading ? (
+						"…"
+					) : error && connections.length === 0 ? (
+						t("notAvailable")
+					) : (
+						<span className="font-mono">{connections.length}</span>
+					)}
+				</span>
+			)}
+			<span className="flex-1" />
+			{isAdmin && connections.length > 0 && (
+				<button
+					type="button"
+					title={t("resetAllHint")}
+					onClick={() => {
+						void handleResetAll();
+					}}
+					className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-[#B04A3A] transition-colors hover:text-destructive"
+				>
+					{t("resetAll")}
+				</button>
+			)}
+		</div>
+	);
+
+	const listError = isAdmin && error && (
+		<div className="mb-3 flex-none rounded-[10px] bg-destructive/10 px-4 py-2.5 text-[12.5px] font-medium text-destructive">
+			{error}
+		</div>
+	);
+
+	const retryButton = (
+		<button
+			type="button"
+			onClick={() => {
+				setIsLoading(true);
+				void fetchConnections();
+			}}
+			className="cursor-pointer text-[13px] font-semibold text-brand hover:underline dark:text-panel-terminal"
+		>
+			{t("retry")}
+		</button>
+	);
+
+	const connectionRow = (connection: MCPServerConnection) => (
+		<div
+			key={connection.userId}
+			className="flex items-center gap-3 border-t border-hairline px-4 py-[11px] transition-colors first:border-t-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5"
+		>
+			<UserAvatar
+				name={connection.name}
+				pictureUrl={connection.pictureUrl}
+				userId={connection.userId}
+				imageRevision={connection.imageRevision}
+				className="shrink-0"
+			/>
+			<span className="min-w-0 flex-1">
+				<span className="block truncate text-[13.5px] font-semibold text-foreground">
+					{connection.name || t("unknownUser")}
+				</span>
+				<span className="mt-px block truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">
+					{connection.email || connection.userId}
+				</span>
+			</span>
+			<StatusBadge status={connection.status} />
+			<button
+				type="button"
+				disabled={!connection.canRevoke || revokingId === connection.userId}
+				title={connection.canRevoke ? undefined : t("revokeOwnerOnly")}
+				onClick={() => {
+					void handleRevoke(connection);
+				}}
+				className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[5px] text-[12px] font-medium text-[#B04A3A] transition-colors hover:border-[#F0D5D0] hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
+			>
+				{revokingId === connection.userId ? t("revoking") : t("revoke")}
+			</button>
+		</div>
+	);
+
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
 			{authType === "oauth2" ? (
-				<OAuthAccountsCard
-					serverId={serverId}
-					serverName={serverName}
-					connectionRevision={connectionRevision}
-					onConnectFirst={onReconnect}
-					onSummary={(summary) => {
-						setDisconnectSummary(summary);
-						setSummaryOpen(true);
-					}}
-					onChanged={() => {
-						if (isAdmin) void fetchConnections();
-					}}
-				/>
+				<>
+					{listHeader}
+					{listError}
+					<div className={LIST_CARD}>
+						<MyOAuthAccounts
+							serverId={serverId}
+							serverName={serverName}
+							user={currentUser}
+							connectionRevision={connectionRevision}
+							onConnectFirst={onReconnect}
+							onSummary={(summary) => {
+								setDisconnectSummary(summary);
+								setSummaryOpen(true);
+							}}
+							onChanged={() => {
+								if (isAdmin) void fetchConnections();
+							}}
+						/>
+						{isAdmin &&
+							(isLoading ? (
+								<p className="border-t border-hairline px-4 py-3 text-[12px] text-meta dark:border-white/5 dark:text-panel-dim">
+									{t("loading")}
+								</p>
+							) : error && connections.length === 0 ? (
+								<div className="border-t border-hairline px-4 py-3 dark:border-white/5">
+									{retryButton}
+								</div>
+							) : (
+								connections
+									.filter((connection) => connection.userId !== currentUser?.id)
+									.map(connectionRow)
+							))}
+					</div>
+				</>
 			) : (
+			<>
 			<div className="rounded-[10px] border border-border bg-card p-4">
 				<div className="flex items-center gap-3">
 					<div className="min-w-0 flex-1">
@@ -350,113 +465,28 @@ export function ConnectedUsersPanel({
 					</p>
 				)}
 			</div>
-			)}
-
 			{isAdmin && (
 				<div className="mt-5 flex min-h-0 flex-1 flex-col">
-					<div className="mb-3 flex flex-none items-baseline gap-2.5">
-						<span className="text-[10.5px] font-semibold text-subtle dark:text-panel-dim">
-							{t("heading")}
-						</span>
-						<span className="text-[10.5px] text-meta dark:text-panel-dim">
-							{isLoading ? (
-								"…"
-							) : error && connections.length === 0 ? (
-								t("notAvailable")
-							) : (
-								<span className="font-mono">{connections.length}</span>
-							)}
-						</span>
-						<span className="flex-1" />
-						{connections.length > 0 && (
-							<button
-								type="button"
-								title={t("resetAllHint")}
-								onClick={() => {
-									void handleResetAll();
-								}}
-								className="shrink-0 cursor-pointer whitespace-nowrap text-[12px] font-semibold text-[#B04A3A] transition-colors hover:text-destructive"
-							>
-								{t("resetAll")}
-							</button>
-						)}
-					</div>
-
-					{error && (
-						<div className="mb-3 flex-none rounded-[10px] bg-destructive/10 px-4 py-2.5 text-[12.5px] font-medium text-destructive">
-							{error}
-						</div>
-					)}
-
-					<div className="min-h-0 overflow-y-auto rounded-[10px] border border-border bg-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+					{listHeader}
+					{listError}
+					<div className={LIST_CARD}>
 						{isLoading ? (
 							<div className="px-4 py-8 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
 								{t("loading")}
 							</div>
 						) : error && connections.length === 0 ? (
-							<div className="px-4 py-8 text-center">
-								<button
-									type="button"
-									onClick={() => {
-										setIsLoading(true);
-										void fetchConnections();
-									}}
-									className="cursor-pointer text-[13px] font-semibold text-brand hover:underline dark:text-panel-terminal"
-								>
-									{t("retry")}
-								</button>
-							</div>
+							<div className="px-4 py-8 text-center">{retryButton}</div>
 						) : connections.length === 0 ? (
 							<div className="px-4 py-8 text-center text-[13px] font-medium text-meta dark:text-panel-dim">
 								{t("empty")}
 							</div>
 						) : (
-							connections.map((connection) => (
-								<div
-									key={connection.userId}
-									className="flex items-center gap-3 border-b border-hairline px-4 py-[11px] transition-colors last:border-b-0 hover:bg-sidebar dark:border-white/5 dark:hover:bg-white/5"
-								>
-									<UserAvatar
-										name={connection.name}
-										pictureUrl={connection.pictureUrl}
-										userId={connection.userId}
-										imageRevision={connection.imageRevision}
-										className="shrink-0"
-									/>
-									<span className="min-w-0 flex-1">
-										<span className="block truncate text-[13.5px] font-semibold text-foreground">
-											{connection.name || t("unknownUser")}
-										</span>
-										<span className="mt-px block truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">
-											{connection.email || connection.userId}
-										</span>
-									</span>
-									<StatusBadge status={connection.status} />
-									<button
-										type="button"
-										disabled={
-											!connection.canRevoke ||
-											revokingId === connection.userId
-										}
-										title={
-											connection.canRevoke
-												? undefined
-												: t("revokeOwnerOnly")
-										}
-										onClick={() => {
-											void handleRevoke(connection);
-										}}
-										className="shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[5px] text-[12px] font-medium text-[#B04A3A] transition-colors hover:border-[#F0D5D0] hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950"
-									>
-										{revokingId === connection.userId
-											? t("revoking")
-											: t("revoke")}
-									</button>
-								</div>
-							))
+							connections.map(connectionRow)
 						)}
 					</div>
 				</div>
+			)}
+			</>
 			)}
 
 			<DisconnectSummaryDialog

@@ -18,6 +18,8 @@ import {
 import * as mcpServersApi from "@/lib/api/resources/mcp-servers";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getTranslator } from "@/i18n/translator";
+import { UserAvatar } from "@/components/ui/user-avatar";
+import type { CurrentUser } from "@/types/auth";
 import type {
 	MCPConnectionDisconnectSummary,
 	MCPServerAccount,
@@ -35,9 +37,10 @@ const PRIMARY_BUTTON =
 const DESTRUCTIVE_BUTTON =
 	"shrink-0 cursor-pointer whitespace-nowrap rounded-[7px] border border-border px-3 py-[6px] text-[12px] font-semibold text-[#B04A3A] transition-colors hover:bg-[#FBEFED] disabled:cursor-default disabled:opacity-50 dark:hover:bg-rose-950";
 
-interface OAuthAccountsCardProps {
+interface MyOAuthAccountsProps {
 	serverId: string;
 	serverName: string;
+	user: CurrentUser | null;
 	/** Changes whenever the first account may have been (re)connected. */
 	connectionRevision: string;
 	/** Runs the saved-server test, which authorizes the first account. */
@@ -52,18 +55,19 @@ type LabelDialogState =
 	| null;
 
 /**
- * "Your accounts" on an OAuth server: the caller's first account, plus any
- * other account they connected on the same server. Each one reaches the agent
- * as its own set of tools.
+ * The caller's row in an OAuth server's connections list, with their first
+ * account and any other account they connected on the same server nested
+ * under it. Each account reaches the agent as its own set of tools.
  */
-export function OAuthAccountsCard({
+export function MyOAuthAccounts({
 	serverId,
 	serverName,
+	user,
 	connectionRevision,
 	onConnectFirst,
 	onSummary,
 	onChanged,
-}: OAuthAccountsCardProps) {
+}: MyOAuthAccountsProps) {
 	const t = useTranslations("mcpServers.accounts");
 	const tc = useTranslations("common");
 	const confirmDialog = useConfirmDialog();
@@ -193,18 +197,35 @@ export function OAuthAccountsCard({
 	};
 
 	return (
-		<div className="rounded-[10px] border border-border bg-card">
-			<div className="flex items-center gap-3 p-4">
-				<div className="min-w-0 flex-1">
-					<p className="text-[13.5px] font-semibold text-foreground">
-						{t("title")}
-					</p>
-					<p className="mt-0.5 text-[12px] leading-[1.5] text-meta dark:text-panel-dim">
-						{t("description")}
-					</p>
-				</div>
+		<div>
+			<div className="flex items-center gap-3 px-4 py-[11px]">
+				<UserAvatar
+					name={user?.name}
+					pictureUrl={user?.pictureUrl}
+					userId={user?.id}
+					imageRevision={user?.imageRevision}
+					className="shrink-0"
+				/>
+				<span className="min-w-0 flex-1">
+					<span className="flex min-w-0 items-baseline gap-1.5">
+						<span className="truncate text-[13.5px] font-semibold text-foreground">
+							{user?.name || user?.email || t("you")}
+						</span>
+						{(user?.name || user?.email) && (
+							<span className="shrink-0 text-[12px] text-meta dark:text-panel-dim">
+								{t("youSuffix")}
+							</span>
+						)}
+					</span>
+					{user?.email && (
+						<span className="mt-px block truncate font-mono text-[10.5px] text-meta dark:text-panel-dim">
+							{user.email}
+						</span>
+					)}
+				</span>
 				<button
 					type="button"
+					title={t("description")}
 					disabled={accounts === null || pendingKey !== null}
 					onClick={() => {
 						setLabelDialog({ mode: "add" });
@@ -221,9 +242,11 @@ export function OAuthAccountsCard({
 			</div>
 
 			{accounts === null && !error && (
-				<p className="border-t border-hairline px-4 py-3 text-[12px] text-meta dark:border-white/5 dark:text-panel-dim">
-					{t("loading")}
-				</p>
+				<div className="pl-[60px]">
+					<p className="border-t border-hairline py-2.5 pr-4 text-[12px] text-meta dark:border-white/5 dark:text-panel-dim">
+						{t("loading")}
+					</p>
+				</div>
 			)}
 
 			{accounts?.map((account) => {
@@ -231,88 +254,87 @@ export function OAuthAccountsCard({
 				const pending = pendingKey === key;
 				const busy = busyKey === key;
 				return (
-					<div
-						key={key}
-						className="flex items-center gap-3 border-t border-hairline px-4 py-[11px] dark:border-white/5"
-					>
-						<span className="min-w-0 flex-1">
-							<span className="block truncate text-[13px] font-semibold text-foreground">
-								{accountName(account)}
+					<div key={key} className="pl-[60px]">
+						<div className="flex items-center gap-3 border-t border-hairline py-[9px] pr-4 dark:border-white/5">
+							<span className="min-w-0 flex-1">
+								<span className="block truncate text-[13px] font-semibold text-foreground">
+									{accountName(account)}
+								</span>
+								<span className="mt-px block truncate text-[12px] text-meta dark:text-panel-dim">
+									{account.connected
+										? (account.identity ?? t("statusConnected"))
+										: t("statusDisconnected")}
+									{multiple && (
+										<>
+											{" / "}
+											<span
+												title={t("toolPrefixHint")}
+												className="font-mono text-[11px]"
+											>
+												{account.toolPrefix}
+											</span>
+										</>
+									)}
+								</span>
 							</span>
-							<span className="mt-px block truncate text-[12px] text-meta dark:text-panel-dim">
-								{account.connected
-									? (account.identity ?? t("statusConnected"))
-									: t("statusDisconnected")}
-								{multiple && (
-									<>
-										{" / "}
-										<span
-											title={t("toolPrefixHint")}
-											className="font-mono text-[11px]"
+							{!account.connected && (
+								<button
+									type="button"
+									disabled={pendingKey !== null}
+									onClick={() => {
+										if (account.id) connectAdditional(account);
+										else onConnectFirst();
+									}}
+									className={PRIMARY_BUTTON}
+								>
+									{pending && <LoaderIcon className="size-3.5 animate-spin" />}
+									{pending ? t("waiting") : t("connect")}
+								</button>
+							)}
+							{account.id === null ? (
+								<>
+									{account.connected && (
+										<button
+											type="button"
+											disabled={busy}
+											onClick={() => {
+												void disconnect(account);
+											}}
+											className={DESTRUCTIVE_BUTTON}
 										>
-											{account.toolPrefix}
-										</span>
-									</>
-								)}
-							</span>
-						</span>
-						{!account.connected && (
-							<button
-								type="button"
-								disabled={pendingKey !== null}
-								onClick={() => {
-									if (account.id) connectAdditional(account);
-									else onConnectFirst();
-								}}
-								className={PRIMARY_BUTTON}
-							>
-								{pending && <LoaderIcon className="size-3.5 animate-spin" />}
-								{pending ? t("waiting") : t("connect")}
-							</button>
-						)}
-						{account.id === null ? (
-							<>
-								{account.connected && (
-									<button
-										type="button"
-										disabled={busy}
-										onClick={() => {
-											void disconnect(account);
-										}}
-										className={DESTRUCTIVE_BUTTON}
-									>
-										{busy ? t("disconnecting") : t("disconnect")}
-									</button>
-								)}
-								{multiple && (
-									<span aria-hidden className="size-7 shrink-0" />
-								)}
-							</>
-						) : (
-							<DropdownMenu
-								items={[
-									{
-										label: t("rename"),
-										onClick: () => {
-											setLabelDialog({ mode: "rename", account });
+											{busy ? t("disconnecting") : t("disconnect")}
+										</button>
+									)}
+									{multiple && (
+										<span aria-hidden className="size-7 shrink-0" />
+									)}
+								</>
+							) : (
+								<DropdownMenu
+									items={[
+										{
+											label: t("rename"),
+											onClick: () => {
+												setLabelDialog({ mode: "rename", account });
+											},
 										},
-									},
-									{
-										label: tc("remove"),
-										destructive: true,
-										onClick: () => {
-											void disconnect(account);
+										{
+											label: tc("remove"),
+											destructive: true,
+											onClick: () => {
+												void disconnect(account);
+											},
 										},
-									},
-								]}
-							/>
-						)}
+									]}
+								/>
+							)}
+						</div>
 					</div>
 				);
 			})}
 
 			{error && (
-				<p className="mx-4 mb-4 rounded-[8px] bg-destructive/10 px-3 py-2 text-[12px] text-destructive">
+				<p className="mb-3 ml-[60px] mr-4 rounded-[8px] bg-destructive/10 px-3 py-2 text-[12px] text-destructive">
 					{error}
 				</p>
 			)}

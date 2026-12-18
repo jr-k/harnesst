@@ -218,11 +218,20 @@ class ModelSubscriptionService(
         self.workspace_id = workspace_id
 
     async def _require_enabled(self) -> None:
-        """New sign-ins follow the active workspace's policy; existing
-        subscriptions stay connected and are only ignored where it is off."""
+        """New sign-ins follow the user's access as an admin set it, else the
+        active workspace's policy; existing subscriptions stay connected and
+        are only ignored where it is off."""
+        workspaces = WorkspaceService(self.db)
+        override = await workspaces.get_user_model_access(self.user_id)
+        if override is not None:
+            if not override.subscriptions:
+                raise DomainValidationError(
+                    "Subscriptions are not allowed for your account"
+                )
+            return
         if self.workspace_id is None:
             return
-        _, enabled = await WorkspaceService(self.db).get_model_access(self.workspace_id)
+        _, enabled = await workspaces.get_model_access(self.workspace_id)
         if not enabled:
             raise DomainValidationError(
                 "Subscriptions are turned off for this workspace"

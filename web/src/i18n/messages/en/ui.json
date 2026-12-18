@@ -154,5 +154,9 @@
 			"workspace": "Visible to every workspace member",
 			"teams": "Visible to selected teams"
 		}
+	},
+	"adminLocked": {
+		"title": "Managed by your admin",
+		"description": "Ask a workspace admin to give you access to {feature}."
 	}
 }

@@ -51,6 +51,7 @@ from app.users.schemas import (
     PasswordChange,
     PreferencesOnboardingPatch,
     ProfilePatch,
+    SideChannelCredentialPreference,
     ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
@@ -198,6 +199,15 @@ class UserService(BaseService[UserDB, UserRepository]):
         self, user: UserDB, data: ModelCredentialFallbackPreference
     ) -> UserDB:
         user.model_credential_fallback = data.enabled
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def update_side_channel_credential_source(
+        self, user: UserDB, data: SideChannelCredentialPreference
+    ) -> UserDB:
+        user.side_channel_credential_source = data.source
         self.db.add(user)
         await self.db.flush()
         await self.db.refresh(user)

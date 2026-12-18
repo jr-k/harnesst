@@ -14,6 +14,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Column, Field, SQLModel, Text
 
+from app.model_providers.models import ModelCredentialSource
 from app.models import BaseDBModel
 from app.visibility import ResourceVisibility
 
@@ -56,6 +57,26 @@ class TriggerBase(SQLModel):
             "One of the model's reasoning_effort_levels from list_models. Null "
             "uses the model's default effort. Requires model_id: with a null "
             "model_id the agent's or workspace default effort applies."
+        ),
+    )
+    # Copied onto each firing's thread, with the same clamp at run time: a
+    # chosen credential that no longer serves the model yields the other one.
+    credential_source: ModelCredentialSource | None = Field(
+        default=None,
+        sa_column=Column(
+            SAEnum(
+                ModelCredentialSource,
+                native_enum=False,
+                create_constraint=False,
+                length=16,
+            ),
+            nullable=True,
+        ),
+        description=(
+            "Which credential pays for each firing when both serve the model: "
+            "'account' (the owner's personal subscription) or 'api_key' (the "
+            "workspace API key). Null uses the subscription when the owner has "
+            "one, like a new conversation."
         ),
     )
     cron_expression: str | None = Field(default=None, max_length=255, nullable=True)

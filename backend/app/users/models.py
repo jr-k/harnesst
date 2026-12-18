@@ -6,6 +6,7 @@ from pydantic import PrivateAttr
 from sqlalchemy import JSON, Column, LargeBinary, String
 from sqlmodel import Field, Relationship, SQLModel, UniqueConstraint
 
+from app.model_providers.models import ModelCredentialSource
 from app.models import BaseDBModel
 from app.workspaces.models import WorkspaceRole
 
@@ -21,6 +22,23 @@ class NewConversationAgent(str, Enum):
 
     default = "default"
     last_used = "last_used"
+
+
+class UserModelAccess(str, Enum):
+    """Which credentials may pay for a user's models. Set by an admin, it wins
+    over the workspace's choice; None on the user follows the workspace."""
+
+    account = "account"
+    api_key = "api_key"
+    both = "both"
+
+    @property
+    def api_keys(self) -> bool:
+        return self is not UserModelAccess.account
+
+    @property
+    def subscriptions(self) -> bool:
+        return self is not UserModelAccess.api_key
 
 
 class Language(str, Enum):
@@ -79,6 +97,14 @@ class UserDB(UserBase, BaseDBModel, table=True):
     # A run whose subscription hits its plan limit continues on the workspace
     # API key, and one whose API key is out of credit on the subscription.
     model_credential_fallback: bool = Field(default=False, nullable=False)
+    # Stamped on the conversations Slack, Telegram and WhatsApp start for this
+    # user, which have no billing switch. None = the subscription, as on web.
+    side_channel_credential_source: ModelCredentialSource | None = Field(
+        default=None, sa_column=Column(String(16), nullable=True)
+    )
+    model_access: UserModelAccess | None = Field(
+        default=None, sa_column=Column(String(16), nullable=True)
+    )
     new_conversation_agent: NewConversationAgent = Field(
         default=NewConversationAgent.default,
         sa_column=Column(

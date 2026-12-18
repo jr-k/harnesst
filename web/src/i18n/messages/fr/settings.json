@@ -408,7 +408,8 @@
 			"claudeStart": "Impossible de lancer la connexion à Claude.",
 			"claudeFinish": "Impossible de terminer la connexion à Claude.",
 			"disconnect": "Impossible de déconnecter votre abonnement."
-		}
+		},
+		"lockedFeature": "aux abonnements"
 	},
 	"overview": {
 		"noneYet": "Aucun pour l’instant",
@@ -508,7 +509,16 @@
 				"title": "Basculer automatiquement quand une limite est atteinte",
 				"description": "Quand votre forfait atteint sa limite d’utilisation, la conversation continue avec la clé API de l’espace de travail. Quand la clé API n’a plus de crédit, elle continue avec votre forfait.",
 				"error": "Impossible d’enregistrer ce réglage."
-			}
+			},
+			"sideChannels": {
+				"title": "Facturation pour Slack, Telegram et WhatsApp",
+				"description": "Les conversations lancées depuis une messagerie n’ont pas de sélecteur de facturation. Choisissez ce qui les paie quand votre forfait et la clé API de l’espace de travail servent tous deux le modèle.",
+				"account": "Votre abonnement",
+				"apiKey": "Clé API de l’espace de travail",
+				"error": "Impossible d’enregistrer ce réglage."
+			},
+			"lockedByAdmin": "Un admin a limité votre compte aux clés API de l’espace de travail. Un forfait connecté reste associé à votre compte mais n’est pas utilisé.",
+			"apiKeysLockedByAdmin": "Utilisez les modèles avec votre propre forfait ChatGPT ou Claude. Un admin a limité votre compte aux abonnements : la clé API de l’espace de travail n’est pas utilisée pour vous."
 		},
 		"mcp": {
 			"title": "Outils",

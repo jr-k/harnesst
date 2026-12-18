@@ -2,6 +2,7 @@ import { create } from "zustand";
 import * as authApi from "@/lib/api/resources/auth";
 import * as usersApi from "@/lib/api/resources/users";
 import type { CurrentUser, NewConversationAgent } from "@/types/auth";
+import type { ModelCredentialSource } from "@/types/models";
 
 interface UserStore {
 	user: CurrentUser | null;
@@ -15,6 +16,9 @@ interface UserStore {
 	setNewConversationAgent: (agent: NewConversationAgent) => Promise<void>;
 	setAutoApproveComputerTools: (autoApprove: boolean) => Promise<void>;
 	setModelCredentialFallback: (enabled: boolean) => Promise<void>;
+	setSideChannelCredentialSource: (
+		source: ModelCredentialSource | null,
+	) => Promise<void>;
 	logout: () => Promise<void>;
 	clearUser: () => void;
 }
@@ -148,6 +152,25 @@ export const useUserStore = create<UserStore>((set, get) => {
 			apply(enabled);
 			try {
 				apply(await usersApi.updateModelCredentialFallback(enabled));
+			} catch (error) {
+				apply(previous);
+				throw error;
+			}
+		},
+
+		setSideChannelCredentialSource: async (source) => {
+			const user = get().user;
+			if (user === null || user.sideChannelCredentialSource === source) return;
+			const previous = user.sideChannelCredentialSource;
+			const apply = (value: ModelCredentialSource | null) => {
+				const current = get().user;
+				if (current?.id === user.id) {
+					set({ user: { ...current, sideChannelCredentialSource: value } });
+				}
+			};
+			apply(source);
+			try {
+				apply(await usersApi.updateSideChannelCredentialSource(source));
 			} catch (error) {
 				apply(previous);
 				throw error;

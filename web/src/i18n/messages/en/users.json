@@ -76,7 +76,8 @@
 		"role": "Role",
 		"createWorkspaces": "Create workspaces",
 		"deleteConversations": "Delete conversations",
-		"team": "Team"
+		"team": "Team",
+		"modelAccess": "Model access"
 	},
 	"viewWorkspaces": "View workspaces for {name}",
 	"page": {
@@ -161,5 +162,12 @@
 			"workspace": "Workspace",
 			"workspaceHint": "Every member"
 		}
+	},
+	"modelAccess": {
+		"workspace": "Workspace default",
+		"both": "Account and API key",
+		"account": "Account only",
+		"apiKey": "API key only",
+		"ariaLabel": "Model access for {name}"
 	}
 }

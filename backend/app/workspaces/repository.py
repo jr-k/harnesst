@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import col, select
 
 from app.repository import BaseRepository
+from app.users.models import UserDB, UserModelAccess
 from app.workspaces.models import WorkspaceDB, WorkspaceImageDB, WorkspaceMembershipDB
 
 
@@ -52,6 +53,12 @@ class WorkspaceRepository(BaseRepository[WorkspaceDB]):
         )
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none() is not None
+
+    async def get_user_model_access(self, user_id: UUID) -> UserModelAccess | None:
+        stmt = select(UserDB.model_access).where(UserDB.id == user_id)
+        result = await self.db.execute(stmt)
+        value = result.scalar_one_or_none()
+        return UserModelAccess(value) if value is not None else None
 
     async def get_membership(
         self, workspace_id: UUID, user_id: UUID

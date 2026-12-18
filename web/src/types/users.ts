@@ -1,6 +1,10 @@
 /** Workspace role levels, weakest → strongest. */
 export type WorkspaceRole = "member" | "editor" | "admin";
 
+/** Which credentials may pay for a user's models, set by an admin over the
+ * workspace's choice. `null` follows the workspace. */
+export type UserModelAccess = "account" | "api_key" | "both";
+
 export interface User {
 	id: string;
 	name: string | null;
@@ -10,6 +14,7 @@ export interface User {
 	role: WorkspaceRole;
 	canCreateWorkspace: boolean;
 	canDeleteThreads: boolean;
+	modelAccess: UserModelAccess | null;
 	isInstanceOwner: boolean;
 	teamId: string | null;
 	pictureUrl: string | null;
@@ -33,6 +38,7 @@ export interface InstanceUser {
 	email: string | null;
 	canCreateWorkspace: boolean;
 	canDeleteThreads: boolean;
+	modelAccess: UserModelAccess | null;
 	isInstanceOwner: boolean;
 	pictureUrl: string | null;
 	imageRevision: string | null;

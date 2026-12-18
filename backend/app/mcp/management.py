@@ -100,7 +100,7 @@ from app.threads.schemas import (
 from app.threads.service import ThreadService
 from app.triggers.schemas import TriggerCreate, TriggerPatch
 from app.triggers.service import TriggerService
-from app.users.models import UserDB, WorkspaceRole
+from app.users.models import UserDB, UserModelAccess, WorkspaceRole
 from app.users.schemas import UserPatch, UserRolePatch, UserTeamPatch
 from app.users.service import UserService
 from app.workspaces.schemas import WorkspacePatch
@@ -117,6 +117,14 @@ class MCPUserPatch(BaseModel):
     email: str | None = Field(default=None, max_length=255)
     can_create_workspace: bool | None = None
     can_delete_threads: bool | None = None
+    model_access: UserModelAccess | None = Field(
+        default=None,
+        description=(
+            "Which credentials pay for the user's models: account (their own "
+            "subscription), api_key (the workspace key) or both. Overrides the "
+            "workspace's choice; an explicit null follows the workspace again."
+        ),
+    )
 
 
 class MCPApprovalDecision(BaseModel):

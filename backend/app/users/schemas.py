@@ -5,10 +5,12 @@ from uuid import UUID
 from pydantic import Field as PydanticField, field_validator
 from sqlmodel import Field, SQLModel
 
+from app.model_providers.models import ModelCredentialSource
 from app.users.models import (
     Language,
     NewConversationAgent,
     OAuthAccountBase,
+    UserModelAccess,
     WorkspaceRole,
 )
 
@@ -23,6 +25,7 @@ UserSort = Literal[
     "workspaces",
     "can_create_workspace",
     "can_delete_threads",
+    "model_access",
 ]
 # Prompt activity and spend are only shown to admins.
 ADMIN_USER_SORTS: frozenset[UserSort] = frozenset({"last_prompt", "usage"})
@@ -47,6 +50,8 @@ class UserPatch(SQLModel):
     password_hash: str | None = None
     can_create_workspace: bool | None = None
     can_delete_threads: bool | None = None
+    # An explicit null hands the choice back to the workspace.
+    model_access: UserModelAccess | None = None
 
 
 class UserRolePatch(SQLModel):
@@ -68,6 +73,7 @@ class UserResponse(SQLModel):
     team_id: UUID | None = None
     can_create_workspace: bool = False
     can_delete_threads: bool = True
+    model_access: UserModelAccess | None = None
     picture_url: str | None = None
     image_revision: UUID | None = None
     created_at: datetime
@@ -96,6 +102,7 @@ class InstanceUserResponse(SQLModel):
     is_instance_owner: bool = False
     can_create_workspace: bool = False
     can_delete_threads: bool = True
+    model_access: UserModelAccess | None = None
     picture_url: str | None = None
     image_revision: UUID | None = None
     created_at: datetime
@@ -120,6 +127,7 @@ class CurrentUserResponse(UserResponse):
     new_conversation_agent: NewConversationAgent = NewConversationAgent.default
     auto_approve_computer_tools: bool = False
     model_credential_fallback: bool = False
+    side_channel_credential_source: ModelCredentialSource | None = None
     timezone: str | None = None
     language: Language | None = None
     supervision: SupervisionInfo | None = None
@@ -181,6 +189,10 @@ class ComputerApprovalPreference(SQLModel):
 
 class ModelCredentialFallbackPreference(SQLModel):
     enabled: bool
+
+
+class SideChannelCredentialPreference(SQLModel):
+    source: ModelCredentialSource | None
 
 
 class TimezonePreference(SQLModel):

@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
-import type { WorkspaceRole } from "@/types/users";
+import type { ModelCredentialSource } from "@/types/models";
+import type { UserModelAccess, WorkspaceRole } from "@/types/users";
 
 /** Which agent a new conversation opens with. */
 export type NewConversationAgent = "default" | "last_used";
@@ -15,6 +16,7 @@ export interface CurrentUser {
 	workspaceId: string | null;
 	canCreateWorkspace: boolean;
 	canDeleteThreads: boolean;
+	modelAccess: UserModelAccess | null;
 	isInstanceOwner: boolean;
 	teamId: string | null;
 	pictureUrl: string | null;
@@ -29,6 +31,9 @@ export interface CurrentUser {
 	autoApproveComputerTools: boolean;
 	/** Continue a run on the other credential when one runs out of quota. */
 	modelCredentialFallback: boolean;
+	/** Credential for conversations started from Slack, Telegram or WhatsApp;
+	 * null = the subscription when it serves the model. */
+	sideChannelCredentialSource: ModelCredentialSource | null;
 	timezone: string | null;
 	/** Interface language; null follows the browser. */
 	language: Locale | null;

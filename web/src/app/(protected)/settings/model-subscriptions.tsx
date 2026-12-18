@@ -1,11 +1,12 @@
 "use client";
 
-import { ExternalLink, Loader2, Unlink } from "lucide-react";
+import { ExternalLink, Loader2, LockKeyhole, Unlink } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CopyLinkButton } from "@/app/(protected)/settings/copy-link-button";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
+import { AdminLockedTooltip } from "@/components/ui/admin-locked-tooltip";
 import { useModelAccess } from "@/hooks/use-model-access";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getTranslator } from "@/i18n/translator";
@@ -52,9 +53,9 @@ export function ModelSubscriptions({
 	const locale = useLocale();
 	const confirmDialog = useConfirmDialog();
 	const refreshModels = useModelsStore((state) => state.refreshModels);
-	// Turned off by the instance owner: connected plans can still be
+	// Turned off for this user or workspace: connected plans can still be
 	// disconnected, new ones can't be signed in.
-	const { subscriptionsEnabled } = useModelAccess();
+	const { canUseSubscriptions, subscriptionsLockedByAdmin } = useModelAccess();
 	const [subscription, setSubscription] = useState<ModelSubscription | null>(
 		null,
 	);
@@ -249,6 +250,18 @@ export function ModelSubscriptions({
 		});
 	const instructionsClass =
 		"mt-3 rounded-[9px] bg-hover/70 p-3 sm:ml-11 dark:bg-white/[0.04]";
+	const lockedConnectButton = (
+		<AdminLockedTooltip feature={t("lockedFeature")}>
+			<button
+				type="button"
+				disabled
+				className={`${settingsButtonClass} pointer-events-none`}
+			>
+				<LockKeyhole aria-hidden="true" />
+				{t("connect")}
+			</button>
+		</AdminLockedTooltip>
+	);
 
 	return (
 		<SettingsGroup>
@@ -273,7 +286,7 @@ export function ModelSubscriptions({
 							<Unlink />
 							{t("disconnect")}
 						</button>
-					) : subscriptionsEnabled ? (
+					) : canUseSubscriptions ? (
 						<button
 							type="button"
 							disabled={busy !== null || login !== null}
@@ -284,6 +297,8 @@ export function ModelSubscriptions({
 						>
 							{busy === "chatgpt" ? t("starting") : t("connect")}
 						</button>
+					) : subscriptionsLockedByAdmin ? (
+						lockedConnectButton
 					) : null
 				}
 			>
@@ -349,7 +364,7 @@ export function ModelSubscriptions({
 							<Unlink />
 							{t("disconnect")}
 						</button>
-					) : subscriptionsEnabled ? (
+					) : canUseSubscriptions ? (
 						<button
 							type="button"
 							disabled={busy !== null || claudeLogin !== null}
@@ -360,6 +375,8 @@ export function ModelSubscriptions({
 						>
 							{busy === "claude" && claudeLogin === null ? t("starting") : t("connect")}
 						</button>
+					) : subscriptionsLockedByAdmin ? (
+						lockedConnectButton
 					) : null
 				}
 			>

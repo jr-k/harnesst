@@ -76,7 +76,8 @@
 		"role": "Rôle",
 		"createWorkspaces": "Créer des espaces",
 		"deleteConversations": "Suppr. conversations",
-		"team": "Équipe"
+		"team": "Équipe",
+		"modelAccess": "Accès aux modèles"
 	},
 	"viewWorkspaces": "Voir les espaces de travail de {name}",
 	"page": {
@@ -161,5 +162,12 @@
 			"workspace": "Espace de travail",
 			"workspaceHint": "Tous les membres"
 		}
+	},
+	"modelAccess": {
+		"workspace": "Selon l’espace",
+		"both": "Compte et clé API",
+		"account": "Compte uniquement",
+		"apiKey": "Clé API uniquement",
+		"ariaLabel": "Accès aux modèles de {name}"
 	}
 }

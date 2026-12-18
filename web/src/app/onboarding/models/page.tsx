@@ -193,9 +193,9 @@ export default function ModelOnboardingPage() {
 	const tc = useTranslations("common");
 	const [isContinuing, setIsContinuing] = useState(false);
 	const [chosenBilling, setBilling] = useState<Billing>("key");
-	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
+	const { apiKeysEnabled, canUseSubscriptions } = useModelAccess();
 	const billingOptions = BILLING_OPTIONS.filter(({ key }) =>
-		key === "key" ? apiKeysEnabled : subscriptionsEnabled,
+		key === "key" ? apiKeysEnabled : canUseSubscriptions,
 	);
 	const billing = billingOptions.some(({ key }) => key === chosenBilling)
 		? chosenBilling

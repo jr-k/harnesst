@@ -74,6 +74,8 @@ class SubscriptionQuotaWindow(BaseModel):
     # Share of the window's allowance already used, 0 to 100.
     used_percent: float
     resets_at: datetime | None = None
+    # Set when the window only throttles one model family (e.g. "sonnet").
+    model_family: str | None = None
 
 
 class SubscriptionUsageResponse(BaseModel):
@@ -81,7 +83,11 @@ class SubscriptionUsageResponse(BaseModel):
     plan_type: str | None = None
     # False when the provider could not be asked or did not answer.
     available: bool
+    # A window that throttles every model is full; family windows are left
+    # to the client, which knows the thread's model.
     limit_reached: bool = False
+    # The provider keeps serving past the plan's limits, billed separately.
+    extra_usage: bool = False
     windows: list[SubscriptionQuotaWindow] = []
 
 

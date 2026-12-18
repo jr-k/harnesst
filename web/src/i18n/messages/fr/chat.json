@@ -154,7 +154,10 @@
 			"billedToSubscription": "Les jetons sont facturés sur votre abonnement {subscription}.",
 			"notSetUp": "(non configuré)",
 			"active": "(actif)",
-			"askAdminForApiKey": "Demandez à un admin de l’espace de travail d’ajouter une clé API {provider}."
+			"askAdminForApiKey": "Demandez à un admin de l’espace de travail d’ajouter une clé API {provider}.",
+			"locked": "(verrouillé par votre admin)",
+			"lockedApiKeys": "aux clés API",
+			"lockedAccount": "aux abonnements"
 		},
 		"codeMode": {
 			"short": "Code",

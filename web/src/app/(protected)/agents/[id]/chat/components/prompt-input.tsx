@@ -34,6 +34,7 @@ import {
 	CpuIcon,
 	KeyRoundIcon,
 	Loader2,
+	LockKeyholeIcon,
 	PaperclipIcon,
 	PencilIcon,
 	PlugIcon,
@@ -154,10 +155,12 @@ const CREDENTIAL_SOURCE_OPTIONS = [
 // Two-way switch picking which credential pays for the conversation's
 // tokens. Inside the mobile options sheet it becomes a labelled row. A
 // credential the user does not have stays clickable, greyed out: picking it
-// leads to where it is configured.
+// leads to where it is configured. One an admin took away from the user
+// cannot be picked at all.
 const CredentialSourceSwitch = ({
 	value,
 	available,
+	locked,
 	providerName,
 	subscriptionName,
 	canConfigureApiKey,
@@ -168,6 +171,7 @@ const CredentialSourceSwitch = ({
 }: {
 	value: ModelCredentialSource;
 	available: ModelCredentialSource[];
+	locked: ModelCredentialSource[];
 	providerName: string;
 	subscriptionName: string;
 	canConfigureApiKey: boolean;
@@ -177,6 +181,7 @@ const CredentialSourceSwitch = ({
 	onConfigure: (source: ModelCredentialSource) => void;
 }) => {
 	const t = useTranslations("chat.composer.billing");
+	const tLocked = useTranslations("ui.adminLocked");
 	const selectedIndex = CREDENTIAL_SOURCE_OPTIONS.findIndex(
 		(option) => option.value === value,
 	);
@@ -209,9 +214,17 @@ const CredentialSourceSwitch = ({
 				{CREDENTIAL_SOURCE_OPTIONS.map((option) => {
 					const Icon = option.icon;
 					const checked = option.value === value;
-					const unavailable = !available.includes(option.value);
+					const isLocked = locked.includes(option.value);
+					const unavailable = isLocked || !available.includes(option.value);
 					const label = t(option.labelKey);
-					const hint = unavailable
+					const hint = isLocked
+						? tLocked("description", {
+								feature:
+									option.value === "api_key"
+										? t("lockedApiKeys")
+										: t("lockedAccount"),
+							})
+						: unavailable
 						? option.value === "api_key"
 							? canConfigureApiKey
 								? t("noApiKeyAdmin", { provider: providerName })
@@ -227,9 +240,11 @@ const CredentialSourceSwitch = ({
 									type="button"
 									role="radio"
 									aria-checked={checked}
+									aria-disabled={isLocked || undefined}
 									aria-label={`${label}. ${hint}`}
 									disabled={disabled}
 									onClick={() => {
+										if (isLocked) return;
 										if (unavailable) onConfigure(option.value);
 										else onChange(option.value);
 									}}
@@ -238,7 +253,9 @@ const CredentialSourceSwitch = ({
 										"outline-none transition-colors",
 										"focus-visible:ring-2 focus-visible:ring-ring",
 										"disabled:cursor-not-allowed enabled:cursor-pointer",
-										unavailable
+										isLocked
+											? "!cursor-not-allowed text-meta opacity-30 dark:text-panel-dim"
+											: unavailable
 											? "text-meta opacity-40 enabled:hover:opacity-70 dark:text-panel-dim"
 											: checked
 												? "text-foreground"
@@ -257,16 +274,29 @@ const CredentialSourceSwitch = ({
 								sideOffset={8}
 								className="max-w-[220px] rounded-[10px] px-3 py-2 text-left"
 							>
-								<p className="text-[12.5px] font-semibold">
-									{label}
-									{unavailable ? (
-										<span className="font-normal opacity-60"> {t("notSetUp")}</span>
-									) : (
-										checked && (
-											<span className="font-normal opacity-60"> {t("active")}</span>
-										)
-									)}
-								</p>
+								{isLocked ? (
+									<p className="flex items-start gap-1.5 text-[12.5px] font-semibold">
+										<LockKeyholeIcon
+											className="mt-0.5 size-3.5 shrink-0 opacity-80"
+											aria-hidden
+										/>
+										<span>
+											{label}
+											<span className="font-normal opacity-60"> {t("locked")}</span>
+										</span>
+									</p>
+								) : (
+									<p className="text-[12.5px] font-semibold">
+										{label}
+										{unavailable ? (
+											<span className="font-normal opacity-60"> {t("notSetUp")}</span>
+										) : (
+											checked && (
+												<span className="font-normal opacity-60"> {t("active")}</span>
+											)
+										)}
+									</p>
+								)}
 								<p className="mt-0.5 text-[11.5px] font-normal leading-4 opacity-75">
 									{hint}
 								</p>
@@ -501,7 +531,12 @@ const ChatPromptInput = ({
 	const fetchModels = useModelsStore((state) => state.fetchModels);
 	const modelsInitialized = useModelsStore((state) => state.isInitialized);
 	const isAdmin = useUserStore((state) => state.user?.role === "admin");
-	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
+	const {
+		canUseApiKeys,
+		canUseSubscriptions,
+		apiKeysLockedByAdmin,
+		subscriptionsLockedByAdmin,
+	} = useModelAccess();
 	const router = useRouter();
 	const noModelAvailable = modelsInitialized && models.length === 0;
 	const agentName = useChatHeaderStore((state) => state.agentName);
@@ -694,11 +729,16 @@ const ChatPromptInput = ({
 		: selectedModelData?.providers.includes("anthropic")
 			? SUBSCRIPTION_TARGETS.anthropic
 			: null;
+	const lockedCredentialSources: ModelCredentialSource[] = apiKeysLockedByAdmin
+		? ["api_key"]
+		: subscriptionsLockedByAdmin
+			? ["account"]
+			: [];
 	const showCredentialSwitch =
 		!readOnlyModel &&
 		onCredentialSourceChange !== undefined &&
-		apiKeysEnabled &&
-		subscriptionsEnabled &&
+		((canUseApiKeys && canUseSubscriptions) ||
+			lockedCredentialSources.length > 0) &&
 		subscriptionTarget !== null;
 	const effectiveCredentialSource: ModelCredentialSource =
 		credentialSources.length === 1
@@ -2159,6 +2199,7 @@ const ChatPromptInput = ({
 							<CredentialSourceSwitch
 								value={effectiveCredentialSource}
 								available={credentialSources}
+								locked={lockedCredentialSources}
 								providerName={subscriptionTarget.providerName}
 								subscriptionName={subscriptionTarget.subscriptionName}
 								canConfigureApiKey={isAdmin}

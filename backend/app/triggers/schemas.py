@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import ConfigDict, field_validator, model_validator
 from sqlmodel import Field, SQLModel
 
+from app.model_providers.models import ModelCredentialSource
 from app.runtime.runs.state import RunStatus
 from app.triggers.models import TriggerBase, TriggerType
 from app.visibility import ResourceVisibility
@@ -118,6 +119,14 @@ class TriggerPatch(SQLModel):
             "while model_id is null."
         ),
     )
+    credential_source: ModelCredentialSource | None = Field(
+        default=None,
+        description=(
+            "'account' (the owner's subscription) or 'api_key' (the workspace "
+            "API key). An explicit null uses the subscription when the owner "
+            "has one; omit to keep the current choice."
+        ),
+    )
     cron_expression: str | None = None
     timezone: str | None = None
     is_active: bool | None = None
@@ -189,6 +198,7 @@ class TriggerResponse(SQLModel):
     agent_id: UUID
     model_id: str | None = None
     reasoning_effort: str | None = None
+    credential_source: ModelCredentialSource | None = None
     trigger_type: TriggerType
     cron_expression: str | None = None
     timezone: str | None = None

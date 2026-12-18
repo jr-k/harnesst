@@ -1,3 +1,4 @@
+import type { ModelCredentialSource } from "@/types/models";
 import { RunTerminalStatus } from "@/types/runs";
 import type { ResourceVisibility } from "@/types/visibility";
 
@@ -19,6 +20,8 @@ interface TriggerBase {
 	/** Null follows the agent's default model, else the workspace default. */
 	modelId: string | null;
 	reasoningEffort: string | null;
+	/** Null = the owner's subscription when it serves the model. */
+	credentialSource: ModelCredentialSource | null;
 	triggerType: TriggerType;
 	isActive: boolean;
 	notificationsEnabled: boolean;
@@ -68,6 +71,7 @@ interface TriggerCreateBase {
 	agentId: string;
 	modelId?: string | null;
 	reasoningEffort?: string | null;
+	credentialSource?: ModelCredentialSource | null;
 	isActive?: boolean;
 	notificationsEnabled?: boolean;
 	runOnce?: boolean;
@@ -104,6 +108,8 @@ export interface TriggerUpdate {
 	modelId?: string | null;
 	/** null = the model's default. */
 	reasoningEffort?: string | null;
+	/** null = the owner's subscription when it serves the model. */
+	credentialSource?: ModelCredentialSource | null;
 	cronExpression?: string;
 	timezone?: string;
 	isActive?: boolean;

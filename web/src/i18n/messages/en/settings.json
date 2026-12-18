@@ -408,7 +408,8 @@
 			"claudeStart": "Could not start the Claude sign-in.",
 			"claudeFinish": "Could not finish the Claude sign-in.",
 			"disconnect": "Could not disconnect your subscription."
-		}
+		},
+		"lockedFeature": "subscriptions"
 	},
 	"overview": {
 		"noneYet": "None yet",
@@ -508,7 +509,16 @@
 				"title": "Switch automatically when a limit is reached",
 				"description": "When your plan hits its usage limit, the conversation continues on the workspace API key. When the API key runs out of credit, it continues on your plan.",
 				"error": "Could not save this setting."
-			}
+			},
+			"sideChannels": {
+				"title": "Billing for Slack, Telegram and WhatsApp",
+				"description": "Conversations you start from a messaging app have no billing switch. Choose what pays for them when both your plan and the workspace API key serve the model.",
+				"account": "Your subscription",
+				"apiKey": "Workspace API key",
+				"error": "Could not save this setting."
+			},
+			"lockedByAdmin": "An admin limited your account to the workspace API keys. A connected plan stays linked to your account but is not used.",
+			"apiKeysLockedByAdmin": "Run models on your own ChatGPT or Claude plan. An admin limited your account to subscriptions, so the workspace API key is not used for you."
 		},
 		"mcp": {
 			"title": "Tools",

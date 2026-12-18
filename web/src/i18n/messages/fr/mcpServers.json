@@ -575,6 +575,8 @@
 		"renameError": "Impossible de renommer le compte.",
 		"rename": "Renommer",
 		"firstAccount": "Compte principal",
+		"you": "Vous",
+		"youSuffix": "(vous)",
 		"statusConnected": "Connecté",
 		"statusDisconnected": "Non connecté",
 		"toolPrefixHint": "Le nom sous lequel l'agent voit les outils de ce compte",

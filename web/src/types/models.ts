@@ -88,6 +88,8 @@ export interface SubscriptionQuotaWindow {
 	// 0 to 100.
 	usedPercent: number;
 	resetsAt: string | null;
+	// Set when the window only throttles one model family (e.g. "sonnet").
+	modelFamily: string | null;
 }
 
 // GET /model-providers/subscriptions/{provider}/usage.
@@ -96,7 +98,10 @@ export interface SubscriptionUsage {
 	planType: string | null;
 	// False when the provider could not be asked or did not answer.
 	available: boolean;
+	// A window that throttles every model is full.
 	limitReached: boolean;
+	// The provider keeps serving past the plan's limits, billed separately.
+	extraUsage: boolean;
 	windows: SubscriptionQuotaWindow[];
 }
 

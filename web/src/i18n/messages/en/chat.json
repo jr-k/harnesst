@@ -154,7 +154,10 @@
 			"billedToSubscription": "Tokens are billed to your {subscription} subscription.",
 			"notSetUp": "(not set up)",
 			"active": "(active)",
-			"askAdminForApiKey": "Ask a workspace admin to add an {provider} API key."
+			"askAdminForApiKey": "Ask a workspace admin to add an {provider} API key.",
+			"locked": "(locked by your admin)",
+			"lockedApiKeys": "API keys",
+			"lockedAccount": "subscriptions"
 		},
 		"codeMode": {
 			"short": "Code",

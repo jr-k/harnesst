@@ -7,6 +7,13 @@
 		"default": "Default ({level})",
 		"auto": "Auto"
 	},
+	"credential": {
+		"label": "Billing",
+		"account": "Subscription",
+		"accountDescription": "The owner's personal subscription",
+		"apiKey": "API key",
+		"apiKeyDescription": "The workspace API key"
+	},
 	"usedBy": {
 		"title": "Used by"
 	},

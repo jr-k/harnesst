@@ -25,6 +25,7 @@ import { SaveActions } from "@/components/editor/save-actions";
 import { AgentPicker } from "@/components/editor/agent-picker";
 import { ModelPickerChip } from "@/components/editor/model-picker-chip";
 import { EffortPickerChip } from "@/components/editor/effort-picker-chip";
+import { CredentialPickerChip } from "@/components/editor/credential-picker-chip";
 import { GroupPicker } from "@/components/ui/group-picker";
 import {
 	AsyncSearchSelect,
@@ -37,6 +38,7 @@ import { VisibilityPicker } from "@/components/ui/visibility-picker";
 import { ProjectVisibilityEditor } from "@/components/sharing/project-visibility-editor";
 import { isDesktop } from "@/lib/desktop";
 import { useScopeChangePlanner } from "@/components/sharing/scope-plan-dialog";
+import type { ModelCredentialSource } from "@/types/models";
 import type { ResourceVisibility } from "@/types/visibility";
 import { groupOptions } from "@/lib/groups";
 import { getProjectFolderPath } from "@/lib/project-folders";
@@ -61,6 +63,7 @@ interface TriggerFormState {
 	agentId: string | null;
 	modelId: string | null;
 	reasoningEffort: string | null;
+	credentialSource: ModelCredentialSource | null;
 	schedule: Schedule;
 	timezone: string;
 	visibility: ResourceVisibility;
@@ -89,6 +92,7 @@ function defaultForm(): TriggerFormState {
 		agentId: null,
 		modelId: null,
 		reasoningEffort: null,
+		credentialSource: null,
 		schedule: DEFAULT_SCHEDULE,
 		timezone: browserTimezone(),
 		visibility: "personal",
@@ -114,6 +118,7 @@ function fromTrigger(trigger: Trigger): TriggerFormState {
 		agentId: trigger.agentId,
 		modelId: trigger.modelId,
 		reasoningEffort: trigger.reasoningEffort,
+		credentialSource: trigger.credentialSource,
 		schedule:
 			trigger.triggerType === "schedule"
 				? parseCronExpression(trigger.cronExpression)
@@ -145,6 +150,7 @@ function toComparablePayload(form: TriggerFormState, triggerType: TriggerType) {
 		agentId: form.agentId,
 		modelId: form.modelId,
 		reasoningEffort: form.reasoningEffort,
+		credentialSource: form.credentialSource,
 		visibility: form.visibility,
 		teamIds: [...form.teamIds].sort(),
 		projectId: form.projectId,
@@ -296,6 +302,7 @@ export default function TriggerEditor({
 			agentId: form.agentId,
 			modelId: form.modelId,
 			reasoningEffort: form.reasoningEffort,
+			credentialSource: form.credentialSource,
 			projectId: form.projectId,
 			folderId: form.folderId,
 			...(form.projectId === null
@@ -626,6 +633,13 @@ export default function TriggerEditor({
 										disabled
 									/>
 								)}
+								<CredentialPickerChip
+									modelId={form.modelId ?? defaultModel.modelId}
+									value={form.credentialSource}
+									onChange={(source) => {
+										setField("credentialSource", source);
+									}}
+								/>
 							</div>
 							<textarea
 								value={form.instructions}

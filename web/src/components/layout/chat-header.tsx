@@ -346,6 +346,19 @@ interface HeaderQuota {
 	/** The header gauge: the plan's first (shortest) window, then the
 	 * fullest of the longer ones. Empty when nothing was reported. */
 	rings: SubscriptionQuotaWindow[];
+	/** The provider refuses the thread's model until a window resets. */
+	limitReached: boolean;
+}
+
+function isLimitReached(usage: SubscriptionUsage, modelId: string | null): boolean {
+	if (usage.limitReached) return true;
+	if (usage.extraUsage || !modelId) return false;
+	return usage.windows.some(
+		(window) =>
+			window.modelFamily !== null &&
+			window.usedPercent >= 100 &&
+			modelId.toLowerCase().includes(window.modelFamily),
+	);
 }
 
 function gaugeWindows(windows: SubscriptionQuotaWindow[]): SubscriptionQuotaWindow[] {
@@ -363,6 +376,7 @@ function gaugeWindows(windows: SubscriptionQuotaWindow[]): SubscriptionQuotaWind
  * every cost refresh (each settled run) and when the details open. */
 function useHeaderQuota(
 	provider: SubscriptionProvider | null,
+	modelId: string | null,
 	refreshKey: unknown,
 ): { quota: HeaderQuota | null; refresh: () => void } {
 	const [result, setResult] = useState<{
@@ -396,6 +410,7 @@ function useHeaderQuota(
 			usage,
 			loading: result?.provider !== provider,
 			rings: usage?.available ? gaugeWindows(usage.windows) : [],
+			limitReached: usage?.available ? isLimitReached(usage, modelId) : false,
 		},
 		refresh,
 	};
@@ -420,6 +435,7 @@ function useHeaderModelCost() {
 			: null;
 	const { quota, refresh: refreshQuota } = useHeaderQuota(
 		provider,
+		modelId,
 		cost?.callCount,
 	);
 	const showCost = cost !== null && cost.callCount > 0;
@@ -509,7 +525,7 @@ function QuotaBreakdown({ quota }: { quota: HeaderQuota }) {
 					})}
 				</ul>
 			)}
-			{usage.limitReached && (
+			{quota.limitReached && (
 				<p className="mt-3 rounded-[8px] bg-warning-bg px-3 py-2 leading-[1.5] text-warning">
 					{t("limitReached", { name })}
 				</p>

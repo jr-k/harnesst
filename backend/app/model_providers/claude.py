@@ -49,11 +49,12 @@ REDIRECT_URI = "https://platform.claude.com/oauth/code/callback"
 # The endpoint behind Claude Code's /usage view.
 USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 # Usage windows in the order the plan shows them; missing ones are skipped.
+# A window with a model family only throttles that family's models.
 _USAGE_WINDOWS = (
-    ("five_hour", "5-hour limit"),
-    ("seven_day", "Weekly limit"),
-    ("seven_day_opus", "Weekly Opus limit"),
-    ("seven_day_sonnet", "Weekly Sonnet limit"),
+    ("five_hour", "5-hour limit", None),
+    ("seven_day", "Weekly limit", None),
+    ("seven_day_opus", "Weekly Opus limit", "opus"),
+    ("seven_day_sonnet", "Weekly Sonnet limit", "sonnet"),
 )
 SCOPES = (
     "org:create_api_key user:profile user:inference "
@@ -337,7 +338,7 @@ async def fetch_usage(
     if not isinstance(body, dict):
         return None
     windows: list[SubscriptionQuotaWindow] = []
-    for key, label in _USAGE_WINDOWS:
+    for key, label, model_family in _USAGE_WINDOWS:
         window = body.get(key)
         if not isinstance(window, dict):
             continue
@@ -349,12 +350,25 @@ async def fetch_usage(
                 label=label,
                 used_percent=float(used),
                 resets_at=_resets_at(window.get("resets_at")),
+                model_family=model_family,
             )
         )
+    extra = body.get("extra_usage")
+    extra_used = extra.get("utilization") if isinstance(extra, dict) else None
+    extra_usage = (
+        isinstance(extra, dict)
+        and extra.get("is_enabled") is True
+        and not (isinstance(extra_used, int | float) and extra_used >= 100)
+    )
     return SubscriptionUsageResponse(
         provider=SubscriptionProviderType.claude,
         plan_type=plan_type,
         available=True,
-        limit_reached=any(window.used_percent >= 100 for window in windows),
+        limit_reached=not extra_usage
+        and any(
+            window.used_percent >= 100 and window.model_family is None
+            for window in windows
+        ),
+        extra_usage=extra_usage,
         windows=windows,
     )

@@ -419,6 +419,8 @@
 	"your {kind} subscription could not be refreshed, reconnect it from your profile": "votre abonnement {kind} n’a pas pu être actualisé, reconnectez-le depuis votre profil",
 	"Subscription provider not found": "Fournisseur d’abonnement introuvable",
 	"Subscriptions are turned off for this workspace": "Les abonnements sont désactivés pour cet espace de travail",
+	"Subscriptions are not allowed for your account": "Les abonnements ne sont pas autorisés pour votre compte",
+	"API keys are not allowed for your account": "Les clés API ne sont pas autorisées pour votre compte",
 	"Subscription not connected": "Abonnement non connecté",
 	"Provider {provider} does not use device-code login.": "Le fournisseur {provider} n’utilise pas la connexion par code d’appareil.",
 	"This OpenAI account has no ChatGPT workspace attached.": "Aucun espace de travail ChatGPT n’est rattaché à ce compte OpenAI.",

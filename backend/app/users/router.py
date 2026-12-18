@@ -27,6 +27,7 @@ from app.users.schemas import (
     PreferencesOnboardingPatch,
     PreferencesOnboardingResponse,
     ProfilePatch,
+    SideChannelCredentialPreference,
     ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
@@ -235,6 +236,19 @@ async def update_model_credential_fallback(
 ) -> ModelCredentialFallbackPreference:
     user = await service.update_model_credential_fallback(current_user, data)
     return ModelCredentialFallbackPreference(enabled=user.model_credential_fallback)
+
+
+@router.put(
+    "/me/side-channel-credential-source",
+    response_model=SideChannelCredentialPreference,
+)
+async def update_side_channel_credential_source(
+    data: SideChannelCredentialPreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> SideChannelCredentialPreference:
+    user = await service.update_side_channel_credential_source(current_user, data)
+    return SideChannelCredentialPreference(source=user.side_channel_credential_source)
 
 
 @router.put("/me/language", response_model=LanguagePreference)

@@ -16,7 +16,13 @@ from app.runtime.runs.models import RunDB
 from app.runtime.runs.state import RunStatus
 from app.teams.models import TeamDB
 from app.usage.models import LLMUsageDB
-from app.users.models import UserDB, UserImageDB, UserTwoFactorDB, WorkspaceRole
+from app.users.models import (
+    UserDB,
+    UserImageDB,
+    UserModelAccess,
+    UserTwoFactorDB,
+    WorkspaceRole,
+)
 from app.users.schemas import UserSort
 from app.workspaces.models import WorkspaceDB, WorkspaceMembershipDB
 
@@ -87,6 +93,13 @@ def _sort_column(
             return UserDB.can_create_workspace
         case "can_delete_threads":
             return UserDB.can_delete_threads
+        case "model_access":
+            return case(
+                (UserDB.model_access == UserModelAccess.both, 0),
+                (UserDB.model_access == UserModelAccess.account, 1),
+                (UserDB.model_access == UserModelAccess.api_key, 2),
+                else_=None,
+            )
 
 
 def _user_order(

@@ -66,11 +66,18 @@ import type {
 	Invite,
 	RoleCounts,
 	User,
+	UserModelAccess,
 	UserPromptActivity,
 	WorkspaceRole,
 } from "@/types/users";
 
 type Role = WorkspaceRole;
+
+const MODEL_ACCESS_OPTIONS = [
+	{ value: "both", labelKey: "both" },
+	{ value: "account", labelKey: "account" },
+	{ value: "api_key", labelKey: "apiKey" },
+] as const satisfies readonly { value: UserModelAccess; labelKey: string }[];
 type ListedUser = User & {
 	memberships?: InstanceUserMembership[];
 };
@@ -450,6 +457,25 @@ export default function UsersPage() {
 		}
 	};
 
+	const handleModelAccessChange = async (
+		userId: string,
+		modelAccess: UserModelAccess | null,
+	) => {
+		try {
+			const updated = await usersApi.setModelAccess(userId, modelAccess);
+			setUsers((previous) =>
+				previous.map((user) =>
+					user.id === userId ? { ...user, ...updated } : user,
+				),
+			);
+			if (userId === currentUser?.id) {
+				useUserStore.getState().setUser({ ...currentUser, modelAccess });
+			}
+		} catch {
+			setErrorDialogOpen(true);
+		}
+	};
+
 	const handleTeamChange = async (userId: string, teamId: string | null) => {
 		try {
 			await usersApi.setUserTeam(userId, teamId);
@@ -787,6 +813,63 @@ export default function UsersPage() {
 		</div>
 	);
 
+	const renderModelAccessControl = (user: ListedUser) => {
+		const access = user.modelAccess;
+		const label = access
+			? t(
+					`modelAccess.${MODEL_ACCESS_OPTIONS.find((option) => option.value === access)?.labelKey ?? "both"}`,
+				)
+			: t("modelAccess.workspace");
+		const canEdit =
+			isAdmin &&
+			(!user.memberships ||
+				user.memberships.some(
+					(membership) => membership.workspaceId === activeWorkspaceId,
+				));
+		if (!canEdit) {
+			return (
+				<span
+					className={`inline-flex px-2.5 py-[5px] text-[12.5px] font-medium ${access ? "text-subtle dark:text-muted-foreground" : "text-meta"}`}
+				>
+					{label}
+				</span>
+			);
+		}
+		return (
+			<DropdownMenu
+				align="start"
+				trigger={
+					<button
+						aria-label={t("modelAccess.ariaLabel", {
+							name: user.name ?? user.email ?? t("userFallback"),
+						})}
+						className={`${CHIP_CLASS} max-w-full whitespace-nowrap ${access ? "" : "text-meta"}`}
+					>
+						<span className="truncate">{label}</span>
+						<ChevronDown className="ml-auto size-3.5 shrink-0 text-meta" />
+					</button>
+				}
+				items={[
+					{
+						label: t("modelAccess.workspace"),
+						active: access === null,
+						onClick: () => {
+							void handleModelAccessChange(user.id, null);
+						},
+					},
+					{ separator: true as const },
+					...MODEL_ACCESS_OPTIONS.map((option) => ({
+						label: t(`modelAccess.${option.labelKey}`),
+						active: access === option.value,
+						onClick: () => {
+							void handleModelAccessChange(user.id, option.value);
+						},
+					})),
+				]}
+			/>
+		);
+	};
+
 	const renderTeamControl = (user: User) => {
 		const team = user.teamId ? teamsById.get(user.teamId) : undefined;
 		if (!isAdmin) {
@@ -1067,6 +1150,14 @@ export default function UsersPage() {
 			mobileWidth: "auto",
 			sortable: true,
 			cell: renderThreadDeletionControl,
+		},
+		{
+			key: "model_access",
+			header: t("columns.modelAccess"),
+			width: "170px",
+			mobileWidth: "auto",
+			sortable: true,
+			cell: renderModelAccessControl,
 		},
 		...(!isOwner
 			? [
@@ -1532,6 +1623,12 @@ export default function UsersPage() {
 																{t("columns.deleteConversations")}
 															</p>
 															{renderThreadDeletionControl(user)}
+														</div>
+														<div className="col-span-2">
+															<p className="mb-1.5 text-[10px] font-semibold text-meta">
+																{t("columns.modelAccess")}
+															</p>
+															{renderModelAccessControl(user)}
 														</div>
 													</div>
 												</div>

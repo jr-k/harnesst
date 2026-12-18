@@ -65,7 +65,7 @@ from app.model_providers.whitelist import (
     sync_whitelist,
 )
 from app.service import BaseService
-from app.users.models import UserDB
+from app.users.models import UserDB, UserModelAccess
 from app.workspaces.dependencies import get_active_workspace_id
 from app.workspaces.service import WorkspaceService
 
@@ -169,21 +169,44 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         self.catalog_repository = ModelProviderCatalogRepository(db, workspace_id)
         self.subscription_repository = ModelProviderSubscriptionRepository(db)
         self._subscription_rows: dict[str, ModelProviderSubscriptionDB] | None = None
-        self._access: tuple[bool, bool] | None = None
+        self._workspace_access: tuple[bool, bool] | None = None
+        self._user_access: tuple[UserModelAccess | None] | None = None
 
-    async def model_access(self) -> tuple[bool, bool]:
+    async def workspace_access(self) -> tuple[bool, bool]:
         """Whether API keys, then subscriptions, may pay for models in this
         workspace. A mode turned off keeps its credentials, unused."""
         if self.workspace_id is None:
             return True, True
-        if self._access is None:
-            self._access = await WorkspaceService(self.db).get_model_access(
+        if self._workspace_access is None:
+            self._workspace_access = await WorkspaceService(self.db).get_model_access(
                 self.workspace_id
             )
-        return self._access
+        return self._workspace_access
+
+    async def _user_override(self) -> UserModelAccess | None:
+        if self.user_id is None:
+            return None
+        if self._user_access is None:
+            self._user_access = (
+                await WorkspaceService(self.db).get_user_model_access(self.user_id),
+            )
+        return self._user_access[0]
+
+    async def model_access(self) -> tuple[bool, bool]:
+        """Whether API keys, then subscriptions, may pay for this user's
+        models: the admin's per-user choice when set, else the workspace's."""
+        override = await self._user_override()
+        if override is not None:
+            return override.api_keys, override.subscriptions
+        return await self.workspace_access()
+
+    async def _api_keys_off_reason(self) -> str:
+        if await self._user_override() is not None:
+            return "API keys are not allowed for your account"
+        return "API keys are turned off for this workspace"
 
     async def _require_api_keys_enabled(self) -> None:
-        if not (await self.model_access())[0]:
+        if not (await self.workspace_access())[0]:
             raise DomainValidationError("API keys are turned off for this workspace")
 
     async def _subscriptions(self) -> dict[str, ModelProviderSubscriptionDB]:
@@ -204,21 +227,29 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
             }
         return self._subscription_rows
 
-    async def _provider_api_keys(self) -> dict[str, str]:
+    async def _api_keys_allowed(self, *, workspace: bool) -> bool:
+        """`workspace=True` asks the workspace's policy alone, for admin
+        configuration; otherwise the user's own access applies."""
+        access = (
+            await self.workspace_access() if workspace else await self.model_access()
+        )
+        return access[0]
+
+    async def _provider_api_keys(self, *, workspace: bool = False) -> dict[str, str]:
         """Resolve credentials with encrypted DB values taking precedence.
 
         Environment values remain a deployment migration fallback. Google ADC
         is not an API key and remains available when the runtime identity has
         Vertex AI access.
         """
-        if not (await self.model_access())[0]:
+        if not await self._api_keys_allowed(workspace=workspace):
             return {}
         keys = provider_api_keys()
         keys.update(await self.credential_repository.list_api_keys())
         return keys
 
-    async def _base_urls(self) -> dict[str, str]:
-        if not (await self.model_access())[0]:
+    async def _base_urls(self, *, workspace: bool = False) -> dict[str, str]:
+        if not await self._api_keys_allowed(workspace=workspace):
             return {}
         return await self.credential_repository.list_base_urls()
 
@@ -234,11 +265,11 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
         return [*curated, *discovered]
 
     async def _provider_connection(
-        self, provider: str
+        self, provider: str, *, workspace: bool = False
     ) -> tuple[str | None, str | None]:
         if provider == ModelProviderType.ollama.value:
-            return None, (await self._base_urls()).get(provider)
-        return (await self._provider_api_keys()).get(provider), None
+            return None, (await self._base_urls(workspace=workspace)).get(provider)
+        return (await self._provider_api_keys(workspace=workspace)).get(provider), None
 
     async def list_available(self) -> list[SupportedModel]:
         """The models users may pick: whitelist ∧ (provider key ∨ the user's
@@ -361,7 +392,7 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                 model_id,
                 f"provider '{entry.provider}' is not configured"
                 if (await self.model_access())[0]
-                else "API keys are turned off for this workspace",
+                else await self._api_keys_off_reason(),
             )
         row = await self.repository.get_by_provider_and_model_id(
             entry.provider, entry.model_id
@@ -557,8 +588,10 @@ class ModelService(BaseService[ModelDB, ModelRepository]):
                 raise DomainValidationError(
                     "This model does not advertise tool support, which Harnesst requires."
                 )
-            api_key, base_url = await self._provider_connection(provider)
-            api_keys_enabled, subscriptions_enabled = await self.model_access()
+            api_key, base_url = await self._provider_connection(
+                provider, workspace=True
+            )
+            api_keys_enabled, subscriptions_enabled = await self.workspace_access()
             if (
                 not api_key
                 and not base_url

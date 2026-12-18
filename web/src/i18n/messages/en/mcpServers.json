@@ -575,6 +575,8 @@
 		"renameError": "Could not rename the account.",
 		"rename": "Rename",
 		"firstAccount": "Main account",
+		"you": "You",
+		"youSuffix": "(you)",
 		"statusConnected": "Connected",
 		"statusDisconnected": "Not connected",
 		"toolPrefixHint": "What the agent sees this account's tools as",

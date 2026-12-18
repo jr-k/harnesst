@@ -7,7 +7,7 @@ from app.database import get_db
 from app.database_connections.repository import DatabaseConnectionRepository
 from app.exceptions import DomainValidationError, NotFoundError, PermissionDeniedError
 from app.service import BaseService
-from app.users.models import UserDB
+from app.users.models import UserDB, UserModelAccess
 from app.utils.images import ProcessedImage
 from app.workspaces.models import (
     WorkspaceDB,
@@ -157,6 +157,11 @@ class WorkspaceService(BaseService[WorkspaceDB, WorkspaceRepository]):
         if workspace is None:
             return True, True
         return workspace.api_keys_enabled, workspace.subscriptions_enabled
+
+    async def get_user_model_access(self, user_id: UUID) -> UserModelAccess | None:
+        """The admin's per-user choice of credentials, which wins over
+        `get_model_access`; None follows the workspace."""
+        return await self.repository.get_user_model_access(user_id)
 
     async def require_membership(
         self, workspace_id: UUID, user_id: UUID

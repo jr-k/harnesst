@@ -1016,6 +1016,7 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
                     if reasoning_effort is None and model_id is None
                     else reasoning_effort
                 ),
+                credential_source=trigger.credential_source,
                 first_message_content=fire_thread_title(
                     trigger.name, timezone, datetime.now(UTC)
                 ),

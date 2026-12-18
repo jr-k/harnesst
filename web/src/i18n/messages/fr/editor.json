@@ -7,6 +7,13 @@
 		"default": "Par défaut ({level})",
 		"auto": "Auto"
 	},
+	"credential": {
+		"label": "Facturation",
+		"account": "Abonnement",
+		"accountDescription": "L’abonnement personnel du propriétaire",
+		"apiKey": "Clé API",
+		"apiKeyDescription": "La clé API de l’espace de travail"
+	},
 	"usedBy": {
 		"title": "Utilisé par"
 	},

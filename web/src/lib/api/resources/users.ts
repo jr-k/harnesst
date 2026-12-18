@@ -7,11 +7,13 @@ import { api } from "@/lib/api/client";
 import { browserTimeZone } from "@/lib/usage/format";
 import type { Paginated } from "@/types/api";
 import type { CurrentUser, NewConversationAgent } from "@/types/auth";
+import type { ModelCredentialSource } from "@/types/models";
 import type { ThreadTab } from "@/types/thread-tabs";
 import type {
 	InstanceUser,
 	RoleCounts,
 	User,
+	UserModelAccess,
 	UserPromptActivity,
 	WorkspaceRole,
 } from "@/types/users";
@@ -41,6 +43,7 @@ export const USER_SORTS = [
 	"workspaces",
 	"can_create_workspace",
 	"can_delete_threads",
+	"model_access",
 ] as const;
 export type UserSort = (typeof USER_SORTS)[number];
 
@@ -99,6 +102,15 @@ export async function setCanDeleteThreads(
 	canDeleteThreads: boolean,
 ): Promise<User> {
 	const response = await api.patch<User>(`/users/${userId}`, { canDeleteThreads });
+	return response.data;
+}
+
+/** `null` hands the choice back to the workspace. */
+export async function setModelAccess(
+	userId: string,
+	modelAccess: UserModelAccess | null,
+): Promise<User> {
+	const response = await api.patch<User>(`/users/${userId}`, { modelAccess });
 	return response.data;
 }
 
@@ -201,6 +213,16 @@ export async function updateModelCredentialFallback(
 		{ enabled },
 	);
 	return response.data.enabled;
+}
+
+export async function updateSideChannelCredentialSource(
+	source: ModelCredentialSource | null,
+): Promise<ModelCredentialSource | null> {
+	const response = await api.put<{ source: ModelCredentialSource | null }>(
+		"/users/me/side-channel-credential-source",
+		{ source },
+	);
+	return response.data.source;
 }
 
 export async function changePassword(payload: {

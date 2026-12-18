@@ -1188,12 +1188,16 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 default_disabled_sandbox_ids,
                 default_disabled_subagent_ids,
             )
+            owner = await UserRepository(self.db).get(UUID(user_id))
             thread = ThreadDB(
                 id=ts,
                 workspace_id=self.workspace_id,
                 agent_id=agent_id,
                 model_id=model_id,
                 reasoning_effort=reasoning_effort,
+                credential_source=(
+                    owner.side_channel_credential_source if owner else None
+                ),
                 first_message_content=question,
                 user_id=user_id,
                 source=source,

@@ -39,6 +39,7 @@ import {
 	SettingsPageHeader,
 	SettingsRow,
 	SettingsSection,
+	SettingsSelect,
 	settingsButtonClass,
 	settingsDangerButtonClass,
 	settingsInputClass,
@@ -46,6 +47,7 @@ import {
 	settingsPrimaryButtonClass,
 } from "./settings-ui";
 import type { MCPConnectionDisconnectSummary } from "@/types/mcp-servers";
+import type { ModelCredentialSource } from "@/types/models";
 import type {
 	SlackIdentity,
 	SlackLinkCode,
@@ -699,9 +701,27 @@ function ConnectedAccountsCard() {
 
 function ModelSubscriptionsCard() {
 	const t = useTranslations("settings.profile.subscriptions");
-	const { apiKeysEnabled, subscriptionsEnabled } = useModelAccess();
+	const {
+		canUseApiKeys,
+		canUseSubscriptions,
+		apiKeysLockedByAdmin,
+		subscriptionsLockedByAdmin,
+	} = useModelAccess();
 	const user = useUserStore((state) => state.user);
 	const setFallback = useUserStore((state) => state.setModelCredentialFallback);
+	const setSideChannelSource = useUserStore(
+		(state) => state.setSideChannelCredentialSource,
+	);
+	const [sideChannelError, setSideChannelError] = useState<string | null>(
+		null,
+	);
+	const description = subscriptionsLockedByAdmin
+		? t("lockedByAdmin")
+		: canUseSubscriptions
+			? apiKeysLockedByAdmin
+				? t("apiKeysLockedByAdmin")
+				: t("description")
+			: t("turnedOff");
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -720,11 +740,11 @@ function ModelSubscriptionsCard() {
 	return (
 		<SettingsSection
 			title={t("title")}
-			description={subscriptionsEnabled ? t("description") : t("turnedOff")}
+			description={description}
 			bare
 		>
 			<ModelSubscriptions />
-			{apiKeysEnabled && subscriptionsEnabled && (
+			{canUseApiKeys && canUseSubscriptions && (
 				<SettingsGroup className="mt-3">
 					<SettingsRow
 						title={t("fallback.title")}
@@ -741,6 +761,34 @@ function ModelSubscriptionsCard() {
 							/>
 						}
 					/>
+					{!isDesktop && (
+						<SettingsRow
+							title={t("sideChannels.title")}
+							description={sideChannelError ?? t("sideChannels.description")}
+							descriptionTone={sideChannelError ? "error" : "default"}
+							control={
+								<SettingsSelect<ModelCredentialSource>
+									aria-label={t("sideChannels.title")}
+									value={user?.sideChannelCredentialSource ?? "account"}
+									disabled={user === null}
+									onChange={(value) => {
+										setSideChannelError(null);
+										setSideChannelSource(
+											value === "account" ? null : value,
+										).catch((caught: unknown) => {
+											setSideChannelError(
+												getApiErrorMessage(caught, t("sideChannels.error")),
+											);
+										});
+									}}
+									options={[
+										{ value: "account", label: t("sideChannels.account") },
+										{ value: "api_key", label: t("sideChannels.apiKey") },
+									]}
+								/>
+							}
+						/>
+					)}
 				</SettingsGroup>
 			)}
 		</SettingsSection>
