@@ -133,7 +133,7 @@ def _measures(
     def total(column):
         return func.coalesce(scoped(func.sum(column)), 0)
 
-    unpriced = LLMUsageDB.cost_usd.is_(None)
+    unpriced = col(LLMUsageDB.cost_usd).is_(None)
     return [
         total(LLMUsageDB.cost_usd).label(f"{prefix}cost_usd"),
         scoped(func.count()).label(f"{prefix}calls"),
@@ -155,11 +155,11 @@ def _escape_like(value: str) -> str:
 def _in_range(
     start: datetime | None, end: datetime | None
 ) -> list[ColumnElement[bool]]:
-    conditions = []
+    conditions: list[ColumnElement[bool]] = []
     if start is not None:
-        conditions.append(LLMUsageDB.occurred_at >= start)
+        conditions.append(col(LLMUsageDB.occurred_at) >= start)
     if end is not None:
-        conditions.append(LLMUsageDB.occurred_at < end)
+        conditions.append(col(LLMUsageDB.occurred_at) < end)
     return conditions
 
 
@@ -254,7 +254,7 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
             measure
             for name, start in windows.items()
             for measure in _measures(
-                LLMUsageDB.occurred_at >= start if start is not None else None,
+                col(LLMUsageDB.occurred_at) >= start if start is not None else None,
                 prefix=f"{name}_",
             )
         ]
@@ -289,7 +289,7 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
         stmt = (
             select(
                 bucket.label("bucket"),
-                LLMUsageDB.channel.label("channel"),
+                col(LLMUsageDB.channel).label("channel"),
                 func.coalesce(func.sum(LLMUsageDB.cost_usd), 0).label("cost_usd"),
                 func.coalesce(func.sum(LLMUsageDB.total_tokens), 0).label(
                     "total_tokens"
@@ -316,7 +316,7 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
         column = _DIMENSION_COLUMNS[dimension]
         conditions = [*scope.conditions(), *_in_range(start, end)]
         if dimension is UsageDimension.trigger:
-            conditions.append(LLMUsageDB.channel.in_(TRIGGER_CHANNELS))
+            conditions.append(col(LLMUsageDB.channel).in_(TRIGGER_CHANNELS))
         cost = func.coalesce(func.sum(LLMUsageDB.cost_usd), 0)
         stmt = (
             select(column.label("key"), *_measures())
@@ -377,10 +377,12 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
         limit: int,
     ) -> list[ThreadDB]:
         """Threads to import history from, keyset-paginated on (created_at, id)."""
-        stmt = select(ThreadDB).where(ThreadDB.created_at < cutoff)
+        stmt = select(ThreadDB).where(col(ThreadDB.created_at) < cutoff)
         if after is not None:
-            stmt = stmt.where(tuple_(ThreadDB.created_at, ThreadDB.id) > after)
-        stmt = stmt.order_by(ThreadDB.created_at, ThreadDB.id).limit(limit)
+            stmt = stmt.where(
+                tuple_(col(ThreadDB.created_at), col(ThreadDB.id)) > after
+            )
+        stmt = stmt.order_by(col(ThreadDB.created_at), col(ThreadDB.id)).limit(limit)
         result = await self.db.execute(stmt)
         return list(result.scalars())
 
@@ -434,12 +436,12 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
         if not ids:
             return {}
         if dimension is UsageDimension.user:
-            stmt = select(UserDB.id, UserDB.name, UserDB.email).where(
-                UserDB.id.in_(ids)
+            stmt = select(col(UserDB.id), col(UserDB.name), col(UserDB.email)).where(
+                col(UserDB.id).in_(ids)
             )
             result = await self.db.execute(stmt)
             return {row.id: row.name or row.email or "Unnamed user" for row in result}
-        model = {
+        model: Any = {
             UsageDimension.agent: AgentDB,
             UsageDimension.project: ProjectDB,
             UsageDimension.trigger: TriggerDB,
@@ -460,7 +462,7 @@ class UsageSettingsRepository(BaseRepository[UsageSettingsDB]):
 
     async def get_for_workspace(self, workspace_id: UUID) -> UsageSettingsDB | None:
         stmt = select(UsageSettingsDB).where(
-            UsageSettingsDB.workspace_id == workspace_id
+            col(UsageSettingsDB.workspace_id) == workspace_id
         )
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
@@ -658,7 +660,7 @@ class UsageLedgerStateRepository:
     async def mark_backfill_completed(self) -> None:
         stmt = (
             update(UsageLedgerStateDB)
-            .where(UsageLedgerStateDB.id == 1)
+            .where(col(UsageLedgerStateDB.id) == 1)
             .values(backfill_completed_at=datetime.now(UTC))
         )
         await self.db.execute(stmt)
