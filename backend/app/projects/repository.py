@@ -459,7 +459,7 @@ class ProjectRepository(BaseRepository[ProjectDB]):
                 func.coalesce(ThreadReadStateDB.manually_unread, False).is_(True),
             ),
         )
-        stmt = (
+        stmt: Any = (
             select(
                 ThreadDB,
                 is_unread.label("is_unread"),
