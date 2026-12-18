@@ -84,10 +84,14 @@ def auth_app(monkeypatch):
         db = AsyncMock()
 
         async def execute(stmt):
-            # The only query the dependencies run is `select(UserDB).where(id == ...)`.
-            wanted = stmt.whereclause.right.value
+            # The user lookup is `select(UserDB).where(id == ...)`; the other
+            # query, the workspace's authentication settings, has no row.
             result = AsyncMock()
-            result.scalar_one_or_none = lambda: state.users.get(wanted)
+            if stmt.column_descriptions[0]["entity"] is UserDB:
+                wanted = stmt.whereclause.right.value
+                result.scalar_one_or_none = lambda: state.users.get(wanted)
+            else:
+                result.scalar_one_or_none = lambda: None
             return result
 
         db.execute = execute

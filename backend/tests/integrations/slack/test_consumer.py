@@ -203,7 +203,7 @@ async def test_consumer_streams_text_and_embeds_link_on_success(monkeypatch):
 
     assert "Hi" in "".join(fake.streamer.appended)
     assert fake.streamer.stopped
-    assert "View in harnesst" in str(fake.streamer.final_kwargs["blocks"])
+    assert "View in Harnesst" in str(fake.streamer.final_kwargs["blocks"])
     assert fake.posts == []
     # Streaming targets the right Slack thread/recipient.
     assert fake.streamer.kwargs["channel"] == "C1"
@@ -363,7 +363,7 @@ async def test_consumer_posts_connect_prompt_on_reauth_gated_error(monkeypatch):
     await consumer.run()
 
     assert len(fake.posts) == 1
-    assert "Connect on harnesst" in str(fake.posts[0]["blocks"])
+    assert "Connect on Harnesst" in str(fake.posts[0]["blocks"])
     assert "agent-1" in str(fake.posts[0]["blocks"])
 
 
@@ -419,7 +419,7 @@ async def test_legacy_log_entries_are_ignored(monkeypatch):
     await consumer.run()
 
     assert fake.streamer.appended == []
-    assert "View in harnesst" in str(fake.streamer.final_kwargs["blocks"])
+    assert "View in Harnesst" in str(fake.streamer.final_kwargs["blocks"])
     assert fake.posts == []
 
 

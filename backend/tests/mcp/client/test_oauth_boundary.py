@@ -20,7 +20,11 @@ from app.mcp.client import connection
 from app.mcp.client.connection import ConnectionSpec
 from app.mcp.client.exceptions import OAuthAuthorizationRequired, as_oauth_required
 from app.mcp.servers.models import MCPAuthType, MCPServerDB
-from app.mcp.servers.schemas import AuthorizationRequired, ToolsListed
+from app.mcp.servers.schemas import (
+    AuthorizationRequired,
+    ToolsListed,
+    ToolsUnavailable,
+)
 from app.mcp.servers.service import MCPServerService
 from tests.conftest import TEST_WORKSPACE_ID
 
@@ -238,8 +242,9 @@ async def test_list_tools_returns_tools_when_connected():
     assert [t.name for t in result.tools] == ["search"]
 
 
-async def test_list_tools_still_fails_loudly_on_a_real_error():
-    """Only the authorization condition is an answer; a broken server is not."""
+async def test_list_tools_reports_a_real_error_as_unavailable():
+    """A broken server is not an authorization answer: the tools panel gets a
+    diagnostic it can explain, never an auth URL."""
 
     def _connect(*_args, **_kwargs):
         @asynccontextmanager
@@ -249,8 +254,10 @@ async def test_list_tools_still_fails_loudly_on_a_real_error():
 
         return _cm()
 
-    with pytest.raises(DomainError):
-        await _list_tools(authorized=True, connect=_connect)
+    result = await _list_tools(authorized=True, connect=_connect)
+
+    assert isinstance(result, ToolsUnavailable)
+    assert result.status == "error"
 
 
 # ---------------------------------------------------------------------------

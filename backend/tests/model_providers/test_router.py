@@ -30,12 +30,14 @@ def test_get_models_projects_the_picker_shape(client, model_service):
         )
     ]
     model_service.get_default_model_id.return_value = "z-ai/glm-5.2"
+    model_service.credential_sources.return_value = {}
 
     response = client.get("/model-providers/models")
 
     assert response.status_code == 200
     assert response.json() == [
         {
+            "prices": None,
             "name": "GLM 5.2",
             "id": "z-ai/glm-5.2",
             "chef": "Z.ai",
@@ -43,8 +45,10 @@ def test_get_models_projects_the_picker_shape(client, model_service):
             "providers": ["openrouter"],
             "isDefault": True,
             "multimodal": False,
+            "contextWindow": None,
             "reasoningEffortLevels": ["high", "max"],
             "reasoningEffortDefault": "max",
+            "credentialSources": [],
         }
     ]
 

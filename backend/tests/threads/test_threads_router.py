@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.agents.core.service import get_agent_service
+from app.agents.run_spec import AgentSpec, RunSpec
 from app.main import app
 from app.threads.models import ThreadDB as _ThreadDB, ThreadSource
 from tests.conftest import TEST_WORKSPACE_ID
@@ -22,6 +23,9 @@ def _model_available():
     the whitelist or provider env keys."""
     with patch("app.threads.service.ModelService") as model_service_cls:
         model_service_cls.return_value.is_available = AsyncMock(return_value=True)
+        model_service_cls.return_value.get_default_model_id = AsyncMock(
+            return_value=None
+        )
         yield
 
 
@@ -32,7 +36,25 @@ def _allow_agent_access(request):
         return
     agents = MagicMock(require_permission=AsyncMock())
     app.dependency_overrides[get_agent_service] = lambda: agents
-    yield
+    # A bare agent: no default model, no bindings to default-disable.
+    with patch(
+        "app.threads.service.AgentRepository.get_run_spec",
+        new=AsyncMock(
+            side_effect=lambda agent_id: RunSpec(
+                agent=AgentSpec(
+                    id=agent_id,
+                    workspace_id=TEST_WORKSPACE_ID,
+                    name="Agent",
+                    instructions="do things",
+                    description=None,
+                    mcp_servers=[],
+                    sandbox=None,
+                ),
+                subagents=[],
+            )
+        ),
+    ):
+        yield
     app.dependency_overrides.pop(get_agent_service, None)
 
 
@@ -128,8 +150,8 @@ def test_get_threads(client: TestClient, mock_db, current_user):
     count_result.scalar_one.return_value = 2
     rows_result = MagicMock()
     rows_result.all.return_value = [
-        (thread2, "Test Agent", "🤖", None, None, False),
-        (thread1, "Test Agent", "🤖", None, None, False),
+        (thread2, "Test Agent", "🤖", None, None, False, False),
+        (thread1, "Test Agent", "🤖", None, None, False, False),
     ]
     mock_db.execute.side_effect = [count_result, rows_result]
 
@@ -186,6 +208,7 @@ def test_get_thread(client: TestClient, mock_db, current_user):
         "🤖",
         None,
         None,
+        False,
         False,
     )
     mock_db.execute.return_value = mock_result
@@ -262,6 +285,7 @@ def test_update_thread(client: TestClient, mock_db, current_user):
         None,
         None,
         False,
+        False,
     )
     mock_db.execute.return_value = mock_result
 
@@ -300,6 +324,7 @@ def test_update_thread_ignores_model_id(client: TestClient, mock_db, current_use
         "🤖",
         None,
         None,
+        False,
         False,
     )
     mock_db.execute.return_value = mock_result

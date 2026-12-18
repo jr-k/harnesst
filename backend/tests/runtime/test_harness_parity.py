@@ -29,6 +29,7 @@ from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 
+from app.memories.constants import MEMORY_STATE_KEY
 from app.runtime.agent import build_runnable
 from app.runtime.harness import HARNESS_CONFIG
 from app.runtime.middleware.current_date import CurrentDateMiddleware
@@ -58,6 +59,14 @@ EXPECTED_DEVIATIONS: list[str] = [
     "would fork refusal handling on the sandbox.",
     "No _ParentNotifierMiddleware: it reports back to an agent that launched "
     "this one with `start_async_task`, and the runtime has no async subagents.",
+    "MCPContentCompatibilityMiddleware leads the main stack, ahead of "
+    "TodoListMiddleware: it normalizes persisted MCP file results before every "
+    "model request, whatever else the stack does with them.",
+    "ContextFootprintMiddleware follows ToolErrorMiddleware on the main stack: "
+    "it attaches the request's token breakdown, so it sits inside everything "
+    "that changes the request and outside prompt caching.",
+    "The `task` tool keeps the loaded memory ids private: a subagent neither "
+    "inherits the parent's memory state nor merges its own back.",
 ]
 """Differences we accept between the two assemblies. Each is asserted in
 `comparable()`; add an entry there when you add one here."""
@@ -216,11 +225,28 @@ def comparable(ours: dict, deep: dict) -> tuple[dict, dict]:
 
     Everything left has to match exactly.
     """
-    assert len(EXPECTED_DEVIATIONS) == 4
+    assert len(EXPECTED_DEVIATIONS) == 7
     # Shallow copies: the projections hold the model instance, which does not
     # deepcopy (its HTTP client carries a lock), and nothing below mutates deeper.
     ours = {**ours, "middleware": list(ours["middleware"])}
     deep = {**deep, "middleware": list(deep["middleware"])}
+
+    # 5. MCPContentCompatibilityMiddleware leads our main stack only.
+    assert ours["middleware"][0]["class"] == "MCPContentCompatibilityMiddleware"
+    assert "MCPContentCompatibilityMiddleware" not in _classes(deep["middleware"])
+    del ours["middleware"][0]
+
+    # 6. ContextFootprintMiddleware follows ToolErrorMiddleware on our main
+    #    stack only.
+    names = [m["class"] for m in ours["middleware"]]
+    assert names.index("ContextFootprintMiddleware") == (
+        names.index("ToolErrorMiddleware") + 1
+    )
+    assert "ContextFootprintMiddleware" not in _classes(deep["middleware"])
+    ours["middleware"] = _without(ours["middleware"], "ContextFootprintMiddleware")
+
+    # 7. Our `task` tool also keeps the memory ids private.
+    ours["middleware"] = [_without_memory_key(m) for m in ours["middleware"]]
 
     # 1. TodoListMiddleware leads our main stack and is absent from deepagents'.
     assert ours["middleware"][0]["class"] == "TodoListMiddleware"
@@ -274,6 +300,18 @@ def _without(middleware: list[dict], cls: str) -> list[dict]:
             }
         kept.append(m)
     return kept
+
+
+def _without_memory_key(described: dict) -> dict:
+    if "private_state_keys" not in described:
+        return described
+    assert MEMORY_STATE_KEY in described["private_state_keys"]
+    return {
+        **described,
+        "private_state_keys": [
+            key for key in described["private_state_keys"] if key != MEMORY_STATE_KEY
+        ],
+    }
 
 
 def _classes(middleware: list[dict]) -> set[str]:
@@ -490,8 +528,9 @@ def test_graph_config_matches_deepagents():
 
 
 def test_no_sandbox_means_no_harness():
-    """The plain path is untouched by all of this: no todos, no filesystem, no
-    prompt caching, and the agent's instructions are the whole prompt."""
+    """The plain path is untouched by all of this: no todos, no filesystem, and
+    the agent's instructions are the whole prompt. Only summarization is
+    shared, over the in-state filesystem, so a long thread is compacted."""
     seen, patcher = _capture("app.runtime.agent.create_agent")
     with patcher:
         build_runnable(
@@ -505,7 +544,10 @@ def test_no_sandbox_means_no_harness():
     assert described["system_prompt"] == "You are a test agent"
     assert described["tools"] == ["add"]
     assert [m["name"] for m in described["middleware"]] == [
+        "MCPContentCompatibilityMiddleware",
+        "SummarizationMiddleware",
         "ToolErrorMiddleware",
+        "ContextFootprintMiddleware",
         "AnthropicPromptCachingMiddleware",
     ]
     assert seen["config"] is None
@@ -529,7 +571,7 @@ def test_a_caller_supplied_general_purpose_subagent_replaces_the_default():
     task = next(m for m in ours["middleware"] if m["name"] == "SubAgentMiddleware")
     assert [s["name"] for s in task["subagents"]] == ["general-purpose"]
     assert task["subagents"][0]["compiled"] is True
-    assert task == next(
+    assert _without_memory_key(task) == next(
         m for m in deep["middleware"] if m["name"] == "SubAgentMiddleware"
     )
 
@@ -576,7 +618,11 @@ def test_plain_path_wires_subagents_after_the_caller_stack():
 
     names = [m.name for m in seen["middleware"]]
     assert names == [
+        "MCPContentCompatibilityMiddleware",
+        "SummarizationMiddleware",
         "CurrentDateMiddleware",
         "SubAgentMiddleware",
         "ToolErrorMiddleware",
+        "ContextFootprintMiddleware",
+        "AnthropicPromptCachingMiddleware",
     ]

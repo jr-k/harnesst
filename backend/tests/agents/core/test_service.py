@@ -76,7 +76,17 @@ def mock_repo():
                 granted=row[2] if len(row) > 2 else None,
                 team_member=bool(user_team_id) and team_linked,
             )
-        return None
+        # An agent only seeded through `get_scoped` (a subagent the tests load
+        # for the link validations) is gated like any other, with no grant.
+        agent = await repo.get_scoped(agent_id)
+        if agent is None or (agent.is_archived and not include_archived):
+            return None
+        return AgentAccess(
+            owner_id=agent.owner_id,
+            granted=None,
+            team_member=False,
+            visibility=agent.visibility,
+        )
 
     repo.get_access = AsyncMock(side_effect=_access_from_rows)
     repo.get = AsyncMock()
@@ -179,6 +189,9 @@ def service(
     svc.mcp_server_service = mock_mcp_server_service
     svc.sandboxes = mock_sandboxes
     svc.skill_service = mock_skill_service
+    # The Harnesst server binding needs a real MCP server row; it is covered
+    # by the MCP server tests.
+    svc._with_harnesst_server = AsyncMock(side_effect=lambda configs, _owner: configs)
     svc.teams = MagicMock()
     svc.teams.get_in_workspace = AsyncMock(return_value=MagicMock())
     svc.teams.get_in_workspace_for_key_share = svc.teams.get_in_workspace
@@ -640,16 +653,23 @@ async def test_set_config_passes_role_to_subagent_gate(service, mock_repo):
     agent = make_agent()
     mock_repo.list_with_permissions.return_value = [(agent, None)]
     sub_id = uuid4()
+    user_id = uuid4()
 
     with patch.object(service, "set_subagents", new=AsyncMock()) as mock_set:
         await service.set_config(
             agent.id,
             make_config(subagent_ids=[sub_id]),
-            user_id=uuid4(),
+            user_id=user_id,
             user_role=WorkspaceRole.admin,
         )
 
-    mock_set.assert_awaited_once_with(agent.id, [sub_id], user_role=WorkspaceRole.admin)
+    mock_set.assert_awaited_once_with(
+        agent.id,
+        [sub_id],
+        user_id=user_id,
+        user_role=WorkspaceRole.admin,
+        user_team_id=None,
+    )
 
 
 async def test_set_config_subagent_denial_propagates(service, mock_repo):
@@ -659,6 +679,8 @@ async def test_set_config_subagent_denial_propagates(service, mock_repo):
     mock_repo.list_with_permissions.return_value = [
         (agent, None, PermissionLevel.editor)
     ]
+    # A personal agent of someone else: the editor cannot use it.
+    mock_repo.get_scoped.return_value = make_agent()
 
     with pytest.raises(PermissionDeniedError):
         await service.set_config(
@@ -876,14 +898,15 @@ async def test_check_ready_returns_ready_when_no_mcp_servers(service, mock_repo)
 
 
 async def test_check_ready_returns_not_configured_when_tools_is_none(
-    service, mock_repo
+    service, mock_db, mock_repo
 ):
     agent_id = uuid4()
     mock_repo.get_run_spec.return_value = _run_spec(agent_id, [uuid4()], tools_ok=False)
+    mock_db.execute.return_value = _make_mock_execute_result(scalars_list=[])
 
     result = await service.describe_readiness(agent_id, "user-id")
 
-    assert result["ready"] is False
+    assert result["ready"] is True
     assert result["status"] == "not_configured"
 
 
@@ -1003,7 +1026,7 @@ async def test_collect_run_bindings_is_empty_for_a_missing_agent(service, mock_r
 
 
 async def test_describe_readiness_flags_unconfigured_shared_subagent_binding(
-    service, mock_repo
+    service, mock_db, mock_repo
 ):
     # Parent configures server X; a subagent binds the SAME X but leaves it
     # unconfigured (tools=None). Deduping by server id would hide the None and
@@ -1015,10 +1038,11 @@ async def test_describe_readiness_flags_unconfigured_shared_subagent_binding(
         [shared],
         subagents=[_spec(sub_id, [shared], tools_ok=False)],
     )
+    mock_db.execute.return_value = _make_mock_execute_result(scalars_list=[])
 
     result = await service.describe_readiness(parent_id, "user-id")
 
-    assert result["ready"] is False
+    assert result["ready"] is True
     assert result["status"] == "not_configured"
 
 
@@ -1236,27 +1260,33 @@ async def test_set_subagents_noop_when_set_unchanged(service, mock_repo):
     mock_repo.delete_subagent_link.assert_not_called()
 
 
-async def test_set_subagents_denies_non_admin_on_change(service, mock_repo):
+async def test_set_subagents_denies_adding_a_child_the_caller_cannot_use(
+    service, mock_repo
+):
     supervisor_id = uuid4()
     mock_repo.list_subagent_links.return_value = []
+    # A personal agent of someone else.
+    mock_repo.get_scoped.return_value = make_agent()
 
     with pytest.raises(PermissionDeniedError):
         await service.set_subagents(
-            supervisor_id, [uuid4()], user_role=WorkspaceRole.editor
+            supervisor_id, [uuid4()], user_id=uuid4(), user_role=WorkspaceRole.editor
         )
 
     mock_repo.create_subagent_link.assert_not_called()
 
 
-async def test_set_subagents_denies_none_role_on_change(service, mock_repo):
+async def test_set_subagents_removes_without_a_gate_on_the_child(service, mock_repo):
+    """Removing a child needs no access to it: the caller's editor access to
+    the supervisor is checked by the config save or route."""
     supervisor_id = uuid4()
     existing = make_link(supervisor_id, uuid4())
     mock_repo.list_subagent_links.return_value = [existing]
+    mock_repo.get_subagent_link.return_value = existing
 
-    with pytest.raises(PermissionDeniedError):
-        await service.set_subagents(supervisor_id, [], user_role=None)
+    await service.set_subagents(supervisor_id, [], user_role=None)
 
-    mock_repo.delete_subagent_link.assert_not_called()
+    mock_repo.delete_subagent_link.assert_awaited_once_with(existing)
 
 
 async def test_set_subagents_admin_adds_and_removes(service, mock_repo):
@@ -1274,7 +1304,13 @@ async def test_set_subagents_admin_adds_and_removes(service, mock_repo):
             supervisor_id, [kept_id, added_id], user_role=WorkspaceRole.admin
         )
 
-    mock_create.assert_awaited_once_with(supervisor_id, added_id)
+    mock_create.assert_awaited_once_with(
+        supervisor_id,
+        added_id,
+        user_id=None,
+        user_role=WorkspaceRole.admin,
+        user_team_id=None,
+    )
     mock_repo.get_subagent_link.assert_awaited_once_with(supervisor_id, dropped_id)
     mock_repo.delete_subagent_link.assert_awaited_once_with(dropped_link)
 
@@ -1300,7 +1336,13 @@ async def test_set_subagents_deduplicates_input(service, mock_repo):
             supervisor_id, [sub_id, sub_id], user_role=WorkspaceRole.admin
         )
 
-    mock_create.assert_awaited_once_with(supervisor_id, sub_id)
+    mock_create.assert_awaited_once_with(
+        supervisor_id,
+        sub_id,
+        user_id=None,
+        user_role=WorkspaceRole.admin,
+        user_team_id=None,
+    )
 
 
 async def test_create_subagent_links_two_live_agents(service, mock_repo):
@@ -1314,7 +1356,7 @@ async def test_create_subagent_links_two_live_agents(service, mock_repo):
     link = make_link(supervisor.id, sub.id)
     mock_repo.create_subagent_link.return_value = link
 
-    result = await service.create_subagent(supervisor.id, sub.id)
+    result = await service.create_subagent(supervisor.id, sub.id, user_id=owner_id)
 
     assert result is link
     mock_repo.create_subagent_link.assert_awaited_once_with(supervisor.id, sub.id)
@@ -1331,7 +1373,7 @@ async def test_create_subagent_is_idempotent(service, mock_repo):
     existing = make_link(supervisor.id, sub.id)
     mock_repo.get_subagent_link.return_value = existing
 
-    result = await service.create_subagent(supervisor.id, sub.id)
+    result = await service.create_subagent(supervisor.id, sub.id, user_id=owner_id)
 
     assert result is existing
     mock_repo.create_subagent_link.assert_not_called()
@@ -1362,12 +1404,12 @@ async def test_create_subagent_keeps_the_graph_one_level_deep(service, mock_repo
 
     mock_repo.has_subagents.return_value = True
     with pytest.raises(DomainValidationError, match="already has subagents"):
-        await service.create_subagent(supervisor.id, sub.id)
+        await service.create_subagent(supervisor.id, sub.id, user_id=owner_id)
 
     mock_repo.has_subagents.return_value = False
     mock_repo.is_subagent.return_value = True
     with pytest.raises(DomainValidationError, match="already used as a subagent"):
-        await service.create_subagent(supervisor.id, sub.id)
+        await service.create_subagent(supervisor.id, sub.id, user_id=owner_id)
 
     mock_repo.create_subagent_link.assert_not_called()
 

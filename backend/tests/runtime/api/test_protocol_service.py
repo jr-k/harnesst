@@ -415,6 +415,11 @@ async def test_thread_state_interrupt_carries_the_paused_agents_namespace(
 
     monkeypatch.setattr(service.runs, "get_active", _no_active)
 
+    async def _no_runs(_thread_id, _workspace_id):
+        return []
+
+    monkeypatch.setattr(service.runs, "list_for_thread", _no_runs)
+
     state = await service.thread_state(WORKSPACE_ID, "t1")
     assert state["next"] == ["agent"]
     [task] = state["tasks"]

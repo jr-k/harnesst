@@ -20,9 +20,15 @@ def _service():
         name="t",
         model_id="m",
         reasoning_effort=None,
+        project_id=None,
+        folder_id=None,
+        timezone="UTC",
+        disabled_mcp_tools=None,
+        auto_complete=False,
+        notifications_enabled=True,
     )
     svc = TriggerService(AsyncMock(), TEST_WORKSPACE_ID)
-    svc.get_or_404 = AsyncMock(return_value=trigger)
+    svc.repository.get_for_update = AsyncMock(return_value=trigger)
     svc.db.get = AsyncMock(return_value=MagicMock(is_archived=False))  # the agent
     svc.model_service = AsyncMock()  # model availability is not under test here
     svc.thread_service = MagicMock(
@@ -50,6 +56,20 @@ async def test_run_now_launches_without_an_oauth_gate(monkeypatch):
     )
     monkeypatch.setattr(
         triggers_mod, "ThreadService", MagicMock(return_value=svc.thread_service)
+    )
+    monkeypatch.setattr(
+        triggers_mod,
+        "WorkspaceRepository",
+        MagicMock(
+            return_value=MagicMock(
+                get_membership=AsyncMock(
+                    return_value=MagicMock(role=WorkspaceRole.member, team_id=None)
+                )
+            )
+        ),
+    )
+    monkeypatch.setattr(
+        triggers_mod, "ModelService", MagicMock(return_value=AsyncMock())
     )
     monkeypatch.setattr(
         triggers_mod,

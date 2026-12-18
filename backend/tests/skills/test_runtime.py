@@ -282,9 +282,11 @@ async def test_skill_index_is_rebuilt_every_run(in_memory_runtime):
 
 @pytest.mark.asyncio
 async def test_sandbox_agent_gets_skills_uploaded_and_listed(in_memory_runtime):
-    from tests.runtime.test_agent_behaviour import build_sandbox_agent
+    from tests.runtime.test_agent_behaviour import build_sandbox_agent, touch_sandbox
 
-    agent, model, sandbox = build_sandbox_agent(script=["done"], skills=[REPORT])
+    agent, model, sandbox = build_sandbox_agent(
+        script=[touch_sandbox(), "done"], skills=[REPORT]
+    )
 
     await collect(agent, "hello")
 

@@ -40,6 +40,7 @@ from app.agents.models import (
     AgentTeamDB,
     AgentUserPermissionDB,
 )
+from app.realtime.models import WorkspaceEventOutboxDB
 from app.skills.models import AgentSkillDB
 
 
@@ -74,6 +75,8 @@ AGENT_TABLES = _fk_closure(
         # Skills reach the agent detail read (`skills` hydration) and the
         # config save; the closure pulls `skills` in through the link table.
         AgentSkillDB.__table__,
+        # Agent and skill writes stage a workspace event in the outbox.
+        WorkspaceEventOutboxDB.__table__,
     ]
 )
 

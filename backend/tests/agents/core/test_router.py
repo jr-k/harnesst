@@ -85,7 +85,12 @@ def test_create_agent(client: TestClient, mock_db, editor_user):
 
     mock_db.execute.side_effect = execute_side_effect
 
-    response = client.post("/agents/", json=agent_data)
+    # The Harnesst server binding needs a real MCP server row.
+    with patch(
+        "app.agents.core.service.AgentService._with_harnesst_server",
+        new=AsyncMock(side_effect=lambda configs, _owner: configs),
+    ):
+        response = client.post("/agents/", json=agent_data)
 
     assert response.status_code == 201
     data = response.json()
@@ -539,6 +544,7 @@ def test_list_agent_threads_as_owner(client: TestClient, mock_db, current_user):
                     False,
                     "viewer@test.com",
                     "Viewer Name",
+                    False,
                 )
             ]
         ),
@@ -605,6 +611,7 @@ def test_list_agent_threads_as_workspace_admin(client: TestClient, mock_db):
                     False,
                     "creator@test.com",
                     "Creator",
+                    False,
                 )
             ]
         ),

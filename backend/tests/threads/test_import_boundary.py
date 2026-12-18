@@ -7,6 +7,9 @@ encoding (`threads/serialization.py` + the AI-SDK adapter); this test keeps it
 from growing back. It parses the sources rather than importing them so a
 transitive import elsewhere cannot mask a direct one here, and it resolves
 relative imports (`from ..runtime.protocol import …`) to their absolute name.
+
+Reading checkpoints is allowed: rewind copies one as the new head and
+transcript search reads the raw messages, neither of which encodes them.
 """
 
 import ast
@@ -15,7 +18,7 @@ from pathlib import Path
 import app.threads
 
 
-FORBIDDEN_PREFIXES = ("app.runtime.protocol", "app.runtime.checkpoints")
+FORBIDDEN_PREFIXES = ("app.runtime.protocol",)
 
 
 def _resolve_relative(package: str, level: int, module: str | None) -> str:
@@ -63,6 +66,6 @@ def test_threads_module_does_not_encode_the_conversation():
         if name.startswith(FORBIDDEN_PREFIXES)
     }
     assert not offenders, (
-        "app/threads must not read or encode the transcript; that lives in "
+        "app/threads must not encode the transcript; that lives in "
         f"app/runtime/protocol/. Offending imports: {sorted(offenders)}"
     )

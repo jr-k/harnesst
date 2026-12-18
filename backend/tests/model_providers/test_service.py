@@ -10,7 +10,11 @@ from app.exceptions import (
     ModelUnavailableError,
     NotFoundError,
 )
-from app.model_providers.models import ModelDB, ModelProviderCredentialDB
+from app.model_providers.models import (
+    ModelDB,
+    ModelProviderCatalogEntryDB,
+    ModelProviderCredentialDB,
+)
 from app.model_providers.service import ModelService
 from app.model_providers.whitelist import SupportedModel
 from tests.conftest import TEST_WORKSPACE_ID
@@ -41,6 +45,9 @@ def _service(rows: list[ModelDB]) -> ModelService:
     service.repository.list_all.return_value = rows
     service.credential_repository = AsyncMock()
     service.credential_repository.list_api_keys.return_value = {}
+    service.credential_repository.list_base_urls.return_value = {}
+    service.catalog_repository = AsyncMock()
+    service.catalog_repository.list_all.return_value = []
     by_key = {(r.provider, r.model_id): r for r in rows}
 
     async def get_by(
@@ -76,6 +83,10 @@ def _patched_sources():
             AsyncMock(return_value=WHITELIST),
         ),
         patch("app.model_providers.service.provider_api_keys", return_value=KEYS),
+        patch(
+            "app.model_providers.service.WorkspaceService.get_model_access",
+            AsyncMock(return_value=(True, True)),
+        ),
     ):
         yield
 
@@ -93,7 +104,11 @@ async def test_ensure_available_resolves_enabled_model():
         ([], None, "no model is set"),
         ([], "not-a-model", "not in the supported model catalog"),
         # In the whitelist but its provider has no key configured.
-        ([_row("google", "gemini-3-pro-preview")], "gemini-3-pro-preview", "API key"),
+        (
+            [_row("google", "gemini-3-pro-preview")],
+            "gemini-3-pro-preview",
+            "provider 'google' is not configured",
+        ),
         # Key configured but no enablement row (absent = disabled)…
         ([], "claude-sonnet-5", "disabled by a workspace admin"),
         # …or an explicit disable.
@@ -199,6 +214,7 @@ async def test_set_enabled_creates_the_opt_in_row(tmp_path):
             tables=[
                 ModelDB.__table__,
                 ModelProviderCredentialDB.__table__,
+                ModelProviderCatalogEntryDB.__table__,
             ],
         )
 
@@ -281,6 +297,7 @@ async def test_default_flag_lifecycle(tmp_path):
             tables=[
                 ModelDB.__table__,
                 ModelProviderCredentialDB.__table__,
+                ModelProviderCatalogEntryDB.__table__,
             ],
         )
 

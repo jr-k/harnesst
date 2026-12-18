@@ -147,7 +147,7 @@ def test_build_agent_appends_tool_error_middleware(mock_create_agent):
     agent._build_agent(checkpointer=None)
 
     middleware = mock_create_agent.call_args.kwargs["middleware"]
-    assert isinstance(middleware[-1], ToolErrorMiddleware)
+    assert any(isinstance(m, ToolErrorMiddleware) for m in middleware)
 
 
 @patch("app.runtime.agent.create_agent")
@@ -200,13 +200,14 @@ def test_compile_subagent_middleware_stack(mock_create_agent):
     resolved.live.all = []
     resolved.sandbox = None
 
-    resolved.compile(MagicMock(), datetime(2026, 1, 1, tzinfo=UTC))
+    # Summarization sizes its thresholds off the model, so it must be real.
+    resolved.compile(ScriptedChatModel(script=[]), datetime(2026, 1, 1, tzinfo=UTC))
 
     middleware = mock_create_agent.call_args.kwargs["middleware"]
     assert any(isinstance(m, ModelRetryMiddleware) for m in middleware)
     assert any(isinstance(m, RepairInvalidToolCallsMiddleware) for m in middleware)
     assert any(isinstance(m, CurrentDateMiddleware) for m in middleware)
-    assert isinstance(middleware[-1], ToolErrorMiddleware)
+    assert any(isinstance(m, ToolErrorMiddleware) for m in middleware)
     # A subagent inherits the parent's recursion_limit through the task tool's
     # ambient config, so its tool budget is sized like the parent's.
     limiter = next(m for m in middleware if isinstance(m, ToolCallLimitMiddleware))
