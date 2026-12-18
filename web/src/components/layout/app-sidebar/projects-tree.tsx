@@ -683,9 +683,7 @@ function ProjectResources({
 	const threadEntries = groupTriggerThreads(
 		threads,
 		`${project.id}:${folderId ?? "root"}`,
-	);
-	const triggers = project.triggers.filter(
-		(trigger) => trigger.folderId === folderId,
+		project.triggers.filter((trigger) => trigger.folderId === folderId),
 	);
 	const toggleReadState = async (thread: ProjectThread) => {
 		try {
@@ -853,6 +851,7 @@ function ProjectResources({
 	const renderTriggerGroup = (group: ProjectTriggerGroup) => {
 		const isOpen = expanded.has(group.key);
 		const name = group.name ?? t("triggerFallbackName");
+		const { trigger } = group;
 		const shown = Math.min(
 			group.threads.length,
 			shownByGroup[group.key] ?? TRIGGER_GROUP_PAGE_SIZE,
@@ -904,6 +903,22 @@ function ProjectResources({
 								icon: <AlarmClock />,
 								href: `/triggers/${group.triggerId}`,
 							},
+							...(trigger?.canManage
+								? [
+										{
+											label: t("moveTrigger"),
+											icon: <FolderInput />,
+											onClick: () => {
+												onMoveTrigger({
+													id: trigger.id,
+													name: trigger.name,
+													projectId: project.id,
+													folderId: trigger.folderId,
+												});
+											},
+										},
+									]
+								: []),
 						]}
 					/>
 				</div>
@@ -1081,47 +1096,6 @@ function ProjectResources({
 					? renderThread(entry.thread)
 					: renderTriggerGroup(entry.group),
 			)}
-			{triggers.map((trigger) => (
-				<li key={trigger.id} className="group/resource relative">
-					<Link
-						href={`/triggers/${trigger.id}`}
-						onClick={closeMobile}
-						className="flex h-8 items-center gap-2 rounded-[6px] px-1.5 pr-7 text-[11.5px] text-sidebar-foreground hover:bg-sidebar-hover"
-					>
-						<AlarmClock className="size-3.5 shrink-0 text-sidebar-muted-highlight" />
-						<span className="truncate">{trigger.name}</span>
-					</Link>
-					{trigger.canManage && (
-						<DropdownMenu
-							side="right"
-							align="start"
-							trigger={
-								<button
-									type="button"
-									aria-label={t("moreOptions", { name: trigger.name })}
-									className="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-sidebar-muted opacity-0 hover:bg-sidebar-accent group-hover/resource:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
-								>
-									<MoreVertical className="size-3.5" />
-								</button>
-							}
-							items={[
-								{
-									label: t("moveTrigger"),
-									icon: <FolderInput />,
-									onClick: () => {
-										onMoveTrigger({
-											id: trigger.id,
-											name: trigger.name,
-											projectId: project.id,
-											folderId: trigger.folderId,
-										});
-									},
-								},
-							]}
-						/>
-					)}
-				</li>
-			))}
 		</ul>
 	);
 }

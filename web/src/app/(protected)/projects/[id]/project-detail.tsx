@@ -122,7 +122,6 @@ import type {
 	ProjectDetail,
 	ProjectFolder,
 	ProjectThread,
-	ProjectTrigger,
 } from "@/types/projects";
 import {
 	SettingsGroup,
@@ -747,6 +746,7 @@ function TriggerGroupRow({
 	selectionMode,
 	onToggleSelected,
 	onSelectAll,
+	onMoveTrigger,
 	renderThread,
 }: {
 	group: ProjectTriggerGroup;
@@ -760,9 +760,12 @@ function TriggerGroupRow({
 	selectionMode: boolean;
 	onToggleSelected: () => void;
 	onSelectAll: () => void;
+	/** Unset when the user cannot place the trigger. */
+	onMoveTrigger?: () => void;
 	renderThread: (thread: ProjectThread) => ReactNode;
 }) {
 	const t = useTranslations("projects.detail.triggerGroup");
+	const tDetail = useTranslations("projects.detail");
 	const name = group.name ?? t("fallbackName");
 	const total = group.threads.length;
 	const pageCount = Math.max(1, Math.ceil(total / TRIGGER_GROUP_PAGE_SIZE));
@@ -831,6 +834,15 @@ function TriggerGroupRow({
 							icon: <AlarmClock />,
 							href: `/triggers/${group.triggerId}`,
 						},
+						...(onMoveTrigger
+							? [
+									{
+										label: tDetail("menu.moveTrigger"),
+										icon: <FolderInput />,
+										onClick: onMoveTrigger,
+									},
+								]
+							: []),
 						...(selectable
 							? [
 									{
@@ -843,7 +855,7 @@ function TriggerGroupRow({
 					]}
 				/>
 			</div>
-			{open && (
+			{open && total > 0 && (
 				<div className="border-t border-hairline bg-hover/30 dark:border-white/[0.06] dark:bg-white/[0.012]">
 					<div className="ml-7 border-l border-hairline dark:border-white/[0.06] [&>*+*]:border-t [&>*+*]:border-hairline dark:[&>*+*]:border-white/[0.06]">
 						{pageThreads.map(renderThread)}
@@ -884,53 +896,6 @@ function TriggerGroupRow({
 						</div>
 					)}
 				</div>
-			)}
-		</div>
-	);
-}
-
-function TriggerRow({
-	trigger,
-	onMove,
-}: {
-	trigger: ProjectTrigger;
-	onMove: () => void;
-}) {
-	const t = useTranslations("projects.detail");
-	return (
-		<div className={rowClass}>
-			<SettingsIconTile className="border-warning/20 bg-warning-bg text-warning">
-				<AlarmClock className="size-4" />
-			</SettingsIconTile>
-			<Link
-				href={`/triggers/${trigger.id}`}
-				className="min-w-0 flex-1 self-stretch py-2.5"
-			>
-				<span className="block truncate text-[13.5px] font-medium text-foreground">
-					{trigger.name}
-				</span>
-				<span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-subtle dark:text-panel-body">
-					<span
-						aria-hidden
-						className={cn(
-							"size-1.5 rounded-full",
-							trigger.isActive ? "bg-emerald-500" : "bg-faint",
-						)}
-					/>
-					{trigger.isActive ? t("triggerActive") : t("triggerPaused")}
-				</span>
-			</Link>
-			{trigger.canManage && (
-				<DropdownMenu
-					trigger={<ResourceMenuButton label={trigger.name} />}
-					items={[
-						{
-							label: t("menu.moveTrigger"),
-							icon: <FolderInput />,
-							onClick: onMove,
-						},
-					]}
-				/>
 			)}
 		</div>
 	);
@@ -1025,12 +990,14 @@ function ProjectTreeNavigation({
 
 	const childCount = (key: string) =>
 		(normalized.foldersByParent.get(key)?.length ?? 0) +
-		(normalized.threadsByFolder.get(key)?.length ?? 0);
+		(normalized.threadsByFolder.get(key)?.length ?? 0) +
+		(normalized.triggersByFolder.get(key)?.length ?? 0);
 
 	const renderThreads = (parentKey: string, depth: number) =>
 		groupTriggerThreads(
 			normalized.threadsByFolder.get(parentKey) ?? [],
 			parentKey,
+			normalized.triggersByFolder.get(parentKey) ?? [],
 		).map((entry) =>
 			entry.kind === "thread"
 				? renderThread(entry.thread, parentKey, depth, false)
@@ -1745,7 +1712,11 @@ export default function ProjectDetailView({
 	};
 
 	const visibleThreads = needle ? [] : threads;
-	const threadEntries = groupTriggerThreads(visibleThreads, currentKey);
+	const threadEntries = groupTriggerThreads(
+		visibleThreads,
+		currentKey,
+		needle ? [] : triggers,
+	);
 	// Bundled conversations keep their selection while their group is closed.
 	const orderedThreads = threadEntries.flatMap((entry) =>
 		entry.kind === "thread" ? [entry.thread] : entry.group.threads,
@@ -1940,18 +1911,26 @@ export default function ProjectDetailView({
 			"",
 		);
 		return [
+			...(group.trigger && !group.trigger.isActive
+				? [t("triggerPaused")]
+				: []),
 			t("counts.conversations", { count: group.threads.length }),
 			...(unread > 0 ? [t("triggerGroup.unread", { count: unread })] : []),
 			...(open > 0 ? [t("triggerGroup.open", { count: open })] : []),
-			t("triggerGroup.latest", {
-				date: new Date(latest).toLocaleDateString(locale, {
-					month: "short",
-					day: "numeric",
-				}),
-			}),
+			...(latest
+				? [
+						t("triggerGroup.latest", {
+							date: new Date(latest).toLocaleDateString(locale, {
+								month: "short",
+								day: "numeric",
+							}),
+						}),
+					]
+				: []),
 		].join(" / ");
 	};
 	const renderTriggerGroup = (group: ProjectTriggerGroup) => {
+		const { trigger } = group;
 		const groupIds = group.threads.filter(isSelectable).map((thread) => thread.id);
 		const groupSelected =
 			groupIds.length > 0 && groupIds.every((id) => selection.isSelected(id));
@@ -1982,24 +1961,22 @@ export default function ProjectDetailView({
 				onSelectAll={() => {
 					selection.setMany(groupIds, true);
 				}}
+				onMoveTrigger={
+					trigger?.canManage
+						? () => {
+								setMovingTrigger({
+									id: trigger.id,
+									name: trigger.name,
+									projectId: detail.id,
+									folderId: trigger.folderId,
+								});
+							}
+						: undefined
+				}
 				renderThread={(thread) => renderThread(thread, true)}
 			/>
 		);
 	};
-	const renderTrigger = (trigger: ProjectTrigger) => (
-		<TriggerRow
-			key={trigger.id}
-			trigger={trigger}
-			onMove={() => {
-				setMovingTrigger({
-					id: trigger.id,
-					name: trigger.name,
-					projectId: detail.id,
-					folderId: trigger.folderId,
-				});
-			}}
-		/>
-	);
 
 	const bulkBar = selectableThreadIds.length > 0 && (
 		<BulkActionBar
@@ -2125,7 +2102,6 @@ export default function ProjectDetailView({
 				bulkBar && <div className="mb-2">{bulkBar}</div>,
 				visibleThreads.length,
 			)}
-			{resourceSection(t("sections.triggers"), triggers.map(renderTrigger))}
 		</>
 	);
 

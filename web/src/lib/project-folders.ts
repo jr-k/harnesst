@@ -7,6 +7,7 @@ import type {
 import { compareLabels } from "@/lib/sort-labels";
 import {
 	groupByTrigger,
+	triggerGroupKey,
 	type TriggerGroup,
 	type TriggerGroupEntry,
 } from "@/lib/trigger-groups";
@@ -41,13 +42,54 @@ export function compareThreads(left: ProjectThread, right: ProjectThread) {
 
 export { TRIGGER_GROUP_PAGE_SIZE } from "@/lib/trigger-groups";
 
-export type ProjectTriggerGroup = TriggerGroup<ProjectThread>;
+export interface ProjectTriggerGroup extends TriggerGroup<ProjectThread> {
+	/** Unset when the trigger is placed elsewhere than its conversations. */
+	trigger: ProjectTrigger | null;
+}
 
+export type ProjectThreadEntry = TriggerGroupEntry<
+	ProjectThread,
+	ProjectTriggerGroup
+>;
+
+/** Every trigger placed in this folder is a group, even one with no
+ * conversation here; those come after the conversations. */
 export function groupTriggerThreads(
 	threads: ProjectThread[],
 	scope: string,
-): TriggerGroupEntry<ProjectThread>[] {
-	return groupByTrigger(threads, scope, (thread) => thread.triggerName);
+	triggers: ProjectTrigger[],
+): ProjectThreadEntry[] {
+	const pending = new Map(triggers.map((trigger) => [trigger.id, trigger]));
+	const entries: ProjectThreadEntry[] = groupByTrigger(
+		threads,
+		scope,
+		(thread) => thread.triggerName,
+		new Set(pending.keys()),
+	).map((entry) => {
+		if (entry.kind === "thread") return entry;
+		const trigger = pending.get(entry.group.triggerId) ?? null;
+		pending.delete(entry.group.triggerId);
+		return {
+			kind: "trigger",
+			group: { ...entry.group, name: trigger?.name ?? entry.group.name, trigger },
+		};
+	});
+	const empty = [...pending.values()].sort((left, right) =>
+		compareLabels(left.name, right.name),
+	);
+	for (const trigger of empty) {
+		entries.push({
+			kind: "trigger",
+			group: {
+				key: triggerGroupKey(scope, trigger.id),
+				triggerId: trigger.id,
+				name: trigger.name,
+				threads: [],
+				trigger,
+			},
+		});
+	}
+	return entries;
 }
 
 export interface NormalizedProjectTree {
