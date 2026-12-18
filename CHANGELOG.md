@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.68](https://github.com/jr-k/harnesst/compare/v2026.12.67...v2026.12.68) (2026-12-18)
+
+
+### Features
+
+* **projects:** show triggers as conversation groups, even before they fire ([83b4177](https://github.com/jr-k/harnesst/commit/83b41779f7ff35b8a25e2df26397997dff91e5e7))
+
 ## [2026.12.67](https://github.com/jr-k/harnesst/compare/v2026.12.66...v2026.12.67) (2026-12-18)
 
 
