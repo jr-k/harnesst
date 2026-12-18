@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.69](https://github.com/jr-k/harnesst/compare/v2026.12.68...v2026.12.69) (2026-12-18)
+
+
+### Bug Fixes
+
+* **mcp-servers:** keep account actions right-aligned with the menu beside them ([cb328a7](https://github.com/jr-k/harnesst/commit/cb328a7a5bbdf38460b0a31d47c6d20800e9788e))
+
 ## [2026.12.68](https://github.com/jr-k/harnesst/compare/v2026.12.67...v2026.12.68) (2026-12-18)
 
 
