@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.66](https://github.com/jr-k/harnesst/compare/v2026.12.65...v2026.12.66) (2026-12-18)
+
+
+### Features
+
+* **codebases:** code workspace for Git repositories and local folders ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+* **mcp:** connect several OAuth accounts to one MCP server ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+* **models:** fall back to the other credential when one is out of quota ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+* **projects:** per-user home file for each project ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+* **sandbox:** default sandbox image with Git, Docker CLI and common toolchains, published with each release ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+* **sidebar:** conversations, projects and code modes with an unread filter ([6be0c6c](https://github.com/jr-k/harnesst/commit/6be0c6cbccddbce2519b52c8ca9d91e5188b60bd))
+
 ## [2026.12.65](https://github.com/jr-k/harnesst/compare/v2026.12.64...v2026.12.65) (2026-12-16)
 
 
