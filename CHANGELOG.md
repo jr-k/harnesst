@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026.12.70](https://github.com/jr-k/harnesst/compare/v2026.12.69...v2026.12.70) (2026-12-20)
+
+
+### Features
+
+* **projects:** file actions menu in the context tree (rename or move, duplicate, download, copy path, delete) ([d5d5ea5](https://github.com/jr-k/harnesst/commit/d5d5ea58ceca7b822093abb9d4c7ffb10aa85ca6))
+* **projects:** upload PDF, Office, image and text files to project context ([d5d5ea5](https://github.com/jr-k/harnesst/commit/d5d5ea58ceca7b822093abb9d4c7ffb10aa85ca6))
+* **projects:** view uploaded context files inline (PDF, slides, sheets, images, code) ([d5d5ea5](https://github.com/jr-k/harnesst/commit/d5d5ea58ceca7b822093abb9d4c7ffb10aa85ca6))
+
 ## [2026.12.69](https://github.com/jr-k/harnesst/compare/v2026.12.68...v2026.12.69) (2026-12-18)
 
 
