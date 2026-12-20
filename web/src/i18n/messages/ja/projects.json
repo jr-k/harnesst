@@ -27,7 +27,10 @@
 		"createDescription": "フォルダーを入れ子にするには / を使います（例: specs/backend）。",
 		"pathLabel": "フォルダーのパス",
 		"moveSubmit": "フォルダーを移動",
-		"createSubmit": "フォルダーを作成"
+		"createSubmit": "フォルダーを作成",
+		"fileTitle": "ファイル名の変更または移動",
+		"fileDescription": "/ を使うと別のフォルダに移動できます。アップロードしたファイルの拡張子は変更できません。",
+		"filePathLabel": "ファイルのパス"
 	},
 	"list": {
 		"title": "プロジェクト",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "ToDo リスト",
-		"table": "表"
+		"table": "表",
+		"document": "ドキュメント"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} 完了",
@@ -276,13 +280,18 @@
 			"renameOrMove": "名前変更または移動",
 			"changeColor": "色を変更",
 			"deleteFolder": "フォルダーを削除",
-			"label": "コンテキストファイル"
+			"label": "コンテキストファイル",
+			"uploadFiles": "ファイルをアップロード",
+			"duplicate": "複製",
+			"download": "ダウンロード",
+			"copyPath": "パスをコピー"
 		},
 		"kindFilters": {
 			"all": "すべてのファイル",
 			"markdown": "Markdown ファイル",
 			"todo": "ToDo リスト",
-			"table": "表"
+			"table": "表",
+			"document": "ドキュメント"
 		},
 		"loadFailed": "コンテキストファイルを読み込めませんでした。",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "コンテキストファイルを選択",
 		"emptyDescription": "Markdown ファイル、ToDo リスト、表によって、エージェントはプロジェクトの知識を継続的に参照できます。",
 		"drawerDescription": "エージェントと共有している Markdown ファイル、ToDo リスト、表です。",
-		"contextFile": "コンテキストファイル"
+		"contextFile": "コンテキストファイル",
+		"uploading": "{count, plural, other {# 件のファイルをアップロード中}}",
+		"uploaded": "{count, plural, other {# 件のファイルをアップロードしました。}}",
+		"uploadFailed": "{name} をアップロードできませんでした。",
+		"duplicated": "ファイルを複製しました。",
+		"duplicateFailed": "ファイルを複製できませんでした。",
+		"downloadFailed": "ファイルをダウンロードできませんでした。",
+		"pathCopied": "パスをコピーしました。",
+		"copyPathFailed": "パスをコピーできませんでした。"
 	},
 	"detail": {
 		"untitledConversation": "無題の会話",
@@ -489,6 +506,36 @@
 			"instructions": "指示",
 			"instructionsTitle": "プロジェクトの指示",
 			"notShown": "{count, plural, other {ほかに # 件の結果は表示されていません}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word 文書",
+			"powerpoint": "PowerPoint プレゼンテーション",
+			"excel": "Excel ブック",
+			"image": "画像",
+			"text": "テキストファイル"
+		},
+		"pages": "{count, plural, other {# ページ}}",
+		"slides": "{count, plural, other {# スライド}}",
+		"sheets": "{count, plural, other {# シート}}",
+		"openOriginal": "元のファイルを開く",
+		"download": "ダウンロード",
+		"noText": "このファイルからテキストを抽出できませんでした。",
+		"pdfHint": "エージェントは抽出されたテキストを読み、レイアウトや画像が必要なときは PDF 自体を開けます。",
+		"convertedHint": "ファイルから抽出したテキストです。エージェントはこれを読みます。",
+		"noTextHint": "この PDF にはテキストレイヤーがありません。エージェントは PDF 自体を開いて読み取ります。",
+		"imageHint": "エージェントはファイルを開くとこの画像を確認できます。",
+		"textHint": "エージェントはこのファイルをそのまま読みます。",
+		"presentationHint": "エージェントはスライドから抽出されたテキストを読みます。",
+		"loading": "ファイルを読み込み中…",
+		"previewFailed": "このファイルはプレビューできません。",
+		"imageFailed": "ブラウザでこの画像を表示できません。ダウンロードして開いてください。",
+		"views": {
+			"preview": "プレビュー",
+			"text": "抽出テキスト",
+			"source": "ソース"
 		}
 	}
 }

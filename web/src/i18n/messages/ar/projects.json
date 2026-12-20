@@ -27,7 +27,10 @@
 		"createDescription": "استخدم / لتضمين المجلدات بعضها في بعض، مثل specs/backend.",
 		"pathLabel": "مسار المجلد",
 		"moveSubmit": "نقل المجلد",
-		"createSubmit": "إنشاء المجلد"
+		"createSubmit": "إنشاء المجلد",
+		"fileTitle": "إعادة تسمية الملف أو نقله",
+		"fileDescription": "استخدم / لنقله إلى مجلد آخر. يحتفظ الملف المرفوع بامتداده.",
+		"filePathLabel": "مسار الملف"
 	},
 	"list": {
 		"title": "المشاريع",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "قائمة مهام",
-		"table": "جدول"
+		"table": "جدول",
+		"document": "مستند"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} منجزة",
@@ -276,13 +280,18 @@
 			"renameOrMove": "إعادة التسمية أو النقل",
 			"changeColor": "تغيير اللون",
 			"deleteFolder": "حذف المجلد",
-			"label": "ملفات السياق"
+			"label": "ملفات السياق",
+			"uploadFiles": "رفع ملفات",
+			"duplicate": "تكرار",
+			"download": "تنزيل",
+			"copyPath": "نسخ المسار"
 		},
 		"kindFilters": {
 			"all": "جميع الملفات",
 			"markdown": "ملفات Markdown",
 			"todo": "قوائم المهام",
-			"table": "الجداول"
+			"table": "الجداول",
+			"document": "المستندات"
 		},
 		"loadFailed": "تعذّر تحميل ملف السياق.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "اختر ملف سياق",
 		"emptyDescription": "تمنح ملفات Markdown وقوائم المهام والجداول الوكيلَ معرفة دائمة بالمشروع.",
 		"drawerDescription": "ملفات Markdown وقوائم المهام والجداول المشتركة مع الوكيل.",
-		"contextFile": "ملف سياق"
+		"contextFile": "ملف سياق",
+		"uploading": "جارٍ رفع {count, plural, zero {لا ملفات} one {ملف واحد} two {ملفين} few {# ملفات} many {# ملفًا} other {# ملف}}",
+		"uploaded": "{count, plural, zero {لم يُرفع أي ملف.} one {تم رفع الملف.} two {تم رفع ملفين.} few {تم رفع # ملفات.} many {تم رفع # ملفًا.} other {تم رفع # ملف.}}",
+		"uploadFailed": "تعذّر رفع {name}.",
+		"duplicated": "تم تكرار الملف.",
+		"duplicateFailed": "تعذّر تكرار الملف.",
+		"downloadFailed": "تعذّر تنزيل الملف.",
+		"pathCopied": "تم نسخ المسار.",
+		"copyPathFailed": "تعذّر نسخ المسار."
 	},
 	"detail": {
 		"untitledConversation": "محادثة بلا عنوان",
@@ -489,6 +506,36 @@
 			"instructions": "التعليمات",
 			"instructionsTitle": "تعليمات المشروع",
 			"notShown": "{count, plural, zero {لا توجد نتائج مخفية} one {نتيجة أخرى غير معروضة} two {نتيجتان أخريان غير معروضتين} few {# نتائج أخرى غير معروضة} many {# نتيجة أخرى غير معروضة} other {# نتيجة أخرى غير معروضة}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "مستند Word",
+			"powerpoint": "عرض PowerPoint",
+			"excel": "مصنف Excel",
+			"image": "صورة",
+			"text": "ملف نصي"
+		},
+		"pages": "{count, plural, zero {لا صفحات} one {صفحة واحدة} two {صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}}",
+		"slides": "{count, plural, zero {لا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}",
+		"sheets": "{count, plural, zero {لا أوراق} one {ورقة واحدة} two {ورقتان} few {# أوراق} many {# ورقة} other {# ورقة}}",
+		"openOriginal": "فتح الأصل",
+		"download": "تنزيل",
+		"noText": "تعذّر استخراج أي نص من هذا الملف.",
+		"pdfHint": "يقرأ الوكيل النص المستخرج، ويمكنه فتح ملف PDF بنفسه لرؤية التخطيط والصور.",
+		"convertedHint": "نص مستخرج من الملف، وهو ما يقرؤه الوكيل.",
+		"noTextHint": "لا يحتوي ملف PDF هذا على طبقة نصية. يفتح الوكيل ملف PDF نفسه لقراءته.",
+		"imageHint": "يرى الوكيل هذه الصورة عندما يفتح الملف.",
+		"textHint": "يقرأ الوكيل هذا الملف كما هو.",
+		"presentationHint": "يقرأ الوكيل النص المستخرج من الشرائح.",
+		"loading": "جارٍ تحميل الملف…",
+		"previewFailed": "تعذّرت معاينة هذا الملف.",
+		"imageFailed": "لا يستطيع المتصفح عرض هذه الصورة. نزّلها لفتحها.",
+		"views": {
+			"preview": "معاينة",
+			"text": "النص المستخرج",
+			"source": "المصدر"
 		}
 	}
 }

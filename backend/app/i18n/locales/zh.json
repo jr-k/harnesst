@@ -707,5 +707,21 @@
 	"a todo list of this project": "此项目中的待办清单",
 	"a todo item of this project": "此项目中的待办事项",
 	"a context file, todo item or table row of this project": "此项目中的上下文文件、待办事项或表格行",
-	"link to that table": "链接到该表格"
+	"link to that table": "链接到该表格",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "上传的上下文文件最多只能包含 {MAX_DOCUMENT_BYTES} 字节",
+	"{name} is not a valid text file": "{name} 不是有效的文本文件",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "支持的文件包括 PDF、Word (.docx)、PowerPoint (.pptx)、Excel (.xlsx)、图片（PNG、JPEG、GIF、WebP）和文本文件",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "无法读取 {name}。请确认它是有效的 {format} 文件且未损坏。",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "{name} 的文本超过 {MAX_DOCUMENT_TEXT_BYTES} 字节，请将其拆分为更小的文件",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "图片最多只能包含 {MAX_IMAGE_BYTES} 字节",
+	"{name} is not a valid image": "{name} 不是有效的图片",
+	"{name} is not a valid {image_format} image": "{name} 不是有效的 {image_format} 图片",
+	"{name} is not a valid Office file": "{name} 不是有效的 Office 文件",
+	"{name} expands beyond the size limit": "{name} 解压后超出大小限制",
+	"Password-protected PDFs are not supported": "不支持受密码保护的 PDF",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "项目中上传文件的文本总计最多只能包含 {MAX_PROJECT_DOCUMENT_TEXT_BYTES} 字节",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "项目中上传的文件总计最多只能包含 {MAX_PROJECT_ORIGINAL_BYTES} 字节",
+	"A document is created by uploading its file": "文档需通过上传其文件来创建",
+	"An uploaded document cannot be edited; upload a new file instead": "上传的文档无法编辑，请改为上传新文件",
+	"A document keeps its file extension": "文档必须保留其文件扩展名"
 }

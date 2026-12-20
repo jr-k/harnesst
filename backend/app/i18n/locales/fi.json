@@ -707,5 +707,21 @@
 	"a todo list of this project": "tämän projektin tehtävälista",
 	"a todo item of this project": "tämän projektin tehtävä",
 	"a context file, todo item or table row of this project": "tämän projektin kontekstitiedosto, tehtävä tai taulukon rivi",
-	"link to that table": "linkittää kyseiseen taulukkoon"
+	"link to that table": "linkittää kyseiseen taulukkoon",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Ladatut kontekstitiedostot voivat sisältää enintään {MAX_DOCUMENT_BYTES} tavua",
+	"{name} is not a valid text file": "{name} ei ole kelvollinen tekstitiedosto",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Tuetut tiedostot ovat PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), kuvat (PNG, JPEG, GIF, WebP) ja tekstitiedostot",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "Tiedostoa {name} ei voitu lukea. Tarkista, että se on kelvollinen {format}-tiedosto eikä se ole vioittunut.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Tiedoston {name} teksti ylittää {MAX_DOCUMENT_TEXT_BYTES} tavua. Jaa se pienempiin tiedostoihin.",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Kuvat voivat sisältää enintään {MAX_IMAGE_BYTES} tavua",
+	"{name} is not a valid image": "{name} ei ole kelvollinen kuva",
+	"{name} is not a valid {image_format} image": "{name} ei ole kelvollinen {image_format}-kuva",
+	"{name} is not a valid Office file": "{name} ei ole kelvollinen Office-tiedosto",
+	"{name} expands beyond the size limit": "{name} ylittää kokorajan purettuna",
+	"Password-protected PDFs are not supported": "Salasanalla suojattuja PDF-tiedostoja ei tueta",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Projektiin ladattujen tiedostojen teksti voi olla yhteensä enintään {MAX_PROJECT_DOCUMENT_TEXT_BYTES} tavua",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Projektiin ladatut tiedostot voivat olla yhteensä enintään {MAX_PROJECT_ORIGINAL_BYTES} tavua",
+	"A document is created by uploading its file": "Dokumentti luodaan lataamalla sen tiedosto",
+	"An uploaded document cannot be edited; upload a new file instead": "Ladattua dokumenttia ei voi muokata. Lataa sen sijaan uusi tiedosto.",
+	"A document keeps its file extension": "Dokumentin on säilytettävä tiedostopäätteensä"
 }

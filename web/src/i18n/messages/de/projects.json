@@ -27,7 +27,10 @@
 		"createDescription": "Verwende /, um Ordner zu verschachteln, zum Beispiel specs/backend.",
 		"pathLabel": "Ordnerpfad",
 		"moveSubmit": "Ordner verschieben",
-		"createSubmit": "Ordner erstellen"
+		"createSubmit": "Ordner erstellen",
+		"fileTitle": "Datei umbenennen oder verschieben",
+		"fileDescription": "Mit / verschieben Sie sie in einen anderen Ordner. Eine hochgeladene Datei behält ihre Endung.",
+		"filePathLabel": "Dateipfad"
 	},
 	"list": {
 		"title": "Projekte",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Aufgabenliste",
-		"table": "Tabelle"
+		"table": "Tabelle",
+		"document": "Dokument"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} erledigt",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Umbenennen oder verschieben",
 			"changeColor": "Farbe ändern",
 			"deleteFolder": "Ordner löschen",
-			"label": "Kontextdateien"
+			"label": "Kontextdateien",
+			"uploadFiles": "Dateien hochladen",
+			"duplicate": "Duplizieren",
+			"download": "Herunterladen",
+			"copyPath": "Pfad kopieren"
 		},
 		"kindFilters": {
 			"all": "Alle Dateien",
 			"markdown": "Markdown-Dateien",
 			"todo": "Aufgabenlisten",
-			"table": "Tabellen"
+			"table": "Tabellen",
+			"document": "Dokumente"
 		},
 		"loadFailed": "Die Kontextdatei konnte nicht geladen werden.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Wähle eine Kontextdatei",
 		"emptyDescription": "Markdown-Dateien, Aufgabenlisten und Tabellen geben dem Agenten dauerhaftes Wissen über das Projekt.",
 		"drawerDescription": "Mit dem Agenten geteilte Markdown-Dateien, Aufgabenlisten und Tabellen.",
-		"contextFile": "Kontextdatei"
+		"contextFile": "Kontextdatei",
+		"uploading": "{count, plural, one {# Datei wird} other {# Dateien werden}} hochgeladen",
+		"uploaded": "{count, plural, one {Datei hochgeladen.} other {# Dateien hochgeladen.}}",
+		"uploadFailed": "{name} konnte nicht hochgeladen werden.",
+		"duplicated": "Datei dupliziert.",
+		"duplicateFailed": "Die Datei konnte nicht dupliziert werden.",
+		"downloadFailed": "Die Datei konnte nicht heruntergeladen werden.",
+		"pathCopied": "Pfad kopiert.",
+		"copyPathFailed": "Der Pfad konnte nicht kopiert werden."
 	},
 	"detail": {
 		"untitledConversation": "Unbenannte Unterhaltung",
@@ -489,6 +506,36 @@
 			"instructions": "Anweisungen",
 			"instructionsTitle": "Projektanweisungen",
 			"notShown": "{count, plural, one {# weiteres Ergebnis nicht angezeigt} other {# weitere Ergebnisse nicht angezeigt}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word-Dokument",
+			"powerpoint": "PowerPoint-Präsentation",
+			"excel": "Excel-Arbeitsmappe",
+			"image": "Bild",
+			"text": "Textdatei"
+		},
+		"pages": "{count, plural, one {# Seite} other {# Seiten}}",
+		"slides": "{count, plural, one {# Folie} other {# Folien}}",
+		"sheets": "{count, plural, one {# Blatt} other {# Blätter}}",
+		"openOriginal": "Original öffnen",
+		"download": "Herunterladen",
+		"noText": "Aus dieser Datei konnte kein Text extrahiert werden.",
+		"pdfHint": "Der Agent liest den extrahierten Text und kann das PDF selbst öffnen, um Layout und Bilder zu sehen.",
+		"convertedHint": "Aus der Datei extrahierter Text. Diesen liest der Agent.",
+		"noTextHint": "Dieses PDF hat keine Textebene. Der Agent öffnet das PDF selbst, um es zu lesen.",
+		"imageHint": "Der Agent sieht dieses Bild, wenn er die Datei öffnet.",
+		"textHint": "Der Agent liest diese Datei so, wie sie ist.",
+		"presentationHint": "Der Agent liest den aus den Folien extrahierten Text.",
+		"loading": "Datei wird geladen…",
+		"previewFailed": "Für diese Datei ist keine Vorschau möglich.",
+		"imageFailed": "Der Browser kann dieses Bild nicht anzeigen. Laden Sie es herunter, um es zu öffnen.",
+		"views": {
+			"preview": "Vorschau",
+			"text": "Extrahierter Text",
+			"source": "Quelltext"
 		}
 	}
 }

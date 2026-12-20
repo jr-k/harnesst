@@ -707,5 +707,21 @@
 	"a todo list of this project": "una lista de tareas de este proyecto",
 	"a todo item of this project": "una tarea de este proyecto",
 	"a context file, todo item or table row of this project": "un archivo de contexto, una tarea o una fila de tabla de este proyecto",
-	"link to that table": "vincularse a esa tabla"
+	"link to that table": "vincularse a esa tabla",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Los archivos de contexto subidos pueden contener como máximo {MAX_DOCUMENT_BYTES} bytes",
+	"{name} is not a valid text file": "{name} no es un archivo de texto válido",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Se admiten archivos PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), imágenes (PNG, JPEG, GIF, WebP) y archivos de texto",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "No se pudo leer {name}. Comprueba que sea un archivo {format} válido y que no esté dañado.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "El texto de {name} supera los {MAX_DOCUMENT_TEXT_BYTES} bytes; divídelo en archivos más pequeños",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Las imágenes pueden contener como máximo {MAX_IMAGE_BYTES} bytes",
+	"{name} is not a valid image": "{name} no es una imagen válida",
+	"{name} is not a valid {image_format} image": "{name} no es una imagen {image_format} válida",
+	"{name} is not a valid Office file": "{name} no es un archivo de Office válido",
+	"{name} expands beyond the size limit": "{name} supera el límite de tamaño al descomprimirse",
+	"Password-protected PDFs are not supported": "No se admiten PDF protegidos con contraseña",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "El texto de los archivos subidos a un proyecto puede contener como máximo {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes en total",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Los archivos subidos a un proyecto pueden contener como máximo {MAX_PROJECT_ORIGINAL_BYTES} bytes en total",
+	"A document is created by uploading its file": "Un documento se crea subiendo su archivo",
+	"An uploaded document cannot be edited; upload a new file instead": "Un documento subido no se puede editar; sube un archivo nuevo en su lugar",
+	"A document keeps its file extension": "Un documento conserva su extensión de archivo"
 }

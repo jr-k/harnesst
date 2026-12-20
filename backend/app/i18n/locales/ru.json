@@ -707,5 +707,21 @@
 	"a todo list of this project": "списком задач этого проекта",
 	"a todo item of this project": "задачей этого проекта",
 	"a context file, todo item or table row of this project": "файлом контекста, задачей или строкой таблицы этого проекта",
-	"link to that table": "ссылаться на эту таблицу"
+	"link to that table": "ссылаться на эту таблицу",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Размер загружаемого файла контекста не может превышать {MAX_DOCUMENT_BYTES} байт",
+	"{name} is not a valid text file": "{name} не является допустимым текстовым файлом",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Поддерживаются файлы PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), изображения (PNG, JPEG, GIF, WebP) и текстовые файлы",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "Не удалось прочитать {name}. Убедитесь, что это корректный файл {format} и он не повреждён.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Текст файла {name} превышает {MAX_DOCUMENT_TEXT_BYTES} байт. Разделите его на файлы меньшего размера.",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Размер изображения не может превышать {MAX_IMAGE_BYTES} байт",
+	"{name} is not a valid image": "{name} не является допустимым изображением",
+	"{name} is not a valid {image_format} image": "{name} не является допустимым изображением {image_format}",
+	"{name} is not a valid Office file": "{name} не является допустимым файлом Office",
+	"{name} expands beyond the size limit": "После распаковки {name} превышает допустимый размер",
+	"Password-protected PDFs are not supported": "PDF-файлы, защищённые паролем, не поддерживаются",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Общий объём текста загруженных файлов проекта не может превышать {MAX_PROJECT_DOCUMENT_TEXT_BYTES} байт",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Общий размер загруженных файлов проекта не может превышать {MAX_PROJECT_ORIGINAL_BYTES} байт",
+	"A document is created by uploading its file": "Документ создаётся загрузкой файла",
+	"An uploaded document cannot be edited; upload a new file instead": "Загруженный документ нельзя редактировать. Загрузите новый файл.",
+	"A document keeps its file extension": "Документ должен сохранять расширение файла"
 }

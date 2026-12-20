@@ -27,7 +27,10 @@
 		"createDescription": "Använd / för att nästla mappar, till exempel specs/backend.",
 		"pathLabel": "Mappens sökväg",
 		"moveSubmit": "Flytta mapp",
-		"createSubmit": "Skapa mapp"
+		"createSubmit": "Skapa mapp",
+		"fileTitle": "Byt namn på eller flytta filen",
+		"fileDescription": "Använd / för att flytta den till en annan mapp. En uppladdad fil behåller sitt filnamnstillägg.",
+		"filePathLabel": "Filsökväg"
 	},
 	"list": {
 		"title": "Projekt",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Att göra-lista",
-		"table": "Tabell"
+		"table": "Tabell",
+		"document": "Dokument"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} klara",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Byt namn eller flytta",
 			"changeColor": "Ändra färg",
 			"deleteFolder": "Ta bort mapp",
-			"label": "Kontextfiler"
+			"label": "Kontextfiler",
+			"uploadFiles": "Ladda upp filer",
+			"duplicate": "Duplicera",
+			"download": "Ladda ner",
+			"copyPath": "Kopiera sökväg"
 		},
 		"kindFilters": {
 			"all": "Alla filer",
 			"markdown": "Markdown-filer",
 			"todo": "Att göra-listor",
-			"table": "Tabeller"
+			"table": "Tabeller",
+			"document": "Dokument"
 		},
 		"loadFailed": "Kontextfilen kunde inte läsas in.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Välj en kontextfil",
 		"emptyDescription": "Markdown-filer, att göra-listor och tabeller ger agenten bestående kunskap om projektet.",
 		"drawerDescription": "Markdown-filer, att göra-listor och tabeller som delas med agenten.",
-		"contextFile": "Kontextfil"
+		"contextFile": "Kontextfil",
+		"uploading": "Laddar upp {count, plural, one {# fil} other {# filer}}",
+		"uploaded": "{count, plural, one {Filen har laddats upp.} other {# filer har laddats upp.}}",
+		"uploadFailed": "{name} kunde inte laddas upp.",
+		"duplicated": "Filen har duplicerats.",
+		"duplicateFailed": "Det gick inte att duplicera filen.",
+		"downloadFailed": "Det gick inte att ladda ner filen.",
+		"pathCopied": "Sökvägen har kopierats.",
+		"copyPathFailed": "Det gick inte att kopiera sökvägen."
 	},
 	"detail": {
 		"untitledConversation": "Namnlös konversation",
@@ -489,6 +506,36 @@
 			"instructions": "Instruktioner",
 			"instructionsTitle": "Projektinstruktioner",
 			"notShown": "{count, plural, one {# resultat till visas inte} other {# resultat till visas inte}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word-dokument",
+			"powerpoint": "PowerPoint-presentation",
+			"excel": "Excel-arbetsbok",
+			"image": "Bild",
+			"text": "Textfil"
+		},
+		"pages": "{count, plural, one {# sida} other {# sidor}}",
+		"slides": "{count, plural, one {# bild} other {# bilder}}",
+		"sheets": "{count, plural, one {# blad} other {# blad}}",
+		"openOriginal": "Öppna originalet",
+		"download": "Ladda ned",
+		"noText": "Det gick inte att extrahera text från filen.",
+		"pdfHint": "Agenten läser den extraherade texten och kan själv öppna PDF:en för layout och bilder.",
+		"convertedHint": "Text extraherad från filen. Det är den som agenten läser.",
+		"noTextHint": "Den här PDF-filen saknar textlager. Agenten öppnar själv PDF-filen för att läsa den.",
+		"imageHint": "Agenten ser den här bilden när den öppnar filen.",
+		"textHint": "Agenten läser filen som den är.",
+		"presentationHint": "Agenten läser texten som extraherats från bilderna.",
+		"loading": "Läser in filen…",
+		"previewFailed": "Det går inte att förhandsgranska den här filen.",
+		"imageFailed": "Webbläsaren kan inte visa den här bilden. Ladda ner den för att öppna den.",
+		"views": {
+			"preview": "Förhandsgranskning",
+			"text": "Extraherad text",
+			"source": "Källa"
 		}
 	}
 }

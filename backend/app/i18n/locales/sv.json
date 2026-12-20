@@ -707,5 +707,21 @@
 	"a todo list of this project": "en att göra-lista i det här projektet",
 	"a todo item of this project": "en att göra-punkt i det här projektet",
 	"a context file, todo item or table row of this project": "en kontextfil, att göra-punkt eller tabellrad i det här projektet",
-	"link to that table": "länka till den tabellen"
+	"link to that table": "länka till den tabellen",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Uppladdade kontextfiler får innehålla högst {MAX_DOCUMENT_BYTES} byte",
+	"{name} is not a valid text file": "{name} är inte en giltig textfil",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Filer som stöds är PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), bilder (PNG, JPEG, GIF, WebP) och textfiler",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "{name} kunde inte läsas. Kontrollera att det är en giltig {format}-fil och att den inte är skadad.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Texten i {name} är över {MAX_DOCUMENT_TEXT_BYTES} byte. Dela upp den i mindre filer.",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Bilder får innehålla högst {MAX_IMAGE_BYTES} byte",
+	"{name} is not a valid image": "{name} är inte en giltig bild",
+	"{name} is not a valid {image_format} image": "{name} är inte en giltig {image_format}-bild",
+	"{name} is not a valid Office file": "{name} är inte en giltig Office-fil",
+	"{name} expands beyond the size limit": "{name} överskrider storleksgränsen när den packas upp",
+	"Password-protected PDFs are not supported": "Lösenordsskyddade PDF-filer stöds inte",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Texten i ett projekts uppladdade filer får sammanlagt innehålla högst {MAX_PROJECT_DOCUMENT_TEXT_BYTES} byte",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Ett projekts uppladdade filer får sammanlagt innehålla högst {MAX_PROJECT_ORIGINAL_BYTES} byte",
+	"A document is created by uploading its file": "Ett dokument skapas genom att ladda upp dess fil",
+	"An uploaded document cannot be edited; upload a new file instead": "Ett uppladdat dokument kan inte redigeras. Ladda upp en ny fil i stället.",
+	"A document keeps its file extension": "Ett dokument måste behålla sitt filnamnstillägg"
 }

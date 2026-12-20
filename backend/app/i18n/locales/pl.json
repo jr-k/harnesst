@@ -707,5 +707,21 @@
 	"a todo list of this project": "listą zadań tego projektu",
 	"a todo item of this project": "zadaniem tego projektu",
 	"a context file, todo item or table row of this project": "plikiem kontekstu, zadaniem ani wierszem tabeli tego projektu",
-	"link to that table": "wskazywać tej tabeli"
+	"link to that table": "wskazywać tej tabeli",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Przesłane pliki kontekstu mogą zawierać najwyżej {MAX_DOCUMENT_BYTES} bajtów",
+	"{name} is not a valid text file": "{name} nie jest prawidłowym plikiem tekstowym",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Obsługiwane są pliki PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), obrazy (PNG, JPEG, GIF, WebP) i pliki tekstowe",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "Nie udało się odczytać pliku {name}. Sprawdź, czy jest to prawidłowy plik {format} i czy nie jest uszkodzony.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Tekst pliku {name} przekracza {MAX_DOCUMENT_TEXT_BYTES} bajtów. Podziel go na mniejsze pliki.",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Obrazy mogą zawierać najwyżej {MAX_IMAGE_BYTES} bajtów",
+	"{name} is not a valid image": "{name} nie jest prawidłowym obrazem",
+	"{name} is not a valid {image_format} image": "{name} nie jest prawidłowym obrazem {image_format}",
+	"{name} is not a valid Office file": "{name} nie jest prawidłowym plikiem Office",
+	"{name} expands beyond the size limit": "Po rozpakowaniu {name} przekracza limit rozmiaru",
+	"Password-protected PDFs are not supported": "Pliki PDF chronione hasłem nie są obsługiwane",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Tekst przesłanych plików projektu może łącznie zawierać najwyżej {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bajtów",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Przesłane pliki projektu mogą łącznie zawierać najwyżej {MAX_PROJECT_ORIGINAL_BYTES} bajtów",
+	"A document is created by uploading its file": "Dokument tworzy się, przesyłając jego plik",
+	"An uploaded document cannot be edited; upload a new file instead": "Przesłanego dokumentu nie można edytować. Zamiast tego prześlij nowy plik.",
+	"A document keeps its file extension": "Dokument musi zachować rozszerzenie pliku"
 }

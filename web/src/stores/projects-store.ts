@@ -56,6 +56,12 @@ interface ProjectsState {
 		projectId: string,
 		payload: ProjectContextFileCreate,
 	) => Promise<ProjectContextFile>;
+	/** `path` places it in the context tree, its file name included. */
+	uploadContextFile: (
+		projectId: string,
+		file: File,
+		path: string,
+	) => Promise<ProjectContextFile>;
 	updateContextFile: (
 		id: string,
 		payload: ProjectContextFileUpdate,
@@ -567,6 +573,12 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 				};
 			});
 		}
+		return file;
+	},
+	uploadContextFile: async (projectId, upload, path) => {
+		const generation = getWorkspaceGeneration();
+		const file = await projectsApi.uploadProjectContextFile(projectId, upload, path);
+		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
 		return file;
 	},
 	updateContextFile: async (id, payload) => {

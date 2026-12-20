@@ -27,7 +27,10 @@
 		"createDescription": "使用 / 嵌套文件夹，例如 specs/backend。",
 		"pathLabel": "文件夹路径",
 		"moveSubmit": "移动文件夹",
-		"createSubmit": "创建文件夹"
+		"createSubmit": "创建文件夹",
+		"fileTitle": "重命名或移动文件",
+		"fileDescription": "使用 / 可将其移到其他文件夹。上传的文件会保留其扩展名。",
+		"filePathLabel": "文件路径"
 	},
 	"list": {
 		"title": "项目",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "待办清单",
-		"table": "表格"
+		"table": "表格",
+		"document": "文档"
 	},
 	"fileViewer": {
 		"todoProgress": "已完成 {done}/{total}",
@@ -276,13 +280,18 @@
 			"renameOrMove": "重命名或移动",
 			"changeColor": "更改颜色",
 			"deleteFolder": "删除文件夹",
-			"label": "上下文文件"
+			"label": "上下文文件",
+			"uploadFiles": "上传文件",
+			"duplicate": "创建副本",
+			"download": "下载",
+			"copyPath": "复制路径"
 		},
 		"kindFilters": {
 			"all": "所有文件",
 			"markdown": "Markdown 文件",
 			"todo": "待办清单",
-			"table": "表格"
+			"table": "表格",
+			"document": "文档"
 		},
 		"loadFailed": "无法加载上下文文件。",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "选择一个上下文文件",
 		"emptyDescription": "Markdown 文件、待办清单和表格为智能体提供持久的项目知识。",
 		"drawerDescription": "与智能体共享的 Markdown 文件、待办清单和表格。",
-		"contextFile": "上下文文件"
+		"contextFile": "上下文文件",
+		"uploading": "正在上传 {count, plural, other {# 个文件}}",
+		"uploaded": "{count, plural, other {已上传 # 个文件。}}",
+		"uploadFailed": "无法上传 {name}。",
+		"duplicated": "已创建文件副本。",
+		"duplicateFailed": "无法创建文件副本。",
+		"downloadFailed": "无法下载文件。",
+		"pathCopied": "已复制路径。",
+		"copyPathFailed": "无法复制路径。"
 	},
 	"detail": {
 		"untitledConversation": "未命名对话",
@@ -489,6 +506,36 @@
 			"instructions": "指令",
 			"instructionsTitle": "项目指令",
 			"notShown": "{count, plural, other {另有 # 条结果未显示}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word 文档",
+			"powerpoint": "PowerPoint 演示文稿",
+			"excel": "Excel 工作簿",
+			"image": "图片",
+			"text": "文本文件"
+		},
+		"pages": "{count, plural, other {# 页}}",
+		"slides": "{count, plural, other {# 张幻灯片}}",
+		"sheets": "{count, plural, other {# 个工作表}}",
+		"openOriginal": "打开原文件",
+		"download": "下载",
+		"noText": "无法从此文件中提取文本。",
+		"pdfHint": "智能体读取提取的文本，并可自行打开 PDF 查看版式和图片。",
+		"convertedHint": "从文件中提取的文本，智能体读取的就是这些内容。",
+		"noTextHint": "此 PDF 没有文本层。智能体会直接打开 PDF 进行阅读。",
+		"imageHint": "智能体打开文件时会看到这张图片。",
+		"textHint": "智能体会按原样读取此文件。",
+		"presentationHint": "智能体读取从幻灯片中提取的文本。",
+		"loading": "正在加载文件…",
+		"previewFailed": "无法预览此文件。",
+		"imageFailed": "浏览器无法显示此图片。请下载后打开。",
+		"views": {
+			"preview": "预览",
+			"text": "提取的文本",
+			"source": "源代码"
 		}
 	}
 }

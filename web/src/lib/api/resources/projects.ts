@@ -1,4 +1,5 @@
 import { api } from "@/lib/api/client";
+import { protocolFetch } from "@/lib/api/protocol";
 import type {
 	Project,
 	ProjectArrange,
@@ -178,6 +179,38 @@ export async function createProjectContextFile(
 		payload,
 	);
 	return response.data;
+}
+
+/** `path` places it in the context tree, its file name included. */
+export async function uploadProjectContextFile(
+	projectId: string,
+	file: File,
+	path: string,
+): Promise<ProjectContextFile> {
+	const form = new FormData();
+	form.append("file", file);
+	form.append("path", path);
+	const response = await api.post<ProjectContextFile>(
+		`/projects/${projectId}/context-files/upload`,
+		form,
+	);
+	return response.data;
+}
+
+export function projectContextOriginalUrl(fileId: string, revision: number): string {
+	return `/api/backend/projects/context-files/${fileId}/original?v=${revision}`;
+}
+
+export async function readProjectContextOriginal(
+	fileId: string,
+	revision: number,
+	signal: AbortSignal,
+): Promise<ArrayBuffer> {
+	const response = await protocolFetch(projectContextOriginalUrl(fileId, revision), {
+		signal,
+	});
+	if (!response.ok) throw new Error(`Original unavailable (${response.status})`);
+	return response.arrayBuffer();
 }
 
 export async function searchProjectContextLinks(

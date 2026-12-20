@@ -707,5 +707,21 @@
 	"a todo list of this project": "قائمة مهام في هذا المشروع",
 	"a todo item of this project": "مهمة في هذا المشروع",
 	"a context file, todo item or table row of this project": "ملف سياق أو مهمة أو صف جدول في هذا المشروع",
-	"link to that table": "الربط بذلك الجدول"
+	"link to that table": "الربط بذلك الجدول",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "يجب ألا يتجاوز حجم ملف السياق المرفوع {MAX_DOCUMENT_BYTES} بايت",
+	"{name} is not a valid text file": "{name} ليس ملفًا نصيًا صالحًا",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "الملفات المدعومة هي PDF وWord (.docx) وPowerPoint (.pptx) وExcel (.xlsx) والصور (PNG وJPEG وGIF وWebP) والملفات النصية",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "تعذّرت قراءة {name}. تحقّق من أنه ملف {format} صالح وغير تالف.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "يتجاوز نص {name} حد {MAX_DOCUMENT_TEXT_BYTES} بايت، فقسّمه إلى ملفات أصغر",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "يجب ألا يتجاوز حجم الصورة {MAX_IMAGE_BYTES} بايت",
+	"{name} is not a valid image": "{name} ليس صورة صالحة",
+	"{name} is not a valid {image_format} image": "{name} ليس صورة {image_format} صالحة",
+	"{name} is not a valid Office file": "{name} ليس ملف Office صالحًا",
+	"{name} expands beyond the size limit": "يتجاوز {name} حد الحجم بعد فك ضغطه",
+	"Password-protected PDFs are not supported": "ملفات PDF المحمية بكلمة مرور غير مدعومة",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "يجب ألا يتجاوز إجمالي نص الملفات المرفوعة إلى مشروع {MAX_PROJECT_DOCUMENT_TEXT_BYTES} بايت",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "يجب ألا يتجاوز إجمالي حجم الملفات المرفوعة إلى مشروع {MAX_PROJECT_ORIGINAL_BYTES} بايت",
+	"A document is created by uploading its file": "يُنشأ المستند برفع ملفه",
+	"An uploaded document cannot be edited; upload a new file instead": "لا يمكن تعديل مستند مرفوع، ارفع ملفًا جديدًا بدلًا من ذلك",
+	"A document keeps its file extension": "يحتفظ المستند بامتداد ملفه"
 }

@@ -21,6 +21,7 @@ _FILE_KINDS = {
     ProjectContextFileKind.markdown: ProjectContextLinkKind.markdown,
     ProjectContextFileKind.todo: ProjectContextLinkKind.todo,
     ProjectContextFileKind.table: ProjectContextLinkKind.table,
+    ProjectContextFileKind.document: ProjectContextLinkKind.document,
 }
 _KIND_ORDER = list(ProjectContextLinkKind)
 

@@ -137,8 +137,8 @@ def skills_index_middleware(
 
 
 def skills_read_middleware(skills: BackendProtocol) -> list:
-    """Skills for an agent without a sandbox: the index, plus the two read
-    tools over the same in-memory view — a way to read its skills, not a
+    """Skills for an agent without a sandbox: the index, plus the read-only
+    file tools over the same in-memory view — a way to read its skills, not a
     filesystem and not a process anywhere. No host disk, no checkpointed
     files: the view is rebuilt from the run's frozen set each time."""
     return [
@@ -150,7 +150,7 @@ def skills_read_middleware(skills: BackendProtocol) -> list:
 def read_only_files_middleware(files: BackendProtocol) -> FilesystemMiddleware:
     return FilesystemMiddleware(
         backend=files,
-        tools=["ls", "read_file"],
+        tools=["ls", "read_file", "glob", "grep"],
         # Evictions write to the backend; a read-only one has nowhere to put them.
         tool_token_limit_before_evict=None,
         human_message_token_limit_before_evict=None,

@@ -27,7 +27,10 @@
 		"createDescription": "ใช้ / เพื่อซ้อนโฟลเดอร์ เช่น specs/backend",
 		"pathLabel": "พาธของโฟลเดอร์",
 		"moveSubmit": "ย้ายโฟลเดอร์",
-		"createSubmit": "สร้างโฟลเดอร์"
+		"createSubmit": "สร้างโฟลเดอร์",
+		"fileTitle": "เปลี่ยนชื่อหรือย้ายไฟล์",
+		"fileDescription": "ใช้ / เพื่อย้ายไปยังโฟลเดอร์อื่น ไฟล์ที่อัปโหลดจะคงนามสกุลเดิมไว้",
+		"filePathLabel": "พาธของไฟล์"
 	},
 	"list": {
 		"title": "โปรเจกต์",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "รายการสิ่งที่ต้องทำ",
-		"table": "ตาราง"
+		"table": "ตาราง",
+		"document": "เอกสาร"
 	},
 	"fileViewer": {
 		"todoProgress": "เสร็จแล้ว {done}/{total}",
@@ -276,13 +280,18 @@
 			"renameOrMove": "เปลี่ยนชื่อหรือย้าย",
 			"changeColor": "เปลี่ยนสี",
 			"deleteFolder": "ลบโฟลเดอร์",
-			"label": "ไฟล์บริบท"
+			"label": "ไฟล์บริบท",
+			"uploadFiles": "อัปโหลดไฟล์",
+			"duplicate": "ทำสำเนา",
+			"download": "ดาวน์โหลด",
+			"copyPath": "คัดลอกพาธ"
 		},
 		"kindFilters": {
 			"all": "ไฟล์ทั้งหมด",
 			"markdown": "ไฟล์ Markdown",
 			"todo": "รายการสิ่งที่ต้องทำ",
-			"table": "ตาราง"
+			"table": "ตาราง",
+			"document": "เอกสาร"
 		},
 		"loadFailed": "โหลดไฟล์บริบทไม่ได้",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "เลือกไฟล์บริบท",
 		"emptyDescription": "ไฟล์ Markdown รายการสิ่งที่ต้องทำ และตาราง ช่วยให้เอเจนต์มีความรู้เกี่ยวกับโปรเจกต์อย่างต่อเนื่อง",
 		"drawerDescription": "ไฟล์ Markdown รายการสิ่งที่ต้องทำ และตารางที่แชร์กับเอเจนต์",
-		"contextFile": "ไฟล์บริบท"
+		"contextFile": "ไฟล์บริบท",
+		"uploading": "{count, plural, other {กำลังอัปโหลด # ไฟล์}}",
+		"uploaded": "{count, plural, other {อัปโหลด # ไฟล์แล้ว}}",
+		"uploadFailed": "อัปโหลด {name} ไม่ได้",
+		"duplicated": "ทำสำเนาไฟล์แล้ว",
+		"duplicateFailed": "ไม่สามารถทำสำเนาไฟล์ได้",
+		"downloadFailed": "ไม่สามารถดาวน์โหลดไฟล์ได้",
+		"pathCopied": "คัดลอกพาธแล้ว",
+		"copyPathFailed": "ไม่สามารถคัดลอกพาธได้"
 	},
 	"detail": {
 		"untitledConversation": "บทสนทนาที่ไม่มีชื่อ",
@@ -489,6 +506,36 @@
 			"instructions": "คำสั่ง",
 			"instructionsTitle": "คำสั่งของโปรเจกต์",
 			"notShown": "{count, plural, other {มีอีก # ผลลัพธ์ที่ไม่ได้แสดง}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "เอกสาร Word",
+			"powerpoint": "งานนำเสนอ PowerPoint",
+			"excel": "เวิร์กบุ๊ก Excel",
+			"image": "รูปภาพ",
+			"text": "ไฟล์ข้อความ"
+		},
+		"pages": "{count, plural, other {# หน้า}}",
+		"slides": "{count, plural, other {# สไลด์}}",
+		"sheets": "{count, plural, other {# ชีต}}",
+		"openOriginal": "เปิดไฟล์ต้นฉบับ",
+		"download": "ดาวน์โหลด",
+		"noText": "ดึงข้อความจากไฟล์นี้ไม่ได้",
+		"pdfHint": "เอเจนต์อ่านข้อความที่ดึงออกมา และเปิด PDF เองได้เพื่อดูเลย์เอาต์และรูปภาพ",
+		"convertedHint": "ข้อความที่ดึงมาจากไฟล์ ซึ่งเป็นสิ่งที่เอเจนต์อ่าน",
+		"noTextHint": "PDF นี้ไม่มีชั้นข้อความ เอเจนต์จะเปิด PDF โดยตรงเพื่ออ่าน",
+		"imageHint": "เอเจนต์จะเห็นรูปภาพนี้เมื่อเปิดไฟล์",
+		"textHint": "เอเจนต์จะอ่านไฟล์นี้ตามที่เป็นอยู่",
+		"presentationHint": "เอเจนต์อ่านข้อความที่ดึงออกมาจากสไลด์",
+		"loading": "กำลังโหลดไฟล์…",
+		"previewFailed": "ไม่สามารถแสดงตัวอย่างไฟล์นี้ได้",
+		"imageFailed": "เบราว์เซอร์แสดงรูปภาพนี้ไม่ได้ ดาวน์โหลดเพื่อเปิด",
+		"views": {
+			"preview": "ตัวอย่าง",
+			"text": "ข้อความที่ดึงออกมา",
+			"source": "ซอร์ส"
 		}
 	}
 }

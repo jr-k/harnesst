@@ -15,6 +15,8 @@ class ProjectContextFileKind(StrEnum):
     markdown = "markdown"
     todo = "todo"
     table = "table"
+    # An uploaded file (PDF, Office, image, text), read only.
+    document = "document"
 
 
 class ProjectBase(SQLModel):
@@ -231,10 +233,31 @@ class ProjectContextFileDB(BaseDBModel, table=True):
         ),
     )
     content: str = Field(sa_column=Column(Text, nullable=False))
+    # For a document, `content` is its text (Markdown for a converted file) and
+    # these describe the uploaded file.
+    media_type: str | None = Field(default=None, max_length=100, nullable=True)
+    original_size: int | None = Field(default=None, nullable=True)
+    page_count: int | None = Field(default=None, nullable=True)
     revision: int = Field(default=1, nullable=False)
     # Rank among the files of its folder once arranged by hand; unranked files
     # follow, by name.
     position: int | None = Field(default=None, nullable=True)
+
+
+class ProjectContextOriginalDB(TimestampMixin, SQLModel, table=True):
+    """The uploaded file behind a document whose text is not the whole of it
+    (PDF, Office file, image). Kept apart so listing files never loads it."""
+
+    __tablename__ = "project_context_originals"
+
+    file_id: UUID = Field(
+        foreign_key="project_context_files.id",
+        ondelete="CASCADE",
+        nullable=False,
+        primary_key=True,
+    )
+    data: bytes = Field(sa_column=Column(LargeBinary, nullable=False))
+    sha256: str = Field(max_length=64, nullable=False)
 
 
 class ProjectContextFolderDB(BaseDBModel, table=True):

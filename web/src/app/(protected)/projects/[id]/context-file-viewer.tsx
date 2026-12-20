@@ -19,6 +19,8 @@ import { getProjectContextFile } from "@/lib/api/resources/projects";
 import { cn } from "@/lib/utils";
 import { useProjectsStore } from "@/stores/projects-store";
 import type { ProjectContextFile, ProjectContextFileKind } from "@/types/projects";
+import { DocumentView } from "./context-document";
+import { DOCUMENT_TONE, documentIcon, documentMeta } from "./context-document-format";
 import { TableGrid } from "./context-table";
 import { TodoList } from "./context-todo-list";
 import { MarkdownPreview } from "./markdown-view";
@@ -27,6 +29,7 @@ const KIND_ICONS: Record<ProjectContextFileKind, { icon: LucideIcon; tone: strin
 	markdown: { icon: FileText, tone: "text-sky-600 dark:text-sky-400" },
 	todo: { icon: ListChecks, tone: "text-emerald-600 dark:text-emerald-400" },
 	table: { icon: Sheet, tone: "text-violet-600 dark:text-violet-400" },
+	document: { icon: FileText, tone: DOCUMENT_TONE },
 };
 
 const noop = () => undefined;
@@ -42,14 +45,15 @@ function referencedId(reference: string | null, kind: "todo" | "row") {
 }
 
 type T = ReturnType<typeof useTranslations<"projects">>;
+type TDocument = ReturnType<typeof useTranslations<"projects.document">>;
 
-function fileMeta(file: ProjectContextFile, t: T): string {
+function fileMeta(file: ProjectContextFile, t: T, td: TDocument): string {
 	const folder = file.path.includes("/")
 		? file.path.slice(0, file.path.lastIndexOf("/"))
 		: null;
 	const parts = [
 		...(folder ? [folder] : []),
-		t(`kinds.${file.kind}`),
+		...(file.kind === "document" ? documentMeta(file, td) : [t(`kinds.${file.kind}`)]),
 	];
 	if (file.kind === "todo") {
 		parts.push(
@@ -86,6 +90,7 @@ export function ContextFileViewer({
 	onOpenInProject?: (fileId: string) => void;
 }) {
 	const t = useTranslations("projects");
+	const td = useTranslations("projects.document");
 	const tc = useTranslations("common");
 	type Step = { id: string; reference: string | null };
 	const [trail, setTrail] = useState<Step[]>([{ id: fileId, reference }]);
@@ -124,7 +129,10 @@ export function ContextFileViewer({
 	}, [currentId, revision, t]);
 
 	const shown = file?.id === currentId ? file : null;
-	const { icon: Icon, tone } = KIND_ICONS[shown?.kind ?? "markdown"];
+	const { icon: Icon, tone } =
+		shown?.kind === "document"
+			? { icon: documentIcon(shown.mediaType), tone: DOCUMENT_TONE }
+			: KIND_ICONS[shown?.kind ?? "markdown"];
 	const name = shown ? (shown.path.split("/").at(-1) ?? shown.path) : "";
 
 	const open = (id: string, next: string) => {
@@ -163,7 +171,7 @@ export function ContextFileViewer({
 					</h2>
 					<p className="truncate font-mono text-[11px] text-label">
 						{shown
-							? fileMeta(shown, t)
+							? fileMeta(shown, t, td)
 							: error
 								? t("fileViewer.unavailable")
 								: t("fileViewer.loading")}
@@ -234,6 +242,8 @@ export function ContextFileViewer({
 							highlightedRowId={referencedId(step.reference, "row")}
 						/>
 					</div>
+				) : shown.kind === "document" ? (
+					<DocumentView file={shown} />
 				) : (
 					<MarkdownPreview
 						content={shown.content}

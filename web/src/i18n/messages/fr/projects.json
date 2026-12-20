@@ -27,7 +27,10 @@
 		"createDescription": "Utilisez / pour imbriquer des dossiers, par exemple specs/backend.",
 		"pathLabel": "Chemin du dossier",
 		"moveSubmit": "Déplacer le dossier",
-		"createSubmit": "Créer le dossier"
+		"createSubmit": "Créer le dossier",
+		"fileTitle": "Renommer ou déplacer le fichier",
+		"fileDescription": "Utilisez / pour le déplacer dans un autre dossier. Un fichier importé garde son extension.",
+		"filePathLabel": "Chemin du fichier"
 	},
 	"list": {
 		"title": "Projets",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Liste de tâches",
-		"table": "Tableau"
+		"table": "Tableau",
+		"document": "Document"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} terminées",
@@ -292,13 +296,18 @@
 			"renameOrMove": "Renommer ou déplacer",
 			"changeColor": "Changer la couleur",
 			"deleteFolder": "Supprimer le dossier",
-			"label": "Fichiers de contexte"
+			"label": "Fichiers de contexte",
+			"uploadFiles": "Importer des fichiers",
+			"duplicate": "Dupliquer",
+			"download": "Télécharger",
+			"copyPath": "Copier le chemin"
 		},
 		"kindFilters": {
 			"all": "Tous les fichiers",
 			"markdown": "Fichiers Markdown",
 			"todo": "Listes de tâches",
-			"table": "Tableaux"
+			"table": "Tableaux",
+			"document": "Documents"
 		},
 		"loadFailed": "Impossible de charger le fichier de contexte.",
 		"discardConfirm": {
@@ -377,7 +386,15 @@
 		"selectTitle": "Sélectionnez un fichier de contexte",
 		"emptyDescription": "Les fichiers Markdown, listes de tâches et tableaux donnent à l’agent une connaissance durable du projet.",
 		"drawerDescription": "Fichiers Markdown, listes de tâches et tableaux partagés avec l’agent.",
-		"contextFile": "Fichier de contexte"
+		"contextFile": "Fichier de contexte",
+		"uploading": "Import de {count, plural, one {# fichier} other {# fichiers}}",
+		"uploaded": "{count, plural, one {Fichier importé.} other {# fichiers importés.}}",
+		"uploadFailed": "Impossible d’importer {name}.",
+		"duplicated": "Fichier dupliqué.",
+		"duplicateFailed": "Impossible de dupliquer le fichier.",
+		"downloadFailed": "Impossible de télécharger le fichier.",
+		"pathCopied": "Chemin copié.",
+		"copyPathFailed": "Impossible de copier le chemin."
 	},
 	"detail": {
 		"untitledConversation": "Conversation sans titre",
@@ -518,6 +535,36 @@
 			"instructions": "Instructions",
 			"instructionsTitle": "Instructions du projet",
 			"notShown": "{count, plural, one {# autre résultat non affiché} other {# autres résultats non affichés}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Document Word",
+			"powerpoint": "Présentation PowerPoint",
+			"excel": "Classeur Excel",
+			"image": "Image",
+			"text": "Fichier texte"
+		},
+		"pages": "{count, plural, one {# page} other {# pages}}",
+		"slides": "{count, plural, one {# diapositive} other {# diapositives}}",
+		"sheets": "{count, plural, one {# feuille} other {# feuilles}}",
+		"openOriginal": "Ouvrir l’original",
+		"download": "Télécharger",
+		"noText": "Aucun texte n’a pu être extrait de ce fichier.",
+		"pdfHint": "L’agent lit le texte extrait, et peut ouvrir le PDF lui-même pour sa mise en page et ses images.",
+		"convertedHint": "Texte extrait du fichier. C’est ce que lit l’agent.",
+		"noTextHint": "Ce PDF n’a pas de couche texte. L’agent ouvre le PDF lui-même pour le lire.",
+		"imageHint": "L’agent voit cette image lorsqu’il ouvre le fichier.",
+		"textHint": "L’agent lit ce fichier tel quel.",
+		"presentationHint": "L’agent lit le texte extrait des diapositives.",
+		"loading": "Chargement du fichier…",
+		"previewFailed": "Impossible d’afficher l’aperçu de ce fichier.",
+		"imageFailed": "Le navigateur ne peut pas afficher cette image. Téléchargez-la pour l’ouvrir.",
+		"views": {
+			"preview": "Aperçu",
+			"text": "Texte extrait",
+			"source": "Source"
 		}
 	}
 }

@@ -707,5 +707,21 @@
 	"a todo list of this project": "इस प्रोजेक्ट की कोई कार्य सूची",
 	"a todo item of this project": "इस प्रोजेक्ट का कोई कार्य",
 	"a context file, todo item or table row of this project": "इस प्रोजेक्ट की कोई कॉन्टेक्स्ट फ़ाइल, कार्य या टेबल पंक्ति",
-	"link to that table": "उस टेबल से लिंक होना"
+	"link to that table": "उस टेबल से लिंक होना",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "अपलोड की गई कॉन्टेक्स्ट फ़ाइलों में अधिकतम {MAX_DOCUMENT_BYTES} बाइट हो सकते हैं",
+	"{name} is not a valid text file": "{name} मान्य टेक्स्ट फ़ाइल नहीं है",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "समर्थित फ़ाइलें: PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), इमेज (PNG, JPEG, GIF, WebP) और टेक्स्ट फ़ाइलें",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "{name} पढ़ी नहीं जा सकी। जाँचें कि यह मान्य {format} फ़ाइल है और खराब नहीं है।",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "{name} का टेक्स्ट {MAX_DOCUMENT_TEXT_BYTES} बाइट से अधिक है; इसे छोटी फ़ाइलों में बाँटें",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "इमेज में अधिकतम {MAX_IMAGE_BYTES} बाइट हो सकते हैं",
+	"{name} is not a valid image": "{name} मान्य इमेज नहीं है",
+	"{name} is not a valid {image_format} image": "{name} मान्य {image_format} इमेज नहीं है",
+	"{name} is not a valid Office file": "{name} मान्य Office फ़ाइल नहीं है",
+	"{name} expands beyond the size limit": "अनज़िप करने पर {name} आकार सीमा से बड़ी हो जाती है",
+	"Password-protected PDFs are not supported": "पासवर्ड से सुरक्षित PDF समर्थित नहीं हैं",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "किसी प्रोजेक्ट में अपलोड की गई फ़ाइलों के टेक्स्ट में कुल मिलाकर अधिकतम {MAX_PROJECT_DOCUMENT_TEXT_BYTES} बाइट हो सकते हैं",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "किसी प्रोजेक्ट में अपलोड की गई फ़ाइलों में कुल मिलाकर अधिकतम {MAX_PROJECT_ORIGINAL_BYTES} बाइट हो सकते हैं",
+	"A document is created by uploading its file": "दस्तावेज़ उसकी फ़ाइल अपलोड करके बनाया जाता है",
+	"An uploaded document cannot be edited; upload a new file instead": "अपलोड किया गया दस्तावेज़ संपादित नहीं किया जा सकता; इसके बजाय नई फ़ाइल अपलोड करें",
+	"A document keeps its file extension": "दस्तावेज़ अपना फ़ाइल एक्सटेंशन बनाए रखता है"
 }

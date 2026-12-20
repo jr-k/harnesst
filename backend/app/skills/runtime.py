@@ -21,12 +21,16 @@ same absolute path.
 
 from __future__ import annotations
 
+import asyncio
+import base64
 import shlex
-from collections.abc import Iterable
+from collections.abc import Awaitable, Callable, Iterable, Mapping
 from pathlib import PurePosixPath
 from uuid import UUID
 
+from deepagents.backends.protocol import FileDownloadResponse, ReadResult
 from deepagents.backends.sandbox import BaseSandbox
+from deepagents.backends.utils import create_file_data
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.exceptions import DomainValidationError
@@ -120,14 +124,60 @@ def skill_files(bundles: Iterable[SkillBundle]) -> dict[str, bytes]:
 class SkillsBackend(InMemorySkillsBackend):
     """The run's read-only, in-memory view of its skill files (skillkit's
     ``InMemorySkillsBackend`` over ``skill_files``). Nothing lands in the
-    checkpoint; it works outside a graph context; every write is refused."""
+    checkpoint; it works outside a graph context; every write is refused.
+
+    ``lazy_files`` are loaded on their first async read (``aread``, the path
+    every graph tool call takes) and kept for the rest of the run; until
+    then they are listed at size zero."""
 
     def __init__(
         self,
         bundles: Iterable[SkillBundle],
         extra_files: dict[str, bytes] | None = None,
+        lazy_files: Mapping[str, Callable[[], Awaitable[bytes]]] | None = None,
     ) -> None:
         super().__init__({**skill_files(bundles), **(extra_files or {})})
+        self._lazy = dict(lazy_files or {})
+        self._loading: dict[str, asyncio.Lock] = {}
+        for path in self._lazy:
+            self._files.setdefault(path, create_file_data(""))
+
+    def read(self, file_path: str, offset: int = 0, limit: int = 2000) -> ReadResult:
+        if file_path in self._lazy:
+            return ReadResult(
+                error=f"File '{file_path}' can only be read asynchronously"
+            )
+        return super().read(file_path, offset, limit)
+
+    async def aread(
+        self, file_path: str, offset: int = 0, limit: int = 2000
+    ) -> ReadResult:
+        error = await self._load(file_path)
+        if error is not None:
+            return ReadResult(error=error)
+        return super().read(file_path, offset, limit)
+
+    async def adownload_files(self, paths: list[str]) -> list[FileDownloadResponse]:
+        for path in paths:
+            await self._load(path)
+        return self.download_files(paths)
+
+    async def _load(self, path: str) -> str | None:
+        if path not in self._lazy:
+            return None
+        async with self._loading.setdefault(path, asyncio.Lock()):
+            loader = self._lazy.get(path)
+            if loader is None:
+                return None
+            try:
+                data = await loader()
+            except FileNotFoundError as exc:
+                return f"File '{path}' could not be loaded: {exc}"
+            self._files[path] = create_file_data(
+                base64.b64encode(data).decode("ascii"), encoding="base64"
+            )
+            del self._lazy[path]
+        return None
 
 
 def skills_digest(files: dict[str, bytes]) -> str:

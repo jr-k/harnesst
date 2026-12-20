@@ -27,7 +27,10 @@
 		"createDescription": "Dùng / để lồng thư mục, ví dụ specs/backend.",
 		"pathLabel": "Đường dẫn thư mục",
 		"moveSubmit": "Di chuyển thư mục",
-		"createSubmit": "Tạo thư mục"
+		"createSubmit": "Tạo thư mục",
+		"fileTitle": "Đổi tên hoặc di chuyển tệp",
+		"fileDescription": "Dùng / để di chuyển tệp sang thư mục khác. Tệp đã tải lên giữ nguyên phần mở rộng.",
+		"filePathLabel": "Đường dẫn tệp"
 	},
 	"list": {
 		"title": "Dự án",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Danh sách việc cần làm",
-		"table": "Bảng"
+		"table": "Bảng",
+		"document": "Tài liệu"
 	},
 	"fileViewer": {
 		"todoProgress": "Đã xong {done}/{total}",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Đổi tên hoặc di chuyển",
 			"changeColor": "Đổi màu",
 			"deleteFolder": "Xóa thư mục",
-			"label": "Tệp ngữ cảnh"
+			"label": "Tệp ngữ cảnh",
+			"uploadFiles": "Tải tệp lên",
+			"duplicate": "Nhân bản",
+			"download": "Tải xuống",
+			"copyPath": "Sao chép đường dẫn"
 		},
 		"kindFilters": {
 			"all": "Tất cả tệp",
 			"markdown": "Tệp Markdown",
 			"todo": "Danh sách việc cần làm",
-			"table": "Bảng"
+			"table": "Bảng",
+			"document": "Tài liệu"
 		},
 		"loadFailed": "Không thể tải tệp ngữ cảnh.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Chọn một tệp ngữ cảnh",
 		"emptyDescription": "Tệp Markdown, danh sách việc cần làm và bảng cung cấp cho tác tử kiến thức lâu dài về dự án.",
 		"drawerDescription": "Tệp Markdown, danh sách việc cần làm và bảng được chia sẻ với tác tử.",
-		"contextFile": "Tệp ngữ cảnh"
+		"contextFile": "Tệp ngữ cảnh",
+		"uploading": "{count, plural, other {Đang tải lên # tệp}}",
+		"uploaded": "{count, plural, other {Đã tải lên # tệp.}}",
+		"uploadFailed": "Không thể tải lên {name}.",
+		"duplicated": "Đã nhân bản tệp.",
+		"duplicateFailed": "Không thể nhân bản tệp.",
+		"downloadFailed": "Không thể tải xuống tệp.",
+		"pathCopied": "Đã sao chép đường dẫn.",
+		"copyPathFailed": "Không thể sao chép đường dẫn."
 	},
 	"detail": {
 		"untitledConversation": "Cuộc trò chuyện không có tiêu đề",
@@ -489,6 +506,36 @@
 			"instructions": "Hướng dẫn",
 			"instructionsTitle": "Hướng dẫn dự án",
 			"notShown": "{count, plural, other {Còn # kết quả không được hiển thị}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Tài liệu Word",
+			"powerpoint": "Bản trình bày PowerPoint",
+			"excel": "Sổ làm việc Excel",
+			"image": "Hình ảnh",
+			"text": "Tệp văn bản"
+		},
+		"pages": "{count, plural, other {# trang}}",
+		"slides": "{count, plural, other {# trang chiếu}}",
+		"sheets": "{count, plural, other {# trang tính}}",
+		"openOriginal": "Mở bản gốc",
+		"download": "Tải xuống",
+		"noText": "Không thể trích xuất văn bản từ tệp này.",
+		"pdfHint": "Tác tử đọc văn bản đã trích xuất và có thể tự mở PDF để xem bố cục và hình ảnh.",
+		"convertedHint": "Văn bản được trích xuất từ tệp. Đây là nội dung tác tử đọc.",
+		"noTextHint": "PDF này không có lớp văn bản. Tác tử mở chính tệp PDF để đọc.",
+		"imageHint": "Tác tử nhìn thấy hình ảnh này khi mở tệp.",
+		"textHint": "Tác tử đọc tệp này nguyên trạng.",
+		"presentationHint": "Tác tử đọc văn bản trích xuất từ các trang chiếu.",
+		"loading": "Đang tải tệp…",
+		"previewFailed": "Không thể xem trước tệp này.",
+		"imageFailed": "Trình duyệt không hiển thị được hình ảnh này. Hãy tải xuống để mở.",
+		"views": {
+			"preview": "Xem trước",
+			"text": "Văn bản trích xuất",
+			"source": "Mã nguồn"
 		}
 	}
 }

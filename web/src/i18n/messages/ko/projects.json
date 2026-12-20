@@ -27,7 +27,10 @@
 		"createDescription": "/를 사용해 폴더를 중첩하세요. 예: specs/backend.",
 		"pathLabel": "폴더 경로",
 		"moveSubmit": "폴더 이동",
-		"createSubmit": "폴더 만들기"
+		"createSubmit": "폴더 만들기",
+		"fileTitle": "파일 이름 변경 또는 이동",
+		"fileDescription": "/를 사용해 다른 폴더로 이동할 수 있습니다. 업로드한 파일은 확장자가 유지됩니다.",
+		"filePathLabel": "파일 경로"
 	},
 	"list": {
 		"title": "프로젝트",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "할 일 목록",
-		"table": "표"
+		"table": "표",
+		"document": "문서"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} 완료",
@@ -276,13 +280,18 @@
 			"renameOrMove": "이름 변경 또는 이동",
 			"changeColor": "색상 변경",
 			"deleteFolder": "폴더 삭제",
-			"label": "컨텍스트 파일"
+			"label": "컨텍스트 파일",
+			"uploadFiles": "파일 업로드",
+			"duplicate": "복제",
+			"download": "다운로드",
+			"copyPath": "경로 복사"
 		},
 		"kindFilters": {
 			"all": "모든 파일",
 			"markdown": "Markdown 파일",
 			"todo": "할 일 목록",
-			"table": "표"
+			"table": "표",
+			"document": "문서"
 		},
 		"loadFailed": "컨텍스트 파일을 불러오지 못했어요.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "컨텍스트 파일을 선택하세요",
 		"emptyDescription": "Markdown 파일, 할 일 목록, 표는 에이전트에게 지속적인 프로젝트 지식을 제공해요.",
 		"drawerDescription": "에이전트와 공유되는 Markdown 파일, 할 일 목록, 표예요.",
-		"contextFile": "컨텍스트 파일"
+		"contextFile": "컨텍스트 파일",
+		"uploading": "{count, plural, other {파일 #개 업로드 중}}",
+		"uploaded": "{count, plural, other {파일 #개를 업로드했어요.}}",
+		"uploadFailed": "{name}을(를) 업로드할 수 없어요.",
+		"duplicated": "파일을 복제했습니다.",
+		"duplicateFailed": "파일을 복제할 수 없습니다.",
+		"downloadFailed": "파일을 다운로드할 수 없습니다.",
+		"pathCopied": "경로를 복사했습니다.",
+		"copyPathFailed": "경로를 복사할 수 없습니다."
 	},
 	"detail": {
 		"untitledConversation": "제목 없는 대화",
@@ -489,6 +506,36 @@
 			"instructions": "지침",
 			"instructionsTitle": "프로젝트 지침",
 			"notShown": "{count, plural, other {표시되지 않은 결과 #개}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word 문서",
+			"powerpoint": "PowerPoint 프레젠테이션",
+			"excel": "Excel 통합 문서",
+			"image": "이미지",
+			"text": "텍스트 파일"
+		},
+		"pages": "{count, plural, other {#페이지}}",
+		"slides": "{count, plural, other {슬라이드 #개}}",
+		"sheets": "{count, plural, other {시트 #개}}",
+		"openOriginal": "원본 열기",
+		"download": "다운로드",
+		"noText": "이 파일에서 텍스트를 추출할 수 없어요.",
+		"pdfHint": "에이전트는 추출된 텍스트를 읽고, 레이아웃과 이미지가 필요하면 PDF를 직접 열 수 있습니다.",
+		"convertedHint": "파일에서 추출한 텍스트예요. 에이전트는 이 텍스트를 읽어요.",
+		"noTextHint": "이 PDF에는 텍스트 레이어가 없어요. 에이전트가 PDF를 직접 열어서 읽어요.",
+		"imageHint": "에이전트는 파일을 열 때 이 이미지를 봐요.",
+		"textHint": "에이전트는 이 파일을 그대로 읽어요.",
+		"presentationHint": "에이전트는 슬라이드에서 추출한 텍스트를 읽습니다.",
+		"loading": "파일을 불러오는 중…",
+		"previewFailed": "이 파일은 미리 볼 수 없습니다.",
+		"imageFailed": "브라우저에서 이 이미지를 표시할 수 없습니다. 다운로드해서 여세요.",
+		"views": {
+			"preview": "미리보기",
+			"text": "추출된 텍스트",
+			"source": "소스"
 		}
 	}
 }

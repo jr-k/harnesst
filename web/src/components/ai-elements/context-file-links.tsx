@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, ListChecks, Sheet } from "lucide-react";
+import { FileText, ListChecks, Paperclip, Sheet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
 	createContext,
@@ -244,7 +244,13 @@ export function InternalMessageLink({
 		);
 	const isTodo = file.kind === "todo";
 	const isTable = file.kind === "table";
-	const Icon = isTodo ? ListChecks : isTable ? Sheet : FileText;
+	const Icon = isTodo
+		? ListChecks
+		: isTable
+			? Sheet
+			: file.kind === "document"
+				? Paperclip
+				: FileText;
 	const label = typeof children === "string" ? children : null;
 	const folderEnd = label ? label.lastIndexOf("/") + 1 : 0;
 	return (

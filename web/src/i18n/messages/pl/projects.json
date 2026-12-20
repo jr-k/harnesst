@@ -27,7 +27,10 @@
 		"createDescription": "Użyj /, aby zagnieździć foldery, na przykład specs/backend.",
 		"pathLabel": "Ścieżka folderu",
 		"moveSubmit": "Przenieś folder",
-		"createSubmit": "Utwórz folder"
+		"createSubmit": "Utwórz folder",
+		"fileTitle": "Zmień nazwę lub przenieś plik",
+		"fileDescription": "Użyj /, aby przenieść go do innego folderu. Przesłany plik zachowuje swoje rozszerzenie.",
+		"filePathLabel": "Ścieżka pliku"
 	},
 	"list": {
 		"title": "Projekty",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Lista zadań",
-		"table": "Tabela"
+		"table": "Tabela",
+		"document": "Dokument"
 	},
 	"fileViewer": {
 		"todoProgress": "Ukończono: {done}/{total}",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Zmień nazwę lub przenieś",
 			"changeColor": "Zmień kolor",
 			"deleteFolder": "Usuń folder",
-			"label": "Pliki kontekstu"
+			"label": "Pliki kontekstu",
+			"uploadFiles": "Prześlij pliki",
+			"duplicate": "Duplikuj",
+			"download": "Pobierz",
+			"copyPath": "Kopiuj ścieżkę"
 		},
 		"kindFilters": {
 			"all": "Wszystkie pliki",
 			"markdown": "Pliki Markdown",
 			"todo": "Listy zadań",
-			"table": "Tabele"
+			"table": "Tabele",
+			"document": "Dokumenty"
 		},
 		"loadFailed": "Nie udało się wczytać pliku kontekstu.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Wybierz plik kontekstu",
 		"emptyDescription": "Pliki Markdown, listy zadań i tabele dają agentowi trwałą wiedzę o projekcie.",
 		"drawerDescription": "Pliki Markdown, listy zadań i tabele udostępnione agentowi.",
-		"contextFile": "Plik kontekstu"
+		"contextFile": "Plik kontekstu",
+		"uploading": "Przesyłanie: {count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+		"uploaded": "{count, plural, one {Przesłano plik.} few {Przesłano # pliki.} many {Przesłano # plików.} other {Przesłano # pliku.}}",
+		"uploadFailed": "Nie udało się przesłać pliku {name}.",
+		"duplicated": "Plik zduplikowany.",
+		"duplicateFailed": "Nie udało się zduplikować pliku.",
+		"downloadFailed": "Nie udało się pobrać pliku.",
+		"pathCopied": "Ścieżka skopiowana.",
+		"copyPathFailed": "Nie udało się skopiować ścieżki."
 	},
 	"detail": {
 		"untitledConversation": "Rozmowa bez tytułu",
@@ -489,6 +506,36 @@
 			"instructions": "Instrukcje",
 			"instructionsTitle": "Instrukcje projektu",
 			"notShown": "{count, plural, one {# kolejny wynik nie jest wyświetlany} few {# kolejne wyniki nie są wyświetlane} many {# kolejnych wyników nie jest wyświetlanych} other {# kolejnego wyniku nie wyświetlono}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Dokument Word",
+			"powerpoint": "Prezentacja PowerPoint",
+			"excel": "Skoroszyt Excel",
+			"image": "Obraz",
+			"text": "Plik tekstowy"
+		},
+		"pages": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
+		"slides": "{count, plural, one {# slajd} few {# slajdy} many {# slajdów} other {# slajdu}}",
+		"sheets": "{count, plural, one {# arkusz} few {# arkusze} many {# arkuszy} other {# arkusza}}",
+		"openOriginal": "Otwórz oryginał",
+		"download": "Pobierz",
+		"noText": "Nie udało się wyodrębnić tekstu z tego pliku.",
+		"pdfHint": "Agent czyta wyodrębniony tekst i może sam otworzyć PDF, aby zobaczyć układ i obrazy.",
+		"convertedHint": "Tekst wyodrębniony z pliku. To właśnie czyta agent.",
+		"noTextHint": "Ten plik PDF nie ma warstwy tekstowej. Agent otwiera sam plik PDF, aby go przeczytać.",
+		"imageHint": "Agent widzi ten obraz, gdy otwiera plik.",
+		"textHint": "Agent czyta ten plik w niezmienionej postaci.",
+		"presentationHint": "Agent czyta tekst wyodrębniony ze slajdów.",
+		"loading": "Wczytywanie pliku…",
+		"previewFailed": "Nie można wyświetlić podglądu tego pliku.",
+		"imageFailed": "Przeglądarka nie może wyświetlić tego obrazu. Pobierz go, aby go otworzyć.",
+		"views": {
+			"preview": "Podgląd",
+			"text": "Wyodrębniony tekst",
+			"source": "Źródło"
 		}
 	}
 }

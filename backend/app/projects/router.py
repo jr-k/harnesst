@@ -1,11 +1,23 @@
 import logging
+import re
+from urllib.parse import quote
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Header, Query, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    Header,
+    Query,
+    Response,
+    UploadFile,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import get_current_user
 from app.database import get_db
+from app.projects.documents import MAX_DOCUMENT_BYTES
 from app.projects.schemas import (
     ProjectArrange,
     ProjectConfigResponse,
@@ -142,6 +154,40 @@ async def get_project_context_file(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextFileResponse:
     return await service.get_context_file(file_id, user)
+
+
+@router.get(
+    "/context-files/{file_id}/original",
+    response_class=Response,
+    responses={200: {"content": {"application/octet-stream": {}}}},
+)
+async def get_project_context_original(
+    file_id: UUID,
+    if_none_match: str | None = Header(default=None),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> Response:
+    original = await service.get_context_original(file_id, user)
+    # Browsers show PDFs, images and text themselves; Office files download.
+    inline = original.media_type.startswith(("application/pdf", "image/", "text/"))
+    fallback = re.sub(r"[^A-Za-z0-9._ -]", "_", original.filename).strip() or "file"
+    headers = {
+        "Content-Disposition": (
+            f'{"inline" if inline else "attachment"}; filename="{fallback}"; '
+            f"filename*=UTF-8''{quote(original.filename, safe='')}"
+        ),
+        "Cache-Control": "private, no-cache",
+        "ETag": f'"{original.sha256}"',
+        "X-Content-Type-Options": "nosniff",
+    }
+    # Chrome refuses to render a PDF under a sandboxing CSP.
+    if not original.media_type.startswith("application/pdf"):
+        headers["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    if if_none_match and headers["ETag"] in {
+        candidate.strip().removeprefix("W/") for candidate in if_none_match.split(",")
+    }:
+        return Response(status_code=304, headers=headers)
+    return Response(original.data, media_type=original.media_type, headers=headers)
 
 
 @router.put(
@@ -328,6 +374,24 @@ async def create_project_context_file(
     service: ProjectService = Depends(get_project_service),
 ) -> ProjectContextFileResponse:
     return await service.create_context_file(project_id, data, user)
+
+
+@router.post(
+    "/{project_id}/context-files/upload",
+    response_model=ProjectContextFileResponse,
+    status_code=201,
+)
+async def upload_project_context_file(
+    project_id: UUID,
+    file: UploadFile = File(...),
+    # Where it goes in the context tree, its name included.
+    path: str = Form(min_length=1, max_length=500),
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> ProjectContextFileResponse:
+    # One byte over the limit is enough for the service to refuse it.
+    data = await file.read(MAX_DOCUMENT_BYTES + 1)
+    return await service.upload_context_file(project_id, path, data, user)
 
 
 @router.get(

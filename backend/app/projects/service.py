@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import asyncio
 import builtins
+import hashlib
 import unicodedata
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Any
 from uuid import UUID, uuid4
@@ -12,6 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.core.repository import AgentRepository
+from app.artifacts.files import decode_text
 from app.database import get_db
 from app.exceptions import (
     AlreadyExistsError,
@@ -20,7 +24,7 @@ from app.exceptions import (
     PermissionDeniedError,
     StaleRevisionError,
 )
-from app.projects import links, tables, todos
+from app.projects import documents, links, tables, todos
 from app.projects.models import (
     ProjectContextFileDB,
     ProjectContextFileKind,
@@ -34,6 +38,7 @@ from app.projects.runtime import (
     PROJECT_CONTEXT_ROOT,
     context_file_description,
     context_index_line,
+    text_copy_path,
 )
 from app.projects.schemas import (
     ProjectArrange,
@@ -95,9 +100,19 @@ from app.workspaces.dependencies import get_active_workspace_id
 
 MAX_CONTEXT_FILE_BYTES = 100_000
 MAX_PROJECT_CONTEXT_BYTES = 500_000
+MAX_PROJECT_DOCUMENT_TEXT_BYTES = 10_000_000
+MAX_PROJECT_ORIGINAL_BYTES = 100 * 1024 * 1024
 MAX_PROJECT_CONTEXT_FILES = 100
 MAX_PROJECT_CONTEXT_FOLDERS = 200
 MAX_CONTEXT_PATH_LENGTH = 500
+
+
+@dataclass(frozen=True)
+class ProjectContextOriginal:
+    filename: str
+    media_type: str
+    data: bytes
+    sha256: str
 
 
 def _validate_relative_path(path: str, noun: str) -> str:
@@ -126,13 +141,29 @@ def _validate_relative_path(path: str, noun: str) -> str:
     return normalized
 
 
-def _validate_context_path(path: str) -> str:
+def _validate_context_path(
+    path: str, kind: ProjectContextFileKind = ProjectContextFileKind.markdown
+) -> str:
     normalized = _validate_relative_path(path, "Context file")
-    if PurePosixPath(normalized).suffix != ".md":
+    if kind == ProjectContextFileKind.document:
+        if not documents.is_document_path(normalized):
+            raise DomainValidationError(
+                "Supported files are PDF, Word (.docx), PowerPoint (.pptx), "
+                "Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files"
+            )
+    elif PurePosixPath(normalized).suffix != ".md":
         raise DomainValidationError(
             "Context file path must be normalized and end in .md"
         )
     return normalized
+
+
+def _occupied_paths(row: ProjectContextFileDB, path: str | None = None) -> list[str]:
+    """The paths a file takes in the agent's tree: a converted document's
+    text copy sits beside it."""
+    path = path or row.path
+    copy = text_copy_path(path, row.media_type, row.content)
+    return [path, copy] if copy is not None else [path]
 
 
 def _validate_context_folder_path(path: str) -> str:
@@ -205,13 +236,35 @@ def _context_entry_size(
     path: str,
     content: str,
     kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
+    media_type: str | None = None,
+    page_count: int | None = None,
 ) -> int:
+    """What a file adds to every run: its index line, and its content unless
+    it is a document, whose text has a budget of its own and is only read on
+    demand."""
     absolute_path = f"{PROJECT_CONTEXT_ROOT}/{path}"
-    index_line = context_index_line(path, content, kind, UUID(int=0)) + "\n"
+    index_line = (
+        context_index_line(
+            path,
+            content,
+            kind,
+            UUID(int=0),
+            media_type=media_type,
+            page_count=page_count,
+            has_original=documents.keeps_original(media_type),
+        )
+        + "\n"
+    )
     return (
-        _context_size(content)
+        (0 if kind == ProjectContextFileKind.document else _context_size(content))
         + len(absolute_path.encode("utf-8"))
         + len(index_line.encode("utf-8"))
+    )
+
+
+def _row_entry_size(row: ProjectContextFileDB, path: str | None = None) -> int:
+    return _context_entry_size(
+        path or row.path, row.content, row.kind, row.media_type, row.page_count
     )
 
 
@@ -322,9 +375,13 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             if row.kind == ProjectContextFileKind.table
             else None
         )
+        is_document = row.kind == ProjectContextFileKind.document
         return {
-            "description": context_file_description(row.content),
-            "size": _context_size(row.content),
+            "description": context_file_description(row.content, document=is_document),
+            "size": row.original_size
+            if is_document and row.original_size is not None
+            else _context_size(row.content),
+            "has_original": documents.keeps_original(row.media_type),
             "todo_count": len(row.todo_items),
             "todo_done_count": sum(
                 item.status == ProjectTodoStatus.done for item in items
@@ -839,6 +896,9 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         *,
         kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
         replacing_file_id: UUID | None = None,
+        media_type: str | None = None,
+        page_count: int | None = None,
+        original_size: int | None = None,
     ) -> None:
         rows = await self.repository.list_context_files(project_id)
         if replacing_file_id is None and len(rows) >= MAX_PROJECT_CONTEXT_FILES:
@@ -846,11 +906,36 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 f"A project can contain at most {MAX_PROJECT_CONTEXT_FILES} "
                 "context files"
             )
-        total = _context_entry_size(path, content, kind)
-        for row in rows:
-            if row.id != replacing_file_id:
-                total += _context_entry_size(row.path, row.content, row.kind)
-        self._ensure_total_size(total)
+        others = [row for row in rows if row.id != replacing_file_id]
+        self._ensure_total_size(
+            _context_entry_size(path, content, kind, media_type, page_count)
+            + sum(_row_entry_size(row) for row in others)
+        )
+        if kind != ProjectContextFileKind.document:
+            return
+        documents_text = _context_size(content) + sum(
+            _context_size(row.content)
+            for row in others
+            if row.kind == ProjectContextFileKind.document
+        )
+        if documents_text > MAX_PROJECT_DOCUMENT_TEXT_BYTES:
+            raise DomainValidationError(
+                f"The text of a project's uploaded files can contain at most "
+                f"{MAX_PROJECT_DOCUMENT_TEXT_BYTES:,} bytes in total"
+            )
+        originals = (original_size or 0) + sum(
+            row.original_size or 0
+            for row in others
+            if documents.keeps_original(row.media_type)
+        )
+        if (
+            documents.keeps_original(media_type)
+            and originals > MAX_PROJECT_ORIGINAL_BYTES
+        ):
+            raise DomainValidationError(
+                f"A project's uploaded files can contain at most "
+                f"{MAX_PROJECT_ORIGINAL_BYTES:,} bytes in total"
+            )
 
     @staticmethod
     def _ensure_total_size(total: int) -> None:
@@ -861,12 +946,23 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
 
     async def _ensure_context_tree_with_file(
-        self, project_id: UUID, path: str, *, replacing_file_id: UUID | None = None
+        self,
+        project_id: UUID,
+        paths: builtins.list[str],
+        *,
+        replacing_file_id: UUID | None = None,
     ) -> None:
+        """`paths`: what the new or renamed file takes (`_occupied_paths`)."""
         files = await self.repository.list_context_files(project_id)
         folders = await self.repository.list_context_folders(project_id)
         _ensure_context_tree(
-            [row.path for row in files if row.id != replacing_file_id] + [path],
+            [
+                occupied
+                for row in files
+                if row.id != replacing_file_id
+                for occupied in _occupied_paths(row)
+            ]
+            + paths,
             [folder.path for folder in folders],
         )
 
@@ -899,6 +995,8 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         data: ProjectContextFileCreate,
         user: UserDB,
     ) -> ProjectContextFileResponse:
+        if data.kind == ProjectContextFileKind.document:
+            raise DomainValidationError("A document is created by uploading its file")
         project = await self._lock_managed_project(project_id, user)
         path = _validate_context_path(data.path)
         todo_items: builtins.list[dict[str, Any]] | None = None
@@ -929,7 +1027,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             content = data.content
         self._ensure_file_size(content)
         await self._ensure_aggregate_size(project.id, path, content, kind=data.kind)
-        await self._ensure_context_tree_with_file(project.id, path)
+        await self._ensure_context_tree_with_file(project.id, [path])
         try:
             row = await self.repository.create_context_file(
                 project.id,
@@ -958,7 +1056,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 "This context file changed since you opened it. "
                 "Reload it before saving."
             )
-        path = _validate_context_path(data.path)
+        path = _validate_context_path(data.path, row.kind)
         todo_items: builtins.list[dict[str, Any]] | None = None
         table_data: dict[str, Any] | None = None
         catalog: dict[str, ProjectContextLink] | None = None
@@ -966,7 +1064,18 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             raise DomainValidationError("Only a todo list takes `todo_items`")
         if row.kind != ProjectContextFileKind.table and data.table is not None:
             raise DomainValidationError("Only a table takes `table`")
-        if row.kind == ProjectContextFileKind.todo:
+        if row.kind == ProjectContextFileKind.document:
+            if data.content is not None:
+                raise DomainValidationError(
+                    "An uploaded document cannot be edited; upload a new file instead"
+                )
+            if (
+                PurePosixPath(path).suffix.lower()
+                != PurePosixPath(row.path).suffix.lower()
+            ):
+                raise DomainValidationError("A document keeps its file extension")
+            content = row.content
+        elif row.kind == ProjectContextFileKind.todo:
             if data.content is not None:
                 raise DomainValidationError(
                     "A todo list takes `todo_items`, not `content`"
@@ -992,17 +1101,21 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
         else:
             content = data.content if data.content is not None else row.content
-        self._ensure_file_size(content)
+        if row.kind != ProjectContextFileKind.document:
+            self._ensure_file_size(content)
         await self._ensure_aggregate_size(
             project.id,
             path,
             content,
             kind=row.kind,
             replacing_file_id=row.id,
+            media_type=row.media_type,
+            page_count=row.page_count,
+            original_size=row.original_size,
         )
         if path != row.path:
             await self._ensure_context_tree_with_file(
-                project.id, path, replacing_file_id=row.id
+                project.id, _occupied_paths(row, path), replacing_file_id=row.id
             )
         if _parent_of(path) != _parent_of(row.path):
             row.position = None
@@ -1032,6 +1145,93 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             )
         await self.repository.delete_context_file(row)
         await self._stage_events()
+
+    async def upload_context_file(
+        self, project_id: UUID, path: str, data: bytes, user: UserDB
+    ) -> ProjectContextFileResponse:
+        """A file from the user's computer. Markdown becomes an editable file;
+        anything else a read-only document, converted to text once, here."""
+        suffix = PurePosixPath(path).suffix.lower()
+        if suffix in {".md", ".markdown"}:
+            text = decode_text(data)
+            if text is None:
+                raise DomainValidationError(
+                    f"{PurePosixPath(path).name} is not a valid text file"
+                )
+            return await self.create_context_file(
+                project_id,
+                ProjectContextFileCreate(
+                    path=PurePosixPath(path).with_suffix(".md").as_posix(),
+                    content=text,
+                ),
+                user,
+            )
+        path = _validate_context_path(path, ProjectContextFileKind.document)
+        self._ensure_can_manage(await self.get_visible(project_id, user), user)
+        # Converted before the project is locked: a large file takes seconds.
+        document = await asyncio.to_thread(documents.extract, path, data)
+        project = await self._lock_managed_project(project_id, user)
+        await self._ensure_aggregate_size(
+            project.id,
+            path,
+            document.text,
+            kind=ProjectContextFileKind.document,
+            media_type=document.media_type,
+            page_count=document.page_count,
+            original_size=len(data),
+        )
+        copy = text_copy_path(path, document.media_type, document.text)
+        await self._ensure_context_tree_with_file(
+            project.id, [path, copy] if copy is not None else [path]
+        )
+        try:
+            row = await self.repository.create_context_file(
+                project.id,
+                path,
+                document.text,
+                kind=ProjectContextFileKind.document,
+                media_type=document.media_type,
+                original_size=len(data),
+                page_count=document.page_count,
+            )
+        except IntegrityError as exc:
+            raise AlreadyExistsError(
+                "A project context file already uses this path"
+            ) from exc
+        if document.original is not None:
+            await self.repository.create_context_original(
+                row.id,
+                document.original,
+                hashlib.sha256(document.original).hexdigest(),
+            )
+        await self._stage_events()
+        return await self._file_response(row)
+
+    async def get_context_original(
+        self, file_id: UUID, user: UserDB
+    ) -> ProjectContextOriginal:
+        row = await self.repository.get_context_file(file_id)
+        if row is None or row.kind != ProjectContextFileKind.document:
+            raise NotFoundError("Project context file not found")
+        await self.get_visible(row.project_id, user)
+        if not documents.keeps_original(row.media_type):
+            data = row.content.encode("utf-8")
+            return ProjectContextOriginal(
+                filename=PurePosixPath(row.path).name,
+                # Never its own type: an uploaded HTML file must not run here.
+                media_type="text/plain; charset=utf-8",
+                data=data,
+                sha256=hashlib.sha256(data).hexdigest(),
+            )
+        original = await self.repository.get_context_original(row.id)
+        if original is None:
+            raise NotFoundError("Project context file not found")
+        return ProjectContextOriginal(
+            filename=PurePosixPath(row.path).name,
+            media_type=row.media_type or "application/octet-stream",
+            data=original.data,
+            sha256=original.sha256,
+        )
 
     async def _change_todo_items(
         self,
@@ -1157,7 +1357,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         if any(folder.path == path for folder in folders):
             raise AlreadyExistsError("A context folder already uses this path")
         _ensure_context_tree(
-            [row.path for row in files],
+            [occupied for row in files for occupied in _occupied_paths(row)],
             [*(folder.path for folder in folders), path],
         )
         try:
@@ -1221,25 +1421,24 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         new_paths: dict[UUID, str] = {}
         for row in moving_files:
             new_paths[row.id] = _validate_context_path(
-                new_path + row.path.removeprefix(path)
+                new_path + row.path.removeprefix(path), row.kind
             )
         for folder in moving_folders:
             new_paths[folder.id] = _validate_context_folder_path(
                 new_path + folder.path.removeprefix(path)
             )
         _ensure_context_tree(
-            [row.path for row in staying_files]
-            + [new_paths[row.id] for row in moving_files],
+            [occupied for row in staying_files for occupied in _occupied_paths(row)]
+            + [
+                occupied
+                for row in moving_files
+                for occupied in _occupied_paths(row, new_paths[row.id])
+            ],
             [folder.path for folder in staying_folders]
             + [new_paths[folder.id] for folder in moving_folders],
         )
         self._ensure_total_size(
-            sum(
-                _context_entry_size(
-                    new_paths.get(row.id, row.path), row.content, row.kind
-                )
-                for row in files
-            )
+            sum(_row_entry_size(row, new_paths.get(row.id)) for row in files)
         )
         if _parent_of(new_path) != _parent_of(path):
             for folder in moving_folders:

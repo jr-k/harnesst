@@ -17,6 +17,7 @@ import type {
 	ProjectContextFileKind,
 	ProjectContextFileSummary,
 } from "@/types/projects";
+import { DOCUMENT_TONE, documentIcon } from "./context-document-format";
 import { basename, dirname } from "./context-tree";
 
 export const CONTEXT_KIND_ICONS: Record<
@@ -26,7 +27,18 @@ export const CONTEXT_KIND_ICONS: Record<
 	markdown: { icon: FileText, tone: "text-brand dark:text-panel-terminal" },
 	todo: { icon: ListChecks, tone: "text-emerald-600" },
 	table: { icon: Sheet, tone: "text-sky-600" },
+	document: { icon: FileText, tone: DOCUMENT_TONE },
 };
+
+/** A document's icon follows its format. */
+export function contextFileIcon(file: {
+	kind: ProjectContextFileKind;
+	mediaType?: string | null;
+}): { icon: LucideIcon; tone: string } {
+	return file.kind === "document"
+		? { icon: documentIcon(file.mediaType), tone: DOCUMENT_TONE }
+		: CONTEXT_KIND_ICONS[file.kind];
+}
 
 export function ContextFilePickerDialog({
 	open,
@@ -84,7 +96,7 @@ export function ContextFilePickerDialog({
 					className="max-h-[360px] overflow-y-auto px-3 pt-2 pb-4"
 				>
 					{shown.map((file) => {
-						const { icon: Icon, tone } = CONTEXT_KIND_ICONS[file.kind];
+						const { icon: Icon, tone } = contextFileIcon(file);
 						const folder = dirname(file.path);
 						const selected = file.id === selectedId;
 						return (

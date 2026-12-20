@@ -337,8 +337,8 @@ def build_runnable(
     read-only ``SkillsBackend`` (None when the graph has no skills, which means
     no middleware and no prompt fragment, as in ``create_deep_agent``): the
     skill index is always read from it, and an agent without a sandbox also
-    gets ``ls`` / ``read_file`` over it — its only filesystem, and no process
-    anywhere.
+    gets the read-only file tools over it — its only filesystem, and no
+    process anywhere.
 
     ``base_middleware`` is the caller's own stack — the parent passes
     ``build_parent_middleware``'s list; subagents pass their own retry/limit/
@@ -1334,9 +1334,14 @@ class Agent:
         project_files = (
             self.project_context.files if self.project_context is not None else {}
         )
+        project_originals = (
+            self.project_context.readable_originals()
+            if self.project_context is not None
+            else {}
+        )
         skills = (
-            SkillsBackend(self.skills, project_files)
-            if self.skills or project_files
+            SkillsBackend(self.skills, project_files, project_originals)
+            if self.skills or project_files or project_originals
             else None
         )
         shared_context = self._shared_system_context()
@@ -1739,11 +1744,7 @@ class Agent:
                 code_mode_files(self._code_mode.manifest),
                 self._code_mode.session_file,
             )
-        await asyncio.to_thread(
-            upload_project_context,
-            session.backend,
-            self.project_context.files if self.project_context is not None else {},
-        )
+        await upload_project_context(session.backend, self.project_context)
         state = await get_checkpoint_state(
             checkpointer,
             checkpoint_thread_id(self.thread.workspace_id, self.thread.id),

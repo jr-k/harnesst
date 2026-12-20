@@ -707,5 +707,21 @@
 	"a todo list of this project": "รายการสิ่งที่ต้องทำของโปรเจกต์นี้",
 	"a todo item of this project": "รายการในรายการสิ่งที่ต้องทำของโปรเจกต์นี้",
 	"a context file, todo item or table row of this project": "ไฟล์บริบท รายการสิ่งที่ต้องทำ หรือแถวตารางของโปรเจกต์นี้",
-	"link to that table": "ลิงก์ไปยังตารางนั้น"
+	"link to that table": "ลิงก์ไปยังตารางนั้น",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "ไฟล์บริบทที่อัปโหลดมีได้ไม่เกิน {MAX_DOCUMENT_BYTES} ไบต์",
+	"{name} is not a valid text file": "{name} ไม่ใช่ไฟล์ข้อความที่ถูกต้อง",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "รองรับไฟล์ PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), รูปภาพ (PNG, JPEG, GIF, WebP) และไฟล์ข้อความ",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "อ่าน {name} ไม่ได้ โปรดตรวจสอบว่าเป็นไฟล์ {format} ที่ถูกต้องและไม่เสียหาย",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "ข้อความของ {name} เกิน {MAX_DOCUMENT_TEXT_BYTES} ไบต์ โปรดแบ่งเป็นไฟล์ที่เล็กลง",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "รูปภาพมีได้ไม่เกิน {MAX_IMAGE_BYTES} ไบต์",
+	"{name} is not a valid image": "{name} ไม่ใช่รูปภาพที่ถูกต้อง",
+	"{name} is not a valid {image_format} image": "{name} ไม่ใช่รูปภาพ {image_format} ที่ถูกต้อง",
+	"{name} is not a valid Office file": "{name} ไม่ใช่ไฟล์ Office ที่ถูกต้อง",
+	"{name} expands beyond the size limit": "{name} มีขนาดเกินขีดจำกัดเมื่อแตกไฟล์",
+	"Password-protected PDFs are not supported": "ไม่รองรับ PDF ที่ป้องกันด้วยรหัสผ่าน",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "ข้อความของไฟล์ที่อัปโหลดในโปรเจกต์มีได้รวมกันไม่เกิน {MAX_PROJECT_DOCUMENT_TEXT_BYTES} ไบต์",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "ไฟล์ที่อัปโหลดในโปรเจกต์มีได้รวมกันไม่เกิน {MAX_PROJECT_ORIGINAL_BYTES} ไบต์",
+	"A document is created by uploading its file": "สร้างเอกสารได้โดยการอัปโหลดไฟล์",
+	"An uploaded document cannot be edited; upload a new file instead": "แก้ไขเอกสารที่อัปโหลดไม่ได้ โปรดอัปโหลดไฟล์ใหม่แทน",
+	"A document keeps its file extension": "เอกสารต้องคงนามสกุลไฟล์เดิมไว้"
 }

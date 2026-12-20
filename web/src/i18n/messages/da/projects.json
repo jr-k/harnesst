@@ -27,7 +27,10 @@
 		"createDescription": "Brug / til at indlejre mapper, f.eks. specs/backend.",
 		"pathLabel": "Mappesti",
 		"moveSubmit": "Flyt mappe",
-		"createSubmit": "Opret mappe"
+		"createSubmit": "Opret mappe",
+		"fileTitle": "Omdøb eller flyt filen",
+		"fileDescription": "Brug / for at flytte den til en anden mappe. En uploadet fil beholder sin filtype.",
+		"filePathLabel": "Filsti"
 	},
 	"list": {
 		"title": "Projekter",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Opgaveliste",
-		"table": "Tabel"
+		"table": "Tabel",
+		"document": "Dokument"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} udført",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Omdøb eller flyt",
 			"changeColor": "Skift farve",
 			"deleteFolder": "Slet mappe",
-			"label": "Kontekstfiler"
+			"label": "Kontekstfiler",
+			"uploadFiles": "Upload filer",
+			"duplicate": "Dupliker",
+			"download": "Download",
+			"copyPath": "Kopiér sti"
 		},
 		"kindFilters": {
 			"all": "Alle filer",
 			"markdown": "Markdown-filer",
 			"todo": "Opgavelister",
-			"table": "Tabeller"
+			"table": "Tabeller",
+			"document": "Dokumenter"
 		},
 		"loadFailed": "Kontekstfilen kunne ikke indlæses.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Vælg en kontekstfil",
 		"emptyDescription": "Markdown-filer, opgavelister og tabeller giver agenten varig viden om projektet.",
 		"drawerDescription": "Markdown-filer, opgavelister og tabeller, der deles med agenten.",
-		"contextFile": "Kontekstfil"
+		"contextFile": "Kontekstfil",
+		"uploading": "Uploader {count, plural, one {# fil} other {# filer}}",
+		"uploaded": "{count, plural, one {Filen er uploadet.} other {# filer er uploadet.}}",
+		"uploadFailed": "{name} kunne ikke uploades.",
+		"duplicated": "Filen er duplikeret.",
+		"duplicateFailed": "Filen kunne ikke duplikeres.",
+		"downloadFailed": "Filen kunne ikke downloades.",
+		"pathCopied": "Stien er kopieret.",
+		"copyPathFailed": "Stien kunne ikke kopieres."
 	},
 	"detail": {
 		"untitledConversation": "Samtale uden titel",
@@ -489,6 +506,36 @@
 			"instructions": "Instruktioner",
 			"instructionsTitle": "Projektinstruktioner",
 			"notShown": "{count, plural, one {# resultat mere vises ikke} other {# resultater mere vises ikke}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word-dokument",
+			"powerpoint": "PowerPoint-præsentation",
+			"excel": "Excel-projektmappe",
+			"image": "Billede",
+			"text": "Tekstfil"
+		},
+		"pages": "{count, plural, one {# side} other {# sider}}",
+		"slides": "{count, plural, one {# dias} other {# dias}}",
+		"sheets": "{count, plural, one {# ark} other {# ark}}",
+		"openOriginal": "Åbn original",
+		"download": "Download",
+		"noText": "Der kunne ikke udtrækkes tekst fra denne fil.",
+		"pdfHint": "Agenten læser den udtrukne tekst og kan selv åbne PDF’en for at se layout og billeder.",
+		"convertedHint": "Tekst udtrukket fra filen. Det er den, agenten læser.",
+		"noTextHint": "Denne PDF har intet tekstlag. Agenten åbner selv PDF'en for at læse den.",
+		"imageHint": "Agenten ser dette billede, når den åbner filen.",
+		"textHint": "Agenten læser filen, som den er.",
+		"presentationHint": "Agenten læser teksten udtrukket fra slides.",
+		"loading": "Indlæser filen…",
+		"previewFailed": "Der kan ikke vises en forhåndsvisning af denne fil.",
+		"imageFailed": "Browseren kan ikke vise dette billede. Download det for at åbne det.",
+		"views": {
+			"preview": "Forhåndsvisning",
+			"text": "Udtrukket tekst",
+			"source": "Kilde"
 		}
 	}
 }

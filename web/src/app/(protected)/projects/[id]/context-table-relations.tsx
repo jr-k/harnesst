@@ -14,6 +14,7 @@ import {
 	ListChecks,
 	Loader2,
 	type LucideIcon,
+	Paperclip,
 	Rows3,
 	Search,
 	Sheet,
@@ -34,12 +35,14 @@ const LINK_ICONS: Record<ProjectContextLinkKind, LucideIcon> = {
 	markdown: FileText,
 	todo: ListChecks,
 	table: Sheet,
+	document: Paperclip,
 	todo_item: CircleCheck,
 	table_row: Rows3,
 };
 
-/** Markdown in blue, todos in green, tables in violet: a file and what it
- * holds share a color. Full class names, for Tailwind to find them. */
+/** Markdown in blue, todos in green, tables in violet, uploaded documents in
+ * amber: a file and what it holds share a color. Full class names, for
+ * Tailwind to find them. */
 const KIND_STYLES: Record<
 	ProjectContextLinkKind | "missing",
 	{ pill: string; icon: string }
@@ -63,6 +66,10 @@ const KIND_STYLES: Record<
 	table_row: {
 		pill: "border-violet-500/25 bg-violet-500/[0.08] text-violet-900 dark:text-violet-100",
 		icon: "text-violet-600 dark:text-violet-400",
+	},
+	document: {
+		pill: "border-amber-500/25 bg-amber-500/[0.08] text-amber-900 dark:text-amber-100",
+		icon: "text-amber-600 dark:text-amber-500",
 	},
 	missing: {
 		pill: "border-dashed border-border bg-transparent text-meta dark:border-white/15",

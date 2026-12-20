@@ -15,6 +15,9 @@ import {
 	ChevronsDownUp,
 	ChevronsUpDown,
 	CircleAlert,
+	ClipboardCopy,
+	CopyPlus,
+	Download,
 	FilePlus2,
 	FileText,
 	Files,
@@ -32,6 +35,7 @@ import {
 	Search,
 	Sheet,
 	Trash2,
+	Upload,
 	X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -40,7 +44,7 @@ import { toast } from "sonner";
 
 import { TreeDrawer } from "@/components/layout/tree-drawer";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
 import {
 	FolderColorPopover,
 	FolderIcon,
@@ -53,11 +57,16 @@ import {
 } from "@/components/ui/sheet";
 import { formatBytes } from "@/app/(protected)/skills/lib/skill-form";
 import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
+import {
+	projectContextOriginalUrl,
+	readProjectContextOriginal,
+} from "@/lib/api/resources/projects";
 import { cn } from "@/lib/utils";
 import { useProjectsStore } from "@/stores/projects-store";
 import type {
 	ProjectContextFile,
 	ProjectContextFileKind,
+	ProjectContextFileSummary,
 	ProjectDetail,
 	ProjectTable,
 	ProjectTableOperation,
@@ -67,7 +76,9 @@ import {
 	ContextFolderDialog,
 	type ContextFolderDialogState,
 } from "./context-folder-dialog";
-import { CONTEXT_KIND_ICONS } from "./context-file-picker-dialog";
+import { DocumentView } from "./context-document";
+import { documentMeta } from "./context-document-format";
+import { contextFileIcon } from "./context-file-picker-dialog";
 import { ContextFileViewer } from "./context-file-viewer";
 import { TableGrid } from "./context-table";
 import {
@@ -79,6 +90,7 @@ import { TodoList, type TodoListItem } from "./context-todo-list";
 import {
 	ancestorPaths,
 	availableFilePath,
+	availableUploadPath,
 	basename,
 	buildContextTree,
 	canDropAt,
@@ -111,6 +123,8 @@ const filtersStorageKey = (projectId: string) =>
 	`harnesst:project-context-filters:${projectId}`;
 
 type KindFilter = "all" | ProjectContextFileKind;
+/** Documents are uploaded, never drafted. */
+type DraftKind = Exclude<ProjectContextFileKind, "document">;
 type ContextFilters = { query: string; kind: KindFilter };
 
 const NO_FILTERS: ContextFilters = { query: "", kind: "all" };
@@ -135,7 +149,8 @@ function parseFilters(raw: string | null): ContextFilters {
 			kind:
 				value?.kind === "markdown" ||
 				value?.kind === "todo" ||
-				value?.kind === "table"
+				value?.kind === "table" ||
+				value?.kind === "document"
 					? value.kind
 					: "all",
 		};
@@ -149,14 +164,24 @@ const KIND_FILTERS = [
 	{ value: "markdown", labelKey: "markdown", icon: <FileText /> },
 	{ value: "todo", labelKey: "todo", icon: <ListChecks /> },
 	{ value: "table", labelKey: "table", icon: <Sheet /> },
+	{ value: "document", labelKey: "document", icon: <Upload /> },
 ] as const satisfies readonly { value: KindFilter; labelKey: string; icon: ReactNode }[];
 
 const EMPTY_TABLE: ProjectTable = { columns: [], rows: [] };
 
-const FILE_STEMS: Record<ProjectContextFileKind, string> = {
+const FILE_STEMS: Record<DraftKind, string> = {
 	markdown: "context",
 	todo: "todo",
 	table: "table",
+};
+
+/** Only a document keeps its own extension; every other file is Markdown. */
+const isValidPath = (path: string, loaded: ProjectContextFile | null) => {
+	if (!path) return false;
+	if (loaded?.kind !== "document") return path.endsWith(".md");
+	const extension = (name: string) =>
+		name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "";
+	return extension(basename(path)) === extension(basename(loaded.path));
 };
 
 function Highlighted({ text, query }: { text: string; query: string }) {
@@ -175,11 +200,13 @@ function Highlighted({ text, query }: { text: string; query: string }) {
 function HomeTitle({
 	path,
 	kind,
+	mediaType,
 }: {
 	path: string;
 	kind: ProjectContextFileKind;
+	mediaType?: string | null;
 }) {
-	const { icon: Icon, tone } = CONTEXT_KIND_ICONS[kind];
+	const { icon: Icon, tone } = contextFileIcon({ kind, mediaType });
 	const folder = dirname(path);
 	return (
 		<div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -253,6 +280,10 @@ export function ContextTreeView({
 	onColorFolder,
 	onDrop,
 	onExpand,
+	onUpload,
+	onUploadFiles,
+	fileMenu,
+	onFileMenuCloseAutoFocus,
 }: {
 	root: ContextTreeFolder;
 	selectedId: string | null;
@@ -262,7 +293,7 @@ export function ContextTreeView({
 	canManage: boolean;
 	onToggle: (folder: ContextTreeFolder, deep: boolean) => void;
 	onSelect: (id: string) => void;
-	onNewFile: (kind: ProjectContextFileKind, folder: string) => void;
+	onNewFile: (kind: DraftKind, folder: string) => void;
 	onNewFolder: (parent: string) => void;
 	onMoveFolder: (folder: ContextTreeFolder) => void;
 	onDeleteFolder: (folder: ContextTreeFolder) => void;
@@ -271,6 +302,13 @@ export function ContextTreeView({
 	onDrop?: (item: ContextDragItem, drop: ContextDrop) => void;
 	/** Opens a closed folder hovered for a moment during a drag. */
 	onExpand?: (path: string) => void;
+	/** Picks files from the computer, for `folder`. */
+	onUpload?: (folder: string) => void;
+	/** Files dropped from the computer into `folder`. */
+	onUploadFiles?: (files: File[], folder: string) => void;
+	/** The actions of a file row's menu; no menu without it. */
+	fileMenu?: (file: ProjectContextFileSummary) => DropdownItem[];
+	onFileMenuCloseAutoFocus?: (event: Event) => void;
 }) {
 	const t = useTranslations("projects.context.tree");
 	const indent = (depth: number) => ({ paddingLeft: `${depth * 12 + 4}px` });
@@ -330,39 +368,72 @@ export function ContextTreeView({
 				}
 			: {};
 
+	/** Files from the computer, dropped into `parent`. */
+	const uploadDropProps = (parent: string) => {
+		if (!canManage || !onUploadFiles) return {};
+		const carriesFiles = (event: DragEvent<HTMLElement>) =>
+			event.dataTransfer.types.includes("Files");
+		return {
+			onDragOver: (event: DragEvent<HTMLElement>) => {
+				if (!carriesFiles(event)) return;
+				event.preventDefault();
+				event.stopPropagation();
+				event.dataTransfer.dropEffect = "copy";
+				showOver({ parent });
+			},
+			onDragLeave: (event: DragEvent<HTMLElement>) => {
+				if (event.currentTarget.contains(event.relatedTarget as Node | null)) {
+					return;
+				}
+				setOver((current) =>
+					parent === "" || (current && current.parent === parent) ? null : current,
+				);
+			},
+			onDrop: (event: DragEvent<HTMLElement>) => {
+				if (!carriesFiles(event)) return;
+				event.preventDefault();
+				event.stopPropagation();
+				setOver(null);
+				const files = Array.from(event.dataTransfer.files);
+				if (files.length > 0) onUploadFiles(files, parent);
+			},
+		};
+	};
+
 	/** A drop into `parent`. Rows nested in a folder bubble up to it when they
 	 *  take no drop themselves. */
-	const dropProps = (parent: string) =>
-		canDrag && dragging
-			? {
-					onDragOver: (event: DragEvent<HTMLElement>) => {
-						event.stopPropagation();
-						const drop = { parent };
-						if (!canDropAt(dragging, drop)) {
-							showOver(null);
-							return;
-						}
-						event.preventDefault();
-						event.dataTransfer.dropEffect = "move";
-						showOver(drop);
-					},
-					onDragLeave: (event: DragEvent<HTMLElement>) => {
-						if (event.currentTarget.contains(event.relatedTarget as Node | null)) {
-							return;
-						}
-						// Leaving the whole tree drops any target, a row's line included.
-						setOver((current) =>
-							parent === "" ||
-							(current && !current.anchor && current.parent === parent)
-								? null
-								: current,
-						);
-					},
-					onDrop: (event: DragEvent<HTMLElement>) => {
-						land(event, { parent });
-					},
+	const dropProps = (parent: string) => {
+		if (!dragging) return uploadDropProps(parent);
+		if (!canDrag) return {};
+		return {
+			onDragOver: (event: DragEvent<HTMLElement>) => {
+				event.stopPropagation();
+				const drop = { parent };
+				if (!canDropAt(dragging, drop)) {
+					showOver(null);
+					return;
 				}
-			: {};
+				event.preventDefault();
+				event.dataTransfer.dropEffect = "move";
+				showOver(drop);
+			},
+			onDragLeave: (event: DragEvent<HTMLElement>) => {
+				if (event.currentTarget.contains(event.relatedTarget as Node | null)) {
+					return;
+				}
+				// Leaving the whole tree drops any target, a row's line included.
+				setOver((current) =>
+					parent === "" ||
+					(current && !current.anchor && current.parent === parent)
+						? null
+						: current,
+				);
+			},
+			onDrop: (event: DragEvent<HTMLElement>) => {
+				land(event, { parent });
+			},
+		};
+	};
 
 	/** Before or after a sibling of the same kind: the halves of a file row, the
 	 *  thin edges of a folder row (its middle drops inside). */
@@ -494,6 +565,17 @@ export function ContextTreeView({
 											onNewFile("table", folder.path);
 										},
 									},
+									...(onUpload
+										? [
+												{
+													label: t("uploadFiles"),
+													icon: <Upload />,
+													onClick: () => {
+														onUpload(folder.path);
+													},
+												},
+											]
+										: []),
 									{
 										label: t("newSubfolder"),
 										icon: <FolderPlus />,
@@ -544,7 +626,7 @@ export function ContextTreeView({
 		...folder.files.map((file) => {
 			const isTodo = file.kind === "todo";
 			const isTable = file.kind === "table";
-			const Icon = isTodo ? ListChecks : isTable ? Sheet : FileText;
+			const { icon: Icon, tone } = contextFileIcon(file);
 			return (
 				<li
 					key={file.id}
@@ -554,47 +636,67 @@ export function ContextTreeView({
 					{...rowDropProps("file", file.path)}
 					className={cn("relative", isDragged(file.path) && "opacity-40")}
 				>
-					<button
-						type="button"
-						title={file.path}
-						onClick={() => {
-							onSelect(file.id);
-						}}
+					<div
 						className={cn(
-							"flex h-8 w-full cursor-pointer items-center gap-2 rounded-[8px] pr-2 text-left transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
+							"group relative flex h-8 items-center rounded-[8px] transition-colors hover:bg-hover dark:hover:bg-white/[0.06]",
 							selectedId === file.id &&
 								"bg-hover shadow-[inset_0_0_0_1px_var(--color-border)] dark:bg-white/[0.08] dark:shadow-none",
 						)}
-						style={{ paddingLeft: `${depth * 12 + 24}px` }}
 					>
-						<Icon
-							className={cn(
-								"size-3.5 shrink-0",
-								isTodo
-									? "text-emerald-600"
-									: isTable
-										? "text-sky-600"
-										: "text-brand dark:text-panel-terminal",
-							)}
-						/>
-						<span
-							className={cn(
-								"min-w-0 flex-1 truncate text-[12.5px]",
-								selectedId === file.id
-									? "font-medium text-foreground"
-									: "text-subtle dark:text-panel-body",
-							)}
+						<button
+							type="button"
+							title={file.path}
+							onClick={() => {
+								onSelect(file.id);
+							}}
+							className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch pr-2 text-left"
+							style={{ paddingLeft: `${depth * 12 + 24}px` }}
 						>
-							<Highlighted text={basename(file.path)} query={query} />
-						</span>
-						<span className="shrink-0 font-mono text-[10px] text-meta">
-							{isTodo
-								? `${file.todoDoneCount}/${file.todoCount}`
-								: isTable
-									? file.tableRowCount
-									: formatBytes(file.size)}
-						</span>
-					</button>
+							<Icon className={cn("size-3.5 shrink-0", tone)} />
+							<span
+								className={cn(
+									"min-w-0 flex-1 truncate text-[12.5px]",
+									selectedId === file.id
+										? "font-medium text-foreground"
+										: "text-subtle dark:text-panel-body",
+								)}
+							>
+								<Highlighted text={basename(file.path)} query={query} />
+							</span>
+							<span
+								className={cn(
+									"shrink-0 font-mono text-[10px] text-meta",
+									fileMenu &&
+										"group-hover:invisible group-has-[[data-file-menu]:focus-visible]:invisible group-has-[[data-state=open]]:invisible pointer-coarse:invisible",
+								)}
+							>
+								{isTodo
+									? `${file.todoDoneCount}/${file.todoCount}`
+									: isTable
+										? file.tableRowCount
+										: formatBytes(file.size)}
+							</span>
+						</button>
+						{fileMenu && (
+							<DropdownMenu
+								onCloseAutoFocus={onFileMenuCloseAutoFocus}
+								trigger={
+									<button
+										type="button"
+										data-file-menu
+										aria-label={t("moreOptions", { name: basename(file.path) })}
+										className={cn(
+											menuButtonClass,
+											"absolute right-1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
+										)}
+									>
+										<MoreHorizontal className="size-3.5" />
+									</button>
+								}
+								items={fileMenu(file)}
+							/>
+						)}
+					</div>
 					{dropLine(file.path, depth * 12 + 24)}
 				</li>
 			);
@@ -642,10 +744,12 @@ export function ContextPanel({
 }) {
 	const t = useTranslations("projects.context");
 	const tk = useTranslations("projects.kinds");
+	const td = useTranslations("projects.document");
 	const tc = useTranslations("common");
 	const confirm = useConfirmDialog();
 	const getFile = useProjectsStore((state) => state.getContextFile);
 	const createFile = useProjectsStore((state) => state.createContextFile);
+	const uploadFile = useProjectsStore((state) => state.uploadContextFile);
 	const updateFile = useProjectsStore((state) => state.updateContextFile);
 	const deleteFile = useProjectsStore((state) => state.deleteContextFile);
 	const addTodoItem = useProjectsStore((state) => state.addTodoItem);
@@ -684,6 +788,9 @@ export function ContextPanel({
 	const [loading, setLoading] = useState(false);
 	const [saving, setSaving] = useState(false);
 	const [refreshing, setRefreshing] = useState(false);
+	const [uploading, setUploading] = useState(0);
+	const uploadInput = useRef<HTMLInputElement>(null);
+	const uploadFolder = useRef("");
 	const [pendingItemOps, setPendingItemOps] = useState(0);
 	const [remoteState, setRemoteState] = useState<
 		| { kind: "changed"; file: ProjectContextFile }
@@ -987,7 +1094,45 @@ export function ContextPanel({
 		setMode("preview");
 	};
 
-	const startNew = async (nextKind: ProjectContextFileKind, folder: string) => {
+	const pickUpload = (folder: string) => {
+		uploadFolder.current = folder;
+		uploadInput.current?.click();
+	};
+
+	/** One at a time, in order: each takes the next free name. The last one
+	 *  uploaded opens, unless a draft is in progress. */
+	const upload = async (files: File[], folder: string) => {
+		if (!detail.canManage || files.length === 0) return;
+		const taken = new Set(detail.contextFiles.map((file) => file.path));
+		let last: ProjectContextFile | null = null;
+		let count = 0;
+		setUploading((current) => current + files.length);
+		for (const file of files) {
+			const target = availableUploadPath(folder, file.name, taken);
+			taken.add(target);
+			try {
+				last = await uploadFile(detail.id, file, target);
+				taken.add(last.path);
+				count += 1;
+			} catch (error) {
+				toast.error(getApiErrorMessage(error, t("uploadFailed", { name: file.name })));
+			} finally {
+				setUploading((current) => current - 1);
+			}
+		}
+		if (!last) return;
+		reveal(folder);
+		toast.success(t("uploaded", { count }));
+		if (!dirty) {
+			setSelectedId(last.id);
+			setLoaded(null);
+			setDraftOpen(false);
+			setRemoteState(null);
+			setMode("preview");
+		}
+	};
+
+	const startNew = async (nextKind: DraftKind, folder: string) => {
 		if (!(await confirmDiscard())) return;
 		const taken = new Set(detail.contextFiles.map((file) => file.path));
 		setSelectedId(null);
@@ -1090,10 +1235,14 @@ export function ContextPanel({
 		}
 	};
 
-	const remove = async () => {
-		if (!loaded || !detail.canManage || saving) return;
+	/** The open file, or any file of the tree from its menu. */
+	const remove = async (
+		target: Pick<ProjectContextFileSummary, "id" | "path" | "revision"> | null = loaded,
+	) => {
+		if (!target || !detail.canManage || saving) return;
+		const isOpen = target.id === loaded?.id;
 		const accepted = await confirm({
-			title: t("deleteFileConfirm.title", { path: loaded.path }),
+			title: t("deleteFileConfirm.title", { path: target.path }),
 			description: t("deleteFileConfirm.description"),
 			confirmLabel: t("deleteFile"),
 			destructive: true,
@@ -1101,26 +1250,30 @@ export function ContextPanel({
 		if (!accepted) return;
 		setSaving(true);
 		try {
-			await deleteFile(detail.id, loaded.id, loaded.revision);
-			const next = detail.contextFiles.find((file) => file.id !== loaded.id);
-			setSelectedId(next?.id ?? null);
-			setLoaded(null);
-			setDraftOpen(false);
-			setRemoteState(null);
-			if (!next) {
-				setPath("");
-				setContent("");
+			await deleteFile(detail.id, target.id, target.revision);
+			if (target.id === selectedId) {
+				const next = detail.contextFiles.find((file) => file.id !== target.id);
+				setSelectedId(next?.id ?? null);
+				setLoaded(null);
+				setDraftOpen(false);
+				setRemoteState(null);
+				if (!next) {
+					setPath("");
+					setContent("");
+				}
 			}
 			toast.success(t("deleted"));
 		} catch (error) {
 			if (toApiError(error).status === 409) {
 				toast.error(t("deleteConflict"));
 				try {
-					const fresh = await getFile(loaded.id);
-					setRemoteState({ kind: "changed", file: fresh });
+					if (isOpen) {
+						const fresh = await getFile(target.id);
+						setRemoteState({ kind: "changed", file: fresh });
+					}
 					await refreshDetail(detail.id);
 				} catch (loadError) {
-					if (toApiError(loadError).status === 404) {
+					if (isOpen && toApiError(loadError).status === 404) {
 						setRemoteState({ kind: "deleted" });
 					}
 				}
@@ -1133,6 +1286,157 @@ export function ContextPanel({
 			setSaving(false);
 		}
 	};
+
+	/** A copy beside the file, under the next free name, opened unless a draft
+	 *  is in progress. An uploaded document is uploaded again. */
+	const duplicate = async (summary: ProjectContextFileSummary) => {
+		if (!detail.canManage) return;
+		const taken = new Set(detail.contextFiles.map((file) => file.path));
+		const target = availableUploadPath(
+			dirname(summary.path),
+			basename(summary.path),
+			taken,
+		);
+		try {
+			let copy: ProjectContextFile;
+			if (summary.kind === "document") {
+				const bytes = await readProjectContextOriginal(
+					summary.id,
+					summary.revision,
+					new AbortController().signal,
+				);
+				const upload = new File([bytes], basename(target), {
+					type: summary.mediaType ?? "",
+				});
+				copy = await uploadFile(detail.id, upload, target);
+			} else {
+				const file = await getFile(summary.id);
+				copy = await createFile(
+					detail.id,
+					file.kind === "todo"
+						? {
+								path: target,
+								kind: "todo",
+								todoItems: file.todoItems.map(({ text, status, comment }) => ({
+									text,
+									status,
+									comment,
+								})),
+							}
+						: file.kind === "table"
+							? { path: target, kind: "table", table: file.table ?? EMPTY_TABLE }
+							: { path: target, kind: "markdown", content: file.content },
+				);
+			}
+			reveal(dirname(copy.path));
+			toast.success(t("duplicated"));
+			if (!dirty) {
+				setSelectedId(copy.id);
+				setLoaded(null);
+				setDraftOpen(false);
+				setRemoteState(null);
+				setMode("preview");
+			}
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, t("duplicateFailed")));
+		}
+	};
+
+	/** The uploaded file itself, or the Markdown of a file written here. */
+	const download = async (summary: ProjectContextFileSummary) => {
+		const link = document.createElement("a");
+		link.download = basename(summary.path);
+		if (summary.kind === "document") {
+			link.href = projectContextOriginalUrl(summary.id, summary.revision);
+			link.click();
+			return;
+		}
+		try {
+			const file = await getFile(summary.id);
+			const url = URL.createObjectURL(
+				new Blob([file.content], { type: "text/markdown;charset=utf-8" }),
+			);
+			link.href = url;
+			link.click();
+			URL.revokeObjectURL(url);
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, t("downloadFailed")));
+		}
+	};
+
+	const copyPath = async (summary: ProjectContextFileSummary) => {
+		try {
+			await navigator.clipboard.writeText(summary.path);
+			toast.success(t("pathCopied"));
+		} catch {
+			toast.error(t("copyPathFailed"));
+		}
+	};
+
+	// The rename dialog opens once the menu has closed: the menu would hand
+	// focus back to its trigger, out of the dialog.
+	const renaming = useRef<ProjectContextFileSummary | null>(null);
+	const onFileMenuCloseAutoFocus = (event: Event) => {
+		const file = renaming.current;
+		if (!file) return;
+		renaming.current = null;
+		event.preventDefault();
+		closeFiles();
+		setFolderDialog({ mode: "file", file });
+	};
+
+	const fileMenu = (summary: ProjectContextFileSummary): DropdownItem[] => [
+		...(detail.canManage
+			? [
+					{
+						label: t("tree.renameOrMove"),
+						icon: <FolderInput />,
+						onClick: () => {
+							if (dirty && loaded?.id === summary.id) {
+								toast.error(t("saveBeforeMove"));
+								return;
+							}
+							renaming.current = summary;
+						},
+					},
+					{
+						label: t("tree.duplicate"),
+						icon: <CopyPlus />,
+						onClick: () => {
+							void duplicate(summary);
+						},
+					},
+				]
+			: []),
+		{
+			label: t("tree.download"),
+			icon: <Download />,
+			onClick: () => {
+				void download(summary);
+			},
+		},
+		{
+			label: t("tree.copyPath"),
+			icon: <ClipboardCopy />,
+			onClick: () => {
+				void copyPath(summary);
+			},
+		},
+		...(detail.canManage
+			? [
+					{ separator: true as const },
+					{
+						label: t("deleteFile"),
+						icon: <Trash2 />,
+						destructive: true,
+						onClick: () => {
+							closeFiles();
+							void remove(summary);
+						},
+					},
+				]
+			: []),
+	];
 
 	/** Shows the edit at once, then settles on the server's list. */
 	const changeTodos = async (
@@ -1486,6 +1790,16 @@ export function ContextPanel({
 
 	const filesActions = (
 		<div className="flex items-center gap-0.5">
+			{uploading > 0 && (
+				<span
+					role="status"
+					title={t("uploading", { count: uploading })}
+					className="flex size-6 items-center justify-center text-meta"
+				>
+					<Loader2 className="size-3.5 animate-spin" />
+					<span className="sr-only">{t("uploading", { count: uploading })}</span>
+				</span>
+			)}
 			{folderPaths.length > 0 && (
 				<button
 					type="button"
@@ -1550,6 +1864,14 @@ export function ContextPanel({
 							onClick: () => {
 								closeFiles();
 								void startNew("table", "");
+							},
+						},
+						{
+							label: t("tree.uploadFiles"),
+							icon: <Upload />,
+							onClick: () => {
+								closeFiles();
+								pickUpload("");
 							},
 						},
 						{
@@ -1717,12 +2039,21 @@ export function ContextPanel({
 					return next;
 				});
 			}}
+			onUpload={(folder) => {
+				closeFiles();
+				pickUpload(folder);
+			}}
+			onUploadFiles={(files, folder) => {
+				void upload(files, folder);
+			}}
+			fileMenu={fileMenu}
+			onFileMenuCloseAutoFocus={onFileMenuCloseAutoFocus}
 		/>
 	);
 
 	const shownTable = loaded ? (loaded.table ?? EMPTY_TABLE) : draftTable;
 	const fileMeta = [
-		tk(kind),
+		...(loaded?.kind === "document" ? documentMeta(loaded, td) : [tk(kind)]),
 		...(kind === "markdown"
 			? [formatBytes(new TextEncoder().encode(content).length)]
 			: []),
@@ -1734,18 +2065,21 @@ export function ContextPanel({
 			: []),
 		...(loaded ? [t("revision", { revision: loaded.revision })] : []),
 	].join(" / ");
+	// Markdown and documents sit in a card; the bar closes it.
+	const inCard = kind === "markdown" || kind === "document";
 	const actions =
 		detail.canManage &&
-		// Todo items and table cells save as they change; only a rename needs the bar.
+		// Todo items, table cells and documents have nothing to save; only a
+		// rename needs the bar.
 		(kind === "markdown" || !loaded || dirty) ? (
 			<PanelActions
 				dirty={dirty}
 				saving={saving}
-				disabled={!path.trim() || !path.trim().endsWith(".md")}
+				disabled={!isValidPath(path.trim(), loaded)}
 				saveLabel={loaded ? tc("save") : tc("create")}
 				hint={fileMeta}
 				className={cn(
-					kind !== "markdown" &&
+					!inCard &&
 						"mt-3 rounded-[10px] border border-border bg-card dark:border-white/[0.07] dark:bg-white/[0.025]",
 				)}
 				onDiscard={() => {
@@ -1769,7 +2103,7 @@ export function ContextPanel({
 			<p
 				className={cn(
 					"shrink-0 px-3 py-2.5 text-[11.5px] text-meta dark:text-panel-dim",
-					kind === "markdown"
+					inCard
 						? "border-t border-hairline dark:border-white/[0.06]"
 						: "mt-2 px-0.5",
 				)}
@@ -1905,37 +2239,39 @@ export function ContextPanel({
 										>
 											{t("discardDraft")}
 										</button>
-										<button
-											type="button"
-											onClick={() => {
-												setDraftKind(loaded?.kind ?? "markdown");
-												setDraftTable(
-													loaded?.table
-														? {
-																columns: loaded.table.columns,
-																rows: loaded.table.rows,
-															}
-														: EMPTY_TABLE,
-												);
-												setDraftItems(
-													(loaded?.todoItems ?? []).map(
-														({ id, text, status, comment }) => ({
-															id,
-															text,
-															status,
-															comment,
-														}),
-													),
-												);
-												setSelectedId(null);
-												setLoaded(null);
-												setDraftOpen(true);
-												setRemoteState(null);
-											}}
-											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
-										>
-											{t("keepAsNew")}
-										</button>
+										{loaded?.kind !== "document" && (
+											<button
+												type="button"
+												onClick={() => {
+													setDraftKind(loaded?.kind ?? "markdown");
+													setDraftTable(
+														loaded?.table
+															? {
+																	columns: loaded.table.columns,
+																	rows: loaded.table.rows,
+																}
+															: EMPTY_TABLE,
+													);
+													setDraftItems(
+														(loaded?.todoItems ?? []).map(
+															({ id, text, status, comment }) => ({
+																id,
+																text,
+																status,
+																comment,
+															}),
+														),
+													);
+													setSelectedId(null);
+													setLoaded(null);
+													setDraftOpen(true);
+													setRemoteState(null);
+												}}
+												className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
+											>
+												{t("keepAsNew")}
+											</button>
+										)}
 									</>
 								)}
 							</div>
@@ -1949,7 +2285,7 @@ export function ContextPanel({
 						<div className="contents" onKeyDown={onSaveShortcut}>
 							<div className="flex items-center gap-2">
 								{homeFileId ? (
-									<HomeTitle path={path} kind={kind} />
+									<HomeTitle path={path} kind={kind} mediaType={loaded?.mediaType} />
 								) : (
 									<input
 										value={path}
@@ -1995,10 +2331,12 @@ export function ContextPanel({
 							<div
 								className={cn(
 									"mt-3 flex min-h-0 flex-1 flex-col",
-									kind === "markdown" && editorCardClass,
+									inCard && editorCardClass,
 								)}
 							>
-								{kind === "todo" ? (
+								{loaded?.kind === "document" ? (
+									<DocumentView file={loaded} />
+								) : kind === "todo" ? (
 									<TodoList
 										items={todoItems}
 										canManage={detail.canManage}
@@ -2089,6 +2427,16 @@ export function ContextPanel({
 										<Sheet className="size-3.5" />
 										{t("tree.newTable")}
 									</button>
+									<button
+										type="button"
+										onClick={() => {
+											pickUpload("");
+										}}
+										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+									>
+										<Upload className="size-3.5" />
+										{t("tree.uploadFiles")}
+									</button>
 								</div>
 							)}
 						</div>
@@ -2107,6 +2455,19 @@ export function ContextPanel({
 				{filterBar}
 				{filesTree}
 			</TreeDrawer>
+			{detail.canManage && (
+				<input
+					ref={uploadInput}
+					type="file"
+					multiple
+					hidden
+					onChange={(event) => {
+						const files = Array.from(event.target.files ?? []);
+						event.target.value = "";
+						void upload(files, uploadFolder.current);
+					}}
+				/>
+			)}
 			<ContextFolderDialog
 				projectId={detail.id}
 				state={folderDialog}

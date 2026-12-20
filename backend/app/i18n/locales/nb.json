@@ -707,5 +707,21 @@
 	"a todo list of this project": "en gjøremålsliste i dette prosjektet",
 	"a todo item of this project": "et gjøremål i dette prosjektet",
 	"a context file, todo item or table row of this project": "en kontekstfil, et gjøremål eller en tabellrad i dette prosjektet",
-	"link to that table": "koble til den tabellen"
+	"link to that table": "koble til den tabellen",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Opplastede kontekstfiler kan inneholde maksimalt {MAX_DOCUMENT_BYTES} byte",
+	"{name} is not a valid text file": "{name} er ikke en gyldig tekstfil",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Støttede filer er PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), bilder (PNG, JPEG, GIF, WebP) og tekstfiler",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "{name} kunne ikke leses. Kontroller at det er en gyldig {format}-fil, og at den ikke er skadet.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Teksten i {name} er over {MAX_DOCUMENT_TEXT_BYTES} byte. Del den opp i mindre filer.",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Bilder kan inneholde maksimalt {MAX_IMAGE_BYTES} byte",
+	"{name} is not a valid image": "{name} er ikke et gyldig bilde",
+	"{name} is not a valid {image_format} image": "{name} er ikke et gyldig {image_format}-bilde",
+	"{name} is not a valid Office file": "{name} er ikke en gyldig Office-fil",
+	"{name} expands beyond the size limit": "{name} overskrider størrelsesgrensen når den pakkes ut",
+	"Password-protected PDFs are not supported": "Passordbeskyttede PDF-er støttes ikke",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Teksten i et prosjekts opplastede filer kan til sammen inneholde maksimalt {MAX_PROJECT_DOCUMENT_TEXT_BYTES} byte",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Et prosjekts opplastede filer kan til sammen inneholde maksimalt {MAX_PROJECT_ORIGINAL_BYTES} byte",
+	"A document is created by uploading its file": "Et dokument opprettes ved å laste opp filen",
+	"An uploaded document cannot be edited; upload a new file instead": "Et opplastet dokument kan ikke redigeres. Last opp en ny fil i stedet.",
+	"A document keeps its file extension": "Et dokument må beholde filtypen sin"
 }

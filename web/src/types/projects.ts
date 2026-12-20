@@ -126,7 +126,8 @@ export interface ProjectTree extends Project {
 	triggers: ProjectTrigger[];
 }
 
-export type ProjectContextFileKind = "markdown" | "todo" | "table";
+/** `document`: an uploaded file, read-only, its text extracted once. */
+export type ProjectContextFileKind = "markdown" | "todo" | "table" | "document";
 
 /** `abandoned`: seen and deliberately not done. */
 export type ProjectTodoStatus = "open" | "done" | "abandoned";
@@ -147,7 +148,14 @@ export interface ProjectContextFileSummary {
 	path: string;
 	kind: ProjectContextFileKind;
 	description: string | null;
+	/** A document's uploaded file size. */
 	size: number;
+	/** Documents only. */
+	mediaType?: string | null;
+	/** Pages of a PDF, slides of a presentation, sheets of a workbook. */
+	pageCount?: number | null;
+	/** The uploaded file is kept beside its text (anything but a text file). */
+	hasOriginal?: boolean;
 	todoCount: number;
 	todoDoneCount: number;
 	todoAbandonedCount: number;
@@ -190,6 +198,7 @@ export type ProjectContextLinkKind =
 	| "markdown"
 	| "todo"
 	| "table"
+	| "document"
 	| "todo_item"
 	| "table_row";
 

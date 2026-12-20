@@ -188,6 +188,31 @@ export function countContextFolder(node: ContextTreeFolder): {
 	);
 }
 
+/** Where an uploaded file lands in `folder`: its own name, made a valid path
+ *  segment, else `name-2.pdf`, …. A converted document's text copy
+ *  (`report.pdf.md`) takes a path too. */
+export function availableUploadPath(
+	folder: string,
+	fileName: string,
+	taken: Set<string>,
+): string {
+	const name =
+		fileName
+			.replace(/[\\/\u0000-\u001f\u007f]/g, "_")
+			.trim()
+			.replace(/^\.+$/, "_") || "file";
+	const dot = name.lastIndexOf(".");
+	const stem = dot > 0 ? name.slice(0, dot) : name;
+	const suffix = dot > 0 ? name.slice(dot) : "";
+	// The server stores an uploaded `.markdown` file as `.md`.
+	const extension = suffix.toLowerCase() === ".markdown" ? ".md" : suffix;
+	const prefix = folder ? `${folder}/` : "";
+	for (let index = 1; ; index += 1) {
+		const candidate = `${prefix}${stem}${index === 1 ? "" : `-${index}`}${extension}`;
+		if (!taken.has(candidate) && !taken.has(`${candidate}.md`)) return candidate;
+	}
+}
+
 /** `context.md`, else `context-2.md`, … — the first path no file uses. */
 export function availableFilePath(
 	folder: string,

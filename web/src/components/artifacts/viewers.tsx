@@ -24,7 +24,7 @@ import type { BundledLanguage, SpecialLanguage } from "shiki";
 import type { Artifact } from "@/lib/api/resources/artifacts";
 
 export interface ViewerProps {
-  artifact: Artifact;
+  artifact: Pick<Artifact, "filename" | "mime_type">;
   bytes: ArrayBuffer;
   /** Set when the viewer may save edits over the artifact. */
   onSave?: (bytes: Uint8Array) => Promise<void>;
@@ -344,7 +344,7 @@ function extension(filename: string): string {
 }
 
 function codeLanguage(
-  artifact: Artifact,
+  artifact: ViewerProps["artifact"],
 ): BundledLanguage | SpecialLanguage {
   const mime = artifact.mime_type.toLowerCase().split(";", 1)[0];
   const name = basename(artifact.filename);
@@ -378,7 +378,10 @@ function scansAsText(bytes: ArrayBuffer, textDecoder: TextDecoder): boolean {
   return true;
 }
 
-function containsText(artifact: Artifact, bytes: ArrayBuffer): boolean {
+function containsText(
+  artifact: ViewerProps["artifact"],
+  bytes: ArrayBuffer,
+): boolean {
   try {
     return scansAsText(bytes, decoder(bytes, true));
   } catch {
@@ -393,7 +396,10 @@ function containsText(artifact: Artifact, bytes: ArrayBuffer): boolean {
   }
 }
 
-function isTextArtifact(artifact: Artifact, bytes: ArrayBuffer): boolean {
+function isTextArtifact(
+  artifact: ViewerProps["artifact"],
+  bytes: ArrayBuffer,
+): boolean {
   return containsText(artifact, bytes);
 }
 

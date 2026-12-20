@@ -1,15 +1,19 @@
 from __future__ import annotations
 
+import asyncio
+import re
 import shlex
-from dataclasses import dataclass
-from functools import cached_property
+from collections.abc import Awaitable, Callable, Mapping
+from dataclasses import dataclass, field
+from functools import cached_property, partial
 from pathlib import PurePosixPath
 from uuid import UUID
 
 from deepagents.backends.sandbox import BaseSandbox
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.projects import links, tables
+from app.database import AsyncSessionLocal
+from app.projects import documents, links, tables
 from app.projects.models import ProjectContextFileDB, ProjectContextFileKind
 from app.projects.repository import ProjectRepository
 from app.projects.schemas import ProjectContextLink
@@ -22,19 +26,51 @@ from skillkit.digest import bundle_digest
 PROJECT_CONTEXT_ROOT = "/tmp/harnesst-project-context"
 PROJECT_CONTEXT_DIGEST = ".harnesst-digest"
 
+# The headings a conversion adds per page, slide or sheet: not a description.
+_STRUCTURE_HEADING = re.compile(r"^#+\s+(?:(?:Page|Slide) \d+|Sheet: .*)$")
+_PAGE_NOUNS = {
+    documents.PDF_MIME: "page",
+    documents.PPTX_MIME: "slide",
+    documents.XLSX_MIME: "sheet",
+}
 
-def context_file_description(content: str) -> str | None:
+
+def context_file_description(content: str, *, document: bool = False) -> str | None:
     for raw_line in content.splitlines():
-        line = raw_line.strip().lstrip("#").strip()
+        line = raw_line.strip()
+        if document and _STRUCTURE_HEADING.match(line):
+            continue
+        line = line.lstrip("#").strip()
         if line:
             return line[:200]
     return None
 
 
+def text_copy_path(path: str, media_type: str | None, content: str) -> str | None:
+    """Where an agent reads the text of a converted document, beside its
+    original: `report.pdf` → `report.pdf.md`. None when there is no copy."""
+    if media_type in documents.CONVERTED_MEDIA_TYPES and content:
+        return f"{path}.md"
+    return None
+
+
 def context_index_line(
-    path: str, content: str, kind: ProjectContextFileKind, file_id: UUID
+    path: str,
+    content: str,
+    kind: ProjectContextFileKind,
+    file_id: UUID,
+    *,
+    media_type: str | None = None,
+    page_count: int | None = None,
+    has_original: bool = False,
 ) -> str:
-    description = context_file_description(content)
+    description = context_file_description(
+        content, document=kind == ProjectContextFileKind.document
+    )
+    if kind == ProjectContextFileKind.document:
+        return _document_index_line(
+            path, content, file_id, media_type, page_count, has_original, description
+        )
     label = {
         ProjectContextFileKind.todo: "todo list",
         ProjectContextFileKind.table: "table",
@@ -44,17 +80,110 @@ def context_index_line(
     )
 
 
+def _document_index_line(
+    path: str,
+    content: str,
+    file_id: UUID,
+    media_type: str | None,
+    page_count: int | None,
+    has_original: bool,
+    description: str | None,
+) -> str:
+    original = f"`{PROJECT_CONTEXT_ROOT}/{path}`"
+    facts = [documents.document_label(media_type)]
+    noun = _PAGE_NOUNS.get(media_type or "")
+    if noun is not None and page_count:
+        facts.append(f"{page_count} {noun}{'s' if page_count > 1 else ''}")
+    facts.append(f"file ID `{file_id}`")
+    summary = f": {description}" if description is not None else ""
+    text_path = text_copy_path(path, media_type, content) if has_original else None
+    if not has_original:
+        return f"- {original} ({', '.join(facts)}){summary}"
+    if text_path is not None:
+        return (
+            f"- `{PROJECT_CONTEXT_ROOT}/{text_path}` (text extracted from {original}, "
+            f"{', '.join(facts)}){summary}"
+        )
+    if documents.is_image(media_type):
+        return f"- {original} ({', '.join(facts)}): open it with `read_file` to see it"
+    return (
+        f"- {original} ({', '.join(facts)}, no text layer): open it with "
+        "`read_file` to see its pages"
+    )
+
+
 @dataclass(frozen=True)
 class ProjectRunContext:
     system_prompt: str
     rows: tuple[ProjectContextFileDB, ...]
+    workspace_id: UUID | None = None
+    project_id: UUID | None = None
+    # The sha256 of each document original, by file id.
+    originals: Mapping[UUID, str] = field(default_factory=dict)
 
     @cached_property
     def files(self) -> dict[str, bytes]:
+        """Every text file an agent reads, by absolute path. Originals are
+        not loaded here: see `original_paths`."""
+        files: dict[str, bytes] = {}
+        for row in self.rows:
+            if row.kind != ProjectContextFileKind.document:
+                path: str | None = row.path
+                content = self._content(row)
+            elif row.id not in self.originals:
+                path, content = row.path, row.content
+            else:
+                path = text_copy_path(row.path, row.media_type, row.content)
+                content = row.content
+            if path is not None:
+                files[f"{PROJECT_CONTEXT_ROOT}/{path}"] = content.encode("utf-8")
+        return files
+
+    @cached_property
+    def original_paths(self) -> dict[str, UUID]:
+        """Every document original, by absolute path, to its file id."""
         return {
-            f"{PROJECT_CONTEXT_ROOT}/{row.path}": self._content(row).encode("utf-8")
+            f"{PROJECT_CONTEXT_ROOT}/{row.path}": row.id
             for row in self.rows
+            if row.id in self.originals
         }
+
+    @cached_property
+    def digest(self) -> str:
+        """What is on the sandbox disk, without loading an original."""
+        return bundle_digest(
+            {
+                **self.files,
+                **{
+                    path: f"original:{self.originals[file_id]}".encode()
+                    for path, file_id in self.original_paths.items()
+                },
+            }
+        )
+
+    def readable_originals(self) -> dict[str, Callable[[], Awaitable[bytes]]]:
+        """The originals a model reads itself (PDFs, images), each loaded on
+        its first read: a run never holds the others in memory."""
+        media_types = {row.id: row.media_type for row in self.rows}
+        return {
+            path: partial(self._load_original, file_id)
+            for path, file_id in self.original_paths.items()
+            if media_types[file_id] in documents.MODEL_READABLE_MEDIA_TYPES
+        }
+
+    async def load_originals(self, file_ids: list[UUID]) -> dict[UUID, bytes]:
+        if self.workspace_id is None or self.project_id is None or not file_ids:
+            return {}
+        async with AsyncSessionLocal() as db:
+            return await ProjectRepository(
+                db, self.workspace_id
+            ).list_context_original_data(self.project_id, file_ids)
+
+    async def _load_original(self, file_id: UUID) -> bytes:
+        data = await self.load_originals([file_id])
+        if file_id not in data:
+            raise FileNotFoundError("This document was deleted from the project")
+        return data[file_id]
 
     @cached_property
     def _link_catalog(self) -> dict[str, ProjectContextLink]:
@@ -99,8 +228,25 @@ class ProjectRunContext:
                 "todo items or rows of this project; "
                 "`search_project_context_links` finds them.",
             ]
+            if any(row.kind == ProjectContextFileKind.document for row in self.rows):
+                lines.append(
+                    "Uploaded documents cannot be edited. Read the text extracted "
+                    "from a document first (large ones page by page with `offset` "
+                    "and `limit`); open its original PDF or image with `read_file` "
+                    "only when the layout, a chart or a scan matters. Originals of "
+                    "Word, PowerPoint and Excel files are only on the sandbox disk, "
+                    "for scripts."
+                )
             lines.extend(
-                context_index_line(row.path, row.content, row.kind, row.id)
+                context_index_line(
+                    row.path,
+                    row.content,
+                    row.kind,
+                    row.id,
+                    media_type=row.media_type,
+                    page_count=row.page_count,
+                    has_original=row.id in self.originals,
+                )
                 for row in self.rows
             )
             sections.append("\n".join(lines))
@@ -139,14 +285,21 @@ async def resolve_project_run_context(
     return ProjectRunContext(
         system_prompt=project.system_prompt,
         rows=tuple(await repository.list_context_files(project.id)),
+        workspace_id=workspace_id,
+        project_id=project.id,
+        originals=await repository.list_context_original_digests(project.id),
     )
 
 
-def upload_project_context(backend: BaseSandbox, files: dict[str, bytes]) -> bool:
-    marker = f"{PROJECT_CONTEXT_ROOT}/{PROJECT_CONTEXT_DIGEST}"
-    if not files:
-        removed = backend.execute(
-            f"rm -rf {shlex.quote(PROJECT_CONTEXT_ROOT)}"
+async def upload_project_context(
+    backend: BaseSandbox, context: ProjectRunContext | None
+) -> bool:
+    """Put the project context on the sandbox disk, originals included, if it
+    is not there. The digest marker is compared before any original is
+    loaded, so a sandbox that already holds the current set costs one `cat`."""
+    if context is None or not (context.files or context.original_paths):
+        removed = await asyncio.to_thread(
+            backend.execute, f"rm -rf {shlex.quote(PROJECT_CONTEXT_ROOT)}"
         )  # nosemgrep
         if removed.exit_code != 0:
             raise RuntimeError(
@@ -155,11 +308,29 @@ def upload_project_context(backend: BaseSandbox, files: dict[str, bytes]) -> boo
             )
         return False
 
-    digest = bundle_digest(files)
-    current = backend.execute(f"cat {shlex.quote(marker)} 2>/dev/null")  # nosemgrep
-    if current.exit_code == 0 and current.output.strip() == digest:
+    marker = f"{PROJECT_CONTEXT_ROOT}/{PROJECT_CONTEXT_DIGEST}"
+    current = await asyncio.to_thread(
+        backend.execute, f"cat {shlex.quote(marker)} 2>/dev/null"
+    )  # nosemgrep
+    if current.exit_code == 0 and current.output.strip() == context.digest:
         return False
 
+    originals = await context.load_originals(list(context.original_paths.values()))
+    files = {
+        **context.files,
+        **{
+            path: originals[file_id]
+            for path, file_id in context.original_paths.items()
+            if file_id in originals
+        },
+    }
+    await asyncio.to_thread(_write_project_context, backend, files, context.digest)
+    return True
+
+
+def _write_project_context(
+    backend: BaseSandbox, files: dict[str, bytes], digest: str
+) -> None:
     directories = sorted({str(PurePosixPath(path).parent) for path in files})
     created = backend.execute(  # nosemgrep
         f"rm -rf {shlex.quote(PROJECT_CONTEXT_ROOT)} && mkdir -p "
@@ -172,10 +343,9 @@ def upload_project_context(backend: BaseSandbox, files: dict[str, bytes]) -> boo
     _upload_or_raise(backend, list(files.items()), "project context files")
     _upload_or_raise(
         backend,
-        [(marker, digest.encode())],
+        [(f"{PROJECT_CONTEXT_ROOT}/{PROJECT_CONTEXT_DIGEST}", digest.encode())],
         "the project context digest marker",
     )
-    return True
 
 
 def _upload_or_raise(

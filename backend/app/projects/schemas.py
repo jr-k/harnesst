@@ -207,6 +207,7 @@ class ProjectContextLinkKind(StrEnum):
     markdown = "markdown"
     todo = "todo"
     table = "table"
+    document = "document"
     todo_item = "todo_item"
     table_row = "table_row"
 
@@ -377,7 +378,13 @@ class ProjectContextFileSummary(SQLModel):
     path: str
     kind: ProjectContextFileKind = ProjectContextFileKind.markdown
     description: str | None = None
+    # A document's is the size of the uploaded file.
     size: int
+    # Documents only: the uploaded file's type, its pages (slides, sheets),
+    # and whether it is kept beside its text (`/original` serves it).
+    media_type: str | None = None
+    page_count: int | None = None
+    has_original: bool = False
     todo_count: int = 0
     todo_done_count: int = 0
     todo_abandoned_count: int = 0

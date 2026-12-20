@@ -10,6 +10,7 @@ from app.projects.models import (
     ProjectContextFileDB,
     ProjectContextFileKind,
     ProjectContextFolderDB,
+    ProjectContextOriginalDB,
     ProjectDB,
     ProjectFolderDB,
     ProjectImageDB,
@@ -283,6 +284,9 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         kind: ProjectContextFileKind = ProjectContextFileKind.markdown,
         todo_items: list[dict[str, Any]] | None = None,
         table_data: dict[str, Any] | None = None,
+        media_type: str | None = None,
+        original_size: int | None = None,
+        page_count: int | None = None,
     ) -> ProjectContextFileDB:
         row = ProjectContextFileDB(
             project_id=project_id,
@@ -291,11 +295,70 @@ class ProjectRepository(BaseRepository[ProjectDB]):
             todo_items=todo_items or [],
             table_data=table_data or {},
             content=content,
+            media_type=media_type,
+            original_size=original_size,
+            page_count=page_count,
         )
         self.db.add(row)
         await self.db.flush()
         await self.db.refresh(row)
         return row
+
+    async def create_context_original(
+        self, file_id: UUID, data: bytes, sha256: str
+    ) -> None:
+        self.db.add(ProjectContextOriginalDB(file_id=file_id, data=data, sha256=sha256))
+        await self.db.flush()
+
+    async def get_context_original(
+        self, file_id: UUID
+    ) -> ProjectContextOriginalDB | None:
+        stmt = (
+            select(ProjectContextOriginalDB)
+            .join(
+                ProjectContextFileDB,
+                col(ProjectContextFileDB.id) == col(ProjectContextOriginalDB.file_id),
+            )
+            .join(ProjectDB, col(ProjectContextFileDB.project_id) == col(ProjectDB.id))
+            .where(
+                col(ProjectContextOriginalDB.file_id) == file_id,
+                col(ProjectDB.workspace_id) == self.workspace_id,
+            )
+        )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def list_context_original_digests(self, project_id: UUID) -> dict[UUID, str]:
+        """The sha256 of every original of the project, by file; not the bytes."""
+        stmt = (
+            select(ProjectContextOriginalDB.file_id, ProjectContextOriginalDB.sha256)
+            .join(
+                ProjectContextFileDB,
+                col(ProjectContextFileDB.id) == col(ProjectContextOriginalDB.file_id),
+            )
+            .where(col(ProjectContextFileDB.project_id) == project_id)
+        )
+        result = await self.db.execute(stmt)
+        return dict(result.tuples().all())
+
+    async def list_context_original_data(
+        self, project_id: UUID, file_ids: list[UUID]
+    ) -> dict[UUID, bytes]:
+        if not file_ids:
+            return {}
+        stmt = (
+            select(ProjectContextOriginalDB.file_id, ProjectContextOriginalDB.data)
+            .join(
+                ProjectContextFileDB,
+                col(ProjectContextFileDB.id) == col(ProjectContextOriginalDB.file_id),
+            )
+            .where(
+                col(ProjectContextFileDB.project_id) == project_id,
+                col(ProjectContextOriginalDB.file_id).in_(file_ids),
+            )
+        )
+        result = await self.db.execute(stmt)
+        return dict(result.tuples().all())
 
     async def update_context_file(
         self,

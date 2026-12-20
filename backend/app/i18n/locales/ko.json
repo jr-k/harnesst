@@ -707,5 +707,21 @@
 	"a todo list of this project": "이 프로젝트의 할 일 목록",
 	"a todo item of this project": "이 프로젝트의 할 일 항목",
 	"a context file, todo item or table row of this project": "이 프로젝트의 컨텍스트 파일, 할 일 항목 또는 표의 행",
-	"link to that table": "해당 표에 연결"
+	"link to that table": "해당 표에 연결",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "업로드한 컨텍스트 파일은 최대 {MAX_DOCUMENT_BYTES}바이트까지 담을 수 있어요",
+	"{name} is not a valid text file": "{name}은(는) 올바른 텍스트 파일이 아니에요",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), 이미지(PNG, JPEG, GIF, WebP), 텍스트 파일을 지원해요",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "{name}을(를) 읽을 수 없어요. 올바른 {format} 파일인지, 손상되지 않았는지 확인하세요.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "{name}의 텍스트가 {MAX_DOCUMENT_TEXT_BYTES}바이트를 넘어요. 더 작은 파일로 나누세요",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "이미지는 최대 {MAX_IMAGE_BYTES}바이트까지 담을 수 있어요",
+	"{name} is not a valid image": "{name}은(는) 올바른 이미지가 아니에요",
+	"{name} is not a valid {image_format} image": "{name}은(는) 올바른 {image_format} 이미지가 아니에요",
+	"{name} is not a valid Office file": "{name}은(는) 올바른 Office 파일이 아니에요",
+	"{name} expands beyond the size limit": "{name}은(는) 압축을 풀면 크기 제한을 넘어요",
+	"Password-protected PDFs are not supported": "비밀번호로 보호된 PDF는 지원하지 않아요",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "프로젝트에 업로드한 파일의 텍스트는 합계 최대 {MAX_PROJECT_DOCUMENT_TEXT_BYTES}바이트까지 담을 수 있어요",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "프로젝트에 업로드한 파일은 합계 최대 {MAX_PROJECT_ORIGINAL_BYTES}바이트까지 담을 수 있어요",
+	"A document is created by uploading its file": "문서는 파일을 업로드해서 만들어요",
+	"An uploaded document cannot be edited; upload a new file instead": "업로드한 문서는 편집할 수 없어요. 대신 새 파일을 업로드하세요",
+	"A document keeps its file extension": "문서는 파일 확장자를 유지해야 해요"
 }

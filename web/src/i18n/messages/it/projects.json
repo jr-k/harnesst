@@ -27,7 +27,10 @@
 		"createDescription": "Usa / per annidare le cartelle, ad esempio specs/backend.",
 		"pathLabel": "Percorso della cartella",
 		"moveSubmit": "Sposta cartella",
-		"createSubmit": "Crea cartella"
+		"createSubmit": "Crea cartella",
+		"fileTitle": "Rinomina o sposta il file",
+		"fileDescription": "Usa / per spostarlo in un’altra cartella. Un file caricato mantiene la sua estensione.",
+		"filePathLabel": "Percorso del file"
 	},
 	"list": {
 		"title": "Progetti",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Elenco di attività",
-		"table": "Tabella"
+		"table": "Tabella",
+		"document": "Documento"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} completate",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Rinomina o sposta",
 			"changeColor": "Cambia colore",
 			"deleteFolder": "Elimina cartella",
-			"label": "File di contesto"
+			"label": "File di contesto",
+			"uploadFiles": "Carica file",
+			"duplicate": "Duplica",
+			"download": "Scarica",
+			"copyPath": "Copia percorso"
 		},
 		"kindFilters": {
 			"all": "Tutti i file",
 			"markdown": "File Markdown",
 			"todo": "Elenchi di attività",
-			"table": "Tabelle"
+			"table": "Tabelle",
+			"document": "Documenti"
 		},
 		"loadFailed": "Impossibile caricare il file di contesto.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Seleziona un file di contesto",
 		"emptyDescription": "File Markdown, elenchi di attività e tabelle danno all’agente una conoscenza duratura del progetto.",
 		"drawerDescription": "File Markdown, elenchi di attività e tabelle condivisi con l’agente.",
-		"contextFile": "File di contesto"
+		"contextFile": "File di contesto",
+		"uploading": "Caricamento di {count, plural, one {# file} other {# file}}",
+		"uploaded": "{count, plural, one {File caricato.} other {# file caricati.}}",
+		"uploadFailed": "Impossibile caricare {name}.",
+		"duplicated": "File duplicato.",
+		"duplicateFailed": "Impossibile duplicare il file.",
+		"downloadFailed": "Impossibile scaricare il file.",
+		"pathCopied": "Percorso copiato.",
+		"copyPathFailed": "Impossibile copiare il percorso."
 	},
 	"detail": {
 		"untitledConversation": "Conversazione senza titolo",
@@ -489,6 +506,36 @@
 			"instructions": "Istruzioni",
 			"instructionsTitle": "Istruzioni del progetto",
 			"notShown": "{count, plural, one {# altro risultato non mostrato} other {# altri risultati non mostrati}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Documento Word",
+			"powerpoint": "Presentazione PowerPoint",
+			"excel": "Cartella di lavoro Excel",
+			"image": "Immagine",
+			"text": "File di testo"
+		},
+		"pages": "{count, plural, one {# pagina} other {# pagine}}",
+		"slides": "{count, plural, one {# diapositiva} other {# diapositive}}",
+		"sheets": "{count, plural, one {# foglio} other {# fogli}}",
+		"openOriginal": "Apri originale",
+		"download": "Scarica",
+		"noText": "Non è stato possibile estrarre testo da questo file.",
+		"pdfHint": "L’agente legge il testo estratto e può aprire il PDF stesso per impaginazione e immagini.",
+		"convertedHint": "Testo estratto dal file. È ciò che legge l’agente.",
+		"noTextHint": "Questo PDF non ha un livello di testo. L’agente apre direttamente il PDF per leggerlo.",
+		"imageHint": "L’agente vede questa immagine quando apre il file.",
+		"textHint": "L’agente legge questo file così com’è.",
+		"presentationHint": "L’agente legge il testo estratto dalle diapositive.",
+		"loading": "Caricamento del file…",
+		"previewFailed": "Impossibile mostrare l’anteprima di questo file.",
+		"imageFailed": "Il browser non riesce a mostrare questa immagine. Scaricala per aprirla.",
+		"views": {
+			"preview": "Anteprima",
+			"text": "Testo estratto",
+			"source": "Sorgente"
 		}
 	}
 }

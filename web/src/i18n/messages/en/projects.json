@@ -27,7 +27,10 @@
 		"createDescription": "Use / to nest folders, for example specs/backend.",
 		"pathLabel": "Folder path",
 		"moveSubmit": "Move folder",
-		"createSubmit": "Create folder"
+		"createSubmit": "Create folder",
+		"fileTitle": "Rename or move the file",
+		"fileDescription": "Use / to move it into another folder. An uploaded file keeps its extension.",
+		"filePathLabel": "File path"
 	},
 	"list": {
 		"title": "Projects",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Todo list",
-		"table": "Table"
+		"table": "Table",
+		"document": "Document"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} done",
@@ -292,13 +296,18 @@
 			"renameOrMove": "Rename or move",
 			"changeColor": "Change color",
 			"deleteFolder": "Delete folder",
-			"label": "Context files"
+			"label": "Context files",
+			"uploadFiles": "Upload files",
+			"duplicate": "Duplicate",
+			"download": "Download",
+			"copyPath": "Copy path"
 		},
 		"kindFilters": {
 			"all": "All files",
 			"markdown": "Markdown files",
 			"todo": "Todo lists",
-			"table": "Tables"
+			"table": "Tables",
+			"document": "Documents"
 		},
 		"loadFailed": "The context file could not be loaded.",
 		"discardConfirm": {
@@ -377,7 +386,15 @@
 		"selectTitle": "Select a context file",
 		"emptyDescription": "Markdown files, todo lists and tables give the agent durable project knowledge.",
 		"drawerDescription": "Markdown files, todo lists and tables shared with the agent.",
-		"contextFile": "Context file"
+		"contextFile": "Context file",
+		"uploading": "Uploading {count, plural, one {# file} other {# files}}",
+		"uploaded": "{count, plural, one {File uploaded.} other {# files uploaded.}}",
+		"uploadFailed": "{name} could not be uploaded.",
+		"duplicated": "File duplicated.",
+		"duplicateFailed": "Could not duplicate the file.",
+		"downloadFailed": "Could not download the file.",
+		"pathCopied": "Path copied.",
+		"copyPathFailed": "Could not copy the path."
 	},
 	"detail": {
 		"untitledConversation": "Untitled conversation",
@@ -518,6 +535,36 @@
 			"instructions": "Instructions",
 			"instructionsTitle": "Project instructions",
 			"notShown": "{count, plural, one {# more result not shown} other {# more results not shown}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word document",
+			"powerpoint": "PowerPoint presentation",
+			"excel": "Excel workbook",
+			"image": "Image",
+			"text": "Text file"
+		},
+		"pages": "{count, plural, one {# page} other {# pages}}",
+		"slides": "{count, plural, one {# slide} other {# slides}}",
+		"sheets": "{count, plural, one {# sheet} other {# sheets}}",
+		"openOriginal": "Open original",
+		"download": "Download",
+		"noText": "No text could be extracted from this file.",
+		"pdfHint": "The agent reads the extracted text, and can open the PDF itself for its layout and images.",
+		"convertedHint": "Text extracted from the file. This is what the agent reads.",
+		"noTextHint": "This PDF has no text layer. The agent opens the PDF itself to read it.",
+		"imageHint": "The agent sees this image when it opens the file.",
+		"textHint": "The agent reads this file as it is.",
+		"presentationHint": "The agent reads the text extracted from the slides.",
+		"loading": "Loading the file…",
+		"previewFailed": "This file could not be previewed.",
+		"imageFailed": "The browser cannot display this image. Download it to open it.",
+		"views": {
+			"preview": "Preview",
+			"text": "Extracted text",
+			"source": "Source"
 		}
 	}
 }

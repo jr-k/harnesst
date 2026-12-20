@@ -27,7 +27,10 @@
 		"createDescription": "फ़ोल्डरों को एक-दूसरे के अंदर रखने के लिए / का उपयोग करें, जैसे specs/backend।",
 		"pathLabel": "फ़ोल्डर पाथ",
 		"moveSubmit": "फ़ोल्डर ले जाएँ",
-		"createSubmit": "फ़ोल्डर बनाएँ"
+		"createSubmit": "फ़ोल्डर बनाएँ",
+		"fileTitle": "फ़ाइल का नाम बदलें या उसे ले जाएँ",
+		"fileDescription": "इसे किसी दूसरे फ़ोल्डर में ले जाने के लिए / का उपयोग करें। अपलोड की गई फ़ाइल अपना एक्सटेंशन बनाए रखती है।",
+		"filePathLabel": "फ़ाइल पाथ"
 	},
 	"list": {
 		"title": "प्रोजेक्ट",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "टू-डू सूची",
-		"table": "टेबल"
+		"table": "टेबल",
+		"document": "दस्तावेज़"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} पूरे",
@@ -276,13 +280,18 @@
 			"renameOrMove": "नाम बदलें या ले जाएँ",
 			"changeColor": "रंग बदलें",
 			"deleteFolder": "फ़ोल्डर हटाएँ",
-			"label": "कॉन्टेक्स्ट फ़ाइलें"
+			"label": "कॉन्टेक्स्ट फ़ाइलें",
+			"uploadFiles": "फ़ाइलें अपलोड करें",
+			"duplicate": "डुप्लिकेट करें",
+			"download": "डाउनलोड करें",
+			"copyPath": "पाथ कॉपी करें"
 		},
 		"kindFilters": {
 			"all": "सभी फ़ाइलें",
 			"markdown": "Markdown फ़ाइलें",
 			"todo": "टू-डू सूचियाँ",
-			"table": "टेबल"
+			"table": "टेबल",
+			"document": "दस्तावेज़"
 		},
 		"loadFailed": "कॉन्टेक्स्ट फ़ाइल लोड नहीं हो सकी।",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "एक कॉन्टेक्स्ट फ़ाइल चुनें",
 		"emptyDescription": "Markdown फ़ाइलें, टू-डू सूचियाँ और टेबल एजेंट को प्रोजेक्ट की स्थायी जानकारी देती हैं।",
 		"drawerDescription": "एजेंट के साथ साझा की गई Markdown फ़ाइलें, टू-डू सूचियाँ और टेबल।",
-		"contextFile": "कॉन्टेक्स्ट फ़ाइल"
+		"contextFile": "कॉन्टेक्स्ट फ़ाइल",
+		"uploading": "{count, plural, one {# फ़ाइल अपलोड हो रही है} other {# फ़ाइलें अपलोड हो रही हैं}}",
+		"uploaded": "{count, plural, one {फ़ाइल अपलोड हो गई।} other {# फ़ाइलें अपलोड हो गईं।}}",
+		"uploadFailed": "{name} अपलोड नहीं की जा सकी।",
+		"duplicated": "फ़ाइल डुप्लिकेट की गई।",
+		"duplicateFailed": "फ़ाइल डुप्लिकेट नहीं की जा सकी।",
+		"downloadFailed": "फ़ाइल डाउनलोड नहीं की जा सकी।",
+		"pathCopied": "पाथ कॉपी किया गया।",
+		"copyPathFailed": "पाथ कॉपी नहीं किया जा सका।"
 	},
 	"detail": {
 		"untitledConversation": "बिना शीर्षक की बातचीत",
@@ -489,6 +506,36 @@
 			"instructions": "निर्देश",
 			"instructionsTitle": "प्रोजेक्ट निर्देश",
 			"notShown": "{count, plural, one {# और नतीजा नहीं दिखाया गया} other {# और नतीजे नहीं दिखाए गए}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word दस्तावेज़",
+			"powerpoint": "PowerPoint प्रेज़ेंटेशन",
+			"excel": "Excel वर्कबुक",
+			"image": "इमेज",
+			"text": "टेक्स्ट फ़ाइल"
+		},
+		"pages": "{count, plural, one {# पेज} other {# पेज}}",
+		"slides": "{count, plural, one {# स्लाइड} other {# स्लाइड}}",
+		"sheets": "{count, plural, one {# शीट} other {# शीट}}",
+		"openOriginal": "मूल फ़ाइल खोलें",
+		"download": "डाउनलोड करें",
+		"noText": "इस फ़ाइल से कोई टेक्स्ट नहीं निकाला जा सका।",
+		"pdfHint": "एजेंट निकाला गया टेक्स्ट पढ़ता है, और लेआउट व चित्रों के लिए PDF को खुद खोल सकता है।",
+		"convertedHint": "फ़ाइल से निकाला गया टेक्स्ट। एजेंट यही पढ़ता है।",
+		"noTextHint": "इस PDF में टेक्स्ट लेयर नहीं है। एजेंट इसे पढ़ने के लिए खुद PDF खोलता है।",
+		"imageHint": "फ़ाइल खोलने पर एजेंट यह इमेज देखता है।",
+		"textHint": "एजेंट इस फ़ाइल को जैसी है वैसी ही पढ़ता है।",
+		"presentationHint": "एजेंट स्लाइड से निकाला गया टेक्स्ट पढ़ता है।",
+		"loading": "फ़ाइल लोड हो रही है…",
+		"previewFailed": "इस फ़ाइल का पूर्वावलोकन नहीं दिखाया जा सका।",
+		"imageFailed": "ब्राउज़र यह चित्र नहीं दिखा सकता। इसे खोलने के लिए डाउनलोड करें।",
+		"views": {
+			"preview": "पूर्वावलोकन",
+			"text": "निकाला गया टेक्स्ट",
+			"source": "स्रोत"
 		}
 	}
 }

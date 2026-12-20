@@ -27,7 +27,10 @@
 		"createDescription": "Klasörleri iç içe yerleştirmek için / kullanın, örneğin specs/backend.",
 		"pathLabel": "Klasör yolu",
 		"moveSubmit": "Klasörü taşı",
-		"createSubmit": "Klasör oluştur"
+		"createSubmit": "Klasör oluştur",
+		"fileTitle": "Dosyayı yeniden adlandır veya taşı",
+		"fileDescription": "Başka bir klasöre taşımak için / kullanın. Yüklenen bir dosya uzantısını korur.",
+		"filePathLabel": "Dosya yolu"
 	},
 	"list": {
 		"title": "Projeler",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Yapılacaklar listesi",
-		"table": "Tablo"
+		"table": "Tablo",
+		"document": "Belge"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} tamamlandı",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Yeniden adlandır veya taşı",
 			"changeColor": "Rengi değiştir",
 			"deleteFolder": "Klasörü sil",
-			"label": "Bağlam dosyaları"
+			"label": "Bağlam dosyaları",
+			"uploadFiles": "Dosya yükle",
+			"duplicate": "Çoğalt",
+			"download": "İndir",
+			"copyPath": "Yolu kopyala"
 		},
 		"kindFilters": {
 			"all": "Tüm dosyalar",
 			"markdown": "Markdown dosyaları",
 			"todo": "Yapılacaklar listeleri",
-			"table": "Tablolar"
+			"table": "Tablolar",
+			"document": "Belgeler"
 		},
 		"loadFailed": "Bağlam dosyası yüklenemedi.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Bir bağlam dosyası seçin",
 		"emptyDescription": "Markdown dosyaları, yapılacaklar listeleri ve tablolar ajana kalıcı proje bilgisi sağlar.",
 		"drawerDescription": "Ajanla paylaşılan Markdown dosyaları, yapılacaklar listeleri ve tablolar.",
-		"contextFile": "Bağlam dosyası"
+		"contextFile": "Bağlam dosyası",
+		"uploading": "{count, plural, one {# dosya} other {# dosya}} yükleniyor",
+		"uploaded": "{count, plural, one {Dosya yüklendi.} other {# dosya yüklendi.}}",
+		"uploadFailed": "{name} yüklenemedi.",
+		"duplicated": "Dosya çoğaltıldı.",
+		"duplicateFailed": "Dosya çoğaltılamadı.",
+		"downloadFailed": "Dosya indirilemedi.",
+		"pathCopied": "Yol kopyalandı.",
+		"copyPathFailed": "Yol kopyalanamadı."
 	},
 	"detail": {
 		"untitledConversation": "Adsız sohbet",
@@ -489,6 +506,36 @@
 			"instructions": "Talimatlar",
 			"instructionsTitle": "Proje talimatları",
 			"notShown": "{count, plural, one {# sonuç daha gösterilmiyor} other {# sonuç daha gösterilmiyor}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word belgesi",
+			"powerpoint": "PowerPoint sunusu",
+			"excel": "Excel çalışma kitabı",
+			"image": "Görsel",
+			"text": "Metin dosyası"
+		},
+		"pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+		"slides": "{count, plural, one {# slayt} other {# slayt}}",
+		"sheets": "{count, plural, one {# çalışma sayfası} other {# çalışma sayfası}}",
+		"openOriginal": "Orijinali aç",
+		"download": "İndir",
+		"noText": "Bu dosyadan metin çıkarılamadı.",
+		"pdfHint": "Ajan çıkarılan metni okur ve düzen ile görseller için PDF’i kendisi açabilir.",
+		"convertedHint": "Dosyadan çıkarılan metin. Ajanın okuduğu budur.",
+		"noTextHint": "Bu PDF'in metin katmanı yok. Ajan okumak için PDF'in kendisini açar.",
+		"imageHint": "Ajan, dosyayı açtığında bu görseli görür.",
+		"textHint": "Ajan bu dosyayı olduğu gibi okur.",
+		"presentationHint": "Ajan slaytlardan çıkarılan metni okur.",
+		"loading": "Dosya yükleniyor…",
+		"previewFailed": "Bu dosyanın önizlemesi gösterilemiyor.",
+		"imageFailed": "Tarayıcı bu görseli gösteremiyor. Açmak için indirin.",
+		"views": {
+			"preview": "Önizleme",
+			"text": "Çıkarılan metin",
+			"source": "Kaynak"
 		}
 	}
 }

@@ -27,7 +27,10 @@
 		"createDescription": "Use / para aninhar pastas, por exemplo specs/backend.",
 		"pathLabel": "Caminho da pasta",
 		"moveSubmit": "Mover pasta",
-		"createSubmit": "Criar pasta"
+		"createSubmit": "Criar pasta",
+		"fileTitle": "Renomear ou mover o arquivo",
+		"fileDescription": "Use / para movê-lo para outra pasta. Um arquivo enviado mantém sua extensão.",
+		"filePathLabel": "Caminho do arquivo"
 	},
 	"list": {
 		"title": "Projetos",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Lista de tarefas",
-		"table": "Tabela"
+		"table": "Tabela",
+		"document": "Documento"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} concluídas",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Renomear ou mover",
 			"changeColor": "Mudar cor",
 			"deleteFolder": "Excluir pasta",
-			"label": "Arquivos de contexto"
+			"label": "Arquivos de contexto",
+			"uploadFiles": "Enviar arquivos",
+			"duplicate": "Duplicar",
+			"download": "Baixar",
+			"copyPath": "Copiar caminho"
 		},
 		"kindFilters": {
 			"all": "Todos os arquivos",
 			"markdown": "Arquivos Markdown",
 			"todo": "Listas de tarefas",
-			"table": "Tabelas"
+			"table": "Tabelas",
+			"document": "Documentos"
 		},
 		"loadFailed": "Não foi possível carregar o arquivo de contexto.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Selecione um arquivo de contexto",
 		"emptyDescription": "Arquivos Markdown, listas de tarefas e tabelas dão ao agente um conhecimento duradouro do projeto.",
 		"drawerDescription": "Arquivos Markdown, listas de tarefas e tabelas compartilhados com o agente.",
-		"contextFile": "Arquivo de contexto"
+		"contextFile": "Arquivo de contexto",
+		"uploading": "Enviando {count, plural, one {# arquivo} other {# arquivos}}",
+		"uploaded": "{count, plural, one {Arquivo enviado.} other {# arquivos enviados.}}",
+		"uploadFailed": "Não foi possível enviar {name}.",
+		"duplicated": "Arquivo duplicado.",
+		"duplicateFailed": "Não foi possível duplicar o arquivo.",
+		"downloadFailed": "Não foi possível baixar o arquivo.",
+		"pathCopied": "Caminho copiado.",
+		"copyPathFailed": "Não foi possível copiar o caminho."
 	},
 	"detail": {
 		"untitledConversation": "Conversa sem título",
@@ -489,6 +506,36 @@
 			"instructions": "Instruções",
 			"instructionsTitle": "Instruções do projeto",
 			"notShown": "{count, plural, one {# outro resultado não exibido} other {# outros resultados não exibidos}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Documento do Word",
+			"powerpoint": "Apresentação do PowerPoint",
+			"excel": "Pasta de trabalho do Excel",
+			"image": "Imagem",
+			"text": "Arquivo de texto"
+		},
+		"pages": "{count, plural, one {# página} other {# páginas}}",
+		"slides": "{count, plural, one {# slide} other {# slides}}",
+		"sheets": "{count, plural, one {# planilha} other {# planilhas}}",
+		"openOriginal": "Abrir original",
+		"download": "Baixar",
+		"noText": "Não foi possível extrair texto deste arquivo.",
+		"pdfHint": "O agente lê o texto extraído e pode abrir o próprio PDF para ver o layout e as imagens.",
+		"convertedHint": "Texto extraído do arquivo. É isso que o agente lê.",
+		"noTextHint": "Este PDF não tem camada de texto. O agente abre o próprio PDF para lê-lo.",
+		"imageHint": "O agente vê esta imagem ao abrir o arquivo.",
+		"textHint": "O agente lê este arquivo como está.",
+		"presentationHint": "O agente lê o texto extraído dos slides.",
+		"loading": "Carregando o arquivo…",
+		"previewFailed": "Não foi possível pré-visualizar este arquivo.",
+		"imageFailed": "O navegador não consegue exibir esta imagem. Baixe-a para abri-la.",
+		"views": {
+			"preview": "Pré-visualização",
+			"text": "Texto extraído",
+			"source": "Código-fonte"
 		}
 	}
 }

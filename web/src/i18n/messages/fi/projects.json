@@ -27,7 +27,10 @@
 		"createDescription": "Sisäkkäistä kansioita merkillä /, esimerkiksi specs/backend.",
 		"pathLabel": "Kansion polku",
 		"moveSubmit": "Siirrä kansio",
-		"createSubmit": "Luo kansio"
+		"createSubmit": "Luo kansio",
+		"fileTitle": "Nimeä tai siirrä tiedosto",
+		"fileDescription": "Siirrä se toiseen kansioon merkillä /. Ladattu tiedosto säilyttää tiedostopäätteensä.",
+		"filePathLabel": "Tiedoston polku"
 	},
 	"list": {
 		"title": "Projektit",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Tehtävälista",
-		"table": "Taulukko"
+		"table": "Taulukko",
+		"document": "Dokumentti"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} tehty",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Nimeä uudelleen tai siirrä",
 			"changeColor": "Vaihda väri",
 			"deleteFolder": "Poista kansio",
-			"label": "Kontekstitiedostot"
+			"label": "Kontekstitiedostot",
+			"uploadFiles": "Lähetä tiedostoja",
+			"duplicate": "Monista",
+			"download": "Lataa",
+			"copyPath": "Kopioi polku"
 		},
 		"kindFilters": {
 			"all": "Kaikki tiedostot",
 			"markdown": "Markdown-tiedostot",
 			"todo": "Tehtävälistat",
-			"table": "Taulukot"
+			"table": "Taulukot",
+			"document": "Dokumentit"
 		},
 		"loadFailed": "Kontekstitiedostoa ei voitu ladata.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Valitse kontekstitiedosto",
 		"emptyDescription": "Markdown-tiedostot, tehtävälistat ja taulukot antavat agentille pysyvää tietoa projektista.",
 		"drawerDescription": "Agentin kanssa jaetut Markdown-tiedostot, tehtävälistat ja taulukot.",
-		"contextFile": "Kontekstitiedosto"
+		"contextFile": "Kontekstitiedosto",
+		"uploading": "Lähetetään {count, plural, one {# tiedosto} other {# tiedostoa}}",
+		"uploaded": "{count, plural, one {Tiedosto lähetetty.} other {# tiedostoa lähetetty.}}",
+		"uploadFailed": "Tiedostoa {name} ei voitu lähettää.",
+		"duplicated": "Tiedosto monistettu.",
+		"duplicateFailed": "Tiedoston monistaminen epäonnistui.",
+		"downloadFailed": "Tiedoston lataaminen epäonnistui.",
+		"pathCopied": "Polku kopioitu.",
+		"copyPathFailed": "Polun kopioiminen epäonnistui."
 	},
 	"detail": {
 		"untitledConversation": "Nimetön keskustelu",
@@ -489,6 +506,36 @@
 			"instructions": "Ohjeet",
 			"instructionsTitle": "Projektin ohjeet",
 			"notShown": "{count, plural, one {# tulos lisää ei näytetä} other {# tulosta lisää ei näytetä}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word-asiakirja",
+			"powerpoint": "PowerPoint-esitys",
+			"excel": "Excel-työkirja",
+			"image": "Kuva",
+			"text": "Tekstitiedosto"
+		},
+		"pages": "{count, plural, one {# sivu} other {# sivua}}",
+		"slides": "{count, plural, one {# dia} other {# diaa}}",
+		"sheets": "{count, plural, one {# taulukko} other {# taulukkoa}}",
+		"openOriginal": "Avaa alkuperäinen",
+		"download": "Lataa",
+		"noText": "Tästä tiedostosta ei voitu poimia tekstiä.",
+		"pdfHint": "Agentti lukee poimitun tekstin ja voi avata PDF:n itse nähdäkseen asettelun ja kuvat.",
+		"convertedHint": "Tiedostosta poimittu teksti. Agentti lukee tämän.",
+		"noTextHint": "Tässä PDF:ssä ei ole tekstikerrosta. Agentti avaa itse PDF:n lukeakseen sen.",
+		"imageHint": "Agentti näkee tämän kuvan avatessaan tiedoston.",
+		"textHint": "Agentti lukee tämän tiedoston sellaisenaan.",
+		"presentationHint": "Agentti lukee dioista poimitun tekstin.",
+		"loading": "Ladataan tiedostoa…",
+		"previewFailed": "Tiedoston esikatselu ei onnistu.",
+		"imageFailed": "Selain ei pysty näyttämään tätä kuvaa. Lataa se avataksesi sen.",
+		"views": {
+			"preview": "Esikatselu",
+			"text": "Poimittu teksti",
+			"source": "Lähde"
 		}
 	}
 }

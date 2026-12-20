@@ -717,5 +717,21 @@
 	"quarterly": "trimestriel",
 	"yearly": "annuel",
 	"Whole workspace": "Tout l’espace de travail",
-	"Each user": "Chaque utilisateur"
+	"Each user": "Chaque utilisateur",
+	"Uploaded context files can contain at most {MAX_DOCUMENT_BYTES} bytes": "Les fichiers de contexte importés peuvent contenir au plus {MAX_DOCUMENT_BYTES} octets",
+	"{name} is not a valid text file": "{name} n’est pas un fichier texte valide",
+	"Supported files are PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), images (PNG, JPEG, GIF, WebP) and text files": "Les fichiers acceptés sont les PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), les images (PNG, JPEG, GIF, WebP) et les fichiers texte",
+	"{name} could not be read. Check that it is a valid {format} file and that it is not damaged.": "Impossible de lire {name}. Vérifiez qu’il s’agit d’un fichier {format} valide et qu’il n’est pas endommagé.",
+	"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES} bytes; split it into smaller files": "Le texte de {name} dépasse {MAX_DOCUMENT_TEXT_BYTES} octets ; découpez-le en fichiers plus petits",
+	"Images can contain at most {MAX_IMAGE_BYTES} bytes": "Les images peuvent contenir au plus {MAX_IMAGE_BYTES} octets",
+	"{name} is not a valid image": "{name} n’est pas une image valide",
+	"{name} is not a valid {image_format} image": "{name} n’est pas une image {image_format} valide",
+	"{name} is not a valid Office file": "{name} n’est pas un fichier Office valide",
+	"{name} expands beyond the size limit": "{name} dépasse la taille autorisée une fois décompressé",
+	"Password-protected PDFs are not supported": "Les PDF protégés par mot de passe ne sont pas pris en charge",
+	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Le texte des fichiers importés d’un projet peut contenir au plus {MAX_PROJECT_DOCUMENT_TEXT_BYTES} octets au total",
+	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Les fichiers importés d’un projet peuvent contenir au plus {MAX_PROJECT_ORIGINAL_BYTES} octets au total",
+	"A document is created by uploading its file": "Un document se crée en important son fichier",
+	"An uploaded document cannot be edited; upload a new file instead": "Un document importé ne peut pas être modifié ; importez plutôt un nouveau fichier",
+	"A document keeps its file extension": "Un document conserve son extension de fichier"
 }

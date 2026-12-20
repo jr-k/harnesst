@@ -27,7 +27,10 @@
 		"createDescription": "Bruk / for å neste mapper, for eksempel specs/backend.",
 		"pathLabel": "Mappebane",
 		"moveSubmit": "Flytt mappe",
-		"createSubmit": "Opprett mappe"
+		"createSubmit": "Opprett mappe",
+		"fileTitle": "Gi nytt navn til eller flytt filen",
+		"fileDescription": "Bruk / for å flytte den til en annen mappe. En opplastet fil beholder filtypen sin.",
+		"filePathLabel": "Filbane"
 	},
 	"list": {
 		"title": "Prosjekter",
@@ -80,7 +83,8 @@
 	"kinds": {
 		"markdown": "Markdown",
 		"todo": "Gjøremålsliste",
-		"table": "Tabell"
+		"table": "Tabell",
+		"document": "Dokument"
 	},
 	"fileViewer": {
 		"todoProgress": "{done}/{total} fullført",
@@ -276,13 +280,18 @@
 			"renameOrMove": "Gi nytt navn eller flytt",
 			"changeColor": "Endre farge",
 			"deleteFolder": "Slett mappe",
-			"label": "Kontekstfiler"
+			"label": "Kontekstfiler",
+			"uploadFiles": "Last opp filer",
+			"duplicate": "Dupliser",
+			"download": "Last ned",
+			"copyPath": "Kopier bane"
 		},
 		"kindFilters": {
 			"all": "Alle filer",
 			"markdown": "Markdown-filer",
 			"todo": "Gjøremålslister",
-			"table": "Tabeller"
+			"table": "Tabeller",
+			"document": "Dokumenter"
 		},
 		"loadFailed": "Kontekstfilen kunne ikke lastes inn.",
 		"discardConfirm": {
@@ -361,7 +370,15 @@
 		"selectTitle": "Velg en kontekstfil",
 		"emptyDescription": "Markdown-filer, gjøremålslister og tabeller gir agenten varig kunnskap om prosjektet.",
 		"drawerDescription": "Markdown-filer, gjøremålslister og tabeller som deles med agenten.",
-		"contextFile": "Kontekstfil"
+		"contextFile": "Kontekstfil",
+		"uploading": "Laster opp {count, plural, one {# fil} other {# filer}}",
+		"uploaded": "{count, plural, one {Filen er lastet opp.} other {# filer er lastet opp.}}",
+		"uploadFailed": "{name} kunne ikke lastes opp.",
+		"duplicated": "Filen er duplisert.",
+		"duplicateFailed": "Kunne ikke duplisere filen.",
+		"downloadFailed": "Kunne ikke laste ned filen.",
+		"pathCopied": "Banen er kopiert.",
+		"copyPathFailed": "Kunne ikke kopiere banen."
 	},
 	"detail": {
 		"untitledConversation": "Samtale uten tittel",
@@ -489,6 +506,36 @@
 			"instructions": "Instruksjoner",
 			"instructionsTitle": "Prosjektinstruksjoner",
 			"notShown": "{count, plural, one {# resultat til vises ikke} other {# resultater til vises ikke}}"
+		}
+	},
+	"document": {
+		"formats": {
+			"pdf": "PDF",
+			"word": "Word-dokument",
+			"powerpoint": "PowerPoint-presentasjon",
+			"excel": "Excel-arbeidsbok",
+			"image": "Bilde",
+			"text": "Tekstfil"
+		},
+		"pages": "{count, plural, one {# side} other {# sider}}",
+		"slides": "{count, plural, one {# lysbilde} other {# lysbilder}}",
+		"sheets": "{count, plural, one {# ark} other {# ark}}",
+		"openOriginal": "Åpne originalen",
+		"download": "Last ned",
+		"noText": "Kunne ikke hente ut tekst fra denne filen.",
+		"pdfHint": "Agenten leser den uttrukne teksten og kan selv åpne PDF-en for oppsett og bilder.",
+		"convertedHint": "Tekst hentet ut fra filen. Det er denne agenten leser.",
+		"noTextHint": "Denne PDF-en har ikke noe tekstlag. Agenten åpner selv PDF-en for å lese den.",
+		"imageHint": "Agenten ser dette bildet når den åpner filen.",
+		"textHint": "Agenten leser filen slik den er.",
+		"presentationHint": "Agenten leser teksten hentet ut fra lysbildene.",
+		"loading": "Laster inn filen…",
+		"previewFailed": "Kan ikke forhåndsvise denne filen.",
+		"imageFailed": "Nettleseren kan ikke vise dette bildet. Last det ned for å åpne det.",
+		"views": {
+			"preview": "Forhåndsvisning",
+			"text": "Uttrukket tekst",
+			"source": "Kilde"
 		}
 	}
 }
