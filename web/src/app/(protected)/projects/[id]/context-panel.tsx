@@ -129,6 +129,15 @@ type ContextFilters = { query: string; kind: KindFilter };
 
 const NO_FILTERS: ContextFilters = { query: "", kind: "all" };
 
+/** Bytes across every queued file; `done` counts the files already answered. */
+type UploadProgress = {
+	total: number;
+	done: number;
+	files: number;
+	finished: number;
+	current: { name: string; loaded: number; size: number } | null;
+};
+
 /** `needle` is the trimmed, lowercased search; it matches anywhere in the path. */
 function matchesFilters(
 	file: { path: string; kind: ProjectContextFileKind },
@@ -224,6 +233,64 @@ function HomeTitle({
 					</p>
 				)}
 			</div>
+		</div>
+	);
+}
+
+/** Over the middle of the editor side while files upload. Once a file is
+ *  sent, the server still converts it: the bar waits on that. */
+function UploadProgressCard({ progress }: { progress: UploadProgress }) {
+	const t = useTranslations("projects.context");
+	const { current } = progress;
+	const sent = progress.done + (current?.loaded ?? 0);
+	const percent =
+		progress.total > 0 ? Math.min(100, Math.round((sent / progress.total) * 100)) : 0;
+	const processing = current !== null && current.loaded >= current.size;
+	return (
+		<div
+			role="status"
+			className="absolute top-1/2 left-1/2 z-10 w-[min(360px,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[10px] border border-border bg-card px-4 py-3.5 shadow-raised dark:border-white/10"
+		>
+			<div className="flex items-center gap-2">
+				<Loader2 className="size-3.5 shrink-0 animate-spin text-brand dark:text-panel-terminal" />
+				<p className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-foreground">
+					{current
+						? t(processing ? "uploadProcessing" : "uploadSending", {
+								name: current.name,
+							})
+						: t("uploadProgressTitle")}
+				</p>
+				<span className="shrink-0 font-mono text-[11px] text-meta">{percent}%</span>
+			</div>
+			<div
+				role="progressbar"
+				aria-valuemin={0}
+				aria-valuemax={100}
+				aria-valuenow={percent}
+				aria-label={t("uploadProgressTitle")}
+				className="mt-2.5 h-1.5 overflow-hidden rounded-[3px] bg-hover dark:bg-white/10"
+			>
+				<div
+					className="h-full rounded-[3px] bg-brand transition-[width] duration-300 dark:bg-panel-terminal"
+					style={{ width: `${percent}%` }}
+				/>
+			</div>
+			<p className="mt-2 text-[11px] text-meta">
+				{[
+					...(progress.files > 1
+						? [
+								t("uploadFileCount", {
+									current: Math.min(progress.finished + 1, progress.files),
+									total: progress.files,
+								}),
+							]
+						: []),
+					t("uploadBytes", {
+						loaded: formatBytes(sent),
+						total: formatBytes(progress.total),
+					}),
+				].join(" / ")}
+			</p>
 		</div>
 	);
 }
@@ -789,6 +856,10 @@ export function ContextPanel({
 	const [saving, setSaving] = useState(false);
 	const [refreshing, setRefreshing] = useState(false);
 	const [uploading, setUploading] = useState(0);
+	const [uploadProgress, setUploadProgress] = useState<UploadProgress | null>(null);
+	const uploadQueue = useRef<Promise<void>>(Promise.resolve());
+	// Paths taken by this queue's uploads before the tree shows them.
+	const uploadedPaths = useRef(new Set<string>());
 	const uploadInput = useRef<HTMLInputElement>(null);
 	const uploadFolder = useRef("");
 	// "pane" while the pointer is over the editor side, where a drop lands at the root.
@@ -1103,25 +1174,66 @@ export function ContextPanel({
 		uploadInput.current?.click();
 	};
 
-	/** One at a time, in order: each takes the next free name. The last one
-	 *  uploaded opens, unless a draft is in progress. */
-	const upload = async (files: File[], folder: string) => {
+	/** Queued behind any upload in progress, so one progress bar covers them
+	 *  all and each file takes the next free name. */
+	const upload = (files: File[], folder: string) => {
 		if (!detail.canManage || files.length === 0) return;
-		const taken = new Set(detail.contextFiles.map((file) => file.path));
+		const size = files.reduce((sum, file) => sum + file.size, 0);
+		setUploading((current) => current + files.length);
+		setUploadProgress((current) =>
+			current
+				? { ...current, total: current.total + size, files: current.files + files.length }
+				: { total: size, done: 0, files: files.length, finished: 0, current: null },
+		);
+		uploadQueue.current = uploadQueue.current.then(() => uploadBatch(files, folder));
+	};
+
+	/** One at a time, in order. The last one uploaded opens, unless a draft is
+	 *  in progress. */
+	const uploadBatch = async (files: File[], folder: string) => {
+		const taken = new Set([
+			...detail.contextFiles.map((file) => file.path),
+			...uploadedPaths.current,
+		]);
 		let last: ProjectContextFile | null = null;
 		let count = 0;
-		setUploading((current) => current + files.length);
 		for (const file of files) {
 			const target = availableUploadPath(folder, file.name, taken);
 			taken.add(target);
+			setUploadProgress(
+				(current) =>
+					current && { ...current, current: { name: file.name, loaded: 0, size: file.size } },
+			);
 			try {
-				last = await uploadFile(detail.id, file, target);
+				last = await uploadFile(detail.id, file, target, (loaded) => {
+					setUploadProgress((current) =>
+						current?.current
+							? {
+									...current,
+									current: {
+										...current.current,
+										loaded: Math.min(loaded, current.current.size),
+									},
+								}
+							: current,
+					);
+				});
 				taken.add(last.path);
+				uploadedPaths.current.add(last.path);
 				count += 1;
 			} catch (error) {
 				toast.error(getApiErrorMessage(error, t("uploadFailed", { name: file.name })));
 			} finally {
 				setUploading((current) => current - 1);
+				setUploadProgress((current) => {
+					if (!current) return current;
+					const finished = current.finished + 1;
+					if (finished >= current.files) {
+						uploadedPaths.current.clear();
+						return null;
+					}
+					return { ...current, done: current.done + file.size, finished, current: null };
+				});
 			}
 		}
 		if (!last) return;
@@ -1830,7 +1942,7 @@ export function ContextPanel({
 						if (!carriesFiles(event)) return;
 						event.preventDefault();
 						const files = Array.from(event.dataTransfer.files);
-						if (files.length > 0) void upload(files, "");
+						if (files.length > 0) upload(files, "");
 					},
 				}
 			: {};
@@ -2091,7 +2203,7 @@ export function ContextPanel({
 				pickUpload(folder);
 			}}
 			onUploadFiles={(files, folder) => {
-				void upload(files, folder);
+				upload(files, folder);
 			}}
 			fileMenu={fileMenu}
 			onFileMenuCloseAutoFocus={onFileMenuCloseAutoFocus}
@@ -2493,6 +2605,9 @@ export function ContextPanel({
 							</div>
 						)}
 					</div>
+					{uploadProgress && (
+						<UploadProgressCard progress={uploadProgress} />
+					)}
 					{fileDrag && (
 						<div
 							aria-hidden
@@ -2542,7 +2657,7 @@ export function ContextPanel({
 					onChange={(event) => {
 						const files = Array.from(event.target.files ?? []);
 						event.target.value = "";
-						void upload(files, uploadFolder.current);
+						upload(files, uploadFolder.current);
 					}}
 				/>
 			)}

@@ -181,11 +181,13 @@ export async function createProjectContextFile(
 	return response.data;
 }
 
-/** `path` places it in the context tree, its file name included. */
+/** `path` places it in the context tree, its file name included. `onProgress`
+ *  receives the bytes sent so far, form overhead included. */
 export async function uploadProjectContextFile(
 	projectId: string,
 	file: File,
 	path: string,
+	onProgress?: (loaded: number) => void,
 ): Promise<ProjectContextFile> {
 	const form = new FormData();
 	form.append("file", file);
@@ -193,6 +195,13 @@ export async function uploadProjectContextFile(
 	const response = await api.post<ProjectContextFile>(
 		`/projects/${projectId}/context-files/upload`,
 		form,
+		onProgress
+			? {
+					onUploadProgress: (event) => {
+						onProgress(event.loaded);
+					},
+				}
+			: undefined,
 	);
 	return response.data;
 }

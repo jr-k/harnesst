@@ -61,6 +61,7 @@ interface ProjectsState {
 		projectId: string,
 		file: File,
 		path: string,
+		onProgress?: (loaded: number) => void,
 	) => Promise<ProjectContextFile>;
 	updateContextFile: (
 		id: string,
@@ -575,9 +576,14 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 		}
 		return file;
 	},
-	uploadContextFile: async (projectId, upload, path) => {
+	uploadContextFile: async (projectId, upload, path, onProgress) => {
 		const generation = getWorkspaceGeneration();
-		const file = await projectsApi.uploadProjectContextFile(projectId, upload, path);
+		const file = await projectsApi.uploadProjectContextFile(
+			projectId,
+			upload,
+			path,
+			onProgress,
+		);
 		if (isCurrentWorkspaceGeneration(generation)) storeContextFile(file);
 		return file;
 	},
