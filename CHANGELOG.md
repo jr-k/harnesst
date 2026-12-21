@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.72](https://github.com/jr-k/harnesst/compare/v2026.12.71...v2026.12.72) (2026-12-21)
+
+
+### Features
+
+* **projects:** show upload progress in the middle of the context view ([20c5633](https://github.com/jr-k/harnesst/commit/20c563311a063435e5fc932dfd8a4b52e63e6d93))
+
 ## [2026.12.71](https://github.com/jr-k/harnesst/compare/v2026.12.70...v2026.12.71) (2026-12-21)
 
 
