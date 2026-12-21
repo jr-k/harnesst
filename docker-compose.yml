@@ -131,6 +131,7 @@ services:
       ARTIFACT_PREFIX: ${ARTIFACT_PREFIX:-harnesst/artifacts}
       ARTIFACT_MAX_BYTES: ${ARTIFACT_MAX_BYTES:-20971520}
       ARTIFACT_HTML_SOURCES: ${ARTIFACT_HTML_SOURCES:-[]}
+      PROJECT_UPLOAD_MAX_MB: ${PROJECT_UPLOAD_MAX_MB:-20}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       LOG_FORMAT: ${LOG_FORMAT:-console}
       # DBHub is an internal MCP data plane. The backend owns and reconciles

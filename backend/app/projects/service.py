@@ -81,6 +81,7 @@ from app.projects.schemas import (
     ProjectTriggerRow,
 )
 from app.projects.search import SearchField, match, parse_terms
+from app.projects.settings import project_settings
 from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
 from app.service import BaseService
@@ -100,8 +101,8 @@ from app.workspaces.dependencies import get_active_workspace_id
 
 MAX_CONTEXT_FILE_BYTES = 100_000
 MAX_PROJECT_CONTEXT_BYTES = 500_000
-MAX_PROJECT_DOCUMENT_TEXT_BYTES = 10_000_000
-MAX_PROJECT_ORIGINAL_BYTES = 100 * 1024 * 1024
+MAX_PROJECT_DOCUMENT_TEXT_BYTES = project_settings.documents_text_max_bytes
+MAX_PROJECT_ORIGINAL_BYTES = project_settings.originals_max_bytes
 MAX_PROJECT_CONTEXT_FILES = 100
 MAX_PROJECT_CONTEXT_FOLDERS = 200
 MAX_CONTEXT_PATH_LENGTH = 500

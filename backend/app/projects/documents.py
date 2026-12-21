@@ -21,12 +21,13 @@ from PIL import Image, UnidentifiedImageError
 
 from app.artifacts.files import PPTX_MIME, TEXT_MIME_BY_SUFFIX, decode_text
 from app.exceptions import DomainValidationError
+from app.projects.settings import project_settings
 
 
-MAX_DOCUMENT_BYTES = 20 * 1024 * 1024
+MAX_DOCUMENT_BYTES = project_settings.document_max_bytes
 # What providers accept for one inline image (Anthropic's limit is the lowest).
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
-MAX_DOCUMENT_TEXT_BYTES = 2_000_000
+MAX_DOCUMENT_TEXT_BYTES = project_settings.document_text_max_bytes
 # An Office file is a zip archive: bound what it expands to before parsing it.
 _MAX_ARCHIVE_ENTRIES = 10_000
 _MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
