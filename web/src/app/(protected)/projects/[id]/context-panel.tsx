@@ -791,6 +791,10 @@ export function ContextPanel({
 	const [uploading, setUploading] = useState(0);
 	const uploadInput = useRef<HTMLInputElement>(null);
 	const uploadFolder = useRef("");
+	// "pane" while the pointer is over the editor side, where a drop lands at the root.
+	const [fileDrag, setFileDrag] = useState<"panel" | "pane" | null>(null);
+	const fileDragDepth = useRef(0);
+	const paneRef = useRef<HTMLDivElement>(null);
 	const [pendingItemOps, setPendingItemOps] = useState(0);
 	const [remoteState, setRemoteState] = useState<
 		| { kind: "changed"; file: ProjectContextFile }
@@ -1788,6 +1792,49 @@ export function ContextPanel({
 		setFilesOpen(false);
 	};
 
+	/** Files dragged from the computer anywhere over the panel. The tree takes
+	 *  drops on its folders itself; anywhere else they go to the root. */
+	const carriesFiles = (event: DragEvent<HTMLElement>) =>
+		event.dataTransfer.types.includes("Files");
+	const endFileDrag = () => {
+		fileDragDepth.current = 0;
+		setFileDrag(null);
+	};
+	const fileDropProps =
+		detail.canManage && !homeFileId
+			? {
+					onDragEnter: (event: DragEvent<HTMLElement>) => {
+						if (!carriesFiles(event)) return;
+						event.preventDefault();
+						fileDragDepth.current += 1;
+					},
+					// Captured: the tree stops the dragover events it handles.
+					onDragOverCapture: (event: DragEvent<HTMLElement>) => {
+						if (!carriesFiles(event)) return;
+						setFileDrag(
+							paneRef.current?.contains(event.target as Node) ? "pane" : "panel",
+						);
+					},
+					onDragOver: (event: DragEvent<HTMLElement>) => {
+						if (!carriesFiles(event)) return;
+						event.preventDefault();
+						event.dataTransfer.dropEffect = "copy";
+					},
+					onDragLeave: (event: DragEvent<HTMLElement>) => {
+						if (!carriesFiles(event)) return;
+						fileDragDepth.current = Math.max(0, fileDragDepth.current - 1);
+						if (fileDragDepth.current === 0) setFileDrag(null);
+					},
+					onDropCapture: endFileDrag,
+					onDrop: (event: DragEvent<HTMLElement>) => {
+						if (!carriesFiles(event)) return;
+						event.preventDefault();
+						const files = Array.from(event.dataTransfer.files);
+						if (files.length > 0) void upload(files, "");
+					},
+				}
+			: {};
+
 	const filesActions = (
 		<div className="flex items-center gap-0.5">
 			{uploading > 0 && (
@@ -2113,7 +2160,7 @@ export function ContextPanel({
 		);
 
 	return (
-		<div className="flex min-h-0 flex-1 flex-col">
+		<div {...fileDropProps} className="flex min-h-0 flex-1 flex-col">
 			<div
 				ref={containerRef}
 				className={cn(
@@ -2199,246 +2246,277 @@ export function ContextPanel({
 					/>
 				</div>
 				<div
-					className={cn(
-						"flex min-h-[340px] min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8",
-						homeFileId &&
-							kind !== "table" &&
-							"sm:px-[max(2rem,calc((100%-960px)/2))]",
-					)}
+					ref={paneRef}
+					className="relative flex min-h-[340px] min-w-0 flex-1 flex-col"
 				>
-					{remoteState && (
-						<div className="mb-3 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
-							<div className="flex items-start gap-2">
-								<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
-								<p className="text-[11px] leading-4 text-warning">
-									{remoteState.kind === "changed"
-										? t("remoteChanged")
-										: t("remoteDeleted")}
-								</p>
-							</div>
-							<div className="mt-2 flex flex-wrap items-center gap-3">
-								{remoteState.kind === "changed" ? (
-									<button
-										type="button"
-										onClick={() => {
-											setLoaded(remoteState.file);
-											setPath(remoteState.file.path);
-											setContent(remoteState.file.content);
-											setRemoteState(null);
-										}}
-										className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
-									>
-										{t("discardAndReload")}
-									</button>
-								) : (
-									<>
+					<div
+						className={cn(
+							"flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8",
+							homeFileId &&
+								kind !== "table" &&
+								"sm:px-[max(2rem,calc((100%-960px)/2))]",
+						)}
+					>
+						{remoteState && (
+							<div className="mb-3 rounded-[10px] border border-warning/25 bg-warning-bg px-3 py-2.5">
+								<div className="flex items-start gap-2">
+									<CircleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
+									<p className="text-[11px] leading-4 text-warning">
+										{remoteState.kind === "changed"
+											? t("remoteChanged")
+											: t("remoteDeleted")}
+									</p>
+								</div>
+								<div className="mt-2 flex flex-wrap items-center gap-3">
+									{remoteState.kind === "changed" ? (
 										<button
 											type="button"
-											onClick={resetToFirst}
+											onClick={() => {
+												setLoaded(remoteState.file);
+												setPath(remoteState.file.path);
+												setContent(remoteState.file.content);
+												setRemoteState(null);
+											}}
 											className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
 										>
-											{t("discardDraft")}
+											{t("discardAndReload")}
 										</button>
-										{loaded?.kind !== "document" && (
+									) : (
+										<>
 											<button
 												type="button"
-												onClick={() => {
-													setDraftKind(loaded?.kind ?? "markdown");
-													setDraftTable(
-														loaded?.table
-															? {
-																	columns: loaded.table.columns,
-																	rows: loaded.table.rows,
-																}
-															: EMPTY_TABLE,
-													);
-													setDraftItems(
-														(loaded?.todoItems ?? []).map(
-															({ id, text, status, comment }) => ({
-																id,
-																text,
-																status,
-																comment,
-															}),
-														),
-													);
-													setSelectedId(null);
-													setLoaded(null);
-													setDraftOpen(true);
-													setRemoteState(null);
-												}}
+												onClick={resetToFirst}
 												className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
 											>
-												{t("keepAsNew")}
+												{t("discardDraft")}
 											</button>
-										)}
-									</>
-								)}
-							</div>
-						</div>
-					)}
-					{loading ? (
-						<div className="flex flex-1 items-center justify-center text-meta">
-							<Loader2 className="size-5 animate-spin" />
-						</div>
-					) : editorOpen ? (
-						<div className="contents" onKeyDown={onSaveShortcut}>
-							<div className="flex items-center gap-2">
-								{homeFileId ? (
-									<HomeTitle path={path} kind={kind} mediaType={loaded?.mediaType} />
-								) : (
-									<input
-										value={path}
-										readOnly={!detail.canManage}
-										onChange={(event) => {
-											setPath(event.target.value);
-										}}
-										aria-label={t("pathLabel")}
-										placeholder={t("pathPlaceholder")}
-										className={cn(
-											fieldClass,
-											"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
-										)}
-									/>
-								)}
-								{kind === "markdown" && (
-									<ModeToggle
-										value={mode}
-										canManage={detail.canManage}
-										onChange={setMode}
-									/>
-								)}
-								{homeFileId ? (
-									homeActions
-								) : (
-									<>
-										{loaded && detail.canManage && (
-											<button
-												type="button"
-												aria-label={t("deleteFileConfirm.title", { path: loaded.path })}
-												onClick={() => {
-													void remove();
-												}}
-												className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
-											>
-												<Trash2 className="size-3.5" />
-											</button>
-										)}
-										{filesButton}
-									</>
-								)}
-							</div>
-							<div
-								className={cn(
-									"mt-3 flex min-h-0 flex-1 flex-col",
-									inCard && editorCardClass,
-								)}
-							>
-								{loaded?.kind === "document" ? (
-									<DocumentView file={loaded} />
-								) : kind === "todo" ? (
-									<TodoList
-										items={todoItems}
-										canManage={detail.canManage}
-										onAdd={addTodo}
-										onStatusChange={setTodoStatus}
-										onCommentChange={commentTodo}
-										onMove={moveTodo}
-										onEdit={editTodo}
-										onDelete={deleteTodo}
-									/>
-								) : kind === "table" ? (
-									<TableGrid
-										table={shownTable}
-										canManage={detail.canManage}
-										onOperations={changeTable}
-										projectId={detail.id}
-										fileId={loaded?.id ?? null}
-										relationTargets={loaded?.relationTargets ?? {}}
-										onOpenFile={(fileId, reference) => {
-											setPeek({ fileId, reference });
-										}}
-									/>
-								) : mode === "preview" ? (
-									<MarkdownPreview
-										content={content}
-										emptyLabel={t("emptyFile")}
-										className="min-h-[250px] rounded-none border-0 bg-transparent px-5 py-4"
-									/>
-								) : (
-									<textarea
-										value={content}
-										readOnly={!detail.canManage}
-										onChange={(event) => {
-											setContent(event.target.value);
-										}}
-										aria-label={t("contentLabel")}
-										placeholder={t("contentPlaceholder")}
-										className={cn(
-											editorFieldClass,
-											"min-h-[250px] flex-1 px-5 py-4",
-										)}
-									/>
-								)}
-								{actions}
-							</div>
-						</div>
-					) : (
-						<div className="flex flex-1 flex-col items-center justify-center text-center">
-							<FileText className="size-7 text-faint" />
-							<p className="mt-3 text-[12.5px] font-semibold text-foreground">
-								{isEmpty ? t("emptyTitle") : t("selectTitle")}
-							</p>
-							<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
-								{t("emptyDescription")}
-							</p>
-							{!isEmpty && !homeFileId && (
-								<div className="mt-4">{filesButton}</div>
-							)}
-							{detail.canManage && isEmpty && (
-								<div className="mt-4 flex gap-2">
-									<button
-										type="button"
-										onClick={() => {
-											void startNew("markdown", "");
-										}}
-										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
-									>
-										<FilePlus2 className="size-3.5" />
-										{t("tree.newFile")}
-									</button>
-									<button
-										type="button"
-										onClick={() => {
-											void startNew("todo", "");
-										}}
-										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
-									>
-										<ListPlus className="size-3.5" />
-										{t("tree.newTodoList")}
-									</button>
-									<button
-										type="button"
-										onClick={() => {
-											void startNew("table", "");
-										}}
-										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
-									>
-										<Sheet className="size-3.5" />
-										{t("tree.newTable")}
-									</button>
-									<button
-										type="button"
-										onClick={() => {
-											pickUpload("");
-										}}
-										className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
-									>
-										<Upload className="size-3.5" />
-										{t("tree.uploadFiles")}
-									</button>
+											{loaded?.kind !== "document" && (
+												<button
+													type="button"
+													onClick={() => {
+														setDraftKind(loaded?.kind ?? "markdown");
+														setDraftTable(
+															loaded?.table
+																? {
+																		columns: loaded.table.columns,
+																		rows: loaded.table.rows,
+																	}
+																: EMPTY_TABLE,
+														);
+														setDraftItems(
+															(loaded?.todoItems ?? []).map(
+																({ id, text, status, comment }) => ({
+																	id,
+																	text,
+																	status,
+																	comment,
+																}),
+															),
+														);
+														setSelectedId(null);
+														setLoaded(null);
+														setDraftOpen(true);
+														setRemoteState(null);
+													}}
+													className="cursor-pointer whitespace-nowrap text-[11px] font-semibold text-warning underline-offset-2 hover:underline"
+												>
+													{t("keepAsNew")}
+												</button>
+											)}
+										</>
+									)}
 								</div>
+							</div>
+						)}
+						{loading ? (
+							<div className="flex flex-1 items-center justify-center text-meta">
+								<Loader2 className="size-5 animate-spin" />
+							</div>
+						) : editorOpen ? (
+							<div className="contents" onKeyDown={onSaveShortcut}>
+								<div className="flex items-center gap-2">
+									{homeFileId ? (
+										<HomeTitle path={path} kind={kind} mediaType={loaded?.mediaType} />
+									) : (
+										<input
+											value={path}
+											readOnly={!detail.canManage}
+											onChange={(event) => {
+												setPath(event.target.value);
+											}}
+											aria-label={t("pathLabel")}
+											placeholder={t("pathPlaceholder")}
+											className={cn(
+												fieldClass,
+												"h-8 min-w-0 flex-1 rounded-[8px] font-mono text-[12.5px] shadow-raised dark:border-white/10 dark:bg-white/[0.05]",
+											)}
+										/>
+									)}
+									{kind === "markdown" && (
+										<ModeToggle
+											value={mode}
+											canManage={detail.canManage}
+											onChange={setMode}
+										/>
+									)}
+									{homeFileId ? (
+										homeActions
+									) : (
+										<>
+											{loaded && detail.canManage && (
+												<button
+													type="button"
+													aria-label={t("deleteFileConfirm.title", { path: loaded.path })}
+													onClick={() => {
+														void remove();
+													}}
+													className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-destructive/20 text-destructive transition-colors hover:bg-destructive/8"
+												>
+													<Trash2 className="size-3.5" />
+												</button>
+											)}
+											{filesButton}
+										</>
+									)}
+								</div>
+								<div
+									className={cn(
+										"mt-3 flex min-h-0 flex-1 flex-col",
+										inCard && editorCardClass,
+									)}
+								>
+									{loaded?.kind === "document" ? (
+										<DocumentView file={loaded} />
+									) : kind === "todo" ? (
+										<TodoList
+											items={todoItems}
+											canManage={detail.canManage}
+											onAdd={addTodo}
+											onStatusChange={setTodoStatus}
+											onCommentChange={commentTodo}
+											onMove={moveTodo}
+											onEdit={editTodo}
+											onDelete={deleteTodo}
+										/>
+									) : kind === "table" ? (
+										<TableGrid
+											table={shownTable}
+											canManage={detail.canManage}
+											onOperations={changeTable}
+											projectId={detail.id}
+											fileId={loaded?.id ?? null}
+											relationTargets={loaded?.relationTargets ?? {}}
+											onOpenFile={(fileId, reference) => {
+												setPeek({ fileId, reference });
+											}}
+										/>
+									) : mode === "preview" ? (
+										<MarkdownPreview
+											content={content}
+											emptyLabel={t("emptyFile")}
+											className="min-h-[250px] rounded-none border-0 bg-transparent px-5 py-4"
+										/>
+									) : (
+										<textarea
+											value={content}
+											readOnly={!detail.canManage}
+											onChange={(event) => {
+												setContent(event.target.value);
+											}}
+											aria-label={t("contentLabel")}
+											placeholder={t("contentPlaceholder")}
+											className={cn(
+												editorFieldClass,
+												"min-h-[250px] flex-1 px-5 py-4",
+											)}
+										/>
+									)}
+									{actions}
+								</div>
+							</div>
+						) : (
+							<div className="flex flex-1 flex-col items-center justify-center text-center">
+								<FileText className="size-7 text-faint" />
+								<p className="mt-3 text-[12.5px] font-semibold text-foreground">
+									{isEmpty ? t("emptyTitle") : t("selectTitle")}
+								</p>
+								<p className="mt-1 max-w-60 text-[11px] leading-5 text-meta">
+									{t("emptyDescription")}
+								</p>
+								{!isEmpty && !homeFileId && (
+									<div className="mt-4">{filesButton}</div>
+								)}
+								{detail.canManage && isEmpty && (
+									<div className="mt-4 flex gap-2">
+										<button
+											type="button"
+											onClick={() => {
+												void startNew("markdown", "");
+											}}
+											className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+										>
+											<FilePlus2 className="size-3.5" />
+											{t("tree.newFile")}
+										</button>
+										<button
+											type="button"
+											onClick={() => {
+												void startNew("todo", "");
+											}}
+											className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+										>
+											<ListPlus className="size-3.5" />
+											{t("tree.newTodoList")}
+										</button>
+										<button
+											type="button"
+											onClick={() => {
+												void startNew("table", "");
+											}}
+											className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+										>
+											<Sheet className="size-3.5" />
+											{t("tree.newTable")}
+										</button>
+										<button
+											type="button"
+											onClick={() => {
+												pickUpload("");
+											}}
+											className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-input bg-card px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-border-hover"
+										>
+											<Upload className="size-3.5" />
+											{t("tree.uploadFiles")}
+										</button>
+									</div>
+								)}
+							</div>
+						)}
+					</div>
+					{fileDrag && (
+						<div
+							aria-hidden
+							className={cn(
+								"pointer-events-none absolute inset-3 z-20 flex flex-col items-center justify-center overflow-hidden rounded-[10px] border border-dashed bg-background/90 px-6 text-center backdrop-blur-[2px] transition-colors",
+								fileDrag === "pane"
+									? "border-brand before:absolute before:inset-0 before:bg-brand/[0.07] dark:border-panel-terminal dark:before:bg-panel-terminal/[0.08]"
+									: "border-border-hover dark:border-white/20",
 							)}
+						>
+							<Upload
+								className={cn(
+									"relative size-6",
+									fileDrag === "pane"
+										? "text-brand dark:text-panel-terminal"
+										: "text-meta",
+								)}
+							/>
+							<p className="relative mt-3 text-[13px] font-semibold text-foreground">
+								{t("dropTitle")}
+							</p>
+							<p className="relative mt-1 max-w-72 text-[11.5px] leading-5 text-meta">
+								{t("dropDescription")}
+							</p>
 						</div>
 					)}
 				</div>

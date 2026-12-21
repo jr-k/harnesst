@@ -390,6 +390,8 @@
 		"uploading": "Import de {count, plural, one {# fichier} other {# fichiers}}",
 		"uploaded": "{count, plural, one {Fichier importé.} other {# fichiers importés.}}",
 		"uploadFailed": "Impossible d’importer {name}.",
+		"dropTitle": "Déposez les fichiers pour les importer",
+		"dropDescription": "Ils seront ajoutés à la racine du contexte. Déposez-les sur un dossier de l’arborescence pour les y placer.",
 		"duplicated": "Fichier dupliqué.",
 		"duplicateFailed": "Impossible de dupliquer le fichier.",
 		"downloadFailed": "Impossible de télécharger le fichier.",

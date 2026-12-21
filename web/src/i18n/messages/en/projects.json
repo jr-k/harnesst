@@ -390,6 +390,8 @@
 		"uploading": "Uploading {count, plural, one {# file} other {# files}}",
 		"uploaded": "{count, plural, one {File uploaded.} other {# files uploaded.}}",
 		"uploadFailed": "{name} could not be uploaded.",
+		"dropTitle": "Drop files to upload them",
+		"dropDescription": "They go to the root of the context. Drop them on a folder of the tree to put them there.",
 		"duplicated": "File duplicated.",
 		"duplicateFailed": "Could not duplicate the file.",
 		"downloadFailed": "Could not download the file.",
