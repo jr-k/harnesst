@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.71](https://github.com/jr-k/harnesst/compare/v2026.12.70...v2026.12.71) (2026-12-21)
+
+
+### Features
+
+* **projects:** configurable upload size limit for project context files ([2294888](https://github.com/jr-k/harnesst/commit/2294888be38cf16b52fcb5092e077d0b01479d40))
+* **projects:** drop files anywhere on the context panel to upload them ([a623e70](https://github.com/jr-k/harnesst/commit/a623e706b61646f411060db285e474a53d4a8e9a))
+
 ## [2026.12.70](https://github.com/jr-k/harnesst/compare/v2026.12.69...v2026.12.70) (2026-12-20)
 
 
