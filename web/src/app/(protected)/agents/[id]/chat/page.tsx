@@ -21,6 +21,7 @@ import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useCodebasesStore } from "@/stores/codebases-store";
+import { useUserStore } from "@/stores/user-store";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { generateUuid } from "@/lib/utils/uuid";
@@ -82,8 +83,16 @@ const StarterChatPage = () => {
 	// Reasoning-effort choice for the selected model; null = the model's
 	// default. Pinned onto the thread at creation, like the model.
 	const [reasoningEffort, setReasoningEffort] = useState<string | null>(null);
-	const [credentialSource, setCredentialSource] =
-		useState<ModelCredentialSource | null>(null);
+	const defaultCredentialSource = useUserStore(
+		(state) => state.user?.webCredentialSource ?? null,
+	);
+	// Undefined until the switch is touched, so a profile that loads after
+	// the page still sets where the conversation starts.
+	const [credentialChoice, setCredentialSource] = useState<
+		ModelCredentialSource | null | undefined
+	>(undefined);
+	const credentialSource =
+		credentialChoice === undefined ? defaultCredentialSource : credentialChoice;
 	const [resourceSettingsState, setResourceSettingsState] = useState<{
 		agentId: string | null;
 		settings: ThreadResourceSettings;

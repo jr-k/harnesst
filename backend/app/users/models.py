@@ -98,8 +98,13 @@ class UserDB(UserBase, BaseDBModel, table=True):
     # API key, and one whose API key is out of credit on the subscription.
     model_credential_fallback: bool = Field(default=False, nullable=False)
     # Stamped on the conversations Slack, Telegram and WhatsApp start for this
-    # user, which have no billing switch. None = the subscription, as on web.
+    # user, which have no billing switch. None = the subscription.
     side_channel_credential_source: ModelCredentialSource | None = Field(
+        default=None, sa_column=Column(String(16), nullable=True)
+    )
+    # Where a new web conversation's billing switch starts; the conversation
+    # can still change it. None = the subscription.
+    web_credential_source: ModelCredentialSource | None = Field(
         default=None, sa_column=Column(String(16), nullable=True)
     )
     model_access: UserModelAccess | None = Field(

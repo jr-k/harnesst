@@ -715,6 +715,8 @@ function ModelSubscriptionsCard() {
 	const [sideChannelError, setSideChannelError] = useState<string | null>(
 		null,
 	);
+	const setWebSource = useUserStore((state) => state.setWebCredentialSource);
+	const [webError, setWebError] = useState<string | null>(null);
 	const description = subscriptionsLockedByAdmin
 		? t("lockedByAdmin")
 		: canUseSubscriptions
@@ -758,6 +760,30 @@ function ModelSubscriptionsCard() {
 									void toggleFallback(checked);
 								}}
 								aria-label={t("fallback.title")}
+							/>
+						}
+					/>
+					<SettingsRow
+						title={t("web.title")}
+						description={webError ?? t("web.description")}
+						descriptionTone={webError ? "error" : "default"}
+						control={
+							<SettingsSelect<ModelCredentialSource>
+								aria-label={t("web.title")}
+								value={user?.webCredentialSource ?? "account"}
+								disabled={user === null}
+								onChange={(value) => {
+									setWebError(null);
+									setWebSource(value === "account" ? null : value).catch(
+										(caught: unknown) => {
+											setWebError(getApiErrorMessage(caught, t("web.error")));
+										},
+									);
+								}}
+								options={[
+									{ value: "account", label: t("sideChannels.account") },
+									{ value: "api_key", label: t("sideChannels.apiKey") },
+								]}
 							/>
 						}
 					/>

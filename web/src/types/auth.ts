@@ -34,6 +34,9 @@ export interface CurrentUser {
 	/** Credential for conversations started from Slack, Telegram or WhatsApp;
 	 * null = the subscription when it serves the model. */
 	sideChannelCredentialSource: ModelCredentialSource | null;
+	/** Where a new web conversation's billing switch starts;
+	 * null = the subscription when it serves the model. */
+	webCredentialSource: ModelCredentialSource | null;
 	timezone: string | null;
 	/** Interface language; null follows the browser. */
 	language: Locale | null;

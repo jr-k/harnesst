@@ -517,6 +517,11 @@
 				"apiKey": "Clé API de l’espace de travail",
 				"error": "Impossible d’enregistrer ce réglage."
 			},
+			"web": {
+				"title": "Facturation des nouvelles conversations",
+				"description": "Ce qui paie une nouvelle conversation quand votre forfait et la clé API de l’espace de travail servent tous deux le modèle. Vous pouvez toujours le changer dans chaque conversation.",
+				"error": "Impossible d’enregistrer ce réglage."
+			},
 			"lockedByAdmin": "Un admin a limité votre compte aux clés API de l’espace de travail. Un forfait connecté reste associé à votre compte mais n’est pas utilisé.",
 			"apiKeysLockedByAdmin": "Utilisez les modèles avec votre propre forfait ChatGPT ou Claude. Un admin a limité votre compte aux abonnements : la clé API de l’espace de travail n’est pas utilisée pour vous."
 		},

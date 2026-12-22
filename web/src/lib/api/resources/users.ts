@@ -225,6 +225,16 @@ export async function updateSideChannelCredentialSource(
 	return response.data.source;
 }
 
+export async function updateWebCredentialSource(
+	source: ModelCredentialSource | null,
+): Promise<ModelCredentialSource | null> {
+	const response = await api.put<{ source: ModelCredentialSource | null }>(
+		"/users/me/web-credential-source",
+		{ source },
+	);
+	return response.data.source;
+}
+
 export async function changePassword(payload: {
 	currentPassword: string | null;
 	newPassword: string;

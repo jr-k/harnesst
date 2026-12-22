@@ -17,6 +17,7 @@ from app.users.models import UserDB, WorkspaceRole
 from app.users.schemas import (
     BackupCodesResponse,
     ComputerApprovalPreference,
+    CredentialSourcePreference,
     CurrentUserResponse,
     InstanceUserResponse,
     LanguagePreference,
@@ -27,7 +28,6 @@ from app.users.schemas import (
     PreferencesOnboardingPatch,
     PreferencesOnboardingResponse,
     ProfilePatch,
-    SideChannelCredentialPreference,
     ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
@@ -240,15 +240,28 @@ async def update_model_credential_fallback(
 
 @router.put(
     "/me/side-channel-credential-source",
-    response_model=SideChannelCredentialPreference,
+    response_model=CredentialSourcePreference,
 )
 async def update_side_channel_credential_source(
-    data: SideChannelCredentialPreference,
+    data: CredentialSourcePreference,
     current_user: UserDB = Depends(get_current_user),
     service: UserService = Depends(get_user_service),
-) -> SideChannelCredentialPreference:
+) -> CredentialSourcePreference:
     user = await service.update_side_channel_credential_source(current_user, data)
-    return SideChannelCredentialPreference(source=user.side_channel_credential_source)
+    return CredentialSourcePreference(source=user.side_channel_credential_source)
+
+
+@router.put(
+    "/me/web-credential-source",
+    response_model=CredentialSourcePreference,
+)
+async def update_web_credential_source(
+    data: CredentialSourcePreference,
+    current_user: UserDB = Depends(get_current_user),
+    service: UserService = Depends(get_user_service),
+) -> CredentialSourcePreference:
+    user = await service.update_web_credential_source(current_user, data)
+    return CredentialSourcePreference(source=user.web_credential_source)
 
 
 @router.put("/me/language", response_model=LanguagePreference)

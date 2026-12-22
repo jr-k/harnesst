@@ -19,6 +19,9 @@ interface UserStore {
 	setSideChannelCredentialSource: (
 		source: ModelCredentialSource | null,
 	) => Promise<void>;
+	setWebCredentialSource: (
+		source: ModelCredentialSource | null,
+	) => Promise<void>;
 	logout: () => Promise<void>;
 	clearUser: () => void;
 }
@@ -171,6 +174,25 @@ export const useUserStore = create<UserStore>((set, get) => {
 			apply(source);
 			try {
 				apply(await usersApi.updateSideChannelCredentialSource(source));
+			} catch (error) {
+				apply(previous);
+				throw error;
+			}
+		},
+
+		setWebCredentialSource: async (source) => {
+			const user = get().user;
+			if (user === null || user.webCredentialSource === source) return;
+			const previous = user.webCredentialSource;
+			const apply = (value: ModelCredentialSource | null) => {
+				const current = get().user;
+				if (current?.id === user.id) {
+					set({ user: { ...current, webCredentialSource: value } });
+				}
+			};
+			apply(source);
+			try {
+				apply(await usersApi.updateWebCredentialSource(source));
 			} catch (error) {
 				apply(previous);
 				throw error;

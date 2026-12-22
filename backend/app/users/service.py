@@ -42,6 +42,7 @@ from app.users.schemas import (
     ADMIN_USER_SORTS,
     BackupCodesResponse,
     ComputerApprovalPreference,
+    CredentialSourcePreference,
     InstanceUserMembershipResponse,
     InstanceUserResponse,
     LanguagePreference,
@@ -51,7 +52,6 @@ from app.users.schemas import (
     PasswordChange,
     PreferencesOnboardingPatch,
     ProfilePatch,
-    SideChannelCredentialPreference,
     ThreadTabs,
     TimezonePreference,
     TwoFactorConfirmRequest,
@@ -205,9 +205,18 @@ class UserService(BaseService[UserDB, UserRepository]):
         return user
 
     async def update_side_channel_credential_source(
-        self, user: UserDB, data: SideChannelCredentialPreference
+        self, user: UserDB, data: CredentialSourcePreference
     ) -> UserDB:
         user.side_channel_credential_source = data.source
+        self.db.add(user)
+        await self.db.flush()
+        await self.db.refresh(user)
+        return user
+
+    async def update_web_credential_source(
+        self, user: UserDB, data: CredentialSourcePreference
+    ) -> UserDB:
+        user.web_credential_source = data.source
         self.db.add(user)
         await self.db.flush()
         await self.db.refresh(user)

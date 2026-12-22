@@ -128,6 +128,7 @@ class CurrentUserResponse(UserResponse):
     auto_approve_computer_tools: bool = False
     model_credential_fallback: bool = False
     side_channel_credential_source: ModelCredentialSource | None = None
+    web_credential_source: ModelCredentialSource | None = None
     timezone: str | None = None
     language: Language | None = None
     supervision: SupervisionInfo | None = None
@@ -191,7 +192,7 @@ class ModelCredentialFallbackPreference(SQLModel):
     enabled: bool
 
 
-class SideChannelCredentialPreference(SQLModel):
+class CredentialSourcePreference(SQLModel):
     source: ModelCredentialSource | None
 
 

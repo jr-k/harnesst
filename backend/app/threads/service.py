@@ -436,6 +436,13 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         else:
             disabled_mcp_tools = {}
         owner = await UserRepository(self.db).get(user_id)
+        credential_source = data.credential_source
+        if (
+            "credential_source" not in data.model_fields_set
+            and source == ThreadSource.web
+            and owner is not None
+        ):
+            credential_source = owner.web_credential_source
         # `trigger_id` and `complete_on_success` are keywords (not ThreadCreate
         # fields) so API clients can't set them; only trigger firings do.
         thread = ThreadDB(
@@ -444,6 +451,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 exclude={
                     "model_id",
                     "reasoning_effort",
+                    "credential_source",
                     "disabled_mcp_server_ids",
                     "disabled_skill_ids",
                     "disabled_sandbox_ids",
@@ -454,6 +462,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             ),
             model_id=model_id,
             reasoning_effort=reasoning_effort,
+            credential_source=credential_source,
             workspace_id=self.workspace_id,
             user_id=user_id,
             source=source,

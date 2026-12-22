@@ -517,6 +517,11 @@
 				"apiKey": "Workspace API key",
 				"error": "Could not save this setting."
 			},
+			"web": {
+				"title": "Billing for new conversations",
+				"description": "What pays for a new conversation when both your plan and the workspace API key serve the model. You can still switch it in each conversation.",
+				"error": "Could not save this setting."
+			},
 			"lockedByAdmin": "An admin limited your account to the workspace API keys. A connected plan stays linked to your account but is not used.",
 			"apiKeysLockedByAdmin": "Run models on your own ChatGPT or Claude plan. An admin limited your account to subscriptions, so the workspace API key is not used for you."
 		},
