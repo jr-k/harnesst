@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.75](https://github.com/jr-k/harnesst/compare/v2026.12.74...v2026.12.75) (2026-12-22)
+
+
+### Bug Fixes
+
+* **slack:** give agents their own earlier messages when a thread starts ([7336246](https://github.com/jr-k/harnesst/commit/73362467c159cbb7e855e55264484a57c581de2d))
+
 ## [2026.12.74](https://github.com/jr-k/harnesst/compare/v2026.12.73...v2026.12.74) (2026-12-22)
 
 
