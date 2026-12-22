@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.73](https://github.com/jr-k/harnesst/compare/v2026.12.72...v2026.12.73) (2026-12-22)
+
+
+### Features
+
+* **threads:** archive conversations alongside delete ([139b2cd](https://github.com/jr-k/harnesst/commit/139b2cd9a89e9bfc913f2ed235e101a35288fa33))
+
 ## [2026.12.72](https://github.com/jr-k/harnesst/compare/v2026.12.71...v2026.12.72) (2026-12-21)
 
 
