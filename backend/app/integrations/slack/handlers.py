@@ -97,7 +97,14 @@ async def _client_for_bot(
     return await get_slack_client(workspace_id, slack_bot_id)
 
 
-def _format_slack_transcript(messages: list[dict]) -> str | None:
+def _format_slack_transcript(
+    messages: list[dict],
+    *,
+    own_bot_user_id: str | None = None,
+) -> str | None:
+    """Format human Slack messages, plus the agent's own bot messages when
+    `own_bot_user_id` is given. Pass it only for a conversation without a
+    checkpoint yet: otherwise the agent's replies are already in its history."""
     entries: list[str] = []
     seen: set[str] = set()
     for message in messages:
@@ -110,12 +117,16 @@ def _format_slack_transcript(messages: list[dict]) -> str | None:
             or not isinstance(text, str)
             or not text.strip()
             or not isinstance(user, str)
-            or message.get("bot_id")
-            or message.get("subtype") == "bot_message"
         ):
             continue
+        is_bot = bool(message.get("bot_id")) or message.get("subtype") == "bot_message"
+        if is_bot and (own_bot_user_id is None or user != own_bot_user_id):
+            continue
         seen.add(ts)
-        entries.append(f"[Side-channel user {user}]\n{text.strip()}")
+        author = (
+            "You, as this agent's Slack bot" if is_bot else f"Side-channel user {user}"
+        )
+        entries.append(f"[{author}]\n{text.strip()}")
 
     if not entries:
         return None
@@ -156,6 +167,7 @@ async def _load_slack_thread_context(
     thread_ts: str,
     current_ts: str,
     oldest_ts: str | None = None,
+    own_bot_user_id: str | None = None,
 ) -> _SlackThreadContext:
     """Return unseen human Slack messages before the current request."""
     messages: list[dict] = []
@@ -213,7 +225,10 @@ async def _load_slack_thread_context(
     prior_messages = [
         message for message in messages if message.get("ts") != current_ts
     ]
-    return _SlackThreadContext(_format_slack_transcript(prior_messages), True)
+    return _SlackThreadContext(
+        _format_slack_transcript(prior_messages, own_bot_user_id=own_bot_user_id),
+        True,
+    )
 
 
 async def _load_slack_preceding_context(
@@ -221,6 +236,7 @@ async def _load_slack_preceding_context(
     *,
     channel_id: str,
     before_ts: str,
+    own_bot_user_id: str | None = None,
 ) -> str | None:
     """Return up to 50 human channel messages preceding a Slack thread.
 
@@ -248,7 +264,7 @@ async def _load_slack_preceding_context(
         return None
     messages = [message for message in page if isinstance(message, dict)]
     messages.reverse()
-    return _format_slack_transcript(messages)
+    return _format_slack_transcript(messages, own_bot_user_id=own_bot_user_id)
 
 
 def _unavailable_thread_note(channel_id: str, thread_ts: str, error: str | None) -> str:
@@ -912,6 +928,7 @@ async def handle_agent_message(
     workspace_id: UUID,
     agent_id: UUID,
     slack_bot_id: UUID,
+    bot_user_id: str | None = None,
     team_id: str | None = None,
     integration_enabled: bool = True,
     require_mention_in_threads: bool = True,
@@ -1028,6 +1045,7 @@ async def handle_agent_message(
 
         await _acknowledge_agent_message(client, event)
 
+        is_new_conversation = binding is None
         if binding is None:
             if not raw_question and not event.files:
                 await client.chat_postMessage(
@@ -1134,12 +1152,14 @@ async def handle_agent_message(
         oldest_context_ts = binding.last_context_ts
         await db.commit()
 
+    own_bot_user_id = bot_user_id if is_new_conversation else None
     potential_context = None
     if oldest_context_ts is None:
         potential_context = await _load_slack_preceding_context(
             client,
             channel_id=event.channel,
             before_ts=external_thread_ts,
+            own_bot_user_id=own_bot_user_id,
         )
     thread_context = await _load_slack_thread_context(
         client,
@@ -1147,6 +1167,7 @@ async def handle_agent_message(
         thread_ts=external_thread_ts,
         current_ts=event.ts,
         oldest_ts=oldest_context_ts,
+        own_bot_user_id=own_bot_user_id,
     )
     # Only a reply has earlier thread messages the agent would miss.
     thread_unreadable = not thread_context.loaded and event.thread_ts is not None

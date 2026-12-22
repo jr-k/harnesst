@@ -109,6 +109,7 @@ async def agent_slack_events(
             workspace_id=verified.workspace_id,
             agent_id=verified.agent_id,
             slack_bot_id=verified.slack_bot_id,
+            bot_user_id=verified.bot_user_id,
             team_id=payload.team_id,
             integration_enabled=verified.integration_enabled,
             require_mention_in_threads=verified.require_mention_in_threads,

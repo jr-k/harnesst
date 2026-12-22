@@ -28,6 +28,7 @@ class VerifiedSlackRequest:
     workspace_id: UUID
     team_id: str
     slack_bot_id: UUID
+    bot_user_id: str
     agent_id: UUID
     integration_enabled: bool
     require_mention_in_threads: bool
@@ -109,6 +110,7 @@ async def verify_agent_slack_signature(
         workspace_id=config.workspace_id,
         team_id=team_id or config.slack_team_id,
         slack_bot_id=config.id,
+        bot_user_id=config.bot_user_id,
         agent_id=config.agent_id,
         integration_enabled=config.enabled and config.workspace_enabled,
         require_mention_in_threads=config.require_mention_in_threads,
