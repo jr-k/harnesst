@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.74](https://github.com/jr-k/harnesst/compare/v2026.12.73...v2026.12.74) (2026-12-22)
+
+
+### Features
+
+* **projects:** one upload limit for every context file ([6704cf3](https://github.com/jr-k/harnesst/commit/6704cf389a359292d0880e309bf4326432e0aacb))
+
 ## [2026.12.73](https://github.com/jr-k/harnesst/compare/v2026.12.72...v2026.12.73) (2026-12-22)
 
 
