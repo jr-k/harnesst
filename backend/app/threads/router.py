@@ -26,6 +26,8 @@ from app.pagination import Page, PageParams, SortDirection
 from app.threads.dependencies import resolve_viewer_role
 from app.threads.models import ThreadSource
 from app.threads.schemas import (
+    ThreadArchiveFilter,
+    ThreadArchiveUpdate,
     ThreadBulkPlacementResponse,
     ThreadBulkPlacementUpdate,
     ThreadCodeModeUpdate,
@@ -128,6 +130,7 @@ async def get_threads(
     placement: ThreadPlacementFilter = "all",
     read_status: ThreadReadFilter = "all",
     completion: ThreadCompletionFilter = "all",
+    archived: ThreadArchiveFilter = "unarchived",
     source: ThreadSource | None = None,
     exclude_source: ThreadSource | None = None,
     has_codebase: bool | None = None,
@@ -152,6 +155,7 @@ async def get_threads(
         placement=placement,
         read_status=read_status,
         completion=completion,
+        archived=archived,
         source=source,
         exclude_source=exclude_source,
         has_codebase=has_codebase,
@@ -354,6 +358,21 @@ async def update_thread_completion(
     if thread.user_id != current_user.id and current_user.role != WorkspaceRole.admin:
         raise PermissionDeniedError("Not authorized to edit this thread")
     return await service.update_completion(thread_id, data)
+
+
+@router.put("/{thread_id}/archive")
+async def update_thread_archive(
+    thread_id: str,
+    data: ThreadArchiveUpdate,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service),
+) -> ThreadResponse:
+    thread = await service.get(thread_id)
+    # Same reach as deletion, without the deletion permission: archiving is
+    # how a user who may not delete conversations puts them away.
+    if thread.user_id != current_user.id and current_user.role != WorkspaceRole.admin:
+        raise PermissionDeniedError("Not authorized to archive this thread")
+    return await service.update_archive(thread_id, data)
 
 
 @router.put("/{thread_id}/read-state")

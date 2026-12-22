@@ -29,7 +29,7 @@ from app.runtime.api.protocol_service import ProtocolService
 from app.settings import app_settings
 from app.skills.schemas import SkillSave
 from app.skills.service import SkillService
-from app.threads.schemas import ThreadPlacementFilter
+from app.threads.schemas import ThreadArchiveFilter, ThreadPlacementFilter
 from app.threads.service import ThreadService
 from app.users.models import WorkspaceRole
 
@@ -139,8 +139,12 @@ async def search_conversations(
     project_id: UUID | None = None,
     folder_id: UUID | None = None,
     placement: ThreadPlacementFilter = "all",
+    archived: ThreadArchiveFilter = "unarchived",
 ) -> dict[str, Any]:
-    """Search owned conversations by title, first message, agent, or placement."""
+    """Search owned conversations by title, first message, agent, or placement.
+
+    Archived conversations are left out unless `archived` is "archived" or "all".
+    """
     if not 1 <= limit <= 200 or offset < 0:
         raise DomainValidationError(
             "limit must be 1..200 and offset must be non-negative"
@@ -153,6 +157,7 @@ async def search_conversations(
             project_id=project_id,
             folder_id=folder_id,
             placement=placement,
+            archived=archived,
             include_api=True,
         )
         return to_json(page)

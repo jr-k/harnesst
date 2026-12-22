@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
 	AlarmClock,
+	Archive,
 	Check,
 	CircleCheck,
 	ChevronDown,
@@ -95,6 +96,7 @@ import {
 	type TriggerPlacementTarget,
 } from "@/components/layout/app-sidebar/trigger-placement-dialog";
 import { useRowSelection } from "@/hooks/use-row-selection";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
 import {
@@ -477,6 +479,8 @@ type FolderActions = {
 type ThreadActions = {
 	onToggleCompletion: () => void;
 	onToggleReadState: () => void;
+	/** Unset when the user is not allowed to archive this conversation. */
+	onArchive?: () => void;
 	/** Unset when the user is not allowed to delete this conversation. */
 	onDelete?: () => void;
 	onMove: () => void;
@@ -544,6 +548,15 @@ function threadMenuItems(
 						onClick: actions.onMove,
 					},
 					{ label: t("menu.rename"), icon: <Pencil />, onClick: actions.onRename },
+				]
+			: []),
+		...(actions.onArchive
+			? [
+					{
+						label: t("menu.archiveConversation"),
+						icon: <Archive />,
+						onClick: actions.onArchive,
+					},
 				]
 			: []),
 		...(actions.onDelete
@@ -1404,6 +1417,7 @@ export default function ProjectDetailView({
 }) {
 	const t = useTranslations("projects.detail");
 	const tc = useTranslations("common");
+	const tThread = useTranslations("layout.thread");
 	const locale = useLocale();
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -1433,6 +1447,7 @@ export default function ProjectDetailView({
 		(state) => state.user?.canDeleteThreads === true,
 	);
 	const refreshDetail = useProjectsStore((state) => state.refreshProjectDetail);
+	const archiveThreads = useArchiveThreads();
 	const recentThreads = useThreadsStore((state) => state.threads);
 	const removeStoredThread = useThreadsStore((state) => state.removeThread);
 	const setThreadCompleted = useThreadsStore(
@@ -1721,6 +1736,8 @@ export default function ProjectDetailView({
 	const orderedThreads = threadEntries.flatMap((entry) =>
 		entry.kind === "thread" ? [entry.thread] : entry.group.threads,
 	);
+	// `canDelete` is the owner-or-admin reach, without the deletion permission.
+	const isArchivable = (thread: ProjectThread) => thread.canDelete;
 	const isDeletable = (thread: ProjectThread) =>
 		canDeleteThreads && thread.canDelete;
 	// Completed conversations have no read state.
@@ -1728,7 +1745,7 @@ export default function ProjectDetailView({
 		thread.completedAt === null ||
 		thread.canComplete ||
 		thread.canManage ||
-		isDeletable(thread);
+		isArchivable(thread);
 	const selectableThreadIds = orderedThreads
 		.filter(isSelectable)
 		.map((thread) => thread.id);
@@ -1756,7 +1773,25 @@ export default function ProjectDetailView({
 		canMove: thread.canManage,
 	}));
 	const deletableSelected = selectedThreads.filter(isDeletable);
+	const archivableSelected = selectedThreads.filter(isArchivable);
+	const archive = (threadIds: string[]) => {
+		void archiveThreads(threadIds, true, (changed) => {
+			selection.remove(changed);
+			void refreshDetail(detail.id);
+		});
+	};
 	const bulkActions: BulkAction[] = [
+		...(archivableSelected.length > 0
+			? [
+					{
+						label: withCount(tThread("archive"), archivableSelected.length),
+						icon: <Archive />,
+						onClick: () => {
+							archive(archivableSelected.map((thread) => thread.id));
+						},
+					},
+				]
+			: []),
 		...(deletableSelected.length > 0
 			? [
 					{
@@ -1824,6 +1859,11 @@ export default function ProjectDetailView({
 		onToggleReadState: () => {
 			void toggleReadState(thread);
 		},
+		onArchive: isArchivable(thread)
+			? () => {
+					archive([thread.id]);
+				}
+			: undefined,
 		onDelete:
 			canDeleteThreads && thread.canDelete
 				? () => {

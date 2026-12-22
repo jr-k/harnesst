@@ -144,6 +144,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         include_api: bool = False,
         read_status: Literal["all", "read", "unread"] = "all",
         completion: Literal["all", "completed", "uncompleted"] = "all",
+        archived: Literal["all", "archived", "unarchived"] = "unarchived",
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
         has_codebase: bool | None = None,
@@ -212,6 +213,10 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.completed_at.is_not(None))
         elif completion == "uncompleted":
             stmt = stmt.where(ThreadDB.completed_at.is_(None))
+        if archived == "archived":
+            stmt = stmt.where(ThreadDB.archived_at.is_not(None))
+        elif archived == "unarchived":
+            stmt = stmt.where(ThreadDB.archived_at.is_(None))
         if source is not None:
             stmt = stmt.where(ThreadDB.source == source)
         if exclude_source is not None:
@@ -447,6 +452,18 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             update(ThreadDB)
             .where(ThreadDB.id == thread_id)
             .values(completed_at=completed_at)
+        )
+        if self.workspace_id is not None:
+            stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
+        await self.db.execute(stmt)
+
+    async def set_archived_at(
+        self, thread_id: str, archived_at: datetime | None
+    ) -> None:
+        stmt = (
+            update(ThreadDB)
+            .where(ThreadDB.id == thread_id)
+            .values(archived_at=archived_at)
         )
         if self.workspace_id is not None:
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)

@@ -88,6 +88,7 @@ from app.teams.schemas import TeamCreate, TeamPatch
 from app.teams.service import TeamService
 from app.threads.models import ThreadSource
 from app.threads.schemas import (
+    ThreadArchiveUpdate,
     ThreadBulkPlacementUpdate,
     ThreadCompletionUpdate,
     ThreadCreate,
@@ -323,6 +324,28 @@ def register_management_tools(mcp: MCPServer) -> None:
                 await service.update_completion(
                     thread_id,
                     ThreadCompletionUpdate(completed=completed),
+                )
+            )
+
+    @mcp.tool()
+    async def set_conversation_archived(
+        thread_id: str, archived: bool, ctx: Context
+    ) -> dict[str, Any]:
+        """Archive or unarchive one conversation owned by the caller.
+
+        Archived conversations are hidden from the sidebar, projects and
+        codebases but kept intact; search_conversations finds them with
+        `archived="archived"`.
+        """
+        async with tool_session(ctx) as (db, user, workspace_id):
+            service = ThreadService(db, workspace_id)
+            thread = await service.get(thread_id)
+            if thread.user_id != user.id:
+                raise NotFoundError("Thread not found")
+            return to_json(
+                await service.update_archive(
+                    thread_id,
+                    ThreadArchiveUpdate(archived=archived),
                 )
             )
 

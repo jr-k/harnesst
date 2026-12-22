@@ -70,6 +70,7 @@ class CodebaseRepository(BaseRepository[CodebaseDB]):
             select(ThreadDB.codebase_id, func.count())
             .where(col(ThreadDB.codebase_id).in_(ids))
             .where(ThreadDB.user_id == user_id)
+            .where(col(ThreadDB.archived_at).is_(None))
             .group_by(col(ThreadDB.codebase_id))
         )
         return dict((await self.db.execute(stmt)).tuples().all())

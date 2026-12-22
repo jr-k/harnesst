@@ -38,6 +38,10 @@ interface ThreadsState {
 		folderId: string | null,
 	) => Promise<Thread>;
 	setThreadCompleted: (threadId: string, completed: boolean) => Promise<Thread>;
+	/** The loaded pages only hold unarchived threads: archiving drops the
+	 * thread from them. An unarchived thread returns with the next
+	 * `refreshThreads`, which the caller runs once for a whole batch. */
+	setThreadArchived: (threadId: string, archived: boolean) => Promise<Thread>;
 	setThreadReadState: (threadId: string, isUnread: boolean) => Promise<void>;
 	markAgentArchived: (agentId: string) => void;
 	markAgentRestored: (agentId: string, agentName: string) => void;
@@ -267,6 +271,27 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 			}
 			throw error;
 		}
+	},
+	setThreadArchived: async (threadId, archived) => {
+		const updated = await threadsApi.updateThreadArchive(threadId, archived);
+		if (!archived) {
+			set((state) => patchThread(state, threadId, (thread) => ({ ...thread, ...updated })));
+			return updated;
+		}
+		set((state) => {
+			const threads = state.threads.filter((thread) => thread.id !== threadId);
+			const removed = state.threads.length - threads.length;
+			return {
+				threads,
+				tabThreads: state.tabThreads.map((thread) =>
+					thread.id === threadId ? { ...thread, ...updated } : thread,
+				),
+				total: Math.max(0, state.total - removed),
+			};
+		});
+		// An open tab keeps its title once the thread leaves the loaded pages.
+		await get().refreshTabThreads();
+		return updated;
 	},
 	setThreadReadState: async (threadId, isUnread) => {
 		const { threads, tabThreads } = get();

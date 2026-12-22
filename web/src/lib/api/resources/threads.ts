@@ -48,6 +48,8 @@ export type ThreadPageParams = PageParams & {
 	placement?: "all" | "assigned" | "unassigned";
 	readStatus?: "all" | "read" | "unread";
 	completion?: "all" | "completed" | "uncompleted";
+	/** Defaults to "unarchived" on the server. */
+	archived?: "all" | "archived" | "unarchived";
 	source?: ThreadSource;
 	excludeSource?: ThreadSource;
 	hasCodebase?: boolean;
@@ -160,6 +162,7 @@ export async function listThreadsByIds(threadIds: string[]): Promise<Thread[]> {
 		...threadIds.map((id) => ["ids", id]),
 		["limit", String(Math.min(threadIds.length, 200))],
 		["include_api", "true"],
+		["archived", "all"],
 	]);
 	const response = await api.get<Paginated<Thread>>(`/threads?${query.toString()}`);
 	return response.data.items;
@@ -256,6 +259,16 @@ export async function updateThreadCompletion(
 ): Promise<Thread> {
 	const response = await api.put<Thread>(`/threads/${threadId}/completion`, {
 		completed,
+	});
+	return response.data;
+}
+
+export async function updateThreadArchive(
+	threadId: string,
+	archived: boolean,
+): Promise<Thread> {
+	const response = await api.put<Thread>(`/threads/${threadId}/archive`, {
+		archived,
 	});
 	return response.data;
 }

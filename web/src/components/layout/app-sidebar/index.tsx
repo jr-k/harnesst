@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { useCodebasesStore } from "@/stores/codebases-store";
 import {
 	AlarmClock,
+	Archive,
 	GitBranch,
 	AlertCircle,
 	Building2,
@@ -88,6 +89,7 @@ import {
 } from "@/lib/trigger-groups";
 import { useActiveRunThreadIds } from "@/hooks/use-active-runs";
 import { useRowSelection } from "@/hooks/use-row-selection";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { LONG_PRESS_TARGET_CLASS, useLongPress } from "@/hooks/use-long-press";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -585,6 +587,7 @@ export function AppSidebar() {
 	const hasMoreThreads = threads.length < total;
 	const { user, logout } = useUserStore();
 	const canDeleteThreads = user?.canDeleteThreads === true;
+	const archiveThreads = useArchiveThreads();
 	const codebases = useCodebasesStore((state) => state.codebases);
 	const themeMenuItem = useThemeMenuItem();
 	const { isMobile, setOpenMobile } = useSidebar();
@@ -1463,6 +1466,13 @@ export function AppSidebar() {
 									});
 								},
 							},
+							{
+								label: tThread("archive"),
+								icon: <Archive />,
+								onClick: () => {
+									void archiveThreads([thread.id], true);
+								},
+							},
 							...(canDeleteThreads
 								? [
 										{
@@ -1608,6 +1618,27 @@ export function AppSidebar() {
 										</button>
 									}
 								/>
+							)}
+							{selection.selectionMode && selectedThreads.length > 0 && (
+								<button
+									type="button"
+									title={t("archiveSelected", {
+										count: selectedThreads.length,
+									})}
+									aria-label={t("archiveSelected", {
+										count: selectedThreads.length,
+									})}
+									onClick={() => {
+										void archiveThreads(
+											selectedThreads.map((thread) => thread.id),
+											true,
+											selection.remove,
+										);
+									}}
+									className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card text-sidebar-foreground shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-border-hover active:scale-[0.97] group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
+								>
+									<Archive className="size-4" />
+								</button>
 							)}
 							{canDeleteThreads && selection.selectionMode && (
 								<button

@@ -172,6 +172,12 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         default=None,
         sa_column=Column(DateTime(timezone=True), nullable=True),
     )
+    # Archived conversations leave every list (sidebar, projects, codebases)
+    # unless a list asks for them; the conversation itself is untouched.
+    archived_at: datetime | None = Field(
+        default=None,
+        sa_column=Column(DateTime(timezone=True), nullable=True),
+    )
     # Set on a firing of an `auto_complete` trigger: the next successful run
     # completes the thread. Any other terminal outcome clears it so a failed
     # or user-continued conversation stays open; an interrupted run keeps it

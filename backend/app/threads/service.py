@@ -35,6 +35,8 @@ from app.threads.repository import ThreadRepository
 from app.threads.schemas import (
     AgentThreadResponse,
     AgentThreadSort,
+    ThreadArchiveFilter,
+    ThreadArchiveUpdate,
     ThreadBulkPlacementResponse,
     ThreadBulkPlacementUpdate,
     ThreadCodeModeUpdate,
@@ -166,6 +168,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         include_api: bool = False,
         read_status: ThreadReadFilter = "all",
         completion: ThreadCompletionFilter = "all",
+        archived: ThreadArchiveFilter = "unarchived",
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
         has_codebase: bool | None = None,
@@ -201,6 +204,7 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             include_api=include_api,
             read_status=read_status,
             completion=completion,
+            archived=archived,
             source=source,
             exclude_source=exclude_source,
             has_codebase=has_codebase,
@@ -909,6 +913,28 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 self.db,
                 workspace_id=self.workspace_id,
                 kind=WorkspaceEventKind.projects,
+            )
+        return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def update_archive(
+        self,
+        thread_id: str,
+        data: ThreadArchiveUpdate,
+    ) -> ThreadResponse:
+        thread = await self.repository.lock(thread_id)
+        if thread is None:
+            raise NotFoundError(self.not_found_message)
+        if data.archived != (thread.archived_at is not None):
+            await self.repository.set_archived_at(
+                thread_id, datetime.now(UTC) if data.archived else None
+            )
+        await self._stage_conversation_changed(thread)
+        if thread.codebase_id is not None:
+            await stage_workspace_event(
+                self.db,
+                workspace_id=self.workspace_id,
+                kind=WorkspaceEventKind.codebases,
+                target_user_id=thread.user_id,
             )
         return await self.get_with_agent(thread_id, thread.user_id)
 

@@ -33,6 +33,8 @@ export interface Thread {
 	/** Set on a codebase conversation, whose runs work on that codebase. */
 	codebaseId?: string | null;
 	completedAt?: string | null;
+	/** Archived conversations are left out of every list that does not ask for them. */
+	archivedAt?: string | null;
 	isUnread?: boolean;
 	/** Outcome of the most recent run; null = no finished run. In-flight state
 	 * comes from the active-runs poll, never from this field. */

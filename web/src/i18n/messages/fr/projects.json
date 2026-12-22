@@ -437,6 +437,7 @@
 			"reopen": "Rouvrir",
 			"moveConversation": "Déplacer ou détacher la conversation",
 			"rename": "Renommer",
+			"archiveConversation": "Archiver la conversation",
 			"deleteConversation": "Supprimer la conversation",
 			"moveTrigger": "Déplacer ou détacher le déclencheur"
 		},

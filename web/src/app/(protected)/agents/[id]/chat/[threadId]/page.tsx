@@ -66,6 +66,7 @@ import {
   ChatMobileTitleRow,
   ChatMoveToProjectButton,
   ChatNotificationsToggle,
+  ChatArchiveButton,
   ChatDeleteButton,
   ChatRenameButton,
   HeaderTip,
@@ -77,6 +78,7 @@ import { RenameThreadDialog } from "@/components/layout/app-sidebar/rename-threa
 import { ThreadPlacementDialog } from "@/components/layout/app-sidebar/thread-placement-dialog";
 import { Switch } from "@/components/ui/switch";
 import { useThreadNotifications } from "@/hooks/use-thread-notifications";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 
 const EMPTY_RESOURCE_SETTINGS: ThreadResourceSettings = {
   toolMode: null,
@@ -139,6 +141,11 @@ const ChatPage = () => {
     completed: boolean;
   } | null>(null);
   const [completionSaving, setCompletionSaving] = useState(false);
+  const [archiveOverride, setArchiveOverride] = useState<{
+    thread: Thread | null;
+    archived: boolean;
+  } | null>(null);
+  const [archiveSaving, setArchiveSaving] = useState(false);
   const [readOverride, setReadOverride] = useState<{
     thread: Thread | null;
     isUnread: boolean;
@@ -173,6 +180,7 @@ const ChatPage = () => {
     (state) => state.user?.canDeleteThreads === true,
   );
   const removeStoredThread = useThreadsStore((state) => state.removeThread);
+  const archiveThreads = useArchiveThreads();
   const closeThreadTabs = useThreadTabsStore((state) => state.close);
   const [deleting, setDeleting] = useState(false);
   const [messageEdit, setMessageEdit] = useState<{
@@ -491,6 +499,10 @@ const ChatPage = () => {
     completionOverride !== null && completionOverride.thread === thread
       ? completionOverride.completed
       : thread?.completedAt != null;
+  const archived =
+    archiveOverride !== null && archiveOverride.thread === thread
+      ? archiveOverride.archived
+      : thread?.archivedAt != null;
   const canRetryInitial = run.canRetryInitial;
   const resourceSettings = useMemo(
     () =>
@@ -652,6 +664,20 @@ const ChatPage = () => {
     }
   };
 
+  const updateArchive = async (nextArchived: boolean) => {
+    if (archiveSaving) return;
+    setArchiveOverride({ thread, archived: nextArchived });
+    setArchiveSaving(true);
+    try {
+      const changed = await archiveThreads([threadId], nextArchived, () => {
+        void recheckThreadMetadata();
+      });
+      if (changed.length === 0) setArchiveOverride(null);
+    } finally {
+      setArchiveSaving(false);
+    }
+  };
+
   const updateReadState = async (nextUnread: boolean) => {
     if (readSaving) return;
     const previousManualState = manuallyUnreadOnPage.current;
@@ -776,7 +802,8 @@ const ChatPage = () => {
           : t("completion.markCompleted");
 
   // The owner, or a workspace admin reading someone else's conversation.
-  const canDelete = canDeleteThreads && meta.viewerRole !== "viewer";
+  const canArchive = meta.viewerRole !== "viewer";
+  const canDelete = canDeleteThreads && canArchive;
   const deleteConversation = async () => {
     const accepted = await confirm({
       title: t("delete.title"),
@@ -941,6 +968,15 @@ const ChatPage = () => {
               }}
             />
           )}
+          {canArchive && (
+            <ChatArchiveButton
+              archived={archived}
+              saving={archiveSaving}
+              onToggle={() => {
+                void updateArchive(!archived);
+              }}
+            />
+          )}
           {canDelete && (
             <ChatDeleteButton
               deleting={deleting}
@@ -1075,7 +1111,7 @@ const ChatPage = () => {
             </div>
           </section>
 
-          {(meta.viewerRole === null || canDelete) && (
+          {(meta.viewerRole === null || canArchive) && (
             <ChatMobileTitleRow
               title={
                 thread?.firstMessageContent?.trim() || t("untitled")
@@ -1084,6 +1120,14 @@ const ChatPage = () => {
                 meta.viewerRole === null
                   ? () => {
                       setRenameOpen(true);
+                    }
+                  : undefined
+              }
+              archived={archived}
+              onToggleArchive={
+                canArchive
+                  ? () => {
+                      void updateArchive(!archived);
                     }
                   : undefined
               }

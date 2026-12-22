@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
 	AlarmClock,
+	Archive,
 	Check,
 	CircleCheck,
 	ChevronDown,
@@ -53,6 +54,7 @@ import {
 import { isDesktop } from "@/lib/desktop";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
@@ -176,6 +178,7 @@ export function ProjectsTree({
 	const canDeleteThreads = useUserStore(
 		(state) => state.user?.canDeleteThreads === true,
 	);
+	const archiveThreads = useArchiveThreads();
 	const allAgents = useAgentsStore((state) => state.agents);
 	const agents = useMemo(
 		() =>
@@ -565,6 +568,9 @@ export function ProjectsTree({
 										onToggleCompletion={(thread) => {
 											void toggleCompletion(thread);
 										}}
+										onArchiveThread={(thread) => {
+											void archiveThreads([thread.id], true);
+										}}
 										onDeleteThread={
 											canDeleteThreads
 												? (thread) => {
@@ -634,6 +640,7 @@ function ProjectResources({
 	onRenameThread,
 	onMoveTrigger,
 	onToggleCompletion,
+	onArchiveThread,
 	onDeleteThread,
 	closeMobile,
 }: {
@@ -652,6 +659,7 @@ function ProjectResources({
 	onRenameThread: (thread: RenameThreadTarget) => void;
 	onMoveTrigger: (trigger: TriggerPlacementTarget) => void;
 	onToggleCompletion: (thread: ProjectThread) => void;
+	onArchiveThread: (thread: ProjectThread) => void;
 	/** Unset when the user is not allowed to delete conversations. */
 	onDeleteThread?: (thread: ProjectThread) => void;
 	closeMobile: () => void;
@@ -825,6 +833,19 @@ function ProjectResources({
 													id: thread.id,
 													title: thread.title,
 												});
+											},
+										},
+									]
+								: []),
+							// `canDelete` is the owner-or-admin reach; the
+							// deletion permission is checked separately.
+							...(thread.canDelete
+								? [
+										{
+											label: tThread("archiveConversation"),
+											icon: <Archive />,
+											onClick: () => {
+												onArchiveThread(thread);
 											},
 										},
 									]
@@ -1083,6 +1104,7 @@ function ProjectResources({
 									onRenameThread={onRenameThread}
 									onMoveTrigger={onMoveTrigger}
 									onToggleCompletion={onToggleCompletion}
+									onArchiveThread={onArchiveThread}
 									onDeleteThread={onDeleteThread}
 									closeMobile={closeMobile}
 								/>

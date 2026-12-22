@@ -90,6 +90,7 @@ class ThreadPlacementUpdate(SQLModel):
 ThreadPlacementFilter = Literal["all", "assigned", "unassigned"]
 ThreadReadFilter = Literal["all", "read", "unread"]
 ThreadCompletionFilter = Literal["all", "completed", "uncompleted"]
+ThreadArchiveFilter = Literal["all", "archived", "unarchived"]
 ThreadOrder = Literal["created", "activity"]
 ThreadSort = Literal["conversation", "source", "created", "completed", "read"]
 AgentThreadSort = Literal["conversation", "user", "source", "created"]
@@ -115,6 +116,10 @@ class ThreadBulkPlacementResponse(SQLModel):
 
 class ThreadCompletionUpdate(SQLModel):
     completed: bool
+
+
+class ThreadArchiveUpdate(SQLModel):
+    archived: bool
 
 
 class ThreadNotificationsUpdate(SQLModel):
@@ -149,6 +154,7 @@ class ThreadResponse(ThreadBase):
     folder_id: UUID | None = None
     codebase_id: UUID | None = None
     completed_at: datetime | None = None
+    archived_at: datetime | None = None
     # Outcome of the most recent run; None = no finished run. "busy" is
     # deliberately not a value here — in-flight state comes from the
     # /runs/active poll.

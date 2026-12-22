@@ -3,6 +3,8 @@
 import { useDeferredValue, useEffect, useState } from "react";
 import {
 	AlarmClock,
+	Archive,
+	ArchiveRestore,
 	Braces,
 	Circle,
 	CircleCheck,
@@ -13,6 +15,7 @@ import {
 	Mail,
 	MailOpen,
 	MessageSquare,
+	MessagesSquare,
 	MoreHorizontal,
 	Phone,
 	RotateCcw,
@@ -54,6 +57,7 @@ import {
 	ThreadAwaitingBadge,
 	ThreadUnreadBadge,
 } from "@/components/ui/thread-unread-badge";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useRowSelection } from "@/hooks/use-row-selection";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -67,6 +71,7 @@ import type { Thread, ThreadSource } from "@/types/threads";
 const PAGE_SIZE = 20;
 const READ_FILTERS = ["all", "read", "unread"] as const;
 const COMPLETION_FILTERS = ["all", "completed", "uncompleted"] as const;
+const ARCHIVE_FILTERS = ["unarchived", "archived", "all"] as const;
 const SOURCE_VALUES: readonly ThreadSource[] = [
 	"web",
 	"slack",
@@ -126,6 +131,32 @@ function completionOptions(t: FiltersT): SearchSelectOption[] {
 			description: t("completion.completed.description"),
 			keywords: t("completion.completed.keywords"),
 			icon: <CircleCheck />,
+		},
+	];
+}
+
+function archiveOptions(t: FiltersT): SearchSelectOption[] {
+	return [
+		{
+			value: "unarchived",
+			label: t("archive.unarchived.label"),
+			description: t("archive.unarchived.description"),
+			keywords: t("archive.unarchived.keywords"),
+			icon: <MessagesSquare />,
+		},
+		{
+			value: "archived",
+			label: t("archive.archived.label"),
+			description: t("archive.archived.description"),
+			keywords: t("archive.archived.keywords"),
+			icon: <Archive />,
+		},
+		{
+			value: "all",
+			label: t("archive.all.label"),
+			description: t("archive.all.description"),
+			keywords: t("archive.all.keywords"),
+			icon: <Layers3 />,
 		},
 	];
 }
@@ -205,11 +236,13 @@ export default function ProfileThreads() {
 	const tFilters = useTranslations("settings.threads.filters");
 	const tc = useTranslations("common");
 	const locale = useLocale();
+	const tThread = useTranslations("layout.thread");
 	const untitled = t("untitled");
 	const router = useRouter();
 	const canDeleteThreads = useUserStore(
 		(state) => state.user?.canDeleteThreads === true,
 	);
+	const archiveThreads = useArchiveThreads();
 	const removeStoredThread = useThreadsStore((state) => state.removeThread);
 	const setThreadCompleted = useThreadsStore(
 		(state) => state.setThreadCompleted,
@@ -227,6 +260,10 @@ export default function ProfileThreads() {
 	const [completionParam, setCompletionParam] = useQueryParamState(
 		"threadCompletion",
 		"all",
+	);
+	const [archiveParam, setArchiveParam] = useQueryParamState(
+		"threadArchive",
+		"unarchived",
 	);
 	const [sourceParam, setSourceParam] = useQueryParamState("threadSource");
 	const [createdFrom, setCreatedFrom] = useQueryParamState("threadFrom");
@@ -246,6 +283,11 @@ export default function ProfileThreads() {
 	)
 		? (completionParam as (typeof COMPLETION_FILTERS)[number])
 		: "all";
+	const archived = ARCHIVE_FILTERS.includes(
+		archiveParam as (typeof ARCHIVE_FILTERS)[number],
+	)
+		? (archiveParam as (typeof ARCHIVE_FILTERS)[number])
+		: "unarchived";
 	const source = SOURCE_VALUES.includes(sourceParam as ThreadSource)
 		? (sourceParam as ThreadSource)
 		: undefined;
@@ -260,6 +302,7 @@ export default function ProfileThreads() {
 		deferredSearch.trim(),
 		readStatus,
 		completion,
+		archived,
 		source ?? "",
 		createdFrom,
 		createdTo,
@@ -280,6 +323,7 @@ export default function ProfileThreads() {
 		search.trim(),
 		readStatus !== "all" ? readStatus : "",
 		completion !== "all" ? completion : "",
+		archived !== "unarchived" ? archived : "",
 		source ?? "",
 		createdFrom,
 		createdTo,
@@ -303,6 +347,7 @@ export default function ProfileThreads() {
 				q: deferredSearch.trim() || undefined,
 				readStatus,
 				completion,
+				archived,
 				source,
 				createdFrom: localDateBoundary(createdFrom),
 				createdBefore: localDateBoundary(createdTo, true),
@@ -328,6 +373,7 @@ export default function ProfileThreads() {
 			cancelled = true;
 		};
 	}, [
+		archived,
 		completion,
 		createdFrom,
 		createdTo,
@@ -346,6 +392,18 @@ export default function ProfileThreads() {
 	const selectedThreads = threads.filter((thread) =>
 		selection.selectedIds.has(thread.id),
 	);
+	const selectedToArchive = selectedThreads.filter((thread) => !thread.archivedAt);
+	const selectedToUnarchive = selectedThreads.filter((thread) => thread.archivedAt);
+	const archiveSelected = (targets: Thread[], archive: boolean) => {
+		void archiveThreads(
+			targets.map((thread) => thread.id),
+			archive,
+			(changed) => {
+				if (archived !== "all") selection.remove(changed);
+				setReloadVersion((current) => current + 1);
+			},
+		);
+	};
 	const toggleCompletion = async (thread: Thread) => {
 		if (completionSavingIds.has(thread.id)) return;
 		setCompletionSavingIds((current) => new Set(current).add(thread.id));
@@ -451,6 +509,12 @@ export default function ProfileThreads() {
 							<p className="min-w-0 truncate text-[12.5px] font-semibold text-foreground">
 								{threadTitle(thread, untitled)}
 							</p>
+							{thread.archivedAt && (
+								<Archive
+									className="size-3 shrink-0 text-meta"
+									aria-label={t("filters.archive.archived.label")}
+								/>
+							)}
 							{thread.isUnread && <ThreadUnreadBadge />}
 							<ThreadAwaitingBadge
 								threadId={thread.id}
@@ -649,6 +713,17 @@ export default function ProfileThreads() {
 						}}
 					/>
 					<SearchSelect
+						value={archived}
+						options={archiveOptions(tFilters)}
+						ariaLabel={tFilters("archive.ariaLabel")}
+						searchPlaceholder={tFilters("archive.search")}
+						active={archived !== "unarchived"}
+						onChange={(value) => {
+							setArchiveParam(value);
+							resetOffset();
+						}}
+					/>
+					<SearchSelect
 						value={source ?? ""}
 						options={sourceOptions(tFilters)}
 						ariaLabel={tFilters("source.ariaLabel")}
@@ -666,6 +741,7 @@ export default function ProfileThreads() {
 								setSearch("");
 								setReadParam("all");
 								setCompletionParam("all");
+								setArchiveParam("unarchived");
 								setSourceParam("");
 								setCreatedFrom("");
 								setCreatedTo("");
@@ -713,8 +789,30 @@ export default function ProfileThreads() {
 						/>
 					)
 				}
-				actions={
-					canDeleteThreads
+				actions={[
+					...(selectedToArchive.length > 0
+						? [
+								{
+									label: tThread("archive"),
+									icon: <Archive className="size-3.5" />,
+									onClick: () => {
+										archiveSelected(selectedToArchive, true);
+									},
+								},
+							]
+						: []),
+					...(selectedToUnarchive.length > 0
+						? [
+								{
+									label: tThread("unarchive"),
+									icon: <ArchiveRestore className="size-3.5" />,
+									onClick: () => {
+										archiveSelected(selectedToUnarchive, false);
+									},
+								},
+							]
+						: []),
+					...(canDeleteThreads
 						? [
 								{
 									label: tc("delete"),
@@ -725,8 +823,8 @@ export default function ProfileThreads() {
 									},
 								},
 							]
-						: []
-				}
+						: []),
+				]}
 			/>
 
 			<DataTable

@@ -2,6 +2,8 @@
 
 import {
 	AlarmClock,
+	Archive,
+	ArchiveRestore,
 	ArrowUpRight,
 	Bell,
 	BellOff,
@@ -936,6 +938,41 @@ export function ChatRenameButton({ onRename }: { onRename: () => void }) {
 	);
 }
 
+export function ChatArchiveButton({
+	archived,
+	saving,
+	onToggle,
+}: {
+	archived: boolean;
+	saving: boolean;
+	onToggle: () => void;
+}) {
+	const t = useTranslations("layout.thread");
+	return (
+		<HeaderTip
+			label={archived ? t("unarchive") : t("archive")}
+			hint={archived ? t("unarchiveHint") : t("archiveHint")}
+		>
+			<button
+				type="button"
+				aria-label={archived ? t("unarchiveConversation") : t("archiveConversation")}
+				aria-pressed={archived}
+				disabled={saving}
+				onClick={onToggle}
+				className={cn(headerIconButtonClass(archived), "disabled:cursor-wait")}
+			>
+				{saving ? (
+					<LoaderCircle className="size-3.5 animate-spin" />
+				) : archived ? (
+					<ArchiveRestore className="size-3.5" />
+				) : (
+					<Archive className="size-3.5" />
+				)}
+			</button>
+		</HeaderTip>
+	);
+}
+
 export function ChatDeleteButton({
 	onDelete,
 	deleting,
@@ -972,10 +1009,15 @@ const MobileActionsCloseContext = createContext<() => void>(() => {});
 export function ChatMobileTitleRow({
 	title,
 	onRename,
+	archived = false,
+	onToggleArchive,
 	onDelete,
 }: {
 	title: string;
 	onRename?: () => void;
+	archived?: boolean;
+	/** Unset when the viewer may not archive this conversation. */
+	onToggleArchive?: () => void;
 	/** Unset when the viewer may not delete this conversation. */
 	onDelete?: () => void;
 }) {
@@ -994,6 +1036,28 @@ export function ChatMobileTitleRow({
 					{title}
 				</span>
 				<div className="flex shrink-0 items-center gap-2">
+					{onToggleArchive && (
+						<button
+							type="button"
+							aria-label={
+								archived
+									? t("thread.unarchiveConversation")
+									: t("thread.archiveConversation")
+							}
+							aria-pressed={archived}
+							onClick={() => {
+								close();
+								onToggleArchive();
+							}}
+							className="flex size-10 touch-manipulation cursor-pointer items-center justify-center rounded-[8px] border border-sidebar-border text-sidebar-foreground transition-[background-color,transform] hover:bg-sidebar-accent active:scale-[0.98]"
+						>
+							{archived ? (
+								<ArchiveRestore className="size-4" />
+							) : (
+								<Archive className="size-4" />
+							)}
+						</button>
+					)}
 					{onDelete && (
 						<button
 							type="button"

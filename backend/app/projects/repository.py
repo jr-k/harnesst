@@ -572,6 +572,7 @@ class ProjectRepository(BaseRepository[ProjectDB]):
             .where(
                 col(ThreadDB.workspace_id) == self.workspace_id,
                 col(ThreadDB.project_id) == project_id,
+                col(ThreadDB.archived_at).is_(None),
             )
             .order_by(
                 col(ThreadDB.project_position).asc().nulls_first(),

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+	Archive,
 	ChevronDown,
 	ChevronRight,
 	Copy,
@@ -25,6 +26,7 @@ import { CodebaseGlyph, codebaseWebUrl } from "@/components/codebases/codebase-g
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
 import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
@@ -50,6 +52,8 @@ export function CodebasesTree({
 }) {
 	const t = useTranslations("code.sidebar");
 	const tDelete = useTranslations("code.page.delete");
+	const tThread = useTranslations("layout.thread");
+	const archiveThreads = useArchiveThreads();
 	const tc = useTranslations("common");
 	const router = useRouter();
 	const confirm = useConfirmDialog();
@@ -194,6 +198,12 @@ export function CodebasesTree({
 		removeStoredThread(thread.id);
 		if (activeThreadId === thread.id) router.replace(`/code/${codebase.id}`);
 		void refreshCodebases().catch(() => {});
+	};
+
+	const archiveConversation = (thread: Thread) => {
+		void archiveThreads([thread.id], true, () => {
+			void refreshCodebases().catch(() => {});
+		});
 	};
 
 	const menuItems = (codebase: Codebase): DropdownItem[] => {
@@ -423,14 +433,13 @@ export function CodebasesTree({
 													}
 													className={cn(
 														"flex h-8 items-center gap-1.5 rounded-[6px] px-1.5 text-[11.5px] text-sidebar-foreground hover:bg-sidebar-hover",
-														canDeleteThreads && "pr-8",
+														"pr-8",
 														activeThreadId === thread.id && "bg-sidebar-accent font-semibold",
 													)}
 												>
 													{isolated && <GitBranch className="size-3 shrink-0 text-sidebar-muted" />}
 													<span className="truncate">{title}</span>
 												</IntentPrefetchLink>
-												{canDeleteThreads && (
 													<DropdownMenu
 														side="right"
 														align="start"
@@ -445,16 +454,26 @@ export function CodebasesTree({
 														}
 														items={[
 															{
-																label: t("deleteConversation.confirm"),
-																icon: <Trash2 />,
-																destructive: true,
+																label: tThread("archiveConversation"),
+																icon: <Archive />,
 																onClick: () => {
-																	void removeConversation(codebase, thread);
+																	archiveConversation(thread);
 																},
 															},
+															...(canDeleteThreads
+																? [
+																		{
+																			label: t("deleteConversation.confirm"),
+																			icon: <Trash2 />,
+																			destructive: true,
+																			onClick: () => {
+																				void removeConversation(codebase, thread);
+																			},
+																		},
+																	]
+																: []),
 														]}
 													/>
-												)}
 											</li>
 										);
 									})}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+	Archive,
 	ArrowUpRight,
 	Loader2,
 	MessageSquarePlus,
@@ -17,6 +18,7 @@ import { useTranslations } from "next-intl";
 
 import { relativeTime } from "@/app/(protected)/skills/lib/relative-time";
 import { useActiveRunThreadIdSet } from "@/hooks/use-active-runs";
+import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { CodebaseDialog } from "@/components/codebases/codebase-dialog";
 import {
 	CodebaseGlyph,
@@ -114,9 +116,11 @@ function AsideResizeHandle({
 export default function CodebasePage() {
 	const t = useTranslations("code.ide");
 	const tSidebar = useTranslations("code.sidebar");
+	const tThread = useTranslations("layout.thread");
 	const confirm = useConfirmDialog();
 	const user = useUserStore((state) => state.user);
 	const removeStoredThread = useThreadsStore((state) => state.removeThread);
+	const archiveThreads = useArchiveThreads();
 	const refreshCodebases = useCodebasesStore((state) => state.refreshCodebases);
 	const params = useParams();
 	const router = useRouter();
@@ -248,9 +252,27 @@ export default function CodebasePage() {
 		router.replace(`?${next.toString()}`, { scroll: false });
 	};
 
-	// Owners delete their conversations, admins anyone's.
+	// Owners archive and delete their conversations, admins anyone's.
+	const canArchive = (thread: Thread) =>
+		user != null && (thread.userId === user.id || user.role === "admin");
 	const canDelete = (thread: Thread) =>
-		user?.canDeleteThreads === true && (thread.userId === user.id || user.role === "admin");
+		user?.canDeleteThreads === true && canArchive(thread);
+
+	const archiveConversation = (thread: Thread) => {
+		void archiveThreads([thread.id], true, (_, archived) => {
+			if (archived) {
+				setThreads((current) => current?.filter((item) => item.id !== thread.id));
+				if (exploredThreadId === thread.id) explore(null);
+			} else {
+				setThreads((current) =>
+					current?.some((item) => item.id === thread.id)
+						? current
+						: [thread, ...(current ?? [])],
+				);
+			}
+			void refreshCodebases().catch(() => {});
+		});
+	};
 
 	const removeConversation = async (thread: Thread) => {
 		const accepted = await confirm({
@@ -581,9 +603,20 @@ export default function CodebasePage() {
 													icon: <ArrowUpRight />,
 													href: `/agents/${thread.agentId}/chat/${thread.id}`,
 												},
-												...(canDelete(thread)
+												...(canArchive(thread)
 													? [
 															{ separator: true as const },
+															{
+																label: tThread("archiveConversation"),
+																icon: <Archive />,
+																onClick: () => {
+																	archiveConversation(thread);
+																},
+															},
+														]
+													: []),
+												...(canDelete(thread)
+													? [
 															{
 																label: tSidebar("deleteConversation.confirm"),
 																icon: <Trash2 />,

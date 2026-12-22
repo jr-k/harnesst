@@ -710,6 +710,25 @@
 					"keywords": "done closed"
 				}
 			},
+			"archive": {
+				"ariaLabel": "Archive status",
+				"search": "Search archive states…",
+				"unarchived": {
+					"label": "Not archived",
+					"description": "Conversations shown in the sidebar",
+					"keywords": "active visible inbox"
+				},
+				"archived": {
+					"label": "Archived",
+					"description": "Hidden from the sidebar",
+					"keywords": "hidden stored"
+				},
+				"all": {
+					"label": "All archive states",
+					"description": "Archived and not archived conversations",
+					"keywords": "any mixed"
+				}
+			},
 			"source": {
 				"ariaLabel": "Conversation source",
 				"search": "Search sources…",

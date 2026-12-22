@@ -710,6 +710,25 @@
 					"keywords": "fini fermé"
 				}
 			},
+			"archive": {
+				"ariaLabel": "Archivage",
+				"search": "Rechercher un état d'archivage…",
+				"unarchived": {
+					"label": "Non archivées",
+					"description": "Conversations affichées dans la barre latérale",
+					"keywords": "actif visible"
+				},
+				"archived": {
+					"label": "Archivées",
+					"description": "Masquées de la barre latérale",
+					"keywords": "masqué rangé"
+				},
+				"all": {
+					"label": "Tous les états d'archivage",
+					"description": "Conversations archivées et non archivées",
+					"keywords": "tous mixte"
+				}
+			},
 			"source": {
 				"ariaLabel": "Source de la conversation",
 				"search": "Rechercher une source…",
