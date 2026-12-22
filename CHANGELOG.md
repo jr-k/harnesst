@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.76](https://github.com/jr-k/harnesst/compare/v2026.12.75...v2026.12.76) (2026-12-22)
+
+
+### Features
+
+* **settings:** default billing for new web conversations ([d496c4a](https://github.com/jr-k/harnesst/commit/d496c4a1c8be28b387d9bc0d37d5378a81b77a94))
+
 ## [2026.12.75](https://github.com/jr-k/harnesst/compare/v2026.12.74...v2026.12.75) (2026-12-22)
 
 
