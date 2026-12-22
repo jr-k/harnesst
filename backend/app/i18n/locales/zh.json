@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} 不是有效的 Office 文件",
 	"{name} expands beyond the size limit": "{name} 解压后超出大小限制",
 	"Password-protected PDFs are not supported": "不支持受密码保护的 PDF",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "项目中上传文件的文本总计最多只能包含 {MAX_PROJECT_DOCUMENT_TEXT_BYTES} 字节",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "项目中上传的文件总计最多只能包含 {MAX_PROJECT_ORIGINAL_BYTES} 字节",
 	"A document is created by uploading its file": "文档需通过上传其文件来创建",
 	"An uploaded document cannot be edited; upload a new file instead": "上传的文档无法编辑，请改为上传新文件",

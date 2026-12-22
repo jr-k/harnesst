@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} ليس ملف Office صالحًا",
 	"{name} expands beyond the size limit": "يتجاوز {name} حد الحجم بعد فك ضغطه",
 	"Password-protected PDFs are not supported": "ملفات PDF المحمية بكلمة مرور غير مدعومة",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "يجب ألا يتجاوز إجمالي نص الملفات المرفوعة إلى مشروع {MAX_PROJECT_DOCUMENT_TEXT_BYTES} بايت",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "يجب ألا يتجاوز إجمالي حجم الملفات المرفوعة إلى مشروع {MAX_PROJECT_ORIGINAL_BYTES} بايت",
 	"A document is created by uploading its file": "يُنشأ المستند برفع ملفه",
 	"An uploaded document cannot be edited; upload a new file instead": "لا يمكن تعديل مستند مرفوع، ارفع ملفًا جديدًا بدلًا من ذلك",

@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} är inte en giltig Office-fil",
 	"{name} expands beyond the size limit": "{name} överskrider storleksgränsen när den packas upp",
 	"Password-protected PDFs are not supported": "Lösenordsskyddade PDF-filer stöds inte",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Texten i ett projekts uppladdade filer får sammanlagt innehålla högst {MAX_PROJECT_DOCUMENT_TEXT_BYTES} byte",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Ett projekts uppladdade filer får sammanlagt innehålla högst {MAX_PROJECT_ORIGINAL_BYTES} byte",
 	"A document is created by uploading its file": "Ett dokument skapas genom att ladda upp dess fil",
 	"An uploaded document cannot be edited; upload a new file instead": "Ett uppladdat dokument kan inte redigeras. Ladda upp en ny fil i stället.",

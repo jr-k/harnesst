@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} не является допустимым файлом Office",
 	"{name} expands beyond the size limit": "После распаковки {name} превышает допустимый размер",
 	"Password-protected PDFs are not supported": "PDF-файлы, защищённые паролем, не поддерживаются",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Общий объём текста загруженных файлов проекта не может превышать {MAX_PROJECT_DOCUMENT_TEXT_BYTES} байт",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Общий размер загруженных файлов проекта не может превышать {MAX_PROJECT_ORIGINAL_BYTES} байт",
 	"A document is created by uploading its file": "Документ создаётся загрузкой файла",
 	"An uploaded document cannot be edited; upload a new file instead": "Загруженный документ нельзя редактировать. Загрузите новый файл.",

@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} geçerli bir Office dosyası değil",
 	"{name} expands beyond the size limit": "{name} açıldığında boyut sınırını aşıyor",
 	"Password-protected PDFs are not supported": "Parola korumalı PDF'ler desteklenmiyor",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Bir projeye yüklenen dosyaların metni toplamda en fazla {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bayt olabilir",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Bir projeye yüklenen dosyalar toplamda en fazla {MAX_PROJECT_ORIGINAL_BYTES} bayt olabilir",
 	"A document is created by uploading its file": "Bir belge, dosyası yüklenerek oluşturulur",
 	"An uploaded document cannot be edited; upload a new file instead": "Yüklenen bir belge düzenlenemez; bunun yerine yeni bir dosya yükleyin",

@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name}은(는) 올바른 Office 파일이 아니에요",
 	"{name} expands beyond the size limit": "{name}은(는) 압축을 풀면 크기 제한을 넘어요",
 	"Password-protected PDFs are not supported": "비밀번호로 보호된 PDF는 지원하지 않아요",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "프로젝트에 업로드한 파일의 텍스트는 합계 최대 {MAX_PROJECT_DOCUMENT_TEXT_BYTES}바이트까지 담을 수 있어요",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "프로젝트에 업로드한 파일은 합계 최대 {MAX_PROJECT_ORIGINAL_BYTES}바이트까지 담을 수 있어요",
 	"A document is created by uploading its file": "문서는 파일을 업로드해서 만들어요",
 	"An uploaded document cannot be edited; upload a new file instead": "업로드한 문서는 편집할 수 없어요. 대신 새 파일을 업로드하세요",

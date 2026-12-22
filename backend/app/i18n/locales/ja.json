@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} は有効な Office ファイルではありません",
 	"{name} expands beyond the size limit": "{name} は展開するとサイズ上限を超えます",
 	"Password-protected PDFs are not supported": "パスワードで保護された PDF には対応していません",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "プロジェクトにアップロードするファイルのテキストは合計 {MAX_PROJECT_DOCUMENT_TEXT_BYTES} バイト以内にしてください",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "プロジェクトにアップロードするファイルは合計 {MAX_PROJECT_ORIGINAL_BYTES} バイト以内にしてください",
 	"A document is created by uploading its file": "ドキュメントはファイルをアップロードして作成します",
 	"An uploaded document cannot be edited; upload a new file instead": "アップロードしたドキュメントは編集できません。代わりに新しいファイルをアップロードしてください",

@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} não é um arquivo do Office válido",
 	"{name} expands beyond the size limit": "{name} ultrapassa o limite de tamanho quando descompactado",
 	"Password-protected PDFs are not supported": "PDFs protegidos por senha não são compatíveis",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "O texto dos arquivos enviados a um projeto pode conter no máximo {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes no total",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Os arquivos enviados a um projeto podem conter no máximo {MAX_PROJECT_ORIGINAL_BYTES} bytes no total",
 	"A document is created by uploading its file": "Um documento é criado ao enviar o arquivo dele",
 	"An uploaded document cannot be edited; upload a new file instead": "Um documento enviado não pode ser editado; envie um novo arquivo",

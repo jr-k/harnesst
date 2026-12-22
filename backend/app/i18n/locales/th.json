@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} ไม่ใช่ไฟล์ Office ที่ถูกต้อง",
 	"{name} expands beyond the size limit": "{name} มีขนาดเกินขีดจำกัดเมื่อแตกไฟล์",
 	"Password-protected PDFs are not supported": "ไม่รองรับ PDF ที่ป้องกันด้วยรหัสผ่าน",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "ข้อความของไฟล์ที่อัปโหลดในโปรเจกต์มีได้รวมกันไม่เกิน {MAX_PROJECT_DOCUMENT_TEXT_BYTES} ไบต์",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "ไฟล์ที่อัปโหลดในโปรเจกต์มีได้รวมกันไม่เกิน {MAX_PROJECT_ORIGINAL_BYTES} ไบต์",
 	"A document is created by uploading its file": "สร้างเอกสารได้โดยการอัปโหลดไฟล์",
 	"An uploaded document cannot be edited; upload a new file instead": "แก้ไขเอกสารที่อัปโหลดไม่ได้ โปรดอัปโหลดไฟล์ใหม่แทน",

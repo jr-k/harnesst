@@ -24,10 +24,9 @@ from app.exceptions import DomainValidationError
 from app.projects.settings import project_settings
 
 
-MAX_DOCUMENT_BYTES = project_settings.document_max_bytes
+MAX_DOCUMENT_BYTES = project_settings.upload_max_bytes
 # What providers accept for one inline image (Anthropic's limit is the lowest).
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
-MAX_DOCUMENT_TEXT_BYTES = project_settings.document_text_max_bytes
 # An Office file is a zip archive: bound what it expands to before parsing it.
 _MAX_ARCHIVE_ENTRIES = 10_000
 _MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
@@ -148,9 +147,9 @@ def extract(path: str, data: bytes) -> Document:
 
 
 def _bounded(text: str, name: str) -> str:
-    if len(text.encode("utf-8")) > MAX_DOCUMENT_TEXT_BYTES:
+    if len(text.encode("utf-8")) > MAX_DOCUMENT_BYTES:
         raise DomainValidationError(
-            f"The text of {name} is over {MAX_DOCUMENT_TEXT_BYTES:,} bytes; "
+            f"The text of {name} is over {MAX_DOCUMENT_BYTES:,} bytes; "
             "split it into smaller files"
         )
     return text

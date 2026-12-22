@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} मान्य Office फ़ाइल नहीं है",
 	"{name} expands beyond the size limit": "अनज़िप करने पर {name} आकार सीमा से बड़ी हो जाती है",
 	"Password-protected PDFs are not supported": "पासवर्ड से सुरक्षित PDF समर्थित नहीं हैं",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "किसी प्रोजेक्ट में अपलोड की गई फ़ाइलों के टेक्स्ट में कुल मिलाकर अधिकतम {MAX_PROJECT_DOCUMENT_TEXT_BYTES} बाइट हो सकते हैं",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "किसी प्रोजेक्ट में अपलोड की गई फ़ाइलों में कुल मिलाकर अधिकतम {MAX_PROJECT_ORIGINAL_BYTES} बाइट हो सकते हैं",
 	"A document is created by uploading its file": "दस्तावेज़ उसकी फ़ाइल अपलोड करके बनाया जाता है",
 	"An uploaded document cannot be edited; upload a new file instead": "अपलोड किया गया दस्तावेज़ संपादित नहीं किया जा सकता; इसके बजाय नई फ़ाइल अपलोड करें",

@@ -99,9 +99,8 @@ from app.visibility import (
 from app.workspaces.dependencies import get_active_workspace_id
 
 
-MAX_CONTEXT_FILE_BYTES = 100_000
-MAX_PROJECT_CONTEXT_BYTES = 500_000
-MAX_PROJECT_DOCUMENT_TEXT_BYTES = project_settings.documents_text_max_bytes
+MAX_CONTEXT_FILE_BYTES = project_settings.upload_max_bytes
+MAX_PROJECT_CONTEXT_BYTES = project_settings.upload_max_bytes
 MAX_PROJECT_ORIGINAL_BYTES = project_settings.originals_max_bytes
 MAX_PROJECT_CONTEXT_FILES = 100
 MAX_PROJECT_CONTEXT_FOLDERS = 200
@@ -240,9 +239,7 @@ def _context_entry_size(
     media_type: str | None = None,
     page_count: int | None = None,
 ) -> int:
-    """What a file adds to every run: its index line, and its content unless
-    it is a document, whose text has a budget of its own and is only read on
-    demand."""
+    """What a file adds to every run: its index line and its text."""
     absolute_path = f"{PROJECT_CONTEXT_ROOT}/{path}"
     index_line = (
         context_index_line(
@@ -257,7 +254,7 @@ def _context_entry_size(
         + "\n"
     )
     return (
-        (0 if kind == ProjectContextFileKind.document else _context_size(content))
+        _context_size(content)
         + len(absolute_path.encode("utf-8"))
         + len(index_line.encode("utf-8"))
     )
@@ -914,16 +911,6 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
         )
         if kind != ProjectContextFileKind.document:
             return
-        documents_text = _context_size(content) + sum(
-            _context_size(row.content)
-            for row in others
-            if row.kind == ProjectContextFileKind.document
-        )
-        if documents_text > MAX_PROJECT_DOCUMENT_TEXT_BYTES:
-            raise DomainValidationError(
-                f"The text of a project's uploaded files can contain at most "
-                f"{MAX_PROJECT_DOCUMENT_TEXT_BYTES:,} bytes in total"
-            )
         originals = (original_size or 0) + sum(
             row.original_size or 0
             for row in others

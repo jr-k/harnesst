@@ -719,7 +719,6 @@
 	"{name} is not a valid Office file": "{name} không phải là tệp Office hợp lệ",
 	"{name} expands beyond the size limit": "{name} vượt quá giới hạn kích thước khi giải nén",
 	"Password-protected PDFs are not supported": "Không hỗ trợ PDF được bảo vệ bằng mật khẩu",
-	"The text of a project's uploaded files can contain at most {MAX_PROJECT_DOCUMENT_TEXT_BYTES} bytes in total": "Văn bản của các tệp tải lên một dự án chỉ có thể chứa tổng cộng tối đa {MAX_PROJECT_DOCUMENT_TEXT_BYTES} byte",
 	"A project's uploaded files can contain at most {MAX_PROJECT_ORIGINAL_BYTES} bytes in total": "Các tệp tải lên một dự án chỉ có thể chứa tổng cộng tối đa {MAX_PROJECT_ORIGINAL_BYTES} byte",
 	"A document is created by uploading its file": "Tài liệu được tạo bằng cách tải tệp của nó lên",
 	"An uploaded document cannot be edited; upload a new file instead": "Không thể chỉnh sửa tài liệu đã tải lên; hãy tải lên một tệp mới",
