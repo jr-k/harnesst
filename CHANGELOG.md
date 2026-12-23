@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.82](https://github.com/jr-k/harnesst/compare/v2026.12.81...v2026.12.82) (2026-12-23)
+
+
+### Bug Fixes
+
+* **tabs:** strike through tabs whose conversation no longer exists ([6f56419](https://github.com/jr-k/harnesst/commit/6f56419a266bf8e62ffd77cdfc8bc66091094c70))
+
 ## [2026.12.81](https://github.com/jr-k/harnesst/compare/v2026.12.80...v2026.12.81) (2026-12-23)
 
 
