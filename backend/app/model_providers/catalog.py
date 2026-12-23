@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Any
@@ -211,6 +211,9 @@ _ANTHROPIC_SERVER_RESULT_TYPES = frozenset(
     }
 )
 _UNDECRYPTABLE_MARKERS = ("Failed to decrypt", "Invalid `encrypted_")
+# Anthropic documents this sentence as the only stable part of the error.
+_THINKING_PREFIX_MARKER = "The block is bound to a different conversation"
+_THINKING_BINDING_BETA = "thinking-binding-controls-2026-08-01"
 _FOREIGN_V1_BLOCK_TYPES = frozenset(
     {"server_tool_call", "server_tool_call_chunk", "server_tool_result", "non_standard"}
 )
@@ -431,6 +434,37 @@ def _drop_encrypted_results(
     return _drop_orphaned_server_blocks(sanitized)
 
 
+def _drop_mismatched_thinking(
+    payload: dict, default_headers: Mapping[str, str] | None
+) -> dict:
+    """Ask Anthropic to ignore the thinking blocks whose prefix has changed.
+
+    `betas` replaces the client's own `anthropic-beta` header, which carries
+    the OAuth opt-in on the subscription path, so its values are repeated.
+    """
+    header = next(
+        (
+            value
+            for name, value in (default_headers or {}).items()
+            if name.lower() == "anthropic-beta"
+        ),
+        "",
+    )
+    betas = [
+        *(beta.strip() for beta in header.split(",") if beta.strip()),
+        *(payload.get("betas") or ()),
+        _THINKING_BINDING_BETA,
+    ]
+    return {
+        **payload,
+        "betas": list(dict.fromkeys(betas)),
+        "thinking": {
+            **payload["thinking"],
+            "block_binding": {"prefix_mismatch_behavior": "drop_block"},
+        },
+    }
+
+
 class ReplaySafeChatAnthropic(ChatAnthropic):
     """Keep replayed server-tool blocks valid for the Messages API.
 
@@ -438,12 +472,19 @@ class ReplaySafeChatAnthropic(ChatAnthropic):
     server-tool blocks orphaned by history trimming, drops server-tool
     blocks produced by another provider, and drops encrypted server-tool
     results the current organization cannot decrypt.
+
+    Recent Claude models also sign each thinking block against the system
+    prompt, tools and messages before it. Those change within a thread (model
+    switch, edited agent, discovered tools), and the API then rejects every
+    later turn unless it is told to drop the outdated blocks.
     """
 
     # Encrypted results Anthropic refused to decrypt; later calls of the
     # same run leave them out instead of failing first.
     _undecryptable_calls: set[str] = PrivateAttr(default_factory=set)
     _undecryptable_citations: set[str] = PrivateAttr(default_factory=set)
+    # Set once a thinking block failed the prefix check, for the same reason.
+    _drop_thinking_mismatch: bool = PrivateAttr(default=False)
 
     def _get_request_payload(
         self,
@@ -486,30 +527,54 @@ class ReplaySafeChatAnthropic(ChatAnthropic):
         return payload
 
     async def _acreate(self, payload: dict) -> Any:
-        try:
-            return await super()._acreate(payload)
-        except anthropic.BadRequestError as error:
-            messages = payload.get("messages")
-            if not any(
-                marker in error.message for marker in _UNDECRYPTABLE_MARKERS
-            ) or not isinstance(messages, list):
-                raise
-            calls, citations = _replayed_encrypted_results(messages)
-            if not calls and not citations:
-                raise
-            logger.warning(
-                "Anthropic could not decrypt %d replayed server tool results; "
-                "retrying without them",
-                len(calls),
-            )
-            self._undecryptable_calls |= calls
-            self._undecryptable_citations |= citations
-            return await super()._acreate(
-                {
+        adaptive = (payload.get("thinking") or {}).get("type") == "adaptive"
+        if self._drop_thinking_mismatch and adaptive:
+            payload = _drop_mismatched_thinking(payload, self.default_headers)
+        # Each repair applies at most once, so this ends after two retries.
+        repaired_thinking = self._drop_thinking_mismatch
+        repaired_results = False
+        while True:
+            try:
+                return await super()._acreate(payload)
+            except anthropic.BadRequestError as error:
+                if (
+                    _THINKING_PREFIX_MARKER in error.message
+                    and adaptive
+                    and not repaired_thinking
+                ):
+                    logger.warning(
+                        "Anthropic rejected replayed thinking, retrying without "
+                        "the outdated blocks: %s",
+                        error.message,
+                    )
+                    repaired_thinking = self._drop_thinking_mismatch = True
+                    payload = _drop_mismatched_thinking(payload, self.default_headers)
+                    continue
+
+                messages = payload.get("messages")
+                if (
+                    repaired_results
+                    or not any(
+                        marker in error.message for marker in _UNDECRYPTABLE_MARKERS
+                    )
+                    or not isinstance(messages, list)
+                ):
+                    raise
+                calls, citations = _replayed_encrypted_results(messages)
+                if not calls and not citations:
+                    raise
+                logger.warning(
+                    "Anthropic could not decrypt %d replayed server tool results; "
+                    "retrying without them",
+                    len(calls),
+                )
+                repaired_results = True
+                self._undecryptable_calls |= calls
+                self._undecryptable_citations |= citations
+                payload = {
                     **payload,
                     "messages": _drop_encrypted_results(messages, calls, citations),
                 }
-            )
 
 
 def _anthropic_request_kwargs(
