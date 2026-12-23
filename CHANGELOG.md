@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.83](https://github.com/jr-k/harnesst/compare/v2026.12.82...v2026.12.83) (2026-12-23)
+
+
+### Bug Fixes
+
+* harden preview and MCP app isolation ([20eb0fe](https://github.com/jr-k/harnesst/commit/20eb0fe4fc35653cc4cd087e5b2ea5aee78358cb))
+
 ## [2026.12.82](https://github.com/jr-k/harnesst/compare/v2026.12.81...v2026.12.82) (2026-12-23)
 
 
