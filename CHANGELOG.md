@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.80](https://github.com/jr-k/harnesst/compare/v2026.12.79...v2026.12.80) (2026-12-23)
+
+
+### Features
+
+* **projects:** multi-line Markdown to-dos with clickable links ([8559fba](https://github.com/jr-k/harnesst/commit/8559fba468a4a64424e0eba3deaf583eba6e45bd))
+
 ## [2026.12.79](https://github.com/jr-k/harnesst/compare/v2026.12.78...v2026.12.79) (2026-12-23)
 
 
