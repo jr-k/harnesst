@@ -16,10 +16,12 @@ from app.threads.models import (
     FIRST_PARTY_SOURCES,
     ThreadDB,
     ThreadReadStateDB,
+    ThreadSearchTextDB,
     ThreadSource,
     ThreadToolMode,
 )
 from app.threads.schemas import AgentThreadSort, ThreadSort
+from app.threads.search_text import escape_like, search_terms
 from app.users.models import UserDB
 
 
@@ -229,20 +231,21 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.created_at >= created_from)
         if created_before is not None:
             stmt = stmt.where(ThreadDB.created_at < created_before)
-        if query and (term := query.strip()):
+        if query and (terms := search_terms(query)):
+            # Every term, in the title, the agent's name or anything said.
+            stmt = stmt.outerjoin(
+                ThreadSearchTextDB, ThreadSearchTextDB.thread_id == ThreadDB.id
+            )
             escape = "\\"
-            escaped_term = (
-                term.replace(escape, escape * 2)
-                .replace("%", f"{escape}%")
-                .replace("_", f"{escape}_")
-            )
-            pattern = f"%{escaped_term}%"
-            stmt = stmt.where(
-                or_(
-                    ThreadDB.first_message_content.ilike(pattern, escape=escape),
-                    AgentDB.name.ilike(pattern, escape=escape),
+            for term in terms:
+                pattern = f"%{escape_like(term, escape)}%"
+                stmt = stmt.where(
+                    or_(
+                        ThreadDB.first_message_content.ilike(pattern, escape=escape),
+                        AgentDB.name.ilike(pattern, escape=escape),
+                        ThreadSearchTextDB.content.like(pattern, escape=escape),
+                    )
                 )
-            )
         stmt = self._scope(stmt)
         result, total = await self.paginate(stmt, page)
         return result.all(), total
@@ -271,6 +274,43 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         )
         if self.workspace_id is not None:
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
+        await self.db.execute(stmt)
+
+    async def list_search_stale(self, limit: int) -> list[ThreadDB]:
+        """Threads whose search text is missing or older than their last
+        response, most recently active first."""
+        stmt = (
+            select(ThreadDB)
+            .outerjoin(ThreadSearchTextDB, ThreadSearchTextDB.thread_id == ThreadDB.id)
+            .where(
+                or_(
+                    ThreadSearchTextDB.response_version.is_(None),
+                    ThreadSearchTextDB.response_version != ThreadDB.response_version,
+                )
+            )
+            .order_by(ThreadDB.updated_at.desc(), ThreadDB.id)
+            .limit(limit)
+        )
+        stmt = self._scope(stmt)
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all())
+
+    async def save_search_text(
+        self, thread_id: str, response_version: int, content: str
+    ) -> None:
+        """Upsert a thread's search text. Raises `IntegrityError` when the
+        thread no longer exists."""
+        stmt = pg_insert(ThreadSearchTextDB).values(
+            thread_id=thread_id, response_version=response_version, content=content
+        )
+        stmt = stmt.on_conflict_do_update(
+            index_elements=[ThreadSearchTextDB.thread_id],
+            set_={
+                "response_version": stmt.excluded.response_version,
+                "content": stmt.excluded.content,
+                "updated_at": func.now(),
+            },
+        )
         await self.db.execute(stmt)
 
     async def increment_response_version(self, thread_id: str) -> None:

@@ -9,6 +9,9 @@ import {
 	Circle,
 	CircleCheck,
 	Filter,
+	FolderInput,
+	FolderOpen,
+	FolderX,
 	Globe2,
 	Layers3,
 	ListChecks,
@@ -17,11 +20,13 @@ import {
 	MessageSquare,
 	MessagesSquare,
 	MoreHorizontal,
+	Pencil,
 	Phone,
 	RotateCcw,
 	Search,
 	Send,
 	Trash2,
+	Undo2,
 	X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -30,9 +35,19 @@ import { toast } from "sonner";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
 import {
+	RenameThreadDialog,
+	type RenameThreadTarget,
+} from "@/components/layout/app-sidebar/rename-thread-dialog";
+import {
 	ThreadBulkMenu,
 	toBulkThread,
 } from "@/components/layout/app-sidebar/thread-bulk-menu";
+import {
+	ThreadPlacementDialog,
+	type ThreadPlacementTarget,
+} from "@/components/layout/app-sidebar/thread-placement-dialog";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { ProjectGlyph } from "@/components/ui/project-glyph";
 import {
 	BulkConfirmDialog,
 	type BulkFailure,
@@ -63,9 +78,11 @@ import { useRowSelection } from "@/hooks/use-row-selection";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getTranslator } from "@/i18n/translator";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
+import type { Project } from "@/types/projects";
 import type { Thread, ThreadSource } from "@/types/threads";
 
 const PAGE_SIZE = 20;
@@ -209,6 +226,51 @@ function sourceOptions(t: FiltersT): SearchSelectOption[] {
 	];
 }
 
+const PROJECT_ANY = "any";
+const PROJECT_NONE = "none";
+
+function projectOptions(t: FiltersT, projects: Project[]): SearchSelectOption[] {
+	return [
+		{
+			value: "",
+			label: t("project.all.label"),
+			description: t("project.all.description"),
+			keywords: t("project.all.keywords"),
+			icon: <Layers3 />,
+		},
+		{
+			value: PROJECT_ANY,
+			label: t("project.any.label"),
+			description: t("project.any.description"),
+			icon: <FolderOpen />,
+		},
+		{
+			value: PROJECT_NONE,
+			label: t("project.none.label"),
+			description: t("project.none.description"),
+			keywords: t("project.none.keywords"),
+			icon: <FolderX />,
+		},
+		...[...projects]
+			.sort((left, right) => left.name.localeCompare(right.name))
+			.map((project) => ({
+				value: project.id,
+				label: project.name,
+				keywords: project.group ?? undefined,
+				icon: <ProjectGlyph project={project} className="size-3.5 text-[13px]" />,
+			})),
+	];
+}
+
+function projectParams(
+	project: string,
+): Pick<threadsApi.ThreadPageParams, "placement" | "projectId"> {
+	if (!project) return { placement: "all" };
+	if (project === PROJECT_ANY) return { placement: "assigned" };
+	if (project === PROJECT_NONE) return { placement: "unassigned" };
+	return { projectId: project };
+}
+
 function localDateBoundary(value: string, nextDay = false): string | undefined {
 	if (!value) return undefined;
 	const date = new Date(`${value}T00:00:00`);
@@ -266,6 +328,9 @@ export default function ProfileThreads() {
 		"unarchived",
 	);
 	const [sourceParam, setSourceParam] = useQueryParamState("threadSource");
+	const [projectParam, setProjectParam] = useQueryParamState("threadProject");
+	const projects = useProjectsStore((state) => state.projects);
+	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 	const [createdFrom, setCreatedFrom] = useQueryParamState("threadFrom");
 	const [createdTo, setCreatedTo] = useQueryParamState("threadTo");
 	const [offsetParam, setOffsetParam] = useQueryParamState("threadOffset");
@@ -304,6 +369,7 @@ export default function ProfileThreads() {
 		completion,
 		archived,
 		source ?? "",
+		projectParam,
 		createdFrom,
 		createdTo,
 		threadsVersion,
@@ -314,7 +380,11 @@ export default function ProfileThreads() {
 	);
 	const isLoading = settledRequestKey !== requestKey;
 	const [loadError, setLoadError] = useState<string | null>(null);
-	const [bulkOpen, setBulkOpen] = useState(false);
+	const [deleteTargets, setDeleteTargets] = useState<Thread[] | null>(null);
+	const [renamingThread, setRenamingThread] =
+		useState<RenameThreadTarget | null>(null);
+	const [movingThread, setMovingThread] =
+		useState<ThreadPlacementTarget | null>(null);
 	const [completionSavingIds, setCompletionSavingIds] = useState<Set<string>>(
 		new Set(),
 	);
@@ -325,9 +395,17 @@ export default function ProfileThreads() {
 		completion !== "all" ? completion : "",
 		archived !== "unarchived" ? archived : "",
 		source ?? "",
+		projectParam,
 		createdFrom,
 		createdTo,
 	].filter(Boolean).length;
+	const projectNames = new Map(
+		projects.map((project) => [project.id, project.name]),
+	);
+
+	useEffect(() => {
+		void fetchProjects();
+	}, [fetchProjects]);
 
 	const resetOffset = () => {
 		setOffsetParam("");
@@ -349,6 +427,7 @@ export default function ProfileThreads() {
 				completion,
 				archived,
 				source,
+				...projectParams(projectParam),
 				createdFrom: localDateBoundary(createdFrom),
 				createdBefore: localDateBoundary(createdTo, true),
 				includeApi: true,
@@ -379,6 +458,7 @@ export default function ProfileThreads() {
 		createdTo,
 		deferredSearch,
 		offset,
+		projectParam,
 		readStatus,
 		requestKey,
 		sortDirection,
@@ -525,6 +605,9 @@ export default function ProfileThreads() {
 							{thread.agentArchived
 								? t("archivedAgent")
 								: thread.agentName || t("unknownAgent")}
+							{thread.projectId && projectNames.has(thread.projectId) && (
+								<> / {projectNames.get(thread.projectId)}</>
+							)}
 						</p>
 					</div>
 				</div>
@@ -607,12 +690,12 @@ export default function ProfileThreads() {
 		{
 			key: "open",
 			header: "",
-			width: "72px",
+			width: "104px",
 			mobileWidth: "auto",
 			align: "right",
 			cell: (thread) => (
 				<div
-					className="flex justify-end"
+					className="flex items-center justify-end gap-1"
 					// The row itself is clickable — keep action clicks off it.
 					onClick={(event) => {
 						event.stopPropagation();
@@ -621,6 +704,90 @@ export default function ProfileThreads() {
 					<RowActionLink href={`/agents/${thread.agentId}/chat/${thread.id}`}>
 						{tc("open")}
 					</RowActionLink>
+					<DropdownMenu
+						align="end"
+						trigger={
+							<button
+								type="button"
+								title={t("rowActions")}
+								aria-label={t("rowActionsLabel", {
+									name: threadTitle(thread, untitled),
+								})}
+								className="flex size-7 cursor-pointer items-center justify-center rounded-[7px] text-meta transition-colors hover:bg-hover hover:text-foreground data-[state=open]:bg-hover data-[state=open]:text-foreground"
+							>
+								<MoreHorizontal className="size-4" />
+							</button>
+						}
+						items={[
+							...(thread.completedAt === null
+								? [
+										{
+											label: thread.isUnread
+												? tThread("markRead")
+												: tThread("markUnread"),
+											icon: thread.isUnread ? <MailOpen /> : <Mail />,
+											onClick: () => {
+												void toggleReadState(thread);
+											},
+										},
+									]
+								: []),
+							{
+								label:
+									thread.completedAt === null
+										? tThread("markComplete")
+										: tThread("reopen"),
+								icon:
+									thread.completedAt === null ? <CircleCheck /> : <Undo2 />,
+								onClick: () => {
+									void toggleCompletion(thread);
+								},
+							},
+							{
+								label: tThread("move"),
+								icon: <FolderInput />,
+								onClick: () => {
+									setMovingThread({
+										id: thread.id,
+										title: threadTitle(thread, untitled),
+										projectId: thread.projectId ?? null,
+										folderId: thread.folderId ?? null,
+									});
+								},
+							},
+							{
+								label: tc("rename"),
+								icon: <Pencil />,
+								onClick: () => {
+									setRenamingThread({
+										id: thread.id,
+										title: thread.firstMessageContent,
+									});
+								},
+							},
+							{
+								label: thread.archivedAt
+									? tThread("unarchive")
+									: tThread("archive"),
+								icon: thread.archivedAt ? <ArchiveRestore /> : <Archive />,
+								onClick: () => {
+									archiveSelected([thread], !thread.archivedAt);
+								},
+							},
+							...(canDeleteThreads
+								? [
+										{
+											label: tc("delete"),
+											icon: <Trash2 />,
+											destructive: true,
+											onClick: () => {
+												setDeleteTargets([thread]);
+											},
+										},
+									]
+								: []),
+						]}
+					/>
 				</div>
 			),
 		},
@@ -734,6 +901,17 @@ export default function ProfileThreads() {
 							resetOffset();
 						}}
 					/>
+					<SearchSelect
+						value={projectParam}
+						options={projectOptions(tFilters, projects)}
+						ariaLabel={tFilters("project.ariaLabel")}
+						searchPlaceholder={tFilters("project.search")}
+						active={projectParam !== ""}
+						onChange={(value) => {
+							setProjectParam(value);
+							resetOffset();
+						}}
+					/>
 					{activeFilterCount > 0 && (
 						<button
 							type="button"
@@ -743,6 +921,7 @@ export default function ProfileThreads() {
 								setCompletionParam("all");
 								setArchiveParam("unarchived");
 								setSourceParam("");
+								setProjectParam("");
 								setCreatedFrom("");
 								setCreatedTo("");
 								resetOffset();
@@ -819,7 +998,7 @@ export default function ProfileThreads() {
 									icon: <Trash2 className="size-3.5" />,
 									destructive: true,
 									onClick: () => {
-										setBulkOpen(true);
+										setDeleteTargets(selectedThreads);
 									},
 								},
 							]
@@ -859,12 +1038,37 @@ export default function ProfileThreads() {
 				}}
 			/>
 
+			<RenameThreadDialog
+				thread={renamingThread}
+				onOpenChange={(open) => {
+					if (!open) setRenamingThread(null);
+				}}
+				onRenamed={() => {
+					setReloadVersion((current) => current + 1);
+				}}
+			/>
+			<ThreadPlacementDialog
+				open={movingThread !== null}
+				onOpenChange={(open) => {
+					if (!open) setMovingThread(null);
+				}}
+				thread={movingThread}
+				onMoved={() => {
+					setReloadVersion((current) => current + 1);
+				}}
+			/>
 			<BulkConfirmDialog
-				open={bulkOpen}
-				onOpenChange={setBulkOpen}
-				title={t("bulk.deleteTitle")}
+				open={deleteTargets !== null}
+				onOpenChange={(open) => {
+					if (!open) setDeleteTargets(null);
+				}}
+				title={
+					deleteTargets?.length === 1
+						? t("deleteOneTitle")
+						: t("bulk.deleteTitle")
+				}
 				description={t("bulk.deleteDescription")}
-				items={selectedThreads.map((thread) => ({
+				items={(deleteTargets ?? []).map((thread) => ({
 					id: thread.id,
 					name: threadTitle(thread, untitled),
 					note: thread.agentName

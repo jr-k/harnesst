@@ -672,8 +672,11 @@
 		"markUnreadLabel": "Mark conversation as unread",
 		"filtersTitle": "Filters",
 		"filtersCount": "Filters ({count})",
-		"searchPlaceholder": "Search conversations or agents…",
+		"searchPlaceholder": "Search titles, messages or agents…",
 		"clearSearch": "Clear search",
+		"rowActions": "Options",
+		"rowActionsLabel": "Options for {name}",
+		"deleteOneTitle": "Delete this conversation?",
 		"from": "From",
 		"to": "To",
 		"filters": {
@@ -753,6 +756,24 @@
 				"trigger": {
 					"label": "Trigger",
 					"description": "Scheduled conversations"
+				}
+			},
+			"project": {
+				"ariaLabel": "Project",
+				"search": "Search projects…",
+				"all": {
+					"label": "All projects",
+					"description": "In a project or not",
+					"keywords": "any mixed"
+				},
+				"any": {
+					"label": "In a project",
+					"description": "Conversations in any project"
+				},
+				"none": {
+					"label": "No project",
+					"description": "Conversations outside every project",
+					"keywords": "unassigned loose"
 				}
 			}
 		},

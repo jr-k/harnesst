@@ -672,8 +672,11 @@
 		"markUnreadLabel": "Marquer la conversation comme non lue",
 		"filtersTitle": "Filtres",
 		"filtersCount": "Filtres ({count})",
-		"searchPlaceholder": "Rechercher des conversations ou des agents…",
+		"searchPlaceholder": "Rechercher dans les titres, les messages ou les agents…",
 		"clearSearch": "Effacer la recherche",
+		"rowActions": "Options",
+		"rowActionsLabel": "Options de {name}",
+		"deleteOneTitle": "Supprimer cette conversation ?",
 		"from": "Du",
 		"to": "Au",
 		"filters": {
@@ -753,6 +756,24 @@
 				"trigger": {
 					"label": "Déclencheur",
 					"description": "Conversations planifiées"
+				}
+			},
+			"project": {
+				"ariaLabel": "Projet",
+				"search": "Rechercher un projet…",
+				"all": {
+					"label": "Tous les projets",
+					"description": "Dans un projet ou non",
+					"keywords": "tous mixte"
+				},
+				"any": {
+					"label": "Dans un projet",
+					"description": "Conversations rattachées à un projet"
+				},
+				"none": {
+					"label": "Sans projet",
+					"description": "Conversations hors de tout projet",
+					"keywords": "aucun non classé"
 				}
 			}
 		},

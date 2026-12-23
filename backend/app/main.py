@@ -85,6 +85,7 @@ from app.skills.router import router as skills_router
 from app.skills.sources.router import router as skill_sources_router
 from app.teams.router import router as teams_router
 from app.threads.router import router as threads_router
+from app.threads.search_index import ThreadSearchIndexer
 from app.threads.shares.router import (
     public_router as public_conversation_shares_router,
     router as conversation_shares_router,
@@ -133,6 +134,7 @@ async def lifespan(app: FastAPI):
     background: list[asyncio.Task] = []
     dispatcher: RunDispatcher | None = None
     reaper: RunReaper | None = None
+    search_indexer: ThreadSearchIndexer | None = None
     scanner: TriggerScanner | None = None
     event_relay: WorkspaceEventRelay | None = None
     dbhub_reconciler: DBHubReconciler | None = None
@@ -167,11 +169,13 @@ async def lifespan(app: FastAPI):
             ),
         )
         reaper = RunReaper()
+        search_indexer = ThreadSearchIndexer()
         event_relay = WorkspaceEventRelay()
         background.extend(
             [
                 asyncio.create_task(dispatcher.run(), name="run-dispatcher"),
                 asyncio.create_task(reaper.run(), name="run-reaper"),
+                asyncio.create_task(search_indexer.run(), name="thread-search-indexer"),
                 asyncio.create_task(event_relay.run(), name="workspace-event-relay"),
                 asyncio.create_task(
                     telegram_processor.run(), name="telegram-update-processor"
@@ -212,6 +216,8 @@ async def lifespan(app: FastAPI):
                 await dispatcher.stop()
             if reaper is not None:
                 reaper.stop()
+            if search_indexer is not None:
+                search_indexer.stop()
             if scanner is not None:
                 scanner.stop()
             if event_relay is not None:

@@ -279,6 +279,24 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
     )
 
 
+class ThreadSearchTextDB(TimestampMixin, SQLModel, table=True):
+    """What a conversation says, for full-text search of the thread lists: the
+    transcript a reader sees, folded (lower case, no accents). Kept apart from
+    `threads` so list queries never load it. Written by the search indexer."""
+
+    __tablename__ = "thread_search_texts"
+
+    thread_id: str = Field(
+        foreign_key="threads.id",
+        ondelete="CASCADE",
+        primary_key=True,
+    )
+    # The thread's `response_version` when the text was read: a thread whose
+    # version moved on is indexed again.
+    response_version: int = Field(sa_column=Column(BigInteger, nullable=False))
+    content: str = Field(sa_column=Column(Text, nullable=False))
+
+
 class ThreadReadStateDB(TimestampMixin, SQLModel, table=True):
     __tablename__ = "thread_read_states"
 
