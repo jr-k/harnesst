@@ -2509,6 +2509,7 @@ export function ContextPanel({
 											onMove={moveTodo}
 											onEdit={editTodo}
 											onDelete={deleteTodo}
+											projectId={detail.id}
 											contextFiles={detail.contextFiles}
 											onOpenFile={(fileId) => {
 												setPeek({ fileId, reference: null });

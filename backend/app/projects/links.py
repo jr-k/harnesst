@@ -67,7 +67,7 @@ def build_catalog(
                 catalog[ref] = ProjectContextLink(
                     ref=ref,
                     kind=ProjectContextLinkKind.todo_item,
-                    label=item.text[:200],
+                    label=todos.single_line(item.text)[:200],
                     detail=row.path,
                     file=row.id,
                 )

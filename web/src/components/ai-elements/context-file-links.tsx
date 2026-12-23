@@ -29,7 +29,7 @@ export type ContextFileRef = {
 };
 
 /** A mention of a context file, as it should read (no sandbox prefix). */
-export type ContextFileMention = { file: ContextFileRef; label: string };
+type ContextFileMention = { file: ContextFileRef; label: string };
 
 type ContextFileLinks = {
 	projectId: string;
@@ -37,6 +37,8 @@ type ContextFileLinks = {
 	/** Changes with the linkable files. */
 	filesKey: string;
 	remarkPlugins: ComponentProps<typeof Streamdown>["remarkPlugins"];
+	/** Opens a linked file in place of the conversation's artifact panel. */
+	open?: (fileId: string) => void;
 };
 
 type MdNode = {
@@ -60,7 +62,7 @@ const withoutSandboxRoot = (mention: string) =>
 
 /** Finds mentions of context files in plain text: a full path, a sandbox
  *  path, or a file name no other file shares. */
-export function contextFileMatcher(files: ContextFileRef[]) {
+function contextFileMatcher(files: ContextFileRef[]) {
 	const byName = new Map<string, ContextFileRef | null>();
 	for (const file of files) {
 		const name = file.path.split("/").at(-1) ?? file.path;
@@ -194,7 +196,43 @@ export function ContextFileLinksProvider({
 		};
 	}, [mountProjectDetail, projectId, refreshProjectDetail, unmountProjectDetail]);
 
-	const value = useMemo<ContextFileLinks | null>(() => {
+	const value = useContextFileLinks(projectId, filesKey);
+
+	return (
+		<ContextFileLinksContext.Provider value={value}>
+			{children}
+		</ContextFileLinksContext.Provider>
+	);
+}
+
+/** Links mentions of the given files in the Markdown below it, opening them
+ *  with `onOpenFile`. For a page that already holds the project's files. */
+export function ContextFileLinksScope({
+	projectId,
+	files,
+	onOpenFile,
+	children,
+}: {
+	projectId: string;
+	files: ContextFileRef[];
+	onOpenFile?: (fileId: string) => void;
+	children: ReactNode;
+}) {
+	const filesKey = JSON.stringify(files.map(({ id, path, kind }) => [id, path, kind]));
+	const value = useContextFileLinks(projectId, filesKey, onOpenFile);
+	return (
+		<ContextFileLinksContext.Provider value={value}>
+			{children}
+		</ContextFileLinksContext.Provider>
+	);
+}
+
+function useContextFileLinks(
+	projectId: string | null,
+	filesKey: string | null,
+	open?: (fileId: string) => void,
+) {
+	return useMemo<ContextFileLinks | null>(() => {
 		if (!projectId || !filesKey) return null;
 		const files = (
 			JSON.parse(filesKey) as [string, string, ProjectContextFileKind][]
@@ -209,14 +247,9 @@ export function ContextFileLinksProvider({
 						[remarkContextFileLinks, { projectId, files }],
 					]
 				: undefined,
+			open,
 		};
-	}, [filesKey, projectId]);
-
-	return (
-		<ContextFileLinksContext.Provider value={value}>
-			{children}
-		</ContextFileLinksContext.Provider>
-	);
+	}, [filesKey, open, projectId]);
 }
 
 /** The plugins, and a key that changes with them: Streamdown's memo ignores
@@ -237,7 +270,7 @@ function linkedFile(href: string, links: ContextFileLinks | null) {
 	return links.files.find((file) => file.id === id);
 }
 
-export function ContextFileIcon({
+function ContextFileIcon({
 	kind,
 	className,
 }: {
@@ -278,6 +311,13 @@ export function InternalMessageLink({
 	const links = useContext(ContextFileLinksContext);
 	const openContextFile = useContextFilePanel();
 	const file = linkedFile(href, links);
+	const open =
+		links?.open ??
+		(links && openContextFile
+			? (fileId: string) => {
+					openContextFile(links.projectId, fileId);
+				}
+			: undefined);
 	if (!file)
 		return (
 			<Link
@@ -297,8 +337,7 @@ export function InternalMessageLink({
 			onClick={(event) => {
 				// Cmd, Ctrl, Shift or a middle click still open the project.
 				if (
-					!openContextFile ||
-					!links ||
+					!open ||
 					event.button !== 0 ||
 					event.metaKey ||
 					event.ctrlKey ||
@@ -307,7 +346,7 @@ export function InternalMessageLink({
 				)
 					return;
 				event.preventDefault();
-				openContextFile(links.projectId, file.id);
+				open(file.id);
 			}}
 			aria-label={label ?? undefined}
 			data-streamdown="link"

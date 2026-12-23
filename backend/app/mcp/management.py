@@ -691,7 +691,9 @@ def register_management_tools(mcp: MCPServer) -> None:
     async def add_project_todo_item(
         file_id: UUID, data: ProjectTodoItemCreate, ctx: Context
     ) -> dict[str, Any]:
-        """Append one item to a project todo list. Returns the updated list."""
+        """Append one item to a project todo list. Its `text` is Markdown and
+        may span several lines: keep the first line a short title. Returns the
+        updated list."""
         async with tool_session(ctx) as (db, user, workspace_id):
             return to_json(
                 await ProjectService(db, workspace_id).add_todo_item(

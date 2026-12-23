@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export type ViewMode = "preview" | "edit";
 
-function OmittedImage() {
+export function OmittedImage() {
 	const t = useTranslations("projects.markdown");
 	return <span className="text-meta">{t("imageOmitted")}</span>;
 }

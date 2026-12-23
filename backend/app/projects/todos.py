@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from pathlib import PurePosixPath
 from typing import Any
@@ -23,10 +24,17 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+def _clean_lines(text: str) -> str:
+    """Markdown over several lines: trailing spaces dropped, at most one blank
+    line in a row, none at either end."""
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").split("\n")]
+    cleaned = "\n".join(lines).strip("\n")
+    return re.sub(r"\n{3,}", "\n\n", cleaned)
+
+
 def _clean_text(text: str) -> str:
-    # One item is one Markdown list line.
-    cleaned = " ".join(text.split())
-    if not cleaned:
+    cleaned = _clean_lines(text)
+    if not cleaned.strip():
         raise DomainValidationError("A todo item needs some text")
     return cleaned
 
@@ -34,7 +42,13 @@ def _clean_text(text: str) -> str:
 def _clean_comment(comment: str | None) -> str | None:
     if comment is None:
         return None
-    return " ".join(comment.split()) or None
+    cleaned = _clean_lines(comment)
+    return cleaned if cleaned.strip() else None
+
+
+def single_line(text: str) -> str:
+    """An item's text folded onto one line, for a label."""
+    return " ".join(text.split())
 
 
 def _new_id(taken: set[str]) -> str:
@@ -180,23 +194,31 @@ def _checked(item: ProjectTodoItem) -> ProjectTodoItem:
     return item
 
 
+def _indented(text: str, prefix: str) -> list[str]:
+    return [f"{prefix}{line}".rstrip() for line in text.split("\n")]
+
+
 def _render_item(item: ProjectTodoItem) -> str:
+    first, *rest = item.text.split("\n")
     if item.status == ProjectTodoStatus.abandoned:
-        line = f"- [-] ~~{item.text}~~ (abandoned)"
+        line = f"- [-] ~~{first}~~ (abandoned)"
     else:
         mark = "x" if item.status == ProjectTodoStatus.done else " "
-        line = f"- [{mark}] {item.text}"
-    line = f"{line} <!-- id:{item.id} -->"
+        line = f"- [{mark}] {first}"
+    lines = [f"{line} <!-- id:{item.id} -->"]
+    # Further lines stay inside the list item.
+    if rest:
+        lines.extend(_indented("\n".join(rest), "  "))
     if item.comment:
-        line += f"\n  > {item.comment}"
-    return line
+        lines.extend(_indented(item.comment, "  > "))
+    return "\n".join(lines)
 
 
 def render_markdown(path: str, items: list[ProjectTodoItem]) -> str:
     """The todo list as the Markdown task list the agent reads: open items in
-    their order, then done and abandoned ones under their own heading. Each
-    item ends with its id in an HTML comment, for the item tools of the MCP
-    server."""
+    their order, then done and abandoned ones under their own heading. The
+    first line of each item ends with its id in an HTML comment, for the item
+    tools of the MCP server."""
     title = PurePosixPath(path).stem
     done = sum(item.status == ProjectTodoStatus.done for item in items)
     abandoned = sum(item.status == ProjectTodoStatus.abandoned for item in items)

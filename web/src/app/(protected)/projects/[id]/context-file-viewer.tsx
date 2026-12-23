@@ -229,6 +229,7 @@ export function ContextFileViewer({
 							onMove={noop}
 							onEdit={noop}
 							onDelete={noop}
+							projectId={projectId}
 							contextFiles={contextFiles}
 							onOpenFile={(id) => {
 								open(id, null);

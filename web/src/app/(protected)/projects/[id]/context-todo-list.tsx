@@ -5,9 +5,9 @@ import {
 	type DragEvent,
 	type KeyboardEvent,
 	type ReactNode,
+	type RefObject,
 	useEffect,
 	useLayoutEffect,
-	useMemo,
 	useRef,
 	useState,
 } from "react";
@@ -27,14 +27,14 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 
 import {
-	ContextFileIcon,
-	type ContextFileMention,
+	ContextFileLinksScope,
 	type ContextFileRef,
-	contextFileMatcher,
 } from "@/components/ai-elements/context-file-links";
+import { MessageResponse } from "@/components/ai-elements/message";
 import { setGroupsExpanded, useGroupExpanded } from "@/lib/group-expansion";
 import { cn } from "@/lib/utils";
 import type { ProjectTodoStatus } from "@/types/projects";
+import { OmittedImage } from "./markdown-view";
 
 export interface TodoListItem {
 	id: string;
@@ -79,19 +79,27 @@ interface RowReorder {
 	onMoveKey: (direction: -1 | 1) => void;
 }
 
-/** A one-line field that wraps and grows with its text instead of scrolling
- * sideways. Focuses with the caret at the end when it mounts. Line breaks
- * become spaces: the server keeps todo text on one Markdown line. */
+/** Enter submits a todo field; Shift+Enter starts a new line. */
+const isSubmitKey = (event: KeyboardEvent<Element>) =>
+	event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing;
+
+/** A field that wraps and grows with its text instead of scrolling sideways.
+ * Unless told otherwise, focuses with the caret at the end when it mounts. */
 function AutosizeTextarea({
 	value,
 	onValueChange,
+	focusOnMount = true,
+	ref: outerRef,
 	className,
 	...props
-}: Omit<ComponentProps<"textarea">, "value" | "onChange" | "rows"> & {
+}: Omit<ComponentProps<"textarea">, "value" | "onChange" | "rows" | "ref"> & {
 	value: string;
 	onValueChange: (value: string) => void;
+	focusOnMount?: boolean;
+	ref?: RefObject<HTMLTextAreaElement | null>;
 }) {
-	const ref = useRef<HTMLTextAreaElement>(null);
+	const innerRef = useRef<HTMLTextAreaElement>(null);
+	const ref = outerRef ?? innerRef;
 
 	useLayoutEffect(() => {
 		const textarea = ref.current;
@@ -106,13 +114,15 @@ function AutosizeTextarea({
 		return () => {
 			observer.disconnect();
 		};
-	}, [value]);
+	}, [ref, value]);
 
 	useLayoutEffect(() => {
 		const textarea = ref.current;
-		if (!textarea) return;
+		if (!focusOnMount || !textarea) return;
 		textarea.focus();
 		textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+		// Mount only: later renders must not steal the focus back.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return (
@@ -121,7 +131,7 @@ function AutosizeTextarea({
 			rows={1}
 			value={value}
 			onChange={(event) => {
-				onValueChange(event.target.value.replace(/\s*\n\s*/g, " "));
+				onValueChange(event.target.value);
 			}}
 			className={cn("block resize-none overflow-hidden", className)}
 			{...props}
@@ -129,52 +139,31 @@ function AutosizeTextarea({
 	);
 }
 
-interface FileMentions {
-	split: (text: string) => (string | ContextFileMention)[];
-	open: (fileId: string) => void;
+/** Chat Markdown at the size of a todo row: headings, lists and blocks
+ * tightened, and single line breaks kept. */
+const TODO_MARKDOWN_CLASS = cn(
+	"min-w-0 space-y-1.5",
+	"[&_p]:whitespace-pre-line [&_li]:whitespace-pre-line [&_li]:py-0",
+	"[&_ul]:my-0 [&_ol]:my-0 [&_ul]:list-outside [&_ol]:list-outside [&_ul]:ps-4 [&_ol]:ps-4 [&_li]:ps-0",
+	"[&_h1]:my-0 [&_h1]:text-[14px] [&_h2]:my-0 [&_h2]:text-[13.5px] [&_h3]:my-0 [&_h3]:text-[13px] [&_h4]:my-0 [&_h4]:text-[12.5px] [&_h5]:my-0 [&_h5]:text-[12.5px] [&_h6]:my-0 [&_h6]:text-[12.5px]",
+	"[&_blockquote]:my-0 [&_pre]:my-0 [&_hr]:my-2",
+);
+
+function TodoMarkdown({ text }: { text: string }) {
+	return (
+		<MessageResponse
+			mode="static"
+			className={TODO_MARKDOWN_CLASS}
+			components={{ img: OmittedImage }}
+		>
+			{text}
+		</MessageResponse>
+	);
 }
 
-/** Text with its context file mentions as chips that open the file. */
-function MentionText({
-	text,
-	mentions,
-}: {
-	text: string;
-	mentions: FileMentions | null;
-}) {
-	const tl = useTranslations("aiElements.contextFileLinks");
-	if (!mentions) return text;
-	return mentions.split(text).map((part, index) => {
-		if (typeof part === "string") return part;
-		const folderEnd = part.label.lastIndexOf("/") + 1;
-		return (
-			<button
-				key={index}
-				type="button"
-				title={tl("open", { path: part.file.path })}
-				onClick={(event) => {
-					event.stopPropagation();
-					mentions.open(part.file.id);
-				}}
-				className="inline-block max-w-full cursor-pointer truncate rounded-[5px] border border-brand/25 bg-brand-tint px-1 align-top font-medium leading-[calc(1lh-2px)] whitespace-nowrap transition-colors hover:border-brand/50 hover:bg-brand-chip"
-			>
-				<ContextFileIcon
-					kind={part.file.kind}
-					className="mr-1 inline size-3 -translate-y-px align-middle"
-				/>
-				{folderEnd > 0 && (
-					<span className="font-normal text-label">
-						{part.label.slice(0, folderEnd)}
-					</span>
-				)}
-				{part.label.slice(folderEnd)}
-			</button>
-		);
-	});
-}
-
-/** Click or Enter starts editing. A div rather than a button: the text it
- * holds may carry file chips, which are buttons of their own. */
+/** Click or Enter starts editing. A div rather than a button: the Markdown it
+ * holds may carry links and file chips, interactive of their own, and a click
+ * on those, or one that ends a text selection, does not edit. */
 function EditTrigger({
 	editable,
 	title,
@@ -193,7 +182,15 @@ function EditTrigger({
 			role={editable ? "button" : undefined}
 			tabIndex={editable ? 0 : undefined}
 			title={editable ? title : undefined}
-			onClick={editable ? onEdit : undefined}
+			onClick={(event) => {
+				if (!editable) return;
+				const target = event.target as Element;
+				// A link's confirmation dialog is portaled: its clicks bubble here.
+				if (!event.currentTarget.contains(target)) return;
+				if (target.closest("a, button, input, summary")) return;
+				if (window.getSelection()?.toString()) return;
+				onEdit();
+			}}
 			onKeyDown={(event) => {
 				if (!editable || event.target !== event.currentTarget) return;
 				if (event.key === "Enter" || event.key === " ") {
@@ -242,7 +239,7 @@ function CommentComposer({
 					settle(true);
 				}}
 				onKeyDown={(event) => {
-					if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+					if (isSubmitKey(event)) {
 						event.preventDefault();
 						settle(true);
 					}
@@ -263,7 +260,6 @@ function TodoRow({
 	highlighted,
 	reorder,
 	composing,
-	mentions,
 	onStatusChange,
 	onComposeStart,
 	onComposeEnd,
@@ -276,7 +272,6 @@ function TodoRow({
 	highlighted: boolean;
 	reorder: RowReorder | null;
 	composing: boolean;
-	mentions: FileMentions | null;
 	onStatusChange: (status: ProjectTodoStatus) => void;
 	onComposeStart: () => void;
 	onComposeEnd: () => void;
@@ -381,7 +376,7 @@ function TodoRow({
 						onValueChange={setDraft}
 						onBlur={commit}
 						onKeyDown={(event) => {
-							if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+							if (isSubmitKey(event)) {
 								event.preventDefault();
 								commit();
 							}
@@ -400,14 +395,16 @@ function TodoRow({
 							setDraft(item.text);
 						}}
 						className={cn(
-							"block w-full whitespace-pre-wrap break-words text-left text-[12.5px] leading-5",
+							"flex w-full items-start gap-1.5 break-words text-left text-[12.5px] leading-5",
 							item.status === "open" ? "text-foreground" : "text-meta line-through",
 							abandoned && "decoration-meta/60",
 						)}
 					>
-						<MentionText text={item.text} mentions={mentions} />
+						<div className="min-w-0 flex-1">
+							<TodoMarkdown text={item.text} />
+						</div>
 						{abandoned && (
-							<span className="ml-1.5 inline-flex rounded-[4px] bg-hover px-1 align-[1px] text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
+							<span className="mt-0.5 inline-flex shrink-0 rounded-[4px] bg-hover px-1 text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
 								{t("abandoned")}
 							</span>
 						)}
@@ -434,9 +431,9 @@ function TodoRow({
 							)}
 						>
 							<CornerDownRight className="mt-0.5 size-3 shrink-0 text-faint" />
-							<span className="min-w-0 whitespace-pre-wrap break-words">
-								<MentionText text={item.comment} mentions={mentions} />
-							</span>
+							<div className="min-w-0 flex-1 break-words">
+								<TodoMarkdown text={item.comment} />
+							</div>
 						</EditTrigger>
 					)
 				)}
@@ -515,6 +512,7 @@ export function TodoList({
 	onMove,
 	onEdit,
 	onDelete,
+	projectId,
 	contextFiles,
 	onOpenFile,
 }: {
@@ -522,6 +520,7 @@ export function TodoList({
 	canManage: boolean;
 	/** The item a reference points to, scrolled to and marked. */
 	highlightedId?: string | null;
+	projectId?: string;
 	/** The project's files: mentions of them in items and comments open them. */
 	contextFiles?: ContextFileRef[];
 	onOpenFile?: (fileId: string) => void;
@@ -536,7 +535,7 @@ export function TodoList({
 }) {
 	const t = useTranslations("projects.todos");
 	const [newText, setNewText] = useState("");
-	const newInputRef = useRef<HTMLInputElement>(null);
+	const newInputRef = useRef<HTMLTextAreaElement>(null);
 	const [savedClosedOpen] = useGroupExpanded(CLOSED_SECTION_STORAGE_KEY);
 	// Shown for this visit only: a referenced item, or one just closed that
 	// takes a comment, opens the section without changing the saved choice.
@@ -545,13 +544,6 @@ export function TodoList({
 	const [draggedId, setDraggedId] = useState<string | null>(null);
 	const [overId, setOverId] = useState<string | null>(null);
 	const [commentingId, setCommentingId] = useState<string | null>(null);
-	const mentions = useMemo<FileMentions | null>(
-		() =>
-			contextFiles?.length && onOpenFile
-				? { split: contextFileMatcher(contextFiles).split, open: onOpenFile }
-				: null,
-		[contextFiles, onOpenFile],
-	);
 	const openItems = items.filter((item) => item.status === "open");
 	const closedItems = items
 		.filter((item) => item.status !== "open")
@@ -648,7 +640,6 @@ export function TodoList({
 						: null
 				}
 				composing={commentingId === item.id}
-				mentions={mentions}
 				onStatusChange={(status) => {
 					changeStatus(item, status);
 				}}
@@ -678,7 +669,7 @@ export function TodoList({
 		newInputRef.current?.focus();
 	};
 
-	return (
+	const list = (
 		<div className="flex min-h-0 flex-1 flex-col">
 			<div className="flex items-center gap-3">
 				<div className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-hover dark:bg-white/10">
@@ -698,23 +689,22 @@ export function TodoList({
 				</span>
 			</div>
 			{canManage && (
-				<div className="mt-3 flex items-center gap-2">
-					<input
+				<div className="mt-3 flex items-start gap-2">
+					<AutosizeTextarea
 						ref={newInputRef}
 						value={newText}
+						focusOnMount={false}
 						maxLength={MAX_TODO_TEXT}
 						aria-label={t("newTodo")}
 						placeholder={t("newTodoPlaceholder")}
-						onChange={(event) => {
-							setNewText(event.target.value);
-						}}
+						onValueChange={setNewText}
 						onKeyDown={(event) => {
-							if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+							if (isSubmitKey(event)) {
 								event.preventDefault();
 								add();
 							}
 						}}
-						className="h-9 min-w-0 flex-1 rounded-[9px] border border-input bg-card px-3 text-[12.5px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
+						className="min-w-0 flex-1 rounded-[9px] border border-input bg-card px-3 py-2 text-[12.5px] leading-[18px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-meta focus:border-brand focus:shadow-[0_0_0_3px_rgba(227,143,87,0.10)]"
 					/>
 					<button
 						type="button"
@@ -776,5 +766,17 @@ export function TodoList({
 				</div>
 			)}
 		</div>
+	);
+
+	return projectId && contextFiles ? (
+		<ContextFileLinksScope
+			projectId={projectId}
+			files={contextFiles}
+			onOpenFile={onOpenFile}
+		>
+			{list}
+		</ContextFileLinksScope>
+	) : (
+		list
 	);
 }
