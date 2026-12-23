@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.78](https://github.com/jr-k/harnesst/compare/v2026.12.77...v2026.12.78) (2026-12-23)
+
+
+### Bug Fixes
+
+* **triggers:** editor crash when the trigger's model is no longer available ([3ec6e54](https://github.com/jr-k/harnesst/commit/3ec6e54901d91c206d051ab5d8588683bd3f06cd))
+
 ## [2026.12.77](https://github.com/jr-k/harnesst/compare/v2026.12.76...v2026.12.77) (2026-12-23)
 
 
