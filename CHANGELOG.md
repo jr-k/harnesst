@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.81](https://github.com/jr-k/harnesst/compare/v2026.12.80...v2026.12.81) (2026-12-23)
+
+
+### Features
+
+* **threads:** full-text conversation search, project filter and row actions in settings ([b1da8e1](https://github.com/jr-k/harnesst/commit/b1da8e1ede8c5a0bdadf757a692bf2168880fb02))
+
 ## [2026.12.80](https://github.com/jr-k/harnesst/compare/v2026.12.79...v2026.12.80) (2026-12-23)
 
 
