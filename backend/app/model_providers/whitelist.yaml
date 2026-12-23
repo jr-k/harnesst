@@ -395,6 +395,23 @@ models:
     supports_tool_search: true
     reasoning_effort_levels: [low, medium, high, xhigh, max]
     reasoning_effort_default: medium
+  # Sonnet/Opus 5.6: thinking is always on (disabling it is an error).
+  - provider: anthropic
+    model_id: claude-sonnet-5-6
+    context_window: 1000000
+    display_name: Claude Sonnet 5.6
+    prices:
+      input: "2e-6"
+      input_cache_read: "1e-7"
+      output: "1e-5"
+      input_cache_creation: "2.5e-6"
+    chef: Anthropic
+    chef_slug: anthropic
+    multimodal: true
+    supports_structured_output: true
+    supports_tool_search: true
+    reasoning_effort_levels: [low, medium, high, xhigh, max]
+    reasoning_effort_default: medium
   - provider: anthropic
     model_id: claude-opus-4-6
     context_window: 1000000
@@ -453,6 +470,22 @@ models:
     model_id: claude-opus-5-5
     context_window: 1000000
     display_name: Claude Opus 5.5
+    prices:
+      input: "4e-6"
+      input_cache_read: "2e-7"
+      output: "2e-5"
+      input_cache_creation: "5e-6"
+    chef: Anthropic
+    chef_slug: anthropic
+    multimodal: true
+    supports_structured_output: true
+    supports_tool_search: true
+    reasoning_effort_levels: [low, medium, high, xhigh, max]
+    reasoning_effort_default: medium
+  - provider: anthropic
+    model_id: claude-opus-5-6
+    context_window: 1000000
+    display_name: Claude Opus 5.6
     prices:
       input: "4e-6"
       input_cache_read: "2e-7"

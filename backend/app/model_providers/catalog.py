@@ -74,6 +74,8 @@ ADAPTIVE_THINKING_MODELS: frozenset[str] = frozenset(
         "claude-haiku-5-5",
         "claude-sonnet-5-5",
         "claude-opus-5-5",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6",
     }
 )
 
