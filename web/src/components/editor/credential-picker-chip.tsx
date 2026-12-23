@@ -20,11 +20,14 @@ export function CredentialPickerChip({
 	onChange,
 }: CredentialPickerChipProps) {
 	const t = useTranslations("editor.credential");
-	const sources = useModelsStore(
-		(state) =>
-			state.models.find((candidate) => candidate.id === modelId)
-				?.credentialSources ?? [],
-	);
+	// The fallback stays out of the selector: a new array on every read makes
+	// the store re-render forever when the model is no longer in the list.
+	const sources =
+		useModelsStore(
+			(state) =>
+				state.models.find((candidate) => candidate.id === modelId)
+					?.credentialSources,
+		) ?? [];
 
 	if (!(sources.includes("api_key") && sources.includes("account"))) {
 		return null;
