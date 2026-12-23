@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.79](https://github.com/jr-k/harnesst/compare/v2026.12.78...v2026.12.79) (2026-12-23)
+
+
+### Bug Fixes
+
+* **models:** recover conversations when Claude rejects outdated thinking blocks ([57f7be7](https://github.com/jr-k/harnesst/commit/57f7be79064ddf2ae19093c607e797a2b557f9dd))
+
 ## [2026.12.78](https://github.com/jr-k/harnesst/compare/v2026.12.77...v2026.12.78) (2026-12-23)
 
 
