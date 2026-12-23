@@ -1,2 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8" /><title>MCP app</title></head><body></body></html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>MCP app</title>
+		<script>
+			(() => {
+				// Untrusted HTML is only ever written into the opaque origin
+				// sandbox.html gives this frame, never into the harnesst origin.
+				if (window.origin !== "null" || window.parent === window) {
+					return;
+				}
+
+				// An opaque origin throws on storage and cookies, which some MCP
+				// apps touch at startup: give them storage that lasts as long as
+				// the frame.
+				const createStorage = () => {
+					const items = new Map();
+					return {
+						get length() {
+							return items.size;
+						},
+						key: (index) => [...items.keys()][index] ?? null,
+						getItem: (key) => items.get(String(key)) ?? null,
+						setItem: (key, value) => {
+							items.set(String(key), String(value));
+						},
+						removeItem: (key) => {
+							items.delete(String(key));
+						},
+						clear: () => {
+							items.clear();
+						},
+					};
+				};
+				for (const name of ["localStorage", "sessionStorage"]) {
+					Object.defineProperty(window, name, {
+						configurable: true,
+						value: createStorage(),
+					});
+				}
+				Object.defineProperty(document, "cookie", {
+					configurable: true,
+					get: () => "",
+					set: () => {},
+				});
+
+				const onMessage = (event) => {
+					if (
+						event.source !== window.parent ||
+						typeof event.data?.mcpAppHtml !== "string"
+					) {
+						return;
+					}
+					window.removeEventListener("message", onMessage);
+					document.open();
+					document.write(event.data.mcpAppHtml);
+					document.close();
+				};
+				window.addEventListener("message", onMessage);
+			})();
+		</script>
+	</head>
+	<body></body>
+</html>

@@ -221,6 +221,11 @@ export const McpAppWidget = ({
 	// silently breaks on cross-origin deployments (Chrome's popup blocker)
 	// even though it works on localhost.
 	const onOpenLink = useCallback(async ({ url }: { url: string }) => {
+		// The URL comes from the MCP app: a `javascript:` one would run here.
+		const protocol = URL.canParse(url) ? new URL(url).protocol : "";
+		if (!["https:", "http:", "mailto:"].includes(protocol)) {
+			return { isError: true };
+		}
 		const a = document.createElement("a");
 		a.href = url;
 		a.target = "_blank";

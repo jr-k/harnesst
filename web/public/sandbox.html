@@ -27,7 +27,7 @@
 		<iframe
 			id="mcp-app-frame"
 			title="MCP App"
-			sandbox="allow-scripts allow-same-origin allow-forms"
+			sandbox="allow-scripts allow-forms"
 		></iframe>
 		<script>
 			(() => {
@@ -62,28 +62,24 @@
 						return;
 					}
 
-					const sandboxPermissions =
+					// Never allow-same-origin: the app's HTML comes from an MCP
+					// server, and on this origin it could act as the signed-in
+					// user (call the API, script the page around it).
+					const requested =
 						typeof params.sandbox === "string" && params.sandbox.trim()
 							? params.sandbox
-							: "allow-scripts allow-same-origin allow-forms";
-					frame.setAttribute("sandbox", sandboxPermissions);
+							: "allow-forms";
+					const permissions = new Set(requested.trim().split(/\s+/));
+					permissions.delete("allow-same-origin");
+					permissions.add("allow-scripts");
+					frame.setAttribute("sandbox", [...permissions].join(" "));
 
-					// Load a real same-origin path, then replace its document. A
-					// srcdoc frame has a null origin, while a blob frame exposes
-					// the blob URL as its pathname. Both break some MCP apps.
-					// If the sandbox omits allow-same-origin, contentDocument is
-					// unavailable and srcdoc remains the protected fallback.
-					frame.removeAttribute("srcdoc");
+					// Load a real path, which writes the HTML over itself: some
+					// MCP apps read location.origin and pathname, which a srcdoc
+					// or blob frame does not have.
 					frame.onload = () => {
 						frame.onload = null;
-						const doc = frame.contentDocument;
-						if (!doc) {
-							frame.srcdoc = params.html;
-							return;
-						}
-						doc.open();
-						doc.write(params.html);
-						doc.close();
+						postToApp({ mcpAppHtml: params.html });
 					};
 					frame.src = `/mcp-app-frame.html?load=${++loads}`;
 				};

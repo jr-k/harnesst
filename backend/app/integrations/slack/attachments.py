@@ -30,6 +30,19 @@ _TEXT_APPLICATION_MIME_TYPES = frozenset(
 )
 
 
+def _is_slack_url(url: str) -> bool:
+    """A remote file (Google Drive, another app's) has its `url_private` on
+    that service: the bot token must not be sent there."""
+    try:
+        parsed = httpx.URL(url)
+    except httpx.InvalidURL:
+        return False
+    return parsed.scheme == "https" and (
+        parsed.host == "slack.com"
+        or parsed.host.endswith((".slack.com", ".slack-gov.com"))
+    )
+
+
 @dataclass(frozen=True)
 class SlackAttachments:
     content_blocks: list[dict[str, Any]]
@@ -59,6 +72,8 @@ async def _download(
 ) -> bytes | None:
     url = file.url_private_download or file.url_private
     if not url or max_bytes <= 0 or (file.size is not None and file.size > max_bytes):
+        return None
+    if not _is_slack_url(url):
         return None
     async with client.stream(
         "GET",

@@ -34,6 +34,8 @@ async function proxyRequest(
 	}
 	const url = `${getBackendUrl()}/${pathSegment}${request.nextUrl.search}`;
 	const headers = new Headers(request.headers);
+	// Only proxy.ts may say a request comes from a preview's own origin.
+	headers.delete("x-harnesst-preview-host");
 	if (pathSegment === "mcp") {
 		// FastMCP validates Host to prevent DNS rebinding. Preserve the public
 		// MCP host instead of letting fetch replace it with the Docker service

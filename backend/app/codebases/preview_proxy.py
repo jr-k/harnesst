@@ -6,6 +6,10 @@ reached by an address only its conversation's viewer got. The web app sends
 app's session), and marks those requests with `PREVIEW_HOST_HEADER`. Opened
 any other way, the route is under the app's origin: the page is sandboxed by
 CSP and may not set cookies, which would land on the app's.
+
+The preview server is untrusted, so the user's session never reaches it: under
+the app's origin no credential is relayed, and on its own origin the app's
+cookies (sent there too when `COOKIE_DOMAIN` covers it) are taken out.
 """
 
 from __future__ import annotations
@@ -19,8 +23,10 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from starlette.background import BackgroundTask
 
+from app.auth.settings import TWO_FACTOR_CHALLENGE_COOKIE, auth_settings
 from app.codebases.build_service import preview_key
 from app.redis_client import get_redis
+from app.workspaces.constants import ACTIVE_WORKSPACE_COOKIE
 
 
 PREVIEW_HOST_HEADER = "x-harnesst-preview-host"
@@ -42,6 +48,15 @@ HOP_BY_HOP = frozenset(
         "content-length",
         "accept-encoding",
         PREVIEW_HOST_HEADER,
+    }
+)
+# Under the app's origin these belong to the app, never to the preview.
+APP_ORIGIN_HEADERS = frozenset({"cookie", "authorization", "referer"})
+APP_COOKIES = frozenset(
+    {
+        auth_settings.COOKIE_NAME,
+        ACTIVE_WORKSPACE_COOKIE,
+        TWO_FACTOR_CHALLENGE_COOKIE,
     }
 )
 _client = httpx.AsyncClient(
@@ -88,6 +103,29 @@ def _page(text: str, status: int, *, refresh: bool = False) -> HTMLResponse:
     )
 
 
+def _without_app_cookies(header: str) -> str:
+    cookies = (part.strip() for part in header.split(";"))
+    return "; ".join(
+        cookie
+        for cookie in cookies
+        if cookie and cookie.partition("=")[0].strip() not in APP_COOKIES
+    )
+
+
+def _request_headers(request: Request, *, own_origin: bool) -> list[tuple[str, str]]:
+    headers: list[tuple[str, str]] = []
+    for key, value in request.headers.items():
+        name = key.lower()
+        if name in HOP_BY_HOP or (not own_origin and name in APP_ORIGIN_HEADERS):
+            continue
+        if name == "cookie":
+            value = _without_app_cookies(value)
+            if not value:
+                continue
+        headers.append((key, value))
+    return headers
+
+
 async def proxy_preview(token: str, path: str, request: Request) -> Response:
     raw = await get_redis().get(preview_key(token.lower()))
     if not raw:
@@ -99,11 +137,7 @@ async def proxy_preview(token: str, path: str, request: Request) -> Response:
     url = f"{target['url']}/{path}"
     if request.url.query:
         url += f"?{request.url.query}"
-    headers = [
-        (key, value)
-        for key, value in request.headers.items()
-        if key.lower() not in HOP_BY_HOP
-    ]
+    headers = _request_headers(request, own_origin=own_origin)
     # Uncompressed: the bytes pass through untouched, whatever relays them.
     headers.append(("accept-encoding", "identity"))
     headers.extend(target["headers"].items())

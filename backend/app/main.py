@@ -18,7 +18,7 @@ from app.artifacts.router import (
     router as artifacts_router,
     slides_router as artifacts_slides_router,
 )
-from app.auth.middleware import SlidingSessionMiddleware
+from app.auth.middleware import CrossOriginWriteMiddleware, SlidingSessionMiddleware
 from app.auth.router import router as auth_router
 from app.auth.settings import auth_settings
 from app.auth.supervision.router import router as supervision_router
@@ -367,6 +367,7 @@ app.add_middleware(
 
 # Refreshes both the authenticated session and its active-workspace context.
 app.add_middleware(SlidingSessionMiddleware)
+app.add_middleware(CrossOriginWriteMiddleware)
 
 # The desktop backend listens on loopback only. Refusing any other Host header
 # shuts out DNS rebinding: a page on a hostile domain resolved to 127.0.0.1
