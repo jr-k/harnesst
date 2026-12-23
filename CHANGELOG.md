@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.77](https://github.com/jr-k/harnesst/compare/v2026.12.76...v2026.12.77) (2026-12-23)
+
+
+### Features
+
+* **models:** add Claude Sonnet 5.6 and Opus 5.6 ([9dfe66f](https://github.com/jr-k/harnesst/commit/9dfe66fbbcaf600877f60d54a9e46668250a521c))
+* **projects:** open context files mentioned in to-dos ([c0e3551](https://github.com/jr-k/harnesst/commit/c0e3551ff6af4fdf02de63f23fecefed2533f45a))
+
 ## [2026.12.76](https://github.com/jr-k/harnesst/compare/v2026.12.75...v2026.12.76) (2026-12-22)
 
 
