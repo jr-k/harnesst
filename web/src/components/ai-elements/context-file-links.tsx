@@ -22,7 +22,14 @@ import type { ProjectContextFileKind } from "@/types/projects";
  *  (`PROJECT_CONTEXT_ROOT` in `app/projects/runtime.py`). */
 const SANDBOX_ROOT = "/tmp/harnesst-project-context/";
 
-type ContextFileRef = { id: string; path: string; kind: ProjectContextFileKind };
+export type ContextFileRef = {
+	id: string;
+	path: string;
+	kind: ProjectContextFileKind;
+};
+
+/** A mention of a context file, as it should read (no sandbox prefix). */
+export type ContextFileMention = { file: ContextFileRef; label: string };
 
 type ContextFileLinks = {
 	projectId: string;
@@ -48,15 +55,12 @@ const escapeRegExp = (value: string) =>
 const contextFileHref = (projectId: string, file: ContextFileRef) =>
 	`/projects/${projectId}?tab=context&file=${file.id}`;
 
-/** Turns mentions of the project's context files (full path, sandbox path, or
- *  an unambiguous file name) into links to the file in the project. */
-function remarkContextFileLinks({
-	projectId,
-	files,
-}: {
-	projectId: string;
-	files: ContextFileRef[];
-}) {
+const withoutSandboxRoot = (mention: string) =>
+	mention.startsWith(SANDBOX_ROOT) ? mention.slice(SANDBOX_ROOT.length) : mention;
+
+/** Finds mentions of context files in plain text: a full path, a sandbox
+ *  path, or a file name no other file shares. */
+export function contextFileMatcher(files: ContextFileRef[]) {
 	const byName = new Map<string, ContextFileRef | null>();
 	for (const file of files) {
 		const name = file.path.split("/").at(-1) ?? file.path;
@@ -64,9 +68,7 @@ function remarkContextFileLinks({
 	}
 	const byPath = new Map(files.map((file) => [file.path, file]));
 	const resolve = (mention: string) => {
-		const path = mention.startsWith(SANDBOX_ROOT)
-			? mention.slice(SANDBOX_ROOT.length)
-			: mention;
+		const path = withoutSandboxRoot(mention);
 		return byPath.get(path) ?? byName.get(path) ?? undefined;
 	};
 	const alternatives = [
@@ -76,46 +78,60 @@ function remarkContextFileLinks({
 		.sort((left, right) => right.length - left.length)
 		.map(escapeRegExp)
 		.join("|");
-	const mentions = new RegExp(
-		`(?<![\\w./-])(?:${escapeRegExp(SANDBOX_ROOT)})?(?:${alternatives})(?![\\w/-]|\\.\\w)`,
-		"g",
-	);
-	const link = (file: ContextFileRef, mention: string): MdNode => ({
-		type: "link",
-		url: contextFileHref(projectId, file),
-		title: file.path,
-		children: [
-			{
-				type: "text",
-				value: mention.startsWith(SANDBOX_ROOT)
-					? mention.slice(SANDBOX_ROOT.length)
-					: mention,
-			},
-		],
-	});
-	const splitText = (value: string): MdNode[] => {
-		const nodes: MdNode[] = [];
+	// With no alternative the pattern would match the empty string everywhere.
+	const mentions = alternatives
+		? new RegExp(
+				`(?<![\\w./-])(?:${escapeRegExp(SANDBOX_ROOT)})?(?:${alternatives})(?![\\w/-]|\\.\\w)`,
+				"g",
+			)
+		: null;
+	const split = (value: string): (string | ContextFileMention)[] => {
+		if (!mentions) return [value];
+		const parts: (string | ContextFileMention)[] = [];
 		let last = 0;
 		for (const match of value.matchAll(mentions)) {
 			const file = resolve(match[0]);
 			if (!file) continue;
-			if (match.index > last)
-				nodes.push({ type: "text", value: value.slice(last, match.index) });
-			nodes.push(link(file, match[0]));
+			if (match.index > last) parts.push(value.slice(last, match.index));
+			parts.push({ file, label: withoutSandboxRoot(match[0]) });
 			last = match.index + match[0].length;
 		}
-		if (last === 0) return [{ type: "text", value }];
-		if (last < value.length) nodes.push({ type: "text", value: value.slice(last) });
-		return nodes;
+		if (last === 0) return [value];
+		if (last < value.length) parts.push(value.slice(last));
+		return parts;
 	};
+	return { resolve, split };
+}
+
+/** Turns mentions of the project's context files into links to the file in
+ *  the project. */
+function remarkContextFileLinks({
+	projectId,
+	files,
+}: {
+	projectId: string;
+	files: ContextFileRef[];
+}) {
+	const { resolve, split } = contextFileMatcher(files);
+	const link = (file: ContextFileRef, label: string): MdNode => ({
+		type: "link",
+		url: contextFileHref(projectId, file),
+		title: file.path,
+		children: [{ type: "text", value: label }],
+	});
 	const visit = (node: MdNode) => {
 		if (!node.children) return;
 		node.children = node.children.flatMap((child): MdNode | MdNode[] => {
-			if (child.type === "text" && child.value) return splitText(child.value);
+			if (child.type === "text" && child.value)
+				return split(child.value).map((part) =>
+					typeof part === "string"
+						? { type: "text", value: part }
+						: link(part.file, part.label),
+				);
 			if (child.type === "inlineCode" && child.value) {
 				const mention = child.value.trim();
 				const file = resolve(mention);
-				return file ? link(file, mention) : child;
+				return file ? link(file, withoutSandboxRoot(mention)) : child;
 			}
 			if (child.type === "link" && child.url) {
 				let target = child.url;
@@ -221,6 +237,36 @@ function linkedFile(href: string, links: ContextFileLinks | null) {
 	return links.files.find((file) => file.id === id);
 }
 
+export function ContextFileIcon({
+	kind,
+	className,
+}: {
+	kind: ProjectContextFileKind;
+	className?: string;
+}) {
+	const Icon =
+		kind === "todo"
+			? ListChecks
+			: kind === "table"
+				? Sheet
+				: kind === "document"
+					? Paperclip
+					: FileText;
+	return (
+		<Icon
+			aria-hidden
+			className={cn(
+				kind === "todo"
+					? "text-emerald-600"
+					: kind === "table"
+						? "text-sky-600"
+						: "text-brand dark:text-panel-terminal",
+				className,
+			)}
+		/>
+	);
+}
+
 /** A link inside the app: same tab, no external-link confirmation. A context
  *  file reads as a file chip, its folder dimmed. */
 export function InternalMessageLink({
@@ -242,15 +288,6 @@ export function InternalMessageLink({
 				{children}
 			</Link>
 		);
-	const isTodo = file.kind === "todo";
-	const isTable = file.kind === "table";
-	const Icon = isTodo
-		? ListChecks
-		: isTable
-			? Sheet
-			: file.kind === "document"
-				? Paperclip
-				: FileText;
 	const label = typeof children === "string" ? children : null;
 	const folderEnd = label ? label.lastIndexOf("/") + 1 : 0;
 	return (
@@ -276,16 +313,9 @@ export function InternalMessageLink({
 			data-streamdown="link"
 			className="inline-block max-w-full rounded-md border border-brand/25 bg-brand-tint px-1.5 py-px align-baseline text-[13.5px] leading-[1.45] font-medium wrap-anywhere text-foreground no-underline transition-colors hover:border-brand/50 hover:bg-brand-chip"
 		>
-			<Icon
-				aria-hidden
-				className={cn(
-					"mr-1 inline size-3.5 -translate-y-px align-middle",
-					isTodo
-						? "text-emerald-600"
-						: isTable
-							? "text-sky-600"
-							: "text-brand dark:text-panel-terminal",
-				)}
+			<ContextFileIcon
+				kind={file.kind}
+				className="mr-1 inline size-3.5 -translate-y-px align-middle"
 			/>
 			{label && folderEnd > 0 ? (
 				<>

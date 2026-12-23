@@ -2267,16 +2267,13 @@ export default function ProjectDetailView({
 					}
 					trailing={
 						<>
-							{detail.canManage && (
+							{detail.canManage && tab === "explorer" && (
 								<button
 									type="button"
 									aria-label={t("menu.newFolder")}
 									title={t("menu.newFolder")}
 									onClick={() => {
-										setFolderDialog({
-											folder: null,
-											parentId: tab === "explorer" ? selectedFolderId : null,
-										});
+										setFolderDialog({ folder: null, parentId: selectedFolderId });
 									}}
 									className={cn(secondaryButtonClass, "px-2.5")}
 								>

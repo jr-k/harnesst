@@ -109,6 +109,9 @@ export function ContextFileViewer({
 			state.detailsById[projectId]?.contextFiles.find((entry) => entry.id === currentId)
 				?.revision,
 	);
+	const contextFiles = useProjectsStore(
+		(state) => state.detailsById[projectId]?.contextFiles,
+	);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -135,7 +138,7 @@ export function ContextFileViewer({
 			: KIND_ICONS[shown?.kind ?? "markdown"];
 	const name = shown ? (shown.path.split("/").at(-1) ?? shown.path) : "";
 
-	const open = (id: string, next: string) => {
+	const open = (id: string, next: string | null) => {
 		setTrail((current) =>
 			id === current[current.length - 1].id
 				? [...current.slice(0, -1), { id, reference: next }]
@@ -226,6 +229,10 @@ export function ContextFileViewer({
 							onMove={noop}
 							onEdit={noop}
 							onDelete={noop}
+							contextFiles={contextFiles}
+							onOpenFile={(id) => {
+								open(id, null);
+							}}
 						/>
 					</div>
 				) : shown.kind === "table" ? (

@@ -4,8 +4,10 @@ import {
 	type ComponentProps,
 	type DragEvent,
 	type KeyboardEvent,
+	type ReactNode,
 	useEffect,
 	useLayoutEffect,
+	useMemo,
 	useRef,
 	useState,
 } from "react";
@@ -24,6 +26,13 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import {
+	ContextFileIcon,
+	type ContextFileMention,
+	type ContextFileRef,
+	contextFileMatcher,
+} from "@/components/ai-elements/context-file-links";
+import { setGroupsExpanded, useGroupExpanded } from "@/lib/group-expansion";
 import { cn } from "@/lib/utils";
 import type { ProjectTodoStatus } from "@/types/projects";
 
@@ -40,6 +49,13 @@ export interface TodoListItem {
 }
 
 const MAX_TODO_TEXT = 2_000;
+
+const CLOSED_SECTION_STORAGE_KEY = "harnesst:todos-closed-section";
+
+/** Most recently closed first; items with no date sink to the end. */
+const byClosedAtDesc = (left: TodoListItem, right: TodoListItem) =>
+	(right.completedAt ? Date.parse(right.completedAt) : 0) -
+	(left.completedAt ? Date.parse(left.completedAt) : 0);
 
 function formatClosedAt(value: string, locale: string): string {
 	const date = new Date(value);
@@ -113,6 +129,85 @@ function AutosizeTextarea({
 	);
 }
 
+interface FileMentions {
+	split: (text: string) => (string | ContextFileMention)[];
+	open: (fileId: string) => void;
+}
+
+/** Text with its context file mentions as chips that open the file. */
+function MentionText({
+	text,
+	mentions,
+}: {
+	text: string;
+	mentions: FileMentions | null;
+}) {
+	const tl = useTranslations("aiElements.contextFileLinks");
+	if (!mentions) return text;
+	return mentions.split(text).map((part, index) => {
+		if (typeof part === "string") return part;
+		const folderEnd = part.label.lastIndexOf("/") + 1;
+		return (
+			<button
+				key={index}
+				type="button"
+				title={tl("open", { path: part.file.path })}
+				onClick={(event) => {
+					event.stopPropagation();
+					mentions.open(part.file.id);
+				}}
+				className="inline-block max-w-full cursor-pointer truncate rounded-[5px] border border-brand/25 bg-brand-tint px-1 align-top font-medium leading-[calc(1lh-2px)] whitespace-nowrap transition-colors hover:border-brand/50 hover:bg-brand-chip"
+			>
+				<ContextFileIcon
+					kind={part.file.kind}
+					className="mr-1 inline size-3 -translate-y-px align-middle"
+				/>
+				{folderEnd > 0 && (
+					<span className="font-normal text-label">
+						{part.label.slice(0, folderEnd)}
+					</span>
+				)}
+				{part.label.slice(folderEnd)}
+			</button>
+		);
+	});
+}
+
+/** Click or Enter starts editing. A div rather than a button: the text it
+ * holds may carry file chips, which are buttons of their own. */
+function EditTrigger({
+	editable,
+	title,
+	onEdit,
+	className,
+	children,
+}: {
+	editable: boolean;
+	title: string;
+	onEdit: () => void;
+	className?: string;
+	children: ReactNode;
+}) {
+	return (
+		<div
+			role={editable ? "button" : undefined}
+			tabIndex={editable ? 0 : undefined}
+			title={editable ? title : undefined}
+			onClick={editable ? onEdit : undefined}
+			onKeyDown={(event) => {
+				if (!editable || event.target !== event.currentTarget) return;
+				if (event.key === "Enter" || event.key === " ") {
+					event.preventDefault();
+					onEdit();
+				}
+			}}
+			className={cn(editable ? "cursor-text" : "cursor-default", className)}
+		>
+			{children}
+		</div>
+	);
+}
+
 function CommentComposer({
 	initial,
 	onSave,
@@ -168,6 +263,7 @@ function TodoRow({
 	highlighted,
 	reorder,
 	composing,
+	mentions,
 	onStatusChange,
 	onComposeStart,
 	onComposeEnd,
@@ -180,6 +276,7 @@ function TodoRow({
 	highlighted: boolean;
 	reorder: RowReorder | null;
 	composing: boolean;
+	mentions: FileMentions | null;
 	onStatusChange: (status: ProjectTodoStatus) => void;
 	onComposeStart: () => void;
 	onComposeEnd: () => void;
@@ -296,26 +393,25 @@ function TodoRow({
 						className="-my-0.5 w-full rounded-[6px] border border-brand bg-card px-1.5 py-0.5 text-[12.5px] leading-5 text-foreground outline-none"
 					/>
 				) : (
-					<button
-						type="button"
-						disabled={!editable}
-						title={editable ? t("edit") : undefined}
-						onClick={() => {
+					<EditTrigger
+						editable={editable}
+						title={t("edit")}
+						onEdit={() => {
 							setDraft(item.text);
 						}}
 						className={cn(
-							"block w-full cursor-text whitespace-pre-wrap break-words text-left text-[12.5px] leading-5 disabled:cursor-default",
+							"block w-full whitespace-pre-wrap break-words text-left text-[12.5px] leading-5",
 							item.status === "open" ? "text-foreground" : "text-meta line-through",
 							abandoned && "decoration-meta/60",
 						)}
 					>
-						{item.text}
+						<MentionText text={item.text} mentions={mentions} />
 						{abandoned && (
 							<span className="ml-1.5 inline-flex rounded-[4px] bg-hover px-1 align-[1px] text-[10px] font-medium leading-4 text-meta no-underline dark:bg-white/10">
 								{t("abandoned")}
 							</span>
 						)}
-					</button>
+					</EditTrigger>
 				)}
 				{composing ? (
 					<CommentComposer
@@ -328,18 +424,20 @@ function TodoRow({
 					/>
 				) : (
 					item.comment && (
-						<button
-							type="button"
-							disabled={!editable}
-							title={editable ? t("editComment") : undefined}
-							onClick={onComposeStart}
-							className="mt-0.5 flex w-full cursor-text items-start gap-1 text-left text-[11px] leading-4 text-meta transition-colors hover:text-label disabled:cursor-default disabled:hover:text-meta"
+						<EditTrigger
+							editable={editable}
+							title={t("editComment")}
+							onEdit={onComposeStart}
+							className={cn(
+								"mt-0.5 flex w-full items-start gap-1 text-left text-[11px] leading-4 text-meta transition-colors",
+								editable && "hover:text-label",
+							)}
 						>
 							<CornerDownRight className="mt-0.5 size-3 shrink-0 text-faint" />
 							<span className="min-w-0 whitespace-pre-wrap break-words">
-								{item.comment}
+								<MentionText text={item.comment} mentions={mentions} />
 							</span>
-						</button>
+						</EditTrigger>
 					)
 				)}
 			</div>
@@ -417,11 +515,16 @@ export function TodoList({
 	onMove,
 	onEdit,
 	onDelete,
+	contextFiles,
+	onOpenFile,
 }: {
 	items: TodoListItem[];
 	canManage: boolean;
 	/** The item a reference points to, scrolled to and marked. */
 	highlightedId?: string | null;
+	/** The project's files: mentions of them in items and comments open them. */
+	contextFiles?: ContextFileRef[];
+	onOpenFile?: (fileId: string) => void;
 	onAdd: (text: string) => void;
 	onStatusChange: (item: TodoListItem, status: ProjectTodoStatus) => void;
 	/** null removes the comment. */
@@ -434,12 +537,25 @@ export function TodoList({
 	const t = useTranslations("projects.todos");
 	const [newText, setNewText] = useState("");
 	const newInputRef = useRef<HTMLInputElement>(null);
-	const [closedOpen, setClosedOpen] = useState(true);
+	const [savedClosedOpen] = useGroupExpanded(CLOSED_SECTION_STORAGE_KEY);
+	// Shown for this visit only: a referenced item, or one just closed that
+	// takes a comment, opens the section without changing the saved choice.
+	const [closedRevealed, setClosedRevealed] = useState(false);
+	const closedOpen = savedClosedOpen || closedRevealed;
 	const [draggedId, setDraggedId] = useState<string | null>(null);
 	const [overId, setOverId] = useState<string | null>(null);
 	const [commentingId, setCommentingId] = useState<string | null>(null);
+	const mentions = useMemo<FileMentions | null>(
+		() =>
+			contextFiles?.length && onOpenFile
+				? { split: contextFileMatcher(contextFiles).split, open: onOpenFile }
+				: null,
+		[contextFiles, onOpenFile],
+	);
 	const openItems = items.filter((item) => item.status === "open");
-	const closedItems = items.filter((item) => item.status !== "open");
+	const closedItems = items
+		.filter((item) => item.status !== "open")
+		.sort(byClosedAtDesc);
 	const done = items.filter((item) => item.status === "done").length;
 	const abandoned = closedItems.length - done;
 	const share = (count: number) =>
@@ -448,7 +564,7 @@ export function TodoList({
 	const [revealedId, setRevealedId] = useState<string | null>(null);
 	if (highlightedId !== revealedId) {
 		setRevealedId(highlightedId);
-		if (closedItems.some((item) => item.id === highlightedId)) setClosedOpen(true);
+		if (closedItems.some((item) => item.id === highlightedId)) setClosedRevealed(true);
 	}
 
 	/** Closing an item offers to say how or why, right under it. */
@@ -459,7 +575,7 @@ export function TodoList({
 			return;
 		}
 		setCommentingId(item.id);
-		setClosedOpen(true);
+		setClosedRevealed(true);
 	};
 
 	const endDrag = () => {
@@ -518,15 +634,21 @@ export function TodoList({
 		};
 	};
 
-	const renderRows = (section: TodoListItem[]) =>
+	/** Closed items follow their closing date, so only open ones reorder. */
+	const renderRows = (section: TodoListItem[], reorderable: boolean) =>
 		section.map((item, index) => (
 			<TodoRow
 				key={item.id}
 				item={item}
 				canManage={canManage}
 				highlighted={item.id === highlightedId}
-				reorder={section.length > 1 ? reorderFor(section, item, index) : null}
+				reorder={
+					reorderable && section.length > 1
+						? reorderFor(section, item, index)
+						: null
+				}
 				composing={commentingId === item.id}
+				mentions={mentions}
 				onStatusChange={(status) => {
 					changeStatus(item, status);
 				}}
@@ -608,7 +730,7 @@ export function TodoList({
 			{items.length > 0 ? (
 				<div className="mt-3 min-h-0 flex-1 overflow-y-auto">
 					{openItems.length > 0 ? (
-						<ul className="space-y-px">{renderRows(openItems)}</ul>
+						<ul className="space-y-px">{renderRows(openItems, true)}</ul>
 					) : (
 						<p className="px-2 py-3 text-[11.5px] text-meta">
 							{t("nothingLeft")}
@@ -620,7 +742,8 @@ export function TodoList({
 								type="button"
 								aria-expanded={closedOpen}
 								onClick={() => {
-									setClosedOpen((current) => !current);
+									setClosedRevealed(false);
+									setGroupsExpanded([CLOSED_SECTION_STORAGE_KEY], !closedOpen);
 								}}
 								className="flex w-full cursor-pointer items-center gap-1.5 border-t border-border px-2 pb-1 pt-3 text-left text-[11px] font-semibold text-label transition-colors hover:text-foreground"
 							>
@@ -636,7 +759,7 @@ export function TodoList({
 								</span>
 							</button>
 							{closedOpen && (
-								<ul className="mt-1 space-y-px">{renderRows(closedItems)}</ul>
+								<ul className="mt-1 space-y-px">{renderRows(closedItems, false)}</ul>
 							)}
 						</section>
 					)}

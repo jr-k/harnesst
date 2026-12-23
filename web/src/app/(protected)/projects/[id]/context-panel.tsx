@@ -839,7 +839,7 @@ export function ContextPanel({
 	);
 	const [loaded, setLoaded] = useState<ProjectContextFile | null>(null);
 	// A file opened from a relation cell, beside the one being edited.
-	const [peek, setPeek] = useState<{ fileId: string; reference: string } | null>(
+	const [peek, setPeek] = useState<{ fileId: string; reference: string | null } | null>(
 		null,
 	);
 	const [draftOpen, setDraftOpen] = useState(false);
@@ -2509,6 +2509,10 @@ export function ContextPanel({
 											onMove={moveTodo}
 											onEdit={editTodo}
 											onDelete={deleteTodo}
+											contextFiles={detail.contextFiles}
+											onOpenFile={(fileId) => {
+												setPeek({ fileId, reference: null });
+											}}
 										/>
 									) : kind === "table" ? (
 										<TableGrid
