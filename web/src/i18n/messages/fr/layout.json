@@ -215,6 +215,7 @@
 		"closeOthersShort": "Fermer les autres",
 		"closeAllShort": "Tout fermer",
 		"closeNamed": "Fermer {title}",
+		"deleted": "Cette conversation n’existe plus",
 		"showAll": "{count, plural, one {Afficher # onglet ouvert} other {Afficher les # onglets ouverts}}",
 		"openConversations": "Conversations ouvertes",
 		"newConversation": "Nouvelle conversation",

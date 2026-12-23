@@ -188,6 +188,32 @@ function useTabThread(threadId: string) {
 	);
 }
 
+function useTabGone(threadId: string) {
+	return useThreadsStore((state) => state.goneThreadIds.includes(threadId));
+}
+
+/** A tab's name, struck through once its conversation no longer exists. */
+function TabTitle({
+	tab,
+	title,
+	className,
+}: {
+	tab: ThreadTab;
+	title: string;
+	className?: string;
+}) {
+	const t = useTranslations("layout.tabs");
+	const gone = useTabGone(tab.threadId);
+	return (
+		<span
+			title={gone ? t("deleted") : undefined}
+			className={cn(className, gone && "line-through opacity-50")}
+		>
+			{title}
+		</span>
+	);
+}
+
 function TabUnread({ tab }: { tab: ThreadTab }) {
 	const t = useTranslations("layout.tabs");
 	const thread = useTabThread(tab.threadId);
@@ -323,7 +349,7 @@ function DesktopTab({
 					className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[9px] pl-1.5 pr-1 text-[12.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
 				>
 					<TabAvatar tab={tab} className="size-5 text-[10.5px]" />
-					<span className="min-w-0 flex-1 truncate">{title}</span>
+					<TabTitle tab={tab} title={title} className="min-w-0 flex-1 truncate" />
 					<TabUnread tab={tab} />
 				</Link>
 				{/* The close button takes the progress mark's place on hover. */}
@@ -400,9 +426,11 @@ function MobileTabsSheet({
 									>
 										<TabAvatar tab={tab} />
 										<span className="min-w-0 flex-1">
-											<span className="block truncate text-[15px] font-semibold text-sidebar-foreground">
-												{title}
-											</span>
+											<TabTitle
+												tab={tab}
+												title={title}
+												className="block truncate text-[15px] font-semibold text-sidebar-foreground"
+											/>
 											{tab.agentName && (
 												<span className="block truncate text-[13px] text-sidebar-muted">
 													{tab.agentName}
@@ -661,7 +689,7 @@ export function ThreadTabBar() {
 									)}
 								>
 									<TabAvatar tab={tab} className="size-6 text-[12px]" />
-									<span className="min-w-0 truncate">{title}</span>
+									<TabTitle tab={tab} title={title} className="min-w-0 truncate" />
 									<TabStatus tab={tab} />
 								</Link>
 								{isActive && (

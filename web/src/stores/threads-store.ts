@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { Thread } from "@/types/threads";
 import { RunTerminalStatus } from "@/types/runs";
+import { toApiError } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
@@ -14,6 +15,8 @@ interface ThreadsState {
 	/** Threads open in a tab but outside the loaded pages, kept apart so
 	 * they don't shift the sidebar's pagination offsets. */
 	tabThreads: Thread[];
+	/** Threads open in a tab that no longer exist (deleted elsewhere). */
+	goneThreadIds: string[];
 	/** Server-side total for the current user; drives hasMoreThreads. */
 	total: number;
 	/** The first page has loaded at least once in this workspace. */
@@ -28,6 +31,7 @@ interface ThreadsState {
 	loadMoreThreads: () => Promise<void>;
 	/** Load the open tabs' threads that the loaded pages don't include. */
 	refreshTabThreads: () => Promise<void>;
+	markThreadGone: (threadId: string) => void;
 	addThread: (thread: Thread) => void;
 	removeThread: (threadId: string) => void;
 	removeThreadsForAgent: (agentId: string) => string[];
@@ -76,6 +80,7 @@ function patchThread(
 export const useThreadsStore = create<ThreadsState>((set, get) => ({
 	threads: [],
 	tabThreads: [],
+	goneThreadIds: [],
 	total: 0,
 	isInitialized: false,
 	isLoadingMore: false,
@@ -93,12 +98,39 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 			if (get().tabThreads.length > 0) set({ tabThreads: [] });
 			return;
 		}
+		let tabThreads: Thread[];
 		try {
-			const tabThreads = await threadsApi.listThreadsByIds(missing);
-			if (isCurrentWorkspaceGeneration(generation)) set({ tabThreads });
+			tabThreads = await threadsApi.listThreadsByIds(missing);
 		} catch (error) {
 			console.error("Error fetching the open tabs' threads:", error);
+			return;
 		}
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		set({ tabThreads });
+		// Not among the user's own threads: someone else's conversation the
+		// user may read, or one deleted since. Only a 404 says which.
+		const found = new Set(tabThreads.map((thread) => thread.id));
+		const gone = new Set(get().goneThreadIds);
+		const unknown = missing.filter((id) => !found.has(id) && !gone.has(id));
+		const results = await Promise.allSettled(
+			unknown.map((threadId) => threadsApi.readThread(threadId)),
+		);
+		if (!isCurrentWorkspaceGeneration(generation)) return;
+		const deleted = unknown.filter((_, index) => {
+			const result = results[index];
+			return (
+				result.status === "rejected" &&
+				toApiError(result.reason).status === 404
+			);
+		});
+		const stillGone = get().goneThreadIds.filter((id) => !found.has(id));
+		if (deleted.length > 0 || stillGone.length !== get().goneThreadIds.length) {
+			set({ goneThreadIds: [...stillGone, ...deleted] });
+		}
+	},
+	markThreadGone: (threadId) => {
+		if (get().goneThreadIds.includes(threadId)) return;
+		set((state) => ({ goneThreadIds: [...state.goneThreadIds, threadId] }));
 	},
 	refreshThreads: () =>
 		loadFirstPageAfterPrevious(async () => {

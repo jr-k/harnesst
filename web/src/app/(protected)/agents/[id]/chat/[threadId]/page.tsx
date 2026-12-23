@@ -33,7 +33,7 @@ import { useChatHeaderStore } from "@/stores/chat-header-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import { chatHeaderFromThread, useThreadSession } from "@/lib/thread-session";
 import * as threadsApi from "@/lib/api/resources/threads";
-import { getApiErrorMessage } from "@/lib/api/errors";
+import { getApiErrorMessage, toApiError } from "@/lib/api/errors";
 import { getThreadCost } from "@/lib/api/resources/thread-costs";
 import { isResponseSoundEnabled } from "@/lib/user-preferences";
 import {
@@ -259,6 +259,12 @@ const ChatPage = () => {
       settleSuccessfulCompletion(candidate);
     },
   });
+  const markThreadGone = useThreadsStore((state) => state.markThreadGone);
+  useEffect(() => {
+    if (meta.status === "error" && toApiError(openError).status === 404) {
+      markThreadGone(threadId);
+    }
+  }, [markThreadGone, meta.status, openError, threadId]);
   const recheckThreadMetadata = actions.recheckModel;
   const syncLatestThread = actions.syncLatest;
   useEffect(() => {

@@ -21,6 +21,7 @@ export function resetWorkspaceStores(): void {
 	useThreadsStore.setState({
 		threads: [],
 		tabThreads: [],
+		goneThreadIds: [],
 		total: 0,
 		isInitialized: false,
 		isLoadingMore: false,
