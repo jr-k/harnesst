@@ -646,6 +646,7 @@
 			"complete": "完成",
 			"read": "已读"
 		},
+		"billingEstimated": "{mode}（估计）",
 		"markRead": "标为已读",
 		"markUnread": "标为未读",
 		"markReadLabel": "将对话标为已读",

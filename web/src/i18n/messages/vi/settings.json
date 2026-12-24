@@ -646,6 +646,7 @@
 			"complete": "Hoàn tất",
 			"read": "Đã đọc"
 		},
+		"billingEstimated": "{mode} (ước tính)",
 		"markRead": "Đánh dấu đã đọc",
 		"markUnread": "Đánh dấu chưa đọc",
 		"markReadLabel": "Đánh dấu cuộc trò chuyện là đã đọc",

@@ -666,6 +666,7 @@
 			"complete": "Terminée",
 			"read": "Lue"
 		},
+		"billingEstimated": "{mode} (estimé)",
 		"markRead": "Marquer comme lue",
 		"markUnread": "Marquer comme non lue",
 		"markReadLabel": "Marquer la conversation comme lue",

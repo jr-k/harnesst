@@ -646,6 +646,7 @@
 			"complete": "Erledigt",
 			"read": "Gelesen"
 		},
+		"billingEstimated": "{mode} (geschätzt)",
 		"markRead": "Als gelesen markieren",
 		"markUnread": "Als ungelesen markieren",
 		"markReadLabel": "Unterhaltung als gelesen markieren",

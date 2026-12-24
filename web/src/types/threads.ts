@@ -47,6 +47,9 @@ export interface Thread {
 	/** Which credential pays when both the workspace key and the owner's
 	 * subscription serve the model. Null = the subscription. */
 	credentialSource?: ModelCredentialSource | null;
+	/** The credentials that paid for the recorded model calls. Only filled by
+	 * the user's thread list; empty when nothing was recorded. */
+	usedCredentialSources?: ModelCredentialSource[];
 	/** Null inherits the agent's configured discovery mode. */
 	toolMode?: ThreadToolMode | null;
 	/** Whether personal memories may be read or updated in this conversation. */

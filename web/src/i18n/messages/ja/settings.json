@@ -646,6 +646,7 @@
 			"complete": "完了",
 			"read": "既読"
 		},
+		"billingEstimated": "{mode}（推定）",
 		"markRead": "既読にする",
 		"markUnread": "未読にする",
 		"markReadLabel": "会話を既読にする",

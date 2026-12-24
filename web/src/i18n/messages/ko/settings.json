@@ -646,6 +646,7 @@
 			"complete": "완료",
 			"read": "읽음"
 		},
+		"billingEstimated": "{mode} (추정)",
 		"markRead": "읽음으로 표시",
 		"markUnread": "읽지 않음으로 표시",
 		"markReadLabel": "대화를 읽음으로 표시",

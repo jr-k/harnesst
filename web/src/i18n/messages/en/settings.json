@@ -666,6 +666,7 @@
 			"complete": "Complete",
 			"read": "Read"
 		},
+		"billingEstimated": "{mode} (estimated)",
 		"markRead": "Mark as read",
 		"markUnread": "Mark as unread",
 		"markReadLabel": "Mark conversation as read",

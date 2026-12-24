@@ -646,6 +646,7 @@
 			"complete": "Zakończona",
 			"read": "Przeczytana"
 		},
+		"billingEstimated": "{mode} (szacunkowo)",
 		"markRead": "Oznacz jako przeczytane",
 		"markUnread": "Oznacz jako nieprzeczytane",
 		"markReadLabel": "Oznacz rozmowę jako przeczytaną",

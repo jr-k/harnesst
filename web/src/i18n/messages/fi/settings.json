@@ -646,6 +646,7 @@
 			"complete": "Valmis",
 			"read": "Luettu"
 		},
+		"billingEstimated": "{mode} (arvio)",
 		"markRead": "Merkitse luetuksi",
 		"markUnread": "Merkitse lukemattomaksi",
 		"markReadLabel": "Merkitse keskustelu luetuksi",

@@ -67,6 +67,7 @@ import {
 	SearchSelect,
 	type SearchSelectOption,
 } from "@/components/ui/search-select";
+import { ThreadBillingIcon } from "@/components/ui/thread-billing-icon";
 import { ThreadSourceBadge } from "@/components/ui/thread-source-badge";
 import {
 	ThreadAwaitingBadge,
@@ -75,17 +76,32 @@ import {
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useRowSelection } from "@/hooks/use-row-selection";
+import { useSavedQueryParams } from "@/hooks/use-saved-query-params";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { getTranslator } from "@/i18n/translator";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { useModelsStore } from "@/stores/models-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
+import { useWorkspacesStore } from "@/stores/workspaces-store";
 import type { Project } from "@/types/projects";
 import type { Thread, ThreadSource } from "@/types/threads";
 
 const PAGE_SIZE = 20;
+/** Every filter and the sort, but not the page reached. */
+const SAVED_PARAMS = [
+	"threadQuery",
+	"threadRead",
+	"threadCompletion",
+	"threadArchive",
+	"threadSource",
+	"threadProject",
+	"threadFrom",
+	"threadTo",
+	"threadSort",
+] as const;
 const READ_FILTERS = ["all", "read", "unread"] as const;
 const COMPLETION_FILTERS = ["all", "completed", "uncompleted"] as const;
 const ARCHIVE_FILTERS = ["unarchived", "archived", "all"] as const;
@@ -297,6 +313,7 @@ export default function ProfileThreads() {
 	const t = useTranslations("settings.threads");
 	const tFilters = useTranslations("settings.threads.filters");
 	const tc = useTranslations("common");
+	const tBilling = useTranslations("chat.composer.billing");
 	const locale = useLocale();
 	const tThread = useTranslations("layout.thread");
 	const untitled = t("untitled");
@@ -335,6 +352,11 @@ export default function ProfileThreads() {
 	const [createdTo, setCreatedTo] = useQueryParamState("threadTo");
 	const [offsetParam, setOffsetParam] = useQueryParamState("threadOffset");
 	const [sortParam, setSortParam] = useQueryParamState("threadSort");
+	const workspaceId = useWorkspacesStore((state) => state.activeWorkspaceId);
+	const saveParams = useSavedQueryParams(
+		workspaceId && `harnesst:profile-threads-filters:${workspaceId}`,
+		SAVED_PARAMS,
+	);
 	const sort = parseSortParam(sortParam, threadsApi.THREAD_SORTS);
 	const sortKey = sort?.key as threadsApi.ThreadSort | undefined;
 	const sortDirection = sort?.direction;
@@ -403,17 +425,27 @@ export default function ProfileThreads() {
 		projects.map((project) => [project.id, project.name]),
 	);
 
+	const fetchModels = useModelsStore((state) => state.fetchModels);
+
 	useEffect(() => {
 		void fetchProjects();
 	}, [fetchProjects]);
 
-	const resetOffset = () => {
+	useEffect(() => {
+		fetchModels().catch(() => {
+			// Logged by the store; only the estimated billing icons need it.
+		});
+	}, [fetchModels]);
+
+	/** To call after any change of filter or sort. */
+	const handleFiltersChanged = () => {
 		setOffsetParam("");
+		saveParams();
 	};
 
 	const changeSort = (next: DataTableSort | null) => {
 		setSortParam(formatSortParam(next));
-		resetOffset();
+		handleFiltersChanged();
 	};
 
 	useEffect(() => {
@@ -622,6 +654,13 @@ export default function ProfileThreads() {
 			cell: (thread) => <ThreadSourceBadge source={thread.source} />,
 		},
 		{
+			key: "billing",
+			header: tBilling("label"),
+			width: "88px",
+			mobileWidth: "auto",
+			cell: (thread) => <ThreadBillingIcon thread={thread} />,
+		},
+		{
 			key: "created",
 			header: t("columns.created"),
 			sortable: true,
@@ -813,7 +852,7 @@ export default function ProfileThreads() {
 							placeholder={t("searchPlaceholder")}
 							onChange={(event) => {
 								setSearch(event.target.value);
-								resetOffset();
+								handleFiltersChanged();
 							}}
 							className="h-8 w-full rounded-[8px] border border-border bg-card pl-9 pr-9 text-[12px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-ghost focus:border-foreground/40 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:border-white/10"
 						/>
@@ -823,7 +862,7 @@ export default function ProfileThreads() {
 								aria-label={t("clearSearch")}
 								onClick={() => {
 									setSearch("");
-									resetOffset();
+									handleFiltersChanged();
 								}}
 								className="absolute right-1.5 top-1/2 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[6px] text-meta transition-colors hover:bg-hover hover:text-foreground"
 							>
@@ -838,7 +877,7 @@ export default function ProfileThreads() {
 							value={createdFrom}
 							onChange={(event) => {
 								setCreatedFrom(event.target.value);
-								resetOffset();
+								handleFiltersChanged();
 							}}
 							className="min-w-0 bg-transparent font-mono text-[10.5px] text-foreground outline-none"
 						/>
@@ -850,7 +889,7 @@ export default function ProfileThreads() {
 							value={createdTo}
 							onChange={(event) => {
 								setCreatedTo(event.target.value);
-								resetOffset();
+								handleFiltersChanged();
 							}}
 							className="min-w-0 bg-transparent font-mono text-[10.5px] text-foreground outline-none"
 						/>
@@ -865,7 +904,7 @@ export default function ProfileThreads() {
 						active={readStatus !== "all"}
 						onChange={(value) => {
 							setReadParam(value);
-							resetOffset();
+							handleFiltersChanged();
 						}}
 					/>
 					<SearchSelect
@@ -876,7 +915,7 @@ export default function ProfileThreads() {
 						active={completion !== "all"}
 						onChange={(value) => {
 							setCompletionParam(value);
-							resetOffset();
+							handleFiltersChanged();
 						}}
 					/>
 					<SearchSelect
@@ -887,7 +926,7 @@ export default function ProfileThreads() {
 						active={archived !== "unarchived"}
 						onChange={(value) => {
 							setArchiveParam(value);
-							resetOffset();
+							handleFiltersChanged();
 						}}
 					/>
 					<SearchSelect
@@ -898,7 +937,7 @@ export default function ProfileThreads() {
 						active={source !== undefined}
 						onChange={(value) => {
 							setSourceParam(value);
-							resetOffset();
+							handleFiltersChanged();
 						}}
 					/>
 					<SearchSelect
@@ -909,7 +948,7 @@ export default function ProfileThreads() {
 						active={projectParam !== ""}
 						onChange={(value) => {
 							setProjectParam(value);
-							resetOffset();
+							handleFiltersChanged();
 						}}
 					/>
 					{activeFilterCount > 0 && (
@@ -924,7 +963,7 @@ export default function ProfileThreads() {
 								setProjectParam("");
 								setCreatedFrom("");
 								setCreatedTo("");
-								resetOffset();
+								handleFiltersChanged();
 							}}
 							className="ml-auto flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 text-[11.5px] font-semibold text-meta transition-colors hover:bg-hover hover:text-foreground"
 						>
@@ -1018,7 +1057,7 @@ export default function ProfileThreads() {
 				onRowSelectionClick={(thread, shiftKey) => {
 					selection.toggle(thread.id, shiftKey);
 				}}
-				minTableWidth="790px"
+				minTableWidth="880px"
 				onRowClick={(thread) => {
 					router.push(`/agents/${thread.agentId}/chat/${thread.id}`);
 				}}

@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Awaitable, Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Any
@@ -18,6 +18,7 @@ from pydantic import PrivateAttr
 
 from app.model_providers import claude
 from app.model_providers.chatgpt import ChatGPTTokens, SubscriptionTokenProvider
+from app.model_providers.models import ModelCredentialSource
 from app.model_providers.settings import model_provider_settings
 from app.model_providers.subscriptions import (
     ResolvedSubscription,
@@ -689,6 +690,21 @@ class ClaudeSubscriptionChatAnthropic(ReplaySafeChatAnthropic):
         return await super()._acreate(payload)
 
 
+# Tags every model with the credential paying for it. Callbacks receive a
+# call's tags, so the usage ledger knows who paid even when a run switches
+# credentials midway.
+_CREDENTIAL_TAG_PREFIX = "harnesst:credential:"
+
+
+def credential_source_from_tags(
+    tags: Sequence[str] | None,
+) -> ModelCredentialSource | None:
+    for tag in tags or ():
+        if tag.startswith(_CREDENTIAL_TAG_PREFIX):
+            return ModelCredentialSource(tag.removeprefix(_CREDENTIAL_TAG_PREFIX))
+    return None
+
+
 class ChatModelFactory:
     def create(
         self,
@@ -708,6 +724,12 @@ class ChatModelFactory:
             if subscription is not None
             else self._build(provider, model_id, api_key, reasoning_effort, base_url)
         )
+        source = (
+            ModelCredentialSource.account
+            if subscription is not None
+            else ModelCredentialSource.api_key
+        )
+        model.tags = [*(model.tags or []), f"{_CREDENTIAL_TAG_PREFIX}{source.value}"]
         # The catalog wins over langchain's bundled profile, which lags new
         # models; whatever reads the window (the context footprint, deepagents'
         # summarization) reads it from the profile.

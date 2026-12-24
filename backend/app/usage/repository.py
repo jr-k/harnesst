@@ -24,6 +24,7 @@ from sqlmodel import col
 
 from app.agents.models import AgentDB, AgentMCPServerDB
 from app.mcp.servers.models import MCPServerDB
+from app.model_providers.models import ModelCredentialSource
 from app.projects.models import ProjectDB
 from app.repository import BaseRepository
 from app.skills.models import AgentSkillDB, SkillDB
@@ -214,6 +215,27 @@ class UsageRepository(BaseRepository[LLMUsageDB]):
         )
         result = await self.db.execute(stmt)
         return {row.message_id: row.id for row in result}
+
+    async def credential_sources_by_thread(
+        self, thread_ids: Sequence[str]
+    ) -> dict[str, list[ModelCredentialSource]]:
+        """The credentials that paid for each thread's recorded calls."""
+        if not thread_ids:
+            return {}
+        source = col(LLMUsageDB.credential_source)
+        stmt = (
+            select(col(LLMUsageDB.thread_id), source)
+            .where(col(LLMUsageDB.thread_id).in_(thread_ids), source.is_not(None))
+            .distinct()
+            .order_by(source)
+        )
+        result = await self.db.execute(stmt)
+        sources: dict[str, list[ModelCredentialSource]] = {}
+        for row in result:
+            sources.setdefault(row.thread_id, []).append(
+                ModelCredentialSource(row.credential_source)
+            )
+        return sources
 
     async def tool_owners(
         self, workspace_id: UUID

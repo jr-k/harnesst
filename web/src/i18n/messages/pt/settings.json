@@ -646,6 +646,7 @@
 			"complete": "Concluída",
 			"read": "Lida"
 		},
+		"billingEstimated": "{mode} (estimado)",
 		"markRead": "Marcar como lida",
 		"markUnread": "Marcar como não lida",
 		"markReadLabel": "Marcar a conversa como lida",

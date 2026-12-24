@@ -18,6 +18,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import AsyncSessionLocal
+from app.model_providers.catalog import credential_source_from_tags
+from app.model_providers.models import ModelCredentialSource
 from app.model_providers.whitelist import SupportedModel, get_whitelist
 from app.runtime.api.costs import message_cost
 from app.threads.models import ThreadDB, ThreadSource
@@ -90,6 +92,7 @@ def usage_row(
     attribution: UsageAttribution,
     catalog: dict[str, SupportedModel],
     occurred_at: datetime,
+    credential_source: ModelCredentialSource | None = None,
 ) -> dict[str, Any] | None:
     """Price one model call; None when the provider reported no usage."""
     cost = message_cost(message, attribution.model_id, catalog)
@@ -107,6 +110,7 @@ def usage_row(
         "trigger_id": attribution.trigger_id,
         "channel": attribution.channel.value,
         "model_id": cost.model_id,
+        "credential_source": credential_source.value if credential_source else None,
         "input_tokens": usage.input,
         "cache_read_tokens": usage.input_cache_read,
         "cache_creation_tokens": usage.input_cache_creation,
@@ -141,10 +145,11 @@ class UsageRecorder(AsyncCallbackHandler):
         try:
             catalog = await load_catalog()
             now = datetime.now(UTC)
+            source = credential_source_from_tags(kwargs.get("tags"))
             rows = [
                 row
                 for message in messages
-                if (row := usage_row(message, self.attribution, catalog, now))
+                if (row := usage_row(message, self.attribution, catalog, now, source))
             ]
             if not rows:
                 return

@@ -59,6 +59,7 @@ from app.threads.schemas import (
     ThreadSort,
     ThreadStartCreate,
 )
+from app.usage.repository import UsageRepository
 from app.users.models import UserDB
 from app.users.repository import UserRepository
 from app.workspaces.dependencies import get_active_workspace_id
@@ -214,7 +215,13 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             sort=sort,
             direction=direction,
         )
-        return Page.build([_thread_with_agent(*row) for row in rows], total, page)
+        threads = [_thread_with_agent(*row) for row in rows]
+        used_sources = await UsageRepository(self.db).credential_sources_by_thread(
+            [thread.id for thread in threads]
+        )
+        for thread in threads:
+            thread.used_credential_sources = used_sources.get(thread.id, [])
+        return Page.build(threads, total, page)
 
     async def list_for_agent(
         self,

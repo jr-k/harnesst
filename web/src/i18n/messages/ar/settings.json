@@ -646,6 +646,7 @@
 			"complete": "مكتملة",
 			"read": "مقروءة"
 		},
+		"billingEstimated": "{mode} (تقديري)",
 		"markRead": "تعليم كمقروءة",
 		"markUnread": "تعليم كغير مقروءة",
 		"markReadLabel": "تعليم المحادثة كمقروءة",

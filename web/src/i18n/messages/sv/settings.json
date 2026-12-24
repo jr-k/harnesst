@@ -646,6 +646,7 @@
 			"complete": "Slutförd",
 			"read": "Läst"
 		},
+		"billingEstimated": "{mode} (uppskattat)",
 		"markRead": "Markera som läst",
 		"markUnread": "Markera som oläst",
 		"markReadLabel": "Markera konversationen som läst",

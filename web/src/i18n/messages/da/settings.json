@@ -646,6 +646,7 @@
 			"complete": "Fuldført",
 			"read": "Læst"
 		},
+		"billingEstimated": "{mode} (anslået)",
 		"markRead": "Markér som læst",
 		"markUnread": "Markér som ulæst",
 		"markReadLabel": "Markér samtalen som læst",

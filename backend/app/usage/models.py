@@ -77,6 +77,11 @@ class LLMUsageDB(BaseDBModel, table=True):
     model_id: str | None = Field(
         default=None, sa_column=Column(String(255), nullable=True)
     )
+    # Which credential paid (`ModelCredentialSource`); NULL on calls recorded
+    # before it was tracked and on imported history.
+    credential_source: str | None = Field(
+        default=None, sa_column=Column(String(16), nullable=True)
+    )
     # Disjoint buckets: uncached input + cache read + cache write + output = total.
     input_tokens: int = Field(default=0, sa_column=_tokens_column())
     cache_read_tokens: int = Field(default=0, sa_column=_tokens_column())

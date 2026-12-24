@@ -169,6 +169,10 @@ class ThreadResponse(ThreadBase):
     agent_image_revision: UUID | None = None
     agent_archived: bool = False
     is_unread: bool = False
+    # The credentials that paid for this conversation's recorded model calls,
+    # as opposed to the choice in `credential_source`. Only filled by the
+    # user's thread list; empty when nothing was recorded.
+    used_credential_sources: list[ModelCredentialSource] = Field(default_factory=list)
     # Whether the thread's current model can run right now (whitelist ∧
     # provider key ∧ admin-enabled). Server-computed on the single-thread GET
     # so the frontend can disable the composer without re-deriving the rule;
