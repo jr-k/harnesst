@@ -211,66 +211,52 @@
 			"visibilityName": "Synlighedsfilter for projekter",
 			"completion": {
 				"mixed": {
-					"label": "Blandet",
-					"description": "Viser åbne og fuldførte samtaler"
+					"label": "Blandet"
 				},
 				"uncompleted": {
-					"label": "Ikke fuldført",
-					"description": "Viser kun åbne samtaler"
+					"label": "Ikke fuldført"
 				},
 				"completed": {
-					"label": "Fuldført",
-					"description": "Viser kun fuldførte samtaler"
+					"label": "Fuldført"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Alle samtaler",
-					"description": "Viser samtaler og triggerkørsler"
+					"label": "Alle samtaler"
 				},
 				"conversations": {
-					"label": "Samtaler",
-					"description": "Viser kun samtaler"
+					"label": "Samtaler"
 				},
 				"codebases": {
-					"label": "Kode",
-					"description": "Viser kun kodesamtaler"
+					"label": "Kode"
 				},
 				"triggers": {
-					"label": "Triggerkørsler",
-					"description": "Viser kun triggerkørsler"
+					"label": "Triggerkørsler"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Alle samtaler",
-					"description": "Viser samtaler med og uden projekt"
+					"label": "Alle samtaler"
 				},
 				"inProject": {
-					"label": "I et projekt",
-					"description": "Viser kun samtaler, der hører til et projekt"
+					"label": "I et projekt"
 				},
 				"noProject": {
-					"label": "Intet projekt",
-					"description": "Viser kun samtaler uden projekt"
+					"label": "Intet projekt"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Alle projekter",
-					"description": "Viser projekter med enhver synlighed"
+					"label": "Alle projekter"
 				},
 				"workspace": {
-					"label": "Arbejdsområde",
-					"description": "Viser kun arbejdsområdeprojekter"
+					"label": "Arbejdsområde"
 				},
 				"teams": {
-					"label": "Teams",
-					"description": "Viser kun teamprojekter"
+					"label": "Teams"
 				},
 				"personal": {
-					"label": "Personlig",
-					"description": "Viser kun personlige projekter"
+					"label": "Personlig"
 				}
 			}
 		},

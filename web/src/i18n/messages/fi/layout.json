@@ -211,66 +211,52 @@
 			"visibilityName": "Projektien näkyvyyssuodatin",
 			"completion": {
 				"mixed": {
-					"label": "Kaikki",
-					"description": "Näytetään avoimet ja valmiit keskustelut"
+					"label": "Kaikki"
 				},
 				"uncompleted": {
-					"label": "Keskeneräiset",
-					"description": "Näytetään vain avoimet keskustelut"
+					"label": "Keskeneräiset"
 				},
 				"completed": {
-					"label": "Valmiit",
-					"description": "Näytetään vain valmiit keskustelut"
+					"label": "Valmiit"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Kaikki keskustelut",
-					"description": "Näytetään keskustelut ja laukaisinsuoritukset"
+					"label": "Kaikki keskustelut"
 				},
 				"conversations": {
-					"label": "Keskustelut",
-					"description": "Näytetään vain keskustelut"
+					"label": "Keskustelut"
 				},
 				"codebases": {
-					"label": "Koodi",
-					"description": "Näytetään vain koodikeskustelut"
+					"label": "Koodi"
 				},
 				"triggers": {
-					"label": "Laukaisinsuoritukset",
-					"description": "Näytetään vain laukaisinsuoritukset"
+					"label": "Laukaisinsuoritukset"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Kaikki keskustelut",
-					"description": "Näytetään keskustelut projektin kanssa ja ilman"
+					"label": "Kaikki keskustelut"
 				},
 				"inProject": {
-					"label": "Projektissa",
-					"description": "Näytetään vain projektiin kuuluvat keskustelut"
+					"label": "Projektissa"
 				},
 				"noProject": {
-					"label": "Ei projektia",
-					"description": "Näytetään vain keskustelut ilman projektia"
+					"label": "Ei projektia"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Kaikki projektit",
-					"description": "Näytetään projektit kaikilla näkyvyyksillä"
+					"label": "Kaikki projektit"
 				},
 				"workspace": {
-					"label": "Työtila",
-					"description": "Näytetään vain työtilan projektit"
+					"label": "Työtila"
 				},
 				"teams": {
-					"label": "Tiimit",
-					"description": "Näytetään vain tiimiprojektit"
+					"label": "Tiimit"
 				},
 				"personal": {
-					"label": "Henkilökohtainen",
-					"description": "Näytetään vain henkilökohtaiset projektit"
+					"label": "Henkilökohtainen"
 				}
 			}
 		},

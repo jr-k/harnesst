@@ -546,7 +546,7 @@ class ProjectRepository(BaseRepository[ProjectDB]):
         await self.db.refresh(folder)
         return folder
 
-    async def list_threads(self, project_id: UUID, viewer_id: UUID):
+    def _threads_stmt(self, viewer_id: UUID):
         is_unread = and_(
             col(ThreadDB.completed_at).is_(None),
             or_(
@@ -555,7 +555,7 @@ class ProjectRepository(BaseRepository[ProjectDB]):
                 func.coalesce(ThreadReadStateDB.manually_unread, False).is_(True),
             ),
         )
-        stmt = (
+        return (
             select(
                 ThreadDB,
                 is_unread.label("is_unread"),
@@ -569,16 +569,26 @@ class ProjectRepository(BaseRepository[ProjectDB]):
                 ),
             )
             .outerjoin(TriggerDB, col(TriggerDB.id) == col(ThreadDB.trigger_id))
-            .where(
-                col(ThreadDB.workspace_id) == self.workspace_id,
-                col(ThreadDB.project_id) == project_id,
-                col(ThreadDB.archived_at).is_(None),
-            )
+            .where(col(ThreadDB.workspace_id) == self.workspace_id)
             .order_by(
                 col(ThreadDB.project_position).asc().nulls_first(),
                 col(ThreadDB.created_at).desc(),
                 col(ThreadDB.id),
             )
+        )
+
+    async def list_threads(self, project_id: UUID, viewer_id: UUID):
+        stmt = self._threads_stmt(viewer_id).where(
+            col(ThreadDB.project_id) == project_id,
+            col(ThreadDB.archived_at).is_(None),
+        )
+        result = await self.db.execute(stmt)
+        return result.all()
+
+    async def list_archived_threads(self, project_ids: list[UUID], viewer_id: UUID):
+        stmt = self._threads_stmt(viewer_id).where(
+            col(ThreadDB.project_id).in_(project_ids),
+            col(ThreadDB.archived_at).is_not(None),
         )
         result = await self.db.execute(stmt)
         return result.all()

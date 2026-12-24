@@ -211,66 +211,52 @@
 			"visibilityName": "Synlighetsfilter for prosjekter",
 			"completion": {
 				"mixed": {
-					"label": "Blandet",
-					"description": "Viser åpne og fullførte samtaler"
+					"label": "Blandet"
 				},
 				"uncompleted": {
-					"label": "Ikke fullført",
-					"description": "Viser bare åpne samtaler"
+					"label": "Ikke fullført"
 				},
 				"completed": {
-					"label": "Fullført",
-					"description": "Viser bare fullførte samtaler"
+					"label": "Fullført"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Alle samtaler",
-					"description": "Viser samtaler og utløserkjøringer"
+					"label": "Alle samtaler"
 				},
 				"conversations": {
-					"label": "Samtaler",
-					"description": "Viser bare samtaler"
+					"label": "Samtaler"
 				},
 				"codebases": {
-					"label": "Kode",
-					"description": "Viser bare kodesamtaler"
+					"label": "Kode"
 				},
 				"triggers": {
-					"label": "Utløserkjøringer",
-					"description": "Viser bare utløserkjøringer"
+					"label": "Utløserkjøringer"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Alle samtaler",
-					"description": "Viser samtaler med og uten prosjekt"
+					"label": "Alle samtaler"
 				},
 				"inProject": {
-					"label": "I et prosjekt",
-					"description": "Viser bare samtaler som hører til et prosjekt"
+					"label": "I et prosjekt"
 				},
 				"noProject": {
-					"label": "Ingen prosjekt",
-					"description": "Viser bare samtaler uten prosjekt"
+					"label": "Ingen prosjekt"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Alle prosjekter",
-					"description": "Viser prosjekter med alle synligheter"
+					"label": "Alle prosjekter"
 				},
 				"workspace": {
-					"label": "Arbeidsområde",
-					"description": "Viser bare arbeidsområdeprosjekter"
+					"label": "Arbeidsområde"
 				},
 				"teams": {
-					"label": "Team",
-					"description": "Viser bare teamprosjekter"
+					"label": "Team"
 				},
 				"personal": {
-					"label": "Personlig",
-					"description": "Viser bare personlige prosjekter"
+					"label": "Personlig"
 				}
 			}
 		},

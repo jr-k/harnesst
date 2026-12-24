@@ -3,6 +3,7 @@ import { Thread } from "@/types/threads";
 import { RunTerminalStatus } from "@/types/runs";
 import { toApiError } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
@@ -42,8 +43,8 @@ interface ThreadsState {
 		folderId: string | null,
 	) => Promise<Thread>;
 	setThreadCompleted: (threadId: string, completed: boolean) => Promise<Thread>;
-	/** The loaded pages only hold unarchived threads: archiving drops the
-	 * thread from them. An unarchived thread returns with the next
+	/** Archiving drops the thread from the loaded pages, unless the sidebar
+	 * shows archived threads. An unarchived thread returns with the next
 	 * `refreshThreads`, which the caller runs once for a whole batch. */
 	setThreadArchived: (threadId: string, archived: boolean) => Promise<Thread>;
 	setThreadReadState: (threadId: string, isUnread: boolean) => Promise<void>;
@@ -61,6 +62,10 @@ const loadFirstPageAfterPrevious = (load: () => Promise<void>) => {
 	firstPageLoad = firstPageLoad.then(load, load);
 	return firstPageLoad;
 };
+
+/** Which threads the loaded pages hold, as the sidebar's toggle asks. */
+const archivedParam = () =>
+	useArchivedThreadsStore.getState().showArchived ? "all" : "unarchived";
 
 type ThreadLists = Pick<ThreadsState, "threads" | "tabThreads">;
 
@@ -140,6 +145,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					limit: PAGE_SIZE,
 					offset: 0,
 					order: "activity",
+					archived: archivedParam(),
 				});
 				if (isCurrentWorkspaceGeneration(generation)) {
 					set({ threads: page.items, total: page.total, isInitialized: true });
@@ -157,6 +163,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					limit: PAGE_SIZE,
 					offset: 0,
 					order: "activity",
+					archived: archivedParam(),
 				});
 				if (!isCurrentWorkspaceGeneration(generation)) return;
 				set((state) => {
@@ -182,13 +189,17 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 		const { threads, total, isLoadingMore } = get();
 		if (isLoadingMore || threads.length >= total) return;
 		set({ isLoadingMore: true });
+		const archived = archivedParam();
 		try {
 			const page = await threadsApi.listThreads({
 				limit: PAGE_SIZE,
 				offset: threads.length,
 				order: "activity",
+				archived,
 			});
 			if (!isCurrentWorkspaceGeneration(generation)) return;
+			// Toggled meanwhile: the refreshed list has other offsets.
+			if (archived !== archivedParam()) return;
 			set((state) => {
 				const seen = new Set(state.threads.map((t) => t.id));
 				const fresh = page.items.filter((t) => !seen.has(t.id));
@@ -306,7 +317,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 	},
 	setThreadArchived: async (threadId, archived) => {
 		const updated = await threadsApi.updateThreadArchive(threadId, archived);
-		if (!archived) {
+		if (!archived || useArchivedThreadsStore.getState().showArchived) {
 			set((state) => patchThread(state, threadId, (thread) => ({ ...thread, ...updated })));
 			return updated;
 		}
@@ -331,9 +342,10 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 			(thread) => thread.id === threadId,
 		);
 		const projects = useProjectsStore.getState();
-		const previousProjectThread = projects.tree
-			.flatMap((project) => project.threads)
-			.find((thread) => thread.id === threadId);
+		const previousProjectThread = [
+			...projects.tree.flatMap((project) => project.threads),
+			...projects.archivedThreads,
+		].find((thread) => thread.id === threadId);
 		set((state) => patchThread(state, threadId, (thread) => ({ ...thread, isUnread })));
 		projects.setThreadReadState(threadId, isUnread);
 		try {

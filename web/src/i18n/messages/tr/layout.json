@@ -211,66 +211,52 @@
 			"visibilityName": "Proje görünürlük filtresi",
 			"completion": {
 				"mixed": {
-					"label": "Karışık",
-					"description": "Açık ve tamamlanmış sohbetler gösteriliyor"
+					"label": "Karışık"
 				},
 				"uncompleted": {
-					"label": "Tamamlanmamış",
-					"description": "Yalnızca açık sohbetler gösteriliyor"
+					"label": "Tamamlanmamış"
 				},
 				"completed": {
-					"label": "Tamamlanmış",
-					"description": "Yalnızca tamamlanmış sohbetler gösteriliyor"
+					"label": "Tamamlanmış"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Tüm sohbetler",
-					"description": "Sohbetler ve tetikleyici çalıştırmaları gösteriliyor"
+					"label": "Tüm sohbetler"
 				},
 				"conversations": {
-					"label": "Sohbetler",
-					"description": "Yalnızca sohbetler gösteriliyor"
+					"label": "Sohbetler"
 				},
 				"codebases": {
-					"label": "Kod",
-					"description": "Yalnızca kod konuşmaları gösteriliyor"
+					"label": "Kod"
 				},
 				"triggers": {
-					"label": "Tetikleyici çalıştırmaları",
-					"description": "Yalnızca tetikleyici çalıştırmaları gösteriliyor"
+					"label": "Tetikleyici çalıştırmaları"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Tüm sohbetler",
-					"description": "Projesi olan ve olmayan sohbetler gösteriliyor"
+					"label": "Tüm sohbetler"
 				},
 				"inProject": {
-					"label": "Bir projede",
-					"description": "Yalnızca bir projeye ait sohbetler gösteriliyor"
+					"label": "Bir projede"
 				},
 				"noProject": {
-					"label": "Proje yok",
-					"description": "Yalnızca projesi olmayan sohbetler gösteriliyor"
+					"label": "Proje yok"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Tüm projeler",
-					"description": "Her görünürlükteki projeler gösteriliyor"
+					"label": "Tüm projeler"
 				},
 				"workspace": {
-					"label": "Çalışma alanı",
-					"description": "Yalnızca çalışma alanı projeleri gösteriliyor"
+					"label": "Çalışma alanı"
 				},
 				"teams": {
-					"label": "Ekipler",
-					"description": "Yalnızca ekip projeleri gösteriliyor"
+					"label": "Ekipler"
 				},
 				"personal": {
-					"label": "Kişisel",
-					"description": "Yalnızca kişisel projeler gösteriliyor"
+					"label": "Kişisel"
 				}
 			}
 		},

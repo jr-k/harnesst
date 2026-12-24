@@ -211,66 +211,52 @@
 			"visibilityName": "项目可见性筛选",
 			"completion": {
 				"mixed": {
-					"label": "全部",
-					"description": "显示进行中和已完成的对话"
+					"label": "全部"
 				},
 				"uncompleted": {
-					"label": "未完成",
-					"description": "仅显示进行中的对话"
+					"label": "未完成"
 				},
 				"completed": {
-					"label": "已完成",
-					"description": "仅显示已完成的对话"
+					"label": "已完成"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "全部对话",
-					"description": "显示对话和触发器运行"
+					"label": "全部对话"
 				},
 				"conversations": {
-					"label": "对话",
-					"description": "仅显示对话"
+					"label": "对话"
 				},
 				"codebases": {
-					"label": "代码",
-					"description": "仅显示代码对话"
+					"label": "代码"
 				},
 				"triggers": {
-					"label": "触发器运行",
-					"description": "仅显示触发器运行"
+					"label": "触发器运行"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "全部对话",
-					"description": "显示属于和不属于项目的对话"
+					"label": "全部对话"
 				},
 				"inProject": {
-					"label": "在项目中",
-					"description": "仅显示属于项目的对话"
+					"label": "在项目中"
 				},
 				"noProject": {
-					"label": "无项目",
-					"description": "仅显示不属于任何项目的对话"
+					"label": "无项目"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "全部项目",
-					"description": "显示所有可见性的项目"
+					"label": "全部项目"
 				},
 				"workspace": {
-					"label": "工作区",
-					"description": "仅显示工作区项目"
+					"label": "工作区"
 				},
 				"teams": {
-					"label": "团队",
-					"description": "仅显示团队项目"
+					"label": "团队"
 				},
 				"personal": {
-					"label": "个人",
-					"description": "仅显示个人项目"
+					"label": "个人"
 				}
 			}
 		},

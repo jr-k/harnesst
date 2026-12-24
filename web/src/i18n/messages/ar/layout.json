@@ -211,66 +211,52 @@
 			"visibilityName": "عامل تصفية ظهور المشاريع",
 			"completion": {
 				"mixed": {
-					"label": "الكل",
-					"description": "عرض المحادثات المفتوحة والمكتملة"
+					"label": "الكل"
 				},
 				"uncompleted": {
-					"label": "غير المكتملة",
-					"description": "عرض المحادثات المفتوحة فقط"
+					"label": "غير المكتملة"
 				},
 				"completed": {
-					"label": "المكتملة",
-					"description": "عرض المحادثات المكتملة فقط"
+					"label": "المكتملة"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "كل المحادثات",
-					"description": "عرض المحادثات وتشغيلات المُشغِّلات"
+					"label": "كل المحادثات"
 				},
 				"conversations": {
-					"label": "المحادثات",
-					"description": "عرض المحادثات فقط"
+					"label": "المحادثات"
 				},
 				"codebases": {
-					"label": "الكود",
-					"description": "عرض محادثات الكود فقط"
+					"label": "الكود"
 				},
 				"triggers": {
-					"label": "تشغيلات المُشغِّلات",
-					"description": "عرض تشغيلات المُشغِّلات فقط"
+					"label": "تشغيلات المُشغِّلات"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "كل المحادثات",
-					"description": "عرض المحادثات التابعة لمشروع وغير التابعة"
+					"label": "كل المحادثات"
 				},
 				"inProject": {
-					"label": "ضمن مشروع",
-					"description": "عرض المحادثات التابعة لمشروع فقط"
+					"label": "ضمن مشروع"
 				},
 				"noProject": {
-					"label": "بلا مشروع",
-					"description": "عرض المحادثات غير التابعة لأي مشروع فقط"
+					"label": "بلا مشروع"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "كل المشاريع",
-					"description": "عرض المشاريع بكل مستويات الظهور"
+					"label": "كل المشاريع"
 				},
 				"workspace": {
-					"label": "مساحة العمل",
-					"description": "عرض مشاريع مساحة العمل فقط"
+					"label": "مساحة العمل"
 				},
 				"teams": {
-					"label": "الفرق",
-					"description": "عرض مشاريع الفرق فقط"
+					"label": "الفرق"
 				},
 				"personal": {
-					"label": "شخصي",
-					"description": "عرض المشاريع الشخصية فقط"
+					"label": "شخصي"
 				}
 			}
 		},

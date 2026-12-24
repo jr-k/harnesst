@@ -41,6 +41,7 @@ from app.projects.runtime import (
     text_copy_path,
 )
 from app.projects.schemas import (
+    ProjectArchivedThreadRow,
     ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
@@ -86,6 +87,7 @@ from app.realtime.schemas import WorkspaceEventKind
 from app.realtime.service import stage_workspace_event
 from app.service import BaseService
 from app.teams.repository import TeamRepository
+from app.threads.models import ThreadDB
 from app.threads.transcripts import load_transcripts
 from app.triggers.models import TriggerDB
 from app.users.models import UserDB, WorkspaceRole
@@ -420,6 +422,31 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             response.relation_targets = links.resolve(refs, catalog)
         return response
 
+    @staticmethod
+    def _thread_row(
+        thread: ThreadDB, is_unread: bool, trigger_name: str | None, user: UserDB
+    ) -> ProjectThreadRow:
+        assert thread.created_at is not None  # set by the database
+        owned = thread.user_id == user.id
+        owned_or_admin = owned or user.role == WorkspaceRole.admin
+        return ProjectThreadRow(
+            id=thread.id,
+            agent_id=thread.agent_id,
+            title=thread.first_message_content,
+            source=thread.source,
+            completed_at=thread.completed_at,
+            folder_id=thread.folder_id,
+            trigger_id=thread.trigger_id,
+            trigger_name=trigger_name,
+            can_manage=owned,
+            can_complete=owned_or_admin,
+            can_delete=owned_or_admin,
+            is_unread=is_unread,
+            last_run_status=thread.last_run_status,
+            position=thread.project_position,
+            created_at=thread.created_at,
+        )
+
     async def _tree_response(
         self, project: ProjectResponse, user: UserDB
     ) -> ProjectTreeResponse:
@@ -432,25 +459,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
                 ProjectFolderResponse.model_validate(folder) for folder in folders
             ],
             threads=[
-                ProjectThreadRow(
-                    id=thread.id,
-                    agent_id=thread.agent_id,
-                    title=thread.first_message_content,
-                    source=thread.source,
-                    completed_at=thread.completed_at,
-                    folder_id=thread.folder_id,
-                    trigger_id=thread.trigger_id,
-                    trigger_name=trigger_name,
-                    can_manage=thread.user_id == user.id,
-                    can_complete=thread.user_id == user.id
-                    or user.role == WorkspaceRole.admin,
-                    can_delete=thread.user_id == user.id
-                    or user.role == WorkspaceRole.admin,
-                    is_unread=is_unread,
-                    last_run_status=thread.last_run_status,
-                    position=thread.project_position,
-                    created_at=thread.created_at,
-                )
+                self._thread_row(thread, is_unread, trigger_name, user)
                 for thread, is_unread, trigger_name in threads
             ],
             triggers=[
@@ -554,6 +563,24 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
     async def tree(self, user: UserDB) -> builtins.list[ProjectTreeResponse]:
         projects = await self.list(user)
         return [await self._tree_response(project, user) for project in projects]
+
+    async def archived_threads(
+        self, user: UserDB
+    ) -> builtins.list[ProjectArchivedThreadRow]:
+        """The archived conversations the trees leave out, across the caller's
+        visible projects."""
+        projects = await self.list(user)
+        rows = await self.repository.list_archived_threads(
+            [project.id for project in projects], user.id
+        )
+        return [
+            ProjectArchivedThreadRow(
+                **self._thread_row(thread, is_unread, trigger_name, user).model_dump(),
+                project_id=thread.project_id,
+                archived_at=thread.archived_at,
+            )
+            for thread, is_unread, trigger_name in rows
+        ]
 
     async def order(
         self, data: ProjectOrder, user: UserDB

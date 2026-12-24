@@ -211,66 +211,52 @@
 			"visibilityName": "Filtro de visibilidad de proyectos",
 			"completion": {
 				"mixed": {
-					"label": "Todas",
-					"description": "Se muestran conversaciones abiertas y completadas"
+					"label": "Todas"
 				},
 				"uncompleted": {
-					"label": "Sin completar",
-					"description": "Solo se muestran conversaciones abiertas"
+					"label": "Sin completar"
 				},
 				"completed": {
-					"label": "Completadas",
-					"description": "Solo se muestran conversaciones completadas"
+					"label": "Completadas"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Todo",
-					"description": "Se muestran conversaciones y ejecuciones de disparadores"
+					"label": "Todo"
 				},
 				"conversations": {
-					"label": "Conversaciones",
-					"description": "Solo se muestran conversaciones"
+					"label": "Conversaciones"
 				},
 				"codebases": {
-					"label": "Código",
-					"description": "Solo se muestran las conversaciones de código"
+					"label": "Código"
 				},
 				"triggers": {
-					"label": "Ejecuciones de disparadores",
-					"description": "Solo se muestran ejecuciones de disparadores"
+					"label": "Ejecuciones de disparadores"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Todo",
-					"description": "Se muestran conversaciones con y sin proyecto"
+					"label": "Todo"
 				},
 				"inProject": {
-					"label": "En un proyecto",
-					"description": "Solo se muestran conversaciones que pertenecen a un proyecto"
+					"label": "En un proyecto"
 				},
 				"noProject": {
-					"label": "Sin proyecto",
-					"description": "Solo se muestran conversaciones sin proyecto"
+					"label": "Sin proyecto"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Todos los proyectos",
-					"description": "Se muestran proyectos de todas las visibilidades"
+					"label": "Todos los proyectos"
 				},
 				"workspace": {
-					"label": "Espacio de trabajo",
-					"description": "Solo se muestran proyectos del espacio de trabajo"
+					"label": "Espacio de trabajo"
 				},
 				"teams": {
-					"label": "Equipos",
-					"description": "Solo se muestran proyectos de equipo"
+					"label": "Equipos"
 				},
 				"personal": {
-					"label": "Personal",
-					"description": "Solo se muestran proyectos personales"
+					"label": "Personal"
 				}
 			}
 		},

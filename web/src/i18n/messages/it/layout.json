@@ -211,66 +211,52 @@
 			"visibilityName": "Filtro di visibilità dei progetti",
 			"completion": {
 				"mixed": {
-					"label": "Tutte",
-					"description": "Vengono mostrate le conversazioni aperte e completate"
+					"label": "Tutte"
 				},
 				"uncompleted": {
-					"label": "Non completate",
-					"description": "Vengono mostrate solo le conversazioni aperte"
+					"label": "Non completate"
 				},
 				"completed": {
-					"label": "Completate",
-					"description": "Vengono mostrate solo le conversazioni completate"
+					"label": "Completate"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Tutto",
-					"description": "Vengono mostrate conversazioni ed esecuzioni dei trigger"
+					"label": "Tutto"
 				},
 				"conversations": {
-					"label": "Conversazioni",
-					"description": "Vengono mostrate solo le conversazioni"
+					"label": "Conversazioni"
 				},
 				"codebases": {
-					"label": "Codice",
-					"description": "Vengono mostrate solo le conversazioni sul codice"
+					"label": "Codice"
 				},
 				"triggers": {
-					"label": "Esecuzioni dei trigger",
-					"description": "Vengono mostrate solo le esecuzioni dei trigger"
+					"label": "Esecuzioni dei trigger"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Tutto",
-					"description": "Vengono mostrate le conversazioni con e senza progetto"
+					"label": "Tutto"
 				},
 				"inProject": {
-					"label": "In un progetto",
-					"description": "Vengono mostrate solo le conversazioni che appartengono a un progetto"
+					"label": "In un progetto"
 				},
 				"noProject": {
-					"label": "Senza progetto",
-					"description": "Vengono mostrate solo le conversazioni senza progetto"
+					"label": "Senza progetto"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Tutti i progetti",
-					"description": "Vengono mostrati i progetti di ogni visibilità"
+					"label": "Tutti i progetti"
 				},
 				"workspace": {
-					"label": "Workspace",
-					"description": "Vengono mostrati solo i progetti del workspace"
+					"label": "Workspace"
 				},
 				"teams": {
-					"label": "Team",
-					"description": "Vengono mostrati solo i progetti di team"
+					"label": "Team"
 				},
 				"personal": {
-					"label": "Personale",
-					"description": "Vengono mostrati solo i progetti personali"
+					"label": "Personale"
 				}
 			}
 		},

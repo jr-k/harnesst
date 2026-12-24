@@ -211,66 +211,52 @@
 			"visibilityName": "Filtro de visibilidade dos projetos",
 			"completion": {
 				"mixed": {
-					"label": "Todas",
-					"description": "Mostrando conversas abertas e concluídas"
+					"label": "Todas"
 				},
 				"uncompleted": {
-					"label": "Não concluídas",
-					"description": "Mostrando apenas conversas abertas"
+					"label": "Não concluídas"
 				},
 				"completed": {
-					"label": "Concluídas",
-					"description": "Mostrando apenas conversas concluídas"
+					"label": "Concluídas"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Todas as conversas",
-					"description": "Mostrando conversas e execuções de gatilhos"
+					"label": "Todas as conversas"
 				},
 				"conversations": {
-					"label": "Conversas",
-					"description": "Mostrando apenas conversas"
+					"label": "Conversas"
 				},
 				"codebases": {
-					"label": "Código",
-					"description": "Mostrando apenas conversas de código"
+					"label": "Código"
 				},
 				"triggers": {
-					"label": "Execuções de gatilhos",
-					"description": "Mostrando apenas execuções de gatilhos"
+					"label": "Execuções de gatilhos"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Todas as conversas",
-					"description": "Mostrando conversas com e sem projeto"
+					"label": "Todas as conversas"
 				},
 				"inProject": {
-					"label": "Em um projeto",
-					"description": "Mostrando apenas conversas que pertencem a um projeto"
+					"label": "Em um projeto"
 				},
 				"noProject": {
-					"label": "Sem projeto",
-					"description": "Mostrando apenas conversas sem projeto"
+					"label": "Sem projeto"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Todos os projetos",
-					"description": "Mostrando projetos de todas as visibilidades"
+					"label": "Todos os projetos"
 				},
 				"workspace": {
-					"label": "Espaço de trabalho",
-					"description": "Mostrando apenas projetos do espaço de trabalho"
+					"label": "Espaço de trabalho"
 				},
 				"teams": {
-					"label": "Equipas",
-					"description": "Mostrando apenas projetos de equipa"
+					"label": "Equipas"
 				},
 				"personal": {
-					"label": "Pessoal",
-					"description": "Mostrando apenas projetos pessoais"
+					"label": "Pessoal"
 				}
 			}
 		},

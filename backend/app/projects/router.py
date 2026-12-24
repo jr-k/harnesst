@@ -19,6 +19,7 @@ from app.auth.dependencies import get_current_user
 from app.database import get_db
 from app.projects.documents import MAX_DOCUMENT_BYTES
 from app.projects.schemas import (
+    ProjectArchivedThreadRow,
     ProjectArrange,
     ProjectConfigResponse,
     ProjectConfigUpdate,
@@ -69,6 +70,14 @@ async def get_project_tree(
     service: ProjectService = Depends(get_project_service),
 ) -> list[ProjectTreeResponse]:
     return await service.tree(user)
+
+
+@router.get("/archived-threads", response_model=list[ProjectArchivedThreadRow])
+async def list_archived_project_threads(
+    user: UserDB = Depends(get_current_user),
+    service: ProjectService = Depends(get_project_service),
+) -> list[ProjectArchivedThreadRow]:
+    return await service.archived_threads(user)
 
 
 @router.get("/", response_model=list[ProjectResponse])

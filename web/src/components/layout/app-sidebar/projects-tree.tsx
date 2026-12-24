@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import {
 	AlarmClock,
 	Archive,
+	ArchiveRestore,
 	Check,
 	CircleCheck,
 	ChevronDown,
@@ -56,11 +57,13 @@ import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useAgentsStore } from "@/stores/agents-store";
+import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
 import type {
+	ArchivedProjectThread,
 	Project,
 	ProjectFolder,
 	ProjectThread,
@@ -103,6 +106,12 @@ function matchesCompletionFilter(
 
 export type ProjectVisibilityFilter = "all" | Project["visibility"];
 
+const NO_ARCHIVED_THREADS: ArchivedProjectThread[] = [];
+
+const isArchived = (
+	thread: ProjectThread | ArchivedProjectThread,
+): thread is ArchivedProjectThread => "archivedAt" in thread;
+
 type FolderDialogState = {
 	project: ProjectTree;
 	folder: ProjectFolder | null;
@@ -127,6 +136,13 @@ export function ProjectsTree({
 	const workspaceId =
 		useWorkspacesStore((state) => state.activeWorkspaceId) ?? "unknown";
 	const projects = useProjectsStore((state) => state.tree);
+	const showArchived = useArchivedThreadsStore((state) => state.showArchived);
+	const loadedArchivedThreads = useProjectsStore(
+		(state) => state.archivedThreads,
+	);
+	const archivedThreads = showArchived
+		? loadedArchivedThreads
+		: NO_ARCHIVED_THREADS;
 	const projectOrder = useMemo(
 		() => projects.map((project) => project.id),
 		[projects],
@@ -399,8 +415,11 @@ export function ProjectsTree({
 					const { project } = entry;
 					const isOpen = expanded.has(project.id);
 					const isActive = activeProjectId === project.id;
+					const projectArchivedThreads = archivedThreads.filter(
+						(thread) => thread.projectId === project.id,
+					);
 					const count =
-						project.threads.filter((thread) =>
+						[...project.threads, ...projectArchivedThreads].filter((thread) =>
 							matchesCompletionFilter(thread, completionFilter),
 						).length + project.triggers.length;
 					return (
@@ -542,6 +561,7 @@ export function ProjectsTree({
 								<div className="ml-[15px] border-l border-sidebar-border pl-1.5 pt-px">
 									<ProjectResources
 										project={project}
+										archivedThreads={projectArchivedThreads}
 										folderId={null}
 										depth={0}
 										completionFilter={completionFilter}
@@ -569,7 +589,7 @@ export function ProjectsTree({
 											void toggleCompletion(thread);
 										}}
 										onArchiveThread={(thread) => {
-											void archiveThreads([thread.id], true);
+											void archiveThreads([thread.id], !isArchived(thread));
 										}}
 										onDeleteThread={
 											canDeleteThreads
@@ -626,6 +646,7 @@ export function ProjectsTree({
 
 function ProjectResources({
 	project,
+	archivedThreads,
 	folderId,
 	depth,
 	completionFilter,
@@ -645,6 +666,8 @@ function ProjectResources({
 	closeMobile,
 }: {
 	project: ProjectTree;
+	/** Kept out of `project`, whose content drag and drop ranks. */
+	archivedThreads: ArchivedProjectThread[];
 	folderId: string | null;
 	depth: number;
 	completionFilter: ThreadCompletionFilter;
@@ -681,7 +704,7 @@ function ProjectResources({
 				.sort(compareFolders),
 		[folderId, project.folders],
 	);
-	const threads = project.threads
+	const threads = [...project.threads, ...archivedThreads]
 		.filter(
 			(thread) =>
 				thread.folderId === folderId &&
@@ -709,6 +732,7 @@ function ProjectResources({
 
 	const renderThread = (thread: ProjectThread, grouped = false) => {
 		const owned = thread.canManage;
+		const archived = isArchived(thread);
 		const title = thread.title?.trim() || tThread("untitled");
 		const active =
 			pathname === `/agents/${thread.agentId}/chat/${thread.id}`;
@@ -716,12 +740,12 @@ function ProjectResources({
 			<li key={thread.id} className="group/resource">
 				<ProjectDndRow
 					drag={
-						owned || project.canManage
+						!archived && (owned || project.canManage)
 							? { kind: "thread", projectId: project.id, thread }
 							: null
 					}
 					drop={
-						grouped
+						grouped || archived
 							? null
 							: {
 									key: `sidebar:thread:${thread.id}`,
@@ -759,7 +783,22 @@ function ProjectResources({
 								<Check className="size-2.5" strokeWidth={3} />
 							</span>
 						)}
-						<span className="truncate text-sidebar-foreground">{title}</span>
+						<span
+							className={cn(
+								"truncate",
+								archived ? "text-sidebar-muted" : "text-sidebar-foreground",
+							)}
+						>
+							{title}
+						</span>
+						{archived && (
+							<Archive
+								aria-label={tThread("archived")}
+								className="size-3 shrink-0 text-sidebar-muted"
+							>
+								<title>{tThread("archived")}</title>
+							</Archive>
+						)}
 						{thread.isUnread && <ThreadUnreadBadge />}
 						<ThreadAwaitingBadge
 							threadId={thread.id}
@@ -842,8 +881,10 @@ function ProjectResources({
 							...(thread.canDelete
 								? [
 										{
-											label: tThread("archiveConversation"),
-											icon: <Archive />,
+											label: archived
+												? tThread("unarchiveConversation")
+												: tThread("archiveConversation"),
+											icon: archived ? <ArchiveRestore /> : <Archive />,
 											onClick: () => {
 												onArchiveThread(thread);
 											},
@@ -1090,6 +1131,7 @@ function ProjectResources({
 							<div className="ml-[10px] border-l border-sidebar-border pl-1.5 pt-px">
 								<ProjectResources
 									project={project}
+									archivedThreads={archivedThreads}
 									folderId={folder.id}
 									depth={depth + 1}
 									completionFilter={completionFilter}

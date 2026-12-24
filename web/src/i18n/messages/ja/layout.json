@@ -211,66 +211,52 @@
 			"visibilityName": "プロジェクトの公開範囲フィルター",
 			"completion": {
 				"mixed": {
-					"label": "すべて",
-					"description": "未完了と完了済みの会話を表示しています"
+					"label": "すべて"
 				},
 				"uncompleted": {
-					"label": "未完了",
-					"description": "未完了の会話のみを表示しています"
+					"label": "未完了"
 				},
 				"completed": {
-					"label": "完了済み",
-					"description": "完了済みの会話のみを表示しています"
+					"label": "完了済み"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "すべての会話",
-					"description": "会話とトリガーの実行を表示しています"
+					"label": "すべての会話"
 				},
 				"conversations": {
-					"label": "会話",
-					"description": "会話のみを表示しています"
+					"label": "会話"
 				},
 				"codebases": {
-					"label": "コード",
-					"description": "コードの会話のみ表示中"
+					"label": "コード"
 				},
 				"triggers": {
-					"label": "トリガーの実行",
-					"description": "トリガーの実行のみを表示しています"
+					"label": "トリガーの実行"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "すべての会話",
-					"description": "プロジェクトの有無にかかわらず会話を表示しています"
+					"label": "すべての会話"
 				},
 				"inProject": {
-					"label": "プロジェクト内",
-					"description": "プロジェクトに属する会話のみを表示しています"
+					"label": "プロジェクト内"
 				},
 				"noProject": {
-					"label": "プロジェクトなし",
-					"description": "プロジェクトに属さない会話のみを表示しています"
+					"label": "プロジェクトなし"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "すべてのプロジェクト",
-					"description": "すべての公開範囲のプロジェクトを表示"
+					"label": "すべてのプロジェクト"
 				},
 				"workspace": {
-					"label": "ワークスペース",
-					"description": "ワークスペースのプロジェクトのみ表示"
+					"label": "ワークスペース"
 				},
 				"teams": {
-					"label": "チーム",
-					"description": "チームのプロジェクトのみ表示"
+					"label": "チーム"
 				},
 				"personal": {
-					"label": "個人",
-					"description": "個人のプロジェクトのみ表示"
+					"label": "個人"
 				}
 			}
 		},

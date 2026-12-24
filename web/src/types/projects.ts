@@ -103,6 +103,12 @@ export interface ProjectThread {
 	createdAt: string;
 }
 
+/** Left out of the project trees; listed apart when the sidebar shows them. */
+export interface ArchivedProjectThread extends ProjectThread {
+	projectId: string;
+	archivedAt: string;
+}
+
 /** The whole ordered content of one level, by kind. */
 export interface ProjectArrange {
 	/** The level; null is the project root. */

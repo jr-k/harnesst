@@ -574,6 +574,11 @@ class ProjectThreadRow(SQLModel):
     created_at: datetime
 
 
+class ProjectArchivedThreadRow(ProjectThreadRow):
+    project_id: UUID
+    archived_at: datetime
+
+
 class ProjectTriggerRow(SQLModel):
     id: UUID
     name: str

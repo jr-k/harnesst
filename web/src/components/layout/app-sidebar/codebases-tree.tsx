@@ -93,7 +93,7 @@ export function CodebasesTree({
 	const threadsByCodebase = useMemo(() => {
 		const grouped = new Map<string, typeof threads>();
 		for (const thread of threads) {
-			if (!thread.codebaseId) continue;
+			if (!thread.codebaseId || thread.archivedAt) continue;
 			const list = grouped.get(thread.codebaseId) ?? [];
 			list.push(thread);
 			grouped.set(thread.codebaseId, list);

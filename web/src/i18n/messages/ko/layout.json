@@ -211,66 +211,52 @@
 			"visibilityName": "프로젝트 공개 범위 필터",
 			"completion": {
 				"mixed": {
-					"label": "전체",
-					"description": "열린 대화와 완료된 대화 표시 중"
+					"label": "전체"
 				},
 				"uncompleted": {
-					"label": "미완료",
-					"description": "열린 대화만 표시 중"
+					"label": "미완료"
 				},
 				"completed": {
-					"label": "완료됨",
-					"description": "완료된 대화만 표시 중"
+					"label": "완료됨"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "모든 대화",
-					"description": "대화와 트리거 실행 표시 중"
+					"label": "모든 대화"
 				},
 				"conversations": {
-					"label": "대화",
-					"description": "대화만 표시 중"
+					"label": "대화"
 				},
 				"codebases": {
-					"label": "코드",
-					"description": "코드 대화만 표시 중"
+					"label": "코드"
 				},
 				"triggers": {
-					"label": "트리거 실행",
-					"description": "트리거 실행만 표시 중"
+					"label": "트리거 실행"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "모든 대화",
-					"description": "프로젝트 유무와 관계없이 대화 표시 중"
+					"label": "모든 대화"
 				},
 				"inProject": {
-					"label": "프로젝트에 있음",
-					"description": "프로젝트에 속한 대화만 표시 중"
+					"label": "프로젝트에 있음"
 				},
 				"noProject": {
-					"label": "프로젝트 없음",
-					"description": "프로젝트가 없는 대화만 표시 중"
+					"label": "프로젝트 없음"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "모든 프로젝트",
-					"description": "모든 공개 범위의 프로젝트를 표시"
+					"label": "모든 프로젝트"
 				},
 				"workspace": {
-					"label": "워크스페이스",
-					"description": "워크스페이스 프로젝트만 표시"
+					"label": "워크스페이스"
 				},
 				"teams": {
-					"label": "팀",
-					"description": "팀 프로젝트만 표시"
+					"label": "팀"
 				},
 				"personal": {
-					"label": "개인",
-					"description": "개인 프로젝트만 표시"
+					"label": "개인"
 				}
 			}
 		},

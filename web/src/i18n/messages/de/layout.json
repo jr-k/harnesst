@@ -211,66 +211,52 @@
 			"visibilityName": "Sichtbarkeitsfilter für Projekte",
 			"completion": {
 				"mixed": {
-					"label": "Alle",
-					"description": "Offene und erledigte Unterhaltungen werden angezeigt"
+					"label": "Alle"
 				},
 				"uncompleted": {
-					"label": "Nicht erledigt",
-					"description": "Nur offene Unterhaltungen werden angezeigt"
+					"label": "Nicht erledigt"
 				},
 				"completed": {
-					"label": "Erledigt",
-					"description": "Nur erledigte Unterhaltungen werden angezeigt"
+					"label": "Erledigt"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Alle",
-					"description": "Unterhaltungen und Trigger-Ausführungen werden angezeigt"
+					"label": "Alle"
 				},
 				"conversations": {
-					"label": "Unterhaltungen",
-					"description": "Nur Unterhaltungen werden angezeigt"
+					"label": "Unterhaltungen"
 				},
 				"codebases": {
-					"label": "Code",
-					"description": "Nur Code-Unterhaltungen werden angezeigt"
+					"label": "Code"
 				},
 				"triggers": {
-					"label": "Trigger-Ausführungen",
-					"description": "Nur Trigger-Ausführungen werden angezeigt"
+					"label": "Trigger-Ausführungen"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Alle",
-					"description": "Unterhaltungen mit und ohne Projekt werden angezeigt"
+					"label": "Alle"
 				},
 				"inProject": {
-					"label": "In einem Projekt",
-					"description": "Nur Unterhaltungen, die zu einem Projekt gehören, werden angezeigt"
+					"label": "In einem Projekt"
 				},
 				"noProject": {
-					"label": "Ohne Projekt",
-					"description": "Nur Unterhaltungen ohne Projekt werden angezeigt"
+					"label": "Ohne Projekt"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Alle Projekte",
-					"description": "Projekte jeder Sichtbarkeit werden angezeigt"
+					"label": "Alle Projekte"
 				},
 				"workspace": {
-					"label": "Arbeitsbereich",
-					"description": "Nur Arbeitsbereich-Projekte werden angezeigt"
+					"label": "Arbeitsbereich"
 				},
 				"teams": {
-					"label": "Teams",
-					"description": "Nur Team-Projekte werden angezeigt"
+					"label": "Teams"
 				},
 				"personal": {
-					"label": "Persönlich",
-					"description": "Nur persönliche Projekte werden angezeigt"
+					"label": "Persönlich"
 				}
 			}
 		},

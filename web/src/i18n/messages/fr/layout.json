@@ -227,68 +227,63 @@
 			"sourceName": "Filtre par origine",
 			"projectName": "Filtre par projet",
 			"visibilityName": "Filtre de visibilité des projets",
+			"archivedName": "Filtre des conversations archivées",
+			"archived": {
+				"hidden": {
+					"label": "Archivées masquées"
+				},
+				"shown": {
+					"label": "Archivées affichées"
+				}
+			},
 			"completion": {
 				"mixed": {
-					"label": "Toutes",
-					"description": "Conversations ouvertes et terminées affichées"
+					"label": "Toutes"
 				},
 				"uncompleted": {
-					"label": "Non terminées",
-					"description": "Seules les conversations ouvertes sont affichées"
+					"label": "Non terminées"
 				},
 				"completed": {
-					"label": "Terminées",
-					"description": "Seules les conversations terminées sont affichées"
+					"label": "Terminées"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Tout",
-					"description": "Conversations, code et exécutions de déclencheurs affichés"
+					"label": "Tout"
 				},
 				"conversations": {
-					"label": "Conversations",
-					"description": "Seules les conversations sont affichées"
+					"label": "Conversations"
 				},
 				"codebases": {
-					"label": "Code",
-					"description": "Seules les conversations de code sont affichées"
+					"label": "Code"
 				},
 				"triggers": {
-					"label": "Exécutions de déclencheurs",
-					"description": "Seules les exécutions de déclencheurs sont affichées"
+					"label": "Exécutions de déclencheurs"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Tout",
-					"description": "Conversations avec ou sans projet affichées"
+					"label": "Tout"
 				},
 				"inProject": {
-					"label": "Dans un projet",
-					"description": "Seules les conversations rattachées à un projet sont affichées"
+					"label": "Dans un projet"
 				},
 				"noProject": {
-					"label": "Sans projet",
-					"description": "Seules les conversations sans projet sont affichées"
+					"label": "Sans projet"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Tous les projets",
-					"description": "Projets de toutes les visibilités affichés"
+					"label": "Tous les projets"
 				},
 				"workspace": {
-					"label": "Espace de travail",
-					"description": "Seuls les projets d’espace de travail sont affichés"
+					"label": "Espace de travail"
 				},
 				"teams": {
-					"label": "Équipes",
-					"description": "Seuls les projets d’équipe sont affichés"
+					"label": "Équipes"
 				},
 				"personal": {
-					"label": "Personnel",
-					"description": "Seuls les projets personnels sont affichés"
+					"label": "Personnel"
 				}
 			}
 		},
@@ -308,6 +303,7 @@
 		"bulkOptionsAria": "Actions groupées pour {count, plural, one {# conversation sélectionnée} other {# conversations sélectionnées}}",
 		"deleteSelected": "Supprimer {count, plural, one {# conversation sélectionnée} other {# conversations sélectionnées}}",
 		"archiveSelected": "Archiver {count, plural, one {# conversation sélectionnée} other {# conversations sélectionnées}}",
+		"unarchiveSelected": "Désarchiver {count, plural, one {# conversation sélectionnée} other {# conversations sélectionnées}}",
 		"viewLabel": "Vue de la barre latérale",
 		"threads": "Conversations",
 		"projects": "Projets",
@@ -321,6 +317,7 @@
 			"empty": "Aucune conversation non lue"
 		},
 		"viewAll": "Voir toutes les conversations",
+		"viewAllProjects": "Voir tous les projets",
 		"archivedAgent": "Agent archivé",
 		"lastRunFailed": "La dernière exécution a échoué",
 		"slackThread": "Conversation lancée depuis Slack",

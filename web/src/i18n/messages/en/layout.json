@@ -227,68 +227,63 @@
 			"sourceName": "Thread source filter",
 			"projectName": "Thread project filter",
 			"visibilityName": "Project visibility filter",
+			"archivedName": "Archived conversations filter",
+			"archived": {
+				"hidden": {
+					"label": "Archived hidden"
+				},
+				"shown": {
+					"label": "Archived shown"
+				}
+			},
 			"completion": {
 				"mixed": {
-					"label": "Mixed",
-					"description": "Showing open and completed conversations"
+					"label": "Mixed"
 				},
 				"uncompleted": {
-					"label": "Uncompleted",
-					"description": "Showing open conversations only"
+					"label": "Uncompleted"
 				},
 				"completed": {
-					"label": "Completed",
-					"description": "Showing completed conversations only"
+					"label": "Completed"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "All threads",
-					"description": "Showing conversations, code and trigger runs"
+					"label": "All threads"
 				},
 				"conversations": {
-					"label": "Conversations",
-					"description": "Showing conversations only"
+					"label": "Conversations"
 				},
 				"codebases": {
-					"label": "Code",
-					"description": "Showing code conversations only"
+					"label": "Code"
 				},
 				"triggers": {
-					"label": "Trigger runs",
-					"description": "Showing trigger runs only"
+					"label": "Trigger runs"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "All threads",
-					"description": "Showing threads with and without a project"
+					"label": "All threads"
 				},
 				"inProject": {
-					"label": "In a project",
-					"description": "Showing threads that belong to a project only"
+					"label": "In a project"
 				},
 				"noProject": {
-					"label": "No project",
-					"description": "Showing threads without a project only"
+					"label": "No project"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "All projects",
-					"description": "Showing projects of every visibility"
+					"label": "All projects"
 				},
 				"workspace": {
-					"label": "Workspace",
-					"description": "Showing workspace projects only"
+					"label": "Workspace"
 				},
 				"teams": {
-					"label": "Teams",
-					"description": "Showing team projects only"
+					"label": "Teams"
 				},
 				"personal": {
-					"label": "Personal",
-					"description": "Showing personal projects only"
+					"label": "Personal"
 				}
 			}
 		},
@@ -308,6 +303,7 @@
 		"bulkOptionsAria": "Bulk options for {count, plural, one {# selected conversation} other {# selected conversations}}",
 		"deleteSelected": "Delete {count, plural, one {# selected conversation} other {# selected conversations}}",
 		"archiveSelected": "Archive {count, plural, one {# selected conversation} other {# selected conversations}}",
+		"unarchiveSelected": "Unarchive {count, plural, one {# selected conversation} other {# selected conversations}}",
 		"viewLabel": "Sidebar view",
 		"threads": "Threads",
 		"projects": "Projects",
@@ -321,6 +317,7 @@
 			"empty": "No unread threads"
 		},
 		"viewAll": "View all threads",
+		"viewAllProjects": "View all projects",
 		"archivedAgent": "Archived agent",
 		"lastRunFailed": "Last run failed",
 		"slackThread": "Thread initiated in Slack",

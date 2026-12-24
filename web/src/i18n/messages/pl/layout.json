@@ -211,66 +211,52 @@
 			"visibilityName": "Filtr widoczności projektów",
 			"completion": {
 				"mixed": {
-					"label": "Wszystkie",
-					"description": "Wyświetlane są otwarte i zakończone rozmowy"
+					"label": "Wszystkie"
 				},
 				"uncompleted": {
-					"label": "Niezakończone",
-					"description": "Wyświetlane są tylko otwarte rozmowy"
+					"label": "Niezakończone"
 				},
 				"completed": {
-					"label": "Zakończone",
-					"description": "Wyświetlane są tylko zakończone rozmowy"
+					"label": "Zakończone"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Wszystkie",
-					"description": "Wyświetlane są rozmowy i uruchomienia wyzwalaczy"
+					"label": "Wszystkie"
 				},
 				"conversations": {
-					"label": "Rozmowy",
-					"description": "Wyświetlane są tylko rozmowy"
+					"label": "Rozmowy"
 				},
 				"codebases": {
-					"label": "Kod",
-					"description": "Wyświetlane są tylko rozmowy o kodzie"
+					"label": "Kod"
 				},
 				"triggers": {
-					"label": "Uruchomienia wyzwalaczy",
-					"description": "Wyświetlane są tylko uruchomienia wyzwalaczy"
+					"label": "Uruchomienia wyzwalaczy"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Wszystkie",
-					"description": "Wyświetlane są rozmowy z projektem i bez projektu"
+					"label": "Wszystkie"
 				},
 				"inProject": {
-					"label": "W projekcie",
-					"description": "Wyświetlane są tylko rozmowy należące do projektu"
+					"label": "W projekcie"
 				},
 				"noProject": {
-					"label": "Bez projektu",
-					"description": "Wyświetlane są tylko rozmowy bez projektu"
+					"label": "Bez projektu"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Wszystkie projekty",
-					"description": "Pokazywane są projekty o każdej widoczności"
+					"label": "Wszystkie projekty"
 				},
 				"workspace": {
-					"label": "Przestrzeń robocza",
-					"description": "Pokazywane są tylko projekty przestrzeni roboczej"
+					"label": "Przestrzeń robocza"
 				},
 				"teams": {
-					"label": "Zespoły",
-					"description": "Pokazywane są tylko projekty zespołowe"
+					"label": "Zespoły"
 				},
 				"personal": {
-					"label": "Osobiste",
-					"description": "Pokazywane są tylko projekty osobiste"
+					"label": "Osobiste"
 				}
 			}
 		},

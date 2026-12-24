@@ -211,66 +211,52 @@
 			"visibilityName": "Synlighetsfilter för projekt",
 			"completion": {
 				"mixed": {
-					"label": "Blandat",
-					"description": "Visar öppna och slutförda konversationer"
+					"label": "Blandat"
 				},
 				"uncompleted": {
-					"label": "Ej slutförda",
-					"description": "Visar endast öppna konversationer"
+					"label": "Ej slutförda"
 				},
 				"completed": {
-					"label": "Slutförda",
-					"description": "Visar endast slutförda konversationer"
+					"label": "Slutförda"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Alla konversationer",
-					"description": "Visar konversationer och utlösarkörningar"
+					"label": "Alla konversationer"
 				},
 				"conversations": {
-					"label": "Konversationer",
-					"description": "Visar endast konversationer"
+					"label": "Konversationer"
 				},
 				"codebases": {
-					"label": "Kod",
-					"description": "Visar endast kodkonversationer"
+					"label": "Kod"
 				},
 				"triggers": {
-					"label": "Utlösarkörningar",
-					"description": "Visar endast utlösarkörningar"
+					"label": "Utlösarkörningar"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Alla konversationer",
-					"description": "Visar konversationer med och utan projekt"
+					"label": "Alla konversationer"
 				},
 				"inProject": {
-					"label": "I ett projekt",
-					"description": "Visar endast konversationer som hör till ett projekt"
+					"label": "I ett projekt"
 				},
 				"noProject": {
-					"label": "Inget projekt",
-					"description": "Visar endast konversationer utan projekt"
+					"label": "Inget projekt"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Alla projekt",
-					"description": "Visar projekt med alla synligheter"
+					"label": "Alla projekt"
 				},
 				"workspace": {
-					"label": "Arbetsyta",
-					"description": "Visar endast arbetsyteprojekt"
+					"label": "Arbetsyta"
 				},
 				"teams": {
-					"label": "Team",
-					"description": "Visar endast teamprojekt"
+					"label": "Team"
 				},
 				"personal": {
-					"label": "Personligt",
-					"description": "Visar endast personliga projekt"
+					"label": "Personligt"
 				}
 			}
 		},

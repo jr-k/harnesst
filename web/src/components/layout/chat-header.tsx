@@ -1411,7 +1411,7 @@ function HeaderLeadingActionsSlot() {
 	return (
 		<div
 			ref={setLeadingActionsEl}
-			className="col-start-1 hidden min-w-0 items-center gap-2 md:flex"
+			className="col-start-1 hidden min-w-0 items-center gap-2 md:flex md:not-empty:pr-6"
 		/>
 	);
 }

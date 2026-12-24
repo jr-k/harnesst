@@ -211,66 +211,52 @@
 			"visibilityName": "Bộ lọc chế độ hiển thị dự án",
 			"completion": {
 				"mixed": {
-					"label": "Hỗn hợp",
-					"description": "Đang hiện cuộc trò chuyện đang mở và đã hoàn tất"
+					"label": "Hỗn hợp"
 				},
 				"uncompleted": {
-					"label": "Chưa hoàn tất",
-					"description": "Chỉ hiện cuộc trò chuyện đang mở"
+					"label": "Chưa hoàn tất"
 				},
 				"completed": {
-					"label": "Đã hoàn tất",
-					"description": "Chỉ hiện cuộc trò chuyện đã hoàn tất"
+					"label": "Đã hoàn tất"
 				}
 			},
 			"source": {
 				"all": {
-					"label": "Tất cả luồng",
-					"description": "Đang hiện cuộc trò chuyện và lần chạy trình kích hoạt"
+					"label": "Tất cả luồng"
 				},
 				"conversations": {
-					"label": "Cuộc trò chuyện",
-					"description": "Chỉ hiện cuộc trò chuyện"
+					"label": "Cuộc trò chuyện"
 				},
 				"codebases": {
-					"label": "Mã",
-					"description": "Chỉ hiển thị các cuộc trò chuyện về mã"
+					"label": "Mã"
 				},
 				"triggers": {
-					"label": "Lần chạy trình kích hoạt",
-					"description": "Chỉ hiện lần chạy trình kích hoạt"
+					"label": "Lần chạy trình kích hoạt"
 				}
 			},
 			"project": {
 				"all": {
-					"label": "Tất cả luồng",
-					"description": "Đang hiện các luồng có và không có dự án"
+					"label": "Tất cả luồng"
 				},
 				"inProject": {
-					"label": "Trong một dự án",
-					"description": "Chỉ hiện các luồng thuộc một dự án"
+					"label": "Trong một dự án"
 				},
 				"noProject": {
-					"label": "Không có dự án",
-					"description": "Chỉ hiện các luồng không có dự án"
+					"label": "Không có dự án"
 				}
 			},
 			"visibility": {
 				"all": {
-					"label": "Tất cả dự án",
-					"description": "Hiển thị dự án mọi chế độ hiển thị"
+					"label": "Tất cả dự án"
 				},
 				"workspace": {
-					"label": "Không gian làm việc",
-					"description": "Chỉ hiển thị dự án không gian làm việc"
+					"label": "Không gian làm việc"
 				},
 				"teams": {
-					"label": "Nhóm",
-					"description": "Chỉ hiển thị dự án nhóm"
+					"label": "Nhóm"
 				},
 				"personal": {
-					"label": "Cá nhân",
-					"description": "Chỉ hiển thị dự án cá nhân"
+					"label": "Cá nhân"
 				}
 			}
 		},

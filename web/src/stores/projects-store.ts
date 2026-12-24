@@ -6,7 +6,9 @@ import {
 	getWorkspaceGeneration,
 	isCurrentWorkspaceGeneration,
 } from "@/lib/workspace-generation";
+import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import type {
+	ArchivedProjectThread,
 	Project,
 	ProjectArrange,
 	ProjectConfigUpdate,
@@ -32,6 +34,8 @@ import type {
 interface ProjectsState {
 	projects: Project[];
 	tree: ProjectTree[];
+	/** Refreshed with the tree, and only while the sidebar shows them. */
+	archivedThreads: ArchivedProjectThread[];
 	detailsById: Record<string, ProjectDetail>;
 	detailLoadingById: Record<string, boolean>;
 	detailAccessLostById: Record<string, boolean>;
@@ -317,6 +321,7 @@ function arrangeContent<T extends ProjectTree>(
 export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	projects: [],
 	tree: [],
+	archivedThreads: [],
 	detailsById: {},
 	detailLoadingById: {},
 	detailAccessLostById: {},
@@ -337,12 +342,17 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 		const load = () => {
 			started = true;
 			set({ isLoading: true });
-			return projectsApi.getProjectTree();
+			return Promise.all([
+				projectsApi.getProjectTree(),
+				useArchivedThreadsStore.getState().showArchived
+					? projectsApi.listArchivedProjectThreads()
+					: [],
+			]);
 		};
 		const promise: Promise<void> = (
 			pending ? pending.promise.then(load, load) : load()
 		)
-			.then((tree) => {
+			.then(([tree, archivedThreads]) => {
 				if (!isCurrentWorkspaceGeneration(generation)) return;
 				set((state) => {
 					const visibleById = new Map(
@@ -364,6 +374,7 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 					}
 					return {
 						tree,
+						archivedThreads,
 						projects: tree.map(projectFromTree),
 						isInitialized: true,
 						detailsById,
@@ -419,6 +430,9 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 					thread.id === threadId ? { ...thread, isUnread } : thread,
 				),
 			})),
+			archivedThreads: state.archivedThreads.map((thread) =>
+				thread.id === threadId ? { ...thread, isUnread } : thread,
+			),
 			detailsById: Object.fromEntries(
 				Object.entries(state.detailsById).map(([id, project]) => [
 					id,

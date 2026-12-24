@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +11,8 @@ import { useCodebasesStore } from "@/stores/codebases-store";
 import {
 	AlarmClock,
 	Archive,
+	ArchiveRestore,
+	ArchiveX,
 	GitBranch,
 	AlertCircle,
 	Building2,
@@ -71,6 +73,10 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { BrandLogo, BrandSymbol, usesDefaultBranding } from "@/components/brand-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
+import {
+	SHOW_ARCHIVED_THREADS_KEY,
+	useArchivedThreadsStore,
+} from "@/stores/archived-threads-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -144,15 +150,6 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-const NEXT_THREAD_FILTER: Record<
-	ThreadCompletionFilter,
-	ThreadCompletionFilter
-> = {
-	mixed: "uncompleted",
-	uncompleted: "completed",
-	completed: "mixed",
-};
 
 type SidebarT = ReturnType<typeof useTranslations<"layout.sidebar">>;
 
@@ -247,6 +244,7 @@ type ThreadListFilters = {
 	project: ThreadProjectFilter;
 	completion: ThreadCompletionFilter;
 	read: ThreadReadFilter;
+	showArchived: boolean;
 	/** Stays listed under "unread" once opened, which marks it read. */
 	openThreadId: string | null;
 };
@@ -255,6 +253,7 @@ function matchesThreadFilters(
 	thread: Thread,
 	filters: ThreadListFilters,
 ): boolean {
+	if (thread.archivedAt && !filters.showArchived) return false;
 	if (
 		filters.read === "unread" &&
 		!thread.isUnread &&
@@ -314,6 +313,7 @@ function threadFilterParams(
 					? "unassigned"
 					: "all",
 		completion: filters.completion === "mixed" ? "all" : filters.completion,
+		archived: filters.showArchived ? "all" : "unarchived",
 	};
 }
 
@@ -334,9 +334,16 @@ function useMatchingThreadTotal(
 	filters: ThreadListFilters,
 	refreshKey: string,
 ): number | null {
-	const { search, source, project, completion, read } = filters;
+	const { search, source, project, completion, read, showArchived } = filters;
 	const active = threadFiltersActive(filters);
-	const filtersKey = [search, source, project, completion, read].join("\0");
+	const filtersKey = [
+		search,
+		source,
+		project,
+		completion,
+		read,
+		showArchived,
+	].join("\0");
 	const [result, setResult] = useState<{
 		filtersKey: string;
 		total: number;
@@ -347,7 +354,14 @@ function useMatchingThreadTotal(
 		const timer = window.setTimeout(() => {
 			threadsApi
 				.listThreads({
-					...threadFilterParams({ search, source, project, completion, read }),
+					...threadFilterParams({
+						search,
+						source,
+						project,
+						completion,
+						read,
+						showArchived,
+					}),
 					limit: 1,
 					offset: 0,
 					order: "activity",
@@ -361,7 +375,17 @@ function useMatchingThreadTotal(
 			cancelled = true;
 			window.clearTimeout(timer);
 		};
-	}, [active, search, source, project, completion, read, filtersKey, refreshKey]);
+	}, [
+		active,
+		search,
+		source,
+		project,
+		completion,
+		read,
+		showArchived,
+		filtersKey,
+		refreshKey,
+	]);
 	// A list refresh keeps the previous answer until the next one lands, so
 	// the button does not blink; a filter change discards it.
 	if (!active || result?.filtersKey !== filtersKey) return null;
@@ -409,107 +433,64 @@ function sortRecentThreads(
 	});
 }
 
-function CycleFilterControl({
+type FilterOption<T extends string> = {
+	value: T;
+	label: string;
+	icon: LucideIcon;
+};
+
+/** An icon showing the current choice, which opens the list of choices. The
+ * first option is the default one and fades the icon, the others tint it. */
+function FilterMenu<T extends string>({
 	name,
-	copy,
-	icon: Icon,
-	active,
+	value,
+	options,
 	onChange,
 }: {
 	name: string;
-	copy: { label: string; description: string };
-	icon: LucideIcon;
-	active: boolean;
-	onChange: () => void;
+	value: T;
+	options: [FilterOption<T>, ...FilterOption<T>[]];
+	onChange: (value: T) => void;
 }) {
+	const [defaultOption] = options;
+	const current =
+		options.find((option) => option.value === value) ?? defaultOption;
+	const label = `${name}: ${current.label}`;
 	return (
-		<Tooltip>
-			<TooltipTrigger asChild>
+		<DropdownMenu
+			trigger={
 				<button
 					type="button"
-					onClick={onChange}
-					aria-label={`${name}: ${copy.label}`}
+					title={label}
+					aria-label={label}
 					className={cn(
-						"relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] transition-colors after:absolute after:-inset-1.5 hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
-						active ? "text-sidebar-active-icon" : "text-sidebar-muted",
+						"relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] transition-[color,background-color,opacity] after:absolute after:-inset-1.5 hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-foreground",
+						current === defaultOption
+							? "text-sidebar-muted opacity-40 hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+							: "text-sidebar-active-icon",
 					)}
 				>
-					<Icon className="size-3" />
+					<current.icon className="size-3" />
 				</button>
-			</TooltipTrigger>
-			<TooltipContent
-				side="right"
-				sideOffset={10}
-				className="px-2.5 py-2 shadow-xl"
-			>
-				<div className="flex min-w-44 flex-col gap-0.5">
-					<span className="font-semibold">{copy.label}</span>
-					<span className="text-[10px] opacity-70">{copy.description}</span>
-				</div>
-			</TooltipContent>
-		</Tooltip>
+			}
+			items={[
+				{ sectionLabel: name },
+				...options.map((option) => ({
+					label: option.label,
+					icon: <option.icon />,
+					active: option === current,
+					onClick: () => {
+						if (option !== current) onChange(option.value);
+					},
+				})),
+			]}
+		/>
 	);
 }
 
-const THREAD_FILTER_ICON: Record<ThreadCompletionFilter, LucideIcon> = {
-	mixed: CircleDashed,
-	uncompleted: Circle,
-	completed: CircleCheck,
-};
-
 type ThreadSourceFilter = "all" | "conversations" | "codebases" | "triggers";
 
-const NEXT_THREAD_SOURCE_FILTER: Record<ThreadSourceFilter, ThreadSourceFilter> =
-	{
-		all: "conversations",
-		conversations: "codebases",
-		codebases: "triggers",
-		triggers: "all",
-	};
-
-const THREAD_SOURCE_FILTER_ICON: Record<ThreadSourceFilter, LucideIcon> = {
-	all: MessagesSquare,
-	conversations: MessageSquare,
-	codebases: GitBranch,
-	triggers: AlarmClock,
-};
-
 type ThreadProjectFilter = "all" | "inProject" | "noProject";
-
-const NEXT_THREAD_PROJECT_FILTER: Record<
-	ThreadProjectFilter,
-	ThreadProjectFilter
-> = {
-	all: "inProject",
-	inProject: "noProject",
-	noProject: "all",
-};
-
-const THREAD_PROJECT_FILTER_ICON: Record<ThreadProjectFilter, LucideIcon> = {
-	all: Folders,
-	inProject: FolderClosed,
-	noProject: FolderX,
-};
-
-const NEXT_PROJECT_VISIBILITY_FILTER: Record<
-	ProjectVisibilityFilter,
-	ProjectVisibilityFilter
-> = {
-	all: "workspace",
-	workspace: "teams",
-	teams: "personal",
-	personal: "all",
-};
-
-const PROJECT_VISIBILITY_FILTER_ICON: Record<
-	ProjectVisibilityFilter,
-	LucideIcon
-> = {
-	all: Layers,
-	workspace: Building2,
-	teams: Users,
-	personal: LockKeyhole,
-};
 
 const COLLAPSED_THREAD_ROWS = 10;
 const THREAD_COMPLETION_FILTER_KEY = "harnesst:recent-threads-completion-filter";
@@ -575,6 +556,7 @@ export function AppSidebar() {
 		isInitialized: threadsInitialized,
 		isLoadingMore,
 		loadMoreThreads,
+		refreshThreads,
 		removeThread,
 		setThreadCompleted,
 		setThreadReadState,
@@ -607,6 +589,10 @@ export function AppSidebar() {
 		useState<ThreadProjectFilter>("all");
 	const [threadReadFilter, setThreadReadFilter] =
 		useState<ThreadReadFilter>("all");
+	const showArchived = useArchivedThreadsStore((state) => state.showArchived);
+	const setShowArchived = useArchivedThreadsStore(
+		(state) => state.setShowArchived,
+	);
 	const [projectVisibilityFilter, setProjectVisibilityFilter] =
 		useState<ProjectVisibilityFilter>("all");
 	const [movingThread, setMovingThread] =
@@ -620,7 +606,9 @@ export function AppSidebar() {
 		Record<string, number>
 	>({});
 	const searchNeedle = threadQuery.trim().toLowerCase();
-	const unreadCount = threads.filter((thread) => thread.isUnread).length;
+	const unreadCount = threads.filter(
+		(thread) => thread.isUnread && (showArchived || !thread.archivedAt),
+	).length;
 	const openThreadId = /\/chat\/([^/]+)$/.exec(pathname)?.[1] ?? null;
 	const threadFilters: ThreadListFilters = {
 		search: searchNeedle,
@@ -628,6 +616,7 @@ export function AppSidebar() {
 		project: threadProjectFilter,
 		completion: threadCompletionFilter,
 		read: threadReadFilter,
+		showArchived,
 		openThreadId,
 	};
 	const matchedThreads = threads.filter((thread) =>
@@ -783,6 +772,16 @@ export function AppSidebar() {
 	const selectedThreads = visibleThreads.filter((thread) =>
 		selection.selectedIds.has(thread.id),
 	);
+	// The selection's button unarchives once only archived threads are left.
+	const threadsToArchive = selectedThreads.filter(
+		(thread) => !thread.archivedAt,
+	);
+	const bulkArchives = threadsToArchive.length > 0;
+	const bulkArchiveThreads = bulkArchives ? threadsToArchive : selectedThreads;
+	const bulkArchiveLabel = t(
+		bulkArchives ? "archiveSelected" : "unarchiveSelected",
+		{ count: bulkArchiveThreads.length },
+	);
 
 	// Leaving a just-deleted conversation is not a navigation the user asked
 	// for, so the mobile drawer stays open through it.
@@ -854,6 +853,15 @@ export function AppSidebar() {
 	}, []);
 
 	const clearSelection = selection.clear;
+	const applyShowArchived = useCallback(
+		(next: boolean) => {
+			clearSelection();
+			setShowArchived(next);
+			void refreshThreads();
+			void refreshProjectTree().catch(() => {});
+		},
+		[clearSelection, refreshProjectTree, refreshThreads, setShowArchived],
+	);
 	useEffect(() => {
 		// Fired only in the other tabs, when one of them saves a filter.
 		const handleStorage = (event: StorageEvent) => {
@@ -881,13 +889,15 @@ export function AppSidebar() {
 				const next = parseProjectVisibilityFilter(event.newValue);
 				if (next === null) return;
 				setProjectVisibilityFilter(next);
+			} else if (event.key === SHOW_ARCHIVED_THREADS_KEY) {
+				applyShowArchived(event.newValue === "true");
 			}
 		};
 		window.addEventListener("storage", handleStorage);
 		return () => {
 			window.removeEventListener("storage", handleStorage);
 		};
-	}, [clearSelection]);
+	}, [applyShowArchived, clearSelection]);
 
 	const changeSidebarMode = (mode: SidebarMode) => {
 		if (mode !== "threads") selection.clear();
@@ -895,25 +905,27 @@ export function AppSidebar() {
 		window.localStorage.setItem("harnesst:sidebar-mode", mode);
 	};
 
-	const cycleThreadCompletionFilter = () => {
-		const next = NEXT_THREAD_FILTER[threadCompletionFilter];
+	const changeThreadCompletionFilter = (next: ThreadCompletionFilter) => {
 		selection.clear();
 		setThreadCompletionFilter(next);
 		window.localStorage.setItem(THREAD_COMPLETION_FILTER_KEY, next);
 	};
 
-	const cycleThreadSourceFilter = () => {
-		const next = NEXT_THREAD_SOURCE_FILTER[threadSourceFilter];
+	const changeThreadSourceFilter = (next: ThreadSourceFilter) => {
 		selection.clear();
 		setThreadSourceFilter(next);
 		window.localStorage.setItem(THREAD_SOURCE_FILTER_KEY, next);
 	};
 
-	const cycleThreadProjectFilter = () => {
-		const next = NEXT_THREAD_PROJECT_FILTER[threadProjectFilter];
+	const changeThreadProjectFilter = (next: ThreadProjectFilter) => {
 		selection.clear();
 		setThreadProjectFilter(next);
 		window.localStorage.setItem(THREAD_PROJECT_FILTER_KEY, next);
+	};
+
+	const changeShowArchived = (next: boolean) => {
+		window.localStorage.setItem(SHOW_ARCHIVED_THREADS_KEY, String(next));
+		applyShowArchived(next);
 	};
 
 	const changeThreadReadFilter = (next: ThreadReadFilter) => {
@@ -923,8 +935,7 @@ export function AppSidebar() {
 		window.localStorage.setItem(THREAD_READ_FILTER_KEY, next);
 	};
 
-	const cycleProjectVisibilityFilter = () => {
-		const next = NEXT_PROJECT_VISIBILITY_FILTER[projectVisibilityFilter];
+	const changeProjectVisibilityFilter = (next: ProjectVisibilityFilter) => {
 		setProjectVisibilityFilter(next);
 		window.localStorage.setItem(PROJECT_VISIBILITY_FILTER_KEY, next);
 	};
@@ -968,10 +979,51 @@ export function AppSidebar() {
 		}
 	};
 
-	const completionFilterCopy = {
-		label: t(`filters.completion.${threadCompletionFilter}.label`),
-		description: t(`filters.completion.${threadCompletionFilter}.description`),
-	};
+	const completionFilterMenu = (
+		<FilterMenu
+			name={t("filters.completionName")}
+			value={threadCompletionFilter}
+			options={[
+				{
+					value: "mixed",
+					label: t("filters.completion.mixed.label"),
+					icon: CircleDashed,
+				},
+				{
+					value: "uncompleted",
+					label: t("filters.completion.uncompleted.label"),
+					icon: Circle,
+				},
+				{
+					value: "completed",
+					label: t("filters.completion.completed.label"),
+					icon: CircleCheck,
+				},
+			]}
+			onChange={changeThreadCompletionFilter}
+		/>
+	);
+	const archivedFilterMenu = (
+		<FilterMenu
+			name={t("filters.archivedName")}
+			value={showArchived ? "shown" : "hidden"}
+			options={[
+				{
+					value: "hidden",
+					label: t("filters.archived.hidden.label"),
+					icon: ArchiveX,
+				},
+				{
+					value: "shown",
+					label: t("filters.archived.shown.label"),
+					icon: Archive,
+				},
+			]}
+			onChange={(next) => {
+				changeShowArchived(next === "shown");
+			}}
+		/>
+	);
 
 	const handleLogout = () => {
 		void navigateWithUnsavedChanges(logout);
@@ -1282,6 +1334,14 @@ export function AppSidebar() {
 											<title>{t("lastRunFailed")}</title>
 										</AlertCircle>
 									)}
+								{thread.archivedAt && (
+									<Archive
+										aria-label={tThread("archived")}
+										className="size-3 shrink-0 text-sidebar-muted"
+									>
+										<title>{tThread("archived")}</title>
+									</Archive>
+								)}
 								{thread.source === "slack" && (
 									<Image
 										src="https://cdn.harnesst.run/assets/icons/slack.png"
@@ -1467,10 +1527,12 @@ export function AppSidebar() {
 								},
 							},
 							{
-								label: tThread("archive"),
-								icon: <Archive />,
+								label: thread.archivedAt
+									? tThread("unarchive")
+									: tThread("archive"),
+								icon: thread.archivedAt ? <ArchiveRestore /> : <Archive />,
 								onClick: () => {
-									void archiveThreads([thread.id], true);
+									void archiveThreads([thread.id], !thread.archivedAt);
 								},
 							},
 							...(canDeleteThreads
@@ -1622,22 +1684,22 @@ export function AppSidebar() {
 							{selection.selectionMode && selectedThreads.length > 0 && (
 								<button
 									type="button"
-									title={t("archiveSelected", {
-										count: selectedThreads.length,
-									})}
-									aria-label={t("archiveSelected", {
-										count: selectedThreads.length,
-									})}
+									title={bulkArchiveLabel}
+									aria-label={bulkArchiveLabel}
 									onClick={() => {
 										void archiveThreads(
-											selectedThreads.map((thread) => thread.id),
-											true,
+											bulkArchiveThreads.map((thread) => thread.id),
+											bulkArchives,
 											selection.remove,
 										);
 									}}
 									className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card text-sidebar-foreground shadow-raised transition-[background-color,border-color,transform] duration-150 hover:border-border-hover active:scale-[0.97] group-data-[collapsible=icon]:w-[38px] animate-in fade-in zoom-in-95"
 								>
-									<Archive className="size-4" />
+									{bulkArchives ? (
+										<Archive className="size-4" />
+									) : (
+										<ArchiveRestore className="size-4" />
+									)}
 								</button>
 							)}
 							{canDeleteThreads && selection.selectionMode && (
@@ -1684,37 +1746,57 @@ export function AppSidebar() {
 										unreadCount={unreadCount}
 									/>
 									<div className="ml-auto flex items-center gap-1">
-										<CycleFilterControl
+										<FilterMenu
 											name={t("filters.sourceName")}
-											copy={{
-												label: t(`filters.source.${threadSourceFilter}.label`),
-												description: t(
-													`filters.source.${threadSourceFilter}.description`,
-												),
-											}}
-											icon={THREAD_SOURCE_FILTER_ICON[threadSourceFilter]}
-											active={threadSourceFilter !== "all"}
-											onChange={cycleThreadSourceFilter}
+											value={threadSourceFilter}
+											options={[
+												{
+													value: "all",
+													label: t("filters.source.all.label"),
+													icon: MessagesSquare,
+												},
+												{
+													value: "conversations",
+													label: t("filters.source.conversations.label"),
+													icon: MessageSquare,
+												},
+												{
+													value: "codebases",
+													label: t("filters.source.codebases.label"),
+													icon: GitBranch,
+												},
+												{
+													value: "triggers",
+													label: t("filters.source.triggers.label"),
+													icon: AlarmClock,
+												},
+											]}
+											onChange={changeThreadSourceFilter}
 										/>
-										<CycleFilterControl
+										<FilterMenu
 											name={t("filters.projectName")}
-											copy={{
-												label: t(`filters.project.${threadProjectFilter}.label`),
-												description: t(
-													`filters.project.${threadProjectFilter}.description`,
-												),
-											}}
-											icon={THREAD_PROJECT_FILTER_ICON[threadProjectFilter]}
-											active={threadProjectFilter !== "all"}
-											onChange={cycleThreadProjectFilter}
+											value={threadProjectFilter}
+											options={[
+												{
+													value: "all",
+													label: t("filters.project.all.label"),
+													icon: Folders,
+												},
+												{
+													value: "inProject",
+													label: t("filters.project.inProject.label"),
+													icon: FolderClosed,
+												},
+												{
+													value: "noProject",
+													label: t("filters.project.noProject.label"),
+													icon: FolderX,
+												},
+											]}
+											onChange={changeThreadProjectFilter}
 										/>
-										<CycleFilterControl
-											name={t("filters.completionName")}
-											copy={completionFilterCopy}
-											icon={THREAD_FILTER_ICON[threadCompletionFilter]}
-											active={threadCompletionFilter !== "mixed"}
-											onChange={cycleThreadCompletionFilter}
-										/>
+										{completionFilterMenu}
+										{archivedFilterMenu}
 										<Link
 											href="/settings?tab=profile&section=threads"
 											title={t("viewAll")}
@@ -1837,30 +1919,47 @@ export function AppSidebar() {
 									</Link>
 									<div className="ml-auto flex items-center gap-1">
 										{!isDesktop && (
-											<CycleFilterControl
+											<FilterMenu
 												name={t("filters.visibilityName")}
-												copy={{
-													label: t(
-														`filters.visibility.${projectVisibilityFilter}.label`,
-													),
-													description: t(
-														`filters.visibility.${projectVisibilityFilter}.description`,
-													),
-												}}
-												icon={
-													PROJECT_VISIBILITY_FILTER_ICON[projectVisibilityFilter]
-												}
-												active={projectVisibilityFilter !== "all"}
-												onChange={cycleProjectVisibilityFilter}
+												value={projectVisibilityFilter}
+												options={[
+													{
+														value: "all",
+														label: t("filters.visibility.all.label"),
+														icon: Layers,
+													},
+													{
+														value: "workspace",
+														label: t("filters.visibility.workspace.label"),
+														icon: Building2,
+													},
+													{
+														value: "teams",
+														label: t("filters.visibility.teams.label"),
+														icon: Users,
+													},
+													{
+														value: "personal",
+														label: t("filters.visibility.personal.label"),
+														icon: LockKeyhole,
+													},
+												]}
+												onChange={changeProjectVisibilityFilter}
 											/>
 										)}
-										<CycleFilterControl
-											name={t("filters.completionName")}
-											copy={completionFilterCopy}
-											icon={THREAD_FILTER_ICON[threadCompletionFilter]}
-											active={threadCompletionFilter !== "mixed"}
-											onChange={cycleThreadCompletionFilter}
-										/>
+										{completionFilterMenu}
+										{archivedFilterMenu}
+										<Link
+											href="/projects"
+											title={t("viewAllProjects")}
+											aria-label={t("viewAllProjects")}
+											onClick={() => {
+												if (isMobile) setOpenMobile(false);
+											}}
+											className="relative flex size-4 shrink-0 items-center justify-end rounded-[4px] text-sidebar-muted transition-colors after:absolute after:-inset-1.5 hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+										>
+											<List className="size-3" />
+										</Link>
 									</div>
 								</SidebarGroupLabel>
 								<SidebarGroupContent className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

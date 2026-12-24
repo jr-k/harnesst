@@ -29,6 +29,7 @@ export function resetWorkspaceStores(): void {
 	useProjectsStore.setState({
 		projects: [],
 		tree: [],
+		archivedThreads: [],
 		detailsById: {},
 		detailLoadingById: {},
 		detailAccessLostById: {},

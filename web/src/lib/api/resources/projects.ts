@@ -1,6 +1,7 @@
 import { api } from "@/lib/api/client";
 import { protocolFetch } from "@/lib/api/protocol";
 import type {
+	ArchivedProjectThread,
 	Project,
 	ProjectArrange,
 	ProjectConfigResponse,
@@ -46,6 +47,16 @@ export async function searchProjects(
 
 export async function getProjectTree(): Promise<ProjectTree[]> {
 	const response = await api.get<ProjectTree[]>("/projects/tree");
+	return response.data;
+}
+
+/** The archived conversations of every visible project. */
+export async function listArchivedProjectThreads(): Promise<
+	ArchivedProjectThread[]
+> {
+	const response = await api.get<ArchivedProjectThread[]>(
+		"/projects/archived-threads",
+	);
 	return response.data;
 }
 
