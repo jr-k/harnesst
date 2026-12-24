@@ -94,6 +94,7 @@ class AgentRepository(BaseRepository[AgentDB]):
         AgentDB.group,
         AgentDB.visibility,
         AgentDB.web_search_enabled,
+        AgentDB.default_model_id,
         AgentDB.is_archived,
         AgentDB.is_default,
         AgentDB.created_at,

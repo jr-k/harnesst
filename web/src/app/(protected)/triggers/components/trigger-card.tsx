@@ -16,6 +16,7 @@ import {
 	TriangleAlert,
 	Webhook,
 } from "lucide-react";
+import { TriggerModel } from "@/app/(protected)/triggers/components/trigger-model";
 import { Trigger } from "@/types/triggers";
 import { describeSchedule, parseCronExpression } from "@/lib/triggers/schedule";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -221,7 +222,7 @@ export default function TriggerCard({
 				{trigger.instructions}
 			</p>
 
-			{/* Chips: agent · frequency */}
+			{/* Chips: agent, model, frequency */}
 			<div className="flex flex-wrap gap-2 border-t border-hairline dark:border-white/5 pt-3.5">
 				<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.75 rounded-[4px] border border-hairline bg-hover pl-1.5 pr-3 dark:border-white/10 dark:bg-white/5">
 					<AgentAvatar
@@ -237,6 +238,10 @@ export default function TriggerCard({
 						{agent?.name ?? tt("unknownAgent")}
 					</span>
 				</div>
+				<TriggerModel
+					trigger={trigger}
+					className="h-[30px] max-w-full rounded-[4px] border border-hairline bg-hover px-3 font-[family-name:var(--font-dm-sans)] text-[12.5px] font-medium text-subtle dark:border-white/10 dark:bg-white/5 dark:text-white/80"
+				/>
 				<div className="flex h-[30px] max-w-full min-w-0 items-center gap-1.5 rounded-[4px] border border-hairline bg-hover px-3 dark:border-white/10 dark:bg-white/5">
 					{trigger.triggerType === "schedule" ? (
 						<Clock className="size-[13px] shrink-0 text-label dark:text-muted-foreground" />

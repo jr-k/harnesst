@@ -437,6 +437,7 @@ class AgentListResponse(SQLModel):
     group: str | None = None
     visibility: ResourceVisibility = ResourceVisibility.personal
     web_search_enabled: bool = False
+    default_model_id: str | None = None
     team_ids: list[UUID] = []
     owner: AgentOwnerInfo | None = None
     is_subagent: bool = False
@@ -448,7 +449,6 @@ class AgentResponse(AgentListResponse):
     code_mode_enabled: bool = False
     browser_enabled: bool = False
     tool_discovery_mode: ToolDiscoveryMode = ToolDiscoveryMode.disabled
-    default_model_id: str | None = None
     default_reasoning_effort: str | None = None
     mcp_servers: list[AgentMCPServerResponse] | None = None
     # Sandboxes ride only on the full response: the runtime and the agent

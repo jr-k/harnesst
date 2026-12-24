@@ -22,6 +22,7 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import TriggerCard from "@/app/(protected)/triggers/components/trigger-card";
+import { TriggerModel } from "@/app/(protected)/triggers/components/trigger-model";
 import {
 	BulkConfirmDialog,
 	type BulkFailure,
@@ -59,6 +60,7 @@ import {
 } from "@/lib/resource-scope-filter";
 import { useTriggersStore } from "@/stores/triggers-store";
 import { useAgentsStore } from "@/stores/agents-store";
+import { useModelsStore } from "@/stores/models-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { getProjectFolderPath } from "@/lib/project-folders";
 import type { ProjectTree } from "@/types/projects";
@@ -228,6 +230,7 @@ export default function TriggerList({
 	const deleteTrigger = useTriggersStore((state) => state.deleteTrigger);
 	const agents = useAgentsStore((state) => state.agents);
 	const fetchAgents = useAgentsStore((state) => state.fetchAgents);
+	const fetchModels = useModelsStore((state) => state.fetchModels);
 	const projects = useProjectsStore((state) => state.tree);
 	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 	const confirmDialog = useConfirmDialog();
@@ -237,8 +240,9 @@ export default function TriggerList({
 	useEffect(() => {
 		fetchTriggers().catch(() => {});
 		fetchAgents().catch(() => {});
+		fetchModels().catch(() => {});
 		fetchProjects().catch(() => {});
-	}, [fetchTriggers, fetchAgents, fetchProjects]);
+	}, [fetchTriggers, fetchAgents, fetchModels, fetchProjects]);
 
 	const query = search.trim().toLowerCase();
 	const visibleTriggers = triggers.filter((trigger) => {
@@ -408,7 +412,7 @@ export default function TriggerList({
 		{
 			key: "agent",
 			header: t("columns.agent"),
-			width: "170px",
+			width: "200px",
 			sortValue: (trigger) =>
 				agents.find((candidate) => candidate.id === trigger.agentId)?.name,
 			cell: (trigger) => {
@@ -423,9 +427,15 @@ export default function TriggerList({
 							emoji={agent?.emoji}
 							size="xs"
 						/>
-						<span className="truncate text-[12px] font-medium text-subtle dark:text-muted-foreground">
-							{agent?.name ?? tt("unknownAgent")}
-						</span>
+						<div className="min-w-0">
+							<span className="block truncate text-[12px] font-medium text-subtle dark:text-muted-foreground">
+								{agent?.name ?? tt("unknownAgent")}
+							</span>
+							<TriggerModel
+								trigger={trigger}
+								className="mt-px text-[11px] text-meta dark:text-panel-dim"
+							/>
+						</div>
 					</div>
 				);
 			},
@@ -637,7 +647,7 @@ export default function TriggerList({
 				rowKey={(trigger) => trigger.id}
 				isLoading
 				scrollBody
-				minTableWidth="1492px"
+				minTableWidth="1522px"
 				bleedOnNarrow
 			/>
 		) : (
@@ -712,7 +722,7 @@ export default function TriggerList({
 						selection.toggle(trigger.id, shiftKey);
 					}}
 					scrollBody
-					minTableWidth="1492px"
+					minTableWidth="1522px"
 					bleedOnNarrow
 					groupTree={{
 						...groupTree,

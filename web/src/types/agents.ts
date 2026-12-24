@@ -190,8 +190,9 @@ export interface Agent {
 	codeModeEnabled?: boolean;
 	browserEnabled?: boolean;
 	toolDiscoveryMode?: ToolDiscoveryMode;
-	/** Detail responses only. Null inherits the workspace default model. */
+	/** Null inherits the workspace default model. */
 	defaultModelId?: string | null;
+	/** Detail responses only. */
 	defaultReasoningEffort?: string | null;
 	teamIds: string[];
 	owner?: AgentOwner | null;
