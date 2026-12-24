@@ -5,6 +5,7 @@ import warnings
 from collections.abc import Collection, Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass, field
+from types import TracebackType
 from uuid import UUID
 
 from fastmcp.client import Client
@@ -104,6 +105,32 @@ def _sanitize_tools_in_place(tools: list[BaseTool]) -> dict[str, str]:
         name_map[original_name] = candidate
 
     return name_map
+
+
+def _session_closer(server_name: str, adapter: MCPAdapter):
+    """An `__aexit__` for `adapter` that logs a failing close instead of raising.
+
+    A session killed mid-run (e.g. a tool call past the HTTP read timeout)
+    re-raises its error when it is closed. The failed call already reached the
+    model as a tool error, so raising here would only mark a run whose answer
+    is complete as failed.
+    """
+
+    async def close(
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        try:
+            await adapter.__aexit__(exc_type, exc, traceback)
+        except Exception:  # noqa: BLE001 — cleanup stays best-effort
+            logger.warning(
+                "MCP server %s failed while closing its session",
+                server_name,
+                exc_info=True,
+            )
+
+    return close
 
 
 def _extract_mcp_app_resource_uri(tool: BaseTool) -> str | None:
@@ -744,7 +771,7 @@ class Toolset:
                     unavailable_servers.add(server_name)
                     return None
 
-                stack.push_async_exit(adapter)
+                stack.push_async_exit(_session_closer(server_name, adapter))
                 # The adapter connects a clone of `client`, not `client` itself.
                 if isinstance(adapter.client, Client):
                     clients[server_name] = adapter.client
