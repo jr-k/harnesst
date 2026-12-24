@@ -1,5 +1,20 @@
 # Changelog
 
+## [2026.12.84](https://github.com/jr-k/harnesst/compare/v2026.12.83...v2026.12.84) (2026-12-24)
+
+
+### Features
+
+* **sidebar:** dropdown filters, archived conversations and projects shortcut ([a150e9b](https://github.com/jr-k/harnesst/commit/a150e9bf91a9dd771e19f80d5eee1a4145cd1f3c))
+* **threads:** show how conversations were billed and remember list filters ([653d1c4](https://github.com/jr-k/harnesst/commit/653d1c4a4e727db7af37e1cd5fe88ba21e658b1e))
+* **triggers:** show the model under the agent name ([ae0a854](https://github.com/jr-k/harnesst/commit/ae0a854fb46337d01b3e3cb0a5c64dcbcfe058ee))
+
+
+### Bug Fixes
+
+* **chat:** keep the working indicator visible for the whole run ([45f1c8f](https://github.com/jr-k/harnesst/commit/45f1c8f37eb180c87f75a48e95782ccec3200eff))
+* **runtime:** keep completed runs successful when an MCP session fails to close ([c47e42f](https://github.com/jr-k/harnesst/commit/c47e42fc09fd6d7b1ba8b853e29cbcc3a6e91eb3))
+
 ## [2026.12.83](https://github.com/jr-k/harnesst/compare/v2026.12.82...v2026.12.83) (2026-12-23)
 
 
