@@ -1249,6 +1249,7 @@ const ChatPage = () => {
                 stream={transcript.stream}
                 supervisorTodos={transcript.todos}
                 isLoading={run.isLoading}
+                isExecuting={run.isExecuting}
                 isStarting={run.isStarting}
                 isInterrupted={run.status === "interrupted"}
                 resumeInFlight={run.resumeInFlight}

@@ -140,6 +140,9 @@ export type ThreadSession = {
     status: "idle" | "streaming" | "interrupted";
     /** A submission is starting or the stream reports a run in flight. */
     isLoading: boolean;
+    /** A run is known to be executing: unlike `isLoading`, false while the
+     * opening check is pending, while stopping and while paused on the user. */
+    isExecuting: boolean;
     /** STOP was requested and the durable run has not been reconciled yet. */
     isStopping: boolean;
     /** The local submit started, but the server stream has not taken over yet. */
@@ -1224,12 +1227,8 @@ export function useThreadSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [threadId, openAttempt]);
 
-  const runIsLoading =
-    stream.isLoading ||
-    durableRunActive ||
-    durableRunChecking ||
-    submissionPending ||
-    isStopping;
+  const runInFlight = stream.isLoading || durableRunActive || submissionPending;
+  const runIsLoading = runInFlight || durableRunChecking || isStopping;
   const runStatus: ThreadSession["run"]["status"] = isInterrupted
     ? "interrupted"
     : runIsLoading
@@ -1252,6 +1251,7 @@ export function useThreadSession({
     run: {
       status: runStatus,
       isLoading: runIsLoading,
+      isExecuting: runInFlight && !isStopping && !isInterrupted,
       isStopping,
       isStarting: submissionStarting,
       resumeInFlight,

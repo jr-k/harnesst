@@ -200,6 +200,19 @@ export const ChainThinking = ({ className }: { className?: string }) => {
 	);
 };
 
+/** Closes the transcript while a run goes on after text has arrived: the
+ *  answer may pause for a while before its next words or tool call. */
+export const ChainWorking = () => {
+	const t = useTranslations("aiElements.chainOfThought");
+	return (
+		<div className="flex w-full items-center py-0.5" role="status">
+			<DotsLabel className="text-[13px] font-semibold text-meta dark:text-panel-dim">
+				{t("working")}
+			</DotsLabel>
+		</div>
+	);
+};
+
 /** The 1px vertical rail steps hang on. Also used for nested subagent work. */
 export const ChainRail = ({
 	startAtFirstNode = false,

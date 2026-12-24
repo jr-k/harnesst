@@ -51,6 +51,7 @@ import {
   ChainOfThought,
   ChainReasoningStep,
   ChainThinking,
+  ChainWorking,
 } from "@/components/ai-elements/chain-of-thought";
 import {
   Error,
@@ -158,6 +159,8 @@ export type ConversationBodyProps = {
   stream: AnyStream;
   supervisorTodos: Todo[];
   isLoading: boolean;
+  /** A run is known to be executing (see `ThreadSession.run`). */
+  isExecuting: boolean;
   /** Local submit sent, before the server stream reports the active run. */
   isStarting: boolean;
   isInterrupted: boolean;
@@ -241,6 +244,7 @@ export const ConversationBody = memo(function ConversationBody({
   stream,
   supervisorTodos,
   isLoading,
+  isExecuting,
   isStarting,
   isInterrupted,
   resumeInFlight,
@@ -379,12 +383,56 @@ export const ConversationBody = memo(function ConversationBody({
       (lastVisible != null &&
         (isHumanMessage(lastVisible) ||
           (preamble && reasoningStreamingId == null))));
+  // Once the turn has steps, the prompt may be far above the screen: the
+  // indicator then belongs at the end of the conversation.
+  const turnHasSteps = messages
+    .slice(latestUserIndex + 1)
+    .some((message) => isAIMessage(message) && message !== lastVisible);
   const pendingUserIndex =
-    showThinking && optimisticPrompt == null
-      ? messages.findLastIndex(
-          (message) => isHumanMessage(message) && !isHostNotice(message),
-        )
+    showThinking && optimisticPrompt == null && (isStarting || !turnHasSteps)
+      ? latestUserIndex
       : -1;
+
+  // A run stays silent between two steps: the tools are done and the model has
+  // not answered yet. A page refreshed at that moment has only the finished
+  // steps to show, so the end of the conversation says the agent is working.
+  const lastCalls =
+    lastVisible?.id != null
+      ? toolCalls.filter((tc) => tc.messageId === lastVisible.id)
+      : [];
+  const stepRunning = lastCalls.some((tc) => {
+    const sub = tc.name === "task" ? subagents.get(tc.id) : undefined;
+    return sub
+      ? sub.status === "running"
+      : getToolStepState(tc, isInterrupted, hitlToolNames) === "running";
+  });
+  // The chain's own "synthesizing" line already covers this moment.
+  const synthesisShown =
+    lastVisible?.id != null &&
+    (chains.get(lastVisible.id) ?? []).some(
+      (step) =>
+        step.kind === "tool" &&
+        step.tc.name === "task" &&
+        subagents.has(step.tc.id),
+    );
+  const showActivity =
+    isExecuting &&
+    assistantStreaming &&
+    !showThinking &&
+    reasoningStreamingId == null &&
+    !stepRunning &&
+    !synthesisShown &&
+    optimisticPrompt == null;
+  const answering =
+    lastVisible != null && lastVisible.text.length > 0 && lastCalls.length === 0;
+  // The turn's latest chain reads as working until the answer starts.
+  const workingChainId =
+    isExecuting && assistantStreaming && !answering
+      ? (messages
+          .slice(latestUserIndex + 1)
+          .findLast((message) => message.id != null && chains.has(message.id))
+          ?.id ?? null)
+      : null;
   // Rewriting history under a live run (or a pending approval) would race it.
   const turnActionsDisabled = isLoading || isStarting || isInterrupted;
 
@@ -444,6 +492,7 @@ export const ConversationBody = memo(function ConversationBody({
                 modelUnavailable={modelUnavailable}
                 readOnly={readOnly}
                 coordinatorStreaming={assistantStreaming && isLast}
+                working={message.id === workingChainId}
               />
             )}
             {text && (
@@ -558,6 +607,8 @@ export const ConversationBody = memo(function ConversationBody({
       {showThinking && pendingUserIndex < 0 && optimisticPrompt == null && (
         <ChainThinking />
       )}
+
+      {showActivity && (answering ? <ChainWorking /> : <ChainThinking />)}
     </ContextFileLinksProvider>
   );
 });
@@ -1362,6 +1413,8 @@ type ChainProps = {
   modelUnavailable: boolean;
   readOnly: boolean;
   coordinatorStreaming: boolean;
+  /** The run goes on after this chain's steps, with no answer yet. */
+  working: boolean;
 };
 
 type SubAgentCardAgent = NonNullable<
@@ -1399,6 +1452,7 @@ const Chain = ({
   modelUnavailable,
   readOnly,
   coordinatorStreaming,
+  working,
 }: ChainProps) => {
   const rows: ChainRow[] = steps.map((step) =>
     step.kind === "reasoning"
@@ -1434,6 +1488,7 @@ const Chain = ({
     <div className="w-full space-y-2">
       <ChainOfThought
         active={
+          (working && pausedSubagents.length === 0) ||
           reasoningStreaming ||
           tools.some((r) =>
             r.sub
