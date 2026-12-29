@@ -145,6 +145,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					limit: PAGE_SIZE,
 					offset: 0,
 					order: "activity",
+					includeApi: true,
 					archived: archivedParam(),
 				});
 				if (isCurrentWorkspaceGeneration(generation)) {
@@ -163,6 +164,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					limit: PAGE_SIZE,
 					offset: 0,
 					order: "activity",
+					includeApi: true,
 					archived: archivedParam(),
 				});
 				if (!isCurrentWorkspaceGeneration(generation)) return;
@@ -195,6 +197,7 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 				limit: PAGE_SIZE,
 				offset: threads.length,
 				order: "activity",
+				includeApi: true,
 				archived,
 			});
 			if (!isCurrentWorkspaceGeneration(generation)) return;
