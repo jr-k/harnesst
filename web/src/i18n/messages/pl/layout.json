@@ -476,5 +476,40 @@
 		"partialError": "Nie udało się zaktualizować {failed} z {total, plural, one {# rozmowy} few {# rozmów} many {# rozmów} other {# rozmowy}}.",
 		"moveToProject": "Przenieś do projektu…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Otaguj rozmowę",
+		"tagged": "Tag: {name}",
+		"hint": "Oznacz tę rozmowę kolorem i etykietą",
+		"remove": "Usuń tag z rozmowy",
+		"new": "Nowy tag…",
+		"manage": "Zarządzaj tagami…",
+		"applyError": "Nie udało się zmienić tagu.",
+		"saveError": "Nie udało się zapisać tagu.",
+		"name": "Etykieta",
+		"namePlaceholder": "Do sprawdzenia, czeka na odpowiedź…",
+		"color": "Kolor",
+		"customColor": "Własny kolor",
+		"createTitle": "Nowy tag",
+		"editTitle": "Edytuj tag",
+		"manageTitle": "Tagi rozmów",
+		"description": "Tylko Ty widzisz swoje tagi. Zmiana obejmuje wszystkie rozmowy z tym tagiem.",
+		"empty": "Nie ma jeszcze tagów.",
+		"edit": "Edytuj „{name}”",
+		"delete": {
+			"title": "Usunąć „{name}”?",
+			"description": "Tag zostanie usunięty ze wszystkich rozmów, które go mają. Rozmowy pozostaną.",
+			"confirm": "Usuń tag",
+			"error": "Nie udało się usunąć tagu."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "Wszystkie rozmowy",
+			"any": "Z tagiem",
+			"none": "Bez tagu",
+			"search": "Szukaj tagu…",
+			"empty": "Żadna rozmowa nie pasuje do tego filtra tagów."
+		}
 	}
 }

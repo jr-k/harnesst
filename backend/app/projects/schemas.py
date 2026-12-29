@@ -568,6 +568,8 @@ class ProjectThreadRow(SQLModel):
     can_complete: bool = False
     can_delete: bool = False
     is_unread: bool = False
+    # The caller's own tag; always null on someone else's conversation.
+    tag_id: UUID | None = None
     # Outcome of the most recent run; "interrupted" = waiting on the user.
     last_run_status: RunStatus | None = None
     position: int | None = None

@@ -476,5 +476,40 @@
 		"partialError": "No se pudieron actualizar {failed} de {total, plural, one {# conversación} other {# conversaciones}}.",
 		"moveToProject": "Mover a un proyecto…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Etiqueta",
+		"tagAria": "Etiquetar la conversación",
+		"tagged": "Etiqueta: {name}",
+		"hint": "Marcar esta conversación con un color y un nombre",
+		"remove": "Quitar etiqueta",
+		"new": "Nueva etiqueta…",
+		"manage": "Gestionar etiquetas…",
+		"applyError": "No se pudo cambiar la etiqueta.",
+		"saveError": "No se pudo guardar la etiqueta.",
+		"name": "Nombre",
+		"namePlaceholder": "Por revisar, a la espera de respuesta…",
+		"color": "Color",
+		"customColor": "Color personalizado",
+		"createTitle": "Nueva etiqueta",
+		"editTitle": "Editar etiqueta",
+		"manageTitle": "Etiquetas de conversación",
+		"description": "Solo tú ves tus etiquetas. Un cambio se aplica a todas las conversaciones que la llevan.",
+		"empty": "Aún no hay etiquetas.",
+		"edit": "Editar «{name}»",
+		"delete": {
+			"title": "¿Eliminar «{name}»?",
+			"description": "La etiqueta se quita de todas las conversaciones que la llevan. Las conversaciones se conservan.",
+			"confirm": "Eliminar etiqueta",
+			"error": "No se pudo eliminar la etiqueta."
+		},
+		"filter": {
+			"name": "Etiqueta",
+			"all": "Todas las conversaciones",
+			"any": "Con etiqueta",
+			"none": "Sin etiqueta",
+			"search": "Buscar una etiqueta…",
+			"empty": "Ninguna conversación coincide con este filtro de etiqueta."
+		}
 	}
 }

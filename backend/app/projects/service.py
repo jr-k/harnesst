@@ -442,6 +442,7 @@ class ProjectService(BaseService[ProjectDB, ProjectRepository]):
             can_complete=owned_or_admin,
             can_delete=owned_or_admin,
             is_unread=is_unread,
+            tag_id=thread.tag_id if owned else None,
             last_run_status=thread.last_run_status,
             position=thread.project_position,
             created_at=thread.created_at,

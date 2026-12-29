@@ -476,5 +476,40 @@
 		"partialError": "{failed} av {total, plural, one {# samtale} other {# samtaler}} kunne ikke oppdateres.",
 		"moveToProject": "Flytt til prosjekt …",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tagg",
+		"tagAria": "Tagg samtalen",
+		"tagged": "Tagg: {name}",
+		"hint": "Merk samtalen med en farge og en etikett",
+		"remove": "Fjern tagg",
+		"new": "Ny tagg…",
+		"manage": "Administrer tagger…",
+		"applyError": "Taggen kunne ikke endres.",
+		"saveError": "Taggen kunne ikke lagres.",
+		"name": "Etikett",
+		"namePlaceholder": "Til gjennomgang, venter på svar…",
+		"color": "Farge",
+		"customColor": "Egendefinert farge",
+		"createTitle": "Ny tagg",
+		"editTitle": "Rediger tagg",
+		"manageTitle": "Samtaletagger",
+		"description": "Bare du ser taggene dine. En endring vises på alle samtaler med taggen.",
+		"empty": "Ingen tagger ennå.",
+		"edit": "Rediger «{name}»",
+		"delete": {
+			"title": "Slette «{name}»?",
+			"description": "Taggen fjernes fra alle samtaler som har den. Samtalene beholdes.",
+			"confirm": "Slett tagg",
+			"error": "Taggen kunne ikke slettes."
+		},
+		"filter": {
+			"name": "Tagg",
+			"all": "Alle samtaler",
+			"any": "Med tagg",
+			"none": "Uten tagg",
+			"search": "Søk etter en tagg…",
+			"empty": "Ingen samtaler samsvarer med dette taggfilteret."
+		}
 	}
 }

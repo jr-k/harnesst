@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from sqlalchemy import and_, delete, func, or_, update
+from sqlalchemy import and_, case, delete, func, or_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
@@ -61,6 +61,16 @@ class ThreadRepository(BaseRepository[ThreadDB]):
                 ThreadReadStateDB.user_id == viewer_id,
             ),
         )
+
+    @staticmethod
+    def _filter_tag(stmt, column, tag_id: UUID | None, tagged: bool | None):
+        if tag_id is not None:
+            stmt = stmt.where(column == tag_id)
+        if tagged is True:
+            stmt = stmt.where(column.is_not(None))
+        elif tagged is False:
+            stmt = stmt.where(column.is_(None))
+        return stmt
 
     async def get(self, id: str) -> ThreadDB | None:
         stmt = self._scope(select(ThreadDB).where(ThreadDB.id == id))
@@ -150,6 +160,8 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
         has_codebase: bool | None = None,
+        tag_id: UUID | None = None,
+        tagged: bool | None = None,
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: Literal["created", "activity"] = "created",
@@ -227,6 +239,7 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.codebase_id.is_not(None))
         elif has_codebase is False:
             stmt = stmt.where(ThreadDB.codebase_id.is_(None))
+        stmt = self._filter_tag(stmt, ThreadDB.tag_id, tag_id, tagged)
         if created_from is not None:
             stmt = stmt.where(ThreadDB.created_at >= created_from)
         if created_before is not None:
@@ -509,6 +522,16 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             stmt = stmt.where(ThreadDB.workspace_id == self.workspace_id)
         await self.db.execute(stmt)
 
+    async def set_tag_id(self, thread_id: str, tag_id: UUID | None) -> None:
+        # Tagging is not activity: keep `updated_at`, which orders the sidebar.
+        stmt = (
+            update(ThreadDB)
+            .where(ThreadDB.id == thread_id)
+            .values(tag_id=tag_id, updated_at=ThreadDB.updated_at)
+        )
+        stmt = self._scope(stmt)
+        await self.db.execute(stmt)
+
     async def set_queue_edit_lease(
         self, thread_id: str, run_id: str, expires_at: datetime
     ) -> None:
@@ -583,6 +606,9 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         viewer_id: UUID,
         sort: AgentThreadSort | None = None,
         direction: SortDirection = "asc",
+        *,
+        tag_id: UUID | None = None,
+        tagged: bool | None = None,
     ):
         newest_first = (ThreadDB.created_at.desc(), ThreadDB.id)
         if sort is None:
@@ -614,6 +640,9 @@ class ThreadRepository(BaseRepository[ThreadDB]):
             .where(ThreadDB.agent_id == agent_id)
             .order_by(*order)
         )
+        # Tags are personal: someone else's conversation counts as untagged.
+        own_tag_id = case((ThreadDB.user_id == viewer_id, ThreadDB.tag_id))
+        stmt = self._filter_tag(stmt, own_tag_id, tag_id, tagged)
         stmt = self._join_read_state(stmt, viewer_id)
         stmt = self._scope(stmt)
         result, total = await self.paginate(stmt, page)

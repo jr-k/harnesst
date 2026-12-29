@@ -476,5 +476,40 @@
 		"partialError": "{failed}/{total, plural, one {# keskustelu} other {# keskustelua}} ei voitu päivittää.",
 		"moveToProject": "Siirrä projektiin…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tunniste",
+		"tagAria": "Merkitse keskustelu tunnisteella",
+		"tagged": "Tunniste: {name}",
+		"hint": "Merkitse keskustelu värillä ja nimellä",
+		"remove": "Poista tunniste keskustelusta",
+		"new": "Uusi tunniste…",
+		"manage": "Hallitse tunnisteita…",
+		"applyError": "Tunnistetta ei voitu vaihtaa.",
+		"saveError": "Tunnistetta ei voitu tallentaa.",
+		"name": "Nimi",
+		"namePlaceholder": "Tarkistettava, odottaa vastausta…",
+		"color": "Väri",
+		"customColor": "Mukautettu väri",
+		"createTitle": "Uusi tunniste",
+		"editTitle": "Muokkaa tunnistetta",
+		"manageTitle": "Keskustelujen tunnisteet",
+		"description": "Vain sinä näet tunnisteesi. Muutos näkyy kaikissa keskusteluissa, joissa tunniste on.",
+		"empty": "Ei vielä tunnisteita.",
+		"edit": "Muokkaa: ”{name}”",
+		"delete": {
+			"title": "Poistetaanko ”{name}”?",
+			"description": "Tunniste poistetaan kaikista keskusteluista, joissa se on. Keskustelut säilyvät.",
+			"confirm": "Poista tunniste",
+			"error": "Tunnistetta ei voitu poistaa."
+		},
+		"filter": {
+			"name": "Tunniste",
+			"all": "Kaikki keskustelut",
+			"any": "Tunnisteelliset",
+			"none": "Ilman tunnistetta",
+			"search": "Hae tunnistetta…",
+			"empty": "Mikään keskustelu ei vastaa tätä tunnistesuodatinta."
+		}
 	}
 }

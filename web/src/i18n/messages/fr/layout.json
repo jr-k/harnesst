@@ -524,5 +524,40 @@
 		"partialError": "{failed} sur {total, plural, one {# conversation} other {# conversations}} n’ont pas pu être mises à jour.",
 		"moveToProject": "Déplacer vers un projet…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Tagguer la conversation",
+		"tagged": "Tag : {name}",
+		"hint": "Marquer cette conversation d’une couleur et d’un libellé",
+		"remove": "Retirer le tag",
+		"new": "Nouveau tag…",
+		"manage": "Gérer les tags…",
+		"applyError": "Le tag n’a pas pu être modifié.",
+		"saveError": "Le tag n’a pas pu être enregistré.",
+		"name": "Libellé",
+		"namePlaceholder": "À relire, en attente de réponse…",
+		"color": "Couleur",
+		"customColor": "Couleur personnalisée",
+		"createTitle": "Nouveau tag",
+		"editTitle": "Modifier le tag",
+		"manageTitle": "Tags de conversation",
+		"description": "Vous seul·e voyez vos tags. Un changement s’applique à toutes les conversations qui portent le tag.",
+		"empty": "Aucun tag pour le moment.",
+		"edit": "Modifier « {name} »",
+		"delete": {
+			"title": "Supprimer « {name} » ?",
+			"description": "Le tag est retiré de toutes les conversations qui le portent. Les conversations sont conservées.",
+			"confirm": "Supprimer le tag",
+			"error": "Le tag n’a pas pu être supprimé."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "Toutes les conversations",
+			"any": "Avec un tag",
+			"none": "Sans tag",
+			"search": "Rechercher un tag…",
+			"empty": "Aucune conversation ne correspond à ce filtre de tag."
+		}
 	}
 }

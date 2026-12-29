@@ -476,5 +476,40 @@
 		"partialError": "Không thể cập nhật {failed} trên {total, plural, other {# cuộc trò chuyện}}.",
 		"moveToProject": "Chuyển vào dự án…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Thẻ",
+		"tagAria": "Gắn thẻ cuộc trò chuyện",
+		"tagged": "Thẻ: {name}",
+		"hint": "Đánh dấu cuộc trò chuyện này bằng màu và nhãn",
+		"remove": "Gỡ thẻ",
+		"new": "Thẻ mới…",
+		"manage": "Quản lý thẻ…",
+		"applyError": "Không thể thay đổi thẻ.",
+		"saveError": "Không thể lưu thẻ.",
+		"name": "Nhãn",
+		"namePlaceholder": "Cần xem lại, chờ trả lời…",
+		"color": "Màu",
+		"customColor": "Màu tùy chỉnh",
+		"createTitle": "Thẻ mới",
+		"editTitle": "Sửa thẻ",
+		"manageTitle": "Thẻ cuộc trò chuyện",
+		"description": "Chỉ bạn thấy thẻ của mình. Thay đổi áp dụng cho mọi cuộc trò chuyện mang thẻ này.",
+		"empty": "Chưa có thẻ nào.",
+		"edit": "Sửa “{name}”",
+		"delete": {
+			"title": "Xóa “{name}”?",
+			"description": "Thẻ sẽ được gỡ khỏi mọi cuộc trò chuyện mang thẻ này. Các cuộc trò chuyện vẫn được giữ lại.",
+			"confirm": "Xóa thẻ",
+			"error": "Không thể xóa thẻ."
+		},
+		"filter": {
+			"name": "Thẻ",
+			"all": "Tất cả cuộc trò chuyện",
+			"any": "Có thẻ",
+			"none": "Không có thẻ",
+			"search": "Tìm thẻ…",
+			"empty": "Không có cuộc trò chuyện nào khớp với bộ lọc thẻ này."
+		}
 	}
 }

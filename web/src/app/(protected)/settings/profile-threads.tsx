@@ -32,6 +32,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { TagMenuIcon, ThreadTagBadge } from "@/components/threads/thread-tag";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { ConversationCompletionButton } from "@/components/layout/app-sidebar/conversation-completion-button";
 import {
@@ -73,6 +74,7 @@ import {
 	ThreadAwaitingBadge,
 	ThreadUnreadBadge,
 } from "@/components/ui/thread-unread-badge";
+import { useTagFilterOptions, useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useQueryParamState } from "@/hooks/use-query-param-state";
 import { useRowSelection } from "@/hooks/use-row-selection";
@@ -82,6 +84,8 @@ import { getTranslator } from "@/i18n/translator";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useModelsStore } from "@/stores/models-store";
 import { useProjectsStore } from "@/stores/projects-store";
+import { resolveTagFilter, tagFilterParams, TAG_FILTER_ALL } from "@/lib/thread-tags";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
@@ -98,6 +102,7 @@ const SAVED_PARAMS = [
 	"threadArchive",
 	"threadSource",
 	"threadProject",
+	"threadTag",
 	"threadFrom",
 	"threadTo",
 	"threadSort",
@@ -346,6 +351,11 @@ export default function ProfileThreads() {
 	);
 	const [sourceParam, setSourceParam] = useQueryParamState("threadSource");
 	const [projectParam, setProjectParam] = useQueryParamState("threadProject");
+	const tTags = useTranslations("layout.threadTags");
+	const [tagParam, setTagParam] = useQueryParamState("threadTag");
+	const tags = useThreadTagsStore((state) => state.tags);
+	const tagFilter = resolveTagFilter(tagParam, tags);
+	const tagFilterOptions = useTagFilterOptions();
 	const projects = useProjectsStore((state) => state.projects);
 	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 	const [createdFrom, setCreatedFrom] = useQueryParamState("threadFrom");
@@ -392,6 +402,7 @@ export default function ProfileThreads() {
 		archived,
 		source ?? "",
 		projectParam,
+		tagFilter,
 		createdFrom,
 		createdTo,
 		threadsVersion,
@@ -418,6 +429,7 @@ export default function ProfileThreads() {
 		archived !== "unarchived" ? archived : "",
 		source ?? "",
 		projectParam,
+		tagFilter !== TAG_FILTER_ALL ? tagFilter : "",
 		createdFrom,
 		createdTo,
 	].filter(Boolean).length;
@@ -460,6 +472,7 @@ export default function ProfileThreads() {
 				archived,
 				source,
 				...projectParams(projectParam),
+				...tagFilterParams(tagFilter),
 				createdFrom: localDateBoundary(createdFrom),
 				createdBefore: localDateBoundary(createdTo, true),
 				includeApi: true,
@@ -496,6 +509,7 @@ export default function ProfileThreads() {
 		sortDirection,
 		sortKey,
 		source,
+		tagFilter,
 	]);
 
 	const selection = useRowSelection({
@@ -516,6 +530,12 @@ export default function ProfileThreads() {
 			},
 		);
 	};
+	const tagItem = useThreadTagMenuItem((threadIds, tagId) => {
+		setThreads((current) =>
+			current.map((item) => (threadIds.includes(item.id) ? { ...item, tagId } : item)),
+		);
+		if (tagFilter !== TAG_FILTER_ALL) setReloadVersion((current) => current + 1);
+	});
 	const toggleCompletion = async (thread: Thread) => {
 		if (completionSavingIds.has(thread.id)) return;
 		setCompletionSavingIds((current) => new Set(current).add(thread.id));
@@ -632,6 +652,7 @@ export default function ProfileThreads() {
 								threadId={thread.id}
 								lastRunStatus={thread.lastRunStatus}
 							/>
+							<ThreadTagBadge tagId={thread.tagId} />
 						</div>
 						<p className="mt-0.5 truncate text-[11.5px] text-meta dark:text-panel-dim">
 							{thread.agentArchived
@@ -804,6 +825,7 @@ export default function ProfileThreads() {
 									});
 								},
 							},
+							tagItem([thread]),
 							{
 								label: thread.archivedAt
 									? tThread("unarchive")
@@ -951,6 +973,25 @@ export default function ProfileThreads() {
 							handleFiltersChanged();
 						}}
 					/>
+					<SearchSelect
+						value={tagFilter}
+						options={tagFilterOptions.map((option) => ({
+							value: option.value,
+							label: option.label,
+							icon: option.color ? (
+								<TagMenuIcon color={option.color} />
+							) : (
+								<option.icon />
+							),
+						}))}
+						ariaLabel={tTags("filter.name")}
+						searchPlaceholder={tTags("filter.search")}
+						active={tagFilter !== TAG_FILTER_ALL}
+						onChange={(value) => {
+							setTagParam(value === TAG_FILTER_ALL ? "" : value);
+							handleFiltersChanged();
+						}}
+					/>
 					{activeFilterCount > 0 && (
 						<button
 							type="button"
@@ -961,6 +1002,7 @@ export default function ProfileThreads() {
 								setArchiveParam("unarchived");
 								setSourceParam("");
 								setProjectParam("");
+								setTagParam("");
 								setCreatedFrom("");
 								setCreatedTo("");
 								handleFiltersChanged();

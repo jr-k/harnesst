@@ -18,6 +18,7 @@ import {
 	Pencil,
 	ScrollText,
 	Settings2,
+	Tag,
 	Trash2,
 } from "lucide-react";
 import {
@@ -53,6 +54,9 @@ import type {
 import { getProjectFolderPath } from "@/lib/project-folders";
 import { ModelSelectorLogo } from "@/components/ai-elements/model-selector";
 import { CodebaseGlyph } from "@/components/codebases/codebase-glyph";
+import { TagDot } from "@/components/threads/thread-tag";
+import { useThreadTagItems } from "@/hooks/use-thread-tag-menu";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import {
 	HoverCard,
@@ -96,6 +100,23 @@ export function headerIconButtonClass(active = false): string {
 	}`;
 }
 
+function HeaderTipContent({ label, hint }: { label: ReactNode; hint?: ReactNode }) {
+	return (
+		<TooltipContent
+			side="bottom"
+			sideOffset={8}
+			className="max-w-[260px] rounded-[9px] px-3 py-2 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
+		>
+			<span className="block text-[12px] font-semibold leading-4">{label}</span>
+			{hint && (
+				<span className="mt-0.5 block text-[11px] leading-[15px] text-background/70">
+					{hint}
+				</span>
+			)}
+		</TooltipContent>
+	);
+}
+
 /**
  * The label of an icon-only header action: a bold name, plus an optional
  * line saying what it does or why it is unavailable.
@@ -112,18 +133,7 @@ export function HeaderTip({
 	return (
 		<Tooltip delayDuration={120}>
 			<TooltipTrigger asChild>{children}</TooltipTrigger>
-			<TooltipContent
-				side="bottom"
-				sideOffset={8}
-				className="max-w-[260px] rounded-[9px] px-3 py-2 text-left shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
-			>
-				<span className="block text-[12px] font-semibold leading-4">{label}</span>
-				{hint && (
-					<span className="mt-0.5 block text-[11px] leading-[15px] text-background/70">
-						{hint}
-					</span>
-				)}
-			</TooltipContent>
+			<HeaderTipContent label={label} hint={hint} />
 		</Tooltip>
 	);
 }
@@ -935,6 +945,105 @@ export function ChatRenameButton({ onRename }: { onRename: () => void }) {
 				<Pencil className="size-3.5" />
 			</button>
 		</HeaderTip>
+	);
+}
+
+type TaggedThread = { id: string; tagId?: string | null };
+
+function useThreadTag(thread: TaggedThread) {
+	return useThreadTagsStore((state) =>
+		state.tags.find((tag) => tag.id === thread.tagId),
+	);
+}
+
+/** The conversation's tag, and the menu that changes it. */
+export function ChatTagButton({
+	thread,
+	onTagged,
+}: {
+	thread: TaggedThread;
+	onTagged: () => void;
+}) {
+	const t = useTranslations("layout.threadTags");
+	const tag = useThreadTag(thread);
+	const itemsFor = useThreadTagItems(onTagged);
+	// The tip sits on the button itself, so that opening the menu closes it.
+	return (
+		<Tooltip delayDuration={120}>
+			<DropdownMenu
+				align="start"
+				onCloseAutoFocus={(event) => {
+					event.preventDefault();
+				}}
+				trigger={
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							aria-label={tag ? t("tagged", { name: tag.name }) : t("tagAria")}
+							className={cn(
+								headerIconButtonClass(),
+								tag &&
+									"w-auto gap-1.5 px-2.5 text-[11.5px] font-medium text-foreground max-xl:w-[30px] max-xl:px-0",
+							)}
+						>
+							{tag ? (
+								<>
+									<TagDot color={tag.color} className="size-2.5" />
+									<span className="max-w-[120px] truncate max-xl:hidden">
+										{tag.name}
+									</span>
+								</>
+							) : (
+								<Tag className="size-3.5" />
+							)}
+						</button>
+					</TooltipTrigger>
+				}
+				items={itemsFor([thread])}
+			/>
+			<HeaderTipContent label={tag?.name ?? t("tag")} hint={t("hint")} />
+		</Tooltip>
+	);
+}
+
+export function ChatMobileTagRow({
+	thread,
+	onTagged,
+}: {
+	thread: TaggedThread;
+	onTagged: () => void;
+}) {
+	const t = useTranslations("layout.threadTags");
+	const tag = useThreadTag(thread);
+	const itemsFor = useThreadTagItems(onTagged);
+	return (
+		<section className="mt-6">
+			<div className="mb-2 px-1">
+				<h2 className="font-display text-[15px] font-semibold text-sidebar-foreground">
+					{t("tag")}
+				</h2>
+			</div>
+			<DropdownMenu
+				align="start"
+				trigger={
+					<button
+						type="button"
+						aria-label={tag ? t("tagged", { name: tag.name }) : t("tagAria")}
+						className="flex min-h-14 w-full touch-manipulation cursor-pointer items-center gap-2.5 rounded-[12px] border border-sidebar-border bg-card px-4 py-2.5 text-left text-[15px] font-semibold text-sidebar-foreground"
+					>
+						{tag ? (
+							<TagDot color={tag.color} className="mx-1 size-2.5" />
+						) : (
+							<Tag className="size-[18px] shrink-0 text-sidebar-muted" />
+						)}
+						<span className={cn("min-w-0 truncate", !tag && "text-sidebar-muted")}>
+							{tag?.name ?? t("filter.none")}
+						</span>
+					</button>
+				}
+				items={itemsFor([thread])}
+			/>
+		</section>
 	);
 }
 

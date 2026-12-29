@@ -53,6 +53,9 @@ export type ThreadPageParams = PageParams & {
 	source?: ThreadSource;
 	excludeSource?: ThreadSource;
 	hasCodebase?: boolean;
+	tagId?: string;
+	/** With any tag, or without one. */
+	tagged?: boolean;
 	createdFrom?: string;
 	createdBefore?: string;
 	order?: "created" | "activity";
@@ -171,7 +174,12 @@ export async function listThreadsByIds(threadIds: string[]): Promise<Thread[]> {
 /** Every user's threads on one agent — admin/owner only (403 otherwise). */
 export async function listAgentThreads(
 	agentId: string,
-	page: PageParams & { sort?: AgentThreadSort; direction?: "asc" | "desc" },
+	page: PageParams & {
+		sort?: AgentThreadSort;
+		direction?: "asc" | "desc";
+		tagId?: string;
+		tagged?: boolean;
+	},
 ): Promise<Paginated<AgentThread>> {
 	const response = await api.get<Paginated<AgentThread>>(
 		`/agents/${agentId}/threads`,

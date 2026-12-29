@@ -7,6 +7,8 @@ import { useParams, useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 import ForbiddenErrorDialog from "@/components/forbidden-error-dialog";
 import { WorkspacePage } from "@/components/layout/workspace-page";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
+import { ThreadTagFilterButton } from "@/components/threads/thread-tag-filter";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import {
 	DataTable,
@@ -22,6 +24,8 @@ import { getTranslator } from "@/i18n/translator";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as agentsApi from "@/lib/api/resources/agents";
 import * as threadsApi from "@/lib/api/resources/threads";
+import { resolveTagFilter, tagFilterParams, TAG_FILTER_ALL } from "@/lib/thread-tags";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import type { Agent } from "@/types/agents";
 import type { AgentThread } from "@/types/threads";
@@ -88,11 +92,16 @@ export default function AgentThreadsPage() {
 	const sort = parseSortParam(sortParam, threadsApi.AGENT_THREAD_SORTS);
 	const sortKey = sort?.key as threadsApi.AgentThreadSort | undefined;
 	const sortDirection = sort?.direction;
+	const tTags = useTranslations("layout.threadTags");
+	const [tagParam, setTagParam] = useQueryParamState("tag");
+	const tags = useThreadTagsStore((state) => state.tags);
+	const tagFilter = resolveTagFilter(tagParam, tags);
 	const [reloadVersion, setReloadVersion] = useState(0);
 	const requestKey = [
 		agentId,
 		offset,
 		sortParam,
+		tagFilter,
 		threadsVersion,
 		reloadVersion,
 	].join(":");
@@ -125,6 +134,7 @@ export default function AgentThreadsPage() {
 				limit: PAGE_SIZE,
 				offset,
 				...(sortKey && { sort: sortKey, direction: sortDirection }),
+				...tagFilterParams(tagFilter),
 			})
 			.then((page) => {
 				if (cancelled) return;
@@ -151,7 +161,7 @@ export default function AgentThreadsPage() {
 		return () => {
 			cancelled = true;
 		};
-	}, [agentId, offset, requestKey, sortKey, sortDirection]);
+	}, [agentId, offset, requestKey, sortKey, sortDirection, tagFilter]);
 
 	const changeSort = (next: DataTableSort | null) => {
 		setSortParam(formatSortParam(next));
@@ -179,6 +189,7 @@ export default function AgentThreadsPage() {
 					>
 						{threadTitle(thread, t)}
 					</p>
+					<ThreadTagBadge tagId={thread.tagId} className="max-w-full" />
 					<div className="mt-1 flex min-w-0 items-center gap-2 lg:hidden">
 						<span className="min-w-0 truncate text-[11.5px] text-meta dark:text-panel-dim">
 							{threadAuthor(thread, t)}
@@ -287,6 +298,15 @@ export default function AgentThreadsPage() {
 				message={t("forbidden.message")}
 			/>
 
+			<ThreadTagFilterButton
+				value={tagFilter}
+				onChange={(next) => {
+					setTagParam(next === TAG_FILTER_ALL ? "" : next);
+					setOffsetParam("");
+				}}
+				className="mb-3"
+			/>
+
 			{loadError ? (
 				<div
 					role="alert"
@@ -312,7 +332,9 @@ export default function AgentThreadsPage() {
 					isLoading={isLoading}
 					sort={sort}
 					onSortChange={changeSort}
-					emptyMessage={t("empty")}
+					emptyMessage={
+						tagFilter === TAG_FILTER_ALL ? t("empty") : tTags("filter.empty")
+					}
 					getRowHref={(thread) => `/agents/${agentId}/chat/${thread.id}`}
 					pagination={{
 						total,

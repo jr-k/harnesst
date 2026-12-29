@@ -68,7 +68,9 @@ import {
   ChatNotificationsToggle,
   ChatArchiveButton,
   ChatDeleteButton,
+  ChatMobileTagRow,
   ChatRenameButton,
+  ChatTagButton,
   HeaderTip,
   headerIconButtonClass,
   useChatHeaderCodebase,
@@ -974,6 +976,14 @@ const ChatPage = () => {
               }}
             />
           )}
+          {meta.viewerRole === null && thread && (
+            <ChatTagButton
+              thread={thread}
+              onTagged={() => {
+                void recheckThreadMetadata();
+              }}
+            />
+          )}
           {canArchive && (
             <ChatArchiveButton
               archived={archived}
@@ -1144,6 +1154,15 @@ const ChatPage = () => {
                     }
                   : undefined
               }
+            />
+          )}
+
+          {meta.viewerRole === null && (
+            <ChatMobileTagRow
+              thread={thread}
+              onTagged={() => {
+                void recheckThreadMetadata();
+              }}
             />
           )}
 

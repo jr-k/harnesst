@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { chatRouteAgentId } from "@/components/layout/app-navigation";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { MenuShortcut } from "@/components/ui/dropdown-menu";
 import { useEnglishLabel } from "@/i18n/english-labels";
@@ -228,6 +229,11 @@ function TabUnread({ tab }: { tab: ThreadTab }) {
 	);
 }
 
+function TabTag({ tab, dotOnly }: { tab: ThreadTab; dotOnly?: boolean }) {
+	const thread = useTabThread(tab.threadId);
+	return <ThreadTagBadge tagId={thread?.tagId} dotOnly={dotOnly} />;
+}
+
 /** Running, or whether the conversation is completed, as the sidebar shows it. */
 function TabProgress({ tab }: { tab: ThreadTab }) {
 	const t = useTranslations("layout.thread");
@@ -350,6 +356,7 @@ function DesktopTab({
 				>
 					<TabAvatar tab={tab} className="size-5 text-[10.5px]" />
 					<TabTitle tab={tab} title={title} className="min-w-0 flex-1 truncate" />
+					<TabTag tab={tab} dotOnly />
 					<TabUnread tab={tab} />
 				</Link>
 				{/* The close button takes the progress mark's place on hover. */}
@@ -437,6 +444,7 @@ function MobileTabsSheet({
 												</span>
 											)}
 										</span>
+										<TabTag tab={tab} />
 										<TabStatus tab={tab} />
 									</button>
 									<button
@@ -690,6 +698,7 @@ export function ThreadTabBar() {
 								>
 									<TabAvatar tab={tab} className="size-6 text-[12px]" />
 									<TabTitle tab={tab} title={title} className="min-w-0 truncate" />
+									<TabTag tab={tab} dotOnly />
 									<TabStatus tab={tab} />
 								</Link>
 								{isActive && (

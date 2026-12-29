@@ -476,5 +476,40 @@
 		"partialError": "{failed} von {total, plural, one {# Unterhaltung} other {# Unterhaltungen}} konnten nicht aktualisiert werden.",
 		"moveToProject": "In ein Projekt verschieben…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Unterhaltung taggen",
+		"tagged": "Tag: {name}",
+		"hint": "Diese Unterhaltung mit Farbe und Bezeichnung markieren",
+		"remove": "Tag entfernen",
+		"new": "Neuer Tag…",
+		"manage": "Tags verwalten…",
+		"applyError": "Der Tag konnte nicht geändert werden.",
+		"saveError": "Der Tag konnte nicht gespeichert werden.",
+		"name": "Bezeichnung",
+		"namePlaceholder": "Zu prüfen, wartet auf Antwort…",
+		"color": "Farbe",
+		"customColor": "Eigene Farbe",
+		"createTitle": "Neuer Tag",
+		"editTitle": "Tag bearbeiten",
+		"manageTitle": "Unterhaltungs-Tags",
+		"description": "Nur Sie sehen Ihre Tags. Eine Änderung gilt für alle Unterhaltungen mit diesem Tag.",
+		"empty": "Noch keine Tags.",
+		"edit": "„{name}“ bearbeiten",
+		"delete": {
+			"title": "„{name}“ löschen?",
+			"description": "Der Tag wird von allen Unterhaltungen entfernt. Die Unterhaltungen bleiben erhalten.",
+			"confirm": "Tag löschen",
+			"error": "Der Tag konnte nicht gelöscht werden."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "Alle Unterhaltungen",
+			"any": "Mit Tag",
+			"none": "Ohne Tag",
+			"search": "Tag suchen…",
+			"empty": "Keine Unterhaltung entspricht diesem Tag-Filter."
+		}
 	}
 }

@@ -524,5 +524,40 @@
 		"partialError": "{failed} of {total, plural, one {# conversation} other {# conversations}} could not be updated.",
 		"moveToProject": "Move to project…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Tag the conversation",
+		"tagged": "Tag: {name}",
+		"hint": "Mark this conversation with a color and a label",
+		"remove": "Remove tag",
+		"new": "New tag…",
+		"manage": "Manage tags…",
+		"applyError": "The tag could not be changed.",
+		"saveError": "The tag could not be saved.",
+		"name": "Label",
+		"namePlaceholder": "To review, waiting on a reply…",
+		"color": "Color",
+		"customColor": "Custom color",
+		"createTitle": "New tag",
+		"editTitle": "Edit tag",
+		"manageTitle": "Conversation tags",
+		"description": "Only you see your tags. A change shows on every conversation that carries the tag.",
+		"empty": "No tags yet.",
+		"edit": "Edit “{name}”",
+		"delete": {
+			"title": "Delete “{name}”?",
+			"description": "The tag is removed from every conversation that carries it. The conversations stay.",
+			"confirm": "Delete tag",
+			"error": "The tag could not be deleted."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "All conversations",
+			"any": "With a tag",
+			"none": "Without a tag",
+			"search": "Search a tag…",
+			"empty": "No conversation matches this tag filter."
+		}
 	}
 }

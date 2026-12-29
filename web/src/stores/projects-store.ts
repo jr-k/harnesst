@@ -46,6 +46,7 @@ interface ProjectsState {
 	refreshTree: () => Promise<void>;
 	setProjectDetail: (detail: ProjectDetail) => void;
 	setThreadReadState: (threadId: string, isUnread: boolean) => void;
+	setThreadTag: (threadId: string, tagId: string | null) => void;
 	mountProjectDetail: (id: string) => void;
 	unmountProjectDetail: (id: string) => void;
 	evictProjectDetail: (id: string, accessLost?: boolean) => void;
@@ -318,6 +319,29 @@ function arrangeContent<T extends ProjectTree>(
 	};
 }
 
+/** Apply `patch` to a conversation wherever the store holds it. */
+function patchThread(
+	state: Pick<ProjectsState, "tree" | "archivedThreads" | "detailsById">,
+	threadId: string,
+	patch: Partial<Pick<ProjectThread, "isUnread" | "tagId">>,
+): Pick<ProjectsState, "tree" | "archivedThreads" | "detailsById"> {
+	const apply = <T extends ProjectThread>(thread: T): T =>
+		thread.id === threadId ? { ...thread, ...patch } : thread;
+	return {
+		tree: state.tree.map((project) => ({
+			...project,
+			threads: project.threads.map(apply),
+		})),
+		archivedThreads: state.archivedThreads.map(apply),
+		detailsById: Object.fromEntries(
+			Object.entries(state.detailsById).map(([id, project]) => [
+				id,
+				{ ...project, threads: project.threads.map(apply) },
+			]),
+		),
+	};
+}
+
 export const useProjectsStore = create<ProjectsState>((set, get) => ({
 	projects: [],
 	tree: [],
@@ -423,28 +447,10 @@ export const useProjectsStore = create<ProjectsState>((set, get) => ({
 		}));
 	},
 	setThreadReadState: (threadId, isUnread) => {
-		set((state) => ({
-			tree: state.tree.map((project) => ({
-				...project,
-				threads: project.threads.map((thread) =>
-					thread.id === threadId ? { ...thread, isUnread } : thread,
-				),
-			})),
-			archivedThreads: state.archivedThreads.map((thread) =>
-				thread.id === threadId ? { ...thread, isUnread } : thread,
-			),
-			detailsById: Object.fromEntries(
-				Object.entries(state.detailsById).map(([id, project]) => [
-					id,
-					{
-						...project,
-						threads: project.threads.map((thread) =>
-							thread.id === threadId ? { ...thread, isUnread } : thread,
-						),
-					},
-				]),
-			),
-		}));
+		set((state) => patchThread(state, threadId, { isUnread }));
+	},
+	setThreadTag: (threadId, tagId) => {
+		set((state) => patchThread(state, threadId, { tagId }));
 	},
 	mountProjectDetail: (id) => {
 		set((state) => ({
