@@ -44,6 +44,7 @@ import {
 	LockKeyhole,
 	Mail,
 	MailOpen,
+	Plug,
 	Plus,
 	Search,
 	X,
@@ -274,9 +275,11 @@ function matchesThreadFilters(
 		const kind =
 			thread.source === "trigger"
 				? "triggers"
-				: thread.codebaseId
-					? "codebases"
-					: "conversations";
+				: thread.source === "api"
+					? "external"
+					: thread.codebaseId
+						? "codebases"
+						: "conversations";
 		if (kind !== filters.source) return false;
 	}
 	if (filters.project !== "all") {
@@ -295,7 +298,14 @@ function threadFilterParams(
 	return {
 		q: filters.search || undefined,
 		readStatus: filters.read,
-		source: filters.source === "triggers" ? "trigger" : undefined,
+		source:
+			filters.source === "triggers"
+				? "trigger"
+				: filters.source === "external"
+					? "api"
+					: undefined,
+		// The server leaves `api` threads out unless asked for them.
+		includeApi: filters.source === "all" || filters.source === "external",
 		excludeSource:
 			filters.source === "conversations" || filters.source === "codebases"
 				? "trigger"
@@ -488,7 +498,12 @@ function FilterMenu<T extends string>({
 	);
 }
 
-type ThreadSourceFilter = "all" | "conversations" | "codebases" | "triggers";
+type ThreadSourceFilter =
+	| "all"
+	| "conversations"
+	| "codebases"
+	| "triggers"
+	| "external";
 
 type ThreadProjectFilter = "all" | "inProject" | "noProject";
 
@@ -511,7 +526,8 @@ function parseThreadSourceFilter(value: string | null): ThreadSourceFilter | nul
 	return value === "all" ||
 		value === "conversations" ||
 		value === "codebases" ||
-		value === "triggers"
+		value === "triggers" ||
+		value === "external"
 		? value
 		: null;
 }
@@ -546,6 +562,7 @@ export function AppSidebar() {
 	const tAccount = useTranslations("layout.account");
 	const tc = useTranslations("common");
 	const tAwaiting = useTranslations("ui.threadBadge");
+	const tSource = useTranslations("ui.threadSource");
 	const locale = useLocale();
 	const router = useRouter();
 	const pathname = usePathname();
@@ -1358,6 +1375,14 @@ export function AppSidebar() {
 								{thread.source === "whatsapp" && (
 									<WhatsAppLogo className="size-3 shrink-0" />
 								)}
+								{thread.source === "api" && (
+									<Plug
+										aria-label={tSource("api")}
+										className="size-3 shrink-0 text-sidebar-muted"
+									>
+										<title>{tSource("api")}</title>
+									</Plug>
+								)}
 								{activeRunThreadIds.has(thread.id) ? (
 									<Loader2
 										aria-label={tThread("running")}
@@ -1769,6 +1794,11 @@ export function AppSidebar() {
 													value: "triggers",
 													label: t("filters.source.triggers.label"),
 													icon: AlarmClock,
+												},
+												{
+													value: "external",
+													label: tSource("api"),
+													icon: Plug,
 												},
 											]}
 											onChange={changeThreadSourceFilter}

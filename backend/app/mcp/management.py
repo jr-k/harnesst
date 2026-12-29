@@ -247,9 +247,7 @@ def register_management_tools(mcp: MCPServer) -> None:
                 await ThreadService(db, workspace_id).create(
                     data,
                     user.id,
-                    # The caller's own conversation, continued in the web app:
-                    # `api` threads are left out of the sidebar.
-                    ThreadSource.web,
+                    ThreadSource.api,
                     placement_user=user,
                 )
             )

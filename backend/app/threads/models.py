@@ -44,7 +44,9 @@ class ThreadToolMode(str, Enum):
         return self in {ThreadToolMode.lazy, ThreadToolMode.force_all}
 
 
-# Sources considered first-party — surfaced in the user's personal thread list.
+# Sources considered first-party — what the user's personal thread list returns
+# by default. `api` threads need `include_api`, which the web sidebar and the
+# settings page set.
 # Trigger threads are included: the owner follows (and approves HITL on) their
 # scheduled runs from the sidebar, badged by `source` / `trigger_id`.
 FIRST_PARTY_SOURCES: tuple[ThreadSource, ...] = (

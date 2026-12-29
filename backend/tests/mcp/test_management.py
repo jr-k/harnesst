@@ -5,12 +5,12 @@ from uuid import uuid4
 from mcp.server.mcpserver import MCPServer
 
 from app.mcp.management import register_management_tools
-from app.threads.models import FIRST_PARTY_SOURCES
+from app.threads.models import ThreadSource
 from app.threads.schemas import ThreadCreate
 from tests.conftest import TEST_WORKSPACE_ID
 
 
-async def test_created_conversation_is_listed_in_the_sidebar(mock_db, current_user):
+async def test_created_conversation_is_flagged_as_external(mock_db, current_user):
     server = MCPServer("test")
     register_management_tools(server)
     create_conversation = server._tool_manager._tools["create_conversation"].fn
@@ -30,4 +30,4 @@ async def test_created_conversation_is_listed_in_the_sidebar(mock_db, current_us
 
     create.assert_awaited_once()
     # Positional: data, user id, source.
-    assert create.await_args.args[2] in FIRST_PARTY_SOURCES
+    assert create.await_args.args[2] == ThreadSource.api
