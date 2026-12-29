@@ -264,4 +264,6 @@ class TriggerThreadResponse(SQLModel):
     first_message_content: str | None = None
     # Outcome of the firing's run; None while in flight.
     last_run_status: RunStatus | None = None
+    # One of the thread owner's tags, which only they can read.
+    tag_id: UUID | None = None
     created_at: datetime

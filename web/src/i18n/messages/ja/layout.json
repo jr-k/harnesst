@@ -476,5 +476,40 @@
 		"partialError": "{total, plural, other {#件の会話}}のうち{failed}件を更新できませんでした。",
 		"moveToProject": "プロジェクトに移動…",
 		"withCount": "{label}（{count}）"
+	},
+	"threadTags": {
+		"tag": "タグ",
+		"tagAria": "会話にタグを付ける",
+		"tagged": "タグ: {name}",
+		"hint": "この会話に色とラベルで目印を付けます",
+		"remove": "タグを外す",
+		"new": "新しいタグ…",
+		"manage": "タグを管理…",
+		"applyError": "タグを変更できませんでした。",
+		"saveError": "タグを保存できませんでした。",
+		"name": "ラベル",
+		"namePlaceholder": "要確認、返信待ち…",
+		"color": "色",
+		"customColor": "カスタムカラー",
+		"createTitle": "新しいタグ",
+		"editTitle": "タグを編集",
+		"manageTitle": "会話のタグ",
+		"description": "タグは自分にだけ表示されます。変更は、そのタグが付いたすべての会話に反映されます。",
+		"empty": "タグはまだありません。",
+		"edit": "「{name}」を編集",
+		"delete": {
+			"title": "「{name}」を削除しますか？",
+			"description": "このタグが付いたすべての会話からタグが外れます。会話は残ります。",
+			"confirm": "タグを削除",
+			"error": "タグを削除できませんでした。"
+		},
+		"filter": {
+			"name": "タグ",
+			"all": "すべての会話",
+			"any": "タグあり",
+			"none": "タグなし",
+			"search": "タグを検索…",
+			"empty": "このタグフィルターに一致する会話はありません。"
+		}
 	}
 }

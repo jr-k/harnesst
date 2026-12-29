@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
+import { ThreadTagFilterButton } from "@/components/threads/thread-tag-filter";
+import {
+	matchesTagFilter,
+	resolveTagFilter,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import { TriggerThread } from "@/types/triggers";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
@@ -100,66 +109,91 @@ export default function RunHistoryCard({
 		});
 	}, [connection, runs, activeRunThreadIds, triggerId, fetchRuns]);
 
+	const tTags = useTranslations("layout.threadTags");
+	const tags = useThreadTagsStore((state) => state.tags);
+	const [savedTagFilter, setTagFilter] = useState<ThreadTagFilter>(TAG_FILTER_ALL);
+	const tagFilter = resolveTagFilter(savedTagFilter, tags);
+	const shownRuns = runs?.filter((run) => matchesTagFilter(run.tagId, tagFilter, tags));
+	// Someone else's trigger has none of the viewer's tags to filter by.
+	const filterable =
+		tagFilter !== TAG_FILTER_ALL ||
+		runs?.some((run) => tags.some((tag) => tag.id === run.tagId)) === true;
+
 	return (
-		<div className="flex flex-col rounded-[10px] border border-border bg-card px-4.5 py-1.5">
-			{runs === undefined && (
-				<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
-					{tc("loading")}
-				</p>
+		<div className="flex flex-col gap-2">
+			{filterable && (
+				<ThreadTagFilterButton
+					value={tagFilter}
+					onChange={setTagFilter}
+					className="self-start"
+				/>
 			)}
-			{runs !== undefined && runs.length === 0 && (
-				<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
-					{t("empty")}
-				</p>
-			)}
-			{runs?.map((run) => (
-				<Link
-					key={run.id}
-					href={`/agents/${run.agentId}/chat/${run.id}`}
-					className="group flex items-center gap-3 py-3.5 border-b border-hairline dark:border-white/5 last:border-b-0"
-				>
-					<span className="flex-1 min-w-0 truncate text-[14px] font-medium text-foreground group-hover:text-brand dark:group-hover:text-panel-terminal transition-colors">
-						{formatRunAt(run.createdAt, timezone)}
-					</span>
-					{activeRunThreadIds.has(run.id) || isInFlight(run) ? (
-						<span className="flex shrink-0 items-center gap-1">
-							<Loader2
-								aria-hidden="true"
-								className="size-[13px] shrink-0 animate-spin text-success"
-							/>
-							<span className="text-[10.5px] font-semibold text-success">
-								{t("running")}
-							</span>
+			<div className="flex flex-col rounded-[10px] border border-border bg-card px-4.5 py-1.5">
+				{runs === undefined && (
+					<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
+						{tc("loading")}
+					</p>
+				)}
+				{runs !== undefined && runs.length === 0 && (
+					<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
+						{t("empty")}
+					</p>
+				)}
+				{runs !== undefined && runs.length > 0 && shownRuns?.length === 0 && (
+					<p className="py-3.5 text-[13px] text-faint dark:text-muted-foreground">
+						{tTags("filter.empty")}
+					</p>
+				)}
+				{shownRuns?.map((run) => (
+					<Link
+						key={run.id}
+						href={`/agents/${run.agentId}/chat/${run.id}`}
+						className="group flex items-center gap-3 py-3.5 border-b border-hairline dark:border-white/5 last:border-b-0"
+					>
+						<span className="flex-1 min-w-0 truncate text-[14px] font-medium text-foreground group-hover:text-brand dark:group-hover:text-panel-terminal transition-colors">
+							{formatRunAt(run.createdAt, timezone)}
 						</span>
-					) : (
-						(run.lastRunStatus === "error" ||
-							run.lastRunStatus === "timeout") && (
+						<ThreadTagBadge tagId={run.tagId} />
+						{activeRunThreadIds.has(run.id) || isInFlight(run) ? (
 							<span className="flex shrink-0 items-center gap-1">
-								<svg
-									width="13"
-									height="13"
-									viewBox="0 0 24 24"
-									xmlns="http://www.w3.org/2000/svg"
-									className="shrink-0"
+								<Loader2
 									aria-hidden="true"
-								>
-									<path
-										d="M18 6L6 18M6 6l12 12"
-										fill="none"
-										stroke="#B04A3A"
-										strokeWidth="3"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-								</svg>
-								<span className="text-[10.5px] font-semibold text-[#B04A3A]">
-									{t("failed")}
+									className="size-[13px] shrink-0 animate-spin text-success"
+								/>
+								<span className="text-[10.5px] font-semibold text-success">
+									{t("running")}
 								</span>
 							</span>
-						)
-					)}
-				</Link>
-			))}
+						) : (
+							(run.lastRunStatus === "error" ||
+								run.lastRunStatus === "timeout") && (
+								<span className="flex shrink-0 items-center gap-1">
+									<svg
+										width="13"
+										height="13"
+										viewBox="0 0 24 24"
+										xmlns="http://www.w3.org/2000/svg"
+										className="shrink-0"
+										aria-hidden="true"
+									>
+										<path
+											d="M18 6L6 18M6 6l12 12"
+											fill="none"
+											stroke="#B04A3A"
+											strokeWidth="3"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
+									<span className="text-[10.5px] font-semibold text-[#B04A3A]">
+										{t("failed")}
+									</span>
+								</span>
+							)
+						)}
+					</Link>
+				))}
+			</div>
 		</div>
 	);
 }

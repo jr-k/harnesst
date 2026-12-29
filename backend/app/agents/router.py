@@ -586,6 +586,8 @@ async def list_agent_threads(
     agent_id: UUID,
     sort: AgentThreadSort | None = None,
     direction: SortDirection = "asc",
+    tag_id: UUID | None = None,
+    tagged: bool | None = None,
     page: PageParams = Depends(),
     current_user: UserDB = Depends(get_current_user),
     thread_service: ThreadService = Depends(get_thread_service),
@@ -593,5 +595,11 @@ async def list_agent_threads(
     """List an agent's threads across users, newest first unless `sort` is
     given. Restricted to agent owners and admins (workspace or agent-level)."""
     return await thread_service.list_for_agent(
-        agent_id, page, current_user.id, sort=sort, direction=direction
+        agent_id,
+        page,
+        current_user.id,
+        sort=sort,
+        direction=direction,
+        tag_id=tag_id,
+        tagged=tagged,
     )

@@ -97,6 +97,8 @@ export interface ProjectThread {
 	canDelete: boolean;
 	/** Always false once completed. */
 	isUnread: boolean;
+	/** The viewer's own tag; null on someone else's conversation. */
+	tagId?: string | null;
 	lastRunStatus?: RunTerminalStatus | null;
 	/** Rank in its folder once arranged; unranked conversations come first, newest first. */
 	position?: number | null;

@@ -167,6 +167,14 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         index=True,
         nullable=True,
     )
+    # The owner's tag on this conversation, one of their own (`thread_tags`).
+    tag_id: UUID | None = Field(
+        default=None,
+        foreign_key="thread_tags.id",
+        ondelete="SET NULL",
+        index=True,
+        nullable=True,
+    )
     # Rank within its project folder once arranged by hand; unranked
     # conversations come first, newest first. Cleared on every move.
     project_position: int | None = Field(default=None, nullable=True)

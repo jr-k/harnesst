@@ -25,29 +25,42 @@ import { CodebaseDialog } from "@/components/codebases/codebase-dialog";
 import { CodebaseGlyph, codebaseWebUrl } from "@/components/codebases/codebase-glyph";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
 import { IntentPrefetchLink } from "@/components/ui/intent-prefetch-link";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
+import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { isDesktop } from "@/lib/desktop";
+import {
+	matchesTagFilter,
+	tagFilterParams,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useCodebasesStore } from "@/stores/codebases-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
+import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import type { Codebase } from "@/types/codebases";
 import type { Thread } from "@/types/threads";
 import { useAccessMenuItem, useWorkspaceTeams, VisibilityIcon } from "./resource-access";
 
 const EXPANDED_KEY = "harnesst:codebases-expanded";
 const MAX_THREADS = 8;
+const MAX_FILTERED_THREADS = 100;
 
 export function CodebasesTree({
 	pathname,
+	tagFilter,
 	closeMobile,
 }: {
 	pathname: string;
+	tagFilter: ThreadTagFilter;
 	closeMobile: () => void;
 }) {
 	const t = useTranslations("code.sidebar");
@@ -90,16 +103,59 @@ export function CodebasesTree({
 		threads.find((thread) => thread.id === activeThreadId)?.codebaseId ??
 		undefined;
 
+	// The store only holds the latest conversations; a filter looks at all.
+	const threadsVersion = useWorkspaceEventsStore((state) => state.threadsVersion);
+	const tags = useThreadTagsStore((state) => state.tags);
+	const [filtered, setFiltered] = useState<{
+		tagFilter: ThreadTagFilter;
+		threads: Thread[];
+	} | null>(null);
+	useEffect(() => {
+		if (tagFilter === TAG_FILTER_ALL) return;
+		let cancelled = false;
+		threadsApi
+			.listThreads({
+				limit: MAX_FILTERED_THREADS,
+				offset: 0,
+				hasCodebase: true,
+				order: "activity",
+				...tagFilterParams(tagFilter),
+			})
+			.then((page) => {
+				if (!cancelled) setFiltered({ tagFilter, threads: page.items });
+			})
+			.catch(() => {});
+		return () => {
+			cancelled = true;
+		};
+	}, [tagFilter, threadsVersion]);
+	const patchFiltered = (update: (threads: Thread[]) => Thread[]) => {
+		setFiltered((current) =>
+			current ? { ...current, threads: update(current.threads) } : current,
+		);
+	};
+	const tagItem = useThreadTagMenuItem((threadIds, tagId) => {
+		patchFiltered((items) =>
+			items.map((item) => (threadIds.includes(item.id) ? { ...item, tagId } : item)),
+		);
+	});
+
 	const threadsByCodebase = useMemo(() => {
 		const grouped = new Map<string, typeof threads>();
-		for (const thread of threads) {
+		const loaded = new Set(threads.map((thread) => thread.id));
+		const candidates =
+			tagFilter !== TAG_FILTER_ALL && filtered?.tagFilter === tagFilter
+				? [...threads, ...filtered.threads.filter((thread) => !loaded.has(thread.id))]
+				: threads;
+		for (const thread of candidates) {
 			if (!thread.codebaseId || thread.archivedAt) continue;
+			if (!matchesTagFilter(thread.tagId, tagFilter, tags)) continue;
 			const list = grouped.get(thread.codebaseId) ?? [];
 			list.push(thread);
 			grouped.set(thread.codebaseId, list);
 		}
 		return grouped;
-	}, [threads]);
+	}, [filtered, tagFilter, tags, threads]);
 
 	const favoriteCodebases = codebases.filter((codebase) => codebase.isFavorite);
 	const otherCodebases = codebases.filter((codebase) => !codebase.isFavorite);
@@ -196,12 +252,16 @@ export function CodebasesTree({
 			return;
 		}
 		removeStoredThread(thread.id);
+		patchFiltered((items) => items.filter((item) => item.id !== thread.id));
 		if (activeThreadId === thread.id) router.replace(`/code/${codebase.id}`);
 		void refreshCodebases().catch(() => {});
 	};
 
 	const archiveConversation = (thread: Thread) => {
-		void archiveThreads([thread.id], true, () => {
+		void archiveThreads([thread.id], true, (_, archived) => {
+			if (archived) {
+				patchFiltered((items) => items.filter((item) => item.id !== thread.id));
+			}
 			void refreshCodebases().catch(() => {});
 		});
 	};
@@ -439,6 +499,10 @@ export function CodebasesTree({
 												>
 													{isolated && <GitBranch className="size-3 shrink-0 text-sidebar-muted" />}
 													<span className="truncate">{title}</span>
+													<ThreadTagBadge
+														tagId={thread.tagId}
+														className="ml-auto max-w-[45%] text-sidebar-muted"
+													/>
 												</IntentPrefetchLink>
 													<DropdownMenu
 														side="right"
@@ -453,6 +517,7 @@ export function CodebasesTree({
 															</button>
 														}
 														items={[
+															tagItem([thread]),
 															{
 																label: tThread("archiveConversation"),
 																icon: <Archive />,

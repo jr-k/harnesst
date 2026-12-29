@@ -48,6 +48,7 @@ from app.threads.schemas import (
     ThreadResponse,
     ThreadSort,
     ThreadStartCreate,
+    ThreadTagUpdate,
     ThreadTurnAction,
 )
 from app.threads.service import (
@@ -134,6 +135,8 @@ async def get_threads(
     source: ThreadSource | None = None,
     exclude_source: ThreadSource | None = None,
     has_codebase: bool | None = None,
+    tag_id: UUID | None = None,
+    tagged: bool | None = None,
     created_from: datetime | None = None,
     created_before: datetime | None = None,
     order: ThreadOrder = "created",
@@ -159,6 +162,8 @@ async def get_threads(
         source=source,
         exclude_source=exclude_source,
         has_codebase=has_codebase,
+        tag_id=tag_id,
+        tagged=tagged,
         created_from=created_from,
         created_before=created_before,
         order=order,
@@ -256,6 +261,19 @@ async def update_thread_code_mode(
     if thread.user_id != current_user.id:
         raise PermissionDeniedError("Not authorized to edit this thread")
     return await service.update_code_mode(thread_id, data)
+
+
+@router.put("/{thread_id}/tag")
+async def update_thread_tag(
+    thread_id: str,
+    data: ThreadTagUpdate,
+    current_user: UserDB = Depends(get_current_user),
+    service: ThreadService = Depends(get_thread_service_before_response),
+) -> ThreadResponse:
+    thread = await service.get(thread_id)
+    if thread.user_id != current_user.id:
+        raise PermissionDeniedError("Not authorized to edit this thread")
+    return await service.update_tag(thread_id, data)
 
 
 @router.put("/{thread_id}/notifications")

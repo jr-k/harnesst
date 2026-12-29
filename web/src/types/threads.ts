@@ -15,6 +15,14 @@ export type ThreadToolMode =
 	| "precision"
 	| "force_all";
 
+/** A user's own label for their conversations, one per conversation. */
+export interface ThreadTag {
+	id: string;
+	name: string;
+	/** `#RRGGBB`, uppercase. */
+	color: string;
+}
+
 export interface Thread {
 	id: string;
 	agentId: string;
@@ -36,6 +44,8 @@ export interface Thread {
 	/** Archived conversations are left out of every list that does not ask for them. */
 	archivedAt?: string | null;
 	isUnread?: boolean;
+	/** The owner's personal tag; null on someone else's conversation. */
+	tagId?: string | null;
 	/** Outcome of the most recent run; null = no finished run. In-flight state
 	 * comes from the active-runs poll, never from this field. */
 	lastRunStatus?: RunTerminalStatus | null;

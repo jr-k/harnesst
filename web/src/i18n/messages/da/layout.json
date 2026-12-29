@@ -476,5 +476,40 @@
 		"partialError": "{failed} af {total, plural, one {# samtale} other {# samtaler}} kunne ikke opdateres.",
 		"moveToProject": "Flyt til projekt…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Tag samtalen",
+		"tagged": "Tag: {name}",
+		"hint": "Markér samtalen med en farve og en etiket",
+		"remove": "Fjern tag",
+		"new": "Nyt tag…",
+		"manage": "Administrer tags…",
+		"applyError": "Tagget kunne ikke ændres.",
+		"saveError": "Tagget kunne ikke gemmes.",
+		"name": "Etiket",
+		"namePlaceholder": "Skal gennemgås, afventer svar…",
+		"color": "Farve",
+		"customColor": "Brugerdefineret farve",
+		"createTitle": "Nyt tag",
+		"editTitle": "Rediger tag",
+		"manageTitle": "Samtaletags",
+		"description": "Kun du kan se dine tags. En ændring vises på alle samtaler med tagget.",
+		"empty": "Ingen tags endnu.",
+		"edit": "Rediger “{name}”",
+		"delete": {
+			"title": "Slet “{name}”?",
+			"description": "Tagget fjernes fra alle samtaler, der har det. Samtalerne bevares.",
+			"confirm": "Slet tag",
+			"error": "Tagget kunne ikke slettes."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "Alle samtaler",
+			"any": "Med tag",
+			"none": "Uden tag",
+			"search": "Søg efter et tag…",
+			"empty": "Ingen samtaler matcher dette tagfilter."
+		}
 	}
 }

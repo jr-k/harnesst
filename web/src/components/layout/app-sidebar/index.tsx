@@ -70,7 +70,7 @@ import {
 	SidebarTrigger,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
 import { BrandLogo, BrandSymbol, usesDefaultBranding } from "@/components/brand-logo";
 import { TelegramLogo } from "@/components/telegram-logo";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
@@ -78,6 +78,10 @@ import {
 	SHOW_ARCHIVED_THREADS_KEY,
 	useArchivedThreadsStore,
 } from "@/stores/archived-threads-store";
+import {
+	THREAD_TAG_FILTER_KEY,
+	useThreadTagsStore,
+} from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useAgentsStore } from "@/stores/agents-store";
@@ -89,6 +93,13 @@ import { appearanceLogoUrl } from "@/lib/api/resources/appearance";
 import { pickNewConversationAgent } from "@/lib/new-conversation-agent";
 import { formatRunAt } from "@/lib/triggers/schedule";
 import {
+	matchesTagFilter,
+	resolveTagFilter,
+	tagFilterParams,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
+import {
 	groupByTrigger,
 	TRIGGER_GROUP_PAGE_SIZE,
 	type TriggerGroup,
@@ -97,6 +108,7 @@ import {
 import { useActiveRunThreadIds } from "@/hooks/use-active-runs";
 import { useRowSelection } from "@/hooks/use-row-selection";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
+import { useTagFilterOptions, useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { LONG_PRESS_TARGET_CLASS, useLongPress } from "@/hooks/use-long-press";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -106,6 +118,7 @@ import {
 	type BulkFailure,
 } from "@/components/ui/bulk-confirm-dialog";
 import { SelectableLeading } from "@/components/ui/selectable-leading";
+import { TagDot, TagMenuIcon, ThreadTagBadge } from "@/components/threads/thread-tag";
 import {
 	AwaitingAvatarBadge,
 	ThreadAwaitingBadge,
@@ -116,7 +129,7 @@ import {
 	type RenameThreadTarget,
 } from "@/components/layout/app-sidebar/rename-thread-dialog";
 import { AboutDialog } from "@/components/layout/app-sidebar/about-dialog";
-import { Thread } from "@/types/threads";
+import type { Thread, ThreadTag } from "@/types/threads";
 import { useThemeMenuItem } from "@/components/layout/use-theme-menu-item";
 import { WorkspaceSwitcher } from "@/components/layout/app-sidebar/workspace-switcher";
 import { getApiErrorMessage } from "@/lib/api/errors";
@@ -246,6 +259,9 @@ type ThreadListFilters = {
 	completion: ThreadCompletionFilter;
 	read: ThreadReadFilter;
 	showArchived: boolean;
+	tag: ThreadTagFilter;
+	/** The user's own, which `tag` is read against. */
+	tags: ThreadTag[];
 	/** Stays listed under "unread" once opened, which marks it read. */
 	openThreadId: string | null;
 };
@@ -255,6 +271,7 @@ function matchesThreadFilters(
 	filters: ThreadListFilters,
 ): boolean {
 	if (thread.archivedAt && !filters.showArchived) return false;
+	if (!matchesTagFilter(thread.tagId, filters.tag, filters.tags)) return false;
 	if (
 		filters.read === "unread" &&
 		!thread.isUnread &&
@@ -293,7 +310,7 @@ function matchesThreadFilters(
 
 /** The server-side equivalent of `matchesThreadFilters`. */
 function threadFilterParams(
-	filters: Omit<ThreadListFilters, "openThreadId">,
+	filters: Omit<ThreadListFilters, "openThreadId" | "tags">,
 ): Omit<threadsApi.ThreadPageParams, "limit" | "offset"> {
 	return {
 		q: filters.search || undefined,
@@ -324,6 +341,7 @@ function threadFilterParams(
 					: "all",
 		completion: filters.completion === "mixed" ? "all" : filters.completion,
 		archived: filters.showArchived ? "all" : "unarchived",
+		...tagFilterParams(filters.tag),
 	};
 }
 
@@ -333,6 +351,7 @@ function threadFiltersActive(filters: ThreadListFilters): boolean {
 		filters.search !== "" ||
 		filters.source !== "all" ||
 		filters.project !== "all" ||
+		filters.tag !== TAG_FILTER_ALL ||
 		filters.completion !== "mixed"
 	);
 }
@@ -344,7 +363,7 @@ function useMatchingThreadTotal(
 	filters: ThreadListFilters,
 	refreshKey: string,
 ): number | null {
-	const { search, source, project, completion, read, showArchived } = filters;
+	const { search, source, project, completion, read, showArchived, tag } = filters;
 	const active = threadFiltersActive(filters);
 	const filtersKey = [
 		search,
@@ -353,6 +372,7 @@ function useMatchingThreadTotal(
 		completion,
 		read,
 		showArchived,
+		tag,
 	].join("\0");
 	const [result, setResult] = useState<{
 		filtersKey: string;
@@ -371,6 +391,7 @@ function useMatchingThreadTotal(
 						completion,
 						read,
 						showArchived,
+						tag,
 					}),
 					limit: 1,
 					offset: 0,
@@ -393,6 +414,7 @@ function useMatchingThreadTotal(
 		completion,
 		read,
 		showArchived,
+		tag,
 		filtersKey,
 		refreshKey,
 	]);
@@ -447,6 +469,8 @@ type FilterOption<T extends string> = {
 	value: T;
 	label: string;
 	icon: LucideIcon;
+	/** Shown as a dot instead of the icon. */
+	color?: string;
 };
 
 /** An icon showing the current choice, which opens the list of choices. The
@@ -456,11 +480,13 @@ function FilterMenu<T extends string>({
 	value,
 	options,
 	onChange,
+	extraItems = [],
 }: {
 	name: string;
 	value: T;
 	options: [FilterOption<T>, ...FilterOption<T>[]];
 	onChange: (value: T) => void;
+	extraItems?: DropdownItem[];
 }) {
 	const [defaultOption] = options;
 	const current =
@@ -480,19 +506,28 @@ function FilterMenu<T extends string>({
 							: "text-sidebar-active-icon",
 					)}
 				>
-					<current.icon className="size-3" />
+					{current.color ? (
+						<TagDot color={current.color} className="size-2.5" />
+					) : (
+						<current.icon className="size-3" />
+					)}
 				</button>
 			}
 			items={[
 				{ sectionLabel: name },
 				...options.map((option) => ({
 					label: option.label,
-					icon: <option.icon />,
+					icon: option.color ? (
+						<TagMenuIcon color={option.color} />
+					) : (
+						<option.icon />
+					),
 					active: option === current,
 					onClick: () => {
 						if (option !== current) onChange(option.value);
 					},
 				})),
+				...extraItems,
 			]}
 		/>
 	);
@@ -610,6 +645,16 @@ export function AppSidebar() {
 	const setShowArchived = useArchivedThreadsStore(
 		(state) => state.setShowArchived,
 	);
+	const tTags = useTranslations("layout.threadTags");
+	const tags = useThreadTagsStore((state) => state.tags);
+	const setTagsDialog = useThreadTagsStore((state) => state.setDialog);
+	const setTagFilter = useThreadTagsStore((state) => state.setSidebarFilter);
+	const tagFilter = resolveTagFilter(
+		useThreadTagsStore((state) => state.sidebarFilter),
+		tags,
+	);
+	const tagFilterOptions = useTagFilterOptions();
+	const threadTagItem = useThreadTagMenuItem();
 	const [projectVisibilityFilter, setProjectVisibilityFilter] =
 		useState<ProjectVisibilityFilter>("all");
 	const [movingThread, setMovingThread] =
@@ -634,6 +679,8 @@ export function AppSidebar() {
 		completion: threadCompletionFilter,
 		read: threadReadFilter,
 		showArchived,
+		tag: tagFilter,
+		tags,
 		openThreadId,
 	};
 	const matchedThreads = threads.filter((thread) =>
@@ -780,6 +827,29 @@ export function AppSidebar() {
 			setIsRevealingMore(false);
 		}
 	};
+	// Tagged conversations are often old ones: when none is loaded yet, fetch
+	// up to the first match rather than leave the list blank.
+	const searchedTagFilter = useRef<string | null>(null);
+	useEffect(() => {
+		if (tagFilter === TAG_FILTER_ALL) {
+			searchedTagFilter.current = null;
+			return;
+		}
+		if (
+			sidebarMode !== "threads" ||
+			filteredThreads.length > 0 ||
+			!canLoadMore ||
+			isRevealingMore ||
+			isLoadingMore ||
+			searchedTagFilter.current === tagFilter
+		) {
+			return;
+		}
+		searchedTagFilter.current = tagFilter;
+		queueMicrotask(() => {
+			void loadMoreMatchingThreads();
+		});
+	});
 	const appearance = useAppearanceStore((state) => state.appearance);
 	const panelVisible = isMobile || showsThreadPanel(pathname);
 	const threadLongPress = useLongPress();
@@ -902,6 +972,9 @@ export function AppSidebar() {
 				if (next === null) return;
 				clearSelection();
 				setThreadReadFilter(next);
+			} else if (event.key === THREAD_TAG_FILTER_KEY) {
+				clearSelection();
+				setTagFilter(event.newValue ?? TAG_FILTER_ALL);
 			} else if (event.key === PROJECT_VISIBILITY_FILTER_KEY) {
 				const next = parseProjectVisibilityFilter(event.newValue);
 				if (next === null) return;
@@ -914,7 +987,7 @@ export function AppSidebar() {
 		return () => {
 			window.removeEventListener("storage", handleStorage);
 		};
-	}, [applyShowArchived, clearSelection]);
+	}, [applyShowArchived, clearSelection, setTagFilter]);
 
 	const changeSidebarMode = (mode: SidebarMode) => {
 		if (mode !== "threads") selection.clear();
@@ -938,6 +1011,12 @@ export function AppSidebar() {
 		selection.clear();
 		setThreadProjectFilter(next);
 		window.localStorage.setItem(THREAD_PROJECT_FILTER_KEY, next);
+	};
+
+	const changeTagFilter = (next: ThreadTagFilter) => {
+		selection.clear();
+		setTagFilter(next);
+		window.localStorage.setItem(THREAD_TAG_FILTER_KEY, next);
 	};
 
 	const changeShowArchived = (next: boolean) => {
@@ -1018,6 +1097,24 @@ export function AppSidebar() {
 				},
 			]}
 			onChange={changeThreadCompletionFilter}
+		/>
+	);
+	const tagFilterMenu = (
+		<FilterMenu
+			name={tTags("filter.name")}
+			value={tagFilter}
+			options={tagFilterOptions}
+			onChange={changeTagFilter}
+			extraItems={[
+				{ separator: true },
+				{
+					label: tags.length > 0 ? tTags("manage") : tTags("new"),
+					icon: tags.length > 0 ? <Settings /> : <Plus />,
+					onClick: () => {
+						setTagsDialog({ mode: tags.length > 0 ? "manage" : "create" });
+					},
+				},
+			]}
 		/>
 	);
 	const archivedFilterMenu = (
@@ -1332,6 +1429,10 @@ export function AppSidebar() {
 										</>
 									)}
 								</span>
+								<ThreadTagBadge
+									tagId={thread.tagId}
+									className="max-w-[55%] text-sidebar-muted"
+								/>
 							</div>
 						</div>
 						<div
@@ -1551,6 +1652,7 @@ export function AppSidebar() {
 									});
 								},
 							},
+							threadTagItem([thread]),
 							{
 								label: thread.archivedAt
 									? tThread("unarchive")
@@ -1825,6 +1927,7 @@ export function AppSidebar() {
 											]}
 											onChange={changeThreadProjectFilter}
 										/>
+										{tagFilterMenu}
 										{completionFilterMenu}
 										{archivedFilterMenu}
 										<Link
@@ -1925,9 +2028,13 @@ export function AppSidebar() {
 									>
 										{t("codebases")}
 									</Link>
+									<div className="ml-auto flex items-center gap-1">
+										{tagFilterMenu}
+									</div>
 								</SidebarGroupLabel>
 								<SidebarGroupContent className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 									<CodebasesTree
+										tagFilter={tagFilter}
 										pathname={pathname}
 										closeMobile={() => {
 											if (isMobile) setOpenMobile(false);
@@ -1977,6 +2084,7 @@ export function AppSidebar() {
 												onChange={changeProjectVisibilityFilter}
 											/>
 										)}
+										{tagFilterMenu}
 										{completionFilterMenu}
 										{archivedFilterMenu}
 										<Link
@@ -1994,6 +2102,7 @@ export function AppSidebar() {
 								</SidebarGroupLabel>
 								<SidebarGroupContent className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 									<ProjectsTree
+										tagFilter={tagFilter}
 										pathname={pathname}
 										completionFilter={threadCompletionFilter}
 										visibilityFilter={

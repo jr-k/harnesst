@@ -122,6 +122,11 @@ class ThreadArchiveUpdate(SQLModel):
     archived: bool
 
 
+class ThreadTagUpdate(SQLModel):
+    # Null removes the tag.
+    tag_id: UUID | None
+
+
 class ThreadNotificationsUpdate(SQLModel):
     enabled: bool
 
@@ -155,6 +160,9 @@ class ThreadResponse(ThreadBase):
     codebase_id: UUID | None = None
     completed_at: datetime | None = None
     archived_at: datetime | None = None
+    # One of the owner's tags, null for anyone else; its name and color are in
+    # `GET /thread-tags/`.
+    tag_id: UUID | None = None
     # Outcome of the most recent run; None = no finished run. "busy" is
     # deliberately not a value here — in-flight state comes from the
     # /runs/active poll.

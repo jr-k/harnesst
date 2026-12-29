@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
 import { ProjectDndRow } from "@/components/projects/project-dnd-row";
 import { type DropdownItem, DropdownMenu } from "@/components/ui/dropdown-menu";
 import { ProjectGlyph } from "@/components/ui/project-glyph";
@@ -53,12 +54,19 @@ import {
 	TRIGGER_GROUP_PAGE_SIZE,
 } from "@/lib/project-folders";
 import { isDesktop } from "@/lib/desktop";
+import {
+	matchesTagFilter,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
 import { cn } from "@/lib/utils";
 import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning";
+import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import { useProjectsStore } from "@/stores/projects-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
@@ -120,11 +128,13 @@ type FolderDialogState = {
 
 export function ProjectsTree({
 	pathname,
+	tagFilter,
 	completionFilter,
 	visibilityFilter,
 	closeMobile,
 }: {
 	pathname: string;
+	tagFilter: ThreadTagFilter;
 	completionFilter: ThreadCompletionFilter;
 	visibilityFilter: ProjectVisibilityFilter;
 	closeMobile: () => void;
@@ -186,6 +196,7 @@ export function ProjectsTree({
 		(state) => state.setProjectFavorite,
 	);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
+	const tags = useThreadTagsStore((state) => state.tags);
 	const recentThreads = useThreadsStore((state) => state.threads);
 	const setThreadCompleted = useThreadsStore(
 		(state) => state.setThreadCompleted,
@@ -419,9 +430,12 @@ export function ProjectsTree({
 						(thread) => thread.projectId === project.id,
 					);
 					const count =
-						[...project.threads, ...projectArchivedThreads].filter((thread) =>
-							matchesCompletionFilter(thread, completionFilter),
-						).length + project.triggers.length;
+						[...project.threads, ...projectArchivedThreads].filter(
+							(thread) =>
+								matchesCompletionFilter(thread, completionFilter) &&
+								matchesTagFilter(thread.tagId, tagFilter, tags),
+						).length +
+						(tagFilter === TAG_FILTER_ALL ? project.triggers.length : 0);
 					return (
 						<li key={project.id} className="group/project">
 							<ProjectDndRow
@@ -564,6 +578,7 @@ export function ProjectsTree({
 										archivedThreads={projectArchivedThreads}
 										folderId={null}
 										depth={0}
+										tagFilter={tagFilter}
 										completionFilter={completionFilter}
 										expanded={expanded}
 										pathname={pathname}
@@ -649,6 +664,7 @@ function ProjectResources({
 	archivedThreads,
 	folderId,
 	depth,
+	tagFilter,
 	completionFilter,
 	expanded,
 	pathname,
@@ -670,6 +686,7 @@ function ProjectResources({
 	archivedThreads: ArchivedProjectThread[];
 	folderId: string | null;
 	depth: number;
+	tagFilter: ThreadTagFilter;
 	completionFilter: ThreadCompletionFilter;
 	expanded: Set<string>;
 	pathname: string;
@@ -693,6 +710,8 @@ function ProjectResources({
 	const setThreadReadState = useThreadsStore(
 		(state) => state.setThreadReadState,
 	);
+	const tags = useThreadTagsStore((state) => state.tags);
+	const tagItem = useThreadTagMenuItem();
 	const updateFolder = useProjectsStore((state) => state.updateFolder);
 	const [shownByGroup, setShownByGroup] = useState<Record<string, number>>({});
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
@@ -708,13 +727,16 @@ function ProjectResources({
 		.filter(
 			(thread) =>
 				thread.folderId === folderId &&
-				matchesCompletionFilter(thread, completionFilter),
+				matchesCompletionFilter(thread, completionFilter) &&
+				matchesTagFilter(thread.tagId, tagFilter, tags),
 		)
 		.sort(compareThreads);
 	const threadEntries = groupTriggerThreads(
 		threads,
 		`${project.id}:${folderId ?? "root"}`,
-		project.triggers.filter((trigger) => trigger.folderId === folderId),
+		tagFilter === TAG_FILTER_ALL
+			? project.triggers.filter((trigger) => trigger.folderId === folderId)
+			: [],
 	);
 	const toggleReadState = async (thread: ProjectThread) => {
 		try {
@@ -804,6 +826,10 @@ function ProjectResources({
 							threadId={thread.id}
 							lastRunStatus={thread.lastRunStatus}
 						/>
+						<ThreadTagBadge
+							tagId={thread.tagId}
+							className="ml-auto max-w-[45%] text-sidebar-muted"
+						/>
 					</IntentPrefetchLink>
 					<DropdownMenu
 						side="right"
@@ -874,6 +900,7 @@ function ProjectResources({
 												});
 											},
 										},
+										tagItem([thread]),
 									]
 								: []),
 							// `canDelete` is the owner-or-admin reach; the
@@ -1134,6 +1161,7 @@ function ProjectResources({
 									archivedThreads={archivedThreads}
 									folderId={folder.id}
 									depth={depth + 1}
+									tagFilter={tagFilter}
 									completionFilter={completionFilter}
 									expanded={expanded}
 									pathname={pathname}

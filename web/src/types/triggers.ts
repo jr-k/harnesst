@@ -142,5 +142,7 @@ export interface TriggerThread {
 	firstMessageContent: string | null;
 	/** Outcome of the firing's run; null while in flight. */
 	lastRunStatus?: RunTerminalStatus | null;
+	/** The run owner's tag, unknown to anyone else. */
+	tagId?: string | null;
 	createdAt: string;
 }

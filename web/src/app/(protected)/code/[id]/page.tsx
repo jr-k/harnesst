@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 
 import { relativeTime } from "@/app/(protected)/skills/lib/relative-time";
 import { useActiveRunThreadIdSet } from "@/hooks/use-active-runs";
+import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { CodebaseDialog } from "@/components/codebases/codebase-dialog";
 import {
@@ -33,6 +34,8 @@ import {
 } from "@/components/codebases/code-panel";
 import { GitHubLogo } from "@/components/github-logo";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
+import { ThreadTagFilterButton } from "@/components/threads/thread-tag-filter";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { Select } from "@/components/ui/select";
@@ -41,9 +44,16 @@ import { getApiErrorMessage } from "@/lib/api/errors";
 import { getCodebase, runCodebaseBuildAction } from "@/lib/api/resources/codebases";
 import { createThread, deleteThread, listThreads } from "@/lib/api/resources/threads";
 import { isDesktop } from "@/lib/desktop";
+import {
+	resolveTagFilter,
+	tagFilterParams,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useCodebasesStore } from "@/stores/codebases-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
@@ -138,6 +148,36 @@ export default function CodebasePage() {
 	const agentsInitialized = useAgentsStore((state) => state.isInitialized);
 	const fetchAgents = useAgentsStore((state) => state.fetchAgents);
 	const [threads, setThreads] = useState<Thread[]>();
+	// Kept apart from `threads`, which also picks the working copy shown.
+	const [filtered, setFiltered] = useState<{
+		key: string;
+		threads: Thread[];
+	} | null>(null);
+	const tTags = useTranslations("layout.threadTags");
+	const tags = useThreadTagsStore((state) => state.tags);
+	const [savedTagFilter, setTagFilter] = useState<ThreadTagFilter>(TAG_FILTER_ALL);
+	const tagFilter = resolveTagFilter(savedTagFilter, tags);
+	const filterKey = `${codebaseId}:${tagFilter}`;
+	const listed =
+		tagFilter === TAG_FILTER_ALL
+			? threads
+			: filtered?.key === filterKey
+				? filtered.threads
+				: undefined;
+	/** Applies a change to both lists. */
+	const patchThreads = (update: (threads: Thread[]) => Thread[]) => {
+		setThreads((current) => current && update(current));
+		setFiltered((current) =>
+			current ? { ...current, threads: update(current.threads) } : current,
+		);
+	};
+	const [tagVersion, setTagVersion] = useState(0);
+	const tagItem = useThreadTagMenuItem((threadIds, tagId) => {
+		patchThreads((items) =>
+			items.map((item) => (threadIds.includes(item.id) ? { ...item, tagId } : item)),
+		);
+		setTagVersion((current) => current + 1);
+	});
 	const [agentId, setAgentId] = useState<string>("");
 	const [editing, setEditing] = useState(false);
 	// Set from the click until the URL opens the launched conversation: the
@@ -192,6 +232,27 @@ export default function CodebasePage() {
 			cancelled = true;
 		};
 	}, [codebaseId, threadsVersion]);
+
+	useEffect(() => {
+		if (tagFilter === TAG_FILTER_ALL) return;
+		let cancelled = false;
+		listThreads({
+			limit: 50,
+			offset: 0,
+			codebaseId,
+			order: "activity",
+			...tagFilterParams(tagFilter),
+		})
+			.then((page) => {
+				if (!cancelled) setFiltered({ key: filterKey, threads: page.items });
+			})
+			.catch(() => {
+				if (!cancelled) setFiltered({ key: filterKey, threads: [] });
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [codebaseId, filterKey, tagFilter, tagVersion, threadsVersion]);
 
 	const usableAgents = useMemo(
 		() => agents.filter((agent) => !agent.isArchived && agent.currentUserPermission !== null),
@@ -261,7 +322,7 @@ export default function CodebasePage() {
 	const archiveConversation = (thread: Thread) => {
 		void archiveThreads([thread.id], true, (_, archived) => {
 			if (archived) {
-				setThreads((current) => current?.filter((item) => item.id !== thread.id));
+				patchThreads((items) => items.filter((item) => item.id !== thread.id));
 				if (exploredThreadId === thread.id) explore(null);
 			} else {
 				setThreads((current) =>
@@ -269,6 +330,7 @@ export default function CodebasePage() {
 						? current
 						: [thread, ...(current ?? [])],
 				);
+				setTagVersion((current) => current + 1);
 			}
 			void refreshCodebases().catch(() => {});
 		});
@@ -292,7 +354,7 @@ export default function CodebasePage() {
 			toast.error(getApiErrorMessage(cause, tSidebar("deleteConversation.error")));
 			return;
 		}
-		setThreads((current) => current?.filter((item) => item.id !== thread.id));
+		patchThreads((items) => items.filter((item) => item.id !== thread.id));
 		if (exploredThreadId === thread.id) explore(null);
 		removeStoredThread(thread.id);
 		void refreshCodebases().catch(() => {});
@@ -512,19 +574,28 @@ export default function CodebasePage() {
 						)}
 					</div>
 					<div className="px-4 pb-1.5 pt-3">
-						<p className="text-[11.5px] font-medium text-sidebar-section-label">
-							{t("conversations")}
-						</p>
+						<div className="flex min-h-6 items-center justify-between gap-2">
+							<p className="text-[11.5px] font-medium text-sidebar-section-label">
+								{t("conversations")}
+							</p>
+							<ThreadTagFilterButton
+								compact
+								value={tagFilter}
+								onChange={setTagFilter}
+							/>
+						</div>
 						{sandboxed && (
 							<p className="mt-1 text-[11.5px] leading-4 text-meta">{t("conversationsHint")}</p>
 						)}
 					</div>
 					<div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
-						{threads === undefined ? (
+						{listed === undefined ? (
 							<Loader2 className="mx-auto mt-6 size-4 animate-spin text-meta" />
-						) : threads.length === 0 ? (
+						) : listed.length === 0 ? (
 							<p className="px-2 py-6 text-center text-[12.5px] leading-5 text-meta">
-								{t("noConversations")}
+								{tagFilter === TAG_FILTER_ALL
+									? t("noConversations")
+									: tTags("filter.empty")}
 							</p>
 						) : (
 							<ul className="space-y-px">
@@ -544,7 +615,7 @@ export default function CodebasePage() {
 										</button>
 									</li>
 								)}
-								{threads.map((thread) => (
+								{listed.map((thread) => (
 									<li key={thread.id} className="group relative">
 										<button
 											type="button"
@@ -574,10 +645,13 @@ export default function CodebasePage() {
 												>
 													{thread.firstMessageContent?.trim() || t("untitled")}
 												</span>
-												<span className="block truncate text-[11.5px] text-meta">
-													{runningThreadIds.has(thread.id)
-														? t("running")
-														: relativeTime(thread.createdAt)}
+												<span className="flex items-center gap-2 text-[11.5px] text-meta">
+													<span className="truncate">
+														{runningThreadIds.has(thread.id)
+															? t("running")
+															: relativeTime(thread.createdAt)}
+													</span>
+													<ThreadTagBadge tagId={thread.tagId} />
 												</span>
 											</span>
 										</button>
@@ -603,6 +677,7 @@ export default function CodebasePage() {
 													icon: <ArrowUpRight />,
 													href: `/agents/${thread.agentId}/chat/${thread.id}`,
 												},
+												...(thread.userId === user?.id ? [tagItem([thread])] : []),
 												...(canArchive(thread)
 													? [
 															{ separator: true as const },

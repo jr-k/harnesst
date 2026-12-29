@@ -5,6 +5,7 @@ import { AppRail } from "@/components/layout/app-rail";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppTitleBar } from "@/components/layout/app-title-bar";
 import { PageShell } from "@/components/layout/page-shell";
+import { ThreadTagsDialog } from "@/components/threads/thread-tags-dialog";
 import { WorkspacesProvider } from "@/components/providers/workspaces-provider";
 import { McpOAuthProvider } from "@/components/providers/mcp-oauth-provider";
 import { PromptInputProvider } from "@/components/ai-elements/prompt-input";
@@ -38,6 +39,7 @@ export default async function ProtectedLayout({
 									</div>
 								</div>
 							</SidebarProvider>
+							<ThreadTagsDialog />
 						</PromptInputProvider>
 					</McpOAuthProvider>
 				</PreferencesOnboardingProvider>

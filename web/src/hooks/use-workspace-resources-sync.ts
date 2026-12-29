@@ -7,6 +7,7 @@ import { useCodebasesStore } from "@/stores/codebases-store";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useSkillsStore } from "@/stores/skills-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useTriggersStore } from "@/stores/triggers-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
@@ -37,6 +38,21 @@ export function useWorkspaceResourcesSync(): void {
 	const codebasesVersion = useWorkspaceEventsStore(
 		(state) => state.codebasesVersion,
 	);
+
+	const threadsVersion = useWorkspaceEventsStore(
+		(state) => state.threadsVersion,
+	);
+
+	// Tag changes come with the threads event.
+	useEffect(() => {
+		if (threadsVersion === 0) return;
+		void useThreadTagsStore
+			.getState()
+			.fetchTags()
+			.catch((error: unknown) => {
+				reportRefreshError("conversation tags", error);
+			});
+	}, [threadsVersion]);
 
 	useEffect(() => {
 		if (codebasesVersion === 0) return;

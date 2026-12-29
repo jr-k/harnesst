@@ -11,6 +11,7 @@ import {
 	type ThreadPlacementTarget,
 } from "@/components/layout/app-sidebar/thread-placement-dialog";
 import { getTranslator } from "@/i18n/translator";
+import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import type { Thread } from "@/types/threads";
@@ -25,6 +26,7 @@ export interface BulkThread {
 	folderId: string | null;
 	canComplete: boolean;
 	canMove: boolean;
+	tagId?: string | null;
 }
 
 /** A conversation from the viewer's own thread list: every action applies. */
@@ -40,6 +42,7 @@ export function toBulkThread(thread: Thread): BulkThread {
 		folderId: thread.folderId ?? null,
 		canComplete: true,
 		canMove: true,
+		tagId: thread.tagId ?? null,
 	};
 }
 
@@ -72,6 +75,8 @@ export function ThreadBulkMenu({
 		(state) => state.setThreadReadState,
 	);
 	const refreshTree = useProjectsStore((state) => state.refreshTree);
+	const tTags = useTranslations("layout.threadTags");
+	const tagItem = useThreadTagMenuItem(onUpdated);
 	const [moveTargets, setMoveTargets] = useState<ThreadPlacementTarget[] | null>(
 		null,
 	);
@@ -186,6 +191,8 @@ export function ThreadBulkMenu({
 							);
 						},
 					},
+					// Movable means owned, which is what tagging asks for too.
+					tagItem(toMove, withCount(tTags("tag"), toMove.length)),
 				]
 			: []),
 	];

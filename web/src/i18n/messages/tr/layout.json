@@ -476,5 +476,40 @@
 		"partialError": "{total, plural, one {# sohbetten} other {# sohbetten}} {failed} tanesi güncellenemedi.",
 		"moveToProject": "Projeye taşı…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Etiket",
+		"tagAria": "Sohbeti etiketle",
+		"tagged": "Etiket: {name}",
+		"hint": "Bu sohbeti bir renk ve adla işaretleyin",
+		"remove": "Etiketi kaldır",
+		"new": "Yeni etiket…",
+		"manage": "Etiketleri yönet…",
+		"applyError": "Etiket değiştirilemedi.",
+		"saveError": "Etiket kaydedilemedi.",
+		"name": "Ad",
+		"namePlaceholder": "İncelenecek, yanıt bekliyor…",
+		"color": "Renk",
+		"customColor": "Özel renk",
+		"createTitle": "Yeni etiket",
+		"editTitle": "Etiketi düzenle",
+		"manageTitle": "Sohbet etiketleri",
+		"description": "Etiketlerinizi yalnızca siz görürsünüz. Değişiklik, etiketi taşıyan tüm sohbetlere yansır.",
+		"empty": "Henüz etiket yok.",
+		"edit": "“{name}” etiketini düzenle",
+		"delete": {
+			"title": "“{name}” silinsin mi?",
+			"description": "Etiket, onu taşıyan tüm sohbetlerden kaldırılır. Sohbetler korunur.",
+			"confirm": "Etiketi sil",
+			"error": "Etiket silinemedi."
+		},
+		"filter": {
+			"name": "Etiket",
+			"all": "Tüm sohbetler",
+			"any": "Etiketli",
+			"none": "Etiketsiz",
+			"search": "Etiket ara…",
+			"empty": "Bu etiket filtresiyle eşleşen sohbet yok."
+		}
 	}
 }

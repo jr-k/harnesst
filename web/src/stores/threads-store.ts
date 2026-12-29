@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { Thread } from "@/types/threads";
 import { RunTerminalStatus } from "@/types/runs";
 import { toApiError } from "@/lib/api/errors";
+import * as threadTagsApi from "@/lib/api/resources/thread-tags";
 import * as threadsApi from "@/lib/api/resources/threads";
 import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import { useProjectsStore } from "@/stores/projects-store";
@@ -48,6 +49,9 @@ interface ThreadsState {
 	 * `refreshThreads`, which the caller runs once for a whole batch. */
 	setThreadArchived: (threadId: string, archived: boolean) => Promise<Thread>;
 	setThreadReadState: (threadId: string, isUnread: boolean) => Promise<void>;
+	/** Shown at once everywhere the conversation is listed, rolled back on
+	 * failure. */
+	setThreadTag: (threadId: string, tagId: string | null) => Promise<void>;
 	markAgentArchived: (agentId: string) => void;
 	markAgentRestored: (agentId: string, agentName: string) => void;
 	/** Stamp a run outcome observed by the active-runs poll (sidebar badge). */
@@ -362,6 +366,32 @@ export const useThreadsStore = create<ThreadsState>((set, get) => ({
 					.getState()
 					.setThreadReadState(threadId, previousProjectThread.isUnread);
 			}
+			throw error;
+		}
+	},
+	setThreadTag: async (threadId, tagId) => {
+		const { threads, tabThreads } = get();
+		const projects = useProjectsStore.getState();
+		const previous =
+			[
+				...threads,
+				...tabThreads,
+				...projects.tree.flatMap((project) => project.threads),
+				...projects.archivedThreads,
+				...Object.values(useTriggerRunsStore.getState().runsByTrigger).flat(),
+			].find((thread) => thread.id === threadId)?.tagId ?? null;
+		const show = (shown: string | null) => {
+			set((state) =>
+				patchThread(state, threadId, (thread) => ({ ...thread, tagId: shown })),
+			);
+			useProjectsStore.getState().setThreadTag(threadId, shown);
+			useTriggerRunsStore.getState().setRunTag(threadId, shown);
+		};
+		show(tagId);
+		try {
+			await threadTagsApi.updateThreadTag(threadId, tagId);
+		} catch (error) {
+			show(previous);
 			throw error;
 		}
 	},

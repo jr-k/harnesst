@@ -476,5 +476,40 @@
 		"partialError": "{total, plural, other {대화 #개}} 중 {failed}개를 업데이트할 수 없어요.",
 		"moveToProject": "프로젝트로 이동…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "태그",
+		"tagAria": "대화에 태그 지정",
+		"tagged": "태그: {name}",
+		"hint": "이 대화를 색상과 라벨로 표시합니다",
+		"remove": "태그 제거",
+		"new": "새 태그…",
+		"manage": "태그 관리…",
+		"applyError": "태그를 변경하지 못했습니다.",
+		"saveError": "태그를 저장하지 못했습니다.",
+		"name": "라벨",
+		"namePlaceholder": "검토 필요, 답변 대기…",
+		"color": "색상",
+		"customColor": "사용자 지정 색상",
+		"createTitle": "새 태그",
+		"editTitle": "태그 편집",
+		"manageTitle": "대화 태그",
+		"description": "태그는 본인에게만 보입니다. 변경하면 해당 태그가 있는 모든 대화에 적용됩니다.",
+		"empty": "아직 태그가 없습니다.",
+		"edit": "“{name}” 편집",
+		"delete": {
+			"title": "“{name}”을(를) 삭제할까요?",
+			"description": "이 태그가 있는 모든 대화에서 태그가 제거됩니다. 대화는 유지됩니다.",
+			"confirm": "태그 삭제",
+			"error": "태그를 삭제하지 못했습니다."
+		},
+		"filter": {
+			"name": "태그",
+			"all": "모든 대화",
+			"any": "태그 있음",
+			"none": "태그 없음",
+			"search": "태그 검색…",
+			"empty": "이 태그 필터와 일치하는 대화가 없습니다."
+		}
 	}
 }

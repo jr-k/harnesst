@@ -8,6 +8,7 @@ import { useModelsStore } from "@/stores/models-store";
 import { usePendingMessageStore } from "@/stores/pending-message-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useSkillsStore } from "@/stores/skills-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useTriggerRunsStore } from "@/stores/trigger-runs-store";
@@ -26,6 +27,7 @@ export function resetWorkspaceStores(): void {
 		isInitialized: false,
 		isLoadingMore: false,
 	});
+	useThreadTagsStore.setState({ tags: [], dialog: null });
 	useProjectsStore.setState({
 		projects: [],
 		tree: [],

@@ -476,5 +476,40 @@
 		"partialError": "{total, plural, other {# 个对话}}中有 {failed} 个无法更新。",
 		"moveToProject": "移动到项目…",
 		"withCount": "{label}（{count}）"
+	},
+	"threadTags": {
+		"tag": "标签",
+		"tagAria": "为对话添加标签",
+		"tagged": "标签：{name}",
+		"hint": "用颜色和名称标记此对话",
+		"remove": "移除标签",
+		"new": "新建标签…",
+		"manage": "管理标签…",
+		"applyError": "无法更改标签。",
+		"saveError": "无法保存标签。",
+		"name": "名称",
+		"namePlaceholder": "待审阅、等待回复…",
+		"color": "颜色",
+		"customColor": "自定义颜色",
+		"createTitle": "新建标签",
+		"editTitle": "编辑标签",
+		"manageTitle": "对话标签",
+		"description": "只有你能看到自己的标签。更改会应用到所有带有该标签的对话。",
+		"empty": "还没有标签。",
+		"edit": "编辑“{name}”",
+		"delete": {
+			"title": "删除“{name}”？",
+			"description": "该标签将从所有带有它的对话中移除，对话会保留。",
+			"confirm": "删除标签",
+			"error": "无法删除标签。"
+		},
+		"filter": {
+			"name": "标签",
+			"all": "所有对话",
+			"any": "有标签",
+			"none": "无标签",
+			"search": "搜索标签…",
+			"empty": "没有符合此标签筛选条件的对话。"
+		}
 	}
 }

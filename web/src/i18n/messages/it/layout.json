@@ -476,5 +476,40 @@
 		"partialError": "Impossibile aggiornare {failed} di {total, plural, one {# conversazione} other {# conversazioni}}.",
 		"moveToProject": "Sposta in un progetto…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tag",
+		"tagAria": "Tagga la conversazione",
+		"tagged": "Tag: {name}",
+		"hint": "Contrassegna questa conversazione con un colore e un’etichetta",
+		"remove": "Rimuovi tag",
+		"new": "Nuovo tag…",
+		"manage": "Gestisci tag…",
+		"applyError": "Impossibile modificare il tag.",
+		"saveError": "Impossibile salvare il tag.",
+		"name": "Etichetta",
+		"namePlaceholder": "Da rivedere, in attesa di risposta…",
+		"color": "Colore",
+		"customColor": "Colore personalizzato",
+		"createTitle": "Nuovo tag",
+		"editTitle": "Modifica tag",
+		"manageTitle": "Tag delle conversazioni",
+		"description": "Solo tu vedi i tuoi tag. Una modifica vale per tutte le conversazioni con quel tag.",
+		"empty": "Ancora nessun tag.",
+		"edit": "Modifica “{name}”",
+		"delete": {
+			"title": "Eliminare “{name}”?",
+			"description": "Il tag viene rimosso da tutte le conversazioni che lo usano. Le conversazioni restano.",
+			"confirm": "Elimina tag",
+			"error": "Impossibile eliminare il tag."
+		},
+		"filter": {
+			"name": "Tag",
+			"all": "Tutte le conversazioni",
+			"any": "Con un tag",
+			"none": "Senza tag",
+			"search": "Cerca un tag…",
+			"empty": "Nessuna conversazione corrisponde a questo filtro."
+		}
 	}
 }

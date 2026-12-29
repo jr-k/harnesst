@@ -12,6 +12,7 @@ import { useAppearanceStore } from "@/stores/appearance-store";
 import { useMcpServersStore } from "@/stores/mcp-servers-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useSkillsStore } from "@/stores/skills-store";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useTriggersStore } from "@/stores/triggers-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
@@ -26,6 +27,7 @@ async function bootstrapProtectedApp(hydrate: () => Promise<void>): Promise<void
 	await Promise.allSettled([
 		useAgentsStore.getState().fetchAgents(),
 		useThreadsStore.getState().fetchThreads(),
+		useThreadTagsStore.getState().fetchTags(),
 		useProjectsStore.getState().fetchProjects(),
 		useTriggersStore.getState().fetchTriggers(),
 		useMcpServersStore.getState().fetchMcpServers(),

@@ -476,5 +476,40 @@
 		"partialError": "{failed} av {total, plural, one {# konversation} other {# konversationer}} kunde inte uppdateras.",
 		"moveToProject": "Flytta till projekt…",
 		"withCount": "{label} ({count})"
+	},
+	"threadTags": {
+		"tag": "Tagg",
+		"tagAria": "Tagga konversationen",
+		"tagged": "Tagg: {name}",
+		"hint": "Märk konversationen med en färg och en etikett",
+		"remove": "Ta bort tagg",
+		"new": "Ny tagg…",
+		"manage": "Hantera taggar…",
+		"applyError": "Taggen kunde inte ändras.",
+		"saveError": "Taggen kunde inte sparas.",
+		"name": "Etikett",
+		"namePlaceholder": "Att granska, väntar på svar…",
+		"color": "Färg",
+		"customColor": "Anpassad färg",
+		"createTitle": "Ny tagg",
+		"editTitle": "Redigera tagg",
+		"manageTitle": "Konversationstaggar",
+		"description": "Bara du ser dina taggar. En ändring syns på alla konversationer med taggen.",
+		"empty": "Inga taggar ännu.",
+		"edit": "Redigera ”{name}”",
+		"delete": {
+			"title": "Ta bort ”{name}”?",
+			"description": "Taggen tas bort från alla konversationer som har den. Konversationerna finns kvar.",
+			"confirm": "Ta bort taggen",
+			"error": "Taggen kunde inte tas bort."
+		},
+		"filter": {
+			"name": "Tagg",
+			"all": "Alla konversationer",
+			"any": "Med tagg",
+			"none": "Utan tagg",
+			"search": "Sök efter en tagg…",
+			"empty": "Inga konversationer matchar det här taggfiltret."
+		}
 	}
 }

@@ -58,7 +58,9 @@ from app.threads.schemas import (
     ThreadResponse,
     ThreadSort,
     ThreadStartCreate,
+    ThreadTagUpdate,
 )
+from app.threads.tags.service import ThreadTagService
 from app.usage.repository import UsageRepository
 from app.users.models import UserDB
 from app.users.repository import UserRepository
@@ -150,6 +152,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         if not row:
             raise NotFoundError(self.not_found_message)
         response = _thread_with_agent(*row)
+        if response.user_id != viewer_id:
+            response.tag_id = None
         response.model_available = await ModelService(
             self.db, self.workspace_id, row[0].user_id
         ).is_available(response.model_id)
@@ -173,6 +177,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         source: ThreadSource | None = None,
         exclude_source: ThreadSource | None = None,
         has_codebase: bool | None = None,
+        tag_id: UUID | None = None,
+        tagged: bool | None = None,
         created_from: datetime | None = None,
         created_before: datetime | None = None,
         order: ThreadOrder = "created",
@@ -209,6 +215,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             source=source,
             exclude_source=exclude_source,
             has_codebase=has_codebase,
+            tag_id=tag_id,
+            tagged=tagged,
             created_from=created_from,
             created_before=created_before,
             order=order,
@@ -230,6 +238,9 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
         viewer_id: UUID,
         sort: AgentThreadSort | None = None,
         direction: SortDirection = "asc",
+        *,
+        tag_id: UUID | None = None,
+        tagged: bool | None = None,
     ) -> Page[AgentThreadResponse]:
         rows, total = await self.repository.list_for_agent(
             agent_id,
@@ -237,8 +248,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
             viewer_id,
             sort=sort,
             direction=direction,
+            tag_id=tag_id,
+            tagged=tagged,
         )
-        return Page.build([_agent_thread(*row) for row in rows], total, page)
+        threads = [_agent_thread(*row) for row in rows]
+        for thread in threads:
+            if thread.user_id != viewer_id:
+                thread.tag_id = None
+        return Page.build(threads, total, page)
 
     async def update_read_state(
         self,
@@ -952,6 +969,27 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 kind=WorkspaceEventKind.codebases,
                 target_user_id=thread.user_id,
             )
+        return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def update_tag(self, thread_id: str, data: ThreadTagUpdate) -> ThreadResponse:
+        # Not `_lock_editable`: like the title, a tag also applies to a
+        # completed conversation.
+        thread = await self.repository.lock(thread_id)
+        if thread is None:
+            raise NotFoundError(self.not_found_message)
+        if data.tag_id is not None:
+            await ThreadTagService(self.db, self.workspace_id).get_owned(
+                data.tag_id, thread.user_id
+            )
+        await self.repository.set_tag_id(thread_id, data.tag_id)
+        # Tags are personal: only the owner's lists change.
+        await stage_workspace_event(
+            self.db,
+            workspace_id=self.workspace_id,
+            kind=WorkspaceEventKind.threads,
+            target_user_id=thread.user_id,
+            thread_id=thread.id,
+        )
         return await self.get_with_agent(thread_id, thread.user_id)
 
     async def _ensure_idle(self, thread: ThreadDB, action: str) -> None:

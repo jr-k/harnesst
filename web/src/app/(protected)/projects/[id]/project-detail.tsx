@@ -96,6 +96,9 @@ import {
 	type TriggerPlacementTarget,
 } from "@/components/layout/app-sidebar/trigger-placement-dialog";
 import { useRowSelection } from "@/hooks/use-row-selection";
+import { ThreadTagBadge } from "@/components/threads/thread-tag";
+import { ThreadTagFilterButton } from "@/components/threads/thread-tag-filter";
+import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
@@ -117,6 +120,13 @@ import type { ProjectDragItem } from "@/lib/project-dnd";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useProjectsStore } from "@/stores/projects-store";
+import {
+	matchesTagFilter,
+	resolveTagFilter,
+	TAG_FILTER_ALL,
+	type ThreadTagFilter,
+} from "@/lib/thread-tags";
+import { useThreadTagsStore } from "@/stores/thread-tags-store";
 import { useThreadsStore } from "@/stores/threads-store";
 import { useUserStore } from "@/stores/user-store";
 import { useWorkspacesStore } from "@/stores/workspaces-store";
@@ -485,6 +495,7 @@ type ThreadActions = {
 	onDelete?: () => void;
 	onMove: () => void;
 	onRename: () => void;
+	tagItem: DropdownItem;
 };
 
 function folderMenuItems(
@@ -548,6 +559,7 @@ function threadMenuItems(
 						onClick: actions.onMove,
 					},
 					{ label: t("menu.rename"), icon: <Pencil />, onClick: actions.onRename },
+					actions.tagItem,
 				]
 			: []),
 		...(actions.onArchive
@@ -712,8 +724,9 @@ function ThreadRow({
 						lastRunStatus={thread.lastRunStatus}
 					/>
 				</span>
-				<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
-					{meta}
+				<span className="mt-0.5 flex items-center gap-2 text-[12px] text-subtle dark:text-panel-body">
+					<span className="truncate">{meta}</span>
+					<ThreadTagBadge tagId={thread.tagId} />
 				</span>
 			</Link>
 			<span className="flex size-8 shrink-0 items-center justify-center">
@@ -926,6 +939,7 @@ function ProjectTreeNavigation({
 	onToggle,
 	folderActions,
 	threadActions,
+	tagFilter,
 	onCloseDrawer,
 }: {
 	detail: ProjectDetail;
@@ -936,11 +950,22 @@ function ProjectTreeNavigation({
 	onToggle: (id: string) => void;
 	folderActions: (folder: ProjectFolder) => FolderActions;
 	threadActions: (thread: ProjectThread) => ThreadActions;
+	tagFilter: ThreadTagFilter;
 	/** Before an action that opens a dialog, on screens where the tree is a drawer. */
 	onCloseDrawer: () => void;
 }) {
 	const t = useTranslations("projects.detail");
-	const normalized = useMemo(() => normalizeProjectTree(detail), [detail]);
+	const tags = useThreadTagsStore((state) => state.tags);
+	const normalized = useMemo(() => {
+		if (tagFilter === TAG_FILTER_ALL) return normalizeProjectTree(detail);
+		return normalizeProjectTree({
+			...detail,
+			threads: detail.threads.filter((thread) =>
+				matchesTagFilter(thread.tagId, tagFilter, tags),
+			),
+			triggers: [],
+		});
+	}, [detail, tagFilter, tags]);
 	const treeRef = useRef<HTMLUListElement>(null);
 	const [shownByGroup, setShownByGroup] = useState<Record<string, number>>({});
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
@@ -1190,6 +1215,7 @@ function ProjectTreeNavigation({
 							threadId={thread.id}
 							lastRunStatus={thread.lastRunStatus}
 						/>
+						<ThreadTagBadge tagId={thread.tagId} className="ml-auto max-w-[45%]" />
 					</Link>
 					<DropdownMenu
 						trigger={
@@ -1418,6 +1444,7 @@ export default function ProjectDetailView({
 	const t = useTranslations("projects.detail");
 	const tc = useTranslations("common");
 	const tThread = useTranslations("layout.thread");
+	const tTags = useTranslations("layout.threadTags");
 	const locale = useLocale();
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -1696,7 +1723,15 @@ export default function ProjectDetailView({
 
 	const currentKey = selectedFolderId ?? PROJECT_ROOT;
 	const folders = normalized.foldersByParent.get(currentKey) ?? [];
-	const threads = normalized.threadsByFolder.get(currentKey) ?? [];
+	const tags = useThreadTagsStore((state) => state.tags);
+	const [savedTagFilter, setTagFilter] =
+		useState<ThreadTagFilter>(TAG_FILTER_ALL);
+	const tagFilter = resolveTagFilter(savedTagFilter, tags);
+	const tagFiltered = tagFilter !== TAG_FILTER_ALL;
+	const tagItem = useThreadTagMenuItem();
+	const threads = (normalized.threadsByFolder.get(currentKey) ?? []).filter(
+		(thread) => matchesTagFilter(thread.tagId, tagFilter, tags),
+	);
 	const triggers = normalized.triggersByFolder.get(currentKey) ?? [];
 	const breadcrumbs = getProjectFolderAncestors(
 		selectedFolderId,
@@ -1730,7 +1765,7 @@ export default function ProjectDetailView({
 	const threadEntries = groupTriggerThreads(
 		visibleThreads,
 		currentKey,
-		needle ? [] : triggers,
+		needle || tagFiltered ? [] : triggers,
 	);
 	// Bundled conversations keep their selection while their group is closed.
 	const orderedThreads = threadEntries.flatMap((entry) =>
@@ -1771,6 +1806,7 @@ export default function ProjectDetailView({
 		folderId: thread.folderId,
 		canComplete: thread.canComplete,
 		canMove: thread.canManage,
+		tagId: thread.tagId,
 	}));
 	const deletableSelected = selectedThreads.filter(isDeletable);
 	const archivableSelected = selectedThreads.filter(isArchivable);
@@ -1882,6 +1918,7 @@ export default function ProjectDetailView({
 		onRename: () => {
 			setRenamingThread({ id: thread.id, title: thread.title });
 		},
+		tagItem: tagItem([thread]),
 	});
 
 	// Search results mix levels, so they are not arranged by hand.
@@ -2091,7 +2128,7 @@ export default function ProjectDetailView({
 				setTab("prompt");
 			}}
 		/>
-	) : isEmptyView ? (
+	) : isEmptyView && !tagFiltered ? (
 		<div className="flex min-h-72 flex-col items-center justify-center rounded-[14px] border border-dashed border-border px-6 py-12 text-center dark:border-white/10">
 			<SettingsIconTile className="size-11 rounded-[12px]">
 				<FolderOpen className="size-[18px]" />
@@ -2142,6 +2179,11 @@ export default function ProjectDetailView({
 				bulkBar && <div className="mb-2">{bulkBar}</div>,
 				visibleThreads.length,
 			)}
+			{tagFiltered && visibleThreads.length === 0 && (
+				<p className="py-8 text-center text-[12.5px] text-subtle dark:text-panel-body">
+					{tTags("filter.empty")}
+				</p>
+			)}
 		</>
 	);
 
@@ -2165,6 +2207,7 @@ export default function ProjectDetailView({
 			}}
 			folderActions={folderActions}
 			threadActions={threadActions}
+			tagFilter={tagFilter}
 			onCloseDrawer={() => {
 				setTreeOpen(false);
 			}}
@@ -2408,6 +2451,15 @@ export default function ProjectDetailView({
 													className="h-8 w-full rounded-[8px] border border-input bg-card pr-3 pl-8 text-[12.5px] text-foreground shadow-raised outline-none transition-colors placeholder:text-meta hover:border-border-hover focus:border-brand dark:border-white/10 dark:bg-white/[0.05]"
 												/>
 											</div>
+											{!needle && (
+												<ThreadTagFilterButton
+													value={tagFilter}
+													onChange={(next) => {
+														selection.clear();
+														setTagFilter(next);
+													}}
+												/>
+											)}
 											<button
 												type="button"
 												aria-label={t("tree.open")}
