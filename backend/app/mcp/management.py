@@ -233,7 +233,7 @@ def register_management_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def create_conversation(data: ThreadCreate, ctx: Context) -> dict[str, Any]:
-        """Create a conversation owned by the caller."""
+        """Create a conversation owned by the caller, listed in their sidebar."""
         async with tool_session(ctx) as (db, user, workspace_id):
             agents = AgentService(db, workspace_id)
             await _require_agent(
@@ -247,7 +247,9 @@ def register_management_tools(mcp: MCPServer) -> None:
                 await ThreadService(db, workspace_id).create(
                     data,
                     user.id,
-                    ThreadSource.api,
+                    # The caller's own conversation, continued in the web app:
+                    # `api` threads are left out of the sidebar.
+                    ThreadSource.web,
                     placement_user=user,
                 )
             )
