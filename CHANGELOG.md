@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.85](https://github.com/jr-k/harnesst/compare/v2026.12.84...v2026.12.85) (2026-12-29)
+
+
+### Features
+
+* **sidebar:** show external conversations with their own filter ([#579](https://github.com/jr-k/harnesst/issues/579)) ([71d3267](https://github.com/jr-k/harnesst/commit/71d326736d4ae528bd81ecbf79f2c491c958ae75))
+
+
+### Bug Fixes
+
+* **threads:** show conversations created by an agent in the sidebar ([#577](https://github.com/jr-k/harnesst/issues/577)) ([c74675b](https://github.com/jr-k/harnesst/commit/c74675b98a863c29028769449be875dbc8558dc6))
+
 ## [2026.12.84](https://github.com/jr-k/harnesst/compare/v2026.12.83...v2026.12.84) (2026-12-24)
 
 
