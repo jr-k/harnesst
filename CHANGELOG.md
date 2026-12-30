@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.90](https://github.com/jr-k/harnesst/compare/v2026.12.89...v2026.12.90) (2026-12-30)
+
+
+### Bug Fixes
+
+* **sidebar:** show every conversation source on the avatar ([#589](https://github.com/jr-k/harnesst/issues/589)) ([aeea2d5](https://github.com/jr-k/harnesst/commit/aeea2d5cd239978a642a71b4ed1b759f2c3c27e2))
+
 ## [2026.12.89](https://github.com/jr-k/harnesst/compare/v2026.12.88...v2026.12.89) (2026-12-30)
 
 
