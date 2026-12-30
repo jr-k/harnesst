@@ -532,6 +532,37 @@ class ThreadRepository(BaseRepository[ThreadDB]):
         stmt = self._scope(stmt)
         await self.db.execute(stmt)
 
+    async def replace_title(
+        self, thread_id: str, previous: str | None, title: str
+    ) -> bool:
+        """Set the title unless it changed since `previous` was read."""
+        stmt = (
+            update(ThreadDB)
+            .where(
+                ThreadDB.id == thread_id,
+                ThreadDB.first_message_content.is_not_distinct_from(previous),
+            )
+            .values(
+                first_message_content=title,
+                initial_prompt=func.coalesce(ThreadDB.initial_prompt, previous),
+                # Naming is not activity: `updated_at` orders the sidebar.
+                updated_at=ThreadDB.updated_at,
+            )
+            .returning(ThreadDB.id)
+        )
+        stmt = self._scope(stmt)
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none() is not None
+
+    async def set_initial_prompt(self, thread_id: str, prompt: str) -> None:
+        stmt = (
+            update(ThreadDB)
+            .where(ThreadDB.id == thread_id)
+            .values(initial_prompt=prompt, updated_at=ThreadDB.updated_at)
+        )
+        stmt = self._scope(stmt)
+        await self.db.execute(stmt)
+
     async def set_queue_edit_lease(
         self, thread_id: str, run_id: str, expires_at: datetime
     ) -> None:

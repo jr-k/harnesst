@@ -1062,7 +1062,7 @@
 			"defaultModelDescription": "New chats and Slack conversations start with it.",
 			"automatic": "Automatic",
 			"quickModel": "Quick model",
-			"quickModelDescription": "Runs short intermediate steps, such as picking tools.",
+			"quickModelDescription": "Runs short steps, such as picking tools and naming conversations.",
 			"sameAsConversation": "Same as the conversation"
 		},
 		"providers": {

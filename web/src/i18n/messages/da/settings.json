@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Nye chats og Slack-samtaler starter med den.",
 			"automatic": "Automatisk",
 			"quickModel": "Hurtig model",
-			"quickModelDescription": "Kører korte mellemtrin, f.eks. valg af værktøjer.",
+			"quickModelDescription": "Kører korte trin, f.eks. valg af værktøjer og navngivning af samtaler.",
 			"sameAsConversation": "Samme som samtalen"
 		},
 		"providers": {

@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Yeni sohbetler ve Slack sohbetleri bu modelle başlar.",
 			"automatic": "Otomatik",
 			"quickModel": "Hızlı model",
-			"quickModelDescription": "Araç seçmek gibi kısa ara adımları çalıştırır.",
+			"quickModelDescription": "Araç seçmek ve sohbetleri adlandırmak gibi kısa adımları çalıştırır.",
 			"sameAsConversation": "Sohbetle aynı"
 		},
 		"providers": {

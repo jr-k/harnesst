@@ -56,6 +56,7 @@ from app.threads.service import (
     get_thread_service,
     get_thread_service_before_response,
 )
+from app.threads.titles import schedule_thread_title
 from app.users.models import UserDB, WorkspaceRole
 
 
@@ -91,13 +92,20 @@ async def start_thread(
         user_role=current_user.role,
         user_team_id=current_user.team_id,
     )
-    return await service.create_with_initial_run(
+    thread = await service.create_with_initial_run(
         data,
         files or [],
         current_user.id,
         source,
         placement_user=current_user,
     )
+    # Committed by the service, so the background task can read it.
+    schedule_thread_title(
+        thread.id,
+        data.message_text,
+        [upload.filename for upload in files or [] if upload.filename],
+    )
+    return thread
 
 
 @router.get("/{thread_id}")
@@ -107,7 +115,8 @@ async def read_thread(
     service: ThreadService = Depends(get_thread_service),
     agent_service: AgentService = Depends(get_agent_service),
 ) -> dict:
-    """Thread metadata (`thread`, with its agent) and the caller's viewer role.
+    """Thread metadata (`thread`, with its agent), the caller's viewer role and
+    the first message as it was sent (the title no longer holds it).
 
     The conversation is not here. The client hydrates it from the protocol
     snapshot (`GET /threads/{id}/state`), and this endpoint used to ship the
@@ -118,7 +127,11 @@ async def read_thread(
     thread = await service.get(thread_id)
     viewer_role = await resolve_viewer_role(thread, current_user, agent_service)
     thread_read = await service.get_with_agent(thread_id, current_user.id)
-    return {"thread": thread_read, "viewer_role": viewer_role}
+    return {
+        "thread": thread_read,
+        "viewer_role": viewer_role,
+        "initial_prompt": thread.initial_prompt,
+    }
 
 
 @router.get("/")

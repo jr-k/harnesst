@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Nye chatter og Slack-samtaler starter med den.",
 			"automatic": "Automatisk",
 			"quickModel": "Hurtigmodell",
-			"quickModelDescription": "Kjører korte mellomtrinn, som å velge verktøy.",
+			"quickModelDescription": "Kjører korte trinn, som å velge verktøy og gi samtaler navn.",
 			"sameAsConversation": "Samme som samtalen"
 		},
 		"providers": {

@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Neue Unterhaltungen, auch in Slack, starten damit.",
 			"automatic": "Automatisch",
 			"quickModel": "Schnellmodell",
-			"quickModelDescription": "Führt kurze Zwischenschritte aus, etwa die Auswahl von Tools.",
+			"quickModelDescription": "Führt kurze Schritte aus, etwa die Auswahl von Tools und das Benennen von Unterhaltungen.",
 			"sameAsConversation": "Wie die Unterhaltung"
 		},
 		"providers": {

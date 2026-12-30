@@ -966,7 +966,7 @@
 			"defaultModelDescription": "С неё начинаются новые чаты и диалоги в Slack.",
 			"automatic": "Автоматически",
 			"quickModel": "Быстрая модель",
-			"quickModelDescription": "Выполняет короткие промежуточные шаги, например выбор инструментов.",
+			"quickModelDescription": "Выполняет короткие шаги, например выбор инструментов и названия бесед.",
 			"sameAsConversation": "Та же, что в диалоге"
 		},
 		"providers": {

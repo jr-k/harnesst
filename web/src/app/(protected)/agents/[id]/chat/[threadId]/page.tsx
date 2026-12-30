@@ -384,7 +384,7 @@ const ChatPage = () => {
     const text =
       initialOptimisticMessage?.text?.trim() ||
       (initialPromptRunActive
-        ? (meta.thread?.firstMessageContent?.trim() ?? "")
+        ? (meta.initialPrompt ?? "")
         : "");
     const attachments = (initialOptimisticMessage?.files ?? []).map((file) => ({
       filename: file.filename ?? "file",
@@ -402,7 +402,7 @@ const ChatPage = () => {
   }, [
     initialOptimisticMessage,
     initialPromptRunActive,
-    meta.thread?.firstMessageContent,
+    meta.initialPrompt,
     threadId,
     userMessageCount,
   ]);
@@ -1263,7 +1263,7 @@ const ChatPage = () => {
                   void undoRewind();
                 }}
                 optimisticPrompt={visibleOptimisticPrompt}
-                emptyPrompt={thread?.firstMessageContent?.trim() || null}
+                emptyPrompt={meta.initialPrompt}
                 canRetryInitial={canRetryInitial}
                 showEmptyState={meta.status === "ready" && transcript.hydrated}
                 onRetryInitialPrompt={() => {
@@ -1278,7 +1278,7 @@ const ChatPage = () => {
                     });
                     return;
                   }
-                  const prompt = thread?.firstMessageContent?.trim();
+                  const prompt = meta.initialPrompt;
                   if (!prompt) return;
                   acknowledgeCurrentResponse();
                   void actions

@@ -966,7 +966,7 @@
 			"defaultModelDescription": "새 채팅과 Slack 대화는 이 모델로 시작해요.",
 			"automatic": "자동",
 			"quickModel": "빠른 모델",
-			"quickModelDescription": "도구 선택 같은 짧은 중간 단계를 실행해요.",
+			"quickModelDescription": "도구 선택이나 대화 제목 짓기 같은 짧은 단계를 실행해요.",
 			"sameAsConversation": "대화와 동일"
 		},
 		"providers": {

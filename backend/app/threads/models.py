@@ -135,6 +135,11 @@ class ThreadDB(ThreadBase, TimestampMixin, table=True):
         default_factory=lambda: str(uuid4()),
         sa_column=Column(String, primary_key=True),
     )
+    # The first message as it was sent, kept apart from `first_message_content`:
+    # that one is the display title, which gets generated and renamed.
+    initial_prompt: str | None = Field(
+        default=None, sa_column=Column(Text, nullable=True)
+    )
     # Set only on trigger-sourced threads — links each firing back to its
     # trigger for the run-history view. Survives trigger deletion (SET NULL).
     trigger_id: UUID | None = Field(

@@ -59,6 +59,7 @@ from app.runtime.runs.service import RunService
 from app.threads.models import ThreadDB, ThreadToolMode
 from app.threads.repository import ThreadRepository
 from app.threads.service import ThreadService
+from app.threads.titles import schedule_thread_title
 from app.users.models import UserDB
 from app.users.repository import UserRepository
 
@@ -1227,6 +1228,8 @@ async def handle_agent_message(
             tool_discovery_mode=tool_discovery_mode,
             input={"messages": [{"type": "human", "content": content}]},
         )
+        if enqueued and is_new_conversation:
+            schedule_thread_title(thread_id, question)
         if enqueued and thread_context.loaded:
             async with AsyncSessionLocal() as db:
                 await SlackThreadBindingRepository(db).mark_context_synced(
@@ -1466,7 +1469,9 @@ async def handle_agent_message_shortcut_submission(
             tool_discovery_mode=tool_discovery_mode,
             input={"messages": [{"type": "human", "content": prompt}]},
         )
-        if not enqueued:
+        if enqueued:
+            schedule_thread_title(created.id, instruction)
+        else:
             await client.chat_postMessage(
                 channel=dm_channel_id,
                 thread_ts=root_ts,

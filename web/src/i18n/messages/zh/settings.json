@@ -966,7 +966,7 @@
 			"defaultModelDescription": "新聊天和 Slack 对话会以它开始。",
 			"automatic": "自动",
 			"quickModel": "快速模型",
-			"quickModelDescription": "运行简短的中间步骤，例如选择工具。",
+			"quickModelDescription": "运行简短的步骤，例如选择工具和为对话命名。",
 			"sameAsConversation": "与对话相同"
 		},
 		"providers": {

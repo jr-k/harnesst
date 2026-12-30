@@ -578,6 +578,8 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 source,
                 placement_user=placement_user,
             )
+            if text:
+                await self.repository.set_initial_prompt(thread.id, text)
             attachment_metadata: list[dict[str, str]] = []
             image_parts: list[dict] = []
             inline_text_parts: list[dict] = []
@@ -722,6 +724,14 @@ class ThreadService(BaseService[ThreadDB, ThreadRepository]):
                 kind=WorkspaceEventKind.projects,
             )
         return await self.get_with_agent(thread_id, thread.user_id)
+
+    async def apply_generated_title(
+        self, thread_id: str, *, previous: str | None, title: str
+    ) -> None:
+        """Title the thread, unless it was renamed since `previous` was read."""
+        if not await self.repository.replace_title(thread_id, previous, title):
+            return
+        await self._stage_conversation_changed(await self.get(thread_id))
 
     async def update_model(
         self, thread_id: str, data: ThreadModelUpdate

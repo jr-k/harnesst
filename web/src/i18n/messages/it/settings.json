@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Le nuove conversazioni, anche su Slack, iniziano con questo modello.",
 			"automatic": "Automatico",
 			"quickModel": "Modello rapido",
-			"quickModelDescription": "Esegue brevi passaggi intermedi, come la scelta degli strumenti.",
+			"quickModelDescription": "Esegue brevi passaggi, come la scelta degli strumenti e il titolo delle conversazioni.",
 			"sameAsConversation": "Uguale alla conversazione"
 		},
 		"providers": {

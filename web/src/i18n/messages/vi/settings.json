@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Các cuộc trò chuyện mới và cuộc trò chuyện Slack bắt đầu với mô hình này.",
 			"automatic": "Tự động",
 			"quickModel": "Mô hình nhanh",
-			"quickModelDescription": "Chạy các bước trung gian ngắn, như chọn công cụ.",
+			"quickModelDescription": "Chạy các bước ngắn, như chọn công cụ và đặt tên cuộc trò chuyện.",
 			"sameAsConversation": "Giống cuộc trò chuyện"
 		},
 		"providers": {
