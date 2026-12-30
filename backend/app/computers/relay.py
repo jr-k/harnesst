@@ -13,7 +13,12 @@ agent calling the computer, so both sides meet through Redis pub/sub:
 - ``computers:control:{request}`` carries the answer to one control request.
 
 ``computers:{id}:online`` exists while the stream is open (refreshed by its
-heartbeat) and holds the status the computer last reported.
+heartbeat) and holds the status the computer last reported;
+``computers:{id}:stream`` names the newest stream, the one that owns it.
+
+Pub/sub keeps nothing: what is sent while a side is away is gone, and the
+desktop app may restart or sleep while a call waits. So a session pings the
+computer, and fails its pending calls when it stops answering.
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ import contextlib
 import json
 import logging
 from collections.abc import AsyncGenerator, AsyncIterator, Awaitable
+from dataclasses import dataclass, field
 from typing import Any, Unpack, cast
 from uuid import uuid4
 
@@ -32,7 +38,7 @@ from fastmcp.client.transports.base import (
     SessionKwargs,
     TransportOptions,
 )
-from mcp import ClientSession
+from mcp import ClientSession, MCPError
 from mcp.shared.memory import create_client_server_memory_streams
 from mcp.shared.message import SessionMessage
 from redis.asyncio import Redis
@@ -47,6 +53,14 @@ ONLINE_TTL_SECONDS = 45
 HEARTBEAT_SECONDS = 15
 CONTROL_TIMEOUT_SECONDS = 30
 _PRESENCE_CHECK_SECONDS = 10
+_PING_INTERVAL_SECONDS = 15
+# Answers are posted in order, so a ping may wait behind a large result.
+_PING_TIMEOUT_SECONDS = 60
+CONNECTION_LOST = (
+    "The connection to this computer was lost before it answered. The command or "
+    "change may have finished, or been interrupted: check its state before "
+    "running it again."
+)
 
 
 def down_channel(computer_id: str) -> str:
@@ -63,6 +77,10 @@ def control_channel(request_id: str) -> str:
 
 def online_key(computer_id: str) -> str:
     return f"computers:{computer_id}:online"
+
+
+def stream_key(computer_id: str) -> str:
+    return f"computers:{computer_id}:stream"
 
 
 def user_online_key(user_id: str) -> str:
@@ -87,6 +105,21 @@ async def mark_online(
 
 async def mark_offline(redis: Redis, computer_id: str) -> None:
     await redis.delete(online_key(computer_id))
+
+
+async def claim_stream(redis: Redis, computer_id: str) -> str:
+    """Make a new stream the computer's current one and return its id."""
+    stream_id = uuid4().hex
+    await redis.set(stream_key(computer_id), stream_id)
+    return stream_id
+
+
+async def release_stream(redis: Redis, computer_id: str, stream_id: str) -> bool:
+    """Whether the ending stream was still the computer's current one."""
+    if await redis.get(stream_key(computer_id)) != stream_id:
+        return False
+    await redis.delete(stream_key(computer_id))
+    return True
 
 
 async def connect_user_computer(redis: Redis, user_id: str, computer_id: str) -> None:
@@ -180,13 +213,21 @@ def decode_message(payload: Any) -> SessionMessage:
     )
 
 
+@dataclass
+class _Pending:
+    """The requests of one session the computer has not answered yet."""
+
+    ids: set[str | int] = field(default_factory=set)
+    lost: bool = False
+
+
 class ComputerRelayTransport(ClientTransport):
     """An MCP client transport reaching one of a connected computer's servers:
     ``computer`` (shell and files) or ``browser`` (the desktop app's browser),
     the session's identity carrying ``claims``.
 
     The session ends, failing what it still waits for, when the computer goes
-    offline or closes it.
+    offline, closes it or stops answering.
     """
 
     def __init__(
@@ -212,6 +253,7 @@ class ComputerRelayTransport(ClientTransport):
         session_id = uuid4().hex
         pubsub = redis.pubsub()
         await pubsub.subscribe(session_channel(session_id))
+        pending = _Pending()
         try:
             async with (
                 create_client_server_memory_streams() as (
@@ -220,9 +262,9 @@ class ComputerRelayTransport(ClientTransport):
                 ),
                 anyio.create_task_group() as tg,
             ):
-                tg.start_soon(self._send, redis, session_id, outgoing)
-                tg.start_soon(self._receive, pubsub, incoming)
-                tg.start_soon(self._watch_presence, redis, incoming)
+                tg.start_soon(self._send, redis, session_id, outgoing, pending)
+                tg.start_soon(self._receive, pubsub, incoming, pending)
+                tg.start_soon(self._watch_presence, redis, incoming, pending)
                 await publish_down(
                     redis,
                     self.computer_id,
@@ -239,6 +281,7 @@ class ComputerRelayTransport(ClientTransport):
                         write_stream=client_write,
                         **session_kwargs,
                     ) as session:
+                        tg.start_soon(self._watch_answers, session, incoming, pending)
                         yield session
                 finally:
                     tg.cancel_scope.cancel()
@@ -250,10 +293,14 @@ class ComputerRelayTransport(ClientTransport):
             await pubsub.unsubscribe()
             await pubsub.aclose()
 
-    async def _send(self, redis: Redis, session_id: str, outgoing: Any) -> None:
+    async def _send(
+        self, redis: Redis, session_id: str, outgoing: Any, pending: _Pending
+    ) -> None:
         async for item in outgoing:
             if isinstance(item, Exception):
                 continue
+            if isinstance(item.message, mcp_types.JSONRPCRequest):
+                pending.ids.add(item.message.id)
             await publish_down(
                 redis,
                 self.computer_id,
@@ -264,9 +311,31 @@ class ComputerRelayTransport(ClientTransport):
                 },
             )
 
-    async def _receive(self, pubsub: Any, incoming: Any) -> None:
-        """Hand the computer's messages to the session; closing ``incoming``
-        ends the session's read loop, failing its pending requests."""
+    @staticmethod
+    async def _lose(incoming: Any, pending: _Pending) -> None:
+        """Answer what the session still waits for with an error saying what
+        happened, then end its read loop. Several watchers may notice the
+        same loss: the first one sees it through."""
+        if pending.lost:
+            return
+        pending.lost = True
+        with contextlib.suppress(anyio.ClosedResourceError, anyio.BrokenResourceError):
+            while pending.ids:
+                await incoming.send(
+                    SessionMessage(
+                        mcp_types.JSONRPCError(
+                            jsonrpc="2.0",
+                            id=pending.ids.pop(),
+                            error=mcp_types.ErrorData(
+                                code=mcp_types.INTERNAL_ERROR, message=CONNECTION_LOST
+                            ),
+                        )
+                    )
+                )
+        await incoming.aclose()
+
+    async def _receive(self, pubsub: Any, incoming: Any, pending: _Pending) -> None:
+        """Hand the computer's messages to the session until it closes."""
         try:
             async for event in _events(pubsub):
                 if event.get("type") == "closed":
@@ -276,17 +345,44 @@ class ComputerRelayTransport(ClientTransport):
                 except ValueError:
                     logger.warning("Dropped an invalid message from a computer")
                     continue
+                if isinstance(
+                    message.message,
+                    mcp_types.JSONRPCResponse | mcp_types.JSONRPCError,
+                ):
+                    # The computer posts again when unsure an answer arrived.
+                    if message.message.id not in pending.ids:
+                        continue
+                    pending.ids.discard(message.message.id)
                 await incoming.send(message)
-        except anyio.ClosedResourceError:
-            return
-        await incoming.aclose()
+        except anyio.ClosedResourceError, anyio.BrokenResourceError:
+            return  # the run is done with the session
+        await self._lose(incoming, pending)
 
-    async def _watch_presence(self, redis: Redis, incoming: Any) -> None:
+    async def _watch_answers(
+        self, session: ClientSession, incoming: Any, pending: _Pending
+    ) -> None:
+        while True:
+            await anyio.sleep(_PING_INTERVAL_SECONDS)
+            try:
+                with anyio.fail_after(_PING_TIMEOUT_SECONDS):
+                    await session.send_ping()
+            except TimeoutError:
+                logger.warning("Computer %s stopped answering", self.computer_id)
+                await self._lose(incoming, pending)
+                return
+            except MCPError:
+                continue  # an error is an answer too
+            except anyio.ClosedResourceError, anyio.BrokenResourceError:
+                return  # the session is already over
+
+    async def _watch_presence(
+        self, redis: Redis, incoming: Any, pending: _Pending
+    ) -> None:
         while True:
             await anyio.sleep(_PRESENCE_CHECK_SECONDS)
             if not await redis.exists(online_key(self.computer_id)):
                 logger.info("Computer %s went offline mid-session", self.computer_id)
-                await incoming.aclose()
+                await self._lose(incoming, pending)
                 return
 
     def __repr__(self) -> str:
