@@ -322,23 +322,12 @@
 			"ownerOnly": "대화 소유자만 완료 상태를 변경할 수 있어요",
 			"waitForPrompts": "실행 중이거나 대기 중인 프롬프트가 끝날 때까지 기다리세요",
 			"reopenConversation": "대화 다시 열기",
-			"completeConversation": "대화 완료",
-			"markCompleted": "대화를 완료로 표시",
-			"reopen": "다시 열기",
-			"complete": "완료"
+			"completeConversation": "대화 완료"
 		},
 		"delete": {
 			"title": "이 대화를 삭제할까요?",
 			"description": "메시지와 실행 기록이 영구적으로 삭제돼요. 이 작업은 되돌릴 수 없어요.",
 			"confirm": "대화 삭제"
-		},
-		"read": {
-			"markRead": "읽음으로 표시",
-			"markUnread": "읽지 않음으로 표시",
-			"markConversationRead": "대화를 읽음으로 표시",
-			"markConversationUnread": "대화를 읽지 않음으로 표시",
-			"markAsRead": "읽음으로 표시",
-			"markAsUnread": "읽지 않음으로 표시"
 		},
 		"mobile": {
 			"state": "대화 상태",

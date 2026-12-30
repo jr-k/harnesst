@@ -322,23 +322,12 @@
 			"ownerOnly": "Tylko właściciel rozmowy może zmienić jej stan zakończenia",
 			"waitForPrompts": "Poczekaj na zakończenie aktywnych i oczekujących w kolejce promptów",
 			"reopenConversation": "Otwórz rozmowę ponownie",
-			"completeConversation": "Zakończ rozmowę",
-			"markCompleted": "Oznacz rozmowę jako zakończoną",
-			"reopen": "Otwórz ponownie",
-			"complete": "Zakończ"
+			"completeConversation": "Zakończ rozmowę"
 		},
 		"delete": {
 			"title": "Usunąć tę rozmowę?",
 			"description": "Wiadomości i historia uruchomień zostaną trwale usunięte. Tej operacji nie można cofnąć.",
 			"confirm": "Usuń rozmowę"
-		},
-		"read": {
-			"markRead": "Oznacz jako przeczytaną",
-			"markUnread": "Oznacz jako nieprzeczytaną",
-			"markConversationRead": "Oznacz rozmowę jako przeczytaną",
-			"markConversationUnread": "Oznacz rozmowę jako nieprzeczytaną",
-			"markAsRead": "Oznacz jako przeczytaną",
-			"markAsUnread": "Oznacz jako nieprzeczytaną"
 		},
 		"mobile": {
 			"state": "Stan rozmowy",

@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Mover",
 			"moveToAnother": "Mover a otro proyecto",
-			"moveToProject": "Mover a un proyecto",
-			"moveHintAnother": "Archivar esta conversación en otro proyecto",
-			"moveHint": "Archivar esta conversación en un proyecto",
-			"renameHint": "Dale un nuevo título a esta conversación",
-			"renameAria": "Cambiar nombre de la conversación",
-			"deleteHint": "Eliminar esta conversación y su historial"
+			"moveToProject": "Mover a un proyecto"
 		},
 		"mobile": {
 			"title": "Título",

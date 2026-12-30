@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "نقل",
 			"moveToAnother": "نقل إلى مشروع آخر",
-			"moveToProject": "نقل إلى مشروع",
-			"moveHintAnother": "ضع هذه المحادثة في مشروع آخر",
-			"moveHint": "ضع هذه المحادثة في مشروع",
-			"renameHint": "امنح هذه المحادثة عنوانًا جديدًا",
-			"renameAria": "إعادة تسمية المحادثة",
-			"deleteHint": "احذف هذه المحادثة وسجلها"
+			"moveToProject": "نقل إلى مشروع"
 		},
 		"mobile": {
 			"title": "العنوان",

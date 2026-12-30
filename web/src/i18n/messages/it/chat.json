@@ -322,23 +322,12 @@
 			"ownerOnly": "Solo il proprietario della conversazione può cambiarne il completamento",
 			"waitForPrompts": "Attendi la fine dei prompt attivi e in coda",
 			"reopenConversation": "Riapri la conversazione",
-			"completeConversation": "Completa la conversazione",
-			"markCompleted": "Segna la conversazione come completata",
-			"reopen": "Riapri",
-			"complete": "Completa"
+			"completeConversation": "Completa la conversazione"
 		},
 		"delete": {
 			"title": "Eliminare questa conversazione?",
 			"description": "I messaggi e la cronologia delle esecuzioni verranno rimossi definitivamente. Questa azione non può essere annullata.",
 			"confirm": "Elimina conversazione"
-		},
-		"read": {
-			"markRead": "Segna come letta",
-			"markUnread": "Segna come non letta",
-			"markConversationRead": "Segna la conversazione come letta",
-			"markConversationUnread": "Segna la conversazione come non letta",
-			"markAsRead": "Segna come letta",
-			"markAsUnread": "Segna come non letta"
 		},
 		"mobile": {
 			"state": "Stato della conversazione",

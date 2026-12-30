@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "移動",
 			"moveToAnother": "別のプロジェクトに移動",
-			"moveToProject": "プロジェクトに移動",
-			"moveHintAnother": "この会話を別のプロジェクトに整理します",
-			"moveHint": "この会話をプロジェクトに整理します",
-			"renameHint": "この会話に新しいタイトルを付けます",
-			"renameAria": "会話の名前を変更",
-			"deleteHint": "この会話と履歴を削除します"
+			"moveToProject": "プロジェクトに移動"
 		},
 		"mobile": {
 			"title": "タイトル",

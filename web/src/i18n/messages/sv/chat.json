@@ -322,23 +322,12 @@
 			"ownerOnly": "Endast konversationens ägare kan ändra slutförandet",
 			"waitForPrompts": "Vänta tills aktiva och köade promptar är klara",
 			"reopenConversation": "Öppna konversationen igen",
-			"completeConversation": "Slutför konversationen",
-			"markCompleted": "Markera konversationen som slutförd",
-			"reopen": "Öppna igen",
-			"complete": "Slutför"
+			"completeConversation": "Slutför konversationen"
 		},
 		"delete": {
 			"title": "Vill du ta bort den här konversationen?",
 			"description": "Meddelanden och körningshistorik tas bort permanent. Det går inte att ångra.",
 			"confirm": "Ta bort konversation"
-		},
-		"read": {
-			"markRead": "Markera som läst",
-			"markUnread": "Markera som oläst",
-			"markConversationRead": "Markera konversationen som läst",
-			"markConversationUnread": "Markera konversationen som oläst",
-			"markAsRead": "Markera som läst",
-			"markAsUnread": "Markera som oläst"
 		},
 		"mobile": {
 			"state": "Konversationens status",

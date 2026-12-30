@@ -322,23 +322,12 @@
 			"ownerOnly": "Vain keskustelun omistaja voi muuttaa valmiustilaa",
 			"waitForPrompts": "Odota aktiivisten ja jonossa olevien kehotteiden päättymistä",
 			"reopenConversation": "Avaa keskustelu uudelleen",
-			"completeConversation": "Merkitse keskustelu valmiiksi",
-			"markCompleted": "Merkitse keskustelu valmiiksi",
-			"reopen": "Avaa uudelleen",
-			"complete": "Valmis"
+			"completeConversation": "Merkitse keskustelu valmiiksi"
 		},
 		"delete": {
 			"title": "Poistetaanko tämä keskustelu?",
 			"description": "Viestit ja suoritushistoria poistetaan pysyvästi. Tätä ei voi kumota.",
 			"confirm": "Poista keskustelu"
-		},
-		"read": {
-			"markRead": "Merkitse luetuksi",
-			"markUnread": "Merkitse lukemattomaksi",
-			"markConversationRead": "Merkitse keskustelu luetuksi",
-			"markConversationUnread": "Merkitse keskustelu lukemattomaksi",
-			"markAsRead": "Merkitse luetuksi",
-			"markAsUnread": "Merkitse lukemattomaksi"
 		},
 		"mobile": {
 			"state": "Keskustelun tila",

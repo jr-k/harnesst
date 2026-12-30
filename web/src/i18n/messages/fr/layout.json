@@ -89,8 +89,6 @@
 		"unarchive": "Désarchiver",
 		"archiveConversation": "Archiver la conversation",
 		"unarchiveConversation": "Désarchiver la conversation",
-		"archiveHint": "La retirer de vos listes sans la supprimer",
-		"unarchiveHint": "La remettre dans vos listes",
 		"archived": "Archivée",
 		"archivedToast": "{count, plural, one {Conversation archivée} other {# conversations archivées}}",
 		"unarchivedToast": "{count, plural, one {Conversation désarchivée} other {# conversations désarchivées}}",
@@ -152,12 +150,7 @@
 		"actions": {
 			"move": "Déplacer",
 			"moveToAnother": "Déplacer vers un autre projet",
-			"moveToProject": "Déplacer vers un projet",
-			"moveHintAnother": "Classer cette conversation dans un autre projet",
-			"moveHint": "Classer cette conversation dans un projet",
-			"renameHint": "Donner un nouveau titre à cette conversation",
-			"renameAria": "Renommer la conversation",
-			"deleteHint": "Supprimer cette conversation et son historique"
+			"moveToProject": "Déplacer vers un projet"
 		},
 		"mobile": {
 			"title": "Titre",

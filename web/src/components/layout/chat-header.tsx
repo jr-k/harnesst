@@ -8,18 +8,22 @@ import {
 	Bell,
 	BellOff,
 	Brain,
+	CircleCheck,
 	Cpu,
 	Files,
 	Folder,
 	FolderInput,
 	FolderMinus,
 	LoaderCircle,
+	Mail,
+	MailOpen,
 	MoreHorizontal,
 	Pencil,
 	ScrollText,
 	Settings2,
 	Tag,
 	Trash2,
+	Undo2,
 } from "lucide-react";
 import {
 	createContext,
@@ -57,7 +61,7 @@ import { CodebaseGlyph } from "@/components/codebases/codebase-glyph";
 import { TagDot } from "@/components/threads/thread-tag";
 import { useThreadTagItems } from "@/hooks/use-thread-tag-menu";
 import { useThreadTagsStore } from "@/stores/thread-tags-store";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, type DropdownItem } from "@/components/ui/dropdown-menu";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -910,44 +914,6 @@ function CodebaseCrumb({ standalone = false }: { standalone?: boolean }) {
 	);
 }
 
-export function ChatMoveToProjectButton({ onMove }: { onMove: () => void }) {
-	const t = useTranslations("layout.chatHeader.actions");
-	const inProject = useChatHeaderStore((state) => state.project !== null);
-	const label = inProject ? t("moveToAnother") : t("moveToProject");
-	return (
-		<HeaderTip
-			label={t("move")}
-			hint={inProject ? t("moveHintAnother") : t("moveHint")}
-		>
-			<button
-				type="button"
-				aria-label={label}
-				onClick={onMove}
-				className={headerIconButtonClass()}
-			>
-				<FolderInput className="size-3.5" />
-			</button>
-		</HeaderTip>
-	);
-}
-
-export function ChatRenameButton({ onRename }: { onRename: () => void }) {
-	const t = useTranslations("layout.chatHeader.actions");
-	const tc = useTranslations("common");
-	return (
-		<HeaderTip label={tc("rename")} hint={t("renameHint")}>
-			<button
-				type="button"
-				aria-label={t("renameAria")}
-				onClick={onRename}
-				className={headerIconButtonClass()}
-			>
-				<Pencil className="size-3.5" />
-			</button>
-		</HeaderTip>
-	);
-}
-
 type TaggedThread = { id: string; tagId?: string | null };
 
 function useThreadTag(thread: TaggedThread) {
@@ -1044,72 +1010,6 @@ export function ChatMobileTagRow({
 				items={itemsFor([thread])}
 			/>
 		</section>
-	);
-}
-
-export function ChatArchiveButton({
-	archived,
-	saving,
-	onToggle,
-}: {
-	archived: boolean;
-	saving: boolean;
-	onToggle: () => void;
-}) {
-	const t = useTranslations("layout.thread");
-	return (
-		<HeaderTip
-			label={archived ? t("unarchive") : t("archive")}
-			hint={archived ? t("unarchiveHint") : t("archiveHint")}
-		>
-			<button
-				type="button"
-				aria-label={archived ? t("unarchiveConversation") : t("archiveConversation")}
-				aria-pressed={archived}
-				disabled={saving}
-				onClick={onToggle}
-				className={cn(headerIconButtonClass(archived), "disabled:cursor-wait")}
-			>
-				{saving ? (
-					<LoaderCircle className="size-3.5 animate-spin" />
-				) : archived ? (
-					<ArchiveRestore className="size-3.5" />
-				) : (
-					<Archive className="size-3.5" />
-				)}
-			</button>
-		</HeaderTip>
-	);
-}
-
-export function ChatDeleteButton({
-	onDelete,
-	deleting,
-}: {
-	onDelete: () => void;
-	deleting: boolean;
-}) {
-	const t = useTranslations("layout");
-	const tc = useTranslations("common");
-	return (
-		<HeaderTip label={tc("delete")} hint={t("chatHeader.actions.deleteHint")}>
-			<button
-				type="button"
-				aria-label={t("thread.delete")}
-				disabled={deleting}
-				onClick={onDelete}
-				className={cn(
-					headerIconButtonClass(),
-					"hover:text-[#B04A3A] disabled:cursor-wait",
-				)}
-			>
-				{deleting ? (
-					<LoaderCircle className="size-3.5 animate-spin" />
-				) : (
-					<Trash2 className="size-3.5" />
-				)}
-			</button>
-		</HeaderTip>
 	);
 }
 
@@ -1273,6 +1173,118 @@ export function ChatHeaderActions({
 				element,
 			)
 		: null;
+}
+
+/** The conversation's actions other than its tag, behind one "more" button. */
+export function ChatActionsMenu({
+	completion,
+	read,
+	onMove,
+	onRename,
+	archive,
+	onDelete,
+	busy,
+}: {
+	completion: {
+		completed: boolean;
+		/** Why it cannot be changed now, if it cannot. */
+		disabledReason?: string;
+		onToggle: () => void;
+	};
+	/** Omitted once completed: a completed conversation is never unread. */
+	read?: { unread: boolean; onToggle: () => void };
+	onMove?: () => void;
+	onRename?: () => void;
+	archive?: { archived: boolean; onToggle: () => void };
+	onDelete?: () => void;
+	/** One of the actions is being saved. */
+	busy: boolean;
+}) {
+	const t = useTranslations("layout");
+	const tc = useTranslations("common");
+	const tMenu = useTranslations("ui.dropdown");
+	const inProject = useChatHeaderStore((state) => state.project !== null);
+
+	const items: DropdownItem[] = [];
+	if (read) {
+		items.push({
+			label: t(read.unread ? "thread.markRead" : "thread.markUnread"),
+			icon: read.unread ? <MailOpen /> : <Mail />,
+			disabled: busy,
+			onClick: read.onToggle,
+		});
+	}
+	items.push({
+		label: t(completion.completed ? "thread.reopen" : "thread.markComplete"),
+		icon: completion.completed ? <Undo2 /> : <CircleCheck />,
+		disabled: busy || completion.disabledReason !== undefined,
+		title: completion.disabledReason,
+		onClick: completion.onToggle,
+	});
+	if (onMove) {
+		items.push({
+			label: t(
+				inProject
+					? "chatHeader.actions.moveToAnother"
+					: "chatHeader.actions.moveToProject",
+			),
+			icon: <FolderInput />,
+			onClick: onMove,
+		});
+	}
+	if (onRename) {
+		items.push({ label: tc("rename"), icon: <Pencil />, onClick: onRename });
+	}
+	if (archive || onDelete) items.push({ separator: true });
+	if (archive) {
+		items.push({
+			label: t(archive.archived ? "thread.unarchive" : "thread.archive"),
+			icon: archive.archived ? <ArchiveRestore /> : <Archive />,
+			disabled: busy,
+			onClick: archive.onToggle,
+		});
+	}
+	if (onDelete) {
+		items.push({
+			label: tc("delete"),
+			icon: <Trash2 />,
+			destructive: true,
+			disabled: busy,
+			onClick: onDelete,
+		});
+	}
+
+	return (
+		<Tooltip delayDuration={120}>
+			<DropdownMenu
+				align="start"
+				onCloseAutoFocus={(event) => {
+					event.preventDefault();
+				}}
+				trigger={
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							aria-label={tMenu("moreActions")}
+							aria-busy={busy}
+							className={cn(
+								headerIconButtonClass(),
+								"data-[state=open]:bg-hover data-[state=open]:text-foreground",
+							)}
+						>
+							{busy ? (
+								<LoaderCircle className="size-3.5 animate-spin" />
+							) : (
+								<MoreHorizontal className="size-3.5" />
+							)}
+						</button>
+					</TooltipTrigger>
+				}
+				items={items}
+			/>
+			<HeaderTipContent label={tMenu("moreActions")} />
+		</Tooltip>
+	);
 }
 
 export function ChatHeaderLeadingActions({

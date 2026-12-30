@@ -322,23 +322,12 @@
 			"ownerOnly": "Chỉ chủ sở hữu cuộc trò chuyện mới có thể thay đổi trạng thái hoàn tất",
 			"waitForPrompts": "Hãy chờ các lời nhắc đang chạy và đang chờ kết thúc",
 			"reopenConversation": "Mở lại cuộc trò chuyện",
-			"completeConversation": "Hoàn tất cuộc trò chuyện",
-			"markCompleted": "Đánh dấu cuộc trò chuyện là hoàn tất",
-			"reopen": "Mở lại",
-			"complete": "Hoàn tất"
+			"completeConversation": "Hoàn tất cuộc trò chuyện"
 		},
 		"delete": {
 			"title": "Xóa cuộc trò chuyện này?",
 			"description": "Tin nhắn và lịch sử chạy sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
 			"confirm": "Xóa cuộc trò chuyện"
-		},
-		"read": {
-			"markRead": "Đánh dấu đã đọc",
-			"markUnread": "Đánh dấu chưa đọc",
-			"markConversationRead": "Đánh dấu cuộc trò chuyện là đã đọc",
-			"markConversationUnread": "Đánh dấu cuộc trò chuyện là chưa đọc",
-			"markAsRead": "Đánh dấu là đã đọc",
-			"markAsUnread": "Đánh dấu là chưa đọc"
 		},
 		"mobile": {
 			"state": "Trạng thái cuộc trò chuyện",

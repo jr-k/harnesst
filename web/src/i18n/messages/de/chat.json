@@ -322,23 +322,12 @@
 			"ownerOnly": "Nur der Eigentümer der Unterhaltung kann den Abschluss ändern",
 			"waitForPrompts": "Warte, bis aktive Prompts und Prompts in der Warteschlange beendet sind",
 			"reopenConversation": "Unterhaltung wieder öffnen",
-			"completeConversation": "Unterhaltung abschließen",
-			"markCompleted": "Unterhaltung als abgeschlossen markieren",
-			"reopen": "Wieder öffnen",
-			"complete": "Abschließen"
+			"completeConversation": "Unterhaltung abschließen"
 		},
 		"delete": {
 			"title": "Diese Unterhaltung löschen?",
 			"description": "Nachrichten und Ausführungsverlauf werden dauerhaft entfernt. Das kann nicht rückgängig gemacht werden.",
 			"confirm": "Unterhaltung löschen"
-		},
-		"read": {
-			"markRead": "Als gelesen markieren",
-			"markUnread": "Als ungelesen markieren",
-			"markConversationRead": "Unterhaltung als gelesen markieren",
-			"markConversationUnread": "Unterhaltung als ungelesen markieren",
-			"markAsRead": "Als gelesen markieren",
-			"markAsUnread": "Als ungelesen markieren"
 		},
 		"mobile": {
 			"state": "Status der Unterhaltung",

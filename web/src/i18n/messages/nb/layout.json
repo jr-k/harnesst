@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Flytt",
 			"moveToAnother": "Flytt til et annet prosjekt",
-			"moveToProject": "Flytt til prosjekt",
-			"moveHintAnother": "Plasser denne samtalen i et annet prosjekt",
-			"moveHint": "Plasser denne samtalen i et prosjekt",
-			"renameHint": "Gi denne samtalen en ny tittel",
-			"renameAria": "Gi samtalen nytt navn",
-			"deleteHint": "Slett denne samtalen og historikken"
+			"moveToProject": "Flytt til prosjekt"
 		},
 		"mobile": {
 			"title": "Tittel",

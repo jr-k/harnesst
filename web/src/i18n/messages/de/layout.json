@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Verschieben",
 			"moveToAnother": "In ein anderes Projekt verschieben",
-			"moveToProject": "In ein Projekt verschieben",
-			"moveHintAnother": "Diese Unterhaltung in einem anderen Projekt ablegen",
-			"moveHint": "Diese Unterhaltung in einem Projekt ablegen",
-			"renameHint": "Dieser Unterhaltung einen neuen Titel geben",
-			"renameAria": "Unterhaltung umbenennen",
-			"deleteHint": "Diese Unterhaltung und ihren Verlauf löschen"
+			"moveToProject": "In ein Projekt verschieben"
 		},
 		"mobile": {
 			"title": "Titel",

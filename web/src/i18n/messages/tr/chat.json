@@ -322,23 +322,12 @@
 			"ownerOnly": "Tamamlanma durumunu yalnızca sohbetin sahibi değiştirebilir",
 			"waitForPrompts": "Etkin ve sıradaki istemlerin bitmesini bekleyin",
 			"reopenConversation": "Sohbeti yeniden aç",
-			"completeConversation": "Sohbeti tamamla",
-			"markCompleted": "Sohbeti tamamlandı olarak işaretle",
-			"reopen": "Yeniden aç",
-			"complete": "Tamamla"
+			"completeConversation": "Sohbeti tamamla"
 		},
 		"delete": {
 			"title": "Bu sohbet silinsin mi?",
 			"description": "Mesajlar ve çalıştırma geçmişi kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
 			"confirm": "Sohbeti sil"
-		},
-		"read": {
-			"markRead": "Okundu yap",
-			"markUnread": "Okunmadı yap",
-			"markConversationRead": "Sohbeti okundu olarak işaretle",
-			"markConversationUnread": "Sohbeti okunmadı olarak işaretle",
-			"markAsRead": "Okundu olarak işaretle",
-			"markAsUnread": "Okunmadı olarak işaretle"
 		},
 		"mobile": {
 			"state": "Sohbet durumu",

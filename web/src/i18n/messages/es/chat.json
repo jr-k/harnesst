@@ -322,23 +322,12 @@
 			"ownerOnly": "Solo el propietario de la conversación puede cambiar si está completada",
 			"waitForPrompts": "Espera a que terminen los prompts activos y en cola",
 			"reopenConversation": "Reabrir la conversación",
-			"completeConversation": "Completar la conversación",
-			"markCompleted": "Marcar la conversación como completada",
-			"reopen": "Reabrir",
-			"complete": "Completar"
+			"completeConversation": "Completar la conversación"
 		},
 		"delete": {
 			"title": "¿Eliminar esta conversación?",
 			"description": "Los mensajes y el historial de ejecuciones se eliminarán de forma permanente. Esta acción no se puede deshacer.",
 			"confirm": "Eliminar conversación"
-		},
-		"read": {
-			"markRead": "Marcar como leída",
-			"markUnread": "Marcar como no leída",
-			"markConversationRead": "Marcar la conversación como leída",
-			"markConversationUnread": "Marcar la conversación como no leída",
-			"markAsRead": "Marcar como leída",
-			"markAsUnread": "Marcar como no leída"
 		},
 		"mobile": {
 			"state": "Estado de la conversación",

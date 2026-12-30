@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Taşı",
 			"moveToAnother": "Başka bir projeye taşı",
-			"moveToProject": "Projeye taşı",
-			"moveHintAnother": "Bu sohbeti başka bir projeye yerleştirin",
-			"moveHint": "Bu sohbeti bir projeye yerleştirin",
-			"renameHint": "Bu sohbete yeni bir başlık verin",
-			"renameAria": "Sohbeti yeniden adlandır",
-			"deleteHint": "Bu sohbeti ve geçmişini silin"
+			"moveToProject": "Projeye taşı"
 		},
 		"mobile": {
 			"title": "Başlık",
