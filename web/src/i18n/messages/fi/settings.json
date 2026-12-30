@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Uudet keskustelut ja Slack-keskustelut alkavat tällä mallilla.",
 			"automatic": "Automaattinen",
 			"quickModel": "Pikamalli",
-			"quickModelDescription": "Suorittaa lyhyitä välivaiheita, kuten työkalujen valintaa.",
+			"quickModelDescription": "Suorittaa lyhyitä vaiheita, kuten työkalujen valintaa ja keskustelujen nimeämistä.",
 			"sameAsConversation": "Sama kuin keskustelussa"
 		},
 		"providers": {

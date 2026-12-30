@@ -966,7 +966,7 @@
 			"defaultModelDescription": "تبدأ به المحادثات الجديدة ومحادثات Slack.",
 			"automatic": "تلقائي",
 			"quickModel": "النموذج السريع",
-			"quickModelDescription": "ينفّذ الخطوات الوسيطة القصيرة، مثل اختيار الأدوات.",
+			"quickModelDescription": "ينفّذ الخطوات القصيرة، مثل اختيار الأدوات وتسمية المحادثات.",
 			"sameAsConversation": "نفس نموذج المحادثة"
 		},
 		"providers": {

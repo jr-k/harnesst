@@ -966,7 +966,7 @@
 			"defaultModelDescription": "新しいチャットと Slack の会話はこのモデルで開始されます。",
 			"automatic": "自動",
 			"quickModel": "クイックモデル",
-			"quickModelDescription": "ツールの選択など、短い中間ステップを実行します。",
+			"quickModelDescription": "ツールの選択や会話の命名など、短いステップを実行します。",
 			"sameAsConversation": "会話と同じ"
 		},
 		"providers": {

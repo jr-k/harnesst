@@ -966,7 +966,7 @@
 			"defaultModelDescription": "แชทใหม่และบทสนทนา Slack จะเริ่มด้วยโมเดลนี้",
 			"automatic": "อัตโนมัติ",
 			"quickModel": "โมเดลด่วน",
-			"quickModelDescription": "ใช้กับขั้นตอนกลางสั้นๆ เช่น การเลือกเครื่องมือ",
+			"quickModelDescription": "ใช้กับขั้นตอนสั้นๆ เช่น การเลือกเครื่องมือและการตั้งชื่อการสนทนา",
 			"sameAsConversation": "เหมือนกับบทสนทนา"
 		},
 		"providers": {

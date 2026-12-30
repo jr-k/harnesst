@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Novas conversas, inclusive no Slack, começam com ele.",
 			"automatic": "Automático",
 			"quickModel": "Modelo rápido",
-			"quickModelDescription": "Executa etapas intermediárias curtas, como escolher ferramentas.",
+			"quickModelDescription": "Executa etapas curtas, como escolher ferramentas e dar título às conversas.",
 			"sameAsConversation": "Igual ao da conversa"
 		},
 		"providers": {

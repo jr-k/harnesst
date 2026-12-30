@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Nowe czaty i rozmowy w Slacku zaczynają się od niego.",
 			"automatic": "Automatycznie",
 			"quickModel": "Szybki model",
-			"quickModelDescription": "Wykonuje krótkie kroki pośrednie, np. wybór narzędzi.",
+			"quickModelDescription": "Wykonuje krótkie kroki, np. wybór narzędzi i nazywanie rozmów.",
 			"sameAsConversation": "Taki sam jak w rozmowie"
 		},
 		"providers": {

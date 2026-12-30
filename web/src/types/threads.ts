@@ -91,6 +91,8 @@ export type ViewerRole = "admin" | "viewer";
 export interface ThreadRead {
 	thread: Thread;
 	viewerRole: ViewerRole | null;
+	/** The first message as it was sent; the thread's title may differ. */
+	initialPrompt?: string | null;
 }
 
 /** `POST /threads` payload. The id is client-generated so the composer can

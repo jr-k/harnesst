@@ -966,7 +966,7 @@
 			"defaultModelDescription": "Οι νέες συνομιλίες και οι συνομιλίες Slack ξεκινούν με αυτό.",
 			"automatic": "Αυτόματο",
 			"quickModel": "Γρήγορο μοντέλο",
-			"quickModelDescription": "Εκτελεί σύντομα ενδιάμεσα βήματα, όπως την επιλογή εργαλείων.",
+			"quickModelDescription": "Εκτελεί σύντομα βήματα, όπως την επιλογή εργαλείων και την ονομασία συνομιλιών.",
 			"sameAsConversation": "Ίδιο με τη συνομιλία"
 		},
 		"providers": {

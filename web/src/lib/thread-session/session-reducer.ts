@@ -16,6 +16,8 @@ export type SessionMeta = {
 	status: "loading" | "ready" | "error";
 	thread: Thread | null;
 	viewerRole: ViewerRole | null;
+	/** The first message as it was sent, whatever the title became. */
+	initialPrompt: string | null;
 	/** False once the thread's current model is no longer available. */
 	modelAvailable: boolean;
 	/** The backend's reason once a run 409'd because the agent's sandbox
@@ -56,6 +58,7 @@ export const initialSessionState: SessionState = {
 		status: "loading",
 		thread: null,
 		viewerRole: null,
+		initialPrompt: null,
 		modelAvailable: true,
 		sandboxUnavailable: null,
 		agentArchived: false,
@@ -78,7 +81,7 @@ export function sessionReducer(
 		case "opened":
 			return { ...initialSessionState, threadId: event.threadId };
 		case "thread-loaded": {
-			const { thread, viewerRole } = event.read;
+			const { thread, viewerRole, initialPrompt } = event.read;
 			return {
 				...state,
 				openError: null,
@@ -89,6 +92,9 @@ export function sessionReducer(
 						viewerRole === "admin" || viewerRole === "viewer"
 							? viewerRole
 							: null,
+					// Older conversations only have their title.
+					initialPrompt:
+						initialPrompt?.trim() || thread.firstMessageContent?.trim() || null,
 					modelAvailable: thread.modelAvailable !== false,
 					sandboxUnavailable: null,
 					agentArchived: thread.agentArchived,

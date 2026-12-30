@@ -60,6 +60,23 @@ describe("opened", () => {
 	});
 });
 
+describe("initialPrompt", () => {
+	const load = (over: Partial<ThreadRead>) =>
+		sessionReducer(opened, {
+			type: "thread-loaded",
+			threadId: "t1",
+			read: { ...read({ firstMessageContent: "A title" }), ...over },
+		}).meta.initialPrompt;
+
+	it("is the message as sent, not the title", () => {
+		expect(load({ initialPrompt: "the whole message" })).toBe("the whole message");
+	});
+
+	it("falls back to the title of older conversations", () => {
+		expect(load({ initialPrompt: null })).toBe("A title");
+	});
+});
+
 describe("open-failed", () => {
 	it("marks the session errored and keeps the cause; a later success clears it", () => {
 		const failed = sessionReducer(opened, { type: "open-failed", threadId: "t1", error: new Error("offline") });

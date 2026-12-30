@@ -966,7 +966,7 @@
 			"defaultModelDescription": "नई चैट और Slack बातचीत इसी से शुरू होती हैं।",
 			"automatic": "स्वचालित",
 			"quickModel": "क्विक मॉडल",
-			"quickModelDescription": "छोटे बीच के चरण चलाता है, जैसे टूल चुनना।",
+			"quickModelDescription": "छोटे चरण चलाता है, जैसे टूल चुनना और बातचीत को नाम देना।",
 			"sameAsConversation": "बातचीत वाला ही"
 		},
 		"providers": {

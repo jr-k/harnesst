@@ -34,6 +34,7 @@ from app.runtime.runs.service import RunService
 from app.threads.models import ThreadSource
 from app.threads.repository import ThreadRepository
 from app.threads.service import ThreadService
+from app.threads.titles import schedule_thread_title
 from app.users.repository import UserRepository
 from app.workspaces.repository import WorkspaceRepository
 
@@ -472,7 +473,8 @@ async def _handle_message(
     content: str | list[dict[str, Any]] = prompt
     if attachment_blocks:
         content = [{"type": "text", "text": prompt}, *attachment_blocks]
-    if thread.first_message_content is None:
+    needs_title = thread.first_message_content is None
+    if needs_title:
         thread.first_message_content = question
         db.add(thread)
     # The run opens its own session. Commit the thread/binding/context state
@@ -498,6 +500,8 @@ async def _handle_message(
             input={"messages": [{"type": "human", "content": content}]},
             delivery=delivery,
         )
+        if needs_title:
+            schedule_thread_title(thread.id, question)
     except BudgetExceededError as exc:
         await client.send_message(
             chat_id, localize(exc.detail, language), message_thread_id=topic
