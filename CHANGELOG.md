@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.89](https://github.com/jr-k/harnesst/compare/v2026.12.88...v2026.12.89) (2026-12-30)
+
+
+### Features
+
+* **chat:** show only the quota rings on a subscription ([#587](https://github.com/jr-k/harnesst/issues/587)) ([3eccccc](https://github.com/jr-k/harnesst/commit/3eccccc60ed292f39212a553f036248d77ba3945))
+
 ## [2026.12.88](https://github.com/jr-k/harnesst/compare/v2026.12.87...v2026.12.88) (2026-12-30)
 
 
