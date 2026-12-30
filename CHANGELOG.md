@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.87](https://github.com/jr-k/harnesst/compare/v2026.12.86...v2026.12.87) (2026-12-30)
+
+
+### Features
+
+* **chat:** group the conversation header actions in a menu ([#583](https://github.com/jr-k/harnesst/issues/583)) ([442ddf6](https://github.com/jr-k/harnesst/commit/442ddf6050add78473457f5f68ec1efe943b135f))
+
 ## [2026.12.86](https://github.com/jr-k/harnesst/compare/v2026.12.85...v2026.12.86) (2026-12-30)
 
 
