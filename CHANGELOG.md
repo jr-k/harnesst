@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.86](https://github.com/jr-k/harnesst/compare/v2026.12.85...v2026.12.86) (2026-12-30)
+
+
+### Features
+
+* **threads:** tag conversations with a color and label ([#580](https://github.com/jr-k/harnesst/issues/580)) ([483fdb9](https://github.com/jr-k/harnesst/commit/483fdb94515015f5a3101fb6a52b5bbd14e3b35d))
+
 ## [2026.12.85](https://github.com/jr-k/harnesst/compare/v2026.12.84...v2026.12.85) (2026-12-29)
 
 
