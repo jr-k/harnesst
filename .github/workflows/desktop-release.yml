@@ -62,7 +62,8 @@ jobs:
             runner: ubuntu-22.04
             arch: x64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    # Room for the notarization retries below.
+    timeout-minutes: 100
     defaults:
       run:
         shell: bash
@@ -140,7 +141,21 @@ jobs:
               ;;
           esac
           npm run build
-          npx electron-builder "${args[@]}"
+          # Waiting for Apple's notarization verdict sometimes dies on a network
+          # timeout, which would leave the release without its desktop app.
+          # Only that failure is retried: any other one is a real error.
+          for attempt in 1 2 3; do
+            if npx electron-builder "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/package.log"; then
+              exit 0
+            fi
+            if [ "$attempt" = 3 ] \
+              || ! grep -q "Failed to notarize" "$RUNNER_TEMP/package.log" \
+              || ! grep -q "NSURLErrorDomain" "$RUNNER_TEMP/package.log"; then
+              exit 1
+            fi
+            echo "::warning::Notarization hit a network error (attempt $attempt of 3), retrying"
+            sleep 30
+          done
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
