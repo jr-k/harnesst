@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.91](https://github.com/jr-k/harnesst/compare/v2026.12.90...v2026.12.91) (2026-12-30)
+
+
+### Bug Fixes
+
+* **computers:** stop local commands from hanging a conversation ([#591](https://github.com/jr-k/harnesst/issues/591)) ([618a19f](https://github.com/jr-k/harnesst/commit/618a19ff8c43707390c33fa681ebda5c176a0a84))
+
 ## [2026.12.90](https://github.com/jr-k/harnesst/compare/v2026.12.89...v2026.12.90) (2026-12-30)
 
 
