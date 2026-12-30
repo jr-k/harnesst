@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Di chuyển",
 			"moveToAnother": "Chuyển sang dự án khác",
-			"moveToProject": "Chuyển vào dự án",
-			"moveHintAnother": "Xếp cuộc trò chuyện này vào một dự án khác",
-			"moveHint": "Xếp cuộc trò chuyện này vào một dự án",
-			"renameHint": "Đặt tiêu đề mới cho cuộc trò chuyện này",
-			"renameAria": "Đổi tên cuộc trò chuyện",
-			"deleteHint": "Xóa cuộc trò chuyện này và lịch sử của nó"
+			"moveToProject": "Chuyển vào dự án"
 		},
 		"mobile": {
 			"title": "Tiêu đề",

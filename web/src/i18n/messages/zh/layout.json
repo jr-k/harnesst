@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "移动",
 			"moveToAnother": "移动到其他项目",
-			"moveToProject": "移动到项目",
-			"moveHintAnother": "将此对话归入其他项目",
-			"moveHint": "将此对话归入某个项目",
-			"renameHint": "为此对话设置新标题",
-			"renameAria": "重命名对话",
-			"deleteHint": "删除此对话及其历史记录"
+			"moveToProject": "移动到项目"
 		},
 		"mobile": {
 			"title": "标题",

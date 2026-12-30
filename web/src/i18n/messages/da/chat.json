@@ -322,23 +322,12 @@
 			"ownerOnly": "Kun samtalens ejer kan ændre fuldførelsesstatus",
 			"waitForPrompts": "Vent, til aktive prompter og prompter i kø er færdige",
 			"reopenConversation": "Genåbn samtale",
-			"completeConversation": "Fuldfør samtale",
-			"markCompleted": "Markér samtale som fuldført",
-			"reopen": "Genåbn",
-			"complete": "Fuldfør"
+			"completeConversation": "Fuldfør samtale"
 		},
 		"delete": {
 			"title": "Vil du slette denne samtale?",
 			"description": "Beskeder og kørselshistorik fjernes permanent. Det kan ikke fortrydes.",
 			"confirm": "Slet samtale"
-		},
-		"read": {
-			"markRead": "Markér som læst",
-			"markUnread": "Markér som ulæst",
-			"markConversationRead": "Markér samtale som læst",
-			"markConversationUnread": "Markér samtale som ulæst",
-			"markAsRead": "Markér som læst",
-			"markAsUnread": "Markér som ulæst"
 		},
 		"mobile": {
 			"state": "Samtalens status",

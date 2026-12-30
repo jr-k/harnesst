@@ -328,23 +328,12 @@
 			"ownerOnly": "Only the conversation owner can change completion",
 			"waitForPrompts": "Wait for active and queued prompts to finish",
 			"reopenConversation": "Reopen conversation",
-			"completeConversation": "Complete conversation",
-			"markCompleted": "Mark conversation as completed",
-			"reopen": "Reopen",
-			"complete": "Complete"
+			"completeConversation": "Complete conversation"
 		},
 		"delete": {
 			"title": "Delete this conversation?",
 			"description": "Messages and run history will be removed permanently. This cannot be undone.",
 			"confirm": "Delete conversation"
-		},
-		"read": {
-			"markRead": "Mark read",
-			"markUnread": "Mark unread",
-			"markConversationRead": "Mark conversation as read",
-			"markConversationUnread": "Mark conversation as unread",
-			"markAsRead": "Mark as read",
-			"markAsUnread": "Mark as unread"
 		},
 		"mobile": {
 			"state": "Conversation state",

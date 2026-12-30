@@ -31,6 +31,9 @@ export type DropdownItem =
 			description?: string;
 			icon?: React.ReactNode;
 			destructive?: boolean;
+			disabled?: boolean;
+			/** Native tooltip, e.g. why the item is disabled. */
+			title?: string;
 			separator?: false;
 			onClick?: () => void;
 			/** Renders the item as a link, so it can be opened in a new tab. */
@@ -177,7 +180,7 @@ function MenuItems({
 		}
 
 		const itemClass = cn(
-			"my-px flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] whitespace-nowrap outline-none transition-colors",
+			"my-px flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] whitespace-nowrap outline-none transition-colors data-[disabled]:cursor-not-allowed data-[disabled]:opacity-45",
 			item.destructive
 				? "text-[#B04A3A] focus:bg-[#FBEFED] dark:focus:bg-[#B04A3A]/10"
 				: "text-ink focus:bg-hover dark:text-panel-button dark:focus:bg-white/5",
@@ -232,6 +235,8 @@ function MenuItems({
 		return (
 			<DropdownMenuPrimitive.Item
 				key={i}
+				disabled={item.disabled}
+				title={item.title}
 				onSelect={item.onClick}
 				className={itemClass}
 				{...menuShortcutProps(shortcuts[i])}

@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Flytta",
 			"moveToAnother": "Flytta till ett annat projekt",
-			"moveToProject": "Flytta till projekt",
-			"moveHintAnother": "Placera den här konversationen i ett annat projekt",
-			"moveHint": "Placera den här konversationen i ett projekt",
-			"renameHint": "Ge den här konversationen en ny titel",
-			"renameAria": "Byt namn på konversation",
-			"deleteHint": "Ta bort den här konversationen och dess historik"
+			"moveToProject": "Flytta till projekt"
 		},
 		"mobile": {
 			"title": "Titel",

@@ -57,6 +57,7 @@ import { useProjectsStore } from "@/stores/projects-store";
 import { useCodebasesStore } from "@/stores/codebases-store";
 import { useWorkspaceEventsStore } from "@/stores/workspace-events-store";
 import {
+  ChatActionsMenu,
   ChatHeaderActions,
   ChatHeaderLeadingActions,
   ChatMemoryToggle,
@@ -64,15 +65,9 @@ import {
   ChatMobileNotificationsRow,
   ChatMobileProjectRow,
   ChatMobileTitleRow,
-  ChatMoveToProjectButton,
   ChatNotificationsToggle,
-  ChatArchiveButton,
-  ChatDeleteButton,
   ChatMobileTagRow,
-  ChatRenameButton,
   ChatTagButton,
-  HeaderTip,
-  headerIconButtonClass,
   useChatHeaderCodebase,
   useChatHeaderProject,
 } from "@/components/layout/chat-header";
@@ -800,14 +795,12 @@ const ChatPage = () => {
     run.status !== "idle" ||
     promptQueue.runStarting ||
     promptQueue.items.length > 0;
-  const completionTooltip =
+  const completionDisabledReason =
     meta.viewerRole !== null
       ? t("completion.ownerOnly")
       : completionActionDisabled
         ? t("completion.waitForPrompts")
-        : completed
-          ? t("completion.reopenConversation")
-          : t("completion.markCompleted");
+        : undefined;
 
   // The owner, or a workspace admin reading someone else's conversation.
   const canArchive = meta.viewerRole !== "viewer";
@@ -908,75 +901,7 @@ const ChatPage = () => {
     >
       {meta.status === "ready" && thread && (
         <ChatHeaderLeadingActions>
-          <HeaderTip
-            label={completed ? t("completion.reopen") : t("completion.complete")}
-            hint={completionTooltip}
-          >
-            <span className="inline-flex">
-              <button
-                type="button"
-                aria-label={
-                  completed
-                    ? t("completion.reopenConversation")
-                    : t("completion.completeConversation")
-                }
-                aria-pressed={completed}
-                disabled={completionActionDisabled || completionSaving}
-                onClick={() => {
-                  void updateCompletion(!completed);
-                }}
-                className={headerIconButtonClass(completed)}
-              >
-                {completionSaving ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
-                ) : completed ? (
-                  <Undo2 className="size-3.5" />
-                ) : (
-                  <CircleCheck className="size-3.5" />
-                )}
-              </button>
-            </span>
-          </HeaderTip>
-          {!completed && (
-            <HeaderTip
-              label={isUnread ? t("read.markRead") : t("read.markUnread")}
-              hint={
-                isUnread
-                  ? t("read.markConversationRead")
-                  : t("read.markConversationUnread")
-              }
-            >
-              <button
-                type="button"
-                aria-label={isUnread ? t("read.markAsRead") : t("read.markAsUnread")}
-                aria-pressed={isUnread}
-                disabled={readSaving}
-                onClick={() => {
-                  void updateReadState(!isUnread);
-                }}
-                className={`${headerIconButtonClass(isUnread)} disabled:cursor-wait`}
-              >
-                {readSaving ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
-                ) : isUnread ? (
-                  <MailOpen className="size-3.5" />
-                ) : (
-                  <Mail className="size-3.5" />
-                )}
-              </button>
-            </HeaderTip>
-          )}
           {meta.viewerRole === null && (
-            <ChatMoveToProjectButton onMove={openMoveDialog} />
-          )}
-          {meta.viewerRole === null && (
-            <ChatRenameButton
-              onRename={() => {
-                setRenameOpen(true);
-              }}
-            />
-          )}
-          {meta.viewerRole === null && thread && (
             <ChatTagButton
               thread={thread}
               onTagged={() => {
@@ -984,23 +909,51 @@ const ChatPage = () => {
               }}
             />
           )}
-          {canArchive && (
-            <ChatArchiveButton
-              archived={archived}
-              saving={archiveSaving}
-              onToggle={() => {
-                void updateArchive(!archived);
-              }}
-            />
-          )}
-          {canDelete && (
-            <ChatDeleteButton
-              deleting={deleting}
-              onDelete={() => {
-                void deleteConversation();
-              }}
-            />
-          )}
+          <ChatActionsMenu
+            completion={{
+              completed,
+              disabledReason: completionDisabledReason,
+              onToggle: () => {
+                void updateCompletion(!completed);
+              },
+            }}
+            read={
+              completed
+                ? undefined
+                : {
+                    unread: isUnread,
+                    onToggle: () => {
+                      void updateReadState(!isUnread);
+                    },
+                  }
+            }
+            onMove={meta.viewerRole === null ? openMoveDialog : undefined}
+            onRename={
+              meta.viewerRole === null
+                ? () => {
+                    setRenameOpen(true);
+                  }
+                : undefined
+            }
+            archive={
+              canArchive
+                ? {
+                    archived,
+                    onToggle: () => {
+                      void updateArchive(!archived);
+                    },
+                  }
+                : undefined
+            }
+            onDelete={
+              canDelete
+                ? () => {
+                    void deleteConversation();
+                  }
+                : undefined
+            }
+            busy={completionSaving || readSaving || archiveSaving || deleting}
+          />
         </ChatHeaderLeadingActions>
       )}
       {meta.status === "ready" && (

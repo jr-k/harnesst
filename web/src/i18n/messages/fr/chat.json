@@ -328,23 +328,12 @@
 			"ownerOnly": "Seul le propriétaire de la conversation peut modifier son état",
 			"waitForPrompts": "Attendez la fin des prompts en cours et en file d’attente",
 			"reopenConversation": "Rouvrir la conversation",
-			"completeConversation": "Terminer la conversation",
-			"markCompleted": "Marquer la conversation comme terminée",
-			"reopen": "Rouvrir",
-			"complete": "Terminer"
+			"completeConversation": "Terminer la conversation"
 		},
 		"delete": {
 			"title": "Supprimer cette conversation ?",
 			"description": "Les messages et l’historique des exécutions seront supprimés définitivement. Cette action est irréversible.",
 			"confirm": "Supprimer la conversation"
-		},
-		"read": {
-			"markRead": "Marquer comme lue",
-			"markUnread": "Marquer comme non lue",
-			"markConversationRead": "Marquer la conversation comme lue",
-			"markConversationUnread": "Marquer la conversation comme non lue",
-			"markAsRead": "Marquer comme lue",
-			"markAsUnread": "Marquer comme non lue"
 		},
 		"mobile": {
 			"state": "État de la conversation",

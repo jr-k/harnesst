@@ -322,23 +322,12 @@
 			"ownerOnly": "يمكن لمالك المحادثة فقط تغيير حالة الإكمال",
 			"waitForPrompts": "انتظر حتى تنتهي الطلبات النشطة والمنتظرة",
 			"reopenConversation": "إعادة فتح المحادثة",
-			"completeConversation": "إكمال المحادثة",
-			"markCompleted": "وضع علامة مكتملة على المحادثة",
-			"reopen": "إعادة الفتح",
-			"complete": "إكمال"
+			"completeConversation": "إكمال المحادثة"
 		},
 		"delete": {
 			"title": "حذف هذه المحادثة؟",
 			"description": "ستُحذف الرسائل وسجل التشغيل نهائيًا. لا يمكن التراجع عن ذلك.",
 			"confirm": "حذف المحادثة"
-		},
-		"read": {
-			"markRead": "تعليم كمقروءة",
-			"markUnread": "تعليم كغير مقروءة",
-			"markConversationRead": "تعليم المحادثة كمقروءة",
-			"markConversationUnread": "تعليم المحادثة كغير مقروءة",
-			"markAsRead": "تعليم كمقروءة",
-			"markAsUnread": "تعليم كغير مقروءة"
 		},
 		"mobile": {
 			"state": "حالة المحادثة",

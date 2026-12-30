@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Siirrä",
 			"moveToAnother": "Siirrä toiseen projektiin",
-			"moveToProject": "Siirrä projektiin",
-			"moveHintAnother": "Arkistoi tämä keskustelu toiseen projektiin",
-			"moveHint": "Arkistoi tämä keskustelu projektiin",
-			"renameHint": "Anna tälle keskustelulle uusi otsikko",
-			"renameAria": "Nimeä keskustelu uudelleen",
-			"deleteHint": "Poista tämä keskustelu ja sen historia"
+			"moveToProject": "Siirrä projektiin"
 		},
 		"mobile": {
 			"title": "Otsikko",

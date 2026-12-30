@@ -139,12 +139,7 @@
 		"actions": {
 			"move": "Przenieś",
 			"moveToAnother": "Przenieś do innego projektu",
-			"moveToProject": "Przenieś do projektu",
-			"moveHintAnother": "Umieść tę rozmowę w innym projekcie",
-			"moveHint": "Umieść tę rozmowę w projekcie",
-			"renameHint": "Nadaj tej rozmowie nowy tytuł",
-			"renameAria": "Zmień nazwę rozmowy",
-			"deleteHint": "Usuń tę rozmowę i jej historię"
+			"moveToProject": "Przenieś do projektu"
 		},
 		"mobile": {
 			"title": "Tytuł",

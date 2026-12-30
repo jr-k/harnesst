@@ -322,23 +322,12 @@
 			"ownerOnly": "只有对话所有者可以更改完成状态",
 			"waitForPrompts": "请等待进行中和排队中的提示词完成",
 			"reopenConversation": "重新打开对话",
-			"completeConversation": "完成对话",
-			"markCompleted": "将对话标记为已完成",
-			"reopen": "重新打开",
-			"complete": "完成"
+			"completeConversation": "完成对话"
 		},
 		"delete": {
 			"title": "删除此对话？",
 			"description": "消息和运行历史将被永久删除。此操作无法撤销。",
 			"confirm": "删除对话"
-		},
-		"read": {
-			"markRead": "标为已读",
-			"markUnread": "标为未读",
-			"markConversationRead": "将对话标为已读",
-			"markConversationUnread": "将对话标为未读",
-			"markAsRead": "标为已读",
-			"markAsUnread": "标为未读"
 		},
 		"mobile": {
 			"state": "对话状态",

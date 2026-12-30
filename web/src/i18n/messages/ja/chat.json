@@ -322,23 +322,12 @@
 			"ownerOnly": "完了状態を変更できるのは会話のオーナーだけです",
 			"waitForPrompts": "実行中および待機中のプロンプトが終わるまでお待ちください",
 			"reopenConversation": "会話を再開",
-			"completeConversation": "会話を完了",
-			"markCompleted": "会話を完了にする",
-			"reopen": "再開",
-			"complete": "完了"
+			"completeConversation": "会話を完了"
 		},
 		"delete": {
 			"title": "この会話を削除しますか？",
 			"description": "メッセージと実行履歴は完全に削除されます。この操作は元に戻せません。",
 			"confirm": "会話を削除"
-		},
-		"read": {
-			"markRead": "既読にする",
-			"markUnread": "未読にする",
-			"markConversationRead": "会話を既読にする",
-			"markConversationUnread": "会話を未読にする",
-			"markAsRead": "既読にする",
-			"markAsUnread": "未読にする"
 		},
 		"mobile": {
 			"state": "会話の状態",
