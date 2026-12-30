@@ -616,7 +616,10 @@ function ModelCostPill() {
 
 	const showCost = cost !== null;
 	const rings = quota?.rings ?? [];
-	const showDetails = showCost || rings.length > 0;
+	// On a subscription the rings say enough; percentages and cost are in the
+	// hover card.
+	const showPillCost = showCost && !quota;
+	const showDetails = showPillCost || rings.length > 0;
 	const name = model?.name ?? modelId;
 	const ariaParts = [
 		t("modelAria", { name }),
@@ -633,7 +636,11 @@ function ModelCostPill() {
 			tabIndex={0}
 			aria-label={ariaParts.join(", ")}
 			className={`hidden h-[30px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border bg-white text-[13px] font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40 md:flex dark:bg-white/5 ${
-				showDetails ? "pl-2 pr-3" : "w-[30px] justify-center"
+				showDetails
+					? showPillCost
+						? "pl-2 pr-3"
+						: "px-2"
+					: "w-[30px] justify-center"
 			}`}
 		>
 			{model?.chefSlug ? (
@@ -643,10 +650,10 @@ function ModelCostPill() {
 			)}
 			{rings.length > 0 && (
 				<span className="flex-none border-l border-border pl-2 text-subtle">
-					<QuotaGauge windows={rings} />
+					<QuotaRings windows={rings} />
 				</span>
 			)}
-			{showCost && (
+			{showPillCost && (
 				<span className="flex-none border-l border-border pl-2 text-right tabular-nums text-subtle">
 					{costLabel}
 				</span>
