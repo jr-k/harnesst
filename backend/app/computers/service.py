@@ -128,6 +128,7 @@ async def stream_computer(computer_id: UUID, user_id: UUID) -> AsyncGenerator[st
     cid = str(computer_id)
     pubsub = redis.pubsub()
     await pubsub.subscribe(relay.down_channel(cid))
+    stream_id = await relay.claim_stream(redis, cid)
     await relay.mark_online(redis, cid)
     await relay.connect_user_computer(redis, str(user_id), cid)
     await _touch(computer_id)
@@ -152,8 +153,11 @@ async def stream_computer(computer_id: UUID, user_id: UUID) -> AsyncGenerator[st
     finally:
         await pubsub.unsubscribe()
         await pubsub.aclose()
-        await relay.mark_offline(redis, cid)
-        await relay.disconnect_user_computer(redis, str(user_id), cid)
+        # A computer that reconnected already has a newer stream: this one
+        # ending late must not report it offline.
+        if await relay.release_stream(redis, cid, stream_id):
+            await relay.mark_offline(redis, cid)
+            await relay.disconnect_user_computer(redis, str(user_id), cid)
         await _touch(computer_id)
 
 

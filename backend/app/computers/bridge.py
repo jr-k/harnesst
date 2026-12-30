@@ -30,6 +30,7 @@ import contextlib
 import hashlib
 import json
 import logging
+import math
 import os
 import platform
 import sys
@@ -64,7 +65,10 @@ logger = logging.getLogger("harnesst.computer")
 EXIT_UNKNOWN_COMPUTER = 3
 MAX_BACKOFF_SECONDS = 30
 POST_BATCH = 100
-POST_ATTEMPTS = 3
+# Tries for a post the server keeps failing on; while it cannot be reached at
+# all, posts wait for as long as it takes.
+POST_ATTEMPTS = 5
+RETRIED_STATUSES = frozenset({408, 425, 429, 500, 502, 503, 504})
 
 
 class UnknownComputerError(Exception):
@@ -152,9 +156,11 @@ class Bridge:
         self.user_id = user_id
         self.store = store
         self.sessions: dict[str, _Session] = {}
+        # Unbounded, as each session's inbox: a dropped message is a run left
+        # waiting for it.
         self.outbox_send, self.outbox = anyio.create_memory_object_stream[
             dict[str, Any]
-        ](max_buffer_size=1000)
+        ](max_buffer_size=math.inf)
 
     async def run(self) -> None:
         async with (
@@ -203,7 +209,7 @@ class Bridge:
                 self._post({"type": "closed", "session": session_id})
                 return
             inbox_send, inbox = anyio.create_memory_object_stream[SessionMessage](
-                max_buffer_size=100
+                max_buffer_size=math.inf
             )
             claims = event.get("claims")
             self.sessions[session_id] = _Session(
@@ -212,7 +218,10 @@ class Bridge:
                 user=self._user(claims if isinstance(claims, dict) else {}),
             )
             self.tg.start_soon(self._serve_session, session_id, inbox)
-        elif kind == "message" and session_id in self.sessions:
+        elif kind == "message" and session_id and session_id not in self.sessions:
+            # Opened before this app restarted or reconnected.
+            self._post({"type": "closed", "session": session_id})
+        elif kind == "message" and session_id:
             try:
                 message = SessionMessage(
                     mcp_types.jsonrpc_message_adapter.validate_python(
@@ -357,18 +366,72 @@ class Bridge:
                     batch.append(self.outbox.receive_nowait())
                 except anyio.WouldBlock:
                     break
-            for attempt in range(POST_ATTEMPTS):
-                try:
-                    response = await self.http.post(
-                        "/computers/connect/events", json={"events": batch}
-                    )
-                    if response.status_code == 401:
-                        raise UnknownComputerError
-                    response.raise_for_status()
-                    break
-                except httpx.HTTPError as exc:
-                    logger.warning("Could not post to the server: %s", exc)
-                    await anyio.sleep(attempt + 1)
+            if await self._deliver(batch):
+                continue
+            # Refused as a whole: find the event at fault, keep the others.
+            for event in batch:
+                if len(batch) > 1 and await self._deliver([event]):
+                    continue
+                if not await self._deliver([_undeliverable(event)]):
+                    logger.error("The server refused an event; closing its session")
+                    session = self.sessions.get(str(event.get("session")))
+                    if session is not None:
+                        session.scope.cancel()
+
+    async def _deliver(self, events: list[dict[str, Any]]) -> bool:
+        """Post ``events``; False when the server refuses them."""
+        failures = 0
+        backoff = 1.0
+        while True:
+            try:
+                response = await self.http.post(
+                    "/computers/connect/events", json={"events": events}
+                )
+            except httpx.TransportError as exc:
+                logger.warning("Could not reach the server: %s", exc)
+            else:
+                status = response.status_code
+                if status == 401:
+                    raise UnknownComputerError
+                if response.is_success:
+                    return True
+                logger.warning("The server answered a post with %s", status)
+                failures += 1
+                if status not in RETRIED_STATUSES or failures >= POST_ATTEMPTS:
+                    return False
+            await anyio.sleep(backoff)
+            backoff = min(backoff * 2, MAX_BACKOFF_SECONDS)
+
+
+def _undeliverable(event: dict[str, Any]) -> dict[str, Any]:
+    """What to post instead of an event the server refuses: an error answering
+    the same request, so the run waiting for it goes on."""
+    if event.get("type") == "control_result":
+        return {
+            "type": "control_result",
+            "id": event.get("id"),
+            "error": "The server refused this computer's answer.",
+        }
+    message = event.get("message") or {}
+    if "method" in message or "id" not in message:
+        return {"type": "closed", "session": event.get("session")}
+    size = len(json.dumps(message)) // 1000
+    return {
+        "type": "message",
+        "session": event.get("session"),
+        "message": {
+            "jsonrpc": "2.0",
+            "id": message["id"],
+            "error": {
+                "code": mcp_types.INTERNAL_ERROR,
+                "message": (
+                    f"The server refused this computer's answer ({size} kB), most "
+                    "likely because it is too large. The command or change did "
+                    "run; ask for a smaller part of its output."
+                ),
+            },
+        },
+    }
 
 
 async def _sse_events(lines: AsyncIterator[str]) -> AsyncIterator[dict[str, Any]]:

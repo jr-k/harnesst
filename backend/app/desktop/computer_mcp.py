@@ -2,8 +2,9 @@
 
 Built into every desktop agent (see `app/desktop/builtin_mcp.py`) and reached
 in memory only: it is never mounted on an HTTP route, so nothing but this
-process's own runtime can call it. Commands and file operations run with the
-desktop user's own permissions, as deepagents' `LocalShellBackend`.
+process's own runtime can call it. Commands (`app.desktop.shell`) and file
+operations (deepagents' `FilesystemBackend`) run with the desktop user's own
+permissions.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import platform
 from pathlib import Path
 from typing import Annotated
 
-from deepagents.backends import LocalShellBackend
+from deepagents.backends import FilesystemBackend
 from deepagents.backends.utils import format_content_with_line_numbers
 from mcp.server.mcpserver import (
     AcceptedElicitation,
@@ -33,6 +34,7 @@ from app.desktop.elevation import (
     saved_password,
     sudo_environment,
 )
+from app.desktop.shell import ShellResult, run_shell
 
 
 COMMAND_TIMEOUT_SECONDS = 120
@@ -97,20 +99,34 @@ def _path(value: str) -> str:
     return str(path)
 
 
-def _backend(
-    working_directory: str | None = None, env: dict[str, str] | None = None
-) -> LocalShellBackend:
-    root = _path(working_directory) if working_directory else str(_home())
+def _backend() -> FilesystemBackend:
+    return FilesystemBackend(root_dir=str(_home()), virtual_mode=False)
+
+
+def _working_directory(value: str | None) -> str:
+    root = _path(value) if value else str(_home())
     if not Path(root).is_dir():
         raise ToolError(f"Not a directory: {root}")
-    return LocalShellBackend(
-        root_dir=root,
-        virtual_mode=False,
-        env=env,
-        inherit_env=True,
-        timeout=COMMAND_TIMEOUT_SECONDS,
-        max_output_bytes=MAX_OUTPUT_BYTES,
-    )
+    return root
+
+
+async def _run(
+    command: str,
+    working_directory: str | None,
+    timeout_seconds: int,
+    env: dict[str, str] | None = None,
+) -> ShellResult:
+    root = _working_directory(working_directory)
+    try:
+        return await run_shell(
+            command,
+            cwd=root,
+            timeout_seconds=timeout_seconds,
+            max_output_bytes=MAX_OUTPUT_BYTES,
+            env=env,
+        )
+    except (OSError, ValueError) as exc:
+        raise ToolError(f"The command could not start: {exc}") from exc
 
 
 @computer_mcp.tool(annotations=WRITES)
@@ -123,9 +139,10 @@ async def run_command(
     """Run a shell command on the user's computer and return its combined
     stdout and stderr with the exit code.
 
-    `working_directory` defaults to the home directory. Long-running servers
-    or interactive programs never return: run them in the background or
-    avoid them. Write `sudo` in the command itself when it needs
+    `working_directory` defaults to the home directory. Interactive programs
+    never return: avoid them. Start a long-running server in the background
+    with `&`, its output sent to a log file: the call returns at once and the
+    server keeps running. Write `sudo` in the command itself when it needs
     administrator rights: the user is asked to approve it.
     """
     if not command.strip():
@@ -142,23 +159,18 @@ async def run_command(
     else:
         password = None
     if password is None:
-        result = await _backend(working_directory).aexecute(command, timeout=timeout)
+        result = await _run(command, working_directory, timeout)
         output = result.output.rstrip() or "(no output)"
         if SUDO_NEEDS_PASSWORD in output:
             output += f"\n\n{SUDO_NOT_APPROVED}"
     else:
         with sudo_environment(password) as env:
-            result = await _backend(working_directory, env).aexecute(
-                command, timeout=timeout
-            )
+            result = await _run(command, working_directory, timeout, env)
         output = result.output.rstrip().replace(password, REDACTED) or "(no output)"
-    status = (
-        f"exit code {result.exit_code}"
-        if result.exit_code is not None
-        else "exit code unknown"
-    )
     suffix = " (output truncated)" if result.truncated else ""
-    return f"{output}\n\n[{status}{suffix}]"
+    if result.background:
+        suffix += "; still running in the background"
+    return f"{output}\n\n[exit code {result.exit_code}{suffix}]"
 
 
 @computer_mcp.tool(annotations=READ_ONLY)
