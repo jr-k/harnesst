@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026.12.88](https://github.com/jr-k/harnesst/compare/v2026.12.87...v2026.12.88) (2026-12-30)
+
+
+### Features
+
+* **threads:** name new conversations with AI ([#585](https://github.com/jr-k/harnesst/issues/585)) ([b8568e7](https://github.com/jr-k/harnesst/commit/b8568e7dd672808e241261e36316cccd8106680f))
+
 ## [2026.12.87](https://github.com/jr-k/harnesst/compare/v2026.12.86...v2026.12.87) (2026-12-30)
 
 
