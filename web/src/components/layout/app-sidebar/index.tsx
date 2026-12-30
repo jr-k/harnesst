@@ -1357,6 +1357,16 @@ export function AppSidebar() {
 		const project = thread.projectId
 			? projectsById.get(thread.projectId)
 			: undefined;
+		// Where the conversation came from, always badged on the avatar; none
+		// for the ones started here.
+		const sourceLabel = {
+			web: null,
+			trigger: t("startedByTrigger"),
+			slack: t("slackThread"),
+			telegram: "Telegram",
+			whatsapp: "WhatsApp",
+			api: tSource("api"),
+		}[thread.source];
 		const isMenuOpen = openThreadMenuId === thread.id;
 		const awaiting = isAwaitingUser(thread);
 		const trailingMetadataClass = !selection.selectionMode
@@ -1460,30 +1470,6 @@ export function AppSidebar() {
 										<title>{tThread("archived")}</title>
 									</Archive>
 								)}
-								{thread.source === "slack" && (
-									<Image
-										src="https://cdn.harnesst.run/assets/icons/slack.png"
-										alt="Slack"
-										height={12}
-										width={12}
-										className="size-3 shrink-0"
-										title={t("slackThread")}
-									/>
-								)}
-								{thread.source === "telegram" && (
-									<TelegramLogo className="size-3 shrink-0" />
-								)}
-								{thread.source === "whatsapp" && (
-									<WhatsAppLogo className="size-3 shrink-0" />
-								)}
-								{thread.source === "api" && (
-									<Plug
-										aria-label={tSource("api")}
-										className="size-3 shrink-0 text-sidebar-muted"
-									>
-										<title>{tSource("api")}</title>
-									</Plug>
-								)}
 								{activeRunThreadIds.has(thread.id) ? (
 									<Loader2
 										aria-label={tThread("running")}
@@ -1535,8 +1521,8 @@ export function AppSidebar() {
 				>
 					<span
 						title={
-							isTriggerThread
-								? t("startedByTrigger")
+							sourceLabel
+								? sourceLabel
 								: thread.codebaseId
 									? t("onCodebase", {
 											name:
@@ -1558,13 +1544,31 @@ export function AppSidebar() {
 						/>
 						{awaiting ? (
 							<AwaitingAvatarBadge label={tAwaiting("awaitingApproval")} />
-						) : (isTriggerThread || thread.codebaseId) && (
-							<span className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar">
+						) : (sourceLabel || thread.codebaseId) && (
+							<span
+								role="img"
+								aria-label={sourceLabel ?? t("codebaseFallback")}
+								className="absolute -right-1 -bottom-1 flex size-[15px] items-center justify-center rounded-full bg-sidebar-accent text-sidebar-foreground ring-2 ring-sidebar"
+							>
 								{isTriggerThread ? (
 									<AlarmClock
 										className="size-[9px]"
 										strokeWidth={2.75}
 									/>
+								) : thread.source === "slack" ? (
+									<Image
+										src="https://cdn.harnesst.run/assets/icons/slack.png"
+										alt=""
+										height={9}
+										width={9}
+										className="size-[9px]"
+									/>
+								) : thread.source === "telegram" ? (
+									<TelegramLogo className="size-[9px]" />
+								) : thread.source === "whatsapp" ? (
+									<WhatsAppLogo className="size-[9px]" />
+								) : thread.source === "api" ? (
+									<Plug className="size-[9px]" strokeWidth={2.75} />
 								) : (
 									<GitBranch
 										className="size-[9px]"
