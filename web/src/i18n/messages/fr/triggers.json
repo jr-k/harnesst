@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Actif",
-		"paused": "En pause"
+		"paused": "En pause",
+		"archived": "Archivé"
 	},
 	"actions": {
 		"new": "Nouveau déclencheur",
 		"runNow": "Exécuter maintenant",
 		"pause": "Mettre en pause",
 		"resume": "Reprendre",
-		"duplicate": "Dupliquer"
+		"duplicate": "Dupliquer",
+		"archive": "Archiver",
+		"unarchive": "Désarchiver",
+		"archiveTrigger": "Archiver le déclencheur",
+		"unarchiveTrigger": "Désarchiver le déclencheur"
 	},
 	"tabs": {
 		"frequency": "Fréquence",
@@ -169,7 +174,8 @@
 		"clearSearch": "Effacer la recherche",
 		"noScopeMatch": "Aucun déclencheur ne correspond à ce filtre de visibilité.",
 		"noActive": "Aucun déclencheur actif.",
-		"noPaused": "Aucun déclencheur en pause."
+		"noPaused": "Aucun déclencheur en pause.",
+		"noArchived": "Aucun déclencheur archivé."
 	},
 	"card": {
 		"options": "Options du déclencheur",
@@ -256,5 +262,7 @@
 		"today": "Aujourd’hui, {time}",
 		"tomorrow": "Demain, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Déclencheur archivé} other {# déclencheurs archivés}}",
+	"unarchivedToast": "{count, plural, one {Déclencheur désarchivé, toujours en pause} other {# déclencheurs désarchivés, toujours en pause}}"
 }

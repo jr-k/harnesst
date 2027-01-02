@@ -24,7 +24,7 @@ export default function AgentTriggersUsedBy({ agentId }: { agentId: string }) {
 	const items = useMemo(
 		() =>
 			triggers
-				.filter((trigger) => trigger.agentId === agentId)
+				.filter((trigger) => trigger.agentId === agentId && !trigger.archivedAt)
 				.sort((a, b) => a.name.localeCompare(b.name))
 				.map((trigger) => {
 					const kind =

@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
+	Archive,
+	ArchiveRestore,
 	CircleCheck,
 	Clock,
 	Copy,
@@ -22,6 +24,7 @@ import { describeSchedule, parseCronExpression } from "@/lib/triggers/schedule";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useTriggersStore } from "@/stores/triggers-store";
+import { useArchiveTriggers } from "@/hooks/use-archive-triggers";
 import { useRunTrigger } from "@/hooks/use-run-trigger";
 import { LONG_PRESS_TARGET_CLASS, useLongPress } from "@/hooks/use-long-press";
 import { AgentAvatar } from "@/components/ui/agent-avatar";
@@ -81,6 +84,7 @@ export default function TriggerCard({
 	const router = useRouter();
 	const updateTrigger = useTriggersStore((state) => state.updateTrigger);
 	const runTrigger = useRunTrigger();
+	const archiveTriggers = useArchiveTriggers();
 	const agent = useAgentsStore((state) =>
 		state.agents.find((a) => a.id === trigger.agentId),
 	);
@@ -173,18 +177,22 @@ export default function TriggerCard({
 									</button>
 								}
 								items={[
-							{
-								label: tt("actions.runNow"),
-								icon: <Play />,
-								onClick: handleRunNow,
-							},
-							{
-								label: trigger.isActive
-									? tt("actions.pause")
-									: tt("actions.resume"),
-								icon: trigger.isActive ? <Pause /> : <Play />,
-								onClick: handleToggleActive,
-							},
+							...(trigger.archivedAt
+								? []
+								: [
+										{
+											label: tt("actions.runNow"),
+											icon: <Play />,
+											onClick: handleRunNow,
+										},
+										{
+											label: trigger.isActive
+												? tt("actions.pause")
+												: tt("actions.resume"),
+											icon: trigger.isActive ? <Pause /> : <Play />,
+											onClick: handleToggleActive,
+										},
+									]),
 							{
 								label: tc("edit"),
 								icon: <Pencil />,
@@ -201,6 +209,15 @@ export default function TriggerCard({
 										},
 									]
 								: []),
+							{
+								label: trigger.archivedAt
+									? tt("actions.unarchive")
+									: tt("actions.archive"),
+								icon: trigger.archivedAt ? <ArchiveRestore /> : <Archive />,
+								onClick: () => {
+									void archiveTriggers([trigger.id], !trigger.archivedAt);
+								},
+							},
 							{ separator: true as const },
 							{
 								label: tc("delete"),

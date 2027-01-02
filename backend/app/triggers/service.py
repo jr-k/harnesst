@@ -545,6 +545,10 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         if trigger is None:
             raise NotFoundError("Trigger not found")
         self._ensure_can_manage(trigger, user)
+        if data.archived:
+            if data.is_active:
+                raise DomainValidationError("An archived trigger cannot be active")
+            data = data.model_copy(update={"is_active": False})
         previous_project_id = trigger.project_id
         if trigger.project_id is not None and (
             "visibility" in data.model_fields_set or "team_ids" in data.model_fields_set
@@ -700,6 +704,11 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         if clear_stale_effort:
             data = data.model_copy(update={"reasoning_effort": None})
             data.model_fields_set.add("reasoning_effort")
+        # Flushed with the patch below, in one statement.
+        if data.archived:
+            trigger.archived_at = trigger.archived_at or datetime.now(UTC)
+        elif data.archived is False or data.is_active:
+            trigger.archived_at = None
         trigger = await self.repository.update(trigger, data)
         if data.team_ids is not None:
             await self.repository.set_team_ids(trigger.id, data.team_ids)
@@ -810,6 +819,8 @@ class TriggerService(BaseService[TriggerDB, TriggerRepository]):
         if trigger is None:
             raise NotFoundError("Trigger not found")
         self._ensure_can_manage(trigger, user)
+        if trigger.archived_at is not None:
+            raise DomainValidationError("Unarchive the trigger before running it")
         owner = await self._get_owner(trigger)
         await self._ensure_project_visible_to_owner(trigger, owner)
         await self._ensure_agent_usable(trigger.agent_id, owner, trigger.workspace_id)

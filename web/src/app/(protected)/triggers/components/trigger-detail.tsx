@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+	Archive,
+	ArchiveRestore,
 	Check,
 	Copy,
 	Play,
+	Trash2,
 	TriangleAlert,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -18,6 +21,7 @@ import {
 import { getApiErrorMessage } from "@/lib/api/errors";
 import { useTriggersStore } from "@/stores/triggers-store";
 import { useAgentsStore } from "@/stores/agents-store";
+import { useArchiveTriggers } from "@/hooks/use-archive-triggers";
 import { useRunTrigger } from "@/hooks/use-run-trigger";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
 import {
@@ -70,6 +74,7 @@ export default function TriggerDetail({
 	const updateTrigger = useTriggersStore((state) => state.updateTrigger);
 	const deleteTrigger = useTriggersStore((state) => state.deleteTrigger);
 	const runTrigger = useRunTrigger();
+	const archiveTriggers = useArchiveTriggers();
 	const liveTrigger = useTriggersStore(
 		(state) => state.triggers.find((t) => t.id === trigger.id) ?? trigger,
 	);
@@ -204,7 +209,7 @@ export default function TriggerDetail({
 					variant="header"
 					className="hidden lg:flex"
 				/>
-				{liveTrigger.canManage && <HeaderButton
+				{liveTrigger.canManage && !liveTrigger.archivedAt && <HeaderButton
 					accent
 					disabled={isRunning}
 					onClick={() => {
@@ -226,7 +231,25 @@ export default function TriggerDetail({
 					<DropdownMenu
 						items={[
 							{
+								label: liveTrigger.archivedAt
+									? tt("actions.unarchive")
+									: tt("actions.archive"),
+								icon: liveTrigger.archivedAt ? (
+									<ArchiveRestore />
+								) : (
+									<Archive />
+								),
+								onClick: () => {
+									void archiveTriggers(
+										[liveTrigger.id],
+										!liveTrigger.archivedAt,
+									);
+								},
+							},
+							{ separator: true as const },
+							{
 								label: tt("deleteDialog.confirm"),
+								icon: <Trash2 />,
 								destructive: true,
 								onClick: () => {
 									void handleDelete();
@@ -255,7 +278,11 @@ export default function TriggerDetail({
 											: "text-meta dark:text-panel-dim"
 									}`}
 								>
-									{liveTrigger.isActive ? tt("status.active") : tt("status.paused")}
+									{liveTrigger.archivedAt
+										? tt("status.archived")
+										: liveTrigger.isActive
+											? tt("status.active")
+											: tt("status.paused")}
 								</span>
 								<span className="size-[3px] rounded-full bg-faint dark:bg-white/20" />
 								<VisibilityBadge

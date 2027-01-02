@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Activo",
-		"paused": "En pausa"
+		"paused": "En pausa",
+		"archived": "Archivado"
 	},
 	"actions": {
 		"new": "Nuevo disparador",
 		"runNow": "Ejecutar ahora",
 		"pause": "Pausar",
 		"resume": "Reanudar",
-		"duplicate": "Duplicar"
+		"duplicate": "Duplicar",
+		"archive": "Archivar",
+		"unarchive": "Desarchivar",
+		"archiveTrigger": "Archivar disparador",
+		"unarchiveTrigger": "Desarchivar disparador"
 	},
 	"tabs": {
 		"frequency": "Frecuencia",
@@ -169,7 +174,8 @@
 		"clearSearch": "Borrar búsqueda",
 		"noScopeMatch": "Ningún disparador coincide con este filtro de visibilidad.",
 		"noActive": "No hay disparadores activos.",
-		"noPaused": "No hay disparadores en pausa."
+		"noPaused": "No hay disparadores en pausa.",
+		"noArchived": "No hay disparadores archivados."
 	},
 	"card": {
 		"options": "Opciones del disparador",
@@ -256,5 +262,7 @@
 		"today": "Hoy, {time}",
 		"tomorrow": "Mañana, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Disparador archivado} other {# disparadores archivados}}",
+	"unarchivedToast": "{count, plural, one {Disparador desarchivado, sigue en pausa} other {# disparadores desarchivados, siguen en pausa}}"
 }

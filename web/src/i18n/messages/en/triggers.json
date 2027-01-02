@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Active",
-		"paused": "Paused"
+		"paused": "Paused",
+		"archived": "Archived"
 	},
 	"actions": {
 		"new": "New trigger",
 		"runNow": "Run now",
 		"pause": "Pause",
 		"resume": "Resume",
-		"duplicate": "Duplicate"
+		"duplicate": "Duplicate",
+		"archive": "Archive",
+		"unarchive": "Unarchive",
+		"archiveTrigger": "Archive trigger",
+		"unarchiveTrigger": "Unarchive trigger"
 	},
 	"tabs": {
 		"frequency": "Frequency",
@@ -169,7 +174,8 @@
 		"clearSearch": "Clear search",
 		"noScopeMatch": "No trigger matches this visibility filter.",
 		"noActive": "No active triggers.",
-		"noPaused": "No paused triggers."
+		"noPaused": "No paused triggers.",
+		"noArchived": "No archived triggers."
 	},
 	"card": {
 		"options": "Trigger options",
@@ -256,5 +262,7 @@
 		"today": "Today, {time}",
 		"tomorrow": "Tomorrow, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Trigger archived} other {# triggers archived}}",
+	"unarchivedToast": "{count, plural, one {Trigger unarchived, still paused} other {# triggers unarchived, still paused}}"
 }

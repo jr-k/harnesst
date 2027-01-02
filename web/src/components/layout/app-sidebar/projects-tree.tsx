@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/folder-color";
 import {
 	ThreadAwaitingBadge,
+	ThreadRunningBadge,
 	ThreadUnreadBadge,
 } from "@/components/ui/thread-unread-badge";
 import { useConfirmDialog } from "@/components/providers/dialog-provider";
@@ -50,6 +51,8 @@ import {
 	compareFolders,
 	compareThreads,
 	groupTriggerThreads,
+	isListedTrigger,
+	itemsUnderFolder,
 	type ProjectTriggerGroup,
 	TRIGGER_GROUP_PAGE_SIZE,
 } from "@/lib/project-folders";
@@ -64,6 +67,7 @@ import { navigateWithUnsavedChanges } from "@/hooks/use-unsaved-changes-warning"
 import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
 import { useAgentsStore } from "@/stores/agents-store";
+import { useArchiveTriggers } from "@/hooks/use-archive-triggers";
 import { useArchivedThreadsStore } from "@/stores/archived-threads-store";
 import { useProjectsStore } from "@/stores/projects-store";
 import { useThreadTagsStore } from "@/stores/thread-tags-store";
@@ -76,6 +80,7 @@ import type {
 	ProjectFolder,
 	ProjectThread,
 	ProjectTree,
+	ProjectTrigger,
 } from "@/types/projects";
 import { ConversationCompletionButton } from "./conversation-completion-button";
 import { FolderDialog } from "./folder-dialog";
@@ -110,6 +115,17 @@ function matchesCompletionFilter(
 	if (filter === "mixed") return true;
 	if (filter === "completed") return thread.completedAt !== null;
 	return thread.completedAt === null;
+}
+
+/** Whether a trigger with no conversation to show keeps its row. One that no
+ * longer fires has nothing to offer a list narrowed by completion. */
+function showsEmptyTrigger(
+	trigger: ProjectTrigger,
+	filter: ThreadCompletionFilter,
+	showArchived: boolean,
+) {
+	if (!isListedTrigger(trigger)) return showArchived;
+	return trigger.isActive || filter === "mixed";
 }
 
 export type ProjectVisibilityFilter = "all" | Project["visibility"];
@@ -429,13 +445,26 @@ export function ProjectsTree({
 					const projectArchivedThreads = archivedThreads.filter(
 						(thread) => thread.projectId === project.id,
 					);
+					const shownThreads = [
+						...project.threads,
+						...projectArchivedThreads,
+					].filter(
+						(thread) =>
+							matchesCompletionFilter(thread, completionFilter) &&
+							matchesTagFilter(thread.tagId, tagFilter, tags),
+					);
+					const firedTriggerIds = new Set(
+						shownThreads.map((thread) => thread.triggerId),
+					);
 					const count =
-						[...project.threads, ...projectArchivedThreads].filter(
-							(thread) =>
-								matchesCompletionFilter(thread, completionFilter) &&
-								matchesTagFilter(thread.tagId, tagFilter, tags),
-						).length +
-						(tagFilter === TAG_FILTER_ALL ? project.triggers.length : 0);
+						shownThreads.length +
+						(tagFilter === TAG_FILTER_ALL
+							? project.triggers.filter(
+									(trigger) =>
+										firedTriggerIds.has(trigger.id) ||
+										showsEmptyTrigger(trigger, completionFilter, showArchived),
+								).length
+							: 0);
 					return (
 						<li key={project.id} className="group/project">
 							<ProjectDndRow
@@ -492,6 +521,7 @@ export function ProjectsTree({
 									>
 										{project.name}
 									</span>
+									{!isOpen && <ThreadRunningBadge threads={shownThreads} />}
 									<span className="ml-auto font-mono text-[10px] text-sidebar-section-label">
 										{count}
 									</span>
@@ -712,6 +742,9 @@ function ProjectResources({
 	);
 	const tags = useThreadTagsStore((state) => state.tags);
 	const tagItem = useThreadTagMenuItem();
+	const tTrigger = useTranslations("triggers");
+	const archiveTriggers = useArchiveTriggers();
+	const showArchived = useArchivedThreadsStore((state) => state.showArchived);
 	const updateFolder = useProjectsStore((state) => state.updateFolder);
 	const [shownByGroup, setShownByGroup] = useState<Record<string, number>>({});
 	const { coloring, setColoring, request, onMenuCloseAutoFocus } =
@@ -723,13 +756,13 @@ function ProjectResources({
 				.sort(compareFolders),
 		[folderId, project.folders],
 	);
-	const threads = [...project.threads, ...archivedThreads]
-		.filter(
-			(thread) =>
-				thread.folderId === folderId &&
-				matchesCompletionFilter(thread, completionFilter) &&
-				matchesTagFilter(thread.tagId, tagFilter, tags),
-		)
+	const shownThreads = [...project.threads, ...archivedThreads].filter(
+		(thread) =>
+			matchesCompletionFilter(thread, completionFilter) &&
+			matchesTagFilter(thread.tagId, tagFilter, tags),
+	);
+	const threads = shownThreads
+		.filter((thread) => thread.folderId === folderId)
 		.sort(compareThreads);
 	const threadEntries = groupTriggerThreads(
 		threads,
@@ -737,6 +770,7 @@ function ProjectResources({
 		tagFilter === TAG_FILTER_ALL
 			? project.triggers.filter((trigger) => trigger.folderId === folderId)
 			: [],
+		(trigger) => showsEmptyTrigger(trigger, completionFilter, showArchived),
 	);
 	const toggleReadState = async (thread: ProjectThread) => {
 		try {
@@ -822,6 +856,7 @@ function ProjectResources({
 							</Archive>
 						)}
 						{thread.isUnread && <ThreadUnreadBadge />}
+						<ThreadRunningBadge threads={[thread]} />
 						<ThreadAwaitingBadge
 							threadId={thread.id}
 							lastRunStatus={thread.lastRunStatus}
@@ -964,12 +999,28 @@ function ProjectResources({
 							<ChevronRight className="size-3 shrink-0 text-sidebar-muted" />
 						)}
 						<AlarmClock className="size-3.5 shrink-0 text-sidebar-muted-highlight" />
-						<span className="truncate text-[11.5px] font-medium text-sidebar-foreground">
+						<span
+							className={cn(
+								"truncate text-[11.5px] font-medium",
+								trigger?.archivedAt
+									? "text-sidebar-muted"
+									: "text-sidebar-foreground",
+							)}
+						>
 							{name}
 						</span>
+						{trigger?.archivedAt && (
+							<Archive
+								aria-label={tTrigger("status.archived")}
+								className="size-3 shrink-0 text-sidebar-muted"
+							>
+								<title>{tTrigger("status.archived")}</title>
+							</Archive>
+						)}
 						{group.threads.some((thread) => thread.isUnread) && (
 							<ThreadUnreadBadge />
 						)}
+						{!isOpen && <ThreadRunningBadge threads={group.threads} />}
 						<span className="ml-auto pl-1 font-mono text-[10px] text-sidebar-section-label transition-opacity group-hover/trigger:opacity-0">
 							{group.threads.length}
 						</span>
@@ -1004,6 +1055,19 @@ function ProjectResources({
 													projectId: project.id,
 													folderId: trigger.folderId,
 												});
+											},
+										},
+										{
+											label: trigger.archivedAt
+												? tTrigger("actions.unarchiveTrigger")
+												: tTrigger("actions.archiveTrigger"),
+											icon: trigger.archivedAt ? (
+												<ArchiveRestore />
+											) : (
+												<Archive />
+											),
+											onClick: () => {
+												void archiveTriggers([trigger.id], !trigger.archivedAt);
 											},
 										},
 									]
@@ -1095,6 +1159,15 @@ function ProjectResources({
 									<span className="truncate text-[12px] font-medium text-sidebar-foreground">
 										{folder.name}
 									</span>
+									{!isOpen && (
+										<ThreadRunningBadge
+											threads={itemsUnderFolder(
+												folder.id,
+												project.folders,
+												shownThreads,
+											)}
+										/>
+									)}
 								</button>
 								<DropdownMenu
 									onCloseAutoFocus={onMenuCloseAutoFocus}

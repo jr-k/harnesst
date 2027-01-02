@@ -125,6 +125,7 @@ export interface ProjectTrigger {
 	triggerType: TriggerType;
 	folderId: string | null;
 	isActive: boolean;
+	archivedAt: string | null;
 	canManage: boolean;
 }
 

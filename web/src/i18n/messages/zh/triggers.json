@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "已启用",
-		"paused": "已暂停"
+		"paused": "已暂停",
+		"archived": "已归档"
 	},
 	"actions": {
 		"new": "新建触发器",
 		"runNow": "立即运行",
 		"pause": "暂停",
 		"resume": "恢复",
-		"duplicate": "复制"
+		"duplicate": "复制",
+		"archive": "归档",
+		"unarchive": "取消归档",
+		"archiveTrigger": "归档触发器",
+		"unarchiveTrigger": "取消归档触发器"
 	},
 	"tabs": {
 		"frequency": "频率",
@@ -169,7 +174,8 @@
 		"clearSearch": "清除搜索",
 		"noScopeMatch": "没有与此可见性筛选匹配的触发器。",
 		"noActive": "没有已启用的触发器。",
-		"noPaused": "没有已暂停的触发器。"
+		"noPaused": "没有已暂停的触发器。",
+		"noArchived": "没有已归档的触发器。"
 	},
 	"card": {
 		"options": "触发器选项",
@@ -256,5 +262,7 @@
 		"today": "今天 {time}",
 		"tomorrow": "明天 {time}",
 		"dayAtTime": "{day} {time}"
-	}
+	},
+	"archivedToast": "{count, plural, other {已归档 # 个触发器}}",
+	"unarchivedToast": "{count, plural, other {已取消归档 # 个触发器，仍处于暂停状态}}"
 }

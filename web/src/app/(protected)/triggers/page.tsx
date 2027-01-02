@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import TriggerList from "@/app/(protected)/triggers/components/trigger-list";
+import TriggerList, {
+	type TriggerListView,
+	triggerListView,
+} from "@/app/(protected)/triggers/components/trigger-list";
 import { ResourceScopeFilterDropdown } from "@/components/ui/resource-scope-filter";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { ViewToggle } from "@/components/ui/view-toggle";
@@ -34,11 +37,15 @@ export default function TriggersPage() {
 			? scopeParam
 			: "all";
 	const filterTeamIds = teamParam.split(",").filter(Boolean);
-	const [view, setView] = useState<"active" | "paused">("active");
+	const [view, setView] = useState<TriggerListView>("active");
 	const [viewMode, setViewMode] = usePersistedViewMode("triggers:view-mode");
 
-	const activeCount = triggers.filter((trigger) => trigger.isActive).length;
-	const pausedCount = triggers.length - activeCount;
+	const counts: Record<TriggerListView, number> = {
+		active: 0,
+		paused: 0,
+		archived: 0,
+	};
+	for (const trigger of triggers) counts[triggerListView(trigger)] += 1;
 
 	return (
 		<WorkspacePage
@@ -69,8 +76,13 @@ export default function TriggersPage() {
 				<div className="flex w-full min-w-0 items-center gap-3">
 					<UnderlineTabs
 						tabs={[
-							{ key: "active", label: tt("status.active"), count: activeCount },
-							{ key: "paused", label: tt("status.paused"), count: pausedCount },
+							{ key: "active", label: tt("status.active"), count: counts.active },
+							{ key: "paused", label: tt("status.paused"), count: counts.paused },
+							{
+								key: "archived",
+								label: tt("status.archived"),
+								count: counts.archived,
+							},
 						]}
 						value={view}
 						onChange={setView}

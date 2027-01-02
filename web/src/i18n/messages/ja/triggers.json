@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "有効",
-		"paused": "一時停止中"
+		"paused": "一時停止中",
+		"archived": "アーカイブ済み"
 	},
 	"actions": {
 		"new": "新しいトリガー",
 		"runNow": "今すぐ実行",
 		"pause": "一時停止",
 		"resume": "再開",
-		"duplicate": "複製"
+		"duplicate": "複製",
+		"archive": "アーカイブ",
+		"unarchive": "アーカイブを解除",
+		"archiveTrigger": "トリガーをアーカイブ",
+		"unarchiveTrigger": "トリガーのアーカイブを解除"
 	},
 	"tabs": {
 		"frequency": "頻度",
@@ -169,7 +174,8 @@
 		"clearSearch": "検索をクリア",
 		"noScopeMatch": "この公開範囲フィルターに一致するトリガーはありません。",
 		"noActive": "有効なトリガーはありません。",
-		"noPaused": "一時停止中のトリガーはありません。"
+		"noPaused": "一時停止中のトリガーはありません。",
+		"noArchived": "アーカイブ済みのトリガーはありません。"
 	},
 	"card": {
 		"options": "トリガーのオプション",
@@ -256,5 +262,7 @@
 		"today": "今日 {time}",
 		"tomorrow": "明日 {time}",
 		"dayAtTime": "{day} {time}"
-	}
+	},
+	"archivedToast": "{count, plural, other {#件のトリガーをアーカイブしました}}",
+	"unarchivedToast": "{count, plural, other {#件のトリガーのアーカイブを解除しました（一時停止中のまま）}}"
 }

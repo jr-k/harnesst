@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Aktiivinen",
-		"paused": "Keskeytetty"
+		"paused": "Keskeytetty",
+		"archived": "Arkistoitu"
 	},
 	"actions": {
 		"new": "Uusi laukaisin",
 		"runNow": "Suorita nyt",
 		"pause": "Keskeytä",
 		"resume": "Jatka",
-		"duplicate": "Monista"
+		"duplicate": "Monista",
+		"archive": "Arkistoi",
+		"unarchive": "Palauta arkistosta",
+		"archiveTrigger": "Arkistoi laukaisin",
+		"unarchiveTrigger": "Palauta laukaisin arkistosta"
 	},
 	"tabs": {
 		"frequency": "Toistuvuus",
@@ -169,7 +174,8 @@
 		"clearSearch": "Tyhjennä haku",
 		"noScopeMatch": "Mikään laukaisin ei vastaa tätä näkyvyyssuodatinta.",
 		"noActive": "Ei aktiivisia laukaisimia.",
-		"noPaused": "Ei keskeytettyjä laukaisimia."
+		"noPaused": "Ei keskeytettyjä laukaisimia.",
+		"noArchived": "Ei arkistoituja laukaisimia."
 	},
 	"card": {
 		"options": "Laukaisimen asetukset",
@@ -256,5 +262,7 @@
 		"today": "Tänään, {time}",
 		"tomorrow": "Huomenna, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Laukaisin arkistoitu} other {# laukaisinta arkistoitu}}",
+	"unarchivedToast": "{count, plural, one {Laukaisin palautettu arkistosta, yhä keskeytetty} other {# laukaisinta palautettu arkistosta, yhä keskeytetty}}"
 }

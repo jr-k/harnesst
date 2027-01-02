@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Asterisk, MessageCircleQuestionMark } from "lucide-react";
+import { Asterisk, Loader2, MessageCircleQuestionMark } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useActiveRunsStore } from "@/stores/active-runs-store";
 import type { RunTerminalStatus } from "@/types/runs";
@@ -15,6 +15,34 @@ export function ThreadUnreadBadge({ className }: { className?: string }) {
 		>
 			<title>{t("new")}</title>
 		</Asterisk>
+	);
+}
+
+/** Spins while one of these conversations has a run in progress. */
+export function ThreadRunningBadge({
+	threads,
+	className,
+}: {
+	threads: readonly { id: string }[];
+	className?: string;
+}) {
+	const t = useTranslations("layout.thread");
+	const running = useActiveRunsStore((state) =>
+		threads.some(
+			({ id }) =>
+				state.confirmedThreadIds.includes(id) || id in state.optimisticMarkedAt,
+		),
+	);
+	if (!running) return null;
+	return (
+		<span
+			role="img"
+			aria-label={t("running")}
+			title={t("running")}
+			className={cn("flex shrink-0 text-primary", className)}
+		>
+			<Loader2 aria-hidden="true" className="size-3 animate-spin" />
+		</span>
 	);
 }
 

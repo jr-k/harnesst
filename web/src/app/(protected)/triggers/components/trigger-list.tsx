@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
 	AlarmClock,
+	Archive,
+	ArchiveRestore,
 	Bell,
 	CircleCheck,
 	Clock,
@@ -45,6 +47,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { ViewMode } from "@/components/ui/view-toggle";
+import { useArchiveTriggers } from "@/hooks/use-archive-triggers";
 import { useRunTrigger } from "@/hooks/use-run-trigger";
 import {
 	describeSchedule,
@@ -66,8 +69,13 @@ import { getProjectFolderPath } from "@/lib/project-folders";
 import type { ProjectTree } from "@/types/projects";
 import type { Trigger } from "@/types/triggers";
 
+export type TriggerListView = "active" | "paused" | "archived";
+
+export const triggerListView = (trigger: Trigger): TriggerListView =>
+	trigger.archivedAt ? "archived" : trigger.isActive ? "active" : "paused";
+
 interface TriggerListProps {
-	view: "active" | "paused";
+	view: TriggerListView;
 	mode: ViewMode;
 	canCreate: boolean;
 	search: string;
@@ -235,6 +243,7 @@ export default function TriggerList({
 	const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 	const confirmDialog = useConfirmDialog();
 	const runTrigger = useRunTrigger();
+	const archiveTriggers = useArchiveTriggers();
 	const [bulkOpen, setBulkOpen] = useState(false);
 
 	useEffect(() => {
@@ -246,7 +255,7 @@ export default function TriggerList({
 
 	const query = search.trim().toLowerCase();
 	const visibleTriggers = triggers.filter((trigger) => {
-		if (view === "active" ? !trigger.isActive : trigger.isActive) return false;
+		if (triggerListView(trigger) !== view) return false;
 		if (!matchesResourceScope(trigger, scope, filterTeamIds)) return false;
 		if (!query) return true;
 		const agentName = agents.find(
@@ -475,13 +484,15 @@ export default function TriggerList({
 					: null,
 			cell: (trigger) => (
 				<span className="font-mono text-[11px] text-meta dark:text-panel-dim">
-					{trigger.triggerType === "webhook"
-						? trigger.isActive
-							? t("onRequest")
-							: tt("status.paused")
-						: trigger.nextRunAt
-							? formatRunAt(trigger.nextRunAt, trigger.timezone)
-							: tt("status.paused")}
+					{trigger.archivedAt
+						? tt("status.archived")
+						: trigger.triggerType === "webhook"
+							? trigger.isActive
+								? t("onRequest")
+								: tt("status.paused")
+							: trigger.nextRunAt
+								? formatRunAt(trigger.nextRunAt, trigger.timezone)
+								: tt("status.paused")}
 				</span>
 			),
 		},
@@ -542,22 +553,26 @@ export default function TriggerList({
 					{trigger.canManage && (
 						<DropdownMenu
 							items={[
-								{
-									label: tt("actions.runNow"),
-									icon: <Play />,
-									onClick: () => {
-										handleRunNow(trigger);
-									},
-								},
-								{
-									label: trigger.isActive
-										? tt("actions.pause")
-										: tt("actions.resume"),
-									icon: trigger.isActive ? <Pause /> : <Play />,
-									onClick: () => {
-										handleToggleActive(trigger);
-									},
-								},
+								...(trigger.archivedAt
+									? []
+									: [
+											{
+												label: tt("actions.runNow"),
+												icon: <Play />,
+												onClick: () => {
+													handleRunNow(trigger);
+												},
+											},
+											{
+												label: trigger.isActive
+													? tt("actions.pause")
+													: tt("actions.resume"),
+												icon: trigger.isActive ? <Pause /> : <Play />,
+												onClick: () => {
+													handleToggleActive(trigger);
+												},
+											},
+										]),
 								...(canCreate
 									? [
 											{
@@ -569,6 +584,15 @@ export default function TriggerList({
 											},
 										]
 									: []),
+								{
+									label: trigger.archivedAt
+										? tt("actions.unarchive")
+										: tt("actions.archive"),
+									icon: trigger.archivedAt ? <ArchiveRestore /> : <Archive />,
+									onClick: () => {
+										void archiveTriggers([trigger.id], !trigger.archivedAt);
+									},
+								},
 								{ separator: true as const },
 								{
 									label: tc("delete"),
@@ -595,10 +619,34 @@ export default function TriggerList({
 				someSelected={selection.someSelected}
 				onToggleAll={selection.toggleAll}
 				onClear={selection.clear}
-				actionLabel={tc("delete")}
-				onAction={() => {
-					setBulkOpen(true);
-				}}
+				actions={[
+					{
+						label:
+							view === "archived"
+								? tt("actions.unarchive")
+								: tt("actions.archive"),
+						icon:
+							view === "archived" ? (
+								<ArchiveRestore className="size-3.5" />
+							) : (
+								<Archive className="size-3.5" />
+							),
+						onClick: () => {
+							void archiveTriggers(
+								selectedTriggers.map((trigger) => trigger.id),
+								view !== "archived",
+							).then(selection.remove);
+						},
+					},
+					{
+						label: tc("delete"),
+						icon: <Trash2 className="size-3.5" />,
+						destructive: true,
+						onClick: () => {
+							setBulkOpen(true);
+						},
+					},
+				]}
 				showWhenEmpty={mode === "cards"}
 			/>
 			<BulkConfirmDialog
@@ -700,8 +748,10 @@ export default function TriggerList({
 					t("noScopeMatch")
 				) : view === "active" ? (
 					t("noActive")
-				) : (
+				) : view === "paused" ? (
 					t("noPaused")
+				) : (
+					t("noArchived")
 				)}
 			</div>
 		);

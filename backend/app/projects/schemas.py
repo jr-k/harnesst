@@ -587,6 +587,7 @@ class ProjectTriggerRow(SQLModel):
     trigger_type: TriggerType
     folder_id: UUID | None = None
     is_active: bool
+    archived_at: datetime | None = None
     can_manage: bool = False
 
 
