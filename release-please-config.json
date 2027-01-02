@@ -80,7 +80,7 @@
           "jsonpath": "$.version"
         }
       ],
-      "release-as": "2026.12.91"
+      "release-as": "2027.1.1"
     }
   }
 }
