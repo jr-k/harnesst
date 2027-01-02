@@ -1,5 +1,13 @@
 # Changelog
 
+## [2027.1.1](https://github.com/jr-k/harnesst/compare/v2026.12.91...v2027.1.1) (2027-01-02)
+
+
+### Features
+
+* **projects:** show running conversations in the projects tree ([7d94c57](https://github.com/jr-k/harnesst/commit/7d94c57d1209ca8e4b113f23712fb03866465b69))
+* **triggers:** archive triggers to hide them from the lists ([7d94c57](https://github.com/jr-k/harnesst/commit/7d94c57d1209ca8e4b113f23712fb03866465b69))
+
 ## [2026.12.91](https://github.com/jr-k/harnesst/compare/v2026.12.90...v2026.12.91) (2026-12-30)
 
 
