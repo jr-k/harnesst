@@ -52,12 +52,16 @@ export type ProjectThreadEntry = TriggerGroupEntry<
 	ProjectTriggerGroup
 >;
 
-/** Every trigger placed in this folder is a group, even one with no
- * conversation here; those come after the conversations. */
+export const isListedTrigger = (trigger: ProjectTrigger) =>
+	trigger.archivedAt === null;
+
+/** Every trigger placed in this folder is a group. Those with no conversation
+ * here come after the conversations, when `showEmpty` keeps them. */
 export function groupTriggerThreads(
 	threads: ProjectThread[],
 	scope: string,
 	triggers: ProjectTrigger[],
+	showEmpty: (trigger: ProjectTrigger) => boolean = isListedTrigger,
 ): ProjectThreadEntry[] {
 	const pending = new Map(triggers.map((trigger) => [trigger.id, trigger]));
 	const entries: ProjectThreadEntry[] = groupByTrigger(
@@ -74,7 +78,7 @@ export function groupTriggerThreads(
 			group: { ...entry.group, name: trigger?.name ?? entry.group.name, trigger },
 		};
 	});
-	const empty = [...pending.values()].sort((left, right) =>
+	const empty = [...pending.values()].filter(showEmpty).sort((left, right) =>
 		compareLabels(left.name, right.name),
 	);
 	for (const trigger of empty) {
@@ -153,6 +157,24 @@ export function getProjectFolderAncestors(
 		currentId = folder.parentId;
 	}
 	return result;
+}
+
+/** The items placed in a folder or anywhere below it. */
+export function itemsUnderFolder<T extends { folderId: string | null }>(
+	folderId: string,
+	folders: ProjectFolder[],
+	items: T[],
+): T[] {
+	const inside = new Set([folderId]);
+	// A set visits what is added while it is being walked.
+	for (const id of inside) {
+		for (const folder of folders) {
+			if (folder.parentId === id) inside.add(folder.id);
+		}
+	}
+	return items.filter(
+		(item) => item.folderId !== null && inside.has(item.folderId),
+	);
 }
 
 export interface ProjectFolderContentCount {

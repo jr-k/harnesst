@@ -15,6 +15,7 @@ import {
 	Users,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { isListedTrigger } from "@/lib/project-folders";
 import { toast } from "sonner";
 
 import { ProjectDialog } from "@/components/layout/app-sidebar/project-dialog";
@@ -211,10 +212,10 @@ export default function ProjectsPage() {
 							)}
 						</span>
 						<span className="hidden shrink-0 text-[12px] text-meta tabular-nums sm:block">
-							{project.triggers.length > 0
+							{project.triggers.some(isListedTrigger)
 								? t("countsWithTriggers", {
 										conversations: project.threads.length,
-										triggers: project.triggers.length,
+										triggers: project.triggers.filter(isListedTrigger).length,
 									})
 								: t("counts", { conversations: project.threads.length })}
 						</span>

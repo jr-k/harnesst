@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Đang hoạt động",
-		"paused": "Đã tạm dừng"
+		"paused": "Đã tạm dừng",
+		"archived": "Đã lưu trữ"
 	},
 	"actions": {
 		"new": "Trình kích hoạt mới",
 		"runNow": "Chạy ngay",
 		"pause": "Tạm dừng",
 		"resume": "Tiếp tục",
-		"duplicate": "Nhân bản"
+		"duplicate": "Nhân bản",
+		"archive": "Lưu trữ",
+		"unarchive": "Bỏ lưu trữ",
+		"archiveTrigger": "Lưu trữ trình kích hoạt",
+		"unarchiveTrigger": "Bỏ lưu trữ trình kích hoạt"
 	},
 	"tabs": {
 		"frequency": "Tần suất",
@@ -169,7 +174,8 @@
 		"clearSearch": "Xóa tìm kiếm",
 		"noScopeMatch": "Không có trình kích hoạt nào khớp với bộ lọc hiển thị này.",
 		"noActive": "Không có trình kích hoạt nào đang hoạt động.",
-		"noPaused": "Không có trình kích hoạt nào bị tạm dừng."
+		"noPaused": "Không có trình kích hoạt nào bị tạm dừng.",
+		"noArchived": "Không có trình kích hoạt nào được lưu trữ."
 	},
 	"card": {
 		"options": "Tùy chọn trình kích hoạt",
@@ -256,5 +262,7 @@
 		"today": "Hôm nay, {time}",
 		"tomorrow": "Ngày mai, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, other {Đã lưu trữ # trình kích hoạt}}",
+	"unarchivedToast": "{count, plural, other {Đã bỏ lưu trữ # trình kích hoạt, vẫn đang tạm dừng}}"
 }

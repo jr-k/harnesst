@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Aktiv",
-		"paused": "Satt på pause"
+		"paused": "Satt på pause",
+		"archived": "Arkivert"
 	},
 	"actions": {
 		"new": "Ny utløser",
 		"runNow": "Kjør nå",
 		"pause": "Sett på pause",
 		"resume": "Gjenoppta",
-		"duplicate": "Dupliser"
+		"duplicate": "Dupliser",
+		"archive": "Arkiver",
+		"unarchive": "Fjern fra arkiv",
+		"archiveTrigger": "Arkiver utløser",
+		"unarchiveTrigger": "Fjern utløser fra arkiv"
 	},
 	"tabs": {
 		"frequency": "Frekvens",
@@ -169,7 +174,8 @@
 		"clearSearch": "Tøm søket",
 		"noScopeMatch": "Ingen utløsere samsvarer med dette synlighetsfilteret.",
 		"noActive": "Ingen aktive utløsere.",
-		"noPaused": "Ingen utløsere satt på pause."
+		"noPaused": "Ingen utløsere satt på pause.",
+		"noArchived": "Ingen arkiverte utløsere."
 	},
 	"card": {
 		"options": "Utløseralternativer",
@@ -256,5 +262,7 @@
 		"today": "I dag, {time}",
 		"tomorrow": "I morgen, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Utløser arkivert} other {# utløsere arkivert}}",
+	"unarchivedToast": "{count, plural, one {Utløser fjernet fra arkivet, fortsatt på pause} other {# utløsere fjernet fra arkivet, fortsatt på pause}}"
 }

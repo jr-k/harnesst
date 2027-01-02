@@ -1035,6 +1035,8 @@ def register_management_tools(mcp: MCPServer) -> None:
         Set run_once to switch between one-shot and recurring firing, and
         is_active to true to re-arm a one-shot trigger that already fired.
         Set auto_complete to complete later firings' conversations on success.
+        Set archived to true to put away a trigger that is no longer needed: it
+        stops firing and leaves the lists, and its conversations are kept.
         Set model_id and reasoning_effort from list_models to pin a model and
         effort; set both to null to go back to the agent or workspace default.
         A trigger without model_id in get_trigger follows that default.

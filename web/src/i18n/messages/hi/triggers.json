@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "सक्रिय",
-		"paused": "रुका हुआ"
+		"paused": "रुका हुआ",
+		"archived": "आर्काइव किया गया"
 	},
 	"actions": {
 		"new": "नया ट्रिगर",
 		"runNow": "अभी चलाएँ",
 		"pause": "रोकें",
 		"resume": "फिर से शुरू करें",
-		"duplicate": "डुप्लिकेट करें"
+		"duplicate": "डुप्लिकेट करें",
+		"archive": "आर्काइव करें",
+		"unarchive": "आर्काइव से निकालें",
+		"archiveTrigger": "ट्रिगर आर्काइव करें",
+		"unarchiveTrigger": "ट्रिगर आर्काइव से निकालें"
 	},
 	"tabs": {
 		"frequency": "आवृत्ति",
@@ -169,7 +174,8 @@
 		"clearSearch": "खोज साफ़ करें",
 		"noScopeMatch": "कोई भी ट्रिगर इस दृश्यता फ़िल्टर से मेल नहीं खाता।",
 		"noActive": "कोई सक्रिय ट्रिगर नहीं।",
-		"noPaused": "कोई रुका हुआ ट्रिगर नहीं।"
+		"noPaused": "कोई रुका हुआ ट्रिगर नहीं।",
+		"noArchived": "कोई आर्काइव किया गया ट्रिगर नहीं।"
 	},
 	"card": {
 		"options": "ट्रिगर विकल्प",
@@ -256,5 +262,7 @@
 		"today": "आज, {time}",
 		"tomorrow": "कल, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {ट्रिगर आर्काइव किया गया} other {# ट्रिगर आर्काइव किए गए}}",
+	"unarchivedToast": "{count, plural, one {ट्रिगर आर्काइव से निकाला गया, अभी भी रुका हुआ है} other {# ट्रिगर आर्काइव से निकाले गए, अभी भी रुके हुए हैं}}"
 }

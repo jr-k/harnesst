@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Aktiv",
-		"paused": "Pausad"
+		"paused": "Pausad",
+		"archived": "Arkiverad"
 	},
 	"actions": {
 		"new": "Ny utlösare",
 		"runNow": "Kör nu",
 		"pause": "Pausa",
 		"resume": "Återuppta",
-		"duplicate": "Duplicera"
+		"duplicate": "Duplicera",
+		"archive": "Arkivera",
+		"unarchive": "Ta bort från arkivet",
+		"archiveTrigger": "Arkivera utlösare",
+		"unarchiveTrigger": "Ta bort utlösare från arkivet"
 	},
 	"tabs": {
 		"frequency": "Frekvens",
@@ -169,7 +174,8 @@
 		"clearSearch": "Rensa sökning",
 		"noScopeMatch": "Ingen utlösare matchar det här synlighetsfiltret.",
 		"noActive": "Inga aktiva utlösare.",
-		"noPaused": "Inga pausade utlösare."
+		"noPaused": "Inga pausade utlösare.",
+		"noArchived": "Inga arkiverade utlösare."
 	},
 	"card": {
 		"options": "Utlösaralternativ",
@@ -256,5 +262,7 @@
 		"today": "I dag, {time}",
 		"tomorrow": "I morgon, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Utlösare arkiverad} other {# utlösare arkiverade}}",
+	"unarchivedToast": "{count, plural, one {Utlösare borttagen från arkivet, fortfarande pausad} other {# utlösare borttagna från arkivet, fortfarande pausade}}"
 }

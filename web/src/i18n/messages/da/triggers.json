@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Aktiv",
-		"paused": "Sat på pause"
+		"paused": "Sat på pause",
+		"archived": "Arkiveret"
 	},
 	"actions": {
 		"new": "Ny trigger",
 		"runNow": "Kør nu",
 		"pause": "Sæt på pause",
 		"resume": "Genoptag",
-		"duplicate": "Dupliker"
+		"duplicate": "Dupliker",
+		"archive": "Arkivér",
+		"unarchive": "Fjern fra arkiv",
+		"archiveTrigger": "Arkivér trigger",
+		"unarchiveTrigger": "Fjern trigger fra arkiv"
 	},
 	"tabs": {
 		"frequency": "Hyppighed",
@@ -169,7 +174,8 @@
 		"clearSearch": "Ryd søgning",
 		"noScopeMatch": "Ingen trigger matcher dette synlighedsfilter.",
 		"noActive": "Ingen aktive triggere.",
-		"noPaused": "Ingen triggere på pause."
+		"noPaused": "Ingen triggere på pause.",
+		"noArchived": "Ingen arkiverede triggere."
 	},
 	"card": {
 		"options": "Triggerindstillinger",
@@ -256,5 +262,7 @@
 		"today": "I dag, {time}",
 		"tomorrow": "I morgen, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Trigger arkiveret} other {# triggere arkiveret}}",
+	"unarchivedToast": "{count, plural, one {Trigger fjernet fra arkivet, stadig på pause} other {# triggere fjernet fra arkivet, stadig på pause}}"
 }

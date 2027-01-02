@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Etkin",
-		"paused": "Duraklatıldı"
+		"paused": "Duraklatıldı",
+		"archived": "Arşivlendi"
 	},
 	"actions": {
 		"new": "Yeni tetikleyici",
 		"runNow": "Şimdi çalıştır",
 		"pause": "Duraklat",
 		"resume": "Sürdür",
-		"duplicate": "Çoğalt"
+		"duplicate": "Çoğalt",
+		"archive": "Arşivle",
+		"unarchive": "Arşivden çıkar",
+		"archiveTrigger": "Tetikleyiciyi arşivle",
+		"unarchiveTrigger": "Tetikleyiciyi arşivden çıkar"
 	},
 	"tabs": {
 		"frequency": "Sıklık",
@@ -169,7 +174,8 @@
 		"clearSearch": "Aramayı temizle",
 		"noScopeMatch": "Bu görünürlük filtresiyle eşleşen tetikleyici yok.",
 		"noActive": "Etkin tetikleyici yok.",
-		"noPaused": "Duraklatılmış tetikleyici yok."
+		"noPaused": "Duraklatılmış tetikleyici yok.",
+		"noArchived": "Arşivlenmiş tetikleyici yok."
 	},
 	"card": {
 		"options": "Tetikleyici seçenekleri",
@@ -256,5 +262,7 @@
 		"today": "Bugün, {time}",
 		"tomorrow": "Yarın, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Tetikleyici arşivlendi} other {# tetikleyici arşivlendi}}",
+	"unarchivedToast": "{count, plural, one {Tetikleyici arşivden çıkarıldı, hâlâ duraklatılmış} other {# tetikleyici arşivden çıkarıldı, hâlâ duraklatılmış}}"
 }

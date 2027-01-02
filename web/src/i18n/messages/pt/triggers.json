@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Ativo",
-		"paused": "Pausado"
+		"paused": "Pausado",
+		"archived": "Arquivado"
 	},
 	"actions": {
 		"new": "Novo gatilho",
 		"runNow": "Executar agora",
 		"pause": "Pausar",
 		"resume": "Retomar",
-		"duplicate": "Duplicar"
+		"duplicate": "Duplicar",
+		"archive": "Arquivar",
+		"unarchive": "Desarquivar",
+		"archiveTrigger": "Arquivar gatilho",
+		"unarchiveTrigger": "Desarquivar gatilho"
 	},
 	"tabs": {
 		"frequency": "Frequência",
@@ -169,7 +174,8 @@
 		"clearSearch": "Limpar pesquisa",
 		"noScopeMatch": "Nenhum gatilho corresponde a este filtro de visibilidade.",
 		"noActive": "Nenhum gatilho ativo.",
-		"noPaused": "Nenhum gatilho pausado."
+		"noPaused": "Nenhum gatilho pausado.",
+		"noArchived": "Nenhum gatilho arquivado."
 	},
 	"card": {
 		"options": "Opções do gatilho",
@@ -256,5 +262,7 @@
 		"today": "Hoje, {time}",
 		"tomorrow": "Amanhã, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Gatilho arquivado} other {# gatilhos arquivados}}",
+	"unarchivedToast": "{count, plural, one {Gatilho desarquivado, ainda pausado} other {# gatilhos desarquivados, ainda pausados}}"
 }

@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Aktywny",
-		"paused": "Wstrzymany"
+		"paused": "Wstrzymany",
+		"archived": "Zarchiwizowany"
 	},
 	"actions": {
 		"new": "Nowy wyzwalacz",
 		"runNow": "Uruchom teraz",
 		"pause": "Wstrzymaj",
 		"resume": "Wznów",
-		"duplicate": "Duplikuj"
+		"duplicate": "Duplikuj",
+		"archive": "Zarchiwizuj",
+		"unarchive": "Przywróć z archiwum",
+		"archiveTrigger": "Zarchiwizuj wyzwalacz",
+		"unarchiveTrigger": "Przywróć wyzwalacz z archiwum"
 	},
 	"tabs": {
 		"frequency": "Częstotliwość",
@@ -169,7 +174,8 @@
 		"clearSearch": "Wyczyść wyszukiwanie",
 		"noScopeMatch": "Żaden wyzwalacz nie pasuje do tego filtra widoczności.",
 		"noActive": "Brak aktywnych wyzwalaczy.",
-		"noPaused": "Brak wstrzymanych wyzwalaczy."
+		"noPaused": "Brak wstrzymanych wyzwalaczy.",
+		"noArchived": "Brak zarchiwizowanych wyzwalaczy."
 	},
 	"card": {
 		"options": "Opcje wyzwalacza",
@@ -256,5 +262,7 @@
 		"today": "Dzisiaj, {time}",
 		"tomorrow": "Jutro, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Zarchiwizowano wyzwalacz} few {Zarchiwizowano # wyzwalacze} other {Zarchiwizowano # wyzwalaczy}}",
+	"unarchivedToast": "{count, plural, one {Przywrócono wyzwalacz, nadal wstrzymany} few {Przywrócono # wyzwalacze, nadal wstrzymane} other {Przywrócono # wyzwalaczy, nadal wstrzymane}}"
 }

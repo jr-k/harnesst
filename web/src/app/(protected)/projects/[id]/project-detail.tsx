@@ -14,6 +14,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
 	AlarmClock,
 	Archive,
+	ArchiveRestore,
 	Check,
 	CircleCheck,
 	ChevronDown,
@@ -71,6 +72,7 @@ import {
 import { SelectableLeading } from "@/components/ui/selectable-leading";
 import {
 	ThreadAwaitingBadge,
+	ThreadRunningBadge,
 	ThreadUnreadBadge,
 } from "@/components/ui/thread-unread-badge";
 import { UsageBadge } from "@/components/usage/usage-badge";
@@ -100,6 +102,7 @@ import { ThreadTagBadge } from "@/components/threads/thread-tag";
 import { ThreadTagFilterButton } from "@/components/threads/thread-tag-filter";
 import { useThreadTagMenuItem } from "@/hooks/use-thread-tag-menu";
 import { useArchiveThreads } from "@/hooks/use-archive-threads";
+import { useArchiveTriggers } from "@/hooks/use-archive-triggers";
 import { getApiErrorMessage } from "@/lib/api/errors";
 import * as threadsApi from "@/lib/api/resources/threads";
 import {
@@ -111,6 +114,8 @@ import {
 	countProjectFolderContent,
 	getProjectFolderAncestors,
 	groupTriggerThreads,
+	isListedTrigger,
+	itemsUnderFolder,
 	normalizeProjectTree,
 	PROJECT_ROOT,
 	type ProjectTriggerGroup,
@@ -586,6 +591,7 @@ function threadMenuItems(
 
 function FolderRow({
 	folder,
+	threads,
 	summary,
 	onOpen,
 	actions,
@@ -594,6 +600,8 @@ function FolderRow({
 	drop,
 }: {
 	folder: ProjectFolder;
+	/** Every conversation below the folder. */
+	threads: ProjectThread[];
 	summary: string;
 	onOpen: () => void;
 	actions: FolderActions;
@@ -626,8 +634,11 @@ function FolderRow({
 						/>
 					</span>
 					<span className="min-w-0 flex-1">
-						<span className="block truncate text-[13.5px] font-medium text-foreground">
-							{folder.name}
+						<span className="flex items-center gap-1.5">
+							<span className="truncate text-[13.5px] font-medium text-foreground">
+								{folder.name}
+							</span>
+							<ThreadRunningBadge threads={threads} />
 						</span>
 						<span className="mt-0.5 block truncate text-[12px] text-subtle dark:text-panel-body">
 							{summary}
@@ -719,6 +730,7 @@ function ThreadRow({
 						{title}
 					</span>
 					{thread.isUnread && <ThreadUnreadBadge />}
+					<ThreadRunningBadge threads={[thread]} />
 					<ThreadAwaitingBadge
 						threadId={thread.id}
 						lastRunStatus={thread.lastRunStatus}
@@ -773,6 +785,7 @@ function TriggerGroupRow({
 	onToggleSelected,
 	onSelectAll,
 	onMoveTrigger,
+	onToggleArchived,
 	renderThread,
 }: {
 	group: ProjectTriggerGroup;
@@ -788,10 +801,14 @@ function TriggerGroupRow({
 	onSelectAll: () => void;
 	/** Unset when the user cannot place the trigger. */
 	onMoveTrigger?: () => void;
+	/** Unset when the user cannot manage the trigger. */
+	onToggleArchived?: () => void;
 	renderThread: (thread: ProjectThread) => ReactNode;
 }) {
 	const t = useTranslations("projects.detail.triggerGroup");
 	const tDetail = useTranslations("projects.detail");
+	const tTrigger = useTranslations("triggers.actions");
+	const archived = Boolean(group.trigger?.archivedAt);
 	const name = group.name ?? t("fallbackName");
 	const total = group.threads.length;
 	const pageCount = Math.max(1, Math.ceil(total / TRIGGER_GROUP_PAGE_SIZE));
@@ -835,6 +852,7 @@ function TriggerGroupRow({
 								{name}
 							</span>
 							{unread && <ThreadUnreadBadge />}
+							<ThreadRunningBadge threads={group.threads} />
 							{awaiting && (
 								<ThreadAwaitingBadge
 									threadId={awaiting.id}
@@ -866,6 +884,17 @@ function TriggerGroupRow({
 										label: tDetail("menu.moveTrigger"),
 										icon: <FolderInput />,
 										onClick: onMoveTrigger,
+									},
+								]
+							: []),
+						...(onToggleArchived
+							? [
+									{
+										label: archived
+											? tTrigger("unarchiveTrigger")
+											: tTrigger("archiveTrigger"),
+										icon: archived ? <ArchiveRestore /> : <Archive />,
+										onClick: onToggleArchived,
 									},
 								]
 							: []),
@@ -1029,7 +1058,7 @@ function ProjectTreeNavigation({
 	const childCount = (key: string) =>
 		(normalized.foldersByParent.get(key)?.length ?? 0) +
 		(normalized.threadsByFolder.get(key)?.length ?? 0) +
-		(normalized.triggersByFolder.get(key)?.length ?? 0);
+		(normalized.triggersByFolder.get(key)?.filter(isListedTrigger).length ?? 0);
 
 	const renderThreads = (parentKey: string, depth: number) =>
 		groupTriggerThreads(
@@ -1097,6 +1126,9 @@ function ProjectTreeNavigation({
 					</span>
 					{group.threads.some((thread) => thread.isUnread) && (
 						<ThreadUnreadBadge className="ml-1.5" />
+					)}
+					{!isOpen && (
+						<ThreadRunningBadge threads={group.threads} className="ml-1.5" />
 					)}
 					<span className="ml-auto pl-2 font-mono text-[10.5px] text-meta dark:text-panel-dim">
 						{group.threads.length}
@@ -1211,6 +1243,7 @@ function ProjectTreeNavigation({
 							{title}
 						</span>
 						{thread.isUnread && <ThreadUnreadBadge />}
+						<ThreadRunningBadge threads={[thread]} />
 						<ThreadAwaitingBadge
 							threadId={thread.id}
 							lastRunStatus={thread.lastRunStatus}
@@ -1342,6 +1375,15 @@ function ProjectTreeNavigation({
 									>
 										{folder.name}
 									</span>
+									{!isOpen && (
+										<ThreadRunningBadge
+											threads={itemsUnderFolder(
+												folder.id,
+												detail.folders,
+												[...normalized.threadsByFolder.values()].flat(),
+											)}
+										/>
+									)}
 								</button>
 								{detail.canManage && (
 									<DropdownMenu
@@ -1729,10 +1771,13 @@ export default function ProjectDetailView({
 	const tagFilter = resolveTagFilter(savedTagFilter, tags);
 	const tagFiltered = tagFilter !== TAG_FILTER_ALL;
 	const tagItem = useThreadTagMenuItem();
+	const tTrigger = useTranslations("triggers");
+	const archiveTriggers = useArchiveTriggers();
 	const threads = (normalized.threadsByFolder.get(currentKey) ?? []).filter(
 		(thread) => matchesTagFilter(thread.tagId, tagFilter, tags),
 	);
-	const triggers = normalized.triggersByFolder.get(currentKey) ?? [];
+	const folderTriggers = normalized.triggersByFolder.get(currentKey) ?? [];
+	const triggers = folderTriggers.filter(isListedTrigger);
 	const breadcrumbs = getProjectFolderAncestors(
 		selectedFolderId,
 		normalized.foldersById,
@@ -1765,7 +1810,7 @@ export default function ProjectDetailView({
 	const threadEntries = groupTriggerThreads(
 		visibleThreads,
 		currentKey,
-		needle || tagFiltered ? [] : triggers,
+		needle || tagFiltered ? [] : folderTriggers,
 	);
 	// Bundled conversations keep their selection while their group is closed.
 	const orderedThreads = threadEntries.flatMap((entry) =>
@@ -1853,7 +1898,9 @@ export default function ProjectDetailView({
 				count: normalized.threadsByFolder.get(folder.id)?.length ?? 0,
 			}),
 		];
-		const triggerCount = normalized.triggersByFolder.get(folder.id)?.length ?? 0;
+		const triggerCount =
+			normalized.triggersByFolder.get(folder.id)?.filter(isListedTrigger)
+				.length ?? 0;
 		if (triggerCount > 0) parts.push(t("counts.triggers", { count: triggerCount }));
 		return parts.join(" / ");
 	};
@@ -1927,6 +1974,7 @@ export default function ProjectDetailView({
 		<FolderRow
 			key={folder.id}
 			folder={folder}
+			threads={itemsUnderFolder(folder.id, detail.folders, detail.threads)}
 			summary={folderSummary(folder)}
 			canManage={detail.canManage}
 			drag={
@@ -1989,7 +2037,11 @@ export default function ProjectDetailView({
 		);
 		return [
 			...(group.trigger && !group.trigger.isActive
-				? [t("triggerPaused")]
+				? [
+						group.trigger.archivedAt
+							? tTrigger("status.archived")
+							: t("triggerPaused"),
+					]
 				: []),
 			t("counts.conversations", { count: group.threads.length }),
 			...(unread > 0 ? [t("triggerGroup.unread", { count: unread })] : []),
@@ -2047,6 +2099,15 @@ export default function ProjectDetailView({
 									projectId: detail.id,
 									folderId: trigger.folderId,
 								});
+							}
+						: undefined
+				}
+				onToggleArchived={
+					trigger?.canManage
+						? () => {
+								void archiveTriggers([trigger.id], !trigger.archivedAt).then(
+									() => refreshDetail(detail.id),
+								);
 							}
 						: undefined
 				}

@@ -130,6 +130,7 @@ export function ProjectSearchResults({
 }) {
 	const t = useTranslations("projects.detail");
 	const tk = useTranslations("projects.kinds");
+	const tTrigger = useTranslations("triggers.status");
 	const locale = useLocale();
 	const agents = useAgentsStore((state) => state.agents);
 	const agentNames = useMemo(
@@ -324,7 +325,11 @@ export function ProjectSearchResults({
 						className={rowClass}
 					>
 						{rowContent(hit, <AlarmClock />, trigger.name, [
-							trigger.isActive ? t("triggerActive") : t("triggerPaused"),
+							trigger.archivedAt
+								? tTrigger("archived")
+								: trigger.isActive
+									? t("triggerActive")
+									: t("triggerPaused"),
 						])}
 					</Link>
 				);

@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "Attivo",
-		"paused": "In pausa"
+		"paused": "In pausa",
+		"archived": "Archiviato"
 	},
 	"actions": {
 		"new": "Nuovo trigger",
 		"runNow": "Esegui ora",
 		"pause": "Metti in pausa",
 		"resume": "Riprendi",
-		"duplicate": "Duplica"
+		"duplicate": "Duplica",
+		"archive": "Archivia",
+		"unarchive": "Annulla archiviazione",
+		"archiveTrigger": "Archivia trigger",
+		"unarchiveTrigger": "Annulla archiviazione del trigger"
 	},
 	"tabs": {
 		"frequency": "Frequenza",
@@ -169,7 +174,8 @@
 		"clearSearch": "Cancella ricerca",
 		"noScopeMatch": "Nessun trigger corrisponde a questo filtro di visibilità.",
 		"noActive": "Nessun trigger attivo.",
-		"noPaused": "Nessun trigger in pausa."
+		"noPaused": "Nessun trigger in pausa.",
+		"noArchived": "Nessun trigger archiviato."
 	},
 	"card": {
 		"options": "Opzioni del trigger",
@@ -256,5 +262,7 @@
 		"today": "Oggi, {time}",
 		"tomorrow": "Domani, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, one {Trigger archiviato} other {# trigger archiviati}}",
+	"unarchivedToast": "{count, plural, one {Trigger ripristinato, ancora in pausa} other {# trigger ripristinati, ancora in pausa}}"
 }

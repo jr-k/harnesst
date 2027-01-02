@@ -129,7 +129,18 @@ class TriggerPatch(SQLModel):
     )
     cron_expression: str | None = None
     timezone: str | None = None
-    is_active: bool | None = None
+    is_active: bool | None = Field(
+        default=None,
+        description="False pauses the trigger. True resumes it, unarchiving it if needed.",
+    )
+    archived: bool | None = Field(
+        default=None,
+        exclude=True,
+        description=(
+            "True pauses the trigger and hides it from the lists, keeping its "
+            "conversations. False brings it back, still paused."
+        ),
+    )
     notifications_enabled: bool | None = None
     run_once: bool | None = Field(
         default=None,
@@ -209,6 +220,7 @@ class TriggerResponse(SQLModel):
     auto_complete: bool = False
     next_run_at: datetime | None = None
     last_run_at: datetime | None = None
+    archived_at: datetime | None = None
     disabled_mcp_server_ids: list[UUID] | None = None
     disabled_skill_ids: list[UUID] | None = None
     disabled_sandbox_ids: list[UUID] | None = None

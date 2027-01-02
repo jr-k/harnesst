@@ -6,14 +6,19 @@
 	},
 	"status": {
 		"active": "활성",
-		"paused": "일시 중지됨"
+		"paused": "일시 중지됨",
+		"archived": "보관됨"
 	},
 	"actions": {
 		"new": "새 트리거",
 		"runNow": "지금 실행",
 		"pause": "일시 중지",
 		"resume": "재개",
-		"duplicate": "복제"
+		"duplicate": "복제",
+		"archive": "보관",
+		"unarchive": "보관 해제",
+		"archiveTrigger": "트리거 보관",
+		"unarchiveTrigger": "트리거 보관 해제"
 	},
 	"tabs": {
 		"frequency": "빈도",
@@ -169,7 +174,8 @@
 		"clearSearch": "검색 지우기",
 		"noScopeMatch": "이 공개 범위 필터와 일치하는 트리거가 없어요.",
 		"noActive": "활성 트리거가 없어요.",
-		"noPaused": "일시 중지된 트리거가 없어요."
+		"noPaused": "일시 중지된 트리거가 없어요.",
+		"noArchived": "보관된 트리거가 없어요."
 	},
 	"card": {
 		"options": "트리거 옵션",
@@ -256,5 +262,7 @@
 		"today": "오늘, {time}",
 		"tomorrow": "내일, {time}",
 		"dayAtTime": "{day}, {time}"
-	}
+	},
+	"archivedToast": "{count, plural, other {트리거 #개를 보관했어요}}",
+	"unarchivedToast": "{count, plural, other {트리거 #개의 보관을 해제했어요. 아직 일시 중지 상태예요}}"
 }

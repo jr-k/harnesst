@@ -123,6 +123,9 @@ class TriggerDB(TriggerBase, BaseDBModel, table=True):
             """,
             name="ck_triggers_type_fields",
         ),
+        CheckConstraint(
+            "archived_at IS NULL OR NOT is_active", name="ck_triggers_archived_paused"
+        ),
         # The scanner's hot query (is_active AND next_run_at <= now). Partial:
         # paused triggers have next_run_at NULL and never enter the index.
         Index(
@@ -174,6 +177,11 @@ class TriggerDB(TriggerBase, BaseDBModel, table=True):
         default=None, sa_column=Column(DateTime(timezone=True), nullable=True)
     )
     last_run_at: datetime | None = Field(
+        default=None, sa_column=Column(DateTime(timezone=True), nullable=True)
+    )
+    # Put away by its owner: always paused, hidden from the lists by default,
+    # its conversations untouched.
+    archived_at: datetime | None = Field(
         default=None, sa_column=Column(DateTime(timezone=True), nullable=True)
     )
     # Per-trigger capability narrowing. NULL inherits the agent's current

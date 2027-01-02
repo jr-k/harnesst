@@ -30,6 +30,8 @@ interface TriggerBase {
 	/** Each firing's conversation is marked completed once its run succeeds. */
 	autoComplete: boolean;
 	lastRunAt: string | null;
+	/** Set while archived: paused and hidden from the lists by default. */
+	archivedAt: string | null;
 	createdAt: string;
 	updatedAt: string;
 	/** Server-computed: the trigger's model is usable right now. When false,
@@ -113,6 +115,8 @@ export interface TriggerUpdate {
 	cronExpression?: string;
 	timezone?: string;
 	isActive?: boolean;
+	/** true also pauses the trigger; false brings it back paused. */
+	archived?: boolean;
 	notificationsEnabled?: boolean;
 	runOnce?: boolean;
 	autoComplete?: boolean;
