@@ -134,8 +134,6 @@ export function WorkspacePage({
 									placeholder={search.placeholder}
 									value={search.value}
 									onChange={search.onChange}
-									hint="⌘K"
-									focusOnModK
 									className="mt-4 w-full lg:max-w-[560px]"
 								/>
 							)}

@@ -8,6 +8,7 @@ import {
 	Info,
 	LogOut,
 	MessagesSquare,
+	Search,
 	Settings,
 	UserRound,
 	type LucideIcon,
@@ -35,6 +36,7 @@ import { threadTabHref } from "@/lib/thread-tabs";
 import { cn } from "@/lib/utils";
 import { useAgentsStore } from "@/stores/agents-store";
 import { useAppearanceStore } from "@/stores/appearance-store";
+import { useCommandPaletteStore } from "@/stores/command-palette-store";
 import { useThreadTabsStore } from "@/stores/thread-tabs-store";
 import { useUserStore } from "@/stores/user-store";
 
@@ -115,11 +117,11 @@ function ShortcutBadge({ index }: { index: number }) {
 	);
 }
 
-function ShortcutHint({ index }: { index: number }) {
+function ShortcutHint({ shortcut }: { shortcut: string }) {
 	const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 	return (
 		<span className="ml-2 text-background/60">
-			{isMac ? `⌘${index + 1}` : `Ctrl+${index + 1}`}
+			{isMac ? `⌘${shortcut}` : `Ctrl+${shortcut}`}
 		</span>
 	);
 }
@@ -130,7 +132,8 @@ function RailTip({
 	children,
 }: {
 	label: string;
-	shortcut?: number;
+	/** A section's index, or a letter. */
+	shortcut?: number | string;
 	children: React.ReactElement;
 }) {
 	return (
@@ -138,8 +141,9 @@ function RailTip({
 			<TooltipTrigger asChild>{children}</TooltipTrigger>
 			<TooltipContent side="right" sideOffset={8}>
 				{label}
-				{shortcut !== undefined && shortcut < 9 && (
-					<ShortcutHint index={shortcut} />
+				{typeof shortcut === "string" && <ShortcutHint shortcut={shortcut} />}
+				{typeof shortcut === "number" && shortcut < 9 && (
+					<ShortcutHint shortcut={String(shortcut + 1)} />
 				)}
 			</TooltipContent>
 		</Tooltip>
@@ -296,6 +300,19 @@ export function AppRail() {
 				)}
 			</Link>
 
+			<RailTip label={tc("search")} shortcut="K">
+				<button
+					type="button"
+					aria-label={tc("search")}
+					aria-haspopup="dialog"
+					onClick={() => {
+						useCommandPaletteStore.getState().setOpen(true);
+					}}
+					className={railItemClass(false)}
+				>
+					<Search className="size-[18px]" strokeWidth={1.75} />
+				</button>
+			</RailTip>
 			<RailTip
 				label={isChat && open ? t("hideConversations") : t("conversations")}
 				shortcut={0}

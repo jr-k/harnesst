@@ -4,6 +4,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppRail } from "@/components/layout/app-rail";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppTitleBar } from "@/components/layout/app-title-bar";
+import { CommandPalette } from "@/components/layout/command-palette";
 import { PageShell } from "@/components/layout/page-shell";
 import { ThreadTagsDialog } from "@/components/threads/thread-tags-dialog";
 import { WorkspacesProvider } from "@/components/providers/workspaces-provider";
@@ -40,6 +41,7 @@ export default async function ProtectedLayout({
 								</div>
 							</SidebarProvider>
 							<ThreadTagsDialog />
+							<CommandPalette />
 						</PromptInputProvider>
 					</McpOAuthProvider>
 				</PreferencesOnboardingProvider>
