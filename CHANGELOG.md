@@ -1,5 +1,17 @@
 # Changelog
 
+## [2027.1.2](https://github.com/jr-k/harnesst/compare/v2027.1.1...v2027.1.2) (2027-01-02)
+
+
+### Features
+
+* **web:** search everything with a command palette ([e0d11cb](https://github.com/jr-k/harnesst/commit/e0d11cb6eff92bed5fbb0fd37fd7d01ee468ef2a))
+
+
+### Bug Fixes
+
+* **computers:** find the connected computer a sudo question belongs to ([e0d11cb](https://github.com/jr-k/harnesst/commit/e0d11cb6eff92bed5fbb0fd37fd7d01ee468ef2a))
+
 ## [2027.1.1](https://github.com/jr-k/harnesst/compare/v2026.12.91...v2027.1.1) (2027-01-02)
 
 
