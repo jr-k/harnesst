@@ -79,7 +79,8 @@
           "path": "desktop/package.json",
           "jsonpath": "$.version"
         }
-      ]
+      ],
+      "release-as": "2027.1.2"
     }
   }
 }
