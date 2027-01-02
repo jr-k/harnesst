@@ -152,6 +152,7 @@ const SubAgentConversation = memo(function SubAgentConversation({
                       <ElicitationForm
                         key={elicitationId}
                         interrupt={elicitation}
+                        toolName={tc.name}
                         interruptId={elicitationId}
                         respond={respond}
                         disabled={inputDisabled}

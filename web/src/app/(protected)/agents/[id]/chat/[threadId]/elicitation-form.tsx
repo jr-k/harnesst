@@ -20,6 +20,9 @@ type FormValues = Map<string, Map<string, unknown>>;
 
 type ElicitationProps = {
   interrupt: ElicitationInterrupt;
+  /** The paused call's name in the run, `<server>_<tool>`: the interrupt only
+   * carries the name its server knows the tool by. */
+  toolName: string;
   interruptId: string;
   respond: (
     response: ElicitationResponse,

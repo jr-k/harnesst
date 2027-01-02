@@ -1557,6 +1557,7 @@ const Chain = ({
                   <ElicitationForm
                     key={elicitation.id}
                     interrupt={elicitation.value}
+                    toolName={tc.name}
                     interruptId={elicitation.id}
                     respond={respond}
                     disabled={resumeInFlight || modelUnavailable || readOnly}

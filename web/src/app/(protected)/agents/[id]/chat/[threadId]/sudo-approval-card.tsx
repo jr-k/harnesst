@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
@@ -38,23 +38,23 @@ export function isSudoApproval(interrupt: ElicitationInterrupt): boolean {
 type Choice = "approve" | "always" | "deny";
 
 /** The computer running the command: the desktop app's own, or the
- * connected computer whose Computer server the tool belongs to. Undefined
- * while the computers load, null when it is not among them. */
+ * connected computer whose Computer server the tool belongs to, the online
+ * one when several share its name. Undefined while the computers load, null
+ * when it is not among them. */
 function useSudoApi(toolName: string): SudoApi | null | undefined {
   const computers = useComputersStore((state) => state.computers);
   const initialized = useComputersStore((state) => state.isInitialized);
-  const fetchComputers = useComputersStore((state) => state.fetchComputers);
-  useEffect(() => {
-    fetchComputers().catch(() => undefined);
-  }, [fetchComputers]);
   return useMemo(() => {
     if (isDesktop) return desktopSudoApi;
     if (!initialized) return undefined;
-    const names = computers.map(computerServerName);
+    const names = computers
+      .map(computerServerName)
+      .sort((a, b) => b.length - a.length);
     const { serverName } = getToolMetadata(toolName, names);
-    const computer = computers.find(
+    const matches = computers.filter(
       (candidate) => computerServerName(candidate) === serverName,
     );
+    const computer = matches.find(({ online }) => online) ?? matches.at(0);
     return computer ? computerSudoApi(computer.id) : null;
   }, [computers, initialized, toolName]);
 }
@@ -64,11 +64,14 @@ function useSudoApi(toolName: string): SudoApi | null | undefined {
  * the answer recorded in the conversation. */
 export function SudoApprovalCard({
   interrupt,
+  toolName,
   interruptId,
   respond,
   disabled = false,
 }: {
   interrupt: ElicitationInterrupt;
+  /** The paused call's name in the run, which names its computer. */
+  toolName: string;
   interruptId: string;
   respond: (
     response: ElicitationResponse,
@@ -78,7 +81,7 @@ export function SudoApprovalCard({
 }) {
   const t = useTranslations("chat.sudo");
   const request = interrupt.requests[0];
-  const sudoApi = useSudoApi(interrupt.tool_name);
+  const sudoApi = useSudoApi(toolName);
   const [status, setStatus] = useState<SudoStatus | null>(null);
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState<Choice | null>(null);
@@ -90,21 +93,44 @@ export function SudoApprovalCard({
       window.localStorage.getItem(SAVE_HINT_SEEN_KEY) === null,
   );
 
-  useEffect(() => {
-    if (sudoApi === null) {
-      setError(t("notConnectedHint"));
-    }
+  const loadStatus = useCallback(() => {
+    if (sudoApi === null) setError(t("notConnectedHint"));
     if (!sudoApi) return;
-    setError(null);
     sudoApi
       .getStatus()
-      .then(setStatus)
+      .then((loaded) => {
+        setStatus(loaded);
+        setError(null);
+      })
       .catch((caught: unknown) => {
-        setError(
-          getApiErrorMessage(caught, t("loadError")),
-        );
+        setError(getApiErrorMessage(caught, t("loadError")));
       });
   }, [sudoApi, t]);
+  useEffect(loadStatus, [loadStatus]);
+
+  // The computers may have been listed before this one connected.
+  const refreshComputers = useComputersStore((state) => state.refreshComputers);
+  const refresh = useCallback(() => {
+    if (isDesktop) return;
+    refreshComputers().catch((caught: unknown) => {
+      setError(getApiErrorMessage(caught, t("loadError")));
+    });
+  }, [refreshComputers, t]);
+  useEffect(refresh, [refresh]);
+
+  // Try again when the user comes back from opening the app.
+  const unknown = status === null;
+  useEffect(() => {
+    if (!unknown) return;
+    const retry = () => {
+      refresh();
+      loadStatus();
+    };
+    window.addEventListener("focus", retry);
+    return () => {
+      window.removeEventListener("focus", retry);
+    };
+  }, [unknown, refresh, loadStatus]);
 
   const needsPassword = status !== null && !status.saved;
 
@@ -174,7 +200,7 @@ export function SudoApprovalCard({
               ? t("enterPassword")
               : status?.saved
                 ? t("savedPassword")
-                : t("checking")}
+                : !error && t("checking")}
           </p>
         </div>
       </div>
